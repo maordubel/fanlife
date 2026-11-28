@@ -1,0 +1,29 @@
+{
+ "club_id": "partizan-belgrade",
+ "season": "1989/90",
+ "researched": "2026-11-28",
+ "note": "The reference film for Partizan v Celtic, Cup Winners' Cup first round 1989. The archive holds both scores and Partizan's scorers; these claims add where the first leg was played and why, Celtic's goals in Glasgow, the running score and the aggregate after every goal. The archive's minutes for Partizan's goals in Glasgow (8, 50, 60, 89) differ by one from The Celtic Wiki (7, 51, 61, 88); the film uses the archive. Crowds differ between sources (first leg 8,500 or 15,000; second leg 45,298, 49,298 or 49,500), so the film states none.",
+ "claims": [
+  {"id": "w-mostar", "type": "match-detail", "fact": {"kind": "match-detail", "date": "1989-09-12", "competition": "European Cup Winners' Cup", "stage": "First round, first leg", "venue": "Stadion Gradski", "city": "Mostar", "club": "Partizan Belgrade", "opponent": "Celtic", "score": "2–1", "why_mostar": "a one-match stadium ban from UEFA after crowd trouble at Partizan's ground in the 1988–89 UEFA Cup", "opponent_scorer": "Mike Galloway", "opponent_note": "Celtic took an away goal back to Glasgow", "opponent_route": "Celtic travelled to Mostar via Dubrovnik"},
+   "sources": [{"title": "1988–89 UEFA Cup — Wikipedia", "url": "https://en.wikipedia.org/wiki/1988%E2%80%9389_UEFA_Cup", "accessed": "2026-11-28"}, {"title": "1989-09-12: Partizan Belgrade 2-1 Celtic, ECWC — The Celtic Wiki", "url": "https://thecelticwiki.com/?p=10901", "accessed": "2026-11-28"}, {"title": "Late Eighties Decline – Celtic v Partizan Belgrade, 1989 — The Celtic Star", "url": "https://thecelticstar.com/?p=180774", "accessed": "2026-11-28"}], "confidence": 2, "status": "web", "conflicts": [{"field": "attendance", "values": [8500, 15000], "note": "The film states neither."}]},
+  {"id": "w-glasgow", "type": "match-detail", "fact": {"kind": "match-detail", "date": "1989-09-27", "competition": "European Cup Winners' Cup", "stage": "First round, second leg", "venue": "Celtic Park", "city": "Glasgow", "club": "Partizan Belgrade", "opponent": "Celtic", "score": "4–5", "aggregate": "6–6", "outcome": "Partizan through on away goals", "away_goals": {"Partizan Belgrade": 4, "Celtic": 1}, "opponent_scorers": [{"name": "Dariusz Dziekanowski", "minutes": [25, 46, 56, 81], "goals": 4}, {"name": "Andy Walker", "minute": 65}], "opponent_manager": "Billy McNeill", "manager": "Ivan Golac", "referee": "K Peschel (East Germany)",
+    "sequence": [
+     {"after": "Partizan 1–0", "on_night": "1–0", "aggregate": "3–1"},
+     {"after": "Celtic 1–1", "on_night": "1–1", "aggregate": "3–2"},
+     {"after": "Celtic 2–1", "on_night": "1–2", "aggregate": "3–3", "note": "level on aggregate and on away goals"},
+     {"after": "Partizan 2–2", "on_night": "2–2", "aggregate": "4–4", "note": "Partizan ahead on away goals, two to one"},
+     {"after": "Celtic 3–2", "on_night": "2–3", "aggregate": "4–4"},
+     {"after": "Partizan 3–3", "on_night": "3–3", "aggregate": "5–4"},
+     {"after": "Celtic 4–3", "on_night": "3–4", "aggregate": "5–5", "note": "Partizan ahead on away goals, three to one"},
+     {"after": "Celtic 5–3", "on_night": "3–5", "aggregate": "5–6", "note": "Celtic through, with two minutes left"},
+     {"after": "Partizan 5–4", "on_night": "4–5", "aggregate": "6–6", "note": "Partizan through on away goals, four to one"}
+    ],
+    "last_goal": "with Celtic leading 5–3 and two minutes left, a quick break down the left; the cross was headed in by Šćepović, through the goalkeeper's hand", "goals_in_match": 9, "minutes_left_at_5_3": 2},
+   "sources": [{"title": "1989-09-27: Celtic 5-4 Partizan Belgrade, ECWC — The Celtic Wiki", "url": "https://www.thecelticwiki.com/?p=10908", "accessed": "2026-11-28"}, {"title": "Celtic on this Day – That incredible nine-goal thriller at Paradise — The Celtic Star", "url": "https://thecelticstar.com/?p=148575", "accessed": "2026-11-28"}, {"title": "1989–90 Celtic F.C. season — Wikipedia", "url": "https://en.wikipedia.org/wiki/1989%E2%80%9390_Celtic_F.C._season", "accessed": "2026-11-28"}], "confidence": 2, "status": "web",
+   "conflicts": [{"field": "minutes", "values": ["archive 8, 50, 60, 89", "Celtic Wiki 7, 51, 61, 88"], "note": "The film uses the archive."}, {"field": "attendance", "values": [45298, 49298, 49500], "note": "The film states none."}]},
+  {"id": "w-berserking", "type": "history", "fact": {"kind": "history", "date": "1989-09-27", "person": "James MacMillan", "role": "Scottish composer", "work": "The Berserking", "form": "a piano concerto", "note": "MacMillan said it was the only piano concerto inspired by the away-goals rule, after this match"},
+   "sources": [{"title": "James MacMillan on the Partizan Belgrade game — A Celtic State of Mind", "url": "https://acsom.net/i-am-proud-to-say-the-berserking-is-the-only-piano-concerto-in-the-history-of-classical-music-to-be-inspired-by-the-away-goals-rule-james-macmillan-on-the-partizan-belgra/", "accessed": "2026-11-28"}], "confidence": 2, "status": "web", "conflicts": []},
+  {"id": "w-cup", "type": "history", "fact": {"kind": "history", "competition": "European Cup Winners' Cup", "season": "1989–90", "winner": "Sampdoria", "runner_up": "Anderlecht", "partizan_reached": "the quarter-finals"},
+   "sources": [{"title": "1989–90 European Cup Winners' Cup — Wikipedia", "url": "https://en.wikipedia.org/wiki/1989%E2%80%9390_European_Cup_Winners%27_Cup", "accessed": "2026-11-28"}, {"title": "1989–90 FK Partizan season — Wikipedia", "url": "https://en.wikipedia.org/wiki/1989%E2%80%9390_FK_Partizan_season", "accessed": "2026-11-28"}], "confidence": 2, "status": "web", "conflicts": []}
+ ]
+}

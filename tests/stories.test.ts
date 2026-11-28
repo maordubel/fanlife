@@ -110,6 +110,8 @@ describe('Football Stories — a focused film, the owner’s quotes and pictures
  it('takes quotes and headlines only in the documented shape, each with an https source',()=>{
   expect(noteLine('quote | Bill Shankly | Liverpool manager | It is much more important than that. | https://example.org/x')).toMatchObject({kind:'quote'})
   expect(noteLine('press | The Times | 2024-03-15 | A night | https://example.org/y')).toMatchObject({kind:'press'})
+  expect(noteLine('script | celtic-2016-17-invincibles')).toMatchObject({kind:'script',parts:['celtic-2016-17-invincibles']})
+  for(const bad of ['script | ../x','script | A Film','script | a | b'])expect(noteLine(bad)).toBeNull()
   for(const bad of ['quote | a | b | c | http://x.org','press | o | 15/03/2024 | h | https://x.org','rumour | a | b | c | https://x.org','quote | a | b | https://x.org'])expect(noteLine(bad)).toBeNull()
   expect(()=>validateBrief({club_id:'olympiacos',season:'2023/24',duration:5,notes:'quote | a | b | c | https://x.org\nwhatever'},clubs)).toThrow(/line 2/)
  })

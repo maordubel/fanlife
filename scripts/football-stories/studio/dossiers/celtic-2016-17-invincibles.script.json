@@ -1,0 +1,697 @@
+{
+ "director": 2,
+ "title_candidates": [
+  {
+   "title": "Celtic's Invincibles: The Season Nobody in Scotland Beat Them",
+   "angle": "search"
+  },
+  {
+   "title": "Celtic 2016/17: The Unbeaten Treble, Match by Match",
+   "angle": "search"
+  },
+  {
+   "title": "Celtic 2–1 Aberdeen, 2017 Scottish Cup Final: Rogic in the 92nd Minute",
+   "angle": "search"
+  },
+  {
+   "title": "Brendan Rodgers' First Celtic Season: 106 Points and No Defeat",
+   "angle": "search"
+  },
+  {
+   "title": "Celtic Invincibles 2017 | Lincoln Red Imps to Hampden",
+   "angle": "search"
+  },
+  {
+   "title": "They Lost to a Policeman. Then Nobody Beat Them for a Year.",
+   "angle": "discovery"
+  },
+  {
+   "title": "47 Matches, 0 Defeats: The Kick That Made Celtic Invincible",
+   "angle": "discovery"
+  },
+  {
+   "title": "One Kick From Perfect: Ninety-Two Minutes at Hampden",
+   "angle": "discovery"
+  },
+  {
+   "title": "The Team That Lost Its First Match and Never Lost Again at Home",
+   "angle": "discovery"
+  },
+  {
+   "title": "Seven Nil in Barcelona, Unbeatable in Scotland",
+   "angle": "discovery"
+  }
+ ],
+ "selected": 5,
+ "hook": "Ninety-one minutes gone at Hampden, one goal each, and one season hanging on a single kick.",
+ "hook_options": [
+  {
+   "text": "Ninety-one minutes gone at Hampden, one goal each, and one season hanging on a single kick. Celtic against Aberdeen, the Scottish Cup final. Forty-six domestic matches this season, and Celtic have not lost a single one.",
+   "claim_ids": [
+    "w-cup-final",
+    "celtic:m-dh-cd23ce65f7cc"
+   ]
+  },
+  {
+   "text": "They lost their first match of the season to a part-time police officer, on a plastic pitch in Gibraltar. By the end of May they were one kick from history. In between, nobody in Scotland beat them. This is how.",
+   "claim_ids": [
+    "w-lincoln",
+    "w-cup-final"
+   ]
+  },
+  {
+   "text": "Forty-six domestic matches this season, and Celtic have not lost one. The forty-seventh is a cup final, and it is level at Hampden going into the last minute. Win it, and they are the Invincibles.",
+   "claim_ids": [
+    "w-cup-final",
+    "celtic:m-dh-cd23ce65f7cc"
+   ]
+  }
+ ],
+ "chapters": [
+  {
+   "title": "One Kick",
+   "beats": [
+    {
+     "narration": "Ninety-one minutes gone at Hampden, one goal each, and one season hanging on a single kick. Celtic against Aberdeen, the Scottish Cup final. Forty-six domestic matches this season, and Celtic have not lost a single one.",
+     "claim_ids": [
+      "w-cup-final",
+      "celtic:m-dh-cd23ce65f7cc"
+     ],
+     "visual": {
+      "type": "open",
+      "backdrop": "beat:common/last-minute-clock-n",
+      "headline": "The Invincibles",
+      "kicker": "Celtic · 2016–17"
+     },
+     "camera": "push",
+     "sfx": "drum"
+    },
+    {
+     "narration": "Win this, and they keep a record no club in Scotland has kept in the modern game: a whole domestic season, the league and both cups, without a defeat.",
+     "claim_ids": [
+      "w-cup-final",
+      "w-league"
+     ],
+     "visual": {
+      "type": "stat",
+      "value": "47",
+      "label": "Domestic matches, if they hold on",
+      "claim": "w-cup-final",
+      "backdrop": "beat:common/home-end-night-kr"
+     }
+    },
+    {
+     "narration": "Draw, and it goes to extra time against the Aberdeen side Celtic beat three nil in the League Cup final in November. Lose, and the word on everybody's lips is gone.",
+     "claim_ids": [
+      "w-cup-final",
+      "w-league-cup-final",
+      "celtic:h-2016-11-27-aberdeen"
+     ],
+     "visual": {
+      "type": "illustration",
+      "art": "beat:common/close-fingers-crossed-kr",
+      "caption": "Hampden Park · the last match of the season"
+     },
+     "mood": "tense"
+    },
+    {
+     "narration": "Hold that ball there. Because this same team lost the very first match of its season, to a police officer, on a plastic pitch in Gibraltar. How did that team become this one?",
+     "claim_ids": [
+      "w-cup-final",
+      "w-lincoln",
+      "celtic:a-m-2016-07-12-l-red-imps-celtic"
+     ],
+     "visual": {
+      "type": "turning",
+      "title": "How did it start?",
+      "subtitle": "Back to July 2016",
+      "backdrop": "beat:common/tr-page-turn-b-n"
+     },
+     "camera": "pull"
+    }
+   ]
+  },
+  {
+   "title": "The Policeman",
+   "beats": [
+    {
+     "narration": "Twelfth of July, 2016. Victoria Stadium, Gibraltar. Brendan Rodgers' first competitive match as Celtic manager: a Champions League qualifier against Lincoln Red Imps.",
+     "claim_ids": [
+      "w-lincoln",
+      "celtic:a-m-2016-07-12-l-red-imps-celtic"
+     ],
+     "visual": {
+      "type": "versus",
+      "claim": "celtic:a-m-2016-07-12-l-red-imps-celtic"
+     },
+     "camera": "drift"
+    },
+    {
+     "narration": "Celtic want one thing from the summer: the group stage of the Champions League. The draw has handed them part-timers on an artificial pitch, in front of one thousand six hundred and thirty-two people.",
+     "claim_ids": [
+      "w-lincoln",
+      "celtic:a-m-2016-07-12-l-red-imps-celtic"
+     ],
+     "visual": {
+      "type": "fact",
+      "heading": "Victoria Stadium, Gibraltar",
+      "text": "An artificial pitch. A crowd of 1,632. A part-time side.",
+      "claim": "w-lincoln",
+      "backdrop": "beat:common/foreign-stadium-stands-n"
+     }
+    },
+    {
+     "narration": "Forty-eight minutes in, Lee Casciaro, a police officer who plays football part-time, slips in and scores. Lincoln Red Imps one, Celtic nothing.",
+     "claim_ids": [
+      "w-lincoln",
+      "celtic:a-m-2016-07-12-l-red-imps-celtic"
+     ],
+     "visual": {
+      "type": "stat",
+      "value": "48'",
+      "label": "Lee Casciaro · Lincoln Red Imps",
+      "claim": "w-lincoln",
+      "backdrop": "beat:common/despair-kneeling-kr"
+     },
+     "mood": "tense",
+     "sfx": "groan"
+    },
+    {
+     "narration": "That is the full-time score. The new manager has lost his first match, and the second leg is in Glasgow eight days later. Lose that too, and the summer is over before July is.",
+     "claim_ids": [
+      "celtic:a-m-2016-07-12-l-red-imps-celtic",
+      "celtic:a-m-2016-07-20-celtic-l-red-imps",
+      "w-lincoln"
+     ],
+     "visual": {
+      "type": "illustration",
+      "art": "beat:common/dressing-room-silence-kr",
+      "caption": "Gibraltar · full time"
+     }
+    },
+    {
+     "narration": "In Glasgow it takes Celtic six minutes to end it. Mikael Lustig on twenty-three, Leigh Griffiths on twenty-five, Patrick Roberts on twenty-nine. Three nil.",
+     "claim_ids": [
+      "celtic:a-m-2016-07-20-celtic-l-red-imps"
+     ],
+     "visual": {
+      "type": "goal",
+      "claim": "celtic:a-m-2016-07-20-celtic-l-red-imps",
+      "scorer": 1
+     },
+     "camera": "push",
+     "sfx": "roar"
+    },
+    {
+     "narration": "Then Astana, one all away and two one at home, with Moussa Dembélé scoring in the ninetieth minute. Then Hapoel Beer-Sheva: five two in Glasgow, and a nervous two nil defeat in Israel that is still enough.",
+     "claim_ids": [
+      "celtic:a-m-2016-07-27-astana-celtic",
+      "celtic:a-m-2016-08-03-celtic-astana",
+      "celtic:a-m-2016-08-17-celtic-h-beer-sheva",
+      "celtic:a-m-2016-08-23-h-beer-sheva-celtic"
+     ],
+     "visual": {
+      "type": "form",
+      "claims": [
+       "celtic:a-m-2016-07-12-l-red-imps-celtic",
+       "celtic:a-m-2016-07-20-celtic-l-red-imps",
+       "celtic:a-m-2016-07-27-astana-celtic",
+       "celtic:a-m-2016-08-03-celtic-astana",
+       "celtic:a-m-2016-08-17-celtic-h-beer-sheva",
+       "celtic:a-m-2016-08-23-h-beer-sheva-celtic"
+      ],
+      "label": "The summer: six qualifiers"
+     }
+    },
+    {
+     "narration": "Celtic are in the group stage. And waiting for them there: Barcelona.",
+     "claim_ids": [
+      "celtic:a-m-2016-08-23-h-beer-sheva-celtic",
+      "celtic:a-m-2016-09-13-barcelona-celtic"
+     ],
+     "visual": {
+      "type": "illustration",
+      "art": "beat:common/europe-stadium-night-n",
+      "caption": "The Champions League draw"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Two Worlds",
+   "beats": [
+    {
+     "narration": "But first, the tenth of September. Rangers come to Celtic Park, and Moussa Dembélé scores three.",
+     "claim_ids": [
+      "celtic:h-2016-09-10-rangers",
+      "w-rangers-hattrick"
+     ],
+     "visual": {
+      "type": "versus",
+      "claim": "celtic:h-2016-09-10-rangers"
+     },
+     "camera": "push"
+    },
+    {
+     "narration": "Celtic win five one. It is the first Celtic hat-trick in an Old Firm match since Harry Hood in 1973.",
+     "claim_ids": [
+      "celtic:h-2016-09-10-rangers",
+      "w-rangers-hattrick"
+     ],
+     "visual": {
+      "type": "fact",
+      "heading": "Dembélé · three goals",
+      "text": "The first Celtic hat-trick against Rangers since Harry Hood, 1973.",
+      "claim": "w-rangers-hattrick",
+      "backdrop": "beat:common/celebration-pile-kr"
+     },
+     "sfx": "roar"
+    },
+    {
+     "narration": "The same week, in Barcelona, the other world. Seven nil.",
+     "claim_ids": [
+      "celtic:a-m-2016-09-13-barcelona-celtic"
+     ],
+     "visual": {
+      "type": "versus",
+      "claim": "celtic:a-m-2016-09-13-barcelona-celtic"
+     },
+     "mood": "tense",
+     "sfx": "groan"
+    },
+    {
+     "narration": "So that is the question of the season, already. At home this team cannot stop scoring. Away in Europe, against the best, it is outclassed. Which one is the real Celtic?",
+     "claim_ids": [
+      "celtic:h-2016-09-10-rangers",
+      "celtic:a-m-2016-09-13-barcelona-celtic"
+     ],
+     "visual": {
+      "type": "illustration",
+      "art": "beat:common/stadium-lights-off-n",
+      "caption": "Three days, two worlds"
+     }
+    },
+    {
+     "narration": "A fortnight later Manchester City come to Glasgow and leave with three all. Celtic go out of Europe in December, without a win in the group. At home, nobody has beaten them.",
+     "claim_ids": [
+      "celtic:a-m-2016-09-28-celtic-man-city",
+      "celtic:a-m-2016-11-23-celtic-barcelona",
+      "celtic:a-m-2016-12-06-man-city-celtic"
+     ],
+     "visual": {
+      "type": "form",
+      "claims": [
+       "celtic:a-m-2016-09-13-barcelona-celtic",
+       "celtic:a-m-2016-09-28-celtic-man-city",
+       "celtic:a-m-2016-10-19-celtic-monchengladbach",
+       "celtic:a-m-2016-11-01-monchengladbach-celtic",
+       "celtic:a-m-2016-11-23-celtic-barcelona",
+       "celtic:a-m-2016-12-06-man-city-celtic"
+      ],
+      "label": "The group: no wins in six"
+     }
+    },
+    {
+     "narration": "And at home, the first final is already waiting in November.",
+     "claim_ids": [
+      "celtic:h-2016-11-27-aberdeen"
+     ],
+     "visual": {
+      "type": "illustration",
+      "art": "beat:common/ticket-office-window-kr",
+      "caption": "The League Cup"
+     }
+    }
+   ]
+  },
+  {
+   "title": "The Hundredth",
+   "beats": [
+    {
+     "narration": "On the way to that final, Rangers again, in the semi. One nil.",
+     "claim_ids": [
+      "celtic:h-2016-10-23-rangers"
+     ],
+     "visual": {
+      "type": "versus",
+      "claim": "celtic:h-2016-10-23-rangers"
+     }
+    },
+    {
+     "narration": "Then Hampden Park, the twenty-seventh of November, and Aberdeen. Tom Rogic scores. James Forrest scores. Dembélé scores a penalty. Three nil.",
+     "claim_ids": [
+      "celtic:h-2016-11-27-aberdeen",
+      "w-league-cup-final"
+     ],
+     "visual": {
+      "type": "versus",
+      "claim": "celtic:h-2016-11-27-aberdeen"
+     },
+     "camera": "push",
+     "sfx": "roar"
+    },
+    {
+     "narration": "It is not just a cup. It is the hundredth major trophy in the history of Celtic Football Club, won in Brendan Rodgers' first season.",
+     "claim_ids": [
+      "w-league-cup-final"
+     ],
+     "visual": {
+      "type": "stat",
+      "value": "100",
+      "label": "Major trophies in Celtic's history",
+      "claim": "w-league-cup-final",
+      "backdrop": "beat:common/archive-trophy-spotlight"
+     }
+    },
+    {
+     "narration": "One trophy in, the league and the Scottish Cup still to play for, and not one domestic defeat. But the long part is still ahead: winter.",
+     "claim_ids": [
+      "celtic:h-2016-11-27-aberdeen"
+     ],
+     "visual": {
+      "type": "illustration",
+      "art": "beat:common/trophy-lift-crowd-kr",
+      "caption": "Hampden · 27 November 2016"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Nobody Beats Them",
+   "beats": [
+    {
+     "narration": "From the ninth of December to the fifth of March, Celtic play seventeen times, and win seventeen times.",
+     "claim_ids": [
+      "celtic:h-2016-12-09-partick-thistle",
+      "celtic:h-2016-12-13-hamilton-academical",
+      "celtic:h-2016-12-17-dundee",
+      "celtic:h-2016-12-20-partick-thistle",
+      "celtic:h-2016-12-24-hamilton-academical",
+      "celtic:h-2016-12-28-ross-county",
+      "celtic:h-2016-12-31-rangers",
+      "celtic:h-2017-01-22-albion-rovers",
+      "celtic:h-2017-01-25-st-johnstone",
+      "celtic:h-2017-01-29-heart-of-midlothian",
+      "celtic:h-2017-02-01-aberdeen",
+      "celtic:h-2017-02-05-st-johnstone",
+      "celtic:h-2017-02-11-inverness-caledonian-thistle",
+      "celtic:h-2017-02-18-motherwell",
+      "celtic:h-2017-02-25-hamilton-academical",
+      "celtic:h-2017-03-01-inverness-caledonian-thistle",
+      "celtic:h-2017-03-05-st-mirren"
+     ],
+     "visual": {
+      "type": "run",
+      "claims": [
+       "celtic:h-2016-12-09-partick-thistle",
+       "celtic:h-2016-12-13-hamilton-academical",
+       "celtic:h-2016-12-17-dundee",
+       "celtic:h-2016-12-20-partick-thistle",
+       "celtic:h-2016-12-24-hamilton-academical",
+       "celtic:h-2016-12-28-ross-county",
+       "celtic:h-2016-12-31-rangers",
+       "celtic:h-2017-01-22-albion-rovers",
+       "celtic:h-2017-01-25-st-johnstone",
+       "celtic:h-2017-01-29-heart-of-midlothian",
+       "celtic:h-2017-02-01-aberdeen",
+       "celtic:h-2017-02-05-st-johnstone",
+       "celtic:h-2017-02-11-inverness-caledonian-thistle",
+       "celtic:h-2017-02-18-motherwell",
+       "celtic:h-2017-02-25-hamilton-academical",
+       "celtic:h-2017-03-01-inverness-caledonian-thistle",
+       "celtic:h-2017-03-05-st-mirren"
+      ],
+      "label": "Seventeen straight wins"
+     },
+     "camera": "drift",
+     "pace": "fast"
+    },
+    {
+     "narration": "Rangers at Celtic Park on New Year's Eve, two one. Hearts in January, four nil. The cup ties pass by: Albion Rovers, Inverness, St Mirren.",
+     "claim_ids": [
+      "celtic:h-2016-12-31-rangers",
+      "celtic:h-2017-01-29-heart-of-midlothian",
+      "celtic:h-2017-01-22-albion-rovers",
+      "celtic:h-2017-02-11-inverness-caledonian-thistle",
+      "celtic:h-2017-03-05-st-mirren"
+     ],
+     "visual": {
+      "type": "timeline",
+      "claims": [
+       "celtic:h-2016-12-31-rangers",
+       "celtic:h-2017-01-22-albion-rovers",
+       "celtic:h-2017-01-29-heart-of-midlothian",
+       "celtic:h-2017-02-11-inverness-caledonian-thistle",
+       "celtic:h-2017-03-05-st-mirren"
+      ],
+      "label": "The winter",
+      "backdrop": "beat:common/terrace-full-kr"
+     },
+     "pace": "fast"
+    },
+    {
+     "narration": "The danger is not one opponent. It is the draws. Inverness took a point in September, two all. Rangers take one in March, one all.",
+     "claim_ids": [
+      "celtic:h-2016-09-18-inverness-caledonian-thistle",
+      "celtic:h-2017-03-12-rangers"
+     ],
+     "visual": {
+      "type": "form",
+      "claims": [
+       "celtic:h-2016-09-18-inverness-caledonian-thistle",
+       "celtic:h-2017-03-12-rangers",
+       "celtic:h-2017-04-05-partick-thistle",
+       "celtic:h-2017-04-16-ross-county"
+      ],
+      "label": "The four that got away"
+     },
+     "mood": "tense"
+    },
+    {
+     "narration": "Then Partick Thistle, one all. Then Ross County, two all. Four draws in all, and any one of them could have been the defeat.",
+     "claim_ids": [
+      "celtic:h-2017-04-05-partick-thistle",
+      "celtic:h-2017-04-16-ross-county"
+     ],
+     "visual": {
+      "type": "illustration",
+      "art": "beat:common/close-hands-fence-kr",
+      "caption": "April 2017"
+     },
+     "mood": "tense"
+    },
+    {
+     "narration": "In April, Rangers twice in a week. The Scottish Cup semi-final, two nil: Celtic's first win over Rangers at that stage of the cup since 1925.",
+     "claim_ids": [
+      "celtic:h-2017-04-23-rangers",
+      "w-cup-semi"
+     ],
+     "visual": {
+      "type": "fact",
+      "heading": "Scottish Cup semi-final",
+      "text": "Celtic 2–0 Rangers. The first win over Rangers at this stage since 1925.",
+      "claim": "w-cup-semi",
+      "backdrop": "beat:common/choreography-kr"
+     }
+    },
+    {
+     "narration": "The next weekend, Rangers again, in the league. Five one.",
+     "claim_ids": [
+      "celtic:h-2017-04-29-rangers"
+     ],
+     "visual": {
+      "type": "versus",
+      "claim": "celtic:h-2017-04-29-rangers"
+     },
+     "sfx": "roar"
+    },
+    {
+     "narration": "The twenty-first of May, the last league day. Hearts at Celtic Park, two nil. Thirty-eight matches, thirty-four wins, four draws, no defeats. One hundred and six points, and one hundred and six goals.",
+     "claim_ids": [
+      "celtic:h-2017-05-21-heart-of-midlothian",
+      "w-league"
+     ],
+     "visual": {
+      "type": "stat",
+      "value": "106",
+      "label": "Points · unbeaten in 38",
+      "claim": "w-league",
+      "backdrop": "beat:common/trophy-lift-crowd-kr"
+     },
+     "mood": "joy"
+    },
+    {
+     "narration": "Every league match of it is in the record: the wins, the draws, the goals for and against. And in the column for defeats, there is nothing at all.",
+     "claim_ids": [
+      "w-league"
+     ],
+     "visual": {
+      "type": "record",
+      "claim": "summary:Scottish Premiership"
+     }
+    },
+    {
+     "narration": "No team had finished a Scottish top-flight season unbeaten since Rangers in 1898. But the season still has one match in it. One more final, and Aberdeen waiting in it, again.",
+     "claim_ids": [
+      "w-league",
+      "w-cup-final"
+     ],
+     "visual": {
+      "type": "illustration",
+      "art": "beat:common/tunnel-walk-out",
+      "caption": "One match left"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Ninety-Two",
+   "beats": [
+    {
+     "narration": "Hampden, the twenty-seventh of May. Nine minutes in, Jonny Hayes volleys Aberdeen in front. For the first time in a long time, Celtic are losing.",
+     "claim_ids": [
+      "celtic:m-dh-cd23ce65f7cc",
+      "w-cup-final"
+     ],
+     "visual": {
+      "type": "stat",
+      "value": "9'",
+      "label": "Jonny Hayes · Aberdeen 1–0",
+      "claim": "w-cup-final",
+      "backdrop": "beat:common/header-goalmouth-kr"
+     },
+     "mood": "tense",
+     "sfx": "gasp"
+    },
+    {
+     "narration": "Two minutes later Stuart Armstrong answers from the edge of the box. One all. And then it stays one all, for the rest of the ninety.",
+     "claim_ids": [
+      "celtic:m-dh-cd23ce65f7cc",
+      "w-cup-final"
+     ],
+     "visual": {
+      "type": "stat",
+      "value": "11'",
+      "label": "Stuart Armstrong · 1–1",
+      "claim": "w-cup-final",
+      "backdrop": "beat:common/volley-edge-box-kr"
+     }
+    },
+    {
+     "narration": "Ninety minutes gone. Extra time is coming, and with it the chance of the one thing this team has not done all season: lose.",
+     "claim_ids": [
+      "w-cup-final"
+     ],
+     "visual": {
+      "type": "illustration",
+      "art": "beat:common/last-minute-clock-n",
+      "caption": "90'"
+     },
+     "mood": "tense",
+     "camera": "slow"
+    },
+    {
+     "narration": "Then Tom Rogic. He clips it over the goalkeeper from three yards. Ninety-two minutes.",
+     "claim_ids": [
+      "celtic:m-dh-cd23ce65f7cc",
+      "w-cup-final"
+     ],
+     "visual": {
+      "type": "stat",
+      "value": "92'",
+      "label": "Tom Rogic · Celtic 2–1",
+      "claim": "w-cup-final",
+      "backdrop": "beat:common/ball-in-net-kr"
+     },
+     "mood": "joy",
+     "sfx": "roar",
+     "camera": "push"
+    },
+    {
+     "narration": "Celtic two, Aberdeen one. The treble. Forty-seven domestic matches, and not one of them lost.",
+     "claim_ids": [
+      "celtic:m-dh-cd23ce65f7cc",
+      "w-cup-final"
+     ],
+     "visual": {
+      "type": "stat",
+      "value": "47",
+      "label": "Domestic matches · unbeaten",
+      "claim": "w-cup-final",
+      "backdrop": "beat:common/trophy-lift-crowd-kr"
+     },
+     "mood": "joy"
+    },
+    {
+     "narration": "It began with a police officer in Gibraltar. It ended with Rogic at Hampden. In between, nobody in Scotland beat them. That was the season.",
+     "claim_ids": [
+      "w-lincoln",
+      "w-cup-final",
+      "w-league"
+     ],
+     "visual": {
+      "type": "illustration",
+      "art": "beat:common/open-top-bus-kr",
+      "caption": "The Invincibles · 2016–17"
+     }
+    }
+   ]
+  }
+ ],
+ "description": "Celtic 2016/17: the Invincibles. Brendan Rodgers' first competitive match ended in a 1–0 defeat to Lincoln Red Imps in Gibraltar, scored by a part-time police officer. Ten months later, Celtic had won the League Cup, the Premiership with 106 points and the Scottish Cup, without losing one of 47 domestic matches. Tom Rogic's winner came in the 92nd minute of the final against Aberdeen.\n\nThis film follows the whole road: the summer qualifiers, Dembélé's hat-trick against Rangers and 7–0 in Barcelona in the same week, the 100th major trophy in the club's history, seventeen straight wins through the winter, the four draws that could have ended it, and Hampden.\n\nEvery score is from the FAN LIFE archive; every other fact is sourced.",
+ "tags": [
+  "Celtic",
+  "Celtic FC",
+  "Celtic Invincibles",
+  "Celtic 2016/17",
+  "Celtic treble",
+  "Brendan Rodgers",
+  "Tom Rogic",
+  "Moussa Dembele",
+  "Scottish Cup final 2017",
+  "Celtic v Aberdeen",
+  "Lincoln Red Imps",
+  "Old Firm",
+  "Scottish football",
+  "football documentary",
+  "football history"
+ ],
+ "shorts": [
+  {
+   "hook": "Lost to a policeman.",
+   "idea": "Gibraltar, 12 July 2016: Rodgers' first match lost 1–0; eight days later 3–0 in six minutes.",
+   "claim_ids": [
+    "w-lincoln",
+    "celtic:a-m-2016-07-12-l-red-imps-celtic",
+    "celtic:a-m-2016-07-20-celtic-l-red-imps"
+   ],
+   "narration": "Lost to a policeman. Brendan Rodgers' first match as Celtic manager: one nil down in Gibraltar, to a part-timer who works for the police. Eight days later, Celtic score three goals in six minutes and never look back."
+  },
+  {
+   "hook": "Ninety-two minutes.",
+   "idea": "The 2017 Scottish Cup final: 1–1 until Rogic in the 92nd minute completes the unbeaten treble.",
+   "claim_ids": [
+    "w-cup-final",
+    "celtic:m-dh-cd23ce65f7cc"
+   ],
+   "narration": "Ninety-two minutes. Forty-six domestic matches unbeaten, and the last one is level at Hampden. Then Tom Rogic clips it over the goalkeeper. Celtic two, Aberdeen one. The Invincibles."
+  }
+ ],
+ "thumbnails": [
+  {
+   "text": "Nobody Beat Them",
+   "concept": "A green and white crowd at night under floodlights, headline in Gazette type.",
+   "claim": "w-league"
+  },
+  {
+   "text": "92'",
+   "concept": "A stadium clock past ninety, a ball in the net below it.",
+   "claim": "w-cup-final"
+  },
+  {
+   "text": "Lost To A Policeman",
+   "concept": "A small foreign ground, a plastic pitch, one figure kneeling.",
+   "claim": "w-lincoln"
+  }
+ ]
+}

@@ -301,7 +301,19 @@ def _ties(ms: list[tuple[str, dict]], club: str | None, pens_of=lambda f: {}) ->
             away_us = g['club_goals'] if g.get('side') == 'away' else f['club_goals']
             away_them = g['opponent_goals'] if g.get('side') == 'home' else f['opponent_goals']
             through = None if away_us == away_them else away_us > away_them
-        out[mid] = {'first': gid, 'first_result': _r(g), 'through': through}
+        out[mid] = {'first': gid, 'first_result': _r(g), 'through': through, 'late_swing': False}
+        # the tie turned in its last minutes (Partizan at Celtic Park, 1989: 5–3 down and going out, a header in the 89th
+        # minute, through on away goals): without the club's last goal of the second leg, it would have gone out
+        late = [int(x['minute']) for x in f.get('scorers') or [] if str(x.get('minute') or '').isdigit() and int(x['minute']) >= 85]
+        if through and late:
+            g2 = {**f, 'club_goals': f['club_goals'] - 1}
+            us2 = us - 1
+            if us2 < them:
+                out[mid]['late_swing'] = True
+            elif us2 == them and EUROPE.search(str(f.get('competition') or '')) and '1965-07' <= f['date'][:7] < '2021-07':
+                a_us = g['club_goals'] if g.get('side') == 'away' else g2['club_goals']
+                a_them = g['opponent_goals'] if g.get('side') == 'home' else f['opponent_goals']
+                out[mid]['late_swing'] = a_us < a_them or (a_us == a_them)
     return out
 
 
@@ -513,6 +525,8 @@ def story(ledger: dict) -> dict:
             extra[k]['through'] = ties[mid]['through']
             if ties[mid]['first_result'] < 0 and ties[mid]['through']:
                 tags[k].add('comeback')  # lost the first leg, went through
+            if ties[mid].get('late_swing'):
+                tags[k].update({'comeback', 'late-winner'})  # going out until the last minutes, then through
         elif 'final' not in tags[k] and (f.get('title_decided') or pens.get('winner') or (
                 CUP.search(comp) and KO_STAGE.search(stage) and not LEG1.search(stage)
                 and not re.search(r'group|matchday|qualifying round \d, leg 1', stage, re.I))):

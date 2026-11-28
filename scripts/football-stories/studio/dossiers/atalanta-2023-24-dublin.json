@@ -1,0 +1,157 @@
+{
+ "club_id": "atalanta",
+ "season": "2023/24",
+ "researched": "2026-11-28",
+ "note": "The reference film for Atalanta's Europa League. The archive holds every score and scorer of the run; these claims add the final's setting, Leverkusen's unbeaten run, the club's honours before it and the Coppa Italia final a week earlier.",
+ "claims": [
+  {
+   "id": "w-final",
+   "type": "match-detail",
+   "fact": {
+    "kind": "final",
+    "date": "2024-05-22",
+    "competition": "UEFA Europa League",
+    "stage": "Final",
+    "venue": "Aviva Stadium",
+    "city": "Dublin",
+    "attendance": 47135,
+    "club": "Atalanta",
+    "opponent": "Bayer Leverkusen",
+    "score": "3–0",
+    "club_scorers": [
+     {
+      "name": "Ademola Lookman",
+      "minute": 12
+     },
+     {
+      "name": "Ademola Lookman",
+      "minute": 26
+     },
+     {
+      "name": "Ademola Lookman",
+      "minute": 75
+     }
+    ],
+    "milestone": "the first hat-trick in a Europa League final",
+    "opponent_unbeaten_run": 51,
+    "opponent_run_note": "Leverkusen had not lost in 51 matches in all competitions that season, a European record",
+    "opponent_status": "German champions",
+    "opponent_coach": "Xabi Alonso",
+    "coach": "Gian Piero Gasperini",
+    "coach_age": 66,
+    "coach_note": "the first major trophy of his career",
+    "club_note": "Atalanta's first European trophy, and the second major trophy in their history",
+    "days_after_cup_final": 7,
+    "player_of_the_match": "Ademola Lookman",
+    "third_goal": "Gianluca Scamacca played the ball wide to Lookman, who drove into the box, shifted it onto his left foot and hit the top corner",
+    "opponent_reputation": "a season of late and stoppage-time goals"
+   },
+   "sources": [
+    {
+     "title": "Atalanta 3-0 Leverkusen: Lookman treble brings UEFA Europa League glory to Bergamo — UEFA.com",
+     "url": "https://www.uefa.com/uefaeuropaleague/news/028d-1af3bf5e7e68-7d9202792002-1000/",
+     "accessed": "2026-11-28"
+    },
+    {
+     "title": "Atalanta vs Bayer Leverkusen — Sky Sports",
+     "url": "https://www.skysports.com/football/Atalanta-vs-Leverkusen/504398",
+     "accessed": "2026-11-28"
+    },
+    {
+     "title": "Atalanta 3-0 Bayer Leverkusen — Yahoo Sports",
+     "url": "https://sports.yahoo.com/atalanta-3-0-bayer-leverkusen-205758417.html",
+     "accessed": "2026-11-28"
+    },
+    {
+     "title": "Bayer Leverkusen's unbeaten run ended 3-0 by Atalanta — FOX Sports",
+     "url": "https://foxsports.com/stories/soccer/bayer-leverkusens-unbeaten-run-ended-30-by-atalanta-and-lookman-hat-trick-in-europa-league-final",
+     "accessed": "2026-11-28"
+    }
+   ],
+   "confidence": 2,
+   "status": "web",
+   "conflicts": []
+  },
+  {
+   "id": "w-1963",
+   "type": "honour",
+   "fact": {
+    "kind": "history",
+    "competition": "Coppa Italia",
+    "year": 1963,
+    "date": "1963-06-02",
+    "club": "Atalanta",
+    "note": "Atalanta's only major honour before 2024, won 3–1 against Torino with a hat-trick by Angelo Domenghini",
+    "hero": "Angelo Domenghini",
+    "score": "3–1",
+    "opponent": "Torino",
+    "years_before": 61
+   },
+   "sources": [
+    {
+     "title": "Atalanta 3-0 Leverkusen, key stats — UEFA.com",
+     "url": "https://www.uefa.com/uefaeuropaleague/news/028d-1af3bf5e7e68-7d9202792002-1000--atalanta-2-0-leverkusen-lookman-treble-brings-uefa-europ/",
+     "accessed": "2026-11-28"
+    },
+    {
+     "title": "Atalanta win Europa League, ending Leverkusen's 51-match unbeaten run — theScore",
+     "url": "https://www.thescore.com/news/2916648",
+     "accessed": "2026-11-28"
+    }
+   ],
+   "confidence": 2,
+   "status": "web",
+   "conflicts": []
+  },
+  {
+   "id": "w-cup-final",
+   "type": "match-detail",
+   "fact": {
+    "kind": "final",
+    "date": "2024-05-15",
+    "competition": "Coppa Italia",
+    "stage": "Final",
+    "club": "Atalanta",
+    "opponent": "Juventus",
+    "score": "0–1",
+    "note": "Atalanta's first final of the month, lost to Juventus"
+   },
+   "sources": [
+    {
+     "title": "Atalanta 3-0 Bayer Leverkusen — Yahoo Sports",
+     "url": "https://sports.yahoo.com/atalanta-3-0-bayer-leverkusen-205758417.html",
+     "accessed": "2026-11-28"
+    }
+   ],
+   "confidence": 2,
+   "status": "web",
+   "conflicts": []
+  },
+  {
+   "id": "w-anfield",
+   "type": "match-detail",
+   "fact": {
+    "kind": "match-detail",
+    "date": "2024-04-11",
+    "competition": "UEFA Europa League",
+    "stage": "Quarter-final, first leg",
+    "venue": "Anfield",
+    "city": "Liverpool",
+    "club": "Atalanta",
+    "opponent": "Liverpool",
+    "score": "3–0",
+    "note": "Atalanta won 3–0 at Anfield in the quarter-final first leg"
+   },
+   "sources": [
+    {
+     "title": "Bayer Leverkusen's unbeaten run ended 3-0 by Atalanta — FOX Sports",
+     "url": "https://foxsports.com/stories/soccer/bayer-leverkusens-unbeaten-run-ended-30-by-atalanta-and-lookman-hat-trick-in-europa-league-final",
+     "accessed": "2026-11-28"
+    }
+   ],
+   "confidence": 2,
+   "status": "web",
+   "conflicts": []
+  }
+ ]
+}

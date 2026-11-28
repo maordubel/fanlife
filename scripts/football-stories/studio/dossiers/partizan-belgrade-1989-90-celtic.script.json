@@ -1,0 +1,498 @@
+{
+ "director": 2,
+ "title_candidates": [
+  {
+   "title": "Celtic 5–4 Partizan: The Night the Team That Lost Went Through",
+   "angle": "search"
+  },
+  {
+   "title": "Partizan v Celtic 1989: Cup Winners' Cup, 6–6 on Aggregate",
+   "angle": "search"
+  },
+  {
+   "title": "Partizan Belgrade in Glasgow, 1989 | Nine Goals and the Away-Goals Rule",
+   "angle": "search"
+  },
+  {
+   "title": "Dziekanowski Scored Four. Partizan Still Went Through.",
+   "angle": "search"
+  },
+  {
+   "title": "Partizan Belgrade 1989: Mostar, Glasgow and the Header in the 89th Minute",
+   "angle": "search"
+  },
+  {
+   "title": "They Lost 5–4 and Celebrated on the Pitch",
+   "angle": "discovery"
+  },
+  {
+   "title": "Nine Goals, Two Minutes Left, and the Wrong Team Going Through",
+   "angle": "discovery"
+  },
+  {
+   "title": "The Craziest Away-Goals Night in European History?",
+   "angle": "discovery"
+  },
+  {
+   "title": "A Piano Concerto Was Written About This Match",
+   "angle": "discovery"
+  },
+  {
+   "title": "Six–Six: The Night Nobody in Glasgow Could Believe",
+   "angle": "discovery"
+  }
+ ],
+ "selected": 5,
+ "hook": "Two minutes left at Celtic Park, Celtic are winning five three, and Partizan Belgrade are going out of Europe.",
+ "hook_options": [
+  {
+   "text": "Two minutes left at Celtic Park, Celtic are winning five three, and Partizan Belgrade are going out of Europe. Nine goals in one night is not yet the story. One Celtic forward has already scored four of them. And the goal that decides who goes through has not been scored yet.",
+   "claim_ids": [
+    "w-glasgow",
+    "partizan-belgrade:m-uefa-1212"
+   ]
+  },
+  {
+   "text": "Partizan Belgrade lost five four at Celtic Park, and the players celebrated on the pitch while the stands went silent. Nine goals. Four from one man. And the one that decided it came two minutes from time.",
+   "claim_ids": [
+    "w-glasgow",
+    "partizan-belgrade:m-uefa-1212"
+   ]
+  },
+  {
+   "text": "Six all on aggregate. Four away goals to one. A home leg played in Mostar because of a UEFA ban. This is the strangest tie Partizan Belgrade ever won, and the remarkable thing is that they lost the second leg of it, five four, at Celtic Park.",
+   "claim_ids": [
+    "w-glasgow",
+    "w-mostar",
+    "partizan-belgrade:m-uefa-1211",
+    "partizan-belgrade:m-uefa-1212"
+   ]
+  }
+ ],
+ "chapters": [
+  {
+   "title": "Two Minutes",
+   "beats": [
+    {
+     "narration": "Two minutes left at Celtic Park, Celtic are winning five three, and Partizan Belgrade are going out of Europe. Nine goals in one night is not yet the story.",
+     "claim_ids": [
+      "w-glasgow",
+      "partizan-belgrade:m-uefa-1212"
+     ],
+     "visual": {
+      "type": "open",
+      "backdrop": "beat:common/last-minute-clock-n",
+      "headline": "Six–Six",
+      "kicker": "Partizan · Cup Winners' Cup 1989"
+     },
+     "camera": "push",
+     "sfx": "drum"
+    },
+    {
+     "narration": "One Celtic forward has already scored four of them. And the goal that decides who goes through has not been scored yet.",
+     "claim_ids": [
+      "w-glasgow",
+      "partizan-belgrade:m-uefa-1212"
+     ],
+     "visual": {
+      "type": "illustration",
+      "art": "beat:common/home-end-night-kr",
+      "caption": "Celtic Park · the second leg"
+     },
+     "mood": "tense"
+    },
+    {
+     "narration": "Partizan came to Glasgow a goal ahead. Now they are a goal short, with the clock against them and Celtic Park waiting for the final whistle.",
+     "claim_ids": [
+      "w-glasgow",
+      "partizan-belgrade:m-uefa-1211",
+      "partizan-belgrade:m-uefa-1212"
+     ],
+     "visual": {
+      "type": "turning",
+      "title": "How did it come to this?",
+      "subtitle": "Back two weeks, to Mostar",
+      "backdrop": "beat:common/tr-page-turn-b-n"
+     },
+     "camera": "pull"
+    }
+   ]
+  },
+  {
+   "title": "Mostar",
+   "beats": [
+    {
+     "narration": "The first leg is a Partizan home match, but it is not played in Belgrade. UEFA has banned their ground for one match, after crowd trouble the season before, so the tie goes south, to Mostar.",
+     "claim_ids": [
+      "w-mostar",
+      "partizan-belgrade:m-uefa-1211"
+     ],
+     "visual": {
+      "type": "fact",
+      "heading": "A home match, away from home",
+      "text": "A one-match UEFA stadium ban. The first leg goes to Mostar.",
+      "claim": "w-mostar",
+      "backdrop": "beat:common/away-bus-floodlights"
+     }
+    },
+    {
+     "narration": "What Partizan want is simple: a lead to take to Glasgow, and no goal for Celtic. Goran Milojević scores on nineteen minutes.",
+     "claim_ids": [
+      "partizan-belgrade:m-uefa-1211"
+     ],
+     "visual": {
+      "type": "goal",
+      "claim": "partizan-belgrade:m-uefa-1211",
+      "scorer": 0
+     },
+     "sfx": "roar"
+    },
+    {
+     "narration": "Then Mike Galloway scores for Celtic, and that goal will matter more than any other in this tie. An away goal.",
+     "claim_ids": [
+      "w-mostar",
+      "partizan-belgrade:m-uefa-1211"
+     ],
+     "visual": {
+      "type": "illustration",
+      "art": "beat:common/ball-in-net-kr",
+      "caption": "Mostar · the away goal"
+     },
+     "mood": "tense"
+    },
+    {
+     "narration": "Fifty-four minutes, Milan Djurdjevic. Partizan two, Celtic one.",
+     "claim_ids": [
+      "partizan-belgrade:m-uefa-1211"
+     ],
+     "visual": {
+      "type": "goal",
+      "claim": "partizan-belgrade:m-uefa-1211",
+      "scorer": 1
+     }
+    },
+    {
+     "narration": "It is a lead, but a thin one. Because of that away goal, one nil in Glasgow is enough for Celtic. Partizan will need to score there, and probably more than once. But could they?",
+     "claim_ids": [
+      "partizan-belgrade:m-uefa-1211",
+      "w-glasgow"
+     ],
+     "visual": {
+      "type": "versus",
+      "claim": "partizan-belgrade:m-uefa-1211"
+     },
+     "mood": "tense"
+    }
+   ]
+  },
+  {
+   "title": "Nine Goals",
+   "beats": [
+    {
+     "narration": "Celtic Park, the twenty-seventh of September. Eight minutes in, Budimir Vujacic scores for Partizan. Three one on aggregate, and an away goal of their own.",
+     "claim_ids": [
+      "partizan-belgrade:m-uefa-1212",
+      "w-glasgow"
+     ],
+     "visual": {
+      "type": "goal",
+      "claim": "partizan-belgrade:m-uefa-1212",
+      "scorer": 0
+     },
+     "sfx": "gasp"
+    },
+    {
+     "narration": "Then Dariusz Dziekanowski. Twenty-five minutes, one all. A minute after half-time, two one Celtic. Three all on aggregate, level on away goals.",
+     "claim_ids": [
+      "partizan-belgrade:m-uefa-1212",
+      "w-glasgow"
+     ],
+     "visual": {
+      "type": "fact",
+      "heading": "Dziekanowski · 25', 46'",
+      "text": "Celtic 2–1 Partizan. Aggregate 3–3, away goals one each.",
+      "claim": "w-glasgow",
+      "backdrop": "beat:common/header-goalmouth-kr"
+     },
+     "pace": "fast"
+    },
+    {
+     "narration": "Fifty minutes, Aleksandar Djordjevic. Two all, and Partizan are ahead again on away goals.",
+     "claim_ids": [
+      "partizan-belgrade:m-uefa-1212",
+      "w-glasgow"
+     ],
+     "visual": {
+      "type": "goal",
+      "claim": "partizan-belgrade:m-uefa-1212",
+      "scorer": 1
+     },
+     "pace": "fast"
+    },
+    {
+     "narration": "Fifty-six, Dziekanowski, his hat-trick. Three two Celtic. It does not matter: Partizan still have more away goals.",
+     "claim_ids": [
+      "partizan-belgrade:m-uefa-1212",
+      "w-glasgow"
+     ],
+     "visual": {
+      "type": "stat",
+      "value": "3",
+      "label": "Dziekanowski · hat-trick",
+      "claim": "w-glasgow",
+      "backdrop": "beat:common/celebration-pile-kr"
+     },
+     "pace": "fast"
+    },
+    {
+     "narration": "Sixty minutes, Milko Djurovski. Three all. Sixty-five, Andy Walker. Four three Celtic, and still Partizan are going through.",
+     "claim_ids": [
+      "partizan-belgrade:m-uefa-1212",
+      "w-glasgow"
+     ],
+     "visual": {
+      "type": "goal",
+      "claim": "partizan-belgrade:m-uefa-1212",
+      "scorer": 2
+     },
+     "pace": "fast",
+     "sfx": "roar"
+    },
+    {
+     "narration": "Then the eighty-first minute. Dziekanowski, his fourth. Five three. Six five on aggregate, and for the first time all night, Celtic are the team going through.",
+     "claim_ids": [
+      "partizan-belgrade:m-uefa-1212",
+      "w-glasgow"
+     ],
+     "visual": {
+      "type": "stat",
+      "value": "4",
+      "label": "Dziekanowski · goals in one night",
+      "claim": "w-glasgow",
+      "backdrop": "beat:common/terrace-full-kr"
+     },
+     "mood": "tense",
+     "sfx": "roar"
+    },
+    {
+     "narration": "Two minutes left. Can Partizan find one more?",
+     "claim_ids": [
+      "w-glasgow",
+      "partizan-belgrade:m-uefa-1212"
+     ],
+     "visual": {
+      "type": "illustration",
+      "art": "beat:common/last-minute-clock-n",
+      "caption": "Celtic 5–3 Partizan"
+     },
+     "camera": "slow",
+     "mood": "tense"
+    }
+   ]
+  },
+  {
+   "title": "Six–Six",
+   "beats": [
+    {
+     "narration": "A Celtic attack breaks down by the Partizan corner flag. The ball goes long, down the left. A cross comes in.",
+     "claim_ids": [
+      "w-glasgow"
+     ],
+     "visual": {
+      "type": "illustration",
+      "art": "beat:common/corner-flag-night",
+      "caption": "Two minutes left"
+     },
+     "mood": "tense",
+     "pace": "slow"
+    },
+    {
+     "narration": "Sladjan Šćepović heads it. The goalkeeper gets a hand to it, and it goes in. Eighty-nine minutes. Five four.",
+     "claim_ids": [
+      "partizan-belgrade:m-uefa-1212",
+      "w-glasgow"
+     ],
+     "visual": {
+      "type": "goal",
+      "claim": "partizan-belgrade:m-uefa-1212",
+      "scorer": 3
+     },
+     "mood": "joy",
+     "sfx": "roar",
+     "camera": "push"
+    },
+    {
+     "narration": "Celtic win the match, five four. It is six all on aggregate. And Partizan have four away goals to Celtic's one. Partizan are through.",
+     "claim_ids": [
+      "partizan-belgrade:m-uefa-1212",
+      "partizan-belgrade:m-uefa-1211",
+      "w-glasgow"
+     ],
+     "visual": {
+      "type": "versus",
+      "claim": "partizan-belgrade:m-uefa-1212"
+     },
+     "mood": "joy"
+    },
+    {
+     "narration": "At full time, the Celtic players stand still on the pitch, and so do the stands. The Partizan players celebrate in front of them. Nine goals, and the team that scored five is out.",
+     "claim_ids": [
+      "w-glasgow",
+      "partizan-belgrade:m-uefa-1212"
+     ],
+     "visual": {
+      "type": "illustration",
+      "art": "beat:common/final-whistle-arms-kr",
+      "caption": "Glasgow · 27 September 1989"
+     }
+    },
+    {
+     "narration": "The Partizan coach on the bench that night was Ivan Golac. Across from him, in the Celtic dugout, Billy McNeill. And where would a night like that take Partizan next?",
+     "claim_ids": [
+      "w-glasgow"
+     ],
+     "visual": {
+      "type": "fact",
+      "heading": "Aggregate 6–6",
+      "text": "Partizan through on away goals, four to one.",
+      "claim": "w-glasgow",
+      "backdrop": "beat:common/dugout-substitutes"
+     }
+    }
+   ]
+  },
+  {
+   "title": "After",
+   "beats": [
+    {
+     "narration": "Partizan went on. Groningen in the next round: a four three defeat in the Netherlands, then three one in Belgrade, with Djurovski scoring in both.",
+     "claim_ids": [
+      "partizan-belgrade:m-uefa-1766",
+      "partizan-belgrade:m-uefa-1767"
+     ],
+     "visual": {
+      "type": "form",
+      "claims": [
+       "partizan-belgrade:m-uefa-1211",
+       "partizan-belgrade:m-uefa-1212",
+       "partizan-belgrade:m-uefa-1766",
+       "partizan-belgrade:m-uefa-1767"
+      ],
+      "label": "Through twice, on the edge both times"
+     }
+    },
+    {
+     "narration": "In the quarter-final it was Dinamo Bucureşti, and it ended there, one two and nil two. Sampdoria won the cup that season.",
+     "claim_ids": [
+      "partizan-belgrade:m-uefa-2467",
+      "partizan-belgrade:m-uefa-2468",
+      "w-cup"
+     ],
+     "visual": {
+      "type": "timeline",
+      "claims": [
+       "partizan-belgrade:m-uefa-1211",
+       "partizan-belgrade:m-uefa-1212",
+       "partizan-belgrade:m-uefa-1766",
+       "partizan-belgrade:m-uefa-1767",
+       "partizan-belgrade:m-uefa-2467",
+       "partizan-belgrade:m-uefa-2468"
+      ],
+      "label": "The Cup Winners' Cup, 1989–90",
+      "backdrop": "beat:common/newspaper-stand-n"
+     }
+    },
+    {
+     "narration": "Every European match of that run is in the record. Six of them, and the one people still talk about is the one Partizan lost.",
+     "claim_ids": [
+      "partizan-belgrade:m-uefa-1212",
+      "partizan-belgrade:m-uefa-2468"
+     ],
+     "visual": {
+      "type": "record",
+      "claim": "summary:European Cup Winners' Cup"
+     }
+    },
+    {
+     "narration": "Years later, the Scottish composer James MacMillan wrote a piano concerto called The Berserking, and said it was the only one in the history of music inspired by the away-goals rule. By that night.",
+     "claim_ids": [
+      "w-berserking"
+     ],
+     "visual": {
+      "type": "fact",
+      "heading": "The Berserking",
+      "text": "A piano concerto by James MacMillan, inspired by the away-goals rule.",
+      "claim": "w-berserking",
+      "backdrop": "beat:common/old-photo-wall-kr"
+     }
+    },
+    {
+     "narration": "Five goals scored against them, and Partizan were the ones celebrating. That was the night.",
+     "claim_ids": [
+      "w-glasgow",
+      "partizan-belgrade:m-uefa-1212"
+     ],
+     "visual": {
+      "type": "illustration",
+      "art": "beat:common/celebration-pile-kr",
+      "caption": "Partizan · 1989"
+     }
+    }
+   ]
+  }
+ ],
+ "description": "Partizan Belgrade v Celtic, European Cup Winners' Cup first round, September 1989. Partizan won the first leg 2–1 in Mostar, where a UEFA stadium ban had sent them, and Mike Galloway's goal gave Celtic an away goal. In Glasgow, on 27 September, the second leg finished Celtic 5–4: Dariusz Dziekanowski scored four, Celtic led 5–3 with two minutes left, and Sladjan Šćepović's header made it 6–6 on aggregate. Partizan went through on away goals, four to one.\n\nThis film tells the tie goal by goal, with the aggregate after each one, and follows Partizan on to Groningen and the quarter-final against Dinamo Bucureşti.\n\nEvery score and every Partizan scorer is from the FAN LIFE archive; every other fact is sourced.",
+ "tags": [
+  "Partizan",
+  "Partizan Belgrade",
+  "FK Partizan",
+  "Partizan Celtic",
+  "Celtic 5-4 Partizan",
+  "Cup Winners Cup 1989",
+  "away goals rule",
+  "Dziekanowski",
+  "Celtic Park",
+  "Mostar",
+  "Yugoslav football",
+  "European football history",
+  "football documentary",
+  "Grobari"
+ ],
+ "shorts": [
+  {
+   "hook": "They lost five four.",
+   "idea": "The last two minutes at Celtic Park: 5–3, then Šćepović, 6–6, out on away goals.",
+   "claim_ids": [
+    "w-glasgow",
+    "partizan-belgrade:m-uefa-1212"
+   ],
+   "narration": "They lost five four. Partizan Belgrade, at Celtic Park, two minutes from time and going out. Then a cross from the left, and Šćepović heads it in. Six all on aggregate, four away goals to one. Partizan are through."
+  },
+  {
+   "hook": "Four goals, and still out.",
+   "idea": "Dziekanowski scores four for Celtic and they go out.",
+   "claim_ids": [
+    "w-glasgow",
+    "partizan-belgrade:m-uefa-1212"
+   ],
+   "narration": "Four goals, and still out. Dariusz Dziekanowski scored four times for Celtic against Partizan in 1989. Celtic won the match five four. And because of the away-goals rule, Partizan went through."
+  }
+ ],
+ "thumbnails": [
+  {
+   "text": "Lost 5–4. Went Through.",
+   "concept": "Black and white striped scarves held high in a silent foreign stand at night.",
+   "claim": "w-glasgow"
+  },
+  {
+   "text": "6–6",
+   "concept": "A scoreboard at night, two sixes, a ball in the net below.",
+   "claim": "w-glasgow"
+  },
+  {
+   "text": "Two Minutes Left",
+   "concept": "A stadium clock past the eighty-eighth minute, a cross in the air.",
+   "claim": "w-glasgow"
+  }
+ ]
+}

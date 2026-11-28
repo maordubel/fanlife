@@ -437,6 +437,16 @@ def split_stage(comp: str | None) -> tuple[str | None, str | None, int | None]:
     return outer, inner, None
 
 
+def _european_final(rows: list[dict]) -> bool:
+    if len(rows) < 3 or not re.search(r'uefa|europ|champions|conference|cup winners', str(rows[-1].get('competition') or ''), re.I):
+        return False
+    last, a, b = rows[-1], rows[-2], rows[-3]
+    d = str(last.get('date') or '')
+    late_may = d[5:7] == '06' or (d[5:7] == '05' and d[8:10] >= '15')
+    once = sum(1 for f in rows if f.get('opponent') == last.get('opponent')) == 1
+    return late_may and once and a.get('opponent') == b.get('opponent') and a.get('opponent') != last.get('opponent')
+
+
 def _infer_finals(claims: list[dict]) -> None:
     """A cup match with no stage, played after the club's semi-final of the same cup and the last of that cup in the
     season, is its final (the Scottish Cup final of 2017 reached the archive as plain "Scottish Cup")."""
@@ -444,6 +454,13 @@ def _infer_finals(claims: list[dict]) -> None:
     for comp in {f['competition'] for f in ms if f.get('competition')}:
         rows = sorted((f for f in ms if f['competition'] == comp), key=lambda f: f['date'])
         semi = [f for f in rows if re.search(r'semi', str(f.get('stage') or ''), re.I)]
+        last = rows[-1]
+        if not semi and not last.get('stage') and _european_final(rows):
+            # a European season reached the archive with no stages (Atalanta 2023/24): the last match, in late May, against
+            # a club met once, straight after a two-legged tie, is the final — single finals are played after the semis
+            last['stage'] = 'Final'
+            last['stage_note'] = 'inferred: a single late-May match after the two legs of the semi-final'
+            continue
         if not semi or rows[-1] in semi or rows[-1].get('stage'):
             continue
         last = rows[-1]

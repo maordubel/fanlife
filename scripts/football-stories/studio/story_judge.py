@@ -42,7 +42,7 @@ STOCK = [
 ]
 STOCK_RE = re.compile('|'.join(STOCK), re.I)
 # a club name cut to an initial: "L Red Imps", "H. Beer-Sheva", "Man City", "B. Dortmund"
-CUT_NAME = re.compile(r"\b(?:[A-Z]\.?\s(?=[A-Z][a-z])|Man (?:City|Utd|United)\b|Nott'm|M'gladbach)")
+CUT_NAME = re.compile(r"\b(?:(?![AI]\s)[A-Z]\.?\s(?=[A-Z][a-z])|Man (?:City|Utd|United)\b|Nott'm|M'gladbach)")
 TALLY = re.compile(r'\b\d+ (?:matches|games)\b[^.]{0,40}\b\d+ (?:of them )?(?:won|wins|drawn|draws|lost|defeats)\b|\bW\d+ D\d+ L\d+\b|'
                    r'\b\d+ wins?, \d+ draws?, \d+ defeats?\b', re.I)
 RESULT_ONLY = re.compile(r'^(?:[^.]{0,40}\b(?:beat|defeated|lost to|drew with|were beaten|were held|won)\b[^.]{0,40}\d+\s*[–-]\s*\d+[^.]{0,30}\.)$', re.I)
@@ -196,7 +196,7 @@ def judge(script: dict, ledger: dict) -> dict:
             fail('colour', 4, x)
     # 15 a match told without its score: a result the viewer has to guess is not a scene
     for x in ss:
-        if MATCH_VERB.search(x) and not re.search(r'\d\s*[–-]\s*\d|\b(?:nil|one|two|three|four|five|six|seven)[–-](?:nil|one|two|three|four|five|six|seven)\b', x, re.I) \
+        if MATCH_VERB.search(x) and not re.search(r'\d\s*[–-]\s*\d|\b(?:nil|one|two|three|four|five|six|seven)[\s–-]+(?:nil|one|two|three|four|five|six|seven|all)\b', x, re.I) \
                 and re.search(r'\b(?:beat|defeated|thrash\w*|dismantled|brushed aside|fell|won|lost|drew)\b', x, re.I):
             fail('scoreless', 2, x)
     score = max(0, round(100 - sum(f['cost'] for f in fails)))

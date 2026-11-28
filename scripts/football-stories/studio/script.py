@@ -882,7 +882,13 @@ def director_rules(s: dict, seq: list, ledger: dict, story: dict, kind: str, by:
         if RESULT_CUES.search(text):
             for opp, mids in matches_by_opp.items():
                 core = ' '.join(w for w in _fold(opp).split() if w not in NAME_STOP) or _fold(opp).strip()
-                if core and f' {core} ' in folded and not set(mids) & set(cited_matches):
+                # the same club under two spellings ("Juventus FC" in the league rows, "Juventus" in the cup's) is one opponent
+                same = {c for c in cited_matches if (' '.join(w for w in _fold(by[c]['fact']['opponent']).split() if w not in NAME_STOP)
+                                                     or _fold(by[c]['fact']['opponent']).strip()) == core}
+                # "Dinamo Bucureşti" named and cited is not a result against the cup's "Dinamo" (Zagreb)
+                longer = any(core != oc and f' {core} ' in f' {oc} ' and f' {oc} ' in folded
+                             for oc in (' '.join(w for w in _fold(by[c]['fact']['opponent']).split() if w not in NAME_STOP) for c in cited_matches))
+                if core and f' {core} ' in folded and not (set(mids) & set(cited_matches) or same or longer):
                     errs.append(f'{where}: [director rule 1] the narration tells a result against {opp} but the beat cites none '
                                 f'of those matches, so its score cannot be on screen')
         pairs: set = set()
