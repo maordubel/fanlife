@@ -1,5 +1,5 @@
 import {describe, expect, it} from 'vitest'
-import {FILM_IDS, FILM_OF_KEEP, FILM_RUN, FILM_WALK, filmAfter, filmCues, filmFrame, filmLength, filmWith, type FilmWorld} from '@/lib/life/hood/film'
+import {MOMENT_FILMS as FILM_IDS, FILM_IDS as ALL_FILMS, FILM_OF_KEEP, FILM_RUN, FILM_WALK, filmAfter, filmCues, filmFrame, filmLength, filmWith, type FilmWorld} from '@/lib/life/hood/film'
 import {hoodWord} from '@/lib/life/hood/words'
 import {missionById} from '@/lib/life/hood/story'
 import {initialShell, isFull, reduce, simRuns, type Shell} from '@/lib/life/hood/shell'
@@ -56,6 +56,13 @@ describe('LIFE · film moments (lib/life/hood/film.ts)', () => {
       expect(filmCues(id).every(c => c.at >= 0 && c.at < filmLength(id))).toBe(true)
     }
     expect(filmAfter('first-noise')).toBeNull()
+  })
+  it('the cold open has a picture: Dad on his step, then the boy, nobody moved, no words of its own', () => {
+    expect(ALL_FILMS).toContain('cold-open')
+    let shot = -1
+    for (let t = 0; t < 12; t += 0.1) { const f = filmFrame('cold-open', t, W, shot); shot = f.shot
+      expect([f.hero.x, f.hero.z]).toEqual([W.hero.x, W.hero.z]); expect([f.cast[0]!.x, f.cast[0]!.z]).toEqual([W.who.x, W.who.z])
+      expect(f.caption).toBeNull(); expect(f.done).toBe(false); expect(Object.values(f.cam).every(Number.isFinite)).toBe(true) }
   })
   it('the shell: a film opens over the street or from the cupboard, takes no input, and always gives the street back', () => {
     const at = (screen: Shell['screen']): Shell => ({...initialShell, screen, hasSave: true})

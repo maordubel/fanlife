@@ -44,7 +44,7 @@ export function BagScreen({w, items, cards = [], cardsAll = 0, accent, second, o
     <section className={css.lgScreen + ' ' + css.lgBagPage} data-solid="true" aria-label={w('hood.bag.title')} data-life="hood-bag">
       <div className={css.lgBar}>
         <span className={css.lgBrandMark}>{w('hood.brand')}</span>
-        <div className={css.lgTabs}><button type="button" className={css.lgTab} onClick={onTab}>{w('hood.pause.map')}</button><button type="button" className={css.lgTab} aria-current="true">{w('hood.pause.bag')}</button>{onCupboard && <button type="button" className={css.lgTab} onClick={onCupboard}>{w('hood.cup.tab')}</button>}</div>
+        <div className={css.lgTabs}><button type="button" className={css.lgTab} onClick={onTab}>{w('hood.tab.map')}</button><button type="button" className={css.lgTab} aria-current="true">{w('hood.tab.bag')}</button>{onCupboard && <button type="button" className={css.lgTab} onClick={onCupboard}>{w('hood.cup.tab')}</button>}</div>
         <button type="button" className={css.lgIconBtn} aria-label={w('hood.close')} onClick={onClose}><Icon n="close" /></button>
       </div>
       <div><p className={css.lgKicker}>{w('hood.bag.kicker')}</p><h1 className={css.lgH1}>{w('hood.bag.title')}</h1></div>

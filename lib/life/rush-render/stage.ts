@@ -985,7 +985,8 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     })
     const target = view.ending ? null : stepTarget(level, sim)
     const curStep = level.steps[sim.step]
-    beacon.visible = halo.visible = !!target && !(level.place === 'crowd' && curStep?.kind === 'goal')
+    // (no objective light in a film or across a conversation's lens: it is a game mark, and those are pictures of people)
+    beacon.visible = halo.visible = !!target && !(level.place === 'crowd' && curStep?.kind === 'goal') && !view.film && !view.hood?.talk
     if (target) {
       const bx = curStep?.kind === 'stop' ? curStep.x + 0.4 : target.x
       beacon.position.set(bx, level.place === 'flat' ? 2.1 : 13, target.z); beacon.scale.y = level.place === 'flat' ? 0.16 : 1; halo.position.set(bx, 0.04, target.z)
@@ -1014,7 +1015,8 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
         if (on) { const e = Math.min(1, k / 0.5); p.item.position.y = 0.7 + e * 1.1 + Math.max(0, k - 0.5) * 0.25; p.item.rotation.y = k * 7; p.item.scale.setScalar(0.6 + e * 0.9 - Math.max(0, k - 1) * 3) }
         return
       }
-      p.g.visible = !sim.got[i] && !hidden
+      // (a mission's thing and its light shaft are game marks: not in a film's picture)
+      p.g.visible = !sim.got[i] && !hidden && !(view.film && level.pickups[i]!.step !== null)
       if (!p.g.visible) return
       p.item.position.y = 0.55 + Math.sin(t * 2.2 + i) * 0.09; p.item.rotation.y = t * 1.6 + i
     })
@@ -1288,8 +1290,12 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
       const on = talkDir && talkFace && view.cam === 'chase' ? 1 : 0
       talkK = reduced ? on : talkK + (on - talkK) * Math.min(1, dtReal * (on ? 2.4 : 2.0))
       if (on && talkFace) {
-        const shot = talkDir!.shot ?? 'two', key = talkKey + shot
-        const hx = sim.x, hz = sim.z, d0 = Math.hypot(talkFace.x - hx, talkFace.z - hz) || 1, ax = (talkFace.x - hx) / d0, az = (talkFace.z - hz) / d0, px = az, pz = -ax
+        // (a line called from afar is never the reverse shot: the boy is not there to be looked at)
+        const farT = Math.hypot(talkFace.x - sim.x, talkFace.z - sim.z) > 3.2, shot = farT ? 'two' : talkDir!.shot ?? 'two', key = talkKey + shot + (farT ? ':far' : '')
+        // somebody calling to him from down the street (the first line of the game is Dad, eight metres off) is still a
+        // close shot of the one who speaks: the lens stands where the boy WOULD stand for a talk, on the line between them
+        const dR = Math.hypot(talkFace.x - sim.x, talkFace.z - sim.z) || 1, ax = (talkFace.x - sim.x) / dR, az = (talkFace.z - sim.z) / dR, px = az, pz = -ax
+        const farTalk = dR > 3.2, hx = farTalk ? talkFace.x - ax * 1.25 : sim.x, hz = farTalk ? talkFace.z - az * 1.25 : sim.z
         const hh = child ? 1.16 : 1.58, mx = (hx + talkFace.x) / 2, mz = (hz + talkFace.z) / 2
         if (key !== shotKey) {
           shotKey = key; occluders = null
@@ -1303,7 +1309,8 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
             if (blocked(x, cy, z, mx, (hh + talkFace!.y) / 2, mz) || blocked(x, cy, z, talkFace!.x, talkFace!.y, talkFace!.z) || blocked(x, cy, z, hx, hh, hz)) return false
             // and nothing solid right at the lens's sides (a stall or a box filling half the frame)
             for (const [ox, oz] of [[0.45, 0], [-0.45, 0], [0, 0.45], [0, -0.45]] as const) if (blocked(x + ox, cy, z + oz, talkFace!.x, talkFace!.y, talkFace!.z)) return false
-            for (let k = 0; k <= 8; k++) { const qx = x + (mx - x) * k / 8, qz = z + (mz - z) * k / 8; for (const b of level.blocks) if (qx > b.x0 - 0.45 && qx < b.x1 + 0.45 && qz > b.z0 - 0.45 && qz < b.z1 + 0.45) return false
+            // (the line to the middle of the pair, and the line to the face that speaks: a post across either is a post in the picture)
+            for (const [tx, tz] of [[mx, mz], [talkFace!.x, talkFace!.z]] as const) for (let k = 0; k <= 8; k++) { const qx = x + (tx - x) * k / 8, qz = z + (tz - z) * k / 8; for (const b of level.blocks) if (qx > b.x0 - 0.45 && qx < b.x1 + 0.45 && qz > b.z0 - 0.45 && qz < b.z1 + 0.45) return false
               // the dusk street's lamp posts (look/dusk.ts lays them every 16 m, the right side 8 m on): never a post across the lens
               if (dusk && Math.abs(Math.abs(qx) - (level.half + 1.2)) < 0.6) { const off = qx > 0 ? 8 : 0, r = ((level.bounds.z1 + 4 + off - qz) % 16 + 16) % 16; if (r < 0.7 || r > 15.3) return false } }
             return true }
@@ -1311,6 +1318,12 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
           const at = (sg: number, k: number) => shot === 'close' ? talkWant.set(talkFace!.x + ax * 0.55 * k + px * sg * 1.45 * k, talkFace!.y - 0.08, talkFace!.z + az * 0.55 * k + pz * sg * 1.45 * k) : talkWant.set(hx - ax * 1.95 * k + px * sg * 0.72, hh + 0.2, hz - az * 1.95 * k + pz * sg * 0.72)
           // the side with room: the street's side first
           const pref = Math.abs(mx + px) < Math.abs(mx - px) ? 1 : -1
+          if (farT) {
+            // called from down the street: a plain medium shot of the one who speaks, from the boy's side of him
+            for (const sg of [pref, -pref]) { talkWant.set(talkFace.x - ax * 2.6 + px * sg * 0.6, talkFace.y + 0.05, talkFace.z - az * 2.6 + pz * sg * 0.6); if (free(talkWant.x, talkWant.z)) break }
+            talkAim.set(talkFace.x, talkFace.y - 0.14, talkFace.z); talkFov = cam.aspect < 0.8 ? 46 : 40
+            talkPos.copy(talkWant); talkLook.copy(talkAim)
+          } else {
           let hit = false
           pick: for (const k of [1, 0.8, 0.62]) for (const sg of [pref, -pref]) { at(sg, k); if (free(talkWant.x, talkWant.z)) { hit = true; break pick } }
           let sideOn = false
@@ -1322,9 +1335,11 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
             if (!hit) ring: for (const r of [3.2, 2.4, 4.4]) for (let k = 0; k < 12; k++) { const an = k * Math.PI / 6; talkWant.set(mx + Math.cos(an) * r, hh + 0.4, mz + Math.sin(an) * r); if (free(talkWant.x, talkWant.z)) { hit = true; break ring } }
             if (!hit) talkWant.set(mx - Math.sign(mx || 1) * 3.2, hh + 0.4, mz + 0.9)
           }
-          if (sideOn) { talkAim.set(mx, (hh + talkFace.y) / 2, mz); talkFov = 54 }
+          // from the side the lens aims between them; an upright phone, or a line called from afar, leans it to the one who speaks
+          if (sideOn) { const q = farT ? 1 : cam.aspect < 0.8 ? 0.8 : 0.5; talkAim.set(hx + (talkFace.x - hx) * q, (hh + talkFace.y) / 2 + (farT ? 0.15 : 0), hz + (talkFace.z - hz) * q); talkFov = farT ? 46 : 54 }
           else if (shot === 'close') talkAim.set(hx + ax * 0.22, hh - 0.1, hz + az * 0.22); else talkAim.set(hx + (talkFace.x - hx) * 0.82, talkFace.y * 0.72 + hh * 0.28, hz + (talkFace.z - hz) * 0.82)
           talkPos.copy(talkWant); talkLook.copy(talkAim)
+          }
         }
         talkLight.position.set(mx + (talkPos.x - mx) * 0.45, troupe ? talkFace.y + 0.35 : 2.3, mz + (talkPos.z - mz) * 0.45)
       }

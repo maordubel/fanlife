@@ -17,7 +17,7 @@ export function Cupboard({w, c, crest, art, links, onBuy, onFilm, onClose, onTab
     <section className={css.lgScreen + ' ' + css.lgCup} data-solid="true" aria-label={w('hood.cup.title')} data-life="hood-cupboard">
       <div className={css.lgBar}>
         <span className={css.lgBrandMark}>{w('hood.brand')}</span>
-        <div className={css.lgTabs}><button type="button" className={css.lgTab} onClick={() => onTab('map')}>{w('hood.pause.map')}</button><button type="button" className={css.lgTab} onClick={() => onTab('bag')}>{w('hood.pause.bag')}</button><button type="button" className={css.lgTab} aria-current="true">{w('hood.cup.tab')}</button></div>
+        <div className={css.lgTabs}><button type="button" className={css.lgTab} onClick={() => onTab('map')}>{w('hood.tab.map')}</button><button type="button" className={css.lgTab} onClick={() => onTab('bag')}>{w('hood.tab.bag')}</button><button type="button" className={css.lgTab} aria-current="true">{w('hood.cup.tab')}</button></div>
         <button type="button" className={css.lgIconBtn} aria-label={w('hood.close')} onClick={onClose}><Icon n="close" /></button>
       </div>
       <header className={css.lgCupHead}>

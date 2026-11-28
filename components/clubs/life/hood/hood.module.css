@@ -689,3 +689,18 @@
 .lgSlipDeep { display: inline-flex; align-items: center; gap: 6px; color: var(--lg-navy); font-size: .875rem; font-weight: 600; }
 .lgSlipDeep svg { inline-size: 12px; block-size: 12px; }
 @media (min-width: 900px) { .lgSlipPaper { margin-block-start: 3vh; padding: 28px 28px 30px; } .lgSlipOpts { grid-template-columns: 1fr 1fr; } .lgSlipQ { font-size: 1.25rem; } }
+
+/* ───────── polish round (28.11.2026) ───────── */
+/* the objective's kicker is read at a glance in daylight: cream on the glass, the club's colour only as a mark beside it */
+.lgObj small { color: var(--lg-cream-dim); padding-inline-start: 10px; position: relative; }
+.lgObj small::before { content: ''; position: absolute; inset-inline-start: 0; inset-block-start: 50%; inline-size: 5px; block-size: 5px; margin-block-start: -3px; border-radius: 50%; background: var(--lg-accent); }
+/* a speaker with no painted face is the person in the picture: no stand-in doll on the card */
+.lgPortrait2[data-face='false'] { display: none; }
+/* the three tabs stay on one line on the narrowest phone */
+.lgTab { white-space: nowrap; padding-inline: 10px; }
+.lgCardsHead b { min-inline-size: 0; }
+.lgCardsLink { white-space: nowrap; flex: none; min-block-size: 44px; }
+/* the cupboard is a pause door too, and the map's chips never sit on a place name */
+.lgBrandMark { white-space: nowrap; }
+/* the map's places wrap onto a second line: never a row that slides sideways */
+.lgMapChips { flex-wrap: wrap; overflow-x: visible; scroll-snap-type: none; }
