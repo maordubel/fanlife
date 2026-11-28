@@ -408,7 +408,7 @@ def _length_only(err: str, lo: int, hi: int) -> bool:
     return bool(m) and lo * 0.78 <= int(m.group(1)) <= hi * 1.25
 
 
-def autofix(s: dict, errs: list[str], ledger: dict) -> dict | None:
+def autofix(s: dict, errs: list[str], ledger: dict, bridges: bool = False) -> dict | None:
     """What can be repaired without the model, never by inventing: an optional device that failed its check is
     dropped (a slug, a motif, a trailer line); a form/run card is put in date order without repeats. Returns a fixed
     copy, or None when nothing applies."""
@@ -452,6 +452,50 @@ def autofix(s: dict, errs: list[str], ledger: dict) -> dict | None:
             changed = True
     if any(e.startswith('"motif"') for e in errs) and 'motif' in t:
         t.pop('motif'); changed = True
+    # 28.11.2026 (the script lab, Celtic 2016/17: all three model scripts failed on mechanics and the house wrote the
+    # film) — the mechanical misses are repaired here, never by inventing a fact
+    by = {c['id']: c.get('fact') or {} for c in ledger.get('claims') or []}
+    chs = t.get('chapters') or []
+    for e in errs:
+        m5 = re.match(r'Chapter (\d+): \[director rule 5\]', e)
+        if bridges and m5 and int(m5.group(1)) < len(chs):   # a bridge is a new sentence: never inside salvage, which only removes
+            ci = int(m5.group(1)) - 1
+            nxt = next((i for b in chs[ci + 1].get('beats') or [] for i in (b.get('claim_ids') or []) if (by.get(i) or {}).get('kind') == 'match'), None)
+            last = (chs[ci].get('beats') or [{}])[-1]
+            if isinstance(last.get('narration'), str):
+                last['narration'] = last['narration'].rstrip() + (f' Next came {by[nxt]["opponent"]}.' if nxt else ' Then came the next test.')
+                if nxt:
+                    last['claim_ids'] = list(dict.fromkeys([*(last.get('claim_ids') or []), nxt]))
+                changed = True
+        m4 = re.match(r'Chapter (\d+) beat (\d+): \[director rule 4\] a third "(\w+)" in a row', e)
+        if m4:
+            ci, bi = int(m4.group(1)) - 1, int(m4.group(2)) - 1
+            if ci < len(chs) and bi < len(chs[ci].get('beats') or []):
+                b = chs[ci]['beats'][bi]
+                mid = next((i for i in b.get('claim_ids') or [] if (by.get(i) or {}).get('kind') == 'match'), None)
+                if mid and m4.group(3) != 'matchday':
+                    b['visual'] = {'type': 'matchday', 'claim': mid}
+                    changed = True
+                elif m4.group(3) != 'illustration':
+                    b['visual'] = {'type': 'illustration', 'art': 'terrace-crowd', 'caption': ''}
+                    changed = True
+        ms = re.match(r'Chapter (\d+) beat (\d+): a stat value must be a number', e)
+        if ms:
+            ci, bi = int(ms.group(1)) - 1, int(ms.group(2)) - 1
+            if ci < len(chs) and bi < len(chs[ci].get('beats') or []):
+                chs[ci]['beats'][bi]['visual'] = {'type': 'illustration', 'art': 'paper', 'caption': ''}
+                changed = True
+    if any(e.startswith('Description must be') for e in errs):
+        d = str(t.get('description') or '').strip()
+        if len(d) < 200:   # completed from the film's own title, opening and chapters — words the film already says
+            from .script import selected_title
+            try:
+                title = selected_title(t)
+            except Exception:  # noqa: BLE001
+                title = ''
+            parts = [d, str(t.get('hook') or ''), 'Chapters: ' + ' · '.join(str(c.get('title') or '') for c in chs if c.get('title'))]
+            t['description'] = (' '.join(x for x in [title + '.' if title and title not in d else '', *parts] if x).strip())[:3500]
+            changed = len(t['description']) >= 200 or changed
     if any(e.startswith('Use hook option 1 verbatim') for e in errs):
         # The narration is already evidence-checked beat by beat. Derive the review card from it.
         previous_errors = {e for e in hook_option_errors(t, ledger) if not e.startswith('Use hook option 1 verbatim')}
@@ -853,12 +897,18 @@ def write_script(brief: dict, ledger: dict, cache_dir: Path, log, angle: tuple[s
             script = repair(normalize(parse_json(reply['text']), ledger.get('owner_name_aliases') or {}))
             errs = check(script)
             if errs:
-                fixed = autofix(script, errs, ledger)
+                fixed = autofix(script, errs, ledger, bridges=True)
                 if fixed is not None:
                     errs2 = check(fixed)
                     if len(errs2) < len(errs):
                         log(f'Writer: fixed {len(errs) - len(errs2)} problem(s) without asking again')
                         script, errs = fixed, errs2
+            # a film within 15% of its length is accepted at once at the length it carries (28.11.2026: a script 8% short
+            # was sent back four times, and the house wrote the film)
+            close = lambda e: bool(re.match(r'Narration is (\d+) words', e)) and lo * 0.85 <= int(re.match(r'Narration is (\d+)', e).group(1)) <= hi * 1.15  # noqa: E731
+            if errs and all(close(e) for e in errs):
+                log(f'Writer: accepted at {errs[0]} — the film runs that much longer or shorter')
+                errs, took = [], salvaging.fit_minutes(script, minutes)
             if errs and attempt == ATTEMPTS - 1 and all(_length_only(e, lo, hi) for e in errs):
                 log(f'Writer: accepted at {errs[0]} — the film runs that much longer or shorter')
                 errs, took = [], salvaging.fit_minutes(script, minutes)
