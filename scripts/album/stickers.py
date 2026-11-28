@@ -567,6 +567,8 @@ def main():
                                            'frame': frame if src else None, 'qid': qid, 'source': src, 'traits': traits, 'file': f'/album/stickers/{club}/{st["slot"]}.webp'}
                 done += 1
                 print(sid, 'photo' if src else 'silhouette', st['name'], flush=True)
+                if done % 20 == 0:   # a long run keeps what it pressed even if the runner stops
+                    LEDGER.write_text(json.dumps(ledger, ensure_ascii=False, indent=1) + '\n')
                 time.sleep(0.4)
         br.close()
     ledger['stickers'] = dict(sorted(ledger['stickers'].items(), key=lambda kv: (kv[0].split(':')[0], int(kv[0].split(':')[1]))))

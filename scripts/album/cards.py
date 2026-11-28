@@ -123,7 +123,7 @@ def head_cut(card, session):
     head = Image.new('L', im.size, 0)
     ImageDraw.Draw(head).ellipse((cx - fw * .78, fy - fh * .75, cx + fw * .78, fy + fh * 1.12), fill=255)
     lower = Image.new('L', im.size, 0)
-    ImageDraw.Draw(lower).rectangle((0, ear + fh * .1, im.width, im.height), fill=255)
+    ImageDraw.Draw(lower).rectangle((0, min(ear + fh * .1, im.height), im.width, im.height), fill=255)
     inside = Image.new('L', im.size, 0)
     jc = [(cx + (x - cx) * 1.14, y + fh * .025) for x, y in jaw]   # a little outside the fitted jawline: never a bitten cheek
     ImageDraw.Draw(inside).polygon(jc + [(jc[-1][0] + fw * .1, ear - fh * .1), (jc[0][0] - fw * .1, ear - fh * .1)], fill=255)
@@ -251,6 +251,15 @@ def collar_shadow(size, f, top):
 
 
 def dressed(card, kit, pg, session):
+    """the safe door to _dressed: a picture that breaks the cut is skipped and reported, never the whole run"""
+    try:
+        return _dressed(card, kit, pg, session)
+    except Exception as e:  # noqa: BLE001
+        print('  dress failed:', str(e)[:160], flush=True)
+        return None
+
+
+def _dressed(card, kit, pg, session):
     """the card's head on his club's shirt, his neck running into the collar, painted and contoured like every album
     face: (RGBA, face box) or None"""
     import numpy as np
@@ -295,7 +304,7 @@ def dressed(card, kit, pg, session):
     canvas.alpha_composite(dark)
     # 5 his real head and neck on top, never below the collar's front edge
     clip = Image.new('L', head.size, 255)
-    ImageDraw.Draw(clip).rectangle((0, foot - fh * .02, head.width, head.height), fill=0)
+    ImageDraw.Draw(clip).rectangle((0, min(foot - fh * .02, head.height), head.width, head.height), fill=0)
     clip = clip.filter(ImageFilter.GaussianBlur(fh * .03))
     hd = head.copy(); hd.putalpha(ImageChops.multiply(head.split()[3], clip))
     canvas.alpha_composite(hd)
