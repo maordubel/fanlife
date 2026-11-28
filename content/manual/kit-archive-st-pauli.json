@@ -2841,11 +2841,12 @@
     "trimHex": "#ffffff",
     "bands": true
    },
-   "maker": null,
+   "maker": "Do You Football",
    "sponsor": "Ein Platz an der Sonne",
    "shortsSponsor": null,
    "sources": [
-    "cof-st-pauli-p1"
+    "cof-st-pauli-p1",
+    "st-pauli-wiki-kit-supply"
    ],
    "evidence": [
     {
@@ -2894,11 +2895,12 @@
     "trimHex": "#694946",
     "bands": true
    },
-   "maker": null,
+   "maker": "Do You Football",
    "sponsor": "Ein Platz an der Sonne",
    "shortsSponsor": null,
    "sources": [
-    "cof-st-pauli-p1"
+    "cof-st-pauli-p1",
+    "st-pauli-wiki-kit-supply"
    ],
    "evidence": [
     {
@@ -2998,11 +3000,12 @@
     "trimHex": "#db1a21",
     "bands": true
    },
-   "maker": null,
+   "maker": "Do You Football",
    "sponsor": "Ein Platz an der Sonne",
    "shortsSponsor": null,
    "sources": [
-    "cof-st-pauli-p1"
+    "cof-st-pauli-p1",
+    "st-pauli-wiki-kit-supply"
    ],
    "evidence": [
     {
@@ -3049,11 +3052,12 @@
     "trimHex": null,
     "bands": false
    },
-   "maker": null,
+   "maker": "Do You Football",
    "sponsor": "Ein Platz an der Sonne",
    "shortsSponsor": null,
    "sources": [
-    "cof-st-pauli-p1"
+    "cof-st-pauli-p1",
+    "st-pauli-wiki-kit-supply"
    ],
    "evidence": [
     {
@@ -3100,11 +3104,12 @@
     "trimHex": null,
     "bands": false
    },
-   "maker": null,
+   "maker": "Do You Football",
    "sponsor": "Ein Platz an der Sonne",
    "shortsSponsor": null,
    "sources": [
-    "cof-st-pauli-p1"
+    "cof-st-pauli-p1",
+    "st-pauli-wiki-kit-supply"
    ],
    "evidence": [
     {
@@ -3179,11 +3184,12 @@
     "trimHex": null,
     "bands": false
    },
-   "maker": null,
+   "maker": "Do You Football",
    "sponsor": "Ein Platz an der Sonne",
    "shortsSponsor": null,
    "sources": [
-    "cof-st-pauli-p1"
+    "cof-st-pauli-p1",
+    "st-pauli-wiki-kit-supply"
    ],
    "evidence": [
     {
@@ -3230,11 +3236,12 @@
     "trimHex": null,
     "bands": false
    },
-   "maker": null,
+   "maker": "Do You Football",
    "sponsor": "congstar",
    "shortsSponsor": null,
    "sources": [
-    "cof-st-pauli-p1"
+    "cof-st-pauli-p1",
+    "st-pauli-wiki-kit-supply"
    ],
    "evidence": [
     {
@@ -3281,11 +3288,12 @@
     "trimHex": null,
     "bands": false
    },
-   "maker": null,
+   "maker": "Do You Football",
    "sponsor": "congstar",
    "shortsSponsor": null,
    "sources": [
-    "cof-st-pauli-p1"
+    "cof-st-pauli-p1",
+    "st-pauli-wiki-kit-supply"
    ],
    "evidence": [
     {
@@ -3588,11 +3596,12 @@
    },
    "shorts": null,
    "socks": null,
-   "maker": null,
+   "maker": "Reusch",
    "sponsor": "Böklunder",
    "shortsSponsor": null,
    "sources": [
-    "photo-shop"
+    "photo-shop",
+    "st-pauli-wiki-kit-supply"
    ],
    "evidence": [
     {
@@ -3675,10 +3684,11 @@
    "shorts": null,
    "socks": null,
    "maker": "Puma",
-   "sponsor": null,
+   "sponsor": "Jack Daniel's",
    "shortsSponsor": null,
    "sources": [
-    "photo-shop"
+    "photo-shop",
+    "st-pauli-wiki-kit-supply"
    ],
    "evidence": [
     {
@@ -3762,11 +3772,12 @@
    },
    "shorts": null,
    "socks": null,
-   "maker": null,
+   "maker": "Do You Football",
    "sponsor": "mobilcom",
    "shortsSponsor": null,
    "sources": [
-    "photo-shop"
+    "photo-shop",
+    "st-pauli-wiki-kit-supply"
    ],
    "evidence": [
     {
