@@ -35,7 +35,7 @@ function PlaceArt({id}: {id: PlaceId}) {
 /** a person to mark on the map: who gives the next mission (filled) or a small job (hollow) */
 export type MapGiver = {id: string; x: number; z: number; kind: 'main' | 'side'; label: string; letter: string}
 
-export function MapScreen({w, run, waypoint, wayLabel, onWaypoint, onClose, onTab, accent, mapKey, reduced, givers = [], aerial = null}: {w: W; run: HoodRun; waypoint: PlaceId | null; wayLabel: string; onWaypoint: (id: PlaceId | null) => void; onClose: () => void; onTab: () => void; accent: string; mapKey: number; reduced: boolean; givers?: MapGiver[]; aerial?: MapAerial | null}) {
+export function MapScreen({w, run, waypoint, wayLabel, onWaypoint, onClose, onTab, accent, mapKey, reduced, givers = [], aerial = null, clock}: {w: W; run: HoodRun; waypoint: PlaceId | null; wayLabel: string; onWaypoint: (id: PlaceId | null) => void; onClose: () => void; onTab: () => void; accent: string; mapKey: number; reduced: boolean; givers?: MapGiver[]; aerial?: MapAerial | null; /** the street's own clock (daylight.ts), so the map tells the same hour as the HUD */ clock?: string}) {
   const level = run.level
   const model = useMemo(() => districtModel(level, run), [level, run, mapKey])  // eslint-disable-line react-hooks/exhaustive-deps
   const [sel, setSel] = useState<PlaceId | null>(waypoint)
@@ -184,7 +184,7 @@ export function MapScreen({w, run, waypoint, wayLabel, onWaypoint, onClose, onTa
         <button type="button" className={css.lgGlass + ' ' + css.lgIconBtn} aria-label={w('hood.map.zoomout')} onClick={() => zoomBy(1 / 1.5)}><span aria-hidden="true">−</span></button>
         <button type="button" className={css.lgGlass + ' ' + css.lgIconBtn} aria-label={w('hood.map.centre')} onClick={() => setView({cx: run.sim.x, cy: run.sim.z - 14, s: Math.max(vr.current.s, 3.4)})}><Icon n="pin" /></button>
       </div>
-      <div className={css.lgMapStatus + ' ' + css.lgGlass} data-lifted={!!place}><span>{w('hood.hud.time')}<b>{clockText(run.sim.t)}</b></span><span>{w('hood.hud.waypoint')}<b>{wayLabel || '—'}</b></span></div>
+      <div className={css.lgMapStatus + ' ' + css.lgGlass} data-lifted={!!place}><span>{w('hood.hud.time')}<b>{clock ?? clockText(run.sim.t)}</b></span><span>{w('hood.hud.waypoint')}<b>{wayLabel || '—'}</b></span></div>
       <div className={css.lgSheet} data-open={!!place} aria-live="polite">
         {place && (
           <div className={css.lgSheetIn}>

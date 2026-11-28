@@ -702,3 +702,5 @@
 .lgCardsLink { white-space: nowrap; flex: none; min-block-size: 44px; }
 /* the cupboard is a pause door too, and the map's chips never sit on a place name */
 .lgBrandMark { white-space: nowrap; }
+/* the map's places wrap onto a second line: never a row that slides sideways */
+.lgMapChips { flex-wrap: wrap; overflow-x: visible; scroll-snap-type: none; }
