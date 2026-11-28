@@ -5,294 +5,20 @@
    "person_id": "pl_e70f0a00f1",
    "name": "Giorgos Giamalis",
    "code": "AEK–01",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": null,
+   "frame": "club",
    "qid": "Q14932464",
-   "source": null,
-   "traits": {
-    "skin": "#9C6745",
-    "hair": "#6B4630",
-    "hairName": "brown",
-    "length": "long",
-    "beard": false,
-    "moustache": false,
-    "measured": true,
-    "shape": [
-     [
-      -1.125,
-      -0.05975
-     ],
-     [
-      -1.1102500000000002,
-      0.26075
-     ],
-     [
-      -1.07025,
-      0.57125
-     ],
-     [
-      -1.005,
-      0.87775
-     ],
-     [
-      -0.8935,
-      1.1672500000000001
-     ],
-     [
-      -0.72475,
-      1.4412500000000001
-     ],
-     [
-      -0.519,
-      1.6815
-     ],
-     [
-      -0.28400000000000003,
-      1.8755
-     ],
-     [
-      -0.008,
-      1.932
-     ],
-     [
-      0.274,
-      1.8845
-     ],
-     [
-      0.525,
-      1.7065000000000001
-     ],
-     [
-      0.7462500000000001,
-      1.47375
-     ],
-     [
-      0.9285,
-      1.20575
-     ],
-     [
-      1.0510000000000002,
-      0.91325
-     ],
-     [
-      1.12075,
-      0.59975
-     ],
-     [
-      1.16275,
-      0.27625
-     ],
-     [
-      1.179,
-      -0.053250000000000006
-     ],
-     [
-      -0.9472499999999999,
-      -0.157
-     ],
-     [
-      -0.7902500000000001,
-      -0.29525
-     ],
-     [
-      -0.5694999999999999,
-      -0.31825000000000003
-     ],
-     [
-      -0.352,
-      -0.281
-     ],
-     [
-      -0.14475,
-      -0.19925
-     ],
-     [
-      0.12625,
-      -0.20375
-     ],
-     [
-      0.34199999999999997,
-      -0.28900000000000003
-     ],
-     [
-      0.5685,
-      -0.32875
-     ],
-     [
-      0.8007500000000001,
-      -0.29774999999999996
-     ],
-     [
-      0.96375,
-      -0.151
-     ],
-     [
-      -0.0105,
-      -0.009
-     ],
-     [
-      -0.013,
-      0.218
-     ],
-     [
-      -0.0165,
-      0.445
-     ],
-     [
-      -0.021,
-      0.68
-     ],
-     [
-      -0.255,
-      0.7645
-     ],
-     [
-      -0.14150000000000001,
-      0.8194999999999999
-     ],
-     [
-      -0.015,
-      0.862
-     ],
-     [
-      0.1145,
-      0.8205
-     ],
-     [
-      0.23299999999999998,
-      0.7675000000000001
-     ],
-     [
-      -0.6955,
-      -0.00125
-     ],
-     [
-      -0.5732499999999999,
-      -0.074
-     ],
-     [
-      -0.42325,
-      -0.0735
-     ],
-     [
-      -0.29125,
-      0.03175
-     ],
-     [
-      -0.4335,
-      0.057999999999999996
-     ],
-     [
-      -0.5842499999999999,
-      0.059
-     ],
-     [
-      0.28974999999999995,
-      0.03125
-     ],
-     [
-      0.41974999999999996,
-      -0.0745
-     ],
-     [
-      0.57375,
-      -0.076
-     ],
-     [
-      0.7024999999999999,
-      0.00025
-     ],
-     [
-      0.58475,
-      0.059
-     ],
-     [
-      0.4305,
-      0.06
-     ],
-     [
-      -0.424,
-      1.1207500000000001
-     ],
-     [
-      -0.27475000000000005,
-      1.085
-     ],
-     [
-      -0.1225,
-      1.06325
-     ],
-     [
-      -0.011,
-      1.097
-     ],
-     [
-      0.1015,
-      1.06575
-     ],
-     [
-      0.26225,
-      1.0910000000000002
-     ],
-     [
-      0.428,
-      1.1302500000000002
-     ],
-     [
-      0.26375,
-      1.298
-     ],
-     [
-      0.10875,
-      1.3682500000000002
-     ],
-     [
-      -0.012,
-      1.382
-     ],
-     [
-      -0.13224999999999998,
-      1.36475
-     ],
-     [
-      -0.27725,
-      1.2879999999999998
-     ],
-     [
-      -0.354,
-      1.13675
-     ],
-     [
-      -0.12425,
-      1.141
-     ],
-     [
-      -0.0115,
-      1.155
-     ],
-     [
-      0.10275000000000001,
-      1.1429999999999998
-     ],
-     [
-      0.358,
-      1.14425
-     ],
-     [
-      0.10350000000000001,
-      1.22
-     ],
-     [
-      -0.012,
-      1.238
-     ],
-     [
-      -0.1265,
-      1.216
-     ]
-    ]
+   "source": {
+    "file": "Giorgos_Giamalis.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Giorgos_Giamalis.jpg",
+    "author": "Unknown authorUnknown author",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "date": "1920's/1930's",
+    "via": "commons"
    },
+   "traits": null,
    "file": "/album/stickers/aek-athens/1.webp"
   },
   "aek-athens:2": {
@@ -419,294 +145,20 @@
    "person_id": "pl_54c22f8785",
    "name": "Kleanthis Maropoulos",
    "code": "AEK–08",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": null,
+   "frame": "club",
    "qid": "Q3563301",
-   "source": null,
-   "traits": {
-    "skin": "#F3D9C4",
-    "hair": "#D9D6D0",
-    "hairName": "white",
-    "length": "short",
-    "beard": false,
-    "moustache": true,
-    "measured": true,
-    "shape": [
-     [
-      -1.1975000000000002,
-      0.02675
-     ],
-     [
-      -1.18525,
-      0.3525
-     ],
-     [
-      -1.14625,
-      0.672
-     ],
-     [
-      -1.07575,
-      0.98425
-     ],
-     [
-      -0.955,
-      1.2685
-     ],
-     [
-      -0.768,
-      1.525
-     ],
-     [
-      -0.54225,
-      1.7457500000000001
-     ],
-     [
-      -0.29274999999999995,
-      1.9154999999999998
-     ],
-     [
-      -0.0055,
-      1.963
-     ],
-     [
-      0.28425,
-      1.9104999999999999
-     ],
-     [
-      0.5347500000000001,
-      1.7392500000000002
-     ],
-     [
-      0.764,
-      1.517
-     ],
-     [
-      0.949,
-      1.2594999999999998
-     ],
-     [
-      1.06925,
-      0.97675
-     ],
-     [
-      1.13875,
-      0.668
-     ],
-     [
-      1.1757499999999999,
-      0.3535
-     ],
-     [
-      1.1865,
-      0.036250000000000004
-     ],
-     [
-      -0.9524999999999999,
-      -0.12075
-     ],
-     [
-      -0.79175,
-      -0.2635
-     ],
-     [
-      -0.5702499999999999,
-      -0.31375
-     ],
-     [
-      -0.34175,
-      -0.29425
-     ],
-     [
-      -0.134,
-      -0.212
-     ],
-     [
-      0.134,
-      -0.216
-     ],
-     [
-      0.34325,
-      -0.29874999999999996
-     ],
-     [
-      0.57075,
-      -0.31525000000000003
-     ],
-     [
-      0.79325,
-      -0.2645
-     ],
-     [
-      0.9535,
-      -0.12225
-     ],
-     [
-      0.005,
-      -0.016
-     ],
-     [
-      0.004,
-      0.202
-     ],
-     [
-      0.0035,
-      0.42
-     ],
-     [
-      0.0035,
-      0.647
-     ],
-     [
-      -0.249,
-      0.7484999999999999
-     ],
-     [
-      -0.128,
-      0.803
-     ],
-     [
-      0.0025,
-      0.841
-     ],
-     [
-      0.132,
-      0.803
-     ],
-     [
-      0.251,
-      0.7495
-     ],
-     [
-      -0.703,
-      0.012750000000000001
-     ],
-     [
-      -0.57775,
-      -0.07325
-     ],
-     [
-      -0.42525,
-      -0.07575
-     ],
-     [
-      -0.284,
-      0.03275
-     ],
-     [
-      -0.42925,
-      0.0495
-     ],
-     [
-      -0.5807499999999999,
-      0.054
-     ],
-     [
-      0.284,
-      0.03225
-     ],
-     [
-      0.42574999999999996,
-      -0.07525
-     ],
-     [
-      0.5772499999999999,
-      -0.07375
-     ],
-     [
-      0.699,
-      0.01225
-     ],
-     [
-      0.5822499999999999,
-      0.054
-     ],
-     [
-      0.43174999999999997,
-      0.0505
-     ],
-     [
-      -0.47024999999999995,
-      1.1182500000000002
-     ],
-     [
-      -0.303,
-      1.0505
-     ],
-     [
-      -0.1245,
-      1.02175
-     ],
-     [
-      0.0025,
-      1.051
-     ],
-     [
-      0.1315,
-      1.02125
-     ],
-     [
-      0.309,
-      1.0494999999999999
-     ],
-     [
-      0.47275,
-      1.11075
-     ],
-     [
-      0.31074999999999997,
-      1.2855
-     ],
-     [
-      0.14075,
-      1.3615
-     ],
-     [
-      0.004,
-      1.379
-     ],
-     [
-      -0.13025,
-      1.3645
-     ],
-     [
-      -0.30425,
-      1.2925
-     ],
-     [
-      -0.39925,
-      1.1292499999999999
-     ],
-     [
-      -0.12625,
-      1.10425
-     ],
-     [
-      0.0025,
-      1.115
-     ],
-     [
-      0.13275,
-      1.10275
-     ],
-     [
-      0.40175000000000005,
-      1.12375
-     ],
-     [
-      0.13624999999999998,
-      1.218
-     ],
-     [
-      0.0035,
-      1.237
-     ],
-     [
-      -0.12675,
-      1.2200000000000002
-     ]
-    ]
+   "source": {
+    "file": "AEK before 1940.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:AEK_before_1940.jpg",
+    "author": "Unknown authorUnknown author",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "date": "1939",
+    "via": "commons"
    },
+   "traits": null,
    "file": "/album/stickers/aek-athens/8.webp"
   },
   "aek-athens:9": {
@@ -2091,588 +1543,40 @@
    "person_id": "pl_650d684a5d",
    "name": "Mahmoud Mokhtar El-Tetsh",
    "code": "AHL–01",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": null,
+   "frame": "club",
    "qid": "Q2525540",
-   "source": null,
-   "traits": {
-    "skin": "#E8C2A0",
-    "hair": "#6B4630",
-    "hairName": "brown",
-    "length": "bald",
-    "beard": false,
-    "moustache": true,
-    "measured": true,
-    "shape": [
-     [
-      -1.13375,
-      -0.036250000000000004
-     ],
-     [
-      -1.12375,
-      0.28674999999999995
-     ],
-     [
-      -1.0965,
-      0.60475
-     ],
-     [
-      -1.0357500000000002,
-      0.9132500000000001
-     ],
-     [
-      -0.913,
-      1.20275
-     ],
-     [
-      -0.7315,
-      1.4612500000000002
-     ],
-     [
-      -0.5137499999999999,
-      1.68125
-     ],
-     [
-      -0.27575,
-      1.8679999999999999
-     ],
-     [
-      0.0015,
-      1.922
-     ],
-     [
-      0.28725,
-      1.87
-     ],
-     [
-      0.53925,
-      1.68975
-     ],
-     [
-      0.7725,
-      1.4757500000000001
-     ],
-     [
-      0.9610000000000001,
-      1.21625
-     ],
-     [
-      1.08725,
-      0.9237500000000001
-     ],
-     [
-      1.1495,
-      0.61225
-     ],
-     [
-      1.17725,
-      0.28825
-     ],
-     [
-      1.1892500000000001,
-      -0.042749999999999996
-     ],
-     [
-      -0.9492499999999999,
-      -0.10625
-     ],
-     [
-      -0.8122499999999999,
-      -0.2705
-     ],
-     [
-      -0.58575,
-      -0.3095
-     ],
-     [
-      -0.361,
-      -0.2585
-     ],
-     [
-      -0.14875,
-      -0.1735
-     ],
-     [
-      0.13225,
-      -0.1785
-     ],
-     [
-      0.347,
-      -0.2655
-     ],
-     [
-      0.57925,
-      -0.3105
-     ],
-     [
-      0.8107500000000001,
-      -0.2655
-     ],
-     [
-      0.96175,
-      -0.10475
-     ],
-     [
-      -0.01,
-      -0.009
-     ],
-     [
-      -0.012,
-      0.208
-     ],
-     [
-      -0.0145,
-      0.426
-     ],
-     [
-      -0.017,
-      0.653
-     ],
-     [
-      -0.276,
-      0.72525
-     ],
-     [
-      -0.15200000000000002,
-      0.788
-     ],
-     [
-      -0.0115,
-      0.841
-     ],
-     [
-      0.13,
-      0.788
-     ],
-     [
-      0.258,
-      0.7277499999999999
-     ],
-     [
-      -0.69375,
-      0.0055
-     ],
-     [
-      -0.57525,
-      -0.04875
-     ],
-     [
-      -0.431,
-      -0.0545
-     ],
-     [
-      -0.2925,
-      0.02025
-     ],
-     [
-      -0.4325,
-      0.03725
-     ],
-     [
-      -0.5752499999999999,
-      0.04125
-     ],
-     [
-      0.2935,
-      0.02075
-     ],
-     [
-      0.429,
-      -0.0535
-     ],
-     [
-      0.57375,
-      -0.05025
-     ],
-     [
-      0.6972499999999999,
-      0.0045000000000000005
-     ],
-     [
-      0.57575,
-      0.04175
-     ],
-     [
-      0.4315,
-      0.03775
-     ],
-     [
-      -0.45225000000000004,
-      1.0775000000000001
-     ],
-     [
-      -0.297,
-      1.0394999999999999
-     ],
-     [
-      -0.135,
-      1.0195
-     ],
-     [
-      -0.0075,
-      1.052
-     ],
-     [
-      0.121,
-      1.0185
-     ],
-     [
-      0.291,
-      1.0364999999999998
-     ],
-     [
-      0.46075,
-      1.0725000000000002
-     ],
-     [
-      0.29625,
-      1.255
-     ],
-     [
-      0.13425,
-      1.332
-     ],
-     [
-      -0.004,
-      1.348
-     ],
-     [
-      -0.14075,
-      1.332
-     ],
-     [
-      -0.29674999999999996,
-      1.2570000000000001
-     ],
-     [
-      -0.38525,
-      1.09125
-     ],
-     [
-      -0.13624999999999998,
-      1.095
-     ],
-     [
-      -0.0065,
-      1.112
-     ],
-     [
-      0.12475,
-      1.095
-     ],
-     [
-      0.39175000000000004,
-      1.08575
-     ],
-     [
-      0.12825,
-      1.1835
-     ],
-     [
-      -0.005,
-      1.204
-     ],
-     [
-      -0.13674999999999998,
-      1.1824999999999999
-     ]
-    ]
+   "source": {
+    "file": "Tetch.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Tetch.jpg",
+    "author": "Unknown authorUnknown author",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "date": "",
+    "via": "commons"
    },
+   "traits": null,
    "file": "/album/stickers/al-ahly/1.webp"
   },
   "al-ahly:2": {
    "person_id": "pl_db06f0f23a",
    "name": "Saleh Selim",
    "code": "AHL–02",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": null,
+   "frame": "club",
    "qid": "Q2918972",
-   "source": null,
-   "traits": {
-    "skin": "#D7A57E",
-    "hair": "#6B4630",
-    "hairName": "brown",
-    "length": "short",
-    "beard": false,
-    "moustache": false,
-    "measured": true,
-    "shape": [
-     [
-      -1.15275,
-      -0.01175
-     ],
-     [
-      -1.133,
-      0.3075
-     ],
-     [
-      -1.0895000000000001,
-      0.6265000000000001
-     ],
-     [
-      -1.03175,
-      0.9225000000000001
-     ],
-     [
-      -0.93575,
-      1.20925
-     ],
-     [
-      -0.7685,
-      1.466
-     ],
-     [
-      -0.545,
-      1.682
-     ],
-     [
-      -0.28874999999999995,
-      1.8507500000000001
-     ],
-     [
-      -0.0025,
-      1.891
-     ],
-     [
-      0.28425,
-      1.8442500000000002
-     ],
-     [
-      0.531,
-      1.666
-     ],
-     [
-      0.7435,
-      1.45
-     ],
-     [
-      0.90725,
-      1.19375
-     ],
-     [
-      1.00125,
-      0.9095
-     ],
-     [
-      1.0545,
-      0.6154999999999999
-     ],
-     [
-      1.093,
-      0.3105
-     ],
-     [
-      1.11025,
-      0.004749999999999999
-     ],
-     [
-      -0.9724999999999999,
-      -0.137
-     ],
-     [
-      -0.8245,
-      -0.29425
-     ],
-     [
-      -0.597,
-      -0.33625000000000005
-     ],
-     [
-      -0.3665,
-      -0.29925
-     ],
-     [
-      -0.15299999999999997,
-      -0.21225
-     ],
-     [
-      0.16699999999999998,
-      -0.21275
-     ],
-     [
-      0.3755,
-      -0.29574999999999996
-     ],
-     [
-      0.599,
-      -0.33075
-     ],
-     [
-      0.8174999999999999,
-      -0.29074999999999995
-     ],
-     [
-      0.9575,
-      -0.135
-     ],
-     [
-      0.011,
-      -0.026
-     ],
-     [
-      0.012,
-      0.174
-     ],
-     [
-      0.0135,
-      0.377
-     ],
-     [
-      0.015,
-      0.587
-     ],
-     [
-      -0.21699999999999997,
-      0.73325
-     ],
-     [
-      -0.10775000000000001,
-      0.7742500000000001
-     ],
-     [
-      0.0105,
-      0.804
-     ],
-     [
-      0.12725,
-      0.77275
-     ],
-     [
-      0.23299999999999998,
-      0.72975
-     ],
-     [
-      -0.7,
-      0.0055
-     ],
-     [
-      -0.5785,
-      -0.07150000000000001
-     ],
-     [
-      -0.4225,
-      -0.07425
-     ],
-     [
-      -0.2855,
-      0.025
-     ],
-     [
-      -0.42825,
-      0.05575
-     ],
-     [
-      -0.5854999999999999,
-      0.0605
-     ],
-     [
-      0.2885,
-      0.025
-     ],
-     [
-      0.4235,
-      -0.07475
-     ],
-     [
-      0.5774999999999999,
-      -0.07050000000000001
-     ],
-     [
-      0.698,
-      0.006500000000000001
-     ],
-     [
-      0.5845,
-      0.0595
-     ],
-     [
-      0.42874999999999996,
-      0.05525
-     ],
-     [
-      -0.40625,
-      1.1454999999999997
-     ],
-     [
-      -0.25175000000000003,
-      1.072
-     ],
-     [
-      -0.10325000000000001,
-      1.028
-     ],
-     [
-      0.0075,
-      1.061
-     ],
-     [
-      0.11975,
-      1.028
-     ],
-     [
-      0.26325,
-      1.0699999999999998
-     ],
-     [
-      0.40874999999999995,
-      1.1404999999999998
-     ],
-     [
-      0.26775000000000004,
-      1.27
-     ],
-     [
-      0.129,
-      1.3195
-     ],
-     [
-      0.008,
-      1.331
-     ],
-     [
-      -0.11099999999999999,
-      1.3205
-     ],
-     [
-      -0.25725,
-      1.2759999999999998
-     ],
-     [
-      -0.33675,
-      1.1487500000000002
-     ],
-     [
-      -0.10600000000000001,
-      1.1222500000000002
-     ],
-     [
-      0.008,
-      1.135
-     ],
-     [
-      0.122,
-      1.1207500000000001
-     ],
-     [
-      0.34025000000000005,
-      1.14425
-     ],
-     [
-      0.124,
-      1.16225
-     ],
-     [
-      0.0085,
-      1.18
-     ],
-     [
-      -0.10600000000000001,
-      1.16475
-     ]
-    ]
+   "source": {
+    "file": "M H Helmy - S Selim.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:M_H_Helmy_-_S_Selim.jpg",
+    "author": "Unknown authorUnknown author",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "date": "1967",
+    "via": "commons"
    },
+   "traits": null,
    "file": "/album/stickers/al-ahly/2.webp"
   },
   "al-ahly:3": {
@@ -2721,7 +1625,7 @@
    "code": "AHL–05",
    "status": "photo",
    "portrait": null,
-   "frame": "archive",
+   "frame": "club",
    "qid": "Q5350564",
    "source": {
     "file": "Ekramy.png",
@@ -2921,7 +1825,7 @@
    "code": "AHL–15",
    "status": "photo",
    "portrait": null,
-   "frame": "archive",
+   "frame": "club",
    "qid": "Q2062107",
    "source": {
     "file": "وليد صلاح الدين.png",
@@ -2981,7 +1885,7 @@
    "code": "AHL–18",
    "status": "photo",
    "portrait": null,
-   "frame": "archive",
+   "frame": "club",
    "qid": "Q782790",
    "source": {
     "file": "سيد عبد الحفيظ.png",
@@ -3749,7 +2653,7 @@
    "code": "AHL–29",
    "status": "photo",
    "portrait": null,
-   "frame": "archive",
+   "frame": "club",
    "qid": "Q500452",
    "source": {
     "file": "Qinawy.png",
@@ -3905,7 +2809,7 @@
    "code": "ATA–01",
    "status": "photo",
    "portrait": null,
-   "frame": "archive",
+   "frame": "club",
    "qid": "Q218380",
    "source": {
     "file": "Cesare Prandelli Euro 2012 vs England.jpg",
@@ -5455,7 +4359,7 @@
    "code": "ATA–10",
    "status": "photo",
    "portrait": null,
-   "frame": "archive",
+   "frame": "club",
    "qid": "Q270890",
    "source": {
     "file": "ClaudioPaulCaniggia.jpg",
@@ -5495,7 +4399,7 @@
    "code": "ATA–12",
    "status": "photo",
    "portrait": null,
-   "frame": "archive",
+   "frame": "club",
    "qid": "Q4241246",
    "source": {
     "file": "Cristante CSKA-Roma18.jpg",
@@ -5515,7 +4419,7 @@
    "code": "ATA–13",
    "status": "photo",
    "portrait": null,
-   "frame": "archive",
+   "frame": "club",
    "qid": "Q965846",
    "source": {
     "file": "Papu Gomez 02.jpg",
@@ -5535,7 +4439,7 @@
    "code": "ATA–14",
    "status": "photo",
    "portrait": null,
-   "frame": "archive",
+   "frame": "club",
    "qid": "Q510462",
    "source": {
     "file": "Josip Ilicic 2021.jpg",
@@ -5555,7 +4459,7 @@
    "code": "ATA–15",
    "status": "photo",
    "portrait": null,
-   "frame": "archive",
+   "frame": "club",
    "qid": "Q18156147",
    "source": {
     "file": "Pierluigi Gollini 01.jpg",
@@ -5615,7 +4519,7 @@
    "code": "ATA–18",
    "status": "photo",
    "portrait": null,
-   "frame": "archive",
+   "frame": "club",
    "qid": "Q15694381",
    "source": {
     "file": "Hans Hateboer 01.jpg",
@@ -5635,7 +4539,7 @@
    "code": "ATA–19",
    "status": "photo",
    "portrait": null,
-   "frame": "archive",
+   "frame": "club",
    "qid": "Q3928977",
    "source": {
     "file": "Rafael Tolói 01.JPG",
@@ -5655,7 +4559,7 @@
    "code": "ATA–20",
    "status": "photo",
    "portrait": null,
-   "frame": "archive",
+   "frame": "club",
    "qid": "Q1032597",
    "source": {
     "file": "FWC 2018 - Round of 16 - COL v ENG - Luis Muriel.jpg",
@@ -5969,7 +4873,7 @@
    "code": "ATA–22",
    "status": "photo",
    "portrait": null,
-   "frame": "archive",
+   "frame": "club",
    "qid": "Q14625183",
    "source": {
     "file": "Mario Pasalic Croatia v Portugal 2 July 2026-023.jpg",
@@ -5989,7 +4893,7 @@
    "code": "ATA–23",
    "status": "photo",
    "portrait": null,
-   "frame": "archive",
+   "frame": "club",
    "qid": "Q6757719",
    "source": {
     "file": "Marco Sportiello (cropped).JPG",
@@ -6049,7 +4953,7 @@
    "code": "ATA–26",
    "status": "photo",
    "portrait": null,
-   "frame": "archive",
+   "frame": "club",
    "qid": "Q22237703",
    "source": {
     "file": "Scamacca (cropped).jpeg",
@@ -6089,7 +4993,7 @@
    "code": "ATA–28",
    "status": "photo",
    "portrait": null,
-   "frame": "archive",
+   "frame": "club",
    "qid": "Q64167417",
    "source": {
     "file": "Norway Italy - June 2025 A 19 (cropped).jpg",
@@ -6109,7 +5013,7 @@
    "code": "ATA–29",
    "status": "photo",
    "portrait": null,
-   "frame": "archive",
+   "frame": "club",
    "qid": "Q68607008",
    "source": {
     "file": "Charles De Ketelaere USMNT v Belgium Mar 28 2026-76 (cropped).jpg",
@@ -6189,7 +5093,7 @@
    "code": "ATA–33",
    "status": "photo",
    "portrait": null,
-   "frame": "archive",
+   "frame": "club",
    "qid": "Q64009388",
    "source": {
     "file": "1E3A0093parade des éléphants champions d'Afrique 2023 - 22.jpg",
@@ -6249,7 +5153,7 @@
    "code": "ATA–36",
    "status": "photo",
    "portrait": null,
-   "frame": "archive",
+   "frame": "club",
    "qid": "Q105127935",
    "source": {
     "file": "Sweden - Greece9 (cropped).jpg",
@@ -7347,7 +6251,7 @@
    "code": "HPT–06",
    "status": "photo",
    "portrait": null,
-   "frame": "archive",
+   "frame": "club",
    "qid": "Q2477460",
    "source": {
     "file": "Itzhak Vissoker 1970.jpg",
@@ -7367,7 +6271,7 @@
    "code": "HPT–07",
    "status": "photo",
    "portrait": null,
-   "frame": "archive",
+   "frame": "club",
    "qid": "Q373955",
    "source": {
     "file": "Alon Hazan - 1992 (cropped).jpg",
@@ -7443,7 +6347,7 @@
    "code": "HPT–11",
    "status": "photo",
    "portrait": null,
-   "frame": "archive",
+   "frame": "club",
    "qid": "Q2911684",
    "source": {
     "file": "Adoram Keisi.jpg",
@@ -7463,7 +6367,7 @@
    "code": "HPT–12",
    "status": "photo",
    "portrait": null,
-   "frame": "archive",
+   "frame": "club",
    "qid": "Q7282623",
    "source": {
     "file": "Rafi Cohen Sriker.jpg",
@@ -7503,7 +6407,7 @@
    "code": "HPT–14",
    "status": "photo",
    "portrait": null,
-   "frame": "archive",
+   "frame": "club",
    "qid": "Q2899906",
    "source": {
     "file": "MHFC-Najwan-Grayev.JPG",
@@ -7523,7 +6427,7 @@
    "code": "HPT–15",
    "status": "photo",
    "portrait": null,
-   "frame": "archive",
+   "frame": "club",
    "qid": "Q1446606",
    "source": {
     "file": "Michael Zandberg.jpg",
@@ -7583,7 +6487,7 @@
    "code": "HPT–18",
    "status": "photo",
    "portrait": null,
-   "frame": "archive",
+   "frame": "club",
    "qid": "Q2776762",
    "source": {
     "file": "Yossi Shevhon.jpg",
@@ -7623,7 +6527,7 @@
    "code": "HPT–20",
    "status": "photo",
    "portrait": null,
-   "frame": "archive",
+   "frame": "club",
    "qid": "Q2778472",
    "source": {
     "file": "Shimon Abuhatzira.jpg",
@@ -8037,7 +6941,7 @@
    "code": "HPT–27",
    "status": "photo",
    "portrait": null,
-   "frame": "archive",
+   "frame": "club",
    "qid": "Q32541163",
    "source": {
     "file": "FC Red Bull Salzburg gegen FK Austria Wien (2023-08-13) 72.jpg",
@@ -8057,7 +6961,7 @@
    "code": "HPT–28",
    "status": "photo",
    "portrait": null,
-   "frame": "archive",
+   "frame": "club",
    "qid": "Q4828470",
    "source": {
     "file": "אבי איבגי כדורגלן.jpg",
@@ -8175,20 +7079,20 @@
    "person_id": "pl_0d96b759e5",
    "name": "Oz Peretz",
    "code": "HPT–34",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": null,
+   "frame": "club",
    "qid": "Q16873275",
-   "source": null,
-   "traits": {
-    "skin": "#D7A57E",
-    "hair": "#3B2A20",
-    "hairName": "dark",
-    "length": "short",
-    "beard": false,
-    "moustache": false,
-    "measured": false
+   "source": {
+    "file": "עוץ פרץ במדי הפועל עכו - 24 בפברואר 2016.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:%D7%A2%D7%95%D7%A5_%D7%A4%D7%A8%D7%A5_%D7%91%D7%9E%D7%93%D7%99_%D7%94%D7%A4%D7%95%D7%A2%D7%9C_%D7%A2%D7%9B%D7%95_-_24_%D7%91%D7%A4%D7%91%D7%A8%D7%95%D7%90%D7%A8_2016.jpg",
+    "author": "Noam7",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "date": "2016-02-24",
+    "via": "commons"
    },
+   "traits": null,
    "file": "/album/stickers/hapoel-petah-tikva/34.webp"
   },
   "hapoel-petah-tikva:35": {
@@ -9513,7 +8417,7 @@
    "code": "MHA–01",
    "status": "photo",
    "portrait": null,
-   "frame": "archive",
+   "frame": "club",
    "qid": "Q7282623",
    "source": {
     "file": "Rafi Cohen Sriker.jpg",
@@ -9593,7 +8497,7 @@
    "code": "MHA–05",
    "status": "photo",
    "portrait": null,
-   "frame": "archive",
+   "frame": "club",
    "qid": "Q342103",
    "source": {
     "file": "MHFC-Giovanni-Ruso.jpg",
@@ -9633,7 +8537,7 @@
    "code": "MHA–07",
    "status": "photo",
    "portrait": null,
-   "frame": "archive",
+   "frame": "club",
    "qid": "Q2443694",
    "source": {
     "file": "Harazi.png",
@@ -9653,7 +8557,7 @@
    "code": "MHA–08",
    "status": "photo",
    "portrait": null,
-   "frame": "archive",
+   "frame": "club",
    "qid": "Q952054",
    "source": {
     "file": "Roberto Colautti.JPG",
@@ -9753,7 +8657,7 @@
    "code": "MHA–13",
    "status": "photo",
    "portrait": null,
-   "frame": "archive",
+   "frame": "club",
    "qid": "Q2455959",
    "source": {
     "file": "Shlomi Arbeitman BS.JPG",
@@ -9853,7 +8757,7 @@
    "code": "MHA–18",
    "status": "photo",
    "portrait": null,
-   "frame": "archive",
+   "frame": "club",
    "qid": "Q1385650",
    "source": {
     "file": "Eyal Golasa.jpg",
@@ -9893,7 +8797,7 @@
    "code": "MHA–20",
    "status": "photo",
    "portrait": null,
-   "frame": "archive",
+   "frame": "club",
    "qid": "Q964300",
    "source": {
     "file": "Lior-refaelov-1310574585.jpg",
@@ -9953,7 +8857,7 @@
    "code": "MHA–23",
    "status": "photo",
    "portrait": null,
-   "frame": "archive",
+   "frame": "club",
    "qid": "Q240528",
    "source": {
     "file": "Nikita Rukavytsya (2).JPG",
@@ -10013,7 +8917,7 @@
    "code": "MHA–26",
    "status": "photo",
    "portrait": null,
-   "frame": "archive",
+   "frame": "club",
    "qid": "Q21067416",
    "source": {
     "file": "Rafi Cohen Sriker.jpg",
@@ -10033,7 +8937,7 @@
    "code": "MHA–27",
    "status": "photo",
    "portrait": null,
-   "frame": "archive",
+   "frame": "club",
    "qid": "Q182036",
    "source": {
     "file": "GAE - NEC - 53493621503 (Tjaronn Chery).jpg",
@@ -10053,7 +8957,7 @@
    "code": "MHA–28",
    "status": "photo",
    "portrait": null,
-   "frame": "archive",
+   "frame": "club",
    "qid": "Q62116807",
    "source": {
     "file": "דולב חזיזה - Dolev Haziza.jpg",
@@ -10113,7 +9017,7 @@
    "code": "MHA–31",
    "status": "photo",
    "portrait": null,
-   "frame": "archive",
+   "frame": "club",
    "qid": "Q27914840",
    "source": {
     "file": "Sean Goldberg - שון גולדברג (cropped).jpg",
@@ -10153,7 +9057,7 @@
    "code": "MHA–33",
    "status": "photo",
    "portrait": null,
-   "frame": "archive",
+   "frame": "club",
    "qid": "Q27243375",
    "source": {
     "file": "עלי מוחמד - Ali Mohamed Muhammed Al Faz.jpg",
@@ -10487,7 +9391,7 @@
    "code": "MHA–36",
    "status": "photo",
    "portrait": null,
-   "frame": "archive",
+   "frame": "club",
    "qid": "Q15229440",
    "source": {
     "file": "Dia Saba SAM 2225-18.jpg",
@@ -11021,7 +9925,7 @@
    "code": "OLY–13",
    "status": "photo",
    "portrait": null,
-   "frame": "archive",
+   "frame": "club",
    "qid": "Q262619",
    "source": {
     "file": "Nikos Anastopoulos (1987).jpg",
@@ -11041,7 +9945,7 @@
    "code": "OLY–14",
    "status": "photo",
    "portrait": null,
-   "frame": "archive",
+   "frame": "club",
    "qid": "Q2712151",
    "source": {
     "file": "EK-kwalificatiewedstrijd Nederland tegen Griekenland a.s. woensdag Mitropoulos , Bestanddeelnr 933-9324.jpg",
@@ -11551,7 +10455,7 @@
    "code": "OLY–25",
    "status": "photo",
    "portrait": null,
-   "frame": "archive",
+   "frame": "club",
    "qid": "Q221138",
    "source": {
     "file": "Antonios Nikopolidis 2018.jpg",
@@ -11571,7 +10475,7 @@
    "code": "OLY–26",
    "status": "photo",
    "portrait": null,
-   "frame": "archive",
+   "frame": "club",
    "qid": "Q483577",
    "source": {
     "file": "Rivaldo bunyodkor 2010.jpg",
@@ -11759,7 +10663,7 @@
    "code": "OLY–36",
    "status": "photo",
    "portrait": null,
-   "frame": "archive",
+   "frame": "club",
    "qid": "Q42948040",
    "source": {
     "file": "Ayoub El Kaabi France v Morocco 9 July 2026-131.jpg",
@@ -11799,7 +10703,7 @@
    "code": "PAO–02",
    "status": "photo",
    "portrait": null,
-   "frame": "archive",
+   "frame": "club",
    "qid": "Q3514356",
    "source": {
     "file": "LoukanidisDSC12235.jpg",
@@ -12153,20 +11057,20 @@
    "person_id": "pl_2ec8854188",
    "name": "Angelos Basinas",
    "code": "PAO–20",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": null,
+   "frame": "club",
    "qid": "Q221142",
-   "source": null,
-   "traits": {
-    "skin": "#D7A57E",
-    "hair": "#3B2A20",
-    "hairName": "dark",
-    "length": "short",
-    "beard": false,
-    "moustache": false,
-    "measured": false
+   "source": {
+    "file": "Angelos Basinas (November 2020).png",
+    "page": "https://commons.wikimedia.org/wiki/File:Angelos_Basinas_(November_2020).png",
+    "author": "Gazzetta.gr",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "date": "2020-11-08",
+    "via": "commons"
    },
+   "traits": null,
    "file": "/album/stickers/panathinaikos/20.webp"
   },
   "panathinaikos:21": {
@@ -12573,7 +11477,7 @@
    "code": "PAO–28",
    "status": "photo",
    "portrait": null,
-   "frame": "archive",
+   "frame": "club",
    "qid": "Q3028176",
    "source": {
     "file": "Kourbelis.IMG 6370 (cropped).JPG",
@@ -12741,7 +11645,7 @@
    "code": "PAO–36",
    "status": "photo",
    "portrait": null,
-   "frame": "archive",
+   "frame": "club",
    "qid": "Q285518",
    "source": {
     "file": "Fica10.jpg",
@@ -13317,20 +12221,20 @@
    "person_id": "pl_f371678ccc",
    "name": "Naim Allah",
    "code": "RCA–15",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": null,
+   "frame": "club",
    "qid": null,
-   "source": null,
-   "traits": {
-    "skin": "#D7A57E",
-    "hair": "#3B2A20",
-    "hairName": "dark",
-    "length": "medium",
-    "beard": false,
-    "moustache": true,
-    "measured": false
+   "source": {
+    "file": "Hassan Hormat Allah (cropped).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Hassan_Hormat_Allah_(cropped).jpg",
+    "author": "Doha Stadium Plus Qatar",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "date": "2011-11-24 07:36:30",
+    "via": "commons"
    },
+   "traits": null,
    "file": "/album/stickers/raja-casablanca/15.webp"
   },
   "raja-casablanca:16": {
@@ -13563,7 +12467,7 @@
    "code": "RCA–27",
    "status": "photo",
    "portrait": null,
-   "frame": "archive",
+   "frame": "club",
    "qid": null,
    "source": {
     "file": "Mustapha Chadli 2012.jpg",
@@ -13601,20 +12505,20 @@
    "person_id": "pl_d107703747",
    "name": "Sami Tajeddine",
    "code": "RCA–29",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": null,
+   "frame": "club",
    "qid": "Q7409399",
-   "source": null,
-   "traits": {
-    "skin": "#D7A57E",
-    "hair": "#3B2A20",
-    "hairName": "dark",
-    "length": "short",
-    "beard": false,
-    "moustache": false,
-    "measured": false
+   "source": {
+    "file": "Sami Tajeddine 2009.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Sami_Tajeddine_2009.jpg",
+    "author": "mustapha_ennaimi",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "date": "2008-11-16 14:45",
+    "via": "commons"
    },
+   "traits": null,
    "file": "/album/stickers/raja-casablanca/29.webp"
   },
   "raja-casablanca:30": {
@@ -14477,7 +13381,7 @@
    "code": "STP–24",
    "status": "photo",
    "portrait": null,
-   "frame": "archive",
+   "frame": "club",
    "qid": "Q276731",
    "source": {
     "file": "Alexander Meier.jpg",
@@ -14549,7 +13453,7 @@
    "code": "STP–28",
    "status": "photo",
    "portrait": null,
-   "frame": "archive",
+   "frame": "club",
    "qid": "Q506532",
    "source": {
     "file": "2018-08-19 BFC Dynamo vs. 1. FC Köln (DFB-Pokal) by Sandro Halank–222.jpg",
@@ -14797,7 +13701,7 @@
    "code": "WAC–05",
    "status": "photo",
    "portrait": null,
-   "frame": "archive",
+   "frame": "club",
    "qid": "Q264657",
    "source": {
     "file": "Wydad Casablanca vs Wydad de Fes, December 13 2009-3.jpg",
@@ -15147,7 +14051,7 @@
    "code": "WAC–09",
    "status": "photo",
    "portrait": null,
-   "frame": "archive",
+   "frame": "club",
    "qid": "Q3738286",
    "source": {
     "file": "الاعب المغربي فاضل جلال.jpg",
@@ -16361,7 +15265,7 @@
    "code": "WAC–28",
    "status": "photo",
    "portrait": null,
-   "frame": "archive",
+   "frame": "club",
    "qid": "Q2875004",
    "source": {
     "file": "Ayoub Khaliqi.jpg",
@@ -16441,7 +15345,7 @@
    "code": "WAC–32",
    "status": "photo",
    "portrait": null,
-   "frame": "archive",
+   "frame": "club",
    "qid": "Q22212297",
    "source": {
     "file": "Mohamed Ounajem.jpg",
@@ -16485,7 +15389,7 @@
    "code": "WAC–34",
    "status": "photo",
    "portrait": null,
-   "frame": "archive",
+   "frame": "club",
    "qid": "Q28529932",
    "source": {
     "file": "Ahmed Reda Tagnaouti Morocco v Norway 7 June 2026-18.jpg",
@@ -16505,7 +15409,7 @@
    "code": "WAC–35",
    "status": "photo",
    "portrait": null,
-   "frame": "archive",
+   "frame": "club",
    "qid": "Q53828737",
    "source": {
     "file": "Ayoub El Amloud Persepolis.jpg",
@@ -17733,7 +16637,7 @@
    "code": "ZRI–33",
    "status": "photo",
    "portrait": null,
-   "frame": "archive",
+   "frame": "club",
    "qid": "Q123203317",
    "source": {
     "file": "Franko Sabljić 01.jpg",
