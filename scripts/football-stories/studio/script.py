@@ -55,21 +55,24 @@ PROPS = {'board_member', 'coach', 'football', 'generic_trophy', 'goal_net', 'mat
 LIBRARY_ART = {'tunnel', 'terrace-crowd', 'terrace-empty', 'supporter', 'paper'}
 
 SITE = 'fanlife.dubelteam.com'
-CTA = (f'Every match in this film is waiting in the FanLife archive, with the games, the trivia and the stories of the whole '
-       f'club. Come and play it at {SITE}. And if this story was yours too, subscribe, and the next one will find you.')
+# The two asks of every film (owner, 28.11.2026: "more fun; make them want to back us because of the love of football we
+# all share — free content, a free experience, and we need their support to keep making it better: like, follow, the
+# site"). Said by a supporter to supporters, after the film has given something, never before: no begging, no numbers,
+# no promise of a schedule. The closing one asks for the comment that picks the next film — the one ask a viewer enjoys.
+CTA = (f'That is the story. Every match in it, every shirt and every name is waiting at {SITE}, with the games and the '
+       f'archive of the whole club — all of it free. If it was your story too: like the film, subscribe, and tell us in the '
+       f'comments which match we should tell next. See you on the terrace.')
 
-# The call to follow the channel, said once in every film by a supporter to supporters. No numbers but the free ninety,
-# no promise the channel cannot keep (no schedule), no begging: an invitation onto the terrace. Picked per club and season,
-# so two films in a row do not say the same line.
+# The half-time ask, once a film, after the second chapter. Picked per club and season, so two films in a row differ.
 FOLLOW = (
-    "Quick one, before we go on. If you've ever stood in the rain for ninety minutes and called it a good day, you belong here. "
-    "Subscribe to FanLife Football Stories, and take your place on the terrace.",
-    "A word from the stands. These films are made for people who still keep the ticket stub in a drawer. If that's you, "
-    "hit subscribe. There is always room in the away end.",
-    "If your club has ever broken your heart, and you went back the next week anyway, this channel is for you. "
-    "Subscribe, switch on the bell, and come to the next match with us.",
-    "Every club has supporters who remember things no record keeps. If you're one of them, subscribe, and tell us your "
-    "season in the comments. The best stories come from the terrace.",
+    "Quick half-time word. Everything on this channel is free — the films, the archive, the games on the site. It is made "
+    "by supporters, for supporters. If you are enjoying this one, a like and a subscribe is how you buy us a pie at half-time. Right. Second half.",
+    "Half-time. No paywall, no sponsor reading a script, just football. If this film has earned it, hit like and subscribe: "
+    "it is the only season ticket we will ever ask you for. Back to the pitch.",
+    "Before the second half, one thing. We make these for the love of the game, the same as you, and every one is free. "
+    "A like tells YouTube to show it to another supporter; a subscribe brings you the next one. Now, where were we?",
+    "From one supporter to another: if you have got this far, you are one of us. Like, subscribe, and bring a mate next "
+    "time — football is better in company. On we go.",
 )
 FOLLOW_AFTER_CHAPTER = 1   # after the second chapter: the viewer has had the hook and the first act, the story is moving
 
@@ -879,7 +882,13 @@ def director_rules(s: dict, seq: list, ledger: dict, story: dict, kind: str, by:
         if RESULT_CUES.search(text):
             for opp, mids in matches_by_opp.items():
                 core = ' '.join(w for w in _fold(opp).split() if w not in NAME_STOP) or _fold(opp).strip()
-                if core and f' {core} ' in folded and not set(mids) & set(cited_matches):
+                # the same club under two spellings ("Juventus FC" in the league rows, "Juventus" in the cup's) is one opponent
+                same = {c for c in cited_matches if (' '.join(w for w in _fold(by[c]['fact']['opponent']).split() if w not in NAME_STOP)
+                                                     or _fold(by[c]['fact']['opponent']).strip()) == core}
+                # "Dinamo Bucureşti" named and cited is not a result against the cup's "Dinamo" (Zagreb)
+                longer = any(core != oc and f' {core} ' in f' {oc} ' and f' {oc} ' in folded
+                             for oc in (' '.join(w for w in _fold(by[c]['fact']['opponent']).split() if w not in NAME_STOP) for c in cited_matches))
+                if core and f' {core} ' in folded and not (set(mids) & set(cited_matches) or same or longer):
                     errs.append(f'{where}: [director rule 1] the narration tells a result against {opp} but the beat cites none '
                                 f'of those matches, so its score cannot be on screen')
         pairs: set = set()
@@ -900,6 +909,14 @@ def director_rules(s: dict, seq: list, ledger: dict, story: dict, kind: str, by:
     # no position the archive cannot prove (contract §1, rule 11): table talk needs a table claim in the beat
     for where, b, v, cites in seq:
         m = TABLE_TALK.search(b.get('narration') or '')
+        # a season-book honour of a league (studio/season_book.py) states the final position: "champions", "top of the
+        # table", "finished first" stand on it; points and another club's place still need a table claim
+        league_honour = any(c in by and by[c]['fact'].get('kind') == 'honour' and by[c]['fact'].get('row') in (None, 'league')
+                            and by[c].get('status') == 'season-book' and re.search(r'league|premiership|division|liga|serie|ligue|bundesliga|super',
+                                                                                        str(by[c]['fact'].get('competition') or ''), re.I)
+                            for c in cites)
+        if m and league_honour and not re.search(r'\bpoints?\b', m.group(0), re.I):
+            continue
         if m and not any(c in by and by[c]['fact'].get('kind') == 'table' for c in cites):
             errs.append(f'{where}: [no position] "{m.group(0)}" — the archive holds only this club\'s matches; a table, a '
                         f'place or points need a table claim cited in the beat')

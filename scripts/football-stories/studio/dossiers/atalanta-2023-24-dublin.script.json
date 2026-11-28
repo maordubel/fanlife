@@ -1,0 +1,578 @@
+{
+ "director": 2,
+ "title_candidates": [
+  {
+   "title": "Atalanta 3–0 Leverkusen: The Night Lookman Ended the 51-Match Run",
+   "angle": "search"
+  },
+  {
+   "title": "Atalanta 2023/24: The Europa League Run, Match by Match",
+   "angle": "search"
+  },
+  {
+   "title": "Europa League Final 2024: How Atalanta Beat Unbeaten Leverkusen",
+   "angle": "search"
+  },
+  {
+   "title": "Atalanta at Anfield 3–0 | The Road to Dublin",
+   "angle": "search"
+  },
+  {
+   "title": "Lookman Hat-Trick, Gasperini's First Trophy: Atalanta in Dublin",
+   "angle": "search"
+  },
+  {
+   "title": "51 Games Unbeaten. Then Bergamo Happened.",
+   "angle": "discovery"
+  },
+  {
+   "title": "They Lost a Final. Seven Days Later They Beat the Unbeatable.",
+   "angle": "discovery"
+  },
+  {
+   "title": "The Team Nobody Could Beat Met a Club With One Trophy in 61 Years",
+   "angle": "discovery"
+  },
+  {
+   "title": "Three Nil at Anfield Was Only the Beginning",
+   "angle": "discovery"
+  },
+  {
+   "title": "One Hat-Trick in 1963, Another in 2024: Atalanta's Night",
+   "angle": "discovery"
+  }
+ ],
+ "selected": 5,
+ "hook": "Fifty-one matches this season, and nobody has beaten Bayer Leverkusen.",
+ "hook_options": [
+  {
+   "text": "Fifty-one matches this season, and nobody has beaten Bayer Leverkusen. Not in Germany, not in Europe, not once. Tonight, in Dublin, it is the Europa League final, and the team standing in their way is Atalanta, a club from Bergamo that has won one major trophy in its whole history.",
+   "claim_ids": [
+    "w-final",
+    "w-1963"
+   ]
+  },
+  {
+   "text": "Seven days before the biggest night in their history, Atalanta lost a final. Then they flew to Dublin to play the one team in Europe nobody could beat. Fifty-one matches without a defeat. This is what happened.",
+   "claim_ids": [
+    "w-final",
+    "w-cup-final"
+   ]
+  },
+  {
+   "text": "A club with one major trophy in its history. A coach of sixty-six who had never won one. And across the pitch, a team unbeaten in fifty-one matches. In Dublin, one player from the left wing decided it, three times over, in one night.",
+   "claim_ids": [
+    "w-final",
+    "w-1963"
+   ]
+  }
+ ],
+ "chapters": [
+  {
+   "title": "Fifty-One",
+   "beats": [
+    {
+     "narration": "Fifty-one matches this season, and nobody has beaten Bayer Leverkusen. Not in Germany, not in Europe, not once.",
+     "claim_ids": [
+      "w-final",
+      "atalanta:a-m-2024-05-22-atalanta-leverkusen"
+     ],
+     "visual": {
+      "type": "open",
+      "backdrop": "beat:common/europe-stadium-night-n",
+      "headline": "The Night in Dublin",
+      "kicker": "Atalanta · 2023–24"
+     },
+     "camera": "push",
+     "sfx": "drum"
+    },
+    {
+     "narration": "Tonight, in Dublin, it is the Europa League final, and the team standing in their way is Atalanta, a club from Bergamo that has won one major trophy in its whole history.",
+     "claim_ids": [
+      "w-final",
+      "w-1963",
+      "atalanta:a-m-2024-05-22-atalanta-leverkusen"
+     ],
+     "visual": {
+      "type": "illustration",
+      "art": "beat:common/street-matchday-crowd-kr",
+      "caption": "Dublin · 22 May 2024"
+     }
+    },
+    {
+     "narration": "That trophy was the Coppa Italia, in 1963. Sixty-one years ago. The man on the bench tonight, Gian Piero Gasperini, is sixty-six, and he has never won a major trophy either.",
+     "claim_ids": [
+      "w-1963",
+      "w-final"
+     ],
+     "visual": {
+      "type": "stat",
+      "value": "1963",
+      "label": "Atalanta's last major trophy",
+      "claim": "w-1963",
+      "backdrop": "beat:common/old-photo-wall-kr"
+     }
+    },
+    {
+     "narration": "And seven days before Dublin, Atalanta played another final, the Coppa Italia, against Juventus. They lost it, one nil.",
+     "claim_ids": [
+      "w-final",
+      "w-cup-final",
+      "atalanta:at-hist-2024-05-15-ce42245632"
+     ],
+     "visual": {
+      "type": "versus",
+      "claim": "atalanta:at-hist-2024-05-15-ce42245632"
+     },
+     "mood": "tense",
+     "sfx": "groan"
+    },
+    {
+     "narration": "Leverkusen are the champions of Germany, coached by Xabi Alonso, and all season they have been the team that scores late. Behind in a match means nothing to them. They always come back.",
+     "claim_ids": [
+      "w-final"
+     ],
+     "visual": {
+      "type": "fact",
+      "heading": "Bayer Leverkusen · 2023–24",
+      "text": "Champions of Germany. Unbeaten in 51 matches, a European record.",
+      "claim": "w-final",
+      "backdrop": "beat:common/foreign-stadium-stands-n"
+     },
+     "mood": "tense"
+    },
+    {
+     "narration": "So how did a team that had just lost a final get here, to the night against the side nobody can beat? It started in September, in Bergamo. But who would have believed it then?",
+     "claim_ids": [
+      "w-final",
+      "w-cup-final",
+      "atalanta:a-m-2023-09-21-atalanta-rakow"
+     ],
+     "visual": {
+      "type": "turning",
+      "title": "How did they get here?",
+      "subtitle": "Back to September 2023",
+      "backdrop": "beat:common/tr-page-turn-b-n"
+     },
+     "camera": "pull"
+    }
+   ]
+  },
+  {
+   "title": "The Group",
+   "beats": [
+    {
+     "narration": "Atalanta start in the Europa League, in a group with Sporting, Sturm Graz and Raków. The aim is plain: get through, and see how far it goes.",
+     "claim_ids": [
+      "atalanta:a-m-2023-09-21-atalanta-rakow",
+      "atalanta:a-m-2023-10-05-sporting-cp-atalanta",
+      "atalanta:a-m-2023-10-26-sturm-graz-atalanta"
+     ],
+     "visual": {
+      "type": "illustration",
+      "art": "beat:common/home-end-night-kr",
+      "caption": "Bergamo · September 2023"
+     }
+    },
+    {
+     "narration": "Raków at home, two nil. Then Lisbon, and two one against Sporting: Giorgio Scalvini on thirty-three, Matteo Ruggeri on forty-three.",
+     "claim_ids": [
+      "atalanta:a-m-2023-09-21-atalanta-rakow",
+      "atalanta:a-m-2023-10-05-sporting-cp-atalanta"
+     ],
+     "visual": {
+      "type": "goal",
+      "claim": "atalanta:a-m-2023-10-05-sporting-cp-atalanta",
+      "scorer": 0
+     },
+     "camera": "drift"
+    },
+    {
+     "narration": "In Graz, Luis Muriel scores twice before half-time and Atalanta still only draw, two all. At home, Berat Djimsiti wins it one nil.",
+     "claim_ids": [
+      "atalanta:a-m-2023-10-26-sturm-graz-atalanta",
+      "atalanta:a-m-2023-11-09-atalanta-sturm-graz"
+     ],
+     "visual": {
+      "type": "versus",
+      "claim": "atalanta:a-m-2023-10-26-sturm-graz-atalanta"
+     }
+    },
+    {
+     "narration": "Sporting again, one all. Then Raków away, four nil, with Muriel scoring twice more.",
+     "claim_ids": [
+      "atalanta:a-m-2023-11-30-atalanta-sporting-cp",
+      "atalanta:a-m-2023-12-14-rakow-atalanta"
+     ],
+     "visual": {
+      "type": "versus",
+      "claim": "atalanta:a-m-2023-12-14-rakow-atalanta"
+     },
+     "sfx": "roar"
+    },
+    {
+     "narration": "Six matches, four wins, two draws, unbeaten. And when the knockout draw is made, the name that comes out is Sporting, again. Could they beat the same side twice in one season?",
+     "claim_ids": [
+      "atalanta:a-m-2023-09-21-atalanta-rakow",
+      "atalanta:a-m-2023-10-05-sporting-cp-atalanta",
+      "atalanta:a-m-2023-10-26-sturm-graz-atalanta",
+      "atalanta:a-m-2023-11-09-atalanta-sturm-graz",
+      "atalanta:a-m-2023-11-30-atalanta-sporting-cp",
+      "atalanta:a-m-2023-12-14-rakow-atalanta",
+      "atalanta:a-m-2024-03-06-sporting-cp-atalanta"
+     ],
+     "visual": {
+      "type": "form",
+      "claims": [
+       "atalanta:a-m-2023-09-21-atalanta-rakow",
+       "atalanta:a-m-2023-10-05-sporting-cp-atalanta",
+       "atalanta:a-m-2023-10-26-sturm-graz-atalanta",
+       "atalanta:a-m-2023-11-09-atalanta-sturm-graz",
+       "atalanta:a-m-2023-11-30-atalanta-sporting-cp",
+       "atalanta:a-m-2023-12-14-rakow-atalanta"
+      ],
+      "label": "The group: unbeaten in six"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Lisbon, Again",
+   "beats": [
+    {
+     "narration": "Lisbon, the sixth of March. Gianluca Scamacca scores on thirty-nine, and it ends one all.",
+     "claim_ids": [
+      "atalanta:a-m-2024-03-06-sporting-cp-atalanta"
+     ],
+     "visual": {
+      "type": "goal",
+      "claim": "atalanta:a-m-2024-03-06-sporting-cp-atalanta",
+      "scorer": 0
+     }
+    },
+    {
+     "narration": "Bergamo, a week later, and the tie is level. One minute after half-time Ademola Lookman puts Atalanta ahead. Scamacca adds the second on fifty-nine. Two one.",
+     "claim_ids": [
+      "atalanta:a-m-2024-03-14-atalanta-sporting-cp"
+     ],
+     "visual": {
+      "type": "goal",
+      "claim": "atalanta:a-m-2024-03-14-atalanta-sporting-cp",
+      "scorer": 0
+     },
+     "sfx": "roar"
+    },
+    {
+     "narration": "Through to the quarter-final, and the draw gives them Liverpool, with the first leg at Anfield. What chance do they have there?",
+     "claim_ids": [
+      "atalanta:a-m-2024-03-14-atalanta-sporting-cp",
+      "atalanta:a-m-2024-04-11-liverpool-atalanta",
+      "w-anfield"
+     ],
+     "visual": {
+      "type": "illustration",
+      "art": "beat:common/away-end-arrival-kr",
+      "caption": "The quarter-final draw"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Anfield",
+   "beats": [
+    {
+     "narration": "The eleventh of April. Liverpool at home, in Europe. Thirty-eight minutes in, Scamacca scores.",
+     "claim_ids": [
+      "atalanta:a-m-2024-04-11-liverpool-atalanta",
+      "w-anfield"
+     ],
+     "visual": {
+      "type": "versus",
+      "claim": "atalanta:a-m-2024-04-11-liverpool-atalanta"
+     },
+     "camera": "push"
+    },
+    {
+     "narration": "Sixty minutes, Scamacca again. Eighty-three, Mario Pašalić. Atalanta win three nil at Anfield.",
+     "claim_ids": [
+      "atalanta:a-m-2024-04-11-liverpool-atalanta",
+      "w-anfield"
+     ],
+     "visual": {
+      "type": "goal",
+      "claim": "atalanta:a-m-2024-04-11-liverpool-atalanta",
+      "scorer": 2
+     },
+     "sfx": "roar",
+     "mood": "joy"
+    },
+    {
+     "narration": "A week later in Bergamo, Liverpool win one nil. But it is three one on aggregate, and they are in the semi-final.",
+     "claim_ids": [
+      "atalanta:a-m-2024-04-18-atalanta-liverpool",
+      "atalanta:a-m-2024-04-11-liverpool-atalanta"
+     ],
+     "visual": {
+      "type": "versus",
+      "claim": "atalanta:a-m-2024-04-18-atalanta-liverpool"
+     },
+     "mood": "tense"
+    },
+    {
+     "narration": "Waiting there: Marseille.",
+     "claim_ids": [
+      "atalanta:a-m-2024-05-02-marseille-atalanta"
+     ],
+     "visual": {
+      "type": "illustration",
+      "art": "beat:common/foreign-stadium-stands-n",
+      "caption": "The semi-final"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Marseille",
+   "beats": [
+    {
+     "narration": "Marseille, the second of May. Scamacca again, eleven minutes in, and the first leg ends one all.",
+     "claim_ids": [
+      "atalanta:a-m-2024-05-02-marseille-atalanta"
+     ],
+     "visual": {
+      "type": "goal",
+      "claim": "atalanta:a-m-2024-05-02-marseille-atalanta",
+      "scorer": 0
+     }
+    },
+    {
+     "narration": "Bergamo, the ninth of May. Lookman on thirty. Ruggeri on fifty-two. El Bilal Touré in the ninetieth minute. Three nil.",
+     "claim_ids": [
+      "atalanta:a-m-2024-05-09-atalanta-marseille"
+     ],
+     "visual": {
+      "type": "goal",
+      "claim": "atalanta:a-m-2024-05-09-atalanta-marseille",
+      "scorer": 2
+     },
+     "sfx": "roar",
+     "mood": "joy"
+    },
+    {
+     "narration": "The Coppa Italia had been a run of its own. Milan beaten two one in January. Then a semi-final against Fiorentina lost one nil in the first leg, and won four one in the second.",
+     "claim_ids": [
+      "atalanta:at-hist-2024-01-10-d81c4a6368",
+      "atalanta:at-hist-2024-04-03-08f468ac7c",
+      "atalanta:at-hist-2024-04-24-1749a8eb29"
+     ],
+     "visual": {
+      "type": "timeline",
+      "claims": [
+       "atalanta:at-hist-2024-01-10-d81c4a6368",
+       "atalanta:at-hist-2024-04-03-08f468ac7c",
+       "atalanta:at-hist-2024-04-24-1749a8eb29",
+       "atalanta:at-hist-2024-05-15-ce42245632"
+      ],
+      "label": "The Coppa Italia",
+      "backdrop": "beat:common/newspaper-stand-n"
+     }
+    },
+    {
+     "narration": "Atalanta are in the final. And then, the week before it, the Coppa Italia final against Juventus is lost, one nil. Two finals in a month, and the first one is gone.",
+     "claim_ids": [
+      "atalanta:a-m-2024-05-09-atalanta-marseille",
+      "atalanta:at-hist-2024-05-15-ce42245632",
+      "w-cup-final",
+      "w-final"
+     ],
+     "visual": {
+      "type": "fact",
+      "heading": "Two finals, one week",
+      "text": "Coppa Italia final: Atalanta 0–1 Juventus. Seven days later, Dublin.",
+      "claim": "w-cup-final",
+      "backdrop": "beat:common/dressing-room-silence-kr"
+     },
+     "mood": "tense"
+    },
+    {
+     "narration": "Next, Dublin, and the team that has not lost all season.",
+     "claim_ids": [
+      "w-final",
+      "atalanta:a-m-2024-05-22-atalanta-leverkusen"
+     ],
+     "visual": {
+      "type": "illustration",
+      "art": "beat:common/airport-gate-kr",
+      "caption": "To Dublin"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Dublin",
+   "beats": [
+    {
+     "narration": "The twenty-second of May, the Aviva Stadium. Leverkusen, champions of Germany, fifty-one matches unbeaten, against a team that lost a final a week ago.",
+     "claim_ids": [
+      "w-final",
+      "atalanta:a-m-2024-05-22-atalanta-leverkusen"
+     ],
+     "visual": {
+      "type": "versus",
+      "claim": "atalanta:a-m-2024-05-22-atalanta-leverkusen"
+     },
+     "camera": "slow",
+     "mood": "tense"
+    },
+    {
+     "narration": "Twelve minutes. Lookman. One nil.",
+     "claim_ids": [
+      "atalanta:a-m-2024-05-22-atalanta-leverkusen",
+      "w-final"
+     ],
+     "visual": {
+      "type": "goal",
+      "claim": "atalanta:a-m-2024-05-22-atalanta-leverkusen",
+      "scorer": 0
+     },
+     "sfx": "roar"
+    },
+    {
+     "narration": "Twenty-six minutes. Lookman, again, and this time from distance, curling it past the goalkeeper.",
+     "claim_ids": [
+      "atalanta:a-m-2024-05-22-atalanta-leverkusen",
+      "w-final"
+     ],
+     "visual": {
+      "type": "goal",
+      "claim": "atalanta:a-m-2024-05-22-atalanta-leverkusen",
+      "scorer": 1
+     },
+     "sfx": "roar"
+    },
+    {
+     "narration": "This is Leverkusen, though. All season they have scored late, again and again. For an hour, Atalanta wait for it.",
+     "claim_ids": [
+      "w-final",
+      "atalanta:a-m-2024-05-22-atalanta-leverkusen"
+     ],
+     "visual": {
+      "type": "illustration",
+      "art": "beat:common/last-minute-clock-n",
+      "caption": "Waiting for Leverkusen"
+     },
+     "mood": "tense",
+     "camera": "slow"
+    },
+    {
+     "narration": "Seventy-five minutes. Scamacca lays it wide, Lookman comes inside onto his left foot and hits the top corner. Three nil. The first hat-trick ever scored in a Europa League final.",
+     "claim_ids": [
+      "atalanta:a-m-2024-05-22-atalanta-leverkusen",
+      "w-final"
+     ],
+     "visual": {
+      "type": "goal",
+      "claim": "atalanta:a-m-2024-05-22-atalanta-leverkusen",
+      "scorer": 2
+     },
+     "sfx": "roar",
+     "mood": "joy",
+     "camera": "push"
+    },
+    {
+     "narration": "Leverkusen's run ends at fifty-one. Atalanta have their first European trophy, and the second major trophy in their history. Gasperini, at sixty-six, has his first.",
+     "claim_ids": [
+      "w-final",
+      "w-1963"
+     ],
+     "visual": {
+      "type": "stat",
+      "value": "51",
+      "label": "Leverkusen's run · ended in Dublin",
+      "claim": "w-final",
+      "backdrop": "beat:common/trophy-lift-crowd-kr"
+     },
+     "mood": "joy"
+    },
+    {
+     "narration": "Thirteen European matches from September to Dublin, and the whole road is in the record: the wins, the draws, the single defeat at home to Liverpool that did not matter.",
+     "claim_ids": [
+      "atalanta:a-m-2024-05-22-atalanta-leverkusen",
+      "atalanta:a-m-2024-04-18-atalanta-liverpool"
+     ],
+     "visual": {
+      "type": "record",
+      "claim": "summary:UEFA Europa League"
+     }
+    },
+    {
+     "narration": "In 1963 the cup came to Bergamo with a hat-trick, by Angelo Domenghini. Sixty-one years later it came with another one. That was the night.",
+     "claim_ids": [
+      "w-1963",
+      "w-final"
+     ],
+     "visual": {
+      "type": "illustration",
+      "art": "beat:common/celebration-pile-kr",
+      "caption": "Dublin · 22 May 2024"
+     }
+    }
+   ]
+  }
+ ],
+ "description": "Atalanta's 2023/24 Europa League: from the group in September to the final in Dublin on 22 May 2024, where Ademola Lookman scored the first hat-trick in a Europa League final and Atalanta beat Bayer Leverkusen 3–0, ending their 51-match unbeaten run.\n\nThe road: an unbeaten group with Sporting, Sturm Graz and Raków; Sporting again in the last sixteen; 3–0 at Anfield; Marseille; and a Coppa Italia final lost to Juventus seven days before Dublin. The night gave Atalanta their first European trophy, the second major trophy in their history after the 1963 Coppa Italia, and Gian Piero Gasperini the first major trophy of his career.\n\nEvery score and scorer is from the FAN LIFE archive; every other fact is sourced.",
+ "tags": [
+  "Atalanta",
+  "Atalanta BC",
+  "Atalanta Europa League",
+  "Atalanta Leverkusen",
+  "Europa League final 2024",
+  "Ademola Lookman",
+  "Lookman hat-trick",
+  "Gasperini",
+  "Bergamo",
+  "Atalanta Liverpool",
+  "Scamacca",
+  "Leverkusen unbeaten",
+  "Serie A",
+  "football documentary",
+  "football history"
+ ],
+ "shorts": [
+  {
+   "hook": "Fifty-one unbeaten.",
+   "idea": "Dublin: Lookman 12, 26, 75 ends Leverkusen's 51-match run.",
+   "claim_ids": [
+    "w-final",
+    "atalanta:a-m-2024-05-22-atalanta-leverkusen"
+   ],
+   "narration": "Fifty-one unbeaten. Bayer Leverkusen had not lost all season, and in the Europa League final they met Atalanta. Ademola Lookman scored after twelve minutes, then twenty-six, then seventy-five. Three nil. The first hat-trick in a Europa League final."
+  },
+  {
+   "hook": "Three nil at Anfield.",
+   "idea": "The quarter-final first leg: Scamacca twice and Pašalić.",
+   "claim_ids": [
+    "atalanta:a-m-2024-04-11-liverpool-atalanta",
+    "w-anfield"
+   ],
+   "narration": "Three nil at Anfield. Liverpool were the favourites to win the Europa League. Atalanta went there in April: Scamacca scored, then scored again, then Mario Pašalić made it three. In May, Atalanta were champions."
+  }
+ ],
+ "thumbnails": [
+  {
+   "text": "The Unbeatable, Beaten",
+   "concept": "A floodlit bowl at night, black and blue flags, headline in Gazette type.",
+   "claim": "w-final"
+  },
+  {
+   "text": "51 → 0",
+   "concept": "A broken tally chalked on a dressing-room wall, the last mark crossed out.",
+   "claim": "w-final"
+  },
+  {
+   "text": "Three Nil At Anfield",
+   "concept": "A foreign stand at night, a single away scarf held high.",
+   "claim": "w-anfield"
+  }
+ ]
+}

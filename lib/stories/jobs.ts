@@ -65,9 +65,11 @@ export const REEL_MAX_BYTES=45*1024*1024
 export const FLOW_NAME=/^(clip-\d{1,2}\.mp4|still-\d{1,2}\.(jpg|png|webp))$/
 const DAY=/^\d{4}-\d{2}-\d{2}$/
 /** One line of owner notes: `quote | speaker | role | the exact words | https://…` or `press | outlet | YYYY-MM-DD | headline | https://…`. */
-export function noteLine(line:string):{kind:'quote'|'press';parts:string[];url:string}|null{
+export function noteLine(line:string):{kind:'quote'|'press'|'script';parts:string[];url:string}|null{
  const parts=line.split('|').map(x=>x.trim())
  const kind=parts[0]?.toLowerCase()
+ // `script | <name>`: the film is the studio's reference script studio/dossiers/<name>.script.json
+ if(kind==='script')return parts.length===2&&/^[a-z0-9-]{3,80}$/.test(parts[1]??'')?{kind,parts:[parts[1]!],url:''}:null
  const url=parts[parts.length-1]||''
  if((kind!=='quote'&&kind!=='press')||parts.length!==5||!/^https:\/\/\S+$/.test(url)||parts.slice(1,4).some(x=>!x))return null
  if(kind==='press'&&parts[2]!=='-'&&!DAY.test(parts[2]??''))return null

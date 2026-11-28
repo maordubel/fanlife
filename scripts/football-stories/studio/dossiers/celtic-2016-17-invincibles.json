@@ -1,0 +1,226 @@
+{
+ "club_id": "celtic",
+ "season": "2016/17",
+ "researched": "2026-11-28",
+ "note": "The reference film for the Invincibles season. Claims read from public pages on the date above, beside the archive (match rows). The archive holds the scores; these claims add what the archive does not: the scorer in Gibraltar, the finals' goals and minutes, the season's totals and records.",
+ "claims": [
+  {
+   "id": "w-lincoln",
+   "type": "match-detail",
+   "fact": {
+    "kind": "match-detail",
+    "date": "2016-07-12",
+    "competition": "UEFA Champions League",
+    "stage": "second qualifying round, first leg",
+    "club": "Celtic",
+    "opponent": "Lincoln Red Imps",
+    "score": "0–1",
+    "venue": "Victoria Stadium",
+    "city": "Gibraltar",
+    "attendance": 1632,
+    "opponent_scorer": "Lee Casciaro",
+    "minute": 48,
+    "scorer_job": "a police officer, playing part-time",
+    "surface": "an artificial pitch",
+    "manager": "Brendan Rodgers",
+    "manager_first_competitive_match": true
+   },
+   "sources": [
+    {
+     "title": "Lincoln Red Imps vs Celtic — Sky Sports",
+     "url": "https://www.skysports.com/football/lincoln-red-imps-vs-celtic/357991",
+     "accessed": "2026-11-28"
+    },
+    {
+     "title": "Mission Imp possible for victorious Lincoln — UEFA.com",
+     "url": "https://uefa.com/uefachampionsleague/news/022f-0e94948f620e-9e29d4547202-1000--mission-imp-possible-for-victorious-lincoln",
+     "accessed": "2026-11-28"
+    }
+   ],
+   "confidence": 2,
+   "status": "web",
+   "conflicts": []
+  },
+  {
+   "id": "w-rangers-hattrick",
+   "type": "match-detail",
+   "fact": {
+    "kind": "goal-detail",
+    "date": "2016-09-10",
+    "club": "Celtic",
+    "opponent": "Rangers",
+    "score": "5–1",
+    "player": "Moussa Dembélé",
+    "goals": 3,
+    "milestone": "the first Celtic hat-trick in an Old Firm match since Harry Hood in 1973"
+   },
+   "sources": [
+    {
+     "title": "2016–17 Celtic F.C. season — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/2016%E2%80%9317_Celtic_F.C._season",
+     "accessed": "2026-11-28"
+    }
+   ],
+   "confidence": 2,
+   "status": "web",
+   "conflicts": []
+  },
+  {
+   "id": "w-league-cup-final",
+   "type": "match-detail",
+   "fact": {
+    "kind": "final",
+    "date": "2016-11-27",
+    "competition": "Scottish League Cup",
+    "stage": "Final",
+    "venue": "Hampden Park",
+    "club": "Celtic",
+    "opponent": "Aberdeen",
+    "score": "3–0",
+    "club_scorers": [
+     "Tom Rogic",
+     "James Forrest",
+     "Moussa Dembélé (penalty)"
+    ],
+    "milestone": "the 100th major trophy in Celtic's history",
+    "trophy_number": 100
+   },
+   "sources": [
+    {
+     "title": "2016–17 Celtic F.C. season — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/2016%E2%80%9317_Celtic_F.C._season",
+     "accessed": "2026-11-28"
+    }
+   ],
+   "confidence": 2,
+   "status": "web",
+   "conflicts": []
+  },
+  {
+   "id": "w-cup-semi",
+   "type": "match-detail",
+   "fact": {
+    "kind": "match-detail",
+    "date": "2017-04-23",
+    "competition": "Scottish Cup",
+    "stage": "Semi-final",
+    "club": "Celtic",
+    "opponent": "Rangers",
+    "score": "2–0",
+    "note": "Celtic's first win over Rangers at this stage of the Scottish Cup since 1925",
+    "since_year": 1925
+   },
+   "sources": [
+    {
+     "title": "2017 Scottish Cup final — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/2017_Scottish_Cup_final",
+     "accessed": "2026-11-28"
+    }
+   ],
+   "confidence": 2,
+   "status": "web",
+   "conflicts": []
+  },
+  {
+   "id": "w-league",
+   "type": "honour",
+   "fact": {
+    "kind": "honour",
+    "date": "2017-05-21",
+    "competition": "Scottish Premiership",
+    "club": "Celtic",
+    "result": "Champions, unbeaten",
+    "played": 38,
+    "won": 34,
+    "drawn": 4,
+    "lost": 0,
+    "points": 106,
+    "goals_for": 106,
+    "points_clear_of_second": 30,
+    "second": "Aberdeen",
+    "previous_points_record": 103,
+    "previous_record_season": "2001–02",
+    "last_unbeaten_top_flight_season": "Rangers, 1898–99",
+    "years_since": 118,
+    "last_day": "Celtic 2–0 Heart of Midlothian"
+   },
+   "sources": [
+    {
+     "title": "Celtic 2-0 Hearts: Premiership champions finish season unbeaten — Sky Sports",
+     "url": "https://www.skysports.com/football/news/11781/10887039/celtic-2-0-hearts-premiership-champions-finish-season-unbeaten",
+     "accessed": "2026-11-28"
+    },
+    {
+     "title": "Unbeaten Celtic end astonishing season as Invincibles — Eurosport",
+     "url": "https://www.eurosport.com/football/scottish-premiership/2016-2017/unbeaten-celtic-end-astonishing-season-as-invincibles-with-win-over-hearts_sto6175267/story.shtml",
+     "accessed": "2026-11-28"
+    }
+   ],
+   "confidence": 2,
+   "status": "web",
+   "conflicts": []
+  },
+  {
+   "id": "w-cup-final",
+   "type": "match-detail",
+   "fact": {
+    "kind": "final",
+    "date": "2017-05-27",
+    "competition": "Scottish Cup",
+    "stage": "Final",
+    "venue": "Hampden Park",
+    "city": "Glasgow",
+    "attendance": 48713,
+    "referee": "Bobby Madden",
+    "club": "Celtic",
+    "opponent": "Aberdeen",
+    "score": "2–1",
+    "opponent_scorers": [
+     {
+      "name": "Jonny Hayes",
+      "minute": 9
+     }
+    ],
+    "club_scorers": [
+     {
+      "name": "Stuart Armstrong",
+      "minute": 11
+     },
+     {
+      "name": "Tom Rogic",
+      "minute": 92
+     }
+    ],
+    "winner": "Tom Rogic, clipped over goalkeeper Joe Lewis",
+    "winner_minute": 92,
+    "man_of_the_match": "Tom Rogic",
+    "meaning": "an undefeated domestic treble",
+    "domestic_unbeaten": 47,
+    "domestic_unbeaten_split": {
+     "league": 38,
+     "scottish_cup": 5,
+     "league_cup": 4
+    },
+    "manager": "Brendan Rodgers",
+    "domestic_unbeaten_before_final": 46,
+    "level_after_minute": 91,
+    "winner_from_yards": 3
+   },
+   "sources": [
+    {
+     "title": "2017 Scottish Cup final — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/2017_Scottish_Cup_final",
+     "accessed": "2026-11-28"
+    },
+    {
+     "title": "2016–17 Celtic F.C. season — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/2016%E2%80%9317_Celtic_F.C._season",
+     "accessed": "2026-11-28"
+    }
+   ],
+   "confidence": 2,
+   "status": "web",
+   "conflicts": []
+  }
+ ]
+}

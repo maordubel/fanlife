@@ -534,14 +534,20 @@ class Film:
 
     def follow(self, s, t, d):
         cid = self.id('fol')
-        inner = (f'<div class="follow"><b>JOIN US!</b><div class="fl"><span>NAME</span><i></i></div><div class="fl"><span>CLUB</span><i>{e(s["club"])}</i></div>'
-                 f'<div class="fl"><span>SINCE</span><i></i></div><div class="btn" style="background:{self.US}"><span class="b1">SUBSCRIBE</span><span class="b2">SUBSCRIBED ✓</span></div></div>')
+        # the half-time ask (owner, 28.11.2026): a membership card of the terrace — FREE, by supporters, for supporters —
+        # with both buttons pressed in turn (like, then subscribe). Soft entrance, no bounce (rule 142).
+        inner = (f'<div class="follow"><b>JOIN US!</b><em class="fstamp" style="border-color:{self.US};color:{self.US}">FREE · BY SUPPORTERS · FOR SUPPORTERS</em>'
+                 f'<div class="fl"><span>CLUB</span><i>{e(s["club"])}</i></div><div class="fl"><span>SEAT</span><i>THE TERRACE</i></div>'
+                 f'<div class="btn lk" style="background:{self.INK}"><span class="b1">LIKE</span><span class="b2">LIKED ✓</span></div>'
+                 f'<div class="btn" style="background:{self.US}"><span class="b1">SUBSCRIBE</span><span class="b2">SUBSCRIBED ✓</span></div></div>')
         self.clip(cid, t, d, inner, 10)
         p = t + s.get('press_at', 1.6)
-        self.tween(f'tl.fromTo("#{cid} .follow",{{rotation:-8,scale:0.7,opacity:0}},{{rotation:-2,scale:1,opacity:1,duration:0.45,ease:"back.out(1.8)"}},{r2(t)});'
-                   f'tl.fromTo("#{cid} .btn",{{scale:1}},{{scale:0.9,duration:0.08,yoyo:true,repeat:1,immediateRender:false}},{r2(p)});'
-                   f'tl.fromTo("#{cid} .b1",{{opacity:1}},{{opacity:0,duration:0.05,immediateRender:false}},{r2(p + 0.1)});'
-                   f'tl.fromTo("#{cid} .b2",{{opacity:0}},{{opacity:1,duration:0.05}},{r2(p + 0.1)});')
+        self.tween(f'tl.fromTo("#{cid} .follow",{{rotation:-6,y:60,opacity:0}},{{rotation:-2,y:0,opacity:1,duration:0.8,ease:"power3.out"}},{r2(t)});')
+        for k, (sel, at) in enumerate(((f'#{cid} .lk', p), (f'#{cid} .btn:not(.lk)', p + 0.9))):
+            self.tween(f'tl.fromTo("{sel}",{{scale:1}},{{scale:0.92,duration:0.12,yoyo:true,repeat:1,ease:"sine.inOut",immediateRender:false}},{r2(at)});'
+                       f'tl.fromTo("{sel} .b1",{{opacity:1}},{{opacity:0,duration:0.1,immediateRender:false}},{r2(at + 0.15)});'
+                       f'tl.fromTo("{sel} .b2",{{opacity:0}},{{opacity:1,duration:0.1}},{r2(at + 0.15)});')
+
 
     # ── motion graphics (11.2026: the HTA v Be'er Sheva film) ───────────────────────────────────────────────────────
     def table(self, s, t, d):
@@ -1507,6 +1513,8 @@ video.clip{{width:1920px;height:1080px}}
 .quote{{position:absolute;left:240px;top:170px;width:1440px;color:{INK}}} .quote i{{display:block;font:400 260px/0.7 'Ultra';font-style:normal}} .quote b{{display:block;font:400 74px/1.18 'Head'}} .quote small{{display:block;margin-top:34px;font:700 40px 'Cond';letter-spacing:6px}}
 .follow{{position:absolute;left:560px;top:150px;width:800px;background:#fff;border:6px solid {INK};padding:40px 50px;box-shadow:18px 18px 0 {INK};color:{INK}}}
 .follow b{{display:block;font:400 110px/1 'Ultra';margin-bottom:24px}} .fl{{display:flex;gap:20px;align-items:baseline;border-bottom:4px dashed {INK};padding:14px 0;font:700 40px 'Cond';letter-spacing:4px}} .fl i{{font:400 50px 'Head';font-style:normal}}
+.fstamp{{display:inline-block;margin:0 0 18px;padding:6px 14px;border:4px solid;font:700 26px 'Cond';letter-spacing:5px;font-style:normal;transform:rotate(-2deg)}}
+.btn.lk{{margin-top:26px}} .btn+.btn{{margin-top:18px}}
 .btn{{position:relative;margin-top:34px;height:96px;color:#fff;font:700 52px/96px 'Cond';letter-spacing:6px;text-align:center;box-shadow:8px 8px 0 {INK}}} .btn span{{position:absolute;left:0;right:0}} .b2{{opacity:0}}
 .tbw{{position:absolute;left:460px;top:60px;width:1000px;transform-origin:50% 0}} .tbl{{background:#fff;border:6px solid {INK};box-shadow:16px 16px 0 {INK}}}
 .tr{{display:flex;align-items:center;height:46px;border-bottom:2px solid rgba(20,17,13,.25);font:700 30px 'Caps';color:{INK}}} .tr i{{width:80px;text-align:center;font:400 34px 'Ultra';font-style:normal}} .tr span{{flex:1}} .tr b{{width:240px;height:18px;margin-right:30px;background:rgba(20,17,13,.18)}}

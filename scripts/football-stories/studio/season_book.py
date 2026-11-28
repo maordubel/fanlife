@@ -150,7 +150,7 @@ def infobox(wikitext: str) -> dict[str, str]:
     for p in parts[1:]:
         if '=' in p:
             k, v = p.split('=', 1)
-            k, v = k.strip().lower(), clean(v)
+            k, v = k.strip().lower().replace('_', ' '), clean(v)   # both spellings: 'league result' and 'league_result'
             if k and v:
                 out[k] = v
     return out
@@ -196,7 +196,7 @@ def facts(box: dict[str, str]) -> tuple[list[dict], list[str]]:
     if box.get('manager'):
         out.append({'kind': 'season_book', 'field': 'manager', 'name': box['manager'].split(';')[0].strip()})
     for k, scope in (('league topscorer', 'league'), ('season topscorer', 'all')):
-        for one in (box.get(k) or '').split(';'):
+        for one in (box.get(k) or box.get(k.replace('topscorer', 'top scorer')) or '').split(';'):
             one = one.replace('League:', '').replace('All:', '').strip()
             m = SCORER.match(one)
             if m:
@@ -207,8 +207,9 @@ def facts(box: dict[str, str]) -> tuple[list[dict], list[str]]:
         v = box.get(k)
         m = re.match(r'^([\d,]{3,9})\b(.*)$', v or '')
         if m:
+            when = re.search(r'\((\d{1,2} \w+ \d{4})\)', m.group(2))   # "58,967; [[…]] (21 May 2017)" → the date only
             out.append({'kind': 'season_book', 'field': 'attendance', 'which': which, 'count': int(m.group(1).replace(',', '')),
-                        'note': clean(m.group(2)).strip(' ()vs.')[:80] or None})
+                        'note': when.group(1) if when else None})
         elif v:
             skipped.append(f'{k}: {v}')
     return out, skipped
@@ -254,7 +255,11 @@ def attach(ledger: dict, brief: dict, cache: Path, log=print) -> dict:
             ledger['season_book'] = {'status': f'unreachable ({type(e).__name__})'}
             log(f'Season book: Wikipedia unreachable ({type(e).__name__}) — the film goes on from the archive')
             return ledger
-        fs, skipped = facts(infobox(raw['wikitext']))
+        box = infobox(raw['wikitext'])
+        fs, skipped = facts(box)
+        if os.environ.get('STORIES_SEASON_BOOK_DEBUG') == '1':
+            print('SEASON BOOK infobox fields:', json.dumps(box, ensure_ascii=False)[:4000])
+            print('SEASON BOOK wikitext head:', raw['wikitext'][:5000])
         book = {'title': raw['title'], 'revid': raw['revid'], 'lead': raw['lead'][:2400], 'facts': fs, 'skipped': skipped}
         ck.parent.mkdir(parents=True, exist_ok=True)
         write_json(ck, book)

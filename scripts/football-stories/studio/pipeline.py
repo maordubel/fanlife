@@ -129,6 +129,19 @@ def ingest_art(brief: dict, log) -> list[str]:
     return art_sets
 
 
+def reference_of(notes: str) -> dict | None:
+    """'script | celtic-2016-17-invincibles' → its script and dossier (both in studio/dossiers), and the notes without
+    that line. None when the notes name no reference, or name one that does not exist."""
+    lines = notes.splitlines()
+    for i, line in enumerate(lines):
+        parts = [x.strip() for x in line.split('|')]
+        if len(parts) == 2 and parts[0].lower() == 'script' and re.fullmatch(r'[a-z0-9-]+', parts[1]):
+            sp, dp = STUDIO / 'dossiers' / f'{parts[1]}.script.json', STUDIO / 'dossiers' / f'{parts[1]}.json'
+            if sp.exists() and dp.exists():
+                return {'name': parts[1], 'script': sp, 'dossier': dp, 'notes': '\n'.join(lines[:i] + lines[i + 1:])}
+    return None
+
+
 def run(job_dir: Path, brief: dict, palette: Palette, progress=None, script_file: Path | None = None) -> dict:
     job_dir.mkdir(parents=True, exist_ok=True)
     cache = job_dir / 'cache'
@@ -149,6 +162,13 @@ def run(job_dir: Path, brief: dict, palette: Palette, progress=None, script_file
     from . import archive_props, characters, director, drama_facts, research, writer, script as sc, voice, edit, audio, package, qa
 
     brief = {**brief, 'media_cache': str(cache / 'images')}
+    # a reference film (owner, 28.11.2026: "produce it yourself, as a standard of work for the studio"): a notes line
+    # "script | <name>" makes the film from studio/dossiers/<name>.script.json, with its sourced facts from
+    # studio/dossiers/<name>.json — held to every check a written script is held to
+    ref = reference_of(brief.get('notes') or '')
+    if ref and script_file is None:
+        script_file, brief = ref['script'], {**brief, 'dossier': str(ref['dossier']), 'notes': ref['notes']}
+        log(f'Script: the reference film {ref["name"]}')
     live_sets = ingest_art(brief, log)
 
     # 1 research
