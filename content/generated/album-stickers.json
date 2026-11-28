@@ -7020,17 +7020,13 @@
    "name": "Robi Levkovich",
    "code": "HPT–31",
    "status": "photo",
-   "portrait": null,
+   "portrait": "card",
    "frame": "club",
    "qid": "Q7352177",
    "source": {
-    "file": "לבקוביץ, כהן ודגני במדי הפועל ת\"א.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:%D7%9C%D7%91%D7%A7%D7%95%D7%91%D7%99%D7%A5,_%D7%9B%D7%94%D7%9F_%D7%95%D7%93%D7%92%D7%A0%D7%99_%D7%91%D7%9E%D7%93%D7%99_%D7%94%D7%A4%D7%95%D7%A2%D7%9C_%D7%AA%22%D7%90.jpg",
-    "author": "Adir Benyamini",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "date": "Taken on 23 February 2019",
-    "via": "commons"
+    "file": "Robi Levkovich Section: owner's Football Manager 2024 face pack (FM id 7869523, Maccabi Petah Tikva)",
+    "via": "card",
+    "image": "cards/fm7869523.jpg"
    },
    "traits": null,
    "file": "/album/stickers/hapoel-petah-tikva/31.webp"
@@ -8041,11 +8037,15 @@
    "person_id": "pl_88d5b5e2c5",
    "name": "Anas Mahamid",
    "code": "HTA–32",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q27986178",
-   "source": null,
+   "source": {
+    "file": "Anas Mahamid Section: owner's Football Manager 2024 face pack (FM id 42073024, Maccabi Petah Tikva)",
+    "via": "card",
+    "image": "cards/fm42073024.jpg"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -8375,11 +8375,15 @@
    "person_id": "pl_273c8fb6d6",
    "name": "Roy Baranes",
    "code": "HTA–35",
-   "status": "silhouette",
-   "portrait": null,
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": null,
-   "source": null,
+   "source": {
+    "file": "Roy Baranes Section: owner's Football Manager 2024 face pack (FM id 42098158, Hapoel Tel Aviv)",
+    "via": "card",
+    "image": "cards/fm42098158.jpg"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -8395,11 +8399,15 @@
    "person_id": "pl_cd4117daad",
    "name": "Ido Sharon",
    "code": "HTA–36",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": null,
-   "source": null,
+   "source": {
+    "file": "Ido Sharon Section: owner's Football Manager 2024 face pack (FM id 42105092, Hapoel Tel Aviv)",
+    "via": "card",
+    "image": "cards/fm42105092.jpg"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -8756,17 +8764,13 @@
    "name": "Eyal Golasa",
    "code": "MHA–18",
    "status": "photo",
-   "portrait": null,
+   "portrait": "card",
    "frame": "club",
    "qid": "Q1385650",
    "source": {
-    "file": "Eyal Golasa.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Eyal_Golasa.jpg",
-    "author": "Own work",
-    "license": "CC BY-SA 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "date": "2013-06-05 17:59:01",
-    "via": "commons"
+    "file": "Eyal Golasa Section: owner's Football Manager 2024 face pack (FM id 42005879, Maccabi Tel Aviv)",
+    "via": "card",
+    "image": "cards/fm42005879.jpg"
    },
    "traits": null,
    "file": "/album/stickers/maccabi-haifa/18.webp"
@@ -8796,17 +8800,13 @@
    "name": "Lior Refaelov",
    "code": "MHA–20",
    "status": "photo",
-   "portrait": null,
+   "portrait": "card",
    "frame": "club",
    "qid": "Q964300",
    "source": {
-    "file": "Lior-refaelov-1310574585.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Lior-refaelov-1310574585.jpg",
-    "author": "Xan Boen",
-    "license": "CC BY 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-    "date": "2011-07-10",
-    "via": "commons"
+    "file": "Lior Refaelov Section: owner's Football Manager 2024 face pack (FM id 7861518, Maccabi Haifa)",
+    "via": "card",
+    "image": "cards/fm7861518.jpg"
    },
    "traits": null,
    "file": "/album/stickers/maccabi-haifa/20.webp"
@@ -8895,11 +8895,15 @@
    "person_id": "pl_16a6a34c08",
    "name": "Yuval Ashkenazi",
    "code": "MHA–25",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q50289899",
-   "source": null,
+   "source": {
+    "file": "Yuval Ashkenazi Section: owner's Football Manager 2024 face pack (FM id 42025724, Beitar Jerusalem)",
+    "via": "card",
+    "image": "cards/fm42025724.jpg"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -8936,17 +8940,13 @@
    "name": "Tjaronn Chery",
    "code": "MHA–27",
    "status": "photo",
-   "portrait": null,
+   "portrait": "card",
    "frame": "club",
    "qid": "Q182036",
    "source": {
-    "file": "GAE - NEC - 53493621503 (Tjaronn Chery).jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:GAE_-_NEC_-_53493621503_(Tjaronn_Chery).jpg",
-    "author": "Carlo Bruil Fotografie",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-    "date": "2024-01-28 14:17:19",
-    "via": "commons"
+    "file": "Tjaronn Chery Section: owner's Football Manager 2024 face pack (FM id 37000496, Maccabi Haifa)",
+    "via": "card",
+    "image": "cards/fm37000496.jpg"
    },
    "traits": null,
    "file": "/album/stickers/maccabi-haifa/27.webp"
@@ -8956,17 +8956,13 @@
    "name": "Dolev Haziza",
    "code": "MHA–28",
    "status": "photo",
-   "portrait": null,
+   "portrait": "card",
    "frame": "club",
    "qid": "Q62116807",
    "source": {
-    "file": "דולב חזיזה - Dolev Haziza.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:%D7%93%D7%95%D7%9C%D7%91_%D7%97%D7%96%D7%99%D7%96%D7%94_-_Dolev_Haziza.jpg",
-    "author": "Adir Benyamini",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "date": "2022-01-30",
-    "via": "commons"
+    "file": "Dolev Haziza Section: owner's Football Manager 2024 face pack (FM id 42065660, Maccabi Haifa)",
+    "via": "card",
+    "image": "cards/fm42065660.jpg"
    },
    "traits": null,
    "file": "/album/stickers/maccabi-haifa/28.webp"
@@ -9016,17 +9012,13 @@
    "name": "Sean Goldberg",
    "code": "MHA–31",
    "status": "photo",
-   "portrait": null,
+   "portrait": "card",
    "frame": "club",
    "qid": "Q27914840",
    "source": {
-    "file": "Sean Goldberg - שון גולדברג (cropped).jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Sean_Goldberg_-_%D7%A9%D7%95%D7%9F_%D7%92%D7%95%D7%9C%D7%93%D7%91%D7%A8%D7%92_(cropped).jpg",
-    "author": "Adir Benyamini",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "date": "2022-01-30",
-    "via": "commons"
+    "file": "Sean Goldberg Section: owner's Football Manager 2024 face pack (FM id 42051397, Maccabi Haifa)",
+    "via": "card",
+    "image": "cards/fm42051397.jpg"
    },
    "traits": null,
    "file": "/album/stickers/maccabi-haifa/31.webp"
@@ -9035,11 +9027,15 @@
    "person_id": "pl_322fef4dba",
    "name": "Frantzdy Pierrot",
    "code": "MHA–32",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q55820193",
-   "source": null,
+   "source": {
+    "file": "Frantzdy Pierrot Section: owner's Football Manager 2024 face pack (FM id 72051178, Maccabi Haifa)",
+    "via": "card",
+    "image": "cards/fm72051178.jpg"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -9056,17 +9052,13 @@
    "name": "Ali Mohamed",
    "code": "MHA–33",
    "status": "photo",
-   "portrait": null,
+   "portrait": "card",
    "frame": "club",
    "qid": "Q27243375",
    "source": {
-    "file": "עלי מוחמד - Ali Mohamed Muhammed Al Faz.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:%D7%A2%D7%9C%D7%99_%D7%9E%D7%95%D7%97%D7%9E%D7%93_-_Ali_Mohamed_Muhammed_Al_Faz.jpg",
-    "author": "Adir Benyamini",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "date": "2022-01-30",
-    "via": "commons"
+    "file": "Ali Mohamed Section: owner's Football Manager 2024 face pack (FM id 13170056, Maccabi Haifa)",
+    "via": "card",
+    "image": "cards/fm13170056.jpg"
    },
    "traits": null,
    "file": "/album/stickers/maccabi-haifa/33.webp"
@@ -9075,11 +9067,15 @@
    "person_id": "pl_c58e3bfaf0",
    "name": "Suf Podgoreanu",
    "code": "MHA–34",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q107097371",
-   "source": null,
+   "source": {
+    "file": "Suf Podgoreanu Section: owner's Football Manager 2024 face pack (FM id 42100577, Maccabi Haifa)",
+    "via": "card",
+    "image": "cards/fm42100577.jpg"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -9095,11 +9091,15 @@
    "person_id": "pl_12dea11ecd",
    "name": "Abdoulaye Seck",
    "code": "MHA–35",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q17494543",
-   "source": null,
+   "source": {
+    "file": "Abdoulaye Seck Section: owner's Football Manager 2024 face pack (FM id 53113781, Maccabi Haifa)",
+    "via": "card",
+    "image": "cards/fm53113781.jpg"
+   },
    "traits": {
     "skin": "#5A3524",
     "hair": "#1C1714",
