@@ -36,6 +36,9 @@ STOCK = [
     r'with their hands', r'kept that shirt', r'not a disaster', r'scoreboard earns', r'stopped talking about it',
     r'the famous ones', r'small thing becomes', r'some years are greedy', r'nobody was complaining', r'in theory\.',
     r'nobody left early', r'quietly, the way they do', r'came without a bill', r'football is not built',
+    r'football is ninety minutes', r'truly immortal', r'rewrit\w+ the record books', r'every match, every win', r'thick and fast',
+    r'held (?:their|its) breath', r'under the lights', r'nothing in football is ever', r'in sight', r'the faithful',
+    r'(?:an )?incredible journey', r'total footballing', r'statement (?:to|of intent)', r'a lifetime', r'the stuff of dreams',
 ]
 STOCK_RE = re.compile('|'.join(STOCK), re.I)
 # a club name cut to an initial: "L Red Imps", "H. Beer-Sheva", "Man City", "B. Dortmund"
@@ -43,6 +46,9 @@ CUT_NAME = re.compile(r"\b(?:[A-Z]\.?\s(?=[A-Z][a-z])|Man (?:City|Utd|United)\b|
 TALLY = re.compile(r'\b\d+ (?:matches|games)\b[^.]{0,40}\b\d+ (?:of them )?(?:won|wins|drawn|draws|lost|defeats)\b|\bW\d+ D\d+ L\d+\b|'
                    r'\b\d+ wins?, \d+ draws?, \d+ defeats?\b', re.I)
 RESULT_ONLY = re.compile(r'^(?:[^.]{0,40}\b(?:beat|defeated|lost to|drew with|were beaten|were held|won)\b[^.]{0,40}\d+\s*[–-]\s*\d+[^.]{0,30}\.)$', re.I)
+CALENDAR = re.compile(r'^(?:(?:In|By|Then|And|From|Early|Late|Mid-?)\s+(?:early |late |mid-)?)?(?:January|February|March|April|May|June|July|'
+                      r'August|September|October|November|December)\b(?!\s+\d{4}\b,)', re.I)
+LEAK = re.compile(r'^(?:Establish|Show|Raise|Navigate|Build|Set up|Introduce|Reveal|Cold open|Plant|Pay off|Cut to|The turn —)\b')
 DATE = re.compile(r'\b\d{1,2} (?:January|February|March|April|May|June|July|August|September|October|November|December) \d{4}\b')
 NUMBER = re.compile(r'\b\d[\d,.]*\b|\b(?:first|second|third|fourth|fifth|last|twice|three|four|five|six|seven|eight|nine|ten)\b', re.I)
 
@@ -139,6 +145,18 @@ def judge(script: dict, ledger: dict) -> dict:
         head = ' '.join(beats[: max(2, len(beats) // 6)])
         if not any(w.lower() in head.lower() for w in [opp, opp.split()[-1]] if len(w) > 3):
             fail('weak-open', 8, f'the opening never reaches the season\'s strongest moment ({opp}, {top.get("date")})')
+    # 8b the hook (owner, 28.11.2026: "improve the HOOK"): the first words are never a date, the first sentence is short
+    # enough to land in five seconds, and the strongest night's result is withheld until the film has earned it
+    if ss:
+        first = ss[0]
+        if DATE.match(first) or re.match(r'^(?:In |On )?(?:\d{1,2} )?(?:January|February|March|April|May|June|July|August|September|'
+                                          r'October|November|December)\b|^\d{4}\b', first):
+            fail('hook', 8, first)
+        if len(first.split()) > 26:
+            fail('hook', 4, first)
+        sc_ = f'{top.get("club_goals")}–{top.get("opponent_goals")}' if top.get('club_goals') is not None else ''
+        if sc_ and any(sc_ in x or sc_.replace('–', '-') in x for x in ss[:2]):
+            fail('hook', 8, 'the opening gives away the result of the strongest night: ' + ' '.join(ss[:2]))
     # 9 a result that contradicts itself without the aggregate ("lost 2–0 … and were through")
     for s in ss:
         if re.search(r'\b(?:beaten|lost|defeat)\b', s, re.I) and re.search(r'\bthrough\b', s, re.I) and not re.search(r'aggregate|over (?:the )?two legs|on away goals|\d+\s*[–-]\s*\d+ overall', s, re.I):
@@ -151,6 +169,22 @@ def judge(script: dict, ledger: dict) -> dict:
     worst = max(starts.items(), key=lambda kv: kv[1], default=('', 0))
     if worst[1] >= max(4, len(ss) // 8):
         fail('monotone', 5, f'{worst[1]} sentences open "{worst[0]}"')
+    # 11 a calendar walk: scenes by month are a diary, not a story (owner, 28.11.2026: "faster, more interesting")
+    months = [x for x in ss if CALENDAR.match(x)]
+    if len(months) >= 4:
+        fail('calendar', min(14, 3 * (len(months) - 3)), f'{len(months)} sentences open on the calendar: ' + ' / '.join(months[:3]))
+    # 12 the plan read aloud: a treatment's direction ("Establish…", "Raise the stakes…") is never narration
+    for x in ss:
+        if LEAK.match(x):
+            fail('leak', 6, x)
+    # 13 pace: a beat is one idea the editor can put one picture or one graphic on (owner, 28.11.2026: "fast")
+    lens = [len(b.split()) for b in beats if b.strip()]
+    if lens:
+        avg, long_ = sum(lens) / len(lens), [n for n in lens if n > 45]
+        if avg > 32:
+            fail('slow', min(12, (avg - 32) * 1.5), f'{round(avg)} words a beat on average')
+        if long_:
+            fail('slow', min(10, 2 * len(long_)), f'{len(long_)} beats over 45 words')
     score = max(0, round(100 - sum(f['cost'] for f in fails)))
     return {'score': score, 'verdict': 'pass' if score >= PASS else 'rewrite', 'sentences': len(ss), 'words': words,
             'questions_per_100_words': round(per100, 2), 'vague_share': round(share, 2), 'failures': fails}
@@ -185,4 +219,8 @@ RULES = {
     'weak-open': 'Open on the season\'s strongest moment (the story block\'s first moment), its result withheld',
     'tie-sense': 'When a lost leg still took the club through, say the aggregate in the same sentence',
     'monotone': 'Vary how sentences begin',
+    'calendar': 'Do not walk through the months ("November brought…"); cut from scene to scene by what changed',
+    'leak': 'A planning note is never narration ("Establish…", "Raise the stakes…"): say the event itself',
+    'slow': 'Shorter beats: one idea a beat, 12–30 words, so every beat gets its own picture or graphic',
+    'hook': 'The hook: never open on a date; a first sentence of under 26 words with a name and a stake; withhold the big result',
 }

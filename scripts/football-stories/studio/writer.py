@@ -237,6 +237,12 @@ understands football"):
 - Every club's full name (Lincoln Red Imps, Hapoel Beer-Sheva, Manchester City) — never an initial or a betting-sheet
   short form. A two-legged tie is told with its aggregate; "lost 2–0 and went through" is said with the 5–4 that explains it.
 - Long sentences for the build-up, very short ones at the moment. One dry remark a scene at most, about a fact just said.
+- FAST (owner, 28.11.2026): beats of 12–30 words, one idea each, so every beat gets its own picture or graphic. Cut from
+  scene to scene by what changed — never walk the calendar ("November brought…", "By January…"). Every scene puts its
+  number on a card (versus, score, goal, record, run, race, map, stat, kit, player, ticket). Once in the film, change
+  speed with a montage of three-word beats under a run card.
+- The ending is the answer to the question, said with its facts — never a slogan ("football is ninety minutes…",
+  "truly immortal", "rewriting the record books").
 - EXAMPLE OF THE VOICE (an invented club, for the sound of it only — never reuse a word of its facts):
   "Hampden Park, ninety-one minutes gone, one each. Northgate Albion had not won this cup since 1998, and their manager
   had spent the last ten minutes standing on the line with his arms folded, as if that would help. To understand why
@@ -496,11 +502,34 @@ def story_for_prompt(ledger: dict) -> dict | None:
             if states:
                 running[claim['id']] = [f'{home}–{away}' for _, _, (home, away) in states]
     return {**{k: v for k, v in st.items() if k not in ('matches', 'version')},
-            'matches': [{'id': m['id'], 'date': m['date'], 'opponent': m['opponent'], 'score': f"{m['club_goals']}–{m['opponent_goals']}",
-                         'form': m['form'], 'gd': m['gd'], **({'rival': True} if m['rival'] else {}),
+            'matches': [{'id': m['id'], 'form': m['form'], 'gd': m['gd'], **({'rival': True} if m['rival'] else {}),
                          **({'home_away_score_path': running[m['id']]} if m['id'] in running else {}),
                          **({'tags': m['tags']} if m['tags'] else {}), **({'through': m['through']} if 'through' in m else {})}
                         for m in st['matches']]}
+
+
+MATCH_DERIVED = ('kind', 'club', 'home', 'away', 'score_home', 'score_away')   # follow from side, opponent and the club's goals
+
+
+def _pruned(x):
+    if isinstance(x, dict):
+        return {k: _pruned(v) for k, v in x.items() if v not in (None, '', [], {})}
+    if isinstance(x, list):
+        return [_pruned(v) for v in x]
+    return x
+
+
+def compact_fact(f: dict) -> dict:
+    """A claim's fact as the writer reads it (28.11.2026: a season's ledger was 60,000 tokens a call and the free models
+    that answer when Google is busy failed under it): empty fields dropped, and a match's home, away and both scores left
+    out — they follow from "side", "opponent" and the club's goals, which stay. Nothing a sentence can state is lost."""
+    if f.get('kind') == 'match':
+        f = {k: v for k, v in f.items() if k not in MATCH_DERIVED}
+    elif f.get('kind') == 'context':   # what a match meant before kick-off: its date and opponent are on the match itself
+        f = {k: v for k, v in f.items() if k not in ('kind', 'date', 'opponent') and v not in (0, False)
+             and not (k == 'earlier_this_season' and isinstance(v, dict))} | ({'earlier_this_season': f['earlier_this_season']['match_id']}
+                                                                              if isinstance(f.get('earlier_this_season'), dict) else {})
+    return _pruned(f)
 
 
 def ledger_for_prompt(ledger: dict) -> dict:
@@ -508,7 +537,7 @@ def ledger_for_prompt(ledger: dict) -> dict:
     out = {'club': ledger['club_name'], 'season': ledger['season'],
            'club_identity_primary': ledger.get('identity_primary'),
            'rival_identity_colours': ledger.get('identity_rival_colours') or [],
-           'claims': [{'id': c['id'], 'fact': c['fact'],
+           'claims': [{'id': c['id'], 'fact': compact_fact(c['fact']),
                        **({'owner_supplied': c['owner_story_source']} if c.get('owner_story_source') else {}),
                        **({'research_confidence': c.get('confidence', 1)} if c.get('research') == 'grounded' else {})} for c in ledger['claims']],
            'season_summary': {k: {kk: vv for kk, vv in v.items() if kk != 'claim_ids'} for k, v in ledger['summary']['by_competition'].items()},
@@ -788,6 +817,7 @@ def write_script(brief: dict, ledger: dict, cache_dir: Path, log, angle: tuple[s
                  'the event or date: check the source ledger and label reconstructions honestly. The pack notes:\n```text\n' + ledger['pack_notes'][:3000] + '\n```')
     _LOG[0] = log
     _LEDGER[0] = ledger
+    base_user = user
     attempts = []
     from . import salvage as salvaging
     who = (director['name'] + "'s") if director else 'the'
@@ -853,8 +883,10 @@ def write_script(brief: dict, ledger: dict, cache_dir: Path, log, angle: tuple[s
             # off (STORIES_JUDGE_OPTIONS=0) — the owner, 28.11.2026, asked for the best script, not the cheapest
             judged = drama or (_IN_OPTIONS[0] and os.environ.get('STORIES_JUDGE_OPTIONS', '1') != '0')
             return drama_pass(script, (lambda sc: check_at(sc, took)), user, reply['text'], cache_dir, log, rewrite=judged)
-        user += ('\n\nYOUR PREVIOUS ANSWER FAILED THESE CHECKS. Return the whole corrected JSON object:\n- '
-                 + '\n- '.join(errs[:40]) + fix_hints(errs, ledger, lo, hi) + '\n\nPrevious answer:\n' + reply['text'][:60000])
+        # only the latest failed answer travels with the retry (28.11.2026: appending every answer grew one call from
+        # 59,000 to 97,000 tokens over five attempts, and the free models that answer then fail under the weight)
+        user = (base_user + '\n\nYOUR PREVIOUS ANSWER FAILED THESE CHECKS. Return the whole corrected JSON object:\n- '
+                + '\n- '.join(errs[:40]) + fix_hints(errs, ledger, lo, hi) + '\n\nPrevious answer:\n' + reply['text'][:60000])
     if best is not None:   # the model rounds are spent: the film is made from what the record proves, at the length it carries
         saved, report = best
         log(salvaging.line(who, report))

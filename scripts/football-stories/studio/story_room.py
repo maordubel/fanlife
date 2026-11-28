@@ -149,7 +149,8 @@ What a treatment is:
   night, its outcome withheld. Each scene: {"id": "s1", "claim_ids": [...], "purpose": what this scene does for the
   story (set up, raise the stakes, a setback, the turn, the climax, the reckoning), "tension": what the viewer is
   waiting to find out during it, "detail": the one concrete detail worth keeping (a minute, a scorer, a crowd, a
-  place), "turn": true for the one scene where the story changes direction}.
+  place), "graphic": the card that carries the scene's number, "turn": true for the one scene where the story
+  changes direction}.
 - "ending": how the question is answered, with the claim ids. A season that WON something builds to it.
 - "drop": the matches you leave out on purpose, and why (a film is what you cut).
 
@@ -158,7 +159,17 @@ What the room knows about football:
   tie, what the table or the trophy needed. A 3–0 over part-timers in a qualifier is a footnote; a final is a scene.
 - A season is not a calendar. Never plan a scene per month or a scene per match; plan scenes by what CHANGED.
 - The three directors must make three DIFFERENT films: a different question, a different hero, a different first scene.
-- Never invent: every scene stands on claim ids from the fact sheet. Never plan a scene the sheet cannot prove.
+- Never invent: every scene stands on claim ids from the fact sheet. Never plan a scene the sheet cannot prove. A
+  "detail" is a fact on the sheet (a minute, a scorer, a crowd, an aggregate) — never the weather, the light, the sky or
+  how the stands felt.
+
+THE FORMAT (owner, 28.11.2026: "faster, richer in information and graphics, visually interesting, interesting as a story"):
+- Cold open of at most twenty seconds on the strongest night, its outcome withheld; the question; then the scenes.
+- Scenes are cut by what CHANGED, never by month. A scene is 30 to 60 seconds: four to six short beats.
+- Every scene carries at least one number a viewer remembers and one GRAPHIC: name it in "graphic" — one of versus,
+  score, goal, record, form, run, race, map, stat, kit, player (an archive card), ticket, table (a season-book honour).
+- One scene in the middle is a FAST MONTAGE: a run of results in three-word beats ("Partick. Won. Dundee. Won.") under
+  a run card, so the film changes speed.
 
 Return ONE JSON object and nothing else: {"treatments": [{"director": "<id>", "question": "...", "logline": "...",
 "hero": "...", "against": "...", "stakes": "...", "stakes_ids": [...], "scenes": [...], "ending": "...",
@@ -253,10 +264,13 @@ def treatments(brief: dict, ledger: dict, directors: list[dict], cache_dir: Path
 def for_prompt(t: dict) -> str:
     scenes = '\n'.join(
         f'  {i}. [{", ".join(s.get("claim_ids") or [])}] {s.get("purpose")} — the viewer waits to learn: {s.get("tension")}'
-        + (f' · keep: {s["detail"]}' if s.get('detail') else '') + (' · THE TURN' if s.get('turn') else '')
+        + (f' · keep: {s["detail"]}' if s.get('detail') else '') + (f' · graphic: {s["graphic"]}' if s.get('graphic') else '')
+        + (' · THE TURN' if s.get('turn') else '')
         for i, s in enumerate(t.get('scenes') or [], 1))
     return ('THE TREATMENT THE ROOM AGREED — write THIS film, scene by scene, in this order. It overrides any other '
-            'structure note (the acts in the ledger are background). Chapters follow the scenes.\n'
+            'structure note (the acts in the ledger are background). Chapters follow the scenes. The scene notes are YOUR '
+            'directions: never read a purpose or a tension aloud — tell the event. Beats of 12–30 words; every scene puts its '
+            'number on its graphic.\n'
             f'Question (plant it in the first fifteen seconds, answer it at the end): {t.get("question")}\n'
             f'Logline: {t.get("logline")}\nHero: {t.get("hero")} · Against: {t.get("against")}\n'
             f'Stakes: {t.get("stakes")} [{", ".join(t.get("stakes_ids") or [])}]\nScenes:\n{scenes}\n'

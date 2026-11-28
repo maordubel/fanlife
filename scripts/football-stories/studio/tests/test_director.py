@@ -586,8 +586,11 @@ class Writer(unittest.TestCase):
         L = season('WWLLLLLWWWWW')
         p = writer.ledger_for_prompt(L)
         self.assertEqual(p['story']['shape'], 'fall-and-recovery')
-        self.assertEqual(p['story']['matches'][0], {'id': 'm01', 'date': '2001-08-04', 'opponent': 'Club 1', 'score': '2–0', 'form': 1,
-                                                    'gd': 2, 'tags': ['first']})
+        # 28.11.2026: the date, the opponent and the score are on the match claim itself — the story row keeps what only
+        # the story knows (the brief was 60,000 tokens a call and the free models that answer failed under it)
+        self.assertEqual(p['story']['matches'][0], {'id': 'm01', 'form': 1, 'gd': 2, 'tags': ['first']})
+        self.assertEqual({k: p['claims'][0]['fact'][k] for k in ('date', 'opponent', 'club_goals', 'opponent_goals')},
+                         {'date': '2001-08-04', 'opponent': 'Club 1', 'club_goals': 2, 'opponent_goals': 0})
         self.assertIn('"director": 2', writer.SYSTEM)
         self.assertIn('COLD OPEN', writer.SYSTEM)
 

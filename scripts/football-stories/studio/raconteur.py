@@ -501,7 +501,7 @@ def doors(pen: Teller) -> list[dict]:
         out.append({'text': f'{opp}, {when}, and a clock that had almost run out on {b.club}.', 'more': 'Almost.', 'ids': [top]})
     # the plain door: the night, the stage and what stood on it — a fact, never a stock line (28.11.2026)
     stage = b.comp(top, stage=True)
-    out.append({'text': f'{when}, {stage}: {b.club} against {opp}.', 'more': '', 'ids': [top]})
+    out.append({'text': f'{b.club} against {opp}, {stage}, {when}.', 'more': '', 'ids': [top]})   # never a date first (hook law)
     return out
 
 
