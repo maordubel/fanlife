@@ -1,5 +1,5 @@
 {
- "note": "Kit manufacturer and shirt sponsor by period, read from each club's English Wikipedia table 'Kit manufacturers and shirt sponsors' on 28.11.2026 (scripts/kits/fill-from-supply-table.py). Used ONLY to fill a kit that names no maker or no sponsor; it never overwrites a kit's own record. A period 'A–B' covers the seasons A/A+1 … (B-1)/B; an open period 'A–' covers A/A+1 only; single years and rows naming two sponsors at once are not used for that field; seasons two rows disagree on are left empty.",
+ "note": "Kit manufacturer and shirt sponsor by period, read from each club's Wikipedia table (English; Hebrew for Hapoel Petah Tikva, names transliterated) 'Kit manufacturers and shirt sponsors' on 28.11.2026 (scripts/kits/fill-from-supply-table.py). Used ONLY to fill a kit that names no maker or no sponsor; it never overwrites a kit's own record. A period 'A–B' covers the seasons A/A+1 … (B-1)/B; an open period 'A–' covers A/A+1 only; single years and rows naming two sponsors at once are not used for that field; seasons two rows disagree on are left empty.",
  "clubs": {
   "fenerbahce": {
    "url": "https://en.wikipedia.org/wiki/Fenerbah%C3%A7e_S.K._(football)",
@@ -1078,6 +1078,132 @@
      "2025–2026",
      "New Balance",
      "Lete"
+    ]
+   ]
+  },
+  "hapoel-petah-tikva": {
+   "url": "https://he.wikipedia.org/wiki/%D7%94%D7%A4%D7%95%D7%A2%D7%9C_%D7%A4%D7%AA%D7%97_%D7%AA%D7%A7%D7%95%D7%95%D7%94_(%D7%9B%D7%93%D7%95%D7%A8%D7%92%D7%9C)",
+   "language": "he",
+   "rows": [
+    [
+     "1979-1982",
+     "—",
+     "Avraham Gindi"
+    ],
+    [
+     "1982-1983",
+     "—",
+     "Graetz"
+    ],
+    [
+     "1983-1984",
+     "—",
+     "AEG"
+    ],
+    [
+     "1985-1986",
+     "—",
+     "Musach HaSadna"
+    ],
+    [
+     "1986-1987",
+     "—",
+     "Ashdar"
+    ],
+    [
+     "1987-1988",
+     "—",
+     "Volta"
+    ],
+    [
+     "1988-1989",
+     "—",
+     "Liraz"
+    ],
+    [
+     "1989-1990",
+     "—",
+     "Salon Tokyo"
+    ],
+    [
+     "1990-1992",
+     "—",
+     "ITT Nokia"
+    ],
+    [
+     "1992-1993",
+     "—",
+     "Merlaz"
+    ],
+    [
+     "1993-1994",
+     "—",
+     "Bank Leumi Mortgages"
+    ],
+    [
+     "1996-1997",
+     "Umbro",
+     "Shlomo Insurance"
+    ],
+    [
+     "1997-2000",
+     "—",
+     "Tnuva"
+    ],
+    [
+     "2000-2001",
+     "—",
+     "Samsung"
+    ],
+    [
+     "2001-2003",
+     "—",
+     "Xerox"
+    ],
+    [
+     "2003-2004",
+     "—",
+     "Shlomo Insurance"
+    ],
+    [
+     "2004-2009",
+     "—",
+     "MAN"
+    ],
+    [
+     "2010-2011",
+     "—",
+     "Deal Tov"
+    ],
+    [
+     "2010-2012",
+     "—",
+     "MAN"
+    ],
+    [
+     "2012-2013",
+     "—",
+     "BLU"
+    ],
+    [
+     "2014-2019",
+     "—",
+     "Deal Tov"
+    ],
+    [
+     "2019-2021",
+     "—",
+     "Mangrove"
+    ],
+    [
+     "2021-2022",
+     "Lotto",
+     "Darkim Yesharot"
+    ],
+    [
+     "2023-",
+     "Lotto",
+     "Mivne Nadlan"
     ]
    ]
   }

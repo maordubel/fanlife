@@ -3,21 +3,17 @@ import {mergeWave} from './waves'
 import supply from '@/content/manual/kit-supply-tables.json'
 import type {ClubData} from './contract'
 /**
- * The kit archive completion waves of 28.11.2026, merged straight onto a club's core pack before its other waves:
+ * The kit archive completion waves of 28.11.2026:
  *  - wave-kit-archive-fka-*: every outfield kit Football Kit Archive lists (scripts/kits/import-fka-collection.py) — fills a pack kit's
  *    missing colours, maker and sponsor by id and adds the seasons/variants the pack lacks;
  *  The supply-table fill (maker/sponsor by season) runs after every wave: withKitSupply below, applied in withBaseWaves.
  */
-type Load=()=>Promise<{default:unknown}>
-const FKA:Record<string,Load>={
- fenerbahce:()=>import('@/club-packs/fenerbahce/wave-kit-archive-fka-2026-11-28.json'),
- 'partizan-belgrade':()=>import('@/club-packs/partizan-belgrade/wave-kit-archive-fka-2026-11-28.json'),
-}
-const load=async(m:Record<string,Load>,club:string)=>m[club]?((await m[club]!()).default as Record<string,unknown>):null
-export async function withKitWaves<T extends Record<string,unknown>>(club:string,core:T):Promise<T>{
- return mergeWave(core,await load(FKA,club))
-}
-
+import fenerbahce from '@/club-packs/fenerbahce/wave-kit-archive-fka-2026-11-28.json'
+import partizan from '@/club-packs/partizan-belgrade/wave-kit-archive-fka-2026-11-28.json'
+import hapoelPetahTikva from '@/club-packs/hapoel-petah-tikva/wave-kit-archive-fka-2026-11-28.json'
+const FKA:Record<string,unknown>={fenerbahce,'partizan-belgrade':partizan,'hapoel-petah-tikva':hapoelPetahTikva}
+/** Merged last (compilePackEuro), so a fill record reaches a kit of any earlier wave by its id. */
+export const withKitWave=<T extends Record<string,unknown>>(club:string,pack:T):T=>FKA[club]?mergeWave(pack,FKA[club] as never):pack
 type Row=[string,string,string]
 const SUPPLY_TABLES=(supply as unknown as {clubs:Record<string,{url:string;rows:Row[]}>}).clubs
 /** 'A–B' → A/A+1 … (B-1)/B; 'A–' → A/A+1 only (rules in content/manual/kit-supply-tables.json). */

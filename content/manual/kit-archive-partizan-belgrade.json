@@ -10,7 +10,7 @@
    "euro": false,
    "origin": "kit-diagram",
    "maker": "kappa",
-   "sponsor": "Volkswagen",
+   "sponsor": "VW",
    "sourceUrl": "https://commons.wikimedia.org/wiki/FK_Partizan_kits#Home",
    "readUnsure": true,
    "crestOmitted": true,
@@ -54,7 +54,7 @@
    "sources": [
     "src-a8925ffab8f1ce8295",
     "kit-commons-home",
-    "partizan-belgrade-wiki-kit-supply"
+    "pz-fka-s-52215"
    ],
    "reference": "https://www.footballkitarchive.com/fk-partizan-2007-08-home-kit-52215/"
   },
@@ -66,7 +66,7 @@
    "euro": false,
    "origin": "kit-diagram",
    "maker": "Kappa",
-   "sponsor": "Volkswagen",
+   "sponsor": "VW",
    "sourceUrl": "https://commons.wikimedia.org/wiki/FK_Partizan_kits#Third",
    "readUnsure": true,
    "crestOmitted": true,
@@ -110,7 +110,7 @@
    "sources": [
     "src-e806c72d38cc09d7f0",
     "kit-commons-third",
-    "partizan-belgrade-wiki-kit-supply"
+    "pz-fka-s-52213"
    ],
    "reference": "https://www.footballkitarchive.com/fk-partizan-2007-08-third-kit-52213/"
   },
@@ -122,7 +122,7 @@
    "euro": false,
    "origin": "kit-diagram",
    "maker": "kappa",
-   "sponsor": "Volkswagen",
+   "sponsor": "VW",
    "sourceUrl": "https://commons.wikimedia.org/wiki/FK_Partizan_kits#Away",
    "readUnsure": true,
    "crestOmitted": true,
@@ -157,7 +157,7 @@
    "sources": [
     "src-d09f5b8ca4d3409dbf",
     "kit-commons-away",
-    "partizan-belgrade-wiki-kit-supply"
+    "pz-fka-s-52210"
    ],
    "reference": "https://www.footballkitarchive.com/fk-partizan-2008-09-away-kit-52210/"
   },
@@ -169,7 +169,7 @@
    "euro": false,
    "origin": "kit-diagram",
    "maker": "Kappa",
-   "sponsor": "Volkswagen",
+   "sponsor": "VW",
    "sourceUrl": "https://commons.wikimedia.org/wiki/FK_Partizan_kits#Home",
    "readUnsure": true,
    "crestOmitted": true,
@@ -214,7 +214,7 @@
    "sources": [
     "src-a8925ffab8f1ce8295",
     "kit-commons-home",
-    "partizan-belgrade-wiki-kit-supply"
+    "pz-fka-s-52212"
    ],
    "reference": "https://www.footballkitarchive.com/fk-partizan-2008-09-home-kit-52212/"
   },
@@ -226,7 +226,7 @@
    "euro": false,
    "origin": "kit-diagram",
    "maker": "Kappa",
-   "sponsor": "MSI",
+   "sponsor": "msi",
    "sourceUrl": "https://commons.wikimedia.org/wiki/FK_Partizan_kits#Home",
    "readUnsure": true,
    "crestOmitted": true,
@@ -271,7 +271,7 @@
    "sources": [
     "src-a8925ffab8f1ce8295",
     "kit-commons-home",
-    "partizan-belgrade-wiki-kit-supply"
+    "pz-fka-s-52209"
    ],
    "reference": "https://www.footballkitarchive.com/fk-partizan-2009-10-home-kit-52209/"
   },
@@ -334,6 +334,7 @@
    "sources": [
     "src-a8925ffab8f1ce8295",
     "kit-commons-home",
+    "pz-fka-s-25904",
     "partizan-belgrade-wiki-kit-supply"
    ],
    "reference": "https://www.footballkitarchive.com/fk-partizan-2010-11-home-kit-25904/"
@@ -393,7 +394,7 @@
    "sources": [
     "src-a8925ffab8f1ce8295",
     "kit-commons-home",
-    "partizan-belgrade-wiki-kit-supply"
+    "pz-fka-s-52205"
    ],
    "reference": "https://www.footballkitarchive.com/fk-partizan-2011-12-home-kit-52205/"
   },
@@ -405,7 +406,7 @@
    "euro": false,
    "origin": "kit-diagram",
    "maker": "adidas",
-   "sponsor": "Lav pivo",
+   "sponsor": "LAV",
    "sourceUrl": "https://commons.wikimedia.org/wiki/FK_Partizan_kits#Home",
    "readUnsure": true,
    "crestOmitted": true,
@@ -459,7 +460,7 @@
    "sources": [
     "src-a8925ffab8f1ce8295",
     "kit-commons-home",
-    "partizan-belgrade-wiki-kit-supply"
+    "pz-fka-s-25900"
    ],
    "reference": "https://www.footballkitarchive.com/fk-partizan-2012-13-home-kit-25900/"
   },
@@ -471,7 +472,7 @@
    "euro": false,
    "origin": "kit-diagram",
    "maker": "adidas",
-   "sponsor": "Lav pivo",
+   "sponsor": "LAV",
    "sourceUrl": "https://commons.wikimedia.org/wiki/FK_Partizan_kits#Home",
    "readUnsure": true,
    "crestOmitted": true,
@@ -516,7 +517,7 @@
    "sources": [
     "src-a8925ffab8f1ce8295",
     "kit-commons-home",
-    "partizan-belgrade-wiki-kit-supply"
+    "pz-fka-s-385736"
    ],
    "reference": "https://www.footballkitarchive.com/fk-partizan-2013-14-home-kit-385736/"
   },
@@ -586,6 +587,7 @@
    "sources": [
     "src-d09f5b8ca4d3409dbf",
     "kit-commons-away",
+    "pz-fka-s-403255",
     "partizan-belgrade-wiki-kit-supply"
    ],
    "reference": "https://www.footballkitarchive.com/fk-partizan-2014-15-away-kit-403255/"
@@ -656,7 +658,7 @@
    "sources": [
     "src-d09f5b8ca4d3409dbf",
     "kit-commons-away",
-    "partizan-belgrade-wiki-kit-supply"
+    "pz-fka-s-25899"
    ],
    "reference": "https://www.footballkitarchive.com/fk-partizan-2015-16-away-kit-25899/"
   },
@@ -714,7 +716,7 @@
    "sources": [
     "src-a8925ffab8f1ce8295",
     "kit-commons-home",
-    "partizan-belgrade-wiki-kit-supply"
+    "pz-fka-s-52198"
    ],
    "reference": "https://www.footballkitarchive.com/fk-partizan-2015-16-home-kit-52198/"
   },
@@ -761,7 +763,7 @@
    "sources": [
     "src-d09f5b8ca4d3409dbf",
     "kit-commons-away",
-    "partizan-belgrade-wiki-kit-supply"
+    "pz-fka-s-52197"
    ],
    "reference": "https://www.footballkitarchive.com/fk-partizan-2016-17-away-kit-52197/"
   },
@@ -817,7 +819,7 @@
    "sources": [
     "src-d09f5b8ca4d3409dbf",
     "kit-commons-away",
-    "partizan-belgrade-wiki-kit-supply"
+    "pz-fka-s-52195"
    ],
    "reference": "https://www.footballkitarchive.com/fk-partizan-2017-18-away-kit-52195/"
   },
@@ -879,7 +881,7 @@
    "sources": [
     "src-d09f5b8ca4d3409dbf",
     "kit-commons-away",
-    "partizan-belgrade-wiki-kit-supply"
+    "pz-fka-s-52194"
    ],
    "reference": "https://www.footballkitarchive.com/fk-partizan-2018-19-away-kit-52194/"
   },
@@ -936,7 +938,7 @@
    "sources": [
     "src-a8925ffab8f1ce8295",
     "kit-commons-home",
-    "partizan-belgrade-wiki-kit-supply"
+    "pz-fka-s-25908"
    ],
    "reference": "https://www.footballkitarchive.com/fk-partizan-2018-19-home-kit-25908/"
   },
@@ -1003,7 +1005,7 @@
    "sources": [
     "src-e806c72d38cc09d7f0",
     "kit-commons-third",
-    "partizan-belgrade-wiki-kit-supply"
+    "pz-fka-s-25898"
    ],
    "reference": "https://www.footballkitarchive.com/fk-partizan-2018-19-third-kit-25898/"
   },
@@ -1060,7 +1062,7 @@
    "sources": [
     "src-a8925ffab8f1ce8295",
     "kit-commons-home",
-    "partizan-belgrade-wiki-kit-supply"
+    "pz-fka-s-26302"
    ],
    "reference": "https://www.footballkitarchive.com/fk-partizan-2019-20-home-kit-26302/"
   },
@@ -1127,7 +1129,7 @@
    "sources": [
     "src-e806c72d38cc09d7f0",
     "kit-commons-third",
-    "partizan-belgrade-wiki-kit-supply"
+    "pz-fka-s-52193"
    ],
    "reference": "https://www.footballkitarchive.com/fk-partizan-2019-20-third-kit-52193/"
   },
@@ -1186,7 +1188,7 @@
    "sources": [
     "src-d09f5b8ca4d3409dbf",
     "kit-commons-away",
-    "partizan-belgrade-wiki-kit-supply"
+    "pz-fka-s-26307"
    ],
    "reference": "https://www.footballkitarchive.com/fk-partizan-2020-21-away-kit-26307/"
   },
@@ -1243,7 +1245,7 @@
    "sources": [
     "src-a8925ffab8f1ce8295",
     "kit-commons-home",
-    "partizan-belgrade-wiki-kit-supply"
+    "pz-fka-s-49131"
    ],
    "reference": "https://www.footballkitarchive.com/fk-partizan-2020-21-home-kit-49131/"
   },
@@ -1308,7 +1310,7 @@
    "sources": [
     "src-e806c72d38cc09d7f0",
     "kit-commons-third",
-    "partizan-belgrade-wiki-kit-supply"
+    "pz-fka-s-26306"
    ],
    "reference": "https://www.footballkitarchive.com/fk-partizan-2020-21-third-kit-26306/"
   },
@@ -1367,7 +1369,7 @@
    "sources": [
     "src-d09f5b8ca4d3409dbf",
     "kit-commons-away",
-    "partizan-belgrade-wiki-kit-supply"
+    "pz-fka-s-40783"
    ],
    "reference": "https://www.footballkitarchive.com/fk-partizan-2021-22-away-kit-40783/"
   },
@@ -1448,7 +1450,7 @@
    "sources": [
     "src-a8925ffab8f1ce8295",
     "kit-commons-home",
-    "partizan-belgrade-wiki-kit-supply"
+    "pz-fka-s-33473"
    ],
    "reference": "https://www.footballkitarchive.com/fk-partizan-2021-22-home-kit-33473/"
   },
@@ -1513,7 +1515,7 @@
    "sources": [
     "src-e806c72d38cc09d7f0",
     "kit-commons-third",
-    "partizan-belgrade-wiki-kit-supply"
+    "pz-fka-s-40782"
    ],
    "reference": "https://www.footballkitarchive.com/fk-partizan-2021-22-third-kit-40782/"
   },
@@ -1575,7 +1577,7 @@
    "sources": [
     "src-d09f5b8ca4d3409dbf",
     "kit-commons-away",
-    "partizan-belgrade-wiki-kit-supply"
+    "pz-fka-s-74891"
    ],
    "reference": "https://www.footballkitarchive.com/fk-partizan-2022-23-away-kit-74891/"
   },
@@ -1633,7 +1635,7 @@
    "sources": [
     "src-a8925ffab8f1ce8295",
     "kit-commons-home",
-    "partizan-belgrade-wiki-kit-supply"
+    "pz-fka-s-74890"
    ],
    "reference": "https://www.footballkitarchive.com/fk-partizan-2022-23-home-kit-74890/"
   },
@@ -1724,7 +1726,7 @@
    "sources": [
     "src-d09f5b8ca4d3409dbf",
     "kit-commons-away",
-    "partizan-belgrade-wiki-kit-supply"
+    "pz-fka-s-169936"
    ],
    "reference": "https://www.footballkitarchive.com/fk-partizan-2023-24-away-kit-169936/"
   },
@@ -1791,7 +1793,7 @@
    "sources": [
     "src-a8925ffab8f1ce8295",
     "kit-commons-home",
-    "partizan-belgrade-wiki-kit-supply"
+    "pz-fka-s-169937"
    ],
    "reference": "https://www.footballkitarchive.com/fk-partizan-2023-24-home-kit-169937/"
   },
@@ -1852,7 +1854,7 @@
    "sources": [
     "src-e806c72d38cc09d7f0",
     "kit-commons-third",
-    "partizan-belgrade-wiki-kit-supply"
+    "pz-fka-s-169935"
    ],
    "reference": "https://www.footballkitarchive.com/fk-partizan-2023-24-third-kit-169935/"
   },
@@ -1943,7 +1945,7 @@
    "sources": [
     "src-d09f5b8ca4d3409dbf",
     "kit-commons-away",
-    "partizan-belgrade-wiki-kit-supply"
+    "pz-fka-s-279969"
    ],
    "reference": "https://www.footballkitarchive.com/fk-partizan-2024-25-away-kit-279969/"
   },
@@ -2004,7 +2006,7 @@
    "sources": [
     "src-e806c72d38cc09d7f0",
     "kit-commons-third",
-    "partizan-belgrade-wiki-kit-supply"
+    "pz-fka-s-288761"
    ],
    "reference": "https://www.footballkitarchive.com/fk-partizan-2024-25-third-kit-288761/"
   },

@@ -63,11 +63,22 @@ for r in rows:
                  'maker': real(r.get('Brand')), 'sponsor': real(r.get('Sponsor'))})
 kits.sort(key=lambda k: (k['season'], k['type'], int(k['fka'])))
 
-core = json.load(open(f'club-packs/{club}/core.json', encoding='utf-8'))
-pack = {}
-for f in core.get('kits', []):
-    v = f.get('value') or {}
-    pack.setdefault((v.get('season'), (v.get('type') or 'home').lower()), []).append(f)
+# every kit the club's pack files hold (core + every wave; this wave is merged last, so it fills any of them by id)
+import glob
+pack, seen_ids = {}, set()
+for path in sorted(glob.glob(f'club-packs/{club}/*.json')):
+    if 'wave-kit-archive-fka-' in path:
+        continue
+    try:
+        doc = json.load(open(path, encoding='utf-8'))
+    except Exception:
+        continue
+    for f in (doc.get('kits') or []) if isinstance(doc, dict) else []:
+        v = f.get('value') or {}
+        if f.get('id') in seen_ids or not v.get('season'):
+            continue
+        seen_ids.add(f['id'])
+        pack.setdefault((v.get('season'), (v.get('type') or 'home').lower()), []).append(f)
 
 src = lambda k: {'id': f'{prefix}-fka-s-{k["fka"]}', 'title': f'{name} {k["season"]} {k["type"]} kit — Football Kit Archive', 'url': k['url'],
                  'publisher': 'Football Kit Archive', 'language': 'en', 'checkedAt': DATE, 'access': 'available'}
