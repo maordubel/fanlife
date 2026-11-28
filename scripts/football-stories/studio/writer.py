@@ -485,6 +485,40 @@ def autofix(s: dict, errs: list[str], ledger: dict, bridges: bool = False) -> di
             if ci < len(chs) and bi < len(chs[ci].get('beats') or []):
                 chs[ci]['beats'][bi]['visual'] = {'type': 'illustration', 'art': 'paper', 'caption': ''}
                 changed = True
+        mt = re.match(r'Chapter (\d+) beat (\d+): table needs a table claim', e)
+        if mt:
+            ci, bi = int(mt.group(1)) - 1, int(mt.group(2)) - 1
+            if ci < len(chs) and bi < len(chs[ci].get('beats') or []):
+                chs[ci]['beats'][bi]['visual'] = {'type': 'illustration', 'art': 'paper', 'caption': ''}
+                changed = True
+    if any(e.startswith('a run card lists consecutive matches') for e in errs):
+        for ch in chs:
+            for b in ch.get('beats') or []:
+                if (b.get('visual') or {}).get('type') == 'run':
+                    b['visual'] = {'type': 'illustration', 'art': 'terrace-crowd', 'caption': ''}
+                    changed = True
+    # the spare openings (hook options 2 and 3) are never spoken: one that fails is replaced by the house's fact-safe
+    # opening rather than sinking the whole script (28.11.2026)
+    bad_spares = sorted({int(m.group(1)) for e in errs for m in [re.match(r'Hook option ([23]):', e)] if m})
+    if bad_spares and isinstance(t.get('hook_options'), list) and len(t['hook_options']) == 3:
+        try:
+            from .house_writer import Book, Pen, hook_options as house_hooks
+            spares = house_hooks(Pen('chronicler', Book(ledger, ledger.get('film_kind') or 'season'), 'spare'))
+        except Exception:  # noqa: BLE001
+            spares = []
+        used = {' '.join(str(o.get('text') or '').casefold().split()) for o in t['hook_options'] if isinstance(o, dict)}
+        for k in bad_spares:
+            for h in spares:
+                key = ' '.join(h['text'].casefold().split())
+                if key in used:
+                    continue
+                trial = copy.deepcopy(t)
+                trial['hook_options'][k - 1] = {'text': h['text'], 'claim_ids': list(h.get('claim_ids') or [])}
+                if not [x for x in hook_option_errors(trial, ledger) if x.startswith(f'Hook option {k}:')]:
+                    t = trial
+                    used.add(key)
+                    changed = True
+                    break
     if any(e.startswith('Description must be') for e in errs):
         d = str(t.get('description') or '').strip()
         if len(d) < 200:   # completed from the film's own title, opening and chapters — words the film already says
