@@ -113,6 +113,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   // the cupboard's rail (kit years bought), the last slip's day, and the film that is playing (film.ts)
   const shirtsRef = useRef<number[]>([]), [shirts, setShirts] = useState<number[]>([]), slipRef = useRef<string | null>(null)
   const filmRef = useRef<{id: FilmId; t: number; world: FilmWorld; shot: number; cues: {at: number; cue: string}[]; frame: FilmFrame | null} | null>(null), [glass, setGlass] = useState<FilmGlass | null>(null), afterFilm = useRef<(() => void) | null>(null)
+  const coldRef = useRef({t: 0, shot: -1})
   const cardsRef = useRef<string[]>([]), [cards, setCards] = useState<string[]>([]), [found, setFound] = useState<CardThing | null>(null), foundT = useRef(0)
 
   /** a cue, when sound is on (every cue is one of the game's own recordings, with a synthesised fallback) */
@@ -548,6 +549,12 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       const live = playing || isCrane(scr) || scr === 'dialogue' || scr === 'film'
       // a film moment: the seconds are counted here, the frame is the stage's, the glass hears only of a new shot
       const fm = scr === 'film' ? filmRef.current : null
+      // the cold open is a picture of the two of them, not a crane over roofs: Dad on his step, then the boy (film.ts)
+      let cold: FilmFrame | null = null
+      if (scr === 'intro' && !reducedRef.current) {
+        const dad = level.hood!.people.find(q => q.id === 'dad'), c = coldRef.current
+        if (dad) { c.t += Math.min(real, 0.1); cold = filmFrame('cold-open', c.t, {hero: {x: sim.x, z: sim.z}, who: {x: dad.x, z: dad.z}, toward: {x: level.goal.x, z: level.goal.z}, tall: window.innerWidth < window.innerHeight * 0.8}, c.shot); c.shot = cold.shot }
+      } else if (scr !== 'intro') { coldRef.current.t = 0; coldRef.current.shot = -1 }
       if (fm) {
         fm.t += Math.min(real, 0.1)
         while (fm.cues.length && fm.cues[0]!.at <= fm.t) cue(fm.cues.shift()!.cue)
@@ -559,12 +566,12 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       // What is not seen is not drawn. Behind a full panel (pause, map, bag, a story card) the street is a still: it is
       // drawn once and kept, so a menu never runs the phone hot. The title's slow crane is drawn every other frame.
       fno++
-      if (isFull(scr) || document.hidden) { if (drawn === scr) return; drawn = scr } else { drawn = ''; if (isCrane(scr) && scr !== 'cutscene' && fno % 2) return }
+      if (isFull(scr) || document.hidden) { if (drawn === scr) return; drawn = scr } else { drawn = ''; if (isCrane(scr) && scr !== 'cutscene' && scr !== 'intro' && fno % 2) return }
       // the conversation as the picture plays it: who speaks, the line's feeling, the lips while the words are typed
       const tk = scr === 'dialogue' ? talkRef.current : null, tn = tk ? nodeOf(tk.script, tk.id) : null, feel = tn ? feelOf(tn) : null
       const a = ambRef.current
-      stage.render(sim, {cam: (playing || scr === 'dialogue') && !fm ? camRef.current : 'chase', ending: false, endT: 0, outcome: null, intro: 0, brief: isCrane(scr), film: fm?.frame ?? null, hood: {job: run.job, scarf: playRef.current.state.keeps.includes('scarf') && wearRef.current, amb: playing || scr === 'dialogue' ? a : null,
-        talk: tn && feel && !tk!.script.narration ? {who: tn.who, key: `${tk!.script.who}:${tn.id}:${tn.line}`, mood: feel.mood, gesture: feel.gesture ?? null, you: feel.you, shot: feel.shot, beat: feel.beat ?? null, speak: typingRef.current ? 1 : 0} : null}}, live ? (isCrane(scr) && scr !== 'cutscene' ? Math.min(0.25, real * 2) : real) : 0)
+      stage.render(sim, {cam: (playing || scr === 'dialogue') && !fm ? camRef.current : 'chase', ending: false, endT: 0, outcome: null, intro: 0, brief: isCrane(scr), film: fm?.frame ?? cold, hood: {job: run.job, scarf: playRef.current.state.keeps.includes('scarf') && wearRef.current, amb: playing || scr === 'dialogue' ? a : null,
+        talk: tn && feel && !tk!.script.narration ? {who: tn.who, key: `${tk!.script.who}:${tn.id}:${tn.line}`, mood: feel.mood, gesture: feel.gesture ?? null, you: feel.you, shot: feel.shot, beat: feel.beat ?? null, speak: typingRef.current ? 1 : 0} : null}}, live ? (isCrane(scr) && scr !== 'cutscene' && scr !== 'intro' ? Math.min(0.25, real * 2) : real) : 0)
       // street voices: soft captions beside whoever spoke (DOM, placed from the picture)
       const list = playing && a ? a.captions : [], sig = list.map(c => c.id).join(',')
       if (sig !== capSig) { capSig = sig; capsRef.current = list.map(c => ({id: c.id, spot: c.spot, key: c.key})); setCaps(capsRef.current) }
@@ -639,7 +646,8 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   const nearPerson = nearId ? w('hood.hud.talk.to', {name: names[nearId] ?? ''}) : null
   const placeName = place ? w(`hood.place.${place}`) : null
   const screen = shell.screen
-  const lookV = screen === 'title' || screen === 'name' || screen === 'intro' || screen === 'boot' ? 'title' : isFull(screen) ? 'dim' : 'none'
+  // the cold open is a picture of people (film.ts), so it is shown clean; with reduced motion it stays the soft crane
+  const lookV = screen === 'title' || screen === 'name' || (screen === 'intro' && reducedEff) || screen === 'boot' ? 'title' : isFull(screen) ? 'dim' : 'none'
   const introLines = COLD_OPEN.lines.map(k => w(k)), outroLines = [1, 2].map(n => w(`hood.outro.${n}`))
   const onIntroBeat = (i: number) => { const r = runRef.current!; r.sim.x = 0; r.sim.z = INTRO_Z[i] ?? INTRO_Z[0]!; r.sim.vx = 0; r.sim.vz = 0 }
   const clubHref = `/clubs/${club.id}`
@@ -752,7 +760,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       {screen === 'cutscene' && <Cinematic lines={outroLines} w={w} reduced={reducedEff} ms={3000} onDone={() => go({t: 'cutDone'})} />}
       {screen === 'dialogue' && talkNode && <Talk portrait={talkNode.who} face={talk!.script.narration ? null : faceOf(talkNode.who)} key={`${talk!.script.who}-${talkNode.id}`} node={talkNode} name={talk!.script.narration ? w('story.complication') : names[talkNode.who] ?? ''} w={w} reduced={reducedEff} onGo={onGo} onChoose={onChoose} onLeave={endTalk} onTyping={v => { typingRef.current = v }} />}
       {screen === 'playing' && caps.length > 0 && <div className={css.lgCaps} role="log" aria-label={w('hood.amb.label')}>{caps.map(c => <p key={c.id} ref={el => { capEls.current[c.id] = el }} className={css.lgCap}>{w(c.key)}</p>)}</div>}
-      {screen === 'pause' && <Pause w={w} mark={mark} crest={club.things?.crest ?? null} club={club.skin.name} name={shell.name} onResume={() => go({t: 'resume'})} onMap={() => { setMapKey(k => k + 1); go({t: 'open', to: 'map'}) }} onBag={() => go({t: 'open', to: 'bag'})} onSettings={() => go({t: 'open', to: 'settings'})} onHelp={() => go({t: 'open', to: 'help'})} onQuit={() => { persist(); setSavedName(shell.name); go({t: 'quit'}) }} />}
+      {screen === 'pause' && <Pause onCupboard={() => go({t: 'open', to: 'cupboard'})} w={w} mark={mark} crest={club.things?.crest ?? null} club={club.skin.name} name={shell.name} onResume={() => go({t: 'resume'})} onMap={() => { setMapKey(k => k + 1); go({t: 'open', to: 'map'}) }} onBag={() => go({t: 'open', to: 'bag'})} onSettings={() => go({t: 'open', to: 'settings'})} onHelp={() => go({t: 'open', to: 'help'})} onQuit={() => { persist(); setSavedName(shell.name); go({t: 'quit'}) }} />}
       {screen === 'settings' && <Settings w={w} s={settings} quality={qualityEff} onChange={changeSettings} onBack={() => go({t: 'back'})} />}
       {screen === 'help' && <Help w={w} onBack={() => go({t: 'back'})} />}
       {screen === 'map' && <MapScreen w={w} run={run} waypoint={waypoint} wayLabel={wayName} accent={accent} mapKey={mapKey} reduced={reducedEff} givers={giverMarks} aerial={aerial} onWaypoint={id => { setWaypoint(id); waypointRef.current = id; persist() }} onClose={() => go({t: 'back'})} onTab={() => go({t: 'open', to: 'bag'})} />}

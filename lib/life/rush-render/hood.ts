@@ -106,7 +106,7 @@ export function dressHood(x: HoodCtx): HoodDress {
         const tall = (f.userData as {tall?: number}).tall ?? (f.scale.y || 1), small = child && tall > 0.86
         // he comes a step nearer to whoever he is talking to (never the other way round: nobody moves the player)
         let wx = 0, wz = 0
-        if (talking && d > 0.01) { const reach = small ? 0.72 : 0.92, go = Math.max(0, Math.min(1.5, d - reach)); wx = (sim.x - p.x) / d * go; wz = (sim.z - p.z) / d * go }
+        if (talking && d > 0.01) { const reach = small ? 0.72 : 0.92, go = d > 3.2 ? 0 : Math.max(0, Math.min(1.5, d - reach)) /* called from down the street he stays on his step: the lens is set on where he stands (stage.ts, farT) */; wx = (sim.x - p.x) / d * go; wz = (sim.z - p.z) / d * go }
         const mx = wx - q.ox, mz = wz - q.oz, md = Math.hypot(mx, mz), stepLen = Math.min(md, 1.25 * dt)
         if (md > 0.001) { q.ox += mx / md * stepLen; q.oz += mz / md * stepLen }
         const mv = dt > 0 ? stepLen / dt : 0

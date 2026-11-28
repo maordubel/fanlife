@@ -10,9 +10,9 @@
  * What a film may say: nothing about the club that the archive does not hold. The shirt on the glass is the kit
  * archive's own; the night is printed as recorded or not at all. The words are the family's, never a fact.
  */
-export type FilmId = 'first-shirt' | 'with-dad'
+export type FilmId = 'first-shirt' | 'with-dad' | 'cold-open'
 export type FilmMood = 'neutral' | 'warm' | 'smile' | 'laugh' | 'proud' | 'surprised'
-export type FilmPose = {speed?: number; mood?: FilmMood; joy?: number; lookDown?: number; celebrate?: boolean; gesture?: 'give' | 'thumb' | 'shoulder' | null; /** his hand goes to the boy: chest (handing over) or shoulder */ reach?: 'chest' | 'shoulder' | null; bend?: number}
+export type FilmPose = {speed?: number; mood?: FilmMood; joy?: number; lookDown?: number; celebrate?: boolean; gesture?: 'give' | 'thumb' | 'shoulder' | 'shrug' | 'wave' | null; /** his hand goes to the boy: chest (handing over) or shoulder */ reach?: 'chest' | 'shoulder' | null; bend?: number}
 export type FilmActor = {x: number; z: number; /** the way he faces, radians (atan2(dx, dz)) */ face: number; pose: FilmPose}
 export type FilmCam = {x: number; y: number; z: number; lx: number; ly: number; lz: number; fov: number}
 export type FilmInsert = 'shirt' | 'night' | null
@@ -23,7 +23,7 @@ export type FilmWorld = {hero: {x: number; z: number}; who: {x: number; z: numbe
 type Shot = {dur: number; caption?: string; insert?: FilmInsert; /** a sound the host plays as the shot opens */ cue?: string; at(k: number, w: Geo): {cam: FilmCam; hero: FilmActor; other: FilmActor}}
 type V = {x: number; z: number}
 type Geo = {H: V; K: V; /** unit from him to the other person */ d: V; /** unit toward the ground */ u: V; /** the right hand of `u` */ r: V; /** along the pavement: square to `d`, on the ground's side */ a: V; tall: boolean}
-type Film = {with: string; /** the mission whose last step it follows */ after: string; shots: Shot[]}
+type Film = {with: string; /** the mission whose last step it follows; null for the picture under the cold open */ after: string | null; shots: Shot[]}
 
 const ease = (k: number) => k * k * (3 - 2 * k)
 const mix = (a: number, b: number, k: number) => a + (b - a) * k
@@ -73,8 +73,24 @@ const WITH_DAD: Film = {
   ],
 }
 
-export const FILMS: Readonly<Record<FilmId, Film>> = {'first-shirt': FIRST_SHIRT, 'with-dad': WITH_DAD}
+/**
+ * The picture under the cold open's two lines (`COLD_OPEN`, 2.6 s a line): Dad on his step with the radio, then the boy
+ * who is about to be called. Nobody is moved: each stands where the street has him. It has no lines of its own.
+ */
+const COLD_OPEN_FILM: Film = {
+  with: 'dad', after: null,
+  shots: [
+    {dur: 2.6, at: (k, g) => { const side = {x: -g.d.z, z: g.d.x}
+      return {cam: cam(add(add(g.K, g.d, mix(-3.4, -2.7, ease(k))), side, 0.7), mix(1.6, 1.45, k), g.K, 1.3, g.tall ? 44 : 36), hero: {...g.H, face: face(g.H, g.K), pose: {mood: 'neutral'}}, other: {...g.K, face: face(g.K, g.H) + 0.5, pose: {mood: 'neutral', lookDown: 0.45, gesture: 'shrug'}}} }},
+    {dur: 60, at: (k, g) => { const side = {x: -g.d.z, z: g.d.x}, kk = Math.min(1, k * 60 / 4)
+      return {cam: cam(add(add(g.H, g.d, mix(2.6, 2.2, ease(kk))), side, 0.55), 0.92, g.H, 0.98, g.tall ? 40 : 34), hero: {...g.H, face: face(g.H, g.K), pose: {mood: kk > 0.4 ? 'smile' : 'neutral', lookDown: -0.15, joy: 0.6}}, other: {...g.K, face: face(g.K, g.H), pose: {mood: 'warm', gesture: 'wave'}}} }},
+  ],
+}
+
+export const FILMS: Readonly<Record<FilmId, Film>> = {'first-shirt': FIRST_SHIRT, 'with-dad': WITH_DAD, 'cold-open': COLD_OPEN_FILM}
 export const FILM_IDS = Object.keys(FILMS) as FilmId[]
+/** the films that are moments of their own (a chapter's last step); the cold open's picture is not one */
+export const MOMENT_FILMS = FILM_IDS.filter(id => FILMS[id].after !== null)
 
 /** the film that follows this mission's last step, if it has one */
 export const filmAfter = (mission: string): FilmId | null => FILM_IDS.find(id => FILMS[id].after === mission) ?? null
