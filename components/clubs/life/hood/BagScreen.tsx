@@ -35,7 +35,7 @@ function Figure({scarf, accent, second}: {scarf: boolean; accent: string; second
   )
 }
 
-export function BagScreen({w, items, cards = [], cardsAll = 0, accent, second, onWear, onClose, onTab}: {w: W; items: BagItem[]; /** THE ALBUM's stickers found in the street */ cards?: CardThing[]; cardsAll?: number; accent: string; second: string; onWear: (on: boolean) => void; onClose: () => void; onTab: () => void}) {
+export function BagScreen({w, items, cards = [], cardsAll = 0, accent, second, onWear, onClose, onTab, onCupboard}: {w: W; items: BagItem[]; /** THE ALBUM's stickers found in the street */ cards?: CardThing[]; cardsAll?: number; accent: string; second: string; onWear: (on: boolean) => void; onClose: () => void; onTab: () => void; /** to what the life kept (the cupboard) */ onCupboard?: () => void}) {
   const [sel, setSel] = useState<BagId>('scarf')
   const it = items.find(i => i.id === sel) ?? items[0]!
   const wearing = items.find(i => i.id === 'scarf')?.worn ?? false
@@ -44,7 +44,7 @@ export function BagScreen({w, items, cards = [], cardsAll = 0, accent, second, o
     <section className={css.lgScreen + ' ' + css.lgBagPage} data-solid="true" aria-label={w('hood.bag.title')} data-life="hood-bag">
       <div className={css.lgBar}>
         <span className={css.lgBrandMark}>{w('hood.brand')}</span>
-        <div className={css.lgTabs}><button type="button" className={css.lgTab} onClick={onTab}>{w('hood.pause.map')}</button><button type="button" className={css.lgTab} aria-current="true">{w('hood.pause.bag')}</button></div>
+        <div className={css.lgTabs}><button type="button" className={css.lgTab} onClick={onTab}>{w('hood.pause.map')}</button><button type="button" className={css.lgTab} aria-current="true">{w('hood.pause.bag')}</button>{onCupboard && <button type="button" className={css.lgTab} onClick={onCupboard}>{w('hood.cup.tab')}</button>}</div>
         <button type="button" className={css.lgIconBtn} aria-label={w('hood.close')} onClick={onClose}><Icon n="close" /></button>
       </div>
       <div><p className={css.lgKicker}>{w('hood.bag.kicker')}</p><h1 className={css.lgH1}>{w('hood.bag.title')}</h1></div>
