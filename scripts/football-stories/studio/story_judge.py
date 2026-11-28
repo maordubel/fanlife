@@ -48,6 +48,10 @@ TALLY = re.compile(r'\b\d+ (?:matches|games)\b[^.]{0,40}\b\d+ (?:of them )?(?:wo
 RESULT_ONLY = re.compile(r'^(?:[^.]{0,40}\b(?:beat|defeated|lost to|drew with|were beaten|were held|won)\b[^.]{0,40}\d+\s*[–-]\s*\d+[^.]{0,30}\.)$', re.I)
 CALENDAR = re.compile(r'^(?:(?:In|By|Then|And|From|Early|Late|Mid-?)\s+(?:early |late |mid-)?)?(?:January|February|March|April|May|June|July|'
                       r'August|September|October|November|December)\b(?!\s+\d{4}\b,)', re.I)
+COLOUR = re.compile(r'\b(chilly|grey skies|freezing|under the floodlights|floodlit|electric (?:atmosphere|wall)|wall of sound|raptures|'
+                    r'hostile atmosphere|stunned (?:supporters|silence|crowd)|deafening|reverberat\w+|bitter cold|drizzle|sun-?drenched|'
+                    r'heavy skies|twilight|roar(?:ed|ing)? (?:crowd|stands)|sea of (?:green|red|blue|white)|cauldron)\b', re.I)
+MATCH_VERB = re.compile(r'\b(?:against|v|versus|over|to)\s+[A-Z][a-z]+', re.I)
 LEAK = re.compile(r'^(?:Establish|Show|Raise|Navigate|Build|Set up|Introduce|Reveal|Cold open|Plant|Pay off|Cut to|The turn —)\b')
 DATE = re.compile(r'\b\d{1,2} (?:January|February|March|April|May|June|July|August|September|October|November|December) \d{4}\b')
 NUMBER = re.compile(r'\b\d[\d,.]*\b|\b(?:first|second|third|fourth|fifth|last|twice|three|four|five|six|seven|eight|nine|ten)\b', re.I)
@@ -185,6 +189,16 @@ def judge(script: dict, ledger: dict) -> dict:
             fail('slow', min(12, (avg - 32) * 1.5), f'{round(avg)} words a beat on average')
         if long_:
             fail('slow', min(10, 2 * len(long_)), f'{len(long_)} beats over 45 words')
+    # 14 invented colour: the weather, the light, the noise and the mood of a stand are facts like any other (the free
+    # model on 28.11.2026: "a chilly November afternoon under grey Scottish skies", "raptures of pure joy")
+    for x in ss:
+        if COLOUR.search(x):
+            fail('colour', 4, x)
+    # 15 a match told without its score: a result the viewer has to guess is not a scene
+    for x in ss:
+        if MATCH_VERB.search(x) and not re.search(r'\d\s*[–-]\s*\d|\b(?:nil|one|two|three|four|five|six|seven)[–-](?:nil|one|two|three|four|five|six|seven)\b', x, re.I) \
+                and re.search(r'\b(?:beat|defeated|thrash\w*|dismantled|brushed aside|fell|won|lost|drew)\b', x, re.I):
+            fail('scoreless', 2, x)
     score = max(0, round(100 - sum(f['cost'] for f in fails)))
     return {'score': score, 'verdict': 'pass' if score >= PASS else 'rewrite', 'sentences': len(ss), 'words': words,
             'questions_per_100_words': round(per100, 2), 'vague_share': round(share, 2), 'failures': fails}
@@ -222,5 +236,7 @@ RULES = {
     'calendar': 'Do not walk through the months ("November brought…"); cut from scene to scene by what changed',
     'leak': 'A planning note is never narration ("Establish…", "Raise the stakes…"): say the event itself',
     'slow': 'Shorter beats: one idea a beat, 12–30 words, so every beat gets its own picture or graphic',
+    'colour': 'No invented weather, light, noise or mood: say only what a claim records (a crowd, a ground, a minute)',
+    'scoreless': 'Give every match you tell its score',
     'hook': 'The hook: never open on a date; a first sentence of under 26 words with a name and a stake; withhold the big result',
 }
