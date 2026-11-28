@@ -95,7 +95,8 @@
     "fka-k-78167",
     "fka-k-78167",
     "uefa-fka-k-78167"
-   ]
+   ],
+   "reference": "https://www.footballkitarchive.com/hsk-zrinjski-2022-23-home-kit-78167/"
   },
   {
    "id": "cof-k-18",
@@ -177,7 +178,8 @@
     "fka-k-78166",
     "fka-k-78166",
     "uefa-fka-k-78166"
-   ]
+   ],
+   "reference": "https://www.footballkitarchive.com/hsk-zrinjski-2022-23-away-kit-78166/"
   },
   {
    "id": "cof-k-19",
@@ -337,7 +339,8 @@
     "fka-k-102801",
     "fka-k-102801",
     "uefa-fka-k-102801"
-   ]
+   ],
+   "reference": "https://www.footballkitarchive.com/hsk-zrinjski-2020-21-home-kit-102801/"
   },
   {
    "id": "cof-k-16",
@@ -414,7 +417,8 @@
     "fka-k-102800",
     "fka-k-102800",
     "uefa-fka-k-102800"
-   ]
+   ],
+   "reference": "https://www.footballkitarchive.com/hsk-zrinjski-2020-21-away-kit-102800/"
   },
   {
    "id": "cof-k-12",
@@ -496,7 +500,8 @@
     "fka-k-102797",
     "fka-k-102797",
     "uefa-fka-k-102797"
-   ]
+   ],
+   "reference": "https://www.footballkitarchive.com/hsk-zrinjski-2018-19-home-kit-102797/"
   },
   {
    "id": "cof-k-13",
@@ -613,7 +618,8 @@
    "twin": [
     "fka-k-120774",
     "fka-k-120774"
-   ]
+   ],
+   "reference": "https://www.footballkitarchive.com/hsk-zrinjski-2018-19-away-kit-120774/"
   },
   {
    "id": "cof-k-14",
@@ -690,7 +696,8 @@
     "fka-k-102795",
     "fka-k-102795",
     "uefa-fka-k-102795"
-   ]
+   ],
+   "reference": "https://www.footballkitarchive.com/hsk-zrinjski-2018-19-third-kit-102795/"
   },
   {
    "id": "cof-k-09",
@@ -772,7 +779,8 @@
     "fka-k-173653",
     "fka-k-173653",
     "uefa-fka-k-173653"
-   ]
+   ],
+   "reference": "https://www.footballkitarchive.com/hsk-zrinjski-2016-17-home-kit-173653/"
   },
   {
    "id": "cof-k-10",
@@ -858,7 +866,8 @@
    "twin": [
     "fka-k-173652",
     "fka-k-173652"
-   ]
+   ],
+   "reference": "https://www.footballkitarchive.com/hsk-zrinjski-2016-17-away-kit-173652/"
   },
   {
    "id": "cof-k-11",
@@ -1023,7 +1032,8 @@
     "fka-k-154131",
     "fka-k-154131",
     "uefa-fka-k-154131"
-   ]
+   ],
+   "reference": "https://www.footballkitarchive.com/hsk-zrinjski-2015-16-home-kit-154131/"
   },
   {
    "id": "cof-k-07",
@@ -1109,7 +1119,8 @@
    "twin": [
     "fka-k-479739",
     "fka-k-479739"
-   ]
+   ],
+   "reference": "https://www.footballkitarchive.com/hsk-zrinjski-2014-15-away-kit-479739/"
   },
   {
    "id": "cof-k-05",
@@ -1273,7 +1284,8 @@
    "twin": [
     "fka-k-479741",
     "fka-k-479741"
-   ]
+   ],
+   "reference": "https://www.footballkitarchive.com/hsk-zrinjski-2013-14-away-kit-479741/"
   },
   {
    "id": "cof-k-03",
@@ -1536,7 +1548,8 @@
      "wave-kits-fka-2026-10-06.json",
      "wave-kits-photos-2026-10-08.json"
     ]
-   }
+   },
+   "reference": "https://www.footballkitarchive.com/hsk-zrinjski-2005-06-home-kit-154144/"
   },
   {
    "id": "cof-k-02",
@@ -1667,7 +1680,8 @@
    "notes": [],
    "verified": null,
    "readUnsure": true,
-   "twin": []
+   "twin": [],
+   "reference": "https://www.footballkitarchive.com/hsk-zrinjski-2019-20-away-kit-102798/"
   },
   {
    "id": "photo-k-02",
@@ -1710,7 +1724,8 @@
    "notes": [],
    "verified": null,
    "readUnsure": true,
-   "twin": []
+   "twin": [],
+   "reference": "https://www.footballkitarchive.com/hsk-zrinjski-2021-22-away-kit-102803/"
   },
   {
    "id": "photo-k-03",
@@ -1753,7 +1768,8 @@
    "notes": [],
    "verified": null,
    "readUnsure": true,
-   "twin": []
+   "twin": [],
+   "reference": "https://www.footballkitarchive.com/hsk-zrinjski-2021-22-home-kit-102804/"
   }
  ],
  "photoKits": 3

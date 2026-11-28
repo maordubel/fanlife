@@ -11,7 +11,8 @@ import type {ClubData} from './contract'
 import fenerbahce from '@/club-packs/fenerbahce/wave-kit-archive-fka-2026-11-28.json'
 import partizan from '@/club-packs/partizan-belgrade/wave-kit-archive-fka-2026-11-28.json'
 import hapoelPetahTikva from '@/club-packs/hapoel-petah-tikva/wave-kit-archive-fka-2026-11-28.json'
-const FKA:Record<string,unknown>={fenerbahce,'partizan-belgrade':partizan,'hapoel-petah-tikva':hapoelPetahTikva}
+import zrinjski from '@/club-packs/zrinjski-mostar/wave-kit-archive-fka-2026-11-28.json'
+const FKA:Record<string,unknown>={fenerbahce,'partizan-belgrade':partizan,'hapoel-petah-tikva':hapoelPetahTikva,'zrinjski-mostar':zrinjski}
 /** Merged last (compilePackEuro), so a fill record reaches a kit of any earlier wave by its id. */
 export const withKitWave=<T extends Record<string,unknown>>(club:string,pack:T):T=>FKA[club]?mergeWave(pack,FKA[club] as never):pack
 type Row=[string,string,string]
