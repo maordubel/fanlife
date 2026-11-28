@@ -9,7 +9,7 @@ from studio.lab import reference_check
 
 DOS = Path(__file__).resolve().parents[1] / 'dossiers'
 REFS = [('celtic-2016-17-invincibles', 'celtic', '2016/17', 8), ('atalanta-2023-24-dublin', 'atalanta', '2023/24', 7),
-        ('partizan-belgrade-1989-90-celtic', 'partizan-belgrade', '1989/90', 6)]
+        ('partizan-belgrade-1989-90-celtic', 'partizan-belgrade', '1989/90', 7)]
 PACKS = (research.COMPILED / 'celtic.json').exists()
 
 

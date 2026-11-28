@@ -136,6 +136,18 @@
      }
     },
     {
+     "narration": "Celtic fly in by way of Dubrovnik. They are the holders of the Scottish Cup, and they arrive expecting to go through.",
+     "claim_ids": [
+      "w-mostar",
+      "partizan-belgrade:m-uefa-1211"
+     ],
+     "visual": {
+      "type": "illustration",
+      "art": "beat:common/airport-gate-kr",
+      "caption": "Via Dubrovnik"
+     }
+    },
+    {
      "narration": "What Partizan want is simple: a lead to take to Glasgow, and no goal for Celtic. Goran Milojević scores on nineteen minutes.",
      "claim_ids": [
       "partizan-belgrade:m-uefa-1211"
@@ -215,6 +227,21 @@
       "backdrop": "beat:common/header-goalmouth-kr"
      },
      "pace": "fast"
+    },
+    {
+     "narration": "Every goal now changes who is going through. Away goals count double if it ends level, and Partizan have already scored two of them in Glasgow.",
+     "claim_ids": [
+      "w-glasgow",
+      "partizan-belgrade:m-uefa-1211",
+      "partizan-belgrade:m-uefa-1212"
+     ],
+     "visual": {
+      "type": "fact",
+      "heading": "The away-goals rule",
+      "text": "Level on aggregate: the side with more goals away from home goes through.",
+      "claim": "w-glasgow",
+      "backdrop": "beat:common/scrapbook-desk-kr"
+     }
     },
     {
      "narration": "Fifty minutes, Aleksandar Djordjevic. Two all, and Partizan are ahead again on away goals.",
@@ -307,7 +334,7 @@
      "pace": "slow"
     },
     {
-     "narration": "Sladjan Šćepović heads it. The goalkeeper gets a hand to it, and it goes in. Eighty-nine minutes. Five four.",
+     "narration": "Sladjan Šćepović heads it. Pat Bonner gets a hand to it, it goes past Paul Elliott on the line, and it goes in. Eighty-nine minutes. Five four.",
      "claim_ids": [
       "partizan-belgrade:m-uefa-1212",
       "w-glasgow"
@@ -380,6 +407,18 @@
       ],
       "label": "Through twice, on the edge both times"
      }
+    },
+    {
+     "narration": "The second leg against Groningen was back at their own ground, the Stadion JNA, in front of fifty thousand people. It finished three one, with Djurovski scoring again, and Partizan were through again, six five on aggregate.",
+     "claim_ids": [
+      "partizan-belgrade:m-uefa-1767",
+      "partizan-belgrade:m-uefa-1766"
+     ],
+     "visual": {
+      "type": "versus",
+      "claim": "partizan-belgrade:m-uefa-1767"
+     },
+     "sfx": "roar"
     },
     {
      "narration": "In the quarter-final it was Dinamo Bucureşti, and it ended there, one two and nil two. Sampdoria won the cup that season.",
