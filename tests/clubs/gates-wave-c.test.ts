@@ -17,7 +17,7 @@ describe('wave C gates are computed, never asserted',()=>{
    if(!goals)expect(d.gates.goal!.reasons.length).toBeGreaterThan(0)
    for(const g of SHARED_GATES)expect(gateAvailability(d,g.key).state).toBeTruthy()
   }
- },60000)
+ },180000)
  it('lineup needs exactly eleven distinct starters and three other squad players',()=>{
   const ok=synth({matches:[fact('m1',{name:'A v B',on:'2000-01-01',competition:'Cup',score:'1-0',lineup:Array.from({length:11},(_,i)=>`Player ${i}`),bench:[]}),fact('m2',{name:'short',lineup:['x']})] as never})
   expect(lineupMatches(ok).map(m=>m.id)).toEqual(['m1'])

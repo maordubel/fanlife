@@ -6,6 +6,7 @@ import {crestFor} from '@/lib/clubs/crest'
 import {kitViews} from '@/lib/clubs/gate-content'
 import {kitTypeKey} from '@/lib/clubs/kit-model'
 import {kitArt} from '@/lib/clubs/kit-sources'
+import type {QuizThing} from '@/lib/life/hood/slip'
 import type {CardThing, HoodThings, KitThing} from '@/lib/life/hood/things'
 
 /**
@@ -36,5 +37,31 @@ export function lifeThings(club: ClubData): HoodThings {
     const src = p?.file && (p.status === 'photo' || p.portrait === 'painted') ? p.file : null
     return [{id: `${id}:${r.slot}`, code: p?.code ?? '', name: r.name, from: r.from, to: typeof r.to === 'number' ? r.to : r.from, src, kit: r.kit ?? null}]
   })
-  return {crest: crestFor(id), kits: [...byYear.values()].sort((a, b) => a.year - b.year), cards}
+  return {crest: crestFor(id), kits: [...byYear.values()].sort((a, b) => a.year - b.year), cards, quiz: lifeQuiz(club)}
+}
+
+/** how many questions of one decade the game carries (the page stays light; the slip needs three a day) */
+const PER_DECADE = 14
+const fnv = (s: string): number => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) } return h >>> 0 }
+
+/**
+ * The kiosk's slip (`lib/life/hood/slip.ts`): one-answer questions of the club's own trivia bank, each with real wrong
+ * answers of the same kind (its written alternatives, else its pool), and the decade it is about, so a boy is never
+ * asked about a year that has not happened to him yet. A question about no decade is not carried: the slip cannot
+ * place it in his life.
+ */
+export function lifeQuiz(club: ClubData): QuizThing[] {
+  const pools = club.trivia.pools ?? {}
+  const byDecade = new Map<number, QuizThing[]>()
+  for (const q of club.trivia.questions) {
+    if (q.type !== 'mcq' || typeof q.answer !== 'string' || !q.decades.length) continue
+    const answer = q.answer, alt = q.distractors?.length ? q.distractors : q.pool ? pools[q.pool] ?? [] : []
+    const wrong = [...new Set(alt.filter(x => x && x !== answer))].sort((a, b) => fnv(q.id + a) - fnv(q.id + b)).slice(0, 3)
+    if (wrong.length < 3) continue
+    const decade = Math.max(...q.decades)
+    const list = byDecade.get(decade) ?? []
+    list.push({id: q.id, prompt: q.prompt, answer, wrong, decade, explain: q.explanation})
+    byDecade.set(decade, list)
+  }
+  return [...byDecade.entries()].sort((a, b) => a[0] - b[0]).flatMap(([, list]) => list.sort((a, b) => fnv(a.id) - fnv(b.id)).slice(0, PER_DECADE))
 }

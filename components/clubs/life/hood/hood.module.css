@@ -583,3 +583,109 @@
 /* the words of a conversation sit like a film's subtitles on a quiet plate */
 .lgTalkBox { box-shadow: 0 18px 40px -18px color-mix(in srgb, var(--life-scene-black) 85%, transparent); }
 .lgTalkText { text-wrap: pretty; }
+
+/* ───────── film moments (lib/life/hood/film.ts): the frame closed, the real shirt or the recorded night on the glass, one line ───────── */
+.lgFilm { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
+.lgBars[data-film='true'] i { block-size: 11vh; }
+.lgFilmLine { position: absolute; inset-inline: 0; inset-block-end: calc(11vh + 18px + var(--lg-safe-b)); margin: 0 auto; inline-size: min(100% - 40px, 34rem); text-align: center; font-size: 1.125rem; line-height: 1.3; font-style: italic; color: var(--lg-cream); text-shadow: 0 2px 14px color-mix(in srgb, var(--life-scene-black) 90%, transparent), 0 0 2px var(--life-scene-black); animation: lgFilmLine .7s var(--lg-ease) .25s both; }
+.lgFilmSkip { pointer-events: auto; position: absolute; inset-block-start: calc(10px + var(--lg-safe-t)); inset-inline-end: 12px; min-block-size: 44px; min-inline-size: 64px; padding-inline: 14px; border-radius: 22px; border: 1px solid var(--lg-line); background: var(--lg-glass); color: var(--lg-cream-dim); font-family: var(--lg-head); letter-spacing: .14em; text-transform: uppercase; font-size: .75rem; z-index: 3; }
+.lgFilmShirt { position: absolute; inset: 11vh 0; display: grid; place-content: center; justify-items: center; gap: 10px; background: radial-gradient(ellipse at 50% 45%, color-mix(in srgb, var(--lg-navy) 55%, transparent), color-mix(in srgb, var(--life-scene-black) 88%, transparent)); animation: lgFade .5s both; }
+.lgFilmShirt > img { position: relative; inline-size: min(64vw, 44vh, 22rem); aspect-ratio: 1; object-fit: contain; filter: drop-shadow(0 26px 30px color-mix(in srgb, var(--life-scene-black) 75%, transparent)); animation: lgFilmShirt 3.4s var(--lg-ease) both; transform-origin: 50% 8%; }
+.lgFilmGlow { position: absolute; inset-inline: 0; margin-inline: auto; inline-size: min(80vw, 30rem); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--lg-cream) 26%, transparent), transparent 62%); animation: lgFilmGlow 3.4s ease-out both; }
+.lgFilmShirt p { position: relative; margin: 0; display: flex; align-items: center; gap: 10px; font-family: var(--lg-head); letter-spacing: .18em; text-transform: uppercase; font-size: .875rem; color: var(--lg-cream); animation: lgFilmLine .7s var(--lg-ease) .9s both; }
+.lgFilmShirt p img { inline-size: 28px; block-size: 28px; object-fit: contain; }
+.lgFilmNight { position: absolute; inset-block-start: calc(11vh + 18px); inset-inline-start: 18px; margin: 0; display: grid; gap: 2px; padding-inline-start: 12px; border-inline-start: 3px solid var(--lg-accent); text-shadow: 0 2px 12px color-mix(in srgb, var(--life-scene-black) 85%, transparent); animation: lgFilmLine .7s var(--lg-ease) .4s both; }
+.lgFilmNight small { font-family: var(--lg-head); letter-spacing: .2em; text-transform: uppercase; font-size: .625rem; color: var(--lg-cream-dim); }
+.lgFilmNight b { font-family: var(--lg-head); font-size: 1.5rem; text-transform: uppercase; line-height: 1; }
+.lgFilmNight span { font-size: .875rem; color: var(--lg-cream); }
+@keyframes lgFilmLine { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes lgFilmShirt { 0% { opacity: 0; transform: translateY(26px) scale(.86) rotate(-3deg); } 22% { opacity: 1; transform: translateY(0) scale(1) rotate(1.4deg); } 60% { transform: rotate(-.8deg); } 100% { opacity: 1; transform: scale(1.05) rotate(0); } }
+@keyframes lgFilmGlow { from { opacity: 0; transform: scale(.6); } 40% { opacity: 1; } to { opacity: .7; transform: scale(1.15); } }
+@media (min-width: 900px) { .lgFilmLine { font-size: 1.375rem; } .lgFilmNight { inset-inline-start: 6vw; } .lgFilmNight b { font-size: 2rem; } }
+@media (prefers-reduced-motion: reduce) { .lgFilmShirt > img, .lgFilmGlow, .lgFilmLine, .lgFilmShirt p, .lgFilmNight { animation: none; } }
+
+/* ───────── the cupboard (lib/life/hood/cupboard.ts): a rail of real shirts, a shelf, the stubs ───────── */
+.lgCup { gap: 14px; }
+.lgCupHead { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex: none; }
+.lgCupPride { margin: 0; display: grid; grid-template-columns: auto auto; column-gap: 8px; align-items: center; justify-items: end; text-align: end; }
+.lgCupPride img { grid-row: span 2; inline-size: 40px; block-size: 40px; object-fit: contain; }
+.lgCupPride b { font-family: var(--lg-head); font-size: 2.25rem; line-height: .9; color: var(--lg-accent); }
+.lgCupPride span { grid-column: 2; font-family: var(--lg-head); letter-spacing: .14em; text-transform: uppercase; font-size: .625rem; color: var(--lg-cream-dim); }
+.lgCupPride em { white-space: nowrap; grid-column: 1 / -1; font-style: normal; font-size: .75rem; color: var(--lg-cream-dim); margin-block-start: 4px; }
+.lgCupBody { display: grid; gap: 16px; }
+.lgCup h2 { display: flex; align-items: baseline; gap: 10px; margin: 0 0 8px; font-family: var(--lg-head); font-size: 1.125rem; letter-spacing: .08em; text-transform: uppercase; }
+.lgCup h2 small { font-size: .6875rem; letter-spacing: .12em; color: var(--lg-cream-dim); }
+.lgCup h2 a { margin-inline-start: auto; display: inline-flex; align-items: center; gap: 4px; font-family: var(--lg-body); font-size: .75rem; letter-spacing: 0; text-transform: none; color: var(--lg-cream-dim); text-decoration: none; }
+.lgCup h2 a svg { inline-size: 12px; block-size: 12px; }
+.lgCupNone, .lgCupHint { margin: 0; font-size: .875rem; line-height: 1.4; color: var(--lg-cream-dim); }
+.lgCupHint { margin-block-start: 10px; padding-inline-start: 10px; border-inline-start: 2px solid var(--lg-accent); }
+.lgCupRail { padding: 14px 14px 16px; border-radius: 18px; border: 1px solid var(--lg-line); background: linear-gradient(180deg, color-mix(in srgb, var(--lg-navy-3) 60%, transparent), var(--lg-glass-solid)); }
+.lgCupHang { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 12px; }
+.lgCupHang li { position: relative; display: grid; justify-items: center; align-content: start; gap: 3px; padding-block-start: 16px; text-align: center; }
+/* the rail runs behind every row, and each shirt hangs from it by its hook */
+.lgCupHang li::before { content: ''; position: absolute; inset-block-start: 0; inset-inline: -6px; block-size: 3px; border-radius: 2px; background: color-mix(in srgb, var(--lg-cream) 42%, transparent); }
+.lgCupHang li > i { position: absolute; inset-block-start: 0; inline-size: 12px; block-size: 18px; border: 2px solid color-mix(in srgb, var(--lg-cream) 60%, transparent); border-block-end: 0; border-radius: 8px 8px 0 0; }
+.lgCupHang img { inline-size: 100%; max-inline-size: 9.5rem; aspect-ratio: 1; object-fit: contain; filter: drop-shadow(0 12px 12px color-mix(in srgb, var(--life-scene-black) 60%, transparent)); transform-origin: 50% 0; animation: lgCupSway 5s ease-in-out infinite alternate; }
+.lgCupHang li:nth-child(even) img { animation-delay: -2.4s; }
+.lgCupHang li[data-how='shop'] img { opacity: .38; filter: grayscale(.7); animation: none; }
+.lgCupHang li[data-how='first'] img { filter: drop-shadow(0 0 18px color-mix(in srgb, var(--lg-accent) 45%, transparent)) drop-shadow(0 12px 12px color-mix(in srgb, var(--life-scene-black) 60%, transparent)); }
+.lgCupHang b { font-family: var(--lg-head); letter-spacing: .08em; font-size: .9375rem; }
+.lgCupHang small { font-size: .6875rem; color: var(--lg-cream-dim); }
+.lgCupBuy { margin-block-start: 6px; block-size: 44px; min-block-size: 44px; padding-inline: 14px; border-radius: 12px; border: 1px solid var(--lg-accent); background: transparent; color: var(--lg-cream); font-family: var(--lg-head); letter-spacing: .1em; text-transform: uppercase; font-size: .8125rem; }
+.lgCupBuy[disabled] { border-color: var(--lg-line); color: var(--lg-cream-dim); }
+.lgCupAgain { display: inline-flex; align-items: center; gap: 6px; min-block-size: 44px; padding-inline: 12px; border-radius: 22px; border: 1px solid var(--lg-line); background: var(--lg-glass); color: var(--lg-cream); font-size: .8125rem; }
+.lgCupAgain svg { inline-size: 12px; block-size: 12px; }
+.lgCupNote { margin: 0; font-style: italic; font-size: .8125rem; line-height: 1.35; color: var(--lg-cream); }
+.lgCupSide { display: grid; gap: 16px; align-content: start; }
+.lgCupShelf { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.lgCupShelf li { display: grid; grid-template-columns: 64px 1fr; gap: 12px; padding: 12px; border-radius: 14px; border: 1px solid var(--lg-line); background: var(--lg-glass-solid); border-block-end: 4px solid color-mix(in srgb, var(--lg-cream) 22%, transparent); }
+.lgCupShelf li > img, .lgCupShelf li > span { inline-size: 64px; block-size: 64px; border-radius: 10px; object-fit: cover; background: var(--lg-navy-3); display: grid; place-items: center; }
+.lgCupShelf li > span svg { inline-size: 26px; block-size: 26px; opacity: .7; }
+.lgCupShelf div { display: grid; gap: 4px; justify-items: start; }
+.lgCupShelf b { font-family: var(--lg-head); font-size: 1.0625rem; letter-spacing: .04em; text-transform: uppercase; }
+.lgCupShelf p { margin: 0; font-size: .8125rem; line-height: 1.35; color: var(--lg-cream-dim); }
+.lgCupWhen { font-family: var(--lg-head); letter-spacing: .14em; text-transform: uppercase; font-size: .625rem; color: var(--lg-accent); }
+.lgCupStubs { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+/* a ticket stub: the torn edge is a row of bites out of the paper */
+.lgCupStubs li { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: baseline; padding: 10px 14px 10px 20px; background: var(--lg-cream); color: var(--lg-navy); border-radius: 4px; -webkit-mask: radial-gradient(circle at 0 50%, transparent 5px, var(--life-scene-black) 5.5px) 0 0 / 100% 14px; mask: radial-gradient(circle at 0 50%, transparent 5px, var(--life-scene-black) 5.5px) 0 0 / 100% 14px; }
+.lgCupStubs small { grid-column: 1 / -1; font-family: var(--lg-head); letter-spacing: .14em; text-transform: uppercase; font-size: .625rem; opacity: .7; }
+.lgCupStubs b { font-family: var(--lg-head); font-size: 1.5rem; line-height: 1; }
+.lgCupStubs span { font-size: .8125rem; }
+.lgCupMeter { block-size: 6px; border-radius: 3px; background: var(--lg-line); overflow: hidden; }
+.lgCupMeter i { display: block; block-size: 100%; background: var(--lg-accent); }
+@keyframes lgCupSway { from { transform: rotate(-1.2deg); } to { transform: rotate(1.2deg); } }
+@media (min-width: 560px) { .lgCupHang { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* desktop is its own layout: the rail is the wall, the shelf and the stubs a column beside it */
+@media (min-width: 900px) {
+  .lgCup { padding-inline: max(18px, calc((100% - 76rem) / 2)); }
+  .lgCupBody { grid-template-columns: minmax(0, 1.5fr) minmax(20rem, 1fr); align-items: start; gap: 22px; }
+  .lgCupHang { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 16px; }
+  .lgCupRail { padding: 20px 22px 24px; }
+  .lgCupPride b { font-size: 3rem; }
+}
+@media (prefers-reduced-motion: reduce) { .lgCupHang img { animation: none; } }
+
+/* ───────── the kiosk's slip (lib/life/hood/slip.ts) ───────── */
+.lgSlip { gap: 14px; }
+.lgSlipPaper { align-self: center; inline-size: min(100%, 34rem); display: grid; gap: 12px; padding: 20px 18px 22px; border-radius: 6px; background: var(--lg-cream); color: var(--lg-navy); box-shadow: 0 24px 40px -20px color-mix(in srgb, var(--life-scene-black) 80%, transparent); transform: rotate(-.4deg); }
+.lgSlipPaper .lgKicker { color: color-mix(in srgb, var(--lg-navy) 70%, transparent); }
+.lgSlipPaper .lgH1 { text-shadow: none; font-size: 2rem; padding-block-end: 10px; border-block-end: 2px dashed color-mix(in srgb, var(--lg-navy) 35%, transparent); }
+.lgSlipCount { margin: 0; display: flex; align-items: center; justify-content: space-between; font-family: var(--lg-head); letter-spacing: .14em; text-transform: uppercase; font-size: .6875rem; }
+.lgSlipCount i { display: flex; gap: 6px; }
+.lgSlipCount span { inline-size: 12px; block-size: 12px; border-radius: 50%; border: 2px solid var(--lg-navy); }
+.lgSlipCount span[data-on='right'] { background: var(--lg-navy); }
+.lgSlipCount span[data-on='wrong'] { opacity: .35; }
+.lgSlipCount span[data-on='now'] { box-shadow: 0 0 0 3px color-mix(in srgb, var(--lg-navy) 22%, transparent); }
+.lgSlipQ { margin: 0; font-size: 1.125rem; line-height: 1.3; font-weight: 700; }
+.lgSlipOpts { display: grid; gap: 8px; }
+.lgSlipOpt { min-block-size: 48px; padding: 10px 14px; text-align: start; border-radius: 10px; border: 2px solid var(--lg-navy); background: transparent; color: var(--lg-navy); font-size: 1rem; font-weight: 600; }
+.lgSlipOpt[data-state='right'] { background: var(--lg-navy); color: var(--lg-cream); }
+.lgSlipOpt[data-state='wrong'] { text-decoration: line-through; opacity: .55; }
+.lgSlipOpt[data-state='off'] { opacity: .4; }
+.lgSlipSay, .lgSlipEnd { display: grid; gap: 8px; }
+.lgSlipSay b, .lgSlipEnd b { font-family: var(--lg-head); letter-spacing: .06em; text-transform: uppercase; font-size: 1.25rem; }
+.lgSlipSay p, .lgSlipEnd p { margin: 0; font-size: .875rem; line-height: 1.4; }
+.lgSlipPaper .lgBtn { background: var(--lg-navy); color: var(--lg-cream); border-color: transparent; box-shadow: none; }
+.lgSlipDeep { display: inline-flex; align-items: center; gap: 6px; color: var(--lg-navy); font-size: .875rem; font-weight: 600; }
+.lgSlipDeep svg { inline-size: 12px; block-size: 12px; }
+@media (min-width: 900px) { .lgSlipPaper { margin-block-start: 3vh; padding: 28px 28px 30px; } .lgSlipOpts { grid-template-columns: 1fr 1fr; } .lgSlipQ { font-size: 1.25rem; } }

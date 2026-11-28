@@ -10,7 +10,7 @@
  */
 export type KitThing = {year: number; season: string; src: string}
 export type CardThing = {id: string; code: string; name: string; from: number; to: number; /** the pressed sticker, when one exists */ src: string | null; /** the shirt of his years */ kit: string | null}
-export type HoodThings = {crest: string | null; kits: KitThing[]; cards: CardThing[]}
+export type HoodThings = {crest: string | null; kits: KitThing[]; cards: CardThing[]; /** sourced questions of the club's own trivia bank, for the kiosk's slip (`slip.ts`) */ quiz?: import('./slip').QuizThing[]}
 
 export const NO_THINGS: HoodThings = {crest: null, kits: [], cards: []}
 

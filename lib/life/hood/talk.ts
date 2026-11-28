@@ -10,7 +10,7 @@ import type {JobState} from './run'
 import {momentAt, momentEffect} from './story/moments'
 
 /** `accept`: the M1 job opens. A story choice: `story:accept:<mission>:<approach>`, `story:answer:<choice>`, `story:end-day`. */
-export type Effect = 'accept' | `story:${string}`
+export type Effect = 'accept' | `story:${string}` | /** the host's own doors (the kiosk's slip, the rail) */ `hood:${string}`
 export type TalkChoice = {key: string; to: string | null; effect?: Effect}
 /** what a line FEELS like: the speaker's face, what his arms and body do with it, how the camera holds it, and how the player's own face answers */
 export type TalkMood = 'neutral' | 'warm' | 'smile' | 'laugh' | 'worried' | 'proud' | 'surprised'

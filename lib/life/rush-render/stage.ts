@@ -42,7 +42,7 @@ import {charNow, type CastId} from './human/kit'
 import {disposeFigure, HAIR, kitTexture, makeFigure, lookAt, makeHand, PANTS, pose, seedFigure, turnTo, SKIN_TONES, TOPS, type Cloth, type FigureData, type Gesture, type Mood} from './figure'
 
 export type Quality = 'high' | 'lite'
-export type View = {cam: 'chase' | 'eyes'; ending: boolean; endT: number; outcome: 'good' | 'ok' | 'slip' | null; intro: number; /** the briefing: the place seen from a slow crane before the run */ brief?: boolean; /** the hood: how the job stands (the marker over whoever gives or takes it) */ hood?: {job: 'idle' | 'active' | 'done';
+export type View = {cam: 'chase' | 'eyes'; ending: boolean; endT: number; outcome: 'good' | 'ok' | 'slip' | null; intro: number; /** the briefing: the place seen from a slow crane before the run */ brief?: boolean; /** a film moment (`lib/life/hood/film.ts`): the camera and the people do what the frame says, nothing else moves them */ film?: import('../hood/film').FilmFrame | null; /** the hood: how the job stands (the marker over whoever gives or takes it) */ hood?: {job: 'idle' | 'active' | 'done';
   /** a conversation the player started: who speaks, the line's feeling (`talk.ts` → `feelOf`), and whether the words are still being typed */
   talk?: {who: string; key: string; mood?: Mood; gesture?: Gesture | null; you?: Mood; shot?: 'two' | 'close'; beat?: 'scarf' | null; speak: number} | null
   /** the scarf is round his neck (the job is done and he wears it) */ scarf?: boolean
@@ -1073,7 +1073,8 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     }
 
     ambNow = lifeDress ? lifeDress.update(sim, view.hood?.amb ?? null, t, dt) : null
-    talkFace = hoodDress ? hoodDress.update(sim, view, t, dt, talkDir, ambNow, child, hero) : null
+    const film = level.hood ? view.film ?? null : null
+    talkFace = hoodDress ? hoodDress.update(sim, view, t, dt, talkDir, ambNow, child, hero, film ? new Set(film.cast.map(c => c.who)) : null) : null
     duskDress?.update(sim, t, dt, cam.position)
     flowDress?.update(cam.position)
     if (troupe) crowdExtras.forEach(f => { f.visible = false })
@@ -1098,7 +1099,18 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     // the supporter
     const sp = sim.speed
     const tired = sim.stamina < 0.25
-    if (!heroCar) {
+    if (film) {
+      // a film moment: he and whoever is in it stand, walk and feel what the frame says (film.ts); the street goes on round them
+      const chest = child ? 0.82 : 1.2, shoulder = child ? 1.0 : 1.42
+      const act = (fig: THREE.Object3D, a: import('../hood/film').FilmActor, isHero: boolean) => {
+        fig.position.set(a.x, 0, a.z)
+        if (film.cut) fig.rotation.y = a.face; else turnTo(fig, a.face, dt, 9, 7)
+        const p = a.pose, r = p.reach && !isHero ? {x: film.hero.x, y: p.reach === 'chest' ? chest : shoulder, z: film.hero.z} : null
+        pose(fig, {speed: p.speed ?? 0, mood: p.mood ?? 'warm', joy: p.joy ?? 0.5, lookDown: p.lookDown ?? 0, celebrate: !!p.celebrate, gesture: p.gesture ?? null, bend: p.bend ?? 0, gaze: true, reach: r}, t, dt)
+      }
+      act(hero, film.hero, true); hero.visible = true
+      for (const c of film.cast) { const f = named.get(c.who); if (f) { f.visible = true; act(f, c, false) } }
+    } else if (!heroCar) {
       hero.position.set(sim.x, 0, sim.z)
       // he turns the way he goes at a body's pace (the head gets there first, `pose`); in a conversation he turns to whoever he is talking to
       if (!level.hood || view.ending || view.brief) hero.rotation.y = heading
@@ -1176,7 +1188,12 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     shake = Math.max(0, shake - dt * 1.5)
     const jx = (Math.random() - 0.5) * shake * shake, jy = (Math.random() - 0.5) * shake * shake
     const breath = reduced ? 0 : Math.sin(t * (tired ? 7 : 2.2)) * (tired ? 0.03 : 0.008)
-    if (view.brief) {
+    if (film) {
+      const c = film.cam
+      if (film.cut) { camPos.set(c.x, c.y, c.z); camLook.set(c.lx, c.ly, c.lz); cam.fov = c.fov }
+      else { camPos.lerp(tmp.set(c.x, c.y, c.z), Math.min(1, dt * 6)); camLook.lerp(tmp3.set(c.lx, c.ly, c.lz), Math.min(1, dt * 6)); cam.fov += (c.fov - cam.fov) * Math.min(1, dt * 5) }
+      cam.position.copy(camPos); cam.lookAt(camLook)
+    } else if (view.brief) {
       // the briefing: a slow crane round the place, high, so you see where you are before you are in it
       const a = t * 0.12, R = level.place === 'flat' ? 15 : 22, cx = level.place === 'flat' ? (level.bounds.x0 + level.bounds.x1) / 2 : sim.x, cz = level.place === 'flat' ? (level.bounds.z0 + level.bounds.z1) / 2 : sim.z - 10
       camPos.set(cx + Math.sin(a) * R, level.place === 'flat' ? 17 : 14, cz + Math.cos(a) * R)

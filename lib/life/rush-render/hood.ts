@@ -17,7 +17,7 @@ import {signMarks} from './look/town'
 export type TalkDir = {who: string; mood?: Mood; gesture?: Gesture | null; you?: Mood; shot?: 'two' | 'close'; beat?: 'scarf' | null; speak: number; tt: number}
 export type HoodDress = {
   /** returns where the face of whoever is being talked to is (for the camera), or null */
-  update(sim: Sim, view: {hood?: {job: 'idle' | 'active' | 'done'}}, t: number, dt: number, talk: TalkDir | null, amb: AmbState | null, child: boolean, hero?: THREE.Object3D): {x: number; y: number; z: number; fig?: THREE.Object3D} | null
+  update(sim: Sim, view: {hood?: {job: 'idle' | 'active' | 'done'}}, t: number, dt: number, talk: TalkDir | null, amb: AmbState | null, child: boolean, hero?: THREE.Object3D, /** people a film is directing this frame (`View.film`): left alone here */ film?: ReadonlySet<string> | null): {x: number; y: number; z: number; fig?: THREE.Object3D} | null
 }
 export type HoodCtx = {
   scene: THREE.Scene; keep: <T extends {dispose(): void}>(x: T) => T; level: Level; skin: VoxelSkin; night: boolean; lite?: boolean
@@ -91,7 +91,7 @@ export function dressHood(x: HoodCtx): HoodDress {
   void W
 
   return {
-    update(sim, view, t, dt, talk, amb, child, hero) {
+    update(sim, view, t, dt, talk, amb, child, hero, film) {
       const job = view.hood?.job ?? 'idle'
       const j = hood.jobs[0]!
       let live: string | null = job === 'idle' ? j.giver : null
@@ -101,6 +101,7 @@ export function dressHood(x: HoodCtx): HoodDress {
       held.visible = false; tails.forEach(m => { m.visible = false })
       for (const q of figs) {
         const {p, f} = q
+        if (film?.has(p.id)) continue
         const d = Math.hypot(sim.x - p.x, sim.z - p.z), nearHim = d < 14, talking = talk?.who === p.id
         const tall = (f.userData as {tall?: number}).tall ?? (f.scale.y || 1), small = child && tall > 0.86
         // he comes a step nearer to whoever he is talking to (never the other way round: nobody moves the player)
@@ -160,7 +161,7 @@ export function dressHood(x: HoodCtx): HoodDress {
         }
       }
       const lp = talk ? undefined : figs.find(q => q.p.id === live)
-      mark.visible = !!lp
+      mark.visible = !!lp && !film
       if (lp) { mark.position.set(lp.p.x, 2.15 + Math.sin(t * 3) * 0.08, lp.p.z); mark.rotation.y = t * 2 }
       return faceAt
     },
