@@ -10,7 +10,7 @@
    "euro": false,
    "origin": "kit-diagram",
    "maker": "kappa",
-   "sponsor": null,
+   "sponsor": "Volkswagen",
    "sourceUrl": "https://commons.wikimedia.org/wiki/FK_Partizan_kits#Home",
    "readUnsure": true,
    "crestOmitted": true,
@@ -53,8 +53,10 @@
    },
    "sources": [
     "src-a8925ffab8f1ce8295",
-    "kit-commons-home"
-   ]
+    "kit-commons-home",
+    "partizan-belgrade-wiki-kit-supply"
+   ],
+   "reference": "https://www.footballkitarchive.com/fk-partizan-2007-08-home-kit-52215/"
   },
   {
    "id": "commons-2007-third",
@@ -63,8 +65,8 @@
    "kind": "season",
    "euro": false,
    "origin": "kit-diagram",
-   "maker": null,
-   "sponsor": null,
+   "maker": "Kappa",
+   "sponsor": "Volkswagen",
    "sourceUrl": "https://commons.wikimedia.org/wiki/FK_Partizan_kits#Third",
    "readUnsure": true,
    "crestOmitted": true,
@@ -107,8 +109,10 @@
    },
    "sources": [
     "src-e806c72d38cc09d7f0",
-    "kit-commons-third"
-   ]
+    "kit-commons-third",
+    "partizan-belgrade-wiki-kit-supply"
+   ],
+   "reference": "https://www.footballkitarchive.com/fk-partizan-2007-08-third-kit-52213/"
   },
   {
    "id": "commons-2008-away",
@@ -118,7 +122,7 @@
    "euro": false,
    "origin": "kit-diagram",
    "maker": "kappa",
-   "sponsor": null,
+   "sponsor": "Volkswagen",
    "sourceUrl": "https://commons.wikimedia.org/wiki/FK_Partizan_kits#Away",
    "readUnsure": true,
    "crestOmitted": true,
@@ -152,8 +156,10 @@
    },
    "sources": [
     "src-d09f5b8ca4d3409dbf",
-    "kit-commons-away"
-   ]
+    "kit-commons-away",
+    "partizan-belgrade-wiki-kit-supply"
+   ],
+   "reference": "https://www.footballkitarchive.com/fk-partizan-2008-09-away-kit-52210/"
   },
   {
    "id": "commons-2008-home",
@@ -162,8 +168,8 @@
    "kind": "season",
    "euro": false,
    "origin": "kit-diagram",
-   "maker": null,
-   "sponsor": null,
+   "maker": "Kappa",
+   "sponsor": "Volkswagen",
    "sourceUrl": "https://commons.wikimedia.org/wiki/FK_Partizan_kits#Home",
    "readUnsure": true,
    "crestOmitted": true,
@@ -207,8 +213,10 @@
    },
    "sources": [
     "src-a8925ffab8f1ce8295",
-    "kit-commons-home"
-   ]
+    "kit-commons-home",
+    "partizan-belgrade-wiki-kit-supply"
+   ],
+   "reference": "https://www.footballkitarchive.com/fk-partizan-2008-09-home-kit-52212/"
   },
   {
    "id": "commons-2009-home",
@@ -217,8 +225,8 @@
    "kind": "season",
    "euro": false,
    "origin": "kit-diagram",
-   "maker": null,
-   "sponsor": null,
+   "maker": "Kappa",
+   "sponsor": "MSI",
    "sourceUrl": "https://commons.wikimedia.org/wiki/FK_Partizan_kits#Home",
    "readUnsure": true,
    "crestOmitted": true,
@@ -262,8 +270,10 @@
    },
    "sources": [
     "src-a8925ffab8f1ce8295",
-    "kit-commons-home"
-   ]
+    "kit-commons-home",
+    "partizan-belgrade-wiki-kit-supply"
+   ],
+   "reference": "https://www.footballkitarchive.com/fk-partizan-2009-10-home-kit-52209/"
   },
   {
    "id": "commons-2010-home",
@@ -272,8 +282,8 @@
    "kind": "season",
    "euro": false,
    "origin": "kit-diagram",
-   "maker": null,
-   "sponsor": null,
+   "maker": "adidas",
+   "sponsor": "EPS",
    "sourceUrl": "https://commons.wikimedia.org/wiki/FK_Partizan_kits#Home",
    "readUnsure": true,
    "crestOmitted": true,
@@ -323,8 +333,10 @@
    },
    "sources": [
     "src-a8925ffab8f1ce8295",
-    "kit-commons-home"
-   ]
+    "kit-commons-home",
+    "partizan-belgrade-wiki-kit-supply"
+   ],
+   "reference": "https://www.footballkitarchive.com/fk-partizan-2010-11-home-kit-25904/"
   },
   {
    "id": "commons-2011-home",
@@ -333,7 +345,7 @@
    "kind": "season",
    "euro": false,
    "origin": "kit-diagram",
-   "maker": null,
+   "maker": "adidas",
    "sponsor": null,
    "sourceUrl": "https://commons.wikimedia.org/wiki/FK_Partizan_kits#Home",
    "readUnsure": true,
@@ -380,8 +392,10 @@
    },
    "sources": [
     "src-a8925ffab8f1ce8295",
-    "kit-commons-home"
-   ]
+    "kit-commons-home",
+    "partizan-belgrade-wiki-kit-supply"
+   ],
+   "reference": "https://www.footballkitarchive.com/fk-partizan-2011-12-home-kit-52205/"
   },
   {
    "id": "commons-2012-home",
@@ -390,8 +404,8 @@
    "kind": "season",
    "euro": false,
    "origin": "kit-diagram",
-   "maker": null,
-   "sponsor": null,
+   "maker": "adidas",
+   "sponsor": "Lav pivo",
    "sourceUrl": "https://commons.wikimedia.org/wiki/FK_Partizan_kits#Home",
    "readUnsure": true,
    "crestOmitted": true,
@@ -444,8 +458,10 @@
    },
    "sources": [
     "src-a8925ffab8f1ce8295",
-    "kit-commons-home"
-   ]
+    "kit-commons-home",
+    "partizan-belgrade-wiki-kit-supply"
+   ],
+   "reference": "https://www.footballkitarchive.com/fk-partizan-2012-13-home-kit-25900/"
   },
   {
    "id": "commons-2013-home",
@@ -454,8 +470,8 @@
    "kind": "season",
    "euro": false,
    "origin": "kit-diagram",
-   "maker": null,
-   "sponsor": null,
+   "maker": "adidas",
+   "sponsor": "Lav pivo",
    "sourceUrl": "https://commons.wikimedia.org/wiki/FK_Partizan_kits#Home",
    "readUnsure": true,
    "crestOmitted": true,
@@ -499,8 +515,10 @@
    },
    "sources": [
     "src-a8925ffab8f1ce8295",
-    "kit-commons-home"
-   ]
+    "kit-commons-home",
+    "partizan-belgrade-wiki-kit-supply"
+   ],
+   "reference": "https://www.footballkitarchive.com/fk-partizan-2013-14-home-kit-385736/"
   },
   {
    "id": "commons-2014-away",
@@ -509,8 +527,8 @@
    "kind": "season",
    "euro": false,
    "origin": "kit-diagram",
-   "maker": null,
-   "sponsor": null,
+   "maker": "adidas",
+   "sponsor": "Lav pivo",
    "sourceUrl": "https://commons.wikimedia.org/wiki/FK_Partizan_kits#Away",
    "readUnsure": true,
    "crestOmitted": true,
@@ -567,8 +585,10 @@
    },
    "sources": [
     "src-d09f5b8ca4d3409dbf",
-    "kit-commons-away"
-   ]
+    "kit-commons-away",
+    "partizan-belgrade-wiki-kit-supply"
+   ],
+   "reference": "https://www.footballkitarchive.com/fk-partizan-2014-15-away-kit-403255/"
   },
   {
    "id": "commons-2015-away",
@@ -577,8 +597,8 @@
    "kind": "season",
    "euro": false,
    "origin": "kit-diagram",
-   "maker": null,
-   "sponsor": null,
+   "maker": "adidas",
+   "sponsor": "mts",
    "sourceUrl": "https://commons.wikimedia.org/wiki/FK_Partizan_kits#Away",
    "readUnsure": true,
    "crestOmitted": true,
@@ -635,8 +655,10 @@
    },
    "sources": [
     "src-d09f5b8ca4d3409dbf",
-    "kit-commons-away"
-   ]
+    "kit-commons-away",
+    "partizan-belgrade-wiki-kit-supply"
+   ],
+   "reference": "https://www.footballkitarchive.com/fk-partizan-2015-16-away-kit-25899/"
   },
   {
    "id": "commons-2015-home",
@@ -645,8 +667,8 @@
    "kind": "season",
    "euro": false,
    "origin": "kit-diagram",
-   "maker": null,
-   "sponsor": null,
+   "maker": "adidas",
+   "sponsor": "mts",
    "sourceUrl": "https://commons.wikimedia.org/wiki/FK_Partizan_kits#Home",
    "readUnsure": true,
    "crestOmitted": true,
@@ -691,8 +713,10 @@
    },
    "sources": [
     "src-a8925ffab8f1ce8295",
-    "kit-commons-home"
-   ]
+    "kit-commons-home",
+    "partizan-belgrade-wiki-kit-supply"
+   ],
+   "reference": "https://www.footballkitarchive.com/fk-partizan-2015-16-home-kit-52198/"
   },
   {
    "id": "commons-2016-away",
@@ -701,8 +725,8 @@
    "kind": "season",
    "euro": false,
    "origin": "kit-diagram",
-   "maker": null,
-   "sponsor": null,
+   "maker": "Nike",
+   "sponsor": "mts",
    "sourceUrl": "https://commons.wikimedia.org/wiki/FK_Partizan_kits#Away",
    "readUnsure": true,
    "crestOmitted": true,
@@ -736,8 +760,10 @@
    },
    "sources": [
     "src-d09f5b8ca4d3409dbf",
-    "kit-commons-away"
-   ]
+    "kit-commons-away",
+    "partizan-belgrade-wiki-kit-supply"
+   ],
+   "reference": "https://www.footballkitarchive.com/fk-partizan-2016-17-away-kit-52197/"
   },
   {
    "id": "commons-2017-away",
@@ -746,8 +772,8 @@
    "kind": "season",
    "euro": false,
    "origin": "kit-diagram",
-   "maker": null,
-   "sponsor": null,
+   "maker": "Nike",
+   "sponsor": "mts",
    "sourceUrl": "https://commons.wikimedia.org/wiki/FK_Partizan_kits#Away",
    "readUnsure": true,
    "crestOmitted": true,
@@ -790,8 +816,10 @@
    },
    "sources": [
     "src-d09f5b8ca4d3409dbf",
-    "kit-commons-away"
-   ]
+    "kit-commons-away",
+    "partizan-belgrade-wiki-kit-supply"
+   ],
+   "reference": "https://www.footballkitarchive.com/fk-partizan-2017-18-away-kit-52195/"
   },
   {
    "id": "commons-2018-away",
@@ -800,8 +828,8 @@
    "kind": "season",
    "euro": false,
    "origin": "kit-diagram",
-   "maker": null,
-   "sponsor": null,
+   "maker": "Nike",
+   "sponsor": "mts",
    "sourceUrl": "https://commons.wikimedia.org/wiki/FK_Partizan_kits#Away",
    "readUnsure": true,
    "crestOmitted": true,
@@ -850,8 +878,10 @@
    },
    "sources": [
     "src-d09f5b8ca4d3409dbf",
-    "kit-commons-away"
-   ]
+    "kit-commons-away",
+    "partizan-belgrade-wiki-kit-supply"
+   ],
+   "reference": "https://www.footballkitarchive.com/fk-partizan-2018-19-away-kit-52194/"
   },
   {
    "id": "commons-2018-home",
@@ -860,8 +890,8 @@
    "kind": "season",
    "euro": false,
    "origin": "kit-diagram",
-   "maker": null,
-   "sponsor": null,
+   "maker": "Nike",
+   "sponsor": "mts",
    "sourceUrl": "https://commons.wikimedia.org/wiki/FK_Partizan_kits#Home",
    "readUnsure": true,
    "crestOmitted": true,
@@ -905,8 +935,10 @@
    },
    "sources": [
     "src-a8925ffab8f1ce8295",
-    "kit-commons-home"
-   ]
+    "kit-commons-home",
+    "partizan-belgrade-wiki-kit-supply"
+   ],
+   "reference": "https://www.footballkitarchive.com/fk-partizan-2018-19-home-kit-25908/"
   },
   {
    "id": "commons-2018-third",
@@ -915,8 +947,8 @@
    "kind": "season",
    "euro": false,
    "origin": "kit-diagram",
-   "maker": null,
-   "sponsor": null,
+   "maker": "Nike",
+   "sponsor": "mts",
    "sourceUrl": "https://commons.wikimedia.org/wiki/FK_Partizan_kits#Third",
    "readUnsure": true,
    "crestOmitted": true,
@@ -970,8 +1002,10 @@
    },
    "sources": [
     "src-e806c72d38cc09d7f0",
-    "kit-commons-third"
-   ]
+    "kit-commons-third",
+    "partizan-belgrade-wiki-kit-supply"
+   ],
+   "reference": "https://www.footballkitarchive.com/fk-partizan-2018-19-third-kit-25898/"
   },
   {
    "id": "commons-2019-home",
@@ -980,8 +1014,8 @@
    "kind": "season",
    "euro": false,
    "origin": "kit-diagram",
-   "maker": null,
-   "sponsor": null,
+   "maker": "Nike",
+   "sponsor": "mts",
    "sourceUrl": "https://commons.wikimedia.org/wiki/FK_Partizan_kits#Home",
    "readUnsure": true,
    "crestOmitted": true,
@@ -1025,8 +1059,10 @@
    },
    "sources": [
     "src-a8925ffab8f1ce8295",
-    "kit-commons-home"
-   ]
+    "kit-commons-home",
+    "partizan-belgrade-wiki-kit-supply"
+   ],
+   "reference": "https://www.footballkitarchive.com/fk-partizan-2019-20-home-kit-26302/"
   },
   {
    "id": "commons-2019-third",
@@ -1035,8 +1071,8 @@
    "kind": "season",
    "euro": false,
    "origin": "kit-diagram",
-   "maker": null,
-   "sponsor": null,
+   "maker": "Nike",
+   "sponsor": "mts",
    "sourceUrl": "https://commons.wikimedia.org/wiki/FK_Partizan_kits#Third",
    "readUnsure": true,
    "crestOmitted": true,
@@ -1090,8 +1126,10 @@
    },
    "sources": [
     "src-e806c72d38cc09d7f0",
-    "kit-commons-third"
-   ]
+    "kit-commons-third",
+    "partizan-belgrade-wiki-kit-supply"
+   ],
+   "reference": "https://www.footballkitarchive.com/fk-partizan-2019-20-third-kit-52193/"
   },
   {
    "id": "commons-2020-away",
@@ -1100,8 +1138,8 @@
    "kind": "season",
    "euro": false,
    "origin": "kit-diagram",
-   "maker": null,
-   "sponsor": null,
+   "maker": "Nike",
+   "sponsor": "mts",
    "sourceUrl": "https://commons.wikimedia.org/wiki/FK_Partizan_kits#Away",
    "readUnsure": true,
    "crestOmitted": true,
@@ -1147,8 +1185,10 @@
    },
    "sources": [
     "src-d09f5b8ca4d3409dbf",
-    "kit-commons-away"
-   ]
+    "kit-commons-away",
+    "partizan-belgrade-wiki-kit-supply"
+   ],
+   "reference": "https://www.footballkitarchive.com/fk-partizan-2020-21-away-kit-26307/"
   },
   {
    "id": "commons-2020-home",
@@ -1157,8 +1197,8 @@
    "kind": "season",
    "euro": false,
    "origin": "kit-diagram",
-   "maker": null,
-   "sponsor": null,
+   "maker": "Nike",
+   "sponsor": "mts",
    "sourceUrl": "https://commons.wikimedia.org/wiki/FK_Partizan_kits#Home",
    "readUnsure": true,
    "crestOmitted": true,
@@ -1202,8 +1242,10 @@
    },
    "sources": [
     "src-a8925ffab8f1ce8295",
-    "kit-commons-home"
-   ]
+    "kit-commons-home",
+    "partizan-belgrade-wiki-kit-supply"
+   ],
+   "reference": "https://www.footballkitarchive.com/fk-partizan-2020-21-home-kit-49131/"
   },
   {
    "id": "commons-2020-third",
@@ -1212,8 +1254,8 @@
    "kind": "season",
    "euro": false,
    "origin": "kit-diagram",
-   "maker": null,
-   "sponsor": null,
+   "maker": "Nike",
+   "sponsor": "mts",
    "sourceUrl": "https://commons.wikimedia.org/wiki/FK_Partizan_kits#Third",
    "readUnsure": true,
    "crestOmitted": true,
@@ -1265,8 +1307,10 @@
    },
    "sources": [
     "src-e806c72d38cc09d7f0",
-    "kit-commons-third"
-   ]
+    "kit-commons-third",
+    "partizan-belgrade-wiki-kit-supply"
+   ],
+   "reference": "https://www.footballkitarchive.com/fk-partizan-2020-21-third-kit-26306/"
   },
   {
    "id": "commons-2021-away",
@@ -1275,8 +1319,8 @@
    "kind": "season",
    "euro": false,
    "origin": "kit-diagram",
-   "maker": null,
-   "sponsor": null,
+   "maker": "Nike",
+   "sponsor": "mts",
    "sourceUrl": "https://commons.wikimedia.org/wiki/FK_Partizan_kits#Away",
    "readUnsure": true,
    "crestOmitted": true,
@@ -1322,8 +1366,10 @@
    },
    "sources": [
     "src-d09f5b8ca4d3409dbf",
-    "kit-commons-away"
-   ]
+    "kit-commons-away",
+    "partizan-belgrade-wiki-kit-supply"
+   ],
+   "reference": "https://www.footballkitarchive.com/fk-partizan-2021-22-away-kit-40783/"
   },
   {
    "id": "commons-2021-home",
@@ -1332,8 +1378,8 @@
    "kind": "season",
    "euro": false,
    "origin": "kit-diagram",
-   "maker": null,
-   "sponsor": null,
+   "maker": "Nike",
+   "sponsor": "mts",
    "sourceUrl": "https://commons.wikimedia.org/wiki/FK_Partizan_kits#Home",
    "readUnsure": true,
    "crestOmitted": true,
@@ -1401,8 +1447,10 @@
    },
    "sources": [
     "src-a8925ffab8f1ce8295",
-    "kit-commons-home"
-   ]
+    "kit-commons-home",
+    "partizan-belgrade-wiki-kit-supply"
+   ],
+   "reference": "https://www.footballkitarchive.com/fk-partizan-2021-22-home-kit-33473/"
   },
   {
    "id": "commons-2021-third",
@@ -1411,8 +1459,8 @@
    "kind": "season",
    "euro": false,
    "origin": "kit-diagram",
-   "maker": null,
-   "sponsor": null,
+   "maker": "Nike",
+   "sponsor": "mts",
    "sourceUrl": "https://commons.wikimedia.org/wiki/FK_Partizan_kits#Third",
    "readUnsure": true,
    "crestOmitted": true,
@@ -1464,8 +1512,10 @@
    },
    "sources": [
     "src-e806c72d38cc09d7f0",
-    "kit-commons-third"
-   ]
+    "kit-commons-third",
+    "partizan-belgrade-wiki-kit-supply"
+   ],
+   "reference": "https://www.footballkitarchive.com/fk-partizan-2021-22-third-kit-40782/"
   },
   {
    "id": "commons-2022-away",
@@ -1474,8 +1524,8 @@
    "kind": "season",
    "euro": false,
    "origin": "kit-diagram",
-   "maker": null,
-   "sponsor": null,
+   "maker": "Nike",
+   "sponsor": "mts",
    "sourceUrl": "https://commons.wikimedia.org/wiki/FK_Partizan_kits#Away",
    "readUnsure": true,
    "crestOmitted": true,
@@ -1524,8 +1574,10 @@
    },
    "sources": [
     "src-d09f5b8ca4d3409dbf",
-    "kit-commons-away"
-   ]
+    "kit-commons-away",
+    "partizan-belgrade-wiki-kit-supply"
+   ],
+   "reference": "https://www.footballkitarchive.com/fk-partizan-2022-23-away-kit-74891/"
   },
   {
    "id": "commons-2022-home",
@@ -1534,8 +1586,8 @@
    "kind": "season",
    "euro": false,
    "origin": "kit-diagram",
-   "maker": null,
-   "sponsor": null,
+   "maker": "Nike",
+   "sponsor": "mts",
    "sourceUrl": "https://commons.wikimedia.org/wiki/FK_Partizan_kits#Home",
    "readUnsure": true,
    "crestOmitted": true,
@@ -1580,8 +1632,10 @@
    },
    "sources": [
     "src-a8925ffab8f1ce8295",
-    "kit-commons-home"
-   ]
+    "kit-commons-home",
+    "partizan-belgrade-wiki-kit-supply"
+   ],
+   "reference": "https://www.footballkitarchive.com/fk-partizan-2022-23-home-kit-74890/"
   },
   {
    "id": "commons-2023-away",
@@ -1590,8 +1644,8 @@
    "kind": "season",
    "euro": false,
    "origin": "kit-diagram",
-   "maker": null,
-   "sponsor": null,
+   "maker": "Puma",
+   "sponsor": "mts",
    "sourceUrl": "https://commons.wikimedia.org/wiki/FK_Partizan_kits#Away",
    "readUnsure": true,
    "crestOmitted": true,
@@ -1669,8 +1723,10 @@
    },
    "sources": [
     "src-d09f5b8ca4d3409dbf",
-    "kit-commons-away"
-   ]
+    "kit-commons-away",
+    "partizan-belgrade-wiki-kit-supply"
+   ],
+   "reference": "https://www.footballkitarchive.com/fk-partizan-2023-24-away-kit-169936/"
   },
   {
    "id": "commons-2023-home",
@@ -1679,8 +1735,8 @@
    "kind": "season",
    "euro": false,
    "origin": "kit-diagram",
-   "maker": null,
-   "sponsor": null,
+   "maker": "Puma",
+   "sponsor": "mts",
    "sourceUrl": "https://commons.wikimedia.org/wiki/FK_Partizan_kits#Home",
    "readUnsure": true,
    "crestOmitted": true,
@@ -1734,8 +1790,10 @@
    },
    "sources": [
     "src-a8925ffab8f1ce8295",
-    "kit-commons-home"
-   ]
+    "kit-commons-home",
+    "partizan-belgrade-wiki-kit-supply"
+   ],
+   "reference": "https://www.footballkitarchive.com/fk-partizan-2023-24-home-kit-169937/"
   },
   {
    "id": "commons-2023-third",
@@ -1744,8 +1802,8 @@
    "kind": "season",
    "euro": false,
    "origin": "kit-diagram",
-   "maker": null,
-   "sponsor": null,
+   "maker": "Puma",
+   "sponsor": "mts",
    "sourceUrl": "https://commons.wikimedia.org/wiki/FK_Partizan_kits#Third",
    "readUnsure": true,
    "crestOmitted": true,
@@ -1793,8 +1851,10 @@
    },
    "sources": [
     "src-e806c72d38cc09d7f0",
-    "kit-commons-third"
-   ]
+    "kit-commons-third",
+    "partizan-belgrade-wiki-kit-supply"
+   ],
+   "reference": "https://www.footballkitarchive.com/fk-partizan-2023-24-third-kit-169935/"
   },
   {
    "id": "commons-2024-away",
@@ -1803,8 +1863,8 @@
    "kind": "season",
    "euro": false,
    "origin": "kit-diagram",
-   "maker": null,
-   "sponsor": null,
+   "maker": "Puma",
+   "sponsor": "MaxBet",
    "sourceUrl": "https://commons.wikimedia.org/wiki/FK_Partizan_kits#Away",
    "readUnsure": true,
    "crestOmitted": true,
@@ -1882,8 +1942,10 @@
    },
    "sources": [
     "src-d09f5b8ca4d3409dbf",
-    "kit-commons-away"
-   ]
+    "kit-commons-away",
+    "partizan-belgrade-wiki-kit-supply"
+   ],
+   "reference": "https://www.footballkitarchive.com/fk-partizan-2024-25-away-kit-279969/"
   },
   {
    "id": "commons-2024-third",
@@ -1892,8 +1954,8 @@
    "kind": "season",
    "euro": false,
    "origin": "kit-diagram",
-   "maker": null,
-   "sponsor": null,
+   "maker": "Puma",
+   "sponsor": "MaxBet",
    "sourceUrl": "https://commons.wikimedia.org/wiki/FK_Partizan_kits#Third",
    "readUnsure": true,
    "crestOmitted": true,
@@ -1941,8 +2003,10 @@
    },
    "sources": [
     "src-e806c72d38cc09d7f0",
-    "kit-commons-third"
-   ]
+    "kit-commons-third",
+    "partizan-belgrade-wiki-kit-supply"
+   ],
+   "reference": "https://www.footballkitarchive.com/fk-partizan-2024-25-third-kit-288761/"
   },
   {
    "id": "k-2025-26-home",
@@ -2001,7 +2065,8 @@
     "kit-commons-home",
     "kit-pb-maxbet-2025-home"
    ],
-   "sponsorReference": "https://www.footballkitarchive.com/fk-partizan-2025-26-home-kit-387261/"
+   "sponsorReference": "https://www.footballkitarchive.com/fk-partizan-2025-26-home-kit-387261/",
+   "reference": "https://www.footballkitarchive.com/fk-partizan-2025-26-home-kit-387261/"
   },
   {
    "id": "k-2026-27-away",
@@ -2011,7 +2076,7 @@
    "euro": false,
    "origin": "kit-diagram",
    "maker": "Kappa",
-   "sponsor": null,
+   "sponsor": "MaxBet",
    "sourceUrl": "https://commons.wikimedia.org/wiki/FK_Partizan_kits#Away",
    "readUnsure": true,
    "crestOmitted": true,
@@ -2059,8 +2124,10 @@
    "sources": [
     "src-44035b36b909334240",
     "src-d09f5b8ca4d3409dbf",
-    "kit-commons-away"
-   ]
+    "kit-commons-away",
+    "pz-fka-s-496706"
+   ],
+   "reference": "https://www.footballkitarchive.com/fk-partizan-2026-27-away-kit-496706/"
   },
   {
    "id": "k-2026-27-home",
@@ -2070,7 +2137,7 @@
    "euro": false,
    "origin": "kit-diagram",
    "maker": "Kappa",
-   "sponsor": null,
+   "sponsor": "MaxBet",
    "sourceUrl": "https://commons.wikimedia.org/wiki/FK_Partizan_kits#Home",
    "readUnsure": true,
    "crestOmitted": false,
@@ -2117,8 +2184,10 @@
    "sources": [
     "src-44035b36b909334240",
     "src-a8925ffab8f1ce8295",
-    "kit-commons-home"
-   ]
+    "kit-commons-home",
+    "pz-fka-s-496707"
+   ],
+   "reference": "https://www.footballkitarchive.com/fk-partizan-2026-27-home-kit-496707/"
   },
   {
    "id": "k-2026-27-third",
@@ -2128,7 +2197,7 @@
    "euro": false,
    "origin": "kit-diagram",
    "maker": "Kappa",
-   "sponsor": null,
+   "sponsor": "MaxBet",
    "sourceUrl": "https://partizan.rs/vesti/5404/predstavljena-treca-garnitura-dresova-za-sezonu-202627",
    "readUnsure": true,
    "crestOmitted": false,
@@ -2162,8 +2231,10 @@
    "sources": [
     "src-ca93264aaec45ed064",
     "src-e806c72d38cc09d7f0",
-    "kit-commons-third"
-   ]
+    "kit-commons-third",
+    "pz-fka-s-504483"
+   ],
+   "reference": "https://www.footballkitarchive.com/fk-partizan-2026-27-third-kit-504483/"
   }
  ],
  "coverage": {

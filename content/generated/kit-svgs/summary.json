@@ -78,15 +78,15 @@
   "noColour": 2
  },
  "fenerbahce": {
-  "drawn": 53,
+  "drawn": 205,
   "fromArchive": 53,
-  "fromPack": 0,
-  "noColour": 110
+  "fromPack": 152,
+  "noColour": 60
  },
  "partizan-belgrade": {
-  "drawn": 36,
+  "drawn": 158,
   "fromArchive": 36,
-  "fromPack": 0,
-  "noColour": 22
+  "fromPack": 122,
+  "noColour": 0
  }
 }

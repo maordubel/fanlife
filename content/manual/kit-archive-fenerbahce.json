@@ -915,8 +915,8 @@
    "kind": "season",
    "euro": false,
    "origin": "kit-diagram",
-   "maker": null,
-   "sponsor": null,
+   "maker": "Admiral",
+   "sponsor": "PeReJa",
    "sourceUrl": "https://commons.wikimedia.org/wiki/Fenerbahçe_S.K._kits#Away",
    "readUnsure": true,
    "crestOmitted": true,
@@ -959,8 +959,11 @@
     "socks": "https://commons.wikimedia.org/wiki/File:Kit_socks_2_navy_stripes.png"
    },
    "sources": [
-    "kit-commons-away"
-   ]
+    "kit-commons-away",
+    "fb-fka-s-163133",
+    "fenerbahce-wiki-kit-supply"
+   ],
+   "reference": "https://www.footballkitarchive.com/fenerbahce-sk-1977-78-away-kit-163133/"
   },
   {
    "id": "comm-2004-home",
@@ -970,7 +973,7 @@
    "euro": false,
    "origin": "kit-diagram",
    "maker": "adidas",
-   "sponsor": null,
+   "sponsor": "Avea",
    "sourceUrl": "https://commons.wikimedia.org/wiki/Fenerbahçe_S.K._kits#Home",
    "readUnsure": true,
    "crestOmitted": true,
@@ -1017,8 +1020,10 @@
    },
    "sources": [
     "kit-commons-home",
-    "src-9adcd00fdce4820053"
-   ]
+    "src-9adcd00fdce4820053",
+    "fb-fka-s-28792"
+   ],
+   "reference": "https://www.footballkitarchive.com/fenerbahce-sk-2004-05-home-kit-28792/"
   },
   {
    "id": "comm-2005-home",
@@ -1028,7 +1033,7 @@
    "euro": false,
    "origin": "kit-diagram",
    "maker": "adidas",
-   "sponsor": null,
+   "sponsor": "Avea",
    "sourceUrl": "https://commons.wikimedia.org/wiki/Fenerbahçe_S.K._kits#Home",
    "readUnsure": true,
    "crestOmitted": true,
@@ -1076,8 +1081,10 @@
    },
    "sources": [
     "kit-commons-home",
-    "src-9adcd00fdce4820053"
-   ]
+    "src-9adcd00fdce4820053",
+    "fb-fka-s-20895"
+   ],
+   "reference": "https://www.footballkitarchive.com/fenerbahce-sk-2005-06-home-kit-20895/"
   },
   {
    "id": "comm-2006-home",
@@ -1087,7 +1094,7 @@
    "euro": false,
    "origin": "kit-diagram",
    "maker": "adidas",
-   "sponsor": null,
+   "sponsor": "Avea",
    "sourceUrl": "https://commons.wikimedia.org/wiki/Fenerbahçe_S.K._kits#Home",
    "readUnsure": true,
    "crestOmitted": true,
@@ -1134,8 +1141,10 @@
    },
    "sources": [
     "kit-commons-home",
-    "src-9adcd00fdce4820053"
-   ]
+    "src-9adcd00fdce4820053",
+    "fb-fka-s-45652"
+   ],
+   "reference": "https://www.footballkitarchive.com/fenerbahce-sk-2006-07-home-kit-45652/"
   },
   {
    "id": "comm-2007-home",
@@ -1145,7 +1154,7 @@
    "euro": false,
    "origin": "kit-diagram",
    "maker": "adidas",
-   "sponsor": null,
+   "sponsor": "Avea",
    "sourceUrl": "https://commons.wikimedia.org/wiki/Fenerbahçe_S.K._kits#Home",
    "readUnsure": true,
    "crestOmitted": true,
@@ -1192,8 +1201,10 @@
    },
    "sources": [
     "kit-commons-home",
-    "src-9adcd00fdce4820053"
-   ]
+    "src-9adcd00fdce4820053",
+    "fb-fka-s-20889"
+   ],
+   "reference": "https://www.footballkitarchive.com/fenerbahce-sk-2007-08-home-kit-20889/"
   },
   {
    "id": "fen-006",
@@ -1202,8 +1213,8 @@
    "kind": "season",
    "euro": false,
    "origin": "kit-diagram",
-   "maker": null,
-   "sponsor": null,
+   "maker": "adidas",
+   "sponsor": "Avea",
    "sourceUrl": "https://commons.wikimedia.org/wiki/Fenerbahçe_S.K._kits#Third",
    "readUnsure": true,
    "crestOmitted": true,
@@ -1266,8 +1277,10 @@
    },
    "sources": [
     "src-df9bf4300a758e7f14",
-    "kit-commons-third"
-   ]
+    "kit-commons-third",
+    "fb-fka-s-20901"
+   ],
+   "reference": "https://www.footballkitarchive.com/fenerbahce-sk-2008-09-third-kit-20901/"
   },
   {
    "id": "comm-2009-away",
@@ -1276,8 +1289,8 @@
    "kind": "season",
    "euro": false,
    "origin": "kit-diagram",
-   "maker": null,
-   "sponsor": null,
+   "maker": "adidas",
+   "sponsor": "Avea",
    "sourceUrl": "https://commons.wikimedia.org/wiki/Fenerbahçe_S.K._kits#Away",
    "readUnsure": true,
    "crestOmitted": true,
@@ -1324,8 +1337,10 @@
     "socks": "https://commons.wikimedia.org/wiki/File:Kit_socks_fsk_2.png"
    },
    "sources": [
-    "kit-commons-away"
-   ]
+    "kit-commons-away",
+    "fb-fka-s-28798"
+   ],
+   "reference": "https://www.footballkitarchive.com/fenerbahce-sk-2009-10-away-kit-28798/"
   },
   {
    "id": "comm-2011-third",
@@ -1334,8 +1349,8 @@
    "kind": "season",
    "euro": false,
    "origin": "kit-diagram",
-   "maker": null,
-   "sponsor": null,
+   "maker": "adidas",
+   "sponsor": "Avea",
    "sourceUrl": "https://commons.wikimedia.org/wiki/Fenerbahçe_S.K._kits#Third",
    "readUnsure": true,
    "crestOmitted": true,
@@ -1389,8 +1404,10 @@
     "socks": "https://commons.wikimedia.org/wiki/File:Kit_socks_fsk1112t.png"
    },
    "sources": [
-    "kit-commons-third"
-   ]
+    "kit-commons-third",
+    "fb-fka-s-45424"
+   ],
+   "reference": "https://www.footballkitarchive.com/fenerbahce-sk-2011-12-third-kit-45424/"
   },
   {
    "id": "fen-010",
@@ -1400,7 +1417,7 @@
    "euro": false,
    "origin": "kit-diagram",
    "maker": "adidas",
-   "sponsor": null,
+   "sponsor": "Türk Telekom",
    "sourceUrl": "https://commons.wikimedia.org/wiki/Fenerbahçe_S.K._kits#Home",
    "readUnsure": true,
    "crestOmitted": true,
@@ -1457,8 +1474,10 @@
    "sources": [
     "src-6cbda84bec072b95bb",
     "kit-commons-home",
-    "src-12e012671930a6fd38"
-   ]
+    "src-12e012671930a6fd38",
+    "fb-fka-s-20888"
+   ],
+   "reference": "https://www.footballkitarchive.com/fenerbahce-sk-2013-14-home-kit-20888/"
   },
   {
    "id": "comm-2015-home",
@@ -1468,7 +1487,7 @@
    "euro": false,
    "origin": "kit-diagram",
    "maker": "adidas",
-   "sponsor": null,
+   "sponsor": "Yandex",
    "sourceUrl": "https://commons.wikimedia.org/wiki/Fenerbahçe_S.K._kits#Home",
    "readUnsure": true,
    "crestOmitted": true,
@@ -1518,8 +1537,10 @@
    },
    "sources": [
     "kit-commons-home",
-    "src-a95a41d13ca31080bd"
-   ]
+    "src-a95a41d13ca31080bd",
+    "fb-fka-s-28813"
+   ],
+   "reference": "https://www.footballkitarchive.com/fenerbahce-sk-2015-16-home-kit-28813/"
   },
   {
    "id": "comm-2016-home",
@@ -1529,7 +1550,7 @@
    "euro": false,
    "origin": "kit-diagram",
    "maker": "adidas",
-   "sponsor": null,
+   "sponsor": "Nesine.com",
    "sourceUrl": "https://commons.wikimedia.org/wiki/Fenerbahçe_S.K._kits#Home",
    "readUnsure": true,
    "crestOmitted": true,
@@ -1575,8 +1596,10 @@
    },
    "sources": [
     "kit-commons-home",
-    "src-4ee815097a79307ce0"
-   ]
+    "src-4ee815097a79307ce0",
+    "fb-fka-s-16006"
+   ],
+   "reference": "https://www.footballkitarchive.com/fenerbahce-sk-2016-17-home-kit-16006/"
   },
   {
    "id": "comm-2017-home",
@@ -1586,7 +1609,7 @@
    "euro": false,
    "origin": "kit-diagram",
    "maker": "adidas",
-   "sponsor": null,
+   "sponsor": "Acibadem",
    "sourceUrl": "https://commons.wikimedia.org/wiki/Fenerbahçe_S.K._kits#Home",
    "readUnsure": true,
    "crestOmitted": true,
@@ -1634,8 +1657,10 @@
    },
    "sources": [
     "kit-commons-home",
-    "src-ed0d46a6fc631ce5de"
-   ]
+    "src-ed0d46a6fc631ce5de",
+    "fb-fka-s-15999"
+   ],
+   "reference": "https://www.footballkitarchive.com/fenerbahce-sk-2017-18-home-kit-15999/"
   },
   {
    "id": "fen-020",
@@ -1644,8 +1669,8 @@
    "kind": "season",
    "euro": false,
    "origin": "kit-diagram",
-   "maker": null,
-   "sponsor": null,
+   "maker": "adidas",
+   "sponsor": "Avis",
    "sourceUrl": "https://commons.wikimedia.org/wiki/Fenerbahçe_S.K._kits#Away",
    "readUnsure": true,
    "crestOmitted": true,
@@ -1705,8 +1730,11 @@
    },
    "sources": [
     "src-e5d807116a1ed56210",
-    "kit-commons-away"
-   ]
+    "kit-commons-away",
+    "fb-fka-s-15844",
+    "fenerbahce-wiki-kit-supply"
+   ],
+   "reference": "https://www.footballkitarchive.com/fenerbahce-sk-2018-19-away-kit-15844/"
   },
   {
    "id": "comm-2018-third",
@@ -1715,8 +1743,8 @@
    "kind": "season",
    "euro": false,
    "origin": "kit-diagram",
-   "maker": null,
-   "sponsor": null,
+   "maker": "adidas",
+   "sponsor": "Avis",
    "sourceUrl": "https://commons.wikimedia.org/wiki/Fenerbahçe_S.K._kits#Third",
    "readUnsure": true,
    "crestOmitted": true,
@@ -1763,8 +1791,11 @@
     "socks": "https://commons.wikimedia.org/wiki/File:Kit_socks_3_stripes_yellow.png"
    },
    "sources": [
-    "kit-commons-third"
-   ]
+    "kit-commons-third",
+    "fb-fka-s-15843",
+    "fenerbahce-wiki-kit-supply"
+   ],
+   "reference": "https://www.footballkitarchive.com/fenerbahce-sk-2018-19-third-kit-15843/"
   },
   {
    "id": "fen-015",
@@ -1774,7 +1805,7 @@
    "euro": false,
    "origin": "kit-diagram",
    "maker": "adidas",
-   "sponsor": null,
+   "sponsor": "Avis",
    "sourceUrl": "https://commons.wikimedia.org/wiki/Fenerbahçe_S.K._kits#Home",
    "readUnsure": true,
    "crestOmitted": true,
@@ -1845,8 +1876,10 @@
    "sources": [
     "src-417b4f04225609d88c",
     "kit-commons-home",
-    "src-e29bfbf6cc7da5cdc9"
-   ]
+    "src-e29bfbf6cc7da5cdc9",
+    "fb-fka-s-15838"
+   ],
+   "reference": "https://www.footballkitarchive.com/fenerbahce-sk-2019-20-home-kit-15838/"
   },
   {
    "id": "comm-2019-third",
@@ -1855,8 +1888,8 @@
    "kind": "season",
    "euro": false,
    "origin": "kit-diagram",
-   "maker": null,
-   "sponsor": null,
+   "maker": "adidas",
+   "sponsor": "Avis",
    "sourceUrl": "https://commons.wikimedia.org/wiki/Fenerbahçe_S.K._kits#Third",
    "readUnsure": true,
    "crestOmitted": true,
@@ -1917,8 +1950,10 @@
     "socks": "https://commons.wikimedia.org/wiki/File:Kit_socks_fener1920t.png"
    },
    "sources": [
-    "kit-commons-third"
-   ]
+    "kit-commons-third",
+    "fb-fka-s-15839"
+   ],
+   "reference": "https://www.footballkitarchive.com/fenerbahce-sk-2019-20-third-kit-15839/"
   },
   {
    "id": "comm-2020-away",
@@ -1927,8 +1962,8 @@
    "kind": "season",
    "euro": false,
    "origin": "kit-diagram",
-   "maker": null,
-   "sponsor": null,
+   "maker": "adidas",
+   "sponsor": "Avis",
    "sourceUrl": "https://commons.wikimedia.org/wiki/Fenerbahçe_S.K._kits#Away",
    "readUnsure": true,
    "crestOmitted": true,
@@ -1987,8 +2022,10 @@
     "socks": "https://commons.wikimedia.org/wiki/File:Kit_socks_fener2021a.png"
    },
    "sources": [
-    "kit-commons-away"
-   ]
+    "kit-commons-away",
+    "fb-fka-s-14798"
+   ],
+   "reference": "https://www.footballkitarchive.com/fenerbahce-sk-2020-21-away-kit-14798/"
   },
   {
    "id": "k-fb-home-2020-21",
@@ -1998,7 +2035,7 @@
    "euro": false,
    "origin": "kit-diagram",
    "maker": "adidas",
-   "sponsor": null,
+   "sponsor": "Avis",
    "sourceUrl": "https://commons.wikimedia.org/wiki/Fenerbahçe_S.K._kits#Home",
    "readUnsure": true,
    "crestOmitted": true,
@@ -2047,8 +2084,10 @@
    "sources": [
     "kit-fenerium-historical-home",
     "src-e29bfbf6cc7da5cdc9",
-    "kit-commons-home"
-   ]
+    "kit-commons-home",
+    "fb-fka-s-14797"
+   ],
+   "reference": "https://www.footballkitarchive.com/fenerbahce-sk-2020-21-home-kit-14797/"
   },
   {
    "id": "comm-2020-third",
@@ -2057,8 +2096,8 @@
    "kind": "season",
    "euro": false,
    "origin": "kit-diagram",
-   "maker": null,
-   "sponsor": null,
+   "maker": "adidas",
+   "sponsor": "Avis",
    "sourceUrl": "https://commons.wikimedia.org/wiki/Fenerbahçe_S.K._kits#Third",
    "readUnsure": true,
    "crestOmitted": true,
@@ -2117,8 +2156,10 @@
     "socks": "https://commons.wikimedia.org/wiki/File:Kit_socks_fener2021t.png"
    },
    "sources": [
-    "kit-commons-third"
-   ]
+    "kit-commons-third",
+    "fb-fka-s-14799"
+   ],
+   "reference": "https://www.footballkitarchive.com/fenerbahce-sk-2020-21-third-kit-14799/"
   },
   {
    "id": "comm-2021-away",
@@ -2127,8 +2168,8 @@
    "kind": "season",
    "euro": false,
    "origin": "kit-diagram",
-   "maker": null,
-   "sponsor": null,
+   "maker": "Puma",
+   "sponsor": "Avis",
    "sourceUrl": "https://commons.wikimedia.org/wiki/Fenerbahçe_S.K._kits#Away",
    "readUnsure": true,
    "crestOmitted": true,
@@ -2173,8 +2214,10 @@
     "right": "https://commons.wikimedia.org/wiki/File:Kit_right_arm_fener2122a.png"
    },
    "sources": [
-    "kit-commons-away"
-   ]
+    "kit-commons-away",
+    "fb-fka-s-31918"
+   ],
+   "reference": "https://www.footballkitarchive.com/fenerbahce-sk-2021-22-away-kit-31918/"
   },
   {
    "id": "k-fb-home-2021-22",
@@ -2184,7 +2227,7 @@
    "euro": false,
    "origin": "club-launch",
    "maker": "Puma",
-   "sponsor": null,
+   "sponsor": "Avis",
    "sourceUrl": "https://commons.wikimedia.org/wiki/Fenerbahçe_S.K._kits#Home",
    "readUnsure": true,
    "crestOmitted": true,
@@ -2208,8 +2251,10 @@
    "sources": [
     "kit-fenerium-historical-home",
     "src-badd138595a6cbf8fc",
-    "kit-commons-home"
-   ]
+    "kit-commons-home",
+    "fb-fka-s-31917"
+   ],
+   "reference": "https://www.footballkitarchive.com/fenerbahce-sk-2021-22-home-kit-31917/"
   },
   {
    "id": "fen-017",
@@ -2218,8 +2263,8 @@
    "kind": "season",
    "euro": false,
    "origin": "kit-diagram",
-   "maker": null,
-   "sponsor": null,
+   "maker": "Puma",
+   "sponsor": "Avis",
    "sourceUrl": "https://commons.wikimedia.org/wiki/Fenerbahçe_S.K._kits#Third",
    "readUnsure": true,
    "crestOmitted": true,
@@ -2266,8 +2311,10 @@
    },
    "sources": [
     "src-1de01bd7e86519577e",
-    "kit-commons-third"
-   ]
+    "kit-commons-third",
+    "fb-fka-s-37199"
+   ],
+   "reference": "https://www.footballkitarchive.com/fenerbahce-sk-2021-22-third-kit-37199/"
   },
   {
    "id": "k-fb-home-2022-23",
@@ -2277,7 +2324,7 @@
    "euro": false,
    "origin": "club-launch",
    "maker": "Puma",
-   "sponsor": null,
+   "sponsor": "Avis",
    "sourceUrl": "https://commons.wikimedia.org/wiki/Fenerbahçe_S.K._kits#Home",
    "readUnsure": true,
    "crestOmitted": true,
@@ -2301,8 +2348,10 @@
    "sources": [
     "kit-fenerium-historical-home",
     "src-badd138595a6cbf8fc",
-    "kit-commons-home"
-   ]
+    "kit-commons-home",
+    "fb-fka-s-65846"
+   ],
+   "reference": "https://www.footballkitarchive.com/fenerbahce-sk-2022-23-home-kit-65846/"
   },
   {
    "id": "comm-2022-third",
@@ -2311,8 +2360,8 @@
    "kind": "season",
    "euro": false,
    "origin": "kit-diagram",
-   "maker": null,
-   "sponsor": null,
+   "maker": "Puma",
+   "sponsor": "Avis",
    "sourceUrl": "https://commons.wikimedia.org/wiki/Fenerbahçe_S.K._kits#Third",
    "readUnsure": true,
    "crestOmitted": true,
@@ -2359,8 +2408,10 @@
     "socks": "https://commons.wikimedia.org/wiki/File:Kit_socks_fb2223t.png"
    },
    "sources": [
-    "kit-commons-third"
-   ]
+    "kit-commons-third",
+    "fb-fka-s-65847"
+   ],
+   "reference": "https://www.footballkitarchive.com/fenerbahce-sk-2022-23-third-kit-65847/"
   },
   {
    "id": "fen-018",
@@ -2370,7 +2421,7 @@
    "euro": false,
    "origin": "kit-diagram",
    "maker": "Puma",
-   "sponsor": null,
+   "sponsor": "Otokoç",
    "sourceUrl": "https://commons.wikimedia.org/wiki/Fenerbahçe_S.K._kits#Home",
    "readUnsure": true,
    "crestOmitted": true,
@@ -2414,8 +2465,10 @@
     "src-ab4d5cfba7687df7c7",
     "kit-fenerium-historical-home",
     "src-dee5b1df58cae34e02",
-    "kit-commons-home"
-   ]
+    "kit-commons-home",
+    "fb-fka-s-157970"
+   ],
+   "reference": "https://www.footballkitarchive.com/fenerbahce-sk-2023-24-home-kit-157970/"
   },
   {
    "id": "fen-019",
@@ -2424,8 +2477,8 @@
    "kind": "season",
    "euro": false,
    "origin": "kit-diagram",
-   "maker": null,
-   "sponsor": null,
+   "maker": "Puma",
+   "sponsor": "Otokoç",
    "sourceUrl": "https://commons.wikimedia.org/wiki/Fenerbahçe_S.K._kits#Third",
    "readUnsure": true,
    "crestOmitted": true,
@@ -2474,8 +2527,10 @@
    },
    "sources": [
     "src-0d4c01a049def901d7",
-    "kit-commons-third"
-   ]
+    "kit-commons-third",
+    "fb-fka-s-160290"
+   ],
+   "reference": "https://www.footballkitarchive.com/fenerbahce-sk-2023-24-third-kit-160290/"
   },
   {
    "id": "comm-2024-goalkeeper",
@@ -2484,8 +2539,8 @@
    "kind": "season",
    "euro": false,
    "origin": "kit-diagram",
-   "maker": null,
-   "sponsor": null,
+   "maker": "Puma",
+   "sponsor": "Otokoç",
    "sourceUrl": "https://commons.wikimedia.org/wiki/Fenerbahçe_S.K._kits#Goalkeeper",
    "readUnsure": true,
    "crestOmitted": true,
@@ -2516,7 +2571,8 @@
    },
    "assetSources": {},
    "sources": [
-    "kit-commons-goalkeeper"
+    "kit-commons-goalkeeper",
+    "fenerbahce-wiki-kit-supply"
    ]
   },
   {
@@ -2526,8 +2582,8 @@
    "kind": "season",
    "euro": false,
    "origin": "kit-diagram",
-   "maker": null,
-   "sponsor": null,
+   "maker": "Puma",
+   "sponsor": "Otokoç",
    "sourceUrl": "https://commons.wikimedia.org/wiki/Fenerbahçe_S.K._kits#Goalkeeper",
    "readUnsure": true,
    "crestOmitted": true,
@@ -2558,7 +2614,8 @@
    },
    "assetSources": {},
    "sources": [
-    "kit-commons-goalkeeper"
+    "kit-commons-goalkeeper",
+    "fenerbahce-wiki-kit-supply"
    ]
   },
   {
@@ -2568,8 +2625,8 @@
    "kind": "season",
    "euro": false,
    "origin": "kit-diagram",
-   "maker": null,
-   "sponsor": null,
+   "maker": "Puma",
+   "sponsor": "Otokoç",
    "sourceUrl": "https://commons.wikimedia.org/wiki/Fenerbahçe_S.K._kits#Goalkeeper",
    "readUnsure": true,
    "crestOmitted": true,
@@ -2600,7 +2657,8 @@
    },
    "assetSources": {},
    "sources": [
-    "kit-commons-goalkeeper"
+    "kit-commons-goalkeeper",
+    "fenerbahce-wiki-kit-supply"
    ]
   },
   {
@@ -2611,7 +2669,7 @@
    "euro": false,
    "origin": "kit-diagram",
    "maker": "Puma",
-   "sponsor": null,
+   "sponsor": "Otokoç",
    "sourceUrl": "https://commons.wikimedia.org/wiki/Fenerbahçe_S.K._kits#Home",
    "readUnsure": true,
    "crestOmitted": false,
@@ -2659,8 +2717,10 @@
     "fenerium-retro",
     "fka-2024-home",
     "kit-commons-home",
-    "src-dee5b1df58cae34e02"
-   ]
+    "src-dee5b1df58cae34e02",
+    "fb-fka-s-261504"
+   ],
+   "reference": "https://www.footballkitarchive.com/fenerbahce-sk-2024-25-home-kit-261504/"
   },
   {
    "id": "comm-2024-third",
@@ -2669,8 +2729,8 @@
    "kind": "season",
    "euro": false,
    "origin": "kit-diagram",
-   "maker": null,
-   "sponsor": null,
+   "maker": "Puma",
+   "sponsor": "Otokoç",
    "sourceUrl": "https://commons.wikimedia.org/wiki/Fenerbahçe_S.K._kits#Third",
    "readUnsure": true,
    "crestOmitted": true,
@@ -2728,8 +2788,10 @@
     "shorts": "https://commons.wikimedia.org/wiki/File:Kit_shorts_fenerbahce2425t.png"
    },
    "sources": [
-    "kit-commons-third"
-   ]
+    "kit-commons-third",
+    "fb-fka-s-261376"
+   ],
+   "reference": "https://www.footballkitarchive.com/fenerbahce-sk-2024-25-third-kit-261376/"
   },
   {
    "id": "comm-2025-away",
@@ -2738,8 +2800,8 @@
    "kind": "season",
    "euro": false,
    "origin": "kit-diagram",
-   "maker": null,
-   "sponsor": null,
+   "maker": "adidas",
+   "sponsor": "Otokoç",
    "sourceUrl": "https://commons.wikimedia.org/wiki/Fenerbahçe_S.K._kits#Away",
    "readUnsure": true,
    "crestOmitted": true,
@@ -2796,8 +2858,10 @@
     "socks": "https://commons.wikimedia.org/wiki/File:Kit_socks_adidasnavyl.png"
    },
    "sources": [
-    "kit-commons-away"
-   ]
+    "kit-commons-away",
+    "fb-fka-s-354604"
+   ],
+   "reference": "https://www.footballkitarchive.com/fenerbahce-sk-2025-26-away-kit-354604/"
   },
   {
    "id": "k-fb-home-2025-26",
@@ -2834,7 +2898,8 @@
     "fenerium-2025-home",
     "kit-commons-home",
     "src-aa74f130e16c0f0271"
-   ]
+   ],
+   "reference": "https://www.footballkitarchive.com/fenerbahce-sk-2025-26-home-kit-362599/"
   },
   {
    "id": "comm-2025-third",
@@ -2843,8 +2908,8 @@
    "kind": "season",
    "euro": false,
    "origin": "kit-diagram",
-   "maker": null,
-   "sponsor": null,
+   "maker": "adidas",
+   "sponsor": "Otokoç",
    "sourceUrl": "https://commons.wikimedia.org/wiki/Fenerbahçe_S.K._kits#Third",
    "readUnsure": true,
    "crestOmitted": true,
@@ -2883,8 +2948,10 @@
     "socks": "https://commons.wikimedia.org/wiki/File:Kit_socks_fenerbahce2526tl.png"
    },
    "sources": [
-    "kit-commons-third"
-   ]
+    "kit-commons-third",
+    "fb-fka-s-362589"
+   ],
+   "reference": "https://www.footballkitarchive.com/fenerbahce-sk-2025-26-third-kit-362589/"
   },
   {
    "id": "comm-2026-away",
@@ -2893,8 +2960,8 @@
    "kind": "season",
    "euro": false,
    "origin": "kit-diagram",
-   "maker": null,
-   "sponsor": null,
+   "maker": "adidas",
+   "sponsor": "Otokoç",
    "sourceUrl": "https://commons.wikimedia.org/wiki/Fenerbahçe_S.K._kits#Away",
    "readUnsure": true,
    "crestOmitted": true,
@@ -2933,8 +3000,10 @@
     "socks": "https://commons.wikimedia.org/wiki/File:Kit_socks_fenerbahce2627al.png"
    },
    "sources": [
-    "kit-commons-away"
-   ]
+    "kit-commons-away",
+    "fb-fka-s-484740"
+   ],
+   "reference": "https://www.footballkitarchive.com/fenerbahce-sk-2026-27-away-kit-484740/"
   },
   {
    "id": "k-fb-home-2026-27",
@@ -2971,7 +3040,8 @@
     "fenerium-2026-home",
     "kit-commons-home",
     "src-aa74f130e16c0f0271"
-   ]
+   ],
+   "reference": "https://www.footballkitarchive.com/fenerbahce-sk-2026-27-home-kit-483742/"
   }
  ],
  "coverage": {

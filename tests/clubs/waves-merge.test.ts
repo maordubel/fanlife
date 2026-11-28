@@ -23,4 +23,13 @@ describe('wave merge',()=>{
   const pos=Object.fromEntries(out.players.map(x=>[x.id,x.value.positions]))
   expect(pos).toEqual({blank:['MF'],known:['GK'],legacy:[],owner:[],new:['FW']})
  })
+ it('fills a kit\'s missing colours, maker and sponsor from an approved record of the same id, never over a named field',()=>{
+  const k=(id:string,value:object,status='approved')=>({id,value,status,sources:['s0']})
+  const out=mergeWave({kits:[k('bare',{season:'2007/08',type:'home'}),k('named',{season:'2008/09',type:'home',manufacturer:'adidas',construction:{colors:'navy/yellow'}})]},
+   {kits:[k('bare',{manufacturer:'adidas',sponsor:'Avea',construction:{colors:'yellow/navy',design:'stripes'}}),k('named',{manufacturer:'Puma',sponsor:'Avea',construction:{colors:'white'}}),k('new',{season:'2009/10',type:'away'},'review')]}) as {kits:{id:string;value:Record<string,unknown>}[]}
+  const by=Object.fromEntries(out.kits.map(x=>[x.id,x.value]))
+  expect(by.bare).toMatchObject({manufacturer:'adidas',sponsor:'Avea',construction:{colors:'yellow/navy',design:'stripes'}})
+  expect(by.named).toMatchObject({manufacturer:'adidas',sponsor:'Avea',construction:{colors:'navy/yellow'}})
+  expect(Object.keys(by)).toEqual(['bare','named','new'])
+ })
 })
