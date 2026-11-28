@@ -1,0 +1,27 @@
+'use client'
+/** LIFE · the game — a film moment on the glass: the frame closed, one short line, the insert (the club's real shirt, or the night as recorded), and a way out. The picture itself is the street (`View.film`). */
+import type {FilmInsert} from '@/lib/life/hood/film'
+import css from './hood.module.css'
+
+type W = (k: string, extra?: Record<string, string>) => string
+export type FilmGlass = {shot: number; caption: string | null; insert: FilmInsert}
+
+export function Film({w, glass, shirt, crest, night, onSkip}: {w: W; glass: FilmGlass; /** the season's home shirt from the kit archive */ shirt: {src: string; season: string} | null; crest: string | null; /** the night as the archive records it */ night: {date: string; line: string} | null; onSkip: () => void}) {
+  return (
+    <div className={css.lgFilm} data-life="hood-film" data-shot={glass.shot}>
+      <div className={css.lgBars} data-on="true" data-film="true" aria-hidden="true"><i /><i /></div>
+      {glass.insert === 'shirt' && shirt && (
+        <div key={`s${glass.shot}`} className={css.lgFilmShirt}>
+          <span className={css.lgFilmGlow} aria-hidden="true" />
+          <img src={shirt.src} alt="" decoding="async" />
+          <p>{crest && <img src={crest} alt="" decoding="async" />}<b>{w('hood.film.shirt', {season: shirt.season})}</b></p>
+        </div>
+      )}
+      {glass.insert === 'night' && night && (
+        <p key={`n${glass.shot}`} className={css.lgFilmNight}><small>{w('hood.film.recorded')}</small><b>{night.date}</b><span>{night.line}</span></p>
+      )}
+      {glass.caption && <p key={`c${glass.shot}`} className={css.lgFilmLine} aria-live="polite">{w(glass.caption)}</p>}
+      <button type="button" className={css.lgFilmSkip + ' min-h-tap'} onClick={onSkip}>{w('hood.film.skip')}</button>
+    </div>
+  )
+}

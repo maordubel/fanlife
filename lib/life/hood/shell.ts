@@ -13,12 +13,13 @@ import {bannedColour} from '@/lib/life/rush-render/colour'
 import type {VoxelSkin} from '@/lib/life/universal/skin'
 
 /** `story`: the story's own cards over the street (a chapter's title card, the watch card, the aftermath), one after another */
-export type Screen = 'boot' | 'title' | 'name' | 'intro' | 'playing' | 'pause' | 'map' | 'bag' | 'dialogue' | 'cutscene' | 'jobdone' | 'settings' | 'help' | 'story'
+export type Screen = 'boot' | 'title' | 'name' | 'intro' | 'playing' | 'pause' | 'map' | 'bag' | 'dialogue' | 'cutscene' | 'jobdone' | 'settings' | 'help' | 'story' | /** a film moment in the street (film.ts) */ 'film' | /** what a life kept (cupboard.ts) */ 'cupboard' | /** the kiosk's slip (slip.ts) */ 'slip'
 export type Shell = {screen: Screen; /** where settings / help / map / bag go back to */ back: Screen | null; hasSave: boolean; name: string}
 export type ShellEvent =
   | {t: 'booted'; hasSave: boolean; play?: boolean; name?: string}
   | {t: 'new'} | {t: 'name'; name: string} | {t: 'introDone'} | {t: 'continue'; name?: string}
-  | {t: 'open'; to: 'pause' | 'map' | 'bag' | 'settings' | 'help'}
+  | {t: 'open'; to: 'pause' | 'map' | 'bag' | 'settings' | 'help' | 'cupboard' | 'slip'}
+  | {t: 'film'} | {t: 'filmDone'}
   | {t: 'back'} | {t: 'resume'} | {t: 'talk'} | {t: 'talkEnd'} | {t: 'jobDone'} | {t: 'cutDone'} | {t: 'cardDone'} | {t: 'quit'} | {t: 'esc'}
   | {t: 'story'} | {t: 'storyDone'}
 
@@ -28,7 +29,7 @@ export const simRuns = (s: Screen): boolean => s === 'playing'
 /** screens over the live street where the picture turns slowly by itself (the crane), no player in it */
 export const isCrane = (s: Screen): boolean => s === 'title' || s === 'name' || s === 'intro' || s === 'cutscene' || s === 'boot'
 /** screens that dim the picture behind a full panel */
-export const isFull = (s: Screen): boolean => s === 'pause' || s === 'map' || s === 'bag' || s === 'settings' || s === 'help' || s === 'jobdone' || s === 'story'
+export const isFull = (s: Screen): boolean => s === 'pause' || s === 'map' || s === 'bag' || s === 'settings' || s === 'help' || s === 'jobdone' || s === 'story' || s === 'cupboard' || s === 'slip'
 
 export const NAME_MAX = 14
 /** letters, digits, space, apostrophe and hyphen only; collapsed spaces; at most NAME_MAX */
@@ -48,11 +49,15 @@ export function reduce(s: Shell, e: ShellEvent): Shell {
     case 'continue': return at === 'title' && s.hasSave ? go(s, 'playing', null, {name: e.name ?? s.name}) : s
     case 'open': {
       if (e.to === 'pause') return at === 'playing' ? go(s, 'pause') : s
-      if (e.to === 'map' || e.to === 'bag') return at === 'playing' || at === 'pause' || at === 'map' || at === 'bag' ? go(s, e.to, at === 'map' || at === 'bag' ? s.back : at) : s
+      if (e.to === 'map' || e.to === 'bag' || e.to === 'cupboard') { const tab = (x: Screen) => x === 'map' || x === 'bag' || x === 'cupboard'; return at === 'playing' || at === 'pause' || tab(at) ? go(s, e.to, tab(at) ? s.back : at) : s }
+      if (e.to === 'slip') return at === 'playing' || at === 'dialogue' ? go(s, 'slip', 'playing') : s
       if (e.to === 'settings') return at === 'title' || at === 'pause' ? go(s, 'settings', at) : s
       return at === 'title' || at === 'pause' ? go(s, 'help', at) : s
     }
-    case 'back': return (at === 'map' || at === 'bag' || at === 'settings' || at === 'help') && s.back ? go(s, s.back) : s
+    case 'back': return (at === 'map' || at === 'bag' || at === 'cupboard' || at === 'slip' || at === 'settings' || at === 'help') && s.back ? go(s, s.back) : s
+    // a film opens over the street (after a chapter's last step, or from the cupboard) and always gives the street back
+    case 'film': return at === 'playing' || at === 'cupboard' || at === 'dialogue' ? go(s, 'film') : s
+    case 'filmDone': return at === 'film' ? go(s, 'playing') : s
     case 'resume': return at === 'pause' ? go(s, 'playing') : s
     case 'talk': return at === 'playing' ? go(s, 'dialogue') : s
     case 'talkEnd': return at === 'dialogue' ? go(s, 'playing') : s
@@ -66,7 +71,8 @@ export function reduce(s: Shell, e: ShellEvent): Shell {
     case 'esc': switch (at) {
       case 'playing': return go(s, 'pause')
       case 'pause': return go(s, 'playing')
-      case 'map': case 'bag': case 'settings': case 'help': return s.back ? go(s, s.back) : go(s, 'playing')
+      case 'map': case 'bag': case 'cupboard': case 'slip': case 'settings': case 'help': return s.back ? go(s, s.back) : go(s, 'playing')
+      case 'film': return go(s, 'playing')
       case 'dialogue': return go(s, 'playing')
       case 'intro': return go(s, 'playing', null, {hasSave: true})
       case 'cutscene': return go(s, 'jobdone')
@@ -88,7 +94,10 @@ const HEX = /^#[0-9a-fA-F]{6}$/
 const usable = (hex: string | undefined, skin: Pick<VoxelSkin, 'rivals' | 'policy'>): hex is string => !!hex && HEX.test(hex) && !isYellowHex(hex) && !bannedColour(hex, skin)
 
 /** the brand screens' accent: the green-lime, unless this club's colour policy forbids it (then cream) */
-export function brandAccent(skin: Pick<VoxelSkin, 'rivals' | 'policy'>): string { return usable(LIME, skin) ? LIME : CREAM }
+// lime is a green to the eye: a club whose pages may not carry green (a rival's colour) gets the cream, whatever the
+// hue test says of this exact tint
+const GREEN_PROBE = '#2f8a4c'
+export function brandAccent(skin: Pick<VoxelSkin, 'rivals' | 'policy'>): string { return usable(LIME, skin) && !bannedColour(GREEN_PROBE, skin) ? LIME : CREAM }
 /** the in-game accent: the club's primary (or secondary) if it is allowed and reads on the navy glass, else the brand accent */
 export function accentFor(skin: Pick<VoxelSkin, 'rivals' | 'policy' | 'p' | 's'>): {accent: string; on: string} {
   const pick = [skin.p, skin.s].find(h => usable(h, skin) && contrast(h, NAVY) >= 3.2) ?? brandAccent(skin)
