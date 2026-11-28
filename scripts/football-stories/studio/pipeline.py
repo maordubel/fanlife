@@ -277,7 +277,8 @@ def run(job_dir: Path, brief: dict, palette: Palette, progress=None, script_file
     if not sp_.exists():
         if script_file:
             s = owner_story.normalize(read_json(script_file), ledger.get('owner_name_aliases') or {})
-            sc.ensure_valid(s, ledger, float(brief['duration']), brief.get('kind'))
+            # checked once, with the film's ending in it: the CTA is part of the spoken length (a reference film of 870
+            # words before the ending failed an 8-minute floor of 878 that the whole film, 965 words, meets — 28.11.2026)
             s['_writer'] = [{'source': f'supplied file {script_file.name}'}]
             s = sc.with_cta(s, f"{brief['club_id']}-{brief['season']}{'-' + Path(brief['dossier']).stem if brief.get('dossier') else ''}")
             sc.ensure_valid(s, ledger, float(brief['duration']), brief.get('kind'))
