@@ -233,7 +233,7 @@ def choose_photo(qid, name, club_name, y0, y1, names=None, club_words=None, bloc
         except Exception:
             continue
         f = face_of(im)
-        if not f or f[2] < im.width * (0.05 if m.get('crowd') else 0.08):
+        if not f or f[2] < 64 or f[2] < im.width * (0.05 if m.get('crowd') else 0.08):  # under 64px a face only paints as blotches
             continue  # head down, turned away or too small: not a sticker portrait
         if m.get('crowd') and faces_in(im) != 1:
             continue  # a match or team picture: only when he is the one face in it
@@ -522,8 +522,7 @@ def main():
                     if got:
                         frame = 'club'   # his face on his club's own shirt: never the archive duotone
                         got = (CD.sticker_halo(got[0], max(7, round(got[1][2] / 18) * 2 + 1)), got[1])
-                    else:
-                        got = cutout(raw, session, frame)
+                    # no dressed cut, no sticker from this picture: the old loose cut-out made boxed and torn heads
                     if got:
                         cut, f = got
                         bb = io.BytesIO(); cut.save(bb, 'PNG'); photo = base64.b64encode(bb.getvalue()).decode(); photo_wh = (*cut.size, *f)
