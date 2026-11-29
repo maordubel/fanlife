@@ -16,7 +16,7 @@ permissions:
   pull-requests: write
 concurrency: {group: album-faces, cancel-in-progress: false}
 env:
-  LAB_IDS: hapoel-tel-aviv:25,aek-athens:9,celtic:8,olympiacos:3,atalanta:5,aek-athens:18
+  LAB_IDS: hapoel-tel-aviv:1,hapoel-tel-aviv:2,hapoel-tel-aviv:3,olympiacos:2,aek-athens:12,celtic:5
 jobs:
   plan:
     runs-on: ubuntu-latest
