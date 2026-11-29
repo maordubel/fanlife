@@ -157,7 +157,7 @@ describe('shell · district map', {timeout: 60_000}, () => {
   it('is drawn from the level: every street, the six places inside the bounds, blocks clear of the places, deterministic', async () => {
     const l = hoodLevel(await clubOf('hapoel-tel-aviv'), 3), m = districtModel(l)
     // (the streets, not the floors of the places he walks into: the flat's rooms and the school are not roads)
-    expect(m.streets.length).toBe(l.areas.length - (l.hood!.home?.floor.length ?? 0) - (l.hood!.yard?.floor.length ?? 0))
+    expect(m.streets.length).toBe(l.areas.length - (l.hood!.home?.floor.length ?? 0) - (l.hood!.yard?.floor.length ?? 0) - (l.hood!.court ? 1 : 0))
     expect(m.places.map(p => p.id).sort()).toEqual(['corner', 'ground', 'home', 'kiosk', 'pitch', 'school'])
     for (const p of m.places) { expect(p.x).toBeGreaterThanOrEqual(m.bounds.x); expect(p.x).toBeLessThanOrEqual(m.bounds.x + m.bounds.w); expect(p.y).toBeGreaterThanOrEqual(m.bounds.y); expect(p.y).toBeLessThanOrEqual(m.bounds.y + m.bounds.h); expect(hoodWord(p.key)).not.toBe(p.key); expect(hoodWord(p.descKey), p.descKey).not.toBe(p.descKey) }
     expect(m.blocks.length).toBeGreaterThan(8)

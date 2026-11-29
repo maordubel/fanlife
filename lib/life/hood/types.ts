@@ -27,6 +27,8 @@ export type HoodMeta = {
   home?: import('./places/home').HomePlan
   /** the school behind its gate (`places/school.ts`): absent, the gate is a wall */
   yard?: import('./places/school').SchoolPlan
+  /** the open court beside the second side street (places/court.ts) */
+  court?: import('./places/court').CourtPlan
   /** the yard's children (they are among the level's standers too): the host takes them off the level after school hours (`school.ts → yardOpen`), and the picture draws them from here */
   yardKids?: import('@/lib/life/rush/level').Stander[]
   /** the inside of the ground, beyond the gate (`places/stand.ts`): absent, the gate is a wall */

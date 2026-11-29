@@ -19,11 +19,11 @@ export type FilmInsert = 'shirt' | 'night' | null
 export type FilmFrame = {id: FilmId; shot: number; /** the first frame of a shot: a cut, nothing eases across it */ cut: boolean; k: number; cam: FilmCam; hero: FilmActor; cast: (FilmActor & {who: string})[]; caption: string | null; insert: FilmInsert; done: boolean; /** the film's child has the scarf on in this frame (absent: on) */ kidScarf?: boolean; /** the scarf is round his neck in this frame (absent: as the life has it) */ scarf?: boolean; /** a thing held up in the picture (the season's real shirt): where it is, which way it faces, how wide */ prop: FilmProp | null}
 export type FilmProp = {kind: 'shirt'; x: number; y: number; z: number; face: number; w: number}
 /** where the film is played: he stands at `hero`, the other person at `who`, the ground lies toward `toward` */
-export type FilmWorld = {hero: {x: number; z: number}; who: {x: number; z: number}; toward: {x: number; z: number}; /** a phone held upright: two people do not fit side by side, so the two-shots are taken over a shoulder or from further back */ tall?: boolean; /** he is a child (under twelve): `kick-off` is seen from his height */ small?: boolean; /** he brings a child of his own now (after `their-first`): the child is at his other side */ kid?: boolean; /** the one the film is `with` is not at his side any more (after `the-empty-seat`): nobody is cast in that place */ gone?: boolean}
+export type FilmWorld = {hero: {x: number; z: number}; who: {x: number; z: number}; toward: {x: number; z: number}; /** where the other person is looked at from when he himself is behind a wall (the cold open of a life that wakes in his room: Dad is seen from the street) */ seenFrom?: {x: number; z: number}; /** a phone held upright: two people do not fit side by side, so the two-shots are taken over a shoulder or from further back */ tall?: boolean; /** he is a child (under twelve): `kick-off` is seen from his height */ small?: boolean; /** he brings a child of his own now (after `their-first`): the child is at his other side */ kid?: boolean; /** the one the film is `with` is not at his side any more (after `the-empty-seat`): nobody is cast in that place */ gone?: boolean}
 
 type Shot = {dur: number; caption?: string; /** the line when it depends on who he is tonight (a child, a father, a man alone) */ captionBy?: (w: Geo) => string; insert?: FilmInsert; /** a sound the host plays as the shot opens */ cue?: string; at(k: number, w: Geo): {scarf?: boolean; kidScarf?: boolean; prop?: FilmProp | null; cam: FilmCam; hero: FilmActor; other: FilmActor; /** anybody else the picture needs (`FILM_KID`: the child he brings, a body the street does not keep) */ more?: (FilmActor & {who: string})[]}}
 type V = {x: number; z: number}
-type Geo = {H: V; K: V; /** unit from him to the other person */ d: V; /** unit toward the ground */ u: V; /** the right hand of `u` */ r: V; /** along the pavement: square to `d`, on the ground's side */ a: V; tall: boolean; /** he is still a child: the picture is taken from where a child sees */ small: boolean; kid: boolean; gone: boolean}
+type Geo = {H: V; K: V; /** unit toward the other person from where he is looked at (`seenFrom`, else from him) */ v: V; /** unit from him to the other person */ d: V; /** unit toward the ground */ u: V; /** the right hand of `u` */ r: V; /** along the pavement: square to `d`, on the ground's side */ a: V; tall: boolean; /** he is still a child: the picture is taken from where a child sees */ small: boolean; kid: boolean; gone: boolean}
 type Film = {with: string; /** the mission whose last step it follows; null for the picture under the cold open */ after: string | null; shots: Shot[]}
 
 const ease = (k: number) => k * k * (3 - 2 * k)
@@ -218,8 +218,8 @@ const THE_GOAL: Film = {
 const COLD_OPEN_FILM: Film = {
   with: 'dad', after: null,
   shots: [
-    {dur: 2.6, at: (k, g) => { const side = {x: -g.d.z, z: g.d.x}
-      return {cam: cam(add(add(g.K, g.d, mix(-3.4, -2.7, ease(k))), side, 0.7), mix(1.6, 1.45, k), g.K, 1.3, g.tall ? 44 : 36), hero: {...g.H, face: face(g.H, g.K), pose: {mood: 'neutral'}}, other: {...g.K, face: face(g.K, g.H) + 0.5, pose: {mood: 'neutral', lookDown: 0.45, gesture: 'shrug'}}} }},
+    {dur: 2.6, at: (k, g) => { const side = {x: -g.v.z, z: g.v.x}
+      return {cam: cam(add(add(g.K, g.v, mix(-3.4, -2.7, ease(k))), side, 0.7), mix(1.6, 1.45, k), g.K, 1.3, g.tall ? 44 : 36), hero: {...g.H, face: face(g.H, g.K), pose: {mood: 'neutral'}}, other: {...g.K, face: face(g.K, add(g.K, g.v, -1)) + 0.5, pose: {mood: 'neutral', lookDown: 0.45, gesture: 'shrug'}}} }},
     {dur: 60, at: (k, g) => { const side = {x: -g.d.z, z: g.d.x}, kk = Math.min(1, k * 60 / 4)
       return {cam: cam(add(add(g.H, g.d, mix(2.6, 2.2, ease(kk))), side, 0.55), 0.92, g.H, 0.98, g.tall ? 40 : 34), hero: {...g.H, face: face(g.H, g.K), pose: {mood: kk > 0.4 ? 'smile' : 'neutral', lookDown: -0.15, joy: 0.6}}, other: {...g.K, face: face(g.K, g.H), pose: {mood: 'warm', gesture: 'wave'}}} }},
   ],
@@ -249,6 +249,6 @@ export function filmFrame(id: FilmId, t: number, w: FilmWorld, prevShot = -1): F
   const s = film.shots[i]!, k = Math.max(0, Math.min(1, (tt - t0) / s.dur))
   const u = unit(w.hero, w.toward, {x: 0, z: -1}), d = unit(w.hero, w.who, u)
   const p0 = {x: -d.z, z: d.x}, a = p0.x * u.x + p0.z * u.z >= 0 ? p0 : {x: -p0.x, z: -p0.z}
-  const geo: Geo = {H: w.hero, K: w.who, d, u, r: {x: -u.z, z: u.x}, a, tall: !!w.tall, small: !!w.small, kid: !!w.kid, gone: !!w.gone}, f = s.at(k, geo)
+  const geo: Geo = {H: w.hero, K: w.who, v: w.seenFrom ? unit(w.seenFrom, w.who, d) : d, d, u, r: {x: -u.z, z: u.x}, a, tall: !!w.tall, small: !!w.small, kid: !!w.kid, gone: !!w.gone}, f = s.at(k, geo)
   return {id, shot: i, cut: i !== prevShot, k, cam: f.cam, hero: f.hero, cast: [...(w.gone ? [] : [{...f.other, who: film.with}]), ...(f.more ?? [])], caption: s.captionBy?.(geo) ?? s.caption ?? null, insert: s.insert ?? null, done: t >= total, prop: f.prop ?? null, scarf: f.scarf, kidScarf: f.kidScarf}
 }

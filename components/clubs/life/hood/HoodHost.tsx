@@ -59,6 +59,7 @@ import {afterFind, afterSwapDouble, albumPages, doubleOf, doublesOf, findsOf, is
 import {AlbumScreen} from './AlbumScreen'
 import {NotebookScreen} from './NotebookScreen'
 import {BEEN, notebookOf, tracksGiver} from '@/lib/life/hood/notebook'
+import {offerNow, wakeSpot} from '@/lib/life/hood/opening'
 import {nextMissions} from '@/lib/life/hood/story'
 import {LifeSound} from '../sound'
 import css from './hood.module.css'
@@ -115,7 +116,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   const nights: Readonly<Record<string, ArchiveRef>> = useMemo(() => club.nights ?? {}, [club.nights])
   const [caps, setCaps] = useState<{id: number; spot: string; key: string}[]>([]), [kick, setKick] = useState(false), [shoot, setShoot] = useState(false), aimEl = useRef<HTMLDivElement | null>(null)
   const ambRef = useRef<AmbState | null>(null), talkRef = useRef<{script: TalkScript; id: string} | null>(null), typingRef = useRef(false), capEls = useRef<Record<number, HTMLElement | null>>({}), capsRef = useRef<{id: number; spot: string; key: string}[]>([])
-  const waypointRef = useRef<PlaceId | null>(null), wayLabelRef = useRef(''), pendingDone = useRef(false), wearRef = useRef(true)
+  const waypointRef = useRef<PlaceId | null>(null), wayLabelRef = useRef(''), pendingDone = useRef(false), wearRef = useRef(true), /** a new life woke in his room: the first offer waits until he is out beside its giver (opening.ts) */ wokeRef = useRef(false)
   const storeRef = useRef<ReturnType<typeof browserStore>>(null)
   const timers = useRef<{banner: number; place: number; voice: number}>({banner: 0, place: 0, voice: 0}), bannerId = useRef(0)
   // the feel layer (feel/session.ts): the mission's challenge, his voice, the era; the HUD's clock; the sound when allowed
@@ -475,7 +476,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       if (!rest.length) window.setTimeout(() => {
         go({t: 'storyDone'}); persist(); afterward()
         const t = feelRef.current.pending
-        if (t && shellRef.current.screen === 'playing') { feelRef.current.pending = null; openScript(t) }
+        if (t && shellRef.current.screen === 'playing' && !wokeRef.current) { feelRef.current.pending = null; openScript(t) }
       }, 0)
       return rest
     })
@@ -485,6 +486,9 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
     // the QA stand may start at a later chapter (the director walked on without the street); a life always starts on its title card
     const p = chapterAt && missionById(chapterAt) ? newPlay(fastForward(newPlay().state, chapterAt)) : newPlay()
     freshRun(p); go({t: 'introDone'}); persist()
+    // a new life wakes in his own room (opening.ts); the QA stand's later chapter starts in the street as before
+    { const hp = level.hood?.home, r = runRef.current; wokeRef.current = !!hp && !!r && !chapterAt
+      if (hp && r && wokeRef.current) { const wk = wakeSpot(hp); r.sim.x = wk.x; r.sim.z = wk.z; r.sim.heading = wk.heading } }
     // the cold open: Dad's offer is in his ear the moment the chapter card closes
     feelRef.current = feelStart({club, born: club.born ?? null, name: shellRef.current.name, run: runRef.current!, sl, play: p}).feel
     setBeats([openingBeat(p.state)]); go({t: 'story'})
@@ -611,7 +615,9 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
             if (ae.k === 'shot') cue(ae.in ? 'objective' : 'click')
             else if (ae.k === 'three') { const cur = playRef.current.state, best = Math.max(Number(cur.flags[THREE_FLAG]) || 0, ae.goals)
               showBanner(ae.goals === 3 ? 'major' : 'minor', hoodWord('hood.three.title', {n: String(ae.goals)}), hoodWord(ae.goals === 3 ? 'hood.three.best' : 'hood.three.sub'))
-              if (best !== cur.flags[THREE_FLAG]) { setPlay({...playRef.current, state: {...cur, flags: {...cur.flags, [THREE_FLAG]: best}}}); window.setTimeout(persist, 0) } }
+              // his best is kept; the first three of three is remembered by the street (his mate's bond and his name, once)
+              const first3 = best === 3 && Number(cur.flags[THREE_FLAG]) !== 3
+              if (best !== cur.flags[THREE_FLAG]) { setPlay({...playRef.current, state: {...cur, flags: {...cur.flags, [THREE_FLAG]: best}, ...(first3 ? {rep: cur.rep + 1, bonds: {...cur.bonds, mate: (cur.bonds.mate ?? 0) + 1}} : {})}}); window.setTimeout(persist, 0) } }
           }
           if (input.act) act.current = false
           if (shellRef.current.screen === 'playing') handle(ev)
@@ -635,6 +641,11 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
           // a goal is due a while after kick-off on a night the archive records one (matchday.ts)
           const tn = tonight(); goalAt.current = tn && goalDue({open: tn.of, day: ps.day, nights, flags: ps.flags}) ? {of: tn.of, t: sim.t + GOAL_AFTER} : null
         }
+        // the first offer of a life that woke in his room: made when he is out beside his father (opening.ts)
+        if (wokeRef.current && fno % 6 === 0 && scr === 'playing') { const pt = feelRef.current.pending
+          if (!pt) wokeRef.current = false
+          else { const gv = focusOf(playRef.current)?.giver ?? 'dad', gp = level.hood!.people.find(q => q.id === gv)
+            if (offerNow({home: level.hood!.home, hero: sim, giver: gp})) { wokeRef.current = false; feelRef.current.pending = null; openScript(pt) } } }
         // the goal: at the barrier or anywhere in the stand he sees it; anywhere else he hears the roar, and the life keeps which
         const g = goalAt.current
         if (sp && g && fno % 10 === 0 && scr === 'playing' && sim.t >= g.t) {
@@ -696,7 +707,9 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       let cold: FilmFrame | null = null
       if (scr === 'intro' && !reducedRef.current) {
         const dad = level.hood!.people.find(q => q.id === 'dad'), c = coldRef.current
-        if (dad) { c.t += Math.min(real, 0.1); cold = filmFrame('cold-open', c.t, {hero: {x: sim.x, z: sim.z}, who: {x: dad.x, z: dad.z}, toward: {x: level.goal.x, z: level.goal.z}, tall: window.innerWidth < window.innerHeight * 0.8}, c.shot); c.shot = cold.shot }
+        // (the boy of the cold open is where this life wakes: in his room)
+        if (level.hood?.home && !chapterAt) { const wk = wakeSpot(level.hood.home); sim.x = wk.x; sim.z = wk.z; sim.heading = wk.heading }
+        if (dad) { c.t += Math.min(real, 0.1); cold = filmFrame('cold-open', c.t, {hero: {x: sim.x, z: sim.z}, who: {x: dad.x, z: dad.z}, toward: {x: level.goal.x, z: level.goal.z}, seenFrom: level.start, tall: window.innerWidth < window.innerHeight * 0.8}, c.shot); c.shot = cold.shot }
       } else if (scr !== 'intro') { coldRef.current.t = 0; coldRef.current.shot = -1 }
       if (fm) {
         fm.t += Math.min(real, 0.1)
