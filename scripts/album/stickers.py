@@ -234,7 +234,9 @@ def choose_photo(qid, name, club_name, y0, y1, names=None, club_words=None, bloc
             continue
         f = face_of(im)
         if not f or f[2] < 64 or f[2] < im.width * (0.05 if m.get('crowd') else 0.08):  # under 64px a face only paints as blotches
-            continue  # head down, turned away or too small: not a sticker portrait
+            continue
+        if f[1] < f[3] * .45 or f[0] < f[2] * .3 or f[0] + f[2] * 1.3 > im.width:
+            continue  # the head runs off the picture: the cut comes out flat-topped or sliced  # head down, turned away or too small: not a sticker portrait
         if m.get('crowd') and faces_in(im) != 1:
             continue  # a match or team picture: only when he is the one face in it
         score = sc + 3 + min(2, f[2] / im.width * 6)

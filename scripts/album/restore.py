@@ -75,14 +75,14 @@ def tone(rgb, skin_box):
     TA, TB = 13.0, 19.0                          # a light olive skin, the middle of the album's range
     if chroma < 5:                               # a grey photograph: tint it by its light, as the printers did
         L = lab[..., 0] / 255
-        k = np.clip(1.15 - L, .35, 1)            # deeper tint in the shadows, paler in the light
-        lab[..., 1] = 128 + TA * k
-        lab[..., 2] = 128 + TB * k
+        k = np.clip(1.35 - L, .55, 1.15)         # deeper tint in the shadows, paler in the light
+        lab[..., 1] = 128 + (TA + 3) * k
+        lab[..., 2] = 128 + (TB + 6) * k
     else:
         da, db = TA - a, TB - b
         far = np.hypot(da, db)
         if far > 9:                              # only a real cast is corrected, a real tan or dark skin stays
-            g = min(1.0, (far - 9) / 14) * .75
+            g = min(1.0, (far - 9) / 12) * .9
             hue_ok = -6 < a < 30 and 4 < b < 40
             g *= .5 if hue_ok else 1
             lab[..., 1] += da * g

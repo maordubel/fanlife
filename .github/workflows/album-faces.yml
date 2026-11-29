@@ -32,8 +32,9 @@ jobs:
           led = json.load(open('content/generated/album-stickers.json'))['stickers']
           want = [c for c in os.environ.get('WANT', '').split(',') if c]
           redo = os.environ.get('REDO') == 'true'
+          fm = json.load(open('content/generated/album-fm-faces.json')) if os.path.exists('content/generated/album-fm-faces.json') else {}
           ids = [f"{c}:{r['slot']}" for c, rows in ed.items() if not want or c in want for r in rows
-                 if (led.get(f"{c}:{r['slot']}") or {}).get('status') != 'photo'
+                 if (led.get(f"{c}:{r['slot']}") or {}).get('status') != 'photo' and f"{c}:{r['slot']}" not in fm
                  and (redo or not pathlib.Path(f"content/generated/album-faces/{c}/{r['slot']}.webp").exists())]
           chunks = [','.join(ids[i:i + 10]) for i in range(0, len(ids), 10)] or ['none']
           print('clubs=' + json.dumps(chunks))
@@ -82,6 +83,7 @@ jobs:
     timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
+        with: {ref: main}   # press on main as it is when the painting ends (the Manager faces land there meanwhile)
       - uses: actions/download-artifact@v4
         with: {pattern: 'faces-*', path: '${{ runner.temp }}/faces'}
       - run: |

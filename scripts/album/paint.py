@@ -5,7 +5,7 @@ drawn face stays the drawing of his measured traits."""
 import numpy as np
 
 
-def paint(im, bands=12, ink_k=60, mono=False):
+def paint(im, bands=12, ink_k=60, mono=False, mix=0.62, ink_w=1.0):
     """`im` an RGBA PIL image (the cut figure); returns the painted RGBA, alpha untouched"""
     import cv2
     from PIL import Image
@@ -17,8 +17,8 @@ def paint(im, bands=12, ink_k=60, mono=False):
     big = cv2.resize(bgr, (w * up, h * up), interpolation=cv2.INTER_CUBIC) if up > 1 else bgr.copy()
     # flats: edge-keeping smoothing, then a few bands of colour in Lab (the brush), blended back for the modelling
     p = big.copy()
-    for _ in range(3):
-        p = cv2.bilateralFilter(p, 9, 38, 9)
+    for _ in range(3 if mix > .4 else 1):
+        p = cv2.bilateralFilter(p, 9, 38 if mix > .4 else 22, 9)
     am = cv2.resize(a, (p.shape[1], p.shape[0])) > 40
     lab = cv2.cvtColor(p, cv2.COLOR_BGR2LAB)
     Z = lab[am].reshape(-1, 3).astype(np.float32)
@@ -27,7 +27,7 @@ def paint(im, bands=12, ink_k=60, mono=False):
         q = lab.copy()
         q[am] = cen.astype(np.uint8)[lb.flatten()]
         q = cv2.cvtColor(q, cv2.COLOR_LAB2BGR)
-        p = cv2.addWeighted(q, 0.62, p, 0.38, 0)
+        p = cv2.addWeighted(q, mix, p, 1 - mix, 0)
     # the grade: richer colour, firmer light (a poster, not a snapshot)
     hsv = cv2.cvtColor(p, cv2.COLOR_BGR2HSV).astype(np.float32)
     if not mono:
@@ -40,6 +40,7 @@ def paint(im, bands=12, ink_k=60, mono=False):
     e = np.where(d >= 0.01, 1.0, 1 + np.tanh(ink_k * (d - 0.01)))
     e = cv2.GaussianBlur(np.clip(e, 0, 1), (0, 0), 0.6 * up)
     ink = np.array([18, 22, 30], np.float32)  # warm black, BGR
+    e = 1 - (1 - e) * ink_w
     out = p.astype(np.float32) * e[..., None] + ink * (1 - e[..., None])
     out = cv2.resize(np.clip(out, 0, 255).astype(np.uint8), (w, h), interpolation=cv2.INTER_AREA) if up > 1 else np.clip(out, 0, 255).astype(np.uint8)
     res = np.dstack([cv2.cvtColor(out, cv2.COLOR_BGR2RGB), a])
