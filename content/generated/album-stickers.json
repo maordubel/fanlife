@@ -1408,9 +1408,9 @@
    "frame": "club",
    "qid": "Q312515",
    "source": {
-    "file": "Nikos Liberopoulos Section: AEK FC No. 41 / Superleague Ελλάδα 2010-2011 (Panini)",
+    "file": "Nikos Liberopoulos Section: Football Manager cut-out face (sortitoutsi megapack, FM id 2008274)",
     "via": "card",
-    "image": "cards/ee87a009dab01295b349f309.jpg"
+    "image": "cards/fm2008274.png"
    },
    "traits": null,
    "file": "/album/stickers/aek-athens/29.webp"
@@ -1444,9 +1444,9 @@
    "frame": "club",
    "qid": "Q1709911",
    "source": {
-    "file": "Ignacio Scocco Section: River Plate No. 61 / FIFA 365 2018 (Panini)",
+    "file": "Ignacio Scocco Section: Football Manager cut-out face (sortitoutsi megapack, FM id 959955)",
     "via": "card",
-    "image": "cards/7f3a227e96cd3ca58bc93b90.jpg"
+    "image": "cards/fm959955.png"
    },
    "traits": null,
    "file": "/album/stickers/aek-athens/31.webp"
@@ -1507,11 +1507,15 @@
    "person_id": "pl_82c93f221a",
    "name": "Panagiotis Ginis",
    "code": "AEK–35",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q88387104",
-   "source": null,
+   "source": {
+    "file": "Panagiotis Ginis Section: Football Manager cut-out face (sortitoutsi megapack, FM id 36138788)",
+    "via": "card",
+    "image": "cards/fm36138788.png"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -1532,9 +1536,9 @@
    "frame": "club",
    "qid": "Q14432450",
    "source": {
-    "file": "Mijat Gaćinović Section: Serbia No. 416 / FIFA World Cup Russia 2018. 670 stickers version (Panini)",
+    "file": "Mijat Gacinovic Section: Football Manager cut-out face (sortitoutsi megapack, FM id 62096212)",
     "via": "card",
-    "image": "cards/8ea8ed2f428e6608388e3a4f.jpg"
+    "image": "cards/fm62096212.png"
    },
    "traits": null,
    "file": "/album/stickers/aek-athens/36.webp"
@@ -1908,9 +1912,9 @@
    "frame": "club",
    "qid": "Q523640",
    "source": {
-    "file": "Essam El Hadary Section: Egypt No. 74 / FIFA World Cup Russia 2018. Gold edition (Panini)",
+    "file": "Essam El-Hadary Section: Football Manager cut-out face (sortitoutsi megapack, FM id 5370033)",
     "via": "card",
-    "image": "cards/cbddf8f414356ae5551e804c.jpg"
+    "image": "cards/fm5370033.png"
    },
    "traits": null,
    "file": "/album/stickers/al-ahly/19.webp"
@@ -1920,17 +1924,13 @@
    "name": "Shady Mohamed",
    "code": "AHL–20",
    "status": "photo",
-   "portrait": null,
-   "frame": "archive",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q578145",
    "source": {
-    "file": "Mohamed Mahmoud 35.png",
-    "page": "https://commons.wikimedia.org/wiki/File:Mohamed_Mahmoud_35.png",
-    "author": "Mohammad Amin Ansari",
-    "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-    "date": "5 February 2022, 21:40:28",
-    "via": "commons"
+    "file": "Shady Mohamed Section: Football Manager cut-out face (sortitoutsi megapack, FM id 5370054)",
+    "via": "card",
+    "image": "cards/fm5370054.png"
    },
    "traits": null,
    "file": "/album/stickers/al-ahly/20.webp"
@@ -2003,11 +2003,15 @@
    "person_id": "pl_698cf1977a",
    "name": "Mohamed Fadl",
    "code": "AHL–24",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q2746925",
-   "source": null,
+   "source": {
+    "file": "Mohamed Fadl Section: Football Manager cut-out face (sortitoutsi megapack, FM id 5686138)",
+    "via": "card",
+    "image": "cards/fm5686138.png"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -2652,17 +2656,13 @@
    "name": "Ahmad Shedid Qinawi",
    "code": "AHL–29",
    "status": "photo",
-   "portrait": null,
+   "portrait": "card",
    "frame": "club",
    "qid": "Q500452",
    "source": {
-    "file": "Qinawy.png",
-    "page": "https://commons.wikimedia.org/wiki/File:Qinawy.png",
-    "author": "Wafi Matta",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "date": "2020-08-14",
-    "via": "commons"
+    "file": "Ahmad Shedid Qinawi Section: Football Manager cut-out face (sortitoutsi megapack, FM id 12002289)",
+    "via": "card",
+    "image": "cards/fm12002289.png"
    },
    "traits": null,
    "file": "/album/stickers/al-ahly/29.webp"
@@ -2676,9 +2676,9 @@
    "frame": "club",
    "qid": "Q3565358",
    "source": {
-    "file": "Walid Soliman Section: Al Ahly SC No. 365 / FIFA 365 2019. Grey backs (Panini)",
+    "file": "Walid Soliman Section: Football Manager cut-out face (sortitoutsi megapack, FM id 12009622)",
     "via": "card",
-    "image": "cards/2b626a0a6f0ea4da726cd82c.jpg"
+    "image": "cards/fm12009622.png"
    },
    "traits": {
     "skin": "#D7A57E",
@@ -2700,9 +2700,9 @@
    "frame": "club",
    "qid": "Q2874906",
    "source": {
-    "file": "Ayman Ashraf Section: Al Ahly SC No. 334 / FIFA 365 2019. Blue backs (Panini)",
+    "file": "Ayman Ashraf Section: Football Manager cut-out face (sortitoutsi megapack, FM id 12035916)",
     "via": "card",
-    "image": "cards/12114e6b3a6caf1af3504319.jpg"
+    "image": "cards/fm12035916.png"
    },
    "traits": null,
    "file": "/album/stickers/al-ahly/31.webp"
@@ -2716,9 +2716,9 @@
    "frame": "club",
    "qid": "Q16526511",
    "source": {
-    "file": "Amr Gamal Section: Al Ahly SC No. 625 / FIFA 365 2017. South America (Panini)",
+    "file": "Amr Gamal Section: Football Manager cut-out face (sortitoutsi megapack, FM id 13156725)",
     "via": "card",
-    "image": "cards/a0afc5ad1949dc6bda050509.jpg"
+    "image": "cards/fm13156725.png"
    },
    "traits": {
     "skin": "#D7A57E",
@@ -2740,9 +2740,9 @@
    "frame": "club",
    "qid": "Q1954855",
    "source": {
-    "file": "Ahmed Fathy Section: Al Ahly SC No. 438 / FIFA 365 2017 (Panini)",
+    "file": "Ahmed Fathy Section: Football Manager cut-out face (sortitoutsi megapack, FM id 8626308)",
     "via": "card",
-    "image": "cards/00ebe6a8acce559c248ccbf0.jpg"
+    "image": "cards/fm8626308.png"
    },
    "traits": null,
    "file": "/album/stickers/al-ahly/33.webp"
@@ -2756,9 +2756,9 @@
    "frame": "club",
    "qid": "Q16232530",
    "source": {
-    "file": "Moamen Zakaria Section: Al Ahly SC No. 462 / FIFA 365 2017. East Europe (Panini)",
+    "file": "Moamen Zakaria Section: Football Manager cut-out face (sortitoutsi megapack, FM id 12042020)",
     "via": "card",
-    "image": "cards/79f1c4403ef96a1f6c64c835.jpg"
+    "image": "cards/fm12042020.png"
    },
    "traits": {
     "skin": "#D7A57E",
@@ -2780,9 +2780,9 @@
    "frame": "club",
    "qid": "Q729896",
    "source": {
-    "file": "Marwan Mohsen Section: Al Ahly SC No. 342 / FIFA 365 2019. Blue backs (Panini)",
+    "file": "Marwan Mohsen Section: Football Manager cut-out face (sortitoutsi megapack, FM id 215684)",
     "via": "card",
-    "image": "cards/3e61a1c100607a34ae00b1eb.jpg"
+    "image": "cards/fm215684.png"
    },
    "traits": null,
    "file": "/album/stickers/al-ahly/35.webp"
@@ -4377,11 +4377,15 @@
    "person_id": "pl_a88150a824",
    "name": "Andreas Cornelius",
    "code": "ATA–11",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q84077",
-   "source": null,
+   "source": {
+    "file": "Andreas Cornelius Section: Football Manager cut-out face (sortitoutsi megapack, FM id 27024589)",
+    "via": "card",
+    "image": "cards/fm27024589.png"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -4398,17 +4402,13 @@
    "name": "Bryan Cristante",
    "code": "ATA–12",
    "status": "photo",
-   "portrait": null,
+   "portrait": "card",
    "frame": "club",
    "qid": "Q4241246",
    "source": {
-    "file": "Cristante CSKA-Roma18.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Cristante_CSKA-Roma18.jpg",
-    "author": "Антон Зайцев",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "date": "2018-11-11 10:56:07",
-    "via": "commons"
+    "file": "Bryan Cristante Section: Football Manager cut-out face (sortitoutsi megapack, FM id 43091113)",
+    "via": "card",
+    "image": "cards/fm43091113.png"
    },
    "traits": null,
    "file": "/album/stickers/atalanta/12.webp"
@@ -4438,17 +4438,13 @@
    "name": "Josip Iličić",
    "code": "ATA–14",
    "status": "photo",
-   "portrait": null,
+   "portrait": "card",
    "frame": "club",
    "qid": "Q510462",
    "source": {
-    "file": "Josip Ilicic 2021.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Josip_Ilicic_2021.jpg",
-    "author": "Антон Зайцев",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "date": "2021-03-27",
-    "via": "commons"
+    "file": "Josip Iličić Section: Football Manager cut-out face (sortitoutsi megapack, FM id 29041284)",
+    "via": "card",
+    "image": "cards/fm29041284.png"
    },
    "traits": null,
    "file": "/album/stickers/atalanta/14.webp"
@@ -4458,17 +4454,13 @@
    "name": "Pierluigi Gollini",
    "code": "ATA–15",
    "status": "photo",
-   "portrait": null,
+   "portrait": "card",
    "frame": "club",
    "qid": "Q18156147",
    "source": {
-    "file": "Pierluigi Gollini 01.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Pierluigi_Gollini_01.jpg",
-    "author": "Ago76",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "date": "2017-01-25",
-    "via": "commons"
+    "file": "Pierluigi Gollini Section: Football Manager cut-out face (sortitoutsi megapack, FM id 43090278)",
+    "via": "card",
+    "image": "cards/fm43090278.png"
    },
    "traits": null,
    "file": "/album/stickers/atalanta/15.webp"
@@ -4477,11 +4469,15 @@
    "person_id": "pl_599f999cd1",
    "name": "Robin Gosens",
    "code": "ATA–16",
-   "status": "silhouette",
-   "portrait": null,
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q15644548",
-   "source": null,
+   "source": {
+    "file": "Robin Gosens Section: Football Manager cut-out face (sortitoutsi megapack, FM id 37041773)",
+    "via": "card",
+    "image": "cards/fm37041773.png"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -4497,11 +4493,15 @@
    "person_id": "pl_d79ab8015e",
    "name": "Duván Zapata",
    "code": "ATA–17",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q577481",
-   "source": null,
+   "source": {
+    "file": "Duván Zapata Section: Football Manager cut-out face (sortitoutsi megapack, FM id 76014012)",
+    "via": "card",
+    "image": "cards/fm76014012.png"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -4518,17 +4518,13 @@
    "name": "Hans Hateboer",
    "code": "ATA–18",
    "status": "photo",
-   "portrait": null,
+   "portrait": "card",
    "frame": "club",
    "qid": "Q15694381",
    "source": {
-    "file": "Hans Hateboer 01.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Hans_Hateboer_01.jpg",
-    "author": "Ago76",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "date": "2017-05-30",
-    "via": "commons"
+    "file": "Hans Hateboer Section: Football Manager cut-out face (sortitoutsi megapack, FM id 37046941)",
+    "via": "card",
+    "image": "cards/fm37046941.png"
    },
    "traits": null,
    "file": "/album/stickers/atalanta/18.webp"
@@ -4538,17 +4534,13 @@
    "name": "Rafael Tolói",
    "code": "ATA–19",
    "status": "photo",
-   "portrait": null,
+   "portrait": "card",
    "frame": "club",
    "qid": "Q3928977",
    "source": {
-    "file": "Rafael Tolói 01.JPG",
-    "page": "https://commons.wikimedia.org/wiki/File:Rafael_Tol%C3%B3i_01.JPG",
-    "author": "Ago76",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "date": "2016-05-08 15:23:08",
-    "via": "commons"
+    "file": "Rafael Tolói Section: Football Manager cut-out face (sortitoutsi megapack, FM id 19052922)",
+    "via": "card",
+    "image": "cards/fm19052922.png"
    },
    "traits": null,
    "file": "/album/stickers/atalanta/19.webp"
@@ -4558,17 +4550,13 @@
    "name": "Luis Muriel",
    "code": "ATA–20",
    "status": "photo",
-   "portrait": null,
+   "portrait": "card",
    "frame": "club",
    "qid": "Q1032597",
    "source": {
-    "file": "FWC 2018 - Round of 16 - COL v ENG - Luis Muriel.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:FWC_2018_-_Round_of_16_-_COL_v_ENG_-_Luis_Muriel.jpg",
-    "author": "Voltmetro",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "date": "2018-07-03 23:59:04",
-    "via": "commons"
+    "file": "Luis Muriel Section: Football Manager cut-out face (sortitoutsi megapack, FM id 76015142)",
+    "via": "card",
+    "image": "cards/fm76015142.png"
    },
    "traits": null,
    "file": "/album/stickers/atalanta/20.webp"
@@ -4577,11 +4565,15 @@
    "person_id": "pl_5b249f7002",
    "name": "Berat Djimsiti",
    "code": "ATA–21",
-   "status": "silhouette",
-   "portrait": null,
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q15197300",
-   "source": null,
+   "source": {
+    "file": "Berat Djimsiti Section: Football Manager cut-out face (sortitoutsi megapack, FM id 98015432)",
+    "via": "card",
+    "image": "cards/fm98015432.png"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#6B4630",
@@ -4872,17 +4864,13 @@
    "name": "Mario Pašalić",
    "code": "ATA–22",
    "status": "photo",
-   "portrait": null,
+   "portrait": "card",
    "frame": "club",
    "qid": "Q14625183",
    "source": {
-    "file": "Mario Pasalic Croatia v Portugal 2 July 2026-023.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Mario_Pasalic_Croatia_v_Portugal_2_July_2026-023.jpg",
-    "author": "Bryan Berlin",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "date": "2026-07-02 18:28:14",
-    "via": "commons"
+    "file": "Mario Pašalić Section: Football Manager cut-out face (sortitoutsi megapack, FM id 24021244)",
+    "via": "card",
+    "image": "cards/fm24021244.png"
    },
    "traits": null,
    "file": "/album/stickers/atalanta/22.webp"
@@ -4892,17 +4880,13 @@
    "name": "Marco Sportiello",
    "code": "ATA–23",
    "status": "photo",
-   "portrait": null,
+   "portrait": "card",
    "frame": "club",
    "qid": "Q6757719",
    "source": {
-    "file": "Marco Sportiello (cropped).JPG",
-    "page": "https://commons.wikimedia.org/wiki/File:Marco_Sportiello_(cropped).JPG",
-    "author": "Original:  Ago76\nDerivative work:  Danyele",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "date": "2014-04-05 09:47:43",
-    "via": "commons"
+    "file": "Marco Sportiello Section: Football Manager cut-out face (sortitoutsi megapack, FM id 43058979)",
+    "via": "card",
+    "image": "cards/fm43058979.png"
    },
    "traits": null,
    "file": "/album/stickers/atalanta/23.webp"
@@ -4911,11 +4895,15 @@
    "person_id": "pl_55b462aea5",
    "name": "Francesco Rossi",
    "code": "ATA–24",
-   "status": "silhouette",
-   "portrait": null,
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": null,
-   "source": null,
+   "source": {
+    "file": "Francesco Rossi Section: Football Manager cut-out face (sortitoutsi megapack, FM id 43039784)",
+    "via": "card",
+    "image": "cards/fm43039784.png"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -4931,11 +4919,15 @@
    "person_id": "pl_497fa2daf3",
    "name": "Ademola Lookman",
    "code": "ATA–25",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q21484766",
-   "source": null,
+   "source": {
+    "file": "Ademola Lookman Section: Football Manager cut-out face (sortitoutsi megapack, FM id 29141828)",
+    "via": "card",
+    "image": "cards/fm29141828.png"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -4952,17 +4944,13 @@
    "name": "Gianluca Scamacca",
    "code": "ATA–26",
    "status": "photo",
-   "portrait": null,
+   "portrait": "card",
    "frame": "club",
    "qid": "Q22237703",
    "source": {
-    "file": "Scamacca (cropped).jpeg",
-    "page": "https://commons.wikimedia.org/wiki/File:Scamacca_(cropped).jpeg",
-    "author": "Original:  Egghead06\nDerivative work:  Dr Salvus",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "date": "2022-08-28",
-    "via": "commons"
+    "file": "Gianluca Scamacca Section: Football Manager cut-out face (sortitoutsi megapack, FM id 37053643)",
+    "via": "card",
+    "image": "cards/fm37053643.png"
    },
    "traits": null,
    "file": "/album/stickers/atalanta/26.webp"
@@ -4971,11 +4959,15 @@
    "person_id": "pl_9f40a49dba",
    "name": "Éderson",
    "code": "ATA–27",
-   "status": "silhouette",
-   "portrait": null,
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": null,
-   "source": null,
+   "source": {
+    "file": "Éderson Section: Football Manager cut-out face (sortitoutsi megapack, FM id 19326796)",
+    "via": "card",
+    "image": "cards/fm19326796.png"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -4992,17 +4984,13 @@
    "name": "Marco Carnesecchi",
    "code": "ATA–28",
    "status": "photo",
-   "portrait": null,
+   "portrait": "card",
    "frame": "club",
    "qid": "Q64167417",
    "source": {
-    "file": "Norway Italy - June 2025 A 19 (cropped).jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Norway_Italy_-_June_2025_A_19_(cropped).jpg",
-    "author": "MichaelEmilio",
-    "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-    "date": "2025-06-06 18:23:53",
-    "via": "commons"
+    "file": "Marco Carnesecchi Section: Football Manager cut-out face (sortitoutsi megapack, FM id 43298002)",
+    "via": "card",
+    "image": "cards/fm43298002.png"
    },
    "traits": null,
    "file": "/album/stickers/atalanta/28.webp"
@@ -5012,17 +5000,13 @@
    "name": "Charles De Ketelaere",
    "code": "ATA–29",
    "status": "photo",
-   "portrait": null,
+   "portrait": "card",
    "frame": "club",
    "qid": "Q68607008",
    "source": {
-    "file": "Charles De Ketelaere USMNT v Belgium Mar 28 2026-76 (cropped).jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Charles_De_Ketelaere_USMNT_v_Belgium_Mar_28_2026-76_(cropped).jpg",
-    "author": "Bryan Berlin",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "date": "2026-03-28 15:32:50",
-    "via": "commons"
+    "file": "Charles De Ketelaere Section: Football Manager cut-out face (sortitoutsi megapack, FM id 18110528)",
+    "via": "card",
+    "image": "cards/fm18110528.png"
    },
    "traits": null,
    "file": "/album/stickers/atalanta/29.webp"
@@ -5031,11 +5015,15 @@
    "person_id": "pl_fa07b8a646",
    "name": "Paolo Vismara",
    "code": "ATA–30",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q140855654",
-   "source": null,
+   "source": {
+    "file": "Paolo Vismara Section: Football Manager cut-out face (sortitoutsi megapack, FM id 43609947)",
+    "via": "card",
+    "image": "cards/fm43609947.png"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -5051,11 +5039,15 @@
    "person_id": "pl_dfaa8d24cf",
    "name": "Lazar Vujadin Samardžić",
    "code": "ATA–31",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q94723966",
-   "source": null,
+   "source": {
+    "file": "Lazar Vujadin Samardžić Section: Football Manager cut-out face (sortitoutsi megapack, FM id 91182849)",
+    "via": "card",
+    "image": "cards/fm91182849.png"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -5071,11 +5063,15 @@
    "person_id": "pl_ce5394e530",
    "name": "Federico Cassa",
    "code": "ATA–32",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q129378251",
-   "source": null,
+   "source": {
+    "file": "Federico Cassa Section: Football Manager cut-out face (sortitoutsi megapack, FM id 2000241431)",
+    "via": "card",
+    "image": "cards/fm2000241431.png"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -5092,17 +5088,13 @@
    "name": "Odilon Kossounou",
    "code": "ATA–33",
    "status": "photo",
-   "portrait": null,
+   "portrait": "card",
    "frame": "club",
    "qid": "Q64009388",
    "source": {
-    "file": "1E3A0093parade des éléphants champions d'Afrique 2023 - 22.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:1E3A0093parade_des_%C3%A9l%C3%A9phants_champions_d%27Afrique_2023_-_22.jpg",
-    "author": "BorisAhonon",
-    "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "date": "2024-02-12 15:40:39",
-    "via": "commons"
+    "file": "Odilon Kossounou Section: Football Manager cut-out face (sortitoutsi megapack, FM id 93127195)",
+    "via": "card",
+    "image": "cards/fm93127195.png"
    },
    "traits": null,
    "file": "/album/stickers/atalanta/33.webp"
@@ -5112,17 +5104,13 @@
    "name": "Dominic Vavassori",
    "code": "ATA–34",
    "status": "photo",
-   "portrait": null,
+   "portrait": "card",
    "frame": "club",
    "qid": "Q130545740",
    "source": {
-    "file": "Vavassori all Atalanta.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Vavassori_all_Atalanta.jpg",
-    "author": "Edizioni Panini",
-    "license": "Public domain",
-    "licenseUrl": "",
-    "date": "2026-01-17",
-    "via": "commons"
+    "file": "Dominic Vavassori Section: Football Manager cut-out face (sortitoutsi megapack, FM id 2000145303)",
+    "via": "card",
+    "image": "cards/fm2000145303.png"
    },
    "traits": null,
    "file": "/album/stickers/atalanta/34.webp"
@@ -5152,17 +5140,13 @@
    "name": "Isak Hien",
    "code": "ATA–36",
    "status": "photo",
-   "portrait": null,
+   "portrait": "card",
    "frame": "club",
    "qid": "Q105127935",
    "source": {
-    "file": "Sweden - Greece9 (cropped).jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Sweden_-_Greece9_(cropped).jpg",
-    "author": "Mikael Hervestad",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "date": "2026-06-04 19:08:03",
-    "via": "commons"
+    "file": "Isak Hien Section: Football Manager cut-out face (sortitoutsi megapack, FM id 93083839)",
+    "via": "card",
+    "image": "cards/fm93083839.png"
    },
    "traits": null,
    "file": "/album/stickers/atalanta/36.webp"
@@ -6046,9 +6030,9 @@
    "frame": "club",
    "qid": "Q745056",
    "source": {
-    "file": "Kris Commons Section: Celtic FC No. 112 / UEFA Champions League 2013-2014. Adrenalyn XL (Panini)",
+    "file": "Kris Commons Section: Football Manager cut-out face (sortitoutsi megapack, FM id 5107466)",
     "via": "card",
-    "image": "cards/51b3ca156e7ff29651f9188f.jpg"
+    "image": "cards/fm5107466.png"
    },
    "traits": null,
    "file": "/album/stickers/celtic/31.webp"
@@ -6062,9 +6046,9 @@
    "frame": "club",
    "qid": "Q314160",
    "source": {
-    "file": "Scott Brown Section: Celtic FC No. 113 / UEFA Champions League 2013-2014. Adrenalyn XL (Panini)",
+    "file": "Scott Brown Section: Football Manager cut-out face (sortitoutsi megapack, FM id 29083445)",
     "via": "card",
-    "image": "cards/bb171a385cbee89930a48781.jpg"
+    "image": "cards/fm29083445.png"
    },
    "traits": {
     "skin": "#D7A57E",
@@ -6086,9 +6070,9 @@
    "frame": "club",
    "qid": "Q348813",
    "source": {
-    "file": "Fraser Forster Section: Tottenham Hotspur No. 552 / English Premier League 2024-2025 (Panini) + variations",
+    "file": "Fraser Gerard Forster Section: Football Manager cut-out face (sortitoutsi megapack, FM id 5128263)",
     "via": "card",
-    "image": "cards/28fff17cf37a87693c0cdb43.jpg"
+    "image": "cards/fm5128263.png"
    },
    "traits": null,
    "file": "/album/stickers/celtic/33.webp"
@@ -6102,9 +6086,9 @@
    "frame": "club",
    "qid": "Q723750",
    "source": {
-    "file": "Leigh Griffiths No. 163 / Scotland Official Campaign 2021 (Panini)",
+    "file": "Leigh Griffiths Section: Football Manager cut-out face (sortitoutsi megapack, FM id 61009561)",
     "via": "card",
-    "image": "cards/4726416f86c85b85696a693d.jpg"
+    "image": "cards/fm61009561.png"
    },
    "traits": null,
    "file": "/album/stickers/celtic/34.webp"
@@ -6118,9 +6102,9 @@
    "frame": "club",
    "qid": "Q630350",
    "source": {
-    "file": "James Forrest No. 20 / Scotland Official Campaign 2021 (Panini)",
+    "file": "James Forrest Section: Football Manager cut-out face (sortitoutsi megapack, FM id 29040974)",
     "via": "card",
-    "image": "cards/8c43b44ab55c0582d5d12580.jpg"
+    "image": "cards/fm29040974.png"
    },
    "traits": null,
    "file": "/album/stickers/celtic/35.webp"
@@ -6130,17 +6114,13 @@
    "name": "Scott Bain",
    "code": "CEL–36",
    "status": "photo",
-   "portrait": null,
+   "portrait": "card",
    "frame": "club",
    "qid": "Q16204445",
    "source": {
-    "file": "ScottBain2018.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:ScottBain2018.jpg",
-    "author": "SPFL Trust",
-    "license": "Public domain",
-    "licenseUrl": "",
-    "date": "2018-12-03",
-    "via": "commons"
+    "file": "Scott Bain Section: Football Manager cut-out face (sortitoutsi megapack, FM id 61014162)",
+    "via": "card",
+    "image": "cards/fm61014162.png"
    },
    "traits": null,
    "file": "/album/stickers/celtic/36.webp"
@@ -6505,11 +6485,15 @@
    "person_id": "pl_a737374672",
    "name": "Elnatan Salami",
    "code": "HPT–19",
-   "status": "silhouette",
-   "portrait": null,
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q5367015",
-   "source": null,
+   "source": {
+    "file": "Elnatan Salami Section: Football Manager cut-out face (sortitoutsi megapack, FM id 7861516)",
+    "via": "card",
+    "image": "cards/fm7861516.png"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -6526,17 +6510,13 @@
    "name": "Shimon Abuhatzira",
    "code": "HPT–20",
    "status": "photo",
-   "portrait": null,
+   "portrait": "card",
    "frame": "club",
    "qid": "Q2778472",
    "source": {
-    "file": "Shimon Abuhatzira.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Shimon_Abuhatzira.jpg",
-    "author": "Botend",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "date": "2016-12-05 23:49:59",
-    "via": "commons"
+    "file": "Shimon Abuhatzira Section: Football Manager cut-out face (sortitoutsi megapack, FM id 7868837)",
+    "via": "card",
+    "image": "cards/fm7868837.png"
    },
    "traits": null,
    "file": "/album/stickers/hapoel-petah-tikva/20.webp"
@@ -6545,11 +6525,15 @@
    "person_id": "pl_1097979730",
    "name": "M'peti Nimba",
    "code": "HPT–21",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q2900957",
-   "source": null,
+   "source": {
+    "file": "M'peti Nimba Section: Football Manager cut-out face (sortitoutsi megapack, FM id 7863556)",
+    "via": "card",
+    "image": "cards/fm7863556.png"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -6565,11 +6549,15 @@
    "person_id": "pl_65b1e4754d",
    "name": "Armon Ben-Naim",
    "code": "HPT–22",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q4793656",
-   "source": null,
+   "source": {
+    "file": "Armon Ben-Naim Section: Football Manager cut-out face (sortitoutsi megapack, FM id 42004508)",
+    "via": "card",
+    "image": "cards/fm42004508.png"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -6645,11 +6633,15 @@
    "person_id": "pl_b4d3f61cb8",
    "name": "Lior Asulin",
    "code": "HPT–26",
-   "status": "silhouette",
-   "portrait": null,
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q6556013",
-   "source": null,
+   "source": {
+    "file": "Lior Asulin Section: Football Manager cut-out face (sortitoutsi megapack, FM id 128345)",
+    "via": "card",
+    "image": "cards/fm128345.png"
+   },
    "traits": {
     "skin": "#BF8862",
     "hair": "#3B2A20",
@@ -6940,17 +6932,13 @@
    "name": "Matan Baltaxa",
    "code": "HPT–27",
    "status": "photo",
-   "portrait": null,
+   "portrait": "card",
    "frame": "club",
    "qid": "Q32541163",
    "source": {
-    "file": "FC Red Bull Salzburg gegen FK Austria Wien (2023-08-13) 72.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:FC_Red_Bull_Salzburg_gegen_FK_Austria_Wien_(2023-08-13)_72.jpg",
-    "author": "Werner100359",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "date": "2023-08-13 16:52:53",
-    "via": "commons"
+    "file": "Matan Baltaxa Section: Football Manager cut-out face (sortitoutsi megapack, FM id 211969)",
+    "via": "card",
+    "image": "cards/fm211969.png"
    },
    "traits": null,
    "file": "/album/stickers/hapoel-petah-tikva/27.webp"
@@ -6960,17 +6948,13 @@
    "name": "Avi Ivgi",
    "code": "HPT–28",
    "status": "photo",
-   "portrait": null,
+   "portrait": "card",
    "frame": "club",
    "qid": "Q4828470",
    "source": {
-    "file": "אבי איבגי כדורגלן.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:%D7%90%D7%91%D7%99_%D7%90%D7%99%D7%91%D7%92%D7%99_%D7%9B%D7%93%D7%95%D7%A8%D7%92%D7%9C%D7%9F.jpg",
-    "author": "Avi ivgi",
-    "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "date": "2025-08-06 22:51:23",
-    "via": "commons"
+    "file": "Avi Ivgi Section: Football Manager cut-out face (sortitoutsi megapack, FM id 7860232)",
+    "via": "card",
+    "image": "cards/fm7860232.png"
    },
    "traits": null,
    "file": "/album/stickers/hapoel-petah-tikva/28.webp"
@@ -6999,11 +6983,15 @@
    "person_id": "pl_8ff4014e8d",
    "name": "Yarin Hassan",
    "code": "HPT–30",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q8049339",
-   "source": null,
+   "source": {
+    "file": "Yarin Hassan Section: Football Manager cut-out face (sortitoutsi megapack, FM id 42031231)",
+    "via": "card",
+    "image": "cards/fm42031231.png"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -7024,9 +7012,9 @@
    "frame": "club",
    "qid": "Q7352177",
    "source": {
-    "file": "Robi Levkovich Section: owner's Football Manager 2024 face pack (FM id 7869523, Maccabi Petah Tikva)",
+    "file": "Robi Levkovich Section: Football Manager cut-out face (sortitoutsi megapack, FM id 7869523)",
     "via": "card",
-    "image": "cards/fm7869523.jpg"
+    "image": "cards/fm7869523.png"
    },
    "traits": null,
    "file": "/album/stickers/hapoel-petah-tikva/31.webp"
@@ -7035,11 +7023,15 @@
    "person_id": "pl_82e9075adc",
    "name": "Omer Vered",
    "code": "HPT–32",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q7090122",
-   "source": null,
+   "source": {
+    "file": "Omer Vered Section: Football Manager cut-out face (sortitoutsi megapack, FM id 42009017)",
+    "via": "card",
+    "image": "cards/fm42009017.png"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -7055,11 +7047,15 @@
    "person_id": "pl_0ce95b9ccb",
    "name": "Gal Levi",
    "code": "HPT–33",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q64743785",
-   "source": null,
+   "source": {
+    "file": "Gal Levi Section: Football Manager cut-out face (sortitoutsi megapack, FM id 42005392)",
+    "via": "card",
+    "image": "cards/fm42005392.png"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -7076,17 +7072,13 @@
    "name": "Oz Peretz",
    "code": "HPT–34",
    "status": "photo",
-   "portrait": null,
+   "portrait": "card",
    "frame": "club",
    "qid": "Q16873275",
    "source": {
-    "file": "עוץ פרץ במדי הפועל עכו - 24 בפברואר 2016.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:%D7%A2%D7%95%D7%A5_%D7%A4%D7%A8%D7%A5_%D7%91%D7%9E%D7%93%D7%99_%D7%94%D7%A4%D7%95%D7%A2%D7%9C_%D7%A2%D7%9B%D7%95_-_24_%D7%91%D7%A4%D7%91%D7%A8%D7%95%D7%90%D7%A8_2016.jpg",
-    "author": "Noam7",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "date": "2016-02-24",
-    "via": "commons"
+    "file": "Oz Peretz Section: Football Manager cut-out face (sortitoutsi megapack, FM id 42031238)",
+    "via": "card",
+    "image": "cards/fm42031238.png"
    },
    "traits": null,
    "file": "/album/stickers/hapoel-petah-tikva/34.webp"
@@ -7095,11 +7087,15 @@
    "person_id": "pl_ec9e19ed75",
    "name": "Chipyoka Songa",
    "code": "HPT–35",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q131845193",
-   "source": null,
+   "source": {
+    "file": "Chipyoka Songa Section: Football Manager cut-out face (sortitoutsi megapack, FM id 2000074629)",
+    "via": "card",
+    "image": "cards/fm2000074629.png"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -7115,11 +7111,15 @@
    "person_id": "pl_cdfc5abdbc",
    "name": "Itay Rotman",
    "code": "HPT–36",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q138197754",
-   "source": null,
+   "source": {
+    "file": "Itay Rotman Section: Football Manager cut-out face (sortitoutsi megapack, FM id 2000011227)",
+    "via": "card",
+    "image": "cards/fm2000011227.png"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -7612,9 +7612,9 @@
    "frame": "club",
    "qid": "Q2093591",
    "source": {
-    "file": "Toama Salim Section: A.E.L. Larissa No. 142 / Superleague Ελλάδα 2009-2010 (Panini)",
+    "file": "Salim Toama Section: Football Manager cut-out face (sortitoutsi megapack, FM id 116600)",
     "via": "card",
-    "image": "cards/20a66b9238464d1dfac636f2.jpg"
+    "image": "cards/fm116600.png"
    },
    "traits": null,
    "file": "/album/stickers/hapoel-tel-aviv/24.webp"
@@ -7623,11 +7623,15 @@
    "person_id": "pl_406969b780",
    "name": "Galil Ben Sha'anan",
    "code": "HTA–25",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": null,
-   "source": null,
+   "source": {
+    "file": "Galil Ben Sha'anan Section: Football Manager cut-out face (sortitoutsi megapack, FM id 7861519)",
+    "via": "card",
+    "image": "cards/fm7861519.png"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -7648,9 +7652,9 @@
    "frame": "club",
    "qid": "Q736391",
    "source": {
-    "file": "Eran Zahavi Section: Hapoel Tel-Aviv FC No. 136 / UEFA Champions League 2010-2011 (Panini)",
+    "file": "Eran Zahavi Section: Football Manager cut-out face (sortitoutsi megapack, FM id 42002173)",
     "via": "card",
-    "image": "cards/bed60350e421069b2bde8afd.jpg"
+    "image": "cards/fm42002173.png"
    },
    "traits": {
     "skin": "#D7A57E",
@@ -7672,9 +7676,9 @@
    "frame": "club",
    "qid": "Q147172",
    "source": {
-    "file": "Vincent Enyeama Section: LOSC Lille No. 363 / FOOT 2016-2017. Adrenalyn XL (Panini)",
+    "file": "Vincent Enyeama Section: Football Manager cut-out face (sortitoutsi megapack, FM id 5410292)",
     "via": "card",
-    "image": "cards/d104fe70cdd0861998ac4850.jpg"
+    "image": "cards/fm5410292.png"
    },
    "traits": {
     "skin": "#7A4C32",
@@ -7970,9 +7974,9 @@
    "frame": "club",
    "qid": "Q4945287",
    "source": {
-    "file": "Boris Kleyman Section: EN Paralimniou No. 277 / Football Cyprus 2018-2019 (Panini)",
+    "file": "Boris Kleyman Section: Football Manager cut-out face (sortitoutsi megapack, FM id 42004125)",
     "via": "card",
-    "image": "cards/5b4c936678bf844598f6b8a4.jpg"
+    "image": "cards/fm42004125.png"
    },
    "traits": null,
    "file": "/album/stickers/hapoel-tel-aviv/28.webp"
@@ -7982,17 +7986,13 @@
    "name": "Arik Yanko",
    "code": "HTA–29",
    "status": "photo",
-   "portrait": null,
+   "portrait": "card",
    "frame": "club",
    "qid": "Q4790617",
    "source": {
-    "file": "Arik Yanko (2).JPG",
-    "page": "https://commons.wikimedia.org/wiki/File:Arik_Yanko_(2).JPG",
-    "author": "Botend",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "date": "2015-09-12 18:19:46",
-    "via": "commons"
+    "file": "Arik Yanko Section: Football Manager cut-out face (sortitoutsi megapack, FM id 42009328)",
+    "via": "card",
+    "image": "cards/fm42009328.png"
    },
    "traits": null,
    "file": "/album/stickers/hapoel-tel-aviv/29.webp"
@@ -8006,9 +8006,9 @@
    "frame": "club",
    "qid": "Q342364",
    "source": {
-    "file": "Ben Sahar Section: Hapoel Tel-Aviv FC No. 138 / UEFA Champions League 2010-2011 (Panini)",
+    "file": "Ben Sahar Section: Football Manager cut-out face (sortitoutsi megapack, FM id 42000032)",
     "via": "card",
-    "image": "cards/21febcd0487599de4a71c068.jpg"
+    "image": "cards/fm42000032.png"
    },
    "traits": null,
    "file": "/album/stickers/hapoel-tel-aviv/30.webp"
@@ -8042,9 +8042,9 @@
    "frame": "club",
    "qid": "Q27986178",
    "source": {
-    "file": "Anas Mahamid Section: owner's Football Manager 2024 face pack (FM id 42073024, Maccabi Petah Tikva)",
+    "file": "Anas Mahamid Section: Football Manager cut-out face (sortitoutsi megapack, FM id 42073024)",
     "via": "card",
-    "image": "cards/fm42073024.jpg"
+    "image": "cards/fm42073024.png"
    },
    "traits": {
     "skin": "#D7A57E",
@@ -8380,9 +8380,9 @@
    "frame": "club",
    "qid": null,
    "source": {
-    "file": "Roy Baranes Section: owner's Football Manager 2024 face pack (FM id 42098158, Hapoel Tel Aviv)",
+    "file": "Roy Baranes Section: Football Manager cut-out face (sortitoutsi megapack, FM id 42098158)",
     "via": "card",
-    "image": "cards/fm42098158.jpg"
+    "image": "cards/fm42098158.png"
    },
    "traits": {
     "skin": "#D7A57E",
@@ -8404,9 +8404,9 @@
    "frame": "club",
    "qid": null,
    "source": {
-    "file": "Ido Sharon Section: owner's Football Manager 2024 face pack (FM id 42105092, Hapoel Tel Aviv)",
+    "file": "Ido Sharon Section: Football Manager cut-out face (sortitoutsi megapack, FM id 42105092)",
     "via": "card",
-    "image": "cards/fm42105092.jpg"
+    "image": "cards/fm42105092.png"
    },
    "traits": {
     "skin": "#D7A57E",
@@ -8544,17 +8544,13 @@
    "name": "Alon Harazi",
    "code": "MHA–07",
    "status": "photo",
-   "portrait": null,
+   "portrait": "card",
    "frame": "club",
    "qid": "Q2443694",
    "source": {
-    "file": "Harazi.png",
-    "page": "https://commons.wikimedia.org/wiki/File:Harazi.png",
-    "author": "No machine-readable author provided. Green Ape assumed (based on copyright claim",
-    "license": "CC BY 2.5",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
-    "date": "14 April 2007 (original upload date)",
-    "via": "commons"
+    "file": "Alon Harazi Section: Football Manager cut-out face (sortitoutsi megapack, FM id 128384)",
+    "via": "card",
+    "image": "cards/fm128384.png"
    },
    "traits": null,
    "file": "/album/stickers/maccabi-haifa/7.webp"
@@ -8644,17 +8640,13 @@
    "name": "Yaniv Katan",
    "code": "MHA–12",
    "status": "photo",
-   "portrait": null,
+   "portrait": "card",
    "frame": "club",
    "qid": "Q721901",
    "source": {
-    "file": "MHFC-Yaniv-Katan.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:MHFC-Yaniv-Katan.jpg",
-    "author": "This photo was contributed by  Maccabi Haifa Football Club \n\nTo view all images ",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "date": "2013-08-18 03:02:42",
-    "via": "commons"
+    "file": "Yaniv Katan Section: Football Manager cut-out face (sortitoutsi megapack, FM id 2008541)",
+    "via": "card",
+    "image": "cards/fm2008541.png"
    },
    "traits": null,
    "file": "/album/stickers/maccabi-haifa/12.webp"
@@ -8683,11 +8675,15 @@
    "person_id": "pl_091ad58deb",
    "name": "Haim Magralashvili",
    "code": "MHA–14",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": null,
-   "source": null,
+   "source": {
+    "file": "Haim Magralashvili Section: Football Manager cut-out face (sortitoutsi megapack, FM id 7861333)",
+    "via": "card",
+    "image": "cards/fm7861333.png"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -8704,17 +8700,13 @@
    "name": "Gustavo Boccoli",
    "code": "MHA–15",
    "status": "photo",
-   "portrait": null,
+   "portrait": "card",
    "frame": "club",
    "qid": "Q2405620",
    "source": {
-    "file": "Gustavo Boccoli.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Gustavo_Boccoli.jpg",
-    "author": "NYC2TLV",
-    "license": "CC BY 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-    "date": "Taken on 15 March 2007",
-    "via": "commons"
+    "file": "Gustavo Boccoli Section: Football Manager cut-out face (sortitoutsi megapack, FM id 8830176)",
+    "via": "card",
+    "image": "cards/fm8830176.png"
    },
    "traits": null,
    "file": "/album/stickers/maccabi-haifa/15.webp"
@@ -8724,17 +8716,13 @@
    "name": "Dekel Keinan",
    "code": "MHA–16",
    "status": "photo",
-   "portrait": null,
+   "portrait": "card",
    "frame": "club",
    "qid": "Q561069",
    "source": {
-    "file": "Dekel Keinan Maccabi Haifa (2015).JPG",
-    "page": "https://commons.wikimedia.org/wiki/File:Dekel_Keinan_Maccabi_Haifa_(2015).JPG",
-    "author": "Botend",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "date": "2015-10-03 19:27:36",
-    "via": "commons"
+    "file": "Dekel Keinan Section: Football Manager cut-out face (sortitoutsi megapack, FM id 7861672)",
+    "via": "card",
+    "image": "cards/fm7861672.png"
    },
    "traits": null,
    "file": "/album/stickers/maccabi-haifa/16.webp"
@@ -8743,11 +8731,15 @@
    "person_id": "pl_aa4690a359",
    "name": "Amir Edri",
    "code": "MHA–17",
-   "status": "silhouette",
-   "portrait": null,
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q3614363",
-   "source": null,
+   "source": {
+    "file": "Amir Edri Section: Football Manager cut-out face (sortitoutsi megapack, FM id 7862122)",
+    "via": "card",
+    "image": "cards/fm7862122.png"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -8768,9 +8760,9 @@
    "frame": "club",
    "qid": "Q1385650",
    "source": {
-    "file": "Eyal Golasa Section: owner's Football Manager 2024 face pack (FM id 42005879, Maccabi Tel Aviv)",
+    "file": "Eyal Golasa Section: Football Manager cut-out face (sortitoutsi megapack, FM id 42005879)",
     "via": "card",
-    "image": "cards/fm42005879.jpg"
+    "image": "cards/fm42005879.png"
    },
    "traits": null,
    "file": "/album/stickers/maccabi-haifa/18.webp"
@@ -8780,17 +8772,13 @@
    "name": "Bojan Šaranov",
    "code": "MHA–19",
    "status": "photo",
-   "portrait": null,
+   "portrait": "card",
    "frame": "club",
    "qid": "Q2523380",
    "source": {
-    "file": "MHFC-Boyan-Sharanov.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:MHFC-Boyan-Sharanov.jpg",
-    "author": "This photo was contributed by  Maccabi Haifa Football Club \n\nTo view all images ",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "date": "2013-08-18 03:17:22",
-    "via": "commons"
+    "file": "Bojan Šaranov Section: Football Manager cut-out face (sortitoutsi megapack, FM id 5788753)",
+    "via": "card",
+    "image": "cards/fm5788753.png"
    },
    "traits": null,
    "file": "/album/stickers/maccabi-haifa/19.webp"
@@ -8804,9 +8792,9 @@
    "frame": "club",
    "qid": "Q964300",
    "source": {
-    "file": "Lior Refaelov Section: owner's Football Manager 2024 face pack (FM id 7861518, Maccabi Haifa)",
+    "file": "Lior Refaelov Section: Football Manager cut-out face (sortitoutsi megapack, FM id 7861518)",
     "via": "card",
-    "image": "cards/fm7861518.jpg"
+    "image": "cards/fm7861518.png"
    },
    "traits": null,
    "file": "/album/stickers/maccabi-haifa/20.webp"
@@ -8815,11 +8803,15 @@
    "person_id": "pl_57635ef453",
    "name": "Ayad Habashi",
    "code": "MHA–21",
-   "status": "silhouette",
-   "portrait": null,
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": null,
-   "source": null,
+   "source": {
+    "file": "Ayad Habashi Section: Football Manager cut-out face (sortitoutsi megapack, FM id 42056254)",
+    "via": "card",
+    "image": "cards/fm42056254.png"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -8836,17 +8828,13 @@
    "name": "Omri Glazer",
    "code": "MHA–22",
    "status": "photo",
-   "portrait": null,
+   "portrait": "card",
    "frame": "club",
    "qid": "Q24053865",
    "source": {
-    "file": "Omri Glazer Haifa.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Omri_Glazer_Haifa.jpg",
-    "author": "Botend",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "date": "2016-12-05 21:37:06",
-    "via": "commons"
+    "file": "Omri Glazer Section: Football Manager cut-out face (sortitoutsi megapack, FM id 42058059)",
+    "via": "card",
+    "image": "cards/fm42058059.png"
    },
    "traits": null,
    "file": "/album/stickers/maccabi-haifa/22.webp"
@@ -8856,17 +8844,13 @@
    "name": "Nikita Rukavytsya",
    "code": "MHA–23",
    "status": "photo",
-   "portrait": null,
+   "portrait": "card",
    "frame": "club",
    "qid": "Q240528",
    "source": {
-    "file": "Nikita Rukavytsya (2).JPG",
-    "page": "https://commons.wikimedia.org/wiki/File:Nikita_Rukavytsya_(2).JPG",
-    "author": "Botend",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "date": "2015-09-19 21:46:05",
-    "via": "commons"
+    "file": "Nikita Rukavytsya Section: Football Manager cut-out face (sortitoutsi megapack, FM id 15001996)",
+    "via": "card",
+    "image": "cards/fm15001996.png"
    },
    "traits": null,
    "file": "/album/stickers/maccabi-haifa/23.webp"
@@ -8876,17 +8860,13 @@
    "name": "Neta Lavi",
    "code": "MHA–24",
    "status": "photo",
-   "portrait": null,
+   "portrait": "card",
    "frame": "club",
    "qid": "Q23770225",
    "source": {
-    "file": "Neta Lavi - 27 January 2016.JPG",
-    "page": "https://commons.wikimedia.org/wiki/File:Neta_Lavi_-_27_January_2016.JPG",
-    "author": "Botend",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "date": "2016-01-27 23:15:53",
-    "via": "commons"
+    "file": "Neta Lavi Section: Football Manager cut-out face (sortitoutsi megapack, FM id 42058467)",
+    "via": "card",
+    "image": "cards/fm42058467.png"
    },
    "traits": null,
    "file": "/album/stickers/maccabi-haifa/24.webp"
@@ -8900,9 +8880,9 @@
    "frame": "club",
    "qid": "Q50289899",
    "source": {
-    "file": "Yuval Ashkenazi Section: owner's Football Manager 2024 face pack (FM id 42025724, Beitar Jerusalem)",
+    "file": "Yuval Ashkenazi Section: Football Manager cut-out face (sortitoutsi megapack, FM id 42025724)",
     "via": "card",
-    "image": "cards/fm42025724.jpg"
+    "image": "cards/fm42025724.png"
    },
    "traits": {
     "skin": "#D7A57E",
@@ -8944,9 +8924,9 @@
    "frame": "club",
    "qid": "Q182036",
    "source": {
-    "file": "Tjaronn Chery Section: owner's Football Manager 2024 face pack (FM id 37000496, Maccabi Haifa)",
+    "file": "Tjaronn Chery Section: Football Manager cut-out face (sortitoutsi megapack, FM id 37000496)",
     "via": "card",
-    "image": "cards/fm37000496.jpg"
+    "image": "cards/fm37000496.png"
    },
    "traits": null,
    "file": "/album/stickers/maccabi-haifa/27.webp"
@@ -8960,9 +8940,9 @@
    "frame": "club",
    "qid": "Q62116807",
    "source": {
-    "file": "Dolev Haziza Section: owner's Football Manager 2024 face pack (FM id 42065660, Maccabi Haifa)",
+    "file": "Dolev Haziza Section: Football Manager cut-out face (sortitoutsi megapack, FM id 42065660)",
     "via": "card",
-    "image": "cards/fm42065660.jpg"
+    "image": "cards/fm42065660.png"
    },
    "traits": null,
    "file": "/album/stickers/maccabi-haifa/28.webp"
@@ -9016,9 +8996,9 @@
    "frame": "club",
    "qid": "Q27914840",
    "source": {
-    "file": "Sean Goldberg Section: owner's Football Manager 2024 face pack (FM id 42051397, Maccabi Haifa)",
+    "file": "Sean Goldberg Section: Football Manager cut-out face (sortitoutsi megapack, FM id 42051397)",
     "via": "card",
-    "image": "cards/fm42051397.jpg"
+    "image": "cards/fm42051397.png"
    },
    "traits": null,
    "file": "/album/stickers/maccabi-haifa/31.webp"
@@ -9032,9 +9012,9 @@
    "frame": "club",
    "qid": "Q55820193",
    "source": {
-    "file": "Frantzdy Pierrot Section: owner's Football Manager 2024 face pack (FM id 72051178, Maccabi Haifa)",
+    "file": "Frantzdy Pierrot Section: Football Manager cut-out face (sortitoutsi megapack, FM id 72051178)",
     "via": "card",
-    "image": "cards/fm72051178.jpg"
+    "image": "cards/fm72051178.png"
    },
    "traits": {
     "skin": "#D7A57E",
@@ -9056,9 +9036,9 @@
    "frame": "club",
    "qid": "Q27243375",
    "source": {
-    "file": "Ali Mohamed Section: owner's Football Manager 2024 face pack (FM id 13170056, Maccabi Haifa)",
+    "file": "Ali Mohamed Section: Football Manager cut-out face (sortitoutsi megapack, FM id 13170056)",
     "via": "card",
-    "image": "cards/fm13170056.jpg"
+    "image": "cards/fm13170056.png"
    },
    "traits": null,
    "file": "/album/stickers/maccabi-haifa/33.webp"
@@ -9072,9 +9052,9 @@
    "frame": "club",
    "qid": "Q107097371",
    "source": {
-    "file": "Suf Podgoreanu Section: owner's Football Manager 2024 face pack (FM id 42100577, Maccabi Haifa)",
+    "file": "Suf Podgoreanu Section: Football Manager cut-out face (sortitoutsi megapack, FM id 42100577)",
     "via": "card",
-    "image": "cards/fm42100577.jpg"
+    "image": "cards/fm42100577.png"
    },
    "traits": {
     "skin": "#D7A57E",
@@ -10514,9 +10494,9 @@
    "frame": "club",
    "qid": "Q448099",
    "source": {
-    "file": "Predrag Djordjevic Section: Olympiacos CFP No. 272 / UEFA Champions League 2007-2008 (Panini)",
+    "file": "Predrag Djordjevic Section: Football Manager cut-out face (sortitoutsi megapack, FM id 114657)",
     "via": "card",
-    "image": "cards/660e79aa879f07d7616b62cc.jpg"
+    "image": "cards/fm114657.png"
    },
    "traits": {
     "skin": "#D7A57E",
@@ -10538,9 +10518,9 @@
    "frame": "club",
    "qid": "Q201776",
    "source": {
-    "file": "Vasilis Torosidis Section: Bologna No. 70 / Calciatori 2017-2018 (Panini)",
+    "file": "Vasilis Torosidis Section: Football Manager cut-out face (sortitoutsi megapack, FM id 688241)",
     "via": "card",
-    "image": "cards/47c996299b9f545a6ec026dc.jpg"
+    "image": "cards/fm688241.png"
    },
    "traits": null,
    "file": "/album/stickers/olympiacos/29.webp"
@@ -10554,9 +10534,9 @@
    "frame": "club",
    "qid": "Q313822",
    "source": {
-    "file": "Kostas Fortounis Section: Olympiacos FC No. LE-KF / FIFA 365: 2023-2024. Adrenalyn XL (Panini)",
+    "file": "Kostas Fortounis Section: Football Manager cut-out face (sortitoutsi megapack, FM id 36042095)",
     "via": "card",
-    "image": "cards/87bd7a3e3bcf61b0ff8d76f7.jpg"
+    "image": "cards/fm36042095.png"
    },
    "traits": null,
    "file": "/album/stickers/olympiacos/30.webp"
@@ -10570,9 +10550,9 @@
    "frame": "club",
    "qid": "Q1919",
    "source": {
-    "file": "Mathieu Valbuena Section: Olympiacos FC No. 273 / FIFA 365: 2022-2023. Adrenalyn XL (Panini)",
+    "file": "Mathieu Valbuena Section: Football Manager cut-out face (sortitoutsi megapack, FM id 8430055)",
     "via": "card",
-    "image": "cards/a28511c625df2e7ac8b7302d.jpg"
+    "image": "cards/fm8430055.png"
    },
    "traits": null,
    "file": "/album/stickers/olympiacos/31.webp"
@@ -10586,9 +10566,9 @@
    "frame": "club",
    "qid": "Q30122316",
    "source": {
-    "file": "Mady Camara Section: Olympiacos FC No. 130 / FIFA 365: 2021-2022. Adrenalyn XL (Panini)",
+    "file": "Mady Camara Section: Football Manager cut-out face (sortitoutsi megapack, FM id 89058721)",
     "via": "card",
-    "image": "cards/d00c3f15b84dcabda41e3f9c.jpg"
+    "image": "cards/fm89058721.png"
    },
    "traits": {
     "skin": "#D7A57E",
@@ -10610,9 +10590,9 @@
    "frame": "club",
    "qid": "Q456482",
    "source": {
-    "file": "Youssef El Arabi Section: Olympiacos FC No. LE-YEA / FIFA 365: 2023-2024. Adrenalyn XL (Panini)",
+    "file": "Youssef El Arabi Section: Football Manager cut-out face (sortitoutsi megapack, FM id 29023774)",
     "via": "card",
-    "image": "cards/4a765103c82334b3aeb0f232.jpg"
+    "image": "cards/fm29023774.png"
    },
    "traits": null,
    "file": "/album/stickers/olympiacos/33.webp"
@@ -10626,9 +10606,9 @@
    "frame": "club",
    "qid": "Q5218462",
    "source": {
-    "file": "Daniel Podence Section: Wolverhampton Wanderers No. 366 / English Premier League 2023-2024. Adrenalyn XL (Panini)",
+    "file": "Daniel Podence Section: Football Manager cut-out face (sortitoutsi megapack, FM id 55063406)",
     "via": "card",
-    "image": "cards/92a386a811b664f254bdb9d3.jpg"
+    "image": "cards/fm55063406.png"
    },
    "traits": {
     "skin": "#D7A57E",
@@ -10650,9 +10630,9 @@
    "frame": "club",
    "qid": "Q25350200",
    "source": {
-    "file": "Georgios Masouras Section: Olympiacos FC No. 218 / FIFA 365 2025 (Panini)",
+    "file": "Georgios Masouras Section: Football Manager cut-out face (sortitoutsi megapack, FM id 36095783)",
     "via": "card",
-    "image": "cards/c8f3900d05d57715a7e5debd.jpg"
+    "image": "cards/fm36095783.png"
    },
    "traits": null,
    "file": "/album/stickers/olympiacos/35.webp"
@@ -11098,9 +11078,9 @@
    "frame": "club",
    "qid": "Q188983",
    "source": {
-    "file": "Giorgos Karagounis Section: Greece No. 101 / FIFA World Cup Brazil 2014. Prizm (Panini) + variations",
+    "file": "Giorgos Karagounis Section: Football Manager cut-out face (sortitoutsi megapack, FM id 36037258)",
     "via": "card",
-    "image": "cards/c477fdbcafe22e11b3328d5d.jpg"
+    "image": "cards/fm36037258.jpg"
    },
    "traits": null,
    "file": "/album/stickers/panathinaikos/22.webp"
@@ -11114,9 +11094,9 @@
    "frame": "club",
    "qid": "Q464390",
    "source": {
-    "file": "Mario Galinovic Section: Panathinaikos FC No. 384 / UEFA Champions League 2008-2009 (Panini)",
+    "file": "Mario Galinović Section: Football Manager cut-out face (sortitoutsi megapack, FM id 126356)",
     "via": "card",
-    "image": "cards/3b792eb1415b3c5c05b9dc42.jpg"
+    "image": "cards/fm126356.jpg"
    },
    "traits": {
     "skin": "#9C6745",
@@ -11412,9 +11392,9 @@
    "frame": "club",
    "qid": "Q201879",
    "source": {
-    "file": "Salpingidis Dimitris Section: Panathinaikos F.C. No. 229 / Superleague Ελλάδα 2009-2010 (Panini)",
+    "file": "Dimitris Salpingidis Section: Football Manager cut-out face (sortitoutsi megapack, FM id 678473)",
     "via": "card",
-    "image": "cards/e691204a4fac1bdce0ecfbdc.jpg"
+    "image": "cards/fm678473.jpg"
    },
    "traits": null,
    "file": "/album/stickers/panathinaikos/24.webp"
@@ -11428,9 +11408,9 @@
    "frame": "club",
    "qid": "Q311910",
    "source": {
-    "file": "Marcus Berg Section: Svezia No. 54 / Unici 2021 (Panini)",
+    "file": "Marcus Berg Section: Football Manager cut-out face (sortitoutsi megapack, FM id 8111329)",
     "via": "card",
-    "image": "cards/3f46bd6cc03ff08c2c1e5631.jpg"
+    "image": "cards/fm8111329.jpg"
    },
    "traits": null,
    "file": "/album/stickers/panathinaikos/25.webp"
@@ -11444,9 +11424,9 @@
    "frame": "club",
    "qid": "Q2778464",
    "source": {
-    "file": "Victor Klonaridis Section: Panathinaikos No. 245 / Superleague Ελλάδα 2015-2016 (Panini)",
+    "file": "Victor Klonaridis Section: Football Manager cut-out face (sortitoutsi megapack, FM id 36047397)",
     "via": "card",
-    "image": "cards/cbb16141c36b74d149a89e61.jpg"
+    "image": "cards/fm36047397.jpg"
    },
    "traits": null,
    "file": "/album/stickers/panathinaikos/26.webp"
@@ -11500,9 +11480,9 @@
    "frame": "club",
    "qid": "Q2567448",
    "source": {
-    "file": "Sokratis Dioudis Section: Aris No. 28 / Superleague Ελλάδα 2013-2014 (Panini)",
+    "file": "Sokratis Dioudis Section: Football Manager cut-out face (sortitoutsi megapack, FM id 36046045)",
     "via": "card",
-    "image": "cards/b6a4b57b77bba43e550fdcbb.jpg"
+    "image": "cards/fm36046045.jpg"
    },
    "traits": {
     "skin": "#D7A57E",
@@ -11524,9 +11504,9 @@
    "frame": "club",
    "qid": "Q208673",
    "source": {
-    "file": "Federico Macheda Section: Henriquez/Macheda No. 149 / Manchester United 2012-2013 (Panini)",
+    "file": "Federico Macheda Section: Football Manager cut-out face (sortitoutsi megapack, FM id 5006431)",
     "via": "card",
-    "image": "cards/fc86079a2585f9243cd88d20.jpg"
+    "image": "cards/fm5006431.jpg"
    },
    "traits": null,
    "file": "/album/stickers/panathinaikos/30.webp"
@@ -11535,11 +11515,15 @@
    "person_id": "pl_7d4addcf72",
    "name": "Andreas Athanasakopoulos",
    "code": "PAO–31",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q68104706",
-   "source": null,
+   "source": {
+    "file": "Andreas Athanasakopoulos Section: Football Manager cut-out face (sortitoutsi megapack, FM id 36141845)",
+    "via": "card",
+    "image": "cards/fm36141845.jpg"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -11560,9 +11544,9 @@
    "frame": "club",
    "qid": "Q47492840",
    "source": {
-    "file": "Fotis Ioannidis Section: Panathinaikos No. PAN6 / FIFA 365: 2023-2024. Adrenalyn XL (Panini)",
+    "file": "Fotis Ioannidis Section: Football Manager cut-out face (sortitoutsi megapack, FM id 36138739)",
     "via": "card",
-    "image": "cards/cd39a2f36ded2268a4c90be3.jpg"
+    "image": "cards/fm36138739.jpg"
    },
    "traits": {
     "skin": "#D7A57E",
@@ -11584,9 +11568,9 @@
    "frame": "club",
    "qid": "Q6122965",
    "source": {
-    "file": "Sebastián Palacios Section: Panathinaikos No. LE-SP / FIFA 365: 2023-2024. Adrenalyn XL (Panini)",
+    "file": "Sebastián Palacios Section: Football Manager cut-out face (sortitoutsi megapack, FM id 14039907)",
     "via": "card",
-    "image": "cards/a64e030f5d4857410aa9eca5.jpg"
+    "image": "cards/fm14039907.jpg"
    },
    "traits": {
     "skin": "#D7A57E",
@@ -11608,9 +11592,9 @@
    "frame": "club",
    "qid": "Q4754719",
    "source": {
-    "file": "Andraz Sporar Section: Panathinaikos FC No. LE-AS / FIFA 365: 2022-2023. Adrenalyn XL (Panini) + variations",
+    "file": "Andraž Šporar Section: Football Manager cut-out face (sortitoutsi megapack, FM id 62083377)",
     "via": "card",
-    "image": "cards/f3ca332565c5984830aae7b9.jpg"
+    "image": "cards/fm62083377.jpg"
    },
    "traits": null,
    "file": "/album/stickers/panathinaikos/34.webp"
@@ -11624,9 +11608,9 @@
    "frame": "club",
    "qid": "Q47088738",
    "source": {
-    "file": "Adam Gnezda Cerin Section: Panathinaikos No. 61 / Prizm FIFA 2025-2026 (Panini) + variations",
+    "file": "Adam Gnezda Čerin Section: Football Manager cut-out face (sortitoutsi megapack, FM id 62216277)",
     "via": "card",
-    "image": "cards/79c8e99a7b56ccad7a3a0925.jpg"
+    "image": "cards/fm62216277.jpg"
    },
    "traits": {
     "skin": "#D7A57E",
@@ -11644,17 +11628,13 @@
    "name": "Filip Đuričić",
    "code": "PAO–36",
    "status": "photo",
-   "portrait": null,
+   "portrait": "card",
    "frame": "club",
    "qid": "Q285518",
    "source": {
-    "file": "Fica10.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Fica10.jpg",
-    "author": "public domain",
-    "license": "Public domain",
-    "licenseUrl": "",
-    "date": "2009-09-08",
-    "via": "commons"
+    "file": "Filip Đuričić Section: Football Manager cut-out face (sortitoutsi megapack, FM id 62015188)",
+    "via": "card",
+    "image": "cards/fm62015188.jpg"
    },
    "traits": null,
    "file": "/album/stickers/panathinaikos/36.webp"
@@ -12526,17 +12506,13 @@
    "name": "Hassan Taïr",
    "code": "RCA–30",
    "status": "photo",
-   "portrait": null,
+   "portrait": "card",
    "frame": "club",
    "qid": "Q3128181",
    "source": {
-    "file": "Hassan Taïr 2011.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Hassan_Ta%C3%AFr_2011.jpg",
-    "author": "Mustapha Ennaimi",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-    "date": "2011-08-26 22:58:05",
-    "via": "commons"
+    "file": "Hassan Taïr Section: Football Manager cut-out face (sortitoutsi megapack, FM id 12016984)",
+    "via": "card",
+    "image": "cards/fm12016984.jpg"
    },
    "traits": null,
    "file": "/album/stickers/raja-casablanca/30.webp"
@@ -12546,17 +12522,13 @@
    "name": "Yassine El Had",
    "code": "RCA–31",
    "status": "photo",
-   "portrait": null,
+   "portrait": "card",
    "frame": "club",
    "qid": "Q3571958",
    "source": {
-    "file": "Yassine_El_Had_2011.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Yassine_El_Had_2011.jpg",
-    "author": "Mustapha Ennaimi",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-    "date": "2011-08-26 22:58:05",
-    "via": "commons"
+    "file": "Yassine El Had Section: Football Manager cut-out face (sortitoutsi megapack, FM id 8627760)",
+    "via": "card",
+    "image": "cards/fm8627760.jpg"
    },
    "traits": null,
    "file": "/album/stickers/raja-casablanca/31.webp"
@@ -12566,17 +12538,13 @@
    "name": "Mohamed Oulhaj",
    "code": "RCA–32",
    "status": "photo",
-   "portrait": null,
+   "portrait": "card",
    "frame": "club",
    "qid": "Q2669174",
    "source": {
-    "file": "Mohamed Oulhaj 2014.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Mohamed_Oulhaj_2014.jpg",
-    "author": "mustapha ennaimi",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-    "date": "2014-04-26 18:44:20",
-    "via": "commons"
+    "file": "Mohamed Oulhaj Section: Football Manager cut-out face (sortitoutsi megapack, FM id 12010853)",
+    "via": "card",
+    "image": "cards/fm12010853.jpg"
    },
    "traits": null,
    "file": "/album/stickers/raja-casablanca/32.webp"
@@ -12585,11 +12553,15 @@
    "person_id": "pl_b3c3c88813",
    "name": "Mohamed Bouamira",
    "code": "RCA–33",
-   "status": "silhouette",
-   "portrait": null,
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q58864555",
-   "source": null,
+   "source": {
+    "file": "Mohamed Bouamira Section: Football Manager cut-out face (sortitoutsi megapack, FM id 13189504)",
+    "via": "card",
+    "image": "cards/fm13189504.jpg"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -12605,11 +12577,15 @@
    "person_id": "pl_2b6e5322a6",
    "name": "Anas Zniti",
    "code": "RCA–34",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q2845479",
-   "source": null,
+   "source": {
+    "file": "Anas Zniti Section: Football Manager cut-out face (sortitoutsi megapack, FM id 12017091)",
+    "via": "card",
+    "image": "cards/fm12017091.jpg"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -12625,11 +12601,15 @@
    "person_id": "pl_e866b24331",
    "name": "Zakaria Habti",
    "code": "RCA–35",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q107098182",
-   "source": null,
+   "source": {
+    "file": "Zakaria Habti Section: Football Manager cut-out face (sortitoutsi megapack, FM id 2000044740)",
+    "via": "card",
+    "image": "cards/fm2000044740.jpg"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -12645,11 +12625,15 @@
    "person_id": "pl_b095846b58",
    "name": "Amir El Haddaoui",
    "code": "RCA–36",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q108939076",
-   "source": null,
+   "source": {
+    "file": "Amir El Haddaoui Section: Football Manager cut-out face (sortitoutsi megapack, FM id 95079037)",
+    "via": "card",
+    "image": "cards/fm95079037.jpg"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -13054,9 +13038,9 @@
    "frame": "club",
    "qid": "Q176446",
    "source": {
-    "file": "Benedikt Pliquett Section: St. Pauli No. 33 / St. Pauli 2010-2011 (Panini)",
+    "file": "Benedikt Pliquett Section: Football Manager cut-out face (sortitoutsi megapack, FM id 8708026)",
     "via": "card",
-    "image": "cards/f38429d5b829f2b394a9132e.jpg"
+    "image": "cards/fm8708026.jpg"
    },
    "traits": null,
    "file": "/album/stickers/st-pauli/21.webp"
@@ -13070,9 +13054,9 @@
    "frame": "club",
    "qid": "Q487074",
    "source": {
-    "file": "Timo Schultz Section: St. Pauli No. 48 / St. Pauli 2010-2011 (Panini)",
+    "file": "Timo Schultz Section: Football Manager cut-out face (sortitoutsi megapack, FM id 15462)",
     "via": "card",
-    "image": "cards/d8e85590570f955d54cdc117.jpg"
+    "image": "cards/fm15462.jpg"
    },
    "traits": null,
    "file": "/album/stickers/st-pauli/22.webp"
@@ -13086,9 +13070,9 @@
    "frame": "club",
    "qid": "Q118719",
    "source": {
-    "file": "Florian Bruns Section: St. Pauli No. 46 / St. Pauli 2010-2011 (Panini)",
+    "file": "Florian Bruns Section: Football Manager cut-out face (sortitoutsi megapack, FM id 6000569)",
     "via": "card",
-    "image": "cards/0926d613401fabc2f754ea62.jpg"
+    "image": "cards/fm6000569.jpg"
    },
    "traits": {
     "skin": "#9C6745",
@@ -13380,17 +13364,13 @@
    "name": "Alexander Meier",
    "code": "STP–24",
    "status": "photo",
-   "portrait": null,
+   "portrait": "card",
    "frame": "club",
    "qid": "Q276731",
    "source": {
-    "file": "Alexander Meier.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Alexander_Meier.jpg",
-    "author": "M-B",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "date": "2015-09-24 14:22:52",
-    "via": "commons"
+    "file": "Alexander Meier Section: Football Manager cut-out face (sortitoutsi megapack, FM id 890211)",
+    "via": "card",
+    "image": "cards/fm890211.jpg"
    },
    "traits": null,
    "file": "/album/stickers/st-pauli/24.webp"
@@ -13420,9 +13400,9 @@
    "frame": "club",
    "qid": "Q831215",
    "source": {
-    "file": "Jan-Philipp Kalla Section: St. Pauli No. 43 / St. Pauli 2010-2011 (Panini)",
+    "file": "Jan-Philipp Kalla Section: Football Manager cut-out face (sortitoutsi megapack, FM id 35005529)",
     "via": "card",
-    "image": "cards/973347b89200aa9f33a40873.jpg"
+    "image": "cards/fm35005529.jpg"
    },
    "traits": null,
    "file": "/album/stickers/st-pauli/26.webp"
@@ -13432,17 +13412,13 @@
    "name": "Lennart Thy",
    "code": "STP–27",
    "status": "photo",
-   "portrait": null,
+   "portrait": "card",
    "frame": "club",
    "qid": "Q479732",
    "source": {
-    "file": "Thy, Lennart StP 12-13 WP (cropped).JPG",
-    "page": "https://commons.wikimedia.org/wiki/File:Thy,_Lennart_StP_12-13_WP_(cropped).JPG",
-    "author": "Northside",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "date": "2013",
-    "via": "commons"
+    "file": "Lennart Thy Section: Football Manager cut-out face (sortitoutsi megapack, FM id 92018031)",
+    "via": "card",
+    "image": "cards/fm92018031.jpg"
    },
    "traits": null,
    "file": "/album/stickers/st-pauli/27.webp"
@@ -13452,17 +13428,13 @@
    "name": "Lasse Sobiech",
    "code": "STP–28",
    "status": "photo",
-   "portrait": null,
+   "portrait": "card",
    "frame": "club",
    "qid": "Q506532",
    "source": {
-    "file": "2018-08-19 BFC Dynamo vs. 1. FC Köln (DFB-Pokal) by Sandro Halank–222.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:2018-08-19_BFC_Dynamo_vs._1._FC_K%C3%B6ln_(DFB-Pokal)_by_Sandro_Halank%E2%80%93222.jpg",
-    "author": "Sandro Halank, Wikimedia Commons",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "date": "2018-08-19",
-    "via": "commons"
+    "file": "Lasse Sobiech Section: Football Manager cut-out face (sortitoutsi megapack, FM id 91003497)",
+    "via": "card",
+    "image": "cards/fm91003497.jpg"
    },
    "traits": null,
    "file": "/album/stickers/st-pauli/28.webp"
@@ -13476,9 +13448,9 @@
    "frame": "club",
    "qid": "Q19657512",
    "source": {
-    "file": "Kyoung-Rok Choi Section: Gwangju FC No. 41 / Prizm K-League 2024 (Panini) + variations",
+    "file": "Choi Kyoung-rok Section: Football Manager cut-out face (sortitoutsi megapack, FM id 92065520)",
     "via": "card",
-    "image": "cards/2ef06e3360836bcd5efa0eed.jpg"
+    "image": "cards/fm92065520.jpg"
    },
    "traits": null,
    "file": "/album/stickers/st-pauli/29.webp"
@@ -13488,17 +13460,13 @@
    "name": "Robin Himmelmann",
    "code": "STP–30",
    "status": "photo",
-   "portrait": null,
+   "portrait": "card",
    "frame": "club",
    "qid": "Q15842767",
    "source": {
-    "file": "Himmelmann, Robin StP 17-18 (1) WP.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Himmelmann,_Robin_StP_17-18_(1)_WP.jpg",
-    "author": "Northside",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "date": "2017-08-06 20:29:52",
-    "via": "commons"
+    "file": "Robin Himmelmann Section: Football Manager cut-out face (sortitoutsi megapack, FM id 91003948)",
+    "via": "card",
+    "image": "cards/fm91003948.jpg"
    },
    "traits": null,
    "file": "/album/stickers/st-pauli/30.webp"
@@ -13512,9 +13480,9 @@
    "frame": "club",
    "qid": "Q962278",
    "source": {
-    "file": "Waldemar Sobota Section: Śląsk Wrocław No. 175 / T-Mobile Ekstraklasa 2013-2014. Adrenalyn XL (Panini)",
+    "file": "Waldemar Sobota Section: Football Manager cut-out face (sortitoutsi megapack, FM id 96000016)",
     "via": "card",
-    "image": "cards/1d609401b63feaf9c49719f4.jpg"
+    "image": "cards/fm96000016.jpg"
    },
    "traits": null,
    "file": "/album/stickers/st-pauli/31.webp"
@@ -13523,11 +13491,15 @@
    "person_id": "pl_dfab3661d6",
    "name": "Jan-Marc Schneider",
    "code": "STP–32",
-   "status": "silhouette",
-   "portrait": null,
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q28549257",
-   "source": null,
+   "source": {
+    "file": "Jan-Marc Schneider Section: Football Manager cut-out face (sortitoutsi megapack, FM id 91167013)",
+    "via": "card",
+    "image": "cards/fm91167013.jpg"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -13543,11 +13515,15 @@
    "person_id": "pl_b752c2af4f",
    "name": "Svend Brodersen",
    "code": "STP–33",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q30585229",
-   "source": null,
+   "source": {
+    "file": "Svend Brodersen Section: Football Manager cut-out face (sortitoutsi megapack, FM id 91158197)",
+    "via": "card",
+    "image": "cards/fm91158197.jpg"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -13568,9 +13544,9 @@
    "frame": "club",
    "qid": "Q21175165",
    "source": {
-    "file": "Johannes Eggestein Section: Royal Antwerp FC No. 91 / Belgian Pro League 2021-2022 (Panini)",
+    "file": "Johannes Eggestein Section: Football Manager cut-out face (sortitoutsi megapack, FM id 91143690)",
     "via": "card",
-    "image": "cards/6efa01f669648678861d4564.jpg"
+    "image": "cards/fm91143690.jpg"
    },
    "traits": null,
    "file": "/album/stickers/st-pauli/34.webp"
@@ -13579,11 +13555,15 @@
    "person_id": "pl_55eae7c823",
    "name": "Julian Ulbricht",
    "code": "STP–35",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q107563234",
-   "source": null,
+   "source": {
+    "file": "Julian Ulbricht Section: Football Manager cut-out face (sortitoutsi megapack, FM id 91206338)",
+    "via": "card",
+    "image": "cards/fm91206338.jpg"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -14471,11 +14451,15 @@
    "person_id": "pl_b101a0a6ac",
    "name": "Youness Mankari",
    "code": "WAC–16",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q2059271",
-   "source": null,
+   "source": {
+    "file": "Youness Mankari Section: Football Manager cut-out face (sortitoutsi megapack, FM id 8627855)",
+    "via": "card",
+    "image": "cards/fm8627855.jpg"
+   },
    "traits": {
     "skin": "#7A4C32",
     "hair": "#1C1714",
@@ -14854,9 +14838,9 @@
    "frame": "club",
    "qid": "Q3196019",
    "source": {
-    "file": "Khalid Sekkat Section: Stade de Reims No. 322 / FOOT 2012-2013 (Panini)",
+    "file": "Khalid Sekkat Section: Football Manager cut-out face (sortitoutsi megapack, FM id 7601584)",
     "via": "card",
-    "image": "cards/237178f5a72efac7a92deae3.jpg"
+    "image": "cards/fm7601584.jpg"
    },
    "traits": null,
    "file": "/album/stickers/wydad-casablanca/21.webp"
@@ -14905,11 +14889,15 @@
    "person_id": "pl_47b896c6a3",
    "name": "Ayoub Skouma",
    "code": "WAC–24",
-   "status": "silhouette",
-   "portrait": null,
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q2875002",
-   "source": null,
+   "source": {
+    "file": "Ayoub Skouma Section: Football Manager cut-out face (sortitoutsi megapack, FM id 12011114)",
+    "via": "card",
+    "image": "cards/fm12011114.jpg"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -14925,11 +14913,15 @@
    "person_id": "pl_f1a370f71b",
    "name": "Abdelghani Mouaoui",
    "code": "WAC–25",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q19629670",
-   "source": null,
+   "source": {
+    "file": "Abdelghani Mouaoui Section: Football Manager cut-out face (sortitoutsi megapack, FM id 12053701)",
+    "via": "card",
+    "image": "cards/fm12053701.jpg"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -15264,17 +15256,13 @@
    "name": "Ayoub El Khaliqi",
    "code": "WAC–28",
    "status": "photo",
-   "portrait": null,
+   "portrait": "card",
    "frame": "club",
    "qid": "Q2875004",
    "source": {
-    "file": "Ayoub Khaliqi.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Ayoub_Khaliqi.jpg",
-    "author": "Mustapha Ennaimi",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-    "date": "2012-05-09 19:08:47",
-    "via": "commons"
+    "file": "Ayoub El Khaliqi Section: Football Manager cut-out face (sortitoutsi megapack, FM id 12032582)",
+    "via": "card",
+    "image": "cards/fm12032582.jpg"
    },
    "traits": null,
    "file": "/album/stickers/wydad-casablanca/28.webp"
@@ -15283,11 +15271,15 @@
    "person_id": "pl_6150f6acab",
    "name": "Hicham El Amrani",
    "code": "WAC–29",
-   "status": "silhouette",
-   "portrait": null,
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q3135179",
-   "source": null,
+   "source": {
+    "file": "Hicham El Amrani Section: Football Manager cut-out face (sortitoutsi megapack, FM id 8632592)",
+    "via": "card",
+    "image": "cards/fm8632592.jpg"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -15303,11 +15295,15 @@
    "person_id": "pl_27353e487c",
    "name": "Nabil Loualji",
    "code": "WAC–30",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q115012027",
-   "source": null,
+   "source": {
+    "file": "Nabil Loualji Section: Football Manager cut-out face (sortitoutsi megapack, FM id 13150364)",
+    "via": "card",
+    "image": "cards/fm13150364.jpg"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -15323,11 +15319,15 @@
    "person_id": "pl_55dfc473a7",
    "name": "Walid El Karti",
    "code": "WAC–31",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q16236644",
-   "source": null,
+   "source": {
+    "file": "Walid El Karti Section: Football Manager cut-out face (sortitoutsi megapack, FM id 12066154)",
+    "via": "card",
+    "image": "cards/fm12066154.jpg"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -15344,17 +15344,13 @@
    "name": "Mohamed Onajem",
    "code": "WAC–32",
    "status": "photo",
-   "portrait": null,
+   "portrait": "card",
    "frame": "club",
    "qid": "Q22212297",
    "source": {
-    "file": "Mohamed Ounajem.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Mohamed_Ounajem.jpg",
-    "author": "Le360Live",
-    "license": "CC BY 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-    "date": "2019-06-01",
-    "via": "commons"
+    "file": "Mohamed Onajem Section: Football Manager cut-out face (sortitoutsi megapack, FM id 13164763)",
+    "via": "card",
+    "image": "cards/fm13164763.jpg"
    },
    "traits": null,
    "file": "/album/stickers/wydad-casablanca/32.webp"
@@ -15368,9 +15364,9 @@
    "frame": "club",
    "qid": "Q542784",
    "source": {
-    "file": "Juvhel Tsoumou Section: Ermis Aradippou No. 216 / Football Cyprus 2017-2018 (Panini)",
+    "file": "Juvhel Tsoumou Section: Football Manager cut-out face (sortitoutsi megapack, FM id 29005501)",
     "via": "card",
-    "image": "cards/c7e9f7eb574523189f1381b1.jpg"
+    "image": "cards/fm29005501.jpg"
    },
    "traits": {
     "skin": "#D7A57E",
@@ -15428,17 +15424,13 @@
    "name": "Yahya Jabrane",
    "code": "WAC–36",
    "status": "photo",
-   "portrait": null,
+   "portrait": "card",
    "frame": "club",
    "qid": "Q47500608",
    "source": {
-    "file": "Jabrane.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Jabrane.jpg",
-    "author": "Mohammed Ayman Nechchad",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "date": "2022-09-23",
-    "via": "commons"
+    "file": "Yahya Jabrane Section: Football Manager cut-out face (sortitoutsi megapack, FM id 13199374)",
+    "via": "card",
+    "image": "cards/fm13199374.jpg"
    },
    "traits": null,
    "file": "/album/stickers/wydad-casablanca/36.webp"
@@ -15861,11 +15853,15 @@
    "person_id": "pl_e53b6b5b0f",
    "name": "Igor Žuržinov",
    "code": "ZRI–08",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q3792454",
-   "source": null,
+   "source": {
+    "file": "Igor Žuržinov Section: Football Manager cut-out face (sortitoutsi megapack, FM id 5754746)",
+    "via": "card",
+    "image": "cards/fm5754746.jpg"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -16215,11 +16211,15 @@
    "person_id": "pl_8ca2809627",
    "name": "Hrvoje Miličević",
    "code": "ZRI–12",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q13082072",
-   "source": null,
+   "source": {
+    "file": "Hrvoje Miličević Section: Football Manager cut-out face (sortitoutsi megapack, FM id 62071162)",
+    "via": "card",
+    "image": "cards/fm62071162.jpg"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -16235,11 +16235,15 @@
    "person_id": "pl_44cd69143f",
    "name": "Danijel Stojanović",
    "code": "ZRI–13",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q2078269",
-   "source": null,
+   "source": {
+    "file": "Danijel Stojanović Section: Football Manager cut-out face (sortitoutsi megapack, FM id 8501786)",
+    "via": "card",
+    "image": "cards/fm8501786.jpg"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -16255,11 +16259,15 @@
    "person_id": "pl_962de9bed2",
    "name": "Ratko Dujković",
    "code": "ZRI–14",
-   "status": "silhouette",
-   "portrait": null,
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q17859773",
-   "source": null,
+   "source": {
+    "file": "Ratko Dujković Section: Football Manager cut-out face (sortitoutsi megapack, FM id 7960147)",
+    "via": "card",
+    "image": "cards/fm7960147.jpg"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -16275,11 +16283,15 @@
    "person_id": "pl_7c54d031b7",
    "name": "Ivan Crnov",
    "code": "ZRI–15",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q27680369",
-   "source": null,
+   "source": {
+    "file": "Ivan Crnov Section: Football Manager cut-out face (sortitoutsi megapack, FM id 24015985)",
+    "via": "card",
+    "image": "cards/fm24015985.jpg"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -16295,11 +16307,15 @@
    "person_id": "pl_48400df499",
    "name": "Krešimir Bandić",
    "code": "ZRI–16",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q108600832",
-   "source": null,
+   "source": {
+    "file": "Krešimir Bandić Section: Football Manager cut-out face (sortitoutsi megapack, FM id 21027088)",
+    "via": "card",
+    "image": "cards/fm21027088.jpg"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -16315,11 +16331,15 @@
    "person_id": "pl_b30e8c92d0",
    "name": "Oliver Petrak",
    "code": "ZRI–17",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q31199482",
-   "source": null,
+   "source": {
+    "file": "Oliver Petrak Section: Football Manager cut-out face (sortitoutsi megapack, FM id 24014454)",
+    "via": "card",
+    "image": "cards/fm24014454.jpg"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -16335,11 +16355,15 @@
    "person_id": "pl_4cc2d61b90",
    "name": "Filip Arežina",
    "code": "ZRI–18",
-   "status": "silhouette",
-   "portrait": null,
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q24686898",
-   "source": null,
+   "source": {
+    "file": "Filip Arežina Section: Football Manager cut-out face (sortitoutsi megapack, FM id 21020594)",
+    "via": "card",
+    "image": "cards/fm21020594.jpg"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -16355,11 +16379,15 @@
    "person_id": "pl_de1a83ef8c",
    "name": "Miloš Filipović",
    "code": "ZRI–19",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q16233141",
-   "source": null,
+   "source": {
+    "file": "Miloš Filipović Section: Football Manager cut-out face (sortitoutsi megapack, FM id 62056161)",
+    "via": "card",
+    "image": "cards/fm62056161.jpg"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -16375,11 +16403,15 @@
    "person_id": "pl_d8f00a4b10",
    "name": "Kenan Pirić",
    "code": "ZRI–20",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q20601097",
-   "source": null,
+   "source": {
+    "file": "Kenan Pirić Section: Football Manager cut-out face (sortitoutsi megapack, FM id 21020954)",
+    "via": "card",
+    "image": "cards/fm21020954.jpg"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -16395,11 +16427,15 @@
    "person_id": "pl_806388380d",
    "name": "Ognjen Todorović",
    "code": "ZRI–21",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q40462492",
-   "source": null,
+   "source": {
+    "file": "Ognjen Todorović Section: Football Manager cut-out face (sortitoutsi megapack, FM id 62037017)",
+    "via": "card",
+    "image": "cards/fm62037017.jpg"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -16415,11 +16451,15 @@
    "person_id": "pl_13341cd524",
    "name": "Marko Tešija",
    "code": "ZRI–22",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q56043323",
-   "source": null,
+   "source": {
+    "file": "Marko Tešija Section: Football Manager cut-out face (sortitoutsi megapack, FM id 24018407)",
+    "via": "card",
+    "image": "cards/fm24018407.jpg"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -16435,11 +16475,15 @@
    "person_id": "pl_c800f501f1",
    "name": "Edin Rustemović",
    "code": "ZRI–23",
-   "status": "silhouette",
-   "portrait": null,
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q10554677",
-   "source": null,
+   "source": {
+    "file": "Edin Rustemović Section: Football Manager cut-out face (sortitoutsi megapack, FM id 62128880)",
+    "via": "card",
+    "image": "cards/fm62128880.jpg"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -16455,11 +16499,15 @@
    "person_id": "pl_a05053bfd4",
    "name": "Staniša Mandić",
    "code": "ZRI–24",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q16236876",
-   "source": null,
+   "source": {
+    "file": "Staniša Mandić Section: Football Manager cut-out face (sortitoutsi megapack, FM id 62113782)",
+    "via": "card",
+    "image": "cards/fm62113782.jpg"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -16495,11 +16543,15 @@
    "person_id": "pl_82edeeb6f1",
    "name": "Nardin Mulahusejnović",
    "code": "ZRI–26",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q50845648",
-   "source": null,
+   "source": {
+    "file": "Nardin Mulahusejnović Section: Football Manager cut-out face (sortitoutsi megapack, FM id 21032553)",
+    "via": "card",
+    "image": "cards/fm21032553.jpg"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -16520,9 +16572,9 @@
    "frame": "club",
    "qid": "Q111536418",
    "source": {
-    "file": "Ivan Basic Section: Bosnia and Herzegovina No. BIH12 / FIFA World Cup 2026. Standard Edition (Panini) + variations",
+    "file": "Ivan Bašić Section: Football Manager cut-out face (sortitoutsi megapack, FM id 2000044656)",
     "via": "card",
-    "image": "cards/5ce899a0fb56f4d68c6cd331.jpg"
+    "image": "cards/fm2000044656.jpg"
    },
    "traits": null,
    "file": "/album/stickers/zrinjski-mostar/27.webp"
@@ -16531,11 +16583,15 @@
    "person_id": "pl_303a6a2a99",
    "name": "Anes Mašić",
    "code": "ZRI–28",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q141436007",
-   "source": null,
+   "source": {
+    "file": "Anes Mašić Section: Football Manager cut-out face (sortitoutsi megapack, FM id 21040813)",
+    "via": "card",
+    "image": "cards/fm21040813.jpg"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -16551,11 +16607,15 @@
    "person_id": "pl_efb59a7646",
    "name": "Josip Čondrić",
    "code": "ZRI–29",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q59656292",
-   "source": null,
+   "source": {
+    "file": "Josip Čondrić Section: Football Manager cut-out face (sortitoutsi megapack, FM id 24024361)",
+    "via": "card",
+    "image": "cards/fm24024361.jpg"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -16571,11 +16631,15 @@
    "person_id": "pl_b0fa80a15c",
    "name": "Dragan Juranović",
    "code": "ZRI–30",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q109032381",
-   "source": null,
+   "source": {
+    "file": "Dragan Juranović Section: Football Manager cut-out face (sortitoutsi megapack, FM id 24055477)",
+    "via": "card",
+    "image": "cards/fm24055477.jpg"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -16591,11 +16655,15 @@
    "person_id": "pl_7b8747b7cd",
    "name": "Matija Malekinušić",
    "code": "ZRI–31",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q111487467",
-   "source": null,
+   "source": {
+    "file": "Matija Malekinušić Section: Football Manager cut-out face (sortitoutsi megapack, FM id 24051733)",
+    "via": "card",
+    "image": "cards/fm24051733.jpg"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -16616,9 +16684,9 @@
    "frame": "club",
    "qid": "Q113564062",
    "source": {
-    "file": "Silvio Ilinković Section: HNK Rijeka No. 215 / Hrvatska Nogometna Liga 2023-2024 (Panini)",
+    "file": "Silvio Ilinković Section: Football Manager cut-out face (sortitoutsi megapack, FM id 24065860)",
     "via": "card",
-    "image": "cards/db57f2d7422b415acf3d4f1c.jpg"
+    "image": "cards/fm24065860.jpg"
    },
    "traits": {
     "skin": "#D7A57E",
@@ -16636,17 +16704,13 @@
    "name": "Franko Sabljić",
    "code": "ZRI–33",
    "status": "photo",
-   "portrait": null,
+   "portrait": "card",
    "frame": "club",
    "qid": "Q123203317",
    "source": {
-    "file": "Franko Sabljić 01.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Franko_Sablji%C4%87_01.jpg",
-    "author": "Fcstmani",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "date": "26.07.2025",
-    "via": "commons"
+    "file": "Franko Sabljić Section: Football Manager cut-out face (sortitoutsi megapack, FM id 2000153503)",
+    "via": "card",
+    "image": "cards/fm2000153503.jpg"
    },
    "traits": null,
    "file": "/album/stickers/zrinjski-mostar/33.webp"
@@ -16655,11 +16719,15 @@
    "person_id": "pl_b05910aa37",
    "name": "Matej Šakota",
    "code": "ZRI–34",
-   "status": "silhouette",
-   "portrait": null,
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q115195071",
-   "source": null,
+   "source": {
+    "file": "Matej Šakota Section: Football Manager cut-out face (sortitoutsi megapack, FM id 2000208598)",
+    "via": "card",
+    "image": "cards/fm2000208598.jpg"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -16675,11 +16743,15 @@
    "person_id": "pl_16598d61a4",
    "name": "Tomislav Kiš",
    "code": "ZRI–35",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q28966",
-   "source": null,
+   "source": {
+    "file": "Tomislav Kiš Section: Football Manager cut-out face (sortitoutsi megapack, FM id 24021632)",
+    "via": "card",
+    "image": "cards/fm24021632.jpg"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -16695,11 +16767,15 @@
    "person_id": "pl_98fffe4cb0",
    "name": "Toni Majić",
    "code": "ZRI–36",
-   "status": "silhouette",
-   "portrait": null,
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q118113492",
-   "source": null,
+   "source": {
+    "file": "Toni Majić Section: Football Manager cut-out face (sortitoutsi megapack, FM id 2000213981)",
+    "via": "card",
+    "image": "cards/fm2000213981.jpg"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
