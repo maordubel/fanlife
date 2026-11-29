@@ -437,7 +437,7 @@ def run(job_dir: Path, brief: dict, palette: Palette, progress=None, script_file
         subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', str(picture), '-i', str(mix), '-map', '0:v', '-map', '1:a',
                         *(['-vf', look] if look else []),
                         '-c:v', 'libx264', '-preset', os.environ.get('STORIES_MASTER_PRESET', 'medium'), '-profile:v', 'high', '-crf', '18',
-                        '-maxrate', f'{kb}k', '-bufsize', f'{kb * 2}k', '-pix_fmt', 'yuv420p', '-g', '50', '-c:a', 'aac', '-b:a', '192k',
+                        '-maxrate', f'{kb}k', '-bufsize', f'{kb * 2}k', '-pix_fmt', 'yuv420p', '-g', '50', '-c:a', 'copy',   # the mix is already AAC: no second encode
                         '-shortest', '-movflags', '+faststart', str(out / 'master.part.mp4')], check=True)
         (out / 'master.part.mp4').rename(master)
     # Insert the owner-selected opening after mastering; all following timing is on the final film.

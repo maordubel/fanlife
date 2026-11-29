@@ -313,9 +313,11 @@ def _track(track_id: str) -> tuple[np.ndarray, np.ndarray, int]:
     return trk, rms >= np.percentile(rms, 55), hop
 
 
-def passages(sections: list[dict], loud: np.ndarray, hop: int, xf: float = 1.4) -> list[tuple[int, int]]:
+def passages(sections: list[dict], loud: np.ndarray, hop: int, xf: float = 1.4, beat: tuple[float, float] | None = None) -> list[tuple[int, int]]:
     """Which passage of the track plays under each section: (first sample in the track, samples needed). One place
-    decides it, so the score (track_score) and the editor's beat grid (beat_grid) can never disagree."""
+    decides it, so the score (track_score) and the editor's beat grid (beat_grid) can never disagree. With the track's
+    `beat` (seconds per beat, first beat), a new passage starts on a bar (owner, 29.11.2026: "the right sound, a real
+    experience" — a jump to the middle of a bar is heard as a mistake, a jump on the one is heard as an edit)."""
     out, cursor = [], 0  # cursor in hops
 
     def fits(i: int, want_loud: bool) -> bool:
@@ -327,6 +329,10 @@ def passages(sections: list[dict], loud: np.ndarray, hop: int, xf: float = 1.4) 
         if not fits(cursor, want):  # find the next passage of the right kind, wrapping round the track
             cursor = next((j % len(loud) for j in range(cursor, cursor + 2 * len(loud)) if fits(j, want)), cursor)
         start = cursor * hop
+        if beat and out and start != out[-1][0] + out[-1][1] - int(xf * SR):   # a jump, not the music running on
+            bar = 4 * beat[0]
+            k = round((start / SR - beat[1]) / bar)
+            start = max(0, int(round((beat[1] + k * bar) * SR)))
         out.append((start, need))
         cursor = ((start + need - int(xf * SR)) // hop) % len(loud)
     return out
@@ -337,18 +343,45 @@ def track_score(sections: list[dict], track_id: str, xf: float = 1.4) -> np.ndar
     track whose loudness fits it — the quiet intro and breaks under the tension, the full band under a goal — carried on
     from where the last passage stopped when it still fits, so the music runs rather than jumps. Joins are crossfaded."""
     trk, loud, hop = _track(track_id)
-    total = int(max(s['end'] for s in sections) * SR) + 2 * SR
-    out = np.zeros(total, 'float32')
-    for k, (sec, (start, need)) in enumerate(zip(sections, passages(sections, loud, hop, xf))):
-        piece = np.concatenate([trk[start:], trk] * (1 + need // len(trk)))[:need]
+    beat = tempo(trk)
+    edit = passages(sections, loud, hop, xf, beat)
+    out = assemble(trk, sections, edit, SR, xf, beat)
+    peak = float(np.max(np.abs(out))) or 1.0
+    return out / peak * 0.5
+
+
+def assemble(trk: np.ndarray, sections: list[dict], edit: list[tuple[int, int]], rate: int, xf: float = 1.4,
+             beat: tuple[float, float] | None = None) -> np.ndarray:
+    """The passages laid under their sections, mono (n,) or stereo (n, 2), at `rate` (the edit's samples are at SR).
+    A join is an equal-power crossfade one beat long when the track has a pulse (a cut on the one), else `xf` seconds."""
+    total = int(max(s['end'] for s in sections) * rate) + 2 * rate
+    out = np.zeros((total,) + trk.shape[1:], 'float32')
+    fade = min(xf, max(0.35, beat[0])) if beat else xf
+    for k, (sec, (start, need)) in enumerate(zip(sections, edit)):
+        st, nd = int(start * rate / SR), int(need * rate / SR)
+        piece = np.concatenate([trk[st:], trk] * (1 + nd // len(trk)))[:nd]
         env = np.ones(len(piece), 'float32')
-        fi = int(xf * SR)
-        if k > 0:
-            env[:fi] = np.linspace(0, 1, fi)
-        env[-fi:] = np.minimum(env[-fi:], np.linspace(1, 0, fi))
-        a = int(sec['start'] * SR)
+        fi = min(int(fade * rate), len(piece) // 2)
+        if k > 0 and fi:
+            env[:fi] = np.sin(np.linspace(0, np.pi / 2, fi))   # equal power (sin in, cos out): no dip in the middle of a join
+        if fi:
+            env[-fi:] = np.minimum(env[-fi:], np.cos(np.linspace(0, np.pi / 2, fi)))
+        a = int(sec['start'] * rate)
         n = min(len(piece), total - a)
-        out[a:a + n] += piece[:n] * env[:n]
+        out[a:a + n] += (piece[:n] * (env[:n, None] if piece.ndim == 2 else env[:n]))
+    return out
+
+
+def track_stereo(sections: list[dict], track_id: str, xf: float = 1.4, rate: int = 48000) -> np.ndarray:
+    """The same edit as track_score, from the track's own stereo at the delivery rate (the mix used to carry the music
+    in mono at 32 kHz: no width, nothing above 16 kHz). Peak-normalised like track_score."""
+    trk_m, loud, hop = _track(track_id)
+    beat = tempo(trk_m)
+    edit = passages(sections, loud, hop, xf, beat)
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(track_path(music_track(track_id))), '-ac', '2', '-ar', str(rate), '-f', 'f32le', '-'],
+                         capture_output=True, check=True).stdout
+    st = np.frombuffer(raw, 'float32').copy().reshape(-1, 2)
+    out = assemble(st, sections, edit, rate, xf, beat)
     peak = float(np.max(np.abs(out))) or 1.0
     return out / peak * 0.5
 
@@ -390,7 +423,7 @@ def beat_grid(plan: dict, music: str = 'auto', tags: list[str] | None = None, se
         return []
     period, phase = tp
     sections, out = mood_sections(plan), []
-    for sec, (start, need) in zip(sections, passages(sections, loud, hop)):
+    for sec, (start, need) in zip(sections, passages(sections, loud, hop, beat=tp)):
         a = start / SR                                   # the passage's first second in the track
         k = math.ceil((a - phase) / period)
         while phase + k * period < min(a + need / SR, len(trk) / SR):   # the passage before the track wraps round
@@ -497,11 +530,18 @@ def fx(kind: str, rng) -> np.ndarray:
         skin = np.convolve(skin, np.ones(12) / 12, 'same') * np.exp(-t * 22) * 0.6
         return ((body + skin) * 0.8).astype('float32')
     if kind == 'whistle':
-        n = int(0.55 * SR)
+        # a referee's pea whistle across a ground, not a test tone (owner, 29.11.2026: "pleasant effects"): a slightly
+        # wavering pitch with a soft second partial, the pea's flutter, breath under it, a soft start and a longer tail
+        n = int(0.7 * SR)
         t = np.arange(n) / SR
-        trill = 0.6 + 0.4 * np.sin(2 * np.pi * 32 * t)
-        env = np.minimum(1, t / 0.02) * np.minimum(1, (t[::-1]) / 0.06)
-        return (np.sin(2 * np.pi * 2900 * t) * trill * env * 0.5).astype('float32')
+        f = 2350 * (1 + 0.006 * np.sin(2 * np.pi * 5 * t))
+        ph = 2 * np.pi * np.cumsum(f) / SR
+        flutter = 0.72 + 0.28 * np.sin(2 * np.pi * 26 * t)
+        breath = _noise(n, rng)
+        breath = (breath - np.convolve(breath, np.ones(6) / 6, 'same')) * 0.08
+        env = np.minimum(1, t / 0.04) * np.minimum(1, (t[::-1]) / 0.18)
+        tone = np.sin(ph) + 0.18 * np.sin(2 * ph)
+        return ((tone * flutter + breath) * env * 0.38).astype('float32')
     if kind == 'pen':
         # a felt-tip drawn across paper: a soft, bright scratch that rises and falls with the stroke
         n = int(0.5 * SR)
@@ -521,7 +561,7 @@ def fx(kind: str, rng) -> np.ndarray:
             i = int(at * SR)
             m = int(0.012 * SR)
             k = np.arange(m) / SR
-            out[i:i + m] += (np.sin(2 * np.pi * 2600 * k) * np.exp(-k * 600) * 0.3)[: max(0, n - i)]
+            out[i:i + m] += (np.sin(2 * np.pi * 1700 * k) * np.exp(-k * 520) * 0.3)[: max(0, n - i)]   # a wheel, not a beep
             at += gap
             gap *= 1.12
         return out
@@ -535,7 +575,7 @@ def fx(kind: str, rng) -> np.ndarray:
 # distance under the narrator's measured loudness (dB below the speech RMS), thinned so the same sound never repeats
 # within its gap, varied a little so a repeat never sounds mechanical, and ducked a few dB more while he speaks.
 FX_UNDER_VOICE_DB = {'paper': 17.0, 'stamp': 14.0, 'whoosh': 18.0, 'pop': 19.0, 'glass': 15.0, 'end': 10.0, 'pen': 21.0, 'tick': 22.0,
-                     'sting': 11.0, 'drum': 14.0, 'whistle': 19.0}
+                     'sting': 12.0, 'drum': 14.0, 'whistle': 20.0}
 FX_GAP_S = {'paper': 1.4, 'stamp': 1.6, 'whoosh': 1.2, 'pop': 0.35, 'pen': 0.9, 'tick': 1.0, 'glass': 2.0, 'end': 0.0, 'sting': 3.0, 'drum': 0.9, 'whistle': 4.0}
 FX_ANY_GAP_S = 0.3        # two different effects never land on top of each other
 FX_PER_MINUTE = 22        # a ceiling: past it, the rest of that minute is quiet
@@ -582,9 +622,15 @@ def level_music(music: np.ndarray, voice_db: float, under: float = MUSIC_UNDER_V
     """The score set `under` dB below the narrator's speech, its quiet passages lifted so a held beat never falls into
     dead air (measured 5.11.2026: a 4 s silence on the CLASSIFIED sources card once the music sat lower). Silence stays
     silence; a hush (a dip the edit asked for) is a dip, not a passage, and stays within the lift."""
+    return (music * music_gain(music, voice_db, under, rate)).astype('float32')
+
+
+def music_gain(music: np.ndarray, voice_db: float, under: float = MUSIC_UNDER_VOICE_DB, rate: int = SR) -> np.ndarray:
+    """level_music as a gain curve over the film, so the same levelling can be laid on the stereo score."""
     m = music_db(music, rate)
     if m <= -89:
-        return music
+        return np.ones(len(music), 'float32')
+    g = np.ones(len(music), 'float32')
     w = max(1, int(0.4 * rate))
     k = len(music) // w
     if k >= 3:
@@ -592,9 +638,8 @@ def level_music(music: np.ndarray, voice_db: float, under: float = MUSIC_UNDER_V
         db = 20 * np.log10(rms)
         lift = np.where(db > -60, np.clip(m - MUSIC_FLOOR_DB - db, 0, 14), 0.0)
         lift = np.convolve(lift, np.ones(5) / 5, mode='same')  # ~2 s glide, no pumping
-        g = np.interp(np.arange(len(music)), np.arange(k) * w + w / 2, 10 ** (lift / 20))
-        music = music * g.astype('float32')
-    return (music * 10 ** ((voice_db - under - m) / 20)).astype('float32')
+        g = np.interp(np.arange(len(music)), np.arange(k) * w + w / 2, 10 ** (lift / 20)).astype('float32')
+    return (g * 10 ** ((voice_db - under - m) / 20)).astype('float32')
 
 
 def level_fx(kind: str, a: np.ndarray, voice_db: float, rng) -> np.ndarray:
@@ -790,10 +835,13 @@ def build_mix(job_dir: Path, plan: dict, log, crowd_level: str = 'soft', music: 
     log(f'Music: {used} (the owner\'s track)')
     music = music[:n]
     music = np.pad(music, (0, n - len(music)))
-    music *= hush_envelope(hushes, n)
-    music = level_music(music, vdb)
+    env = hush_envelope(hushes, n)
+    music *= env
+    g = music_gain(music, vdb)
+    music, env = music * g, env * g
     if plan.get('sheet'):   # after the level is set: the drop before the turn and the lift on the release are relative to it
-        music = music * sheet_envelope(plan['sheet'], n)
+        sh = sheet_envelope(plan['sheet'], n)
+        music, env = music * sh, env * sh
         log(f"Mix: the score follows the sheet — {len(plan['sheet'].get('hush') or [])} held breath(s) before a turn, {len(plan['sheet'].get('lift') or [])} lift(s) on a release")
     log(f'Mix: score set {MUSIC_UNDER_VOICE_DB:.0f} dB under the narrator, ducked further while he speaks')
     room = room_tone(voice, music, sfx, crowd)
@@ -804,21 +852,72 @@ def build_mix(job_dir: Path, plan: dict, log, crowd_level: str = 'soft', music: 
     d.mkdir(exist_ok=True)
     _write(d / 'voice.wav', voice)
     _write(d / 'music.wav', music)
+    stereo = None
+    try:   # the delivery score: the track's own stereo at 48 kHz, under the same edit and the same gain curve
+        st = track_stereo(sections, used)[: int(total * MIX_RATE) + MIX_RATE]
+        st = np.pad(st, ((0, max(0, int(n * MIX_RATE / SR) - len(st))), (0, 0)))
+        curve = np.interp(np.arange(len(st)) * (SR / MIX_RATE), np.arange(n), env).astype('float32')
+        stereo = st * curve[:, None]
+        _write_stereo(d / 'music-stereo.wav', stereo, MIX_RATE)
+        log('Mix: the score in stereo at 48 kHz, full band')
+    except Exception as x:  # noqa: BLE001 — the mono score is always there
+        log(f'Mix: stereo score unavailable ({str(x)[:100]}) — the mono score plays')
     _write(d / 'sfx.wav', sfx)
     _write(d / 'crowd.wav', crowd)
     out = d / 'mix.m4a'
-    fg = ('[0:a]asplit=4[v0][vk1][vk2][vk3];'
-          f'[1:a]anull[m];[m][vk1]{MUSIC_DUCK}[md];'
-          f'[v0]volume=1.0,{narrator_fx()}[v];'
+    st2 = 'aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo'
+    fg = (f'[0:a]aresample=48000,asplit=4[v0][vk1][vk2][vk3];[vk1]{st2}[k1];[vk2]{st2}[k2];[vk3]{st2}[k3];'
+          f'[1:a]{st2}[m];[m][k1]{MUSIC_DUCK}[md];'
+          f'[v0]volume=1.0,{narrator_fx(48000)},{st2}[v];'
           # effects sit in the same room as the picture: rounded top, a short room, a few dB further back while he speaks
-          '[2:a]lowpass=f=9000,equalizer=f=3500:t=q:w=1.2:g=-2,aecho=0.8:0.6:28|47:0.12|0.07[sf];'
-          '[sf][vk3]sidechaincompress=threshold=0.04:ratio=3:attack=10:release=300[s];'
-          # the crowd sounds far away (no hiss, no boom) and steps aside whenever the narrator speaks
-          '[3:a]highpass=f=180,lowpass=f=3200,aecho=0.6:0.5:60:0.25[cf];[cf][vk2]sidechaincompress=threshold=0.02:ratio=12:attack=15:release=500[c];'
-          '[v][md][s][c]amix=inputs=4:normalize=0,afade=t=in:d=0.4,alimiter=limit=0.89:attack=4:release=60:level=disabled,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]')
-    r = subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', str(d / 'voice.wav'), '-i', str(d / 'music.wav'), '-i', str(d / 'sfx.wav'),
-                        '-i', str(d / 'crowd.wav'), '-filter_complex', fg, '-map', '[a]', '-ac', '2', '-c:a', 'aac', '-b:a', '192k', str(out)], capture_output=True, text=True)
+          f'[2:a]aresample=48000,lowpass=f=9000,equalizer=f=3500:t=q:w=1.2:g=-2,aecho=0.8:0.6:28|47:0.12|0.07,{st2}[sf];'
+          '[sf][k3]sidechaincompress=threshold=0.04:ratio=3:attack=10:release=300[s];'
+          # the crowd: far away (no hiss, no boom), a little wider than the voice, stepping aside whenever he speaks
+          f'[3:a]aresample=48000,highpass=f=150,lowpass=f=5200,aecho=0.6:0.5:60:0.25,{st2},extrastereo=m=1.6[cf];'
+          '[cf][k2]sidechaincompress=threshold=0.02:ratio=12:attack=15:release=500[c];'
+          '[v][md][s][c]amix=inputs=4:normalize=0,afade=t=in:d=0.4,alimiter=limit=0.89:attack=4:release=60:level=disabled[a]')
+    music_in = d / ('music-stereo.wav' if stereo is not None else 'music.wav')
+    pre = d / 'premix.wav'
+    r = subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', str(d / 'voice.wav'), '-i', str(music_in), '-i', str(d / 'sfx.wav'),
+                        '-i', str(d / 'crowd.wav'), '-filter_complex', fg, '-map', '[a]', '-c:a', 'pcm_f32le', str(pre)], capture_output=True, text=True)
     if r.returncode:
         raise StageError('MIX_FAILED', r.stderr[-600:])
+    # loudness in two passes (owner, 29.11.2026: "the right volume"): measure, then one linear gain to −14 LUFS — the
+    # single-pass loudnorm rides the gain up and down through the film, which is heard as breathing under the voice
+    norm = loudness_filter(pre, log)
+    r = subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', str(pre), '-af', norm, '-ar', '48000', '-ac', '2', '-c:a', 'aac', '-b:a', '256k', str(out)],
+                       capture_output=True, text=True)
+    if r.returncode:
+        raise StageError('MIX_FAILED', r.stderr[-600:])
+    pre.unlink(missing_ok=True)
     log(f'Mix: narration, score and effects mixed to −14 LUFS (crowd: {crowd_level})')
     return out
+
+
+MIX_RATE = 48000
+LOUD = 'I=-14:TP=-1.5:LRA=11'
+
+
+def loudness_filter(path: Path, log=None) -> str:
+    """loudnorm's second pass from its first: one linear gain when the film allows it (it falls back to dynamic only
+    when the true-peak ceiling cannot be held linearly)."""
+    import json as _json
+    r = subprocess.run(['ffmpeg', '-v', 'info', '-i', str(path), '-af', f'loudnorm={LOUD}:print_format=json', '-f', 'null', '-'],
+                       capture_output=True, text=True)
+    try:
+        j = _json.loads(r.stderr[r.stderr.rindex('{'):r.stderr.rindex('}') + 1])
+        if log:
+            log(f"Mix: measured {j['input_i']} LUFS, true peak {j['input_tp']} dBTP, range {j['input_lra']} LU — set to −14 LUFS in one gain")
+        return (f"loudnorm={LOUD}:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}"
+                f":measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true")
+    except (ValueError, KeyError):
+        return f'loudnorm={LOUD}'
+
+
+def _write_stereo(path: Path, a: np.ndarray, sr: int) -> None:
+    a = np.clip(a, -1, 1)
+    with wave.open(str(path), 'wb') as w:
+        w.setnchannels(2)
+        w.setsampwidth(2)
+        w.setframerate(sr)
+        w.writeframes((a * 32767).astype('<i2').tobytes())
