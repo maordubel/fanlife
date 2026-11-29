@@ -706,3 +706,6 @@
 .lgMapChips { flex-wrap: wrap; overflow-x: visible; scroll-snap-type: none; }
 /* the first-run tip sits under the HUD on a phone, not on the boy: he is the one thing the player must see */
 @media (max-width: 899px) { .lgCoach { inset-block-end: auto; inset-block-start: calc(150px + var(--lg-safe-t)); display: flex; align-items: center; gap: 10px; } .lgCoach p { flex: 1; } .lgCoach button { flex: none; } }
+/* a night he cut from the paper: the stub carries the clipping's dashed edge and says so */
+.lgCupStubs li[data-clip='true'] { outline: 1px dashed color-mix(in srgb, var(--lg-navy) 55%, transparent); outline-offset: -5px; }
+.lgCupStubs em { grid-column: 1 / -1; font-style: normal; font-size: .6875rem; letter-spacing: .06em; opacity: .75; margin-block-start: 4px; }
