@@ -9,7 +9,8 @@
  * in a small room. Crossing a doorway is a cut.
  * Pure: numbers only. The level lays its floor from this; `rush-render/look/home.ts` builds it.
  */
-export type Rect = {x0: number; x1: number; z0: number; z1: number}
+import {cornerLens, type Lens, type Rect} from './lens'
+export type {Rect} from './lens'
 export type RoomId = 'hall' | 'living' | 'kitchen' | 'room'
 export type Thing = Rect & {id: string; h: number}
 export type HomePlan = {
@@ -62,16 +63,10 @@ export const onHomeFloor = (p: HomePlan, x: number, z: number) => p.floor.some(r
  * corner FARTHEST from him, so the picture is the room with him in it and never the top of his head; it changes corner
  * only when another is clearly farther (`prev` holds, 1.5 m of grace), so walking about a room is not a string of cuts.
  */
-export type Lens = {x: number; y: number; z: number; fov: number; corner: number}
+export type {Lens} from './lens'
 export function roomLens(p: HomePlan, room: RoomId, at: {x: number; z: number}, prev: number | null = null): Lens {
-  const q = p.rooms[room], y = p.y + p.ceiling - 0.5, m = 0.3
-  const corners = [[q.x0 + m, q.z0 + m], [q.x1 - m, q.z0 + m], [q.x1 - m, q.z1 - m], [q.x0 + m, q.z1 - m]] as const
-  const d = corners.map(([x, z]) => Math.hypot(x - at.x, z - at.z))
   // a room is filmed from its hall side, looking toward its window (a lens in a window corner films a curtain); the hall from either end
-  const from = room === 'hall' ? [0, 1, 2, 3] : [1, 2]
-  let best = from[0]!; for (const i of from) if (d[i]! > d[best]!) best = i
-  const use = prev !== null && from.includes(prev) && d[prev]! > d[best]! - 1.5 ? prev : best
-  return {x: corners[use]![0], y, z: corners[use]![1], fov: room === 'hall' ? 58 : 62, corner: use}
+  return cornerLens(p.rooms[room], p.y + p.ceiling - 0.5, at, prev, room === 'hall' ? [0, 1, 2, 3] : [1, 2], room === 'hall' ? 58 : 62)
 }
 
 /** the things in the flat he can use, and how near he has to stand */
