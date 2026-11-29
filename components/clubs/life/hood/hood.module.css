@@ -704,3 +704,5 @@
 .lgBrandMark { white-space: nowrap; }
 /* the map's places wrap onto a second line: never a row that slides sideways */
 .lgMapChips { flex-wrap: wrap; overflow-x: visible; scroll-snap-type: none; }
+/* the first-run tip sits under the HUD on a phone, not on the boy: he is the one thing the player must see */
+@media (max-width: 899px) { .lgCoach { inset-block-end: auto; inset-block-start: calc(150px + var(--lg-safe-t)); display: flex; align-items: center; gap: 10px; } .lgCoach p { flex: 1; } .lgCoach button { flex: none; } }

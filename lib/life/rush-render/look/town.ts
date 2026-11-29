@@ -272,7 +272,8 @@ export function dressTown(x: TownCtx): Town {
         ? canvasTex(256, 256, g => { g.fillStyle = '#9d988f'; g.fillRect(0, 0, 256, 256); for (let y = 0; y < 256; y += 32) for (let k = 0; k < 256; k += 32) { const v = 140 + rnd() * 26; g.fillStyle = `rgb(${v},${v - 4},${v - 10})`; g.fillRect(k + 1, y + 1, 30, 30) } for (let i = 0; i < 1800; i++) { g.fillStyle = `rgba(${170 + rnd() * 40},${150 + rnd() * 30},${110 + rnd() * 30},.3)`; g.fillRect(rnd() * 256, rnd() * 256, 2, 2) } })
         : null
     if (tex) { tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set((walk - half) / 4, span / 4)
-      const m = std('#ffffff', {map: tex, roughness: town === 'ath' ? 0.32 : 0.6, metalness: town === 'ath' ? 0.05 : 0})
+      // (polished marble at 0.32 threw the low sun straight back into the lens: a blank white glare on the paving by a doorway)
+      const m = std('#ffffff', {map: tex, roughness: town === 'ath' ? 0.62 : 0.7, metalness: 0})
       for (const s of [-1, 1]) { const p = new THREE.Mesh(keep(new THREE.PlaneGeometry(walk - half - 0.3, span).rotateX(-Math.PI / 2)), m); p.position.set(s * (half + 0.15 + (walk - half - 0.3) / 2), 0.168, zMid); p.receiveShadow = true; root.add(p) } }
     // grime along the kerb: the dark line where the rain and the tyres leave it
     const grime = keep(canvasTex(64, 8, g => { const gr = g.createLinearGradient(0, 0, 64, 0); gr.addColorStop(0, 'rgba(10,10,12,.7)'); gr.addColorStop(1, 'rgba(10,10,12,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 8) }))

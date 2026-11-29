@@ -24,6 +24,7 @@ export type DaylightCtx = {
   hemi: THREE.HemisphereLight; key: THREE.DirectionalLight
   /** the lamps' own point lights (the stage moves them; this sets how strong they are) */
   lamps: readonly THREE.PointLight[]; gate: THREE.PointLight | null
+  /** lamps that stay where they hang (a door, the kiosk): as strong as the hour says */ fixed?: readonly THREE.PointLight[]
   /** the wet road's mirror and its pavement overlays */
   wet: readonly THREE.ShaderMaterial[]
   grade: {uNight: {value: number}}
@@ -51,7 +52,7 @@ const dir = (az: number, el: number, out: THREE.Vector3) => out.set(Math.sin(rad
 export function createDaylight(x: DaylightCtx): Daylight {
   const seen = new WeakMap<THREE.Material, Tracked>(), list: {m: LitMaterial; t: Tracked}[] = []
   const plates: {m: THREE.ShaderMaterial; grade: THREE.Vector3 | null; mix: number | null}[] = [], plateSeen = new WeakSet<THREE.Material>()
-  const lampBase = x.lamps.map(l => l.intensity), gateBase = x.gate?.intensity ?? 0
+  const lampBase = x.lamps.map(l => l.intensity), gateBase = x.gate?.intensity ?? 0, fixedBase = (x.fixed ?? []).map(l => l.intensity)
   const wetBase = x.wet.map(m => ({base: Number(m.uniforms.uBase?.value ?? 0), pud: Number(m.uniforms.uPud?.value ?? 0)}))
   const sun = new THREE.Vector3(), tmp = new THREE.Color(), fogC = new THREE.Color()
   let light = lightAt(18 * 60 + 40), last = -1, bakedAt = -1e9, bloomBase = light.bloom
@@ -127,6 +128,7 @@ export function createDaylight(x: DaylightCtx): Daylight {
     x.grade.uNight.value = light.night
     bloomBase = light.bloom
     x.lamps.forEach((l, i) => { l.intensity = lampBase[i]! * light.glow; l.visible = light.glow > 0.02 })
+    x.fixed?.forEach((l, i) => { l.intensity = fixedBase[i]! * light.glow; l.visible = light.glow > 0.02 })
     if (x.gate) x.gate.intensity = gateBase * (0.2 + 0.8 * Math.min(1, light.lit))
     x.wet.forEach((m, i) => { const b = wetBase[i]!; if (m.uniforms.uBase) m.uniforms.uBase.value = b.base * light.wet; if (m.uniforms.uPud) m.uniforms.uPud.value = b.pud * Math.min(1.05, 0.12 + 0.9 * light.wet); if (m.uniforms.uFog) m.uniforms.uFog.value = light.fogDensity })
     for (const e of list) paint(e.m, e.t)
