@@ -1,0 +1,35 @@
+name: Football Stories render farm · self-test
+# Proves the render farm end to end on the runners (studio/hyperframes/farm.py selftest): a moving box is drawn by the
+# farm in three segments and at home, and the joined film must match frame for frame. Run by hand or after a change.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scripts/football-stories/studio/hyperframes/farm.py', '.github/workflows/stories-render-farm.yml']
+  pull_request:
+    paths: ['scripts/football-stories/studio/hyperframes/farm.py', '.github/workflows/stories-render-farm.yml', '.github/workflows/stories-farm-selftest.yml']
+permissions:
+  contents: write   # the draft release that carries the page
+  actions: write    # start the farm
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: scripts/football-stories}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q playwright && python -m playwright install --with-deps chromium > /dev/null
+      - working-directory: scripts/football-stories/studio/hyperframes
+        env: {HYPERFRAMES_NO_TELEMETRY: '1', HYPERFRAMES_SKIP_SKILLS: '1', HYPERFRAMES_NO_UPDATE_CHECK: '1'}
+        run: npm ci --no-audit --no-fund && (npx hyperframes browser ensure || true)
+      - working-directory: scripts/football-stories
+        env:
+          STORIES_FARM: '1'
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python -m studio.hyperframes.farm selftest
