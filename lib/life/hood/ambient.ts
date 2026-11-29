@@ -64,7 +64,7 @@ export const ballYours = (a: AmbState, me: {x: number; z: number}): boolean => !
 
 const PERIOD = 1.5
 /** the invitation: seen from `see` metres, played inside `pass` when he slows under `slow` m/s or walks toward them, held `hold` seconds, offered again after `rest` (after `again` once he has played) */
-export const OFFER = {see: 9, pass: 7.5, slow: 2.4, hold: 7, rest: 12, again: 3.5} as const
+export const OFFER = {see: 9, beat: 0.9, pass: 7.5, slow: 2.4, hold: 7, rest: 12, again: 3.5} as const
 const REACH = 2.2
 export function stepAmbient(a: AmbState, me: {x: number; z: number}, act: boolean, dt: number): AmbEvent[] {
   a.t += dt
@@ -94,7 +94,8 @@ export function stepAmbient(a: AmbState, me: {x: number; z: number}, act: boolea
       // it is taken up by slowing down or by walking toward them; it leaves the boy's foot only then, and it is played to
       // where he WILL be. Walking on is an answer too: the boy goes back to his wall and nothing is said about it.
       const toward = speed > 0.3 && (vx * (b.homeX - me.x) + vz * (b.z0 - me.z)) / (speed * (dk || 1)) > 0.5
-      if (dk < OFFER.pass && dk > 1.3 && (speed < OFFER.slow || toward)) {
+      // (the lifted hand is SEEN first: the ball stays under his foot for a beat even when the answer is already yes)
+      if (a.t - b.t0 > OFFER.beat && dk < OFFER.pass && dk > 1.3 && (speed < OFFER.slow || toward)) {
         const d = Math.hypot(me.x - b.x, me.z - b.z) || 1, dur = Math.max(0.5, d / 5), ax = me.x + vx * dur * 0.8, az = me.z + vz * dur * 0.8, dd = Math.hypot(ax - b.x, az - b.z) || 1
         b.state = 'pass'; b.fx = b.x; b.fz = b.z; b.tx = ax - (ax - b.x) / dd * 0.7; b.tz = az - (az - b.z) / dd * 0.7; b.p = 0; b.dur = dur
       } else if (dk > OFFER.see + 3 || a.t - b.t0 > OFFER.hold) { b.state = 'play'; b.t0 = a.t; b.last = a.t - OFFER.rest + OFFER.again }
