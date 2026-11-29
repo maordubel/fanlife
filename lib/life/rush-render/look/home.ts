@@ -1,0 +1,129 @@
+/**
+ * LIFE · the open world — the flat behind the front door (plan: `lib/life/hood/places/home.ts`).
+ * Boards and tiles, plastered walls with their inner faces, a ceiling, the wall with the doorway to his room, the counter,
+ * and the furniture the plan names. Three warm lamps: the rooms are lit from inside whatever the hour is in the street.
+ * No words of ours on anything; the one thing in the club's colour is the pennant over his bed.
+ */
+import * as THREE from 'three'
+import type {VoxelSkin} from '@/lib/life/universal/skin'
+import type {HomePlan, Rect} from '@/lib/life/hood/places/home'
+
+export type HomeCtx = {
+  scene: THREE.Scene; plan: HomePlan; skin: VoxelSkin; lite: boolean
+  keep: <T extends {dispose(): void}>(x: T) => T
+  std: (c: THREE.ColorRepresentation, o?: THREE.MeshStandardMaterialParameters) => THREE.MeshStandardMaterial
+  /** registers a material as floor people stand on */ floor: (kind: 'boards' | 'tiles', m: THREE.MeshStandardMaterial) => THREE.MeshStandardMaterial
+  banned: (hex: string) => boolean
+}
+
+const WOOD: Record<string, string> = {table: '#7a5234', 'kitchen-table': '#8a6a48', sideboard: '#5e3f29', desk: '#7a5a3c', cupboard: '#4f3626', counter: '#b9b2a4', stove: '#d8d4cb', sofa: '#6d5a52', bed: '#c9c2b4'}
+
+export function dressHome(c: HomeCtx): {lights: THREE.PointLight[]} {
+  const {scene, plan: p, keep, std} = c
+  const tb0 = () => p.things.find(b => b.id === 'table')!, bd0 = () => p.things.find(b => b.id === 'bed')!
+  const box = keep(new THREE.BoxGeometry(1, 1, 1))
+  const put = (mat: THREE.Material, r: Rect, y0: number, y1: number) => { const m = new THREE.Mesh(box, mat); m.scale.set(r.x1 - r.x0, y1 - y0, r.z1 - r.z0); m.position.set((r.x0 + r.x1) / 2, (y0 + y1) / 2, (r.z0 + r.z1) / 2); m.receiveShadow = true; scene.add(m); return m }
+  const R = p.rooms, y = p.y, top = y + p.ceiling, T = 0.14
+  const boards = keep(c.floor('boards', std('#8a6444', {roughness: 0.62}))), tiles = keep(c.floor('tiles', std('#c9c5b8', {roughness: 0.4})))
+  for (const id of ['hall', 'living', 'room'] as const) put(boards, R[id], y - 0.06, y)
+  put(tiles, R.kitchen, y - 0.06, y)
+  put(boards, {x0: p.wallX - 0.2, x1: p.wallX + 0.9, z0: p.door.z - 0.6, z1: p.door.z + 0.6}, y - 0.06, y + 0.005)
+
+  /* the walls, each a thin slab just outside the room it closes */
+  const plaster = keep(std('#dccfb8', {roughness: 0.92})), cool = keep(std('#cdd3cb', {roughness: 0.9})), paper = keep(std('#c9b9a0', {roughness: 0.95}))
+  const all: Rect = {x0: R.living.x0, x1: R.hall.x1, z0: R.room.z0, z1: R.kitchen.z1}
+  put(plaster, {x0: all.x0 - T, x1: all.x0, z0: all.z0 - T, z1: all.z1 + T}, y, top)                       // the back wall
+  put(plaster, {x0: all.x0, x1: R.living.x1, z0: all.z0 - T, z1: all.z0}, y, top)                          // his room's far wall
+  put(cool, {x0: all.x0, x1: R.living.x1, z0: all.z1, z1: all.z1 + T}, y, top)                              // the kitchen's far wall
+  // the wall on the hall's side of the three rooms, open where the hall comes in
+  put(plaster, {x0: R.living.x1, x1: R.living.x1 + T, z0: all.z0, z1: R.hall.z0}, y, top)
+  put(plaster, {x0: R.living.x1, x1: R.living.x1 + T, z0: R.hall.z1, z1: all.z1}, y, top)
+  // the hall's two walls, and the facade's inner face either side of the door
+  put(paper, {x0: R.hall.x0, x1: R.hall.x1, z0: R.hall.z0 - T, z1: R.hall.z0}, y, top)
+  put(paper, {x0: R.hall.x0, x1: R.hall.x1, z0: R.hall.z1, z1: R.hall.z1 + T}, y, top)
+  put(paper, {x0: p.wallX - T, x1: p.wallX, z0: R.hall.z0, z1: p.door.z - 0.6}, y, top)
+  put(paper, {x0: p.wallX - T, x1: p.wallX, z0: p.door.z + 0.6, z1: R.hall.z1}, y, top)
+  put(paper, {x0: p.wallX - T, x1: p.wallX, z0: p.door.z - 0.6, z1: p.door.z + 0.6}, y + 2.15, top)
+  put(keep(std('#efe9dc', {roughness: 0.95})), {x0: all.x0 - T, x1: R.hall.x1, z0: all.z0 - T, z1: all.z1 + T}, top, top + 0.1)  // the ceiling
+
+  /* what the plan stands in the rooms: furniture with legs, tops and backs, not blocks */
+  const wood = (hex: string) => keep(std(hex, {roughness: 0.6}))
+  const legs = (b: Rect, h: number, mat: THREE.Material, t = 0.07) => { for (const [lx, lz] of [[b.x0, b.z0], [b.x1 - t, b.z0], [b.x0, b.z1 - t], [b.x1 - t, b.z1 - t]] as const) put(mat, {x0: lx, x1: lx + t, z0: lz, z1: lz + t}, y, y + h) }
+  const chair = (x: number, z: number, back: 'x0' | 'x1' | 'z0' | 'z1', mat: THREE.Material) => { const s = 0.4, b: Rect = {x0: x - s / 2, x1: x + s / 2, z0: z - s / 2, z1: z + s / 2}
+    legs(b, 0.44, mat, 0.04); put(mat, b, y + 0.44, y + 0.48)
+    put(mat, back === 'x0' ? {...b, x1: b.x0 + 0.04} : back === 'x1' ? {...b, x0: b.x1 - 0.04} : back === 'z0' ? {...b, z1: b.z0 + 0.04} : {...b, z0: b.z1 - 0.04}, y + 0.48, y + 0.9) }
+  for (const b of p.things) {
+    const m = wood(WOOD[b.id] ?? '#7a5a3c')
+    if (b.id.startsWith('wall')) { put(keep(std('#dccfb8', {roughness: 0.92})), b, y, y + b.h); continue }
+    if (b.id === 'table' || b.id === 'kitchen-table' || b.id === 'desk') {
+      legs(b, b.h - 0.05, m); put(m, b, y + b.h - 0.05, y + b.h).castShadow = true
+      if (b.id === 'table') { chair(b.x0 + 0.45, b.z0 - 0.3, 'z0', m); chair(b.x1 - 0.45, b.z0 - 0.3, 'z0', m); chair((b.x0 + b.x1) / 2, b.z1 + 0.3, 'z1', m) }
+      if (b.id === 'kitchen-table') { chair(b.x1 + 0.3, (b.z0 + b.z1) / 2, 'x1', m); chair((b.x0 + b.x1) / 2, b.z1 + 0.3, 'z1', m) }
+      if (b.id === 'desk') chair(b.x1 + 0.3, (b.z0 + b.z1) / 2, 'x1', m)
+    } else if (b.id === 'bed') {
+      legs(b, 0.22, m, 0.08); put(m, b, y + 0.22, y + 0.3); put(keep(std('#d9d2c2', {roughness: 0.95})), {x0: b.x0 + 0.04, x1: b.x1 - 0.04, z0: b.z0 + 0.04, z1: b.z1 - 0.04}, y + 0.3, y + 0.48)
+      put(keep(std('#f1ebdd', {roughness: 0.95})), {x0: b.x0 + 0.08, x1: b.x0 + 0.5, z0: b.z0 + 0.15, z1: b.z1 - 0.15}, y + 0.48, y + 0.58); put(m, {x0: b.x0, x1: b.x0 + 0.06, z0: b.z0, z1: b.z1}, y, y + 0.85)
+      put(keep(std(c.banned(c.skin.p) ? '#8a8f99' : c.skin.p, {roughness: 0.9})), {x0: b.x0 + 0.7, x1: b.x1 - 0.04, z0: b.z0 + 0.04, z1: b.z1 - 0.04}, y + 0.48, y + 0.5)
+    } else if (b.id === 'sofa') {
+      const cloth = keep(std('#6d5a52', {roughness: 0.95}))
+      put(cloth, {...b, x0: b.x0 + 0.22}, y + 0.12, y + 0.44); put(cloth, {...b, x1: b.x0 + 0.24}, y + 0.12, y + 0.86)
+      put(cloth, {...b, z1: b.z0 + 0.16}, y + 0.12, y + 0.62); put(cloth, {...b, z0: b.z1 - 0.16}, y + 0.12, y + 0.62); legs(b, 0.12, m, 0.06)
+    } else if (b.id === 'counter') {
+      put(keep(std('#e3ddcf', {roughness: 0.85})), {...b, z0: b.z0 + 0.04, z1: b.z1 - 0.04}, y, y + b.h - 0.04); put(keep(std('#6a5a4a', {roughness: 0.5})), b, y + b.h - 0.04, y + b.h)
+    } else if (b.id === 'stove') {
+      put(keep(std('#e8e4da', {roughness: 0.5})), b, y, y + b.h - 0.03); put(keep(std('#2c2c2e', {roughness: 0.4})), b, y + b.h - 0.03, y + b.h)
+      put(keep(std('#cdd3cb', {roughness: 0.8})), {x0: b.x0, x1: b.x0 + 0.35, z0: b.z0, z1: b.z1}, y + 1.5, y + 2.1)
+    } else if (b.id === 'cupboard') {
+      put(m, b, y, y + b.h).castShadow = true
+      const zf = b.z1, mid = (b.x0 + b.x1) / 2, line = keep(std('#2f2018', {roughness: 0.7}))
+      put(line, {x0: mid - 0.01, x1: mid + 0.01, z0: zf, z1: zf + 0.012}, y + 0.1, y + b.h - 0.1)
+      for (const sx of [-1, 1]) put(keep(std('#b8b3aa', {roughness: 0.4, metalness: 0.6})), {x0: mid + sx * 0.08 - 0.015, x1: mid + sx * 0.08 + 0.015, z0: zf, z1: zf + 0.03}, y + 0.95, y + 1.1)
+    } else { put(m, b, y, y + b.h).castShadow = true }
+  }
+  // the radio on the sideboard, the paper on the table, the pennant over his bed (the one thing here in the club's colour)
+  const sb = p.things.find(b => b.id === 'sideboard')!, tb = p.things.find(b => b.id === 'table')!, bd = p.things.find(b => b.id === 'bed')!
+  put(keep(std('#3a2f28', {roughness: 0.5})), {x0: sb.x0 + 0.08, x1: sb.x0 + 0.4, z0: sb.z0 + 0.4, z1: sb.z0 + 0.95}, y + sb.h, y + sb.h + 0.3)
+  put(keep(std('#ece6d6', {roughness: 0.95})), {x0: tb.x0 + 0.3, x1: tb.x0 + 0.85, z0: tb.z0 + 0.25, z1: tb.z0 + 0.65}, y + tb.h, y + tb.h + 0.015)
+  const penn = c.banned(c.skin.p) ? '#f3efe6' : c.skin.p
+  put(keep(std(penn, {roughness: 0.8})), {x0: bd.x0 + 0.5, x1: bd.x0 + 1.4, z0: bd.z0 - 0.02, z1: bd.z0 + 0.02}, y + 1.5, y + 1.95)
+
+  /* the small things that make it somebody's home (owner, 29.11.2026: the details are what make a story whole) */
+  const club = c.banned(c.skin.p) ? '#8a8f99' : c.skin.p, second = c.banned(c.skin.s) ? '#f3efe6' : c.skin.s, cream = keep(std('#efe8d8', {roughness: 0.9})), darkM = keep(std('#2a2622', {roughness: 0.7}))
+  const H = R.hall, L = R.living, K = R.kitchen, B = R.room
+  // the hall: a row of hooks with his scarf and Dad's coat, two pairs of shoes on a mat, the meter box by the door
+  put(wood('#5e3f29'), {x0: H.x0 + 0.5, x1: H.x0 + 1.9, z0: H.z0, z1: H.z0 + 0.04}, y + 1.55, y + 1.62)
+  put(keep(std(club, {roughness: 0.9})), {x0: H.x0 + 0.62, x1: H.x0 + 0.8, z0: H.z0 + 0.03, z1: H.z0 + 0.09}, y + 0.75, y + 1.6)
+  put(keep(std(second, {roughness: 0.9})), {x0: H.x0 + 0.62, x1: H.x0 + 0.8, z0: H.z0 + 0.03, z1: H.z0 + 0.095}, y + 1.1, y + 1.25)
+  put(keep(std('#3b4250', {roughness: 0.95})), {x0: H.x0 + 1.2, x1: H.x0 + 1.75, z0: H.z0 + 0.03, z1: H.z0 + 0.14}, y + 0.55, y + 1.6)
+  put(keep(std('#6b5a48', {roughness: 0.98})), {x0: H.x1 - 1.1, x1: H.x1 - 0.2, z0: H.z1 - 0.55, z1: H.z1 - 0.05}, y, y + 0.015)
+  for (const [i, sx] of [0, 0.3, 0.52].entries()) put(i === 2 ? darkM : wood('#4a3a2c'), {x0: H.x1 - 1.0 + sx, x1: H.x1 - 0.78 + sx - (i === 2 ? 0.06 : 0), z0: H.z1 - 0.42, z1: H.z1 - 0.14}, y + 0.015, y + (i === 2 ? 0.09 : 0.11))
+  put(keep(std('#d8d4cb', {roughness: 0.6})), {x0: H.x1 - 0.5, x1: H.x1 - 0.14, z0: H.z1 - 0.06, z1: H.z1}, y + 1.5, y + 1.9)
+  // the living room: a rug under the table, the clock, the framed team picture in the club's colours (no faces), a glass by the radio, curtains
+  put(keep(std('#7c3b34', {roughness: 0.98})), {x0: tb0().x0 - 0.5, x1: tb0().x1 + 0.5, z0: tb0().z0 - 0.7, z1: tb0().z1 + 0.7}, y, y + 0.012)
+  { const zc = (L.z0 + L.z1) / 2 + 2.0; put(cream, {x0: L.x0, x1: L.x0 + 0.03, z0: zc - 0.16, z1: zc + 0.16}, y + 1.85, y + 2.17); put(darkM, {x0: L.x0 + 0.03, x1: L.x0 + 0.04, z0: zc - 0.01, z1: zc + 0.01}, y + 2.0, y + 2.12); put(darkM, {x0: L.x0 + 0.03, x1: L.x0 + 0.04, z0: zc, z1: zc + 0.08}, y + 2.0, y + 2.02) }
+  { const x = L.x1 - 1.6; put(wood('#3a2c22'), {x0: x - 0.42, x1: x + 0.42, z0: L.z0 + 0.1, z1: L.z0 + 0.13}, y + 1.35, y + 1.95); put(keep(std(club, {roughness: 0.85})), {x0: x - 0.36, x1: x + 0.36, z0: L.z0 + 0.13, z1: L.z0 + 0.14}, y + 1.41, y + 1.89); put(cream, {x0: x - 0.3, x1: x + 0.3, z0: L.z0 + 0.14, z1: L.z0 + 0.145}, y + 1.5, y + 1.7) }
+  // the kitchen: two cups and the bread on the table, the kettle on the stove, the calendar by the back door, a tea towel
+  { const kt = p.things.find(b => b.id === 'kitchen-table')!, st = p.things.find(b => b.id === 'stove')!
+    for (const [dx, dz] of [[0.3, 0.3], [0.85, 0.6]] as const) put(cream, {x0: kt.x0 + dx, x1: kt.x0 + dx + 0.08, z0: kt.z0 + dz, z1: kt.z0 + dz + 0.08}, y + kt.h, y + kt.h + 0.09)
+    put(wood('#b98a55'), {x0: kt.x0 + 0.5, x1: kt.x0 + 0.78, z0: kt.z0 + 0.12, z1: kt.z0 + 0.26}, y + kt.h, y + kt.h + 0.1)
+    put(keep(std('#9aa0a6', {roughness: 0.35, metalness: 0.6})), {x0: st.x0 + 0.2, x1: st.x0 + 0.42, z0: st.z0 + 0.3, z1: st.z0 + 0.52}, y + st.h, y + st.h + 0.2)
+    put(cream, {x0: K.x1 - 0.03, x1: K.x1, z0: K.z1 - 1.3, z1: K.z1 - 0.95}, y + 1.3, y + 1.8); put(keep(std(club, {roughness: 0.9})), {x0: K.x1 - 0.035, x1: K.x1 - 0.03, z0: K.z1 - 1.3, z1: K.z1 - 0.95}, y + 1.68, y + 1.8)
+    put(keep(std(second, {roughness: 0.95})), {x0: st.x0 + 0.66, x1: st.x0 + 0.69, z0: st.z1 - 0.5, z1: st.z1 - 0.2}, y + 0.45, y + 0.85) }
+  // his room: the ball under the bed, a shelf of annuals, yesterday's socks, the lamp on the desk
+  { const ball = new THREE.Mesh(keep(new THREE.IcosahedronGeometry(0.11, 1)), cream); ball.position.set(bd0().x1 - 0.5, y + 0.11, bd0().z1 + 0.25); ball.castShadow = true; scene.add(ball)
+    put(wood('#5e3f29'), {x0: B.x0, x1: B.x0 + 0.2, z0: B.z1 - 1.5, z1: B.z1 - 0.4}, y + 1.45, y + 1.48)
+    for (let k = 0; k < 7; k++) put(keep(std([club, '#3b4250', '#efe8d8', '#7c3b34'][k % 4]!, {roughness: 0.9})), {x0: B.x0 + 0.02, x1: B.x0 + 0.17, z0: B.z1 - 1.45 + k * 0.1, z1: B.z1 - 1.37 + k * 0.1}, y + 1.48, y + 1.7 + (k % 3) * 0.02)
+    put(cream, {x0: bd0().x1 + 0.2, x1: bd0().x1 + 0.34, z0: bd0().z1 + 0.5, z1: bd0().z1 + 0.58}, y, y + 0.03)
+    const dk = p.things.find(b => b.id === 'desk')!; put(darkM, {x0: dk.x0 + 0.1, x1: dk.x0 + 0.16, z0: dk.z0 + 0.12, z1: dk.z0 + 0.18}, y + dk.h, y + dk.h + 0.32); put(cream, {x0: dk.x0 + 0.04, x1: dk.x0 + 0.26, z0: dk.z0 + 0.06, z1: dk.z0 + 0.24}, y + dk.h + 0.3, y + dk.h + 0.42) }
+  // curtains at the three windows
+  for (const id of ['living', 'kitchen', 'room'] as const) { const q = R[id], zc = (q.z0 + q.z1) / 2; for (const sd of [-1, 1]) put(keep(std(id === 'room' ? club : '#b9a58a', {roughness: 0.98})), {x0: q.x0 + 0.02, x1: q.x0 + 0.07, z0: zc + sd * 0.95 - 0.22, z1: zc + sd * 0.95 + 0.22}, y + 0.85, y + 2.25) }
+
+  /* a window in the back wall of each room, lit from outside by day and from inside by night */
+  const glass = keep(std('#eef3f7', {emissive: new THREE.Color('#dfe9f2'), emissiveIntensity: 0.9, roughness: 0.3}))
+  for (const id of ['living', 'kitchen', 'room'] as const) { const q = R[id], zc = (q.z0 + q.z1) / 2; put(glass, {x0: q.x0 - 0.02, x1: q.x0 + 0.02, z0: zc - 0.7, z1: zc + 0.7}, y + 1.0, y + 2.1) }
+
+  const lights: THREE.PointLight[] = []
+  for (const id of ['living', 'kitchen', 'room'] as const) { const q = R[id], l = new THREE.PointLight('#ffe2bd', id === 'living' ? 26 : 16, 11, 1.7); l.position.set((q.x0 + q.x1) / 2, top - 0.5, (q.z0 + q.z1) / 2); scene.add(l); lights.push(l) }
+  const hl = new THREE.PointLight('#ffe2bd', 8, 6, 1.7); hl.position.set((R.hall.x0 + R.hall.x1) / 2, top - 0.5, p.door.z); scene.add(hl); lights.push(hl)
+  return {lights}
+}

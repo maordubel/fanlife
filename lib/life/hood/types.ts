@@ -23,6 +23,8 @@ export type HoodMeta = {
   places: HoodPlace[]
   people: HoodPerson[]
   jobs: HoodJob[]
+  /** the flat behind the front door (`places/home.ts`): absent, the door is a wall */
+  home?: import('./places/home').HomePlan
   /** the inside of the ground, beyond the gate (`places/stand.ts`): absent, the gate is a wall */
   stand?: import('./places/stand').StandPlan
   /** fixtures the renderer builds, so the level and the picture agree */

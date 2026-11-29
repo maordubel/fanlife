@@ -22,6 +22,8 @@ import type {MissionSpec} from '@/lib/life/rush/spec'
 import {bannedColour} from './colour'
 import {dressCity} from './city'
 import {dressStand} from './look/stand'
+import {dressHome} from './look/home'
+import {roomAt, roomLens, type RoomId} from '@/lib/life/hood/places/home'
 import {standHeight} from '@/lib/life/hood/places/stand'
 import {dressHood, type HoodDress, type TalkDir} from './hood'
 import {dressLife, type LifeDress} from './life'
@@ -235,6 +237,9 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
         z -= w + (rnd() < 0.2 ? 2 : 0.2)
       }
     }
+    // the home block is one building over the whole flat: a party wall between two blocks would stand in his living room
+    if (level.hood?.home) { const R = level.hood.home.rooms, z0 = R.room.z0 - 0.6, z1 = R.kitchen.z1 + 0.6, hit = blocks.filter(b => b.x < 0 && b.z + b.w / 2 > z0 && b.z - b.w / 2 < z1)
+      if (hit.length) { const lo = Math.min(z0, ...hit.map(b => b.z - b.w / 2)), hi = Math.max(z1, ...hit.map(b => b.z + b.w / 2)), one = hit[0]!; for (const b of hit) blocks.splice(blocks.indexOf(b), 1); blocks.push({...one, z: (lo + hi) / 2, w: hi - lo}) } }
     if (dusk) duskBlocks.push(...blocks)
     const facade = noiseTex('#ffffff', 22, [1, 1])
     const b = new THREE.InstancedMesh(box, keep(new THREE.MeshStandardMaterial({map: facade, roughness: 0.95})), blocks.length)
@@ -499,7 +504,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   if (dusk && level.place === 'street') { try { duskDress = dressDusk({scene, renderer, level, skin, lite, skyline, keep, rnd, glowTex, allowed: l => allowed(l, skin), banned: h => bannedColour(h, skin), sign: (a, b, c, w, h) => signTex(a, b, c, w, h), blocks: duskBlocks, facadeMats: duskFacades, clubId: spec.skin, onMirror: on => detail?.mirror(on)}) } catch { duskDress = null } }
   // the town's own pictures (rule life-flow-art): facades, the ground's plate, the skyline band; lazy and failing soft
   let flowDress: FlowDress | null = null
-  if (duskDress && level.hood) { const dd = duskDress; try { flowDress = dressFlow({scene, renderer, level, clubId: spec.skin, skinTown: skin.town, lite, keep, rnd: seeded(spec.seed ^ 0xf10a), banned: h => bannedColour(h, skin), replaces: () => [...mainFronts, ...dd.front], wallMat: duskFacades[0] ?? null, bowl, ground: dd.ground, blocks: duskBlocks, onFronts: l => dd.onFronts(l)}) } catch { flowDress = null } }
+  if (duskDress && level.hood) { const dd = duskDress; try { flowDress = dressFlow({hollow: level.hood.home ? {z0: level.hood.home.rooms.room.z0 - 0.3, z1: level.hood.home.rooms.kitchen.z1 + 0.3, top: level.hood.home.y + level.hood.home.ceiling + 0.12} : undefined, scene, renderer, level, clubId: spec.skin, skinTown: skin.town, lite, keep, rnd: seeded(spec.seed ^ 0xf10a), banned: h => bannedColour(h, skin), replaces: () => [...mainFronts, ...dd.front], wallMat: duskFacades[0] ?? null, bowl, ground: dd.ground, blocks: duskBlocks, onFronts: l => dd.onFronts(l)}) } catch { flowDress = null } }
 
   /* ───────────── cars ───────────── */
   type CarParts = {body: THREE.InstancedMesh; cab: THREE.InstancedMesh; wheel: THREE.InstancedMesh; head: THREE.InstancedMesh; tail: THREE.InstancedMesh; bar: THREE.InstancedMesh}
@@ -639,6 +644,9 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   let filmKid: THREE.Group | null = null
   const doorLights: THREE.PointLight[] = []
   const hoodDress: HoodDress | null = level.hood ? dressHood({lights: doorLights, scene, keep, level, skin, night, lite, banned: h => bannedColour(h, skin), tint, person: (L, id) => { const f = lookFig(L, {rank: 1, cast: id === 'dad' ? 'father' : id === 'kiosk' ? 'father_heavy' : id === 'neighbour' ? 'grandfather' : id === 'mate' ? 'teen' : undefined, scale: id === 'mate' ? 0.81 : undefined}); if (id) named.set(id, f); return f }, sign: (a, b, c, w, h) => signTex(a, b, c, w, h)}) : null
+  // the flat behind the front door (look/home.ts): part of the street's own scene
+  if (level.hood?.home) { try { dressHome({scene, plan: level.hood.home, skin, lite, keep, std, floor: (k, m) => ground(k, m), banned: h => bannedColour(h, skin)}) } catch { /* a flat that cannot be built leaves the door a wall */ } }
+  let homeRoom: RoomId | null = null, homeCorner = -1
   type Npc = {fig: THREE.Group; step: number; extra: THREE.Group[]; x: number; z: number}
   const npcs: Npc[] = []
   level.steps.forEach((st, i) => {
@@ -1307,7 +1315,15 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
       camPos.lerp(target, Math.min(dt * 5, 1)); cam.position.copy(camPos)
       camLook.lerp(tmp3.set(sim.x * 0.8, 1.2, sim.z - 14), Math.min(dt * 6, 1)); cam.lookAt(camLook)
       const fov = 58 + Math.min(sim.speed, 30) * 0.5; cam.fov += (fov - cam.fov) * Math.min(dt * 3, 1)
+    } else if (level.hood?.home && roomAt(level.hood.home, sim.x, sim.z)) {
+      // indoors: the room's own lens, high in its corner, turning to keep him in the picture; a doorway is a cut
+      const room = roomAt(level.hood.home, sim.x, sim.z)!, L = roomLens(level.hood.home, room, sim, room === homeRoom ? homeCorner : null), cut = room !== homeRoom || L.corner !== homeCorner
+      homeRoom = room; homeCorner = L.corner
+      if (cut) { camPos.set(L.x, L.y, L.z); camLook.set(sim.x, 1.0, sim.z); cam.fov = L.fov }
+      else { camPos.lerp(tmp.set(L.x, L.y, L.z), Math.min(1, dt * 4)); camLook.lerp(tmp3.set(sim.x, child ? 0.85 : 1.1, sim.z), Math.min(1, dt * 5)); cam.fov += (L.fov - cam.fov) * Math.min(1, dt * 4) }
+      cam.position.copy(camPos); cam.lookAt(camLook)
     } else if (view.cam === 'chase') {
+      homeRoom = null
       const back = dusk ? 6.4 + sp * 0.1 : 3.1 + sp * 0.1, high = dusk ? 3.5 : (child ? 1.55 : 1.85) + sp * 0.02, side = dusk ? 0.9 : 0.75
       const fx = Math.sin(heading), fz = Math.cos(heading)
       // over the right shoulder, behind the way he faces

@@ -13,3 +13,12 @@ The owner, 29.11.2026: a complete open world — the home, the school, the stadi
 9. **He stops a body's half-width short of the barrier**, and nothing built for the inside may show its unfinished side through the gate from the street.
 10. **No cube near a lens.** The far crowd's people are a tapered trunk, a round head and legs (56 triangles); backs show hair, faces show skin.
 11. Still to make here: a goal seen by age, matchday chapters ending inside, the stand as a named place on the map, its sound, far bodies for the front rows (rule 5). Then the home, the school and every screen in the hood's glass (Project doc `claude/life-open-world-plan-2026-11-29.md`).
+
+## The home (29.11.2026)
+
+12. **The flat is behind the front door, in the street's own scene** (`places/home.ts`, `look/home.ts`): hall, living room, kitchen behind a counter, his room behind a wall with a doorway. He walks in off the pavement.
+13. **Indoors each room has its own lens**, high in the corner FARTHEST from him, turning to keep him in the picture; a doorway is a cut, and a corner holds until another is clearly farther. Never over his shoulder (a wall is always in the way), never straight down.
+14. **A building with rooms in it is hollow up to their ceiling.** The town's painted fronts are boxes ten metres deep and a party wall between two of them stood in his living room (found with a ray, not by eye): the mass of any front over the flat starts above it (`hollow`), and the home block is one building.
+15. **Furniture is furniture**: legs, tops, backs, a made bed. And the small things are the story (owner, 29.11.2026: "the small details are what make a story whole and believable"): the scarf on the hook and Dad's coat, shoes on the mat, the paper on the table, cups and bread, the kettle, the calendar, the ball under the bed, yesterday's sock, the annuals on the shelf. Every round adds its details; a room of blocks is not finished.
+16. **He carries no bag** (owner, 29.11.2026). The boy's drawn look has a school bag as its own part (`Acc_backpack`): it is shown only when a body asks for one.
+17. Still to make here: the door itself (opening), Mum and the cat, the radio and the paper as things he can use, the morning after as a changed room (`home.ts` on branch claude/life-home-open has the logic), the cupboard screen opening from his cupboard, the sound of the rooms, and walking in by hand proven in a browser.

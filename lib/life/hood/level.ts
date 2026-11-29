@@ -10,6 +10,7 @@
  * The walkable world is the union of rects (`areas`); every mover is a function of time (`level.ts`). Club-agnostic:
  * the club arrives as its skin and its cast (first names only where the pack has them). No fact, date or score here.
  */
+import {homePlan} from './places/home'
 import {frontRows, standFloor, standPlan, walkwayCrowd} from './places/stand'
 import {look, rng, type Car, type Level, type Look, type Pickup, type Stander, type Step, type Walker} from '@/lib/life/rush/level'
 import {knownLook} from '@/lib/life/rush/call'
@@ -94,8 +95,10 @@ export function hoodLevel(club: HoodClub, seed: number): Level {
 
   for (const w of frontRows(plan, r)) standers.push({x: w.x, z: w.z, face: w.face, look: look(r, {kit: r() < 0.9, scarf: r() < 0.6}), role: 'fan'})
 
+  const flat = homePlan(door, walk)
+
   const meta: HoodMeta = {
-    stand: plan,
+    stand: plan, home: flat,
     people, door, kiosk, school, pitch, year: typeof club.born === 'number' ? club.born + HOOD.age - 2 : null,
     places: [
       {id: 'home', key: 'hood.place.home', x: door.x + 2, z: door.z, r: 14},
@@ -113,10 +116,10 @@ export function hoodLevel(club: HoodClub, seed: number): Level {
     bounds: {x0: -side, x1: side, z0: plan.walkway.z0, z1: 20}, crossings, cars, walkers, standers, patrols: [], targets: [], throwers: [], checks: [], voice: [],
     // no clock: the sim's own clock is a number it never reaches
     realSeconds: 1e7, timeScale: 1, length: L + 14,
-    areas: [{x0: -walk + 0.5, x1: walk - 0.5, z0: gateZ + 1, z1: 20}, ...standFloor(plan), ...crossings.map(z => ({x0: -side, x1: side, z0: z - sideW, z1: z + sideW}))],
+    areas: [{x0: -walk + 0.5, x1: walk - 0.5, z0: gateZ + 1, z1: 20}, ...standFloor(plan), ...flat.floor, ...crossings.map(z => ({x0: -side, x1: side, z0: z - sideW, z1: z + sideW}))],
     steps, pickups, rings: [], noises: [], escort: null, side, kids: false, favours: [], surges: [], grip: 1, rooms: [],
     // the kiosk is a box on the pavement: nobody walks through it
-    blocks: [{x0: kiosk.x - 0.9, x1: kiosk.x + 0.9, z0: kz - 1.3, z1: kz + 1.3, kind: 'kiosk', h: 2.4}],
+    blocks: [{x0: kiosk.x - 0.9, x1: kiosk.x + 0.9, z0: kz - 1.3, z1: kz + 1.3, kind: 'kiosk', h: 2.4}, ...flat.things.map(b => ({x0: b.x0, x1: b.x1, z0: b.z0, z1: b.z1, kind: 'home', h: b.h}))],
     trips: [], pace: 0.8, searches: [], creaks: [], house: null, hood: meta,
   }
 }
