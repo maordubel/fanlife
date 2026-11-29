@@ -38,6 +38,7 @@ import {clockAfter, clockForMission, clockLabel, dayPart, FIRST_CLOCK, wrapDay} 
 import {soundScene} from '@/lib/life/hood/soundScene'
 import {resumeLine} from '@/lib/life/hood/resume'
 import {streetLine, type StreetWho} from '@/lib/life/hood/streetTalk'
+import {atBarrier, pitchCentre} from '@/lib/life/hood/places/stand'
 import {filmAfter, filmCues, filmFrame, filmLength, filmWith, type FilmFrame, type FilmId, type FilmWorld} from '@/lib/life/hood/film'
 import {buyShirt, cupboardOf, type KeepSource, type Stub} from '@/lib/life/hood/cupboard'
 import {slipKey, slipOf} from '@/lib/life/hood/slip'
@@ -252,6 +253,12 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   const playFilm = useCallback((id: FilmId, then: (() => void) | null) => {
     const run = runRef.current!, who = level.hood!.people.find(q => q.id === filmWith(id))
     if (reducedRef.current || !who) { then?.(); return }
+    // inside the ground the picture looks at the pitch, and whoever is in it stands beside him at the barrier
+    const st = level.hood!.stand
+    if (id === 'kick-off' && st) {
+      filmRef.current = {id, t: 0, world: {hero: {x: run.sim.x, z: run.sim.z}, who: {x: run.sim.x + 0.62, z: run.sim.z}, toward: pitchCentre(st), tall: window.innerWidth < window.innerHeight * 0.8, small: playRef.current.state.age < 12}, shot: -1, cues: filmCues(id), frame: null}
+      afterFilm.current = then; go({t: 'film'}); return
+    }
     // a scene between two people is played where the other one stands: beside him if he is already there, else a step
     // out from that person toward the open street (a film lived again from the cupboard starts wherever he is)
     const here = {x: run.sim.x, z: run.sim.z}, far = Math.hypot(here.x - who.x, here.z - who.z)
@@ -511,6 +518,9 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       } else acc = 0
       if (playing && tick % 15 === 0) setFeelHud(feelHud(feelRef.current, run))
       // the sound of where he is: the street's air by the hour, the ground's crowd growing as he nears it, his own steps
+      // kick-off: the first time he reaches the barrier on a matchday (once a matchday; the flag is the day)
+      { const sp = level.hood?.stand, ps = playRef.current.state, key = `w${ps.week}d${ps.day}`
+        if (sp && fno % 10 === 0 && scr === 'playing' && ps.day === 6 && ps.flags['stand:kick-off'] !== key && atBarrier(sp, sim.x, sim.z)) { setPlay({...playRef.current, state: {...ps, flags: {...ps.flags, 'stand:kick-off': key}}}); playFilm('kick-off', null) } }
       const snd = soundOn.current ? soundRef.current : null
       if (snd && fno % 20 === 0) {
         const g = level.goal, sc = soundScene({clock: clockRef.current, toGround: Math.hypot(sim.x - g.x, sim.z - g.z), matchday: playRef.current.state.day === 6, speed: sim.speed, sprinting: sim.sprinting, covered: isFull(scr) || isCrane(scr), talking: scr === 'dialogue'})
