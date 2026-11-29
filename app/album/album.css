@@ -281,8 +281,8 @@
  font-family:var(--mag-condensed);font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:.7rem;pointer-events:none;mix-blend-mode:multiply;animation:alb-stampin .4s cubic-bezier(.2,1.6,.4,1) both}
 .alb-page-stamp b{font-family:var(--mag-display);font-weight:400;font-size:1.5rem;letter-spacing:.02em}
 .alb-tab{display:inline-flex;align-items:center;gap:.4rem;position:relative;overflow:hidden}
-.alb-tab::after{content:'';position:absolute;inset-inline:0;inset-block-end:0;block-size:3px;background:var(--club-primary);transform-origin:left;transform:scaleX(var(--p,0))}
-.alb-tab-dot{flex:none;inline-size:.7rem;block-size:.7rem;border-radius:50%;background:var(--club-primary);box-shadow:0 0 0 2px var(--mag-paper)}
+.alb-tab::after{content:'';position:absolute;inset-inline:0;inset-block-end:0;block-size:3px;background:var(--mag-green);transform-origin:left;transform:scaleX(var(--p,0))}
+.alb-tab-dot{display:none}
 .alb-tab-swaps .alb-tab-dot{display:none}
 .alb-loose{display:grid;gap:.6rem;margin:0;padding:.8rem;border-radius:.6rem;background:color-mix(in srgb,var(--mag-paper) 10%,transparent);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--mag-paper) 25%,transparent);color:var(--mag-paper)}
 .alb-loose header{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
