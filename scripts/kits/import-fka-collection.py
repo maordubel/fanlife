@@ -24,7 +24,7 @@ DATE = '2026-11-28'
 club, prefix, name = sys.argv[1:4]
 # --bw-suspect: a club whose colours are not black/white/grey — an old picture that shows only those is a black-and-white photograph
 BW = '--bw-suspect' in sys.argv[4:]
-GREYS = {'white', 'black', 'gray', 'grey', 'silver', 'brown'}
+GREYS = {'white', 'off-white', 'black', 'gray', 'grey', 'silver', 'brown'}
 rows = json.load(open(f'research-staging/kits-fka/{club}.json', encoding='utf-8'))
 PATH = re.compile(r'^/(?P<slug>.+?)-(?P<season>\d{4}(?:-\d{2,4})?)-(?P<type>[a-z0-9-]+?)-kit-(?P<id>\d+)/?$')
 SKIP_TYPE = re.compile(r'^(gk|goalkeeper|pre-?season|training|warm|concept|fan|prototype|leaked)', re.I)

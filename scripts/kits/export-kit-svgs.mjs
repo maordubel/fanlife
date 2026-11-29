@@ -30,7 +30,7 @@ for(const k of data.kits){
   const own=OWNER[k.id],svg=(own?`<svg viewBox="0 20 340 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}"><image href="${RESOLVE_SRC(own.art)}" x="0" y="20" width="340" height="300" preserveAspectRatio="xMidYMid meet"/></svg>`:kitSVG({...k,crest:shirtCrest},label))
     .replace('<svg ','<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"'+tags+' ')
     .replace(/<g data-layer="([a-z-]+)"/g,'<g id="layer-$1" inkscape:groupmode="layer" inkscape:label="$1" data-layer="$1"').replace(/(<svg [^>]*>)/,`$1<title>${label.replace(/[&<>]/g,'')}${k.sponsor?' · '+String(k.sponsor).replace(/[&<>]/g,''):''}</title>`)
-  index.push({id:k.id,season:k.season,type:k.type,design:k.shirt.design,maker:k.maker??null,sponsor:k.sponsor??null,origin:k.origin,readUnsure:!!k.readUnsure,crest:!!(shirtCrest||k.shirt.artwork?.crestSrc),...(own?{ownerArt:true}:{}),...(k.sourceUrl?{reference:k.sourceUrl}:{}),...(k.assetSources&&Object.keys(k.assetSources).length?{assetSources:k.assetSources}:{})})
+  index.push({id:k.id,season:k.season,type:k.type,design:k.shirt.design,maker:k.maker??null,sponsor:k.sponsor??null,origin:k.origin,readUnsure:!!k.readUnsure,crest:!!(shirtCrest||k.shirt.artwork?.crestSrc),...(own?{ownerArt:true}:{}),...(k.sourceUrl?{reference:k.sourceUrl}:{}),...(k.photo?{image:k.photo}:{}),...(k.assetSources&&Object.keys(k.assetSources).length?{assetSources:k.assetSources}:{})})
   writeFileSync(`public/club-kits/${club}/svg/${k.id}.svg`,svg);n++
 }
 writeFileSync(`public/club-kits/${club}/svg/index.json`,JSON.stringify({club,count:n,kits:index})+'\n')

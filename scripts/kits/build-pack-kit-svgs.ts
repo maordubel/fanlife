@@ -41,6 +41,12 @@ function design(raw:unknown):string{
  return DESIGNS.has(s)?s:'plain'
 }
 const words=(raw:unknown):string[]=>String(raw||'').toLowerCase().split(/[\/,&+]| and /).map(w=>w.trim()).filter(w=>!!INK[w])
+/** A daily-collected kit (Wikipedia kit template) names its colours as hex only: the nearest named ink, so it is drawn like any other (29.11.2026). */
+const nearestInk=(hex:string):string|null=>{const m=/^#?([0-9a-f]{6})$/i.exec(hex||'');if(!m)return null;const n=parseInt(m[1]!,16),rgb=[n>>16,(n>>8)&255,n&255]
+ let best:string|null=null,dist=Infinity
+ for(const [w,h] of Object.entries(INK)){if(!h||w.includes(' '))continue;const k=parseInt(h.slice(1),16),d=[k>>16,(k>>8)&255,k&255].reduce((a,c,i)=>a+(c-rgb[i]!)**2,0);if(d<dist){dist=d;best=w}}
+ return best}
+const wikiColours=(wk:Record<string,unknown>|undefined):string[]=>wk?[...new Set([wk.body,wk.left,wk.right].map(h=>nearestInk(String(h??''))).filter((w):w is string=>!!w))]:[]
 /** The club's crest file is today's crest: a shirt older than this season prints none rather than a crest of the wrong era (rule 25, 28.11.2026). */
 const CREST_FROM:Record<string,string>={fenerbahce:'2000/01','partizan-belgrade':'2000/01'}
 const real=(v:unknown)=>typeof v==='string'&&v.trim()&&!/^(-|none|unbranded|unknown|n\/a|in-?house|in house|own|homemade|maroc)$/i.test(v.trim())?v.trim():null
@@ -68,7 +74,8 @@ async function main(){
    if(visibleIds&&!visibleIds.has(f.id))continue
    const v=f.value as unknown as Record<string,any>,season=String(v.season||''),type=String(v.type||'home')
    if(!season||(!visibleIds&&have.has(`${season}|${type}`))||ids.has(String(f.id).split(':').pop()!.replace(/[^a-z0-9_-]/gi,'-')))continue
-   const cols=words(v.construction?.colors??v.colors??v.colours??v.shirt?.colours)
+   const named=words(v.construction?.colors??v.colors??v.colours??v.shirt?.colours)
+   const cols=named.length?named:wikiColours(v.wikiKit)
    if(!cols.length){noColour++;continue}
    have.add(`${season}|${type}`)
    const sh=v.shorts&&words(v.shorts.colour)[0],so=v.socks&&words(v.socks.colour)[0]
@@ -84,6 +91,11 @@ async function main(){
   const fixes=(JSON.parse(readFileSync('content/manual/kit-owner-corrections.json','utf8')) as Record<string,Record<string,Record<string,unknown>>>)[club]??{}
   for(const k of kits){const fx=fixes[String(k.id)];if(fx)Object.assign(k,fx,{ownerCorrected:true})}
   if(CREST_FROM[club])for(const k of archive.kits)k.crestOmitted=String(k.season)<CREST_FROM[club]!
+  // 29.11.2026 — the source's own photograph of the shirt (Football Kit Archive), saved as photos/fka-<id>.webp: the card shows it beside the drawing
+  const fkaWave=`club-packs/${club}/wave-kit-archive-fka-2026-11-28.json`,bySeason=new Map<string,string>()
+  if(existsSync(fkaWave))for(const r of (JSON.parse(readFileSync(fkaWave,'utf8')) as {kits:{value:Record<string,string>}[]}).kits){const m=/-kit-(\d+)\/?$/.exec(r.value.reference??'');const key=`${r.value.season}|${String(r.value.type).toLowerCase()}`;if(m&&!bySeason.has(key))bySeason.set(key,m[1]!)}
+  for(const k of kits){const ref=String(k.sourceUrl??k.reference??''),n=/-kit-(\d+)\/?$/.exec(ref)?.[1]??/-fka-(\d+)$/.exec(String(k.id))?.[1]??bySeason.get(`${k.season}|${String(k.type).toLowerCase()}`)
+   const f=n&&`/club-kits/${club}/photos/fka-${n}.webp`;if(f&&existsSync('public'+f))k.photo=f}
   if(visibleIds&&kits.length!==visibleIds.size)throw new Error(`${club}: ${visibleIds.size-kits.length} visible kits need documented artwork`)
   const file=`content/generated/kit-svgs/${club}.json`
   writeFileSync(file,JSON.stringify({club,kits})+'\n')

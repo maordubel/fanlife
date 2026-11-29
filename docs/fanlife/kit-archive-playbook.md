@@ -42,3 +42,8 @@ Hapoel Petah Tikva, Olympiacos, Panathinaikos, Zrinjski Mostar (Hapoel TA = THE 
 - **Supply tables**: `content/manual/kit-supply-tables.json` (each club's Wikipedia "Kit manufacturers and shirt sponsors"). `withKitSupply` fills maker/sponsor at load time for every feature; `scripts/kits/fill-from-supply-table.py` fills the drawn archives. Never over a named value, never before 1975/76 (no maker marks on shirts then). AEK's Commons-only drawings stay maker-less by its own rule (tests/clubs/aek-kits.test.ts).
 - **Draw**: `npm run kits:svgs -- --club <club>` then `node scripts/kits/export-kit-icons.mjs <club> content/generated/kit-svgs/<club>.json`. Fenerbahçe and Partizan print today's crest only from 2000/01 (`CREST_FROM` in build-pack-kit-svgs.ts).
 - **Photos**: not stored this round — the picture host is unreachable from the build sandbox; FKA images need the owner's Downloads folder (playbook steps 3–4).
+
+## Photos round 29.11.2026
+- The club's FKA page already lists every kit with a `-small` thumbnail; the full picture is the same path without `-small`. One page request per club + the pictures (no per-kit page loads, no rate limit hit): ~1,100 pictures in ~40 minutes.
+- In the owner's Chrome the pictures are zipped (`fka-photos-<club>.zip`, store-only zip written in the page) into Downloads; staged through the device bridge; `python3 scripts/kits/ingest-fka-photos.py <club> <zip>` → `public/club-kits/<club>/photos/fka-<id>.webp` (640 px, q80).
+- `npm run kits:svgs` links each photo to its drawing (index `image`, by the kit's FKA reference, its `-fka-<id>` id, or the FKA wave's first kit of that season/type); the archive card shows the real shirt.
