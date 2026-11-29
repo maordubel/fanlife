@@ -51,3 +51,21 @@ class DarkClubSun(unittest.TestCase):
         from studio.docu import press
         self.assertIn('border:18px solid #1F1F1F', press.disc_css('#1F1F1F', '#F3EAD8'))
         self.assertEqual(press.disc_css('#0B7A3E', '#F3EAD8'), 'background:#0B7A3E')
+
+
+class DarkClubGround(unittest.TestCase):
+    """Partizan's album photographs and terrace printed black (29.11): a multiplied photograph sits on paper for a dark club."""
+
+    def test_ground(self):
+        from studio.docu import press
+        self.assertEqual(press.ground('#1F1F1F', '#F3EAD8'), '#F3EAD8')
+        self.assertEqual(press.ground('#1E5BC6', '#F3EAD8'), '#1E5BC6')
+
+    def test_scenes_use_paper_ground(self):
+        from studio.docu import press
+        files = {k: f'{k}.webp' for k in ('paper', 'crowd', 'faithful', 'ground', 'celebrate', 'striker', 'keeper',
+                                          'photo-duel', 'prop-trophy')}
+        for sc in ('duotone', 'album', 'paste'):
+            html, _ = press.scene('c1', {'files': files, 'scene': sc, 'photo': 'photo-duel', 'prop': 'prop-trophy'},
+                                  0.0, 6.0, '#14110D', '#1F1F1F', '#F3EAD8')
+            self.assertIn('background:#F3EAD8', html, sc)
