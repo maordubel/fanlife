@@ -14,6 +14,7 @@ export type HudProps = {
   w: W; refs: HudRefs; hidden: boolean; touch: boolean; cam: 'chase' | 'eyes'; sprintOn: boolean; ghost: boolean; onCoachOk: () => void
   kicker: string; objective: string; free: boolean; hasTarget: boolean
   place: string | null; banner: Banner | null; near: string | null; cash: number
+  /** the album's page of the season he is living: how many of its men he has (the hunt, said on the glass) */ album?: {season: string; n: number; all: number; whole: boolean} | null; onAlbum?: () => void
   stickAt: {x: number; y: number; dx: number; dy: number} | null
   onMap: () => void; onPause: () => void; onBag: () => void; onCam: () => void; onTalk: () => void; onSprint: (on: boolean) => void
   stick: {down: (e: RPE<HTMLDivElement>) => void; move: (e: RPE<HTMLDivElement>) => void; up: (e: RPE<HTMLDivElement>) => void}
@@ -43,6 +44,7 @@ export function Hud(p: HudProps) {
       <div className={css.lgChips2}>
         <span className={css.lgGlass + ' ' + css.lgPill} aria-label={w('hood.hud.time')}><Icon n="pin" /><b ref={refs.clock} style={{fontWeight: 400}}>17:40</b></span>
         <span className={css.lgGlass + ' ' + css.lgPill} aria-label={w('hood.hud.cash')}><Icon n="coin" />{p.cash}</span>
+        {p.album && p.onAlbum && <button type="button" className={css.lgGlass + ' ' + css.lgPill + ' ' + css.lgAlbumChip} data-whole={p.album.whole} aria-label={w('hood.album.chip', {season: p.album.season, n: String(p.album.n), all: String(p.album.all)})} onClick={p.onAlbum} data-life="hood-album-chip"><Icon n="album" /><b>{p.album.season}</b>{w('hood.album.count', {n: String(p.album.n), all: String(p.album.all)})}</button>}
         {typeof p.heart === 'number' && <span className={css.lgGlass + ' ' + css.lgPill + ' ' + css.lgHeart} aria-label={w('feel.heart.label')} title={w('feel.heart.label')}><i aria-hidden="true" style={{inlineSize: `${Math.max(4, p.heart)}%`}} /><b>{w('feel.heart')}</b>{p.heart}</span>}
       </div>
       {p.feel && (p.feel.clock || p.feel.promises.length > 0 || p.feel.watch || p.feel.carry || p.feel.find) && (

@@ -1,0 +1,10 @@
+# LIFE · the album, a page to a season (29.11.2026)
+
+The owner: the stickers and the album need standing, and the player has to UNDERSTAND that he is to search and fill it — "by seasons, by the relevant years". The screenplay's F06 and F07 (the first envelope, the swap that fills a page) are this album.
+
+1. **A page is a season he has lived** (`lib/life/hood/album.ts`), from the year the game opens (six years old) to the year he has reached. Its frames are the men who wore the shirt that season (THE ALBUM's own wing of the club, `from`–`to`), numbered, in the order they came. A season with no man on file has no page; a club with no birth year has one page of them all. Nothing is invented.
+2. **One sticker, all his seasons.** A man found is pasted on every page he played in.
+3. **The hunt is said on the glass.** The HUD carries the page of the season he is living (`1987–88 · 2 / 5`, a thumb's target, it opens the album). The card on the glass when a sticker is found says the page and the count (`Pasted in · 1987–88 · 3 of 5`). The street gives this season's men first (`things.ts → cardFound`).
+4. **The album opens on the glass** (`AlbumScreen.tsx`, screen `album`): the season's real shirt at the head of the page, empty numbered frames for the men still out, a bar, and "where to look this week" (the pavements, the swap wall, in the light). It opens from the HUD, from the bag and from his desk at school. Phone: one page, two buttons to turn it (no sliding strip). Desktop: the seasons down the side, the page beside them.
+5. **A new sticker goes in with a press** the next time the album is open, and the album opens on its page. **A page made whole is said out loud** (a stamp on the page, a banner, the sound) and stays whole.
+6. Still to make: doubles and the three-way swap of F07 (who is missing what), the kiosk's packet for pocket money, the page whole as a keep with the mate's line and a shared photograph, the album on the living-room table, more men per season where the wing is thin (Olympiacos has three to seven a season on file).

@@ -1,0 +1,56 @@
+/**
+ * LIFE · the hood — the sticker album, a page to a season of his life (owner, 29.11.2026: "by seasons, by the relevant
+ * years"; "a real understanding that he has to search and fill the album"). Pure.
+ *
+ * A page is a season he has lived (from the year the game opens, six years old, to the year he has reached). Its frames
+ * are the men who wore the shirt that season (`CardThing.from`–`to`, THE ALBUM's own wing of the club), each frame
+ * numbered, in the order they came to the club. A man found is pasted on EVERY page he played in: one sticker, all his
+ * seasons. The page says how many are still out, and the page of the season he is living is the one the street feeds
+ * (`things.ts → cardFound` takes this year's men first). A page with every frame filled is whole, and stays whole.
+ * Nothing is invented: a season with no man on file has no page; a club with no birth year has one page of them all.
+ */
+import type {CardThing, HoodThings, KitThing} from './things'
+import {kitOfYear} from './things'
+
+export const ALBUM_FROM_AGE = 6
+export type AlbumSlot = {no: number; card: CardThing; got: boolean}
+export type AlbumPage = {/** the year the season began; null: the one page of a club with no years */ year: number | null; season: string; kit: KitThing | null; slots: AlbumSlot[]; got: number; all: number; whole: boolean; /** the season he is living now */ now: boolean}
+
+export const seasonLabel = (year: number) => `${year}–${String((year + 1) % 100).padStart(2, '0')}`
+
+export function albumPages(things: HoodThings | null | undefined, born: number | null | undefined, age: number, have: readonly string[]): AlbumPage[] {
+  const cards = things?.cards ?? [], held = new Set(have)
+  if (!cards.length) return []
+  const order = (a: CardThing, b: CardThing) => a.from - b.from || a.name.localeCompare(b.name) || a.id.localeCompare(b.id)
+  const page = (year: number | null, season: string, men: CardThing[], now: boolean): AlbumPage => {
+    const slots = [...men].sort(order).map((card, i) => ({no: i + 1, card, got: held.has(card.id)})), got = slots.filter(s => s.got).length
+    return {year, season, kit: year === null ? null : kitOfYear(things, year), slots, got, all: slots.length, whole: slots.length > 0 && got === slots.length, now}
+  }
+  if (typeof born !== 'number') return [page(null, '', cards, true)]
+  const out: AlbumPage[] = [], last = born + Math.max(ALBUM_FROM_AGE, age)
+  for (let y = born + ALBUM_FROM_AGE; y <= last; y++) { const men = cards.filter(c => c.from <= y && c.to >= y); if (men.length) out.push(page(y, seasonLabel(y), men, y === last)) }
+  // (the year he has reached may have no man on file: then the newest page he has is the one that is "now")
+  if (out.length && !out.some(p => p.now)) out[out.length - 1] = {...out[out.length - 1]!, now: true}
+  return out
+}
+
+export const pageNow = (pages: readonly AlbumPage[]): AlbumPage | null => pages.find(p => p.now) ?? pages[pages.length - 1] ?? null
+/** the page a man is shown on when he is found: the season being lived if he played in it, else the nearest of his pages to it */
+export function pageOfCard(pages: readonly AlbumPage[], id: string): AlbumPage | null {
+  const mine = pages.filter(p => p.slots.some(s => s.card.id === id)), now = pageNow(pages)
+  if (!mine.length) return null
+  if (now && mine.includes(now)) return now
+  const y = now?.year ?? 0
+  return [...mine].sort((a, b) => Math.abs((a.year ?? 0) - y) - Math.abs((b.year ?? 0) - y))[0]!
+}
+/** the album as one line of numbers: men found of the men his pages hold, and whole pages */
+export function albumCount(pages: readonly AlbumPage[]): {got: number; all: number; whole: number; pages: number} {
+  const all = new Set<string>(), got = new Set<string>()
+  for (const p of pages) for (const s of p.slots) { all.add(s.card.id); if (s.got) got.add(s.card.id) }
+  return {got: got.size, all: all.size, whole: pages.filter(p => p.whole).length, pages: pages.length}
+}
+/** the pages a new sticker has just made whole (he had `before`, now has `before` + `id`) */
+export function madeWhole(things: HoodThings | null | undefined, born: number | null | undefined, age: number, before: readonly string[], id: string): AlbumPage[] {
+  const was = new Set(albumPages(things, born, age, before).filter(p => p.whole).map(p => p.year))
+  return albumPages(things, born, age, [...before, id]).filter(p => p.whole && !was.has(p.year))
+}

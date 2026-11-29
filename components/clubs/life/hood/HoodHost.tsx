@@ -55,6 +55,8 @@ import {Cupboard} from './Cupboard'
 import {Slip} from './Slip'
 import {echoFor, momentOf, MOMENTS} from '@/lib/life/hood/story/moments'
 import {cardFound, cardsHeld, kitOfYear, yearOf, type CardThing} from '@/lib/life/hood/things'
+import {albumPages, madeWhole, pageNow, pageOfCard} from '@/lib/life/hood/album'
+import {AlbumScreen} from './AlbumScreen'
 import {LifeSound} from '../sound'
 import css from './hood.module.css'
 
@@ -131,6 +133,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       rooms.push({inside: (x, z) => schoolRoomAt(y, x, z) === 'class', door: {x: y.classDoor.x, z: (K.z0 + K.z1) / 2}}) }
     if (h?.stand) { const st = h.stand; rooms.push({inside: (x, z) => inStand(st, x, z), door: {x: 0, z: st.wallZ + 2.2}}) }
     return {walk: HOOD.walk - 0.5, crossings: level.crossings, sideW: HOOD.sideW, rooms} }, [level])
+  const freshRef = useRef<string[]>([])
   const steerRef = useRef<SteerFrame | null>(null), wayRef = useRef<{x: number; z: number} | null>(null)
   const goalAt = useRef<{of: string; t: number} | null>(null), kicked = useRef(-1e9), [filmNight, setFilmNight] = useState<{date: string; line: string} | null>(null)
   const cardsRef = useRef<string[]>([]), [cards, setCards] = useState<string[]>([]), [found, setFound] = useState<CardThing | null>(null), foundT = useRef(0)
@@ -271,17 +274,24 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
    * Nothing here moves him; it only opens what his own last step asked for.
    */
   /** a film moment opens in the street where he stands (film.ts); `then` runs when it is over or skipped. Never with reduced motion: the cards say it. */
+  /** a sticker goes into the album: the card on the glass says which page, a page made whole is said out loud, and the album opens on it next time */
+  const paste = (card: CardThing) => {
+    const st = playRef.current.state, whole = madeWhole(club.things, club.born, st.age, cardsRef.current, card.id)
+    cardsRef.current = [...cardsRef.current, card.id]; setCards(cardsRef.current); freshRef.current = [...freshRef.current, card.id]
+    setFound(card); cue('envelope-tear')
+    window.clearTimeout(foundT.current); foundT.current = window.setTimeout(() => setFound(null), 5200)
+    if (whole.length) window.setTimeout(() => { cue('stamp-new'); showBanner('major', hoodWord('hood.album.pagewhole'), hoodWord('hood.album.pagewhole.sub', {season: whole[0]!.season || hoodWord('hood.album.all')})) }, 1500)
+  }
   const actOn = (u: HomeUse | SchoolUse) => {
     const st = playRef.current.state
     // the school (places/school.ts): his desk, the wall where the stickers change hands, the bell by the door
-    if (u === 'desk') { if (deskIsHis(st.age)) go({t: 'open', to: 'bag'}); else showBanner('major', hoodWord('hood.school.desk.old'), hoodWord('hood.school.desk.old.sub')); return }
+    if (u === 'desk') { if (deskIsHis(st.age)) go({t: 'open', to: club.things?.cards.length ? 'album' : 'bag'}); else showBanner('major', hoodWord('hood.school.desk.old'), hoodWord('hood.school.desk.old.sub')); return }
     if (u === 'bell') { cue('schoolbell'); showBanner('minor', hoodWord('hood.school.bell'), hoodWord('hood.school.bell.sub')); return }
     if (u === 'swap') {
       const sw = swapState({age: st.age, week: st.week, flags: st.flags})
       const card = sw === 'open' ? cardFound(club.things, yearOf(club.born, st.age), cardsRef.current) : null
       if (!card) { showBanner(sw === 'grown' ? 'major' : 'minor', hoodWord('hood.school.swap'), hoodWord(sw === 'grown' ? 'hood.school.swap.grown' : sw === 'done' ? 'hood.school.swap.done' : 'hood.school.swap.all')); return }
-      cardsRef.current = [...cardsRef.current, card.id]; setCards(cardsRef.current); setFound(card); cue('envelope-tear')
-      window.clearTimeout(foundT.current); foundT.current = window.setTimeout(() => setFound(null), 4200)
+      paste(card)
       setPlay({...playRef.current, state: {...st, flags: {...st.flags, [SWAP_FLAG]: swapKey(st.week)}}})
       window.setTimeout(persist, 0); return
     }
@@ -384,8 +394,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
         // a sticker in the street is a man who wore the shirt in the year this life has reached (THE ALBUM's own stickers)
         const card = e.kind === 'sticker' ? cardFound(club.things, yearOf(club.born, playRef.current.state.age), cardsRef.current) : null
         if (card) {
-          cardsRef.current = [...cardsRef.current, card.id]; setCards(cardsRef.current); setFound(card); cue('envelope-tear')
-          window.clearTimeout(foundT.current); foundT.current = window.setTimeout(() => setFound(null), 4200); persist()
+          paste(card); persist()
         } else { showBanner('minor', w(`story.item.${e.kind}`)); cue(e.kind === 'coin' ? 'coin' : 'pickup') }
       }
       else if (e.k === 'hit') showBanner('minor', w('hood.ev.hit'))
@@ -731,6 +740,12 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   // the HUD names what is in front of him: the step of the open mission, or the PERSON who has something for him.
   // Never the next mission's title: he reaches it by walking up and talking (streetTalk.ts), not off a list.
   const focus = play.plan ? null : focusOf(play)
+  // the album: a page to a season of his life, the page of the season he is living on the glass (album.ts)
+  const album = useMemo(() => albumPages(club.things, club.born, play.state.age, cards), [club.things, club.born, play.state.age, cards])
+  const albumNow = pageNow(album)
+  const albumWhere = (() => { if (!albumNow || albumNow.whole && album.every(p => p.whole)) return []
+    const out = sl.free.filter(i => !run.sim.got[i]).length, sw = swapState({age: play.state.age, week: play.state.week, flags: play.state.flags})
+    return [out > 1 ? w('hood.album.where.street', {n: String(out)}) : out === 1 ? w('hood.album.where.street.one') : w('hood.album.where.street.none'), ...(sw === 'open' ? [w('hood.album.where.swap')] : sw === 'done' ? [w('hood.album.where.swap.done')] : []), w('hood.album.where.feed')] })()
   const openId = play.plan?.split('/')[0] ?? null, openNight = nightOf(openId)
   const stageWord = w(`story.stage.${stageOfAge(play.state.age)}`)
   const kicker = active ? (openNight ? nightLine(openNight) : w('story.active.kicker', {title: w(job!.titleKey), n: String(objIx - job!.from + 1), m: String(job!.steps)}))
@@ -839,12 +854,13 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
         onMap={() => go({t: 'open', to: 'map'})} onPause={() => { persist(); go({t: 'open', to: 'pause'}) }} onBag={() => go({t: 'open', to: 'bag'})} onCam={() => setCam(c => c === 'chase' ? 'eyes' : 'chase')}
         onTalk={() => { act.current = true }} onSprint={setSprintOn}
         feel={play.plan ? feelHudV : null} voice={voice} heart={heartOf(play.state)}
+        album={albumNow ? {season: albumNow.season || w('hood.album.all'), n: albumNow.got, all: albumNow.all, whole: albumNow.whole} : null} onAlbum={() => go({t: 'open', to: 'album'})}
         stick={{down: onStickDown, move: onStickMove, up: onStickUp}}
       />
       {found && screen === 'playing' && (
         <div className={css.lgFound + ' z-[40]'} role="status" key={found.id} data-life="hood-card">
           <span className={css.lgFoundCard}>{found.src ? <img src={found.src} alt="" decoding="async" /> : found.kit ? <img src={found.kit} alt="" data-kit="true" decoding="async" /> : null}</span>
-          <span className={css.lgFoundText}><small>{w('hood.card.found')}</small><b>{found.name}</b><i>{found.code}{found.code ? ' · ' : ''}{w('hood.card.years', {from: String(found.from), to: String(found.to)})}</i></span>
+          <span className={css.lgFoundText}><small>{w('hood.card.found')}</small><b>{found.name}</b><i>{(() => { const pg = pageOfCard(album, found.id); return pg ? w('hood.album.pasted', {season: pg.season || w('hood.album.all'), n: String(pg.got), all: String(pg.all)}) : `${found.code}${found.code ? ' · ' : ''}${w('hood.card.years', {from: String(found.from), to: String(found.to)})}` })()}</i></span>
         </div>
       )}
       {screen === 'title' && <Title w={w} mark={mark} crest={club.things?.crest ?? null} club={club.skin.name} clubHref={clubHref} hasSave={shell.hasSave} saveName={savedName} onContinue={doContinue} onNew={() => go({t: 'new'})} onSettings={() => go({t: 'open', to: 'settings'})} />}
@@ -857,7 +873,8 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       {screen === 'settings' && <Settings w={w} s={settings} quality={qualityEff} onChange={changeSettings} onBack={() => go({t: 'back'})} />}
       {screen === 'help' && <Help w={w} onBack={() => go({t: 'back'})} />}
       {screen === 'map' && <MapScreen clock={clockLabel(clockRef.current)} w={w} run={run} waypoint={waypoint} wayLabel={wayName} accent={accent} mapKey={mapKey} reduced={reducedEff} givers={giverMarks} aerial={aerial} onWaypoint={id => { setWaypoint(id); waypointRef.current = id; persist() }} onClose={() => go({t: 'back'})} onTab={() => go({t: 'open', to: 'bag'})} />}
-      {screen === 'bag' && <BagScreen w={w} items={bagOf({batteries: 0, dadsScarf: false}, wear, {keeps: play.state.keeps, carried: carried(run, sl, play)}).map(i => ({...i, art: (i.id === 'keep:shirt' ? shirt?.src : null) ?? workerProp(i.id), ...(i.id === 'keep:shirt' && shirt ? {note: w('hood.bag.shirt', {season: shirt.season})} : {})}))} cards={cardsHeld(club.things, cards)} cardsAll={club.things?.cards.length ?? 0} accent={accent} second={accentFor({...club.skin, p: club.skin.s, s: club.skin.p}).accent} onWear={v => { setWear(v); wearRef.current = v; persist() }} onClose={() => go({t: 'back'})} onTab={() => go({t: 'open', to: 'map'})} onCupboard={() => go({t: 'open', to: 'cupboard'})} />}
+      {screen === 'album' && <AlbumScreen w={w} pages={album} crest={club.things?.crest ?? null} fresh={freshRef.current} where={albumWhere} onSeen={() => { freshRef.current = [] }} onClose={() => go({t: 'back'})} />}
+      {screen === 'bag' && <BagScreen onAlbum={club.things?.cards.length ? () => go({t: 'open', to: 'album'}) : undefined} w={w} items={bagOf({batteries: 0, dadsScarf: false}, wear, {keeps: play.state.keeps, carried: carried(run, sl, play)}).map(i => ({...i, art: (i.id === 'keep:shirt' ? shirt?.src : null) ?? workerProp(i.id), ...(i.id === 'keep:shirt' && shirt ? {note: w('hood.bag.shirt', {season: shirt.season})} : {})}))} cards={cardsHeld(club.things, cards)} cardsAll={club.things?.cards.length ?? 0} accent={accent} second={accentFor({...club.skin, p: club.skin.s, s: club.skin.p}).accent} onWear={v => { setWear(v); wearRef.current = v; persist() }} onClose={() => go({t: 'back'})} onTab={() => go({t: 'open', to: 'map'})} onCupboard={() => go({t: 'open', to: 'cupboard'})} />}
       {beat?.k === 'watch' && (watchAns
         ? <div className={css.lgWatch} data-life="hood-watch"><WatchCard highlights={watchAns.highlights} more={watchAns.moreHighlights} ourFilm={watchAns.ourFilm} ourFilmFit={watchAns.ourFilmFit} slate={slateOf(beat.night)} accent={accent} onContinue={nextBeat} /></div>
         : <StoryCard view={cardOf({k: 'aftermath', mission: beat.mission, night: beat.night, delta: {bonds: [], money: 0, rep: 0, kept: []}, approach: ''})!} onGo={nextBeat} />)}
