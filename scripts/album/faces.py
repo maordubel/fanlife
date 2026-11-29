@@ -46,7 +46,7 @@ FACE = ['oval face', 'square jaw', 'long narrow face', 'round face', 'high cheek
 NOSE = ['straight nose', 'aquiline nose', 'broad nose', 'small nose', 'crooked boxer nose', 'long nose', 'snub nose']
 EYES = ['deep-set eyes', 'wide-set eyes', 'hooded eyes', 'narrow eyes', 'large eyes', 'heavy-lidded eyes', 'almond eyes']
 BROWS = ['thick eyebrows', 'thin eyebrows', 'arched eyebrows', 'heavy straight eyebrows', 'bushy eyebrows']
-MARK = ['', 'cleft chin', 'prominent ears', 'light freckles', 'weathered skin', 'dimpled chin', 'a small scar on the eyebrow', 'thin lips', 'full lips', 'gaunt cheeks']
+MARK = ['', 'cleft chin', 'prominent ears', 'light freckles', 'weathered skin', 'dimpled chin', 'a small scar on the eyebrow', 'thin lips', 'full lips', 'a heavy brow']
 LOOK = ['serious expression', 'slight smile', 'confident half smile', 'determined look', 'calm look', 'proud look']
 DECADE = {1880: ['centre-parted short hair', 'short slicked hair'], 1900: ['centre-parted short hair', 'short back and sides with a side parting'],
           1910: ['centre-parted slicked hair', 'short back and sides'], 1920: ['slicked-back hair', 'side-parted brilliantined hair'],
@@ -59,13 +59,28 @@ DECADE = {1880: ['centre-parted short hair', 'short slicked hair'], 1900: ['cent
           2010: ['a skin fade with a quiff', 'an undercut', 'short textured crop', 'a man bun'], 2020: ['a skin fade', 'a textured crop', 'a slick back fade']}
 
 
+NATION = {'hapoel-tel-aviv': 'Israeli', 'hapoel-petah-tikva': 'Israeli', 'maccabi-haifa': 'Israeli', 'aek-athens': 'Greek',
+          'olympiacos': 'Greek', 'panathinaikos': 'Greek', 'celtic': 'Scottish', 'atalanta': 'Italian', 'st-pauli': 'German',
+          'al-ahly': 'Egyptian', 'raja-casablanca': 'Moroccan', 'wydad-casablanca': 'Moroccan', 'zrinjski-mostar': 'Herzegovinian'}
+BUILD = ['lean face', 'fleshy face', 'bony face', 'full cheeks', 'hollow cheeks', 'thick neck', 'narrow jaw', 'wide jaw']
+HAIRLINE = ['', '', 'receding hairline', 'widow\'s peak', 'high forehead', 'low hairline']
+# a name only the model hears: the cheapest way to make a diffusion model draw a different person each time
+GIVEN = ['Avi', 'Nikos', 'Hamish', 'Marco', 'Jens', 'Karim', 'Ivan', 'Yossi', 'Stelios', 'Callum', 'Paolo', 'Uwe', 'Omar',
+         'Ante', 'Moshe', 'Dimitris', 'Fraser', 'Luca', 'Holger', 'Youssef', 'Mario', 'Eli', 'Thanos', 'Ross']
+FAMILY = ['Peretz', 'Pappas', 'MacLeod', 'Rossi', 'Bauer', 'Haddad', 'Kovac', 'Levi', 'Nikolaou', 'Grant', 'Bianchi', 'Krause',
+          'Mansour', 'Maric', 'Biton', 'Georgiou', 'Reid', 'Conti', 'Vogel', 'Benali', 'Juric', 'Mizrahi', 'Vlachos', 'Boyle']
+
+
 def pick(pool, seed, k):
     return pool[(seed >> (k * 4)) % len(pool)]
 
 
-def prompt_of(st, t, shirt='#C81E28', person=''):
+def prompt_of(st, t, shirt='#C81E28', person='', club=''):
     seed = seed_of(person or st.get('person_id', '') or st.get('name', ''))
-    skin = SKIN_WORDS[S.SRC.SKIN.index(t['skin'])] if t.get('skin') in S.SRC.SKIN else 'olive'
+    si = S.SRC.SKIN.index(t['skin']) if t.get('skin') in S.SRC.SKIN else 3
+    if not t.get('measured'):   # an era's default tone, not his: a step lighter or darker so the page is not one face
+        si = max(0, min(len(SKIN_WORDS) - 1, si + seed % 3 - 1))
+    skin = SKIN_WORDS[min(si, len(SKIN_WORDS) - 1)]
     hair = HAIR_WORDS.get(t.get('hairName'), 'dark brown')
     yr = st.get('from') or st.get('to')
     dec = max(1880, min(2020, (yr or 1990) // 10 * 10))
@@ -81,9 +96,13 @@ def prompt_of(st, t, shirt='#C81E28', person=''):
     else:
         face = ', clean shaven'
     feats = ', '.join(x for x in (pick(FACE, seed, 1), pick(NOSE, seed, 2), pick(EYES, seed, 3), pick(BROWS, seed, 4), pick(MARK, seed, 5), pick(LOOK, seed, 6)) if x)
-    age = 21 + (seed >> 28) % 13
+    age = 20 + (seed >> 27) % 15
+    h2 = int(hashlib.sha256(('b' + str(seed)).encode()).hexdigest()[:12], 16)
+    feats += ', ' + pick(BUILD, h2, 0) + (', ' + pick(HAIRLINE, h2, 1) if age > 26 and pick(HAIRLINE, h2, 1) else '')
+    who = f"{pick(GIVEN, h2, 2)} {pick(FAMILY, h2, 3)}"
+    nat = NATION.get(club, '')
     era = f', {dec}s photograph look' if yr else ''
-    return f'portrait of a {age} year old footballer, {feats}, {hair_txt}{face}, {skin} skin{era}, plain {colour_name(shirt)} football shirt, {STYLE}'
+    return f'portrait of {who}, a {age} year old {nat} footballer, {feats}, {hair_txt}{face}, {skin} skin{era}, plain {colour_name(shirt)} football shirt, {STYLE}'
 
 
 def render(pg, st, t, head_on=True, crop=False):
@@ -186,7 +205,7 @@ def main():
                 best = None
                 for k in range(6):  # a painting the press cannot use (no clear face, a close-up, a crowd) is painted again
                     g = torch.Generator().manual_seed(seed_of(st['person_id']) + k)
-                    cand = pipe(prompt=prompt_of(st, t, clubs[club]['primary'], st['person_id']), width=SIDE, height=SIDE,
+                    cand = pipe(prompt=prompt_of(st, t, clubs[club]['primary'], st['person_id'], club), width=SIDE, height=SIDE,
                                 num_inference_steps=a.steps, guidance_scale=0, generator=g).images[0]
                     f = S.face_of(cand)
                     if f and 0.12 * SIDE <= f[2] <= 0.5 * SIDE and f[1] + f[3] < 0.86 * SIDE:  # a clear face, head and shoulders
@@ -198,7 +217,7 @@ def main():
                 fig = fig or best
                 if fig is None or S.face_of(fig) is None:
                     continue
-                fig = face_pass(refine, fig, S.face_of(fig), prompt_of(st, t, clubs[club]['primary'], st['person_id']), seed_of(st['person_id']), a.steps)
+                fig = face_pass(refine, fig, S.face_of(fig), prompt_of(st, t, clubs[club]['primary'], st['person_id'], club), seed_of(st['person_id']), a.steps)
                 import gc; gc.collect()
                 out.parent.mkdir(parents=True, exist_ok=True)
                 fig.save(out, 'WEBP', quality=88, method=6)
