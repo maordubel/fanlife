@@ -99,7 +99,7 @@ export function hoodLevel(club: HoodClub, seed: number): Level {
   const flat = homePlan(door, walk)
 
   /* the school behind its gate: the children in the yard at break (their own stream: nobody else on the street moves) */
-  const yard = schoolPlan(school), yr = rng(seed ^ 0x5c4001), yardFrom = standers.length
+  const yard = schoolPlan(school), yr = rng(seed ^ 6045697), yardFrom = standers.length
   for (const k of yardChildren(yard, yr)) standers.push({x: k.x, z: k.z, face: k.face, look: look(yr, {size: k.size, kit: yr() < 0.5, scarf: false, cap: false, beard: false}), role: 'fan'})
 
   const meta: HoodMeta = {

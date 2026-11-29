@@ -70,7 +70,8 @@ export function toHoodJob(level: Level, m: Mission, approachId: string): StoryJo
     }
     const place = hood.places.find(x => x.id === s.at)
     if (!place) throw new Error(`STORY_PLACE: ${s.at}`)
-    if (s.do === 'reach' && inside && i === all.length - 1) { steps.push({...BASE, kind: 'reach', x: inside.x, z: inside.z, r: inside.r, key: 'story.o.reach.barrier', say: null} as Step); return }
+    // (the gate is still a step of its own: the knot of people outside is a moment, and the walk in is not a minute of nothing)
+    if (s.do === 'reach' && inside && i === all.length - 1) { steps.push({...BASE, kind: 'reach', x: place.x, z: place.z, r: Math.min(place.r, 4), key: objectiveKey(s), say: null} as Step, {...BASE, kind: 'reach', x: inside.x, z: inside.z, r: inside.r, key: 'story.o.reach.barrier', say: null} as Step); return }
     if (s.do === 'reach') { steps.push({...BASE, kind: 'reach', x: place.x, z: place.z, r: Math.min(place.r, 4), key: objectiveKey(s), say: null} as Step); return }
     // the things lie a step apart beside the place, on the side its own steps have not used yet
     const n = s.n ?? 1, side = i % 2 ? 1 : -1

@@ -3,7 +3,7 @@ import {ALBUM_FROM_AGE, albumCount, albumPages, madeWhole, pageNow, pageOfCard, 
 import {cardFound, type CardThing, type HoodThings} from '@/lib/life/hood/things'
 
 const man = (id: string, from: number, to: number): CardThing => ({id, code: 'X', name: id.toUpperCase(), from, to, src: null, kit: null})
-const T: HoodThings = {crest: null, kits: [{year: 1984, season: '1984-85', src: '/k84.svg'}, {year: 1986, season: '1986-87', src: '/k86.svg'}], cards: [man('a', 1980, 1985), man('b', 1984, 1984), man('c', 1985, 1990), man('d', 1986, 1986), man('e', 1999, 2001)]}
+const T: HoodThings = {crest: null, kits: [{year: 1983, season: '1983-84', src: '/k83.svg'}, {year: 1986, season: '1986-87', src: '/k86.svg'}], cards: [man('a', 1980, 1985), man('b', 1984, 1984), man('c', 1985, 1990), man('d', 1986, 1986), man('e', 1999, 2001)]}
 const BORN = 1978
 
 describe('LIFE · the album, a page to a season (lib/life/hood/album.ts)', () => {
@@ -16,7 +16,7 @@ describe('LIFE · the album, a page to a season (lib/life/hood/album.ts)', () =>
     expect(pageNow(p)!.year).toBe(1986); expect(p.filter(x => x.now).length).toBe(1)
     expect(albumPages(T, BORN, 6, []).map(x => x.year)).toEqual([1984])
     // the shirt on the page is the shirt of that season (the latest that had begun)
-    expect(p[1]!.kit?.src).toBe('/k84.svg'); expect(p[2]!.kit?.src).toBe('/k86.svg')
+    expect(p[1]!.kit?.src).toBe('/k83.svg'); expect(p[2]!.kit?.src).toBe('/k86.svg')
   })
   it('pastes a man on every page he played in, and a page with every frame filled is whole', () => {
     const p = albumPages(T, BORN, 8, ['a', 'b'])
