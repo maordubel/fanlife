@@ -1232,6 +1232,8 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
         pose(fig, {speed: p.speed ?? 0, mood: p.mood ?? 'warm', joy: p.joy ?? 0.5, lookDown: p.lookDown ?? 0, celebrate: !!p.celebrate, gesture: p.gesture ?? null, bend: p.bend ?? 0, gaze: true, reach: r}, t, dt)
       }
       act(hero, film.hero, true); hero.visible = true
+      // the scarf goes on IN the film of it: not there, and then there
+      if (film.scarf !== undefined) (hero.userData as FigureData).scarf?.forEach(o => { o.visible = !!film.scarf })
       // the child a film brings: one small body, made the first time a film asks for it
       if (!filmKid && troupe && film.cast.some(c => c.who === 'kid')) { const b = heroBody(7); filmKid = troupe.make(b.cast, {top: skin.p, height: b.height, child: true, scarf: scarfOf, pack: false, rank: 1}, () => figOf({...heroOpts, scale: 0.7})); filmKid.visible = false; scene.add(filmKid); named.set('kid', filmKid) }
       for (const c of film.cast) { const f = named.get(c.who); if (f) { f.visible = true; act(f, c, false) } }
@@ -1547,7 +1549,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
       if (bloom) bloom.strength = (day?.bloomBase ?? bloomBase) + beatK * 0.4 + talkK * 0.08
     }
     // over his shoulder in the street, whatever stands within arm's reach of the lens (a post, a bike, an awning's edge) is not in the picture
-    { const near = level.hood && view.cam === 'chase' && !view.film && !view.hood?.talk && homeRoom === null && !view.brief ? 1.6 : 0.05; if (cam.near !== near) cam.near = near }
+    { const near = level.hood && view.film ? view.film.cam.near ?? 0.05 : level.hood && view.cam === 'chase' && !view.hood?.talk && homeRoom === null && !view.brief ? 1.6 : 0.05; if (cam.near !== near) cam.near = near }
     cam.updateProjectionMatrix()
     troupe?.update(cam.position, talkDir ? talkFace?.fig ?? null : null)
     speedFx += (((sim.sprinting || (heroCar && sim.speed > 20)) ? 1 : sp > 4 ? 0.35 : 0) * (reduced ? 0 : 1) - speedFx) * Math.min(dt * 4, 1)

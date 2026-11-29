@@ -774,3 +774,5 @@
 .lgAlbumChip b { font-family: var(--lg-head); font-weight: 400; letter-spacing: .06em; }
 .lgAlbumChip svg { color: var(--lg-accent); }
 .lgAlbumChip[data-whole='true'] { border-color: var(--lg-accent); }
+/* the shirt is in the picture itself: the glass carries only its season, low, clear of it */
+.lgFilmShirt[data-line='true'] { inset-block: auto 22%; }

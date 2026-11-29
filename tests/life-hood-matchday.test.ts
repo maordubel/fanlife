@@ -95,3 +95,15 @@ describe('LIFE · the first shirt is a thing in the picture (film.ts → first-s
     expect(filmLength('first-shirt')).toBeLessThan(20)
   })
 })
+
+describe('LIFE · the scarf is filmed, not said (film.ts → the-scarf)', () => {
+  it('plays after the chapter that gives it, is not round his neck when it starts and is when it ends, and can be lived again from the cupboard', async () => {
+    const {filmAfter, FILM_OF_KEEP, filmWith} = await import('@/lib/life/hood/film')
+    expect(filmAfter('first-noise')).toBe('the-scarf'); expect(FILM_OF_KEEP.scarf).toBe('the-scarf'); expect(filmWith('the-scarf')).toBe('dad')
+    const w: FilmWorld = {hero: {x: 4, z: -10}, who: {x: 5.2, z: -10.6}, toward: {x: 0, z: -60}}
+    const first = filmFrame('the-scarf', 0.1, w, -1), last = filmFrame('the-scarf', filmLength('the-scarf') - 0.1, w, 2)
+    expect(first.scarf).toBe(false); expect(last.scarf).toBe(true); expect(first.cam.near).toBeLessThan(0.5)
+    expect(filmLength('the-scarf')).toBeGreaterThan(8); expect(filmLength('the-scarf')).toBeLessThan(14)
+    for (const k of ['film.the-scarf.1', 'film.the-scarf.2']) expect(hoodWord(k)).not.toBe(k)
+  })
+})

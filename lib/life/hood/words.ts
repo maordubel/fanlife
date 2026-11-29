@@ -31,6 +31,7 @@ const EN = {
   'film.with-dad.1': '“Stay close. At the gate you hold my hand.”', 'film.with-dad.2': '“Now you know the way.”',
   'film.same-step.1': 'The same step. He sees over the coats now.', 'film.same-step.2': '“Go on. I know my way.”',
   'film.kick-off.1': 'Kick-off.', 'film.kick-off.3': 'Then the whole ground, at once.',
+  'film.the-scarf.1': 'Once round. Then the knot.', 'film.the-scarf.2': 'Now everybody can see whose you are.',
   'film.the-goal.1': 'It’s in.', 'film.the-goal.small': 'You never saw it. You were in the air.', 'film.the-goal.kid': 'You lift them the way you were lifted.', 'film.the-goal.man': 'Strangers’ arms. Then his.', 'film.the-goal.gone': 'You turn to tell him. He is by the radio.', 'film.the-goal.4': 'You will always know where you were.',
   'hood.stand.roar': 'A roar from inside the ground', 'hood.stand.roar.sub': 'It went in without you.',
   'film.their-first.1': 'A small hand pulls at his sleeve.', 'film.their-first.2': '“Stay close. At the gate you hold my hand.”',

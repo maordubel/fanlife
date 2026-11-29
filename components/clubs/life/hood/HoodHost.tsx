@@ -662,7 +662,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
         while (fm.cues.length && fm.cues[0]!.at <= fm.t) cue(fm.cues.shift()!.cue)
         const fr = filmFrame(fm.id, fm.t, fm.world, fm.shot)
         fm.frame = fr
-        if (fr.shot !== fm.shot) { fm.shot = fr.shot; setGlass({shot: fr.shot, caption: fr.caption, insert: fr.insert}) }
+        if (fr.shot !== fm.shot) { fm.shot = fr.shot; setGlass({shot: fr.shot, caption: fr.caption, insert: fr.insert, inPicture: !!fr.prop && !!shirtRef.current}) }
         if (fm.t >= filmLength(fm.id)) { endFilmRef.current(); return }
       }
       // What is not seen is not drawn. Behind a full panel (pause, map, bag, a story card) the street is a still: it is

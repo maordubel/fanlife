@@ -4,16 +4,16 @@ import type {FilmInsert} from '@/lib/life/hood/film'
 import css from './hood.module.css'
 
 type W = (k: string, extra?: Record<string, string>) => string
-export type FilmGlass = {shot: number; caption: string | null; insert: FilmInsert}
+export type FilmGlass = {shot: number; caption: string | null; insert: FilmInsert; /** the thing is in the picture itself (the shirt held up): the glass says only its season, not a second picture of it */ inPicture?: boolean}
 
 export function Film({w, glass, shirt, crest, night, onSkip}: {w: W; glass: FilmGlass; /** the season's home shirt from the kit archive */ shirt: {src: string; season: string} | null; crest: string | null; /** the night as the archive records it */ night: {date: string; line: string} | null; onSkip: () => void}) {
   return (
     <div className={css.lgFilm} data-life="hood-film" data-shot={glass.shot}>
       <div className={css.lgBars} data-on="true" data-film="true" aria-hidden="true"><i /><i /></div>
       {glass.insert === 'shirt' && shirt && (
-        <div key={`s${glass.shot}`} className={css.lgFilmShirt}>
-          <span className={css.lgFilmGlow} aria-hidden="true" />
-          <img src={shirt.src} alt="" decoding="async" />
+        <div key={`s${glass.shot}`} className={css.lgFilmShirt} data-line={glass.inPicture ? 'true' : undefined}>
+          {!glass.inPicture && <span className={css.lgFilmGlow} aria-hidden="true" />}
+          {!glass.inPicture && <img src={shirt.src} alt="" decoding="async" />}
           <p>{crest && <img src={crest} alt="" decoding="async" />}<b>{w('hood.film.shirt', {season: shirt.season})}</b></p>
         </div>
       )}

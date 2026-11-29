@@ -63,14 +63,14 @@ describe('LIFE · film moments (lib/life/hood/film.ts)', () => {
   })
   it('follows a real chapter, with its giver in it, and is the memory of the thing that chapter leaves', () => {
     for (const id of FILM_IDS) {
-      const m = missionById(Object.entries({'first-shirt': 'six-short', 'with-dad': 'the-way-in', 'same-step': 'the-same-step', 'their-first': 'their-first'}).find(([k]) => k === id)![1])!
+      const m = missionById(Object.entries({'the-scarf': 'first-noise', 'first-shirt': 'six-short', 'with-dad': 'the-way-in', 'same-step': 'the-same-step', 'their-first': 'their-first'}).find(([k]) => k === id)![1])!
       expect(filmAfter(m.id)).toBe(id)
       expect(m.giver).toBe(filmWith(id))
       const keep = Object.entries(FILM_OF_KEEP).find(([, f]) => f === id)![0]
       expect(m.aftermath.some(e => 'keep' in e && e.keep === keep), id).toBe(true)
       expect(filmCues(id).every(c => c.at >= 0 && c.at < filmLength(id))).toBe(true)
     }
-    expect(filmAfter('first-noise')).toBeNull()
+    expect(filmAfter('the-window')).toBeNull()
   })
   it('the cold open has a picture: Dad on his step, then the boy, nobody moved, no words of its own', () => {
     expect(ALL_FILMS).toContain('cold-open')
