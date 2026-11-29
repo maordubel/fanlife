@@ -84,7 +84,7 @@ def render(project: Path, out: Path, fps: int, duration: float, log, quality: st
             log(f'Farm: the page did not upload ({st}) — drawing at home')
             return False
         st, _ = _req('POST', f'{API}/repos/{repo}/actions/workflows/{WORKFLOW}/dispatches', token, json.dumps({
-            'ref': os.environ.get('GITHUB_REF_NAME') or 'main',
+            'ref': os.environ.get('GITHUB_HEAD_REF') or os.environ.get('GITHUB_REF_NAME') or 'main',   # a PR's own branch, not 697/merge
             'inputs': {'release': str(rid), 'segments': json.dumps([[i, round(a, 4), round(z, 4)] for i, (a, z) in enumerate(segs)]),
                        'fps': str(fps), 'quality': quality}}).encode())
         if st != 204:
