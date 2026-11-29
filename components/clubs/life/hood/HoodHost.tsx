@@ -255,7 +255,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
    * Nothing here moves him; it only opens what his own last step asked for.
    */
   /** a film moment opens in the street where he stands (film.ts); `then` runs when it is over or skipped. Never with reduced motion: the cards say it. */
-  const useHome = (u: HomeUse) => {
+  const actOn = (u: HomeUse) => {
     const st = playRef.current.state
     if (u === 'cupboard') { go({t: 'open', to: 'cupboard'}); return }
     if (u === 'radio') { cue('click'); showBanner('minor', hoodWord('hood.home.radio'), hoodWord('hood.home.radio.sub')); return }
@@ -517,7 +517,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
           // carrying something: no running with it (the challenge says so on the HUD)
           const input = feelRef.current.ch?.c.kind === 'carry' ? {...raw, sprint: false} : raw
           // the things of the flat he can use (places/home.ts): the cupboard, the paper on the table, the radio
-          if (input.act && shellRef.current.screen === 'playing' && useRef_.current) { act.current = false; useHome(useRef_.current); acc = 0; break }
+          if (input.act && shellRef.current.screen === 'playing' && useRef_.current) { act.current = false; actOn(useRef_.current); acc = 0; break }
           const ev = stepHood(run, input)
           if (shellRef.current.screen === 'playing' && ambRef.current) stepAmbient(ambRef.current, run.sim, input.act, STEP)
           if (input.act) act.current = false
