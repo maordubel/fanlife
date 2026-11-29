@@ -8,6 +8,7 @@
 import type {Level, Pickup, Step} from '@/lib/life/rush/level'
 import type {HoodJob} from '../types'
 import {stepsOf} from './director'
+import {filmAfter} from '../film'
 import type {Mission, StoryStep} from './types'
 
 /** `HoodJob` with its approach: the job id is the mission id, the approach says which steps it plays */
@@ -37,6 +38,21 @@ export function walkableNear(level: Level, x: number, z: number): {x: number; z:
   return best
 }
 
+/**
+ * A matchday chapter that ends at the ground ends INSIDE it, at the barrier, when the ground has an inside
+ * (`places/stand.ts`): kick-off and the night are what he came for. Not the chapters whose own film is the gate's
+ * (the walk in with Dad, the same step, their first: those end at the gate, where their picture is taken), and not the
+ * one that ends at a coach door.
+ */
+const AT_THE_GATE: ReadonlySet<string> = new Set(['too-dear'])
+export function endsInside(level: Level, m: Mission): boolean {
+  if (!level.hood?.stand || m.kind !== 'main' || m.day !== 'matchday' || AT_THE_GATE.has(m.id) || filmAfter(m.id)) return false
+  const c = m.converge
+  return c.do === 'reach' && c.at === 'ground'
+}
+/** where he stands at the barrier: in the way down from the tunnel, a body's width short of the rail */
+export const barrierSpot = (level: Level): {x: number; z: number; r: number} | null => { const st = level.hood?.stand; return st ? {x: 0, z: st.walkway.z0 + 1.0, r: 1.5} : null }
+
 export const objectiveKey = (s: StoryStep): string => s.do === 'talk' ? `story.o.talk.${s.who}` : s.do === 'reach' ? `story.o.reach.${s.at}` : `story.o.collect.${s.item}`
 
 export function toHoodJob(level: Level, m: Mission, approachId: string): StoryJobPlan {
@@ -44,7 +60,8 @@ export function toHoodJob(level: Level, m: Mission, approachId: string): StoryJo
   if (!hood) throw new Error('not a hood level')
   const from = level.steps.length
   const steps: Step[] = [], pickups: Pickup[] = []
-  stepsOf(m, approachId).forEach((s, i) => {
+  const all = stepsOf(m, approachId), inside = endsInside(level, m) ? barrierSpot(level) : null
+  all.forEach((s, i) => {
     if (s.do === 'talk') {
       const p = hood.people.find(x => x.id === s.who)
       if (!p) throw new Error(`STORY_PERSON: ${s.who}`)
@@ -53,6 +70,7 @@ export function toHoodJob(level: Level, m: Mission, approachId: string): StoryJo
     }
     const place = hood.places.find(x => x.id === s.at)
     if (!place) throw new Error(`STORY_PLACE: ${s.at}`)
+    if (s.do === 'reach' && inside && i === all.length - 1) { steps.push({...BASE, kind: 'reach', x: inside.x, z: inside.z, r: inside.r, key: 'story.o.reach.barrier', say: null} as Step); return }
     if (s.do === 'reach') { steps.push({...BASE, kind: 'reach', x: place.x, z: place.z, r: Math.min(place.r, 4), key: objectiveKey(s), say: null} as Step); return }
     // the things lie a step apart beside the place, on the side its own steps have not used yet
     const n = s.n ?? 1, side = i % 2 ? 1 : -1

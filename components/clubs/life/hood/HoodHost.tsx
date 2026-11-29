@@ -38,12 +38,14 @@ import {clockAfter, clockForMission, clockLabel, dayPart, FIRST_CLOCK, wrapDay} 
 import {soundScene} from '@/lib/life/hood/soundScene'
 import {resumeLine} from '@/lib/life/hood/resume'
 import {streetLine, type StreetWho} from '@/lib/life/hood/streetTalk'
-import {atBarrier, pitchCentre} from '@/lib/life/hood/places/stand'
+import {atBarrier, inStand, pitchCentre} from '@/lib/life/hood/places/stand'
+import {GOAL_AFTER, goalDue, goalFlag, ourGoals, tonightOf} from '@/lib/life/hood/matchday'
+import {endsInside} from '@/lib/life/hood/story/job'
 import {homeUse, type HomeUse} from '@/lib/life/hood/places/home'
 import {schoolUse, type SchoolUse} from '@/lib/life/hood/places/school'
 import {SWAP_FLAG, deskIsHis, swapKey, swapState, yardOpen} from '@/lib/life/hood/school'
 import {CLIP_PAY, clipFlag, morningAfter} from '@/lib/life/hood/home'
-import {filmAfter, filmCues, filmFrame, filmLength, filmWith, type FilmFrame, type FilmId, type FilmWorld} from '@/lib/life/hood/film'
+import {filmAfter, filmCues, filmFrame, filmLength, filmNightOf, filmWith, type FilmFrame, type FilmId, type FilmWorld} from '@/lib/life/hood/film'
 import {buyShirt, cupboardOf, type KeepSource, type Stub} from '@/lib/life/hood/cupboard'
 import {slipKey, slipOf} from '@/lib/life/hood/slip'
 import {MISSIONS} from '@/lib/life/hood/story'
@@ -119,6 +121,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   const shirtsRef = useRef<number[]>([]), [shirts, setShirts] = useState<number[]>([]), slipRef = useRef<string | null>(null)
   const filmRef = useRef<{id: FilmId; t: number; world: FilmWorld; shot: number; cues: {at: number; cue: string}[]; frame: FilmFrame | null} | null>(null), [glass, setGlass] = useState<FilmGlass | null>(null), afterFilm = useRef<(() => void) | null>(null)
   const coldRef = useRef({t: 0, shot: -1})
+  const goalAt = useRef<{of: string; t: number} | null>(null), kicked = useRef(-1e9), [filmNight, setFilmNight] = useState<{date: string; line: string} | null>(null)
   const cardsRef = useRef<string[]>([]), [cards, setCards] = useState<string[]>([]), [found, setFound] = useState<CardThing | null>(null), foundT = useRef(0)
 
   /** a cue, when sound is on (every cue is one of the game's own recordings, with a synthesised fallback) */
@@ -279,13 +282,20 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
     cue('stamp-new'); showBanner('major', hoodWord('hood.home.clipped'), hoodWord('hood.home.clipped.sub', {night: `${m.night.on ? slateDate(m.night.on) : String(m.night.year)} · ${m.night.title}`, n: String(CLIP_PAY)}))
     window.setTimeout(persist, 0)
   }
-  const playFilm = useCallback((id: FilmId, then: (() => void) | null) => {
+  /** the matchday chapter in focus and its recorded night, on a matchday (matchday.ts): the night a stand film shows */
+  const tonight = useCallback(() => { const pl = playRef.current, m = focusOf(pl); return tonightOf({open: m && m.day === 'matchday' ? m.id : null, day: pl.state.day, nights}) }, [nights])
+  const playFilm = useCallback((id: FilmId, then: (() => void) | null, /** the chapter whose night this is, when the caller knows it (a chapter that has just ended inside) */ of: string | null = null) => {
     const run = runRef.current!, who = level.hood!.people.find(q => q.id === filmWith(id))
     if (reducedRef.current || !who) { then?.(); return }
+    // the night its insert shows: the film's own chapter, else tonight's
+    { const n = nights[filmNightOf(id) ?? of ?? tonight()?.of ?? ''] ?? null, r = n ? slateOf(n) : null
+      setFilmNight(n && r?.result ? {date: n.on ? slateDate(n.on) : String(n.year), line: `${n.title} · ${r.result}`} : null) }
     // inside the ground the picture looks at the pitch, and whoever is in it stands beside him at the barrier
     const st = level.hood!.stand
-    if (id === 'kick-off' && st) {
-      filmRef.current = {id, t: 0, world: {hero: {x: run.sim.x, z: run.sim.z}, who: {x: run.sim.x + 0.62, z: run.sim.z}, toward: pitchCentre(st), tall: window.innerWidth < window.innerHeight * 0.8, small: playRef.current.state.age < 12}, shot: -1, cues: filmCues(id), frame: null}
+    if ((id === 'kick-off' || id === 'the-goal') && st) {
+      // who is at the barrier with him: Dad until the steps are too much for him (the-empty-seat), his own child from their first day
+      const ps = playRef.current.state, lived = (m: string) => ps.done.includes(m) || of === m
+      filmRef.current = {id, t: 0, world: {hero: {x: run.sim.x, z: run.sim.z}, who: {x: run.sim.x + 0.62, z: run.sim.z}, toward: pitchCentre(st), tall: window.innerWidth < window.innerHeight * 0.8, small: ps.age < 12, kid: lived('their-first'), gone: lived('the-empty-seat')}, shot: -1, cues: filmCues(id), frame: null}
       afterFilm.current = then; go({t: 'film'}); return
     }
     // a scene between two people is played where the other one stands: beside him if he is already there, else a step
@@ -296,7 +306,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
     filmRef.current = {id, t: 0, world: {hero, who: {x: who.x, z: who.z}, toward: {x: level.goal.x, z: level.goal.z}, tall: window.innerWidth < window.innerHeight * 0.8}, shot: -1, cues: filmCues(id), frame: null}
     afterFilm.current = then
     go({t: 'film'})
-  }, [go, level])
+  }, [go, level, nights, tonight])
   const endFilm = useCallback(() => {
     if (!filmRef.current) return
     filmRef.current = null; setGlass(null)
@@ -331,12 +341,21 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       }
       // the chapter's film moment comes first (the shirt handed over, the walk to the ground with Dad), then its cards
       const fid = fin.mission.kind === 'main' ? filmAfter(fin.mission.id) : null
+      // a matchday chapter that ended at the barrier: kick-off, and the goal on a night the archive records one, then the cards
+      if (!fid && endsInside(run.level, fin.mission)) {
+        const scored = ourGoals(night) > 0, id = fin.mission.id, goal = scored ? () => playFilm('the-goal', cards, id) : cards
+        if (scored) setPlay({...playRef.current, state: {...playRef.current.state, flags: {...playRef.current.state.flags, [goalFlag(id)]: 'seen'}}})
+        goalAt.current = null
+        // (kick-off is played once: if reaching the barrier has just played it, the goal is next)
+        if (run.sim.t - kicked.current < 40) goal(); else { kicked.current = run.sim.t; playFilm('kick-off', goal, id) }
+        return
+      }
       if (fid) playFilm(fid, cards); else cards()
       return
     }
     const cm = wantsComplication(run, playRef.current)
     if (cm) { setPlay({...playRef.current, asked: true}); const c = complicationTalk(cm); if (c) openScript(c) }
-  }, [sl, setPlay, nightOf, club.id, persist, showBanner, w, go, openScript, showNotes])
+  }, [sl, setPlay, nightOf, club.id, persist, showBanner, w, go, openScript, showNotes, playFilm])
 
   const handle = useCallback((evs: HoodEvent[]) => {
     const run = runRef.current!, j = run.level.hood!.jobs[0]
@@ -551,7 +570,20 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       // the sound of where he is: the street's air by the hour, the ground's crowd growing as he nears it, his own steps
       // kick-off: the first time he reaches the barrier on a matchday (once a matchday; the flag is the day)
       { const sp = level.hood?.stand, ps = playRef.current.state, key = `w${ps.week}d${ps.day}`
-        if (sp && fno % 10 === 0 && scr === 'playing' && ps.day === 6 && ps.flags['stand:kick-off'] !== key && atBarrier(sp, sim.x, sim.z)) { setPlay({...playRef.current, state: {...ps, flags: {...ps.flags, 'stand:kick-off': key}}}); playFilm('kick-off', null) } }
+        if (sp && fno % 10 === 0 && scr === 'playing' && ps.day === 6 && ps.flags['stand:kick-off'] !== key && atBarrier(sp, sim.x, sim.z)) {
+          setPlay({...playRef.current, state: {...ps, flags: {...ps.flags, 'stand:kick-off': key}}}); kicked.current = sim.t; playFilm('kick-off', null)
+          // a goal is due a while after kick-off on a night the archive records one (matchday.ts)
+          const tn = tonight(); goalAt.current = tn && goalDue({open: tn.of, day: ps.day, nights, flags: ps.flags}) ? {of: tn.of, t: sim.t + GOAL_AFTER} : null
+        }
+        // the goal: at the barrier or anywhere in the stand he sees it; anywhere else he hears the roar, and the life keeps which
+        const g = goalAt.current
+        if (sp && g && fno % 10 === 0 && scr === 'playing' && sim.t >= g.t) {
+          goalAt.current = null
+          const seen = inStand(sp, sim.x, sim.z), cur = playRef.current.state
+          setPlay({...playRef.current, state: {...cur, flags: {...cur.flags, [goalFlag(g.of)]: seen ? 'seen' : 'heard'}}})
+          if (seen) playFilm('the-goal', null, g.of); else { cue('roar'); showBanner('major', hoodWord('hood.stand.roar'), hoodWord('hood.stand.roar.sub')) }
+          window.setTimeout(persist, 0)
+        } }
       // after school hours nobody is in the yard: its children leave the level too (a stander is solid in the sim)
       if (fno % 30 === 0 && level.hood?.yardKids?.length) { const kids = level.hood.yardKids, open = yardOpen(clockRef.current), here = level.standers.includes(kids[0]!)
         if (!open && here) { const set = new Set(kids); for (let i = level.standers.length - 1; i >= 0; i--) if (set.has(level.standers[i]!)) level.standers.splice(i, 1) }
@@ -734,7 +766,6 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
     window.setTimeout(persist, 0)
   }
   // the night on the glass in the walk with Dad: the archive's own row for that chapter, or nothing
-  const filmNight = (() => { const n = nights['the-way-in'] ?? null, r = n ? slateOf(n) : null; return n && r?.result ? {date: n.on ? slateDate(n.on) : String(n.year), line: `${n.title} · ${r.result}`} : null })()
   const plateFor = (id: string | null, salt: number) => { const p = pick(flow, {kind: 'story', club: club.id, town: flowTown, hint: id ? PLATE_HINT[id] ?? [id] : [], salt}); return p && flow ? urlOf(flow, p, 1080) : workerPlate(id, club.town) }
   const aerialP = pick(flow, {kind: 'aerial', club: club.id, town: flowTown})
   const aerial = aerialP && flow ? {href: urlOf(flow, aerialP, 1600), world: aerialP.world} : null

@@ -312,6 +312,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   const towers: THREE.Sprite[] = []
   let gateLight: THREE.PointLight | null = null
   let bowl: THREE.Object3D | null = null
+  let standDress: {update(t: number, roar?: number): void} | null = null, roarK = 0
   const addGround = (z: number, wallZ: number) => {
     // the inside of the ground is real beyond the gate (look/stand.ts): the bowl stands round it, a little further back
     const inside = level.hood?.stand ?? null
@@ -336,7 +337,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
         const post = new THREE.Mesh(box, fm); post.scale.set(1.3, 7, 2.4); post.position.set(sx * (gw / 2 + 0.65), 3.5, wallZ + 0.1); scene.add(post) }
       const lintel = new THREE.Mesh(box, wm); lintel.scale.set(gw, 10 - gh, 2); lintel.position.set(0, gh + (10 - gh) / 2, wallZ); scene.add(lintel)
       const beam = new THREE.Mesh(box, fm); beam.scale.set(gw + 2.6, 1.6, 2.4); beam.position.set(0, gh + 0.8, wallZ + 0.1); scene.add(beam)
-      dressStand({scene, plan: inside, skin, lite, night, rnd: standRnd, keep, std, floor: standFloor, banned: h => bannedColour(h, skin)})
+      standDress = dressStand({scene, plan: inside, skin, lite, night, rnd: standRnd, keep, std, floor: standFloor, banned: h => bannedColour(h, skin)})
     } else {
       const wall = new THREE.Mesh(box, keep(std('#3c3f48'))); wall.scale.set(46, 10, 2); wall.position.set(0, 5, wallZ); wall.receiveShadow = true; scene.add(wall)
       const frame = new THREE.Mesh(box, keep(std(skin.t))); frame.scale.set(8.6, 7, 2.4); frame.position.set(0, 3.5, wallZ + 0.1); scene.add(frame)
@@ -971,6 +972,8 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     renderer.info.reset()
     if (dtReal > 0 && !view.brief) govern(dtReal * 1000)
     schoolDress?.update(clock)
+    // a goal: the whole ground goes up while the goal's film is past its first shot, and comes down after it
+    { const up = view.film?.id === 'the-goal' && view.film.shot >= 1 ? 1 : 0; roarK += (up - roarK) * Math.min(1, dt * (up ? 9 : 1.2)); standDress?.update(t, roarK) }
     if (day) { day.set(clock); if (--scanIn <= 0) { scanIn = 120; day.scan(); detail?.scan() } }
     detail?.update(cam.position)
     if (vt) talkT += dt
@@ -1015,7 +1018,10 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
           if (xf.visible) {
             xf.position.set(p.x, xf.position.y, p.z); xf.rotation.y = p.turn
             const chat2 = p.mode === 'stand' && Math.sin(t * 0.55 + i * 1.3) > 0.45
-            pose(xf, {speed: v, mood: p.mode === 'rival' ? 'neutral' : Math.abs(p.hy) > 0.15 ? 'smile' : chat2 ? 'laugh' : 'warm', lookY: p.hy, gaze: Math.abs(p.hy) > 0.1, speak: chat2 ? 1 : 0, gesture: chat2 ? (i % 3 === 0 ? 'open' : i % 3 === 1 ? 'laugh' : null) : p.react > 0.8 && i % 3 === 0 ? 'lift' : null}, t, dt)
+            // at a goal everybody inside the ground has his arms up and is off the floor
+            const up = roarK > 0.25 && !!level.hood?.stand && p.z < level.hood.stand.wallZ
+            if (up) xf.position.y += Math.abs(Math.sin(t * 6.4 + i * 1.7)) * 0.14 * roarK
+            pose(xf, {speed: v, mood: up ? 'laugh' : p.mode === 'rival' ? 'neutral' : Math.abs(p.hy) > 0.15 ? 'smile' : chat2 ? 'laugh' : 'warm', lookY: up ? 0 : p.hy, gaze: !up && Math.abs(p.hy) > 0.1, speak: chat2 || up ? 1 : 0, gesture: up ? 'lift' : chat2 ? (i % 3 === 0 ? 'open' : i % 3 === 1 ? 'laugh' : null) : p.react > 0.8 && i % 3 === 0 ? 'lift' : null}, t, dt)
             if (isSkinned(xf)) continue
           }
         }

@@ -18,7 +18,7 @@ export type StandCtx = {
   /** registers a material as floor people stand on */ floor: (m: THREE.MeshStandardMaterial) => THREE.MeshStandardMaterial
   banned: (hex: string) => boolean
 }
-export type StandDress = {/** the crowd breathes: called every frame */ update(t: number): void; people: number}
+export type StandDress = {/** the crowd breathes: called every frame; `roar` 0..1 is a goal going in */ update(t: number, roar?: number): void; people: number}
 
 const SKIN = ['#f1c9a5', '#d9a47a', '#b9805a', '#8a5a3c']
 
@@ -103,7 +103,21 @@ export function dressStand(c: StandCtx): StandDress {
     m4.makeScale(0.46, 0.62 * h, 0.42).setPosition(s.x, s.y + 0.82 * h + 0.31 * h, s.z); body.setMatrixAt(i, m4); body.setColorAt(i, col.set(shirts[Math.floor(c.rnd() * shirts.length) % shirts.length]!).multiplyScalar(0.82 + c.rnd() * 0.3))
     m4.makeScale(0.3, 0.82 * h, 0.18).setPosition(s.x, s.y + 0.41 * h, s.z); leg.setMatrixAt(i, m4)
     m4.makeScale(0.23, 0.25, 0.24).setPosition(s.x, s.y + 1.58 * h, s.z); head.setMatrixAt(i, m4); head.setColorAt(i, col.set(s.face < 0 ? HAIR[Math.floor(c.rnd() * HAIR.length) % HAIR.length]! : SKIN[i % SKIN.length]!)) })
-  for (const m of [body, leg, head]) { m.frustumCulled = false; scene.add(m) }
+  // the crowd is alive in the shader: everybody sways a little in his own time, and at a goal everybody is in the air
+  // in his own time (a phase from where he stands, so a man's trunk, legs and head go up together)
+  const live = {uT: {value: 0}, uRoar: {value: 0}}
+  for (const m of [body, leg, head]) { m.frustumCulled = false
+    const mat = m.material as THREE.MeshStandardMaterial
+    mat.onBeforeCompile = sh => { sh.uniforms.uT = live.uT; sh.uniforms.uRoar = live.uRoar
+      sh.vertexShader = 'uniform float uT;\nuniform float uRoar;\n' + sh.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
+#ifdef USE_INSTANCING
+  float lgPh = instanceMatrix[3].x * 1.7 + instanceMatrix[3].z * 2.3;
+  float lgUp = sin(uT * 1.3 + lgPh) * 0.012 + uRoar * abs(sin(uT * 6.4 + lgPh)) * 0.2;
+  mvPosition.xyz += (viewMatrix * vec4(0.0, lgUp, 0.0, 0.0)).xyz;
+  gl_Position = projectionMatrix * mvPosition;
+#endif`) }
+    mat.customProgramCacheKey = () => 'lg-stand-crowd'
+    scene.add(m) }
   void near
-  return {people: n, update() { /* the song and the surge come with the match (next round) */ }}
+  return {people: n, update(t: number, roar = 0) { live.uT.value = t; live.uRoar.value = roar }}
 }
