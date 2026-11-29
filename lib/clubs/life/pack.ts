@@ -31,7 +31,7 @@ export const THIN_TIMELINE = 300
  * European nights of those years sat unread in its matches). A year holding fewer dated rows than this is
  * supplemented from the club's recorded matches of that year, whatever the size of the whole timeline.
  */
-export const THIN_YEAR = 6
+export const THIN_YEAR = 12
 const NOTABLE_COMPETITION = /final|champions league|uefa|europa|conference|cup winners|super cup|intercontinental|play-?off|european cup|fairs/i
 
 export function lifeAnchors(data: Pick<ClubData, 'archive' | 'timeline' | 'sources' | 'locales'> & Partial<Pick<ClubData, 'matches'>>): ArchiveRef[] {

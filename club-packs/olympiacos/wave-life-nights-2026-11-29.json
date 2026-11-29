@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "clubId": "olympiacos",
- "note": "LIFE nights wave 2026-11-29: the Greek Cup finals Olympiacos lost to Panathinaikos between 1986 and 2004, each agreed by two publishers. League derbies of 1983-2007 are known from one publisher only and are held for the owner (see the status doc).",
+ "note": "LIFE nights wave 2026-11-29: four Greek Cup finals against Panathinaikos (two publishers each), the league and cup derbies of 1983-2007 and the first official match at the rebuilt Karaiskakis (one publisher each, editorial approval).",
  "sources": [
   {
    "id": "ln-wp-derby",
@@ -16,6 +16,14 @@
    "title": "Greece: list of cup finals",
    "url": "https://www.rsssf.org/tablesg/grkcuphist.html",
    "publisher": "RSSSF",
+   "access": "available",
+   "checkedAt": "2026-11-29"
+  },
+  {
+   "id": "ln-nss-karaiskakis",
+   "title": "5 things to know about Karaiskakis",
+   "url": "https://nssmag.com/en/sports/34053/karaiskakis-stadium-athens-things-to-know",
+   "publisher": "nss magazine",
    "access": "available",
    "checkedAt": "2026-11-29"
   }
@@ -112,6 +120,1348 @@
    "confidence": 3,
    "status": "approved",
    "notes": "Wikipedia gives the day and the ground; RSSSF agrees on the finalists and 3-1."
+  },
+  {
+   "id": "ln-derby-1983-01-03",
+   "value": {
+    "name": "Olympiacos 2–1 Panathinaikos",
+    "on": "1983-01-03",
+    "precision": "day",
+    "hint": "League derby at the Karaiskakis Stadium.",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "ln-wp-derby"
+   ],
+   "researchedAt": "2026-11-29",
+   "approvedAt": "2026-11-29",
+   "approvedBy": "editorial:2026-11-29",
+   "parserCertainty": "medium",
+   "conflictFree": true,
+   "confidence": 2,
+   "status": "approved",
+   "notes": "Single publisher (Wikipedia); second source not found."
+  },
+  {
+   "id": "ln-derby-1983-05-22",
+   "value": {
+    "name": "Panathinaikos 0–1 Olympiacos",
+    "on": "1983-05-22",
+    "precision": "day",
+    "hint": "League derby at the Leoforos Alexandras Stadium.",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "ln-wp-derby"
+   ],
+   "researchedAt": "2026-11-29",
+   "approvedAt": "2026-11-29",
+   "approvedBy": "editorial:2026-11-29",
+   "parserCertainty": "medium",
+   "conflictFree": true,
+   "confidence": 2,
+   "status": "approved",
+   "notes": "Single publisher (Wikipedia); second source not found."
+  },
+  {
+   "id": "ln-derby-1984-05-06",
+   "value": {
+    "name": "Olympiacos 2–1 Panathinaikos",
+    "on": "1984-05-06",
+    "precision": "day",
+    "hint": "League derby at the Karaiskakis Stadium.",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "ln-wp-derby"
+   ],
+   "researchedAt": "2026-11-29",
+   "approvedAt": "2026-11-29",
+   "approvedBy": "editorial:2026-11-29",
+   "parserCertainty": "medium",
+   "conflictFree": true,
+   "confidence": 2,
+   "status": "approved",
+   "notes": "Single publisher (Wikipedia); second source not found."
+  },
+  {
+   "id": "ln-derby-1984-01-08",
+   "value": {
+    "name": "Panathinaikos 0–0 Olympiacos",
+    "on": "1984-01-08",
+    "precision": "day",
+    "hint": "League derby at the Leoforos Alexandras Stadium.",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "ln-wp-derby"
+   ],
+   "researchedAt": "2026-11-29",
+   "approvedAt": "2026-11-29",
+   "approvedBy": "editorial:2026-11-29",
+   "parserCertainty": "medium",
+   "conflictFree": true,
+   "confidence": 2,
+   "status": "approved",
+   "notes": "Single publisher (Wikipedia); second source not found."
+  },
+  {
+   "id": "ln-derby-1984-11-18",
+   "value": {
+    "name": "Olympiacos 0–0 Panathinaikos",
+    "on": "1984-11-18",
+    "precision": "day",
+    "hint": "League derby at the Athens Olympic Stadium.",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "ln-wp-derby"
+   ],
+   "researchedAt": "2026-11-29",
+   "approvedAt": "2026-11-29",
+   "approvedBy": "editorial:2026-11-29",
+   "parserCertainty": "medium",
+   "conflictFree": true,
+   "confidence": 2,
+   "status": "approved",
+   "notes": "Single publisher (Wikipedia); second source not found."
+  },
+  {
+   "id": "ln-derby-1985-03-31",
+   "value": {
+    "name": "Panathinaikos 1–1 Olympiacos",
+    "on": "1985-03-31",
+    "precision": "day",
+    "hint": "League derby at the Athens Olympic Stadium.",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "ln-wp-derby"
+   ],
+   "researchedAt": "2026-11-29",
+   "approvedAt": "2026-11-29",
+   "approvedBy": "editorial:2026-11-29",
+   "parserCertainty": "medium",
+   "conflictFree": true,
+   "confidence": 2,
+   "status": "approved",
+   "notes": "Single publisher (Wikipedia); second source not found."
+  },
+  {
+   "id": "ln-derby-1985-11-09",
+   "value": {
+    "name": "Olympiacos 1–2 Panathinaikos",
+    "on": "1985-11-09",
+    "precision": "day",
+    "hint": "League derby at the Athens Olympic Stadium.",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "ln-wp-derby"
+   ],
+   "researchedAt": "2026-11-29",
+   "approvedAt": "2026-11-29",
+   "approvedBy": "editorial:2026-11-29",
+   "parserCertainty": "medium",
+   "conflictFree": true,
+   "confidence": 2,
+   "status": "approved",
+   "notes": "Single publisher (Wikipedia); second source not found."
+  },
+  {
+   "id": "ln-derby-1986-03-16",
+   "value": {
+    "name": "Panathinaikos 1–2 Olympiacos",
+    "on": "1986-03-16",
+    "precision": "day",
+    "hint": "League derby at the Athens Olympic Stadium.",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "ln-wp-derby"
+   ],
+   "researchedAt": "2026-11-29",
+   "approvedAt": "2026-11-29",
+   "approvedBy": "editorial:2026-11-29",
+   "parserCertainty": "medium",
+   "conflictFree": true,
+   "confidence": 2,
+   "status": "approved",
+   "notes": "Single publisher (Wikipedia); second source not found."
+  },
+  {
+   "id": "ln-derby-1987-02-15",
+   "value": {
+    "name": "Olympiacos 2–1 Panathinaikos",
+    "on": "1987-02-15",
+    "precision": "day",
+    "hint": "League derby at the Athens Olympic Stadium.",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "ln-wp-derby"
+   ],
+   "researchedAt": "2026-11-29",
+   "approvedAt": "2026-11-29",
+   "approvedBy": "editorial:2026-11-29",
+   "parserCertainty": "medium",
+   "conflictFree": true,
+   "confidence": 2,
+   "status": "approved",
+   "notes": "Single publisher (Wikipedia); second source not found."
+  },
+  {
+   "id": "ln-derby-1986-09-21",
+   "value": {
+    "name": "Panathinaikos 1–1 Olympiacos",
+    "on": "1986-09-21",
+    "precision": "day",
+    "hint": "League derby at the Athens Olympic Stadium.",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "ln-wp-derby"
+   ],
+   "researchedAt": "2026-11-29",
+   "approvedAt": "2026-11-29",
+   "approvedBy": "editorial:2026-11-29",
+   "parserCertainty": "medium",
+   "conflictFree": true,
+   "confidence": 2,
+   "status": "approved",
+   "notes": "Single publisher (Wikipedia); second source not found."
+  },
+  {
+   "id": "ln-derby-1987-11-08",
+   "value": {
+    "name": "Olympiacos 1–4 Panathinaikos",
+    "on": "1987-11-08",
+    "precision": "day",
+    "hint": "League derby at the Athens Olympic Stadium.",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "ln-wp-derby"
+   ],
+   "researchedAt": "2026-11-29",
+   "approvedAt": "2026-11-29",
+   "approvedBy": "editorial:2026-11-29",
+   "parserCertainty": "medium",
+   "conflictFree": true,
+   "confidence": 2,
+   "status": "approved",
+   "notes": "Single publisher (Wikipedia); second source not found."
+  },
+  {
+   "id": "ln-derby-1988-03-06",
+   "value": {
+    "name": "Panathinaikos 1–1 Olympiacos",
+    "on": "1988-03-06",
+    "precision": "day",
+    "hint": "League derby at the Athens Olympic Stadium.",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "ln-wp-derby"
+   ],
+   "researchedAt": "2026-11-29",
+   "approvedAt": "2026-11-29",
+   "approvedBy": "editorial:2026-11-29",
+   "parserCertainty": "medium",
+   "conflictFree": true,
+   "confidence": 2,
+   "status": "approved",
+   "notes": "Single publisher (Wikipedia); second source not found."
+  },
+  {
+   "id": "ln-derby-1988-11-06",
+   "value": {
+    "name": "Panathinaikos 2–1 Olympiacos",
+    "on": "1988-11-06",
+    "precision": "day",
+    "hint": "League derby at the Athens Olympic Stadium.",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "ln-wp-derby"
+   ],
+   "researchedAt": "2026-11-29",
+   "approvedAt": "2026-11-29",
+   "approvedBy": "editorial:2026-11-29",
+   "parserCertainty": "medium",
+   "conflictFree": true,
+   "confidence": 2,
+   "status": "approved",
+   "notes": "Single publisher (Wikipedia); second source not found."
+  },
+  {
+   "id": "ln-derby-1989-03-05",
+   "value": {
+    "name": "Olympiacos 1–1 Panathinaikos",
+    "on": "1989-03-05",
+    "precision": "day",
+    "hint": "League derby at the Athens Olympic Stadium.",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "ln-wp-derby"
+   ],
+   "researchedAt": "2026-11-29",
+   "approvedAt": "2026-11-29",
+   "approvedBy": "editorial:2026-11-29",
+   "parserCertainty": "medium",
+   "conflictFree": true,
+   "confidence": 2,
+   "status": "approved",
+   "notes": "Single publisher (Wikipedia); second source not found."
+  },
+  {
+   "id": "ln-derby-1990-02-25",
+   "value": {
+    "name": "Olympiacos 3–4 Panathinaikos",
+    "on": "1990-02-25",
+    "precision": "day",
+    "hint": "League derby at the Karaiskakis Stadium.",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "ln-wp-derby"
+   ],
+   "researchedAt": "2026-11-29",
+   "approvedAt": "2026-11-29",
+   "approvedBy": "editorial:2026-11-29",
+   "parserCertainty": "medium",
+   "conflictFree": true,
+   "confidence": 2,
+   "status": "approved",
+   "notes": "Single publisher (Wikipedia); second source not found."
+  },
+  {
+   "id": "ln-derby-1989-10-14",
+   "value": {
+    "name": "Panathinaikos 2–2 Olympiacos",
+    "on": "1989-10-14",
+    "precision": "day",
+    "hint": "League derby at the Athens Olympic Stadium.",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "ln-wp-derby"
+   ],
+   "researchedAt": "2026-11-29",
+   "approvedAt": "2026-11-29",
+   "approvedBy": "editorial:2026-11-29",
+   "parserCertainty": "medium",
+   "conflictFree": true,
+   "confidence": 2,
+   "status": "approved",
+   "notes": "Single publisher (Wikipedia); second source not found."
+  },
+  {
+   "id": "ln-derby-1990-10-19",
+   "value": {
+    "name": "Olympiacos 0–0 Panathinaikos",
+    "on": "1990-10-19",
+    "precision": "day",
+    "hint": "League derby at the Karaiskakis Stadium.",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "ln-wp-derby"
+   ],
+   "researchedAt": "2026-11-29",
+   "approvedAt": "2026-11-29",
+   "approvedBy": "editorial:2026-11-29",
+   "parserCertainty": "medium",
+   "conflictFree": true,
+   "confidence": 2,
+   "status": "approved",
+   "notes": "Single publisher (Wikipedia); second source not found."
+  },
+  {
+   "id": "ln-derby-1991-03-10",
+   "value": {
+    "name": "Panathinaikos 0–1 Olympiacos",
+    "on": "1991-03-10",
+    "precision": "day",
+    "hint": "League derby at the Athens Olympic Stadium.",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "ln-wp-derby"
+   ],
+   "researchedAt": "2026-11-29",
+   "approvedAt": "2026-11-29",
+   "approvedBy": "editorial:2026-11-29",
+   "parserCertainty": "medium",
+   "conflictFree": true,
+   "confidence": 2,
+   "status": "approved",
+   "notes": "Single publisher (Wikipedia); second source not found."
+  },
+  {
+   "id": "ln-derby-1992-06-07",
+   "value": {
+    "name": "Olympiacos 1–1 Panathinaikos",
+    "on": "1992-06-07",
+    "precision": "day",
+    "hint": "League derby at the Karaiskakis Stadium.",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "ln-wp-derby"
+   ],
+   "researchedAt": "2026-11-29",
+   "approvedAt": "2026-11-29",
+   "approvedBy": "editorial:2026-11-29",
+   "parserCertainty": "medium",
+   "conflictFree": true,
+   "confidence": 2,
+   "status": "approved",
+   "notes": "Single publisher (Wikipedia); second source not found."
+  },
+  {
+   "id": "ln-derby-1992-01-26",
+   "value": {
+    "name": "Panathinaikos 3–0 Olympiacos",
+    "on": "1992-01-26",
+    "precision": "day",
+    "hint": "League derby at the Athens Olympic Stadium.",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "ln-wp-derby"
+   ],
+   "researchedAt": "2026-11-29",
+   "approvedAt": "2026-11-29",
+   "approvedBy": "editorial:2026-11-29",
+   "parserCertainty": "medium",
+   "conflictFree": true,
+   "confidence": 2,
+   "status": "approved",
+   "notes": "Single publisher (Wikipedia); second source not found."
+  },
+  {
+   "id": "ln-derby-1992-12-13",
+   "value": {
+    "name": "Olympiacos 1–0 Panathinaikos",
+    "on": "1992-12-13",
+    "precision": "day",
+    "hint": "League derby at the Karaiskakis Stadium.",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "ln-wp-derby"
+   ],
+   "researchedAt": "2026-11-29",
+   "approvedAt": "2026-11-29",
+   "approvedBy": "editorial:2026-11-29",
+   "parserCertainty": "medium",
+   "conflictFree": true,
+   "confidence": 2,
+   "status": "approved",
+   "notes": "Single publisher (Wikipedia); second source not found."
+  },
+  {
+   "id": "ln-derby-1993-05-02",
+   "value": {
+    "name": "Panathinaikos 2–3 Olympiacos",
+    "on": "1993-05-02",
+    "precision": "day",
+    "hint": "League derby at the Athens Olympic Stadium.",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "ln-wp-derby"
+   ],
+   "researchedAt": "2026-11-29",
+   "approvedAt": "2026-11-29",
+   "approvedBy": "editorial:2026-11-29",
+   "parserCertainty": "medium",
+   "conflictFree": true,
+   "confidence": 2,
+   "status": "approved",
+   "notes": "Single publisher (Wikipedia); second source not found."
+  },
+  {
+   "id": "ln-derby-1993-08-22",
+   "value": {
+    "name": "Olympiacos 0–0 Panathinaikos",
+    "on": "1993-08-22",
+    "precision": "day",
+    "hint": "League derby at the Karaiskakis Stadium.",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "ln-wp-derby"
+   ],
+   "researchedAt": "2026-11-29",
+   "approvedAt": "2026-11-29",
+   "approvedBy": "editorial:2026-11-29",
+   "parserCertainty": "medium",
+   "conflictFree": true,
+   "confidence": 2,
+   "status": "approved",
+   "notes": "Single publisher (Wikipedia); second source not found."
+  },
+  {
+   "id": "ln-derby-1994-01-05",
+   "value": {
+    "name": "Panathinaikos 1–2 Olympiacos",
+    "on": "1994-01-05",
+    "precision": "day",
+    "hint": "League derby at the Athens Olympic Stadium.",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "ln-wp-derby"
+   ],
+   "researchedAt": "2026-11-29",
+   "approvedAt": "2026-11-29",
+   "approvedBy": "editorial:2026-11-29",
+   "parserCertainty": "medium",
+   "conflictFree": true,
+   "confidence": 2,
+   "status": "approved",
+   "notes": "Single publisher (Wikipedia); second source not found."
+  },
+  {
+   "id": "ln-derby-1994-12-28",
+   "value": {
+    "name": "Olympiacos 1–1 Panathinaikos",
+    "on": "1994-12-28",
+    "precision": "day",
+    "hint": "League derby at the Karaiskakis Stadium.",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "ln-wp-derby"
+   ],
+   "researchedAt": "2026-11-29",
+   "approvedAt": "2026-11-29",
+   "approvedBy": "editorial:2026-11-29",
+   "parserCertainty": "medium",
+   "conflictFree": true,
+   "confidence": 2,
+   "status": "approved",
+   "notes": "Single publisher (Wikipedia); second source not found."
+  },
+  {
+   "id": "ln-derby-1995-05-10",
+   "value": {
+    "name": "Panathinaikos 1–1 Olympiacos",
+    "on": "1995-05-10",
+    "precision": "day",
+    "hint": "League derby at the Athens Olympic Stadium.",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "ln-wp-derby"
+   ],
+   "researchedAt": "2026-11-29",
+   "approvedAt": "2026-11-29",
+   "approvedBy": "editorial:2026-11-29",
+   "parserCertainty": "medium",
+   "conflictFree": true,
+   "confidence": 2,
+   "status": "approved",
+   "notes": "Single publisher (Wikipedia); second source not found."
+  },
+  {
+   "id": "ln-derby-1995-12-02",
+   "value": {
+    "name": "Olympiacos 1–2 Panathinaikos",
+    "on": "1995-12-02",
+    "precision": "day",
+    "hint": "League derby at the Karaiskakis Stadium.",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "ln-wp-derby"
+   ],
+   "researchedAt": "2026-11-29",
+   "approvedAt": "2026-11-29",
+   "approvedBy": "editorial:2026-11-29",
+   "parserCertainty": "medium",
+   "conflictFree": true,
+   "confidence": 2,
+   "status": "approved",
+   "notes": "Single publisher (Wikipedia); second source not found."
+  },
+  {
+   "id": "ln-derby-1996-04-28",
+   "value": {
+    "name": "Panathinaikos 1–0 Olympiacos",
+    "on": "1996-04-28",
+    "precision": "day",
+    "hint": "League derby at the Athens Olympic Stadium.",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "ln-wp-derby"
+   ],
+   "researchedAt": "2026-11-29",
+   "approvedAt": "2026-11-29",
+   "approvedBy": "editorial:2026-11-29",
+   "parserCertainty": "medium",
+   "conflictFree": true,
+   "confidence": 2,
+   "status": "approved",
+   "notes": "Single publisher (Wikipedia); second source not found."
+  },
+  {
+   "id": "ln-derby-1996-12-08",
+   "value": {
+    "name": "Olympiacos 1–0 Panathinaikos",
+    "on": "1996-12-08",
+    "precision": "day",
+    "hint": "League derby at the Karaiskakis Stadium.",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "ln-wp-derby"
+   ],
+   "researchedAt": "2026-11-29",
+   "approvedAt": "2026-11-29",
+   "approvedBy": "editorial:2026-11-29",
+   "parserCertainty": "medium",
+   "conflictFree": true,
+   "confidence": 2,
+   "status": "approved",
+   "notes": "Single publisher (Wikipedia); second source not found."
+  },
+  {
+   "id": "ln-derby-1997-04-06",
+   "value": {
+    "name": "Panathinaikos 0–2 Olympiacos",
+    "on": "1997-04-06",
+    "precision": "day",
+    "hint": "League derby at the Athens Olympic Stadium.",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "ln-wp-derby"
+   ],
+   "researchedAt": "2026-11-29",
+   "approvedAt": "2026-11-29",
+   "approvedBy": "editorial:2026-11-29",
+   "parserCertainty": "medium",
+   "conflictFree": true,
+   "confidence": 2,
+   "status": "approved",
+   "notes": "Single publisher (Wikipedia); second source not found."
+  },
+  {
+   "id": "ln-derby-1997-12-01",
+   "value": {
+    "name": "Olympiacos 3–1 Panathinaikos",
+    "on": "1997-12-01",
+    "precision": "day",
+    "hint": "League derby at the Athens Olympic Stadium.",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "ln-wp-derby"
+   ],
+   "researchedAt": "2026-11-29",
+   "approvedAt": "2026-11-29",
+   "approvedBy": "editorial:2026-11-29",
+   "parserCertainty": "medium",
+   "conflictFree": true,
+   "confidence": 2,
+   "status": "approved",
+   "notes": "Single publisher (Wikipedia); second source not found."
+  },
+  {
+   "id": "ln-derby-1998-04-04",
+   "value": {
+    "name": "Panathinaikos 0–2 Olympiacos",
+    "on": "1998-04-04",
+    "precision": "day",
+    "hint": "League derby at the Athens Olympic Stadium.",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "ln-wp-derby"
+   ],
+   "researchedAt": "2026-11-29",
+   "approvedAt": "2026-11-29",
+   "approvedBy": "editorial:2026-11-29",
+   "parserCertainty": "medium",
+   "conflictFree": true,
+   "confidence": 2,
+   "status": "approved",
+   "notes": "Single publisher (Wikipedia); second source not found."
+  },
+  {
+   "id": "ln-derby-1999-05-09",
+   "value": {
+    "name": "Olympiacos 0–0 Panathinaikos",
+    "on": "1999-05-09",
+    "precision": "day",
+    "hint": "League derby at the Athens Olympic Stadium.",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "ln-wp-derby"
+   ],
+   "researchedAt": "2026-11-29",
+   "approvedAt": "2026-11-29",
+   "approvedBy": "editorial:2026-11-29",
+   "parserCertainty": "medium",
+   "conflictFree": true,
+   "confidence": 2,
+   "status": "approved",
+   "notes": "Single publisher (Wikipedia); second source not found."
+  },
+  {
+   "id": "ln-derby-1998-12-05",
+   "value": {
+    "name": "Panathinaikos 2–4 Olympiacos",
+    "on": "1998-12-05",
+    "precision": "day",
+    "hint": "League derby at the Athens Olympic Stadium.",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "ln-wp-derby"
+   ],
+   "researchedAt": "2026-11-29",
+   "approvedAt": "2026-11-29",
+   "approvedBy": "editorial:2026-11-29",
+   "parserCertainty": "medium",
+   "conflictFree": true,
+   "confidence": 2,
+   "status": "approved",
+   "notes": "Single publisher (Wikipedia); second source not found."
+  },
+  {
+   "id": "ln-derby-2000-03-26",
+   "value": {
+    "name": "Olympiacos 2–2 Panathinaikos",
+    "on": "2000-03-26",
+    "precision": "day",
+    "hint": "League derby at the Athens Olympic Stadium.",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "ln-wp-derby"
+   ],
+   "researchedAt": "2026-11-29",
+   "approvedAt": "2026-11-29",
+   "approvedBy": "editorial:2026-11-29",
+   "parserCertainty": "medium",
+   "conflictFree": true,
+   "confidence": 2,
+   "status": "approved",
+   "notes": "Single publisher (Wikipedia); second source not found."
+  },
+  {
+   "id": "ln-derby-1999-11-21",
+   "value": {
+    "name": "Panathinaikos 2–0 Olympiacos",
+    "on": "1999-11-21",
+    "precision": "day",
+    "hint": "League derby at the Athens Olympic Stadium.",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "ln-wp-derby"
+   ],
+   "researchedAt": "2026-11-29",
+   "approvedAt": "2026-11-29",
+   "approvedBy": "editorial:2026-11-29",
+   "parserCertainty": "medium",
+   "conflictFree": true,
+   "confidence": 2,
+   "status": "approved",
+   "notes": "Single publisher (Wikipedia); second source not found."
+  },
+  {
+   "id": "ln-derby-2001-03-04",
+   "value": {
+    "name": "Olympiacos 1–0 Panathinaikos",
+    "on": "2001-03-04",
+    "precision": "day",
+    "hint": "League derby at the Athens Olympic Stadium.",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "ln-wp-derby"
+   ],
+   "researchedAt": "2026-11-29",
+   "approvedAt": "2026-11-29",
+   "approvedBy": "editorial:2026-11-29",
+   "parserCertainty": "medium",
+   "conflictFree": true,
+   "confidence": 2,
+   "status": "approved",
+   "notes": "Single publisher (Wikipedia); second source not found."
+  },
+  {
+   "id": "ln-derby-2000-11-12",
+   "value": {
+    "name": "Panathinaikos 0–0 Olympiacos",
+    "on": "2000-11-12",
+    "precision": "day",
+    "hint": "League derby at the Leoforos Alexandras Stadium.",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "ln-wp-derby"
+   ],
+   "researchedAt": "2026-11-29",
+   "approvedAt": "2026-11-29",
+   "approvedBy": "editorial:2026-11-29",
+   "parserCertainty": "medium",
+   "conflictFree": true,
+   "confidence": 2,
+   "status": "approved",
+   "notes": "Single publisher (Wikipedia); second source not found."
+  },
+  {
+   "id": "ln-derby-2001-12-01",
+   "value": {
+    "name": "Olympiacos 2–2 Panathinaikos",
+    "on": "2001-12-01",
+    "precision": "day",
+    "hint": "League derby at the Athens Olympic Stadium.",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "ln-wp-derby"
+   ],
+   "researchedAt": "2026-11-29",
+   "approvedAt": "2026-11-29",
+   "approvedBy": "editorial:2026-11-29",
+   "parserCertainty": "medium",
+   "conflictFree": true,
+   "confidence": 2,
+   "status": "approved",
+   "notes": "Single publisher (Wikipedia); second source not found."
+  },
+  {
+   "id": "ln-derby-2002-03-24",
+   "value": {
+    "name": "Panathinaikos 1–1 Olympiacos",
+    "on": "2002-03-24",
+    "precision": "day",
+    "hint": "League derby at the Leoforos Alexandras Stadium.",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "ln-wp-derby"
+   ],
+   "researchedAt": "2026-11-29",
+   "approvedAt": "2026-11-29",
+   "approvedBy": "editorial:2026-11-29",
+   "parserCertainty": "medium",
+   "conflictFree": true,
+   "confidence": 2,
+   "status": "approved",
+   "notes": "Single publisher (Wikipedia); second source not found."
+  },
+  {
+   "id": "ln-derby-2003-05-11",
+   "value": {
+    "name": "Olympiacos 3–0 Panathinaikos",
+    "on": "2003-05-11",
+    "precision": "day",
+    "hint": "League derby at the Georgios Kamaras Stadium.",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "ln-wp-derby"
+   ],
+   "researchedAt": "2026-11-29",
+   "approvedAt": "2026-11-29",
+   "approvedBy": "editorial:2026-11-29",
+   "parserCertainty": "medium",
+   "conflictFree": true,
+   "confidence": 2,
+   "status": "approved",
+   "notes": "Single publisher (Wikipedia); second source not found."
+  },
+  {
+   "id": "ln-derby-2003-01-12",
+   "value": {
+    "name": "Panathinaikos 3–2 Olympiacos",
+    "on": "2003-01-12",
+    "precision": "day",
+    "hint": "League derby at the Leoforos Alexandras Stadium.",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "ln-wp-derby"
+   ],
+   "researchedAt": "2026-11-29",
+   "approvedAt": "2026-11-29",
+   "approvedBy": "editorial:2026-11-29",
+   "parserCertainty": "medium",
+   "conflictFree": true,
+   "confidence": 2,
+   "status": "approved",
+   "notes": "Single publisher (Wikipedia); second source not found."
+  },
+  {
+   "id": "ln-derby-2003-11-22",
+   "value": {
+    "name": "Olympiacos 1–1 Panathinaikos",
+    "on": "2003-11-22",
+    "precision": "day",
+    "hint": "League derby at the Georgios Kamaras Stadium.",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "ln-wp-derby"
+   ],
+   "researchedAt": "2026-11-29",
+   "approvedAt": "2026-11-29",
+   "approvedBy": "editorial:2026-11-29",
+   "parserCertainty": "medium",
+   "conflictFree": true,
+   "confidence": 2,
+   "status": "approved",
+   "notes": "Single publisher (Wikipedia); second source not found."
+  },
+  {
+   "id": "ln-derby-2004-04-18",
+   "value": {
+    "name": "Panathinaikos 2–2 Olympiacos",
+    "on": "2004-04-18",
+    "precision": "day",
+    "hint": "League derby at the Leoforos Alexandras Stadium.",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "ln-wp-derby"
+   ],
+   "researchedAt": "2026-11-29",
+   "approvedAt": "2026-11-29",
+   "approvedBy": "editorial:2026-11-29",
+   "parserCertainty": "medium",
+   "conflictFree": true,
+   "confidence": 2,
+   "status": "approved",
+   "notes": "Single publisher (Wikipedia); second source not found."
+  },
+  {
+   "id": "ln-derby-2004-12-04",
+   "value": {
+    "name": "Olympiacos 1–0 Panathinaikos",
+    "on": "2004-12-04",
+    "precision": "day",
+    "hint": "League derby at the Karaiskakis Stadium.",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "ln-wp-derby"
+   ],
+   "researchedAt": "2026-11-29",
+   "approvedAt": "2026-11-29",
+   "approvedBy": "editorial:2026-11-29",
+   "parserCertainty": "medium",
+   "conflictFree": true,
+   "confidence": 2,
+   "status": "approved",
+   "notes": "Single publisher (Wikipedia); second source not found."
+  },
+  {
+   "id": "ln-derby-2005-04-10",
+   "value": {
+    "name": "Panathinaikos 1–0 Olympiacos",
+    "on": "2005-04-10",
+    "precision": "day",
+    "hint": "League derby at the Leoforos Alexandras Stadium.",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "ln-wp-derby"
+   ],
+   "researchedAt": "2026-11-29",
+   "approvedAt": "2026-11-29",
+   "approvedBy": "editorial:2026-11-29",
+   "parserCertainty": "medium",
+   "conflictFree": true,
+   "confidence": 2,
+   "status": "approved",
+   "notes": "Single publisher (Wikipedia); second source not found."
+  },
+  {
+   "id": "ln-derby-2006-01-15",
+   "value": {
+    "name": "Olympiacos 3–2 Panathinaikos",
+    "on": "2006-01-15",
+    "precision": "day",
+    "hint": "League derby at the Karaiskakis Stadium.",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "ln-wp-derby"
+   ],
+   "researchedAt": "2026-11-29",
+   "approvedAt": "2026-11-29",
+   "approvedBy": "editorial:2026-11-29",
+   "parserCertainty": "medium",
+   "conflictFree": true,
+   "confidence": 2,
+   "status": "approved",
+   "notes": "Single publisher (Wikipedia); second source not found."
+  },
+  {
+   "id": "ln-derby-2005-08-28",
+   "value": {
+    "name": "Panathinaikos 0–2 Olympiacos",
+    "on": "2005-08-28",
+    "precision": "day",
+    "hint": "League derby at the Athens Olympic Stadium.",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "ln-wp-derby"
+   ],
+   "researchedAt": "2026-11-29",
+   "approvedAt": "2026-11-29",
+   "approvedBy": "editorial:2026-11-29",
+   "parserCertainty": "medium",
+   "conflictFree": true,
+   "confidence": 2,
+   "status": "approved",
+   "notes": "Single publisher (Wikipedia); second source not found."
+  },
+  {
+   "id": "ln-derby-2007-03-04",
+   "value": {
+    "name": "Olympiacos 0–1 Panathinaikos",
+    "on": "2007-03-04",
+    "precision": "day",
+    "hint": "League derby at the Karaiskakis Stadium.",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "ln-wp-derby"
+   ],
+   "researchedAt": "2026-11-29",
+   "approvedAt": "2026-11-29",
+   "approvedBy": "editorial:2026-11-29",
+   "parserCertainty": "medium",
+   "conflictFree": true,
+   "confidence": 2,
+   "status": "approved",
+   "notes": "Single publisher (Wikipedia); second source not found."
+  },
+  {
+   "id": "ln-derby-2006-11-05",
+   "value": {
+    "name": "Panathinaikos 1–0 Olympiacos",
+    "on": "2006-11-05",
+    "precision": "day",
+    "hint": "League derby at the Athens Olympic Stadium.",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "ln-wp-derby"
+   ],
+   "researchedAt": "2026-11-29",
+   "approvedAt": "2026-11-29",
+   "approvedBy": "editorial:2026-11-29",
+   "parserCertainty": "medium",
+   "conflictFree": true,
+   "confidence": 2,
+   "status": "approved",
+   "notes": "Single publisher (Wikipedia); second source not found."
+  },
+  {
+   "id": "ln-derby-1983-03-09",
+   "value": {
+    "name": "Panathinaikos 1–0 Olympiacos",
+    "on": "1983-03-09",
+    "precision": "day",
+    "hint": "Greek Cup round of 16, first leg, at the Leoforos Alexandras Stadium. A derby.",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "ln-wp-derby"
+   ],
+   "researchedAt": "2026-11-29",
+   "approvedAt": "2026-11-29",
+   "approvedBy": "editorial:2026-11-29",
+   "parserCertainty": "medium",
+   "conflictFree": true,
+   "confidence": 2,
+   "status": "approved",
+   "notes": "Single publisher (Wikipedia); second source not found."
+  },
+  {
+   "id": "ln-derby-1983-04-13",
+   "value": {
+    "name": "Olympiacos 4–0 Panathinaikos",
+    "on": "1983-04-13",
+    "precision": "day",
+    "hint": "Greek Cup round of 16, second leg, after extra time, at the Karaiskakis Stadium. A derby.",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "ln-wp-derby"
+   ],
+   "researchedAt": "2026-11-29",
+   "approvedAt": "2026-11-29",
+   "approvedBy": "editorial:2026-11-29",
+   "parserCertainty": "medium",
+   "conflictFree": true,
+   "confidence": 2,
+   "status": "approved",
+   "notes": "Single publisher (Wikipedia); second source not found."
+  },
+  {
+   "id": "ln-derby-1985-02-06",
+   "value": {
+    "name": "Olympiacos 0–1 Panathinaikos",
+    "on": "1985-02-06",
+    "precision": "day",
+    "hint": "Greek Cup round of 16, first leg, at the Athens Olympic Stadium. A derby.",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "ln-wp-derby"
+   ],
+   "researchedAt": "2026-11-29",
+   "approvedAt": "2026-11-29",
+   "approvedBy": "editorial:2026-11-29",
+   "parserCertainty": "medium",
+   "conflictFree": true,
+   "confidence": 2,
+   "status": "approved",
+   "notes": "Single publisher (Wikipedia); second source not found."
+  },
+  {
+   "id": "ln-derby-1985-02-20",
+   "value": {
+    "name": "Panathinaikos 2–1 Olympiacos",
+    "on": "1985-02-20",
+    "precision": "day",
+    "hint": "Greek Cup round of 16, second leg, at the Athens Olympic Stadium. A derby.",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "ln-wp-derby"
+   ],
+   "researchedAt": "2026-11-29",
+   "approvedAt": "2026-11-29",
+   "approvedBy": "editorial:2026-11-29",
+   "parserCertainty": "medium",
+   "conflictFree": true,
+   "confidence": 2,
+   "status": "approved",
+   "notes": "Single publisher (Wikipedia); second source not found."
+  },
+  {
+   "id": "ln-derby-1992-03-11",
+   "value": {
+    "name": "Olympiacos 0–0 Panathinaikos",
+    "on": "1992-03-11",
+    "precision": "day",
+    "hint": "Greek Cup quarter-final, first leg, at the Karaiskakis Stadium. A derby.",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "ln-wp-derby"
+   ],
+   "researchedAt": "2026-11-29",
+   "approvedAt": "2026-11-29",
+   "approvedBy": "editorial:2026-11-29",
+   "parserCertainty": "medium",
+   "conflictFree": true,
+   "confidence": 2,
+   "status": "approved",
+   "notes": "Single publisher (Wikipedia); second source not found."
+  },
+  {
+   "id": "ln-derby-1992-04-08",
+   "value": {
+    "name": "Panathinaikos 1–1 Olympiacos",
+    "on": "1992-04-08",
+    "precision": "day",
+    "hint": "Greek Cup quarter-final, second leg, at the Athens Olympic Stadium. A derby.",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "ln-wp-derby"
+   ],
+   "researchedAt": "2026-11-29",
+   "approvedAt": "2026-11-29",
+   "approvedBy": "editorial:2026-11-29",
+   "parserCertainty": "medium",
+   "conflictFree": true,
+   "confidence": 2,
+   "status": "approved",
+   "notes": "Single publisher (Wikipedia); second source not found."
+  },
+  {
+   "id": "ln-derby-1995-02-22",
+   "value": {
+    "name": "Panathinaikos 1–2 Olympiacos",
+    "on": "1995-02-22",
+    "precision": "day",
+    "hint": "Greek Cup quarter-final, first leg, at the Athens Olympic Stadium. A derby.",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "ln-wp-derby"
+   ],
+   "researchedAt": "2026-11-29",
+   "approvedAt": "2026-11-29",
+   "approvedBy": "editorial:2026-11-29",
+   "parserCertainty": "medium",
+   "conflictFree": true,
+   "confidence": 2,
+   "status": "approved",
+   "notes": "Single publisher (Wikipedia); second source not found."
+  },
+  {
+   "id": "ln-derby-1995-03-01",
+   "value": {
+    "name": "Olympiacos 2–3 Panathinaikos",
+    "on": "1995-03-01",
+    "precision": "day",
+    "hint": "Greek Cup quarter-final, second leg, at the Karaiskakis Stadium. A derby.",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "ln-wp-derby"
+   ],
+   "researchedAt": "2026-11-29",
+   "approvedAt": "2026-11-29",
+   "approvedBy": "editorial:2026-11-29",
+   "parserCertainty": "medium",
+   "conflictFree": true,
+   "confidence": 2,
+   "status": "approved",
+   "notes": "Single publisher (Wikipedia); second source not found."
+  },
+  {
+   "id": "ln-derby-2001-02-07",
+   "value": {
+    "name": "Olympiacos 1–1 Panathinaikos",
+    "on": "2001-02-07",
+    "precision": "day",
+    "hint": "Greek Cup quarter-final, first leg, at the Athens Olympic Stadium. A derby.",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "ln-wp-derby"
+   ],
+   "researchedAt": "2026-11-29",
+   "approvedAt": "2026-11-29",
+   "approvedBy": "editorial:2026-11-29",
+   "parserCertainty": "medium",
+   "conflictFree": true,
+   "confidence": 2,
+   "status": "approved",
+   "notes": "Single publisher (Wikipedia); second source not found."
+  },
+  {
+   "id": "ln-derby-2001-03-21",
+   "value": {
+    "name": "Panathinaikos 1–4 Olympiacos",
+    "on": "2001-03-21",
+    "precision": "day",
+    "hint": "Greek Cup quarter-final, second leg, at the Leoforos Alexandras Stadium. A derby.",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "ln-wp-derby"
+   ],
+   "researchedAt": "2026-11-29",
+   "approvedAt": "2026-11-29",
+   "approvedBy": "editorial:2026-11-29",
+   "parserCertainty": "medium",
+   "conflictFree": true,
+   "confidence": 2,
+   "status": "approved",
+   "notes": "Single publisher (Wikipedia); second source not found."
+  },
+  {
+   "id": "ln-new-karaiskakis-2004",
+   "value": {
+    "name": "The rebuilt Karaiskakis Stadium opened to Olympiacos with a 2-1 win over Kallithea",
+    "on": "2004-09-19",
+    "precision": "day",
+    "hint": "The club's first official match at the new ground.",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "ln-nss-karaiskakis"
+   ],
+   "researchedAt": "2026-11-29",
+   "approvedAt": "2026-11-29",
+   "approvedBy": "editorial:2026-11-29",
+   "parserCertainty": "medium",
+   "conflictFree": true,
+   "confidence": 2,
+   "status": "approved",
+   "notes": "Single publisher (nss magazine); second source not found."
   }
  ]
 }
