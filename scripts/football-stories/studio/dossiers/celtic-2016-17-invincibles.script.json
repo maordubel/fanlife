@@ -93,11 +93,9 @@
       "w-league"
      ],
      "visual": {
-      "type": "stat",
-      "value": "47",
-      "label": "Domestic matches, if they hold on",
-      "claim": "w-cup-final",
-      "backdrop": "beat:common/home-end-night-kr"
+      "type": "illustration",
+      "art": "beat:common/home-end-night-kr",
+      "caption": "Domestic matches, if they hold on"
      }
     },
     {
@@ -153,11 +151,9 @@
       "celtic:a-m-2016-07-12-l-red-imps-celtic"
      ],
      "visual": {
-      "type": "fact",
-      "heading": "Victoria Stadium, Gibraltar",
-      "text": "An artificial pitch. A crowd of 1,632. A part-time side.",
-      "claim": "w-lincoln",
-      "backdrop": "beat:common/foreign-stadium-stands-n"
+      "type": "illustration",
+      "art": "beat:common/foreign-stadium-stands-n",
+      "caption": "Victoria Stadium, Gibraltar"
      }
     },
     {
@@ -167,11 +163,9 @@
       "celtic:a-m-2016-07-12-l-red-imps-celtic"
      ],
      "visual": {
-      "type": "stat",
-      "value": "48'",
-      "label": "Lee Casciaro · Lincoln Red Imps",
-      "claim": "w-lincoln",
-      "backdrop": "beat:common/despair-kneeling-kr"
+      "type": "illustration",
+      "art": "beat:common/despair-kneeling-kr",
+      "caption": "Lee Casciaro · Lincoln Red Imps"
      },
      "mood": "tense",
      "sfx": "groan"
@@ -184,9 +178,8 @@
       "w-lincoln"
      ],
      "visual": {
-      "type": "illustration",
-      "art": "beat:common/dressing-room-silence-kr",
-      "caption": "Gibraltar · full time"
+      "type": "matchday",
+      "claim": "celtic:a-m-2016-07-12-l-red-imps-celtic"
      }
     },
     {
@@ -195,9 +188,9 @@
       "celtic:a-m-2016-07-20-celtic-l-red-imps"
      ],
      "visual": {
-      "type": "goal",
-      "claim": "celtic:a-m-2016-07-20-celtic-l-red-imps",
-      "scorer": 1
+      "type": "illustration",
+      "art": "beat:common/terrace-full-kr",
+      "caption": ""
      },
      "camera": "push",
      "sfx": "roar"
@@ -211,16 +204,9 @@
       "celtic:a-m-2016-08-23-h-beer-sheva-celtic"
      ],
      "visual": {
-      "type": "form",
-      "claims": [
-       "celtic:a-m-2016-07-12-l-red-imps-celtic",
-       "celtic:a-m-2016-07-20-celtic-l-red-imps",
-       "celtic:a-m-2016-07-27-astana-celtic",
-       "celtic:a-m-2016-08-03-celtic-astana",
-       "celtic:a-m-2016-08-17-celtic-h-beer-sheva",
-       "celtic:a-m-2016-08-23-h-beer-sheva-celtic"
-      ],
-      "label": "The summer: six qualifiers"
+      "type": "illustration",
+      "art": "beat:common/street-matchday-crowd-kr",
+      "caption": "The summer: six qualifiers"
      }
     },
     {
@@ -230,9 +216,8 @@
       "celtic:a-m-2016-09-13-barcelona-celtic"
      ],
      "visual": {
-      "type": "illustration",
-      "art": "beat:common/europe-stadium-night-n",
-      "caption": "The Champions League draw"
+      "type": "matchday",
+      "claim": "celtic:a-m-2016-08-23-h-beer-sheva-celtic"
      }
     }
    ]
@@ -247,8 +232,9 @@
       "w-rangers-hattrick"
      ],
      "visual": {
-      "type": "versus",
-      "claim": "celtic:h-2016-09-10-rangers"
+      "type": "illustration",
+      "art": "beat:common/street-matchday-crowd-kr",
+      "caption": ""
      },
      "camera": "push"
     },
@@ -259,11 +245,9 @@
       "w-rangers-hattrick"
      ],
      "visual": {
-      "type": "fact",
-      "heading": "Dembélé · three goals",
-      "text": "The first Celtic hat-trick against Rangers since Harry Hood, 1973.",
-      "claim": "w-rangers-hattrick",
-      "backdrop": "beat:common/celebration-pile-kr"
+      "type": "illustration",
+      "art": "beat:common/celebration-pile-kr",
+      "caption": "Dembélé · three goals"
      },
      "sfx": "roar"
     },
@@ -299,16 +283,9 @@
       "celtic:a-m-2016-12-06-man-city-celtic"
      ],
      "visual": {
-      "type": "form",
-      "claims": [
-       "celtic:a-m-2016-09-13-barcelona-celtic",
-       "celtic:a-m-2016-09-28-celtic-man-city",
-       "celtic:a-m-2016-10-19-celtic-monchengladbach",
-       "celtic:a-m-2016-11-01-monchengladbach-celtic",
-       "celtic:a-m-2016-11-23-celtic-barcelona",
-       "celtic:a-m-2016-12-06-man-city-celtic"
-      ],
-      "label": "The group: no wins in six"
+      "type": "illustration",
+      "art": "beat:common/street-matchday-crowd-kr",
+      "caption": "The group: no wins in six"
      }
     },
     {
@@ -317,9 +294,8 @@
       "celtic:h-2016-11-27-aberdeen"
      ],
      "visual": {
-      "type": "illustration",
-      "art": "beat:common/ticket-office-window-kr",
-      "caption": "The League Cup"
+      "type": "matchday",
+      "claim": "celtic:h-2016-11-27-aberdeen"
      }
     }
    ]
@@ -333,8 +309,9 @@
       "celtic:h-2016-10-23-rangers"
      ],
      "visual": {
-      "type": "versus",
-      "claim": "celtic:h-2016-10-23-rangers"
+      "type": "illustration",
+      "art": "beat:common/street-matchday-crowd-kr",
+      "caption": ""
      }
     },
     {
@@ -356,11 +333,9 @@
       "w-league-cup-final"
      ],
      "visual": {
-      "type": "stat",
-      "value": "100",
-      "label": "Major trophies in Celtic's history",
-      "claim": "w-league-cup-final",
-      "backdrop": "beat:common/archive-trophy-spotlight"
+      "type": "illustration",
+      "art": "beat:common/archive-trophy-spotlight",
+      "caption": "Major trophies in Celtic's history"
      }
     },
     {
@@ -436,16 +411,9 @@
       "celtic:h-2017-03-05-st-mirren"
      ],
      "visual": {
-      "type": "timeline",
-      "claims": [
-       "celtic:h-2016-12-31-rangers",
-       "celtic:h-2017-01-22-albion-rovers",
-       "celtic:h-2017-01-29-heart-of-midlothian",
-       "celtic:h-2017-02-11-inverness-caledonian-thistle",
-       "celtic:h-2017-03-05-st-mirren"
-      ],
-      "label": "The winter",
-      "backdrop": "beat:common/terrace-full-kr"
+      "type": "illustration",
+      "art": "beat:common/street-matchday-crowd-kr",
+      "caption": "The winter"
      },
      "pace": "fast"
     },
@@ -474,9 +442,8 @@
       "celtic:h-2017-04-16-ross-county"
      ],
      "visual": {
-      "type": "illustration",
-      "art": "beat:common/close-hands-fence-kr",
-      "caption": "April 2017"
+      "type": "matchday",
+      "claim": "celtic:h-2017-04-05-partick-thistle"
      },
      "mood": "tense"
     },
@@ -487,11 +454,9 @@
       "w-cup-semi"
      ],
      "visual": {
-      "type": "fact",
-      "heading": "Scottish Cup semi-final",
-      "text": "Celtic 2–0 Rangers. The first win over Rangers at this stage since 1925.",
-      "claim": "w-cup-semi",
-      "backdrop": "beat:common/choreography-kr"
+      "type": "illustration",
+      "art": "beat:common/choreography-kr",
+      "caption": "Scottish Cup semi-final"
      }
     },
     {
@@ -500,8 +465,9 @@
       "celtic:h-2017-04-29-rangers"
      ],
      "visual": {
-      "type": "versus",
-      "claim": "celtic:h-2017-04-29-rangers"
+      "type": "illustration",
+      "art": "beat:common/street-matchday-crowd-kr",
+      "caption": ""
      },
      "sfx": "roar"
     },
@@ -512,11 +478,8 @@
       "w-league"
      ],
      "visual": {
-      "type": "stat",
-      "value": "106",
-      "label": "Points · unbeaten in 38",
-      "claim": "w-league",
-      "backdrop": "beat:common/trophy-lift-crowd-kr"
+      "type": "matchday",
+      "claim": "celtic:h-2017-05-21-heart-of-midlothian"
      },
      "mood": "joy"
     },
@@ -554,11 +517,9 @@
       "w-cup-final"
      ],
      "visual": {
-      "type": "stat",
-      "value": "9'",
-      "label": "Jonny Hayes · Aberdeen 1–0",
-      "claim": "w-cup-final",
-      "backdrop": "beat:common/header-goalmouth-kr"
+      "type": "illustration",
+      "art": "beat:common/header-goalmouth-kr",
+      "caption": "Jonny Hayes · Aberdeen 1–0"
      },
      "mood": "tense",
      "sfx": "gasp"
@@ -570,11 +531,8 @@
       "w-cup-final"
      ],
      "visual": {
-      "type": "stat",
-      "value": "11'",
-      "label": "Stuart Armstrong · 1–1",
-      "claim": "w-cup-final",
-      "backdrop": "beat:common/volley-edge-box-kr"
+      "type": "matchday",
+      "claim": "celtic:m-dh-cd23ce65f7cc"
      }
     },
     {
@@ -614,11 +572,9 @@
       "w-cup-final"
      ],
      "visual": {
-      "type": "stat",
-      "value": "47",
-      "label": "Domestic matches · unbeaten",
-      "claim": "w-cup-final",
-      "backdrop": "beat:common/trophy-lift-crowd-kr"
+      "type": "illustration",
+      "art": "beat:common/trophy-lift-crowd-kr",
+      "caption": "Domestic matches · unbeaten"
      },
      "mood": "joy"
     },

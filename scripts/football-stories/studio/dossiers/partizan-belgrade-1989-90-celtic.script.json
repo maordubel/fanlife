@@ -128,11 +128,9 @@
       "partizan-belgrade:m-uefa-1211"
      ],
      "visual": {
-      "type": "fact",
-      "heading": "A home match, away from home",
-      "text": "A one-match UEFA stadium ban. The first leg goes to Mostar.",
-      "claim": "w-mostar",
-      "backdrop": "beat:common/away-bus-floodlights"
+      "type": "illustration",
+      "art": "beat:common/away-bus-floodlights",
+      "caption": "A home match, away from home"
      }
     },
     {
@@ -153,9 +151,8 @@
       "partizan-belgrade:m-uefa-1211"
      ],
      "visual": {
-      "type": "goal",
-      "claim": "partizan-belgrade:m-uefa-1211",
-      "scorer": 0
+      "type": "matchday",
+      "claim": "partizan-belgrade:m-uefa-1211"
      },
      "sfx": "roar"
     },
@@ -178,9 +175,9 @@
       "partizan-belgrade:m-uefa-1211"
      ],
      "visual": {
-      "type": "goal",
-      "claim": "partizan-belgrade:m-uefa-1211",
-      "scorer": 1
+      "type": "illustration",
+      "art": "beat:common/street-matchday-crowd-kr",
+      "caption": ""
      }
     },
     {
@@ -190,7 +187,7 @@
       "w-glasgow"
      ],
      "visual": {
-      "type": "versus",
+      "type": "matchday",
       "claim": "partizan-belgrade:m-uefa-1211"
      },
      "mood": "tense"
@@ -207,9 +204,9 @@
       "w-glasgow"
      ],
      "visual": {
-      "type": "goal",
-      "claim": "partizan-belgrade:m-uefa-1212",
-      "scorer": 0
+      "type": "illustration",
+      "art": "beat:common/street-matchday-crowd-kr",
+      "caption": ""
      },
      "sfx": "gasp"
     },
@@ -220,11 +217,9 @@
       "w-glasgow"
      ],
      "visual": {
-      "type": "fact",
-      "heading": "Dziekanowski · 25', 46'",
-      "text": "Celtic 2–1 Partizan. Aggregate 3–3, away goals one each.",
-      "claim": "w-glasgow",
-      "backdrop": "beat:common/header-goalmouth-kr"
+      "type": "illustration",
+      "art": "beat:common/header-goalmouth-kr",
+      "caption": "Dziekanowski · 25', 46'"
      },
      "pace": "fast"
     },
@@ -250,9 +245,9 @@
       "w-glasgow"
      ],
      "visual": {
-      "type": "goal",
-      "claim": "partizan-belgrade:m-uefa-1212",
-      "scorer": 1
+      "type": "illustration",
+      "art": "beat:common/street-matchday-crowd-kr",
+      "caption": ""
      },
      "pace": "fast"
     },
@@ -263,11 +258,9 @@
       "w-glasgow"
      ],
      "visual": {
-      "type": "stat",
-      "value": "3",
-      "label": "Dziekanowski · hat-trick",
-      "claim": "w-glasgow",
-      "backdrop": "beat:common/celebration-pile-kr"
+      "type": "illustration",
+      "art": "beat:common/celebration-pile-kr",
+      "caption": "Dziekanowski · hat-trick"
      },
      "pace": "fast"
     },
@@ -278,9 +271,8 @@
       "w-glasgow"
      ],
      "visual": {
-      "type": "goal",
-      "claim": "partizan-belgrade:m-uefa-1212",
-      "scorer": 2
+      "type": "matchday",
+      "claim": "partizan-belgrade:m-uefa-1212"
      },
      "pace": "fast",
      "sfx": "roar"
@@ -292,11 +284,9 @@
       "w-glasgow"
      ],
      "visual": {
-      "type": "stat",
-      "value": "4",
-      "label": "Dziekanowski · goals in one night",
-      "claim": "w-glasgow",
-      "backdrop": "beat:common/terrace-full-kr"
+      "type": "illustration",
+      "art": "beat:common/street-matchday-crowd-kr",
+      "caption": "Dziekanowski · goals in one night"
      },
      "mood": "tense",
      "sfx": "roar"
@@ -323,12 +313,12 @@
     {
      "narration": "A Celtic attack breaks down by the Partizan corner flag. The ball goes long, down the left. A cross comes in.",
      "claim_ids": [
-      "w-glasgow"
+      "w-glasgow",
+      "partizan-belgrade:m-uefa-1212"
      ],
      "visual": {
-      "type": "illustration",
-      "art": "beat:common/corner-flag-night",
-      "caption": "Two minutes left"
+      "type": "matchday",
+      "claim": "partizan-belgrade:m-uefa-1212"
      },
      "mood": "tense",
      "pace": "slow"
@@ -379,11 +369,9 @@
       "w-glasgow"
      ],
      "visual": {
-      "type": "fact",
-      "heading": "Aggregate 6–6",
-      "text": "Partizan through on away goals, four to one.",
-      "claim": "w-glasgow",
-      "backdrop": "beat:common/dugout-substitutes"
+      "type": "illustration",
+      "art": "beat:common/dugout-substitutes",
+      "caption": "Aggregate 6–6"
      }
     }
    ]
@@ -415,8 +403,9 @@
       "partizan-belgrade:m-uefa-1766"
      ],
      "visual": {
-      "type": "versus",
-      "claim": "partizan-belgrade:m-uefa-1767"
+      "type": "illustration",
+      "art": "beat:common/street-matchday-crowd-kr",
+      "caption": ""
      },
      "sfx": "roar"
     },
@@ -428,17 +417,9 @@
       "w-cup"
      ],
      "visual": {
-      "type": "timeline",
-      "claims": [
-       "partizan-belgrade:m-uefa-1211",
-       "partizan-belgrade:m-uefa-1212",
-       "partizan-belgrade:m-uefa-1766",
-       "partizan-belgrade:m-uefa-1767",
-       "partizan-belgrade:m-uefa-2467",
-       "partizan-belgrade:m-uefa-2468"
-      ],
-      "label": "The Cup Winners' Cup, 1989–90",
-      "backdrop": "beat:common/newspaper-stand-n"
+      "type": "illustration",
+      "art": "beat:common/newspaper-stand-n",
+      "caption": "The Cup Winners' Cup, 1989–90"
      }
     },
     {
@@ -458,11 +439,9 @@
       "w-berserking"
      ],
      "visual": {
-      "type": "fact",
-      "heading": "The Berserking",
-      "text": "A piano concerto by James MacMillan, inspired by the away-goals rule.",
-      "claim": "w-berserking",
-      "backdrop": "beat:common/old-photo-wall-kr"
+      "type": "illustration",
+      "art": "beat:common/old-photo-wall-kr",
+      "caption": "The Berserking"
      }
     },
     {
