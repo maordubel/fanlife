@@ -391,6 +391,13 @@ def rules(beats: list[dict]) -> None:
                 p[-1].pop('focus', None)
                 if p[-1].get('cam'):    # the push that leaves a question: the dolly, as far as it goes
                     p[-1].update({'cam': 'dolly', 'ci': 1.0})
+    vary_moves(beats)
+
+
+def vary_moves(beats: list[dict]) -> None:
+    """No camera move three times running, film-wide. Run again after every pass that adds pictures (the press kit, the
+    owner's reveals, LIFE): the Celtic film of 28.11.2026 failed "the same camera move (breath) three times in a row"
+    twice, because the press pass came after the editor's rules."""
     seq = [x for b in beats for x in pictures(b)]
     for _ in range(3):   # a fix can make a new run with its neighbours: settle it (three passes are always enough here)
         again = False

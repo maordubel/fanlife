@@ -585,12 +585,43 @@ class Adapter:
                 names |= {k for k in (lex.get('names') or {}) if k[:1].isupper() and len(k) > 3}
             except (OSError, ValueError):
                 pass
-            for f in (self.led.get('facts') or []) if isinstance(self.led, dict) else []:
-                for x in (f.get('fact') or {}).get('scorers') or []:
-                    if isinstance(x, dict) and x.get('name'):
-                        names.add(x['name'])
-            self._names = names
+            claims = [(c.get('fact') or {}) for c in ((self.led.get('claims') or self.led.get('facts') or []) if isinstance(self.led, dict) else [])]
+            for f in claims:   # the ledger keeps its claims under 'claims' (it read 'facts', so no scorer ever counted)
+                for key in ('scorers', 'club_scorers', 'opponent_scorers'):
+                    for x in f.get(key) or []:
+                        if isinstance(x, dict) and x.get('name'):
+                            names.add(x['name'])
+            self._names = {n for n in names if not self._place_or_club(n, claims)}
         return bool(self.names_on(text))
+
+    PLACE = re.compile(r'\b(?:Park|Stadium|Stadion|Stadio|Estadio|Arena|Ground|Road|Lane|Avenue|Field|Bowl|Hampden|Ibrox|Anfield|Wembley|Leoforos|Alexandras|Filadelfeia|Karaiskakis|Bloomfield|Agia Sophia)\b', re.I)
+
+    def _place_or_club(self, name: str, claims: list[dict]) -> bool:
+        """The lexicon says how a club, a ground or a city is pronounced too: those are not people (28.11.2026: Celtic,
+        Hampden and Celtic Park were researched as faces, five minutes of a busy model each, and every line that named
+        the club was kept from a picture as if it named a man)."""
+        if not hasattr(self, '_not_people'):
+            words: set[str] = {str(self.led.get('club_name') or '')} if isinstance(self.led, dict) else set()
+            try:   # every club name the archive knows: its short forms, the reviewed English names, the compiled packs
+                from .. import research as R
+                short = json.loads((R.NAMES_EN / 'club-short-forms.json').read_text(encoding='utf-8')).get('names') or {}
+                words |= set(short.values()) | set(R._names_en('clubs').values())
+                for pack in R.COMPILED.glob('*.json'):
+                    words.add(pack.stem.replace('-', ' ').title())
+            except (OSError, ValueError, AttributeError):
+                pass
+            for f in claims:
+                for key in ('opponent', 'club', 'city', 'venue', 'second', 'runner_up', 'winner', 'stadium'):
+                    v = f.get(key)
+                    v = v.get('name') if isinstance(v, dict) else v
+                    if isinstance(v, str) and v:
+                        words.add(v)
+            self._not_people = {w.strip() for w in words if w and w.strip()}
+            self._not_people_words = {t for w in self._not_people for t in re.findall(r"[\w'’-]+", w)}
+        if name in self._not_people or self.PLACE.search(name):
+            return True
+        toks = re.findall(r"[\w'’-]+", name)
+        return len(toks) == 1 and toks[0] in self._not_people_words   # "Celtic" in "Celtic Park"; "Madrid" in "Real Madrid"
 
     def names_on(self, text: str) -> list[str]:
         """The real people this line names (see `named`), longest name first."""
@@ -1056,6 +1087,53 @@ class Adapter:
             if k and not any(a < k['dt'] + k['d'] and k['dt'] < z for a, z in busy):   # never over a board or another line of type
                 b['shots'].append(k)
                 b['lang'] = X.languages(b['shots'], b['d'])
+        self.break_runs(raw)
+
+    RUN_AIM = 20.0   # editing rule 5 (the gate allows 24 s): aim under it, so a card landing inside a run still passes
+
+    def break_runs(self, raw: list[dict]) -> None:
+        """Editing rule 5: no more than ~20 s in one visual language. A run of pictures that long gets the line of type
+        the narrator turns on, on the beat nearest its middle where that line holds most of the beat — so the beat changes
+        language (28.11.2026: the Celtic film held 48.6 s of plain pictures, and the re-plan could not break it)."""
+        def lead(b):
+            lg = b.get('lang') or X.languages(b['shots'], b['d'])
+            return max(lg, key=lambda k: (lg[k], k == 'documentary'))
+        for _ in range(24):
+            runs, cur = [], []
+            for b in raw:
+                if cur and lead(b) == lead(cur[-1]):
+                    cur.append(b)
+                else:
+                    if cur:
+                        runs.append(cur)
+                    cur = [b]
+            if cur:
+                runs.append(cur)
+            over = [r for r in runs if lead(r[0]) == 'documentary' and sum(b['d'] for b in r) > self.RUN_AIM]
+            if not over:
+                return
+            fixed = False
+            for r in over:
+                t0, tot = r[0]['t'], sum(b['d'] for b in r)
+                mid = t0 + tot / 2
+                for b in sorted(r, key=lambda b: abs(b['t'] + b['d'] / 2 - mid)):
+                    if b['meta']['type'] in ('end', 'follow', 'chapter') or any(x['kind'] == 'kinetic' for x in b['shots']):
+                        continue
+                    s = next((x for x in self.plan['shots'] if x['n'] == b['meta']['n']), {})
+                    k = X.punch(s.get('narration') or '', b['meta'].get('words') or [], b['t'], b['d'])
+                    busy = X.spans(b['shots'], b['d'], X.EXPLAIN_KINDS | X.KINETIC_KINDS)
+                    if k and not any(a < k['dt'] + k['d'] and k['dt'] < z for a, z in busy):
+                        b['shots'].append(k)
+                        b['lang'] = X.languages(b['shots'], b['d'])
+                        if lead(b) != 'documentary':
+                            fixed = True
+                            break
+                        b['shots'].pop()   # the line is too short to lead the beat: try the next one
+                        b['lang'] = X.languages(b['shots'], b['d'])
+                if fixed:
+                    break
+            if not fixed:
+                return
 
     @staticmethod
     def spoken(beats: list[dict]) -> list[dict]:
@@ -1316,6 +1394,7 @@ class Adapter:
                         x['rows'] = rows
                     elif 'crowd' in x['fx']:
                         x['fx'] = [f for f in x['fx'] if f not in ('crowd', 'flags')] or ['dust']
+        E.vary_moves(out)   # the passes above add pictures after the editor's rules
         return self.spoken(out)
 
 

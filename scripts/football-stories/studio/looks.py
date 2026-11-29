@@ -203,6 +203,11 @@ def after_film(job_dir: Path, log=print, call=None, commit=None) -> list[str]:
             e = research(o['name'], o.get('club') or '', o.get('era') or '', o.get('season') or '', log=log, call=call)
         except Exception as x:  # noqa: BLE001 — a quota, a network: the card holds, the film goes on
             log(f"Looks: {o['name']} not researched ({str(x)[:120]})")
+            if 'WRITER_BUSY' in str(getattr(x, 'code', '')) or 'busy' in str(x).lower():
+                # a busy model is busy for the next name too: one wait, not five minutes a name (28.11.2026: 25 minutes
+                # of every render pass went to asking a model that had answered 429 to the first question)
+                log(f'Looks: the model is busy — the other {len(people) - people.index(o) - 1} wait for the next film')
+                break
             continue
         e['asked'] = today.isoformat()
         book[k] = e
