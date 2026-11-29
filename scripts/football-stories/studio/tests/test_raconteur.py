@@ -230,11 +230,11 @@ class ThePress(unittest.TestCase):
 
     def test_the_press_prints_only_the_clubs_colour_paper_and_ink_and_stays_flat(self):
         from studio.docu import press
-        files = {k: f'{k}.webp' for k in press.PIECES}
+        files = {k: f'{k}.webp' for k in press.kit()}
         f = B.Film({'palette': {'us': '#B02D10', 'them': '#333333'}, 'silent': True}, __import__('pathlib').Path('.'))
         f.gazette({'page': 'front', 'head': ['370 people', 'were in the', 'ground'], 'deck': 'in Oldtown', 'kicker': 'Cup', 'body': 'x', 'files': files, 'off': 0, 'total': 8}, 0.0, 8.0)
         for sc in press.SCENES:
-            f.gazette({'page': 'scene', 'scene': sc, 'files': files, 'seed': sc}, 8.0, 4.0)
+            f.gazette({'page': 'scene', 'scene': sc, 'files': files, 'seed': sc, 'photo': 'photo-terrace', 'prop': 'prop-trophy'}, 8.0, 4.0)
         html, js = ' '.join(f.clips), ' '.join(f.tw)
         self.assertIn('370</i> people', html)
         self.assertNotRegex(js, r'rotationX|rotationY|perspective')       # a 3D transform drops the motion blur to its slow tier
@@ -251,7 +251,7 @@ class ThePress(unittest.TestCase):
 
     def test_the_press_kit_is_in_the_repository(self):
         from studio.docu import press
-        self.assertEqual(set(press.kit()), set(press.PIECES))
+        self.assertLessEqual(set(press.PIECES), set(press.kit()))   # the Flow pieces, and the owner's own beside them (kit/press/owner)
 
 
 if __name__ == '__main__':
