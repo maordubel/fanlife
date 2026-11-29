@@ -25,7 +25,7 @@ export type DeskClub={id:string;name:string;country:string;primary:string;line:'
  collection:{uefaMatches:number;historyMatches:number;alarm:string|null}
  /** review D05: who the archive holds and who still waits for a second source — never lowered to look complete */
  coverage:Coverage|null}
-export type Coverage={players:number;approved:number;waiting:number;noPosition:number}
+export type Coverage={players:number;approved:number;waiting:number;noPosition:number;/** the connected archive index (lib/archive-index): men a season, line-up names no record answers */index?:{perSeason:number;seasons:number;unlinked:number}|null}
 export type Desk={waiting:DeskClub[];line:DeskClub[];open:DeskClub[];kpis:{waiting:number;inLine:number;openClubs:number;gatesOpen:number;couldOpen:number};health:string[]}
 
 export type GateInput={key:GateKey;number:number;state:string;eligible:number;target:number;playable:boolean;openNow:boolean}
@@ -42,6 +42,7 @@ export function coverageText(c:Coverage):string{
  const parts=[`${c.approved} of ${c.players} players are in the archive`]
  if(c.waiting)parts.push(`${c.waiting} wait for a second source (confidence 1)`)
  if(c.noPosition)parts.push(`${c.noPosition} have no recorded position`)
+ if(c.index)parts.push(`the index holds ${c.index.perSeason} men a season over ${c.index.seasons} seasons${c.index.unlinked?`, ${c.index.unlinked} line-up names still match no player`:''}`)
  return parts.join(' · ')+'.'
 }
 /** What the full opening puts in place after the owner's click (scripts/clubs/promote.ts) — said on the card before and after. */

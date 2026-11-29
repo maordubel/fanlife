@@ -1,4 +1,5 @@
 'use client'
+import {ApproveEverything} from './ApproveEverything'
 import {Pipeline} from './Pipeline'
 import {Launch} from './Launch'
 import {useEffect,useState} from 'react'
@@ -76,6 +77,7 @@ function Decisions({club,api,onChange}:{club:Omit<Club,'sources'|'findings'>;api
   <div className="cr-filters"><div role="group" aria-label="What to check" className="cr-toggle">{([['findings','Facts'],['sources','Pages']] as const).map(([k,l])=><button key={k} type="button" className="min-h-tap" aria-pressed={kind===k} onClick={()=>{setKind(k);setPage(1)}}>{l}</button>)}</div>
    <label>Show<select value={state} onChange={e=>{setState(e.target.value);setPage(1)}}><option value="pending">Waiting for you</option><option value="decided">Already decided</option><option value="all">Everything</option></select></label><span className="muted">{data?`${data.total} ${kind==='findings'?'fact':'page'}${data.total===1?'':'s'}`:'Loading…'}</span></div>
   <p className="muted">{kind==='findings'?'Each fact was read from a public page. Say Yes if it is right. A Yes does not change a game by itself: the game data is rebuilt from approved facts on the Launch page.':'Open each page and check it is a real, reliable source. A fact can only be approved once every page it comes from is checked.'}</p>
+  {state==='pending'&&(data?.total??0)>0&&<ApproveEverything club={club.id} clubName={club.name} label={`Yes to everything waiting for ${club.name}`}/>}
   {state==='pending'&&kind==='findings'&&bySource.length>0&&<div className="cr-allfrom"><p className="eyebrow">FASTER</p>{bySource.map(([id,s])=><p key={id}><button type="button" className="min-h-tap button secondary" disabled={api.busy} onClick={()=>void allFrom(id,s.title)}>Yes to all {s.waiting} from “{s.title}”</button>{!s.reviewed&&<small className="muted"> This also marks the page as checked. <a href={s.url} target="_blank" rel="noreferrer">Open it first ↗</a></small>}</p>)}</div>}
   {data?.rows.length===0&&<p className="empty">{state==='pending'?'Nothing is waiting for you here.':'Nothing here.'}</p>}
   {data?.rows.map(row=>'field' in row?<article className="source cr-q" key={row.id}>

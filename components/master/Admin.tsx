@@ -21,6 +21,7 @@ import type {Features} from '@/lib/features'
 import type {TopAdSetting} from '@/lib/top-ad'
 import {GoalsAutomation} from './GoalsAutomation'
 import {deskHref,type AttentionItem} from '@/lib/master/attention'
+import {ApproveEverything} from './ApproveEverything'
 import type {StorageRow,Integration} from '@/lib/master/storageMap'
 import {SCHEDULES,githubActions} from '@/lib/master/schedules'
 
@@ -64,6 +65,7 @@ export function Admin({tasks,features,initial,summaries,adapters,runs,display,st
   {status}
   {section==='overview'&&<>
    <header className="desk-head"><p className="desk-kicker">The desk</p><h1 className="desk-h1">What needs you now</h1></header>
+   {attention.some(a=>/^(findings|changed):/.test(a.id))&&<ApproveEverything label={`Approve everything waiting (${attention.filter(a=>/^(findings|changed):/.test(a.id)).length} clubs)`}/>}
    {tasks??<>   {attention.length===0?<div className="desk-state" data-state="ok"><b>Nothing waiting.</b> No blocker, decision, failed run or storage problem.</div>:
    <ol className="desk-inbox">{attention.slice(0,5).map(a=><li key={a.id} data-priority={a.priority}><span className="desk-stamp">{a.priority===1?'Blocking':a.priority===2?'To decide':'Worth a look'}</span><div><p className="desk-inbox-club">{a.clubName?<bdi>{a.clubName}</bdi>:'Whole application'}</p><h2>{a.title}</h2><p>{a.reason}</p></div><Link className="desk-btn" href={a.href}>{a.cta} →</Link></li>)}</ol>}
    {attention.length>5&&<details className="desk-more"><summary className="min-h-tap">{attention.length-5} more waiting</summary><ol className="desk-inbox">{attention.slice(5).map(a=><li key={a.id} data-priority={a.priority}><span className="desk-stamp">{a.priority===1?'Blocking':a.priority===2?'To decide':'Worth a look'}</span><div><p className="desk-inbox-club">{a.clubName?<bdi>{a.clubName}</bdi>:'Whole application'}</p><h2>{a.title}</h2><p>{a.reason}</p></div><Link className="desk-btn" href={a.href}>{a.cta} →</Link></li>)}</ol></details>}</>}
