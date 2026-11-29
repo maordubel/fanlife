@@ -40,7 +40,7 @@ import {resumeLine} from '@/lib/life/hood/resume'
 import {streetLine, type StreetWho} from '@/lib/life/hood/streetTalk'
 import {atBarrier, inStand, pitchCentre} from '@/lib/life/hood/places/stand'
 import {steerFrame, toWorld, wayTo, type SteerFrame, type Way} from '@/lib/life/hood/steer'
-import {GOAL_AFTER, fixtureOf, goalDue, goalFlag, ourGoals, radioTonight, tonightOf} from '@/lib/life/hood/matchday'
+import {GOAL_AFTER, TOLD_R, fixtureOf, goalDue, goalFlag, ourGoals, radioTonight, toldBy, tonightOf} from '@/lib/life/hood/matchday'
 import {endsInside} from '@/lib/life/hood/story/job'
 import {homeUse, roomAt, type HomeUse} from '@/lib/life/hood/places/home'
 import {inYard, schoolRoomAt, schoolUse, type SchoolUse} from '@/lib/life/hood/places/school'
@@ -533,7 +533,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   }, [ready, club, go, start, chapterAt, freshRun, sl])
   useEffect(() => { if (shell.screen !== 'boot') { const t = window.setTimeout(() => setBootGone(true), 900); return () => window.clearTimeout(t) } }, [shell.screen])
   useEffect(() => () => { window.clearTimeout(timers.current.banner); window.clearTimeout(timers.current.place) }, [])
-  useEffect(() => { if (probe) { const win = window as unknown as {__hood?: unknown; __hoodShell?: unknown}; win.__hood = runRef.current; win.__hoodShell = {go, amb: () => ambRef.current, nights: () => nights, film: (id: FilmId) => playFilm(id, null), patch: (st: Partial<StoryPlay['state']>) => setPlay({...playRef.current, state: {...playRef.current.state, ...st}}), get screen() { return shellRef.current.screen }, openTalk, get story() { return playRef.current }, get giver() { return focusOf(playRef.current)?.giver ?? null }, nextBeat} } }, [probe, go, openTalk, nextBeat])
+  useEffect(() => { if (probe) { const win = window as unknown as {__hood?: unknown; __hoodShell?: unknown}; win.__hood = runRef.current; win.__hoodShell = {go, amb: () => ambRef.current, nights: () => nights, state: () => playRef.current.state, film: (id: FilmId) => playFilm(id, null), patch: (st: Partial<StoryPlay['state']>) => setPlay({...playRef.current, state: {...playRef.current.state, ...st}}), get screen() { return shellRef.current.screen }, openTalk, get story() { return playRef.current }, get giver() { return focusOf(playRef.current)?.giver ?? null }, nextBeat} } }, [probe, go, openTalk, nextBeat])
 
   /* the picture */
   useEffect(() => {
@@ -646,6 +646,12 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
           if (!pt) wokeRef.current = false
           else { const gv = focusOf(playRef.current)?.giver ?? 'dad', gp = level.hood!.people.find(q => q.id === gv)
             if (offerNow({home: level.hood!.home, hero: sim, giver: gp})) { wokeRef.current = false; feelRef.current.pending = null; openScript(pt) } } }
+        // from a friend (matchday.ts): a goal of a night he lived and never saw, heard or caught on the radio is told him by
+        // his mate the next time he stands beside him, once
+        if (fno % 30 === 0 && scr === 'playing' && !playRef.current.plan) { const mt = level.hood!.people.find(q => q.id === 'mate')
+          if (mt && Math.hypot(mt.x - sim.x, mt.z - sim.z) < TOLD_R) { const cur = playRef.current.state, tb = toldBy({done: cur.done, nights, flags: cur.flags})
+            if (tb) { setPlay({...playRef.current, state: {...cur, flags: {...cur.flags, [goalFlag(tb.of)]: 'told'}}}); cue('objective')
+              showBanner('major', hoodWord('hood.told.title', {who: namesRef.current.mate ?? hoodWord('hood.who.mate')}), hoodWord('hood.told.sub', {result: tb.result})); window.setTimeout(persist, 0) } } }
         // the goal: at the barrier or anywhere in the stand he sees it; anywhere else he hears the roar, and the life keeps which
         const g = goalAt.current
         if (sp && g && fno % 10 === 0 && scr === 'playing' && sim.t >= g.t) {

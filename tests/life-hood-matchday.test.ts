@@ -1,7 +1,7 @@
 import {describe, expect, it} from 'vitest'
 import {FILM_KID, filmCues, filmFrame, filmLength, filmNightOf, type FilmWorld} from '@/lib/life/hood/film'
 import {hoodWord} from '@/lib/life/hood/words'
-import {GOAL_AFTER, RADIO_FROM, fixtureOf, goalDue, goalFlag, ourGoals, radioTonight, tonightOf} from '@/lib/life/hood/matchday'
+import {GOAL_AFTER, RADIO_FROM, fixtureOf, goalDue, goalFlag, ourGoals, radioTonight, toldBy, tonightOf} from '@/lib/life/hood/matchday'
 import {hoodLevel} from '@/lib/life/hood/level'
 import {MISSIONS, missionById} from '@/lib/life/hood/story'
 import {barrierSpot, endsInside, toHoodJob} from '@/lib/life/hood/story/job'
@@ -17,6 +17,16 @@ const W: FilmWorld = {hero: {x: at.x, z: at.z}, who: {x: at.x + 0.62, z: at.z}, 
 const frames = (w: FilmWorld) => { const out = []; let shot = -1; for (let t = 0; t <= filmLength('the-goal') + 0.2; t += 1 / 30) { const f = filmFrame('the-goal', t, w, shot); shot = f.shot; out.push(f) } return out }
 
 describe('LIFE · tonight, and whether a goal is due (lib/life/hood/matchday.ts)', () => {
+  it('from a friend: the newest night he lived and never saw, heard or caught is told him once, with the row\'s own scoreline', () => {
+    const nights = {old: night('home', 3, 1), last: night('away', 1, 2), nil: night('home', 0, 0)}
+    expect(toldBy({done: ['old', 'personal', 'last'], nights, flags: {}})).toMatchObject({of: 'last', result: 'A 1–2 B'})
+    for (const how of ['seen', 'heard', 'radio', 'told']) expect(toldBy({done: ['old', 'last'], nights, flags: {[goalFlag('last')]: how}})).toBeNull()
+    // an old night is not news even if he missed it; a night with no goal of ours has nothing to tell; a personal chapter is skipped
+    expect(toldBy({done: ['last', 'nil'], nights, flags: {}})).toBeNull()
+    expect(toldBy({done: ['old', 'personal'], nights, flags: {}})?.of).toBe('old')
+    expect(toldBy({done: [], nights, flags: {}})).toBeNull()
+    for (const k of ['hood.told.title', 'hood.told.sub']) expect(hoodWord(k), k).not.toBe(k)
+  })
   it('the radio at home carries the night only on a matchday evening, and a goal heard there is lived', () => {
     const nights = {'the-end': night('home', 2, 0), 'nil': night('home', 0, 1)}
     const o = {open: 'the-end', day: 6, clock: RADIO_FROM + 30, nights, flags: {}}
