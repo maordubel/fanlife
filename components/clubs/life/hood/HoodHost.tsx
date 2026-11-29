@@ -40,7 +40,7 @@ import {resumeLine} from '@/lib/life/hood/resume'
 import {streetLine, type StreetWho} from '@/lib/life/hood/streetTalk'
 import {atBarrier, inStand, pitchCentre} from '@/lib/life/hood/places/stand'
 import {steerFrame, toWorld, wayTo, type SteerFrame, type Way} from '@/lib/life/hood/steer'
-import {GOAL_AFTER, goalDue, goalFlag, ourGoals, tonightOf} from '@/lib/life/hood/matchday'
+import {GOAL_AFTER, fixtureOf, goalDue, goalFlag, ourGoals, radioTonight, tonightOf} from '@/lib/life/hood/matchday'
 import {endsInside} from '@/lib/life/hood/story/job'
 import {homeUse, roomAt, type HomeUse} from '@/lib/life/hood/places/home'
 import {inYard, schoolRoomAt, schoolUse, type SchoolUse} from '@/lib/life/hood/places/school'
@@ -304,7 +304,18 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       window.setTimeout(persist, 0); return
     }
     if (u === 'cupboard') { go({t: 'open', to: 'cupboard'}); return }
-    if (u === 'radio') { cue('click'); showBanner('minor', hoodWord('hood.home.radio'), hoodWord('hood.home.radio.sub')); return }
+    if (u === 'radio') {
+      // on a matchday evening the radio carries the night (matchday.ts): a goal heard at home is a way of knowing too
+      const m = focusOf(playRef.current), rd = radioTonight({open: m && m.day === 'matchday' ? m.id : null, day: st.day, clock: clockRef.current, nights, flags: st.flags})
+      cue('click')
+      if (rd.kind === 'off') { showBanner('minor', hoodWord('hood.home.radio'), hoodWord('hood.home.radio.sub')); return }
+      const fx = fixtureOf(rd.night) ?? (rd.night.on ? slateDate(rd.night.on) : String(rd.night.year))
+      if (rd.kind === 'on') { showBanner('minor', hoodWord('hood.home.radio.on'), fx); return }
+      goalAt.current = null
+      setPlay({...playRef.current, state: {...st, flags: {...st.flags, [goalFlag(rd.of)]: 'radio'}}})
+      window.setTimeout(() => { cue('roar'); showBanner('major', hoodWord('hood.home.radio.goal'), hoodWord('hood.home.radio.goal.sub', {fixture: fx})) }, 1400)
+      window.setTimeout(persist, 0); return
+    }
     const m = morningAfter({age: st.age, done: st.done, nights, flags: st.flags})
     if (!m) { showBanner('minor', hoodWord('hood.home.use.table.none'), hoodWord('hood.home.paper')); return }
     setPlay({...playRef.current, state: {...st, money: st.money + CLIP_PAY, flags: {...st.flags, [clipFlag(m.of)]: true}}})

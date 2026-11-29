@@ -7,6 +7,7 @@
  * known, a night also has to fall in the years the chapter is lived (its age, a year either side); a great night
  * from another decade is not moved into a childhood.
  */
+import {readMatch} from '@/lib/life/universal/match'
 import {readArchive, type ClubArchiveView} from '@/lib/life/rush/archive'
 import {fitTemplate, type Fit} from '@/lib/life/rush/fit'
 import {templateById} from '@/lib/life/rush/templates'
@@ -78,10 +79,13 @@ export function chapterFits(view: ClubArchiveView, birthYear: number | null, mis
 export function storyNights(view: ClubArchiveView, birthYear: number | null, missions: readonly Mission[] = LIFE_CHAPTERS, chosen: ChosenNights = {}): Record<string, ArchiveRef> {
   const fits = chapterFits(view, birthYear, missions, chosen)
   const out: Record<string, ArchiveRef> = {}
+  const names = [...new Set([view.name, ...view.ownNames].filter(Boolean))]
   for (const m of missions) {
     const c = chosen[m.id], f = fits[m.id]?.anchor
     const n = nightFor(m, fits, birthYear, c && f && (f.on === c || f.factId === c) ? CHOSEN_YEARS : YEARS_EITHER_SIDE)
-    if (n.dated) out[m.id] = n.anchor
+    // the night's own scoreline, read from its title as recorded (universal/match.ts): the hood's films, the goal, the
+    // morning paper and the cupboard's stubs all stand on `match`, and a row handed over without it told them nothing
+    if (n.dated) out[m.id] = n.anchor.match || n.anchor.precision !== 'day' ? n.anchor : (r => r ? {...n.anchor, match: r} : n.anchor)(readMatch(n.anchor.title, names))
   }
   return out
 }
