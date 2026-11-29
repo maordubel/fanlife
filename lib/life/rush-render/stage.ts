@@ -912,6 +912,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   /* ───────────── the frame ───────────── */
   const camPos = new THREE.Vector3(level.start.x, 2, level.start.z + 4), camLook = new THREE.Vector3(level.start.x, 1.4, level.start.z - 6)
   let t = 0, shake = 0, speedFx = 0, flash = 0, heart = 0, lastHits = 0, lastCaught = 0
+  let poleDodge = 0
   let talkKey = '', talkT = 0, talkK = 0, shotKey = '', warm = 0, beatK = 0, talkFov = 40
   let talkFace: {x: number; y: number; z: number; fig?: THREE.Object3D} | null = null, ambNow: AmbState | null = null
   const rayCaster = new THREE.Raycaster(), rayFrom = new THREE.Vector3(), rayDir = new THREE.Vector3()
@@ -938,10 +939,15 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     // people
     const J = (tmpl.userData as FigureData)
     let slot = 0, slotDirty = false
+    // nobody walks between the lens and the one who speaks, or through a film's picture of two people: a passer-by who
+    // would cross that line this frame is simply not in it (seen once: a stranger's head across Dad's first line)
+    const lensTo = view.film ? view.film.hero : talkK > 0.4 && talkFace ? talkFace : null, lx0 = cam.position.x, lz0 = cam.position.z
+    const lvx = lensTo ? lensTo.x - lx0 : 0, lvz = lensTo ? lensTo.z - lz0 : 0, lv2 = lvx * lvx + lvz * lvz || 1
     for (let i = 0; i < people.length; i++) {
       const p = people[i]!
       if (p.mode === 'walk') { const w = walkerAt(level.walkers[p.idx]!, sim.t); p.x = w.x; p.z = w.z }
       const dx = p.x - sim.x, dz = p.z - sim.z, d2 = dx * dx + dz * dz
+      if (lensTo && p.mode !== 'target') { const u = Math.max(0, Math.min(1, ((p.x - lx0) * lvx + (p.z - lz0) * lvz) / lv2)), ox = p.x - (lx0 + lvx * u), oz = p.z - (lz0 + lvz * u); if (ox * ox + oz * oz < 0.8) { const gone = extras[i]; if (gone) gone.visible = false; continue } }
       if (d2 > 900 && p.mode !== 'target') continue
       if (d2 < 9 && !p.react && Math.random() < 0.5 && !sim.ended) p.react = 1.6
       p.react = Math.max(0, p.react - dt)
@@ -1289,7 +1295,16 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
       camPos.lerp(target, Math.min(dt * (dusk ? 3.5 : 5), 1))
       // the lens never goes into a facade: on the main street it stays inside the pavements (a crossing lets it out)
       if (dusk && !level.crossings.some(c => Math.abs(camPos.z - c) < 8)) camPos.x = THREE.MathUtils.clamp(camPos.x, -(level.walk - 0.8), level.walk - 0.8)
-      cam.position.copy(camPos)
+      // a lamp post is never between the lens and the boy: if one stands on that line (they are every 16 m along the
+      // kerb, look/dusk.ts), the lens slides round it toward the open road, eased so it is a drift and not a jump
+      let want = 0
+      if (dusk && level.hood) for (const sd of [-1, 1]) {
+        const px = sd * (level.half + 1.2), base = level.bounds.z1 + 4 + (sd > 0 ? 8 : 0), pz = base - Math.round((base - (camPos.z + sim.z) / 2) / 16) * 16
+        const vx = sim.x - camPos.x, vz = sim.z - camPos.z, v2 = vx * vx + vz * vz || 1, u = ((px - camPos.x) * vx + (pz - camPos.z) * vz) / v2
+        if (u > 0.04 && u < 0.97) { const ox = px - (camPos.x + vx * u), oz = pz - (camPos.z + vz * u), d = Math.hypot(ox, oz); if (d < 0.55) want = (ox >= 0 ? -1 : 1) * (0.65 - d) / Math.max(0.25, 1 - u) }
+      }
+      poleDodge += (Math.max(-2.2, Math.min(2.2, want)) - poleDodge) * Math.min(1, dt * 4)
+      cam.position.copy(camPos); cam.position.x += poleDodge
       const ahead = dusk ? 24 : 7
       camLook.lerp(new THREE.Vector3(sim.x + fx * ahead - fz * side * 0.4, dusk ? 1.6 : 1.45, sim.z + fz * ahead + fx * side * 0.4), Math.min(dt * 6, 1)); cam.lookAt(camLook)
       const fov = (view.intro > 0 ? 48 : dusk ? 64 : 54) + Math.min(sp, 10) * 1.2; cam.fov += (fov - cam.fov) * Math.min(dt * 4, 1)
