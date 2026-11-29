@@ -35,6 +35,7 @@ export type FlowCtx = {
   blocks: Block[]
   /** told where the buildings now stand, so the town hangs its balconies, awnings and pilotis on the pictures (town.ts) */
   onFronts?: (list: TownFront[]) => void
+  /** rooms inside a west-side building along these z (the flat): the mass of any building over them starts at `top` */ hollow?: {z0: number; z1: number; top: number}
 }
 export type FlowDress = {update(cam: THREE.Vector3): void; ready(): Promise<FlowReport>; dispose(): void}
 export type FlowReport = {facades: string[]; stadium: string | null; skyline: string | null; air?: string[]; env?: string | null; urls: string[]}
@@ -191,7 +192,10 @@ export function dressFlow(x: FlowCtx): FlowDress {
     const box = keep(new THREE.BoxGeometry(1, 1, 1))
     const vol = new THREE.InstancedMesh(box, x.wallMat ?? keep(new THREE.MeshStandardMaterial({color: '#ffffff', roughness: 0.9})), fronts.length)
     const m4 = new THREE.Matrix4()
-    fronts.forEach((fr, k) => { const L = loaded[fr.i]!; m4.makeScale(9.9, fr.H, fr.W - 0.02).setPosition(fr.s * (walk + 0.06 + 4.95), fr.H / 2 + fr.lift, fr.zc); vol.setMatrixAt(k, m4); vol.setColorAt(k, C(L.avg).lerp(C('#d8d0c2'), 0.35).multiplyScalar(1.05)) })
+    fronts.forEach((fr, k) => { const L = loaded[fr.i]!
+      // a building with rooms in it (the flat behind the front door) is hollow up to their ceiling: its mass begins above them
+      const hol = x.hollow && fr.s < 0 && fr.zc + fr.W / 2 > x.hollow.z0 && fr.zc - fr.W / 2 < x.hollow.z1 ? Math.min(x.hollow.top, fr.H - 0.5) : 0
+      m4.makeScale(9.9, fr.H - hol, fr.W - 0.02).setPosition(fr.s * (walk + 0.06 + 4.95), (fr.H + hol) / 2 + fr.lift, fr.zc); vol.setMatrixAt(k, m4); vol.setColorAt(k, C(L.avg).lerp(C('#d8d0c2'), 0.35).multiplyScalar(1.05)) })
     vol.receiveShadow = true; group.add(vol)
     roofs(fronts.map(fr => ({s: fr.s, zc: fr.zc, W: fr.W, H: fr.H + fr.lift})))
     // the town's 3D modules on these walls: storeys read from each picture (a shop floor, then ~3.1 m a storey)
