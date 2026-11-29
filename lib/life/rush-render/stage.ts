@@ -636,6 +636,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   let lifeDress: LifeDress | null = null
   if (level.hood) { try { lifeDress = dressLife({scene, keep, level, lite, night, primary: skin.p, secondary: skin.s, glowTex, lookFig: (L, o) => lookFig(L, o), rlook}) } catch { lifeDress = null } }
   const named = new Map<string, THREE.Group>()
+  let filmKid: THREE.Group | null = null
   const doorLights: THREE.PointLight[] = []
   const hoodDress: HoodDress | null = level.hood ? dressHood({lights: doorLights, scene, keep, level, skin, night, lite, banned: h => bannedColour(h, skin), tint, person: (L, id) => { const f = lookFig(L, {rank: 1, cast: id === 'dad' ? 'father' : id === 'kiosk' ? 'father_heavy' : id === 'neighbour' ? 'grandfather' : id === 'mate' ? 'teen' : undefined, scale: id === 'mate' ? 0.81 : undefined}); if (id) named.set(id, f); return f }, sign: (a, b, c, w, h) => signTex(a, b, c, w, h)}) : null
   type Npc = {fig: THREE.Group; step: number; extra: THREE.Group[]; x: number; z: number}
@@ -1151,6 +1152,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     // the supporter
     const sp = sim.speed
     const tired = sim.stamina < 0.25
+    if (filmKid) filmKid.visible = !!film && film.cast.some(c => c.who === 'kid')
     if (film) {
       // a film moment: he and whoever is in it stand, walk and feel what the frame says (film.ts); the street goes on round them
       const chest = child ? 0.82 : 1.2, shoulder = child ? 1.0 : 1.42
@@ -1161,6 +1163,8 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
         pose(fig, {speed: p.speed ?? 0, mood: p.mood ?? 'warm', joy: p.joy ?? 0.5, lookDown: p.lookDown ?? 0, celebrate: !!p.celebrate, gesture: p.gesture ?? null, bend: p.bend ?? 0, gaze: true, reach: r}, t, dt)
       }
       act(hero, film.hero, true); hero.visible = true
+      // the child a film brings: one small body, made the first time a film asks for it
+      if (!filmKid && troupe && film.cast.some(c => c.who === 'kid')) { const b = heroBody(7); filmKid = troupe.make(b.cast, {top: skin.p, height: b.height, child: true, scarf: scarfOf, pack: false, rank: 1}, () => figOf({...heroOpts, scale: 0.7})); filmKid.visible = false; scene.add(filmKid); named.set('kid', filmKid) }
       for (const c of film.cast) { const f = named.get(c.who); if (f) { f.visible = true; act(f, c, false) } }
     } else if (!heroCar) {
       hero.position.set(sim.x, hero.position.y, sim.z)
