@@ -55,7 +55,7 @@ import {Cupboard} from './Cupboard'
 import {Slip} from './Slip'
 import {echoFor, momentOf, MOMENTS} from '@/lib/life/hood/story/moments'
 import {cardFound, cardsHeld, kitOfYear, yearOf, type CardThing} from '@/lib/life/hood/things'
-import {albumPages, madeWhole, pageNow, pageOfCard} from '@/lib/life/hood/album'
+import {afterFind, afterSwapDouble, albumPages, doubleOf, doublesOf, findsOf, isDouble, madeWhole, pageNow, pageOfCard} from '@/lib/life/hood/album'
 import {AlbumScreen} from './AlbumScreen'
 import {NotebookScreen} from './NotebookScreen'
 import {BEEN, notebookOf, tracksGiver} from '@/lib/life/hood/notebook'
@@ -294,6 +294,9 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
     if (u === 'bell') { cue('schoolbell'); showBanner('minor', hoodWord('hood.school.bell'), hoodWord('hood.school.bell.sub')); return }
     if (u === 'swap') {
       const sw = swapState({age: st.age, week: st.week, flags: st.flags})
+      // a double buys a man he is missing, any day (album.ts); with none in his pocket there is the week's one kindness
+      const mine = sw !== 'grown' && doublesOf(st.flags) > 0 ? cardFound(club.things, yearOf(club.born, st.age), cardsRef.current) : null
+      if (mine) { paste(mine); setPlay({...playRef.current, state: {...st, flags: afterSwapDouble(st.flags)}}); window.setTimeout(persist, 0); return }
       const card = sw === 'open' ? cardFound(club.things, yearOf(club.born, st.age), cardsRef.current) : null
       if (!card) { showBanner(sw === 'grown' ? 'major' : 'minor', hoodWord('hood.school.swap'), hoodWord(sw === 'grown' ? 'hood.school.swap.grown' : sw === 'done' ? 'hood.school.swap.done' : 'hood.school.swap.all')); return }
       paste(card)
@@ -403,8 +406,15 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       } else if (e.k === 'pickup') {
         // a sticker in the street is a man who wore the shirt in the year this life has reached (THE ALBUM's own stickers)
         const card = e.kind === 'sticker' ? cardFound(club.things, yearOf(club.born, playRef.current.state.age), cardsRef.current) : null
-        if (card) {
-          paste(card); persist()
+        const st0 = playRef.current.state, held = e.kind === 'sticker' ? cardsHeld(club.things, cardsRef.current) : []
+        if (e.kind === 'sticker' && (card || held.length) && isDouble({have: held.length, finds: findsOf(st0.flags), left: card ? 1 : 0})) {
+          // a man he already has: a double, and the swap wall takes doubles (album.ts)
+          const d = doubleOf(held, findsOf(st0.flags))!
+          setPlay({...playRef.current, state: {...st0, flags: afterFind(st0.flags, true)}}); cue('pickup')
+          showBanner('minor', hoodWord('hood.album.double', {who: d.name}), hoodWord('hood.album.double.sub', {n: String(doublesOf(st0.flags) + 1)})); window.setTimeout(persist, 0)
+        } else if (card) {
+          setPlay({...playRef.current, state: {...st0, flags: afterFind(st0.flags, false)}})
+          paste(card); window.setTimeout(persist, 0)
         } else { showBanner('minor', w(`story.item.${e.kind}`)); cue(e.kind === 'coin' ? 'coin' : 'pickup') }
       }
       else if (e.k === 'hit') showBanner('minor', w('hood.ev.hit'))
@@ -758,7 +768,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   const albumNow = pageNow(album)
   const albumWhere = (() => { if (!albumNow || albumNow.whole && album.every(p => p.whole)) return []
     const out = sl.free.filter(i => !run.sim.got[i]).length, sw = swapState({age: play.state.age, week: play.state.week, flags: play.state.flags})
-    return [out > 1 ? w('hood.album.where.street', {n: String(out)}) : out === 1 ? w('hood.album.where.street.one') : w('hood.album.where.street.none'), ...(sw === 'open' ? [w('hood.album.where.swap')] : sw === 'done' ? [w('hood.album.where.swap.done')] : []), w('hood.album.where.feed')] })()
+    return [out > 1 ? w('hood.album.where.street', {n: String(out)}) : out === 1 ? w('hood.album.where.street.one') : w('hood.album.where.street.none'), ...(doublesOf(play.state.flags) > 0 && sw !== 'grown' ? [w('hood.album.where.doubles', {n: String(doublesOf(play.state.flags))})] : []), ...(sw === 'open' ? [w('hood.album.where.swap')] : sw === 'done' ? [w('hood.album.where.swap.done')] : []), w('hood.album.where.feed')] })()
   const openId = play.plan?.split('/')[0] ?? null, openNight = nightOf(openId)
   const stageWord = w(`story.stage.${stageOfAge(play.state.age)}`)
   const kicker = active ? (openNight ? nightLine(openNight) : w('story.active.kicker', {title: w(job!.titleKey), n: String(objIx - job!.from + 1), m: String(job!.steps)}))

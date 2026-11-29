@@ -1,5 +1,5 @@
 import {describe, expect, it} from 'vitest'
-import {ALBUM_FROM_AGE, albumCount, albumPages, madeWhole, pageNow, pageOfCard, seasonLabel} from '@/lib/life/hood/album'
+import {ALBUM_FROM_AGE, albumCount, albumPages, madeWhole, pageNow, pageOfCard, seasonLabel, afterFind, afterSwapDouble, doubleOf, doublesOf, findsOf, isDouble} from '@/lib/life/hood/album'
 import {cardFound, type CardThing, type HoodThings} from '@/lib/life/hood/things'
 
 const man = (id: string, from: number, to: number): CardThing => ({id, code: 'X', name: id.toUpperCase(), from, to, src: null, kit: null})
@@ -42,5 +42,19 @@ describe('LIFE · the album, a page to a season (lib/life/hood/album.ts)', () =>
   })
   it('moves "now" to the newest page he has when the year he has reached has no man on file', () => {
     const p = albumPages(T, BORN, 15, []); expect(p[p.length - 1]!.year).toBe(1990); expect(pageNow(p)!.year).toBe(1990)
+  })
+  it('doubles: every fourth envelope once he holds three is a man he has; the wall takes one for a man he misses', () => {
+    expect(isDouble({have: 2, finds: 3, left: 5})).toBe(false)
+    expect(isDouble({have: 3, finds: 3, left: 5})).toBe(true)
+    expect([0, 1, 2, 4, 5, 6].some(f => isDouble({have: 9, finds: f, left: 5}))).toBe(false)
+    // nothing new left in the club's wing: every envelope is a double
+    expect(isDouble({have: 4, finds: 0, left: 0})).toBe(true)
+    let flags: Record<string, unknown> = {}
+    flags = afterFind(flags, false); flags = afterFind(flags, true); flags = afterFind(flags, true)
+    expect([findsOf(flags), doublesOf(flags)]).toEqual([3, 2])
+    flags = afterSwapDouble(flags); flags = afterSwapDouble(flags); flags = afterSwapDouble(flags)
+    expect(doublesOf(flags)).toBe(0)
+    const held = [{id: 'a'}, {id: 'b'}]
+    expect([doubleOf(held, 3)?.id, doubleOf(held, 4)?.id, doubleOf([], 1)]).toEqual(['b', 'a', null])
   })
 })

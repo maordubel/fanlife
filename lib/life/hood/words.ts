@@ -51,6 +51,7 @@ const EN = {
   'hood.album.count': '{n} / {all}', 'hood.album.left': '{n} of {all} still out there', 'hood.album.left.one': 'One still out there', 'hood.album.whole': 'Every man of that season. The page is whole.', 'hood.album.stamp': 'Page whole',
   'hood.album.no': 'No. {n}', 'hood.album.missing': 'Not found yet', 'hood.album.out': 'Out there', 'hood.album.prev': 'The season before', 'hood.album.next': 'The season after', 'hood.album.page': 'Page {n} of {all}',
   'hood.album.where': 'Where to look this week', 'hood.album.where.street': '{n} lying about the pavements', 'hood.album.where.street.one': 'One lying about the pavements', 'hood.album.where.street.none': 'The pavements are picked clean until a chapter is done',
+  'hood.album.double': 'Got him: {who}', 'hood.album.double.sub': 'A double. {n} for the swap wall.', 'hood.album.where.doubles': 'Doubles in your pocket: {n}. The school wall swaps each for a man you miss',
   'hood.album.where.swap': 'One swap at the school wall, in the light', 'hood.album.where.swap.done': 'The swap wall has nothing new until next week', 'hood.album.where.feed': 'The street gives this season’s men first',
   'hood.album.chip': 'The album, {season}: {n} of {all}', 'hood.album.pasted': 'Pasted in · {season} · {n} of {all}', 'hood.album.pagewhole': 'A page is whole', 'hood.album.pagewhole.sub': '{season}: every man of that season.', 'hood.album.open': 'Open the album',
   'hood.school.use.desk': 'Open your desk', 'hood.school.use.swap': 'Swap stickers', 'hood.school.use.bell': 'Ring the bell',
