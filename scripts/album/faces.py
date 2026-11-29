@@ -40,16 +40,50 @@ def colour_name(hex_):
     return min(COLOURS, key=lambda k: sum((u - v) ** 2 for u, v in zip(COLOURS[k], (r, g, b))))
 
 
-def prompt_of(st, t, shirt='#C81E28'):
+# a stranger must still look like ONE man, not the album's stock face: features drawn from his person id (the same man every
+# run), hair cut to his decade. Never his likeness — the back of the sticker says so — but never a clone of the next slot.
+FACE = ['oval face', 'square jaw', 'long narrow face', 'round face', 'high cheekbones and an angular face', 'broad face', 'heart-shaped face', 'strong chin']
+NOSE = ['straight nose', 'aquiline nose', 'broad nose', 'small nose', 'crooked boxer nose', 'long nose', 'snub nose']
+EYES = ['deep-set eyes', 'wide-set eyes', 'hooded eyes', 'narrow eyes', 'large eyes', 'heavy-lidded eyes', 'almond eyes']
+BROWS = ['thick eyebrows', 'thin eyebrows', 'arched eyebrows', 'heavy straight eyebrows', 'bushy eyebrows']
+MARK = ['', 'cleft chin', 'prominent ears', 'light freckles', 'weathered skin', 'dimpled chin', 'a small scar on the eyebrow', 'thin lips', 'full lips', 'gaunt cheeks']
+LOOK = ['serious expression', 'slight smile', 'confident half smile', 'determined look', 'calm look', 'proud look']
+DECADE = {1880: ['centre-parted short hair', 'short slicked hair'], 1900: ['centre-parted short hair', 'short back and sides with a side parting'],
+          1910: ['centre-parted slicked hair', 'short back and sides'], 1920: ['slicked-back hair', 'side-parted brilliantined hair'],
+          1930: ['slicked-back side parting', 'short wavy side-parted hair'], 1940: ['side-parted combed hair', 'wavy combed-back hair'],
+          1950: ['short side parting', 'a small quiff', 'short wavy hair'], 1960: ['short combed fringe', 'neat side parting', 'mod haircut'],
+          1970: ['long shaggy hair with sideburns', 'curly permed hair', 'collar-length hair with a centre parting'],
+          1980: ['a mullet', 'permed curly hair', 'short sides and long back', 'feathered hair'],
+          1990: ['curtains with a centre parting', 'short cropped hair', 'a buzz cut', 'slicked-back hair'],
+          2000: ['spiky gelled hair', 'a buzz cut', 'short textured hair', 'a faux hawk'],
+          2010: ['a skin fade with a quiff', 'an undercut', 'short textured crop', 'a man bun'], 2020: ['a skin fade', 'a textured crop', 'a slick back fade']}
+
+
+def pick(pool, seed, k):
+    return pool[(seed >> (k * 4)) % len(pool)]
+
+
+def prompt_of(st, t, shirt='#C81E28', person=''):
+    seed = seed_of(person or st.get('person_id', '') or st.get('name', ''))
     skin = SKIN_WORDS[S.SRC.SKIN.index(t['skin'])] if t.get('skin') in S.SRC.SKIN else 'olive'
     hair = HAIR_WORDS.get(t.get('hairName'), 'dark brown')
-    ln = t.get('length', 'short')
-    hair_txt = 'bald head' if ln == 'bald' else f"{'curly ' if t.get('curly') else ''}{ln} {hair} hair"
-    face = ', full beard' if t.get('beard') else (', moustache' if t.get('moustache') else ', clean shaven')
     yr = st.get('from') or st.get('to')
-    era = f', {yr // 10 * 10}s hairstyle' if yr else ''
-    look = f'{hair_txt}{face}, {skin} skin'
-    return f'portrait of a footballer, {look}, man in his twenties{era}, plain {colour_name(shirt)} football shirt, {STYLE}'
+    dec = max(1880, min(2020, (yr or 1990) // 10 * 10))
+    ln = t.get('length', 'short')
+    cut = pick(DECADE[dec], seed, 0)
+    hair_txt = 'bald head' if ln == 'bald' else (f"{'curly ' if t.get('curly') else ''}{ln} {hair} hair" if t.get('measured') else f'{hair} hair, {cut}')
+    if t.get('beard'):
+        face = ', full beard'
+    elif t.get('moustache'):
+        face = ', moustache'
+    elif not t.get('measured') and dec >= 2000 and seed % 3 == 0:
+        face = ', short stubble'
+    else:
+        face = ', clean shaven'
+    feats = ', '.join(x for x in (pick(FACE, seed, 1), pick(NOSE, seed, 2), pick(EYES, seed, 3), pick(BROWS, seed, 4), pick(MARK, seed, 5), pick(LOOK, seed, 6)) if x)
+    age = 21 + (seed >> 28) % 13
+    era = f', {dec}s photograph look' if yr else ''
+    return f'portrait of a {age} year old footballer, {feats}, {hair_txt}{face}, {skin} skin{era}, plain {colour_name(shirt)} football shirt, {STYLE}'
 
 
 def render(pg, st, t, head_on=True, crop=False):
@@ -149,18 +183,22 @@ def main():
                     continue
                 t = led.get('traits') or S.SRC.era_default(st.get('from'))
                 fig = None
-                for k in range(4):  # a painting the press cannot use (no clear face, a close-up, a crowd) is painted again
+                best = None
+                for k in range(6):  # a painting the press cannot use (no clear face, a close-up, a crowd) is painted again
                     g = torch.Generator().manual_seed(seed_of(st['person_id']) + k)
-                    cand = pipe(prompt=prompt_of(st, t, clubs[club]['primary']), width=SIDE, height=SIDE,
+                    cand = pipe(prompt=prompt_of(st, t, clubs[club]['primary'], st['person_id']), width=SIDE, height=SIDE,
                                 num_inference_steps=a.steps, guidance_scale=0, generator=g).images[0]
                     f = S.face_of(cand)
                     if f and 0.12 * SIDE <= f[2] <= 0.5 * SIDE and f[1] + f[3] < 0.86 * SIDE:  # a clear face, head and shoulders
                         fig = cand
                         break
+                    if f and best is None and f[2] >= 0.08 * SIDE:
+                        best = cand
                     print(sid, 'repaint', k + 1, flush=True)
-                if fig is None:
+                fig = fig or best
+                if fig is None or S.face_of(fig) is None:
                     continue
-                fig = face_pass(refine, fig, S.face_of(fig), prompt_of(st, t, clubs[club]['primary']), seed_of(st['person_id']), a.steps)
+                fig = face_pass(refine, fig, S.face_of(fig), prompt_of(st, t, clubs[club]['primary'], st['person_id']), seed_of(st['person_id']), a.steps)
                 import gc; gc.collect()
                 out.parent.mkdir(parents=True, exist_ok=True)
                 fig.save(out, 'WEBP', quality=88, method=6)

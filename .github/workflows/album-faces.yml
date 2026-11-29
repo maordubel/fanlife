@@ -10,13 +10,13 @@ on:
       clubs: {description: 'Club ids, comma-separated (empty = every wing)', default: ''}
       redo: {description: 'Paint again faces that exist (true/false)', default: 'false'}
   push:
-    branches: [claude/album-faces-lab]
+    branches: [claude/album-faces-lab, claude/album-faces-run]   # -run: every face painted again, then every sticker pressed
 permissions:
   contents: write
   pull-requests: write
 concurrency: {group: album-faces, cancel-in-progress: false}
 env:
-  LAB_IDS: hapoel-tel-aviv:25,aek-athens:9,celtic:8,olympiacos:3,atalanta:5,aek-athens:18
+  LAB_IDS: hapoel-tel-aviv:1,hapoel-tel-aviv:2,hapoel-tel-aviv:3,olympiacos:2,aek-athens:12,celtic:5
 jobs:
   plan:
     runs-on: ubuntu-latest
@@ -24,7 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - id: p
-        env: {WANT: '${{ inputs.clubs }}', REDO: '${{ inputs.redo }}'}
+        env: {WANT: '${{ inputs.clubs }}', REDO: "${{ github.ref == 'refs/heads/claude/album-faces-run' && 'true' || inputs.redo }}"}
         run: |
           python3 - >> "$GITHUB_OUTPUT" <<'PY'
           import json, os, pathlib
@@ -45,7 +45,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        club: ${{ github.event_name == 'push' && fromJSON('["lab"]') || fromJSON(needs.plan.outputs.clubs) }}
+        club: ${{ github.ref == 'refs/heads/claude/album-faces-lab' && fromJSON('["lab"]') || fromJSON(needs.plan.outputs.clubs) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -59,7 +59,7 @@ jobs:
           pip install diffusers transformers accelerate peft rembg onnxruntime pillow playwright "opencv-contrib-python-headless<5" numpy
           python -m playwright install --with-deps chromium
       - name: Lab sheet
-        if: github.event_name == 'push'
+        if: github.ref == 'refs/heads/claude/album-faces-lab'
         run: |
           python scripts/album/faces.py --ids "$LAB_IDS" --redo --sheet content/generated/album-faces/_lab.jpg
           python scripts/album/stickers.py --ids "$LAB_IDS"
@@ -69,15 +69,15 @@ jobs:
           git config user.name github-actions[bot]; git config user.email 41898282+github-actions[bot]@users.noreply.github.com
           git add content/generated/album-faces && git commit -m "album faces: lab sheet [skip ci]" && git push
       - name: Paint ten faces
-        if: github.event_name == 'workflow_dispatch' && matrix.club != 'none'
+        if: github.ref != 'refs/heads/claude/album-faces-lab' && matrix.club != 'none'
         env: {IDS: '${{ matrix.club }}'}
         run: python scripts/album/faces.py --ids "$IDS" --redo
       - uses: actions/upload-artifact@v4
-        if: github.event_name == 'workflow_dispatch' && matrix.club != 'none'
+        if: github.ref != 'refs/heads/claude/album-faces-lab' && matrix.club != 'none'
         with: {name: 'faces-${{ strategy.job-index }}', path: 'content/generated/album-faces', if-no-files-found: ignore, retention-days: 3}
   press:
     needs: paint
-    if: github.event_name == 'workflow_dispatch' && !cancelled()
+    if: github.ref != 'refs/heads/claude/album-faces-lab' && !cancelled()
     runs-on: ubuntu-latest
     timeout-minutes: 300
     steps:
@@ -92,10 +92,10 @@ jobs:
         with: {python-version: '3.12'}
       - run: |
           pip install rembg onnxruntime pillow playwright "opencv-contrib-python-headless<5" numpy
-          curl -sSL -o "$RUNNER_TEMP/lbf.yaml" https://raw.githubusercontent.com/kurnianggoro/GSOC2017/master/data/lbfmodel.yaml
+          curl -sSL -o "$RUNNER_TEMP/lbf.yaml" https://raw.githubusercontent.com/kurnianggoro/GSOC2017/master/data/lbfmodel.yaml && curl -sSL -o "$RUNNER_TEMP/gfpgan.onnx" https://github.com/facefusion/facefusion-assets/releases/download/models-3.0.0/gfpgan_1.4.onnx
           python -m playwright install --with-deps chromium
       - name: Press every sticker again
-        env: {ALBUM_LBF: '${{ runner.temp }}/lbf.yaml'}
+        env: {ALBUM_LBF: '${{ runner.temp }}/lbf.yaml', ALBUM_GFPGAN: '${{ runner.temp }}/gfpgan.onnx'}
         run: python scripts/album/stickers.py --redo
       - uses: peter-evans/create-pull-request@v6
         with:

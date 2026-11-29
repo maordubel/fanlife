@@ -104,11 +104,15 @@ def head_cut(card, session):
     if not f:
         return None
     fx, fy, fw, fh = f
+    import restore as RS
+    lm0 = jaw_points(im, f)
+    rgb0 = RS.restore(np.array(im), lm0)      # the face's detail redrawn from itself (GFPGAN), then a natural skin tone
+    im = Image.fromarray(RS.tone(rgb0, (fx + fw * .28, fy + fh * .45, fx + fw * .72, fy + fh * .75)))
     a = remove(im, session=session[0], only_mask=True).convert('L')
     a = ImageChops.multiply(a, remove(im, session=session[1], only_mask=True).convert('L'))
     if sum(a.crop((fx, fy, fx + fw, fy + fh)).histogram()[128:]) < 0.5 * fw * fh:
         return None
-    lm = jaw_points(im, f)
+    lm = lm0
     cx = fx + fw / 2
     if lm is not None:
         jaw = [(float(x), float(y)) for x, y in lm[0:17]]
