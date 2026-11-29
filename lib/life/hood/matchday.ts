@@ -9,7 +9,7 @@ import type {ArchiveRef} from '@/lib/life/universal/types'
 
 export const GOAL_AFTER = 22
 export const goalFlag = (mission: string) => `stand:goal:${mission}`
-export type GoalHow = 'seen' | 'heard' | /** at home, by the radio */ 'radio'
+export type GoalHow = 'seen' | 'heard' | /** at home, by the radio */ 'radio' | /** he was not there: a friend told him afterwards */ 'told'
 
 /** the recorded night of the open chapter, on a matchday (day 6); null on any other day or for a personal chapter */
 export function tonightOf(o: {open: string | null | undefined; day: number; nights: Readonly<Record<string, ArchiveRef>>}): {of: string; night: ArchiveRef} | null {
@@ -39,3 +39,17 @@ export function radioTonight(o: {open: string | null | undefined; day: number; c
 }
 /** the two sides as the row names them, home first; null when the row is not a scoreline */
 export const fixtureOf = (n: ArchiveRef | null | undefined): string | null => n?.match ? `${n.match.home} v ${n.match.away}` : null
+
+/**
+ * FROM A FRIEND (the screenplay's six ways of knowing). A night he lived a chapter of, on which the archive records the
+ * club scoring, and whose goal he neither saw, nor heard from outside, nor caught on the radio: the next time he stands
+ * beside his mate, the mate tells him: the newest night only, once, and the life keeps that he was told. `result` is the row's own scoreline, home side first.
+ */
+export function toldBy(o: {done: readonly string[]; nights: Readonly<Record<string, ArchiveRef>>; flags: Readonly<Record<string, unknown>>}): {of: string; night: ArchiveRef; result: string} | null {
+  // only the newest night he lived: an old night is not news, and a mate does not recite a season
+  for (let i = o.done.length - 1; i >= 0; i--) { const id = o.done[i]!, n = o.nights[id], m = n?.match
+    if (!n) continue
+    return m && ourGoals(n) > 0 && !o.flags[goalFlag(id)] ? {of: id, night: n, result: `${m.home} ${m.homeGoals}–${m.awayGoals} ${m.away}`} : null }
+  return null
+}
+export const TOLD_R = 3
