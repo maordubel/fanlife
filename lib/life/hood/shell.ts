@@ -13,12 +13,12 @@ import {bannedColour} from '@/lib/life/rush-render/colour'
 import type {VoxelSkin} from '@/lib/life/universal/skin'
 
 /** `story`: the story's own cards over the street (a chapter's title card, the watch card, the aftermath), one after another */
-export type Screen = 'boot' | 'title' | 'name' | 'intro' | 'playing' | 'pause' | 'map' | 'bag' | 'dialogue' | 'cutscene' | 'jobdone' | 'settings' | 'help' | 'story' | /** a film moment in the street (film.ts) */ 'film' | /** what a life kept (cupboard.ts) */ 'cupboard' | /** the kiosk's slip (slip.ts) */ 'slip' | /** the sticker album, a page to a season (album.ts) */ 'album'
+export type Screen = 'boot' | 'title' | 'name' | 'intro' | 'playing' | 'pause' | 'map' | 'bag' | 'dialogue' | 'cutscene' | 'jobdone' | 'settings' | 'help' | 'story' | /** a film moment in the street (film.ts) */ 'film' | /** what a life kept (cupboard.ts) */ 'cupboard' | /** the kiosk's slip (slip.ts) */ 'slip' | /** the sticker album, a page to a season (album.ts) */ 'album' | /** the notebook: heard about, promised, my places (notebook.ts) */ 'notebook'
 export type Shell = {screen: Screen; /** where settings / help / map / bag go back to */ back: Screen | null; hasSave: boolean; name: string}
 export type ShellEvent =
   | {t: 'booted'; hasSave: boolean; play?: boolean; name?: string}
   | {t: 'new'} | {t: 'name'; name: string} | {t: 'introDone'} | {t: 'continue'; name?: string}
-  | {t: 'open'; to: 'pause' | 'map' | 'bag' | 'settings' | 'help' | 'cupboard' | 'slip' | 'album'}
+  | {t: 'open'; to: 'pause' | 'map' | 'bag' | 'settings' | 'help' | 'cupboard' | 'slip' | 'album' | 'notebook'}
   | {t: 'film'} | {t: 'filmDone'}
   | {t: 'back'} | {t: 'resume'} | {t: 'talk'} | {t: 'talkEnd'} | {t: 'jobDone'} | {t: 'cutDone'} | {t: 'cardDone'} | {t: 'quit'} | {t: 'esc'}
   | {t: 'story'} | {t: 'storyDone'}
@@ -29,7 +29,7 @@ export const simRuns = (s: Screen): boolean => s === 'playing'
 /** screens over the live street where the picture turns slowly by itself (the crane), no player in it */
 export const isCrane = (s: Screen): boolean => s === 'title' || s === 'name' || s === 'intro' || s === 'cutscene' || s === 'boot'
 /** screens that dim the picture behind a full panel */
-export const isFull = (s: Screen): boolean => s === 'pause' || s === 'map' || s === 'bag' || s === 'settings' || s === 'help' || s === 'jobdone' || s === 'story' || s === 'cupboard' || s === 'slip' || s === 'album'
+export const isFull = (s: Screen): boolean => s === 'pause' || s === 'map' || s === 'bag' || s === 'settings' || s === 'help' || s === 'jobdone' || s === 'story' || s === 'cupboard' || s === 'slip' || s === 'album' || s === 'notebook'
 
 export const NAME_MAX = 14
 /** letters, digits, space, apostrophe and hyphen only; collapsed spaces; at most NAME_MAX */
@@ -52,11 +52,12 @@ export function reduce(s: Shell, e: ShellEvent): Shell {
       if (e.to === 'map' || e.to === 'bag' || e.to === 'cupboard') { const tab = (x: Screen) => x === 'map' || x === 'bag' || x === 'cupboard'; return at === 'playing' || at === 'pause' || tab(at) ? go(s, e.to, tab(at) ? s.back : at) : s }
       // the album opens from the street or from the bag, and closes back to where it was opened
       if (e.to === 'album') return at === 'playing' || at === 'bag' || at === 'pause' ? go(s, 'album', at === 'bag' ? s.back ?? 'playing' : at) : s
+      if (e.to === 'notebook') return at === 'playing' || at === 'pause' ? go(s, 'notebook', at) : s
       if (e.to === 'slip') return at === 'playing' || at === 'dialogue' ? go(s, 'slip', 'playing') : s
       if (e.to === 'settings') return at === 'title' || at === 'pause' ? go(s, 'settings', at) : s
       return at === 'title' || at === 'pause' ? go(s, 'help', at) : s
     }
-    case 'back': return (at === 'map' || at === 'bag' || at === 'cupboard' || at === 'slip' || at === 'album' || at === 'settings' || at === 'help') && s.back ? go(s, s.back) : s
+    case 'back': return (at === 'map' || at === 'bag' || at === 'cupboard' || at === 'slip' || at === 'album' || at === 'notebook' || at === 'settings' || at === 'help') && s.back ? go(s, s.back) : s
     // a film opens over the street (after a chapter's last step, or from the cupboard) and always gives the street back
     case 'film': return at === 'playing' || at === 'cupboard' || at === 'dialogue' ? go(s, 'film') : s
     case 'filmDone': return at === 'film' ? go(s, 'playing') : s
@@ -73,7 +74,7 @@ export function reduce(s: Shell, e: ShellEvent): Shell {
     case 'esc': switch (at) {
       case 'playing': return go(s, 'pause')
       case 'pause': return go(s, 'playing')
-      case 'map': case 'bag': case 'cupboard': case 'slip': case 'album': case 'settings': case 'help': return s.back ? go(s, s.back) : go(s, 'playing')
+      case 'map': case 'bag': case 'cupboard': case 'slip': case 'album': case 'notebook': case 'settings': case 'help': return s.back ? go(s, s.back) : go(s, 'playing')
       case 'film': return go(s, 'playing')
       case 'dialogue': return go(s, 'playing')
       case 'intro': return go(s, 'playing', null, {hasSave: true})

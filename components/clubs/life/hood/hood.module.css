@@ -776,3 +776,19 @@
 .lgAlbumChip[data-whole='true'] { border-color: var(--lg-accent); }
 /* the shirt is in the picture itself: the glass carries only its season, low, clear of it */
 .lgFilmShirt[data-line='true'] { inset-block: auto 22%; }
+
+/* ── the notebook (NotebookScreen.tsx): three short lists. Phone: one under the other. Desktop: three columns. ── */
+.lgNote { gap: 12px; }
+.lgNoteBody { display: grid; gap: 14px; align-content: start; }
+.lgNoteList { display: grid; gap: 8px; align-content: start; padding: 14px 14px 16px; border-radius: 16px; border: 1px solid var(--lg-line); background: var(--lg-glass-solid); }
+.lgNoteRow { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--lg-line); background: color-mix(in srgb, var(--lg-cream) 5%, transparent); }
+.lgNoteRow[data-on='true'] { border-color: var(--lg-accent); }
+.lgNoteRow span { display: grid; gap: 2px; min-inline-size: 0; }
+.lgNoteRow b { font-size: 1.0625rem; line-height: 1.2; font-weight: 600; }
+.lgNoteRow small { font-size: .8125rem; line-height: 1.3; color: var(--lg-cream-dim); }
+.lgNoteBtn { flex: none; padding-inline: 14px; border-radius: 999px; border: 1px solid var(--lg-line); background: var(--lg-glass); color: var(--lg-cream); font-family: var(--lg-head); font-size: .8125rem; letter-spacing: .1em; text-transform: uppercase; }
+.lgNoteBtn[aria-pressed='true'] { background: var(--lg-accent); border-color: var(--lg-accent); color: var(--lg-on-accent); }
+.lgNoteNone { font-size: .9375rem; line-height: 1.4; color: var(--lg-cream-dim); }
+/* the objective on the glass is the notebook's door: the whole panel is the thumb's target */
+.lgObjBtn { all: unset; display: block; cursor: pointer; pointer-events: auto; }
+@media (min-width: 900px) { .lgNoteBody { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; max-inline-size: 1180px; inline-size: 100%; margin-inline: auto; } }

@@ -57,6 +57,9 @@ import {echoFor, momentOf, MOMENTS} from '@/lib/life/hood/story/moments'
 import {cardFound, cardsHeld, kitOfYear, yearOf, type CardThing} from '@/lib/life/hood/things'
 import {albumPages, madeWhole, pageNow, pageOfCard} from '@/lib/life/hood/album'
 import {AlbumScreen} from './AlbumScreen'
+import {NotebookScreen} from './NotebookScreen'
+import {BEEN, notebookOf, tracksGiver} from '@/lib/life/hood/notebook'
+import {nextMissions} from '@/lib/life/hood/story'
 import {LifeSound} from '../sound'
 import css from './hood.module.css'
 
@@ -133,6 +136,8 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       rooms.push({inside: (x, z) => schoolRoomAt(y, x, z) === 'class', door: {x: y.classDoor.x, z: (K.z0 + K.z1) / 2}}) }
     if (h?.stand) { const st = h.stand; rooms.push({inside: (x, z) => inStand(st, x, z), door: {x: 0, z: st.wallZ + 2.2}}) }
     return {walk: HOOD.walk - 0.5, crossings: level.crossings, sideW: HOOD.sideW, rooms} }, [level])
+  // the person he chose to look for (the notebook): the only way the glass points at somebody who has a chapter for him, after the first
+  const [looking, setLooking] = useState<string | null>(null), lookingRef = useRef<string | null>(null)
   const freshRef = useRef<string[]>([]), shirtRef = useRef<string | null>(null)
   const steerRef = useRef<SteerFrame | null>(null), wayRef = useRef<{x: number; z: number} | null>(null)
   const goalAt = useRef<{of: string; t: number} | null>(null), kicked = useRef(-1e9), [filmNight, setFilmNight] = useState<{date: string; line: string} | null>(null)
@@ -355,10 +360,11 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       // the paper the morning after, the stage's recap, and the next offer made at the high (the giver calls him over)
       const fa = feelAfterCards(feelRef.current, {run, sl, play: fin.play, cards: list, mission: fin.mission, delta: fin.delta, events: fin.events, night})
       showNotes(fa.notes)
-      feelRef.current.pending = fa.talk
+      // a quest starts by his own act (notebook.ts): the next giver is not put in front of him, he has heard about him
+      feelRef.current.pending = null; lookingRef.current = null; setLooking(null)
       const cards = () => {
         if (fa.cards.length) { setBeats(fa.cards); go({t: 'story'}) }
-        else if (fa.talk) { feelRef.current.pending = null; openScript(fa.talk) }
+        else { const nx = focusOf(playRef.current); if (nx) showBanner('minor', hoodWord('hood.note.banner'), hoodWord('hood.note.banner.sub', {who: hoodWord(`hood.who.${nx.giver}`)})) }
       }
       // the chapter's film moment comes first (the shirt handed over, the walk to the ground with Dad), then its cards
       const fid = fin.mission.kind === 'main' ? filmAfter(fin.mission.id) : null
@@ -402,6 +408,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
         window.clearTimeout(timers.current.place)
         if (e.id) {
           setPlace(e.id); timers.current.place = window.setTimeout(() => setPlace(null), 2600)
+          { const st = playRef.current.state; if (!st.flags[BEEN + e.id]) setPlay({...playRef.current, state: {...st, flags: {...st.flags, [BEEN + e.id]: true}}}) }
           if (waypointRef.current === e.id) { setWaypoint(null); waypointRef.current = null; showBanner('minor', w('hood.hud.arrived', {place: w(`hood.place.${e.id}`)})) }
         } else setPlace(null)
       }
@@ -620,7 +627,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       if (snd && playing && stepGap > 0) { stepIn -= real; if (stepIn <= 0) { stepIn = stepGap; snd.setSurface('street'); snd.play('step') } } else stepIn = 0.1
       if (playing) {
         const fm = playRef.current.plan ? null : focusOf(playRef.current)
-        const tg = hudTarget(run, waypointRef.current, fm?.giver ?? null)
+        const tg = hudTarget(run, waypointRef.current, tracksGiver({done: playRef.current.state.done.length, looking: lookingRef.current, giver: fm?.giver ?? null}) ? fm!.giver : null)
         // the way there goes round corners and through doors (steer.ts → wayTo); the arrow turns with the PICTURE, not with him
         const wp = tg ? wayTo(way, sim, tg) : null; wayRef.current = wp
         if (hud.arrow.current) { hud.arrow.current.style.opacity = wp ? '1' : '0'; if (wp) hud.arrow.current.style.transform = `rotate(${-(Math.atan2(wp.x - sim.x, wp.z - sim.z) - stage.viewYaw())}rad)` }
@@ -740,6 +747,8 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   // the HUD names what is in front of him: the step of the open mission, or the PERSON who has something for him.
   // Never the next mission's title: he reaches it by walking up and talking (streetTalk.ts), not off a list.
   const focus = play.plan ? null : focusOf(play)
+  const tracked = tracksGiver({done: play.state.done.length, looking, giver: focus?.giver ?? null})
+  const book = notebookOf({offers: play.plan ? [] : nextMissions(play.state), open: play.plan && job ? {title: w(job.titleKey), step: objIx >= 0 ? w(run.level.steps[objIx]?.key ?? job.titleKey) : w(job.titleKey)} : null, flags: play.state.flags, places: level.hood!.places.map(q => q.id)})
   // the album: a page to a season of his life, the page of the season he is living on the glass (album.ts)
   const album = useMemo(() => albumPages(club.things, club.born, play.state.age, cards), [club.things, club.born, play.state.age, cards])
   const albumNow = pageNow(album)
@@ -750,7 +759,8 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   const stageWord = w(`story.stage.${stageOfAge(play.state.age)}`)
   const kicker = active ? (openNight ? nightLine(openNight) : w('story.active.kicker', {title: w(job!.titleKey), n: String(objIx - job!.from + 1), m: String(job!.steps)}))
     : focus ? w('story.next.kicker', {stage: stageWord, n: String(play.state.age), day: w(`story.day.${play.state.day}`)}) : waypoint ? w('hood.hud.waypoint') : w('hood.kicker')
-  const objective = active ? w(stepKey!) : focus ? w('story.next.life', {who: names[focus.giver] ?? w(`hood.who.${focus.giver}`)}) : waypoint ? wayName : w('hood.free')
+  // (a quest starts by his own act: after the first chapter nobody is put on the glass for him; he has only heard about them)
+  const objective = active ? w(stepKey!) : tracked ? w('story.next.life', {who: names[focus!.giver] ?? w(`hood.who.${focus!.giver}`)}) : waypoint ? wayName : book.heard.length ? w('hood.free.heard', {n: String(book.heard.length)}) : w('hood.free')
   const nearPerson = nearId ? w('hood.hud.talk.to', {name: names[nearId] ?? ''}) : null
   const nearUse = useAt === 'desk' || useAt === 'swap' || useAt === 'bell' ? w(`hood.school.use.${useAt}`) : useAt ? w(useAt === 'table' && !morningAfter({age: play.state.age, done: play.state.done, nights, flags: play.state.flags}) ? 'hood.home.use.table.none' : `hood.home.use.${useAt}`) : null
   const placeName = place ? w(`hood.place.${place}`) : null
@@ -850,7 +860,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       {slate && screen === 'playing' && <p className={css.lgSlate} key={slate.id} role="status" data-life="hood-slate"><b>{slate.place}</b><span>{slate.when}</span><i>{w('hood.true')}</i></p>}
       <Hud
         w={w} refs={hud} hidden={screen !== 'playing'} touch={touch} cam={cam} sprintOn={sprintOn} ghost={coach && ghost} onCoachOk={() => setCoach(false)}
-        kicker={kicker} objective={objective} free={!active} hasTarget={!!hudTarget(run, waypoint, focus?.giver ?? null)}
+        kicker={kicker} objective={objective} free={!active} hasTarget={!!hudTarget(run, waypoint, tracked ? focus!.giver : null)} onNotebook={() => go({t: 'open', to: 'notebook'})}
         place={placeName} banner={banner} near={kick ? w('hood.hud.kick') : nearPerson ?? nearUse ?? (feelHudV?.find && run.level.searches.some((q, i) => q.for === run.sim.step && !run.sim.searched[i] && Math.hypot(q.x - run.sim.x, q.z - run.sim.z) < 1.15) ? w('feel.find.search') : null)} cash={play.state.money} stickAt={stickAt}
         onMap={() => go({t: 'open', to: 'map'})} onPause={() => { persist(); go({t: 'open', to: 'pause'}) }} onBag={() => go({t: 'open', to: 'bag'})} onCam={() => setCam(c => c === 'chase' ? 'eyes' : 'chase')}
         onTalk={() => { act.current = true }} onSprint={setSprintOn}
@@ -874,6 +884,8 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       {screen === 'settings' && <Settings w={w} s={settings} quality={qualityEff} onChange={changeSettings} onBack={() => go({t: 'back'})} />}
       {screen === 'help' && <Help w={w} onBack={() => go({t: 'back'})} />}
       {screen === 'map' && <MapScreen clock={clockLabel(clockRef.current)} w={w} run={run} waypoint={waypoint} wayLabel={wayName} accent={accent} mapKey={mapKey} reduced={reducedEff} givers={giverMarks} aerial={aerial} onWaypoint={id => { setWaypoint(id); waypointRef.current = id; persist() }} onClose={() => go({t: 'back'})} onTab={() => go({t: 'open', to: 'bag'})} />}
+      {screen === 'notebook' && <NotebookScreen w={w} book={book} who={id => names[id as PersonId] ?? w(`hood.who.${id}`)} place={id => w(`hood.place.${id}`)} looking={looking} waypoint={waypoint}
+        onLook={id => { lookingRef.current = id; setLooking(id) }} onWay={id => { setWaypoint(id as PlaceId | null); waypointRef.current = id as PlaceId | null; persist() }} onClose={() => go({t: 'back'})} />}
       {screen === 'album' && <AlbumScreen w={w} pages={album} crest={club.things?.crest ?? null} fresh={freshRef.current} where={albumWhere} onSeen={() => { freshRef.current = [] }} onClose={() => go({t: 'back'})} />}
       {screen === 'bag' && <BagScreen onAlbum={club.things?.cards.length ? () => go({t: 'open', to: 'album'}) : undefined} w={w} items={bagOf({batteries: 0, dadsScarf: false}, wear, {keeps: play.state.keeps, carried: carried(run, sl, play)}).map(i => ({...i, art: (i.id === 'keep:shirt' ? shirt?.src : null) ?? workerProp(i.id), ...(i.id === 'keep:shirt' && shirt ? {note: w('hood.bag.shirt', {season: shirt.season})} : {})}))} cards={cardsHeld(club.things, cards)} cardsAll={club.things?.cards.length ?? 0} accent={accent} second={accentFor({...club.skin, p: club.skin.s, s: club.skin.p}).accent} onWear={v => { setWear(v); wearRef.current = v; persist() }} onClose={() => go({t: 'back'})} onTab={() => go({t: 'open', to: 'map'})} onCupboard={() => go({t: 'open', to: 'cupboard'})} />}
       {beat?.k === 'watch' && (watchAns

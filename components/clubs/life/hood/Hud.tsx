@@ -14,6 +14,7 @@ export type HudProps = {
   w: W; refs: HudRefs; hidden: boolean; touch: boolean; cam: 'chase' | 'eyes'; sprintOn: boolean; ghost: boolean; onCoachOk: () => void
   kicker: string; objective: string; free: boolean; hasTarget: boolean
   place: string | null; banner: Banner | null; near: string | null; cash: number
+  /** the objective is the notebook's door */ onNotebook?: () => void
   /** the album's page of the season he is living: how many of its men he has (the hunt, said on the glass) */ album?: {season: string; n: number; all: number; whole: boolean} | null; onAlbum?: () => void
   stickAt: {x: number; y: number; dx: number; dy: number} | null
   onMap: () => void; onPause: () => void; onBag: () => void; onCam: () => void; onTalk: () => void; onSprint: (on: boolean) => void
@@ -37,8 +38,7 @@ export function Hud(p: HudProps) {
         <svg className={css.lgRing} viewBox="0 0 100 100" aria-hidden="true"><circle className={css.lgRingBg} cx="50" cy="50" r={RING_R} /><circle ref={refs.ring} className={css.lgRingFg} cx="50" cy="50" r={RING_R} strokeDasharray={RING_LEN} strokeDashoffset={RING_LEN} /></svg>
       </button>
       <div className={css.lgGlass + ' ' + css.lgObj} aria-live="polite" data-free={p.free} data-life="hood-job">
-        <small>{p.kicker}</small>
-        <b>{p.objective}</b>
+        {p.onNotebook ? <button type="button" className={css.lgObjBtn} onClick={p.onNotebook} aria-label={w('hood.note.open')} data-life="hood-notebook-door"><small>{p.kicker}</small><b>{p.objective}</b></button> : <><small>{p.kicker}</small><b>{p.objective}</b></>}
         <span><i ref={refs.arrow} className={css.lgArrow} aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l8 19-8-5-8 5z" /></svg></i><bdi ref={refs.dist} /></span>
       </div>
       <div className={css.lgChips2}>
