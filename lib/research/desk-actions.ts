@@ -66,3 +66,25 @@ export async function deskPromotion(b:Record<string,unknown>){
  await mutate(s=>{audit(s,`research-desk.opening-${state}`,id,promotion.reason||(promotion.pr?`PR #${promotion.pr}`:state),{actor:'automation:club-open',role:'system',before:cur.promotion?.state||'none',after:state});return true})
  return {ok:true,promotion}
 }
+
+/**
+ * Every batch waiting on the research desk, approved in one click (29.11.2026) — each at the content it holds NOW (its
+ * hash), exactly what pressing "Yes" on each card would record. A batch whose content changed after an earlier yes is
+ * approved at the new content. Rivals and openings stay one decision each: they choose, they do not confirm.
+ */
+export async function deskApproveAll(by:By,clubId:string|null=null):Promise<{club:string;batches:number}[]>{
+ const out:{club:string;batches:number}[]=[]
+ for(const id of stagedClubIds()){
+  if(clubId&&id!==clubId)continue
+  const input=readStagedInput(id);if(!input)continue
+  const batches=stagedBatches(input).filter(b=>b.count>0),cur=await readDecisions(id),now=new Date().toISOString()
+  const todo=batches.filter(b=>cur.batches.find(x=>x.id===b.id)?.hash!==b.hash)
+  if(!todo.length)continue
+  const keep=cur.batches.filter(x=>!todo.some(b=>b.id===x.id))
+  await writeDecisions({...cur,updatedAt:now,batches:[...keep,...todo.map(b=>({id:b.id,hash:b.hash,at:now,by:owner(by)}))]})
+  await mutate(s=>{audit(s,'research-desk.approved-all',id,`${todo.length} batches · ${todo.map(b=>b.title).join('; ').slice(0,400)}`,{...by,before:'waiting',after:'approved'});return true})
+  invalidateClub(id)
+  out.push({club:id,batches:todo.length})
+ }
+ return out
+}

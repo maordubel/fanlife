@@ -88,6 +88,7 @@ The hub earns its name only if the right door appears at the right moment and th
 - Two logos, never mixed: FAN LIFE's colour roundel (`public/brand/fanlife/`) on every FAN LIFE surface; THE WORKER's badge only on Hapoel's own host. Take marks from `lib/brand/logos.ts` (rule two-logos).
 - No yellow, design tokens only, logical properties only, no user-facing string in code (rules 8, 9, 10, 62, 91).
 - Facts carry a source and a confidence; ingestion never invents; the owner is a source (rules 2, 11, 16, 18).
+- Who played when, which name is which man, how well a match is documented: read `lib/archive-index` (guide `docs/fanlife/archive-index.md`), never a feature's own list. `npm run archive:index` after a data wave.
 - Parallel pull requests: a new rule is its own file in `docs/rules/` and one line in `docs/rules/INDEX.md`, which merges as a union. The merger gives it the next number (rule 120).
 
 ## Commands

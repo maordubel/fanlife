@@ -190,6 +190,7 @@ Adding a rule: write `docs/rules/<next number>.md` and add one line here under i
 - [100](100.md) · Each club is an app of its own: the club shell, and world.json is sourced or absent (8.10.2026)
 - [102](102.md) · UEFA is sufficient for UEFA's own competitions (10.10.2026)
 - [138](138.md) · A night is read by every spelling the club is written by, and a thin timeline is read together with the match record (3.11.2026)
+- [archive-index](archive-index.md) · One connected archive index for every feature: seasons ↔ men ↔ names ↔ match levels, each link with its reason, doors by documentation level, reveal by the minute; LIFE's album pages are filled from it (29.11.2026)
 
 ## Brand, design and mobile
 

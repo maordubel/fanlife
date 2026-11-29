@@ -8,6 +8,7 @@ import {kitTypeKey} from '@/lib/clubs/kit-model'
 import {kitArt} from '@/lib/clubs/kit-sources'
 import type {QuizThing} from '@/lib/life/hood/slip'
 import type {CardThing, HoodThings, KitThing} from '@/lib/life/hood/things'
+import {archiveIndex} from '@/lib/archive-index'
 
 /**
  * What a club already owns that LIFE plays with (owner, 28.11.2026): its crest (`lib/clubs/crest.ts`), its home shirts by
@@ -37,7 +38,39 @@ export function lifeThings(club: ClubData): HoodThings {
     const src = p?.file && (p.status === 'photo' || p.portrait === 'painted') ? p.file : null
     return [{id: `${id}:${r.slot}`, code: p?.code ?? '', name: r.name, from: r.from, to: typeof r.to === 'number' ? r.to : r.from, src, kit: r.kit ?? null}]
   })
-  return {crest: crestFor(id), kits: [...byYear.values()].sort((a, b) => a.year - b.year), cards, quiz: lifeQuiz(club)}
+  const kits = [...byYear.values()].sort((a, b) => a.year - b.year)
+  return {crest: crestFor(id), kits, cards: [...cards, ...squadCards(id, cards, kits)], quiz: lifeQuiz(club)}
+}
+
+/** how many men a season's page holds at most: a matchday squad and a few more, so a page is a page and the payload stays light */
+export const SQUAD_PAGE = 22
+const foldName = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
+/**
+ * THE ALBUM's wing is 36 stickers across a club's whole history, so a season page held three to seven men (owner, 29.11.2026:
+ * "with everything we collected this cannot be"). The connected archive index (`lib/archive-index`) knows every man the
+ * archive puts in a season — started, came on, scored, or held the club's years — so each season's page is filled from it
+ * up to SQUAD_PAGE, the best-documented first. A man without a pressed sticker is shown in the shirt of his season (the
+ * album's own fallback). Never invented: a man is here only because a record places him in that season.
+ */
+export function squadCards(id: string, stickers: readonly CardThing[], kits: readonly KitThing[]): CardThing[] {
+  const idx = archiveIndex(id)
+  if (!idx) return []
+  const taken = new Set(stickers.map(c => foldName(c.name)))
+  const kitOf = (y: number) => { let best: KitThing | null = null; for (const k of kits) if (k.year <= y && (!best || k.year > best.year)) best = k; return best?.src ?? null }
+  const perSeason = new Map<number, number>()
+  for (const c of stickers) for (let y = c.from; y <= c.to; y++) perSeason.set(y, (perSeason.get(y) ?? 0) + 1)
+  const out = new Map<string, CardThing>()
+  for (const s of idx.seasons) {
+    for (const m of s.men) {
+      if ((perSeason.get(s.year) ?? 0) >= SQUAD_PAGE) break
+      const man = idx.byEid.get(m.eid)
+      if (!man || taken.has(foldName(man.name)) || out.has(m.eid)) continue
+      const from = man.from ?? s.year, to = man.to ?? s.year
+      out.set(m.eid, {id: `${id}:p:${m.eid.slice(id.length + 1)}`, code: '', name: man.name, from, to, src: null, kit: kitOf(s.year)})
+      for (let y = from; y <= to; y++) perSeason.set(y, (perSeason.get(y) ?? 0) + 1)
+    }
+  }
+  return [...out.values()]
 }
 
 /** how many questions of one decade the game carries (the page stays light; the slip needs three a day) */

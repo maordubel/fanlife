@@ -146,11 +146,12 @@ jobs:
           node --require ./scripts/master/server-only.cjs --import tsx scripts/people/build.ts --all
           node --require ./scripts/master/server-only.cjs --import tsx scripts/rumble/build-prices-v3.ts daily --all
           npm run h2h:build
+          npm run archive:index
           npm run research:census -- --out "$RUNNER_TEMP/archive-census.json"
       - name: Validate data and links
         run: |
           npm run repo:hygiene
-          npx vitest run tests/research/daily.test.ts tests/research/archive-readers.test.ts tests/people/registry.test.ts --testTimeout=120000
+          npx vitest run tests/research/daily.test.ts tests/research/archive-readers.test.ts tests/people/registry.test.ts tests/archive-index.test.ts --testTimeout=120000
       - uses: actions/upload-artifact@v4
         with:
           name: archive-census
@@ -163,7 +164,7 @@ jobs:
         run: |
           git config user.name fanlife-research-bot
           git config user.email actions@users.noreply.github.com
-          git add -- content/generated/people-stints.json content/manual/people-ids.json content/generated/rumble-prices-v3.json content/generated/head-to-head.json
+          git add -- content/generated/people-stints.json content/manual/people-ids.json content/generated/rumble-prices-v3.json content/generated/head-to-head.json content/generated/archive-index.json
           git diff --cached --check
           git diff --cached --quiet && exit 0
           git commit -m 'Backfill verified club archives'

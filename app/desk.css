@@ -666,3 +666,7 @@ select.pcc-inline { inline-size: 92px; cursor: pointer; } select.pcc-inline:disa
   .camp-templates { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .camp-nums { grid-template-columns: repeat(7, minmax(0, 1fr)); }
 }
+
+/* one click for everything waiting (components/master/ApproveEverything.tsx) */
+.desk-approve-all{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .75rem;margin-block:.75rem}
+.desk-approve-all>.desk-state{flex-basis:100%;margin:0}

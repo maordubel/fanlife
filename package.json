@@ -106,7 +106,8 @@
     "people:links": "tsx scripts/people/wikidata-links.ts",
     "album:curate": "node --require ./scripts/master/server-only.cjs --import tsx scripts/album/curate.ts",
     "album:card-kits": "node --require ./scripts/master/server-only.cjs --import tsx scripts/album/card-kits.ts",
-    "album:sync": "tsx scripts/album/sync.ts"
+    "album:sync": "tsx scripts/album/sync.ts",
+    "archive:index": "node --require ./scripts/master/server-only.cjs --import tsx scripts/archive-index/build.ts"
   },
   "dependencies": {
     "@electric-sql/pglite": "0.5.8",
