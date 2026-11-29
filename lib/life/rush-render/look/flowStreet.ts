@@ -232,7 +232,7 @@ export function dressFlow(x: FlowCtx): FlowDress {
         const i = Math.floor(rnd() * own.length), L = own[i]!, H = L.H * (0.95 + rnd() * 0.1)
         let W = H * (0.65 + rnd() * 0.3)
         // a lot in this row (the school): the row stops at its near edge and starts again at its far one
-        { const zb = cz + row * 12, lot = x.lots?.find(q => zb > q.z0 - 5 && zb < q.z1 + 5 && side * (xa + W) > Math.min(q.x0, q.x1) && side * xa < Math.max(q.x0, q.x1) && (side > 0 ? q.x1 > 0 : q.x0 < 0))
+        { const zb = cz + row * 12, lot = x.lots?.find(q => zb > q.z0 - 5 && zb < q.z1 + 5 && Math.max(side * xa, side * (xa + W)) > Math.min(q.x0, q.x1) && Math.min(side * xa, side * (xa + W)) < Math.max(q.x0, q.x1) && (side > 0 ? q.x1 > 0 : q.x0 < 0))
           if (lot) { const near = side > 0 ? lot.x0 : -lot.x1, far = side > 0 ? lot.x1 : -lot.x0; if (near - xa > 1.2) W = near - xa; else { xa = far; continue } } }
         const b = per.get(i) ?? {pos: [], nor: [], uv: [], idx: []}; per.set(i, b)
         const x0 = side * xa, x1 = side * (xa + W), n0 = b.pos.length / 3

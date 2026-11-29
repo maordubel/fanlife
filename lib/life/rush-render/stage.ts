@@ -24,6 +24,8 @@ import {dressCity} from './city'
 import {dressStand} from './look/stand'
 import {dressHome} from './look/home'
 import {dressSchool} from './look/school'
+import {dressCourt} from './look/court'
+import {courtLens, inCourt} from '@/lib/life/hood/places/court'
 import {inYard, schoolLens, schoolRoomAt, yardLens, type SchoolRoom} from '@/lib/life/hood/places/school'
 import {yardOpen} from '@/lib/life/hood/school'
 import {lensYaw, type LensYaw} from '@/lib/life/hood/steer'
@@ -94,6 +96,8 @@ function canvasTex(w: number, h: number, draw: (g: CanvasRenderingContext2D, w: 
   if (repeat) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(repeat[0], repeat[1]) }
   return t
 }
+/** the ground that belongs to a place (the school, the court): no row of houses is built across it */
+const lotsOf = (level: Level): {x0: number; x1: number; z0: number; z1: number}[] => [...(level.hood?.yard ? [level.hood.yard.lot] : []), ...(level.hood?.court ? [level.hood.court.lot] : [])]
 function seeded(seed: number) { let s = (seed >>> 0) % 2147483647 || 1984; return () => (s = (s * 16807) % 2147483647) / 2147483647 }
 
 /* ───────────── the stage ───────────── */
@@ -374,7 +378,8 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
           let bw = 7 + rnd() * 8
           const h = 9 + Math.floor(rnd() * 5) * 3.2
           // the school's lot is the school's (places/school.ts): the row stops at its near wall and starts again at its far one
-          const lot = side > 0 && level.hood?.yard && zz > level.hood.yard.lot.z0 - 5 && zz < level.hood.yard.lot.z1 + 5 && x + bw > level.hood.yard.lot.x0 && x < level.hood.yard.lot.x1 ? level.hood.yard.lot : null
+          // (and the court's is the court's, places/court.ts; `x` runs outward on either side, so a western lot is read mirrored)
+          const lot = lotsOf(level).filter(q => side > 0 ? q.x0 > 0 : q.x1 < 0).map(q => side > 0 ? q : {x0: -q.x1, x1: -q.x0, z0: q.z0, z1: q.z1}).find(q => zz > q.z0 - 5 && zz < q.z1 + 5 && x + bw > q.x0 && x < q.x1) ?? null
           if (lot) { if (lot.x0 - x > 1.2) bw = lot.x0 - x; else { x = lot.x1; continue } }
           const cx = side * (x + bw / 2)
           blocks.push({x: cx, z: zz, w: bw, h, c: pick(plaster)})
@@ -518,7 +523,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   if (dusk && level.place === 'street') { try { duskDress = dressDusk({scene, renderer, level, skin, lite, skyline, keep, rnd, glowTex, allowed: l => allowed(l, skin), banned: h => bannedColour(h, skin), sign: (a, b, c, w, h) => signTex(a, b, c, w, h), blocks: duskBlocks, facadeMats: duskFacades, clubId: spec.skin, onMirror: on => detail?.mirror(on)}) } catch { duskDress = null } }
   // the town's own pictures (rule life-flow-art): facades, the ground's plate, the skyline band; lazy and failing soft
   let flowDress: FlowDress | null = null
-  if (duskDress && level.hood) { const dd = duskDress; try { flowDress = dressFlow({lots: level.hood.yard ? [level.hood.yard.lot] : undefined, hollow: level.hood.home ? {z0: level.hood.home.rooms.room.z0 - 0.3, z1: level.hood.home.rooms.kitchen.z1 + 0.3, top: level.hood.home.y + level.hood.home.ceiling + 0.12} : undefined, scene, renderer, level, clubId: spec.skin, skinTown: skin.town, lite, keep, rnd: seeded(spec.seed ^ 0xf10a), banned: h => bannedColour(h, skin), replaces: () => [...mainFronts, ...dd.front], wallMat: duskFacades[0] ?? null, bowl, ground: dd.ground, blocks: duskBlocks, onFronts: l => dd.onFronts(l)}) } catch { flowDress = null } }
+  if (duskDress && level.hood) { const dd = duskDress; try { flowDress = dressFlow({lots: lotsOf(level), hollow: level.hood.home ? {z0: level.hood.home.rooms.room.z0 - 0.3, z1: level.hood.home.rooms.kitchen.z1 + 0.3, top: level.hood.home.y + level.hood.home.ceiling + 0.12} : undefined, scene, renderer, level, clubId: spec.skin, skinTown: skin.town, lite, keep, rnd: seeded(spec.seed ^ 0xf10a), banned: h => bannedColour(h, skin), replaces: () => [...mainFronts, ...dd.front], wallMat: duskFacades[0] ?? null, bowl, ground: dd.ground, blocks: duskBlocks, onFronts: l => dd.onFronts(l)}) } catch { flowDress = null } }
 
   /* ───────────── cars ───────────── */
   type CarParts = {body: THREE.InstancedMesh; cab: THREE.InstancedMesh; wheel: THREE.InstancedMesh; head: THREE.InstancedMesh; tail: THREE.InstancedMesh; bar: THREE.InstancedMesh}
@@ -670,6 +675,8 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   // the school behind its gate (look/school.ts): the yard, the corridor and one classroom, in the street's own scene
   let schoolDress: {update(clock: number): void} | null = null
   if (level.hood?.yard) { try { schoolDress = dressSchool({scene, plan: level.hood.yard, skin, lite, night, keep, std, floor: (k, m) => ground(k, m), banned: h => bannedColour(h, skin), rnd: seeded(spec.seed ^ 6045697)}) } catch { /* a school that cannot be built leaves the gate a front */ } }
+  // the court beside the second side street (look/court.ts); a court that cannot be built leaves the old painted rectangle
+  if (level.hood?.court) { try { dressCourt({scene, plan: level.hood.court, skin, lite, night, keep, std, floor: (k, m) => ground(k, m), banned: h => bannedColour(h, skin), rnd: seeded(spec.seed ^ 5190337)}) } catch { /* nothing */ } }
   let homeRoom: RoomId | SchoolRoom | null = null, homeCorner = -1
   type Npc = {fig: THREE.Group; step: number; extra: THREE.Group[]; x: number; z: number}
   const npcs: Npc[] = []
@@ -1425,6 +1432,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
       // the lens never goes into a facade: on the main street it stays inside the pavements (a crossing lets it out)
       const yardNow = level.hood?.yard && inYard(level.hood.yard, sim.x, sim.z) ? level.hood.yard : null
       if (yardNow) { const q = yardLens(yardNow, camPos.x, camPos.z); camPos.x = q.x; camPos.z = q.z }
+      else if (level.hood?.court && inCourt(level.hood.court, sim.x, sim.z)) { const q = courtLens(level.hood.court, camPos.x, camPos.z); camPos.x = q.x; camPos.z = q.z }
       else if (dusk && !level.crossings.some(c => Math.abs(camPos.z - c) < 8)) camPos.x = THREE.MathUtils.clamp(camPos.x, -(level.walk - 0.8), level.walk - 0.8)
       // a lamp post is never between the lens and the boy: if one stands on that line (they are every 16 m along the
       // kerb, look/dusk.ts), the lens slides round it toward the open road, eased so it is a drift and not a jump

@@ -68,8 +68,9 @@ export function dressHood(x: HoodCtx): HoodDress {
     mesh(keep(new THREE.PlaneGeometry(4, 0.8)), keep(new THREE.MeshBasicMaterial({map: marks(ok(skin.p, '#2c4d8a'), '#f3efe6'), toneMapped: false})), s.x, 3.9, zf + 0.25)
     for (const sd of [-1, 1]) for (let i = 0; i < 14; i++) mesh(box, std('#2b2f3a'), s.x + sd * (3.4 + i * 0.4), 0.8, zf + 0.05, 0.04, 1.6, 0.04) }
 
-  /* the pitch at the end of the side street: lines and two small goals, a hard surface (never a rival's green) */
-  { const p = hood.pitch, green = ok('#2f5a2c', '#4a4f58')
+  /* the pitch at the end of the side street: lines and two small goals, a hard surface (never a rival's green). With a court
+     (places/court.ts → look/court.ts) the game is on the court and nothing is painted on the road */
+  if (!hood.court) { const p = hood.pitch, green = ok('#2f5a2c', '#4a4f58')
     mesh(keep(new THREE.PlaneGeometry(p.w, p.d).rotateX(-Math.PI / 2)), std(green, {roughness: 0.95}), p.x, 0.02, p.z)
     const line = std('#e8e3d8', {roughness: 0.6})
     mesh(box, line, p.x, 0.03, p.z, p.w - 0.6, 0.01, 0.1); mesh(box, line, p.x, 0.03, p.z - p.d / 2 + 0.3, p.w - 0.6, 0.01, 0.1); mesh(box, line, p.x, 0.03, p.z + p.d / 2 - 0.3, p.w - 0.6, 0.01, 0.1)
