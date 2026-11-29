@@ -9,7 +9,7 @@ import type {ArchiveRef} from '@/lib/life/universal/types'
 
 export const GOAL_AFTER = 22
 export const goalFlag = (mission: string) => `stand:goal:${mission}`
-export type GoalHow = 'seen' | 'heard'
+export type GoalHow = 'seen' | 'heard' | /** at home, by the radio */ 'radio'
 
 /** the recorded night of the open chapter, on a matchday (day 6); null on any other day or for a personal chapter */
 export function tonightOf(o: {open: string | null | undefined; day: number; nights: Readonly<Record<string, ArchiveRef>>}): {of: string; night: ArchiveRef} | null {
@@ -24,3 +24,18 @@ export function goalDue(o: {open: string | null | undefined; day: number; nights
   const t = tonightOf(o)
   return t && ourGoals(t.night) > 0 && !o.flags[goalFlag(t.of)] ? t : null
 }
+
+/**
+ * The radio at home, on a matchday evening (from the gold hour the walk to the ground begins in: no kick-off hour is
+ * claimed). It carries tonight's recorded night: `goal` when the archive records the club scoring and he has not lived
+ * the goal yet — the radio is then HOW he knew, and the life keeps that — `on` when the match is on with nothing new to
+ * tell, `off` on any other day or hour, or on a personal night with no row.
+ */
+export const RADIO_FROM = 16 * 60 + 50
+export function radioTonight(o: {open: string | null | undefined; day: number; clock: number; nights: Readonly<Record<string, ArchiveRef>>; flags: Readonly<Record<string, unknown>>}): {kind: 'goal' | 'on'; of: string; night: ArchiveRef} | {kind: 'off'} {
+  const t = tonightOf(o), m = ((o.clock % 1440) + 1440) % 1440
+  if (!t || m < RADIO_FROM) return {kind: 'off'}
+  return {kind: goalDue(o) ? 'goal' : 'on', ...t}
+}
+/** the two sides as the row names them, home first; null when the row is not a scoreline */
+export const fixtureOf = (n: ArchiveRef | null | undefined): string | null => n?.match ? `${n.match.home} v ${n.match.away}` : null

@@ -17,9 +17,9 @@ export type AmbSpot = {
   r: number; lines: readonly string[]; /** seconds before it speaks again */ every: number
 }
 export type AmbCaption = {id: number; spot: string; key: string; t0: number; until: number}
-export type Ball = {x: number; z: number; state: 'play' | /** the boy has stopped it under his foot and is looking at him: the invitation */ 'offer' | 'pass' | 'yours' | 'back'; homeX: number; wallX: number; z0: number; fx: number; fz: number; tx: number; tz: number; p: number; dur: number; t0: number; last: number; kicks: number}
+export type Ball = {x: number; z: number; state: 'play' | /** the boy has stopped it under his foot and is looking at him: the invitation */ 'offer' | 'pass' | 'yours' | 'back'; homeX: number; wallX: number; z0: number; fx: number; fz: number; tx: number; tz: number; p: number; dur: number; t0: number; last: number; kicks: number; /** THREE AT THE WALL: the shots taken and the ones that went in; null when it is only a kickabout */ shoot: {n: number; goals: number} | null; /** the ball in flight is a shot, and whether it is going in */ shot?: {in: boolean} | null}
 export type AmbState = {spots: AmbSpot[]; t: number; noticed: Record<string, number>; said: Record<string, number>; count: Record<string, number>; captions: AmbCaption[]; n: number; ball: Ball | null; /** where he was a step ago (his speed and direction are read from it) */ me?: {x: number; z: number}; /** when the player last kicked the ball back */ kickAt: number}
-export type AmbEvent = {k: 'caption'; spot: string; key: string} | {k: 'kick'} | {k: 'notice'; spot: string} | /** the boy has stopped the ball and lifted a hand */ {k: 'invite'}
+export type AmbEvent = {k: 'caption'; spot: string; key: string} | {k: 'kick'} | {k: 'notice'; spot: string} | /** the boy has stopped the ball and lifted a hand */ {k: 'invite'} | /** three at the wall are taken: how many went in */ {k: 'three'; goals: number} | {k: 'shot'; in: boolean}
 
 const CAPTION_S = 3.6
 const wrap = (z: number, a: number, b: number) => { const n = b - a; return a + ((((z - a) % n) + n) % n) }
@@ -49,7 +49,7 @@ export function hoodAmbient(level: Level, lite = false): AmbState {
   if (kiosk) spots.push(stand('kiosk', 'kiosk', kiosk.x, kiosk.z, Math.PI / 2, 2.0, 9, ['hood.amb.kiosk.1', 'hood.amb.kiosk.2'], 45))
   if (!lite) { spots.push(stand('hug', 'hug', -(W - 1.8), c2 - 11, 0, 1.95, 13, ['hood.amb.hug.1', 'hood.amb.hug.2'])); spots.push(walk('trio', 'trio', -(W - 2.3), -176, 1.1, ['hood.amb.trio.1', 'hood.amb.trio.2'])) }
   const k = spots.find(s => s.kind === 'kids')!
-  const ball: Ball = {x: k.x - 0.4, z: k.z, state: 'play', homeX: k.x - 0.4, wallX: -(W - 0.42), z0: k.z, fx: 0, fz: 0, tx: 0, tz: 0, p: 0, dur: 1, t0: 0, last: -6, kicks: 0}
+  const ball: Ball = {x: k.x - 0.4, z: k.z, state: 'play', homeX: k.x - 0.4, wallX: -(W - 0.42), z0: k.z, fx: 0, fz: 0, tx: 0, tz: 0, p: 0, dur: 1, t0: 0, last: -6, kicks: 0, shoot: null}
   return {spots, t: 0, noticed: {}, said: {}, count: {}, captions: [], n: 0, ball, kickAt: -9}
 }
 
@@ -60,6 +60,18 @@ function say(a: AmbState, spot: string, key: string, out: AmbEvent[]): void {
 }
 
 /** is the ball at his feet, waiting to be kicked back? */
+/**
+ * THREE AT THE WALL (the owner's report §5: a skill, not a timer). After three passes back the boy says "three at the
+ * wall": the next three balls he is given are shots. The aim swings by itself (`aimAt`), and the press decides: inside
+ * the posts (`AIM.zone` of the swing) it goes in. Nothing is spent and nothing is lost: the boy counts, out loud.
+ */
+/** his best of three, kept in the life's flags */
+export const THREE_FLAG = 'kids:three'
+export const AIM = {speed: 2.6, zone: 0.36, after: 3} as const
+/** where the aim is, −1 … 1, `t` seconds after the ball stopped at his feet (it starts wide: a press without looking misses) */
+export const aimAt = (t: number): number => Math.cos(t * AIM.speed)
+/** the aim on the glass now, or null when the ball at his feet is not a shot */
+export const ballAim = (a: AmbState, me: {x: number; z: number}): number | null => a.ball?.shoot && ballYours(a, me) ? aimAt(a.t - a.ball.t0) : null
 export const ballYours = (a: AmbState, me: {x: number; z: number}): boolean => !!a.ball && a.ball.state === 'yours' && Math.hypot(a.ball.x - me.x, a.ball.z - me.z) < REACH
 
 const PERIOD = 1.5
@@ -105,11 +117,22 @@ export function stepAmbient(a: AmbState, me: {x: number; z: number}, act: boolea
       if (b.state === 'pass') { const dx = me.x - b.fx, dz = me.z - b.fz, d = Math.hypot(dx, dz) || 1, k = Math.min(1, dt * 4); b.tx += (me.x - dx / d * 0.7 - b.tx) * k; b.tz += (me.z - dz / d * 0.7 - b.tz) * k }
       const e = 1 - (1 - b.p) * (1 - b.p)
       b.x = b.fx + (b.tx - b.fx) * e; b.z = b.fz + (b.tz - b.fz) * e
-      if (b.p >= 1) { if (b.state === 'pass') { b.state = 'yours'; b.t0 = a.t } else { b.state = 'play'; b.t0 = a.t; b.last = a.t } }
+      if (b.p >= 1) {
+        if (b.state === 'pass') { b.state = 'yours'; b.t0 = a.t }
+        // a shot ends at the wall (the kickabout goes on from there: half a period in), and the third one is counted
+        else if (b.shot && b.shoot) { const g = b.shoot; b.state = 'play'; b.t0 = a.t - PERIOD / 2; b.last = a.t; b.shot = null
+          if (g.n >= 3) { out.push({k: 'three', goals: g.goals}); say(a, 'kids', `hood.amb.kids.three.${g.goals}`, out); b.shoot = null; b.kicks = 0 } }
+        else { b.state = 'play'; b.t0 = a.t; b.last = a.t } }
     } else {
       const d = Math.hypot(b.x - me.x, b.z - me.z)
       const home = (dur: number) => { b.state = 'back'; b.fx = b.x; b.fz = b.z; b.tx = b.homeX; b.tz = b.z0; b.p = 0; b.dur = dur }
-      if (act && d < REACH) { home(Math.max(0.45, Math.hypot(b.x - b.homeX, b.z - b.z0) / 7)); b.kicks++; a.kickAt = a.t; out.push({k: 'kick'}); say(a, 'kids', 'hood.amb.kids.nice', out) }
+      if (act && d < REACH && b.shoot) {
+        const aim = aimAt(a.t - b.t0), hit = Math.abs(aim) < AIM.zone
+        b.state = 'back'; b.fx = b.x; b.fz = b.z; b.tx = b.wallX; b.tz = b.z0 + aim * (hit ? 1.2 : 2.6); b.p = 0; b.dur = Math.max(0.35, Math.hypot(b.x - b.wallX, b.z - b.z0) / 11)
+        b.shoot.n++; if (hit) b.shoot.goals++; b.shot = {in: hit}; a.kickAt = hit ? a.t : a.kickAt; out.push({k: 'shot', in: hit}); say(a, 'kids', hit ? 'hood.amb.kids.in' : 'hood.amb.kids.wide', out)
+      }
+      else if (act && d < REACH) { home(Math.max(0.45, Math.hypot(b.x - b.homeX, b.z - b.z0) / 7)); b.kicks++; a.kickAt = a.t; out.push({k: 'kick'})
+        if (b.kicks >= AIM.after) { b.shoot = {n: 0, goals: 0}; say(a, 'kids', 'hood.amb.kids.three', out) } else say(a, 'kids', 'hood.amb.kids.nice', out) }
       else if (a.t - b.t0 > 9 || d > 10) { home(Math.max(1, Math.hypot(b.x - b.homeX, b.z - b.z0) / 2.4)); say(a, 'kids', 'hood.amb.kids.again', out) }
     }
   }
@@ -117,4 +140,4 @@ export function stepAmbient(a: AmbState, me: {x: number; z: number}, act: boolea
 }
 
 /** every words key the street may say (for the test that none is missing) */
-export const ambientKeys = (a: AmbState): string[] => [...a.spots.flatMap(s => s.lines), 'hood.amb.kids.pass', 'hood.amb.kids.nice', 'hood.amb.kids.again']
+export const ambientKeys = (a: AmbState): string[] => [...a.spots.flatMap(s => s.lines), 'hood.amb.kids.pass', 'hood.amb.kids.nice', 'hood.amb.kids.again', 'hood.amb.kids.three', 'hood.amb.kids.in', 'hood.amb.kids.wide', 'hood.amb.kids.three.0', 'hood.amb.kids.three.1', 'hood.amb.kids.three.2', 'hood.amb.kids.three.3']

@@ -781,7 +781,7 @@
 .lgFilmShirt[data-line='true'] { inset-block: auto 22%; }
 
 /* ── the notebook (NotebookScreen.tsx): three short lists. Phone: one under the other. Desktop: three columns. ── */
-.lgNote { gap: 12px; }
+.lgNotebook { gap: 12px; }
 .lgNoteBody { display: grid; gap: 14px; align-content: start; }
 .lgNoteList { display: grid; gap: 8px; align-content: start; padding: 14px 14px 16px; border-radius: 16px; border: 1px solid var(--lg-line); background: var(--lg-glass-solid); }
 .lgNoteRow { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--lg-line); background: color-mix(in srgb, var(--lg-cream) 5%, transparent); }
@@ -795,3 +795,11 @@
 /* the objective on the glass is the notebook's door: the whole panel is the thumb's target */
 .lgObjBtn { all: unset; display: block; cursor: pointer; pointer-events: auto; }
 @media (min-width: 900px) { .lgNoteBody { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; max-inline-size: 1180px; inline-size: 100%; margin-inline: auto; } }
+
+/* ───────── three at the wall (lib/life/hood/ambient.ts → AIM): the aim swings, the press decides ───────── */
+.lgAim { position: absolute; inset-inline: 0; margin-inline: auto; inset-block-end: calc(env(safe-area-inset-bottom, 0px) + 232px); inline-size: min(64vw, 280px); block-size: 34px; border-radius: 999px; background: color-mix(in srgb, var(--life-scene-black) 62%, transparent); border: 1px solid color-mix(in srgb, var(--lg-cream) 30%, transparent); pointer-events: none; z-index: 6; }
+.lgAim[hidden] { display: none; }
+.lgAim span { position: absolute; inset-block: 4px; inset-inline-start: calc(50% - var(--zone) * 50%); inline-size: calc(var(--zone) * 100%); border-inline: 3px solid var(--lg-cream); border-block-start: 3px solid var(--lg-cream); border-radius: 3px 3px 0 0; background: color-mix(in srgb, var(--lg-cream) 14%, transparent); }
+.lgAim i { position: absolute; inset-block: 5px; inset-inline-start: calc(50% + var(--aim, 0) * 46% - 12px); inline-size: 24px; border-radius: 999px; background: var(--lg-cream); box-shadow: 0 0 0 3px color-mix(in srgb, var(--life-scene-black) 55%, transparent); }
+.lgAim[data-in='true'] i { background: var(--lg-accent); }
+@media (min-width: 900px) { .lgAim { inset-block-end: 150px; inline-size: 340px; } }

@@ -190,17 +190,21 @@ describe('the story in the street', {timeout: 120_000}, () => {
 
 describe('history and the watch card', {timeout: 300_000}, () => {
   it('a date or a score appears only from the archive row the Fitter bound, per club', async () => {
-    const lines: string[] = []
+    const lines: string[] = []; let read = 0
     for (const id of CORE_CLUB_IDS) {
       const {nights} = await clubOf(id)
       for (const [mission, a] of Object.entries(nights)) {
         expect(missionById(mission)?.template, mission).toBeTruthy()
         expect(a.factId.length).toBeGreaterThan(3); expect(a.sources.length).toBeGreaterThan(0)
+        // a scoreline the hood shows is the row's own title, read: both sides and both numbers stand in it as recorded
+        if (a.match && /\d\s*[-–—]\s*\d/.test(a.title)) { for (const part of [a.match.home, a.match.away, String(a.match.homeGoals), String(a.match.awayGoals)]) expect(a.title, `${id} ${mission}`).toContain(part); read++ }
       }
       const w = Object.entries(nights).map(([m, a]) => { const x = watchForNight(id, a); return `${m} ${a.on ?? a.year}${x ? ` → ${x.highlights ? 'highlights' : x.ourFilmFit}` : ''}` })
       lines.push(`${id.padEnd(20)} ${w.join(' · ') || 'personal (no bound night)'}`)
     }
     console.log(`BOUND NIGHTS\n${lines.join('\n')}`)
+    // (and the hood is handed them: without `match` no film shows a result, no goal is lived, no paper is cut)
+    expect(read).toBeGreaterThan(20)
     // the story's own words carry none (tests/life-story-director.test.ts holds the words to that)
   })
 

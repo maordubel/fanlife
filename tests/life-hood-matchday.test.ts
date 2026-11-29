@@ -1,7 +1,7 @@
 import {describe, expect, it} from 'vitest'
 import {FILM_KID, filmCues, filmFrame, filmLength, filmNightOf, type FilmWorld} from '@/lib/life/hood/film'
 import {hoodWord} from '@/lib/life/hood/words'
-import {GOAL_AFTER, goalDue, goalFlag, ourGoals, tonightOf} from '@/lib/life/hood/matchday'
+import {GOAL_AFTER, RADIO_FROM, fixtureOf, goalDue, goalFlag, ourGoals, radioTonight, tonightOf} from '@/lib/life/hood/matchday'
 import {hoodLevel} from '@/lib/life/hood/level'
 import {MISSIONS, missionById} from '@/lib/life/hood/story'
 import {barrierSpot, endsInside, toHoodJob} from '@/lib/life/hood/story/job'
@@ -17,6 +17,20 @@ const W: FilmWorld = {hero: {x: at.x, z: at.z}, who: {x: at.x + 0.62, z: at.z}, 
 const frames = (w: FilmWorld) => { const out = []; let shot = -1; for (let t = 0; t <= filmLength('the-goal') + 0.2; t += 1 / 30) { const f = filmFrame('the-goal', t, w, shot); shot = f.shot; out.push(f) } return out }
 
 describe('LIFE · tonight, and whether a goal is due (lib/life/hood/matchday.ts)', () => {
+  it('the radio at home carries the night only on a matchday evening, and a goal heard there is lived', () => {
+    const nights = {'the-end': night('home', 2, 0), 'nil': night('home', 0, 1)}
+    const o = {open: 'the-end', day: 6, clock: RADIO_FROM + 30, nights, flags: {}}
+    expect(radioTonight(o).kind).toBe('goal')
+    expect(radioTonight({...o, clock: 10 * 60}).kind).toBe('off')
+    expect(radioTonight({...o, day: 2}).kind).toBe('off')
+    expect(radioTonight({...o, open: 'personal'}).kind).toBe('off')
+    expect(radioTonight({...o, open: 'nil'}).kind).toBe('on')
+    expect(radioTonight({...o, flags: {[goalFlag('the-end')]: 'radio'}}).kind).toBe('on')
+    expect(goalDue({...o, flags: {[goalFlag('the-end')]: 'radio'}})).toBeNull()
+    expect(fixtureOf(nights['the-end'])).toBe('A v B')
+    expect(fixtureOf({...nights['the-end'], match: undefined})).toBeNull()
+    for (const k of ['hood.home.radio.on', 'hood.home.radio.goal', 'hood.home.radio.goal.sub']) expect(hoodWord(k), k).not.toBe(k)
+  })
   it('reads tonight only on a matchday and only for a chapter the archive dates', () => {
     const nights = {'the-end': night('home', 2, 0)}
     expect(tonightOf({open: 'the-end', day: 6, nights})?.of).toBe('the-end')
