@@ -1,16 +1,18 @@
 {
- "day": "2026-11-22",
+ "day": "2026-11-29",
  "clubId": "paok",
- "runUrl": "https://github.com/maordubel/fanlife/actions/runs/45018147326",
+ "runUrl": "https://github.com/maordubel/fanlife/actions/runs/46262927715",
  "added": {
-  "matches": 370,
-  "players": 32,
-  "seasons": 11,
-  "kits": 29,
-  "lineups": 243,
-  "scorers": 171
+  "matches": 152,
+  "players": 8,
+  "seasons": 4,
+  "kits": 9,
+  "lineups": 31,
+  "scorers": 21
  },
- "heldDays": [],
+ "heldDays": [
+  "2014-08-24"
+ ],
  "steps": [
   {
    "step": "Historical archives",
@@ -30,17 +32,17 @@
   {
    "step": "Historical results, elevens and scorers",
    "state": "ok",
-   "info": "Continued from the historical results checkpoint, up to 90 fixtures"
+   "info": "Continued from the historical results checkpoint, up to 30 fixtures"
   },
   {
    "step": "Historical players",
    "state": "ok",
-   "info": "32 documented senior club stints"
+   "info": "8 documented senior club stints"
   },
   {
    "step": "Season archives, scoresheets and shirt metadata",
    "state": "ok",
-   "info": "11 checked seasons and 127 dated results"
+   "info": "4 checked seasons and 123 dated results"
   },
   {
    "step": "Kit archive",
@@ -48,17 +50,22 @@
    "info": "www.footballkitarchive.com: robots.txt disallows this path"
   },
   {
-   "step": "Open league season datasets",
+   "step": "Prices for newly eligible cards",
    "state": "ok",
-   "info": "0 dated results across 5 competition files; 12 historical files unavailable"
+   "info": "Existing prices preserved"
+  },
+  {
+   "step": "Head-to-head ledger",
+   "state": "ok",
+   "info": "Rebuilt the club fixture ledger"
   }
  ],
- "dataVersion": "ecbcdaaf9780a85d",
+ "dataVersion": "311c515f4b19579b",
  "uncertainties": [],
  "featureInputs": {
-  "players": 32,
-  "matches": 370,
-  "seasons": 11,
-  "kits": 29
+  "players": 40,
+  "matches": 522,
+  "seasons": 15,
+  "kits": 38
  }
 }

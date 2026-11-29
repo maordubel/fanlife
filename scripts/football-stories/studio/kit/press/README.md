@@ -14,3 +14,11 @@ No real person, club, badge, number or lettering is in any of them, so every clu
 
 A cut-out stands for "a footballer", never for a named player (docs/rules/studio-pictures.md §2): no caption, card or
 name is ever attached to one.
+
+## The owner's own pieces (29.11.2026) — `owner/`
+
+His graphics vol. 02 (scenes) and PNG elements vol. 03 (props), 23.11.2026, printed mono here (grey, auto-contrast) so
+a film tints them in its own club's colour only (rule 95). `photo-*` are pasted as a taped photograph over the club's
+colour, `prop-*` as a cut-out beside it (the `album` scene, docu/press.py), chosen by the line's words (ticket, cup,
+shirt, team, against, whistle, flag) and otherwise the one this film has shown least. The rainy matchday picture is
+left out: a picture may not show weather the line does not say.
