@@ -129,6 +129,27 @@ def ingest_art(brief: dict, log) -> list[str]:
     return art_sets
 
 
+def _replan_changes(job_dir: Path, plan: dict, palette: Palette, log) -> bool:
+    """Compose the re-planned film into a scratch folder (seconds) and compare its page with the one rendered."""
+    from .docu import plan as DP
+    rendered = job_dir / 'docu' / 'index.html'
+    if not rendered.exists():
+        return True
+    scratch = job_dir / 'docu-replan'
+    keep = {n: (job_dir / n).read_bytes() for n in ('docu-shots.json', 'media-index-usage.json', 'flow-people.json') if (job_dir / n).exists()}
+    try:
+        DP.write_project(job_dir, plan, palette, scratch)
+        same = (scratch / 'index.html').read_bytes() == rendered.read_bytes()
+    except Exception as x:  # noqa: BLE001 — when in doubt, render again as before
+        log(f'Experience gate: could not compare the re-plan ({str(x)[:120]})')
+        same = False
+    finally:
+        shutil.rmtree(scratch, ignore_errors=True)
+        for n, b in keep.items():   # the scratch compose must not overwrite what the first render recorded
+            (job_dir / n).write_bytes(b)
+    return not same
+
+
 def reference_of(notes: str) -> dict | None:
     """'script | celtic-2016-17-invincibles' → its script and dossier (both in studio/dossiers), and the notes without
     that line. None when the notes name no reference, or name one that does not exist."""
@@ -469,8 +490,15 @@ def run(job_dir: Path, brief: dict, palette: Palette, progress=None, script_file
     # Once only: the marker stays, so the second verdict is final and goes to the owner in plain words.
     redo = (report.get('experience') or {}).get('replan') or {}
     marker = job_dir / 'experience-replan.json'
-    if redo and not report['ok'] and plan.get('engine') == 'docu' and not marker.exists():
+    fresh = bool(redo and not report['ok'] and plan.get('engine') == 'docu' and not marker.exists())
+    if fresh:
         write_json(marker, {'shots': redo, 'first': [c for c in report['checks'] if c['name'].startswith('experience') and not c['ok']]})
+        if not _replan_changes(job_dir, plan, palette, log):
+            # the re-plan would draw the same film (28.11.2026: Celtic was rendered a second time for 66 minutes and
+            # failed the same three checks): keep the first render and its verdict, and say so
+            log('Experience gate: the re-plan draws the same page — the first render stands')
+            redo = {}
+    if fresh and redo:
         log(f'Experience gate: re-planning {len(redo)} shot(s) once — ' + '; '.join(c['detail'] for c in report['checks'] if c['name'].startswith('experience') and not c['ok'])[:400])
         for stale in (picture, job_dir / 'docu.mp4', master, preview, job_dir / 'intro-body.mp4', job_dir / 'intro.json', out / 'qa.json'):
             stale.unlink(missing_ok=True)

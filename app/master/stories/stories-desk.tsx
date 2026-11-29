@@ -18,6 +18,17 @@ export const ATHENS=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Athens',da
 export const when=(iso:string|null|undefined)=>iso?`${ATHENS.format(new Date(iso))} Athens`:''
 export const mins=(d:number)=>d<1?'30 sec':`${d} min`
 const STATE_TEXT:Record<Job['state'],string>={queued:'Waiting for the worker',running:'In production',paused:'Paused',cancel_requested:'Stopping',cancelled:'Cancelled',failed:'Failed',needs_review:'Needs your review',ready:'Ready'}
+/** How long the crew has been on this film and on its current step, read off the job's own log (owner, 29.11.2026: the
+ *  studio said "Rendering shots: 1 of 3" for an hour and nobody could tell whether anything was happening). */
+export function clock(job:{log?:{at:string;text:string}[];stage?:string|null},now=Date.now()):string|null{
+ const log=job.log??[]
+ const took=[...log].reverse().find(l=>/took the job/.test(l.text))
+ if(!took)return null
+ let step:{at:string}|undefined   // the first line of the step's latest unbroken run
+ for(let i=log.length-1;i>=0;i--){if(job.stage&&log[i]!.text.startsWith(`${job.stage}:`))step=log[i];else if(step)break}
+ const m=(t:string)=>Math.max(0,Math.round((now-Date.parse(t))/60000))
+ return `On it for ${m(took.at)} min`+(step?` · this step for ${m(step.at)} min`:'')
+}
 const STAGE_TEXT:Record<string,string>={research:'Research',script:'Script',voice:'Voice',graphics:'Graphics',edit:'Edit',mix:'Sound',master:'Master',package:'Package',qa:'Checks',done:'Done'}
 
 export async function api(path:string,init?:RequestInit){
@@ -224,7 +235,7 @@ export function JobCard({job,open,onOpen,onChange}:{job:Job;open:boolean;onOpen:
     <span className={`${css.state} ${css['s_'+job.state]}`}>{STATE_TEXT[job.state]}</span></div>
    {['running','queued','paused','cancel_requested'].includes(job.state)&&<>
     <div className={css.track} role="progressbar" aria-valuenow={Math.round(job.progress*100)} aria-valuemin={0} aria-valuemax={100}><div className={css.fill} style={{width:`${Math.round(job.progress*100)}%`}}/></div>
-    <p className={css.meta}>{job.state==='queued'&&job.notBefore?`Waiting for Google's free writer — starts again by itself at ${new Date(job.notBefore).toLocaleString('en-GB',{weekday:'short',hour:'2-digit',minute:'2-digit'})}. Nothing is wrong with the film.`:job.message}</p>
+    <p className={css.meta}>{job.state==='queued'&&job.notBefore?`Waiting for Google's free writer — starts again by itself at ${new Date(job.notBefore).toLocaleString('en-GB',{weekday:'short',hour:'2-digit',minute:'2-digit'})}. Nothing is wrong with the film.`:job.message}{job.state==='running'&&clock(job)?` · ${clock(job)}`:''}</p>
     <ol className={css.stages}>{STAGES.filter(s=>s!=='done').map((s,i)=><li key={s} data-on={i===si||undefined} data-done={i<si||undefined}>{STAGE_TEXT[s]}</li>)}</ol></>}
    {job.autopilot&&<p className={css.meta} role="status"><b>{autopilotLine(job.autopilot)}</b>{job.autopilot.state==='producing'||job.autopilot.state==='window'?' · the Telegram message carries the Cancel publishing link':''}</p>}
    {job.trim?.reason==='unuploaded'&&<p className={css.alert} role="status">This film&rsquo;s {UNUPLOADED_TEXT}. Its record, captions, pictures and upload pack are kept.</p>}
