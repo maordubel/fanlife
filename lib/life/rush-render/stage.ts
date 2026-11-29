@@ -1228,7 +1228,9 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
       const act = (fig: THREE.Object3D, a: import('../hood/film').FilmActor, isHero: boolean) => {
         fig.position.set(a.x, fig.position.y, a.z); standers.add(fig); if (film.cut) standOn(fig, dt, true)
         if (film.cut) fig.rotation.y = a.face; else turnTo(fig, a.face, dt, 9, 7)
-        const p = a.pose, r = p.reach && !isHero ? {x: film.hero.x, y: p.reach === 'chest' ? chest : shoulder, z: film.hero.z} : null
+        // (a hand goes to the boy; HIS hand, in a film with his own child in it, goes to the child)
+        const kidA = isHero ? film.cast.find(c => c.who === 'kid') : null
+        const p = a.pose, r = p.reach && !isHero ? {x: film.hero.x, y: p.reach === 'chest' ? chest : shoulder, z: film.hero.z} : p.reach && kidA ? {x: kidA.x, y: 0.94, z: kidA.z} : null
         pose(fig, {speed: p.speed ?? 0, mood: p.mood ?? 'warm', joy: p.joy ?? 0.5, lookDown: p.lookDown ?? 0, celebrate: !!p.celebrate, gesture: p.gesture ?? null, bend: p.bend ?? 0, gaze: true, reach: r}, t, dt)
       }
       act(hero, film.hero, true); hero.visible = true
@@ -1237,6 +1239,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
       // the child a film brings: one small body, made the first time a film asks for it
       if (!filmKid && troupe && film.cast.some(c => c.who === 'kid')) { const b = heroBody(7); filmKid = troupe.make(b.cast, {top: skin.p, height: b.height, child: true, scarf: scarfOf, pack: false, rank: 1}, () => figOf({...heroOpts, scale: 0.7})); filmKid.visible = false; scene.add(filmKid); named.set('kid', filmKid) }
       for (const c of film.cast) { const f = named.get(c.who); if (f) { f.visible = true; act(f, c, false) } }
+      if (filmKid) (filmKid.userData as FigureData).scarf?.forEach(o => { o.visible = film.kidScarf !== false })
     } else if (!heroCar) {
       hero.position.set(sim.x, hero.position.y, sim.z)
       // he turns the way he goes at a body's pace (the head gets there first, `pose`); in a conversation he turns to whoever he is talking to
