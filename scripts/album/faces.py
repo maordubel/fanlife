@@ -85,7 +85,7 @@ def prompt_of(st, t, shirt='#C81E28', person='', club=''):
     yr = st.get('from') or st.get('to')
     dec = max(1880, min(2020, (yr or 1990) // 10 * 10))
     ln = t.get('length', 'short')
-    cut = pick(DECADE[dec], seed, 0)
+    cut = pick(DECADE[max(k for k in DECADE if k <= dec)], seed, 0)
     hair_txt = 'bald head' if ln == 'bald' else (f"{'curly ' if t.get('curly') else ''}{ln} {hair} hair" if t.get('measured') else f'{hair} hair, {cut}')
     if t.get('beard'):
         face = ', full beard'
