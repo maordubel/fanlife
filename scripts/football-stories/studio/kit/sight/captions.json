@@ -593,6 +593,21 @@
 ],
 "id": "lib:ins-scarf-knot-kr"
 },
+"09c93727941ca157": {
+"caption": "Black and white image of a player kicking a football during a match with a full grandstand in the background.",
+"people": 5,
+"faces": true,
+"action": "kicking the ball",
+"place": "stadium",
+"era": "1950s",
+"mood": "tension",
+"text": "5",
+"avoid": [
+"goal celebration",
+"referee interview"
+],
+"id": "beat:commons-job-9517c5fd-0953-47a3-99a0-20b6cec787f2/99482986"
+},
 "09f8eeae9e9b1f38": {
 "caption": "An illustrated supporter in a red jacket jumps up with arms raised in celebration.",
 "people": 1,
@@ -861,6 +876,18 @@
 "real match footage"
 ],
 "id": "beat:common/volley-edge-box-kr"
+},
+"0ec32cf6798b8d89": {
+"caption": "A blurry and pixelated badge design with gold and dark purple tones.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "calm",
+"avoid": [
+"clear logo",
+"actual team photo"
+],
+"id": "beat:job-9517c5fd-0953-47a3-99a0-20b6cec787f2/2015-16279f64b2b4c9cf"
 },
 "0eff2b281af46afc": {
 "caption": "A paper-cut silhouette of a person on a viewing platform holding a megaphone.",
@@ -1211,6 +1238,18 @@
 "actual video clip"
 ],
 "id": "beat:job-19324d9d-b95c-4388-a19b-062dd2002d03/player-heading-football-in-stadium-9e44c776-7b09298e10c53f61"
+},
+"166a081a35b19284": {
+"caption": "A pixelated shield crest with red and white vertical stripes.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "calm",
+"avoid": [
+"real life match action",
+"player close-up"
+],
+"id": "beat:job-9517c5fd-0953-47a3-99a0-20b6cec787f2/1661-040fce30d4f6895c"
 },
 "168a7f79cd538503": {
 "caption": "The Luton Town Football Club crest featuring a straw boater hat and a shield with various symbols.",
@@ -3198,6 +3237,20 @@
 ],
 "id": "beat:common/dressing-room-silence-b-kr"
 },
+"3a2ad720745662f7": {
+"caption": "A butterfly feeding on a pink thistle flower in a field.",
+"people": 0,
+"faces": false,
+"action": "feeding on a flower",
+"place": "abstract",
+"mood": "calm",
+"avoid": [
+"football match action",
+"player close-up",
+"stadium view"
+],
+"id": "beat:commons-job-9517c5fd-0953-47a3-99a0-20b6cec787f2/166555668"
+},
 "3a9a9958e99e57d6": {
 "caption": "A close-up view of muddy football boots standing on a concrete floor in a tunnel.",
 "people": 1,
@@ -3898,6 +3951,20 @@
 ],
 "id": "lib:ground-2010s-int-fl1-kr"
 },
+"4af8db801e2da976": {
+"caption": "A black and white shield-shaped club crest with a central letter S.",
+"people": 0,
+"faces": false,
+"action": "displaying crest",
+"place": "abstract",
+"mood": "calm",
+"text": "S",
+"avoid": [
+"full team photo",
+"player celebration"
+],
+"id": "beat:job-9517c5fd-0953-47a3-99a0-20b6cec787f2/156-019da342cafdec52"
+},
 "4afd6fe43a69a7ba": {
 "caption": "A paper-cut style portrait of a celebrating football player with arms raised in front of a stadium crowd.",
 "people": 50,
@@ -4153,6 +4220,19 @@
 "a protest march"
 ],
 "id": "lib:ppl-family-four-fl1-kr"
+},
+"4e8a7a0bca2e536d": {
+"caption": "A red round club crest featuring a central figure.",
+"people": 0,
+"faces": false,
+"action": "displaying crest",
+"place": "abstract",
+"mood": "calm",
+"avoid": [
+"full team photo",
+"player celebration"
+],
+"id": "beat:job-9517c5fd-0953-47a3-99a0-20b6cec787f2/1090-b50a632c633e9572"
 },
 "4e9de0e59244fd14": {
 "caption": "A tactics board on a metal stand displays a football pitch diagram with magnetic pieces.",
@@ -4834,6 +4914,18 @@
 "Nile"
 ],
 "id": "lib:city-cairo-fl1-kr"
+},
+"5b130db516a45ded": {
+"caption": "A blue-bordered shield containing a red field with a white diagonal stripe and three yellow stars underneath.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "calm",
+"avoid": [
+"real team crest",
+"match action"
+],
+"id": "beat:job-9517c5fd-0953-47a3-99a0-20b6cec787f2/78-d15c6dc2dc52e1c4"
 },
 "5b976557884ca6de": {
 "caption": "A game design document presents a collection of 1980s character models, street props, and stadium environment layers.",
@@ -7403,6 +7495,19 @@
 ],
 "id": "beat:job-79973818-6a71-4152-8b75-ece090c35465/shared-era-scoreboard-2010s-n-yrdmfn-5a13d0f8a86bd79c"
 },
+"8face60657f0ae07": {
+"caption": "A yellow and green shield-shaped club crest.",
+"people": 0,
+"faces": false,
+"action": "displaying crest",
+"place": "abstract",
+"mood": "calm",
+"avoid": [
+"full team photo",
+"player celebration"
+],
+"id": "beat:job-9517c5fd-0953-47a3-99a0-20b6cec787f2/1644-700a3c3a4cb754e3"
+},
 "8feaa9a71b069558": {
 "caption": "An illustrated papercraft style perspective looking down at fans in the stands during a rainy match.",
 "people": 10,
@@ -7931,6 +8036,18 @@
 ],
 "id": "lib:ppl-chairman-fl1-kr"
 },
+"9ba7caf6124b4290": {
+"caption": "A clean shield-shaped emblem featuring a red star inside a black ring and a red crown ornament at the top.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "calm",
+"avoid": [
+"live stadium footage",
+"fans celebrating"
+],
+"id": "beat:job-9517c5fd-0953-47a3-99a0-20b6cec787f2/1952-c65cb61305f0439e"
+},
 "9c3678fdfcb6d4f0": {
 "caption": "Disassembled paper doll parts of an older man with a flat cap and red scarf.",
 "people": 0,
@@ -8160,6 +8277,21 @@
 ],
 "id": "beat:common/tunnel-gate-silhouette-n"
 },
+"a1b3fb21a95e010c": {
+"caption": "A football player in a purple kit stands on a pitch looking to the side.",
+"people": 1,
+"faces": true,
+"action": "standing on the pitch",
+"place": "pitch",
+"era": "2020s",
+"mood": "tension",
+"text": "6",
+"avoid": [
+"historic match",
+"referee decision"
+],
+"id": "beat:commons-job-9517c5fd-0953-47a3-99a0-20b6cec787f2/171515684"
+},
 "a202c9fe2bb74b72": {
 "caption": "An illustrated manual wooden stadium scoreboard with numbers slots and red flags on top.",
 "people": 0,
@@ -8308,6 +8440,18 @@
 ],
 "id": "lib:ins-boot-strike-fl2-kr"
 },
+"a5f0da494d909d35": {
+"caption": "A shield-shaped crest featuring a golden menorah on a black background.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "calm",
+"avoid": [
+"actual stadium",
+"football players"
+],
+"id": "beat:job-9517c5fd-0953-47a3-99a0-20b6cec787f2/1083-a0e89dc80a34e3af"
+},
 "a614a8a7bf1b8b1e": {
 "caption": "Two male fans embracing tightly with joy by a stadium barrier.",
 "people": 2,
@@ -8402,6 +8546,19 @@
 "player profile"
 ],
 "id": "beat:job-4e8a30ef-da94-4800-88af-6895c5156986/ofi-crete-5a1573e3a6ce1f5b"
+},
+"a682d4ef0f3f2421": {
+"caption": "A shield-shaped maroon and white club crest with a graphic element.",
+"people": 0,
+"faces": false,
+"action": "displaying crest",
+"place": "abstract",
+"mood": "calm",
+"avoid": [
+"full team photo",
+"player celebration"
+],
+"id": "beat:job-9517c5fd-0953-47a3-99a0-20b6cec787f2/130362-9acd9de42bf865ef"
 },
 "a6b390cb84cbe331": {
 "caption": "A football player wearing number 22 takes a shot on goal in a crowded penalty area during a night game.",
@@ -8512,6 +8669,18 @@
 ],
 "id": "lib:sky-floodlit-night-n"
 },
+"a837352b9e2a7568": {
+"caption": "A blurry dark shield icon with a white flower-like symbol at the top.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "calm",
+"avoid": [
+"clear crest",
+"sharp badge"
+],
+"id": "beat:job-9517c5fd-0953-47a3-99a0-20b6cec787f2/72000112-c85303f172af7d8f"
+},
 "a85b13d626e84cfc": {
 "caption": "Floodlights illuminate a dark night sky with layered torn-paper clouds in black and red.",
 "people": 0,
@@ -8578,6 +8747,18 @@
 "sun"
 ],
 "id": "beat:common/tr-iris-floodlight-n"
+},
+"a91441a21d056561": {
+"caption": "A low-resolution, blurry blue and white shield graphic.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "calm",
+"avoid": [
+"sharp logo",
+"detailed emblem"
+],
+"id": "beat:job-9517c5fd-0953-47a3-99a0-20b6cec787f2/5103766-dd602c8a2cdc9469"
 },
 "a918d12e9617910f": {
 "caption": "A dark blue abstract gradient background texture.",
@@ -9316,6 +9497,18 @@
 ],
 "id": "beat:common/final-whistle-arms-kr"
 },
+"b49639d72620213c": {
+"caption": "A low resolution shield emblem split vertically with a brownish left side and green right side.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "calm",
+"avoid": [
+"high definition graphics",
+"actual players"
+],
+"id": "beat:job-9517c5fd-0953-47a3-99a0-20b6cec787f2/1710-25188e88a53b2156"
+},
 "b4a395b4aee3cc96": {
 "caption": "A layered papercraft scene of players in a stadium chasing an old-fashioned laced leather football.",
 "people": 7,
@@ -9795,6 +9988,18 @@
 ],
 "id": "lib:ppl-girl-flag-fl2-kr"
 },
+"bbc09a54c695a418": {
+"caption": "A heavily pixelated shield graphic featuring a central red triangle pattern.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "calm",
+"avoid": [
+"sharp vector art",
+"team line-up"
+],
+"id": "beat:job-9517c5fd-0953-47a3-99a0-20b6cec787f2/36500004-ade3d021c00a8c9a"
+},
 "bbc7df2a959d5d37": {
 "caption": "A dented red and silver thermos flask stands next to a matching red cup.",
 "people": 0,
@@ -9834,6 +10039,18 @@
 "goalkeeper celebration"
 ],
 "id": "beat:hapoel-tel-aviv-1999-00/striker-runs-goal"
+},
+"bd28bdb9bb27b392": {
+"caption": "A shield design featuring green at the top with white curved lines and red and white horizontal stripes below.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "calm",
+"avoid": [
+"real stadium",
+"actual team crest"
+],
+"id": "beat:job-9517c5fd-0953-47a3-99a0-20b6cec787f2/62043341-5a72d7f9a3d49e67"
 },
 "bd9fb9547a035d55": {
 "caption": "An illustrated football player in a red shirt and black socks jumps to head a football.",
@@ -10437,6 +10654,18 @@
 ],
 "id": "beat:common/close-ticket-in-hand-b-kr"
 },
+"ca174ae1969f4e33": {
+"caption": "A red shield graphic containing two prominent white vertical shapes.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "calm",
+"avoid": [
+"match ball",
+"referee"
+],
+"id": "beat:job-9517c5fd-0953-47a3-99a0-20b6cec787f2/23447397-84d93c18ce030e3e"
+},
 "ca378d425f96da9c": {
 "caption": "An illustrated referee stands holding up a card from behind.",
 "people": 1,
@@ -10645,6 +10874,21 @@
 ],
 "id": "lib:sup-radio-fl2-kr"
 },
+"cef2a90db0cdfb59": {
+"caption": "An advertisement for a wine and art event shows two visitors viewing an abstract painting in a gallery.",
+"people": 2,
+"faces": false,
+"action": "viewing artwork",
+"place": "room",
+"era": "2020s",
+"mood": "calm",
+"text": "WINE & ART THE HUB OF FINE ARTS",
+"avoid": [
+"football match",
+"stadium view"
+],
+"id": "beat:job-9517c5fd-0953-47a3-99a0-20b6cec787f2/arthina-reference-wine-and-art-poster-2023-cc11ba17ba630307"
+},
 "cefc3a60d8436308": {
 "caption": "An illustrated crowd of supporters viewed from behind under a canopy of black umbrellas.",
 "people": 26,
@@ -10657,6 +10901,19 @@
 "trophy lift"
 ],
 "id": "cut:common/crowd-row-umbrellas-b-n"
+},
+"cf91e7476fd4333b": {
+"caption": "A shield-shaped crest with a black and white checkerboard pattern.",
+"people": 0,
+"faces": false,
+"action": "displaying crest",
+"place": "abstract",
+"mood": "calm",
+"avoid": [
+"full team photo",
+"player celebration"
+],
+"id": "beat:job-9517c5fd-0953-47a3-99a0-20b6cec787f2/1471-59975925d71d7c36"
 },
 "d0340fcfe139846a": {
 "caption": "The Beerschot football club crest features a white bear standing upright inside a purple shield.",
@@ -11206,6 +11463,18 @@
 "dressing room interior"
 ],
 "id": "art:tunnel"
+},
+"db8672ce4cec466f": {
+"caption": "A shield-shaped logo featuring a white palm tree and trophy design on a green and blue background.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "calm",
+"avoid": [
+"real match action",
+"players on pitch"
+],
+"id": "beat:job-9517c5fd-0953-47a3-99a0-20b6cec787f2/102850-49b2f1aceed60ebd"
 },
 "dbb77b27b064c044": {
 "caption": "An empty press conference table with microphones is set up against a paper-textured wall.",
@@ -12103,6 +12372,19 @@
 ],
 "id": "cut:common/crowd-row-umbrellas-n"
 },
+"ea49b5e6abf592e2": {
+"caption": "A shield-shaped club crest with vertical red and white stripes and a green center.",
+"people": 0,
+"faces": false,
+"action": "displaying crest",
+"place": "abstract",
+"mood": "calm",
+"avoid": [
+"full team photo",
+"player celebration"
+],
+"id": "beat:job-9517c5fd-0953-47a3-99a0-20b6cec787f2/1255-f4e8e7e815225e58"
+},
 "ea5fe53edd657b4d": {
 "caption": "A large crowd of fans inside a floodlit stadium display a banner reading ORIGINAL 21 alongside yellow flags.",
 "people": 20,
@@ -12798,6 +13080,20 @@
 ],
 "id": "lib:pup-manager-pose-n"
 },
+"f64256cf1a27d389": {
+"caption": "Black and white action shot of football players contesting the ball in a packed stadium.",
+"people": 4,
+"faces": true,
+"action": "contesting the ball",
+"place": "stadium",
+"era": "1950s",
+"mood": "tension",
+"avoid": [
+"modern premier league match",
+"colour footage"
+],
+"id": "beat:commons-job-9517c5fd-0953-47a3-99a0-20b6cec787f2/78372281"
+},
 "f6ca9b60a92c64b8": {
 "caption": "Supporters march down a narrow urban street holding red scarves and banners beneath stadium floodlights.",
 "people": 35,
@@ -13062,6 +13358,18 @@
 "players celebrating"
 ],
 "id": "beat:job-79bbd741-811c-49a5-9ddb-d5de2abd88e9/afc-bournemouth-4bc33f2e7bbbd43e"
+},
+"fc752e81f53006de": {
+"caption": "A pixelated shield-shaped graphic with indistinct shapes.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "calm",
+"avoid": [
+"clear crest",
+"official logo"
+],
+"id": "beat:job-9517c5fd-0953-47a3-99a0-20b6cec787f2/47-6003dafb334a15f2"
 },
 "fca6eb402de96e64": {
 "caption": "Two football players standing on the pitch during a match.",
