@@ -25,6 +25,13 @@ const scriptOf = (s: string, fallback: string) => /[֐-׿]/.test(s) ? 'he' : /[�
  * on a day the timeline does not already hold. A club with a full timeline is read exactly as before.
  */
 export const THIN_TIMELINE = 300
+/**
+ * …and a year is thin on its own: a timeline that is rich today can still be empty in the years a life is lived
+ * (Olympiacos, 29.11.2026: 489 dated rows, three of them between 1983 and 2003, while the club's own approved
+ * European nights of those years sat unread in its matches). A year holding fewer dated rows than this is
+ * supplemented from the club's recorded matches of that year, whatever the size of the whole timeline.
+ */
+export const THIN_YEAR = 6
 const NOTABLE_COMPETITION = /final|champions league|uefa|europa|conference|cup winners|super cup|intercontinental|play-?off|european cup|fairs/i
 
 export function lifeAnchors(data: Pick<ClubData, 'archive' | 'timeline' | 'sources' | 'locales'> & Partial<Pick<ClubData, 'matches'>>): ArchiveRef[] {
@@ -39,11 +46,15 @@ export function lifeAnchors(data: Pick<ClubData, 'archive' | 'timeline' | 'sourc
       && f.sources.every(id => { const s = byId.get(id); return s?.access === 'available' && !!s.checkedAt }))
     .map(f => ({factId: f.id, title: f.value.name, on: null, year: f.value.year!, precision: 'year' as const, hint: f.value.hint, locale: scriptOf(f.value.name, data.locales.content), sources: sourcesOf(f.sources)}))
   // a thin timeline is supplemented from the club's own recorded matches (see THIN_TIMELINE)
-  if (dated.length < THIN_TIMELINE && data.matches?.length) {
+  if (data.matches?.length) {
     const have = new Set(dated.map(a => a.on))
+    const thin = dated.length < THIN_TIMELINE
+    const perYear = new Map<number, number>()
+    for (const a of dated) perYear.set(a.year, (perYear.get(a.year) ?? 0) + 1)
     for (const f of data.matches) {
       const v = f.value as unknown as {name?: string; on?: string; competition?: string; sport?: string}
       if (f.status !== 'approved' || f.confidence < 2 || !v.name || !v.on || !/^\d{4}-\d{2}-\d{2}$/.test(v.on) || have.has(v.on)) continue
+      if (!thin && (perYear.get(Number(v.on.slice(0, 4))) ?? 0) >= THIN_YEAR) continue
       if ((v.sport ?? 'football') !== 'football' || !NOTABLE_COMPETITION.test(v.competition ?? '')) continue
       have.add(v.on)
       dated.push({factId: f.id, title: v.name, on: v.on, year: Number(v.on.slice(0, 4)), precision: 'day' as const, hint: v.competition ?? '', locale: scriptOf(v.name, data.locales.content), sources: sourcesOf(f.sources)})

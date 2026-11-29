@@ -30,8 +30,9 @@ export default async function LifeWorldQaPage({ searchParams }: { searchParams: 
   if (!club) notFound()
   const pack = clubLife(club.data)
   // the nights the Fitter dated for this club's childhood, over the years its proposed birth year puts them in
-  const birth = (LIFE_TIMELINE as Record<string, { birthYear?: number } | undefined>)[club.data.identity.id]?.birthYear
-  const nights = storyNights(rushView(club.data), typeof birth === 'number' ? birth : null)
+  const life = (LIFE_TIMELINE as Record<string, { birthYear?: number; chapterNights?: Record<string, string> } | undefined>)[club.data.identity.id]
+  const birth = life?.birthYear
+  const nights = storyNights(rushView(club.data), typeof birth === 'number' ? birth : null, undefined, life?.chapterNights)
   return (
     <ClubSurface theme={club.data.theme} clubId={club.data.identity.id} locale="en" tabbar={false}>
       <WorldQa mark={FANLIFE_LOGO[192]} club={{ id: club.data.identity.id, things: lifeThings(club.data), skin: pack.skin, cast: pack.cast, nights, town: club.data.identity.city, born: typeof birth === 'number' ? birth : null, country: club.data.identity.country }} chapterAt={searchParams.chapter} seed={Number(searchParams.seed ?? 1) || 1} time={searchParams.time === 'night' ? 'night' : searchParams.time === 'day' ? 'day' : 'dusk'} clockAt={clockOf(searchParams.clock)} quality={searchParams.quality === 'high' ? 'high' : searchParams.quality === 'lite' ? 'lite' : undefined} start={searchParams.start === 'play' ? 'play' : 'title'} people={searchParams.people === 'classic' ? 'classic' : 'human'} />

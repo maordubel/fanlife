@@ -1,0 +1,117 @@
+{
+ "schemaVersion": 1,
+ "clubId": "olympiacos",
+ "note": "LIFE nights wave 2026-11-29: the Greek Cup finals Olympiacos lost to Panathinaikos between 1986 and 2004, each agreed by two publishers. League derbies of 1983-2007 are known from one publisher only and are held for the owner (see the status doc).",
+ "sources": [
+  {
+   "id": "ln-wp-derby",
+   "title": "Derby of the Eternal Enemies: matches list",
+   "url": "https://en.wikipedia.org/wiki/Derby_of_the_Eternal_Enemies",
+   "publisher": "Wikipedia",
+   "access": "available",
+   "checkedAt": "2026-11-29"
+  },
+  {
+   "id": "ln-rsssf-cup",
+   "title": "Greece: list of cup finals",
+   "url": "https://www.rsssf.org/tablesg/grkcuphist.html",
+   "publisher": "RSSSF",
+   "access": "available",
+   "checkedAt": "2026-11-29"
+  }
+ ],
+ "archive": [
+  {
+   "id": "ln-cup-final-1986",
+   "value": {
+    "name": "Panathinaikos beat Olympiacos 4-0 in the Greek Cup final",
+    "on": "1986-05-28",
+    "precision": "day",
+    "hint": "Played at the Athens Olympic Stadium.",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "ln-wp-derby",
+    "ln-rsssf-cup"
+   ],
+   "researchedAt": "2026-11-29",
+   "approvedAt": "2026-11-29",
+   "approvedBy": "automated:cross-source-review-olympiacos-2026-11-29",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "confidence": 3,
+   "status": "approved",
+   "notes": "Wikipedia gives the day and the ground; RSSSF agrees on the season, the two finalists and 4-0."
+  },
+  {
+   "id": "ln-cup-final-1988",
+   "value": {
+    "name": "Panathinaikos beat Olympiacos on penalties after a 2-2 draw in the Greek Cup final",
+    "on": "1988-05-08",
+    "precision": "day",
+    "hint": "Played at the Athens Olympic Stadium; 4-3 in the shoot-out.",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "ln-wp-derby",
+    "ln-rsssf-cup"
+   ],
+   "researchedAt": "2026-11-29",
+   "approvedAt": "2026-11-29",
+   "approvedBy": "automated:cross-source-review-olympiacos-2026-11-29",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "confidence": 3,
+   "status": "approved",
+   "notes": "Wikipedia gives the day and the ground; RSSSF agrees on the finalists, 2-2 and 4-3 on penalties."
+  },
+  {
+   "id": "ln-cup-final-1993",
+   "value": {
+    "name": "Panathinaikos beat Olympiacos 1-0 in the Greek Cup final",
+    "on": "1993-05-12",
+    "precision": "day",
+    "hint": "Played at the Athens Olympic Stadium.",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "ln-wp-derby",
+    "ln-rsssf-cup"
+   ],
+   "researchedAt": "2026-11-29",
+   "approvedAt": "2026-11-29",
+   "approvedBy": "automated:cross-source-review-olympiacos-2026-11-29",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "confidence": 3,
+   "status": "approved",
+   "notes": "Wikipedia gives the day and the ground; RSSSF agrees on the finalists and 1-0."
+  },
+  {
+   "id": "ln-cup-final-2004",
+   "value": {
+    "name": "Panathinaikos beat Olympiacos 3-1 in the Greek Cup final",
+    "on": "2004-05-08",
+    "precision": "day",
+    "hint": "Played at the Nea Smyrni Stadium.",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "ln-wp-derby",
+    "ln-rsssf-cup"
+   ],
+   "researchedAt": "2026-11-29",
+   "approvedAt": "2026-11-29",
+   "approvedBy": "automated:cross-source-review-olympiacos-2026-11-29",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "confidence": 3,
+   "status": "approved",
+   "notes": "Wikipedia gives the day and the ground; RSSSF agrees on the finalists and 3-1."
+  }
+ ]
+}
