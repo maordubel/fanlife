@@ -6,7 +6,7 @@
  * Nothing here ends the game: a device that cannot draw the street shows a card, nothing else is a fail state.
  */
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
-import {hoodLevel, hoodSpec, type HoodClub} from '@/lib/life/hood/level'
+import {HOOD, hoodLevel, hoodSpec, type HoodClub} from '@/lib/life/hood/level'
 import {openStep, personNear, startHood, stepHood, type HoodEvent, type HoodRun} from '@/lib/life/hood/run'
 import {hoodWord, type HoodKey} from '@/lib/life/hood/words'
 import {IDLE, STEP, type Input} from '@/lib/life/rush/sim'
@@ -39,10 +39,11 @@ import {soundScene} from '@/lib/life/hood/soundScene'
 import {resumeLine} from '@/lib/life/hood/resume'
 import {streetLine, type StreetWho} from '@/lib/life/hood/streetTalk'
 import {atBarrier, inStand, pitchCentre} from '@/lib/life/hood/places/stand'
+import {steerFrame, toWorld, wayTo, type SteerFrame, type Way} from '@/lib/life/hood/steer'
 import {GOAL_AFTER, goalDue, goalFlag, ourGoals, tonightOf} from '@/lib/life/hood/matchday'
 import {endsInside} from '@/lib/life/hood/story/job'
-import {homeUse, type HomeUse} from '@/lib/life/hood/places/home'
-import {schoolUse, type SchoolUse} from '@/lib/life/hood/places/school'
+import {homeUse, roomAt, type HomeUse} from '@/lib/life/hood/places/home'
+import {inYard, schoolRoomAt, schoolUse, type SchoolUse} from '@/lib/life/hood/places/school'
 import {SWAP_FLAG, deskIsHis, swapKey, swapState, yardOpen} from '@/lib/life/hood/school'
 import {CLIP_PAY, clipFlag, morningAfter} from '@/lib/life/hood/home'
 import {filmAfter, filmCues, filmFrame, filmLength, filmNightOf, filmWith, type FilmFrame, type FilmId, type FilmWorld} from '@/lib/life/hood/film'
@@ -121,6 +122,16 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   const shirtsRef = useRef<number[]>([]), [shirts, setShirts] = useState<number[]>([]), slipRef = useRef<string | null>(null)
   const filmRef = useRef<{id: FilmId; t: number; world: FilmWorld; shot: number; cues: {at: number; cue: string}[]; frame: FilmFrame | null} | null>(null), [glass, setGlass] = useState<FilmGlass | null>(null), afterFilm = useRef<(() => void) | null>(null)
   const coldRef = useRef({t: 0, shot: -1})
+  // the street as the way-finder reads it: the main road, its side streets, and the places with one way in
+  const way = useMemo<Way>(() => { const h = level.hood, rooms: Way['rooms'][number][] = []
+    if (h?.home) { const p = h.home; rooms.push({inside: (x, z) => roomAt(p, x, z) !== null, door: {x: p.wallX + 1.1, z: p.door.z}}) }
+    if (h?.yard) { const y = h.yard, K = y.rooms.corridor
+      rooms.push({inside: (x, z) => inYard(y, x, z) || schoolRoomAt(y, x, z) !== null, door: {x: y.gate.x, z: y.gate.z + 1.4}})
+      rooms.push({inside: (x, z) => schoolRoomAt(y, x, z) !== null, door: {x: y.door.x, z: y.yard.z0 + 0.9}})
+      rooms.push({inside: (x, z) => schoolRoomAt(y, x, z) === 'class', door: {x: y.classDoor.x, z: (K.z0 + K.z1) / 2}}) }
+    if (h?.stand) { const st = h.stand; rooms.push({inside: (x, z) => inStand(st, x, z), door: {x: 0, z: st.wallZ + 2.2}}) }
+    return {walk: HOOD.walk - 0.5, crossings: level.crossings, sideW: HOOD.sideW, rooms} }, [level])
+  const steerRef = useRef<SteerFrame | null>(null), wayRef = useRef<{x: number; z: number} | null>(null)
   const goalAt = useRef<{of: string; t: number} | null>(null), kicked = useRef(-1e9), [filmNight, setFilmNight] = useState<{date: string; line: string} | null>(null)
   const cardsRef = useRef<string[]>([]), [cards, setCards] = useState<string[]>([]), [found, setFound] = useState<CardThing | null>(null), foundT = useRef(0)
 
@@ -528,8 +539,10 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
     window.addEventListener('resize', redraw)
     const pad = (): Input => {
       const k = keys.current
-      const x = (k.KeyD || k.ArrowRight ? 1 : 0) - (k.KeyA || k.ArrowLeft ? 1 : 0) + stick.current.x
-      const z = (k.KeyS || k.ArrowDown ? 1 : 0) - (k.KeyW || k.ArrowUp ? 1 : 0) + stick.current.y
+      // up on the stick is away from the lens (steer.ts): the frame is taken when he pushes and held while he holds
+      const raw = {x: (k.KeyD || k.ArrowRight ? 1 : 0) - (k.KeyA || k.ArrowLeft ? 1 : 0) + stick.current.x, y: (k.KeyS || k.ArrowDown ? 1 : 0) - (k.KeyW || k.ArrowUp ? 1 : 0) + stick.current.y}
+      steerRef.current = steerFrame(steerRef.current, raw, stageRef.current?.viewYaw() ?? Math.PI)
+      const {x, z} = toWorld(raw, steerRef.current.ref)
       return {x, z, sprint: !!(k.ShiftLeft || k.ShiftRight) || sprintRef.current, act: act.current}
     }
     const frame = (now: number) => {
@@ -599,7 +612,9 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       if (playing) {
         const fm = playRef.current.plan ? null : focusOf(playRef.current)
         const tg = hudTarget(run, waypointRef.current, fm?.giver ?? null)
-        if (hud.arrow.current) { hud.arrow.current.style.opacity = tg ? '1' : '0'; if (tg) hud.arrow.current.style.transform = `rotate(${-(Math.atan2(tg.x - sim.x, tg.z - sim.z) - sim.heading)}rad)` }
+        // the way there goes round corners and through doors (steer.ts → wayTo); the arrow turns with the PICTURE, not with him
+        const wp = tg ? wayTo(way, sim, tg) : null; wayRef.current = wp
+        if (hud.arrow.current) { hud.arrow.current.style.opacity = wp ? '1' : '0'; if (wp) hud.arrow.current.style.transform = `rotate(${-(Math.atan2(wp.x - sim.x, wp.z - sim.z) - stage.viewYaw())}rad)` }
         if (hud.dist.current) hud.dist.current.textContent = tg ? (tg.kind === 'waypoint' && wayLabelRef.current ? `${wayLabelRef.current} · ` : '') + `${metresTo(run, tg)} m` : ''
         if (fm && hud.dist.current && tg?.kind === 'giver') hud.dist.current.textContent = `${namesRef.current[fm.giver] ?? ''} · ${metresTo(run, tg)} m`
         const np = personNear(run)?.id ?? null
@@ -648,7 +663,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       // the conversation as the picture plays it: who speaks, the line's feeling, the lips while the words are typed
       const tk = scr === 'dialogue' ? talkRef.current : null, tn = tk ? nodeOf(tk.script, tk.id) : null, feel = tn ? feelOf(tn) : null
       const a = ambRef.current
-      stage.render(sim, {cam: (playing || scr === 'dialogue') && !fm ? camRef.current : 'chase', ending: false, endT: 0, outcome: null, intro: 0, brief: isCrane(scr), film: fm?.frame ?? cold, hood: {job: run.job, scarf: playRef.current.state.keeps.includes('scarf') && wearRef.current, amb: playing || scr === 'dialogue' ? a : null,
+      stage.render(sim, {cam: (playing || scr === 'dialogue') && !fm ? camRef.current : 'chase', ending: false, endT: 0, outcome: null, intro: 0, brief: isCrane(scr), film: fm?.frame ?? cold, hood: {way: playing ? wayRef.current : null, job: run.job, scarf: playRef.current.state.keeps.includes('scarf') && wearRef.current, amb: playing || scr === 'dialogue' ? a : null,
         talk: tn && feel && !tk!.script.narration ? {who: tn.who, key: `${tk!.script.who}:${tn.id}:${tn.line}`, mood: feel.mood, gesture: feel.gesture ?? null, you: feel.you, shot: feel.shot, beat: feel.beat ?? null, speak: typingRef.current ? 1 : 0} : null}}, live ? (isCrane(scr) && scr !== 'cutscene' && scr !== 'intro' ? Math.min(0.25, real * 2) : real) : 0)
       // street voices: soft captions beside whoever spoke (DOM, placed from the picture)
       const list = playing && a ? a.captions : [], sig = list.map(c => c.id).join(',')

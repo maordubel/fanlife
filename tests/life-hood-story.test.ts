@@ -69,7 +69,8 @@ function liveInTheHood(clubId: string, sl: StoryLevel, run: HoodRun, seed: numbe
     } else input = searchInput(run, botInput(run.level, run.sim))
     // a player who walks into a corner steps out of it: still for two seconds → two seconds the other way
     if (frames % 120 === 0) { const moved = Math.hypot(run.sim.x - last.x, run.sim.z - last.z); last = {x: run.sim.x, z: run.sim.z}; if (moved < 0.3) unstick = 120 }
-    if (unstick > 0) { unstick--; input = {...IDLE, x: Math.sin(seed + frames / 400), z: 0.6} }
+    // (out of it either way: a doorway beside the one he is after is a corner too, and its way out is back the way he came)
+    if (unstick > 0) { unstick--; input = {...IDLE, x: Math.sin(seed + frames / 400), z: Math.floor(frames / 240) % 2 ? 0.6 : -0.6} }
     const ev = stepHood(run, input)
     for (const e of ev) {
       if (e.k === 'say' && !play.plan && e.who === target && run.sim.t - saidAt > 0.5) {

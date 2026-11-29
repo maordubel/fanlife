@@ -26,6 +26,7 @@ import {dressHome} from './look/home'
 import {dressSchool} from './look/school'
 import {inYard, schoolLens, schoolRoomAt, yardLens, type SchoolRoom} from '@/lib/life/hood/places/school'
 import {yardOpen} from '@/lib/life/hood/school'
+import {lensYaw, type LensYaw} from '@/lib/life/hood/steer'
 import {roomAt, roomLens, type RoomId} from '@/lib/life/hood/places/home'
 import {standHeight} from '@/lib/life/hood/places/stand'
 import {dressHood, type HoodDress, type TalkDir} from './hood'
@@ -52,6 +53,7 @@ export type Quality = 'high' | 'lite'
 export type View = {cam: 'chase' | 'eyes'; ending: boolean; endT: number; outcome: 'good' | 'ok' | 'slip' | null; intro: number; /** the briefing: the place seen from a slow crane before the run */ brief?: boolean; /** a film moment (`lib/life/hood/film.ts`): the camera and the people do what the frame says, nothing else moves them */ film?: import('../hood/film').FilmFrame | null; /** the hood: how the job stands (the marker over whoever gives or takes it) */ hood?: {job: 'idle' | 'active' | 'done';
   /** a conversation the player started: who speaks, the line's feeling (`talk.ts` → `feelOf`), and whether the words are still being typed */
   talk?: {who: string; key: string; mood?: Mood; gesture?: Gesture | null; you?: Mood; shot?: 'two' | 'close'; beat?: 'scarf' | null; speak: number} | null
+  /** where to walk now to get to what he is after (`steer.ts → wayTo`): the marks on the ground at his feet point there */ way?: {x: number; z: number} | null
   /** the scarf is round his neck (the job is done and he wears it) */ scarf?: boolean
   /** the street's small lives, stepped by the host (it knows the player's presses) */ amb?: AmbState | null}}
 export type Stage = {
@@ -61,6 +63,8 @@ export type Stage = {
   project(x: number, y: number, z: number): {x: number; y: number; visible: boolean}
   /** where a street voice's caption goes (`ambient.ts` spot id), on the glass */
   captionAt(spot: string): {x: number; y: number; visible: boolean} | null
+  /** the way the lens looks along the ground, as a yaw (the stick is read against it: `lib/life/hood/steer.ts`) */
+  viewYaw(): number
   /** the story's age now: the player's body follows it (a boy to twelve, a teenager to eighteen, then a man) */
   setAge(age: number): void
   /** the hood's clock, in minutes of the day: the light, the lamps and the windows follow it (look/daylight.ts) */
@@ -954,6 +958,14 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   const camPos = new THREE.Vector3(level.start.x, 2, level.start.z + 4), camLook = new THREE.Vector3(level.start.x, 1.4, level.start.z - 6)
   let t = 0, shake = 0, speedFx = 0, flash = 0, heart = 0, lastHits = 0, lastCaught = 0
   let poleDodge = 0
+  // the street's lens has its own direction: it comes round behind the way he walks, lazily (steer.ts → lensYaw)
+  let lens: LensYaw | null = null, pull = 1, pullWant = 1, occT = 0
+  const chest = new THREE.Vector3(), viewDir = new THREE.Vector3()
+  // the marks on the ground at his feet that point the way (three chevrons; a game mark, so the day never tints them)
+  const wayMarks: THREE.Mesh[] = []
+  { const g = keep(new THREE.BufferGeometry()); g.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, 0.42, 0.34, 0, -0.08, 0.2, 0, -0.2, 0, 0, 0.12, -0.2, 0, -0.2, -0.34, 0, -0.08], 3)); g.setIndex([0, 1, 3, 1, 2, 3, 0, 3, 5, 3, 4, 5]); g.computeVertexNormals()
+    const col = new THREE.Color(bannedColour(skin.p, skin) ? '#ffffff' : skin.p).lerp(new THREE.Color('#ffffff'), 0.55)
+    for (let i = 0; i < 3; i++) { const m = new THREE.Mesh(g, keep(new THREE.MeshBasicMaterial({color: col, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide}))); m.userData.dayFixed = true; m.renderOrder = 3; m.visible = false; scene.add(m); wayMarks.push(m) } }
   let talkKey = '', talkT = 0, talkK = 0, shotKey = '', warm = 0, beatK = 0, talkFov = 40
   let talkFace: {x: number; y: number; z: number; fig?: THREE.Object3D} | null = null, ambNow: AmbState | null = null
   const rayCaster = new THREE.Raycaster(), rayFrom = new THREE.Vector3(), rayDir = new THREE.Vector3()
@@ -972,6 +984,12 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     renderer.info.reset()
     if (dtReal > 0 && !view.brief) govern(dtReal * 1000)
     schoolDress?.update(clock)
+    // the way: three marks on the ground in front of him, pointing where to walk now
+    { const wy = view.hood?.way, show = !!wy && !view.film && !view.hood?.talk && !view.ending && Math.hypot(wy.x - sim.x, wy.z - sim.z) > 3.2
+      const a = show ? Math.atan2(wy!.x - sim.x, wy!.z - sim.z) : 0
+      wayMarks.forEach((m, i) => { const mat = m.material as THREE.MeshBasicMaterial, want = show ? 0.2 + 0.6 * Math.max(0, Math.sin(t * 3.2 - i * 0.9)) : 0
+        mat.opacity += (want - mat.opacity) * Math.min(1, dt * 6); m.visible = mat.opacity > 0.02
+        if (show) { const d = 2.1 + i * 1.15; m.scale.setScalar(1.7); m.position.set(sim.x + Math.sin(a) * d, hero.position.y + 0.05, sim.z + Math.cos(a) * d); m.rotation.y = a } }) }
     // a goal: the whole ground goes up while the goal's film is past its first shot, and comes down after it
     { const up = view.film?.id === 'the-goal' && view.film.shot >= 1 ? 1 : 0; roarK += (up - roarK) * Math.min(1, dt * (up ? 9 : 1.2)); standDress?.update(t, roarK) }
     if (day) { day.set(clock); if (--scanIn <= 0) { scanIn = 120; day.scan(); detail?.scan() } }
@@ -1358,9 +1376,19 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     } else if (view.cam === 'chase') {
       homeRoom = null
       const back = dusk ? 6.4 + sp * 0.1 : 3.1 + sp * 0.1, high = dusk ? 3.5 : (child ? 1.55 : 1.85) + sp * 0.02, side = dusk ? 0.9 : 0.75
-      const fx = Math.sin(heading), fz = Math.cos(heading)
-      // over the right shoulder, behind the way he faces
-      // his right hand is (−fz, fx)
+      // behind the way the LENS looks, over his right shoulder: the lens follows his walk lazily and comes round in one
+      // move when he walks at it (steer.ts); his own turning on the spot never swings the picture. (−fz, fx) is its right hand
+      // On the main street the picture is the STREET: the lens looks up it or down it, never square at a facade. A walk
+      // across the road is a walk across the picture; only a walk along the street (within sixty degrees) turns the lens.
+      let mv: number | null = sp > 0.7 ? heading : null
+      if (mv !== null && level.hood && Math.abs(sim.x) <= level.walk && !level.crossings.some(c => Math.abs(sim.z - c) < 8) && !(level.hood.stand && sim.z < level.hood.stand.wallZ)) {
+        const up = Math.abs(Math.atan2(Math.sin(mv - Math.PI), Math.cos(mv - Math.PI))), down = Math.abs(Math.atan2(Math.sin(mv), Math.cos(mv)))
+        mv = up < 1.05 ? Math.PI : down < 1.05 ? 0 : null
+        // (a lens left looking at a wall, coming out of a side street, turns up the street as soon as he stands in it)
+        if (mv === null && lens) { const a = Math.abs(Math.atan2(Math.sin(lens.yaw - Math.PI), Math.cos(lens.yaw - Math.PI))); if (a > 0.5 && a < Math.PI - 0.5) mv = a < Math.PI / 2 ? Math.PI : 0 }
+      }
+      lens = lensYaw(lens ?? {yaw: Math.cos(heading) > 0.3 ? 0 : Math.PI, at: 0}, mv, dt)
+      const fx = Math.sin(lens.yaw), fz = Math.cos(lens.yaw)
       const drop = Math.max(0, view.intro) / 2.4
       const target = tmp.set(sim.x - fx * (back + drop * 6) - fz * side + jx, high + jy + breath + drop * drop * 10, sim.z - fz * (back + drop * 6) + fx * side)
       camPos.lerp(target, Math.min(dt * (dusk ? 3.5 : 5), 1))
@@ -1378,6 +1406,28 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
       }
       poleDodge += (Math.max(-2.2, Math.min(2.2, want)) - poleDodge) * Math.min(1, dt * 4)
       cam.position.copy(camPos); cam.position.x += poleDodge
+      // nothing solid between the lens and him: a stall, a tree, a parked car, a wall. The lens comes in along its own
+      // line to just this side of the thing (fast in, slow out) and lifts a little as it comes
+      if (level.hood) {
+        chest.set(sim.x, hero.position.y + (child ? 0.9 : 1.3), sim.z)
+        occT += dt
+        if (occT > 0.07) { occT = 0
+          rayDir.subVectors(cam.position, chest); const len = rayDir.length()
+          if (len > 1.2) { rayCaster.set(chest, rayDir.divideScalar(len)); rayCaster.near = 0.35; rayCaster.far = len
+            if (!occluders) { const list: THREE.Object3D[] = []; occluders = list; scene.traverse(o => { const m = o as THREE.Mesh; if (!m.isMesh || (m as THREE.SkinnedMesh).isSkinnedMesh || !m.visible) return
+              const mt = m.material as THREE.Material; if (Array.isArray(mt) || mt.transparent || !mt.depthWrite || m.userData.role || m.geometry.attributes.aMask || m.geometry.attributes.aTint) return
+              for (let p: THREE.Object3D | null = m; p; p = p.parent) if ((p.userData as {human?: unknown}).human || p === hero) return
+              list.push(m) }) }
+            const hit = rayCaster.intersectObjects(occluders, false)[0]
+            // a post or a bicycle is not a wall: the lens comes in only for a thing wide enough to hide him (the same line
+            // half a metre to the side is blocked too). Thin things near the lens are cut by its near plane instead.
+            let wide = false
+            if (hit) { const ox = -rayDir.z * 0.5, oz = rayDir.x * 0.5; wide = [-1, 1].every(sd => { rayFrom.set(chest.x + ox * sd, chest.y, chest.z + oz * sd); rayCaster.set(rayFrom, rayDir); return rayCaster.intersectObjects(occluders!, false).some(h => Math.abs(h.distance - hit.distance) < 1.2) }) }
+            rayCaster.near = 0
+            pullWant = hit && wide ? Math.max(2.4, hit.distance - 0.4) / len : 1 } }
+        pull += (pullWant - pull) * Math.min(1, dt * (pullWant < pull ? 16 : 2.2))
+        if (pull < 0.995) { cam.position.lerpVectors(chest, cam.position, pull); cam.position.y += (1 - pull) * 1.1 }
+      }
       const ahead = dusk ? 24 : 7
       camLook.lerp(new THREE.Vector3(sim.x + fx * ahead - fz * side * 0.4, dusk ? 1.6 : 1.45, sim.z + fz * ahead + fx * side * 0.4), Math.min(dt * 6, 1)); cam.lookAt(camLook)
       const fov = (view.intro > 0 ? 48 : dusk ? 64 : 54) + Math.min(sp, 10) * 1.2; cam.fov += (fov - cam.fov) * Math.min(dt * 4, 1)
@@ -1477,6 +1527,8 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
       grade.uniforms.uWarm!.value = warm; grade.uniforms.uFocus!.value = Math.max(talkK * 0.75, beatK)
       if (bloom) bloom.strength = (day?.bloomBase ?? bloomBase) + beatK * 0.4 + talkK * 0.08
     }
+    // over his shoulder in the street, whatever stands within arm's reach of the lens (a post, a bike, an awning's edge) is not in the picture
+    { const near = level.hood && view.cam === 'chase' && !view.film && !view.hood?.talk && homeRoom === null && !view.brief ? 1.6 : 0.05; if (cam.near !== near) cam.near = near }
     cam.updateProjectionMatrix()
     troupe?.update(cam.position, talkDir ? talkFace?.fig ?? null : null)
     speedFx += (((sim.sprinting || (heroCar && sim.speed > 20)) ? 1 : sp > 4 ? 0.35 : 0) * (reduced ? 0 : 1) - speedFx) * Math.min(dt * 4, 1)
@@ -1497,6 +1549,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   }
 
   const pv = new THREE.Vector3()
+  function viewYaw() { cam.getWorldDirection(viewDir); return Math.hypot(viewDir.x, viewDir.z) > 0.05 ? Math.atan2(viewDir.x, viewDir.z) : lens?.yaw ?? Math.PI }
   function project(x: number, y: number, z: number) {
     pv.set(x, y, z).project(cam)
     const w = renderer.domElement.clientWidth, h = renderer.domElement.clientHeight
@@ -1569,5 +1622,5 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     })
     return [...rows.values()].sort((a, b) => byCalls ? b.n - a.n : b.tris - a.tris).slice(0, 40).map(r => ({...r, tris: Math.round(r.tris)}))
   }
-  return {render, resize, project, captionAt, setAge, setClock, stats, profile, dispose}
+  return {render, resize, viewYaw, project, captionAt, setAge, setClock, stats, profile, dispose}
 }
