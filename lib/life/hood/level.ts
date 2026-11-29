@@ -10,6 +10,7 @@
  * The walkable world is the union of rects (`areas`); every mover is a function of time (`level.ts`). Club-agnostic:
  * the club arrives as its skin and its cast (first names only where the pack has them). No fact, date or score here.
  */
+import {frontRows, standFloor, standPlan, walkwayCrowd} from './places/stand'
 import {look, rng, type Car, type Level, type Look, type Pickup, type Stander, type Step, type Walker} from '@/lib/life/rush/level'
 import {knownLook} from '@/lib/life/rush/call'
 import type {MissionSpec} from '@/lib/life/rush/spec'
@@ -87,7 +88,14 @@ export function hoodLevel(club: HoodClub, seed: number): Level {
   for (let i = 0; i < 5; i++) stand(school.x - 3 + i * 1.5 + r() * 0.6, school.z + 1.6 + r() * 1.5, {size: 0.78, kit: true})
   for (let i = 0; i < 4; i++) stand(pitch.x - 4 + r() * 8, pitch.z - 4 + r() * 8, {size: 0.92, kit: true, scarf: false})
 
+  /* inside the ground: the tunnel and the walkway at the top of the terrace, and the people along its barrier */
+  const plan = standPlan(gateZ)
+  for (const w of walkwayCrowd(plan, r)) standers.push({x: w.x, z: w.z, face: w.face, look: look(r, {kit: r() < 0.85, scarf: r() < 0.7}), role: 'fan'})
+
+  for (const w of frontRows(plan, r)) standers.push({x: w.x, z: w.z, face: w.face, look: look(r, {kit: r() < 0.9, scarf: r() < 0.6}), role: 'fan'})
+
   const meta: HoodMeta = {
+    stand: plan,
     people, door, kiosk, school, pitch, year: typeof club.born === 'number' ? club.born + HOOD.age - 2 : null,
     places: [
       {id: 'home', key: 'hood.place.home', x: door.x + 2, z: door.z, r: 14},
@@ -102,10 +110,10 @@ export function hoodLevel(club: HoodClub, seed: number): Level {
 
   return {
     place: 'street', verb: 'run', seed, half, walk, start: {x: -5.5, z: 14.5}, goal: {x: 0, z: gateZ + 3, r: 3.5}, home: null,
-    bounds: {x0: -side, x1: side, z0: gateZ + 1, z1: 20}, crossings, cars, walkers, standers, patrols: [], targets: [], throwers: [], checks: [], voice: [],
+    bounds: {x0: -side, x1: side, z0: plan.walkway.z0, z1: 20}, crossings, cars, walkers, standers, patrols: [], targets: [], throwers: [], checks: [], voice: [],
     // no clock: the sim's own clock is a number it never reaches
     realSeconds: 1e7, timeScale: 1, length: L + 14,
-    areas: [{x0: -walk + 0.5, x1: walk - 0.5, z0: gateZ + 1, z1: 20}, ...crossings.map(z => ({x0: -side, x1: side, z0: z - sideW, z1: z + sideW}))],
+    areas: [{x0: -walk + 0.5, x1: walk - 0.5, z0: gateZ + 1, z1: 20}, ...standFloor(plan), ...crossings.map(z => ({x0: -side, x1: side, z0: z - sideW, z1: z + sideW}))],
     steps, pickups, rings: [], noises: [], escort: null, side, kids: false, favours: [], surges: [], grip: 1, rooms: [],
     // the kiosk is a box on the pavement: nobody walks through it
     blocks: [{x0: kiosk.x - 0.9, x1: kiosk.x + 0.9, z0: kz - 1.3, z1: kz + 1.3, kind: 'kiosk', h: 2.4}],

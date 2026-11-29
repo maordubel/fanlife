@@ -169,7 +169,7 @@ export function dressTown(x: TownCtx): Town {
       sheet.count = val.count = mine.length
     })
     // plants in pots on the rails (never where green is a rival's)
-    if (!x.banned('#3b5e34')) { const pg = painted([[new THREE.CylinderGeometry(0.16, 0.12, 0.3, 8).translate(0, 0, 0), '#9a5a3e'], [new THREE.IcosahedronGeometry(0.3, 1).translate(0, 0.32, 0), '#3d5f34'], [new THREE.IcosahedronGeometry(0.2, 1).translate(0.15, 0.5, 0.1), '#4e7040']])
+    { const pg = painted([[new THREE.CylinderGeometry(0.16, 0.12, 0.3, 8).translate(0, 0, 0), '#9a5a3e'], [new THREE.IcosahedronGeometry(0.3, 1).translate(0, 0.32, 0), '#3d5f34'], [new THREE.IcosahedronGeometry(0.2, 1).translate(0.15, 0.5, 0.1), '#4e7040']])
       const pm = inst(pg, vc(), plants.length, G); plants.forEach(([px, y, z], i) => put(pm, i, px, y, z, r2() * 6, 1, 0.8 + r2() * 0.6, 1)); pm.count = plants.length }
     // air-conditioners on brackets
     const acM = inst(painted([[fb(0.8, 0.52, 0.32, 0, 0, 0), '#d2d3cf'], [new THREE.CylinderGeometry(0.17, 0.17, 0.02, 14).rotateX(Math.PI / 2).translate(0.12, 0, 0.17), '#55585e']]), vc({roughness: 0.55}), ac.length, G)
@@ -287,7 +287,7 @@ export function dressTown(x: TownCtx): Town {
 
   // trees by the kerb: bitter orange with whitewashed trunks (Athens), ficus and palms (Tel Aviv), the rest keeps the rig's
   const treeZ: {x: number; z: number}[] = []
-  if (town !== 'other' && !x.banned('#2f4a33')) {
+  if (town !== 'other') {
     for (const s of [-1, 1]) for (let z = zTop - 9 + (s > 0 ? 9 : 0); z > goalZ + 30; z -= town === 'ath' ? 15 : 19) { const px = s * (half + 1.25); if (free(px, z, 1.4)) { treeZ.push({x: px, z}); claim(px, z, 1.6) } }
     const n = treeZ.length
     const pit = inst(new THREE.PlaneGeometry(1.3, 1.3).rotateX(-Math.PI / 2), std(town === 'tlv' ? '#8f7f62' : '#2c241e', {roughness: 1}), n)

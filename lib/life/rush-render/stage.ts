@@ -21,6 +21,8 @@ import {patrolLook, stepTarget, type Sim} from '@/lib/life/rush/sim'
 import type {MissionSpec} from '@/lib/life/rush/spec'
 import {bannedColour} from './colour'
 import {dressCity} from './city'
+import {dressStand} from './look/stand'
+import {standHeight} from '@/lib/life/hood/places/stand'
 import {dressHood, type HoodDress, type TalkDir} from './hood'
 import {dressLife, type LifeDress} from './life'
 import type {AmbState} from '@/lib/life/hood/ambient'
@@ -182,7 +184,8 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   let closeK = 0
   const lampLights: THREE.PointLight[] = []
   const lampZ: number[] = []
-  const zStart = level.bounds.z1 + 30, zEnd = level.goal.z - 60, span = zStart - zEnd, zMid = (zStart + zEnd) / 2
+  // a ground you can walk into begins at its wall: the street's floor stops there (the pitch lies below it)
+  const zStart = level.bounds.z1 + 30, zEnd = level.hood?.stand ? level.hood.stand.wallZ + 1 : level.goal.z - 60, span = zStart - zEnd, zMid = (zStart + zEnd) / 2
 
   const addRoad = (half: number, walk: number) => {
     const road = new THREE.Mesh(keep(new THREE.PlaneGeometry(half * 2, span)), keep(ground('asphalt', new THREE.MeshStandardMaterial({map: asphalt, roughness: wet ? 0.16 : 0.38, metalness: wet ? 0.5 : 0.2}))))
@@ -259,7 +262,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
       const shop = new THREE.Mesh(keep(new THREE.PlaneGeometry(3.8, 2.2)), keep(new THREE.MeshBasicMaterial({color: C('#ffcf9e').multiplyScalar(night ? 1.1 : 0.7), toneMapped: false}))); shop.rotation.y = -side * Math.PI / 2; shop.position.set(side * (walk - 0.04), 1.3, z); scene.add(shop)
     }
     // trees, never where green is a rival's
-    if (!dusk && !bannedColour('#2f4a33', skin)) {
+    if (!dusk) {
       const trunks: [number, number][] = [], crowns: [number, number, number, number][] = []
       for (const side of [-1, 1]) for (let z = from - 4; z > to + 10; z -= 27) { if (gaps.some(c => Math.abs(z - c) < 9)) continue; trunks.push([side * (level.half + 2.6), z]); for (let k = 0; k < 4; k++) crowns.push([side * (level.half + 2.6) + (rnd() - 0.5) * 1.4, 4.2 + rnd() * 1.6, z + (rnd() - 0.5) * 1.4, 0.9 + rnd() * 0.6]) }
       const tm = new THREE.InstancedMesh(keep(new THREE.CylinderGeometry(0.12, 0.18, 4, 8)), keep(std('#3d2c22')), trunks.length)
@@ -297,11 +300,14 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   }
 
   /** the ground at the end of the road: a lit bowl, floodlights, the gate in the club's word for it */
+  const standRnd = seeded(spec.seed ^ 0x57a9d), standFloor = (m: THREE.MeshStandardMaterial) => ground('concrete', m)
   const towers: THREE.Sprite[] = []
   let gateLight: THREE.PointLight | null = null
   let bowl: THREE.Object3D | null = null
   const addGround = (z: number, wallZ: number) => {
-    const stad = new THREE.Group(); stad.position.set(0, 0, z)
+    // the inside of the ground is real beyond the gate (look/stand.ts): the bowl stands round it, a little further back
+    const inside = level.hood?.stand ?? null
+    const stad = new THREE.Group(); stad.position.set(0, 0, inside ? z - 22 : z)
     // a city with its landmark painted at the end of the road keeps only the gate: the bowl and its floodlights
     // would stand exactly where the Acropolis, the towers or the bridge are
     if (!skyline) scene.add(stad)
@@ -315,9 +321,19 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
       const lamp = new THREE.Mesh(box, keep(new THREE.MeshBasicMaterial({color: C('#eaf2ff').multiplyScalar(night ? 7 : 1.5), toneMapped: false, fog: false}))); lamp.scale.set(12, 6, 1.2); lamp.position.set(x, 84, zz); lamp.lookAt(0, 0, 0); stad.add(lamp)
       if (night) { const halo = new THREE.Sprite(keep(new THREE.SpriteMaterial({map: glowTex, color: C('#dfe9ff').multiplyScalar(1.4), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false}))); halo.scale.set(70, 70, 1); halo.position.set(x, 84, zz); stad.add(halo); towers.push(halo) }
     }
-    const wall = new THREE.Mesh(box, keep(std('#3c3f48'))); wall.scale.set(46, 10, 2); wall.position.set(0, 5, wallZ); wall.receiveShadow = true; scene.add(wall)
-    const frame = new THREE.Mesh(box, keep(std(skin.t))); frame.scale.set(8.6, 7, 2.4); frame.position.set(0, 3.5, wallZ + 0.1); scene.add(frame)
-    const hole = new THREE.Mesh(keep(new THREE.PlaneGeometry(6, 5.4)), keep(new THREE.MeshBasicMaterial({color: C('#f4f7ff').multiplyScalar(2.2), toneMapped: false}))); hole.position.set(0, 2.7, wallZ + 1.35); scene.add(hole)
+    if (inside) {
+      // the gate is a way in: the wall in two halves and a lintel, the frame as two posts and a beam, and the ground behind it
+      const wm = keep(std('#3c3f48')), fm = keep(std(skin.t)), gw = inside.gate.w, gh = inside.gate.h
+      for (const sx of [-1, 1]) { const h = new THREE.Mesh(box, wm); h.scale.set((46 - gw) / 2, 10, 2); h.position.set(sx * (gw / 2 + (46 - gw) / 4), 5, wallZ); h.receiveShadow = true; scene.add(h)
+        const post = new THREE.Mesh(box, fm); post.scale.set(1.3, 7, 2.4); post.position.set(sx * (gw / 2 + 0.65), 3.5, wallZ + 0.1); scene.add(post) }
+      const lintel = new THREE.Mesh(box, wm); lintel.scale.set(gw, 10 - gh, 2); lintel.position.set(0, gh + (10 - gh) / 2, wallZ); scene.add(lintel)
+      const beam = new THREE.Mesh(box, fm); beam.scale.set(gw + 2.6, 1.6, 2.4); beam.position.set(0, gh + 0.8, wallZ + 0.1); scene.add(beam)
+      dressStand({scene, plan: inside, skin, lite, night, rnd: standRnd, keep, std, floor: standFloor, banned: h => bannedColour(h, skin)})
+    } else {
+      const wall = new THREE.Mesh(box, keep(std('#3c3f48'))); wall.scale.set(46, 10, 2); wall.position.set(0, 5, wallZ); wall.receiveShadow = true; scene.add(wall)
+      const frame = new THREE.Mesh(box, keep(std(skin.t))); frame.scale.set(8.6, 7, 2.4); frame.position.set(0, 3.5, wallZ + 0.1); scene.add(frame)
+      const hole = new THREE.Mesh(keep(new THREE.PlaneGeometry(6, 5.4)), keep(new THREE.MeshBasicMaterial({color: C('#f4f7ff').multiplyScalar(2.2), toneMapped: false}))); hole.position.set(0, 2.7, wallZ + 1.35); scene.add(hole)
+    }
     // somebody else's ground (the away end, a night abroad) carries neither our gate nor our ground's name
     const theirs = AWAY_GROUNDS.includes(spec.template)
     if (!theirs) { const sign = new THREE.Mesh(keep(new THREE.PlaneGeometry(8, 2)), keep(new THREE.MeshBasicMaterial({map: signTex(o.gateLabel, skin.p, '#ffffff'), toneMapped: false}))); sign.position.set(0, 8.2, wallZ + 1.3); scene.add(sign) }
@@ -404,7 +420,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   } else if (level.place === 'road') {
     addRoad(level.half, level.half + 3)
     // the countryside either side: fields, never a rival's green; barriers; a few lamps
-    const fieldC = bannedColour('#3c5634', skin) ? '#6b5d4c' : '#3c5634'
+    const fieldC = '#3c5634'
     for (const side of [-1, 1]) { const f = new THREE.Mesh(keep(new THREE.PlaneGeometry(400, span)), keep(std(night ? C(fieldC).multiplyScalar(0.5) : fieldC, {roughness: 1}))); f.rotation.x = -Math.PI / 2; f.position.set(side * (level.half + 3 + 200), -0.02, zMid); scene.add(f) }
     const rails = new THREE.InstancedMesh(box, keep(std('#9aa0a8', {metalness: 0.6, roughness: 0.4})), 2)
     for (const [i, side] of [-1, 1].entries()) { m4.makeScale(0.12, 0.5, span).setPosition(side * (level.half + 0.6), 0.6, zMid); rails.setMatrixAt(i, m4) } scene.add(rails)
@@ -435,7 +451,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     // the flat is dressed once the people are known (below): it seats Dad and sends Mum and the cat on their rounds
   } else {
     // the crowd: a terrace in rising bands, crush barriers, the floodlights
-    const pitchC = bannedColour('#2f5a2c', skin) ? '#2a2d36' : '#2f5a2c'
+    const pitchC = '#2f5a2c'
     const isPitch = spec.template === 'title-night', school = level.kids
     const floor = new THREE.Mesh(keep(new THREE.PlaneGeometry(level.half * 2 + 30, 90)), keep(isPitch ? std(pitchC, {roughness: 0.95}) : ground('concrete', new THREE.MeshStandardMaterial({map: noiseTex(school ? '#585a60' : '#6f6c66', school ? 20 : 14, [4, 12], school), roughness: wet ? 0.2 : 0.9}))))
     floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0, -16); floor.receiveShadow = true; scene.add(floor)
@@ -588,6 +604,8 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   const gRay = new THREE.Raycaster(), gFrom = new THREE.Vector3(), gDown = new THREE.Vector3(0, -1, 0), gHits: THREE.Intersection[] = []
   const groundAt = (x: number, z: number): number => {
     if (!level.hood) return 0
+    // inside the ground the rows go down below the street: their height is the plan's own (places/stand.ts)
+    if (level.hood.stand) { const h = standHeight(level.hood.stand, x, z); if (h !== null) return h }
     if (!groundMeshes) { const mats = new Set<THREE.Material>(Object.values(grounds).flat()); groundMeshes = []; scene.traverse(o => { const m = o as THREE.Mesh; if (m.isMesh && !(m as THREE.InstancedMesh).isInstancedMesh && !Array.isArray(m.material) && mats.has(m.material)) groundMeshes!.push(m) }) }
     gRay.set(gFrom.set(x, 0.9, z), gDown); gRay.far = 1.2; gHits.length = 0; gRay.intersectObjects(groundMeshes, false, gHits)
     const y = gHits.length ? Math.max(0, gHits[0]!.point.y) : 0
