@@ -1,0 +1,3336 @@
+{
+ "schemaVersion": 1,
+ "clubId": "hapoel-petah-tikva",
+ "contentLocale": "en",
+ "note": "Kit archive completion (2026-11-28): every outfield kit Football Kit Archive lists for the club. Same season and type as a pack kit → fills that kit's missing colours, maker and sponsor (same id); otherwise a new kit. Goalkeeper, pre-season and training shirts left out.",
+ "sources": [
+  {
+   "id": "hpt-fka-s-231953",
+   "title": "Hapoel Petah Tikva 1986/87 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-1986-87-home-kit-231953/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-90245",
+   "title": "Hapoel Petah Tikva 1987/88 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-1987-88-home-kit-90245/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-142765",
+   "title": "Hapoel Petah Tikva 1990/91 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-1990-91-away-kit-142765/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-24600",
+   "title": "Hapoel Petah Tikva 1990/91 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-1990-91-home-kit-24600/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-24599",
+   "title": "Hapoel Petah Tikva 1991/92 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-1991-92-home-kit-24599/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-231963",
+   "title": "Hapoel Petah Tikva 1992/93 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-1992-93-away-kit-231963/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-24598",
+   "title": "Hapoel Petah Tikva 1992/93 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-1992-93-home-kit-24598/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-24597",
+   "title": "Hapoel Petah Tikva 1993/94 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-1993-94-home-kit-24597/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-24594",
+   "title": "Hapoel Petah Tikva 1994/95 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-1994-95-away-kit-24594/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-24596",
+   "title": "Hapoel Petah Tikva 1994/95 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-1994-95-home-kit-24596/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-24595",
+   "title": "Hapoel Petah Tikva 1994/95 special kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-1994-95-special-kit-24595/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-231962",
+   "title": "Hapoel Petah Tikva 1994/95 special 2 kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-1994-95-special-2-kit-231962/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-24593",
+   "title": "Hapoel Petah Tikva 1994/95 third kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-1994-95-third-kit-24593/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-24592",
+   "title": "Hapoel Petah Tikva 1995/96 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-1995-96-home-kit-24592/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-24590",
+   "title": "Hapoel Petah Tikva 1996/97 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-1996-97-away-kit-24590/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-24591",
+   "title": "Hapoel Petah Tikva 1996/97 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-1996-97-home-kit-24591/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-231961",
+   "title": "Hapoel Petah Tikva 1996/97 home 2 kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-1996-97-home-2-kit-231961/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-24589",
+   "title": "Hapoel Petah Tikva 1996/97 special kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-1996-97-special-kit-24589/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-24588",
+   "title": "Hapoel Petah Tikva 1997/98 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-1997-98-away-kit-24588/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-24585",
+   "title": "Hapoel Petah Tikva 1997/98 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-1997-98-home-kit-24585/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-231960",
+   "title": "Hapoel Petah Tikva 1997/98 home 2 kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-1997-98-home-2-kit-231960/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-24586",
+   "title": "Hapoel Petah Tikva 1998/99 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-1998-99-away-kit-24586/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-24587",
+   "title": "Hapoel Petah Tikva 1998/99 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-1998-99-home-kit-24587/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-231959",
+   "title": "Hapoel Petah Tikva 1999/00 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-1999-00-home-kit-231959/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-24584",
+   "title": "Hapoel Petah Tikva 1999/00 third kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-1999-00-third-kit-24584/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-486298",
+   "title": "Hapoel Petah Tikva 2000/01 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-2000-01-home-kit-486298/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-24582",
+   "title": "Hapoel Petah Tikva 2001/02 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-2001-02-away-kit-24582/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-231958",
+   "title": "Hapoel Petah Tikva 2001/02 cup home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-2001-02-cup-home-kit-231958/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-24583",
+   "title": "Hapoel Petah Tikva 2001/02 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-2001-02-home-kit-24583/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-24581",
+   "title": "Hapoel Petah Tikva 2002/03 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-2002-03-away-kit-24581/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-24580",
+   "title": "Hapoel Petah Tikva 2002/03 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-2002-03-home-kit-24580/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-231957",
+   "title": "Hapoel Petah Tikva 2002/03 home 2 kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-2002-03-home-2-kit-231957/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-24578",
+   "title": "Hapoel Petah Tikva 2003/04 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-2003-04-away-kit-24578/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-231956",
+   "title": "Hapoel Petah Tikva 2003/04 away 2 kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-2003-04-away-2-kit-231956/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-24579",
+   "title": "Hapoel Petah Tikva 2003/04 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-2003-04-home-kit-24579/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-134523",
+   "title": "Hapoel Petah Tikva 2005/06 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-2005-06-away-kit-134523/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-52828",
+   "title": "Hapoel Petah Tikva 2005/06 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-2005-06-home-kit-52828/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-24575",
+   "title": "Hapoel Petah Tikva 2005/06 special kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-2005-06-special-kit-24575/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-52827",
+   "title": "Hapoel Petah Tikva 2006/07 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-2006-07-home-kit-52827/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-24577",
+   "title": "Hapoel Petah Tikva 2007/08 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-2007-08-home-kit-24577/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-24576",
+   "title": "Hapoel Petah Tikva 2008/09 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-2008-09-home-kit-24576/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-24574",
+   "title": "Hapoel Petah Tikva 2009/10 third kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-2009-10-third-kit-24574/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-24572",
+   "title": "Hapoel Petah Tikva 2010/11 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-2010-11-away-kit-24572/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-24573",
+   "title": "Hapoel Petah Tikva 2010/11 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-2010-11-home-kit-24573/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-24571",
+   "title": "Hapoel Petah Tikva 2010/11 third kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-2010-11-third-kit-24571/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-24567",
+   "title": "Hapoel Petah Tikva 2011/12 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-2011-12-away-kit-24567/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-24569",
+   "title": "Hapoel Petah Tikva 2011/12 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-2011-12-home-kit-24569/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-52825",
+   "title": "Hapoel Petah Tikva 2012/13 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-2012-13-away-kit-52825/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-52826",
+   "title": "Hapoel Petah Tikva 2012/13 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-2012-13-home-kit-52826/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-52824",
+   "title": "Hapoel Petah Tikva 2012/13 third kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-2012-13-third-kit-52824/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-52822",
+   "title": "Hapoel Petah Tikva 2013/14 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-2013-14-away-kit-52822/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-52823",
+   "title": "Hapoel Petah Tikva 2013/14 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-2013-14-home-kit-52823/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-486297",
+   "title": "Hapoel Petah Tikva 2013/14 home 2 kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-2013-14-home-2-kit-486297/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-486296",
+   "title": "Hapoel Petah Tikva 2013/14 home 3 kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-2013-14-home-3-kit-486296/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-397187",
+   "title": "Hapoel Petah Tikva 2014/15 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-2014-15-away-kit-397187/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-24565",
+   "title": "Hapoel Petah Tikva 2014/15 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-2014-15-home-kit-24565/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-231955",
+   "title": "Hapoel Petah Tikva 2015/16 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-2015-16-away-kit-231955/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-91441",
+   "title": "Hapoel Petah Tikva 2015/16 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-2015-16-home-kit-91441/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-52821",
+   "title": "Hapoel Petah Tikva 2016/17 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-2016-17-away-kit-52821/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-91442",
+   "title": "Hapoel Petah Tikva 2016/17 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-2016-17-home-kit-91442/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-52820",
+   "title": "Hapoel Petah Tikva 2016/17 third kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-2016-17-third-kit-52820/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-52818",
+   "title": "Hapoel Petah Tikva 2017/18 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-2017-18-away-kit-52818/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-52819",
+   "title": "Hapoel Petah Tikva 2017/18 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-2017-18-home-kit-52819/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-52816",
+   "title": "Hapoel Petah Tikva 2018/19 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-2018-19-away-kit-52816/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-52817",
+   "title": "Hapoel Petah Tikva 2018/19 third kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-2018-19-third-kit-52817/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-52814",
+   "title": "Hapoel Petah Tikva 2019/20 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-2019-20-away-kit-52814/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-52815",
+   "title": "Hapoel Petah Tikva 2019/20 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-2019-20-home-kit-52815/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-52813",
+   "title": "Hapoel Petah Tikva 2019/20 third kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-2019-20-third-kit-52813/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-52811",
+   "title": "Hapoel Petah Tikva 2020/21 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-2020-21-away-kit-52811/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-52812",
+   "title": "Hapoel Petah Tikva 2020/21 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-2020-21-home-kit-52812/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-52810",
+   "title": "Hapoel Petah Tikva 2020/21 third kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-2020-21-third-kit-52810/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-89422",
+   "title": "Hapoel Petah Tikva 2021/22 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-2021-22-away-kit-89422/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-90243",
+   "title": "Hapoel Petah Tikva 2021/22 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-2021-22-home-kit-90243/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-90242",
+   "title": "Hapoel Petah Tikva 2021/22 third kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-2021-22-third-kit-90242/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-144754",
+   "title": "Hapoel Petah Tikva 2022/23 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-2022-23-away-kit-144754/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-144755",
+   "title": "Hapoel Petah Tikva 2022/23 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-2022-23-home-kit-144755/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-231954",
+   "title": "Hapoel Petah Tikva 2022/23 special kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-2022-23-special-kit-231954/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-157524",
+   "title": "Hapoel Petah Tikva 2022/23 third kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-2022-23-third-kit-157524/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-170345",
+   "title": "Hapoel Petah Tikva 2023/24 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-2023-24-away-kit-170345/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-170346",
+   "title": "Hapoel Petah Tikva 2023/24 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-2023-24-home-kit-170346/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-170344",
+   "title": "Hapoel Petah Tikva 2023/24 third kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-2023-24-third-kit-170344/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-286515",
+   "title": "Hapoel Petah Tikva 2024/25 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-2024-25-away-kit-286515/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-277116",
+   "title": "Hapoel Petah Tikva 2024/25 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-2024-25-home-kit-277116/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-366975",
+   "title": "Hapoel Petah Tikva 2024/25 special kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-2024-25-special-kit-366975/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-286516",
+   "title": "Hapoel Petah Tikva 2024/25 third kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-2024-25-third-kit-286516/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-392742",
+   "title": "Hapoel Petah Tikva 2025/26 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-2025-26-away-kit-392742/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-392743",
+   "title": "Hapoel Petah Tikva 2025/26 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-2025-26-home-kit-392743/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-502687",
+   "title": "Hapoel Petah Tikva 2025/26 retro kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-2025-26-retro-kit-502687/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-392744",
+   "title": "Hapoel Petah Tikva 2025/26 third kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-2025-26-third-kit-392744/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-501032",
+   "title": "Hapoel Petah Tikva 2026/27 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-2026-27-away-kit-501032/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-500627",
+   "title": "Hapoel Petah Tikva 2026/27 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-2026-27-home-kit-500627/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "hpt-fka-s-501031",
+   "title": "Hapoel Petah Tikva 2026/27 third kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/hapoel-petah-tikva-2026-27-third-kit-501031/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  }
+ ],
+ "kits": [
+  {
+   "id": "fka-k-231953",
+   "value": {
+    "name": "Hapoel Petah Tikva 1986/87 home",
+    "season": "1986/87",
+    "type": "home",
+    "manufacturer": "adidas",
+    "construction": {
+     "colors": "green/white",
+     "design": "graphic"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-1986-87-home-kit-231953/"
+   },
+   "sources": [
+    "hpt-fka-s-231953"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-90245",
+   "value": {
+    "name": "Hapoel Petah Tikva 1987/88 home",
+    "season": "1987/88",
+    "type": "home",
+    "manufacturer": "Puma",
+    "construction": {
+     "colors": "blue/white",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-1987-88-home-kit-90245/"
+   },
+   "sources": [
+    "hpt-fka-s-90245"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-142765",
+   "value": {
+    "name": "Hapoel Petah Tikva 1990/91 away",
+    "season": "1990/91",
+    "type": "away",
+    "manufacturer": "adidas",
+    "construction": {
+     "colors": "white/blue",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-1990-91-away-kit-142765/"
+   },
+   "sources": [
+    "hpt-fka-s-142765"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-24600",
+   "value": {
+    "name": "Hapoel Petah Tikva 1990/91 home",
+    "season": "1990/91",
+    "type": "home",
+    "manufacturer": "adidas",
+    "construction": {
+     "colors": "blue/white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-1990-91-home-kit-24600/"
+   },
+   "sources": [
+    "hpt-fka-s-24600"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-24599",
+   "value": {
+    "name": "Hapoel Petah Tikva 1991/92 home",
+    "season": "1991/92",
+    "type": "home",
+    "manufacturer": "Diadora",
+    "construction": {
+     "colors": "white/navy",
+     "design": "graphic"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-1991-92-home-kit-24599/"
+   },
+   "sources": [
+    "hpt-fka-s-24599"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-231963",
+   "value": {
+    "name": "Hapoel Petah Tikva 1992/93 away",
+    "season": "1992/93",
+    "type": "away",
+    "manufacturer": "Diadora",
+    "construction": {
+     "colors": "blue/white",
+     "design": "graphic"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-1992-93-away-kit-231963/"
+   },
+   "sources": [
+    "hpt-fka-s-231963"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-24598",
+   "value": {
+    "name": "Hapoel Petah Tikva 1992/93 home",
+    "season": "1992/93",
+    "type": "home",
+    "manufacturer": "Diadora",
+    "construction": {
+     "colors": "white/blue",
+     "design": "graphic"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-1992-93-home-kit-24598/"
+   },
+   "sources": [
+    "hpt-fka-s-24598"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-24597",
+   "value": {
+    "name": "Hapoel Petah Tikva 1993/94 home",
+    "season": "1993/94",
+    "type": "home",
+    "manufacturer": "Umbro",
+    "construction": {
+     "colors": "white/blue",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-1993-94-home-kit-24597/"
+   },
+   "sources": [
+    "hpt-fka-s-24597"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-24594",
+   "value": {
+    "name": "Hapoel Petah Tikva 1994/95 away",
+    "season": "1994/95",
+    "type": "away",
+    "manufacturer": "Umbro",
+    "construction": {
+     "colors": "white/blue",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-1994-95-away-kit-24594/"
+   },
+   "sources": [
+    "hpt-fka-s-24594"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-24596",
+   "value": {
+    "name": "Hapoel Petah Tikva 1994/95 home",
+    "season": "1994/95",
+    "type": "home",
+    "manufacturer": "Umbro",
+    "construction": {
+     "colors": "blue/black",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-1994-95-home-kit-24596/"
+   },
+   "sources": [
+    "hpt-fka-s-24596"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-231962",
+   "value": {
+    "name": "Hapoel Petah Tikva 1994/95 special",
+    "season": "1994/95",
+    "type": "special",
+    "manufacturer": "Umbro",
+    "construction": {
+     "colors": "blue/white",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-1994-95-special-kit-24595/"
+   },
+   "sources": [
+    "hpt-fka-s-24595"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-24595",
+   "value": {
+    "name": "Hapoel Petah Tikva 1994/95 special",
+    "season": "1994/95",
+    "type": "special",
+    "manufacturer": "Umbro",
+    "construction": {
+     "colors": "blue/white",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-1994-95-special-kit-24595/"
+   },
+   "sources": [
+    "hpt-fka-s-24595"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "hpt-fka-231962",
+   "value": {
+    "name": "Hapoel Petah Tikva 1994/95 special 2",
+    "season": "1994/95",
+    "type": "special 2",
+    "manufacturer": "Umbro",
+    "construction": {
+     "colors": "white/blue",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-1994-95-special-2-kit-231962/"
+   },
+   "sources": [
+    "hpt-fka-s-231962"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-24593",
+   "value": {
+    "name": "Hapoel Petah Tikva 1994/95 third",
+    "season": "1994/95",
+    "type": "third",
+    "manufacturer": "Umbro",
+    "construction": {
+     "colors": "white/black",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-1994-95-third-kit-24593/"
+   },
+   "sources": [
+    "hpt-fka-s-24593"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-24592",
+   "value": {
+    "name": "Hapoel Petah Tikva 1995/96 home",
+    "season": "1995/96",
+    "type": "home",
+    "manufacturer": "Umbro",
+    "construction": {
+     "colors": "sky blue/black",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-1995-96-home-kit-24592/"
+   },
+   "sources": [
+    "hpt-fka-s-24592"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-24590",
+   "value": {
+    "name": "Hapoel Petah Tikva 1996/97 away",
+    "season": "1996/97",
+    "type": "away",
+    "manufacturer": "Umbro",
+    "construction": {
+     "colors": "black/white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-1996-97-away-kit-24590/"
+   },
+   "sources": [
+    "hpt-fka-s-24590"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-231961",
+   "value": {
+    "name": "Hapoel Petah Tikva 1996/97 home",
+    "season": "1996/97",
+    "type": "home",
+    "manufacturer": "Umbro",
+    "construction": {
+     "colors": "blue/white",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-1996-97-home-kit-24591/"
+   },
+   "sources": [
+    "hpt-fka-s-24591"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-24591",
+   "value": {
+    "name": "Hapoel Petah Tikva 1996/97 home",
+    "season": "1996/97",
+    "type": "home",
+    "manufacturer": "Umbro",
+    "construction": {
+     "colors": "blue/white",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-1996-97-home-kit-24591/"
+   },
+   "sources": [
+    "hpt-fka-s-24591"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "hpt-fka-231961",
+   "value": {
+    "name": "Hapoel Petah Tikva 1996/97 home 2",
+    "season": "1996/97",
+    "type": "home 2",
+    "manufacturer": "Umbro",
+    "construction": {
+     "colors": "white/blue/black",
+     "design": "graphic"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-1996-97-home-2-kit-231961/"
+   },
+   "sources": [
+    "hpt-fka-s-231961"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-24589",
+   "value": {
+    "name": "Hapoel Petah Tikva 1996/97 special",
+    "season": "1996/97",
+    "type": "special",
+    "manufacturer": "Umbro",
+    "construction": {
+     "colors": "blue/red/white",
+     "design": "graphic"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-1996-97-special-kit-24589/"
+   },
+   "sources": [
+    "hpt-fka-s-24589"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-24588",
+   "value": {
+    "name": "Hapoel Petah Tikva 1997/98 away",
+    "season": "1997/98",
+    "type": "away",
+    "manufacturer": "Nike",
+    "construction": {
+     "colors": "white/blue",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-1997-98-away-kit-24588/"
+   },
+   "sources": [
+    "hpt-fka-s-24588"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-231960",
+   "value": {
+    "name": "Hapoel Petah Tikva 1997/98 home",
+    "season": "1997/98",
+    "type": "home",
+    "manufacturer": "Nike",
+    "construction": {
+     "colors": "sky blue/navy",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-1997-98-home-kit-24585/"
+   },
+   "sources": [
+    "hpt-fka-s-24585"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-24585",
+   "value": {
+    "name": "Hapoel Petah Tikva 1997/98 home",
+    "season": "1997/98",
+    "type": "home",
+    "manufacturer": "Nike",
+    "construction": {
+     "colors": "sky blue/navy",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-1997-98-home-kit-24585/"
+   },
+   "sources": [
+    "hpt-fka-s-24585"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "hpt-fka-231960",
+   "value": {
+    "name": "Hapoel Petah Tikva 1997/98 home 2",
+    "season": "1997/98",
+    "type": "home 2",
+    "manufacturer": "Nike",
+    "construction": {
+     "colors": "blue/white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-1997-98-home-2-kit-231960/"
+   },
+   "sources": [
+    "hpt-fka-s-231960"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-24586",
+   "value": {
+    "name": "Hapoel Petah Tikva 1998/99 away",
+    "season": "1998/99",
+    "type": "away",
+    "manufacturer": "Nike",
+    "construction": {
+     "colors": "white/navy",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-1998-99-away-kit-24586/"
+   },
+   "sources": [
+    "hpt-fka-s-24586"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-24587",
+   "value": {
+    "name": "Hapoel Petah Tikva 1998/99 home",
+    "season": "1998/99",
+    "type": "home",
+    "manufacturer": "Nike",
+    "construction": {
+     "colors": "blue/white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-1998-99-home-kit-24587/"
+   },
+   "sources": [
+    "hpt-fka-s-24587"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-231959",
+   "value": {
+    "name": "Hapoel Petah Tikva 1999/00 home",
+    "season": "1999/00",
+    "type": "home",
+    "manufacturer": "Nike",
+    "construction": {
+     "colors": "navy/white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-1999-00-home-kit-231959/"
+   },
+   "sources": [
+    "hpt-fka-s-231959"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-24584",
+   "value": {
+    "name": "Hapoel Petah Tikva 1999/00 third",
+    "season": "1999/00",
+    "type": "third",
+    "manufacturer": "Nike",
+    "construction": {
+     "colors": "blue/white/black",
+     "design": "chest band"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-1999-00-third-kit-24584/"
+   },
+   "sources": [
+    "hpt-fka-s-24584"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-486298",
+   "value": {
+    "name": "Hapoel Petah Tikva 2000/01 home",
+    "season": "2000/01",
+    "type": "home",
+    "manufacturer": "Nike",
+    "construction": {
+     "colors": "white/blue/black",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2000-01-home-kit-486298/"
+   },
+   "sources": [
+    "hpt-fka-s-486298"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-24582",
+   "value": {
+    "name": "Hapoel Petah Tikva 2001/02 away",
+    "season": "2001/02",
+    "type": "away",
+    "manufacturer": "adidas",
+    "construction": {
+     "colors": "white/blue/red",
+     "design": "chest band"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2001-02-away-kit-24582/"
+   },
+   "sources": [
+    "hpt-fka-s-24582"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "hpt-fka-231958",
+   "value": {
+    "name": "Hapoel Petah Tikva 2001/02 cup home",
+    "season": "2001/02",
+    "type": "cup home",
+    "manufacturer": "adidas",
+    "construction": {
+     "colors": "blue/white",
+     "design": "chest band"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2001-02-cup-home-kit-231958/"
+   },
+   "sources": [
+    "hpt-fka-s-231958"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-231958",
+   "value": {
+    "name": "Hapoel Petah Tikva 2001/02 home",
+    "season": "2001/02",
+    "type": "home",
+    "manufacturer": "adidas",
+    "construction": {
+     "colors": "blue/white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2001-02-home-kit-24583/"
+   },
+   "sources": [
+    "hpt-fka-s-24583"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-24583",
+   "value": {
+    "name": "Hapoel Petah Tikva 2001/02 home",
+    "season": "2001/02",
+    "type": "home",
+    "manufacturer": "adidas",
+    "construction": {
+     "colors": "blue/white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2001-02-home-kit-24583/"
+   },
+   "sources": [
+    "hpt-fka-s-24583"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-24581",
+   "value": {
+    "name": "Hapoel Petah Tikva 2002/03 away",
+    "season": "2002/03",
+    "type": "away",
+    "manufacturer": "adidas",
+    "construction": {
+     "colors": "white/blue",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2002-03-away-kit-24581/"
+   },
+   "sources": [
+    "hpt-fka-s-24581"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-231957",
+   "value": {
+    "name": "Hapoel Petah Tikva 2002/03 home",
+    "season": "2002/03",
+    "type": "home",
+    "manufacturer": "adidas",
+    "construction": {
+     "colors": "blue/white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2002-03-home-kit-24580/"
+   },
+   "sources": [
+    "hpt-fka-s-24580"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-24580",
+   "value": {
+    "name": "Hapoel Petah Tikva 2002/03 home",
+    "season": "2002/03",
+    "type": "home",
+    "manufacturer": "adidas",
+    "construction": {
+     "colors": "blue/white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2002-03-home-kit-24580/"
+   },
+   "sources": [
+    "hpt-fka-s-24580"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "hpt-fka-231957",
+   "value": {
+    "name": "Hapoel Petah Tikva 2002/03 home 2",
+    "season": "2002/03",
+    "type": "home 2",
+    "manufacturer": "adidas",
+    "construction": {
+     "colors": "blue/white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2002-03-home-2-kit-231957/"
+   },
+   "sources": [
+    "hpt-fka-s-231957"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-231956",
+   "value": {
+    "name": "Hapoel Petah Tikva 2003/04 away",
+    "season": "2003/04",
+    "type": "away",
+    "manufacturer": "Diadora",
+    "construction": {
+     "colors": "white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2003-04-away-kit-24578/"
+   },
+   "sources": [
+    "hpt-fka-s-24578"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-24578",
+   "value": {
+    "name": "Hapoel Petah Tikva 2003/04 away",
+    "season": "2003/04",
+    "type": "away",
+    "manufacturer": "Diadora",
+    "construction": {
+     "colors": "white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2003-04-away-kit-24578/"
+   },
+   "sources": [
+    "hpt-fka-s-24578"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "hpt-fka-231956",
+   "value": {
+    "name": "Hapoel Petah Tikva 2003/04 away 2",
+    "season": "2003/04",
+    "type": "away 2",
+    "manufacturer": "Diadora",
+    "construction": {
+     "colors": "white/blue",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2003-04-away-2-kit-231956/"
+   },
+   "sources": [
+    "hpt-fka-s-231956"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-24579",
+   "value": {
+    "name": "Hapoel Petah Tikva 2003/04 home",
+    "season": "2003/04",
+    "type": "home",
+    "manufacturer": "Diadora",
+    "construction": {
+     "colors": "blue/white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2003-04-home-kit-24579/"
+   },
+   "sources": [
+    "hpt-fka-s-24579"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-134523",
+   "value": {
+    "name": "Hapoel Petah Tikva 2005/06 away",
+    "season": "2005/06",
+    "type": "away",
+    "manufacturer": "Diadora",
+    "construction": {
+     "colors": "white/black/gray",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2005-06-away-kit-134523/"
+   },
+   "sources": [
+    "hpt-fka-s-134523"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-52828",
+   "value": {
+    "name": "Hapoel Petah Tikva 2005/06 home",
+    "season": "2005/06",
+    "type": "home",
+    "manufacturer": "Diadora",
+    "construction": {
+     "colors": "blue/white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2005-06-home-kit-52828/"
+   },
+   "sources": [
+    "hpt-fka-s-52828"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-24575",
+   "value": {
+    "name": "Hapoel Petah Tikva 2005/06 special",
+    "season": "2005/06",
+    "type": "special",
+    "manufacturer": "Diadora",
+    "construction": {
+     "colors": "blue/black",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2005-06-special-kit-24575/"
+   },
+   "sources": [
+    "hpt-fka-s-24575"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-52827",
+   "value": {
+    "name": "Hapoel Petah Tikva 2006/07 home",
+    "season": "2006/07",
+    "type": "home",
+    "manufacturer": "Puma",
+    "construction": {
+     "colors": "blue/white/black",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2006-07-home-kit-52827/"
+   },
+   "sources": [
+    "hpt-fka-s-52827"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-24577",
+   "value": {
+    "name": "Hapoel Petah Tikva 2007/08 home",
+    "season": "2007/08",
+    "type": "home",
+    "manufacturer": "Lotto",
+    "construction": {
+     "colors": "blue/white",
+     "design": "graphic"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2007-08-home-kit-24577/"
+   },
+   "sources": [
+    "hpt-fka-s-24577"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-24576",
+   "value": {
+    "name": "Hapoel Petah Tikva 2008/09 home",
+    "season": "2008/09",
+    "type": "home",
+    "manufacturer": "Puma",
+    "construction": {
+     "colors": "blue/white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2008-09-home-kit-24576/"
+   },
+   "sources": [
+    "hpt-fka-s-24576"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-24574",
+   "value": {
+    "name": "Hapoel Petah Tikva 2009/10 third",
+    "season": "2009/10",
+    "type": "third",
+    "manufacturer": "Puma",
+    "construction": {
+     "colors": "black/white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2009-10-third-kit-24574/"
+   },
+   "sources": [
+    "hpt-fka-s-24574"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-24572",
+   "value": {
+    "name": "Hapoel Petah Tikva 2010/11 away",
+    "season": "2010/11",
+    "type": "away",
+    "manufacturer": "Puma",
+    "construction": {
+     "colors": "white/blue",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2010-11-away-kit-24572/"
+   },
+   "sources": [
+    "hpt-fka-s-24572"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-24573",
+   "value": {
+    "name": "Hapoel Petah Tikva 2010/11 home",
+    "season": "2010/11",
+    "type": "home",
+    "manufacturer": "Puma",
+    "construction": {
+     "colors": "blue/white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2010-11-home-kit-24573/"
+   },
+   "sources": [
+    "hpt-fka-s-24573"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-24571",
+   "value": {
+    "name": "Hapoel Petah Tikva 2010/11 third",
+    "season": "2010/11",
+    "type": "third",
+    "manufacturer": "Puma",
+    "construction": {
+     "colors": "white/blue",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2010-11-third-kit-24571/"
+   },
+   "sources": [
+    "hpt-fka-s-24571"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-24567",
+   "value": {
+    "name": "Hapoel Petah Tikva 2011/12 away",
+    "season": "2011/12",
+    "type": "away",
+    "manufacturer": "Givova",
+    "construction": {
+     "colors": "white/blue/black",
+     "design": "sash"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2011-12-away-kit-24567/"
+   },
+   "sources": [
+    "hpt-fka-s-24567"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-24569",
+   "value": {
+    "name": "Hapoel Petah Tikva 2011/12 home",
+    "season": "2011/12",
+    "type": "home",
+    "manufacturer": "Givova",
+    "construction": {
+     "colors": "white/blue/black",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2011-12-home-kit-24569/"
+   },
+   "sources": [
+    "hpt-fka-s-24569"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-52825",
+   "value": {
+    "name": "Hapoel Petah Tikva 2012/13 away",
+    "season": "2012/13",
+    "type": "away",
+    "manufacturer": "Lotto",
+    "construction": {
+     "colors": "white/blue",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2012-13-away-kit-52825/"
+   },
+   "sources": [
+    "hpt-fka-s-52825"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-52826",
+   "value": {
+    "name": "Hapoel Petah Tikva 2012/13 home",
+    "season": "2012/13",
+    "type": "home",
+    "manufacturer": "Lotto",
+    "construction": {
+     "colors": "blue/white",
+     "design": "pinstripes"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2012-13-home-kit-52826/"
+   },
+   "sources": [
+    "hpt-fka-s-52826"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-52824",
+   "value": {
+    "name": "Hapoel Petah Tikva 2012/13 third",
+    "season": "2012/13",
+    "type": "third",
+    "manufacturer": "Lotto",
+    "construction": {
+     "colors": "black/white",
+     "design": "pinstripes"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2012-13-third-kit-52824/"
+   },
+   "sources": [
+    "hpt-fka-s-52824"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-52822",
+   "value": {
+    "name": "Hapoel Petah Tikva 2013/14 away",
+    "season": "2013/14",
+    "type": "away",
+    "manufacturer": "Lotto",
+    "construction": {
+     "colors": "white/blue",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2013-14-away-kit-52822/"
+   },
+   "sources": [
+    "hpt-fka-s-52822"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-486297",
+   "value": {
+    "name": "Hapoel Petah Tikva 2013/14 home",
+    "season": "2013/14",
+    "type": "home",
+    "manufacturer": "Lotto",
+    "construction": {
+     "colors": "blue/white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2013-14-home-kit-52823/"
+   },
+   "sources": [
+    "hpt-fka-s-52823"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-486296",
+   "value": {
+    "name": "Hapoel Petah Tikva 2013/14 home",
+    "season": "2013/14",
+    "type": "home",
+    "manufacturer": "Lotto",
+    "construction": {
+     "colors": "blue/white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2013-14-home-kit-52823/"
+   },
+   "sources": [
+    "hpt-fka-s-52823"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-52823",
+   "value": {
+    "name": "Hapoel Petah Tikva 2013/14 home",
+    "season": "2013/14",
+    "type": "home",
+    "manufacturer": "Lotto",
+    "construction": {
+     "colors": "blue/white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2013-14-home-kit-52823/"
+   },
+   "sources": [
+    "hpt-fka-s-52823"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "hpt-fka-486297",
+   "value": {
+    "name": "Hapoel Petah Tikva 2013/14 home 2",
+    "season": "2013/14",
+    "type": "home 2",
+    "manufacturer": "Lotto",
+    "construction": {
+     "colors": "blue/white",
+     "design": "graphic"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2013-14-home-2-kit-486297/"
+   },
+   "sources": [
+    "hpt-fka-s-486297"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "hpt-fka-486296",
+   "value": {
+    "name": "Hapoel Petah Tikva 2013/14 home 3",
+    "season": "2013/14",
+    "type": "home 3",
+    "manufacturer": "Lotto",
+    "construction": {
+     "colors": "blue/white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2013-14-home-3-kit-486296/"
+   },
+   "sources": [
+    "hpt-fka-s-486296"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-397187",
+   "value": {
+    "name": "Hapoel Petah Tikva 2014/15 away",
+    "season": "2014/15",
+    "type": "away",
+    "manufacturer": "Lotto",
+    "construction": {
+     "colors": "blue/white",
+     "design": "chest band"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2014-15-away-kit-397187/"
+   },
+   "sources": [
+    "hpt-fka-s-397187"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-24565",
+   "value": {
+    "name": "Hapoel Petah Tikva 2014/15 home",
+    "season": "2014/15",
+    "type": "home",
+    "manufacturer": "Lotto",
+    "construction": {
+     "colors": "white/black/sky blue",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2014-15-home-kit-24565/"
+   },
+   "sources": [
+    "hpt-fka-s-24565"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-231955",
+   "value": {
+    "name": "Hapoel Petah Tikva 2015/16 away",
+    "season": "2015/16",
+    "type": "away",
+    "manufacturer": "Lotto",
+    "construction": {
+     "colors": "white/blue",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2015-16-away-kit-231955/"
+   },
+   "sources": [
+    "hpt-fka-s-231955"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-91441",
+   "value": {
+    "name": "Hapoel Petah Tikva 2015/16 home",
+    "season": "2015/16",
+    "type": "home",
+    "manufacturer": "Lotto",
+    "construction": {
+     "colors": "white/blue",
+     "design": "single stripe"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2015-16-home-kit-91441/"
+   },
+   "sources": [
+    "hpt-fka-s-91441"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-52821",
+   "value": {
+    "name": "Hapoel Petah Tikva 2016/17 away",
+    "season": "2016/17",
+    "type": "away",
+    "manufacturer": "Lotto",
+    "construction": {
+     "colors": "blue/white",
+     "design": "hoops"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2016-17-away-kit-52821/"
+   },
+   "sources": [
+    "hpt-fka-s-52821"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-91442",
+   "value": {
+    "name": "Hapoel Petah Tikva 2016/17 home",
+    "season": "2016/17",
+    "type": "home",
+    "manufacturer": "Lotto",
+    "construction": {
+     "colors": "white/blue",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2016-17-home-kit-91442/"
+   },
+   "sources": [
+    "hpt-fka-s-91442"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-52820",
+   "value": {
+    "name": "Hapoel Petah Tikva 2016/17 third",
+    "season": "2016/17",
+    "type": "third",
+    "manufacturer": "Lotto",
+    "construction": {
+     "colors": "black/white",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2016-17-third-kit-52820/"
+   },
+   "sources": [
+    "hpt-fka-s-52820"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-52818",
+   "value": {
+    "name": "Hapoel Petah Tikva 2017/18 away",
+    "season": "2017/18",
+    "type": "away",
+    "manufacturer": "Givova",
+    "construction": {
+     "colors": "white/black/blue",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2017-18-away-kit-52818/"
+   },
+   "sources": [
+    "hpt-fka-s-52818"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-52819",
+   "value": {
+    "name": "Hapoel Petah Tikva 2017/18 home",
+    "season": "2017/18",
+    "type": "home",
+    "manufacturer": "Givova",
+    "construction": {
+     "colors": "blue/black",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2017-18-home-kit-52819/"
+   },
+   "sources": [
+    "hpt-fka-s-52819"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-52816",
+   "value": {
+    "name": "Hapoel Petah Tikva 2018/19 away",
+    "season": "2018/19",
+    "type": "away",
+    "manufacturer": "Givova",
+    "construction": {
+     "colors": "white/blue",
+     "design": "contrasting sleeves"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2018-19-away-kit-52816/"
+   },
+   "sources": [
+    "hpt-fka-s-52816"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-52817",
+   "value": {
+    "name": "Hapoel Petah Tikva 2018/19 third",
+    "season": "2018/19",
+    "type": "third",
+    "manufacturer": "Givova",
+    "construction": {
+     "colors": "black/white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2018-19-third-kit-52817/"
+   },
+   "sources": [
+    "hpt-fka-s-52817"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-52814",
+   "value": {
+    "name": "Hapoel Petah Tikva 2019/20 away",
+    "season": "2019/20",
+    "type": "away",
+    "manufacturer": "Givova",
+    "construction": {
+     "colors": "blue/white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2019-20-away-kit-52814/"
+   },
+   "sources": [
+    "hpt-fka-s-52814"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-52815",
+   "value": {
+    "name": "Hapoel Petah Tikva 2019/20 home",
+    "season": "2019/20",
+    "type": "home",
+    "manufacturer": "Givova",
+    "construction": {
+     "colors": "blue/black",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2019-20-home-kit-52815/"
+   },
+   "sources": [
+    "hpt-fka-s-52815"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-52813",
+   "value": {
+    "name": "Hapoel Petah Tikva 2019/20 third",
+    "season": "2019/20",
+    "type": "third",
+    "manufacturer": "Givova",
+    "construction": {
+     "colors": "white/blue",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2019-20-third-kit-52813/"
+   },
+   "sources": [
+    "hpt-fka-s-52813"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-52811",
+   "value": {
+    "name": "Hapoel Petah Tikva 2020/21 away",
+    "season": "2020/21",
+    "type": "away",
+    "manufacturer": "Lotto",
+    "construction": {
+     "colors": "white/blue",
+     "design": "graphic"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2020-21-away-kit-52811/"
+   },
+   "sources": [
+    "hpt-fka-s-52811"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-52812",
+   "value": {
+    "name": "Hapoel Petah Tikva 2020/21 home",
+    "season": "2020/21",
+    "type": "home",
+    "manufacturer": "Lotto",
+    "construction": {
+     "colors": "blue/white",
+     "design": "graphic"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2020-21-home-kit-52812/"
+   },
+   "sources": [
+    "hpt-fka-s-52812"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-52810",
+   "value": {
+    "name": "Hapoel Petah Tikva 2020/21 third",
+    "season": "2020/21",
+    "type": "third",
+    "manufacturer": "Lotto",
+    "construction": {
+     "colors": "pink/black",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2020-21-third-kit-52810/"
+   },
+   "sources": [
+    "hpt-fka-s-52810"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-89422",
+   "value": {
+    "name": "Hapoel Petah Tikva 2021/22 away",
+    "season": "2021/22",
+    "type": "away",
+    "manufacturer": "Lotto",
+    "construction": {
+     "colors": "blue/white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2021-22-away-kit-89422/"
+   },
+   "sources": [
+    "hpt-fka-s-89422"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-90243",
+   "value": {
+    "name": "Hapoel Petah Tikva 2021/22 home",
+    "season": "2021/22",
+    "type": "home",
+    "manufacturer": "Lotto",
+    "construction": {
+     "colors": "white/blue",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2021-22-home-kit-90243/"
+   },
+   "sources": [
+    "hpt-fka-s-90243"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-90242",
+   "value": {
+    "name": "Hapoel Petah Tikva 2021/22 third",
+    "season": "2021/22",
+    "type": "third",
+    "manufacturer": "Lotto",
+    "construction": {
+     "colors": "black/white",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2021-22-third-kit-90242/"
+   },
+   "sources": [
+    "hpt-fka-s-90242"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-144754",
+   "value": {
+    "name": "Hapoel Petah Tikva 2022/23 away",
+    "season": "2022/23",
+    "type": "away",
+    "manufacturer": "Lotto",
+    "construction": {
+     "colors": "blue/white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2022-23-away-kit-144754/"
+   },
+   "sources": [
+    "hpt-fka-s-144754"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-144755",
+   "value": {
+    "name": "Hapoel Petah Tikva 2022/23 home",
+    "season": "2022/23",
+    "type": "home",
+    "manufacturer": "Lotto",
+    "construction": {
+     "colors": "white/blue/black",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2022-23-home-kit-144755/"
+   },
+   "sources": [
+    "hpt-fka-s-144755"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-231954",
+   "value": {
+    "name": "Hapoel Petah Tikva 2022/23 special",
+    "season": "2022/23",
+    "type": "special",
+    "construction": {
+     "colors": "white/blue/red",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2022-23-special-kit-231954/"
+   },
+   "sources": [
+    "hpt-fka-s-231954"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-157524",
+   "value": {
+    "name": "Hapoel Petah Tikva 2022/23 third",
+    "season": "2022/23",
+    "type": "third",
+    "manufacturer": "Lotto",
+    "construction": {
+     "colors": "black/white",
+     "design": "gradient"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2022-23-third-kit-157524/"
+   },
+   "sources": [
+    "hpt-fka-s-157524"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-170345",
+   "value": {
+    "name": "Hapoel Petah Tikva 2023/24 away",
+    "season": "2023/24",
+    "type": "away",
+    "manufacturer": "Lotto",
+    "construction": {
+     "colors": "white/blue",
+     "design": "graphic"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2023-24-away-kit-170345/"
+   },
+   "sources": [
+    "hpt-fka-s-170345"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-170346",
+   "value": {
+    "name": "Hapoel Petah Tikva 2023/24 home",
+    "season": "2023/24",
+    "type": "home",
+    "manufacturer": "Lotto",
+    "construction": {
+     "colors": "blue/white",
+     "design": "graphic"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2023-24-home-kit-170346/"
+   },
+   "sources": [
+    "hpt-fka-s-170346"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-170344",
+   "value": {
+    "name": "Hapoel Petah Tikva 2023/24 third",
+    "season": "2023/24",
+    "type": "third",
+    "manufacturer": "Lotto",
+    "construction": {
+     "colors": "black/gray/white",
+     "design": "graphic"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2023-24-third-kit-170344/"
+   },
+   "sources": [
+    "hpt-fka-s-170344"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-286515",
+   "value": {
+    "name": "Hapoel Petah Tikva 2024/25 away",
+    "season": "2024/25",
+    "type": "away",
+    "manufacturer": "Lotto",
+    "construction": {
+     "colors": "white/blue/black",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2024-25-away-kit-286515/"
+   },
+   "sources": [
+    "hpt-fka-s-286515"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-277116",
+   "value": {
+    "name": "Hapoel Petah Tikva 2024/25 home",
+    "season": "2024/25",
+    "type": "home",
+    "manufacturer": "Lotto",
+    "construction": {
+     "colors": "blue/white",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2024-25-home-kit-277116/"
+   },
+   "sources": [
+    "hpt-fka-s-277116"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-366975",
+   "value": {
+    "name": "Hapoel Petah Tikva 2024/25 special",
+    "season": "2024/25",
+    "type": "special",
+    "construction": {
+     "colors": "blue/white",
+     "design": "graphic"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2024-25-special-kit-366975/"
+   },
+   "sources": [
+    "hpt-fka-s-366975"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-286516",
+   "value": {
+    "name": "Hapoel Petah Tikva 2024/25 third",
+    "season": "2024/25",
+    "type": "third",
+    "manufacturer": "Lotto",
+    "construction": {
+     "colors": "black/blue/white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2024-25-third-kit-286516/"
+   },
+   "sources": [
+    "hpt-fka-s-286516"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-392742",
+   "value": {
+    "name": "Hapoel Petah Tikva 2025/26 away",
+    "season": "2025/26",
+    "type": "away",
+    "manufacturer": "Lotto",
+    "construction": {
+     "colors": "white/blue/black",
+     "design": "single stripe"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2025-26-away-kit-392742/"
+   },
+   "sources": [
+    "hpt-fka-s-392742"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-392743",
+   "value": {
+    "name": "Hapoel Petah Tikva 2025/26 home",
+    "season": "2025/26",
+    "type": "home",
+    "manufacturer": "Lotto",
+    "construction": {
+     "colors": "blue/white/black",
+     "design": "single stripe"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2025-26-home-kit-392743/"
+   },
+   "sources": [
+    "hpt-fka-s-392743"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "hpt-fka-502687",
+   "value": {
+    "name": "Hapoel Petah Tikva 2025/26 retro",
+    "season": "2025/26",
+    "type": "retro",
+    "construction": {
+     "colors": "blue/white/black",
+     "design": "contrasting sleeves"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2025-26-retro-kit-502687/"
+   },
+   "sources": [
+    "hpt-fka-s-502687"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-392744",
+   "value": {
+    "name": "Hapoel Petah Tikva 2025/26 third",
+    "season": "2025/26",
+    "type": "third",
+    "manufacturer": "Lotto",
+    "construction": {
+     "colors": "black/white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2025-26-third-kit-392744/"
+   },
+   "sources": [
+    "hpt-fka-s-392744"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-501032",
+   "value": {
+    "name": "Hapoel Petah Tikva 2026/27 away",
+    "season": "2026/27",
+    "type": "away",
+    "manufacturer": "Lotto",
+    "construction": {
+     "colors": "blue/white/blue",
+     "design": "graphic"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2026-27-away-kit-501032/"
+   },
+   "sources": [
+    "hpt-fka-s-501032"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-500627",
+   "value": {
+    "name": "Hapoel Petah Tikva 2026/27 home",
+    "season": "2026/27",
+    "type": "home",
+    "manufacturer": "Lotto",
+    "construction": {
+     "colors": "blue/navy/white",
+     "design": "hoops"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2026-27-home-kit-500627/"
+   },
+   "sources": [
+    "hpt-fka-s-500627"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "fka-k-501031",
+   "value": {
+    "name": "Hapoel Petah Tikva 2026/27 third",
+    "season": "2026/27",
+    "type": "third",
+    "manufacturer": "Lotto",
+    "construction": {
+     "colors": "black/blue/white",
+     "design": "pinstripes"
+    },
+    "reference": "https://www.footballkitarchive.com/hapoel-petah-tikva-2026-27-third-kit-501031/"
+   },
+   "sources": [
+    "hpt-fka-s-501031"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  }
+ ],
+ "skipped": []
+}

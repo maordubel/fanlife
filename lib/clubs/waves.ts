@@ -25,11 +25,16 @@ export function mergeWave<T extends Raw>(pack:T,wave:Raw|null|undefined):T {
   const v=(f:Raw)=>(f.value as Raw|undefined)??{},c=(f:Raw)=>(v(f).construction as Raw|undefined)??{}
   const named=(f:Raw)=>!!(c(f).colors??v(f).colours??(v(f).shirt as Raw|undefined)?.colours)
   const part=(f:Raw,p:string)=>!!((v(f)[p] as Raw|undefined)?.colour)
+  // 28.11.2026 — the same approved record may also give the maker and the sponsor a pack kit names none of (field by field, never over one)
+  const missing=(f:Raw,w:Raw)=>(['manufacturer','sponsor'] as const).filter(p=>!v(f)[p]&&!!v(w)[p])
   out.kits=arr(out.kits).map(f=>{
-   const w=incoming.get(f.id);if(!w||named(f)||!named(w))return f
-   const val:Raw={...v(f),construction:{...c(f),colors:c(w).colors,...(c(w).design?{design:c(w).design}:{})}}
-   for(const p of ['shorts','socks'])if(!part(f,p)&&part(w,p))val[p]=v(w)[p]
-   return {...f,value:val,sources:[...new Set([...arr(f.sources),...arr(w.sources)])],notes:`${typeof f.notes==='string'?f.notes+' · ':''}Colours ${String(w.researchedAt??'')}: ${String(w.notes??'')}`}
+   const w=incoming.get(f.id);if(!w)return f
+   const fillColour=!named(f)&&named(w),fields=missing(f,w)
+   if(!fillColour&&!fields.length)return f
+   const val:Raw={...v(f),...(fillColour?{construction:{...c(f),colors:c(w).colors,...(c(w).design?{design:c(w).design}:{})}}:{})}
+   for(const p of fields)val[p]=v(w)[p]
+   if(fillColour)for(const p of ['shorts','socks'])if(!part(f,p)&&part(w,p))val[p]=v(w)[p]
+   return {...f,value:val,sources:[...new Set([...arr(f.sources),...arr(w.sources)])],notes:`${typeof f.notes==='string'?f.notes+' · ':''}${fillColour?'Colours':'Maker/sponsor'} ${String(w.researchedAt??'')}: ${String(w.notes??'')}`}
   })
  }
  // players: new ids are added; an existing id is replaced ONLY when the pack's record documents no position and the

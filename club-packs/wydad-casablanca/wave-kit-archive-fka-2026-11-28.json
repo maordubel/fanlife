@@ -1,0 +1,3581 @@
+{
+ "schemaVersion": 1,
+ "clubId": "wydad-casablanca",
+ "contentLocale": "en",
+ "note": "Kit archive completion (2026-11-28): every outfield kit Football Kit Archive lists for the club. Same season and type as a pack kit → fills that kit's missing colours, maker and sponsor (same id); otherwise a new kit. Goalkeeper, pre-season and training shirts left out.",
+ "sources": [
+  {
+   "id": "wy-fka-s-341478",
+   "title": "Wydad 1975/76 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-1975-76-home-kit-341478/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-448373",
+   "title": "Wydad 1977/78 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-1977-78-away-kit-448373/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-341483",
+   "title": "Wydad 1977/78 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-1977-78-home-kit-341483/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-287721",
+   "title": "Wydad 1978/79 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-1978-79-home-kit-287721/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-448374",
+   "title": "Wydad 1981/82 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-1981-82-home-kit-448374/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-448375",
+   "title": "Wydad 1986/87 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-1986-87-home-kit-448375/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-180863",
+   "title": "Wydad 1989/90 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-1989-90-home-kit-180863/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-347567",
+   "title": "Wydad 1990/91 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-1990-91-home-kit-347567/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-448376",
+   "title": "Wydad 1991/92 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-1991-92-away-kit-448376/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-447932",
+   "title": "Wydad 1991/92 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-1991-92-home-kit-447932/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-448362",
+   "title": "Wydad 1991/92 third kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-1991-92-third-kit-448362/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-448364",
+   "title": "Wydad 1992/93 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-1992-93-away-kit-448364/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-448363",
+   "title": "Wydad 1992/93 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-1992-93-home-kit-448363/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-448379",
+   "title": "Wydad 1993/94 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-1993-94-home-kit-448379/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-448381",
+   "title": "Wydad 1993/94 home 2 kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-1993-94-home-2-kit-448381/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-232370",
+   "title": "Wydad 1996/97 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-1996-97-away-kit-232370/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-448365",
+   "title": "Wydad 1996/97 home 2 kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-1996-97-home-2-kit-448365/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-180861",
+   "title": "Wydad 1998/99 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-1998-99-away-kit-180861/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-448369",
+   "title": "Wydad 1999/00 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-1999-00-home-kit-448369/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-448367",
+   "title": "Wydad 2001/02 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2001-02-away-kit-448367/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-180859",
+   "title": "Wydad 2001/02 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2001-02-home-kit-180859/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-448370",
+   "title": "Wydad 2001/02 home 2 kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2001-02-home-2-kit-448370/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-448368",
+   "title": "Wydad 2002/03 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2002-03-away-kit-448368/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-448371",
+   "title": "Wydad 2003/04 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2003-04-away-kit-448371/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-448372",
+   "title": "Wydad 2003/04 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2003-04-home-kit-448372/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-448380",
+   "title": "Wydad 2005/06 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2005-06-away-kit-448380/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-232033",
+   "title": "Wydad 2005/06 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2005-06-home-kit-232033/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-287678",
+   "title": "Wydad 2006/07 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2006-07-home-kit-287678/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-180865",
+   "title": "Wydad 2007/08 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2007-08-away-kit-180865/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-241578",
+   "title": "Wydad 2007/08 cup home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2007-08-cup-home-kit-241578/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-180866",
+   "title": "Wydad 2007/08 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2007-08-home-kit-180866/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-180864",
+   "title": "Wydad 2008/09 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2008-09-away-kit-180864/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-180860",
+   "title": "Wydad 2008/09 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2008-09-home-kit-180860/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-369431",
+   "title": "Wydad 2009 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2009-home-kit-369431/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-450321",
+   "title": "Wydad 2009 home 2 kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2009-home-2-kit-450321/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-450323",
+   "title": "Wydad 2009/10 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2009-10-away-kit-450323/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-116591",
+   "title": "Wydad 2009/10 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2009-10-home-kit-116591/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-180867",
+   "title": "Wydad 2010/11 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2010-11-away-kit-180867/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-180868",
+   "title": "Wydad 2010/11 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2010-11-home-kit-180868/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-195844",
+   "title": "Wydad 2010/11 third kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2010-11-third-kit-195844/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-211389",
+   "title": "Wydad 2011/12 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2011-12-away-kit-211389/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-180869",
+   "title": "Wydad 2011/12 away 2 kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2011-12-away-2-kit-180869/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-180870",
+   "title": "Wydad 2011/12 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2011-12-home-kit-180870/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-448359",
+   "title": "Wydad 2011/12 third kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2011-12-third-kit-448359/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-211387",
+   "title": "Wydad 2012/13 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2012-13-away-kit-211387/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-450322",
+   "title": "Wydad 2012/13 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2012-13-home-kit-450322/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-211386",
+   "title": "Wydad 2012/13 home 2 kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2012-13-home-2-kit-211386/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-448360",
+   "title": "Wydad 2012/13 home 3 kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2012-13-home-3-kit-448360/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-195836",
+   "title": "Wydad 2012/13 third kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2012-13-third-kit-195836/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-180880",
+   "title": "Wydad 2013/14 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2013-14-away-kit-180880/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-180881",
+   "title": "Wydad 2013/14 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2013-14-home-kit-180881/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-448361",
+   "title": "Wydad 2013/14 home 2 kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2013-14-home-2-kit-448361/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-448378",
+   "title": "Wydad 2013/14 third kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2013-14-third-kit-448378/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-180879",
+   "title": "Wydad 2014/15 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2014-15-away-kit-180879/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-448128",
+   "title": "Wydad 2014/15 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2014-15-home-kit-448128/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-448366",
+   "title": "Wydad 2014/15 third kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2014-15-third-kit-448366/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-180876",
+   "title": "Wydad 2015/16 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2015-16-away-kit-180876/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-180875",
+   "title": "Wydad 2015/16 away 2 kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2015-16-away-2-kit-180875/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-180877",
+   "title": "Wydad 2015/16 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2015-16-home-kit-180877/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-180871",
+   "title": "Wydad 2016/17 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2016-17-away-kit-180871/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-448377",
+   "title": "Wydad 2016/17 away 2 kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2016-17-away-2-kit-448377/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-180878",
+   "title": "Wydad 2016/17 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2016-17-home-kit-180878/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-450324",
+   "title": "Wydad 2016/17 home 2 kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2016-17-home-2-kit-450324/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-180872",
+   "title": "Wydad 2017/18 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2017-18-away-kit-180872/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-180873",
+   "title": "Wydad 2017/18 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2017-18-home-kit-180873/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-180874",
+   "title": "Wydad 2017/18 third kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2017-18-third-kit-180874/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-250188",
+   "title": "Wydad 2018/19 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2018-19-away-kit-250188/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-195843",
+   "title": "Wydad 2018/19 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2018-19-home-kit-195843/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-448382",
+   "title": "Wydad 2018/19 home 2 kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2018-19-home-2-kit-448382/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-18544",
+   "title": "Wydad 2019/20 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2019-20-away-kit-18544/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-332189",
+   "title": "Wydad 2019/20 away 2 kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2019-20-away-2-kit-332189/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-18543",
+   "title": "Wydad 2019/20 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2019-20-home-kit-18543/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-332190",
+   "title": "Wydad 2019/20 home 2 kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2019-20-home-2-kit-332190/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-18545",
+   "title": "Wydad 2019/20 third kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2019-20-third-kit-18545/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-18389",
+   "title": "Wydad 2020/21 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2020-21-away-kit-18389/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-18388",
+   "title": "Wydad 2020/21 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2020-21-home-kit-18388/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-18390",
+   "title": "Wydad 2020/21 third kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2020-21-third-kit-18390/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-448383",
+   "title": "Wydad 2021/22 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2021-22-away-kit-448383/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-79554",
+   "title": "Wydad 2021/22 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2021-22-home-kit-79554/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-79556",
+   "title": "Wydad 2021/22 third kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2021-22-third-kit-79556/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-113956",
+   "title": "Wydad 2022 club world cup away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2022-club-world-cup-away-kit-113956/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-113955",
+   "title": "Wydad 2022 club world cup home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2022-club-world-cup-home-kit-113955/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-113957",
+   "title": "Wydad 2022 club world cup third kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2022-club-world-cup-third-kit-113957/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-90866",
+   "title": "Wydad 2022/23 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2022-23-away-kit-90866/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-90865",
+   "title": "Wydad 2022/23 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2022-23-home-kit-90865/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-114654",
+   "title": "Wydad 2022/23 third kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2022-23-third-kit-114654/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-184516",
+   "title": "Wydad 2023/24 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2023-24-away-kit-184516/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-184517",
+   "title": "Wydad 2023/24 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2023-24-home-kit-184517/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-184515",
+   "title": "Wydad 2023/24 third kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2023-24-third-kit-184515/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-310921",
+   "title": "Wydad 2024/25 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2024-25-away-kit-310921/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-314336",
+   "title": "Wydad 2024/25 fifth kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2024-25-fifth-kit-314336/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-247508",
+   "title": "Wydad 2024/25 fourth kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2024-25-fourth-kit-247508/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-289605",
+   "title": "Wydad 2024/25 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2024-25-home-kit-289605/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-309290",
+   "title": "Wydad 2024/25 third kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2024-25-third-kit-309290/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-382197",
+   "title": "Wydad 2025 club world cup away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2025-club-world-cup-away-kit-382197/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-377224",
+   "title": "Wydad 2025 club world cup home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2025-club-world-cup-home-kit-377224/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-422938",
+   "title": "Wydad 2025/26 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2025-26-away-kit-422938/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-378251",
+   "title": "Wydad 2025/26 away 2 kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2025-26-away-2-kit-378251/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-422939",
+   "title": "Wydad 2025/26 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2025-26-home-kit-422939/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-409485",
+   "title": "Wydad 2025/26 home 2 kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2025-26-home-2-kit-409485/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-528712",
+   "title": "Wydad 2026/27 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2026-27-away-kit-528712/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-525393",
+   "title": "Wydad 2026/27 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2026-27-home-kit-525393/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "wy-fka-s-536313",
+   "title": "Wydad 2026/27 third kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/wydad-athletic-club-2026-27-third-kit-536313/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  }
+ ],
+ "kits": [
+  {
+   "id": "wy-fka-341478",
+   "value": {
+    "name": "Wydad 1975/76 home",
+    "season": "1975/76",
+    "type": "home",
+    "construction": {
+     "colors": "red/white",
+     "design": "chest band"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-1975-76-home-kit-341478/"
+   },
+   "sources": [
+    "wy-fka-s-341478"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-448373",
+   "value": {
+    "name": "Wydad 1977/78 away",
+    "season": "1977/78",
+    "type": "away",
+    "construction": {
+     "colors": "red/white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-1977-78-away-kit-448373/"
+   },
+   "sources": [
+    "wy-fka-s-448373"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-341483",
+   "value": {
+    "name": "Wydad 1977/78 home",
+    "season": "1977/78",
+    "type": "home",
+    "construction": {
+     "colors": "white/red",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-1977-78-home-kit-341483/"
+   },
+   "sources": [
+    "wy-fka-s-341483"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-287721",
+   "value": {
+    "name": "Wydad 1978/79 home",
+    "season": "1978/79",
+    "type": "home",
+    "manufacturer": "adidas",
+    "construction": {
+     "colors": "red/white",
+     "design": "pinstripes"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-1978-79-home-kit-287721/"
+   },
+   "sources": [
+    "wy-fka-s-287721"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-448374",
+   "value": {
+    "name": "Wydad 1981/82 home",
+    "season": "1981/82",
+    "type": "home",
+    "construction": {
+     "colors": "red/white",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-1981-82-home-kit-448374/"
+   },
+   "sources": [
+    "wy-fka-s-448374"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-448375",
+   "value": {
+    "name": "Wydad 1986/87 home",
+    "season": "1986/87",
+    "type": "home",
+    "construction": {
+     "colors": "red/white",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-1986-87-home-kit-448375/"
+   },
+   "sources": [
+    "wy-fka-s-448375"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-kit-1989-90-home",
+   "value": {
+    "name": "Wydad 1989/90 home",
+    "season": "1989/90",
+    "type": "home",
+    "manufacturer": "C'drik Sports",
+    "construction": {
+     "colors": "white/red",
+     "design": "chest band"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-1989-90-home-kit-180863/"
+   },
+   "sources": [
+    "wy-fka-s-180863"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-347567",
+   "value": {
+    "name": "Wydad 1990/91 home",
+    "season": "1990/91",
+    "type": "home",
+    "construction": {
+     "colors": "red/white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-1990-91-home-kit-347567/"
+   },
+   "sources": [
+    "wy-fka-s-347567"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-448376",
+   "value": {
+    "name": "Wydad 1991/92 away",
+    "season": "1991/92",
+    "type": "away",
+    "construction": {
+     "colors": "white/red",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-1991-92-away-kit-448376/"
+   },
+   "sources": [
+    "wy-fka-s-448376"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-447932",
+   "value": {
+    "name": "Wydad 1991/92 home",
+    "season": "1991/92",
+    "type": "home",
+    "construction": {
+     "colors": "red/white",
+     "design": "chest band"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-1991-92-home-kit-447932/"
+   },
+   "sources": [
+    "wy-fka-s-447932"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-448362",
+   "value": {
+    "name": "Wydad 1991/92 third",
+    "season": "1991/92",
+    "type": "third",
+    "construction": {
+     "colors": "purple",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-1991-92-third-kit-448362/"
+   },
+   "sources": [
+    "wy-fka-s-448362"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-448364",
+   "value": {
+    "name": "Wydad 1992/93 away",
+    "season": "1992/93",
+    "type": "away",
+    "construction": {
+     "colors": "white/red",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-1992-93-away-kit-448364/"
+   },
+   "sources": [
+    "wy-fka-s-448364"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-448363",
+   "value": {
+    "name": "Wydad 1992/93 home",
+    "season": "1992/93",
+    "type": "home",
+    "construction": {
+     "colors": "red/white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-1992-93-home-kit-448363/"
+   },
+   "sources": [
+    "wy-fka-s-448363"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-448379",
+   "value": {
+    "name": "Wydad 1993/94 home",
+    "season": "1993/94",
+    "type": "home",
+    "manufacturer": "Uhlsport",
+    "construction": {
+     "colors": "red/white",
+     "design": "graphic"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-1993-94-home-kit-448379/"
+   },
+   "sources": [
+    "wy-fka-s-448379"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-448381",
+   "value": {
+    "name": "Wydad 1993/94 home 2",
+    "season": "1993/94",
+    "type": "home 2",
+    "manufacturer": "Uhlsport",
+    "construction": {
+     "colors": "red/white",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-1993-94-home-2-kit-448381/"
+   },
+   "sources": [
+    "wy-fka-s-448381"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-232370",
+   "value": {
+    "name": "Wydad 1996/97 away",
+    "season": "1996/97",
+    "type": "away",
+    "manufacturer": "Uhlsport",
+    "construction": {
+     "colors": "white/red",
+     "design": "chest band"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-1996-97-away-kit-232370/"
+   },
+   "sources": [
+    "wy-fka-s-232370"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-448365",
+   "value": {
+    "name": "Wydad 1996/97 home 2",
+    "season": "1996/97",
+    "type": "home 2",
+    "manufacturer": "Lotto",
+    "construction": {
+     "colors": "red/white",
+     "design": "graphic"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-1996-97-home-2-kit-448365/"
+   },
+   "sources": [
+    "wy-fka-s-448365"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-kit-1998-99-away",
+   "value": {
+    "name": "Wydad 1998/99 away",
+    "season": "1998/99",
+    "type": "away",
+    "manufacturer": "New Balance",
+    "construction": {
+     "colors": "white/red/black",
+     "design": "graphic"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-1998-99-away-kit-180861/"
+   },
+   "sources": [
+    "wy-fka-s-180861"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-448369",
+   "value": {
+    "name": "Wydad 1999/00 home",
+    "season": "1999/00",
+    "type": "home",
+    "manufacturer": "New Balance",
+    "construction": {
+     "colors": "red/white",
+     "design": "chest band"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-1999-00-home-kit-448369/"
+   },
+   "sources": [
+    "wy-fka-s-448369"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-448367",
+   "value": {
+    "name": "Wydad 2001/02 away",
+    "season": "2001/02",
+    "type": "away",
+    "manufacturer": "New Balance",
+    "construction": {
+     "colors": "white/red",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2001-02-away-kit-448367/"
+   },
+   "sources": [
+    "wy-fka-s-448367"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-180859",
+   "value": {
+    "name": "Wydad 2001/02 home",
+    "season": "2001/02",
+    "type": "home",
+    "manufacturer": "New Balance",
+    "construction": {
+     "colors": "red/white",
+     "design": "chest band"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2001-02-home-kit-180859/"
+   },
+   "sources": [
+    "wy-fka-s-180859"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-448370",
+   "value": {
+    "name": "Wydad 2001/02 home 2",
+    "season": "2001/02",
+    "type": "home 2",
+    "manufacturer": "New Balance",
+    "construction": {
+     "colors": "red/white",
+     "design": "contrasting sleeves"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2001-02-home-2-kit-448370/"
+   },
+   "sources": [
+    "wy-fka-s-448370"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-448368",
+   "value": {
+    "name": "Wydad 2002/03 away",
+    "season": "2002/03",
+    "type": "away",
+    "manufacturer": "Nike",
+    "construction": {
+     "colors": "red/white",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2002-03-away-kit-448368/"
+   },
+   "sources": [
+    "wy-fka-s-448368"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-448371",
+   "value": {
+    "name": "Wydad 2003/04 away",
+    "season": "2003/04",
+    "type": "away",
+    "manufacturer": "adidas",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "white/black",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2003-04-away-kit-448371/"
+   },
+   "sources": [
+    "wy-fka-s-448371"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-448372",
+   "value": {
+    "name": "Wydad 2003/04 home",
+    "season": "2003/04",
+    "type": "home",
+    "manufacturer": "adidas",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "red/white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2003-04-home-kit-448372/"
+   },
+   "sources": [
+    "wy-fka-s-448372"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-448380",
+   "value": {
+    "name": "Wydad 2005/06 away",
+    "season": "2005/06",
+    "type": "away",
+    "manufacturer": "adidas",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "white/red/black",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2005-06-away-kit-448380/"
+   },
+   "sources": [
+    "wy-fka-s-448380"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-232033",
+   "value": {
+    "name": "Wydad 2005/06 home",
+    "season": "2005/06",
+    "type": "home",
+    "manufacturer": "adidas",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "red/white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2005-06-home-kit-232033/"
+   },
+   "sources": [
+    "wy-fka-s-232033"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-287678",
+   "value": {
+    "name": "Wydad 2006/07 home",
+    "season": "2006/07",
+    "type": "home",
+    "manufacturer": "adidas",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "red/white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2006-07-home-kit-287678/"
+   },
+   "sources": [
+    "wy-fka-s-287678"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-kit-2007-08-away",
+   "value": {
+    "name": "Wydad 2007/08 away",
+    "season": "2007/08",
+    "type": "away",
+    "manufacturer": "adidas",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "red/white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2007-08-away-kit-180865/"
+   },
+   "sources": [
+    "wy-fka-s-180865"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-241578",
+   "value": {
+    "name": "Wydad 2007/08 cup home",
+    "season": "2007/08",
+    "type": "cup home",
+    "manufacturer": "adidas",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "red/white",
+     "design": "pinstripes"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2007-08-cup-home-kit-241578/"
+   },
+   "sources": [
+    "wy-fka-s-241578"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-180866",
+   "value": {
+    "name": "Wydad 2007/08 home",
+    "season": "2007/08",
+    "type": "home",
+    "manufacturer": "adidas",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "white/red",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2007-08-home-kit-180866/"
+   },
+   "sources": [
+    "wy-fka-s-180866"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-180864",
+   "value": {
+    "name": "Wydad 2008/09 away",
+    "season": "2008/09",
+    "type": "away",
+    "manufacturer": "adidas",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "white/red",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2008-09-away-kit-180864/"
+   },
+   "sources": [
+    "wy-fka-s-180864"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-180860",
+   "value": {
+    "name": "Wydad 2008/09 home",
+    "season": "2008/09",
+    "type": "home",
+    "manufacturer": "adidas",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "red/white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2008-09-home-kit-180860/"
+   },
+   "sources": [
+    "wy-fka-s-180860"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-369431",
+   "value": {
+    "name": "Wydad 2009 home",
+    "season": "2009",
+    "type": "home",
+    "manufacturer": "adidas",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "red/white",
+     "design": "sash"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2009-home-kit-369431/"
+   },
+   "sources": [
+    "wy-fka-s-369431"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-450321",
+   "value": {
+    "name": "Wydad 2009 home 2",
+    "season": "2009",
+    "type": "home 2",
+    "manufacturer": "adidas",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "red/white",
+     "design": "graphic"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2009-home-2-kit-450321/"
+   },
+   "sources": [
+    "wy-fka-s-450321"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-450323",
+   "value": {
+    "name": "Wydad 2009/10 away",
+    "season": "2009/10",
+    "type": "away",
+    "manufacturer": "Nike",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "white/red",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2009-10-away-kit-450323/"
+   },
+   "sources": [
+    "wy-fka-s-450323"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-116591",
+   "value": {
+    "name": "Wydad 2009/10 home",
+    "season": "2009/10",
+    "type": "home",
+    "manufacturer": "Nike",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "red/white",
+     "design": "contrasting sleeves"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2009-10-home-kit-116591/"
+   },
+   "sources": [
+    "wy-fka-s-116591"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-180867",
+   "value": {
+    "name": "Wydad 2010/11 away",
+    "season": "2010/11",
+    "type": "away",
+    "manufacturer": "Nike",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "white/red",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2010-11-away-kit-180867/"
+   },
+   "sources": [
+    "wy-fka-s-180867"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-180868",
+   "value": {
+    "name": "Wydad 2010/11 home",
+    "season": "2010/11",
+    "type": "home",
+    "manufacturer": "Nike",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "red/white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2010-11-home-kit-180868/"
+   },
+   "sources": [
+    "wy-fka-s-180868"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-195844",
+   "value": {
+    "name": "Wydad 2010/11 third",
+    "season": "2010/11",
+    "type": "third",
+    "manufacturer": "Nike",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "blue/white",
+     "design": "chevron"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2010-11-third-kit-195844/"
+   },
+   "sources": [
+    "wy-fka-s-195844"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-kit-2011-12-away",
+   "value": {
+    "name": "Wydad 2011/12 away",
+    "season": "2011/12",
+    "type": "away",
+    "manufacturer": "Maroc",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "red/white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2011-12-away-kit-211389/"
+   },
+   "sources": [
+    "wy-fka-s-211389"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-180869",
+   "value": {
+    "name": "Wydad 2011/12 away 2",
+    "season": "2011/12",
+    "type": "away 2",
+    "manufacturer": "Maroc",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "white/red",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2011-12-away-2-kit-180869/"
+   },
+   "sources": [
+    "wy-fka-s-180869"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-180870",
+   "value": {
+    "name": "Wydad 2011/12 home",
+    "season": "2011/12",
+    "type": "home",
+    "manufacturer": "Maroc",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "white/red",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2011-12-home-kit-180870/"
+   },
+   "sources": [
+    "wy-fka-s-180870"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-448359",
+   "value": {
+    "name": "Wydad 2011/12 third",
+    "season": "2011/12",
+    "type": "third",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "purple",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2011-12-third-kit-448359/"
+   },
+   "sources": [
+    "wy-fka-s-448359"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-211387",
+   "value": {
+    "name": "Wydad 2012/13 away",
+    "season": "2012/13",
+    "type": "away",
+    "manufacturer": "Maroc",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "white/red",
+     "design": "graphic"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2012-13-away-kit-211387/"
+   },
+   "sources": [
+    "wy-fka-s-211387"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-450322",
+   "value": {
+    "name": "Wydad 2012/13 home",
+    "season": "2012/13",
+    "type": "home",
+    "manufacturer": "Maroc",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "white/red",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2012-13-home-kit-450322/"
+   },
+   "sources": [
+    "wy-fka-s-450322"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-211386",
+   "value": {
+    "name": "Wydad 2012/13 home 2",
+    "season": "2012/13",
+    "type": "home 2",
+    "manufacturer": "Maroc",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "white/red",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2012-13-home-2-kit-211386/"
+   },
+   "sources": [
+    "wy-fka-s-211386"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-448360",
+   "value": {
+    "name": "Wydad 2012/13 home 3",
+    "season": "2012/13",
+    "type": "home 3",
+    "manufacturer": "adidas",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "red/white",
+     "design": "graphic"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2012-13-home-3-kit-448360/"
+   },
+   "sources": [
+    "wy-fka-s-448360"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-195836",
+   "value": {
+    "name": "Wydad 2012/13 third",
+    "season": "2012/13",
+    "type": "third",
+    "manufacturer": "Maroc",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "sky blue/red",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2012-13-third-kit-195836/"
+   },
+   "sources": [
+    "wy-fka-s-195836"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-180880",
+   "value": {
+    "name": "Wydad 2013/14 away",
+    "season": "2013/14",
+    "type": "away",
+    "manufacturer": "adidas",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "white/red",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2013-14-away-kit-180880/"
+   },
+   "sources": [
+    "wy-fka-s-180880"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-180881",
+   "value": {
+    "name": "Wydad 2013/14 home",
+    "season": "2013/14",
+    "type": "home",
+    "manufacturer": "adidas",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "red/white",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2013-14-home-kit-180881/"
+   },
+   "sources": [
+    "wy-fka-s-180881"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-448361",
+   "value": {
+    "name": "Wydad 2013/14 home 2",
+    "season": "2013/14",
+    "type": "home 2",
+    "manufacturer": "adidas",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "red/white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2013-14-home-2-kit-448361/"
+   },
+   "sources": [
+    "wy-fka-s-448361"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-448378",
+   "value": {
+    "name": "Wydad 2013/14 third",
+    "season": "2013/14",
+    "type": "third",
+    "manufacturer": "adidas",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "blue/white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2013-14-third-kit-448378/"
+   },
+   "sources": [
+    "wy-fka-s-448378"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-180879",
+   "value": {
+    "name": "Wydad 2014/15 away",
+    "season": "2014/15",
+    "type": "away",
+    "manufacturer": "adidas",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "white/red",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2014-15-away-kit-180879/"
+   },
+   "sources": [
+    "wy-fka-s-180879"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-448128",
+   "value": {
+    "name": "Wydad 2014/15 home",
+    "season": "2014/15",
+    "type": "home",
+    "manufacturer": "adidas",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "red/white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2014-15-home-kit-448128/"
+   },
+   "sources": [
+    "wy-fka-s-448128"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-448366",
+   "value": {
+    "name": "Wydad 2014/15 third",
+    "season": "2014/15",
+    "type": "third",
+    "manufacturer": "adidas",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "purple/white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2014-15-third-kit-448366/"
+   },
+   "sources": [
+    "wy-fka-s-448366"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-180876",
+   "value": {
+    "name": "Wydad 2015/16 away",
+    "season": "2015/16",
+    "type": "away",
+    "manufacturer": "adidas",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2015-16-away-kit-180876/"
+   },
+   "sources": [
+    "wy-fka-s-180876"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-180875",
+   "value": {
+    "name": "Wydad 2015/16 away 2",
+    "season": "2015/16",
+    "type": "away 2",
+    "manufacturer": "adidas",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "blue/white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2015-16-away-2-kit-180875/"
+   },
+   "sources": [
+    "wy-fka-s-180875"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-180877",
+   "value": {
+    "name": "Wydad 2015/16 home",
+    "season": "2015/16",
+    "type": "home",
+    "manufacturer": "adidas",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "red/claret/white",
+     "design": "gradient"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2015-16-home-kit-180877/"
+   },
+   "sources": [
+    "wy-fka-s-180877"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-kit-2016-17-away",
+   "value": {
+    "name": "Wydad 2016/17 away",
+    "season": "2016/17",
+    "type": "away",
+    "manufacturer": "adidas",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "white/red",
+     "design": "chest band"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2016-17-away-kit-180871/"
+   },
+   "sources": [
+    "wy-fka-s-180871"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-448377",
+   "value": {
+    "name": "Wydad 2016/17 away 2",
+    "season": "2016/17",
+    "type": "away 2",
+    "manufacturer": "Macron",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "red/white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2016-17-away-2-kit-448377/"
+   },
+   "sources": [
+    "wy-fka-s-448377"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-180878",
+   "value": {
+    "name": "Wydad 2016/17 home",
+    "season": "2016/17",
+    "type": "home",
+    "manufacturer": "adidas",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "red/white",
+     "design": "half-and-half"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2016-17-home-kit-180878/"
+   },
+   "sources": [
+    "wy-fka-s-180878"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-450324",
+   "value": {
+    "name": "Wydad 2016/17 home 2",
+    "season": "2016/17",
+    "type": "home 2",
+    "manufacturer": "Macron",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "white/red/blue",
+     "design": "hoops"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2016-17-home-2-kit-450324/"
+   },
+   "sources": [
+    "wy-fka-s-450324"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-kit-2017-18-away",
+   "value": {
+    "name": "Wydad 2017/18 away",
+    "season": "2017/18",
+    "type": "away",
+    "manufacturer": "Macron",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "white/red",
+     "design": "gradient"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2017-18-away-kit-180872/"
+   },
+   "sources": [
+    "wy-fka-s-180872"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-kit-2017-18-home",
+   "value": {
+    "name": "Wydad 2017/18 home",
+    "season": "2017/18",
+    "type": "home",
+    "manufacturer": "Macron",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "red/white",
+     "design": "gradient"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2017-18-home-kit-180873/"
+   },
+   "sources": [
+    "wy-fka-s-180873"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-kit-2017-18-third",
+   "value": {
+    "name": "Wydad 2017/18 third",
+    "season": "2017/18",
+    "type": "third",
+    "manufacturer": "Macron",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "black/gray",
+     "design": "gradient"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2017-18-third-kit-180874/"
+   },
+   "sources": [
+    "wy-fka-s-180874"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-250188",
+   "value": {
+    "name": "Wydad 2018/19 away",
+    "season": "2018/19",
+    "type": "away",
+    "manufacturer": "Macron",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "white/red/gray",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2018-19-away-kit-250188/"
+   },
+   "sources": [
+    "wy-fka-s-250188"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-kit-2018-19-home",
+   "value": {
+    "name": "Wydad 2018/19 home",
+    "season": "2018/19",
+    "type": "home",
+    "manufacturer": "Macron",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "red/white/black",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2018-19-home-kit-195843/"
+   },
+   "sources": [
+    "wy-fka-s-195843"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-448382",
+   "value": {
+    "name": "Wydad 2018/19 home 2",
+    "season": "2018/19",
+    "type": "home 2",
+    "manufacturer": "Macron",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "red/white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2018-19-home-2-kit-448382/"
+   },
+   "sources": [
+    "wy-fka-s-448382"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-18544",
+   "value": {
+    "name": "Wydad 2019/20 away",
+    "season": "2019/20",
+    "type": "away",
+    "manufacturer": "Macron",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "red/white",
+     "design": "gradient"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2019-20-away-kit-18544/"
+   },
+   "sources": [
+    "wy-fka-s-18544"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-332189",
+   "value": {
+    "name": "Wydad 2019/20 away 2",
+    "season": "2019/20",
+    "type": "away 2",
+    "manufacturer": "Macron",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "white/gray",
+     "design": "chest band"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2019-20-away-2-kit-332189/"
+   },
+   "sources": [
+    "wy-fka-s-332189"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-18543",
+   "value": {
+    "name": "Wydad 2019/20 home",
+    "season": "2019/20",
+    "type": "home",
+    "manufacturer": "Macron",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "white/red",
+     "design": "gradient"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2019-20-home-kit-18543/"
+   },
+   "sources": [
+    "wy-fka-s-18543"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-332190",
+   "value": {
+    "name": "Wydad 2019/20 home 2",
+    "season": "2019/20",
+    "type": "home 2",
+    "manufacturer": "Macron",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "red/white",
+     "design": "chest band"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2019-20-home-2-kit-332190/"
+   },
+   "sources": [
+    "wy-fka-s-332190"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-18545",
+   "value": {
+    "name": "Wydad 2019/20 third",
+    "season": "2019/20",
+    "type": "third",
+    "manufacturer": "Macron",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "navy/red",
+     "design": "gradient"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2019-20-third-kit-18545/"
+   },
+   "sources": [
+    "wy-fka-s-18545"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-18389",
+   "value": {
+    "name": "Wydad 2020/21 away",
+    "season": "2020/21",
+    "type": "away",
+    "manufacturer": "Macron",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "white/gold/red",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2020-21-away-kit-18389/"
+   },
+   "sources": [
+    "wy-fka-s-18389"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-18388",
+   "value": {
+    "name": "Wydad 2020/21 home",
+    "season": "2020/21",
+    "type": "home",
+    "manufacturer": "Macron",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "red/white",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2020-21-home-kit-18388/"
+   },
+   "sources": [
+    "wy-fka-s-18388"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-18390",
+   "value": {
+    "name": "Wydad 2020/21 third",
+    "season": "2020/21",
+    "type": "third",
+    "manufacturer": "Macron",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "navy/red",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2020-21-third-kit-18390/"
+   },
+   "sources": [
+    "wy-fka-s-18390"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-448383",
+   "value": {
+    "name": "Wydad 2021/22 away",
+    "season": "2021/22",
+    "type": "away",
+    "manufacturer": "Macron",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "white/red",
+     "design": "chevron"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2021-22-away-kit-448383/"
+   },
+   "sources": [
+    "wy-fka-s-448383"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-79554",
+   "value": {
+    "name": "Wydad 2021/22 home",
+    "season": "2021/22",
+    "type": "home",
+    "manufacturer": "Macron",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "red/white",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2021-22-home-kit-79554/"
+   },
+   "sources": [
+    "wy-fka-s-79554"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-79556",
+   "value": {
+    "name": "Wydad 2021/22 third",
+    "season": "2021/22",
+    "type": "third",
+    "manufacturer": "Macron",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "white/red",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2021-22-third-kit-79556/"
+   },
+   "sources": [
+    "wy-fka-s-79556"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-113956",
+   "value": {
+    "name": "Wydad 2022 club world cup away",
+    "season": "2022",
+    "type": "club world cup away",
+    "manufacturer": "Macron",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "white/red/gray",
+     "design": "graphic"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2022-club-world-cup-away-kit-113956/"
+   },
+   "sources": [
+    "wy-fka-s-113956"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-113955",
+   "value": {
+    "name": "Wydad 2022 club world cup home",
+    "season": "2022",
+    "type": "club world cup home",
+    "manufacturer": "Macron",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "red/gold",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2022-club-world-cup-home-kit-113955/"
+   },
+   "sources": [
+    "wy-fka-s-113955"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-113957",
+   "value": {
+    "name": "Wydad 2022 club world cup third",
+    "season": "2022",
+    "type": "club world cup third",
+    "manufacturer": "Macron",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "black/gold",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2022-club-world-cup-third-kit-113957/"
+   },
+   "sources": [
+    "wy-fka-s-113957"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-kit-2022-23-away",
+   "value": {
+    "name": "Wydad 2022/23 away",
+    "season": "2022/23",
+    "type": "away",
+    "manufacturer": "Macron",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "white/red",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2022-23-away-kit-90866/"
+   },
+   "sources": [
+    "wy-fka-s-90866"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-kit-2022-23-home",
+   "value": {
+    "name": "Wydad 2022/23 home",
+    "season": "2022/23",
+    "type": "home",
+    "manufacturer": "Macron",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "red/white",
+     "design": "contrasting sleeves"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2022-23-home-kit-90865/"
+   },
+   "sources": [
+    "wy-fka-s-90865"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-kit-2022-23-third",
+   "value": {
+    "name": "Wydad 2022/23 third",
+    "season": "2022/23",
+    "type": "third",
+    "manufacturer": "Macron",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "black/white/red",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2022-23-third-kit-114654/"
+   },
+   "sources": [
+    "wy-fka-s-114654"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-184516",
+   "value": {
+    "name": "Wydad 2023/24 away",
+    "season": "2023/24",
+    "type": "away",
+    "manufacturer": "Macron",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "white/red",
+     "design": "graphic"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2023-24-away-kit-184516/"
+   },
+   "sources": [
+    "wy-fka-s-184516"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-184517",
+   "value": {
+    "name": "Wydad 2023/24 home",
+    "season": "2023/24",
+    "type": "home",
+    "manufacturer": "Macron",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "red/white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2023-24-home-kit-184517/"
+   },
+   "sources": [
+    "wy-fka-s-184517"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-184515",
+   "value": {
+    "name": "Wydad 2023/24 third",
+    "season": "2023/24",
+    "type": "third",
+    "manufacturer": "Macron",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "blue/red/white",
+     "design": "chest band"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2023-24-third-kit-184515/"
+   },
+   "sources": [
+    "wy-fka-s-184515"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-310921",
+   "value": {
+    "name": "Wydad 2024/25 away",
+    "season": "2024/25",
+    "type": "away",
+    "manufacturer": "Macron",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "white/red",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2024-25-away-kit-310921/"
+   },
+   "sources": [
+    "wy-fka-s-310921"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-314336",
+   "value": {
+    "name": "Wydad 2024/25 fifth",
+    "season": "2024/25",
+    "type": "fifth",
+    "manufacturer": "Macron",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "gray/red",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2024-25-fifth-kit-314336/"
+   },
+   "sources": [
+    "wy-fka-s-314336"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-247508",
+   "value": {
+    "name": "Wydad 2024/25 fourth",
+    "season": "2024/25",
+    "type": "fourth",
+    "manufacturer": "Macron",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "red/white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2024-25-fourth-kit-247508/"
+   },
+   "sources": [
+    "wy-fka-s-247508"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-289605",
+   "value": {
+    "name": "Wydad 2024/25 home",
+    "season": "2024/25",
+    "type": "home",
+    "manufacturer": "Macron",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "red/white",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2024-25-home-kit-289605/"
+   },
+   "sources": [
+    "wy-fka-s-289605"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-309290",
+   "value": {
+    "name": "Wydad 2024/25 third",
+    "season": "2024/25",
+    "type": "third",
+    "manufacturer": "Macron",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "blue/white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2024-25-third-kit-309290/"
+   },
+   "sources": [
+    "wy-fka-s-309290"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-382197",
+   "value": {
+    "name": "Wydad 2025 club world cup away",
+    "season": "2025",
+    "type": "club world cup away",
+    "manufacturer": "Kappa",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "blue/white/red",
+     "design": "graphic"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2025-club-world-cup-away-kit-382197/"
+   },
+   "sources": [
+    "wy-fka-s-382197"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-377224",
+   "value": {
+    "name": "Wydad 2025 club world cup home",
+    "season": "2025",
+    "type": "club world cup home",
+    "manufacturer": "Kappa",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "red/white",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2025-club-world-cup-home-kit-377224/"
+   },
+   "sources": [
+    "wy-fka-s-377224"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-422938",
+   "value": {
+    "name": "Wydad 2025/26 away",
+    "season": "2025/26",
+    "type": "away",
+    "manufacturer": "Kappa",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "white/red/gold",
+     "design": "sash"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2025-26-away-kit-422938/"
+   },
+   "sources": [
+    "wy-fka-s-422938"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-378251",
+   "value": {
+    "name": "Wydad 2025/26 away 2",
+    "season": "2025/26",
+    "type": "away 2",
+    "manufacturer": "Kappa",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "off-white/claret",
+     "design": "graphic"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2025-26-away-2-kit-378251/"
+   },
+   "sources": [
+    "wy-fka-s-378251"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-kit-2025-26-home",
+   "value": {
+    "name": "Wydad 2025/26 home",
+    "season": "2025/26",
+    "type": "home",
+    "manufacturer": "Kappa",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "red/white/gold",
+     "design": "sash"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2025-26-home-kit-422939/"
+   },
+   "sources": [
+    "wy-fka-s-422939"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-409485",
+   "value": {
+    "name": "Wydad 2025/26 home 2",
+    "season": "2025/26",
+    "type": "home 2",
+    "manufacturer": "Kappa",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "red/white/gold",
+     "design": "hoops"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2025-26-home-2-kit-409485/"
+   },
+   "sources": [
+    "wy-fka-s-409485"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-528712",
+   "value": {
+    "name": "Wydad 2026/27 away",
+    "season": "2026/27",
+    "type": "away",
+    "manufacturer": "Kappa",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "white/red/gray",
+     "design": "graphic"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2026-27-away-kit-528712/"
+   },
+   "sources": [
+    "wy-fka-s-528712"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-525393",
+   "value": {
+    "name": "Wydad 2026/27 home",
+    "season": "2026/27",
+    "type": "home",
+    "manufacturer": "Kappa",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "red/white",
+     "design": "graphic"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2026-27-home-kit-525393/"
+   },
+   "sources": [
+    "wy-fka-s-525393"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "wy-fka-536313",
+   "value": {
+    "name": "Wydad 2026/27 third",
+    "season": "2026/27",
+    "type": "third",
+    "manufacturer": "Kappa",
+    "sponsor": "Ingelec",
+    "construction": {
+     "colors": "black/white/gray",
+     "design": "graphic"
+    },
+    "reference": "https://www.footballkitarchive.com/wydad-athletic-club-2026-27-third-kit-536313/"
+   },
+   "sources": [
+    "wy-fka-s-536313"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  }
+ ],
+ "skipped": []
+}

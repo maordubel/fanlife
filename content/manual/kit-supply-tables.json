@@ -1,0 +1,1327 @@
+{
+ "note": "Kit manufacturer and shirt sponsor by period, read from each club's Wikipedia table (English; Hebrew for Hapoel Petah Tikva, names transliterated) 'Kit manufacturers and shirt sponsors' on 28.11.2026 (scripts/kits/fill-from-supply-table.py). Used ONLY to fill a kit that names no maker or no sponsor; it never overwrites a kit's own record. A period 'A–B' covers the seasons A/A+1 … (B-1)/B; an open period 'A–' covers A/A+1 only; single years and rows naming two sponsors at once are not used for that field; seasons two rows disagree on are left empty.",
+ "clubs": {
+  "fenerbahce": {
+   "url": "https://en.wikipedia.org/wiki/Fenerbah%C3%A7e_S.K._(football)",
+   "rows": [
+    [
+     "1977–1978",
+     "Admiral",
+     "Pereja / Şekerbank"
+    ],
+    [
+     "1978–1980",
+     "—",
+     "—"
+    ],
+    [
+     "1980–1982",
+     "—",
+     "Banker Kastelli"
+    ],
+    [
+     "1982–1983",
+     "—",
+     "Hisar Bank"
+    ],
+    [
+     "1983–1984",
+     "—",
+     "İstanbul Bankası"
+    ],
+    [
+     "1984–1985",
+     "adidas",
+     "TürkBank"
+    ],
+    [
+     "1985–1987",
+     "Güner",
+     "TürkBank"
+    ],
+    [
+     "1987–1988",
+     "Güner",
+     "Tamek"
+    ],
+    [
+     "1988–1989",
+     "adidas",
+     "Emlak Bankası"
+    ],
+    [
+     "1989–1996",
+     "adidas",
+     "Emlak Bankası"
+    ],
+    [
+     "1996–1997",
+     "adidas",
+     "VakıfBank"
+    ],
+    [
+     "1997–1998",
+     "adidas",
+     "Emlak Bankası"
+    ],
+    [
+     "1998–1999",
+     "adidas",
+     "Rifle / Proton 5x5"
+    ],
+    [
+     "1999–2000",
+     "adidas",
+     "Proton 5x5"
+    ],
+    [
+     "2000–2001",
+     "Fenerium",
+     "Telsim"
+    ],
+    [
+     "2001–2004",
+     "Fenerium",
+     "Aria"
+    ],
+    [
+     "2004–2012",
+     "adidas",
+     "Avea"
+    ],
+    [
+     "2012–2014",
+     "adidas",
+     "Türk Telekom"
+    ],
+    [
+     "2014–2015",
+     "adidas",
+     "—"
+    ],
+    [
+     "2015–2016",
+     "adidas",
+     "Yandex"
+    ],
+    [
+     "2016–2017",
+     "adidas",
+     "Nesine.com"
+    ],
+    [
+     "2017–2018",
+     "adidas",
+     "Acıbadem"
+    ],
+    [
+     "2018–2021",
+     "adidas",
+     "Avis"
+    ],
+    [
+     "2021–2023",
+     "Puma",
+     "Avis"
+    ],
+    [
+     "2023–2025",
+     "Puma",
+     "Otokoç"
+    ],
+    [
+     "2025–",
+     "adidas",
+     "Otokoç"
+    ]
+   ]
+  },
+  "partizan-belgrade": {
+   "url": "https://en.wikipedia.org/wiki/FK_Partizan",
+   "rows": [
+    [
+     "1978–1982",
+     "Sport",
+     "—"
+    ],
+    [
+     "1982–1983",
+     "adidas",
+     "Fiat"
+    ],
+    [
+     "1983–1985",
+     "adidas",
+     "Rubin"
+    ],
+    [
+     "1986–1987",
+     "adidas",
+     "Iskra Delta"
+    ],
+    [
+     "1989–1990",
+     "adidas",
+     "Beko"
+    ],
+    [
+     "1990–1992",
+     "Vocado",
+     "Aiwa"
+    ],
+    [
+     "1992–1993",
+     "Admiral",
+     "—"
+    ],
+    [
+     "1993–1994",
+     "Admiral",
+     "GOMA"
+    ],
+    [
+     "1994–1996",
+     "ASICS",
+     "GOMA"
+    ],
+    [
+     "1996–1998",
+     "Nike",
+     "OKI"
+    ],
+    [
+     "1998–2000",
+     "Nike",
+     "Peugeot"
+    ],
+    [
+     "2000–2003",
+     "Puma",
+     "Peugeot"
+    ],
+    [
+     "2003–2004",
+     "Kappa",
+     "Superfund"
+    ],
+    [
+     "2004–2006",
+     "Kappa",
+     "Imlek"
+    ],
+    [
+     "2006–2009",
+     "Kappa",
+     "Volkswagen"
+    ],
+    [
+     "2009–2010",
+     "Kappa",
+     "MSI"
+    ],
+    [
+     "2010–2011",
+     "adidas",
+     "EPS"
+    ],
+    [
+     "2011–2012",
+     "adidas",
+     "—"
+    ],
+    [
+     "2012–2015",
+     "adidas",
+     "Lav pivo"
+    ],
+    [
+     "2015–2016",
+     "adidas",
+     "mts"
+    ],
+    [
+     "2016–2023",
+     "Nike",
+     "mts"
+    ],
+    [
+     "2023–2024",
+     "Puma",
+     "mts"
+    ],
+    [
+     "2024–",
+     "Puma",
+     "MaxBet"
+    ]
+   ]
+  },
+  "raja-casablanca": {
+   "url": "https://en.wikipedia.org/wiki/Raja_CA",
+   "rows": [
+    [
+     "1974–1975",
+     "Le Coq Sportif",
+     "—"
+    ],
+    [
+     "1976–1981",
+     "adidas",
+     "—"
+    ],
+    [
+     "1982–1983",
+     "adidas",
+     "—"
+    ],
+    [
+     "1983–1984",
+     "Puma",
+     "—"
+    ],
+    [
+     "1984–1986",
+     "adidas",
+     "—"
+    ],
+    [
+     "1986–1987",
+     "adidas",
+     "General Tire"
+    ],
+    [
+     "1987–1988",
+     "adidas",
+     "Chimicolor"
+    ],
+    [
+     "1988–1989",
+     "—",
+     "BMAO (ODEP)"
+    ],
+    [
+     "1989–1992",
+     "adidas",
+     "BMAO (ODEP)"
+    ],
+    [
+     "1992–1995",
+     "Belgoma",
+     "BMAO (ODEP)"
+    ],
+    [
+     "1995–1996",
+     "Belgoma",
+     "Danone"
+    ],
+    [
+     "1996–1997",
+     "Umbro",
+     "Danone"
+    ],
+    [
+     "1998–1999",
+     "Umbro",
+     "Asta Tube & Profil"
+    ],
+    [
+     "1999–2000",
+     "adidas",
+     "—"
+    ],
+    [
+     "2000–2001",
+     "Hummel",
+     "—"
+    ],
+    [
+     "2001–2003",
+     "adidas",
+     "—"
+    ],
+    [
+     "2003–2007",
+     "Kappa",
+     "Siera"
+    ],
+    [
+     "2007–2012",
+     "Lotto",
+     "Siera"
+    ],
+    [
+     "2012–2013",
+     "Lotto",
+     "Siera"
+    ],
+    [
+     "2013–2014",
+     "adidas",
+     "Siera"
+    ],
+    [
+     "2014–2017",
+     "adidas",
+     "Siera"
+    ],
+    [
+     "2017–2018",
+     "Legea",
+     "Siera"
+    ],
+    [
+     "2020–2021",
+     "Legea",
+     "OLA Energy"
+    ],
+    [
+     "2021–2022",
+     "Kappa",
+     "OLA Energy"
+    ],
+    [
+     "2022–2023",
+     "One All Sports",
+     "1xBet"
+    ],
+    [
+     "2023–2025",
+     "Umbro",
+     "1xBet"
+    ],
+    [
+     "2025–",
+     "Umbro",
+     "Changan"
+    ]
+   ]
+  },
+  "al-ahly": {
+   "url": "https://en.wikipedia.org/wiki/Al_Ahly_SC",
+   "rows": [
+    [
+     "1978–1979",
+     "Umbro",
+     "Mansour Group"
+    ],
+    [
+     "1979–1980",
+     "Umbro",
+     "Old Spice"
+    ],
+    [
+     "1980–1983",
+     "Puma",
+     "Helwan For Import & Export"
+    ],
+    [
+     "1983–1989",
+     "Puma",
+     "Coca-Cola"
+    ],
+    [
+     "1989–1993",
+     "Umbro",
+     "Coca-Cola"
+    ],
+    [
+     "1993–2000",
+     "adidas",
+     "Coca-Cola"
+    ],
+    [
+     "2000–2001",
+     "Nike",
+     "Coca-Cola"
+    ],
+    [
+     "2002–2009",
+     "Puma",
+     "Vodafone"
+    ],
+    [
+     "2009–2011",
+     "adidas",
+     "Vodafone"
+    ],
+    [
+     "2011–2014",
+     "adidas",
+     "Etisalat"
+    ],
+    [
+     "2014–2015",
+     "Sporta",
+     "Etisalat"
+    ],
+    [
+     "2015–2018",
+     "Sporta",
+     "Vodafone"
+    ],
+    [
+     "2018–2022",
+     "Umbro",
+     "WE"
+    ],
+    [
+     "2022–",
+     "adidas",
+     "e&"
+    ]
+   ]
+  },
+  "maccabi-haifa": {
+   "url": "https://en.wikipedia.org/wiki/Maccabi_Haifa_F.C.",
+   "rows": [
+    [
+     "1977–1980",
+     "adidas",
+     "Peleg TV"
+    ],
+    [
+     "1980–1982",
+     "adidas",
+     "Alfa Romeo"
+    ],
+    [
+     "1982–1984",
+     "Umbro",
+     "Zechariah Drucker"
+    ],
+    [
+     "1984–1992",
+     "adidas",
+     "Volvo"
+    ],
+    [
+     "1992–1993",
+     "Lotto",
+     "Volvo"
+    ],
+    [
+     "1993–1996",
+     "Lotto",
+     "Isracard"
+    ],
+    [
+     "1996–1998",
+     "Nike",
+     "Volvo"
+    ],
+    [
+     "1998–2002",
+     "Lotto",
+     "Volvo"
+    ],
+    [
+     "2002–2004",
+     "Lotto",
+     "Honda"
+    ],
+    [
+     "2004–2007",
+     "Puma",
+     "Honda"
+    ],
+    [
+     "2007–2011",
+     "Lotto",
+     "Honda"
+    ],
+    [
+     "2011–2018",
+     "Nike",
+     "Honda"
+    ],
+    [
+     "2018–2023",
+     "Nike",
+     "Volvo"
+    ],
+    [
+     "2023–",
+     "adidas",
+     "Volvo"
+    ]
+   ]
+  },
+  "aek-athens": {
+   "url": "https://en.wikipedia.org/wiki/AEK_Athens_F.C.",
+   "rows": [
+    [
+     "1974–1975",
+     "adidas",
+     "—"
+    ],
+    [
+     "1975–1976",
+     "Puma",
+     "—"
+    ],
+    [
+     "1976–1982",
+     "adidas",
+     "—"
+    ],
+    [
+     "1982–1983",
+     "adidas",
+     "Citizen"
+    ],
+    [
+     "1983–1985",
+     "Zita Hellas",
+     "Nissan"
+    ],
+    [
+     "1985–1989",
+     "Zita Hellas",
+     "Ethniki Asfalistiki"
+    ],
+    [
+     "1989–1993",
+     "Diadora",
+     "Ethniki Asfalistiki"
+    ],
+    [
+     "1993–1995",
+     "Basic",
+     "Phoenix Asfaleies"
+    ],
+    [
+     "1995–1996",
+     "Kappa",
+     "Ethniki Asfalistiki"
+    ],
+    [
+     "1996–1998",
+     "Kappa",
+     "General Bank of Greece"
+    ],
+    [
+     "1999–2000",
+     "Kappa",
+     "Marfin Investment Group"
+    ],
+    [
+     "2000–2001",
+     "Nike",
+     "Marfin Investment Group"
+    ],
+    [
+     "2001–2002",
+     "Nike",
+     "Alpha Digital"
+    ],
+    [
+     "2002–2004",
+     "Nike",
+     "Piraeus Bank"
+    ],
+    [
+     "2005–2006",
+     "adidas",
+     "TIM"
+    ],
+    [
+     "2006–2007",
+     "adidas",
+     "LG"
+    ],
+    [
+     "2007–2009",
+     "Puma",
+     "LG"
+    ],
+    [
+     "2009–2010",
+     "Puma",
+     "Diners Club"
+    ],
+    [
+     "2010–2013",
+     "Puma",
+     "Kino"
+    ],
+    [
+     "2013–2014",
+     "Puma",
+     "Tzoker"
+    ],
+    [
+     "2014–2015",
+     "Puma",
+     "Jeep"
+    ],
+    [
+     "2015–2018",
+     "Nike",
+     "Pame Stoixima"
+    ],
+    [
+     "2018–2021",
+     "Capelli",
+     "Pame Stoixima"
+    ],
+    [
+     "2021–2026",
+     "Nike",
+     "Pame Stoixima"
+    ],
+    [
+     "2026–",
+     "adidas",
+     "Pame Stoixima"
+    ]
+   ]
+  },
+  "celtic": {
+   "url": "https://en.wikipedia.org/wiki/Celtic_F.C.",
+   "rows": [
+    [
+     "1936–1984",
+     "Umbro",
+     "—"
+    ],
+    [
+     "1984–1991",
+     "Umbro",
+     "CR Smith"
+    ],
+    [
+     "1991–1992",
+     "Umbro",
+     "Peoples Ford"
+    ],
+    [
+     "1992–1993",
+     "Umbro",
+     "—"
+    ],
+    [
+     "1993–1997",
+     "Umbro",
+     "CR Smith"
+    ],
+    [
+     "1997–1999",
+     "Umbro",
+     "Umbro"
+    ],
+    [
+     "1999–2003",
+     "Umbro",
+     "NTL"
+    ],
+    [
+     "2003–2005",
+     "Umbro",
+     "Carling"
+    ],
+    [
+     "2005–2010",
+     "Nike",
+     "Carling"
+    ],
+    [
+     "2010–2013",
+     "Nike",
+     "Tennents"
+    ],
+    [
+     "2013–2015",
+     "Nike",
+     "Magners"
+    ],
+    [
+     "2015–2016",
+     "New Balance",
+     "Magners"
+    ],
+    [
+     "2016–2020",
+     "New Balance",
+     "Dafabet"
+    ],
+    [
+     "2020–2025",
+     "adidas",
+     "Dafabet"
+    ],
+    [
+     "2025–",
+     "adidas",
+     "Dafabet"
+    ]
+   ]
+  },
+  "olympiacos": {
+   "url": "https://en.wikipedia.org/wiki/Olympiacos_F.C.",
+   "rows": [
+    [
+     "1980–1982",
+     "ASICS Tiger",
+     "—"
+    ],
+    [
+     "1982–1984",
+     "ASICS Tiger",
+     "Fiat"
+    ],
+    [
+     "1984–1985",
+     "ASICS Tiger",
+     "Travel Plan"
+    ],
+    [
+     "1985–1988",
+     "Puma",
+     "Citizen"
+    ],
+    [
+     "1989–1990",
+     "Puma",
+     "—"
+    ],
+    [
+     "1990–1992",
+     "Puma",
+     "Diana"
+    ],
+    [
+     "1992–1993",
+     "Umbro",
+     "Diana"
+    ],
+    [
+     "1993–1994",
+     "Lotto",
+     "Diana"
+    ],
+    [
+     "1994–1995",
+     "adidas",
+     "Ethnokarta MasterCard"
+    ],
+    [
+     "1995–1997",
+     "Puma",
+     "Ethnokarta MasterCard"
+    ],
+    [
+     "1997–2000",
+     "Puma",
+     "Aspis Bank"
+    ],
+    [
+     "2000–2005",
+     "Umbro",
+     "Siemens Mobile"
+    ],
+    [
+     "2005–2006",
+     "Puma",
+     "Siemens"
+    ],
+    [
+     "2006–2009",
+     "Puma",
+     "Vodafone"
+    ],
+    [
+     "2009–2010",
+     "Puma",
+     "Citibank"
+    ],
+    [
+     "2010–2013",
+     "Puma",
+     "Pame Stoixima"
+    ],
+    [
+     "2013–2015",
+     "Puma",
+     "UNICEF"
+    ],
+    [
+     "2015–",
+     "adidas",
+     "Stoiximan"
+    ]
+   ]
+  },
+  "panathinaikos": {
+   "url": "https://en.wikipedia.org/wiki/Panathinaikos_F.C.",
+   "rows": [
+    [
+     "1979–1980",
+     "adidas",
+     "—"
+    ],
+    [
+     "1980–1981",
+     "ASICS Tiger",
+     "—"
+    ],
+    [
+     "1981–1982",
+     "Admiral",
+     "—"
+    ],
+    [
+     "1982–1983",
+     "ASICS Tiger",
+     "—"
+    ],
+    [
+     "1983–1985",
+     "ASICS Tiger",
+     "Citroën"
+    ],
+    [
+     "1986–1987",
+     "ASICS Tiger",
+     "Interamerican"
+    ],
+    [
+     "1988–1993",
+     "ASICS",
+     "Interamerican"
+    ],
+    [
+     "1993–1995",
+     "Kappa",
+     "Interamerican"
+    ],
+    [
+     "1995–1997",
+     "adidas",
+     "Interamerican"
+    ],
+    [
+     "1997–1999",
+     "adidas",
+     "—"
+    ],
+    [
+     "1999–2000",
+     "adidas",
+     "Motor Oil Hellas"
+    ],
+    [
+     "2000–2001",
+     "adidas",
+     "Piraeus Bank"
+    ],
+    [
+     "2001–2004",
+     "adidas",
+     "OTE"
+    ],
+    [
+     "2004–2011",
+     "adidas",
+     "Cosmote"
+    ],
+    [
+     "2011–2014",
+     "adidas",
+     "OPAP"
+    ],
+    [
+     "2014–2015",
+     "adidas",
+     "Pame Stoixima"
+    ],
+    [
+     "2015–2017",
+     "Puma",
+     "Pame Stoixima"
+    ],
+    [
+     "2017–2019",
+     "Nike",
+     "Pame Stoixima"
+    ],
+    [
+     "2019–2022",
+     "Kappa",
+     "Pame Stoixima"
+    ],
+    [
+     "2022–2023",
+     "Kappa",
+     "Stoiximan"
+    ],
+    [
+     "2023–2025",
+     "adidas",
+     "Stoiximan"
+    ],
+    [
+     "2025–2026",
+     "adidas",
+     "A Little Shelter"
+    ],
+    [
+     "2026–",
+     "adidas",
+     "Superbet"
+    ]
+   ]
+  },
+  "atalanta": {
+   "url": "https://en.wikipedia.org/wiki/Atalanta_BC",
+   "rows": [
+    [
+     "1980–1981",
+     "Le Coq Sportif",
+     "—"
+    ],
+    [
+     "1981–1982",
+     "Puma",
+     "—"
+    ],
+    [
+     "1982–1984",
+     "Puma",
+     "Sit-In"
+    ],
+    [
+     "1984–1986",
+     "NR",
+     "Sit-In"
+    ],
+    [
+     "1986–1987",
+     "N2",
+     "Sit-In"
+    ],
+    [
+     "1987–1989",
+     "Latas",
+     "Sit-In"
+    ],
+    [
+     "1989–1991",
+     "NR",
+     "Tamoil"
+    ],
+    [
+     "1991–1994",
+     "Lotto",
+     "Tamoil"
+    ],
+    [
+     "1994–1995",
+     "Asics",
+     "Tamoil"
+    ],
+    [
+     "1995–2000",
+     "Asics",
+     "Somet"
+    ],
+    [
+     "2000–2002",
+     "Asics",
+     "Ortobell"
+    ],
+    [
+     "2002–2005",
+     "Asics",
+     "Promatech"
+    ],
+    [
+     "2005–2007",
+     "Asics",
+     "Sit-In Sport"
+    ],
+    [
+     "2007–2010",
+     "Erreà",
+     "Sit-In Sport"
+    ],
+    [
+     "2010–2014",
+     "Erreà",
+     "AXA"
+    ],
+    [
+     "2014–2016",
+     "Nike",
+     "SuisseGas"
+    ],
+    [
+     "2017–2018",
+     "Joma",
+     "Veratour"
+    ],
+    [
+     "2018–2020",
+     "Joma",
+     "Radici Group"
+    ],
+    [
+     "2020–2023",
+     "Joma",
+     "Plus500"
+    ],
+    [
+     "2024–2025",
+     "Joma",
+     "Lete"
+    ],
+    [
+     "2025–2026",
+     "New Balance",
+     "Lete"
+    ]
+   ]
+  },
+  "hapoel-petah-tikva": {
+   "url": "https://he.wikipedia.org/wiki/%D7%94%D7%A4%D7%95%D7%A2%D7%9C_%D7%A4%D7%AA%D7%97_%D7%AA%D7%A7%D7%95%D7%95%D7%94_(%D7%9B%D7%93%D7%95%D7%A8%D7%92%D7%9C)",
+   "language": "he",
+   "rows": [
+    [
+     "1979-1982",
+     "—",
+     "Avraham Gindi"
+    ],
+    [
+     "1982-1983",
+     "—",
+     "Graetz"
+    ],
+    [
+     "1983-1984",
+     "—",
+     "AEG"
+    ],
+    [
+     "1985-1986",
+     "—",
+     "Musach HaSadna"
+    ],
+    [
+     "1986-1987",
+     "—",
+     "Ashdar"
+    ],
+    [
+     "1987-1988",
+     "—",
+     "Volta"
+    ],
+    [
+     "1988-1989",
+     "—",
+     "Liraz"
+    ],
+    [
+     "1989-1990",
+     "—",
+     "Salon Tokyo"
+    ],
+    [
+     "1990-1992",
+     "—",
+     "ITT Nokia"
+    ],
+    [
+     "1992-1993",
+     "—",
+     "Merlaz"
+    ],
+    [
+     "1993-1994",
+     "—",
+     "Bank Leumi Mortgages"
+    ],
+    [
+     "1996-1997",
+     "Umbro",
+     "Shlomo Insurance"
+    ],
+    [
+     "1997-2000",
+     "—",
+     "Tnuva"
+    ],
+    [
+     "2000-2001",
+     "—",
+     "Samsung"
+    ],
+    [
+     "2001-2003",
+     "—",
+     "Xerox"
+    ],
+    [
+     "2003-2004",
+     "—",
+     "Shlomo Insurance"
+    ],
+    [
+     "2004-2009",
+     "—",
+     "MAN"
+    ],
+    [
+     "2010-2011",
+     "—",
+     "Deal Tov"
+    ],
+    [
+     "2010-2012",
+     "—",
+     "MAN"
+    ],
+    [
+     "2012-2013",
+     "—",
+     "BLU"
+    ],
+    [
+     "2014-2019",
+     "—",
+     "Deal Tov"
+    ],
+    [
+     "2019-2021",
+     "—",
+     "Mangrove"
+    ],
+    [
+     "2021-2022",
+     "Lotto",
+     "Darkim Yesharot"
+    ],
+    [
+     "2023-",
+     "Lotto",
+     "Mivne Nadlan"
+    ]
+   ]
+  },
+  "st-pauli": {
+   "url": "https://de.wikipedia.org/wiki/FC_St._Pauli",
+   "language": "de",
+   "rows": [
+    [
+     "1984–1991",
+     "Puma",
+     "—"
+    ],
+    [
+     "1991–1992",
+     "Diadora",
+     "—"
+    ],
+    [
+     "1992–1994",
+     "Patrick",
+     "—"
+    ],
+    [
+     "1994–1997",
+     "Reusch",
+     "—"
+    ],
+    [
+     "1997–2000",
+     "Puma",
+     "—"
+    ],
+    [
+     "2000–2003",
+     "Kappa",
+     "—"
+    ],
+    [
+     "2003–2005",
+     "Stanno",
+     "—"
+    ],
+    [
+     "2005–2014",
+     "Do You Football",
+     "—"
+    ],
+    [
+     "2014–2016",
+     "Hummel",
+     "—"
+    ],
+    [
+     "2016–2021",
+     "Under Armour",
+     "—"
+    ],
+    [
+     "2021–2024",
+     "DIIY",
+     "—"
+    ],
+    [
+     "2024–",
+     "Puma",
+     "—"
+    ],
+    [
+     "1983–1995",
+     "—",
+     "Deutscher Ring"
+    ],
+    [
+     "1995–1997",
+     "—",
+     "Böklunder"
+    ],
+    [
+     "1997–2000",
+     "—",
+     "Jack Daniel's"
+    ],
+    [
+     "2001–2002",
+     "—",
+     "Securvita"
+    ],
+    [
+     "2003–2006",
+     "—",
+     "Mobilcom"
+    ],
+    [
+     "2006–2009",
+     "—",
+     "Congstar"
+    ],
+    [
+     "2009–2010",
+     "—",
+     "Dacia"
+    ],
+    [
+     "2010–2013",
+     "—",
+     "Deutsche Fernsehlotterie"
+    ],
+    [
+     "2013–2014",
+     "—",
+     "Relentless"
+    ],
+    [
+     "2014–2028",
+     "—",
+     "Congstar"
+    ]
+   ]
+  }
+ }
+}

@@ -63,8 +63,10 @@ describe('Original, source-backed club trivia',()=>{
 // fact-unique round below. A club that loses those topics again belongs back in this set.
 // 24.11.2026 — Partizan was wired by hand on 23.11.2026: its bank cannot yet fill a verified Standard round (TRIVIA_DECK_UNVERIFIED),
 // so Standard stays shut by name and the History round opens instead. Fenerbahce's bank already fills one.
-const STANDARD_NOT_YET=new Set<string>(['partizan-belgrade'])
-for(const club of ['raja-casablanca','wydad-casablanca','al-ahly'])it(`${club}: the research wave opened Standard — a full, fact-unique round`,()=>{
+// 29.11.2026 — the kit archive completion (159 Partizan kits with makers and sponsors) gave Partizan the topics: Standard opens and is held
+// to a full, fact-unique round below.
+const STANDARD_NOT_YET=new Set<string>([])
+for(const club of ['raja-casablanca','wydad-casablanca','al-ahly','partizan-belgrade'])it(`${club}: the research wave opened Standard — a full, fact-unique round`,()=>{
   const bank=banks.get(club)!
   for(let seed=1;seed<=12;seed++){
    const s=dealMode(bank,{mode:'standard'},seed,0);if('blocked' in s)throw new Error(JSON.stringify(s))

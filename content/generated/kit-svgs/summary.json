@@ -54,9 +54,9 @@
   "noColour": 0
  },
  "hapoel-petah-tikva": {
-  "drawn": 84,
+  "drawn": 93,
   "fromArchive": 6,
-  "fromPack": 78,
+  "fromPack": 87,
   "noColour": 0
  },
  "zrinjski-mostar": {
@@ -72,21 +72,21 @@
   "noColour": 3
  },
  "wydad-casablanca": {
-  "drawn": 74,
+  "drawn": 103,
   "fromArchive": 0,
-  "fromPack": 74,
-  "noColour": 2
+  "fromPack": 103,
+  "noColour": 1
  },
  "fenerbahce": {
-  "drawn": 53,
+  "drawn": 205,
   "fromArchive": 53,
-  "fromPack": 0,
-  "noColour": 110
+  "fromPack": 152,
+  "noColour": 60
  },
  "partizan-belgrade": {
-  "drawn": 36,
+  "drawn": 158,
   "fromArchive": 36,
-  "fromPack": 0,
-  "noColour": 22
+  "fromPack": 122,
+  "noColour": 0
  }
 }

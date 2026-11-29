@@ -1,0 +1,5484 @@
+{
+ "schemaVersion": 1,
+ "clubId": "partizan-belgrade",
+ "contentLocale": "en",
+ "note": "Kit archive completion (2026-11-28): every outfield kit Football Kit Archive lists for the club. Same season and type as a pack kit → fills that kit's missing colours, maker and sponsor (same id); otherwise a new kit. Goalkeeper, pre-season and training shirts left out.",
+ "sources": [
+  {
+   "id": "pz-fka-s-190834",
+   "title": "Partizan 1945/47 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-1945-47-home-kit-190834/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-296569",
+   "title": "Partizan 1946/47 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-1946-47-away-kit-296569/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-190833",
+   "title": "Partizan 1947/48 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-1947-48-home-kit-190833/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-190832",
+   "title": "Partizan 1948/49 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-1948-49-home-kit-190832/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-190831",
+   "title": "Partizan 1949/51 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-1949-51-home-kit-190831/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-190830",
+   "title": "Partizan 1951/52 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-1951-52-home-kit-190830/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-190829",
+   "title": "Partizan 1952/53 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-1952-53-home-kit-190829/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-190825",
+   "title": "Partizan 1952/53 third kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-1952-53-third-kit-190825/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-296546",
+   "title": "Partizan 1953/54 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-1953-54-away-kit-296546/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-190828",
+   "title": "Partizan 1953/54 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-1953-54-home-kit-190828/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-190826",
+   "title": "Partizan 1954/55 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-1954-55-home-kit-190826/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-190824",
+   "title": "Partizan 1954/57 third kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-1954-57-third-kit-190824/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-190827",
+   "title": "Partizan 1954/58 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-1954-58-away-kit-190827/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-190823",
+   "title": "Partizan 1954/58 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-1954-58-home-kit-190823/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-190822",
+   "title": "Partizan 1958/63 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-1958-63-home-kit-190822/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-190820",
+   "title": "Partizan 1959/60 third kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-1959-60-third-kit-190820/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-190821",
+   "title": "Partizan 1959/64 home 2 kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-1959-64-home-2-kit-190821/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-190818",
+   "title": "Partizan 1963/68 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-1963-68-away-kit-190818/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-190819",
+   "title": "Partizan 1963/68 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-1963-68-home-kit-190819/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-190817",
+   "title": "Partizan 1967/70 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-1967-70-away-kit-190817/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-190816",
+   "title": "Partizan 1968/71 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-1968-71-home-kit-190816/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-208368",
+   "title": "Partizan 1970 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-1970-home-kit-208368/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-190813",
+   "title": "Partizan 1970/71 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-1970-71-away-kit-190813/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-252466",
+   "title": "Partizan 1970/71 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-1970-71-home-kit-252466/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-190815",
+   "title": "Partizan 1970/71 home 2 kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-1970-71-home-2-kit-190815/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-190814",
+   "title": "Partizan 1970/71 third kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-1970-71-third-kit-190814/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-190811",
+   "title": "Partizan 1971/72 away 2 kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-1971-72-away-2-kit-190811/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-190812",
+   "title": "Partizan 1971/72 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-1971-72-home-kit-190812/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-190810",
+   "title": "Partizan 1972/73 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-1972-73-home-kit-190810/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-190809",
+   "title": "Partizan 1972/73 home 2 kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-1972-73-home-2-kit-190809/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-190808",
+   "title": "Partizan 1973/74 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-1973-74-home-kit-190808/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-190806",
+   "title": "Partizan 1974/75 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-1974-75-away-kit-190806/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-190807",
+   "title": "Partizan 1974/75 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-1974-75-home-kit-190807/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-190805",
+   "title": "Partizan 1974/76 away 2 kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-1974-76-away-2-kit-190805/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-282356",
+   "title": "Partizan 1975/76 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-1975-76-home-kit-282356/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-190803",
+   "title": "Partizan 1976/77 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-1976-77-home-kit-190803/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-190804",
+   "title": "Partizan 1976/78 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-1976-78-away-kit-190804/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-190802",
+   "title": "Partizan 1977/78 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-1977-78-home-kit-190802/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-190800",
+   "title": "Partizan 1978/79 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-1978-79-away-kit-190800/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-190801",
+   "title": "Partizan 1978/79 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-1978-79-home-kit-190801/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-190799",
+   "title": "Partizan 1979/83 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-1979-83-home-kit-190799/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-208367",
+   "title": "Partizan 1980 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-1980-home-kit-208367/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-208357",
+   "title": "Partizan 1982 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-1982-home-kit-208357/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-190795",
+   "title": "Partizan 1982/83 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-1982-83-away-kit-190795/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-190798",
+   "title": "Partizan 1982/83 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-1982-83-away-kit-190798/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-190797",
+   "title": "Partizan 1982/83 fourth kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-1982-83-fourth-kit-190797/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-190794",
+   "title": "Partizan 1982/83 third kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-1982-83-third-kit-190794/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-190796",
+   "title": "Partizan 1982/85 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-1982-85-home-kit-190796/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-190793",
+   "title": "Partizan 1985/86 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-1985-86-home-kit-190793/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-190792",
+   "title": "Partizan 1986/87 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-1986-87-home-kit-190792/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-190791",
+   "title": "Partizan 1987/89 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-1987-89-home-kit-190791/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-317492",
+   "title": "Partizan 1988/89 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-1988-89-away-kit-317492/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-190789",
+   "title": "Partizan 1989/90 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-1989-90-away-kit-190789/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-190790",
+   "title": "Partizan 1989/90 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-1989-90-home-kit-190790/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-498565",
+   "title": "Partizan 1990/91 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-1990-91-away-kit-498565/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-190788",
+   "title": "Partizan 1990/91 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-1990-91-home-kit-190788/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-190786",
+   "title": "Partizan 1991/92 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-1991-92-away-kit-190786/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-190787",
+   "title": "Partizan 1991/92 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-1991-92-home-kit-190787/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-190784",
+   "title": "Partizan 1992/93 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-1992-93-home-kit-190784/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-190785",
+   "title": "Partizan 1992/93 home 2 kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-1992-93-home-2-kit-190785/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-190783",
+   "title": "Partizan 1993/94 home 2 kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-1993-94-home-2-kit-190783/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-190781",
+   "title": "Partizan 1994/96 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-1994-96-away-kit-190781/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-190782",
+   "title": "Partizan 1994/96 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-1994-96-home-kit-190782/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-190780",
+   "title": "Partizan 1996/97 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-1996-97-home-kit-190780/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-252486",
+   "title": "Partizan 1997/98 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-1997-98-home-kit-252486/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-190779",
+   "title": "Partizan 1998/99 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-1998-99-away-kit-190779/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-252485",
+   "title": "Partizan 1998/99 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-1998-99-home-kit-252485/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-25896",
+   "title": "Partizan 1999/00 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-1999-00-away-kit-25896/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-25897",
+   "title": "Partizan 1999/00 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-1999-00-home-kit-25897/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-252464",
+   "title": "Partizan 2000/01 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2000-01-away-kit-252464/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-252465",
+   "title": "Partizan 2000/01 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2000-01-home-kit-252465/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-52222",
+   "title": "Partizan 2001/02 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2001-02-away-kit-52222/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-25906",
+   "title": "Partizan 2001/02 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2001-02-home-kit-25906/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-252462",
+   "title": "Partizan 2002/03 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2002-03-away-kit-252462/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-252463",
+   "title": "Partizan 2002/03 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2002-03-home-kit-252463/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-52219",
+   "title": "Partizan 2003/04 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2003-04-away-kit-52219/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-25905",
+   "title": "Partizan 2003/04 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2003-04-home-kit-25905/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-387831",
+   "title": "Partizan 2003/04 third kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2003-04-third-kit-387831/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-403256",
+   "title": "Partizan 2004/05 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2004-05-away-kit-403256/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-25903",
+   "title": "Partizan 2004/05 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2004-05-home-kit-25903/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-52221",
+   "title": "Partizan 2004/05 third kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2004-05-third-kit-52221/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-382537",
+   "title": "Partizan 2005/06 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2005-06-away-kit-382537/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-52220",
+   "title": "Partizan 2005/06 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2005-06-home-kit-52220/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-52217",
+   "title": "Partizan 2006/07 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2006-07-away-kit-52217/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-52218",
+   "title": "Partizan 2006/07 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2006-07-home-kit-52218/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-390644",
+   "title": "Partizan 2006/07 home v2 kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2006-07-home-v2-kit-390644/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-52216",
+   "title": "Partizan 2006/07 third kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2006-07-third-kit-52216/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-52214",
+   "title": "Partizan 2007/08 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2007-08-away-kit-52214/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-52215",
+   "title": "Partizan 2007/08 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2007-08-home-kit-52215/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-52213",
+   "title": "Partizan 2007/08 third kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2007-08-third-kit-52213/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-52210",
+   "title": "Partizan 2008/09 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2008-09-away-kit-52210/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-52212",
+   "title": "Partizan 2008/09 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2008-09-home-kit-52212/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-385752",
+   "title": "Partizan 2008/09 third kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2008-09-third-kit-385752/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-52208",
+   "title": "Partizan 2009/10 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2009-10-away-kit-52208/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-52209",
+   "title": "Partizan 2009/10 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2009-10-home-kit-52209/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-52207",
+   "title": "Partizan 2009/10 third kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2009-10-third-kit-52207/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-52206",
+   "title": "Partizan 2010/11 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2010-11-away-kit-52206/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-382534",
+   "title": "Partizan 2010/11 champions league away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2010-11-champions-league-away-kit-382534/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-382535",
+   "title": "Partizan 2010/11 champions league home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2010-11-champions-league-home-kit-382535/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-25904",
+   "title": "Partizan 2010/11 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2010-11-home-kit-25904/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-385735",
+   "title": "Partizan 2010/11 third kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2010-11-third-kit-385735/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-52204",
+   "title": "Partizan 2011/12 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2011-12-away-kit-52204/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-52205",
+   "title": "Partizan 2011/12 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2011-12-home-kit-52205/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-52203",
+   "title": "Partizan 2011/12 third kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2011-12-third-kit-52203/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-52202",
+   "title": "Partizan 2012/13 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2012-13-away-kit-52202/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-25900",
+   "title": "Partizan 2012/13 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2012-13-home-kit-25900/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-215867",
+   "title": "Partizan 2012/13 third kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2012-13-third-kit-215867/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-387830",
+   "title": "Partizan 2013/14 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2013-14-away-kit-387830/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-52201",
+   "title": "Partizan 2013/14 european away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2013-14-european-away-kit-52201/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-25901",
+   "title": "Partizan 2013/14 european home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2013-14-european-home-kit-25901/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-385736",
+   "title": "Partizan 2013/14 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2013-14-home-kit-385736/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-52200",
+   "title": "Partizan 2013/14 third kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2013-14-third-kit-52200/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-403255",
+   "title": "Partizan 2014/15 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2014-15-away-kit-403255/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-403254",
+   "title": "Partizan 2014/15 fourth kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2014-15-fourth-kit-403254/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-25902",
+   "title": "Partizan 2014/15 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2014-15-home-kit-25902/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-52199",
+   "title": "Partizan 2014/15 third kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2014-15-third-kit-52199/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-25899",
+   "title": "Partizan 2015/16 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2015-16-away-kit-25899/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-403253",
+   "title": "Partizan 2015/16 fourth kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2015-16-fourth-kit-403253/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-52198",
+   "title": "Partizan 2015/16 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2015-16-home-kit-52198/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-159154",
+   "title": "Partizan 2015/16 third kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2015-16-third-kit-159154/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-52197",
+   "title": "Partizan 2016/17 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2016-17-away-kit-52197/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-26303",
+   "title": "Partizan 2016/17 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2016-17-home-kit-26303/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-443838",
+   "title": "Partizan 2016/17 third kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2016-17-third-kit-443838/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-52195",
+   "title": "Partizan 2017/18 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2017-18-away-kit-52195/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-52196",
+   "title": "Partizan 2017/18 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2017-18-home-kit-52196/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-52194",
+   "title": "Partizan 2018/19 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2018-19-away-kit-52194/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-25908",
+   "title": "Partizan 2018/19 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2018-19-home-kit-25908/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-25898",
+   "title": "Partizan 2018/19 third kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2018-19-third-kit-25898/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-52192",
+   "title": "Partizan 2019/20 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2019-20-away-kit-52192/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-26302",
+   "title": "Partizan 2019/20 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2019-20-home-kit-26302/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-52193",
+   "title": "Partizan 2019/20 third kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2019-20-third-kit-52193/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-26307",
+   "title": "Partizan 2020/21 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2020-21-away-kit-26307/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-49131",
+   "title": "Partizan 2020/21 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2020-21-home-kit-49131/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-26306",
+   "title": "Partizan 2020/21 third kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2020-21-third-kit-26306/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-40783",
+   "title": "Partizan 2021/22 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2021-22-away-kit-40783/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-33473",
+   "title": "Partizan 2021/22 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2021-22-home-kit-33473/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-40782",
+   "title": "Partizan 2021/22 third kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2021-22-third-kit-40782/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-74891",
+   "title": "Partizan 2022/23 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2022-23-away-kit-74891/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-88946",
+   "title": "Partizan 2022/23 european away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2022-23-european-away-kit-88946/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-114649",
+   "title": "Partizan 2022/23 fourth kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2022-23-fourth-kit-114649/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-74890",
+   "title": "Partizan 2022/23 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2022-23-home-kit-74890/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-74889",
+   "title": "Partizan 2022/23 third kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2022-23-third-kit-74889/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-169936",
+   "title": "Partizan 2023/24 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2023-24-away-kit-169936/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-169937",
+   "title": "Partizan 2023/24 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2023-24-home-kit-169937/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-169935",
+   "title": "Partizan 2023/24 third kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2023-24-third-kit-169935/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-339731",
+   "title": "Partizan 2024/25 anniversary kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2024-25-anniversary-kit-339731/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-279969",
+   "title": "Partizan 2024/25 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2024-25-away-kit-279969/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-288780",
+   "title": "Partizan 2024/25 european away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2024-25-european-away-kit-288780/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-274755",
+   "title": "Partizan 2024/25 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2024-25-home-kit-274755/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-288761",
+   "title": "Partizan 2024/25 third kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2024-25-third-kit-288761/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-387260",
+   "title": "Partizan 2025/26 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2025-26-away-kit-387260/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-389540",
+   "title": "Partizan 2025/26 european home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2025-26-european-home-kit-389540/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-387261",
+   "title": "Partizan 2025/26 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2025-26-home-kit-387261/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-387259",
+   "title": "Partizan 2025/26 third kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2025-26-third-kit-387259/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-496706",
+   "title": "Partizan 2026/27 away kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2026-27-away-kit-496706/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-511173",
+   "title": "Partizan 2026/27 conference league qualifiers third kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2026-27-conference-league-qualifiers-third-kit-511173/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-496707",
+   "title": "Partizan 2026/27 home kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2026-27-home-kit-496707/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-539081",
+   "title": "Partizan 2026/27 home v2 kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2026-27-home-v2-kit-539081/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  },
+  {
+   "id": "pz-fka-s-504483",
+   "title": "Partizan 2026/27 third kit — Football Kit Archive",
+   "url": "https://www.footballkitarchive.com/fk-partizan-2026-27-third-kit-504483/",
+   "publisher": "Football Kit Archive",
+   "language": "en",
+   "checkedAt": "2026-11-28",
+   "access": "available"
+  }
+ ],
+ "kits": [
+  {
+   "id": "pz-fka-190834",
+   "value": {
+    "name": "Partizan 1945/47 home",
+    "season": "1945/47",
+    "type": "home",
+    "construction": {
+     "colors": "white/blue/red",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-1945-47-home-kit-190834/"
+   },
+   "sources": [
+    "pz-fka-s-190834"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-296569",
+   "value": {
+    "name": "Partizan 1946/47 away",
+    "season": "1946/47",
+    "type": "away",
+    "construction": {
+     "colors": "black/white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-1946-47-away-kit-296569/"
+   },
+   "sources": [
+    "pz-fka-s-296569"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-190833",
+   "value": {
+    "name": "Partizan 1947/48 home",
+    "season": "1947/48",
+    "type": "home",
+    "construction": {
+     "colors": "red/blue/yellow",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-1947-48-home-kit-190833/"
+   },
+   "sources": [
+    "pz-fka-s-190833"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-190832",
+   "value": {
+    "name": "Partizan 1948/49 home",
+    "season": "1948/49",
+    "type": "home",
+    "construction": {
+     "colors": "red/blue",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-1948-49-home-kit-190832/"
+   },
+   "sources": [
+    "pz-fka-s-190832"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-190831",
+   "value": {
+    "name": "Partizan 1949/51 home",
+    "season": "1949/51",
+    "type": "home",
+    "construction": {
+     "colors": "claret/white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-1949-51-home-kit-190831/"
+   },
+   "sources": [
+    "pz-fka-s-190831"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-190830",
+   "value": {
+    "name": "Partizan 1951/52 home",
+    "season": "1951/52",
+    "type": "home",
+    "construction": {
+     "colors": "blue/claret",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-1951-52-home-kit-190830/"
+   },
+   "sources": [
+    "pz-fka-s-190830"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-190829",
+   "value": {
+    "name": "Partizan 1952/53 home",
+    "season": "1952/53",
+    "type": "home",
+    "construction": {
+     "colors": "blue/red",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-1952-53-home-kit-190829/"
+   },
+   "sources": [
+    "pz-fka-s-190829"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-190825",
+   "value": {
+    "name": "Partizan 1952/53 third",
+    "season": "1952/53",
+    "type": "third",
+    "construction": {
+     "colors": "claret/blue",
+     "design": "contrasting sleeves"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-1952-53-third-kit-190825/"
+   },
+   "sources": [
+    "pz-fka-s-190825"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-296546",
+   "value": {
+    "name": "Partizan 1953/54 away",
+    "season": "1953/54",
+    "type": "away",
+    "construction": {
+     "colors": "white/red",
+     "design": "chest band"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-1953-54-away-kit-296546/"
+   },
+   "sources": [
+    "pz-fka-s-296546"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-190828",
+   "value": {
+    "name": "Partizan 1953/54 home",
+    "season": "1953/54",
+    "type": "home",
+    "construction": {
+     "colors": "blue/red",
+     "design": "half-and-half"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-1953-54-home-kit-190828/"
+   },
+   "sources": [
+    "pz-fka-s-190828"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-190826",
+   "value": {
+    "name": "Partizan 1954/55 home",
+    "season": "1954/55",
+    "type": "home",
+    "construction": {
+     "colors": "red/navy",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-1954-55-home-kit-190826/"
+   },
+   "sources": [
+    "pz-fka-s-190826"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-190824",
+   "value": {
+    "name": "Partizan 1954/57 third",
+    "season": "1954/57",
+    "type": "third",
+    "construction": {
+     "colors": "white/red",
+     "design": "sash"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-1954-57-third-kit-190824/"
+   },
+   "sources": [
+    "pz-fka-s-190824"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-190827",
+   "value": {
+    "name": "Partizan 1954/58 away",
+    "season": "1954/58",
+    "type": "away",
+    "construction": {
+     "colors": "white/yellow/red",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-1954-58-away-kit-190827/"
+   },
+   "sources": [
+    "pz-fka-s-190827"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-190823",
+   "value": {
+    "name": "Partizan 1954/58 home",
+    "season": "1954/58",
+    "type": "home",
+    "construction": {
+     "colors": "blue/yellow",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-1954-58-home-kit-190823/"
+   },
+   "sources": [
+    "pz-fka-s-190823"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-190822",
+   "value": {
+    "name": "Partizan 1958/63 home",
+    "season": "1958/63",
+    "type": "home",
+    "construction": {
+     "colors": "white/black",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-1958-63-home-kit-190822/"
+   },
+   "sources": [
+    "pz-fka-s-190822"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-190820",
+   "value": {
+    "name": "Partizan 1959/60 third",
+    "season": "1959/60",
+    "type": "third",
+    "construction": {
+     "colors": "white/black",
+     "design": "chest band"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-1959-60-third-kit-190820/"
+   },
+   "sources": [
+    "pz-fka-s-190820"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-190821",
+   "value": {
+    "name": "Partizan 1959/64 home 2",
+    "season": "1959/64",
+    "type": "home 2",
+    "construction": {
+     "colors": "white/black",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-1959-64-home-2-kit-190821/"
+   },
+   "sources": [
+    "pz-fka-s-190821"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-190818",
+   "value": {
+    "name": "Partizan 1963/68 away",
+    "season": "1963/68",
+    "type": "away",
+    "construction": {
+     "colors": "white/black",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-1963-68-away-kit-190818/"
+   },
+   "sources": [
+    "pz-fka-s-190818"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-190819",
+   "value": {
+    "name": "Partizan 1963/68 home",
+    "season": "1963/68",
+    "type": "home",
+    "construction": {
+     "colors": "white/black",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-1963-68-home-kit-190819/"
+   },
+   "sources": [
+    "pz-fka-s-190819"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-190817",
+   "value": {
+    "name": "Partizan 1967/70 away",
+    "season": "1967/70",
+    "type": "away",
+    "construction": {
+     "colors": "white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-1967-70-away-kit-190817/"
+   },
+   "sources": [
+    "pz-fka-s-190817"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-190816",
+   "value": {
+    "name": "Partizan 1968/71 home",
+    "season": "1968/71",
+    "type": "home",
+    "construction": {
+     "colors": "black/white",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-1968-71-home-kit-190816/"
+   },
+   "sources": [
+    "pz-fka-s-190816"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-208368",
+   "value": {
+    "name": "Partizan 1970 home",
+    "season": "1970",
+    "type": "home",
+    "construction": {
+     "colors": "white/black",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-1970-home-kit-208368/"
+   },
+   "sources": [
+    "pz-fka-s-208368"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-190813",
+   "value": {
+    "name": "Partizan 1970/71 away",
+    "season": "1970/71",
+    "type": "away",
+    "construction": {
+     "colors": "white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-1970-71-away-kit-190813/"
+   },
+   "sources": [
+    "pz-fka-s-190813"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-252466",
+   "value": {
+    "name": "Partizan 1970/71 home",
+    "season": "1970/71",
+    "type": "home",
+    "construction": {
+     "colors": "white/black",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-1970-71-home-kit-252466/"
+   },
+   "sources": [
+    "pz-fka-s-252466"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-190815",
+   "value": {
+    "name": "Partizan 1970/71 home 2",
+    "season": "1970/71",
+    "type": "home 2",
+    "construction": {
+     "colors": "black/white",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-1970-71-home-2-kit-190815/"
+   },
+   "sources": [
+    "pz-fka-s-190815"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-190814",
+   "value": {
+    "name": "Partizan 1970/71 third",
+    "season": "1970/71",
+    "type": "third",
+    "construction": {
+     "colors": "black/white",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-1970-71-third-kit-190814/"
+   },
+   "sources": [
+    "pz-fka-s-190814"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-190811",
+   "value": {
+    "name": "Partizan 1971/72 away 2",
+    "season": "1971/72",
+    "type": "away 2",
+    "construction": {
+     "colors": "white/black",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-1971-72-away-2-kit-190811/"
+   },
+   "sources": [
+    "pz-fka-s-190811"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-190812",
+   "value": {
+    "name": "Partizan 1971/72 home",
+    "season": "1971/72",
+    "type": "home",
+    "construction": {
+     "colors": "white/black",
+     "design": "single stripe"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-1971-72-home-kit-190812/"
+   },
+   "sources": [
+    "pz-fka-s-190812"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-190810",
+   "value": {
+    "name": "Partizan 1972/73 home",
+    "season": "1972/73",
+    "type": "home",
+    "construction": {
+     "colors": "black/white",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-1972-73-home-kit-190810/"
+   },
+   "sources": [
+    "pz-fka-s-190810"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-190809",
+   "value": {
+    "name": "Partizan 1972/73 home 2",
+    "season": "1972/73",
+    "type": "home 2",
+    "construction": {
+     "colors": "white/black",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-1972-73-home-2-kit-190809/"
+   },
+   "sources": [
+    "pz-fka-s-190809"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-190808",
+   "value": {
+    "name": "Partizan 1973/74 home",
+    "season": "1973/74",
+    "type": "home",
+    "construction": {
+     "colors": "black/white",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-1973-74-home-kit-190808/"
+   },
+   "sources": [
+    "pz-fka-s-190808"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-190806",
+   "value": {
+    "name": "Partizan 1974/75 away",
+    "season": "1974/75",
+    "type": "away",
+    "construction": {
+     "colors": "black/white",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-1974-75-away-kit-190806/"
+   },
+   "sources": [
+    "pz-fka-s-190806"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-190807",
+   "value": {
+    "name": "Partizan 1974/75 home",
+    "season": "1974/75",
+    "type": "home",
+    "construction": {
+     "colors": "black/white",
+     "design": "hoops"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-1974-75-home-kit-190807/"
+   },
+   "sources": [
+    "pz-fka-s-190807"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-190805",
+   "value": {
+    "name": "Partizan 1974/76 away 2",
+    "season": "1974/76",
+    "type": "away 2",
+    "construction": {
+     "colors": "white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-1974-76-away-2-kit-190805/"
+   },
+   "sources": [
+    "pz-fka-s-190805"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-282356",
+   "value": {
+    "name": "Partizan 1975/76 home",
+    "season": "1975/76",
+    "type": "home",
+    "sponsor": "Cefra",
+    "construction": {
+     "colors": "white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-1975-76-home-kit-282356/"
+   },
+   "sources": [
+    "pz-fka-s-282356"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-190803",
+   "value": {
+    "name": "Partizan 1976/77 home",
+    "season": "1976/77",
+    "type": "home",
+    "manufacturer": "adidas",
+    "construction": {
+     "colors": "black/white",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-1976-77-home-kit-190803/"
+   },
+   "sources": [
+    "pz-fka-s-190803"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-190804",
+   "value": {
+    "name": "Partizan 1976/78 away",
+    "season": "1976/78",
+    "type": "away",
+    "manufacturer": "adidas",
+    "construction": {
+     "colors": "white/black",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-1976-78-away-kit-190804/"
+   },
+   "sources": [
+    "pz-fka-s-190804"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-190802",
+   "value": {
+    "name": "Partizan 1977/78 home",
+    "season": "1977/78",
+    "type": "home",
+    "manufacturer": "adidas",
+    "construction": {
+     "colors": "black/white",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-1977-78-home-kit-190802/"
+   },
+   "sources": [
+    "pz-fka-s-190802"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-190800",
+   "value": {
+    "name": "Partizan 1978/79 away",
+    "season": "1978/79",
+    "type": "away",
+    "manufacturer": "Kombinat Sport",
+    "construction": {
+     "colors": "white/black",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-1978-79-away-kit-190800/"
+   },
+   "sources": [
+    "pz-fka-s-190800"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-190801",
+   "value": {
+    "name": "Partizan 1978/79 home",
+    "season": "1978/79",
+    "type": "home",
+    "manufacturer": "Kombinat Sport",
+    "construction": {
+     "colors": "white/black",
+     "design": "half-and-half"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-1978-79-home-kit-190801/"
+   },
+   "sources": [
+    "pz-fka-s-190801"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-190799",
+   "value": {
+    "name": "Partizan 1979/83 home",
+    "season": "1979/83",
+    "type": "home",
+    "manufacturer": "Sport",
+    "construction": {
+     "colors": "black/white",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-1979-83-home-kit-190799/"
+   },
+   "sources": [
+    "pz-fka-s-190799"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-208367",
+   "value": {
+    "name": "Partizan 1980 home",
+    "season": "1980",
+    "type": "home",
+    "manufacturer": "Kombinat Sport",
+    "sponsor": "Simpo",
+    "construction": {
+     "colors": "white/black",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-1980-home-kit-208367/"
+   },
+   "sources": [
+    "pz-fka-s-208367"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-208357",
+   "value": {
+    "name": "Partizan 1982 home",
+    "season": "1982",
+    "type": "home",
+    "manufacturer": "adidas",
+    "sponsor": "Fiat",
+    "construction": {
+     "colors": "gray/white",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-1982-home-kit-208357/"
+   },
+   "sources": [
+    "pz-fka-s-208357"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-190795",
+   "value": {
+    "name": "Partizan 1982/83 away",
+    "season": "1982/83",
+    "type": "away",
+    "manufacturer": "adidas",
+    "sponsor": "Fiat",
+    "construction": {
+     "colors": "white/black",
+     "design": "pinstripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-1982-83-away-kit-190795/"
+   },
+   "sources": [
+    "pz-fka-s-190795"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-190798",
+   "value": {
+    "name": "Partizan 1982/83 away",
+    "season": "1982/83",
+    "type": "away",
+    "manufacturer": "Sport",
+    "sponsor": "Fiat",
+    "construction": {
+     "colors": "white/black",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-1982-83-away-kit-190798/"
+   },
+   "sources": [
+    "pz-fka-s-190798"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-190797",
+   "value": {
+    "name": "Partizan 1982/83 fourth",
+    "season": "1982/83",
+    "type": "fourth",
+    "manufacturer": "Sport",
+    "sponsor": "Fiat",
+    "construction": {
+     "colors": "white/black",
+     "design": "chest band"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-1982-83-fourth-kit-190797/"
+   },
+   "sources": [
+    "pz-fka-s-190797"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-190794",
+   "value": {
+    "name": "Partizan 1982/83 third",
+    "season": "1982/83",
+    "type": "third",
+    "manufacturer": "adidas",
+    "sponsor": "Fiat",
+    "construction": {
+     "colors": "white/black",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-1982-83-third-kit-190794/"
+   },
+   "sources": [
+    "pz-fka-s-190794"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-190796",
+   "value": {
+    "name": "Partizan 1982/85 home",
+    "season": "1982/85",
+    "type": "home",
+    "manufacturer": "adidas",
+    "construction": {
+     "colors": "black/white",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-1982-85-home-kit-190796/"
+   },
+   "sources": [
+    "pz-fka-s-190796"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-190793",
+   "value": {
+    "name": "Partizan 1985/86 home",
+    "season": "1985/86",
+    "type": "home",
+    "manufacturer": "adidas",
+    "sponsor": "Iskra Delta",
+    "construction": {
+     "colors": "white/black",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-1985-86-home-kit-190793/"
+   },
+   "sources": [
+    "pz-fka-s-190793"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-190792",
+   "value": {
+    "name": "Partizan 1986/87 home",
+    "season": "1986/87",
+    "type": "home",
+    "manufacturer": "adidas",
+    "sponsor": "Iskra Delta",
+    "construction": {
+     "colors": "white/black",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-1986-87-home-kit-190792/"
+   },
+   "sources": [
+    "pz-fka-s-190792"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-190791",
+   "value": {
+    "name": "Partizan 1987/89 home",
+    "season": "1987/89",
+    "type": "home",
+    "manufacturer": "adidas",
+    "sponsor": "Lee Cooper",
+    "construction": {
+     "colors": "white/black",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-1987-89-home-kit-190791/"
+   },
+   "sources": [
+    "pz-fka-s-190791"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-317492",
+   "value": {
+    "name": "Partizan 1988/89 away",
+    "season": "1988/89",
+    "type": "away",
+    "manufacturer": "adidas",
+    "sponsor": "Lee Cooper",
+    "construction": {
+     "colors": "white/black/orange",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-1988-89-away-kit-317492/"
+   },
+   "sources": [
+    "pz-fka-s-317492"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-190789",
+   "value": {
+    "name": "Partizan 1989/90 away",
+    "season": "1989/90",
+    "type": "away",
+    "manufacturer": "Vocado",
+    "sponsor": "Aiwa",
+    "construction": {
+     "colors": "white/black",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-1989-90-away-kit-190789/"
+   },
+   "sources": [
+    "pz-fka-s-190789"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-190790",
+   "value": {
+    "name": "Partizan 1989/90 home",
+    "season": "1989/90",
+    "type": "home",
+    "manufacturer": "Vocado",
+    "sponsor": "Aiwa",
+    "construction": {
+     "colors": "white/black",
+     "design": "graphic"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-1989-90-home-kit-190790/"
+   },
+   "sources": [
+    "pz-fka-s-190790"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-498565",
+   "value": {
+    "name": "Partizan 1990/91 away",
+    "season": "1990/91",
+    "type": "away",
+    "manufacturer": "Vocado",
+    "sponsor": "Aiwa",
+    "construction": {
+     "colors": "red/blue/white",
+     "design": "graphic"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-1990-91-away-kit-498565/"
+   },
+   "sources": [
+    "pz-fka-s-498565"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-190788",
+   "value": {
+    "name": "Partizan 1990/91 home",
+    "season": "1990/91",
+    "type": "home",
+    "manufacturer": "Vocado",
+    "sponsor": "Aiwa",
+    "construction": {
+     "colors": "white/black",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-1990-91-home-kit-190788/"
+   },
+   "sources": [
+    "pz-fka-s-190788"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-190786",
+   "value": {
+    "name": "Partizan 1991/92 away",
+    "season": "1991/92",
+    "type": "away",
+    "manufacturer": "Vocado",
+    "sponsor": "Aiwa",
+    "construction": {
+     "colors": "white/black",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-1991-92-away-kit-190786/"
+   },
+   "sources": [
+    "pz-fka-s-190786"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-190787",
+   "value": {
+    "name": "Partizan 1991/92 home",
+    "season": "1991/92",
+    "type": "home",
+    "manufacturer": "Vocado",
+    "sponsor": "Aiwa",
+    "construction": {
+     "colors": "white/black",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-1991-92-home-kit-190787/"
+   },
+   "sources": [
+    "pz-fka-s-190787"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-190784",
+   "value": {
+    "name": "Partizan 1992/93 home",
+    "season": "1992/93",
+    "type": "home",
+    "manufacturer": "Admiral",
+    "construction": {
+     "colors": "black/white",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-1992-93-home-kit-190784/"
+   },
+   "sources": [
+    "pz-fka-s-190784"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-190785",
+   "value": {
+    "name": "Partizan 1992/93 home 2",
+    "season": "1992/93",
+    "type": "home 2",
+    "construction": {
+     "colors": "white/black",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-1992-93-home-2-kit-190785/"
+   },
+   "sources": [
+    "pz-fka-s-190785"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-190783",
+   "value": {
+    "name": "Partizan 1993/94 home 2",
+    "season": "1993/94",
+    "type": "home 2",
+    "manufacturer": "Admiral",
+    "construction": {
+     "colors": "white/black",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-1993-94-home-2-kit-190783/"
+   },
+   "sources": [
+    "pz-fka-s-190783"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-190781",
+   "value": {
+    "name": "Partizan 1994/96 away",
+    "season": "1994/96",
+    "type": "away",
+    "manufacturer": "Asics",
+    "sponsor": "Goma",
+    "construction": {
+     "colors": "white/black",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-1994-96-away-kit-190781/"
+   },
+   "sources": [
+    "pz-fka-s-190781"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-190782",
+   "value": {
+    "name": "Partizan 1994/96 home",
+    "season": "1994/96",
+    "type": "home",
+    "manufacturer": "Asics",
+    "sponsor": "Goma",
+    "construction": {
+     "colors": "white/black",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-1994-96-home-kit-190782/"
+   },
+   "sources": [
+    "pz-fka-s-190782"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-190780",
+   "value": {
+    "name": "Partizan 1996/97 home",
+    "season": "1996/97",
+    "type": "home",
+    "manufacturer": "Nike",
+    "sponsor": "OKI",
+    "construction": {
+     "colors": "white/black",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-1996-97-home-kit-190780/"
+   },
+   "sources": [
+    "pz-fka-s-190780"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-252486",
+   "value": {
+    "name": "Partizan 1997/98 home",
+    "season": "1997/98",
+    "type": "home",
+    "manufacturer": "Nike",
+    "sponsor": "OKI",
+    "construction": {
+     "colors": "white/black",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-1997-98-home-kit-252486/"
+   },
+   "sources": [
+    "pz-fka-s-252486"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-190779",
+   "value": {
+    "name": "Partizan 1998/99 away",
+    "season": "1998/99",
+    "type": "away",
+    "manufacturer": "Nike",
+    "sponsor": "OKI",
+    "construction": {
+     "colors": "claret/navy",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-1998-99-away-kit-190779/"
+   },
+   "sources": [
+    "pz-fka-s-190779"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-252485",
+   "value": {
+    "name": "Partizan 1998/99 home",
+    "season": "1998/99",
+    "type": "home",
+    "manufacturer": "Nike",
+    "sponsor": "OKI",
+    "construction": {
+     "colors": "white/black",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-1998-99-home-kit-252485/"
+   },
+   "sources": [
+    "pz-fka-s-252485"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-25896",
+   "value": {
+    "name": "Partizan 1999/00 away",
+    "season": "1999/00",
+    "type": "away",
+    "manufacturer": "Nike",
+    "sponsor": "Peugeot",
+    "construction": {
+     "colors": "blue/claret/white",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-1999-00-away-kit-25896/"
+   },
+   "sources": [
+    "pz-fka-s-25896"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-25897",
+   "value": {
+    "name": "Partizan 1999/00 home",
+    "season": "1999/00",
+    "type": "home",
+    "manufacturer": "Nike",
+    "sponsor": "Peugeot",
+    "construction": {
+     "colors": "white/black/blue",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-1999-00-home-kit-25897/"
+   },
+   "sources": [
+    "pz-fka-s-25897"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-252464",
+   "value": {
+    "name": "Partizan 2000/01 away",
+    "season": "2000/01",
+    "type": "away",
+    "manufacturer": "Nike",
+    "sponsor": "Peugeot",
+    "construction": {
+     "colors": "claret/navy",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2000-01-away-kit-252464/"
+   },
+   "sources": [
+    "pz-fka-s-252464"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-252465",
+   "value": {
+    "name": "Partizan 2000/01 home",
+    "season": "2000/01",
+    "type": "home",
+    "manufacturer": "Nike",
+    "sponsor": "Peugeot",
+    "construction": {
+     "colors": "black/white/blue",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2000-01-home-kit-252465/"
+   },
+   "sources": [
+    "pz-fka-s-252465"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-52222",
+   "value": {
+    "name": "Partizan 2001/02 away",
+    "season": "2001/02",
+    "type": "away",
+    "manufacturer": "Puma",
+    "sponsor": "Peugeot",
+    "construction": {
+     "colors": "claret/blue",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2001-02-away-kit-52222/"
+   },
+   "sources": [
+    "pz-fka-s-52222"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-25906",
+   "value": {
+    "name": "Partizan 2001/02 home",
+    "season": "2001/02",
+    "type": "home",
+    "manufacturer": "Puma",
+    "sponsor": "Peugeot",
+    "construction": {
+     "colors": "white/black",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2001-02-home-kit-25906/"
+   },
+   "sources": [
+    "pz-fka-s-25906"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-252462",
+   "value": {
+    "name": "Partizan 2002/03 away",
+    "season": "2002/03",
+    "type": "away",
+    "manufacturer": "Puma",
+    "sponsor": "Peugeot",
+    "construction": {
+     "colors": "claret/blue",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2002-03-away-kit-252462/"
+   },
+   "sources": [
+    "pz-fka-s-252462"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-252463",
+   "value": {
+    "name": "Partizan 2002/03 home",
+    "season": "2002/03",
+    "type": "home",
+    "manufacturer": "Puma",
+    "sponsor": "Peugeot",
+    "construction": {
+     "colors": "white/black",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2002-03-home-kit-252463/"
+   },
+   "sources": [
+    "pz-fka-s-252463"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-52219",
+   "value": {
+    "name": "Partizan 2003/04 away",
+    "season": "2003/04",
+    "type": "away",
+    "manufacturer": "Kappa",
+    "sponsor": "Superfund",
+    "construction": {
+     "colors": "blue/red",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2003-04-away-kit-52219/"
+   },
+   "sources": [
+    "pz-fka-s-52219"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-25905",
+   "value": {
+    "name": "Partizan 2003/04 home",
+    "season": "2003/04",
+    "type": "home",
+    "manufacturer": "Kappa",
+    "sponsor": "Superfund",
+    "construction": {
+     "colors": "black/white",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2003-04-home-kit-25905/"
+   },
+   "sources": [
+    "pz-fka-s-25905"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-387831",
+   "value": {
+    "name": "Partizan 2003/04 third",
+    "season": "2003/04",
+    "type": "third",
+    "manufacturer": "Kappa",
+    "sponsor": "Superfund",
+    "construction": {
+     "colors": "white/black/green",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2003-04-third-kit-387831/"
+   },
+   "sources": [
+    "pz-fka-s-387831"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-403256",
+   "value": {
+    "name": "Partizan 2004/05 away",
+    "season": "2004/05",
+    "type": "away",
+    "manufacturer": "Kappa",
+    "sponsor": "Imlek",
+    "construction": {
+     "colors": "blue/red",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2004-05-away-kit-403256/"
+   },
+   "sources": [
+    "pz-fka-s-403256"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-25903",
+   "value": {
+    "name": "Partizan 2004/05 home",
+    "season": "2004/05",
+    "type": "home",
+    "manufacturer": "Kappa",
+    "sponsor": "Imlek",
+    "construction": {
+     "colors": "white/black",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2004-05-home-kit-25903/"
+   },
+   "sources": [
+    "pz-fka-s-25903"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-52221",
+   "value": {
+    "name": "Partizan 2004/05 third",
+    "season": "2004/05",
+    "type": "third",
+    "manufacturer": "Kappa",
+    "sponsor": "Imlek",
+    "construction": {
+     "colors": "white/gray",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2004-05-third-kit-52221/"
+   },
+   "sources": [
+    "pz-fka-s-52221"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-382537",
+   "value": {
+    "name": "Partizan 2005/06 away",
+    "season": "2005/06",
+    "type": "away",
+    "manufacturer": "Kappa",
+    "sponsor": "Imlek",
+    "construction": {
+     "colors": "claret/blue",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2005-06-away-kit-382537/"
+   },
+   "sources": [
+    "pz-fka-s-382537"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-52220",
+   "value": {
+    "name": "Partizan 2005/06 home",
+    "season": "2005/06",
+    "type": "home",
+    "manufacturer": "Kappa",
+    "sponsor": "Imlek",
+    "construction": {
+     "colors": "white/black",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2005-06-home-kit-52220/"
+   },
+   "sources": [
+    "pz-fka-s-52220"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-52217",
+   "value": {
+    "name": "Partizan 2006/07 away",
+    "season": "2006/07",
+    "type": "away",
+    "manufacturer": "Kappa",
+    "sponsor": "VW",
+    "construction": {
+     "colors": "claret/blue/white",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2006-07-away-kit-52217/"
+   },
+   "sources": [
+    "pz-fka-s-52217"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-52218",
+   "value": {
+    "name": "Partizan 2006/07 home",
+    "season": "2006/07",
+    "type": "home",
+    "manufacturer": "Kappa",
+    "sponsor": "VW",
+    "construction": {
+     "colors": "black/white",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2006-07-home-kit-52218/"
+   },
+   "sources": [
+    "pz-fka-s-52218"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-390644",
+   "value": {
+    "name": "Partizan 2006/07 home v2",
+    "season": "2006/07",
+    "type": "home v2",
+    "manufacturer": "Kappa",
+    "sponsor": "VW",
+    "construction": {
+     "colors": "black/white",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2006-07-home-v2-kit-390644/"
+   },
+   "sources": [
+    "pz-fka-s-390644"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-52216",
+   "value": {
+    "name": "Partizan 2006/07 third",
+    "season": "2006/07",
+    "type": "third",
+    "manufacturer": "Kappa",
+    "sponsor": "VW",
+    "construction": {
+     "colors": "gray/white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2006-07-third-kit-52216/"
+   },
+   "sources": [
+    "pz-fka-s-52216"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "commons-2007-away",
+   "value": {
+    "name": "Partizan 2007/08 away",
+    "season": "2007/08",
+    "type": "away",
+    "manufacturer": "Kappa",
+    "sponsor": "VW",
+    "construction": {
+     "colors": "blue/red",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2007-08-away-kit-52214/"
+   },
+   "sources": [
+    "pz-fka-s-52214"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "commons-2007-home",
+   "value": {
+    "name": "Partizan 2007/08 home",
+    "season": "2007/08",
+    "type": "home",
+    "manufacturer": "Kappa",
+    "sponsor": "VW",
+    "construction": {
+     "colors": "black/white",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2007-08-home-kit-52215/"
+   },
+   "sources": [
+    "pz-fka-s-52215"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "commons-2007-third",
+   "value": {
+    "name": "Partizan 2007/08 third",
+    "season": "2007/08",
+    "type": "third",
+    "manufacturer": "Kappa",
+    "sponsor": "VW",
+    "construction": {
+     "colors": "black/white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2007-08-third-kit-52213/"
+   },
+   "sources": [
+    "pz-fka-s-52213"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "commons-2008-away",
+   "value": {
+    "name": "Partizan 2008/09 away",
+    "season": "2008/09",
+    "type": "away",
+    "manufacturer": "Kappa",
+    "sponsor": "VW",
+    "construction": {
+     "colors": "gray/gray",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2008-09-away-kit-52210/"
+   },
+   "sources": [
+    "pz-fka-s-52210"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "commons-2008-home",
+   "value": {
+    "name": "Partizan 2008/09 home",
+    "season": "2008/09",
+    "type": "home",
+    "manufacturer": "Kappa",
+    "sponsor": "VW",
+    "construction": {
+     "colors": "white/black/red",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2008-09-home-kit-52212/"
+   },
+   "sources": [
+    "pz-fka-s-52212"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "commons-2008-third",
+   "value": {
+    "name": "Partizan 2008/09 third",
+    "season": "2008/09",
+    "type": "third",
+    "manufacturer": "Kappa",
+    "sponsor": "VW",
+    "construction": {
+     "colors": "black/white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2008-09-third-kit-385752/"
+   },
+   "sources": [
+    "pz-fka-s-385752"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "commons-2009-away",
+   "value": {
+    "name": "Partizan 2009/10 away",
+    "season": "2009/10",
+    "type": "away",
+    "manufacturer": "Kappa",
+    "sponsor": "msi",
+    "construction": {
+     "colors": "black/white/silver",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2009-10-away-kit-52208/"
+   },
+   "sources": [
+    "pz-fka-s-52208"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "commons-2009-home",
+   "value": {
+    "name": "Partizan 2009/10 home",
+    "season": "2009/10",
+    "type": "home",
+    "manufacturer": "Kappa",
+    "sponsor": "msi",
+    "construction": {
+     "colors": "white/black",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2009-10-home-kit-52209/"
+   },
+   "sources": [
+    "pz-fka-s-52209"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "commons-2009-third",
+   "value": {
+    "name": "Partizan 2009/10 third",
+    "season": "2009/10",
+    "type": "third",
+    "manufacturer": "Kappa",
+    "sponsor": "msi",
+    "construction": {
+     "colors": "white/black",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2009-10-third-kit-52207/"
+   },
+   "sources": [
+    "pz-fka-s-52207"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "commons-2010-away",
+   "value": {
+    "name": "Partizan 2010/11 away",
+    "season": "2010/11",
+    "type": "away",
+    "manufacturer": "adidas",
+    "construction": {
+     "colors": "black/white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2010-11-away-kit-52206/"
+   },
+   "sources": [
+    "pz-fka-s-52206"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-382534",
+   "value": {
+    "name": "Partizan 2010/11 champions league away",
+    "season": "2010/11",
+    "type": "champions league away",
+    "manufacturer": "adidas",
+    "construction": {
+     "colors": "black/white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2010-11-champions-league-away-kit-382534/"
+   },
+   "sources": [
+    "pz-fka-s-382534"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-382535",
+   "value": {
+    "name": "Partizan 2010/11 champions league home",
+    "season": "2010/11",
+    "type": "champions league home",
+    "manufacturer": "adidas",
+    "construction": {
+     "colors": "white/black",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2010-11-champions-league-home-kit-382535/"
+   },
+   "sources": [
+    "pz-fka-s-382535"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "commons-2010-home",
+   "value": {
+    "name": "Partizan 2010/11 home",
+    "season": "2010/11",
+    "type": "home",
+    "manufacturer": "adidas",
+    "construction": {
+     "colors": "white/black",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2010-11-home-kit-25904/"
+   },
+   "sources": [
+    "pz-fka-s-25904"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "commons-2010-third",
+   "value": {
+    "name": "Partizan 2010/11 third",
+    "season": "2010/11",
+    "type": "third",
+    "manufacturer": "adidas",
+    "construction": {
+     "colors": "white/black",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2010-11-third-kit-385735/"
+   },
+   "sources": [
+    "pz-fka-s-385735"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "commons-2011-away",
+   "value": {
+    "name": "Partizan 2011/12 away",
+    "season": "2011/12",
+    "type": "away",
+    "manufacturer": "adidas",
+    "construction": {
+     "colors": "black/white",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2011-12-away-kit-52204/"
+   },
+   "sources": [
+    "pz-fka-s-52204"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "commons-2011-home",
+   "value": {
+    "name": "Partizan 2011/12 home",
+    "season": "2011/12",
+    "type": "home",
+    "manufacturer": "adidas",
+    "construction": {
+     "colors": "white/black",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2011-12-home-kit-52205/"
+   },
+   "sources": [
+    "pz-fka-s-52205"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "commons-2011-third",
+   "value": {
+    "name": "Partizan 2011/12 third",
+    "season": "2011/12",
+    "type": "third",
+    "manufacturer": "adidas",
+    "construction": {
+     "colors": "white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2011-12-third-kit-52203/"
+   },
+   "sources": [
+    "pz-fka-s-52203"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "commons-2012-away",
+   "value": {
+    "name": "Partizan 2012/13 away",
+    "season": "2012/13",
+    "type": "away",
+    "manufacturer": "adidas",
+    "sponsor": "LAV",
+    "construction": {
+     "colors": "white/black",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2012-13-away-kit-52202/"
+   },
+   "sources": [
+    "pz-fka-s-52202"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "commons-2012-home",
+   "value": {
+    "name": "Partizan 2012/13 home",
+    "season": "2012/13",
+    "type": "home",
+    "manufacturer": "adidas",
+    "sponsor": "LAV",
+    "construction": {
+     "colors": "white/black",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2012-13-home-kit-25900/"
+   },
+   "sources": [
+    "pz-fka-s-25900"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "commons-2012-third",
+   "value": {
+    "name": "Partizan 2012/13 third",
+    "season": "2012/13",
+    "type": "third",
+    "manufacturer": "adidas",
+    "sponsor": "LAV",
+    "construction": {
+     "colors": "black/white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2012-13-third-kit-215867/"
+   },
+   "sources": [
+    "pz-fka-s-215867"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "commons-2013-away",
+   "value": {
+    "name": "Partizan 2013/14 away",
+    "season": "2013/14",
+    "type": "away",
+    "manufacturer": "adidas",
+    "sponsor": "LAV",
+    "construction": {
+     "colors": "black/white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2013-14-away-kit-387830/"
+   },
+   "sources": [
+    "pz-fka-s-387830"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-52201",
+   "value": {
+    "name": "Partizan 2013/14 european away",
+    "season": "2013/14",
+    "type": "european away",
+    "manufacturer": "adidas",
+    "sponsor": "LAV",
+    "construction": {
+     "colors": "black/white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2013-14-european-away-kit-52201/"
+   },
+   "sources": [
+    "pz-fka-s-52201"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-25901",
+   "value": {
+    "name": "Partizan 2013/14 european home",
+    "season": "2013/14",
+    "type": "european home",
+    "manufacturer": "adidas",
+    "sponsor": "LAV",
+    "construction": {
+     "colors": "white/black",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2013-14-european-home-kit-25901/"
+   },
+   "sources": [
+    "pz-fka-s-25901"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "commons-2013-home",
+   "value": {
+    "name": "Partizan 2013/14 home",
+    "season": "2013/14",
+    "type": "home",
+    "manufacturer": "adidas",
+    "sponsor": "LAV",
+    "construction": {
+     "colors": "white/black",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2013-14-home-kit-385736/"
+   },
+   "sources": [
+    "pz-fka-s-385736"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "commons-2013-third",
+   "value": {
+    "name": "Partizan 2013/14 third",
+    "season": "2013/14",
+    "type": "third",
+    "manufacturer": "adidas",
+    "sponsor": "LAV",
+    "construction": {
+     "colors": "white/black",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2013-14-third-kit-52200/"
+   },
+   "sources": [
+    "pz-fka-s-52200"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "commons-2014-away",
+   "value": {
+    "name": "Partizan 2014/15 away",
+    "season": "2014/15",
+    "type": "away",
+    "manufacturer": "adidas",
+    "construction": {
+     "colors": "gray/white/black",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2014-15-away-kit-403255/"
+   },
+   "sources": [
+    "pz-fka-s-403255"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-403254",
+   "value": {
+    "name": "Partizan 2014/15 fourth",
+    "season": "2014/15",
+    "type": "fourth",
+    "manufacturer": "adidas",
+    "construction": {
+     "colors": "white/navy",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2014-15-fourth-kit-403254/"
+   },
+   "sources": [
+    "pz-fka-s-403254"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "commons-2014-home",
+   "value": {
+    "name": "Partizan 2014/15 home",
+    "season": "2014/15",
+    "type": "home",
+    "manufacturer": "adidas",
+    "construction": {
+     "colors": "white/black",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2014-15-home-kit-25902/"
+   },
+   "sources": [
+    "pz-fka-s-25902"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "commons-2014-third",
+   "value": {
+    "name": "Partizan 2014/15 third",
+    "season": "2014/15",
+    "type": "third",
+    "manufacturer": "adidas",
+    "construction": {
+     "colors": "black/white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2014-15-third-kit-52199/"
+   },
+   "sources": [
+    "pz-fka-s-52199"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "commons-2015-away",
+   "value": {
+    "name": "Partizan 2015/16 away",
+    "season": "2015/16",
+    "type": "away",
+    "manufacturer": "adidas",
+    "sponsor": "mts",
+    "construction": {
+     "colors": "gray/white/black",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2015-16-away-kit-25899/"
+   },
+   "sources": [
+    "pz-fka-s-25899"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-403253",
+   "value": {
+    "name": "Partizan 2015/16 fourth",
+    "season": "2015/16",
+    "type": "fourth",
+    "manufacturer": "adidas",
+    "sponsor": "mts",
+    "construction": {
+     "colors": "white/black",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2015-16-fourth-kit-403253/"
+   },
+   "sources": [
+    "pz-fka-s-403253"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "commons-2015-home",
+   "value": {
+    "name": "Partizan 2015/16 home",
+    "season": "2015/16",
+    "type": "home",
+    "manufacturer": "adidas",
+    "sponsor": "mts",
+    "construction": {
+     "colors": "white/black",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2015-16-home-kit-52198/"
+   },
+   "sources": [
+    "pz-fka-s-52198"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "commons-2015-third",
+   "value": {
+    "name": "Partizan 2015/16 third",
+    "season": "2015/16",
+    "type": "third",
+    "manufacturer": "adidas",
+    "sponsor": "mts",
+    "construction": {
+     "colors": "black/white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2015-16-third-kit-159154/"
+   },
+   "sources": [
+    "pz-fka-s-159154"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "commons-2016-away",
+   "value": {
+    "name": "Partizan 2016/17 away",
+    "season": "2016/17",
+    "type": "away",
+    "manufacturer": "Nike",
+    "sponsor": "mts",
+    "construction": {
+     "colors": "white/black",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2016-17-away-kit-52197/"
+   },
+   "sources": [
+    "pz-fka-s-52197"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "commons-2016-home",
+   "value": {
+    "name": "Partizan 2016/17 home",
+    "season": "2016/17",
+    "type": "home",
+    "manufacturer": "Nike",
+    "sponsor": "mts",
+    "construction": {
+     "colors": "black/white",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2016-17-home-kit-26303/"
+   },
+   "sources": [
+    "pz-fka-s-26303"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-443838",
+   "value": {
+    "name": "Partizan 2016/17 third",
+    "season": "2016/17",
+    "type": "third",
+    "manufacturer": "Nike",
+    "sponsor": "mts",
+    "construction": {
+     "colors": "black/white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2016-17-third-kit-443838/"
+   },
+   "sources": [
+    "pz-fka-s-443838"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "commons-2017-away",
+   "value": {
+    "name": "Partizan 2017/18 away",
+    "season": "2017/18",
+    "type": "away",
+    "manufacturer": "Nike",
+    "sponsor": "mts",
+    "construction": {
+     "colors": "white/black",
+     "design": "gradient"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2017-18-away-kit-52195/"
+   },
+   "sources": [
+    "pz-fka-s-52195"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "commons-2017-home",
+   "value": {
+    "name": "Partizan 2017/18 home",
+    "season": "2017/18",
+    "type": "home",
+    "manufacturer": "Nike",
+    "sponsor": "mts",
+    "construction": {
+     "colors": "black/white",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2017-18-home-kit-52196/"
+   },
+   "sources": [
+    "pz-fka-s-52196"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "commons-2018-away",
+   "value": {
+    "name": "Partizan 2018/19 away",
+    "season": "2018/19",
+    "type": "away",
+    "manufacturer": "Nike",
+    "sponsor": "mts",
+    "construction": {
+     "colors": "white/gray/black",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2018-19-away-kit-52194/"
+   },
+   "sources": [
+    "pz-fka-s-52194"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "commons-2018-home",
+   "value": {
+    "name": "Partizan 2018/19 home",
+    "season": "2018/19",
+    "type": "home",
+    "manufacturer": "Nike",
+    "sponsor": "mts",
+    "construction": {
+     "colors": "black/white",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2018-19-home-kit-25908/"
+   },
+   "sources": [
+    "pz-fka-s-25908"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "commons-2018-third",
+   "value": {
+    "name": "Partizan 2018/19 third",
+    "season": "2018/19",
+    "type": "third",
+    "manufacturer": "Nike",
+    "sponsor": "mts",
+    "construction": {
+     "colors": "black/white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2018-19-third-kit-25898/"
+   },
+   "sources": [
+    "pz-fka-s-25898"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-52192",
+   "value": {
+    "name": "Partizan 2019/20 away",
+    "season": "2019/20",
+    "type": "away",
+    "manufacturer": "Nike",
+    "sponsor": "mts",
+    "construction": {
+     "colors": "white/black",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2019-20-away-kit-52192/"
+   },
+   "sources": [
+    "pz-fka-s-52192"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "commons-2019-home",
+   "value": {
+    "name": "Partizan 2019/20 home",
+    "season": "2019/20",
+    "type": "home",
+    "manufacturer": "Nike",
+    "sponsor": "mts",
+    "construction": {
+     "colors": "black/white",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2019-20-home-kit-26302/"
+   },
+   "sources": [
+    "pz-fka-s-26302"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "commons-2019-third",
+   "value": {
+    "name": "Partizan 2019/20 third",
+    "season": "2019/20",
+    "type": "third",
+    "manufacturer": "Nike",
+    "sponsor": "mts",
+    "construction": {
+     "colors": "black/white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2019-20-third-kit-52193/"
+   },
+   "sources": [
+    "pz-fka-s-52193"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "commons-2020-away",
+   "value": {
+    "name": "Partizan 2020/21 away",
+    "season": "2020/21",
+    "type": "away",
+    "manufacturer": "Nike",
+    "sponsor": "mts",
+    "construction": {
+     "colors": "black/gray",
+     "design": "contrasting sleeves"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2020-21-away-kit-26307/"
+   },
+   "sources": [
+    "pz-fka-s-26307"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "commons-2020-home",
+   "value": {
+    "name": "Partizan 2020/21 home",
+    "season": "2020/21",
+    "type": "home",
+    "manufacturer": "Nike",
+    "sponsor": "mts",
+    "construction": {
+     "colors": "white/black",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2020-21-home-kit-49131/"
+   },
+   "sources": [
+    "pz-fka-s-49131"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "commons-2020-third",
+   "value": {
+    "name": "Partizan 2020/21 third",
+    "season": "2020/21",
+    "type": "third",
+    "manufacturer": "Nike",
+    "sponsor": "mts",
+    "construction": {
+     "colors": "white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2020-21-third-kit-26306/"
+   },
+   "sources": [
+    "pz-fka-s-26306"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "commons-2021-away",
+   "value": {
+    "name": "Partizan 2021/22 away",
+    "season": "2021/22",
+    "type": "away",
+    "manufacturer": "Nike",
+    "sponsor": "mts",
+    "construction": {
+     "colors": "black/gray",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2021-22-away-kit-40783/"
+   },
+   "sources": [
+    "pz-fka-s-40783"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "commons-2021-home",
+   "value": {
+    "name": "Partizan 2021/22 home",
+    "season": "2021/22",
+    "type": "home",
+    "manufacturer": "Nike",
+    "sponsor": "mts",
+    "construction": {
+     "colors": "white/black",
+     "design": "pinstripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2021-22-home-kit-33473/"
+   },
+   "sources": [
+    "pz-fka-s-33473"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "commons-2021-third",
+   "value": {
+    "name": "Partizan 2021/22 third",
+    "season": "2021/22",
+    "type": "third",
+    "manufacturer": "Nike",
+    "sponsor": "mts",
+    "construction": {
+     "colors": "white",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2021-22-third-kit-40782/"
+   },
+   "sources": [
+    "pz-fka-s-40782"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "commons-2022-away",
+   "value": {
+    "name": "Partizan 2022/23 away",
+    "season": "2022/23",
+    "type": "away",
+    "manufacturer": "Nike",
+    "sponsor": "mts",
+    "construction": {
+     "colors": "black/white",
+     "design": "graphic"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2022-23-away-kit-74891/"
+   },
+   "sources": [
+    "pz-fka-s-74891"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-88946",
+   "value": {
+    "name": "Partizan 2022/23 european away",
+    "season": "2022/23",
+    "type": "european away",
+    "manufacturer": "Nike",
+    "sponsor": "mts",
+    "construction": {
+     "colors": "black/gray",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2022-23-european-away-kit-88946/"
+   },
+   "sources": [
+    "pz-fka-s-88946"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-114649",
+   "value": {
+    "name": "Partizan 2022/23 fourth",
+    "season": "2022/23",
+    "type": "fourth",
+    "manufacturer": "Nike",
+    "sponsor": "mts",
+    "construction": {
+     "colors": "white/black",
+     "design": "contrasting sleeves"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2022-23-fourth-kit-114649/"
+   },
+   "sources": [
+    "pz-fka-s-114649"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "commons-2022-home",
+   "value": {
+    "name": "Partizan 2022/23 home",
+    "season": "2022/23",
+    "type": "home",
+    "manufacturer": "Nike",
+    "sponsor": "mts",
+    "construction": {
+     "colors": "black/white",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2022-23-home-kit-74890/"
+   },
+   "sources": [
+    "pz-fka-s-74890"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "commons-2022-third",
+   "value": {
+    "name": "Partizan 2022/23 third",
+    "season": "2022/23",
+    "type": "third",
+    "manufacturer": "Nike",
+    "sponsor": "mts",
+    "construction": {
+     "colors": "white/black",
+     "design": "graphic"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2022-23-third-kit-74889/"
+   },
+   "sources": [
+    "pz-fka-s-74889"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "commons-2023-away",
+   "value": {
+    "name": "Partizan 2023/24 away",
+    "season": "2023/24",
+    "type": "away",
+    "manufacturer": "Puma",
+    "sponsor": "mts",
+    "construction": {
+     "colors": "claret/navy/white",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2023-24-away-kit-169936/"
+   },
+   "sources": [
+    "pz-fka-s-169936"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "commons-2023-home",
+   "value": {
+    "name": "Partizan 2023/24 home",
+    "season": "2023/24",
+    "type": "home",
+    "manufacturer": "Puma",
+    "sponsor": "mts",
+    "construction": {
+     "colors": "white/black",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2023-24-home-kit-169937/"
+   },
+   "sources": [
+    "pz-fka-s-169937"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "commons-2023-third",
+   "value": {
+    "name": "Partizan 2023/24 third",
+    "season": "2023/24",
+    "type": "third",
+    "manufacturer": "Puma",
+    "sponsor": "mts",
+    "construction": {
+     "colors": "black/gray",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2023-24-third-kit-169935/"
+   },
+   "sources": [
+    "pz-fka-s-169935"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-339731",
+   "value": {
+    "name": "Partizan 2024/25 anniversary",
+    "season": "2024/25",
+    "type": "anniversary",
+    "manufacturer": "Puma",
+    "sponsor": "MaxBet",
+    "construction": {
+     "colors": "black/gold",
+     "design": "plain"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2024-25-anniversary-kit-339731/"
+   },
+   "sources": [
+    "pz-fka-s-339731"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "commons-2024-away",
+   "value": {
+    "name": "Partizan 2024/25 away",
+    "season": "2024/25",
+    "type": "away",
+    "manufacturer": "Puma",
+    "sponsor": "MaxBet",
+    "construction": {
+     "colors": "claret/navy",
+     "design": "graphic"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2024-25-away-kit-279969/"
+   },
+   "sources": [
+    "pz-fka-s-279969"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-288780",
+   "value": {
+    "name": "Partizan 2024/25 european away",
+    "season": "2024/25",
+    "type": "european away",
+    "manufacturer": "Puma",
+    "sponsor": "MaxBet",
+    "construction": {
+     "colors": "navy/red/white",
+     "design": "graphic"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2024-25-european-away-kit-288780/"
+   },
+   "sources": [
+    "pz-fka-s-288780"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "commons-2024-home",
+   "value": {
+    "name": "Partizan 2024/25 home",
+    "season": "2024/25",
+    "type": "home",
+    "manufacturer": "Puma",
+    "sponsor": "MaxBet",
+    "construction": {
+     "colors": "black/white",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2024-25-home-kit-274755/"
+   },
+   "sources": [
+    "pz-fka-s-274755"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "commons-2024-third",
+   "value": {
+    "name": "Partizan 2024/25 third",
+    "season": "2024/25",
+    "type": "third",
+    "manufacturer": "Puma",
+    "sponsor": "MaxBet",
+    "construction": {
+     "colors": "black/gray",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2024-25-third-kit-288761/"
+   },
+   "sources": [
+    "pz-fka-s-288761"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "k-2025-26-away",
+   "value": {
+    "name": "Partizan 2025/26 away",
+    "season": "2025/26",
+    "type": "away",
+    "manufacturer": "Kappa",
+    "sponsor": "MaxBet",
+    "construction": {
+     "colors": "blue/red",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2025-26-away-kit-387260/"
+   },
+   "sources": [
+    "pz-fka-s-387260"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-389540",
+   "value": {
+    "name": "Partizan 2025/26 european home",
+    "season": "2025/26",
+    "type": "european home",
+    "manufacturer": "Kappa",
+    "sponsor": "MaxBet",
+    "construction": {
+     "colors": "black/white",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2025-26-european-home-kit-389540/"
+   },
+   "sources": [
+    "pz-fka-s-389540"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "k-2025-26-home",
+   "value": {
+    "name": "Partizan 2025/26 home",
+    "season": "2025/26",
+    "type": "home",
+    "manufacturer": "Kappa",
+    "sponsor": "MaxBet",
+    "construction": {
+     "colors": "black/white",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2025-26-home-kit-387261/"
+   },
+   "sources": [
+    "pz-fka-s-387261"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "commons-2025-third",
+   "value": {
+    "name": "Partizan 2025/26 third",
+    "season": "2025/26",
+    "type": "third",
+    "manufacturer": "Kappa",
+    "sponsor": "MaxBet",
+    "construction": {
+     "colors": "white/black",
+     "design": "chest band"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2025-26-third-kit-387259/"
+   },
+   "sources": [
+    "pz-fka-s-387259"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "k-2026-27-away",
+   "value": {
+    "name": "Partizan 2026/27 away",
+    "season": "2026/27",
+    "type": "away",
+    "manufacturer": "Kappa",
+    "sponsor": "MaxBet",
+    "construction": {
+     "colors": "blue/red",
+     "design": "pinstripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2026-27-away-kit-496706/"
+   },
+   "sources": [
+    "pz-fka-s-496706"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-511173",
+   "value": {
+    "name": "Partizan 2026/27 conference league qualifiers third",
+    "season": "2026/27",
+    "type": "conference league qualifiers third",
+    "manufacturer": "Kappa",
+    "sponsor": "MaxBet",
+    "construction": {
+     "colors": "white/black",
+     "design": "pinstripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2026-27-conference-league-qualifiers-third-kit-511173/"
+   },
+   "sources": [
+    "pz-fka-s-511173"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "k-2026-27-home",
+   "value": {
+    "name": "Partizan 2026/27 home",
+    "season": "2026/27",
+    "type": "home",
+    "manufacturer": "Kappa",
+    "sponsor": "MaxBet",
+    "construction": {
+     "colors": "white/black/gold",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2026-27-home-kit-496707/"
+   },
+   "sources": [
+    "pz-fka-s-496707"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "pz-fka-539081",
+   "value": {
+    "name": "Partizan 2026/27 home v2",
+    "season": "2026/27",
+    "type": "home v2",
+    "manufacturer": "Kappa",
+    "sponsor": "MaxBet",
+    "construction": {
+     "colors": "white/black/gold",
+     "design": "stripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2026-27-home-v2-kit-539081/"
+   },
+   "sources": [
+    "pz-fka-s-539081"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  },
+  {
+   "id": "k-2026-27-third",
+   "value": {
+    "name": "Partizan 2026/27 third",
+    "season": "2026/27",
+    "type": "third",
+    "manufacturer": "Kappa",
+    "sponsor": "MaxBet",
+    "construction": {
+     "colors": "white/black/gray",
+     "design": "pinstripes"
+    },
+    "reference": "https://www.footballkitarchive.com/fk-partizan-2026-27-third-kit-504483/"
+   },
+   "sources": [
+    "pz-fka-s-504483"
+   ],
+   "confidence": 2,
+   "status": "approved",
+   "researchedAt": "2026-11-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "approvedAt": "2026-11-28",
+   "approvedBy": "editorial:2026-11-28",
+   "notes": "Season, type, design, colours, maker and sponsor as Football Kit Archive lists them on the kit's own page, collected 2026-11-28. Single publisher, approved under the owner's standing decision of 8.10.2026 that kit records need no second source."
+  }
+ ],
+ "skipped": []
+}

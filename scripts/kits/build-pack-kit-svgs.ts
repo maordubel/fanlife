@@ -22,7 +22,8 @@ const INK:Record<string,string>={
  green:'#00874f',emerald:'#00874f','dark green':'#00543c','light green':'#5cb85c',lime:'#9bd13f',teal:'#008080',
  blue:'#1f4ea8','royal blue':'#1f4ea8','navy':'#14213d','navy blue':'#14213d','sky blue':'#6cace4',skyblue:'#6cace4','light blue':'#6cace4',
  coral:'#f2735f',yellow:'#f2c500',gold:'#c9a227',golden:'#c9a227',orange:'#f26b21',purple:'#5b2a86',violet:'#5b2a86',pink:'#e8749a',
- grey:'#8a8d8f',gray:'#8a8d8f',silver:'#b8bcc0',charcoal:'#36454f',brown:'#6b4226',beige:'#d8c9a3',turquoise:'#30b7c0',
+ grey:'#8a8d8f',gray:'#8a8d8f','dark gray':'#4a4d50','dark grey':'#4a4d50','light gray':'#c4c7c9','light grey':'#c4c7c9',anthracite:'#36454f',
+ 'dark blue':'#14213d','dark navy':'#0e1830','midnight blue':'#191970','petrol':'#1f5f6b','mint':'#98d7c2','bordeaux':'#6d1a36','wine':'#6d1a36','dark red':'#8b0d1f','bronze':'#a0703c','copper':'#b87333','khaki':'#b5a26a','olive':'#6b6b2a','lilac':'#b79fd1','lavender':'#b79fd1','magenta':'#c2185b','rose':'#e8749a','salmon':'#f28c7a','peach':'#f6b38a','sand':'#d8c9a3','off-white':'#f4ecd8','off white':'#f4ecd8',silver:'#b8bcc0',charcoal:'#36454f',brown:'#6b4226',beige:'#d8c9a3',turquoise:'#30b7c0',
 }
 const DESIGNS=new Set(['stripes','hoops','pinstripes','half-and-half','sash','chest band','diagonal','contrasting sleeves','gradient','graphic'])
 function design(raw:unknown):string{
@@ -40,6 +41,8 @@ function design(raw:unknown):string{
  return DESIGNS.has(s)?s:'plain'
 }
 const words=(raw:unknown):string[]=>String(raw||'').toLowerCase().split(/[\/,&+]| and /).map(w=>w.trim()).filter(w=>!!INK[w])
+/** The club's crest file is today's crest: a shirt older than this season prints none rather than a crest of the wrong era (rule 25, 28.11.2026). */
+const CREST_FROM:Record<string,string>={fenerbahce:'2000/01','partizan-belgrade':'2000/01'}
 const real=(v:unknown)=>typeof v==='string'&&v.trim()&&!/^(-|none|unbranded|unknown|n\/a|in-?house|in house|own|homemade|maroc)$/i.test(v.trim())?v.trim():null
 
 async function main(){
@@ -73,12 +76,14 @@ async function main(){
     shirt:{design:design(v.construction?.design??v.design),colours:cols,hex:Object.fromEntries(cols.map(c=>[c,INK[c]!])),measured:{},...(visibleIds?{artwork:{omitUnmeasuredGraphics:true}}:{})},
     ...(sh?{shorts:{colour:sh,hex:INK[sh],trim:null,trimHex:null}}:{}),...(so?{socks:{colour:so,hex:INK[so],trim:null,trimHex:null,bands:false}}:{}),
     maker:real(v.manufacturer??v.maker),sponsor:real(v.sponsor),shortsSponsor:null,sources:f.sources,readUnsure:!!visibleIds,
+    ...(v.reference?{sourceUrl:v.reference}:{}),...(CREST_FROM[club]?{crestOmitted:season<CREST_FROM[club]!}:{}),
     ...(visibleIds?{crestOmitted:season<'1993/94'||season>='2026/27'||!['home','away','third'].includes(type.toLowerCase())}:{})})
    fromPack++
   }
   // the owner's own corrections win over every other source (rule 18), field by field
   const fixes=(JSON.parse(readFileSync('content/manual/kit-owner-corrections.json','utf8')) as Record<string,Record<string,Record<string,unknown>>>)[club]??{}
   for(const k of kits){const fx=fixes[String(k.id)];if(fx)Object.assign(k,fx,{ownerCorrected:true})}
+  if(CREST_FROM[club])for(const k of archive.kits)k.crestOmitted=String(k.season)<CREST_FROM[club]!
   if(visibleIds&&kits.length!==visibleIds.size)throw new Error(`${club}: ${visibleIds.size-kits.length} visible kits need documented artwork`)
   const file=`content/generated/kit-svgs/${club}.json`
   writeFileSync(file,JSON.stringify({club,kits})+'\n')
