@@ -81,4 +81,9 @@ describe('LIFE · the kiosk slip (lib/life/hood/slip.ts)', () => {
     expect(parseSave(JSON.stringify({...JSON.parse(raw), shirts: ['x', 12, 1980.5], slip: '<b>'}))).toMatchObject({v: 1})
     expect(parseSave(JSON.stringify({...JSON.parse(raw), shirts: ['x', 12, 1980.5], slip: '<b>'}))?.shirts).toEqual([])
   })
+  it('counts a night he cut from the paper once more than a night he only stood at', () => {
+    const base = {things: null, born: 1978, age: 9, money: 0, keeps: [], moments: {}, sources: [], shirts: [], cards: []}
+    const stub = {mission: 'the-way-in', date: '17 SEPTEMBER 1986', result: '3-0', title: 'Us 3-0 Them', watch: false}
+    expect(cupboardOf({...base, stubs: [{...stub, clipped: true}]}).total).toBe(cupboardOf({...base, stubs: [stub]}).total + 1)
+  })
 })

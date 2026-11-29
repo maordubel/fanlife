@@ -6,7 +6,7 @@
  * Nothing here ends the game: a device that cannot draw the street shows a card, nothing else is a fail state.
  */
 import {Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState} from 'react'
-import {homeCall, homePaid, homeSpec, type HomeCall} from '@/lib/life/hood/home'
+import {clipFlag, homeCall, homePaid, homeSpec, type HomeCall} from '@/lib/life/hood/home'
 import type {MissionResult, MissionSpec} from '@/lib/life/rush/spec'
 import {hoodLevel, hoodSpec, type HoodClub} from '@/lib/life/hood/level'
 import {openStep, personNear, startHood, stepHood, type HoodEvent, type HoodRun} from '@/lib/life/hood/run'
@@ -240,9 +240,11 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       // the kiosk is also a counter: the slip (three sourced questions for pocket money) and the rail (the cupboard)
       const counter = who === 'kiosk' && st.keeps.includes('shirt')
       // Dad stands at the door of the flat: when something is waiting inside, he is the way up
-      const up = who === 'dad' && !!homeNow()
+      const upCall = who === 'dad' ? homeNow() : null, up = !!upCall
+      // the morning after: he does not talk about Saturday's player, he talks about last night, as the archive records it
+      const after = upCall?.template === 'clipping-hunt' && upCall.night ? hoodWord('hood.home.after', {night: `${upCall.night.on ? slateDate(upCall.night.on) : String(upCall.night.year)} · ${upCall.night.title}`}) : null
       if (line || counter || up) {
-        saidRef.current = {'say:street': line ? hoodWord(line.key, line.vars) : hoodWord(up ? 'hood.home.hello' : 'hood.kiosk.hello')}
+        saidRef.current = {'say:street': after ?? (line ? hoodWord(line.key, line.vars) : hoodWord(up ? 'hood.home.hello' : 'hood.kiosk.hello'))}
         const choices: TalkChoice[] | undefined = counter ? [...(slipToday().length ? [{key: 'hood.kiosk.slip', to: null, effect: 'hood:slip' as const}] : []), {key: 'hood.kiosk.rail', to: null, effect: 'hood:rail' as const}, {key: 'hood.kiosk.on', to: script.start}] : up ? [{key: 'hood.home.in', to: null, effect: 'hood:home' as const}, {key: 'hood.home.on', to: script.start}] : undefined
         script = {...script, start: 'street', nodes: {...script.nodes, street: {id: 'street', who, line: 'say:street', ...(choices ? {choices} : {next: script.start})}}}
       }
@@ -688,7 +690,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   const shirt = kitOfYear(club.things, yearOf(club.born, 7))
   /* the cupboard: what the life kept, with when and how (cupboard.ts) */
   const keepSources = useMemo<KeepSource[]>(() => MISSIONS.flatMap(m => m.aftermath.flatMap(e => 'keep' in e ? [{keep: e.keep, mission: m.id, age: m.age}] : [])), [])
-  const stubs = useMemo<Stub[]>(() => play.state.done.flatMap(id => { const n = nights[id], r = n ? slateOf(n)?.result : null; return n && r ? [{mission: id, date: n.on ? slateDate(n.on) : String(n.year), result: r, title: n.title, watch: !!watchForNight(club.id, n)}] : [] }), [play.state.done, nights, club.id])
+  const stubs = useMemo<Stub[]>(() => play.state.done.flatMap(id => { const n = nights[id], r = n ? slateOf(n)?.result : null; return n && r ? [{mission: id, date: n.on ? slateDate(n.on) : String(n.year), result: r, title: n.title, watch: !!watchForNight(club.id, n), clipped: !!play.state.flags[clipFlag(id)]}] : [] }), [play.state.done, play.state.flags, nights, club.id])
   const cup = useMemo(() => cupboardOf({things: club.things, born: club.born, age: play.state.age, money: play.state.money, keeps: play.state.keeps, moments: Object.fromEntries(MOMENTS.flatMap(m => { const id = momentOf(play.state, m.mission); return id ? [[m.mission, id]] : [] })), sources: keepSources, shirts, cards, stubs}), [club.things, club.born, play.state, keepSources, shirts, cards, stubs])
   const onBuy = (year: number) => {
     const out = buyShirt(cup, year, shirtsRef.current)
