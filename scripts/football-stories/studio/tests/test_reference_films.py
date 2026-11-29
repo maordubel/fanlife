@@ -24,6 +24,17 @@ class ReferenceNotes(unittest.TestCase):
         self.assertIsNone(pipeline.reference_of('script | no-such-film'))
         self.assertIsNone(pipeline.reference_of('script | ../etc/passwd'))
 
+    def test_every_reference_is_told_in_pictures(self):
+        """Owner, 29.11.2026: the first cut of these films was "old graphics, not viral": two of every three beats were
+        flat number cards. A reference is told in pictures (the press collage, the reveals, the shirt and the player
+        cards come with them); a card is kept for a peak."""
+        for name, *_ in REFS:
+            s = json.loads((DOS / f'{name}.script.json').read_text(encoding='utf-8'))
+            types = [b['visual']['type'] for ch in s['chapters'] for b in ch['beats']]
+            flat = sum(t in ('stat', 'fact', 'timeline', 'table') for t in types)
+            self.assertGreaterEqual(types.count('illustration') / len(types), 0.5, name)
+            self.assertLessEqual(flat, 2, name)
+
     def test_every_reference_has_sourced_claims(self):
         for name, *_ in REFS:
             for c in json.loads((DOS / f'{name}.json').read_text(encoding='utf-8'))['claims']:

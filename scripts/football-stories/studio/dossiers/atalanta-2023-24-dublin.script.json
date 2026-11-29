@@ -106,11 +106,9 @@
       "w-final"
      ],
      "visual": {
-      "type": "stat",
-      "value": "1963",
-      "label": "Atalanta's last major trophy",
-      "claim": "w-1963",
-      "backdrop": "beat:common/old-photo-wall-kr"
+      "type": "illustration",
+      "art": "beat:common/old-photo-wall-kr",
+      "caption": "Atalanta's last major trophy"
      }
     },
     {
@@ -133,11 +131,9 @@
       "w-final"
      ],
      "visual": {
-      "type": "fact",
-      "heading": "Bayer Leverkusen · 2023–24",
-      "text": "Champions of Germany. Unbeaten in 51 matches, a European record.",
-      "claim": "w-final",
-      "backdrop": "beat:common/foreign-stadium-stands-n"
+      "type": "illustration",
+      "art": "beat:common/foreign-stadium-stands-n",
+      "caption": "Bayer Leverkusen · 2023–24"
      },
      "mood": "tense"
     },
@@ -181,9 +177,9 @@
       "atalanta:a-m-2023-10-05-sporting-cp-atalanta"
      ],
      "visual": {
-      "type": "goal",
-      "claim": "atalanta:a-m-2023-10-05-sporting-cp-atalanta",
-      "scorer": 0
+      "type": "illustration",
+      "art": "beat:common/terrace-full-kr",
+      "caption": ""
      },
      "camera": "drift"
     },
@@ -194,7 +190,7 @@
       "atalanta:a-m-2023-11-09-atalanta-sturm-graz"
      ],
      "visual": {
-      "type": "versus",
+      "type": "matchday",
       "claim": "atalanta:a-m-2023-10-26-sturm-graz-atalanta"
      }
     },
@@ -205,8 +201,9 @@
       "atalanta:a-m-2023-12-14-rakow-atalanta"
      ],
      "visual": {
-      "type": "versus",
-      "claim": "atalanta:a-m-2023-12-14-rakow-atalanta"
+      "type": "illustration",
+      "art": "beat:common/street-matchday-crowd-kr",
+      "caption": ""
      },
      "sfx": "roar"
     },
@@ -245,9 +242,8 @@
       "atalanta:a-m-2024-03-06-sporting-cp-atalanta"
      ],
      "visual": {
-      "type": "goal",
-      "claim": "atalanta:a-m-2024-03-06-sporting-cp-atalanta",
-      "scorer": 0
+      "type": "matchday",
+      "claim": "atalanta:a-m-2024-03-06-sporting-cp-atalanta"
      }
     },
     {
@@ -256,9 +252,9 @@
       "atalanta:a-m-2024-03-14-atalanta-sporting-cp"
      ],
      "visual": {
-      "type": "goal",
-      "claim": "atalanta:a-m-2024-03-14-atalanta-sporting-cp",
-      "scorer": 0
+      "type": "illustration",
+      "art": "beat:common/street-matchday-crowd-kr",
+      "caption": ""
      },
      "sfx": "roar"
     },
@@ -287,7 +283,7 @@
       "w-anfield"
      ],
      "visual": {
-      "type": "versus",
+      "type": "matchday",
       "claim": "atalanta:a-m-2024-04-11-liverpool-atalanta"
      },
      "camera": "push"
@@ -313,8 +309,9 @@
       "atalanta:a-m-2024-04-11-liverpool-atalanta"
      ],
      "visual": {
-      "type": "versus",
-      "claim": "atalanta:a-m-2024-04-18-atalanta-liverpool"
+      "type": "illustration",
+      "art": "beat:common/close-fingers-crossed-kr",
+      "caption": ""
      },
      "mood": "tense"
     },
@@ -340,9 +337,8 @@
       "atalanta:a-m-2024-05-02-marseille-atalanta"
      ],
      "visual": {
-      "type": "goal",
-      "claim": "atalanta:a-m-2024-05-02-marseille-atalanta",
-      "scorer": 0
+      "type": "matchday",
+      "claim": "atalanta:a-m-2024-05-02-marseille-atalanta"
      }
     },
     {
@@ -351,9 +347,9 @@
       "atalanta:a-m-2024-05-09-atalanta-marseille"
      ],
      "visual": {
-      "type": "goal",
-      "claim": "atalanta:a-m-2024-05-09-atalanta-marseille",
-      "scorer": 2
+      "type": "illustration",
+      "art": "beat:common/celebration-pile-kr",
+      "caption": ""
      },
      "sfx": "roar",
      "mood": "joy"
@@ -366,15 +362,9 @@
       "atalanta:at-hist-2024-04-24-1749a8eb29"
      ],
      "visual": {
-      "type": "timeline",
-      "claims": [
-       "atalanta:at-hist-2024-01-10-d81c4a6368",
-       "atalanta:at-hist-2024-04-03-08f468ac7c",
-       "atalanta:at-hist-2024-04-24-1749a8eb29",
-       "atalanta:at-hist-2024-05-15-ce42245632"
-      ],
-      "label": "The Coppa Italia",
-      "backdrop": "beat:common/newspaper-stand-n"
+      "type": "illustration",
+      "art": "beat:common/newspaper-stand-n",
+      "caption": "The Coppa Italia"
      }
     },
     {
@@ -386,11 +376,8 @@
       "w-final"
      ],
      "visual": {
-      "type": "fact",
-      "heading": "Two finals, one week",
-      "text": "Coppa Italia final: Atalanta 0–1 Juventus. Seven days later, Dublin.",
-      "claim": "w-cup-final",
-      "backdrop": "beat:common/dressing-room-silence-kr"
+      "type": "matchday",
+      "claim": "atalanta:a-m-2024-05-09-atalanta-marseille"
      },
      "mood": "tense"
     },
@@ -431,9 +418,9 @@
       "w-final"
      ],
      "visual": {
-      "type": "goal",
-      "claim": "atalanta:a-m-2024-05-22-atalanta-leverkusen",
-      "scorer": 0
+      "type": "illustration",
+      "art": "beat:common/street-matchday-crowd-kr",
+      "caption": ""
      },
      "sfx": "roar"
     },
@@ -444,9 +431,9 @@
       "w-final"
      ],
      "visual": {
-      "type": "goal",
-      "claim": "atalanta:a-m-2024-05-22-atalanta-leverkusen",
-      "scorer": 1
+      "type": "illustration",
+      "art": "beat:common/street-matchday-crowd-kr",
+      "caption": ""
      },
      "sfx": "roar"
     },
@@ -457,9 +444,8 @@
       "atalanta:a-m-2024-05-22-atalanta-leverkusen"
      ],
      "visual": {
-      "type": "illustration",
-      "art": "beat:common/last-minute-clock-n",
-      "caption": "Waiting for Leverkusen"
+      "type": "matchday",
+      "claim": "atalanta:a-m-2024-05-22-atalanta-leverkusen"
      },
      "mood": "tense",
      "camera": "slow"
@@ -486,11 +472,9 @@
       "w-1963"
      ],
      "visual": {
-      "type": "stat",
-      "value": "51",
-      "label": "Leverkusen's run · ended in Dublin",
-      "claim": "w-final",
-      "backdrop": "beat:common/trophy-lift-crowd-kr"
+      "type": "illustration",
+      "art": "beat:common/trophy-lift-crowd-kr",
+      "caption": "Leverkusen's run · ended in Dublin"
      },
      "mood": "joy"
     },

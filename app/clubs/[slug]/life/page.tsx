@@ -50,12 +50,13 @@ export default async function Page({params, searchParams}: {params: {slug: strin
   if (!pack.readiness.playable) notFound()
   if (searchParams.engine !== 'classic') {
     // the nights the Fitter dated for this club's life, over the years its birth year puts them in
-    const birth = (LIFE_TIMELINE as Record<string, {birthYear?: number} | undefined>)[id]?.birthYear
+    const life = (LIFE_TIMELINE as Record<string, {birthYear?: number; chapterNights?: Record<string, string>} | undefined>)[id]
+    const birth = life?.birthYear
     const born = typeof birth === 'number' ? birth : null
     return (
       <ClubSurface theme={club.data.theme} clubId={id} locale="en" tabbar={false}>
         <main id="main">
-          <HoodDoor mark={markFor(headers().get('host'), 192)} club={{id, things: lifeThings(club.data), skin: pack.skin, cast: pack.cast, nights: storyNights(rushView(club.data), born), town: club.data.identity.city, born, country: club.data.identity.country}} quality={searchParams.quality === 'high' ? 'high' : searchParams.quality === 'lite' ? 'lite' : undefined} />
+          <HoodDoor mark={markFor(headers().get('host'), 192)} club={{id, things: lifeThings(club.data), skin: pack.skin, cast: pack.cast, nights: storyNights(rushView(club.data), born, undefined, life?.chapterNights), town: club.data.identity.city, born, country: club.data.identity.country}} quality={searchParams.quality === 'high' ? 'high' : searchParams.quality === 'lite' ? 'lite' : undefined} />
         </main>
       </ClubSurface>
     )
