@@ -49,7 +49,7 @@ describe('LIFE · the album, a page to a season (lib/life/hood/album.ts)', () =>
     expect([0, 1, 2, 4, 5, 6].some(f => isDouble({have: 9, finds: f, left: 5}))).toBe(false)
     // nothing new left in the club's wing: every envelope is a double
     expect(isDouble({have: 4, finds: 0, left: 0})).toBe(true)
-    let flags: Record<string, unknown> = {}
+    let flags: Record<string, string | number | boolean> = {}
     flags = afterFind(flags, false); flags = afterFind(flags, true); flags = afterFind(flags, true)
     expect([findsOf(flags), doublesOf(flags)]).toEqual([3, 2])
     flags = afterSwapDouble(flags); flags = afterSwapDouble(flags); flags = afterSwapDouble(flags)

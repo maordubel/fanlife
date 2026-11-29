@@ -68,5 +68,6 @@ export const isDouble = (o: {have: number; finds: number; left: number}): boolea
 /** which man the double is: one he holds, a different one each time */
 export const doubleOf = <T extends {id: string}>(held: readonly T[], finds: number): T | null => held.length ? held[finds % held.length]! : null
 /** the flags after an envelope (`double`: it was one he had) and after a double went over the wall */
-export const afterFind = (flags: Readonly<Record<string, unknown>>, double: boolean): Record<string, unknown> => ({...flags, [FINDS_FLAG]: findsOf(flags) + 1, ...(double ? {[DOUBLES_FLAG]: doublesOf(flags) + 1} : {})})
-export const afterSwapDouble = (flags: Readonly<Record<string, unknown>>): Record<string, unknown> => ({...flags, [DOUBLES_FLAG]: Math.max(0, doublesOf(flags) - 1)})
+type Flags = Record<string, string | number | boolean>
+export const afterFind = (flags: Readonly<Flags>, double: boolean): Flags => ({...flags, [FINDS_FLAG]: findsOf(flags) + 1, ...(double ? {[DOUBLES_FLAG]: doublesOf(flags) + 1} : {})})
+export const afterSwapDouble = (flags: Readonly<Flags>): Flags => ({...flags, [DOUBLES_FLAG]: Math.max(0, doublesOf(flags) - 1)})
