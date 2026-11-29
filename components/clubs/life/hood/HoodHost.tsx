@@ -615,7 +615,9 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
             if (ae.k === 'shot') cue(ae.in ? 'objective' : 'click')
             else if (ae.k === 'three') { const cur = playRef.current.state, best = Math.max(Number(cur.flags[THREE_FLAG]) || 0, ae.goals)
               showBanner(ae.goals === 3 ? 'major' : 'minor', hoodWord('hood.three.title', {n: String(ae.goals)}), hoodWord(ae.goals === 3 ? 'hood.three.best' : 'hood.three.sub'))
-              if (best !== cur.flags[THREE_FLAG]) { setPlay({...playRef.current, state: {...cur, flags: {...cur.flags, [THREE_FLAG]: best}}}); window.setTimeout(persist, 0) } }
+              // his best is kept; the first three of three is remembered by the street (his mate's bond and his name, once)
+              const first3 = best === 3 && Number(cur.flags[THREE_FLAG]) !== 3
+              if (best !== cur.flags[THREE_FLAG]) { setPlay({...playRef.current, state: {...cur, flags: {...cur.flags, [THREE_FLAG]: best}, ...(first3 ? {rep: cur.rep + 1, bonds: {...cur.bonds, mate: (cur.bonds.mate ?? 0) + 1}} : {})}}); window.setTimeout(persist, 0) } }
           }
           if (input.act) act.current = false
           if (shellRef.current.screen === 'playing') handle(ev)
