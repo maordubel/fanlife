@@ -709,3 +709,10 @@
 /* a night he cut from the paper: the stub carries the clipping's dashed edge and says so */
 .lgCupStubs li[data-clip='true'] { outline: 1px dashed color-mix(in srgb, var(--lg-navy) 55%, transparent); outline-offset: -5px; }
 .lgCupStubs em { grid-column: 1 / -1; font-style: normal; font-size: .6875rem; letter-spacing: .06em; opacity: .75; margin-block-start: 4px; }
+/* the night's own line (day · score) is the reason he is running: it is read whole on a phone, and the kick-off clock is one line under the chips */
+.lgTick { inline-size: max-content; max-inline-size: calc(100% - 24px); white-space: nowrap; }
+@media (max-width: 719px) {
+  .lgObj small { letter-spacing: .04em; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.25; }
+  .lgChips2 { inset-block-start: calc(10px + var(--lg-safe-t) + 104px); }
+  .lgTick { inset-block-start: calc(152px + var(--lg-safe-t, 0px)); }
+}

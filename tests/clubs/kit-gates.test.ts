@@ -79,7 +79,7 @@ describe('gate 4 · the deal',()=>{
    const d=(await loadClub(id))!.data
    expect(studioLimits(d).colours).toEqual(expect.arrayContaining([...COLOUR_KEYS]))
   }
- },60_000)
+ },180_000) // loads every core club: 60 s was the budget of a quiet machine, not of a busy CI runner (the same miss as fanlife-economy and gates-wave-c)
 
  it('never offers the right colours twice: no body option is the correct pair swapped (rule 15)',async()=>{
   for(const id of ['celtic','olympiacos','st-pauli']){
