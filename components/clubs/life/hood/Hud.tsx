@@ -14,6 +14,8 @@ export type HudProps = {
   w: W; refs: HudRefs; hidden: boolean; touch: boolean; cam: 'chase' | 'eyes'; sprintOn: boolean; ghost: boolean; onCoachOk: () => void
   kicker: string; objective: string; free: boolean; hasTarget: boolean
   place: string | null; banner: Banner | null; near: string | null; cash: number
+  /** the objective is the notebook's door */ onNotebook?: () => void
+  /** the album's page of the season he is living: how many of its men he has (the hunt, said on the glass) */ album?: {season: string; n: number; all: number; whole: boolean} | null; onAlbum?: () => void
   stickAt: {x: number; y: number; dx: number; dy: number} | null
   onMap: () => void; onPause: () => void; onBag: () => void; onCam: () => void; onTalk: () => void; onSprint: (on: boolean) => void
   stick: {down: (e: RPE<HTMLDivElement>) => void; move: (e: RPE<HTMLDivElement>) => void; up: (e: RPE<HTMLDivElement>) => void}
@@ -36,13 +38,13 @@ export function Hud(p: HudProps) {
         <svg className={css.lgRing} viewBox="0 0 100 100" aria-hidden="true"><circle className={css.lgRingBg} cx="50" cy="50" r={RING_R} /><circle ref={refs.ring} className={css.lgRingFg} cx="50" cy="50" r={RING_R} strokeDasharray={RING_LEN} strokeDashoffset={RING_LEN} /></svg>
       </button>
       <div className={css.lgGlass + ' ' + css.lgObj} aria-live="polite" data-free={p.free} data-life="hood-job">
-        <small>{p.kicker}</small>
-        <b>{p.objective}</b>
+        {p.onNotebook ? <button type="button" className={css.lgObjBtn} onClick={p.onNotebook} aria-label={w('hood.note.open')} data-life="hood-notebook-door"><small>{p.kicker}</small><b>{p.objective}</b></button> : <><small>{p.kicker}</small><b>{p.objective}</b></>}
         <span><i ref={refs.arrow} className={css.lgArrow} aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l8 19-8-5-8 5z" /></svg></i><bdi ref={refs.dist} /></span>
       </div>
       <div className={css.lgChips2}>
         <span className={css.lgGlass + ' ' + css.lgPill} aria-label={w('hood.hud.time')}><Icon n="pin" /><b ref={refs.clock} style={{fontWeight: 400}}>17:40</b></span>
         <span className={css.lgGlass + ' ' + css.lgPill} aria-label={w('hood.hud.cash')}><Icon n="coin" />{p.cash}</span>
+        {p.album && p.onAlbum && <button type="button" className={css.lgGlass + ' ' + css.lgPill + ' ' + css.lgAlbumChip} data-whole={p.album.whole} aria-label={w('hood.album.chip', {season: p.album.season, n: String(p.album.n), all: String(p.album.all)})} onClick={p.onAlbum} data-life="hood-album-chip"><Icon n="album" /><b>{p.album.season}</b>{w('hood.album.count', {n: String(p.album.n), all: String(p.album.all)})}</button>}
         {typeof p.heart === 'number' && <span className={css.lgGlass + ' ' + css.lgPill + ' ' + css.lgHeart} aria-label={w('feel.heart.label')} title={w('feel.heart.label')}><i aria-hidden="true" style={{inlineSize: `${Math.max(4, p.heart)}%`}} /><b>{w('feel.heart')}</b>{p.heart}</span>}
       </div>
       {p.feel && (p.feel.clock || p.feel.promises.length > 0 || p.feel.watch || p.feel.carry || p.feel.find) && (

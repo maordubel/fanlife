@@ -92,7 +92,8 @@ export function createTroupe(x: {max: number; lite: boolean}): Troupe {
   function wearOf(h: Human, a: CharAsset): Set<string> {
     const o = h.o, adult = !o.child && a.id !== 'teen', out = new Set<string>()
     // a look is dressed already: its moustache, its cap, its apron, its glasses
-    if (a.look) { for (const w of a.look.wear) out.add(w); return out }
+    // (the boy's look was drawn with a school bag: he carries none unless this body is asked to — `pack`, age.ts)
+    if (a.look) { for (const w of a.look.wear) if (w !== 'Acc_backpack' || o.pack) out.add(w); return out }
     if ((o.rank ?? 2) <= 1) {
       if (o.wear?.cap) out.add('Acc_cap_flat')
       if (o.wear?.glasses) out.add('Acc_glasses_round')
@@ -207,7 +208,7 @@ export function createTroupe(x: {max: number; lite: boolean}): Troupe {
     recast(fig, cast, patch) {
       const h = humanOf(fig); if (!h || gone || h.dead) return
       const o = {...h.o, ...patch}
-      if (h.cast === cast && Math.abs(o.height - h.o.height) < 0.005 && !!o.child === !!h.o.child && !!o.pack === !!h.o.pack) return
+      if (h.cast === cast && Math.abs(o.height - h.o.height) < 0.005 && !!o.child === !!h.o.child && !!o.pack === !!h.o.pack && o.top === h.o.top) return
       h.o = o; h.cast = cast
       strip(h)
       const u = h.root.userData as {child: boolean; tall: number}

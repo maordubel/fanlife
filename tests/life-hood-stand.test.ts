@@ -12,6 +12,7 @@ describe('LIFE · the stand is part of the street (lib/life/hood/places/stand.ts
     expect(p.gate.w).toBeGreaterThanOrEqual(p.tunnel.x1 - p.tunnel.x0)
     expect(standFloor(p)).toHaveLength(2)
     expect(inStand(p, 0, p.walkway.z0 + 1)).toBe(true)
+    expect(inStand(p, 0, p.walkway.z0 + 0.2)).toBe(false)          // he stops short of the barrier, not inside it
     expect(inStand(p, 0, p.walkway.z0 - 1)).toBe(false)            // the rows are not his to walk on
     expect(inStand(p, p.tunnel.x1 + 2, p.wallZ)).toBe(false)       // nor the wall
   })

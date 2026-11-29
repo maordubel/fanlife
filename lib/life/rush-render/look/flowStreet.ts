@@ -35,6 +35,8 @@ export type FlowCtx = {
   blocks: Block[]
   /** told where the buildings now stand, so the town hangs its balconies, awnings and pilotis on the pictures (town.ts) */
   onFronts?: (list: TownFront[]) => void
+  /** rooms inside a west-side building along these z (the flat): the mass of any building over them starts at `top` */ hollow?: {z0: number; z1: number; top: number}
+  /** ground something else stands on (the school and its yard): no painted row is drawn across it */ lots?: {x0: number; x1: number; z0: number; z1: number}[]
 }
 export type FlowDress = {update(cam: THREE.Vector3): void; ready(): Promise<FlowReport>; dispose(): void}
 export type FlowReport = {facades: string[]; stadium: string | null; skyline: string | null; air?: string[]; env?: string | null; urls: string[]}
@@ -191,7 +193,10 @@ export function dressFlow(x: FlowCtx): FlowDress {
     const box = keep(new THREE.BoxGeometry(1, 1, 1))
     const vol = new THREE.InstancedMesh(box, x.wallMat ?? keep(new THREE.MeshStandardMaterial({color: '#ffffff', roughness: 0.9})), fronts.length)
     const m4 = new THREE.Matrix4()
-    fronts.forEach((fr, k) => { const L = loaded[fr.i]!; m4.makeScale(9.9, fr.H, fr.W - 0.02).setPosition(fr.s * (walk + 0.06 + 4.95), fr.H / 2 + fr.lift, fr.zc); vol.setMatrixAt(k, m4); vol.setColorAt(k, C(L.avg).lerp(C('#d8d0c2'), 0.35).multiplyScalar(1.05)) })
+    fronts.forEach((fr, k) => { const L = loaded[fr.i]!
+      // a building with rooms in it (the flat behind the front door) is hollow up to their ceiling: its mass begins above them
+      const hol = x.hollow && fr.s < 0 && fr.zc + fr.W / 2 > x.hollow.z0 && fr.zc - fr.W / 2 < x.hollow.z1 ? Math.min(x.hollow.top, fr.H - 0.5) : 0
+      m4.makeScale(9.9, fr.H - hol, fr.W - 0.02).setPosition(fr.s * (walk + 0.06 + 4.95), (fr.H + hol) / 2 + fr.lift, fr.zc); vol.setMatrixAt(k, m4); vol.setColorAt(k, C(L.avg).lerp(C('#d8d0c2'), 0.35).multiplyScalar(1.05)) })
     vol.receiveShadow = true; group.add(vol)
     roofs(fronts.map(fr => ({s: fr.s, zc: fr.zc, W: fr.W, H: fr.H + fr.lift})))
     // the town's 3D modules on these walls: storeys read from each picture (a shop floor, then ~3.1 m a storey)
@@ -224,7 +229,11 @@ export function dressFlow(x: FlowCtx): FlowDress {
       const fz = cz + row * 6.98
       let xa = level.walk + 10
       while (xa < level.side + 40) {
-        const i = Math.floor(rnd() * own.length), L = own[i]!, H = L.H * (0.95 + rnd() * 0.1), W = H * (0.65 + rnd() * 0.3)
+        const i = Math.floor(rnd() * own.length), L = own[i]!, H = L.H * (0.95 + rnd() * 0.1)
+        let W = H * (0.65 + rnd() * 0.3)
+        // a lot in this row (the school): the row stops at its near edge and starts again at its far one
+        { const zb = cz + row * 12, lot = x.lots?.find(q => zb > q.z0 - 5 && zb < q.z1 + 5 && side * (xa + W) > Math.min(q.x0, q.x1) && side * xa < Math.max(q.x0, q.x1) && (side > 0 ? q.x1 > 0 : q.x0 < 0))
+          if (lot) { const near = side > 0 ? lot.x0 : -lot.x1, far = side > 0 ? lot.x1 : -lot.x0; if (near - xa > 1.2) W = near - xa; else { xa = far; continue } } }
         const b = per.get(i) ?? {pos: [], nor: [], uv: [], idx: []}; per.set(i, b)
         const x0 = side * xa, x1 = side * (xa + W), n0 = b.pos.length / 3
         // the viewer's left and right, standing in the crossing and facing the row

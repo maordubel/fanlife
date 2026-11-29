@@ -24,7 +24,7 @@ describe('LIFE · the cupboard (lib/life/hood/cupboard.ts)', () => {
     const shirt = c.shelf.find(k => k.id === 'shirt')!
     expect(shirt).toMatchObject({mission: 'six-short', age: 7, year: BORN + 7, film: 'first-shirt', momentKey: 'story.moment.six-short.wear.after', art: `/k/${BORN + 7}.svg`})
     expect(c.shelf.find(k => k.id === 'ticket')!.film).toBe('with-dad')
-    expect(c.shelf.find(k => k.id === 'scarf')!.film).toBeNull()
+    expect(c.shelf.find(k => k.id === 'scarf')!.film).toBe('the-scarf')
     for (const k of c.shelf) { expect(storyWord(k.nameKey), k.nameKey).not.toBe(k.nameKey); expect(storyWord(k.lineKey), k.lineKey).not.toBe(k.lineKey); if (k.momentKey) expect(storyWord(k.momentKey)).not.toBe(k.momentKey) }
   })
   it('sells only seasons he has lived: none from before he was seven, none from the future', () => {

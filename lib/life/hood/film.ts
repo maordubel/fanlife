@@ -10,19 +10,20 @@
  * What a film may say: nothing about the club that the archive does not hold. The shirt on the glass is the kit
  * archive's own; the night is printed as recorded or not at all. The words are the family's, never a fact.
  */
-export type FilmId = 'first-shirt' | 'with-dad' | 'same-step' | 'their-first' | 'cold-open'
+export type FilmId = 'the-scarf' | 'first-shirt' | 'with-dad' | 'same-step' | 'their-first' | 'kick-off' | 'the-goal' | 'cold-open'
 export type FilmMood = 'neutral' | 'warm' | 'smile' | 'laugh' | 'proud' | 'surprised'
-export type FilmPose = {speed?: number; mood?: FilmMood; joy?: number; lookDown?: number; celebrate?: boolean; gesture?: 'give' | 'thumb' | 'shoulder' | 'shrug' | 'wave' | null; /** his hand goes to the boy: chest (handing over) or shoulder */ reach?: 'chest' | 'shoulder' | null; bend?: number}
+export type FilmPose = {speed?: number; mood?: FilmMood; joy?: number; lookDown?: number; celebrate?: boolean; gesture?: 'give' | 'thumb' | 'shoulder' | 'shrug' | 'wave' | 'scarfOn' | 'ruffle' | null; /** his hand goes to the boy: chest (handing over) or shoulder */ reach?: 'chest' | 'shoulder' | null; bend?: number}
 export type FilmActor = {x: number; z: number; /** the way he faces, radians (atan2(dx, dz)) */ face: number; pose: FilmPose}
-export type FilmCam = {x: number; y: number; z: number; lx: number; ly: number; lz: number; fov: number}
+export type FilmCam = {x: number; y: number; z: number; lx: number; ly: number; lz: number; fov: number; /** nothing nearer the lens than this is in the picture (a bollard, a post beside a lens that stands in the street) */ near?: number}
 export type FilmInsert = 'shirt' | 'night' | null
-export type FilmFrame = {id: FilmId; shot: number; /** the first frame of a shot: a cut, nothing eases across it */ cut: boolean; k: number; cam: FilmCam; hero: FilmActor; cast: (FilmActor & {who: string})[]; caption: string | null; insert: FilmInsert; done: boolean}
+export type FilmFrame = {id: FilmId; shot: number; /** the first frame of a shot: a cut, nothing eases across it */ cut: boolean; k: number; cam: FilmCam; hero: FilmActor; cast: (FilmActor & {who: string})[]; caption: string | null; insert: FilmInsert; done: boolean; /** the film's child has the scarf on in this frame (absent: on) */ kidScarf?: boolean; /** the scarf is round his neck in this frame (absent: as the life has it) */ scarf?: boolean; /** a thing held up in the picture (the season's real shirt): where it is, which way it faces, how wide */ prop: FilmProp | null}
+export type FilmProp = {kind: 'shirt'; x: number; y: number; z: number; face: number; w: number}
 /** where the film is played: he stands at `hero`, the other person at `who`, the ground lies toward `toward` */
-export type FilmWorld = {hero: {x: number; z: number}; who: {x: number; z: number}; toward: {x: number; z: number}; /** a phone held upright: two people do not fit side by side, so the two-shots are taken over a shoulder or from further back */ tall?: boolean}
+export type FilmWorld = {hero: {x: number; z: number}; who: {x: number; z: number}; toward: {x: number; z: number}; /** a phone held upright: two people do not fit side by side, so the two-shots are taken over a shoulder or from further back */ tall?: boolean; /** he is a child (under twelve): `kick-off` is seen from his height */ small?: boolean; /** he brings a child of his own now (after `their-first`): the child is at his other side */ kid?: boolean; /** the one the film is `with` is not at his side any more (after `the-empty-seat`): nobody is cast in that place */ gone?: boolean}
 
-type Shot = {dur: number; caption?: string; insert?: FilmInsert; /** a sound the host plays as the shot opens */ cue?: string; at(k: number, w: Geo): {cam: FilmCam; hero: FilmActor; other: FilmActor; /** anybody else the picture needs (`FILM_KID`: the child he brings, a body the street does not keep) */ more?: (FilmActor & {who: string})[]}}
+type Shot = {dur: number; caption?: string; /** the line when it depends on who he is tonight (a child, a father, a man alone) */ captionBy?: (w: Geo) => string; insert?: FilmInsert; /** a sound the host plays as the shot opens */ cue?: string; at(k: number, w: Geo): {scarf?: boolean; kidScarf?: boolean; prop?: FilmProp | null; cam: FilmCam; hero: FilmActor; other: FilmActor; /** anybody else the picture needs (`FILM_KID`: the child he brings, a body the street does not keep) */ more?: (FilmActor & {who: string})[]}}
 type V = {x: number; z: number}
-type Geo = {H: V; K: V; /** unit from him to the other person */ d: V; /** unit toward the ground */ u: V; /** the right hand of `u` */ r: V; /** along the pavement: square to `d`, on the ground's side */ a: V; tall: boolean}
+type Geo = {H: V; K: V; /** unit from him to the other person */ d: V; /** unit toward the ground */ u: V; /** the right hand of `u` */ r: V; /** along the pavement: square to `d`, on the ground's side */ a: V; tall: boolean; /** he is still a child: the picture is taken from where a child sees */ small: boolean; kid: boolean; gone: boolean}
 type Film = {with: string; /** the mission whose last step it follows; null for the picture under the cold open */ after: string | null; shots: Shot[]}
 
 const ease = (k: number) => k * k * (3 - 2 * k)
@@ -37,6 +38,29 @@ export const FILM_RUN = 6, FILM_WALK = 8
 /** the child in a film: the stage keeps one small body for it, seen only while a film casts it */
 export const FILM_KID = 'kid'
 
+/**
+ * The scarf. It was a line of talk with Dad standing there; the owner: "it does not cross the screen". Now it is filmed:
+ * his hands, close, taking it round the boy's neck (the scarf is not there, and then it is); the boy's face, down at it
+ * and up at him; and the two of them from behind, low, looking up the street to the ground, Dad's hand on his shoulder.
+ */
+const THE_SCARF: Film = {
+  with: 'dad', after: 'first-noise',
+  shots: [
+    // the hands: close on his chest and neck, Dad bending to him, once round and the knot
+    {dur: 4.4, cue: 'click', at: (k, g) => { const side = {x: -g.d.z, z: g.d.x}, dad = add(g.H, g.d, 0.62)
+      return {scarf: k > 0.5, cam: {...cam(add(add(g.H, g.d, 0.55), side, mix(1.0, 0.86, ease(k))), 1.0, add(g.H, g.d, 0.14), 0.94, mix(34, 29, ease(k))), near: 0.3},
+        hero: {...g.H, face: face(g.H, g.K), pose: {mood: k < 0.5 ? 'surprised' : 'smile', lookDown: mix(-0.25, 0.4, ease(k))}}, other: {...dad, face: face(dad, g.H), pose: {mood: 'proud', gesture: 'scarfOn', reach: 'shoulder', bend: 0.34}}} }},
+    // his face: down at it, then up at him
+    {dur: 3.4, caption: 'film.the-scarf.1', at: (k, g) => { const side = {x: -g.d.z, z: g.d.x}, dad = add(g.H, g.d, 0.62), e = ease(Math.min(1, k * 1.5))
+      return {scarf: true, cam: cam(add(add(g.H, g.d, mix(1.3, 1.16, ease(k))), side, -0.62), 1.04, g.H, 1.04, g.tall ? 34 : 30),
+        hero: {...g.H, face: face(g.H, g.K), pose: {mood: k < 0.5 ? 'smile' : 'proud', lookDown: mix(0.42, -0.3, e), joy: 0.8}}, other: {...dad, face: face(dad, g.H), pose: {mood: 'laugh', gesture: 'ruffle', reach: 'shoulder', bend: 0.25}}} }},
+    // the two of them from behind, low: the colours, his hand on the boy's shoulder, the street up to the ground
+    {dur: 4.2, cue: 'swell', caption: 'film.the-scarf.2', at: (k, g) => { const f = face({x: 0, z: 0}, g.a), r = {x: -g.a.z, z: g.a.x}, dad = add(g.H, r, 0.56)
+      return {scarf: true, cam: cam(add(add(g.H, g.a, mix(-3.2, -4.3, ease(k))), r, 0.28), mix(1.0, 1.35, ease(k)), add(add(g.H, g.a, 14), r, 0.28), 2.0, g.tall ? 50 : 42),
+        hero: {...g.H, face: f, pose: {mood: 'proud', lookDown: -0.2, joy: 1}}, other: {...dad, face: f, pose: {mood: 'proud', reach: 'shoulder'}}} }},
+  ],
+}
+
 const FIRST_SHIRT: Film = {
   with: 'kiosk', after: 'six-short',
   shots: [
@@ -44,12 +68,15 @@ const FIRST_SHIRT: Film = {
     {dur: 3.2, cue: 'click', at: (k, g) => { const mid = add(g.H, g.d, Math.hypot(g.K.x - g.H.x, g.K.z - g.H.z) / 2), side = {x: -g.d.z, z: g.d.x}
       // upright: over the boy's shoulder, the man and the shirt coming toward him; wide: the two of them from the side
       const c = g.tall ? cam(add(add(g.H, g.d, mix(-1.9, -1.5, ease(k))), side, 0.5), 1.28, g.K, 1.2, mix(48, 42, ease(k))) : cam(add(mid, side, mix(3.6, 2.9, ease(k))), mix(1.5, 1.3, k), mid, 1.05, mix(42, 36, ease(k)))
-      return {cam: c, hero: {...g.H, face: face(g.H, g.K), pose: {mood: 'surprised', lookDown: -0.3}}, other: {...g.K, face: face(g.K, g.H), pose: {mood: 'warm', gesture: 'give', reach: 'chest', bend: 0.3}}} }},
+      // the shirt itself is in his hands: the club's real shirt of that season, held out and coming across the counter
+      const hold = add(g.K, g.d, mix(-0.42, -0.62, ease(k)))
+      return {cam: {...c, near: 1.15}, prop: {kind: 'shirt', x: hold.x, y: mix(1.18, 1.08, ease(k)), z: hold.z, face: face(g.K, g.H), w: 0.52}, hero: {...g.H, face: face(g.H, g.K), pose: {mood: 'surprised', lookDown: -0.3}}, other: {...g.K, face: face(g.K, g.H), pose: {mood: 'warm', gesture: 'give', reach: 'chest', bend: 0.3}}} }},
     // the shirt itself, on the glass: the club's real shirt of that season
-    {dur: 3.8, insert: 'shirt', cue: 'stamp-new', caption: 'film.first-shirt.1', at: (k, g) => { const side = {x: -g.d.z, z: g.d.x}
-      return {cam: cam(add(add(g.H, g.d, 0.9), side, 0.62), 1.02, g.H, 0.98, mix(32, 29, k)), hero: {...g.H, face: face(g.H, g.K), pose: {mood: 'surprised', lookDown: 0.4}}, other: {...g.K, face: face(g.K, g.H), pose: {mood: 'smile'}}} }},
+    // he holds it up against himself, arms out: for a breath the picture is the shirt; then it is on (the stage dresses him at the next cut)
+    {dur: 4.6, insert: 'shirt', cue: 'stamp-new', caption: 'film.first-shirt.1', at: (k, g) => { const side = {x: -g.d.z, z: g.d.x}, front = add(g.H, g.d, 0.24)
+      return {prop: {kind: 'shirt', x: front.x, y: mix(1.0, 0.86, ease(Math.min(1, k * 2))), z: front.z, face: face(g.H, g.K), w: 0.5}, cam: cam(add(add(g.H, g.d, 0.9), side, 0.62), 1.0, g.H, 0.92, mix(40, 34, k)), hero: {...g.H, face: face(g.H, g.K), pose: {mood: 'surprised', lookDown: 0.4}}, other: {...g.K, face: face(g.K, g.H), pose: {mood: 'smile'}}} }},
     // it is on: he looks down at it, then up; the camera goes round him, low
-    {dur: 3.4, cue: 'swell', at: (k, g) => { const a = face(g.H, g.K) + mix(1.3, 0.6, ease(k)), p = {x: g.H.x + Math.sin(a) * 1.75, z: g.H.z + Math.cos(a) * 1.75}
+    {dur: 4.6, cue: 'swell', at: (k, g) => { const a = face(g.H, g.K) + mix(1.3, 0.6, ease(k)), p = {x: g.H.x + Math.sin(a) * 1.75, z: g.H.z + Math.cos(a) * 1.75}
       return {cam: cam(p, 0.8, g.H, 1.02, 36), hero: {...g.H, face: face(g.H, g.K), pose: {mood: k < 0.45 ? 'smile' : 'proud', lookDown: mix(0.45, -0.1, ease(Math.min(1, k * 1.6))), joy: 1}}, other: {...g.K, face: face(g.K, g.H), pose: {mood: 'smile', gesture: 'thumb'}}} }},
     // and he is gone along the pavement in it, the man at his counter behind him
     {dur: 4, caption: 'film.first-shirt.2', at: (k, g) => { const p = add(g.H, g.a, ease(k) * FILM_RUN), lead = add(add(p, g.a, mix(3.1, 2.3, k)), g.d, -0.55)
@@ -108,15 +135,79 @@ const THEIR_FIRST: Film = {
     // from behind, at a man's height: the child is a head at the bottom of the picture, pulling
     {dur: 3.6, cue: 'swell', caption: 'film.their-first.1', at: (k, g) => { const p = add(g.H, g.u, mix(-FILM_WALK * 0.4, -FILM_WALK * 0.1, k)), kid = add(p, g.r, -0.5), dad = add(add(p, g.r, 1.15), g.u, -1.0), f = face({x: 0, z: 0}, g.u)
       return {cam: cam(add(add(p, g.u, -2.6), g.r, -0.1), 1.66, add(p, g.u, 8), 1.7, g.tall ? 46 : 40), hero: {...p, face: f, pose: {speed: 1.1, mood: 'warm', lookDown: k > 0.6 ? 0.5 : 0}}, other: {...dad, face: f, pose: {speed: 1.1, mood: 'warm'}},
-        more: [{...kid, who: FILM_KID, face: f + 0.25, pose: {speed: 1.1, mood: 'surprised', lookDown: -0.5, gesture: k > 0.55 ? 'wave' : null}}]} }},
+        kidScarf: false, more: [{...kid, who: FILM_KID, face: f + 0.25, pose: {speed: 1.1, mood: 'surprised', lookDown: -0.5, gesture: k > 0.55 ? 'wave' : null}}]} }},
     // he bends, and the lens comes down with him to where a child sees the ground from: the night on the glass
     {dur: 4.4, insert: 'night', cue: 'crowd', caption: 'film.their-first.2', at: (k, g) => { const p = add(g.H, g.u, -FILM_WALK * 0.1 + ease(Math.min(1, k * 2)) * FILM_WALK * 0.1), kid = add(p, g.r, -0.5), dad = add(add(p, g.r, 1.15), g.u, -1.0), f = face({x: 0, z: 0}, g.u), e = ease(Math.min(1, k * 1.4))
       return {cam: cam(add(add(p, g.u, mix(-2.1, -1.5, e)), g.r, mix(-0.9, -0.27, e)), mix(1.5, 0.6, e), add(add(p, g.u, 10), g.r, -0.27), mix(4.6, 6.5, e), mix(50, 56, e)), hero: {...p, face: f, pose: {speed: k < 0.3 ? 0.6 : 0, mood: 'proud', lookDown: 0.4, bend: 0.35 * e}}, other: {...dad, face: f, pose: {mood: 'proud'}},
-        more: [{...kid, who: FILM_KID, face: f, pose: {speed: k < 0.3 ? 0.6 : 0, mood: 'surprised', lookDown: -0.5}}]} }},
+        kidScarf: false, more: [{...kid, who: FILM_KID, face: f, pose: {speed: k < 0.3 ? 0.6 : 0, mood: 'surprised', lookDown: -0.5}}]} }},
+    // THE SAME HANDS: he bends to the child and takes the scarf round the small neck, the way it was once taken round his
+    // (the-scarf, shot one, from the other side of it). Dad, a step back, watches his own gesture being made.
+    {dur: 4.2, cue: 'click', at: (k, g) => { const p = g.H, kid = add(p, g.r, -0.62), dad = add(add(p, g.r, 1.15), g.u, -1.0), e = ease(k)
+      return {kidScarf: k > 0.5, cam: {...cam(add(add(kid, g.u, mix(1.95, 1.7, e)), g.r, 0.22), 0.98, add(kid, g.r, 0.24), 0.94, mix(40, 36, e)), near: 0.3},
+        hero: {...p, face: face(p, kid), pose: {mood: 'proud', lookDown: 0.5, bend: 0.42, gesture: 'scarfOn', reach: 'shoulder'}}, other: {...dad, face: face(dad, kid), pose: {mood: 'proud', lookDown: 0.25}},
+        more: [{...kid, who: FILM_KID, face: face(kid, p), pose: {mood: k < 0.5 ? 'surprised' : 'smile', lookDown: mix(-0.5, 0.35, e)}}]} }},
     // the three of them, from the road's own line: the child looks up, he looks down, Dad looks at both
     {dur: 3.6, at: (k, g) => { const p = g.H, kid = add(p, g.r, -0.5), dad = add(add(p, g.r, 1.15), g.u, -1.0), mid = add(p, g.r, -0.2)
       return {cam: cam(add(add(mid, g.u, mix(2.6, 2.2, ease(k)) * (g.tall ? 1.5 : 1)), g.r, 0.15), 1.0, mid, 1.05, g.tall ? 42 : 34), hero: {...p, face: face(p, add(kid, g.u, 1.2)), pose: {mood: 'proud', lookDown: 0.45, bend: 0.35, joy: 1}}, other: {...dad, face: face(dad, add(p, g.u, 2)), pose: {mood: 'proud', lookDown: 0.2}},
         more: [{...kid, who: FILM_KID, face: face(kid, add(p, g.u, 1.2)), pose: {mood: 'laugh', lookDown: -0.5, joy: 1}}]} }},
+  ],
+}
+
+/**
+ * Inside the ground (places/stand.ts): kick-off from the barrier. `toward` is the pitch. A man sees it over the heads;
+ * a child sees coats, until Dad lifts him — the lens goes up with him and the whole ground is there at once.
+ * It follows no chapter: the host plays it the first time he reaches the barrier on a matchday.
+ */
+const KICK_OFF: Film = {
+  with: 'dad', after: null,
+  shots: [
+    // from behind the two of them at the barrier: the ground opens below
+    {dur: 3.6, cue: 'crowd', caption: 'film.kick-off.1', at: (k, g) => { const p = g.H, dad = add(p, g.r, 0.62), f = face({x: 0, z: 0}, g.u)
+      return {cam: cam(add(add(p, g.u, mix(-3.6, -2.9, ease(k))), g.r, 0.3), mix(2.5, 2.2, k), add(p, g.u, 26), -4.5, g.tall ? 56 : 48), hero: {...p, face: f, pose: {mood: 'surprised', lookDown: g.small ? -0.3 : 0.1}}, other: {...dad, face: f, pose: {mood: 'smile', celebrate: k > 0.5}}, more: g.kid ? [{...add(p, g.r, -0.5), who: FILM_KID, face: f, pose: {mood: 'surprised', lookDown: -0.5}}] : []} }},
+    // a child: nothing but backs, from his own eyes. a man: his own face at the barrier, singing
+    {dur: 3.4, at: (k, g) => { const p = g.H, dad = add(p, g.r, 0.62), f = face({x: 0, z: 0}, g.u)
+      // (the lens is a hand in front of his face, never inside his head)
+      const c = g.small ? cam(add(add(p, g.u, 0.32), g.r, 0.02), 1.02, add(p, g.u, 20), -2.2, 54) : cam(add(add(p, g.u, 1.9), g.r, -0.8), 2.05, add(p, g.r, 0.3), 1.45, g.tall ? 44 : 36)
+      return {cam: c, hero: {...p, face: f, pose: g.small ? {mood: 'neutral', lookDown: -0.2} : {mood: 'laugh', celebrate: true, joy: 1}}, other: {...dad, face: f, pose: {mood: 'smile', celebrate: !g.small, lookDown: g.small ? 0.4 : 0}}} }},
+    // Dad lifts him (the lens rises with him), or the whole end goes up; the night on the glass, as recorded
+    {dur: 4.2, insert: 'night', cue: 'swell', caption: 'film.kick-off.3', at: (k, g) => { const p = g.H, dad = add(p, g.r, 0.62), f = face({x: 0, z: 0}, g.u), e = ease(Math.min(1, k * 1.5))
+      const c = g.small ? cam(add(add(p, g.u, 0.32), g.r, 0.02), mix(1.02, 2.4, e), add(p, g.u, 24), mix(-2.2, -4.6, e), mix(54, 58, e)) : cam(add(add(p, g.u, mix(-4.2, -5, e)), g.r, 0), mix(2.6, 3.4, e), add(p, g.u, 30), -4.6, g.tall ? 60 : 52)
+      return {cam: c, hero: {...p, face: f, pose: {mood: 'laugh', celebrate: !g.small, joy: 1}}, other: {...dad, face: g.small ? face(dad, p) : f, pose: g.small ? {mood: 'proud', reach: 'shoulder', bend: 0.3} : {mood: 'laugh', celebrate: true}}, more: g.kid ? [{...add(p, g.r, -0.5), who: FILM_KID, face: f, pose: {mood: 'laugh', lookDown: -0.5, joy: 1}}] : []} }},
+  ],
+}
+
+/**
+ * Inside the ground, after kick-off, on a night the archive records the club scoring: the goal. The same picture at
+ * three ages. A child never sees it: the backs go up, and then he is in the air on Dad's arms. A man sees it, and
+ * turns to the one beside him. A father lifts his own child the way he was lifted (the lens rises from THEIR eyes).
+ * And the year the place beside him is empty, he turns to tell him anyway.
+ */
+const kidAt = (g: Geo, p: V) => add(p, g.r, -0.5)
+const THE_GOAL: Film = {
+  with: 'dad', after: null,
+  shots: [
+    // the wait, from in front of the barrier: his face among the others, following the ball
+    {dur: 2.4, at: (k, g) => { const p = g.H, dad = add(p, g.r, 0.62), f = face({x: 0, z: 0}, g.u), e = ease(k)
+      return {cam: cam(add(add(p, g.u, mix(2.5, 2.1, e)), g.r, 0.2), g.small ? 1.5 : 1.95, add(p, g.r, 0.25), g.small ? 1.0 : 1.45, mix(g.tall ? 46 : 38, g.tall ? 42 : 33, e)), hero: {...p, face: f, pose: {mood: k > 0.75 ? 'surprised' : 'neutral', lookDown: g.small ? -0.35 : 0.12}}, other: {...dad, face: f, pose: {mood: 'neutral', lookDown: 0.1}},
+        more: g.kid ? [{...kidAt(g, p), who: FILM_KID, face: f, pose: {mood: 'neutral', lookDown: -0.4}}] : []} }},
+    // it is in: from behind and above, every arm in the ground, the picture shaking with the terrace
+    {dur: 1.8, cue: 'roar', caption: 'film.the-goal.1', at: (k, g) => { const p = g.H, dad = add(p, g.r, 0.62), f = face({x: 0, z: 0}, g.u), shake = Math.sin(k * 46) * 0.07 * (1 - k)
+      return {cam: cam(add(add(p, g.u, -3.3), g.r, 0.25 + shake), 2.7 + shake * 0.6, add(p, g.u, 26), -4.6, g.tall ? 58 : 50), hero: {...p, face: f, pose: {mood: 'laugh', celebrate: true, joy: 1}}, other: {...dad, face: f, pose: {mood: 'laugh', celebrate: true, joy: 1}},
+        more: g.kid ? [{...kidAt(g, p), who: FILM_KID, face: f, pose: {mood: 'surprised', lookDown: -0.5}}] : []} }},
+    // what it was for him, that night
+    {dur: 4, cue: 'swell', captionBy: g => g.small ? 'film.the-goal.small' : g.kid ? 'film.the-goal.kid' : g.gone ? 'film.the-goal.gone' : 'film.the-goal.man', at: (k, g) => { const p = g.H, dad = add(p, g.r, 0.62), f = face({x: 0, z: 0}, g.u), e = ease(Math.min(1, k * 1.7)), kid = kidAt(g, p)
+      // a child: backs, then the air (the lens a hand in front of his face, rising as he is lifted)
+      if (g.small) return {cam: cam(add(add(p, g.u, 0.32), g.r, 0.02), mix(1.02, 2.5, e), add(p, g.u, 24), mix(-2.0, -4.8, e), mix(54, 60, e)), hero: {...p, face: f, pose: {mood: 'laugh', joy: 1}}, other: {...dad, face: face(dad, p), pose: {mood: 'laugh', reach: 'shoulder', bend: 0.3, joy: 1}}}
+      // a father: the same rise, from his child's eyes — he is the one lifting now
+      if (g.kid) return {cam: cam(add(add(kid, g.u, 0.3), g.r, -0.02), mix(0.98, 2.4, e), add(kid, g.u, 24), mix(-2.0, -4.8, e), mix(54, 60, e)), hero: {...p, face: face(p, kid), pose: {mood: 'laugh', reach: 'shoulder', bend: 0.35, joy: 1}}, other: {...dad, face: f, pose: {mood: 'laugh', celebrate: true, joy: 1}},
+        more: [{...kid, who: FILM_KID, face: f, pose: {mood: 'laugh', joy: 1}}]}
+      // a man: he turns to the one beside him; the year nobody is there, he turns all the same and the place is in the picture
+      const c = cam(add(add(p, g.u, mix(2.0, 1.75, e)), g.r, g.gone ? 0.75 : 0.3), 1.8, add(p, g.r, g.gone ? 0.5 : 0.31), 1.45, g.tall ? 44 : 36)
+      return {cam: c, hero: {...p, face: mix(f, face(p, dad), ease(Math.min(1, k * 2.4))), pose: g.gone ? {mood: k < 0.45 ? 'laugh' : 'warm', celebrate: k < 0.3, joy: k < 0.45 ? 1 : 0.3, lookDown: k < 0.45 ? 0 : 0.25} : {mood: 'laugh', celebrate: k < 0.35, reach: k > 0.35 ? 'shoulder' : null, joy: 1}}, other: {...dad, face: mix(f, face(dad, p), ease(Math.min(1, k * 2.4))), pose: {mood: 'laugh', celebrate: k < 0.35, reach: k > 0.35 ? 'shoulder' : null, joy: 1}}} }},
+    // the whole end still going, and the night as the archive has it
+    {dur: 3.8, insert: 'night', caption: 'film.the-goal.4', at: (k, g) => { const p = g.H, dad = add(p, g.r, 0.62), f = face({x: 0, z: 0}, g.u), e = ease(k), kid = kidAt(g, p)
+      return {cam: cam(add(add(p, g.u, mix(-3.8, -5.2, e)), g.r, 0.1), mix(2.6, 3.6, e), add(p, g.u, 30), -4.6, g.tall ? 60 : 52), hero: {...p, face: f, pose: {mood: 'laugh', celebrate: !g.small && !g.kid, joy: 1}}, other: {...dad, face: g.small ? face(dad, p) : f, pose: g.small ? {mood: 'proud', reach: 'shoulder', bend: 0.3} : {mood: 'laugh', celebrate: true, joy: 1}},
+        more: g.kid ? [{...kid, who: FILM_KID, face: f, pose: {mood: 'laugh', celebrate: true, joy: 1}}] : []} }},
   ],
 }
 
@@ -134,7 +225,7 @@ const COLD_OPEN_FILM: Film = {
   ],
 }
 
-export const FILMS: Readonly<Record<FilmId, Film>> = {'first-shirt': FIRST_SHIRT, 'with-dad': WITH_DAD, 'same-step': SAME_STEP, 'their-first': THEIR_FIRST, 'cold-open': COLD_OPEN_FILM}
+export const FILMS: Readonly<Record<FilmId, Film>> = {'the-scarf': THE_SCARF, 'first-shirt': FIRST_SHIRT, 'with-dad': WITH_DAD, 'same-step': SAME_STEP, 'their-first': THEIR_FIRST, 'kick-off': KICK_OFF, 'the-goal': THE_GOAL, 'cold-open': COLD_OPEN_FILM}
 export const FILM_IDS = Object.keys(FILMS) as FilmId[]
 /** the films that are moments of their own (a chapter's last step); the cold open's picture is not one */
 export const MOMENT_FILMS = FILM_IDS.filter(id => FILMS[id].after !== null)
@@ -142,7 +233,9 @@ export const MOMENT_FILMS = FILM_IDS.filter(id => FILMS[id].after !== null)
 /** the film that follows this mission's last step, if it has one */
 export const filmAfter = (mission: string): FilmId | null => FILM_IDS.find(id => FILMS[id].after === mission) ?? null
 /** the thing kept in the cupboard that this film is the memory of */
-export const FILM_OF_KEEP: Readonly<Record<string, FilmId>> = {shirt: 'first-shirt', ticket: 'with-dad', 'flask-cup': 'same-step', 'their-half-ticket': 'their-first'}
+export const FILM_OF_KEEP: Readonly<Record<string, FilmId>> = {scarf: 'the-scarf', shirt: 'first-shirt', ticket: 'with-dad', 'flask-cup': 'same-step', 'their-half-ticket': 'their-first'}
+/** the chapter whose recorded night a film's `night` insert shows; null: tonight's (the matchday he is living) */
+export const filmNightOf = (id: FilmId): string | null => FILMS[id].after ?? (id === 'cold-open' ? 'the-way-in' : null)
 export const filmWith = (id: FilmId): string => FILMS[id].with
 export const filmLength = (id: FilmId): number => FILMS[id].shots.reduce((n, s) => n + s.dur, 0)
 /** the sounds of a film, by the second each one opens at */
@@ -156,6 +249,6 @@ export function filmFrame(id: FilmId, t: number, w: FilmWorld, prevShot = -1): F
   const s = film.shots[i]!, k = Math.max(0, Math.min(1, (tt - t0) / s.dur))
   const u = unit(w.hero, w.toward, {x: 0, z: -1}), d = unit(w.hero, w.who, u)
   const p0 = {x: -d.z, z: d.x}, a = p0.x * u.x + p0.z * u.z >= 0 ? p0 : {x: -p0.x, z: -p0.z}
-  const f = s.at(k, {H: w.hero, K: w.who, d, u, r: {x: -u.z, z: u.x}, a, tall: !!w.tall})
-  return {id, shot: i, cut: i !== prevShot, k, cam: f.cam, hero: f.hero, cast: [{...f.other, who: film.with}, ...(f.more ?? [])], caption: s.caption ?? null, insert: s.insert ?? null, done: t >= total}
+  const geo: Geo = {H: w.hero, K: w.who, d, u, r: {x: -u.z, z: u.x}, a, tall: !!w.tall, small: !!w.small, kid: !!w.kid, gone: !!w.gone}, f = s.at(k, geo)
+  return {id, shot: i, cut: i !== prevShot, k, cam: f.cam, hero: f.hero, cast: [...(w.gone ? [] : [{...f.other, who: film.with}]), ...(f.more ?? [])], caption: s.captionBy?.(geo) ?? s.caption ?? null, insert: s.insert ?? null, done: t >= total, prop: f.prop ?? null, scarf: f.scarf, kidScarf: f.kidScarf}
 }

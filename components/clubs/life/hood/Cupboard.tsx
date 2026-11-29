@@ -65,7 +65,7 @@ export function Cupboard({w, c, crest, art, links, onBuy, onFilm, onClose, onTab
           <section aria-label={w('hood.cup.stubs')}>
             <h2>{w('hood.cup.stubs')}<a className="min-h-tap" href={links.archive}>{w('hood.cup.archive')}<Icon n="chevron" /></a></h2>
             {c.stubs.length === 0 ? <p className={css.lgCupNone}>{w('hood.cup.stubs.none')}</p> : (
-              <ul className={css.lgCupStubs}>{c.stubs.map(s => <li key={s.mission}><small>{s.date}</small><b>{s.result}</b><span>{s.title}</span></li>)}</ul>
+              <ul className={css.lgCupStubs}>{c.stubs.map(s => <li key={s.mission} data-clip={s.clipped ? 'true' : undefined}><small>{s.date}</small><b>{s.result}</b><span>{s.title}</span>{s.clipped && <em>{w('hood.cup.clip')}</em>}</li>)}</ul>
             )}
           </section>
           {c.stickers.all > 0 && (

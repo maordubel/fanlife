@@ -41,7 +41,11 @@ export function standPlan(gateZ: number): StandPlan {
 }
 
 /** the floor he may walk on inside the ground: the tunnel and the walkway (the level adds them to its areas) */
-export const standFloor = (p: StandPlan): Rect[] => [p.tunnel, p.walkway]
+export const standFloor = (p: StandPlan): Rect[] => [p.tunnel, {...p.walkway, z0: p.walkway.z0 + 0.55}] // a body's half-width short of the barrier
+/** at the barrier: where kick-off is watched from */
+export const atBarrier = (p: StandPlan, x: number, z: number) => z < p.walkway.z0 + 1.6 && z > p.walkway.z0 && x >= p.walkway.x0 && x <= p.walkway.x1
+/** the middle of the pitch: what a picture taken inside the ground looks toward */
+export const pitchCentre = (p: StandPlan) => ({x: (p.pitch.x0 + p.pitch.x1) / 2, z: (p.pitch.z0 + p.pitch.z1) / 2})
 export const inStand = (p: StandPlan, x: number, z: number) => standFloor(p).some(r => x >= r.x0 && x <= r.x1 && z >= r.z0 && z <= r.z1)
 /** the height of a terrace row's tread (row 0 is the first below the walkway) and of a far row */
 export const rowY = (p: StandPlan, row: number) => -(row + 1) * p.terrace.riser

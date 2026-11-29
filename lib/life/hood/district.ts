@@ -43,7 +43,9 @@ export function jobPlaces(run: Pick<HoodRun, 'job' | 'sim' | 'level'>): Set<Plac
 export function districtModel(level: Level, run?: Pick<HoodRun, 'job' | 'sim' | 'level'>): DistrictModel {
   const h = level.hood!, b = level.bounds, {walk, half, side} = level
   const jobs = run ? jobPlaces(run) : new Set<PlaceId>()
-  const streets = level.areas.map(a => rect(a.x0, a.x1, a.z0, a.z1))
+  // the map draws the STREETS: the floors of the places he walks into (the flat's rooms, the school's yard and rooms) are not roads
+  const rooms = new Set([...(h.home?.floor ?? []), ...(h.yard?.floor ?? [])].map(q => `${q.x0},${q.x1},${q.z0},${q.z1}`))
+  const streets = level.areas.filter(a => !rooms.has(`${a.x0},${a.x1},${a.z0},${a.z1}`)).map(a => rect(a.x0, a.x1, a.z0, a.z1))
   // blocks: in each band between two cross streets, one block either side of the main street, trimmed by the seed
   const cz = [...level.crossings].sort((p, q) => q - p)  // from the home end (large z) to the ground end
   const edges = [b.z1 - 2, ...cz.flatMap(z => [z + 8.4, z - 8.4]), b.z0 + 36]
