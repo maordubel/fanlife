@@ -20,16 +20,15 @@
 "extra-time"
 ],
 "evidence": {
-"score": 85,
+"score": 79,
 "level": "rich",
 "story": 19,
 "has": [
-"4 sources",
+"5 sources",
 "scorers with minutes",
 "line-up",
 "a goal described move by move",
 "archive entry",
-"on the club timeline",
 "research dossier",
 "the season's kits"
 ],
@@ -58,11 +57,11 @@
 "europe"
 ],
 "evidence": {
-"score": 75,
+"score": 80,
 "level": "rich",
 "story": 16,
 "has": [
-"2 sources",
+"3 sources",
 "scorers with minutes",
 "line-up",
 "a goal described move by move",
@@ -77,6 +76,150 @@
 ]
 },
 "club_id": "celtic"
+},
+{
+"id": "m_b88bc98d09db",
+"date": "2002-03-14",
+"season": "2001/02",
+"competition": "UEFA Cup",
+"stage": null,
+"home": "Hapoel Tel Aviv",
+"away": "AC Milan",
+"score": "1–0",
+"outcome": "win",
+"opponent": "AC Milan",
+"side": "home",
+"scorers": true,
+"tags": [
+"europe"
+],
+"evidence": {
+"score": 89,
+"level": "rich",
+"story": 6,
+"has": [
+"5 match events",
+"line-up",
+"a described moment",
+"2 sources",
+"scorers with minutes",
+"a goal described move by move",
+"the season's kits"
+],
+"formats": [
+"documentary",
+"short"
+]
+},
+"club_id": "hapoel-tel-aviv"
+},
+{
+"id": "atalanta:a-m-2024-05-22-atalanta-leverkusen",
+"date": "2024-05-22",
+"season": "2023/24",
+"competition": "UEFA Europa League",
+"stage": "Final",
+"home": "Atalanta",
+"away": "Leverkusen",
+"score": "3–0",
+"outcome": "win",
+"opponent": "Leverkusen",
+"side": "home",
+"scorers": true,
+"tags": [
+"final",
+"europe"
+],
+"evidence": {
+"score": 69,
+"level": "rich",
+"story": 16,
+"has": [
+"2 sources",
+"scorers with minutes",
+"line-up",
+"a goal described move by move",
+"archive entry",
+"research dossier",
+"the season's kits"
+],
+"formats": [
+"documentary",
+"short"
+]
+},
+"club_id": "atalanta"
+},
+{
+"id": "m_67a2f41af253",
+"date": "2001-10-18",
+"season": "2001/02",
+"competition": "UEFA Cup",
+"stage": "Round 2, leg 1",
+"home": "Hapoel Tel Aviv",
+"away": "Chelsea",
+"score": "2–0",
+"outcome": "win",
+"opponent": "Chelsea",
+"side": "home",
+"scorers": false,
+"tags": [
+"europe"
+],
+"evidence": {
+"score": 80,
+"level": "rich",
+"story": 6,
+"has": [
+"2 match events",
+"line-up",
+"a described moment",
+"2 sources",
+"scorers with minutes",
+"a goal described move by move",
+"the season's kits"
+],
+"formats": [
+"documentary",
+"short"
+]
+},
+"club_id": "hapoel-tel-aviv"
+},
+{
+"id": "m_9b658c3bbc9e",
+"date": "2010-08-18",
+"season": "2010/11",
+"competition": "UEFA Champions League",
+"stage": null,
+"home": "Red Bull Salzburg",
+"away": "Hapoel Tel Aviv",
+"score": "2–3",
+"outcome": "win",
+"opponent": "Red Bull Salzburg",
+"side": "away",
+"scorers": true,
+"tags": [
+"europe"
+],
+"evidence": {
+"score": 79,
+"level": "rich",
+"story": 6,
+"has": [
+"line-up",
+"a described moment",
+"3 sources",
+"scorers with minutes",
+"a goal described move by move",
+"the season's kits"
+],
+"formats": [
+"documentary",
+"short"
+]
+},
+"club_id": "hapoel-tel-aviv"
 },
 {
 "id": "olympiacos:r26-m-ecl-maccabi-2",
@@ -98,15 +241,14 @@
 "goals"
 ],
 "evidence": {
-"score": 70,
+"score": 64,
 "level": "rich",
 "story": 15,
 "has": [
-"4 sources",
+"5 sources",
 "scorers with minutes",
 "line-up",
 "archive entry",
-"on the club timeline",
 "research dossier",
 "the season's kits"
 ],
@@ -135,11 +277,11 @@
 "goals"
 ],
 "evidence": {
-"score": 63,
+"score": 68,
 "level": "rich",
 "story": 12,
 "has": [
-"2 sources",
+"3 sources",
 "scorers with minutes",
 "line-up",
 "a goal described move by move",
@@ -155,143 +297,40 @@
 "club_id": "aek-athens"
 },
 {
-"id": "m_9b658c3bbc9e",
-"date": "2010-08-18",
-"season": "2010/11",
-"competition": "UEFA Champions League",
+"id": "atalanta:a-m-2024-04-11-liverpool-atalanta",
+"date": "2024-04-11",
+"season": "2023/24",
+"competition": "UEFA Europa League",
 "stage": null,
-"home": "Red Bull Salzburg",
-"away": "Hapoel Tel Aviv",
-"score": "2–3",
+"home": "Liverpool",
+"away": "Atalanta",
+"score": "0–3",
 "outcome": "win",
-"opponent": "Red Bull Salzburg",
+"opponent": "Liverpool",
 "side": "away",
 "scorers": true,
 "tags": [
 "europe"
 ],
 "evidence": {
-"score": 70,
+"score": 74,
 "level": "rich",
 "story": 6,
 "has": [
-"line-up",
-"a described moment",
 "3 sources",
-"scorers",
-"a goal described move by move"
-],
-"formats": [
-"documentary",
-"short"
-]
-},
-"club_id": "hapoel-tel-aviv"
-},
-{
-"id": "m_b88bc98d09db",
-"date": "2002-03-14",
-"season": "2001/02",
-"competition": "UEFA Cup",
-"stage": null,
-"home": "Hapoel Tel Aviv",
-"away": "AC Milan",
-"score": "1–0",
-"outcome": "win",
-"opponent": "AC Milan",
-"side": "home",
-"scorers": true,
-"tags": [
-"europe"
-],
-"evidence": {
-"score": 70,
-"level": "rich",
-"story": 6,
-"has": [
-"5 match events",
-"line-up",
-"a described moment",
-"scorers",
-"a goal described move by move"
-],
-"formats": [
-"documentary",
-"short"
-]
-},
-"club_id": "hapoel-tel-aviv"
-},
-{
-"id": "olympiacos:r26-m-ecl-maccabi-1",
-"date": "2024-03-07",
-"season": "2023/24",
-"competition": "UEFA Europa Conference League",
-"stage": "Round of 16, first leg",
-"home": "Olympiacos",
-"away": "Maccabi Tel Aviv",
-"score": "1–4",
-"outcome": "loss",
-"opponent": "Maccabi Tel Aviv",
-"side": "home",
-"scorers": true,
-"tags": [
-"europe"
-],
-"evidence": {
-"score": 70,
-"level": "rich",
-"story": 6,
-"has": [
-"4 sources",
 "scorers with minutes",
 "line-up",
+"a goal described move by move",
 "archive entry",
-"on the club timeline",
 "research dossier",
 "the season's kits"
 ],
 "formats": [
-"documentary"
-]
-},
-"club_id": "olympiacos"
-},
-{
-"id": "wydad-casablanca:m-2022-05-30-al-ahly",
-"date": "2022-05-30",
-"season": "2021/22",
-"competition": "CAF Champions League",
-"stage": "Final",
-"home": "Al Ahly",
-"away": "Wydad Casablanca",
-"score": "0–2",
-"outcome": "win",
-"opponent": "Al Ahly",
-"side": "away",
-"scorers": false,
-"tags": [
-"final",
-"europe"
-],
-"evidence": {
-"score": 54,
-"level": "rich",
-"story": 16,
-"has": [
-"2 sources",
-"scorers",
-"line-up",
-"a goal described move by move",
-"archive entry",
-"on the club timeline"
-],
-"formats": [
 "documentary",
 "short"
 ]
 },
-"club_id": "wydad-casablanca"
+"club_id": "atalanta"
 },
 {
 "id": "al-ahly:m-2020-11-27-zamalek",
@@ -312,14 +351,15 @@
 "derby"
 ],
 "evidence": {
-"score": 45,
+"score": 49,
 "level": "rich",
 "story": 22,
 "has": [
 "3 sources",
 "scorers",
 "line-up",
-"a goal described move by move"
+"a goal described move by move",
+"the season's kits"
 ],
 "formats": [
 "documentary",
@@ -327,6 +367,44 @@
 ]
 },
 "club_id": "al-ahly"
+},
+{
+"id": "panathinaikos:a-m-2010-09-14-barcelona-panathinaikos",
+"date": "2010-09-14",
+"season": "2010/11",
+"competition": "UEFA Champions League",
+"stage": null,
+"home": "Barcelona",
+"away": "Panathinaikos",
+"score": "5–1",
+"outcome": "loss",
+"opponent": "Barcelona",
+"side": "away",
+"scorers": true,
+"tags": [
+"europe",
+"big-score",
+"goals"
+],
+"evidence": {
+"score": 63,
+"level": "rich",
+"story": 12,
+"has": [
+"2 sources",
+"scorers with minutes",
+"line-up",
+"a goal described move by move",
+"archive entry",
+"on the club timeline",
+"the season's kits"
+],
+"formats": [
+"documentary",
+"short"
+]
+},
+"club_id": "panathinaikos"
 },
 {
 "id": "olympiacos:a-m-2024-05-02-aston-villa-olympiacos",
@@ -346,15 +424,15 @@
 "goals"
 ],
 "evidence": {
-"score": 65,
+"score": 69,
 "level": "rich",
 "story": 8,
 "has": [
+"2 sources",
 "scorers with minutes",
 "line-up",
 "a goal described move by move",
 "archive entry",
-"on the club timeline",
 "research dossier",
 "the season's kits"
 ],
@@ -366,16 +444,88 @@
 "club_id": "olympiacos"
 },
 {
-"id": "olympiacos:r26-m-eu-manutd-home",
-"date": "2014-02-25",
-"season": "2013/14",
-"competition": "UEFA Champions League",
-"stage": "Round of 16, first leg",
+"id": "olympiacos:a-m-2024-05-09-olympiacos-aston-villa",
+"date": "2024-05-09",
+"season": "2023/24",
+"competition": "UEFA Europa Conference League",
+"stage": null,
 "home": "Olympiacos",
-"away": "Manchester United",
+"away": "Aston Villa",
 "score": "2–0",
 "outcome": "win",
-"opponent": "Manchester United",
+"opponent": "Aston Villa",
+"side": "home",
+"scorers": true,
+"tags": [
+"europe"
+],
+"evidence": {
+"score": 69,
+"level": "rich",
+"story": 6,
+"has": [
+"2 sources",
+"scorers with minutes",
+"line-up",
+"a goal described move by move",
+"archive entry",
+"research dossier",
+"the season's kits"
+],
+"formats": [
+"documentary",
+"short"
+]
+},
+"club_id": "olympiacos"
+},
+{
+"id": "panathinaikos:greek-cup-final-match-1988",
+"date": "1988-05-08",
+"season": "1987/88",
+"competition": "Greek Cup",
+"stage": "Final",
+"home": "Panathinaikos",
+"away": "Olympiacos",
+"score": "2–2",
+"outcome": "draw",
+"opponent": "Olympiacos",
+"side": "home",
+"scorers": false,
+"tags": [
+"final",
+"derby"
+],
+"evidence": {
+"score": 53,
+"level": "rich",
+"story": 16,
+"has": [
+"3 sources",
+"line-up",
+"archive entry",
+"on the club timeline",
+"your Drive pack",
+"the season's kits"
+],
+"formats": [
+"documentary",
+"short"
+]
+},
+"club_id": "panathinaikos"
+},
+{
+"id": "aek-athens:m-dh-8600e66f6538",
+"date": "2025-12-18",
+"season": "2025/26",
+"competition": "UEFA Conference League",
+"stage": null,
+"home": "AEK Athens",
+"away": "Universitatea Craiova",
+"score": "3–2",
+"outcome": "win",
+"opponent": "Universitatea Craiova",
 "side": "home",
 "scorers": true,
 "tags": [
@@ -392,6 +542,149 @@
 "a goal described move by move",
 "archive entry",
 "on the club timeline",
+"the season's kits"
+],
+"formats": [
+"documentary",
+"short"
+]
+},
+"club_id": "aek-athens"
+},
+{
+"id": "aek-athens:m-dh-90f5c0e60cf2",
+"date": "2023-09-21",
+"season": "2023/24",
+"competition": "UEFA Europa League",
+"stage": null,
+"home": "Brighton",
+"away": "AEK Athens",
+"score": "2–3",
+"outcome": "win",
+"opponent": "Brighton",
+"side": "away",
+"scorers": true,
+"tags": [
+"europe"
+],
+"evidence": {
+"score": 68,
+"level": "rich",
+"story": 6,
+"has": [
+"3 sources",
+"scorers with minutes",
+"line-up",
+"a goal described move by move",
+"archive entry",
+"on the club timeline",
+"the season's kits"
+],
+"formats": [
+"documentary",
+"short"
+]
+},
+"club_id": "aek-athens"
+},
+{
+"id": "aek-athens:m-dh-0e8f8460f871",
+"date": "2023-08-15",
+"season": "2023/24",
+"competition": "UEFA Champions League",
+"stage": null,
+"home": "GNK Dinamo",
+"away": "AEK Athens",
+"score": "1–2",
+"outcome": "win",
+"opponent": "GNK Dinamo",
+"side": "away",
+"scorers": true,
+"tags": [
+"europe"
+],
+"evidence": {
+"score": 68,
+"level": "rich",
+"story": 6,
+"has": [
+"3 sources",
+"scorers with minutes",
+"line-up",
+"a goal described move by move",
+"archive entry",
+"on the club timeline",
+"the season's kits"
+],
+"formats": [
+"documentary",
+"short"
+]
+},
+"club_id": "aek-athens"
+},
+{
+"id": "aek-athens:m-dh-599261d086be",
+"date": "2018-08-14",
+"season": "2018/19",
+"competition": "UEFA Champions League",
+"stage": null,
+"home": "AEK Athens",
+"away": "Celtic",
+"score": "2–1",
+"outcome": "win",
+"opponent": "Celtic",
+"side": "home",
+"scorers": true,
+"tags": [
+"europe"
+],
+"evidence": {
+"score": 68,
+"level": "rich",
+"story": 6,
+"has": [
+"3 sources",
+"scorers with minutes",
+"line-up",
+"a goal described move by move",
+"archive entry",
+"on the club timeline",
+"the season's kits"
+],
+"formats": [
+"documentary",
+"short"
+]
+},
+"club_id": "aek-athens"
+},
+{
+"id": "olympiacos:r26-m-ecl-fener-2",
+"date": "2024-04-18",
+"season": "2023/24",
+"competition": "UEFA Europa Conference League",
+"stage": "Quarter-final, second leg",
+"home": "Fenerbahce",
+"away": "Olympiacos",
+"score": "1–0",
+"outcome": "loss",
+"opponent": "Fenerbahce",
+"side": "away",
+"scorers": false,
+"tags": [
+"europe",
+"penalties"
+],
+"evidence": {
+"score": 62,
+"level": "rich",
+"story": 10,
+"has": [
+"4 sources",
+"line-up",
+"archive entry",
+"research dossier",
 "the season's kits"
 ],
 "formats": [
@@ -435,78 +728,6 @@
 "club_id": "hapoel-tel-aviv"
 },
 {
-"id": "olympiacos:r26-m-ucl-barcelona",
-"date": "2025-10-21",
-"season": "2025/26",
-"competition": "UEFA Champions League league phase",
-"stage": null,
-"home": "Barcelona",
-"away": "Olympiacos",
-"score": "6–1",
-"outcome": "loss",
-"opponent": "Barcelona",
-"side": "away",
-"scorers": true,
-"tags": [
-"europe",
-"big-score",
-"goals"
-],
-"evidence": {
-"score": 58,
-"level": "rich",
-"story": 12,
-"has": [
-"4 sources",
-"scorers with minutes",
-"line-up",
-"archive entry",
-"on the club timeline",
-"the season's kits"
-],
-"formats": [
-"documentary"
-]
-},
-"club_id": "olympiacos"
-},
-{
-"id": "olympiacos:a-m-2024-05-09-olympiacos-aston-villa",
-"date": "2024-05-09",
-"season": "2023/24",
-"competition": "UEFA Europa Conference League",
-"stage": null,
-"home": "Olympiacos",
-"away": "Aston Villa",
-"score": "2–0",
-"outcome": "win",
-"opponent": "Aston Villa",
-"side": "home",
-"scorers": true,
-"tags": [
-"europe"
-],
-"evidence": {
-"score": 65,
-"level": "rich",
-"story": 6,
-"has": [
-"scorers with minutes",
-"line-up",
-"a goal described move by move",
-"archive entry",
-"on the club timeline",
-"research dossier",
-"the season's kits"
-],
-"formats": [
-"documentary",
-"short"
-]
-},
-"club_id": "olympiacos"
-},
-{
 "id": "olympiacos:r26-m-ecl-fener-1",
 "date": "2024-04-11",
 "season": "2023/24",
@@ -523,15 +744,154 @@
 "europe"
 ],
 "evidence": {
-"score": 65,
+"score": 67,
+"level": "rich",
+"story": 6,
+"has": [
+"5 sources",
+"scorers",
+"line-up",
+"archive entry",
+"research dossier",
+"the season's kits"
+],
+"formats": [
+"documentary"
+]
+},
+"club_id": "olympiacos"
+},
+{
+"id": "wydad-casablanca:m-2022-05-30-al-ahly",
+"date": "2022-05-30",
+"season": "2021/22",
+"competition": "CAF Champions League",
+"stage": "Final",
+"home": "Al Ahly",
+"away": "Wydad Casablanca",
+"score": "0–2",
+"outcome": "win",
+"opponent": "Al Ahly",
+"side": "away",
+"scorers": false,
+"tags": [
+"final",
+"europe"
+],
+"evidence": {
+"score": 52,
+"level": "rich",
+"story": 16,
+"has": [
+"2 sources",
+"scorers",
+"line-up",
+"a goal described move by move",
+"archive entry",
+"the season's kits"
+],
+"formats": [
+"documentary",
+"short"
+]
+},
+"club_id": "wydad-casablanca"
+},
+{
+"id": "atalanta:a-m-2020-02-19-atalanta-valencia",
+"date": "2020-02-19",
+"season": "2019/20",
+"competition": "UEFA Champions League",
+"stage": null,
+"home": "Atalanta",
+"away": "Valencia",
+"score": "4–1",
+"outcome": "win",
+"opponent": "Valencia",
+"side": "home",
+"scorers": true,
+"tags": [
+"europe"
+],
+"evidence": {
+"score": 67,
 "level": "rich",
 "story": 6,
 "has": [
 "4 sources",
-"scorers",
+"scorers with minutes",
+"line-up",
+"a goal described move by move",
+"archive entry",
+"the season's kits"
+],
+"formats": [
+"documentary",
+"short"
+]
+},
+"club_id": "atalanta"
+},
+{
+"id": "m_14050c4f1ef3",
+"date": "2026-01-26",
+"season": "2025/26",
+"competition": "Israeli Premier League",
+"stage": "Matchday 20",
+"home": "Maccabi Tel Aviv",
+"away": "Hapoel Tel Aviv",
+"score": "1–2",
+"outcome": "win",
+"opponent": "Maccabi Tel Aviv",
+"side": "away",
+"scorers": true,
+"tags": [
+"derby"
+],
+"evidence": {
+"score": 64,
+"level": "rich",
+"story": 6,
+"has": [
+"a described moment",
+"2 sources",
+"scorers with minutes",
+"line-up",
+"a goal described move by move",
+"the season's kits"
+],
+"formats": [
+"documentary",
+"short"
+]
+},
+"club_id": "hapoel-tel-aviv"
+},
+{
+"id": "olympiacos:r26-m-ecl-maccabi-1",
+"date": "2024-03-07",
+"season": "2023/24",
+"competition": "UEFA Europa Conference League",
+"stage": "Round of 16, first leg",
+"home": "Olympiacos",
+"away": "Maccabi Tel Aviv",
+"score": "1–4",
+"outcome": "loss",
+"opponent": "Maccabi Tel Aviv",
+"side": "home",
+"scorers": true,
+"tags": [
+"europe"
+],
+"evidence": {
+"score": 64,
+"level": "rich",
+"story": 6,
+"has": [
+"5 sources",
+"scorers with minutes",
 "line-up",
 "archive entry",
-"on the club timeline",
 "research dossier",
 "the season's kits"
 ],
@@ -558,15 +918,14 @@
 "europe"
 ],
 "evidence": {
-"score": 65,
+"score": 64,
 "level": "rich",
 "story": 6,
 "has": [
-"3 sources",
+"4 sources",
 "scorers with minutes",
 "line-up",
 "archive entry",
-"on the club timeline",
 "research dossier",
 "the season's kits"
 ],
@@ -593,273 +952,19 @@
 "europe"
 ],
 "evidence": {
-"score": 65,
+"score": 64,
 "level": "rich",
 "story": 6,
 "has": [
-"3 sources",
+"4 sources",
 "scorers with minutes",
 "line-up",
 "archive entry",
-"on the club timeline",
 "research dossier",
 "the season's kits"
 ],
 "formats": [
 "documentary"
-]
-},
-"club_id": "olympiacos"
-},
-{
-"id": "aek-athens:m-dh-8600e66f6538",
-"date": "2025-12-18",
-"season": "2025/26",
-"competition": "UEFA Conference League",
-"stage": null,
-"home": "AEK Athens",
-"away": "Universitatea Craiova",
-"score": "3–2",
-"outcome": "win",
-"opponent": "Universitatea Craiova",
-"side": "home",
-"scorers": true,
-"tags": [
-"europe"
-],
-"evidence": {
-"score": 63,
-"level": "rich",
-"story": 6,
-"has": [
-"2 sources",
-"scorers with minutes",
-"line-up",
-"a goal described move by move",
-"archive entry",
-"on the club timeline",
-"the season's kits"
-],
-"formats": [
-"documentary",
-"short"
-]
-},
-"club_id": "aek-athens"
-},
-{
-"id": "aek-athens:m-dh-90f5c0e60cf2",
-"date": "2023-09-21",
-"season": "2023/24",
-"competition": "UEFA Europa League",
-"stage": null,
-"home": "Brighton",
-"away": "AEK Athens",
-"score": "2–3",
-"outcome": "win",
-"opponent": "Brighton",
-"side": "away",
-"scorers": true,
-"tags": [
-"europe"
-],
-"evidence": {
-"score": 63,
-"level": "rich",
-"story": 6,
-"has": [
-"2 sources",
-"scorers with minutes",
-"line-up",
-"a goal described move by move",
-"archive entry",
-"on the club timeline",
-"the season's kits"
-],
-"formats": [
-"documentary",
-"short"
-]
-},
-"club_id": "aek-athens"
-},
-{
-"id": "aek-athens:m-dh-0e8f8460f871",
-"date": "2023-08-15",
-"season": "2023/24",
-"competition": "UEFA Champions League",
-"stage": null,
-"home": "Dinamo Zagreb",
-"away": "AEK Athens",
-"score": "1–2",
-"outcome": "win",
-"opponent": "Dinamo Zagreb",
-"side": "away",
-"scorers": true,
-"tags": [
-"europe"
-],
-"evidence": {
-"score": 63,
-"level": "rich",
-"story": 6,
-"has": [
-"2 sources",
-"scorers with minutes",
-"line-up",
-"a goal described move by move",
-"archive entry",
-"on the club timeline",
-"the season's kits"
-],
-"formats": [
-"documentary",
-"short"
-]
-},
-"club_id": "aek-athens"
-},
-{
-"id": "aek-athens:m-dh-599261d086be",
-"date": "2018-08-14",
-"season": "2018/19",
-"competition": "UEFA Champions League",
-"stage": null,
-"home": "AEK Athens",
-"away": "Celtic",
-"score": "2–1",
-"outcome": "win",
-"opponent": "Celtic",
-"side": "home",
-"scorers": true,
-"tags": [
-"europe"
-],
-"evidence": {
-"score": 63,
-"level": "rich",
-"story": 6,
-"has": [
-"2 sources",
-"scorers with minutes",
-"line-up",
-"a goal described move by move",
-"archive entry",
-"on the club timeline",
-"the season's kits"
-],
-"formats": [
-"documentary",
-"short"
-]
-},
-"club_id": "aek-athens"
-},
-{
-"id": "maccabi-haifa:a-m-2022-10-11-maccabi-haifa-juventus",
-"date": "2022-10-11",
-"season": "2022/23",
-"competition": "UEFA Champions League",
-"stage": null,
-"home": "Maccabi Haifa",
-"away": "Juventus",
-"score": "2–0",
-"outcome": "win",
-"opponent": "Juventus",
-"side": "home",
-"scorers": true,
-"tags": [
-"europe"
-],
-"evidence": {
-"score": 63,
-"level": "rich",
-"story": 6,
-"has": [
-"2 sources",
-"scorers with minutes",
-"line-up",
-"a goal described move by move",
-"archive entry",
-"on the club timeline",
-"the season's kits"
-],
-"formats": [
-"documentary",
-"short"
-]
-},
-"club_id": "maccabi-haifa"
-},
-{
-"id": "panathinaikos:a-m-2010-09-14-barcelona-panathinaikos",
-"date": "2010-09-14",
-"season": "2010/11",
-"competition": "UEFA Champions League",
-"stage": null,
-"home": "Barcelona",
-"away": "Panathinaikos",
-"score": "5–1",
-"outcome": "loss",
-"opponent": "Barcelona",
-"side": "away",
-"scorers": true,
-"tags": [
-"europe",
-"big-score",
-"goals"
-],
-"evidence": {
-"score": 53,
-"level": "rich",
-"story": 12,
-"has": [
-"scorers with minutes",
-"line-up",
-"a goal described move by move",
-"archive entry",
-"on the club timeline",
-"the season's kits"
-],
-"formats": [
-"documentary",
-"short"
-]
-},
-"club_id": "panathinaikos"
-},
-{
-"id": "olympiacos:r26-m-ecl-fener-2",
-"date": "2024-04-18",
-"season": "2023/24",
-"competition": "UEFA Europa Conference League",
-"stage": "Quarter-final, second leg",
-"home": "Fenerbahce",
-"away": "Olympiacos",
-"score": "1–0",
-"outcome": "loss",
-"opponent": "Fenerbahce",
-"side": "away",
-"scorers": false,
-"tags": [
-"europe",
-"penalties"
-],
-"evidence": {
-"score": 55,
-"level": "rich",
-"story": 10,
-"has": [
-"3 sources",
-"line-up",
-"archive entry",
-"on the club timeline",
-"research dossier",
-"the season's kits"
-],
-"formats": [
-"documentary",
-"short"
 ]
 },
 "club_id": "olympiacos"
@@ -882,14 +987,15 @@
 "europe"
 ],
 "evidence": {
-"score": 45,
+"score": 49,
 "level": "rich",
 "story": 16,
 "has": [
 "3 sources",
 "scorers",
 "line-up",
-"a goal described move by move"
+"a goal described move by move",
+"the season's kits"
 ],
 "formats": [
 "documentary",
@@ -897,6 +1003,857 @@
 ]
 },
 "club_id": "al-ahly"
+},
+{
+"id": "zrinjski-mostar:a-m-2025-10-02-zrinjski-l-red-imps",
+"date": "2025-10-02",
+"season": "2025/26",
+"competition": "UEFA Conference League",
+"stage": null,
+"home": "Zrinjski Mostar",
+"away": "Lincoln Red Imps",
+"score": "5–0",
+"outcome": "win",
+"opponent": "Lincoln Red Imps",
+"side": "home",
+"scorers": true,
+"tags": [
+"europe",
+"big-score"
+],
+"evidence": {
+"score": 57,
+"level": "rich",
+"story": 10,
+"has": [
+"2 sources",
+"scorers with minutes",
+"line-up",
+"a goal described move by move",
+"archive entry",
+"the season's kits"
+],
+"formats": [
+"documentary",
+"short"
+]
+},
+"club_id": "zrinjski-mostar"
+},
+{
+"id": "panathinaikos:a-m-2010-02-25-roma-panathinaikos",
+"date": "2010-02-25",
+"season": "2009/10",
+"competition": "UEFA Europa League",
+"stage": null,
+"home": "Roma",
+"away": "Panathinaikos",
+"score": "2–3",
+"outcome": "win",
+"opponent": "Roma",
+"side": "away",
+"scorers": true,
+"tags": [
+"europe"
+],
+"evidence": {
+"score": 63,
+"level": "rich",
+"story": 6,
+"has": [
+"2 sources",
+"scorers with minutes",
+"line-up",
+"a goal described move by move",
+"archive entry",
+"on the club timeline",
+"the season's kits"
+],
+"formats": [
+"documentary",
+"short"
+]
+},
+"club_id": "panathinaikos"
+},
+{
+"id": "panathinaikos:a-m-2008-11-26-inter-panathinaikos",
+"date": "2008-11-26",
+"season": "2008/09",
+"competition": "UEFA Champions League",
+"stage": null,
+"home": "Inter",
+"away": "Panathinaikos",
+"score": "0–1",
+"outcome": "win",
+"opponent": "Inter",
+"side": "away",
+"scorers": true,
+"tags": [
+"europe"
+],
+"evidence": {
+"score": 63,
+"level": "rich",
+"story": 6,
+"has": [
+"2 sources",
+"scorers with minutes",
+"line-up",
+"a goal described move by move",
+"archive entry",
+"on the club timeline",
+"the season's kits"
+],
+"formats": [
+"documentary",
+"short"
+]
+},
+"club_id": "panathinaikos"
+},
+{
+"id": "panathinaikos:a-m-2008-11-04-bremen-panathinaikos",
+"date": "2008-11-04",
+"season": "2008/09",
+"competition": "UEFA Champions League",
+"stage": null,
+"home": "Bremen",
+"away": "Panathinaikos",
+"score": "0–3",
+"outcome": "win",
+"opponent": "Bremen",
+"side": "away",
+"scorers": false,
+"tags": [
+"europe"
+],
+"evidence": {
+"score": 63,
+"level": "rich",
+"story": 6,
+"has": [
+"2 sources",
+"scorers with minutes",
+"line-up",
+"a goal described move by move",
+"archive entry",
+"on the club timeline",
+"the season's kits"
+],
+"formats": [
+"documentary",
+"short"
+]
+},
+"club_id": "panathinaikos"
+},
+{
+"id": "panathinaikos:a-m-2003-02-20-panathinaikos-anderlecht",
+"date": "2003-02-20",
+"season": "2002/03",
+"competition": "UEFA Cup",
+"stage": null,
+"home": "Panathinaikos",
+"away": "Anderlecht",
+"score": "3–0",
+"outcome": "win",
+"opponent": "Anderlecht",
+"side": "home",
+"scorers": true,
+"tags": [
+"europe"
+],
+"evidence": {
+"score": 63,
+"level": "rich",
+"story": 6,
+"has": [
+"2 sources",
+"scorers with minutes",
+"line-up",
+"a goal described move by move",
+"archive entry",
+"on the club timeline",
+"the season's kits"
+],
+"formats": [
+"documentary",
+"short"
+]
+},
+"club_id": "panathinaikos"
+},
+{
+"id": "panathinaikos:a-m-2002-03-20-panathinaikos-real-madrid",
+"date": "2002-03-20",
+"season": "2001/02",
+"competition": "UEFA Champions League",
+"stage": null,
+"home": "Panathinaikos",
+"away": "Real Madrid",
+"score": "2–2",
+"outcome": "draw",
+"opponent": "Real Madrid",
+"side": "home",
+"scorers": true,
+"tags": [
+"europe"
+],
+"evidence": {
+"score": 63,
+"level": "rich",
+"story": 6,
+"has": [
+"2 sources",
+"scorers with minutes",
+"line-up",
+"a goal described move by move",
+"archive entry",
+"on the club timeline",
+"the season's kits"
+],
+"formats": [
+"documentary",
+"short"
+]
+},
+"club_id": "panathinaikos"
+},
+{
+"id": "panathinaikos:ec-final-1971-ajax",
+"date": "1971-06-02",
+"season": "1970/71",
+"competition": "European Cup",
+"stage": "Final",
+"home": "Ajax",
+"away": "Panathinaikos",
+"score": "2–0",
+"outcome": "loss",
+"opponent": "Ajax",
+"side": "away",
+"scorers": false,
+"tags": [
+"final",
+"europe"
+],
+"evidence": {
+"score": 48,
+"level": "rich",
+"story": 16,
+"has": [
+"5 sources",
+"line-up",
+"archive entry",
+"on the club timeline",
+"the season's kits"
+],
+"formats": [
+"documentary",
+"short"
+]
+},
+"club_id": "panathinaikos"
+},
+{
+"id": "celtic:m-dh-2d28c00443d3",
+"date": "2004-03-11",
+"season": "2003/04",
+"competition": "UEFA Cup",
+"stage": null,
+"home": "Celtic",
+"away": "Barcelona",
+"score": "1–0",
+"outcome": "win",
+"opponent": "Barcelona",
+"side": "home",
+"scorers": true,
+"tags": [
+"europe"
+],
+"evidence": {
+"score": 63,
+"level": "rich",
+"story": 6,
+"has": [
+"3 sources",
+"scorers with minutes",
+"line-up",
+"archive entry",
+"on the club timeline",
+"your Drive pack",
+"the season's kits"
+],
+"formats": [
+"documentary"
+]
+},
+"club_id": "celtic"
+},
+{
+"id": "aek-athens:m-dh-4293099659bf",
+"date": "2004-10-21",
+"season": "2004/05",
+"competition": "UEFA Cup",
+"stage": null,
+"home": "Zenit",
+"away": "AEK Athens",
+"score": "5–1",
+"outcome": "loss",
+"opponent": "Zenit",
+"side": "away",
+"scorers": true,
+"tags": [
+"europe",
+"big-score",
+"goals"
+],
+"evidence": {
+"score": 53,
+"level": "rich",
+"story": 12,
+"has": [
+"3 sources",
+"scorers with minutes",
+"line-up",
+"archive entry",
+"on the club timeline",
+"the season's kits"
+],
+"formats": [
+"documentary"
+]
+},
+"club_id": "aek-athens"
+},
+{
+"id": "aek-athens:m-dh-832574d9f967",
+"date": "2001-08-09",
+"season": "2001/02",
+"competition": "UEFA Cup",
+"stage": null,
+"home": "AEK Athens",
+"away": "Grevenmacher",
+"score": "6–0",
+"outcome": "win",
+"opponent": "Grevenmacher",
+"side": "home",
+"scorers": true,
+"tags": [
+"europe",
+"big-score",
+"goals"
+],
+"evidence": {
+"score": 53,
+"level": "rich",
+"story": 12,
+"has": [
+"3 sources",
+"scorers with minutes",
+"line-up",
+"archive entry",
+"on the club timeline",
+"the season's kits"
+],
+"formats": [
+"documentary"
+]
+},
+"club_id": "aek-athens"
+},
+{
+"id": "aek-athens:m-dh-672dff4d99f6",
+"date": "1999-09-30",
+"season": "1999/00",
+"competition": "UEFA Cup",
+"stage": null,
+"home": "AEK Athens",
+"away": "Torpedo Kutaisi",
+"score": "6–1",
+"outcome": "win",
+"opponent": "Torpedo Kutaisi",
+"side": "home",
+"scorers": true,
+"tags": [
+"europe",
+"big-score",
+"goals"
+],
+"evidence": {
+"score": 53,
+"level": "rich",
+"story": 12,
+"has": [
+"3 sources",
+"scorers with minutes",
+"line-up",
+"archive entry",
+"on the club timeline",
+"the season's kits"
+],
+"formats": [
+"documentary"
+]
+},
+"club_id": "aek-athens"
+},
+{
+"id": "aek-athens:m-dh-00318aa14c6a",
+"date": "1978-09-13",
+"season": "1978/79",
+"competition": "European Cup",
+"stage": null,
+"home": "AEK Athens",
+"away": "Porto",
+"score": "6–1",
+"outcome": "win",
+"opponent": "Porto",
+"side": "home",
+"scorers": true,
+"tags": [
+"europe",
+"big-score",
+"goals"
+],
+"evidence": {
+"score": 53,
+"level": "rich",
+"story": 12,
+"has": [
+"3 sources",
+"scorers with minutes",
+"line-up",
+"archive entry",
+"on the club timeline",
+"the season's kits"
+],
+"formats": [
+"documentary"
+]
+},
+"club_id": "aek-athens"
+},
+{
+"id": "olympiacos:r26-m-eu-manutd-home",
+"date": "2014-02-25",
+"season": "2013/14",
+"competition": "UEFA Champions League",
+"stage": "Round of 16, first leg",
+"home": "Olympiacos",
+"away": "Manchester United",
+"score": "2–0",
+"outcome": "win",
+"opponent": "Manchester United",
+"side": "home",
+"scorers": true,
+"tags": [
+"europe"
+],
+"evidence": {
+"score": 62,
+"level": "rich",
+"story": 6,
+"has": [
+"3 sources",
+"scorers with minutes",
+"line-up",
+"a goal described move by move",
+"archive entry",
+"the season's kits"
+],
+"formats": [
+"documentary",
+"short"
+]
+},
+"club_id": "olympiacos"
+},
+{
+"id": "atalanta:a-m-2020-12-09-ajax-atalanta",
+"date": "2020-12-09",
+"season": "2020/21",
+"competition": "UEFA Champions League",
+"stage": null,
+"home": "Ajax",
+"away": "Atalanta",
+"score": "0–1",
+"outcome": "win",
+"opponent": "Ajax",
+"side": "away",
+"scorers": true,
+"tags": [
+"europe"
+],
+"evidence": {
+"score": 62,
+"level": "rich",
+"story": 6,
+"has": [
+"3 sources",
+"scorers with minutes",
+"line-up",
+"a goal described move by move",
+"archive entry",
+"the season's kits"
+],
+"formats": [
+"documentary",
+"short"
+]
+},
+"club_id": "atalanta"
+},
+{
+"id": "atalanta:a-m-2020-11-25-liverpool-atalanta",
+"date": "2020-11-25",
+"season": "2020/21",
+"competition": "UEFA Champions League",
+"stage": null,
+"home": "Liverpool",
+"away": "Atalanta",
+"score": "0–2",
+"outcome": "win",
+"opponent": "Liverpool",
+"side": "away",
+"scorers": true,
+"tags": [
+"europe"
+],
+"evidence": {
+"score": 62,
+"level": "rich",
+"story": 6,
+"has": [
+"3 sources",
+"scorers with minutes",
+"line-up",
+"a goal described move by move",
+"archive entry",
+"the season's kits"
+],
+"formats": [
+"documentary",
+"short"
+]
+},
+"club_id": "atalanta"
+},
+{
+"id": "panathinaikos:a-m-1996-09-11-panathinaikos-legia-warszawa",
+"date": "1996-09-11",
+"season": "1996/97",
+"competition": "UEFA Cup",
+"stage": null,
+"home": "Panathinaikos",
+"away": "Legia Warszawa",
+"score": "4–2",
+"outcome": "win",
+"opponent": "Legia Warszawa",
+"side": "home",
+"scorers": true,
+"tags": [
+"europe",
+"goals"
+],
+"evidence": {
+"score": 58,
+"level": "rich",
+"story": 8,
+"has": [
+"2 sources",
+"scorers with minutes",
+"line-up",
+"archive entry",
+"on the club timeline",
+"your Drive pack",
+"the season's kits"
+],
+"formats": [
+"documentary"
+]
+},
+"club_id": "panathinaikos"
+},
+{
+"id": "olympiacos:r26-m-ucl-barcelona",
+"date": "2025-10-21",
+"season": "2025/26",
+"competition": "UEFA Champions League league phase",
+"stage": null,
+"home": "Barcelona",
+"away": "Olympiacos",
+"score": "6–1",
+"outcome": "loss",
+"opponent": "Barcelona",
+"side": "away",
+"scorers": true,
+"tags": [
+"europe",
+"big-score",
+"goals"
+],
+"evidence": {
+"score": 52,
+"level": "rich",
+"story": 12,
+"has": [
+"5 sources",
+"scorers with minutes",
+"line-up",
+"archive entry",
+"the season's kits"
+],
+"formats": [
+"documentary"
+]
+},
+"club_id": "olympiacos"
+},
+{
+"id": "atalanta:a-m-2024-11-26-young-boys-atalanta",
+"date": "2024-11-26",
+"season": "2024/25",
+"competition": "UEFA Champions League",
+"stage": null,
+"home": "Young Boys",
+"away": "Atalanta",
+"score": "1–6",
+"outcome": "win",
+"opponent": "Young Boys",
+"side": "away",
+"scorers": true,
+"tags": [
+"europe",
+"big-score",
+"goals"
+],
+"evidence": {
+"score": 52,
+"level": "rich",
+"story": 12,
+"has": [
+"4 sources",
+"scorers with minutes",
+"line-up",
+"archive entry",
+"the season's kits"
+],
+"formats": [
+"documentary"
+]
+},
+"club_id": "atalanta"
+},
+{
+"id": "m_73bc1426d0e3",
+"date": "2001-11-01",
+"season": "2001/02",
+"competition": "UEFA Cup",
+"stage": "Round 2, leg 2",
+"home": "Chelsea",
+"away": "Hapoel Tel Aviv",
+"score": "1–1",
+"outcome": "draw",
+"opponent": "Chelsea",
+"side": "away",
+"scorers": true,
+"tags": [
+"europe"
+],
+"evidence": {
+"score": 60,
+"level": "rich",
+"story": 6,
+"has": [
+"line-up",
+"a described moment",
+"scorers with minutes",
+"a goal described move by move",
+"press column",
+"the season's kits"
+],
+"formats": [
+"documentary",
+"short"
+]
+},
+"club_id": "hapoel-tel-aviv"
+},
+{
+"id": "atalanta:a-m-2023-12-14-rakow-atalanta",
+"date": "2023-12-14",
+"season": "2023/24",
+"competition": "UEFA Europa League",
+"stage": null,
+"home": "Raków",
+"away": "Atalanta",
+"score": "0–4",
+"outcome": "win",
+"opponent": "Raków",
+"side": "away",
+"scorers": true,
+"tags": [
+"europe",
+"big-score"
+],
+"evidence": {
+"score": 54,
+"level": "rich",
+"story": 10,
+"has": [
+"2 sources",
+"scorers with minutes",
+"line-up",
+"archive entry",
+"research dossier",
+"the season's kits"
+],
+"formats": [
+"documentary"
+]
+},
+"club_id": "atalanta"
+},
+{
+"id": "aek-athens:m-dh-4feb1488646c",
+"date": "2026-08-26",
+"season": "2026/27",
+"competition": "UEFA Champions League",
+"stage": null,
+"home": "AEK Athens",
+"away": "Levski Sofia",
+"score": "4–0",
+"outcome": "win",
+"opponent": "Levski Sofia",
+"side": "home",
+"scorers": true,
+"tags": [
+"europe",
+"big-score"
+],
+"evidence": {
+"score": 53,
+"level": "rich",
+"story": 10,
+"has": [
+"3 sources",
+"scorers with minutes",
+"line-up",
+"archive entry",
+"on the club timeline",
+"the season's kits"
+],
+"formats": [
+"documentary"
+]
+},
+"club_id": "aek-athens"
+},
+{
+"id": "aek-athens:m-dh-1747b8893c9d",
+"date": "2026-03-12",
+"season": "2025/26",
+"competition": "UEFA Conference League",
+"stage": null,
+"home": "Celje",
+"away": "AEK Athens",
+"score": "0–4",
+"outcome": "win",
+"opponent": "Celje",
+"side": "away",
+"scorers": true,
+"tags": [
+"europe",
+"big-score"
+],
+"evidence": {
+"score": 53,
+"level": "rich",
+"story": 10,
+"has": [
+"3 sources",
+"scorers with minutes",
+"line-up",
+"archive entry",
+"on the club timeline",
+"the season's kits"
+],
+"formats": [
+"documentary"
+]
+},
+"club_id": "aek-athens"
+},
+{
+"id": "aek-athens:m-dh-3073336b35db",
+"date": "2024-08-01",
+"season": "2024/25",
+"competition": "UEFA Conference League",
+"stage": null,
+"home": "Inter Escaldes",
+"away": "AEK Athens",
+"score": "0–4",
+"outcome": "win",
+"opponent": "Inter Escaldes",
+"side": "away",
+"scorers": true,
+"tags": [
+"europe",
+"big-score"
+],
+"evidence": {
+"score": 53,
+"level": "rich",
+"story": 10,
+"has": [
+"3 sources",
+"scorers with minutes",
+"line-up",
+"archive entry",
+"on the club timeline",
+"the season's kits"
+],
+"formats": [
+"documentary"
+]
+},
+"club_id": "aek-athens"
+},
+{
+"id": "celtic:a-m-2003-09-30-celtic-lyon",
+"date": "2003-09-30",
+"season": "2003/04",
+"competition": "UEFA Champions League",
+"stage": null,
+"home": "Celtic",
+"away": "Lyon",
+"score": "2–0",
+"outcome": "win",
+"opponent": "Lyon",
+"side": "home",
+"scorers": true,
+"tags": [
+"europe"
+],
+"evidence": {
+"score": 59,
+"level": "rich",
+"story": 6,
+"has": [
+"2 sources",
+"scorers with minutes",
+"line-up",
+"a goal described move by move",
+"your Drive pack",
+"the season's kits"
+],
+"formats": [
+"documentary",
+"short"
+]
+},
+"club_id": "celtic"
 },
 {
 "id": "celtic:m-de23a2dbc5",
@@ -934,243 +1891,201 @@
 "club_id": "celtic"
 },
 {
-"id": "panathinaikos:greek-cup-final-match-1988",
-"date": "1988-05-08",
-"season": "1987/88",
-"competition": "Greek Cup",
-"stage": "Final",
-"home": "Panathinaikos",
-"away": "Olympiacos",
-"score": "2–2",
-"outcome": "draw",
-"opponent": "Olympiacos",
+"id": "atalanta:a-m-2024-05-09-atalanta-marseille",
+"date": "2024-05-09",
+"season": "2023/24",
+"competition": "UEFA Europa League",
+"stage": null,
+"home": "Atalanta",
+"away": "Marseille",
+"score": "3–0",
+"outcome": "win",
+"opponent": "Marseille",
 "side": "home",
-"scorers": false,
+"scorers": true,
 "tags": [
-"final",
-"derby"
-],
-"evidence": {
-"score": 43,
-"level": "good",
-"story": 16,
-"has": [
-"3 sources",
-"line-up",
-"archive entry",
-"on the club timeline",
-"the season's kits"
-],
-"formats": [
-"documentary",
-"short"
-]
-},
-"club_id": "panathinaikos"
-},
-{
-"id": "panathinaikos:ec-final-1971-ajax",
-"date": "1971-06-02",
-"season": "1970/71",
-"competition": "European Cup",
-"stage": "Final",
-"home": "Ajax",
-"away": "Panathinaikos",
-"score": "2–0",
-"outcome": "loss",
-"opponent": "Ajax",
-"side": "away",
-"scorers": false,
-"tags": [
-"final",
 "europe"
 ],
 "evidence": {
-"score": 43,
-"level": "good",
-"story": 16,
+"score": 59,
+"level": "rich",
+"story": 6,
 "has": [
 "3 sources",
+"scorers with minutes",
 "line-up",
 "archive entry",
-"on the club timeline",
+"research dossier",
 "the season's kits"
 ],
 "formats": [
-"documentary",
-"short"
+"documentary"
 ]
 },
-"club_id": "panathinaikos"
+"club_id": "atalanta"
 },
 {
-"id": "olympiacos:r26-m-ucl-ajax",
-"date": "2026-01-28",
-"season": "2025/26",
-"competition": "UEFA Champions League league phase",
+"id": "atalanta:a-m-2024-05-02-marseille-atalanta",
+"date": "2024-05-02",
+"season": "2023/24",
+"competition": "UEFA Europa League",
 "stage": null,
-"home": "Ajax",
-"away": "Olympiacos",
-"score": "1–2",
-"outcome": "win",
-"opponent": "Ajax",
+"home": "Marseille",
+"away": "Atalanta",
+"score": "1–1",
+"outcome": "draw",
+"opponent": "Marseille",
 "side": "away",
 "scorers": true,
 "tags": [
 "europe"
+],
+"evidence": {
+"score": 59,
+"level": "rich",
+"story": 6,
+"has": [
+"3 sources",
+"scorers with minutes",
+"line-up",
+"archive entry",
+"research dossier",
+"the season's kits"
+],
+"formats": [
+"documentary"
+]
+},
+"club_id": "atalanta"
+},
+{
+"id": "atalanta:a-m-2024-03-14-atalanta-sporting-cp",
+"date": "2024-03-14",
+"season": "2023/24",
+"competition": "UEFA Europa League",
+"stage": null,
+"home": "Atalanta",
+"away": "Sporting CP",
+"score": "2–1",
+"outcome": "win",
+"opponent": "Sporting CP",
+"side": "home",
+"scorers": true,
+"tags": [
+"europe"
+],
+"evidence": {
+"score": 59,
+"level": "rich",
+"story": 6,
+"has": [
+"3 sources",
+"scorers with minutes",
+"line-up",
+"archive entry",
+"research dossier",
+"the season's kits"
+],
+"formats": [
+"documentary"
+]
+},
+"club_id": "atalanta"
+},
+{
+"id": "atalanta:a-m-2024-03-06-sporting-cp-atalanta",
+"date": "2024-03-06",
+"season": "2023/24",
+"competition": "UEFA Europa League",
+"stage": null,
+"home": "Sporting CP",
+"away": "Atalanta",
+"score": "1–1",
+"outcome": "draw",
+"opponent": "Sporting CP",
+"side": "away",
+"scorers": true,
+"tags": [
+"europe"
+],
+"evidence": {
+"score": 59,
+"level": "rich",
+"story": 6,
+"has": [
+"3 sources",
+"scorers with minutes",
+"line-up",
+"archive entry",
+"research dossier",
+"the season's kits"
+],
+"formats": [
+"documentary"
+]
+},
+"club_id": "atalanta"
+},
+{
+"id": "atalanta:a-m-2023-11-30-atalanta-sporting-cp",
+"date": "2023-11-30",
+"season": "2023/24",
+"competition": "UEFA Europa League",
+"stage": null,
+"home": "Atalanta",
+"away": "Sporting CP",
+"score": "1–1",
+"outcome": "draw",
+"opponent": "Sporting CP",
+"side": "home",
+"scorers": true,
+"tags": [
+"europe"
+],
+"evidence": {
+"score": 59,
+"level": "rich",
+"story": 6,
+"has": [
+"3 sources",
+"scorers with minutes",
+"line-up",
+"archive entry",
+"research dossier",
+"the season's kits"
+],
+"formats": [
+"documentary"
+]
+},
+"club_id": "atalanta"
+},
+{
+"id": "panathinaikos:pm-a51c4edb26",
+"date": "2026-05-13",
+"season": "2025/26",
+"competition": "Super League play-offs",
+"stage": null,
+"home": "Olympiacos",
+"away": "Panathinaikos",
+"score": "1–0",
+"outcome": "loss",
+"opponent": "Olympiacos",
+"side": "away",
+"scorers": false,
+"tags": [
+"derby"
 ],
 "evidence": {
 "score": 58,
 "level": "rich",
 "story": 6,
 "has": [
-"4 sources",
-"scorers with minutes",
+"5 sources",
 "line-up",
 "archive entry",
 "on the club timeline",
-"the season's kits"
-],
-"formats": [
-"documentary"
-]
-},
-"club_id": "olympiacos"
-},
-{
-"id": "aek-athens:m-dh-4293099659bf",
-"date": "2004-10-21",
-"season": "2004/05",
-"competition": "UEFA Cup",
-"stage": null,
-"home": "Zenit",
-"away": "AEK Athens",
-"score": "5–1",
-"outcome": "loss",
-"opponent": "Zenit",
-"side": "away",
-"scorers": true,
-"tags": [
-"europe",
-"big-score",
-"goals"
-],
-"evidence": {
-"score": 48,
-"level": "rich",
-"story": 12,
-"has": [
-"2 sources",
-"scorers with minutes",
-"line-up",
-"archive entry",
-"on the club timeline",
-"the season's kits"
-],
-"formats": [
-"documentary"
-]
-},
-"club_id": "aek-athens"
-},
-{
-"id": "aek-athens:m-dh-832574d9f967",
-"date": "2001-08-09",
-"season": "2001/02",
-"competition": "UEFA Cup",
-"stage": null,
-"home": "AEK Athens",
-"away": "Grevenmacher",
-"score": "6–0",
-"outcome": "win",
-"opponent": "Grevenmacher",
-"side": "home",
-"scorers": true,
-"tags": [
-"europe",
-"big-score",
-"goals"
-],
-"evidence": {
-"score": 48,
-"level": "rich",
-"story": 12,
-"has": [
-"2 sources",
-"scorers with minutes",
-"line-up",
-"archive entry",
-"on the club timeline",
-"the season's kits"
-],
-"formats": [
-"documentary"
-]
-},
-"club_id": "aek-athens"
-},
-{
-"id": "aek-athens:m-dh-672dff4d99f6",
-"date": "1999-09-30",
-"season": "1999/00",
-"competition": "UEFA Cup",
-"stage": null,
-"home": "AEK Athens",
-"away": "Torpedo Kutaisi",
-"score": "6–1",
-"outcome": "win",
-"opponent": "Torpedo Kutaisi",
-"side": "home",
-"scorers": true,
-"tags": [
-"europe",
-"big-score",
-"goals"
-],
-"evidence": {
-"score": 48,
-"level": "rich",
-"story": 12,
-"has": [
-"2 sources",
-"scorers with minutes",
-"line-up",
-"archive entry",
-"on the club timeline",
-"the season's kits"
-],
-"formats": [
-"documentary"
-]
-},
-"club_id": "aek-athens"
-},
-{
-"id": "atalanta:a-m-2024-04-11-liverpool-atalanta",
-"date": "2024-04-11",
-"season": "2023/24",
-"competition": "UEFA Europa League",
-"stage": null,
-"home": "Liverpool",
-"away": "Atalanta",
-"score": "0–3",
-"outcome": "win",
-"opponent": "Liverpool",
-"side": "away",
-"scorers": true,
-"tags": [
-"europe"
-],
-"evidence": {
-"score": 57,
-"level": "rich",
-"story": 6,
-"has": [
-"2 sources",
-"scorers with minutes",
-"line-up",
-"a goal described move by move",
-"archive entry",
+"your Drive pack",
 "the season's kits"
 ],
 "formats": [
@@ -1178,931 +2093,42 @@
 "short"
 ]
 },
-"club_id": "atalanta"
+"club_id": "panathinaikos"
 },
 {
-"id": "atalanta:a-m-2020-11-25-liverpool-atalanta",
-"date": "2020-11-25",
-"season": "2020/21",
-"competition": "UEFA Champions League",
+"id": "panathinaikos:pm-e49da1c5a0",
+"date": "2026-04-19",
+"season": "2025/26",
+"competition": "Super League play-offs",
 "stage": null,
-"home": "Liverpool",
-"away": "Atalanta",
+"home": "Panathinaikos",
+"away": "Olympiacos",
 "score": "0–2",
-"outcome": "win",
-"opponent": "Liverpool",
-"side": "away",
-"scorers": true,
-"tags": [
-"europe"
-],
-"evidence": {
-"score": 57,
-"level": "rich",
-"story": 6,
-"has": [
-"2 sources",
-"scorers with minutes",
-"line-up",
-"a goal described move by move",
-"archive entry",
-"the season's kits"
-],
-"formats": [
-"documentary",
-"short"
-]
-},
-"club_id": "atalanta"
-},
-{
-"id": "m_67a2f41af253",
-"date": "2001-10-18",
-"season": "2001/02",
-"competition": "UEFA Cup",
-"stage": "Round 2, leg 1",
-"home": "Hapoel Tel Aviv",
-"away": "Chelsea",
-"score": "2–0",
-"outcome": "win",
-"opponent": "Chelsea",
-"side": "home",
-"scorers": false,
-"tags": [
-"europe"
-],
-"evidence": {
-"score": 56,
-"level": "rich",
-"story": 6,
-"has": [
-"2 match events",
-"line-up",
-"a described moment",
-"a goal described move by move"
-],
-"formats": [
-"documentary",
-"short"
-]
-},
-"club_id": "hapoel-tel-aviv"
-},
-{
-"id": "hapoel-petah-tikva:w-m-2026-07-25-hpt-3194",
-"date": "2026-07-25",
-"season": "2026/27",
-"competition": "Toto Cup group stage",
-"stage": null,
-"home": "Hapoel Petah Tikva",
-"away": "Maccabi Petah Tikva",
-"score": "1–0",
-"outcome": "win",
-"opponent": "Maccabi Petah Tikva",
-"side": "home",
-"scorers": false,
-"tags": [
-"derby"
-],
-"evidence": {
-"score": 55,
-"level": "rich",
-"story": 6,
-"has": [
-"3 sources",
-"scorers with minutes",
-"line-up",
-"archive entry",
-"the season's kits"
-],
-"formats": [
-"documentary",
-"short"
-]
-},
-"club_id": "hapoel-petah-tikva"
-},
-{
-"id": "aek-athens:m-dh-4feb1488646c",
-"date": "2026-08-26",
-"season": "2026/27",
-"competition": "UEFA Champions League",
-"stage": null,
-"home": "AEK Athens",
-"away": "Levski Sofia",
-"score": "4–0",
-"outcome": "win",
-"opponent": "Levski Sofia",
-"side": "home",
-"scorers": true,
-"tags": [
-"europe",
-"big-score"
-],
-"evidence": {
-"score": 48,
-"level": "rich",
-"story": 10,
-"has": [
-"2 sources",
-"scorers with minutes",
-"line-up",
-"archive entry",
-"on the club timeline",
-"the season's kits"
-],
-"formats": [
-"documentary"
-]
-},
-"club_id": "aek-athens"
-},
-{
-"id": "aek-athens:m-dh-1747b8893c9d",
-"date": "2026-03-12",
-"season": "2025/26",
-"competition": "UEFA Conference League",
-"stage": null,
-"home": "Celje",
-"away": "AEK Athens",
-"score": "0–4",
-"outcome": "win",
-"opponent": "Celje",
-"side": "away",
-"scorers": true,
-"tags": [
-"europe",
-"big-score"
-],
-"evidence": {
-"score": 48,
-"level": "rich",
-"story": 10,
-"has": [
-"2 sources",
-"scorers with minutes",
-"line-up",
-"archive entry",
-"on the club timeline",
-"the season's kits"
-],
-"formats": [
-"documentary"
-]
-},
-"club_id": "aek-athens"
-},
-{
-"id": "aek-athens:m-dh-3073336b35db",
-"date": "2024-08-01",
-"season": "2024/25",
-"competition": "UEFA Conference League",
-"stage": null,
-"home": "Inter Escaldes",
-"away": "AEK Athens",
-"score": "0–4",
-"outcome": "win",
-"opponent": "Inter Escaldes",
-"side": "away",
-"scorers": true,
-"tags": [
-"europe",
-"big-score"
-],
-"evidence": {
-"score": 48,
-"level": "rich",
-"story": 10,
-"has": [
-"2 sources",
-"scorers with minutes",
-"line-up",
-"archive entry",
-"on the club timeline",
-"the season's kits"
-],
-"formats": [
-"documentary"
-]
-},
-"club_id": "aek-athens"
-},
-{
-"id": "aek-athens:m-dh-c77af3774aec",
-"date": "2002-11-28",
-"season": "2002/03",
-"competition": "UEFA Cup",
-"stage": null,
-"home": "AEK Athens",
-"away": "Maccabi Haifa",
-"score": "4–0",
-"outcome": "win",
-"opponent": "Maccabi Haifa",
-"side": "home",
-"scorers": true,
-"tags": [
-"europe",
-"big-score"
-],
-"evidence": {
-"score": 48,
-"level": "rich",
-"story": 10,
-"has": [
-"2 sources",
-"scorers with minutes",
-"line-up",
-"archive entry",
-"on the club timeline",
-"the season's kits"
-],
-"formats": [
-"documentary"
-]
-},
-"club_id": "aek-athens"
-},
-{
-"id": "zrinjski-mostar:a-m-2025-10-02-zrinjski-l-red-imps",
-"date": "2025-10-02",
-"season": "2025/26",
-"competition": "UEFA Conference League",
-"stage": null,
-"home": "Zrinjski Mostar",
-"away": "L. Red Imps",
-"score": "5–0",
-"outcome": "win",
-"opponent": "L. Red Imps",
-"side": "home",
-"scorers": true,
-"tags": [
-"europe",
-"big-score"
-],
-"evidence": {
-"score": 47,
-"level": "rich",
-"story": 10,
-"has": [
-"scorers with minutes",
-"line-up",
-"a goal described move by move",
-"archive entry",
-"the season's kits"
-],
-"formats": [
-"documentary",
-"short"
-]
-},
-"club_id": "zrinjski-mostar"
-},
-{
-"id": "panathinaikos:a-m-2010-02-25-roma-panathinaikos",
-"date": "2010-02-25",
-"season": "2009/10",
-"competition": "UEFA Europa League",
-"stage": null,
-"home": "Roma",
-"away": "Panathinaikos",
-"score": "2–3",
-"outcome": "win",
-"opponent": "Roma",
-"side": "away",
-"scorers": true,
-"tags": [
-"europe"
-],
-"evidence": {
-"score": 53,
-"level": "rich",
-"story": 6,
-"has": [
-"scorers with minutes",
-"line-up",
-"a goal described move by move",
-"archive entry",
-"on the club timeline",
-"the season's kits"
-],
-"formats": [
-"documentary",
-"short"
-]
-},
-"club_id": "panathinaikos"
-},
-{
-"id": "panathinaikos:a-m-2008-11-26-inter-panathinaikos",
-"date": "2008-11-26",
-"season": "2008/09",
-"competition": "UEFA Champions League",
-"stage": null,
-"home": "Inter",
-"away": "Panathinaikos",
-"score": "0–1",
-"outcome": "win",
-"opponent": "Inter",
-"side": "away",
-"scorers": true,
-"tags": [
-"europe"
-],
-"evidence": {
-"score": 53,
-"level": "rich",
-"story": 6,
-"has": [
-"scorers with minutes",
-"line-up",
-"a goal described move by move",
-"archive entry",
-"on the club timeline",
-"the season's kits"
-],
-"formats": [
-"documentary",
-"short"
-]
-},
-"club_id": "panathinaikos"
-},
-{
-"id": "panathinaikos:a-m-2008-11-04-bremen-panathinaikos",
-"date": "2008-11-04",
-"season": "2008/09",
-"competition": "UEFA Champions League",
-"stage": null,
-"home": "Bremen",
-"away": "Panathinaikos",
-"score": "0–3",
-"outcome": "win",
-"opponent": "Bremen",
-"side": "away",
-"scorers": false,
-"tags": [
-"europe"
-],
-"evidence": {
-"score": 53,
-"level": "rich",
-"story": 6,
-"has": [
-"scorers with minutes",
-"line-up",
-"a goal described move by move",
-"archive entry",
-"on the club timeline",
-"the season's kits"
-],
-"formats": [
-"documentary",
-"short"
-]
-},
-"club_id": "panathinaikos"
-},
-{
-"id": "panathinaikos:a-m-2003-02-20-panathinaikos-anderlecht",
-"date": "2003-02-20",
-"season": "2002/03",
-"competition": "UEFA Cup",
-"stage": null,
-"home": "Panathinaikos",
-"away": "Anderlecht",
-"score": "3–0",
-"outcome": "win",
-"opponent": "Anderlecht",
-"side": "home",
-"scorers": true,
-"tags": [
-"europe"
-],
-"evidence": {
-"score": 53,
-"level": "rich",
-"story": 6,
-"has": [
-"scorers with minutes",
-"line-up",
-"a goal described move by move",
-"archive entry",
-"on the club timeline",
-"the season's kits"
-],
-"formats": [
-"documentary",
-"short"
-]
-},
-"club_id": "panathinaikos"
-},
-{
-"id": "panathinaikos:a-m-2002-03-20-panathinaikos-real-madrid",
-"date": "2002-03-20",
-"season": "2001/02",
-"competition": "UEFA Champions League",
-"stage": null,
-"home": "Panathinaikos",
-"away": "Real Madrid",
-"score": "2–2",
-"outcome": "draw",
-"opponent": "Real Madrid",
-"side": "home",
-"scorers": true,
-"tags": [
-"europe"
-],
-"evidence": {
-"score": 53,
-"level": "rich",
-"story": 6,
-"has": [
-"scorers with minutes",
-"line-up",
-"a goal described move by move",
-"archive entry",
-"on the club timeline",
-"the season's kits"
-],
-"formats": [
-"documentary",
-"short"
-]
-},
-"club_id": "panathinaikos"
-},
-{
-"id": "panathinaikos:ucl02-arsenal-home",
-"date": "2001-09-26",
-"season": "2001/02",
-"competition": "UEFA Champions League",
-"stage": "First group stage",
-"home": "Panathinaikos",
-"away": "Arsenal",
-"score": "1–0",
-"outcome": "win",
-"opponent": "Arsenal",
-"side": "home",
-"scorers": true,
-"tags": [
-"europe"
-],
-"evidence": {
-"score": 53,
-"level": "rich",
-"story": 6,
-"has": [
-"3 sources",
-"scorers with minutes",
-"line-up",
-"archive entry",
-"on the club timeline",
-"the season's kits"
-],
-"formats": [
-"documentary"
-]
-},
-"club_id": "panathinaikos"
-},
-{
-"id": "panathinaikos:ucl96-sf1-ajax-pao",
-"date": "1996-04-03",
-"season": "1995/96",
-"competition": "UEFA Champions League",
-"stage": "Semi-final, first leg",
-"home": "Ajax",
-"away": "Panathinaikos",
-"score": "0–1",
-"outcome": "win",
-"opponent": "Ajax",
-"side": "away",
-"scorers": true,
-"tags": [
-"europe"
-],
-"evidence": {
-"score": 53,
-"level": "rich",
-"story": 6,
-"has": [
-"3 sources",
-"scorers with minutes",
-"line-up",
-"archive entry",
-"on the club timeline",
-"the season's kits"
-],
-"formats": [
-"documentary"
-]
-},
-"club_id": "panathinaikos"
-},
-{
-"id": "zrinjski-mostar:match-2000-06-25-vastra-frolunda",
-"date": "2000-06-25",
-"season": "1999/00",
-"competition": "UEFA Intertoto Cup",
-"stage": null,
-"home": "Zrinjski Mostar",
-"away": "Västra Frölunda",
-"score": "2–1",
-"outcome": "win",
-"opponent": "Västra Frölunda",
-"side": "home",
-"scorers": true,
-"tags": [
-"europe"
-],
-"evidence": {
-"score": 52,
-"level": "rich",
-"story": 6,
-"has": [
-"4 sources",
-"scorers with minutes",
-"line-up",
-"archive entry",
-"the season's kits"
-],
-"formats": [
-"documentary"
-]
-},
-"club_id": "zrinjski-mostar"
-},
-{
-"id": "m_73bc1426d0e3",
-"date": "2001-11-01",
-"season": "2001/02",
-"competition": "UEFA Cup",
-"stage": "Round 2, leg 2",
-"home": "Chelsea",
-"away": "Hapoel Tel Aviv",
-"score": "1–1",
-"outcome": "draw",
-"opponent": "Chelsea",
-"side": "away",
-"scorers": true,
-"tags": [
-"europe"
-],
-"evidence": {
-"score": 51,
-"level": "rich",
-"story": 6,
-"has": [
-"line-up",
-"a described moment",
-"scorers",
-"a goal described move by move",
-"press column"
-],
-"formats": [
-"documentary",
-"short"
-]
-},
-"club_id": "hapoel-tel-aviv"
-},
-{
-"id": "hapoel-petah-tikva:a-m-2000-06-24-h-petah-tikva-lask",
-"date": "2000-06-24",
-"season": "1999/00",
-"competition": "UEFA Intertoto Cup",
-"stage": null,
-"home": "Hapoel Petah Tikva",
-"away": "LASK Linz",
-"score": "1–1",
-"outcome": "draw",
-"opponent": "LASK Linz",
-"side": "home",
-"scorers": true,
-"tags": [
-"europe"
-],
-"evidence": {
-"score": 50,
-"level": "rich",
-"story": 6,
-"has": [
-"2 sources",
-"scorers with minutes",
-"line-up",
-"archive entry",
-"the season's kits"
-],
-"formats": [
-"documentary"
-]
-},
-"club_id": "hapoel-petah-tikva"
-},
-{
-"id": "hapoel-petah-tikva:a-m-1995-07-01-h-petah-tikva-floriana",
-"date": "1995-07-01",
-"season": "1995/96",
-"competition": "UEFA Intertoto Cup",
-"stage": null,
-"home": "Hapoel Petah Tikva",
-"away": "Floriana",
-"score": "1–1",
-"outcome": "draw",
-"opponent": "Floriana",
-"side": "home",
-"scorers": true,
-"tags": [
-"europe"
-],
-"evidence": {
-"score": 50,
-"level": "rich",
-"story": 6,
-"has": [
-"2 sources",
-"scorers with minutes",
-"line-up",
-"archive entry",
-"the season's kits"
-],
-"formats": [
-"documentary"
-]
-},
-"club_id": "hapoel-petah-tikva"
-},
-{
-"id": "hapoel-petah-tikva:a-m-1992-09-30-h-petah-tikva-feyenoord",
-"date": "1992-09-30",
-"season": "1992/93",
-"competition": "European Cup Winners' Cup",
-"stage": null,
-"home": "Hapoel Petah Tikva",
-"away": "Feyenoord",
-"score": "2–1",
-"outcome": "win",
-"opponent": "Feyenoord",
-"side": "home",
-"scorers": true,
-"tags": [
-"europe"
-],
-"evidence": {
-"score": 50,
-"level": "rich",
-"story": 6,
-"has": [
-"2 sources",
-"scorers with minutes",
-"line-up",
-"archive entry",
-"the season's kits"
-],
-"formats": [
-"documentary"
-]
-},
-"club_id": "hapoel-petah-tikva"
-},
-{
-"id": "raja-casablanca:m-2021-07-10-js-kabylie",
-"date": "2021-07-10",
-"season": "2021/22",
-"competition": "CAF Confederation Cup",
-"stage": "Final",
-"home": "Raja Casablanca",
-"away": "JS Kabylie",
-"score": "2–1",
-"outcome": "win",
-"opponent": "JS Kabylie",
-"side": "home",
-"scorers": false,
-"tags": [
-"final"
-],
-"evidence": {
-"score": 44,
-"level": "good",
-"story": 10,
-"has": [
-"2 sources",
-"scorers",
-"line-up",
-"a goal described move by move",
-"the season's kits"
-],
-"formats": [
-"documentary",
-"short"
-]
-},
-"club_id": "raja-casablanca"
-},
-{
-"id": "wydad-casablanca:m-2023-06-04-al-ahly",
-"date": "2023-06-04",
-"season": "2022/23",
-"competition": "CAF Champions League final, 1st leg",
-"stage": null,
-"home": "Al Ahly",
-"away": "Wydad Casablanca",
-"score": "2–1",
 "outcome": "loss",
-"opponent": "Al Ahly",
-"side": "away",
-"scorers": false,
-"tags": [
-"europe"
-],
-"evidence": {
-"score": 49,
-"level": "rich",
-"story": 6,
-"has": [
-"3 sources",
-"scorers",
-"line-up",
-"a goal described move by move",
-"the season's kits"
-],
-"formats": [
-"documentary",
-"short"
-]
-},
-"club_id": "wydad-casablanca"
-},
-{
-"id": "maccabi-haifa:hd-2026-01-05",
-"date": "2026-01-05",
-"season": "2025/26",
-"competition": "Israeli Premier League",
-"stage": null,
-"home": "Maccabi Haifa",
-"away": "Hapoel Haifa",
-"score": "2–0",
-"outcome": "win",
-"opponent": "Hapoel Haifa",
+"opponent": "Olympiacos",
 "side": "home",
 "scorers": false,
 "tags": [
 "derby"
 ],
 "evidence": {
-"score": 49,
+"score": 58,
 "level": "rich",
 "story": 6,
 "has": [
-"3 sources",
-"scorers",
-"a goal described move by move",
+"5 sources",
+"line-up",
 "archive entry",
-"on the club timeline"
+"on the club timeline",
+"your Drive pack",
+"the season's kits"
 ],
 "formats": [
 "documentary",
 "short"
 ]
 },
-"club_id": "maccabi-haifa"
-},
-{
-"id": "panathinaikos:pm-8e11b1a89f",
-"date": "2026-01-29",
-"season": "2025/26",
-"competition": "UEFA Europa League",
-"stage": null,
-"home": "Panathinaikos",
-"away": "AS Roma",
-"score": "1–1",
-"outcome": "draw",
-"opponent": "AS Roma",
-"side": "home",
-"scorers": true,
-"tags": [
-"europe"
-],
-"evidence": {
-"score": 48,
-"level": "rich",
-"story": 6,
-"has": [
-"2 sources",
-"scorers with minutes",
-"line-up",
-"archive entry",
-"on the club timeline",
-"the season's kits"
-],
-"formats": [
-"documentary"
-]
-},
 "club_id": "panathinaikos"
-},
-{
-"id": "panathinaikos:pm-4a61178f08",
-"date": "2026-01-22",
-"season": "2025/26",
-"competition": "UEFA Europa League",
-"stage": null,
-"home": "Ferencvarosi TC",
-"away": "Panathinaikos",
-"score": "1–1",
-"outcome": "draw",
-"opponent": "Ferencvarosi TC",
-"side": "away",
-"scorers": true,
-"tags": [
-"europe"
-],
-"evidence": {
-"score": 48,
-"level": "rich",
-"story": 6,
-"has": [
-"2 sources",
-"scorers with minutes",
-"line-up",
-"archive entry",
-"on the club timeline",
-"the season's kits"
-],
-"formats": [
-"documentary"
-]
-},
-"club_id": "panathinaikos"
-},
-{
-"id": "celtic:m-dh-3167bd161ae1",
-"date": "2006-11-21",
-"season": "2006/07",
-"competition": "Champions League",
-"stage": null,
-"home": "Celtic",
-"away": "Manchester Utd",
-"score": "1–0",
-"outcome": "win",
-"opponent": "Manchester Utd",
-"side": "home",
-"scorers": true,
-"tags": [
-"europe"
-],
-"evidence": {
-"score": 48,
-"level": "rich",
-"story": 6,
-"has": [
-"2 sources",
-"scorers with minutes",
-"line-up",
-"archive entry",
-"on the club timeline",
-"the season's kits"
-],
-"formats": [
-"documentary"
-]
-},
-"club_id": "celtic"
-},
-{
-"id": "celtic:m-dh-2d28c00443d3",
-"date": "2004-03-11",
-"season": "2003/04",
-"competition": "UEFA Cup",
-"stage": null,
-"home": "Celtic",
-"away": "Barcelona",
-"score": "1–0",
-"outcome": "win",
-"opponent": "Barcelona",
-"side": "home",
-"scorers": true,
-"tags": [
-"europe"
-],
-"evidence": {
-"score": 48,
-"level": "rich",
-"story": 6,
-"has": [
-"2 sources",
-"scorers with minutes",
-"line-up",
-"archive entry",
-"on the club timeline",
-"the season's kits"
-],
-"formats": [
-"documentary"
-]
-},
-"club_id": "celtic"
 }
 ]
 }

@@ -64,7 +64,7 @@ def coverage(club_id: str) -> callable:
     A season counts as whole at 75% of the club's usual season (the median of its ten fullest)."""
     idx = (read_json(ROOT / 'content' / 'generated' / 'stories-seasons.json').get('clubs') or {}).get(club_id) or {}
     full = sorted(idx.values(), reverse=True)[:10]
-    need = 0.75 * (full[len(full) // 2] if full else 10 ** 6)
+    need = int(0.75 * (full[len(full) // 2] if full else 10 ** 6))   # whole matches: one more 63-match season must not cut a 45-match one
 
     def complete(a: str, b: str) -> bool:
         y0, y1 = int(_season_of(a)[:4]), int(_season_of(b)[:4])
