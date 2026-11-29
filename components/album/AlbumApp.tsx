@@ -176,7 +176,7 @@ export function AlbumApp({wings,catalog,eras,kits,pressed,me:initial,signedIn,pr
     <button type="button" className="alb-btn ghost min-h-tap" disabled={base+step>=pages.length} onClick={()=>turn(1)}>Next</button>
    </nav>
   </div>}
-  <p className="alb-fine">One envelope a day · every fifth envelope brings a new sticker if you still miss any · five collecting days in a week earn a pick · five spares buy any missing sticker. Photographs are free-licence pictures from Wikimedia Commons; turn a sticker over for its credit.</p>
+  <p className="alb-fine">One envelope a day · every fifth envelope brings a new sticker if you still miss any · five collecting days in a week earn a pick · five spares buy any missing sticker. Faces come from collectors’ cards and free-licence photographs (Wikimedia Commons), each set into the club’s own shirt of his years; turn a sticker over for its source.</p>
   {draw&&<Overlay label="Your packet"><Ritual draw={draw} wings={byId} slots={allSlots} pageOf={pageOf} muted={muted} setMuted={setMuted}
    onStick={async id=>{const r=await actions.stick(id);if(!r.ok)setErr(r.error);return r.ok}} onDone={()=>void closeDraw()}/></Overlay>}
   {stickOne&&wing&&pageOf(stickOne.id)&&<Overlay label={`Stick ${stickOne.name}`}><div className="rk" style={livery(byId.get(stickOne.id.split(':')[0]!)!)}>
