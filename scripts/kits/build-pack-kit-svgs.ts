@@ -91,6 +91,11 @@ async function main(){
   const fixes=(JSON.parse(readFileSync('content/manual/kit-owner-corrections.json','utf8')) as Record<string,Record<string,Record<string,unknown>>>)[club]??{}
   for(const k of kits){const fx=fixes[String(k.id)];if(fx)Object.assign(k,fx,{ownerCorrected:true})}
   if(CREST_FROM[club])for(const k of archive.kits)k.crestOmitted=String(k.season)<CREST_FROM[club]!
+  // 29.11.2026 — the source's own photograph of the shirt (Football Kit Archive), saved as photos/fka-<id>.webp: the card shows it beside the drawing
+  const fkaWave=`club-packs/${club}/wave-kit-archive-fka-2026-11-28.json`,bySeason=new Map<string,string>()
+  if(existsSync(fkaWave))for(const r of (JSON.parse(readFileSync(fkaWave,'utf8')) as {kits:{value:Record<string,string>}[]}).kits){const m=/-kit-(\d+)\/?$/.exec(r.value.reference??'');const key=`${r.value.season}|${String(r.value.type).toLowerCase()}`;if(m&&!bySeason.has(key))bySeason.set(key,m[1]!)}
+  for(const k of kits){const ref=String(k.sourceUrl??k.reference??''),n=/-kit-(\d+)\/?$/.exec(ref)?.[1]??/-fka-(\d+)$/.exec(String(k.id))?.[1]??bySeason.get(`${k.season}|${String(k.type).toLowerCase()}`)
+   const f=n&&`/club-kits/${club}/photos/fka-${n}.webp`;if(f&&existsSync('public'+f))k.photo=f}
   if(visibleIds&&kits.length!==visibleIds.size)throw new Error(`${club}: ${visibleIds.size-kits.length} visible kits need documented artwork`)
   const file=`content/generated/kit-svgs/${club}.json`
   writeFileSync(file,JSON.stringify({club,kits})+'\n')
