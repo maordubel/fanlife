@@ -101,7 +101,7 @@ const EN = {
   'hood.amb.mother.1': 'Stay close. Hold my hand.', 'hood.amb.mother.2': 'Scarf on properly. Come here.',
   'hood.amb.hug.1': 'Look who it is!', 'hood.amb.hug.2': 'Same seats as always?',
   'hood.amb.trio.1': 'Sing it loud tonight.', 'hood.amb.trio.2': 'Wait for us at the gate!',
-  'hood.hud.kick': 'Kick it back', 'hood.amb.label': 'Voices on the street',
+  'hood.hud.kick': 'Pass back', 'hood.amb.label': 'Voices on the street',
   'hood.say.dad.again': '“Batteries, then my scarf. You know the way.”',
   'hood.say.dad.thanks': '“Hold still, {name}. Today you wear it. There: radio on, scarf on. Now it feels like a matchday.”',
   'hood.say.dad.done': '“Go on, have a wander. The street is yours until it’s time.”',

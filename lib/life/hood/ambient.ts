@@ -17,9 +17,9 @@ export type AmbSpot = {
   r: number; lines: readonly string[]; /** seconds before it speaks again */ every: number
 }
 export type AmbCaption = {id: number; spot: string; key: string; t0: number; until: number}
-export type Ball = {x: number; z: number; state: 'play' | 'pass' | 'yours' | 'back'; homeX: number; wallX: number; z0: number; fx: number; fz: number; tx: number; tz: number; p: number; dur: number; t0: number; last: number; kicks: number}
-export type AmbState = {spots: AmbSpot[]; t: number; noticed: Record<string, number>; said: Record<string, number>; count: Record<string, number>; captions: AmbCaption[]; n: number; ball: Ball | null; /** when the player last kicked the ball back */ kickAt: number}
-export type AmbEvent = {k: 'caption'; spot: string; key: string} | {k: 'kick'} | {k: 'notice'; spot: string}
+export type Ball = {x: number; z: number; state: 'play' | /** the boy has stopped it under his foot and is looking at him: the invitation */ 'offer' | 'pass' | 'yours' | 'back'; homeX: number; wallX: number; z0: number; fx: number; fz: number; tx: number; tz: number; p: number; dur: number; t0: number; last: number; kicks: number}
+export type AmbState = {spots: AmbSpot[]; t: number; noticed: Record<string, number>; said: Record<string, number>; count: Record<string, number>; captions: AmbCaption[]; n: number; ball: Ball | null; /** where he was a step ago (his speed and direction are read from it) */ me?: {x: number; z: number}; /** when the player last kicked the ball back */ kickAt: number}
+export type AmbEvent = {k: 'caption'; spot: string; key: string} | {k: 'kick'} | {k: 'notice'; spot: string} | /** the boy has stopped the ball and lifted a hand */ {k: 'invite'}
 
 const CAPTION_S = 3.6
 const wrap = (z: number, a: number, b: number) => { const n = b - a; return a + ((((z - a) % n) + n) % n) }
@@ -60,9 +60,12 @@ function say(a: AmbState, spot: string, key: string, out: AmbEvent[]): void {
 }
 
 /** is the ball at his feet, waiting to be kicked back? */
-export const ballYours = (a: AmbState, me: {x: number; z: number}): boolean => !!a.ball && a.ball.state === 'yours' && Math.hypot(a.ball.x - me.x, a.ball.z - me.z) < 1.9
+export const ballYours = (a: AmbState, me: {x: number; z: number}): boolean => !!a.ball && a.ball.state === 'yours' && Math.hypot(a.ball.x - me.x, a.ball.z - me.z) < REACH
 
 const PERIOD = 1.5
+/** the invitation: seen from `see` metres, played inside `pass` when he slows under `slow` m/s or walks toward them, held `hold` seconds, offered again after `rest` (after `again` once he has played) */
+export const OFFER = {see: 9, pass: 7.5, slow: 2.4, hold: 7, rest: 12, again: 3.5} as const
+const REACH = 2.2
 export function stepAmbient(a: AmbState, me: {x: number; z: number}, act: boolean, dt: number): AmbEvent[] {
   a.t += dt
   const out: AmbEvent[] = []
@@ -77,23 +80,35 @@ export function stepAmbient(a: AmbState, me: {x: number; z: number}, act: boolea
   const b = a.ball
   if (b) {
     const dk = Math.hypot(b.homeX - me.x, b.z0 - me.z)
+    // where he is going: his own speed and direction, from where he was a step ago
+    const px = a.me?.x ?? me.x, pz = a.me?.z ?? me.z, vx = dt > 0 ? (me.x - px) / dt : 0, vz = dt > 0 ? (me.z - pz) / dt : 0, speed = Math.hypot(vx, vz)
+    a.me = {x: me.x, z: me.z}
     if (b.state === 'play') {
       const u = (((a.t - b.t0) % PERIOD) + PERIOD) % PERIOD / PERIOD, tri = u < 0.5 ? u * 2 : 2 - u * 2
       b.x = b.homeX + (b.wallX - b.homeX) * tri; b.z = b.z0
-      if (dk < 6.5 && dk > 1.6 && a.t - b.last > 14 && u < 0.08) {
-        const dx = me.x - b.x, dz = me.z - b.z, d = Math.hypot(dx, dz) || 1
-        b.state = 'pass'; b.fx = b.x; b.fz = b.z; b.tx = me.x - dx / d * 0.9; b.tz = me.z - dz / d * 0.9; b.p = 0; b.dur = Math.max(0.5, d / 5)
-        say(a, 'kids', 'hood.amb.kids.pass', out)
-      }
+      // THE INVITATION is made before it is needed: as he comes near (nine metres) the boy stops the ball under his foot
+      // and looks at him. Once he has played with them the wait between invitations is short: a rally, if he stays.
+      if (dk < OFFER.see && dk > 1.6 && a.t - b.last > (b.kicks > 0 ? OFFER.again : OFFER.rest) && u < 0.5) { b.state = 'offer'; b.t0 = a.t; b.x = b.homeX; out.push({k: 'invite'}); say(a, 'kids', 'hood.amb.kids.pass', out) }
+    } else if (b.state === 'offer') {
+      b.x = b.homeX; b.z = b.z0
+      // it is taken up by slowing down or by walking toward them; it leaves the boy's foot only then, and it is played to
+      // where he WILL be. Walking on is an answer too: the boy goes back to his wall and nothing is said about it.
+      const toward = speed > 0.3 && (vx * (b.homeX - me.x) + vz * (b.z0 - me.z)) / (speed * (dk || 1)) > 0.5
+      if (dk < OFFER.pass && dk > 1.3 && (speed < OFFER.slow || toward)) {
+        const d = Math.hypot(me.x - b.x, me.z - b.z) || 1, dur = Math.max(0.5, d / 5), ax = me.x + vx * dur * 0.8, az = me.z + vz * dur * 0.8, dd = Math.hypot(ax - b.x, az - b.z) || 1
+        b.state = 'pass'; b.fx = b.x; b.fz = b.z; b.tx = ax - (ax - b.x) / dd * 0.7; b.tz = az - (az - b.z) / dd * 0.7; b.p = 0; b.dur = dur
+      } else if (dk > OFFER.see + 3 || a.t - b.t0 > OFFER.hold) { b.state = 'play'; b.t0 = a.t; b.last = a.t - OFFER.rest + OFFER.again }
     } else if (b.state === 'pass' || b.state === 'back') {
       b.p = Math.min(1, b.p + dt / b.dur)
+      // a pass to him follows him: it ends at his feet even if he took a step while it rolled
+      if (b.state === 'pass') { const dx = me.x - b.fx, dz = me.z - b.fz, d = Math.hypot(dx, dz) || 1, k = Math.min(1, dt * 4); b.tx += (me.x - dx / d * 0.7 - b.tx) * k; b.tz += (me.z - dz / d * 0.7 - b.tz) * k }
       const e = 1 - (1 - b.p) * (1 - b.p)
       b.x = b.fx + (b.tx - b.fx) * e; b.z = b.fz + (b.tz - b.fz) * e
       if (b.p >= 1) { if (b.state === 'pass') { b.state = 'yours'; b.t0 = a.t } else { b.state = 'play'; b.t0 = a.t; b.last = a.t } }
     } else {
       const d = Math.hypot(b.x - me.x, b.z - me.z)
       const home = (dur: number) => { b.state = 'back'; b.fx = b.x; b.fz = b.z; b.tx = b.homeX; b.tz = b.z0; b.p = 0; b.dur = dur }
-      if (act && d < 1.9) { home(Math.max(0.45, Math.hypot(b.x - b.homeX, b.z - b.z0) / 7)); b.kicks++; a.kickAt = a.t; out.push({k: 'kick'}); say(a, 'kids', 'hood.amb.kids.nice', out) }
+      if (act && d < REACH) { home(Math.max(0.45, Math.hypot(b.x - b.homeX, b.z - b.z0) / 7)); b.kicks++; a.kickAt = a.t; out.push({k: 'kick'}); say(a, 'kids', 'hood.amb.kids.nice', out) }
       else if (a.t - b.t0 > 9 || d > 10) { home(Math.max(1, Math.hypot(b.x - b.homeX, b.z - b.z0) / 2.4)); say(a, 'kids', 'hood.amb.kids.again', out) }
     }
   }
