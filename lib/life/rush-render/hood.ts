@@ -63,7 +63,8 @@ export function dressHood(x: HoodCtx): HoodDress {
   { const s = hood.school, zf = s.z + 0.2
     for (const dx of [-2.2, 2.2]) mesh(box, std('#8f8a80'), s.x + dx, 1.6, zf, 0.7, 3.2, 0.7)
     mesh(box, std('#2b2f3a'), s.x, 3.3, zf, 5.1, 0.25, 0.4)
-    for (let i = -6; i <= 6; i++) mesh(box, std('#2b2f3a'), s.x + i * 0.3, 0.9, zf + 0.05, 0.05, 1.8, 0.05)
+    // a gate with a yard behind it stands open (look/school.ts hangs its two leaves); a gate that is only a front is shut
+    if (!hood.yard) for (let i = -6; i <= 6; i++) mesh(box, std('#2b2f3a'), s.x + i * 0.3, 0.9, zf + 0.05, 0.05, 1.8, 0.05)
     mesh(keep(new THREE.PlaneGeometry(4, 0.8)), keep(new THREE.MeshBasicMaterial({map: marks(ok(skin.p, '#2c4d8a'), '#f3efe6'), toneMapped: false})), s.x, 3.9, zf + 0.25)
     for (const sd of [-1, 1]) for (let i = 0; i < 14; i++) mesh(box, std('#2b2f3a'), s.x + sd * (3.4 + i * 0.4), 0.8, zf + 0.05, 0.04, 1.6, 0.04) }
 
