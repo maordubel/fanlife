@@ -249,3 +249,55 @@
 
 .alb-phone { touch-action: pan-y pinch-zoom; }
 .alb-book .alb-page { cursor: pointer; }
+
+/* polish round (29.11.2026): the album dressed to match the retro die-cut stickers — sunburst frames, a held sticker
+   peeking from its backing, a completed-page stamp, progress on every tab and page, the hand of loose stickers */
+.alb-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:30rem){.alb-stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.alb-page{background-image:radial-gradient(color-mix(in srgb,var(--alb-c) 9%,transparent) 1px,transparent 1.4px),var(--mag-grain);background-size:9px 9px,auto}
+.alb-page-head{grid-template-columns:auto 1fr auto;position:relative;padding-block-end:.75rem}
+.alb-page-bar{position:absolute;inset-inline:0;inset-block-end:-4px;block-size:4px;background:var(--mag-ink);transform-origin:left;transform:scaleX(var(--p,0));transition:transform .6s cubic-bezier(.2,1,.3,1)}
+[dir='rtl'] .alb-page-bar{transform-origin:right}
+.alb-frame{border-radius:.55rem;background:repeating-conic-gradient(from 0deg at 50% 38%,color-mix(in srgb,var(--alb-c) 7%,var(--alb-page)) 0 7.5deg,var(--alb-page) 7.5deg 15deg);
+ box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--alb-c) 40%,transparent),inset 0 0 0 5px var(--alb-page),inset 0 0 0 6px color-mix(in srgb,var(--alb-c) 18%,transparent)}
+.alb-empty{inset:16% 18% 0}
+.alb-empty-rays{display:none}
+.alb-empty-tag{position:absolute;inset-block-end:9%;inset-inline:0;margin-inline:auto;inline-size:max-content;padding:.05rem .45rem;transform:rotate(-4deg);
+ background:var(--alb-page);box-shadow:0 0 0 1.5px color-mix(in srgb,var(--alb-c) 45%,transparent);color:color-mix(in srgb,var(--alb-c) 60%,var(--mag-muted));
+ font-family:var(--mag-condensed);font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:.62rem}
+.alb-peel{inset:.35rem;overflow:hidden;border:2px dashed var(--alb-c);border-radius:.45rem;background:color-mix(in srgb,var(--alb-c) 10%,var(--alb-page));padding:0}
+.alb-peel-ghost{position:absolute;inset:0;inline-size:100%;block-size:100%;object-fit:cover;opacity:.5;filter:saturate(.75);transform:rotate(-3deg) scale(.9) translate(-4%,6%);
+ box-shadow:0 8px 14px rgb(0 0 0 / .25);transition:transform .25s ease,opacity .25s}
+.alb-peel:hover .alb-peel-ghost,.alb-peel:focus-visible .alb-peel-ghost{transform:rotate(-1deg) scale(.95);opacity:.75}
+.alb-peel-cta{position:relative;align-self:end;display:grid;justify-items:center;gap:.1rem;margin:0 .4rem .5rem;padding:.35rem .6rem;border-radius:999px;
+ background:var(--mag-ink);color:var(--mag-paper);box-shadow:0 4px 0 color-mix(in srgb,var(--alb-c) 70%,var(--mag-ink))}
+.alb-peel{display:grid;place-content:end center}
+.alb-peel-cta span{font-family:var(--mag-condensed);text-transform:uppercase;letter-spacing:.08em;font-weight:700;font-size:.95rem;line-height:1}
+.alb-peel-cta small{font-size:.62rem;opacity:.75;color:var(--mag-paper)}
+.alb-stuck{filter:drop-shadow(0 3px 4px rgb(0 0 0 / .22))}
+.alb-stuck:hover{transform:rotate(0deg) scale(1.03);transition:transform .2s}
+.alb-page-stamp{position:absolute;inset-block-start:2.6rem;inset-inline-end:.8rem;z-index:2;margin:0;display:grid;place-content:center;inline-size:5.4rem;aspect-ratio:1;border-radius:50%;
+ transform:rotate(-14deg);border:3px double var(--mag-green);color:var(--mag-green);background:color-mix(in srgb,var(--alb-page) 85%,transparent);text-align:center;line-height:.95;
+ font-family:var(--mag-condensed);font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:.7rem;pointer-events:none;mix-blend-mode:multiply;animation:alb-stampin .4s cubic-bezier(.2,1.6,.4,1) both}
+.alb-page-stamp b{font-family:var(--mag-display);font-weight:400;font-size:1.5rem;letter-spacing:.02em}
+.alb-tab{display:inline-flex;align-items:center;gap:.4rem;position:relative;overflow:hidden}
+.alb-tab::after{content:'';position:absolute;inset-inline:0;inset-block-end:0;block-size:3px;background:var(--club-primary);transform-origin:left;transform:scaleX(var(--p,0))}
+.alb-tab-dot{flex:none;inline-size:.7rem;block-size:.7rem;border-radius:50%;background:var(--club-primary);box-shadow:0 0 0 2px var(--mag-paper)}
+.alb-tab-swaps .alb-tab-dot{display:none}
+.alb-loose{display:grid;gap:.6rem;margin:0;padding:.8rem;border-radius:.6rem;background:color-mix(in srgb,var(--mag-paper) 10%,transparent);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--mag-paper) 25%,transparent);color:var(--mag-paper)}
+.alb-loose header{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+.alb-loose h2{margin:0;font-family:var(--mag-condensed);text-transform:uppercase;letter-spacing:.08em;font-size:1rem}
+.alb-loose h2 span{display:inline-grid;place-items:center;min-inline-size:1.6rem;block-size:1.6rem;margin-inline-start:.3rem;border-radius:999px;background:var(--mag-paper);color:var(--mag-ink);font-size:.85rem}
+.alb-loose .alb-btn{background:var(--mag-paper);color:var(--mag-ink)}
+.alb-loose ul{display:flex;gap:.6rem;margin:0;padding:.2rem .2rem .6rem;list-style:none;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain}
+.alb-loose li{flex:none;scroll-snap-align:start}
+.alb-loose-one{display:block;inline-size:5.6rem;aspect-ratio:5/7;padding:0;border:0;background:none;cursor:pointer;container-type:inline-size;transition:transform .2s}
+.alb-loose li:nth-child(odd) .alb-loose-one{transform:rotate(-3deg)}.alb-loose li:nth-child(even) .alb-loose-one{transform:rotate(2.5deg)}
+.alb-loose .alb-loose-one:hover,.alb-loose .alb-loose-one:focus-visible{transform:translateY(-.3rem) rotate(0)}
+.alb-loose-one .alb-stk{block-size:100%}
+.alb-rules{color:var(--mag-paper);max-inline-size:44rem}
+.alb-rules summary{display:flex;align-items:center;cursor:pointer;font-family:var(--mag-condensed);text-transform:uppercase;letter-spacing:.08em;font-weight:700;font-size:.85rem;opacity:.85}
+.alb-rules ul{margin:.3rem 0 0;padding-inline-start:1.1rem;display:grid;gap:.35rem;font-size:.85rem;line-height:1.45;opacity:.85}
+.alb-env-done b{font-weight:700}
+@media (min-width:64rem){.alb-stats{grid-template-columns:repeat(4,8.5rem)}.alb-loose-one{inline-size:6.6rem}.alb-page-stamp{inline-size:6.4rem}}
+@media (prefers-reduced-motion:reduce){.alb-page-bar,.alb-tab::after{transition:none}}
