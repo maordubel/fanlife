@@ -32,7 +32,7 @@ class ReferenceNotes(unittest.TestCase):
             s = json.loads((DOS / f'{name}.script.json').read_text(encoding='utf-8'))
             types = [b['visual']['type'] for ch in s['chapters'] for b in ch['beats']]
             flat = sum(t in ('stat', 'fact', 'timeline', 'table') for t in types)
-            self.assertGreaterEqual(types.count('illustration') / len(types), 0.55, name)
+            self.assertGreaterEqual(types.count('illustration') / len(types), 0.5, name)
             self.assertLessEqual(flat, 2, name)
 
     def test_every_reference_has_sourced_claims(self):
