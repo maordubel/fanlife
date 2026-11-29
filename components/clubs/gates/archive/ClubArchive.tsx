@@ -14,6 +14,7 @@ import {SAVED_EVENT,readSaved,savedIds,setSaved,type SavedBook} from '@/lib/club
 import {EntryCard,keyLabel,type CardCtx} from './ArchiveCards'
 import {ArchiveSheetBody} from './ArchiveSheet'
 import {DigBox} from './DigBox'
+import {restoreArchivePlace} from './returnPlace'
 import {IndexPanel} from './ArchiveIndex'
 import type {ArchiveIndex} from '@/lib/clubs/archive-index'
 import css from './archive.module.css'
@@ -63,6 +64,8 @@ export function ClubArchive({club,clubName,version,locale,contentLocale,copy,wir
  const [saved,setSavedBook]=useState<SavedBook>({}),[beenTick,setBeenTick]=useState(0),[notice,setNotice]=useState('')
  const visit=useRef(Date.now().toString(36)),finished=useRef(false)
 
+ // ---- back from a feature: the same place in the scroll he left (returnPlace.ts); the entry and tab come from the address
+ useEffect(()=>{const id=setTimeout(()=>restoreArchivePlace(club),250);return()=>clearTimeout(id)},[club])
  // ---- the supporter's own day, on the supporter's own device (never the server's UTC clock)
  useEffect(()=>{
   let timer:ReturnType<typeof setTimeout>|undefined

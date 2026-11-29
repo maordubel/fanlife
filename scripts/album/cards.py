@@ -99,7 +99,15 @@ def head_cut(card, session):
     import numpy as np
     from PIL import Image, ImageDraw, ImageFilter, ImageChops
     from rembg import remove
+    cut_a = None
+    if card.mode in ('RGBA', 'LA', 'P') and 'A' in card.convert('RGBA').getbands():
+        ca = card.convert('RGBA')
+        if ca.split()[3].getextrema()[0] < 20:   # a cut-out (a Manager face): its own clean alpha, on a neutral ground
+            cut_a = ca.split()[3]
+            ground = Image.new('RGBA', ca.size, (206, 206, 206, 255)); ground.alpha_composite(ca); card = ground
     im = enlarge(card.convert('RGB'))
+    if cut_a is not None:
+        cut_a = cut_a.resize(im.size, Image.LANCZOS)
     f = S.face_of(im)
     if not f:
         return None
@@ -108,8 +116,11 @@ def head_cut(card, session):
     lm0 = jaw_points(im, f)
     rgb0 = RS.restore(np.array(im), lm0)      # the face's detail redrawn from itself (GFPGAN), then a natural skin tone
     im = Image.fromarray(RS.tone(rgb0, (fx + fw * .28, fy + fh * .45, fx + fw * .72, fy + fh * .75)))
-    a = remove(im, session=session[0], only_mask=True).convert('L')
-    a = ImageChops.multiply(a, remove(im, session=session[1], only_mask=True).convert('L'))
+    if cut_a is not None:
+        a = cut_a
+    else:
+        a = remove(im, session=session[0], only_mask=True).convert('L')
+        a = ImageChops.multiply(a, remove(im, session=session[1], only_mask=True).convert('L'))
     if sum(a.crop((fx, fy, fx + fw, fy + fh)).histogram()[128:]) < 0.5 * fw * fh:
         return None
     lm = lm0
@@ -173,6 +184,13 @@ def head_cut(card, session):
     arr = np.maximum(arr, face_part)   # the face's own curve (chin, jaw) is never cut flat by the neck's end
     al = Image.fromarray(arr.clip(0, 255).astype('uint8')).filter(ImageFilter.MedianFilter(3))
     if al.getbbox() is None:
+        return None
+    # a bitten face (the background cut through a cheek, an object over the face) is no sticker
+    inner = Image.new('L', im.size, 0)
+    ImageDraw.Draw(inner).ellipse((cx - fw * .36, fy + fh * .12, cx + fw * .36, min(chin - fh * .04, fy + fh * .98)), fill=255)
+    iv = np.array(inner) > 0
+    if iv.sum() and (np.array(al)[iv] > 160).mean() < .96:
+        print('  bitten face: skipped', flush=True)
         return None
     out = im.convert('RGBA')
     out.putalpha(al)
@@ -327,7 +345,7 @@ def _dressed(card, kit, pg, session):
         canvas = Image.fromarray(rgba, 'RGBA')
     bb = canvas.split()[3].getbbox()
     canvas = canvas.crop((0, 0, canvas.width, bb[3]))
-    painted = PNT.paint(canvas, bands=14, ink_k=40)
+    painted = PNT.paint(canvas, bands=14, ink_k=40, mix=0.22, ink_w=0.55)   # owner 29.11: a printed photo, not a poster — blotches read as a distorted face
     line = max(3, round(f[2] / 45) * 2 + 1)
     return PNT.contour(painted, line), f
 

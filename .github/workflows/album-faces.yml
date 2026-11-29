@@ -16,7 +16,7 @@ permissions:
   pull-requests: write
 concurrency: {group: album-faces, cancel-in-progress: false}
 env:
-  LAB_IDS: hapoel-tel-aviv:1,hapoel-tel-aviv:2,hapoel-tel-aviv:3,olympiacos:2,aek-athens:12,celtic:5
+  LAB_IDS: hapoel-tel-aviv:1,hapoel-tel-aviv:2,hapoel-tel-aviv:3,hapoel-tel-aviv:4,olympiacos:2,aek-athens:2,celtic:2,atalanta:16
 jobs:
   plan:
     runs-on: ubuntu-latest
@@ -32,8 +32,9 @@ jobs:
           led = json.load(open('content/generated/album-stickers.json'))['stickers']
           want = [c for c in os.environ.get('WANT', '').split(',') if c]
           redo = os.environ.get('REDO') == 'true'
+          fm = json.load(open('content/generated/album-fm-faces.json')) if os.path.exists('content/generated/album-fm-faces.json') else {}
           ids = [f"{c}:{r['slot']}" for c, rows in ed.items() if not want or c in want for r in rows
-                 if (led.get(f"{c}:{r['slot']}") or {}).get('status') != 'photo'
+                 if (led.get(f"{c}:{r['slot']}") or {}).get('status') != 'photo' and f"{c}:{r['slot']}" not in fm
                  and (redo or not pathlib.Path(f"content/generated/album-faces/{c}/{r['slot']}.webp").exists())]
           chunks = [','.join(ids[i:i + 10]) for i in range(0, len(ids), 10)] or ['none']
           print('clubs=' + json.dumps(chunks))
@@ -62,7 +63,8 @@ jobs:
         if: github.ref == 'refs/heads/claude/album-faces-lab'
         run: |
           python scripts/album/faces.py --ids "$LAB_IDS" --redo --sheet content/generated/album-faces/_lab.jpg
-          python scripts/album/stickers.py --ids "$LAB_IDS"
+          curl -sSL -o "$RUNNER_TEMP/lbf.yaml" https://raw.githubusercontent.com/kurnianggoro/GSOC2017/master/data/lbfmodel.yaml && curl -sSL -o "$RUNNER_TEMP/gfpgan.onnx" https://github.com/facefusion/facefusion-assets/releases/download/models-3.0.0/gfpgan_1.4.onnx
+          ALBUM_LBF="$RUNNER_TEMP/lbf.yaml" ALBUM_GFPGAN="$RUNNER_TEMP/gfpgan.onnx" python scripts/album/stickers.py --ids "$LAB_IDS"
           python -c "import sys;from PIL import Image;ims=[Image.open('public/album/stickers/%s/%s.webp'%tuple(i.split(':'))).convert('RGB') for i in sys.argv[1].split(',')];W=Image.new('RGB',(sum(i.width for i in ims),ims[0].height));x=0
           for i in ims: W.paste(i,(x,0)); x+=i.width
           W.save('content/generated/album-faces/_lab-stickers.jpg',quality=90)" "$LAB_IDS"
@@ -82,6 +84,7 @@ jobs:
     timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
+        with: {ref: main}   # press on main as it is when the painting ends (the Manager faces land there meanwhile)
       - uses: actions/download-artifact@v4
         with: {pattern: 'faces-*', path: '${{ runner.temp }}/faces'}
       - run: |

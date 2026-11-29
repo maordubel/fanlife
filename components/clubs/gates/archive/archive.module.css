@@ -259,3 +259,17 @@ span.src { text-decoration: none; }
 @media (max-width: 380px) { .dockBtn { font-size: 11px !important; } .card { grid-template-columns: 56px minmax(0, 1fr) 44px; } .stub b { font-size: 19px; } }
 @media (max-width: 520px) { .facts > div { grid-template-columns: 96px minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .pullIn { animation: none; } .tool:active:not(:disabled) { transform: none; } }
+
+/* why they are here (WhyHere.tsx): a man, then the reason; the weakest reason (the club's years) is quieter */
+.whySub { margin: 4px 0 0; font-family: var(--mag-condensed); font-size: 15px; text-transform: uppercase; letter-spacing: .5px; }
+.whyList li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; padding-block: 2px; border-block-end: 1px solid var(--mag-muted); }
+.whyList li > span { font-size: 13px; color: var(--ar-ink); }
+.whyList li > span[data-weak] { color: var(--mag-muted); font-style: italic; }
+.whyName { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; }
+.whyKit { display: flex; align-items: center; gap: 12px; margin: 4px 0; }
+.whyKit img { inline-size: 72px; block-size: 72px; object-fit: contain; flex: none; }
+.whyKit figcaption { display: flex; flex-direction: column; gap: 2px; }
+.whyKit small { font-size: 13px; color: var(--mag-muted); line-height: 1.35; }
+@media (min-width: 900px) {
+  .whyList { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; }
+}
