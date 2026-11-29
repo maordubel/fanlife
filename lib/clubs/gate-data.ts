@@ -20,8 +20,10 @@ function nearDate(on:string,salt:string,days:readonly string[]):string{
 }
 export function eventGames(events:ClubData['timeline'],sources:ClubData['sources']):{trivia:ClubTrivia;memory:MemoryCandidate[]} {
  const days=[...new Set(events.map(e=>e.value.on))]
- const questions:MasterQuestion[]=events.map((f,i)=>{
-  const truth=i%2===0||events.length===1||/\b(found(?:ed|ing)|establish\w*|formed)\b/i.test(f.value.title),date=truth?f.value.on:nearDate(f.value.on,f.id,days)
+ const questions:MasterQuestion[]=events.map(f=>{
+  // true or false by the event's own id, never by its place in the list: 65 rows added to one club's archive (29.11.2026) moved every
+  // later row one way and left its date checks all 'true', which the deck guard rightly refused
+  const truth=parseInt(key(f.id+':truth').slice(0,2),16)%2===0||events.length===1||/\b(found(?:ed|ing)|establish\w*|formed)\b/i.test(f.value.title),date=truth?f.value.on:nearDate(f.value.on,f.id,days)
   const source=sources.find(s=>s.id===f.sources[0])
   return {id:`q_${key(f.id+':date-check')}`,key:f.id+':date-check',template:'event-date-check',type:'tf',topic:'history',tags:['history'],sport:'football',decades:[Math.floor(Number(f.value.on.slice(0,4))/10)*10],difficulty:2,prompt:`${englishTitle(f.value.title)} — ${localizedDate(date,'en')}. Is that the day in the record?`,answer:truth?'true':'false',explanation:`${englishTitle(f.value.title)} — ${localizedDate(f.value.on,'en')}.`,hint:{kind:'context'},factIds:[f.id],source:{title:source?.title||'Source ledger',url:source?.url||null,confidence:f.confidence}}
  })
