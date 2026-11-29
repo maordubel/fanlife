@@ -1,0 +1,109 @@
+/**
+ * LIFE · the open world — the inside of the ground (plan: `lib/life/hood/places/stand.ts`).
+ * The tunnel under the stand, the walkway and its crush barrier, the terrace going down full of backs, the pitch with
+ * its lines and goals, the far stand full of people. One world with the street: built once, in the street's own scene.
+ *
+ * Weight: every person here is three instanced boxes (shirt, legs, head): three draw calls a block of crowd.
+ * Colours: shirts in the club's own two colours and cream through the colour policy; a rival's colour never appears,
+ * and a club that bans green plays on the grey the engine already gives such a club. No words of ours on any cloth.
+ */
+import * as THREE from 'three'
+import type {VoxelSkin} from '@/lib/life/universal/skin'
+import {FRONT, farY, farZ, rowY, rowZ, type StandPlan} from '@/lib/life/hood/places/stand'
+
+export type StandCtx = {
+  scene: THREE.Scene; plan: StandPlan; skin: VoxelSkin; lite: boolean; night: boolean; rnd: () => number
+  keep: <T extends {dispose(): void}>(x: T) => T
+  std: (c: THREE.ColorRepresentation, o?: THREE.MeshStandardMaterialParameters) => THREE.MeshStandardMaterial
+  /** registers a material as floor people stand on */ floor: (m: THREE.MeshStandardMaterial) => THREE.MeshStandardMaterial
+  banned: (hex: string) => boolean
+}
+export type StandDress = {/** the crowd breathes: called every frame */ update(t: number): void; people: number}
+
+const SKIN = ['#f1c9a5', '#d9a47a', '#b9805a', '#8a5a3c']
+
+export function dressStand(c: StandCtx): StandDress {
+  const {scene, plan: p, skin, keep, std, lite} = c
+  const box = keep(new THREE.BoxGeometry(1, 1, 1)), m4 = new THREE.Matrix4(), col = new THREE.Color()
+  const put = (mat: THREE.Material, sx: number, sy: number, sz: number, x: number, y: number, z: number, shadow = true) => { const m = new THREE.Mesh(box, mat); m.scale.set(sx, sy, sz); m.position.set(x, y, z); m.receiveShadow = shadow; scene.add(m); return m }
+  const concrete = keep(std('#8d8980', {roughness: 0.9})), dark = keep(std('#3a3d45', {roughness: 0.9})), steel = keep(std('#b8b3aa', {metalness: 0.5, roughness: 0.4}))
+  const shirts = [skin.p, skin.s, '#f3efe6'].filter(h => !c.banned(h)); if (!shirts.length) shirts.push('#f3efe6')
+
+  /* the tunnel: a floor, two walls, a low roof; the light is at the far end */
+  const tz = (p.tunnel.z0 + p.wallZ) / 2, tl = p.wallZ - p.tunnel.z0
+  const floorMat = keep(c.floor(std('#77736b', {roughness: 0.92})))
+  put(floorMat, p.gate.w, 0.1, tl + 2, 0, -0.05, tz + 1)
+  for (const sx of [-1, 1]) put(dark, 20, 3.4, tl, sx * (p.gate.w / 2 + 10), 1.7, tz)
+  put(dark, p.gate.w + 40, 0.5, tl, 0, 3.65, tz)
+  // the rows above the tunnel, behind him when he stands at the barrier: a bank of people under the outer wall
+  put(concrete, p.gate.w + 40, 0.3, tl, 0, 4.05, tz)
+
+  /* the walkway and its barrier */
+  const ww = p.walkway.x1 - p.walkway.x0 + 16
+  put(keep(c.floor(std('#807c73', {roughness: 0.9}))), ww, 0.1, p.walkway.z1 - p.walkway.z0 + 0.3, 0, -0.05, (p.walkway.z0 + p.walkway.z1) / 2)
+  put(steel, ww, 0.08, 0.08, 0, 1.08, p.railZ); put(steel, ww, 0.06, 0.06, 0, 0.6, p.railZ)
+  const legs = new THREE.InstancedMesh(box, steel, Math.ceil(ww / 2.4) + 1); let li = 0
+  for (let x = -ww / 2; x <= ww / 2 && li < legs.count; x += 2.4) { m4.makeScale(0.07, 1.08, 0.07).setPosition(x, 0.54, p.railZ); legs.setMatrixAt(li++, m4) }
+  legs.count = li; scene.add(legs)
+  for (const sx of [-1, 1]) put(dark, 0.4, 6, 60, sx * (ww / 2 + 0.2), -1, p.walkway.z0 - 18)
+
+  /* the terrace: treads going down to the pitch */
+  const t = p.terrace, tw = t.x1 - t.x0
+  const treads = new THREE.InstancedMesh(box, concrete, t.rows), nos = new THREE.InstancedMesh(box, keep(std('#b3aea3', {roughness: 0.7})), t.rows)
+  for (let i = 0; i < t.rows; i++) {
+    const y = rowY(p, i), z = rowZ(p, i), h = (t.rows - i) * t.riser + 0.8
+    m4.makeScale(tw, h, t.depth).setPosition(0, y - h / 2, z); treads.setMatrixAt(i, m4)
+    m4.makeScale(tw, 0.03, 0.12).setPosition(0, y + 0.015, z - t.depth / 2 + 0.06); nos.setMatrixAt(i, m4)
+  }
+  treads.receiveShadow = true; scene.add(treads, nos)
+
+  /* the pitch: grass in two cuts, the lines, the goals, the boards along our side */
+  const g = p.pitch, grassHex = c.banned('#2f5a2c') ? '#2a2d36' : '#2f5a2c', grass2 = c.banned('#2f5a2c') ? '#30343e' : '#356433'
+  const cx = (g.x0 + g.x1) / 2, cz = (g.z0 + g.z1) / 2, gl = g.x1 - g.x0, gw = g.z1 - g.z0
+  put(keep(std(grassHex, {roughness: 0.96})), gl + 16, 0.2, gw + 12, cx, g.y - 0.1, cz)
+  const stripes = new THREE.InstancedMesh(box, keep(std(grass2, {roughness: 0.96})), 8)
+  for (let i = 0; i < 8; i++) { m4.makeScale(gl / 16, 0.02, gw).setPosition(g.x0 + gl / 16 * (i * 2 + 0.5), g.y + 0.012, cz); stripes.setMatrixAt(i, m4) }
+  scene.add(stripes)
+  const white = keep(std('#ece8dd', {roughness: 0.6})), lines: [number, number, number, number][] = [
+    [cx, g.z0, gl, 0.14], [cx, g.z1, gl, 0.14], [g.x0, cz, 0.14, gw], [g.x1, cz, 0.14, gw], [cx, cz, 0.14, gw],
+    [g.x0 + 16.5, cz, 0.14, 40.3], [g.x1 - 16.5, cz, 0.14, 40.3], [g.x0 + 8.25, cz - 20.15, 16.5, 0.14], [g.x0 + 8.25, cz + 20.15, 16.5, 0.14], [g.x1 - 8.25, cz - 20.15, 16.5, 0.14], [g.x1 - 8.25, cz + 20.15, 16.5, 0.14],
+  ]
+  const lm = new THREE.InstancedMesh(box, white, lines.length)
+  lines.forEach(([x, z, sx, sz], i) => { m4.makeScale(sx, 0.02, sz).setPosition(x, g.y + 0.03, z); lm.setMatrixAt(i, m4) }); scene.add(lm)
+  const circle = new THREE.Mesh(keep(new THREE.RingGeometry(9.08, 9.22, 48).rotateX(-Math.PI / 2)), white); circle.position.set(cx, g.y + 0.035, cz); scene.add(circle)
+  for (const sx of [-1, 1]) { const x = sx < 0 ? g.x0 : g.x1
+    for (const sz of [-1, 1]) put(white, 0.12, 2.44, 0.12, x, g.y + 1.22, cz + sz * 3.66, false)
+    put(white, 0.12, 0.12, 7.44, x, g.y + 2.44, cz, false)
+    put(keep(std('#f3efe6', {transparent: true, opacity: 0.22, roughness: 1})), 1.6, 2.44, 7.32, x + sx * 0.8, g.y + 1.22, cz, false) }
+  const nb = Math.floor(gl / 6), boards = new THREE.InstancedMesh(box, keep(std('#ffffff', {roughness: 0.5})), nb * 2)
+  for (let k = 0; k < nb; k++) for (const [j, z] of [g.z1 + 2.2, g.z0 - 2.2].entries()) { m4.makeScale(5.8, 0.9, 0.1).setPosition(g.x0 + 3 + k * 6, g.y + 0.5, z); boards.setMatrixAt(k * 2 + j, m4); boards.setColorAt(k * 2 + j, col.set(shirts[(k + j) % shirts.length]!)) }
+  scene.add(boards)
+
+  /* the far stand: steps going up and away, a roof over the back rows */
+  const f = p.far, fw = f.x1 - f.x0, fsteps = new THREE.InstancedMesh(box, dark, f.rows)
+  for (let i = 0; i < f.rows; i++) { const y = farY(p, i), h = y - g.y + 0.6; m4.makeScale(fw, h, f.depth).setPosition(cx, y - h / 2, farZ(p, i)); fsteps.setMatrixAt(i, m4) }
+  scene.add(fsteps)
+  const roofY = farY(p, f.rows) + 5.5
+  put(keep(std('#2b2f3a', {roughness: 0.8})), fw + 6, 0.5, f.rows * 0.7, cx, roofY, f.z0 - f.rows * 0.65, false)
+  put(dark, fw + 6, roofY - g.y, 1, cx, (roofY + g.y) / 2, f.z0 - f.rows - 0.5, false)
+
+  /* the people: three boxes each, instanced by block */
+  type Spot = {x: number; y: number; z: number; face: 1 | -1}
+  const spots: Spot[] = []
+  const every = lite ? 2 : 1
+  for (let i = 0; i < t.rows; i += 1) for (let x = t.x0 + 0.4; x < t.x1 - 0.3; x += 0.62 * every) { if (c.rnd() < 0.2 || (i < FRONT.rows && Math.abs(x) < FRONT.half + 0.3)) continue; spots.push({x: x + (c.rnd() - 0.5) * 0.2, y: rowY(p, i), z: rowZ(p, i) + (c.rnd() - 0.5) * 0.3, face: -1}) }
+  const near = spots.length
+  for (let i = 0; i < f.rows; i += every) for (let x = f.x0 + 0.5; x < f.x1 - 0.4; x += 0.7 * every) { if (c.rnd() < 0.12) continue; spots.push({x: x + (c.rnd() - 0.5) * 0.2, y: farY(p, i), z: farZ(p, i), face: 1}) }
+  // the bank above the tunnel, behind him
+  for (let x = -22; x < 22; x += 0.7 * every) { if (c.rnd() < 0.25) continue; spots.push({x, y: 4.2, z: p.wallZ - 1.5 - c.rnd() * (tl - 3), face: -1}) }
+  const n = spots.length
+  const body = new THREE.InstancedMesh(box, keep(std('#ffffff', {roughness: 0.85})), n), leg = new THREE.InstancedMesh(box, keep(std('#23252b', {roughness: 0.9})), n), head = new THREE.InstancedMesh(box, keep(std('#ffffff', {roughness: 0.8})), n)
+  const tall: number[] = []
+  spots.forEach((s, i) => { const h = 0.9 + c.rnd() * 0.16; tall.push(h)
+    m4.makeScale(0.44, 0.62 * h, 0.24).setPosition(s.x, s.y + 0.82 * h + 0.31 * h, s.z); body.setMatrixAt(i, m4); body.setColorAt(i, col.set(shirts[Math.floor(c.rnd() * shirts.length) % shirts.length]!).multiplyScalar(0.82 + c.rnd() * 0.3))
+    m4.makeScale(0.36, 0.82 * h, 0.2).setPosition(s.x, s.y + 0.41 * h, s.z); leg.setMatrixAt(i, m4)
+    m4.makeScale(0.2, 0.23, 0.21).setPosition(s.x, s.y + 1.57 * h, s.z); head.setMatrixAt(i, m4); head.setColorAt(i, col.set(i % 3 === 0 && s.face < 0 ? '#2a2420' : SKIN[i % SKIN.length]!)) })
+  for (const m of [body, leg, head]) { m.frustumCulled = false; scene.add(m) }
+  void near
+  return {people: n, update() { /* the song and the surge come with the match (next round) */ }}
+}
