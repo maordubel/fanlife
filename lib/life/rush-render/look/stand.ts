@@ -58,7 +58,8 @@ export function dressStand(c: StandCtx): StandDress {
   treads.receiveShadow = true; scene.add(treads, nos)
 
   /* the pitch: grass in two cuts, the lines, the goals, the boards along our side */
-  const g = p.pitch, grassHex = c.banned('#2f5a2c') ? '#2a2d36' : '#2f5a2c', grass2 = c.banned('#2f5a2c') ? '#30343e' : '#356433'
+  // grass is green for every club: a colour ban is for shirts, cloth, paint and signs, not for the world's own things (owner, 29.11.2026)
+  const g = p.pitch, grassHex = '#2f5a2c', grass2 = '#356433'
   const cx = (g.x0 + g.x1) / 2, cz = (g.z0 + g.z1) / 2, gl = g.x1 - g.x0, gw = g.z1 - g.z0
   put(keep(std(grassHex, {roughness: 0.96})), gl + 16, 0.2, gw + 12, cx, g.y - 0.1, cz)
   const stripes = new THREE.InstancedMesh(box, keep(std(grass2, {roughness: 0.96})), 8)

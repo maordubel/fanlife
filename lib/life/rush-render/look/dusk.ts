@@ -286,7 +286,7 @@ export function dressDusk(x: DuskCtx): Dusk {
     const cab: number[] = []; for (let z = -9; z > goalZ + 30; z -= 29) { const H = 7.4 + rnd() * 1.2; for (let k = 0; k < 14; k++) { const a = -walk + k * (walk * 2 / 14), b2 = a + walk * 2 / 14, y = (xx: number) => H - 0.7 * (1 - (xx / walk) ** 2); cab.push(a, y(a), z, b2, y(b2), z) } }
     const cg = keep(new THREE.BufferGeometry()); cg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(cab), 3)); add(new THREE.LineSegments(cg, keep(new THREE.LineBasicMaterial({color: '#0e0e12'}))))
     // plants and laundry on the balconies' rails
-    const green = !x.banned('#2f4a33'), pl = instanced(keep(new THREE.IcosahedronGeometry(0.22, 1)), std('#3b5e34', {roughness: 0.9}), 260), ln = instanced(keep(new THREE.PlaneGeometry(0.5, 0.7)), keep(new THREE.MeshStandardMaterial({color: '#ffffff', side: THREE.DoubleSide, roughness: 0.9})), 120)
+    const green = true, pl = instanced(keep(new THREE.IcosahedronGeometry(0.22, 1)), std('#3b5e34', {roughness: 0.9}), 260), ln = instanced(keep(new THREE.PlaneGeometry(0.5, 0.7)), keep(new THREE.MeshStandardMaterial({color: '#ffffff', side: THREE.DoubleSide, roughness: 0.9})), 120)
     const lc = x.allowed(['#e8e4dc', '#8aa6c8', '#c86a5a', '#b8c8d8', '#d8d0c4']); let pn = 0, ln2 = 0
     for (const r of rows) if (r.py > 4 && rnd() < 0.18) { const o = -r.s * 0.95
       if (green && pn < 258 && rnd() < 0.6) { put(pl, pn++, r.px + o, r.py - 0.2, r.pz - 0.4, 1, 1.2, 1); put(pl, pn++, r.px + o, r.py - 0.2, r.pz + 0.4, 1, 1.2, 1) }
@@ -331,7 +331,7 @@ export function dressDusk(x: DuskCtx): Dusk {
   const wheelM = instanced(wheelG, std('#101114', {roughness: 0.9}), N * 4)
   const lampG = keep(new THREE.BoxGeometry(0.08, 0.14, 0.34))
   const headM = instanced(lampG, keep(new THREE.MeshBasicMaterial({color: HDR('#fff0e0', 4), toneMapped: false})), N * 2)
-  const tailC = x.banned('#ff3a2a') ? '#ff9a3a' : '#ff3a2a'
+  const tailC = '#ff3a2a'
   const tailM = instanced(lampG, keep(new THREE.MeshBasicMaterial({color: HDR(tailC, 3), toneMapped: false})), N * 2)
   const headGl = new Float32Array(N * 6), tailGl = new Float32Array(N * 6)
   const headPts = glowPoints(headGl, 2.6, HDR('#fff0e0', 1.1)), tailPts = glowPoints(tailGl, 1.4, HDR(tailC, 0.9))
@@ -375,7 +375,7 @@ export function dressDusk(x: DuskCtx): Dusk {
 
   /* ---- trees with volume (never where green is a rival's) ---- */
   const townId = skin.town === 'ath' || skin.town === 'tlv' ? skin.town : 'other'
-  if (!x.banned('#2f4a33') && townId === 'other') {
+  if (townId === 'other') {
     const spots: number[] = []; for (let z = zTop - 6; z > goalZ + 30; z -= 24) if (!nearCross(z, 9)) spots.push(z)
     const blobs: THREE.BufferGeometry[] = []
     ;([[0, 0, 0, 1.5], [0.9, 0.5, 0.3, 1.1], [-0.9, 0.3, -0.4, 1.2], [0.2, 1.2, -0.3, 1.0], [-0.3, 0.9, 0.8, 1.0], [0.7, -0.2, -0.8, 0.9]] as const).forEach(([bx, by, bz, r]) => {

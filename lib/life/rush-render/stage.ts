@@ -262,7 +262,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
       const shop = new THREE.Mesh(keep(new THREE.PlaneGeometry(3.8, 2.2)), keep(new THREE.MeshBasicMaterial({color: C('#ffcf9e').multiplyScalar(night ? 1.1 : 0.7), toneMapped: false}))); shop.rotation.y = -side * Math.PI / 2; shop.position.set(side * (walk - 0.04), 1.3, z); scene.add(shop)
     }
     // trees, never where green is a rival's
-    if (!dusk && !bannedColour('#2f4a33', skin)) {
+    if (!dusk) {
       const trunks: [number, number][] = [], crowns: [number, number, number, number][] = []
       for (const side of [-1, 1]) for (let z = from - 4; z > to + 10; z -= 27) { if (gaps.some(c => Math.abs(z - c) < 9)) continue; trunks.push([side * (level.half + 2.6), z]); for (let k = 0; k < 4; k++) crowns.push([side * (level.half + 2.6) + (rnd() - 0.5) * 1.4, 4.2 + rnd() * 1.6, z + (rnd() - 0.5) * 1.4, 0.9 + rnd() * 0.6]) }
       const tm = new THREE.InstancedMesh(keep(new THREE.CylinderGeometry(0.12, 0.18, 4, 8)), keep(std('#3d2c22')), trunks.length)
@@ -420,7 +420,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   } else if (level.place === 'road') {
     addRoad(level.half, level.half + 3)
     // the countryside either side: fields, never a rival's green; barriers; a few lamps
-    const fieldC = bannedColour('#3c5634', skin) ? '#6b5d4c' : '#3c5634'
+    const fieldC = '#3c5634'
     for (const side of [-1, 1]) { const f = new THREE.Mesh(keep(new THREE.PlaneGeometry(400, span)), keep(std(night ? C(fieldC).multiplyScalar(0.5) : fieldC, {roughness: 1}))); f.rotation.x = -Math.PI / 2; f.position.set(side * (level.half + 3 + 200), -0.02, zMid); scene.add(f) }
     const rails = new THREE.InstancedMesh(box, keep(std('#9aa0a8', {metalness: 0.6, roughness: 0.4})), 2)
     for (const [i, side] of [-1, 1].entries()) { m4.makeScale(0.12, 0.5, span).setPosition(side * (level.half + 0.6), 0.6, zMid); rails.setMatrixAt(i, m4) } scene.add(rails)
@@ -451,7 +451,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     // the flat is dressed once the people are known (below): it seats Dad and sends Mum and the cat on their rounds
   } else {
     // the crowd: a terrace in rising bands, crush barriers, the floodlights
-    const pitchC = bannedColour('#2f5a2c', skin) ? '#2a2d36' : '#2f5a2c'
+    const pitchC = '#2f5a2c'
     const isPitch = spec.template === 'title-night', school = level.kids
     const floor = new THREE.Mesh(keep(new THREE.PlaneGeometry(level.half * 2 + 30, 90)), keep(isPitch ? std(pitchC, {roughness: 0.95}) : ground('concrete', new THREE.MeshStandardMaterial({map: noiseTex(school ? '#585a60' : '#6f6c66', school ? 20 : 14, [4, 12], school), roughness: wet ? 0.2 : 0.9}))))
     floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0, -16); floor.receiveShadow = true; scene.add(floor)
