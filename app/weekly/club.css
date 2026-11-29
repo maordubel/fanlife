@@ -595,6 +595,83 @@
   .wkk-season-bar .wk-num { font-size: 42px; }
 }
 
+/* ── the kit album, 29.11.2026: tools, decade index, maker/sponsor eras, sticker grid, the shirt sheet ── */
+.wkk-tools { display: flex; flex-direction: column; gap: 8px; }
+.wkk-surprise { inline-size: 100%; font-size: 18px; }
+.wkk-applied { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+.wkk-chip-x { display: inline-flex; align-items: center; gap: 8px; padding-inline: 12px; background: var(--mag-ink); color: var(--mag-white); text-decoration: none; font-size: 13px; }
+.wkk-index-h { margin: 0 0 6px; font-size: 13px; }
+.wkk-decades ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.wkk-decade-tile { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 4px 6px; color: var(--mag-ink); text-decoration: none; transition: transform 120ms ease; }
+.wkk-decade-tile img { inline-size: 64px; block-size: 56px; object-fit: contain; filter: drop-shadow(2px 2px 0 rgb(21 19 15 / 0.35)); }
+.wkk-decade-tile > span { block-size: 56px; }
+.wkk-decade-tile b { font-size: 20px; line-height: 1; }
+.wkk-decade-tile small { font-size: 10.5px; }
+.wkk-decade-tile:hover, .wkk-decade-tile:focus-visible { transform: rotate(-2deg) translateY(-2px); background: var(--mag-paper); }
+.wkk-eras > summary small { margin-inline-start: auto; margin-inline-end: 8px; }
+.wkk-era-list { list-style: none; margin: 0; padding: 10px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.wkk-era { display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 6px 10px; border: 2px solid var(--mag-ink); background: var(--mag-card); color: var(--mag-ink); text-decoration: none; }
+.wkk-era b { font-size: 15px; line-height: 1.1; overflow-wrap: anywhere; }
+.wkk-era .wk-num { font-size: 13px; color: var(--mag-red-deep); }
+.wkk-era:hover, .wkk-era:focus-visible, .wkk-era[aria-current='true'] { background: var(--mag-ink); color: var(--mag-white); }
+.wkk-era:hover .wk-num, .wkk-era[aria-current='true'] .wk-num { color: var(--mag-salmon); }
+.wkk-decade { scroll-margin-block-start: calc(var(--club-stick, 64px) + 12px); }
+.wkk-decade > summary { display: flex; align-items: baseline; gap: 12px; }
+.wkk-decade > summary .wk-num { font-size: 30px; }
+.wkk-decade > summary small { font-size: 12px; margin-inline-end: auto; }
+.wkk-decade-in { display: flex; flex-direction: column; gap: 22px; padding: 12px 8px 16px; border-block-start: 2px solid var(--mag-ink); background: var(--mag-paper); }
+.wkk-decade-jump { display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: 5px; margin: 0; }
+.wkk-season-more { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 10px 0 0; }
+.wkk-season-more > .wk-k { inline-size: 100%; font-size: 11px; }
+.wkk-kits-grid2 { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.wkk-kit2 { overflow: hidden; }
+.wkk-kit2-open { display: flex; flex-direction: column; inline-size: 100%; padding: 0; border: 0; background: none; color: inherit; text-align: start; cursor: pointer; font: inherit; }
+.wkk-kit2-art { position: relative; display: grid; place-items: center; aspect-ratio: 1; padding: 22px 8px 8px; border-block-end: 3px solid var(--mag-ink); }
+.wkk-kit2-img { inline-size: 100%; block-size: 100%; object-fit: contain; filter: drop-shadow(3px 3px 0 rgb(21 19 15 / 0.35)); transition: transform 140ms ease; }
+.wkk-kit2-open:hover .wkk-kit2-img, .wkk-kit2-open:focus-visible .wkk-kit2-img { transform: scale(1.06) rotate(-2deg); }
+.wkk-kit2-art .kit-plate, .wkk-kit2-art svg { inline-size: 100%; block-size: auto; }
+.wkk-kit2-type { position: absolute; inset-inline-start: 6px; inset-block-start: 6px; font-size: 11px; }
+.wkk-kit2-badge { position: absolute; inset-inline-end: 6px; inset-block-end: 6px; padding: 1px 6px; background: var(--mag-card); border: 2px solid var(--mag-ink); font-family: var(--mag-mono); font-size: 10px; text-transform: uppercase; }
+.wkk-kit2-cap { display: flex; flex-direction: column; gap: 1px; padding: 8px 10px 10px; min-block-size: 54px; }
+.wkk-kit2-cap b { font-size: 15px; line-height: 1.1; overflow-wrap: anywhere; }
+.wkk-kit2-cap small { font-size: 11.5px; overflow-wrap: anywhere; }
+.wkk-surface-home { background-color: var(--club-primary, var(--mag-vermilion)); background-image: radial-gradient(rgb(21 19 15 / 0.16) 1.6px, transparent 1.9px); background-size: 8px 8px; }
+.wkk-surface-away { background-color: var(--mag-cyan); background-image: radial-gradient(rgb(255 251 242 / 0.32) 1.6px, transparent 1.9px); background-size: 8px 8px; }
+.wkk-surface-third, .wkk-surface-fourth { background-color: var(--mag-navy); background-image: radial-gradient(rgb(255 251 242 / 0.14) 1.6px, transparent 1.9px); background-size: 8px 8px; }
+.wkk-surface-goalkeeper, .wkk-surface-special { background-color: var(--mag-orange); background-image: radial-gradient(rgb(21 19 15 / 0.16) 1.6px, transparent 1.9px); background-size: 8px 8px; }
+.wkk-sheet { inline-size: 100%; max-inline-size: 100%; max-block-size: 92dvh; margin: auto auto 0; padding: 0; border: 0; border-block-start: 3px solid var(--mag-ink); background: var(--mag-card); color: var(--mag-ink); overflow-y: auto; overscroll-behavior: contain; }
+.wkk-sheet::backdrop { background: color-mix(in srgb, var(--mag-ink) 62%, transparent); }
+.wkk-sheet[open] { animation: wkk-sheet-up 180ms ease-out; }
+@keyframes wkk-sheet-up { from { transform: translateY(24px); opacity: 0.4; } to { transform: none; opacity: 1; } }
+.wkk-sheet-in { display: flex; flex-direction: column; gap: 12px; padding: 14px 14px max(18px, env(safe-area-inset-bottom)); }
+.wkk-sheet-head { position: relative; padding-inline-end: 52px; }
+.wkk-sheet-head p { margin: 0; font-size: 12px; }
+.wkk-sheet-head .wk-num { font-size: 22px; }
+.wkk-sheet-head h2 { margin: 2px 0 0; font-size: 24px; }
+.wkk-sheet-x { position: absolute; inset-inline-end: 0; inset-block-start: 0; inline-size: 46px; border: 3px solid var(--mag-ink); background: var(--mag-ink); color: var(--mag-white); font-size: 18px; cursor: pointer; }
+.wkk-sheet-seg { grid-template-columns: 1fr 1fr; grid-auto-flow: row; }
+.wkk-sheet-seg > button { border: 0; border-inline-end: 3px solid var(--mag-ink); background: none; cursor: pointer; color: inherit; }
+.wkk-sheet-art { display: grid; gap: 10px; }
+.wkk-sheet-fig { margin: 0; display: grid; place-items: center; gap: 6px; padding: 12px; aspect-ratio: 1; border: 3px solid var(--mag-ink); background-color: var(--mag-paper); background-image: radial-gradient(rgb(21 19 15 / 0.08) 1.6px, transparent 1.9px); background-size: 8px 8px; }
+.wkk-sheet-fig img { inline-size: 100%; block-size: 100%; max-block-size: 340px; object-fit: contain; filter: drop-shadow(4px 4px 0 rgb(21 19 15 / 0.3)); }
+.wkk-sheet-fig figcaption { font-size: 11px; }
+.wkk-sheet-art[data-view='drawing'] .wkk-sheet-photo, .wkk-sheet-art[data-view='photo'] .wkk-sheet-drawing { display: none; }
+.wkk-sheet-maker { margin: 0; font-size: 20px; }
+.wkk-chip { display: inline-block; margin-inline-end: 4px; margin-block-end: 3px; padding: 0 6px; border: 2px solid var(--mag-ink); background: var(--mag-paper); font-size: 12px; text-transform: capitalize; }
+.wkk-sheet-acts { display: grid; gap: 8px; }
+@media (min-width: 640px) { .wkk-kits-grid2 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .wkk-decades ul { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 901px) {
+  .wkk-kits-grid2 { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 18px; }
+  .wkk-decades ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .wkk-sheet { inline-size: min(880px, 92vw); margin: auto; border: 3px solid var(--mag-ink); box-shadow: 8px 8px 0 var(--mag-ink); }
+  .wkk-sheet-in { padding: 22px 24px 24px; }
+  .wkk-sheet-seg { display: none; }
+  .wkk-sheet-art { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); }
+  .wkk-sheet-art[data-view] .wkk-sheet-fig { display: grid; }
+  .wkk-sheet-acts { grid-template-columns: 1fr 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .wkk-sheet[open] { animation: none; } .wkk-kit2-img, .wkk-decade-tile { transition: none; } }
+
 /* ═════════ 7 · away days: the travel log ═════════ */
 .wkk-away-head { display: flex; flex-direction: column; gap: 12px; }
 .wkk-back { align-self: flex-start; display: inline-flex; align-items: center; min-block-size: 44px; font-family: var(--mag-mono); font-size: 13px; text-transform: uppercase; color: var(--mag-ink); text-decoration: none; }

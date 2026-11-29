@@ -1,0 +1,444 @@
+{
+ "club": "zrinjski-mostar",
+ "model": "isnet-general-use",
+ "kept": 19,
+ "photos": {
+  "fka-102795": {
+   "solidity": 0.856,
+   "skinPct": 1.54,
+   "coverPct": 50.3,
+   "mirror": 0.988,
+   "kept": true
+  },
+  "fka-102796": {
+   "solidity": 0.728,
+   "skinPct": 6.97,
+   "coverPct": 20.4,
+   "mirror": 0.813,
+   "kept": false,
+   "why": "worn: a person in the shirt"
+  },
+  "fka-102797": {
+   "solidity": 0.534,
+   "skinPct": 4.89,
+   "coverPct": 12.4,
+   "mirror": 0.164,
+   "kept": false,
+   "why": "worn: a person in the shirt"
+  },
+  "fka-102798": {
+   "solidity": 0.856,
+   "skinPct": 0.91,
+   "coverPct": 50.1,
+   "mirror": 0.987,
+   "kept": true
+  },
+  "fka-102799": {
+   "solidity": 0.761,
+   "skinPct": 3.72,
+   "coverPct": 39.0,
+   "mirror": 0.665,
+   "kept": false,
+   "why": "worn: a person in the shirt"
+  },
+  "fka-102800": {
+   "solidity": 0.856,
+   "skinPct": 0.91,
+   "coverPct": 50.1,
+   "mirror": 0.987,
+   "kept": true
+  },
+  "fka-102801": {
+   "solidity": 0.761,
+   "skinPct": 3.72,
+   "coverPct": 39.0,
+   "mirror": 0.665,
+   "kept": false,
+   "why": "worn: a person in the shirt"
+  },
+  "fka-102802": {
+   "solidity": 0.892,
+   "skinPct": 3.33,
+   "coverPct": 45.9,
+   "mirror": 0.929,
+   "kept": true
+  },
+  "fka-102803": {
+   "solidity": 0.767,
+   "skinPct": 22.11,
+   "coverPct": 49.2,
+   "mirror": 0.579,
+   "kept": false,
+   "why": "worn: a person in the shirt"
+  },
+  "fka-102804": {
+   "solidity": 0.404,
+   "skinPct": 6.99,
+   "coverPct": 19.5,
+   "mirror": 0.304,
+   "kept": false,
+   "why": "worn: a person in the shirt"
+  },
+  "fka-120774": {
+   "solidity": 0.854,
+   "skinPct": 3.77,
+   "coverPct": 49.9,
+   "mirror": 0.993,
+   "kept": true
+  },
+  "fka-154121": {
+   "solidity": 0.855,
+   "skinPct": 3.71,
+   "coverPct": 50.0,
+   "mirror": 0.99,
+   "kept": true
+  },
+  "fka-154123": {
+   "solidity": 0.922,
+   "skinPct": 12.66,
+   "coverPct": 43.5,
+   "mirror": 0.935,
+   "kept": false,
+   "why": "worn: a person in the shirt"
+  },
+  "fka-154124": {
+   "solidity": 0.969,
+   "skinPct": 1.03,
+   "coverPct": 73.9,
+   "mirror": 0.958,
+   "kept": true
+  },
+  "fka-154125": {
+   "solidity": 0.81,
+   "skinPct": 4.53,
+   "coverPct": 62.1,
+   "mirror": 0.769,
+   "kept": false,
+   "why": "worn: a person in the shirt"
+  },
+  "fka-154126": {
+   "solidity": 0.926,
+   "skinPct": 16.46,
+   "coverPct": 78.1,
+   "mirror": 0.886,
+   "kept": false,
+   "why": "worn: a person in the shirt"
+  },
+  "fka-154127": {
+   "solidity": 0.855,
+   "skinPct": 1.17,
+   "coverPct": 50.0,
+   "mirror": 0.991,
+   "kept": true
+  },
+  "fka-154128": {
+   "solidity": 0.577,
+   "skinPct": 4.9,
+   "coverPct": 34.3,
+   "mirror": 0.1,
+   "kept": false,
+   "why": "worn: a person in the shirt"
+  },
+  "fka-154129": {
+   "solidity": 0.734,
+   "skinPct": 10.86,
+   "coverPct": 50.7,
+   "mirror": 0.431,
+   "kept": false,
+   "why": "worn: a person in the shirt"
+  },
+  "fka-154131": {
+   "solidity": 0.609,
+   "skinPct": 3.64,
+   "coverPct": 30.3,
+   "mirror": 0.522,
+   "kept": false,
+   "why": "worn: a person in the shirt"
+  },
+  "fka-154132": {
+   "solidity": 0.86,
+   "skinPct": 6.84,
+   "coverPct": 66.7,
+   "mirror": 0.712,
+   "kept": false,
+   "why": "worn: a person in the shirt"
+  },
+  "fka-154133": {
+   "solidity": 0.87,
+   "skinPct": 26.07,
+   "coverPct": 69.9,
+   "mirror": 0.925,
+   "kept": false,
+   "why": "worn: a person in the shirt"
+  },
+  "fka-154134": {
+   "solidity": 0.674,
+   "skinPct": 35.32,
+   "coverPct": 24.4,
+   "mirror": 0.264,
+   "kept": false,
+   "why": "worn: a person in the shirt"
+  },
+  "fka-154135": {
+   "solidity": 0.941,
+   "skinPct": 4.15,
+   "coverPct": 74.2,
+   "mirror": 0.913,
+   "kept": true
+  },
+  "fka-154137": {
+   "solidity": 0.821,
+   "skinPct": 11.46,
+   "coverPct": 51.4,
+   "mirror": 0.773,
+   "kept": false,
+   "why": "worn: a person in the shirt"
+  },
+  "fka-154138": {
+   "solidity": 0.658,
+   "skinPct": 4.03,
+   "coverPct": 17.2,
+   "mirror": 0.09,
+   "kept": false,
+   "why": "worn: a person in the shirt"
+  },
+  "fka-154139": {
+   "solidity": 0.959,
+   "skinPct": 15.95,
+   "coverPct": 73.9,
+   "mirror": 0.83,
+   "kept": false,
+   "why": "worn: a person in the shirt"
+  },
+  "fka-154140": {
+   "solidity": 0.905,
+   "skinPct": 7.02,
+   "coverPct": 54.0,
+   "mirror": 0.536,
+   "kept": false,
+   "why": "worn: a person in the shirt"
+  },
+  "fka-154141": {
+   "solidity": 0.89,
+   "skinPct": 2.43,
+   "coverPct": 68.3,
+   "mirror": 0.917,
+   "kept": true
+  },
+  "fka-154142": {
+   "solidity": 0.826,
+   "skinPct": 6.72,
+   "coverPct": 53.5,
+   "mirror": 0.492,
+   "kept": false,
+   "why": "worn: a person in the shirt"
+  },
+  "fka-154144": {
+   "solidity": 0.731,
+   "skinPct": 61.35,
+   "coverPct": 43.0,
+   "mirror": 0.553,
+   "kept": false,
+   "why": "worn: a person in the shirt"
+  },
+  "fka-154145": {
+   "solidity": 0.888,
+   "skinPct": 8.64,
+   "coverPct": 56.0,
+   "mirror": 0.888,
+   "kept": false,
+   "why": "checked by eye: not a clean shirt"
+  },
+  "fka-154146": {
+   "solidity": 0.857,
+   "skinPct": 9.96,
+   "coverPct": 63.4,
+   "mirror": 0.678,
+   "kept": false,
+   "why": "worn: a person in the shirt"
+  },
+  "fka-154147": {
+   "solidity": 0.956,
+   "skinPct": 1.43,
+   "coverPct": 69.7,
+   "mirror": 0.811,
+   "kept": true
+  },
+  "fka-154148": {
+   "solidity": 0.91,
+   "skinPct": 1.69,
+   "coverPct": 69.5,
+   "mirror": 0.952,
+   "kept": true
+  },
+  "fka-168611": {
+   "solidity": 0.868,
+   "skinPct": 9.78,
+   "coverPct": 50.8,
+   "mirror": 0.98,
+   "kept": true
+  },
+  "fka-173652": {
+   "solidity": 0.855,
+   "skinPct": 1.5,
+   "coverPct": 50.1,
+   "mirror": 0.992,
+   "kept": true
+  },
+  "fka-173653": {
+   "solidity": 0.624,
+   "skinPct": 4.42,
+   "coverPct": 34.1,
+   "mirror": 0.683,
+   "kept": false,
+   "why": "worn: a person in the shirt"
+  },
+  "fka-181835": {
+   "solidity": 0.856,
+   "skinPct": 85.85,
+   "coverPct": 49.9,
+   "mirror": 0.994,
+   "kept": false,
+   "why": "worn: a person in the shirt"
+  },
+  "fka-203591": {
+   "solidity": 0.91,
+   "skinPct": 8.16,
+   "coverPct": 57.0,
+   "mirror": 0.729,
+   "kept": false,
+   "why": "worn: a person in the shirt"
+  },
+  "fka-274027": {
+   "solidity": 0.841,
+   "skinPct": 3.94,
+   "coverPct": 49.2,
+   "mirror": 0.913,
+   "kept": false,
+   "why": "worn: a person in the shirt"
+  },
+  "fka-274028": {
+   "solidity": 0.854,
+   "skinPct": 0.55,
+   "coverPct": 49.7,
+   "mirror": 0.995,
+   "kept": true
+  },
+  "fka-396094": {
+   "solidity": 0.878,
+   "skinPct": 2.85,
+   "coverPct": 58.5,
+   "mirror": 0.9,
+   "kept": true
+  },
+  "fka-396095": {
+   "solidity": 0.975,
+   "skinPct": 0.37,
+   "coverPct": 46.3,
+   "mirror": 0.948,
+   "kept": false,
+   "why": "broken cut"
+  },
+  "fka-415745": {
+   "solidity": 0.94,
+   "skinPct": 3.39,
+   "coverPct": 61.0,
+   "mirror": 0.894,
+   "kept": true
+  },
+  "fka-472046": {
+   "solidity": 0.858,
+   "skinPct": 2.05,
+   "coverPct": 32.4,
+   "mirror": 0.917,
+   "kept": false,
+   "why": "broken cut"
+  },
+  "fka-479738": {
+   "solidity": 0.821,
+   "skinPct": 4.2,
+   "coverPct": 44.9,
+   "mirror": 0.973,
+   "kept": false,
+   "why": "worn: a person in the shirt"
+  },
+  "fka-479739": {
+   "solidity": 0.834,
+   "skinPct": 7.73,
+   "coverPct": 45.9,
+   "mirror": 0.985,
+   "kept": false,
+   "why": "worn: a person in the shirt"
+  },
+  "fka-479740": {
+   "solidity": 0.836,
+   "skinPct": 7.23,
+   "coverPct": 46.4,
+   "mirror": 0.989,
+   "kept": false,
+   "why": "worn: a person in the shirt"
+  },
+  "fka-479741": {
+   "solidity": 0.834,
+   "skinPct": 6.96,
+   "coverPct": 46.1,
+   "mirror": 0.981,
+   "kept": false,
+   "why": "worn: a person in the shirt"
+  },
+  "fka-479742": {
+   "solidity": 0.837,
+   "skinPct": 6.58,
+   "coverPct": 46.7,
+   "mirror": 0.988,
+   "kept": false,
+   "why": "worn: a person in the shirt"
+  },
+  "fka-479743": {
+   "solidity": 0.833,
+   "skinPct": 5.38,
+   "coverPct": 45.6,
+   "mirror": 0.992,
+   "kept": false,
+   "why": "worn: a person in the shirt"
+  },
+  "fka-479744": {
+   "solidity": 0.843,
+   "skinPct": 5.04,
+   "coverPct": 47.0,
+   "mirror": 0.992,
+   "kept": false,
+   "why": "worn: a person in the shirt"
+  },
+  "fka-501144": {
+   "solidity": 0.716,
+   "skinPct": 5.67,
+   "coverPct": 35.2,
+   "mirror": 0.709,
+   "kept": false,
+   "why": "worn: a person in the shirt"
+  },
+  "fka-511228": {
+   "solidity": 0.855,
+   "skinPct": 3.66,
+   "coverPct": 50.2,
+   "mirror": 0.99,
+   "kept": true
+  },
+  "fka-78166": {
+   "solidity": 0.854,
+   "skinPct": 11.95,
+   "coverPct": 49.8,
+   "mirror": 0.995,
+   "kept": true
+  },
+  "fka-78167": {
+   "solidity": 0.835,
+   "skinPct": 6.42,
+   "coverPct": 49.0,
+   "mirror": 0.903,
+   "kept": false,
+   "why": "worn: a person in the shirt"
+  }
+ }
+}

@@ -13,7 +13,7 @@ Output, per club:
     never overwritten; the source is added to the kit's sources).
   The goalkeeper, pre-season, training and concept shirts are left out (not match kits).
 
-Approval: single publisher, under the owner's standing decision of 8.10.2026 that kit records need no second source
+Approval: single publisher, under the 8.10.2026 kit-source rule: one publisher is enough for kit records
 (the same footing as every wave-kit-archive-2026-11-15 file).
 
   python3 scripts/kits/import-fka-collection.py <club> <prefix> <Club display name> [--bw-suspect]
