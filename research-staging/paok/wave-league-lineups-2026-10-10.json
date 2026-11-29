@@ -207,9 +207,80 @@
    "publisher": "LiveScore",
    "access": "available",
    "checkedAt": "2026-11-22"
+  },
+  {
+   "id": "s365-4776055",
+   "title": "365Scores: PAOK 4-0 Kifisia, 2026-11-22",
+   "url": "https://webws.365scores.com/web/game/?gameId=4776055",
+   "publisher": "365Scores",
+   "access": "available",
+   "checkedAt": "2026-11-29"
+  },
+  {
+   "id": "ls-lu-1836630",
+   "title": "LiveScore: PAOK 4-0 Kifisia, 2026-11-22 (line-ups)",
+   "url": "https://prod-cdn-public-api.livescore.com/v1/api/app/lineups/soccer/1836630",
+   "publisher": "LiveScore",
+   "access": "available",
+   "checkedAt": "2026-11-29"
   }
  ],
  "matches": [
+  {
+   "id": "a-m-2026-11-22-paok-kifisia",
+   "value": {
+    "name": "PAOK 4-0 Kifisia",
+    "on": "2026-11-22",
+    "competition": "Super League",
+    "score": "4-0",
+    "venue": null,
+    "lineup": [
+     "Antonis Tsiftsis",
+     "Dimitris Giannoulis",
+     "Diego Costa",
+     "Pantelis Chatzidiakos",
+     "Jonjoe Kenny",
+     "Christos Zafeiris",
+     "Baptiste Santamaria",
+     "Ognjen Ugrešić",
+     "Andrija Zivkovic",
+     "Anestis Mythou",
+     "Cherif Ndiaye"
+    ],
+    "bench": [
+     "Aritz Elustondo",
+     "Mady Camara",
+     "Tom Louchet",
+     "Kiril Despodov",
+     "Dimitrios Chatsidis",
+     "Konstantinos Balomenos",
+     "Vasilios Nikolakoulis",
+     "Dimitrios Bataoulas",
+     "Giannis Michailidis",
+     "Georgios Kosidis",
+     "Baba Rahman",
+     "Simon Banza"
+    ],
+    "scorers": [
+     "Andrija Zivkovic",
+     "Cherif Ndiaye",
+     "Andrija Zivkovic",
+     "Andrija Zivkovic"
+    ]
+   },
+   "sources": [
+    "s365-4776055",
+    "ls-lu-1836630"
+   ],
+   "researchedAt": "2026-11-29",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "notes": "Two publishers (365Scores, LiveScore) agree on date, clubs, score and the starting eleven (≥10 of 11 surnames); both print the same scorers.",
+   "confidence": 3,
+   "status": "approved",
+   "approvedAt": "2026-11-29",
+   "approvedBy": "automated:cross-source-review-league-lineups-paok"
+  },
   {
    "id": "a-m-2026-11-08-olympiacos-paok",
    "value": {
