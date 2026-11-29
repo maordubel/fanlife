@@ -232,6 +232,20 @@ describe('the night under a chapter, and what the studio is asked for', () => {
     expect(CHILDHOOD.every(m => !nightFor(m, chapterFits(view, null), null).dated)).toBe(true)
   })
 
+  it('stands a chapter on the night the pack chose, when the archive holds it in the chapter\'s own years', () => {
+    const row = (year: number, n: number): ArchiveRef => ({...ref(year, `${year}-05-0${n}`), factId: `r-${year}-${n}`, title: 'Us 2–1 Them', match: {home: 'Us', away: 'Them', homeGoals: 2, awayGoals: 1, us: 'home', result: 'won', note: null}})
+    const view = {clubId: 'x', name: 'Us', city: 'Town', ownNames: ['Us'], rival: null, ground: 'The Ground', anchors: [row(1986, 1), row(1986, 2), row(1986, 3), row(1999, 1)]}
+    for (const n of [1, 2, 3]) expect(chapterFits(view, 1978, CHILDHOOD, {'the-way-in': `1986-05-0${n}`})['the-way-in']!.anchor!.on).toBe(`1986-05-0${n}`)
+    // by fact id too, and the chosen night is nobody else's
+    const byId = chapterFits(view, 1978, CHILDHOOD, {'the-way-in': 'r-1986-3'})
+    expect(byId['the-way-in']!.anchor!.factId).toBe('r-1986-3')
+    expect(Object.entries(byId).filter(([id, f]) => id !== 'the-way-in' && f.anchor?.factId === 'r-1986-3')).toEqual([])
+    // a night of other years, or one the archive does not hold, is not a choice: the Fitter answers as it always did
+    const plain = chapterFits(view, 1978)['the-way-in']!.anchor!.on
+    expect(chapterFits(view, 1978, CHILDHOOD, {'the-way-in': '1999-05-01'})['the-way-in']!.anchor!.on).toBe(plain)
+    expect(chapterFits(view, 1978, CHILDHOOD, {'the-way-in': '1986-12-31'})['the-way-in']!.anchor!.on).toBe(plain)
+  })
+
   it('asks for a card per chapter, a bridge per year gained and an opener per matchday; a personal chapter carries no date', () => {
     const personal = transitionRequests('some-club', [])
     expect(new Set(personal.map(r => r.id)).size).toBe(personal.length)
