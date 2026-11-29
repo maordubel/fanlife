@@ -10,7 +10,7 @@
  * What a film may say: nothing about the club that the archive does not hold. The shirt on the glass is the kit
  * archive's own; the night is printed as recorded or not at all. The words are the family's, never a fact.
  */
-export type FilmId = 'first-shirt' | 'with-dad' | 'same-step' | 'cold-open'
+export type FilmId = 'first-shirt' | 'with-dad' | 'same-step' | 'their-first' | 'cold-open'
 export type FilmMood = 'neutral' | 'warm' | 'smile' | 'laugh' | 'proud' | 'surprised'
 export type FilmPose = {speed?: number; mood?: FilmMood; joy?: number; lookDown?: number; celebrate?: boolean; gesture?: 'give' | 'thumb' | 'shoulder' | 'shrug' | 'wave' | null; /** his hand goes to the boy: chest (handing over) or shoulder */ reach?: 'chest' | 'shoulder' | null; bend?: number}
 export type FilmActor = {x: number; z: number; /** the way he faces, radians (atan2(dx, dz)) */ face: number; pose: FilmPose}
@@ -20,7 +20,7 @@ export type FilmFrame = {id: FilmId; shot: number; /** the first frame of a shot
 /** where the film is played: he stands at `hero`, the other person at `who`, the ground lies toward `toward` */
 export type FilmWorld = {hero: {x: number; z: number}; who: {x: number; z: number}; toward: {x: number; z: number}; /** a phone held upright: two people do not fit side by side, so the two-shots are taken over a shoulder or from further back */ tall?: boolean}
 
-type Shot = {dur: number; caption?: string; insert?: FilmInsert; /** a sound the host plays as the shot opens */ cue?: string; at(k: number, w: Geo): {cam: FilmCam; hero: FilmActor; other: FilmActor}}
+type Shot = {dur: number; caption?: string; insert?: FilmInsert; /** a sound the host plays as the shot opens */ cue?: string; at(k: number, w: Geo): {cam: FilmCam; hero: FilmActor; other: FilmActor; /** anybody else the picture needs (`FILM_KID`: the child he brings, a body the street does not keep) */ more?: (FilmActor & {who: string})[]}}
 type V = {x: number; z: number}
 type Geo = {H: V; K: V; /** unit from him to the other person */ d: V; /** unit toward the ground */ u: V; /** the right hand of `u` */ r: V; /** along the pavement: square to `d`, on the ground's side */ a: V; tall: boolean}
 type Film = {with: string; /** the mission whose last step it follows; null for the picture under the cold open */ after: string | null; shots: Shot[]}
@@ -34,6 +34,8 @@ const cam = (p: V, y: number, l: V, ly: number, fov: number): FilmCam => ({x: p.
 
 /** he runs / they walk this far in a film: short, so the street it started in is the street it ends in */
 export const FILM_RUN = 6, FILM_WALK = 8
+/** the child in a film: the stage keeps one small body for it, seen only while a film casts it */
+export const FILM_KID = 'kid'
 
 const FIRST_SHIRT: Film = {
   with: 'kiosk', after: 'six-short',
@@ -96,6 +98,29 @@ const SAME_STEP: Film = {
 }
 
 /**
+ * The same gate, the third time (their-first, thirty-four). A hand pulls at his sleeve; the lens stays at the grown man's
+ * height until he bends, and then it is `with-dad`'s frame again, the one the player saw at eight: now he is the one who
+ * can make room. Dad stands a step behind and says nothing. The line is the line Dad said then.
+ */
+const THEIR_FIRST: Film = {
+  with: 'dad', after: 'their-first',
+  shots: [
+    // from behind, at a man's height: the child is a head at the bottom of the picture, pulling
+    {dur: 3.6, cue: 'swell', caption: 'film.their-first.1', at: (k, g) => { const p = add(g.H, g.u, mix(-FILM_WALK * 0.4, -FILM_WALK * 0.1, k)), kid = add(p, g.r, -0.5), dad = add(add(p, g.r, 1.15), g.u, -1.0), f = face({x: 0, z: 0}, g.u)
+      return {cam: cam(add(add(p, g.u, -2.6), g.r, -0.1), 1.66, add(p, g.u, 8), 1.7, g.tall ? 46 : 40), hero: {...p, face: f, pose: {speed: 1.1, mood: 'warm', lookDown: k > 0.6 ? 0.5 : 0}}, other: {...dad, face: f, pose: {speed: 1.1, mood: 'warm'}},
+        more: [{...kid, who: FILM_KID, face: f + 0.25, pose: {speed: 1.1, mood: 'surprised', lookDown: -0.5, gesture: k > 0.55 ? 'wave' : null}}]} }},
+    // he bends, and the lens comes down with him to where a child sees the ground from: the night on the glass
+    {dur: 4.4, insert: 'night', cue: 'crowd', caption: 'film.their-first.2', at: (k, g) => { const p = add(g.H, g.u, -FILM_WALK * 0.1 + ease(Math.min(1, k * 2)) * FILM_WALK * 0.1), kid = add(p, g.r, -0.5), dad = add(add(p, g.r, 1.15), g.u, -1.0), f = face({x: 0, z: 0}, g.u), e = ease(Math.min(1, k * 1.4))
+      return {cam: cam(add(add(p, g.u, mix(-2.1, -1.5, e)), g.r, mix(-0.9, -0.27, e)), mix(1.5, 0.6, e), add(add(p, g.u, 10), g.r, -0.27), mix(4.6, 6.5, e), mix(50, 56, e)), hero: {...p, face: f, pose: {speed: k < 0.3 ? 0.6 : 0, mood: 'proud', lookDown: 0.4, bend: 0.35 * e}}, other: {...dad, face: f, pose: {mood: 'proud'}},
+        more: [{...kid, who: FILM_KID, face: f, pose: {speed: k < 0.3 ? 0.6 : 0, mood: 'surprised', lookDown: -0.5}}]} }},
+    // the three of them, from the road's own line: the child looks up, he looks down, Dad looks at both
+    {dur: 3.6, at: (k, g) => { const p = g.H, kid = add(p, g.r, -0.5), dad = add(add(p, g.r, 1.15), g.u, -1.0), mid = add(p, g.r, -0.2)
+      return {cam: cam(add(add(mid, g.u, mix(2.6, 2.2, ease(k)) * (g.tall ? 1.5 : 1)), g.r, 0.15), 1.0, mid, 1.05, g.tall ? 42 : 34), hero: {...p, face: face(p, add(kid, g.u, 1.2)), pose: {mood: 'proud', lookDown: 0.45, bend: 0.35, joy: 1}}, other: {...dad, face: face(dad, add(p, g.u, 2)), pose: {mood: 'proud', lookDown: 0.2}},
+        more: [{...kid, who: FILM_KID, face: face(kid, add(p, g.u, 1.2)), pose: {mood: 'laugh', lookDown: -0.5, joy: 1}}]} }},
+  ],
+}
+
+/**
  * The picture under the cold open's two lines (`COLD_OPEN`, 2.6 s a line): Dad on his step with the radio, then the boy
  * who is about to be called. Nobody is moved: each stands where the street has him. It has no lines of its own.
  */
@@ -109,7 +134,7 @@ const COLD_OPEN_FILM: Film = {
   ],
 }
 
-export const FILMS: Readonly<Record<FilmId, Film>> = {'first-shirt': FIRST_SHIRT, 'with-dad': WITH_DAD, 'same-step': SAME_STEP, 'cold-open': COLD_OPEN_FILM}
+export const FILMS: Readonly<Record<FilmId, Film>> = {'first-shirt': FIRST_SHIRT, 'with-dad': WITH_DAD, 'same-step': SAME_STEP, 'their-first': THEIR_FIRST, 'cold-open': COLD_OPEN_FILM}
 export const FILM_IDS = Object.keys(FILMS) as FilmId[]
 /** the films that are moments of their own (a chapter's last step); the cold open's picture is not one */
 export const MOMENT_FILMS = FILM_IDS.filter(id => FILMS[id].after !== null)
@@ -117,7 +142,7 @@ export const MOMENT_FILMS = FILM_IDS.filter(id => FILMS[id].after !== null)
 /** the film that follows this mission's last step, if it has one */
 export const filmAfter = (mission: string): FilmId | null => FILM_IDS.find(id => FILMS[id].after === mission) ?? null
 /** the thing kept in the cupboard that this film is the memory of */
-export const FILM_OF_KEEP: Readonly<Record<string, FilmId>> = {shirt: 'first-shirt', ticket: 'with-dad', 'flask-cup': 'same-step'}
+export const FILM_OF_KEEP: Readonly<Record<string, FilmId>> = {shirt: 'first-shirt', ticket: 'with-dad', 'flask-cup': 'same-step', 'their-half-ticket': 'their-first'}
 export const filmWith = (id: FilmId): string => FILMS[id].with
 export const filmLength = (id: FilmId): number => FILMS[id].shots.reduce((n, s) => n + s.dur, 0)
 /** the sounds of a film, by the second each one opens at */
@@ -132,5 +157,5 @@ export function filmFrame(id: FilmId, t: number, w: FilmWorld, prevShot = -1): F
   const u = unit(w.hero, w.toward, {x: 0, z: -1}), d = unit(w.hero, w.who, u)
   const p0 = {x: -d.z, z: d.x}, a = p0.x * u.x + p0.z * u.z >= 0 ? p0 : {x: -p0.x, z: -p0.z}
   const f = s.at(k, {H: w.hero, K: w.who, d, u, r: {x: -u.z, z: u.x}, a, tall: !!w.tall})
-  return {id, shot: i, cut: i !== prevShot, k, cam: f.cam, hero: f.hero, cast: [{...f.other, who: film.with}], caption: s.caption ?? null, insert: s.insert ?? null, done: t >= total}
+  return {id, shot: i, cut: i !== prevShot, k, cam: f.cam, hero: f.hero, cast: [{...f.other, who: film.with}, ...(f.more ?? [])], caption: s.caption ?? null, insert: s.insert ?? null, done: t >= total}
 }

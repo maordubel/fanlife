@@ -28,7 +28,7 @@ describe('LIFE · film moments (lib/life/hood/film.ts)', () => {
         expect(f.cam.y).toBeGreaterThan(0.4); expect(f.cam.fov).toBeGreaterThan(24); expect(f.cam.fov).toBeLessThan(62)
         expect(Math.hypot(f.cam.x - f.hero.x, f.cam.z - f.hero.z), `${id} shot ${f.shot} camera on him`).toBeGreaterThan(1)
         for (const c of f.cast) if (Math.hypot(c.x - f.hero.x, c.z - f.hero.z) > 0.3) expect(Math.hypot(f.cam.x - c.x, f.cam.z - c.z), `${id} shot ${f.shot} camera on ${c.who}`).toBeGreaterThan(0.7)
-        expect(f.cast.map(c => c.who)).toEqual([filmWith(id)])
+        expect(f.cast[0]!.who).toBe(filmWith(id)); expect(f.cast.slice(1).every(c => c.who === 'kid')).toBe(true)
         if (f.cut) cuts++
       }
       expect(cuts, id).toBe(new Set(fs.map(f => f.shot)).size)
@@ -50,13 +50,20 @@ describe('LIFE · film moments (lib/life/hood/film.ts)', () => {
     const boy = frames('with-dad').filter(f => f.shot === 2).pop()!, lad = frames('same-step').filter(f => f.shot === 0)
     for (const k of ['x', 'y', 'z', 'fov'] as const) expect(lad[0]!.cam[k], k).toBeCloseTo(boy.cam[k], 1)
     expect(lad[lad.length - 1]!.cam.y).toBeGreaterThan(boy.cam.y + 0.6)
+    // the third time the lens comes DOWN to that frame, and a child is in the picture
+    const man = frames('their-first').filter(f => f.shot === 1), low = man[man.length - 1]!
+    // the same height and lens, a step to the side: between the man and the child, where the child sees from
+    for (const k of ['y', 'fov'] as const) expect(low.cam[k], k).toBeCloseTo(boy.cam[k], 1)
+    expect(Math.hypot(low.cam.x - boy.cam.x, low.cam.z - boy.cam.z)).toBeLessThan(1)
+    expect(man[0]!.cam.y).toBeGreaterThan(low.cam.y + 0.6)
+    expect(frames('their-first').every(f => f.cast.some(c => c.who === 'kid') && f.cast.some(c => c.who === 'dad'))).toBe(true)
     // Dad walks on; the boy is the one who stays
     const end = frames('same-step').pop()!, dad = end.cast.find(c => c.who === 'dad')!
     expect(Math.hypot(dad.x - end.hero.x, dad.z - end.hero.z)).toBeGreaterThan(3)
   })
   it('follows a real chapter, with its giver in it, and is the memory of the thing that chapter leaves', () => {
     for (const id of FILM_IDS) {
-      const m = missionById(Object.entries({'first-shirt': 'six-short', 'with-dad': 'the-way-in', 'same-step': 'the-same-step'}).find(([k]) => k === id)![1])!
+      const m = missionById(Object.entries({'first-shirt': 'six-short', 'with-dad': 'the-way-in', 'same-step': 'the-same-step', 'their-first': 'their-first'}).find(([k]) => k === id)![1])!
       expect(filmAfter(m.id)).toBe(id)
       expect(m.giver).toBe(filmWith(id))
       const keep = Object.entries(FILM_OF_KEEP).find(([, f]) => f === id)![0]

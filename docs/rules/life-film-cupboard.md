@@ -18,4 +18,5 @@ Owner, 28.11.2026: real moving scenes at the moments that matter (the first shir
 
 11. The gate is one picture taken again as he grows. `same-step` (after `the-same-step`, sixteen) opens on the exact frame `with-dad` ended on at eight and rises a head higher; then Dad walks on to his own gate and the boy is the one who stays. The player recognises the picture before a word says so. Its keepsake (the flask cup) replays it from the cupboard.
 12. A film lens stays on the road's own line between the two people. A lens out to the side stood inside a stall.
-13. Still to make: the third age (a child pulls his sleeve; the lens stays at the adult's height until he bends). It needs a child's body in the street, which the hood does not have yet.
+13. The third age is `their-first` (after the chapter `their-first`, thirty-four): a small hand pulls at his sleeve, the lens stays at the man's height until he bends, then comes down to where a child sees the ground from, and he says the line Dad said to him. The child is `FILM_KID`: one small body the stage makes the first time a film casts it and shows only while a film does. The street's four people stay four.
+14. A film may cast more than its giver (`more`), and the giver is always first in the cast.
