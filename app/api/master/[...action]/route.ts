@@ -30,7 +30,8 @@ import {buildDeskPack,writeDeskPack} from '@/lib/master/deskPack'
 import {invalidateClub,hasStaticPack} from '@/lib/clubs/resolver'
 import {legendsAdminPost,legendsOverview,legendsPlayers} from '@/lib/legends/admin'
 import {researchDesk} from '@/lib/research/desk'
-import {deskDecide,deskExport,deskPromotion} from '@/lib/research/desk-actions'
+import {deskApproveAll,deskDecide,deskExport,deskPromotion} from '@/lib/research/desk-actions'
+import {approveAll,approveAllPreview} from '@/lib/master/approve-all'
 export const dynamic='force-dynamic'
 export const maxDuration=60
 const json=(data:unknown,status=200)=>NextResponse.json(data,{status,headers:{'Cache-Control':'no-store'}})
@@ -132,6 +133,14 @@ if(a==='evidence/approve-source')return json(await mutate(s=>{const c=s.clubs.fi
  for(const f of yes){f.decision='approved';f.approved=true;f.decidedAt=at;delete f.reason}
  c.version++;audit(s,'evidence.source.approve-all',c.id,`${src.title} · ${yes.length} findings approved${wasReviewed?'':' · source reviewed'}`,{...by,before:wasReviewed?'reviewed':'unreviewed',after:`${yes.length} approved`})
  return {approved:yes.length,left:mine.length-yes.length,version:c.version}}))
+// APPROVE EVERYTHING (29.11.2026): one click for every waiting fact and page (lib/master/approve-all.ts) and every waiting
+// research-desk batch (deskApproveAll). `clubId` narrows it to one club; `dry` only counts. One audit line per club.
+if(a==='approve/everything'){const club=typeof b.clubId==='string'&&b.clubId?slug(b.clubId):null
+ if(b.dry){const s=await readState();return json({...approveAllPreview(s,club)})}
+ const facts=await mutate(s=>{const r=approveAll(s,club);for(const x of r)audit(s,'evidence.approve-everything',x.club,`${x.facts} facts approved · ${x.pages} pages checked${x.newCopies?` (${x.newCopies} new copies taken)`:''}`,{...by,before:`${x.facts} waiting`,after:`${x.left} waiting`});return r})
+ for(const x of facts)invalidateClub(x.club)
+ const desk=await deskApproveAll(by,club)
+ return json({facts,desk,total:{facts:facts.reduce((n,x)=>n+x.facts,0),pages:facts.reduce((n,x)=>n+x.pages,0),batches:desk.reduce((n,x)=>n+x.batches,0)}})}
 if(a==='research/plan')return json(await planClub(slug(b.clubId)));
 if(a==='research/fetch'){const p=loadProfile(slug(b.clubId));if(!p)throw new Error('No research profile for this club.');return json(await runWorker(p,{max:Math.min(5,Math.max(1,Number(b.max)||3))}))}
 if(a==='ads/top'){if(typeof b.enabled!=='boolean')throw new Error('enabled must be true or false.');return json(await mutate(s=>{const before=(s.ads??DEFAULT_TOP_AD).topAd;s.ads={topAd:b.enabled,updatedAt:new Date().toISOString()};audit(s,'ads.top',b.enabled?'on':'off',`Dubel top ad (in-page push) ${b.enabled?'on':'off'}`,{...by,before:String(before),after:String(b.enabled)});return s.ads}))}

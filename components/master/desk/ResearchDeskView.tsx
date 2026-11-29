@@ -2,6 +2,7 @@
 import Link from 'next/link'
 import {useState} from 'react'
 import {useAdminApi} from '../adminApi'
+import {ApproveEverything} from '../ApproveEverything'
 import {deskHref} from '@/lib/master/attention'
 import {coverageText,gateName,stepText,type Desk,type DeskClub,type DeskGate} from '@/lib/research/desk-model'
 import type {GateKey} from '@/lib/clubs/gates'
@@ -78,6 +79,7 @@ export function ResearchDeskView({desk}:{desk:Desk}){
     <div><dt>Gates open to fans</dt><dd>{desk.kpis.gatesOpen}</dd></div>
    </dl>
   </header>
+  {desk.kpis.waiting>0&&<ApproveEverything label="Approve everything on the desk"/>}
   <p className="sr-only" aria-live="polite">{api.notice}</p>
   {api.notice&&<p className="desk-state" data-state="ok" role="status">{api.notice}</p>}
   {api.error&&<p className="desk-state" data-state="error" role="alert">{api.error}</p>}
