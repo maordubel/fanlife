@@ -143,5 +143,18 @@
  "ar.ix.players": "{n} men on file, filed by surname",
  "ar.ix.letters": "Surname initial",
  "ar.ix.letterAria": "{l}: {n} men",
- "ar.ix.key": "P played · W won · D drawn · L lost"
+ "ar.ix.key": "P played · W won · D drawn · L lost",
+ "ar.why.title": "Why they are here",
+ "ar.why.season": "The {season} squad on record",
+ "ar.why.more": "{n} more men of that season",
+ "ar.why.kit": "Shirt of that season",
+ "ar.why.kitNote": "The club's home shirt of {season}. The archive does not record which shirt was worn on the night.",
+ "ar.why.playerSeasons": "Seasons on record",
+ "ar.why.level.result": "Documented: the result",
+ "ar.why.level.scorers": "Documented: the result and the scorers",
+ "ar.why.level.minutes": "Documented: the scorers and their minutes",
+ "ar.why.level.events": "Documented: the order of events",
+ "ar.why.level.rebuild": "Documented: enough to rebuild the goal",
+ "ar.why.door.goal": "Rebuild the goal",
+ "ar.why.door.kits": "See the shirt in the collection"
 }
