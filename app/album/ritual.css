@@ -176,3 +176,26 @@
 .rt-foot{font-size:15px;fill:var(--mag-paper);stroke-width:3.5px;letter-spacing:.5px}
 .rt-label-s{font-size:4.2px;fill:var(--mag-muted);stroke-width:0;font-family:var(--mag-condensed)!important}
 .rt-label{font-size:8px;fill:var(--mag-ink);stroke-width:0}
+
+/* polish round (29.11.2026): rays behind a new or metal sticker, a burst when it lands, the packet's haul at the end */
+.rk-stack{position:relative}
+.rk-rays{position:absolute;inset-block-start:50%;inset-inline-start:50%;inline-size:min(130vw,34rem);aspect-ratio:1;translate:-50% -62%;border-radius:50%;pointer-events:none;opacity:0;
+ background:repeating-conic-gradient(color-mix(in srgb,var(--club-primary,var(--mag-vermilion)) 55%,transparent) 0 9deg,transparent 9deg 20deg);
+ mask:radial-gradient(closest-side,#000 25%,transparent 100%);-webkit-mask:radial-gradient(closest-side,#000 25%,transparent 100%);transition:opacity .6s .45s}
+.rk-stack[data-shine] .rk-rays{opacity:.75;animation:rk-spin 24s linear infinite}
+.rk-pop{position:absolute;inset-block-start:50%;inset-inline-start:50%;z-index:6;pointer-events:none}
+.rk-pop i{position:absolute;inline-size:.55rem;block-size:.85rem;border-radius:.1rem;background:var(--club-primary,var(--mag-vermilion));box-shadow:0 0 0 1.5px var(--mag-ink);
+ animation:rk-pop .9s .3s cubic-bezier(.15,.8,.3,1) both}
+.rk-pop i:nth-child(3n){background:var(--mag-paper)}.rk-pop i:nth-child(4n){background:var(--mag-ink)}
+.rk-haul{list-style:none;margin:0;padding:1rem 0 .5rem;display:flex;justify-content:center;min-block-size:12rem}
+.rk-haul li{display:grid;justify-items:center;gap:.5rem;margin-inline:-.6rem;transform:rotate(calc(var(--k) * 7deg)) translateY(calc(var(--k) * var(--k) * .35rem));
+ animation:rk-deal .5s calc(.15s + var(--k) * .08s + .2s) cubic-bezier(.2,1.2,.4,1) both}
+.rk-haul-card{display:block;inline-size:min(34vw,8.5rem);aspect-ratio:5/7;container-type:inline-size;filter:drop-shadow(0 14px 18px rgb(0 0 0 / .5))}
+.rk-haul-card .alb-stk{block-size:100%}
+.rk-haul-tag{padding:.1rem .5rem;border-radius:999px;background:rgb(255 255 255 / .12);color:var(--mag-paper);font-family:var(--mag-condensed);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.68rem;white-space:nowrap}
+.rk-haul-tag[data-new]{background:var(--mag-green);color:var(--mag-white)}
+@keyframes rk-spin{to{rotate:1turn}}
+@keyframes rk-pop{from{transform:rotate(var(--a)) translateY(0) scale(.4);opacity:1}70%{opacity:1}to{transform:rotate(var(--a)) translateY(calc(var(--d) * -1)) rotate(200deg) scale(1);opacity:0}}
+@keyframes rk-deal{from{transform:translateY(60%) rotate(0) scale(.7);opacity:0}}
+@media (min-width:64rem){.rk-haul-card{inline-size:10rem}.rk-haul li{margin-inline:-.3rem}}
+@media (prefers-reduced-motion:reduce){.rk-rays,.rk-pop,.rk-haul li{animation:none!important}.rk-pop{display:none}}

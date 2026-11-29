@@ -39,7 +39,8 @@ export function Ritual({draw,wings,slots,pageOf,onStick,onDone,muted,setMuted}:{
   {stage==='pack'&&club&&<Pack id={draw.envelope} wing={club} count={ids.length} chips={[...wings.values()].map(x=>x.primary)} onOpen={opened}
    peek={<span className="rk-peek">{ids.map((id,k)=>{const x=slots.get(id);return x?<span key={id} className="rk-peek-card" style={{['--k' as string]:k}}><Back s={x}/></span>:null})}</span>}/>}
 
-  {stage==='stack'&&s&&w&&<div className="rk-stack">
+  {stage==='stack'&&s&&w&&<div className="rk-stack" data-shine={flipped&&(draw.fresh[i]||draw.variants[i]!=='base')||undefined}>
+   <span className="rk-rays" aria-hidden="true"/>
    {ids.map((id,k)=>{
     const x=slots.get(id),xw=wings.get(id.split(':')[0]!);if(!x||!xw||gone.includes(k))return null
     const top=k===i
@@ -66,6 +67,10 @@ export function Ritual({draw,wings,slots,pageOf,onStick,onDone,muted,setMuted}:{
 
   {stage==='end'&&<div className="rk-end">
    <p className="rk-end-title">That’s today’s packet.</p>
+   <ul className="rk-haul" aria-label="What came out of the packet">{ids.map((id,k)=>{const x=slots.get(id),xw=wings.get(id.split(':')[0]!);return x&&xw?<li key={id} style={{['--k' as string]:k-(ids.length-1)/2}}>
+    <span className="rk-haul-card"><StickerFace s={x} w={xw} variant={draw.variants[k]}/></span>
+    <span className="rk-haul-tag" data-new={draw.fresh[k]||undefined}>{stuck.has(id)?'In the album':draw.fresh[k]?'New · in your hand':'Spare'}</span>
+   </li>:null})}</ul>
    <p className="rk-say">{stuck.size?`${stuck.size} new in the album.`:'Spares go on the swaps pile: five buy any sticker you miss.'}</p>
    {draw.pickEarned&&<p className="alb-note" role="status">Five collecting days this week — you earned a pick: choose any missing sticker.</p>}
    <button type="button" className="alb-btn min-h-tap" onClick={onDone}>To my album</button>

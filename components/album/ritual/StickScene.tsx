@@ -20,7 +20,7 @@ export function StickScene({s,w,variant,page,onStick,onDone}:{s:Slot;w:WingInfo;
  const [near,setNear]=useState(false),[land,setLand]=useState<{x:number;y:number;w:number;h:number}|null>(null),[err,setErr]=useState(false)
  const tray=useRef<HTMLDivElement>(null),target=useRef<HTMLDivElement>(null),card=useRef<HTMLDivElement>(null)
  const grab=useRef<{dx:number;dy:number;lx:number;lt:number}|null>(null),peelStart=useRef<{x:number;y:number}|null>(null),pRef=useRef(0)
- const idx=page.slots.findIndex(x=>x.id===s.id)
+ const idx=page.slots.findIndex(x=>x.id===s.id),completes=!s.stuck&&page.done+1===page.slots.length
 
  const lifted=useCallback(()=>{
   albumSound.flip();setPhase('carry')
@@ -66,6 +66,7 @@ export function StickScene({s,w,variant,page,onStick,onDone}:{s:Slot;w:WingInfo;
    else{const r=tray.current!.getBoundingClientRect();setPos({x:r.left+r.width/2,y:r.top+r.height/2,r:0})}
   }}>
   <section className="alb-page rk-scene-page" aria-label={`Page ${page.no}: ${page.era}`}>
+   {phase==='stuck'&&completes&&<p className="alb-page-stamp" aria-hidden="true"><b>Page</b>complete</p>}
    <header className="alb-page-head"><span className="alb-k">Page {page.no}</span><h3>{page.era}</h3><span className="alb-page-done tabular-nums">{page.done}/{page.slots.length}</span></header>
    <ol className="alb-grid">{page.slots.map((x,i)=><li key={x.id} className="alb-slot" data-state={x.stuck?'stuck':'empty'}>
     <div className="alb-frame" ref={x.id===s.id?target:undefined} data-target={x.id===s.id||undefined} data-near={x.id===s.id&&near||undefined}>
@@ -90,6 +91,7 @@ export function StickScene({s,w,variant,page,onStick,onDone}:{s:Slot;w:WingInfo;
     }}
     onPointerUp={()=>{peelStart.current=null}}>
     <div className="rk-peeled"><StickerFace s={s} w={w} variant={variant}/>{phase==='stuck'&&<span className="rk-smooth" aria-hidden="true"/>}</div>
+    {phase==='stuck'&&<span className="rk-pop" aria-hidden="true">{Array.from({length:14},(_,k)=><i key={k} style={{['--a' as string]:`${k*360/14}deg`,['--d' as string]:`${3.2+(k%3)*1.4}rem`}}/>)}</span>}
     {phase==='peel'&&<span className="rk-flap" aria-hidden="true"/>}
     {phase==='peel'&&peel===0&&<span className="rk-corner-hint" aria-hidden="true">Peel ↖</span>}
    </div>
@@ -98,7 +100,7 @@ export function StickScene({s,w,variant,page,onStick,onDone}:{s:Slot;w:WingInfo;
    {err&&<p className="alb-err" role="alert">It did not stick — the album is not answering. Try again.</p>}
    {phase==='peel'&&<p className="rk-say">Peel it from the corner</p>}
    {phase==='carry'&&<p className="rk-say">Now carry it to No. {String(s.slot).padStart(2,'0')}</p>}
-   {phase==='stuck'&&<p className="rk-say" role="status">In the album ✓</p>}
+   {phase==='stuck'&&<p className="rk-say" role="status">{completes?`In the album ✓ — page ${page.no} is complete!`:'In the album ✓'}</p>}
    {(phase==='peel'||phase==='carry')&&<button type="button" className="alb-btn ghost min-h-tap" onClick={auto}>Stick it for me</button>}
    {phase!=='stuck'&&phase!=='flying'&&<button type="button" className="alb-btn ghost min-h-tap" onClick={()=>onDone(false)}>Later</button>}
   </div>
