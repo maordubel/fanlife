@@ -138,6 +138,17 @@ def burst_css(us: str, paper: str) -> str:
     return f'background:repeating-conic-gradient({us} 0deg 9deg,{paper} 9deg 18deg)'
 
 
+def disc_css(us: str, paper: str) -> str:
+    """The sun behind a figure. A near-black club colour on paper reads as a hole, so a dark club gets a paper
+    sun ringed in its colour instead (Partizan, Juventus, Newcastle)."""
+    h = us.lstrip('#')
+    if len(h) == 6:
+        r, g, b = (int(h[i:i + 2], 16) for i in (0, 2, 4))
+        if 0.2126 * r + 0.7152 * g + 0.0722 * b < 70:
+            return f'background:{paper};border:18px solid {us};box-sizing:border-box'
+    return f'background:{us}'
+
+
 def front_page(cid: str, s: dict, t: float, d: float, ink: str, us: str, paper: str) -> tuple[str, list[str]]:
     """The film's opening as a front page. `s`: head (lines), deck, kicker, mast, dateline, body, files{piece: asset},
     off (seconds of the page already played by an earlier segment), total (its whole length)."""
@@ -166,7 +177,7 @@ def front_page(cid: str, s: dict, t: float, d: float, ink: str, us: str, paper: 
             f'<div class="prcol" id="{cid}col" style="left:96px;top:{sub_y + 206:.0f}px;width:1130px;height:{max(120, 1010 - sub_y - 206):.0f}px;column-count:4">{body}</div>'
             f'<div class="prph" id="{cid}ph" style="left:1330px;top:186px;width:500px;height:330px;background-image:url({im("owner" if f.get("owner") else "crowd")})"></div>'
             f'<div class="prcap" style="left:1330px;top:536px">{"Pictured in this story" if f.get("owner") else "The terrace · file photograph"}</div>'
-            f'<div class="prdisc" id="{cid}d" style="left:1290px;top:560px;width:560px;height:560px;background:{us}"></div>'
+            f'<div class="prdisc" id="{cid}d" style="left:1290px;top:560px;width:560px;height:560px;{disc_css(us, paper)}"></div>'
             f'<img class="prk" id="{cid}fig" src="{im("striker")}" style="left:1270px;top:500px;width:560px">'
             f'<svg class="prring" id="{cid}ring" style="left:50px;top:{150 + (172 - size) * 0.2:.0f}px" width="{size * 4.2:.0f}" height="{size * 1.5:.0f}" viewBox="0 0 700 260" preserveAspectRatio="none">'
             f'<path id="{cid}rp" d="M40 130 C40 30 660 10 664 120 C668 240 60 252 36 140 C30 100 120 40 330 30" fill="none" stroke="{us}" stroke-width="12" '
@@ -211,7 +222,7 @@ def scene(cid: str, s: dict, t: float, d: float, ink: str, us: str, paper: str) 
         tw.append(f'tl.fromTo("#{cid}p2",{{y:500,rotation:9}},{{y:0,rotation:-3,duration:0.5,ease:"steps(5)",immediateRender:false}},{r2(t + 0.5)});')
         tw += boil(f'#{cid}p2', t + 1.1, d - 1.1, rg, 0.5, 2.5)
     elif k == 'ground':    # the quiet one: the ball, the pylon and the stand on newsprint, a disc of colour rising behind
-        html += (f'<div class="prdisc" id="{cid}d" style="left:{X(170, 520)}px;top:90px;width:520px;height:520px;background:{us}"></div>'
+        html += (f'<div class="prdisc" id="{cid}d" style="left:{X(170, 520)}px;top:90px;width:520px;height:520px;{disc_css(us, paper)}"></div>'
                  f'<div class="prm" id="{cid}ph" style="left:-60px;top:-30px;width:2040px;height:1140px;background-image:url({im("ground")})"></div>')
         tw.append(f'tl.fromTo("#{cid}d",{{y:260,scale:0.8}},{{y:0,scale:1,duration:{r2(d)},ease:"sine.out",immediateRender:false}},{r2(t)});')
         tw.append(f'tl.fromTo("#{cid}ph",{{scale:1.14,x:{40 if flip else -40}}},{{scale:1.0,x:0,duration:{r2(d)},ease:"sine.inOut",immediateRender:false}},{r2(t)});')
@@ -230,7 +241,7 @@ def scene(cid: str, s: dict, t: float, d: float, ink: str, us: str, paper: str) 
                  f'<div class="prm" style="left:0;top:0;width:100%;height:100%;background-image:url({im(ph)})"></div></div>'
                  f'<div class="prtape" style="left:{X(80, 300)}px;top:118px;width:300px;background:{paper};transform:rotate(-8deg)"></div>'
                  f'<div class="prtape" style="left:{X(900, 300)}px;top:806px;width:300px;background:{paper};transform:rotate(6deg)"></div>'
-                 f'<div class="prdisc" id="{cid}d" style="left:{X(1250, 600)}px;top:300px;width:600px;height:600px;background:{us};opacity:.9"></div>'
+                 f'<div class="prdisc" id="{cid}d" style="left:{X(1250, 600)}px;top:300px;width:600px;height:600px;{disc_css(us, paper)};opacity:.9"></div>'
                  f'<img class="prk" id="{cid}fig" src="{im(pr)}" style="left:{X(1230, 640)}px;top:250px;width:640px">')
         tw.append(f'tl.fromTo("#{cid}blk",{{scaleX:0,transformOrigin:"{"100%" if flip else "0%"} 50%"}},{{scaleX:1,duration:0.4,ease:"steps(4)",immediateRender:false}},{r2(t)});')
         tw.append(f'tl.fromTo("#{cid}fr",{{y:-900,rotation:{8 if flip else -8}}},{{y:0,rotation:{1.5 if flip else -1.5},duration:0.5,ease:"steps(5)",immediateRender:false}},{r2(t + 0.2)});')

@@ -42,3 +42,12 @@ class Album(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class DarkClubSun(unittest.TestCase):
+    """Partizan's black disc read as a hole in the sheet (29.11): a dark club gets a paper sun ringed in its colour."""
+
+    def test_dark_colour_gets_paper_sun(self):
+        from studio.docu import press
+        self.assertIn('border:18px solid #1F1F1F', press.disc_css('#1F1F1F', '#F3EAD8'))
+        self.assertEqual(press.disc_css('#0B7A3E', '#F3EAD8'), 'background:#0B7A3E')
