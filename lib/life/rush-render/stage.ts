@@ -938,10 +938,15 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     // people
     const J = (tmpl.userData as FigureData)
     let slot = 0, slotDirty = false
+    // nobody walks between the lens and the one who speaks, or through a film's picture of two people: a passer-by who
+    // would cross that line this frame is simply not in it (seen once: a stranger's head across Dad's first line)
+    const lensTo = view.film ? view.film.hero : talkK > 0.4 && talkFace ? talkFace : null, lx0 = cam.position.x, lz0 = cam.position.z
+    const lvx = lensTo ? lensTo.x - lx0 : 0, lvz = lensTo ? lensTo.z - lz0 : 0, lv2 = lvx * lvx + lvz * lvz || 1
     for (let i = 0; i < people.length; i++) {
       const p = people[i]!
       if (p.mode === 'walk') { const w = walkerAt(level.walkers[p.idx]!, sim.t); p.x = w.x; p.z = w.z }
       const dx = p.x - sim.x, dz = p.z - sim.z, d2 = dx * dx + dz * dz
+      if (lensTo && p.mode !== 'target') { const u = Math.max(0, Math.min(1, ((p.x - lx0) * lvx + (p.z - lz0) * lvz) / lv2)), ox = p.x - (lx0 + lvx * u), oz = p.z - (lz0 + lvz * u); if (ox * ox + oz * oz < 0.8) { const gone = extras[i]; if (gone) gone.visible = false; continue } }
       if (d2 > 900 && p.mode !== 'target') continue
       if (d2 < 9 && !p.react && Math.random() < 0.5 && !sim.ended) p.react = 1.6
       p.react = Math.max(0, p.react - dt)
