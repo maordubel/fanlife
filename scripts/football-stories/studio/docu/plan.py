@@ -1496,7 +1496,9 @@ def render_film(job_dir: Path, plan: dict, palette: Palette, log, workers: int |
     if tick:
         tick(1, 3)
     raw = job_dir / 'docu.mp4'
-    hf_render(proj, raw, FPS, log, workers=workers)
+    from ..hyperframes import farm
+    if not (farm.enabled(D) and farm.render(proj, raw, FPS, D, log)):   # side by side on free runners, or at home
+        hf_render(proj, raw, FPS, log, workers=workers)
     if tick:
         tick(2, 3)
     pic = job_dir / 'picture.mp4'

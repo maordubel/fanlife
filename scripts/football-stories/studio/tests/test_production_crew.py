@@ -47,3 +47,23 @@ class Looks(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class Farm(unittest.TestCase):
+    def test_segments_cover_every_frame_once(self):
+        from studio.hyperframes import farm
+        segs = farm.plan_segments(434.56, 25)
+        self.assertEqual(len(segs), 8)
+        self.assertEqual(segs[0][0], 0.0)
+        self.assertAlmostEqual(segs[-1][1], 434.56, places=3)
+        for (a, z), (b, _) in zip(segs, segs[1:]):
+            self.assertEqual(z, b)
+            self.assertAlmostEqual(z * 25, round(z * 25), places=6)   # whole frames
+
+    def test_off_without_a_token_or_for_a_short_film(self):
+        from studio.hyperframes import farm
+        with mock.patch.dict('os.environ', {'STORIES_FARM': '1', 'GITHUB_TOKEN': '', 'GITHUB_REPOSITORY': 'x/y'}):
+            self.assertFalse(farm.enabled(400))
+        with mock.patch.dict('os.environ', {'STORIES_FARM': '1', 'GITHUB_TOKEN': 't', 'GITHUB_REPOSITORY': 'x/y'}):
+            self.assertFalse(farm.enabled(60))
+            self.assertTrue(farm.enabled(400))

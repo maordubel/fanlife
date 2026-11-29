@@ -19,7 +19,8 @@ on:
   schedule:
     - cron: '*/30 * * * *'  # fallback only: the listener starts films (9.11.2026, fewer Vercel calls)
 permissions:
-  contents: write  # a CLASSIFIED FILE written by the studio is committed to main (studio/kinds.run_casefile)
+  contents: write  # a CLASSIFIED FILE written by the studio is committed to main (studio/kinds.run_casefile); the farm's draft release
+  actions: write   # the worker starts the render farm (studio/hyperframes/farm.py)
 concurrency:
   # two lanes: a film no longer waits for the one before it to finish. Each run claims one job with a lease, so two
   # lanes never make the same film (a run that loses the claim says 'No film waiting' and ends).
@@ -157,6 +158,9 @@ jobs:
           STORIES_PEEK: ${{ steps.peek.outputs.next }}
           KOKORO_DIR: /home/runner/models
           STORIES_WORKERS: '4'
+          # the render farm (studio/hyperframes/farm.py): the page drawn side by side on free runners, joined here
+          STORIES_FARM: ${{ vars.STORIES_FARM || '1' }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}

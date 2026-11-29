@@ -1,0 +1,68 @@
+name: Football Stories render farm
+# One film's page, cut into time segments drawn side by side (studio/hyperframes/farm.py; owner, 29.11.2026: "an
+# organised, effective production crew"). Started by the worker, never by hand: the worker packs the page into a draft
+# release of this repository, this workflow draws one segment per runner and attaches it to that release, and the worker
+# joins them and deletes the release. A segment that fails says so with a .failed file, and the worker draws the film itself.
+run-name: Football Stories render farm · release ${{ inputs.release }}
+on:
+  workflow_dispatch:
+    inputs:
+      release: {description: 'Draft release id holding project.tar.gz', required: true}
+      segments: {description: 'JSON list of [index, start_s, end_s]', required: true}
+      fps: {description: 'Frame rate', required: false, default: '25'}
+      quality: {description: 'HyperFrames quality', required: false, default: 'standard'}
+permissions:
+  contents: write   # attach each segment to the draft release
+jobs:
+  segment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(inputs.segments) }}
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      RELEASE: ${{ inputs.release }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/football-stories
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q playwright && python -m playwright install --with-deps chromium > /dev/null
+      - name: HyperFrames (pinned)
+        working-directory: scripts/football-stories/studio/hyperframes
+        env: {HYPERFRAMES_NO_TELEMETRY: '1', HYPERFRAMES_SKIP_SKILLS: '1', HYPERFRAMES_NO_UPDATE_CHECK: '1'}
+        run: |
+          npm ci --no-audit --no-fund
+          npx hyperframes browser ensure || true
+      - name: The page
+        run: |
+          id=$(gh api "repos/$GITHUB_REPOSITORY/releases/$RELEASE/assets" --jq '.[]|select(.name=="project.tar.gz")|.id')
+          gh api -H 'Accept: application/octet-stream' "repos/$GITHUB_REPOSITORY/releases/assets/$id" > "$RUNNER_TEMP/project.tar.gz"
+          tar -xzf "$RUNNER_TEMP/project.tar.gz" -C "$RUNNER_TEMP"
+      - name: Draw the segment
+        id: draw
+        working-directory: scripts/football-stories
+        run: |
+          printf -v name 'seg-%03d' "${{ matrix.part[0] }}"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          python -m studio.hyperframes.farm segment --project "$RUNNER_TEMP/project" --out "$RUNNER_TEMP/$name.mp4" \
+            --start "${{ matrix.part[1] }}" --end "${{ matrix.part[2] }}" --fps "${{ inputs.fps }}" --quality "${{ inputs.quality }}"
+          up=$(gh api "repos/$GITHUB_REPOSITORY/releases/$RELEASE" --jq .upload_url | sed 's/{.*//')
+          curl -fsS -X POST -H "Authorization: Bearer $GH_TOKEN" -H 'Content-Type: video/mp4' \
+            --data-binary "@$RUNNER_TEMP/$name.mp4" "$up?name=$name.mp4" > /dev/null
+      - if: failure()
+        name: Say it failed (the worker then draws the film itself)
+        run: |
+          name="${{ steps.draw.outputs.name }}"; [ -n "$name" ] || name="seg-unknown"
+          up=$(gh api "repos/$GITHUB_REPOSITORY/releases/$RELEASE" --jq .upload_url | sed 's/{.*//')
+          echo failed > "$RUNNER_TEMP/x.failed"
+          curl -fsS -X POST -H "Authorization: Bearer $GH_TOKEN" -H 'Content-Type: text/plain' \
+            --data-binary "@$RUNNER_TEMP/x.failed" "$up?name=$name.failed" > /dev/null || true
