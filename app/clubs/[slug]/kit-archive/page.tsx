@@ -147,7 +147,7 @@ export default async function KitArchive({params,searchParams}:{params:{slug:str
     </div>}
     {decades.length>1&&<nav className="wkk-decades" aria-label={copy.kitDecades}>
      <p className="wk-k red wkk-index-h">{copy.kitDecades}</p>
-     <ul>{decades.map(([d,ss])=>{const cover=decadeCover(ss);return <li key={d}><a className="wk-sticker wkk-decade-tile min-h-tap" href={`#decade-${d}`}>
+     <ul>{decades.map(([d,ss])=>{const cover=decadeCover(ss);return <li key={d}><a className="wk-sticker wkk-decade-tile min-h-tap" href={`#era-${d}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       {cover?<img src={cover} alt="" width={72} height={64} loading="lazy" decoding="async"/>:<span aria-hidden="true"/>}
       <b className="wk-num">{d}s</b><small className="wk-k">{copy.kitDecadeKits.replace('{n}',String(decadeKits(ss)))}</small></a></li>})}</ul>
@@ -162,7 +162,7 @@ export default async function KitArchive({params,searchParams}:{params:{slug:str
    <div className="wkk-kits-main">
     <OpenOnHash/>
     {all.length===0?<p className="wk-cap white" data-testid="kit-archive-empty">{copy.kitArchiveEmpty}</p>:kits.length===0?<p className="wk-cap white">{copy.kitNoMatch} <a href={href({maker:null,sponsor:null,type:'all'})}>{copy.kitClearFilters}</a></p>:<>
-     {decades.map(([d,ss],i)=><details key={d} id={`decade-${d}`} className="wk-fold wkk-decade" open={i===0||decades.length<=2||!!maker||!!sponsor}>
+     {decades.map(([d,ss],i)=><details key={d} id={`era-${d}`} className="wk-fold wkk-decade" open={i===0||decades.length<=2||!!maker||!!sponsor}>
       <summary><b className="wk-num">{d}s</b><small className="wk-k">{copy.kitDecadeSummary.replace('{n}',String(decadeKits(ss))).replace('{s}',String(ss.length))}</small></summary>
       <div className="wkk-decade-in">
        {ss.length>1&&<p className="wkk-decade-jump">{ss.map(x=><a key={x} href={`#${anchor(x)}`} className="wkk-jump-s" aria-label={x}>{short(x)}</a>)}</p>}
