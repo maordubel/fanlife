@@ -1,0 +1,321 @@
+{
+  "week": "2026-W49",
+  "monday": "2026-11-30",
+  "built": "2026-11-29T22:11:04.633Z",
+  "shorts": [
+    {
+      "kind": "quiz",
+      "club": "aek-athens",
+      "prompt": "AEK Athens derby rewind: 1 Jun 1983 in the Greek Cup, AEK Athens 1-0. Who were the opponents?",
+      "options": [
+        "Flamurtari",
+        "Anagennisi Giannitsa",
+        "Irodotos",
+        "Olympiacos"
+      ],
+      "answer": "Olympiacos",
+      "explanation": "Olympiacos 0-1 AEK Athens, Greek Cup, 1 Jun 1983.",
+      "source": {
+        "title": "Ολυμπιακός 0-1 ΑΕΚ — AEKdata",
+        "url": "https://aekdata.gr/agonas/2226-olympiakos-aek-0-1",
+        "confidence": 2
+      },
+      "qid": "q_cfbaa71c4cf46cb9",
+      "day": "Mon",
+      "hook": "If you know, you know. AEK Athens edition",
+      "clubName": "AEK Athens",
+      "primary": "#F3C613",
+      "on": "#151515",
+      "secondary": "#FFFFFF",
+      "url": "https://fanlife.dubelteam.com/clubs/aek-athens/trivia",
+      "gate": "trivia",
+      "title": "If you know, you know. AEK Athens edition #Shorts",
+      "caption": "If you know, you know. AEK Athens edition 👀\nAnswer in the comments before the reveal — then play the full round on FAN LIFE (link in bio).\n\n#FANLIFE #AEK #AEKAthens #SuperLeagueGreece #FootballQuiz #FootballTrivia #Shorts",
+      "comment": "Answer: Olympiacos\nOlympiacos 0-1 AEK Athens, Greek Cup, 1 Jun 1983.\nPlay the full AEK Athens round: https://fanlife.dubelteam.com/clubs/aek-athens/trivia",
+      "tags": "#FANLIFE #AEK #AEKAthens #SuperLeagueGreece #FootballQuiz #FootballTrivia"
+    },
+    {
+      "kind": "whoami",
+      "club": "hapoel-petah-tikva",
+      "prompt": "Who am I?",
+      "clues": [
+        {
+          "label": "Position",
+          "value": "A midfielder."
+        },
+        {
+          "label": "Era",
+          "value": "First recorded at the club in the 1990s."
+        },
+        {
+          "label": "Competition",
+          "value": "Started a UEFA Cup qualifying match for the club."
+        },
+        {
+          "label": "Team sheet",
+          "value": "Started against Rapid Vienna — UEFA Cup first round, 16 Sept 1997."
+        },
+        {
+          "label": "Competition",
+          "value": "Started a UEFA Cup match for the club."
+        }
+      ],
+      "answer": "Gábor Márton",
+      "explanation": "Gábor Márton — Hapoel Petah Tikva, 1997–1999.",
+      "source": null,
+      "qid": "hapoel-petah-tikva:arch-m-906418ff9c13",
+      "day": "Tue",
+      "hook": "Hapoel Petah Tikva fans — name him before the last clue",
+      "clubName": "Hapoel Petah Tikva",
+      "primary": "#1F4E9C",
+      "on": "#FFFFFF",
+      "secondary": "#FFFFFF",
+      "url": "https://fanlife.dubelteam.com/clubs/hapoel-petah-tikva/blind-cow",
+      "gate": "blind-cow",
+      "title": "Hapoel Petah Tikva fans — name him before the last clue #Shorts",
+      "caption": "Hapoel Petah Tikva fans — name him before the last clue 👀\nAnswer in the comments before the reveal — then play the full round on FAN LIFE (link in bio).\n\n#FANLIFE #HapoelPetahTikva #HPT #IsraeliFootball #FootballQuiz #FootballTrivia #FootballNerd #Shorts",
+      "comment": "Answer: Gábor Márton\nGábor Márton — Hapoel Petah Tikva, 1997–1999.\nPlay the full Hapoel Petah Tikva round: https://fanlife.dubelteam.com/clubs/hapoel-petah-tikva/blind-cow",
+      "tags": "#FANLIFE #HapoelPetahTikva #HPT #IsraeliFootball #FootballQuiz #FootballTrivia #FootballNerd"
+    },
+    {
+      "kind": "score",
+      "club": "olympiacos",
+      "prompt": "Remember the scoreline: Olympiacos v Panathinaikos, 9 Apr 2023 in the Greek Super League. How did it finish? (Olympiacos first)",
+      "options": [
+        "2-0",
+        "0-2",
+        "0-3",
+        "1-2"
+      ],
+      "answer": "0-2",
+      "explanation": "Panathinaikos 2-0 Olympiacos, Greek Super League, 9 Apr 2023.",
+      "source": {
+        "title": "Panathinaikos - Olympiakos compositions (2022-23) - Eurosport France",
+        "url": "https://www.eurosport.fr/football/super-league-grecque/2022-2023/live-panathinaikos-olympiakos_mtc1379143/live-lineup.shtml",
+        "confidence": 3
+      },
+      "qid": "q_4d75b881fe4b4615",
+      "day": "Wed",
+      "hook": "Guess the score. Olympiacos edition",
+      "clubName": "Olympiacos",
+      "primary": "#D71920",
+      "on": "#FFFFFF",
+      "secondary": "#FFFFFF",
+      "url": "https://fanlife.dubelteam.com/clubs/olympiacos/trivia",
+      "gate": "trivia",
+      "title": "Guess the score. Olympiacos edition #Shorts",
+      "caption": "Guess the score. Olympiacos edition 👀\nAnswer in the comments before the reveal — then play the full round on FAN LIFE (link in bio).\n\n#FANLIFE #Olympiacos #Thrylos #SuperLeagueGreece #GuessTheScore #FootballQuiz #RetroFootball #Shorts",
+      "comment": "Answer: 0-2\nPanathinaikos 2-0 Olympiacos, Greek Super League, 9 Apr 2023.\nPlay the full Olympiacos round: https://fanlife.dubelteam.com/clubs/olympiacos/trivia",
+      "tags": "#FANLIFE #Olympiacos #Thrylos #SuperLeagueGreece #GuessTheScore #FootballQuiz #RetroFootball"
+    },
+    {
+      "kind": "order",
+      "club": "zrinjski-mostar",
+      "prompt": "Oldest first. Put them in order.",
+      "items": [
+        "Zrinjski Mostar 1-0 Posusje",
+        "Siroki Brijeg 4-0 Zrinjski Mostar",
+        "Zrinjski Mostar 4-1 Leotar",
+        "Leotar 0-1 Zrinjski Mostar"
+      ],
+      "answer": "Zrinjski Mostar 1-0 Posusje (2001) → Siroki Brijeg 4-0 Zrinjski Mostar (2002) → Leotar 0-1 Zrinjski Mostar (2021) → Zrinjski Mostar 4-1 Leotar (2022)",
+      "order": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "years": [
+        "2001",
+        "2002",
+        "2021",
+        "2022"
+      ],
+      "explanation": "",
+      "source": null,
+      "day": "Thu",
+      "hook": "Oldest first. Zrinjski Mostar fans only",
+      "clubName": "Zrinjski Mostar",
+      "primary": "#C92D39",
+      "on": "#FFFFFF",
+      "secondary": "#FFFFFF",
+      "url": "https://fanlife.dubelteam.com/clubs/zrinjski-mostar/timeline",
+      "gate": "timeline",
+      "title": "Oldest first. Zrinjski Mostar fans only #Shorts",
+      "caption": "Oldest first. Zrinjski Mostar fans only 👀\nAnswer in the comments before the reveal — then play the full round on FAN LIFE (link in bio).\n\n#FANLIFE #Zrinjski #HSKZrinjski #ZrinjskiMostar #GuessTheYear #FootballTrivia #FootballHistory #Shorts",
+      "comment": "Answer: Zrinjski Mostar 1-0 Posusje (2001) → Siroki Brijeg 4-0 Zrinjski Mostar (2002) → Leotar 0-1 Zrinjski Mostar (2021) → Zrinjski Mostar 4-1 Leotar (2022)\nPlay the full Zrinjski Mostar round: https://fanlife.dubelteam.com/clubs/zrinjski-mostar/timeline",
+      "tags": "#FANLIFE #Zrinjski #HSKZrinjski #ZrinjskiMostar #GuessTheYear #FootballTrivia #FootballHistory"
+    },
+    {
+      "kind": "scorer",
+      "club": "celtic",
+      "prompt": "Who opened Celtic's scoring against Jablonec in the UEFA Europa League on 5 Aug 2021?",
+      "options": [
+        "Joe Hart",
+        "Callum McGregor",
+        "David Turnbull",
+        "Liel Abada"
+      ],
+      "answer": "Liel Abada",
+      "explanation": "Jablonec 2-4 Celtic, UEFA Europa League, 5 Aug 2021. Liel Abada opened the scoring for Celtic.",
+      "source": {
+        "title": "UEFA: Jablonec 2-4 Celtic, 2021-08-05",
+        "url": "https://www.uefa.com/uefachampionsleague/match/2033021--",
+        "confidence": 2
+      },
+      "qid": "q_bc473268a3af1aa2",
+      "day": "Fri",
+      "hook": "Who scored it? Celtic edition",
+      "clubName": "Celtic",
+      "primary": "#0B7A3B",
+      "on": "#FFFFFF",
+      "secondary": "#FFFFFF",
+      "url": "https://fanlife.dubelteam.com/clubs/celtic/trivia",
+      "gate": "trivia",
+      "title": "Who scored it? Celtic edition #Shorts",
+      "caption": "Who scored it? Celtic edition 👀\nAnswer in the comments before the reveal — then play the full round on FAN LIFE (link in bio).\n\n#FANLIFE #Celtic #CelticFC #COYBIG #SPFL #Goals #FootballMemories #Shorts",
+      "comment": "Answer: Liel Abada\nJablonec 2-4 Celtic, UEFA Europa League, 5 Aug 2021. Liel Abada opened the scoring for Celtic.\nPlay the full Celtic round: https://fanlife.dubelteam.com/clubs/celtic/trivia",
+      "tags": "#FANLIFE #Celtic #CelticFC #COYBIG #SPFL #Goals #FootballMemories"
+    },
+    {
+      "kind": "tf",
+      "club": "st-pauli",
+      "prompt": "Scoreboard check: FC St. Pauli v Hamburger SV, 10 Mar 2019 in the 2. Bundesliga. It finished 4-0 (FC St. Pauli first). True or false?",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": "False",
+      "explanation": "FC St. Pauli 0-4 Hamburger SV, 2. Bundesliga, 10 Mar 2019.",
+      "source": {
+        "title": "Deutscher Fußball-Bund · 2018/19",
+        "url": "https://datencenter.dfb.de/competitions/2-bundesliga/seasons/2018-2019/teams/fc-st-pauli",
+        "confidence": 2
+      },
+      "qid": "q_9db880da4636167f",
+      "day": "Sat",
+      "hook": "Fact or fake? FC St. Pauli edition",
+      "clubName": "FC St. Pauli",
+      "primary": "#5A3A22",
+      "on": "#FFFFFF",
+      "secondary": "#FFFFFF",
+      "url": "https://fanlife.dubelteam.com/clubs/st-pauli/trivia",
+      "gate": "trivia",
+      "title": "Fact or fake? FC St. Pauli edition #Shorts",
+      "caption": "Fact or fake? FC St. Pauli edition 👀\nAnswer in the comments before the reveal — then play the full round on FAN LIFE (link in bio).\n\n#FANLIFE #FCStPauli #StPauli #Bundesliga #FootballQuiz #FootballTrivia #Shorts",
+      "comment": "Answer: False\nFC St. Pauli 0-4 Hamburger SV, 2. Bundesliga, 10 Mar 2019.\nPlay the full FC St. Pauli round: https://fanlife.dubelteam.com/clubs/st-pauli/trivia",
+      "tags": "#FANLIFE #FCStPauli #StPauli #Bundesliga #FootballQuiz #FootballTrivia"
+    },
+    {
+      "kind": "decade",
+      "club": "panathinaikos",
+      "prompt": "Arne Dokken joins the Panathinaikos story. In which decade does he first appear?",
+      "options": [
+        "1990s",
+        "1980s",
+        "2010s",
+        "2000s"
+      ],
+      "answer": "1980s",
+      "explanation": "Arne Dokken's recorded years at Panathinaikos: 1981–1983.",
+      "source": {
+        "title": "Wikipedia — Category:Panathinaikos F.C. players",
+        "url": "https://en.wikipedia.org/wiki/Category%3APanathinaikos_F.C._players",
+        "confidence": 2
+      },
+      "qid": "q_e6c543a55a7fbd01",
+      "day": "Sun",
+      "hook": "Which decade? Panathinaikos edition",
+      "clubName": "Panathinaikos",
+      "primary": "#0B7A3B",
+      "on": "#FFFFFF",
+      "secondary": "#FFFFFF",
+      "url": "https://fanlife.dubelteam.com/clubs/panathinaikos/trivia",
+      "gate": "trivia",
+      "title": "Which decade? Panathinaikos edition #Shorts",
+      "caption": "Which decade? Panathinaikos edition 👀\nAnswer in the comments before the reveal — then play the full round on FAN LIFE (link in bio).\n\n#FANLIFE #Panathinaikos #PAO #SuperLeagueGreece #GuessTheYear #FootballTrivia #FootballHistory #Shorts",
+      "comment": "Answer: 1980s\nArne Dokken's recorded years at Panathinaikos: 1981–1983.\nPlay the full Panathinaikos round: https://fanlife.dubelteam.com/clubs/panathinaikos/trivia",
+      "tags": "#FANLIFE #Panathinaikos #PAO #SuperLeagueGreece #GuessTheYear #FootballTrivia #FootballHistory"
+    }
+  ],
+  "film": {
+    "feature": "royal-rumble",
+    "name": "Royal Rumble",
+    "title": "Build your club's dream team on a budget | FAN LIFE Royal Rumble",
+    "path": "/clubs/{club}/royal-rumble",
+    "shots": [
+      {
+        "name": "door"
+      },
+      {
+        "name": "run",
+        "click": "^GK"
+      },
+      {
+        "name": "deeper",
+        "scroll": 500
+      }
+    ],
+    "beats": [
+      {
+        "shot": "door",
+        "say": "Royal Rumble: build a team from every player your club has ever had, from the first season to today."
+      },
+      {
+        "shot": "run",
+        "say": "You pick the line, and the slot machine deals you three players from three price tiers. Pick one, and watch the budget."
+      },
+      {
+        "shot": "run",
+        "say": "Three spins for the whole draft. A legend costs five million, and the budget is hard. No cheating it."
+      },
+      {
+        "shot": "deeper",
+        "say": "Then your team plays, and the same link lets a friend draft against you."
+      }
+    ],
+    "hook": "Your club's all-time eleven. Your budget. Your call.",
+    "clubs": [
+      {
+        "id": "panathinaikos",
+        "name": "Panathinaikos",
+        "primary": "#0B7A3B"
+      },
+      {
+        "id": "aek-athens",
+        "name": "AEK Athens",
+        "primary": "#F3C613"
+      },
+      {
+        "id": "hapoel-petah-tikva",
+        "name": "Hapoel Petah Tikva",
+        "primary": "#1F4E9C"
+      },
+      {
+        "id": "olympiacos",
+        "name": "Olympiacos",
+        "primary": "#D71920"
+      },
+      {
+        "id": "hapoel-tel-aviv",
+        "name": "Hapoel Tel Aviv",
+        "primary": "#B02D10"
+      },
+      {
+        "id": "zrinjski-mostar",
+        "name": "Zrinjski Mostar",
+        "primary": "#C92D39"
+      },
+      {
+        "id": "st-pauli",
+        "name": "FC St. Pauli",
+        "primary": "#5A3A22"
+      },
+      {
+        "id": "celtic",
+        "name": "Celtic",
+        "primary": "#0B7A3B"
+      }
+    ]
+  }
+}
