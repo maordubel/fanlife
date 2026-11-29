@@ -41,6 +41,12 @@ function design(raw:unknown):string{
  return DESIGNS.has(s)?s:'plain'
 }
 const words=(raw:unknown):string[]=>String(raw||'').toLowerCase().split(/[\/,&+]| and /).map(w=>w.trim()).filter(w=>!!INK[w])
+/** A daily-collected kit (Wikipedia kit template) names its colours as hex only: the nearest named ink, so it is drawn like any other (29.11.2026). */
+const nearestInk=(hex:string):string|null=>{const m=/^#?([0-9a-f]{6})$/i.exec(hex||'');if(!m)return null;const n=parseInt(m[1]!,16),rgb=[n>>16,(n>>8)&255,n&255]
+ let best:string|null=null,dist=Infinity
+ for(const [w,h] of Object.entries(INK)){if(!h||w.includes(' '))continue;const k=parseInt(h.slice(1),16),d=[k>>16,(k>>8)&255,k&255].reduce((a,c,i)=>a+(c-rgb[i]!)**2,0);if(d<dist){dist=d;best=w}}
+ return best}
+const wikiColours=(wk:Record<string,unknown>|undefined):string[]=>wk?[...new Set([wk.body,wk.left,wk.right].map(h=>nearestInk(String(h??''))).filter((w):w is string=>!!w))]:[]
 /** The club's crest file is today's crest: a shirt older than this season prints none rather than a crest of the wrong era (rule 25, 28.11.2026). */
 const CREST_FROM:Record<string,string>={fenerbahce:'2000/01','partizan-belgrade':'2000/01'}
 const real=(v:unknown)=>typeof v==='string'&&v.trim()&&!/^(-|none|unbranded|unknown|n\/a|in-?house|in house|own|homemade|maroc)$/i.test(v.trim())?v.trim():null
@@ -68,7 +74,8 @@ async function main(){
    if(visibleIds&&!visibleIds.has(f.id))continue
    const v=f.value as unknown as Record<string,any>,season=String(v.season||''),type=String(v.type||'home')
    if(!season||(!visibleIds&&have.has(`${season}|${type}`))||ids.has(String(f.id).split(':').pop()!.replace(/[^a-z0-9_-]/gi,'-')))continue
-   const cols=words(v.construction?.colors??v.colors??v.colours??v.shirt?.colours)
+   const named=words(v.construction?.colors??v.colors??v.colours??v.shirt?.colours)
+   const cols=named.length?named:wikiColours(v.wikiKit)
    if(!cols.length){noColour++;continue}
    have.add(`${season}|${type}`)
    const sh=v.shorts&&words(v.shorts.colour)[0],so=v.socks&&words(v.socks.colour)[0]
