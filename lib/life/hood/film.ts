@@ -51,7 +51,7 @@ const FIRST_SHIRT: Film = {
     // the shirt itself, on the glass: the club's real shirt of that season
     // he holds it up against himself, arms out: for a breath the picture is the shirt; then it is on (the stage dresses him at the next cut)
     {dur: 4.6, insert: 'shirt', cue: 'stamp-new', caption: 'film.first-shirt.1', at: (k, g) => { const side = {x: -g.d.z, z: g.d.x}, front = add(g.H, g.d, 0.24)
-      return {prop: {kind: 'shirt', x: front.x, y: mix(1.0, 0.86, ease(Math.min(1, k * 2))), z: front.z, face: face(g.H, g.K), w: 0.5}, cam: cam(add(add(g.H, g.d, mix(1.0, 0.86, ease(k))), side, 0.22), 0.98, g.H, 0.9, mix(40, 34, k)), hero: {...g.H, face: face(g.H, g.K), pose: {mood: 'surprised', lookDown: 0.4}}, other: {...g.K, face: face(g.K, g.H), pose: {mood: 'smile'}}} }},
+      return {prop: {kind: 'shirt', x: front.x, y: mix(1.0, 0.86, ease(Math.min(1, k * 2))), z: front.z, face: face(g.H, g.K), w: 0.5}, cam: cam(add(add(g.H, g.d, 0.9), side, 0.62), 1.0, g.H, 0.92, mix(40, 34, k)), hero: {...g.H, face: face(g.H, g.K), pose: {mood: 'surprised', lookDown: 0.4}}, other: {...g.K, face: face(g.K, g.H), pose: {mood: 'smile'}}} }},
     // it is on: he looks down at it, then up; the camera goes round him, low
     {dur: 4.6, cue: 'swell', at: (k, g) => { const a = face(g.H, g.K) + mix(1.3, 0.6, ease(k)), p = {x: g.H.x + Math.sin(a) * 1.75, z: g.H.z + Math.cos(a) * 1.75}
       return {cam: cam(p, 0.8, g.H, 1.02, 36), hero: {...g.H, face: face(g.H, g.K), pose: {mood: k < 0.45 ? 'smile' : 'proud', lookDown: mix(0.45, -0.1, ease(Math.min(1, k * 1.6))), joy: 1}}, other: {...g.K, face: face(g.K, g.H), pose: {mood: 'smile', gesture: 'thumb'}}} }},
