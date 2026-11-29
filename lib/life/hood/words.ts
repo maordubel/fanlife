@@ -30,6 +30,7 @@ const EN = {
   'film.first-shirt.1': '“Arms up. There. It will fit you by Christmas.”', 'film.first-shirt.2': 'He did not take it off for a week.',
   'film.with-dad.1': '“Stay close. At the gate you hold my hand.”', 'film.with-dad.2': '“Now you know the way.”',
   'film.same-step.1': 'The same step. He sees over the coats now.', 'film.same-step.2': '“Go on. I know my way.”',
+  'film.kick-off.1': 'Kick-off.', 'film.kick-off.3': 'Then the whole ground, at once.',
   'film.their-first.1': 'A small hand pulls at his sleeve.', 'film.their-first.2': '“Stay close. At the gate you hold my hand.”',
   'hood.cup.tab': 'Cupboard', 'hood.tab.map': 'Map', 'hood.tab.bag': 'Bag', 'hood.pause.cupboard': 'The cupboard', 'hood.cup.kicker': 'What a life kept', 'hood.cup.title': 'The cupboard', 'hood.cup.pride': 'things kept', 'hood.cup.money': 'Pocket money · {n}',
   'hood.cup.rail': 'The rail', 'hood.cup.rail.count': '{n} of {all} seasons', 'hood.cup.rail.none': 'An empty rail. The kiosk has the first one in the window.', 'hood.cup.first': 'The first one', 'hood.cup.bought': 'Off the kiosk rail',

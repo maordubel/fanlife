@@ -92,4 +92,13 @@ describe('LIFE · film moments (lib/life/hood/film.ts)', () => {
     expect(reduce(reduce(at('dialogue'), {t: 'open', to: 'slip'}), {t: 'esc'}).screen).toBe('playing')
     expect(isFull('cupboard') && isFull('slip')).toBe(true)
   })
+  it('kick-off is seen from his own height: a child from among the coats until he is lifted, a man over the heads', () => {
+    const w = {hero: {x: 0, z: -353}, who: {x: 0.62, z: -353}, toward: {x: 0, z: -410}}
+    const at = (small: boolean, t: number) => filmFrame('kick-off', t, {...w, small})
+    expect(at(true, 4).cam.y).toBeLessThan(1.2)                    // his eyes, among the backs
+    expect(at(true, filmLength('kick-off') - 0.1).cam.y).toBeGreaterThan(2.2) // lifted
+    expect(at(false, 4).cam.y).toBeGreaterThan(1.4)
+    for (const small of [true, false]) for (let t = 0; t < filmLength('kick-off'); t += 0.25) { const f = at(small, t); expect(f.cam.z).toBeGreaterThan(-356); expect(Number.isFinite(f.cam.x + f.cam.y + f.cam.z + f.cam.fov)).toBe(true); expect(Math.hypot(f.hero.x, f.hero.z + 353)).toBeLessThan(0.01) }
+    expect(filmAfter('kick-off')).toBeNull()
+  })
 })

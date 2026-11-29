@@ -35,8 +35,6 @@ export function dressStand(c: StandCtx): StandDress {
   put(floorMat, p.gate.w, 0.1, tl + 2, 0, -0.05, tz + 1)
   for (const sx of [-1, 1]) put(dark, 20, 3.4, tl, sx * (p.gate.w / 2 + 10), 1.7, tz)
   put(dark, p.gate.w + 40, 0.5, tl, 0, 3.65, tz)
-  // the rows above the tunnel, behind him when he stands at the barrier: a bank of people under the outer wall
-  put(concrete, p.gate.w + 40, 0.3, tl, 0, 4.05, tz)
 
   /* the walkway and its barrier */
   const ww = p.walkway.x1 - p.walkway.x0 + 16
@@ -95,15 +93,16 @@ export function dressStand(c: StandCtx): StandDress {
   for (let i = 0; i < t.rows; i += 1) for (let x = t.x0 + 0.4; x < t.x1 - 0.3; x += 0.62 * every) { if (c.rnd() < 0.2 || (i < FRONT.rows && Math.abs(x) < FRONT.half + 0.3)) continue; spots.push({x: x + (c.rnd() - 0.5) * 0.2, y: rowY(p, i), z: rowZ(p, i) + (c.rnd() - 0.5) * 0.3, face: -1}) }
   const near = spots.length
   for (let i = 0; i < f.rows; i += every) for (let x = f.x0 + 0.5; x < f.x1 - 0.4; x += 0.7 * every) { if (c.rnd() < 0.12) continue; spots.push({x: x + (c.rnd() - 0.5) * 0.2, y: farY(p, i), z: farZ(p, i), face: 1}) }
-  // the bank above the tunnel, behind him
-  for (let x = -22; x < 22; x += 0.7 * every) { if (c.rnd() < 0.25) continue; spots.push({x, y: 4.2, z: p.wallZ - 1.5 - c.rnd() * (tl - 3), face: -1}) }
   const n = spots.length
-  const body = new THREE.InstancedMesh(box, keep(std('#ffffff', {roughness: 0.85})), n), leg = new THREE.InstancedMesh(box, keep(std('#23252b', {roughness: 0.9})), n), head = new THREE.InstancedMesh(box, keep(std('#ffffff', {roughness: 0.8})), n)
+  // a person is a tapered trunk, a round head and a block of legs: 56 triangles, and no cube anywhere near the lens
+  const trunk = keep(new THREE.CylinderGeometry(0.5, 0.4, 1, 6).scale(1, 1, 0.62)), ball = keep(new THREE.IcosahedronGeometry(0.5, 0))
+  const body = new THREE.InstancedMesh(trunk, keep(std('#ffffff', {roughness: 0.85, flatShading: false})), n), leg = new THREE.InstancedMesh(box, keep(std('#23252b', {roughness: 0.9})), n), head = new THREE.InstancedMesh(ball, keep(std('#ffffff', {roughness: 0.8})), n)
+  const HAIR = ['#1d1917', '#2a2420', '#3a2c22', '#55483c', '#8d8a86']
   const tall: number[] = []
   spots.forEach((s, i) => { const h = 0.9 + c.rnd() * 0.16; tall.push(h)
-    m4.makeScale(0.44, 0.62 * h, 0.24).setPosition(s.x, s.y + 0.82 * h + 0.31 * h, s.z); body.setMatrixAt(i, m4); body.setColorAt(i, col.set(shirts[Math.floor(c.rnd() * shirts.length) % shirts.length]!).multiplyScalar(0.82 + c.rnd() * 0.3))
-    m4.makeScale(0.36, 0.82 * h, 0.2).setPosition(s.x, s.y + 0.41 * h, s.z); leg.setMatrixAt(i, m4)
-    m4.makeScale(0.2, 0.23, 0.21).setPosition(s.x, s.y + 1.57 * h, s.z); head.setMatrixAt(i, m4); head.setColorAt(i, col.set(i % 3 === 0 && s.face < 0 ? '#2a2420' : SKIN[i % SKIN.length]!)) })
+    m4.makeScale(0.46, 0.62 * h, 0.42).setPosition(s.x, s.y + 0.82 * h + 0.31 * h, s.z); body.setMatrixAt(i, m4); body.setColorAt(i, col.set(shirts[Math.floor(c.rnd() * shirts.length) % shirts.length]!).multiplyScalar(0.82 + c.rnd() * 0.3))
+    m4.makeScale(0.3, 0.82 * h, 0.18).setPosition(s.x, s.y + 0.41 * h, s.z); leg.setMatrixAt(i, m4)
+    m4.makeScale(0.23, 0.25, 0.24).setPosition(s.x, s.y + 1.58 * h, s.z); head.setMatrixAt(i, m4); head.setColorAt(i, col.set(s.face < 0 ? HAIR[Math.floor(c.rnd() * HAIR.length) % HAIR.length]! : SKIN[i % SKIN.length]!)) })
   for (const m of [body, leg, head]) { m.frustumCulled = false; scene.add(m) }
   void near
   return {people: n, update() { /* the song and the surge come with the match (next round) */ }}
