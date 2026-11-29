@@ -49,7 +49,8 @@ export function homePlan(door: {x: number; z: number}, walk: number): HomePlan {
     // the threshold reaches out over the pavement's edge so the street's floor and the hall's are one floor
     floor: [{x0: X0 - 0.2, x1: X0 + 0.9, z0: dz - 0.6, z1: dz + 0.6}, rooms.hall, rooms.living, rooms.kitchen, rooms.room],
     things,
-    spots: {table: {x: X1 + 3.4, z: dz + 1.1}, radio: {x: X1 + 1.1, z: dz + 1.9}, bed: {x: X1 + 2.6, z: dz - 5.6}, cupboard: {x: xh - 1.25, z: dz - 5.4}},
+    // (he stands at the table's open end: its long sides have the chairs)
+    spots: {table: {x: X1 + 4.75, z: dz - 0.05}, radio: {x: X1 + 1.1, z: dz + 1.9}, bed: {x: X1 + 2.6, z: dz - 5.6}, cupboard: {x: xh - 1.25, z: dz - 5.4}},
   }
 }
 
@@ -66,7 +67,17 @@ export function roomLens(p: HomePlan, room: RoomId, at: {x: number; z: number}, 
   const q = p.rooms[room], y = p.y + p.ceiling - 0.5, m = 0.3
   const corners = [[q.x0 + m, q.z0 + m], [q.x1 - m, q.z0 + m], [q.x1 - m, q.z1 - m], [q.x0 + m, q.z1 - m]] as const
   const d = corners.map(([x, z]) => Math.hypot(x - at.x, z - at.z))
-  let best = 0; for (let i = 1; i < 4; i++) if (d[i]! > d[best]!) best = i
-  const use = prev !== null && prev >= 0 && prev < 4 && d[prev]! > d[best]! - 1.5 ? prev : best
+  // a room is filmed from its hall side, looking toward its window (a lens in a window corner films a curtain); the hall from either end
+  const from = room === 'hall' ? [0, 1, 2, 3] : [1, 2]
+  let best = from[0]!; for (const i of from) if (d[i]! > d[best]!) best = i
+  const use = prev !== null && from.includes(prev) && d[prev]! > d[best]! - 1.5 ? prev : best
   return {x: corners[use]![0], y, z: corners[use]![1], fov: room === 'hall' ? 58 : 62, corner: use}
+}
+
+/** the things in the flat he can use, and how near he has to stand */
+export type HomeUse = 'cupboard' | 'table' | 'radio'
+export function homeUse(p: HomePlan, x: number, z: number): HomeUse | null {
+  if (roomAt(p, x, z) === null) return null
+  const near = (s: {x: number; z: number}, r: number) => Math.hypot(s.x - x, s.z - z) < r
+  return near(p.spots.cupboard, 1.1) ? 'cupboard' : near(p.spots.table, 1.2) ? 'table' : near(p.spots.radio, 1.1) ? 'radio' : null
 }

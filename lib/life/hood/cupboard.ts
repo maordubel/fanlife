@@ -21,7 +21,7 @@ export const FIRST_SHIRT_AGE = 7
 export type Hung = KitThing & {how: 'first' | 'bought'}
 export type OnRail = KitThing & {price: number; can: boolean}
 export type Kept = {id: string; nameKey: string; mission: string; age: number; year: number | null; lineKey: string; momentKey: string | null; film: FilmId | null; art: string | null}
-export type Stub = {mission: string; date: string; result: string; title: string; watch: boolean}
+export type Stub = {mission: string; date: string; result: string; title: string; watch: boolean; /** he cut this night's report from the paper the morning after (home.ts) */ clipped?: boolean}
 export type Cupboard = {rail: Hung[]; shop: OnRail[]; seasons: number; shelf: Kept[]; stubs: Stub[]; stickers: {n: number; all: number}; money: number; /** everything in it, counted: the number he is proud of */ total: number}
 
 export type KeepSource = {keep: string; mission: string; age: number}
@@ -46,7 +46,7 @@ export function cupboardOf(o: {things: HoodThings | null | undefined; born: numb
     return [{id: k, nameKey: `story.keep.${k}`, mission: s.mission, age: s.age, year: yearOf(o.born, s.age), lineKey: `story.m.${s.mission}.aftermath`, momentKey: m ? `story.moment.${s.mission}.${m}.after` : null, film: FILM_OF_KEEP[k] ?? null, art: k === 'shirt' ? first?.src ?? null : null}]
   })
   const all = o.things?.cards.length ?? 0, n = o.cards.filter(id => o.things?.cards.some(c => c.id === id)).length
-  return {rail, shop, seasons: Math.max(lived.length, rail.length), shelf, stubs: [...o.stubs], stickers: {n, all}, money: o.money, total: rail.length + shelf.filter(k => k.id !== 'shirt').length + o.stubs.length + n}
+  return {rail, shop, seasons: Math.max(lived.length, rail.length), shelf, stubs: [...o.stubs], stickers: {n, all}, money: o.money, total: rail.length + shelf.filter(k => k.id !== 'shirt').length + o.stubs.length + o.stubs.filter(s => s.clipped).length + n}
 }
 
 /** buying a shirt off the rail: the year joins what he owns and the money is spent; null when he cannot */
