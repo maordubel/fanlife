@@ -52,8 +52,8 @@ export function dressCourt(c: CourtCtx): {lights: THREE.PointLight[]} {
   const block = (r: Rect, floors: number, face: 'z-' | 'x+' | 'x-') => { const hex = PLASTER[Math.floor(rnd() * PLASTER.length)]!, H = floors * 3.05 + 0.6
     bx(hex, r, 0, H); bx('#b9b2a5', {x0: r.x0 - 0.12, x1: r.x1 + 0.12, z0: r.z0 - 0.12, z1: r.z1 + 0.12}, H, H + 0.22)
     const along = face === 'z-' ? r.x1 - r.x0 : r.z1 - r.z0, n = Math.max(2, Math.floor(along / 3.3))
-    for (let f = 0; f < floors; f++) for (let k = 0; k < n; k++) { const u = (k + 0.5) / n, yy = f * 3.05 + 0.9, lit = c.night && rnd() < 0.45
-      const win = lit ? '#e6b676' : '#39414d', shut = rnd() < 0.3 ? '#6f7c66' : win
+    for (let f = 0; f < floors; f++) for (let k = 0; k < n; k++) { const u = (k + 0.5) / n, yy = f * 3.05 + 0.9, lit = c.night && rnd() < 0.22
+      const win = lit ? '#b9805c' : '#39414d', shut = rnd() < 0.3 ? '#6f7c66' : win
       if (face === 'z-') { const x = r.x0 + along * u
         bx(shut, {x0: x - 0.62, x1: x + 0.62, z0: r.z0 - 0.03, z1: r.z0 + 0.02}, yy, yy + 1.9)
         if (f > 0) { bx('#c9c2b4', {x0: x - 1.05, x1: x + 1.05, z0: r.z0 - 1.05, z1: r.z0}, yy - 0.16, yy - 0.04); bx('#bdb5a6', {x0: x - 1.05, x1: x + 1.05, z0: r.z0 - 1.05, z1: r.z0 - 0.97}, yy - 0.04, yy + 0.78); for (const dx of [-1.05, 0.97]) bx('#bdb5a6', {x0: x + dx, x1: x + dx + 0.08, z0: r.z0 - 1.05, z1: r.z0}, yy - 0.04, yy + 0.78) }
