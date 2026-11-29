@@ -138,14 +138,26 @@ def burst_css(us: str, paper: str) -> str:
     return f'background:repeating-conic-gradient({us} 0deg 9deg,{paper} 9deg 18deg)'
 
 
+def is_dark(us: str) -> bool:
+    """A near-black club colour (Partizan, Juventus, Newcastle): a photograph multiplied over it prints black."""
+    h = us.lstrip('#')
+    if len(h) != 6:
+        return False
+    r, g, b = (int(h[i:i + 2], 16) for i in (0, 2, 4))
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b < 70
+
+
+def ground(us: str, paper: str) -> str:
+    """What a multiplied photograph is printed over: the club colour, or the paper for a dark club (29.11: Partizan's
+    album photographs and terrace printed as black rectangles)."""
+    return paper if is_dark(us) else us
+
+
 def disc_css(us: str, paper: str) -> str:
     """The sun behind a figure. A near-black club colour on paper reads as a hole, so a dark club gets a paper
-    sun ringed in its colour instead (Partizan, Juventus, Newcastle)."""
-    h = us.lstrip('#')
-    if len(h) == 6:
-        r, g, b = (int(h[i:i + 2], 16) for i in (0, 2, 4))
-        if 0.2126 * r + 0.7152 * g + 0.0722 * b < 70:
-            return f'background:{paper};border:18px solid {us};box-sizing:border-box'
+    sun ringed in its colour instead."""
+    if is_dark(us):
+        return f'background:{paper};border:18px solid {us};box-sizing:border-box'
     return f'background:{us}'
 
 
@@ -214,7 +226,7 @@ def scene(cid: str, s: dict, t: float, d: float, ink: str, us: str, paper: str) 
     html = f'<div class="prc" id="{cid}cam"><div class="prp" style="background-image:url({im("paper")})"></div>'
     tw = []
     if k == 'duotone':     # the terrace printed over the club's colour, a torn band of paper, the faithful pasted on
-        html += (f'<div class="prk" id="{cid}blk" style="left:-40px;top:-40px;width:2000px;height:1160px;background:{us}"></div>'
+        html += (f'<div class="prk" id="{cid}blk" style="left:-40px;top:-40px;width:2000px;height:1160px;background:{ground(us, paper)}"></div>'
                  f'<div class="prm" id="{cid}ph" style="left:-60px;top:-40px;width:2040px;height:1160px;background-image:url({im("crowd")})"></div>'
                  f'<div class="prtape" style="left:{X(-40, 900)}px;top:120px;width:900px;background:{paper};transform:rotate(-2deg)"></div>'
                  f'<div class="prph" id="{cid}p2" style="left:{X(1180, 620)}px;top:560px;width:620px;height:356px;background-image:url({im("faithful")})"></div>')
@@ -236,7 +248,7 @@ def scene(cid: str, s: dict, t: float, d: float, ink: str, us: str, paper: str) 
     elif k == 'album':     # the owner's photograph printed over the club's colour, taped to the sheet, a prop pasted beside it
         ph, pr = s.get('photo'), s.get('prop')
         html += (f'<div class="prk" id="{cid}blk" style="left:{X(0, 1060)}px;top:0;width:1060px;height:1080px;background:{us}"></div>'
-                 f'<div class="prk" id="{cid}fr" style="left:{X(110, 1040)}px;top:150px;width:1040px;height:694px;background:{us};'
+                 f'<div class="prk" id="{cid}fr" style="left:{X(110, 1040)}px;top:150px;width:1040px;height:694px;background:{ground(us, paper)};'
                  f'border:12px solid {paper};box-shadow:16px 18px 0 rgba(20,17,13,.5)">'
                  f'<div class="prm" style="left:0;top:0;width:100%;height:100%;background-image:url({im(ph)})"></div></div>'
                  f'<div class="prtape" style="left:{X(80, 300)}px;top:118px;width:300px;background:{paper};transform:rotate(-8deg)"></div>'
@@ -250,7 +262,7 @@ def scene(cid: str, s: dict, t: float, d: float, ink: str, us: str, paper: str) 
         tw += boil(f'#{cid}fig', t + 1.3, d - 1.3, rg, 0.6, 3)
         tw += boil(f'#{cid}fr', t + 0.7, d - 0.7, rg, 0.25, 1)
     else:                  # paste: a block of colour, the striker and the keeper pasted across the sheet
-        html += (f'<div class="prk" id="{cid}blk" style="left:{X(0, 860)}px;top:0;width:860px;height:1080px;background:{us}"></div>'
+        html += (f'<div class="prk" id="{cid}blk" style="left:{X(0, 860)}px;top:0;width:860px;height:1080px;background:{ground(us, paper)};border-inline:18px solid {us};box-sizing:border-box"></div>'
                  f'<div class="prm" style="left:{X(0, 860)}px;top:0;width:860px;height:1080px;background-image:url({im("paper")});opacity:.5"></div>'
                  f'<img class="prk" id="{cid}fig" src="{im("striker")}" style="left:{X(190, 620)}px;top:150px;width:620px;{"transform:scaleX(-1);" if False else ""}">'
                  f'<img class="prk" id="{cid}f2" src="{im("keeper")}" style="left:{X(1030, 760)}px;top:250px;width:760px">'
