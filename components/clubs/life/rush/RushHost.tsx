@@ -391,7 +391,7 @@ export function RushHost({spec, skin, locale, reduced, gateLabel, quality, cue, 
             <p className={css.brief}>{spec.brief}</p>
             {anchor ? (
               <div className={css.archive}><b>{w('brief.archive')}</b><span lang={anchor.locale} dir="auto">{anchor.title}</span></div>
-            ) : <p className={css.fine}>{w('brief.neutral')}</p>}
+            ) : level.place === 'flat' ? null : <p className={css.fine}>{w('brief.neutral')}</p>}
             <p className={css.fine}>{w(touch ? 'brief.controls.touch' : level.place === 'road' ? 'brief.controls.drive' : level.place === 'flat' ? (level.verb === 'sneak' ? 'brief.controls.keys.night' : level.searches.length ? 'brief.controls.keys.home' : 'brief.controls.keys.flat') : 'brief.controls.keys')}</p>
             <div className={css.actions}>
               <button type="button" ref={primary} className={`${css.btn} ${css.go} min-h-tap`} data-primary="true" onClick={() => begin(assist)} data-life="rush-go">{w('brief.go')}</button>

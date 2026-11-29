@@ -706,3 +706,5 @@
 .lgMapChips { flex-wrap: wrap; overflow-x: visible; scroll-snap-type: none; }
 /* the first-run tip sits under the HUD on a phone, not on the boy: he is the one thing the player must see */
 @media (max-width: 899px) { .lgCoach { inset-block-end: auto; inset-block-start: calc(150px + var(--lg-safe-t)); display: flex; align-items: center; gap: 10px; } .lgCoach p { flex: 1; } .lgCoach button { flex: none; } }
+/* inside the flat: RUSH's own picture over the whole street */
+.lgHome { position: absolute; inset: 0; z-index: 30; background: var(--lg-navy); }

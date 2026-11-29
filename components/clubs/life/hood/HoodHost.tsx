@@ -5,7 +5,9 @@
  * `rush-render/stage.ts` the picture. This file owns the input and wires them; every string comes from `lib/life/hood/words.ts`.
  * Nothing here ends the game: a device that cannot draw the street shows a card, nothing else is a fail state.
  */
-import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
+import {Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState} from 'react'
+import {homeCall, homePaid, homeSpec, type HomeCall} from '@/lib/life/hood/home'
+import type {MissionResult, MissionSpec} from '@/lib/life/rush/spec'
 import {hoodLevel, hoodSpec, type HoodClub} from '@/lib/life/hood/level'
 import {openStep, personNear, startHood, stepHood, type HoodEvent, type HoodRun} from '@/lib/life/hood/run'
 import {hoodWord, type HoodKey} from '@/lib/life/hood/words'
@@ -50,6 +52,9 @@ import {cardFound, cardsHeld, kitOfYear, yearOf, type CardThing} from '@/lib/lif
 import {LifeSound} from '../sound'
 import css from './hood.module.css'
 
+/** the flat is RUSH's own place: its host is fetched the first time he goes up */
+const RushHost = lazy(() => import('@/components/clubs/life/rush/RushHost').then(m => ({default: m.RushHost})))
+
 export type HoodHostProps = {club: HoodClub; /** the mark of the edition this page is served as (FAN LIFE's roundel; THE WORKER's badge only on Hapoel's own host: rule two-logos) */ mark?: string | null; seed?: number; time?: 'day' | 'night' | 'dusk'; /** the QA stand only: hold the street's clock at this minute of the day (the light does not move) */ clockAt?: number; quality?: Quality; reduced?: boolean; /** `classic` keeps the code-built figures (the skinned people are the default) */ people?: 'human' | 'classic'; /** the QA stand only: exposes the run as `window.__hood` and the shell as `window.__hoodShell` */ probe?: boolean; /** the QA stand only: start the story at this chapter (the director is walked on without the street) */ chapterAt?: string; /** `play`: skip the title and start roaming (the QA stand) */ start?: 'title' | 'play'}
 
 /** where the intro's camera subject stands on each beat: along the main street, mid-block, never on a crossing */
@@ -87,7 +92,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   const [shell, setShell] = useState<Shell>(initialShell)
   const [settings, setSettings] = useState<HoodSettings>(DEFAULT_SETTINGS)
   const [osReduced, setOsReduced] = useState(false), [touch, setTouch] = useState(false), [coarse, setCoarse] = useState(false)
-  const [cam, setCam] = useState<'chase' | 'eyes'>('chase'), [error, setError] = useState(false), [ready, setReady] = useState(false), [bootGone, setBootGone] = useState(false)
+  const [cam, setCam] = useState<'chase' | 'eyes'>('chase'), [error, setError] = useState(false), [ready, setReady] = useState(false), /** how many times the street's picture has been built: it is taken down while he is in the flat (two pictures at once lose one of them) and built again on a fresh canvas when he comes down */ [stageGen, setStageGen] = useState(0), [bootGone, setBootGone] = useState(false)
   const [sprintOn, setSprintOn] = useState(false), [ghost, setGhost] = useState(true), [stickAt, setStickAt] = useState<{x: number; y: number; dx: number; dy: number} | null>(null)
   const [jobState, setJobState] = useState<HoodRun['job']>('idle'), [objIx, setObjIx] = useState(-1)
   const [place, setPlace] = useState<string | null>(null), [nearId, setNearId] = useState<PersonId | null>(null)
@@ -219,6 +224,10 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
     const st = playRef.current.state, key = slipKey(st.week, st.day)
     return slipRef.current === key ? [] : slipOf(club.things?.quiz, yearOf(club.born, st.age), `${club.id}:${key}`)
   }, [club.things, club.born, club.id])
+  // the flat (home.ts): what is waiting inside today, read from the life; frozen while he is in there
+  const homeNow = useCallback((): HomeCall | null => { const st = playRef.current.state; return homeCall({age: st.age, week: st.week, day: st.day, matchday: st.day === 6, done: st.done, nights, flags: st.flags}) }, [nights])
+  const homeRef = useRef<{call: HomeCall; spec: MissionSpec} | null>(null)
+  const insideWas = useRef(false)
   const openTalk = useCallback((who: PersonId, key: string) => {
     // a step's own line is played as written; anything else a person says comes from the story (offers, ways, idle words)
     let script = key.startsWith('story.s.') ? talkScript(who, key, {job: 'active', giver: who, offerKey: ''}) : storyTalk(playRef.current, who)
@@ -230,14 +239,16 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       const line = streetLine({who: who as StreetWho, things: club.things, year: yearOf(club.born, st.age), have: cardsRef.current, lived, turn})
       // the kiosk is also a counter: the slip (three sourced questions for pocket money) and the rail (the cupboard)
       const counter = who === 'kiosk' && st.keeps.includes('shirt')
-      if (line || counter) {
-        saidRef.current = {'say:street': line ? hoodWord(line.key, line.vars) : hoodWord('hood.kiosk.hello')}
-        const choices: TalkChoice[] | undefined = counter ? [...(slipToday().length ? [{key: 'hood.kiosk.slip', to: null, effect: 'hood:slip' as const}] : []), {key: 'hood.kiosk.rail', to: null, effect: 'hood:rail' as const}, {key: 'hood.kiosk.on', to: script.start}] : undefined
+      // Dad stands at the door of the flat: when something is waiting inside, he is the way up
+      const up = who === 'dad' && !!homeNow()
+      if (line || counter || up) {
+        saidRef.current = {'say:street': line ? hoodWord(line.key, line.vars) : hoodWord(up ? 'hood.home.hello' : 'hood.kiosk.hello')}
+        const choices: TalkChoice[] | undefined = counter ? [...(slipToday().length ? [{key: 'hood.kiosk.slip', to: null, effect: 'hood:slip' as const}] : []), {key: 'hood.kiosk.rail', to: null, effect: 'hood:rail' as const}, {key: 'hood.kiosk.on', to: script.start}] : up ? [{key: 'hood.home.in', to: null, effect: 'hood:home' as const}, {key: 'hood.home.on', to: script.start}] : undefined
         script = {...script, start: 'street', nodes: {...script.nodes, street: {id: 'street', who, line: 'say:street', ...(choices ? {choices} : {next: script.start})}}}
       }
     }
     setTalk({script, id: script.start}); go({t: 'talk'})
-  }, [go, nights, club.things, club.born, slipToday])
+  }, [go, nights, club.things, club.born, slipToday, homeNow])
   const openScript = useCallback((script: TalkScript) => { setTalk({script, id: script.start}); go({t: 'talk'}) }, [go])
 
   /** the night under a mission, when the Fitter dated it (an archive row, printed as recorded) */
@@ -345,6 +356,13 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
     const s = choose(talk.script, talk.id, i)
     cue('choice')
     if (s.effect === 'hood:slip') { setTalk(null); go({t: 'open', to: 'slip'}); return }
+    if (s.effect === 'hood:home') {
+      const call = homeNow(), st = playRef.current.state
+      const sp = call ? homeSpec({id: club.id, name: club.skin.strings.club ?? club.id, city: club.town ?? '', gate: club.skin.strings.gate ?? club.skin.strings.ground ?? ''}, call, {age: st.age, key: `w${st.week}d${st.day}`}) : null
+      setTalk(null); go({t: 'talkEnd'})
+      if (call && sp) { homeRef.current = {call, spec: sp}; go({t: 'open', to: 'home'}) }
+      return
+    }
     if (s.effect === 'hood:rail') { setTalk(null); go({t: 'talkEnd'}); go({t: 'open', to: 'cupboard'}); return }
     const run = runRef.current!
     if (s.effect?.startsWith('story:feel:')) { const fe = feelEffect(feelRef.current, {run, sl, play: playRef.current}, s.effect); if (fe.play !== playRef.current) setPlay(fe.play); showNotes(fe.notes) }
@@ -425,24 +443,27 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   useEffect(() => { if (probe) { const win = window as unknown as {__hood?: unknown; __hoodShell?: unknown}; win.__hood = runRef.current; win.__hoodShell = {go, film: (id: FilmId) => playFilm(id, null), patch: (st: Partial<StoryPlay['state']>) => setPlay({...playRef.current, state: {...playRef.current.state, ...st}}), get screen() { return shellRef.current.screen }, openTalk, get story() { return playRef.current }, get giver() { return focusOf(playRef.current)?.giver ?? null }, nextBeat} } }, [probe, go, openTalk, nextBeat])
 
   /* the picture */
+  const inside = shell.screen === 'home', homeVisits = useRef(0)
+  if (inside && !insideWas.current) homeVisits.current++
+  insideWas.current = inside
   useEffect(() => {
     let alive = true
     const canvas = canvasRef.current
-    if (!canvas) return
+    if (!canvas || inside) return
     // the people are real skinned humans: the boy and his father are fetched before the picture is built (the rest arrive
     // behind them); a kit that cannot be had leaves the code-built figures, and nothing waits on a file for ever
     const humans = people === 'classic' ? Promise.resolve(false) : import('@/lib/life/rush-render/human/kit').then(k => k.preloadHumans(qualityEff === 'lite')).catch(() => false)
     Promise.all([import('@/lib/life/rush-render/stage'), humans]).then(([{createStage}, ok]) => {
       if (!alive) return
-      try { const mk = (q: Quality) => createStage({canvas, level, spec, skin: club.skin, quality: q, reduced: reducedEff, gateLabel: club.skin.strings.gate ?? club.skin.strings.ground ?? '', people: ok ? 'human' : 'classic'}); let st: Stage; try { st = mk(qualityEff) } catch (e) { if (qualityEff === 'lite') throw e; st = mk('lite') /* a device that cannot draw the full street draws the light one, never the error card */ } stageRef.current = st; st.resize(canvas.clientWidth || window.innerWidth, canvas.clientHeight || window.innerHeight); setReady(true) } catch { setError(true) }
+      try { const mk = (q: Quality) => createStage({canvas, level, spec, skin: club.skin, quality: q, reduced: reducedEff, gateLabel: club.skin.strings.gate ?? club.skin.strings.ground ?? '', people: ok ? 'human' : 'classic'}); let st: Stage; try { st = mk(qualityEff) } catch (e) { if (qualityEff === 'lite') throw e; st = mk('lite') /* a device that cannot draw the full street draws the light one, never the error card */ } stageRef.current = st; st.resize(canvas.clientWidth || window.innerWidth, canvas.clientHeight || window.innerHeight); setReady(true); setError(false); setStageGen(n => n + 1) } catch { setError(true) }
     }).catch(() => { if (alive) setError(true) })
     const onResize = () => stageRef.current?.resize(canvas.clientWidth || window.innerWidth, canvas.clientHeight || window.innerHeight)
     window.addEventListener('resize', onResize)
     return () => { alive = false; window.removeEventListener('resize', onResize); stageRef.current?.dispose(); stageRef.current = null }
-  }, [level, spec, club.skin, qualityEff, reducedEff, people])
+  }, [level, spec, club.skin, qualityEff, reducedEff, people, inside])
   // the player's body follows the story's age: a boy, a teenager, a man (time passing is seen, not only told)
   const age = play.state.age
-  useEffect(() => { if (ready) stageRef.current?.setAge(age) }, [ready, age])
+  useEffect(() => { if (ready) stageRef.current?.setAge(age) }, [ready, age, stageGen])
   // the story sets the hour: taking a mission moves the clock to the time of day it happens at (school in the morning,
   // the walk to the ground in the gold hour before kick-off); after that the street only keeps it running
   const hourOf = play.plan ? play.state.open?.id ?? null : null
@@ -680,6 +701,12 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   const slipFrozen = useRef<ReturnType<typeof slipToday>>([]), slipWas = useRef(false)
   if (shell.screen === 'slip' && !slipWas.current) slipFrozen.current = slipToday()
   slipWas.current = shell.screen === 'slip'
+  const onHomeDone = (r: MissionResult) => {
+    const h = homeRef.current, st = playRef.current.state
+    // a visit he walked out of before it began costs him nothing, not even the day
+    if (h && !r.skipped) { const paid = homePaid(h.call, r.outcome, {week: st.week, day: st.day}); setPlay({...playRef.current, state: {...st, money: st.money + paid.money, flags: {...st.flags, ...paid.flags}}}); if (paid.money > 0) cue('stamp-new') }
+    homeRef.current = null; go({t: 'back'}); window.setTimeout(persist, 0)
+  }
   const onSlipPaid = (pay: number) => {
     const st = playRef.current.state
     slipRef.current = slipKey(st.week, st.day)
@@ -733,7 +760,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
 
   return (
     <div className={css.lgRoot} style={{'--lg-brand': brand, '--lg-accent': accent, '--lg-on-accent': onAccent} as React.CSSProperties} role="application" aria-label={w('hood.brand')} data-life="hood" data-screen={screen} data-job={jobState} data-reduced={reducedEff}>
-      <canvas ref={canvasRef} className={css.lgCanvas} data-look={lookV} aria-hidden="true" />
+      <canvas key={homeVisits.current} ref={canvasRef} className={css.lgCanvas} data-look={lookV} aria-hidden="true" />
       <div className={css.lgVeil} data-v={screen === 'dialogue' ? 'talk' : lookV === 'title' ? 'title' : 'none'} />
       {/* a conversation is a scene: the frame closes to a film's shape while somebody speaks */}
       <div className={css.lgBars} data-on={screen === 'dialogue' || screen === 'cutscene'} aria-hidden="true"><i /><i /></div>
@@ -772,6 +799,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       {screen === 'film' && glass && <Film w={w} glass={glass} shirt={shirt ? {src: shirt.src, season: shirt.season} : null} crest={club.things?.crest ?? null} night={filmNight} onSkip={endFilm} />}
       {screen === 'cupboard' && <Cupboard w={w} c={cup} crest={club.things?.crest ?? null} art={id => workerProp(`keep:${id}`)} links={{album: '/album', kits: `${clubHref}/kit-archive`, archive: `${clubHref}/history`}} onBuy={onBuy} onFilm={id => playFilm(id, null)} onClose={() => go({t: 'back'})} onTab={to => go({t: 'open', to})} />}
       {screen === 'slip' && slipFrozen.current.length > 0 && <Slip w={w} slip={slipFrozen.current} triviaHref={`${clubHref}/play`} onPaid={onSlipPaid} onClose={() => go({t: 'back'})} />}
+      {screen === 'home' && homeRef.current && <div data-life="mission" className={css.lgHome}><Suspense fallback={null}><RushHost spec={homeRef.current.spec} skin={club.skin} locale="en" reduced={reducedEff} gateLabel={club.skin.strings.gate ?? club.skin.strings.ground ?? ''} quality={qualityEff} cue={cue} onDone={onHomeDone} /></Suspense></div>}
       {!bootGone && <Boot w={w} out={screen !== 'boot'} />}
       {error && <div className={css.lgErr}><section className={css.lgCard} role="alertdialog" aria-label={w('hood.boot.err')}><h2>{w('hood.brand')}</h2><p>{w('hood.err')}</p></section></div>}
     </div>
