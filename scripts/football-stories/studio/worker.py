@@ -375,6 +375,12 @@ def run_once(st: Studio, root: Path, log) -> bool:
     peek = os.environ.get('STORIES_PEEK', '').strip()
     got = st.call({'op': 'claim', 'editorial': True, **({'id': peek} if peek else {})})
     job = got.get('job')
+    if not job and peek:
+        # the other lane took the job both lanes peeked (29.11.2026: lane b said "No film waiting" with two films
+        # queued): take the next one instead — a fresh film has no checkpoints to restore
+        job = st.call({'op': 'claim', 'editorial': True}).get('job')
+        if job:
+            log(f'Lane: the peeked film went to the other lane — taking {job["id"]}')
     if not job:
         log('No film waiting.')
         return False

@@ -158,6 +158,8 @@ jobs:
           STORIES_PEEK: ${{ steps.peek.outputs.next }}
           KOKORO_DIR: /home/runner/models
           STORIES_WORKERS: '4'
+          # the master encode was 13 of a film's 40 minutes at 'medium' (29.11.2026); 'fast' at the same CRF looks the same on YouTube
+          STORIES_MASTER_PRESET: fast
           # the render farm (studio/hyperframes/farm.py): the page drawn side by side on free runners, joined here
           STORIES_FARM: ${{ vars.STORIES_FARM || '1' }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
