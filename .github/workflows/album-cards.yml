@@ -124,4 +124,4 @@ jobs:
           git config user.name "fanlife-album" && git config user.email "actions@users.noreply.github.com"
           git add public/album/stickers public/album/roster content/generated/album-stickers.json content/generated/album-roster.json .review
           git commit -qm "album: card faces pressed (${GITHUB_SHA::7})" || exit 0
-          git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "HEAD:refs/heads/claude/album-cards-out"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "HEAD:refs/heads/claude/album-cards-out"
