@@ -337,6 +337,17 @@ def _tally(assets: dict, field: str) -> dict:
     return out
 
 
+def _flat_run(times: list[float], share: float, every: float = 2.0) -> dict:
+    run, best, best_at, start, last = 0, 0, None, None, None
+    for t in times:
+        run = run + 1 if last is not None and abs(t - last - every) < 1e-6 else 1
+        start = t if run == 1 else start
+        if run > best:
+            best, best_at = run, start
+        last = t
+    return {'share': round(share, 3), 'run_s': round(best * every, 1), 'run_at': best_at, 'times': times}
+
+
 def experience(master: Path, plan: dict, job_dir: Path | None = None, intro_s: float = 0.0, shots: list[dict] | None = None,
                frames=None, extras: dict | None = None) -> dict:
     """The gate. → {'checks': [(name, ok, detail)], 'numbers', 'replan': {plan shot n: [reasons]}, 'enforced'}.
@@ -378,7 +389,15 @@ def experience(master: Path, plan: dict, job_dir: Path | None = None, intro_s: f
     checks.append(('experience · the stake', stake is not None,
                    f'a {stake["visual"]["type"]} card states it {max(0.0, stake["start"] - intro_s):.1f}s in' if stake else
                    f'no score, trailer card, headline or number is on screen in the first {STAKE_BY_S:.0f}s — the viewer is not told what is at stake'))
-    long_ = num['long_shots']
+    # the outro (the follow card and the end board) is a held card by design — the like, the subscribe, the site: a
+    # supporter reads it, it is not a slideshow (28.11.2026: the Celtic film failed 'shot length' and 'not a slide' on
+    # its own follow card alone)
+    outro = [(s['start'] - intro_s, s['start'] - intro_s + s['frames'] / FPS) for s in plan['shots']
+             if (s.get('visual') or {}).get('type') in ('follow', 'end')]
+    in_outro = lambda t: any(a - 0.5 <= t <= z + 0.5 for a, z in outro)  # noqa: E731
+    long_ = [x for x in num['long_shots'] if not (in_outro(x['at']) and in_outro(x['at'] + x['d']))]
+    if long_ and len(long_) != len(num['long_shots']):
+        num['longest_shot_s'], num['longest_shot_at'] = max((x['d'], x['at']) for x in long_)
     for x in long_:
         at(x['at'] + 0.1, 'long', x['d'] - 0.2)
     checks.append(('experience · shot length', not long_, f'longest shot {num["longest_shot_s"]}s at {num["longest_shot_at"]}s; {num["shots_per_minute"]} changes a minute'
@@ -446,6 +465,9 @@ def experience(master: Path, plan: dict, job_dir: Path | None = None, intro_s: f
     if enforced and master is not None and Path(master).exists() and frames is None:
         from . import sight as SG
         fl = SG.flat(Path(master))
+        if fl['share'] is not None and outro:
+            kept = [t for t in fl['times'] if not in_outro(t - intro_s)]
+            fl = {**fl, **_flat_run(kept, fl['share'] * (1 if not fl['times'] else len(kept) / len(fl['times'])))}
         if fl['share'] is not None:
             times = [t - intro_s for t in fl['times'] if t >= intro_s]
             num['flat'] = {'share': fl['share'], 'run_s': fl['run_s'], 'run_at': fl['run_at']}

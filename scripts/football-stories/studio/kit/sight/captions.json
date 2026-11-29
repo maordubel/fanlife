@@ -6637,6 +6637,20 @@
 ],
 "id": "beat:job-19324d9d-b95c-4388-a19b-062dd2002d03/aek-crest-full-1024-90672463d83f1e1c"
 },
+"7bd9f745ce378b5d": {
+"caption": "A montage of vintage football imagery including players, kits, boots, a ball in the net, and fans holding a scarf against a plain background.",
+"people": 5,
+"faces": true,
+"action": "playing football and cheering",
+"place": "abstract",
+"era": "1970s",
+"mood": "joy",
+"avoid": [
+"real match action",
+"modern stadium atmosphere"
+],
+"id": "beat:job-b1b95cfd-cc3b-4862-b945-913787c3b774/fanlife-football-stories-cutout-six-vintage-footba-e1e130c08465f1d4"
+},
 "7bf9d756d0def3d3": {
 "caption": "A man in a long coat and red scarf extends his arm outwards, viewed from behind.",
 "people": 1,
@@ -8771,6 +8785,19 @@
 "floodlit pitch"
 ],
 "id": "beat:job-cb5fda72-1548-41f4-99ad-47978b9f1ff9/bloomoldstand-ground-d8eda3145e065c91"
+},
+"a922667bf067fab4": {
+"caption": "The official club crest of FK Partizan Belgrade featuring a central red star and Cyrillic and Latin lettering inside a circular badge with two stars above.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "defiance",
+"text": "PARTIZAN FUDBALSKI KLUB ПАРТИЗАН",
+"avoid": [
+"live match photos",
+"players on the pitch"
+],
+"id": "beat:job-b1b95cfd-cc3b-4862-b945-913787c3b774/fk-partizan-belgrade-77bab0a47995e0cd"
 },
 "a99a033da9122173": {
 "caption": "A solid green square with small white text centered on it.",
