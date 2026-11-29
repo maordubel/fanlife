@@ -84,7 +84,7 @@ def render(project: Path, out: Path, fps: int, duration: float, log, quality: st
             log(f'Farm: the page did not upload ({st}) — drawing at home')
             return False
         st, _ = _req('POST', f'{API}/repos/{repo}/actions/workflows/{WORKFLOW}/dispatches', token, json.dumps({
-            'ref': os.environ.get('GITHUB_REF_NAME') or 'main',
+            'ref': os.environ.get('GITHUB_HEAD_REF') or os.environ.get('GITHUB_REF_NAME') or 'main',   # a PR's own branch, not 697/merge
             'inputs': {'release': str(rid), 'segments': json.dumps([[i, round(a, 4), round(z, 4)] for i, (a, z) in enumerate(segs)]),
                        'fps': str(fps), 'quality': quality}}).encode())
         if st != 204:
@@ -162,6 +162,50 @@ def segment(project: Path, out: Path, start: float, end: float, fps: int, qualit
     log(f'Segment {start:.2f}–{end:.2f}s drawn in {(time.time() - t0) / 60:.1f} min')
 
 
+TEST_PAGE = """<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;width:1920px;height:1080px;background:#123}
+#b{position:absolute;width:200px;height:200px;background:#e33;top:440px;left:0}</style></head><body>
+<div id="root" data-composition-id="main" data-width="1920" data-height="1080" data-duration="DUR" data-fps="25">
+<div id="b" class="clip" data-start="0" data-duration="DUR"></div></div><script src="gsap.min.js"></script>
+<script>window.__timelines=window.__timelines||{};const tl=gsap.timeline({paused:true});
+tl.to('#b',{x:1700,duration:DUR,ease:'none'});window.__timelines['main']=tl;</script></body></html>"""
+
+
+def selftest(log=print) -> None:
+    """End to end on the runners: a moving box, drawn by the farm and at home; the joined film must match frame for frame."""
+    import shutil
+    import tempfile
+    from .build import HERE
+    from .render import hf_render
+    dur = 12.0
+    root = Path(tempfile.mkdtemp())
+    proj = root / 'proj'
+    proj.mkdir()
+    (proj / 'index.html').write_text(TEST_PAGE.replace('DUR', str(int(dur))))
+    shutil.copyfile(HERE / 'node_modules' / 'gsap' / 'dist' / 'gsap.min.js', proj / 'gsap.min.js')
+    global MIN_FILM_S, SEG_S
+    MIN_FILM_S, SEG_S = 0.0, 4.0
+    farmed = root / 'farm.mp4'
+    if not render(proj, farmed, 25, dur, log):
+        raise SystemExit('the farm did not draw the test page')
+    home = root / 'home.mp4'
+    hf_render(proj, home, 25, log)
+    def xs(p: Path) -> list[float]:
+        r = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(p), '-vf', 'scale=192:108', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'],
+                           capture_output=True, check=True).stdout
+        n, out = len(r) // (192 * 108 * 3), []
+        for f in range(n):
+            d = r[f * 192 * 108 * 3:(f + 1) * 192 * 108 * 3]
+            red = [(i // 3) % 192 for i in range(0, len(d), 3) if d[i] > 180 and d[i + 1] < 100]
+            out.append(round(sum(red) / len(red), 1) if red else -1)
+        return out
+    a, b = xs(farmed), xs(home)
+    log(f'Farm self-test: {len(a)} frames farmed, {len(b)} at home; first difference at '
+        f'{next((i for i, (x, y) in enumerate(zip(a, b)) if abs(x - y) > 0.6), None)}')
+    if len(a) != len(b) or any(abs(x - y) > 0.6 for x, y in zip(a, b)):
+        raise SystemExit('the farmed film differs from the film drawn at home')
+    log('Farm self-test: identical, frame for frame')
+
+
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest='cmd', required=True)
@@ -172,5 +216,9 @@ if __name__ == '__main__':
     s.add_argument('--end', type=float, required=True)
     s.add_argument('--fps', type=int, default=25)
     s.add_argument('--quality', default='standard')
+    sub.add_parser('selftest')
     a = ap.parse_args()
+    if a.cmd == 'selftest':
+        selftest()
+        raise SystemExit(0)
     segment(Path(a.project), Path(a.out), a.start, a.end, a.fps, a.quality)
