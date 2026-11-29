@@ -46,9 +46,17 @@ describe('LIFE · film moments (lib/life/hood/film.ts)', () => {
     expect([...new Set(frames('first-shirt').map(f => f.insert).filter(Boolean))]).toEqual(['shirt'])
     expect([...new Set(frames('with-dad').map(f => f.insert).filter(Boolean))]).toEqual(['night'])
   })
+  it('takes the gate again at sixteen from where the eight-year-old stood, a head higher', () => {
+    const boy = frames('with-dad').filter(f => f.shot === 2).pop()!, lad = frames('same-step').filter(f => f.shot === 0)
+    for (const k of ['x', 'y', 'z', 'fov'] as const) expect(lad[0]!.cam[k], k).toBeCloseTo(boy.cam[k], 1)
+    expect(lad[lad.length - 1]!.cam.y).toBeGreaterThan(boy.cam.y + 0.6)
+    // Dad walks on; the boy is the one who stays
+    const end = frames('same-step').pop()!, dad = end.cast.find(c => c.who === 'dad')!
+    expect(Math.hypot(dad.x - end.hero.x, dad.z - end.hero.z)).toBeGreaterThan(3)
+  })
   it('follows a real chapter, with its giver in it, and is the memory of the thing that chapter leaves', () => {
     for (const id of FILM_IDS) {
-      const m = missionById(Object.entries({'first-shirt': 'six-short', 'with-dad': 'the-way-in'}).find(([k]) => k === id)![1])!
+      const m = missionById(Object.entries({'first-shirt': 'six-short', 'with-dad': 'the-way-in', 'same-step': 'the-same-step'}).find(([k]) => k === id)![1])!
       expect(filmAfter(m.id)).toBe(id)
       expect(m.giver).toBe(filmWith(id))
       const keep = Object.entries(FILM_OF_KEEP).find(([, f]) => f === id)![0]

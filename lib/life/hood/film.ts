@@ -10,7 +10,7 @@
  * What a film may say: nothing about the club that the archive does not hold. The shirt on the glass is the kit
  * archive's own; the night is printed as recorded or not at all. The words are the family's, never a fact.
  */
-export type FilmId = 'first-shirt' | 'with-dad' | 'cold-open'
+export type FilmId = 'first-shirt' | 'with-dad' | 'same-step' | 'cold-open'
 export type FilmMood = 'neutral' | 'warm' | 'smile' | 'laugh' | 'proud' | 'surprised'
 export type FilmPose = {speed?: number; mood?: FilmMood; joy?: number; lookDown?: number; celebrate?: boolean; gesture?: 'give' | 'thumb' | 'shoulder' | 'shrug' | 'wave' | null; /** his hand goes to the boy: chest (handing over) or shoulder */ reach?: 'chest' | 'shoulder' | null; bend?: number}
 export type FilmActor = {x: number; z: number; /** the way he faces, radians (atan2(dx, dz)) */ face: number; pose: FilmPose}
@@ -74,6 +74,28 @@ const WITH_DAD: Film = {
 }
 
 /**
+ * The same gate, eight years on (the-same-step, sixteen). The first shot is `with-dad`'s third shot taken again from the
+ * height he has grown to: the player is meant to recognise the picture before a word says so. Then Dad walks on to his
+ * own gate and the boy is the one left standing, seeing over the coats.
+ */
+const SAME_STEP: Film = {
+  with: 'dad', after: 'the-same-step',
+  shots: [
+    // the ground from where he stands now: the same frame as at eight, a head higher
+    {dur: 3.8, cue: 'crowd', caption: 'film.same-step.1', at: (k, g) => { const p = g.H, dad = add(p, g.r, 0.58), f = face({x: 0, z: 0}, g.u), e = ease(Math.min(1, k * 1.5))
+      // it opens on the boy's own frame and rises past Dad's shoulder to the side he no longer hides
+      return {cam: cam(add(add(p, g.u, mix(-1.5, -2.1, e)), g.r, mix(0.3, -0.6, e)), mix(0.6, 1.5, e), add(add(p, g.u, 10), g.r, mix(0, -0.6, e)), mix(6.5, 4.6, e), mix(56, 50, e)), hero: {...p, face: f, pose: {mood: 'smile', lookDown: -0.2}}, other: {...dad, face: f, pose: {mood: 'warm'}}} }},
+    // Dad goes on to his gate: his back, from over the boy's shoulder
+    {dur: 4.2, cue: 'swell', caption: 'film.same-step.2', at: (k, g) => { const p = g.H, dad = add(add(p, g.r, 0.58), g.u, ease(k) * 4.2), f = face({x: 0, z: 0}, g.u)
+      return {cam: cam(add(add(p, g.u, -2.7), g.r, -0.75), 1.62, add(dad, g.u, 1), 1.25, g.tall ? 46 : 38), hero: {...p, face: f, pose: {mood: 'proud', lookDown: 0}}, other: {...dad, face: f, pose: {speed: 1, mood: 'warm'}}} }},
+    // he turns once at the gate; the night on the glass, as recorded
+    {dur: 3.6, insert: 'night', at: (k, g) => { const p = g.H, dad = add(add(p, g.r, 0.58), g.u, 4.2)
+      // on the road's own line, between them: a lens out to the side stood inside a stall
+      return {cam: cam(add(add(p, g.u, mix(1.6, 2.0, ease(k))), g.r, 0.1), 1.5, dad, 1.42, g.tall ? 40 : 32), hero: {...p, face: face(p, dad), pose: {mood: 'proud', gesture: 'wave', joy: 0.8}}, other: {...dad, face: face(dad, p), pose: {mood: 'proud', gesture: 'thumb'}}} }},
+  ],
+}
+
+/**
  * The picture under the cold open's two lines (`COLD_OPEN`, 2.6 s a line): Dad on his step with the radio, then the boy
  * who is about to be called. Nobody is moved: each stands where the street has him. It has no lines of its own.
  */
@@ -87,7 +109,7 @@ const COLD_OPEN_FILM: Film = {
   ],
 }
 
-export const FILMS: Readonly<Record<FilmId, Film>> = {'first-shirt': FIRST_SHIRT, 'with-dad': WITH_DAD, 'cold-open': COLD_OPEN_FILM}
+export const FILMS: Readonly<Record<FilmId, Film>> = {'first-shirt': FIRST_SHIRT, 'with-dad': WITH_DAD, 'same-step': SAME_STEP, 'cold-open': COLD_OPEN_FILM}
 export const FILM_IDS = Object.keys(FILMS) as FilmId[]
 /** the films that are moments of their own (a chapter's last step); the cold open's picture is not one */
 export const MOMENT_FILMS = FILM_IDS.filter(id => FILMS[id].after !== null)
@@ -95,7 +117,7 @@ export const MOMENT_FILMS = FILM_IDS.filter(id => FILMS[id].after !== null)
 /** the film that follows this mission's last step, if it has one */
 export const filmAfter = (mission: string): FilmId | null => FILM_IDS.find(id => FILMS[id].after === mission) ?? null
 /** the thing kept in the cupboard that this film is the memory of */
-export const FILM_OF_KEEP: Readonly<Record<string, FilmId>> = {shirt: 'first-shirt', ticket: 'with-dad'}
+export const FILM_OF_KEEP: Readonly<Record<string, FilmId>> = {shirt: 'first-shirt', ticket: 'with-dad', 'flask-cup': 'same-step'}
 export const filmWith = (id: FilmId): string => FILMS[id].with
 export const filmLength = (id: FilmId): number => FILMS[id].shots.reduce((n, s) => n + s.dur, 0)
 /** the sounds of a film, by the second each one opens at */

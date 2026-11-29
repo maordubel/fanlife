@@ -29,6 +29,7 @@ const EN = {
   'hood.film.skip': 'Skip', 'hood.film.shirt': '{season} · home', 'hood.film.recorded': 'As recorded',
   'film.first-shirt.1': '“Arms up. There. It will fit you by Christmas.”', 'film.first-shirt.2': 'He did not take it off for a week.',
   'film.with-dad.1': '“Stay close. At the gate you hold my hand.”', 'film.with-dad.2': '“Now you know the way.”',
+  'film.same-step.1': 'The same step. He sees over the coats now.', 'film.same-step.2': '“Go on. I know my way.”',
   'hood.cup.tab': 'Cupboard', 'hood.tab.map': 'Map', 'hood.tab.bag': 'Bag', 'hood.pause.cupboard': 'The cupboard', 'hood.cup.kicker': 'What a life kept', 'hood.cup.title': 'The cupboard', 'hood.cup.pride': 'things kept', 'hood.cup.money': 'Pocket money · {n}',
   'hood.cup.rail': 'The rail', 'hood.cup.rail.count': '{n} of {all} seasons', 'hood.cup.rail.none': 'An empty rail. The kiosk has the first one in the window.', 'hood.cup.first': 'The first one', 'hood.cup.bought': 'Off the kiosk rail',
   'hood.cup.buy': 'Buy · {n}', 'hood.cup.short': '{n} short', 'hood.cup.slip.hint': 'Short? The kiosk keeps a slip: three questions about the club, money for each one you know.', 'hood.cup.kits': 'Kit archive',

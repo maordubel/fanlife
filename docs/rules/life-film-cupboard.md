@@ -13,3 +13,9 @@ Owner, 28.11.2026: real moving scenes at the moments that matter (the first shir
 9. **A line called from down the street is a medium shot of whoever speaks** (`farT` in `stage.ts`): the lens stands on the boy's side of the speaker, the speaker stays on his step, and it is never the reverse shot (the boy is not there to be looked at). The first line of the game is Dad's face, not a figure eight metres off.
 10. **Game marks are not in pictures of people.** The objective's light column, a mission thing's light shaft and the giver's marker are hidden in a film and across a conversation's lens. A speaker with no painted face gets no stand-in doll on the card: the person in the picture is the portrait.
 
+
+## The same gate, at three ages (29.11.2026)
+
+11. The gate is one picture taken again as he grows. `same-step` (after `the-same-step`, sixteen) opens on the exact frame `with-dad` ended on at eight and rises a head higher; then Dad walks on to his own gate and the boy is the one who stays. The player recognises the picture before a word says so. Its keepsake (the flask cup) replays it from the cupboard.
+12. A film lens stays on the road's own line between the two people. A lens out to the side stood inside a stall.
+13. Still to make: the third age (a child pulls his sleeve; the lens stays at the adult's height until he bends). It needs a child's body in the street, which the hood does not have yet.
