@@ -11,6 +11,8 @@ import {nextStep,related} from '@/lib/clubs/archive-model'
 import {playerNumber} from '@/lib/people/number'
 import type {ArchiveWire} from '@/lib/clubs/entities'
 import {dayMonth,type CardCtx} from './ArchiveCards'
+import {WhyHere} from './WhyHere'
+import {rememberArchivePlace} from './returnPlace'
 import css from './archive.module.css'
 
 const SHOW=4
@@ -70,6 +72,7 @@ export function ArchiveSheetBody({entry:e,entries,byId,seen,ctx,club,clubName,lo
    <h3>{t('ar.sheet.sources')}</h3>
    {e.sources.length?<ul>{e.sources.map(id=>{const s=sources[id];return <li key={id}>{s?.[1]?<a className={css.src} href={s[1]} target="_blank" rel="noreferrer">{copy.source}: <bdi>{s[0]}</bdi> ↗</a>:<span className={css.src}>{copy.source}: <bdi>{s?.[0]||id}</bdi></span>}</li>})}</ul>:<p className={css.fine}>{t('ar.sheet.noSources')}</p>}
   </section>
+  <WhyHere club={club} entry={e.id} t={t} onOpen={onOpen} remember={()=>rememberArchivePlace(club)}/>
   <div className={css.actions}>
    {!isPlayer&&<BeenThere club={club} id={e.id} label={e.title} on={e.on||(e.year?String(e.year):null)} copy={{mark:copy.beenMark,marked:copy.beenMarked,hint:copy.beenHint}}/>}
    <button type="button" className={`${css.tool} min-h-tap`} aria-pressed={saved} onClick={()=>{onToggleSave(e.id)}}>{saved?t('ar.sheet.saved'):t('ar.sheet.save')}</button>
@@ -93,10 +96,10 @@ export function ArchiveSheetBody({entry:e,entries,byId,seen,ctx,club,clubName,lo
    {deeper?<button type="button" className={`${css.tool} ${css.primary}`} onClick={()=>onOpen(deeper.id)}>{t('ar.sheet.deeper')} <span aria-hidden="true" className={css.arrow}>→</span></button>
     :<p className={css.fine} role="status" data-testid="archive-thread-end">{t('ar.sheet.endThread')}</p>}
   </div>
-  {isPlayer&&links.profiles?.[e.id]&&<p className={css.gateLinks}><Link className={`${css.tool} ${css.primary} min-h-tap`} href={`/players/${links.profiles[e.id]}`}>{t('ar.sheet.profile')} <small className="tabular-nums">· ID {playerNumber(links.profiles[e.id])}</small> <span aria-hidden="true" className={css.arrow}>→</span></Link></p>}
+  {isPlayer&&links.profiles?.[e.id]&&<p className={css.gateLinks}><Link className={`${css.tool} ${css.primary} min-h-tap`} href={`/players/${links.profiles[e.id]}`} onClick={()=>rememberArchivePlace(club)}>{t('ar.sheet.profile')} <small className="tabular-nums">· ID {playerNumber(links.profiles[e.id])}</small> <span aria-hidden="true" className={css.arrow}>→</span></Link></p>}
   {(links.xi&&isPlayer||links.derby&&e.refs.some(r=>r.kind==='rival'))&&<nav className={css.gateLinks} aria-label={t('ar.link.more')}>
-   {links.xi&&isPlayer&&<Link className={`${css.tool} min-h-tap`} href={links.xi}>{t('ar.link.xi')} ↗</Link>}
-   {links.derby&&e.refs.some(r=>r.kind==='rival')&&<Link className={`${css.tool} min-h-tap`} href={links.derby}>{t('ar.link.derby')} ↗</Link>}
+   {links.xi&&isPlayer&&<Link className={`${css.tool} min-h-tap`} href={links.xi} onClick={()=>rememberArchivePlace(club)}>{t('ar.link.xi')} ↗</Link>}
+   {links.derby&&e.refs.some(r=>r.kind==='rival')&&<Link className={`${css.tool} min-h-tap`} href={links.derby} onClick={()=>rememberArchivePlace(club)}>{t('ar.link.derby')} ↗</Link>}
   </nav>}
  </div>
 }

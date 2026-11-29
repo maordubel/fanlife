@@ -80,3 +80,11 @@ the index file.
 The daily backfill rebuilds the index with the People Registry and the head-to-head ledger. After a manual wave, run
 `npm run archive:index` and commit the file with the wave. A record id never changes when a name does; a merge keeps the old
 id resolving (People Registry).
+
+## On the archive page (29.11.2026)
+
+Every entry sheet asks `/api/archive/why?club=&entry=` (`lib/archive-index/why.ts`) and shows **Why they are here**: the
+documentation level, the home shirt of that season (said as the season's shirt, never "worn"), the men of the season with
+each reason, and only the doors the level and the open gates allow (rebuild the goal, the shirt in the collection). A player
+sheet shows the seasons on record with the reason for each. Leaving through a door remembers the place in the scroll
+(`returnPlace.ts`); coming back lands on the same entry and the same place.

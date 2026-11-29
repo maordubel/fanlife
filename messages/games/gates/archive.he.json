@@ -143,5 +143,19 @@
  "ar.ix.players": "{n} שחקנים בתיק, לפי שם משפחה",
  "ar.ix.letters": "אות שם המשפחה",
  "ar.ix.letterAria": "{l}: {n} שחקנים",
- "ar.ix.key": "P משחקים · W ניצחונות · D תיקו · L הפסדים"
+ "ar.ix.key": "P משחקים · W ניצחונות · D תיקו · L הפסדים",
+ "ar.why.title": "למה הם כאן",
+ "ar.why.season": "סגל {season} בתיעוד",
+ "ar.why.more": "עוד {n} שחקנים מאותה עונה",
+ "ar.why.kit": "חולצת אותה עונה",
+ "ar.why.kitNote": "חולצת הבית של המועדון ב־{season}. הארכיון לא מתעד איזו חולצה נלבשה בערב עצמו.",
+ "ar.why.playerSeasons": "עונות בתיעוד",
+ "ar.why.level.result": "מתועד: התוצאה",
+ "ar.why.level.scorers": "מתועד: התוצאה והכובשים",
+ "ar.why.level.minutes": "מתועד: הכובשים והדקות",
+ "ar.why.level.events": "מתועד: סדר האירועים",
+ "ar.why.level.rebuild": "מתועד: מספיק כדי לשחזר את השער",
+ "ar.why.door.goal": "שחזר את השער",
+ "ar.why.door.kits": "לחולצה באוסף",
+ "ar.why.loading": "מחבר את הארכיון…"
 }
