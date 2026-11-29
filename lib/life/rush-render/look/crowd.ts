@@ -14,6 +14,7 @@ import {loadLod, type CastId, type CharAsset} from '../human/kit'
 
 export type CrowdCtx = {
   scene: THREE.Scene; level: Level; skin: VoxelSkin; lite: boolean; rnd: () => number
+  /** the height of the ground at a point (a pavement is a slab above the road): people stand on it */ groundAt?: (x: number, z: number) => number
   keep: <T extends {dispose(): void}>(x: T) => T; allowed: (l: readonly string[]) => string[]
   figOf: (o: FigureOptions) => THREE.Group
   /** the skinned people are in: the far crowd becomes their own far bodies (`cast/<id>-lod1.glb`), so the street has one
@@ -57,7 +58,7 @@ function bakeLod(a: CharAsset, clip: string, at: number): {geo: THREE.BufferGeom
   mixer.stopAllAction(); mixer.uncacheRoot(model); m.skeleton.dispose()
   return {geo, map}
 }
-type P = {x: number; z: number; yaw: number; v: number; k: number; ph: number; sc: number; walk: boolean; d: number; col: THREE.Color; i: number; hum: boolean; tier: 0 | 1 | 2}
+type P = {x: number; z: number; yaw: number; v: number; k: number; ph: number; sc: number; walk: boolean; d: number; col: THREE.Color; i: number; hum: boolean; tier: 0 | 1 | 2; /** the ground's height under him, and where it was read (stage.ts, `standOn`) */ gy: number; gx: number; gz: number}
 /** somebody near enough to be a person: the stage draws him as a skinned human and says whether it did */
 export type CrowdNear = (i: number, x: number, z: number, yaw: number, v: number, sc: number, col: THREE.Color) => boolean
 
@@ -116,7 +117,7 @@ export function dressCrowd(x: CrowdCtx) {
   for (let i = 0; i < total; i++) {
     const near = i < total * 0.55, z = near ? -14 - rnd() * 90 : -90 - Math.pow(rnd(), 0.7) * (-G - 100), walk = rnd() < 0.3
     const lane = rnd(), px = lane < 0.5 ? (rnd() < 0.5 ? -1 : 1) * (7.4 + rnd() * 2.8) : (rnd() - 0.5) * 12
-    people.push({x: px, z: Math.max(G + 14, z), yaw: walk ? Math.PI : rnd() * 6.28, v: walk ? 0.9 + rnd() * 0.8 : 0, k: 0, ph: rnd() * 6, sc: 0.94 + rnd() * 0.14, walk, d: rnd() * 3, col: new THREE.Color(shirts[Math.floor(rnd() * shirts.length)]!), i, hum: false, tier: 0})
+    people.push({x: px, z: Math.max(G + 14, z), yaw: walk ? Math.PI : rnd() * 6.28, v: walk ? 0.9 + rnd() * 0.8 : 0, k: 0, ph: rnd() * 6, sc: 0.94 + rnd() * 0.14, walk, d: rnd() * 3, col: new THREE.Color(shirts[Math.floor(rnd() * shirts.length)]!), i, gy: 0, gx: 1e9, gz: 1e9, hum: false, tier: 0})
   }
   // walkers use the walking builds, the rest the standing ones
   const wk = [...new Set(variants.filter(v => v.walk).map(v => v.grp))], st = [...new Set(variants.filter(v => !v.walk).map(v => v.grp))]
@@ -180,12 +181,13 @@ export function dressCrowd(x: CrowdCtx) {
       const ex = eye?.x ?? sim.x, ez = eye?.z ?? sim.z, far2 = (eye?.far ?? 400) ** 2
       let fn = 0, farDirty = false
       for (const p of people) { if (p.walk) { p.z -= p.v * dt; p.d += p.v * dt; if (p.z < G + 12) p.z = L - 6 - rnd() * 20 }
+        if (x.groundAt && Math.abs(p.gx - p.x) + Math.abs(p.gz - p.z) > 0.3) { p.gx = p.x; p.gz = p.z; p.gy = x.groundAt(p.x, p.z) }
         const dx = p.x - sim.x, dz = p.z - sim.z; p.hum = !!near && dx * dx + dz * dz < 121 && near(p.i, Math.abs(dz) < 1.8 && Math.abs(dx) < 1.3 ? sim.x + (dx >= 0 ? 1.3 : -1.3) : p.x, p.z, p.yaw, p.v, p.sc, p.col)
         // 0 = not drawn, 1 = his own body, 2 = the far body
         const cx = p.x - ex, cz = p.z - ez, d2 = cx * cx + cz * cz
         p.tier = p.hum || d2 > far2 || (eye && cx * eye.fx + cz * eye.fz < -4) ? 0 : d2 < MID2 ? 1 : 2
         if (p.tier === 2) {
-          q.setFromEuler(e.set(0, p.yaw, 0)); far.setMatrixAt(fn, m4.compose(p3.set(p.x, p.walk ? Math.abs(Math.sin(p.d * 2.2)) * 0.03 : 0, p.z), q, s3.set(p.sc, p.sc, p.sc)))
+          q.setFromEuler(e.set(0, p.yaw, 0)); far.setMatrixAt(fn, m4.compose(p3.set(p.x, p.gy + (p.walk ? Math.abs(Math.sin(p.d * 2.2)) * 0.03 : 0), p.z), q, s3.set(p.sc, p.sc, p.sc)))
           if (farOwner[fn] !== p.i) { farOwner[fn] = p.i; far.setColorAt(fn, p.col); farDirty = true }
           fn++
         } }
@@ -198,7 +200,7 @@ export function dressCrowd(x: CrowdCtx) {
           let px = p.x; const dx = px - sim.x, dz = p.z - sim.z
           if (Math.abs(dz) < 1.8 && Math.abs(dx) < 1.3) px = sim.x + (dx >= 0 ? 1.3 : -1.3)
           const bob = p.walk ? 0 : Math.sin(t * 2 + p.ph) * 0.006
-          q.setFromEuler(e.set(0, p.yaw, p.walk ? 0 : Math.sin(t * 0.5 + p.ph) * 0.012)); im.setMatrixAt(n, m4.compose(p3.set(px, bob, p.z), q, s3.set(p.sc, p.sc, p.sc)))
+          q.setFromEuler(e.set(0, p.yaw, p.walk ? 0 : Math.sin(t * 0.5 + p.ph) * 0.012)); im.setMatrixAt(n, m4.compose(p3.set(px, p.gy + bob, p.z), q, s3.set(p.sc, p.sc, p.sc)))
           if (own[n] !== p.i) { own[n] = p.i; im.setColorAt(n, p.col); dirty = true }
           n++
         }

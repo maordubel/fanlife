@@ -22,6 +22,7 @@ export type HoodDress = {
 export type HoodCtx = {
   scene: THREE.Scene; keep: <T extends {dispose(): void}>(x: T) => T; level: Level; skin: VoxelSkin; night: boolean; lite?: boolean
   banned: (hex: string) => boolean; tint: THREE.Color
+  /** the door and kiosk lamps go in here, so the day can turn them down (look/daylight.ts): by day they burned the pavement white */ lights?: THREE.PointLight[]
   person: (l: Look, id?: string) => THREE.Group
   sign: (text: string, bg: string, fg: string, w?: number, h?: number) => THREE.Texture
 }
@@ -48,7 +49,7 @@ export function dressHood(x: HoodCtx): HoodDress {
     fan.rotation.y = Math.PI / 2
     const pl = mesh(keep(new THREE.PlaneGeometry(0.4, 0.28)), keep(new THREE.MeshBasicMaterial({map: marks('#1b1e26', '#f3efe6', 128, 96), toneMapped: false})), d.x + 0.12, 1.8, d.z + 1.1)
     pl.rotation.y = Math.PI / 2
-    if (night && !x.lite) { const l = new THREE.PointLight('#ffd6a8', 18, 9, 1.6); l.position.set(d.x + 1.6, 2.4, d.z); add(l) } }
+    if (night && !x.lite) { const l = new THREE.PointLight('#ffd6a8', 7, 9, 1.6); l.position.set(d.x + 1.6, 2.4, d.z); add(l); x.lights?.push(l) } }
 
   /* the kiosk stall (a periptero is already there in Athens) */
   if (skin.town !== 'ath') { const k = hood.kiosk
@@ -56,7 +57,7 @@ export function dressHood(x: HoodCtx): HoodDress {
     mesh(box, std('#e9e4da'), k.x, 2.5, k.z, 2.3, 0.18, 3.1)
     const shelf = mesh(keep(new THREE.PlaneGeometry(2.4, 1.5)), keep(new THREE.MeshBasicMaterial({color: new THREE.Color('#ffcf9e').multiplyScalar(night ? 1.1 : 0.7), toneMapped: false})), k.x + 0.92, 1.25, k.z); shelf.rotation.y = Math.PI / 2
     const sg = mesh(keep(new THREE.PlaneGeometry(2.6, 0.6)), keep(new THREE.MeshBasicMaterial({map: marks('#1b1e26', '#f3efe6'), toneMapped: false})), k.x + 0.95, 2.85, k.z); sg.rotation.y = Math.PI / 2
-    if (night && !x.lite) { const l = new THREE.PointLight('#ffd6a8', 22, 8, 1.6); l.position.set(k.x + 1.8, 1.8, k.z); add(l) } }
+    if (night && !x.lite) { const l = new THREE.PointLight('#ffd6a8', 7.5, 8, 1.6) /* was 22: a lamp at head height burned the pavement and whatever stood under it white */; l.position.set(k.x + 1.8, 1.8, k.z); add(l); x.lights?.push(l) } }
 
   /* the school gate: two piers, an arch with the word over it, railings along the wall */
   { const s = hood.school, zf = s.z + 0.2
@@ -110,7 +111,7 @@ export function dressHood(x: HoodCtx): HoodDress {
         const mx = wx - q.ox, mz = wz - q.oz, md = Math.hypot(mx, mz), stepLen = Math.min(md, 1.25 * dt)
         if (md > 0.001) { q.ox += mx / md * stepLen; q.oz += mz / md * stepLen }
         const mv = dt > 0 ? stepLen / dt : 0
-        f.position.set(p.x + q.ox, 0, p.z + q.oz)
+        f.position.set(p.x + q.ox, f.position.y, p.z + q.oz)   // his height is the ground's (stage.ts, `standOn`)
         const to = Math.atan2(sim.x - f.position.x, sim.z - f.position.z)
         if (talking && talk) {
           turnTo(f, to, dt, 7, 5)
