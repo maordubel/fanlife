@@ -781,7 +781,7 @@
 .lgFilmShirt[data-line='true'] { inset-block: auto 22%; }
 
 /* ── the notebook (NotebookScreen.tsx): three short lists. Phone: one under the other. Desktop: three columns. ── */
-.lgNote { gap: 12px; }
+.lgNotebook { gap: 12px; }
 .lgNoteBody { display: grid; gap: 14px; align-content: start; }
 .lgNoteList { display: grid; gap: 8px; align-content: start; padding: 14px 14px 16px; border-radius: 16px; border: 1px solid var(--lg-line); background: var(--lg-glass-solid); }
 .lgNoteRow { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--lg-line); background: color-mix(in srgb, var(--lg-cream) 5%, transparent); }

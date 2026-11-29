@@ -12,7 +12,7 @@ type W = (k: string, v?: Record<string, string>) => string
 
 export function NotebookScreen({w, book, who, place, looking, waypoint, onLook, onWay, onClose}: {w: W; book: Notebook; who: (id: string) => string; place: (id: string) => string; /** the person he chose to look for */ looking: string | null; waypoint: string | null; onLook: (who: string | null) => void; onWay: (place: string | null) => void; onClose: () => void}) {
   return (
-    <section className={css.lgScreen + ' ' + css.lgNote} data-solid="true" aria-label={w('hood.note.title')} data-life="hood-notebook">
+    <section className={css.lgScreen + ' ' + css.lgNotebook} data-solid="true" aria-label={w('hood.note.title')} data-life="hood-notebook">
       <div className={css.lgBar}>
         <span className={css.lgBrandMark}>{w('hood.note.title')}</span>
         <button type="button" className={css.lgIconBtn} aria-label={w('hood.close')} onClick={onClose}><Icon n="close" /></button>
