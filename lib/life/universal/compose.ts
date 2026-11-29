@@ -30,7 +30,7 @@ import type {ArchiveRef, CardDef, Chapter, LifeCulture, LifeCultureKind, LifePac
 const CULTURE_KINDS: LifeCultureKind[] = ['food', 'habit', 'humour', 'meetup', 'route']
 import {validateChapter, lifeFlagsOf} from './validate'
 
-export type TimelineManifest = {schemaVersion: 1; clubId: string; birthYear: number; status: string; note?: string}
+export type TimelineManifest = {schemaVersion: 1; clubId: string; birthYear: number; status: string; note?: string; /** the hood's chapters the pack dates itself: mission id → ISO day of an archive row (see `chapterFits`) */ chapterNights?: Record<string, string>}
 /** `nights` name archive rows by fact id or by the ISO day the archive records; `aliases` are other names the archive writes the club by. */
 export type AnchorSelection = {schemaVersion: 1; clubId: string; status: string; nights: string[]; aliases?: string[]; /** the fact id or ISO day of THE night; without it the best-served readable row is chosen */ centrepiece?: string; note?: string}
 

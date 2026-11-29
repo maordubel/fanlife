@@ -21,14 +21,19 @@ import type {Mission} from './types'
 export type ChapterFits = readonly Fit[] | Readonly<Record<string, Fit>>
 /** a night belongs to a chapter when it falls at the chapter's age, a year either side */
 export const YEARS_EITHER_SIDE = 1
+/** a night the pack chose may lie a year further: the story bends to what really happened to the club, never the other way */
+export const CHOSEN_YEARS = 2
+
+/** the pack's own choice of night for a chapter: mission id → the ISO day (or fact id) the archive records it under (`life/timeline.json` → `chapterNights`) */
+export type ChosenNights = Readonly<Record<string, string>>
 
 export type ChapterNight = {dated: true; anchor: ArchiveRef; template: string} | {dated: false; anchor: null; template: string | null; why: 'no-template' | 'not-ready' | 'other-years'}
 
-export function nightFor(m: Mission, fits: ChapterFits, birthYear: number | null = null): ChapterNight {
+export function nightFor(m: Mission, fits: ChapterFits, birthYear: number | null = null, within: number = YEARS_EITHER_SIDE): ChapterNight {
   if (!m.template) return {dated: false, anchor: null, template: null, why: 'no-template'}
   const fit = Array.isArray(fits) ? (fits as readonly Fit[]).find(f => f.template === m.template) : (fits as Readonly<Record<string, Fit>>)[m.id]
   if (!fit || fit.state !== 'READY' || !fit.anchor) return {dated: false, anchor: null, template: m.template, why: 'not-ready'}
-  if (birthYear !== null && Math.abs(fit.anchor.year - birthYear - m.age) > YEARS_EITHER_SIDE) return {dated: false, anchor: null, template: m.template, why: 'other-years'}
+  if (birthYear !== null && Math.abs(fit.anchor.year - birthYear - m.age) > within) return {dated: false, anchor: null, template: m.template, why: 'other-years'}
   return {dated: true, anchor: fit.anchor, template: m.template}
 }
 
@@ -37,11 +42,24 @@ export function nightFor(m: Mission, fits: ChapterFits, birthYear: number | null
  * chapter is lived, so a childhood stands on the nights of that childhood, and no two chapters on the same night.
  * With no birth year on record the life has no calendar: every chapter stays personal (rules 137, 139).
  */
-export function chapterFits(view: ClubArchiveView, birthYear: number | null, missions: readonly Mission[] = CHILDHOOD): Record<string, Fit> {
+export function chapterFits(view: ClubArchiveView, birthYear: number | null, missions: readonly Mission[] = CHILDHOOD, chosen: ChosenNights = {}): Record<string, Fit> {
   const out: Record<string, Fit> = {}
   if (birthYear === null) return out
   const taken = new Set<string>()
+  // the nights the club's pack chose are bound first, so no other chapter takes one of them; a choice the archive
+  // does not hold, that falls outside the chapter's years or that the chapter's template cannot stand on is not a choice
   for (const m of missions) {
+    const day = chosen[m.id], t = m.template ? templateById(m.template) : null
+    if (!day || !t) continue
+    const row = view.anchors.find(a => (a.on === day || a.factId === day) && Math.abs(a.year - birthYear - m.age) <= CHOSEN_YEARS && !taken.has(a.factId))
+    if (!row) continue
+    const fit = fitTemplate(readArchive({...view, anchors: [row]}), t, taken)
+    if (fit.state !== 'READY' || !fit.anchor) continue
+    taken.add(row.factId)
+    out[m.id] = fit
+  }
+  for (const m of missions) {
+    if (out[m.id]) continue
     const t = m.template ? templateById(m.template) : null
     if (!t) continue
     const at = birthYear + m.age
@@ -57,9 +75,13 @@ export function chapterFits(view: ClubArchiveView, birthYear: number | null, mis
  * The nights a life stands on, ready for the hood: mission id → the archive row, exactly as approved, for every chapter
  * the Fitter dated. A chapter that is not here is personal (no date, no score). Serialisable: the page hands it to the game.
  */
-export function storyNights(view: ClubArchiveView, birthYear: number | null, missions: readonly Mission[] = LIFE_CHAPTERS): Record<string, ArchiveRef> {
-  const fits = chapterFits(view, birthYear, missions)
+export function storyNights(view: ClubArchiveView, birthYear: number | null, missions: readonly Mission[] = LIFE_CHAPTERS, chosen: ChosenNights = {}): Record<string, ArchiveRef> {
+  const fits = chapterFits(view, birthYear, missions, chosen)
   const out: Record<string, ArchiveRef> = {}
-  for (const m of missions) { const n = nightFor(m, fits, birthYear); if (n.dated) out[m.id] = n.anchor }
+  for (const m of missions) {
+    const c = chosen[m.id], f = fits[m.id]?.anchor
+    const n = nightFor(m, fits, birthYear, c && f && (f.on === c || f.factId === c) ? CHOSEN_YEARS : YEARS_EITHER_SIDE)
+    if (n.dated) out[m.id] = n.anchor
+  }
   return out
 }

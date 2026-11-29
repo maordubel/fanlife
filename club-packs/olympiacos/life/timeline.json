@@ -3,5 +3,23 @@
   "clubId": "olympiacos",
   "birthYear": 1978,
   "status": "proposed",
-  "note": "1978: the club's recorded European and cup nights of the 1980s and 1990s fall in the supporter's childhood, so Season One stands on four of them. Proposed; awaiting owner approval."
+  "note": "1978: the club's recorded European, cup and derby nights of the 1980s and 1990s fall in the supporter's childhood and youth. chapterNights names the night each chapter stands on.",
+  "chapterNights": {
+    "no-ticket": "1990-05-17",
+    "first-noise": "1983-09-28",
+    "the-way-in": "1986-09-17",
+    "her-seat": "1989-09-28",
+    "the-banner": "1989-11-22",
+    "know-in-time": "1992-05-27",
+    "first-away": "1992-10-21",
+    "too-dear": "1993-05-12",
+    "the-end": "1994-01-05",
+    "the-road": "1993-10-19",
+    "the-same-step": "1993-11-04",
+    "away-abroad": "1999-03-03",
+    "their-banner": "2001-03-21",
+    "the-coach": "2000-12-07",
+    "the-promise": "2004-05-08",
+    "the-new-gate": "2004-09-19"
+  }
 }
