@@ -1,5 +1,5 @@
 import {describe, expect, it} from 'vitest'
-import {OFFER, ballYours, hoodAmbient, stepAmbient, type AmbEvent} from '@/lib/life/hood/ambient'
+import {AIM, OFFER, aimAt, ambientKeys, ballAim, ballYours, hoodAmbient, stepAmbient, type AmbEvent} from '@/lib/life/hood/ambient'
 import {hoodLevel} from '@/lib/life/hood/level'
 import {hoodWord} from '@/lib/life/hood/words'
 
@@ -41,4 +41,25 @@ describe('LIFE · the boy with the ball (lib/life/hood/ambient.ts) — the invit
     expect(a.ball!.state).toBe('yours'); expect(a.t - t0).toBeLessThan(OFFER.again + 5)
   })
   it('names the press on the glass the way the report asks', () => { expect(hoodWord('hood.hud.kick')).toBe('Pass back') })
+  it('three at the wall: after three passes back the next three balls are shots, the press decides, and the boy counts', () => {
+    // `good`: he presses when the aim is between the posts; else he presses the moment the ball stops (the aim is at a post's width out)
+    const play = (good: boolean[]) => { const {a, k} = fresh(), me = {x: k.x + 3.5, z: k.z + 1}, ev: AmbEvent[] = []
+      const wait = () => { let n = 0; while (a.ball!.state !== 'yours' && n++ < 60 * 20) ev.push(...stepAmbient(a, me, false, DT)); expect(a.ball!.state).toBe('yours') }
+      for (let i = 0; i < AIM.after; i++) { wait(); expect(ballAim(a, me)).toBeNull(); ev.push(...stepAmbient(a, me, true, DT)) }
+      expect(a.ball!.shoot).toEqual({n: 0, goals: 0})
+      for (const g of good) { wait(); let n = 0
+        while (n++ < 600) { const aim = ballAim(a, me)!; expect(aim).not.toBeNull(); if (g ? Math.abs(aim) < AIM.zone * 0.6 && n > 6 : Math.abs(aim) > 0.8) break; ev.push(...stepAmbient(a, me, false, DT)) }
+        ev.push(...stepAmbient(a, me, true, DT)) }
+      let n = 0; while (!ev.some(e => e.k === 'three') && n++ < 600) ev.push(...stepAmbient(a, me, false, DT))
+      return {a, ev} }
+    const all = play([true, true, true]), three = all.ev.find(e => e.k === 'three')
+    expect(three).toEqual({k: 'three', goals: 3}); expect(all.ev.filter(e => e.k === 'shot').length).toBe(3)
+    expect(all.a.ball!.shoot).toBeNull(); expect(all.a.ball!.kicks).toBe(0); expect(all.a.ball!.state).toBe('play')
+    expect(play([true, false, false]).ev.find(e => e.k === 'three')).toEqual({k: 'three', goals: 1})
+    expect(play([false, false, false]).ev.find(e => e.k === 'three')).toEqual({k: 'three', goals: 0})
+    // the aim is a swing he can read: it crosses the posts and goes wide of them, and every line the boys say has words
+    expect(Math.abs(aimAt(0))).toBeGreaterThan(0.99); expect(Math.abs(aimAt(Math.PI / 2 / AIM.speed))).toBeLessThan(AIM.zone)
+    for (const key of ambientKeys(all.a)) expect(hoodWord(key), key).not.toBe(key)
+    for (const key of ['hood.hud.shoot', 'hood.three.title', 'hood.three.sub', 'hood.three.best', 'hood.aim.label']) expect(hoodWord(key), key).not.toBe(key)
+  })
 })

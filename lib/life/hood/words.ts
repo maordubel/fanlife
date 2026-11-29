@@ -99,6 +99,8 @@ const EN = {
   'hood.amb.balcony.1': 'Evening, {name}! Off to the match?', 'hood.amb.balcony.2': 'Give them a shout from me, {name}!',
   'hood.amb.kiosk.1': 'Alright, {name}!', 'hood.amb.kiosk.2': 'Matchday, {name}. Best day there is.',
   'hood.amb.kids.play': 'Left foot only!', 'hood.amb.kids.pass': 'Here, {name} — on your foot!', 'hood.amb.kids.nice': 'Nice one, {name}!', 'hood.amb.kids.again': 'Next time, {name}!',
+  'hood.amb.kids.three': 'Three at the wall, {name}. Go on.', 'hood.amb.kids.in': 'In!', 'hood.amb.kids.wide': 'Wide!', 'hood.amb.kids.three.0': 'None. Tomorrow, {name}.', 'hood.amb.kids.three.1': 'One of three.', 'hood.amb.kids.three.2': 'Two! Nearly.', 'hood.amb.kids.three.3': 'Three of three! You are on our side.',
+  'hood.hud.shoot': 'Shoot', 'hood.three.title': '{n} of three', 'hood.three.sub': 'At the wall, with the kids of the street.', 'hood.three.best': 'Three of three. They will pick you first.', 'hood.aim.label': 'Aim: press when the mark is between the posts',
   'hood.amb.table.1': 'Double six. Again.', 'hood.amb.table.2': 'He has been lucky since lunch.', 'hood.amb.table.3': 'Mind the road, {name}.',
   'hood.amb.pair.1': 'I have a feeling about today.', 'hood.amb.pair.2': 'You say that every week.',
   'hood.amb.shoulders.1': 'Can you see the lights yet?', 'hood.amb.shoulders.2': 'Hold on tight up there.',

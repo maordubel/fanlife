@@ -85,8 +85,12 @@ export function dressLife(x: LifeCtx): LifeDress {
       const ballM = std('#f1eee6', {roughness: 0.5}), ball = mesh(keep(new THREE.IcosahedronGeometry(0.11, 1)), ballM, s.x, 0.11, s.z); ball.castShadow = !lite
       mesh(keep(new THREE.IcosahedronGeometry(0.112, 0)), keep(new THREE.MeshStandardMaterial({color: '#23262e', wireframe: true})), 0, 0, 0, 1, 1, 1, ball)
       let lx = s.x, lz = s.z
-      parts.push({s, show: v => { kids.forEach(k => { k.visible = v }); ball.visible = v }, head: () => ({x: kids[0]!.position.x, y: 1.55, z: kids[0]!.position.z}),
+      // the goal chalked on the wall they play against: two posts and a bar (three at the wall is shot at it)
+      const chalkM = std('#ece8dc', {roughness: 1}), goal = new THREE.Group(); goal.visible = false; scene.add(goal); let chalked = false
+      for (const dz of [-1.5, 1.5]) mesh(box, chalkM, 0, 0.85, dz, 0.02, 1.7, 0.07, goal); mesh(box, chalkM, 0, 1.7, 0, 0.02, 0.07, 3.07, goal)
+      parts.push({s, show: v => { kids.forEach(k => { k.visible = v }); ball.visible = v; goal.visible = v && chalked }, head: () => ({x: kids[0]!.position.x, y: 1.55, z: kids[0]!.position.z}),
         tick(me, a, t, dt) { const b = a.ball; if (!b) return
+          if (!chalked) { chalked = true; goal.position.set(b.wallX - 0.36, 0, b.z0); goal.visible = true }
           const roll = Math.hypot(b.x - lx, b.z - lz); ball.position.set(b.x, 0.11 + (b.state === 'play' ? Math.abs(Math.sin((b.x - b.homeX) * 4)) * 0.05 : b.state === 'pass' || b.state === 'back' ? Math.sin(Math.PI * Math.min(1, Math.max(0, b.p))) * 0.22 : 0), b.z); ball.rotation.x += roll * 8; ball.rotation.z += roll * 3; lx = b.x; lz = b.z
           const offer = b.state === 'offer', mine = offer || b.state === 'pass' || b.state === 'yours', cheer = a.t - a.kickAt < 1.8, home = Math.abs(b.x - b.homeX) < 0.28 && b.state === 'play'
           kids.forEach((f, i) => { turnTo(f, mine || cheer ? Math.atan2(me.x - f.position.x, me.z - f.position.z) : i === 0 ? s.face : Math.atan2(b.x - f.position.x, b.z - f.position.z), dt, 5, 5)
