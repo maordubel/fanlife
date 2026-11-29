@@ -706,3 +706,10 @@
 .lgMapChips { flex-wrap: wrap; overflow-x: visible; scroll-snap-type: none; }
 /* the first-run tip sits under the HUD on a phone, not on the boy: he is the one thing the player must see */
 @media (max-width: 899px) { .lgCoach { inset-block-end: auto; inset-block-start: calc(150px + var(--lg-safe-t)); display: flex; align-items: center; gap: 10px; } .lgCoach p { flex: 1; } .lgCoach button { flex: none; } }
+/* the night's own line (day · score) is the reason he is running: it is read whole on a phone, and the kick-off clock is one line under the chips */
+.lgTick { inline-size: max-content; max-inline-size: calc(100% - 24px); white-space: nowrap; }
+@media (max-width: 719px) {
+  .lgObj small { letter-spacing: .04em; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.25; }
+  .lgChips2 { inset-block-start: calc(10px + var(--lg-safe-t) + 104px); }
+  .lgTick { inset-block-start: calc(152px + var(--lg-safe-t, 0px)); }
+}
