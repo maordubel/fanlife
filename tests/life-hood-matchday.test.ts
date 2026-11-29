@@ -82,3 +82,16 @@ describe('LIFE · a matchday chapter ends inside the ground (story/job.ts → en
     expect(MISSIONS.some(m => endsInside(flat, m))).toBe(false)
   })
 })
+
+describe('LIFE · the first shirt is a thing in the picture (film.ts → first-shirt)', () => {
+  it('is held out by the man, then held up against the boy, and is gone from the hands once it is on him', () => {
+    const w: FilmWorld = {hero: {x: 4, z: -10}, who: {x: 5.2, z: -10.6}, toward: {x: 0, z: -60}}
+    let shot = -1; const seen: Record<number, boolean[]> = {}
+    for (let t = 0; t < filmLength('first-shirt'); t += 1 / 20) { const f = filmFrame('first-shirt', t, w, shot); shot = f.shot; (seen[f.shot] ??= []).push(!!f.prop)
+      if (f.prop) { expect(f.prop.kind).toBe('shirt'); expect(f.prop.y).toBeGreaterThan(0.7); expect(f.prop.y).toBeLessThan(1.3)
+        // between the two of them, never behind either
+        const d = Math.hypot(w.who.x - w.hero.x, w.who.z - w.hero.z); expect(Math.hypot(f.prop.x - f.hero.x, f.prop.z - f.hero.z)).toBeLessThan(d + 0.05); expect(Math.hypot(f.prop.x - w.who.x, f.prop.z - w.who.z)).toBeLessThan(d + 0.05) } }
+    expect(seen[0]!.every(Boolean)).toBe(true); expect(seen[1]!.every(Boolean)).toBe(true); expect(seen[2]!.some(Boolean)).toBe(false); expect(seen[3]!.some(Boolean)).toBe(false)
+    expect(filmLength('first-shirt')).toBeLessThan(20)
+  })
+})

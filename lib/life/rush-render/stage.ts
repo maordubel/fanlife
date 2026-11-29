@@ -54,6 +54,7 @@ export type View = {cam: 'chase' | 'eyes'; ending: boolean; endT: number; outcom
   /** a conversation the player started: who speaks, the line's feeling (`talk.ts` → `feelOf`), and whether the words are still being typed */
   talk?: {who: string; key: string; mood?: Mood; gesture?: Gesture | null; you?: Mood; shot?: 'two' | 'close'; beat?: 'scarf' | null; speak: number} | null
   /** where to walk now to get to what he is after (`steer.ts → wayTo`): the marks on the ground at his feet point there */ way?: {x: number; z: number} | null
+  /** he has the club's shirt (false: he is a boy in a plain top; the shirt going on is a moment, `film.ts → first-shirt`) and the season's real shirt as a picture, for the film's prop */ shirt?: boolean; kit?: string | null
   /** the scarf is round his neck (the job is done and he wears it) */ scarf?: boolean
   /** the street's small lives, stepped by the host (it knows the player's presses) */ amb?: AmbState | null}}
 export type Stage = {
@@ -657,6 +658,11 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   if (level.hood) { try { lifeDress = dressLife({scene, keep, level, lite, night, primary: skin.p, secondary: skin.s, glowTex, lookFig: (L, o) => lookFig(L, o), rlook}) } catch { lifeDress = null } }
   const named = new Map<string, THREE.Group>()
   let filmKid: THREE.Group | null = null
+  // the shirt: plain until it is his; the season's real shirt held up in a film (a plane with the kit's own picture)
+  const PLAIN_TOP = '#7b8088'
+  let shirtOn: boolean | null = null, kitSrc: string | null = null
+  const shirtProp = new THREE.Mesh(keep(new THREE.PlaneGeometry(1, 1.12)), keep(new THREE.MeshBasicMaterial({transparent: true, side: THREE.DoubleSide, alphaTest: 0.2, toneMapped: false})))
+  shirtProp.visible = false; shirtProp.userData.dayFixed = true; shirtProp.renderOrder = 4; scene.add(shirtProp)
   const doorLights: THREE.PointLight[] = []
   const hoodDress: HoodDress | null = level.hood ? dressHood({lights: doorLights, scene, keep, level, skin, night, lite, banned: h => bannedColour(h, skin), tint, person: (L, id) => { const f = lookFig(L, {rank: 1, cast: id === 'dad' ? 'father' : id === 'kiosk' ? 'father_heavy' : id === 'neighbour' ? 'grandfather' : id === 'mate' ? 'teen' : undefined, scale: id === 'mate' ? 0.81 : undefined}); if (id) named.set(id, f); return f }, sign: (a, b, c, w, h) => signTex(a, b, c, w, h)}) : null
   // the flat behind the front door (look/home.ts): part of the street's own scene
@@ -781,6 +787,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   const heroOpts = {kit: true, scarf: true, band: !child && level.verb === 'run', pack: level.verb === 'run' || level.verb === 'find', roll: level.verb === 'carry', pants: '#2f3e5e', denim: true, eyes: 1, hair: HAIR[1], skinTone: SKIN_TONES[1], child, scale: child ? 0.78 : 0.94, noBlob: level.place === 'flat'}
   const body0 = level.hood ? heroBody(spec.age) : {cast: child ? 'boy' as const : spec.age < 19 ? 'teen' as const : 'father' as const, height: child ? 1.42 : 1.76, child}
   const hero = troupe ? troupe.make(body0.cast, {top: skin.p, height: body0.height, child, scarf: scarfOf, pack: 'pack' in body0 ? body0.pack : true, rank: 0}, () => figOf(heroOpts)) : figOf(heroOpts)
+  let heroCast = body0.cast
   if (!heroCar) scene.add(hero)
   // the near crowd as people: whoever comes within a few steps gets a body of his own (the troupe draws the nearest it can afford)
   const extras: (THREE.Group | undefined)[] = [], crowdExtras = new Map<number, THREE.Group>()
@@ -1203,6 +1210,18 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     const sp = sim.speed
     const tired = sim.stamina < 0.25
     if (filmKid) filmKid.visible = !!film && film.cast.some(c => c.who === 'kid')
+    // the shirt is on him once it is his — in its own film, from the cut after he has held it up
+    { const want = view.hood?.shirt !== false && !(film?.id === 'first-shirt' && film.shot < 2)
+      if (troupe && level.hood && want !== shirtOn) { shirtOn = want; troupe.recast(hero, heroCast, {top: want ? skin.p : PLAIN_TOP}); dressHero() }
+      const pr = film?.prop ?? null, src = view.hood?.kit ?? null
+      // (the kit is an SVG with no size of its own: it is drawn onto a canvas first, a picture a texture can always take)
+      if (src && src !== kitSrc) { kitSrc = src; const im = new Image(); im.decoding = 'async'
+        im.onload = () => { if (gone || kitSrc !== src) return; const cv = document.createElement('canvas'); cv.width = 512; cv.height = 574; const g = cv.getContext('2d'); if (!g) return
+          const ar = im.naturalWidth && im.naturalHeight ? im.naturalWidth / im.naturalHeight : 0.9, w = Math.min(512, 574 * ar), h = w / ar; g.drawImage(im, (512 - w) / 2, (574 - h) / 2, w, h)
+          const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; const m = shirtProp.material as THREE.MeshBasicMaterial; m.map?.dispose(); m.map = tx; m.needsUpdate = true }
+        im.src = src }
+      shirtProp.visible = !!pr && !!(shirtProp.material as THREE.MeshBasicMaterial).map
+      if (pr) { shirtProp.position.set(pr.x, pr.y, pr.z); shirtProp.rotation.y = pr.face; shirtProp.scale.setScalar(pr.w) } }
     if (film) {
       // a film moment: he and whoever is in it stand, walk and feel what the frame says (film.ts); the street goes on round them
       const chest = child ? 0.82 : 1.2, shoulder = child ? 1.0 : 1.42
@@ -1596,12 +1615,13 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   // dresses the two faces the story is about (the boy and his father); a full machine dresses the whole street corner.
   let lookRows: LookRow[] = [], heroAge = spec.age
   const decadeNow = () => (level.hood && typeof level.hood.year === 'number' ? decadeOfYear(level.hood.year + (heroAge - 11)) : null)
-  const dressHero = () => { if (troupe && level.hood && lookRows.length) troupe.wear(hero, heroAge < 19 ? lookFor(lookRows, {role: 'hero', club: spec.skin, decade: decadeNow(), age: heroAge}) : null) }
+  const dressHero = () => { if (troupe && level.hood && shirtOn === false) { troupe.wear(hero, null); return } if (troupe && level.hood && lookRows.length) troupe.wear(hero, heroAge < 19 ? lookFor(lookRows, {role: 'hero', club: spec.skin, decade: decadeNow(), age: heroAge}) : null) }
   const dressPeople = () => { if (!troupe || !level.hood || !lookRows.length) return; for (const [id, f] of named) { const role = ROLE_OF[id]; if (!role || (lite && id !== 'dad')) continue; const row = lookFor(lookRows, {role, club: spec.skin, decade: decadeNow()}); if (row) troupe.wear(f, row) } }
   if (troupe && level.hood) void lookIndex().then(ix => { if (gone) return; lookRows = ix; dressHero(); dressPeople() })
   const setAge = (age: number) => {
     if (!troupe || !level.hood) return
     const b = heroBody(age)
+    heroCast = b.cast
     troupe.recast(hero, b.cast, {height: b.height, child: b.child, pack: b.pack})
     child = b.child
     // the years pass for everybody: the boy's own look by his age, the street's people in the next decade's clothes
