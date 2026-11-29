@@ -18,7 +18,8 @@ export function Film({w, glass, shirt, crest, night, onSkip}: {w: W; glass: Film
         </div>
       )}
       {glass.insert === 'night' && night && (
-        <p key={`n${glass.shot}`} className={css.lgFilmNight}><small>{w('hood.film.recorded')}</small><b>{night.date}</b><span>{night.line}</span></p>
+        // the night as the archive has it, as the thing a supporter keeps of a night: the stub (nothing on it is invented)
+        <p key={`n${glass.shot}`} className={css.lgFilmNight} data-life="hood-film-stub">{crest && <img src={crest} alt="" decoding="async" />}<small>{w('hood.film.recorded')}</small><b>{night.date}</b>{night.line && <span>{night.line}</span>}<i aria-hidden="true" /></p>
       )}
       {glass.caption && <p key={`c${glass.shot}`} className={css.lgFilmLine} aria-live="polite">{w(glass.caption)}</p>}
       <button type="button" className={css.lgFilmSkip + ' min-h-tap'} onClick={onSkip}>{w('hood.film.skip')}</button>

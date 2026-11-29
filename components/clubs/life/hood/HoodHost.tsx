@@ -315,7 +315,11 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
     if (reducedRef.current || !who) { then?.(); return }
     // the night its insert shows: the film's own chapter, else tonight's
     { const n = nights[filmNightOf(id) ?? of ?? tonight()?.of ?? ''] ?? null, r = n ? slateOf(n) : null
-      setFilmNight(n && r?.result ? {date: n.on ? slateDate(n.on) : String(n.year), line: `${n.title} · ${r.result}`} : null) }
+      // (a row with no match facts of its own still has its title as recorded: the stub prints that, and never a result it was not given)
+      const line = r ? (r.result ? (r.title && !r.title.includes(r.result) ? `${r.title} · ${r.result}` : r.result) : r.title) : null
+      // at kick-off nobody knows the score yet: the stub names the two sides when the row gives them, else only the day
+      const fx = n?.match ? `${n.match.home} v ${n.match.away}` : (/^(.+?)\s+\d+\s*[-–]\s*\d+\s+(.+)$/.exec(r?.title ?? '') ?? []).slice(1, 3).join(' v ')
+      setFilmNight(n && (line || id === 'kick-off') ? {date: n.on ? slateDate(n.on) : String(n.year), line: id === 'kick-off' ? fx : line ?? ''} : null) }
     // inside the ground the picture looks at the pitch, and whoever is in it stands beside him at the barrier
     const st = level.hood!.stand
     if ((id === 'kick-off' || id === 'the-goal') && st) {
@@ -504,7 +508,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   }, [ready, club, go, start, chapterAt, freshRun, sl])
   useEffect(() => { if (shell.screen !== 'boot') { const t = window.setTimeout(() => setBootGone(true), 900); return () => window.clearTimeout(t) } }, [shell.screen])
   useEffect(() => () => { window.clearTimeout(timers.current.banner); window.clearTimeout(timers.current.place) }, [])
-  useEffect(() => { if (probe) { const win = window as unknown as {__hood?: unknown; __hoodShell?: unknown}; win.__hood = runRef.current; win.__hoodShell = {go, amb: () => ambRef.current, film: (id: FilmId) => playFilm(id, null), patch: (st: Partial<StoryPlay['state']>) => setPlay({...playRef.current, state: {...playRef.current.state, ...st}}), get screen() { return shellRef.current.screen }, openTalk, get story() { return playRef.current }, get giver() { return focusOf(playRef.current)?.giver ?? null }, nextBeat} } }, [probe, go, openTalk, nextBeat])
+  useEffect(() => { if (probe) { const win = window as unknown as {__hood?: unknown; __hoodShell?: unknown}; win.__hood = runRef.current; win.__hoodShell = {go, amb: () => ambRef.current, nights: () => nights, film: (id: FilmId) => playFilm(id, null), patch: (st: Partial<StoryPlay['state']>) => setPlay({...playRef.current, state: {...playRef.current.state, ...st}}), get screen() { return shellRef.current.screen }, openTalk, get story() { return playRef.current }, get giver() { return focusOf(playRef.current)?.giver ?? null }, nextBeat} } }, [probe, go, openTalk, nextBeat])
 
   /* the picture */
   useEffect(() => {
