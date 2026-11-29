@@ -30,9 +30,9 @@
   "noColour": 1
  },
  "al-ahly": {
-  "drawn": 97,
+  "drawn": 172,
   "fromArchive": 0,
-  "fromPack": 97,
+  "fromPack": 172,
   "noColour": 0
  },
  "st-pauli": {
@@ -42,10 +42,10 @@
   "noColour": 0
  },
  "maccabi-haifa": {
-  "drawn": 93,
+  "drawn": 110,
   "fromArchive": 0,
-  "fromPack": 93,
-  "noColour": 4
+  "fromPack": 110,
+  "noColour": 0
  },
  "panathinaikos": {
   "drawn": 130,
