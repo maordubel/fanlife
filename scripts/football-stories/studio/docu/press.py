@@ -34,7 +34,21 @@ PIECES = ('paper', 'crowd', 'ground', 'faithful', 'striker', 'keeper', 'celebrat
 STOP = {'in', 'on', 'the', 'of', 'at', 'for', 'a', 'an', 'and', 'by', 'to', 'were', 'was', 'with', 'from'}
 HEAD_WORDS = 5
 BOIL_FPS = 8
-SCENES = ('duotone', 'ground', 'burst', 'paste')
+SCENES = ('duotone', 'ground', 'burst', 'paste', 'album')
+# The owner's own art (graphics vol. 02 and PNG elements vol. 03, 23.11.2026), printed mono like the rest of the kit
+# (studio/kit/press/owner): a photograph pasted on the sheet over the club's colour, and a prop beside it. Owner,
+# 29.11.2026: the first cut repeated the same keeper and striker four times — a film now runs through these first.
+OWNER = KIT / 'owner'
+ORDER = ('album', 'duotone', 'album', 'ground', 'album', 'burst', 'album', 'paste')
+CUE = (   # a line's words → the photograph and the prop it gets (else the next one not yet shown)
+    (r'\b(ticket|tickets|crowd|crowds|supporters?|fans?|stands?|terrace|singing|travelled|flew|journey)\b', 'photo-terrace', 'prop-match-ticket'),
+    (r'\b(trophy|trophies|cup|cups|won|title|treble|champions?|lift)\b', 'photo-match-archive', 'prop-trophy'),
+    (r'\b(shirt|shirts|kit|colours|jersey)\b', 'photo-kit-detail', 'prop-supporter-scarf'),
+    (r'\b(team|squad|players|side|eleven|together|huddle|dressing)\b', 'photo-lineup', 'prop-football-boots'),
+    (r'\b(against|duel|tackle|beat|beaten|faced|face|met)\b', 'photo-duel', 'prop-vintage-football'),
+    (r'\b(whistle|referee|full time|half-time|minutes?|clock)\b', 'photo-sticker-pack', 'prop-referee-whistle'),
+    (r'\b(corner|flag|flags|banner)\b', 'photo-terrace', 'prop-corner-flag'),
+)
 ART_SCENE = {'terrace-crowd': 'duotone', 'terrace-empty': 'ground', 'supporter': 'burst', 'tunnel': 'paste'}
 CSS = ('.pr{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden}'
        '.prc{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:50% 50%;will-change:transform}'
@@ -65,7 +79,26 @@ BRAND = Path(__file__).resolve().parents[4] / 'public' / 'brand' / 'fanlife' / '
 
 
 def kit() -> dict[str, Path]:
-    return {n: KIT / f'{n}.webp' for n in PIECES if (KIT / f'{n}.webp').exists()}
+    out = {n: KIT / f'{n}.webp' for n in PIECES if (KIT / f'{n}.webp').exists()}
+    if OWNER.exists():
+        out.update({p.stem: p for p in sorted(OWNER.glob('*.webp'))})
+    return out
+
+
+def pick_album(text: str, files: dict, used: list[str]) -> tuple[str, str] | None:
+    """(photograph, prop) for an album scene: the line's own subject first, then whatever this film has not shown yet."""
+    photos = [k for k in files if k.startswith('photo-')]
+    props = [k for k in files if k.startswith('prop-')]
+    if not photos or not props:
+        return None
+    ph = pr = None
+    for rx, a, b in CUE:
+        if re.search(rx, text or '', re.I):
+            ph = a if a in files and a not in used[-2:] else None
+            pr = b if b in files and b not in used else None
+            break
+    fresh = lambda ks: sorted(ks, key=lambda k: (used.count(k), used[::-1].index(k) if k in used else -1))[0]   # noqa: E731
+    return ph or fresh(photos), pr or fresh(props)
 
 
 def headline(line: str) -> tuple[list[str], str]:
@@ -189,6 +222,22 @@ def scene(cid: str, s: dict, t: float, d: float, ink: str, us: str, paper: str) 
         tw.append(f'tl.fromTo("#{cid}b",{{rotation:0}},{{rotation:{-40 if flip else 40},duration:{r2(d)},ease:"none",immediateRender:false}},{r2(t)});')
         tw.append(f'tl.fromTo("#{cid}fig",{{y:700,scale:0.9}},{{y:0,scale:1,duration:0.5,ease:"steps(5)",immediateRender:false}},{r2(t + 0.25)});')
         tw += boil(f'#{cid}fig', t + 0.85, d - 0.85, rg, 0.45, 3)
+    elif k == 'album':     # the owner's photograph printed over the club's colour, taped to the sheet, a prop pasted beside it
+        ph, pr = s.get('photo'), s.get('prop')
+        html += (f'<div class="prk" id="{cid}blk" style="left:{X(0, 1060)}px;top:0;width:1060px;height:1080px;background:{us}"></div>'
+                 f'<div class="prk" id="{cid}fr" style="left:{X(110, 1040)}px;top:150px;width:1040px;height:694px;background:{us};'
+                 f'border:12px solid {paper};box-shadow:16px 18px 0 rgba(20,17,13,.5)">'
+                 f'<div class="prm" style="left:0;top:0;width:100%;height:100%;background-image:url({im(ph)})"></div></div>'
+                 f'<div class="prtape" style="left:{X(80, 300)}px;top:118px;width:300px;background:{paper};transform:rotate(-8deg)"></div>'
+                 f'<div class="prtape" style="left:{X(900, 300)}px;top:806px;width:300px;background:{paper};transform:rotate(6deg)"></div>'
+                 f'<div class="prdisc" id="{cid}d" style="left:{X(1250, 600)}px;top:300px;width:600px;height:600px;background:{us};opacity:.9"></div>'
+                 f'<img class="prk" id="{cid}fig" src="{im(pr)}" style="left:{X(1230, 640)}px;top:250px;width:640px">')
+        tw.append(f'tl.fromTo("#{cid}blk",{{scaleX:0,transformOrigin:"{"100%" if flip else "0%"} 50%"}},{{scaleX:1,duration:0.4,ease:"steps(4)",immediateRender:false}},{r2(t)});')
+        tw.append(f'tl.fromTo("#{cid}fr",{{y:-900,rotation:{8 if flip else -8}}},{{y:0,rotation:{1.5 if flip else -1.5},duration:0.5,ease:"steps(5)",immediateRender:false}},{r2(t + 0.2)});')
+        tw.append(f'tl.fromTo("#{cid}d",{{scale:0}},{{scale:1,duration:0.45,ease:"steps(5)",immediateRender:false}},{r2(t + 0.55)});')
+        tw.append(f'tl.fromTo("#{cid}fig",{{x:{-700 if flip else 700},rotation:{-16 if flip else 16}}},{{x:0,rotation:{3 if flip else -3},duration:0.55,ease:"steps(5)",immediateRender:false}},{r2(t + 0.75)});')
+        tw += boil(f'#{cid}fig', t + 1.3, d - 1.3, rg, 0.6, 3)
+        tw += boil(f'#{cid}fr', t + 0.7, d - 0.7, rg, 0.25, 1)
     else:                  # paste: a block of colour, the striker and the keeper pasted across the sheet
         html += (f'<div class="prk" id="{cid}blk" style="left:{X(0, 860)}px;top:0;width:860px;height:1080px;background:{us}"></div>'
                  f'<div class="prm" style="left:{X(0, 860)}px;top:0;width:860px;height:1080px;background-image:url({im("paper")});opacity:.5"></div>'
@@ -227,23 +276,35 @@ def direct(beats: list[dict], shots: dict[int, dict], files: dict[str, str], clu
                            'off': round(off, 3), 'total': round(total, 3), 'dt': 0.0, 'd': round(b['d'], 3)}] + keep
             off += b['d']
             made['front'] += 1
-    last, k = None, 0
+    last, k, used = None, 0, []
+    has_album = any(f.startswith('photo-') for f in files) and any(f.startswith('prop-') for f in files)
+    order = ORDER if has_album else SCENES[:4]
+    need_of = {'duotone': {'crowd', 'faithful'}, 'ground': {'ground'}, 'burst': {'celebrate'}, 'paste': {'striker', 'keeper'}, 'album': set()}
     for b in beats:
         m = b.get('meta') or {}
         if m.get('type') != 'illustration' or not any(x['kind'] == 'image' and x.get('dt', 0) < 0.1 for x in b['shots']):
             continue
         if any(x['kind'] in ('pcard', 'kitdev', 'atlas', 'press') for x in b['shots']) or b['d'] < 2.6:
             continue
-        art = ((shots.get(m.get('n')) or {}).get('visual') or {}).get('art')
-        sc = ART_SCENE.get(art) or SCENES[k % len(SCENES)]
-        need = {'duotone': {'crowd', 'faithful'}, 'ground': {'ground'}, 'burst': {'celebrate'}, 'paste': {'striker', 'keeper'}}[sc]
-        if sc == last or not need <= set(files):
-            sc = next((x for x in SCENES if x != last and {'duotone': {'crowd', 'faithful'}, 'ground': {'ground'}, 'burst': {'celebrate'},
-                                                         'paste': {'striker', 'keeper'}}[x] <= set(files)), None)
+        sh = shots.get(m.get('n')) or {}
+        art = (sh.get('visual') or {}).get('art')
+        sc = ART_SCENE.get(art) if not has_album else None
+        sc = sc or order[k % len(order)]
+        if sc == 'album' and not has_album:
+            sc = 'duotone'
+        if sc == last or not need_of[sc] <= set(files):
+            sc = next((x for x in order if x != last and need_of[x] <= set(files)), None)
         if not sc:
             continue
+        extra = {}
+        if sc == 'album':
+            got = pick_album(str(sh.get('narration') or ''), files, used)
+            if not got:
+                continue
+            extra = {'photo': got[0], 'prop': got[1]}
+            used += list(got)
         b['shots'] = [{'kind': 'gazette', 'page': 'scene', 'scene': sc, 'files': files, 'seed': f'{club}|{m.get("n")}|{k}', 'flip': k % 2 == 1,
-                       'dt': 0.0, 'd': round(b['d'], 3)}] + [x for x in b['shots'] if x['kind'] not in ('image', 'video', 'tint', 'life', 'cutout')]
+                       'dt': 0.0, 'd': round(b['d'], 3), **extra}] + [x for x in b['shots'] if x['kind'] not in ('image', 'video', 'tint', 'life', 'cutout')]
         last, k = sc, k + 1
         made['scenes'] += 1
     return made
