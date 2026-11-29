@@ -11807,6 +11807,20 @@
 ],
 "id": "beat:olympiacos-maccabi-2024/el-kaabi-knee-slide"
 },
+"e5dd9e5a7719100b": {
+"caption": "An overhead satellite view showing a body of water with coastlines and cloud formations.",
+"people": 0,
+"faces": false,
+"action": "satellite view of coastline",
+"place": "abstract",
+"mood": "calm",
+"avoid": [
+"player on the pitch",
+"stadium view",
+"crowd celebration"
+],
+"id": "beat:commons-job-5dbc3497-39d1-496a-b9b2-d8e51d3b58d7/145421386"
+},
 "e5ef88c56c315e2c": {
 "caption": "An elderly person holds a neatly folded red football scarf in their hands.",
 "people": 1,
