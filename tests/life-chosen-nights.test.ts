@@ -12,7 +12,8 @@ describe('the nights a pack chose are the nights the life stands on', () => {
   it('at least one club has chosen', () => expect(chosen.length).toBeGreaterThan(0))
   for (const [id, t] of chosen) it(id, async () => {
     const club = await loadClub(id)
-    const nights = storyNights(rushView(club.data!), t.birthYear, undefined, t.chapterNights)
+    if (!club?.data) throw new Error(`no club data: ${id}`)
+    const nights = storyNights(rushView(club.data), t.birthYear, undefined, t.chapterNights)
     const days = new Set<string>()
     for (const [mission, day] of Object.entries(t.chapterNights!)) {
       const m = missionById(mission)
