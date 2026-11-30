@@ -37,6 +37,19 @@ export const SCENES: readonly Scene[] = [
   {id: 'what-is-left', f: 'F22', from: 38, to: 41, at: 'hall', picks: [p('the-stub', 'paper', {bond: ['dad', 1]}), p('the-letter', 'knot', {bond: ['mate', 1]}), p('the-drawing', 'give', {bond: ['child', 1]})]},
   {id: 'one-evening', f: 'F26', from: 46, to: 48, at: 'corner', picks: [p('the-key', 'give', {bond: ['mate', 2]}), p('the-chairs', 'sit', {bond: ['neighbour', 1]}), p('alone', 'rail', {rep: 1})]},
   {id: 'plain-saturday', f: 'F25', from: 44, to: 48, at: 'court', picks: [p('last-first', 'give', {bond: ['mate', 1], rep: 1}), p('in-goal', 'hold', {bond: ['child', 1]}), p('the-bench', 'sit', {bond: ['neighbour', 1]})]},
+  {id: 'the-window-shirt', f: 'F03', from: 9, to: 9, at: 'kiosk', picks: [p('a-shift', 'cloth', {bond: ['kiosk', 1]}), p('dads', 'coat', {bond: ['dad', 1]}), p('at-home', 'give', {rep: 1})]},
+  {id: 'first-envelope', f: 'F06', from: 10, to: 12, at: 'kiosk', picks: [p('paste', 'paper'), p('beside-him', 'give', {bond: ['mate', 1], rep: 1}), p('pocket', 'hold')]},
+  {id: 'the-way-back', f: 'F10', from: 19, to: 20, at: 'barrier', picks: [p('the-stall', 'rail', {rep: 1}), p('ask-mate', 'give', {bond: ['mate', 1]}), p('wait', 'hold', {bond: ['dad', 1]})]},
+  {id: 'last-one-gone', f: 'F11', from: 19, to: 21, at: 'corner', picks: [p('walk-him', 'coat', {bond: ['mate', 2]}), p('squeeze-in', 'sit'), p('call-home', 'dial', {bond: ['dad', 1]})]},
+  {id: 'counted-on', f: 'F15', from: 25, to: 27, at: 'kiosk', picks: [p('keep-word', 'hold', {bond: ['kiosk', 2]}), p('swap', 'give', {bond: ['mate', 1]}), p('ask-off', 'paper')]},
+  {id: 'out-of-town', f: 'F16', from: 27, to: 29, at: 'corner', picks: [p('pin-it', 'knot', {bond: ['mate', 1]}), p('gather', 'coat', {rep: 1}), p('stay-contact', 'dial', {bond: ['neighbour', 1]})]},
+  {id: 'from-home', f: 'F24', from: 42, to: 44, at: 'hall', picks: [p('open', 'paper', {bond: ['dad', 1]}), p('answer', 'dial', {bond: ['mate', 1]}), p('same-hour', 'sit', {bond: ['mate', 2]})]},
+  {id: 'who-waits', f: 'F27', from: 46, to: 48, at: 'barrier', picks: [p('the-gate', 'coat', {rep: 1}), p('go-down', 'hold', {bond: ['dad', 2]}), p('wait-here', 'rail', {bond: ['dad', 1]})]},
+  // F28–F31 are written for fifty to sixty; the hood's life ends at forty-eight, so they are there in its last years (F32 is the way home, gesture.ts)
+  {id: 'someone-elses-first', f: 'F28', from: 45, to: 48, at: 'kiosk', picks: [p('let-him-lead', 'give', {bond: ['child', 2], rep: 1}), p('the-short-way', 'coat', {bond: ['child', 1]}), p('his-pace', 'hold', {bond: ['child', 1]})]},
+  {id: 'the-open-page', f: 'F29', from: 45, to: 48, at: 'room', picks: [p('tell-it', 'dial', {rep: 1}), p('write-partly', 'paper', {rep: 1}), p('leave-it', 'give', {bond: ['child', 1]})]},
+  {id: 'who-holds-them', f: 'F30', from: 45, to: 48, at: 'hall', picks: [p('in-his-hand', 'give', {bond: ['mate', 2]}), p('go-together', 'coat', {bond: ['mate', 1]}), p('your-place', 'sit', {bond: ['neighbour', 1]})]},
+  {id: 'the-evening-chosen', f: 'F31', from: 45, to: 48, at: 'living', picks: [p('the-one-unseen', 'coat', {bond: ['mate', 2]}), p('the-one-always', 'sit', {bond: ['dad', 1], rep: 1}), p('both-doors', 'knot', {bond: ['neighbour', 1]})]},
 ]
 
 export const sceneFlag = (id: string) => `scene:${id}`
@@ -74,6 +87,13 @@ export const ECHOES: readonly Echo[] = [
   {id: 'next-doors-shelf', flag: sceneFlag('the-last-box'), is: 'next-door', from: 29, at: 'hall'},
   {id: 'he-can-see', flag: sceneFlag('not-kept'), is: 'sightline', from: 44, at: 'barrier'},
   {id: 'a-ticket-back', flag: 'paper-to-mate', is: 'yes', from: 12, at: 'kiosk'},
+  {id: 'folded-sleeves', flag: sceneFlag('the-window-shirt'), is: 'dads', from: 10, at: 'barrier'},
+  {id: 'who-has-yours', flag: sceneFlag('first-envelope'), is: 'beside-him', from: 13, at: 'court'},
+  {id: 'on-his-map', flag: sceneFlag('the-way-back'), is: 'the-stall', from: 22, at: 'corner'},
+  {id: 'the-change', flag: sceneFlag('last-one-gone'), is: 'walk-him', from: 22, at: 'kiosk'},
+  {id: 'a-shift-back', flag: sceneFlag('counted-on'), is: 'keep-word', from: 28, at: 'kiosk'},
+  {id: 'the-guide', flag: sceneFlag('out-of-town'), is: 'pin-it', from: 30, at: 'barrier'},
+  {id: 'knows-your-voice', flag: sceneFlag('from-home'), is: 'answer', from: 45, at: 'corner'},
 ]
 export const echoFlag = (id: string) => `echo:${id}`
 /** the echo that comes back to him here, now (never while a chapter is open, never twice), or null */
