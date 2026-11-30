@@ -21,6 +21,9 @@ import {hoodLevel} from '../../level'
 import type {PersonId} from '../../types'
 import {applyEffect, beatsAfter, complicationTalk, finishStory, newPlay, openingBeat, stepDone, storyLevel, storyTalk, syncOffers, walkToTalk, wantsComplication, type Beat, type StoryLevel, type StoryPlay} from '../play'
 import {nextMissions} from '../director'
+import {timeline} from '../../liveMatch'
+import {endsInside} from '../job'
+import {missionById} from '../index'
 import {storyWord} from '../words'
 import {feelStart, feelStep, feelFinish, feelAfterCards, feelEffect, type FeelState, type FeelNote} from './session'
 import {carefulInput, searchInput} from '../challenge/run'
@@ -73,6 +76,8 @@ function readTalk(s: TalkScript, pick: (n: number, keys: string[]) => number): {
   return {effects, lines, seconds}
 }
 
+/** seconds between two things the player does in the stand (the card on three, the song, the camera) */
+const STAND_SKILL = 25
 export type PlaythroughOpts = {club: HoodClub; nights?: Record<string, ArchiveRef>; seed?: number; seconds?: number; feel?: boolean; born?: number | null; name?: string; pick?: 'first' | 'random'; /** stop as soon as this is true of the story (e.g. childhood done) */ until?: (play: StoryPlay) => boolean; /** a careless player: runs everywhere, ignores watchers and knocks (the slips still end every mission) */ careless?: boolean}
 
 export function playthrough(o: PlaythroughOpts): FeelReport {
@@ -161,6 +166,12 @@ export function playthrough(o: PlaythroughOpts): FeelReport {
       } else if (e.k === 'step' && play.plan) { play = stepDone(play); if (at.cur) at.cur.steps++; if (firstStep < 0) firstStep = now(); beat('step', `${play.plan}#${e.next}`) }
       else if (e.k === 'pickup') beat('pickup', e.kind)
       else if (e.k === 'job' && e.state === 'done' && play.plan) {
+        // a matchday chapter that ends at the barrier is kick-off: the bot lives the match through, on the match's own clock, and
+        // every goal, half-time and full time is a beat. Between them the stand's own skills (the card, the song, the camera) are
+        // what the player does; the bot counts one every STAND_SKILL seconds (modelled, not played).
+        { const mid = play.plan!.split('/')[0]!, mm = missionById(mid), row = nights[mid]
+          if (mm && row?.match && endsInside(run.level, mm)) { let t = 0
+            for (const e of timeline(row).events) { for (; t + STAND_SKILL < e.t; t += STAND_SKILL) { sim += STAND_SKILL; beat('challenge', 'match:skill') } sim += e.t - t; t = e.t; beat('challenge', `match:${e.kind}`) } } }
         let pre = play
         if (fs) { const n = feelFinish(fs, {run, sl, play}); pre = n.play; for (const x of n.notes) { notes.push(x); beat(x.k, x.what) } if (at.cur) at.cur.slip = n.slip }
         const fin = finishStory(run, sl, pre)

@@ -29,7 +29,8 @@ export type LiveEv = {
   sure: boolean
 }
 export type Timeline = {events: LiveEv[]; seconds: number; ours: number; theirs: number; /** one side has every goal: the running score is certain */ certain: boolean; us: 'home' | 'away' | null}
-export const MATCH_SECONDS = 240
+/** the whole match on the glass, kick-off to the whistle (seconds of play): the one constant of the clock; 45′ is half of it */
+export const MATCH_SECONDS = 200
 
 /** what a row says about the goals, shared with the season's board (MatchLive): both sides' totals and the listed scorers (all of them, or none) */
 export function goalPlan(m: MatchFacts | null | undefined): {ours: number; theirs: number; scorers: {name: string; minute: number | null}[]; /** a clock only when every goal has a minute and none was scored against */ clocked: boolean} {
@@ -104,3 +105,27 @@ export function liveLine(e: LiveEv, o: {way: Way; club: string; rival: string; w
   const base = `hood.md.${o.way}.us`, key = e.scorer && e.minute !== null && e.sure && o.has(`${base}.full`) ? `${base}.full` : e.scorer ? `${base}.part` : `${base}.anon`
   return fill(word(key), v)
 }
+
+/** the minute on the clock of the glass at second `t` of the match: 0 to 90, the minute only, never a score */
+export function minuteAt(t: number, seconds: number = MATCH_SECONDS): number {
+  const k = Math.max(0, t) / seconds
+  return Math.min(90, Math.floor(k <= 0.5 ? k / 0.5 * 45 : 45 + (k - 0.5) / 0.46 * 45))
+}
+
+/** how long outside the ground (seconds of play) counts as having left it */
+export const LEAVE_AFTER = 1.5
+export type ChapterEnd = 'full-time' | 'left'
+/**
+ * WHEN THE MATCHDAY CHAPTER MAY FINISH. Reaching the barrier is kick-off, not the end: the chapter finishes at full time
+ * (every event of the night lived), or when he walks out of the ground (`outFor` seconds outside it) with only what he has
+ * lived; null while the match goes on.
+ */
+export function chapterEnd(o: {sec: number; seconds: number; sent: number; total: number; outFor: number}): ChapterEnd | null {
+  if (o.sent >= o.total && o.sec >= o.seconds) return 'full-time'
+  return o.outFor >= LEAVE_AFTER ? 'left' : null
+}
+/**
+ * WHAT LEAVING EARLY LEAVES UNKNOWN. The goals still to come when he walked out are only heard from the street (a roar
+ * or a groan, never a name, a minute or a tally); half-time and the whistle he did not live are not said at all.
+ */
+export const afterLeaving = (tl: Timeline, sent: number): LiveEv[] => tl.events.slice(sent).filter(e => e.kind === 'goal' || e.kind === 'against')

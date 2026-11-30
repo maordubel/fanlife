@@ -1,5 +1,5 @@
 import {describe, expect, it} from 'vitest'
-import {at, due, fill, goalPlan, liveCue, liveLine, timeline, type LiveEv} from '@/lib/life/hood/liveMatch'
+import {LEAVE_AFTER, MATCH_SECONDS, afterLeaving, at, chapterEnd, due, fill, minuteAt, goalPlan, liveCue, liveLine, timeline, type LiveEv} from '@/lib/life/hood/liveMatch'
 import {HOOD_WORDS, hoodWord} from '@/lib/life/hood/words'
 import type {ArchiveRef} from '@/lib/life/universal/types'
 
@@ -75,4 +75,30 @@ describe('LIFE · what each way of knowing says', () => {
     expect(liveLine(ev({kind: 'end', us: 2, them: 1}), o('seen'))).toContain('2–1')
   })
   it('fill drops a bracket when a placeholder is empty, and capitalises', () => { expect(fill('a [b {x}] c', {x: null})).toBe('A c'); expect(fill('a [b {x}]', {x: '1'})).toBe('A b 1') })
+})
+
+describe('LIFE · the match is lived at the ground: when the chapter may finish', () => {
+  const tl = timeline(night(2, 1)), total = tl.events.length
+  it('keeps the chapter open while the match goes on and he is in the ground', () => {
+    expect(chapterEnd({sec: 10, seconds: MATCH_SECONDS, sent: 0, total, outFor: 0})).toBeNull()
+    expect(chapterEnd({sec: MATCH_SECONDS, seconds: MATCH_SECONDS, sent: total - 1, total, outFor: 0})).toBeNull()   // the whistle not yet said
+    expect(chapterEnd({sec: MATCH_SECONDS - 1, seconds: MATCH_SECONDS, sent: total, total, outFor: 0})).toBeNull()
+  })
+  it('finishes at full time, and when he has been outside the ground long enough, not before', () => {
+    expect(chapterEnd({sec: MATCH_SECONDS, seconds: MATCH_SECONDS, sent: total, total, outFor: 0})).toBe('full-time')
+    expect(chapterEnd({sec: 30, seconds: MATCH_SECONDS, sent: 1, total, outFor: LEAVE_AFTER - 0.1})).toBeNull()
+    expect(chapterEnd({sec: 30, seconds: MATCH_SECONDS, sent: 1, total, outFor: LEAVE_AFTER})).toBe('left')
+  })
+  it('the clock on the glass shows the minute only: 0 to 90, 45 at half-time', () => {
+    expect(minuteAt(0)).toBe(0); expect(minuteAt(MATCH_SECONDS / 2)).toBe(45); expect(minuteAt(MATCH_SECONDS)).toBe(90); expect(minuteAt(MATCH_SECONDS * 5)).toBe(90)
+    let p = 0; for (let t = 0; t <= MATCH_SECONDS; t += 1) { const m = minuteAt(t); expect(m).toBeGreaterThanOrEqual(p); p = m }
+    expect(hoodWord('hood.md.clock', {minute: '34'})).toBe('34′')
+  })
+  it('leaving early leaves the rest unknown: only the goals still to come, heard from the street, with no name, minute or tally', () => {
+    const t2 = timeline(night(3, 0, 'home', [{name: 'Alpha', minute: 12}, {name: 'Bravo', minute: 47}, {name: 'Cairo', minute: 90}])), rest = afterLeaving(t2, 2)
+    expect(rest.every(e => e.kind === 'goal' || e.kind === 'against')).toBe(true); expect(rest).toHaveLength(2)
+    for (const e of rest) { const line = liveLine(e, o('heard')); expect(line).not.toMatch(/\d|Alpha|Bravo|Cairo/); expect(line.length).toBeGreaterThan(5) }
+    expect(afterLeaving(t2, t2.events.length)).toEqual([])
+    for (const e of afterLeaving(tl, 0)) expect(liveLine(e, o('heard'))).not.toMatch(/\d/)
+  })
 })

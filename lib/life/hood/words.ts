@@ -201,6 +201,7 @@ const EN = {
   'hood.md.late.us.part': '“{scorer} has scored. You just missed it.[ {tally}.]”', 'hood.md.late.us.anon': '“We scored. You just missed it.[ {tally}.]”', 'hood.md.late.them': '“They’ve scored.[ {tally}.] Don’t look at me.”',
   'hood.md.tv.us.part': '“Quiet! Quiet! It’s {scorer}!” The whole pavement goes up.[ {tally}.]', 'hood.md.tv.us.anon': '“Quiet! Quiet!” Then the pavement goes up.[ {tally}.]', 'hood.md.tv.them': '“Ah.” The kiosk man turns the set down a little.[ {tally}.]',
   'hood.md.work.us.part': 'He looks at your face first. “We scored. {scorer}[, in the {minute} minute].”', 'hood.md.work.us.anon': 'He looks at your face first. “Don’t ask me who. We scored.”', 'hood.md.work.them': 'He buys his paper and does not meet your eye. “They got one. Sorry.”',
+  'hood.md.clock': '{minute}′',
   'hood.md.roar.us': 'A roar from inside the ground', 'hood.md.roar.them': 'A long groan from inside the ground',
 } as const
 
