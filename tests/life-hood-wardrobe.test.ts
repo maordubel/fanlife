@@ -56,3 +56,20 @@ describe('the lucky shirt and the record of nights', () => {
     const away = wardrobe(T, {...lucky, flags: chooseShirt(T, lucky, B + 7)}); expect(luckyLine(away, {when: 'turn'})).toBeNull()
   })
 })
+
+import {buyAtKiosk, kioskWindow} from '@/lib/life/hood/wardrobe'
+describe('the kiosk window sells a season he has lived and does not own', () => {
+  const s = S({age: 12})
+  it('one missing season a week, never an owned or future one, no credit', () => {
+    const a = kioskWindow(T, s, 99, 0)!, b = kioskWindow(T, s, 99, 1)!
+    expect(a.kit.year).not.toBe(b.kit.year); expect(a.kit.year).toBeGreaterThan(B + 7); expect(a.kit.year).toBeLessThanOrEqual(B + 12)
+    expect(kioskWindow(T, S({keeps: []}), 99, 0)).toBeNull()
+    expect(kioskWindow(T, s, 0, 0)!.can).toBe(false); expect(buyAtKiosk(T, s, 0, 0, a.kit.year)).toBeNull()
+  })
+  it('buying it puts it in the wardrobe as bought and takes the price; only the window season', () => {
+    const w = kioskWindow(T, s, 99, 0)!, out = buyAtKiosk(T, s, 99, 0, w.kit.year)!
+    expect(out.money).toBe(99 - w.price)
+    expect(ownedHow(T, {...s, bought: out.bought}).get(w.kit.year)).toBe('bought')
+    expect(buyAtKiosk(T, s, 99, 0, B + 7)).toBeNull(); expect(buyAtKiosk(T, s, 99, 0, w.kit.year === B + 9 ? B + 10 : B + 9)).toBeNull()
+  })
+})

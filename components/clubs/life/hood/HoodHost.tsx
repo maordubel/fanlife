@@ -58,7 +58,7 @@ import {Cupboard} from './Cupboard'
 import {Slip} from './Slip'
 import {echoFor, momentOf, MOMENTS} from '@/lib/life/hood/story/moments'
 import {kitCard, loadKitWear, type KitWear} from '@/lib/life/hood/kitWear'
-import {chooseShirt, luckyLine, outcomeOf, recordNight, retireShirt, setLucky, wardrobe, wearAgain, type WardState, type WardrobeView} from '@/lib/life/hood/wardrobe'
+import {buyAtKiosk, kioskWindow, chooseShirt, luckyLine, outcomeOf, recordNight, retireShirt, setLucky, wardrobe, wearAgain, type WardState, type WardrobeView} from '@/lib/life/hood/wardrobe'
 import {cardFound, cardsHeld, kitOfYear, yearOf, type CardThing} from '@/lib/life/hood/things'
 import {afterFind, afterSwapDouble, albumPages, doubleOf, doublesOf, findsOf, isDouble, madeWhole, pageNow, pageOfCard} from '@/lib/life/hood/album'
 import {AlbumScreen} from './AlbumScreen'
@@ -608,7 +608,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
     const s = choose(talk.script, talk.id, i)
     cue('choice')
     if (s.effect === 'hood:slip') { setTalk(null); go({t: 'open', to: 'slip'}); return }
-    if (s.effect === 'hood:rail') { setTalk(null); go({t: 'talkEnd'}); go({t: 'open', to: 'cupboard'}); return }
+    if (s.effect === 'hood:rail') { setTalk(null); go({t: 'talkEnd'}); setAtKiosk(true); go({t: 'open', to: 'cupboard'}); return }
     const run = runRef.current!
     if (s.effect?.startsWith('story:feel:')) { const fe = feelEffect(feelRef.current, {run, sl, play: playRef.current}, s.effect); if (fe.play !== playRef.current) setPlay(fe.play); showNotes(fe.notes) }
     const out = applyEffect(run, sl, playRef.current, s.effect)
@@ -1116,7 +1116,8 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   const wardState = {born: club.born, age: play.state.age, keeps: play.state.keeps, flags: play.state.flags, bonds: play.state.bonds, bought: shirts}
   const ward = wardrobe(club.things, wardState), wornY = ward.worn
   wardRef.current = {view: ward, state: wardState}
-  const [filmStill, setFilmStill] = useState(false)
+  const wornKit = kitOfYear(club.things, ward.worn ?? yearOf(club.born, 7)), wornCard = kitCard(club.things, ward.worn ?? yearOf(club.born, 7))
+  const [filmStill, setFilmStill] = useState(false), [atKiosk, setAtKiosk] = useState(false)
   /** the wardrobe's four hands: put on, lucky, the Box, wear again (flags only, saved with the life: wardrobe.ts) */
   const wardDo = (f: (st: WardState) => Record<string, string | number | boolean> | Readonly<Record<string, string | number | boolean>>) => { const r = wardRef.current; if (!r) return
     setPlay({...playRef.current, state: {...playRef.current.state, flags: {...f(r.state)}}}); window.setTimeout(persist, 0) }
@@ -1129,10 +1130,10 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   const stubs = useMemo<Stub[]>(() => play.state.done.flatMap(id => { const n = nights[id], v8 = n ? view(n, 'result') : null, r = v8?.result; return n && v8 && r ? [{mission: id, date: v8.date, result: r, title: v8.title ?? '', watch: !!watchForNight(club.id, n), clipped: !!play.state.flags[clipFlag(id)]}] : [] }), [play.state.done, play.state.flags, nights, club.id])
   const cup = useMemo(() => cupboardOf({things: club.things, born: club.born, age: play.state.age, money: play.state.money, keeps: play.state.keeps, moments: Object.fromEntries(MOMENTS.flatMap(m => { const id = momentOf(play.state, m.mission); return id ? [[m.mission, id]] : [] })), sources: keepSources, shirts, cards, stubs}), [club.things, club.born, play.state, keepSources, shirts, cards, stubs])
   const onBuy = (year: number) => {
-    const out = buyShirt(cup, year, shirtsRef.current)
+    const st = playRef.current.state, out = buyAtKiosk(club.things, wardState, st.money, st.week, year)
     if (!out) return
-    shirtsRef.current = out.shirts; setShirts(out.shirts)
-    setPlay({...playRef.current, state: {...playRef.current.state, money: out.money}})
+    shirtsRef.current = out.bought; setShirts(out.bought)
+    setPlay({...playRef.current, state: {...st, money: out.money}})
     cue('stamp-new'); window.setTimeout(persist, 0)
     const k = club.things?.kits.find(x => x.year === year); if (k) showBanner('minor', w('hood.cup.got', {season: k.season}))
   }
@@ -1183,7 +1184,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
     ]
     const sl8 = b.night ? view(b.night, 'result').slate : null
     const archive = b.night && sl8 ? {kicker: w(b.approach === 'radio' || b.approach === 'next-door' ? 'story.archive.radio' : 'story.archive.paper'), date: sl8.date ? slateDate(sl8.date) : null, result: sl8.result, title: sl8.title, titleLocale: sl8.titleLocale, source: sl8.publisher ? w('story.archive.source', {publisher: sl8.publisher}) : null} : null
-    const art = d.kept.map(k => (k === 'shirt' ? shirt?.src : null) ?? workerProp(`keep:${k}`)).find(Boolean) ?? workerDoc(b.mission, club.town)
+    const art = d.kept.map(k => (k === 'shirt' ? wornCard : null) ?? workerProp(`keep:${k}`)).find(Boolean) ?? workerDoc(b.mission, club.town)
     return {kind: 'aftermath', kicker: w('story.aftermath'), title: w(`story.m.${b.mission}.title`), lines: [w(`story.m.${b.mission}.aftermath`), ...(knewHow(play.state.flags, b.mission) ? [w(`hood.knew.${knewHow(play.state.flags, b.mission)}`)] : []), ...(noteHow(play.state.flags, b.mission) ? [w(`hood.note2.${noteHow(play.state.flags, b.mission)}`)] : []), ...(momentOf(play.state, b.mission) ? [w(`story.moment.${b.mission}.${momentOf(play.state, b.mission)}.after`)] : []), ...(chips.length ? [] : [w('story.delta.none')])], chips, archive, plate: plateFor(b.mission, 1), art, paper: archive ? WORKER_PAPER : null, go: w('story.card.continue')}
   }
   const noteNow = beat?.k === 'aftermath' && !noteHow(play.state.flags, beat.mission) ? noteOf(beat.night ?? nights[beat.mission], club.legs?.[beat.mission]) : null
@@ -1230,7 +1231,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
         onDream={id => { const st = playRef.current.state, fl = {...st.flags}; if (id) fl[DREAM_FLAG] = id; else delete fl[DREAM_FLAG]; setPlay({...playRef.current, state: {...st, flags: fl}}); cue('click'); window.setTimeout(persist, 0) }}
         onLook={id => { lookingRef.current = id; setLooking(id) }} onWay={id => { setWaypoint(id as PlaceId | null); waypointRef.current = id as PlaceId | null; persist() }} onClose={() => go({t: 'back'})} />}
       {screen === 'album' && <AlbumScreen w={w} pages={album} crest={club.things?.crest ?? null} fresh={freshRef.current} where={albumWhere} onSeen={() => { freshRef.current = [] }} onClose={() => go({t: 'back'})} />}
-      {screen === 'bag' && <BagScreen onAlbum={club.things?.cards.length ? () => go({t: 'open', to: 'album'}) : undefined} w={w} items={bagOf({batteries: 0, dadsScarf: false}, wear, {keeps: play.state.keeps, carried: carried(run, sl, play)}).map(i => ({...i, art: (i.id === 'keep:shirt' ? shirt?.src : null) ?? workerProp(i.id), ...(i.id === 'keep:shirt' && shirt ? {note: w('hood.bag.shirt', {season: shirt.season})} : {})}))} cards={cardsHeld(club.things, cards)} cardsAll={club.things?.cards.length ?? 0} accent={accent} second={accentFor({...club.skin, p: club.skin.s, s: club.skin.p}).accent} onWear={v => { setWear(v); wearRef.current = v; persist() }} onClose={() => go({t: 'back'})} onTab={() => go({t: 'open', to: 'map'})} onCupboard={() => go({t: 'open', to: 'cupboard'})} />}
+      {screen === 'bag' && <BagScreen onAlbum={club.things?.cards.length ? () => go({t: 'open', to: 'album'}) : undefined} w={w} items={bagOf({batteries: 0, dadsScarf: false}, wear, {keeps: play.state.keeps, carried: carried(run, sl, play)}).map(i => ({...i, art: (i.id === 'keep:shirt' ? wornCard : null) ?? workerProp(i.id), ...(i.id === 'keep:shirt' && wornKit ? {note: w('hood.bag.shirt', {season: wornKit.season})} : {})}))} cards={cardsHeld(club.things, cards)} cardsAll={club.things?.cards.length ?? 0} accent={accent} second={accentFor({...club.skin, p: club.skin.s, s: club.skin.p}).accent} onWear={v => { setWear(v); wearRef.current = v; persist() }} onClose={() => go({t: 'back'})} onTab={() => go({t: 'open', to: 'map'})} onCupboard={() => go({t: 'open', to: 'cupboard'})} />}
       {beat?.k === 'watch' && (watchAns
         ? <div className={css.lgWatch} data-life="hood-watch"><WatchCard highlights={watchAns.highlights} more={watchAns.moreHighlights} ourFilm={watchAns.ourFilm} ourFilmFit={watchAns.ourFilmFit} slate={view(beat.night, 'result').slate} accent={accent} onContinue={nextBeat} /></div>
         : <StoryCard view={cardOf({k: 'aftermath', mission: beat.mission, night: beat.night, delta: {bonds: [], money: 0, rep: 0, kept: []}, approach: ''})!} onGo={nextBeat} />)}
@@ -1250,7 +1251,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
           setPlay({...playRef.current, state: {...st, flags: {...st.flags, [captionFlag(cp.of)]: first ? 'first' : true}, rep: st.rep + (first ? 1 : 0)}}); cue('stamp-new')
           window.setTimeout(() => showBanner('major', cp.lines[cp.right]!, hoodWord(first ? 'hood.caption.right.first' : 'hood.caption.right')), 600); window.setTimeout(persist, 0); nextBeat() }} /> })()}
       {beat?.k === 'gesture' && beat.id === 'eye' && (() => { const ey = shirtEye({things: club.things, born: club.born, age: play.state.age, week: play.state.week, flags: play.state.flags}); if (!ey) return null
-        return <ShirtEyeCard w={w} eye={ey} label={seasonLabel} onPick={right => { const st = playRef.current.state
+        return <ShirtEyeCard w={w} eye={{...ey, kit: {...ey.kit, src: kitCard(club.things, ey.kit.year) ?? ey.kit.src}, options: ey.options.map(o => ({...o, src: kitCard(club.things, o.year) ?? o.src}))}} label={seasonLabel} onPick={right => { const st = playRef.current.state
           setPlay({...playRef.current, state: {...st, flags: {...st.flags, [eyeFlag(st.week)]: right ? 'right' : true, ...(right ? {[EYE_RIGHT]: (Number(st.flags[EYE_RIGHT]) || 0) + 1} : {})}, ...(right && (Number(st.flags[EYE_RIGHT]) || 0) < 3 ? {bonds: {...st.bonds, kiosk: (st.bonds.kiosk ?? 0) + 1}} : {})}}); cue(right ? 'stamp-new' : 'click'); sceneRef.current = null; setSceneNow(null) // (the man's regard is earned three times, not every week for ever)
           window.setTimeout(() => showBanner(right ? 'major' : 'minor', hoodWord(right ? 'hood.eye.right' : 'hood.eye.wrong', {season: seasonLabel(ey.kit.year)}), hoodWord(right ? 'hood.eye.right.sub' : 'hood.eye.wrong.sub', {season: seasonLabel(ey.kit.year)})), 600); window.setTimeout(persist, 0); nextBeat() }} /> })()}
       {/* the away list (trip.ts): the way, with his own money; then one place short, and the mate he promised to wait for */}
@@ -1277,7 +1278,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       {beat && beat.k !== 'watch' && !(beat.k === 'aftermath' && noteNow) && !(beat.k === 'stage-end' && beat.stage === 'adult' && wayHomeNow(play.state.flags)) && cardOf(beat) && <StoryCard key={`${beat.k}-${beats.length}`} view={cardOf(beat)!} onGo={nextBeat} reduced={reducedEff} />}
       {matchMin !== null && screen === 'playing' && <div className={css.lgGlass + ' ' + css.lgMatchClock} role="status" data-life="hood-match-clock">{w('hood.md.clock', {minute: String(matchMin)})}</div>}
       {screen === 'film' && glass && <Film w={w} still={filmStill} scarf={{p: club.skin.p, s: club.skin.s}} glass={glass} shirt={shirt ? {src: shirt.src, season: shirt.season} : null} crest={club.things?.crest ?? null} night={filmNight} goal={filmGoal} onSkip={endFilm} />}
-      {screen === 'cupboard' && <Cupboard w={w} c={cup} crest={club.things?.crest ?? null} art={id => workerProp(`keep:${id}`)} links={{album: '/album', kits: `${clubHref}/kit-archive`, archive: `${clubHref}/history`}} onBuy={onBuy} onFilm={id => playFilm(id, null)} onClose={() => go({t: 'back'})} onTab={to => go({t: 'open', to})} ward={ward} onWear={y => wardDo(st => chooseShirt(club.things, st, y))} onLucky={y => wardDo(st => setLucky(club.things, st, y))} onRetire={y => wardDo(st => retireShirt(club.things, st, y))} onAgain={y => wardDo(st => wearAgain(st, y))} />}
+      {screen === 'cupboard' && <Cupboard w={w} c={cup} crest={club.things?.crest ?? null} art={id => workerProp(`keep:${id}`)} links={{album: '/album', kits: `${clubHref}/kit-archive`, archive: `${clubHref}/history`}} onBuy={onBuy} onFilm={id => playFilm(id, null)} onClose={() => { setAtKiosk(false); go({t: 'back'}) }} onTab={to => { setAtKiosk(false); go({t: 'open', to}) }} ward={ward} kiosk={atKiosk ? kioskWindow(club.things, wardState, play.state.money, play.state.week) : null} onWear={y => wardDo(st => chooseShirt(club.things, st, y))} onLucky={y => wardDo(st => setLucky(club.things, st, y))} onRetire={y => wardDo(st => retireShirt(club.things, st, y))} onAgain={y => wardDo(st => wearAgain(st, y))} />}
       {screen === 'slip' && slipFrozen.current.length > 0 && <Slip w={w} slip={slipFrozen.current} triviaHref={`${clubHref}/play`} onPaid={onSlipPaid} onClose={() => go({t: 'back'})} />}
       {!bootGone && <Boot w={w} out={screen !== 'boot'} />}
       {error && <div className={css.lgErr}><section className={css.lgCard} role="alertdialog" aria-label={w('hood.boot.err')}><h2>{w('hood.brand')}</h2><p>{w('hood.err')}</p></section></div>}

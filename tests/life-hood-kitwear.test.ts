@@ -1,6 +1,6 @@
 import {readFileSync} from 'node:fs'
 import {describe, expect, it} from 'vitest'
-import {colourAt, isYellow, kitCard, kitWearOf, loadKitWear, paintKit, readKit, wornLook, _forgetKits, type KitLook, type Paint2D} from '@/lib/life/hood/kitWear'
+import {colourAt, isYellow, kitCard, kitWearOf, loadKitWear, paintKit, readKit, _forgetKits, type KitLook, type Paint2D} from '@/lib/life/hood/kitWear'
 import type {HoodThings} from '@/lib/life/hood/things'
 
 const FB = {main: '#1d4fa0', second: '#ffffff'}
@@ -29,10 +29,16 @@ describe('kitWear: the season shirt read from the real SVG', () => {
     for (const bad of ['', 'not svg', '<svg><g data-layer="shirt-body"><rect fill="oops"/></g>']) { const l = readKit(bad, FB); expect(l.pattern).toBe('plain'); expect(l.main).toBe(FB.main) }
     const w = kitWearOf({year: 1978, season: '1978-79', src: '/x.svg'}, null, FB); expect(w.read).toBe(false); expect(w.main).toBe(FB.main); expect(w.url).toBe('/x.svg')
   })
-  it('no yellow on a body: the club skin instead (the AEK shirt)', () => {
-    expect(isYellow('#f2c500')).toBe(true); expect(isYellow('#00874f')).toBe(false)
+  it('the real club shirt is exempt from no-yellow: AEK yellow and black is worn as drawn', () => {
     const w = kitWearOf({year: 1978, season: '1978-79', src: '/a.svg'}, file('aek-athens', 'aek-fka-196213'), FB)
-    expect(w.pattern).toBe('plain'); expect(w.main).toBe(FB.main); expect(w.read).toBe(false)
+    expect(isYellow(w.main)).toBe(true); expect(w.pattern).toBe('stripes'); expect(w.main).toBe('#f2c500'); expect(w.second).toBe('#111111'); expect(w.read).toBe(true)
+  })
+  it('Olympiacos 1985/86 is red with thin white pinstripes, drawn thin on the body', () => {
+    const l = readKit(file('olympiacos', 'oly-fka-111431'), FB)
+    expect(l.pattern).toBe('pinstripes'); expect(l.second).toBe('#ffffff'); expect(l.count).toBe(10)
+    const share = Array.from({length: 600}, (_, i) => colourAt(l, (i + 0.5) / 600, 0.6)).filter(c => c === l.second).length / 600
+    expect(share).toBeGreaterThan(0.08); expect(share).toBeLessThan(0.25)
+    const eq = readKit(file('olympiacos', 'oly-fka-111430'), FB); expect(eq.pattern).toBe('stripes')
   })
   it('paints by sampling colourAt: plain is one fill, a pattern fills cells', () => {
     const a = rec(); paintKit(readKit('', FB), a.g); expect(a.log.length).toBe(1)
@@ -46,7 +52,7 @@ describe('kitWear: the season shirt read from the real SVG', () => {
     expect(x?.season).toBe('1983-84'); expect(y).toBe(x); expect(n).toBe(1); expect(kitCard(things, 1986)).toBe('/b.svg')
     expect(await loadKitWear(things, null, FB, async () => { throw new Error('x') })).not.toBeNull()
     expect(await loadKitWear({crest: null, cards: [], kits: []}, 1983, FB)).toBeNull()
-    expect(wornLook(x!, FB).pattern).toBe('hoops')
+    expect(x!.pattern).toBe('hoops')
   })
 })
 

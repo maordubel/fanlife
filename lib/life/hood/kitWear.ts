@@ -12,8 +12,8 @@
  * Pure where it can be: `readKit(svg)` and `paintKit(look, ctx)` touch no DOM (a context is handed in), so the tests read
  * real files from disk. `loadKitWear` is the only function that fetches, caches per url, and never throws: a file that
  * cannot be read gives the club's own skin colours in a plain shirt (rule: nothing waits on a file, rule 104).
- * No yellow on a body (rule 8): a shirt whose colours fall in hue 38 to 70 is worn as the club's skin colours; its 2D
- * card still shows the real thing.
+ * The real club shirt is EXEMPT from the no-yellow rule in LIFE (owner, 30.11.2026): a yellow kit is worn and shown as it
+ * is, with its maker's logo and its sponsor as the kit archive draws them. The rule still holds for everything that is ours.
  */
 import {kitOfYear, type HoodThings} from './things'
 
@@ -88,12 +88,6 @@ export function readKit(svg: string, fb: KitFallback): KitLook {
   } catch { return plain }
 }
 
-/** a shirt on a body must never be yellow (rule 8): the club's own skin colours instead, plain */
-export function wornLook(l: KitLook, fb: KitFallback): KitLook {
-  if (isYellow(l.main) || isYellow(l.second) || isYellow(l.collar)) return {pattern: 'plain', main: fb.main, second: fb.second, sleeve: fb.main, collar: fb.second, count: 0, at: []}
-  return l
-}
-
 /** the 2D context the painter needs (a canvas gives it; the tests give a recorder) */
 export type Paint2D = {fillStyle: string | CanvasGradient | CanvasPattern; fillRect(x: number, y: number, w: number, h: number): void; beginPath(): void; moveTo(x: number, y: number): void; lineTo(x: number, y: number): void; closePath(): void; fill(): void}
 export const STRIP_W = 256, STRIP_H = 256
@@ -109,7 +103,8 @@ export function colourAt(l: KitLook, u: number, v: number): string {
   const bars = (lo: number, hi: number, dflt: number) => l.count > 0 ? Math.min(hi, Math.max(lo, even(l.count * 2))) : dflt
   switch (l.pattern) {
     case 'stripes': { const n = bars(8, 10, 8); return Math.floor(f(u) * n) % 2 === 1 ? l.second : l.main }
-    case 'pinstripes': return f(u * 14) < 0.28 ? l.second : l.main
+    // thin lines of the second colour: as many as the drawing shows across its front, twice round the body
+    case 'pinstripes': { const n = Math.max(16, Math.min(28, l.count * 2)); return f(u * n) < 0.16 ? l.second : l.main }
     case 'hoops': { const n = bars(6, 8, 6); return Math.floor(Math.min(0.9999, Math.max(0, 1 - v)) * n) % 2 === 1 ? l.second : l.main }
     case 'band': return v > 0.42 && v < 0.68 ? l.second : l.main
     case 'halves': return u < 0.5 ? l.second : l.main
@@ -137,8 +132,7 @@ const keyOf = (url: string, l: KitLook) => `${url}|${l.pattern}|${l.main}|${l.se
 /** build the object from an already read file (used by the loader and the tests) */
 export function kitWearOf(k: {year: number; season: string; src: string}, svg: string | null, fb: KitFallback): KitWear {
   const read = svg !== null && svg.includes('data-layer="shirt-body"'), look = read ? readKit(svg!, fb) : readKit('', fb)
-  const worn = wornLook(look, fb)
-  return {...worn, season: k.season, year: k.year, url: k.src, read: read && worn === look, key: keyOf(k.src, worn)}
+  return {...look, season: k.season, year: k.year, url: k.src, read, key: keyOf(k.src, look)}
 }
 
 /** the season's shirt for a year, or null when the club has no kit on file. Fetched once per url. */

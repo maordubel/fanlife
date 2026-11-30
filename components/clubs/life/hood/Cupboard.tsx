@@ -2,7 +2,7 @@
 /** LIFE · the game — the cupboard: the rail of real shirts, the shelf of what the chapters left him, the stubs of the nights he was at, the stickers. Every thing says when it came and can be lived again (`lib/life/hood/cupboard.ts`). */
 import type {Cupboard as Model, Kept} from '@/lib/life/hood/cupboard'
 import type {FilmId} from '@/lib/life/hood/film'
-import type {WardrobeView} from '@/lib/life/hood/wardrobe'
+import type {KioskWindow, WardrobeView} from '@/lib/life/hood/wardrobe'
 import {Icon} from './Icons'
 import css from './hood.module.css'
 
@@ -12,7 +12,7 @@ function Tag({w, k}: {w: W; k: Kept}) {
   return <small className={css.lgCupWhen}>{k.year !== null ? w('hood.cup.when', {age: String(k.age), year: String(k.year)}) : w('hood.cup.when.age', {age: String(k.age)})}</small>
 }
 
-export function Cupboard({w, c, crest, art, links, onBuy, onFilm, onClose, onTab, ward = null, onWear, onLucky, onRetire, onAgain}: {w: W; /** his shirts: tap one to put it on (`wardrobe.ts`) */ ward?: WardrobeView | null; onWear?: (year: number) => void; onLucky?: (year: number | null) => void; onRetire?: (year: number) => void; onAgain?: (year: number) => void; c: Model; crest: string | null; /** a painted picture of a kept thing, where one exists */ art: (id: string) => string | null; links: {album: string; kits: string; archive: string}; onBuy: (year: number) => void; onFilm: (id: FilmId) => void; onClose: () => void; onTab: (to: 'map' | 'bag') => void}) {
+export function Cupboard({w, c, crest, art, links, onBuy, onFilm, onClose, onTab, ward = null, kiosk = null, onWear, onLucky, onRetire, onAgain}: {w: W; /** his shirts: tap one to put it on (`wardrobe.ts`) */ ward?: WardrobeView | null; /** the shirt in the kiosk's window, only when he came from the kiosk counter */ kiosk?: KioskWindow | null; onWear?: (year: number) => void; onLucky?: (year: number | null) => void; onRetire?: (year: number) => void; onAgain?: (year: number) => void; c: Model; crest: string | null; /** a painted picture of a kept thing, where one exists */ art: (id: string) => string | null; links: {album: string; kits: string; archive: string}; onBuy: (year: number) => void; onFilm: (id: FilmId) => void; onClose: () => void; onTab: (to: 'map' | 'bag') => void}) {
   const things = c.shelf.filter(k => k.id !== 'shirt'), first = c.shelf.find(k => k.id === 'shirt') ?? null
   return (
     <section className={css.lgScreen + ' ' + css.lgCup} data-solid="true" aria-label={w('hood.cup.title')} data-life="hood-cupboard">
@@ -26,9 +26,10 @@ export function Cupboard({w, c, crest, art, links, onBuy, onFilm, onClose, onTab
         <p className={css.lgCupPride}>{crest && <img src={crest} alt="" decoding="async" />}<b>{String(c.total)}</b><span>{w('hood.cup.pride')}</span><em>{w('hood.cup.money', {n: String(c.money)})}</em></p>
       </header>
       <div className={css.lgCupBody}>
-        {ward && ward.owned.length > 0 && (
+        {ward && (
           <section className={css.lgWard} aria-label={w('hood.ward.title')} data-life="hood-wardrobe">
-            <h2>{w('hood.ward.title')}<small>{w('hood.ward.count', {n: String(ward.mine), all: String(ward.lived)})}</small></h2>
+            <h2>{w('hood.ward.title')}<small>{ward.lived > 0 ? w('hood.ward.count', {n: String(ward.mine), all: String(ward.lived)}) : ''}</small><a className="min-h-tap" href={links.kits}>{w('hood.ward.kits')}<Icon n="chevron" /></a></h2>
+            {ward.owned.length === 0 && <p className={css.lgCupNone}>{w('hood.cup.rail.none')}</p>}
             <ul className={css.lgWardGrid}>
               {ward.owned.map(o => (
                 <li key={o.year} data-worn={o.worn ? 'true' : undefined} data-lucky={o.lucky ? 'true' : undefined} data-boxed={o.retired ? 'true' : undefined}>
@@ -42,32 +43,13 @@ export function Cupboard({w, c, crest, art, links, onBuy, onFilm, onClose, onTab
                     {ward.owned.filter(x => !x.retired).length > 1 && <button type="button" className={css.lgWardBtn + ' min-h-tap'} onClick={() => onRetire?.(o.year)}>{w('hood.ward.retire')}</button>}</>}
                 </li>
               ))}
-              {ward.missing.map(k => <li key={`m${k.year}`} data-missing="true"><img src={k.src} alt="" loading="lazy" decoding="async" /><b>{k.season}</b><small>{w('hood.ward.missing')}</small></li>)}
+              {ward.missing.map(k => { const inWindow = kiosk?.kit.year === k.year
+                return <li key={`m${k.year}`} data-missing={inWindow ? undefined : 'true'} data-window={inWindow ? 'true' : undefined}><img src={k.src} alt="" loading="lazy" decoding="async" /><b>{k.season}</b><small>{w(inWindow ? 'hood.ward.window' : 'hood.ward.missing')}</small>
+                  {inWindow && kiosk && <button type="button" className={css.lgWardBtn + ' min-h-tap'} disabled={!kiosk.can} onClick={() => onBuy(k.year)}>{kiosk.can ? w('hood.ward.buy', {n: String(kiosk.price)}) : w('hood.ward.window.short', {n: String(kiosk.price - c.money)})}</button>}</li> })}
             </ul>
+            {kiosk && !kiosk.can && <p className={css.lgCupHint}>{w('hood.cup.slip.hint')}</p>}
           </section>
         )}
-        <section className={css.lgCupRail} aria-label={w('hood.cup.rail')}>
-          <h2>{w('hood.cup.rail')}<small>{c.seasons > 0 ? w('hood.cup.rail.count', {n: String(c.rail.length), all: String(c.seasons)}) : ''}</small><a className="min-h-tap" href={links.kits}>{w('hood.cup.kits')}<Icon n="chevron" /></a></h2>
-          {ward && ward.owned.length > 0 ? null : c.rail.length === 0 ? <p className={css.lgCupNone}>{w('hood.cup.rail.none')}</p> : (
-            <ul className={css.lgCupHang}>
-              {c.rail.map(h => (
-                <li key={h.year} data-how={h.how}>
-                  <i aria-hidden="true" /><img src={h.src} alt="" loading="lazy" decoding="async" />
-                  <b>{h.season}</b><small>{w(h.how === 'first' ? 'hood.cup.first' : 'hood.cup.bought')}</small>
-                  {h.how === 'first' && first && <>{first.momentKey && <span className={css.lgCupNote}>{w(first.momentKey)}</span>}{first.film && <button type="button" className={css.lgCupAgain + ' min-h-tap'} onClick={() => onFilm(first.film!)}><Icon n="chevron" />{w('hood.cup.again')}</button>}</>}
-                </li>
-              ))}
-              {c.shop.map(k => (
-                <li key={k.year} data-how="shop">
-                  <i aria-hidden="true" /><img src={k.src} alt="" loading="lazy" decoding="async" />
-                  <b>{k.season}</b>
-                  <button type="button" className={css.lgCupBuy + ' min-h-tap'} disabled={!k.can} onClick={() => onBuy(k.year)}>{k.can ? w('hood.cup.buy', {n: String(k.price)}) : w('hood.cup.short', {n: String(k.price - c.money)})}</button>
-                </li>
-              ))}
-            </ul>
-          )}
-          {c.shop.some(k => !k.can) && <p className={css.lgCupHint}>{w('hood.cup.slip.hint')}</p>}
-        </section>
         <div className={css.lgCupSide}>
           <section aria-label={w('hood.cup.shelf')}>
             <h2>{w('hood.cup.shelf')}</h2>
