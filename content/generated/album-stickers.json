@@ -10229,11 +10229,15 @@
    "person_id": "pl_2642041911",
    "name": "Ya'akov Hodorov",
    "code": "HTA–05",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q342990",
-   "source": null,
+   "source": {
+    "file": "Ya'akov Hodorov Section: Hapoel Tel Aviv archive photograph (supplied by the owner)",
+    "via": "card",
+    "image": "cards/hodorov.png"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",

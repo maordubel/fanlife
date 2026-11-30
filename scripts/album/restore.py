@@ -75,9 +75,11 @@ def tone(rgb, skin_box):
     TA, TB = 13.0, 19.0                          # a light olive skin, the middle of the album's range
     if chroma < 5:                               # a grey photograph: tint it by its light, as the printers did
         L = lab[..., 0] / 255
-        k = np.clip(1.35 - L, .55, 1.15)         # deeper tint in the shadows, paler in the light
-        lab[..., 1] = 128 + (TA + 3) * k
-        lab[..., 2] = 128 + (TB + 6) * k
+        # a hand-tinted print: warm skin in the mid tones, a cooler brown in the darkest (hair, brows), paper-white kept
+        k = np.clip(1.5 - L * 1.1, .7, 1.35) * np.clip((L - .06) / .22, .35, 1)
+        lab[..., 1] = 128 + (TA + 8) * k
+        lab[..., 2] = 128 + (TB + 14) * k
+        lab[..., 0] = np.clip(lab[..., 0] * 1.04 + 4, 0, 255)   # old prints are flat: lift them a touch
     else:
         da, db = TA - a, TB - b
         far = np.hypot(da, db)
