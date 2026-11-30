@@ -6,7 +6,7 @@ import {LifeGame} from '@/components/clubs/life/LifeGame'
 import {HoodDoor} from '@/components/clubs/life/hood/HoodDoor'
 import {rushView} from '@/lib/clubs/life/rush'
 import {LIFE_TIMELINE} from '@/lib/clubs/life/packs'
-import {storyNights} from '@/lib/life/hood/story/night'
+import {storyLegs, storyNights} from '@/lib/life/hood/story/night'
 import {lifeThings} from '@/lib/clubs/life/things'
 import {markFor} from '@/lib/brand/logos'
 import {clubLife} from '@/lib/clubs/life/pack'
@@ -53,10 +53,11 @@ export default async function Page({params, searchParams}: {params: {slug: strin
     const life = (LIFE_TIMELINE as Record<string, {birthYear?: number; chapterNights?: Record<string, string>} | undefined>)[id]
     const birth = life?.birthYear
     const born = typeof birth === 'number' ? birth : null
+    const hoodNights = storyNights(rushView(club.data), born, undefined, life?.chapterNights)
     return (
       <ClubSurface theme={club.data.theme} clubId={id} locale="en" tabbar={false}>
         <main id="main">
-          <HoodDoor mark={markFor(headers().get('host'), 192)} club={{id, things: lifeThings(club.data), skin: pack.skin, cast: pack.cast, nights: storyNights(rushView(club.data), born, undefined, life?.chapterNights), town: club.data.identity.city, born, country: club.data.identity.country}} quality={searchParams.quality === 'high' ? 'high' : searchParams.quality === 'lite' ? 'lite' : undefined} />
+          <HoodDoor mark={markFor(headers().get('host'), 192)} club={{id, things: lifeThings(club.data), skin: pack.skin, cast: pack.cast, nights: hoodNights, legs: storyLegs(rushView(club.data), hoodNights), town: club.data.identity.city, born, country: club.data.identity.country}} quality={searchParams.quality === 'high' ? 'high' : searchParams.quality === 'lite' ? 'lite' : undefined} />
         </main>
       </ClubSurface>
     )

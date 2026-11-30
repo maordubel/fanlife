@@ -89,3 +89,23 @@ export function storyNights(view: ClubArchiveView, birthYear: number | null, mis
   }
   return out
 }
+
+/**
+ * THE FIRST LEG under a chapter's night (the owner's screenplay: the two-match note). When the night a chapter stands on
+ * is a scoreline, and the club's archive records another scoreline between the same two sides in the weeks before it,
+ * with the grounds changed over, that earlier row is the first leg. Both are rows as approved; nothing is inferred
+ * about who went through. Mission id → the first leg (with its `match` read).
+ */
+export const LEG_DAYS = 35
+/** the two rows are one tie: the archive files them under the same competition, or says of each that it is a leg (a league
+ * derby a fortnight before a cup night between the same two sides is two matches, not a tie) */
+const sameTie = (a: ArchiveRef, b: ArchiveRef): boolean => { const x = (a.hint ?? '').trim().toLowerCase(), y = (b.hint ?? '').trim().toLowerCase(); return (!!x && x === y) || (/\bleg\b/.test(x) && /\bleg\b/.test(y)) }
+export function storyLegs(view: ClubArchiveView, nights: Readonly<Record<string, ArchiveRef>>): Record<string, ArchiveRef> {
+  const names = [...new Set([view.name, ...view.ownNames].filter(Boolean))], out: Record<string, ArchiveRef> = {}
+  const day = (n: ArchiveRef) => (n.on ? Date.parse(n.on) : NaN)
+  const rows = view.anchors.filter(a => a.precision === 'day' && a.on).map(a => ({a, m: a.match ?? readMatch(a.title, names)})).filter(r => r.m)
+  for (const [id, n] of Object.entries(nights)) { const m = n.match, t = day(n); if (!m || !Number.isFinite(t)) continue
+    const first = rows.filter(r => { const dt = (t - day(r.a)) / 86400000; return dt > 0 && dt <= LEG_DAYS && r.m!.home === m.away && r.m!.away === m.home && sameTie(r.a, n) }).sort((x, y) => day(y.a) - day(x.a))[0]
+    if (first) out[id] = {...first.a, match: first.m!} }
+  return out
+}
