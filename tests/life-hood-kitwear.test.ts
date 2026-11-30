@@ -1,6 +1,6 @@
 import {readFileSync} from 'node:fs'
 import {describe, expect, it} from 'vitest'
-import {isYellow, kitCard, kitWearOf, loadKitWear, paintKit, readKit, wornLook, _forgetKits, type KitLook, type Paint2D} from '@/lib/life/hood/kitWear'
+import {colourAt, isYellow, kitCard, kitWearOf, loadKitWear, paintKit, readKit, wornLook, _forgetKits, type KitLook, type Paint2D} from '@/lib/life/hood/kitWear'
 import type {HoodThings} from '@/lib/life/hood/things'
 
 const FB = {main: '#1d4fa0', second: '#ffffff'}
@@ -34,12 +34,9 @@ describe('kitWear: the season shirt read from the real SVG', () => {
     const w = kitWearOf({year: 1978, season: '1978-79', src: '/a.svg'}, file('aek-athens', 'aek-fka-196213'), FB)
     expect(w.pattern).toBe('plain'); expect(w.main).toBe(FB.main); expect(w.read).toBe(false)
   })
-  it('paints stripes mirrored onto the back, hoops across, plain flat', () => {
-    const hoops = readKit(file('celtic', 'ce-fka-117719'), FB), a = rec(); paintKit(hoops, a.g)
-    expect(a.log[0]).toBe('#00874f:0,0,256,256'); expect(a.log.length).toBe(4); expect(a.log[1]!.startsWith('#ffffff:0,')).toBe(true)
-    const st: KitLook = {...hoops, pattern: 'stripes', count: 1, at: [{from: 0.4, to: 0.6}]}, b = rec(); paintKit(st, b.g)
-    expect(b.log.length).toBe(3)
-    const c = rec(); paintKit(readKit('', FB), c.g); expect(c.log.length).toBe(1)
+  it('paints by sampling colourAt: plain is one fill, a pattern fills cells', () => {
+    const a = rec(); paintKit(readKit('', FB), a.g); expect(a.log.length).toBe(1)
+    const b = rec(); paintKit(readKit(file('celtic', 'ce-fka-117719'), FB), b.g); expect(b.log.length).toBeGreaterThan(100)
   })
   it('loads once per url, takes the season of the year, one source for the 2D card', async () => {
     _forgetKits()
@@ -77,5 +74,22 @@ describe('Olympiacos 1986 season', () => {
     expect(k).toBeTruthy()
     const l = readKit(readFileSync(`public/club-kits/olympiacos/svg/${k!.id}.svg`, 'utf8'), FB)
     expect(['stripes', 'pinstripes']).toContain(l.pattern); expect(l.main).not.toBe(l.second); expect(l.count).toBeGreaterThan(1)
+  })
+})
+
+describe('colourAt: equal bars that read on the body', () => {
+  const L = (pattern: KitLook['pattern'], count: number): KitLook => ({pattern, main: '#c8102e', second: '#ffffff', sleeve: '#c8102e', collar: '#ffffff', count, at: []})
+  const sweep = (f: (t: number) => string, n = 400) => { const c = Array.from({length: n}, (_, i) => f((i + 0.5) / n)); return {changes: c.slice(1).filter((v, i) => v !== c[i]).length, main: c.filter(v => v === '#c8102e').length / n} }
+  it('stripes: at least 6 changes round the chest, both colours 35 to 65%, with 1 or 4 drawn stripes or none read', () => {
+    for (const n of [0, 1, 4]) { const r = sweep(u => colourAt(L('stripes', n), u, 0.6)); expect(r.changes).toBeGreaterThanOrEqual(6); expect(r.main).toBeGreaterThan(0.35); expect(r.main).toBeLessThan(0.65) }
+  })
+  it('hoops: at least 3 changes up the front; halves: exactly one across the front', () => {
+    expect(sweep(v => colourAt(L('hoops', 3), 0.5, v)).changes).toBeGreaterThanOrEqual(3)
+    expect(sweep(u => colourAt(L('halves', 1), 0.25 + u * 0.5, 0.6)).changes).toBe(1)
+  })
+  it('a sash is on the front only, shoulder to hip', () => {
+    const l = L('sash', 1); let front = 0, back = 0
+    for (let v = 0.2; v < 1; v += 0.02) for (let u = 0; u < 1; u += 0.01) if (colourAt(l, u, v) === l.second) (u > 0.25 && u < 0.75 ? front++ : back++)
+    expect(front).toBeGreaterThan(20); expect(back).toBe(0)
   })
 })

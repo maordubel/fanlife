@@ -99,20 +99,35 @@ export type Paint2D = {fillStyle: string | CanvasGradient | CanvasPattern; fillR
 export const STRIP_W = 256, STRIP_H = 256
 
 /**
- * Paint the body's strip. The canvas is the shirt wrapped round the body: x is u (0.5, the middle, is the front centre,
- * and 0 and 1 the back centre), y is down from the shoulder (canvas top is v = 1). Stripes are drawn on the front's half
- * (u 0.25 to 0.75) and mirrored onto the back, so the back is the same shirt by construction.
+ * The colour of the shirt at (u, v) on the body: u runs round it (0.5 the front centre, 0 and 1 the back centre), v from
+ * the hem (0) to the shoulder (1). Pure, so the pattern is tested without a browser; the canvas painter only samples this.
+ * The drawing's own proportions are not copied (a thin pinstripe on a 340 wide drawing is one hair on a body): bars are
+ * equal and countable, their number taken from the SVG when it was read, else 8 round the body.
  */
+export function colourAt(l: KitLook, u: number, v: number): string {
+  const f = (x: number) => x - Math.floor(x), even = (n: number) => Math.round(n / 2) * 2
+  const bars = (lo: number, hi: number, dflt: number) => l.count > 0 ? Math.min(hi, Math.max(lo, even(l.count * 2))) : dflt
+  switch (l.pattern) {
+    case 'stripes': { const n = bars(8, 10, 8); return Math.floor(f(u) * n) % 2 === 1 ? l.second : l.main }
+    case 'pinstripes': return f(u * 14) < 0.28 ? l.second : l.main
+    case 'hoops': { const n = bars(6, 8, 6); return Math.floor(Math.min(0.9999, Math.max(0, 1 - v)) * n) % 2 === 1 ? l.second : l.main }
+    case 'band': return v > 0.42 && v < 0.68 ? l.second : l.main
+    case 'halves': return u < 0.5 ? l.second : l.main
+    case 'sash': return u > 0.25 && u < 0.75 && Math.abs((u - 0.5) + (v - 0.6) * 0.3) < 0.05 ? l.second : l.main
+    case 'diagonal': return Math.floor(f(u + v * 0.5) * 8) % 2 === 1 ? l.second : l.main
+    default: return l.main
+  }
+}
+
+/** Paint the body's strip by sampling `colourAt` (canvas top is v = 1). */
 export function paintKit(l: KitLook, g: Paint2D, w = STRIP_W, h = STRIP_H): void {
   g.fillStyle = l.main; g.fillRect(0, 0, w, h)
-  g.fillStyle = l.second
-  if (l.pattern === 'hoops' || l.pattern === 'band') for (const b of l.at) g.fillRect(0, Math.max(0, b.from) * h, w, Math.max(1, (Math.min(1, b.to) - Math.max(0, b.from)) * h))
-  else if (l.pattern === 'stripes' || l.pattern === 'pinstripes') {
-    for (const b of l.at) { const x0 = 0.25 + Math.max(0, b.from) * 0.5, x1 = 0.25 + Math.min(1, b.to) * 0.5, wd = Math.max(1, (x1 - x0) * w)
-      g.fillRect(x0 * w, 0, wd, h); g.fillRect((1 - x1) * w, 0, wd, h) }
-  } else if (l.pattern === 'halves') { g.fillRect(0, 0, w * 0.5, h) }
-  else if (l.pattern === 'sash') { g.beginPath(); g.moveTo(w * 0.28, 0); g.lineTo(w * 0.42, 0); g.lineTo(w * 0.72, h); g.lineTo(w * 0.58, h); g.closePath(); g.fill() }
-  else if (l.pattern === 'diagonal') { const n = Math.max(4, Math.min(10, l.count)); for (let i = 0; i < n; i++) { const x = w * i / n; g.beginPath(); g.moveTo(x, 0); g.lineTo(x + w / n / 2, 0); g.lineTo(x + w / n / 2 - h * 0.3, h); g.lineTo(x - h * 0.3, h); g.closePath(); g.fill() } }
+  if (l.pattern === 'plain') return
+  const cell = 2
+  for (let y = 0; y < h; y += cell) for (let x = 0; x < w; x += cell) {
+    const c = colourAt(l, (x + cell / 2) / w, 1 - (y + cell / 2) / h)
+    if (c !== l.main) { g.fillStyle = c; g.fillRect(x, y, cell, cell) }
+  }
 }
 
 const CACHE = new Map<string, Promise<KitWear>>()
