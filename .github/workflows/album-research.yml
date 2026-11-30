@@ -1,0 +1,30 @@
+name: album-research
+# THE ALBUM (30.11.2026): hunt Commons for real photographs of the men the album still paints — every name he goes by,
+# in every script — and write a numbered review sheet. Nothing reaches a sticker until a reviewer approves a pick in
+# content/manual/album-photo-picks.json. Output lands on branch claude/album-research-out (never on main).
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/album-research]
+permissions:
+  contents: write
+concurrency: {group: album-research, cancel-in-progress: true}
+jobs:
+  hunt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install pillow "opencv-contrib-python-headless<5" numpy rembg onnxruntime playwright
+      - name: Hunt
+        continue-on-error: true
+        run: python scripts/album/research_photos.py --out content/generated/album-research
+      - name: Publish the review
+        run: |
+          git config user.name "fanlife-bot"; git config user.email "bot@users.noreply.github.com"
+          git checkout -B claude/album-research-out
+          git add -f content/generated/album-research
+          git commit -qm "album research: Commons candidates for the painted men" || true
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/claude/album-research-out
