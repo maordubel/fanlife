@@ -290,6 +290,21 @@ def _dressed(card, kit, pg, session):
     h = head_cut(card, session)
     if not h:
         return None
+    # room on every side (owner, 30.11.2026, after Rafi Cohen's sticker): the whole shirt with its sleeves, and air above
+    # the hair for the ivory halo — a picture cropped tight to his head cut both, and he looked like a head on a stump
+    fx0, fy0, fw0, fh0 = h['f']
+    ox, oy, ob = int(fw0 * 1.7), int(fh0 * .45), int(fh0 * 2.4)
+    big = Image.new('RGBA', (h['im'].width + 2 * ox, h['im'].height + oy + ob), (0, 0, 0, 0))
+    big.paste(h['im'], (ox, oy))
+    h['im'] = big
+    h['f'] = (fx0 + ox, fy0 + oy, fw0, fh0)
+    for k in ('chin', 'jaw_top', 'neck_end'):
+        h[k] = h[k] + oy
+    for k in ('neck_l', 'neck_r', 'cx'):
+        h[k] = h[k] + ox
+    if isinstance(h.get('neck_row'), (int, float)):
+        h['neck_row'] = h['neck_row'] + oy
+    h['jaw'] = np.asarray(h['jaw'], dtype=float) + np.array([ox, oy], dtype=float)
     head, f = h['im'], h['f']
     fx, fy, fw, fh = f
     sl = shirt_layer(pg, kit, f, head.size, target=max(h['neck_end'], h['chin'] + fh * .3), chin_y=h['chin'])
@@ -360,7 +375,7 @@ def _dressed(card, kit, pg, session):
 # ---------------------------------------------------------------------------------------------------------------------
 RW, RH = 240, 330
 PANEL = (14, 14, 212, 252)          # x, y, w, h — the coloured field the player stands in
-R_EYE, R_FACE = 0.36, 0.30          # eyes at 36% of the field, face a quarter of its height: every sticker alike
+R_EYE, R_FACE = 0.37, 0.27          # eyes at 36% of the field, face a quarter of its height: every sticker alike
 IVORY, INK = '#FBF6EA', '#15130F'
 RETRO_FONTS = [('Shrikhand', 'shrikhand-latin-400-normal', 400, False), ('Shrikhand', 'shrikhand-latin-ext-400-normal', 400, True),
                ('Bowlby', 'bowlby-one-latin-400-normal', 400, False)]
