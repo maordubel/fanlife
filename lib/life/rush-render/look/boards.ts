@@ -48,7 +48,7 @@ export function dressBoards(o: {scene: THREE.Scene; level: Level; lite: boolean;
   mat.onBeforeCompile = sh => {
     sh.uniforms.uAtlas = uAtlas
     sh.vertexShader = 'attribute vec2 aCell;\nattribute float aFrame;\nvarying vec2 vQ;\nvarying float vF;\nuniform vec4 uAtlas;\n' + sh.vertexShader.replace('#include <uv_vertex>', '#include <uv_vertex>\nvQ = uv; vF = aFrame;\n#ifdef USE_MAP\nvMapUv = uv * uAtlas.xy + aCell;\n#endif')
-    sh.fragmentShader = 'varying vec2 vQ;\nvarying float vF;\n' + sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\nif (vF > 0.5) { vec2 d = min(vQ, 1.0 - vQ); if (min(d.x, d.y * 0.72) < 0.06) diffuseColor = vec4(0.09, 0.1, 0.12, 1.0); }')
+    sh.fragmentShader = 'varying vec2 vQ;\nvarying float vF;\n' + sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\nif (vF > 0.5) { vec2 d = min(vQ, 1.0 - vQ); if (min(d.x, d.y * 0.72) < 0.035) diffuseColor = vec4(0.09, 0.1, 0.12, 1.0); }')
     // (the emissive is the picture's own colour, not a flat white: so the paper glows as itself)
     sh.fragmentShader = sh.fragmentShader.replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance *= diffuseColor.rgb;')
   }

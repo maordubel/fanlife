@@ -12,3 +12,9 @@ The owner, 30.11.2026, with the art library (Drive, "Art_Packs": THE WORKER's LI
 5b. **The draw** (`look/boards.ts`, `look/billPaint.ts`): one instanced mesh (two triangles a sheet, at most 64, 40 on a phone), one canvas atlas painted a few cells a frame; a club picture is pasted when it arrives; a cell not yet painted leaves the wall bare. About one draw call for the whole street's paper.
 5c. **The street's edge** (`look/edge.ts`): the main street closes behind a building across the end of the road and a corner block on each pavement; the walkable ground ends thirty metres short of it, so he never walks into nothing.
 6. **Next, in this order** (the graphics round): the kiosk's own front (this week's paper, the season's album); the shop windows of the main street by decade (a radio shop, a record shop, a barber: THE WORKER's `universal` interiors and props); his room's wall growing with what he keeps; the wall of the court painted by the supporters (the crest and the year, changed when a chapter changes it); for Tel Aviv, the `tlv` fronts and the films as they already are. Every one of them under points 2 and 3.
+
+## Street polish (30.11.2026)
+
+- Gable walls: the end of every main-street building that faces a side street (`look/flowStreet.ts` `gables`) wears plaster with small windows and a drainpipe, lit like any wall. It was the picture-tinted box behind the fronts, which went near black at dusk. Cost: 2 draw calls (one merged mesh, one pipe instance set), 2 triangles per flank. The side-street wet overlay is halved so no blue strip shows at the foot.
+- Camera: the cached occluders are rebuilt when the Flow fronts are laid again (`frontsGen` in `stage.ts`), and a short ray up from the lens brings the camera forward, with less lift, out from under a balcony slab.
+- Bills: lamp-post frames are 0.95 x 1.3 m (`BILL.postW/postH`), margin 3.5 percent.

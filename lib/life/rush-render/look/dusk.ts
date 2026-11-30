@@ -151,7 +151,7 @@ export function dressDusk(x: DuskCtx): Dusk {
     m.position.set(px, py, pz); m.renderOrder = 6; overlays.push(m); add(m)
   }
   for (const s of [-1, 1]) overlay(walk - half, span, s * (half + (walk - half) / 2), 0.172, zMid, 0.1, 0.22)
-  for (const c of level.crossings) for (const s of [-1, 1]) overlay(level.side - half, 8.2, s * (half + (level.side - half) / 2), 0.024, c, 0.2, 0.42)
+  for (const c of level.crossings) for (const s of [-1, 1]) overlay(level.side - half, 8.2, s * (half + (level.side - half) / 2), 0.024, c, 0.1, 0.22)
   const orig = refl.onBeforeRender
   // the mirror draws the whole street a second time: when frames run long it is redrawn every other frame (or every third),
   // which the eye does not catch on a rippled wet road

@@ -61,7 +61,7 @@ export const BILL = {
   /** a front this wide may carry a bill at its own end, and one this wide an A-frame board (clear of its door and shop) */
   endFront: 9, boardFront: 10,
   /** a post's frame: no tree within this many metres along the street; its foot height; size */
-  crown: 5, postFoot: 2.3, postW: 0.58, postH: 0.8,
+  crown: 5, postFoot: 2.3, postW: 0.95, postH: 1.3,
   /** an A-frame board stands this close to the building line */
   boardGap: 0.4, boardW: 0.6, boardH: 0.9,
 } as const
