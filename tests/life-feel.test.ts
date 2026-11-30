@@ -12,7 +12,7 @@ import {LIFE_TIMELINE} from '@/lib/clubs/life/packs'
 import {missionById, storyNights, STORY_WORDS} from '@/lib/life/hood/story'
 import type {HoodClub} from '@/lib/life/hood/level'
 import {playthrough, summary} from '@/lib/life/hood/story/feel/playthrough'
-import {CHALLENGES} from '@/lib/life/hood/story/challenge/table'
+import {CHALLENGES, clockOf} from '@/lib/life/hood/story/challenge/table'
 import {CALLBACKS} from '@/lib/life/hood/story/feel/voice'
 import {FEEL_WORDS} from '@/lib/life/hood/story/feel/words'
 import {liveOf, MONEY_WORDS, moneyOf, moneyWord, texture, TEXTURE} from '@/lib/life/hood/story/feel/era'
@@ -95,7 +95,7 @@ describe('the feel layer only prints what it has words for, about missions that 
     for (const k of Object.keys(CHALLENGES)) { const [m, a] = k.split('/'); const mm = missionById(m!); expect(mm, k).not.toBeNull(); expect(mm!.approaches.some(x => x.id === a), k).toBe(true) }
     for (const c of CALLBACKS) { expect(missionById(c.mission)).not.toBeNull(); expect(c.key in STORY_WORDS).toBe(true) }
     for (const [k, c] of Object.entries(CHALLENGES)) {
-      const clock = c.kind === 'promise' ? null : c.kind === 'timed' ? c.clock : c.clock
+      const clock = clockOf(c)
       if (clock) expect(`feel.clock.${clock.reason}` in STORY_WORDS, k).toBe(true)
       if (c.kind === 'spend') for (const o of c.offers) expect(`feel.spend.${k.replace('/', '.')}.${o.id}` in STORY_WORDS, k).toBe(true)
     }

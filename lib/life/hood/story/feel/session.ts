@@ -21,11 +21,11 @@ import type {HoodClub} from '../../level'
 import {applyEffects, missionById, nextMissions} from '../director'
 import {storyTalk, type Beat, type StoryDelta, type StoryLevel, type StoryPlay} from '../play'
 import {MATCHDAY, type Effect, type Mission, type StoryEvent} from '../types'
-import {startChallenge, tickChallenge, outcomeOf, type ChallengeRun, type ChallengeNote, findSpots} from '../challenge/run'
-import {CLEAN, SLIP, type Challenge} from '../challenge/table'
+import {startChallenge, tickChallenge, outcomeOf, playOutcome, type ChallengeRun, type ChallengeNote, type PlayAsk, findSpots} from '../challenge/run'
+import {CLEAN, SLIP, PLAY_CLEAN, PLAY_PART, clockOf, playWord, type Challenge} from '../challenge/table'
 import {moneyOf, moneyWord, texture, yearAt} from './era'
 import {acceptVoice, endVoice, nickOf} from './voice'
-import {storyWord} from '../words'
+import {storyWord, STORY_WORDS} from '../words'
 
 export type FeelNoteKind = 'voice' | 'challenge' | 'reveal' | 'arrive' | 'card' | 'screen'
 /** something the player notices: a words key and its fill, how it is shown, the sound it makes (cue names of `sound.ts`) */
@@ -68,6 +68,7 @@ function challengeNotes(ch: ChallengeRun, c: Challenge): FeelNote[] {
   if (c.kind === 'sneak') return [note('challenge', 'feel.watch.on', {show: 'minor'})]
   if (c.kind === 'carry') return [note('challenge', 'feel.carry.on', {show: 'minor'})]
   if (c.kind === 'find') return [note('challenge', 'feel.find.hint', {show: 'minor'})]
+  if (c.kind === 'play') return [note('challenge', `feel.play.on.${c.skill}`, {show: 'minor', vars: c.who ? {who: c.who} : undefined})]
   return ch.limit !== null ? [note('challenge', 'feel.clock.label', {sound: 'clock-tick'})] : []
 }
 const NOTE_OF: Record<ChallengeNote['k'], {sound?: string; show: FeelNote['show']}> = {
@@ -88,9 +89,9 @@ export function feelVars(fs: FeelState, play: StoryPlay): Record<string, string>
   return {nick: storyWord(nickOf(play.state)), name: fs.name, money: say(1), p0: say((offers[0]?.units ?? 0) + 1), p1: say((offers[1]?.units ?? 0) + 1)}
 }
 
-export function feelStep(fs: FeelState, o: Ctx & {ev?: readonly {k: string}[]; accepted?: string}): {play: StoryPlay; notes: FeelNote[]; talk: TalkScript | null} {
+export function feelStep(fs: FeelState, o: Ctx & {ev?: readonly {k: string}[]; accepted?: string}): {play: StoryPlay; notes: FeelNote[]; talk: TalkScript | null; /** a PLAY way opens now: the host puts its glass up and answers with `playDone` */ ask?: PlayAsk | null} {
   const {run, play} = o, notes: FeelNote[] = []
-  let talk: TalkScript | null = null
+  let talk: TalkScript | null = null, ask: PlayAsk | null = null
   if (!play.plan) { fs.ch = null; fs.chFor = null; fs.prevStep = run.sim.step; return {play, notes, talk} }
   const [id, approach] = play.plan.split('/') as [string, string]
   const m = missionById(id)!
@@ -109,7 +110,7 @@ export function feelStep(fs: FeelState, o: Ctx & {ev?: readonly {k: string}[]; a
   if (fs.ch) {
     const t = tickChallenge(fs.ch, run, (o.ev ?? []) as {k: string}[], fs.prevStep)
     for (const n of t.notes) notes.push(note('challenge', `feel.n.${n.k}`, {...NOTE_OF[n.k], vars: n.who ? {who: n.who} : undefined}))
-    talk = t.talk
+    talk = t.talk; ask = t.play
   }
   const sim = run.sim, st = run.level.steps[sim.step], j = run.level.hood!.jobs[0]
   // he stood in the song: it carries him (a few seconds back on a kick-off clock, and the Heart remembers it)
@@ -143,7 +144,7 @@ export function feelStep(fs: FeelState, o: Ctx & {ev?: readonly {k: string}[]; a
     if (toGround && Math.hypot(corner.x - sim.x, corner.z - sim.z) < 8) { fs.bused = true; talk = busTalk() }
   }
   fs.prevStep = sim.step
-  return {play, notes, talk}
+  return {play, notes, talk, ask}
 }
 
 /** a feel choice made in a talk: the spend, the bargain, the bus */
@@ -171,9 +172,13 @@ export function feelFinish(fs: FeelState, o: Ctx): {play: StoryPlay; notes: Feel
   fs.ch = null; fs.chFor = null
   if (!m) return {play: o.play, notes: [], slip: false}
   const out = ch ? outcomeOf(ch) : {slip: false, why: null}
-  const fx: Effect[] = ch ? [...(out.slip ? SLIP : CLEAN)[ch.c.kind]] : []
+  // a PLAY way: clean (or nothing to play) is clean; a partial is its own flag and its own line, never a slip
+  const played = ch ? playOutcome(ch) : null, part = played === 'part'
+  const fx: Effect[] = !ch ? [] : part ? [...(PLAY_PART[ch.key] ?? [])] : [...(out.slip ? SLIP : CLEAN)[ch.c.kind], ...(played ? PLAY_CLEAN[ch.key] ?? [] : [])]
   if (out.slip) fx.push({flag: `feel:slip:${m.id}`, v: out.why ?? true})
-  const v = endVoice(m, out.slip)
+  if (ch && played) fx.push({flag: `feel:play:${m.id}`, v: part ? 'part' : 'clean'})
+  const pw = ch && played ? playWord(ch.key, played) : null
+  const v = pw && pw in STORY_WORDS ? pw : endVoice(m, out.slip)
   const notes: FeelNote[] = ch || m.kind === 'main' ? [note('voice', v, {show: 'caption', sound: out.slip ? undefined : 'stamp-pass'})] : []
   if (!fx.length) return {play: o.play, notes, slip: out.slip}
   return {play: {...o.play, state: applyEffects(o.play.state, fx).state}, notes, slip: out.slip}
@@ -207,7 +212,7 @@ export type FeelHud = {clock: {key: string; left: number; hot: boolean; late: bo
 export function feelHud(fs: FeelState, run: HoodRun): FeelHud {
   const ch = fs.ch
   if (!ch) return {clock: null, promises: [], watch: false, carry: false, find: null}
-  const c = ch.c, reason = c.kind === 'timed' ? c.clock.reason : c.kind === 'promise' ? null : c.clock?.reason ?? null
+  const c = ch.c, reason = clockOf(c)?.reason ?? null
   const clock = ch.limit !== null && reason ? {key: `feel.clock.${reason}`, left: Math.max(0, ch.limit - ch.t), hot: ch.limit - ch.t < 20, late: ch.late} : null
   let find: FeelHud['find'] = null
   if (c.kind === 'find' && !ch.found) {

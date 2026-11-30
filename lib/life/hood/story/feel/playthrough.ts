@@ -26,7 +26,7 @@ import {endsInside} from '../job'
 import {missionById} from '../index'
 import {storyWord} from '../words'
 import {feelStart, feelStep, feelFinish, feelAfterCards, feelEffect, type FeelState, type FeelNote} from './session'
-import {carefulInput, searchInput} from '../challenge/run'
+import {carefulInput, searchInput, playBot, playDone} from '../challenge/run'
 
 /** how long a person takes to read a line, tap on, pick a choice, read a card (screen-seconds; the street is paused) */
 const CARD: Record<string, number> = {chapter: 4, aftermath: 5, watch: 6, 'stage-end': 5, recap: 6, paper: 5}
@@ -155,7 +155,9 @@ export function playthrough(o: PlaythroughOpts): FeelReport {
     const ev = stepHood(run, input)
     sim += STEP
     const d = Math.hypot(run.sim.x - x0, run.sim.z - z0); walked += d; sinceBeat += d; if (at.cur) at.cur.walked += d
-    if (fs) { const n = feelStep(fs, {run, sl, play, ev}); play = n.play; for (const x of n.notes) { notes.push(x); beat(x.k, x.what) } if (n.talk) openTalk(n.talk) }
+    if (fs) { const n = feelStep(fs, {run, sl, play, ev}); play = n.play; for (const x of n.notes) { notes.push(x); beat(x.k, x.what) } if (n.talk) openTalk(n.talk)
+      // a PLAY way opens: the test's thumb plays it on the pure machine (the game puts its glass up instead)
+      if (n.ask && fs.ch) { const r = playBot(n.ask, !!o.careless); playDone(fs.ch, r); beat('challenge', `play:${n.ask.skill}:${r}`) } }
     for (const e of ev) {
       if (e.k === 'say' && !play.plan && e.who === target && run.sim.t - saidAt > 0.5) {
         saidAt = run.sim.t

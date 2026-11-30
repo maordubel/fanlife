@@ -66,7 +66,7 @@ export const YOUNG: Mission[] = [
   {
     ...young, id: 'the-coach', age: 23, giver: 'kiosk', place: 'corner', day: 'matchday', template: 'away-day', fork: 'young-route',
     approaches: [
-      a('the-list', [get('kiosk', 'paper'), talk('mate', 'story.s.the-coach.mate')], [{bond: 'mate', n: 1}]),
+      a('the-list', [go('corner')], [{bond: 'mate', n: 1}]),
       a('the-tin', [get('home', 'tin'), talk('kiosk', 'story.s.the-coach.kiosk')], [{bond: 'kiosk', n: 1}]),
       a('the-driver', [talk('neighbour', 'story.s.the-coach.neighbour')], [{bond: 'neighbour', n: 1}]),
     ],
@@ -77,7 +77,7 @@ export const YOUNG: Mission[] = [
   {
     ...young, id: 'the-vote', age: 23, giver: 'neighbour', place: 'school', day: 'any', fork: 'young-route',
     approaches: [
-      a('count-hands', [go('school'), talk('mate', 'story.s.the-vote.mate')], [{bond: 'mate', n: 1}]),
+      a('count-hands', [go('school')], [{bond: 'mate', n: 1}]),
       a('the-leaflet', [get('kiosk', 'paper', 2), get('home', 'glue')], [{rep: 1}]),
       a('the-speech', [talk('neighbour', 'story.s.the-vote.neighbour')], [{bond: 'neighbour', n: 1}, {rep: 1}]),
     ],

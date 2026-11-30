@@ -43,7 +43,7 @@ export const ADULT: Mission[] = [
   {
     ...adult, id: 'their-first', age: 34, giver: 'dad', place: 'ground', day: 'matchday', template: 'lead-the-way',
     approaches: [
-      a('shoulders', [talk('dad', 'story.s.their-first.dad')], [{bond: 'dad', n: 2}]),
+      a('shoulders', [talk('dad', 'story.s.their-first.dad')], [{bond: 'dad', n: 2}, {bond: 'child', n: 1}]),
       a('early-for-the-song', [talk('neighbour', 'story.s.their-first.neighbour')], [{flag: 'story:kid-knows-the-song'}]),
       a('the-short-cut', [go('pitch')], [{rep: 1}]),
     ],

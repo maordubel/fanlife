@@ -6,6 +6,15 @@
  * `{neighbour}` the club cast's first names, `{n}` / `{money}` an amount in the era's money, `{left}` a clock.
  */
 export const FEEL_WORDS: Record<string, string> = {
+  /* PLAY: a way played with an ability. No clock, and the weaker ending is only a different memory */
+  'feel.play.on.pace': 'Walk together. Their pace, not yours.', 'feel.play.on.hold': 'A steady hand. Press and hold, let go to ease it.',
+  'feel.play.on.aim': 'Three shots at the wall. Take your time.', 'feel.play.on.tune': 'Find the voice in the crackle.', 'feel.play.on.eye': 'Pick the right season for the cover.',
+  'feel.play.on.count': 'Hands up on three. Count them in.', 'feel.play.on.trip': 'Plan the way there, seat by seat.',
+  'feel.pace.hand': 'Take hand', 'feel.pace.lag': 'You are getting ahead. Slow down.', 'feel.pace.lost': 'You have lost each other. Walk back.', 'feel.pace.found': 'Together again.',
+  'feel.pace.rushed': 'You crossed on your own.', 'feel.pace.point': 'They are pointing at something. Stop a moment.', 'feel.pace.shared': 'You stopped, and looked where they looked.',
+  'feel.hold.level': 'Level', 'feel.hold.drop': 'A corner dropped. Lift it again.', 'feel.hold.up': 'It is up.',
+  'feel.spend.first-away.pack-the-bag.line': '“Coach leaves at six. Food for the road, or a card to ring home?”',
+  'feel.spend.first-away.pack-the-bag.food': 'A sandwich ({p0})', 'feel.spend.first-away.pack-the-bag.card': 'A phonecard ({p1})', 'feel.spend.first-away.pack-the-bag.both': 'Both, and walk to the stop',
   /* the cold open: two lines, then Dad, then you */
   'feel.open.1': 'A Saturday. The street smells of hot tarmac and somebody’s dinner.',
   'feel.open.2': 'Dad is on the front step, shaking the radio like it owes him money.',

@@ -42,7 +42,7 @@ export const CHILDHOOD: Mission[] = [
   {
     ...child, id: 'the-way-in', age: 8, giver: 'dad', place: 'ground', day: 'matchday', episode: 'S1E3', template: 'first-step',
     approaches: [
-      a('with-dad', [get('home', 'ticket', 2), talk('dad', 'story.s.the-way-in.dad')], [{bond: 'dad', n: 2}]),
+      a('with-dad', [talk('dad', 'story.s.the-way-in.dad')], [{bond: 'dad', n: 2}, {flag: 'story:hand-held'}]),
       a('short-cut', [get('home', 'ticket', 2), talk('mate', 'story.s.the-way-in.mate'), go('pitch')], [{bond: 'mate', n: 1}, {rep: 1}]),
       a('old-hand', [get('home', 'ticket', 2), talk('neighbour', 'story.s.the-way-in.neighbour')], [{bond: 'neighbour', n: 1}, {flag: 'story:knows-the-song'}]),
     ],

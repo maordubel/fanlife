@@ -13,7 +13,9 @@ import type {TalkScript} from '../../talk'
 import type {PersonId, PlaceId} from '../../types'
 import type {StoryLevel} from '../play'
 import type {Mission} from '../types'
-import {assist, challengeFor, CHALLENGES, type Challenge, type Clock} from './table'
+import {assist, challengeFor, CHALLENGES, clockOf, type Challenge, type PlayResult} from './table'
+import {paceStart, paceStep, pacePress, paceArrive, paceClean, canHand, PACE_SPEED, type PaceWho} from '../../pace'
+import {holdStart, holdStep, holdSet, holdClean} from '../../hold'
 
 export type ChallengeRun = {
   key: string; c: Challenge; age: number
@@ -25,7 +27,12 @@ export type ChallengeRun = {
   /** a spend / bargain talk was opened (once), and what he chose */
   asked: boolean; answer: string | null
   found: boolean
+  /** a PLAY way: how it went once it was played (null: not yet, or nothing to play, which ends clean) */
+  played: PlayResult | null
 }
+export type PlayAsk = Extract<Challenge, {kind: 'play'}>
+/** who walks a PACE with him, as the pace knows them */
+export const paceWho = (c: PlayAsk): PaceWho => c.who === 'child' ? 'child' : c.slow ? 'old' : 'dad'
 
 /** where a SNEAK's watcher stands: on the near edge of the place, looking up the street toward him */
 export function watcherOf(level: Level, at: PlaceId): {x: number; z: number} {
@@ -75,7 +82,7 @@ export function startChallenge(run: HoodRun, m: Mission, approach: string, age: 
   const c = challengeFor(m, approach)
   if (!c) return null
   const a = assist(age), j = run.level.hood!.jobs[0]!
-  const clock: Clock | undefined = c.kind === 'timed' ? c.clock : c.kind === 'promise' ? undefined : c.clock
+  const clock = clockOf(c)
   const promise = c.kind === 'promise' ? c.who.map((who, k) => {
     const p = run.level.hood!.people.find(q => q.id === who)!
     let step = -1
@@ -85,13 +92,13 @@ export function startChallenge(run: HoodRun, m: Mission, approach: string, age: 
   // a find way starts fresh: the places are unsearched again (a job done twice is searched twice)
   // and a child has fewer of them to go through (the decoys beyond his help are already looked in)
   if (c.kind === 'find') for (let s = j.from; s < j.from + j.steps; s++) { let decoys = 0; for (const f of findSpots(run.level, s)) run.sim.searched[f.i] = !f.truth && ++decoys > a.decoys }
-  return {key: `${m.id}/${approach}`, c, age, t: 0, limit: clock ? clock.seconds * a.time : null, late: false, warned: false, seen: false, knocks: 0, promise, asked: false, answer: null, found: false}
+  return {key: `${m.id}/${approach}`, c, age, t: 0, limit: clock ? clock.seconds * a.time : null, late: false, warned: false, seen: false, knocks: 0, promise, asked: false, answer: null, found: false, played: null}
 }
 
 export type ChallengeNote = {k: 'warn' | 'late' | 'seen' | 'knock' | 'spilt' | 'found' | 'kept' | 'broke'; who?: PersonId}
 
 /** one step of the street with the mission open: what the challenge noticed, and a talk to open when he got there */
-export function tickChallenge(ch: ChallengeRun, run: HoodRun, events: readonly {k: string; i?: number; state?: string}[], prevStep: number): {notes: ChallengeNote[]; talk: TalkScript | null} {
+export function tickChallenge(ch: ChallengeRun, run: HoodRun, events: readonly {k: string; i?: number; state?: string}[], prevStep: number): {notes: ChallengeNote[]; talk: TalkScript | null; play: PlayAsk | null} {
   const notes: ChallengeNote[] = []
   ch.t += STEP
   const sim = run.sim, level = run.level
@@ -109,8 +116,18 @@ export function tickChallenge(ch: ChallengeRun, run: HoodRun, events: readonly {
     const place = level.hood!.places.find(q => q.id === c.at)!
     if (Math.hypot(place.x - sim.x, place.z - sim.z) < Math.min(place.r, 6)) { ch.asked = true; talk = c.kind === 'spend' ? spendTalk(ch) : bargainTalk(ch) }
   }
-  return {notes, talk}
+  // a PLAY: a pace is the whole walk (it opens with the mission); anything else opens when he is at its place
+  let play: PlayAsk | null = null
+  if (c.kind === 'play' && !ch.asked) {
+    const place = level.hood!.places.find(q => q.id === c.at)!
+    if (c.skill === 'pace' || Math.hypot(place.x - sim.x, place.z - sim.z) < Math.min(place.r, 6)) { ch.asked = true; play = c }
+  }
+  return {notes, talk, play}
 }
+/** the host played it (or had nothing to play it with: `skipped`); said once, the first answer stands */
+export function playDone(ch: ChallengeRun, r: PlayResult): void { if (ch.c.kind === 'play' && ch.played === null) ch.played = r }
+/** how a PLAY way ended: a partial only when it was played and came out short */
+export const playOutcome = (ch: ChallengeRun): PlayResult | null => ch.c.kind !== 'play' ? null : ch.played ?? 'skipped'
 
 /** the SPEND talk: what the coins in his pocket go on. Prices print in the era's money (`{p0}`, `{p1}` fill at print time). */
 export function spendTalk(ch: ChallengeRun): TalkScript {
@@ -150,8 +167,9 @@ export function carefulInput(ch: ChallengeRun | null, run: HoodRun, input: Input
   const sim = run.sim, c = ch.c
   if (c.kind === 'carry') return {...input, sprint: false}
   if (c.kind === 'sneak') { const w = watcherOf(run.level, c.at); if (Math.hypot(w.x - sim.x, w.z - sim.z) < WATCH.range + 4) return {...input, sprint: false} }
-  // a knot singing a few strides off his way on a clock: he steps into it and stays till the song carries him
-  if (ch.limit !== null) {
+  // a knot singing a few strides off his way, on a clock or walking somebody's pace: he steps into it and stays till
+  // the song carries him (nobody walks a child past the singers)
+  if (ch.limit !== null || (c.kind === 'play' && c.skill === 'pace')) {
     const k = run.level.rings.findIndex((g, i) => !sim.ringDone[i] && Math.hypot(g.x - sim.x, g.z - sim.z) < 12)
     if (k >= 0) { const g = run.level.rings[k]!, d = Math.hypot(g.x - sim.x, g.z - sim.z); return d < g.r * 0.6 ? {x: 0, z: 0, sprint: false, act: false} : {x: (g.x - sim.x) / d, z: (g.z - sim.z) / d, sprint: input.sprint, act: false} }
   }
@@ -163,4 +181,32 @@ export function searchInput(run: HoodRun, input: Input): Input {
   if (sim.searchI >= 0) return {x: 0, z: 0, sprint: false, act: false}
   const i = run.level.searches.findIndex((q, k) => q.for === sim.step && !sim.searched[k] && Math.hypot(q.x - sim.x, q.z - sim.z) < 1.0)
   return i >= 0 ? {x: 0, z: 0, sprint: false, act: true} : input
+}
+
+/**
+ * The TEST's thumb at a PLAY, never the game's: a careful player walks their pace, takes the hand at every crossing,
+ * stops where they point, and keeps the sheet level; a careless one runs on and lets go. The street's own skills
+ * (aim, the dial, the eye, the count, the trip) are played on their own glass: here they have nothing to play, which
+ * is `skipped`.
+ */
+export function playBot(c: PlayAsk, careless = false): PlayResult {
+  const dt = STEP
+  if (c.skill === 'pace') {
+    const who = paceWho(c); let p = paceStart(who)
+    const cross = [20, 45, 70], points = (c.points ?? []).map((_, i) => 30 + i * 25)
+    for (let t = 0; t < 90; t += dt) {
+      const crossing = cross.some(x => t >= x && t < x + 3), point = points.some(x => t >= x && t < x + dt)
+      const speed = careless ? 4.2 : p.pointFor > 0 ? 0 : PACE_SPEED[who]
+      p = paceStep(p, dt, {speed: p.away ? -4.2 : speed, crossing, point}).p
+      if (!careless && canHand(p)) p = pacePress(p).p
+    }
+    p = paceArrive(p).p
+    return paceClean(p) ? 'clean' : 'part'
+  }
+  if (c.skill === 'hold') {
+    let h = holdStart()
+    for (let t = 0; t < 120 && !h.over; t += dt) { h = holdSet(h, careless ? false : h.x > 0); h = holdStep(h, dt).h }
+    return holdClean(h) ? 'clean' : 'part'
+  }
+  return 'skipped'
 }

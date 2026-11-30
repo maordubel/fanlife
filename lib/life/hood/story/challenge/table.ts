@@ -8,6 +8,11 @@
  * (a flag, a line, a bond) and the mission still ends. Nothing here is a game-over and nothing is a wait.
  * A ticking reason (kick-off, Mum's curfew, the last bus, the kiosk shutting) is shown on the HUD with its clock.
  * Children get help: more time, a shorter look from the watcher, fewer places to search (`assist`).
+ *
+ * PLAY (owner round, 30.11.2026): a way that is played WITH an ability: walking somebody's pace (`pace.ts`), a steady
+ * hand (`hold.ts`), or one of the street's own skills (aim, the dial, an eye for a shirt, the count, planning a trip).
+ * A play way never carries a clock; its weaker ending is a PARTIAL (`PLAY_PART`: a flag, a smaller bond), never a slip
+ * and never a mark against him; a skill with nothing to play tonight is skipped, and skipped is clean.
  */
 import type {PersonId, PlaceId} from '../../types'
 import type {Effect, StageId} from '../types'
@@ -15,6 +20,8 @@ import type {Effect, StageId} from '../types'
 export type Reason = 'kickoff' | 'curfew' | 'last-bus' | 'kiosk-shuts' | 'bell' | 'dark' | 'gates' | 'tea'
 export type Clock = {reason: Reason; seconds: number}
 export type SpendOffer = {id: string; units: number; effects: Effect[]}
+export type PlaySkill = 'pace' | 'hold' | 'aim' | 'tune' | 'eye' | 'count' | 'trip'
+export type PlayResult = 'clean' | 'part' | 'skipped'
 
 export type Challenge =
   /** RUN: the whole mission against its clock */
@@ -31,6 +38,11 @@ export type Challenge =
   | {kind: 'promise'; who: [PersonId, PersonId]; seconds: [number, number]}
   /** CARRY: no running with it, and every knock in the street spills a little; `knocks` knocks is a slip */
   | {kind: 'carry'; knocks: number; clock?: Clock}
+  /**
+   * PLAY: the way is played with `skill` at `at` (a PACE is the whole walk there, beside `who`; `slow` is somebody old;
+   * `points` are the places they point at on the way). No clock, by type.
+   */
+  | {kind: 'play'; skill: PlaySkill; at: PlaceId; who?: PersonId | 'child'; slow?: boolean; points?: PlaceId[]; shots?: number; need?: number}
 
 /** the ways of the written life that play as a challenge, by `mission/approach` */
 export const CHALLENGES: Readonly<Record<string, Challenge>> = {
@@ -41,7 +53,7 @@ export const CHALLENGES: Readonly<Record<string, Challenge>> = {
   'six-short/crates': {kind: 'carry', knocks: 2, clock: {reason: 'kiosk-shuts', seconds: 70}},
   'six-short/car': {kind: 'timed', clock: {reason: 'kiosk-shuts', seconds: 100}},
   'six-short/bottles': {kind: 'timed', clock: {reason: 'kiosk-shuts', seconds: 110}},
-  'the-way-in/with-dad': {kind: 'timed', clock: {reason: 'kickoff', seconds: 120}},
+  'the-way-in/with-dad': {kind: 'play', skill: 'pace', at: 'ground', who: 'dad'},
   'the-way-in/short-cut': {kind: 'sneak', at: 'pitch', clock: {reason: 'kickoff', seconds: 120}},
   'the-way-in/old-hand': {kind: 'timed', clock: {reason: 'gates', seconds: 110}},
   'monday-colours/open': {kind: 'timed', clock: {reason: 'bell', seconds: 80}},
@@ -66,6 +78,20 @@ export const CHALLENGES: Readonly<Record<string, Challenge>> = {
   'no-ticket/radio': {kind: 'timed', clock: {reason: 'kickoff', seconds: 60}},
   'the-box/gather': {kind: 'promise', who: ['mate', 'neighbour'], seconds: [50, 100]},
   'the-box/walk-it': {kind: 'timed', clock: {reason: 'dark', seconds: 150}},
+  // the teens
+  'the-wall/kick-first': {kind: 'play', skill: 'aim', at: 'pitch', shots: 3, need: 2},
+  'know-in-time/phone-box': {kind: 'play', skill: 'tune', at: 'corner'},
+  'first-away/pack-the-bag': {kind: 'spend', at: 'kiosk', offers: [{id: 'food', units: 1, effects: [{flag: 'feel:packed-food'}]}, {id: 'card', units: 1, effects: [{flag: 'feel:packed-card'}]}, {id: 'both', units: 2, effects: [{flag: 'feel:packed-both'}]}]},
+  'the-end/paint-night': {kind: 'play', skill: 'hold', at: 'pitch', who: 'mate'},
+  'the-same-step/early': {kind: 'play', skill: 'pace', at: 'ground', who: 'dad', slow: true},
+  'the-room/the-fanzine': {kind: 'play', skill: 'eye', at: 'kiosk'},
+  // on his own
+  'their-banner/the-storeroom': {kind: 'sneak', at: 'corner'},
+  'the-coach/the-list': {kind: 'play', skill: 'trip', at: 'corner'},
+  'the-vote/count-hands': {kind: 'play', skill: 'count', at: 'school'},
+  // his turn
+  'their-first/shoulders': {kind: 'play', skill: 'hold', at: 'ground', who: 'child'},
+  'handed-on/walk-it-with-them': {kind: 'play', skill: 'pace', at: 'ground', who: 'child', points: ['pitch', 'school']},
   // small jobs and the week's work: a little play, never a chore
   'lost-ball/search': {kind: 'find'},
   'radio-aerial/fix': {kind: 'timed', clock: {reason: 'kickoff', seconds: 90}},
@@ -85,7 +111,7 @@ export function challengeFor(mission: {id: string; kind: string; day: string; st
   return CHALLENGES[`${mission.id}/${approach}`] ?? null
 }
 /** the clock a challenge carries, if its row names one */
-export const clockOf = (c: Challenge | null): Clock | null => !c ? null : c.kind === 'timed' ? c.clock : c.kind === 'promise' ? null : c.clock ?? null
+export const clockOf = (c: Challenge | null): Clock | null => !c ? null : c.kind === 'timed' ? c.clock : c.kind === 'promise' || c.kind === 'play' ? null : c.clock ?? null
 
 /** help for the young: more time, a shorter look, fewer places to search */
 export function assist(age: number): {time: number; look: number; decoys: number} {
@@ -96,8 +122,29 @@ export function assist(age: number): {time: number; look: number; decoys: number
 
 /** what a slip and a clean finish change, by challenge (on top of the mission's own aftermath) */
 export const SLIP: Readonly<Record<Challenge['kind'], Effect[]>> = {
-  timed: [{rep: -1}], sneak: [{rep: -1}, {flag: 'feel:seen'}], find: [], spend: [], bargain: [], promise: [], carry: [{rep: -1}],
+  timed: [{rep: -1}], sneak: [{rep: -1}, {flag: 'feel:seen'}], find: [], spend: [], bargain: [], promise: [], carry: [{rep: -1}], play: [],
 }
 export const CLEAN: Readonly<Record<Challenge['kind'], Effect[]>> = {
-  timed: [{rep: 1}], sneak: [{rep: 1}], find: [{rep: 1}], spend: [], bargain: [], promise: [{rep: 1}], carry: [{rep: 1}],
+  timed: [{rep: 1}], sneak: [{rep: 1}], find: [{rep: 1}], spend: [], bargain: [], promise: [{rep: 1}], carry: [{rep: 1}], play: [{rep: 1}],
 }
+/** what a PLAY way's partial ending leaves, by `mission/approach`: a flag or a smaller bond, never anything taken away */
+export const PLAY_PART: Readonly<Record<string, Effect[]>> = {
+  'the-way-in/with-dad': [{bond: 'dad', n: 1}, {flag: 'story:lost-in-crowd'}],
+  'the-wall/kick-first': [{flag: 'story:end-of-the-row'}],
+  'know-in-time/phone-box': [{flag: 'story:half-heard'}],
+  'the-end/paint-night': [{flag: 'story:tifo-crooked'}],
+  'the-same-step/early': [{bond: 'dad', n: 1}],
+  'the-room/the-fanzine': [{flag: 'story:cover-wrong-year'}],
+  'the-coach/the-list': [{flag: 'story:covered-fare'}],
+  'the-vote/count-hands': [{flag: 'story:hand-up-early'}],
+  'their-first/shoulders': [{flag: 'story:set-them-down'}],
+  'handed-on/walk-it-with-them': [{bond: 'child', n: 1}],
+}
+/** what a PLAY way's clean ending adds on top of `CLEAN.play` */
+export const PLAY_CLEAN: Readonly<Record<string, Effect[]>> = {
+  'the-wall/kick-first': [{flag: 'story:crew-saw-the-shot'}],
+  'the-end/paint-night': [{flag: 'story:tifo-whole'}],
+  'the-room/the-fanzine': [{bond: 'kiosk', n: 1}],
+}
+/** the words a PLAY way ends on */
+export const playWord = (key: string, r: PlayResult): string => `story.play.${key.replace('/', '.')}.${r === 'part' ? 'part' : 'clean'}`

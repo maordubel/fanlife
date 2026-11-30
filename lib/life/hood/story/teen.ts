@@ -98,7 +98,7 @@ export const TEEN: Mission[] = [
     ...teen, id: 'the-end', age: 16, giver: 'mate', place: 'pitch', day: 'matchday', template: 'tifo-carry', fork: 'teen-route',
     approaches: [
       a('carry', [get('kiosk', 'roll', 2), go('pitch')], [{rep: 2}]),
-      a('paint-night', [get('home', 'paint'), get('school', 'cloth')], [{bond: 'mate', n: 1}]),
+      a('paint-night', [get('home', 'paint'), go('pitch')], [{bond: 'mate', n: 1}]),
       a('lookout', [go('corner'), talk('mate', 'story.s.the-end.mate')], [{rep: 1}]),
       // (he has lifted his card with the whole end, on three: display.ts)
       a('count-them-in', [go('pitch')], [{rep: 2}, {bond: 'mate', n: 1}], {has: ['display:clean']}),
@@ -122,7 +122,7 @@ export const TEEN: Mission[] = [
     ...teen, id: 'the-room', age: 16, giver: 'neighbour', place: 'school', day: 'any', fork: 'teen-route',
     approaches: [
       a('the-meeting', [go('school'), talk('neighbour', 'story.s.the-room.neighbour')], [{bond: 'neighbour', n: 1}]),
-      a('the-fanzine', [get('kiosk', 'paper'), get('home', 'scissors'), get('home', 'glue')], [{rep: 1}]),
+      a('the-fanzine', [get('kiosk', 'paper'), get('home', 'scissors'), go('kiosk')], [{rep: 1}]),
       a('the-letter', [get('home', 'paper'), go('kiosk')], [{flag: 'story:wrote-letter'}]),
     ],
     complication: {choices: [{id: 'speak', effects: [{rep: 2}]}, {id: 'listen', effects: [{bond: 'neighbour', n: 1}]}]},

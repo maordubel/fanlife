@@ -10,6 +10,8 @@ import {ARC_WORDS} from './arc-words'
 import {FEEL_WORDS} from './feel/words'
 
 const EN = {
+  // a way that is PLAYED: how it ended, clean and partial (never a failure)
+  'story.play.the-way-in.with-dad.clean': 'Dad’s hand, all the way to the turnstile.', 'story.play.the-way-in.with-dad.part': 'A moment in the crowd with no hand. Then his, finding yours.',
   // the frame
   'story.stage.child': 'Childhood', 'story.stage.teen': 'The teens', 'story.stage.young': 'On your own', 'story.stage.adult': 'Your turn',
   'story.route.family': 'Family', 'story.route.ultras': 'The end behind the goal', 'story.route.away': 'Away days', 'story.route.member': 'The members’ room', 'story.route.far': 'Far from home',
