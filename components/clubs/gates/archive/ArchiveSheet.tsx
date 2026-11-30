@@ -68,10 +68,6 @@ export function ArchiveSheetBody({entry:e,entries,byId,seen,ctx,club,clubName,lo
    {t('ar.sheet.lineups')}
   </Link>}
   <p className={css.note} lang={e.legacy?locale:undefined}>{e.legacy?copy.legacy:e.note}</p>
-  <section className={css.group}>
-   <h3>{t('ar.sheet.sources')}</h3>
-   {e.sources.length?<ul>{e.sources.map(id=>{const s=sources[id];return <li key={id}>{s?.[1]?<a className={css.src} href={s[1]} target="_blank" rel="noreferrer">{copy.source}: <bdi>{s[0]}</bdi> ↗</a>:<span className={css.src}>{copy.source}: <bdi>{s?.[0]||id}</bdi></span>}</li>})}</ul>:<p className={css.fine}>{t('ar.sheet.noSources')}</p>}
-  </section>
   <WhyHere club={club} entry={e.id} t={t} onOpen={onOpen} remember={()=>rememberArchivePlace(club)}/>
   <div className={css.actions}>
    {!isPlayer&&<BeenThere club={club} id={e.id} label={e.title} on={e.on||(e.year?String(e.year):null)} copy={{mark:copy.beenMark,marked:copy.beenMarked,hint:copy.beenHint}}/>}

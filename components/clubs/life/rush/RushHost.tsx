@@ -428,7 +428,7 @@ export function RushHost({spec, skin, locale, reduced, gateLabel, quality, cue, 
             {outcome.score && outcome.score.extrasOf > 0 && <p className={css.fine}>{w('res.extras', {n: String(outcome.score.extras), m: String(outcome.score.extrasOf)})}{outcome.score.chants ? ` · ${w('res.chants', {n: String(outcome.score.chants)})}` : ''}{outcome.score.streak > 1 ? ` · ${w('res.streak', {n: String(outcome.score.streak)})}` : ''}</p>}
             {outcome.score && outcome.score.favours > 0 && <p className={css.fine}>{w('res.favours', {n: String(outcome.score.favours)})}</p>}
             {outcome.score && outcome.outcome !== 'slip' && !assist && <p className={css.fine} data-life="rush-knocks">{outcome.score.knocks ? w('res.knocks', {n: String(outcome.score.knocks), s: String(outcome.score.lost)}) : w('res.clean')}</p>}
-            {anchor && <RecordedNight anchor={anchor} locale={locale} label={w('res.record')} source={w('res.source')} />}
+            {anchor && <RecordedNight anchor={anchor} locale={locale} label={w('res.record')} />}
             <div className={css.actions}>
               {outcome.outcome === 'slip' && storyAvailable && !assist && <button type="button" className={`${css.btn} min-h-tap`} onClick={() => { setAssist(true); begin(true) }}>{w('res.story')}</button>}
               {outcome.outcome === 'slip' && <button type="button" className={`${css.btn} min-h-tap`} onClick={() => begin(assist)}>{w('res.again')}</button>}
@@ -453,19 +453,18 @@ export function RushHost({spec, skin, locale, reduced, gateLabel, quality, cue, 
 
 /**
  * The night the mission stands on, printed exactly as the archive recorded it: the row's own title in its
- * own language, the day only when the archive knows the day (else the year), and who recorded it. Nothing
+ * own language, and the day only when the archive knows the day (else the year). Nothing
  * here is composed — a NEUTRAL or HELD mission has no anchor and shows nothing.
  */
-function RecordedNight({anchor, locale, label, source}: {anchor: NonNullable<MissionSpec['anchor']>; locale: string; label: string; source: string}) {
+function RecordedNight({anchor, locale, label}: {anchor: NonNullable<MissionSpec['anchor']>; locale: string; label: string}) {
   const when = anchor.precision === 'day' && anchor.on
     ? new Intl.DateTimeFormat(locale, {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'}).format(new Date(`${anchor.on}T00:00:00Z`))
     : String(anchor.year)
-  const src = anchor.sources[0]
   return (
     <div className={css.archive} data-life="rush-record">
       <b>{label}</b>
       <span lang={anchor.locale} dir="auto">{anchor.title}</span>
-      <span className={css.recordMeta}><bdi>{when}</bdi>{src ? <> · {source}: {src.url ? <a href={src.url} target="_blank" rel="noopener noreferrer">{src.publisher || src.title}</a> : <bdi>{src.publisher || src.title}</bdi>}</> : null}</span>
+      <span className={css.recordMeta}><bdi>{when}</bdi></span>
     </div>
   )
 }

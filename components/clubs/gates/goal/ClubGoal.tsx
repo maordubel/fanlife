@@ -306,8 +306,6 @@ function Round({g,run,pos,of,onResult,onNext,club,clubName,version,seed,locale,c
       {g.on&&<Link prefetch={false} href={archiveLink(club,locale,{on:g.on,score:g.score,name:g.opponent})}>{tx('gl.result.archiveNight')} ↗</Link>}
       {scorer&&<Link prefetch={false} href={archiveLink(club,locale,{name:scorer,year:g.year})} dir="auto">{tx('gl.result.archiveScorer',{name:scorer})} ↗</Link>}
      </nav>})()}
-    {verdict.sources.length>0&&<div><h3 className={css.fine}>{tx('gl.result.sources')}</h3>
-     <ul className={css.sources}>{verdict.sources.map((s,i)=><li key={i}>{s.url?<a href={s.url} target="_blank" rel="noopener noreferrer">{s.title}</a>:s.title}</li>)}</ul></div>}
     <p className={css.fine}>{tx('gl.approx')}</p>
     <p className={css.status} role="status">{notice}</p>
    </div>}

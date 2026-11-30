@@ -24,7 +24,6 @@ import {
   type StickerSetId,
 } from '@/lib/life/stickers'
 import type { LifeState } from '@/lib/life/types'
-import { SourceNote } from '@/components/ui/SourceNote'
 
 /**
  * האלבום — twenty-two rectangles, six of which are photographs.
@@ -229,12 +228,6 @@ export function AlbumSheet({
             <span className="mt-2 max-w-[26rem] bg-red px-3 py-1.5 text-center font-body text-[13px] leading-snug text-sheet">
               <bdi>{open.handHe}</bdi>
             </span>
-          )}
-          {/* where the paper came from is on /credits (spec §0.3, 22.9.2026) */}
-          {open.sourceHe !== '' && (
-            <p className="pt-2 text-center">
-              <SourceNote newTab tone="dark" group="assets" />
-            </p>
           )}
           {open.defector && hasSticker(state, open.id) && (
             <span className="flex flex-col items-center gap-1.5 pt-3">

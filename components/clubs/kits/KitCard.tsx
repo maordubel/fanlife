@@ -43,7 +43,6 @@ export function KitCard({k,copy,fallback,rebuildHref,own,extra}:{k:KitCardData;c
      <dt>{copy.design}</dt><dd>{k.design??'—'}</dd>
      <dt>{copy.colours}</dt><dd>{k.colours.length?k.colours.map(c=><span key={c} className="wkk-chip">{c}</span>):'—'}</dd>
      {k.shorts&&<><dt>{copy.shorts}</dt><dd>{k.shorts}</dd></>}{k.socks&&<><dt>{copy.socks}</dt><dd>{k.socks}</dd></>}
-     <dt>{copy.sources}</dt><dd>{k.sources.map((s,i)=><span key={s.publisher+i}>{i?' · ':''}{s.url?<a href={s.url} target="_blank" rel="noopener noreferrer">{s.publisher}</a>:s.publisher}</span>)}</dd>
     </dl>
     {extra}
     {own}

@@ -3,7 +3,7 @@ import type {CSSProperties} from 'react'
 import Link from 'next/link'
 import type {Slot,Variant,WingInfo} from '@/lib/album/view'
 
-/** THE ALBUM's sticker: its front (pressed image, or the drawn frame), the drawn figure, and its back with the credit */
+/** THE ALBUM's sticker: its front (pressed image, or the drawn frame), the drawn figure, and its back */
 export const livery=(w:WingInfo):CSSProperties=>({['--club-primary' as string]:w.primary,['--club-on-primary' as string]:w.on})
 
 /** a sticker's front. A pressed image when the press has one; otherwise the same frame drawn in CSS (flat club colour,
@@ -35,14 +35,13 @@ export function Figure({kit}:{kit:string|null}){
  </svg>
 }
 
-/** the back of a sticker: the facts that do not fit the front, and the photograph's credit, readable (licence terms) */
+/** the back of a sticker: the facts that do not fit the front. No source or credit here — every face's credit and licence is on /credits only (owner, 30.11.2026) */
 export function StickerBack({s,w,profiles}:{s:Slot;w:WingInfo;profiles:boolean}){
- const c=s.credit
  return <div className="alb-back" style={livery(w)}>
   <p className="alb-back-code">{s.code}</p>
   <h3>{s.name}</h3>
   <dl><div><dt>Club</dt><dd>{w.name}</dd></div><div><dt>Album page</dt><dd>{s.era||'—'}</dd></div></dl>
-  <p className="alb-back-photo">{c?<>Photo: {c.author} · {c.licenseUrl?<a href={c.licenseUrl} target="_blank" rel="noopener noreferrer">{c.license}</a>:c.license} · <a href={c.page} target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · his face set into the club’s own shirt of his years</>:s.fm?'His face from the Football Manager cut-out faces (sortitoutsi), set into the club’s own shirt of his years.':s.card?'His face from a collector’s card, set into the club’s own shirt of his years.':s.painted?'A painted portrait: no free photograph of him has been found yet, so this is not his likeness. His shirt is the club\u2019s own of his years.':'No free photograph of him has been found yet. The drawing stands in until one is.'}</p>
+  <p className="alb-back-photo">{s.painted?'A painted portrait, not his likeness, in the club\u2019s own shirt of his years.':'In the club\u2019s own shirt of his years.'}</p>
   {profiles&&<Link className="alb-btn min-h-tap" href={`/players/${s.person}`}>His profile — every club</Link>}
  </div>
 }

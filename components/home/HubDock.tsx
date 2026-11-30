@@ -35,7 +35,6 @@ export function HubDock({part,clubs,openIds,locale,copy}:{part:'continue'|'links
   {href:'/stand',icon:'flag',title:copy.stand,sub:copy.standSub},
   {href:'/market',icon:'shirt',title:copy.market,sub:copy.marketSub},
   {href:'#suggest',icon:'vote',title:s.voted?copy.voted:copy.vote,sub:copy.voteSub,anchor:true},
-  {href:'/sources',icon:'sources',title:copy.sources,sub:copy.sourcesSub},
  ]
  return <nav className="wkh-world" aria-labelledby="wkh-world-h">
   <p className="wk-k wkh-green">{copy.kept}</p>

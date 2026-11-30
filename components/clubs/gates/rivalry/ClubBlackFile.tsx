@@ -7,7 +7,7 @@ import {firePickFxAt} from '@/components/stage/PickFx'
 import {markStep,startVisit} from '@/lib/analytics/meter'
 import {blackFileShare} from '@/lib/share/v3/adapters'
 import {fileResult} from '@/lib/clubs/blackfile-engine'
-import type {CrossingReveal,OrderReveal,PublicFile,SourceRef} from '@/lib/clubs/blackfile-deal'
+import type {CrossingReveal,OrderReveal,PublicFile} from '@/lib/clubs/blackfile-deal'
 import type {GameCopy} from '@/lib/clubs/game-copy'
 import {localizedDate,type UiLocale} from '@/lib/clubs/locale'
 import {makeT} from '../derby/ui'
@@ -90,7 +90,6 @@ export function ClubBlackFile({club,clubName,slug,version,seed,cursor,locale,con
  const revealed=phase==='reveal',pending=phase==='pending'
  const row=item.module==='binary'?file.binary[item.n]:null,pair=item.module==='order'?file.pairs[item.n]:null
  const ok=answers[answers.length-1]?.correct===true
- const srcs=(list:SourceRef[])=>list.length===0?<span>{t('derby.bf.r.noSource')}</span>:<ul className={css.srcs}>{list.map((s,k)=><li key={`${s.title}${k}`}>{s.url?<a href={s.url} target="_blank" rel="noreferrer noopener"><bdi lang={contentLocale} dir="auto">{s.title}</bdi></a>:<bdi lang={contentLocale} dir="auto">{s.title}</bdi>} · <bdi>{s.publisher}</bdi></li>)}</ul>
  return <section className={css.dossier} data-testid="file-item" data-module={item.module} data-phase={phase}>
   <div className={css.hud}>
    <p className={css.status}>{t('derby.bf.progress',{n:i+1,total:items.length})}</p>
@@ -118,15 +117,14 @@ export function ClubBlackFile({club,clubName,slug,version,seed,cursor,locale,con
     <dt>{t('derby.bf.r.what')}</dt><dd><bdi lang={contentLocale} dir="auto">{t(cross.answer==='crossed'?'derby.bf.r.crossed':'derby.bf.r.didNot',{person:cross.person,from:cross.from,to:cross.to})}</bdi></dd>
     <dt>{t('derby.bf.r.path')}</dt><dd><ol className={css.route}>{cross.clubs.map((c,k)=><li key={`${c}${k}`} data-end={k===0||k===cross.clubs.length-1}><bdi lang={contentLocale} dir="auto">{c}</bdi></li>)}</ol></dd>
     <dt>{t('derby.bf.r.date')}</dt><dd>{cross.moves.length===0?t('derby.bf.r.dateUnknown'):<ul className={css.srcs}>{cross.moves.map((m,k)=><li key={k}><bdi lang={contentLocale} dir="auto">{m.from} → {m.to}</bdi> · <bdi>{dateOf(m.on,m.year)}</bdi>{m.loan?` · ${t('derby.bf.r.loan')}`:''}</li>)}</ul>}</dd>
-    <dt>{t('derby.bf.r.source')}</dt><dd>{srcs(cross.sources)}</dd>
     <dt>{t('derby.bf.r.why')}</dt><dd>{cross.answer==='crossed'?t(cross.proposition==='direct'?'derby.bf.r.why.direct':'derby.bf.r.why.ever'):t('derby.bf.r.why.no',{person:cross.person})}</dd>
    </dl>
   </div>}
   {revealed&&order&&<div className={css.reveal} data-testid="file-reveal" role="status">
    <span className={css.verdict} data-ok={ok} data-verdict={ok?'right':'wrong'}>{ok?t('derby.bf.right'):t('derby.bf.wrong')}</span>
    <dl className={css.rows}>
-    <dt>{t('derby.bf.o.earlier')}</dt><dd><bdi lang={contentLocale} dir="auto">{order.earlier.title}</bdi> · <bdi>{localizedDate(order.earlier.on,locale)}</bdi>{srcs(order.earlier.sources)}</dd>
-    <dt>{t('derby.bf.o.later')}</dt><dd><bdi lang={contentLocale} dir="auto">{order.later.title}</bdi> · <bdi>{localizedDate(order.later.on,locale)}</bdi>{srcs(order.later.sources)}</dd>
+    <dt>{t('derby.bf.o.earlier')}</dt><dd><bdi lang={contentLocale} dir="auto">{order.earlier.title}</bdi> · <bdi>{localizedDate(order.earlier.on,locale)}</bdi></dd>
+    <dt>{t('derby.bf.o.later')}</dt><dd><bdi lang={contentLocale} dir="auto">{order.later.title}</bdi> · <bdi>{localizedDate(order.later.on,locale)}</bdi></dd>
     <dt>{t('derby.bf.r.why')}</dt><dd>{order.days===1?t('derby.bf.o.gap1'):t('derby.bf.o.gap',{n:order.days})}. {t('derby.bf.o.why',{a:localizedDate(order.earlier.on,locale),b:localizedDate(order.later.on,locale)})}</dd>
    </dl>
   </div>}

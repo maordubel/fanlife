@@ -20,7 +20,7 @@ try{
  browser=await chromium.launch();const page=await browser.newPage()
  const visibleFault=()=>page.evaluate(()=>{const seen=e=>!!(e.offsetWidth||e.offsetHeight);return [...document.querySelectorAll('main *, body > *')].some(e=>e.childElementCount===0&&seen(e)&&/WENT TO PRESS WITH A FAULT|No club matches/i.test(e.textContent||''))})
  const doors=['','play','history','terrace','meetings','life',...SHARED_GATES.map(g=>g.key)]
- const urls=['/','/market','/sources','/me','/telegram','/telegram?club=hapoel-tel-aviv','/telegram/hapoel-tel-aviv/xi',...CORE_CLUB_IDS.flatMap(c=>[...new Set(doors)].map(d=>`/clubs/${c}${d?'/'+d:''}`))]
+ const urls=['/','/market','/credits','/me','/telegram','/telegram?club=hapoel-tel-aviv','/telegram/hapoel-tel-aviv/xi',...CORE_CLUB_IDS.flatMap(c=>[...new Set(doors)].map(d=>`/clubs/${c}${d?'/'+d:''}`))]
  for(const u of urls){checked++;const r=await page.goto(base+u,{waitUntil:'domcontentloaded'}).catch(()=>null);const s=r?.status()??0;if((s>=400&&s!==404)||!s||await visibleFault())bad.push(`${u} → ${s}`)}
  // innerText follows text-transform, and the weekly's club stickers print names in capitals
  if(!(await page.goto(base+'/'),await page.locator('main').innerText()).toLowerCase().includes('olympiacos'))bad.push('/ → the hub lists no clubs')

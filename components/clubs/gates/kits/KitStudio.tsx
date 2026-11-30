@@ -338,7 +338,6 @@ export function KitStudio(props:KitStudioProps){
      </dl>
      {slugs[sheetOpen.id]&&rows.find(r=>r.id===sheetOpen.id)?.open&&<KitOwnProvider slugs={[slugs[sheetOpen.id]!]}><KitOwnBar slug={slugs[sheetOpen.id]!} copy={{have:say('ks.own.have'),haveOn:say('ks.own.haveOn'),want:say('ks.own.want'),wantOn:say('ks.own.wantOn'),closet:say('ks.own.closet'),market:say('ks.own.market'),saved:say('ks.own.saved'),label:say('ks.own.label')}}/></KitOwnProvider>}
      {sheetOpen.cloth&&!sheetOpen.svg&&!photos[sheetOpen.id]&&<p className={css.fine}>{say('ks.card.recon')}</p>}
-     {sheetOpen.sources.length>0&&<p className={css.fine}>{say('ks.card.sources')}: {sheetOpen.sources.map((s,i)=><span key={i}>{s.url?<a href={s.url} target="_blank" rel="noreferrer noopener"><bdi>{s.title}</bdi></a>:<bdi>{s.title}</bdi>}{i<sheetOpen.sources.length-1?' · ':''}</span>)}</p>}
      {sheetOpen.cloth&&<button type="button" className={`min-h-tap ${css.cta} ${css.primary}`} onClick={()=>startFrom(sheetOpen)} data-testid="ks-design-from"><b>{say('ks.card.designFrom')}</b></button>}
     </>:<>
      <div className={css.bigShirt} data-locked="true"><KitCloth spec={BLANK} texture={false} title={say('ks.card.lockedArt')}/></div>

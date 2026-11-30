@@ -16,7 +16,7 @@ import {REGISTRY} from '@/lib/master/registry'
 import {clubTheme} from '@/lib/clubs/theme'
 import {uiLocale} from '@/lib/clubs/locale'
 import {SHARED_GATES,gateAvailability,sharedGate,type GateKey} from '@/lib/clubs/gates'
-import {clubWorld,worldFor,worldPublishers} from '@/lib/clubs/world'
+import {clubWorld,worldFor} from '@/lib/clubs/world'
 import {clubHref} from '@/lib/clubs/club-href'
 import {kitViews} from '@/lib/clubs/gate-content'
 import {belovedOf,wallNumbers} from '@/lib/clubs/beloved'
@@ -61,7 +61,6 @@ export default async function History({params,searchParams}:{params:{slug:string
  })
  const doors=(['archive','timeline'] as const).filter(k=>core&&gateAccess(c,sharedGate(k)!.number,evaluationMode()).allowed&&gateAvailability(core.data,k).playable)
  const door={archive:copy.historyArchive,timeline:copy.historyTimeline},kits=core?kitViews(core.data).length:0
- const credit=w?worldPublishers(w):[]
  const away=id==='hapoel-tel-aviv'?'/away-days':hasClubAway(id)?clubHref(id,'away-days',locale):null,awayData=clubAwayData(id)
  const open:GateKey[]=core?SHARED_GATES.filter(g=>gateAccess(c,g.number,evaluationMode()).allowed&&gateAvailability(core.data,g.key).playable).map(g=>g.key):[]
  const num=wallNumbers(belovedOf(world.terrace,open))
@@ -146,7 +145,6 @@ export default async function History({params,searchParams}:{params:{slug:string
     <summary>{copy.historyArchiveHonours}</summary>
     <ul className="club-factlist">{honours.map(h=><li key={h.id}><bdi>{h.name}</bdi>{h.count!==null&&<> · <bdi>{h.count}</bdi></>}
      {h.editions.length>0&&<p><bdi>{h.editions.join(' · ')}</bdi></p>}
-     {h.sources.map(s=>s?.url&&<p key={s.id}><a href={s.url} target="_blank" rel="noopener noreferrer">{s.publisher} ↗</a></p>)}
     </li>)}</ul>
    </details>}
   </section>}
@@ -160,6 +158,5 @@ export default async function History({params,searchParams}:{params:{slug:string
    </Link>)}</div>
   </section>}
   <FirstMatchPrint club={id}/>
-  {credit.length>0&&<p className="wkk-credit" data-testid="history-credit">{copy.historySources}: {credit.join(' · ')}</p>}
  </main></ClubSurface>
 }

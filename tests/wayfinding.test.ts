@@ -9,7 +9,7 @@ describe('wayfinding: every page says where you are and what you can do (owner, 
   for(const p of ['/','/clubs/zz/life','/master/admin','/clubs/nobody','/shop/p/abc','/some/where'])expect(placeFor(p,names),p).toBeNull()
  })
  it('a top section leads back to the front page and says what it is',()=>{
-  for(const p of ['/clubs','/our-games','/shop','/market','/me','/album','/sources']){const pl=placeFor(p,names)!
+  for(const p of ['/clubs','/our-games','/shop','/market','/me','/album','/credits']){const pl=placeFor(p,names)!
    expect(pl.trail[0],p).toEqual({label:'FAN LIFE',href:'/'});expect(pl.title.length,p).toBeGreaterThan(2);expect(pl.here.length,p).toBeGreaterThan(10)}
   expect(placeFor('/our-games?play=friends',names)!.key).toBe('games')
  })

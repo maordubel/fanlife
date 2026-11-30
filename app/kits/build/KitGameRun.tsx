@@ -14,7 +14,6 @@ import { firePickFxAt } from '@/components/stage/PickFx'
 import { SlideSheet } from '@/components/stage/SlideSheet'
 import { dropZone, useDragSource } from '@/components/stage/useDrag'
 import { Num } from '@/components/ui/Num'
-import { SourceNote } from '@/components/ui/SourceNote'
 import { useDialog } from '@/components/ui/useDialog'
 import {
   HINT_KINDS,
@@ -761,8 +760,6 @@ function RevealSheet({
             <p><Num>{t('kitgame.reveal.hints', { n: String(verdict.hintsUsed), p: String(verdict.hintsUsed * KIT_HINT_PENALTY) })}</Num></p>
           )}
           {!doneLabel && <p>{t('kitgame.reveal.collected')}{verdict.unlock.dna ? ` ${t('kitgame.reveal.dna')}` : ''}</p>}
-          {/* which photograph, and whose, is on /credits (spec §0.3); a verdict opens it in a new tab */}
-          {verdict.sourceTitle !== '' && <SourceNote newTab />}
         </div>
       </div>
 

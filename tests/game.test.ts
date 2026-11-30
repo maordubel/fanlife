@@ -1336,13 +1336,13 @@ describe('הקיר השחור — gate 11 v3', () => {
     // his name is not an archive source any more: nothing may classify on it
     expect(recordKind('מאור הראל — ידע אישי, 1.9.2026')).not.toBe('maor')
     for (const row of archive.enemies) expect(row.sourceTitle, row.slug).not.toContain('מאור הראל')
-    // and the plate says only that the record has a source; whose, under the neutral
-    // label, is on /credits (spec §0.3, 22.9.2026) — the credit lines are flipped, not gone
+    // and the plate says nothing about sources at all: whose record it is, under the neutral
+    // label, is on /credits only (owner, 30.11.2026 — docs/rules/145.md)
     const wall = readFileSync(join(process.cwd(), 'app/derby/HateWall.tsx'), 'utf8')
     expect(wall).not.toContain("t('hate.record.maor'")
     expect(wall).not.toContain("t('hate.wall.credit'")
-    expect(wall).toContain("group={enemy.record === 'maor' ? 'team' : null}")
-    expect(wall).toContain('<SourceNote newTab tone="dark" group="team" />')
+    expect(wall).not.toContain("t('blackfile.source')")
+    expect(wall).not.toContain('<SourceNote')
   })
 
   it('drops the king vocabulary and the painting on the share card (§21)', () => {

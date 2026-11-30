@@ -25,7 +25,6 @@ export function DocShell({kicker,title,lede,children}:{kicker:string;title:strin
   <article className="wkh-doc-body">{children}</article>
   <nav className="wkh-doc-nav" aria-label="FAN LIFE pages">
    {DOC_LINKS.map(l=><Link key={l.href} href={l.href}>{l.label}</Link>)}
-   <Link href="/sources">Sources &amp; credits</Link>
    <a href={GAMES_URL}>More games by Dubel Team ↗</a>
   </nav>
  </main></Shell>

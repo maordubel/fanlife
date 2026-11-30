@@ -4,7 +4,6 @@ import { useEffect, useState, type ReactNode } from 'react'
 
 import { ExitEmotion, ExitNext, ExitShare } from '@/components/result/UniversalExit'
 import { Num } from '@/components/ui/Num'
-import { SourceNote } from '@/components/ui/SourceNote'
 import { t, type MessageKey } from '@/lib/i18n'
 import {
   REVEAL_SET,
@@ -356,7 +355,6 @@ export function TeamSheet({
             </div>
           </div>
 
-          {verdict.sourceTitle !== '' && <SourceNote newTab className="mt-3" />}
 
           <div className="mt-stack grid gap-2 sm:grid-cols-2">
             <button

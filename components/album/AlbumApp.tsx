@@ -200,7 +200,7 @@ export function AlbumApp({wings,catalog,eras,kits,pressed,me:initial,signedIn,pr
    <li><b>Never stuck for long</b> — every fifth envelope brings a sticker you still miss.</li>
    <li><b>Five days, one pick</b> — collect on five days in a week and choose any missing sticker.</li>
    <li><b>Spares are money</b> — five spares buy any missing sticker, or swap them with other collectors.</li>
-   <li><b>Real faces</b> — from collectors’ cards and free-licence photographs, each in the club’s own shirt of his years. Turn a sticker over for its source.</li></ul></details>
+   <li><b>Real faces</b> — each man in the club’s own shirt of his years. Turn a sticker over for more.</li></ul></details>
   {draw&&<Overlay label="Your packet"><Ritual draw={draw} wings={byId} slots={allSlots} pageOf={pageOf} muted={muted} setMuted={setMuted}
    onStick={async id=>{const r=await actions.stick(id);if(!r.ok)setErr(r.error);return r.ok}} onDone={()=>void closeDraw()}/></Overlay>}
   {stickOne&&wing&&pageOf(stickOne.id)&&<Overlay label={`Stick ${stickOne.name}`}><div className="rk" style={livery(byId.get(stickOne.id.split(':')[0]!)!)}>

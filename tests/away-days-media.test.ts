@@ -120,11 +120,14 @@ describe('away media — on the page', () => {
     expect(photoLabel({ ...photo!, capturedYear: null })).toBe('צילום, שנה לא ידועה')
     const component = read('components/away-days/VenuePhoto.tsx')
     expect(component).toContain('photoLabel(media)')
-    expect(component).toContain('creditLine(media)')
+    // the credit and licence are on /credits only (owner, 30.11.2026): never under the picture
+    expect(component).not.toContain('creditLine(')
+    expect(component).not.toContain('figcaption')
     expect(component).toContain('loading="lazy"')
     const experience = read('components/away-days/AwayDaysExperience.tsx')
-    // the only other <img> (the origin thumb) prints its label and credit in the same card
+    // the only other <img> (the origin thumb) prints its label in the same card, and no credit
     expect(experience).toContain("t('away89.photo.inline'")
+    expect(experience).not.toContain('creditLine(')
   })
 
   it('no component names an image URL — the ledger is the only way in', () => {

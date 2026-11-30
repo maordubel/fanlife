@@ -85,7 +85,7 @@ export function ThreadGame({club,clubName,slug,version,seed,cursor,locale,conten
  const advance=()=>{if(li+1>=levels.length){setPhase('done');return}reset(li+1)}
 
  const label=(c:PublicCard)=><><b lang={contentLocale} dir="auto"><bdi>{c.name}</bdi></b><small>{t(`th.type.${c.type}`)}{c.years?<> · <bdi>{c.years}</bdi></>:null}</small></>
- const edgeLine=(e:{kind:string;sources:{title:string;url:string|null;publisher:string}[]})=><span className={css.link}><i>{e.kind}</i>{e.sources.map((s,k)=>s.url?<a key={k} href={s.url} target="_blank" rel="noreferrer noopener"><bdi>{s.title}</bdi></a>:<bdi key={k}>{s.title}</bdi>)}</span>
+ const edgeLine=(e:{kind:string;sources:{title:string;url:string|null;publisher:string}[]})=><span className={css.link}><i>{e.kind}</i></span>
  const routeList=(rows:ClosedView[])=><ol className={css.proof} data-testid="thread-proof">{rows.map((r,k)=><li key={k}><span className={css.pair}><bdi lang={contentLocale} dir="auto">{r.from.name}</bdi> → <bdi lang={contentLocale} dir="auto">{r.to.name}</bdi></span>{edgeLine(r)}</li>)}</ol>
  const ruleText=(r:RuleKey)=>r.key==='stops'?t(r.exact?'th.rule.stops.exact':'th.rule.stops',{n:r.n}):r.key==='type'?t('th.rule.type',{type:t(`th.type.${r.type}`)}):r.key==='pass'?t('th.rule.pass',{name:level.passNames[r.id]??r.id}):r.key==='time'?t(`th.rule.time.${r.mode}`):t('th.rule.noConsecutive')
  const heading=`${t('th.tier',{n:level.tier})} · ${t('th.level',{n:li+1,total:levels.length})}`

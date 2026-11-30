@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from 'react'
 
-import { SourceNote } from '@/components/ui/SourceNote'
 import { artUrl } from '@/lib/life/runtime/art'
 import { sourceTitles, type MatchReport as Report } from '@/lib/life/finale'
 import { t } from '@/lib/i18n'
@@ -230,9 +229,6 @@ export function MatchReport({ report, onZoom }: { report: Report; onZoom: (art: 
         <h2 className="font-display text-step-1 leading-tight text-ink">
           <bdi>{t('life.report.sources')}</bdi>
         </h2>
-        {/* the bibliography is on /credits, the one page that prints sources (spec §0.3,
-            22.9.2026); what the sources DON'T say stays here, because that is the report */}
-        {report.sources.length > 0 && <SourceNote newTab className="mt-2" />}
         <p className="mt-3 border-t-hair border-ink/20 pt-2 font-body text-[11px] leading-relaxed text-muted">
           <span className="text-ink">{t('life.report.silence')} </span>
           <bdi>{report.silenceHe}</bdi>
@@ -384,13 +380,9 @@ function Mark({ outcome, ours }: { outcome: 'scored' | 'saved' | 'missed'; ours:
  * The line rule 16 is about — that there IS a source under the thing it says. Which one is on
  * /credits (spec §0.3, 22.9.2026), opened in a new tab so the report is still here after.
  */
-function Cite({ titles, dark }: { titles: string[]; dark?: boolean }) {
-  if (titles.length === 0) return null
-  return (
-    <p className="mt-1">
-      <SourceNote newTab tone={dark ? 'dark' : 'paper'} />
-    </p>
-  )
+/** Sources are printed only on /credits (owner, 30.11.2026); a report row cites nothing on screen. */
+function Cite(_props: { titles: string[]; dark?: boolean }) {
+  return null
 }
 
 /** a disagreement between sources, kept rather than settled (rule 60.3) */

@@ -1,12 +1,10 @@
 'use client'
 
-import Link from 'next/link'
 import { useState } from 'react'
 import { usePathname } from 'next/navigation'
 
 import { BuiltByDubel } from '@/components/ui/BuiltByDubel'
 import { useDialog } from '@/components/ui/useDialog'
-import { CREDITS_PATH } from '@/lib/credits/groups'
 import { helpForRoute } from '@/lib/help'
 import { t } from '@/lib/i18n'
 
@@ -105,11 +103,9 @@ export function HelpChip({ compact = false }: { compact?: boolean } = {}) {
               <HelpRow label={t('help.section.time')} text={t(help.timeKey)} />
             </div>
             {/* On the phone stage the colophon is not under the field (delta 87), so the
-                build credit travels with the one sheet every gate has. */}
-            <div className="flex items-center justify-between gap-3 bg-ink px-4 pb-[max(10px,env(safe-area-inset-bottom))] pt-2 md:hidden">
-              <Link href={CREDITS_PATH} prefetch={false} className="min-h-tap inline-flex items-center font-body text-[11px] font-bold text-paper underline decoration-red decoration-2 underline-offset-4">
-                {t('footer.credits')}
-              </Link>
+                build credit travels with the one sheet every gate has. Credits & sources
+                stay in the footer only (owner, 30.11.2026). */}
+            <div className="flex items-center justify-end gap-3 bg-ink px-4 pb-[max(10px,env(safe-area-inset-bottom))] pt-2 md:hidden">
               <BuiltByDubel />
             </div>
           </div>

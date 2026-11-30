@@ -1118,9 +1118,6 @@ export function LifeGame({pack, locale, copy, hubHref, langHref, rush = null, he
       <p className={styles.stamp}>{card.archive.precision === 'day' && card.archive.on
         ? <>{copy.archiveDate} · <time dateTime={card.archive.on}><bdi>{new Intl.DateTimeFormat(locale, {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'}).format(new Date(`${card.archive.on}T00:00:00Z`))}</bdi></time></>
         : <>{copy.archiveYear} · <bdi>{card.archive.year}</bdi></>}</p>
-      {card.archive.sources.length > 0 && <p className={styles.sources}>{copy.sources}: {card.archive.sources.map((s, i) => (
-        <span key={i}>{i > 0 && ' · '}{s.url ? <a href={s.url} target="_blank" rel="noopener noreferrer"><bdi>{s.publisher}</bdi></a> : <bdi>{s.publisher}</bdi>}</span>
-      ))}</p>}
     </div>
   )
 

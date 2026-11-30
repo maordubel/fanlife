@@ -65,12 +65,9 @@ export function ResultCard({run,mode,player,wardrobe,contentLocale,club,locale,v
       <small>{c.label}</small><span dir="auto">{c.value}</span>
       {c.caveat&&<em className={css.caveat}>{c.caveat}</em>}
       {c.remaining!==null&&<span className={css.remain}>{c.remaining===1?t('bc.why.one'):t('bc.why.left',{n:c.remaining})}</span>}
-      {c.sources.length>0&&<span className={css.srcLine}>{c.sources.map((s,i)=><span key={s.id}>{i>0&&' · '}{s.url?<a href={s.url} target="_blank" rel="noreferrer"><bdi>{s.title}</bdi> ↗</a>:<bdi>{s.title}</bdi>}</span>)}</span>}
      </li>)}</ol>
     </details>
    </section>
-   {r.sources.length>0&&<details className={css.sources}><summary>{t('bc.res.sources')} ({r.sources.length})</summary>
-    <ul>{r.sources.map(s=><li key={s.id}>{s.url?<a href={s.url} target="_blank" rel="noreferrer"><bdi>{s.title}</bdi> ↗</a>:<bdi>{s.title}</bdi>}</li>)}</ul></details>}
    <Link className={css.link} href={archiveLink(club,locale,{player:r.playerId,name:r.name})}>{t('bc.res.archive')} ↗</Link>
   </div>
   <div className={css.resultDock}>

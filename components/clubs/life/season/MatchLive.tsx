@@ -119,7 +119,6 @@ export function MatchLive({anchor, def, nameOf, heroize, reduced, cue, celebrate
           {m ? <span className={s.slateTeams} lang={anchor.locale} dir="auto"><bdi>{m.home}</bdi> <i>–</i> <bdi>{m.away}</bdi></span> : <span className={s.slateTeams} lang={anchor.locale} dir="auto">{anchor.title}</span>}
           {anchor.hint && <span className={s.slateHint} lang={anchor.locale} dir="auto">{anchor.hint}</span>}
           <em className={s.slateWhere}>{word(copy, `s1.at.${def.at}`, def.at === 'radio' ? 'On the radio, at home' : def.at === 'screen' ? 'On the screen' : 'In the ground')}</em>
-          {anchor.sources[0] && <span className={s.slateSource}>{word(copy, 'sources', 'Sources')}: <bdi>{anchor.sources[0].publisher}</bdi></span>}
         </button>
       )}
       <div className={s.board} data-life="live-board">
@@ -150,7 +149,6 @@ export function MatchLive({anchor, def, nameOf, heroize, reduced, cue, celebrate
           <div className={s.record} data-life="live-record">
             <small>{word(copy, 'archive', 'From the archive')}</small>
             <b lang={anchor.locale} dir="auto">{anchor.title}</b>
-            {anchor.sources.length > 0 && <span>{word(copy, 'sources', 'Sources')}: {anchor.sources.map((x, i) => <span key={i}>{i > 0 && ' · '}{x.url ? <a href={x.url} target="_blank" rel="noopener noreferrer"><bdi>{x.publisher}</bdi></a> : <bdi>{x.publisher}</bdi>}</span>)}</span>}
           </div>
         )}
       </div>

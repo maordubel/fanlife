@@ -14,6 +14,7 @@ import {fold,skeleton} from '@/lib/players/match'
  *     A name two records share stays AMBIGUOUS (both ids listed); nothing is merged on a name (rule 7).
  *   · MATCHES — per recorded match the level of its documentation (result → scorers → minutes → order of events →
  *     enough to rebuild the goal), so a feature asks "can I play this?" before it offers the door.
+ *   · NAMED MEN — a line-up name no record answers is still a man of that season, kept by the printed name (30.11.2026).
  *   · COVERAGE — counts the owner reads in the admin: what each level holds and which lineup names found no record.
  *
  * Nothing is inferred beyond the records: a lineup name joins a record only by an exact folded name or alias, or by the same
@@ -24,12 +25,15 @@ export type Why='l'|'b'|'g'|'y'
 export const WHY_TEXT:Record<Why,string>={l:'Started a recorded match',b:'Came on from the bench',g:'Scored in a recorded match',y:'At the club that season'}
 /** one man of one season: record id, starts, bench, goals, and whether only his years put him there */
 export type SeasonMan={eid:string;l:number;b:number;g:number;y:boolean}
-export type SeasonRow={year:number;label:string;matches:string[];men:SeasonMan[];unlinked:string[]}
+/** a man a recorded line-up or scorer list prints that NO club record answers (30.11.2026): still a man of that season, shown by
+ * the printed name, never joined to a record. A name two records could carry is not here (it stays only in `unlinked`). */
+export type NamedMan={name:string;l:number;b:number;g:number}
+export type SeasonRow={year:number;label:string;matches:string[];men:SeasonMan[];named:NamedMan[];unlinked:string[]}
 export type ManRow={eid:string;name:string;person:string|null;names:string[];seasons:number[];from:number|null;to:number|null}
 export type Level='none'|'result'|'scorers'|'minutes'|'events'|'rebuild'
 export type MatchRow={id:string;on:string|null;year:number|null;level:Level;lineup:number;scorers:number}
 export type ClubIndex={club:string;builtFrom:string;seasons:SeasonRow[];men:ManRow[];names:Record<string,string[]>;matches:MatchRow[];coverage:Coverage}
-export type Coverage={matches:number;byLevel:Record<Level,number>;withLineup:number;seasons:number;men:number;menWithSeasons:number;linkedNames:number;unlinkedNames:number;medianMenPerSeason:number}
+export type Coverage={matches:number;byLevel:Record<Level,number>;withLineup:number;seasons:number;men:number;menWithSeasons:number;linkedNames:number;unlinkedNames:number;medianMenPerSeason:number;/** line-up men with no record, counted once per folded name */namedMen?:number}
 export type IndexFile={schemaVersion:1;builtOn:string;clubs:Record<string,WireClub>}
 /**
  * The file on disk is the compact WIRE (10MB → under 2MB): a man is [record id without the club prefix, name, person id, other
@@ -37,19 +41,19 @@ export type IndexFile={schemaVersion:1;builtOn:string;clubs:Record<string,WireCl
  * names]. Match lists and the name table are rebuilt by the reader from the same rules, never stored twice.
  */
 export type WireMan=[string,string,string|null,string[]]
-export type WireSeason=[number,number,[number,number,number,number][],string[]]
+export type WireSeason=[number,number,[number,number,number,number][],string[],[string,number,number,number][]?]
 export type WireClub={v:string;cal:boolean;men:WireMan[];seasons:WireSeason[];coverage:Coverage}
 export function toWire(i:ClubIndex,cal=false):WireClub{
  const pre=`${i.club}:`,at=new Map(i.men.map((m,n)=>[m.eid,n]))
  return {v:i.builtFrom,cal,coverage:i.coverage,
   men:i.men.map(m=>[m.eid.startsWith(pre)?m.eid.slice(pre.length):m.eid,m.name,m.person,m.names.filter(n=>n!==m.name)]),
-  seasons:i.seasons.map(s=>[s.year,s.matches.length,s.men.flatMap(m=>at.has(m.eid)?[[at.get(m.eid)!,m.l,m.b,m.g] as [number,number,number,number]]:[]),s.unlinked])}
+  seasons:i.seasons.map(s=>[s.year,s.matches.length,s.men.flatMap(m=>at.has(m.eid)?[[at.get(m.eid)!,m.l,m.b,m.g] as [number,number,number,number]]:[]),s.unlinked,s.named.map(n=>[n.name,n.l,n.b,n.g] as [string,number,number,number])])}
 }
 export type ReadClub={club:string;version:string;calendar:boolean;coverage:Coverage;men:ManRow[];seasons:(Omit<SeasonRow,'matches'>&{matchCount:number})[];byEid:Map<string,ManRow>}
 export function fromWire(club:string,w:WireClub):ReadClub{
  const pre=`${club}:`
  const men:ManRow[]=w.men.map(([e,name,person,other])=>({eid:e.includes(':')?e:pre+e,name,person,names:[name,...other],seasons:[],from:null,to:null}))
- const seasons=w.seasons.map(([year,n,ms,unlinked])=>{const rows=ms.map(([i,l,b,g])=>({eid:men[i]!.eid,l,b,g,y:!(l||b||g)}));for(const [i] of ms)men[i]!.seasons.push(year);return {year,label:seasonLabel(year,w.cal),matchCount:n,men:rows,unlinked}})
+ const seasons=w.seasons.map(([year,n,ms,unlinked,named])=>{const rows=ms.map(([i,l,b,g])=>({eid:men[i]!.eid,l,b,g,y:!(l||b||g)}));for(const [i] of ms)men[i]!.seasons.push(year);return {year,label:seasonLabel(year,w.cal),matchCount:n,men:rows,named:(named??[]).map(([name,l,b,g])=>({name,l,b,g})),unlinked}})
  for(const m of men)if(m.seasons.length){m.from=m.seasons[0]!;m.to=m.seasons.at(-1)!}
  return {club,version:w.v,calendar:w.cal,coverage:w.coverage,men,seasons,byEid:new Map(men.map(m=>[m.eid,m]))}
 }
@@ -93,6 +97,11 @@ export function nameFinder(players:readonly PlayerIn[]){
    }
    return []
   },
+  /** every record a printed name COULD be (same family name, same first letter): more than none means it is not a stranger */
+  could(name:string):string[]{
+   const w=words(name);if(w.length<2)return []
+   return [...new Set((byFamily.get(skeleton(w.at(-1)!))??[]).filter(p=>words(p.name)[0]?.[0]===w[0]![0]).map(p=>p.eid))]
+  },
  }
 }
 
@@ -108,8 +117,8 @@ const median=(xs:number[])=>{if(!xs.length)return 0;const s=[...xs].sort((a,b)=>
 
 export function buildClubIndex(c:ClubIn):ClubIndex{
  const cal=!!c.calendarYear,finder=nameFinder(c.players),byId=new Map(c.players.map(p=>[p.eid,p]))
- const seasons=new Map<number,{matches:string[];men:Map<string,SeasonMan>;unlinked:Set<string>}>()
- const season=(y:number)=>seasons.get(y)??seasons.set(y,{matches:[],men:new Map(),unlinked:new Set()}).get(y)!
+ const seasons=new Map<number,{matches:string[];men:Map<string,SeasonMan>;named:Map<string,NamedMan>;unlinked:Set<string>}>()
+ const season=(y:number)=>seasons.get(y)??seasons.set(y,{matches:[],men:new Map(),named:new Map(),unlinked:new Set()}).get(y)!
  const man=(s:ReturnType<typeof season>,eid:string)=>s.men.get(eid)??s.men.set(eid,{eid,l:0,b:0,g:0,y:false}).get(eid)!
  let linked=0
  const matches:MatchRow[]=[]
@@ -118,7 +127,10 @@ export function buildClubIndex(c:ClubIn):ClubIndex{
   matches.push({id:m.id,on:m.on,year:y,level:levelOf(m),lineup:m.lineup.length,scorers:m.scorers.length})
   if(y===null)continue
   const s=season(y);s.matches.push(m.id)
-  const put=(names:string[],k:'l'|'b'|'g')=>{for(const n of names){const ids=finder.find(n,y);if(ids.length===1){man(s,ids[0]!)[k]++;linked++}else s.unlinked.add(n)}}
+  const put=(names:string[],k:'l'|'b'|'g')=>{for(const n of names){const ids=finder.find(n,y);if(ids.length===1){man(s,ids[0]!)[k]++;linked++;continue}
+   s.unlinked.add(n)
+   const key=fold(n);if(ids.length||finder.could(n).length||key.length<3||!/\p{L}{2}/u.test(n))continue
+   const r=s.named.get(key)??s.named.set(key,{name:n.trim(),l:0,b:0,g:0}).get(key)!;r[k]++}}
   put(m.lineup,'l');put(m.bench,'b');put(m.scorers.map(x=>x.name),'g')
  }
  // a man's recorded years put him in every season of them — the weakest reason, kept apart from a played match
@@ -130,7 +142,7 @@ export function buildClubIndex(c:ClubIn):ClubIndex{
  }
  const rows:SeasonRow[]=[...seasons.entries()].sort((a,b)=>a[0]-b[0]).map(([year,s])=>({year,label:seasonLabel(year,cal),matches:s.matches,
   men:[...s.men.values()].sort((a,b)=>(b.l+b.b+b.g)-(a.l+a.b+a.g)||Number(a.y)-Number(b.y)||(byId.get(a.eid)?.name??'').localeCompare(byId.get(b.eid)?.name??'')),
-  unlinked:[...s.unlinked].sort()}))
+  named:[...s.named.values()].sort((a,b)=>(b.l+b.b+b.g)-(a.l+a.b+a.g)||a.name.localeCompare(b.name)),unlinked:[...s.unlinked].sort()}))
  const seasonsOf=new Map<string,number[]>()
  for(const r of rows)for(const m of r.men)(seasonsOf.get(m.eid)??seasonsOf.set(m.eid,[]).get(m.eid)!).push(r.year)
  const men:ManRow[]=c.players.map(p=>({eid:p.eid,name:p.name,person:p.person,names:[...new Set([p.name,...p.aliases])],seasons:seasonsOf.get(p.eid)??[],from:p.from,to:p.to}))
@@ -138,7 +150,7 @@ export function buildClubIndex(c:ClubIn):ClubIndex{
  const byLevel:Record<Level,number>={none:0,result:0,scorers:0,minutes:0,events:0,rebuild:0};for(const m of matches)byLevel[m.level]++
  const unlinkedNames=new Set(rows.flatMap(r=>r.unlinked)).size
  return {club:c.club,builtFrom:c.version,seasons:rows,men,names,matches,coverage:{matches:matches.length,byLevel,withLineup:matches.filter(m=>m.lineup>0).length,seasons:rows.length,men:men.length,
-  menWithSeasons:men.filter(m=>m.seasons.length).length,linkedNames:linked,unlinkedNames,medianMenPerSeason:median(rows.filter(r=>r.men.length).map(r=>r.men.length))}}
+  menWithSeasons:men.filter(m=>m.seasons.length).length,linkedNames:linked,unlinkedNames,medianMenPerSeason:median(rows.filter(r=>r.men.length+r.named.length).map(r=>r.men.length+r.named.length)),namedMen:new Set(rows.flatMap(r=>r.named.map(n=>fold(n.name)))).size}}
 }
 
 /** One sentence for why a man stands on a season's page — the same words on every surface. */

@@ -4,8 +4,11 @@ import { join, relative } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 import { collectCitations, creditsIndex, groupOf } from '@/lib/credits'
+import { albumFaces, shirtPublishers } from '@/lib/credits/extra'
 import { CREDIT_GROUPS, OWNER_KNOWLEDGE_LABEL, creditsHref } from '@/lib/credits/groups'
 import { MESSAGES } from '@/lib/i18n'
+import { SourceNote } from '@/components/ui/SourceNote'
+import enCredits from '@/messages/en.credits.json'
 
 /**
  * המקורות — one page, built from the data (spec §0.3, 22.9.2026).
@@ -18,9 +21,10 @@ import { MESSAGES } from '@/lib/i18n'
  *   2. **The shelves the owner named are there**: the club's own site, the press, the wikis,
  *      the photographs and their photographer (ישי צבי, rule 69), the kit archives, the
  *      research (ד״ר אייל גרטמן וכפיר פרנקל), and the owner-knowledge label (spec §0.2).
- *   3. **Nothing else prints a credit.** The screens that used to carry a per-item source
- *      line carry `מקור מתועד` and a link here, and no JSX prints a `sourceTitle`,
- *      `sourceHe` or `creditHe` any more.
+ *   3. **Nothing else names a source** (owner, 30.11.2026 — docs/rules/145.md).
+ *      No inner page, card, sheet, sticker or share image prints a source, a credit, a
+ *      licence or even a pointer (`מקור מתועד` is retired); `/credits` is linked once, from
+ *      the footer, and carries the disclaimer.
  */
 
 const ROOT = join(__dirname, '..')
@@ -130,20 +134,56 @@ describe('/credits — the shelves the owner named', () => {
   })
 })
 
-describe('/credits — the page, the footer and the route lists', () => {
+describe('/credits — the one page, its disclaimer and its shelves', () => {
   const page = read('app/credits/page.tsx')
 
-  it('renders the read-model and opens every link safely', () => {
+  it('renders every read-model, searchable, and opens every link safely', () => {
     expect(page).toContain("from '@/lib/credits'")
     expect(page).toContain('creditsIndex()')
+    expect(page).toContain("from '@/lib/credits/extra'")
+    for (const call of ['albumFaces()', 'shirtPublishers()', 'clubShelves()']) expect(page, call).toContain(call)
+    expect(page).toContain('<CreditsSearch')
+    expect(page).toContain('data-credit-q=')
     expect(page).toContain('target="_blank"')
     expect(page).toContain('rel="noopener noreferrer"')
+    expect(page).toContain('<Shell')
     expect(page).not.toMatch(/#[0-9a-fA-F]{3,8}\b/)
     expect(page).not.toMatch(/rounded-(?!none)/)
+    const copy = enCredits as Record<string, string>
     for (const group of CREDIT_GROUPS) {
-      expect(MESSAGES[`credits.group.${group}.title`], group).toBeTruthy()
-      expect(MESSAGES[`credits.group.${group}.desc`], group).toBeTruthy()
+      expect(copy[`group.${group}.title`], group).toBeTruthy()
+      expect(copy[`group.${group}.desc`], group).toBeTruthy()
     }
+  })
+
+  it('carries the disclaimer: independence, marks, accuracy, licences and a real contact', () => {
+    expect(page).toContain('data-credits-disclaimer')
+    expect(page).toContain('CONTACT_EMAIL')
+    expect(read('components/master/DocShell.tsx')).toContain("CONTACT_EMAIL = 'archive@dubelteam.com'")
+    const legal = [enCredits.legalIndependent, enCredits.legalMarks, enCredits.legalFacts, enCredits.legalImages, enCredits.legalCards, enCredits.legalTakedown].join(' ')
+    for (const words of ['not affiliated with', 'endorsed by', 'sponsored by', 'EA Sports', 'Sports Interactive', 'SEGA', 'Football Manager', 'Panini', 'belong to their respective owners', 'nominative, descriptive use', 'Creative Commons', 'title, author, source and licence', 'removed', '{email}'])
+      expect(legal, words).toContain(words)
+  })
+
+  it('credits every free-licence face in full (TASL), and names the cards and the Football Manager faces', () => {
+    const faces = albumFaces()
+    expect(faces.commons.length).toBeGreaterThan(0)
+    for (const face of faces.commons) {
+      expect(face.author, face.id).toBeTruthy()
+      expect(face.license, face.id).toBeTruthy()
+      expect(face.title, face.id).toBeTruthy()
+      expect(face.page ?? '', face.id).toMatch(/^https:\/\/commons\.wikimedia\.org\//)
+    }
+    expect(faces.cards.count).toBeGreaterThan(0)
+    expect(faces.fm.count).toBeGreaterThan(0)
+    expect(enCredits.facesCards).toBe('FAN LIFE collector card archive')
+    expect(enCredits.facesFm).toContain('sortitoutsi.net community megapack')
+  })
+
+  it('credits the shirt photographs by their publishers', () => {
+    const rows = shirtPublishers()
+    expect(rows.map((row) => row.title)).toContain('Club Football Shirts')
+    for (const row of rows) expect(row.count, row.title).toBeGreaterThan(0)
   })
 
   it('is in the footer of every reading screen, beside the build credit rather than instead of it', () => {
@@ -152,26 +192,30 @@ describe('/credits — the page, the footer and the route lists', () => {
     expect(screen).toContain("t('footer.credits')")
     expect(screen).toContain('<BuiltByDubel />')
     expect(MESSAGES['credit.engineered']).toBe('Engineered by Dubel Team')
+    // the magazine shell's footer and the club app's footer: one link each, to /credits (or /sources, which redirects)
+    expect(read('components/master/Shell.tsx')).toMatch(/<footer[\s\S]*href="\/(credits|sources)"[\s\S]*<\/footer>/)
+    expect(read('app/clubs/[slug]/layout.tsx')).toMatch(/<footer[\s\S]*href="\/credits"[\s\S]*<\/footer>/)
   })
 
-  it('is in the sitemap, the metadata table and the sweep', () => {
+  it('is in the sitemap, the metadata table and the sweep, and /sources is a permanent redirect to it', () => {
     expect(read('app/sitemap.ts')).toContain('`${SITE_URL}/credits`')
+    expect(read('app/sitemap.ts')).not.toContain('`${SITE_URL}/sources`')
     expect(read('lib/seo.ts')).toContain("path: '/credits'")
     expect(read('scripts/brand/qa-sweep.mjs')).toContain("'/credits'")
+    expect(read('next.config.mjs')).toContain("{ source: '/sources', destination: '/credits', permanent: true }")
+    expect(() => statSync(join(ROOT, 'app/sources/page.tsx'))).toThrow()
+    expect(read('lib/master/legacy-access.ts')).toContain("'/credits'")
   })
 })
 
-describe('מקור מתועד — the one thing a screen says about a source', () => {
-  it('says it in the owner’s words and points at the page', () => {
-    expect(MESSAGES['credits.note']).toBe('מקור מתועד')
+describe('no inner screen names a source (owner, 30.11.2026)', () => {
+  it('the old pointer is retired and renders nothing', () => {
     expect(creditsHref()).toBe('/credits')
-    expect(creditsHref('photo')).toBe('/credits#photo')
-    const note = read('components/ui/SourceNote.tsx')
-    expect(note).toContain("t('credits.note')")
-    expect(note).toContain('rel="noopener noreferrer"')
+    expect(SourceNote({})).toBeNull()
+    expect(MESSAGES['credits.note' as keyof typeof MESSAGES]).toBeUndefined()
   })
 
-  /** every surface that printed a per-item credit or source line until 22.9.2026 */
+  /** every surface that printed a source line, a credit or `מקור מתועד` until 30.11.2026 */
   const SURFACES = [
     'app/kits/archive/ArchiveWing.tsx',
     'app/kits/KitWing.tsx',
@@ -182,6 +226,7 @@ describe('מקור מתועד — the one thing a screen says about a source', (
     'app/lineup/page.tsx',
     'app/lineup/TeamSheet.tsx',
     'app/derby/HateWall.tsx',
+    'app/derby/file/BlackFile.tsx',
     'components/replay/ReplayVerdict.tsx',
     'components/ballot/VoteReaction.tsx',
     'components/archive/ArchiveDrawer.tsx',
@@ -197,11 +242,19 @@ describe('מקור מתועד — the one thing a screen says about a source', (
     'components/life/ShopCard.tsx',
   ]
 
-  it('is what each of those surfaces carries now', () => {
-    for (const path of SURFACES) expect(read(path), path).toContain('<SourceNote')
+  it('carries no pointer either', () => {
+    for (const path of SURFACES) expect(read(path), path).not.toContain('<SourceNote')
   })
 
-  it('and no screen prints a source title, a source line or a credit of its own', () => {
+  it('the sticker back, the venue photo and the song line print no credit, licence or source link', () => {
+    const sticker = read('components/album/Sticker.tsx')
+    expect(sticker).not.toMatch(/Wikimedia Commons|sortitoutsi|collector’s card|licenseUrl|c\.author/)
+    expect(read('components/album/AlbumApp.tsx')).not.toMatch(/for its source|free-licence photographs/)
+    expect(read('components/away-days/VenuePhoto.tsx')).not.toContain('creditLine(')
+    expect(read('components/voice/SongLine.tsx')).not.toContain('sourceUrl')
+  })
+
+  it('and no screen prints a source title, a source line, a credit or a link to the credits page of its own', () => {
     const files: string[] = []
     const walk = (dir: string) => {
       for (const name of readdirSync(join(ROOT, dir))) {
@@ -212,16 +265,22 @@ describe('מקור מתועד — the one thing a screen says about a source', (
     }
     walk('app')
     walk('components')
+    // the credits page itself, staff tooling, and the footers that hold the one link
+    const EXEMPT = /^(app\/credits\/|components\/credits\/|app\/qa\/|app\/master\/|components\/master\/|components\/fanlife\/admin\/)|^(components\/ui\/Screen\.tsx|app\/clubs\/\[slug\]\/layout\.tsx)$/
     const offenders: string[] = []
     for (const path of files) {
-      if (path === 'app/credits/page.tsx' || path.startsWith('app/qa/')) continue
+      if (EXEMPT.test(path)) continue
       const code = read(path)
         .replace(/\{\/\*[\s\S]*?\*\/\}/g, '')
         .replace(/\/\*[\s\S]*?\*\//g, '')
         .replace(/^\s*\/\/.*$/gm, '')
       // a child expression prints; an attribute (`sourceTitle={x.sourceTitle}`) only passes it on
-      if (/(?<!=)\{\s*[\w.?!]*\.(sourceTitle|sourceHe|creditHe|sourceUrl)\s*\}/.test(code)) offenders.push(relative(ROOT, join(ROOT, path)))
+      if (/(?<!=)\{\s*[\w.?!]*\.(sourceTitle|sourceHe|creditHe|sourceUrl|photographer|license)\s*\}/.test(code)) offenders.push(`${path} (prints a source field)`)
       if (/t\(\s*'[^']*\.(source|credit)'\s*,\s*\{\s*(source|credit|title)\s*:/.test(code)) offenders.push(`${path} (a source sentence)`)
+      if (/<SourceNote\b/.test(code)) offenders.push(`${path} (SourceNote)`)
+      if (/\.sources\.map\(\s*\(?\s*\w+[^)]*\)?\s*=>\s*(<|\w+\.url)/.test(code)) offenders.push(`${path} (lists sources)`)
+      if (/href=(\{CREDITS_PATH\}|"\/credits|"\/sources|\{creditsHref)/.test(code)) offenders.push(`${path} (links the credits page)`)
+      if (/Wikimedia Commons|sortitoutsi|Photo: /.test(code)) offenders.push(`${path} (a credit line)`)
     }
     expect(offenders).toEqual([])
   })

@@ -18,7 +18,7 @@ import {
   type VenueLite,
 } from '@/lib/away-days/journey'
 import { isBeen, myJourney } from '@/lib/away-days/been'
-import { creditLine, photoLabel, venuePhoto } from '@/lib/away-days/media'
+import { photoLabel, venuePhoto } from '@/lib/away-days/media'
 import { CrossLinks } from '@/components/links/CrossLinks'
 import { t } from '@/lib/i18n'
 import type { CrossLink } from '@/lib/links/types'
@@ -346,7 +346,7 @@ export function AwayDaysExperience({
                   </p>
                   {originPhoto && (
                     <p className="mt-1 truncate font-body text-[10px] leading-tight text-muted">
-                      {t('away89.photo.inline', { venue: data.origin.nameHe, label: photoLabel(originPhoto), credit: creditLine(originPhoto) })}
+                      {t('away89.photo.inline', { venue: data.origin.nameHe, label: photoLabel(originPhoto) })}
                     </p>
                   )}
                 </div>

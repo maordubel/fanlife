@@ -26,6 +26,13 @@ describe('the connected archive index',()=>{
   const i=buildClubIndex(club),s=i.seasons.find(x=>x.year===2011)!
   expect(s.unlinked).toContain('I. Beta');expect(s.unlinked).toContain('Unknown Man')
  })
+ it('keeps a line-up man no record answers as a man of that season, by his printed name — never an ambiguous name',()=>{
+  const i=buildClubIndex(club),s=i.seasons.find(x=>x.year===2011)!
+  expect(s.named).toEqual([{name:'Unknown Man',l:1,b:0,g:0}])
+  expect(s.named.some(n=>n.name==='I. Beta')).toBe(false)
+  const r=fromWire('testers',JSON.parse(JSON.stringify(toWire(i))))
+  expect(r.seasons.find(x=>x.year===2011)!.named).toEqual(s.named)
+ })
  it('marks a man held only by his years as the weakest reason',()=>{
   const i=buildClubIndex(club),s=i.seasons.find(x=>x.year===1991)!
   expect(s.men).toEqual([{eid:'testers:d',l:0,b:0,g:0,y:true}]);expect(whyText(s.men[0]!)).toBe('At the club that season')

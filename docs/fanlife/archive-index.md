@@ -88,3 +88,15 @@ documentation level, the home shirt of that season (said as the season's shirt, 
 each reason, and only the doors the level and the open gates allow (rebuild the goal, the shirt in the collection). A player
 sheet shows the seasons on record with the reason for each. Leaving through a door remembers the place in the scroll
 (`returnPlace.ts`); coming back lands on the same entry and the same place.
+
+## Filling the gaps (30.11.2026)
+
+- **Line-up men without a record** stand on their season's page by the printed name (`named` in a season; `eid: null` in
+  `seasonSquad`). A name that could be one of the club's records (same family name and first letter) is never shown twice.
+- **Approved on the desk → in the archive.** `.github/workflows/desk-waves.yml` (daily 05:41 and on demand) turns every
+  approved player fact of a repository-pack club into `content/generated/desk-waves.json`: a held man gains the years his
+  record lacked, a new man with years is added (archive only). Merged last by `lib/clubs/desk-wave.ts`.
+- **Years from Wikipedia.** `.github/workflows/wiki-years.yml` (Mondays and on demand) reads the footballer infobox of every
+  man the index places in no season — the senior row naming the club, English first, then the club's language under his
+  native-script name — into `content/generated/wiki-years.json` (cache in `research-data/wiki-years/`).
+- Both rebuild the People Registry and this index and deploy. The coverage line of the research desk shows what is left.

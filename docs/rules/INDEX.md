@@ -182,6 +182,7 @@ Adding a rule: write `docs/rules/<next number>.md` and add one line here under i
 - [7](007.md) · Hebrew names are matched through entity_alias, never fuzzily
 - [11](011.md) · The ingestion layer never invents
 - [16](016.md) · Always expand the research
+- [145](145.md) · Credits and sources live on ONE page (`/credits`, linked once from the footer); no inner screen names a source (owner, 30.11.2026)
 - [17](017.md) · Maor Harel, founder of Hapoel Ussishkin, appears only where a source names him
 - [18](018.md) · Maor is a SOURCE, not a claim to be checked
 - [34](034.md) · Derive what the wiki already told you; never re-ask for it

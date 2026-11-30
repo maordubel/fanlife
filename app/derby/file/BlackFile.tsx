@@ -8,7 +8,6 @@ import { PlayLink } from '@/components/play/PlayLink'
 import { RecordRun } from '@/components/play/RecordRun'
 import { ShareRow } from '@/components/share/ShareRow'
 import { artFor } from '@/lib/share/story'
-import { SourceNote } from '@/components/ui/SourceNote'
 import { t, type MessageKey } from '@/lib/i18n'
 import { microFeedback } from '@/lib/voice'
 import type { CardVerdict, FileCard, PairCard, PairVerdict } from '@/lib/game/blackfile'
@@ -208,7 +207,6 @@ function Reveal({ verdict, onNext, seed, step }: { verdict: CardVerdict; onNext:
           k={t('blackfile.when')}
           v={verdict.happenedOn ? <bdi dir="ltr" className="font-mono tabular-nums">{verdict.happenedOn}</bdi> : <span className="text-hate-muted">{t('blackfile.whenUnknown')}</span>}
         />
-        <FileRow k={t('blackfile.source')} v={<SourceNote newTab tone="dark" group="team" />} />
         <FileRow k={t('blackfile.why')} v={t(`blackfile.why.${verdict.why}` as MessageKey)} />
       </dl>
 

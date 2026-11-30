@@ -8,7 +8,6 @@ import { KitShirt } from '@/components/kit/KitShirt'
 import { SlideDeck } from '@/components/stage/SlideDeck'
 import { SlideSheet } from '@/components/stage/SlideSheet'
 import { Num } from '@/components/ui/Num'
-import { SourceNote } from '@/components/ui/SourceNote'
 import { ExitNext, ExitShare, UniversalExit } from '@/components/result/UniversalExit'
 import { ShareRow } from '@/components/share/ShareRow'
 import { collectorCard } from '@/lib/share/artefacts'
@@ -651,9 +650,6 @@ function KitCard({
         <p className="mt-2 font-body text-step--1 leading-relaxed text-muted">{row.noteHe}</p>
       )}
 
-      {/* a shirt drawn from a photograph still says it has one (rule 16) — which one is
-          on /credits, the only page that prints sources (spec §0.3, 22.9.2026) */}
-      {row.sourceTitle !== '' && <SourceNote className="mt-2" />}
 
       <div className="mt-stack border-rule border-ink bg-sheet">
         <p className="border-b-hair border-ink/30 px-3 py-2 font-display text-step-0 text-ink">
@@ -860,7 +856,6 @@ function MobileCardBody({
       </dl>
 
       {row.noteHe !== '' && <p className="font-body text-step--1 leading-relaxed text-muted">{row.noteHe}</p>}
-      {row.sourceTitle !== '' && <SourceNote />}
 
       <div className="border-rule border-ink bg-sheet">
         <p className="border-b-hair border-ink/30 px-3 py-2 font-display text-step-0 text-ink">{t('kits.mine')}</p>
