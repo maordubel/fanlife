@@ -29743,9 +29743,9 @@
    "code": "ZRI–68",
    "kit": "/club-kits/zrinjski-mostar/svg/fka-k-154126.svg",
    "source": {
-    "file": "Nikola Vasilj Section: Bosnia & Herzegovina No. FTS73 / FIFA World Cup 2026. Adrenalyn XL (Panini) + variations",
+    "file": "Nikola Vasilj Section: Bosnia and Herzegovina No. BIH2 / FIFA World Cup 2026. USA/Canada Edition (Panini) + variations",
     "via": "card",
-    "image": "cards/e5743566b47ab2da2ec4bff7.jpg"
+    "image": "cards/ba581d5c42e917f44dc2d8a2.jpg"
    },
    "file": "/album/roster/zrinjski-mostar/pl_2e0477aca4.webp"
   },
@@ -29876,9 +29876,9 @@
    "code": "ZRI–54",
    "kit": "/club-kits/zrinjski-mostar/svg/cof-k-17.svg",
    "source": {
-    "file": "Petar Sucic Section: Croatia No. RK2 / Donruss Road to FIFA World Cup 2026 (Panini) + variations",
+    "file": "Petar Sucic Section: Croatia No. 205 / Donruss Road to FIFA World Cup 2026 (Panini) + variations",
     "via": "card",
-    "image": "cards/1d56ea0685a7fc18d9dfb17a.jpg"
+    "image": "cards/762582c17166d67a6f347236.jpg"
    },
    "file": "/album/roster/zrinjski-mostar/pl_5f19a71402.webp"
   },
@@ -30085,9 +30085,9 @@
    "code": "ZRI–62",
    "kit": "/club-kits/zrinjski-mostar/svg/fka-k-154126.svg",
    "source": {
-    "file": "Filip Bradaric Section: Cagliari No. 50bis / Calciatori 2018-2019. Adrenalyn XL (Panini)",
+    "file": "Filip Bradarić Section: Cagliari No. 76 / Calciatori 2018-2019 (Panini)",
     "via": "card",
-    "image": "cards/5cb18f557c33d511e464afbf.jpg"
+    "image": "cards/8b1aa99464252b480e84600b.jpg"
    },
    "file": "/album/roster/zrinjski-mostar/pl_a5173339f6.webp"
   },
@@ -30252,9 +30252,9 @@
    "code": "ZRI–60",
    "kit": "/club-kits/zrinjski-mostar/svg/w-k-2026-home.svg",
    "source": {
-    "file": "Tomi Juric Section: Australia No. P-12 / Donruss Soccer 2018-2019 (Panini) + variations",
+    "file": "Tomi Juric Section: Australia No. XXL-TJ / FIFA World Cup 2018 Russia. Adrenalyn XL (Panini)",
     "via": "card",
-    "image": "cards/d9c5bacba7c1839856bf8ef8.jpg"
+    "image": "cards/bfd59cc581bf3b2b9549d9a4.jpg"
    },
    "file": "/album/roster/zrinjski-mostar/pl_f4fe7d274a.webp"
   },
@@ -30280,6 +30280,11 @@
  },
  "failed": [
   {
+   "id": "aek-athens:pl_90f19259eb",
+   "name": "Thomas Mavros",
+   "reason": "no clear face on any card"
+  },
+  {
    "id": "aek-athens:pl_21370086dd",
    "name": "Henrik Nielsen",
    "reason": "no clear face on any card"
@@ -30290,8 +30295,103 @@
    "reason": "no clear face on any card"
   },
   {
+   "id": "aek-athens:pl_2e91ed1396",
+   "name": "Carlos Gamarra",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "aek-athens:pl_55e33ad2f8",
+   "name": "Bruno Alves",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "aek-athens:pl_76b37b1686",
+   "name": "Marcelo Moretto",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "aek-athens:pl_aff5145778",
+   "name": "Rodolfo Arruabarrena",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "aek-athens:pl_d1d6fff5d2",
+   "name": "Kostas Manolas",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "aek-athens:pl_737eb803d0",
+   "name": "Kostas Kotsaridis",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "aek-athens:pl_df603e6c9e",
+   "name": "Stratos Svarnas",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "aek-athens:pl_1e033ddaf0",
+   "name": "Daniele Verde",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "aek-athens:pl_0ac4ff7702",
+   "name": "Ehsan Haji Safi",
+   "reason": "no clear face on any card"
+  },
+  {
    "id": "aek-athens:pl_f36cbed355",
    "name": "Lazaros Rota",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "aek-athens:pl_dd4487900a",
+   "name": "Domagoj Vida",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "aek-athens:pl_208662a1fa",
+   "name": "Harold Moukoudi",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "aek-athens:pl_fcba23e221",
+   "name": "Rodolfo Pizarro",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "aek-athens:pl_59247f8640",
+   "name": "Kostas Galanopoulos",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "al-ahly:pl_4693d4ca4a",
+   "name": "Bouchaib El Moubarki",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "al-ahly:pl_d72b74fc7b",
+   "name": "Mohamed Aboutrika",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "al-ahly:pl_bbc23c5584",
+   "name": "Ahmed Ali",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "al-ahly:pl_ce3f81ee2f",
+   "name": "Hussein Ali",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "al-ahly:pl_432fc737f2",
+   "name": "Sayed Moawad",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "al-ahly:pl_b3e1523526",
+   "name": "Saad Samir",
    "reason": "no clear face on any card"
   },
   {
@@ -30300,8 +30400,28 @@
    "reason": "no clear face on any card"
   },
   {
+   "id": "al-ahly:pl_3cb7e6ea64",
+   "name": "Sabri Raheel",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "al-ahly:pl_99e50050b4",
+   "name": "Sabry Raheel",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "celtic:pl_adfe835aff",
+   "name": "Patrick Connolly",
+   "reason": "no clear face on any card"
+  },
+  {
    "id": "celtic:pl_1a6f4dfc12",
    "name": "Robert Smith",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "celtic:pl_863dcdd3e2",
+   "name": "Charles Patrick TullyImage: Tully, Charlie - Pic†wikifoundryimages.s3.amazonaws.com",
    "reason": "no clear face on any card"
   },
   {
@@ -30320,8 +30440,38 @@
    "reason": "no clear face on any card"
   },
   {
+   "id": "celtic:pl_1d82a3ab57",
+   "name": "Brian John McClair",
+   "reason": "no clear face on any card"
+  },
+  {
    "id": "celtic:pl_7be7942deb",
    "name": "Charlie Christie",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "celtic:pl_28ec8eaa51",
+   "name": "Lex Baillie",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "celtic:pl_95912371dd",
+   "name": "Michael Joseph McCarthy",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "celtic:pl_a071f3cd65",
+   "name": "Stuart Slater",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "celtic:pl_83542659d7",
+   "name": "Henrik Larsson",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "celtic:pl_c25ff8a629",
+   "name": "Michael Doyle",
    "reason": "no clear face on any card"
   },
   {
@@ -30335,8 +30485,48 @@
    "reason": "no clear face on any card"
   },
   {
+   "id": "celtic:pl_9e2f179f04",
+   "name": "Roy Keane",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "celtic:pl_5b480a5f64",
+   "name": "Gary Irvine",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "celtic:pl_3dff3f32f0",
+   "name": "Jirí Jarošík",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "celtic:pl_273232b4b7",
+   "name": "Koki Mizuno",
+   "reason": "no clear face on any card"
+  },
+  {
    "id": "celtic:pl_a0e45daec6",
    "name": "Daniel Fox",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "celtic:pl_3c09fc6ade",
+   "name": "Jos Hooiveld",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "celtic:pl_67e17818b6",
+   "name": "Declan Gallagher",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "celtic:pl_c347e8c920",
+   "name": "Callum McGregor",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "celtic:pl_0fe56f9c33",
+   "name": "Amido Baldé",
    "reason": "no clear face on any card"
   },
   {
@@ -30360,13 +30550,38 @@
    "reason": "no clear face on any card"
   },
   {
+   "id": "celtic:pl_9046e2b527",
+   "name": "Ben Gannon Doak",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "celtic:pl_db8dd424ec",
+   "name": "Jahmai Simpson-Pusey",
+   "reason": "no clear face on any card"
+  },
+  {
    "id": "celtic:pl_79902a40fb",
    "name": "David Fernandez Miramontes",
    "reason": "no clear face on any card"
   },
   {
+   "id": "celtic:pl_2de7deb82b",
+   "name": "Edward Henrik Larsson",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "celtic:pl_4a1cf3ec9d",
+   "name": "Jeffrey Schlupp",
+   "reason": "no clear face on any card"
+  },
+  {
    "id": "celtic:pl_309fa1720e",
    "name": "Regan Hendry",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "celtic:pl_f51cff8784",
+   "name": "Robert David Keane",
    "reason": "no clear face on any card"
   },
   {
@@ -30385,8 +30600,33 @@
    "reason": "no clear face on any card"
   },
   {
+   "id": "hapoel-petah-tikva:pl_1f69a5614f",
+   "name": "Asael Ben Shabat",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "hapoel-petah-tikva:pl_8c724ba4f1",
+   "name": "Oded Gavish",
+   "reason": "no clear face on any card"
+  },
+  {
    "id": "hapoel-petah-tikva:pl_8a9ace5406",
    "name": "Austin Ejide",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "hapoel-tel-aviv:pl_1b1cd54ba4",
+   "name": "Douglas da Silva",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "hapoel-tel-aviv:pl_6162162012",
+   "name": "Daniël de Ridder",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "hapoel-tel-aviv:pl_e2d7db4e50",
+   "name": "Amido Baldé",
    "reason": "no clear face on any card"
   },
   {
@@ -30395,8 +30635,38 @@
    "reason": "no clear face on any card"
   },
   {
+   "id": "hapoel-tel-aviv:pl_14c4010e81",
+   "name": "Eyal Meshumar",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "hapoel-tel-aviv:pl_99f6a1c34a",
+   "name": "Raz Shlomo",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "hapoel-tel-aviv:pl_d6db91a614",
+   "name": "Ernestas Šetkus",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "hapoel-tel-aviv:pl_a7ef51de7b",
+   "name": "Sintayehu Sallalich",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "hapoel-tel-aviv:pl_4bc26b9c9a",
+   "name": "Stefan Marinović",
+   "reason": "no clear face on any card"
+  },
+  {
    "id": "hapoel-tel-aviv:pl_edd668754a",
    "name": "Henrique Jocú",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "hapoel-tel-aviv:pl_f627d7ec92",
+   "name": "Fernand Mayembo",
    "reason": "no clear face on any card"
   },
   {
@@ -30425,8 +30695,88 @@
    "reason": "no clear face on any card"
   },
   {
+   "id": "olympiacos:pl_d3c702283f",
+   "name": "Aleksandar Katai",
+   "reason": "no clear face on any card"
+  },
+  {
    "id": "olympiacos:pl_ea0c7746e8",
    "name": "Dimitrios Siovas",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "olympiacos:pl_d4cef9010d",
+   "name": "Marko Šćepović",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "olympiacos:pl_bdd908b5bd",
+   "name": "Gevorg Ghazaryan",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "olympiacos:pl_5c8545efd0",
+   "name": "Felipe Pardo",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "olympiacos:pl_b13756646c",
+   "name": "Franco Jara",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "olympiacos:pl_43e1fcd9ff",
+   "name": "Giorgi Loria",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "olympiacos:pl_91604c3fb0",
+   "name": "Nicolás Martínez",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "olympiacos:pl_e9413e6044",
+   "name": "Dimitrios Nikolaou",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "olympiacos:pl_49a92f59b5",
+   "name": "Tarik Elyounoussi",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "olympiacos:pl_525b88f87f",
+   "name": "Aly Cissokho",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "olympiacos:pl_e289ce36a1",
+   "name": "Ehsan Hajsafi",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "olympiacos:pl_3838a867ec",
+   "name": "Miguel Ángel Guerrero",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "olympiacos:pl_ac18fda84e",
+   "name": "Rúben Semedo",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "olympiacos:pl_cf343d5526",
+   "name": "Yuri Lodygin",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "olympiacos:pl_887046409a",
+   "name": "Andreas Ntoi",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "olympiacos:pl_d2f0e9d93f",
+   "name": "Tomáš Vaclík",
    "reason": "no clear face on any card"
   },
   {
@@ -30435,13 +30785,68 @@
    "reason": "no clear face on any card"
   },
   {
+   "id": "olympiacos:pl_963dc40335",
+   "name": "James Rodríguez",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "olympiacos:pl_61d1d59a1f",
+   "name": "Diogo Nascimento",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "olympiacos:pl_85dd406a8c",
+   "name": "Stavros Pnevmonidis",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "olympiacos:pl_a27062f8ab",
+   "name": "Pablo Maffeo",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "olympiacos:pl_3ed4cbdebf",
+   "name": "Alexandros Mouzakitis",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "olympiacos:pl_fe33b3a481",
+   "name": "Kostas Manolas",
+   "reason": "no clear face on any card"
+  },
+  {
    "id": "panathinaikos:pl_b3a69a5edf",
    "name": "Maik Galakos",
    "reason": "no clear face on any card"
   },
   {
+   "id": "panathinaikos:pl_3e58cbdac9",
+   "name": "Hristo Kolev",
+   "reason": "no clear face on any card"
+  },
+  {
    "id": "panathinaikos:pl_d69c34dc73",
    "name": "Georgios Athanasiadis",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "panathinaikos:pl_0e26dd0c88",
+   "name": "Juan José Borrelli",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "panathinaikos:pl_1cf20a9008",
+   "name": "Alexandros Mouzakitis",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "panathinaikos:pl_afb94fce5e",
+   "name": "Nikos Giannitsanis",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "panathinaikos:pl_99451d980e",
+   "name": "Michael Essien",
    "reason": "no clear face on any card"
   },
   {
@@ -30455,13 +30860,53 @@
    "reason": "no clear face on any card"
   },
   {
+   "id": "panathinaikos:pl_6151856acd",
+   "name": "António Xavier",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "panathinaikos:pl_9fa1a75aac",
+   "name": "Giannis Kotsiras",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "panathinaikos:pl_9eed632b3e",
+   "name": "Rubén Pérez",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "panathinaikos:pl_34dbdd6cf3",
+   "name": "Benjamin Verbič",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "panathinaikos:pl_1b8be7bf09",
+   "name": "Yuri Lodygin",
+   "reason": "no clear face on any card"
+  },
+  {
    "id": "panathinaikos:pl_d7df935f97",
    "name": "Alexander Jeremejeff",
    "reason": "no clear face on any card"
   },
   {
+   "id": "panathinaikos:pl_093321c631",
+   "name": "Daniel Mancini",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "panathinaikos:pl_b3c2c435de",
+   "name": "Elton Fikaj",
+   "reason": "no clear face on any card"
+  },
+  {
    "id": "panathinaikos:pl_8647df0e5c",
    "name": "Tetê",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "panathinaikos:pl_ba2eef2f7f",
+   "name": "Cyriel Dessers",
    "reason": "no clear face on any card"
   },
   {
@@ -30475,8 +30920,63 @@
    "reason": "no clear face on any card"
   },
   {
+   "id": "panathinaikos:pl_a46140f547",
+   "name": "Giorgos Machlelis",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "panathinaikos:pl_58c3aaf9cc",
+   "name": "Giorgos Vagiannidis",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "panathinaikos:pl_0ce7828b4e",
+   "name": "Hélder Postiga",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "panathinaikos:pl_14a8b68d7d",
+   "name": "Inaki Pena",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "panathinaikos:pl_6bbe2e4774",
+   "name": "Mattias Bjärsmyr",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "panathinaikos:pl_beef706c6a",
+   "name": "Nemanja Maksimović",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "panathinaikos:pl_cbc64a1653",
+   "name": "Philipp Max",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "raja-casablanca:pl_521b43d177",
+   "name": "Mehdi Moubarik",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "raja-casablanca:pl_8ddf299f42",
+   "name": "Bouchaib El Moubarki",
+   "reason": "no clear face on any card"
+  },
+  {
    "id": "st-pauli:pl_eda1899d42",
    "name": "Karl Miller",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "st-pauli:pl_dba8c65d5c",
+   "name": "Helmut Schön",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "st-pauli:pl_99a337a59b",
+   "name": "Robert \"Zapf\" Gebhardt",
    "reason": "no clear face on any card"
   },
   {
@@ -30490,13 +30990,63 @@
    "reason": "no clear face on any card"
   },
   {
+   "id": "st-pauli:pl_12dd056652",
+   "name": "Gustavo Jorge Acosta",
+   "reason": "no clear face on any card"
+  },
+  {
    "id": "st-pauli:pl_4f321c6fd0",
    "name": "Ari Hjelm",
    "reason": "no clear face on any card"
   },
   {
+   "id": "st-pauli:pl_258b7bc749",
+   "name": "Dragan Stevanović",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "st-pauli:pl_fede0193a8",
+   "name": "Florian Lechner",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "st-pauli:pl_d5fe729987",
+   "name": "Marcel Eger",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "st-pauli:pl_c2d5f485de",
+   "name": "Carsten Rothenbach",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "st-pauli:pl_5fc4c6316e",
+   "name": "Rouwen Hennings",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "st-pauli:pl_5a1cdd8e3b",
+   "name": "Deniz Naki",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "st-pauli:pl_70e293c252",
+   "name": "Markus Thorandt",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "st-pauli:pl_f64f4a0c3a",
+   "name": "Bastian Oczipka",
+   "reason": "no clear face on any card"
+  },
+  {
    "id": "st-pauli:pl_16567e0809",
    "name": "Florian Kringe",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "st-pauli:pl_3effcdb919",
+   "name": "Tore Reginiussen",
    "reason": "no clear face on any card"
   },
   {
@@ -30510,13 +31060,33 @@
    "reason": "no clear face on any card"
   },
   {
+   "id": "st-pauli:pl_5530342a2e",
+   "name": "Guido Burgstaller",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "st-pauli:pl_6e7f87c6df",
+   "name": "Mathias Rasmussen",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "st-pauli:pl_2d0f9aa6eb",
+   "name": "Piotr Trochowski",
+   "reason": "no clear face on any card"
+  },
+  {
    "id": "wydad-casablanca:pl_233554fdd5",
    "name": "Ibrahima Touré",
    "reason": "no clear face on any card"
   },
   {
-   "id": "hapoel-tel-aviv:pl_86ae633191",
-   "name": "Neal Abarbanel",
+   "id": "wydad-casablanca:pl_2be66d6dcd",
+   "name": "Yassine Bounou",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "wydad-casablanca:pl_c59edc9261",
+   "name": "Bobley Anderson",
    "reason": "no clear face on any card"
   }
  ]
