@@ -2724,7 +2724,7 @@
    "name": "Ekramy El-Shahat",
    "code": "AHL–05",
    "status": "silhouette",
-   "portrait": null,
+   "portrait": "painted",
    "frame": null,
    "qid": "Q5350564",
    "source": null,
@@ -3198,7 +3198,7 @@
    "name": "Walid Salah El-Din",
    "code": "AHL–15",
    "status": "silhouette",
-   "portrait": null,
+   "portrait": "painted",
    "frame": null,
    "qid": "Q2062107",
    "source": null,
@@ -4452,7 +4452,7 @@
    "name": "Cesare Prandelli",
    "code": "ATA–01",
    "status": "silhouette",
-   "portrait": null,
+   "portrait": "painted",
    "frame": null,
    "qid": "Q218380",
    "source": null,
@@ -6280,7 +6280,15 @@
    "frame": null,
    "qid": "Q270890",
    "source": null,
-   "traits": null,
+   "traits": {
+    "skin": "#D7A57E",
+    "hair": "#3B2A20",
+    "hairName": "dark",
+    "length": "medium",
+    "beard": false,
+    "moustache": false,
+    "measured": false
+   },
    "file": "/album/stickers/atalanta/10.webp"
   },
   "atalanta:11": {
@@ -6328,7 +6336,7 @@
    "name": "Alejandro Gómez",
    "code": "ATA–13",
    "status": "silhouette",
-   "portrait": null,
+   "portrait": "painted",
    "frame": null,
    "qid": "Q965846",
    "source": null,
@@ -7400,7 +7408,7 @@
    "name": "James Quinn",
    "code": "CEL–04",
    "status": "silhouette",
-   "portrait": null,
+   "portrait": "painted",
    "frame": null,
    "qid": null,
    "source": null,
@@ -8154,7 +8162,7 @@
    "name": "Stewart Kerr",
    "code": "CEL–28",
    "status": "silhouette",
-   "portrait": null,
+   "portrait": "painted",
    "frame": null,
    "qid": "Q10514234",
    "source": null,
@@ -8194,7 +8202,15 @@
    "frame": null,
    "qid": "Q947204",
    "source": null,
-   "traits": null,
+   "traits": {
+    "skin": "#D7A57E",
+    "hair": "#3B2A20",
+    "hairName": "dark",
+    "length": "short",
+    "beard": false,
+    "moustache": false,
+    "measured": false
+   },
    "file": "/album/stickers/celtic/30.webp"
   },
   "celtic:31": {
@@ -8502,7 +8518,7 @@
    "name": "Adoram Keisi",
    "code": "HPT–11",
    "status": "silhouette",
-   "portrait": null,
+   "portrait": "painted",
    "frame": null,
    "qid": "Q2911684",
    "source": null,
@@ -8836,7 +8852,7 @@
    "name": "Najwan Ghrayib",
    "code": "HPT–14",
    "status": "silhouette",
-   "portrait": null,
+   "portrait": "painted",
    "frame": null,
    "qid": "Q2899906",
    "source": null,
@@ -9190,7 +9206,7 @@
    "name": "Yossi Shivhon",
    "code": "HPT–18",
    "status": "silhouette",
-   "portrait": null,
+   "portrait": "painted",
    "frame": null,
    "qid": "Q2776762",
    "source": null,
@@ -10318,7 +10334,7 @@
    "name": "Yehezkel Hazum",
    "code": "HTA–10",
    "status": "silhouette",
-   "portrait": null,
+   "portrait": "painted",
    "frame": null,
    "qid": "Q2244320",
    "source": null,
@@ -11334,7 +11350,7 @@
    "name": "Omri Altman",
    "code": "HTA–33",
    "status": "silhouette",
-   "portrait": null,
+   "portrait": "painted",
    "frame": null,
    "qid": "Q13416022",
    "source": null,
@@ -11776,7 +11792,7 @@
    "name": "Giovanni Rosso",
    "code": "MHA–05",
    "status": "silhouette",
-   "portrait": null,
+   "portrait": "painted",
    "frame": null,
    "qid": "Q342103",
    "source": null,
@@ -12126,7 +12142,7 @@
    "name": "Nir Davidovitch",
    "code": "MHA–09",
    "status": "silhouette",
-   "portrait": null,
+   "portrait": "painted",
    "frame": null,
    "qid": "Q704309",
    "source": null,
@@ -12420,7 +12436,7 @@
    "name": "Ravid Gazal",
    "code": "MHA–10",
    "status": "silhouette",
-   "portrait": null,
+   "portrait": "painted",
    "frame": null,
    "qid": "Q7296688",
    "source": null,
@@ -12750,7 +12766,7 @@
    "name": "Shlomi Arbeitman",
    "code": "MHA–13",
    "status": "silhouette",
-   "portrait": null,
+   "portrait": "painted",
    "frame": null,
    "qid": "Q2455959",
    "source": null,
@@ -13468,7 +13484,15 @@
    "frame": null,
    "qid": "Q15229440",
    "source": null,
-   "traits": null,
+   "traits": {
+    "skin": "#D7A57E",
+    "hair": "#3B2A20",
+    "hairName": "dark",
+    "length": "short",
+    "beard": false,
+    "moustache": false,
+    "measured": false
+   },
    "file": "/album/stickers/maccabi-haifa/36.webp"
   },
   "olympiacos:1": {
@@ -13994,7 +14018,289 @@
    "frame": null,
    "qid": "Q262619",
    "source": null,
-   "traits": null,
+   "traits": {
+    "skin": "#BF8862",
+    "hair": "#6B4630",
+    "hairName": "brown",
+    "length": "short",
+    "beard": false,
+    "moustache": true,
+    "measured": true,
+    "shape": [
+     [
+      -1.09825,
+      0.029
+     ],
+     [
+      -1.0907499999999999,
+      0.327
+     ],
+     [
+      -1.055,
+      0.629
+     ],
+     [
+      -0.9982499999999999,
+      0.9279999999999999
+     ],
+     [
+      -0.9012499999999999,
+      1.2175
+     ],
+     [
+      -0.7364999999999999,
+      1.4815
+     ],
+     [
+      -0.5185,
+      1.7032500000000002
+     ],
+     [
+      -0.28075,
+      1.8777499999999998
+     ],
+     [
+      -0.0,
+      1.93
+     ],
+     [
+      0.29225,
+      1.8872499999999999
+     ],
+     [
+      0.5594999999999999,
+      1.7257500000000001
+     ],
+     [
+      0.8054999999999999,
+      1.5185
+     ],
+     [
+      0.9957499999999999,
+      1.2585
+     ],
+     [
+      1.11675,
+      0.964
+     ],
+     [
+      1.181,
+      0.653
+     ],
+     [
+      1.21825,
+      0.335
+     ],
+     [
+      1.23075,
+      0.017
+     ],
+     [
+      -0.93675,
+      -0.07924999999999999
+     ],
+     [
+      -0.8185,
+      -0.25525
+     ],
+     [
+      -0.602,
+      -0.31475
+     ],
+     [
+      -0.377,
+      -0.28400000000000003
+     ],
+     [
+      -0.162,
+      -0.2125
+     ],
+     [
+      0.11800000000000001,
+      -0.2195
+     ],
+     [
+      0.347,
+      -0.29800000000000004
+     ],
+     [
+      0.588,
+      -0.32825000000000004
+     ],
+     [
+      0.8214999999999999,
+      -0.25975000000000004
+     ],
+     [
+      0.96425,
+      -0.08374999999999999
+     ],
+     [
+      -0.022,
+      -0.045
+     ],
+     [
+      -0.027,
+      0.141
+     ],
+     [
+      -0.0335,
+      0.326
+     ],
+     [
+      -0.04,
+      0.522
+     ],
+     [
+      -0.25375000000000003,
+      0.6964999999999999
+     ],
+     [
+      -0.146,
+      0.74075
+     ],
+     [
+      -0.027,
+      0.769
+     ],
+     [
+      0.094,
+      0.7422500000000001
+     ],
+     [
+      0.20725,
+      0.7035
+     ],
+     [
+      -0.69025,
+      0.009
+     ],
+     [
+      -0.57575,
+      -0.0685
+     ],
+     [
+      -0.42925,
+      -0.077
+     ],
+     [
+      -0.29525,
+      0.02075
+     ],
+     [
+      -0.4315,
+      0.0545
+     ],
+     [
+      -0.57775,
+      0.06125
+     ],
+     [
+      0.28974999999999995,
+      0.02025
+     ],
+     [
+      0.42574999999999996,
+      -0.077
+     ],
+     [
+      0.5752499999999999,
+      -0.0695
+     ],
+     [
+      0.69875,
+      0.009
+     ],
+     [
+      0.57925,
+      0.06175
+     ],
+     [
+      0.4305,
+      0.0555
+     ],
+     [
+      -0.43025,
+      1.13775
+     ],
+     [
+      -0.28375,
+      1.0715
+     ],
+     [
+      -0.132,
+      1.02925
+     ],
+     [
+      -0.0265,
+      1.061
+     ],
+     [
+      0.082,
+      1.02975
+     ],
+     [
+      0.24725000000000003,
+      1.0745
+     ],
+     [
+      0.42674999999999996,
+      1.1372499999999999
+     ],
+     [
+      0.2555,
+      1.2850000000000001
+     ],
+     [
+      0.09375,
+      1.33725
+     ],
+     [
+      -0.0215,
+      1.346
+     ],
+     [
+      -0.13524999999999998,
+      1.33575
+     ],
+     [
+      -0.2825,
+      1.283
+     ],
+     [
+      -0.358,
+      1.14575
+     ],
+     [
+      -0.13275,
+      1.108
+     ],
+     [
+      -0.0255,
+      1.119
+     ],
+     [
+      0.08424999999999999,
+      1.1099999999999999
+     ],
+     [
+      0.35,
+      1.1452499999999999
+     ],
+     [
+      0.08825,
+      1.1917499999999999
+     ],
+     [
+      -0.0235,
+      1.206
+     ],
+     [
+      -0.13275,
+      1.1912500000000001
+     ]
+    ]
+   },
    "file": "/album/stickers/olympiacos/13.webp"
   },
   "olympiacos:14": {
@@ -14006,7 +14312,15 @@
    "frame": null,
    "qid": "Q2712151",
    "source": null,
-   "traits": null,
+   "traits": {
+    "skin": "#D7A57E",
+    "hair": "#3B2A20",
+    "hairName": "dark",
+    "length": "medium",
+    "beard": false,
+    "moustache": true,
+    "measured": false
+   },
    "file": "/album/stickers/olympiacos/14.webp"
   },
   "olympiacos:15": {
@@ -14348,7 +14662,7 @@
    "name": "Minas Hantzidis",
    "code": "OLY–18",
    "status": "silhouette",
-   "portrait": null,
+   "portrait": "painted",
    "frame": null,
    "qid": "Q667730",
    "source": null,
@@ -14500,7 +14814,7 @@
    "name": "Antonis Nikopolidis",
    "code": "OLY–25",
    "status": "silhouette",
-   "portrait": null,
+   "portrait": "painted",
    "frame": null,
    "qid": "Q221138",
    "source": null,
@@ -14978,19 +15292,297 @@
    "file": "/album/stickers/olympiacos/35.webp"
   },
   "olympiacos:36": {
-   "person_id": "pl_4444838214",
+   "person_id": "pl_1526b220db",
    "name": "Ayoub El Kaabi",
    "code": "OLY–36",
-   "status": "photo",
-   "portrait": "card",
-   "frame": "club",
+   "status": "silhouette",
+   "portrait": "painted",
+   "frame": null,
    "qid": "Q42948040",
-   "source": {
-    "file": "Ayoub El Kaabi Section: Football Manager cut-out face (sortitoutsi megapack, FM id 13197862)",
-    "via": "card",
-    "image": "cards/fm13197862.png"
+   "source": null,
+   "traits": {
+    "skin": "#9C6745",
+    "hair": "#6B4630",
+    "hairName": "brown",
+    "length": "bald",
+    "beard": false,
+    "moustache": false,
+    "measured": true,
+    "shape": [
+     [
+      -1.216,
+      0.0195
+     ],
+     [
+      -1.2005,
+      0.34925
+     ],
+     [
+      -1.1662499999999998,
+      0.67475
+     ],
+     [
+      -1.0964999999999998,
+      0.994
+     ],
+     [
+      -0.962,
+      1.29125
+     ],
+     [
+      -0.77075,
+      1.55125
+     ],
+     [
+      -0.5335000000000001,
+      1.773
+     ],
+     [
+      -0.27125,
+      1.94725
+     ],
+     [
+      0.02,
+      1.995
+     ],
+     [
+      0.30174999999999996,
+      1.9297499999999999
+     ],
+     [
+      0.5345,
+      1.737
+     ],
+     [
+      0.74225,
+      1.5057500000000001
+     ],
+     [
+      0.904,
+      1.23575
+     ],
+     [
+      1.0175,
+      0.94
+     ],
+     [
+      1.0747499999999999,
+      0.63225
+     ],
+     [
+      1.1015000000000001,
+      0.32175
+     ],
+     [
+      1.108,
+      0.0065
+     ],
+     [
+      -0.98,
+      -0.14225
+     ],
+     [
+      -0.83175,
+      -0.31325000000000003
+     ],
+     [
+      -0.59625,
+      -0.3735
+     ],
+     [
+      -0.35275,
+      -0.34275
+     ],
+     [
+      -0.13,
+      -0.25175000000000003
+     ],
+     [
+      0.15799999999999997,
+      -0.24125
+     ],
+     [
+      0.36624999999999996,
+      -0.32825000000000004
+     ],
+     [
+      0.59275,
+      -0.3645
+     ],
+     [
+      0.81125,
+      -0.31174999999999997
+     ],
+     [
+      0.938,
+      -0.14475
+     ],
+     [
+      0.019,
+      -0.031
+     ],
+     [
+      0.0255,
+      0.166
+     ],
+     [
+      0.033,
+      0.359
+     ],
+     [
+      0.0415,
+      0.564
+     ],
+     [
+      -0.22075,
+      0.71225
+     ],
+     [
+      -0.09825,
+      0.762
+     ],
+     [
+      0.0325,
+      0.798
+     ],
+     [
+      0.15675,
+      0.758
+     ],
+     [
+      0.27025,
+      0.70275
+     ],
+     [
+      -0.7097499999999999,
+      0.004
+     ],
+     [
+      -0.5772499999999999,
+      -0.0665
+     ],
+     [
+      -0.4215,
+      -0.07125000000000001
+     ],
+     [
+      -0.28325,
+      0.02325
+     ],
+     [
+      -0.42674999999999996,
+      0.054
+     ],
+     [
+      -0.581,
+      0.056749999999999995
+     ],
+     [
+      0.28574999999999995,
+      0.02375
+     ],
+     [
+      0.4265,
+      -0.06975
+     ],
+     [
+      0.57775,
+      -0.0675
+     ],
+     [
+      0.6992499999999999,
+      0.002
+     ],
+     [
+      0.581,
+      0.058249999999999996
+     ],
+     [
+      0.43025,
+      0.054
+     ],
+     [
+      -0.41350000000000003,
+      1.161
+     ],
+     [
+      -0.25725,
+      1.0627499999999999
+     ],
+     [
+      -0.09175,
+      1.01175
+     ],
+     [
+      0.03,
+      1.044
+     ],
+     [
+      0.14925,
+      1.00925
+     ],
+     [
+      0.29774999999999996,
+      1.05625
+     ],
+     [
+      0.4285,
+      1.153
+     ],
+     [
+      0.30200000000000005,
+      1.3207499999999999
+     ],
+     [
+      0.161,
+      1.3944999999999999
+     ],
+     [
+      0.0335,
+      1.412
+     ],
+     [
+      -0.097,
+      1.3994999999999997
+     ],
+     [
+      -0.258,
+      1.3322500000000002
+     ],
+     [
+      -0.34199999999999997,
+      1.1632500000000001
+     ],
+     [
+      -0.094,
+      1.11325
+     ],
+     [
+      0.0305,
+      1.125
+     ],
+     [
+      0.152,
+      1.11175
+     ],
+     [
+      0.358,
+      1.1557499999999998
+     ],
+     [
+      0.155,
+      1.2315
+     ],
+     [
+      0.0325,
+      1.25
+     ],
+     [
+      -0.093,
+      1.2345000000000002
+     ]
+    ]
    },
-   "traits": null,
    "file": "/album/stickers/olympiacos/36.webp"
   },
   "panathinaikos:1": {
@@ -15018,7 +15610,7 @@
    "name": "Takis Loukanidis",
    "code": "PAO–02",
    "status": "silhouette",
-   "portrait": null,
+   "portrait": "painted",
    "frame": null,
    "qid": "Q3514356",
    "source": null,
@@ -15392,7 +15984,7 @@
    "name": "Kostas Eleftherakis",
    "code": "PAO–07",
    "status": "silhouette",
-   "portrait": null,
+   "portrait": "painted",
    "frame": null,
    "qid": "Q331246",
    "source": null,
@@ -16340,7 +16932,7 @@
    "name": "Dimitrios Kourbelis",
    "code": "PAO–28",
    "status": "silhouette",
-   "portrait": null,
+   "portrait": "painted",
    "frame": null,
    "qid": "Q3028176",
    "source": null,
@@ -17330,7 +17922,7 @@
    "name": "Mustapha Chadli",
    "code": "RCA–27",
    "status": "silhouette",
-   "portrait": null,
+   "portrait": "painted",
    "frame": null,
    "qid": null,
    "source": null,
@@ -17662,7 +18254,7 @@
    "name": "Volker Ippig",
    "code": "STP–07",
    "status": "silhouette",
-   "portrait": null,
+   "portrait": "painted",
    "frame": null,
    "qid": "Q2531059",
    "source": null,
@@ -17746,7 +18338,7 @@
    "name": "André Trulsen",
    "code": "STP–12",
    "status": "silhouette",
-   "portrait": null,
+   "portrait": "painted",
    "frame": null,
    "qid": "Q523102",
    "source": null,
@@ -17798,7 +18390,7 @@
    "name": "Marcus Marin",
    "code": "STP–15",
    "status": "silhouette",
-   "portrait": null,
+   "portrait": "painted",
    "frame": null,
    "qid": "Q1894247",
    "source": null,
@@ -18552,7 +19144,7 @@
    "name": "Ezzaki Badou",
    "code": "WAC–05",
    "status": "silhouette",
-   "portrait": null,
+   "portrait": "painted",
    "frame": null,
    "qid": "Q264657",
    "source": null,
@@ -20084,7 +20676,7 @@
    "name": "Lys Mouithys",
    "code": "WAC–26",
    "status": "silhouette",
-   "portrait": null,
+   "portrait": "painted",
    "frame": null,
    "qid": "Q1856221",
    "source": null,
@@ -20530,7 +21122,7 @@
    "name": "Ahmed Reda Tagnaouti",
    "code": "WAC–34",
    "status": "silhouette",
-   "portrait": null,
+   "portrait": "painted",
    "frame": null,
    "qid": "Q28529932",
    "source": null,
@@ -20824,7 +21416,7 @@
    "name": "Ayoub El Amloud",
    "code": "WAC–35",
    "status": "silhouette",
-   "portrait": null,
+   "portrait": "painted",
    "frame": null,
    "qid": "Q53828737",
    "source": null,
