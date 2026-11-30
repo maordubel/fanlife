@@ -26,7 +26,7 @@ const EN = {
   'story.chapter': 'Chapter {n}', 'story.begin': 'It starts here.', 'story.later.1': 'A year later.', 'story.later.n': '{k} years later.',
   'story.num.2': 'Two', 'story.num.3': 'Three', 'story.num.4': 'Four', 'story.num.5': 'Five', 'story.num.6': 'Six',
   'story.stage-end.child': 'That was a childhood.', 'story.stage-end.teen': 'That was growing up.', 'story.stage-end.young': 'That was your own time.', 'story.stage-end.adult': 'That was a life.',
-  'story.stage-end.line': 'The street is still yours. The next chapter starts when you are ready.', 'story.stage-end.last': 'The Box belongs to somebody smaller now. The street is still yours.',
+  'story.stage-end.line': 'The street is still yours. The next chapter starts when you are ready.', 'story.stage-end.last': 'The Box belongs to somebody else now. The street is still yours.',
   'story.delta.money': 'Money', 'story.delta.rep': 'The street', 'story.delta.kept': 'Into the Box', 'story.delta.none': 'Nothing changed but the day.',
   'story.card.continue': 'Continue', 'story.card.go': 'Back to the street',
   'story.archive.kicker': 'From the archive', 'story.archive.paper': 'In the paper the next morning', 'story.archive.radio': 'On the radio that night', 'story.archive.source': 'Source: {publisher}', 'story.archive.tonight': 'Tonight, as the archive has it',

@@ -22,6 +22,7 @@ import {accept as acceptMission, ahead, endDay, isFinished, missionById, MISSION
 import {toHoodJob, walkableNear, type StoryJobPlan} from './job'
 import {MOMENTS, momentFlag} from './moments'
 import {layFinds} from './challenge/run'
+import {remembered} from './remember'
 import type {Mission, Offer, StoryEvent, StoryState} from './types'
 
 export const planKey = (mission: string, approach: string): string => `${mission}/${approach}`
@@ -105,7 +106,7 @@ export function storyTalk(play: StoryPlay, who: PersonId): TalkScript {
   const nodes: Record<string, TalkNode> = {later}
   for (const o of mine) {
     const k = `story.m.${o.mission.id}`
-    nodes[`m:${o.mission.id}`] = {id: `m:${o.mission.id}`, who, line: `${k}.offer`, choices: [...o.approaches.map(a => ({key: `${k}.a.${a.id}`, to: null, effect: `story:accept:${o.mission.id}:${a.id}` as const})), LATER]}
+    nodes[`m:${o.mission.id}`] = {id: `m:${o.mission.id}`, who, line: remembered(play.state, `${k}.offer`), choices: [...o.approaches.map(a => ({key: remembered(play.state, `${k}.a.${a.id}`), to: null, effect: `story:accept:${o.mission.id}:${a.id}` as const})), LATER]}
   }
   const dayOff = who === 'dad' && waits(play.state) > 0
   if (dayOff) nodes.night = {id: 'night', who, line: 'story.end-day.line', next: null}

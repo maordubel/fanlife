@@ -87,7 +87,7 @@ export const TEEN: Mission[] = [
       a('work-it', [get('kiosk', 'bag', 3), get('corner', 'bottle', 2)], [{money: 4}, {bond: 'kiosk', n: 1}]),
       a('dads-overtime', [talk('dad', 'story.s.too-dear.dad')], [{money: 4}, {bond: 'dad', n: 1}, {flag: 'story:dad-paid'}]),
       a('the-pot', [talk('mate', 'story.s.too-dear.mate')], [{money: 4}, {flag: 'story:owe:crew'}]),
-      a('sell-the-album', [talk('kiosk', 'story.s.too-dear.album')], [{money: 6}, {flag: 'story:sold-album'}], {has: ['story:done:missing-square']}),
+      a('sell-the-album', [talk('kiosk', 'story.s.too-dear.album')], [{money: 6}, {flag: 'story:sold-album'}, {drop: 'album'}], {has: ['story:done:missing-square']}),
     ],
     complication: {choices: [{id: 'take-it', effects: [{flag: 'story:owe:group'}, {bond: 'mate', n: 1}]}, {id: 'radio', effects: [{flag: 'story:final', v: 'radio'}, {rep: 1}]}]},
     converge: go('ground'),
@@ -168,7 +168,7 @@ export const TEEN: Mission[] = [
       {id: 'silence', effects: [{bond: 'dad', n: 1}]},
     ]},
     converge: talk('dad', 'story.s.the-only-bus.dad'),
-    aftermath: [{flag: 'story:first-duty'}, {keep: 'late-slip'}],
+    aftermath: [{keep: 'late-slip'}],
   },
   /* 9 — the friend on the steps with nothing in his hands */
   {

@@ -47,9 +47,9 @@ export const YOUNG: Mission[] = [
       a('his-door', [go('corner'), talk('mate', 'story.s.the-drift.door')], [{bond: 'mate', n: 1}, {rep: 1}]),
       a('ask-around', [talk('neighbour', 'story.s.the-drift.neighbour'), talk('kiosk', 'story.s.the-drift.kiosk')], [{bond: 'neighbour', n: 1}]),
     ],
-    complication: {choices: [{id: 'let-it-be', effects: [{flag: 'story:mate', v: 'drifted'}]}, {id: 'remind-him', effects: [{flag: 'story:mate', v: 'reminded'}, {bond: 'mate', n: 1}]}]},
+    complication: {choices: [{id: 'let-it-be', effects: [{flag: 'story:mate', v: 'drifted'}, {flag: 'story:mate-drifted'}]}, {id: 'remind-him', effects: [{flag: 'story:mate', v: 'reminded'}, {bond: 'mate', n: 1}]}]},
     converge: talk('mate', 'story.s.the-drift.mate'),
-    aftermath: [{flag: 'story:mate-drifted'}],
+    aftermath: [{bond: 'neighbour', n: 1}],
   },
   /* 4a–4d — the second fork: what you give your twenties to; all four reach the same night */
   {

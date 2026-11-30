@@ -143,7 +143,7 @@ export const ADULT_SPINE: readonly (readonly string[])[] = ADULT.map(m => [m.id]
 const side = {stage: 'adult', kind: 'side', template: null, episode: null, complication: null, day: 'any'} as const
 export const ADULT_SIDES: Mission[] = [
   {...side, id: 'dads-stories', age: 37, giver: 'dad', place: 'home', approaches: [a('write-them', [get('kiosk', 'paper'), go('home')], [{bond: 'dad', n: 2}]), a('tape-them', [get('kiosk', 'battery'), go('home')], [{bond: 'dad', n: 2}])], converge: talk('dad', 'story.s.dads-stories.dad'), aftermath: [{keep: 'dads-stories'}]},
-  {...side, id: 'the-shutters', age: 45, giver: 'kiosk', place: 'kiosk', approaches: [a('help-clear', [get('kiosk', 'bag', 2)], [{bond: 'kiosk', n: 2}]), a('the-last-paper', [get('kiosk', 'paper')], [{bond: 'kiosk', n: 1}])], converge: talk('kiosk', 'story.s.the-shutters.kiosk'), aftermath: [{keep: 'kiosk-sign'}]},
+  {...side, id: 'the-shutters', age: 45, giver: 'kiosk', place: 'kiosk', approaches: [a('help-clear', [get('kiosk', 'bag', 2)], [{bond: 'kiosk', n: 2}]), a('the-last-paper', [get('kiosk', 'paper')], [{bond: 'kiosk', n: 1}])], converge: talk('kiosk', 'story.s.the-shutters.kiosk'), aftermath: [{keep: 'kiosk-sign'}, {keep: 'album', ifFlag: ['story:sold-album', true]}]},
 ]
 
 const standing = {stage: 'adult', kind: 'standing', template: null, episode: null, complication: null, day: 'any', age: 31} as const

@@ -14,7 +14,7 @@ import type {GestureView} from './gesture'
 
 export type SceneAt = 'room' | 'living' | 'hall' | 'court' | 'barrier' | 'corner' | 'kiosk' | /** the swap wall in the school yard, with a double in his pocket (opened by the swap itself) */ 'wall' | /** beside the radio, the first evening the station comes in (opened by the dial itself) */ 'radio'
 export type SceneEffect = {bond?: ['dad' | 'mate' | 'kiosk' | 'neighbour' | 'child', number]; rep?: number; money?: number}
-export type Scene = {id: string; /** the screenplay's chapter (F01–F32), or a beat of its opening ten minutes (O..), or one of its four directed scenes (S..) */ f: string; from: number; to: number; at: SceneAt; /** only while the street is walking to the ground */ matchday?: true; picks: {id: string; icon: GestureView['picks'][number]['icon']; fx: SceneEffect}[]}
+export type Scene = {id: string; /** the screenplay's chapter (F01–F32), or a beat of its opening ten minutes (O..), or one of its four directed scenes (S..), or the writer's own, closing a person the screenplay leaves open (N..) */ f: string; from: number; to: number; at: SceneAt; /** only while the street is walking to the ground */ matchday?: true; picks: {id: string; icon: GestureView['picks'][number]['icon']; fx: SceneEffect}[]}
 
 const p = (id: string, icon: Scene['picks'][number]['icon'], fx: SceneEffect = {}) => ({id, icon, fx})
 export const SCENES: readonly Scene[] = [
@@ -53,6 +53,8 @@ export const SCENES: readonly Scene[] = [
   {id: 'from-home', f: 'F24', from: 42, to: 44, at: 'hall', picks: [p('open', 'paper', {bond: ['dad', 1]}), p('answer', 'dial', {bond: ['mate', 1]}), p('same-hour', 'sit', {bond: ['mate', 2]})]},
   {id: 'who-waits', f: 'F27', from: 46, to: 48, at: 'barrier', picks: [p('the-gate', 'coat', {rep: 1}), p('go-down', 'hold', {bond: ['dad', 2]}), p('wait-here', 'rail', {bond: ['dad', 1]})]},
   // F28–F31 are written for fifty to sixty; the hood's life ends at forty-eight, so they are there in its last years (F32 is the way home, gesture.ts)
+  // the neighbour's last scene (the writer's pass): the kiosk gets its shutters, the mate his step, she gets her balcony
+  {id: 'the-balcony', f: 'N01', from: 43, to: 45, at: 'corner', picks: [p('wave', 'rail', {bond: ['neighbour', 1]}), p('go-up', 'hold', {bond: ['neighbour', 2]}), p('leave-it', 'dial', {rep: 1})]},
   {id: 'someone-elses-first', f: 'F28', from: 45, to: 48, at: 'kiosk', picks: [p('let-him-lead', 'give', {bond: ['child', 2], rep: 1}), p('the-short-way', 'coat', {bond: ['child', 1]}), p('his-pace', 'hold', {bond: ['child', 1]})]},
   {id: 'the-open-page', f: 'F29', from: 45, to: 48, at: 'room', picks: [p('tell-it', 'dial', {rep: 1}), p('write-partly', 'paper', {rep: 1}), p('leave-it', 'give', {bond: ['child', 1]})]},
   {id: 'who-holds-them', f: 'F30', from: 45, to: 48, at: 'hall', picks: [p('in-his-hand', 'give', {bond: ['mate', 2]}), p('go-together', 'coat', {bond: ['mate', 1]}), p('your-place', 'sit', {bond: ['neighbour', 1]})]},
@@ -104,6 +106,13 @@ export const ECHOES: readonly Echo[] = [
   {id: 'a-shift-back', flag: sceneFlag('counted-on'), is: 'keep-word', from: 28, at: 'kiosk'},
   {id: 'the-guide', flag: sceneFlag('out-of-town'), is: 'pin-it', from: 30, at: 'barrier'},
   {id: 'knows-your-voice', flag: sceneFlag('from-home'), is: 'answer', from: 45, at: 'corner'},
+  // the writer's pass: the scenes that promised a return and had none (a scene of the last years, open to forty-eight, has no later)
+  {id: 'the-hung-photo', flag: sceneFlag('the-photograph'), is: 'a-chair', from: 38, at: 'corner'},
+  {id: 'next-door-hour', flag: sceneFlag('the-diary'), is: 'ask', from: 34, at: 'living'},
+  {id: 'under-the-paint', flag: sceneFlag('here-it-was'), is: 'the-mark', from: 40, at: 'kiosk'},
+  {id: 'how-it-finished', flag: sceneFlag('almost'), is: 'make-room', from: 32, at: 'barrier'},
+  {id: 'a-reason-back', flag: sceneFlag('the-last-box'), is: 'radio', from: 28, at: 'hall'},
+  {id: 'the-mend', flag: sceneFlag('the-shelf'), is: 'wear-it', from: 36, at: 'kiosk'},
 ]
 export const echoFlag = (id: string) => `echo:${id}`
 /** the echo that comes back to him here, now (never while a chapter is open, never twice), or null */
