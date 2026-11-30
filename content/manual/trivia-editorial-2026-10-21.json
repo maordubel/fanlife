@@ -1116,22 +1116,22 @@
         "explanation": "Yaron Brown (1974) → Ze'ev Haimovich (2004) → Ben Malka (2015)"
       },
       {
-        "questionId": "q_2aa6a55ce5026cdc",
+        "questionId": "q_2449f6e8e8c0b3d4",
         "answer": [
-          "Arie Radler",
-          "Chazom Chazom",
-          "Eitan Budniuk"
+          "Reuven Atar",
+          "Dalibor Višković",
+          "Robi Levkovich"
         ],
         "factIds": [
-          "span:hapoel-petah-tikva:wv-b7a90d8fc9",
-          "span:hapoel-petah-tikva:wv-6917d35447",
-          "span:hapoel-petah-tikva:r26-eitan-bodenyuk"
+          "span:hapoel-petah-tikva:wv-be246d14e2",
+          "span:hapoel-petah-tikva:wv-d58cfdc519",
+          "span:hapoel-petah-tikva:wv-3593c71b69"
         ],
         "sourceUrl": "https://en.wikipedia.org/wiki/Category%3AHapoel_Petah_Tikva_F.C._players",
-        "prompt": "Three chapters of Hapoel Petah Tikva history. Put these players in order of their first recorded club year, earliest first.",
-        "explanation": "Arie Radler (1956) → Chazom Chazom (1966) → Eitan Budniuk (1975)",
         "basePrompt": "Three chapters of Hapoel Petah Tikva history. Put these players in order of their first recorded club year, earliest first.",
-        "baseExplanation": "Arie Radler (1956) → Chazom Chazom (1966) → Eitan Budniuk (1975)"
+        "baseExplanation": "Reuven Atar (1998) → Dalibor Višković (2005) → Robi Levkovich (2017)",
+        "prompt": "Three chapters of Hapoel Petah Tikva history. Put these players in order of their first recorded club year, earliest first.",
+        "explanation": "Reuven Atar (1998) → Dalibor Višković (2005) → Robi Levkovich (2017)"
       },
       {
         "questionId": "q_37aa0792988a5335",
@@ -1194,22 +1194,22 @@
         "baseExplanation": "Hapoel Petah Tikva 3-3 MS Ashdod, Toto Cup final, 6 Apr 2005."
       },
       {
-        "questionId": "q_518c93c552e693ae",
+        "questionId": "q_d7237feb0f0992ba",
         "answer": [
-          "Gadi Tzelniker",
-          "Branko Mihajlović",
-          "Idan Vered"
+          "Rafi Cohen",
+          "Eli Abarbanel",
+          "Ben Azubel"
         ],
         "factIds": [
-          "span:hapoel-petah-tikva:r26-gadi-tzelniker",
-          "span:hapoel-petah-tikva:wv-83460060fb",
-          "span:hapoel-petah-tikva:wv-df7eb3766c"
+          "span:hapoel-petah-tikva:r26-rafi-cohen-gk",
+          "span:hapoel-petah-tikva:r26-eli-abarbanel",
+          "span:hapoel-petah-tikva:r26-ben-azubel"
         ],
-        "sourceUrl": "https://www.hpt.co.il/?ShowPlayer=GadiTzelniker",
+        "sourceUrl": "https://www.hpt.co.il/?ShowPlayer=RaffiCohen1",
         "prompt": "Three chapters of Hapoel Petah Tikva history. Put these players in order of their first recorded club year, earliest first.",
-        "explanation": "Gadi Tzelniker (1969) → Branko Mihajlović (2015) → Idan Vered (2023)",
+        "explanation": "Rafi Cohen (1988) → Eli Abarbanel (1993) → Ben Azubel (2015)",
         "basePrompt": "Three chapters of Hapoel Petah Tikva history. Put these players in order of their first recorded club year, earliest first.",
-        "baseExplanation": "Gadi Tzelniker (1969) → Branko Mihajlović (2015) → Idan Vered (2023)"
+        "baseExplanation": "Rafi Cohen (1988) → Eli Abarbanel (1993) → Ben Azubel (2015)"
       },
       {
         "questionId": "q_37f82d215ec0e7c6",
@@ -2036,22 +2036,22 @@
         "baseExplanation": "Dinaburg 2-4 AEK Athens, European Cup Winners' Cup, 2 Oct 1997. Demis Nikolaidis opened the scoring for AEK Athens."
       },
       {
-        "questionId": "q_00013ce6cabf6ced",
+        "questionId": "q_04bf121d4e33d379",
         "answer": [
-          "Petros Karavitis",
-          "Taxiarchis Fountas",
-          "Levi Garcia"
+          "Michalis Delavinias",
+          "Giannis Dintsikos",
+          "Ziga Laci"
         ],
         "factIds": [
-          "span:aek-athens:p-dh-703aaeb8e560",
-          "span:aek-athens:p-dh-e6171511a258",
-          "span:aek-athens:p-dh-cc50e0056344"
+          "span:aek-athens:p-dh-d5f83f39d5b3",
+          "span:aek-athens:p-dh-7420b79a899d",
+          "span:aek-athens:p-dh-fc0488e09530"
         ],
-        "sourceUrl": "https://aekdata.gr/paiktis/235-petros-karavitis",
-        "prompt": "Three chapters of AEK Athens history. Put these players in order of their first recorded club year, earliest first.",
-        "explanation": "Petros Karavitis (1980) → Taxiarchis Fountas (2011) → Levi Garcia (2020)",
+        "sourceUrl": "https://aekdata.gr/paiktis/292-michalis-delavinias",
         "basePrompt": "Three chapters of AEK Athens history. Put these players in order of their first recorded club year, earliest first.",
-        "baseExplanation": "Petros Karavitis (1980) → Taxiarchis Fountas (2011) → Levi Garcia (2020)"
+        "baseExplanation": "Michalis Delavinias (1938) → Giannis Dintsikos (1981) → Ziga Laci (2019)",
+        "prompt": "Three chapters of AEK Athens history. Put these players in order of their first recorded club year, earliest first.",
+        "explanation": "Michalis Delavinias (1938) → Giannis Dintsikos (1981) → Ziga Laci (2019)"
       },
       {
         "questionId": "q_e9587f989a0dbe5d",
@@ -2676,11 +2676,7 @@
           "pos:st-pauli:p-fa0b9ca2de9ef6"
         ],
         "sourceUrl": "https://millernton.de/2021/08/10/wer-ist-marcel-hartel-ein-spielerprofil/",
-<<<<<<< HEAD
-        "prompt": "Picture Marcel Hartel in a FC St. Pauli shirt. What was his position?",
-=======
         "prompt": "Marcel Hartel belongs on the FC St. Pauli team sheet. Which position was his?",
->>>>>>> origin/main
         "explanation": "Marcel Hartel played as a midfielder for FC St. Pauli (recorded 2021–2024).",
         "basePrompt": "Picture Marcel Hartel in a FC St. Pauli shirt. What was his position?",
         "baseExplanation": "Marcel Hartel played as a midfielder for FC St. Pauli (recorded 2021–2024)."
@@ -2800,22 +2796,22 @@
         "baseExplanation": "Max Kruse's recorded years at FC St. Pauli: 2009–2012."
       },
       {
-        "questionId": "q_20d866a55a9620bd",
+        "questionId": "q_0bf65fcd92edf71a",
         "answer": [
-          "Klaus Emmerich",
-          "Thomas Puschmann",
-          "Marc Rzatkowski"
+          "André Golke",
+          "Patrick Mölzl",
+          "Lennart Thy"
         ],
         "factIds": [
-          "span:st-pauli:p-dh-8d1b8a696ffd",
-          "span:st-pauli:wv-ccec6aba6d",
-          "span:st-pauli:wv-f57f971a7f"
+          "span:st-pauli:p-dh-7c5a6d5bbfc6",
+          "span:st-pauli:wv-df7f6525fb",
+          "span:st-pauli:wv-34c7c965af"
         ],
-        "sourceUrl": "https://www.weltfussball.de/person/pe2153602/klaus-emmerich/",
-        "prompt": "Three chapters of FC St. Pauli history. Put these players in order of their first recorded club year, earliest first.",
-        "explanation": "Klaus Emmerich (1983) → Thomas Puschmann (1998) → Marc Rzatkowski (2013)",
+        "sourceUrl": "https://www.weltfussball.de/person/pe43774/andre-golke/",
         "basePrompt": "Three chapters of FC St. Pauli history. Put these players in order of their first recorded club year, earliest first.",
-        "baseExplanation": "Klaus Emmerich (1983) → Thomas Puschmann (1998) → Marc Rzatkowski (2013)"
+        "baseExplanation": "André Golke (1982) → Patrick Mölzl (2003) → Lennart Thy (2012)",
+        "prompt": "Three chapters of FC St. Pauli history. Put these players in order of their first recorded club year, earliest first.",
+        "explanation": "André Golke (1982) → Patrick Mölzl (2003) → Lennart Thy (2012)"
       },
       {
         "questionId": "q_ef63a2b723d44ffa",
@@ -2836,22 +2832,22 @@
         "explanation": "Rolf Bergeest (1956) → Ivan Klasnić (1997) → Jonathan Beaulieu-Bourgault (2006)"
       },
       {
-        "questionId": "q_5a1fc678ec75f065",
+        "questionId": "q_4b7559bc8229b01f",
         "answer": [
-          "Alfred Beck",
-          "Alexander Ludwig",
-          "Joel Fujita"
+          "Klaus Winkler",
+          "Klaus Thomforde",
+          "Martino Gatti"
         ],
         "factIds": [
-          "span:st-pauli:p-dh-8ee9dc1f04d6",
-          "span:st-pauli:wv-8768bc598e",
-          "span:st-pauli:p-dh-e4cced301f03"
+          "span:dfb-44029",
+          "span:st-pauli:wv-2b3aa662d5",
+          "span:st-pauli:p-dh-3a5bee0dd168"
         ],
-        "sourceUrl": "https://www.weltfussball.de/person/pe74782/alfred-beck/",
-        "prompt": "Three chapters of FC St. Pauli history. Put these players in order of their first recorded club year, earliest first.",
-        "explanation": "Alfred Beck (1949) → Alexander Ludwig (2007) → Joel Fujita (2025)",
+        "sourceUrl": "https://datencenter.dfb.de/competitions/2-bundesliga/seasons/1978-1979-nord/teams/fc-st-pauli",
         "basePrompt": "Three chapters of FC St. Pauli history. Put these players in order of their first recorded club year, earliest first.",
-        "baseExplanation": "Alfred Beck (1949) → Alexander Ludwig (2007) → Joel Fujita (2025)"
+        "baseExplanation": "Klaus Winkler (1977) → Klaus Thomforde (1983) → Martino Gatti (1991)",
+        "prompt": "Three chapters of FC St. Pauli history. Put these players in order of their first recorded club year, earliest first.",
+        "explanation": "Klaus Winkler (1977) → Klaus Thomforde (1983) → Martino Gatti (1991)"
       },
       {
         "questionId": "q_cbeadb596f2a6928",
