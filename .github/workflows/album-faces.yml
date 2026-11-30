@@ -10,7 +10,7 @@ on:
       clubs: {description: 'Club ids, comma-separated (empty = every wing)', default: ''}
       redo: {description: 'Paint again faces that exist (true/false)', default: 'false'}
   push:
-    branches: [claude/album-faces-lab, claude/album-faces-run]   # -run: every face painted again, then every sticker pressed
+    branches: [claude/album-faces-lab, claude/album-faces-run, claude/album-faces-fill]   # -fill: only the faces still missing   # -run: every face painted again, then every sticker pressed
 permissions:
   contents: write
   pull-requests: write
