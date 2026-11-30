@@ -55,29 +55,33 @@ export const kindOfVariant = (seed: number, variant: number): PaperKind => PAPER
  * out of the urls: it goes on the kiosk, once). The kiosk's two sides are the first of the club's: the shirt, then the crest.
  */
 export function billsFor(o: {spots: readonly BillSpot[]; urls: readonly string[]; crest: string | null; seed: number; lite?: boolean}): BillPlan[] {
-  const {spots} = o, n = spots.length, variants = o.lite ? VARIANTS.lite : VARIANTS.high
+  const {spots} = o, variants = o.lite ? VARIANTS.lite : VARIANTS.high
+  // a bill is a unit: the two faces of a post's frame or an A-frame board are one bill, with one paper
+  const first = new Map<number, number>(); spots.forEach((s, i) => { if (!first.has(s.group)) first.set(s.group, i) })
+  const unit = [...first.values()], n = unit.length
   const pics = o.urls.filter(u => u !== o.crest)
-  const kiosk = spots.map((s, i) => s.kind === 'kiosk' ? i : -1).filter(i => i >= 0)
-  const plan: (BillPlan | null)[] = spots.map(() => null)
+  const kiosk = unit.filter(i => spots[i]!.kind === 'kiosk')
+  const plan = new Map<number, BillPlan>()
   let club = 0
   // the kiosk: this season's shirt on the side he comes to first, the crest (once) on the other
   const k0 = kiosk[0], k1 = kiosk[1]
-  if (k0 !== undefined && pics[0]) { plan[k0] = {what: 'club', url: pics[0], crest: false}; club++ }
-  if (k1 !== undefined && o.crest) { plan[k1] = {what: 'club', url: o.crest, crest: true}; club++ }
-  // the rest of the club's share, spread evenly along the street (stickers he found come first in `urls` after the shirt)
+  if (k0 !== undefined && pics[0]) { plan.set(k0, {what: 'club', url: pics[0], crest: false}); club++ }
+  if (k1 !== undefined && o.crest) { plan.set(k1, {what: 'club', url: o.crest, crest: true}); club++ }
+  // the rest of the club's share (stickers he found come first in `urls` after the shirt), spread evenly: on the paper the walker faces first
   const left = Math.max(0, Math.floor(n / CLUB_SHARE) - club), rest = pics.slice(k0 !== undefined && pics[0] ? 1 : 0)
-  const open = spots.map((s, i) => s.kind === 'party' && !plan[i] ? i : -1).filter(i => i >= 0)
-  const take = Math.min(left, rest.length, open.length)
-  for (let k = 0; k < take; k++) plan[open[Math.floor((k + 0.5) * open.length / take)]!] = {what: 'club', url: rest[k]!, crest: false}
+  const walker = unit.filter(i => (spots[i]!.kind === 'post' || spots[i]!.kind === 'board') && !plan.has(i)), wall = unit.filter(i => spots[i]!.kind === 'party' && !plan.has(i))
+  const take = Math.min(left, rest.length, walker.length + wall.length), tw = Math.min(take, walker.length), tp = take - tw
+  for (let k = 0; k < tw; k++) plan.set(walker[Math.floor((k + 0.5) * walker.length / tw)]!, {what: 'club', url: rest[k]!, crest: false})
+  for (let k = 0; k < tp; k++) plan.set(wall[Math.floor((k + 0.5) * wall.length / tp)]!, {what: 'club', url: rest[tw + k]!, crest: false})
   // the town's own paper everywhere else: kinds and variants turn about so neighbours differ
   let v = hashSeed(o.seed, 7) % variants, last = -1
-  return plan.map((p, i) => {
-    if (p) return p
+  for (const i of unit) {
+    if (plan.has(i)) continue
     const sd = hashSeed(o.seed, i + 1)
-    // a hoarding's three sheets are one row of the same paper family; everyone else steps on to a new variant
     v = (v + 1 + (sd % 3)) % variants; if (v === last) v = (v + 1) % variants; last = v
-    return {what: 'town', kind: kindOfVariant(o.seed, v), variant: v, seed: hashSeed(o.seed, 1000 + v)}
-  })
+    plan.set(i, {what: 'town', kind: kindOfVariant(o.seed, v), variant: v, seed: hashSeed(o.seed, 1000 + v)})
+  }
+  return spots.map(s => plan.get(first.get(s.group)!)!)
 }
 
 /** every colour any table here can print (for the yellow scan) */

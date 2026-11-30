@@ -81,7 +81,7 @@ export type Stage = {
   /** the club's own pictures pasted in the bill frames of his street (hood/boards.ts chooses them) */
   setBoards(urls: readonly string[], crest?: string | null): void
   /** QA probe of the street's paper (look/boards.ts `probe`) */
-  bills(): {spots: number; drawn: number; filled: number; first: {x: number; y: number; z: number; face: string; kind: string}[]} | null
+  bills(): {spots: number; drawn: number; filled: number; kinds: Record<'party' | 'hoarding' | 'post' | 'board' | 'kiosk', number>; first: {x: number; y: number; z: number; face: string; kind: string}[]} | null
   /** what the last second of frames cost, and what the governor made of it (the QA stand and the settings screen read it) */
   stats(): StageStats
   /** the QA stand only: what is in the street, heaviest first (triangles after instancing) */

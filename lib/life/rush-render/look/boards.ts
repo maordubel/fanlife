@@ -13,7 +13,7 @@
  */
 import * as THREE from 'three'
 import type {Level} from '../../rush/level'
-import {billSpots, type BillFront, type BillSpot} from '@/lib/life/hood/boards'
+import {BILL, billSpots, type BillFront, type BillSpot} from '@/lib/life/hood/boards'
 import {billsFor, eraOf, hashSeed, kindOfVariant, TOWN_SCRIPT, type BillPlan} from '@/lib/life/hood/bills'
 import type {LifeTown} from '@/lib/life/flowArtSpec'
 import {paintTown, pasteClub} from './billPaint'
@@ -29,12 +29,12 @@ export type Boards = {
   paper(o: {town: LifeTown; year: number | null}): void
   readonly count: number
   /** QA probe: spots laid, instances drawn, atlas cells filled, and the first three spots */
-  probe(): {spots: number; drawn: number; filled: number; first: {x: number; y: number; z: number; face: string; kind: string}[]}
+  probe(): {spots: number; drawn: number; filled: number; kinds: Record<'party' | 'hoarding' | 'post' | 'board' | 'kiosk', number>; first: {x: number; y: number; z: number; face: string; kind: string}[]}
   dispose(): void
 }
 
 export function dressBoards(o: {scene: THREE.Scene; level: Level; lite: boolean; banned?: (hex: string) => boolean; town?: LifeTown; year?: number | null}): Boards {
-  const {scene, level, lite} = o, max = lite ? 40 : 64
+  const {scene, level, lite} = o, max = lite ? BILL.lite : BILL.max
   const CW = lite ? 192 : 256, CH = lite ? 264 : 352, COLS = lite ? 5 : 8, ROWS = lite ? 4 : 5, AW = CW * COLS, AH = CH * ROWS
   const CLUB = lite ? 8 : 12
   const cv = document.createElement('canvas'); cv.width = AW; cv.height = AH
@@ -111,7 +111,7 @@ export function dressBoards(o: {scene: THREE.Scene; level: Level; lite: boolean;
     blockers(l) { blockers = l; lay() },
     paper(p) { town = p.town; year = p.year; lay() },
     get count() { return mesh.count },
-    probe: () => ({spots: spots.length, drawn: mesh.count, filled: painted.size + clubDone.size - failed.size, first: spots.slice(0, 3).map(s => ({x: s.x, y: s.y, z: s.z, face: `${s.nx},${s.nz}`, kind: s.kind}))}),
+    probe: () => ({kinds: spots.reduce((k, b) => { k[b.kind]++; return k }, {party: 0, hoarding: 0, post: 0, board: 0, kiosk: 0}), spots: spots.length, drawn: mesh.count, filled: painted.size + clubDone.size - failed.size, first: spots.slice(0, 3).map(s => ({x: s.x, y: s.y, z: s.z, face: `${s.nx},${s.nz}`, kind: s.kind}))}),
     dispose() { gone = true; if (raf && typeof cancelAnimationFrame !== 'undefined') cancelAnimationFrame(raf); scene.remove(mesh); geo.dispose(); mat.dispose(); tex.dispose(); mesh.dispose() },
   }
 }

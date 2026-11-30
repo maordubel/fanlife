@@ -20,14 +20,14 @@ describe('LIFE · where the street\'s paper hangs (billSpots)', () => {
     expect(billSpots(level, {fronts, blockers: trees, lite: true}).length).toBeLessThanOrEqual(BILL.lite)
   })
   it('hangs on the wall band, flat to the wall, facing the road', () => {
-    for (const s of spots.filter(b => b.kind !== 'kiosk')) {
+    for (const s of spots.filter(b => b.kind === 'party' || b.kind === 'hoarding')) {
       expect(Math.abs(s.x)).toBeGreaterThan(level.walk - 0.15); expect(Math.abs(s.x)).toBeLessThan(level.walk); expect(s.nx).toBe(-Math.sign(s.x)); expect(s.nz).toBe(0)
       expect(s.y - s.h / 2).toBeGreaterThanOrEqual(BILL.foot - 1e-9); expect(s.y + s.h / 2).toBeLessThanOrEqual(s.kind === 'hoarding' ? BILL.hoardTop : BILL.head + 1e-9)
     }
   })
   it('is never behind a tree or a post, over a side street, a door, the school, the kiosk, a person, the flat or the court', () => {
     const block = [...lampPosts(level), ...trees]
-    for (const s of spots.filter(b => b.kind !== 'kiosk')) {
+    for (const s of spots.filter(b => b.kind === 'party' || b.kind === 'hoarding')) {
       const side = Math.sign(s.x)
       for (const b of block) if (Math.sign(b.x) === side) expect(Math.abs(b.z - s.z), `bill at ${s.z} behind a blocker at ${b.z}`).toBeGreaterThanOrEqual(b.r + BILL.view + s.w / 2 - 1e-9)
       for (const c of level.crossings) expect(Math.abs(s.z - c)).toBeGreaterThanOrEqual(BILL.cross + s.w / 2 - 1e-9)
@@ -49,7 +49,34 @@ describe('LIFE · where the street\'s paper hangs (billSpots)', () => {
     const low = [-1, 1].flatMap(s => { const a: {x: number; z: number; r: number}[] = []; for (let z = 30; z > -320; z -= 2.2) a.push({x: s * 7.95, z, r: 0.45}); return a })
     expect(billSpots(level, {fronts, blockers: [...trees, ...low]})).toEqual(spots)
   })
-  it('without fronts only the kiosk is papered', () => { expect(billSpots(level).every(b => b.kind === 'kiosk')).toBe(true) })
+  it('has paper about every 12 to 15 m a side where the clearances allow', () => {
+    const wallN = spots.filter(b => b.kind === 'party' || b.kind === 'hoarding').length; expect(wallN).toBeGreaterThan(24)
+  })
+  it('posts: a double-faced frame on the pavement side of the post, across the street, with no crown within 5 m', () => {
+    const posts = spots.filter(b => b.kind === 'post'); expect(posts.length).toBeGreaterThan(0)
+    for (const p of posts) {
+      const post = lampPosts(level).find(q => Math.sign(q.x) === Math.sign(p.x) && Math.abs(q.z - p.z) < 0.05)!; expect(post).toBeTruthy()
+      expect(Math.abs(p.x) - p.w / 2).toBeGreaterThan(Math.abs(post.x) + 0.05) // the post never crosses it
+      expect(p.nx).toBe(0); expect(Math.abs(p.nz)).toBe(1); expect(p.y - p.h / 2).toBeCloseTo(BILL.postFoot, 5)
+      for (const t of trees) if (Math.sign(t.x) === Math.sign(p.x)) expect(Math.abs(t.z - p.z)).toBeGreaterThanOrEqual(BILL.crown - 0.02)
+      for (const c of level.crossings) expect(Math.abs(p.z - c)).toBeGreaterThanOrEqual(BILL.cross)
+      expect(posts.filter(q => q.group === p.group).length).toBe(2); expect(posts.filter(q => q.z - p.z === 0.024 || q.z === p.z).length).toBeGreaterThan(0)
+    }
+    expect(new Set(posts.map(p => p.group)).size * 2).toBe(posts.length)
+  })
+  it('boards: A-frames against the building line, both faces, clear of door, school, kiosk, crossings, court and the flat', () => {
+    const bs = spots.filter(b => b.kind === 'board'); expect(bs.length).toBeGreaterThan(0)
+    const h = level.hood!
+    for (const b of bs) {
+      expect(level.walk - Math.abs(b.x)).toBeLessThanOrEqual(0.5); expect(b.w).toBeCloseTo(0.6); expect(b.h).toBeCloseTo(0.9)
+      for (const c of level.crossings) expect(Math.abs(b.z - c)).toBeGreaterThanOrEqual(BILL.cross)
+      for (const f of [h.door, h.school, h.kiosk, ...h.people]) expect(Math.hypot(f.x - b.x, f.z - b.z)).toBeGreaterThanOrEqual(BILL.fixture)
+      expect(Math.abs(b.z - h.pitch.z)).toBeGreaterThanOrEqual(h.pitch.d / 2 + BILL.court)
+      if (b.x < 0) expect(b.z < -0.7 || b.z > 13.7).toBe(true)
+    }
+  })
+  it('without fronts only the posts and the kiosk are papered', () => { expect(billSpots(level).every(b => b.kind === 'kiosk' || b.kind === 'post')).toBe(true) })
+  it('fills the street: kinds are all present', () => { expect(new Set(spots.map(b => b.kind))).toEqual(new Set(['party', 'hoarding', 'post', 'board', 'kiosk'])); expect(spots.length).toBeGreaterThan(60) })
 })
 
 describe('LIFE · the mix (billsFor)', () => {
@@ -57,7 +84,9 @@ describe('LIFE · the mix (billsFor)', () => {
   const urls = ['/k/1986.webp', '/crest.webp', '/c/a.webp', '/c/b.webp', '/k/1983.webp', '/c/c.webp', '/c/d.webp', '/c/e.webp', '/c/f.webp', '/c/g.webp', '/c/h.webp', '/c/i.webp']
   const plan = billsFor({spots, urls, crest: '/crest.webp', seed: 99})
   it('is at most one in five the club\'s, the crest once, on the kiosk', () => {
-    const club = plan.filter(p => p.what === 'club'); expect(club.length).toBeLessThanOrEqual(Math.max(2, Math.floor(spots.length / CLUB_SHARE)))
+    const unit = new Set(spots.map(b => b.group)); const club = plan.filter((p, i) => p.what === 'club' && spots.findIndex(b => b.group === spots[i]!.group) === i); expect(club.length).toBeLessThanOrEqual(Math.max(2, Math.floor(unit.size / CLUB_SHARE)))
+    // the two faces of one bill show one paper
+    spots.forEach((b, i) => expect(plan[i]).toEqual(plan[spots.findIndex(q => q.group === b.group)]))
     const crests = plan.map((p, i) => p.what === 'club' && p.url === '/crest.webp' ? i : -1).filter(i => i >= 0)
     expect(crests.length).toBe(1); expect(spots[crests[0]!]!.kind).toBe('kiosk')
     expect(plan.length).toBe(spots.length)
