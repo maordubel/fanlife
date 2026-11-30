@@ -286,8 +286,8 @@ const DIAL_TO_FLOODLIGHT: Film = {
   kind: 'bridge', with: null, after: null,
   shots: [
     {dur: 1.2, lens: 'plate', insert: 'dial', cue: 'radio', at: (k, g) => ({scarf: worn(g), cam: closeCam(g, k), hero: stand(g.H, fwd(g), {mood: 'neutral', lookDown: 0.3}), other: none(g)})},
-    {dur: 1.0, lens: 'match', cue: 'crowd', caption: 'hood.bridge.floodlight', at: (k, g) => ({scarf: worn(g), cam: cam(add(g.H, g.u, -1.7), 1.2, add(g.H, g.u, 30), mix(13, 14.5, ease(k)), 30), hero: stand(g.H, fwd(g), {mood: 'surprised', lookDown: -0.5}), other: none(g)})},
-    {dur: 1.0, lens: 'crane', caption: 'hood.bridge.floodlight', at: (k, g) => ({scarf: worn(g), cam: cam(add(add(g.H, g.u, -5), g.r, 0.6), mix(7.5, 3.2, ease(k)), add(g.H, g.u, 9), mix(3, 1.6, ease(k)), 48), hero: stand(g.H, fwd(g), {mood: 'smile', lookDown: -0.3}), other: none(g)})},
+    {dur: 1.6, lens: 'match', cue: 'crowd', caption: 'hood.bridge.floodlight', at: (k, g) => ({scarf: worn(g), cam: cam(add(g.H, g.u, -1.7), 1.2, add(g.H, g.u, 30), mix(13, 14.5, ease(k)), 30), hero: stand(g.H, fwd(g), {mood: 'surprised', lookDown: -0.5}), other: none(g)})},
+    {dur: 2.0, lens: 'crane', caption: 'hood.bridge.floodlight', at: (k, g) => ({scarf: worn(g), cam: cam(add(add(g.H, g.u, -5), g.r, 0.6), mix(7.5, 3.2, ease(k)), add(g.H, g.u, 9), mix(3, 1.6, ease(k)), 48), hero: stand(g.H, fwd(g), {mood: 'smile', lookDown: -0.3}), other: none(g)})},
   ],
 }
 
@@ -296,7 +296,7 @@ const STREET_TO_STAND: Film = {
   kind: 'bridge', with: null, after: null,
   shots: [
     {dur: 1.2, lens: 'dolly', cue: 'murmur', at: (k, g) => ({cam: cam(add(add(g.H, g.u, mix(-2.6, -1.9, k)), g.r, 0.25), 1.0, add(g.H, g.u, 8), 1.3, 44), hero: stand(g.H, fwd(g), {mood: 'surprised', lookDown: -0.3}), other: none(g)})},
-    {dur: 1.3, lens: 'crane', cue: 'swell', caption: 'hood.bridge.stand', at: (k, g) => { const e = ease(k); return {cam: cam(add(add(g.H, g.u, mix(-2.2, -3.0, e)), g.r, 0.2), mix(1.2, 2.6, e), add(g.H, g.u, 26), mix(1.0, -4.5, e), mix(46, 56, e)), hero: stand(g.H, fwd(g), {mood: 'surprised', lookDown: -0.2}), other: none(g)} }},
+    {dur: 2.6, lens: 'crane', cue: 'swell', caption: 'hood.bridge.stand', at: (k, g) => { const e = ease(k); return {cam: cam(add(add(g.H, g.u, mix(-2.2, -3.0, e)), g.r, 0.2), mix(1.2, 2.6, e), add(g.H, g.u, 26), mix(1.0, -4.5, e), mix(46, 56, e)), hero: stand(g.H, fwd(g), {mood: 'surprised', lookDown: -0.2}), other: none(g)} }},
   ],
 }
 
@@ -314,7 +314,7 @@ const WALK_HOME_WON: Film = {
       return {scarf: worn(g), cam: cam(add(add(mid, g.u, mix(4.6, 4.0, k)), g.r, 0.3), 1.2, mid, 1.2, g.tall ? 44 : 36), hero: stand(p, fwd(g), {speed: 1.4, mood: 'laugh', joy: 1, celebrate: k < 0.5}), other: stand(dad, fwd(g), {speed: 1.4, mood: 'laugh', joy: 1}), more: kidMore(g, p, {speed: 1.4, mood: 'laugh', joy: 1})} }},
     {dur: 1.2, lens: 'close', at: (k, g) => { const p = add(g.H, g.u, mix(2, 3, k)), dad = beside(g, p), mid = add(p, g.r, 0.29)
       return {scarf: worn(g), cam: cam(add(add(mid, g.u, 2.3), g.r, -0.4), 1.1, mid, 1.15, g.tall ? 40 : 32), hero: stand(p, fwd(g) + 0.3, {speed: 1.2, mood: 'proud', lookDown: -0.4, joy: 1}), other: stand(dad, fwd(g) - 0.2, {speed: 1.2, mood: 'proud', lookDown: 0.3, reach: 'shoulder'}), more: kidMore(g, p, {speed: 1.2, mood: 'smile'})} }},
-    {dur: 1.4, lens: 'crane', caption: 'hood.bridge.home.won', at: (k, g) => { const p = add(g.H, g.u, mix(3, 5, k)), dad = beside(g, p), e = ease(k)
+    {dur: 2.6, lens: 'crane', caption: 'hood.bridge.home.won', at: (k, g) => { const p = add(g.H, g.u, mix(3, 5, k)), dad = beside(g, p), e = ease(k)
       return {scarf: worn(g), cam: cam(add(add(p, g.u, -3.2), g.r, 0.3), mix(1.0, 1.8, e), add(p, g.u, 12), mix(2, 4.2, e), 44), hero: stand(p, fwd(g), {speed: 1.2, mood: 'proud', joy: 1}), other: stand(dad, fwd(g), {speed: 1.2, mood: 'proud', reach: 'shoulder'}), more: kidMore(g, p, {speed: 1.2, mood: 'smile'})} }},
   ],
 }
@@ -334,7 +334,7 @@ const WALK_HOME_DREW: Film = {
       return {scarf: worn(g), cam: cam(add(add(p, g.u, mix(-3.0, -3.4, k)), g.r, 0.3), 1.5, add(p, g.u, 6), 1.4, 42), hero: stand(p, fwd(g), {mood: 'neutral'}), other: stand(dad, fwd(g), {mood: 'neutral'}), more: kidMore(g, p, {mood: 'neutral'})} }},
     {dur: 1.2, lens: 'close', at: (k, g) => { const p = g.H, dad = beside(g, p), mid = add(p, g.r, 0.29)
       return {scarf: worn(g), cam: cam(add(add(mid, g.u, 2.4 * (g.tall ? 1.5 : 1)), g.r, -0.4), 1.1, mid, 1.15, g.tall ? 40 : 32), hero: stand(p, face(p, add(dad, g.u, 1.2)), {mood: 'neutral', lookDown: -0.4}), other: stand(dad, face(dad, add(p, g.u, 1.2)), {mood: 'warm', lookDown: 0.3, gesture: k > 0.25 ? 'shrug' : null}), more: kidMore(g, p, {mood: 'neutral', lookDown: -0.4})} }},
-    {dur: 1.4, lens: 'dolly', caption: 'hood.bridge.home.drew', at: (k, g) => { const p = add(g.H, g.u, mix(0, 2.4, k)), dad = beside(g, p)
+    {dur: 2.6, lens: 'dolly', caption: 'hood.bridge.home.drew', at: (k, g) => { const p = add(g.H, g.u, mix(0, 2.4, k)), dad = beside(g, p)
       return {scarf: worn(g), cam: cam(add(add(g.H, g.u, -2.4), g.r, -0.6), 0.8, add(g.H, g.u, 8), 1.4, 44), hero: stand(p, fwd(g), {speed: 1.1, mood: 'warm'}), other: stand(dad, fwd(g), {speed: 1.1, mood: 'warm'}), more: kidMore(g, p, {speed: 1.1, mood: 'neutral'})} }},
   ],
 }
@@ -355,7 +355,7 @@ const SHIRT_IN_STREET: Film = {
   shots: [
     {dur: 1.4, lens: 'dolly', cue: 'murmur', at: (k, g) => { const n = {x: -g.a.z, z: g.a.x}, p = add(g.H, g.a, mix(0, 2.2, k))
       return {cam: cam(add(add(p, g.a, 0.6), n, 2.3), 0.9, p, 1.0, 40), hero: stand(p, face({x: 0, z: 0}, g.a), {speed: 1.5, mood: 'proud', joy: 0.8}), other: none(g)} }},
-    {dur: 1.8, lens: 'long', caption: 'hood.bridge.shirt', at: (k, g) => { const n = {x: -g.a.z, z: g.a.x}, p = add(g.H, g.a, mix(2.2, 4.4, k)), m = add(add(g.H, g.a, 3.4), n, -1.5), nb = add(add(g.H, g.a, 5.4), n, 1.5)
+    {dur: 2.6, lens: 'long', caption: 'hood.bridge.shirt', at: (k, g) => { const n = {x: -g.a.z, z: g.a.x}, p = add(g.H, g.a, mix(2.2, 4.4, k)), m = add(add(g.H, g.a, 3.4), n, -1.5), nb = add(add(g.H, g.a, 5.4), n, 1.5)
       return {cam: cam(add(add(g.H, g.a, 9), n, 0.4), 1.2, p, 1.1, g.tall ? 34 : 27), hero: stand(p, face({x: 0, z: 0}, g.a), {speed: 1.5, mood: 'laugh', joy: 1}), other: none(g),
         more: [{...m, who: NOTICERS[0], face: face(m, p), pose: {mood: k > 0.25 ? 'surprised' : 'neutral', gesture: k > 0.4 ? 'thumb' : null}}, {...nb, who: NOTICERS[1], face: face(nb, p), pose: {mood: k > 0.55 ? 'smile' : 'neutral', gesture: k > 0.7 ? 'wave' : null}}]} }},
   ],
