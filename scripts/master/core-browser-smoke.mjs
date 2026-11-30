@@ -257,7 +257,8 @@ try {
   await openBtn.click()
   await page.getByTestId('archive-detail').waitFor();await page.waitForFunction(()=>location.search.includes('event='))
   assert((await page.getByTestId('archive-detail').innerText()).toLowerCase().includes('documented:'))
-  assert((await page.getByTestId('archive-detail').locator('a[target="_blank"]').count())>0)
+  // 30.11.2026 — sources live on the one Credits & sources page; an entry names none (rule credits): no outside link here
+  assert((await page.getByTestId('archive-detail').locator('a[target="_blank"]').count())===0)
   await page.keyboard.press('Escape');await page.getByTestId('archive-detail').waitFor({state:'detached'});await page.waitForFunction(()=>!location.search.includes('event='))
   // the five tabs are one keyboard-reachable tablist
   for(const tab of ['Time','Dig','Search','Mine','Today']){await page.getByRole('tab',{name:tab,exact:true}).click()
