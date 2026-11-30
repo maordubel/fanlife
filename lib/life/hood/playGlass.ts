@@ -16,18 +16,19 @@ import type {ShirtEye} from './shirtEye'
 import {SEATS, tripEnd, waysOpen, type Seat, type Way} from './trip'
 import {TUNE, tuneAt, tunePress, tuneStart, tuneZone, type Tune} from './tune'
 import type {PlaceId} from './types'
+import {companionGap, companionStart, companionStep, crossingAt, crossingsBetween, type Companion} from './companion'
 
 export type GlassSkill = 'pace' | 'hold' | 'aim' | 'tune' | 'eye' | 'count' | 'trip'
 export type GlassResult = 'clean' | 'part' | 'skipped'
 /** what a play row of the challenge table asks for (the same shape, kept here so this file stands alone) */
 export type GlassAsk = {skill: GlassSkill; at: PlaceId; who?: string; slow?: boolean; points?: PlaceId[]; shots?: number; need?: number}
-export type GlassCtx = {/** this week's shirt and three seasons, or null when the club has too few on file */ eye?: ShirtEye | null; bonds?: Readonly<Record<string, number | undefined>>; money?: number}
+export type GlassCtx = {/** this week's shirt and three seasons, or null when the club has too few on file */ eye?: ShirtEye | null; bonds?: Readonly<Record<string, number | undefined>>; money?: number; /** a pace: where the one who walks with him sets off from */ from?: {x: number; z: number}}
 /** how his feet count on a pace: walking is their speed, running is leaving them behind */
-export const GLASS = {walk: 1.6, run: 4.2, moving: 0.3, crossEvery: 45, crossMax: 4, crossHalf: 5, pointNear: 16, arrive: 8, shots: 3, need: 2, gap: 0.45, tuneGiveUp: 4} as const
+export const GLASS = {moving: 0.3, pointNear: 16, arrive: 8, shots: 3, need: 2, gap: 0.45, tuneGiveUp: 4} as const
 
 type Base = {ask: GlassAsk; /** seconds on the glass */ t: number; /** the last press */ last: number; result: GlassResult | null}
 export type Glass = Base & (
-  | {skill: 'pace'; p: Pace; d0: number | null; dPrev: number; crossAt: number[]; pointed: PlaceId[]}
+  | {skill: 'pace'; p: Pace; /** the one who walks with him, in the street */ c: Companion; d0: number | null; dPrev: number; /** the level's crossings on this way */ nCross: number; pointed: PlaceId[]}
   | {skill: 'hold'; h: Hold}
   | {skill: 'aim'; taken: number; made: number}
   | {skill: 'tune'; u: Tune}
@@ -41,7 +42,7 @@ export const paceWhoOf = (a: GlassAsk): PaceWho => a.who === 'child' ? 'child' :
 export function glassStart(ask: GlassAsk, ctx: GlassCtx = {}): Glass {
   const b: Base = {ask, t: 0, last: -9, result: null}
   switch (ask.skill) {
-    case 'pace': return {...b, skill: 'pace', p: paceStart(paceWhoOf(ask)), d0: null, dPrev: 0, crossAt: [], pointed: []}
+    case 'pace': return {...b, skill: 'pace', p: paceStart(paceWhoOf(ask)), c: companionStart(ctx.from ?? {x: 0, z: 0}), d0: null, dPrev: 0, nCross: 0, pointed: []}
     case 'hold': return {...b, skill: 'hold', h: holdStart()}
     case 'aim': return {...b, skill: 'aim', taken: 0, made: 0}
     case 'tune': return {...b, skill: 'tune', u: tuneStart(0)}
@@ -53,7 +54,7 @@ export function glassStart(ask: GlassAsk, ctx: GlassCtx = {}): Glass {
 const end = (g: Glass, result: GlassResult, ev: GlassEvent[]): Glass => { ev.push({k: 'end', result}); return {...g, result} }
 
 /** where he is on a pace: the host's street, or the test's */
-export type GlassWalk = {x: number; z: number; sprinting: boolean; places: readonly {id: string; x: number; z: number; r: number}[]}
+export type GlassWalk = {x: number; z: number; sprinting: boolean; places: readonly {id: string; x: number; z: number; r: number}[]; /** the level's crossings (z of each) */ crossings?: readonly number[]}
 
 /** time passing (and, on a pace, his feet) */
 export function glassStep(g0: Glass, dt: number, walk?: GlassWalk): {g: Glass; ev: GlassEvent[]} {
@@ -63,16 +64,16 @@ export function glassStep(g0: Glass, dt: number, walk?: GlassWalk): {g: Glass; e
     const place = walk?.places.find(q => q.id === g.ask.at)
     if (!walk || !place) return {g, ev}
     const d = Math.hypot(place.x - walk.x, place.z - walk.z)
-    if (g.d0 === null) {
-      const n = Math.max(0, Math.min(GLASS.crossMax, Math.floor(d / GLASS.crossEvery)))
-      return {g: {...g, d0: d, dPrev: d, crossAt: Array.from({length: n}, (_, i) => d * (i + 1) / (n + 1))}, ev}
-    }
-    const v = (g.dPrev - d) / dt, speed = Math.abs(v) < GLASS.moving ? 0 : Math.sign(v) * (walk.sprinting ? GLASS.run : GLASS.walk)
-    const crossing = g.crossAt.some(c => Math.abs(d - c) < GLASS.crossHalf)
+    const cross = walk.crossings ?? []
+    // with nowhere said to set off from, they are at his shoulder
+    if (g.d0 === null) return {g: {...g, d0: d, dPrev: d, nCross: crossingsBetween(walk.z, place.z, cross), c: g.c.x === 0 && g.c.z === 0 ? companionStart({x: walk.x + 1, z: walk.z + 1}) : g.c}, ev}
+    // the two of them in the street: they walk his way at their own speed, and the gap is what lies between them
+    const c = companionStep(g.c, dt, walk, g.p.who, g.p.away), speed = Math.abs(g.dPrev - d) / dt < GLASS.moving ? 0 : 1
+    const crossing = crossingAt(walk.z, cross)
     const near = (g.ask.points ?? []).find(id => !g.pointed.includes(id) && walk.places.some(q => q.id === id && Math.hypot(q.x - walk.x, q.z - walk.z) < GLASS.pointNear))
-    const r = paceStep(g.p, dt, {speed, crossing, point: !!near})
+    const r = paceStep(g.p, dt, {speed, crossing, point: !!near, gap: companionGap(c, walk)})
     for (const e of r.ev) if (e.k !== 'arrived') ev.push({k: e.k, n: 'n' in e ? e.n : undefined})
-    let n: Glass = {...g, p: r.p, dPrev: d, pointed: near ? [...g.pointed, near] : g.pointed}
+    let n: Glass = {...g, p: r.p, c, dPrev: d, pointed: near ? [...g.pointed, near] : g.pointed}
     if (d < GLASS.arrive && !r.p.away) { const a = paceArrive(r.p); n = end({...n, p: a.p}, paceClean(a.p) ? 'clean' : 'part', ev) }
     return {g: n, ev}
   }
@@ -122,6 +123,8 @@ export function glassPress(g: Glass): {g: Glass; ev: GlassEvent[]} {
   }
   return {g, ev}
 }
+/** the one who walks with him, as the stage draws somebody walking (the sim's own escort shape), or null */
+export const glassEsc = (g: Glass | null): {x: number; z: number; heading: number; speed: number; lost: boolean} | null => g && g.skill === 'pace' && !g.result && g.d0 !== null ? {x: g.c.x, z: g.c.z, heading: g.c.heading, speed: g.c.speed, lost: g.p.away} : null
 /** thumb down or up (the steady hand) */
 export const glassHold = (g: Glass, down: boolean): Glass => g.skill === 'hold' && !g.result && g.h.down !== down ? {...g, h: holdSet(g.h, down)} : g
 /** a choice: the season of the shirt, or the way and then the seat */
@@ -149,14 +152,16 @@ export type GlassView = {
   skill: GlassSkill
   /** shots taken and to take, the count said aloud, corners dropped, static found */
   n: number; of: number
+  /** a pace: where they are walking to */
+  at: PlaceId
   state: 'ok' | 'lag' | 'away' | 'cross' | 'point' | 'held'
   canPress: boolean
   eye: ShirtEye | null
   trip: {ways: Way[]; way: Way | null} | null
 }
 export function glassView(g: Glass): GlassView {
-  const v: GlassView = {skill: g.skill, n: 0, of: 0, state: 'ok', canPress: true, eye: null, trip: null}
-  if (g.skill === 'pace') return {...v, state: g.p.away ? 'away' : g.p.crossing ? (g.p.hand ? 'held' : 'cross') : g.p.pointFor > 0 ? 'point' : g.p.lagging ? 'lag' : 'ok', canPress: canHand(g.p), n: g.p.held, of: g.crossAt.length}
+  const v: GlassView = {skill: g.skill, n: 0, of: 0, at: g.ask.at, state: 'ok', canPress: true, eye: null, trip: null}
+  if (g.skill === 'pace') return {...v, state: g.p.away ? 'away' : g.p.crossing ? (g.p.hand ? 'held' : 'cross') : g.p.pointFor > 0 ? 'point' : g.p.lagging ? 'lag' : 'ok', canPress: canHand(g.p), n: g.p.held, of: g.nCross}
   if (g.skill === 'hold') return {...v, n: g.h.drops, of: HOLD.maxDrops}
   if (g.skill === 'aim') return {...v, n: g.taken, of: g.ask.shots ?? GLASS.shots}
   if (g.skill === 'tune') return {...v, n: g.u.misses, of: GLASS.tuneGiveUp}
@@ -191,8 +196,8 @@ export function glassWords(v: GlassView): {title: string; hint: string; status: 
 export const glassEventWord = (e: GlassEvent): string | null => e.k === 'end' ? `hood.play.end.${e.result === 'part' ? 'part' : 'clean'}` : e.k === 'count' ? `hood.display.count.${e.n}` : e.k === 'way' ? null : `hood.play.ev.${e.k}`
 /** every key the glass can print (the words test holds them to the table) */
 export function glassKeys(): string[] {
-  const out = new Set<string>(['hood.play.leave'])
-  const base: GlassView = {skill: 'pace', n: 1, of: 3, state: 'ok', canPress: true, eye: null, trip: null}
+  const out = new Set<string>(['hood.play.leave', 'hood.play.pace.goal'])
+  const base: GlassView = {skill: 'pace', n: 1, of: 3, at: 'ground', state: 'ok', canPress: true, eye: null, trip: null}
   const views: GlassView[] = [
     ...(['ok', 'lag', 'away', 'cross', 'point', 'held'] as const).map(state => ({...base, state})),
     ...(['hold', 'aim', 'tune', 'count', 'eye'] as const).flatMap(skill => [1, 2, 3].map(n => ({...base, skill, n}))),
@@ -213,7 +218,7 @@ export type GlassThumb = {press: boolean; hold: boolean; pick: number | null; wa
 export function glassBot(g: Glass, careless = false): GlassThumb {
   const t: GlassThumb = {press: false, hold: false, pick: null, walk: null}
   if (g.result) return t
-  if (g.skill === 'pace') return careless ? {...t, walk: 'run'} : {...t, press: canHand(g.p), walk: g.p.pointFor > 0 || g.p.gap > PACE.near || (g.p.crossing && !g.p.hand && !canHand(g.p)) ? 'stop' : 'walk'}
+  if (g.skill === 'pace') return careless ? {...t, walk: 'run'} : {...t, press: canHand(g.p), walk: g.p.pointFor > 0 || g.p.gap > PACE.near * 0.7 || (g.p.crossing && !g.p.hand && !canHand(g.p)) ? 'stop' : 'walk'}
   if (g.skill === 'hold') return {...t, hold: !careless && g.h.x > 0}
   if (g.skill === 'eye') return {...t, pick: g.eye ? (careless ? (g.eye.right + 1) % g.eye.options.length : g.eye.right) : null}
   if (g.skill === 'trip') {
@@ -228,15 +233,16 @@ export function glassBot(g: Glass, careless = false): GlassThumb {
 /** a whole glass played by the test's thumb on a straight street (the unit tests; the playthrough plays it in the hood) */
 export function playBot(ask: GlassAsk, careless = false, ctx: GlassCtx = {}, dt = 1 / 60): GlassResult {
   let g = glassStart(ask, ctx)
-  const places = [{id: ask.at as string, x: 0, z: 0, r: 6}, ...(ask.points ?? []).map((id, i) => ({id: id as string, x: 10, z: 60 + i * 60, r: 6}))]
+  const places = [{id: ask.at as string, x: 0, z: 0, r: 6}, ...(ask.points ?? []).map((id, i) => ({id: id as string, x: 10, z: 75 + i * 50, r: 6}))], crossings = [150, 100, 50]
   let z = 200
+  if (g.skill === 'pace') g = {...g, c: companionStart(ctx.from ?? {x: 1, z: 201})}
   for (let t = 0; t < 240 && !g.result; t += dt) {
     const b = glassBot(g, careless)
     if (b.pick !== null) { g = glassPick(g, b.pick).g; continue }
     if (b.press) g = glassPress(g).g
     g = glassHold(g, b.hold)
     if (g.skill === 'pace' && g.d0 !== null) z = Math.max(0, z - (b.walk === 'run' ? 6 : b.walk === 'walk' ? 3 : 0) * dt)
-    g = glassStep(g, dt, {x: 0, z, sprinting: b.walk === 'run', places}).g
+    g = glassStep(g, dt, {x: 0, z, sprinting: b.walk === 'run', places, crossings}).g
   }
   return g.result ?? glassLeave(g)
 }

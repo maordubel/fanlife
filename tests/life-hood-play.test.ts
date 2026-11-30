@@ -8,7 +8,8 @@ import {HOLD, holdClean, holdGust, holdProgress, holdSet, holdStart, holdStep, t
 import {MISSIONS, STORY_WORDS} from '@/lib/life/hood/story'
 import {CHALLENGES, CLEAN, PLAY_CLEAN, PLAY_PART, SLIP, clockOf, playWord} from '@/lib/life/hood/story/challenge/table'
 import type {PlayAsk} from '@/lib/life/hood/story/challenge/run'
-import {glassBar, glassHold, glassLeave, glassMeter, glassPick, glassPress, glassSig, glassStart, glassStep, glassView, glassKeys, playBot, tripClean} from '@/lib/life/hood/playGlass'
+import {COMPANION, carry, carryHome, carryTo, companionGap, companionSpeed, companionStart, companionStep, crossingAt, crossingsBetween} from '@/lib/life/hood/companion'
+import {glassEsc, glassBar, glassHold, glassLeave, glassMeter, glassPick, glassPress, glassSig, glassStart, glassStep, glassView, glassKeys, playBot, tripClean} from '@/lib/life/hood/playGlass'
 import type {ShirtEye} from '@/lib/life/hood/shirtEye'
 import {HOOD_WORDS} from '@/lib/life/hood/words'
 
@@ -165,5 +166,54 @@ describe('the table hosts them', () => {
   })
   it('every main mission still keeps two ways that are always open', () => {
     for (const m of MISSIONS) if (m.kind === 'main') expect(m.approaches.filter(a => !a.needs).length, m.id).toBeGreaterThanOrEqual(2)
+  })
+})
+
+describe('the one who walks with him (companion.ts)', () => {
+  const me = (z: number, sprinting = false) => ({x: 0, z, sprinting})
+  it('walks his way at their own speed: beside him when he walks, behind when he runs, arriving when he waits', () => {
+    let c = companionStart({x: 1, z: 1}), z = 0
+    for (let t = 0; t < 10; t += DT) { z -= 3 * DT; c = companionStep(c, DT, me(z), 'dad') }
+    expect(c.vWalk).toBeCloseTo(3, 1); expect(companionSpeed(c, 'dad')).toBeCloseTo(3 * COMPANION.k.dad, 1)
+    expect(companionGap(c, {x: 0, z})).toBeLessThan(2.2); expect(c.speed).toBeGreaterThan(2); expect(c.z).toBeLessThan(-20)
+    // he runs: the gap opens behind him, along the street he ran
+    for (let t = 0; t < 5; t += DT) { z -= 6 * DT; c = companionStep(c, DT, me(z, true), 'dad') }
+    const open = companionGap(c, {x: 0, z}); expect(open).toBeGreaterThan(6); expect(c.vWalk).toBeLessThan(3.2)
+    // he waits: they arrive, and stop a step off his shoulder
+    for (let t = 0; t < 12; t += DT) c = companionStep(c, DT, me(z), 'dad')
+    expect(companionGap(c, {x: 0, z})).toBeLessThan(0.01); expect(c.speed).toBe(0)
+    expect(Math.hypot(c.x, c.z - z)).toBeCloseTo(COMPANION.side, 1)
+  })
+  it('somebody old is slower, and once lost they stand where they are until he is back', () => {
+    let a = companionStart({x: 1, z: 1}), b = companionStart({x: 1, z: 1}), z = 0
+    for (let t = 0; t < 20; t += DT) { z -= 3 * DT; a = companionStep(a, DT, me(z), 'dad'); b = companionStep(b, DT, me(z), 'old') }
+    expect(companionGap(b, {x: 0, z})).toBeGreaterThan(companionGap(a, {x: 0, z}) + 5)
+    const held = companionStep(b, DT, me(z), 'old', true); expect(held.x).toBe(b.x); expect(held.z).toBe(b.z); expect(held.speed).toBe(0)
+  })
+  it('follows the corner he turned, never through it', () => {
+    let c = companionStart({x: 0, z: 1.5}), x = 0, z = 0
+    for (let t = 0; t < 8; t += DT) { z -= 3 * DT; c = companionStep(c, DT, {x, z, sprinting: false}, 'child') }
+    for (let t = 0; t < 8; t += DT) { x += 3 * DT; c = companionStep(c, DT, {x, z, sprinting: false}, 'child') }
+    // every place they have been is on one of the two legs he walked
+    expect(Math.min(Math.abs(c.x), Math.abs(c.z - z))).toBeLessThan(0.6)
+  })
+  it('a crossing is the level’s own, and the hood’s person is taken along and put back', () => {
+    expect(crossingAt(-60, [-62, -134])).toBe(true); expect(crossingAt(-90, [-62, -134])).toBe(false)
+    expect(crossingsBetween(0, -300, [-62, -134, -212])).toBe(3); expect(crossingsBetween(-100, -300, [-62, -134, -212])).toBe(2)
+    const people = [{id: 'dad', x: 4, z: 5}, {id: 'mate', x: 9, z: 9}], standers = [{x: 4, z: 5}, {x: 9, z: 9}]
+    const k = carry('dad', people, standers)!
+    carryTo(k, 1, -40); expect(people[0]).toMatchObject({x: 1, z: -40}); expect(standers[0]).toEqual({x: 1, z: -40}); expect(standers[1]).toEqual({x: 9, z: 9})
+    carryHome(k); expect(people[0]).toMatchObject({x: 4, z: 5}); expect(standers[0]).toEqual({x: 4, z: 5})
+    expect(carry('child', people, standers)).toBeNull()
+  })
+  it('on the glass the gap is the distance between the two of them, and the stage is told where they are', () => {
+    let g = glassStart({skill: 'pace', at: 'ground', who: 'dad'}, {from: {x: 1, z: 201}})
+    const places = [{id: 'ground', x: 0, z: 0, r: 6}], crossings = [150, 100, 50]
+    let z = 200
+    for (let t = 0; t < 6; t += DT) { z -= 6 * DT; g = glassStep(g, DT, {x: 0, z, sprinting: t > 1, places, crossings}).g }
+    const e = glassEsc(g)!
+    expect(g.skill === 'pace' && g.p.gap).toBeCloseTo(Math.hypot(e.x, e.z - z) - COMPANION.side, 1)
+    expect(g.skill === 'pace' && g.nCross).toBe(3); expect(glassView(g).at).toBe('ground')
+    expect(glassEsc(glassStart({skill: 'hold', at: 'pitch'}))).toBeNull()
   })
 })

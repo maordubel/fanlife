@@ -171,8 +171,8 @@ export function playthrough(o: PlaythroughOpts): FeelReport {
     sim += STEP
     const d = Math.hypot(run.sim.x - x0, run.sim.z - z0); walked += d; sinceBeat += d; if (at.cur) at.cur.walked += d
     if (fs) { const n = feelStep(fs, {run, sl, play, ev}); play = n.play; for (const x of n.notes) { notes.push(x); beat(x.k, x.what) } if (n.talk) openTalk(n.talk)
-      if (n.ask && fs.ch) { const ps = play.state; glass = glassStart(n.ask, {eye: shirtEye({things: o.club.things, born: o.born ?? null, age: ps.age, week: ps.week, flags: {}}), bonds: ps.bonds, money: ps.money}); beat('challenge', `play.${n.ask.skill}.open`); if (glass.result) glassEv([{k: 'end', result: glass.result}]) }
-      if (glass) { const r = glassStep(glass, STEP, {x: run.sim.x, z: run.sim.z, sprinting: run.sim.sprinting, places: run.level.hood!.places}); glass = r.g; glassEv(r.ev) } }
+      if (n.ask && fs.ch) { const ps = play.state; glass = glassStart(n.ask, {from: run.level.hood!.people.find(q => q.id === n.ask!.who), eye: shirtEye({things: o.club.things, born: o.born ?? null, age: ps.age, week: ps.week, flags: {}}), bonds: ps.bonds, money: ps.money}); beat('challenge', `play.${n.ask.skill}.open`); if (glass.result) glassEv([{k: 'end', result: glass.result}]) }
+      if (glass) { const r = glassStep(glass, STEP, {x: run.sim.x, z: run.sim.z, sprinting: run.sim.sprinting, places: run.level.hood!.places, crossings: run.level.crossings}); glass = r.g; glassEv(r.ev) } }
     for (const e of ev) {
       if (e.k === 'say' && !play.plan && e.who === target && run.sim.t - saidAt > 0.5) {
         saidAt = run.sim.t

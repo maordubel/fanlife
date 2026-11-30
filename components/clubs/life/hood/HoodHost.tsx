@@ -66,8 +66,9 @@ import {NotebookScreen} from './NotebookScreen'
 import {NoteCard} from './NoteCard'
 import {ShirtEyeCard} from './ShirtEyeCard'
 import {PlayGlass} from './PlayGlass'
-import {glassBar, glassEventWord, glassHold, glassLeave, glassMeter, glassPick, glassPress, glassSig, glassStart, glassStep, glassView, type Glass, type GlassEvent, type GlassView} from '@/lib/life/hood/playGlass'
+import {glassBar, glassEsc, glassEventWord, glassHold, glassLeave, glassMeter, glassPick, glassPress, glassSig, glassStart, glassStep, glassView, type Glass, type GlassEvent, type GlassView} from '@/lib/life/hood/playGlass'
 import {canHand} from '@/lib/life/hood/pace'
+import {carry, carryHome, carryTo, type Carrier} from '@/lib/life/hood/companion'
 import {playDone} from '@/lib/life/hood/story/challenge/run'
 import {EYE_RIGHT, eyeFlag, shirtEye} from '@/lib/life/hood/shirtEye'
 import {seasonLabel} from '@/lib/life/hood/album'
@@ -151,6 +152,17 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   // the component hears only of a new view, and what moves every frame is written straight onto its element
   const pgRef = useRef<Glass | null>(null), pgEl = useRef<HTMLDivElement | null>(null), pgSig = useRef(''), pgHold = useRef(false), [pgView, setPgView] = useState<GlassView | null>(null)
   const pgApply = useRef<(r: {g: Glass; ev: GlassEvent[]}) => void>(() => {})
+  // the one who walks a PACE with him (companion.ts): the hood's own person is taken along and put back home after;
+  // somebody the street has no person for (his little one) is the sim's escort, which the stage already draws walking
+  const pgCarry = useRef<{c: Carrier | null; sim: {esc: unknown}} | null>(null)
+  const pgWalk = useRef<(run: {sim: {esc: unknown}; level: {hood?: {people: {id: string; x: number; z: number}[]} | null; standers: {x: number; z: number}[]}}) => void>(() => {})
+  pgWalk.current = run => {
+    const g = pgRef.current, e = glassEsc(g)
+    if (!e || !g) { const k = pgCarry.current; if (k) { if (k.c) carryHome(k.c); k.sim.esc = null; pgCarry.current = null } return }
+    if (!pgCarry.current) pgCarry.current = {c: carry(g.ask.who ?? '', run.level.hood?.people ?? [], run.level.standers), sim: run.sim}
+    const k = pgCarry.current
+    if (k.c) carryTo(k.c, e.x, e.z); else run.sim.esc = e
+  }
   pgApply.current = r => {
     pgRef.current = r.g
     for (const e of r.ev) {
@@ -822,10 +834,11 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
             if (fe.play !== playRef.current) setPlay(fe.play)
             if (fe.notes.length) showNotes(fe.notes)
             // a way that is played opens its glass (playGlass.ts); from here the glass answers for it, never the host
-            if (fe.ask) { const ps = playRef.current.state, g = glassStart(fe.ask, {eye: fe.ask.skill === 'eye' ? shirtEye({things: club.things, born: club.born, age: ps.age, week: ps.week, flags: {}}) : null, bonds: ps.bonds, money: ps.money})
+            if (fe.ask) { const ps = playRef.current.state, g = glassStart(fe.ask, {from: run.level.hood!.people.find(q => q.id === fe.ask!.who), eye: fe.ask.skill === 'eye' ? shirtEye({things: club.things, born: club.born, age: ps.age, week: ps.week, flags: {}}) : null, bonds: ps.bonds, money: ps.money})
               pgApply.current({g, ev: g.result ? [{k: 'end', result: g.result}] : []}) }
             if (pgRef.current) { if (!feelRef.current.ch) pgRef.current = null
-              else pgApply.current(glassStep(glassHold(pgRef.current, pgHold.current || !!keys.current.Space || !!keys.current.KeyE), STEP, {x: run.sim.x, z: run.sim.z, sprinting: run.sim.sprinting, places: run.level.hood!.places})) }
+              else pgApply.current(glassStep(glassHold(pgRef.current, pgHold.current || !!keys.current.Space || !!keys.current.KeyE), STEP, {x: run.sim.x, z: run.sim.z, sprinting: run.sim.sprinting, places: run.level.hood!.places, crossings: run.level.crossings})) }
+            pgWalk.current(run)
             if (fe.talk) { openScript(fe.talk); acc = 0; break }
           }
           acc -= STEP; n++
@@ -992,6 +1005,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
           if (el) { if (aim === null) { if (!el.hidden) { el.hidden = true; setShoot(false) } } else { if (el.hidden) { el.hidden = false; if (ba !== null) setShoot(true) } el.style.setProperty('--aim', aim.toFixed(3)); el.style.setProperty('--zone', String(zone)); el.dataset.in = Math.abs(aim) < zone ? 'true' : 'false' } } }
         // the play glass: what moves is written onto its element, and the component hears only of a new view
         { const pg = pgRef.current, el = pgEl.current, sig = pg ? glassSig(pg) : ''
+          if (!pg && pgCarry.current) pgWalk.current(run)
           if (pg && el) { const m = glassMeter(pg); el.style.setProperty('--m', m.m.toFixed(3)); el.style.setProperty('--p', m.p.toFixed(3)); el.dataset.ok = m.ok ? 'true' : 'false' }
           if (sig !== pgSig.current) { pgSig.current = sig; setPgView(pg ? glassView(pg) : null) } }
         if ((np ?? '') !== ph) { ph = np ?? ''; setNearId(np) }
@@ -1120,7 +1134,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   const kicker = active ? (openNight ? nightLine(openNight) : w('story.active.kicker', {title: w(job!.titleKey), n: String(objIx - job!.from + 1), m: String(job!.steps)}))
     : focus ? w('story.next.kicker', {stage: stageWord, n: String(play.state.age), day: w(`story.day.${play.state.day}`)}) : waypoint ? w('hood.hud.waypoint') : w('hood.kicker')
   // (a quest starts by his own act: after the first chapter nobody is put on the glass for him; he has only heard about them)
-  const objective = active ? w(stepKey!) : tracked ? w('story.next.life', {who: names[focus!.giver] ?? w(`hood.who.${focus!.giver}`)}) : waypoint ? wayName : book.heard.length ? w('hood.free.heard', {n: String(book.heard.length)}) : w('hood.free')
+  const objective = active ? (pgView?.skill === 'pace' ? w('hood.play.pace.goal', {place: w(`hood.place.${pgView.at}`)}) : w(stepKey!)) : tracked ? w('story.next.life', {who: names[focus!.giver] ?? w(`hood.who.${focus!.giver}`)}) : waypoint ? wayName : book.heard.length ? w('hood.free.heard', {n: String(book.heard.length)}) : w('hood.free')
   const nearPerson = nearId ? w('hood.hud.talk.to', {name: names[nearId] ?? ''}) : null
   const nearUse = useAt === 'bread' ? w('hood.bread.use') : useAt === 'camera' ? w(shooting ? 'hood.frame.press' : 'hood.frame.use') : useAt === 'display' ? w(lifting ? 'hood.display.press' : 'hood.display.use') : useAt === 'scene' && sceneNow === 'the-eye' ? w('hood.eye.see') : useAt === 'scene' && sceneNow === 'the-list' ? w('hood.trip.see') : useAt === 'chant' ? w(chanting ? 'hood.chant.keep' : 'hood.chant.use') : useAt === 'ball' ? w('hood.threshold.pass') : useAt === 'scene' ? (sceneNow ? w(`hood.scene.${sceneNow}.see`) : null) : useAt === 'court' ? w(gameOn ? 'hood.court.shoot' : 'hood.court.use') : useAt === 'desk' || useAt === 'swap' || useAt === 'bell' ? w(`hood.school.use.${useAt}`) : useAt ? w(useAt === 'table' && !morningAfter({age: play.state.age, done: play.state.done, nights, flags: play.state.flags}) ? (captionFor({age: play.state.age, done: play.state.done, nights, flags: play.state.flags}) ? 'hood.home.use.caption' : 'hood.home.use.table.none') : useAt === 'radio' && tuning ? 'hood.home.use.tune' : `hood.home.use.${useAt}`) : null
   const placeName = place ? w(`hood.place.${place}`) : null
@@ -1233,7 +1247,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       {/* the documentary's slate: where, when, and that it happened */}
       {slate && screen === 'playing' && <p className={css.lgSlate} key={slate.id} role="status" data-life="hood-slate"><b>{slate.place}</b><span>{slate.when}</span><i>{w('hood.true')}</i></p>}
       <Hud
-        opening={openingShows({since: openAt.current, now: openAt.current === null ? 0 : performance.now(), live: false, screen})} w={w} refs={hud} hidden={screen !== 'playing'} touch={touch} cam={cam} sprintOn={sprintOn} ghost={coach && ghost} onCoachOk={() => setCoach(false)}
+        opening={openingShows({since: openAt.current, now: openAt.current === null ? 0 : performance.now(), live: false, screen})} w={w} refs={hud} hidden={screen !== 'playing'} touch={touch} cam={cam} sprintOn={sprintOn} ghost={coach && ghost && !pgView} onCoachOk={() => setCoach(false)}
         kicker={kicker} objective={objective} free={!active} hasTarget={!!hudTarget(run, waypoint, tracked ? focus!.giver : null)} onNotebook={() => go({t: 'open', to: 'notebook'})}
         place={placeName} banner={banner} near={kick ? w(shoot ? 'hood.hud.shoot' : 'hood.hud.kick') : nearPerson ?? nearUse ?? (feelHudV?.find && run.level.searches.some((q, i) => q.for === run.sim.step && !run.sim.searched[i] && Math.hypot(q.x - run.sim.x, q.z - run.sim.z) < 1.15) ? w('feel.find.search') : null)} cash={play.state.money} stickAt={stickAt}
         onMap={() => go({t: 'open', to: 'map'})} onPause={() => { persist(); go({t: 'open', to: 'pause'}) }} onBag={() => go({t: 'open', to: 'bag'})} onCam={() => setCam(c => c === 'chase' ? 'eyes' : 'chase')}

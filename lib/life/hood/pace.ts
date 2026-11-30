@@ -49,11 +49,11 @@ export const canHand = (p: Pace): boolean => !p.over && p.crossing && !p.hand &&
  * One step of the walk. `speed` is his speed ALONG the way (forward is positive, walking back negative); `crossing`
  * says he is in a crossing this step; `point` that they pointed at something this step (once a place).
  */
-export function paceStep(p: Pace, dt: number, o: {speed: number; crossing?: boolean; point?: boolean}): {p: Pace; ev: PaceEvent[]} {
+export function paceStep(p: Pace, dt: number, o: {speed: number; crossing?: boolean; point?: boolean; /** the gap as measured between the two of them in the street (`companion.ts`), instead of the one worked out from his speed */ gap?: number}): {p: Pace; ev: PaceEvent[]} {
   const ev: PaceEvent[] = []; if (p.over) return {p, ev}
   const n: Pace = {...p, t: p.t + dt}
   // the gap: they walk their own speed until they have stopped; then only his feet change it
-  n.gap = Math.max(0, p.gap + (o.speed - (p.away ? 0 : PACE_SPEED[p.who])) * dt)
+  n.gap = o.gap ?? Math.max(0, p.gap + (o.speed - (p.away ? 0 : PACE_SPEED[p.who])) * dt)
   if (p.away) { if (n.gap < PACE.near) { n.away = false; n.lagFor = 0; n.lagging = false; ev.push({k: 'found'}) } }
   else if (n.gap > PACE.lost) { n.away = true; n.lost = p.lost + 1; ev.push({k: 'lost', n: n.lost}) }
   else if (n.gap > PACE.far) { n.lagFor = p.lagFor + dt; if (!p.lagging && n.lagFor >= PACE.grace) { n.lagging = true; ev.push({k: 'lag'}) } }

@@ -119,9 +119,18 @@ export function tickChallenge(ch: ChallengeRun, run: HoodRun, events: readonly {
   let play: PlayAsk | null = null
   if (c.kind === 'play' && !ch.asked) {
     const place = level.hood!.places.find(q => q.id === c.at)!
-    if (c.skill === 'pace' || Math.hypot(place.x - sim.x, place.z - sim.z) < Math.min(place.r, 6)) { ch.asked = true; play = c }
+    // (a pace sets off once he has spoken to the one he walks with, if this way has him speak to them first)
+    if (c.skill === 'pace' ? sim.step > paceAfter(level, c.who) : Math.hypot(place.x - sim.x, place.z - sim.z) < Math.min(place.r, 6)) { ch.asked = true; play = c }
   }
   return {notes, talk, play}
+}
+/** the last step of the open job that is a talk with `who` (−1: none; the walk sets off at once) */
+export function paceAfter(level: Level, who: string | undefined): number {
+  const p = level.hood!.people.find(q => q.id === who), j = level.hood!.jobs[0]!
+  let last = -1
+  // (the job's own last step is where every way converges: a talk there is the end of the walk, never its start)
+  if (p) for (let s = j.from; s < j.from + j.steps - 1; s++) { const st = level.steps[s]!; if (st.kind === 'talk' && Math.hypot(st.x - p.x, st.z - p.z) < 0.01) last = s }
+  return last
 }
 /** the host played it (or had nothing to play it with: `skipped`); said once, the first answer stands */
 export function playDone(ch: ChallengeRun, r: PlayResult): void { if (ch.c.kind === 'play' && ch.played === null) ch.played = r }

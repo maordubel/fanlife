@@ -796,7 +796,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     const sign = new THREE.Mesh(keep(new THREE.PlaneGeometry(0.9, 0.6)), keep(new THREE.MeshBasicMaterial({map: signTex('P', '#2c4d8a', '#f3efe6', 128, 96), toneMapped: false}))); sign.position.set(level.half + 4.9, 2.5, st.z - 1.94); scene.add(sign)
   }
   // who walks with you, and the ones who fall in behind the banner
-  const escFig = level.escort ? lookFig(level.escort.look, {child: level.escort.who === 'child', scale: level.escort.who === 'child' ? 0.74 : undefined}) : null
+  let escFig = level.escort ? lookFig(level.escort.look, {child: level.escort.who === 'child', scale: level.escort.who === 'child' ? 0.74 : undefined}) : null
   if (escFig) { escFig.visible = false; scene.add(escFig) }
   const marchers: THREE.Group[] = []
   const groupSteps = level.steps.filter(x => x.group > 0)
@@ -1198,6 +1198,9 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
       b.lid.position.y = 0.98 + (hit < 0.4 ? Math.sin(hit * 40) * 0.05 : 0); b.lid.rotation.z = hit < 0.6 ? Math.sin(hit * 30) * 0.2 : 0
       b.wave.scale.setScalar(1 + k * 9); ;(b.wave.material as THREE.MeshBasicMaterial).opacity = hit < 1.2 ? (1 - k) * 0.6 : 0
     })
+    // the hood has no escort of its own: the one who walks a PACE with him and is nobody of the street (his own little
+    // one) is given a body the first time the sim holds one (the same child figure an escort is)
+    if (!escFig && sim.esc && level.hood) { escFig = lookFig(rlook({kit: true, cap: false, beard: false}), {child: true, scale: 0.74}); scene.add(escFig) }
     if (escFig) {
       const e = sim.esc
       escFig.visible = !!e && !(view.cam === 'eyes' && !view.ending && e && Math.hypot(e.x - sim.x, e.z - sim.z) < 0.6)
