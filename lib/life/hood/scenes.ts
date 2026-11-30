@@ -67,6 +67,13 @@ export const ECHOES: readonly Echo[] = [
   {id: 'pale-square', flag: sceneFlag('the-face'), is: 'down', from: 30, at: 'room'},
   {id: 'folded-cloth', flag: sceneFlag('almost'), is: 'help-fold', from: 32, at: 'corner'},
   {id: 'kept-the-end', flag: 'longway', is: 'walk', from: 13, at: 'barrier'},
+  {id: 'his-hand-again', flag: sceneFlag('the-drawer'), is: 'ask', from: 12, at: 'living'},
+  {id: 'a-note-at-yours', flag: sceneFlag('the-day-after'), is: 'a-drawing', from: 13, at: 'hall'},
+  {id: 'a-night-of-watching', flag: sceneFlag('first-money'), is: 'the-meal', from: 25, at: 'corner'},
+  {id: 'lent-and-back', flag: sceneFlag('the-shelf'), is: 'lend-it', from: 37, at: 'corner'},
+  {id: 'next-doors-shelf', flag: sceneFlag('the-last-box'), is: 'next-door', from: 29, at: 'hall'},
+  {id: 'he-can-see', flag: sceneFlag('not-kept'), is: 'sightline', from: 44, at: 'barrier'},
+  {id: 'a-ticket-back', flag: 'paper-to-mate', is: 'yes', from: 12, at: 'kiosk'},
 ]
 export const echoFlag = (id: string) => `echo:${id}`
 /** the echo that comes back to him here, now (never while a chapter is open, never twice), or null */
