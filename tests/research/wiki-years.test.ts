@@ -15,3 +15,12 @@ describe('years from a footballer infobox',()=>{
   expect(readInfobox(page('| years1 = 1999–03 | clubs1 = Testers FC\n| years2 = 2004–2006 | clubs2 = Testers FC B'),club)).toEqual({from:1999,to:2003})
  })
 })
+
+describe('a search result is the man only when its title carries his name',()=>{
+ it('matches by family name in either order and either script, never a stranger',async()=>{
+  const {sameMan}=await import('@/scripts/research/wiki-years')
+  expect(sameMan('Vasilis Siokos',['Vasilis Siokos','Σιώκος Βασίλης'])).toBe(true)
+  expect(sameMan('Βασίλης Σιώκος',['Vasilis Siokos','Σιώκος Βασίλης'])).toBe(true)
+  expect(sameMan('Olympiacos F.C.',['Vasilis Siokos'])).toBe(false)
+ })
+})
