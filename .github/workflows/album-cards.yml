@@ -62,7 +62,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        club: [aek-athens, al-ahly, celtic, hapoel-petah-tikva, hapoel-tel-aviv, olympiacos, panathinaikos, raja-casablanca, st-pauli, wydad-casablanca, zrinjski-mostar]
+        club: [aek-athens, al-ahly, atalanta, celtic, hapoel-petah-tikva, hapoel-tel-aviv, maccabi-haifa, olympiacos, panathinaikos, raja-casablanca, st-pauli, wydad-casablanca, zrinjski-mostar]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -81,6 +81,8 @@ jobs:
         run: |
           mkdir -p .review
           python scripts/album/cards.py --pack "$RUNNER_TEMP/pack" --club ${{ matrix.club }} --fragment "fragment-${{ matrix.club }}.json" --sheet ".review/${{ matrix.club }}.jpg"
+          # the repository's own face pack (Football Manager cut-outs matched on FMRef, the owner's archive photographs)
+          python scripts/album/cards.py --pack content/manual/face-pack --club ${{ matrix.club }} --fragment "fragment-zz-faces-${{ matrix.club }}.json" --sheet ".review/${{ matrix.club }}-faces.jpg"
       - uses: actions/upload-artifact@v4
         with:
           name: out-${{ matrix.club }}
@@ -88,7 +90,8 @@ jobs:
             public/album/stickers/${{ matrix.club }}
             public/album/roster/${{ matrix.club }}
             fragment-${{ matrix.club }}.json
-            .review/${{ matrix.club }}.jpg
+            fragment-zz-faces-${{ matrix.club }}.json
+            .review/${{ matrix.club }}*.jpg
           retention-days: 3
   merge:
     needs: press
@@ -106,7 +109,7 @@ jobs:
           from pathlib import Path
           led = json.loads(Path('content/generated/album-stickers.json').read_text())
           roster = {'note': 'THE ALBUM roster set: every player of the owner’s card pack outside edition one, his card face on his club’s measured shirt. Written by scripts/album/cards.py.', 'stickers': {}, 'failed': []}
-          for f in sorted(glob.glob('fragment-*.json')):
+          for f in sorted(glob.glob('fragment-*.json'), key=lambda f: ('zz-faces' in f, f)):   # the face pack lands last
               fr = json.loads(Path(f).read_text())
               for k, v in fr['edition'].items():
                   led['stickers'][k] = {**led['stickers'].get(k, {}), **v}
