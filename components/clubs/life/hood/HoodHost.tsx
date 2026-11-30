@@ -56,7 +56,8 @@ import {Film, type FilmGlass} from './Film'
 import {Cupboard} from './Cupboard'
 import {Slip} from './Slip'
 import {echoFor, momentOf, MOMENTS} from '@/lib/life/hood/story/moments'
-import {loadKitWear, wornYear, type KitWear} from '@/lib/life/hood/kitWear'
+import {kitCard, loadKitWear, type KitWear} from '@/lib/life/hood/kitWear'
+import {chooseShirt, luckyLine, outcomeOf, recordNight, retireShirt, setLucky, wardrobe, wearAgain, type WardState, type WardrobeView} from '@/lib/life/hood/wardrobe'
 import {cardFound, cardsHeld, kitOfYear, yearOf, type CardThing} from '@/lib/life/hood/things'
 import {afterFind, afterSwapDouble, albumPages, doubleOf, doublesOf, findsOf, isDouble, madeWhole, pageNow, pageOfCard} from '@/lib/life/hood/album'
 import {AlbumScreen} from './AlbumScreen'
@@ -151,6 +152,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   const soundRef = useRef<LifeSound | null>(null), soundOn = useRef(true)
   // THE ALBUM's stickers found in the street (things.ts): kept with the life, shown in the kit bag
   // the cupboard's rail (kit years bought), the last slip's day, and the film that is playing (film.ts)
+  const wardRef = useRef<{view: WardrobeView; state: WardState} | null>(null)
   const shirtsRef = useRef<number[]>([]), [shirts, setShirts] = useState<number[]>([]), slipRef = useRef<string | null>(null)
   const filmRef = useRef<{id: FilmId; t: number; world: FilmWorld; shot: number; cues: {at: number; cue: string}[]; frame: FilmFrame | null} | null>(null), [glass, setGlass] = useState<FilmGlass | null>(null), afterFilm = useRef<(() => void) | null>(null)
   const coldRef = useRef({t: 0, shot: -1})
@@ -503,6 +505,12 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       for (const i of sl.free) run.sim.got[i] = false
       setPlay(fin.play); setJobState(run.job); setObjIx(-1)
       const night = fin.mission.kind === 'main' ? nightOf(fin.mission.id) : null
+      // the night joins the worn shirt's record only when he has lived it (the spoiler gate); the lucky one is spoken of
+      { const wr = wardRef.current, ps = fin.play.state, oc = outcomeOf(night?.match)
+        if (wr && night && oc) { const lived = knows({mission: fin.mission.id, day: ps.day, done: ps.done, open: null}) === 'result'
+          const flags = recordNight(ps.flags, {year: wr.view.worn, mission: fin.mission.id, outcome: oc, lived})
+          if (flags !== ps.flags) { const next = {...fin.play, state: {...ps, flags}}; setPlay(next); window.setTimeout(persist, 0)
+            const key = luckyLine(wr.view, {when: 'after', outcome: oc}); if (key) window.setTimeout(() => showBanner('minor', hoodWord(key)), 2200) } } }
       const list = beatsAfter({mission: fin.mission, approach: fin.approach, events: fin.events, delta: fin.delta, state: fin.play.state, night, canWatch: !!(night && watchForNight(club.id, night))})
       persist()
       if (fin.mission.kind === 'standing') showBanner('minor', w(`story.m.${fin.mission.id}.title`), w(`story.m.${fin.mission.id}.aftermath`))
@@ -790,7 +798,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       // kick-off: the first time he reaches the barrier on a matchday (once a matchday; the flag is the day)
       { const sp = level.hood?.stand, ps = playRef.current.state, key = `w${ps.week}d${ps.day}`
         if (sp && fno % 10 === 0 && scr === 'playing' && ps.day === 6 && ps.flags['stand:kick-off'] !== key && atBarrier(sp, sim.x, sim.z)) {
-          setPlay({...playRef.current, state: {...ps, flags: {...ps.flags, 'stand:kick-off': key}}}); kicked.current = sim.t; playFilm('kick-off', null)
+          setPlay({...playRef.current, state: {...ps, flags: {...ps.flags, 'stand:kick-off': key}}}); kicked.current = sim.t; { const lk = wardRef.current ? luckyLine(wardRef.current.view, {when: 'turn'}) : null; if (lk) window.setTimeout(() => showBanner('minor', hoodWord(lk)), 600) } playFilm('kick-off', null)
           // the live match starts here (liveMatch.ts): every goal the archive records, ours and theirs, falls on its clock
           // late (matchday.ts): deep into the evening some of it has already happened; the man beside him tells him, after the film
           const tn = tonight(), lt = tn ? isLate({open: tn.of, day: ps.day, clock: clockRef.current, nights, flags: ps.flags}) : null, L = tn ? liveFor(tn) : null
@@ -1092,10 +1100,15 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   }
   // the first shirt is the one the club wore the season he was seven (the kit archive's own studio-cut SVG)
   const shirt = kitOfYear(club.things, yearOf(club.born, 7))
-  shirtRef.current = shirt?.src ?? null
+  shirtRef.current = kitCard(club.things, yearOf(club.born, 7))
   // the season he WEARS (kitWear.ts): the first shirt until a chapter gives him another (the window's new season, a bought one)
-  const wornY = wornYear({born: club.born, age: play.state.age, hasShirt: play.state.keeps.includes('shirt'), bought: shirts, windowDone: !!play.state.flags[sceneFlag('the-window-shirt')]})
+  const wardState = {born: club.born, age: play.state.age, keeps: play.state.keeps, flags: play.state.flags, bonds: play.state.bonds, bought: shirts}
+  const ward = wardrobe(club.things, wardState), wornY = ward.worn
+  wardRef.current = {view: ward, state: wardState}
   const [filmStill, setFilmStill] = useState(false)
+  /** the wardrobe's four hands: put on, lucky, the Box, wear again (flags only, saved with the life: wardrobe.ts) */
+  const wardDo = (f: (st: WardState) => Record<string, string | number | boolean> | Readonly<Record<string, string | number | boolean>>) => { const r = wardRef.current; if (!r) return
+    setPlay({...playRef.current, state: {...playRef.current.state, flags: {...f(r.state)}}}); window.setTimeout(persist, 0) }
   const [wearK, setWearK] = useState<KitWear | null>(null)
   useEffect(() => { let on = true; if (wornY === null) { setWearK(null); return }
     void loadKitWear(club.things, wornY, {main: club.skin.p, second: club.skin.s}).then(k => { if (on) setWearK(k) }); return () => { on = false } }, [wornY, club.things, club.skin.p, club.skin.s])
@@ -1253,7 +1266,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       {beat && beat.k !== 'watch' && !(beat.k === 'aftermath' && noteNow) && !(beat.k === 'stage-end' && beat.stage === 'adult' && wayHomeNow(play.state.flags)) && cardOf(beat) && <StoryCard key={`${beat.k}-${beats.length}`} view={cardOf(beat)!} onGo={nextBeat} reduced={reducedEff} />}
       {matchMin !== null && screen === 'playing' && <div className={css.lgGlass + ' ' + css.lgMatchClock} role="status" data-life="hood-match-clock">{w('hood.md.clock', {minute: String(matchMin)})}</div>}
       {screen === 'film' && glass && <Film w={w} still={filmStill} scarf={{p: club.skin.p, s: club.skin.s}} glass={glass} shirt={shirt ? {src: shirt.src, season: shirt.season} : null} crest={club.things?.crest ?? null} night={filmNight} goal={filmGoal} onSkip={endFilm} />}
-      {screen === 'cupboard' && <Cupboard w={w} c={cup} crest={club.things?.crest ?? null} art={id => workerProp(`keep:${id}`)} links={{album: '/album', kits: `${clubHref}/kit-archive`, archive: `${clubHref}/history`}} onBuy={onBuy} onFilm={id => playFilm(id, null)} onClose={() => go({t: 'back'})} onTab={to => go({t: 'open', to})} />}
+      {screen === 'cupboard' && <Cupboard w={w} c={cup} crest={club.things?.crest ?? null} art={id => workerProp(`keep:${id}`)} links={{album: '/album', kits: `${clubHref}/kit-archive`, archive: `${clubHref}/history`}} onBuy={onBuy} onFilm={id => playFilm(id, null)} onClose={() => go({t: 'back'})} onTab={to => go({t: 'open', to})} ward={ward} onWear={y => wardDo(st => chooseShirt(club.things, st, y))} onLucky={y => wardDo(st => setLucky(club.things, st, y))} onRetire={y => wardDo(st => retireShirt(club.things, st, y))} onAgain={y => wardDo(st => wearAgain(st, y))} />}
       {screen === 'slip' && slipFrozen.current.length > 0 && <Slip w={w} slip={slipFrozen.current} triviaHref={`${clubHref}/play`} onPaid={onSlipPaid} onClose={() => go({t: 'back'})} />}
       {!bootGone && <Boot w={w} out={screen !== 'boot'} />}
       {error && <div className={css.lgErr}><section className={css.lgCard} role="alertdialog" aria-label={w('hood.boot.err')}><h2>{w('hood.brand')}</h2><p>{w('hood.err')}</p></section></div>}

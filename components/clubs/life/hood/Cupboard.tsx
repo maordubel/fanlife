@@ -2,6 +2,7 @@
 /** LIFE · the game — the cupboard: the rail of real shirts, the shelf of what the chapters left him, the stubs of the nights he was at, the stickers. Every thing says when it came and can be lived again (`lib/life/hood/cupboard.ts`). */
 import type {Cupboard as Model, Kept} from '@/lib/life/hood/cupboard'
 import type {FilmId} from '@/lib/life/hood/film'
+import type {WardrobeView} from '@/lib/life/hood/wardrobe'
 import {Icon} from './Icons'
 import css from './hood.module.css'
 
@@ -11,7 +12,7 @@ function Tag({w, k}: {w: W; k: Kept}) {
   return <small className={css.lgCupWhen}>{k.year !== null ? w('hood.cup.when', {age: String(k.age), year: String(k.year)}) : w('hood.cup.when.age', {age: String(k.age)})}</small>
 }
 
-export function Cupboard({w, c, crest, art, links, onBuy, onFilm, onClose, onTab}: {w: W; c: Model; crest: string | null; /** a painted picture of a kept thing, where one exists */ art: (id: string) => string | null; links: {album: string; kits: string; archive: string}; onBuy: (year: number) => void; onFilm: (id: FilmId) => void; onClose: () => void; onTab: (to: 'map' | 'bag') => void}) {
+export function Cupboard({w, c, crest, art, links, onBuy, onFilm, onClose, onTab, ward = null, onWear, onLucky, onRetire, onAgain}: {w: W; /** his shirts: tap one to put it on (`wardrobe.ts`) */ ward?: WardrobeView | null; onWear?: (year: number) => void; onLucky?: (year: number | null) => void; onRetire?: (year: number) => void; onAgain?: (year: number) => void; c: Model; crest: string | null; /** a painted picture of a kept thing, where one exists */ art: (id: string) => string | null; links: {album: string; kits: string; archive: string}; onBuy: (year: number) => void; onFilm: (id: FilmId) => void; onClose: () => void; onTab: (to: 'map' | 'bag') => void}) {
   const things = c.shelf.filter(k => k.id !== 'shirt'), first = c.shelf.find(k => k.id === 'shirt') ?? null
   return (
     <section className={css.lgScreen + ' ' + css.lgCup} data-solid="true" aria-label={w('hood.cup.title')} data-life="hood-cupboard">
@@ -25,9 +26,29 @@ export function Cupboard({w, c, crest, art, links, onBuy, onFilm, onClose, onTab
         <p className={css.lgCupPride}>{crest && <img src={crest} alt="" decoding="async" />}<b>{String(c.total)}</b><span>{w('hood.cup.pride')}</span><em>{w('hood.cup.money', {n: String(c.money)})}</em></p>
       </header>
       <div className={css.lgCupBody}>
+        {ward && ward.owned.length > 0 && (
+          <section className={css.lgWard} aria-label={w('hood.ward.title')} data-life="hood-wardrobe">
+            <h2>{w('hood.ward.title')}<small>{w('hood.ward.count', {n: String(ward.mine), all: String(ward.lived)})}</small></h2>
+            <ul className={css.lgWardGrid}>
+              {ward.owned.map(o => (
+                <li key={o.year} data-worn={o.worn ? 'true' : undefined} data-lucky={o.lucky ? 'true' : undefined} data-boxed={o.retired ? 'true' : undefined}>
+                  <img src={o.src} alt="" loading="lazy" decoding="async" />
+                  <b>{o.season}</b><small>{w(`hood.ward.how.${o.how}`)}</small>
+                  {o.record.won + o.record.drew + o.record.lost > 0 && <small>{w('hood.ward.record', {won: String(o.record.won), drew: String(o.record.drew), lost: String(o.record.lost)})}</small>}
+                  {o.retired ? <><em>{w('hood.ward.boxed')}</em><button type="button" className={css.lgWardBtn + ' min-h-tap'} onClick={() => onAgain?.(o.year)}>{w('hood.ward.again')}</button></> : <>
+                    <button type="button" className={css.lgWardBtn + ' min-h-tap'} aria-pressed={o.worn} disabled={o.worn} onClick={() => onWear?.(o.year)}>{w(o.worn ? 'hood.ward.worn' : 'hood.ward.put')}</button>
+                    <button type="button" className={css.lgWardBtn + ' min-h-tap'} aria-pressed={o.lucky} onClick={() => onLucky?.(o.lucky ? null : o.year)}>{w(o.lucky ? 'hood.ward.lucky.off' : 'hood.ward.lucky.set')}</button>
+                    {o.lucky && <em>{w('hood.ward.lucky')}</em>}
+                    {ward.owned.filter(x => !x.retired).length > 1 && <button type="button" className={css.lgWardBtn + ' min-h-tap'} onClick={() => onRetire?.(o.year)}>{w('hood.ward.retire')}</button>}</>}
+                </li>
+              ))}
+              {ward.missing.map(k => <li key={`m${k.year}`} data-missing="true"><img src={k.src} alt="" loading="lazy" decoding="async" /><b>{k.season}</b><small>{w('hood.ward.missing')}</small></li>)}
+            </ul>
+          </section>
+        )}
         <section className={css.lgCupRail} aria-label={w('hood.cup.rail')}>
           <h2>{w('hood.cup.rail')}<small>{c.seasons > 0 ? w('hood.cup.rail.count', {n: String(c.rail.length), all: String(c.seasons)}) : ''}</small><a className="min-h-tap" href={links.kits}>{w('hood.cup.kits')}<Icon n="chevron" /></a></h2>
-          {c.rail.length === 0 ? <p className={css.lgCupNone}>{w('hood.cup.rail.none')}</p> : (
+          {ward && ward.owned.length > 0 ? null : c.rail.length === 0 ? <p className={css.lgCupNone}>{w('hood.cup.rail.none')}</p> : (
             <ul className={css.lgCupHang}>
               {c.rail.map(h => (
                 <li key={h.year} data-how={h.how}>
