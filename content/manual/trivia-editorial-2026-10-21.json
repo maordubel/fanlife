@@ -2677,9 +2677,9 @@
         ],
         "sourceUrl": "https://millernton.de/2021/08/10/wer-ist-marcel-hartel-ein-spielerprofil/",
         "prompt": "Marcel Hartel belongs on the FC St. Pauli team sheet. Which position was his?",
-        "explanation": "Marcel Hartel played as a midfielder for FC St. Pauli.",
+        "explanation": "Marcel Hartel played as a midfielder for FC St. Pauli (recorded 2021–2024).",
         "basePrompt": "Picture Marcel Hartel in a FC St. Pauli shirt. What was his position?",
-        "baseExplanation": "Marcel Hartel played as a midfielder for FC St. Pauli."
+        "baseExplanation": "Marcel Hartel played as a midfielder for FC St. Pauli (recorded 2021–2024)."
       },
       {
         "questionId": "q_c165f0aa6e4292f6",
