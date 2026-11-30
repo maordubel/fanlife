@@ -59,6 +59,7 @@ import {afterFind, afterSwapDouble, albumPages, doubleOf, doublesOf, findsOf, is
 import {AlbumScreen} from './AlbumScreen'
 import {NotebookScreen} from './NotebookScreen'
 import {NoteCard} from './NoteCard'
+import {DREAM_FLAG, canDream, dreamNews, dreamOf, dreamSaid, dreamView, type DreamLife} from '@/lib/life/hood/dream'
 import {GestureCard} from './GestureCard'
 import {ENDING, LONG_WAY, LONG_WAY_VIEW, atTheDoor, longWayAfter, longWayNow, wayHomeAfter, wayHomeNow, wayHomeView, type LongWay, type WayHome} from '@/lib/life/hood/gesture'
 import {noteFlag, noteHow, noteOf} from '@/lib/life/hood/note'
@@ -684,6 +685,9 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
           else if (tvSince.current === null) tvSince.current = sim.t
           else if (sim.t - tvSince.current >= TV_DWELL) { tvSince.current = null; setPlay({...playRef.current, state: {...cur, flags: {...cur.flags, [goalFlag(tv.of)]: 'tv'}}}); cue('roar')
             showBanner('major', hoodWord('hood.tv.title'), hoodWord('hood.tv.sub', {fixture: fixtureOf(tv.night) ?? (tv.night.on ? slateDate(tv.night.on) : String(tv.night.year))})); window.setTimeout(persist, 0) } }
+        // his dream (dream.ts): a mark he has reached is said to him once, in the street, when nothing else is being said
+        if (fno % 90 === 45 && scr === 'playing' && !playRef.current.plan) { const cur = playRef.current.state, nw = dreamNews(cur as DreamLife)
+          if (nw) { setPlay({...playRef.current, state: {...cur, flags: {...cur.flags, [dreamSaid(nw.id, nw.mark)]: true}}}); cue('objective'); showBanner('major', hoodWord('hood.dream.mark', {n: String(nw.mark)}), hoodWord(`hood.dream.${nw.id}.${nw.mark}`)); window.setTimeout(persist, 0) } }
         // from a friend (matchday.ts): a goal of a night he lived and never saw, heard or caught on the radio is told him by
         // his mate the next time he stands beside him, once
         if (fno % 30 === 0 && scr === 'playing' && !playRef.current.plan) { const mt = level.hood!.people.find(q => q.id === 'mate')
@@ -989,6 +993,8 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       {screen === 'map' && <MapScreen clock={clockLabel(clockRef.current)} w={w} run={run} waypoint={waypoint} wayLabel={wayName} accent={accent} mapKey={mapKey} reduced={reducedEff} givers={giverMarks} aerial={aerial} onWaypoint={id => { setWaypoint(id); waypointRef.current = id; persist() }} onClose={() => go({t: 'back'})} onTab={() => go({t: 'open', to: 'bag'})} />}
       <div ref={aimEl} className={css.lgAim} hidden role="img" aria-label={w(tuning ? 'hood.tune.label' : 'hood.aim.label')} style={{'--zone': String(AIM.zone)} as React.CSSProperties}><span /><i /></div>
       {screen === 'notebook' && <NotebookScreen w={w} book={book} who={id => names[id as PersonId] ?? w(`hood.who.${id}`)} place={id => w(`hood.place.${id}`)} looking={looking} waypoint={waypoint}
+        dream={{can: canDream(play.state.age), view: dreamOf(play.state.flags) ? dreamView(dreamOf(play.state.flags)!, play.state as DreamLife) : null}}
+        onDream={id => { const st = playRef.current.state, fl = {...st.flags}; if (id) fl[DREAM_FLAG] = id; else delete fl[DREAM_FLAG]; setPlay({...playRef.current, state: {...st, flags: fl}}); cue('click'); window.setTimeout(persist, 0) }}
         onLook={id => { lookingRef.current = id; setLooking(id) }} onWay={id => { setWaypoint(id as PlaceId | null); waypointRef.current = id as PlaceId | null; persist() }} onClose={() => go({t: 'back'})} />}
       {screen === 'album' && <AlbumScreen w={w} pages={album} crest={club.things?.crest ?? null} fresh={freshRef.current} where={albumWhere} onSeen={() => { freshRef.current = [] }} onClose={() => go({t: 'back'})} />}
       {screen === 'bag' && <BagScreen onAlbum={club.things?.cards.length ? () => go({t: 'open', to: 'album'}) : undefined} w={w} items={bagOf({batteries: 0, dadsScarf: false}, wear, {keeps: play.state.keeps, carried: carried(run, sl, play)}).map(i => ({...i, art: (i.id === 'keep:shirt' ? shirt?.src : null) ?? workerProp(i.id), ...(i.id === 'keep:shirt' && shirt ? {note: w('hood.bag.shirt', {season: shirt.season})} : {})}))} cards={cardsHeld(club.things, cards)} cardsAll={club.things?.cards.length ?? 0} accent={accent} second={accentFor({...club.skin, p: club.skin.s, s: club.skin.p}).accent} onWear={v => { setWear(v); wearRef.current = v; persist() }} onClose={() => go({t: 'back'})} onTab={() => go({t: 'open', to: 'map'})} onCupboard={() => go({t: 'open', to: 'cupboard'})} />}
