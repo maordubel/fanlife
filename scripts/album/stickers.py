@@ -518,7 +518,15 @@ def main():
                 photo, photo_wh, src, frame = None, None, None, 'club'
                 names = [st['name']] + alias_of.get(f"{club}:{st['record_id']}", []) + (SRC.labels(get_json, qid) if qid else [])
                 face_block = json.loads((ROOT / 'content/manual/album-face-block.json').read_text())['slots'] if (ROOT / 'content/manual/album-face-block.json').exists() else []
-                pick = None if sid in face_block else choose_photo(qid, st['name'], clubs[club]['name'], st.get('from'), st.get('to'), names=list(dict.fromkeys(names)), club_words=[clubs[club]['name']] + SRC.club_names(club), blocked=set(block.get(sid, [])))
+                picks = json.loads((ROOT / 'content/manual/album-photo-picks.json').read_text())['picks'] if (ROOT / 'content/manual/album-photo-picks.json').exists() else {}
+                if sid in picks:   # a reviewer chose this photograph from the research sheet (scripts/album/research_photos.py)
+                    m = file_meta(picks[sid])
+                    raw = get_bytes(m['url']) if m else None
+                    pick = (m, raw, 'club') if raw else None
+                elif sid in face_block:
+                    pick = None
+                else:
+                    pick = choose_photo(qid, st['name'], clubs[club]['name'], st.get('from'), st.get('to'), names=list(dict.fromkeys(names)), club_words=[clubs[club]['name']] + SRC.club_names(club), blocked=set(block.get(sid, [])))
                 if pick:
                     meta, raw, frame = pick
                     got = CD.dressed(Image.open(io.BytesIO(raw)), st['kit'], pg2, card_session) if st.get('kit') else None
