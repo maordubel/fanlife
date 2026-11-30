@@ -137,7 +137,7 @@ const EN = {
   'story.s.the-banner.neighbour': '“Take the old sheets. They’ve seen worse than paint.”', 'story.s.the-banner.after': '“Next season, a bigger one. With poles.”',
   /* 9 · no-ticket */
   'story.m.no-ticket.title': 'No Ticket',
-  'story.m.no-ticket.offer': '“Tonight’s the one, and you’ve got no ticket and you’re meant to be indoors. There’s a gap in the fence behind the pitch. I found it.”',
+  'story.m.no-ticket.offer': '“Tonight’s the one, and you’ve no ticket. There’s a gap in the fence behind the pitch. I found it.”',
   'story.m.no-ticket.again': '“It’s tonight. Decide.”', 'story.m.no-ticket.done': '“We never tell anyone. Agreed?”',
   'story.m.no-ticket.a.fence': 'The gap in the fence, with the crew', 'story.m.no-ticket.a.ask-dad': 'Go home and ask Dad straight', 'story.m.no-ticket.a.radio': 'Listen at the kiosk radio with {kiosk}',
   'story.m.no-ticket.c': 'Dad was not at work tonight. He was there. And he saw you, or he is about to hear.',
@@ -146,7 +146,7 @@ const EN = {
   'story.s.no-ticket.crew': '“Low, then left, then run. Don’t stop to look.”', 'story.s.no-ticket.ask': '“You came and asked. Sit down. Let me think what I’d have done at your age.”', 'story.s.no-ticket.radio': '“No ticket? Pull up a crate. Best seat on the street, this.”', 'story.s.no-ticket.home': '“I did the same once. My father waited up as well. Next time we go together, through the front.”',
   /* 10 · the-box */
   'story.m.the-box.title': 'The Box',
-  'story.m.the-box.offer': '“I had a box like this. My father gave it to me. Scarf, ticket, the album, whatever matters. Go and see what the street has kept for you.”',
+  'story.m.the-box.offer': '“My father gave me a box like this. Go and see what the street has kept for you.”',
   'story.m.the-box.again': '“The box is on your bed. It’s not full yet.”', 'story.m.the-box.done': '“Under the bed. One day you’ll hand it to somebody small.”',
   'story.m.the-box.a.gather': 'Ask the street what it kept for you', 'story.m.the-box.a.walk-it': 'Walk every place it happened', 'story.m.the-box.a.his-first': 'Ask Dad what was in his',
   'story.m.the-box.c': '{mate} has nothing to put in a box of their own.',

@@ -47,7 +47,7 @@ const EN = {
   'story.s.the-wall.mate': '“Sit there. Don’t talk till they talk to you.”', 'story.s.the-wall.neighbour': '“That verse? Nobody under fifty knows it. Here. Say it slowly.”', 'story.s.the-wall.after': '“You’ll be on that wall every day now. I know you.”',
   /* know-in-time */
   'story.m.know-in-time.title': 'Know It First',
-  'story.m.know-in-time.offer': '“Everyone’s listening for the other result. Your dad’s at work till late. Somebody has to be the one who knows, and tells him right.”',
+  'story.m.know-in-time.offer': '“Your dad’s at work till late. Somebody has to know the other result, and tell him right.”',
   'story.m.know-in-time.again': '“Radio, phone, or next door’s television. Your choice. Be quick.”', 'story.m.know-in-time.done': '“Told him first? Good. Told him right? Better.”',
   'story.m.know-in-time.a.kiosk-radio': 'Stand by the kiosk radio', 'story.m.know-in-time.a.the-dial': 'Go home and bring the station in yourself', 'story.m.know-in-time.a.phone-box': 'Ring someone from the phone box', 'story.m.know-in-time.a.next-door': 'Watch {neighbour}’s television through the door',
   'story.m.know-in-time.c': 'Two stories arrive at once. One says yes. One says not yet. The street is already cheering.',
@@ -56,7 +56,7 @@ const EN = {
   'story.s.know-in-time.kiosk': '“Shush. Shush. Turn it up. No, down. No — up.”', 'story.s.know-in-time.neighbour': '“Come in, come in. Shoes on, it doesn’t matter tonight.”', 'story.s.know-in-time.dad': '“Say that again. Slowly. Where did you hear it? Then it’s true.”',
   /* first-away */
   'story.m.first-away.title': 'Away',
-  'story.m.first-away.offer': '“The coach goes from the corner at dawn. Your first away. Bring food, bring money for the phone, and do not be late. It does not wait. It never waits.”',
+  'story.m.first-away.offer': '“The coach goes from the corner at dawn. Your first away. It does not wait. It never waits.”',
   'story.m.first-away.again': '“Dawn. The corner. It does not wait.”', 'story.m.first-away.done': '“Both halves of the ticket. Keep them together.”',
   'story.m.first-away.a.pack-the-bag': 'Pack the bag properly', 'story.m.first-away.a.start-the-song': 'Start the song at the stop, before the coach comes', 'story.m.first-away.a.the-crew': 'Go with {mate} and the crew', 'story.m.first-away.a.dads-blessing': 'Ask Dad first',
   'story.m.first-away.c': 'The engine is running. {mate} is not here yet. The driver looks at his watch.',
@@ -65,7 +65,7 @@ const EN = {
   'story.s.first-away.mate': '“Window seat is mine. Middle of the coach. Never the back on your first time.”', 'story.s.first-away.dad': '“Ring me from there. Not after. From there. I want to hear it.”',
   /* dads-hero */
   'story.m.dads-hero.title': 'The Name on the Wall',
-  'story.m.dads-hero.offer': '“They’re saying he’s finished. The young lot. They never saw him play. Go and hear them out, then come and tell me what they actually said.”',
+  'story.m.dads-hero.offer': '“The young lot say he’s finished. They never saw him play. Hear them out, then tell me.”',
   'story.m.dads-hero.again': '“What are they saying about him? Exactly.”', 'story.m.dads-hero.done': '“Maybe they’re right. Don’t tell anyone I said so.”',
   'story.m.dads-hero.a.defend': 'Argue for him at the wall', 'story.m.dads-hero.a.read-both': 'Read what the papers really say', 'story.m.dads-hero.a.old-hand': 'Ask {neighbour}, who saw him at his best',
   'story.m.dads-hero.c': 'At the kiosk, a boy your age laughs at the poster on your wall. Everyone waits to see what you do.',
@@ -83,7 +83,7 @@ const EN = {
   'story.s.too-dear.dad': '“Here. Don’t thank me. Don’t tell your mother either.”', 'story.s.too-dear.mate': '“Take it from the pot. We all have. Pay it back when you can.”', 'story.s.too-dear.album': '“Full? Every square? I’ll give you a fair price. You’ll miss it.”',
   /* the-end · ultras route, light */
   'story.m.the-end.title': 'The End Behind the Goal',
-  'story.m.the-end.offer': '“Big paper choreography on matchday. Every sheet held up at once. We need runners to get the rolls to the end before the gates open.”',
+  'story.m.the-end.offer': '“Every sheet held up at once. We need runners to get the rolls to the end before the gates open.”',
   'story.m.the-end.again': '“Rolls, paint, the end. Before the gates.”', 'story.m.the-end.done': '“From the other side it looked like one big picture. You were one dot in it.”',
   'story.m.the-end.a.carry': 'Carry the rolls through the streets', 'story.m.the-end.a.count-them-in': 'Stand in the row and count them in: one, two, three', 'story.m.the-end.a.paint-night': 'Paint all night in the school yard', 'story.m.the-end.a.lookout': 'Keep a lookout at the corner',
   'story.m.the-end.c': 'The other lot spot the rolls and throw whatever they are holding. Paper cups, mostly. One orange.',
@@ -128,7 +128,7 @@ const EN = {
   'story.s.stand-through-it.mate': '“Don’t look at the board. Look at the pitch. Look at anything.”', 'story.s.stand-through-it.sing': '“Louder. They need to hear us more now than when we’re winning.”', 'story.s.stand-through-it.dad': '“Stay. You stay for the bad ones. That’s what makes the good ones yours.”', 'story.s.stand-through-it.after': '“Next season. Same step.”',
   /* the-only-bus */
   'story.m.the-only-bus.title': 'The Only Bus',
-  'story.m.the-only-bus.offer': '“First morning tomorrow. The work, or national service where it exists, whatever yours is. You need to be there on time. Get to the corner early.”',
+  'story.m.the-only-bus.offer': '“Your first morning tomorrow. One bus gets you there on time. Be at the corner early.”',
   'story.m.the-only-bus.again': '“Early. The corner. Don’t miss it.”', 'story.m.the-only-bus.done': '“You got there. That’s the first day done.”',
   'story.m.the-only-bus.a.refuse': 'The only bus on time is full of the other lot in their colours. Do not get on', 'story.m.the-only-bus.a.board': 'Get on, sit at the back, say nothing', 'story.m.the-only-bus.a.another-way': 'Run for another way round',
   'story.m.the-only-bus.c': 'You arrive and someone in charge asks why you look the way you look.',
@@ -170,7 +170,7 @@ const EN = {
   'story.s.own-seat.kiosk': '“Cash? Count it twice. I’ll take it to the office for you.”', 'story.s.own-seat.dad': '“Next to me? You’re sure? Then I’ll stop saving that seat for my coat.”', 'story.s.own-seat.mate': '“Behind the goal. All of us. Like always, only paid for.”', 'story.s.own-seat.card': '“There it is. Don’t lose it in the first week.”',
   /* away-abroad */
   'story.m.away-abroad.title': 'Somewhere Else',
-  'story.m.away-abroad.offer': '“A match abroad. A real one. First passport, first plane or a very long drive. I’ve got your ticket. You’ve got mine. Safer that way.”',
+  'story.m.away-abroad.offer': '“A match abroad. A real one. I’ve got your ticket. You’ve got mine. Safer that way.”',
   'story.m.away-abroad.again': '“Passport. Ticket. Don’t lose me.”', 'story.m.away-abroad.done': '“We went to another country to stand in the rain. Best week of my life.”',
   'story.m.away-abroad.a.the-cheap-way': 'The cheapest way, whatever it takes', 'story.m.away-abroad.a.drive-all-night': 'Drive all night with {mate}', 'story.m.away-abroad.a.the-organised-trip': 'The organised trip you helped plan',
   'story.m.away-abroad.c': 'Your phone is dead. {mate} is somewhere in a city you cannot read, and his ticket is in your pocket.',
@@ -188,7 +188,7 @@ const EN = {
   'story.s.the-drift.door': '“You came all the way round? Come in. Don’t look at the mess.”', 'story.s.the-drift.neighbour': '“He walks past my window at matchday. The other way.”', 'story.s.the-drift.kiosk': '“He still buys the paper. Reads the back page first. Still.”', 'story.s.the-drift.mate': '“I haven’t stopped caring. I’ve just stopped going. It’s different.”',
   /* their-banner · ultras route, light: nobody gets hurt */
   'story.m.their-banner.title': 'Their Banner',
-  'story.m.their-banner.offer': '“The other lot keep their banner in a storeroom by their end. We bring it home before the derby, they go mad, nobody gets hurt. That’s the whole rule.”',
+  'story.m.their-banner.offer': '“Their banner is in a storeroom by their end. We bring it home before the derby. Nobody gets hurt.”',
   'story.m.their-banner.again': '“Storeroom. In and out. Nobody gets hurt.”', 'story.m.their-banner.done': '“They’ll talk about this for years. They’ll get the details wrong.”',
   'story.m.their-banner.a.the-storeroom': 'Straight to the storeroom', 'story.m.their-banner.a.the-decoy': 'Be the decoy for {mate}', 'story.m.their-banner.a.the-long-way': 'The long way, round the school',
   'story.m.their-banner.c': 'A steward turns the corner, torch in hand, and looks right at you.',
