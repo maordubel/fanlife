@@ -41,3 +41,28 @@ export const sceneView = (s: Scene): GestureView => ({id: 'scene', kickerKey: `h
 export const sceneById = (id: string): Scene | null => SCENES.find(s => s.id === id) ?? null
 /** every key a scene needs words for */
 export const sceneKeys = (s: Scene): string[] => [`hood.scene.${s.id}.see`, `hood.scene.${s.id}.kicker`, `hood.scene.${s.id}.title`, `hood.scene.${s.id}.say`, ...s.picks.flatMap(q => [`hood.scene.${s.id}.${q.id}`, `hood.scene.${s.id}.${q.id}.after`])]
+
+/**
+ * ECHOES (the screenplay's second column: "the echo in later chapters"). What his hands did comes back, once, in a
+ * place, when he is older: somebody looks for him at the gate, somebody has brought another chair. An echo is a line
+ * said in the street; it asks nothing. `flag` is what was kept and `is` the gesture that earns it; `from` the age it
+ * can first come back at.
+ */
+export type Echo = {id: string; flag: string; is: string; from: number; at: SceneAt}
+export const ECHOES: readonly Echo[] = [
+  {id: 'her-knot', flag: sceneFlag('the-mirror'), is: 'tie-hers', from: 10, at: 'barrier'},
+  {id: 'crooked-knot', flag: sceneFlag('the-mirror'), is: 'go', from: 16, at: 'corner'},
+  {id: 'at-the-wall', flag: sceneFlag('one-more-round'), is: 'pass-last', from: 12, at: 'court'},
+  {id: 'return-game', flag: sceneFlag('one-more-round'), is: 'take-it', from: 12, at: 'court'},
+  {id: 'another-chair', flag: sceneFlag('the-table'), is: 'window', from: 17, at: 'living'},
+  {id: 'who-waited', flag: sceneFlag('my-place'), is: 'cross', from: 19, at: 'barrier'},
+  {id: 'pale-square', flag: sceneFlag('the-face'), is: 'down', from: 30, at: 'room'},
+  {id: 'folded-cloth', flag: sceneFlag('almost'), is: 'help-fold', from: 32, at: 'corner'},
+  {id: 'kept-the-end', flag: 'longway', is: 'walk', from: 13, at: 'barrier'},
+]
+export const echoFlag = (id: string) => `echo:${id}`
+/** the echo that comes back to him here, now (never while a chapter is open, never twice), or null */
+export function echoAt(o: {age: number; at: readonly SceneAt[]; flags: Readonly<Record<string, unknown>>; busy: boolean}): Echo | null {
+  if (o.busy) return null
+  return ECHOES.find(e => o.flags[e.flag] === e.is && o.age >= e.from && o.at.includes(e.at) && !o.flags[echoFlag(e.id)]) ?? null
+}

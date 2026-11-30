@@ -59,7 +59,7 @@ import {afterFind, afterSwapDouble, albumPages, doubleOf, doublesOf, findsOf, is
 import {AlbumScreen} from './AlbumScreen'
 import {NotebookScreen} from './NotebookScreen'
 import {NoteCard} from './NoteCard'
-import {sceneAt, sceneById, sceneFlag, sceneView, type SceneAt} from '@/lib/life/hood/scenes'
+import {echoAt, echoFlag, sceneAt, sceneById, sceneFlag, sceneView, type SceneAt} from '@/lib/life/hood/scenes'
 import {inCourt} from '@/lib/life/hood/places/court'
 import {DREAM_FLAG, canDream, dreamNews, dreamOf, dreamSaid, dreamView, type DreamLife} from '@/lib/life/hood/dream'
 import {GestureCard} from './GestureCard'
@@ -722,6 +722,9 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
           if (h.court && inCourt(h.court, sim.x, sim.z)) at.push('court')
           if (h.stand && atBarrier(h.stand, sim.x, sim.z)) at.push('barrier')
           for (const id of ['corner', 'kiosk'] as const) { const q = h.places.find(pl => pl.id === id); if (q && Math.hypot(q.x - sim.x, q.z - sim.z) < 4) at.push(id) }
+          // (and an echo of something his hands once did comes back here, once: a line in the street that asks nothing)
+          if (at.length && fno % 30 === 0) { const ec = echoAt({age: ps.age, at, flags: ps.flags, busy: !!playRef.current.plan})
+            if (ec) { setPlay({...playRef.current, state: {...ps, flags: {...ps.flags, [echoFlag(ec.id)]: true}}}); cue('objective'); showBanner('major', hoodWord(`hood.echo.${ec.id}`), hoodWord(`hood.echo.${ec.id}.sub`)); window.setTimeout(persist, 0); return null } }
           const sc = at.length ? sceneAt({age: ps.age, at, flags: ps.flags, busy: !!playRef.current.plan}) : null
           if ((sc?.id ?? null) !== sceneRef.current) { sceneRef.current = sc?.id ?? null; setSceneNow(sceneRef.current) }
           return sc ? 'scene' as const : null })(); if (u !== useRef_.current) { useRef_.current = u; setUseAt(u)

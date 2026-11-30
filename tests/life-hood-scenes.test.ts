@@ -1,5 +1,5 @@
 import {describe, expect, it} from 'vitest'
-import {SCENES, sceneAt, sceneById, sceneFlag, sceneKeys, sceneView} from '@/lib/life/hood/scenes'
+import {ECHOES, SCENES, echoAt, echoFlag, sceneAt, sceneById, sceneFlag, sceneKeys, sceneView} from '@/lib/life/hood/scenes'
 import {hoodWord} from '@/lib/life/hood/words'
 
 describe('LIFE · scenes (lib/life/hood/scenes.ts) — the screenplay\'s chapters as moments he walks into', () => {
@@ -23,5 +23,16 @@ describe('LIFE · scenes (lib/life/hood/scenes.ts) — the screenplay\'s chapter
   it('every scene has its words: what the glass says, the picture, the line, each gesture and what came of it; no real name, no score', () => {
     for (const s of SCENES) { const v = sceneView(s); expect(v.picks.length).toBe(3)
       for (const k of sceneKeys(s)) { const t = hoodWord(k); expect(t, k).not.toBe(k); expect(t, k).not.toMatch(/\d\s*[-–]\s*\d/); expect(t.length, k).toBeLessThan(150) } }
+  })
+  it('an echo comes back once, later, in its place, only for the gesture that earned it', () => {
+    for (const e of ECHOES) { const src = SCENES.find(s => sceneFlag(s.id) === e.flag)
+      if (src) { expect(src.picks.some(q => q.id === e.is), e.id).toBe(true); expect(e.from, e.id).toBeGreaterThan(src.to) }
+      for (const k of [`hood.echo.${e.id}`, `hood.echo.${e.id}.sub`]) expect(hoodWord(k), k).not.toBe(k) }
+    const f = {[sceneFlag('the-mirror')]: 'tie-hers'}
+    expect(echoAt({age: 12, at: ['barrier'], flags: f, busy: false})?.id).toBe('her-knot')
+    expect(echoAt({age: 9, at: ['barrier'], flags: f, busy: false})).toBeNull(); expect(echoAt({age: 12, at: ['court'], flags: f, busy: false})).toBeNull()
+    expect(echoAt({age: 12, at: ['barrier'], flags: f, busy: true})).toBeNull(); expect(echoAt({age: 12, at: ['barrier'], flags: {...f, [echoFlag('her-knot')]: true}, busy: false})).toBeNull()
+    expect(echoAt({age: 12, at: ['barrier'], flags: {[sceneFlag('the-mirror')]: 'go'}, busy: false})).toBeNull()
+    expect(echoAt({age: 20, at: ['barrier'], flags: {longway: 'walk'}, busy: false})?.id).toBe('kept-the-end'); expect(echoAt({age: 20, at: ['barrier'], flags: {longway: 'stay'}, busy: false})).toBeNull()
   })
 })
