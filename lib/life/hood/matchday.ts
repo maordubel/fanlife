@@ -9,7 +9,7 @@ import type {ArchiveRef} from '@/lib/life/universal/types'
 
 export const GOAL_AFTER = 22
 export const goalFlag = (mission: string) => `stand:goal:${mission}`
-export type GoalHow = 'seen' | 'heard' | /** at home, by the radio */ 'radio' | /** he was not there: a friend told him afterwards */ 'told'
+export type GoalHow = 'seen' | 'heard' | /** at home, by the radio */ 'radio' | /** he was not there: a friend told him afterwards */ 'told' | /** he came in after it: the man beside him at the barrier told him */ 'late' | /** on the kiosk's little set, standing in the street */ 'tv'
 
 /** the recorded night of the open chapter, on a matchday (day 6); null on any other day or for a personal chapter */
 export function tonightOf(o: {open: string | null | undefined; day: number; nights: Readonly<Record<string, ArchiveRef>>}): {of: string; night: ArchiveRef} | null {
@@ -53,3 +53,18 @@ export function toldBy(o: {done: readonly string[]; nights: Readonly<Record<stri
   return null
 }
 export const TOLD_R = 3
+
+/**
+ * LATE and THE KIOSK'S SET (two more of the six ways). No kick-off hour is claimed; the evening is counted from the gold
+ * hour the walk to the ground begins in (`RADIO_FROM`).
+ *  · LATE: he first reaches the barrier `LATE_AFTER` minutes or more into the evening on a night with a goal of ours he
+ *    has not lived: it has already gone in. No goal film; the man beside him tells him.
+ *  · TV: he stands by the kiosk through the evening (`TV_DWELL` seconds without walking off) on such a night, before he
+ *    has been to the barrier: the goal comes on the little set on the counter.
+ */
+export const LATE_AFTER = 75, TV_DWELL = 4, TV_R = 3.2
+const evening = (clock: number) => (((clock % 1440) + 1440) % 1440) - RADIO_FROM
+export const isLate = (o: {open: string | null | undefined; day: number; clock: number; nights: Readonly<Record<string, ArchiveRef>>; flags: Readonly<Record<string, unknown>>}): {of: string; night: ArchiveRef} | null => evening(o.clock) >= LATE_AFTER ? goalDue(o) : null
+export const tvTonight = (o: {open: string | null | undefined; day: number; clock: number; nights: Readonly<Record<string, ArchiveRef>>; flags: Readonly<Record<string, unknown>>; /** he has been to the barrier tonight */ kicked: boolean}): {of: string; night: ArchiveRef} | null => !o.kicked && evening(o.clock) >= 0 ? goalDue(o) : null
+/** how he knew, for the card after the chapter; null when he never did or the night had no goal of ours */
+export const knewHow = (flags: Readonly<Record<string, unknown>>, mission: string): GoalHow | null => { const v = flags[goalFlag(mission)]; return v === 'seen' || v === 'heard' || v === 'radio' || v === 'told' || v === 'late' || v === 'tv' ? v : null }

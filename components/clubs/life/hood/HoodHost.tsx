@@ -40,7 +40,7 @@ import {resumeLine} from '@/lib/life/hood/resume'
 import {streetLine, type StreetWho} from '@/lib/life/hood/streetTalk'
 import {atBarrier, inStand, pitchCentre} from '@/lib/life/hood/places/stand'
 import {steerFrame, toWorld, wayTo, type SteerFrame, type Way} from '@/lib/life/hood/steer'
-import {GOAL_AFTER, TOLD_R, fixtureOf, goalDue, goalFlag, ourGoals, radioTonight, toldBy, tonightOf} from '@/lib/life/hood/matchday'
+import {GOAL_AFTER, TOLD_R, TV_DWELL, TV_R, fixtureOf, goalDue, goalFlag, isLate, knewHow, ourGoals, radioTonight, toldBy, tonightOf, tvTonight} from '@/lib/life/hood/matchday'
 import {endsInside} from '@/lib/life/hood/story/job'
 import {homeUse, roomAt, type HomeUse} from '@/lib/life/hood/places/home'
 import {inYard, schoolRoomAt, schoolUse, type SchoolUse} from '@/lib/life/hood/places/school'
@@ -117,7 +117,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   const setPlay = useCallback((p: StoryPlay) => { playRef.current = p; setPlayState(p) }, [])
   const [beats, setBeats] = useState<Beat[]>([]), [flow, setFlow] = useState<FlowManifest | null>(null)
   const nights: Readonly<Record<string, ArchiveRef>> = useMemo(() => club.nights ?? {}, [club.nights])
-  const [caps, setCaps] = useState<{id: number; spot: string; key: string}[]>([]), [kick, setKick] = useState(false), [shoot, setShoot] = useState(false), aimEl = useRef<HTMLDivElement | null>(null), /** his hand is on the dial (tune.ts) */ tuneRef = useRef<Tune | null>(null), [tuning, setTuning] = useState(false), /** a game to two on the court (courtGame.ts) */ gameRef = useRef<CourtGame | null>(null), [gameOn, setGameOn] = useState(false)
+  const [caps, setCaps] = useState<{id: number; spot: string; key: string}[]>([]), [kick, setKick] = useState(false), [shoot, setShoot] = useState(false), aimEl = useRef<HTMLDivElement | null>(null), /** his hand is on the dial (tune.ts) */ lateRef = useRef<string | null>(null), tvSince = useRef<number | null>(null), tuneRef = useRef<Tune | null>(null), [tuning, setTuning] = useState(false), /** a game to two on the court (courtGame.ts) */ gameRef = useRef<CourtGame | null>(null), [gameOn, setGameOn] = useState(false)
   const ambRef = useRef<AmbState | null>(null), talkRef = useRef<{script: TalkScript; id: string} | null>(null), typingRef = useRef(false), capEls = useRef<Record<number, HTMLElement | null>>({}), capsRef = useRef<{id: number; spot: string; key: string}[]>([])
   const waypointRef = useRef<PlaceId | null>(null), wayLabelRef = useRef(''), pendingDone = useRef(false), wearRef = useRef(true), /** a new life woke in his room: the first offer waits until he is out beside its giver (opening.ts) */ wokeRef = useRef(false)
   const storeRef = useRef<ReturnType<typeof browserStore>>(null)
@@ -659,13 +659,24 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
         if (sp && fno % 10 === 0 && scr === 'playing' && ps.day === 6 && ps.flags['stand:kick-off'] !== key && atBarrier(sp, sim.x, sim.z)) {
           setPlay({...playRef.current, state: {...ps, flags: {...ps.flags, 'stand:kick-off': key}}}); kicked.current = sim.t; playFilm('kick-off', null)
           // a goal is due a while after kick-off on a night the archive records one (matchday.ts)
-          const tn = tonight(); goalAt.current = tn && goalDue({open: tn.of, day: ps.day, nights, flags: ps.flags}) ? {of: tn.of, t: sim.t + GOAL_AFTER} : null
+          // late (matchday.ts): deep into the evening the goal has already gone in; the man beside him tells him, after the film
+          const tn = tonight(), lt = tn ? isLate({open: tn.of, day: ps.day, clock: clockRef.current, nights, flags: ps.flags}) : null
+          if (lt) { lateRef.current = lt.of; setPlay({...playRef.current, state: {...ps, flags: {...ps.flags, 'stand:kick-off': key, [goalFlag(lt.of)]: 'late'}}}) }
+          goalAt.current = !lt && tn && goalDue({open: tn.of, day: ps.day, nights, flags: ps.flags}) ? {of: tn.of, t: sim.t + GOAL_AFTER} : null
         }
         // the first offer of a life that woke in his room: made when he is out beside his father (opening.ts)
         if (wokeRef.current && fno % 6 === 0 && scr === 'playing') { const pt = feelRef.current.pending
           if (!pt) wokeRef.current = false
           else { const gv = focusOf(playRef.current)?.giver ?? 'dad', gp = level.hood!.people.find(q => q.id === gv)
             if (offerNow({home: level.hood!.home, hero: sim, giver: gp})) { wokeRef.current = false; feelRef.current.pending = null; openScript(pt) } } }
+        if (lateRef.current && scr === 'playing' && shellRef.current.screen === 'playing') { lateRef.current = null; cue('click'); showBanner('major', hoodWord('hood.late.title'), hoodWord('hood.late.sub')); window.setTimeout(persist, 0) }
+        // the kiosk's little set (matchday.ts): standing by the kiosk through the evening, the goal comes on it
+        if (fno % 30 === 0 && scr === 'playing') { const kq = level.hood!.kiosk, cur = playRef.current.state, tn = Math.hypot(kq.x - sim.x, kq.z - sim.z) < TV_R ? tonight() : null
+          const tv = tn ? tvTonight({open: tn.of, day: cur.day, clock: clockRef.current, nights, flags: cur.flags, kicked: cur.flags['stand:kick-off'] === `w${cur.week}d${cur.day}`}) : null
+          if (!tv) tvSince.current = null
+          else if (tvSince.current === null) tvSince.current = sim.t
+          else if (sim.t - tvSince.current >= TV_DWELL) { tvSince.current = null; setPlay({...playRef.current, state: {...cur, flags: {...cur.flags, [goalFlag(tv.of)]: 'tv'}}}); cue('roar')
+            showBanner('major', hoodWord('hood.tv.title'), hoodWord('hood.tv.sub', {fixture: fixtureOf(tv.night) ?? (tv.night.on ? slateDate(tv.night.on) : String(tv.night.year))})); window.setTimeout(persist, 0) } }
         // from a friend (matchday.ts): a goal of a night he lived and never saw, heard or caught on the radio is told him by
         // his mate the next time he stands beside him, once
         if (fno % 30 === 0 && scr === 'playing' && !playRef.current.plan) { const mt = level.hood!.people.find(q => q.id === 'mate')
@@ -929,7 +940,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
     const sl8 = b.night ? slateOf(b.night) : null
     const archive = b.night && sl8 ? {kicker: w(b.approach === 'radio' || b.approach === 'next-door' ? 'story.archive.radio' : 'story.archive.paper'), date: sl8.date ? slateDate(sl8.date) : null, result: sl8.result, title: sl8.title, titleLocale: sl8.titleLocale, source: sl8.publisher ? w('story.archive.source', {publisher: sl8.publisher}) : null} : null
     const art = d.kept.map(k => (k === 'shirt' ? shirt?.src : null) ?? workerProp(`keep:${k}`)).find(Boolean) ?? workerDoc(b.mission, club.town)
-    return {kind: 'aftermath', kicker: w('story.aftermath'), title: w(`story.m.${b.mission}.title`), lines: [w(`story.m.${b.mission}.aftermath`), ...(momentOf(play.state, b.mission) ? [w(`story.moment.${b.mission}.${momentOf(play.state, b.mission)}.after`)] : []), ...(chips.length ? [] : [w('story.delta.none')])], chips, archive, plate: plateFor(b.mission, 1), art, paper: archive ? WORKER_PAPER : null, go: w('story.card.continue')}
+    return {kind: 'aftermath', kicker: w('story.aftermath'), title: w(`story.m.${b.mission}.title`), lines: [w(`story.m.${b.mission}.aftermath`), ...(knewHow(play.state.flags, b.mission) ? [w(`hood.knew.${knewHow(play.state.flags, b.mission)}`)] : []), ...(momentOf(play.state, b.mission) ? [w(`story.moment.${b.mission}.${momentOf(play.state, b.mission)}.after`)] : []), ...(chips.length ? [] : [w('story.delta.none')])], chips, archive, plate: plateFor(b.mission, 1), art, paper: archive ? WORKER_PAPER : null, go: w('story.card.continue')}
   }
   const watchAns = beat?.k === 'watch' ? watchForNight(club.id, beat.night) : null
   const giverMarks: MapGiver[] = (() => { const g = giversOf(play), ppl = level.hood!.people; return [...(g.main ? [{id: g.main, kind: 'main' as const}] : []), ...g.side.map(id => ({id, kind: 'side' as const}))].flatMap(x => { const p = ppl.find(q => q.id === x.id); return p ? [{id: x.id, x: p.x, z: p.z, kind: x.kind, label: `${names[x.id] ?? ''} · ${w(x.kind === 'main' ? 'story.map.next' : 'story.map.side')}`, letter: x.kind === 'main' ? '!' : '·'}] : [] }) })()

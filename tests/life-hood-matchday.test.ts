@@ -1,7 +1,7 @@
 import {describe, expect, it} from 'vitest'
 import {FILM_KID, filmCues, filmFrame, filmLength, filmNightOf, type FilmWorld} from '@/lib/life/hood/film'
 import {hoodWord} from '@/lib/life/hood/words'
-import {GOAL_AFTER, RADIO_FROM, fixtureOf, goalDue, goalFlag, ourGoals, radioTonight, toldBy, tonightOf} from '@/lib/life/hood/matchday'
+import {GOAL_AFTER, LATE_AFTER, RADIO_FROM, fixtureOf, goalDue, goalFlag, isLate, knewHow, ourGoals, radioTonight, toldBy, tonightOf, tvTonight} from '@/lib/life/hood/matchday'
 import {hoodLevel} from '@/lib/life/hood/level'
 import {MISSIONS, missionById} from '@/lib/life/hood/story'
 import {barrierSpot, endsInside, toHoodJob} from '@/lib/life/hood/story/job'
@@ -17,6 +17,16 @@ const W: FilmWorld = {hero: {x: at.x, z: at.z}, who: {x: at.x + 0.62, z: at.z}, 
 const frames = (w: FilmWorld) => { const out = []; let shot = -1; for (let t = 0; t <= filmLength('the-goal') + 0.2; t += 1 / 30) { const f = filmFrame('the-goal', t, w, shot); shot = f.shot; out.push(f) } return out }
 
 describe('LIFE · tonight, and whether a goal is due (lib/life/hood/matchday.ts)', () => {
+  it('late and the kiosk\'s set: counted from the gold hour, only on a night with a goal of ours he has not lived; the card says how he knew', () => {
+    const nights = {'the-end': night('home', 2, 0), nil: night('home', 0, 1)}, o = {open: 'the-end', day: 6, clock: RADIO_FROM + LATE_AFTER, nights, flags: {}}
+    expect(isLate(o)?.of).toBe('the-end'); expect(isLate({...o, clock: RADIO_FROM + LATE_AFTER - 1})).toBeNull(); expect(isLate({...o, open: 'nil'})).toBeNull()
+    expect(isLate({...o, flags: {[goalFlag('the-end')]: 'radio'}})).toBeNull()
+    expect(tvTonight({...o, clock: RADIO_FROM, kicked: false})?.of).toBe('the-end'); expect(tvTonight({...o, clock: RADIO_FROM - 1, kicked: false})).toBeNull()
+    expect(tvTonight({...o, kicked: true})).toBeNull(); expect(tvTonight({...o, day: 3, kicked: false})).toBeNull()
+    for (const how of ['seen', 'heard', 'radio', 'told', 'late', 'tv'] as const) { expect(knewHow({[goalFlag('m')]: how}, 'm')).toBe(how); expect(hoodWord(`hood.knew.${how}`)).not.toBe(`hood.knew.${how}`) }
+    expect(knewHow({}, 'm')).toBeNull(); expect(knewHow({[goalFlag('m')]: true}, 'm')).toBeNull()
+    for (const k of ['hood.late.title', 'hood.late.sub', 'hood.tv.title', 'hood.tv.sub']) expect(hoodWord(k), k).not.toBe(k)
+  })
   it('from a friend: the newest night he lived and never saw, heard or caught is told him once, with the row\'s own scoreline', () => {
     const nights = {old: night('home', 3, 1), last: night('away', 1, 2), nil: night('home', 0, 0)}
     expect(toldBy({done: ['old', 'personal', 'last'], nights, flags: {}})).toMatchObject({of: 'last', result: 'A 1–2 B'})
