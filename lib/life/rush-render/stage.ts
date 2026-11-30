@@ -50,6 +50,7 @@ import {heroBody} from './human/age'
 export {heroBody}
 import {charNow, type CastId} from './human/kit'
 import {dressBoards, type Boards} from './look/boards'
+import {dressEdge} from './look/edge'
 import {townOfClub} from '@/lib/life/hood/bills'
 import {kitCanvas} from '../hood/kitWear'
 import {disposeFigure, HAIR, kitTexture, makeFigure, lookAt, makeHand, PANTS, pose, seedFigure, turnTo, SKIN_TONES, TOPS, type Cloth, type FigureData, type Gesture, type Mood} from './figure'
@@ -528,6 +529,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   let detail: Detail | null = null
   let duskDress: Dusk | null = null
   // the street's paper hangs on the building fronts: remember them until the paper exists (the Flow fronts arrive later)
+  let edge: {dispose(): void} | null = null
   let bills: Boards | null = null, billFronts: {s: number; zc: number; W: number; lift?: number}[] | null = null
   const feedBills = (l: readonly {s: number; zc: number; W: number; lift?: number}[]) => { billFronts = l.map(f => ({s: f.s, zc: f.zc, W: f.W, lift: f.lift})); bills?.fronts(billFronts) }
   if (dusk && level.place === 'street') { try { duskDress = dressDusk({scene, renderer, level, skin, lite, skyline, keep, rnd, glowTex, allowed: l => allowed(l, skin), banned: h => bannedColour(h, skin), sign: (a, b, c, w, h) => signTex(a, b, c, w, h), blocks: duskBlocks, facadeMats: duskFacades, clubId: spec.skin, onMirror: on => { detail?.mirror(on); mirrorPeople(on) }}) } catch { duskDress = null } }
@@ -1656,7 +1658,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
 
   function captionAt(spot: string) { const a = lifeDress?.anchor(spot); return a ? project(a.x, a.y, a.z) : null }
   function dispose() {
-    bills?.dispose()
+    bills?.dispose(); edge?.dispose()
     gone = true
     scene.traverse(o2 => { const m = o2 as THREE.Mesh; if (m.isMesh) { m.geometry?.dispose?.() } })
     flowDress?.dispose()
@@ -1691,6 +1693,8 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   // the bill frames on the lamp posts of the open street (look/boards.ts)
   if (level.hood && duskDress) {
     bills = dressBoards({scene, level, lite, banned: h => bannedColour(h, skin), town: townOfClub(spec.skin, skin.town), year: billYear()})
+    // the end of the main street closes behind a building: no void past the last block (look/edge.ts)
+    try { edge = dressEdge({scene, level, night, keep, banned: h => bannedColour(h, skin)}) } catch { edge = null }
     bills.blockers(duskDress.blockers()); bills.fronts(billFronts ?? duskBlocks.map(b => ({s: Math.sign(b.x), zc: b.z, W: b.w})))
   }
   const stats = (): StageStats => ({calls: lastCalls, triangles: lastTris, ms: Math.round(govMs * 10) / 10, fps: Math.round(1000 / Math.max(1, govMs)), scale: SCALES[gov]!, mirror: mirrorN, textures: renderer.info.memory.textures, geometries: renderer.info.memory.geometries})
