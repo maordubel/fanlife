@@ -847,3 +847,7 @@
 .lgDreamPick b { font-family: var(--lg-head); text-transform: uppercase; font-size: 1.0625rem; }
 .lgDreamPick:hover, .lgDreamPick:focus-visible { border-color: var(--lg-cream-dim); }
 @media (min-width: 900px) { .lgDream { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; align-items: stretch; } .lgDream > .lgKicker, .lgDream > .lgNoteNone, .lgDream > .lgDreamOn { grid-column: 1 / -1; } .lgDreamOn { max-inline-size: 44rem; } }
+
+/* the thought he leaves with (lib/life/hood/resume.ts → thoughtOf): one line on the pause screen, under the list */
+.lgThought { margin: 0; max-inline-size: 26rem; display: grid; gap: 4px; padding: 12px 14px; border-inline-start: 3px solid var(--lg-accent); background: color-mix(in srgb, var(--lg-cream) 6%, transparent); border-radius: 0 12px 12px 0; font-size: .9375rem; line-height: 1.4; color: var(--lg-cream); font-style: italic; }
+.lgThought small { font-family: var(--lg-head); font-style: normal; letter-spacing: .18em; text-transform: uppercase; font-size: .625rem; color: var(--lg-cream-dim); }

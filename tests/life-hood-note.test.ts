@@ -4,7 +4,8 @@ import {storyLegs} from '@/lib/life/hood/story/night'
 import {hoodWord} from '@/lib/life/hood/words'
 import type {ArchiveRef} from '@/lib/life/universal/types'
 
-const row = (on: string, title: string, match?: ArchiveRef['match'], hint = 'The Cup'): ArchiveRef => ({factId: on + title, title, year: Number(on.slice(0, 4)), on, precision: 'day', hint, sources: [{publisher: 'p'}], ...(match ? {match} : {})} as unknown as ArchiveRef)
+type M = {home: string; away: string; homeGoals: number; awayGoals: number}
+const row = (on: string, title: string, match?: M, hint = 'The Cup'): ArchiveRef => ({factId: on + title, title, year: Number(on.slice(0, 4)), on, precision: 'day', hint, sources: [{publisher: 'p'}], ...(match ? {match} : {})} as unknown as ArchiveRef)
 const view = (anchors: ArchiveRef[]) => ({clubId: 'x', name: 'Reds', city: 'c', ownNames: ['Reds'], rival: null, ground: null, anchors})
 
 describe('LIFE · the note (lib/life/hood/note.ts) — the first leg in pencil on the back of tonight', () => {

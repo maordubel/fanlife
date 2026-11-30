@@ -93,7 +93,7 @@ export function Cinematic({lines, w, reduced, onBeat, onDone, ms = 3800}: {lines
   )
 }
 
-export function Pause({w, mark, crest, club, name, onResume, onMap, onBag, onCupboard, onSettings, onHelp, onQuit}: {w: W; mark?: string | null; crest?: string | null; club: string; name: string; onResume: () => void; onMap: () => void; onBag: () => void; onCupboard?: () => void; onSettings: () => void; onHelp: () => void; onQuit: () => void}) {
+export function Pause({w, mark, crest, club, name, thought, onResume, onMap, onBag, onCupboard, onSettings, onHelp, onQuit}: {w: W; mark?: string | null; crest?: string | null; club: string; name: string; /** the one line he leaves with (resume.ts → thoughtOf) */ thought?: string | null; onResume: () => void; onMap: () => void; onBag: () => void; onCupboard?: () => void; onSettings: () => void; onHelp: () => void; onQuit: () => void}) {
   const first = useRef<HTMLButtonElement | null>(null)
   useEffect(() => { first.current?.focus({preventScroll: true}) }, [])
   const items: [string, () => void, 'chevron' | 'map' | 'bag' | 'back', boolean?][] = [[w('hood.pause.resume'), onResume, 'chevron', true], [w('hood.pause.map'), onMap, 'map'], [w('hood.pause.bag'), onBag, 'bag'], ...(onCupboard ? [[w('hood.pause.cupboard'), onCupboard, 'chevron'] as [string, () => void, 'chevron']] : []), [w('hood.pause.settings'), onSettings, 'chevron'], [w('hood.pause.help'), onHelp, 'chevron'], [w('hood.pause.quit'), onQuit, 'back']]
@@ -103,6 +103,7 @@ export function Pause({w, mark, crest, club, name, onResume, onMap, onBag, onCup
       <div className={css.lgPauseList}>
         {items.map(([label, fn, icon, primary], i) => <button key={label} ref={i === 0 ? first : undefined} type="button" className={css.lgBtn} data-primary={!!primary} style={{'--i': i} as React.CSSProperties} onClick={fn}>{label}<Icon n={icon} /></button>)}
       </div>
+      {thought && <p className={css.lgThought} data-life="hood-thought"><small>{w('hood.thought.kicker')}</small>{thought}</p>}
       <p className={css.lgSaved}>{w('hood.pause.saved')}</p>
     </section>
   )

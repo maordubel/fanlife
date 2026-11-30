@@ -18,7 +18,7 @@ describe('LIFE · scenes (lib/life/hood/scenes.ts) — the screenplay\'s chapter
     expect(sceneAt({age: drawer.to + 1, at: ['living'], flags: {}, busy: false})).toBeNull()
     expect(sceneAt({age: 7, at: ['living'], flags: {[sceneFlag('the-drawer')]: 'ask'}, busy: false})).toBeNull()
     // two at the barrier at different ages never meet
-    for (let age = 6; age <= 48; age++) for (const at of ['room', 'living', 'hall', 'court', 'barrier', 'corner', 'kiosk'] as const) expect(SCENES.filter(s => age >= s.from && age <= s.to && s.at === at).length).toBeLessThanOrEqual(1)
+    for (let age = 6; age <= 48; age++) for (const at of ['room', 'living', 'hall', 'court', 'barrier', 'corner', 'kiosk', 'wall'] as const) expect(SCENES.filter(s => age >= s.from && age <= s.to && s.at === at).length).toBeLessThanOrEqual(1)
   })
   it('every scene has its words: what the glass says, the picture, the line, each gesture and what came of it; no real name, no score', () => {
     for (const s of SCENES) { const v = sceneView(s); expect(v.picks.length).toBe(3)

@@ -12,7 +12,7 @@
  */
 import type {GestureView} from './gesture'
 
-export type SceneAt = 'room' | 'living' | 'hall' | 'court' | 'barrier' | 'corner' | 'kiosk'
+export type SceneAt = 'room' | 'living' | 'hall' | 'court' | 'barrier' | 'corner' | 'kiosk' | /** the swap wall in the school yard, with a double in his pocket (opened by the swap itself) */ 'wall'
 export type SceneEffect = {bond?: ['dad' | 'mate' | 'kiosk' | 'neighbour' | 'child', number]; rep?: number; money?: number}
 export type Scene = {id: string; /** the screenplay's chapter */ f: string; from: number; to: number; at: SceneAt; picks: {id: string; icon: GestureView['picks'][number]['icon']; fx: SceneEffect}[]}
 
@@ -28,6 +28,14 @@ export const SCENES: readonly Scene[] = [
   {id: 'almost', f: 'F17', from: 28, to: 31, at: 'barrier', picks: [p('help-fold', 'cloth', {bond: ['mate', 1]}), p('stay', 'rail', {rep: 1}), p('make-room', 'sit', {bond: ['mate', 2]})]},
   {id: 'the-photograph', f: 'F20', from: 34, to: 37, at: 'corner', picks: [p('swap', 'give', {bond: ['neighbour', 1]}), p('a-chair', 'sit', {bond: ['mate', 1]}), p('as-it-is', 'paper')]},
   {id: 'not-kept', f: 'F23', from: 40, to: 43, at: 'barrier', picks: [p('beside', 'hold', {rep: 1}), p('sightline', 'give', {rep: 2}), p('elsewhere', 'coat', {bond: ['mate', 1]})]},
+  {id: 'three-way', f: 'F07', from: 10, to: 13, at: 'wall', picks: [p('now', 'give', {rep: 1}), p('him-first', 'hold', {bond: ['mate', 1]}), p('keep', 'paper')]},
+  {id: 'the-day-after', f: 'F05', from: 10, to: 11, at: 'corner', picks: [p('his-shutter', 'cloth', {bond: ['mate', 1]}), p('a-drawing', 'paper', {bond: ['mate', 1], rep: 1}), p('keep-it', 'hold')]},
+  {id: 'first-money', f: 'F13', from: 21, to: 23, at: 'kiosk', picks: [p('the-ticket', 'paper', {rep: 1}), p('the-meal', 'sit', {bond: ['neighbour', 2]}), p('half-each', 'give', {bond: ['kiosk', 1]})]},
+  {id: 'the-diary', f: 'F18', from: 30, to: 33, at: 'living', picks: [p('move-mine', 'paper', {bond: ['child', 1]}), p('ask', 'hold', {bond: ['neighbour', 1]}), p('stay-in', 'sit', {bond: ['child', 2]})]},
+  {id: 'the-shelf', f: 'F19', from: 32, to: 35, at: 'room', picks: [p('say-it', 'dial', {rep: 1}), p('lend-it', 'give', {bond: ['mate', 2]}), p('wear-it', 'cloth', {rep: 1})]},
+  {id: 'here-it-was', f: 'F21', from: 36, to: 39, at: 'kiosk', picks: [p('the-mark', 'knot', {bond: ['mate', 1]}), p('ask-inside', 'hold', {bond: ['kiosk', 1]}), p('walk-round', 'coat', {rep: 1})]},
+  {id: 'what-is-left', f: 'F22', from: 38, to: 41, at: 'hall', picks: [p('the-stub', 'paper', {bond: ['dad', 1]}), p('the-letter', 'knot', {bond: ['mate', 1]}), p('the-drawing', 'give', {bond: ['child', 1]})]},
+  {id: 'one-evening', f: 'F26', from: 46, to: 48, at: 'corner', picks: [p('the-key', 'give', {bond: ['mate', 2]}), p('the-chairs', 'sit', {bond: ['neighbour', 1]}), p('alone', 'rail', {rep: 1})]},
   {id: 'plain-saturday', f: 'F25', from: 44, to: 48, at: 'court', picks: [p('last-first', 'give', {bond: ['mate', 1], rep: 1}), p('in-goal', 'hold', {bond: ['child', 1]}), p('the-bench', 'sit', {bond: ['neighbour', 1]})]},
 ]
 
@@ -66,3 +74,7 @@ export function echoAt(o: {age: number; at: readonly SceneAt[]; flags: Readonly<
   if (o.busy) return null
   return ECHOES.find(e => o.flags[e.flag] === e.is && o.age >= e.from && o.at.includes(e.at) && !o.flags[echoFlag(e.id)]) ?? null
 }
+
+/** F07, the three-way swap: what each gesture does with the double (album.ts) — `now` pastes a man he misses today;
+ * `him-first` gives the double away and is owed one (the next swap is free, whenever he comes); `keep` changes nothing */
+export const OWED_FLAG = 'album:owed'
