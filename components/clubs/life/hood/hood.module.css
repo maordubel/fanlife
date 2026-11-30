@@ -856,3 +856,10 @@
 .lgCaptionLine { justify-content: center; font-family: var(--lg-head); font-size: 1.125rem; letter-spacing: .02em; }
 .lgCaptionLine[data-out='true'] { text-decoration: line-through; opacity: .45; }
 @media (min-width: 900px) { .lgNote2Acts[data-three='true'] { grid-template-columns: 1fr; } }
+
+/* an eye for a shirt (lib/life/hood/shirtEye.ts): the real shirt, hung in the window, and three seasons */
+.lgEyeShirt { inline-size: min(56vw, 240px); block-size: auto; aspect-ratio: 1; object-fit: contain; filter: drop-shadow(0 18px 30px color-mix(in srgb, var(--life-scene-black) 80%, transparent)); animation: lgNote2In .5s var(--lg-ease) both; }
+.lgEyeTitle { margin: 0; font-family: var(--lg-head); font-size: 1.75rem; text-transform: uppercase; line-height: 1; color: var(--lg-cream); }
+.lgEyePicks { inline-size: min(100%, 22rem); display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.lgEyePicks .lgBtn { padding-inline: 6px; }
+@media (min-width: 900px) { .lgEyeShirt { inline-size: 280px; } .lgEyePicks { inline-size: 30rem; } }
