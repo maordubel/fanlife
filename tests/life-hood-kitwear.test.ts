@@ -52,3 +52,17 @@ describe('kitWear: the season shirt read from the real SVG', () => {
     expect(wornLook(x!, FB).pattern).toBe('hoops')
   })
 })
+
+import {wornYear} from '@/lib/life/hood/kitWear'
+describe('wornYear: the shirt he was given stays on until another is given', () => {
+  const base = {born: 1978, hasShirt: true, bought: [] as number[], windowDone: false}
+  it('first shirt, then the window season, then a bought one; never the future; none before the shirt', () => {
+    expect(wornYear({...base, age: 6, hasShirt: false})).toBeNull()
+    expect(wornYear({...base, age: 20})).toBe(1985)
+    expect(wornYear({...base, age: 20, windowDone: true})).toBe(1987)
+    expect(wornYear({...base, age: 20, windowDone: true, bought: [1990, 1983]})).toBe(1987)
+    expect(wornYear({...base, age: 12, bought: [1983, 1990]})).toBe(1985)
+    expect(wornYear({...base, age: 8, windowDone: true})).toBe(1985)
+    expect(wornYear({...base, born: null, age: 9})).toBeNull()
+  })
+})

@@ -145,3 +145,16 @@ export function kitCanvas(l: KitLook): HTMLCanvasElement | null {
   paintKit(l, g as unknown as Paint2D); return c
 }
 export const _forgetKits = () => { CACHE.clear(); NOW.clear() }
+
+/** the age he is given his first shirt, and the age the window shows the new season (F03, the-window-shirt) */
+export const FIRST_SHIRT_YEAR_AGE = 7, WINDOW_SHIRT_AGE = 9
+/**
+ * Which season he wears. The shirt he was given stays on until a chapter gives him another: the window's new season at
+ * nine (scene the-window-shirt, once he has stood at it), or a season he bought from the cupboard's rail. Never from the
+ * future: nothing past the year the life has reached. Null before he has a shirt.
+ */
+export function wornYear(o: {born: number | null | undefined; age: number; hasShirt: boolean; bought: readonly number[]; windowDone: boolean}): number | null {
+  if (typeof o.born !== 'number' || !o.hasShirt) return null
+  const now = o.born + o.age, owned = [o.born + FIRST_SHIRT_YEAR_AGE, ...(o.windowDone ? [o.born + WINDOW_SHIRT_AGE] : []), ...o.bought].filter(y => y <= now)
+  return owned.length ? Math.max(...owned) : o.born + FIRST_SHIRT_YEAR_AGE
+}

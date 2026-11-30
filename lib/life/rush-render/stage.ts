@@ -50,6 +50,7 @@ import {heroBody} from './human/age'
 export {heroBody}
 import {charNow, type CastId} from './human/kit'
 import {dressBoards, type Boards} from './look/boards'
+import {kitCanvas} from '../hood/kitWear'
 import {disposeFigure, HAIR, kitTexture, makeFigure, lookAt, makeHand, PANTS, pose, seedFigure, turnTo, SKIN_TONES, TOPS, type Cloth, type FigureData, type Gesture, type Mood} from './figure'
 
 export type Quality = 'high' | 'lite'
@@ -57,7 +58,7 @@ export type View = {cam: 'chase' | 'eyes'; ending: boolean; endT: number; outcom
   /** a conversation the player started: who speaks, the line's feeling (`talk.ts` → `feelOf`), and whether the words are still being typed */
   talk?: {who: string; key: string; mood?: Mood; gesture?: Gesture | null; you?: Mood; shot?: 'two' | 'close'; beat?: 'scarf' | null; speak: number} | null
   /** where to walk now to get to what he is after (`steer.ts → wayTo`): the marks on the ground at his feet point there */ way?: {x: number; z: number} | null
-  /** he has the club's shirt (false: he is a boy in a plain top; the shirt going on is a moment, `film.ts → first-shirt`) and the season's real shirt as a picture, for the film's prop */ shirt?: boolean; kit?: string | null
+  /** he has the club's shirt (false: he is a boy in a plain top; the shirt going on is a moment, `film.ts → first-shirt`) and the season's real shirt as a picture, for the film's prop */ shirt?: boolean; kit?: string | null; /** the season he wears (lib/life/hood/kitWear.ts): his body shows its colours and pattern */ wear?: import('../hood/kitWear').KitWear | null
   /** the scarf is round his neck (the job is done and he wears it) */ scarf?: boolean
   /** the scarf's end is still caught in the door of his room (tune.ts → doorScarfThere) */ doorScarf?: boolean
   /** the ball of a game on the court (courtGame.ts → gameBall) */ courtBall?: {x: number; y: number; z: number} | null
@@ -675,7 +676,9 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   let filmKid: THREE.Group | null = null
   // the shirt: plain until it is his; the season's real shirt held up in a film (a plane with the kit's own picture)
   const PLAIN_TOP = '#7b8088'
-  let shirtOn: boolean | null = null, kitSrc: string | null = null
+  let shirtOn: boolean | null = null, kitSrc: string | null = null, wornKey = ''
+  const kitTexes = new Map<string, THREE.Texture>()
+  const kitTexOf = (w: import('../hood/kitWear').KitWear) => { let t = kitTexes.get(w.key); if (!t) { const cv = kitCanvas(w); if (!cv) return null; t = keep(new THREE.CanvasTexture(cv)); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.channel = 1; kitTexes.set(w.key, t) } return t }
   const shirtProp = new THREE.Mesh(keep(new THREE.PlaneGeometry(1, 1.12)), keep(new THREE.MeshBasicMaterial({transparent: true, side: THREE.DoubleSide, alphaTest: 0.2, toneMapped: false})))
   shirtProp.visible = false; shirtProp.userData.dayFixed = true; shirtProp.renderOrder = 4; scene.add(shirtProp)
   const doorLights: THREE.PointLight[] = []
@@ -1246,7 +1249,8 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
       if (cb && !courtBall) { courtBall = new THREE.Mesh(keep(new THREE.IcosahedronGeometry(0.11, 1)), keep(std('#f1eee6', {roughness: 0.55}))); courtBall.castShadow = true; scene.add(courtBall) }
       if (courtBall) { courtBall.visible = !!cb; if (cb) { courtBall.position.set(cb.x, cb.y - 0.06, cb.z); courtBall.rotation.x += 0.2 } } }
     { const want = view.hood?.shirt !== false && !(film?.id === 'first-shirt' && film.shot < 2)
-      if (troupe && level.hood && want !== shirtOn) { shirtOn = want; troupe.recast(hero, heroCast, {top: want ? skin.p : PLAIN_TOP}); dressHero() }
+      const kw = want ? view.hood?.wear ?? null : null, kk = kw?.key ?? ''
+      if (troupe && level.hood && (want !== shirtOn || kk !== wornKey)) { shirtOn = want; wornKey = kk; const tex = kw ? kitTexOf(kw) : null; troupe.recast(hero, heroCast, {top: want ? (kw ? kw.main : skin.p) : PLAIN_TOP, kitTex: tex, kitKey: tex ? kk : '', trim: kw && tex ? kw.collar : undefined}); dressHero() }
       const pr = film?.prop ?? null, src = view.hood?.kit ?? null
       // (the kit is an SVG with no size of its own: it is drawn onto a canvas first, a picture a texture can always take)
       if (src && src !== kitSrc) { kitSrc = src; const im = new Image(); im.decoding = 'async'
@@ -1665,7 +1669,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   // dresses the two faces the story is about (the boy and his father); a full machine dresses the whole street corner.
   let lookRows: LookRow[] = [], heroAge = spec.age
   const decadeNow = () => (level.hood && typeof level.hood.year === 'number' ? decadeOfYear(level.hood.year + (heroAge - 11)) : null)
-  const dressHero = () => { if (troupe && level.hood && shirtOn === false) { troupe.wear(hero, null); return } if (troupe && level.hood && lookRows.length) troupe.wear(hero, heroAge < 19 ? lookFor(lookRows, {role: 'hero', club: spec.skin, decade: decadeNow(), age: heroAge}) : null) }
+  const dressHero = () => { if (troupe && level.hood && shirtOn !== null) { troupe.wear(hero, null); return } if (troupe && level.hood && lookRows.length) troupe.wear(hero, heroAge < 19 ? lookFor(lookRows, {role: 'hero', club: spec.skin, decade: decadeNow(), age: heroAge}) : null) }
   const dressPeople = () => { if (!troupe || !level.hood || !lookRows.length) return; for (const [id, f] of named) { const role = ROLE_OF[id]; if (!role || (lite && id !== 'dad')) continue; const row = lookFor(lookRows, {role, club: spec.skin, decade: decadeNow()}); if (row) troupe.wear(f, row) } }
   if (troupe && level.hood) void lookIndex().then(ix => { if (gone) return; lookRows = ix; dressHero(); dressPeople() })
   const setAge = (age: number) => {
