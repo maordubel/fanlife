@@ -10,8 +10,8 @@
  *  (`stand:goal` = heard) — the moment given up for a friend, which the friend keeps. Lay the cloth on the rail: he
  *  stays alone. Only from twelve, only with a mate who knows him, once in a life.
  *
- *  THE WAY HOME (the ending returns to the opening). When the last stage closes: somebody small at the door, a crooked
- *  knot. Tie it for them; hold the end while they learn; or give them the scarf and stay with his coat open. Who is at
+ *  THE WAY HOME (the ending returns to the opening). When the last stage closes: somebody at the door (the child is
+ *  nearly grown by then: no "small hand"), a crooked knot. Tie it for them; hold the end while they learn; or give them the scarf and stay with his coat open. Who is at
  *  the door is the life's own: his child if the life has one, else the new supporter he met at the ground, alone.
  */
 export type GestureId = 'long-way' | 'way-home' | 'after-loss' | /** one of the screenplay's chapters, walked into (scenes.ts) */ 'scene' | /** the contact strip (shutter.ts) */ 'print' | /** the away list (trip.ts) */ 'trip'

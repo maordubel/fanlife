@@ -81,7 +81,7 @@ export function dressHood(x: HoodCtx): HoodDress {
 
   /* the people: named, solid in the sim. Each sees the boy coming, turns to him, and — in a conversation he started — comes
      a step nearer, bends to him if he is small, and says the line with his face and his hands (`talk.ts` → `feelOf`). */
-  const figs = hood.people.map(p => { const f = x.person(p.look, p.id); f.position.set(p.x, 0, p.z); f.rotation.y = Math.atan2(level.start.x - p.x, level.start.z - p.z); scene.add(f); return {p, f, ox: 0, oz: 0} })
+  const figs = hood.people.map(p => { const f = x.person(p.look, p.id); f.position.set(p.x, 0, p.z); f.rotation.y = Math.atan2(level.start.x - p.x, level.start.z - p.z); scene.add(f); return {p, f, ox: 0, oz: 0, lx: p.x, lz: p.z} })
   const mark = new THREE.Mesh(keep(new THREE.OctahedronGeometry(0.17, 0)), keep(new THREE.MeshBasicMaterial({color: x.tint.clone().multiplyScalar(2), toneMapped: false}))); scene.add(mark)
   // the scarf in Dad's hands, before it goes round the boy's neck
   const scarfC = new THREE.Color(ok(skin.p, '#6b6f78')).lerp(new THREE.Color('#ffffff'), 0.12), scarfMat = std(scarfC, {roughness: 0.9, emissive: scarfC.clone(), emissiveIntensity: 0.4}), held = new THREE.Group(); held.visible = false; scene.add(held)
@@ -112,7 +112,11 @@ export function dressHood(x: HoodCtx): HoodDress {
         if (talking && d > 0.01) { const reach = small ? 0.72 : 0.92, go = d > 3.2 ? 0 : Math.max(0, Math.min(1.5, d - reach)) /* called from down the street he stays on his step: the lens is set on where he stands (stage.ts, farT) */; wx = (sim.x - p.x) / d * go; wz = (sim.z - p.z) / d * go }
         const mx = wx - q.ox, mz = wz - q.oz, md = Math.hypot(mx, mz), stepLen = Math.min(md, 1.25 * dt)
         if (md > 0.001) { q.ox += mx / md * stepLen; q.oz += mz / md * stepLen }
-        const mv = dt > 0 ? stepLen / dt : 0
+        // somebody walked along the street (hood/companion.ts moves the person himself): his own movement is his stride
+        // and the way he faces; a jump home at the end of the walk is not a stride
+        const pdx = p.x - q.lx, pdz = p.z - q.lz, pv0 = dt > 0 ? Math.hypot(pdx, pdz) / dt : 0, pv = pv0 < 14 ? pv0 : 0
+        q.lx = p.x; q.lz = p.z
+        const mv = Math.max(dt > 0 ? stepLen / dt : 0, pv)
         f.position.set(p.x + q.ox, f.position.y, p.z + q.oz)   // his height is the ground's (stage.ts, `standOn`)
         const to = Math.atan2(sim.x - f.position.x, sim.z - f.position.z)
         if (talking && talk) {
@@ -153,7 +157,8 @@ export function dressHood(x: HoodCtx): HoodDress {
             tails.forEach((m, i) => { const h = i ? wr : wl; m.visible = true; m.position.set(h.x, h.y - 0.2, h.z); m.scale.set(0.085, 0.36, 0.03); m.rotation.y = f.rotation.y; m.rotation.x = Math.sin(t * 2 + i) * 0.08 })
           }
         } else {
-          const nh = nearHim ? lookAt(f, to, dt) : 0
+          if (pv > 0.3) turnTo(f, Math.atan2(pdx, pdz), dt, 7, 5)
+          const nh = pv > 0.3 ? 0 : nearHim ? lookAt(f, to, dt) : 0
           const giver = live === p.id
           const hail = amb && p.id === 'kiosk' && amb.noticed.kiosk !== undefined && amb.t - amb.noticed.kiosk < 3.2
           const calls = !!amb?.captions.some(c => c.spot === p.id)

@@ -47,9 +47,9 @@ export const YOUNG: Mission[] = [
       a('his-door', [go('corner'), talk('mate', 'story.s.the-drift.door')], [{bond: 'mate', n: 1}, {rep: 1}]),
       a('ask-around', [talk('neighbour', 'story.s.the-drift.neighbour'), talk('kiosk', 'story.s.the-drift.kiosk')], [{bond: 'neighbour', n: 1}]),
     ],
-    complication: {choices: [{id: 'let-it-be', effects: [{flag: 'story:mate', v: 'drifted'}]}, {id: 'remind-him', effects: [{flag: 'story:mate', v: 'reminded'}, {bond: 'mate', n: 1}]}]},
+    complication: {choices: [{id: 'let-it-be', effects: [{flag: 'story:mate', v: 'drifted'}, {flag: 'story:mate-drifted'}]}, {id: 'remind-him', effects: [{flag: 'story:mate', v: 'reminded'}, {bond: 'mate', n: 1}]}]},
     converge: talk('mate', 'story.s.the-drift.mate'),
-    aftermath: [{flag: 'story:mate-drifted'}],
+    aftermath: [{bond: 'neighbour', n: 1}],
   },
   /* 4a–4d — the second fork: what you give your twenties to; all four reach the same night */
   {
@@ -66,7 +66,7 @@ export const YOUNG: Mission[] = [
   {
     ...young, id: 'the-coach', age: 23, giver: 'kiosk', place: 'corner', day: 'matchday', template: 'away-day', fork: 'young-route',
     approaches: [
-      a('the-list', [get('kiosk', 'paper'), talk('mate', 'story.s.the-coach.mate')], [{bond: 'mate', n: 1}]),
+      a('the-list', [go('corner')], [{bond: 'mate', n: 1}]),
       a('the-tin', [get('home', 'tin'), talk('kiosk', 'story.s.the-coach.kiosk')], [{bond: 'kiosk', n: 1}]),
       a('the-driver', [talk('neighbour', 'story.s.the-coach.neighbour')], [{bond: 'neighbour', n: 1}]),
     ],
@@ -77,7 +77,7 @@ export const YOUNG: Mission[] = [
   {
     ...young, id: 'the-vote', age: 23, giver: 'neighbour', place: 'school', day: 'any', fork: 'young-route',
     approaches: [
-      a('count-hands', [go('school'), talk('mate', 'story.s.the-vote.mate')], [{bond: 'mate', n: 1}]),
+      a('count-hands', [go('school')], [{bond: 'mate', n: 1}]),
       a('the-leaflet', [get('kiosk', 'paper', 2), get('home', 'glue')], [{rep: 1}]),
       a('the-speech', [talk('neighbour', 'story.s.the-vote.neighbour')], [{bond: 'neighbour', n: 1}, {rep: 1}]),
     ],

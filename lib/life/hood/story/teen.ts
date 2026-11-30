@@ -87,7 +87,7 @@ export const TEEN: Mission[] = [
       a('work-it', [get('kiosk', 'bag', 3), get('corner', 'bottle', 2)], [{money: 4}, {bond: 'kiosk', n: 1}]),
       a('dads-overtime', [talk('dad', 'story.s.too-dear.dad')], [{money: 4}, {bond: 'dad', n: 1}, {flag: 'story:dad-paid'}]),
       a('the-pot', [talk('mate', 'story.s.too-dear.mate')], [{money: 4}, {flag: 'story:owe:crew'}]),
-      a('sell-the-album', [talk('kiosk', 'story.s.too-dear.album')], [{money: 6}, {flag: 'story:sold-album'}], {has: ['story:done:missing-square']}),
+      a('sell-the-album', [talk('kiosk', 'story.s.too-dear.album')], [{money: 6}, {flag: 'story:sold-album'}, {drop: 'album'}], {has: ['story:done:missing-square']}),
     ],
     complication: {choices: [{id: 'take-it', effects: [{flag: 'story:owe:group'}, {bond: 'mate', n: 1}]}, {id: 'radio', effects: [{flag: 'story:final', v: 'radio'}, {rep: 1}]}]},
     converge: go('ground'),
@@ -98,7 +98,7 @@ export const TEEN: Mission[] = [
     ...teen, id: 'the-end', age: 16, giver: 'mate', place: 'pitch', day: 'matchday', template: 'tifo-carry', fork: 'teen-route',
     approaches: [
       a('carry', [get('kiosk', 'roll', 2), go('pitch')], [{rep: 2}]),
-      a('paint-night', [get('home', 'paint'), get('school', 'cloth')], [{bond: 'mate', n: 1}]),
+      a('paint-night', [get('home', 'paint'), go('pitch')], [{bond: 'mate', n: 1}]),
       a('lookout', [go('corner'), talk('mate', 'story.s.the-end.mate')], [{rep: 1}]),
       // (he has lifted his card with the whole end, on three: display.ts)
       a('count-them-in', [go('pitch')], [{rep: 2}, {bond: 'mate', n: 1}], {has: ['display:clean']}),
@@ -122,7 +122,7 @@ export const TEEN: Mission[] = [
     ...teen, id: 'the-room', age: 16, giver: 'neighbour', place: 'school', day: 'any', fork: 'teen-route',
     approaches: [
       a('the-meeting', [go('school'), talk('neighbour', 'story.s.the-room.neighbour')], [{bond: 'neighbour', n: 1}]),
-      a('the-fanzine', [get('kiosk', 'paper'), get('home', 'scissors'), get('home', 'glue')], [{rep: 1}]),
+      a('the-fanzine', [get('kiosk', 'paper'), get('home', 'scissors'), go('kiosk')], [{rep: 1}]),
       a('the-letter', [get('home', 'paper'), go('kiosk')], [{flag: 'story:wrote-letter'}]),
     ],
     complication: {choices: [{id: 'speak', effects: [{rep: 2}]}, {id: 'listen', effects: [{bond: 'neighbour', n: 1}]}]},
@@ -168,7 +168,7 @@ export const TEEN: Mission[] = [
       {id: 'silence', effects: [{bond: 'dad', n: 1}]},
     ]},
     converge: talk('dad', 'story.s.the-only-bus.dad'),
-    aftermath: [{flag: 'story:first-duty'}, {keep: 'late-slip'}],
+    aftermath: [{keep: 'late-slip'}],
   },
   /* 9 — the friend on the steps with nothing in his hands */
   {
