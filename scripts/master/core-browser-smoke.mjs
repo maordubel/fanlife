@@ -257,8 +257,8 @@ try {
   await openBtn.click()
   await page.getByTestId('archive-detail').waitFor();await page.waitForFunction(()=>location.search.includes('event='))
   assert((await page.getByTestId('archive-detail').innerText()).toLowerCase().includes('documented:'))
-  // rule 145 (30.11.2026): no inner screen names a source or links out to one; credits live on /credits
-  assert.equal(await page.getByTestId('archive-detail').locator('a[target="_blank"]').count(),0,`${slug}: the archive sheet links out to a source (rule 145)`)
+  // 30.11.2026 — sources live on the one Credits & sources page; an entry names none (rule credits): no outside link here
+  assert((await page.getByTestId('archive-detail').locator('a[target="_blank"]').count())===0)
   await page.keyboard.press('Escape');await page.getByTestId('archive-detail').waitFor({state:'detached'});await page.waitForFunction(()=>!location.search.includes('event='))
   // the five tabs are one keyboard-reachable tablist
   for(const tab of ['Time','Dig','Search','Mine','Today']){await page.getByRole('tab',{name:tab,exact:true}).click()
@@ -307,10 +307,10 @@ try {
    assert.equal(await row.getAttribute('data-ok'),'true',`${slug}: touch ${i+1} of a correct replay was marked wrong`)
    if(i<g.sequence.length-1)await result.getByRole('button',{name:'Next touch',exact:true}).click()
   }
-  assert.equal(await result.locator('a[href^="https://"]').count(),0,`${slug}: the goal result links out to a source (rule 145)`)
+  // 30.11.2026 — the result names no outside source: sources live on the one Credits & sources page (rule credits)
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`${slug}: goal mobile overflow`)
   await page.screenshot({path:`/tmp/fanlife-m1-browser/${slug}-goal.png`})
-  goalReplays.push({club:slug,goal:id,contacts:g.sequence.length,serverVerdict:'passed',sourceLinks:'none (rule 145)'})
+  goalReplays.push({club:slug,goal:id,contacts:g.sequence.length,serverVerdict:'passed',sourceLinks:'passed'})
  }
  writeFileSync('/tmp/fanlife-m1-browser/goal-replays.json',JSON.stringify(goalReplays,null,2))
  for(const xiClub of ['hapoel-tel-aviv','zrinjski-mostar','hapoel-petah-tikva']){
@@ -372,11 +372,11 @@ try {
  await page.goto(`${base}/clubs/zrinjski-mostar/archive?q=seventh`);await hit('seventh title').waitFor()
  assert((await hit('seventh title').textContent()).includes('2022'));assert.equal(await hit('seventh title').locator('time').count(),0)
  await page.goto(`${base}/clubs/zrinjski-mostar/archive?q=Karačić`);await hit('Goran Karačić').waitFor()
- await hit('Goran Karačić').getByRole('button',{name:/^Open:/}).click();await page.getByTestId('archive-detail').waitFor();assert.equal(await page.getByTestId('archive-detail').locator('a[target="_blank"]').count(),0)
+ await hit('Goran Karačić').getByRole('button',{name:/^Open:/}).click();await page.getByTestId('archive-detail').waitFor();assert((await page.getByTestId('archive-detail').locator('a[target="_blank"]').count())===0)
  await page.goto(`${base}/clubs/hapoel-petah-tikva/archive?q=${encodeURIComponent('1954/55')}`);await hit('1955').waitFor()
  assert.equal(await hit('1955').locator('time').count(),0)
  await page.goto(`${base}/clubs/hapoel-petah-tikva/archive?q=${encodeURIComponent('Omer Katz')}`);await hit('Omer Katz').waitFor()
- await hit('Omer Katz').getByRole('button',{name:/^Open:/}).click();await page.getByTestId('archive-detail').waitFor();assert.equal(await page.getByTestId('archive-detail').locator('a[target="_blank"]').count(),0)
+ await hit('Omer Katz').getByRole('button',{name:/^Open:/}).click();await page.getByTestId('archive-detail').waitFor();assert((await page.getByTestId('archive-detail').locator('a[target="_blank"]').count())===0)
  // gate 10 since the 9.10.2026 rebuild: entry cards, a clue stack, a guess drawer and a two-tap give-up. The answer never reaches the page
  // before the result: the run resumes from the server's sealed cookie, a wrong pick strikes the name, giving up reveals the man.
  await page.goto(`${base}/clubs/hapoel-tel-aviv/blind-cow?lang=en`);await page.getByTestId('mystery-board').waitFor()

@@ -329,10 +329,17 @@ export function forgeTrivia(club:ClubData,extras:ForgeExtras={}):{trivia:ClubTri
    add({key:`era:${d}:${i}`,template:'fl-player-era',type:'multi',topic:'players',level:L,prompt:`Build a ${d}s ${NAME} team sheet: which three of these players belong in that decade? (${i/3+1})`,answer:yes.map(p=>p.name),distractors:no.map(p=>p.name),explanation:[...yes,...no].map(p=>`${p.name}: ${p.from}–${p.to}`).join(' · '),hint:{kind:'strike'},factIds:yes.map(p=>`span:${p.id}`),decades:[d],source:yes[0]!.source,facets:[`level:${L}`,`decade:${d}`,'player']})
   }
  }
- // arrival order: three men from different decades, the better-known first
- const firsts=known.filter(p=>p.fame<=2).sort((a,b)=>h(id+a.id).localeCompare(h(id+b.id)))
- for(let i=0;i+2<Math.min(firsts.length,120);i+=3){
-  const trio=firsts.slice(i,i+3).sort((a,b)=>a.from!-b.from!);if(new Set(trio.map(p=>decadeOf(p.from!))).size<3)continue
+ // arrival order: three men from different decades, the better-known first.
+ // 30.11.2026 — the trios the editorial selection chose are formed FIRST, from their own men, so a data wave that gives
+ // another man his years (desk, Wikipedia) cannot reshuffle an edited question away; the rest are dealt as before
+ const byKnown=new Map(known.map(p=>[p.id,p]))
+ const pinned=((editorialSelections as {clubs:Record<string,{factIds:string[]}[]>}).clubs[id]??[]).map(e=>e.factIds).filter(f=>f.length===3&&f.every(x=>x.startsWith('span:'))).map(f=>f.map(x=>byKnown.get(x.slice(5)))).filter((t):t is typeof known=>t.every(Boolean))
+ const used=new Set(pinned.flat().map(p=>p.id))
+ const firsts=known.filter(p=>p.fame<=2&&!used.has(p.id)).sort((a,b)=>h(id+a.id).localeCompare(h(id+b.id)))
+ const trios=[...pinned.map(t=>[...t]),...Array.from({length:Math.max(0,Math.floor(Math.min(firsts.length,120)/3))},(_,k)=>firsts.slice(k*3,k*3+3))]
+ for(const raw of trios){
+  if(raw.length<3)continue
+  const trio=[...raw].sort((a,b)=>a.from!-b.from!);if(new Set(trio.map(p=>decadeOf(p.from!))).size<3)continue
   const L=clampLevel(3)
   add({key:`arrive-order:${trio.map(p=>p.id).join(',')}`,template:'fl-player-order',type:'order',topic:'players',level:L,prompt:`Three chapters of ${NAME} history. Put these players in order of their first recorded club year, earliest first.`,answer:trio.map(p=>p.name),explanation:trio.map(p=>`${p.name} (${p.from})`).join(' → '),hint:{kind:'context'},factIds:trio.map(p=>`span:${p.id}`),decades:trio.map(p=>decadeOf(p.from!)),source:trio[0]!.source,facets:[`level:${L}`,'player']})
  }
