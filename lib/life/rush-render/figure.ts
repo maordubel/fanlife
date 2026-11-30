@@ -48,73 +48,79 @@ export const PANTS = ['#2c3446', '#2b2f3a', '#3a3f4f', '#1f2430', '#4a4f5e'] as 
 const std = (color: THREE.ColorRepresentation, o: THREE.MeshStandardMaterialParameters = {}) => new THREE.MeshStandardMaterial({color, roughness: 0.78, metalness: 0, ...o})
 const lathe = (pts: [number, number][], seg: number) => new THREE.LatheGeometry(pts.map(([x, y]) => new THREE.Vector2(x, y)), seg)
 
-let G: Record<string, THREE.BufferGeometry> | null = null
-function geos(): Record<string, THREE.BufferGeometry> {
-  if (G) return G
-  G = {
-    torso: lathe([[0.001, 0], [0.152, 0], [0.162, 0.08], [0.172, 0.2], [0.198, 0.34], [0.208, 0.42], [0.19, 0.49], [0.12, 0.535], [0.055, 0.55]], 28),
-    hips: lathe([[0.001, -0.15], [0.16, -0.15], [0.172, -0.06], [0.162, 0.05], [0.001, 0.06]], 24),
-    sleeve: lathe([[0.001, -0.17], [0.064, -0.17], [0.07, -0.08], [0.074, 0], [0.04, 0.03]], 16),
-    thigh: new THREE.CapsuleGeometry(0.074, 0.34, 4, 12).translate(0, -0.17, 0),
-    shin: new THREE.CapsuleGeometry(0.058, 0.34, 4, 12).translate(0, -0.17, 0),
-    upper: new THREE.CapsuleGeometry(0.05, 0.2, 4, 10).translate(0, -0.12, 0),
-    fore: new THREE.CapsuleGeometry(0.045, 0.2, 4, 10).translate(0, -0.1, 0),
-    hand: new THREE.SphereGeometry(0.052, 12, 10),
-    shoe: new THREE.CapsuleGeometry(0.058, 0.12, 4, 10).rotateX(Math.PI / 2),
+let G: Record<string, THREE.BufferGeometry> | null = null, GL: Record<string, THREE.BufferGeometry> | null = null
+/** the far figure (a person past the distance a face reads at): the same parts with about a third of the segments */
+let LOW = false
+const q = (n: number, least = 4) => LOW ? Math.max(least, Math.round(n * 0.34)) : n
+function geos(low = false): Record<string, THREE.BufferGeometry> {
+  if (low ? GL : G) return (low ? GL : G)!
+  LOW = low
+  const made: Record<string, THREE.BufferGeometry> = {
+    torso: lathe([[0.001, 0], [0.152, 0], [0.162, 0.08], [0.172, 0.2], [0.198, 0.34], [0.208, 0.42], [0.19, 0.49], [0.12, 0.535], [0.055, 0.55]], q(28)),
+    hips: lathe([[0.001, -0.15], [0.16, -0.15], [0.172, -0.06], [0.162, 0.05], [0.001, 0.06]], q(24)),
+    sleeve: lathe([[0.001, -0.17], [0.064, -0.17], [0.07, -0.08], [0.074, 0], [0.04, 0.03]], q(16)),
+    thigh: new THREE.CapsuleGeometry(0.074, 0.34, q(4, 1), q(12)).translate(0, -0.17, 0),
+    shin: new THREE.CapsuleGeometry(0.058, 0.34, q(4, 1), q(12)).translate(0, -0.17, 0),
+    upper: new THREE.CapsuleGeometry(0.05, 0.2, q(4, 1), q(10)).translate(0, -0.12, 0),
+    fore: new THREE.CapsuleGeometry(0.045, 0.2, q(4, 1), q(10)).translate(0, -0.1, 0),
+    hand: new THREE.SphereGeometry(0.052, q(12), q(10, 3)),
+    shoe: new THREE.CapsuleGeometry(0.058, 0.12, q(4, 1), q(10)).rotateX(Math.PI / 2),
     sole: new THREE.BoxGeometry(0.12, 0.035, 0.27),
-    neck: new THREE.CylinderGeometry(0.052, 0.058, 0.11, 12),
-    head: new THREE.SphereGeometry(0.15, 28, 20),
-    ear: new THREE.SphereGeometry(0.034, 10, 8),
-    nose: new THREE.SphereGeometry(0.026, 12, 10),
-    eye: new THREE.SphereGeometry(0.027, 14, 10),
-    iris: new THREE.SphereGeometry(0.0175, 12, 10),
-    glint: new THREE.SphereGeometry(0.005, 6, 5),
-    brow: new THREE.CapsuleGeometry(0.0085, 0.044, 3, 6).rotateZ(Math.PI / 2),
-    smile: new THREE.TorusGeometry(0.03, 0.0085, 6, 16, Math.PI),
-    mouth: new THREE.SphereGeometry(0.032, 14, 10),
-    hairShort: new THREE.SphereGeometry(0.163, 24, 14, 0, Math.PI * 2, 0, 1.3),
-    hairBack: new THREE.SphereGeometry(0.16, 20, 12, Math.PI, Math.PI, 0, 2.15),
-    capTop: new THREE.SphereGeometry(0.168, 22, 12, 0, Math.PI * 2, 0, Math.PI / 2),
-    brim: new THREE.CylinderGeometry(0.12, 0.12, 0.014, 18, 1, false, -Math.PI / 2, Math.PI),
-    band: new THREE.TorusGeometry(0.158, 0.022, 8, 28),
-    mustache: new THREE.CapsuleGeometry(0.014, 0.07, 3, 8).rotateZ(Math.PI / 2),
-    collar: new THREE.TorusGeometry(0.07, 0.018, 8, 20),
-    scarfRing: new THREE.TorusGeometry(0.095, 0.038, 10, 24),
+    neck: new THREE.CylinderGeometry(0.052, 0.058, 0.11, q(12)),
+    head: new THREE.SphereGeometry(0.15, q(28), q(20, 3)),
+    ear: new THREE.SphereGeometry(0.034, q(10), q(8, 3)),
+    nose: new THREE.SphereGeometry(0.026, q(12), q(10, 3)),
+    eye: new THREE.SphereGeometry(0.027, q(14), q(10, 3)),
+    iris: new THREE.SphereGeometry(0.0175, q(12), q(10, 3)),
+    glint: new THREE.SphereGeometry(0.005, q(6), q(5, 3)),
+    brow: new THREE.CapsuleGeometry(0.0085, 0.044, q(3, 1), q(6)).rotateZ(Math.PI / 2),
+    smile: new THREE.TorusGeometry(0.03, 0.0085, q(6, 3), q(16), Math.PI),
+    mouth: new THREE.SphereGeometry(0.032, q(14), q(10, 3)),
+    hairShort: new THREE.SphereGeometry(0.163, q(24), q(14, 3), 0, Math.PI * 2, 0, 1.3),
+    hairBack: new THREE.SphereGeometry(0.16, q(20), q(12, 3), Math.PI, Math.PI, 0, 2.15),
+    capTop: new THREE.SphereGeometry(0.168, q(22), q(12, 3), 0, Math.PI * 2, 0, Math.PI / 2),
+    brim: new THREE.CylinderGeometry(0.12, 0.12, 0.014, q(18), 1, false, -Math.PI / 2, Math.PI),
+    band: new THREE.TorusGeometry(0.158, 0.022, q(8, 3), q(28)),
+    mustache: new THREE.CapsuleGeometry(0.014, 0.07, q(3, 1), q(8)).rotateZ(Math.PI / 2),
+    collar: new THREE.TorusGeometry(0.07, 0.018, q(8, 3), q(20)),
+    scarfRing: new THREE.TorusGeometry(0.095, 0.038, q(10, 3), q(24)),
     scarfTail: new THREE.BoxGeometry(0.075, 0.3, 0.018).translate(0, -0.15, 0),
     scarfEnd: new THREE.BoxGeometry(0.077, 0.045, 0.02),
-    pack: new THREE.CapsuleGeometry(0.13, 0.14, 6, 14),
-    strap: new THREE.TorusGeometry(0.13, 0.012, 6, 16, Math.PI * 1.1),
-    vest: lathe([[0.001, 0.04], [0.176, 0.04], [0.186, 0.2], [0.208, 0.34], [0.214, 0.44], [0.13, 0.5], [0.001, 0.5]], 28),
-    roll: new THREE.CylinderGeometry(0.16, 0.16, 1.15, 18).rotateZ(Math.PI / 2),
-    palm: new THREE.CapsuleGeometry(0.03, 0.035, 6, 12),
-    phal1: new THREE.CapsuleGeometry(0.0092, 0.026, 4, 8).translate(0, -0.013 - 0.0092, 0),
-    phal2: new THREE.CapsuleGeometry(0.0082, 0.02, 4, 8).translate(0, -0.01 - 0.0082, 0),
-    thumb1: new THREE.CapsuleGeometry(0.011, 0.024, 4, 8).translate(0, -0.012 - 0.011, 0),
-    thumb2: new THREE.CapsuleGeometry(0.0095, 0.018, 4, 8).translate(0, -0.009 - 0.0095, 0),
+    pack: new THREE.CapsuleGeometry(0.13, 0.14, q(6, 1), q(14)),
+    strap: new THREE.TorusGeometry(0.13, 0.012, q(6, 3), q(16), Math.PI * 1.1),
+    vest: lathe([[0.001, 0.04], [0.176, 0.04], [0.186, 0.2], [0.208, 0.34], [0.214, 0.44], [0.13, 0.5], [0.001, 0.5]], q(28)),
+    roll: new THREE.CylinderGeometry(0.16, 0.16, 1.15, q(18)).rotateZ(Math.PI / 2),
+    palm: new THREE.CapsuleGeometry(0.03, 0.035, q(6, 1), q(12)),
+    phal1: new THREE.CapsuleGeometry(0.0092, 0.026, q(4, 1), q(8)).translate(0, -0.013 - 0.0092, 0),
+    phal2: new THREE.CapsuleGeometry(0.0082, 0.02, q(4, 1), q(8)).translate(0, -0.01 - 0.0082, 0),
+    thumb1: new THREE.CapsuleGeometry(0.011, 0.024, q(4, 1), q(8)).translate(0, -0.012 - 0.011, 0),
+    thumb2: new THREE.CapsuleGeometry(0.0095, 0.018, q(4, 1), q(8)).translate(0, -0.009 - 0.0095, 0),
     // the face has bones under it: a jaw that narrows to the chin, lids over the eyes, a lip under the mouth
-    jaw: new THREE.SphereGeometry(0.15, 24, 16, 0, Math.PI * 2, Math.PI * 0.42, Math.PI * 0.58),
-    lid: new THREE.SphereGeometry(0.03, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.42),
-    lowerLip: new THREE.CapsuleGeometry(0.009, 0.036, 3, 8).rotateZ(Math.PI / 2),
+    jaw: new THREE.SphereGeometry(0.15, q(24), q(16, 3), 0, Math.PI * 2, Math.PI * 0.42, Math.PI * 0.58),
+    lid: new THREE.SphereGeometry(0.03, q(12), q(8, 3), 0, Math.PI * 2, 0, Math.PI * 0.42),
+    lowerLip: new THREE.CapsuleGeometry(0.009, 0.036, q(3, 1), q(8)).rotateZ(Math.PI / 2),
     // hair with weight: a crown that sits proud of the skull, a fringe, a parting; long hair falls to the shoulders
-    hairCrown: new THREE.SphereGeometry(0.172, 24, 14, 0, Math.PI * 2, 0, 1.05),
-    fringe: new THREE.TorusGeometry(0.15, 0.028, 8, 20, Math.PI * 0.9),
-    hairLong: new THREE.CylinderGeometry(0.165, 0.2, 0.42, 20, 1, true, Math.PI * 0.55, Math.PI * 0.9),
-    curl: new THREE.SphereGeometry(0.036, 8, 6),
-    glassRim: new THREE.TorusGeometry(0.03, 0.004, 6, 16),
-    glassBridge: new THREE.CylinderGeometry(0.003, 0.003, 0.05, 6).rotateZ(Math.PI / 2),
+    hairCrown: new THREE.SphereGeometry(0.172, q(24), q(14, 3), 0, Math.PI * 2, 0, 1.05),
+    fringe: new THREE.TorusGeometry(0.15, 0.028, q(8, 3), q(20), Math.PI * 0.9),
+    hairLong: new THREE.CylinderGeometry(0.165, 0.2, 0.42, q(20), 1, true, Math.PI * 0.55, Math.PI * 0.9),
+    curl: new THREE.SphereGeometry(0.036, q(8), q(6, 3)),
+    glassRim: new THREE.TorusGeometry(0.03, 0.004, q(6, 3), q(16)),
+    glassBridge: new THREE.CylinderGeometry(0.003, 0.003, 0.05, q(6)).rotateZ(Math.PI / 2),
     // clothes that read as clothes: a belt, trouser cuffs, socks, a zip, a hem, a skirt
-    belt: new THREE.TorusGeometry(0.168, 0.016, 8, 28),
+    belt: new THREE.TorusGeometry(0.168, 0.016, q(8, 3), q(28)),
     buckle: new THREE.BoxGeometry(0.04, 0.03, 0.012),
-    cuff: new THREE.CylinderGeometry(0.064, 0.07, 0.07, 12),
-    sock: new THREE.CylinderGeometry(0.058, 0.062, 0.05, 12),
+    cuff: new THREE.CylinderGeometry(0.064, 0.07, 0.07, q(12)),
+    sock: new THREE.CylinderGeometry(0.058, 0.062, 0.05, q(12)),
     zip: new THREE.BoxGeometry(0.012, 0.42, 0.006),
-    hem: new THREE.TorusGeometry(0.155, 0.012, 6, 28),
-    skirt: new THREE.CylinderGeometry(0.17, 0.26, 0.5, 20, 1, true),
+    hem: new THREE.TorusGeometry(0.155, 0.012, q(6, 3), q(28)),
+    skirt: new THREE.CylinderGeometry(0.17, 0.26, 0.5, q(20), 1, true),
     pocket: new THREE.BoxGeometry(0.1, 0.11, 0.006),
     blob: new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2),
   }
-  G.torso!.computeVertexNormals()
-  return G
+  LOW = false
+  made.torso!.computeVertexNormals()
+  if (low) GL = made; else G = made
+  return made
 }
 
 /** the shirt cloth wrapped round the lathe: u runs round the body, u = 0 is the chest */
@@ -143,8 +149,8 @@ export function kitTexture(c: Cloth): THREE.CanvasTexture {
  * lies along the index. It hangs from the wrist along −y; the palm faces +z of the hand's own frame and every finger
  * curls towards it. `grip` 0 is a hand at rest (a soft cascade, index least, little finger most), 1 a closed fist.
  */
-export function makeHand(skin: THREE.Material, grip = 0, role = 'skin', out?: THREE.Mesh[]): THREE.Group {
-  const g = geos(), hand = new THREE.Group()
+export function makeHand(skin: THREE.Material, grip = 0, role = 'skin', out?: THREE.Mesh[], far = false): THREE.Group {
+  const g = geos(far), hand = new THREE.Group()
   const add = (geo: THREE.BufferGeometry, parent: THREE.Object3D, x = 0, y = 0, z = 0) => { const m = new THREE.Mesh(geo, skin); m.position.set(x, y, z); m.castShadow = true; m.userData.role = role; parent.add(m); out?.push(m); return m }
   add(g.palm!, hand, 0, -0.045, 0).scale.set(1.15, 1, 0.5)
   const fingers: THREE.Object3D[] = []
@@ -169,6 +175,8 @@ export type FigureOptions = {
   kit?: boolean; scarf?: boolean; band?: boolean; pack?: boolean; vest?: boolean; cap?: boolean; mustache?: boolean
   longSleeves?: boolean; hairStyle?: 'short' | 'bald' | 'curly' | 'long' | 'bun'; skinTone?: string; hair?: string; top?: string; pants?: string; shoe?: string
   child?: boolean; scale?: number; template?: boolean; roll?: boolean
+  /** a figure only ever seen past the distance a face reads at (the instanced crowd behind the skinned people): light parts */
+  far?: boolean
   /** a woman's build: narrower shoulders, a skirt over the legs when asked; glasses; the eye's colour plate */
   female?: boolean; skirt?: string; glasses?: boolean; eyes?: number; denim?: boolean; jacket?: string
   /** no contact shadow (a figure drawn by instancing draws none; the flat draws its own) */
@@ -182,7 +190,7 @@ export type Face = {eyes: THREE.Mesh[]; irises: THREE.Object3D[]; brows: THREE.M
 export type FigureData = {J: Joints; face: Face; meshes: THREE.Mesh[]; blink: number; phase: number; materials: THREE.Material[]; /** a child moves like a child */ child?: boolean; /** the scarf's own meshes (it can be put on) */ scarf?: THREE.Object3D[]; /** what `pose` remembers between frames */ s?: unknown}
 
 export function makeFigure(cloth: Cloth, kitMap: THREE.Texture, o: FigureOptions = {}): THREE.Group {
-  const g = geos()
+  const g = geos(!!o.far)
   const tone = o.skinTone ?? SKIN_TONES[1], hairC = o.hair ?? HAIR[0]
   const fem = !!o.female
   // cloth bump maps and the eye plate from the shared realism pack (null on the server; the plain material then)
@@ -255,7 +263,7 @@ export function makeFigure(cloth: Cloth, kitMap: THREE.Texture, o: FigureOptions
     part(g.fore!, o.longSleeves ? torsoMat : M.skin, o.longSleeves ? 'top' : 'skin', el)
     const wr = J['wrist' + L] = node(el, 0, -0.22, 0)
     // the hand: palm towards the body, fingers falling into a soft curl
-    const hd = makeHand(M.skin, 0, 'skin', meshes); hd.rotation.y = -s * Math.PI / 2; if (s > 0) hd.scale.x = -1; hd.position.y = 0.01; wr.add(hd); J['hand' + L] = hd
+    const hd = makeHand(M.skin, 0, 'skin', meshes, !!o.far); hd.rotation.y = -s * Math.PI / 2; if (s > 0) hd.scale.x = -1; hd.position.y = 0.01; wr.add(hd); J['hand' + L] = hd
   }
   J.neck = node(J.chest, 0, 0.53, 0)
   part(g.neck!, M.skin, 'skin', J.neck, 0, 0.05, 0)

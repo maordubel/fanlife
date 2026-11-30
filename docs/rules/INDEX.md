@@ -14,9 +14,15 @@ Adding a rule: write `docs/rules/<next number>.md` and add one line here under i
 - [life-open-world](life-open-world.md) · the whole world in the new picture, never the old engine; the stand is part of the street (gate, tunnel, walkway, terrace, pitch); near people are people, the far ground is a crowd; the home and the school are behind their doors in the same scene, a lens to a room, and the small things are the story
 - `life-stick-follows-the-picture.md` — up on the stick is away from the lens, the frame held while the stick is held; a lazy lens that shows the street, never a facade; nothing solid between the lens and him; the way goes round corners
 - `life-a-quest-starts-by-his-own-act.md` — after the first chapter nothing is accepted or tracked for him: heard about, the notebook (Promised · Heard about · My places), tracking by his own choice
-- `life-wakes-in-his-room.md` — a new life begins in his own room; Dad's first offer is made outside, face to face; the cold open sees Dad from the street
+- `life-wakes-in-his-room.md` — a new life begins in his own room; Dad's first offer is made outside, face to face; the cold open sees Dad from the street; who hears the radio first; Mum's loaf, three ends
 - `life-the-court.md` — the neighbourhood pitch is an open asphalt court among the blocks (a lot of its own beside the second side street); the story's place keeps its point at its mouth
 - `life-ways-of-knowing.md` — how he knew of the night's goal is kept (seen · heard · radio · told); each stands on the archive row; the newest night only
+- `life-the-note.md` — a second leg's chapter hands him the note: the first night from the archive on its back, he turns it over, writes or folds; who went through is never said
+- `life-gestures.md` — a directed moment is one picture, one line, three things his hands can do (the long way home at the barrier; the way home that ends the life); never an answer box
+- `life-a-chosen-dream.md` — from thirteen a dream written in the notebook counts what he already does, at three marks; only dreams that can be counted honestly are offered
+- `life-the-street-remembers.md` — a walk gives recognition back: the club's own things of the years he has lived, in the street (bill frames on the lamp posts); the Drive art library is THE WORKER's catalogue
+- `life-scenes-he-walks-into.md` — the screenplay's chapters as scenes that are THERE at their age and place; looking is his; three gestures; nothing lost by leaving one alone
+- `life-skills-of-a-supporter.md` — one mark on the glass, several skills (aim, listening, rhythm); never timed out, nothing lost; the song at the barrier is a press on every beat
 - `life-album-by-seasons.md` — the sticker album is a page to a season of his life; the hunt is said on the glass (HUD count, the found card names its page, where to look); a page made whole is said out loud
 - `life-the-boy-with-the-ball.md` — the pass is an invitation seen before it is needed, answered by slowing or walking toward them, played to where he will be; walking on costs nothing
 - [life-nights-of-a-life](life-nights-of-a-life.md) · a thin YEAR reads the club's recorded matches (not only a thin timeline); the pack may choose a chapter's night (`chapterNights`); one publisher is not a record

@@ -803,3 +803,64 @@
 .lgAim i { position: absolute; inset-block: 5px; inset-inline-start: calc(50% + var(--aim, 0) * 46% - 12px); inline-size: 24px; border-radius: 999px; background: var(--lg-cream); box-shadow: 0 0 0 3px color-mix(in srgb, var(--life-scene-black) 55%, transparent); }
 .lgAim[data-in='true'] i { background: var(--lg-accent); }
 @media (min-width: 900px) { .lgAim { inset-block-end: 150px; inline-size: 340px; } }
+
+/* ───────── the note (lib/life/hood/note.ts): a slip of paper, tonight on the front, the first night in pencil on the back ───────── */
+.lgNote2 { justify-content: center; align-items: center; gap: 18px; padding: 24px 20px; background: color-mix(in srgb, var(--life-scene-black) 82%, transparent); }
+.lgNote2Paper { inline-size: min(100%, 22rem); min-block-size: 11rem; padding: 22px 20px; display: grid; align-content: center; gap: 8px; background: var(--lg-cream); color: var(--life-scene-black); border-radius: 3px; box-shadow: 0 18px 44px color-mix(in srgb, var(--life-scene-black) 70%, transparent); transform: rotate(-1.6deg); animation: lgNote2In .5s var(--lg-ease) both; background-image: repeating-linear-gradient(to bottom, transparent 0 27px, color-mix(in srgb, var(--life-scene-black) 9%, transparent) 27px 28px); }
+.lgNote2Paper[data-over='true'] { transform: rotate(1.2deg); animation: lgNote2Turn .55s var(--lg-ease) both; }
+.lgNote2Paper small { font-family: var(--lg-head); letter-spacing: .18em; text-transform: uppercase; font-size: .625rem; opacity: .6; }
+.lgNote2Paper b { font-family: var(--lg-head); font-size: 1.75rem; line-height: 1.05; text-transform: uppercase; }
+.lgNote2Paper i { font-size: 1.5rem; line-height: 1.15; font-style: italic; opacity: .72; }
+.lgNote2Paper span { font-size: .9375rem; font-weight: 600; }
+.lgNote2Say { font-size: 1.0625rem; color: var(--lg-cream); font-style: italic; }
+.lgNote2 > .lgBtn, .lgNote2Acts { inline-size: min(100%, 22rem); }
+.lgNote2Acts { display: grid; gap: 10px; }
+@keyframes lgNote2In { from { opacity: 0; transform: translateY(18px) rotate(-6deg); } }
+@keyframes lgNote2Turn { 0% { transform: rotateY(88deg) rotate(-1.6deg); } 100% { transform: rotateY(0) rotate(1.2deg); } }
+@media (min-width: 900px) { .lgNote2Paper { inline-size: 28rem; min-block-size: 13rem; padding: 30px 28px; } .lgNote2Paper b { font-size: 2.25rem; } .lgNote2 > .lgBtn, .lgNote2Acts { inline-size: 28rem; } .lgNote2Acts { grid-template-columns: 1fr 1fr; } }
+@media (prefers-reduced-motion: reduce) { .lgNote2Paper, .lgNote2Paper[data-over='true'] { animation: none; } }
+
+/* ───────── a gesture (lib/life/hood/gesture.ts): one picture, one line, three things his hands can do ───────── */
+/* (its picture is the place itself: the street goes on being drawn behind the card, darkened from below) */
+.lgGesture { padding: 0; justify-content: flex-end; background: linear-gradient(to top, var(--lg-navy) 0%, color-mix(in srgb, var(--lg-navy) 88%, transparent) 38%, color-mix(in srgb, var(--lg-navy) 30%, transparent) 72%, transparent 100%); }
+.lgGestureIn { position: relative; inline-size: 100%; max-inline-size: 34rem; margin-inline: auto; padding: 24px 20px calc(env(safe-area-inset-bottom, 0px) + 26px); display: grid; gap: 12px; }
+.lgGestureSay { font-size: 1.1875rem; line-height: 1.35; font-style: italic; color: var(--lg-cream); }
+.lgGesturePicks { display: grid; gap: 10px; margin-block-start: 8px; }
+.lgGesturePick { min-block-size: 64px; padding-block: 10px; padding-inline: 16px; display: grid; grid-template-columns: 40px 1fr; align-items: center; gap: 14px; text-align: start; border-radius: 16px; border: 1px solid var(--lg-line); background: var(--lg-glass-solid); color: var(--lg-cream); font-weight: 600; font-size: 1rem; }
+.lgGesturePick svg { inline-size: 34px; block-size: 34px; color: var(--lg-accent); }
+.lgGesturePick:hover, .lgGesturePick:focus-visible { border-color: var(--lg-cream-dim); }
+@media (min-width: 900px) { .lgGesture { justify-content: flex-end; } .lgGestureIn { max-inline-size: 62rem; } .lgGesturePicks { grid-template-columns: repeat(3, 1fr); } .lgGesturePick { grid-template-columns: 1fr; justify-items: start; min-block-size: 120px; align-content: center; } }
+
+/* ───────── a chosen dream (lib/life/hood/dream.ts), in the notebook: one written line, a count, three marks ───────── */
+.lgDream { grid-column: 1 / -1; }
+.lgDreamOn { display: grid; gap: 8px; padding: 14px 16px; border-radius: 16px; border: 1px solid var(--lg-line); background: var(--lg-glass-solid); }
+.lgDreamOn > b { font-family: var(--lg-head); font-size: 1.5rem; text-transform: uppercase; line-height: 1.05; }
+.lgDreamOn > small, .lgDreamPick small { color: var(--lg-cream-dim); font-size: .875rem; line-height: 1.35; }
+.lgDreamCount { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0; padding-block: 6px; border-block: 1px solid var(--lg-line); }
+.lgDreamCount strong { font-family: var(--lg-head); font-size: 1.25rem; }
+.lgDreamMarks { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.lgDreamMarks li { display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start; opacity: .5; font-size: .875rem; line-height: 1.35; }
+.lgDreamMarks li[data-on='true'] { opacity: 1; }
+.lgDreamMarks i { inline-size: 26px; block-size: 26px; display: grid; place-items: center; border-radius: 999px; border: 1px solid var(--lg-cream-dim); font-style: normal; font-family: var(--lg-head); font-size: .8125rem; }
+.lgDreamMarks li[data-on='true'] i { background: var(--lg-accent); border-color: var(--lg-accent); color: var(--life-scene-black); }
+.lgDreamOn .lgNoteBtn { justify-self: start; }
+.lgDreamPick { display: grid; gap: 2px; text-align: start; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--lg-line); background: var(--lg-glass-solid); color: var(--lg-cream); }
+.lgDreamPick b { font-family: var(--lg-head); text-transform: uppercase; font-size: 1.0625rem; }
+.lgDreamPick:hover, .lgDreamPick:focus-visible { border-color: var(--lg-cream-dim); }
+@media (min-width: 900px) { .lgDream { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; align-items: stretch; } .lgDream > .lgKicker, .lgDream > .lgNoteNone, .lgDream > .lgDreamOn { grid-column: 1 / -1; } .lgDreamOn { max-inline-size: 44rem; } }
+
+/* the thought he leaves with (lib/life/hood/resume.ts → thoughtOf): one line on the pause screen, under the list */
+.lgThought { margin: 0; max-inline-size: 26rem; display: grid; gap: 4px; padding: 12px 14px; border-inline-start: 3px solid var(--lg-accent); background: color-mix(in srgb, var(--lg-cream) 6%, transparent); border-radius: 0 12px 12px 0; font-size: .9375rem; line-height: 1.4; color: var(--lg-cream); font-style: italic; }
+.lgThought small { font-family: var(--lg-head); font-style: normal; letter-spacing: .18em; text-transform: uppercase; font-size: .625rem; color: var(--lg-cream-dim); }
+
+/* the caption (lib/life/hood/caption.ts): three lines he could write under the cutting; a wrong one is crossed out */
+.lgCaptionLine { justify-content: center; font-family: var(--lg-head); font-size: 1.125rem; letter-spacing: .02em; }
+.lgCaptionLine[data-out='true'] { text-decoration: line-through; opacity: .45; }
+@media (min-width: 900px) { .lgNote2Acts[data-three='true'] { grid-template-columns: 1fr; } }
+
+/* an eye for a shirt (lib/life/hood/shirtEye.ts): the real shirt, hung in the window, and three seasons */
+.lgEyeShirt { inline-size: min(56vw, 240px); block-size: auto; aspect-ratio: 1; object-fit: contain; filter: drop-shadow(0 18px 30px color-mix(in srgb, var(--life-scene-black) 80%, transparent)); animation: lgNote2In .5s var(--lg-ease) both; }
+.lgEyeTitle { margin: 0; font-family: var(--lg-head); font-size: 1.75rem; text-transform: uppercase; line-height: 1; color: var(--lg-cream); }
+.lgEyePicks { inline-size: min(100%, 22rem); display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.lgEyePicks .lgBtn { padding-inline: 6px; }
+@media (min-width: 900px) { .lgEyeShirt { inline-size: 280px; } .lgEyePicks { inline-size: 30rem; } }

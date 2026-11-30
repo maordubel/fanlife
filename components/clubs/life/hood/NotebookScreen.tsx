@@ -7,10 +7,11 @@
 import css from './hood.module.css'
 import {Icon} from './Icons'
 import type {Notebook} from '@/lib/life/hood/notebook'
+import {DREAMS, type DreamId, type DreamView} from '@/lib/life/hood/dream'
 
 type W = (k: string, v?: Record<string, string>) => string
 
-export function NotebookScreen({w, book, who, place, looking, waypoint, onLook, onWay, onClose}: {w: W; book: Notebook; who: (id: string) => string; place: (id: string) => string; /** the person he chose to look for */ looking: string | null; waypoint: string | null; onLook: (who: string | null) => void; onWay: (place: string | null) => void; onClose: () => void}) {
+export function NotebookScreen({w, book, who, place, looking, waypoint, onLook, onWay, onClose, dream, onDream}: {w: W; book: Notebook; /** his dream (dream.ts): `can` from thirteen, `view` once he has written one */ dream?: {can: boolean; view: DreamView | null}; onDream?: (id: DreamId | null) => void; who: (id: string) => string; place: (id: string) => string; /** the person he chose to look for */ looking: string | null; waypoint: string | null; onLook: (who: string | null) => void; onWay: (place: string | null) => void; onClose: () => void}) {
   return (
     <section className={css.lgScreen + ' ' + css.lgNotebook} data-solid="true" aria-label={w('hood.note.title')} data-life="hood-notebook">
       <div className={css.lgBar}>
@@ -18,6 +19,18 @@ export function NotebookScreen({w, book, who, place, looking, waypoint, onLook, 
         <button type="button" className={css.lgIconBtn} aria-label={w('hood.close')} onClick={onClose}><Icon n="close" /></button>
       </div>
       <div className={css.lgNoteBody}>
+        {dream && onDream && <section className={css.lgNoteList + ' ' + css.lgDream} data-life="hood-dream">
+          <p className={css.lgKicker}>{w('hood.dream.title')}</p>
+          {!dream.can ? <p className={css.lgNoteNone}>{w('hood.dream.young')}</p>
+            : dream.view ? <div className={css.lgDreamOn}>
+                <b>{w(`hood.dream.${dream.view.id}`)}</b><small>{w(`hood.dream.${dream.view.id}.line`)}</small>
+                <p className={css.lgDreamCount}><span>{w(`hood.dream.${dream.view.id}.count`)}</span><strong>{dream.view.next === null ? String(dream.view.n) : w('hood.dream.next', {n: String(dream.view.n), next: String(dream.view.next)})}</strong></p>
+                <ol className={css.lgDreamMarks}>{dream.view.marks.map((m, i) => <li key={m} data-on={i < dream.view!.reached}><i aria-hidden="true">{m}</i><span>{w(`hood.dream.${dream.view!.id}.${i + 1}`)}</span></li>)}</ol>
+                <button type="button" className={css.lgNoteBtn + ' min-h-tap'} data-life="hood-dream-change" onClick={() => onDream(null)}>{w('hood.dream.change')}</button>
+              </div>
+            : <><p className={css.lgNoteNone}>{w('hood.dream.none')}</p>
+                {DREAMS.map(d => <button key={d} type="button" className={css.lgDreamPick + ' min-h-tap'} data-life={`hood-dream-${d}`} onClick={() => onDream(d)}><b>{w(`hood.dream.${d}`)}</b><small>{w(`hood.dream.${d}.line`)}</small></button>)}</>}
+        </section>}
         <section className={css.lgNoteList}>
           <p className={css.lgKicker}>{w('hood.note.promised')}</p>
           {book.promised ? <div className={css.lgNoteRow} data-on="true"><span><b>{book.promised.title}</b><small>{book.promised.step}</small></span></div> : <p className={css.lgNoteNone}>{w('hood.note.promised.none')}</p>}

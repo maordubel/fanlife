@@ -23,7 +23,7 @@ import type {VoxelSkin} from '@/lib/life/universal/skin'
 import type {HoodMeta, HoodPerson, PersonId} from './types'
 
 /** what the hood needs of a club: its skin and its cast (roles with names where the pack has them) */
-export type HoodClub = {id: string; /** the club's own crest, home shirts by season and album stickers (`lib/clubs/life/things.ts`); absent on a stand that does not load them */ things?: import('./things').HoodThings; skin: VoxelSkin; cast: Readonly<Record<string, Pick<CastMember, 'name' | 'role' | 'look'>>>; /** the archive nights the Fitter dated, by chapter (`storyNights`); absent: every chapter is personal */ nights?: Readonly<Record<string, ArchiveRef>>; /** the club's own city as its pack records it (Tel Aviv pictures only for Tel Aviv) */ town?: string | null; /** the life's birth year (`LIFE_TIMELINE`), when the club has one: the street is dressed for the boy's years */ born?: number | null; /** the country the pack records, for the era's money */ country?: string | null}
+export type HoodClub = {id: string; /** the first leg under a chapter's night, by mission (story/night.ts → storyLegs) */ legs?: Readonly<Record<string, import('@/lib/life/universal/types').ArchiveRef>>; /** the club's own crest, home shirts by season and album stickers (`lib/clubs/life/things.ts`); absent on a stand that does not load them */ things?: import('./things').HoodThings; skin: VoxelSkin; cast: Readonly<Record<string, Pick<CastMember, 'name' | 'role' | 'look'>>>; /** the archive nights the Fitter dated, by chapter (`storyNights`); absent: every chapter is personal */ nights?: Readonly<Record<string, ArchiveRef>>; /** the club's own city as its pack records it (Tel Aviv pictures only for Tel Aviv) */ town?: string | null; /** the life's birth year (`LIFE_TIMELINE`), when the club has one: the street is dressed for the boy's years */ born?: number | null; /** the country the pack records, for the era's money */ country?: string | null}
 
 export const HOOD = {length: 330, half: 7, walk: 11, side: 62, sideW: 7, age: 11, talk: 2.2} as const
 /** the universal cast role each person is, and how it looks to the sim */
@@ -128,7 +128,7 @@ export function hoodLevel(club: HoodClub, seed: number): Level {
     steps, pickups, rings: [], noises: [], escort: null, side, kids: false, favours: [], surges: [], grip: 1, rooms: [],
     // the kiosk is a box on the pavement: nobody walks through it
     blocks: [{x0: kiosk.x - 0.9, x1: kiosk.x + 0.9, z0: kz - 1.3, z1: kz + 1.3, kind: 'kiosk', h: 2.4}, ...flat.things.map(b => ({x0: b.x0, x1: b.x1, z0: b.z0, z1: b.z1, kind: 'home', h: b.h})), ...yard.things.map(b => ({x0: b.x0, x1: b.x1, z0: b.z0, z1: b.z1, kind: 'school', h: b.h})), ...court.things.map(b => ({x0: b.x0, x1: b.x1, z0: b.z0, z1: b.z1, kind: 'court', h: b.h}))],
-    trips: [], pace: 0.8, searches: [], creaks: [], house: null, hood: meta,
+    trips: [], pace: 0.9, searches: [], creaks: [], house: null, hood: meta,
   }
 }
 
