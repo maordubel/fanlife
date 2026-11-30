@@ -37,6 +37,7 @@ import {WORKER_PAPER, workerBridge, workerDoc, workerFace, workerPlate, workerPr
 import {BagScreen} from './BagScreen'
 import {COLD_OPEN, feelAfterCards, feelEffect, feelFinish, feelHud, feelStart, feelStep, feelVars, newFeel, type FeelHud, type FeelNote, type FeelState} from '@/lib/life/hood/story/feel/session'
 import {heartOf, recapOf} from '@/lib/life/hood/story/feel/voice'
+import {OPEN, openMeasure, openingShows, slateKey as slateKeyOf, slateMayFire} from '@/lib/life/hood/accept'
 import {clockAfter, clockForMission, clockLabel, dayPart, FIRST_CLOCK, wrapDay} from '@/lib/life/hood/daylight'
 import {soundScene} from '@/lib/life/hood/soundScene'
 import {streetLine, type StreetWho} from '@/lib/life/hood/streetTalk'
@@ -128,7 +129,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   const [shell, setShell] = useState<Shell>(initialShell)
   const [settings, setSettings] = useState<HoodSettings>(DEFAULT_SETTINGS)
   const [osReduced, setOsReduced] = useState(false), [touch, setTouch] = useState(false), [coarse, setCoarse] = useState(false)
-  const [cam, setCam] = useState<'chase' | 'eyes'>('chase'), [error, setError] = useState(false), [ready, setReady] = useState(false), [bootGone, setBootGone] = useState(false)
+  const [cam, setCam] = useState<'chase' | 'eyes'>('chase'), [error, setError] = useState(false), [ready, setReady] = useState(false), [bootGone, setBootGone] = useState(false), [opening, setOpening] = useState(false), openAt = useRef<number | null>(null), lastOpen = useRef<number | null>(null)
   const [sprintOn, setSprintOn] = useState(false), [ghost, setGhost] = useState(true), [stickAt, setStickAt] = useState<{x: number; y: number; dx: number; dy: number} | null>(null)
   const [jobState, setJobState] = useState<HoodRun['job']>('idle'), [objIx, setObjIx] = useState(-1)
   const [place, setPlace] = useState<string | null>(null), [nearId, setNearId] = useState<PersonId | null>(null), [useAt, setUseAt] = useState<HomeUse | SchoolUse | 'court' | 'scene' | 'ball' | 'chant' | 'bread' | 'camera' | 'display' | null>(null), useRef_ = useRef<HomeUse | SchoolUse | 'court' | 'scene' | 'ball' | 'chant' | 'bread' | 'camera' | 'display' | null>(null)
@@ -253,10 +254,10 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
     setJobState(run.job); setObjIx(openStep(run)); setWaypoint(s.waypoint); waypointRef.current = s.waypoint; setWear(s.wear); wearRef.current = s.wear
   }, [freshRun, sl, setPlay, clockAt])
 
-  const showBanner = useCallback((kind: Banner['kind'], title: string, sub?: string) => {
+  const showBanner = useCallback((kind: Banner['kind'], title: string, sub?: string, ms?: number) => {
     window.clearTimeout(timers.current.banner)
     setBanner({id: ++bannerId.current, kind, title, sub})
-    timers.current.banner = window.setTimeout(() => setBanner(null), kind === 'major' ? 2600 : 1700)
+    timers.current.banner = window.setTimeout(() => setBanner(null), ms ?? (kind === 'major' ? 2600 : 1700))
   }, [])
 
   /** what the feel layer noticed: his voice as a line over the street, a banner, a sound (when sound is on) */
@@ -265,7 +266,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       const v = Object.fromEntries(Object.entries(n.vars ?? {}).map(([k, x]) => [k, /^(hood|story|feel|era)\./.test(x) ? w(x) : namesRef.current[x] ?? x]))
       if (n.what === 'cold-open' || n.what === 'home-next-day' || n.what.startsWith('chapter:')) continue
       const text = w(n.what, v)
-      if (n.show === 'caption') { window.clearTimeout(timers.current.voice); setVoice({id: ++bannerId.current, text}); timers.current.voice = window.setTimeout(() => setVoice(null), 4200) }
+      if (n.show === 'caption') { window.clearTimeout(timers.current.voice); setVoice({id: ++bannerId.current, text}); timers.current.voice = window.setTimeout(() => setVoice(null), OPEN.voiceMs) }
       else if (n.show === 'major' || n.show === 'minor') showBanner(n.show, text)
       if (n.sound && soundOn.current) soundRef.current?.play(n.sound)
     }
@@ -315,14 +316,14 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
     cardsRef.current = [...cardsRef.current, card.id]; setCards(cardsRef.current); freshRef.current = [...freshRef.current, card.id]
     setFound(card); cue('envelope-tear')
     window.clearTimeout(foundT.current); foundT.current = window.setTimeout(() => setFound(null), 5200)
-    if (whole.length) window.setTimeout(() => { cue('stamp-new'); showBanner('major', hoodWord('hood.album.pagewhole'), hoodWord('hood.album.pagewhole.sub', {season: whole[0]!.season || hoodWord('hood.album.all')})) }, 1500)
+    if (whole.length) window.setTimeout(() => { cue('stamp-new'); showBanner('major', hoodWord('hood.album.pagewhole'), hoodWord('hood.album.pagewhole.sub', {season: whole[0]!.season || hoodWord('hood.album.all')})) }, OPEN.stagger)
   }
   /** what the song did (chant.ts): a block comes in, the beat is lost, it is carried or it dies; his best is kept */
   const chantEvents = (evs: readonly ChantEvent[]) => { for (const e of evs) {
     if (e.k === 'block') { cue('roar'); showBanner(e.n === CHANT.blocks ? 'major' : 'minor', hoodWord(`hood.chant.block.${e.n}`)) }
     else if (e.k === 'break') { if (e.left > 0) showBanner('minor', hoodWord('hood.chant.break'), hoodWord('hood.chant.break.sub', {n: String(e.left)})) }
     else { chantRef.current = null; setChanting(false); const cur = playRef.current.state, best = Math.max(Number(cur.flags[CHANT_BEST]) || 0, e.blocks), first = e.carried && Number(cur.flags[CHANT_BEST]) !== CHANT.blocks
-      window.setTimeout(() => showBanner('major', hoodWord(e.carried ? 'hood.chant.carried' : 'hood.chant.died'), hoodWord(e.carried ? 'hood.chant.carried.sub' : e.blocks ? 'hood.chant.died.sub' : 'hood.chant.died.none', {n: String(e.blocks)})), 1400)
+      window.setTimeout(() => showBanner('major', hoodWord(e.carried ? 'hood.chant.carried' : 'hood.chant.died'), hoodWord(e.carried ? 'hood.chant.carried.sub' : e.blocks ? 'hood.chant.died.sub' : 'hood.chant.died.none', {n: String(e.blocks)})), OPEN.stagger)
       setPlay({...playRef.current, state: {...cur, flags: {...cur.flags, [CHANT_BEST]: best}, ...(first ? {rep: cur.rep + 2} : {})}}); window.setTimeout(persist, 0) } } }
   /** what the display did (display.ts): the row counts aloud; his card goes up with the end, before it or after it */
   const displayEvents = (evs: readonly DisplayEvent[]) => { for (const e of evs) {
@@ -333,7 +334,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   /** the roll is closed (shutter.ts): with frames on it he chooses which one to print; with none he simply watched */
   const rollOver = (sh: Shutter) => { shutRef.current = null; setShooting(false)
     if (!sh.frames.length) { showBanner('minor', hoodWord('hood.frame.none'), hoodWord('hood.frame.none.sub')); return }
-    window.setTimeout(() => { if (shellRef.current.screen !== 'playing') return; setBeats([{k: 'gesture', id: 'print', mission: `${sh.frames.join(',')}|${angleRef.current}`}]); go({t: 'story'}) }, 1500) }
+    window.setTimeout(() => { if (shellRef.current.screen !== 'playing') return; setBeats([{k: 'gesture', id: 'print', mission: `${sh.frames.join(',')}|${angleRef.current}`}]); go({t: 'story'}) }, OPEN.printMs) }
   /** Mum's loaf reaches one of its three ends (bread.ts): somebody remembers, and nothing is lost */
   const breadEnd = (end: BreadEnd, slate: boolean) => { const st = playRef.current.state, af = breadAfter(end, slate), bonds = {...st.bonds}
     for (const [who, by] of af.bonds) bonds[who] = (bonds[who] ?? 0) + by
@@ -413,7 +414,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       // the radio says a goal only once the live clock has reached it (liveMatch.ts); until then it says only that the match is on
       { const L = liveFor(rd), evs = liveDue(L.tl, L.sent, liveSec(L, 0 + (runRef.current?.sim.t ?? 0)))
         if (!evs.length) { showBanner('minor', hoodWord('hood.home.radio.on'), fx); return }
-        L.sent += evs.length; setPlay({...playRef.current, state: st}); sayLive(L, evs, 'radio', 1400) }
+        L.sent += evs.length; setPlay({...playRef.current, state: st}); sayLive(L, evs, 'radio', OPEN.stagger) }
       return
     }
     const m = morningAfter({age: st.age, done: st.done, nights, flags: st.flags})
@@ -598,7 +599,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
 
   const endTalk = useCallback(() => {
     setTalk(null); go({t: 'talkEnd'})
-    persist()
+    window.setTimeout(persist, 0)
     afterward()
   }, [go, persist, afterward])
   const onGo = useCallback(() => { if (!talk) return; const s = advance(talk.script, talk.id); if (s.node) setTalk({...talk, id: s.node.id}); else endTalk() }, [talk, endTalk])
@@ -613,15 +614,19 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
     const out = applyEffect(run, sl, playRef.current, s.effect)
     if (out.play !== playRef.current) setPlay(out.play)
     const a = out.act
+    let dirty = false
     if (a?.k === 'accepted') {
-      const n = a.mission.kind === 'main' ? nightOf(a.mission.id) : null
       cue('stamp-new')
-      showBanner('major', w('story.banner.accepted'), n ? `${w(`story.m.${a.mission.id}.title`)} · ${nightLine(n)}` : w(`story.m.${a.mission.id}.title`))
-      setJobState(run.job); setObjIx(openStep(run)); persist()
-    } else if (a?.k === 'day') { showBanner(a.events.some(e => e.k === 'week') ? 'major' : 'minor', w(`story.day.${out.play.state.day}`), a.events.some(e => e.k === 'week') ? w('story.banner.week') : undefined); setJobState(run.job); persist() }
-    else if (a?.k === 'dropped') { setJobState(run.job); setObjIx(-1); persist() }
-    if (s.node) setTalk({...talk, id: s.node.id}); else endTalk()
-  }, [talk, endTalk, sl, setPlay, nightOf, nightLine, showBanner, w, persist, showNotes, cue])
+      // one banner, the title only (the night's line would tell the result before he has lived it)
+      showBanner('major', w('story.banner.accepted'), w(`story.m.${a.mission.id}.title`), OPEN.bannerMs)
+      setJobState(run.job); setObjIx(openStep(run)); dirty = true
+      // the loading mark runs until the chapter's first step is live (the sim loop), or the cap
+      openAt.current = performance.now(); performance.mark('life:accept'); setOpening(true)
+    } else if (a?.k === 'day') { showBanner(a.events.some(e => e.k === 'week') ? 'major' : 'minor', w(`story.day.${out.play.state.day}`), a.events.some(e => e.k === 'week') ? w('story.banner.week') : undefined); setJobState(run.job); dirty = true }
+    else if (a?.k === 'dropped') { setJobState(run.job); setObjIx(-1); dirty = true }
+    // one save per accept: endTalk saves when the talk ends here; a talk that goes on saves once, deferred
+    if (s.node) { setTalk({...talk, id: s.node.id}); if (dirty) window.setTimeout(persist, 0) } else endTalk()
+  }, [talk, endTalk, sl, setPlay, showBanner, w, persist, showNotes, cue])
 
   /** the cards after a mission, one after another; the last one gives the street back */
   const nextBeat = useCallback(() => {
@@ -661,7 +666,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
     // he comes back to a thing or a person, in one line, before any list (resume.ts)
     const text = thoughtText(playRef.current)
     if (text) {
-      window.clearTimeout(timers.current.voice); setVoice({id: ++bannerId.current, text}); timers.current.voice = window.setTimeout(() => setVoice(null), 5200)
+      window.clearTimeout(timers.current.voice); setVoice({id: ++bannerId.current, text}); timers.current.voice = window.setTimeout(() => setVoice(null), OPEN.voiceMs)
     }
   }, [club.id, loadSave, go, w])
   const changeSettings = useCallback((s: HoodSettings) => { setSettings(s); writeSettings(storeRef.current, s) }, [])
@@ -692,7 +697,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   }, [ready, club, go, start, chapterAt, freshRun, sl])
   useEffect(() => { if (shell.screen !== 'boot') { const t = window.setTimeout(() => setBootGone(true), 900); return () => window.clearTimeout(t) } }, [shell.screen])
   useEffect(() => () => { window.clearTimeout(timers.current.banner); window.clearTimeout(timers.current.place) }, [])
-  useEffect(() => { if (probe) { const win = window as unknown as {__hood?: unknown; __hoodShell?: unknown}; win.__hood = runRef.current; win.__hoodShell = {go, amb: () => ambRef.current, game: () => gameRef.current, beat: (b: Beat) => { setBeats([b]); go({t: 'story'}) }, after: (mission: string) => { setBeats([{k: 'aftermath', mission, night: nights[mission] ?? null, delta: {bonds: [], money: 0, rep: 0, kept: []}, approach: ''}]); go({t: 'story'}) }, nights: () => nights, state: () => playRef.current.state, film: (id: FilmId) => playFilm(id, null), patch: (st: Partial<StoryPlay['state']>) => setPlay({...playRef.current, state: {...playRef.current.state, ...st}}), get screen() { return shellRef.current.screen }, openTalk, get story() { return playRef.current }, get giver() { return focusOf(playRef.current)?.giver ?? null }, nextBeat} } }, [probe, go, openTalk, nextBeat])
+  useEffect(() => { if (probe) { const win = window as unknown as {__hood?: unknown; __hoodShell?: unknown}; win.__hood = runRef.current; win.__hoodShell = {go, amb: () => ambRef.current, game: () => gameRef.current, beat: (b: Beat) => { setBeats([b]); go({t: 'story'}) }, after: (mission: string) => { setBeats([{k: 'aftermath', mission, night: nights[mission] ?? null, delta: {bonds: [], money: 0, rep: 0, kept: []}, approach: ''}]); go({t: 'story'}) }, nights: () => nights, state: () => playRef.current.state, film: (id: FilmId) => playFilm(id, null), patch: (st: Partial<StoryPlay['state']>) => setPlay({...playRef.current, state: {...playRef.current.state, ...st}}), get screen() { return shellRef.current.screen }, openTalk, get story() { return playRef.current }, get giver() { return focusOf(playRef.current)?.giver ?? null }, nextBeat, get opened() { return lastOpen.current }} } }, [probe, go, openTalk, nextBeat])
 
   /* the picture */
   useEffect(() => {
@@ -725,16 +730,19 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   }, [hourOf, clockAt])
   // The slate. A documentary says where and when before it shows anything: the town, the part of the day and the year the
   // life has reached, each time the street is given back to him at a new hour (a new life, a mission taken, a new chapter).
-  const [slate, setSlate] = useState<{id: number; place: string; when: string} | null>(null), slateKey = useRef('')
+  const [slate, setSlate] = useState<{id: number; place: string; when: string} | null>(null), slateKey = useRef(''), slateT = useRef(0)
   useEffect(() => {
     if (shell.screen !== 'playing') return
-    const part = dayPart(clockRef.current), yr = yearOf(club.born, play.state.age), key = `${part}:${play.state.age}:${play.plan ?? ''}`
-    if (key === slateKey.current) return
-    slateKey.current = key
+    const part = dayPart(clockRef.current), yr = yearOf(club.born, play.state.age)
+    // only a new part of the day or a new age fires it; taking a mission does not (accept.ts)
+    if (!slateMayFire(slateKey.current, part, play.state.age)) return
+    slateKey.current = slateKeyOf(part, play.state.age)
+    window.clearTimeout(slateT.current)
     setSlate({id: Date.now(), place: club.town ?? club.skin.name, when: [w(`hood.slate.day.${part}`), clockLabel(clockRef.current), yr ? String(yr) : ''].filter(Boolean).join(' · ')})
-    const t = window.setTimeout(() => setSlate(null), 5200)
-    return () => window.clearTimeout(t)
-  }, [shell.screen, play.state.age, play.plan, club.born, club.town, club.skin.name, w])
+    slateT.current = window.setTimeout(() => setSlate(null), OPEN.slateMs)
+  }, [shell.screen, play.state.age, club.born, club.town, club.skin.name, w])
+  // the loading mark can never stick: it ends at the cap whatever happens
+  useEffect(() => { if (!opening) return; const t = window.setTimeout(() => { openAt.current = null; setOpening(false) }, OPEN.capMs); return () => window.clearTimeout(t) }, [opening])
   // the QA stand reads what a frame costs
   useEffect(() => { if (probe && ready) (window as unknown as {__hoodGl?: unknown}).__hoodGl = () => ({...stageRef.current?.stats(), clock: clockLabel(clockRef.current)}); if (probe && ready) (window as unknown as {__hoodProfile?: unknown}).__hoodProfile = () => stageRef.current?.profile() }, [probe, ready])
 
@@ -783,6 +791,9 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
           if (input.act) act.current = false
           if (shellRef.current.screen === 'playing') handle(ev)
           if (shellRef.current.screen === 'playing') {
+            if (openAt.current !== null) { // the first live tick after an accept: control is his (probe: window.__hoodShell.opened, ms)
+              performance.mark('life:control'); try { performance.measure('life:open', 'life:accept', 'life:control') } catch { /* marks cleared */ }
+              lastOpen.current = openMeasure({accept: openAt.current, control: performance.now()}); openAt.current = null; setOpening(false) }
             const fe = feelStep(feelRef.current, {run, sl, play: playRef.current, ev})
             if (fe.play !== playRef.current) setPlay(fe.play)
             if (fe.notes.length) showNotes(fe.notes)
@@ -942,7 +953,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
           for (const ge of r.ev) {
             if (ge.k === 'goal') { cue(ge.side === 'us' ? 'roar' : 'click'); showBanner('minor', hoodWord(ge.side === 'us' ? 'hood.court.goal.us' : 'hood.court.goal.them'), hoodWord('hood.court.score', {us: String(ge.us), them: String(ge.them)})) }
             else { const cur = playRef.current.state, first = ge.won && !cur.flags[WON_FLAG]; setGameOn(false)
-              window.setTimeout(() => showBanner('major', hoodWord(ge.won ? 'hood.court.won' : 'hood.court.lost', {us: String(ge.us), them: String(ge.them)}), hoodWord(first ? 'hood.court.won.first' : ge.won ? 'hood.court.won.sub' : 'hood.court.lost.sub')), 1500)
+              window.setTimeout(() => showBanner('major', hoodWord(ge.won ? 'hood.court.won' : 'hood.court.lost', {us: String(ge.us), them: String(ge.them)}), hoodWord(first ? 'hood.court.won.first' : ge.won ? 'hood.court.won.sub' : 'hood.court.lost.sub')), OPEN.stagger)
               if (ge.won) { setPlay({...playRef.current, state: {...cur, flags: {...cur.flags, [WON_FLAG]: true, [WINS_FLAG]: (Number(cur.flags[WINS_FLAG]) || 0) + 1}, ...(first ? {rep: cur.rep + 1, bonds: {...cur.bonds, mate: (cur.bonds.mate ?? 0) + 1}} : {})}}); window.setTimeout(persist, 0) } } } }
         // (the same glass carries the dial at home, tune.ts, and the shot on the court: one skill bar, whatever his hand is on)
         if (chantRef.current && !chantRef.current.over && scr === 'playing') { const r = chantStep(chantRef.current, performance.now() / 1000); chantRef.current = r.c; if (r.ev.length) chantEvents(r.ev) }
@@ -1188,7 +1199,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       {/* the documentary's slate: where, when, and that it happened */}
       {slate && screen === 'playing' && <p className={css.lgSlate} key={slate.id} role="status" data-life="hood-slate"><b>{slate.place}</b><span>{slate.when}</span><i>{w('hood.true')}</i></p>}
       <Hud
-        w={w} refs={hud} hidden={screen !== 'playing'} touch={touch} cam={cam} sprintOn={sprintOn} ghost={coach && ghost} onCoachOk={() => setCoach(false)}
+        opening={openingShows({since: openAt.current, now: openAt.current === null ? 0 : performance.now(), live: false, screen})} w={w} refs={hud} hidden={screen !== 'playing'} touch={touch} cam={cam} sprintOn={sprintOn} ghost={coach && ghost} onCoachOk={() => setCoach(false)}
         kicker={kicker} objective={objective} free={!active} hasTarget={!!hudTarget(run, waypoint, tracked ? focus!.giver : null)} onNotebook={() => go({t: 'open', to: 'notebook'})}
         place={placeName} banner={banner} near={kick ? w(shoot ? 'hood.hud.shoot' : 'hood.hud.kick') : nearPerson ?? nearUse ?? (feelHudV?.find && run.level.searches.some((q, i) => q.for === run.sim.step && !run.sim.searched[i] && Math.hypot(q.x - run.sim.x, q.z - run.sim.z) < 1.15) ? w('feel.find.search') : null)} cash={play.state.money} stickAt={stickAt}
         onMap={() => go({t: 'open', to: 'map'})} onPause={() => { persist(); go({t: 'open', to: 'pause'}) }} onBag={() => go({t: 'open', to: 'bag'})} onCam={() => setCam(c => c === 'chase' ? 'eyes' : 'chase')}
@@ -1226,7 +1237,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       {/* a gesture (gesture.ts): the long way home at the barrier; the way home when the last stage closes */}
       {beat?.k === 'gesture' && beat.id === 'long-way' && <GestureCard w={w} view={LONG_WAY_VIEW} onPick={id => { const st = playRef.current.state, af = longWayAfter(id as LongWay), m = beat.mission
         setPlay({...playRef.current, state: {...st, flags: {...st.flags, [LONG_WAY]: id, ...(!af.seesGoal && m ? {[goalFlag(m)]: 'heard'} : {})}, bonds: {...st.bonds, mate: (st.bonds.mate ?? 0) + af.mate}}})
-        if (!af.seesGoal) { const Lg = liveM.current; if (Lg) { Lg.filmed = true; Lg.sent = Math.max(Lg.sent, Lg.tl.events.findIndex(e => e.kind === 'goal') + 1) } window.setTimeout(() => { cue('roar'); showBanner('major', hoodWord('hood.gesture.long-way.heard'), hoodWord('hood.gesture.long-way.heard.sub')) }, 5200) }
+        if (!af.seesGoal) { const Lg = liveM.current; if (Lg) { Lg.filmed = true; Lg.sent = Math.max(Lg.sent, Lg.tl.events.findIndex(e => e.kind === 'goal') + 1) } window.setTimeout(() => { cue('roar'); showBanner('major', hoodWord('hood.gesture.long-way.heard'), hoodWord('hood.gesture.long-way.heard.sub')) }, 2200) }
         window.setTimeout(() => showBanner('minor', hoodWord(`hood.gesture.long-way.${id}`), hoodWord(af.lineKey)), 600); cue('pickup'); nextBeat() }} />}
       {beat?.k === 'gesture' && beat.id === 'scene' && beat.mission && sceneById(beat.mission) && <GestureCard w={w} view={sceneView(sceneById(beat.mission)!)} onPick={id => { const st = playRef.current.state, sc = sceneById(beat.mission!)!, fx = sc.picks.find(q => q.id === id)?.fx ?? {}
         // (the three-way swap moves the double: pasted now, or given away and owed)

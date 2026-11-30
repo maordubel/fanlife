@@ -3,6 +3,7 @@
 import type {MutableRefObject, PointerEvent as RPE} from 'react'
 import {Icon} from './Icons'
 import type {FeelHud} from '@/lib/life/hood/story/feel/session'
+import {Spin} from './Spin'
 import css from './hood.module.css'
 
 type W = (k: string, extra?: Record<string, string>) => string
@@ -25,6 +26,8 @@ export type HudProps = {
   voice?: {id: number; text: string} | null
   /** how much the club is his, 0–100 (never popped, only shown) */
   heart?: number
+  /** a mission is opening: the loading mark sits in the objective pill (accept.ts) */
+  opening?: boolean
 }
 
 const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`
@@ -38,6 +41,7 @@ export function Hud(p: HudProps) {
         <svg className={css.lgRing} viewBox="0 0 100 100" aria-hidden="true"><circle className={css.lgRingBg} cx="50" cy="50" r={RING_R} /><circle ref={refs.ring} className={css.lgRingFg} cx="50" cy="50" r={RING_R} strokeDasharray={RING_LEN} strokeDashoffset={RING_LEN} /></svg>
       </button>
       <div className={css.lgGlass + ' ' + css.lgObj} aria-live="polite" data-free={p.free} data-life="hood-job">
+        {p.opening && <Spin w={w} size="sm" />}
         {p.onNotebook ? <button type="button" className={css.lgObjBtn} onClick={p.onNotebook} aria-label={w('hood.note.open')} data-life="hood-notebook-door"><small>{p.kicker}</small><b>{p.objective}</b></button> : <><small>{p.kicker}</small><b>{p.objective}</b></>}
         <span><i ref={refs.arrow} className={css.lgArrow} aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l8 19-8-5-8 5z" /></svg></i><bdi ref={refs.dist} /></span>
       </div>

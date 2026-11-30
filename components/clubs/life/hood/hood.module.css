@@ -47,7 +47,7 @@
 @keyframes lgBarTop { from { transform: translateY(-101%); } }
 @keyframes lgBarBot { from { transform: translateY(101%); } }
 @keyframes lgBlink { 50% { opacity: .25; } }
-@keyframes lgPulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--lg-accent) 60%, transparent); } 100% { box-shadow: 0 0 0 14px transparent; } }
+@keyframes lgPulseRing { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--lg-accent) 60%, transparent); } 100% { box-shadow: 0 0 0 14px transparent; } }
 .lgIn { animation: lgRise .6s var(--lg-ease) both; animation-delay: calc(var(--i, 0) * 80ms + 120ms); }
 .lgFadeIn { animation: lgFade .5s both; }
 
@@ -77,7 +77,7 @@
 /* ───── boot ───── */
 .lgBoot { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: 18px; background: var(--lg-navy); z-index: 9; transition: opacity .6s; }
 .lgBoot img { inline-size: min(60vw, 260px); block-size: auto; animation: lgFade .8s both; }
-.lgBoot p { font-family: var(--lg-head); letter-spacing: .2em; font-size: .75rem; text-transform: uppercase; color: var(--lg-cream-dim); animation: lgBlink 1.4s infinite; }
+.lgBoot p { display: flex; align-items: center; gap: 10px; font-family: var(--lg-head); letter-spacing: .2em; font-size: .75rem; text-transform: uppercase; color: var(--lg-cream-dim); animation: lgBlink 1.4s infinite; }
 
 /* ───── title ───── */
 .lgTitle { justify-content: flex-end; gap: 0; padding-block-start: calc(70px + var(--lg-safe-t)); }
@@ -140,8 +140,8 @@
 .lgCardStats div { flex: 1; padding: 10px 12px; border-radius: 12px; background: var(--lg-navy-2); display: grid; gap: 2px; }
 .lgCardStats small { font-size: .6875rem; letter-spacing: .14em; text-transform: uppercase; color: var(--lg-cream-dim); }
 .lgCardStats b { font-family: var(--lg-head); font-size: 1.5rem; letter-spacing: .04em; }
-.lgTick { inline-size: 44px; block-size: 44px; border-radius: 50%; background: var(--lg-accent); color: var(--lg-on-accent); display: grid; place-items: center; }
-.lgTick svg { inline-size: 22px; block-size: 22px; }
+.lgJobTick { inline-size: 44px; block-size: 44px; border-radius: 50%; background: var(--lg-accent); color: var(--lg-on-accent); display: grid; place-items: center; }
+.lgJobTick svg { inline-size: 22px; block-size: 22px; }
 
 /* ───── district map ───── */
 .lgMapPage { gap: 12px; }
@@ -262,7 +262,7 @@
 .lgPad[data-kind='sprint'] { inset-inline-end: 0; inset-block-end: 0; inline-size: 88px; block-size: 88px; border-color: var(--lg-accent); }
 .lgPad[data-kind='sprint'][data-on='true'] { background: var(--lg-accent); color: var(--lg-on-accent); }
 .lgPad[data-kind='talk'] { inset-inline-end: 84px; inset-block-end: 70px; inline-size: 64px; block-size: 64px; }
-.lgPad[data-kind='talk'][data-hot='true'] { background: var(--lg-accent); color: var(--lg-on-accent); border-color: transparent; animation: lgPulse 1.1s infinite; }
+.lgPad[data-kind='talk'][data-hot='true'] { background: var(--lg-accent); color: var(--lg-on-accent); border-color: transparent; animation: lgPulseRing 1.1s infinite; }
 .lgPad[data-kind='cam'] { inset-inline-end: 2px; inset-block-end: 100px; inline-size: 44px; block-size: 44px; }
 .lgPad[data-kind='cam'] svg { inline-size: 20px; block-size: 20px; }
 .lgPad[data-kind='cam'][aria-pressed='true'] { border-color: var(--lg-accent); }
@@ -346,7 +346,7 @@
 .lgBtn[data-primary='true']:hover { background-color: var(--lg-brand); filter: brightness(1.06); }
 .lgH1 { text-shadow: 0 2px 20px color-mix(in srgb, var(--life-scene-black) 35%, transparent); }
 .lgKicker { font-weight: 700; }
-.lgSlot, .lgInfo, .lgRow, .lgHelpCol, .lgCard { box-shadow: inset 0 1px 0 color-mix(in srgb, var(--lg-cream) 10%, transparent), 0 12px 28px -16px color-mix(in srgb, var(--life-scene-black) 70%, transparent); }
+.lgSlot, .lgInfo, .lgRow, .lgHelpCol, .lgCard, .lgStickerCard { box-shadow: inset 0 1px 0 color-mix(in srgb, var(--lg-cream) 10%, transparent), 0 12px 28px -16px color-mix(in srgb, var(--life-scene-black) 70%, transparent); }
 .lgScreen { animation: lgFade .35s both, lgRise .45s var(--lg-ease) both; }
 
 /* coach mark: shown once, dismissible, clear of the stick */
@@ -525,8 +525,6 @@
 /* the door: what a club's LIFE address shows while the game's own code arrives (HoodDoor.tsx) */
 .lgDoor { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; align-content: center; gap: 22px; background: var(--life-scene-black); }
 .lgDoor img { inline-size: min(56vw, 240px); block-size: auto; animation: lgFade .6s both; }
-.lgDoor span { inline-size: 120px; block-size: 3px; border-radius: 3px; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--life-scene-skin) 80%, transparent), transparent); background-size: 200% 100%; animation: lgDoorRun 1.1s linear infinite; }
-@keyframes lgDoorRun { from { background-position: 200% 0; } to { background-position: -200% 0; } }
 
 /* ───── the club's own things (28.11.2026): the crest beside its name, the edition's mark beside "A FAN LIFE game",
    the season's shirt in the bag, THE ALBUM's stickers found in the street ───── */
@@ -542,11 +540,11 @@
 .lgCardsLink:hover { border-color: var(--lg-accent); }
 .lgCardsNone { font-size: .875rem; line-height: 1.4; color: var(--lg-cream-dim); }
 .lgCardsRow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 8px; }
-.lgCard { display: grid; gap: 3px; justify-items: center; text-align: center; }
-.lgCard img, .lgCard > span { inline-size: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 8px; border: 2px solid var(--lg-cream); background: var(--lg-navy-3); box-shadow: 0 6px 14px -8px color-mix(in srgb, var(--life-scene-black) 80%, transparent); }
-.lgCard img[data-kit='true'] { object-fit: contain; padding: 6px; }
-.lgCard b { font-size: .6875rem; line-height: 1.15; font-weight: 600; }
-.lgCard small { font-family: var(--lg-head); letter-spacing: .08em; font-size: .625rem; color: var(--lg-cream-dim); }
+.lgStickerCard { display: grid; gap: 3px; justify-items: center; text-align: center; }
+.lgStickerCard img, .lgStickerCard > span { inline-size: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 8px; border: 2px solid var(--lg-cream); background: var(--lg-navy-3); box-shadow: 0 6px 14px -8px color-mix(in srgb, var(--life-scene-black) 80%, transparent); }
+.lgStickerCard img[data-kit='true'] { object-fit: contain; padding: 6px; }
+.lgStickerCard b { font-size: .6875rem; line-height: 1.15; font-weight: 600; }
+.lgStickerCard small { font-family: var(--lg-head); letter-spacing: .08em; font-size: .625rem; color: var(--lg-cream-dim); }
 /* a sticker found: the card turns up out of the street and settles beside its name */
 .lgFound { position: absolute; inset-block-start: calc(128px + var(--lg-safe-t)); inset-inline: 0; margin-inline: auto; inline-size: max-content; max-inline-size: calc(100% - 28px); display: flex; align-items: center; gap: 12px; padding-block: 10px; padding-inline: 10px 16px; border-radius: 18px; border: 1px solid var(--lg-line); background: var(--lg-glass-solid); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); animation: lgFoundIn .5s var(--lg-ease) both, lgFoundOut .5s var(--lg-ease) 3.6s both; pointer-events: none; }
 .lgFoundCard { flex: none; inline-size: 58px; aspect-ratio: 3 / 4; border-radius: 7px; border: 2px solid var(--lg-cream); overflow: hidden; background: var(--lg-navy-3); transform: rotate(-5deg); animation: lgFoundFlip .7s var(--lg-ease) both; box-shadow: 0 10px 20px -10px color-mix(in srgb, var(--life-scene-black) 90%, transparent); }
@@ -900,3 +898,18 @@
 .lgWardBtn { min-block-size: 44px; inline-size: 100%; padding-inline: 8px; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--lg-cream) 40%, transparent); background: transparent; color: var(--lg-cream); font: inherit; font-size: .8125rem; }
 .lgWardBtn:disabled { opacity: .6; }
 .lgWard { grid-column: 1 / -1; }
+
+/* the loading mark: a ball's panel seam turning (Spin.tsx). Colour from the tokens, never the accent alone. */
+.lgSpin { display: inline-grid; place-items: center; inline-size: 44px; block-size: 44px; flex: none; color: var(--lg-cream, currentColor); }
+.lgSpin[data-size='sm'] { inline-size: 28px; block-size: 28px; }
+.lgSpin svg { inline-size: 36px; block-size: 36px; overflow: visible; }
+.lgSpin[data-size='sm'] svg { inline-size: 24px; block-size: 24px; }
+.lgSpinBall { fill: none; stroke: currentColor; stroke-width: 2; opacity: .55; }
+.lgSpinPanel { fill: currentColor; opacity: .85; }
+.lgSpinLine { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.lgSpinSeam { transform-origin: 50% 50%; transform-box: fill-box; animation: lgSpinTurn 1.4s linear infinite; }
+@keyframes lgSpinTurn { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .lgSpinSeam { animation: none; } }
+[data-reduced='true'] .lgSpinSeam { animation: none; }
+.lgObj .lgSpin { position: absolute; inset-inline-end: 8px; inset-block-start: 4px; }
+.lgDoor { color: var(--life-scene-cream); }
