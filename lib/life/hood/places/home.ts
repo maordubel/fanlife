@@ -70,9 +70,12 @@ export function roomLens(p: HomePlan, room: RoomId, at: {x: number; z: number}, 
 }
 
 /** the things in the flat he can use, and how near he has to stand */
-export type HomeUse = 'cupboard' | 'table' | 'radio'
-export function homeUse(p: HomePlan, x: number, z: number): HomeUse | null {
+export type HomeUse = 'cupboard' | 'table' | 'radio' | /** the scarf's end caught in the door of his room (the opening; `scarf` says it is still there) */ 'scarf'
+/** where the scarf hangs caught: the jamb of his room's doorway */
+export const doorScarfAt = (p: HomePlan): {x: number; z: number} => ({x: p.wallX - HOME.hall - 1.12, z: p.door.z - 3})
+export function homeUse(p: HomePlan, x: number, z: number, scarf = false): HomeUse | null {
   if (roomAt(p, x, z) === null) return null
   const near = (s: {x: number; z: number}, r: number) => Math.hypot(s.x - x, s.z - z) < r
+  if (scarf && near(doorScarfAt(p), 1.0)) return 'scarf'
   return near(p.spots.cupboard, 1.1) ? 'cupboard' : near(p.spots.table, 1.2) ? 'table' : near(p.spots.radio, 1.1) ? 'radio' : null
 }
