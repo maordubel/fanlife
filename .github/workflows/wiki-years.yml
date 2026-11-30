@@ -1,0 +1,62 @@
+name: Research · years at the club from Wikipedia
+# Men the connected archive index places in no season: their footballer infobox row naming the club gives the years
+# (scripts/research/wiki-years.ts). Weekly, and on demand with optional club ids.
+on:
+  workflow_dispatch:
+    inputs:
+      clubs:
+        description: 'Optional space-separated club IDs. Blank = every club with men in no season.'
+        type: string
+  schedule:
+    - cron: '23 2 * * 1' # Mondays 04:23 Athens (winter)
+permissions: {}
+concurrency:
+  group: fanlife-research-writes
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write
+      actions: write
+    env:
+      FANLIFE_PRECOMPILED: 'off'
+      NODE_OPTIONS: --max-old-space-size=6144
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Read the infoboxes
+        env:
+          CLUBS: ${{ inputs.clubs }}
+        run: npm run research:wiki-years -- $CLUBS
+      - name: Connect the years to the registry and the index
+        run: |
+          node --require ./scripts/master/server-only.cjs --import tsx scripts/people/build.ts --all
+          npm run archive:index
+      - name: Validate
+        run: |
+          npm run repo:hygiene
+          npx vitest run tests/research/wiki-years.test.ts tests/research/desk-wave.test.ts tests/people/registry.test.ts tests/archive-index.test.ts --testTimeout=120000
+      - name: Publish and deploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          git config user.name fanlife-research-bot
+          git config user.email actions@users.noreply.github.com
+          git add -- research-data/wiki-years content/generated/wiki-years.json content/generated/people-stints.json content/manual/people-ids.json content/generated/archive-index.json
+          git diff --cached --check
+          git diff --cached --quiet && exit 0
+          git commit -m 'Years at the club from Wikipedia infoboxes'
+          git fetch origin "$DEFAULT_BRANCH"
+          git rebase "origin/$DEFAULT_BRANCH"
+          git push origin "HEAD:refs/heads/$DEFAULT_BRANCH"
+          gh workflow run deploy-cloudrun.yml --ref "$DEFAULT_BRANCH"
