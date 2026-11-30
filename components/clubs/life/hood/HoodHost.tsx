@@ -59,7 +59,7 @@ import {AlbumScreen} from './AlbumScreen'
 import {NotebookScreen} from './NotebookScreen'
 import {NoteCard} from './NoteCard'
 import {thoughtOf} from '@/lib/life/hood/resume'
-import {echoAt, echoFlag, sceneAt, sceneById, sceneFlag, sceneView, type SceneAt} from '@/lib/life/hood/scenes'
+import {OWED_FLAG, echoAt, echoFlag, sceneAt, sceneById, sceneFlag, sceneView, type SceneAt} from '@/lib/life/hood/scenes'
 import {inCourt} from '@/lib/life/hood/places/court'
 import {DREAM_FLAG, canDream, dreamNews, dreamOf, dreamSaid, dreamView, type DreamLife} from '@/lib/life/hood/dream'
 import {GestureCard} from './GestureCard'
@@ -314,6 +314,11 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
     if (u === 'bell') { cue('schoolbell'); showBanner('minor', hoodWord('hood.school.bell'), hoodWord('hood.school.bell.sub')); return }
     if (u === 'swap') {
       const sw = swapState({age: st.age, week: st.week, flags: st.flags})
+      // F07, the three-way swap (scenes.ts): once, with a double in his pocket, two who do not talk; the gesture is his
+      if (sw !== 'grown' && doublesOf(st.flags) > 0) { const tw = sceneAt({age: st.age, at: ['wall'], flags: st.flags, busy: false}); if (tw) { sceneRef.current = tw.id; setBeats([{k: 'gesture', id: 'scene', mission: tw.id}]); go({t: 'story'}); return } }
+      // (the one whose page he let finish first has found his man: a swap he is owed)
+      if (st.flags[OWED_FLAG]) { const owed = cardFound(club.things, yearOf(club.born, st.age), cardsRef.current), fl = {...st.flags}; delete fl[OWED_FLAG]
+        setPlay({...playRef.current, state: {...st, flags: fl}}); if (owed) { paste(owed); showBanner('minor', hoodWord('hood.album.owed'), hoodWord('hood.album.owed.sub')) } window.setTimeout(persist, 0); return }
       // a double buys a man he is missing, any day (album.ts); with none in his pocket there is the week's one kindness
       const mine = sw !== 'grown' && doublesOf(st.flags) > 0 ? cardFound(club.things, yearOf(club.born, st.age), cardsRef.current) : null
       if (mine) { paste(mine); setPlay({...playRef.current, state: {...st, flags: afterSwapDouble(st.flags)}}); window.setTimeout(persist, 0); return }
@@ -1061,7 +1066,10 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
         if (!af.seesGoal) { goalAt.current = null; window.setTimeout(() => { cue('roar'); showBanner('major', hoodWord('hood.gesture.long-way.heard'), hoodWord('hood.gesture.long-way.heard.sub')) }, 5200) }
         window.setTimeout(() => showBanner('minor', hoodWord(`hood.gesture.long-way.${id}`), hoodWord(af.lineKey)), 600); cue('pickup'); nextBeat() }} />}
       {beat?.k === 'gesture' && beat.id === 'scene' && beat.mission && sceneById(beat.mission) && <GestureCard w={w} view={sceneView(sceneById(beat.mission)!)} plate={plateFor(beat.mission, 1) ?? plateFor('the-box', 0)} onPick={id => { const st = playRef.current.state, sc = sceneById(beat.mission!)!, fx = sc.picks.find(q => q.id === id)?.fx ?? {}
-        setPlay({...playRef.current, state: {...st, flags: {...st.flags, [sceneFlag(sc.id)]: id}, rep: st.rep + (fx.rep ?? 0), money: st.money + (fx.money ?? 0), ...(fx.bond && (fx.bond[0] !== 'child' || (st.bonds.child ?? 0) > 0) ? {bonds: {...st.bonds, [fx.bond[0]]: (st.bonds[fx.bond[0]] ?? 0) + fx.bond[1]}} : {})}}) // (a life with no child of its own gains none from a gesture)
+        // (the three-way swap moves the double: pasted now, or given away and owed)
+        const tw3 = sc.id === 'three-way' && id !== 'keep', fl3 = tw3 ? {...afterSwapDouble(st.flags), ...(id === 'him-first' ? {[OWED_FLAG]: true} : {})} : st.flags, now3 = sc.id === 'three-way' && id === 'now' ? cardFound(club.things, yearOf(club.born, st.age), cardsRef.current) : null
+        if (now3) window.setTimeout(() => paste(now3), 900)
+        setPlay({...playRef.current, state: {...st, flags: {...fl3, [sceneFlag(sc.id)]: id}, rep: st.rep + (fx.rep ?? 0), money: st.money + (fx.money ?? 0), ...(fx.bond && (fx.bond[0] !== 'child' || (st.bonds.child ?? 0) > 0) ? {bonds: {...st.bonds, [fx.bond[0]]: (st.bonds[fx.bond[0]] ?? 0) + fx.bond[1]}} : {})}}) // (a life with no child of its own gains none from a gesture)
         sceneRef.current = null; setSceneNow(null); window.setTimeout(() => showBanner('minor', hoodWord(`hood.scene.${sc.id}.${id}`), hoodWord(`hood.scene.${sc.id}.${id}.after`)), 600); cue('pickup'); window.setTimeout(persist, 0); nextBeat() }} />}
       {beat?.k === 'gesture' && beat.id === 'after-loss' && beat.mission && <GestureCard w={w} view={AFTER_LOSS_VIEW} plate={plateFor(beat.mission, 1)} onPick={id => { const st = playRef.current.state, af = comfortAfter(id as Comfort), m = beat.mission!
         setPlay({...playRef.current, state: {...st, flags: {...st.flags, [comfortFlag(m)]: id}, ...(af.who ? {bonds: {...st.bonds, [af.who]: (st.bonds[af.who] ?? 0) + 1}} : {})}})
