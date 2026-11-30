@@ -24,7 +24,7 @@ export function GestureCard({w, view, plate, onPick}: {w: (k: string, v?: Record
   return (
     <section className={css.lgScreen + ' ' + css.lgGesture} aria-label={w(view.titleKey)} data-life="hood-gesture" data-gesture={view.id}>
       {plate && <span className={css.lgStoryPlate} aria-hidden="true">{/* eslint-disable-next-line @next/next/no-img-element */}<img src={plate} alt="" decoding="async" /></span>}
-      <span className={css.lgStoryShade} aria-hidden="true" />
+      {plate && <span className={css.lgStoryShade} aria-hidden="true" />}
       <div className={css.lgGestureIn}>
         <p className={css.lgKicker + ' ' + css.lgIn}>{w(view.kickerKey)}</p>
         <h1 className={css.lgStoryTitle + ' ' + css.lgIn} style={{'--i': 1} as React.CSSProperties}>{w(view.titleKey)}</h1>
