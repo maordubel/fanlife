@@ -161,7 +161,7 @@ describe('/credits — the one page, its disclaimer and its shelves', () => {
     expect(page).toContain('CONTACT_EMAIL')
     expect(read('components/master/DocShell.tsx')).toContain("CONTACT_EMAIL = 'archive@dubelteam.com'")
     const legal = [enCredits.legalIndependent, enCredits.legalMarks, enCredits.legalFacts, enCredits.legalImages, enCredits.legalCards, enCredits.legalTakedown].join(' ')
-    for (const words of ['not affiliated with', 'endorsed by', 'sponsored by', 'EA Sports', 'Sports Interactive', 'SEGA', 'Football Manager', 'Panini', 'belong to their respective owners', 'nominative and fair use', 'Creative Commons', 'title, author, source and licence', 'removed', '{email}'])
+    for (const words of ['not affiliated with', 'endorsed by', 'sponsored by', 'EA Sports', 'Sports Interactive', 'SEGA', 'Football Manager', 'Panini', 'belong to their respective owners', 'nominative, descriptive use', 'Creative Commons', 'title, author, source and licence', 'removed', '{email}'])
       expect(legal, words).toContain(words)
   })
 
