@@ -57,12 +57,14 @@ import {wornYear} from '@/lib/life/hood/kitWear'
 describe('wornYear: the shirt he was given stays on until another is given', () => {
   const base = {born: 1978, hasShirt: true, bought: [] as number[], windowDone: false}
   it('first shirt, then the window season, then a bought one; never the future; none before the shirt', () => {
+    const b = base.born
     expect(wornYear({...base, age: 6, hasShirt: false})).toBeNull()
-    expect(wornYear({...base, age: 20})).toBe(1985)
-    expect(wornYear({...base, age: 20, windowDone: true})).toBe(1987)
-    expect(wornYear({...base, age: 20, windowDone: true, bought: [1990, 1983]})).toBe(1987)
-    expect(wornYear({...base, age: 12, bought: [1983, 1990]})).toBe(1985)
-    expect(wornYear({...base, age: 8, windowDone: true})).toBe(1985)
+    expect(wornYear({...base, age: 20})).toBe(b + 7)
+    expect(wornYear({...base, age: 20, windowDone: true})).toBe(b + 9)
+    expect(wornYear({...base, age: 20, windowDone: true, bought: [1983, 1986]})).toBe(b + 9)
+    expect(wornYear({...base, age: 20, bought: [b + 12]})).toBe(b + 12)
+    expect(wornYear({...base, age: 12, bought: [b + 15]})).toBe(b + 7)
+    expect(wornYear({...base, age: 8, windowDone: true})).toBe(b + 7)
     expect(wornYear({...base, born: null, age: 9})).toBeNull()
   })
 })
