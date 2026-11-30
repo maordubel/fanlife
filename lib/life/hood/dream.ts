@@ -12,12 +12,13 @@
  *   teller    R-STORY  what he wrote down: papers cut out, captions written under them, notes written or folded, pictures printed that caught the moment
  *   maker     R-CREATE what the chapters left in the Box (`keeps`)
  *   host      R-COMM   the people who know him well (a bond of two or more)
+ *   traveller R-WAY    the years he kept his word on the way to an away match (trip.ts)
  */
-export const DREAMS = ['regular', 'terrace', 'teller', 'maker', 'host'] as const
+export const DREAMS = ['regular', 'terrace', 'teller', 'maker', 'host', 'traveller'] as const
 export type DreamId = typeof DREAMS[number]
 export const DREAM_AGE = 13, DREAM_FLAG = 'dream'
 /** the three marks of each dream */
-export const DREAM_MARKS: Record<DreamId, readonly [number, number, number]> = {regular: [1, 3, 6], terrace: [3, 7, 12], teller: [1, 3, 5], maker: [2, 4, 6], host: [2, 3, 4]}
+export const DREAM_MARKS: Record<DreamId, readonly [number, number, number]> = {regular: [1, 3, 6], terrace: [3, 7, 12], teller: [1, 3, 5], maker: [2, 4, 6], host: [2, 3, 4], traveller: [1, 2, 4]}
 
 export type DreamLife = {age: number; rep: number; keeps: readonly string[]; bonds: Readonly<Record<string, number | undefined>>; flags: Readonly<Record<string, unknown>>}
 const flagsWhere = (f: Readonly<Record<string, unknown>>, pre: string, ok: (v: unknown) => boolean) => Object.entries(f).filter(([k, v]) => k.startsWith(pre) && ok(v)).length
@@ -29,7 +30,8 @@ export function dreamCount(id: DreamId, s: DreamLife): number {
     case 'terrace': return Math.max(0, s.rep)
     case 'teller': return flagsWhere(s.flags, 'home:clip:', v => !!v) + flagsWhere(s.flags, 'note:', v => v === 'written' || v === 'folded') + flagsWhere(s.flags, 'caption:', v => !!v) + flagsWhere(s.flags, 'frame:', v => typeof v === 'string' && v.startsWith('moment:'))
     case 'maker': return s.keeps.length
-    case 'host': return Object.values(s.bonds).filter(n => (n ?? 0) >= 2).length + flagsWhere(s.flags, 'trip:a', v => typeof v === 'string' && !v.endsWith(':take'))
+    case 'host': return Object.values(s.bonds).filter(n => (n ?? 0) >= 2).length
+    case 'traveller': return flagsWhere(s.flags, 'trip:a', v => typeof v === 'string' && !v.endsWith(':take'))
   }
 }
 export const dreamOf = (flags: Readonly<Record<string, unknown>>): DreamId | null => { const v = flags[DREAM_FLAG]; return (DREAMS as readonly unknown[]).includes(v) ? v as DreamId : null }

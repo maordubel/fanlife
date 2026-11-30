@@ -6,9 +6,9 @@ const life = (o: Partial<DreamLife> = {}): DreamLife => ({age: 15, rep: 0, keeps
 
 describe('LIFE · a chosen dream (lib/life/hood/dream.ts) — it counts what he already does', () => {
   it('each dream is counted from the life itself, and from nothing else', () => {
-    const s = life({rep: 4, keeps: ['scarf', 'shirt', 'ticket'], bonds: {dad: 3, mate: 2, kiosk: 1}, flags: {'stand:goal:a': 'seen', 'stand:goal:b': 'heard', 'stand:goal:c': 'seen', 'home:clip:a': true, 'note:c': 'written', 'note:d': true}})
-    expect(DREAMS.map(d => dreamCount(d, s))).toEqual([2, 4, 2, 3, 2])
-    expect(DREAMS.map(d => dreamCount(d, life()))).toEqual([0, 0, 0, 0, 0])
+    const s = life({rep: 4, keeps: ['scarf', 'shirt', 'ticket'], bonds: {dad: 3, mate: 2, kiosk: 1}, flags: {'stand:goal:a': 'seen', 'stand:goal:b': 'heard', 'stand:goal:c': 'seen', 'home:clip:a': true, 'note:c': 'written', 'note:d': true, 'trip:a17': 'coach:give', 'trip:a18': 'train:take', 'away:arrived': 'late'}})
+    expect(DREAMS.map(d => dreamCount(d, s))).toEqual([2, 4, 2, 3, 2, 1])
+    expect(DREAMS.map(d => dreamCount(d, life()))).toEqual([0, 0, 0, 0, 0, 0])
   })
   it('three marks each, rising; the view says how many are his and which is next', () => {
     for (const d of DREAMS) { const [a, b, c] = DREAM_MARKS[d]; expect(a).toBeGreaterThan(0); expect(b).toBeGreaterThan(a); expect(c).toBeGreaterThan(b) }

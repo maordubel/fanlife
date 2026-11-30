@@ -16,7 +16,8 @@ export const TRIP = {from: 16, to: 40, fare: {coach: 2, train: 3, lift: 0} as co
 export type Way = 'coach' | 'train' | 'lift'
 export type Seat = 'give' | 'take' | 'late'
 export const WAYS: readonly Way[] = ['coach', 'train', 'lift'], SEATS: readonly Seat[] = ['give', 'take', 'late']
-export const tripFlag = (age: number) => `trip:a${age}`, TRIP_OWED = 'trip:owes-a-shift'
+/** (the year's flag is `trip:a<age>`: nothing else may begin `trip:a`, for the counts read that prefix) */
+export const tripFlag = (age: number) => `trip:a${age}`, TRIP_OWED = 'trip:owes-a-shift', TRIP_ARRIVED = 'away:arrived'
 /** the list is up: old enough, a day in the week, no chapter open, not yet this year */
 export const tripNow = (o: {age: number; matchday: boolean; busy: boolean; flags: Readonly<Record<string, unknown>>}): boolean =>
   o.age >= TRIP.from && o.age <= TRIP.to && !o.matchday && !o.busy && !o.flags[tripFlag(o.age)]

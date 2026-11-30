@@ -79,7 +79,7 @@ import {onLines} from '@/lib/life/hood/places/court'
 import {breadAfter, breadAsk, breadFlag, breadHold, breadHome, breadNow, breadStart, type Bread, type BreadEnd} from '@/lib/life/hood/bread'
 import {SHUTTER, canShoot, frameFlag, printed, shutterAim, shutterPress, shutterStart, shutterStep, type Angle, type FrameKind, type Shutter} from '@/lib/life/hood/shutter'
 import {CLEAN_LIFTS, DISPLAY, canLift, displayAim, displayFlag, displayPress, displayStart, displayStep, type Display, type DisplayEvent} from '@/lib/life/hood/display'
-import {SEATS, TRIP, TRIP_OWED, tripEnd, tripFlag, tripKept, tripNow, waysOpen, type Seat, type Way as TripWay} from '@/lib/life/hood/trip'
+import {SEATS, TRIP, TRIP_ARRIVED, TRIP_OWED, tripEnd, tripFlag, tripKept, tripNow, waysOpen, type Seat, type Way as TripWay} from '@/lib/life/hood/trip'
 import {DOOR_SCARF, MUM_LINE, doorScarfThere, tuneAt, tunePress, tuneStart, tuneZone, tunedFlag, type Tune} from '@/lib/life/hood/tune'
 import {nextMissions} from '@/lib/life/hood/story'
 import {LifeSound} from '../sound'
@@ -1154,7 +1154,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
         picks: waysOpen(play.state.bonds).map(x => ({id: x, key: `hood.trip.way.${x}`, args: {fare: String(TRIP.fare[x])}, icon: x === 'coach' ? 'sit' as const : x === 'train' ? 'rail' as const : 'coat' as const}))}} onPick={id => { cue('click'); setBeats([{k: 'gesture', id: 'trip', mission: `seat:${id}`}]) }} />}
       {beat?.k === 'gesture' && beat.id === 'trip' && beat.mission?.startsWith('seat:') && (() => { const way = beat.mission.slice(5) as TripWay
         return <GestureCard w={w} view={{id: 'trip', kickerKey: 'hood.trip.seat.kicker', titleKey: `hood.trip.seat.title.${way}`, sayKey: `hood.trip.seat.say.${way}`, picks: SEATS.map(q => ({id: q, key: `hood.trip.seat.${way}.${q}`, icon: q === 'give' ? 'give' as const : q === 'take' ? 'coat' as const : 'hold' as const}))}} onPick={id => { const st = playRef.current.state, e = tripEnd(way, id as Seat, st.money)
-          setPlay({...playRef.current, state: {...st, money: e.moneyAfter, rep: st.rep + e.rep, ...(e.bond ? {bonds: {...st.bonds, mate: (st.bonds.mate ?? 0) + e.bond}} : {}), flags: {...st.flags, [tripFlag(st.age)]: tripKept(way, id as Seat), 'trip:arrived': e.arrives, ...(e.owes ? {[TRIP_OWED]: true} : {})}}})
+          setPlay({...playRef.current, state: {...st, money: e.moneyAfter, rep: st.rep + e.rep, ...(e.bond ? {bonds: {...st.bonds, mate: (st.bonds.mate ?? 0) + e.bond}} : {}), flags: {...st.flags, [tripFlag(st.age)]: tripKept(way, id as Seat), [TRIP_ARRIVED]: e.arrives, ...(e.owes ? {[TRIP_OWED]: true} : {})}}})
           window.setTimeout(() => showBanner('major', hoodWord(`hood.trip.after.${way}.${id}`), hoodWord(`hood.trip.${e.arrives}`)), 600); if (e.owes) window.setTimeout(() => showBanner('minor', hoodWord('hood.trip.owes')), 6400)
           cue('stamp-new'); window.setTimeout(persist, 0); nextBeat() }} /> })()}
       {/* the contact strip (shutter.ts): of the frames he took, one is printed and kept, with where he stood */}
