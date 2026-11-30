@@ -13,7 +13,7 @@
   "state": "ok",
   "status": 200,
   "reason": null,
-  "checkedAt": "2026-11-22T11:40:48.430Z"
+  "checkedAt": "2026-11-30T14:28:33.312Z"
  },
  "bad-blue-boys:/wp-json/wp/v2/pages": {
   "endpoint": "/wp-json/wp/v2/pages",
@@ -21,7 +21,7 @@
   "state": "ok",
   "status": 200,
   "reason": null,
-  "checkedAt": "2026-11-21T16:50:54.422Z"
+  "checkedAt": "2026-11-30T14:28:36.473Z"
  },
  "hns-semafor:/klubovi/609/gnk-dinamo/": {
   "endpoint": "/klubovi/609/gnk-dinamo/",
@@ -37,15 +37,15 @@
   "state": "ok",
   "status": 200,
   "reason": null,
-  "checkedAt": "2026-11-22T11:40:48.639Z"
+  "checkedAt": "2026-11-30T14:28:36.825Z"
  },
  "nft-dinamo:/club/504/1953/Dinamo_Zagreb.html": {
   "endpoint": "/club/504/1953/Dinamo_Zagreb.html",
   "providerId": "nft-dinamo",
-  "state": "ok",
-  "status": 200,
-  "reason": null,
-  "checkedAt": "2026-11-22T11:40:49.454Z"
+  "state": "blocked",
+  "status": 301,
+  "reason": "Redirect to /club/504/1953_1/Dinamo_Zagreb.html — the same origin — not followed",
+  "checkedAt": "2026-11-30T14:28:37.895Z"
  },
  "dinamo-official:/en/club/history": {
   "endpoint": "/en/club/history",
@@ -61,6 +61,6 @@
   "state": "blocked",
   "status": 403,
   "reason": "HTTP 403 — a refusal is an answer",
-  "checkedAt": "2026-10-20T08:42:46.294Z"
+  "checkedAt": "2026-11-30T14:28:25.772Z"
  }
 }

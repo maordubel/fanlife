@@ -1,6 +1,6 @@
 {
  "club": "dinamo-zagreb",
- "snapshotAsOf": "2026-11-22",
+ "snapshotAsOf": "2026-11-30",
  "researchVersion": 2,
  "contentHash": "1cb62039c229445dd8d404fa907007346715bbc461d43c3d73b351db3692ed43",
  "approvedForProduction": 0,
@@ -12,11 +12,11 @@
  },
  "collection": {
   "schemaVersion": 1,
-  "runId": "2026-11-22T11-40-40-901Z-f570a9",
+  "runId": "2026-11-30T14-28-24-933Z-ed06e3",
   "state": "partial_budget",
   "historicalOnly": true,
   "completeArchiveClaim": false,
   "documents": 100,
-  "needsParser": 2
+  "needsParser": 4
  }
 }

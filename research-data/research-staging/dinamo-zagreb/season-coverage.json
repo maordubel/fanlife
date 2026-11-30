@@ -9,7 +9,7 @@
     "pagesRead": 0,
     "observedTotalDocuments": 3,
     "observedTotalPages": null,
-    "queue": 1,
+    "queue": 0,
     "lastError": "HTTP 403 — a refusal is an answer"
    }
   ],
@@ -24,8 +24,8 @@
   "listings": [
    {
     "collection": "posts",
-    "state": "listed",
-    "pagesRead": 4,
+    "state": "partial_budget",
+    "pagesRead": 3,
     "observedTotalDocuments": 79,
     "observedTotalPages": 4,
     "queue": null,
@@ -90,12 +90,12 @@
   "listings": [
    {
     "collection": "html",
-    "state": "listed",
+    "state": "blocked",
     "pagesRead": 0,
     "observedTotalDocuments": 1,
     "observedTotalPages": null,
     "queue": 0,
-    "lastError": null
+    "lastError": "Redirect to /club/504/1953_1/Dinamo_Zagreb.html — the same origin — not followed"
    }
   ],
   "documents": 1,

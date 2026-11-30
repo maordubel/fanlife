@@ -2270,5 +2270,64 @@
   ],
   "completeArchiveClaim": false,
   "approvedForProduction": 0
+ },
+ {
+  "schemaVersion": 1,
+  "id": "2026-11-30T14-28-24-933Z-ed06e3",
+  "clubId": "dinamo-zagreb",
+  "startedAt": "2026-11-30T14:28:24.933Z",
+  "finishedAt": "2026-11-30T14:28:37.895Z",
+  "providers": [
+   "dinamo-official",
+   "bad-blue-boys",
+   "hns-semafor",
+   "wikipedia-dinamo-records",
+   "nft-dinamo"
+  ],
+  "state": "partial_budget",
+  "counts": {
+   "requests": 7,
+   "documentsRead": 93,
+   "newDocuments": 0,
+   "changedDocuments": 1,
+   "unchangedDocuments": 92,
+   "recordsExtracted": 0,
+   "blockedEndpoints": 2,
+   "budgetLeft": 15
+  },
+  "diagnostics": [
+   {
+    "code": "SOURCE_BLOCKED",
+    "providerId": "dinamo-official",
+    "url": "https://gnkdinamo.hr/en/timeline/145",
+    "message": "HTTP 403 — a refusal is an answer. Who refused (the source, or this server's network) is recorded as unknown until checked from another network."
+   },
+   {
+    "code": "SOURCE_BLOCKED",
+    "providerId": "nft-dinamo",
+    "url": "https://www.national-football-teams.com/club/504/1953/Dinamo_Zagreb.html",
+    "message": "Redirect to /club/504/1953_1/Dinamo_Zagreb.html — the same origin — not followed. Who refused (the source, or this server's network) is recorded as unknown until checked from another network."
+   },
+   {
+    "code": "NEEDS_PARSER",
+    "providerId": "hns-semafor",
+    "url": null,
+    "message": "No tested parser for HNS Semafor yet: documents are kept, nothing is extracted."
+   },
+   {
+    "code": "NEEDS_PARSER",
+    "providerId": "wikipedia-dinamo-records",
+    "url": null,
+    "message": "No tested parser for Wikipedia yet: documents are kept, nothing is extracted."
+   },
+   {
+    "code": "BUDGET_EXHAUSTED",
+    "providerId": "*",
+    "url": null,
+    "message": "Budget used; the next run resumes from the checkpoint."
+   }
+  ],
+  "completeArchiveClaim": false,
+  "approvedForProduction": 0
  }
 ]
