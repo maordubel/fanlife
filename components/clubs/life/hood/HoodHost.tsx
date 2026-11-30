@@ -26,6 +26,7 @@ import {MapScreen, type MapGiver} from './MapScreen'
 import {WatchCard} from '../watch/WatchCard'
 import {slateDate, watchForNight, watchWord, type WatchKey} from '@/lib/life/watch'
 import {knows, view} from '@/lib/life/hood/spoiler'
+import {ask as askStreet, lastLived, moodFlag, newBrain, type Reaction, type StreetCtx} from '@/lib/life/hood/streetBrain'
 import {loadStep} from '@/lib/life/hood/matchday'
 import {afterLeaving, chapterEnd, due as liveDue, liveCue, liveLine, minuteAt, timeline, type LiveEv, type Timeline, type Way as LiveWay} from '@/lib/life/hood/liveMatch'
 import {chapter as chapterOf, missionById, stageOf as stageOfAge, storyWord} from '@/lib/life/hood/story'
@@ -187,6 +188,16 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   // THE ALBUM's stickers found in the street (things.ts): kept with the life, shown in the kit bag
   // the cupboard's rail (kit years bought), the last slip's day, and the film that is playing (film.ts)
   const wardRef = useRef<{view: WardrobeView; state: WardState} | null>(null)
+  // the street's brain (streetBrain.ts): who he is to the street right now, rebuilt only when the life, the clothes or the part of the day change
+  const brainRef = useRef(newBrain()), brainLog = useRef<({t: number; who: string} & Reaction)[]>([]), streetMemo = useRef<{key: unknown; wear: boolean; part: string; ctx: StreetCtx} | null>(null)
+  const streetNow = useCallback((): StreetCtx => {
+    const ps = playRef.current.state, part = dayPart(clockRef.current), on = wearRef.current, m = streetMemo.current
+    if (m && m.key === ps && m.wear === on && m.part === part) return m.ctx
+    const wv = wardRef.current?.view, shirt = on && ps.keeps.includes('shirt')
+    const ctx: StreetCtx = {wear: {shirt, year: shirt ? wv?.worn ?? null : null, lucky: shirt && !!wv && wv.worn !== null && wv.worn === wv.lucky, scarf: on && ps.keeps.includes('scarf')}, last: lastLived(ps.flags, ps), part, matchday: ps.day === 6, rep: ps.rep, deeds: {three: Number(ps.flags[THREE_FLAG]) || 0}, seed}
+    streetMemo.current = {key: ps, wear: on, part, ctx}
+    return ctx
+  }, [seed])
   const shirtsRef = useRef<number[]>([]), [shirts, setShirts] = useState<number[]>([]), slipRef = useRef<string | null>(null)
   const filmRef = useRef<{id: FilmId; t: number; world: FilmWorld; shot: number; cues: {at: number; cue: string}[]; frame: FilmFrame | null} | null>(null), [glass, setGlass] = useState<FilmGlass | null>(null), afterFilm = useRef<(() => void) | null>(null), /** bridges waiting for the street to be free (film.ts → BRIDGES), what each was played for, and the body's turn under an age cut */ bridgeQ = useRef<BridgeAsk[]>([]), bridgeSeen = useRef(new Set<string>()), turnRef = useRef<(() => void) | null>(null), dayWas = useRef<{week: number; day: number} | null>(null), [filmTitle, setFilmTitle] = useState<{title: string | null; bill: {from: string; to: string} | null} | null>(null)
   const coldRef = useRef({t: 0, shot: -1})
@@ -570,7 +581,9 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       setPlay(fin.play); setJobState(run.job); setObjIx(-1)
       const night = fin.mission.kind === 'main' ? nightOf(fin.mission.id) : null
       // the night joins the worn shirt's record only when he has lived it (the spoiler gate); the lucky one is spoken of
-      { const wr = wardRef.current, ps = fin.play.state, oc = outcomeOf(night?.match)
+      { const wr = wardRef.current, ps = {...fin.play.state}, oc = outcomeOf(night?.match)
+        // the street carries the mood of a night he has lived, for two days (streetBrain.ts → moodFlag asks the spoiler gate itself)
+        if (night && oc) { const fl = moodFlag(ps.flags, {mission: fin.mission.id, day: ps.day, week: ps.week, done: ps.done, open: null, outcome: oc}); if (fl !== ps.flags) { ps.flags = fl; setPlay({...fin.play, state: ps}); window.setTimeout(persist, 0) } }
         if (wr && night && oc) { const lived = knows({mission: fin.mission.id, day: ps.day, done: ps.done, open: null}) === 'result'
           const flags = recordNight(ps.flags, {year: wr.view.worn, mission: fin.mission.id, outcome: oc, lived})
           if (flags !== ps.flags) { const next = {...fin.play, state: {...ps, flags}}; setPlay(next); window.setTimeout(persist, 0)
@@ -760,7 +773,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   }, [ready, club, go, start, chapterAt, freshRun, sl])
   useEffect(() => { if (shell.screen !== 'boot') { const t = window.setTimeout(() => setBootGone(true), 900); return () => window.clearTimeout(t) } }, [shell.screen])
   useEffect(() => () => { window.clearTimeout(timers.current.banner); window.clearTimeout(timers.current.place) }, [])
-  useEffect(() => { if (probe) { const win = window as unknown as {__hood?: unknown; __hoodShell?: unknown}; win.__hood = runRef.current; win.__hoodShell = {go, amb: () => ambRef.current, game: () => gameRef.current, beat: (b: Beat) => { setBeats([b]); go({t: 'story'}) }, after: (mission: string) => { setBeats([{k: 'aftermath', mission, night: nights[mission] ?? null, delta: {bonds: [], money: 0, rep: 0, kept: []}, approach: ''}]); go({t: 'story'}) }, nights: () => nights, state: () => playRef.current.state, film: (id: FilmId, from?: number) => { if (!isBridge(id)) return playFilm(id, null); const a = playRef.current.state.age; playBridge({id, ages: id === 'age-jump' || id === 'same-scarf' ? {from: from ?? Math.max(6, a - 10), to: a} : undefined}) }, bridges: () => bridgeQ.current, patch: (st: Partial<StoryPlay['state']>) => setPlay({...playRef.current, state: {...playRef.current.state, ...st}}), get screen() { return shellRef.current.screen }, openTalk, get story() { return playRef.current }, get giver() { return focusOf(playRef.current)?.giver ?? null }, nextBeat, get opened() { return lastOpen.current }} } }, [probe, go, openTalk, nextBeat, playFilm, playBridge])
+  useEffect(() => { if (probe) { const win = window as unknown as {__hood?: unknown; __hoodShell?: unknown}; win.__hood = runRef.current; win.__hoodShell = {go, amb: () => ambRef.current, street: () => ({ctx: streetNow(), log: brainLog.current, mem: brainRef.current}), game: () => gameRef.current, beat: (b: Beat) => { setBeats([b]); go({t: 'story'}) }, after: (mission: string) => { setBeats([{k: 'aftermath', mission, night: nights[mission] ?? null, delta: {bonds: [], money: 0, rep: 0, kept: []}, approach: ''}]); go({t: 'story'}) }, nights: () => nights, state: () => playRef.current.state, film: (id: FilmId, from?: number) => { if (!isBridge(id)) return playFilm(id, null); const a = playRef.current.state.age; playBridge({id, ages: id === 'age-jump' || id === 'same-scarf' ? {from: from ?? Math.max(6, a - 10), to: a} : undefined}) }, bridges: () => bridgeQ.current, patch: (st: Partial<StoryPlay['state']>) => setPlay({...playRef.current, state: {...playRef.current.state, ...st}}), get screen() { return shellRef.current.screen }, openTalk, get story() { return playRef.current }, get giver() { return focusOf(playRef.current)?.giver ?? null }, nextBeat, get opened() { return lastOpen.current }} } }, [probe, go, openTalk, nextBeat, playFilm, playBridge])
 
   /* the picture */
   useEffect(() => {
@@ -862,7 +875,12 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
           const ev = stepHood(run, input)
           if (shellRef.current.screen === 'playing' && ambRef.current) for (const ae of stepAmbient(ambRef.current, run.sim, input.act, STEP)) {
             // three at the wall (ambient.ts): each shot is heard, and the three are counted on the glass; his best is kept
-            if (ae.k === 'shot') cue(ae.in ? 'objective' : 'click')
+            if (ae.k === 'notice') { const am = ambRef.current, sp = am.spots.find(x => x.id === ae.spot), ctx = streetNow()
+              // somebody he knows has seen him: the street's brain says what he does; a line (rare) goes on the minor banner, alone
+              if (sp) { const bonds = playRef.current.state.bonds, r = askStreet(brainRef.current, ctx, {id: `amb:${sp.id}`, kind: sp.kind, bond: sp.kind === 'kiosk' ? bonds.kiosk ?? 0 : sp.kind === 'balcony' ? bonds.neighbour ?? 0 : 0}, am.t, {words: am.captions.length === 0})
+                if (r.body !== 'none') { brainLog.current.push({t: Math.round(am.t), who: sp.id, ...r}); if (brainLog.current.length > 12) brainLog.current.shift() }
+                if (r.line) { am.said[sp.id] = am.t; showBanner('minor', hoodWord(r.line)) } } }
+            else if (ae.k === 'shot') cue(ae.in ? 'objective' : 'click')
             else if (ae.k === 'three') { const cur = playRef.current.state, best = Math.max(Number(cur.flags[THREE_FLAG]) || 0, ae.goals)
               showBanner(ae.goals === 3 ? 'major' : 'minor', hoodWord('hood.three.title', {n: String(ae.goals)}), hoodWord(ae.goals === 3 ? 'hood.three.best' : 'hood.three.sub'))
               // his best is kept; the first three of three is remembered by the street (his mate's bond and his name, once)
@@ -1108,7 +1126,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       // the conversation as the picture plays it: who speaks, the line's feeling, the lips while the words are typed
       const tk = scr === 'dialogue' ? talkRef.current : null, tn = tk ? nodeOf(tk.script, tk.id) : null, feel = tn ? feelOf(tn) : null
       const a = ambRef.current
-      stage.render(sim, {cam: (playing || scr === 'dialogue') && !fm ? camRef.current : 'chase', ending: false, endT: 0, outcome: null, intro: 0, brief: isCrane(scr), film: fm?.frame ?? cold, hood: {courtBall: gameRef.current && level.hood?.court ? gameBall(gameRef.current, performance.now() / 1000, level.hood.court, sim) : threshRef.current && threshRef.current !== 'due' ? thresholdBall(threshRef.current, performance.now() / 1000) : null, doorScarf: doorScarfThere(playRef.current.state), shirt: playRef.current.state.keeps.includes('shirt'), kit: shirtRef.current, wear: wearRefK.current, way: playing ? wayRef.current : null, job: run.job, scarf: playRef.current.state.keeps.includes('scarf') && wearRef.current, amb: playing || scr === 'dialogue' ? a : null,
+      stage.render(sim, {cam: (playing || scr === 'dialogue') && !fm ? camRef.current : 'chase', ending: false, endT: 0, outcome: null, intro: 0, brief: isCrane(scr), film: fm?.frame ?? cold, hood: {courtBall: gameRef.current && level.hood?.court ? gameBall(gameRef.current, performance.now() / 1000, level.hood.court, sim) : threshRef.current && threshRef.current !== 'due' ? thresholdBall(threshRef.current, performance.now() / 1000) : null, doorScarf: doorScarfThere(playRef.current.state), shirt: playRef.current.state.keeps.includes('shirt'), kit: shirtRef.current, wear: wearRefK.current, way: playing ? wayRef.current : null, job: run.job, scarf: playRef.current.state.keeps.includes('scarf') && wearRef.current, street: playing ? streetNow() : null, amb: playing || scr === 'dialogue' ? a : null,
         talk: tn && feel && !tk!.script.narration ? {who: tn.who, key: `${tk!.script.who}:${tn.id}:${tn.line}`, mood: feel.mood, gesture: feel.gesture ?? null, you: feel.you, shot: feel.shot, beat: feel.beat ?? null, speak: typingRef.current ? 1 : 0} : null}}, live ? (isCrane(scr) && scr !== 'cutscene' && scr !== 'intro' ? Math.min(0.25, real * 2) : real) : 0)
       // street voices: soft captions beside whoever spoke (DOM, placed from the picture)
       const list = playing && a ? a.captions : [], sig = list.map(c => c.id).join(',')
