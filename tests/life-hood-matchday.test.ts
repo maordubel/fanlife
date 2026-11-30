@@ -1,7 +1,7 @@
 import {describe, expect, it} from 'vitest'
 import {FILM_KID, filmCues, filmFrame, filmLength, filmNightOf, type FilmWorld} from '@/lib/life/hood/film'
 import {hoodWord} from '@/lib/life/hood/words'
-import {LATE_AFTER, goalsOf, RADIO_FROM, fixtureOf, goalDue, goalFlag, isLate, knewHow, onShift, ourGoals, radioTonight, toldBy, tonightOf, tvTonight, workTonight} from '@/lib/life/hood/matchday'
+import {LATE_AFTER, goalsOf, loadStep, RADIO_FROM, fixtureOf, goalDue, goalFlag, isLate, knewHow, onShift, ourGoals, radioTonight, toldBy, tonightOf, tvTonight, workTonight} from '@/lib/life/hood/matchday'
 import {hoodLevel} from '@/lib/life/hood/level'
 import {MISSIONS, missionById} from '@/lib/life/hood/story'
 import {barrierSpot, endsInside, toHoodJob} from '@/lib/life/hood/story/job'
@@ -150,5 +150,13 @@ describe('LIFE · the scarf is filmed, not said (film.ts → the-scarf)', () => 
     expect(first.scarf).toBe(false); expect(last.scarf).toBe(true); expect(first.cam.near).toBeLessThan(0.5)
     expect(filmLength('the-scarf')).toBeGreaterThan(8); expect(filmLength('the-scarf')).toBeLessThan(14)
     for (const k of ['film.the-scarf.1', 'film.the-scarf.2']) expect(hoodWord(k)).not.toBe(k)
+  })
+})
+
+describe('LIFE · a save loaded mid-match never comes back held (matchday.ts → loadStep)', () => {
+  it('puts a done or last-step chapter back AT its last step, the barrier, and keeps the clamp for every other step', () => {
+    expect(loadStep(99, 4, 3)).toBe(6)      // the job was done: the step is past the end
+    expect(loadStep(6, 4, 3)).toBe(6)       // standing at the barrier
+    expect(loadStep(5, 4, 3)).toBe(5); expect(loadStep(0, 4, 3)).toBe(4)
   })
 })

@@ -83,3 +83,11 @@ export const WORK_SHIFTS: readonly string[] = ['kiosk-shift', 'the-week', 'the-s
 /** the open plan (`mission/approach`) is a shift */
 export const onShift = (plan: string | null | undefined): boolean => !!plan && WORK_SHIFTS.includes(plan.split('/')[0]!)
 export const workTonight = (o: {plan: string | null | undefined; open: string | null | undefined; day: number; clock: number; nights: Readonly<Record<string, ArchiveRef>>; flags: Readonly<Record<string, unknown>>}): {of: string; night: ArchiveRef} | null => onShift(o.plan) && evening(o.clock) >= 0 ? tonightOf(o) : null
+
+/**
+ * A SAVE LOADED MID-MATCH. A matchday chapter that ends at the barrier is held open while the match is lived (liveMatch.ts →
+ * chapterEnd), and the match itself is not saved. So a chapter whose job was done (the step is past the last one) or that
+ * stood at its last step comes back AT its last step, the barrier: the job completes again as he stands there and the match
+ * starts afresh from kick-off (or, if he walks off, the chapter finishes with nothing lived). It can never come back held.
+ */
+export const loadStep = (saved: number, from: number, steps: number): number => Math.min(Math.max(saved, from), from + steps - 1)
