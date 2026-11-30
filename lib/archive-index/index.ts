@@ -29,7 +29,7 @@ export type SquadMan={eid:string|null;name:string;person:string|null;starts:numb
 export function seasonSquad(club:string,year:number,o:{limit?:number;played?:boolean;records?:boolean}={}):SquadMan[]{
  const c=archiveIndex(club),s=c?.seasons.find(x=>x.year===year);if(!c||!s)return []
  const rec:(SquadMan&{n:number})[]=s.men.filter(m=>!o.played||!m.y).map(m=>{const man=c.byEid.get(m.eid)!;return {eid:m.eid,name:man.name,person:man.person,starts:m.l,bench:m.b,goals:m.g,yearsOnly:m.y,why:whyText(m),href:man.person?profileHref(man.person):null,n:m.l+m.b+m.g}})
- const named:(SquadMan&{n:number})[]=o.records?[]:s.named.map(m=>({eid:null,name:m.name,person:null,starts:m.l,bench:m.b,goals:m.g,yearsOnly:false,why:whyText({eid:'',l:m.l,b:m.b,g:m.g,y:false}),href:null,n:m.l+m.b+m.g}))
+ const named:(SquadMan&{n:number})[]=o.records?[]:s.named.map(m=>({eid:null,name:m.name,person:null,starts:m.l,bench:m.b,goals:m.g,yearsOnly:false,why:whyText({eid:'',l:m.l,b:m.b,g:m.g,y:false,q:m.q}),href:null,n:m.l+m.b+m.g}))
  // a record before a printed name when both are documented alike; a man held only by his years after every played man
  const all=[...rec,...named].sort((a,b)=>Number(a.yearsOnly)-Number(b.yearsOnly)||b.n-a.n||Number(a.eid===null)-Number(b.eid===null))
  return all.slice(0,o.limit??Infinity).map(({n:_n,...m})=>m)

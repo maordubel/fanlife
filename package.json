@@ -109,7 +109,8 @@
     "album:sync": "tsx scripts/album/sync.ts",
     "archive:index": "node --require ./scripts/master/server-only.cjs --import tsx scripts/archive-index/build.ts",
     "research:desk-waves": "node --require ./scripts/master/server-only.cjs --import tsx scripts/research/desk-waves.ts",
-    "research:wiki-years": "node --require ./scripts/master/server-only.cjs --import tsx scripts/research/wiki-years.ts"
+    "research:wiki-years": "node --require ./scripts/master/server-only.cjs --import tsx scripts/research/wiki-years.ts",
+    "research:season-squads": "node --import tsx scripts/research/season-squads.ts"
   },
   "dependencies": {
     "@electric-sql/pglite": "0.5.8",

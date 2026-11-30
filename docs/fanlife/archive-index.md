@@ -99,4 +99,7 @@ sheet shows the seasons on record with the reason for each. Leaving through a do
 - **Years from Wikipedia.** `.github/workflows/wiki-years.yml` (Mondays and on demand) reads the footballer infobox of every
   man the index places in no season — the senior row naming the club, English first, then the club's language under his
   native-script name — into `content/generated/wiki-years.json` (cache in `research-data/wiki-years/`).
-- Both rebuild the People Registry and this index and deploy. The coverage line of the research desk shows what is left.
+- **Season squads from Wikipedia.** `.github/workflows/season-squads.yml` (Thursdays and on demand) reads the first-team
+  squad of every season article in the club's Wikipedia seasons category into `content/generated/season-squads.json`; the
+  index adds each man to his season with the reason "In the season's squad" (`q`), between a played match and the years only.
+- All three rebuild the People Registry and this index and deploy. The coverage line of the research desk shows what is left.
