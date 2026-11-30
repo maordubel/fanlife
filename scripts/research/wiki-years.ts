@@ -130,7 +130,9 @@ async function run(){
   for(const m of loose){const a=cache[m.eid];if(a&&'none' in a&&a.none.startsWith('pass:'))cache[m.eid]={none:a.none.slice(5),v:VERSION}}
   writeFileSync(cacheFile,JSON.stringify(cache)+'\n')
   const pack=(await loadClub(id))?.data.players??[]
-  const facts:DeskFact[]=loose.flatMap(m=>{const a=cache[m.eid];if(!a||'none' in a)return []
+  // every answer in the cache, not only this run's: the wave is rebuilt whole each time (the packs are read without it)
+  const byEid=new Map(r.men.map(m=>[m.eid,m]))
+  const facts:DeskFact[]=Object.keys(cache).flatMap(eid=>{const a=cache[eid],m=byEid.get(eid);if(!m||!a||'none' in a)return []
    const url=`https://${a.lang}.wikipedia.org/w/index.php?oldid=${a.rev}`
    return [{id:m.eid,name:m.name,fromYear:a.from,toYear:a.to,positions:[],decidedAt:new Date().toISOString(),sources:[{id:url,url,title:`${a.title} — Wikipedia (${a.lang})`,retrievedAt:new Date().toISOString()}]}]})
   const {wave,report}=buildDeskWave(id,facts,pack.map(p=>({id:p.id,name:p.value.name,aliases:p.value.aliases,fromYear:p.value.fromYear})),{
