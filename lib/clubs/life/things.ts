@@ -8,7 +8,7 @@ import {kitTypeKey} from '@/lib/clubs/kit-model'
 import {kitArt} from '@/lib/clubs/kit-sources'
 import type {QuizThing} from '@/lib/life/hood/slip'
 import type {CardThing, HoodThings, KitThing} from '@/lib/life/hood/things'
-import {archiveIndex} from '@/lib/archive-index'
+import {archiveIndex, seasonSquad} from '@/lib/archive-index'
 
 /**
  * What a club already owns that LIFE plays with (owner, 28.11.2026): its crest (`lib/clubs/crest.ts`), its home shirts by
@@ -59,14 +59,19 @@ export function squadCards(id: string, stickers: readonly CardThing[], kits: rea
   const kitOf = (y: number) => { let best: KitThing | null = null; for (const k of kits) if (k.year <= y && (!best || k.year > best.year)) best = k; return best?.src ?? null }
   const perSeason = new Map<number, number>()
   for (const c of stickers) for (let y = c.from; y <= c.to; y++) perSeason.set(y, (perSeason.get(y) ?? 0) + 1)
+  // a line-up man no record answers is one man per printed name: his span is the seasons that name is printed in
+  const span = new Map<string, {from: number; to: number}>()
+  for (const s of idx.seasons) for (const n of s.named) { const k = foldName(n.name), r = span.get(k); span.set(k, r ? {from: Math.min(r.from, s.year), to: Math.max(r.to, s.year)} : {from: s.year, to: s.year}) }
   const out = new Map<string, CardThing>()
   for (const s of idx.seasons) {
-    for (const m of s.men) {
+    for (const m of seasonSquad(id, s.year)) {
       if ((perSeason.get(s.year) ?? 0) >= SQUAD_PAGE) break
-      const man = idx.byEid.get(m.eid)
-      if (!man || taken.has(foldName(man.name)) || out.has(m.eid)) continue
-      const from = man.from ?? s.year, to = man.to ?? s.year
-      out.set(m.eid, {id: `${id}:p:${m.eid.slice(id.length + 1)}`, code: '', name: man.name, from, to, src: null, kit: kitOf(s.year)})
+      const k = foldName(m.name), key = m.eid ?? `n:${k}`
+      if (taken.has(k) || out.has(key)) continue
+      const man = m.eid ? idx.byEid.get(m.eid) : null
+      const {from, to} = man ? {from: man.from ?? s.year, to: man.to ?? s.year} : span.get(k) ?? {from: s.year, to: s.year}
+      out.set(key, {id: m.eid ? `${id}:p:${m.eid.slice(id.length + 1)}` : `${id}:n:${k.replace(/ /g, '-')}`, code: '', name: m.name, from, to, src: null, kit: kitOf(s.year)})
+      taken.add(k)
       for (let y = from; y <= to; y++) perSeason.set(y, (perSeason.get(y) ?? 0) + 1)
     }
   }

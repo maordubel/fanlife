@@ -28,12 +28,13 @@ import {hapoelFrontArchive} from './kit-fronts'
 import {withDailyWave} from './daily-wave'
 import {withConfirmedRegisters} from './confirmed-registers'
 import {withDocumentedSeasons} from './documented-seasons'
+import {withDeskWave} from './desk-wave'
 import atalantaKitArchive from '@/club-packs/atalanta/wave-kit-archive-2026-11-22.json'
 export const compilePackEuro=(pack:Record<string,unknown>,club:RegistryClub,additionalHistory?:unknown)=>{
  // 28.11.2026 — the kit archive completion wave (Football Kit Archive, lib/clubs/fka-wave.ts) goes on last, so it fills kits of every earlier wave by id
  const equipped=withKitWave(club.id,club.id==='atalanta'?mergeWave(pack,atalantaKitArchive):pack)
  const history=withHistorical(equipped,club.id,additionalHistory),night=oneNightPerMatch(withCareers(correctPack(withSeasonHistory(withGoalWave(withEuro(history.pack,club.id),club.id),club.id),club.id),club.id))
- const cross=withCrossClubHistory(night.pack,club.id),result=compilePackBase(withDocumentedMatchDetails(cross.pack,additionalHistory) as never,club)
+ const cross=withCrossClubHistory(night.pack,club.id),result=compilePackBase(withDocumentedMatchDetails(withDeskWave(cross.pack,club.id),additionalHistory) as never,club)
  return {...result,diagnostics:[...result.diagnostics,...night.folded.map(f=>({record:`${club.id}:${f.kept}`,code:'SAME_MATCH_FOLDED',message:`${f.on}: ${f.folded.join(', ')} folded into ${f.kept} (same day, same score).`})),...[...history.conflicts,...cross.conflicts].map(c=>({record:`${club.id}:${c.incoming}`,code:'HISTORY_CONFLICT',message:`${c.reason}: ${c.on}; existing ${c.existing}. Incoming result withheld from matches and timeline.`}))]}
 }
 /** Existing archives only. New facts stay in review; prior approvals remain authoritative. */

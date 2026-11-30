@@ -48,7 +48,7 @@ export async function whyFor(clubId:string,entryId:string,owner=false):Promise<W
  const level=levelOf({id:rec?.id??entry.id,on:entry.on,year:null,season:null,homeGoals:typeof v.homeGoals==='number'?v.homeGoals:null,score:typeof v.score==='string'?v.score:entry.match?.score??null,
   lineup:Array.isArray(v.lineup)?v.lineup.map(String):[],bench:Array.isArray(v.bench)?v.bench.map(String):[],scorers,hasEvents:Array.isArray(v.events)&&v.events.length>0,rebuildable:!!goalOfDay})
  const all=seasonSquad(clubId,year)
- const squad=all.slice(0,SQUAD).map(m=>({entry:proj.ids.has(m.eid)?m.eid:null,name:m.name,why:m.why,starts:m.starts,bench:m.bench,goals:m.goals,yearsOnly:m.yearsOnly}))
+ const squad=all.slice(0,SQUAD).map(m=>({entry:m.eid&&proj.ids.has(m.eid)?m.eid:null,name:m.name,why:m.why,starts:m.starts,bench:m.bench,goals:m.goals,yearsOnly:m.yearsOnly}))
  // the home shirt of the season the match belongs to (the season label as the kit archive writes it)
  let kit:{src:string;season:string}|null=null
  for(const k of kitViews(club)){if(kitTypeKey(k.type)!=='home'||Number(/^(\d{4})/.exec(k.season)?.[1])!==year)continue;const src=kitArt(clubId,k.id,k.season,k.type,k.also)?.svg;if(src){kit={src,season:k.season};break}}

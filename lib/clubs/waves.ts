@@ -46,7 +46,11 @@ export function mergeWave<T extends Raw>(pack:T,wave:Raw|null|undefined):T {
   // wave's sources beside the pack's; everything else about the man stays as the pack has it
   const career=(f:Raw)=>!!(f.value as Raw|undefined)?.career
   const withCareer=(f:Raw,w:Raw|undefined)=>w&&!career(f)&&career(w)&&w.status==='approved'?{...f,value:{...(f.value as Raw),career:(w.value as Raw).career},sources:[...new Set([...arr(f.sources),...arr(w.sources)])]}:f
-  const kept=arr(pack.players).map(f=>{const w=incoming.get(f.id);if(!w)return f;incoming.delete(f.id);return withCareer(!has(f)&&has(w)&&w.status==='approved'&&f.approvedBy!=='legacy-curation'&&!String(f.approvedBy||'').startsWith('owner')?{...w,value:{...(f.value as Raw),...(w.value as Raw)}}:f,w)})
+  // 30.11.2026 — and the years at the club (fromYear/toYear) when the pack's record states none: the connected archive index
+  // places a man in a season only by a record, so a man with no years stood on no season page (docs/fanlife/archive-index.md)
+  const yearsOf=(f:Raw)=>Number.isInteger((f.value as Raw|undefined)?.fromYear)
+  const withYears=(f:Raw,w:Raw|undefined)=>w&&!yearsOf(f)&&yearsOf(w)&&w.status==='approved'?{...f,value:{...(f.value as Raw),fromYear:(w.value as Raw).fromYear,toYear:Number.isInteger((w.value as Raw).toYear)?(w.value as Raw).toYear:(w.value as Raw).fromYear},sources:[...new Set([...arr(f.sources),...arr(w.sources)])]}:f
+  const kept=arr(pack.players).map(f=>{const w=incoming.get(f.id);if(!w)return f;incoming.delete(f.id);return withYears(withCareer(!has(f)&&has(w)&&w.status==='approved'&&f.approvedBy!=='legacy-curation'&&!String(f.approvedBy||'').startsWith('owner')?{...w,value:{...(f.value as Raw),...(w.value as Raw)}}:f,w),w)})
   out.players=[...kept,...incoming.values()]
  }
  return out as T
