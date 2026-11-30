@@ -1258,7 +1258,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
           const ar = im.naturalWidth && im.naturalHeight ? im.naturalWidth / im.naturalHeight : 0.9, w = Math.min(512, 574 * ar), h = w / ar; g.drawImage(im, (512 - w) / 2, (574 - h) / 2, w, h)
           const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; const m = shirtProp.material as THREE.MeshBasicMaterial; m.map?.dispose(); m.map = tx; m.needsUpdate = true }
         im.src = src }
-      shirtProp.visible = !!pr && !!(shirtProp.material as THREE.MeshBasicMaterial).map
+      shirtProp.visible = !!pr && film?.insert !== 'shirt' && !!(shirtProp.material as THREE.MeshBasicMaterial).map
       if (pr) { shirtProp.position.set(pr.x, pr.y, pr.z); shirtProp.rotation.y = pr.face; shirtProp.scale.setScalar(pr.w) } }
     if (film) {
       // a film moment: he and whoever is in it stand, walk and feel what the frame says (film.ts); the street goes on round them

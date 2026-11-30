@@ -178,7 +178,7 @@ export const TEEN: Mission[] = [
       a('fetch-the-scarf', [get('home', 'scarf'), go('ground')], [{bond: 'dad', n: 1}]),
       a('ask-her', [talk('neighbour', 'story.s.the-steps.neighbour'), go('ground')], [{bond: 'neighbour', n: 1}]),
     ],
-    complication: {choices: [{id: 'give', effects: [{flag: 'story:scarf', v: 'given'}, {bond: 'mate', n: 3}]}, {id: 'keep', effects: [{flag: 'story:scarf', v: 'kept'}]}]},
+    complication: {choices: [{id: 'give', effects: [{flag: 'story:scarf', v: 'given'}, {drop: 'scarf'}, {bond: 'mate', n: 3}]}, {id: 'keep', effects: [{flag: 'story:scarf', v: 'kept'}]}]},
     converge: talk('mate', 'story.s.the-steps.after'),
     aftermath: [{flag: 'story:teen-done'}, {rep: 1}],
   },

@@ -6,15 +6,22 @@ import css from './hood.module.css'
 type W = (k: string, extra?: Record<string, string>) => string
 export type FilmGlass = {shot: number; caption: string | null; insert: FilmInsert; /** the thing is in the picture itself (the shirt held up): the glass says only its season, not a second picture of it */ inPicture?: boolean}
 
-export function Film({w, glass, shirt, crest, night, goal, onSkip}: {w: W; /** the goal's own line, the title of the goal film (said whole, never cut) */ goal?: string | null; glass: FilmGlass; /** the season's home shirt from the kit archive */ shirt: {src: string; season: string} | null; crest: string | null; /** the night as the archive records it */ night: {date: string; line: string} | null; onSkip: () => void}) {
+export function Film({w, glass, shirt, scarf = null, still = false, crest, night, goal, onSkip}: {w: W; /** the club's two colours for the scarf's strip (through the colour policy) */ scarf?: {p: string; s: string} | null; /** reduced motion: the moment is one still card with a way on */ still?: boolean; /** the goal's own line, the title of the goal film (said whole, never cut) */ goal?: string | null; glass: FilmGlass; /** the season's home shirt from the kit archive */ shirt: {src: string; season: string} | null; crest: string | null; /** the night as the archive records it */ night: {date: string; line: string} | null; onSkip: () => void}) {
   return (
     <div className={css.lgFilm} data-life="hood-film" data-shot={glass.shot}>
       <div className={css.lgBars} data-on="true" data-film="true" aria-hidden="true"><i /><i /></div>
       {glass.insert === 'shirt' && shirt && (
-        <div key={`s${glass.shot}`} className={css.lgFilmShirt} data-line={glass.inPicture ? 'true' : undefined}>
+        <div key={`s${glass.shot}`} className={css.lgFilmShirt} data-line={glass.inPicture ? 'true' : undefined} data-still={still ? 'true' : undefined}>
           {!glass.inPicture && <span className={css.lgFilmGlow} aria-hidden="true" />}
-          {!glass.inPicture && <img src={shirt.src} alt="" decoding="async" />}
+          {/* the real season shirt unfolds: three panes, each the SVG shown through its own third (CSS only) */}
+          {!glass.inPicture && <span className={css.lgFold} aria-hidden="true">{[0, 1, 2].map(i => <i key={i} style={{backgroundImage: `url("${shirt.src}")`}} data-pane={i} />)}</span>}
           <p>{crest && <img src={crest} alt="" decoding="async" />}<b>{w('hood.film.shirt', {season: shirt.season})}</b></p>
+        </div>
+      )}
+      {glass.insert === 'scarf' && scarf && (
+        <div key={`f${glass.shot}`} className={css.lgFilmShirt} data-still={still ? 'true' : undefined}>
+          <span className={css.lgUnfurl} style={{['--sc-a' as string]: scarf.p, ['--sc-b' as string]: scarf.s}} aria-hidden="true"><i /><i /><i /></span>
+          <p>{crest && <img src={crest} alt="" decoding="async" />}<b>{w('hood.film.scarf')}</b></p>
         </div>
       )}
       {glass.insert === 'night' && night && (
@@ -23,7 +30,7 @@ export function Film({w, glass, shirt, crest, night, goal, onSkip}: {w: W; /** t
       )}
       {goal && <p className={css.lgFilmGoal} role="status" data-life="hood-film-goal">{goal}</p>}
       {glass.caption && <p key={`c${glass.shot}`} className={css.lgFilmLine} aria-live="polite">{w(glass.caption)}</p>}
-      <button type="button" className={css.lgFilmSkip + ' min-h-tap'} onClick={onSkip}>{w('hood.film.skip')}</button>
+      <button type="button" className={css.lgFilmSkip + ' min-h-tap'} onClick={onSkip}>{w(still ? 'hood.film.go' : 'hood.film.skip')}</button>
     </div>
   )
 }

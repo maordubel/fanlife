@@ -444,8 +444,19 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
     const title = how === 'radio' ? 'hood.home.radio.goal' : how === 'tv' ? 'hood.tv.title' : how === 'work' ? 'hood.work.title' : how === 'late' ? 'hood.late.title' : null
     evs.slice(-3).forEach((e, i) => window.setTimeout(() => { cue(liveCue(e)); const line = liveLine(e, o); if (title) showBanner('major', hoodWord(title), line); else showBanner('major', line) }, startAt + i * 1700))
   }, [club.skin.name, cue, persist, setPlay, showBanner])
-  const playFilm = useCallback((id: FilmId, then: (() => void) | null, /** the chapter whose night this is, when the caller knows it (a chapter that has just ended inside) */ of: string | null = null) => {
+  const playFilm = useCallback((id: FilmId, thenIn: (() => void) | null, /** the chapter whose night this is, when the caller knows it (a chapter that has just ended inside) */ of: string | null = null) => {
     const run = runRef.current!, who = level.hood!.people.find(q => q.id === filmWith(id))
+    // the shirt and the scarf: once he has them on, the first person of the street to see says so (a line, once; flag wear:*)
+    let then = thenIn
+    if (id === 'first-shirt' || id === 'the-scarf') {
+      const wf = id === 'first-shirt' ? 'wear:shirt' : 'wear:scarf'
+      then = () => { thenIn?.(); const ps = playRef.current.state; if (ps.flags[wf]) return
+        setPlay({...playRef.current, state: {...ps, flags: {...ps.flags, [wf]: true}}}); window.setTimeout(persist, 0)
+        const line = id === 'first-shirt' ? hoodWord('hood.greet.shirt.mate') : hoodWord('hood.greet.scarf.neighbour')
+        window.setTimeout(() => showBanner('minor', line), 3500) }
+      // with reduced motion the moment is one still card with a way on, never skipped
+      if (reducedRef.current) { filmRef.current = null; setFilmStill(true); setGlass({shot: 0, caption: null, insert: id === 'first-shirt' ? 'shirt' : 'scarf', inPicture: false}); afterFilm.current = then; go({t: 'film'}); return }
+    }
     if (reducedRef.current || !who) { then?.(); return }
     // the night its insert shows: the film's own chapter, else tonight's
     { const nid = filmNightOf(id) ?? of ?? tonight()?.of ?? '', n = nights[nid] ?? null, ps = playRef.current.state
@@ -473,7 +484,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   }, [go, level, nights, tonight])
   const endFilm = useCallback(() => {
     if (!filmRef.current) return
-    filmRef.current = null; setGlass(null)
+    filmRef.current = null; setGlass(null); setFilmStill(false)
     go({t: 'filmDone'})
     const then = afterFilm.current; afterFilm.current = null
     then?.()
@@ -966,7 +977,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
         while (fm.cues.length && fm.cues[0]!.at <= fm.t) cue(fm.cues.shift()!.cue)
         const fr = filmFrame(fm.id, fm.t, fm.world, fm.shot)
         fm.frame = fr
-        if (fr.shot !== fm.shot) { fm.shot = fr.shot; setGlass({shot: fr.shot, caption: fr.caption, insert: fr.insert, inPicture: !!fr.prop && !!shirtRef.current}) }
+        if (fr.shot !== fm.shot) { fm.shot = fr.shot; setGlass({shot: fr.shot, caption: fr.caption, insert: fr.insert, inPicture: !!fr.prop && !!shirtRef.current && fr.insert !== 'shirt'}) }
         if (fm.t >= filmLength(fm.id)) { endFilmRef.current(); return }
       }
       // What is not seen is not drawn. Behind a full panel (pause, map, bag, a story card) the street is a still: it is
@@ -1084,6 +1095,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   shirtRef.current = shirt?.src ?? null
   // the season he WEARS (kitWear.ts): the first shirt until a chapter gives him another (the window's new season, a bought one)
   const wornY = wornYear({born: club.born, age: play.state.age, hasShirt: play.state.keeps.includes('shirt'), bought: shirts, windowDone: !!play.state.flags[sceneFlag('the-window-shirt')]})
+  const [filmStill, setFilmStill] = useState(false)
   const [wearK, setWearK] = useState<KitWear | null>(null)
   useEffect(() => { let on = true; if (wornY === null) { setWearK(null); return }
     void loadKitWear(club.things, wornY, {main: club.skin.p, second: club.skin.s}).then(k => { if (on) setWearK(k) }); return () => { on = false } }, [wornY, club.things, club.skin.p, club.skin.s])
@@ -1240,7 +1252,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
         setPlay({...playRef.current, state: {...st, flags: {...st.flags, [noteFlag(beat.mission)]: how}, bonds: {...st.bonds, [who]: (st.bonds[who] ?? 0) + 1}}}); cue('pickup'); window.setTimeout(persist, 0) }} />}
       {beat && beat.k !== 'watch' && !(beat.k === 'aftermath' && noteNow) && !(beat.k === 'stage-end' && beat.stage === 'adult' && wayHomeNow(play.state.flags)) && cardOf(beat) && <StoryCard key={`${beat.k}-${beats.length}`} view={cardOf(beat)!} onGo={nextBeat} reduced={reducedEff} />}
       {matchMin !== null && screen === 'playing' && <div className={css.lgGlass + ' ' + css.lgMatchClock} role="status" data-life="hood-match-clock">{w('hood.md.clock', {minute: String(matchMin)})}</div>}
-      {screen === 'film' && glass && <Film w={w} glass={glass} shirt={shirt ? {src: shirt.src, season: shirt.season} : null} crest={club.things?.crest ?? null} night={filmNight} goal={filmGoal} onSkip={endFilm} />}
+      {screen === 'film' && glass && <Film w={w} still={filmStill} scarf={{p: club.skin.p, s: club.skin.s}} glass={glass} shirt={shirt ? {src: shirt.src, season: shirt.season} : null} crest={club.things?.crest ?? null} night={filmNight} goal={filmGoal} onSkip={endFilm} />}
       {screen === 'cupboard' && <Cupboard w={w} c={cup} crest={club.things?.crest ?? null} art={id => workerProp(`keep:${id}`)} links={{album: '/album', kits: `${clubHref}/kit-archive`, archive: `${clubHref}/history`}} onBuy={onBuy} onFilm={id => playFilm(id, null)} onClose={() => go({t: 'back'})} onTab={to => go({t: 'open', to})} />}
       {screen === 'slip' && slipFrozen.current.length > 0 && <Slip w={w} slip={slipFrozen.current} triviaHref={`${clubHref}/play`} onPaid={onSlipPaid} onClose={() => go({t: 'back'})} />}
       {!bootGone && <Boot w={w} out={screen !== 'boot'} />}

@@ -30,7 +30,9 @@ export type Effect =
   | {money: number}
   | {rep: number}
   /** something he keeps for good: it goes in the Box */
-  | {keep: string}
+  | {keep: string; /** only when this flag holds this value (a thing given away comes back) */ ifFlag?: [string, string | number | boolean]}
+  /** something he gives away leaves the Box */
+  | {drop: string}
 
 /** when an approach or a mission is open. Every listed flag must be set / unset; `money` is the least he must hold. */
 export type Cond = {has?: string[]; not?: string[]; money?: number}

@@ -103,6 +103,8 @@ function apply(state: StoryState, effects: readonly Effect[], events: StoryEvent
     else if ('bond' in e) s.bonds[e.bond] = (s.bonds[e.bond] ?? 0) + e.n
     else if ('money' in e) s.money = Math.max(0, s.money + e.money)
     else if ('rep' in e) s.rep = s.rep + e.rep
+    else if ('drop' in e) s.keeps = s.keeps.filter(k => k !== e.drop)
+    else if (e.ifFlag && s.flags[e.ifFlag[0]] !== e.ifFlag[1]) continue
     else if (!s.keeps.includes(e.keep)) { s.keeps.push(e.keep); events.push({k: 'kept', id: e.keep}) }
   }
   return s

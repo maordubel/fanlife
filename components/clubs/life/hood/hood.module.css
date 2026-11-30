@@ -871,3 +871,18 @@
 
 /* the goal's line: the title of the goal film, large, from the first shot to the last */
 .lgFilmGoal { position: absolute; inset-inline: 0; inset-block-start: calc(24vh + var(--lg-safe-t, 0px)); margin: 0 auto; inline-size: min(100% - 32px, 34rem); text-align: center; font-family: var(--lg-head); font-size: clamp(1.375rem, 6.4vw, 2rem); line-height: 1.15; letter-spacing: .02em; text-wrap: balance; color: var(--lg-cream); text-shadow: 0 2px 16px color-mix(in srgb, var(--life-scene-black) 90%, transparent), 0 0 2px var(--life-scene-black); pointer-events: none; }
+
+/* the shirt unfolds: three panes of the real season shirt, the lower two start folded up behind the first (kitWear.ts: the same SVG the body wears) */
+.lgFold { position: relative; display: grid; grid-template-rows: repeat(3, 1fr); inline-size: min(64vw, 44vh, 22rem); aspect-ratio: 1; perspective: 900px; filter: drop-shadow(0 26px 30px color-mix(in srgb, var(--life-scene-black) 75%, transparent)); animation: lgFilmShirt 3.4s var(--lg-ease) both; transform-origin: 50% 8%; }
+.lgFold > i { display: block; background-size: 100% 300%; background-repeat: no-repeat; backface-visibility: hidden; transform-origin: 50% 0; }
+.lgFold > i[data-pane='0'] { background-position: 50% 0; }
+.lgFold > i[data-pane='1'] { background-position: 50% 50%; transform: rotateX(-180deg); animation: lgUnfold .45s var(--lg-ease) .35s forwards; }
+.lgFold > i[data-pane='2'] { background-position: 50% 100%; transform: rotateX(-180deg); animation: lgUnfold .45s var(--lg-ease) .85s forwards; }
+@keyframes lgUnfold { to { transform: rotateX(0deg); } }
+/* the scarf unfurls: a strip in the club's two colours, drawn open from one end, the fringe swaying once */
+.lgUnfurl { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); inline-size: min(78vw, 26rem); block-size: 7rem; background: linear-gradient(to inline-end, var(--sc-a) 0 12%, var(--sc-b) 12% 18%, var(--sc-a) 18% 82%, var(--sc-b) 82% 88%, var(--sc-a) 88%); border-block-end: 6px dotted var(--sc-b); clip-path: inset(0 0 0 100%); animation: lgUnfurl 1.2s var(--lg-ease) .1s forwards, lgFilmShirt 3.4s var(--lg-ease) both; }
+.lgUnfurl > i { display: none; }
+@keyframes lgUnfurl { to { clip-path: inset(0); } }
+.lgFilmShirt[data-still='true'] .lgFold, .lgFilmShirt[data-still='true'] .lgUnfurl { animation: none; clip-path: none; }
+.lgFilmShirt[data-still='true'] .lgFold > i { animation: none; transform: none; }
+@media (prefers-reduced-motion: reduce) { .lgFold, .lgFold > i, .lgUnfurl { animation: none; clip-path: none; transform: none; } }

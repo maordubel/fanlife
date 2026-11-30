@@ -340,7 +340,7 @@ const EN = {
   'story.m.no-reserved-place.a.show-him': 'Show him the ground', 'story.m.no-reserved-place.a.the-old-wall': 'Meet at the old wall first', 'story.m.no-reserved-place.a.coming-home': 'You are the one coming home: tell Dad first',
   'story.m.no-reserved-place.c': '“So where do we stand now?” Everybody still argues about that.',
   'story.m.no-reserved-place.c.the-old-step': 'The old step', 'story.m.no-reserved-place.c.a-new-one': 'Somewhere new, together',
-  'story.m.no-reserved-place.aftermath': 'Two older men on the same step, pretending not to be moved.',
+  'story.m.no-reserved-place.scarf-back': '“Here. I kept it. Eighteen was a long time ago.”', 'story.m.no-reserved-place.aftermath': 'Two older men on the same step, pretending not to be moved.',
   'story.s.no-reserved-place.kiosk': '“Look who it is. Back page first, still?”', 'story.s.no-reserved-place.dad': '“You came back. I kept every back page. They’re in a pile.”', 'story.s.no-reserved-place.after': '“Thought you wouldn’t come. Me too.”',
   /* handed-on */
   'story.m.handed-on.title': 'Handed On',
