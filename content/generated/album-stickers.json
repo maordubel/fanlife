@@ -1,5 +1,5 @@
 {
- "note": "THE ALBUM sticker photographs: every image is a Wikimedia Commons file under a free licence, from the person’s Wikidata item (P18) or his Commons category, club-era first; credits are shown on the back of each sticker. Written by scripts/album/stickers.py.",
+ "note": "THE ALBUM sticker photographs: every image is a Wikimedia Commons file under a free licence, from the person’s Wikidata item (P18) or his Commons category, club-era first; credits are gathered on the one Credits & sources page (/credits). Written by scripts/album/stickers.py.",
  "stickers": {
   "aek-athens:1": {
    "person_id": "pl_e70f0a00f1",
@@ -8106,17 +8106,21 @@
    "file": "/album/stickers/hapoel-petah-tikva/17.webp"
   },
   "hapoel-petah-tikva:18": {
-   "person_id": "pl_9f96b9a8ee",
+   "person_id": "pl_8d516274d5",
    "name": "Yossi Shivhon",
    "code": "HPT–18",
    "status": "photo",
-   "portrait": "card",
+   "portrait": null,
    "frame": "club",
    "qid": "Q2776762",
    "source": {
-    "file": "Yossi Shivhon Section: Hapoel Tel-Aviv FC No. 134 / UEFA Champions League 2010-2011 (Panini)",
-    "via": "card",
-    "image": "cards/dcd251f18dee78358d97c426.jpg"
+    "file": "Yossi Shevhon.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Yossi_Shevhon.jpg",
+    "author": "חן שטיין",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "date": "Unknown date",
+    "via": "commons"
    },
    "traits": null,
    "file": "/album/stickers/hapoel-petah-tikva/18.webp"
@@ -9258,7 +9262,7 @@
    "name": "Arie Bejarano",
    "code": "HTA–11",
    "status": "silhouette",
-   "portrait": null,
+   "portrait": "painted",
    "frame": null,
    "qid": null,
    "source": null,
@@ -10840,18 +10844,14 @@
    "file": "/album/stickers/maccabi-haifa/12.webp"
   },
   "maccabi-haifa:13": {
-   "person_id": "pl_4646af2345",
+   "person_id": "pl_296c685a5d",
    "name": "Shlomi Arbeitman",
    "code": "MHA–13",
-   "status": "photo",
-   "portrait": "card",
-   "frame": "club",
+   "status": "silhouette",
+   "portrait": "painted",
+   "frame": null,
    "qid": "Q2455959",
-   "source": {
-    "file": "Shlomi Arbeitman Section: Football Manager cut-out face (sortitoutsi megapack, FM id 7861513)",
-    "via": "card",
-    "image": "cards/fm7861513.png"
-   },
+   "source": null,
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -12506,18 +12506,14 @@
    "file": "/album/stickers/olympiacos/19.webp"
   },
   "olympiacos:20": {
-   "person_id": "pl_98c34bdb25",
+   "person_id": "pl_4bf4a33ff5",
    "name": "Alexandros Alexandris",
    "code": "OLY–20",
-   "status": "photo",
-   "portrait": "card",
-   "frame": "club",
+   "status": "silhouette",
+   "portrait": "painted",
+   "frame": null,
    "qid": "Q610234",
-   "source": {
-    "file": "Alexis Alexandris Section: Olympiacos No. 228 / UEFA Champions League 2001-2002 (Panini)",
-    "via": "card",
-    "image": "cards/8f2029d0d99658f98734b813.jpg"
-   },
+   "source": null,
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -12622,18 +12618,14 @@
    "file": "/album/stickers/olympiacos/24.webp"
   },
   "olympiacos:25": {
-   "person_id": "pl_7ea71012a8",
+   "person_id": "pl_6e5d098fc2",
    "name": "Antonis Nikopolidis",
    "code": "OLY–25",
-   "status": "photo",
-   "portrait": "card",
-   "frame": "club",
+   "status": "silhouette",
+   "portrait": "painted",
+   "frame": null,
    "qid": "Q221138",
-   "source": {
-    "file": "Nikopolidis Antonios Section: Olympiacos F.C. No. 192 / Superleague Ελλάδα 2009-2010 (Panini)",
-    "via": "card",
-    "image": "cards/bf9237cf4b0ec4dc8f5c7523.jpg"
-   },
+   "source": null,
    "traits": {
     "skin": "#BF8862",
     "hair": "#9A4A2A",
@@ -13108,18 +13100,14 @@
    "file": "/album/stickers/olympiacos/35.webp"
   },
   "olympiacos:36": {
-   "person_id": "pl_4444838214",
+   "person_id": "pl_1526b220db",
    "name": "Ayoub El Kaabi",
    "code": "OLY–36",
-   "status": "photo",
-   "portrait": "card",
-   "frame": "club",
+   "status": "silhouette",
+   "portrait": "painted",
+   "frame": null,
    "qid": "Q42948040",
-   "source": {
-    "file": "Ayoub El Kaabi Section: Football Manager cut-out face (sortitoutsi megapack, FM id 13197862)",
-    "via": "card",
-    "image": "cards/fm13197862.png"
-   },
+   "source": null,
    "traits": {
     "skin": "#9C6745",
     "hair": "#6B4630",
@@ -14330,18 +14318,14 @@
    "file": "/album/stickers/panathinaikos/19.webp"
   },
   "panathinaikos:20": {
-   "person_id": "pl_c5061fb9fc",
+   "person_id": "pl_2ec8854188",
    "name": "Angelos Basinas",
    "code": "PAO–20",
-   "status": "photo",
-   "portrait": "card",
-   "frame": "club",
+   "status": "silhouette",
+   "portrait": "painted",
+   "frame": null,
    "qid": "Q221142",
-   "source": {
-    "file": "Angelos Basinas Section: Hellas No. 174 / FIFA World Cup South Africa 2010 (Panini)",
-    "via": "card",
-    "image": "cards/a1e6306fc4080883f9e907ee.jpg"
-   },
+   "source": null,
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -16872,7 +16856,15 @@
    "frame": null,
    "qid": "Q59924705",
    "source": null,
-   "traits": null,
+   "traits": {
+    "skin": "#D7A57E",
+    "hair": "#3B2A20",
+    "hairName": "dark",
+    "length": "short",
+    "beard": false,
+    "moustache": false,
+    "measured": false
+   },
    "file": "/album/stickers/st-pauli/36.webp"
   },
   "wydad-casablanca:1": {
@@ -17560,18 +17552,14 @@
    "file": "/album/stickers/wydad-casablanca/7.webp"
   },
   "wydad-casablanca:8": {
-   "person_id": "pl_a8ecc4c768",
+   "person_id": "pl_6bd522c71c",
    "name": "Khalil Azmi",
    "code": "WAC–08",
-   "status": "photo",
-   "portrait": "card",
-   "frame": "club",
+   "status": "silhouette",
+   "portrait": "painted",
+   "frame": null,
    "qid": "Q2627231",
-   "source": {
-    "file": "Khalil Azmi Section: Marrocos No. 397 / Campeonato De Futebol Mundial 1994 (Panini)",
-    "via": "card",
-    "image": "cards/b5316f6b6104d07b1d2ea7bd.jpg"
-   },
+   "source": null,
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -18496,18 +18484,14 @@
    "file": "/album/stickers/wydad-casablanca/25.webp"
   },
   "wydad-casablanca:26": {
-   "person_id": "pl_2e0aa76e8e",
+   "person_id": "pl_2c2188ef75",
    "name": "Lys Mouithys",
    "code": "WAC–26",
-   "status": "photo",
-   "portrait": "card",
-   "frame": "club",
+   "status": "silhouette",
+   "portrait": "painted",
+   "frame": null,
    "qid": "Q1856221",
-   "source": {
-    "file": "Lys Mouithys Section: Football Manager cut-out face (sortitoutsi megapack, FM id 8448088)",
-    "via": "card",
-    "image": "cards/fm8448088.png"
-   },
+   "source": null,
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
