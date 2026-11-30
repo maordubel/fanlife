@@ -709,7 +709,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
     const humans = people === 'classic' ? Promise.resolve(false) : import('@/lib/life/rush-render/human/kit').then(k => k.preloadHumans(qualityEff === 'lite')).catch(() => false)
     Promise.all([import('@/lib/life/rush-render/stage'), humans]).then(([{createStage}, ok]) => {
       if (!alive) return
-      try { const mk = (q: Quality) => createStage({canvas, level, spec, skin: club.skin, quality: q, reduced: reducedEff, gateLabel: club.skin.strings.gate ?? club.skin.strings.ground ?? '', people: ok ? 'human' : 'classic'}); let st: Stage; try { st = mk(qualityEff) } catch (e) { if (qualityEff === 'lite') throw e; st = mk('lite') /* a device that cannot draw the full street draws the light one, never the error card */ } stageRef.current = st; st.resize(canvas.clientWidth || window.innerWidth, canvas.clientHeight || window.innerHeight); setReady(true) } catch { setError(true) }
+      try { const mk = (q: Quality) => createStage({canvas, level, spec, skin: club.skin, quality: q, reduced: reducedEff, gateLabel: club.skin.strings.gate ?? club.skin.strings.ground ?? '', people: ok ? 'human' : 'classic'}); let st: Stage; try { st = mk(qualityEff) } catch (e) { if (qualityEff === 'lite') throw e; st = mk('lite') /* a device that cannot draw the full street draws the light one, never the error card */ } stageRef.current = st; st.resize(canvas.clientWidth || window.innerWidth, canvas.clientHeight || window.innerHeight); setReady(true) } catch (e) { /* (said aloud on the QA stand: a street that cannot be drawn is a bug to read, not a card to shrug at) */ if (probe) console.error('life:stage', e); setError(true) }
     }).catch(() => { if (alive) setError(true) })
     const onResize = () => stageRef.current?.resize(canvas.clientWidth || window.innerWidth, canvas.clientHeight || window.innerHeight)
     window.addEventListener('resize', onResize)
@@ -719,7 +719,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   const age = play.state.age
   useEffect(() => { if (ready) stageRef.current?.setAge(age) }, [ready, age])
   // what is pasted up in his street: the club's own, of his own years, and the stickers he has found (hood/boards.ts)
-  useEffect(() => { if (ready) stageRef.current?.setBoards(boardsFor(club.things, yearOf(club.born, age), cards)) }, [ready, age, cards, club.things, club.born])
+  useEffect(() => { if (ready) stageRef.current?.setBoards(boardsFor(club.things, yearOf(club.born, age), cards), club.things?.crest ?? null) }, [ready, age, cards, club.things, club.born])
   // the story sets the hour: taking a mission moves the clock to the time of day it happens at (school in the morning,
   // the walk to the ground in the gold hour before kick-off); after that the street only keeps it running
   const hourOf = play.plan ? play.state.open?.id ?? null : null
@@ -744,7 +744,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   // the loading mark can never stick: it ends at the cap whatever happens
   useEffect(() => { if (!opening) return; const t = window.setTimeout(() => { openAt.current = null; setOpening(false) }, OPEN.capMs); return () => window.clearTimeout(t) }, [opening])
   // the QA stand reads what a frame costs
-  useEffect(() => { if (probe && ready) (window as unknown as {__hoodGl?: unknown}).__hoodGl = () => ({...stageRef.current?.stats(), clock: clockLabel(clockRef.current)}); if (probe && ready) (window as unknown as {__hoodProfile?: unknown}).__hoodProfile = () => stageRef.current?.profile() }, [probe, ready])
+  useEffect(() => { if (probe && ready) (window as unknown as {__hoodGl?: unknown}).__hoodGl = () => ({...stageRef.current?.stats(), clock: clockLabel(clockRef.current)}); if (probe && ready) (window as unknown as {__hoodProfile?: unknown}).__hoodProfile = () => stageRef.current?.profile(); if (probe && ready) (window as unknown as {__hoodBills?: unknown}).__hoodBills = () => stageRef.current?.bills() }, [probe, ready])
 
   /* the loop: fixed steps for the simulation, one picture per frame */
   useEffect(() => {
