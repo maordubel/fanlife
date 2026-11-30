@@ -7,7 +7,10 @@ import {PACE, PACE_SPEED, canHand, paceArrive, paceClean, pacePress, paceStart, 
 import {HOLD, holdClean, holdGust, holdProgress, holdSet, holdStart, holdStep, type Hold, type HoldEvent} from '@/lib/life/hood/hold'
 import {MISSIONS, STORY_WORDS} from '@/lib/life/hood/story'
 import {CHALLENGES, CLEAN, PLAY_CLEAN, PLAY_PART, SLIP, clockOf, playWord} from '@/lib/life/hood/story/challenge/table'
-import {playBot, type PlayAsk} from '@/lib/life/hood/story/challenge/run'
+import type {PlayAsk} from '@/lib/life/hood/story/challenge/run'
+import {glassBar, glassHold, glassLeave, glassMeter, glassPick, glassPress, glassSig, glassStart, glassStep, glassView, glassKeys, playBot, tripClean} from '@/lib/life/hood/playGlass'
+import type {ShirtEye} from '@/lib/life/hood/shirtEye'
+import {HOOD_WORDS} from '@/lib/life/hood/words'
 
 const DT = 1 / 60
 const walk = (p: Pace, secs: number, o: {speed: number; crossing?: boolean; point?: boolean}): {p: Pace; ev: PaceEvent[]} => {
@@ -125,11 +128,40 @@ describe('the table hosts them', () => {
       expect('money' in e || 'drop' in e, k).toBe(false)
     }
   })
-  it('the test thumb: careful is clean, careless is a partial, a street skill with nothing to play is skipped', () => {
+  it('the test thumb plays every glass: careful is clean, careless is a partial, and only a club with no shirts on file is skipped', () => {
+    const eye = {kit: {year: 1983}, options: [{year: 1978}, {year: 1983}, {year: 1986}], right: 1} as unknown as ShirtEye
     for (const [k, c] of plays) {
-      if (c.skill === 'pace' || c.skill === 'hold') { expect(playBot(c), k).toBe('clean'); expect(playBot(c, true), k).toBe('part') }
-      else expect(playBot(c), k).toBe('skipped')
+      expect(playBot(c, false, {eye, money: 5}), k).toBe('clean')
+      expect(playBot(c, true, {eye, money: 5}), k).toBe('part')
+      if (c.skill === 'eye') expect(playBot(c), k).toBe('skipped')
     }
+  })
+  it('a glass left unplayed is a partial, a walk left is as it stands, and nothing moves after the end', () => {
+    for (const [k, c] of plays) {
+      const g = glassStart(c, {money: 5, eye: {kit: {year: 1983}, options: [{year: 1978}, {year: 1983}, {year: 1986}], right: 0} as unknown as ShirtEye})
+      expect(g.result, k).toBeNull()
+      expect(glassLeave(g), k).toBe(c.skill === 'pace' ? 'clean' : 'part')
+      expect(glassView(g).skill).toBe(c.skill); expect(glassSig(g).startsWith(c.skill)).toBe(true)
+      const m = glassMeter(g); expect(Math.abs(m.m)).toBeLessThanOrEqual(1); expect(m.p).toBeGreaterThanOrEqual(0)
+    }
+    let g = glassStart({skill: 'aim', at: 'pitch', shots: 3, need: 2})
+    expect(glassBar(g)).not.toBeNull(); expect(glassBar(glassStart({skill: 'hold', at: 'pitch'}))).toBeNull()
+    // two presses inside one breath are one press
+    const a = glassPress(g); g = a.g; expect(g.skill === 'aim' && g.taken).toBe(1); expect(glassPress(g).g).toBe(g)
+    for (let i = 0; i < 400 && !g.result; i++) { g = glassStep(g, 1 / 60).g; g = glassPress(g).g }
+    expect(g.result).not.toBeNull()
+    expect(glassStep(g, 1).g).toBe(g); expect(glassPress(g).g).toBe(g); expect(glassPick(g, 0).g).toBe(g); expect(glassHold(g, true)).toBe(g)
+  })
+  it('the trip is planning: clean when he can pay for it and did not leave his mate, in two picks', () => {
+    let g = glassStart({skill: 'trip', at: 'corner'}, {money: 0, bonds: {neighbour: 1}})
+    expect(g.skill === 'trip' && g.ways).toEqual(['coach', 'train', 'lift'])
+    expect(tripClean('lift', 'late', 0)).toBe(true); expect(tripClean('coach', 'late', 0)).toBe(false); expect(tripClean('lift', 'take', 5)).toBe(false)
+    g = glassPick(g, 2).g; expect(g.result).toBeNull(); g = glassPick(g, 2).g; expect(g.result).toBe('clean')
+  })
+  it('every word the glass can print exists, in the hood table', () => {
+    const keys = glassKeys(); expect(keys.length).toBeGreaterThan(40)
+    for (const k of keys) expect(k in HOOD_WORDS, k).toBe(true)
+    for (const [k, v] of Object.entries(HOOD_WORDS)) if (k.startsWith('hood.play.')) expect(/yellow/i.test(v), k).toBe(false)
   })
   it('every main mission still keeps two ways that are always open', () => {
     for (const m of MISSIONS) if (m.kind === 'main') expect(m.approaches.filter(a => !a.needs).length, m.id).toBeGreaterThanOrEqual(2)

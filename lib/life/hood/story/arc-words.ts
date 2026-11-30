@@ -14,7 +14,7 @@ const EN = {
   'story.play.the-end.paint-night.clean': 'The sheet goes up flat. You can read it from the far stand.', 'story.play.the-end.paint-night.part': 'One corner dropped. It stays crooked, in the photograph too.',
   'story.play.the-same-step.early.clean': 'You walk his pace. Same step, same stairs.', 'story.play.the-same-step.early.part': 'You ran ahead and had to wait. He did not mind. He said so.',
   'story.play.the-room.the-fanzine.clean': 'The right season on the cover. {kiosk} holds it to the light.', 'story.play.the-room.the-fanzine.part': 'Wrong year on the cover. Somebody writes in to say so.',
-  'story.play.the-coach.the-list.clean': 'Every seat has a name against it. The coach pulls out full.', 'story.play.the-coach.the-list.part': 'One seat short on the money. You cover the fare and say nothing.',
+  'story.play.the-coach.the-list.clean': 'Every seat has a name against it. The coach pulls out full.', 'story.play.the-coach.the-list.part': 'The list comes out a seat short. Somebody covers the fare and nobody says who.',
   'story.play.the-vote.count-hands.clean': 'Every hand up on three. The chair counts it out loud.', 'story.play.the-vote.count-hands.part': 'Yours went up first. The room laughed, then raised theirs.',
   'story.play.their-first.shoulders.clean': 'They see the whole pitch from up there. You do not drop them once.', 'story.play.their-first.shoulders.part': 'You set them down on the steps. They saw it between the legs.',
   'story.play.handed-on.walk-it-with-them.clean': 'You stop where they stop. They tell you the street you grew up in.', 'story.play.handed-on.walk-it-with-them.part': 'You walked it fast. They said it was fine. It was not the same.',

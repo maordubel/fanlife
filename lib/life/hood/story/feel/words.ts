@@ -10,9 +10,7 @@ export const FEEL_WORDS: Record<string, string> = {
   'feel.play.on.pace': 'Walk together. Their pace, not yours.', 'feel.play.on.hold': 'A steady hand. Press and hold, let go to ease it.',
   'feel.play.on.aim': 'Three shots at the wall. Take your time.', 'feel.play.on.tune': 'Find the voice in the crackle.', 'feel.play.on.eye': 'Pick the right season for the cover.',
   'feel.play.on.count': 'Hands up on three. Count them in.', 'feel.play.on.trip': 'Plan the way there, seat by seat.',
-  'feel.pace.hand': 'Take hand', 'feel.pace.lag': 'You are getting ahead. Slow down.', 'feel.pace.lost': 'You have lost each other. Walk back.', 'feel.pace.found': 'Together again.',
-  'feel.pace.rushed': 'You crossed on your own.', 'feel.pace.point': 'They are pointing at something. Stop a moment.', 'feel.pace.shared': 'You stopped, and looked where they looked.',
-  'feel.hold.level': 'Level', 'feel.hold.drop': 'A corner dropped. Lift it again.', 'feel.hold.up': 'It is up.',
+  'feel.n.song-near.1': 'Singing, a few doors up. The whole street is going the same way.', 'feel.n.song-near.2': 'A drum somewhere ahead. My feet pick it up.', 'feel.n.song-near.3': 'Scarves out of every window. Somebody starts the slow one.',
   'feel.spend.first-away.pack-the-bag.line': '“Coach leaves at six. Food for the road, or a card to ring home?”',
   'feel.spend.first-away.pack-the-bag.food': 'A sandwich ({p0})', 'feel.spend.first-away.pack-the-bag.card': 'A phonecard ({p1})', 'feel.spend.first-away.pack-the-bag.both': 'Both, and walk to the stop',
   /* the cold open: two lines, then Dad, then you */

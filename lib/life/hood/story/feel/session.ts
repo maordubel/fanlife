@@ -38,15 +38,19 @@ export type FeelState = {
   /** a talk the layer wants opened as soon as the street is his again (the cold open, the next offer at the high) */
   pending: TalkScript | null
   textured: boolean; arrived: boolean; bused: boolean; prevStep: number; lastVoice: number
+  /** the knots of singers he has walked past on this matchday's way (each is heard once) */
+  heard: Set<number>
 }
 
+/** how near a knot of singers is heard as he walks past, in metres */
+export const SONG_NEAR = 14
 /** the cold open, in screen-seconds: two lines at 2.6 s and the chapter card */
 export const COLD_OPEN = {lines: ['feel.open.1', 'feel.open.2'], ms: 2600, card: 4} as const
 
 const note = (k: FeelNoteKind, what: string, o: Partial<FeelNote> = {}): FeelNote => ({k, what, ...o})
 
 export function newFeel(o: {born?: number | null; country?: string | null; name?: string}): FeelState {
-  return {born: o.born ?? null, country: o.country ?? null, name: o.name ?? '', ch: null, chFor: null, said: new Set(), seen: new Set(['home']), pending: null, textured: false, arrived: false, bused: false, prevStep: -1, lastVoice: -99}
+  return {born: o.born ?? null, country: o.country ?? null, name: o.name ?? '', ch: null, chFor: null, said: new Set(), seen: new Set(['home']), pending: null, textured: false, arrived: false, bused: false, prevStep: -1, lastVoice: -99, heard: new Set()}
 }
 
 /** the money for `units` in his year, as `{key, vars}` for the words table */
@@ -97,7 +101,7 @@ export function feelStep(fs: FeelState, o: Ctx & {ev?: readonly {k: string}[]; a
   const m = missionById(id)!
   if (fs.chFor !== play.plan) {
     // a mission begins: its challenge, his voice, the mate's name for him
-    fs.chFor = play.plan; fs.textured = false; fs.arrived = false; fs.bused = false; fs.prevStep = run.sim.step
+    fs.chFor = play.plan; fs.textured = false; fs.arrived = false; fs.bused = false; fs.prevStep = run.sim.step; fs.heard = new Set()
     fs.ch = startChallenge(run, m, approach, play.state.age)
     // a matchday: the knots on the main street are singing again
     if (m.day === 'matchday') { run.sim.ringDone.fill(false); run.sim.ringT.fill(0) } else run.sim.ringDone.fill(true)
@@ -118,6 +122,12 @@ export function feelStep(fs: FeelState, o: Ctx & {ev?: readonly {k: string}[]; a
     if (fs.ch?.limit != null && !fs.ch.late) fs.ch.limit += 8
     notes.push(note('challenge', 'feel.n.chant', {show: 'caption', sound: 'stamp-new'}))
   }
+  // a matchday street is never empty: every knot of singers he walks past is heard, once (he does not have to stop;
+  // stopping in it is the song itself, above). With the default clock gone this is what the walk to the ground has in it.
+  if (m.day === 'matchday') run.level.rings.forEach((g, i) => {
+    if (fs.heard.has(i) || sim.ringDone[i] || Math.hypot(g.x - sim.x, g.z - sim.z) > SONG_NEAR) return
+    fs.heard.add(i); notes.push(note('arrive', `feel.n.song-near.${1 + i % 3}`, {show: 'minor', sound: 'objective'}))
+  })
   // the gate is reached and the next step is a talk back home: the match is played in between, and he comes home after it
   // (the time skip is the night itself; nobody walks a dead street at full time)
   if (fs.prevStep >= 0 && sim.step === fs.prevStep + 1 && st?.kind === 'talk') {

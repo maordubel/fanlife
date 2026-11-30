@@ -14,8 +14,7 @@ import type {PersonId, PlaceId} from '../../types'
 import type {StoryLevel} from '../play'
 import type {Mission} from '../types'
 import {assist, challengeFor, CHALLENGES, clockOf, type Challenge, type PlayResult} from './table'
-import {paceStart, paceStep, pacePress, paceArrive, paceClean, canHand, PACE_SPEED, type PaceWho} from '../../pace'
-import {holdStart, holdStep, holdSet, holdClean} from '../../hold'
+import type {PaceWho} from '../../pace'
 
 export type ChallengeRun = {
   key: string; c: Challenge; age: number
@@ -126,8 +125,8 @@ export function tickChallenge(ch: ChallengeRun, run: HoodRun, events: readonly {
 }
 /** the host played it (or had nothing to play it with: `skipped`); said once, the first answer stands */
 export function playDone(ch: ChallengeRun, r: PlayResult): void { if (ch.c.kind === 'play' && ch.played === null) ch.played = r }
-/** how a PLAY way ended: a partial only when it was played and came out short */
-export const playOutcome = (ch: ChallengeRun): PlayResult | null => ch.c.kind !== 'play' ? null : ch.played ?? 'skipped'
+/** how a PLAY way ended. Nobody answered for it (the glass never came up, or he never played it): that is never clean */
+export const playOutcome = (ch: ChallengeRun): PlayResult | null => ch.c.kind !== 'play' ? null : ch.played ?? 'part'
 
 /** the SPEND talk: what the coins in his pocket go on. Prices print in the era's money (`{p0}`, `{p1}` fill at print time). */
 export function spendTalk(ch: ChallengeRun): TalkScript {
@@ -167,9 +166,8 @@ export function carefulInput(ch: ChallengeRun | null, run: HoodRun, input: Input
   const sim = run.sim, c = ch.c
   if (c.kind === 'carry') return {...input, sprint: false}
   if (c.kind === 'sneak') { const w = watcherOf(run.level, c.at); if (Math.hypot(w.x - sim.x, w.z - sim.z) < WATCH.range + 4) return {...input, sprint: false} }
-  // a knot singing a few strides off his way, on a clock or walking somebody's pace: he steps into it and stays till
-  // the song carries him (nobody walks a child past the singers)
-  if (ch.limit !== null || (c.kind === 'play' && c.skill === 'pace')) {
+  // a knot singing a few strides off his way on a clock: he steps into it and stays till the song carries him
+  if (ch.limit !== null) {
     const k = run.level.rings.findIndex((g, i) => !sim.ringDone[i] && Math.hypot(g.x - sim.x, g.z - sim.z) < 12)
     if (k >= 0) { const g = run.level.rings[k]!, d = Math.hypot(g.x - sim.x, g.z - sim.z); return d < g.r * 0.6 ? {x: 0, z: 0, sprint: false, act: false} : {x: (g.x - sim.x) / d, z: (g.z - sim.z) / d, sprint: input.sprint, act: false} }
   }
@@ -183,30 +181,3 @@ export function searchInput(run: HoodRun, input: Input): Input {
   return i >= 0 ? {x: 0, z: 0, sprint: false, act: true} : input
 }
 
-/**
- * The TEST's thumb at a PLAY, never the game's: a careful player walks their pace, takes the hand at every crossing,
- * stops where they point, and keeps the sheet level; a careless one runs on and lets go. The street's own skills
- * (aim, the dial, the eye, the count, the trip) are played on their own glass: here they have nothing to play, which
- * is `skipped`.
- */
-export function playBot(c: PlayAsk, careless = false): PlayResult {
-  const dt = STEP
-  if (c.skill === 'pace') {
-    const who = paceWho(c); let p = paceStart(who)
-    const cross = [20, 45, 70], points = (c.points ?? []).map((_, i) => 30 + i * 25)
-    for (let t = 0; t < 90; t += dt) {
-      const crossing = cross.some(x => t >= x && t < x + 3), point = points.some(x => t >= x && t < x + dt)
-      const speed = careless ? 4.2 : p.pointFor > 0 ? 0 : PACE_SPEED[who]
-      p = paceStep(p, dt, {speed: p.away ? -4.2 : speed, crossing, point}).p
-      if (!careless && canHand(p)) p = pacePress(p).p
-    }
-    p = paceArrive(p).p
-    return paceClean(p) ? 'clean' : 'part'
-  }
-  if (c.skill === 'hold') {
-    let h = holdStart()
-    for (let t = 0; t < 120 && !h.over; t += dt) { h = holdSet(h, careless ? false : h.x > 0); h = holdStep(h, dt).h }
-    return holdClean(h) ? 'clean' : 'part'
-  }
-  return 'skipped'
-}

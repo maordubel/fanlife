@@ -913,3 +913,37 @@
 [data-reduced='true'] .lgSpinSeam { animation: none; }
 .lgObj .lgSpin { position: absolute; inset-inline-end: 8px; inset-block-start: 4px; }
 .lgDoor { color: var(--life-scene-cream); }
+
+/* the play glass (PlayGlass.tsx): a way that is played. A strip above his thumbs on a phone, a card at the side at a desk; the street stays behind it */
+.lgPlay { position: absolute; inset-inline: 12px; inset-block-end: calc(var(--lg-safe-b) + 276px); z-index: 6; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px 12px; padding-block: 10px; padding-inline: 14px; border-radius: 16px; border: 1px solid var(--lg-line); background: color-mix(in srgb, var(--life-scene-black) 58%, transparent); color: var(--lg-cream); }
+.lgPlayHead { display: grid; gap: 2px; min-inline-size: 0; }
+.lgPlayHead b { font-size: .8125rem; letter-spacing: .08em; text-transform: uppercase; color: var(--lg-accent); }
+.lgPlayHead span { font-size: .9375rem; line-height: 1.3; }
+.lgPlayHead em { font-style: normal; font-size: .8125rem; opacity: .82; }
+.lgPlayActs { display: flex; flex-direction: column; align-items: stretch; gap: 4px; }
+.lgPlayBtn { min-inline-size: 104px; touch-action: none; user-select: none; }
+.lgPlayBtn:disabled { opacity: .45; }
+.lgPlayLeave { padding-inline: 10px; border: 0; background: none; color: var(--lg-cream); font-size: .8125rem; text-decoration: underline; text-underline-offset: 3px; opacity: .82; }
+.lgPlayPicks { grid-column: 1 / -1; display: grid; gap: 6px; }
+.lgPlayMeter { grid-column: 1 / -1; position: relative; block-size: 22px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--lg-cream) 30%, transparent); background: color-mix(in srgb, var(--life-scene-black) 50%, transparent); overflow: hidden; }
+/* the steady hand: the band is level, the mark is the sheet, the fill underneath is how long it has been level */
+.lgPlayMeter[data-kind='hold'] span { position: absolute; inset-block: 0; inset-inline-start: 32.5%; inline-size: 35%; background: color-mix(in srgb, var(--lg-cream) 18%, transparent); border-inline: 2px solid var(--lg-cream); }
+.lgPlayMeter[data-kind='hold'] i { position: absolute; inset-block: 3px; inset-inline-start: calc(50% + var(--m, 0) * 46% - 8px); inline-size: 16px; border-radius: 999px; background: var(--lg-cream); }
+.lgPlayMeter[data-kind='hold'] u { position: absolute; inset-block-end: 0; inset-inline-start: 0; block-size: 3px; inline-size: calc(var(--p, 0) * 100%); background: var(--lg-accent); }
+/* the walk: he is the mark, they are the post at the start; the further the mark, the wider the gap; the fill is the way walked */
+.lgPlayMeter[data-kind='pace'] span { position: absolute; inset-block: 3px; inset-inline-start: 4px; inline-size: 16px; border-radius: 999px; background: var(--lg-accent); }
+.lgPlayMeter[data-kind='pace'] i { position: absolute; inset-block: 3px; inset-inline-start: calc(24px + var(--m, 0) * (100% - 44px)); inline-size: 16px; border-radius: 999px; background: var(--lg-cream); }
+.lgPlayMeter[data-kind='pace'] u { position: absolute; inset-block-end: 0; inset-inline-start: 0; block-size: 3px; inline-size: calc(var(--p, 0) * 100%); background: color-mix(in srgb, var(--lg-cream) 60%, transparent); }
+.lgPlay[data-ok='false'] .lgPlayMeter { border-color: var(--lg-brand); }
+.lgPlay[data-ok='false'] .lgPlayMeter i { background: var(--lg-brand); }
+.lgPlay[data-state='cross'] .lgPlayBtn:not(:disabled) { border-color: var(--lg-accent); }
+@media (max-width: 359px) { .lgPlay { inset-inline: 8px; padding-inline: 10px; gap: 6px 8px; } .lgPlayBtn { min-inline-size: 88px; } .lgPlayHead span { font-size: .875rem; } }
+@media (max-block-size: 700px) { .lgPlay { inset-block-end: calc(var(--lg-safe-b) + 270px); padding-block: 8px; } }
+/* at a desk: a card at the side of the street, read top to bottom, the action last */
+@media (min-width: 900px) {
+  .lgPlay { inset-inline: auto 24px; inset-block: 96px auto; inline-size: 320px; grid-template-columns: minmax(0, 1fr); gap: 12px; padding-block: 16px; padding-inline: 18px; }
+  .lgPlayHead b { font-size: .875rem; } .lgPlayHead span { font-size: 1.0625rem; }
+  .lgPlayMeter { block-size: 28px; } .lgPlayMeter[data-kind='hold'] i, .lgPlayMeter[data-kind='pace'] i, .lgPlayMeter[data-kind='pace'] span { inset-block: 5px; }
+  .lgPlayActs { flex-direction: row; justify-content: space-between; align-items: center; } .lgPlayBtn { flex: 1; }
+  .lgPlayPicks { grid-template-columns: minmax(0, 1fr); }
+}
