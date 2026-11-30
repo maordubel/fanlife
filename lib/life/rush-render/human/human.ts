@@ -72,6 +72,21 @@ export function humanPoint(fig: THREE.Object3D | null | undefined, what: 'head' 
   return b[what === 'shoulderL' ? 'upperarm_l' : 'upperarm_r']!.getWorldPosition(out)
 }
 
+/**
+ * The bodies carry one UV set only (the pipeline's uv1 was never exported, checked on boy.glb: TEXCOORD_0 alone), so a
+ * shirt's strip had nothing to be read through and showed as one colour. The second set is made here from the bind pose,
+ * once per shared geometry: u runs round the body's axis (0.5 the front, 0 and 1 the back), v from the hem (0) to the
+ * shoulders (1), which is what `paintKit` paints for.
+ */
+export function wrapUv1(geo: THREE.BufferGeometry): void {
+  if (geo.getAttribute('uv1')) return
+  const p = geo.getAttribute('position'); if (!p) return
+  geo.computeBoundingBox(); const bb = geo.boundingBox!, cx = (bb.min.x + bb.max.x) / 2, cz = (bb.min.z + bb.max.z) / 2, y0 = bb.min.y, hy = Math.max(1e-6, bb.max.y - bb.min.y)
+  const uv = new Float32Array(p.count * 2)
+  for (let i = 0; i < p.count; i++) { uv[i * 2] = 0.5 + Math.atan2(p.getX(i) - cx, p.getZ(i) - cz) / (Math.PI * 2); uv[i * 2 + 1] = (p.getY(i) - y0) / hy }
+  geo.setAttribute('uv1', new THREE.BufferAttribute(uv, 2))
+}
+
 export function createTroupe(x: {max: number; lite: boolean}): Troupe {
   const mats = new Map<string, THREE.Material>(), own: {dispose(): void}[] = [], all: Human[] = []
   const keep = <T extends {dispose(): void}>(d: T) => { own.push(d); return d }
@@ -132,7 +147,8 @@ export function createTroupe(x: {max: number; lite: boolean}): Troupe {
       const src = m.material as THREE.MeshStandardMaterial, nm = src.name
       // a look wears its own clothes in its own colours: only a plain body takes the club's top and a borrowed skin and hair
       if (a.look) { /* as dressed */ }
-      else if (nm === 'tint_top' && o.kitTex) { const tex = o.kitTex; m.material = mat(`${a.id}|top|kit|${o.kitKey}`, src, c => { c.map = tex; c.emissiveMap = tex; c.color.set('#ffffff'); c.emissive.set('#ffffff'); c.emissiveIntensity = 0.38; c.needsUpdate = true }) }
+      else if (nm === 'tint_top' && o.kitTex) { const tex = o.kitTex; wrapUv1(m.geometry)
+        m.material = mat(`${a.id}|top|kit|${o.kitKey}`, src, c => { c.map = tex; c.emissiveMap = tex; c.color.set('#ffffff'); c.emissive.set('#ffffff'); c.emissiveIntensity = 0.38; c.needsUpdate = true }) }
       else if (nm === 'tint_top') m.material = mat(`${a.id}|top|${o.top}`, src, c => { c.color.set(o.top).lerp(WHITE, 0.12); c.emissive.copy(c.color); c.emissiveIntensity = 0.4 })
       // the collar and cuffs in the scarf's second colour (the club's), or a deeper shade of the top
       else if (nm === 'tint_trim') { const tc = o.trim ?? (o.scarf ? o.scarf.s : '#' + new THREE.Color(o.top).multiplyScalar(0.62).getHexString()); m.material = mat(`${a.id}|trim|${tc}`, src, c => { c.color.set(tc).lerp(WHITE, 0.1); c.emissive.copy(c.color); c.emissiveIntensity = 0.3 }) }

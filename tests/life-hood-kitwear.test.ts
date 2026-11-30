@@ -68,3 +68,14 @@ describe('wornYear: the shirt he was given stays on until another is given', () 
     expect(wornYear({...base, born: null, age: 9})).toBeNull()
   })
 })
+
+import {readdirSync} from 'node:fs'
+describe('Olympiacos 1986 season', () => {
+  it('resolves to vertical stripes in two distinct colours (their own home shirt file)', () => {
+    const idx = JSON.parse(readFileSync('public/club-kits/olympiacos/svg/index.json', 'utf8')) as {kits: {id: string; season: string; type: string}[]}
+    const k = idx.kits.find(x => x.type === 'home' && x.season.startsWith('1986') && readdirSync('public/club-kits/olympiacos/svg').includes(`${x.id}.svg`))
+    expect(k).toBeTruthy()
+    const l = readKit(readFileSync(`public/club-kits/olympiacos/svg/${k!.id}.svg`, 'utf8'), FB)
+    expect(['stripes', 'pinstripes']).toContain(l.pattern); expect(l.main).not.toBe(l.second); expect(l.count).toBeGreaterThan(1)
+  })
+})
