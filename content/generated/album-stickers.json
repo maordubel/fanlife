@@ -16867,11 +16867,19 @@
    "person_id": "pl_5da9b46e0e",
    "name": "Dapo Afolayan",
    "code": "STP–36",
-   "status": "silhouette",
+   "status": "photo",
    "portrait": null,
-   "frame": null,
+   "frame": "club",
    "qid": "Q59924705",
-   "source": null,
+   "source": {
+    "file": "2025-04-23 - FC St Pauli - Oladapo Afolayan.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:2025-04-23_-_FC_St_Pauli_-_Oladapo_Afolayan.jpg",
+    "author": "Lanthan2003",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "date": "2025-04-23 12:51:46",
+    "via": "commons"
+   },
    "traits": null,
    "file": "/album/stickers/st-pauli/36.webp"
   },
