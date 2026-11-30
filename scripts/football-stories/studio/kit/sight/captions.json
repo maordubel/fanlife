@@ -67,6 +67,21 @@
 ],
 "id": "beat:job-6aa2c3d5-8cba-413e-bd43-fcaab486e702/empty-terrace-generated-24c225f84027fccb"
 },
+"02718b0e3a44070d": {
+"caption": "A digital 3D illustration of a packed stadium featuring a massive banner that reads 'The Rising Sun Over Europe'.",
+"people": 0,
+"faces": false,
+"action": "stadium display",
+"place": "stadium",
+"era": "2020s",
+"mood": "defiance",
+"text": "THE RISING SUN OVER EUROPE FENERBAHÇE SPOR KULÜBÜ",
+"avoid": [
+"real photograph",
+"historic match"
+],
+"id": "beat:job-a25fd4eb-d15e-41e0-b409-2a26eb77c3ac/create-paper-cut-graphic-from-6223a423-cfa26db50782f3a1"
+},
 "02f500a68e11f5df": {
 "caption": "Papercraft view of a packed football stadium where red-shirted players celebrate a goal near the corner flag.",
 "people": 30,
@@ -285,6 +300,19 @@
 "player interview"
 ],
 "id": "beat:common/tr-confetti-cover-kr"
+},
+"0610a0eb400d0a17": {
+"caption": "A wide-angle view of an empty football stadium with green pitch and yellow and blue seating.",
+"people": 0,
+"faces": false,
+"place": "stadium",
+"mood": "calm",
+"text": "FENERBAHÇE",
+"avoid": [
+"matchday atmosphere",
+"packed stadium"
+],
+"id": "beat:job-a25fd4eb-d15e-41e0-b409-2a26eb77c3ac/images-3-db81a6f33f8547d5"
 },
 "063dbd5ee265d2c1": {
 "caption": "A collage celebrating Panathinaikos with the club crest, historic programs, and fans holding green and white scarves.",
@@ -3335,6 +3363,21 @@
 ],
 "id": "beat:job-11485d34-d377-4574-8e89-fea2ac68b8e6/42000032-d4f5872a970feb53"
 },
+"3ce99dab55bc4a99": {
+"caption": "A footballer in a yellow and navy striped jersey celebrates joyfully on the pitch while two opponents stand with their backs turned.",
+"people": 3,
+"faces": true,
+"action": "celebrating goal",
+"place": "pitch",
+"era": "2000s",
+"mood": "joy",
+"text": "avea A.COLE 3 13",
+"avoid": [
+"referee whistling",
+"pre-match handshake"
+],
+"id": "beat:job-a25fd4eb-d15e-41e0-b409-2a26eb77c3ac/images-2-fa56334b2d0a42ba"
+},
 "3de613e84ef6c342": {
 "caption": "A black and white photograph captures a large crowd of spectators in a stadium stand during a night match.",
 "people": 50,
@@ -3706,6 +3749,21 @@
 ],
 "id": "beat:common/tr-page-turn-b-n"
 },
+"44fc5c810b77ad50": {
+"caption": "Two framed 3D paper-cut artworks depicting a football stadium filled with fans holding a banner reading 'The Rising Sun Over Europe'.",
+"people": 0,
+"faces": false,
+"action": "displayed artwork",
+"place": "room",
+"era": "2020s",
+"mood": "calm",
+"text": "THE RISING SUN OVER EUROPE FENERBAHÇE",
+"avoid": [
+"real match footage",
+"live stadium crowd"
+],
+"id": "beat:job-a25fd4eb-d15e-41e0-b409-2a26eb77c3ac/8b13e769-2e6e851040218a4f"
+},
 "4506e535b16083d4": {
 "caption": "An illustrated footballer in a red shirt and white shorts runs forward.",
 "people": 1,
@@ -4029,6 +4087,21 @@
 "text": "הכשרה חברה לביטוח, HAPOEL TEL-AVIV F.C.",
 "avoid": "live match action: this is a kit display illustration",
 "id": "beat:job-79bbd741-811c-49a5-9ddb-d5de2abd88e9/1090-third-5adc6188ec2a0dda"
+},
+"4bb47bb9d8bd83cf": {
+"caption": "Football players in striped and white kits competing for the ball on the pitch.",
+"people": 3,
+"faces": true,
+"action": "dribbling with ball",
+"place": "pitch",
+"era": "2000s",
+"mood": "tension",
+"text": "avea",
+"avoid": [
+"celebration",
+"referee whistle"
+],
+"id": "beat:job-a25fd4eb-d15e-41e0-b409-2a26eb77c3ac/images-752883e4ae3729d2"
 },
 "4c05913043088fc6": {
 "caption": "A blurred abstract shot showing warm brownish and dark tones.",
@@ -6043,6 +6116,20 @@
 ],
 "id": "beat:job-9de426c8-c257-4800-8f90-124a1785b7b2/valencia-cf-010e5dff5c9ea1ed"
 },
+"716e28b6ab373791": {
+"caption": "A packed football stadium with fans holding up a massive banner and a mosaic display.",
+"people": 100,
+"faces": false,
+"action": "displaying tifo banner",
+"place": "stadium",
+"mood": "defiance",
+"text": "THE RISING SUN OVER EUROPE",
+"avoid": [
+"empty stadium",
+"quiet match"
+],
+"id": "beat:job-a25fd4eb-d15e-41e0-b409-2a26eb77c3ac/images-4-f82d261ce6828c88"
+},
 "719ee90d93fee792": {
 "caption": "An illustrated football fan wearing a scarf stands on a fence holding a megaphone.",
 "people": 1,
@@ -7753,6 +7840,21 @@
 "fans in stadium"
 ],
 "id": "beat:job-79bbd741-811c-49a5-9ddb-d5de2abd88e9/1093-home-f3a3bed2669dc2dd"
+},
+"94fe7304e90e41bc": {
+"caption": "A male footballer in a yellow and navy striped kit looks upwards with his arm outstretched during a match.",
+"people": 1,
+"faces": true,
+"action": "celebrating or appealing",
+"place": "pitch",
+"era": "2000s",
+"mood": "tension",
+"text": "avea",
+"avoid": [
+"referee giving a card",
+"substitution"
+],
+"id": "beat:job-a25fd4eb-d15e-41e0-b409-2a26eb77c3ac/images-1-a0403a88e7f1ab3d"
 },
 "9511d83ec2eda0c8": {
 "caption": "A shield-shaped club logo split in red and white sections displays two red stars and a large letter S.",
@@ -11561,6 +11663,20 @@
 ],
 "id": "beat:job-4e8a30ef-da94-4800-88af-6895c5156986/panathinaikos-fc-2026-27-pre-season-home-kit-49635-71125eb24be144ca"
 },
+"dc2f0941d47272db": {
+"caption": "An elevated night view of a brightly lit football stadium with a large banner stretched across the stands.",
+"people": 1,
+"faces": false,
+"action": "viewing stadium",
+"place": "stadium",
+"era": "2010s",
+"mood": "tension",
+"avoid": [
+"empty stadium",
+"daytime match"
+],
+"id": "beat:commons-job-a25fd4eb-d15e-41e0-b409-2a26eb77c3ac/4079634"
+},
 "dc52acbbafeef500": {
 "caption": "Black curved paper cuts overlap against a cream background.",
 "people": 0,
@@ -12857,6 +12973,20 @@
 "stadium interior"
 ],
 "id": "beat:papercut-library/supporters-bus-heading-toward-st-92b40091"
+},
+"f1365947d0a4db40": {
+"caption": "The official circular club crest of Fenerbahçe Spor Kulübü featuring red, dark blue, and yellow with a green leaf design and the year 1907.",
+"people": 0,
+"faces": false,
+"action": "logo display",
+"place": "abstract",
+"mood": "calm",
+"text": "FENERBAHÇE SPOR KULÜBÜ 1907",
+"avoid": [
+"match action",
+"player portrait"
+],
+"id": "beat:job-a25fd4eb-d15e-41e0-b409-2a26eb77c3ac/fenerbahce-c2542f418e7bac76"
 },
 "f1806ae7004af5cd": {
 "caption": "An illustrated man with a flat cap and scarf passes through a stadium turnstile.",
