@@ -50,7 +50,9 @@ jobs:
     # The full test matrix, isolated LIFE simulator and browser sweeps can exceed an hour.
     timeout-minutes: 90
     env:
-      NODE_OPTIONS: --max-old-space-size=6144
+      # The full type-check filled a 6 GB heap on 30.11.2026 (run 46497944295: 6,045 MB, then out of memory) with no
+      # change in what the commit costs to check. A public repository's runner has 16 GB, so the heap has room.
+      NODE_OPTIONS: --max-old-space-size=9216
     steps:
       - uses: actions/checkout@v4
 
