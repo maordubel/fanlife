@@ -61,14 +61,14 @@ export function terraceShare(clubId:string,x:{question:string;pick:string}){
 export function blindCowShare(clubId:string,x:{clues:number;total:number;wrong:number;solved:boolean;seconds:number|null;forbidden:string[]}){
  return draft('11-blind-cow',clubId,'blindcow','entry',{main:String(x.clues),label:x.solved?'CLUES USED':'CLUES SEEN',rows:Array.from({length:Math.min(2,x.clues)},(_,i)=>`CLUE ${String(i+1).padStart(2,'0')}`).concat('IDENTITY HIDDEN'),detail:`${x.seconds!==null?`Time: ${x.seconds.toFixed(1)}s · `:''}Wrong guesses: ${x.wrong}`,statement:x.solved?`I needed ${x.clues} clue${x.clues===1?'':'s'}.`:'This one beat me.',link:clubUrl(clubId,`/clubs/${clubId}/blind-cow`,{lang:'en'})},{forbidden:x.forbidden,origin:'server-verified'})
 }
-/** 13 — an approved archive record, its own link and its source credit */
+/** 13 — an approved archive record and its own link (no source on the card: sources live on /credits only, 30.11.2026) */
 export function archiveShare(clubId:string,x:{eventId:string;title:string;when:string|null;source:string}){
- return draft('13-archive-clipping',clubId,'archive','record',{rows:[x.title,`Source: ${x.source}`],label:x.when||'A RECORD FROM MY CLUB',detail:'Open the full record for context.',statement:'This is the story I passed on.',link:clubUrl(clubId,`/clubs/${clubId}/archive`,{event:x.eventId,lang:'en'})})
+ return draft('13-archive-clipping',clubId,'archive','record',{rows:[x.title],label:x.when||'A RECORD FROM MY CLUB',detail:'Open the full record for context.',statement:'This is the story I passed on.',link:clubUrl(clubId,`/clubs/${clubId}/archive`,{event:x.eventId,lang:'en'})})
 }
 /** 22 — only for a record with an exact day that matches today */
 export function onThisDayShare(clubId:string,x:{eventId:string;title:string;on:string;source:string}){
  const d=new Date(x.on+'T12:00:00Z'),day=d.toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'}).toUpperCase()
- return draft('22-on-this-day',clubId,'archive','record',{main:day,label:x.on.slice(0,4),rows:[x.title,`Source: ${x.source}`],statement:'This day stayed with us.',link:clubUrl(clubId,`/clubs/${clubId}/archive`,{event:x.eventId,lang:'en'})})
+ return draft('22-on-this-day',clubId,'archive','record',{main:day,label:x.on.slice(0,4),rows:[x.title],statement:'This day stayed with us.',link:clubUrl(clubId,`/clubs/${clubId}/archive`,{event:x.eventId,lang:'en'})})
 }
 /** 14 — how many were placed right; anonymous ticks, no dates */
 export function timelineShare(clubId:string,r:Run&{correct:number;total:number;marks:boolean[]}){

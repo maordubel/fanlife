@@ -21,7 +21,7 @@ export default function Terms(){
   <h2>Clubs, names and marks</h2>
   <p>FAN LIFE is independent and is not affiliated with, sponsored by or endorsed by any club, league or federation. Club and player names are used to describe historical facts. Crests, photographs and trademarks belong to their owners and appear only where their use has been cleared; everything else on the site — the design, the drawings and the text — belongs to Dubel Team.</p>
   <h2>Accuracy</h2>
-  <p>Every fact is taken from a source listed on the <Link href="/sources">sources &amp; credits</Link> page, but sources can be wrong and so can we. FAN LIFE is for entertainment and must not be relied on for betting or any financial decision. If you find a mistake, please report it through the <Link href="/contact">contact page</Link>.</p>
+  <p>Facts are compiled from public sources, all of them listed on the Credits &amp; sources page linked at the foot of every page, but sources can be wrong and so can we. FAN LIFE is for entertainment and must not be relied on for betting or any financial decision. If you find a mistake, please report it through the <Link href="/contact">contact page</Link>.</p>
   <h2>Privacy</h2>
   <p>How we handle data is explained on the <Link href="/privacy">privacy page</Link>, which forms part of these terms.</p>
   <h2>Changes</h2>

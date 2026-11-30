@@ -250,8 +250,6 @@ function Match({m,n,total,started,onStart,onNext,club,clubName,version,locale,co
      <Link prefetch={false} href={archiveLink(club,locale,{match:m.id,on:m.on,score:m.score})}>{tx('lu.result.archiveNight')} ↗</Link>
      {sheetData.missed.slice(0,4).map(name=><Link key={name} prefetch={false} href={archiveLink(club,locale,{name,year:m.year})} dir="auto">{name} ↗</Link>)}
     </nav>
-    {m.sources.length>0&&<div><h3 className={css.fine}>{tx('lu.result.sources')}</h3>
-     <ul className={css.sources}>{m.sources.map((s,i)=><li key={i}>{s.url?<a href={s.url} target="_blank" rel="noopener noreferrer">{s.title}</a>:s.title}</li>)}</ul></div>}
     {total===1&&<p className={css.fine}>{tx('lu.onlyOne')}</p>}
     <p className={css.status} role="status">{notice}</p>
    </div>}

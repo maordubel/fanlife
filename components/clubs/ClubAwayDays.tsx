@@ -94,7 +94,6 @@ function Explore({data,locale,copy}:{data:ClubAwayData;locale:'en'|'he';copy:Cop
    <ol className="wkk-stubs">{g.visits.map(v=>{const s=st[v.venueId]!
     return <Stub key={v.id} v={v} s={s} locale={locale} copy={copy} side={sideLabel(v)} been={ledger[visitKey(v)]?.b===true} onBeen={()=>toggle(visitKey(v))} onGround={()=>setSel(x=>x===s.id?null:s.id)}/>})}</ol>
   </section>)}
-  <p className="wkk-source">{copy.source}</p>
  </div>
 }
 
@@ -225,7 +224,6 @@ function Journey({data,locale,copy,head}:{data:ClubAwayData;locale:'en'|'he';cop
    </div>
    <ol className="wkk-stubs">{inDecade.map(({v,i})=><Stub key={v.id} v={v} s={st[v.venueId]!} n={i+1} locale={locale} copy={copy} current={i===index} been={ledger[visitKey(v)]?.b===true} onBeen={()=>toggle(visitKey(v))} onShow={()=>{setPlaying(false);go(i)}}/>)}</ol>
    {nextDec&&<button type="button" className="wk-seeall wkk-nextdec min-h-tap" onClick={()=>jump(nextDec.first)}><span>{copy.nextDecade?.replace('{d}',`${nextDec.decade}s`).replace('{n}',String(nextDec.n))}</span><span aria-hidden="true">→</span></button>}
-   <p className="wkk-source">{copy.source}</p>
   </section>
  </div>
 }

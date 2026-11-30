@@ -669,11 +669,11 @@ describe('מפתחות שנבנים בזמן ריצה — every one of them exis
       expect(catalogue[key], key).toBeTruthy()
     }
     expect(catalogue['lineup.decoy.subOn.minute']).toContain('{n}')
-    // spec §0.3 (22.9.2026): the squad's source moved to /credits — the sentence no longer
-    // names it, and the sheet shows the one indicator instead
+    // the squad's source is on /credits only — the sentence never names it, and the sheet
+    // carries no source indicator either (owner, 30.11.2026)
     expect(catalogue['lineup.decoy.squad.source']).toBeUndefined()
     expect(catalogue['lineup.decoy.squad']).not.toContain('{source}')
-    expect(readFileSync(join(ROOT, 'app/lineup/TeamSheet.tsx'), 'utf8')).toContain('<SourceNote')
+    expect(readFileSync(join(ROOT, 'app/lineup/TeamSheet.tsx'), 'utf8')).not.toContain('<SourceNote')
   })
 
   it('has a line label for each of the four bands', () => {

@@ -16,7 +16,6 @@ import { RevealBar, useReveal } from '@/components/play/Reveal'
 import { firePickFxAt } from '@/components/stage/PickFx'
 import { SlideSheet } from '@/components/stage/SlideSheet'
 import { Num } from '@/components/ui/Num'
-import { SourceNote } from '@/components/ui/SourceNote'
 import { useDialog } from '@/components/ui/useDialog'
 import { closeThread, linkThread, nextAfterThread } from '@/app/timeline/actions'
 import type { NextAction } from '@/lib/results/types'
@@ -785,7 +784,6 @@ function EdgeTag({ text, sourced }: { text: string; sourced: boolean }) {
     <p className="-ms-3 flex items-center gap-1.5">
       <span aria-hidden="true" className="h-[3px] w-3 bg-red" />
       <span className="border-hair border-red bg-sheet px-1.5 py-0.5 font-body text-[11.5px] font-bold leading-tight text-red">{text}</span>
-      {sourced && <SourceNote newTab />}
     </p>
   )
 }
@@ -841,13 +839,6 @@ function Success({
                   <bdi>{cardTitle(edge.to)}</bdi>
                 </Link>
               </p>
-              {/* how sure the graph is stays here; which source is on /credits (spec §0.3) */}
-              {edge.sources[0] && (
-                <p className="flex flex-wrap items-center gap-x-2 font-body text-[11px] leading-snug text-muted">
-                  <span>{t(`graph.conf.${edge.sources[0].confidence}` as MessageKey)}</span>
-                  <SourceNote newTab />
-                </p>
-              )}
             </li>
           ))}
         </ol>

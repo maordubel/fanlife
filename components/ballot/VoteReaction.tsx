@@ -3,7 +3,6 @@
 import { KitShirt } from '@/components/kit/KitShirt'
 import { RevealBar, useReveal } from '@/components/play/Reveal'
 import { Num } from '@/components/ui/Num'
-import { SourceNote } from '@/components/ui/SourceNote'
 import { useDialog } from '@/components/ui/useDialog'
 import { BALLOT, type PollQuestion } from '@/lib/polls/ballot'
 import { factIsEmpty, spanOf, type PickFact } from '@/lib/polls/pickFact'
@@ -170,8 +169,6 @@ export function VoteReaction({
                       {t('poll.fact.shirt', { season: fact.seasonLabel })}
                     </p>
                   )}
-                  {/* which source is on /credits (spec §0.3, 22.9.2026) */}
-                  {fact.sourceTitle !== null && <SourceNote newTab className="mt-0.5" />}
                 </dl>
               </div>
             )}
@@ -206,7 +203,6 @@ export function VoteReaction({
                     {t('poll.number.worn.more', { n: String(worn.length - WORN_SHOWN) })}
                   </p>
                 )}
-                <SourceNote newTab className="mt-1" />
               </>
             )}
           </div>

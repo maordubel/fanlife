@@ -373,7 +373,9 @@ describe('ארכיון החולצות — התצלומים, והתאריכים �
     expect(credit?.url).toBe(vikipoel?.url)
     const wing = readFileSync(join(ROOT, 'app/kits/archive/ArchiveWing.tsx'), 'utf8')
     expect(wing).not.toContain('creditHe')
-    expect(wing).toContain('<SourceNote group="photo"')
+    // the wing names no source at all, not even a pointer — the footer's Credits page does (30.11.2026)
+    expect(wing).not.toContain('<SourceNote')
+    expect(wing).not.toContain("kits.archive.filter.source")
   })
 
   it('serves the bytes it measured', () => {

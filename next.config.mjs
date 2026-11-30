@@ -7,7 +7,7 @@ export const EVALUATION_FILES = ['./scripts/master/local-bootstrap.sql', './supa
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   // FAN LEAGUE became LEGENDS MANAGER (owner, 12.10.2026); its test careers were cleared, so every old link lands at the new door
-  async redirects() { return [{ source: '/all-football/fan-league/:path*', destination: '/all-football/legends', permanent: false }, { source: '/all-football/fan-league', destination: '/all-football/legends', permanent: false }, { source: '/master/stories', destination: '/master/admin?section=studio', permanent: false }] },
+  async redirects() { return [{ source: '/all-football/fan-league/:path*', destination: '/all-football/legends', permanent: false }, { source: '/all-football/fan-league', destination: '/all-football/legends', permanent: false }, { source: '/master/stories', destination: '/master/admin?section=studio', permanent: false }, { source: '/sources', destination: '/credits', permanent: true }] },
   // Static art is large and names are not versioned: a day in the browser, a week stale-while-revalidate (a replaced file shows within a day).
   async headers() {
     const art = [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }]
@@ -29,6 +29,8 @@ const nextConfig = {
       // the social plan's tick draws the kit picture with the vendored renderer (scripts/marketing/kit) and sharp
       '/api/marketing/tick': ['./scripts/marketing/kit/**', './scripts/marketing/meta-publish.mjs', './scripts/marketing/x-publish.mjs', './scripts/football-stories/channel/*/thumbnail*.jpg', './ecosystem/crests/**', './club-packs/*/identity.json', './public/crests/*.png', './public/club-kits/*/svg/**', './content/manual/kit-photos.json', './content/generated/kit-master.json', './public/kits/*.webp', './node_modules/sharp/**', './node_modules/@img/**', './node_modules/detect-libc/**', './node_modules/semver/**', './node_modules/qrcode/**', './node_modules/dijkstrajs/**', './node_modules/pngjs/**'],
       '/api/telegram/welcome-card': ['./app/magazine.css', './lib/og/fonts/archivo-latin-800.ttf', './public/brand/fanlife/logo-192.png', './public/brand/weekly/plates/cheer-line.webp'],
+      // /credits reads every citation in content/manual and the album's face ledger with fs (lib/credits, 30.11.2026)
+      '/credits': ['./content/manual/*.json', './content/generated/album-stickers.json', './content/generated/album-clubs.json'],
       '/master/admin': RESEARCH_FILES,
       '/api/master/\\[...action\\]': RESEARCH_FILES,
       '/api/evaluation/db': EVALUATION_FILES,

@@ -4,7 +4,6 @@ import { useEffect, useMemo, useState, useTransition } from 'react'
 
 import { EmptyState } from '@/components/ui/EmptyState'
 import { Num } from '@/components/ui/Num'
-import { SourceNote } from '@/components/ui/SourceNote'
 import { FitBox } from '@/components/stage/FitBox'
 import { NEUTRAL_SHIRT_SPEC } from '@/components/roster/RosterSheet'
 import { SlideSheet } from '@/components/stage/SlideSheet'
@@ -524,7 +523,6 @@ export function LineupBoard({
                 {intro.dateDisputed && (
                   <p className="mt-1.5 font-body text-[11.5px] leading-snug text-ink">{t('lineup.intro.dateDisputed')}</p>
                 )}
-                {(sourceTitle !== '' || intro.matchSourceTitle) && <SourceNote newTab className="mt-2" />}
               </SlideSheet>
             )}
           </div>

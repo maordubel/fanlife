@@ -124,7 +124,6 @@ async function Home({searchParams}:{searchParams:{lang?:string}}){
   {href:'/market',title:copy.navMarket,sub:copy.marketTitle,go:'→'},
   {href:`${CHANNEL.url}?utm_source=fanlife&utm_medium=contents`,title:copy.wkhInWatch,sub:copy.watchKicker,go:'↗'},
   {href:'/me',title:copy.corner,sub:copy.wkCornerSub,go:'→'},
-  {href:'/sources',title:copy.wkSources,sub:copy.wkSourcesSub,go:'→'},
  ]
  const insideLong=[
   {href:'#clubs',title:copy.clubs,sub:copy.wkhInClubs.replace('{n}',String(live.length)),go:'↓'},
@@ -293,9 +292,4 @@ async function Home({searchParams}:{searchParams:{lang?:string}}){
    <p className="wk-head wkh-sign">{copy.editor}</p>
   </aside>}
 
-  {/* THE BACK PAGES: where every fact in the paper comes from. */}
-  <Link className="wkh-back" href="/sources">
-   <svg className="wkh-lens" viewBox="-12 -12 234 234" aria-hidden="true"><path className="h" d="M132 132 L192 192"/><path className="g" d="M140 140 L188 188"/><circle className="r" cx="86" cy="86" r="62"/><path className="s" d="M52 66 A40 40 0 0 1 82 42"/></svg>
-   <span className="wkh-back-t"><span className="wk-k cyan">{copy.wkhBackPages}</span><b className="wk-head">{copy.wkSources}</b><span className="wk-small">{copy.wkhSourcesSub}</span></span><Arrow/>
-  </Link>
  </main></Shell>}

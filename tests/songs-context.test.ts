@@ -48,10 +48,11 @@ describe('no lyric anywhere', () => {
     const code = readFileSync(join(ROOT, 'components/voice/SongLine.tsx'), 'utf8')
     const props = code.slice(code.indexOf('export function SongLine('), code.indexOf('const song = songLine('))
     expect(props).not.toMatch(/shortExcerpt|lyric|verse|children|text/)
-    // what it prints: the title, the attribution, the source — nothing else read from the song
+    // what it prints: the title and the attribution — never the source link, which is on
+    // /credits only (owner, 30.11.2026)
     const body = code.slice(code.indexOf('const song = songLine('))
     const used = [...body.matchAll(/(?<![.\w])song\.(\w+)/g)].map((m) => m[1])
-    expect(new Set(used)).toEqual(new Set(['title', 'sourceUrl']))
+    expect(new Set(used)).toEqual(new Set(['title']))
   })
 })
 

@@ -64,10 +64,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...page({ url: `${SITE_URL}/kits/auction`, lastModified: now }),
     ...page({ url: `${SITE_URL}/credits`, lastModified: now }),
     ...page({ url: `${SITE_URL}/away-days`, lastModified: now }),
-    // FAN LIFE (7.10.2026): every club's own page and the sources page
+    // FAN LIFE (7.10.2026): every club's own page (the old /sources page is /credits since 30.11.2026)
     ...REGISTRY.filter((club) => live.has(club.id)).map((club) => ({ url: `${SITE_URL}/clubs/${club.id}`, lastModified: now })),
     ...(await clubPages(state, live, now)),
-    { url: `${SITE_URL}/sources`, lastModified: now },
     // Plan v8 (14.11.2026): the Back Pages, dated by their own last edit so a crawler sees what really changed.
     { url: `${SITE_URL}/back-pages`, lastModified: new Date(`${liveBackPages().map((p) => p.updated).sort().at(-1)}T12:00:00Z`) },
     ...liveBackPages().map((p) => ({ url: `${SITE_URL}/back-pages/${p.slug}`, lastModified: new Date(`${p.updated}T12:00:00Z`) })),

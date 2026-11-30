@@ -41,9 +41,5 @@ export function MatchReport({match,club,locale,event}:{match:Fact<Entity>;club:C
     {g.own_goal?t('ar.report.own'):g.penalty?t('ar.report.pen'):null}
    </li>)}</ol>
   </section>}
-  {!!sources.length&&<section className={css.group}>
-   <h3>{t('ar.report.sources')}</h3>
-   <ul>{sources.map(s=><li key={s.id}>{s.url?<a className={css.src} href={s.url}><bdi>{s.title}</bdi></a>:<bdi>{s.title}</bdi>}</li>)}</ul>
-  </section>}
  </article>
 }

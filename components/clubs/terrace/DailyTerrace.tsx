@@ -97,7 +97,6 @@ export function DailyTerrace({ slug, club, copy }: { slug: string; club: string;
           <button key={i} type="button" className="game-option min-h-tap" disabled={busy || tried.includes(i)} aria-disabled={tried.includes(i)} onClick={() => pick(i)}>{o}</button>
         ))}
       </div>
-      {r.source && <p className="wk-small">{r.source}</p>}
     </section>
   )
 }

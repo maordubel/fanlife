@@ -239,7 +239,6 @@ export function KitBuilder(props:KitBuilderProps){
      <p data-testid="kb-dna">{v.dna?say('kb.reveal.dna.yes',{n:DNA_THRESHOLD}):say('kb.reveal.dna.no',{n:DNA_THRESHOLD,f:v.fieldPoints})}</p>
      {v.unknown.length>0&&<p data-testid="kb-unknown">{say('kb.reveal.unknown',{parts:v.unknown.map(f=>say(`kb.field.${f}`)).join(', ')})}</p>}
      <p>{say(v.referencePhoto||g.archiveSvg?'kb.reveal.archiveArt':'kb.reveal.recon')}</p>
-     {g.sources.length>0&&<p className={css.sources}>{say('kb.reveal.sources')}: {g.sources.map((s,i)=><span key={i}>{s.url?<a href={s.url} target="_blank" rel="noreferrer noopener"><bdi>{s.title}</bdi></a>:<bdi>{s.title}</bdi>}{i<g.sources.length-1?' · ':''}</span>)}</p>}
      {g.shirtSlug&&<KitOwnProvider slugs={[g.shirtSlug]}><KitOwnBar slug={g.shirtSlug} copy={{have:say('kb.own.have'),haveOn:say('kb.own.haveOn'),want:say('kb.own.want'),wantOn:say('kb.own.wantOn'),closet:say('kb.own.closet'),market:say('kb.own.market'),saved:say('kb.own.saved'),label:say('kb.own.label')}}/></KitOwnProvider>}
      {g.unlock&&<p><Link href={`${base}/kits?lang=${locale}&kit=${encodeURIComponent(g.unlock.kitId)}`}>{say('kb.reveal.unlocked')}</Link></p>}
     </div>

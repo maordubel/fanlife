@@ -6,7 +6,6 @@ import { HaveWantBar } from '@/components/collector/HaveWantBar'
 import { MerchLinks } from '@/components/life/MerchLinks'
 import { MerchantOffers } from '@/components/collector/MerchantOffers'
 import { Num } from '@/components/ui/Num'
-import { SourceNote } from '@/components/ui/SourceNote'
 import { shirtSignals } from '@/lib/collector/api'
 import type { ShirtSignal } from '@/lib/collector/types'
 import type { ArchiveShirt, ArchiveSource, DecadeFacet, VariantFacet } from '@/lib/kit/archive'
@@ -21,11 +20,10 @@ import { t } from '@/lib/i18n'
  * the point: these are the shirts, they are cut out of their backgrounds, and the
  * oldest is from 1949.
  *
- * **Three filters, and each one answers a question somebody actually asks.** "What did
+ * **Two filters, and each one answers a question somebody actually asks.** "What did
  * we wear in the nineties" is the decade rail. "Show me the keeper shirts" is the
- * variant rail. "Which of these came from ויקיפועל" is the source rail, and it is on
- * screen rather than in a footnote because the two sources date their shirts
- * differently and a reader is owed the means to tell them apart.
+ * variant rail. (A third rail, by source, was retired on 30.11.2026: no inner screen
+ * names a source — `docs/rules/145.md`.)
  *
  * **A shirt whose season is not certain says so on its own card**, in the same type as
  * the certain ones — `1994 בערך`, not a guess dressed as a season. 114 of the 168 are
@@ -33,7 +31,6 @@ import { t } from '@/lib/i18n'
  */
 
 type Variant = ArchiveShirt['variant'] | 'all'
-type Source = ArchiveShirt['source'] | 'all'
 type Decade = number | 'all'
 
 export function ArchiveWing({
@@ -55,7 +52,6 @@ export function ArchiveWing({
 }) {
   const [variant, setVariant] = useState<Variant>('all')
   const [decade, setDecade] = useState<Decade>('all')
-  const [source, setSource] = useState<Source>('all')
   const [openSlug, setOpenSlug] = useState<string | null>(null)
   // The spoiler shield: a Gate 4 shirt this device has not built stays covered until a tap
   // uncovers it. Before the collection is read, every such shirt is covered — the safe default.
@@ -100,7 +96,6 @@ export function ArchiveWing({
   const shown = shirts
     .filter((shirt) => variant === 'all' || shirt.variant === variant)
     .filter((shirt) => decade === 'all' || shirt.decade === decade)
-    .filter((shirt) => source === 'all' || shirt.source === source)
 
   const open = openSlug ? (shirts.find((shirt) => shirt.slug === openSlug) ?? null) : null
   if (open) {
@@ -156,21 +151,6 @@ export function ArchiveWing({
         ))}
       </Rail>
 
-      <Rail label={t('kits.archive.filter.source')}>
-        <Chip on={source === 'all'} onClick={() => setSource('all')} label={t('kits.archive.all')} />
-        {sources.map((row) => (
-          <Chip
-            key={row.key}
-            on={source === row.key}
-            onClick={() => setSource(row.key)}
-            label={t(
-              row.key === 'vikipoel' ? 'kits.archive.source.vikipoel' : 'kits.archive.source.fka',
-            )}
-            count={row.count}
-            latin={row.key === 'fka'}
-          />
-        ))}
-      </Rail>
 
       {shown.length === 0 ? (
         <p className="mt-stack border-rule border-ink bg-sheet p-4 text-center font-body text-step--1 text-muted">
@@ -190,7 +170,7 @@ export function ArchiveWing({
         </ul>
       )}
 
-      <Credits sources={sources} />
+      <CutNote />
     </div>
   )
 }
@@ -487,28 +467,17 @@ function ShirtSheet({
       {/* (delta 92, plan §11.5) the store links — secondary, each with its official/replica line */}
       <MerchLinks shirtId={shirt.slug} season={shirt.seasonLabel ?? (shirt.yearRaw ? String(shirt.yearRaw) : null)} />
 
-      {/* the source and the photographer live on /credits (spec §0.3, 22.9.2026) */}
-      {source && <SourceNote group="photo" className="mt-2" />}
     </div>
   )
 }
 
 /**
- * The credit is on /credits, and it is still not a footnote.
- *
- * 114 of these photographs are ישי צבי's, published on ויקיפועל. Until 22.9.2026 his name
- * and both sources were printed here; the owner's spec (§0.3) moved every credit to one
- * page, where he is the first line of the photographs shelf (`/credits#photo`). What stays
- * here is the note on how the files were cut — that is about the archive, not a credit.
+ * The note on how the files were cut — about the archive, not a credit. Every credit and
+ * source is on `/credits` only (owner, 30.11.2026).
  */
-function Credits({ sources }: { sources: ArchiveSource[] }) {
+function CutNote() {
   return (
     <div className="mt-stack border-rule border-ink bg-sheet">
-      {sources.length > 0 && (
-        <p className="border-b-hair border-ink/30 px-3 py-1.5">
-          <SourceNote group="photo" />
-        </p>
-      )}
       <p className="px-3 py-2.5 font-body text-[11.5px] leading-relaxed text-muted">
         {t('kits.archive.note')}
       </p>

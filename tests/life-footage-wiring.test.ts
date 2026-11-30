@@ -232,8 +232,9 @@ describe('the 1986 vertical slice (§23.5)', () => {
     const overlay = readFileSync(join(ROOT, 'components/life/HistoricalCutscene.tsx'), 'utf8')
     expect(overlay).toMatch(/AUTOPLAY_MS = [0-9_]+/)
     expect(overlay).toContain('navigator.onLine === false')
-    // attribution under the frame, always: the house SourceNote → /credits, where the film's
-    // title and owner are named (the credits rule forbids a screen printing its own source line)
-    expect(overlay).toContain('<SourceNote')
+    // no attribution under the frame: the film's title and owner are named on /credits only,
+    // linked from the footer (owner, 30.11.2026 — docs/rules/145.md)
+    expect(overlay).not.toContain('<SourceNote')
+    expect(overlay).not.toContain('scene.sourceTitle}')
   })
 })

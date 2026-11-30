@@ -211,7 +211,6 @@ export function StoryCard({view, onGo, reduced = false}: {view: StoryCardView; o
             {view.archive.date && <p className={css.lgStoryDate}>{view.archive.date}</p>}
             {view.archive.result && <p className={css.lgStoryResult}><bdi dir="ltr">{view.archive.result}</bdi></p>}
             {view.archive.title && <p lang={view.archive.titleLocale ?? undefined} dir="auto">{view.archive.title}</p>}
-            {view.archive.source && <p className={css.lgStorySrc}>{view.archive.source}</p>}
           </aside>
         )}
         <button ref={ref} type="button" className={css.lgBtn + ' min-h-tap ' + css.lgIn} data-primary="true" style={{'--i': 5} as React.CSSProperties} onClick={onGo}>{view.go}<Icon n="chevron" /></button>

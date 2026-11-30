@@ -4,10 +4,9 @@ import Image from 'next/image'
 import { useEffect, useRef, type ReactNode } from 'react'
 
 import { CrossLinks } from '@/components/links/CrossLinks'
-import { SourceNote } from '@/components/ui/SourceNote'
 import { useDialog } from '@/components/ui/useDialog'
 import { MatchLine, Num } from '@/components/ui/Num'
-import { REACTIONS, reactionSetOf, type ConfidenceWord, type EntityDetail, type RelatedItem, type WhatBlock } from '@/lib/archive/graph-types'
+import { REACTIONS, reactionSetOf, type EntityDetail, type RelatedItem, type WhatBlock } from '@/lib/archive/graph-types'
 import { crestArt } from '@/lib/kit/crestMarks'
 import { t, type MessageKey } from '@/lib/i18n'
 import { voiceAction } from '@/lib/voice'
@@ -216,14 +215,6 @@ export function ArchiveDrawer({
             </Block>
           )}
 
-          {/* how sure the archive is stays on the card; which sources, and where they were
-              read, is on /credits — the one page that prints them (spec §0.3, 22.9.2026) */}
-          {detail.sources.length > 0 && (
-            <p className="mt-3 flex flex-wrap items-center gap-x-2 border-s-rule border-sign ps-2 font-body text-[11px] text-muted">
-              <span>{t(`graph.conf.${strongest(detail.sources.map((source) => source.confidence))}` as MessageKey)}</span>
-              <SourceNote />
-            </p>
-          )}
           {/* gate 12's share (§28): the press clipping — "מצאתי את זה בארכיון." — and a link
               to this very item, never a round (rule 19) */}
           <ShareRow
@@ -459,10 +450,4 @@ function What({ what }: { what: WhatBlock }) {
     default:
       return <p className="font-body text-[13px] leading-relaxed text-muted">{t('archive.what.none')}</p>
   }
-}
-
-/** the surest word any of the card's sources earns — what the drawer still says about them */
-function strongest(words: readonly ConfidenceWord[]): ConfidenceWord {
-  if (words.includes('high')) return 'high'
-  return words.includes('medium') ? 'medium' : 'low'
 }

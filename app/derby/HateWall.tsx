@@ -13,7 +13,6 @@ import { ShareRow } from '@/components/share/ShareRow'
 import { AdSlot } from '@/components/ads/AdSlot'
 import { firePickFx, firePickFxAt } from '@/components/stage/PickFx'
 import { SlideSheet } from '@/components/stage/SlideSheet'
-import { SourceNote } from '@/components/ui/SourceNote'
 import { useDialog } from '@/components/ui/useDialog'
 import {
   DUEL_COUNT,
@@ -324,7 +323,6 @@ export function HateWall({
           <span>{t('hate.swipeHint')}</span>
           <span>·</span>
           <span>{t('hate.wall.rosterNote', { count: String(rosterSize) })}</span>
-          <SourceNote newTab tone="dark" group="team" />
         </p>
       </div>
 
@@ -633,7 +631,6 @@ function StillHere({
 
         <p className="mt-3 flex flex-wrap items-center gap-x-2 font-body text-[11px] text-hate-muted">
           <span>{t('hate.wall.rosterNote', { count: String(rosterSize) })}</span>
-          <SourceNote newTab tone="dark" group="team" />
         </p>
         <AdSlot placement="result" />
       </div>
@@ -658,12 +655,6 @@ function Record({ enemy }: { enemy: Enemy }) {
         <RecordRow k={t('blackfile.who')} v={enemy.nameHe} />
         <RecordRow k={t('blackfile.what')} v={line} />
         {enemy.eraHe !== '' && <RecordRow k={t('blackfile.when')} v={enemy.eraHe} />}
-        <div className="grid grid-cols-[5.5rem_minmax(0,1fr)] items-baseline gap-2">
-          <dt className="font-body text-[10px] font-extrabold text-hate-muted">{t('blackfile.source')}</dt>
-          <dd className="min-w-0">
-            <SourceNote newTab tone="dark" group={enemy.record === 'maor' ? 'team' : null} />
-          </dd>
-        </div>
         <RecordRow k={t('blackfile.why')} v={t(`hate.cat.${enemy.category}` as MessageKey)} />
       </dl>
     </div>

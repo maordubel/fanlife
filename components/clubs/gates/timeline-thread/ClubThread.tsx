@@ -81,7 +81,6 @@ export function ClubThread(p:ClubThreadProps){
   ?(gap?gapText(gap):t('tl.gap.unstated'))
   :(plan.prev?t('tl.cont',{decade:plan.prev.decade}):t('tl.start'))
  const month=cur.on?new Intl.DateTimeFormat(locale==='he'?'he':'en-GB',{month:'short',timeZone:'UTC'}).format(new Date(`${cur.on}T00:00:00Z`)):''
- const srcs=cur.sources.map(id=>sources[id]).filter((s):s is ThreadSource=>!!s)
 
  const onDown=(e:React.PointerEvent)=>{if(e.pointerType==='mouse'&&e.button!==0)return;down.current={x:e.clientX,y:e.clientY,id:e.pointerId}}
  const onMove=(e:React.PointerEvent)=>{
@@ -143,10 +142,6 @@ export function ClubThread(p:ClubThreadProps){
         {cur.hint&&<p className={css.hint} lang={contentLocale} dir="auto">{cur.hint}</p>}
         {cur.precision==='year'&&<p className={css.fine}>{t('tl.yearOnly.note')}</p>}
         <p className={css.gap} data-testid="timeline-thread-gap">{gapLine}</p>
-        <div>
-         <p className={css.kicker}>{t('tl.sources')}</p>
-         {srcs.length>0?<ul className={css.src}>{srcs.slice(0,3).map(s=><li key={s.title}>{s.url?<a href={s.url} target="_blank" rel="noreferrer"><bdi>{s.title}</bdi></a>:<bdi>{s.title}</bdi>}{s.publisher&&s.publisher!==s.title?<> · <bdi>{s.publisher}</bdi></>:null}</li>)}</ul>:<p className={css.fine}>{t('tl.source.none')}</p>}
-        </div>
         {archiveOpen&&<Link prefetch={false} className={css.open} href={`/clubs/${club}/archive?${new URLSearchParams({event:cur.id,lang:locale})}`} data-testid="timeline-thread-archive">{t('tl.archive')}</Link>}
        </div>
       </article>

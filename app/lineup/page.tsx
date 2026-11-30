@@ -3,7 +3,6 @@ import type { Metadata } from 'next'
 import { Num } from '@/components/ui/Num'
 import { ReportLink } from '@/components/ui/ReportLink'
 import { Screen } from '@/components/ui/Screen'
-import { SourceNote } from '@/components/ui/SourceNote'
 import { dealChallenge, hasVerifiedLineup, type MatchIntro } from '@/lib/game/lineup'
 import { playerShirt } from '@/lib/kit/playerShirt'
 import { roundFrom } from '@/lib/rotation/round'
@@ -67,8 +66,6 @@ function Intro({ titleHe, subtitleHe, intro, sourceTitle }: {
           ) : null}
         </p>
         <p className="mt-1 font-body text-[11px] leading-snug text-muted">{t('lineup.zone.intro')}</p>
-        {/* the eleven's source and the match's are on /credits (spec §0.3, 22.9.2026) */}
-        {(sourceTitle !== '' || intro.matchSourceTitle) && <SourceNote newTab className="mt-1.5" />}
       </div>
     </section>
   )

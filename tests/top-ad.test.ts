@@ -20,7 +20,7 @@ describe('the Dubel top ad',()=>{
    expect(topAdAllowedOn(p),p).toBe(false)
  })
  it('appears on the hub and the club reading pages',()=>{
-  for(const p of ['/','/clubs/olympiacos','/clubs/olympiacos/','/clubs/olympiacos/play','/clubs/olympiacos/history','/clubs/olympiacos/terrace','/market','/sources','/me'])
+  for(const p of ['/','/clubs/olympiacos','/clubs/olympiacos/','/clubs/olympiacos/play','/clubs/olympiacos/history','/clubs/olympiacos/terrace','/market','/credits','/me'])
    expect(topAdAllowedOn(p),p).toBe(true)
  })
  it('no other ad network is wired anywhere in the app',()=>{

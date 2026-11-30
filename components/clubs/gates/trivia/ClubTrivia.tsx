@@ -253,7 +253,6 @@ export function ClubTrivia(props:ClubTriviaProps){
       {shown.answer.verdict.explanation}
      </p>
      {shown.answer.hinted&&shown.answer.correct&&!practice&&<p className={css.fine}>{t('tq.hinted',{cost:HINT_COST})}</p>}
-     {shown.answer.verdict.source.url&&<a className={css.source} href={shown.answer.verdict.source.url} target="_blank" rel="noreferrer">{copy.source}: <bdi>{shown.answer.verdict.source.title}</bdi> ↗</a>}
      <div className={css.nextRow}>{pace==='auto'&&<i className={css.drain} aria-hidden="true"><b style={{inlineSize:`${progress*100}%`}}/></i>}
       <button type="button" className={`min-h-tap ${css.next}`} onClick={e=>{e.stopPropagation();next()}}>{t('tq.next')}<span className="wk-kbd" aria-hidden="true">Enter</span></button></div>
     </div>
