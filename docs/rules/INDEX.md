@@ -20,6 +20,7 @@ Adding a rule: write `docs/rules/<next number>.md` and add one line here under i
 - `life-the-note.md` — a second leg's chapter hands him the note: the first night from the archive on its back, he turns it over, writes or folds; who went through is never said
 - `life-gestures.md` — a directed moment is one picture, one line, three things his hands can do (the long way home at the barrier; the way home that ends the life); never an answer box
 - `life-a-chosen-dream.md` — from thirteen a dream written in the notebook counts what he already does, at three marks; only dreams that can be counted honestly are offered
+- `life-scenes-he-walks-into.md` — the screenplay's chapters as scenes that are THERE at their age and place; looking is his; three gestures; nothing lost by leaving one alone
 - `life-album-by-seasons.md` — the sticker album is a page to a season of his life; the hunt is said on the glass (HUD count, the found card names its page, where to look); a page made whole is said out loud
 - `life-the-boy-with-the-ball.md` — the pass is an invitation seen before it is needed, answered by slowing or walking toward them, played to where he will be; walking on costs nothing
 - [life-nights-of-a-life](life-nights-of-a-life.md) · a thin YEAR reads the club's recorded matches (not only a thin timeline); the pack may choose a chapter's night (`chapterNights`); one publisher is not a record

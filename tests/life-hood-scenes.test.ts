@@ -1,0 +1,27 @@
+import {describe, expect, it} from 'vitest'
+import {SCENES, sceneAt, sceneById, sceneFlag, sceneKeys, sceneView} from '@/lib/life/hood/scenes'
+import {hoodWord} from '@/lib/life/hood/words'
+
+describe('LIFE · scenes (lib/life/hood/scenes.ts) — the screenplay\'s chapters as moments he walks into', () => {
+  it('each is one of the screenplay\'s chapters, at its age, in a place the street has, with three things to do', () => {
+    expect(new Set(SCENES.map(s => s.id)).size).toBe(SCENES.length); expect(new Set(SCENES.map(s => s.f)).size).toBe(SCENES.length)
+    for (const s of SCENES) { expect(s.f).toMatch(/^F\d\d$/); expect(s.from).toBeGreaterThanOrEqual(6); expect(s.to).toBeLessThanOrEqual(48); expect(s.to).toBeGreaterThanOrEqual(s.from)
+      expect(s.picks.length).toBe(3); expect(new Set(s.picks.map(q => q.id)).size).toBe(3)
+      // leaving a scene alone is never punished: no gesture takes anything away
+      for (const q of s.picks) { expect(q.fx.bond?.[1] ?? 0).toBeGreaterThanOrEqual(0); expect(q.fx.rep ?? 0).toBeGreaterThanOrEqual(0); expect(q.fx.money ?? 0).toBeGreaterThanOrEqual(0) } }
+  })
+  it('is there only at its age, in its place, until he has looked, and never over an open chapter', () => {
+    const drawer = sceneById('the-drawer')!
+    expect(sceneAt({age: 7, at: ['living'], flags: {}, busy: false})?.id).toBe('the-drawer')
+    expect(sceneAt({age: 7, at: ['living'], flags: {}, busy: true})).toBeNull()
+    expect(sceneAt({age: 7, at: ['hall'], flags: {}, busy: false})).toBeNull()
+    expect(sceneAt({age: drawer.to + 1, at: ['living'], flags: {}, busy: false})).toBeNull()
+    expect(sceneAt({age: 7, at: ['living'], flags: {[sceneFlag('the-drawer')]: 'ask'}, busy: false})).toBeNull()
+    // two at the barrier at different ages never meet
+    for (let age = 6; age <= 48; age++) for (const at of ['room', 'living', 'hall', 'court', 'barrier', 'corner', 'kiosk'] as const) expect(SCENES.filter(s => age >= s.from && age <= s.to && s.at === at).length).toBeLessThanOrEqual(1)
+  })
+  it('every scene has its words: what the glass says, the picture, the line, each gesture and what came of it; no real name, no score', () => {
+    for (const s of SCENES) { const v = sceneView(s); expect(v.picks.length).toBe(3)
+      for (const k of sceneKeys(s)) { const t = hoodWord(k); expect(t, k).not.toBe(k); expect(t, k).not.toMatch(/\d\s*[-–]\s*\d/); expect(t.length, k).toBeLessThan(150) } }
+  })
+})

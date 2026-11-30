@@ -14,7 +14,7 @@
  *  knot. Tie it for them; hold the end while they learn; or give them the scarf and stay with his coat open. Who is at
  *  the door is the life's own: his child if the life has one, else the new supporter he met at the ground, alone.
  */
-export type GestureId = 'long-way' | 'way-home' | 'after-loss'
+export type GestureId = 'long-way' | 'way-home' | 'after-loss' | /** one of the screenplay's chapters, walked into (scenes.ts) */ 'scene'
 export type GestureView = {id: GestureId; kickerKey: string; titleKey: string; sayKey: string; picks: {id: string; key: string; icon: 'cloth' | 'coat' | 'rail' | 'knot' | 'hold' | 'give' | 'dial' | 'sit' | 'paper'}[]}
 
 export const LONG_WAY = 'longway', ENDING = 'ending'

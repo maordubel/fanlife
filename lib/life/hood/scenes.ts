@@ -1,0 +1,43 @@
+/**
+ * LIFE · the hood — SCENES: the screenplay's chapters as moments he walks into (the owner's screenplay, F01–F32). Pure.
+ *
+ * The hood's missions carry the arc of a life. The screenplay adds what a mission cannot: a small picture in a place he
+ * already knows, at the age it belongs to, with three things his hands can do. A scene is never given to him: it is
+ * THERE, in the room or on the court or at the barrier, and the glass says so in a few words when he stands by it. He
+ * looks, or he walks past and it is still there next time, until he is too old for it. What he did is kept
+ * (`scene:<id>`), the person it touched remembers, and nothing is ever lost by leaving one alone.
+ *
+ * Authored fiction: the four people of the hood, its places, no club, no date, no score, no real person. A real player
+ * is only ever "a player who left".
+ */
+import type {GestureView} from './gesture'
+
+export type SceneAt = 'room' | 'living' | 'hall' | 'court' | 'barrier' | 'corner' | 'kiosk'
+export type SceneEffect = {bond?: ['dad' | 'mate' | 'kiosk' | 'neighbour' | 'child', number]; rep?: number; money?: number}
+export type Scene = {id: string; /** the screenplay's chapter */ f: string; from: number; to: number; at: SceneAt; picks: {id: string; icon: GestureView['picks'][number]['icon']; fx: SceneEffect}[]}
+
+const p = (id: string, icon: Scene['picks'][number]['icon'], fx: SceneEffect = {}) => ({id, icon, fx})
+export const SCENES: readonly Scene[] = [
+  {id: 'the-drawer', f: 'F01', from: 7, to: 8, at: 'living', picks: [p('ask', 'hold', {bond: ['dad', 1]}), p('slide', 'paper', {rep: 1}), p('leave', 'rail')]},
+  {id: 'the-mirror', f: 'F02', from: 7, to: 9, at: 'room', picks: [p('tie-hers', 'knot', {bond: ['neighbour', 1]}), p('go', 'coat', {bond: ['mate', 1]}), p('her-end', 'hold', {bond: ['neighbour', 1], rep: 1})]},
+  {id: 'one-more-round', f: 'F04', from: 9, to: 11, at: 'court', picks: [p('pass-last', 'give', {bond: ['mate', 1]}), p('take-it', 'cloth', {rep: 1}), p('bread', 'paper', {bond: ['kiosk', 1]})]},
+  {id: 'the-table', f: 'F08', from: 14, to: 16, at: 'living', picks: [p('his-chair', 'sit', {bond: ['dad', 1]}), p('window', 'rail', {bond: ['mate', 1]}), p('as-it-is', 'paper')]},
+  {id: 'my-place', f: 'F09', from: 16, to: 18, at: 'barrier', picks: [p('cross', 'coat', {bond: ['mate', 2]}), p('stay', 'hold', {bond: ['dad', 1]}), p('between', 'rail', {bond: ['dad', 1], rep: 1})]},
+  {id: 'the-face', f: 'F12', from: 20, to: 23, at: 'room', picks: [p('down', 'paper'), p('turn', 'knot', {rep: 1}), p('leave', 'rail', {bond: ['dad', 1]})]},
+  {id: 'the-last-box', f: 'F14', from: 24, to: 27, at: 'hall', picks: [p('radio', 'dial', {bond: ['dad', 1]}), p('shirt', 'cloth', {rep: 1}), p('next-door', 'give', {bond: ['neighbour', 2]})]},
+  {id: 'almost', f: 'F17', from: 28, to: 31, at: 'barrier', picks: [p('help-fold', 'cloth', {bond: ['mate', 1]}), p('stay', 'rail', {rep: 1}), p('make-room', 'sit', {bond: ['mate', 2]})]},
+  {id: 'the-photograph', f: 'F20', from: 34, to: 37, at: 'corner', picks: [p('swap', 'give', {bond: ['neighbour', 1]}), p('a-chair', 'sit', {bond: ['mate', 1]}), p('as-it-is', 'paper')]},
+  {id: 'not-kept', f: 'F23', from: 40, to: 43, at: 'barrier', picks: [p('beside', 'hold', {rep: 1}), p('sightline', 'give', {rep: 2}), p('elsewhere', 'coat', {bond: ['mate', 1]})]},
+  {id: 'plain-saturday', f: 'F25', from: 44, to: 48, at: 'court', picks: [p('last-first', 'give', {bond: ['mate', 1], rep: 1}), p('in-goal', 'hold', {bond: ['child', 1]}), p('the-bench', 'sit', {bond: ['neighbour', 1]})]},
+]
+
+export const sceneFlag = (id: string) => `scene:${id}`
+/** the scene that is there for him now, where he stands (the first by age that he has not looked at), or null */
+export function sceneAt(o: {age: number; at: readonly SceneAt[]; flags: Readonly<Record<string, unknown>>; /** a chapter is open: its own steps come first */ busy: boolean}): Scene | null {
+  if (o.busy) return null
+  return SCENES.find(s => o.age >= s.from && o.age <= s.to && o.at.includes(s.at) && !o.flags[sceneFlag(s.id)]) ?? null
+}
+export const sceneView = (s: Scene): GestureView => ({id: 'scene', kickerKey: `hood.scene.${s.id}.kicker`, titleKey: `hood.scene.${s.id}.title`, sayKey: `hood.scene.${s.id}.say`, picks: s.picks.map(q => ({id: q.id, key: `hood.scene.${s.id}.${q.id}`, icon: q.icon}))})
+export const sceneById = (id: string): Scene | null => SCENES.find(s => s.id === id) ?? null
+/** every key a scene needs words for */
+export const sceneKeys = (s: Scene): string[] => [`hood.scene.${s.id}.see`, `hood.scene.${s.id}.kicker`, `hood.scene.${s.id}.title`, `hood.scene.${s.id}.say`, ...s.picks.flatMap(q => [`hood.scene.${s.id}.${q.id}`, `hood.scene.${s.id}.${q.id}.after`])]
