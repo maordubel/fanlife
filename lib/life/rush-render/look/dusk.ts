@@ -37,6 +37,8 @@ export type Dusk = {update(sim: {x: number; z: number}, t: number, dt: number, c
   sky: THREE.ShaderMaterial; wet: THREE.ShaderMaterial[]; bakeEnv(): void
   /** how often the wet road's mirror is redrawn: 1 = every frame, 2 = every other (the governor asks when frames run long) */
   mirrorEvery(n: number): void
+  /** the road is not in the picture (he is indoors): the mirror keeps the frame it has and draws nothing */
+  mirrorHold(on: boolean): void
   /** the procedural fronts of the main street (frames, shutters, balconies, cornices, roof kit, lit shops): what the Flow facades replace */
   front: THREE.Object3D[]
   /** the stand wings and floodlight towers at the end of the road (hidden when a picture of the ground takes their place) */
@@ -151,8 +153,8 @@ export function dressDusk(x: DuskCtx): Dusk {
   const orig = refl.onBeforeRender
   // the mirror draws the whole street a second time: when frames run long it is redrawn every other frame (or every third),
   // which the eye does not catch on a rippled wet road
-  let mirrorN = 1, mirrorTick = 0
-  refl.onBeforeRender = function (this: THREE.Mesh, ...a: Parameters<THREE.Object3D['onBeforeRender']>) { if (mirrorN > 1 && mirrorTick++ % mirrorN) return; overlays.forEach(o => { o.visible = false }); x.onMirror?.(true); try { orig.apply(this, a) } finally { x.onMirror?.(false); overlays.forEach(o => { o.visible = true }) } }
+  let mirrorN = 1, mirrorTick = 0, mirrorHeld = false
+  refl.onBeforeRender = function (this: THREE.Mesh, ...a: Parameters<THREE.Object3D['onBeforeRender']>) { if (mirrorHeld || (mirrorN > 1 && mirrorTick++ % mirrorN)) return; overlays.forEach(o => { o.visible = false }); x.onMirror?.(true); try { orig.apply(this, a) } finally { x.onMirror?.(false); overlays.forEach(o => { o.visible = true }) } }
   const mirrorScale = lite ? 0.33 : 0.5
   // road details: edge lines, manholes, patches
   { const worn = keep(canvasTex(16, 128, g => { g.fillStyle = '#fff'; g.fillRect(0, 0, 16, 128); for (let i = 0; i < 90; i++) { g.fillStyle = `rgba(0,0,0,${0.4 + rnd() * 0.6})`; g.fillRect(rnd() * 16, rnd() * 128, 2 + rnd() * 6, 2 + rnd() * 10) } }, false))
@@ -419,6 +421,7 @@ export function dressDusk(x: DuskCtx): Dusk {
   return {
     resize, front, ground, sky: skyM, wet: [mat, ...overlays.map(o => o.material as THREE.ShaderMaterial)], bakeEnv,
     mirrorEvery(n) { mirrorN = Math.max(1, Math.min(4, Math.round(n))) },
+    mirrorHold(on) { mirrorHeld = on },
     onFronts(list) { try { town?.fronts(list) } catch { /* the town keeps the balconies it had */ } },
     update(sim, t, dt, cam) {
       dome.position.copy(cam)

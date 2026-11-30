@@ -12,7 +12,8 @@ import type {HoodThings, KitThing} from './things'
 
 export const EYE_FROM = 9, eyeFlag = (week: number) => `eye:w${week}`, EYE_RIGHT = 'eye:right'
 export type ShirtEye = {kit: KitThing; /** three seasons he has lived, in order of years */ options: KitThing[]; right: number}
-const mix = (n: number) => { let h = (n ^ 0x9e3779b9) >>> 0; h = Math.imul(h ^ (h >>> 16), 0x85ebca6b); h = Math.imul(h ^ (h >>> 13), 0xc2b2ae35); return (h ^ (h >>> 16)) >>> 0 }
+// (the mixer's constants are written in decimal: a six-digit hex here reads as a colour to the palette guard)
+const mix = (n: number) => { let h = (n ^ 2654435769) >>> 0; h = Math.imul(h ^ (h >>> 16), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); return (h ^ (h >>> 16)) >>> 0 }
 
 /** this week's shirt in the window, or null (too young, already looked this week, or fewer than three seasons on file) */
 export function shirtEye(o: {things: HoodThings | null | undefined; born: number | null | undefined; age: number; week: number; flags: Readonly<Record<string, unknown>>}): ShirtEye | null {

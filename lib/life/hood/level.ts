@@ -128,7 +128,7 @@ export function hoodLevel(club: HoodClub, seed: number): Level {
     steps, pickups, rings: [], noises: [], escort: null, side, kids: false, favours: [], surges: [], grip: 1, rooms: [],
     // the kiosk is a box on the pavement: nobody walks through it
     blocks: [{x0: kiosk.x - 0.9, x1: kiosk.x + 0.9, z0: kz - 1.3, z1: kz + 1.3, kind: 'kiosk', h: 2.4}, ...flat.things.map(b => ({x0: b.x0, x1: b.x1, z0: b.z0, z1: b.z1, kind: 'home', h: b.h})), ...yard.things.map(b => ({x0: b.x0, x1: b.x1, z0: b.z0, z1: b.z1, kind: 'school', h: b.h})), ...court.things.map(b => ({x0: b.x0, x1: b.x1, z0: b.z0, z1: b.z1, kind: 'court', h: b.h}))],
-    trips: [], pace: 0.8, searches: [], creaks: [], house: null, hood: meta,
+    trips: [], pace: 0.9, searches: [], creaks: [], house: null, hood: meta,
   }
 }
 
