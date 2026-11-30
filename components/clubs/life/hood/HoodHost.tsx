@@ -77,7 +77,7 @@ import {THRESHOLD, thresholdBall, thresholdHis, thresholdStart, thresholdStep, t
 import {WINS_FLAG, WON_FLAG, gameAim, gameBall, gamePress, gameStart, gameStep, inCircle, TO_TWO, type CourtGame} from '@/lib/life/hood/courtGame'
 import {onLines} from '@/lib/life/hood/places/court'
 import {breadAfter, breadAsk, breadFlag, breadHold, breadHome, breadNow, breadStart, type Bread, type BreadEnd} from '@/lib/life/hood/bread'
-import {SHUTTER, canShoot, frameFlag, printed, shutterAim, shutterPress, shutterStart, shutterStep, type Angle, type FrameKind, type Shutter} from '@/lib/life/hood/shutter'
+import {FRAMES_KEPT, SHUTTER, canShoot, frameFlag, printed, shutterAim, shutterPress, shutterStart, shutterStep, type Angle, type FrameKind, type Shutter} from '@/lib/life/hood/shutter'
 import {CLEAN_LIFTS, DISPLAY, canLift, displayAim, displayFlag, displayPress, displayStart, displayStep, type Display, type DisplayEvent} from '@/lib/life/hood/display'
 import {SEATS, TRIP, TRIP_ARRIVED, TRIP_OWED, tripEnd, tripFlag, tripKept, tripNow, waysOpen, type Seat, type Way as TripWay} from '@/lib/life/hood/trip'
 import {DOOR_SCARF, MUM_LINE, doorScarfThere, tuneAt, tunePress, tuneStart, tuneZone, tunedFlag, type Tune} from '@/lib/life/hood/tune'
@@ -1160,7 +1160,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       {/* the contact strip (shutter.ts): of the frames he took, one is printed and kept, with where he stood */}
       {beat?.k === 'gesture' && beat.id === 'print' && beat.mission && (() => { const [fs, ang] = beat.mission.split('|'), frames = (fs ?? '').split(',').filter(Boolean) as FrameKind[], angle = (ang === 'stand' ? 'stand' : 'barrier') as Angle
         return <GestureCard w={w} view={{id: 'print', kickerKey: 'hood.frame.kicker', titleKey: 'hood.frame.title', sayKey: 'hood.frame.say', picks: frames.map((k, i) => ({id: String(i), key: `hood.frame.${k}`, icon: 'paper' as const}))}} onPick={id => { const st = playRef.current.state, kind = frames[Number(id)] ?? 'early', key = `w${st.week}d${st.day}`
-          setPlay({...playRef.current, state: {...st, flags: {...st.flags, [frameFlag(key)]: printed(kind, angle)}, ...(kind === 'moment' ? {rep: st.rep + 1} : {})}})
+          setPlay({...playRef.current, state: {...st, flags: {...st.flags, [frameFlag(key)]: printed(kind, angle), ...(kind === 'moment' ? {[FRAMES_KEPT]: (Number(st.flags[FRAMES_KEPT]) || 0) + 1} : {})}, ...(kind === 'moment' ? {rep: st.rep + 1} : {})}})
           window.setTimeout(() => showBanner('major', hoodWord(`hood.frame.kept.${kind}`, {from: hoodWord(`hood.frame.from.${angle}`)})), 600); cue('stamp-new'); window.setTimeout(persist, 0); nextBeat() }} /> })()}
       {beat?.k === 'gesture' && beat.id === 'after-loss' && beat.mission && <GestureCard w={w} view={AFTER_LOSS_VIEW} onPick={id => { const st = playRef.current.state, af = comfortAfter(id as Comfort), m = beat.mission!
         setPlay({...playRef.current, state: {...st, flags: {...st.flags, [comfortFlag(m)]: id, ...(id === 'paper' ? {'paper-to-mate': 'yes'} : {})}, ...(af.who ? {bonds: {...st.bonds, [af.who]: (st.bonds[af.who] ?? 0) + 1}} : {})}})

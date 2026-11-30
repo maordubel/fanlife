@@ -4,6 +4,9 @@
  * Inherited love becomes chosen identity (THE WORKER, Stage B's thesis, rewritten for every club): the older lot at
  * the wall, knowing in time, the first away trip, the father's hero in doubt, the ticket you cannot afford, the route
  * you lean into (a fork of four that converges), the loss you stand through, the only bus, and the friend on the steps.
+ * A skill he has made his own in the street opens a way of his own (the owner's report §5: "succeed by another
+ * ability"): the dial he tuned, the song he led, the card he lifted on three, the picture he caught. Each is an extra
+ * way, never the only one.
  * Authored fiction only: the four people of the hood, its six places, no club, no date, no score. Words in
  * `arc-words.ts`. Sources per mission: `docs/life/LIFE-FULL-ARC-2026-11-24.md`.
  */
@@ -36,6 +39,8 @@ export const TEEN: Mission[] = [
       a('kiosk-radio', [talk('kiosk', 'story.s.know-in-time.kiosk')], [{bond: 'kiosk', n: 1}]),
       a('phone-box', [get('kiosk', 'phonecard'), go('corner')], [{rep: 1}]),
       a('next-door', [talk('neighbour', 'story.s.know-in-time.neighbour')], [{bond: 'neighbour', n: 1}]),
+      // (he has brought the station in himself: tune.ts)
+      a('the-dial', [go('home')], [{bond: 'dad', n: 1}, {rep: 1}], {has: ['home:mum:neighbours']}),
     ],
     complication: {choices: [{id: 'check', effects: [{flag: 'story:checks-twice'}, {rep: 1}]}, {id: 'shout', effects: [{bond: 'mate', n: 1}, {flag: 'story:shouted-early'}]}]},
     converge: talk('dad', 'story.s.know-in-time.dad'),
@@ -48,6 +53,8 @@ export const TEEN: Mission[] = [
       a('pack-the-bag', [get('home', 'sandwich'), get('kiosk', 'phonecard')], [{bond: 'dad', n: 1}]),
       a('the-crew', [talk('mate', 'story.s.first-away.mate')], [{bond: 'mate', n: 1}]),
       a('dads-blessing', [talk('dad', 'story.s.first-away.dad')], [{bond: 'dad', n: 2}, {flag: 'story:away-with-blessing'}]),
+      // (he has led a song that somebody answered: chant.ts)
+      a('start-the-song', [go('corner')], [{rep: 1}, {bond: 'mate', n: 1}], {has: ['chant:best']}),
     ],
     complication: {choices: [
       {id: 'wait', effects: [{bond: 'mate', n: 2}, {flag: 'story:first-away', v: 'late'}]},
@@ -93,6 +100,8 @@ export const TEEN: Mission[] = [
       a('carry', [get('kiosk', 'roll', 2), go('pitch')], [{rep: 2}]),
       a('paint-night', [get('home', 'paint'), get('school', 'cloth')], [{bond: 'mate', n: 1}]),
       a('lookout', [go('corner'), talk('mate', 'story.s.the-end.mate')], [{rep: 1}]),
+      // (he has lifted his card with the whole end, on three: display.ts)
+      a('count-them-in', [go('pitch')], [{rep: 2}, {bond: 'mate', n: 1}], {has: ['display:clean']}),
     ],
     complication: {choices: [{id: 'shield', effects: [{rep: 1}, {flag: 'story:tifo-whole'}]}, {id: 'detour', effects: [{bond: 'mate', n: 1}]}]},
     converge: go('ground'),
@@ -138,6 +147,8 @@ export const TEEN: Mission[] = [
       a('to-the-end', [go('ground'), talk('mate', 'story.s.stand-through-it.mate')], [{rep: 1}]),
       a('with-dad', [talk('dad', 'story.s.stand-through-it.dad')], [{bond: 'dad', n: 2}]),
       a('sing-through', [go('ground'), talk('mate', 'story.s.stand-through-it.sing')], [{rep: 2}], {has: ['story:route:ultras']}),
+      // (he has printed a picture that caught the moment: shutter.ts)
+      a('the-picture', [go('ground')], [{rep: 1}, {bond: 'dad', n: 1}], {has: ['frames:kept']}),
     ],
     complication: {choices: [{id: 'stay', effects: [{rep: 2}, {flag: 'story:stayed'}]}, {id: 'walk-him-out', effects: [{bond: 'dad', n: 1}]}]},
     converge: talk('dad', 'story.s.stand-through-it.after'),

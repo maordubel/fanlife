@@ -156,10 +156,14 @@ function offersOf(s: StoryState): {m: Mission; ways: Approach[]; why: string}[] 
   const standing = main.length ? [] : rotate(standingFor(s.age), s).map(m => ({m, ways: openOf(s, m), why: 'standing'}))
   return [...main, ...sides, ...standing].filter(o => o.ways.length > 0)
 }
+const STREET_SKILLS = {'home:mum:neighbours': true, 'chant:best': 2, 'display:clean': 1, 'frames:kept': 1}
 function liveWhole(seed: number, cap = 4000): Walk {
   const r = rng(seed)
   // the whole life through the director itself (it plays six to forty-eight since 24.11.2026)
   let s = newLife(); const path: string[] = [], stageEnds: string[] = []
+  // the street beside the story: about half of all boys make a skill their own (the dial, the song, the card on three, the picture),
+  // and a skill opens one more way through a chapter (teen.ts). The story itself never sets these.
+  if (r() < 0.5) s = {...s, flags: {...s.flags, ...STREET_SKILLS}}
   let turns = 0
   while (!isFinished(s)) {
     if (++turns > cap) throw new Error(`life ${seed} stuck at slot ${slotAt(s)} (${LIFE_SPINE[slotAt(s)]})`)
