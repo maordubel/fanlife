@@ -76,6 +76,8 @@ export function noticeChance(ctx: StreetCtx, who: StreetWho): number {
   if (who.kind === 'cat') return 0
   if (who.kind === 'rival') return colours(ctx.wear) ? 0.7 : 0
   let p = 0.2 + (ctx.wear.shirt ? 0.18 : 0) + (ctx.wear.scarf ? 0.08 : 0) + (ctx.matchday ? 0.1 : 0) + Math.max(0, Math.min(6, ctx.rep)) * 0.03 + Math.max(0, Math.min(5, who.bond)) * 0.06
+  // the days after a night he lived the street has it on its mind, whichever way it went
+  if (ctx.last) p += 0.2
   if (ctx.last === 'won' && colours(ctx.wear)) p += 0.12
   if (who.kind === 'kid' && ctx.wear.shirt) p += 0.15
   if (ctx.part === 'night') p *= 0.5
