@@ -1,0 +1,78 @@
+import {describe, expect, it} from 'vitest'
+import {at, due, fill, goalPlan, liveCue, liveLine, timeline, type LiveEv} from '@/lib/life/hood/liveMatch'
+import {HOOD_WORDS, hoodWord} from '@/lib/life/hood/words'
+import type {ArchiveRef} from '@/lib/life/universal/types'
+
+type Sc = {name: string; minute: number | null}[]
+const night = (h: number, a: number, us: 'home' | 'away' = 'home', scorers?: Sc, id = 'f1'): ArchiveRef => ({factId: id, title: 'X', on: '1986-05-24', year: 1986, precision: 'day', hint: '', locale: 'en', sources: [],
+  match: {home: 'Reds', away: 'Blues', homeGoals: h, awayGoals: a, us, result: 'won', note: null, ...(scorers ? {detail: {scorers, lineup: [], bench: []}} : {})} as never})
+const goals = (t: ReturnType<typeof timeline>) => t.events.filter(e => e.kind === 'goal' || e.kind === 'against')
+const word = (k: string) => hoodWord(k)
+const o = (way: 'radio' | 'seen' | 'heard' | 'tv' | 'work' | 'late') => ({way, club: 'Reds', rival: 'Blues', word, has: (k: string) => k in HOOD_WORDS, result: 'won' as const})
+
+describe('LIFE · the live match timeline (lib/life/hood/liveMatch.ts)', () => {
+  const rows: ArchiveRef[] = [night(2, 1), night(0, 3), night(0, 0), night(1, 1, 'away'), night(3, 0, 'home', [{name: 'A', minute: 12}, {name: 'B', minute: 47}, {name: 'C', minute: 90}]), night(2, 0, 'home', [{name: 'A', minute: null}, {name: 'B', minute: null}]), night(1, 2, 'home', [{name: 'A', minute: 86}])]
+  it('ends exactly on the row\'s score, with every goal staged, 0-0 included', () => {
+    for (const n of rows) { const t = timeline(n), end = t.events[t.events.length - 1]!, m = n.match!, ours = m.us === 'home' ? m.homeGoals : m.awayGoals, theirs = m.us === 'home' ? m.awayGoals : m.homeGoals
+      expect(end.kind).toBe('end'); expect([end.us, end.them]).toEqual([ours, theirs]); expect(end.sure).toBe(true)
+      expect(goals(t).filter(e => e.kind === 'goal')).toHaveLength(ours); expect(goals(t).filter(e => e.kind === 'against')).toHaveLength(theirs)
+      expect(t.events.filter(e => e.kind === 'half')).toHaveLength(1) }
+  })
+  it('gives a scorer or a minute only where the row records one, and never to a goal against', () => {
+    expect(goals(timeline(night(2, 1))).every(e => e.scorer === null && e.minute === null)).toBe(true)
+    expect(goals(timeline(night(2, 0, 'home', [{name: 'A', minute: null}, {name: 'B', minute: null}]))).map(e => [e.scorer, e.minute])).toEqual([['A', null], ['B', null]])
+    const t = timeline(night(1, 2, 'home', [{name: 'A', minute: 86}])), ours = goals(t).filter(e => e.kind === 'goal'), them = goals(t).filter(e => e.kind === 'against')
+    expect(ours.map(e => [e.scorer, e.minute])).toEqual([['A', 86]]); expect(them.every(e => e.scorer === null && e.minute === null)).toBe(true)
+    // a scorer list that does not cover every goal of ours is not trusted for any of them
+    expect(goals(timeline(night(2, 0, 'home', [{name: 'A', minute: 5}]))).every(e => e.scorer === null && e.minute === null)).toBe(true)
+  })
+  it('is deterministic, monotone in time and in the recorded minutes, and score only ever goes up by one', () => {
+    for (const n of rows) { const a = timeline(n), b = timeline(n); expect(b).toEqual(a)
+      let prev = -1, pm = -1, us = 0, them = 0
+      for (const e of a.events) { expect(e.t).toBeGreaterThanOrEqual(prev); prev = e.t; if (e.minute !== null) { expect(e.minute).toBeGreaterThanOrEqual(pm); pm = e.minute }
+        if (e.kind === 'goal') us++; if (e.kind === 'against') them++; expect([e.us, e.them]).toEqual([us, them]) } }
+    expect(timeline(night(2, 2, 'home', undefined, 'a')).events.map(e => e.kind)).toEqual(timeline(night(2, 2, 'home', undefined, 'a')).events.map(e => e.kind))
+  })
+  it('prints a running score only when one side has every goal; half-time only when known', () => {
+    expect(goals(timeline(night(2, 1))).every(e => !e.sure)).toBe(true)
+    expect(goals(timeline(night(3, 0))).every(e => e.sure)).toBe(true)
+    expect(goals(timeline(night(0, 2))).every(e => e.sure)).toBe(true)
+    expect(timeline(night(2, 0)).events.find(e => e.kind === 'half')!.sure).toBe(false)          // our goals have no minute: half-time score unknown
+    const h = timeline(night(3, 0, 'home', [{name: 'A', minute: 12}, {name: 'B', minute: 47}, {name: 'C', minute: 90}])).events.find(e => e.kind === 'half')!
+    expect(h.sure).toBe(true); expect([h.us, h.them]).toEqual([1, 0])
+    expect(timeline(night(0, 0)).events.find(e => e.kind === 'half')!.sure).toBe(true)
+    expect(timeline(night(1, 1)).events.find(e => e.kind === 'half')!.sure).toBe(false)
+  })
+  it('reads the clock: at(), due() and the cue (the roar only for ours)', () => {
+    const t = timeline(night(1, 1)); expect(at(t, -1)).toHaveLength(0); expect(at(t, t.seconds)).toHaveLength(t.events.length)
+    expect(due(t, 1, t.seconds)).toHaveLength(t.events.length - 1)
+    expect(liveCue({kind: 'goal'} as LiveEv)).toBe('roar'); expect(liveCue({kind: 'against'} as LiveEv)).toBe('click')
+    expect(timeline(null).events).toEqual([]); expect(timeline({...night(1, 0), match: undefined}).events).toEqual([])
+    expect(goalPlan(night(2, 0, 'home', [{name: 'A', minute: 1}, {name: 'B', minute: 2}]).match).clocked).toBe(true)
+  })
+})
+
+describe('LIFE · what each way of knowing says', () => {
+  const ev = (p: Partial<LiveEv>): LiveEv => ({kind: 'goal', t: 1, minute: null, scorer: null, us: 1, them: 0, sure: true, ...p})
+  it('says the owner\'s line when scorer, minute and score are all recorded', () => {
+    expect(liveLine(ev({scorer: 'Gili Landau', minute: 86}), o('radio'))).toBe('Goal by Gili Landau! 1–0 to Reds in the 86th minute!')
+    expect(liveLine(ev({scorer: 'G', minute: 22}), o('radio'))).toContain('22nd'); expect(liveLine(ev({scorer: 'G', minute: 11}), o('radio'))).toContain('11th'); expect(liveLine(ev({scorer: 'G', minute: 3}), o('radio'))).toContain('3rd')
+  })
+  it('drops a clause it does not have: no scorer, no minute, no certain score; a goal against is short and flat', () => {
+    expect(liveLine(ev({}), o('radio'))).toBe('A goal for Reds! 1–0 to Reds.')
+    expect(liveLine(ev({sure: false}), o('radio'))).toBe('A goal for Reds!')
+    expect(liveLine(ev({scorer: 'G', sure: false}), o('radio'))).toBe('Goal by G!')
+    expect(liveLine(ev({kind: 'against', us: 0, them: 1, sure: false}), o('radio'))).toBe('Blues have scored. The ground goes quiet.')
+    for (const way of ['radio', 'seen', 'heard', 'tv', 'work', 'late'] as const) for (const e of [ev({}), ev({scorer: 'G', minute: 5}), ev({kind: 'against', sure: false}), ev({kind: 'half', sure: false}), ev({kind: 'end', us: 2, them: 1})])
+      expect(liveLine(e, o(way)), `${way}/${e.kind}`).not.toMatch(/\{|\}|\[|\]|undefined|null/)
+  })
+  it('never lets a goal against carry a name or a minute, and the heard way never names anybody', () => {
+    expect(liveLine(ev({kind: 'against', scorer: 'X', minute: 9, sure: false} as never), o('radio'))).not.toMatch(/X|9/)
+    expect(liveLine(ev({scorer: 'Gili', minute: 5}), o('heard'))).not.toContain('Gili')
+  })
+  it('half-time gives a score only when sure, and the whistle always does', () => {
+    expect(liveLine(ev({kind: 'half', sure: false}), o('seen'))).not.toMatch(/\d/); expect(liveLine(ev({kind: 'half', sure: true}), o('seen'))).toContain('1–0')
+    expect(liveLine(ev({kind: 'end', us: 2, them: 1}), o('seen'))).toContain('2–1')
+  })
+  it('fill drops a bracket when a placeholder is empty, and capitalises', () => { expect(fill('a [b {x}] c', {x: null})).toBe('A c'); expect(fill('a [b {x}]', {x: '1'})).toBe('A b 1') })
+})

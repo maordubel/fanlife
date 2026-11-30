@@ -12,6 +12,7 @@
  */
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
 import type {ArchiveRef, Line, LiveDef} from '@/lib/life/universal/types'
+import {goalPlan} from '@/lib/life/hood/liveMatch'
 import s from './season.module.css'
 
 type Copy = Record<string, string>
@@ -27,10 +28,7 @@ export function MatchLive({anchor, def, nameOf, heroize, reduced, cue, celebrate
   reduced: boolean; cue: (n: string) => void; celebrate: () => void; onDone: (r: LiveResult) => void; copy: Copy; locale: string
 }) {
   const m = anchor.match ?? null
-  const ours = m ? (m.us === 'home' ? m.homeGoals : m.awayGoals) : 0, theirs = m ? (m.us === 'home' ? m.awayGoals : m.homeGoals) : 0
-  const scorers = useMemo(() => m?.detail?.scorers ?? [], [m])
-  /** a clock only when every goal of the night has a recorded minute: the club's own, and none against */
-  const clocked = !!m && theirs === 0 && ours > 0 && scorers.length === ours && scorers.every(x => x.minute !== null)
+  const {ours, theirs, scorers, clocked} = useMemo(() => goalPlan(m), [m])
   const plan = useMemo<Ev[]>(() => {
     const ev: Ev[] = []
     const talk = (lines: Line[], from: number, to: number) => lines.forEach((l, i) => ev.push({at: from + (to - from) * ((i + 1) / (lines.length + 1)), kind: 'talk', line: l}))

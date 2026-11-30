@@ -1,7 +1,7 @@
 import {describe, expect, it} from 'vitest'
 import {FILM_KID, filmCues, filmFrame, filmLength, filmNightOf, type FilmWorld} from '@/lib/life/hood/film'
 import {hoodWord} from '@/lib/life/hood/words'
-import {GOAL_AFTER, LATE_AFTER, RADIO_FROM, fixtureOf, goalDue, goalFlag, isLate, knewHow, onShift, ourGoals, radioTonight, toldBy, tonightOf, tvTonight, workTonight} from '@/lib/life/hood/matchday'
+import {LATE_AFTER, goalsOf, RADIO_FROM, fixtureOf, goalDue, goalFlag, isLate, knewHow, onShift, ourGoals, radioTonight, toldBy, tonightOf, tvTonight, workTonight} from '@/lib/life/hood/matchday'
 import {hoodLevel} from '@/lib/life/hood/level'
 import {MISSIONS, missionById} from '@/lib/life/hood/story'
 import {barrierSpot, endsInside, toHoodJob} from '@/lib/life/hood/story/job'
@@ -18,8 +18,10 @@ const frames = (w: FilmWorld) => { const out = []; let shot = -1; for (let t = 0
 
 describe('LIFE · tonight, and whether a goal is due (lib/life/hood/matchday.ts)', () => {
   it('late and the kiosk\'s set: counted from the gold hour, only on a night with a goal of ours he has not lived; the card says how he knew', () => {
-    const nights = {'the-end': night('home', 2, 0), nil: night('home', 0, 1)}, o = {open: 'the-end', day: 6, clock: RADIO_FROM + LATE_AFTER, nights, flags: {}}
-    expect(isLate(o)?.of).toBe('the-end'); expect(isLate({...o, clock: RADIO_FROM + LATE_AFTER - 1})).toBeNull(); expect(isLate({...o, open: 'nil'})).toBeNull()
+    const nights = {'the-end': night('home', 2, 0), nil: night('home', 0, 1), dull: night('home', 0, 0)}, o = {open: 'the-end', day: 6, clock: RADIO_FROM + LATE_AFTER, nights, flags: {}}
+    expect(isLate(o)?.of).toBe('the-end'); expect(isLate({...o, clock: RADIO_FROM + LATE_AFTER - 1})).toBeNull()
+    // a night we only conceded in is lived too (the goals against are events): nothing is late only on a night with no goal at all
+    expect(isLate({...o, open: 'nil'})?.of).toBe('nil'); expect(isLate({...o, open: 'dull'})).toBeNull()
     expect(isLate({...o, flags: {[goalFlag('the-end')]: 'radio'}})).toBeNull()
     expect(tvTonight({...o, clock: RADIO_FROM, kicked: false})?.of).toBe('the-end'); expect(tvTonight({...o, clock: RADIO_FROM - 1, kicked: false})).toBeNull()
     expect(tvTonight({...o, kicked: true})).toBeNull(); expect(tvTonight({...o, day: 3, kicked: false})).toBeNull()
@@ -31,7 +33,7 @@ describe('LIFE · tonight, and whether a goal is due (lib/life/hood/matchday.ts)
     const nights = {'the-end': night('home', 2, 0)}, o = {plan: 'kiosk-shift/behind-the-counter', open: 'the-end', day: 6, clock: RADIO_FROM + 10, nights, flags: {}}
     expect(onShift('the-week/x')).toBe(true); expect(onShift('the-wall/listen')).toBe(false); expect(onShift(null)).toBe(false)
     expect(workTonight(o)?.of).toBe('the-end'); expect(workTonight({...o, plan: 'the-wall/listen'})).toBeNull(); expect(workTonight({...o, plan: null})).toBeNull()
-    expect(workTonight({...o, clock: 9 * 60})).toBeNull(); expect(workTonight({...o, day: 2})).toBeNull(); expect(workTonight({...o, flags: {[goalFlag('the-end')]: 'radio'}})).toBeNull()
+    expect(workTonight({...o, clock: 9 * 60})).toBeNull(); expect(workTonight({...o, day: 2})).toBeNull(); expect(workTonight({...o, flags: {[goalFlag('the-end')]: 'radio'}})?.of).toBe('the-end')   // the match is on all evening: the counter keeps telling it
     expect(knewHow({[goalFlag('m')]: 'work'}, 'm')).toBe('work')
     for (const k of ['hood.work.title', 'hood.work.sub', 'hood.knew.work']) expect(hoodWord(k), k).not.toBe(k)
   })
@@ -46,13 +48,14 @@ describe('LIFE · tonight, and whether a goal is due (lib/life/hood/matchday.ts)
     for (const k of ['hood.told.title', 'hood.told.sub']) expect(hoodWord(k), k).not.toBe(k)
   })
   it('the radio at home carries the night only on a matchday evening, and a goal heard there is lived', () => {
-    const nights = {'the-end': night('home', 2, 0), 'nil': night('home', 0, 1)}
+    const nights = {'the-end': night('home', 2, 0), 'nil': night('home', 0, 1), dull: night('home', 0, 0)}
     const o = {open: 'the-end', day: 6, clock: RADIO_FROM + 30, nights, flags: {}}
     expect(radioTonight(o).kind).toBe('goal')
     expect(radioTonight({...o, clock: 10 * 60}).kind).toBe('off')
     expect(radioTonight({...o, day: 2}).kind).toBe('off')
     expect(radioTonight({...o, open: 'personal'}).kind).toBe('off')
-    expect(radioTonight({...o, open: 'nil'}).kind).toBe('on')
+    expect(radioTonight({...o, open: 'nil'}).kind).toBe('goal')   // a night with a goal against is lived too
+    expect(radioTonight({...o, open: 'dull'}).kind).toBe('on')
     expect(radioTonight({...o, flags: {[goalFlag('the-end')]: 'radio'}}).kind).toBe('on')
     expect(goalDue({...o, flags: {[goalFlag('the-end')]: 'radio'}})).toBeNull()
     expect(fixtureOf(nights['the-end'])).toBe('A v B')
@@ -74,8 +77,8 @@ describe('LIFE · tonight, and whether a goal is due (lib/life/hood/matchday.ts)
     const nights = {'the-end': night('home', 1, 0), 'the-road': night('away', 2, 0)}
     expect(goalDue({open: 'the-end', day: 6, nights, flags: {}})?.of).toBe('the-end')
     expect(goalDue({open: 'the-end', day: 6, nights, flags: {[goalFlag('the-end')]: 'heard'}})).toBeNull()
-    expect(goalDue({open: 'the-road', day: 6, nights, flags: {}})).toBeNull()   // nil for us that night: no goal of ours is shown
-    expect(GOAL_AFTER).toBeGreaterThan(10)
+    expect(goalDue({open: 'the-road', day: 6, nights, flags: {}})?.of).toBe('the-road')   // nil for us, two against: still a night to live, goal by goal
+    expect(goalsOf(night('home', 0, 0))).toBe(0); expect(goalDue({open: 'z', day: 6, nights: {z: night('home', 0, 0)}, flags: {}})).toBeNull()
   })
 })
 
