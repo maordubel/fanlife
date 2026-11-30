@@ -246,3 +246,6 @@ export function playBot(ask: GlassAsk, careless = false, ctx: GlassCtx = {}, dt 
   }
   return g.result ?? glassLeave(g)
 }
+
+/** what a key does on a glass: a number picks, nothing else. Escape is the game's pause and never leaves a glass (leaving is its own button: a way left is recorded as partly done) */
+export const glassKey = (code: string, picks: number): {pick: number} | null => { const m = /^Digit([1-9])$/.exec(code), i = m ? Number(m[1]) - 1 : -1; return i >= 0 && i < picks ? {pick: i} : null }

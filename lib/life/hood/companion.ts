@@ -18,6 +18,8 @@ type P = {x: number; z: number}
 export type Companion = {x: number; z: number; heading: number; speed: number; /** the way he went, oldest first */ trail: P[]; /** his own walking speed, as seen */ vWalk: number; /** where he was a step ago */ mx: number | null; mz: number}
 
 export const companionStart = (at: P): Companion => ({x: at.x, z: at.z, heading: Math.PI, speed: 0, trail: [], vWalk: 0, mx: null, mz: 0})
+/** where the one who walks with him sets off from: their own spot when he is beside them (the walk starts at their door), else at his shoulder (a walk taken up again after a reload is never lost on its first step) */
+export const paceFrom = (who: P | null | undefined, me: P, near: number): P => (who && Math.hypot(who.x - me.x, who.z - me.z) <= near ? {x: who.x, z: who.z} : {x: me.x + COMPANION.side, z: me.z})
 /** how far apart they are, past the step they keep between them */
 export const companionGap = (c: Companion, me: P): number => Math.max(0, Math.hypot(me.x - c.x, me.z - c.z) - COMPANION.side)
 /** their speed: a share of his own walk */
@@ -27,8 +29,10 @@ export const companionSpeed = (c: Companion, who: PaceWho): number => (c.vWalk |
 export function companionStep(c: Companion, dt: number, me: P & {sprinting: boolean}, who: PaceWho, halted = false): Companion {
   const moved = c.mx === null ? 0 : Math.hypot(me.x - c.mx, me.z - c.mz), v = dt > 0 ? moved / dt : 0
   const vWalk = !me.sprinting && v < 12 ? Math.max(c.vWalk, v) : c.vWalk
-  const trail = c.trail.slice(), last = trail[trail.length - 1] ?? c
-  if (Math.hypot(me.x - last.x, me.z - last.z) >= COMPANION.crumb) { trail.push({x: me.x, z: me.z}); if (trail.length > COMPANION.cap) trail.shift() }
+  const last = c.trail[c.trail.length - 1] ?? c, crumb = Math.hypot(me.x - last.x, me.z - last.z) >= COMPANION.crumb
+  // (the trail is copied only on a step that adds a crumb or eats one: standing lost, it is the same array)
+  const trail = crumb || (!halted && Math.hypot(me.x - c.x, me.z - c.z) > COMPANION.side) ? c.trail.slice() : c.trail
+  if (crumb) { trail.push({x: me.x, z: me.z}); if (trail.length > COMPANION.cap) trail.shift() }
   let {x, z, heading} = c, speed = 0
   const d = Math.hypot(me.x - x, me.z - z)
   if (!halted && d > COMPANION.side) {

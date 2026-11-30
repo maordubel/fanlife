@@ -9,7 +9,7 @@
  */
 import {forwardRef, useEffect} from 'react'
 import css from './hood.module.css'
-import {glassWords, type GlassView} from '@/lib/life/hood/playGlass'
+import {glassWords, type GlassView, glassKey} from '@/lib/life/hood/playGlass'
 import {SEATS} from '@/lib/life/hood/trip'
 
 type Props = {
@@ -25,15 +25,14 @@ type Props = {
 
 export const PlayGlass = forwardRef<HTMLDivElement, Props>(function PlayGlass({w, view, onPress, onHold, onPick, onLeave}, ref) {
   const k = glassWords(view), picks = view.trip ? (view.trip.way === null ? view.trip.ways.length : SEATS.length) : 0
-  // a choice is also a number key, and Escape leaves it (a walk is never left: it ends where they arrive)
+  // a choice is also a number key. Escape is the game's pause, never the glass's way out: leaving is the button below
   useEffect(() => {
     const down = (e: KeyboardEvent) => {
-      if (picks && /^Digit[1-9]$/.test(e.code)) { const i = Number(e.code.slice(5)) - 1; if (i < picks) { e.preventDefault(); onPick(i) } }
-      if (e.code === 'Escape' && view.skill !== 'pace') { e.preventDefault(); onLeave() }
+      const k = glassKey(e.code, picks); if (k) { e.preventDefault(); onPick(k.pick) }
     }
     window.addEventListener('keydown', down)
     return () => window.removeEventListener('keydown', down)
-  }, [picks, view.skill, onPick, onLeave])
+  }, [picks, onPick])
   const hold = view.skill === 'hold'
   return (
     <div ref={ref} className={css.lgPlay} role="group" aria-label={w(k.title)} data-life="hood-play" data-skill={view.skill} data-state={view.state} data-ok="true">

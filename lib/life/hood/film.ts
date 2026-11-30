@@ -373,6 +373,20 @@ export const bridgeForAge = (from: number, to: number, hasScarf: boolean): Bridg
 export const bridgeForDay = (prev: number, now: number, paper: boolean): BridgeId | null => now === prev ? null : now === 6 ? 'matchday-morning' : prev === 6 && paper ? 'morning-after' : null
 /** the walk home after a night LIVED TO THE WHISTLE; null until then (the picture of the walk is itself the result) */
 export const walkHomeOf = (o: {lived: boolean; ours: number; theirs: number}): BridgeId | null => !o.lived ? null : o.ours > o.theirs ? 'walk-home-won' : o.ours < o.theirs ? 'walk-home-lost' : 'walk-home-drew'
+/** a bridge asked for and waiting: which, the ages of an age jump, and when it may play */
+export type BridgeAsk = {id: BridgeId; ages?: {from: number; to: number} | undefined; /** only this far from where it was asked */ from?: {x: number; z: number}; far?: number; /** only in the open street (not in the ground, not in his room) */ out?: boolean; /** the last day it may still play on (`dayIndex`); after it, it is dropped unplayed */ until?: number}
+export const dayIndex = (week: number, day: number): number => week * 7 + day
+/** a bridge OF a morning: it plays in his own room in the morning light, or not at all */
+export const isMorningBridge = (id: BridgeId): boolean => id === 'matchday-morning' || id === 'morning-after'
+/** the bridges still worth playing on this day (the day turning does not by itself drop one: a walk home asked at full time outlives the story's turn of the day) */
+export const bridgesAlive = (q: readonly BridgeAsk[], today: number): BridgeAsk[] => q.filter(b => b.until === undefined || today <= b.until)
+/** where he is and what the street is doing, for the queue */
+export type BridgeHere = {x: number; z: number; inGround: boolean; inRoom: boolean; /** dawn or morning */ morning: boolean; /** his hands are busy (a glass that is not a walk, a game on the court, a song he leads) */ busy: boolean; /** seconds of street since the last film ended */ since: number}
+/** a bridge never follows a film at once */
+export const BRIDGE_GAP = 20
+/** the first bridge of the queue that may play here and now, or -1 */
+export const bridgeDue = (q: readonly BridgeAsk[], h: BridgeHere): number => h.busy || h.since < BRIDGE_GAP ? -1 : q.findIndex(b =>
+  (isMorningBridge(b.id) ? h.inRoom && h.morning : !b.out || (!h.inGround && !h.inRoom)) && (!b.from || Math.hypot(h.x - b.from.x, h.z - b.from.z) >= (b.far ?? 0)))
 /** the decade a bill on the wall is of */
 export const decadeOf = (year: number): number => Math.floor(year / 10) * 10
 

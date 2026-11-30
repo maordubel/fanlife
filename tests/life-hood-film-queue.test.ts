@@ -1,0 +1,63 @@
+import {describe, expect, it} from 'vitest'
+import {readFileSync} from 'node:fs'
+import {BRIDGE_GAP, bridgeDue, bridgesAlive, dayIndex, isMorningBridge, type BridgeAsk, type BridgeHere} from '@/lib/life/hood/film'
+import {COMPANION, companionStart, companionStep, paceFrom} from '@/lib/life/hood/companion'
+import {PACE} from '@/lib/life/hood/pace'
+import {glassKey} from '@/lib/life/hood/playGlass'
+
+const HERE: BridgeHere = {x: 0, z: 0, inGround: false, inRoom: false, morning: false, busy: false, since: 999}
+const host = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8')
+
+describe('LIFE · QA round, 30.11.2026: the bridge queue, the glass and the one who walks with him', () => {
+  it('the walk home outlives the story turning the day at full time, and is dropped a day later', () => {
+    // asked on matchday (day 6) of week 3; `afterward()` turns the day to day 0 of week 4 in the same call
+    const q: BridgeAsk[] = [{id: 'walk-home-won', out: true, until: dayIndex(3, 6) + 1}]
+    expect(bridgesAlive(q, dayIndex(4, 0))).toHaveLength(1)
+    expect(bridgesAlive(q, dayIndex(4, 1))).toHaveLength(0)
+    // an age jump has no last day; a morning's bridge has only its own
+    expect(bridgesAlive([{id: 'age-jump'}, {id: 'morning-after', until: dayIndex(4, 0)}], dayIndex(4, 1)).map(b => b.id)).toEqual(['age-jump'])
+    expect(host).not.toMatch(/filter\(q => !q\.id\.startsWith\('walk-home'\)\)/)
+  })
+  it('a morning\'s bridge plays in his room in the morning, or waits and is never played elsewhere', () => {
+    expect(isMorningBridge('morning-after')).toBe(true); expect(isMorningBridge('matchday-morning')).toBe(true); expect(isMorningBridge('age-jump')).toBe(false)
+    for (const id of ['morning-after', 'matchday-morning'] as const) { const q: BridgeAsk[] = [{id}]
+      expect(bridgeDue(q, {...HERE, inGround: true}), 'in the stand at night').toBe(-1)
+      expect(bridgeDue(q, HERE), 'in the street at dusk').toBe(-1)
+      expect(bridgeDue(q, {...HERE, inRoom: true}), 'in his room at night').toBe(-1)
+      expect(bridgeDue(q, {...HERE, morning: true}), 'in the street in the morning').toBe(-1)
+      expect(bridgeDue(q, {...HERE, inRoom: true, morning: true})).toBe(0) }
+  })
+  it('a street bridge waits for the open street, for its distance, for free hands and for a gap after the last film', () => {
+    const q: BridgeAsk[] = [{id: 'walk-home-lost', out: true}]
+    expect(bridgeDue(q, {...HERE, inGround: true})).toBe(-1); expect(bridgeDue(q, {...HERE, inRoom: true})).toBe(-1); expect(bridgeDue(q, HERE)).toBe(0)
+    expect(bridgeDue(q, {...HERE, busy: true})).toBe(-1); expect(bridgeDue(q, {...HERE, since: BRIDGE_GAP - 1})).toBe(-1)
+    const far: BridgeAsk[] = [{id: 'shirt-in-street', out: true, from: {x: 0, z: 0}, far: 9}, {id: 'age-jump', out: true}]
+    expect(bridgeDue(far, HERE)).toBe(1); expect(bridgeDue(far, {...HERE, x: 9.5})).toBe(0)
+  })
+  it('Escape never leaves a glass: a number picks, and nothing else is the glass\'s key', () => {
+    expect(glassKey('Escape', 3)).toBeNull(); expect(glassKey('Escape', 0)).toBeNull()
+    expect(glassKey('Digit2', 3)).toEqual({pick: 1}); expect(glassKey('Digit4', 3)).toBeNull(); expect(glassKey('Digit1', 0)).toBeNull(); expect(glassKey('Space', 3)).toBeNull()
+    const glass = readFileSync('components/clubs/life/hood/PlayGlass.tsx', 'utf8')
+    expect(glass).not.toMatch(/'Escape'/); expect(glass).toMatch(/data-life="hood-play-leave" onClick=\{onLeave\}/)
+  })
+  it('a walk taken up again far from their door starts at his shoulder, not at their home', () => {
+    const me = {x: 60, z: -40}, dad = {x: 2, z: 3}
+    const beside = paceFrom(dad, me, PACE.far)
+    expect(Math.hypot(beside.x - me.x, beside.z - me.z)).toBeLessThan(PACE.near); expect(Math.hypot(beside.x - me.x, beside.z - me.z)).toBeLessThan(PACE.lost)
+    expect(paceFrom(dad, {x: 3, z: 4}, PACE.far)).toEqual(dad)
+    expect(paceFrom(undefined, me, PACE.far)).toEqual(beside)
+  })
+  it('the companion\'s trail is the same array while they stand lost and he has not moved a crumb', () => {
+    let c = companionStart({x: 0, z: 0})
+    c = companionStep(c, 1 / 60, {x: 5, z: 0, sprinting: false}, 'dad', true)
+    const again = companionStep(c, 1 / 60, {x: 5 + COMPANION.crumb / 4, z: 0, sprinting: false}, 'dad', true)
+    expect(again.trail).toBe(c.trail)
+    expect(companionStep(again, 1 / 60, {x: 5 + COMPANION.crumb * 2, z: 0, sprinting: false}, 'dad', true).trail).not.toBe(again.trail)
+  })
+  it('the host keeps the small promises: the still card is left by its screen, a held key is one press, the hold is dropped with the screen', () => {
+    expect(host).toMatch(/if \(!filmRef\.current && shellRef\.current\.screen !== 'film'\) return/)
+    expect(host).toMatch(/if \(!e\.repeat\) act\.current = true/)
+    expect(host).toMatch(/act\.current = false; pgHold\.current = false;/)
+    expect(host).toMatch(/'bridge:dial'/); expect(host).toMatch(/'bridge:gate'/)
+  })
+})
