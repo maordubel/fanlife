@@ -52,7 +52,7 @@ export const BILL = {
   /** nothing nearer than this (metres along the wall) to a side street's axis, a door, the school, the kiosk or a person */
   cross: 8.5, fixture: 3.5, court: 3,
   /** the kerb line trees and posts stand on: a bill is never within this much (plus the thing's own radius) of one, along the street */
-  post: 0.5, view: 1.2,
+  post: 0.5, view: 1.2, /** a blocker needs this radius to count as tall */ tall: 1.3,
   /** a front must be this wide for its party wall to take paper (its marble door and shop sit within a quarter of the width of its middle) */
   minFront: 7,
 } as const
@@ -75,8 +75,9 @@ function stream(a: number) { return () => { a |= 0; a = a + 1_831_565_813 | 0; l
  */
 export function billSpots(level: BillLevel, o: {fronts?: readonly BillFront[]; blockers?: readonly {x: number; z: number; r: number}[]; seed?: number; lite?: boolean} = {}): BillSpot[] {
   const cap = o.lite ? BILL.lite : BILL.max, r = stream((o.seed ?? 0) ^ level.seed ^ 5368103), hood = level.hood
-  const wall = level.walk - 0.07, zTop = level.bounds.z1 + 14, zEnd = level.goal.z + 12
-  const block = [...lampPosts(level), ...(o.blockers ?? [])].filter(b => Math.abs(b.x) > level.half)
+  const wall = level.walk - 0.1, zTop = level.bounds.z1 + 14, zEnd = level.goal.z + 12
+  // (only what stands tall enough to hide a bill: trees, stops, posts. The low claims of the street (mopeds r 0.45, bins 0.6, benches 1.1) are all along an Athens kerb and would leave no wall free)
+  const block = [...lampPosts(level), ...(o.blockers ?? []).filter(b => b.r >= BILL.tall)].filter(b => Math.abs(b.x) > level.half)
   const fix = hood ? [hood.door, hood.school, hood.kiosk, ...hood.people] : []
   const flat = hood?.home ? [hood.home.rooms.room.z0 - 0.6, hood.home.rooms.kitchen.z1 + 0.6] as const : null
   /** is the wall at (side, z) a place paper may hang, for a bill `w` wide */

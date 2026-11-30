@@ -28,6 +28,8 @@ export type Boards = {
   /** the town and the year he is living: its script and its decade's paper */
   paper(o: {town: LifeTown; year: number | null}): void
   readonly count: number
+  /** QA probe: spots laid, instances drawn, atlas cells filled, and the first three spots */
+  probe(): {spots: number; drawn: number; filled: number; first: {x: number; y: number; z: number; face: string; kind: string}[]}
   dispose(): void
 }
 
@@ -39,7 +41,7 @@ export function dressBoards(o: {scene: THREE.Scene; level: Level; lite: boolean;
   const g = cv.getContext('2d')!
   const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = lite ? 2 : 4; tex.generateMipmaps = true; tex.minFilter = THREE.LinearMipmapLinearFilter
   const geo = new THREE.PlaneGeometry(1, 1), cellAttr = new THREE.InstancedBufferAttribute(new Float32Array(max * 2), 2); cellAttr.setUsage(THREE.DynamicDrawUsage); geo.setAttribute('aCell', cellAttr)
-  const mat = new THREE.MeshStandardMaterial({map: tex, roughness: 0.92, metalness: 0, emissive: '#ffffff', emissiveIntensity: 0.42, alphaTest: 0.45})
+  const mat = new THREE.MeshStandardMaterial({map: tex, roughness: 0.92, metalness: 0, emissive: '#ffffff', emissiveIntensity: 0.42, alphaTest: 0.45, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2})
   const uAtlas = {value: new THREE.Vector4(CW / AW, CH / AH, 0, 0)}
   mat.onBeforeCompile = sh => {
     sh.uniforms.uAtlas = uAtlas
@@ -109,6 +111,7 @@ export function dressBoards(o: {scene: THREE.Scene; level: Level; lite: boolean;
     blockers(l) { blockers = l; lay() },
     paper(p) { town = p.town; year = p.year; lay() },
     get count() { return mesh.count },
+    probe: () => ({spots: spots.length, drawn: mesh.count, filled: painted.size + clubDone.size - failed.size, first: spots.slice(0, 3).map(s => ({x: s.x, y: s.y, z: s.z, face: `${s.nx},${s.nz}`, kind: s.kind}))}),
     dispose() { gone = true; if (raf && typeof cancelAnimationFrame !== 'undefined') cancelAnimationFrame(raf); scene.remove(mesh); geo.dispose(); mat.dispose(); tex.dispose(); mesh.dispose() },
   }
 }

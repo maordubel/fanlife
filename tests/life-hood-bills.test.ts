@@ -45,6 +45,10 @@ describe('LIFE · where the street\'s paper hangs (billSpots)', () => {
     const k = spots.filter(b => b.kind === 'kiosk'); expect(k.length).toBe(2); expect(k.map(b => b.nz).sort()).toEqual([-1, 1])
     expect(spots.slice(-2).every(b => b.kind === 'kiosk')).toBe(true)
   })
+  it('low claims (mopeds, bins) do not hide a wall; trees do', () => {
+    const low = [-1, 1].flatMap(s => { const a: {x: number; z: number; r: number}[] = []; for (let z = 30; z > -320; z -= 2.2) a.push({x: s * 7.95, z, r: 0.45}); return a })
+    expect(billSpots(level, {fronts, blockers: [...trees, ...low]})).toEqual(spots)
+  })
   it('without fronts only the kiosk is papered', () => { expect(billSpots(level).every(b => b.kind === 'kiosk')).toBe(true) })
 })
 
