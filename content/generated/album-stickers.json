@@ -6275,19 +6275,11 @@
    "person_id": "pl_5d103a1046",
    "name": "Claudio Caniggia",
    "code": "ATA–10",
-   "status": "photo",
+   "status": "silhouette",
    "portrait": null,
-   "frame": "club",
+   "frame": null,
    "qid": "Q270890",
-   "source": {
-    "file": "Caniggia verona.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Caniggia_verona.jpg",
-    "author": "Unknown authorUnknown author",
-    "license": "Public domain",
-    "licenseUrl": "",
-    "date": "1988",
-    "via": "commons"
-   },
+   "source": null,
    "traits": null,
    "file": "/album/stickers/atalanta/10.webp"
   },
@@ -8161,15 +8153,11 @@
    "person_id": "pl_b4d62816ed",
    "name": "Stewart Kerr",
    "code": "CEL–28",
-   "status": "photo",
-   "portrait": "card",
-   "frame": "club",
+   "status": "silhouette",
+   "portrait": null,
+   "frame": null,
    "qid": "Q10514234",
-   "source": {
-    "file": "Stewart Kerr Section: Celtic Squad 1999-2000 No. 17 / Celtic FC 1999-2000 (Panini)",
-    "via": "card",
-    "image": "cards/981094877b2d37a9e88496e3.jpg"
-   },
+   "source": null,
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -8201,15 +8189,11 @@
    "person_id": "pl_4b502853a9",
    "name": "David Marshall",
    "code": "CEL–30",
-   "status": "photo",
-   "portrait": "card",
-   "frame": "club",
+   "status": "silhouette",
+   "portrait": null,
+   "frame": null,
    "qid": "Q947204",
-   "source": {
-    "file": "David Marshall Section: Scotland No. 435 / UEFA Euro 2020. Pearl Edition (Panini)",
-    "via": "card",
-    "image": "cards/d2fda1e4e0b3cf36d09653e2.jpg"
-   },
+   "source": null,
    "traits": null,
    "file": "/album/stickers/celtic/30.webp"
   },
@@ -13479,19 +13463,11 @@
    "person_id": "pl_bf54e39730",
    "name": "Diaa Sabia",
    "code": "MHA–36",
-   "status": "photo",
+   "status": "silhouette",
    "portrait": null,
-   "frame": "club",
+   "frame": null,
    "qid": "Q15229440",
-   "source": {
-    "file": "Dia Saba SAM 2225-18.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Dia_Saba_SAM_2225-18.jpg",
-    "author": "Adir Benyamini",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "date": "2018-01-13",
-    "via": "commons"
-   },
+   "source": null,
    "traits": null,
    "file": "/album/stickers/maccabi-haifa/36.webp"
   },
@@ -14013,19 +13989,11 @@
    "person_id": "pl_f9ccf6e6f0",
    "name": "Nikos Anastopoulos",
    "code": "OLY–13",
-   "status": "photo",
+   "status": "silhouette",
    "portrait": null,
-   "frame": "club",
+   "frame": null,
    "qid": "Q262619",
-   "source": {
-    "file": "Nikos Anastopoulos (1987).jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Nikos_Anastopoulos_(1987).jpg",
-    "author": "Bart Molendijk / Anefo",
-    "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "date": "1987-03-24",
-    "via": "commons"
-   },
+   "source": null,
    "traits": null,
    "file": "/album/stickers/olympiacos/13.webp"
   },
@@ -14033,19 +14001,11 @@
    "person_id": "pl_3c13f31050",
    "name": "Tasos Mitropoulos",
    "code": "OLY–14",
-   "status": "photo",
+   "status": "silhouette",
    "portrait": null,
-   "frame": "club",
+   "frame": null,
    "qid": "Q2712151",
-   "source": {
-    "file": "EK-kwalificatiewedstrijd Nederland tegen Griekenland a.s. woensdag Mitropoulos , Bestanddeelnr 933-9324.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:EK-kwalificatiewedstrijd_Nederland_tegen_Griekenland_a.s._woensdag_Mitropoulos_,_Bestanddeelnr_933-9324.jpg",
-    "author": "Bart Molendijk / Anefo",
-    "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "date": "1987-03-24",
-    "via": "commons"
-   },
+   "source": null,
    "traits": null,
    "file": "/album/stickers/olympiacos/14.webp"
   },
@@ -14862,9 +14822,9 @@
    "frame": "club",
    "qid": "Q312534",
    "source": {
-    "file": "Kostas Mitroglou Section: Olympiacos FC No. PK-16 / Donruss Soccer 2015 (Panini) + variations",
+    "file": "Kostas Mitroglou Section: Football Manager cut-out face (sortitoutsi megapack, FM id 35006608)",
     "via": "card",
-    "image": "cards/f1b0bf85c0f412cdc2f6f2e9.jpg"
+    "image": "cards/fm35006608.png"
    },
    "traits": null,
    "file": "/album/stickers/olympiacos/27.webp"
@@ -14878,9 +14838,9 @@
    "frame": "club",
    "qid": "Q448099",
    "source": {
-    "file": "Predrag Djordjevic Section: Football Manager cut-out face (sortitoutsi megapack, FM id 114657)",
+    "file": "Predrag Djordjevic Section: Olympiacos CFP No. 272 / UEFA Champions League 2007-2008 (Panini)",
     "via": "card",
-    "image": "cards/fm114657.png"
+    "image": "cards/660e79aa879f07d7616b62cc.jpg"
    },
    "traits": {
     "skin": "#D7A57E",
@@ -14902,9 +14862,9 @@
    "frame": "club",
    "qid": "Q201776",
    "source": {
-    "file": "Vasilis Torosidis Section: Football Manager cut-out face (sortitoutsi megapack, FM id 688241)",
+    "file": "Vasilis Torosidis Section: Bologna No. 70 / Calciatori 2017-2018 (Panini)",
     "via": "card",
-    "image": "cards/fm688241.png"
+    "image": "cards/47c996299b9f545a6ec026dc.jpg"
    },
    "traits": null,
    "file": "/album/stickers/olympiacos/29.webp"
@@ -14918,9 +14878,9 @@
    "frame": "club",
    "qid": "Q313822",
    "source": {
-    "file": "Kostas Fortounis Section: Football Manager cut-out face (sortitoutsi megapack, FM id 36042095)",
+    "file": "Kostas Fortounis Section: Olympiacos FC No. LE-KF / FIFA 365: 2023-2024. Adrenalyn XL (Panini)",
     "via": "card",
-    "image": "cards/fm36042095.png"
+    "image": "cards/87bd7a3e3bcf61b0ff8d76f7.jpg"
    },
    "traits": null,
    "file": "/album/stickers/olympiacos/30.webp"
@@ -14934,9 +14894,9 @@
    "frame": "club",
    "qid": "Q1919",
    "source": {
-    "file": "Mathieu Valbuena Section: Football Manager cut-out face (sortitoutsi megapack, FM id 8430055)",
+    "file": "Mathieu Valbuena Section: Olympiacos FC No. 273 / FIFA 365: 2022-2023. Adrenalyn XL (Panini)",
     "via": "card",
-    "image": "cards/fm8430055.png"
+    "image": "cards/a28511c625df2e7ac8b7302d.jpg"
    },
    "traits": null,
    "file": "/album/stickers/olympiacos/31.webp"
@@ -14950,9 +14910,9 @@
    "frame": "club",
    "qid": "Q30122316",
    "source": {
-    "file": "Mady Camara Section: Football Manager cut-out face (sortitoutsi megapack, FM id 89058721)",
+    "file": "Mady Camara Section: Olympiacos FC No. 130 / FIFA 365: 2021-2022. Adrenalyn XL (Panini)",
     "via": "card",
-    "image": "cards/fm89058721.png"
+    "image": "cards/d00c3f15b84dcabda41e3f9c.jpg"
    },
    "traits": {
     "skin": "#D7A57E",
@@ -14974,9 +14934,9 @@
    "frame": "club",
    "qid": "Q456482",
    "source": {
-    "file": "Youssef El Arabi Section: Football Manager cut-out face (sortitoutsi megapack, FM id 29023774)",
+    "file": "Youssef El Arabi Section: Olympiacos FC No. LE-YEA / FIFA 365: 2023-2024. Adrenalyn XL (Panini)",
     "via": "card",
-    "image": "cards/fm29023774.png"
+    "image": "cards/4a765103c82334b3aeb0f232.jpg"
    },
    "traits": null,
    "file": "/album/stickers/olympiacos/33.webp"
@@ -14990,9 +14950,9 @@
    "frame": "club",
    "qid": "Q5218462",
    "source": {
-    "file": "Daniel Podence Section: Football Manager cut-out face (sortitoutsi megapack, FM id 55063406)",
+    "file": "Daniel Podence Section: Wolverhampton Wanderers No. 366 / English Premier League 2023-2024. Adrenalyn XL (Panini)",
     "via": "card",
-    "image": "cards/fm55063406.png"
+    "image": "cards/92a386a811b664f254bdb9d3.jpg"
    },
    "traits": {
     "skin": "#D7A57E",
@@ -15014,305 +14974,27 @@
    "frame": "club",
    "qid": "Q25350200",
    "source": {
-    "file": "Georgios Masouras Section: Football Manager cut-out face (sortitoutsi megapack, FM id 36095783)",
+    "file": "Georgios Masouras Section: Olympiacos FC No. 218 / FIFA 365 2025 (Panini)",
     "via": "card",
-    "image": "cards/fm36095783.png"
+    "image": "cards/c8f3900d05d57715a7e5debd.jpg"
    },
    "traits": null,
    "file": "/album/stickers/olympiacos/35.webp"
   },
   "olympiacos:36": {
-   "person_id": "pl_1526b220db",
+   "person_id": "pl_4444838214",
    "name": "Ayoub El Kaabi",
    "code": "OLY–36",
-   "status": "silhouette",
-   "portrait": null,
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q42948040",
-   "source": null,
-   "traits": {
-    "skin": "#9C6745",
-    "hair": "#6B4630",
-    "hairName": "brown",
-    "length": "bald",
-    "beard": false,
-    "moustache": false,
-    "measured": true,
-    "shape": [
-     [
-      -1.216,
-      0.0195
-     ],
-     [
-      -1.2005,
-      0.34925
-     ],
-     [
-      -1.1662499999999998,
-      0.67475
-     ],
-     [
-      -1.0964999999999998,
-      0.994
-     ],
-     [
-      -0.962,
-      1.29125
-     ],
-     [
-      -0.77075,
-      1.55125
-     ],
-     [
-      -0.5335000000000001,
-      1.773
-     ],
-     [
-      -0.27125,
-      1.94725
-     ],
-     [
-      0.02,
-      1.995
-     ],
-     [
-      0.30174999999999996,
-      1.9297499999999999
-     ],
-     [
-      0.5345,
-      1.737
-     ],
-     [
-      0.74225,
-      1.5057500000000001
-     ],
-     [
-      0.904,
-      1.23575
-     ],
-     [
-      1.0175,
-      0.94
-     ],
-     [
-      1.0747499999999999,
-      0.63225
-     ],
-     [
-      1.1015000000000001,
-      0.32175
-     ],
-     [
-      1.108,
-      0.0065
-     ],
-     [
-      -0.98,
-      -0.14225
-     ],
-     [
-      -0.83175,
-      -0.31325000000000003
-     ],
-     [
-      -0.59625,
-      -0.3735
-     ],
-     [
-      -0.35275,
-      -0.34275
-     ],
-     [
-      -0.13,
-      -0.25175000000000003
-     ],
-     [
-      0.15799999999999997,
-      -0.24125
-     ],
-     [
-      0.36624999999999996,
-      -0.32825000000000004
-     ],
-     [
-      0.59275,
-      -0.3645
-     ],
-     [
-      0.81125,
-      -0.31174999999999997
-     ],
-     [
-      0.938,
-      -0.14475
-     ],
-     [
-      0.019,
-      -0.031
-     ],
-     [
-      0.0255,
-      0.166
-     ],
-     [
-      0.033,
-      0.359
-     ],
-     [
-      0.0415,
-      0.564
-     ],
-     [
-      -0.22075,
-      0.71225
-     ],
-     [
-      -0.09825,
-      0.762
-     ],
-     [
-      0.0325,
-      0.798
-     ],
-     [
-      0.15675,
-      0.758
-     ],
-     [
-      0.27025,
-      0.70275
-     ],
-     [
-      -0.7097499999999999,
-      0.004
-     ],
-     [
-      -0.5772499999999999,
-      -0.0665
-     ],
-     [
-      -0.4215,
-      -0.07125000000000001
-     ],
-     [
-      -0.28325,
-      0.02325
-     ],
-     [
-      -0.42674999999999996,
-      0.054
-     ],
-     [
-      -0.581,
-      0.056749999999999995
-     ],
-     [
-      0.28574999999999995,
-      0.02375
-     ],
-     [
-      0.4265,
-      -0.06975
-     ],
-     [
-      0.57775,
-      -0.0675
-     ],
-     [
-      0.6992499999999999,
-      0.002
-     ],
-     [
-      0.581,
-      0.058249999999999996
-     ],
-     [
-      0.43025,
-      0.054
-     ],
-     [
-      -0.41350000000000003,
-      1.161
-     ],
-     [
-      -0.25725,
-      1.0627499999999999
-     ],
-     [
-      -0.09175,
-      1.01175
-     ],
-     [
-      0.03,
-      1.044
-     ],
-     [
-      0.14925,
-      1.00925
-     ],
-     [
-      0.29774999999999996,
-      1.05625
-     ],
-     [
-      0.4285,
-      1.153
-     ],
-     [
-      0.30200000000000005,
-      1.3207499999999999
-     ],
-     [
-      0.161,
-      1.3944999999999999
-     ],
-     [
-      0.0335,
-      1.412
-     ],
-     [
-      -0.097,
-      1.3994999999999997
-     ],
-     [
-      -0.258,
-      1.3322500000000002
-     ],
-     [
-      -0.34199999999999997,
-      1.1632500000000001
-     ],
-     [
-      -0.094,
-      1.11325
-     ],
-     [
-      0.0305,
-      1.125
-     ],
-     [
-      0.152,
-      1.11175
-     ],
-     [
-      0.358,
-      1.1557499999999998
-     ],
-     [
-      0.155,
-      1.2315
-     ],
-     [
-      0.0325,
-      1.25
-     ],
-     [
-      -0.093,
-      1.2345000000000002
-     ]
-    ]
+   "source": {
+    "file": "Ayoub El Kaabi Section: Football Manager cut-out face (sortitoutsi megapack, FM id 13197862)",
+    "via": "card",
+    "image": "cards/fm13197862.png"
    },
+   "traits": null,
    "file": "/album/stickers/olympiacos/36.webp"
   },
   "panathinaikos:1": {
@@ -17983,15 +17665,11 @@
    "person_id": "pl_52afa7b955",
    "name": "Volker Ippig",
    "code": "STP–07",
-   "status": "photo",
-   "portrait": "card",
-   "frame": "club",
+   "status": "silhouette",
+   "portrait": null,
+   "frame": null,
    "qid": "Q2531059",
-   "source": {
-    "file": "Volker Ippig Section: FC St. Pauli No. 241 / German Football Bundesliga 1990-1991 (Panini)",
-    "via": "card",
-    "image": "cards/dd6ff26f04a5e867d8bcbca5.jpg"
-   },
+   "source": null,
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -18071,15 +17749,11 @@
    "person_id": "pl_3ac666fafc",
    "name": "André Trulsen",
    "code": "STP–12",
-   "status": "photo",
-   "portrait": "card",
-   "frame": "club",
+   "status": "silhouette",
+   "portrait": null,
+   "frame": null,
    "qid": "Q523102",
-   "source": {
-    "file": "Andre Trulsen Section: FC St. Pauli No. 179 / German Football Bundesliga 2001-2002 (Panini)",
-    "via": "card",
-    "image": "cards/5d956407262eb71b73eaa5cf.jpg"
-   },
+   "source": null,
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -18127,15 +17801,11 @@
    "person_id": "pl_b3899f78ce",
    "name": "Marcus Marin",
    "code": "STP–15",
-   "status": "photo",
-   "portrait": "card",
-   "frame": "club",
+   "status": "silhouette",
+   "portrait": null,
+   "frame": null,
    "qid": "Q1894247",
-   "source": {
-    "file": "Marcus Marin Section: MSV Duisburg No. 466 / German Football Bundesliga 1996-1997 (Panini)",
-    "via": "card",
-    "image": "cards/56dcbb1aa03c0b05b4646d35.jpg"
-   },
+   "source": null,
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",

@@ -34,6 +34,7 @@ KITS = ROOT / 'content/generated/album-roster-kits.json'   # club:eid -> kit svg
 TEMPLATE = json.loads((ROOT / 'scripts/kits/studio-template.json').read_text())
 SHIRT_VB = (0, 20, 336, 298)
 COLLAR_Y = 39 * 340 / 721 + 19.5
+BLOCK = set(json.loads((ROOT / 'content/manual/album-face-block.json').read_text())['slots']) if (ROOT / 'content/manual/album-face-block.json').exists() else set()
 UP = 1000          # the card is enlarged to this height before anything is cut
 SHIRT_SPAN = 3.2  # the shirt across the shoulders, in face widths
 
@@ -488,6 +489,7 @@ def main():
     clubs = json.loads((ROOT / 'content/generated/album-clubs.json').read_text())
     kits = json.loads(KITS.read_text()) if KITS.exists() else {}
     in_ed = {(c, s['person_id']): s for c, ws in edition.items() for s in ws}
+    by_name = {(c, s['name']): s for c, ws in edition.items() for s in ws}
     ledger = json.loads(S.LEDGER.read_text())
     roster = json.loads(ROSTER.read_text()) if ROSTER.exists() else {'note': '', 'stickers': {}}
     roster['note'] = 'THE ALBUM roster set: every player of the owner’s card pack outside edition one, his card face on his club’s measured shirt. Written by scripts/album/cards.py.'
@@ -527,8 +529,10 @@ def main():
         for club, st, rs in jobs:
             if made >= a.limit:
                 break
-            ed = in_ed.get((club, st['id']))
+            ed = in_ed.get((club, st['id'])) or by_name.get((club, st['name']))   # a stint id that is not the edition's person id: his name in his club
             key = f"{club}:{st['id']}"
+            if ed and f"{club}:{ed['slot']}" in BLOCK:
+                continue   # a reviewer found this face unusable: the album paints him instead (content/manual/album-face-block.json)
             if ed and not all('Football Manager cut-out' in r['card_title'] for r in rs):
                 cur = (ledger['stickers'].get(f"{club}:{ed['slot']}") or {}).get('source') or {}
                 if 'Football Manager cut-out' in (cur.get('file') or ''):
