@@ -45,7 +45,7 @@ jobs:
       - name: Validate
         run: |
           npm run repo:hygiene
-          npx vitest run tests/research/wiki-years.test.ts tests/research/desk-wave.test.ts tests/people/registry.test.ts tests/archive-index.test.ts --testTimeout=120000
+          npx vitest run tests/research/wiki-years.test.ts tests/research/desk-wave.test.ts tests/people/registry.test.ts tests/archive-index.test.ts tests/trivia/editorial.test.ts --testTimeout=180000
       - name: Publish and deploy
         env:
           GH_TOKEN: ${{ github.token }}
