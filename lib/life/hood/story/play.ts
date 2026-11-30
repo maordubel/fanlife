@@ -206,6 +206,8 @@ export type Beat =
   | {k: 'aftermath'; mission: string; night: ArchiveRef | null; delta: StoryDelta; approach: string}
   | {k: 'chapter'; from: number | null; to: number; next: string | null; stage: string}
   | {k: 'stage-end'; stage: string}
+  /** a directed moment: one picture, one line, three things his hands can do (`hood/gesture.ts`) */
+  | {k: 'gesture'; id: 'long-way' | 'way-home'; mission: string | null}
   /** the feel pass: the paper the morning after a dated matchday (the headline is the archive row's), his name in the caption */
   | {k: 'paper'; mission: string; night: ArchiveRef; age: number}
   /** the feel pass: the stage looked back on — his ways, the Box, the people, the Heart (`feel/voice.ts → recapOf`) */

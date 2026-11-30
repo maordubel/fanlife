@@ -819,3 +819,13 @@
 @keyframes lgNote2Turn { 0% { transform: rotateY(88deg) rotate(-1.6deg); } 100% { transform: rotateY(0) rotate(1.2deg); } }
 @media (min-width: 900px) { .lgNote2Paper { inline-size: 28rem; min-block-size: 13rem; padding: 30px 28px; } .lgNote2Paper b { font-size: 2.25rem; } .lgNote2 > .lgBtn, .lgNote2Acts { inline-size: 28rem; } .lgNote2Acts { grid-template-columns: 1fr 1fr; } }
 @media (prefers-reduced-motion: reduce) { .lgNote2Paper, .lgNote2Paper[data-over='true'] { animation: none; } }
+
+/* ───────── a gesture (lib/life/hood/gesture.ts): one picture, one line, three things his hands can do ───────── */
+.lgGesture { padding: 0; justify-content: flex-end; background: radial-gradient(120% 80% at 50% 0%, var(--lg-navy-3), var(--lg-navy) 70%); }
+.lgGestureIn { position: relative; inline-size: 100%; max-inline-size: 34rem; margin-inline: auto; padding: 24px 20px calc(env(safe-area-inset-bottom, 0px) + 26px); display: grid; gap: 12px; }
+.lgGestureSay { font-size: 1.1875rem; line-height: 1.35; font-style: italic; color: var(--lg-cream); }
+.lgGesturePicks { display: grid; gap: 10px; margin-block-start: 8px; }
+.lgGesturePick { min-block-size: 64px; padding-block: 10px; padding-inline: 16px; display: grid; grid-template-columns: 40px 1fr; align-items: center; gap: 14px; text-align: start; border-radius: 16px; border: 1px solid var(--lg-line); background: var(--lg-glass-solid); color: var(--lg-cream); font-weight: 600; font-size: 1rem; }
+.lgGesturePick svg { inline-size: 34px; block-size: 34px; color: var(--lg-accent); }
+.lgGesturePick:hover, .lgGesturePick:focus-visible { border-color: var(--lg-cream-dim); }
+@media (min-width: 900px) { .lgGesture { justify-content: center; } .lgGestureIn { max-inline-size: 62rem; } .lgGesturePicks { grid-template-columns: repeat(3, 1fr); } .lgGesturePick { grid-template-columns: 1fr; justify-items: start; min-block-size: 120px; align-content: center; } }
