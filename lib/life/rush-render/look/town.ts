@@ -31,7 +31,7 @@ export type TownCtx = {
   /** where the dusk rig already stood something on the pavement (trees, stalls, bins, stops), so nothing lands on it */
   taken: {x: number; z: number; r: number}[]
 }
-export type Town = {fronts(list: Front[]): void; update(sim: {x: number; z: number}, t: number, dt: number): void; dispose(): void}
+export type Town = {fronts(list: Front[]): void; /** everything now standing on the pavement (trees, bins, stops, people), for the street's paper to keep clear of */ blockers(): {x: number; z: number; r: number}[]; update(sim: {x: number; z: number}, t: number, dt: number): void; dispose(): void}
 
 const C = (h: THREE.ColorRepresentation) => new THREE.Color(h)
 const fb = (w: number, h: number, d: number, px: number, py: number, pz: number) => new THREE.BoxGeometry(w, h, d).translate(px, py, pz)
@@ -502,7 +502,7 @@ export function dressTown(x: TownCtx): Town {
   function keepDispose(f: () => void) { keep({dispose: f}) }
 
   return {
-    fronts,
+    fronts, blockers: () => taken,
     update(sim, t, dt) { flick(t); for (const f of ticks) f(t, dt, sim) },
     dispose() { x.scene.remove(root) },
   }

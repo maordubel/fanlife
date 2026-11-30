@@ -30,11 +30,12 @@ SIZES = {'facade': [1024, 512], 'stadium': [2048, 1024], 'skyline': [2048, 1024]
 CAST = ('boy', 'teen', 'man', 'father', 'mother', 'mate', 'kiosk', 'neighbour', 'grandfather', 'ultra', 'swot', 'joker')
 PEOPLE = ('med', 'north', 'maghreb')
 MAP_SIZE = 512
-TOWNS = ['ath', 'tlv', 'mos', 'eur', 'gla', 'ham', 'bgo', 'cas', 'cai', 'hfa', 'ptk']
+TOWNS = ['ath', 'tlv', 'mos', 'eur', 'gla', 'ham', 'bgo', 'cas', 'cai', 'hfa', 'ptk', 'ist', 'beg']
 CLUB_TOWN = {
     'hapoel-tel-aviv': 'tlv', 'olympiacos': 'ath', 'panathinaikos': 'ath', 'aek-athens': 'ath', 'zrinjski-mostar': 'mos',
     'celtic': 'gla', 'st-pauli': 'ham', 'atalanta': 'bgo', 'raja-casablanca': 'cas', 'wydad-casablanca': 'cas',
     'al-ahly': 'cai', 'maccabi-haifa': 'hfa', 'hapoel-petah-tikva': 'ptk',
+    'fenerbahce': 'ist', 'partizan-belgrade': 'beg',
 }
 YELLOW_LIMIT = 0.04  # share of pixels; above it the piece is failed automatically
 

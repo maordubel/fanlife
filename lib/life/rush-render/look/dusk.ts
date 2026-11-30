@@ -44,7 +44,9 @@ export type Dusk = {update(sim: {x: number; z: number}, t: number, dt: number, c
   /** the stand wings and floodlight towers at the end of the road (hidden when a picture of the ground takes their place) */
   ground: THREE.Object3D
   /** the buildings the street now wears (the Flow pictures, once they are in): the town hangs its balconies on them */
-  onFronts(list: Front[]): void}
+  onFronts(list: Front[]): void
+  /** what stands on the pavement, for the street's paper (look/boards.ts) */
+  blockers(): {x: number; z: number; r: number}[]}
 
 const C = (h: THREE.ColorRepresentation) => new THREE.Color(h)
 const HDR = (h: string, k: number) => C(h).multiplyScalar(k)
@@ -422,6 +424,7 @@ export function dressDusk(x: DuskCtx): Dusk {
     resize, front, ground, sky: skyM, wet: [mat, ...overlays.map(o => o.material as THREE.ShaderMaterial)], bakeEnv,
     mirrorEvery(n) { mirrorN = Math.max(1, Math.min(4, Math.round(n))) },
     mirrorHold(on) { mirrorHeld = on },
+    blockers: () => town?.blockers() ?? taken,
     onFronts(list) { try { town?.fronts(list) } catch { /* the town keeps the balconies it had */ } },
     update(sim, t, dt, cam) {
       dome.position.copy(cam)
