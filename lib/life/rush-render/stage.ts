@@ -49,6 +49,7 @@ import {castFor, createTroupe, humanPoint, isSkinned, type Troupe} from './human
 import {heroBody} from './human/age'
 export {heroBody}
 import {charNow, type CastId} from './human/kit'
+import {dressBoards, type Boards} from './look/boards'
 import {disposeFigure, HAIR, kitTexture, makeFigure, lookAt, makeHand, PANTS, pose, seedFigure, turnTo, SKIN_TONES, TOPS, type Cloth, type FigureData, type Gesture, type Mood} from './figure'
 
 export type Quality = 'high' | 'lite'
@@ -74,6 +75,8 @@ export type Stage = {
   setAge(age: number): void
   /** the hood's clock, in minutes of the day: the light, the lamps and the windows follow it (look/daylight.ts) */
   setClock(minutes: number): void
+  /** the club's own pictures pasted in the bill frames of his street (hood/boards.ts chooses them) */
+  setBoards(urls: readonly string[]): void
   /** what the last second of frames cost, and what the governor made of it (the QA stand and the settings screen read it) */
   stats(): StageStats
   /** the QA stand only: what is in the street, heaviest first (triangles after instancing) */
@@ -1645,6 +1648,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
 
   function captionAt(spot: string) { const a = lifeDress?.anchor(spot); return a ? project(a.x, a.y, a.z) : null }
   function dispose() {
+    bills?.dispose()
     gone = true
     scene.traverse(o2 => { const m = o2 as THREE.Mesh; if (m.isMesh) { m.geometry?.dispose?.() } })
     flowDress?.dispose()
@@ -1674,6 +1678,8 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     const was = decadeNow(); heroAge = age; dressHero(); if (decadeNow() !== was) dressPeople()
   }
   const setClock = (minutes: number) => { clock = minutes }
+  // the bill frames on the lamp posts of the open street (look/boards.ts)
+  const bills: Boards | null = level.hood && duskDress ? dressBoards({scene, level, lite}) : null
   const stats = (): StageStats => ({calls: lastCalls, triangles: lastTris, ms: Math.round(govMs * 10) / 10, fps: Math.round(1000 / Math.max(1, govMs)), scale: SCALES[gov]!, mirror: mirrorN, textures: renderer.info.memory.textures, geometries: renderer.info.memory.geometries})
   const profile = (byCalls = false) => {
     const rows = new Map<string, {name: string; tris: number; n: number; skinned: boolean}>()
@@ -1688,5 +1694,5 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     })
     return [...rows.values()].sort((a, b) => byCalls ? b.n - a.n : b.tris - a.tris).slice(0, 40).map(r => ({...r, tris: Math.round(r.tris)}))
   }
-  return {render, resize, viewYaw, project, captionAt, setAge, setClock, stats, profile, dispose}
+  return {render, resize, viewYaw, project, captionAt, setAge, setClock, setBoards: urls => bills?.show(urls), stats, profile, dispose}
 }
