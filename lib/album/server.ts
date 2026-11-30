@@ -9,6 +9,7 @@ import {gateAccess} from '@/lib/clubs/access'
 import {crestFor} from '@/lib/clubs/crest'
 import type {EditionFile} from './curate'
 import type {CatalogRow,Me,Pressed,WingInfo} from './view'
+import {pressMark} from './view'
 
 /**
  * THE ALBUM's server side (18.11.2026). The database is the authority (supabase/migrations/20261118120000_worker_album.sql):
@@ -69,3 +70,14 @@ export async function syncOpenWings():Promise<void>{
 export type Swap={id:string;give:string;want:string;since:string;who?:string;fits?:boolean}
 export type SwapBoard={mine:Swap[];board:Swap[];done:{give:string;want:string;at:string;mine:boolean}[]}
 export const readSwaps=()=>call<SwapBoard>('worker_album_swap_board')
+
+/** a man's album stickers (player profiles, 30.11.2026): every edition slot that carries his person id, with its face file */
+export function stickersOfPerson(personId:string):{id:string;club:string;image:string|null}[]{
+ return CATALOG.filter(r=>r[4]===personId).map(r=>{const p=PRESSED[r[0]];return {id:r[0],club:r[1],image:p?.file?`${p.file}?v=${pressMark(p)}`:null}})
+}
+/** which of those the signed-in fan holds (a copy in hand or stuck); nothing when signed out */
+export async function heldOf(ids:string[]):Promise<Set<string>>{
+ if(!ids.length||!(await signedIn()))return new Set()
+ const r=await readMe().catch(()=>null)
+ return new Set((r&&r.ok?r.data.copies??[]:[]).filter(c=>ids.includes(c[0])&&(c[1]>0||c[2])).map(c=>c[0]))
+}

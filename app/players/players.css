@@ -37,3 +37,7 @@
  .plp-crest{inline-size:4rem;block-size:4rem}
  .plp-door{grid-column:auto;justify-self:end}
 }
+.plp-photo-open{gap:.3rem}
+.plp-sticker{display:block;inline-size:100%;aspect-ratio:240/330;object-fit:contain;filter:drop-shadow(0 6px 10px rgb(0 0 0 / .25));transform:rotate(-2deg)}
+.plp-door-sm{display:inline-flex;align-items:center;min-block-size:44px;font-size:.78rem;font-weight:700;color:var(--mag-red-deep)}
+@media (min-width:48rem){.plp-head{grid-template-columns:11rem minmax(0,1fr)}}

@@ -8,6 +8,7 @@ import {livery,wearLivery} from '@/lib/club-livery'
 import {isPersonId} from '@/lib/people/model'
 import {personIdFromNumber,playerNumber} from '@/lib/people/number'
 import {profileFor,posWord} from '@/lib/people/profile'
+import {heldOf,stickersOfPerson} from '@/lib/album/server'
 import '../players.css'
 export const dynamic='force-dynamic'
 
@@ -37,6 +38,9 @@ export default async function Page({params}:Props){
  const d=await door('profiles');if(!d.open)notFound()
  const p=await profileFor(id,d.preview);if(!p)notFound()
  if(p.canonicalId!==params.id)permanentRedirect(`/players/${p.canonicalId}`)
+ const mine=stickersOfPerson(p.canonicalId).filter(x=>x.image)
+ const held=d.preview?new Set(mine.map(x=>x.id)):await heldOf(mine.map(x=>x.id))
+ const shown=mine.find(x=>held.has(x.id))??null
  const positions=[...new Set(p.stints.flatMap(s=>s.positions))]
  const apps=p.stints.reduce((n,s)=>n+(s.apps??0),0),goals=p.stints.reduce((n,s)=>n+(s.goals??0),0),counted=p.stints.some(s=>s.apps!==null)
  return <Shell locale="en">
@@ -45,10 +49,15 @@ export default async function Page({params}:Props){
    <header className="plp-mast">
     <p className="plp-kicker">Player profile · {p.clubs===1?'one club':`${p.clubs} clubs`}</p>
     <div className="plp-head">
-     <figure className="plp-photo" aria-label="Photograph sealed until you hold his sticker">
-      <span className="plp-sil" aria-hidden="true"><svg viewBox="0 0 84 96"><ellipse cx="42" cy="34" rx="20" ry="25"/><path d="M4 96C8 70 24 62 42 62s34 8 38 34Z"/></svg></span>
-      <figcaption>Collect his sticker in <b>THE ALBUM</b> to reveal the photo</figcaption>
+     {shown?<figure className="plp-photo plp-photo-open">
+      {/* eslint-disable-next-line @next/next/no-img-element -- his album sticker, pressed once and served as a file */}
+      <img className="plp-sticker" src={shown.image!} alt={`${p.name}’s album sticker`} loading="eager" decoding="async"/>
+      <figcaption><Link href="/album" className="plp-door-sm">In your album</Link></figcaption>
      </figure>
+     :<figure className="plp-photo" aria-label="Photograph sealed until you hold his sticker">
+      <span className="plp-sil" aria-hidden="true"><svg viewBox="0 0 84 96"><ellipse cx="42" cy="34" rx="20" ry="25"/><path d="M4 96C8 70 24 62 42 62s34 8 38 34Z"/></svg></span>
+      <figcaption>{mine.length?<>Collect his sticker in <Link href="/album"><b>THE ALBUM</b></Link> to reveal the photo</>:<>Not in this edition of <b>THE ALBUM</b> yet</>}</figcaption>
+     </figure>}
      <div className="plp-title">
       <h1 dir="auto">{p.name}</h1>
       {p.aliases.length>0&&<p className="plp-aka" dir="auto">Also written {p.aliases.join(' · ')}</p>}
