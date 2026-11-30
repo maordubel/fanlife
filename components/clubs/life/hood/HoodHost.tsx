@@ -58,6 +58,8 @@ import {afterFind, afterSwapDouble, albumPages, doubleOf, doublesOf, findsOf, is
 import {AlbumScreen} from './AlbumScreen'
 import {NotebookScreen} from './NotebookScreen'
 import {NoteCard} from './NoteCard'
+import {CaptionCard} from './CaptionCard'
+import {captionFlag, captionFor} from '@/lib/life/hood/caption'
 import {thoughtOf} from '@/lib/life/hood/resume'
 import {OWED_FLAG, echoAt, echoFlag, sceneAt, sceneById, sceneFlag, sceneView, type SceneAt} from '@/lib/life/hood/scenes'
 import {inCourt} from '@/lib/life/hood/places/court'
@@ -368,6 +370,8 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       window.setTimeout(persist, 0); return
     }
     const m = morningAfter({age: st.age, done: st.done, nights, flags: st.flags})
+    // (a night already cut out wants its line: the caption, caption.ts)
+    if (!m) { const cp = captionFor({age: st.age, done: st.done, nights, flags: st.flags}); if (cp) { cue('click'); setBeats([{k: 'gesture', id: 'caption', mission: cp.of}]); go({t: 'story'}); return } }
     if (!m) { showBanner('minor', hoodWord('hood.home.use.table.none'), hoodWord('hood.home.paper')); return }
     setPlay({...playRef.current, state: {...st, money: st.money + CLIP_PAY, flags: {...st.flags, [clipFlag(m.of)]: true}}})
     cue('stamp-new'); showBanner('major', hoodWord('hood.home.clipped'), hoodWord('hood.home.clipped.sub', {night: `${m.night.on ? slateDate(m.night.on) : String(m.night.year)} · ${m.night.title}`, n: String(CLIP_PAY)}))
@@ -927,7 +931,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   // (a quest starts by his own act: after the first chapter nobody is put on the glass for him; he has only heard about them)
   const objective = active ? w(stepKey!) : tracked ? w('story.next.life', {who: names[focus!.giver] ?? w(`hood.who.${focus!.giver}`)}) : waypoint ? wayName : book.heard.length ? w('hood.free.heard', {n: String(book.heard.length)}) : w('hood.free')
   const nearPerson = nearId ? w('hood.hud.talk.to', {name: names[nearId] ?? ''}) : null
-  const nearUse = useAt === 'chant' ? w(chanting ? 'hood.chant.keep' : 'hood.chant.use') : useAt === 'ball' ? w('hood.threshold.pass') : useAt === 'scene' ? (sceneNow ? w(`hood.scene.${sceneNow}.see`) : null) : useAt === 'court' ? w(gameOn ? 'hood.court.shoot' : 'hood.court.use') : useAt === 'desk' || useAt === 'swap' || useAt === 'bell' ? w(`hood.school.use.${useAt}`) : useAt ? w(useAt === 'table' && !morningAfter({age: play.state.age, done: play.state.done, nights, flags: play.state.flags}) ? 'hood.home.use.table.none' : useAt === 'radio' && tuning ? 'hood.home.use.tune' : `hood.home.use.${useAt}`) : null
+  const nearUse = useAt === 'chant' ? w(chanting ? 'hood.chant.keep' : 'hood.chant.use') : useAt === 'ball' ? w('hood.threshold.pass') : useAt === 'scene' ? (sceneNow ? w(`hood.scene.${sceneNow}.see`) : null) : useAt === 'court' ? w(gameOn ? 'hood.court.shoot' : 'hood.court.use') : useAt === 'desk' || useAt === 'swap' || useAt === 'bell' ? w(`hood.school.use.${useAt}`) : useAt ? w(useAt === 'table' && !morningAfter({age: play.state.age, done: play.state.done, nights, flags: play.state.flags}) ? (captionFor({age: play.state.age, done: play.state.done, nights, flags: play.state.flags}) ? 'hood.home.use.caption' : 'hood.home.use.table.none') : useAt === 'radio' && tuning ? 'hood.home.use.tune' : `hood.home.use.${useAt}`) : null
   const placeName = place ? w(`hood.place.${place}`) : null
   const screen = shell.screen
   // the cold open is a picture of people (film.ts), so it is shown clean; with reduced motion it stays the soft crane
@@ -1071,6 +1075,10 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
         if (now3) window.setTimeout(() => paste(now3), 900)
         setPlay({...playRef.current, state: {...st, flags: {...fl3, [sceneFlag(sc.id)]: id}, rep: st.rep + (fx.rep ?? 0), money: st.money + (fx.money ?? 0), ...(fx.bond && (fx.bond[0] !== 'child' || (st.bonds.child ?? 0) > 0) ? {bonds: {...st.bonds, [fx.bond[0]]: (st.bonds[fx.bond[0]] ?? 0) + fx.bond[1]}} : {})}}) // (a life with no child of its own gains none from a gesture)
         sceneRef.current = null; setSceneNow(null); window.setTimeout(() => showBanner('minor', hoodWord(`hood.scene.${sc.id}.${id}`), hoodWord(`hood.scene.${sc.id}.${id}.after`)), 600); cue('pickup'); window.setTimeout(persist, 0); nextBeat() }} />}
+      {beat?.k === 'gesture' && beat.id === 'caption' && beat.mission && (() => { const cp = captionFor({age: play.state.age, done: play.state.done, nights, flags: play.state.flags}); if (!cp || cp.of !== beat.mission) return null
+        return <CaptionCard w={w} cap={cp} date={cp.night.on ? slateDate(cp.night.on) : String(cp.night.year)} onDone={first => { const st = playRef.current.state
+          setPlay({...playRef.current, state: {...st, flags: {...st.flags, [captionFlag(cp.of)]: first ? 'first' : true}, rep: st.rep + (first ? 1 : 0)}}); cue('stamp-new')
+          window.setTimeout(() => showBanner('major', cp.lines[cp.right]!, hoodWord(first ? 'hood.caption.right.first' : 'hood.caption.right')), 600); window.setTimeout(persist, 0); nextBeat() }} /> })()}
       {beat?.k === 'gesture' && beat.id === 'after-loss' && beat.mission && <GestureCard w={w} view={AFTER_LOSS_VIEW} plate={plateFor(beat.mission, 1)} onPick={id => { const st = playRef.current.state, af = comfortAfter(id as Comfort), m = beat.mission!
         setPlay({...playRef.current, state: {...st, flags: {...st.flags, [comfortFlag(m)]: id}, ...(af.who ? {bonds: {...st.bonds, [af.who]: (st.bonds[af.who] ?? 0) + 1}} : {})}})
         window.setTimeout(() => showBanner('minor', hoodWord(`hood.gesture.after-loss.${id}`), hoodWord(af.lineKey)), 600); cue('click'); nextBeat() }} />}

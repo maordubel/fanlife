@@ -851,3 +851,8 @@
 /* the thought he leaves with (lib/life/hood/resume.ts → thoughtOf): one line on the pause screen, under the list */
 .lgThought { margin: 0; max-inline-size: 26rem; display: grid; gap: 4px; padding: 12px 14px; border-inline-start: 3px solid var(--lg-accent); background: color-mix(in srgb, var(--lg-cream) 6%, transparent); border-radius: 0 12px 12px 0; font-size: .9375rem; line-height: 1.4; color: var(--lg-cream); font-style: italic; }
 .lgThought small { font-family: var(--lg-head); font-style: normal; letter-spacing: .18em; text-transform: uppercase; font-size: .625rem; color: var(--lg-cream-dim); }
+
+/* the caption (lib/life/hood/caption.ts): three lines he could write under the cutting; a wrong one is crossed out */
+.lgCaptionLine { justify-content: center; font-family: var(--lg-head); font-size: 1.125rem; letter-spacing: .02em; }
+.lgCaptionLine[data-out='true'] { text-decoration: line-through; opacity: .45; }
+@media (min-width: 900px) { .lgNote2Acts[data-three='true'] { grid-template-columns: 1fr; } }

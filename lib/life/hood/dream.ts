@@ -9,7 +9,7 @@
  *
  *   regular   R-REG    the nights he was INSIDE for (`stand:goal` = seen)
  *   terrace   R-TER    his name in the street (`rep`)
- *   teller    R-STORY  what he wrote down: papers cut out, notes written or folded
+ *   teller    R-STORY  what he wrote down: papers cut out, captions written under them, notes written or folded
  *   maker     R-CREATE what the chapters left in the Box (`keeps`)
  *   host      R-COMM   the people who know him well (a bond of two or more)
  */
@@ -27,7 +27,7 @@ export function dreamCount(id: DreamId, s: DreamLife): number {
   switch (id) {
     case 'regular': return flagsWhere(s.flags, 'stand:goal:', v => v === 'seen')
     case 'terrace': return Math.max(0, s.rep)
-    case 'teller': return flagsWhere(s.flags, 'home:clip:', v => !!v) + flagsWhere(s.flags, 'note:', v => v === 'written' || v === 'folded')
+    case 'teller': return flagsWhere(s.flags, 'home:clip:', v => !!v) + flagsWhere(s.flags, 'note:', v => v === 'written' || v === 'folded') + flagsWhere(s.flags, 'caption:', v => !!v)
     case 'maker': return s.keeps.length
     case 'host': return Object.values(s.bonds).filter(n => (n ?? 0) >= 2).length
   }
