@@ -14,13 +14,15 @@ import type {GestureView} from './gesture'
 
 export type SceneAt = 'room' | 'living' | 'hall' | 'court' | 'barrier' | 'corner' | 'kiosk' | /** the swap wall in the school yard, with a double in his pocket (opened by the swap itself) */ 'wall' | /** beside the radio, the first evening the station comes in (opened by the dial itself) */ 'radio'
 export type SceneEffect = {bond?: ['dad' | 'mate' | 'kiosk' | 'neighbour' | 'child', number]; rep?: number; money?: number}
-export type Scene = {id: string; /** the screenplay's chapter */ f: string; from: number; to: number; at: SceneAt; picks: {id: string; icon: GestureView['picks'][number]['icon']; fx: SceneEffect}[]}
+export type Scene = {id: string; /** the screenplay's chapter (F01–F32), or a beat of its opening ten minutes (O..) */ f: string; from: number; to: number; at: SceneAt; /** only while the street is walking to the ground */ matchday?: true; picks: {id: string; icon: GestureView['picks'][number]['icon']; fx: SceneEffect}[]}
 
 const p = (id: string, icon: Scene['picks'][number]['icon'], fx: SceneEffect = {}) => ({id, icon, fx})
 export const SCENES: readonly Scene[] = [
   // the screenplay's opening (0:45): Mum asks whether the neighbours can hear ours as well. What he does with the radio decides who hears first.
   // (it is opened by the dial the first evening the station comes in, at whatever age that is; its years here only place its echo)
-  {id: 'who-hears', f: 'F00', from: 6, to: 6, at: 'radio', picks: [p('lower', 'dial', {bond: ['dad', 1]}), p('window', 'rail', {bond: ['neighbour', 1], rep: 1}), p('chairs', 'sit', {bond: ['dad', 1], rep: 1})]},
+  {id: 'who-hears', f: 'O03', from: 6, to: 6, at: 'radio', picks: [p('lower', 'dial', {bond: ['dad', 1]}), p('window', 'rail', {bond: ['neighbour', 1], rep: 1}), p('chairs', 'sit', {bond: ['dad', 1], rep: 1})]},
+  // the opening (5:00): the street begins to move one way, and somebody has dropped what he was carrying. Whoever he stops for will show him a way in.
+  {id: 'what-fell', f: 'O06', from: 6, to: 8, at: 'corner', matchday: true, picks: [p('gather', 'paper', {bond: ['neighbour', 1], rep: 1}), p('with-mate', 'coat', {bond: ['mate', 1]}), p('home', 'hold', {bond: ['dad', 1]})]},
   {id: 'the-drawer', f: 'F01', from: 7, to: 8, at: 'living', picks: [p('ask', 'hold', {bond: ['dad', 1]}), p('slide', 'paper', {rep: 1}), p('leave', 'rail')]},
   {id: 'the-mirror', f: 'F02', from: 7, to: 9, at: 'room', picks: [p('tie-hers', 'knot', {bond: ['neighbour', 1]}), p('go', 'coat', {bond: ['mate', 1]}), p('her-end', 'hold', {bond: ['neighbour', 1], rep: 1})]},
   {id: 'one-more-round', f: 'F04', from: 9, to: 11, at: 'court', picks: [p('pass-last', 'give', {bond: ['mate', 1]}), p('take-it', 'cloth', {rep: 1}), p('bread', 'paper', {bond: ['kiosk', 1]})]},
@@ -57,9 +59,9 @@ export const SCENES: readonly Scene[] = [
 
 export const sceneFlag = (id: string) => `scene:${id}`
 /** the scene that is there for him now, where he stands (the first by age that he has not looked at), or null */
-export function sceneAt(o: {age: number; at: readonly SceneAt[]; flags: Readonly<Record<string, unknown>>; /** a chapter is open: its own steps come first */ busy: boolean}): Scene | null {
+export function sceneAt(o: {age: number; at: readonly SceneAt[]; flags: Readonly<Record<string, unknown>>; /** a chapter is open: its own steps come first */ busy: boolean; matchday?: boolean}): Scene | null {
   if (o.busy) return null
-  return SCENES.find(s => o.age >= s.from && o.age <= s.to && o.at.includes(s.at) && !o.flags[sceneFlag(s.id)]) ?? null
+  return SCENES.find(s => o.age >= s.from && o.age <= s.to && o.at.includes(s.at) && (!s.matchday || !!o.matchday) && !o.flags[sceneFlag(s.id)]) ?? null
 }
 export const sceneView = (s: Scene): GestureView => ({id: 'scene', kickerKey: `hood.scene.${s.id}.kicker`, titleKey: `hood.scene.${s.id}.title`, sayKey: `hood.scene.${s.id}.say`, picks: s.picks.map(q => ({id: q.id, key: `hood.scene.${s.id}.${q.id}`, icon: q.icon}))})
 export const sceneById = (id: string): Scene | null => SCENES.find(s => s.id === id) ?? null
@@ -90,6 +92,7 @@ export const ECHOES: readonly Echo[] = [
   {id: 'next-doors-shelf', flag: sceneFlag('the-last-box'), is: 'next-door', from: 29, at: 'hall'},
   {id: 'he-can-see', flag: sceneFlag('not-kept'), is: 'sightline', from: 44, at: 'barrier'},
   {id: 'a-ticket-back', flag: 'paper-to-mate', is: 'yes', from: 12, at: 'kiosk'},
+  {id: 'a-way-in', flag: sceneFlag('what-fell'), is: 'gather', from: 9, at: 'barrier'},
   {id: 'through-the-wall', flag: sceneFlag('who-hears'), is: 'window', from: 7, at: 'hall'},
   {id: 'folded-sleeves', flag: sceneFlag('the-window-shirt'), is: 'dads', from: 10, at: 'barrier'},
   {id: 'who-has-yours', flag: sceneFlag('first-envelope'), is: 'beside-him', from: 13, at: 'court'},

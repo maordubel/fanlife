@@ -787,7 +787,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
             if (ec) { setPlay({...playRef.current, state: {...ps, flags: {...ps.flags, [echoFlag(ec.id)]: true}}}); cue('objective'); showBanner('major', hoodWord(`hood.echo.${ec.id}`), hoodWord(`hood.echo.${ec.id}.sub`)); window.setTimeout(persist, 0); return null } }
           // (Mum's loaf first: the kiosk is folding up — bread.ts)
           if (breadRef.current?.phase === 'out' && at.includes('kiosk')) { if (sceneRef.current) { sceneRef.current = null; setSceneNow(null) } return 'bread' as const }
-          const sc = at.length ? sceneAt({age: ps.age, at, flags: ps.flags, busy: !!playRef.current.plan}) : null
+          const sc = at.length ? sceneAt({age: ps.age, at, flags: ps.flags, busy: !!playRef.current.plan, matchday: ps.day === 6}) : null
           // (with no scene there, the kiosk's window has this week's shirt: shirtEye.ts)
           const eye = !sc && at.includes('kiosk') && !playRef.current.plan && shirtEye({things: club.things, born: club.born, age: ps.age, week: ps.week, flags: ps.flags}) ? 'the-eye' : null, sid = sc?.id ?? eye
           if (sid !== sceneRef.current) { sceneRef.current = sid; setSceneNow(sid) }
