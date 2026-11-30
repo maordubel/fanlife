@@ -27,10 +27,10 @@ export const eraOf = (year: number | null | undefined): Era => typeof year !== '
 export type Paper = {/** the stocks a sheet is printed on */ stocks: readonly string[]; /** the inks, dark first */ inks: readonly string[]; /** 2000s: full-bleed gradients between two of these */ gloss: readonly (readonly [string, string])[]; layers: number; /** halftone dot pitch in px at the high cell size */ dot: number; mode: 'letterpress' | 'photocopy' | 'glossy' | 'clean'}
 /** the paper and print of each decade (hex strings; none is yellow: tests/life-hood-bills.test.ts) */
 export const PAPER: Readonly<Record<Era, Paper>> = {
-  '80s': {stocks: ['#d9d6cb', '#cfdccd', '#e3bdb0', '#c3d3df'], inks: ['#222633', '#9b3a34', '#27456b'], gloss: [], layers: 3, dot: 7, mode: 'letterpress'},
+  '80s': {stocks: ['#efece2', '#e0eede', '#f2d0c4', '#d6e6f2'], inks: ['#1b1f2b', '#b3262e', '#1f4fa0'], gloss: [], layers: 3, dot: 7, mode: 'letterpress'},
   '90s': {stocks: ['#f09bb8', '#a5e29a', '#f2a866', '#e9e6df'], inks: ['#15151a', '#2b2f3a'], gloss: [], layers: 3, dot: 6, mode: 'photocopy'},
   '00s': {stocks: ['#f1eee7', '#e4e9ee'], inks: ['#f4f1ea', '#1d2433', '#e8456b', '#2f7fc4'], gloss: [['#1c3a6e', '#7ec8e3'], ['#6a1f5e', '#f08a5d'], ['#0f5c5c', '#9fe3d0'], ['#3a1f6a', '#d86fa0']], layers: 2, dot: 5, mode: 'glossy'},
-  '10s': {stocks: ['#f2f0ea', '#e6eaee', '#eadfd8'], inks: ['#202530', '#2f6fb0', '#e36b4f'], gloss: [['#233a5e', '#9ec8e8'], ['#4a2a5e', '#e89080']], layers: 1, dot: 5, mode: 'clean'},
+  '10s': {stocks: ['#f6f4ee', '#eaeff4', '#f1e6df'], inks: ['#171b26', '#1f62b0', '#e0502f'], gloss: [['#233a5e', '#9ec8e8'], ['#4a2a5e', '#e89080']], layers: 1, dot: 5, mode: 'clean'},
 }
 
 export const PAPER_KINDS = ['cinema', 'concert', 'circus', 'market', 'lottery', 'sale', 'notice', 'rent'] as const
@@ -82,6 +82,25 @@ export function billsFor(o: {spots: readonly BillSpot[]; urls: readonly string[]
     plan.set(i, {what: 'town', kind: kindOfVariant(o.seed, v), variant: v, seed: hashSeed(o.seed, 1000 + v)})
   }
   return spots.map(s => plan.get(first.get(s.group)!)!)
+}
+
+/**
+ * Which atlas cell each bill draws, so that every instance has paper from the first frame. Cells [0, clubCap) are the club's
+ * pictures (one per picture, allocated in `club`), cells from `clubCap` on the town's procedural sheets (one per variant, painted
+ * at once, nothing downloaded). A club bill whose picture has not arrived (or that has no cell left) shares a town cell, never
+ * a blank one; when the picture arrives the caller lays again. `variants` lists the town cells that must be painted.
+ */
+export function assignSlots(plan: readonly BillPlan[], o: {clubCap: number; variants: number; club: Map<string, number>; loaded: ReadonlySet<string>}): {cells: number[]; variants: number[]} {
+  const need = new Set<number>()
+  const cells = plan.map((p, i) => {
+    if (p.what === 'club') {
+      let c = o.club.get(p.url); if (c === undefined && o.club.size < o.clubCap) { c = o.club.size; o.club.set(p.url, c) }
+      if (c !== undefined && o.loaded.has(p.url)) return c
+      const v = (i * 5 + 3) % o.variants; need.add(v); return o.clubCap + v
+    }
+    need.add(p.variant); return o.clubCap + p.variant
+  })
+  return {cells, variants: [...need]}
 }
 
 /** every colour any table here can print (for the yellow scan) */

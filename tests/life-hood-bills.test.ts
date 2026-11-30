@@ -1,6 +1,6 @@
 import {describe, expect, it} from 'vitest'
 import {BILL, billSpots, lampPosts, type BillFront, type BillLevel} from '@/lib/life/hood/boards'
-import {allPaperColours, billsFor, CLUB_SHARE, eraOf, PAPER, TOWN_SCRIPT, townOfClub, kindOfVariant, PAPER_KINDS} from '@/lib/life/hood/bills'
+import {allPaperColours, assignSlots, billsFor, CLUB_SHARE, eraOf, PAPER, TOWN_SCRIPT, townOfClub, kindOfVariant, PAPER_KINDS} from '@/lib/life/hood/bills'
 import {LIFE_TOWNS} from '@/lib/life/flowArtSpec'
 
 const level: BillLevel = {
@@ -119,5 +119,21 @@ describe('LIFE · the town and the decade', () => {
       expect(h >= 38 && h <= 70 && (mx ? d / mx : 0) >= 0.35, `${hex} is yellow`).toBe(false)
     }
     expect(PAPER_KINDS.length).toBe(8)
+  })
+})
+
+describe('LIFE · every bill has paper from the first frame (assignSlots)', () => {
+  const spots = billSpots(level, {fronts, blockers: trees})
+  const urls = ['/k/1986.webp', '/crest.webp', '/c/a.webp', '/c/b.webp', '/c/c.webp']
+  for (const lite of [false, true]) it(`${lite ? 'lite' : 'high'}: no instance without a cell, none on a cell that is not painted, club pictures share a town cell until they arrive`, () => {
+    const l = lite ? spots.slice(0, BILL.lite) : spots, plan = billsFor({spots: l, urls, crest: '/crest.webp', seed: 5, lite}), clubCap = lite ? 8 : 12, variants = lite ? 12 : 24
+    const club = new Map<string, number>(), none = assignSlots(plan, {clubCap, variants, club, loaded: new Set()})
+    expect(none.cells.length).toBe(l.length)
+    const ok = (c: number, set: Set<number>) => c >= clubCap && set.has(c - clubCap)
+    expect(none.cells.every(c => ok(c, new Set(none.variants)))).toBe(true) // nothing waits on a download
+    const all = new Set(urls), got = assignSlots(plan, {clubCap, variants, club, loaded: all})
+    expect(got.cells.every(c => c < clubCap || ok(c, new Set(got.variants)))).toBe(true)
+    expect(got.cells.filter(c => c < clubCap).length).toBeGreaterThan(0)
+    expect(Math.max(...got.cells)).toBeLessThan(clubCap + variants)
   })
 })

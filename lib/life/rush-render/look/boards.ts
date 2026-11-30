@@ -14,7 +14,7 @@
 import * as THREE from 'three'
 import type {Level} from '../../rush/level'
 import {BILL, billSpots, type BillFront, type BillSpot} from '@/lib/life/hood/boards'
-import {billsFor, eraOf, hashSeed, kindOfVariant, TOWN_SCRIPT, type BillPlan} from '@/lib/life/hood/bills'
+import {assignSlots, billsFor, eraOf, hashSeed, kindOfVariant, TOWN_SCRIPT, VARIANTS, type BillPlan} from '@/lib/life/hood/bills'
 import type {LifeTown} from '@/lib/life/flowArtSpec'
 import {paintTown, pasteClub} from './billPaint'
 
@@ -41,11 +41,14 @@ export function dressBoards(o: {scene: THREE.Scene; level: Level; lite: boolean;
   const g = cv.getContext('2d')!
   const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = lite ? 2 : 4; tex.generateMipmaps = true; tex.minFilter = THREE.LinearMipmapLinearFilter
   const geo = new THREE.PlaneGeometry(1, 1), cellAttr = new THREE.InstancedBufferAttribute(new Float32Array(max * 2), 2); cellAttr.setUsage(THREE.DynamicDrawUsage); geo.setAttribute('aCell', cellAttr)
-  const mat = new THREE.MeshStandardMaterial({map: tex, roughness: 0.92, metalness: 0, emissive: '#ffffff', emissiveIntensity: 0.42, alphaTest: 0.45, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2})
+  // a dark frame round the bills that are objects (a post's frame, an A-board), so they read as things and not as stains
+  const frameAttr = new THREE.InstancedBufferAttribute(new Float32Array(max), 1); geo.setAttribute('aFrame', frameAttr)
+  const mat = new THREE.MeshStandardMaterial({map: tex, roughness: 0.92, metalness: 0, emissive: '#ffffff', emissiveIntensity: 0.55, alphaTest: 0.45, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2})
   const uAtlas = {value: new THREE.Vector4(CW / AW, CH / AH, 0, 0)}
   mat.onBeforeCompile = sh => {
     sh.uniforms.uAtlas = uAtlas
-    sh.vertexShader = 'attribute vec2 aCell;\nuniform vec4 uAtlas;\n' + sh.vertexShader.replace('#include <uv_vertex>', '#include <uv_vertex>\n#ifdef USE_MAP\nvMapUv = uv * uAtlas.xy + aCell;\n#endif')
+    sh.vertexShader = 'attribute vec2 aCell;\nattribute float aFrame;\nvarying vec2 vQ;\nvarying float vF;\nuniform vec4 uAtlas;\n' + sh.vertexShader.replace('#include <uv_vertex>', '#include <uv_vertex>\nvQ = uv; vF = aFrame;\n#ifdef USE_MAP\nvMapUv = uv * uAtlas.xy + aCell;\n#endif')
+    sh.fragmentShader = 'varying vec2 vQ;\nvarying float vF;\n' + sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\nif (vF > 0.5) { vec2 d = min(vQ, 1.0 - vQ); if (min(d.x, d.y * 0.72) < 0.06) diffuseColor = vec4(0.09, 0.1, 0.12, 1.0); }')
     // (the emissive is the picture's own colour, not a flat white: so the paper glows as itself)
     sh.fragmentShader = sh.fragmentShader.replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance *= diffuseColor.rgb;')
   }
@@ -56,29 +59,23 @@ export function dressBoards(o: {scene: THREE.Scene; level: Level; lite: boolean;
   const inCell = (c: number, f: () => void) => { const col = c % COLS, row = Math.floor(c / COLS); g.save(); g.translate(col * CW, row * CH); g.beginPath(); g.rect(0, 0, CW, CH); g.clip(); f(); g.restore() }
 
   let fronts: readonly BillFront[] = [], blockers: readonly {x: number; z: number; r: number}[] = [], urls: readonly string[] = [], crest: string | null = null
-  let town: LifeTown = o.town ?? 'eur', year: number | null = o.year ?? null, gone = false, raf = 0
-  let spots: BillSpot[] = [], plan: BillPlan[] = []
-  const clubCell = new Map<string, number>(), clubDone = new Set<string>(), failed = new Set<string>()
-  const painted = new Set<number>(), queue: number[] = []
+  let town: LifeTown = o.town ?? 'eur', year: number | null = o.year ?? null, gone = false
+  let spots: BillSpot[] = [], plan: BillPlan[] = [], cells: number[] = []
+  const clubCell = new Map<string, number>(), clubDone = new Set<string>(), loaded = new Set<string>(), failed = new Set<string>()
+  const painted = new Set<number>()
   let paperKey = ''
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), p3 = new THREE.Vector3(), s3 = new THREE.Vector3()
 
   const ban = o.banned ?? (() => false)
+  // the town's paper needs no download: every sheet a bill uses is painted at once, so no bill is ever blank
   const paintVariant = (v: number, seed: number) => inCell(CLUB + v, () => paintTown(g, CW, CH, {kind: kindOfVariant(seed, v), seed: hashSeed(seed, 1000 + v), era: eraOf(year), script: TOWN_SCRIPT[town], banned: ban}))
-  const pump = () => {
-    raf = 0; if (gone) return
-    let n = 0; const seed = hashSeed(level.seed, year ?? 0)
-    while (queue.length && n < 6) { const v = queue.shift()!; if (!painted.has(v)) { painted.add(v); paintVariant(v, seed); n++ } }
-    if (n) tex.needsUpdate = true
-    if (queue.length && typeof requestAnimationFrame !== 'undefined') raf = requestAnimationFrame(pump)
-  }
-  const kick = () => { if (!raf && queue.length && typeof requestAnimationFrame !== 'undefined') raf = requestAnimationFrame(pump) }
 
   const loadClub = (u: string) => {
     if (clubDone.has(u) || failed.has(u) || typeof Image === 'undefined') return
     clubDone.add(u)
     const img = new Image(); img.decoding = 'async'
-    img.onload = () => { if (gone) return; const c = clubCell.get(u); if (c === undefined) return; inCell(c, () => pasteClub(g, CW, CH, img, c)); tex.needsUpdate = true }
+    // (until it arrives its bill wears the town's paper; then the street is laid again with the picture on it)
+    img.onload = () => { if (gone) return; const c = clubCell.get(u); if (c === undefined) return; inCell(c, () => pasteClub(g, CW, CH, img, c)); loaded.add(u); tex.needsUpdate = true; lay() }
     img.onerror = () => { failed.add(u) }
     img.src = u
   }
@@ -87,21 +84,19 @@ export function dressBoards(o: {scene: THREE.Scene; level: Level; lite: boolean;
     spots = billSpots(level, {fronts, blockers, lite, seed: 0})
     plan = billsFor({spots, urls, crest, seed: hashSeed(level.seed, year ?? 0), lite})
     const key = `${town}|${eraOf(year)}|${year ?? ''}`
-    if (key !== paperKey) { paperKey = key; painted.clear(); queue.length = 0 }
-    let k = 0
-    plan.forEach((p, i) => {
-      const s = spots[i]!; let cell: number
-      if (p.what === 'club') {
-        let c = clubCell.get(p.url); if (c === undefined && clubCell.size < CLUB) { c = clubCell.size; clubCell.set(p.url, c) }
-        if (c === undefined) return
-        cell = c; loadClub(p.url)
-      } else { cell = CLUB + p.variant; if (!painted.has(p.variant) && !queue.includes(p.variant)) queue.push(p.variant) }
-      const [u, v] = cellUV(cell); cellAttr.setXY(k, u, v)
+    if (key !== paperKey) { paperKey = key; painted.clear() }
+    const slots = assignSlots(plan, {clubCap: CLUB, variants: lite ? VARIANTS.lite : VARIANTS.high, club: clubCell, loaded})
+    cells = slots.cells
+    const seed = hashSeed(level.seed, year ?? 0); let fresh = false
+    for (const v of slots.variants) if (!painted.has(v)) { painted.add(v); paintVariant(v, seed); fresh = true }
+    plan.forEach(p => { if (p.what === 'club') loadClub(p.url) })
+    spots.forEach((s, i) => {
+      const [u, v] = cellUV(cells[i]!); cellAttr.setXY(i, u, v); frameAttr.setX(i, s.kind === 'post' || s.kind === 'board' ? 1 : 0)
       q.setFromEuler(e.set(0, Math.atan2(s.nx, s.nz), s.tilt, 'YZX'))
-      mesh.setMatrixAt(k, m4.compose(p3.set(s.x, s.y, s.z), q, s3.set(s.w, s.h, 1))); k++
+      mesh.setMatrixAt(i, m4.compose(p3.set(s.x, s.y, s.z), q, s3.set(s.w, s.h, 1)))
     })
-    mesh.count = k; mesh.instanceMatrix.needsUpdate = true; cellAttr.needsUpdate = true
-    kick()
+    mesh.count = spots.length; mesh.instanceMatrix.needsUpdate = true; cellAttr.needsUpdate = true; frameAttr.needsUpdate = true
+    if (fresh) tex.needsUpdate = true
   }
 
   lay()
@@ -111,7 +106,8 @@ export function dressBoards(o: {scene: THREE.Scene; level: Level; lite: boolean;
     blockers(l) { blockers = l; lay() },
     paper(p) { town = p.town; year = p.year; lay() },
     get count() { return mesh.count },
-    probe: () => ({kinds: spots.reduce((k, b) => { k[b.kind]++; return k }, {party: 0, hoarding: 0, post: 0, board: 0, kiosk: 0}), spots: spots.length, drawn: mesh.count, filled: painted.size + clubDone.size - failed.size, first: spots.slice(0, 3).map(s => ({x: s.x, y: s.y, z: s.z, face: `${s.nx},${s.nz}`, kind: s.kind}))}),
-    dispose() { gone = true; if (raf && typeof cancelAnimationFrame !== 'undefined') cancelAnimationFrame(raf); scene.remove(mesh); geo.dispose(); mat.dispose(); tex.dispose(); mesh.dispose() },
+    // (filled: the bills whose cell holds paper: a town sheet once painted, a club picture once pasted)
+    probe: () => ({kinds: spots.reduce((k, b) => { k[b.kind]++; return k }, {party: 0, hoarding: 0, post: 0, board: 0, kiosk: 0}), spots: spots.length, drawn: mesh.count, filled: cells.filter(c => c >= CLUB ? painted.has(c - CLUB) : [...clubCell].some(([u, k]) => k === c && loaded.has(u))).length, first: spots.slice(0, 3).map(s => ({x: s.x, y: s.y, z: s.z, face: `${s.nx},${s.nz}`, kind: s.kind}))}),
+    dispose() { gone = true; scene.remove(mesh); geo.dispose(); mat.dispose(); tex.dispose(); mesh.dispose() },
   }
 }
