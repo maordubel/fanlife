@@ -58,6 +58,8 @@ export type View = {cam: 'chase' | 'eyes'; ending: boolean; endT: number; outcom
   /** where to walk now to get to what he is after (`steer.ts → wayTo`): the marks on the ground at his feet point there */ way?: {x: number; z: number} | null
   /** he has the club's shirt (false: he is a boy in a plain top; the shirt going on is a moment, `film.ts → first-shirt`) and the season's real shirt as a picture, for the film's prop */ shirt?: boolean; kit?: string | null
   /** the scarf is round his neck (the job is done and he wears it) */ scarf?: boolean
+  /** the scarf's end is still caught in the door of his room (tune.ts → doorScarfThere) */ doorScarf?: boolean
+  /** the ball of a game on the court (courtGame.ts → gameBall) */ courtBall?: {x: number; y: number; z: number} | null
   /** the street's small lives, stepped by the host (it knows the player's presses) */ amb?: AmbState | null}}
 export type Stage = {
   render(sim: Sim, view: View, dt: number): void
@@ -671,7 +673,8 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   const doorLights: THREE.PointLight[] = []
   const hoodDress: HoodDress | null = level.hood ? dressHood({lights: doorLights, scene, keep, level, skin, night, lite, banned: h => bannedColour(h, skin), tint, person: (L, id) => { const f = lookFig(L, {rank: 1, cast: id === 'dad' ? 'father' : id === 'kiosk' ? 'father_heavy' : id === 'neighbour' ? 'grandfather' : id === 'mate' ? 'teen' : undefined, scale: id === 'mate' ? 0.81 : undefined}); if (id) named.set(id, f); return f }, sign: (a, b, c, w, h) => signTex(a, b, c, w, h)}) : null
   // the flat behind the front door (look/home.ts): part of the street's own scene
-  if (level.hood?.home) { try { dressHome({scene, plan: level.hood.home, skin, lite, keep, std, floor: (k, m) => ground(k, m), banned: h => bannedColour(h, skin)}) } catch { /* a flat that cannot be built leaves the door a wall */ } }
+  let doorScarf: THREE.Object3D | null = null, courtBall: THREE.Mesh | null = null
+  if (level.hood?.home) { try { doorScarf = dressHome({scene, plan: level.hood.home, skin, lite, keep, std, floor: (k, m) => ground(k, m), banned: h => bannedColour(h, skin)}).doorScarf } catch { /* a flat that cannot be built leaves the door a wall */ } }
   // the school behind its gate (look/school.ts): the yard, the corridor and one classroom, in the street's own scene
   let schoolDress: {update(clock: number): void} | null = null
   if (level.hood?.yard) { try { schoolDress = dressSchool({scene, plan: level.hood.yard, skin, lite, night, keep, std, floor: (k, m) => ground(k, m), banned: h => bannedColour(h, skin), rnd: seeded(spec.seed ^ 6045697)}) } catch { /* a school that cannot be built leaves the gate a front */ } }
@@ -1218,6 +1221,10 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     const tired = sim.stamina < 0.25
     if (filmKid) filmKid.visible = !!film && film.cast.some(c => c.who === 'kid')
     // the shirt is on him once it is his — in its own film, from the cut after he has held it up
+    if (doorScarf) doorScarf.visible = view.hood?.doorScarf !== false
+    { const cb = view.hood?.courtBall ?? null
+      if (cb && !courtBall) { courtBall = new THREE.Mesh(keep(new THREE.IcosahedronGeometry(0.11, 1)), keep(std('#f1eee6', {roughness: 0.55}))); courtBall.castShadow = true; scene.add(courtBall) }
+      if (courtBall) { courtBall.visible = !!cb; if (cb) { courtBall.position.set(cb.x, cb.y - 0.06, cb.z); courtBall.rotation.x += 0.2 } } }
     { const want = view.hood?.shirt !== false && !(film?.id === 'first-shirt' && film.shot < 2)
       if (troupe && level.hood && want !== shirtOn) { shirtOn = want; troupe.recast(hero, heroCast, {top: want ? skin.p : PLAIN_TOP}); dressHero() }
       const pr = film?.prop ?? null, src = view.hood?.kit ?? null
@@ -1425,6 +1432,9 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
         if (bl && lens && mv === null && (bl.state === 'offer' || bl.state === 'pass' || bl.state === 'yours') && Math.hypot(bl.homeX - sim.x, bl.z0 - sim.z) < 10) {
           const to = Math.atan2(bl.homeX - sim.x, bl.z0 - sim.z), off = Math.atan2(Math.sin(to - lens.yaw), Math.cos(to - lens.yaw))
           lens = {yaw: lens.yaw + off * Math.min(1, dt * 2.6), at: 0} } }
+      // a game on the court (courtGame.ts): while the ball is in it the picture looks down the court at the goal he shoots at
+      { const ct = level.hood?.court
+        if (ct && lens && view.hood?.courtBall) { const to = Math.atan2(ct.lines.x1 - sim.x, ct.centre.z - sim.z), off = Math.atan2(Math.sin(to - lens.yaw), Math.cos(to - lens.yaw)); lens = {yaw: lens.yaw + off * Math.min(1, dt * 2.2), at: 0} } }
       const fx = Math.sin(lens.yaw), fz = Math.cos(lens.yaw)
       const drop = Math.max(0, view.intro) / 2.4
       const target = tmp.set(sim.x - fx * (back + drop * 6) - fz * side + jx, high + jy + breath + drop * drop * 10, sim.z - fz * (back + drop * 6) + fx * side)

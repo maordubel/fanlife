@@ -6,7 +6,7 @@
  */
 import * as THREE from 'three'
 import type {VoxelSkin} from '@/lib/life/universal/skin'
-import type {HomePlan, Rect} from '@/lib/life/hood/places/home'
+import {doorScarfAt, type HomePlan, type Rect} from '@/lib/life/hood/places/home'
 
 export type HomeCtx = {
   scene: THREE.Scene; plan: HomePlan; skin: VoxelSkin; lite: boolean
@@ -18,7 +18,7 @@ export type HomeCtx = {
 
 const WOOD: Record<string, string> = {table: '#7a5234', 'kitchen-table': '#8a6a48', sideboard: '#5e3f29', desk: '#7a5a3c', cupboard: '#4f3626', counter: '#b9b2a4', stove: '#d8d4cb', sofa: '#6d5a52', bed: '#c9c2b4'}
 
-export function dressHome(c: HomeCtx): {lights: THREE.PointLight[]} {
+export function dressHome(c: HomeCtx): {lights: THREE.PointLight[]; /** the scarf caught in his door: hidden once he has pulled it free */ doorScarf: THREE.Object3D} {
   const {scene, plan: p, keep, std} = c
   const tb0 = () => p.things.find(b => b.id === 'table')!, bd0 = () => p.things.find(b => b.id === 'bed')!
   const box = keep(new THREE.BoxGeometry(1, 1, 1))
@@ -125,5 +125,12 @@ export function dressHome(c: HomeCtx): {lights: THREE.PointLight[]} {
   const lights: THREE.PointLight[] = []
   for (const id of ['living', 'kitchen', 'room'] as const) { const q = R[id], l = new THREE.PointLight('#ffe2bd', id === 'living' ? 26 : 16, 11, 1.7); l.position.set((q.x0 + q.x1) / 2, top - 0.5, (q.z0 + q.z1) / 2); scene.add(l); lights.push(l) }
   const hl = new THREE.PointLight('#ffe2bd', 8, 6, 1.7); hl.position.set((R.hall.x0 + R.hall.x1) / 2, top - 0.5, p.door.z); scene.add(hl); lights.push(hl)
-  return {lights}
+  // the scarf's end caught in the door of his room (places/home.ts → doorScarfAt): a length of the club's wool hanging
+  // from the jamb at a child's eye, its fringe on the boards. The first thing in the first picture.
+  const doorScarf = new THREE.Group(); { const at = doorScarfAt(p), wool = keep(std(club, {roughness: 1})), band = keep(std(second, {roughness: 1}))
+    const strip = (mat: THREE.Material, y0: number, y1: number, dx = 0) => { const m = new THREE.Mesh(box, mat); m.scale.set(0.16, y1 - y0, 0.035); m.position.set(at.x + dx, (y0 + y1) / 2, at.z); m.castShadow = true; doorScarf.add(m) }
+    strip(wool, y + 0.2, y + 1.12); for (const k of [0.34, 0.62, 0.9]) strip(band, y + k, y + k + 0.08)
+    for (let i = 0; i < 5; i++) { const f = new THREE.Mesh(box, wool); f.scale.set(0.02, 0.14, 0.02); f.position.set(at.x - 0.064 + i * 0.032, y + 0.13, at.z); doorScarf.add(f) }
+    scene.add(doorScarf) }
+  return {lights, doorScarf}
 }
