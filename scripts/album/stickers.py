@@ -485,7 +485,7 @@ def main():
     ledger = json.loads(LEDGER.read_text()) if LEDGER.exists() else {'note': '', 'stickers': {}}
     block_file = ROOT / 'content/manual/album-photo-block.json'
     block = json.loads(block_file.read_text())['blocked'] if block_file.exists() else {}
-    ledger['note'] = 'THE ALBUM sticker photographs: every image is a Wikimedia Commons file under a free licence, from the person\u2019s Wikidata item (P18) or his Commons category, club-era first; credits are shown on the back of each sticker. Written by scripts/album/stickers.py.'
+    ledger['note'] = 'THE ALBUM sticker photographs: every image is a Wikimedia Commons file under a free licence, from the person\u2019s Wikidata item (P18) or his Commons category, club-era first; credits are gathered on the one Credits & sources page (/credits). Written by scripts/album/stickers.py.'
     logo = Image.open(ROOT / 'public/brand/fanlife/logo-512.png').convert('RGBA').resize((160, 160), Image.LANCZOS)
     b = io.BytesIO(); logo.save(b, 'PNG'); logo_b64 = base64.b64encode(b.getvalue()).decode()
     import cards as CD
