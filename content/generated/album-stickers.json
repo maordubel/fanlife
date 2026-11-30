@@ -8106,21 +8106,17 @@
    "file": "/album/stickers/hapoel-petah-tikva/17.webp"
   },
   "hapoel-petah-tikva:18": {
-   "person_id": "pl_8d516274d5",
+   "person_id": "pl_9f96b9a8ee",
    "name": "Yossi Shivhon",
    "code": "HPT–18",
    "status": "photo",
-   "portrait": null,
+   "portrait": "card",
    "frame": "club",
    "qid": "Q2776762",
    "source": {
-    "file": "Yossi Shevhon.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Yossi_Shevhon.jpg",
-    "author": "חן שטיין",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "date": "Unknown date",
-    "via": "commons"
+    "file": "Yossi Shivhon Section: Hapoel Tel-Aviv FC No. 134 / UEFA Champions League 2010-2011 (Panini)",
+    "via": "card",
+    "image": "cards/dcd251f18dee78358d97c426.jpg"
    },
    "traits": null,
    "file": "/album/stickers/hapoel-petah-tikva/18.webp"
@@ -8866,7 +8862,7 @@
    "source": {
     "file": "Ya'akov Hodorov Section: Hapoel Tel Aviv archive photograph (supplied by the owner)",
     "via": "card",
-    "image": "cards/hodorov.png"
+    "image": "cards/owner-hodorov.png"
    },
    "traits": {
     "skin": "#D7A57E",
@@ -9261,15 +9257,11 @@
    "person_id": "pl_d5f9b793fb",
    "name": "Arie Bejarano",
    "code": "HTA–11",
-   "status": "photo",
-   "portrait": "card",
-   "frame": "club",
+   "status": "silhouette",
+   "portrait": null,
+   "frame": null,
    "qid": null,
-   "source": {
-    "file": "Arie Bejarano Section: Hapoel Tel Aviv / owner's Supergol & album cards (סופרגול כללי/בזרנו 80.jpg)",
-    "via": "card",
-    "image": "cards/sg046.jpg"
-   },
+   "source": null,
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -10848,14 +10840,18 @@
    "file": "/album/stickers/maccabi-haifa/12.webp"
   },
   "maccabi-haifa:13": {
-   "person_id": "pl_296c685a5d",
+   "person_id": "pl_4646af2345",
    "name": "Shlomi Arbeitman",
    "code": "MHA–13",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q2455959",
-   "source": null,
+   "source": {
+    "file": "Shlomi Arbeitman Section: Football Manager cut-out face (sortitoutsi megapack, FM id 7861513)",
+    "via": "card",
+    "image": "cards/fm7861513.png"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -12510,14 +12506,18 @@
    "file": "/album/stickers/olympiacos/19.webp"
   },
   "olympiacos:20": {
-   "person_id": "pl_4bf4a33ff5",
+   "person_id": "pl_98c34bdb25",
    "name": "Alexandros Alexandris",
    "code": "OLY–20",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q610234",
-   "source": null,
+   "source": {
+    "file": "Alexis Alexandris Section: Olympiacos No. 228 / UEFA Champions League 2001-2002 (Panini)",
+    "via": "card",
+    "image": "cards/8f2029d0d99658f98734b813.jpg"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -12622,14 +12622,18 @@
    "file": "/album/stickers/olympiacos/24.webp"
   },
   "olympiacos:25": {
-   "person_id": "pl_6e5d098fc2",
+   "person_id": "pl_7ea71012a8",
    "name": "Antonis Nikopolidis",
    "code": "OLY–25",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q221138",
-   "source": null,
+   "source": {
+    "file": "Nikopolidis Antonios Section: Olympiacos F.C. No. 192 / Superleague Ελλάδα 2009-2010 (Panini)",
+    "via": "card",
+    "image": "cards/bf9237cf4b0ec4dc8f5c7523.jpg"
+   },
    "traits": {
     "skin": "#BF8862",
     "hair": "#9A4A2A",
@@ -13104,14 +13108,18 @@
    "file": "/album/stickers/olympiacos/35.webp"
   },
   "olympiacos:36": {
-   "person_id": "pl_1526b220db",
+   "person_id": "pl_4444838214",
    "name": "Ayoub El Kaabi",
    "code": "OLY–36",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q42948040",
-   "source": null,
+   "source": {
+    "file": "Ayoub El Kaabi Section: Football Manager cut-out face (sortitoutsi megapack, FM id 13197862)",
+    "via": "card",
+    "image": "cards/fm13197862.png"
+   },
    "traits": {
     "skin": "#9C6745",
     "hair": "#6B4630",
@@ -14322,14 +14330,18 @@
    "file": "/album/stickers/panathinaikos/19.webp"
   },
   "panathinaikos:20": {
-   "person_id": "pl_2ec8854188",
+   "person_id": "pl_c5061fb9fc",
    "name": "Angelos Basinas",
    "code": "PAO–20",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q221142",
-   "source": null,
+   "source": {
+    "file": "Angelos Basinas Section: Hellas No. 174 / FIFA World Cup South Africa 2010 (Panini)",
+    "via": "card",
+    "image": "cards/a1e6306fc4080883f9e907ee.jpg"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -14368,7 +14380,7 @@
    "source": {
     "file": "Giorgos Karagounis Section: Football Manager cut-out face (sortitoutsi megapack, FM id 36037258)",
     "via": "card",
-    "image": "cards/fm36037258.jpg"
+    "image": "cards/fm36037258.png"
    },
    "traits": null,
    "file": "/album/stickers/panathinaikos/22.webp"
@@ -14384,7 +14396,7 @@
    "source": {
     "file": "Mario Galinović Section: Football Manager cut-out face (sortitoutsi megapack, FM id 126356)",
     "via": "card",
-    "image": "cards/fm126356.jpg"
+    "image": "cards/fm126356.png"
    },
    "traits": {
     "skin": "#9C6745",
@@ -14682,7 +14694,7 @@
    "source": {
     "file": "Dimitris Salpingidis Section: Football Manager cut-out face (sortitoutsi megapack, FM id 678473)",
     "via": "card",
-    "image": "cards/fm678473.jpg"
+    "image": "cards/fm678473.png"
    },
    "traits": null,
    "file": "/album/stickers/panathinaikos/24.webp"
@@ -14698,7 +14710,7 @@
    "source": {
     "file": "Marcus Berg Section: Football Manager cut-out face (sortitoutsi megapack, FM id 8111329)",
     "via": "card",
-    "image": "cards/fm8111329.jpg"
+    "image": "cards/fm8111329.png"
    },
    "traits": null,
    "file": "/album/stickers/panathinaikos/25.webp"
@@ -14714,7 +14726,7 @@
    "source": {
     "file": "Victor Klonaridis Section: Football Manager cut-out face (sortitoutsi megapack, FM id 36047397)",
     "via": "card",
-    "image": "cards/fm36047397.jpg"
+    "image": "cards/fm36047397.png"
    },
    "traits": null,
    "file": "/album/stickers/panathinaikos/26.webp"
@@ -14770,7 +14782,7 @@
    "source": {
     "file": "Sokratis Dioudis Section: Football Manager cut-out face (sortitoutsi megapack, FM id 36046045)",
     "via": "card",
-    "image": "cards/fm36046045.jpg"
+    "image": "cards/fm36046045.png"
    },
    "traits": {
     "skin": "#D7A57E",
@@ -14794,7 +14806,7 @@
    "source": {
     "file": "Federico Macheda Section: Football Manager cut-out face (sortitoutsi megapack, FM id 5006431)",
     "via": "card",
-    "image": "cards/fm5006431.jpg"
+    "image": "cards/fm5006431.png"
    },
    "traits": null,
    "file": "/album/stickers/panathinaikos/30.webp"
@@ -14810,7 +14822,7 @@
    "source": {
     "file": "Andreas Athanasakopoulos Section: Football Manager cut-out face (sortitoutsi megapack, FM id 36141845)",
     "via": "card",
-    "image": "cards/fm36141845.jpg"
+    "image": "cards/fm36141845.png"
    },
    "traits": {
     "skin": "#D7A57E",
@@ -14834,7 +14846,7 @@
    "source": {
     "file": "Fotis Ioannidis Section: Football Manager cut-out face (sortitoutsi megapack, FM id 36138739)",
     "via": "card",
-    "image": "cards/fm36138739.jpg"
+    "image": "cards/fm36138739.png"
    },
    "traits": {
     "skin": "#D7A57E",
@@ -14858,7 +14870,7 @@
    "source": {
     "file": "Sebastián Palacios Section: Football Manager cut-out face (sortitoutsi megapack, FM id 14039907)",
     "via": "card",
-    "image": "cards/fm14039907.jpg"
+    "image": "cards/fm14039907.png"
    },
    "traits": {
     "skin": "#D7A57E",
@@ -14882,7 +14894,7 @@
    "source": {
     "file": "Andraž Šporar Section: Football Manager cut-out face (sortitoutsi megapack, FM id 62083377)",
     "via": "card",
-    "image": "cards/fm62083377.jpg"
+    "image": "cards/fm62083377.png"
    },
    "traits": null,
    "file": "/album/stickers/panathinaikos/34.webp"
@@ -14898,7 +14910,7 @@
    "source": {
     "file": "Adam Gnezda Čerin Section: Football Manager cut-out face (sortitoutsi megapack, FM id 62216277)",
     "via": "card",
-    "image": "cards/fm62216277.jpg"
+    "image": "cards/fm62216277.png"
    },
    "traits": {
     "skin": "#D7A57E",
@@ -14922,7 +14934,7 @@
    "source": {
     "file": "Filip Đuričić Section: Football Manager cut-out face (sortitoutsi megapack, FM id 62015188)",
     "via": "card",
-    "image": "cards/fm62015188.jpg"
+    "image": "cards/fm62015188.png"
    },
    "traits": null,
    "file": "/album/stickers/panathinaikos/36.webp"
@@ -15800,7 +15812,7 @@
    "source": {
     "file": "Hassan Taïr Section: Football Manager cut-out face (sortitoutsi megapack, FM id 12016984)",
     "via": "card",
-    "image": "cards/fm12016984.jpg"
+    "image": "cards/fm12016984.png"
    },
    "traits": null,
    "file": "/album/stickers/raja-casablanca/30.webp"
@@ -15816,7 +15828,7 @@
    "source": {
     "file": "Yassine El Had Section: Football Manager cut-out face (sortitoutsi megapack, FM id 8627760)",
     "via": "card",
-    "image": "cards/fm8627760.jpg"
+    "image": "cards/fm8627760.png"
    },
    "traits": null,
    "file": "/album/stickers/raja-casablanca/31.webp"
@@ -15832,7 +15844,7 @@
    "source": {
     "file": "Mohamed Oulhaj Section: Football Manager cut-out face (sortitoutsi megapack, FM id 12010853)",
     "via": "card",
-    "image": "cards/fm12010853.jpg"
+    "image": "cards/fm12010853.png"
    },
    "traits": null,
    "file": "/album/stickers/raja-casablanca/32.webp"
@@ -15848,7 +15860,7 @@
    "source": {
     "file": "Mohamed Bouamira Section: Football Manager cut-out face (sortitoutsi megapack, FM id 13189504)",
     "via": "card",
-    "image": "cards/fm13189504.jpg"
+    "image": "cards/fm13189504.png"
    },
    "traits": {
     "skin": "#D7A57E",
@@ -15872,7 +15884,7 @@
    "source": {
     "file": "Anas Zniti Section: Football Manager cut-out face (sortitoutsi megapack, FM id 12017091)",
     "via": "card",
-    "image": "cards/fm12017091.jpg"
+    "image": "cards/fm12017091.png"
    },
    "traits": {
     "skin": "#D7A57E",
@@ -15896,7 +15908,7 @@
    "source": {
     "file": "Zakaria Habti Section: Football Manager cut-out face (sortitoutsi megapack, FM id 2000044740)",
     "via": "card",
-    "image": "cards/fm2000044740.jpg"
+    "image": "cards/fm2000044740.png"
    },
    "traits": {
     "skin": "#D7A57E",
@@ -15920,7 +15932,7 @@
    "source": {
     "file": "Amir El Haddaoui Section: Football Manager cut-out face (sortitoutsi megapack, FM id 95079037)",
     "via": "card",
-    "image": "cards/fm95079037.jpg"
+    "image": "cards/fm95079037.png"
    },
    "traits": {
     "skin": "#D7A57E",
@@ -16316,7 +16328,7 @@
    "source": {
     "file": "Benedikt Pliquett Section: Football Manager cut-out face (sortitoutsi megapack, FM id 8708026)",
     "via": "card",
-    "image": "cards/fm8708026.jpg"
+    "image": "cards/fm8708026.png"
    },
    "traits": null,
    "file": "/album/stickers/st-pauli/21.webp"
@@ -16332,7 +16344,7 @@
    "source": {
     "file": "Timo Schultz Section: Football Manager cut-out face (sortitoutsi megapack, FM id 15462)",
     "via": "card",
-    "image": "cards/fm15462.jpg"
+    "image": "cards/fm15462.png"
    },
    "traits": null,
    "file": "/album/stickers/st-pauli/22.webp"
@@ -16348,7 +16360,7 @@
    "source": {
     "file": "Florian Bruns Section: Football Manager cut-out face (sortitoutsi megapack, FM id 6000569)",
     "via": "card",
-    "image": "cards/fm6000569.jpg"
+    "image": "cards/fm6000569.png"
    },
    "traits": {
     "skin": "#9C6745",
@@ -16646,7 +16658,7 @@
    "source": {
     "file": "Alexander Meier Section: Football Manager cut-out face (sortitoutsi megapack, FM id 890211)",
     "via": "card",
-    "image": "cards/fm890211.jpg"
+    "image": "cards/fm890211.png"
    },
    "traits": null,
    "file": "/album/stickers/st-pauli/24.webp"
@@ -16678,7 +16690,7 @@
    "source": {
     "file": "Jan-Philipp Kalla Section: Football Manager cut-out face (sortitoutsi megapack, FM id 35005529)",
     "via": "card",
-    "image": "cards/fm35005529.jpg"
+    "image": "cards/fm35005529.png"
    },
    "traits": null,
    "file": "/album/stickers/st-pauli/26.webp"
@@ -16694,7 +16706,7 @@
    "source": {
     "file": "Lennart Thy Section: Football Manager cut-out face (sortitoutsi megapack, FM id 92018031)",
     "via": "card",
-    "image": "cards/fm92018031.jpg"
+    "image": "cards/fm92018031.png"
    },
    "traits": null,
    "file": "/album/stickers/st-pauli/27.webp"
@@ -16710,7 +16722,7 @@
    "source": {
     "file": "Lasse Sobiech Section: Football Manager cut-out face (sortitoutsi megapack, FM id 91003497)",
     "via": "card",
-    "image": "cards/fm91003497.jpg"
+    "image": "cards/fm91003497.png"
    },
    "traits": null,
    "file": "/album/stickers/st-pauli/28.webp"
@@ -16726,7 +16738,7 @@
    "source": {
     "file": "Choi Kyoung-rok Section: Football Manager cut-out face (sortitoutsi megapack, FM id 92065520)",
     "via": "card",
-    "image": "cards/fm92065520.jpg"
+    "image": "cards/fm92065520.png"
    },
    "traits": null,
    "file": "/album/stickers/st-pauli/29.webp"
@@ -16742,7 +16754,7 @@
    "source": {
     "file": "Robin Himmelmann Section: Football Manager cut-out face (sortitoutsi megapack, FM id 91003948)",
     "via": "card",
-    "image": "cards/fm91003948.jpg"
+    "image": "cards/fm91003948.png"
    },
    "traits": null,
    "file": "/album/stickers/st-pauli/30.webp"
@@ -16758,7 +16770,7 @@
    "source": {
     "file": "Waldemar Sobota Section: Football Manager cut-out face (sortitoutsi megapack, FM id 96000016)",
     "via": "card",
-    "image": "cards/fm96000016.jpg"
+    "image": "cards/fm96000016.png"
    },
    "traits": null,
    "file": "/album/stickers/st-pauli/31.webp"
@@ -16774,7 +16786,7 @@
    "source": {
     "file": "Jan-Marc Schneider Section: Football Manager cut-out face (sortitoutsi megapack, FM id 91167013)",
     "via": "card",
-    "image": "cards/fm91167013.jpg"
+    "image": "cards/fm91167013.png"
    },
    "traits": {
     "skin": "#D7A57E",
@@ -16798,7 +16810,7 @@
    "source": {
     "file": "Svend Brodersen Section: Football Manager cut-out face (sortitoutsi megapack, FM id 91158197)",
     "via": "card",
-    "image": "cards/fm91158197.jpg"
+    "image": "cards/fm91158197.png"
    },
    "traits": {
     "skin": "#D7A57E",
@@ -16822,7 +16834,7 @@
    "source": {
     "file": "Johannes Eggestein Section: Football Manager cut-out face (sortitoutsi megapack, FM id 91143690)",
     "via": "card",
-    "image": "cards/fm91143690.jpg"
+    "image": "cards/fm91143690.png"
    },
    "traits": null,
    "file": "/album/stickers/st-pauli/34.webp"
@@ -16838,7 +16850,7 @@
    "source": {
     "file": "Julian Ulbricht Section: Football Manager cut-out face (sortitoutsi megapack, FM id 91206338)",
     "via": "card",
-    "image": "cards/fm91206338.jpg"
+    "image": "cards/fm91206338.png"
    },
    "traits": {
     "skin": "#D7A57E",
@@ -16855,19 +16867,11 @@
    "person_id": "pl_5da9b46e0e",
    "name": "Dapo Afolayan",
    "code": "STP–36",
-   "status": "photo",
+   "status": "silhouette",
    "portrait": null,
-   "frame": "club",
+   "frame": null,
    "qid": "Q59924705",
-   "source": {
-    "file": "2025-04-23 - FC St Pauli - Oladapo Afolayan.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:2025-04-23_-_FC_St_Pauli_-_Oladapo_Afolayan.jpg",
-    "author": "Lanthan2003",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "date": "2025-04-23 12:51:46",
-    "via": "commons"
-   },
+   "source": null,
    "traits": null,
    "file": "/album/stickers/st-pauli/36.webp"
   },
@@ -17556,14 +17560,18 @@
    "file": "/album/stickers/wydad-casablanca/7.webp"
   },
   "wydad-casablanca:8": {
-   "person_id": "pl_6bd522c71c",
+   "person_id": "pl_a8ecc4c768",
    "name": "Khalil Azmi",
    "code": "WAC–08",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q2627231",
-   "source": null,
+   "source": {
+    "file": "Khalil Azmi Section: Marrocos No. 397 / Campeonato De Futebol Mundial 1994 (Panini)",
+    "via": "card",
+    "image": "cards/b5316f6b6104d07b1d2ea7bd.jpg"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -18008,7 +18016,7 @@
    "source": {
     "file": "Youness Mankari Section: Football Manager cut-out face (sortitoutsi megapack, FM id 8627855)",
     "via": "card",
-    "image": "cards/fm8627855.jpg"
+    "image": "cards/fm8627855.png"
    },
    "traits": {
     "skin": "#7A4C32",
@@ -18390,7 +18398,7 @@
    "source": {
     "file": "Khalid Sekkat Section: Football Manager cut-out face (sortitoutsi megapack, FM id 7601584)",
     "via": "card",
-    "image": "cards/fm7601584.jpg"
+    "image": "cards/fm7601584.png"
    },
    "traits": null,
    "file": "/album/stickers/wydad-casablanca/21.webp"
@@ -18399,11 +18407,15 @@
    "person_id": "pl_b5db33915f",
    "name": "Pascal Angan",
    "code": "WAC–22",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q3367256",
-   "source": null,
+   "source": {
+    "file": "Pascal Angan Section: Football Manager cut-out face (sortitoutsi megapack, FM id 12026173)",
+    "via": "card",
+    "image": "cards/fm12026173.png"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -18446,7 +18458,7 @@
    "source": {
     "file": "Ayoub Skouma Section: Football Manager cut-out face (sortitoutsi megapack, FM id 12011114)",
     "via": "card",
-    "image": "cards/fm12011114.jpg"
+    "image": "cards/fm12011114.png"
    },
    "traits": {
     "skin": "#D7A57E",
@@ -18470,7 +18482,7 @@
    "source": {
     "file": "Abdelghani Mouaoui Section: Football Manager cut-out face (sortitoutsi megapack, FM id 12053701)",
     "via": "card",
-    "image": "cards/fm12053701.jpg"
+    "image": "cards/fm12053701.png"
    },
    "traits": {
     "skin": "#D7A57E",
@@ -18484,14 +18496,18 @@
    "file": "/album/stickers/wydad-casablanca/25.webp"
   },
   "wydad-casablanca:26": {
-   "person_id": "pl_2c2188ef75",
+   "person_id": "pl_2e0aa76e8e",
    "name": "Lys Mouithys",
    "code": "WAC–26",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q1856221",
-   "source": null,
+   "source": {
+    "file": "Lys Mouithys Section: Football Manager cut-out face (sortitoutsi megapack, FM id 8448088)",
+    "via": "card",
+    "image": "cards/fm8448088.png"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -18812,7 +18828,7 @@
    "source": {
     "file": "Ayoub El Khaliqi Section: Football Manager cut-out face (sortitoutsi megapack, FM id 12032582)",
     "via": "card",
-    "image": "cards/fm12032582.jpg"
+    "image": "cards/fm12032582.png"
    },
    "traits": null,
    "file": "/album/stickers/wydad-casablanca/28.webp"
@@ -18828,7 +18844,7 @@
    "source": {
     "file": "Hicham El Amrani Section: Football Manager cut-out face (sortitoutsi megapack, FM id 8632592)",
     "via": "card",
-    "image": "cards/fm8632592.jpg"
+    "image": "cards/fm8632592.png"
    },
    "traits": {
     "skin": "#D7A57E",
@@ -18852,7 +18868,7 @@
    "source": {
     "file": "Nabil Loualji Section: Football Manager cut-out face (sortitoutsi megapack, FM id 13150364)",
     "via": "card",
-    "image": "cards/fm13150364.jpg"
+    "image": "cards/fm13150364.png"
    },
    "traits": {
     "skin": "#D7A57E",
@@ -18876,7 +18892,7 @@
    "source": {
     "file": "Walid El Karti Section: Football Manager cut-out face (sortitoutsi megapack, FM id 12066154)",
     "via": "card",
-    "image": "cards/fm12066154.jpg"
+    "image": "cards/fm12066154.png"
    },
    "traits": {
     "skin": "#D7A57E",
@@ -18900,7 +18916,7 @@
    "source": {
     "file": "Mohamed Onajem Section: Football Manager cut-out face (sortitoutsi megapack, FM id 13164763)",
     "via": "card",
-    "image": "cards/fm13164763.jpg"
+    "image": "cards/fm13164763.png"
    },
    "traits": null,
    "file": "/album/stickers/wydad-casablanca/32.webp"
@@ -18916,7 +18932,7 @@
    "source": {
     "file": "Juvhel Tsoumou Section: Football Manager cut-out face (sortitoutsi megapack, FM id 29005501)",
     "via": "card",
-    "image": "cards/fm29005501.jpg"
+    "image": "cards/fm29005501.png"
    },
    "traits": {
     "skin": "#D7A57E",
@@ -19528,7 +19544,7 @@
    "source": {
     "file": "Yahya Jabrane Section: Football Manager cut-out face (sortitoutsi megapack, FM id 13199374)",
     "via": "card",
-    "image": "cards/fm13199374.jpg"
+    "image": "cards/fm13199374.png"
    },
    "traits": null,
    "file": "/album/stickers/wydad-casablanca/36.webp"
@@ -19958,7 +19974,7 @@
    "source": {
     "file": "Igor Žuržinov Section: Football Manager cut-out face (sortitoutsi megapack, FM id 5754746)",
     "via": "card",
-    "image": "cards/fm5754746.jpg"
+    "image": "cards/fm5754746.png"
    },
    "traits": {
     "skin": "#D7A57E",
@@ -20316,7 +20332,7 @@
    "source": {
     "file": "Hrvoje Miličević Section: Football Manager cut-out face (sortitoutsi megapack, FM id 62071162)",
     "via": "card",
-    "image": "cards/fm62071162.jpg"
+    "image": "cards/fm62071162.png"
    },
    "traits": {
     "skin": "#D7A57E",
@@ -20340,7 +20356,7 @@
    "source": {
     "file": "Danijel Stojanović Section: Football Manager cut-out face (sortitoutsi megapack, FM id 8501786)",
     "via": "card",
-    "image": "cards/fm8501786.jpg"
+    "image": "cards/fm8501786.png"
    },
    "traits": {
     "skin": "#D7A57E",
@@ -20364,7 +20380,7 @@
    "source": {
     "file": "Ratko Dujković Section: Football Manager cut-out face (sortitoutsi megapack, FM id 7960147)",
     "via": "card",
-    "image": "cards/fm7960147.jpg"
+    "image": "cards/fm7960147.png"
    },
    "traits": {
     "skin": "#D7A57E",
@@ -20388,7 +20404,7 @@
    "source": {
     "file": "Ivan Crnov Section: Football Manager cut-out face (sortitoutsi megapack, FM id 24015985)",
     "via": "card",
-    "image": "cards/fm24015985.jpg"
+    "image": "cards/fm24015985.png"
    },
    "traits": {
     "skin": "#D7A57E",
@@ -20412,7 +20428,7 @@
    "source": {
     "file": "Krešimir Bandić Section: Football Manager cut-out face (sortitoutsi megapack, FM id 21027088)",
     "via": "card",
-    "image": "cards/fm21027088.jpg"
+    "image": "cards/fm21027088.png"
    },
    "traits": {
     "skin": "#D7A57E",
@@ -20436,7 +20452,7 @@
    "source": {
     "file": "Oliver Petrak Section: Football Manager cut-out face (sortitoutsi megapack, FM id 24014454)",
     "via": "card",
-    "image": "cards/fm24014454.jpg"
+    "image": "cards/fm24014454.png"
    },
    "traits": {
     "skin": "#D7A57E",
@@ -20460,7 +20476,7 @@
    "source": {
     "file": "Filip Arežina Section: Football Manager cut-out face (sortitoutsi megapack, FM id 21020594)",
     "via": "card",
-    "image": "cards/fm21020594.jpg"
+    "image": "cards/fm21020594.png"
    },
    "traits": {
     "skin": "#D7A57E",
@@ -20484,7 +20500,7 @@
    "source": {
     "file": "Miloš Filipović Section: Football Manager cut-out face (sortitoutsi megapack, FM id 62056161)",
     "via": "card",
-    "image": "cards/fm62056161.jpg"
+    "image": "cards/fm62056161.png"
    },
    "traits": {
     "skin": "#D7A57E",
@@ -20508,7 +20524,7 @@
    "source": {
     "file": "Kenan Pirić Section: Football Manager cut-out face (sortitoutsi megapack, FM id 21020954)",
     "via": "card",
-    "image": "cards/fm21020954.jpg"
+    "image": "cards/fm21020954.png"
    },
    "traits": {
     "skin": "#D7A57E",
@@ -20532,7 +20548,7 @@
    "source": {
     "file": "Ognjen Todorović Section: Football Manager cut-out face (sortitoutsi megapack, FM id 62037017)",
     "via": "card",
-    "image": "cards/fm62037017.jpg"
+    "image": "cards/fm62037017.png"
    },
    "traits": {
     "skin": "#D7A57E",
@@ -20556,7 +20572,7 @@
    "source": {
     "file": "Marko Tešija Section: Football Manager cut-out face (sortitoutsi megapack, FM id 24018407)",
     "via": "card",
-    "image": "cards/fm24018407.jpg"
+    "image": "cards/fm24018407.png"
    },
    "traits": {
     "skin": "#D7A57E",
@@ -20580,7 +20596,7 @@
    "source": {
     "file": "Edin Rustemović Section: Football Manager cut-out face (sortitoutsi megapack, FM id 62128880)",
     "via": "card",
-    "image": "cards/fm62128880.jpg"
+    "image": "cards/fm62128880.png"
    },
    "traits": {
     "skin": "#D7A57E",
@@ -20604,7 +20620,7 @@
    "source": {
     "file": "Staniša Mandić Section: Football Manager cut-out face (sortitoutsi megapack, FM id 62113782)",
     "via": "card",
-    "image": "cards/fm62113782.jpg"
+    "image": "cards/fm62113782.png"
    },
    "traits": {
     "skin": "#D7A57E",
@@ -20648,7 +20664,7 @@
    "source": {
     "file": "Nardin Mulahusejnović Section: Football Manager cut-out face (sortitoutsi megapack, FM id 21032553)",
     "via": "card",
-    "image": "cards/fm21032553.jpg"
+    "image": "cards/fm21032553.png"
    },
    "traits": {
     "skin": "#D7A57E",
@@ -20672,7 +20688,7 @@
    "source": {
     "file": "Ivan Bašić Section: Football Manager cut-out face (sortitoutsi megapack, FM id 2000044656)",
     "via": "card",
-    "image": "cards/fm2000044656.jpg"
+    "image": "cards/fm2000044656.png"
    },
    "traits": null,
    "file": "/album/stickers/zrinjski-mostar/27.webp"
@@ -20688,7 +20704,7 @@
    "source": {
     "file": "Anes Mašić Section: Football Manager cut-out face (sortitoutsi megapack, FM id 21040813)",
     "via": "card",
-    "image": "cards/fm21040813.jpg"
+    "image": "cards/fm21040813.png"
    },
    "traits": {
     "skin": "#D7A57E",
@@ -20712,7 +20728,7 @@
    "source": {
     "file": "Josip Čondrić Section: Football Manager cut-out face (sortitoutsi megapack, FM id 24024361)",
     "via": "card",
-    "image": "cards/fm24024361.jpg"
+    "image": "cards/fm24024361.png"
    },
    "traits": {
     "skin": "#D7A57E",
@@ -20736,7 +20752,7 @@
    "source": {
     "file": "Dragan Juranović Section: Football Manager cut-out face (sortitoutsi megapack, FM id 24055477)",
     "via": "card",
-    "image": "cards/fm24055477.jpg"
+    "image": "cards/fm24055477.png"
    },
    "traits": {
     "skin": "#D7A57E",
@@ -20760,7 +20776,7 @@
    "source": {
     "file": "Matija Malekinušić Section: Football Manager cut-out face (sortitoutsi megapack, FM id 24051733)",
     "via": "card",
-    "image": "cards/fm24051733.jpg"
+    "image": "cards/fm24051733.png"
    },
    "traits": {
     "skin": "#D7A57E",
@@ -20784,7 +20800,7 @@
    "source": {
     "file": "Silvio Ilinković Section: Football Manager cut-out face (sortitoutsi megapack, FM id 24065860)",
     "via": "card",
-    "image": "cards/fm24065860.jpg"
+    "image": "cards/fm24065860.png"
    },
    "traits": {
     "skin": "#D7A57E",
@@ -20808,7 +20824,7 @@
    "source": {
     "file": "Franko Sabljić Section: Football Manager cut-out face (sortitoutsi megapack, FM id 2000153503)",
     "via": "card",
-    "image": "cards/fm2000153503.jpg"
+    "image": "cards/fm2000153503.png"
    },
    "traits": null,
    "file": "/album/stickers/zrinjski-mostar/33.webp"
@@ -20824,7 +20840,7 @@
    "source": {
     "file": "Matej Šakota Section: Football Manager cut-out face (sortitoutsi megapack, FM id 2000208598)",
     "via": "card",
-    "image": "cards/fm2000208598.jpg"
+    "image": "cards/fm2000208598.png"
    },
    "traits": {
     "skin": "#D7A57E",
@@ -20848,7 +20864,7 @@
    "source": {
     "file": "Tomislav Kiš Section: Football Manager cut-out face (sortitoutsi megapack, FM id 24021632)",
     "via": "card",
-    "image": "cards/fm24021632.jpg"
+    "image": "cards/fm24021632.png"
    },
    "traits": {
     "skin": "#D7A57E",
@@ -20872,7 +20888,7 @@
    "source": {
     "file": "Toni Majić Section: Football Manager cut-out face (sortitoutsi megapack, FM id 2000213981)",
     "via": "card",
-    "image": "cards/fm2000213981.jpg"
+    "image": "cards/fm2000213981.png"
    },
    "traits": {
     "skin": "#D7A57E",

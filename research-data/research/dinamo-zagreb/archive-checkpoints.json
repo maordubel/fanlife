@@ -10,15 +10,14 @@
   "observedTotalDocuments": 3,
   "observedTotalPages": null,
   "perPage": 1,
-  "queue": [
-   "/en/timeline/145"
-  ],
+  "queue": [],
   "seen": [
    "/hr/klub/povijest",
-   "/en/club/history"
+   "/en/club/history",
+   "/en/timeline/145"
   ],
   "state": "blocked",
-  "updatedAt": "2026-11-22T11:40:41.279Z",
+  "updatedAt": "2026-11-30T14:28:25.772Z",
   "lastError": "HTTP 403 — a refusal is an answer"
  },
  "bad-blue-boys:posts": {
@@ -27,13 +26,13 @@
   "collection": "posts",
   "queryFingerprint": "71267f71b4c22daf",
   "parserVersion": "editorial-catalogue-v1",
-  "nextPage": 5,
-  "lastCommittedPage": 4,
+  "nextPage": 4,
+  "lastCommittedPage": 3,
   "observedTotalDocuments": 79,
   "observedTotalPages": 4,
   "perPage": 25,
-  "state": "listed",
-  "updatedAt": "2026-11-22T11:40:48.430Z",
+  "state": "partial_budget",
+  "updatedAt": "2026-11-30T14:28:33.313Z",
   "lastError": null
  },
  "bad-blue-boys:pages": {
@@ -48,7 +47,7 @@
   "observedTotalPages": 1,
   "perPage": 25,
   "state": "listed",
-  "updatedAt": "2026-11-22T11:40:48.430Z",
+  "updatedAt": "2026-11-30T14:28:36.473Z",
   "lastError": null
  },
  "hns-semafor:html": {
@@ -67,7 +66,7 @@
    "/klubovi/609/gnk-dinamo/"
   ],
   "state": "blocked",
-  "updatedAt": "2026-11-22T11:40:48.430Z",
+  "updatedAt": "2026-11-30T14:28:36.474Z",
   "lastError": "HTTP 403 — a refusal is an answer"
  },
  "wikipedia-dinamo-records:html": {
@@ -86,7 +85,7 @@
    "/wiki/Dinamo_Zagreb_records_and_statistics"
   ],
   "state": "listed",
-  "updatedAt": "2026-11-22T11:40:48.645Z",
+  "updatedAt": "2026-11-30T14:28:36.831Z",
   "lastError": null
  },
  "nft-dinamo:html": {
@@ -104,8 +103,8 @@
   "seen": [
    "/club/504/1953/Dinamo_Zagreb.html"
   ],
-  "state": "listed",
-  "updatedAt": "2026-11-22T11:40:49.460Z",
-  "lastError": null
+  "state": "blocked",
+  "updatedAt": "2026-11-30T14:28:37.895Z",
+  "lastError": "Redirect to /club/504/1953_1/Dinamo_Zagreb.html — the same origin — not followed"
  }
 }

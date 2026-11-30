@@ -30595,6 +30595,11 @@
    "reason": "no clear face on any card"
   },
   {
+   "id": "hapoel-petah-tikva:pl_8a9ace5406",
+   "name": "Austin Ejide",
+   "reason": "no clear face on any card"
+  },
+  {
    "id": "hapoel-petah-tikva:pl_872452577d",
    "name": "David Gomez",
    "reason": "no clear face on any card"
@@ -30607,11 +30612,6 @@
   {
    "id": "hapoel-petah-tikva:pl_8c724ba4f1",
    "name": "Oded Gavish",
-   "reason": "no clear face on any card"
-  },
-  {
-   "id": "hapoel-petah-tikva:pl_8a9ace5406",
-   "name": "Austin Ejide",
    "reason": "no clear face on any card"
   },
   {
@@ -30955,13 +30955,13 @@
    "reason": "no clear face on any card"
   },
   {
-   "id": "raja-casablanca:pl_521b43d177",
-   "name": "Mehdi Moubarik",
+   "id": "raja-casablanca:pl_8ddf299f42",
+   "name": "Bouchaib El Moubarki",
    "reason": "no clear face on any card"
   },
   {
-   "id": "raja-casablanca:pl_8ddf299f42",
-   "name": "Bouchaib El Moubarki",
+   "id": "raja-casablanca:pl_521b43d177",
+   "name": "Mehdi Moubarik",
    "reason": "no clear face on any card"
   },
   {
@@ -30987,6 +30987,11 @@
   {
    "id": "st-pauli:pl_68311278eb",
    "name": "Maik Galakos",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "st-pauli:pl_fcf8914f4b",
+   "name": "Fred Klaus",
    "reason": "no clear face on any card"
   },
   {
@@ -31045,6 +31050,11 @@
    "reason": "no clear face on any card"
   },
   {
+   "id": "st-pauli:pl_5530342a2e",
+   "name": "Guido Burgstaller",
+   "reason": "no clear face on any card"
+  },
+  {
    "id": "st-pauli:pl_3effcdb919",
    "name": "Tore Reginiussen",
    "reason": "no clear face on any card"
@@ -31052,16 +31062,6 @@
   {
    "id": "st-pauli:pl_01961ea057",
    "name": "Joel Fujita",
-   "reason": "no clear face on any card"
-  },
-  {
-   "id": "st-pauli:pl_fcf8914f4b",
-   "name": "Fred Klaus",
-   "reason": "no clear face on any card"
-  },
-  {
-   "id": "st-pauli:pl_5530342a2e",
-   "name": "Guido Burgstaller",
    "reason": "no clear face on any card"
   },
   {
@@ -31087,6 +31087,26 @@
   {
    "id": "wydad-casablanca:pl_c59edc9261",
    "name": "Bobley Anderson",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "al-ahly:pl_b4c12151ef",
+   "name": "Mohamed Shawky",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "atalanta:pl_b65436d72f",
+   "name": "Ibrahim Sulemana",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "hapoel-petah-tikva:pl_1097979730",
+   "name": "M'peti Nimba",
+   "reason": "no clear face on any card"
+  },
+  {
+   "id": "maccabi-haifa:pl_21e4eaef8f",
+   "name": "Ali Mohamed",
    "reason": "no clear face on any card"
   }
  ]

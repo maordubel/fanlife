@@ -86,7 +86,7 @@
    "url": "https://webws.365scores.com/web/game/?gameId=4850877",
    "publisher": "365Scores",
    "access": "available",
-   "checkedAt": "2026-11-22"
+   "checkedAt": "2026-11-30"
   },
   {
    "id": "s365-4732311",
@@ -126,7 +126,7 @@
    "url": "https://webws.365scores.com/web/game/?gameId=4827754",
    "publisher": "365Scores",
    "access": "available",
-   "checkedAt": "2026-11-22"
+   "checkedAt": "2026-11-30"
   },
   {
    "id": "s365-4732320",
@@ -215,9 +215,149 @@
    "publisher": "365Scores",
    "access": "available",
    "checkedAt": "2026-11-22"
+  },
+  {
+   "id": "s365-4731413",
+   "title": "365Scores: HNK Gorica 0-3 Dinamo Zagreb, 2026-11-29",
+   "url": "https://webws.365scores.com/web/game/?gameId=4731413",
+   "publisher": "365Scores",
+   "access": "available",
+   "checkedAt": "2026-11-30"
+  },
+  {
+   "id": "ls-lu-1787218",
+   "title": "LiveScore: HNK Gorica 0-3 Dinamo Zagreb, 2026-11-29 (line-ups)",
+   "url": "https://prod-cdn-public-api.livescore.com/v1/api/app/lineups/soccer/1787218",
+   "publisher": "LiveScore",
+   "access": "available",
+   "checkedAt": "2026-11-30"
+  },
+  {
+   "id": "s365-4732282",
+   "title": "365Scores: Dinamo Zagreb 3-2 Istra 1961, 2026-11-22",
+   "url": "https://webws.365scores.com/web/game/?gameId=4732282",
+   "publisher": "365Scores",
+   "access": "available",
+   "checkedAt": "2026-11-30"
+  },
+  {
+   "id": "ls-lu-1787214",
+   "title": "LiveScore: Dinamo Zagreb 3-2 Istra 1961, 2026-11-22 (line-ups)",
+   "url": "https://prod-cdn-public-api.livescore.com/v1/api/app/lineups/soccer/1787214",
+   "publisher": "LiveScore",
+   "access": "available",
+   "checkedAt": "2026-11-30"
   }
  ],
  "matches": [
+  {
+   "id": "a-m-2026-11-29-hnk-gorica-dinamo-zagreb",
+   "value": {
+    "name": "HNK Gorica 0-3 Dinamo Zagreb",
+    "on": "2026-11-29",
+    "competition": "HNL",
+    "score": "0-3",
+    "venue": null,
+    "lineup": [
+     "Dominik Kotarski",
+     "Matteo Vinlöf",
+     "Stjepan Radeljic",
+     "Niko Galesic",
+     "Paul Tabinas",
+     "Josip Misic",
+     "Arbër Hoxha",
+     "Luka Ivanusec",
+     "Miha Zajc",
+     "Dani Rodríguez",
+     "Dion Beljo"
+    ],
+    "bench": [
+     "Sergi Domínguez",
+     "Kirill Kravtsov",
+     "Lukas Kacavenda",
+     "Fran Topić",
+     "Luka Stojkovic",
+     "Ivan Filipovic",
+     "Scott McKenna",
+     "Moris Valincic",
+     "Bruno Goda",
+     "Mislav Oršić",
+     "Smail Prevljak",
+     "Aleks Stojaković"
+    ],
+    "scorers": [
+     "Arbër Hoxha",
+     "Arbër Hoxha",
+     "Fran Topić"
+    ]
+   },
+   "sources": [
+    "s365-4731413",
+    "ls-lu-1787218"
+   ],
+   "researchedAt": "2026-11-30",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "notes": "Two publishers (365Scores, LiveScore) agree on date, clubs, score and the starting eleven (≥10 of 11 surnames); both print the same scorers.",
+   "confidence": 3,
+   "status": "approved",
+   "approvedAt": "2026-11-30",
+   "approvedBy": "automated:cross-source-review-league-lineups-dinamo-zagreb"
+  },
+  {
+   "id": "a-m-2026-11-22-dinamo-zagreb-istra-1961",
+   "value": {
+    "name": "Dinamo Zagreb 3-2 Istra 1961",
+    "on": "2026-11-22",
+    "competition": "HNL",
+    "score": "3-2",
+    "venue": null,
+    "lineup": [
+     "Dominik Kotarski",
+     "Matteo Vinlöf",
+     "Niko Galesic",
+     "Sergi Domínguez",
+     "Moris Valincic",
+     "Josip Misic",
+     "Arbër Hoxha",
+     "Luka Stojkovic",
+     "Lukas Kacavenda",
+     "Fran Topić",
+     "Dion Beljo"
+    ],
+    "bench": [
+     "Luka Ivanusec",
+     "Miha Zajc",
+     "Dani Rodríguez",
+     "Mislav Oršić",
+     "Aleks Stojaković",
+     "Ivan Filipovic",
+     "Stjepan Radeljic",
+     "Paul Tabinas",
+     "Bruno Goda",
+     "Kirill Kravtsov",
+     "Mateo Lisica",
+     "Smail Prevljak"
+    ],
+    "scorers": [
+     "Luka Stojkovic",
+     "Fran Topić",
+     "Dani Rodríguez"
+    ]
+   },
+   "sources": [
+    "s365-4732282",
+    "ls-lu-1787214"
+   ],
+   "researchedAt": "2026-11-30",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "notes": "Two publishers (365Scores, LiveScore) agree on date, clubs, score and the starting eleven (≥10 of 11 surnames); both print the same scorers.",
+   "confidence": 3,
+   "status": "approved",
+   "approvedAt": "2026-11-30",
+   "approvedBy": "automated:cross-source-review-league-lineups-dinamo-zagreb"
+  },
   {
    "id": "a-m-2026-11-08-nk-varazdin-dinamo-zagreb",
    "value": {
@@ -521,7 +661,7 @@
    "sources": [
     "s365-4850877"
    ],
-   "researchedAt": "2026-11-22",
+   "researchedAt": "2026-11-30",
    "parserCertainty": "high",
    "conflictFree": true,
    "notes": "One publisher only — LiveScore has no full eleven for this match.",
@@ -673,7 +813,7 @@
    "sources": [
     "s365-4827754"
    ],
-   "researchedAt": "2026-11-22",
+   "researchedAt": "2026-11-30",
    "parserCertainty": "high",
    "conflictFree": true,
    "notes": "One publisher only — LiveScore lists no matching match (date, both clubs, score).",
