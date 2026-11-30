@@ -79,6 +79,7 @@ import {onLines} from '@/lib/life/hood/places/court'
 import {breadAfter, breadAsk, breadFlag, breadHold, breadHome, breadNow, breadStart, type Bread, type BreadEnd} from '@/lib/life/hood/bread'
 import {SHUTTER, canShoot, frameFlag, printed, shutterAim, shutterPress, shutterStart, shutterStep, type Angle, type FrameKind, type Shutter} from '@/lib/life/hood/shutter'
 import {CLEAN_LIFTS, DISPLAY, canLift, displayAim, displayFlag, displayPress, displayStart, displayStep, type Display, type DisplayEvent} from '@/lib/life/hood/display'
+import {SEATS, TRIP, TRIP_OWED, tripEnd, tripFlag, tripKept, tripNow, waysOpen, type Seat, type Way as TripWay} from '@/lib/life/hood/trip'
 import {DOOR_SCARF, MUM_LINE, doorScarfThere, tuneAt, tunePress, tuneStart, tuneZone, tunedFlag, type Tune} from '@/lib/life/hood/tune'
 import {nextMissions} from '@/lib/life/hood/story'
 import {LifeSound} from '../sound'
@@ -360,7 +361,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
     // the ball at the threshold (threshold.ts): the press is handled where the ball is stepped
     if (u === 'ball') { threshPress.current = true; return }
     // a scene of the screenplay (scenes.ts): he looks, and it opens
-    if (u === 'scene') { const id = sceneRef.current; if (id) { cue('click'); setBeats([{k: 'gesture', id: id === 'the-eye' ? 'eye' : 'scene', mission: id}]); go({t: 'story'}) } return }
+    if (u === 'scene') { const id = sceneRef.current; if (id) { cue('click'); setBeats([id === 'the-list' ? {k: 'gesture', id: 'trip', mission: 'way'} : {k: 'gesture', id: id === 'the-eye' ? 'eye' : 'scene', mission: id}]); go({t: 'story'}) } return }
     // to two, on the court (courtGame.ts): stepping into the circle starts it; with the ball at his feet the press is the shot
     if (u === 'display') { const now = performance.now() / 1000, d = dispRef.current
       if (!d) { dispRef.current = displayStart(now); setLifting(true); cue('pickup'); showBanner('minor', hoodWord('hood.display.start'), hoodWord('hood.display.start.sub')); return }
@@ -807,7 +808,9 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
           if (breadRef.current?.phase === 'out' && at.includes('kiosk')) { if (sceneRef.current) { sceneRef.current = null; setSceneNow(null) } return 'bread' as const }
           const sc = at.length ? sceneAt({age: ps.age, at, flags: ps.flags, busy: !!playRef.current.plan, matchday: ps.day === 6}) : null
           // (with no scene there, the kiosk's window has this week's shirt: shirtEye.ts)
-          const eye = !sc && at.includes('kiosk') && !playRef.current.plan && shirtEye({things: club.things, born: club.born, age: ps.age, week: ps.week, flags: ps.flags}) ? 'the-eye' : null, sid = sc?.id ?? eye
+          const eye = !sc && at.includes('kiosk') && !playRef.current.plan && shirtEye({things: club.things, born: club.born, age: ps.age, week: ps.week, flags: ps.flags}) ? 'the-eye' : null
+          // (and at the corner, once a year, the away list is pinned up: trip.ts)
+          const trip = !sc && !eye && at.includes('corner') && tripNow({age: ps.age, matchday: ps.day === 6, busy: !!playRef.current.plan, flags: ps.flags}) ? 'the-list' : null, sid = sc?.id ?? eye ?? trip
           if (sid !== sceneRef.current) { sceneRef.current = sid; setSceneNow(sid) }
           return sid ? 'scene' as const : null })() ?? (() => {
           // the song (chant.ts): at the barrier or in the stand, after kick-off, once a matchday
@@ -994,7 +997,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   // (a quest starts by his own act: after the first chapter nobody is put on the glass for him; he has only heard about them)
   const objective = active ? w(stepKey!) : tracked ? w('story.next.life', {who: names[focus!.giver] ?? w(`hood.who.${focus!.giver}`)}) : waypoint ? wayName : book.heard.length ? w('hood.free.heard', {n: String(book.heard.length)}) : w('hood.free')
   const nearPerson = nearId ? w('hood.hud.talk.to', {name: names[nearId] ?? ''}) : null
-  const nearUse = useAt === 'bread' ? w('hood.bread.use') : useAt === 'camera' ? w(shooting ? 'hood.frame.press' : 'hood.frame.use') : useAt === 'display' ? w(lifting ? 'hood.display.press' : 'hood.display.use') : useAt === 'scene' && sceneNow === 'the-eye' ? w('hood.eye.see') : useAt === 'chant' ? w(chanting ? 'hood.chant.keep' : 'hood.chant.use') : useAt === 'ball' ? w('hood.threshold.pass') : useAt === 'scene' ? (sceneNow ? w(`hood.scene.${sceneNow}.see`) : null) : useAt === 'court' ? w(gameOn ? 'hood.court.shoot' : 'hood.court.use') : useAt === 'desk' || useAt === 'swap' || useAt === 'bell' ? w(`hood.school.use.${useAt}`) : useAt ? w(useAt === 'table' && !morningAfter({age: play.state.age, done: play.state.done, nights, flags: play.state.flags}) ? (captionFor({age: play.state.age, done: play.state.done, nights, flags: play.state.flags}) ? 'hood.home.use.caption' : 'hood.home.use.table.none') : useAt === 'radio' && tuning ? 'hood.home.use.tune' : `hood.home.use.${useAt}`) : null
+  const nearUse = useAt === 'bread' ? w('hood.bread.use') : useAt === 'camera' ? w(shooting ? 'hood.frame.press' : 'hood.frame.use') : useAt === 'display' ? w(lifting ? 'hood.display.press' : 'hood.display.use') : useAt === 'scene' && sceneNow === 'the-eye' ? w('hood.eye.see') : useAt === 'scene' && sceneNow === 'the-list' ? w('hood.trip.see') : useAt === 'chant' ? w(chanting ? 'hood.chant.keep' : 'hood.chant.use') : useAt === 'ball' ? w('hood.threshold.pass') : useAt === 'scene' ? (sceneNow ? w(`hood.scene.${sceneNow}.see`) : null) : useAt === 'court' ? w(gameOn ? 'hood.court.shoot' : 'hood.court.use') : useAt === 'desk' || useAt === 'swap' || useAt === 'bell' ? w(`hood.school.use.${useAt}`) : useAt ? w(useAt === 'table' && !morningAfter({age: play.state.age, done: play.state.done, nights, flags: play.state.flags}) ? (captionFor({age: play.state.age, done: play.state.done, nights, flags: play.state.flags}) ? 'hood.home.use.caption' : 'hood.home.use.table.none') : useAt === 'radio' && tuning ? 'hood.home.use.tune' : `hood.home.use.${useAt}`) : null
   const placeName = place ? w(`hood.place.${place}`) : null
   const screen = shell.screen
   // the cold open is a picture of people (film.ts), so it is shown clean; with reduced motion it stays the soft crane
@@ -1146,6 +1149,14 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
         return <ShirtEyeCard w={w} eye={ey} label={seasonLabel} onPick={right => { const st = playRef.current.state
           setPlay({...playRef.current, state: {...st, flags: {...st.flags, [eyeFlag(st.week)]: right ? 'right' : true, ...(right ? {[EYE_RIGHT]: (Number(st.flags[EYE_RIGHT]) || 0) + 1} : {})}, ...(right && (Number(st.flags[EYE_RIGHT]) || 0) < 3 ? {bonds: {...st.bonds, kiosk: (st.bonds.kiosk ?? 0) + 1}} : {})}}); cue(right ? 'stamp-new' : 'click'); sceneRef.current = null; setSceneNow(null) // (the man's regard is earned three times, not every week for ever)
           window.setTimeout(() => showBanner(right ? 'major' : 'minor', hoodWord(right ? 'hood.eye.right' : 'hood.eye.wrong', {season: seasonLabel(ey.kit.year)}), hoodWord(right ? 'hood.eye.right.sub' : 'hood.eye.wrong.sub', {season: seasonLabel(ey.kit.year)})), 600); window.setTimeout(persist, 0); nextBeat() }} /> })()}
+      {/* the away list (trip.ts): the way, with his own money; then one place short, and the mate he promised to wait for */}
+      {beat?.k === 'gesture' && beat.id === 'trip' && beat.mission === 'way' && <GestureCard w={w} view={{id: 'trip', kickerKey: 'hood.trip.kicker', titleKey: 'hood.trip.title', sayKey: 'hood.trip.say', sayArgs: {money: String(play.state.money)},
+        picks: waysOpen(play.state.bonds).map(x => ({id: x, key: `hood.trip.way.${x}`, args: {fare: String(TRIP.fare[x])}, icon: x === 'coach' ? 'sit' as const : x === 'train' ? 'rail' as const : 'coat' as const}))}} onPick={id => { cue('click'); setBeats([{k: 'gesture', id: 'trip', mission: `seat:${id}`}]) }} />}
+      {beat?.k === 'gesture' && beat.id === 'trip' && beat.mission?.startsWith('seat:') && (() => { const way = beat.mission.slice(5) as TripWay
+        return <GestureCard w={w} view={{id: 'trip', kickerKey: 'hood.trip.seat.kicker', titleKey: `hood.trip.seat.title.${way}`, sayKey: `hood.trip.seat.say.${way}`, picks: SEATS.map(q => ({id: q, key: `hood.trip.seat.${way}.${q}`, icon: q === 'give' ? 'give' as const : q === 'take' ? 'coat' as const : 'hold' as const}))}} onPick={id => { const st = playRef.current.state, e = tripEnd(way, id as Seat, st.money)
+          setPlay({...playRef.current, state: {...st, money: e.moneyAfter, rep: st.rep + e.rep, ...(e.bond ? {bonds: {...st.bonds, mate: (st.bonds.mate ?? 0) + e.bond}} : {}), flags: {...st.flags, [tripFlag(st.age)]: tripKept(way, id as Seat), 'trip:arrived': e.arrives, ...(e.owes ? {[TRIP_OWED]: true} : {})}}})
+          window.setTimeout(() => showBanner('major', hoodWord(`hood.trip.after.${way}.${id}`), hoodWord(`hood.trip.${e.arrives}`)), 600); if (e.owes) window.setTimeout(() => showBanner('minor', hoodWord('hood.trip.owes')), 6400)
+          cue('stamp-new'); window.setTimeout(persist, 0); nextBeat() }} /> })()}
       {/* the contact strip (shutter.ts): of the frames he took, one is printed and kept, with where he stood */}
       {beat?.k === 'gesture' && beat.id === 'print' && beat.mission && (() => { const [fs, ang] = beat.mission.split('|'), frames = (fs ?? '').split(',').filter(Boolean) as FrameKind[], angle = (ang === 'stand' ? 'stand' : 'barrier') as Angle
         return <GestureCard w={w} view={{id: 'print', kickerKey: 'hood.frame.kicker', titleKey: 'hood.frame.title', sayKey: 'hood.frame.say', picks: frames.map((k, i) => ({id: String(i), key: `hood.frame.${k}`, icon: 'paper' as const}))}} onPick={id => { const st = playRef.current.state, kind = frames[Number(id)] ?? 'early', key = `w${st.week}d${st.day}`

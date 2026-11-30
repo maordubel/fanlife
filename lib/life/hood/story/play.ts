@@ -207,7 +207,7 @@ export type Beat =
   | {k: 'chapter'; from: number | null; to: number; next: string | null; stage: string}
   | {k: 'stage-end'; stage: string}
   /** a directed moment: one picture, one line, three things his hands can do (`hood/gesture.ts`) */
-  | {k: 'gesture'; id: 'long-way' | 'way-home' | 'after-loss' | 'scene' | /** the line under the cutting (hood/caption.ts) */ 'caption' | /** the shirt in the kiosk's window (hood/shirtEye.ts) */ 'eye' | /** the contact strip: which frame to print (hood/shutter.ts) */ 'print'; mission: string | null}
+  | {k: 'gesture'; id: 'long-way' | 'way-home' | 'after-loss' | 'scene' | /** the line under the cutting (hood/caption.ts) */ 'caption' | /** the shirt in the kiosk's window (hood/shirtEye.ts) */ 'eye' | /** the contact strip: which frame to print (hood/shutter.ts) */ 'print' | /** the away list: the way, then one place short (hood/trip.ts) */ 'trip'; mission: string | null}
   /** the feel pass: the paper the morning after a dated matchday (the headline is the archive row's), his name in the caption */
   | {k: 'paper'; mission: string; night: ArchiveRef; age: number}
   /** the feel pass: the stage looked back on — his ways, the Box, the people, the Heart (`feel/voice.ts → recapOf`) */

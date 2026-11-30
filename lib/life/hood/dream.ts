@@ -29,7 +29,7 @@ export function dreamCount(id: DreamId, s: DreamLife): number {
     case 'terrace': return Math.max(0, s.rep)
     case 'teller': return flagsWhere(s.flags, 'home:clip:', v => !!v) + flagsWhere(s.flags, 'note:', v => v === 'written' || v === 'folded') + flagsWhere(s.flags, 'caption:', v => !!v) + flagsWhere(s.flags, 'frame:', v => typeof v === 'string' && v.startsWith('moment:'))
     case 'maker': return s.keeps.length
-    case 'host': return Object.values(s.bonds).filter(n => (n ?? 0) >= 2).length
+    case 'host': return Object.values(s.bonds).filter(n => (n ?? 0) >= 2).length + flagsWhere(s.flags, 'trip:a', v => typeof v === 'string' && !v.endsWith(':take'))
   }
 }
 export const dreamOf = (flags: Readonly<Record<string, unknown>>): DreamId | null => { const v = flags[DREAM_FLAG]; return (DREAMS as readonly unknown[]).includes(v) ? v as DreamId : null }

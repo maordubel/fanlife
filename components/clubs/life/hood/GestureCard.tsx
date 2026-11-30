@@ -28,12 +28,12 @@ export function GestureCard({w, view, plate, onPick}: {w: (k: string, v?: Record
       <div className={css.lgGestureIn}>
         <p className={css.lgKicker + ' ' + css.lgIn}>{w(view.kickerKey)}</p>
         <h1 className={css.lgStoryTitle + ' ' + css.lgIn} style={{'--i': 1} as React.CSSProperties}>{w(view.titleKey)}</h1>
-        <p className={css.lgGestureSay + ' ' + css.lgIn} style={{'--i': 2} as React.CSSProperties}>{w(view.sayKey)}</p>
+        <p className={css.lgGestureSay + ' ' + css.lgIn} style={{'--i': 2} as React.CSSProperties}>{w(view.sayKey, view.sayArgs)}</p>
         <div className={css.lgGesturePicks}>
           {view.picks.map((p, i) => (
             <button key={p.id} type="button" className={css.lgGesturePick + ' min-h-tap ' + css.lgIn} style={{'--i': 3 + i} as React.CSSProperties} data-life={`hood-gesture-${p.id}`} onClick={() => onPick(p.id)}>
               <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d={GLYPH[p.icon]} /></svg>
-              <span>{w(p.key)}</span>
+              <span>{w(p.key, p.args)}</span>
             </button>
           ))}
         </div>
