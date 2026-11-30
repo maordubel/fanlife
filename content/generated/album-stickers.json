@@ -14347,15 +14347,11 @@
    "person_id": "pl_2b222112b2",
    "name": "Minas Hantzidis",
    "code": "OLY–18",
-   "status": "photo",
-   "portrait": "card",
-   "frame": "club",
+   "status": "silhouette",
+   "portrait": null,
+   "frame": null,
    "qid": "Q667730",
-   "source": {
-    "file": "Minas Hantzidis Section: Bayer 04 Leverkusen No. 204 / German Football Bundesliga 1986-1987 (Panini)",
-    "via": "card",
-    "image": "cards/66cde981c6a8f5a724ce1c3c.jpg"
-   },
+   "source": null,
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -14838,9 +14834,9 @@
    "frame": "club",
    "qid": "Q448099",
    "source": {
-    "file": "Predrag Djordjevic Section: Olympiacos CFP No. 272 / UEFA Champions League 2007-2008 (Panini)",
+    "file": "Predrag Djordjevic Section: Football Manager cut-out face (sortitoutsi megapack, FM id 114657)",
     "via": "card",
-    "image": "cards/660e79aa879f07d7616b62cc.jpg"
+    "image": "cards/fm114657.png"
    },
    "traits": {
     "skin": "#D7A57E",
@@ -14862,9 +14858,9 @@
    "frame": "club",
    "qid": "Q201776",
    "source": {
-    "file": "Vasilis Torosidis Section: Bologna No. 70 / Calciatori 2017-2018 (Panini)",
+    "file": "Vasilis Torosidis Section: Football Manager cut-out face (sortitoutsi megapack, FM id 688241)",
     "via": "card",
-    "image": "cards/47c996299b9f545a6ec026dc.jpg"
+    "image": "cards/fm688241.png"
    },
    "traits": null,
    "file": "/album/stickers/olympiacos/29.webp"
@@ -14878,9 +14874,9 @@
    "frame": "club",
    "qid": "Q313822",
    "source": {
-    "file": "Kostas Fortounis Section: Olympiacos FC No. LE-KF / FIFA 365: 2023-2024. Adrenalyn XL (Panini)",
+    "file": "Kostas Fortounis Section: Football Manager cut-out face (sortitoutsi megapack, FM id 36042095)",
     "via": "card",
-    "image": "cards/87bd7a3e3bcf61b0ff8d76f7.jpg"
+    "image": "cards/fm36042095.png"
    },
    "traits": null,
    "file": "/album/stickers/olympiacos/30.webp"
@@ -14894,9 +14890,9 @@
    "frame": "club",
    "qid": "Q1919",
    "source": {
-    "file": "Mathieu Valbuena Section: Olympiacos FC No. 273 / FIFA 365: 2022-2023. Adrenalyn XL (Panini)",
+    "file": "Mathieu Valbuena Section: Football Manager cut-out face (sortitoutsi megapack, FM id 8430055)",
     "via": "card",
-    "image": "cards/a28511c625df2e7ac8b7302d.jpg"
+    "image": "cards/fm8430055.png"
    },
    "traits": null,
    "file": "/album/stickers/olympiacos/31.webp"
@@ -14910,9 +14906,9 @@
    "frame": "club",
    "qid": "Q30122316",
    "source": {
-    "file": "Mady Camara Section: Olympiacos FC No. 130 / FIFA 365: 2021-2022. Adrenalyn XL (Panini)",
+    "file": "Mady Camara Section: Football Manager cut-out face (sortitoutsi megapack, FM id 89058721)",
     "via": "card",
-    "image": "cards/d00c3f15b84dcabda41e3f9c.jpg"
+    "image": "cards/fm89058721.png"
    },
    "traits": {
     "skin": "#D7A57E",
@@ -14934,9 +14930,9 @@
    "frame": "club",
    "qid": "Q456482",
    "source": {
-    "file": "Youssef El Arabi Section: Olympiacos FC No. LE-YEA / FIFA 365: 2023-2024. Adrenalyn XL (Panini)",
+    "file": "Youssef El Arabi Section: Football Manager cut-out face (sortitoutsi megapack, FM id 29023774)",
     "via": "card",
-    "image": "cards/4a765103c82334b3aeb0f232.jpg"
+    "image": "cards/fm29023774.png"
    },
    "traits": null,
    "file": "/album/stickers/olympiacos/33.webp"
@@ -14950,9 +14946,9 @@
    "frame": "club",
    "qid": "Q5218462",
    "source": {
-    "file": "Daniel Podence Section: Wolverhampton Wanderers No. 366 / English Premier League 2023-2024. Adrenalyn XL (Panini)",
+    "file": "Daniel Podence Section: Football Manager cut-out face (sortitoutsi megapack, FM id 55063406)",
     "via": "card",
-    "image": "cards/92a386a811b664f254bdb9d3.jpg"
+    "image": "cards/fm55063406.png"
    },
    "traits": {
     "skin": "#D7A57E",
@@ -14974,9 +14970,9 @@
    "frame": "club",
    "qid": "Q25350200",
    "source": {
-    "file": "Georgios Masouras Section: Olympiacos FC No. 218 / FIFA 365 2025 (Panini)",
+    "file": "Georgios Masouras Section: Football Manager cut-out face (sortitoutsi megapack, FM id 36095783)",
     "via": "card",
-    "image": "cards/c8f3900d05d57715a7e5debd.jpg"
+    "image": "cards/fm36095783.png"
    },
    "traits": null,
    "file": "/album/stickers/olympiacos/35.webp"
