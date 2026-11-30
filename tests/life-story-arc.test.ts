@@ -140,6 +140,8 @@ function applyAll(s: StoryState, effects: readonly Effect[]): StoryState {
     else if ('bond' in e) n.bonds[e.bond] = (n.bonds[e.bond] ?? 0) + e.n
     else if ('money' in e) n.money = Math.max(0, n.money + e.money)
     else if ('rep' in e) n.rep += e.rep
+    else if ('drop' in e) n.keeps = n.keeps.filter(k => k !== e.drop)
+    else if (e.ifFlag && n.flags[e.ifFlag[0]] !== e.ifFlag[1]) continue
     else if (!n.keeps.includes(e.keep)) n.keeps.push(e.keep)
   }
   return n

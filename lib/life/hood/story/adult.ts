@@ -122,7 +122,7 @@ export const ADULT: Mission[] = [
     ],
     complication: {choices: [{id: 'the-old-step', effects: [{bond: 'mate', n: 2}]}, {id: 'a-new-one', effects: [{rep: 1}]}]},
     converge: talk('mate', 'story.s.no-reserved-place.after'),
-    aftermath: [{flag: 'story:back-together'}, {bond: 'mate', n: 2}],
+    aftermath: [{flag: 'story:back-together'}, {bond: 'mate', n: 2}, {keep: 'scarf', ifFlag: ['story:scarf', 'given']}],
   },
   /* 10 — the Box handed on */
   {

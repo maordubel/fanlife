@@ -4,6 +4,7 @@ import Link from 'next/link'
 import {useEffect, useRef, useState} from 'react'
 import type {HoodSettings} from '@/lib/life/hood/save'
 import {Icon} from './Icons'
+import {Spin} from './Spin'
 import css from './hood.module.css'
 
 type W = (k: string, extra?: Record<string, string>) => string
@@ -15,7 +16,7 @@ export function Wordmark({className}: {className?: string}) {
 }
 
 export function Boot({w, out}: {w: (k: string) => string; out: boolean}) {
-  return <div className={css.lgBoot} style={out ? {opacity: 0, pointerEvents: 'none'} : undefined} role="status" aria-label={w('hood.boot')}><Wordmark /><p>{w('hood.boot')}</p></div>
+  return <div className={css.lgBoot} style={out ? {opacity: 0, pointerEvents: 'none'} : undefined} role="status" aria-label={w('hood.boot')}><Wordmark /><p><Spin w={w} />{w('hood.boot')}</p></div>
 }
 
 /** whose game this is: the edition's own mark beside the words (FAN LIFE's roundel; rule two-logos) */
@@ -69,7 +70,7 @@ export function NameEntry({w, onGo, onBack, clean}: {w: W; onGo: (name: string) 
 }
 
 /** letterbox bars, a few beats of subtitle text over the live street, SKIP. `onBeat` lets the host move the camera's subject. */
-export function Cinematic({lines, w, reduced, onBeat, onDone, ms = 3800}: {lines: string[]; w: W; reduced: boolean; onBeat?: (i: number) => void; onDone: () => void; ms?: number}) {
+export function Cinematic({lines, w, reduced, onBeat, onDone, ms = 2800}: {lines: string[]; w: W; reduced: boolean; onBeat?: (i: number) => void; onDone: () => void; ms?: number}) {
   const [i, setI] = useState(0)
   const done = useRef(onDone), beat = useRef(onBeat)
   done.current = onDone; beat.current = onBeat
@@ -160,7 +161,7 @@ export function JobCard({w, title, onGo, onMap}: {w: W; title: string; onGo: () 
   return (
     <section className={css.lgScreen + ' ' + css.lgCardWrap} data-solid="true" aria-label={w('hood.card.kicker')} data-life="hood-card">
       <div className={css.lgCard}>
-        <span className={css.lgTick}><Icon n="check" /></span>
+        <span className={css.lgJobTick}><Icon n="check" /></span>
         <p className={css.lgKicker}>{w('hood.card.kicker')}</p>
         <h2>{title}</h2>
         <p>{w('hood.card.line')}</p>

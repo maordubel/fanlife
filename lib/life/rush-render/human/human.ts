@@ -24,6 +24,8 @@ export type HumanOptions = {
   rank?: number
   /** what a named person is known to wear; the street's people are varied by the troupe instead (no twins) */
   wear?: {cap?: boolean; beard?: boolean; glasses?: boolean}
+  /** the season's real shirt on the body (lib/life/hood/kitWear.ts): its strip on the second UV set, and the collar's colour */
+  kitTex?: THREE.Texture | null; kitKey?: string; trim?: string
 }
 type Act = {a: THREE.AnimationAction; w: number; want: number; once: boolean; manual: boolean; dur: number; on: boolean}
 type Live = {sp: number; ph: number; yaw: number; yr: number; hy: number; hx: number; sx: number; sy: number; sac: number; blink: number; seed: number; fresh: boolean
@@ -68,6 +70,21 @@ export function humanPoint(fig: THREE.Object3D | null | undefined, what: 'head' 
   if (what === 'head' || what === 'crown' || what === 'eyes') { b.head!.getWorldPosition(out); if (what === 'eyes') { b.eye_l!.getWorldPosition(out); b.eye_r!.getWorldPosition(v2); out.lerp(v2, 0.5) } else if (what === 'crown') out.y += 0.2 * h.scale * (h.asset!.height / 1.78) + 0.02; return out }
   if (what === 'neck') return b.neck_01!.getWorldPosition(out)
   return b[what === 'shoulderL' ? 'upperarm_l' : 'upperarm_r']!.getWorldPosition(out)
+}
+
+/**
+ * The bodies carry one UV set only (the pipeline's uv1 was never exported, checked on boy.glb: TEXCOORD_0 alone), so a
+ * shirt's strip had nothing to be read through and showed as one colour. The second set is made here from the bind pose,
+ * once per shared geometry: u runs round the body's axis (0.5 the front, 0 and 1 the back), v from the hem (0) to the
+ * shoulders (1), which is what `paintKit` paints for.
+ */
+export function wrapUv1(geo: THREE.BufferGeometry): void {
+  if (geo.getAttribute('uv1')) return
+  const p = geo.getAttribute('position'); if (!p) return
+  geo.computeBoundingBox(); const bb = geo.boundingBox!, cx = (bb.min.x + bb.max.x) / 2, cz = (bb.min.z + bb.max.z) / 2, y0 = bb.min.y, hy = Math.max(1e-6, bb.max.y - bb.min.y)
+  const uv = new Float32Array(p.count * 2)
+  for (let i = 0; i < p.count; i++) { uv[i * 2] = 0.5 + Math.atan2(p.getX(i) - cx, p.getZ(i) - cz) / (Math.PI * 2); uv[i * 2 + 1] = (p.getY(i) - y0) / hy }
+  geo.setAttribute('uv1', new THREE.BufferAttribute(uv, 2))
 }
 
 export function createTroupe(x: {max: number; lite: boolean}): Troupe {
@@ -130,9 +147,11 @@ export function createTroupe(x: {max: number; lite: boolean}): Troupe {
       const src = m.material as THREE.MeshStandardMaterial, nm = src.name
       // a look wears its own clothes in its own colours: only a plain body takes the club's top and a borrowed skin and hair
       if (a.look) { /* as dressed */ }
+      else if (nm === 'tint_top' && o.kitTex) { const tex = o.kitTex; wrapUv1(m.geometry)
+        m.material = mat(`${a.id}|top|kit|${o.kitKey}`, src, c => { c.map = tex; c.emissiveMap = tex; c.color.set('#ffffff'); c.emissive.set('#ffffff'); c.emissiveIntensity = 0.38; c.needsUpdate = true }) }
       else if (nm === 'tint_top') m.material = mat(`${a.id}|top|${o.top}`, src, c => { c.color.set(o.top).lerp(WHITE, 0.12); c.emissive.copy(c.color); c.emissiveIntensity = 0.4 })
       // the collar and cuffs in the scarf's second colour (the club's), or a deeper shade of the top
-      else if (nm === 'tint_trim') { const tc = o.scarf ? o.scarf.s : '#' + new THREE.Color(o.top).multiplyScalar(0.62).getHexString(); m.material = mat(`${a.id}|trim|${tc}`, src, c => { c.color.set(tc).lerp(WHITE, 0.1); c.emissive.copy(c.color); c.emissiveIntensity = 0.3 }) }
+      else if (nm === 'tint_trim') { const tc = o.trim ?? (o.scarf ? o.scarf.s : '#' + new THREE.Color(o.top).multiplyScalar(0.62).getHexString()); m.material = mat(`${a.id}|trim|${tc}`, src, c => { c.color.set(tc).lerp(WHITE, 0.1); c.emissive.copy(c.color); c.emissiveIntensity = 0.3 }) }
       else if (nm === 'skin' && tone) m.material = mat(`${a.id}|skin|${o.skin}`, src, c => { c.color.copy(tone); c.emissive.set('#ff9a70').multiply(tone) })
       else if (nm.endsWith('_hair') && o.hair) m.material = mat(`${a.id}|hair|${o.hair}`, src, c => { c.color.set(o.hair!).lerp(new THREE.Color('#ffffff'), 0.35) })
       else if (nm.endsWith('_brows') && o.hair) m.material = mat(`${a.id}|brow|${o.hair}`, src, c => { c.color.set(o.hair!).lerp(new THREE.Color('#ffffff'), 0.3) })
@@ -208,7 +227,7 @@ export function createTroupe(x: {max: number; lite: boolean}): Troupe {
     recast(fig, cast, patch) {
       const h = humanOf(fig); if (!h || gone || h.dead) return
       const o = {...h.o, ...patch}
-      if (h.cast === cast && Math.abs(o.height - h.o.height) < 0.005 && !!o.child === !!h.o.child && !!o.pack === !!h.o.pack && o.top === h.o.top) return
+      if (h.cast === cast && Math.abs(o.height - h.o.height) < 0.005 && !!o.child === !!h.o.child && !!o.pack === !!h.o.pack && o.top === h.o.top && o.kitKey === h.o.kitKey) return
       h.o = o; h.cast = cast
       strip(h)
       const u = h.root.userData as {child: boolean; tall: number}

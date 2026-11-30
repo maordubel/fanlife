@@ -15,7 +15,7 @@ export type FilmMood = 'neutral' | 'warm' | 'smile' | 'laugh' | 'proud' | 'surpr
 export type FilmPose = {speed?: number; mood?: FilmMood; joy?: number; lookDown?: number; celebrate?: boolean; gesture?: 'give' | 'thumb' | 'shoulder' | 'shrug' | 'wave' | 'scarfOn' | 'ruffle' | null; /** his hand goes to the boy: chest (handing over) or shoulder */ reach?: 'chest' | 'shoulder' | null; bend?: number}
 export type FilmActor = {x: number; z: number; /** the way he faces, radians (atan2(dx, dz)) */ face: number; pose: FilmPose}
 export type FilmCam = {x: number; y: number; z: number; lx: number; ly: number; lz: number; fov: number; /** nothing nearer the lens than this is in the picture (a bollard, a post beside a lens that stands in the street) */ near?: number}
-export type FilmInsert = 'shirt' | 'night' | null
+export type FilmInsert = 'shirt' | 'scarf' | 'night' | null
 export type FilmFrame = {id: FilmId; shot: number; /** the first frame of a shot: a cut, nothing eases across it */ cut: boolean; k: number; cam: FilmCam; hero: FilmActor; cast: (FilmActor & {who: string})[]; caption: string | null; insert: FilmInsert; done: boolean; /** the film's child has the scarf on in this frame (absent: on) */ kidScarf?: boolean; /** the scarf is round his neck in this frame (absent: as the life has it) */ scarf?: boolean; /** a thing held up in the picture (the season's real shirt): where it is, which way it faces, how wide */ prop: FilmProp | null}
 export type FilmProp = {kind: 'shirt'; x: number; y: number; z: number; face: number; w: number}
 /** where the film is played: he stands at `hero`, the other person at `who`, the ground lies toward `toward` */
@@ -51,7 +51,7 @@ const THE_SCARF: Film = {
       return {scarf: k > 0.5, cam: {...cam(add(add(g.H, g.d, 0.55), side, mix(1.0, 0.86, ease(k))), 1.0, add(g.H, g.d, 0.14), 0.94, mix(34, 29, ease(k))), near: 0.3},
         hero: {...g.H, face: face(g.H, g.K), pose: {mood: k < 0.5 ? 'surprised' : 'smile', lookDown: mix(-0.25, 0.4, ease(k))}}, other: {...dad, face: face(dad, g.H), pose: {mood: 'proud', gesture: 'scarfOn', reach: 'shoulder', bend: 0.34}}} }},
     // his face: down at it, then up at him
-    {dur: 3.4, caption: 'film.the-scarf.1', at: (k, g) => { const side = {x: -g.d.z, z: g.d.x}, dad = add(g.H, g.d, 0.62), e = ease(Math.min(1, k * 1.5))
+    {dur: 3.4, insert: 'scarf', caption: 'film.the-scarf.1', at: (k, g) => { const side = {x: -g.d.z, z: g.d.x}, dad = add(g.H, g.d, 0.62), e = ease(Math.min(1, k * 1.5))
       return {scarf: true, cam: cam(add(add(g.H, g.d, mix(1.3, 1.16, ease(k))), side, -0.62), 1.04, g.H, 1.04, g.tall ? 34 : 30),
         hero: {...g.H, face: face(g.H, g.K), pose: {mood: k < 0.5 ? 'smile' : 'proud', lookDown: mix(0.42, -0.3, e), joy: 0.8}}, other: {...dad, face: face(dad, g.H), pose: {mood: 'laugh', gesture: 'ruffle', reach: 'shoulder', bend: 0.25}}} }},
     // the two of them from behind, low: the colours, his hand on the boy's shoulder, the street up to the ground
