@@ -529,6 +529,10 @@ def main():
                 break
             ed = in_ed.get((club, st['id']))
             key = f"{club}:{st['id']}"
+            if ed and not all('Football Manager cut-out' in r['card_title'] for r in rs):
+                cur = (ledger['stickers'].get(f"{club}:{ed['slot']}") or {}).get('source') or {}
+                if 'Football Manager cut-out' in (cur.get('file') or ''):
+                    continue   # a Manager cut-out face (clean, current) is never replaced by a worn card scan
             prev = roster['stickers'].get(key)
             kit = (ed or {}).get('kit') or kits.get(st['eid'])
             if not kit:
