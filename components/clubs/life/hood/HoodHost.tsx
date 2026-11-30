@@ -77,6 +77,8 @@ import {THRESHOLD, thresholdBall, thresholdHis, thresholdStart, thresholdStep, t
 import {WINS_FLAG, WON_FLAG, gameAim, gameBall, gamePress, gameStart, gameStep, inCircle, TO_TWO, type CourtGame} from '@/lib/life/hood/courtGame'
 import {onLines} from '@/lib/life/hood/places/court'
 import {breadAfter, breadAsk, breadFlag, breadHold, breadHome, breadNow, breadStart, type Bread, type BreadEnd} from '@/lib/life/hood/bread'
+import {SHUTTER, canShoot, frameFlag, printed, shutterAim, shutterPress, shutterStart, shutterStep, type Angle, type FrameKind, type Shutter} from '@/lib/life/hood/shutter'
+import {CLEAN_LIFTS, DISPLAY, canLift, displayAim, displayFlag, displayPress, displayStart, displayStep, type Display, type DisplayEvent} from '@/lib/life/hood/display'
 import {DOOR_SCARF, MUM_LINE, doorScarfThere, tuneAt, tunePress, tuneStart, tuneZone, tunedFlag, type Tune} from '@/lib/life/hood/tune'
 import {nextMissions} from '@/lib/life/hood/story'
 import {LifeSound} from '../sound'
@@ -122,7 +124,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   const [cam, setCam] = useState<'chase' | 'eyes'>('chase'), [error, setError] = useState(false), [ready, setReady] = useState(false), [bootGone, setBootGone] = useState(false)
   const [sprintOn, setSprintOn] = useState(false), [ghost, setGhost] = useState(true), [stickAt, setStickAt] = useState<{x: number; y: number; dx: number; dy: number} | null>(null)
   const [jobState, setJobState] = useState<HoodRun['job']>('idle'), [objIx, setObjIx] = useState(-1)
-  const [place, setPlace] = useState<string | null>(null), [nearId, setNearId] = useState<PersonId | null>(null), [useAt, setUseAt] = useState<HomeUse | SchoolUse | 'court' | 'scene' | 'ball' | 'chant' | 'bread' | null>(null), useRef_ = useRef<HomeUse | SchoolUse | 'court' | 'scene' | 'ball' | 'chant' | 'bread' | null>(null)
+  const [place, setPlace] = useState<string | null>(null), [nearId, setNearId] = useState<PersonId | null>(null), [useAt, setUseAt] = useState<HomeUse | SchoolUse | 'court' | 'scene' | 'ball' | 'chant' | 'bread' | 'camera' | 'display' | null>(null), useRef_ = useRef<HomeUse | SchoolUse | 'court' | 'scene' | 'ball' | 'chant' | 'bread' | 'camera' | 'display' | null>(null)
   const [banner, setBanner] = useState<Banner | null>(null)
   const [talk, setTalk] = useState<{script: TalkScript; id: string} | null>(null)
   const [waypoint, setWaypoint] = useState<PlaceId | null>(null), [wear, setWear] = useState(true), [mapKey, setMapKey] = useState(0)
@@ -132,7 +134,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   const setPlay = useCallback((p: StoryPlay) => { playRef.current = p; setPlayState(p) }, [])
   const [beats, setBeats] = useState<Beat[]>([]), [flow, setFlow] = useState<FlowManifest | null>(null)
   const nights: Readonly<Record<string, ArchiveRef>> = useMemo(() => club.nights ?? {}, [club.nights])
-  const [caps, setCaps] = useState<{id: number; spot: string; key: string}[]>([]), [kick, setKick] = useState(false), [shoot, setShoot] = useState(false), aimEl = useRef<HTMLDivElement | null>(null), /** his hand is on the dial (tune.ts) */ lateRef = useRef<string | null>(null), /** the song he is leading at the barrier (chant.ts) */ chantRef = useRef<Chant | null>(null), [chanting, setChanting] = useState(false), /** the ball at the threshold (threshold.ts): `due` once the first talk is over */ threshRef = useRef<Threshold | 'due' | null>(null), threshPress = useRef(false), /** the screenplay scene that is there where he stands (scenes.ts) */ sceneRef = useRef<string | null>(null), [sceneNow, setSceneNow] = useState<string | null>(null), /** a directed moment waiting for the film to end (gesture.ts) */ gestureRef = useRef<{id: 'long-way'; mission: string} | null>(null), /** Mum's loaf (bread.ts) */ breadRef = useRef<Bread | null>(null), insideRef = useRef(true), tvSince = useRef<number | null>(null), tuneRef = useRef<Tune | null>(null), [tuning, setTuning] = useState(false), /** a game to two on the court (courtGame.ts) */ gameRef = useRef<CourtGame | null>(null), [gameOn, setGameOn] = useState(false)
+  const [caps, setCaps] = useState<{id: number; spot: string; key: string}[]>([]), [kick, setKick] = useState(false), [shoot, setShoot] = useState(false), aimEl = useRef<HTMLDivElement | null>(null), /** his hand is on the dial (tune.ts) */ lateRef = useRef<string | null>(null), /** the song he is leading at the barrier (chant.ts) */ chantRef = useRef<Chant | null>(null), [chanting, setChanting] = useState(false), /** the ball at the threshold (threshold.ts): `due` once the first talk is over */ threshRef = useRef<Threshold | 'due' | null>(null), threshPress = useRef(false), /** the screenplay scene that is there where he stands (scenes.ts) */ sceneRef = useRef<string | null>(null), [sceneNow, setSceneNow] = useState<string | null>(null), /** a directed moment waiting for the film to end (gesture.ts) */ gestureRef = useRef<{id: 'long-way'; mission: string} | null>(null), /** Mum's loaf (bread.ts) */ breadRef = useRef<Bread | null>(null), /** the card he holds as the end counts to three (display.ts) */ dispRef = useRef<Display | null>(null), [lifting, setLifting] = useState(false), /** the camera lifted in the stand (shutter.ts), and where he stands with it */ shutRef = useRef<Shutter | null>(null), angleRef = useRef<Angle>('barrier'), [shooting, setShooting] = useState(false), insideRef = useRef(true), tvSince = useRef<number | null>(null), tuneRef = useRef<Tune | null>(null), [tuning, setTuning] = useState(false), /** a game to two on the court (courtGame.ts) */ gameRef = useRef<CourtGame | null>(null), [gameOn, setGameOn] = useState(false)
   const ambRef = useRef<AmbState | null>(null), talkRef = useRef<{script: TalkScript; id: string} | null>(null), typingRef = useRef(false), capEls = useRef<Record<number, HTMLElement | null>>({}), capsRef = useRef<{id: number; spot: string; key: string}[]>([])
   const waypointRef = useRef<PlaceId | null>(null), wayLabelRef = useRef(''), pendingDone = useRef(false), wearRef = useRef(true), /** a new life woke in his room: the first offer waits until he is out beside its giver (opening.ts) */ wokeRef = useRef(false)
   const storeRef = useRef<ReturnType<typeof browserStore>>(null)
@@ -313,12 +315,22 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
     else { chantRef.current = null; setChanting(false); const cur = playRef.current.state, best = Math.max(Number(cur.flags[CHANT_BEST]) || 0, e.blocks), first = e.carried && Number(cur.flags[CHANT_BEST]) !== CHANT.blocks
       window.setTimeout(() => showBanner('major', hoodWord(e.carried ? 'hood.chant.carried' : 'hood.chant.died'), hoodWord(e.carried ? 'hood.chant.carried.sub' : e.blocks ? 'hood.chant.died.sub' : 'hood.chant.died.none', {n: String(e.blocks)})), 1400)
       setPlay({...playRef.current, state: {...cur, flags: {...cur.flags, [CHANT_BEST]: best}, ...(first ? {rep: cur.rep + 2} : {})}}); window.setTimeout(persist, 0) } } }
+  /** what the display did (display.ts): the row counts aloud; his card goes up with the end, before it or after it */
+  const displayEvents = (evs: readonly DisplayEvent[]) => { for (const e of evs) {
+    if (e.k === 'count') { cue('click'); showBanner('minor', hoodWord(`hood.display.count.${e.n}`)) }
+    else { dispRef.current = null; setLifting(false); const cur = playRef.current.state, key = `w${cur.week}d${cur.day}`, first = e.how === 'clean' && !cur.flags[CLEAN_LIFTS]
+      cue('roar'); showBanner('major', hoodWord(`hood.display.${e.how}`), hoodWord(`hood.display.${e.how}.sub`))
+      setPlay({...playRef.current, state: {...cur, flags: {...cur.flags, [displayFlag(key)]: e.how, ...(e.how === 'clean' ? {[CLEAN_LIFTS]: (Number(cur.flags[CLEAN_LIFTS]) || 0) + 1} : {})}, ...(first ? {rep: cur.rep + 1} : {})}}); window.setTimeout(persist, 0) } } }
+  /** the roll is closed (shutter.ts): with frames on it he chooses which one to print; with none he simply watched */
+  const rollOver = (sh: Shutter) => { shutRef.current = null; setShooting(false)
+    if (!sh.frames.length) { showBanner('minor', hoodWord('hood.frame.none'), hoodWord('hood.frame.none.sub')); return }
+    window.setTimeout(() => { if (shellRef.current.screen !== 'playing') return; setBeats([{k: 'gesture', id: 'print', mission: `${sh.frames.join(',')}|${angleRef.current}`}]); go({t: 'story'}) }, 1500) }
   /** Mum's loaf reaches one of its three ends (bread.ts): somebody remembers, and nothing is lost */
   const breadEnd = (end: BreadEnd, slate: boolean) => { const st = playRef.current.state, af = breadAfter(end, slate), bonds = {...st.bonds}
     for (const [who, by] of af.bonds) bonds[who] = (bonds[who] ?? 0) + by
     breadRef.current = null; if (waypointRef.current === 'kiosk' || waypointRef.current === 'home') { setWaypoint(null); waypointRef.current = null }
     setPlay({...playRef.current, state: {...st, bonds, flags: {...st.flags, [breadFlag(st.week)]: end}}}); cue('objective'); showBanner('major', hoodWord(af.titleKey), hoodWord(af.subKey)); window.setTimeout(persist, 0) }
-  const actOn = (u: HomeUse | SchoolUse | 'court' | 'scene' | 'ball' | 'chant' | 'bread') => {
+  const actOn = (u: HomeUse | SchoolUse | 'court' | 'scene' | 'ball' | 'chant' | 'bread' | 'camera' | 'display') => {
     let st = playRef.current.state
     // the school (places/school.ts): his desk, the wall where the stickers change hands, the bell by the door
     if (u === 'desk') { if (deskIsHis(st.age)) go({t: 'open', to: club.things?.cards.length ? 'album' : 'bag'}); else showBanner('major', hoodWord('hood.school.desk.old'), hoodWord('hood.school.desk.old.sub')); return }
@@ -350,6 +362,12 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
     // a scene of the screenplay (scenes.ts): he looks, and it opens
     if (u === 'scene') { const id = sceneRef.current; if (id) { cue('click'); setBeats([{k: 'gesture', id: id === 'the-eye' ? 'eye' : 'scene', mission: id}]); go({t: 'story'}) } return }
     // to two, on the court (courtGame.ts): stepping into the circle starts it; with the ball at his feet the press is the shot
+    if (u === 'display') { const now = performance.now() / 1000, d = dispRef.current
+      if (!d) { dispRef.current = displayStart(now); setLifting(true); cue('pickup'); showBanner('minor', hoodWord('hood.display.start'), hoodWord('hood.display.start.sub')); return }
+      const r = displayPress(d, now); dispRef.current = r.d; displayEvents(r.ev); return }
+    if (u === 'camera') { const now = performance.now() / 1000, sh = shutRef.current
+      if (!sh || sh.over) { shutRef.current = shutterStart(now); setShooting(true); cue('objective'); showBanner('minor', hoodWord('hood.frame.start'), hoodWord('hood.frame.start.sub')); return }
+      const n = shutterPress(sh, now); shutRef.current = n; cue('pickup'); showBanner('minor', hoodWord(`hood.frame.took.${n.frames[n.frames.length - 1]}`)); if (n.over) rollOver(n); return }
     if (u === 'bread') { const br = breadRef.current; if (!br) return
       const r = breadAsk(br, performance.now() / 1000, playRef.current.state.money); cue('click')
       if (r.ev === 'late') { breadEnd('late', false); return }
@@ -794,11 +812,19 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
           return sid ? 'scene' as const : null })() ?? (() => {
           // the song (chant.ts): at the barrier or in the stand, after kick-off, once a matchday
           const sp = level.hood?.stand, ps = playRef.current.state, key = `w${ps.week}d${ps.day}`
-          if (scr !== 'playing' || !sp || !(atBarrier(sp, sim.x, sim.z) || inStand(sp, sim.x, sim.z)) || (personNear(run) && !(chantRef.current && !chantRef.current.over))) return null
-          return (chantRef.current && !chantRef.current.over) || canChant({age: ps.age, kicked: ps.flags['stand:kick-off'] === key, flags: ps.flags, dayKey: key}) ? 'chant' as const : null })(); if (u !== useRef_.current) { useRef_.current = u; setUseAt(u)
+          if (scr !== 'playing' || !sp || !(atBarrier(sp, sim.x, sim.z) || inStand(sp, sim.x, sim.z)) || (personNear(run) && !(chantRef.current && !chantRef.current.over) && !(shutRef.current && !shutRef.current.over) && !dispRef.current)) return null
+          // (first, as the teams come out, the card that comes down the row: display.ts)
+          if (!(chantRef.current && !chantRef.current.over) && !(shutRef.current && !shutRef.current.over) && (dispRef.current || canLift({age: ps.age, kicked: ps.flags['stand:kick-off'] === key, flags: ps.flags, dayKey: key}))) return 'display' as const
+          if ((chantRef.current && !chantRef.current.over) || canChant({age: ps.age, kicked: ps.flags['stand:kick-off'] === key, flags: ps.flags, dayKey: key})) return 'chant' as const
+          // (the song is over, or not his to start: the camera — shutter.ts; where he stands is the angle the picture keeps)
+          if ((shutRef.current && !shutRef.current.over) || canShoot({age: ps.age, kicked: ps.flags['stand:kick-off'] === key, flags: ps.flags, dayKey: key})) { angleRef.current = inStand(sp, sim.x, sim.z) ? 'stand' : 'barrier'; return 'camera' as const }
+          return null })(); if (u !== useRef_.current) { useRef_.current = u; setUseAt(u)
         // (walking off the lines stops the game: nothing is lost, it simply goes on without him)
         if (u !== 'court' && gameRef.current && gameRef.current.phase !== 'done') { gameRef.current = null; setGameOn(false); showBanner('minor', hoodWord('hood.court.left')) }
         if (u !== 'chant' && chantRef.current && !chantRef.current.over) chantEvents([{k: 'over', blocks: chantRef.current.blocks, carried: false}])
+        if (u !== 'camera' && shutRef.current && !shutRef.current.over) rollOver({...shutRef.current, over: true})
+        // (he walks off with the card in his hand: it never went up, and nothing is said about it; next matchday another comes down the row)
+        if (u !== 'display' && dispRef.current) { dispRef.current = null; setLifting(false) }
         if (u !== 'radio' && tuneRef.current) { tuneRef.current = null; setTuning(false) } } }
       // Mum's loaf (bread.ts): she calls as he steps out; through the door with the bag it is on the table
       if (fno % 6 === 3 && scr === 'playing' && level.hood?.home) { const inside = roomAt(level.hood.home, sim.x, sim.z) !== null, ps = playRef.current.state, br = breadRef.current
@@ -836,7 +862,9 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
               if (ge.won) { setPlay({...playRef.current, state: {...cur, flags: {...cur.flags, [WON_FLAG]: true, [WINS_FLAG]: (Number(cur.flags[WINS_FLAG]) || 0) + 1}, ...(first ? {rep: cur.rep + 1, bonds: {...cur.bonds, mate: (cur.bonds.mate ?? 0) + 1}} : {})}}); window.setTimeout(persist, 0) } } } }
         // (the same glass carries the dial at home, tune.ts, and the shot on the court: one skill bar, whatever his hand is on)
         if (chantRef.current && !chantRef.current.over && scr === 'playing') { const r = chantStep(chantRef.current, performance.now() / 1000); chantRef.current = r.c; if (r.ev.length) chantEvents(r.ev) }
-        { const tu = tuneRef.current, gm = gameRef.current, ch = chantRef.current && !chantRef.current.over ? chantRef.current : null, ga = gm ? gameAim(gm, performance.now() / 1000) : null, ba = by && ambRef.current ? ballAim(ambRef.current, sim) : null, aim = ba ?? ga ?? (ch ? chantAim(ch, performance.now() / 1000) : tu ? tuneAt(tu, performance.now() / 1000) : null), zone = ba !== null ? AIM.zone : ga !== null ? TO_TWO.zone : ch ? CHANT.zone : tu ? tuneZone(tu) : AIM.zone, el = aimEl.current
+        if (dispRef.current && scr === 'playing') { const r = displayStep(dispRef.current, performance.now() / 1000); dispRef.current = r.d; if (r.ev.length) displayEvents(r.ev) }
+        if (shutRef.current && !shutRef.current.over && scr === 'playing') { const n = shutterStep(shutRef.current, performance.now() / 1000); if (n.over) rollOver(n) }
+        { const tu = tuneRef.current, gm = gameRef.current, shu = shutRef.current && !shutRef.current.over ? shutRef.current : null, dsp = dispRef.current, ch = chantRef.current && !chantRef.current.over ? chantRef.current : null, ga = gm ? gameAim(gm, performance.now() / 1000) : null, ba = by && ambRef.current ? ballAim(ambRef.current, sim) : null, aim = ba ?? ga ?? (ch ? chantAim(ch, performance.now() / 1000) : dsp ? displayAim(dsp, performance.now() / 1000) : shu ? shutterAim(shu, performance.now() / 1000) : tu ? tuneAt(tu, performance.now() / 1000) : null), zone = ba !== null ? AIM.zone : ga !== null ? TO_TWO.zone : ch ? CHANT.zone : dsp ? DISPLAY.zone : shu ? SHUTTER.zone : tu ? tuneZone(tu) : AIM.zone, el = aimEl.current
           if (el) { if (aim === null) { if (!el.hidden) { el.hidden = true; setShoot(false) } } else { if (el.hidden) { el.hidden = false; if (ba !== null) setShoot(true) } el.style.setProperty('--aim', aim.toFixed(3)); el.style.setProperty('--zone', String(zone)); el.dataset.in = Math.abs(aim) < zone ? 'true' : 'false' } } }
         if ((np ?? '') !== ph) { ph = np ?? ''; setNearId(np) }
         tick++
@@ -966,7 +994,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   // (a quest starts by his own act: after the first chapter nobody is put on the glass for him; he has only heard about them)
   const objective = active ? w(stepKey!) : tracked ? w('story.next.life', {who: names[focus!.giver] ?? w(`hood.who.${focus!.giver}`)}) : waypoint ? wayName : book.heard.length ? w('hood.free.heard', {n: String(book.heard.length)}) : w('hood.free')
   const nearPerson = nearId ? w('hood.hud.talk.to', {name: names[nearId] ?? ''}) : null
-  const nearUse = useAt === 'bread' ? w('hood.bread.use') : useAt === 'scene' && sceneNow === 'the-eye' ? w('hood.eye.see') : useAt === 'chant' ? w(chanting ? 'hood.chant.keep' : 'hood.chant.use') : useAt === 'ball' ? w('hood.threshold.pass') : useAt === 'scene' ? (sceneNow ? w(`hood.scene.${sceneNow}.see`) : null) : useAt === 'court' ? w(gameOn ? 'hood.court.shoot' : 'hood.court.use') : useAt === 'desk' || useAt === 'swap' || useAt === 'bell' ? w(`hood.school.use.${useAt}`) : useAt ? w(useAt === 'table' && !morningAfter({age: play.state.age, done: play.state.done, nights, flags: play.state.flags}) ? (captionFor({age: play.state.age, done: play.state.done, nights, flags: play.state.flags}) ? 'hood.home.use.caption' : 'hood.home.use.table.none') : useAt === 'radio' && tuning ? 'hood.home.use.tune' : `hood.home.use.${useAt}`) : null
+  const nearUse = useAt === 'bread' ? w('hood.bread.use') : useAt === 'camera' ? w(shooting ? 'hood.frame.press' : 'hood.frame.use') : useAt === 'display' ? w(lifting ? 'hood.display.press' : 'hood.display.use') : useAt === 'scene' && sceneNow === 'the-eye' ? w('hood.eye.see') : useAt === 'chant' ? w(chanting ? 'hood.chant.keep' : 'hood.chant.use') : useAt === 'ball' ? w('hood.threshold.pass') : useAt === 'scene' ? (sceneNow ? w(`hood.scene.${sceneNow}.see`) : null) : useAt === 'court' ? w(gameOn ? 'hood.court.shoot' : 'hood.court.use') : useAt === 'desk' || useAt === 'swap' || useAt === 'bell' ? w(`hood.school.use.${useAt}`) : useAt ? w(useAt === 'table' && !morningAfter({age: play.state.age, done: play.state.done, nights, flags: play.state.flags}) ? (captionFor({age: play.state.age, done: play.state.done, nights, flags: play.state.flags}) ? 'hood.home.use.caption' : 'hood.home.use.table.none') : useAt === 'radio' && tuning ? 'hood.home.use.tune' : `hood.home.use.${useAt}`) : null
   const placeName = place ? w(`hood.place.${place}`) : null
   const screen = shell.screen
   // the cold open is a picture of people (film.ts), so it is shown clean; with reduced motion it stays the soft crane
@@ -1089,7 +1117,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       {screen === 'settings' && <Settings w={w} s={settings} quality={qualityEff} onChange={changeSettings} onBack={() => go({t: 'back'})} />}
       {screen === 'help' && <Help w={w} onBack={() => go({t: 'back'})} />}
       {screen === 'map' && <MapScreen clock={clockLabel(clockRef.current)} w={w} run={run} waypoint={waypoint} wayLabel={wayName} accent={accent} mapKey={mapKey} reduced={reducedEff} givers={giverMarks} aerial={aerial} onWaypoint={id => { setWaypoint(id); waypointRef.current = id; persist() }} onClose={() => go({t: 'back'})} onTab={() => go({t: 'open', to: 'bag'})} />}
-      <div ref={aimEl} className={css.lgAim} hidden role="img" aria-label={w(chanting ? 'hood.chant.label' : tuning ? 'hood.tune.label' : 'hood.aim.label')} style={{'--zone': String(AIM.zone)} as React.CSSProperties}><span /><i /></div>
+      <div ref={aimEl} className={css.lgAim} hidden role="img" aria-label={w(chanting ? 'hood.chant.label' : lifting ? 'hood.display.label' : shooting ? 'hood.frame.label' : tuning ? 'hood.tune.label' : 'hood.aim.label')} style={{'--zone': String(AIM.zone)} as React.CSSProperties}><span /><i /></div>
       {screen === 'notebook' && <NotebookScreen w={w} book={book} who={id => names[id as PersonId] ?? w(`hood.who.${id}`)} place={id => w(`hood.place.${id}`)} looking={looking} waypoint={waypoint}
         dream={{can: canDream(play.state.age), view: dreamOf(play.state.flags) ? dreamView(dreamOf(play.state.flags)!, play.state as DreamLife) : null}}
         onDream={id => { const st = playRef.current.state, fl = {...st.flags}; if (id) fl[DREAM_FLAG] = id; else delete fl[DREAM_FLAG]; setPlay({...playRef.current, state: {...st, flags: fl}}); cue('click'); window.setTimeout(persist, 0) }}
@@ -1118,6 +1146,11 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
         return <ShirtEyeCard w={w} eye={ey} label={seasonLabel} onPick={right => { const st = playRef.current.state
           setPlay({...playRef.current, state: {...st, flags: {...st.flags, [eyeFlag(st.week)]: right ? 'right' : true, ...(right ? {[EYE_RIGHT]: (Number(st.flags[EYE_RIGHT]) || 0) + 1} : {})}, ...(right && (Number(st.flags[EYE_RIGHT]) || 0) < 3 ? {bonds: {...st.bonds, kiosk: (st.bonds.kiosk ?? 0) + 1}} : {})}}); cue(right ? 'stamp-new' : 'click'); sceneRef.current = null; setSceneNow(null) // (the man's regard is earned three times, not every week for ever)
           window.setTimeout(() => showBanner(right ? 'major' : 'minor', hoodWord(right ? 'hood.eye.right' : 'hood.eye.wrong', {season: seasonLabel(ey.kit.year)}), hoodWord(right ? 'hood.eye.right.sub' : 'hood.eye.wrong.sub', {season: seasonLabel(ey.kit.year)})), 600); window.setTimeout(persist, 0); nextBeat() }} /> })()}
+      {/* the contact strip (shutter.ts): of the frames he took, one is printed and kept, with where he stood */}
+      {beat?.k === 'gesture' && beat.id === 'print' && beat.mission && (() => { const [fs, ang] = beat.mission.split('|'), frames = (fs ?? '').split(',').filter(Boolean) as FrameKind[], angle = (ang === 'stand' ? 'stand' : 'barrier') as Angle
+        return <GestureCard w={w} view={{id: 'print', kickerKey: 'hood.frame.kicker', titleKey: 'hood.frame.title', sayKey: 'hood.frame.say', picks: frames.map((k, i) => ({id: String(i), key: `hood.frame.${k}`, icon: 'paper' as const}))}} onPick={id => { const st = playRef.current.state, kind = frames[Number(id)] ?? 'early', key = `w${st.week}d${st.day}`
+          setPlay({...playRef.current, state: {...st, flags: {...st.flags, [frameFlag(key)]: printed(kind, angle)}, ...(kind === 'moment' ? {rep: st.rep + 1} : {})}})
+          window.setTimeout(() => showBanner('major', hoodWord(`hood.frame.kept.${kind}`, {from: hoodWord(`hood.frame.from.${angle}`)})), 600); cue('stamp-new'); window.setTimeout(persist, 0); nextBeat() }} /> })()}
       {beat?.k === 'gesture' && beat.id === 'after-loss' && beat.mission && <GestureCard w={w} view={AFTER_LOSS_VIEW} onPick={id => { const st = playRef.current.state, af = comfortAfter(id as Comfort), m = beat.mission!
         setPlay({...playRef.current, state: {...st, flags: {...st.flags, [comfortFlag(m)]: id, ...(id === 'paper' ? {'paper-to-mate': 'yes'} : {})}, ...(af.who ? {bonds: {...st.bonds, [af.who]: (st.bonds[af.who] ?? 0) + 1}} : {})}})
         window.setTimeout(() => showBanner('minor', hoodWord(`hood.gesture.after-loss.${id}`), hoodWord(af.lineKey)), 600); cue('click'); nextBeat() }} />}
