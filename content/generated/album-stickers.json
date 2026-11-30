@@ -9257,15 +9257,11 @@
    "person_id": "pl_d5f9b793fb",
    "name": "Arie Bejarano",
    "code": "HTA–11",
-   "status": "photo",
-   "portrait": "card",
-   "frame": "club",
+   "status": "silhouette",
+   "portrait": null,
+   "frame": null,
    "qid": null,
-   "source": {
-    "file": "Arie Bejarano Section: Hapoel Tel Aviv / owner's Supergol & album cards (סופרגול כללי/בזרנו 80.jpg)",
-    "via": "card",
-    "image": "cards/sg046.jpg"
-   },
+   "source": null,
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -16871,19 +16867,11 @@
    "person_id": "pl_5da9b46e0e",
    "name": "Dapo Afolayan",
    "code": "STP–36",
-   "status": "photo",
+   "status": "silhouette",
    "portrait": null,
-   "frame": "club",
+   "frame": null,
    "qid": "Q59924705",
-   "source": {
-    "file": "2025-04-23 - FC St Pauli - Oladapo Afolayan.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:2025-04-23_-_FC_St_Pauli_-_Oladapo_Afolayan.jpg",
-    "author": "Lanthan2003",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "date": "2025-04-23 12:51:46",
-    "via": "commons"
-   },
+   "source": null,
    "traits": null,
    "file": "/album/stickers/st-pauli/36.webp"
   },
