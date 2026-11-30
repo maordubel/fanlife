@@ -950,3 +950,17 @@
   .lgPlayActs { grid-column: 1; grid-row: auto; justify-content: space-between; } .lgPlayBtn { flex: 1; }
   .lgPlayPicks { grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); } .lgPlayPicks button { font-size: 1rem; }
 }
+
+/* BRIDGES (film.ts): the glass of a transition. The bill on the wall a decade on, the radio dial that becomes the floodlight, the title (a year, an age, the town). */
+.lgBill, .lgDial { position: absolute; inset: 11vh 0; display: grid; place-content: center; background: radial-gradient(ellipse at 50% 45%, color-mix(in srgb, var(--lg-navy) 62%, transparent), color-mix(in srgb, var(--life-scene-black) 92%, transparent)); animation: lgFade .35s both; }
+.lgBill span { position: relative; display: grid; place-items: center; inline-size: min(56vw, 15rem); aspect-ratio: 3 / 4; background: color-mix(in srgb, var(--lg-cream) 82%, var(--lg-navy)); border: 6px solid var(--lg-cream); box-shadow: 0 22px 40px color-mix(in srgb, var(--life-scene-black) 80%, transparent); transform: rotate(-1.5deg); overflow: hidden; }
+.lgBill b { grid-area: 1 / 1; font-family: var(--lg-head); font-size: clamp(2.25rem, 13vw, 3.75rem); letter-spacing: .04em; color: color-mix(in srgb, var(--life-scene-black) 70%, transparent); }
+.lgBill b[data-new='true'] { display: grid; place-items: center; inline-size: 100%; block-size: 100%; background: var(--lg-cream); color: var(--life-scene-black); clip-path: inset(0 0 100% 0); animation: lgBillPaste .9s var(--lg-ease) .55s forwards; }
+.lgDial span { position: relative; display: block; inline-size: min(46vw, 12rem); aspect-ratio: 1; border-radius: 50%; border: 3px solid var(--lg-cream); background: radial-gradient(circle, color-mix(in srgb, var(--lg-cream) 26%, transparent) 0 18%, transparent 19% 100%), repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--lg-cream) 70%, transparent) 0 1deg, transparent 1deg 15deg); box-shadow: 0 0 60px color-mix(in srgb, var(--lg-cream) 30%, transparent); animation: lgDialGlow 1.2s var(--lg-ease) both; }
+.lgDial i { position: absolute; inset-block: 8% 50%; inset-inline-start: calc(50% - 2px); inline-size: 4px; border-radius: 2px; background: var(--lg-cream); transform-origin: 50% 100%; animation: lgDialTurn 1.1s var(--lg-ease) both; }
+.lgBridgeTitle { position: absolute; inset-inline: 0; inset-block-end: calc(11vh + 18px + var(--lg-safe-b)); margin: 0 auto; inline-size: min(100% - 40px, 34rem); text-align: center; font-family: var(--lg-head); letter-spacing: .16em; text-transform: uppercase; font-size: 1.0625rem; line-height: 1.3; color: var(--lg-cream); text-shadow: 0 2px 14px color-mix(in srgb, var(--life-scene-black) 90%, transparent), 0 0 2px var(--life-scene-black); animation: lgFilmLine .6s var(--lg-ease) .2s both; }
+@keyframes lgBillPaste { to { clip-path: inset(0); } }
+@keyframes lgDialTurn { from { transform: rotate(-70deg); } to { transform: rotate(48deg); } }
+@keyframes lgDialGlow { from { opacity: 0; transform: scale(.82); } 30% { opacity: 1; } to { opacity: 1; transform: scale(1.12); } }
+@media (min-width: 900px) { .lgBridgeTitle { font-size: 1.375rem; } }
+@media (prefers-reduced-motion: reduce) { .lgBill, .lgDial, .lgDial span, .lgDial i, .lgBridgeTitle { animation: none; } .lgBill b[data-new='true'] { animation: none; clip-path: inset(0); } }

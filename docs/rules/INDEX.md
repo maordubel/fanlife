@@ -27,6 +27,7 @@ Adding a rule: write `docs/rules/<next number>.md` and add one line here under i
 - `life-the-boy-with-the-ball.md` — the pass is an invitation seen before it is needed, answered by slowing or walking toward them, played to where he will be; walking on costs nothing
 - [life-nights-of-a-life](life-nights-of-a-life.md) · a thin YEAR reads the club's recorded matches (not only a thin timeline); the pack may choose a chapter's night (`chapterNights`); one publisher is not a record
 - [life-film-cupboard](life-film-cupboard.md) · film moments played in the street (first shirt, the walk with Dad), the cupboard of what a life kept, the kiosk slip that pays in sourced trivia; only lived seasons hang
+- [life-bridges](life-bridges.md) · LIFE: bridges are the transitions of a life (age jump, the scarf, matchday morning, dial to floodlight, the gate, the walk home, the morning after, the shirt in the street): data with a lens in film.ts, a cut and never a fact, at most 8 s, skippable, held frames with reduced motion (30.11.2026)
 - [life-story-watch](life-story-watch.md) · LIFE always has a mission in front of you (approaches, complication, convergence, aftermath); a film is a recorded link or nothing; the studio is asked, not triggered (23.11.2026)
 - [life-worker-art](life-worker-art.md) · THE WORKER's art in LIFE: Tel Aviv art and films for Tel Aviv, universal art for every city, Hapoel's own stays in Hapoel's pack (24.11.2026)
 - [39](039.md) · THE WORKER LIFE is a GAME RUNTIME, not a fourteenth gate
