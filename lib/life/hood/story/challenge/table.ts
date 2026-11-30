@@ -77,17 +77,15 @@ export const CHALLENGES: Readonly<Record<string, Challenge>> = {
 }
 
 /**
- * A way that is not in the table: a matchday chapter later in life still has its kick-off; anything else plays as its
- * steps alone. The clock is generous on purpose (the walk to the ground at a run, with room to look about).
+ * A way that is not in the table plays as its steps alone. There is NO default clock (owner round, 30.11.2026): a clock
+ * is on the HUD only where the story names its deadline in a row above (kick-off for a child sent on an errand, the
+ * kiosk shutting, the bell). A skill way, a talk and a walk with somebody are never timed out.
  */
 export function challengeFor(mission: {id: string; kind: string; day: string; stage: StageId}, approach: string): Challenge | null {
-  const c = CHALLENGES[`${mission.id}/${approach}`]
-  if (c) return c
-  if (mission.kind === 'main' && mission.day === 'matchday') return {kind: 'timed', clock: {reason: 'kickoff', seconds: 150}}
-  // a teenager's evening out is a teenager's evening out: home before Mum notices
-  if (mission.kind === 'main' && mission.stage === 'teen') return {kind: 'timed', clock: {reason: 'curfew', seconds: 150}}
-  return null
+  return CHALLENGES[`${mission.id}/${approach}`] ?? null
 }
+/** the clock a challenge carries, if its row names one */
+export const clockOf = (c: Challenge | null): Clock | null => !c ? null : c.kind === 'timed' ? c.clock : c.kind === 'promise' ? null : c.clock ?? null
 
 /** help for the young: more time, a shorter look, fewer places to search */
 export function assist(age: number): {time: number; look: number; decoys: number} {
