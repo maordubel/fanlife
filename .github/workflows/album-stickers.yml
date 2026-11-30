@@ -12,7 +12,7 @@ on:
   schedule:
     - cron: '17 4 * * 1'
   push:
-    branches: [claude/album-retro]   # the retro frame on every sticker (28.11.2026): presses the whole album again
+    branches: [claude/album-retro, claude/album-picks]   # -retro: the whole album again; -picks: only the reviewer's photo picks
 permissions:
   contents: write
   pull-requests: write
@@ -26,9 +26,12 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: pip install rembg onnxruntime pillow playwright "opencv-contrib-python-headless<5" numpy && curl -sSL -o "$RUNNER_TEMP/lbf.yaml" https://raw.githubusercontent.com/kurnianggoro/GSOC2017/master/data/lbfmodel.yaml && curl -sSL -o "$RUNNER_TEMP/gfpgan.onnx" https://github.com/facefusion/facefusion-assets/releases/download/models-3.0.0/gfpgan_1.4.onnx && python -m playwright install --with-deps chromium
+      - name: The reviewer's picks only
+        if: github.ref == 'refs/heads/claude/album-picks'
+        run: echo "PICK_IDS=$(python -c "import json;print(','.join(json.load(open('content/manual/album-photo-picks.json'))['picks']))")" >> "$GITHUB_ENV"
       - name: Press
         continue-on-error: true   # whatever was pressed (ledger saved every 20) still reaches the PR
-        env: {ALBUM_LBF: '${{ runner.temp }}/lbf.yaml', ALBUM_GFPGAN: '${{ runner.temp }}/gfpgan.onnx', ALBUM_IDS: '${{ inputs.ids }}'}
+        env: {ALBUM_LBF: '${{ runner.temp }}/lbf.yaml', ALBUM_GFPGAN: '${{ runner.temp }}/gfpgan.onnx', ALBUM_IDS: '${{ inputs.ids }}${{ env.PICK_IDS }}'}
         # the shirt for every man (scripts/album/card-kits.ts) is read by cards.py when a face is dressed
         run: python scripts/album/stickers.py ${{ inputs.club && format('--club {0}', inputs.club) || '' }} ${{ (inputs.redo == 'true' || github.event_name == 'push') && '--redo' || '' }} ${ALBUM_IDS:+--ids "$ALBUM_IDS"}
       - uses: peter-evans/create-pull-request@v6
