@@ -9,7 +9,7 @@ import type {ArchiveRef} from '@/lib/life/universal/types'
 
 export const GOAL_AFTER = 22
 export const goalFlag = (mission: string) => `stand:goal:${mission}`
-export type GoalHow = 'seen' | 'heard' | /** at home, by the radio */ 'radio' | /** he was not there: a friend told him afterwards */ 'told' | /** he came in after it: the man beside him at the barrier told him */ 'late' | /** on the kiosk's little set, standing in the street */ 'tv'
+export type GoalHow = 'seen' | 'heard' | /** at home, by the radio */ 'radio' | /** he was not there: a friend told him afterwards */ 'told' | /** he came in after it: the man beside him at the barrier told him */ 'late' | /** on the kiosk's little set, standing in the street */ 'tv' | /** on shift behind the counter: a customer came in with it */ 'work'
 
 /** the recorded night of the open chapter, on a matchday (day 6); null on any other day or for a personal chapter */
 export function tonightOf(o: {open: string | null | undefined; day: number; nights: Readonly<Record<string, ArchiveRef>>}): {of: string; night: ArchiveRef} | null {
@@ -67,4 +67,16 @@ const evening = (clock: number) => (((clock % 1440) + 1440) % 1440) - RADIO_FROM
 export const isLate = (o: {open: string | null | undefined; day: number; clock: number; nights: Readonly<Record<string, ArchiveRef>>; flags: Readonly<Record<string, unknown>>}): {of: string; night: ArchiveRef} | null => evening(o.clock) >= LATE_AFTER ? goalDue(o) : null
 export const tvTonight = (o: {open: string | null | undefined; day: number; clock: number; nights: Readonly<Record<string, ArchiveRef>>; flags: Readonly<Record<string, unknown>>; /** he has been to the barrier tonight */ kicked: boolean}): {of: string; night: ArchiveRef} | null => !o.kicked && evening(o.clock) >= 0 ? goalDue(o) : null
 /** how he knew, for the card after the chapter; null when he never did or the night had no goal of ours */
-export const knewHow = (flags: Readonly<Record<string, unknown>>, mission: string): GoalHow | null => { const v = flags[goalFlag(mission)]; return v === 'seen' || v === 'heard' || v === 'radio' || v === 'told' || v === 'late' || v === 'tv' ? v : null }
+export const knewHow = (flags: Readonly<Record<string, unknown>>, mission: string): GoalHow | null => { const v = flags[goalFlag(mission)]; return v === 'seen' || v === 'heard' || v === 'radio' || v === 'told' || v === 'late' || v === 'tv' || v === 'work' ? v : null }
+
+/**
+ * AT WORK (the sixth way; the screenplay: "who worked during the match gets the face of whoever comes in with the
+ * news … the customer does not say who scored before he has somebody to hear it from"). The shifts of the life are the
+ * standing jobs at the kiosk. On a matchday evening, with such a shift open and a goal of ours on tonight's night he has
+ * not lived, standing at the counter: a customer comes in with it. He chose the shift over the match, and that is how
+ * he knew.
+ */
+export const WORK_SHIFTS: readonly string[] = ['kiosk-shift', 'the-week', 'the-shop']
+/** the open plan (`mission/approach`) is a shift */
+export const onShift = (plan: string | null | undefined): boolean => !!plan && WORK_SHIFTS.includes(plan.split('/')[0]!)
+export const workTonight = (o: {plan: string | null | undefined; open: string | null | undefined; day: number; clock: number; nights: Readonly<Record<string, ArchiveRef>>; flags: Readonly<Record<string, unknown>>}): {of: string; night: ArchiveRef} | null => onShift(o.plan) && evening(o.clock) >= 0 ? goalDue(o) : null

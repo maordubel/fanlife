@@ -39,7 +39,7 @@ import {soundScene} from '@/lib/life/hood/soundScene'
 import {streetLine, type StreetWho} from '@/lib/life/hood/streetTalk'
 import {atBarrier, inStand, pitchCentre} from '@/lib/life/hood/places/stand'
 import {steerFrame, toWorld, wayTo, type SteerFrame, type Way} from '@/lib/life/hood/steer'
-import {GOAL_AFTER, TOLD_R, TV_DWELL, TV_R, fixtureOf, goalDue, goalFlag, isLate, knewHow, ourGoals, radioTonight, toldBy, tonightOf, tvTonight} from '@/lib/life/hood/matchday'
+import {GOAL_AFTER, TOLD_R, TV_DWELL, TV_R, fixtureOf, goalDue, goalFlag, isLate, knewHow, ourGoals, radioTonight, toldBy, tonightOf, tvTonight, workTonight} from '@/lib/life/hood/matchday'
 import {endsInside} from '@/lib/life/hood/story/job'
 import {homeUse, roomAt, type HomeUse} from '@/lib/life/hood/places/home'
 import {inYard, schoolRoomAt, schoolUse, type SchoolUse} from '@/lib/life/hood/places/school'
@@ -724,11 +724,13 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
         if (lateRef.current && scr === 'playing' && shellRef.current.screen === 'playing') { lateRef.current = null; cue('click'); showBanner('major', hoodWord('hood.late.title'), hoodWord('hood.late.sub')); window.setTimeout(persist, 0) }
         // the kiosk's little set (matchday.ts): standing by the kiosk through the evening, the goal comes on it
         if (fno % 30 === 0 && scr === 'playing') { const kq = level.hood!.kiosk, cur = playRef.current.state, tn = Math.hypot(kq.x - sim.x, kq.z - sim.z) < TV_R ? tonight() : null
-          const tv = tn ? tvTonight({open: tn.of, day: cur.day, clock: clockRef.current, nights, flags: cur.flags, kicked: cur.flags['stand:kick-off'] === `w${cur.week}d${cur.day}`}) : null
+          // (on shift at the counter it is not the set: a customer comes in with it — the sixth way, matchday.ts)
+          const wk = tn ? workTonight({plan: playRef.current.plan, open: tn.of, day: cur.day, clock: clockRef.current, nights, flags: cur.flags}) : null
+          const tv = wk ?? (tn ? tvTonight({open: tn.of, day: cur.day, clock: clockRef.current, nights, flags: cur.flags, kicked: cur.flags['stand:kick-off'] === `w${cur.week}d${cur.day}`}) : null)
           if (!tv) tvSince.current = null
           else if (tvSince.current === null) tvSince.current = sim.t
-          else if (sim.t - tvSince.current >= TV_DWELL) { tvSince.current = null; setPlay({...playRef.current, state: {...cur, flags: {...cur.flags, [goalFlag(tv.of)]: 'tv'}}}); cue('roar')
-            showBanner('major', hoodWord('hood.tv.title'), hoodWord('hood.tv.sub', {fixture: fixtureOf(tv.night) ?? (tv.night.on ? slateDate(tv.night.on) : String(tv.night.year))})); window.setTimeout(persist, 0) } }
+          else if (sim.t - tvSince.current >= TV_DWELL) { tvSince.current = null; setPlay({...playRef.current, state: {...cur, flags: {...cur.flags, [goalFlag(tv.of)]: wk ? 'work' : 'tv'}}}); cue(wk ? 'click' : 'roar')
+            showBanner('major', hoodWord(wk ? 'hood.work.title' : 'hood.tv.title'), hoodWord(wk ? 'hood.work.sub' : 'hood.tv.sub', {fixture: fixtureOf(tv.night) ?? (tv.night.on ? slateDate(tv.night.on) : String(tv.night.year))})); window.setTimeout(persist, 0) } }
         // after a loss (gesture.ts): the next time he stands in the living room, Dad has left the radio on
         if (fno % 30 === 15 && scr === 'playing' && !playRef.current.plan && level.hood?.home && roomAt(level.hood.home, sim.x, sim.z) === 'living') { const cur = playRef.current.state, cm = cur.done.includes('the-empty-seat') ? null : comfortFor({done: cur.done, nights, flags: cur.flags}) // (after the empty seat there is nobody at the sink)
           if (cm) { setBeats([{k: 'gesture', id: 'after-loss', mission: cm}]); go({t: 'story'}) } }
