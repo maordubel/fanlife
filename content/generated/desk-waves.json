@@ -1,1 +1,2401 @@
-{"schemaVersion":1,"builtOn":"2026-11-30","clubs":{}}
+{
+ "schemaVersion": 1,
+ "builtOn": "2026-11-30",
+ "clubs": {
+  "aek-athens": {
+   "schemaVersion": 1,
+   "clubId": "aek-athens",
+   "sources": [
+    {
+     "id": "desk-57ae4169e0af600d",
+     "title": "Εζέκιελ Πόνσε",
+     "url": "https://www.aekpedia.com/ezequiel-ponce/",
+     "publisher": "aekpedia.com",
+     "access": "available",
+     "checkedAt": "2026-11-17"
+    },
+    {
+     "id": "desk-c4faebe1602871e7",
+     "title": "Τσίτσαν Στάνκοβιτς",
+     "url": "https://www.aekpedia.com/cican-stankovic/",
+     "publisher": "aekpedia.com",
+     "access": "available",
+     "checkedAt": "2026-11-17"
+    },
+    {
+     "id": "desk-6ecef7e9d449de0d",
+     "title": "Κώστας Σαχσανίδης",
+     "url": "https://www.aekpedia.com/kostas-sachsanidis/",
+     "publisher": "aekpedia.com",
+     "access": "available",
+     "checkedAt": "2026-11-17"
+    },
+    {
+     "id": "desk-427721b34156240a",
+     "title": "Σπύρος Μιχαλάς",
+     "url": "https://www.aekpedia.com/spyros-michalas/",
+     "publisher": "aekpedia.com",
+     "access": "available",
+     "checkedAt": "2026-11-17"
+    },
+    {
+     "id": "desk-c2bbb1c2c7db7275",
+     "title": "Σωκράτης Κωτίδης",
+     "url": "https://www.aekpedia.com/sokratis-kotidis/",
+     "publisher": "aekpedia.com",
+     "access": "available",
+     "checkedAt": "2026-11-17"
+    },
+    {
+     "id": "desk-5261d15170349959",
+     "title": "Ντιάν Ντόντσεφ",
+     "url": "https://www.aekpedia.com/diyan-donchev/",
+     "publisher": "aekpedia.com",
+     "access": "available",
+     "checkedAt": "2026-11-18"
+    },
+    {
+     "id": "desk-16116c8fb5ddfe9b",
+     "title": "Παναγιώτης Ντούνης",
+     "url": "https://www.aekpedia.com/panagiotis-dounis/",
+     "publisher": "aekpedia.com",
+     "access": "available",
+     "checkedAt": "2026-11-18"
+    }
+   ],
+   "players": [
+    {
+     "id": "desk-fe068b1df2f14f84",
+     "value": {
+      "id": "desk-fe068b1df2f14f84",
+      "name": "Εζέκιελ Πόνσε",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 2018,
+      "toYear": 2024,
+      "aliases": [],
+      "archiveOnly": true
+     },
+     "sources": [
+      "desk-57ae4169e0af600d"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-11-17",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-fe068b1df2f14f84)."
+    },
+    {
+     "id": "p-703acda59a001d",
+     "value": {
+      "id": "p-703acda59a001d",
+      "name": "Tsitsan Stankovits",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 2021,
+      "toYear": 2021,
+      "aliases": []
+     },
+     "sources": [
+      "desk-c4faebe1602871e7"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-11-17",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-4725ea95a751668a)."
+    },
+    {
+     "id": "desk-8f9e52be0843c9f4",
+     "value": {
+      "id": "desk-8f9e52be0843c9f4",
+      "name": "Κώστας Σαχσανίδης",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 1976,
+      "toYear": 1976,
+      "aliases": [],
+      "archiveOnly": true
+     },
+     "sources": [
+      "desk-6ecef7e9d449de0d"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-11-17",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-8f9e52be0843c9f4)."
+    },
+    {
+     "id": "desk-d69daf6f40e30edc",
+     "value": {
+      "id": "desk-d69daf6f40e30edc",
+      "name": "Σπύρος Μιχαλάς",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 1976,
+      "toYear": 1977,
+      "aliases": [],
+      "archiveOnly": true
+     },
+     "sources": [
+      "desk-427721b34156240a"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-11-17",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-d69daf6f40e30edc)."
+    },
+    {
+     "id": "desk-ca3f15bd34290423",
+     "value": {
+      "id": "desk-ca3f15bd34290423",
+      "name": "Σωκράτης Κωτίδης",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 1977,
+      "toYear": 1977,
+      "aliases": [],
+      "archiveOnly": true
+     },
+     "sources": [
+      "desk-c2bbb1c2c7db7275"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-11-17",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-ca3f15bd34290423)."
+    },
+    {
+     "id": "desk-acea4520fa2ca554",
+     "value": {
+      "id": "desk-acea4520fa2ca554",
+      "name": "Ντιάν Ντόντσεφ",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 2000,
+      "toYear": 2001,
+      "aliases": [],
+      "archiveOnly": true
+     },
+     "sources": [
+      "desk-5261d15170349959"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-11-18",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-acea4520fa2ca554)."
+    },
+    {
+     "id": "p-972db783739b84",
+     "value": {
+      "id": "p-972db783739b84",
+      "name": "Panagiotis Dounis",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 2013,
+      "toYear": 2013,
+      "aliases": []
+     },
+     "sources": [
+      "desk-16116c8fb5ddfe9b"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-11-18",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-048f4c26d0dec204)."
+    }
+   ]
+  },
+  "st-pauli": {
+   "schemaVersion": 1,
+   "clubId": "st-pauli",
+   "sources": [
+    {
+     "id": "desk-3868e949853dacb5",
+     "title": "Deutscher Fußball-Bund · 1999/00",
+     "url": "https://datencenter.dfb.de/competitions/2-bundesliga/seasons/1999-2000/teams/fc-st-pauli",
+     "publisher": "datencenter.dfb.de",
+     "access": "available",
+     "checkedAt": "2026-10-09"
+    },
+    {
+     "id": "desk-acc09cb204a5f183",
+     "title": "Deutscher Fußball-Bund · 1991/92",
+     "url": "https://datencenter.dfb.de/competitions/2-bundesliga/seasons/1991-1992-nord-aufstieg/teams/fc-st-pauli",
+     "publisher": "datencenter.dfb.de",
+     "access": "available",
+     "checkedAt": "2026-10-09"
+    },
+    {
+     "id": "desk-485602580cd594e7",
+     "title": "Deutscher Fußball-Bund · 1992/93",
+     "url": "https://datencenter.dfb.de/competitions/2-bundesliga/seasons/1992-1993/teams/fc-st-pauli",
+     "publisher": "datencenter.dfb.de",
+     "access": "available",
+     "checkedAt": "2026-10-09"
+    },
+    {
+     "id": "desk-ed98fc1f7a890845",
+     "title": "Deutscher Fußball-Bund · 1995/96",
+     "url": "https://datencenter.dfb.de/competitions/bundesliga/seasons/1995-1996/teams/fc-st-pauli",
+     "publisher": "datencenter.dfb.de",
+     "access": "available",
+     "checkedAt": "2026-10-09"
+    },
+    {
+     "id": "desk-622ac590f6c74a07",
+     "title": "Deutscher Fußball-Bund · 1993/94",
+     "url": "https://datencenter.dfb.de/competitions/2-bundesliga/seasons/1993-1994/teams/fc-st-pauli",
+     "publisher": "datencenter.dfb.de",
+     "access": "available",
+     "checkedAt": "2026-10-09"
+    },
+    {
+     "id": "desk-bf6631e49c3cb6d4",
+     "title": "Deutscher Fußball-Bund · 1996/97",
+     "url": "https://datencenter.dfb.de/competitions/bundesliga/seasons/1996-1997/teams/fc-st-pauli",
+     "publisher": "datencenter.dfb.de",
+     "access": "available",
+     "checkedAt": "2026-10-09"
+    },
+    {
+     "id": "desk-fbcda5e3eb2a38a6",
+     "title": "Deutscher Fußball-Bund · 1994/95",
+     "url": "https://datencenter.dfb.de/competitions/2-bundesliga/seasons/1994-1995/teams/fc-st-pauli",
+     "publisher": "datencenter.dfb.de",
+     "access": "available",
+     "checkedAt": "2026-10-09"
+    },
+    {
+     "id": "desk-afbbcdf5e336e7fc",
+     "title": "Deutscher Fußball-Bund · 2019/20",
+     "url": "https://datencenter.dfb.de/competitions/2-bundesliga/seasons/2019-20/teams/fc-st-pauli",
+     "publisher": "datencenter.dfb.de",
+     "access": "available",
+     "checkedAt": "2026-10-09"
+    },
+    {
+     "id": "desk-4934c11247239863",
+     "title": "Deutscher Fußball-Bund · 2017/18",
+     "url": "https://datencenter.dfb.de/competitions/2-bundesliga/seasons/2017-2018/teams/fc-st-pauli",
+     "publisher": "datencenter.dfb.de",
+     "access": "available",
+     "checkedAt": "2026-10-09"
+    },
+    {
+     "id": "desk-5b846dc71a3afa27",
+     "title": "Deutscher Fußball-Bund · 2014/15",
+     "url": "https://datencenter.dfb.de/competitions/2-bundesliga/seasons/2014-2015/teams/fc-st-pauli",
+     "publisher": "datencenter.dfb.de",
+     "access": "available",
+     "checkedAt": "2026-10-09"
+    },
+    {
+     "id": "desk-e1a0b21066e802c8",
+     "title": "Deutscher Fußball-Bund · 2016/17",
+     "url": "https://datencenter.dfb.de/competitions/2-bundesliga/seasons/2016-2017/teams/fc-st-pauli",
+     "publisher": "datencenter.dfb.de",
+     "access": "available",
+     "checkedAt": "2026-10-09"
+    },
+    {
+     "id": "desk-15de427d5e151713",
+     "title": "Deutscher Fußball-Bund · 2013/14",
+     "url": "https://datencenter.dfb.de/competitions/2-bundesliga/seasons/2013-2014/teams/fc-st-pauli",
+     "publisher": "datencenter.dfb.de",
+     "access": "available",
+     "checkedAt": "2026-10-09"
+    },
+    {
+     "id": "desk-a126ec8ba97797bc",
+     "title": "Deutscher Fußball-Bund · 2020/21",
+     "url": "https://datencenter.dfb.de/competitions/2-bundesliga/seasons/2020-21/teams/fc-st-pauli",
+     "publisher": "datencenter.dfb.de",
+     "access": "available",
+     "checkedAt": "2026-10-09"
+    },
+    {
+     "id": "desk-b4712c16d44777b5",
+     "title": "Deutscher Fußball-Bund · 2012/13",
+     "url": "https://datencenter.dfb.de/competitions/2-bundesliga/seasons/2012-2013/teams/fc-st-pauli",
+     "publisher": "datencenter.dfb.de",
+     "access": "available",
+     "checkedAt": "2026-10-09"
+    },
+    {
+     "id": "desk-74c108e53767c9ac",
+     "title": "Deutscher Fußball-Bund · 2015/16",
+     "url": "https://datencenter.dfb.de/competitions/2-bundesliga/seasons/2015-2016/teams/fc-st-pauli",
+     "publisher": "datencenter.dfb.de",
+     "access": "available",
+     "checkedAt": "2026-10-09"
+    },
+    {
+     "id": "desk-46245a7c82818d37",
+     "title": "Deutscher Fußball-Bund · 2018/19",
+     "url": "https://datencenter.dfb.de/competitions/2-bundesliga/seasons/2018-2019/teams/fc-st-pauli",
+     "publisher": "datencenter.dfb.de",
+     "access": "available",
+     "checkedAt": "2026-10-09"
+    },
+    {
+     "id": "desk-df7942ef43eefadc",
+     "title": "Deutscher Fußball-Bund · 2021/22",
+     "url": "https://datencenter.dfb.de/competitions/2-bundesliga/seasons/2021-22/teams/fc-st-pauli",
+     "publisher": "datencenter.dfb.de",
+     "access": "available",
+     "checkedAt": "2026-10-09"
+    },
+    {
+     "id": "desk-730102139cc7ba19",
+     "title": "Deutscher Fußball-Bund · 2008/09",
+     "url": "https://datencenter.dfb.de/competitions/2-bundesliga/seasons/2008-2009/teams/fc-st-pauli",
+     "publisher": "datencenter.dfb.de",
+     "access": "available",
+     "checkedAt": "2026-10-09"
+    },
+    {
+     "id": "desk-176af3fdb9a69072",
+     "title": "Deutscher Fußball-Bund · 2025/26",
+     "url": "https://datencenter.dfb.de/competitions/bundesliga/seasons/2025-2026/teams/fc-st-pauli",
+     "publisher": "datencenter.dfb.de",
+     "access": "available",
+     "checkedAt": "2026-10-09"
+    },
+    {
+     "id": "desk-c385e26ee3909f66",
+     "title": "Deutscher Fußball-Bund · 2026/27",
+     "url": "https://datencenter.dfb.de/competitions/2-bundesliga/seasons/2026-2027/teams/fc-st-pauli",
+     "publisher": "datencenter.dfb.de",
+     "access": "available",
+     "checkedAt": "2026-10-09"
+    },
+    {
+     "id": "desk-2c70061015b8e80e",
+     "title": "Deutscher Fußball-Bund · 1978/79",
+     "url": "https://datencenter.dfb.de/competitions/2-bundesliga/seasons/1978-1979-nord/teams/fc-st-pauli",
+     "publisher": "datencenter.dfb.de",
+     "access": "available",
+     "checkedAt": "2026-10-09"
+    },
+    {
+     "id": "desk-f1629eecf127dbae",
+     "title": "Deutscher Fußball-Bund · 2022/23",
+     "url": "https://datencenter.dfb.de/competitions/2-bundesliga/seasons/2022-23/teams/fc-st-pauli",
+     "publisher": "datencenter.dfb.de",
+     "access": "available",
+     "checkedAt": "2026-10-09"
+    },
+    {
+     "id": "desk-d76af05015cf2a64",
+     "title": "Deutscher Fußball-Bund · 2023/24",
+     "url": "https://datencenter.dfb.de/competitions/2-bundesliga/seasons/2023-24/teams/fc-st-pauli",
+     "publisher": "datencenter.dfb.de",
+     "access": "available",
+     "checkedAt": "2026-10-09"
+    },
+    {
+     "id": "desk-6eec76aa107d152d",
+     "title": "Deutscher Fußball-Bund · 2024/25",
+     "url": "https://datencenter.dfb.de/competitions/bundesliga/seasons/2024-2025/teams/fc-st-pauli",
+     "publisher": "datencenter.dfb.de",
+     "access": "available",
+     "checkedAt": "2026-10-09"
+    },
+    {
+     "id": "desk-3136f1f3beceb186",
+     "title": "Deutscher Fußball-Bund · 1986/87",
+     "url": "https://datencenter.dfb.de/competitions/2-bundesliga/seasons/1986-1987/teams/fc-st-pauli",
+     "publisher": "datencenter.dfb.de",
+     "access": "available",
+     "checkedAt": "2026-10-09"
+    },
+    {
+     "id": "desk-3b1d2bcc6c8e2d49",
+     "title": "Deutscher Fußball-Bund · 1987/88",
+     "url": "https://datencenter.dfb.de/competitions/2-bundesliga/seasons/1987-1988/teams/fc-st-pauli",
+     "publisher": "datencenter.dfb.de",
+     "access": "available",
+     "checkedAt": "2026-10-09"
+    },
+    {
+     "id": "desk-27131b07c6dc8169",
+     "title": "Deutscher Fußball-Bund · 1984/85",
+     "url": "https://datencenter.dfb.de/competitions/2-bundesliga/seasons/1984-1985/teams/fc-st-pauli",
+     "publisher": "datencenter.dfb.de",
+     "access": "available",
+     "checkedAt": "2026-10-09"
+    },
+    {
+     "id": "desk-0ab5d6b31923f509",
+     "title": "Deutscher Fußball-Bund · 2000/01",
+     "url": "https://datencenter.dfb.de/competitions/2-bundesliga/seasons/2000-2001/teams/fc-st-pauli",
+     "publisher": "datencenter.dfb.de",
+     "access": "available",
+     "checkedAt": "2026-10-09"
+    },
+    {
+     "id": "desk-83f318bd1c60e700",
+     "title": "Deutscher Fußball-Bund · 1975/76",
+     "url": "https://datencenter.dfb.de/competitions/2-bundesliga/seasons/1975-1976-nord/teams/fc-st-pauli",
+     "publisher": "datencenter.dfb.de",
+     "access": "available",
+     "checkedAt": "2026-10-09"
+    },
+    {
+     "id": "desk-3b19b1a6622710d3",
+     "title": "Deutscher Fußball-Bund · 1974/75",
+     "url": "https://datencenter.dfb.de/competitions/2-bundesliga/seasons/1974-1975-nord/teams/fc-st-pauli",
+     "publisher": "datencenter.dfb.de",
+     "access": "available",
+     "checkedAt": "2026-10-09"
+    },
+    {
+     "id": "desk-f13c37092df03378",
+     "title": "Deutscher Fußball-Bund · 1998/99",
+     "url": "https://datencenter.dfb.de/competitions/2-bundesliga/seasons/1998-1999/teams/fc-st-pauli",
+     "publisher": "datencenter.dfb.de",
+     "access": "available",
+     "checkedAt": "2026-10-09"
+    },
+    {
+     "id": "desk-09eecc58cb7f18a4",
+     "title": "Deutscher Fußball-Bund · 1997/98",
+     "url": "https://datencenter.dfb.de/competitions/2-bundesliga/seasons/1997-1998/teams/fc-st-pauli",
+     "publisher": "datencenter.dfb.de",
+     "access": "available",
+     "checkedAt": "2026-10-09"
+    },
+    {
+     "id": "desk-597e4b0e35073eb6",
+     "title": "Deutscher Fußball-Bund · 2001/02",
+     "url": "https://datencenter.dfb.de/competitions/bundesliga/seasons/2001-2002/teams/fc-st-pauli",
+     "publisher": "datencenter.dfb.de",
+     "access": "available",
+     "checkedAt": "2026-10-09"
+    },
+    {
+     "id": "desk-8e458a006b234344",
+     "title": "Deutscher Fußball-Bund · 2002/03",
+     "url": "https://datencenter.dfb.de/competitions/2-bundesliga/seasons/2002-2003/teams/fc-st-pauli",
+     "publisher": "datencenter.dfb.de",
+     "access": "available",
+     "checkedAt": "2026-10-09"
+    },
+    {
+     "id": "desk-19b160edab52cb6b",
+     "title": "Deutscher Fußball-Bund · 2010/11",
+     "url": "https://datencenter.dfb.de/competitions/bundesliga/seasons/2010-2011/teams/fc-st-pauli",
+     "publisher": "datencenter.dfb.de",
+     "access": "available",
+     "checkedAt": "2026-10-09"
+    },
+    {
+     "id": "desk-481fbecaf8ced42b",
+     "title": "Deutscher Fußball-Bund · 2009/10",
+     "url": "https://datencenter.dfb.de/competitions/2-bundesliga/seasons/2009-2010/teams/fc-st-pauli",
+     "publisher": "datencenter.dfb.de",
+     "access": "available",
+     "checkedAt": "2026-10-09"
+    },
+    {
+     "id": "desk-60ca3af8f2218153",
+     "title": "Deutscher Fußball-Bund · 2011/12",
+     "url": "https://datencenter.dfb.de/competitions/2-bundesliga/seasons/2011-2012/teams/fc-st-pauli",
+     "publisher": "datencenter.dfb.de",
+     "access": "available",
+     "checkedAt": "2026-10-09"
+    },
+    {
+     "id": "desk-1cfb6666d732ca04",
+     "title": "Deutscher Fußball-Bund · 1977/78",
+     "url": "https://datencenter.dfb.de/competitions/bundesliga/seasons/1977-1978/teams/fc-st-pauli",
+     "publisher": "datencenter.dfb.de",
+     "access": "available",
+     "checkedAt": "2026-10-09"
+    },
+    {
+     "id": "desk-faec7af8b085e6d8",
+     "title": "Deutscher Fußball-Bund · 1976/77",
+     "url": "https://datencenter.dfb.de/competitions/2-bundesliga/seasons/1976-1977-nord/teams/fc-st-pauli",
+     "publisher": "datencenter.dfb.de",
+     "access": "available",
+     "checkedAt": "2026-10-09"
+    },
+    {
+     "id": "desk-1f14d5654385f7cc",
+     "title": "Deutscher Fußball-Bund · 1988/89",
+     "url": "https://datencenter.dfb.de/competitions/bundesliga/seasons/1988-1989/teams/fc-st-pauli",
+     "publisher": "datencenter.dfb.de",
+     "access": "available",
+     "checkedAt": "2026-10-09"
+    },
+    {
+     "id": "desk-5540b2424fac2c64",
+     "title": "Deutscher Fußball-Bund · 1990/91",
+     "url": "https://datencenter.dfb.de/competitions/bundesliga/seasons/1990-1991/teams/fc-st-pauli",
+     "publisher": "datencenter.dfb.de",
+     "access": "available",
+     "checkedAt": "2026-10-09"
+    },
+    {
+     "id": "desk-d90f1cdc45777078",
+     "title": "Deutscher Fußball-Bund · 1989/90",
+     "url": "https://datencenter.dfb.de/competitions/bundesliga/seasons/1989-1990/teams/fc-st-pauli",
+     "publisher": "datencenter.dfb.de",
+     "access": "available",
+     "checkedAt": "2026-10-09"
+    },
+    {
+     "id": "desk-e8de1825ccbb6367",
+     "title": "Deutscher Fußball-Bund · 2007/08",
+     "url": "https://datencenter.dfb.de/competitions/2-bundesliga/seasons/2007-2008/teams/fc-st-pauli",
+     "publisher": "datencenter.dfb.de",
+     "access": "available",
+     "checkedAt": "2026-10-09"
+    }
+   ],
+   "players": [
+    {
+     "id": "desk-a7f6bd76a22fb751",
+     "value": {
+      "id": "desk-a7f6bd76a22fb751",
+      "name": "Andrij Polunin",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 1999,
+      "toYear": 2000,
+      "aliases": [],
+      "archiveOnly": true
+     },
+     "sources": [
+      "desk-3868e949853dacb5"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-22",
+     "approvedBy": "editorial:desk-2026-11-22",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-a7f6bd76a22fb751)."
+    },
+    {
+     "id": "wv-c42def737d",
+     "value": {
+      "id": "wv-c42def737d",
+      "name": "Martin Driller",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 1991,
+      "toYear": 1997,
+      "aliases": []
+     },
+     "sources": [
+      "desk-acc09cb204a5f183",
+      "desk-485602580cd594e7",
+      "desk-ed98fc1f7a890845",
+      "desk-622ac590f6c74a07",
+      "desk-bf6631e49c3cb6d4",
+      "desk-fbcda5e3eb2a38a6"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-32d994f8e01d1454)."
+    },
+    {
+     "id": "p-e56d7f7323696d",
+     "value": {
+      "id": "p-e56d7f7323696d",
+      "name": "Christopher Buchtmann",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 2012,
+      "toYear": 2022,
+      "aliases": []
+     },
+     "sources": [
+      "desk-afbbcdf5e336e7fc",
+      "desk-4934c11247239863",
+      "desk-5b846dc71a3afa27",
+      "desk-e1a0b21066e802c8",
+      "desk-15de427d5e151713",
+      "desk-a126ec8ba97797bc",
+      "desk-b4712c16d44777b5",
+      "desk-74c108e53767c9ac",
+      "desk-46245a7c82818d37",
+      "desk-df7942ef43eefadc"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-3e73222d204b8199)."
+    },
+    {
+     "id": "desk-a98f0f88c9f3086d",
+     "value": {
+      "id": "desk-a98f0f88c9f3086d",
+      "name": "David Hoilett",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 2008,
+      "toYear": 2009,
+      "aliases": [],
+      "archiveOnly": true
+     },
+     "sources": [
+      "desk-730102139cc7ba19"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-a98f0f88c9f3086d)."
+    },
+    {
+     "id": "wv-eae1a47c37",
+     "value": {
+      "id": "wv-eae1a47c37",
+      "name": "Nick Schmidt",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 2025,
+      "toYear": 2027,
+      "aliases": []
+     },
+     "sources": [
+      "desk-176af3fdb9a69072",
+      "desk-c385e26ee3909f66"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-739de8396b50814b)."
+    },
+    {
+     "id": "desk-c23ecc634624731e",
+     "value": {
+      "id": "desk-c23ecc634624731e",
+      "name": "Franz Mathieu",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 1978,
+      "toYear": 1979,
+      "aliases": [],
+      "archiveOnly": true
+     },
+     "sources": [
+      "desk-2c70061015b8e80e"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-22",
+     "approvedBy": "editorial:desk-2026-11-22",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-c23ecc634624731e)."
+    },
+    {
+     "id": "wv-a00d8a18b8",
+     "value": {
+      "id": "wv-a00d8a18b8",
+      "name": "Lukas Daschner",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 2020,
+      "toYear": 2023,
+      "aliases": []
+     },
+     "sources": [
+      "desk-f1629eecf127dbae",
+      "desk-a126ec8ba97797bc",
+      "desk-df7942ef43eefadc"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-19dedca6b7d7cef8)."
+    },
+    {
+     "id": "p-ed1042de6022ca",
+     "value": {
+      "id": "p-ed1042de6022ca",
+      "name": "Oladapo Afolayan",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 2022,
+      "toYear": 2026,
+      "aliases": []
+     },
+     "sources": [
+      "desk-f1629eecf127dbae",
+      "desk-d76af05015cf2a64",
+      "desk-6eec76aa107d152d",
+      "desk-176af3fdb9a69072"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-4cfa8ba24e0380da)."
+    },
+    {
+     "id": "wv-c7a832d5a1",
+     "value": {
+      "id": "wv-c7a832d5a1",
+      "name": "David Nemeth",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 2022,
+      "toYear": 2027,
+      "aliases": []
+     },
+     "sources": [
+      "desk-f1629eecf127dbae",
+      "desk-d76af05015cf2a64",
+      "desk-6eec76aa107d152d",
+      "desk-176af3fdb9a69072",
+      "desk-c385e26ee3909f66"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-205399a3fd6faafe)."
+    },
+    {
+     "id": "p-eeb4c1f68f0556",
+     "value": {
+      "id": "p-eeb4c1f68f0556",
+      "name": "Afeez Aremu",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 2020,
+      "toYear": 2024,
+      "aliases": []
+     },
+     "sources": [
+      "desk-f1629eecf127dbae",
+      "desk-d76af05015cf2a64",
+      "desk-a126ec8ba97797bc",
+      "desk-df7942ef43eefadc"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-011e5155892fcde2)."
+    },
+    {
+     "id": "wv-9e29abb69f",
+     "value": {
+      "id": "wv-9e29abb69f",
+      "name": "Joel Chima Fujita",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 2025,
+      "toYear": 2027,
+      "aliases": []
+     },
+     "sources": [
+      "desk-176af3fdb9a69072",
+      "desk-c385e26ee3909f66"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-dc4d12fe5b930365)."
+    },
+    {
+     "id": "wv-03d8000f43",
+     "value": {
+      "id": "wv-03d8000f43",
+      "name": "Fred Klaus",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 1986,
+      "toYear": 1988,
+      "aliases": []
+     },
+     "sources": [
+      "desk-3136f1f3beceb186",
+      "desk-3b1d2bcc6c8e2d49"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-9ac246e0e2229397)."
+    },
+    {
+     "id": "wv-a224e29882",
+     "value": {
+      "id": "wv-a224e29882",
+      "name": "Youssoupha Niang",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 2026,
+      "toYear": 2027,
+      "aliases": []
+     },
+     "sources": [
+      "desk-c385e26ee3909f66"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-64e038170323e1a2)."
+    },
+    {
+     "id": "desk-37613afda2920917",
+     "value": {
+      "id": "desk-37613afda2920917",
+      "name": "Samuel Jasper Klein",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 2026,
+      "toYear": 2027,
+      "aliases": [],
+      "archiveOnly": true
+     },
+     "sources": [
+      "desk-c385e26ee3909f66"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-37613afda2920917)."
+    },
+    {
+     "id": "p-7080ec52dcea06",
+     "value": {
+      "id": "p-7080ec52dcea06",
+      "name": "Finn Ole Becker",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 2018,
+      "toYear": 2022,
+      "aliases": []
+     },
+     "sources": [
+      "desk-afbbcdf5e336e7fc",
+      "desk-a126ec8ba97797bc",
+      "desk-46245a7c82818d37",
+      "desk-df7942ef43eefadc"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-b03f6ddaf074483c)."
+    },
+    {
+     "id": "p-76ae62abf668f9",
+     "value": {
+      "id": "p-76ae62abf668f9",
+      "name": "Andreas Albers",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 2023,
+      "toYear": 2025,
+      "aliases": []
+     },
+     "sources": [
+      "desk-d76af05015cf2a64",
+      "desk-6eec76aa107d152d"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-2b4447bf881ef9fd)."
+    },
+    {
+     "id": "desk-a762aa67b5f87363",
+     "value": {
+      "id": "desk-a762aa67b5f87363",
+      "name": "Vegar Eggen Hedenstad",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 2016,
+      "toYear": 2017,
+      "aliases": [],
+      "archiveOnly": true
+     },
+     "sources": [
+      "desk-e1a0b21066e802c8"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-a762aa67b5f87363)."
+    },
+    {
+     "id": "wv-9deccc8dd7",
+     "value": {
+      "id": "wv-9deccc8dd7",
+      "name": "Jörn Schwinkendorf",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 1992,
+      "toYear": 1993,
+      "aliases": []
+     },
+     "sources": [
+      "desk-485602580cd594e7"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-1dd9136431ec4a83)."
+    },
+    {
+     "id": "p-002fabbfd6ecd9",
+     "value": {
+      "id": "p-002fabbfd6ecd9",
+      "name": "Ben Voll",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 2024,
+      "toYear": 2026,
+      "aliases": []
+     },
+     "sources": [
+      "desk-6eec76aa107d152d",
+      "desk-176af3fdb9a69072"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-d56c12fe1f5b76bf)."
+    },
+    {
+     "id": "p-268bb4fdec12aa",
+     "value": {
+      "id": "p-268bb4fdec12aa",
+      "name": "Christopher Avevor",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 2012,
+      "toYear": 2023,
+      "aliases": []
+     },
+     "sources": [
+      "desk-afbbcdf5e336e7fc",
+      "desk-f1629eecf127dbae",
+      "desk-4934c11247239863",
+      "desk-e1a0b21066e802c8",
+      "desk-a126ec8ba97797bc",
+      "desk-b4712c16d44777b5",
+      "desk-46245a7c82818d37",
+      "desk-df7942ef43eefadc"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-8a9bf9260b10a8bf)."
+    },
+    {
+     "id": "desk-344a2fb7c769a1ff",
+     "value": {
+      "id": "desk-344a2fb7c769a1ff",
+      "name": "Klaus-Dieter Schmidt",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 1984,
+      "toYear": 1985,
+      "aliases": [],
+      "archiveOnly": true
+     },
+     "sources": [
+      "desk-27131b07c6dc8169"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-344a2fb7c769a1ff)."
+    },
+    {
+     "id": "p-386020d119ac0f",
+     "value": {
+      "id": "p-386020d119ac0f",
+      "name": "Eric Smith",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 2020,
+      "toYear": 2027,
+      "aliases": []
+     },
+     "sources": [
+      "desk-f1629eecf127dbae",
+      "desk-d76af05015cf2a64",
+      "desk-6eec76aa107d152d",
+      "desk-a126ec8ba97797bc",
+      "desk-176af3fdb9a69072",
+      "desk-df7942ef43eefadc",
+      "desk-c385e26ee3909f66"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-5b5acc55ee0da4f9)."
+    },
+    {
+     "id": "wv-a9159dea4d",
+     "value": {
+      "id": "wv-a9159dea4d",
+      "name": "Aljoscha Kemlein",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 2023,
+      "toYear": 2024,
+      "aliases": []
+     },
+     "sources": [
+      "desk-d76af05015cf2a64"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-b620ef1ceb10abbe)."
+    },
+    {
+     "id": "p-644de8b27db6f3",
+     "value": {
+      "id": "p-644de8b27db6f3",
+      "name": "Guido Burgstaller",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 2020,
+      "toYear": 2022,
+      "aliases": []
+     },
+     "sources": [
+      "desk-a126ec8ba97797bc",
+      "desk-df7942ef43eefadc"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-a997187b670f669e)."
+    },
+    {
+     "id": "desk-548c067313d31e4b",
+     "value": {
+      "id": "desk-548c067313d31e4b",
+      "name": "Jean Tsoumou-Madza",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 1999,
+      "toYear": 2001,
+      "aliases": [],
+      "archiveOnly": true
+     },
+     "sources": [
+      "desk-3868e949853dacb5",
+      "desk-0ab5d6b31923f509"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-548c067313d31e4b)."
+    },
+    {
+     "id": "desk-6311b3e54b671c6a",
+     "value": {
+      "id": "desk-6311b3e54b671c6a",
+      "name": "Florian Carstens",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 2018,
+      "toYear": 2021,
+      "aliases": [],
+      "archiveOnly": true
+     },
+     "sources": [
+      "desk-afbbcdf5e336e7fc",
+      "desk-a126ec8ba97797bc",
+      "desk-46245a7c82818d37"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-6311b3e54b671c6a)."
+    },
+    {
+     "id": "p-f641a065cc0865",
+     "value": {
+      "id": "p-f641a065cc0865",
+      "name": "Etienne Amenyido",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 2021,
+      "toYear": 2024,
+      "aliases": []
+     },
+     "sources": [
+      "desk-f1629eecf127dbae",
+      "desk-d76af05015cf2a64",
+      "desk-df7942ef43eefadc"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-998118d4adaf5ead)."
+    },
+    {
+     "id": "wv-1dd607d985",
+     "value": {
+      "id": "wv-1dd607d985",
+      "name": "Carlo Boukhalfa",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 2022,
+      "toYear": 2025,
+      "aliases": []
+     },
+     "sources": [
+      "desk-f1629eecf127dbae",
+      "desk-d76af05015cf2a64",
+      "desk-6eec76aa107d152d"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-f17941fa10e5f0f1)."
+    },
+    {
+     "id": "p-3f82457c62e546",
+     "value": {
+      "id": "p-3f82457c62e546",
+      "name": "Sören Ahlers",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 2022,
+      "toYear": 2025,
+      "aliases": []
+     },
+     "sources": [
+      "desk-f1629eecf127dbae",
+      "desk-d76af05015cf2a64",
+      "desk-6eec76aa107d152d"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-38bbcfc80999a2b9)."
+    },
+    {
+     "id": "p-3eae01c86d6d31",
+     "value": {
+      "id": "p-3eae01c86d6d31",
+      "name": "Manolis Saliakas",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 2022,
+      "toYear": 2026,
+      "aliases": []
+     },
+     "sources": [
+      "desk-f1629eecf127dbae",
+      "desk-d76af05015cf2a64",
+      "desk-6eec76aa107d152d",
+      "desk-176af3fdb9a69072"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-3d1d87ebab5bb286)."
+    },
+    {
+     "id": "p-0bf161cdab3829",
+     "value": {
+      "id": "p-0bf161cdab3829",
+      "name": "Scott Banks",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 2023,
+      "toYear": 2027,
+      "aliases": []
+     },
+     "sources": [
+      "desk-d76af05015cf2a64",
+      "desk-6eec76aa107d152d",
+      "desk-176af3fdb9a69072",
+      "desk-c385e26ee3909f66"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-54251af21ce1b516)."
+    },
+    {
+     "id": "p-e695b1e16dd0ca",
+     "value": {
+      "id": "p-e695b1e16dd0ca",
+      "name": "Sascha Burchert",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 2022,
+      "toYear": 2025,
+      "aliases": []
+     },
+     "sources": [
+      "desk-f1629eecf127dbae",
+      "desk-d76af05015cf2a64",
+      "desk-6eec76aa107d152d"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-a7512265ae463e7f)."
+    },
+    {
+     "id": "wv-74596b2fa6",
+     "value": {
+      "id": "wv-74596b2fa6",
+      "name": "Peter Kilian",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 1975,
+      "toYear": 1976,
+      "aliases": []
+     },
+     "sources": [
+      "desk-83f318bd1c60e700"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-9fa6f4e782db63d8)."
+    },
+    {
+     "id": "wv-2b4e29cd20",
+     "value": {
+      "id": "wv-2b4e29cd20",
+      "name": "Ulrich Schulz",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 1974,
+      "toYear": 1975,
+      "aliases": []
+     },
+     "sources": [
+      "desk-3b19b1a6622710d3"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-bd3b9aaddc0640a0)."
+    },
+    {
+     "id": "p-f158c822565fed",
+     "value": {
+      "id": "p-f158c822565fed",
+      "name": "Jackson Irvine",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 2021,
+      "toYear": 2026,
+      "aliases": []
+     },
+     "sources": [
+      "desk-f1629eecf127dbae",
+      "desk-d76af05015cf2a64",
+      "desk-6eec76aa107d152d",
+      "desk-176af3fdb9a69072",
+      "desk-df7942ef43eefadc"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-db1971b19cfe21a1)."
+    },
+    {
+     "id": "wv-e92fcfd752",
+     "value": {
+      "id": "wv-e92fcfd752",
+      "name": "Kai Dittmer",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 1996,
+      "toYear": 1999,
+      "aliases": []
+     },
+     "sources": [
+      "desk-f13c37092df03378",
+      "desk-bf6631e49c3cb6d4",
+      "desk-09eecc58cb7f18a4"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-75911b5d4da96dde)."
+    },
+    {
+     "id": "wv-a84f4414bd",
+     "value": {
+      "id": "wv-a84f4414bd",
+      "name": "Marcus Mathisen",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 2026,
+      "toYear": 2027,
+      "aliases": []
+     },
+     "sources": [
+      "desk-c385e26ee3909f66"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-05bf2d469f7914bc)."
+    },
+    {
+     "id": "wv-d36b7d8dc6",
+     "value": {
+      "id": "wv-d36b7d8dc6",
+      "name": "Max Dittgen",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 2020,
+      "toYear": 2022,
+      "aliases": []
+     },
+     "sources": [
+      "desk-a126ec8ba97797bc",
+      "desk-df7942ef43eefadc"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-535747c30a9a8ca2)."
+    },
+    {
+     "id": "desk-dd8884a31dfeb10f",
+     "value": {
+      "id": "desk-dd8884a31dfeb10f",
+      "name": "Leon Maximilian Flach",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 2020,
+      "toYear": 2021,
+      "aliases": [],
+      "archiveOnly": true
+     },
+     "sources": [
+      "desk-a126ec8ba97797bc"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-dd8884a31dfeb10f)."
+    },
+    {
+     "id": "wv-2ca252fba4",
+     "value": {
+      "id": "wv-2ca252fba4",
+      "name": "Marvin Senger",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 2019,
+      "toYear": 2021,
+      "aliases": []
+     },
+     "sources": [
+      "desk-afbbcdf5e336e7fc",
+      "desk-a126ec8ba97797bc"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-2e35d27e5adc048c)."
+    },
+    {
+     "id": "wv-cab0cffecb",
+     "value": {
+      "id": "wv-cab0cffecb",
+      "name": "Gustavo Acosta",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 1991,
+      "toYear": 1992,
+      "aliases": []
+     },
+     "sources": [
+      "desk-acc09cb204a5f183"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-5d6583a044b41090)."
+    },
+    {
+     "id": "p-f49afe97691e26",
+     "value": {
+      "id": "p-f49afe97691e26",
+      "name": "Karol Mets",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 2022,
+      "toYear": 2026,
+      "aliases": []
+     },
+     "sources": [
+      "desk-f1629eecf127dbae",
+      "desk-d76af05015cf2a64",
+      "desk-6eec76aa107d152d",
+      "desk-176af3fdb9a69072"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-6ffcfe1967c1a2c5)."
+    },
+    {
+     "id": "desk-3142b3ed85b1557f",
+     "value": {
+      "id": "desk-3142b3ed85b1557f",
+      "name": "Matias Cenci",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 2001,
+      "toYear": 2003,
+      "aliases": [],
+      "archiveOnly": true
+     },
+     "sources": [
+      "desk-597e4b0e35073eb6",
+      "desk-8e458a006b234344"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-3142b3ed85b1557f)."
+    },
+    {
+     "id": "desk-63d604a05e3615e0",
+     "value": {
+      "id": "desk-63d604a05e3615e0",
+      "name": "Fabrice-Jean Picault",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 2015,
+      "toYear": 2017,
+      "aliases": [],
+      "archiveOnly": true
+     },
+     "sources": [
+      "desk-e1a0b21066e802c8",
+      "desk-74c108e53767c9ac"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-63d604a05e3615e0)."
+    },
+    {
+     "id": "desk-8f80846a34ddf361",
+     "value": {
+      "id": "desk-8f80846a34ddf361",
+      "name": "Andrey Startsev",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 2012,
+      "toYear": 2016,
+      "aliases": [],
+      "archiveOnly": true
+     },
+     "sources": [
+      "desk-5b846dc71a3afa27",
+      "desk-15de427d5e151713",
+      "desk-b4712c16d44777b5",
+      "desk-74c108e53767c9ac"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-8f80846a34ddf361)."
+    },
+    {
+     "id": "wv-6707c5c612",
+     "value": {
+      "id": "wv-6707c5c612",
+      "name": "Jochen Kientz",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 2001,
+      "toYear": 2002,
+      "aliases": []
+     },
+     "sources": [
+      "desk-597e4b0e35073eb6"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-5d2d475e8e770e6e)."
+    },
+    {
+     "id": "wv-4a465604b5",
+     "value": {
+      "id": "wv-4a465604b5",
+      "name": "Dennis Daube",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 2008,
+      "toYear": 2015,
+      "aliases": []
+     },
+     "sources": [
+      "desk-5b846dc71a3afa27",
+      "desk-19b160edab52cb6b",
+      "desk-481fbecaf8ced42b",
+      "desk-730102139cc7ba19",
+      "desk-15de427d5e151713",
+      "desk-b4712c16d44777b5",
+      "desk-60ca3af8f2218153"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-ab8e30c2f2d760b3)."
+    },
+    {
+     "id": "p-e4f731beb883c8",
+     "value": {
+      "id": "p-e4f731beb883c8",
+      "name": "Fin Bartels",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 2010,
+      "toYear": 2014,
+      "aliases": []
+     },
+     "sources": [
+      "desk-19b160edab52cb6b",
+      "desk-15de427d5e151713",
+      "desk-b4712c16d44777b5",
+      "desk-60ca3af8f2218153"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-b1db63b661b014aa)."
+    },
+    {
+     "id": "wv-0ba4a00886",
+     "value": {
+      "id": "wv-0ba4a00886",
+      "name": "Dietmar Demuth",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 1974,
+      "toYear": 1988,
+      "aliases": []
+     },
+     "sources": [
+      "desk-27131b07c6dc8169",
+      "desk-2c70061015b8e80e",
+      "desk-1cfb6666d732ca04",
+      "desk-3b19b1a6622710d3",
+      "desk-faec7af8b085e6d8",
+      "desk-3136f1f3beceb186",
+      "desk-83f318bd1c60e700",
+      "desk-3b1d2bcc6c8e2d49"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-0e1ffa8ece25fae7)."
+    },
+    {
+     "id": "desk-e3cb49dedd15afe4",
+     "value": {
+      "id": "desk-e3cb49dedd15afe4",
+      "name": "Fabian Graudenz",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 2013,
+      "toYear": 2014,
+      "aliases": [],
+      "archiveOnly": true
+     },
+     "sources": [
+      "desk-15de427d5e151713"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-e3cb49dedd15afe4)."
+    },
+    {
+     "id": "wv-8b540794b8",
+     "value": {
+      "id": "wv-8b540794b8",
+      "name": "Oliver Schweißing",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 1993,
+      "toYear": 1997,
+      "aliases": []
+     },
+     "sources": [
+      "desk-ed98fc1f7a890845",
+      "desk-622ac590f6c74a07",
+      "desk-bf6631e49c3cb6d4",
+      "desk-fbcda5e3eb2a38a6"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-943b4b8fcc6ef9fc)."
+    },
+    {
+     "id": "wv-929952b477",
+     "value": {
+      "id": "wv-929952b477",
+      "name": "Nikola Vasilj",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 2021,
+      "toYear": 2026,
+      "aliases": []
+     },
+     "sources": [
+      "desk-f1629eecf127dbae",
+      "desk-d76af05015cf2a64",
+      "desk-6eec76aa107d152d",
+      "desk-176af3fdb9a69072",
+      "desk-df7942ef43eefadc"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-336a544bee7b46ab)."
+    },
+    {
+     "id": "wv-27ac954092",
+     "value": {
+      "id": "wv-27ac954092",
+      "name": "Peter Knäbel",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 1988,
+      "toYear": 1993,
+      "aliases": []
+     },
+     "sources": [
+      "desk-acc09cb204a5f183",
+      "desk-485602580cd594e7",
+      "desk-1f14d5654385f7cc",
+      "desk-5540b2424fac2c64",
+      "desk-d90f1cdc45777078"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-0c612647163e79b5)."
+    },
+    {
+     "id": "desk-0e3497a3dee39dd5",
+     "value": {
+      "id": "desk-0e3497a3dee39dd5",
+      "name": "Daniel Franco",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 1997,
+      "toYear": 1998,
+      "aliases": [],
+      "archiveOnly": true
+     },
+     "sources": [
+      "desk-09eecc58cb7f18a4"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-0e3497a3dee39dd5)."
+    },
+    {
+     "id": "desk-47dac4d47743aa5a",
+     "value": {
+      "id": "desk-47dac4d47743aa5a",
+      "name": "Heinz Weber",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 2000,
+      "toYear": 2001,
+      "aliases": [],
+      "archiveOnly": true
+     },
+     "sources": [
+      "desk-0ab5d6b31923f509"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-47dac4d47743aa5a)."
+    },
+    {
+     "id": "desk-7797a147d5b12951",
+     "value": {
+      "id": "desk-7797a147d5b12951",
+      "name": "Boris Tashchy",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 2019,
+      "toYear": 2021,
+      "aliases": [],
+      "archiveOnly": true
+     },
+     "sources": [
+      "desk-afbbcdf5e336e7fc",
+      "desk-a126ec8ba97797bc"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-7797a147d5b12951)."
+    },
+    {
+     "id": "wv-d6951b98b9",
+     "value": {
+      "id": "wv-d6951b98b9",
+      "name": "Ricky Jade-Jones",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 2025,
+      "toYear": 2027,
+      "aliases": []
+     },
+     "sources": [
+      "desk-176af3fdb9a69072",
+      "desk-c385e26ee3909f66"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-ad8d06473ac68b6c)."
+    },
+    {
+     "id": "desk-49c77e84766a3b5e",
+     "value": {
+      "id": "desk-49c77e84766a3b5e",
+      "name": "Ronny Boarnah Seibt",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 2024,
+      "toYear": 2025,
+      "aliases": [],
+      "archiveOnly": true
+     },
+     "sources": [
+      "desk-6eec76aa107d152d"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-49c77e84766a3b5e)."
+    },
+    {
+     "id": "desk-75db26a22e687819",
+     "value": {
+      "id": "desk-75db26a22e687819",
+      "name": "Ali Reza Mansourian",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 2000,
+      "toYear": 2002,
+      "aliases": [],
+      "archiveOnly": true
+     },
+     "sources": [
+      "desk-597e4b0e35073eb6",
+      "desk-0ab5d6b31923f509"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-75db26a22e687819)."
+    },
+    {
+     "id": "wv-a762b85f09",
+     "value": {
+      "id": "wv-a762b85f09",
+      "name": "Thomas Seeliger",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 1997,
+      "toYear": 1999,
+      "aliases": []
+     },
+     "sources": [
+      "desk-f13c37092df03378",
+      "desk-09eecc58cb7f18a4"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-794d170f8e184850)."
+    },
+    {
+     "id": "desk-6c3ec1488ba416ea",
+     "value": {
+      "id": "desk-6c3ec1488ba416ea",
+      "name": "Mathias Knutsen Rasmussen",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 2025,
+      "toYear": 2027,
+      "aliases": [],
+      "archiveOnly": true
+     },
+     "sources": [
+      "desk-176af3fdb9a69072",
+      "desk-c385e26ee3909f66"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-6c3ec1488ba416ea)."
+    },
+    {
+     "id": "p-7f47e7de7d8c73",
+     "value": {
+      "id": "p-7f47e7de7d8c73",
+      "name": "Fabian Boll",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 2007,
+      "toYear": 2014,
+      "aliases": []
+     },
+     "sources": [
+      "desk-e8de1825ccbb6367",
+      "desk-19b160edab52cb6b",
+      "desk-481fbecaf8ced42b",
+      "desk-730102139cc7ba19",
+      "desk-15de427d5e151713",
+      "desk-b4712c16d44777b5",
+      "desk-60ca3af8f2218153"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-379d8d6724c93991)."
+    },
+    {
+     "id": "wv-d2345d9853",
+     "value": {
+      "id": "wv-d2345d9853",
+      "name": "Florian Kirschke",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 2012,
+      "toYear": 2013,
+      "aliases": []
+     },
+     "sources": [
+      "desk-b4712c16d44777b5"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-c8b09c3a06e83712)."
+    },
+    {
+     "id": "wv-0f4b71561e",
+     "value": {
+      "id": "wv-0f4b71561e",
+      "name": "Martijn Kaars",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 2025,
+      "toYear": 2027,
+      "aliases": []
+     },
+     "sources": [
+      "desk-176af3fdb9a69072",
+      "desk-c385e26ee3909f66"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-80a004851c0f8a99)."
+    },
+    {
+     "id": "wv-2ebbe4ecf6",
+     "value": {
+      "id": "wv-2ebbe4ecf6",
+      "name": "Lars Ritzka",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 2021,
+      "toYear": 2027,
+      "aliases": []
+     },
+     "sources": [
+      "desk-f1629eecf127dbae",
+      "desk-d76af05015cf2a64",
+      "desk-6eec76aa107d152d",
+      "desk-176af3fdb9a69072",
+      "desk-df7942ef43eefadc",
+      "desk-c385e26ee3909f66"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-7d616ad270ecba00)."
+    },
+    {
+     "id": "wv-540a4f04b5",
+     "value": {
+      "id": "wv-540a4f04b5",
+      "name": "Marwin Schmitz",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 2024,
+      "toYear": 2027,
+      "aliases": []
+     },
+     "sources": [
+      "desk-6eec76aa107d152d",
+      "desk-176af3fdb9a69072",
+      "desk-c385e26ee3909f66"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-a5bace85bb194ff2)."
+    },
+    {
+     "id": "wv-731c1cd112",
+     "value": {
+      "id": "wv-731c1cd112",
+      "name": "Mathias Pereira Lage",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 2025,
+      "toYear": 2027,
+      "aliases": []
+     },
+     "sources": [
+      "desk-176af3fdb9a69072",
+      "desk-c385e26ee3909f66"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-3cf03283132cf2a9)."
+    },
+    {
+     "id": "p-43903a30f67409",
+     "value": {
+      "id": "p-43903a30f67409",
+      "name": "Sami Allagui",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 2017,
+      "toYear": 2019,
+      "aliases": []
+     },
+     "sources": [
+      "desk-4934c11247239863",
+      "desk-46245a7c82818d37"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-989a9cca5b586e9a)."
+    },
+    {
+     "id": "p-3e24d9d639d2f7",
+     "value": {
+      "id": "p-3e24d9d639d2f7",
+      "name": "Daniel Buballa",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 2014,
+      "toYear": 2021,
+      "aliases": []
+     },
+     "sources": [
+      "desk-afbbcdf5e336e7fc",
+      "desk-4934c11247239863",
+      "desk-5b846dc71a3afa27",
+      "desk-e1a0b21066e802c8",
+      "desk-a126ec8ba97797bc",
+      "desk-74c108e53767c9ac",
+      "desk-46245a7c82818d37"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-4d8fa1c9dce6bd27)."
+    },
+    {
+     "id": "wv-3cb1a0f659",
+     "value": {
+      "id": "wv-3cb1a0f659",
+      "name": "Michael Klauß",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 1991,
+      "toYear": 1992,
+      "aliases": []
+     },
+     "sources": [
+      "desk-acc09cb204a5f183"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-ad9e8bb7b78138d0)."
+    },
+    {
+     "id": "p-fa0b9ca2de9ef6",
+     "value": {
+      "id": "p-fa0b9ca2de9ef6",
+      "name": "Marcel Hartel",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 2021,
+      "toYear": 2024,
+      "aliases": []
+     },
+     "sources": [
+      "desk-f1629eecf127dbae",
+      "desk-d76af05015cf2a64",
+      "desk-df7942ef43eefadc"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-dd2e0f74d7bef54a)."
+    },
+    {
+     "id": "desk-12367947cf311435",
+     "value": {
+      "id": "desk-12367947cf311435",
+      "name": "Luca Günther",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 2023,
+      "toYear": 2024,
+      "aliases": [],
+      "archiveOnly": true
+     },
+     "sources": [
+      "desk-d76af05015cf2a64"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-12367947cf311435)."
+    },
+    {
+     "id": "p-22fd0b5b8428d2",
+     "value": {
+      "id": "p-22fd0b5b8428d2",
+      "name": "Daniel-Kofi Kyereh",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 2020,
+      "toYear": 2022,
+      "aliases": []
+     },
+     "sources": [
+      "desk-a126ec8ba97797bc",
+      "desk-df7942ef43eefadc"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-8dcb14c1f0783b96)."
+    },
+    {
+     "id": "wv-c202e13ec6",
+     "value": {
+      "id": "wv-c202e13ec6",
+      "name": "Louis Oppie",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 2025,
+      "toYear": 2027,
+      "aliases": []
+     },
+     "sources": [
+      "desk-176af3fdb9a69072",
+      "desk-c385e26ee3909f66"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-1e9110d5cd09d286)."
+    },
+    {
+     "id": "p-1c73bd69f0c0d5",
+     "value": {
+      "id": "p-1c73bd69f0c0d5",
+      "name": "Hauke Wahl",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 2023,
+      "toYear": 2026,
+      "aliases": []
+     },
+     "sources": [
+      "desk-d76af05015cf2a64",
+      "desk-6eec76aa107d152d",
+      "desk-176af3fdb9a69072"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-f0313424e0637619)."
+    },
+    {
+     "id": "desk-8f45559bff595b14",
+     "value": {
+      "id": "desk-8f45559bff595b14",
+      "name": "Davidson Drobo-Ampem",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 2008,
+      "toYear": 2016,
+      "aliases": [],
+      "archiveOnly": true
+     },
+     "sources": [
+      "desk-19b160edab52cb6b",
+      "desk-481fbecaf8ced42b",
+      "desk-730102139cc7ba19",
+      "desk-74c108e53767c9ac",
+      "desk-60ca3af8f2218153"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-8f45559bff595b14)."
+    },
+    {
+     "id": "desk-2d938a5681287fe5",
+     "value": {
+      "id": "desk-2d938a5681287fe5",
+      "name": "Joseph-Claude Gyau",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 2012,
+      "toYear": 2013,
+      "aliases": [],
+      "archiveOnly": true
+     },
+     "sources": [
+      "desk-b4712c16d44777b5"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-2d938a5681287fe5)."
+    },
+    {
+     "id": "wv-a1822d8637",
+     "value": {
+      "id": "wv-a1822d8637",
+      "name": "Thomas Kessler",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 2010,
+      "toYear": 2011,
+      "aliases": []
+     },
+     "sources": [
+      "desk-19b160edab52cb6b"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-d71d1c1a222b22ca)."
+    },
+    {
+     "id": "wv-040c732d7a",
+     "value": {
+      "id": "wv-040c732d7a",
+      "name": "Jonathan Bourgault",
+      "sport": "football",
+      "positions": [],
+      "fromYear": 2007,
+      "toYear": 2010,
+      "aliases": []
+     },
+     "sources": [
+      "desk-e8de1825ccbb6367",
+      "desk-481fbecaf8ced42b"
+     ],
+     "confidence": 2,
+     "status": "approved",
+     "researchedAt": "2026-10-09",
+     "approvedAt": "2026-11-29",
+     "approvedBy": "editorial:desk-2026-11-29",
+     "notes": "Years at the club as the cited page lists them; approved on the research desk (fact f-8beffb1dc89310f5)."
+    }
+   ]
+  }
+ }
+}
