@@ -14,6 +14,10 @@ const GLYPH: Record<GestureView['picks'][number]['icon'], string> = {
   knot: 'M4 6c6 0 6 12 12 12M4 18c6 0 6-12 12-12M16 6l4-2M16 18l4 2',
   hold: 'M4 18c3-6 6-6 9-3M13 15c2-3 5-3 7 0M4 8h9',
   give: 'M3 9h10l4 3-4 3H3zM17 12h4',
+  // a dial · a chair · a folded paper
+  dial: 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 12l4-4',
+  sit: 'M7 3v10h9v8M7 13v8M5 13h13',
+  paper: 'M5 4h11l3 3v13H5zM8 9h8M8 13h8M8 17h5',
 }
 
 export function GestureCard({w, view, plate, onPick}: {w: (k: string, v?: Record<string, string>) => string; view: GestureView; plate?: string | null; onPick: (id: string) => void}) {

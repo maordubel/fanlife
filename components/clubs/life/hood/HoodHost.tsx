@@ -61,7 +61,7 @@ import {NotebookScreen} from './NotebookScreen'
 import {NoteCard} from './NoteCard'
 import {DREAM_FLAG, canDream, dreamNews, dreamOf, dreamSaid, dreamView, type DreamLife} from '@/lib/life/hood/dream'
 import {GestureCard} from './GestureCard'
-import {ENDING, LONG_WAY, LONG_WAY_VIEW, atTheDoor, longWayAfter, longWayNow, wayHomeAfter, wayHomeNow, wayHomeView, type LongWay, type WayHome} from '@/lib/life/hood/gesture'
+import {AFTER_LOSS_VIEW, ENDING, LONG_WAY, LONG_WAY_VIEW, atTheDoor, comfortAfter, comfortFlag, comfortFor, type Comfort, longWayAfter, longWayNow, wayHomeAfter, wayHomeNow, wayHomeView, type LongWay, type WayHome} from '@/lib/life/hood/gesture'
 import {noteFlag, noteHow, noteOf} from '@/lib/life/hood/note'
 import {BEEN, notebookOf, tracksGiver} from '@/lib/life/hood/notebook'
 import {offerNow, wakeSpot} from '@/lib/life/hood/opening'
@@ -685,6 +685,9 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
           else if (tvSince.current === null) tvSince.current = sim.t
           else if (sim.t - tvSince.current >= TV_DWELL) { tvSince.current = null; setPlay({...playRef.current, state: {...cur, flags: {...cur.flags, [goalFlag(tv.of)]: 'tv'}}}); cue('roar')
             showBanner('major', hoodWord('hood.tv.title'), hoodWord('hood.tv.sub', {fixture: fixtureOf(tv.night) ?? (tv.night.on ? slateDate(tv.night.on) : String(tv.night.year))})); window.setTimeout(persist, 0) } }
+        // after a loss (gesture.ts): the next time he stands in the living room, Dad has left the radio on
+        if (fno % 30 === 15 && scr === 'playing' && !playRef.current.plan && level.hood?.home && roomAt(level.hood.home, sim.x, sim.z) === 'living') { const cur = playRef.current.state, cm = cur.done.includes('the-empty-seat') ? null : comfortFor({done: cur.done, nights, flags: cur.flags}) // (after the empty seat there is nobody at the sink)
+          if (cm) { setBeats([{k: 'gesture', id: 'after-loss', mission: cm}]); go({t: 'story'}) } }
         // his dream (dream.ts): a mark he has reached is said to him once, in the street, when nothing else is being said
         if (fno % 90 === 45 && scr === 'playing' && !playRef.current.plan) { const cur = playRef.current.state, nw = dreamNews(cur as DreamLife)
           if (nw) { setPlay({...playRef.current, state: {...cur, flags: {...cur.flags, [dreamSaid(nw.id, nw.mark)]: true}}}); cue('objective'); showBanner('major', hoodWord('hood.dream.mark', {n: String(nw.mark)}), hoodWord(`hood.dream.${nw.id}.${nw.mark}`)); window.setTimeout(persist, 0) } }
@@ -1006,6 +1009,9 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
         setPlay({...playRef.current, state: {...st, flags: {...st.flags, [LONG_WAY]: id, ...(!af.seesGoal && m ? {[goalFlag(m)]: 'heard'} : {})}, bonds: {...st.bonds, mate: (st.bonds.mate ?? 0) + af.mate}}})
         if (!af.seesGoal) { goalAt.current = null; window.setTimeout(() => { cue('roar'); showBanner('major', hoodWord('hood.gesture.long-way.heard'), hoodWord('hood.gesture.long-way.heard.sub')) }, 5200) }
         window.setTimeout(() => showBanner('minor', hoodWord(`hood.gesture.long-way.${id}`), hoodWord(af.lineKey)), 600); cue('pickup'); nextBeat() }} />}
+      {beat?.k === 'gesture' && beat.id === 'after-loss' && beat.mission && <GestureCard w={w} view={AFTER_LOSS_VIEW} plate={plateFor(beat.mission, 1)} onPick={id => { const st = playRef.current.state, af = comfortAfter(id as Comfort), m = beat.mission!
+        setPlay({...playRef.current, state: {...st, flags: {...st.flags, [comfortFlag(m)]: id}, ...(af.who ? {bonds: {...st.bonds, [af.who]: (st.bonds[af.who] ?? 0) + 1}} : {})}})
+        window.setTimeout(() => showBanner('minor', hoodWord(`hood.gesture.after-loss.${id}`), hoodWord(af.lineKey)), 600); cue('click'); nextBeat() }} />}
       {beat?.k === 'stage-end' && beat.stage === 'adult' && wayHomeNow(play.state.flags) && <GestureCard w={w} view={wayHomeView(atTheDoor(play.state.bonds), play.state.keeps.includes('scarf'))} plate={plateFor('their-first', 1)} onPick={id => { const st = playRef.current.state
         setPlay({...playRef.current, state: {...st, flags: {...st.flags, [ENDING]: id}}}); cue('pickup'); window.setTimeout(persist, 0) }} />}
       {/* the note (note.ts): before the card of a chapter whose night was a second leg, he holds the note and turns it over */}

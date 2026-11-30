@@ -14,8 +14,8 @@
  *  knot. Tie it for them; hold the end while they learn; or give them the scarf and stay with his coat open. Who is at
  *  the door is the life's own: his child if the life has one, else the new supporter he met at the ground, alone.
  */
-export type GestureId = 'long-way' | 'way-home'
-export type GestureView = {id: GestureId; kickerKey: string; titleKey: string; sayKey: string; picks: {id: string; key: string; icon: 'cloth' | 'coat' | 'rail' | 'knot' | 'hold' | 'give'}[]}
+export type GestureId = 'long-way' | 'way-home' | 'after-loss'
+export type GestureView = {id: GestureId; kickerKey: string; titleKey: string; sayKey: string; picks: {id: string; key: string; icon: 'cloth' | 'coat' | 'rail' | 'knot' | 'hold' | 'give' | 'dial' | 'sit' | 'paper'}[]}
 
 export const LONG_WAY = 'longway', ENDING = 'ending'
 export const LONG_WAY_AGE = 12
@@ -36,3 +36,20 @@ export const wayHomeNow = (flags: Readonly<Record<string, unknown>>): boolean =>
 export const wayHomeView = (who: 'child' | 'supporter', hasScarf: boolean): GestureView => ({id: 'way-home', kickerKey: 'hood.gesture.way-home.kicker', titleKey: `hood.gesture.way-home.title.${who}`, sayKey: hasScarf ? 'hood.gesture.way-home.say' : 'hood.gesture.way-home.say.theirs',
   picks: [{id: 'tie', key: 'hood.gesture.way-home.tie', icon: 'knot'}, {id: 'hold', key: 'hood.gesture.way-home.hold', icon: 'hold'}, {id: 'give', key: hasScarf ? 'hood.gesture.way-home.give' : 'hood.gesture.way-home.give.theirs', icon: 'give'}]})
 export const wayHomeAfter = (g: WayHome): string => `hood.gesture.way-home.${g}.after`
+
+/**
+ *  AFTER A LOSS (the owner's report §7: "sadness and disappointment justify going on too … no points for comfort; it is
+ *  enough that the person remembers"). The newest night he lived a chapter of, when the archive records the club LOST
+ *  it: the next time he stands in the living room, Dad has left the radio on and gone to wash the glasses. Turn it off;
+ *  sit down beside him; or take the paper to the mate who was on shift. Nobody says the score. Once a night.
+ */
+export const comfortFlag = (mission: string) => `comfort:${mission}`
+export type Comfort = 'off' | 'sit' | 'paper'
+export function comfortFor(o: {done: readonly string[]; nights: Readonly<Record<string, {match?: {result?: string} | null} | undefined>>; flags: Readonly<Record<string, unknown>>}): string | null {
+  for (let i = o.done.length - 1; i >= 0; i--) { const id = o.done[i]!, n = o.nights[id]; if (!n) continue
+    return n.match?.result === 'lost' && !o.flags[comfortFlag(id)] ? id : null }
+  return null
+}
+export const AFTER_LOSS_VIEW: GestureView = {id: 'after-loss', kickerKey: 'hood.gesture.after-loss.kicker', titleKey: 'hood.gesture.after-loss.title', sayKey: 'hood.gesture.after-loss.say',
+  picks: [{id: 'off', key: 'hood.gesture.after-loss.off', icon: 'dial'}, {id: 'sit', key: 'hood.gesture.after-loss.sit', icon: 'sit'}, {id: 'paper', key: 'hood.gesture.after-loss.paper', icon: 'paper'}]}
+export const comfortAfter = (g: Comfort): {who: 'dad' | 'mate' | null; lineKey: string} => ({who: g === 'sit' ? 'dad' as const : g === 'paper' ? 'mate' as const : null, lineKey: `hood.gesture.after-loss.${g}.after`})

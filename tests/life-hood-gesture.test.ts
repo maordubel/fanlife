@@ -1,5 +1,5 @@
 import {describe, expect, it} from 'vitest'
-import {ENDING, LONG_WAY, LONG_WAY_VIEW, atTheDoor, longWayAfter, longWayNow, wayHomeAfter, wayHomeNow, wayHomeView} from '@/lib/life/hood/gesture'
+import {AFTER_LOSS_VIEW, ENDING, LONG_WAY, LONG_WAY_VIEW, atTheDoor, comfortAfter, comfortFlag, comfortFor, longWayAfter, longWayNow, wayHomeAfter, wayHomeNow, wayHomeView} from '@/lib/life/hood/gesture'
 import {hoodWord} from '@/lib/life/hood/words'
 
 describe('LIFE · gestures (lib/life/hood/gesture.ts) — a thing his hands do, not a box of answers', () => {
@@ -17,11 +17,19 @@ describe('LIFE · gestures (lib/life/hood/gesture.ts) — a thing his hands do, 
     expect(wayHomeNow({})).toBe(true); expect(wayHomeNow({[ENDING]: 'tie'})).toBe(false)
   })
   it('every picture, line and gesture has words, three gestures each, and none of them is a yes or a no', () => {
-    const views = [LONG_WAY_VIEW, wayHomeView('child', true), wayHomeView('supporter', false)]
+    const views = [LONG_WAY_VIEW, AFTER_LOSS_VIEW, wayHomeView('child', true), wayHomeView('supporter', false)]
     for (const v of views) { expect(v.picks.length).toBe(3)
       for (const k of [v.kickerKey, v.titleKey, v.sayKey, ...v.picks.map(p => p.key)]) { expect(hoodWord(k), k).not.toBe(k); expect(hoodWord(k)).not.toMatch(/^(yes|no|ok)\b/i) } }
     for (const g of ['stay', 'walk', 'alone'] as const) expect(hoodWord(longWayAfter(g).lineKey)).not.toBe(longWayAfter(g).lineKey)
     for (const g of ['tie', 'hold', 'give'] as const) expect(hoodWord(wayHomeAfter(g))).not.toBe(wayHomeAfter(g))
     for (const k of ['hood.gesture.long-way.heard', 'hood.gesture.long-way.heard.sub']) expect(hoodWord(k), k).not.toBe(k)
+  })
+  it('after a loss: only the newest night he lived, only when the archive records it lost, once; comfort is remembered, not scored', () => {
+    const nights = {a: {match: {result: 'lost'}}, b: {match: {result: 'won'}}, c: {match: null}}
+    expect(comfortFor({done: ['b', 'a'], nights, flags: {}})).toBe('a'); expect(comfortFor({done: ['a', 'b'], nights, flags: {}})).toBeNull()
+    expect(comfortFor({done: ['a', 'personal'], nights, flags: {}})).toBe('a'); expect(comfortFor({done: ['a', 'c'], nights, flags: {}})).toBeNull()
+    expect(comfortFor({done: ['a'], nights, flags: {[comfortFlag('a')]: 'sit'}})).toBeNull()
+    expect(comfortAfter('sit').who).toBe('dad'); expect(comfortAfter('paper').who).toBe('mate'); expect(comfortAfter('off').who).toBeNull()
+    for (const g of ['off', 'sit', 'paper'] as const) expect(hoodWord(comfortAfter(g).lineKey)).not.toBe(comfortAfter(g).lineKey)
   })
 })
