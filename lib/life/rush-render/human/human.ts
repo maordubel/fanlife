@@ -14,6 +14,7 @@ import {CAST_LITE, charNow, loadChar, loadLook, STAND_IN, type CastId, type Char
 import {reachTwoBone} from './ik'
 import {MOOD_ROWS, speak, U, UNITS} from './face'
 import {inLens, lensHidden, lensHide} from '../lens'
+import {mendWrap, shirtUv} from '../../hood/shirtMap'
 
 export type HumanOptions = {
   /** the top's colour (already through the colour policy), what multiplies the skin, the hair and the trousers */
@@ -78,18 +79,20 @@ export function humanPoint(fig: THREE.Object3D | null | undefined, what: 'head' 
 }
 
 /**
- * The bodies carry one UV set only (the pipeline's uv1 was never exported, checked on boy.glb: TEXCOORD_0 alone), so a
- * shirt's strip had nothing to be read through and showed as one colour. The second set is made here from the bind pose,
- * once per shared geometry: u runs round the body's axis (0.5 the front, 0 and 1 the back), v from the hem (0) to the
- * shoulders (1), which is what `paintKit` paints for.
+ * The bodies carry one UV set only (the pipeline's uv1 was never exported, checked on boy.glb: TEXCOORD_0 alone), so the
+ * shirt's map is made here from the bind pose, once per shared geometry (`hood/shirtMap.ts → shirtUv`): the front and
+ * back panels of the torso and the two sleeves, as the season's kit drawing is laid out on its texture. The shirt is
+ * drawn triangle by triangle so the back's middle can wrap (`mendWrap`); the copy is shared by every body of the cast.
  */
-export function wrapUv1(geo: THREE.BufferGeometry): void {
-  if (geo.getAttribute('uv1')) return
-  const p = geo.getAttribute('position'); if (!p) return
-  geo.computeBoundingBox(); const bb = geo.boundingBox!, cx = (bb.min.x + bb.max.x) / 2, cz = (bb.min.z + bb.max.z) / 2, y0 = bb.min.y, hy = Math.max(1e-6, bb.max.y - bb.min.y)
-  const uv = new Float32Array(p.count * 2)
-  for (let i = 0; i < p.count; i++) { uv[i * 2] = 0.5 + Math.atan2(p.getX(i) - cx, p.getZ(i) - cz) / (Math.PI * 2); uv[i * 2 + 1] = (p.getY(i) - y0) / hy }
+const KIT_GEO = new WeakMap<THREE.BufferGeometry, THREE.BufferGeometry>()
+export function kitGeometry(src: THREE.BufferGeometry): THREE.BufferGeometry {
+  const had = KIT_GEO.get(src); if (had) return had
+  const geo = src.index ? src.toNonIndexed() : src.clone(), p = geo.getAttribute('position')
+  if (!p) return src
+  const pos = new Float32Array(p.count * 3); for (let i = 0; i < p.count; i++) { pos[i * 3] = p.getX(i); pos[i * 3 + 1] = p.getY(i); pos[i * 3 + 2] = p.getZ(i) }
+  const {uv, part} = shirtUv(pos, p.count); mendWrap(uv, part, p.count)
   geo.setAttribute('uv1', new THREE.BufferAttribute(uv, 2))
+  KIT_GEO.set(src, geo); return geo
 }
 
 export function createTroupe(x: {max: number; lite: boolean}): Troupe {
@@ -152,7 +155,7 @@ export function createTroupe(x: {max: number; lite: boolean}): Troupe {
       const src = m.material as THREE.MeshStandardMaterial, nm = src.name
       // a look wears its own clothes in its own colours: only a plain body takes the club's top and a borrowed skin and hair
       if (a.look) { /* as dressed */ }
-      else if (nm === 'tint_top' && o.kitTex) { const tex = o.kitTex; wrapUv1(m.geometry)
+      else if (nm === 'tint_top' && o.kitTex) { const tex = o.kitTex; m.geometry = kitGeometry(m.geometry)
         m.material = mat(`${a.id}|top|kit|${o.kitKey}`, src, c => { c.map = tex; c.emissiveMap = tex; c.color.set('#ffffff'); c.emissive.set('#ffffff'); c.emissiveIntensity = 0.38; c.needsUpdate = true }) }
       else if (nm === 'tint_top') m.material = mat(`${a.id}|top|${o.top}`, src, c => { c.color.set(o.top).lerp(WHITE, 0.12); c.emissive.copy(c.color); c.emissiveIntensity = 0.4 })
       // the collar and cuffs in the scarf's second colour (the club's), or a deeper shade of the top

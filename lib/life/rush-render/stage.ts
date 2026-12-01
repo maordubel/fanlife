@@ -54,7 +54,8 @@ import {dressEdge} from './look/edge'
 import {townRow} from './look/townTable'
 import {CLUB_TOWN} from '@/lib/life/flowArtSpec'
 import {townOfClub} from '@/lib/life/hood/bills'
-import {kitCanvas} from '../hood/kitWear'
+import {colourAt, kitSvgNow} from '../hood/kitWear'
+import {paintShirtPlain, paintShirtSvg, SHIRT_H, SHIRT_W, shirtSvg, viewBoxOf} from '../hood/shirtMap'
 import {ask as askStreet, glance, newBrain, shutterHalf, type Body as StreetBody, type StreetCtx} from '../hood/streetBrain'
 import {inLens, lensHidden, lensHide, lensReach} from './lens'
 import {noMirrorList} from './look/detail'
@@ -92,6 +93,8 @@ export type Stage = {
   setBoards(urls: readonly string[], crest?: string | null): void
   /** the faces the street's stickers wear, in the order he will find them (`album.ts → streetFaces`), printed in THE ALBUM's wing */
   setStickers(faces: readonly import('../hood/things').CardThing[], wing: import('../hood/things').StickerWing | null | undefined): void
+  /** QA probe: the key of the last shirt whose whole drawing has been laid on the body ('' none yet) */
+  shirt(): string
   /** QA probe: which card's face each street sticker wears now (null: none yet / picked up) */
   stickerFaces(): (string | null)[]
   /** QA probe of the street's mood in picture: the kiosk shutter, the known people's last bodies (look: hood.ts, life.ts) */
@@ -705,7 +708,17 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   const PLAIN_TOP = '#7b8088'
   let shirtOn: boolean | null = null, kitSrc: string | null = null, wornKey = ''
   const kitTexes = new Map<string, THREE.Texture>()
-  const kitTexOf = (w: import('../hood/kitWear').KitWear) => { let t = kitTexes.get(w.key); if (!t) { const cv = kitCanvas(w); if (!cv) return null; t = keep(new THREE.CanvasTexture(cv)); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.channel = 1; kitTexes.set(w.key, t) } return t }
+  let shirtGone = false, shirtDrawn = ''
+  // the season's shirt on his body: the whole kit drawing laid on the body's shirt map (hood/shirtMap.ts) — at once in the
+  // drawing's colours, then the drawing itself (crest, maker, sponsor, collar, trim) when it has been drawn large
+  const kitTexOf = (w: import('../hood/kitWear').KitWear) => { let t = kitTexes.get(w.key); if (!t) {
+    const cv = document.createElement('canvas'); cv.width = SHIRT_W; cv.height = SHIRT_H; const g = cv.getContext('2d'); if (!g) return null
+    paintShirtPlain(g, (u, v) => colourAt(w, u, v), w.sleeve)
+    const tx: THREE.CanvasTexture = keep(new THREE.CanvasTexture(cv)); tx.colorSpace = THREE.SRGBColorSpace; tx.wrapS = tx.wrapT = THREE.RepeatWrapping; tx.channel = 1; tx.anisotropy = 4; t = tx; kitTexes.set(w.key, t)
+    const svg = w.read ? kitSvgNow(w.url) : null
+    if (svg) { const S = 3, vb = viewBoxOf(svg), img = (side: 'front' | 'back') => new Promise<HTMLImageElement | null>(res => { const u = URL.createObjectURL(new Blob([shirtSvg(svg, side, S)], {type: 'image/svg+xml'})), i = new Image(); i.onload = () => { URL.revokeObjectURL(u); res(i) }; i.onerror = () => { URL.revokeObjectURL(u); res(null) }; i.src = u })
+      void Promise.all([img('front'), img('back')]).then(([f, b]) => { if (!f || !b || shirtGone) return; paintShirtSvg(g, f, b, vb, S, w.main, w.sleeve); tx.needsUpdate = true; shirtDrawn = w.key }) }
+  } return t }
   const shirtProp = new THREE.Mesh(keep(new THREE.PlaneGeometry(1, 1.12)), keep(new THREE.MeshBasicMaterial({transparent: true, side: THREE.DoubleSide, alphaTest: 0.2, toneMapped: false})))
   shirtProp.visible = false; shirtProp.userData.dayFixed = true; shirtProp.renderOrder = 4; scene.add(shirtProp)
   const doorLights: THREE.PointLight[] = []
@@ -1731,6 +1744,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
 
   function captionAt(spot: string) { const a = lifeDress?.anchor(spot); return a ? project(a.x, a.y, a.z) : null }
   function dispose() {
+    shirtGone = true
     bills?.dispose(); edge?.dispose()
     gone = true
     scene.traverse(o2 => { const m = o2 as THREE.Mesh; if (m.isMesh) { m.geometry?.dispose?.() } })
@@ -1785,5 +1799,5 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     })
     return [...rows.values()].sort((a, b) => byCalls ? b.n - a.n : b.tris - a.tris).slice(0, 40).map(r => ({...r, tris: Math.round(r.tris)}))
   }
-  return {render, resize, viewYaw, project, captionAt, setAge, setGone, setClock, setBoards: (urls, crest) => bills?.show(urls, crest), setStickers: (list, wing) => { faces = list; faceWing = wing ?? null; faceT = 1 }, stickerFaces: () => stickerIx.map(i => (pickups[i]!.item.userData.face as string | null | undefined) ?? null), bills: () => bills?.probe() ?? null, street: () => hoodDress ? {shutter: hoodDress.shut, bodies: lifeDress?.bodies() ?? {}} : null, stats, profile, dispose}
+  return {render, resize, viewYaw, project, captionAt, setAge, setGone, setClock, setBoards: (urls, crest) => bills?.show(urls, crest), setStickers: (list, wing) => { faces = list; faceWing = wing ?? null; faceT = 1 }, shirt: () => shirtDrawn, stickerFaces: () => stickerIx.map(i => (pickups[i]!.item.userData.face as string | null | undefined) ?? null), bills: () => bills?.probe() ?? null, street: () => hoodDress ? {shutter: hoodDress.shut, bodies: lifeDress?.bodies() ?? {}} : null, stats, profile, dispose}
 }
