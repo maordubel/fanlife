@@ -31,6 +31,8 @@ export type HumanOptions = {
   wear?: {cap?: boolean; beard?: boolean; glasses?: boolean}
   /** the season's real shirt on the body (lib/life/hood/kitWear.ts): its strip on the second UV set, and the collar's colour */
   kitTex?: THREE.Texture | null; kitKey?: string; trim?: string
+  /** pieces this person never wears, whatever a look or the street hands him (the canon's: Rafi wears no cap, Ofir no glasses) */
+  drop?: readonly string[]
 }
 type Act = {a: THREE.AnimationAction; w: number; want: number; once: boolean; manual: boolean; dur: number; on: boolean}
 type Live = {sp: number; ph: number; yaw: number; yr: number; hy: number; hx: number; sx: number; sy: number; sac: number; blink: number; seed: number; fresh: boolean
@@ -142,7 +144,7 @@ export function createTroupe(x: {max: number; lite: boolean; year?: () => number
     glint: keep(new THREE.SphereGeometry(1, 6, 5)), blob: keep(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2))}
   // the catch-light is a highlight, not a lamp: the day's lamps leave it alone (daylight.ts painted it dark glass by day — a black
   // dot in each eye at noon — and a glowing point after dark)
-  const glintMat = keep(new THREE.MeshBasicMaterial({color: new THREE.Color('#fff4e2').multiplyScalar(1.0), toneMapped: false, transparent: true, opacity: 0.6, depthWrite: false})); glintMat.userData.dayFixed = true
+  const glintMat = keep(new THREE.MeshBasicMaterial({color: new THREE.Color('#fff4e2').multiplyScalar(1.0), toneMapped: false, transparent: true, opacity: 0.45, depthWrite: false})); glintMat.userData.dayFixed = true
   const packMat = keep(new THREE.MeshStandardMaterial({color: '#b98a56', roughness: 0.85, emissive: new THREE.Color('#b98a56'), emissiveIntensity: 0.12})), strapMat = keep(new THREE.MeshStandardMaterial({color: '#7a5a3a', roughness: 0.85, emissive: new THREE.Color('#7a5a3a'), emissiveIntensity: 0.1}))
   let blobMat: THREE.MeshBasicMaterial | null = null
   // the soft shadow under every person (lite draws no shadow maps: without it the street's people float). One instanced
@@ -162,7 +164,7 @@ export function createTroupe(x: {max: number; lite: boolean; year?: () => number
   const seen = new Map<string, number>()
   function wearOf(h: Human, a: CharAsset): Set<string> {
     const out = wearAll(h, a), y = x.year?.() ?? null
-    for (const w of out) if (!wornIn(w, y)) out.delete(w)
+    for (const w of out) if (!wornIn(w, y) || h.o.drop?.includes(w)) out.delete(w)
     return out
   }
   function wearAll(h: Human, a: CharAsset): Set<string> {
@@ -522,6 +524,15 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
   S.fresh = false
 }
 const FACE = new Float32Array(UNITS.length)
+
+/** the hood's neighbour is two of THE WORKER's people (cast round, 1.12.2026): Ilan, an older man, until 1999; Batya
+ *  (a woman of sixty, 1.60 m) from 2000. The body follows the street's year; no year: Batya. */
+export const NEIGHBOUR_WOMAN_FROM = 2000
+export function neighbourBody(year: number | null | undefined): {cast: CastId; female: boolean; height: number} {
+  return year !== null && year !== undefined && year < NEIGHBOUR_WOMAN_FROM ? {cast: 'grandfather', female: false, height: 1.72} : {cast: 'grandmother', female: true, height: 1.6}
+}
+/** what the canon says a named person never wears (THE WORKER's plates): Rafi has reading glasses pushed up and no cap; Ofir and Amit no glasses */
+export const NEVER_WORN: Readonly<Record<string, readonly string[]>> = {kiosk: ['Acc_cap_flat', 'Hair_hat'], mate: ['Acc_glasses_round', 'Acc_glasses_square']}
 
 /** the eyeballs' scale (see build) */
 export const EYE_SCALE = 0.9

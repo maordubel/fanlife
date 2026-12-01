@@ -2,14 +2,14 @@
  * LIFE · the people as they are drawn (people round, 1.12.2026: "the graphics are still creepy and strange"; the people
  * must be THE WORKER's people). What is held here: skin is lit and never lights itself; eyes, teeth and clothes keep a
  * fixed small lift the hour cannot scale; a hand at rest is curled and moves a little; everybody stands on a soft shadow
- * drawn once for the whole street; Batya is a woman; and each body's measured face sits inside its contract
+ * drawn once for the whole street; the neighbour is Ilan then Batya by the year; and each body's measured face sits inside its contract
  * (`docs/life/characters/<body>-contract.md`, numbers in `measured.json`).
  */
 import {readFileSync} from 'node:fs'
 import * as THREE from 'three'
 import {describe, expect, it} from 'vitest'
 import {CLOTH_LIFT, EYE_LIFT, SKIN_EMISSIVE_MAX, SKIN_WRAP, TEETH_LIFT, lift, shadeSkin} from '@/lib/life/rush-render/human/skin'
-import {GRIP_AMP, GRIP_W, HEAD_FRAC, RELAX_W, childHeadFrac, headScale, relaxHands} from '@/lib/life/rush-render/human/human'
+import {GRIP_AMP, GRIP_W, HEAD_FRAC, NEVER_WORN, RELAX_W, childHeadFrac, headScale, neighbourBody, relaxHands} from '@/lib/life/rush-render/human/human'
 
 const read = (p: string) => readFileSync(p, 'utf8')
 
@@ -85,10 +85,21 @@ describe('the bodies are the canon\'s', () => {
   it('a named person wears no glasses the street hands out at random (Amit, Ofir, Batya: none in the canon)', () => {
     expect(read('lib/life/rush-render/stage.ts')).toMatch(/glasses: \(o\.rank \?\? 2\) >= 2 && h % 6 === 0/)
   })
-  it('Batya (the neighbour) is played by a woman\'s body', () => {
+  it('the neighbour is Ilan (an older man) until 1999 and Batya (a woman, 1.60 m) from 2000; the body follows the year', () => {
+    expect(neighbourBody(1986)).toEqual({cast: 'grandfather', female: false, height: 1.72})
+    expect(neighbourBody(1999).female).toBe(false)
+    expect(neighbourBody(2000)).toEqual({cast: 'grandmother', female: true, height: 1.6})
+    expect(neighbourBody(null).female).toBe(true)
     const stage = read('lib/life/rush-render/stage.ts')
-    expect(stage).toMatch(/id === 'neighbour' \? 'grandmother'/)
+    expect(stage).toMatch(/id === 'neighbour' \? nb\.cast/)
+    expect(stage).toMatch(/troupe\.recast\(nf, nb\.cast, \{height: nb\.height\}\)/)
     expect(stage).not.toMatch(/id === 'neighbour' \? 'grandfather'/)
+  })
+  it('what the canon never puts on a named person is never worn (Rafi: no cap; Ofir: no glasses)', () => {
+    expect(NEVER_WORN.kiosk).toContain('Acc_cap_flat'); expect(NEVER_WORN.kiosk).toContain('Hair_hat')
+    expect(NEVER_WORN.mate).toContain('Acc_glasses_round')
+    expect(read('lib/life/rush-render/human/human.ts')).toMatch(/!wornIn\(w, y\) \|\| h\.o\.drop\?\.includes\(w\)/)
+    expect(read('lib/life/rush-render/stage.ts')).toMatch(/drop: id \? NEVER_WORN\[id\] : undefined/)
   })
   it('every body has a contract, and its measured face sits inside it', () => {
     type Row = {body: string; headFrac: number; eyeFrac: number}

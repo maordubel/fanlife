@@ -45,7 +45,7 @@ import {lookFor, ROLE_OF} from '@/lib/life/hood/looks'
 import {DECADES as ERA_DECADES, decadeOf as decadeOfYear} from './era'
 import {dressCrowd} from './look/crowd'
 import {dressFlow, type FlowDress} from './look/flowStreet'
-import {castFor, createTroupe, humanOf, humanPoint, isSkinned, type Troupe} from './human/human'
+import {castFor, createTroupe, humanOf, humanPoint, isSkinned, NEVER_WORN, neighbourBody, type Troupe} from './human/human'
 import {heroBody} from './human/age'
 export {heroBody}
 import {charNow, type CastId} from './human/kit'
@@ -610,10 +610,11 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   const sim0 = {x: 0, z: 0}
   const figOf = (opts: Parameters<typeof makeFigure>[2]) => makeFigure(cloth, kitMap, opts)
   // the hood's people are skinned humans (human/): the nearest few drawn as people, everybody else the cheap figure in the same colours
-  const troupe: Troupe | null = level.hood && o.people !== 'classic' && charNow('boy') && charNow('father') ? createTroupe({max: lite ? 8 : 16, lite, year: () => level.hood && typeof level.hood.year === 'number' ? level.hood.year + (heroAgeNow() - 11) : null}) : null
+  const troupe: Troupe | null = level.hood && o.people !== 'classic' && charNow('boy') && charNow('father') ? createTroupe({max: lite ? 8 : 16, lite, year: () => streetYear()}) : null
   if (troupe) scene.add(troupe.shadows)
   // the street's year moves with the boy's age (the same sum as `decadeNow` below); read late, so the hoisted age is ready
   function heroAgeNow(): number { try { return heroAge } catch { return spec.age } }
+  function streetYear(): number | null { return level.hood && typeof level.hood.year === 'number' ? level.hood.year + (heroAgeNow() - 11) : null }
   const scarfOf = {p: skin.p, s: bannedColour(skin.s, skin) ? '#f3efe6' : skin.s}
   const nobody = () => new THREE.Group()
   // the crowd: one posed template, each part instanced
@@ -690,15 +691,15 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     if (!c || Math.abs(c.x - o.position.x) + Math.abs(c.z - o.position.z) > 0.1) { c = {x: o.position.x, z: o.position.z, y: groundAt(o.position.x, o.position.z)}; stood.set(o, c) }
     o.position.y = first || snap ? c.y : o.position.y + (c.y - o.position.y) * Math.min(1, dt * 12)
   }
-  const lookFig = (L: Look, o: Parameters<typeof makeFigure>[2] = {}) => { const f = lookFig0(L, o); standers.add(f); return f }
-  const lookFig0 = (L: Look, o: Parameters<typeof makeFigure>[2] = {}) => {
+  const lookFig = (L: Look, o: Parameters<typeof makeFigure>[2] & {drop?: readonly string[]} = {}) => { const f = lookFig0(L, o); standers.add(f); return f }
+  const lookFig0 = (L: Look, o: Parameters<typeof makeFigure>[2] & {drop?: readonly string[]} = {}) => {
     const h = L.tone * 7 + L.hair * 3 + L.top * 5 + L.pants * 11
     const female = o.female ?? (!L.beard && !L.hex && h % 3 === 0)
     const classic = () => classicFig(L, o, h, female)
     if (!troupe) return classic()
     const cast = (o.cast as CastId | undefined) ?? castFor({child: o.child, female, grey: L.grey && !o.child, heavy: h % 5 === 2, pick: h})
     return troupe.make(cast, {top: L.kit ? skin.p : o.top ?? L.hex?.top ?? tops[L.top % tops.length]!, skin: o.skinTone ?? L.hex?.skin ?? SKIN_TONES[L.tone % SKIN_TONES.length], hair: L.grey && !o.child ? undefined : L.hex?.hair ?? (o.rank === 1 ? undefined : HAIR[L.hair % HAIR.length]),
-      pants: L.hex?.pants ?? PANTS[L.pants % PANTS.length], height: (o.scale ?? L.size * 0.94 * kidK) * 1.87, child: o.child, scarf: (o.scarf ?? L.scarf) ? scarfOf : null, pack: o.pack, noBlob: o.noBlob, rank: o.rank ?? 2, wear: {cap: (L.cap || !!o.cap) && !female, beard: L.beard && !female, glasses: (o.rank ?? 2) >= 2 && h % 6 === 0}}, o.rank === 3 ? nobody : classic)
+      pants: L.hex?.pants ?? PANTS[L.pants % PANTS.length], height: (o.scale ?? L.size * 0.94 * kidK) * 1.87, child: o.child, scarf: (o.scarf ?? L.scarf) ? scarfOf : null, pack: o.pack, noBlob: o.noBlob, rank: o.rank ?? 2, drop: o.drop, wear: {cap: (L.cap || !!o.cap) && !female, beard: L.beard && !female, glasses: (o.rank ?? 2) >= 2 && h % 6 === 0}}, o.rank === 3 ? nobody : classic)
   }
   const classicFig = (L: Look, o: Parameters<typeof makeFigure>[2], h: number, female: boolean) => {
     return figOf({kit: L.kit, scarf: L.scarf, cap: L.cap && !female, mustache: L.beard, hair: hairOf(L), skinTone: L.hex?.skin ?? SKIN_TONES[L.tone % SKIN_TONES.length], top: L.hex?.top ?? tops[L.top % tops.length], pants: L.hex?.pants ?? PANTS[L.pants % PANTS.length], longSleeves: !L.kit, scale: L.size * 0.94 * kidK,
@@ -729,7 +730,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   const shirtProp = new THREE.Mesh(keep(new THREE.PlaneGeometry(1, 1.12)), keep(new THREE.MeshBasicMaterial({transparent: true, side: THREE.DoubleSide, alphaTest: 0.2, toneMapped: false})))
   shirtProp.visible = false; shirtProp.userData.dayFixed = true; shirtProp.renderOrder = 4; scene.add(shirtProp)
   const doorLights: THREE.PointLight[] = []
-  const hoodDress: HoodDress | null = level.hood ? dressHood({lights: doorLights, scene, keep, level, skin, night, lite, banned: h => bannedColour(h, skin), tint, person: (L, id) => { const f = lookFig(L, {rank: 1, female: id === 'neighbour' ? true : undefined, cast: id === 'dad' ? 'father' : id === 'kiosk' ? 'father_heavy' : id === 'neighbour' ? 'grandmother' : id === 'mate' ? 'teen' : undefined, scale: id === 'mate' ? 0.81 : undefined}); if (id) named.set(id, f); return f }, sign: (a, b, c, w, h) => signTex(a, b, c, w, h)}) : null
+  const hoodDress: HoodDress | null = level.hood ? dressHood({lights: doorLights, scene, keep, level, skin, night, lite, banned: h => bannedColour(h, skin), tint, person: (L, id) => { const nb = neighbourBody(streetYear()); const f = lookFig(L, {rank: 1, female: id === 'neighbour' ? nb.female : undefined, cast: id === 'dad' ? 'father' : id === 'kiosk' ? 'father_heavy' : id === 'neighbour' ? nb.cast : id === 'mate' ? 'teen' : undefined, scale: id === 'mate' ? 0.81 : id === 'neighbour' ? nb.height / 1.87 : undefined, drop: id ? NEVER_WORN[id] : undefined}); if (id) named.set(id, f); return f }, sign: (a, b, c, w, h) => signTex(a, b, c, w, h)}) : null
   // the flat behind the front door (look/home.ts): part of the street's own scene
   let doorScarf: THREE.Object3D | null = null, courtBall: THREE.Mesh | null = null
   // the one indoor lens takes the ceiling off and cuts the walls nearest it down (look/home.ts, look/school.ts)
@@ -1806,7 +1807,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   // a look of a LATER decade than the street's never dresses anybody (owner, 1.12.2026: nothing out of its decade); the plain body stands in
   const inDecade = <T extends {decade: string}>(row: T | null): T | null => { const d = decadeNow(); return row && d && ERA_DECADES.indexOf(row.decade as never) > ERA_DECADES.indexOf(d) ? null : row }
   const dressHero = () => { if (troupe && level.hood && shirtOn !== null) { troupe.wear(hero, null); return } if (troupe && level.hood && lookRows.length) troupe.wear(hero, heroAge < 19 ? inDecade(lookFor(lookRows, {role: 'hero', club: spec.skin, decade: decadeNow(), age: heroAge})) : null) }
-  const dressPeople = () => { if (!troupe || !level.hood || !lookRows.length) return; for (const [id, f] of named) { const role = ROLE_OF[id]; if (!role || (lite && id !== 'dad')) continue; const row = inDecade(lookFor(lookRows, {role, club: spec.skin, decade: decadeNow()})); if (row) troupe.wear(f, row) } }
+  const dressPeople = () => { if (!troupe || !level.hood || !lookRows.length) return; for (const [id, f] of named) { const role = ROLE_OF[id]; if (!role || (lite && id !== 'dad')) continue; if (id === 'neighbour' && !neighbourBody(streetYear()).female) { troupe.wear(f, null); continue } const row = inDecade(lookFor(lookRows, {role, club: spec.skin, decade: decadeNow()})); if (row) troupe.wear(f, row) } }
   if (troupe && level.hood) void lookIndex().then(ix => { if (gone) return; lookRows = ix; dressHero(); dressPeople() })
   const setAge = (age: number) => {
     if (!troupe || !level.hood) return
@@ -1815,7 +1816,10 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     troupe.recast(hero, b.cast, {height: b.height, child: b.child, pack: b.pack})
     child = b.child
     // the years pass for everybody: the boy's own look by his age, the street's people in the next decade's clothes
-    const was = decadeNow(); heroAge = age; dressHero(); if (decadeNow() !== was) dressPeople()
+    const was = decadeNow(), nbWas = neighbourBody(streetYear()).cast; heroAge = age; dressHero()
+    // Ilan becomes Batya at 2000 (and back, if the story goes back): the neighbour's body follows the street's year
+    const nb = neighbourBody(streetYear()), nf = named.get('neighbour'); if (troupe && nf && nb.cast !== nbWas) troupe.recast(nf, nb.cast, {height: nb.height})
+    if (decadeNow() !== was || nb.cast !== nbWas) dressPeople()
     bills?.paper({town: townOfClub(spec.skin, skin.town), year: billYear()})
   }
   const setClock = (minutes: number) => { clock = minutes }

@@ -29,7 +29,7 @@ describe('a 1985 street wears 1985', () => {
       const it = WORN_ITEMS[id]!; expect(Y >= it.from && (it.to === null || Y <= it.to), id).toBe(false)
     }
     expect(wornIn('Acc_vr_headset', Y)).toBe(false)
-    expect(human).toMatch(/for \(const w of out\) if \(!wornIn\(w, y\)\) out\.delete\(w\)/)
+    expect(human).toMatch(/for \(const w of out\) if \(!wornIn\(w, y\)/)
   })
   it('no look of a later decade dresses a 1985 street', () => {
     const want = decadeOf(Y)
