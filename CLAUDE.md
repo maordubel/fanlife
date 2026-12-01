@@ -86,7 +86,7 @@ The hub earns its name only if the right door appears at the right moment and th
 - Heavy jobs (video, research, ingestion, marketing) run in GitHub Actions here, because this repository is public and its minutes are free.
 - LIFE's upstream is THE WORKER: see `upstream.lock.json` and `docs/UPSTREAM-README.md` before changing `lib/life`.
 - Two logos, never mixed: FAN LIFE's colour roundel (`public/brand/fanlife/`) on every FAN LIFE surface; THE WORKER's badge only on Hapoel's own host. Take marks from `lib/brand/logos.ts` (rule two-logos).
-- No yellow, design tokens only, logical properties only, no user-facing string in code (rules 8, 9, 10, 62, 91).
+- No yellow on Hapoel Tel Aviv's surfaces (rule yellow-hapoel-only), design tokens only, logical properties only, no user-facing string in code (rules 8, 9, 10, 62, 91).
 - Facts carry a source and a confidence; ingestion never invents; the owner is a source (rules 2, 11, 16, 18).
 - Who played when, which name is which man, how well a match is documented: read `lib/archive-index` (guide `docs/fanlife/archive-index.md`), never a feature's own list. `npm run archive:index` after a data wave.
 - Parallel pull requests: a new rule is its own file in `docs/rules/` and one line in `docs/rules/INDEX.md`, which merges as a union. The merger gives it the next number (rule 120).
@@ -98,7 +98,7 @@ npm run lint · npm run typecheck · npm run test · npm run build
 npm run repo:hygiene        # nothing but README.md and CLAUDE.md at the root
 npm run qa:routes           # every door in a browser: 200, no page error, no horizontal scroll at 390
 npm run qa:outage           # the build against a store that refuses everything
-npm run qa:sweep            # routes x widths: overflow, console errors, yellow
+npm run qa:sweep            # routes x widths: overflow, console errors, yellow on Hapoel's screens
 npm run ingest:dry          # stage and report, no database
 ```
 

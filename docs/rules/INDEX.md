@@ -211,6 +211,7 @@ Adding a rule: write `docs/rules/<next number>.md` and add one line here under i
 ## Brand, design and mobile
 
 - [8](008.md) · Design tokens only, in TWO scoped systems
+- [yellow-hapoel-only](yellow-hapoel-only.md) · The no-yellow rule is Hapoel Tel Aviv's only: `lib/brand/yellowBan.ts → yellowBanned` (Hapoel, THE WORKER's host, art, brand, shell); other clubs and the club-less hub may show yellow; rival-colour rules unchanged (1.12.2026)
 - [9](009.md) · RTL-first
 - [10](010.md) · No user-facing string in code
 - [23](023.md) · The product is called The Worker

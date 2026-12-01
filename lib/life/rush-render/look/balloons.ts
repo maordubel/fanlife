@@ -1,9 +1,11 @@
 /**
  * LIFE · the look — the stall balloons' colours (QA 01.12.2026, Mostar at 19:00: white balloons under the stalls' amber
- * glow read light green, orange and YELLOW). Pure: the club's own two colours only, never white or cream, and none whose
- * colour under the dusk's amber light lands in the yellow band (hue 38–70°, with any colour in it). Fallback: slate blues.
+ * glow read light green, orange and YELLOW). Pure: the club's own two colours only, never white or cream, and — for
+ * Hapoel Tel Aviv only (rule yellow-hapoel-only) — none whose colour under the dusk's amber light lands in the yellow band
+ * (hue 38–70°, with any colour in it). Another club's own yellow hangs as itself. Fallback: slate blues.
  */
 import {isYellowHex} from '@/lib/isYellow'
+import {yellowBanned} from '@/lib/brand/yellowBan'
 
 export const DUSK_AMBER = '#ffa862'
 const rgb = (h: string): [number, number, number] => { const n = parseInt(h.replace('#', '').slice(0, 6), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255] }
@@ -20,7 +22,8 @@ export const litBy = (hex: string, light = DUSK_AMBER): [number, number, number]
 export const yellowUnder = (hex: string, light = DUSK_AMBER): boolean => { const o = hueSat(litBy(hex, light)); return (o.h >= 38 && o.h <= 70 && o.s > 0.2) || isYellowHex(hex) }
 const pale = (hex: string) => { const o = hueSat(rgb(hex)); return o.l > 0.78 || o.s < 0.18 }
 
-export function balloonColours(club: readonly string[], allowed: (l: string[]) => string[] = l => l): string[] {
-  const ok = allowed([...club]).filter(c => /^#[0-9a-f]{6}$/i.test(c) && !pale(c) && !yellowUnder(c))
+export function balloonColours(club: readonly string[], allowed: (l: string[]) => string[] = l => l, clubId: string | null = null): string[] {
+  const noYellow = yellowBanned(clubId)
+  const ok = allowed([...club]).filter(c => /^#[0-9a-f]{6}$/i.test(c) && !pale(c) && !(noYellow && yellowUnder(c)))
   return ok.length ? ok : ['#2b3a52', '#3a5e88']
 }

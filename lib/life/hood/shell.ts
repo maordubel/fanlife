@@ -9,6 +9,7 @@
  * Also here: the colours the shell may print for a club (accent policy) and the read-only clock.
  */
 import {isYellowHex} from '@/lib/isYellow'
+import {yellowBanned} from '@/lib/brand/yellowBan'
 import {bannedColour} from '@/lib/life/rush-render/colour'
 import type {VoxelSkin} from '@/lib/life/universal/skin'
 
@@ -94,16 +95,17 @@ const lin = (c: number) => { const x = c / 255; return x <= 0.03928 ? x / 12.92 
 const lum = (hex: string) => { const n = parseInt(hex.slice(1), 16); return 0.2126 * lin(n >> 16 & 255) + 0.7152 * lin(n >> 8 & 255) + 0.0722 * lin(n & 255) }
 export const contrast = (a: string, b: string): number => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05) }
 const HEX = /^#[0-9a-fA-F]{6}$/
-const usable = (hex: string | undefined, skin: Pick<VoxelSkin, 'rivals' | 'policy'>): hex is string => !!hex && HEX.test(hex) && !isYellowHex(hex) && !bannedColour(hex, skin)
+// yellow is refused only for Hapoel Tel Aviv (rule yellow-hapoel-only); every club's own rival policy still applies
+const usable = (hex: string | undefined, skin: Pick<VoxelSkin, 'rivals' | 'policy'>, clubId: string | null): hex is string => !!hex && HEX.test(hex) && !(yellowBanned(clubId) && isYellowHex(hex)) && !bannedColour(hex, skin)
 
 /** the brand screens' accent: the green-lime, unless this club's colour policy forbids it (then cream) */
 // lime is a green to the eye: a club whose pages may not carry green (a rival's colour) gets the cream, whatever the
 // hue test says of this exact tint
 const GREEN_PROBE = '#2f8a4c'
-export function brandAccent(skin: Pick<VoxelSkin, 'rivals' | 'policy'>): string { return usable(LIME, skin) && !bannedColour(GREEN_PROBE, skin) ? LIME : CREAM }
+export function brandAccent(skin: Pick<VoxelSkin, 'rivals' | 'policy'>, clubId: string | null): string { return usable(LIME, skin, clubId) && !bannedColour(GREEN_PROBE, skin) ? LIME : CREAM }
 /** the in-game accent: the club's primary (or secondary) if it is allowed and reads on the navy glass, else the brand accent */
-export function accentFor(skin: Pick<VoxelSkin, 'rivals' | 'policy' | 'p' | 's'>): {accent: string; on: string} {
-  const pick = [skin.p, skin.s].find(h => usable(h, skin) && contrast(h, NAVY) >= 3.2) ?? brandAccent(skin)
+export function accentFor(skin: Pick<VoxelSkin, 'rivals' | 'policy' | 'p' | 's'>, clubId: string | null): {accent: string; on: string} {
+  const pick = [skin.p, skin.s].find(h => usable(h, skin, clubId) && contrast(h, NAVY) >= 3.2) ?? brandAccent(skin, clubId)
   return {accent: pick, on: contrast(pick, NAVY) >= contrast(pick, CREAM) ? NAVY : CREAM}
 }
 

@@ -112,6 +112,7 @@ describe('LIFE · the town and the decade', () => {
   it('eras: 1986 letterpress, 2004 glossy, nothing known the 2010s', () => {
     expect(eraOf(1986)).toBe('80s'); expect(PAPER[eraOf(1986)].mode).toBe('letterpress'); expect(PAPER[eraOf(2004)].mode).toBe('glossy'); expect(eraOf(null)).toBe('10s'); expect(eraOf(1975)).toBe('80s')
   })
+  // the decade tables are shared by every club's bills, Hapoel Tel Aviv's included, so they stay under its rule (yellow-hapoel-only)
   it('no yellow in any stock, ink or gloss (rule 8: hue 38 to 70 at saturation 0.35 or more)', () => {
     for (const hex of allPaperColours()) {
       const n = parseInt(hex.slice(1), 16), r = (n >> 16 & 255) / 255, g = (n >> 8 & 255) / 255, b = (n & 255) / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn

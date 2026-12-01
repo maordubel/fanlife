@@ -77,6 +77,18 @@ const ROUTES = [
 ]
 const WIDTHS = [320, 390, 768, 1440]
 
+// Rule yellow-hapoel-only (owner, 1.12.2026): the no-yellow rule is Hapoel Tel Aviv's only. The routes above are THE
+// WORKER's inherited Hapoel screens and stay held to it; a club-less hub route listed here is still swept for
+// overflow and errors, and its yellow is reported but is not a fault — unless the sweep runs on THE WORKER's own host,
+// where every page is Hapoel's. Kept in step with lib/brand/yellowBan.ts (WORKER_HOST) by tests/yellow-ban.test.ts.
+const WORKER_HOST = 'theworker.dubelteam.com'
+const HUB_ROUTES = new Set(['/'])
+const yellowIsFault = (route) => {
+  let host = ''
+  try { host = new URL(BASE).hostname.toLowerCase() } catch { host = '' }
+  return host === WORKER_HOST || !HUB_ROUTES.has(route)
+}
+
 function yellowPixels(data) {
   let count = 0
   for (let i = 0; i < data.length; i += 4) {
@@ -210,7 +222,7 @@ for (const width of WIDTHS) {
     ctx.drawImage(image, 0, 0)
     const yellow = yellowPixels(ctx.getImageData(0, 0, image.width, image.height).data)
 
-    const bad = overflow > 0 || errors.length > 0 || yellow > 0
+    const bad = overflow > 0 || errors.length > 0 || (yellow > 0 && yellowIsFault(route))
     if (bad) faults += 1
     const ext = [...new Set(blocked)]
     const line =
@@ -231,6 +243,6 @@ if (faults > 0) {
   console.error(`\n${faults} screen(s) with a fault. Fix before the delta goes out.`)
   process.exit(1)
 }
-console.log('\nclean: no overflow, no console errors, no yellow.')
+console.log('\nclean: no overflow, no console errors, no yellow on Hapoel Tel Aviv\'s screens.')
 console.log('Hosts marked "blocked by this environment" are the sandbox egress proxy')
 console.log('refusing Google\'s ad and analytics scripts — not a defect in the app.')

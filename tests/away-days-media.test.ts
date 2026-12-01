@@ -9,7 +9,8 @@ import { journeyData } from '@/lib/away-days/journey'
 import { AWAY_MEDIA, photoLabel, venuePhoto } from '@/lib/away-days/media'
 import type { AwayDaysMaster, VenueRecord } from '@/lib/away-days/types'
 import { isYellow } from '@/lib/isYellow'
-import { countYellow, isYellow as scriptIsYellow } from '@/scripts/away-days/ingest-media.mjs'
+import { countYellow, isYellow as scriptIsYellow, jobBansYellow, YELLOW_BANNED_CLUB } from '@/scripts/away-days/ingest-media.mjs'
+import { yellowBanned, YELLOW_BANNED_CLUB as MODULE_BANNED_CLUB } from '@/lib/brand/yellowBan'
 
 /**
  * AWAY DAYS — the media layer (§29) and "הייתי שם" (§30), 25.9.2026.
@@ -70,13 +71,17 @@ describe('away media — the ledger (§29)', () => {
     }
   })
 
-  it('every file is measured: the shipped bytes are the measured bytes, at 1600×900 / 900×1200, with zero yellow', async () => {
+  it('every file is measured: the shipped bytes are the measured bytes, at 1600×900 / 900×1200, with zero yellow where it may stand on Hapoel Tel Aviv\'s journey', async () => {
+    // rule yellow-hapoel-only: a row with no `club` may be shown on Hapoel's journey, so it is Hapoel's
+    expect(AWAY_MEDIA.filter((row) => yellowBanned(row.club ?? YELLOW_BANNED_CLUB)).length).toBeGreaterThan(0)
     for (const row of AWAY_MEDIA) {
+      const banned = yellowBanned(row.club ?? YELLOW_BANNED_CLUB)
       expect(row.files.map((f) => `${f.width}x${f.height}`).sort(), row.id).toEqual(['1600x900', '900x1200'])
       for (const file of row.files) {
         const bytes = readFileSync(join(ROOT, file.path))
         expect(bytes.length, file.path).toBe(file.bytes)
         expect(createHash('sha256').update(bytes).digest('hex'), file.path).toBe(file.sha256)
+        if (!banned) continue
         expect(file.yellowPx, file.path).toBe(0)
         if (sharp) {
           const { data: px, info } = await sharp(bytes).removeAlpha().raw().toBuffer({ resolveWithObject: true })
@@ -108,6 +113,11 @@ describe('away media — the ledger (§29)', () => {
     for (let r = 0; r < 256; r += 17) for (let g = 0; g < 256; g += 17) for (let b = 0; b < 256; b += 51) probes.push([r, g, b])
     for (const [r, g, b] of probes) expect(scriptIsYellow(r, g, b), `${r},${g},${b}`).toBe(isYellow(r, g, b))
     expect(countYellow(Buffer.from([245, 197, 24, 176, 45, 16]), 3)).toBe(1)
+    // and treats as Hapoel's the same club the rule names
+    expect(YELLOW_BANNED_CLUB).toBe(MODULE_BANNED_CLUB)
+    expect(jobBansYellow({})).toBe(true)
+    expect(jobBansYellow({ club: 'hapoel-tel-aviv' })).toBe(true)
+    expect(jobBansYellow({ club: 'aek-athens' })).toBe(false)
   })
 })
 

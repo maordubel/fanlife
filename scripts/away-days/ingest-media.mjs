@@ -24,6 +24,10 @@
  * token the life backdrops use), re-encoded and re-measured until the decode counts zero.
  * The credit line on screen then says the colour was treated.
  *
+ * Since 1.12.2026 the no-yellow rule is Hapoel Tel Aviv's only (rule yellow-hapoel-only). A ground is shared — the same
+ * photograph can stand on Hapoel's journey — so a job is treated as Hapoel's unless it names another club in `club`
+ * (a photograph only that club's pages show); such a job is measured and recorded, and not de-yellowed.
+ *
  * Then, read-modify-write: the row in `content/manual/away-media.json` (upsert by id,
  * with every file's measurement) and the record in `content/manual/asset-provenance.json`
  * (upsert by key `away-media-<id>`), so `scripts/life/asset-provenance.mjs` covers the file.
@@ -47,6 +51,11 @@ const SIZES = [
   { tag: 'tall', width: 900, height: 1200 },
 ]
 const LICENCES = /^(CC BY(-SA)? [1-4]\.0|CC0 1\.0|Public domain|owner-upload)$/
+
+/** lib/brand/yellowBan.ts → YELLOW_BANNED_CLUB, restated for plain node (the test proves the two agree) */
+export const YELLOW_BANNED_CLUB = 'hapoel-tel-aviv'
+/** a job with no `club` may stand on Hapoel's journey, so it is held to Hapoel's rule */
+export const jobBansYellow = (job) => (job.club ?? YELLOW_BANNED_CLUB) === YELLOW_BANNED_CLUB
 
 /** lib/isYellow.ts, restated for plain node (the test proves the two agree) */
 export function isYellow(r, g, b) {
@@ -88,6 +97,7 @@ function deYellow(data, channels, sat) {
 }
 
 async function crop(job, size) {
+  const ban = jobBansYellow(job)
   const position = job.position ?? 'attention'
   const { data, info } = await sharp(job.file)
     .rotate()
@@ -100,6 +110,15 @@ async function crop(job, size) {
   let pixels = data
   for (let attempt = 0; attempt < 6; attempt += 1) {
     const sat = 0.3 - attempt * 0.04
+    if (!ban) {
+      // another club's own photograph: measured on the decode and recorded, never treated
+      const webp = await sharp(pixels, { raw: { width: info.width, height: info.height, channels: info.channels } }).webp({ quality: 80, effort: 5 }).toBuffer()
+      const decoded = await sharp(webp).removeAlpha().raw().toBuffer({ resolveWithObject: true })
+      const name = `${job.id}-${size.tag}.webp`
+      writeFileSync(join(OUT, name), webp)
+      const sha256 = createHash('sha256').update(webp).digest('hex')
+      return { name, width: info.width, height: info.height, bytes: webp.length, sha256, sourceYellowPx: before, yellowPx: countYellow(decoded.data, decoded.info.channels), treated: false }
+    }
     if (attempt > 0 || before > 0) {
       if (deYellow(pixels, info.channels, sat) > 0) treated = true
     }
@@ -160,6 +179,7 @@ async function main() {
     const row = {
       id: job.id,
       venueId: job.venueId,
+      ...(job.club ? { club: job.club } : {}),
       ...(job.matchId ? { matchId: job.matchId } : {}),
       kind: 'stadium',
       assetUrl: `/away/${wide.name}`,
