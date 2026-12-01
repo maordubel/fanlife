@@ -4,12 +4,12 @@
  * door, the living room with the radio and the table, the kitchen open to it behind a counter, and his own room behind
  * a wall with a doorway — his bed, and the cupboard where a life's things are kept.
  *
- * Indoors the lens does not follow over his shoulder (a wall is always in the way) and it never looks straight down:
- * each room has its own lens high in a corner that turns to keep him in the picture (`roomLens`), the way a film is shot
- * in a small room. Crossing a doorway is a cut.
+ * Indoors one lens films the whole flat (`homeLens`, rule life-one-lens-at-home): high over the street side, the
+ * ceiling off and the walls nearest it cut down, the same angle in every room, following him and never cutting. A
+ * mission may ask for the room's own corner lens (`roomLens`) while it runs (`Mission.lens`).
  * Pure: numbers only. The level lays its floor from this; `rush-render/look/home.ts` builds it.
  */
-import {cornerLens, type Lens, type Rect} from './lens'
+import {cornerLens, followLens, type FollowLens, type Lens, type Offset, type Rect} from './lens'
 export type {Rect} from './lens'
 export type RoomId = 'hall' | 'living' | 'kitchen' | 'room'
 export type Thing = Rect & {id: string; h: number}
@@ -68,6 +68,12 @@ export function roomLens(p: HomePlan, room: RoomId, at: {x: number; z: number}, 
   // a room is filmed from its hall side, looking toward its window (a lens in a window corner films a curtain); the hall from either end
   return cornerLens(p.rooms[room], p.y + p.ceiling - 0.5, at, prev, room === 'hall' ? [0, 1, 2, 3] : [1, 2], room === 'hall' ? 58 : 62)
 }
+
+/** the one lens of the flat: from over the street side and a little toward the kitchen, high above the cut walls */
+export const HOME_LENS: Offset = {dx: 2.1, dy: 4.4, dz: 1.3, look: 0.9, fov: 50}
+/** the flat's footprint, where the lens may stand (a hand in from its outer walls) */
+export const homeKeep = (p: HomePlan): Rect => ({x0: p.rooms.living.x0 + 0.4, x1: p.wallX - 0.3, z0: p.rooms.room.z0 + 0.4, z1: p.rooms.kitchen.z1 - 0.4})
+export const homeLens = (p: HomePlan, at: {x: number; z: number}, far = 1): FollowLens => followLens(homeKeep(p), p.y, at, HOME_LENS, far)
 
 /** the things in the flat he can use, and how near he has to stand */
 export type HomeUse = 'cupboard' | 'table' | 'radio' | /** the scarf's end caught in the door of his room (the opening; `scarf` says it is still there) */ 'scarf'

@@ -127,6 +127,9 @@ export function paintKit(l: KitLook, g: Paint2D, w = STRIP_W, h = STRIP_H): void
 
 const CACHE = new Map<string, Promise<KitWear>>()
 const NOW = new Map<string, KitWear>()
+/** the drawing itself, kept for the body's whole-shirt map (`shirtMap.ts`): read once with the rest */
+const SVG_TEXT = new Map<string, string>()
+export const kitSvgNow = (url: string): string | null => SVG_TEXT.get(url) ?? null
 const keyOf = (url: string, l: KitLook) => `${url}|${l.pattern}|${l.main}|${l.second}`
 
 /** build the object from an already read file (used by the loader and the tests) */
@@ -139,7 +142,7 @@ export function kitWearOf(k: {year: number; season: string; src: string}, svg: s
 export function loadKitWear(things: HoodThings | null | undefined, year: number | null, fb: KitFallback, get: (url: string) => Promise<string> = url => fetch(url).then(r => { if (!r.ok) throw new Error('kit'); return r.text() })): Promise<KitWear | null> {
   const k = kitOfYear(things, year); if (!k) return Promise.resolve(null)
   let p = CACHE.get(k.src)
-  if (!p) { p = get(k.src).then(s => kitWearOf(k, s, fb), () => kitWearOf(k, null, fb)).then(w => { NOW.set(k.src, w); return w }); CACHE.set(k.src, p) }
+  if (!p) { p = get(k.src).then(s => { SVG_TEXT.set(k.src, s); return kitWearOf(k, s, fb) }, () => kitWearOf(k, null, fb)).then(w => { NOW.set(k.src, w); return w }); CACHE.set(k.src, p) }
   return p
 }
 /** the shirt if it is already read (a frame never waits) */
@@ -153,7 +156,7 @@ export function kitCanvas(l: KitLook): HTMLCanvasElement | null {
   const g = c.getContext('2d'); if (!g) return null
   paintKit(l, g as unknown as Paint2D); return c
 }
-export const _forgetKits = () => { CACHE.clear(); NOW.clear() }
+export const _forgetKits = () => { CACHE.clear(); NOW.clear(); SVG_TEXT.clear() }
 
 /** the age he is given his first shirt, and the age the window shows the new season (F03, the-window-shirt) */
 export const FIRST_SHIRT_YEAR_AGE = 7, WINDOW_SHIRT_AGE = 9

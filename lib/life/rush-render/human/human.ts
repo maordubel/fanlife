@@ -9,11 +9,13 @@
  */
 import * as THREE from 'three'
 import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js'
+import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import type {Gesture, Pose} from '../figure'
 import {CAST_LITE, charNow, loadChar, loadLook, STAND_IN, type CastId, type CharAsset, type Layer, type LookRow} from './kit'
 import {reachTwoBone} from './ik'
 import {MOOD_ROWS, speak, U, UNITS} from './face'
 import {inLens, lensHidden, lensHide} from '../lens'
+import {mendWrap, shirtUv} from '../../hood/shirtMap'
 
 export type HumanOptions = {
   /** the top's colour (already through the colour policy), what multiplies the skin, the hair and the trousers */
@@ -34,7 +36,7 @@ type Live = {sp: number; ph: number; yaw: number; yr: number; hy: number; hx: nu
 export type Human = {
   root: THREE.Group; o: HumanOptions; cast: CastId; asset: CharAsset | null; model: THREE.Object3D | null; classic: THREE.Group | null; fallback: () => THREE.Group
   mixer: THREE.AnimationMixer | null; acts: Map<string, Act>; b: Record<string, THREE.Object3D>; qb: Record<string, THREE.Quaternion>; qi: Record<string, THREE.Quaternion>
-  mem: {b: THREE.Object3D; base: THREE.Quaternion; last: THREE.Quaternion}[]; morph: {inf: number[]; i: number}[][]; mouth: THREE.Object3D[]; tails: THREE.Object3D[]; /** what reads only up close (brows, lashes, eyes, mouth, catch-lights): off the camera's layer past FINE metres */ fine: THREE.Object3D[]; far: boolean; pack: THREE.Object3D | null; scarf: THREE.Object3D[]; blob: THREE.Object3D | null
+  mem: {b: THREE.Object3D; base: THREE.Quaternion; last: THREE.Quaternion}[]; morph: {inf: number[]; i: number}[][]; mouth: THREE.Object3D[]; tails: THREE.Object3D[]; /** the stand-in's far tier, one merged mesh (`mergeFigure`) */ merged?: THREE.Mesh | null; /** what reads only up close (brows, lashes, eyes, mouth, catch-lights): off the camera's layer past FINE metres */ fine: THREE.Object3D[]; far: boolean; pack: THREE.Object3D | null; scarf: THREE.Object3D[]; blob: THREE.Object3D | null
   s: Live; skinned: boolean; dist: number; tR: THREE.Vector3; tL: THREE.Vector3; scale: number; dead: boolean
 }
 export type Troupe = {
@@ -78,18 +80,51 @@ export function humanPoint(fig: THREE.Object3D | null | undefined, what: 'head' 
 }
 
 /**
- * The bodies carry one UV set only (the pipeline's uv1 was never exported, checked on boy.glb: TEXCOORD_0 alone), so a
- * shirt's strip had nothing to be read through and showed as one colour. The second set is made here from the bind pose,
- * once per shared geometry: u runs round the body's axis (0.5 the front, 0 and 1 the back), v from the hem (0) to the
- * shoulders (1), which is what `paintKit` paints for.
+ * The bodies carry one UV set only (the pipeline's uv1 was never exported, checked on boy.glb: TEXCOORD_0 alone), so the
+ * shirt's map is made here from the bind pose, once per shared geometry (`hood/shirtMap.ts → shirtUv`): the front and
+ * back panels of the torso and the two sleeves, as the season's kit drawing is laid out on its texture. The shirt is
+ * drawn triangle by triangle so the back's middle can wrap (`mendWrap`); the copy is shared by every body of the cast.
  */
-export function wrapUv1(geo: THREE.BufferGeometry): void {
-  if (geo.getAttribute('uv1')) return
-  const p = geo.getAttribute('position'); if (!p) return
-  geo.computeBoundingBox(); const bb = geo.boundingBox!, cx = (bb.min.x + bb.max.x) / 2, cz = (bb.min.z + bb.max.z) / 2, y0 = bb.min.y, hy = Math.max(1e-6, bb.max.y - bb.min.y)
-  const uv = new Float32Array(p.count * 2)
-  for (let i = 0; i < p.count; i++) { uv[i * 2] = 0.5 + Math.atan2(p.getX(i) - cx, p.getZ(i) - cz) / (Math.PI * 2); uv[i * 2 + 1] = (p.getY(i) - y0) / hy }
+const KIT_GEO = new WeakMap<THREE.BufferGeometry, THREE.BufferGeometry>()
+export function kitGeometry(src: THREE.BufferGeometry): THREE.BufferGeometry {
+  const had = KIT_GEO.get(src); if (had) return had
+  const geo = src.index ? src.toNonIndexed() : src.clone(), p = geo.getAttribute('position')
+  if (!p) return src
+  const pos = new Float32Array(p.count * 3); for (let i = 0; i < p.count; i++) { pos[i * 3] = p.getX(i); pos[i * 3 + 1] = p.getY(i); pos[i * 3 + 2] = p.getZ(i) }
+  const {uv, part} = shirtUv(pos, p.count); mendWrap(uv, part, p.count)
   geo.setAttribute('uv1', new THREE.BufferAttribute(uv, 2))
+  KIT_GEO.set(src, geo); return geo
+}
+
+/**
+ * The far tier of a stand-in (look round, 1.12.2026: three tiers of detail, a phone's calls under 500): the code-built
+ * figure, as it stands, merged into ONE mesh with its parts' colours in the vertices. Eight to ten draws become one; it
+ * does not move its arms, which nobody sees past MERGED_FROM metres. Its parts' maps are not carried (a far shirt is its colour).
+ */
+export const MERGED_FROM = 13
+const mergedMat = new THREE.MeshStandardMaterial({vertexColors: true, roughness: 0.82})
+export function mergeFigure(fig: THREE.Object3D): THREE.Mesh | null {
+  fig.updateMatrixWorld(true)
+  const inv = fig.matrixWorld.clone().invert(), parts: THREE.BufferGeometry[] = [], rel = new THREE.Matrix4(), col = new THREE.Color()
+  fig.traverse(o => {
+    const m = o as THREE.Mesh; if (!m.isMesh || !m.visible || !m.geometry?.getAttribute('position')) return
+    for (let p: THREE.Object3D | null = m; p && p !== fig; p = p.parent) if (!p.visible) return
+    const mat = (Array.isArray(m.material) ? m.material[0] : m.material) as THREE.MeshStandardMaterial | undefined
+    if (!mat || mat.transparent) return
+    let g = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone()
+    for (const k of Object.keys(g.attributes)) if (k !== 'position' && k !== 'normal') g.deleteAttribute(k)
+    if (!g.getAttribute('normal')) g.computeVertexNormals()
+    g.morphAttributes = {}
+    rel.multiplyMatrices(inv, m.matrixWorld); g.applyMatrix4(rel)
+    col.copy(mat.color ?? WHITE); if (mat.emissive && mat.emissiveIntensity) col.lerp(mat.emissive, Math.min(0.4, mat.emissiveIntensity * 0.4))
+    const n = g.getAttribute('position').count, c = new Float32Array(n * 3); for (let i = 0; i < n; i++) { c[i * 3] = col.r; c[i * 3 + 1] = col.g; c[i * 3 + 2] = col.b }
+    g.setAttribute('color', new THREE.BufferAttribute(c, 3)); parts.push(g); g = null as unknown as THREE.BufferGeometry
+  })
+  if (!parts.length) return null
+  const geo = mergeGeometries(parts, false); parts.forEach(p => p.dispose())
+  if (!geo) return null
+  const out = new THREE.Mesh(geo, mergedMat); out.name = 'stand-in-far'; out.castShadow = false; out.userData.standIn = true
+  return out
 }
 
 export function createTroupe(x: {max: number; lite: boolean}): Troupe {
@@ -152,7 +187,7 @@ export function createTroupe(x: {max: number; lite: boolean}): Troupe {
       const src = m.material as THREE.MeshStandardMaterial, nm = src.name
       // a look wears its own clothes in its own colours: only a plain body takes the club's top and a borrowed skin and hair
       if (a.look) { /* as dressed */ }
-      else if (nm === 'tint_top' && o.kitTex) { const tex = o.kitTex; wrapUv1(m.geometry)
+      else if (nm === 'tint_top' && o.kitTex) { const tex = o.kitTex; m.geometry = kitGeometry(m.geometry)
         m.material = mat(`${a.id}|top|kit|${o.kitKey}`, src, c => { c.map = tex; c.emissiveMap = tex; c.color.set('#ffffff'); c.emissive.set('#ffffff'); c.emissiveIntensity = 0.38; c.needsUpdate = true }) }
       else if (nm === 'tint_top') m.material = mat(`${a.id}|top|${o.top}`, src, c => { c.color.set(o.top).lerp(WHITE, 0.12); c.emissive.copy(c.color); c.emissiveIntensity = 0.4 })
       // the collar and cuffs in the scarf's second colour (the club's), or a deeper shade of the top
@@ -273,7 +308,11 @@ export function createTroupe(x: {max: number; lite: boolean}): Troupe {
         if (h.model) h.model.visible = on
         if (h.blob) h.blob.visible = on
         const c = on && h.model ? h.classic : h.dist < 1e8 ? standIn(h) : h.classic
-        if (c) { c.visible = !(on && h.model); const u = c.userData as {base?: number}; u.base ??= c.scale.x; c.scale.setScalar(u.base / (h.root.scale.x || 1)) }
+        // the far tier: past MERGED_FROM metres a stand-in is its one merged mesh (built once, the first time it is far)
+        const far = !!c && !(on && h.model) && h.dist > MERGED_FROM && h.dist < 1e8
+        if (far && c && !h.merged) { const u0 = c.userData as {base?: number}; u0.base ??= c.scale.x; const sv = c.scale.x; c.scale.setScalar(1); const mm = mergeFigure(c); c.scale.setScalar(sv); if (mm) { mm.scale.setScalar(u0.base); h.root.add(mm); h.merged = mm } }
+        if (h.merged) { h.merged.visible = far; const u0 = (c?.userData ?? {}) as {base?: number}; h.merged.scale.setScalar((u0.base ?? 1) / (h.root.scale.x || 1)) }
+        if (c) { c.visible = !(on && h.model) && !(far && h.merged); const u = c.userData as {base?: number}; u.base ??= c.scale.x; c.scale.setScalar(u.base / (h.root.scale.x || 1)) }
       })
     },
     roots: () => all.map(h => h.root),
