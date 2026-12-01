@@ -1,13 +1,15 @@
 import 'server-only'
 import edition from '@/content/generated/album-edition-1.json'
 import ledger from '@/content/generated/album-stickers.json'
+import albumClubs from '@/content/generated/album-clubs.json'
+import {pressMark, stickerCode, type Pressed as Press} from '@/lib/album/view'
 import type {ClubData} from '@/lib/clubs/contract'
 import {crestFor} from '@/lib/clubs/crest'
 import {kitViews} from '@/lib/clubs/gate-content'
 import {kitTypeKey} from '@/lib/clubs/kit-model'
 import {kitArt} from '@/lib/clubs/kit-sources'
 import type {QuizThing} from '@/lib/life/hood/slip'
-import type {CardThing, HoodThings, KitThing} from '@/lib/life/hood/things'
+import type {CardThing, HoodThings, KitThing, StickerWing} from '@/lib/life/hood/things'
 import {archiveIndex, seasonSquad} from '@/lib/archive-index'
 
 /**
@@ -16,10 +18,13 @@ import {archiveIndex, seasonSquad} from '@/lib/archive-index'
  * years (`content/generated/album-edition-1.json`, pressed in `album-stickers.json`). Read here once, on the server, and
  * handed to the game as plain data; the game never reads the archive itself.
  */
-type Row = {slot: number; name: string; from?: number; to?: number; kit?: string | null}
+type Row = {slot: number; name: string; era?: string; from?: number; to?: number; kit?: string | null}
 type Pressed = {code?: string; file?: string; status?: string; portrait?: string | null}
 const WINGS = (edition as unknown as {wings: Record<string, Row[]>}).wings
 const STICKERS = (ledger as unknown as {stickers: Record<string, Pressed>}).stickers
+const CLUBS = albumClubs as unknown as Record<string, {name: string; primary: string; on: string; initials: string; code: string}>
+/** THE ALBUM's wing of the club, exactly as `lib/album/server.ts → openWings` prints it */
+export const lifeWing = (id: string): StickerWing => ({id, name: CLUBS[id]?.name ?? id, primary: CLUBS[id]?.primary ?? '#1b1b1b', on: CLUBS[id]?.on ?? '#FFFFFF', initials: CLUBS[id]?.initials ?? id.slice(0, 2).toUpperCase(), code: CLUBS[id]?.code ?? id.slice(0, 3).toUpperCase(), crest: crestFor(id)})
 
 export function lifeThings(club: ClubData): HoodThings {
   const id = club.identity.id
@@ -31,15 +36,16 @@ export function lifeThings(club: ClubData): HoodThings {
     if (!Number.isFinite(year) || !src || byYear.has(year)) continue
     byYear.set(year, {year, season: k.season, src})
   }
+  const wing = lifeWing(id)
   const cards: CardThing[] = (WINGS[id] ?? []).flatMap(r => {
     if (typeof r.from !== 'number') return []
     const p = STICKERS[`${id}:${r.slot}`]
-    // a sticker with a face (a photograph, or a painted portrait); a bare silhouette is not a find
-    const src = p?.file && (p.status === 'photo' || p.portrait === 'painted') ? p.file : null
-    return [{id: `${id}:${r.slot}`, code: p?.code ?? '', name: r.name, from: r.from, to: typeof r.to === 'number' ? r.to : r.from, src, kit: r.kit ?? null}]
+    // THE ALBUM's own sticker: the same id, the same face at the same address (`view.ts → wingView`), the same code
+    const src = p?.file ? `${p.file}?v=${pressMark(p as unknown as Press)}` : null
+    return [{id: `${id}:${r.slot}`, code: stickerCode(wing.code, r.slot), name: r.name, from: r.from, to: typeof r.to === 'number' ? r.to : r.from, src, kit: r.kit ?? null, era: r.era ?? ''}]
   })
   const kits = [...byYear.values()].sort((a, b) => a.year - b.year)
-  return {crest: crestFor(id), kits, cards: [...cards, ...squadCards(id, cards, kits)], quiz: lifeQuiz(club)}
+  return {crest: crestFor(id), kits, cards: [...cards, ...squadCards(id, cards, kits)], quiz: lifeQuiz(club), wing}
 }
 
 /** how many men a season's page holds at most: a matchday squad and a few more, so a page is a page and the payload stays light */

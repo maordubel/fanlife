@@ -58,6 +58,7 @@ import {kitCanvas} from '../hood/kitWear'
 import {ask as askStreet, glance, newBrain, shutterHalf, type Body as StreetBody, type StreetCtx} from '../hood/streetBrain'
 import {inLens, lensHidden, lensHide, lensReach} from './lens'
 import {noMirrorList} from './look/detail'
+import {stickerFace} from './look/stickerFace'
 import {disposeFigure, HAIR, kitTexture, makeFigure, lookAt, makeHand, PANTS, pose, seedFigure, turnTo, SKIN_TONES, TOPS, type Cloth, type FigureData, type Gesture, type Mood} from './figure'
 
 export type Quality = 'high' | 'lite'
@@ -89,6 +90,10 @@ export type Stage = {
   setClock(minutes: number): void
   /** the club's own pictures pasted in the bill frames of his street (hood/boards.ts chooses them) */
   setBoards(urls: readonly string[], crest?: string | null): void
+  /** the faces the street's stickers wear, in the order he will find them (`album.ts → streetFaces`), printed in THE ALBUM's wing */
+  setStickers(faces: readonly import('../hood/things').CardThing[], wing: import('../hood/things').StickerWing | null | undefined): void
+  /** QA probe: which card's face each street sticker wears now (null: none yet / picked up) */
+  stickerFaces(): (string | null)[]
   /** QA probe of the street's mood in picture: the kiosk shutter, the known people's last bodies (look: hood.ts, life.ts) */
   street(): {shutter: boolean; bodies: Record<string, string>} | null
   /** QA probe of the street's paper (look/boards.ts `probe`) */
@@ -739,12 +744,14 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   scene.add(tag)
 
   // things on the ground: each its own small object, turning, with a glow — the ones a step needs carry a thin light
-  const stickerTex = keep(canvasTex(128, 128, (g, w) => { g.fillStyle = skin.p; g.beginPath(); g.arc(w / 2, w / 2, w * 0.47, 0, Math.PI * 2); g.fill(); g.fillStyle = skin.s; g.beginPath(); g.arc(w / 2, w / 2, w * 0.3, 0, Math.PI * 2); g.fill(); g.fillStyle = skin.p; g.font = `900 ${w * 0.3}px system-ui,sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(skin.initials ?? '', w / 2, w / 2 + 2) }))
+  // (a club with no album wing: a disc in its colours on a card of the sticker's shape)
+  const stickerTex = keep(canvasTex(128, 180, (g, w, h) => { g.fillStyle = '#f3ecdc'; g.fillRect(0, 0, w, h); g.fillStyle = skin.p; g.beginPath(); g.arc(w / 2, h / 2, w * 0.44, 0, Math.PI * 2); g.fill(); g.fillStyle = skin.s; g.beginPath(); g.arc(w / 2, h / 2, w * 0.28, 0, Math.PI * 2); g.fill(); g.fillStyle = skin.p; g.font = `900 ${w * 0.28}px system-ui,sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(skin.initials ?? '', w / 2, h / 2 + 2) }))
   const scarfTex = keep(canvasTex(128, 32, (g, w, h) => { for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? skin.s : skin.p; g.fillRect(i * w / 8, 0, w / 8, h) } }))
   const objOf = (k: PickupKind): THREE.Object3D => {
     const g = new THREE.Group()
     const add = (geo: THREE.BufferGeometry, mat: THREE.Material, y = 0) => { const m = new THREE.Mesh(keep(geo), keep(mat)); m.position.y = y; m.castShadow = !lite; g.add(m); return m }
-    if (k === 'sticker') add(new THREE.PlaneGeometry(0.42, 0.42), new THREE.MeshStandardMaterial({map: stickerTex, side: THREE.DoubleSide, roughness: 0.5, emissive: C('#ffffff'), emissiveMap: stickerTex, emissiveIntensity: 0.35}))
+    // THE ALBUM's sticker, its own shape (5:7) and, once the host has said who it is, its own face (setStickers)
+    if (k === 'sticker') add(new THREE.PlaneGeometry(0.36, 0.504), new THREE.MeshStandardMaterial({map: stickerTex, side: THREE.DoubleSide, roughness: 0.5, emissive: C('#ffffff'), emissiveMap: stickerTex, emissiveIntensity: 0.35}))
     else if (k === 'coin') add(new THREE.CylinderGeometry(0.15, 0.15, 0.035, 20).rotateX(Math.PI / 2), std('#d8dce4', {metalness: 0.9, roughness: 0.25}))
     else if (k === 'bottle') { add(new THREE.CylinderGeometry(0.075, 0.075, 0.24, 14), new THREE.MeshStandardMaterial({color: '#bcd6e6', roughness: 0.08, metalness: 0.1, transparent: true, opacity: 0.75})); add(new THREE.CylinderGeometry(0.028, 0.06, 0.12, 12), new THREE.MeshStandardMaterial({color: '#bcd6e6', roughness: 0.08, transparent: true, opacity: 0.75}), 0.18) }
     else if (k === 'roll') add(new THREE.CylinderGeometry(0.15, 0.15, 0.95, 16).rotateZ(Math.PI / 2), std('#efe9de', {roughness: 0.8}))
@@ -768,6 +775,16 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     if (p.step !== null && p.inside === undefined) { const b2 = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.12, 0.12, 9, 8, 1, true)), keep(new THREE.MeshBasicMaterial({map: beamTex, color: tint.clone(), transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false}))); b2.position.y = 4.5; g.add(b2) }
     return {g, item}
   })
+  // the street's stickers wear THE ALBUM's faces (look/stickerFace.ts): the nearest one he has not picked up is the man
+  // he will find next, the next nearest the one after, re-dealt as he walks — so the one he steps on is the one he gets
+  let faces: readonly import('../hood/things').CardThing[] = [], faceWing: import('../hood/things').StickerWing | null = null, faceT = 1
+  const faceTex = new Map<string, THREE.CanvasTexture>(), stickerIx = level.pickups.flatMap((p, i) => p.kind === 'sticker' ? [i] : [])
+  const faceOfCard = (c: import('../hood/things').CardThing) => { let t = faceTex.get(c.id); if (!t) { const tx: THREE.CanvasTexture = keep(new THREE.CanvasTexture(stickerFace(c, faceWing!, () => { tx.needsUpdate = true }))); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 4; t = tx; faceTex.set(c.id, t) } return t }
+  const dealFaces = (sim: Sim) => {
+    const order = stickerIx.filter(i => !sim.got[i]).sort((a, b) => Math.hypot(level.pickups[a]!.x - sim.x, level.pickups[a]!.z - sim.z) - Math.hypot(level.pickups[b]!.x - sim.x, level.pickups[b]!.z - sim.z))
+    order.forEach((i, k) => { const m = (pickups[i]!.item.children[0] as THREE.Mesh).material as THREE.MeshStandardMaterial, c = faceWing ? faces[k] : undefined, tex = c ? faceOfCard(c) : stickerTex
+      if (m.map !== tex) { m.map = tex; m.emissiveMap = tex; m.needsUpdate = true; pickups[i]!.item.userData.face = c?.id ?? null } })
+  }
   // what the player steers by reads the same at noon as at night: the day never dims a marker (look/daylight.ts)
   const dayFix = (o: THREE.Object3D) => o.traverse(c => { const m = (c as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined; for (const k of Array.isArray(m) ? m : m ? [m] : []) k.userData.dayFixed = true })
   ;[beacon, halo, tag, ...pickups.map(p => p.g)].forEach(dayFix)
@@ -1188,6 +1205,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
       b.ring.scale.setScalar(0.3 + k * 2.6); (b.ring.material as THREE.MeshBasicMaterial).opacity = (1 - k) * 0.9
       b.flash.scale.setScalar(0.6 + k * 2.2); (b.flash.material as THREE.SpriteMaterial).opacity = (1 - k) * 0.9; b.flash.position.y = 0.6 + k * 0.8
     })
+    faceT += dt; if (faceT > 0.35 && stickerIx.length) { faceT = 0; dealFaces(sim) }
     pickups.forEach((p, i) => {
       // what is hidden in a drawer is never on show: when he finds it, it comes up out of the place into the light
       const hidden = level.pickups[i]!.inside !== undefined
@@ -1767,5 +1785,5 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     })
     return [...rows.values()].sort((a, b) => byCalls ? b.n - a.n : b.tris - a.tris).slice(0, 40).map(r => ({...r, tris: Math.round(r.tris)}))
   }
-  return {render, resize, viewYaw, project, captionAt, setAge, setGone, setClock, setBoards: (urls, crest) => bills?.show(urls, crest), bills: () => bills?.probe() ?? null, street: () => hoodDress ? {shutter: hoodDress.shut, bodies: lifeDress?.bodies() ?? {}} : null, stats, profile, dispose}
+  return {render, resize, viewYaw, project, captionAt, setAge, setGone, setClock, setBoards: (urls, crest) => bills?.show(urls, crest), setStickers: (list, wing) => { faces = list; faceWing = wing ?? null; faceT = 1 }, stickerFaces: () => stickerIx.map(i => (pickups[i]!.item.userData.face as string | null | undefined) ?? null), bills: () => bills?.probe() ?? null, street: () => hoodDress ? {shutter: hoodDress.shut, bodies: lifeDress?.bodies() ?? {}} : null, stats, profile, dispose}
 }
