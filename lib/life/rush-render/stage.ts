@@ -51,9 +51,13 @@ export {heroBody}
 import {charNow, type CastId} from './human/kit'
 import {dressBoards, type Boards} from './look/boards'
 import {dressEdge} from './look/edge'
+import {townRow} from './look/townTable'
+import {CLUB_TOWN} from '@/lib/life/flowArtSpec'
 import {townOfClub} from '@/lib/life/hood/bills'
 import {kitCanvas} from '../hood/kitWear'
-import {ask as askStreet, glance, newBrain, type Body as StreetBody, type StreetCtx} from '../hood/streetBrain'
+import {ask as askStreet, glance, newBrain, shutterHalf, type Body as StreetBody, type StreetCtx} from '../hood/streetBrain'
+import {inLens, lensHidden, lensHide, lensReach} from './lens'
+import {noMirrorList} from './look/detail'
 import {disposeFigure, HAIR, kitTexture, makeFigure, lookAt, makeHand, PANTS, pose, seedFigure, turnTo, SKIN_TONES, TOPS, type Cloth, type FigureData, type Gesture, type Mood} from './figure'
 
 export type Quality = 'high' | 'lite'
@@ -81,6 +85,8 @@ export type Stage = {
   setClock(minutes: number): void
   /** the club's own pictures pasted in the bill frames of his street (hood/boards.ts chooses them) */
   setBoards(urls: readonly string[], crest?: string | null): void
+  /** QA probe of the street's mood in picture: the kiosk shutter, the known people's last bodies (look: hood.ts, life.ts) */
+  street(): {shutter: boolean; bodies: Record<string, string>} | null
   /** QA probe of the street's paper (look/boards.ts `probe`) */
   bills(): {spots: number; drawn: number; filled: number; kinds: Record<'party' | 'hoarding' | 'post' | 'board' | 'kiosk', number>; first: {x: number; y: number; z: number; face: string; kind: string}[]} | null
   /** what the last second of frames cost, and what the governor made of it (the QA stand and the settings screen read it) */
@@ -332,7 +338,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   const towers: THREE.Sprite[] = []
   let gateLight: THREE.PointLight | null = null
   let bowl: THREE.Object3D | null = null
-  let standDress: {update(t: number, roar?: number): void} | null = null, roarK = 0
+  let standDress: {update(t: number, roar?: number, eyeZ?: number): void} | null = null, roarK = 0
   const addGround = (z: number, wallZ: number) => {
     // the inside of the ground is real beyond the gate (look/stand.ts): the bowl stands round it, a little further back
     const inside = level.hood?.stand ?? null
@@ -831,7 +837,15 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     if (!on) { for (const o2 of heldBack) o2.layers.enable(0); heldBack.length = 0; return }
     for (const im of crowd) { im.layers.disable(0); heldBack.push(im) }
     for (const xf of extras) { if (!xf || !xf.visible) continue; const dx = xf.position.x - sim0.x, dz = xf.position.z - sim0.z; if (dx * dx + dz * dz > MIRROR_NEAR2) xf.traverse(c => { if (c.layers.isEnabled(0)) { c.layers.disable(0); heldBack.push(c) } }) }
+    // every skinned person the troupe made, the same way (Dad, the kiosk man, the street's people: 66 draws, 180k triangles)
+    if (troupe) for (const r of troupe.roots()) { r.getWorldPosition(mirV); const dx = mirV.x - sim0.x, dz = mirV.z - sim0.z; if (dx * dx + dz * dz > MIRROR_NEAR2) r.traverse(c => { if (c.layers.isEnabled(0)) { c.layers.disable(0); heldBack.push(c) } }) }
+    // what a dresser marked `noMirror` (the upper floors' kit, the fruit on the trees, the crowd inside the ground): only
+    // what does not light; a lit shop front, a door's glow, a TV stays in the wet road
+    for (const c of mirrorSkip()) if (c.layers.isEnabled(0)) { c.layers.disable(0); heldBack.push(c) }
   }
+  const mirV = new THREE.Vector3()
+  let skipList: THREE.Object3D[] | null = null
+  const mirrorSkip = (): THREE.Object3D[] => skipList ??= noMirrorList(scene)
   const rimLight = new THREE.PointLight('#cfe0ff', 0, 5, 1.6); if (level.hood) scene.add(rimLight)
   // the banner he takes on the ultras route: rolled cloth in neutral grey and white, never the other club's colours
   const loot = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.14, 0.14, 1.2, 14).rotateZ(Math.PI / 2)), keep(std('#c9c5bd', {roughness: 0.85})))
@@ -1039,8 +1053,8 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
         mat.opacity += (want - mat.opacity) * Math.min(1, dt * 6); m.visible = mat.opacity > 0.02
         if (show) { const d = 2.1 + i * 1.15; m.scale.setScalar(1.7); m.position.set(sim.x + Math.sin(a) * d, hero.position.y + 0.05, sim.z + Math.cos(a) * d); m.rotation.y = a } }) }
     // a goal: the whole ground goes up while the goal's film is past its first shot, and comes down after it
-    { const up = view.film?.id === 'the-goal' && view.film.shot >= 1 ? 1 : 0; roarK += (up - roarK) * Math.min(1, dt * (up ? 9 : 1.2)); standDress?.update(t, roarK) }
-    if (day) { day.set(clock); if (--scanIn <= 0) { scanIn = 120; day.scan(); detail?.scan() } }
+    { const up = view.film?.id === 'the-goal' && view.film.shot >= 1 ? 1 : 0; roarK += (up - roarK) * Math.min(1, dt * (up ? 9 : 1.2)); standDress?.update(t, roarK, cam.position.z) }
+    if (day) { day.set(clock); if (--scanIn <= 0) { scanIn = 120; day.scan(); detail?.scan(); skipList = null } }
     detail?.update(cam.position)
     if (vt) talkT += dt
     const talkDir: TalkDir | null = vt ? {who: vt.who, mood: vt.mood, gesture: vt.gesture, you: vt.you, shot: vt.shot, beat: vt.beat, speak: vt.speak, tt: talkT} : null
@@ -1057,6 +1071,8 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     // indoors the walls hide the street: only somebody in the rooms, or in the doorway's own view, is drawn
     const hm = level.hood?.home, indoors = !!(hm && roomAt(hm, sim.x, sim.z))
     sim0.x = sim.x; sim0.z = sim.z; duskDress?.mirrorHold(indoors)
+    // nobody walks through the lens (lens.ts): within a film only the street's people, never the cast
+    const lensR = lensReach(cam.near)
     for (let i = 0; i < people.length; i++) {
       const p = people[i]!
       if (indoors && hm && !roomAt(hm, p.x, p.z) && (p.x - hm.door.x) ** 2 + (p.z - hm.door.z) ** 2 > 36) { const gone = extras[i]; if (gone) gone.visible = false; continue }
@@ -1066,6 +1082,8 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
       const dx = p.x - sim.x, dz = p.z - sim.z, d2 = dx * dx + dz * dz
       if (lensTo && p.mode !== 'target') { const u = Math.max(0, Math.min(1, ((p.x - lx0) * lvx + (p.z - lz0) * lvz) / lv2)), ox = p.x - (lx0 + lvx * u), oz = p.z - (lz0 + lvz * u); if (ox * ox + oz * oz < 0.8) { const gone = extras[i]; if (gone) gone.visible = false; continue } }
       if (d2 > 900 && p.mode !== 'target') continue
+      const cut = p.mode !== 'target' && inLens(cam.position, p.x, level.hood ? pGy[i]! : 0, p.z, 1.75 * p.look.size * kidK, lensR)
+      { const xf0 = extras[i]; if (xf0 && !troupe && (cut || lensHidden(xf0))) lensHide(xf0, cut) }
       // he is noticed, or not, once as he comes within three metres: the street's brain decides (seeded: streetBrain.ts)
       if (d2 < 9) { if (!p.near && !sim.ended) { p.near = true; const sc = view.hood?.street
         if (sc) { const r = askStreet(brain, sc, {id: 'p' + i, kind: p.mode === 'rival' ? 'rival' : p.look.size < 0.86 ? 'kid' : 'passer', bond: 0}, sim.t, {words: false}); if (r.body !== 'none') { p.react = 1.6; p.body = r.body } }
@@ -1100,6 +1118,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
           }
         }
       }
+      if (cut) continue
       const sing = p.mode === 'stand' && (hoodMode ? i % 5 === 0 && p.z < level.goal.z + 60 && Math.sin(t * 0.4 + i) > 0.2 : Math.sin(t * 2 + i) > -0.2 && level.place !== 'yard')
       const chat = hoodMode && p.mode === 'stand' && !sing && Math.sin(t * 0.55 + i * 1.3) > 0.45
       pose(tmpl, {speed: v, scarfUp: sing || bd === 'sing' || (!hoodMode && p.react > 0.6 && p.mode !== 'rival'), joy: p.mode === 'rival' ? 0 : standing || p.react > 0 ? 1 : 0.2, talk: !hoodMode && p.react > 0, speak: chat ? 1 : undefined, effort: p.mode === 'rival' ? 0.7 : 0,
@@ -1234,9 +1253,11 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
       })
     }
 
-    ambNow = lifeDress ? lifeDress.update(sim, view.hood?.amb ?? null, t, dt) : null
+    ambNow = lifeDress ? lifeDress.update(sim, view.hood?.amb ?? null, t, dt, view.hood?.street ?? null) : null
     const film = level.hood ? view.film ?? null : null
     talkFace = hoodDress ? hoodDress.update(sim, view, t, dt, talkDir, ambNow, child, hero, film ? new Set(film.cast.map(c => c.who)) : null) : null
+    // the morning after a loss he lived the kiosk's shutter is half down (streetBrain.ts, from the host's `street:mood`)
+    if (hoodDress) { const sc = view.hood?.street; hoodDress.shutter(!!sc && shutterHalf(sc)) }
     duskDress?.update(sim, t, dt, cam.position)
     flowDress?.update(cam.position)
     if (troupe) crowdExtras.forEach(f => { f.visible = false })
@@ -1246,7 +1267,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
       f.visible = true; f.position.set(px, f.position.y, pz); f.rotation.y = yaw; standers.add(f)
       pose(f, {speed: v, mood: i % 3 ? 'warm' : 'smile', joy: 0.6, speak: v === 0 && Math.sin(t * 0.5 + i) > 0.6 ? 1 : 0, gesture: v === 0 && Math.sin(t * 0.5 + i) > 0.6 ? 'open' : null, lookY: Math.sin(t * 0.3 + i) * 0.3}, t, dt)
       return isSkinned(f)
-    } : undefined, (cam.getWorldDirection(eyeDir), {x: cam.position.x, z: cam.position.z, fx: eyeDir.x, fz: eyeDir.z, far: Math.min(280, 1.4 / Math.max(0.003, (scene.fog as THREE.FogExp2).density))}))
+    } : undefined, (cam.getWorldDirection(eyeDir), {x: cam.position.x, z: cam.position.z, fx: eyeDir.x, fz: eyeDir.z, far: Math.min(280, 1.4 / Math.max(0.003, (scene.fog as THREE.FogExp2).density)), y: cam.position.y, reach: lensReach(cam.near)}))
     flat?.update(sim, t, dt, view.ending, view.outcome, {x: camPos.x, z: camPos.z, close: closeK})
     // stewards and the ground they can see
     if (level.place !== 'flat') level.patrols.forEach((p, i) => {
@@ -1625,7 +1646,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     // over his shoulder in the street, whatever stands within arm's reach of the lens (a post, a bike, an awning's edge) is not in the picture
     { const near = level.hood && view.film ? view.film.cam.near ?? 0.05 : level.hood && view.cam === 'chase' && !view.hood?.talk && homeRoom === null && !view.brief ? 1.6 : 0.05; if (cam.near !== near) cam.near = near }
     cam.updateProjectionMatrix()
-    troupe?.update(cam.position, talkDir ? talkFace?.fig ?? null : null)
+    troupe?.update(cam.position, talkDir ? talkFace?.fig ?? null : null, {reach: lensReach(cam.near), minRank: view.film ? 2 : 1})
     speedFx += (((sim.sprinting || (heroCar && sim.speed > 20)) ? 1 : sp > 4 ? 0.35 : 0) * (reduced ? 0 : 1) - speedFx) * Math.min(dt * 4, 1)
     heart += ((tired && !view.ending ? 1 : 0) - heart) * Math.min(dt * 3, 1)
     flash = Math.max(0, flash - dt * 2.4)
@@ -1711,7 +1732,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   if (level.hood && duskDress) {
     bills = dressBoards({scene, level, lite, banned: h => bannedColour(h, skin), town: townOfClub(spec.skin, skin.town), year: billYear()})
     // the end of the main street closes behind a building: no void past the last block (look/edge.ts)
-    try { edge = dressEdge({scene, level, night, keep, banned: h => bannedColour(h, skin)}) } catch { edge = null }
+    try { edge = dressEdge({scene, level, night, keep, banned: h => bannedColour(h, skin), landmark: townRow(CLUB_TOWN[spec.skin] ?? skin.town ?? null).landmark}) } catch { edge = null }
     bills.blockers(duskDress.blockers()); bills.fronts(billFronts ?? duskBlocks.map(b => ({s: Math.sign(b.x), zc: b.z, W: b.w})))
   }
   const stats = (): StageStats => ({calls: lastCalls, triangles: lastTris, ms: Math.round(govMs * 10) / 10, fps: Math.round(1000 / Math.max(1, govMs)), scale: SCALES[gov]!, mirror: mirrorN, textures: renderer.info.memory.textures, geometries: renderer.info.memory.geometries})
@@ -1728,5 +1749,5 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     })
     return [...rows.values()].sort((a, b) => byCalls ? b.n - a.n : b.tris - a.tris).slice(0, 40).map(r => ({...r, tris: Math.round(r.tris)}))
   }
-  return {render, resize, viewYaw, project, captionAt, setAge, setClock, setBoards: (urls, crest) => bills?.show(urls, crest), bills: () => bills?.probe() ?? null, stats, profile, dispose}
+  return {render, resize, viewYaw, project, captionAt, setAge, setClock, setBoards: (urls, crest) => bills?.show(urls, crest), bills: () => bills?.probe() ?? null, street: () => hoodDress ? {shutter: hoodDress.shut, bodies: lifeDress?.bodies() ?? {}} : null, stats, profile, dispose}
 }

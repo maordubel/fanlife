@@ -36,6 +36,9 @@ export function createDetail(scene: THREE.Scene, lite: boolean): Detail {
       const mat = m.material as THREE.Material | THREE.Material[]
       // what the player steers by, and anything that is light itself, is never dropped
       if ((Array.isArray(mat) ? mat : [mat]).some(k => k?.userData?.dayFixed || k?.blending === THREE.AdditiveBlending || (k as THREE.Material & {fog?: boolean})?.fog === false)) return
+      // a stretch of small things merged into one mesh (town.ts extras) says how far it reads: `userData.detail`, in metres of one
+      const own = typeof m.userData?.detail === 'number' ? m.userData.detail as number : null
+      if (own !== null) { items.push({o, r: own, near: true, held: false}); return }
       if (!m.geometry.boundingSphere) m.geometry.computeBoundingSphere()
       m.getWorldScale(sc)
       const r = (m.geometry.boundingSphere?.radius ?? 9) * Math.max(Math.abs(sc.x), Math.abs(sc.y), Math.abs(sc.z))
@@ -59,4 +62,20 @@ export function createDetail(scene: THREE.Scene, lite: boolean): Detail {
   }
   scan()
   return {scan, update, mirror, get count() { return items.length }}
+}
+
+/** the meshes under anything marked `userData.noMirror` that do not light (an unlit material, not additive): the wet
+ *  road's mirror leaves them out. Rebuilt when the scene's dressing changes. */
+export function noMirrorList(scene: THREE.Object3D): THREE.Object3D[] {
+  const out: THREE.Object3D[] = [], seen = new Set<THREE.Object3D>()
+  scene.traverse(o => {
+    if (!o.userData?.noMirror) return
+    o.traverse(c => {
+      const m = c as THREE.Mesh; if (!m.isMesh || seen.has(c)) return; seen.add(c)
+      const mats = Array.isArray(m.material) ? m.material : [m.material]
+      if (mats.some(k => !k || (k as THREE.MeshBasicMaterial).isMeshBasicMaterial || k.blending === THREE.AdditiveBlending || (k as THREE.MeshStandardMaterial).emissiveMap)) return
+      out.push(c)
+    })
+  })
+  return out
 }

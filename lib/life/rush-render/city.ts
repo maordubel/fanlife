@@ -15,6 +15,7 @@ import * as THREE from 'three'
 import type {VoxelSkin} from '@/lib/life/universal/skin'
 import type {Level} from '@/lib/life/rush/level'
 import {signMarks} from './look/town'
+import {LANTERN_HANG, LANTERN_PAPER, lanternColours, lanternGeometry} from './look/lanterns'
 
 export type Town = NonNullable<VoxelSkin['town']>
 
@@ -234,8 +235,9 @@ function bazaar(x: CityCtx, rnd: () => number, paint: Paint, std: Std, lit: Lit,
     }
   }
   // lanterns, rugs, copper plates
-  const lanternCols = ['#d2462e', '#2f7fb8', '#3c9a62', '#c9772e', '#8a3fa0'].map(c => paint(c, '#b9b1a3'))
-  const lantern = new THREE.InstancedMesh(keep(new THREE.SphereGeometry(0.2, 10, 8)), keep(new THREE.MeshBasicMaterial({toneMapped: false})), bays.length * 4)
+  // lit paper that keeps its hue, never yellow, hung on a cord close to the wall over the doors (look/lanterns.ts)
+  const lanternCols = lanternColours(LANTERN_PAPER.map(c => paint(c, '#b9b1a3')), night ? 2.2 : 1.1)
+  const lantern = new THREE.InstancedMesh(keep(lanternGeometry()), keep(new THREE.MeshBasicMaterial({vertexColors: true, toneMapped: false})), bays.length * 4)
   let li = 0
   const rugGeo = keep(new THREE.PlaneGeometry(1.3, 1.9))
   const rugs = [0, 1, 2].map(k => keep(new THREE.MeshStandardMaterial({side: THREE.DoubleSide, roughness: 0.95, map: keep(canvas(96, 140, (g, w, h) => {
@@ -244,7 +246,7 @@ function bazaar(x: CityCtx, rnd: () => number, paint: Paint, std: Std, lit: Lit,
     g.fillStyle = cc; for (let y = 30; y < h - 20; y += 26) { g.beginPath(); g.moveTo(w / 2, y - 10); g.lineTo(w / 2 + 18, y); g.lineTo(w / 2, y + 10); g.lineTo(w / 2 - 18, y); g.fill() }
   }))})))
   for (const b of bays) {
-    if (rnd() < 0.5) for (let k = 0; k < 4; k++) { m4c.makeTranslation(b.side * (level.walk - 0.9 - rnd() * 0.3), 2.35 - rnd() * 0.3, b.z - 1.2 + k * 0.8); lantern.setMatrixAt(li, m4c); lantern.setColorAt(li, C(lanternCols[(li + k) % lanternCols.length]!).multiplyScalar(night ? 2.2 : 1.1)); li++ }
+    if (rnd() < 0.5) for (let k = 0; k < 4; k++) { m4c.makeTranslation(b.side * (level.walk - LANTERN_HANG.out - rnd() * 0.06), LANTERN_HANG.y + rnd() * LANTERN_HANG.jitter, b.z - 1.2 + k * 0.8); lantern.setMatrixAt(li, m4c); lantern.setColorAt(li, C(lanternCols[(li + k) % lanternCols.length]!)); li++ }
     if (rnd() < 0.35) onWall(rugGeo, rugs[Math.floor(rnd() * 3)]!, b.side, 1.45, b.z + 1.4, 0.12)
   }
   lantern.count = li; scene.add(lantern)

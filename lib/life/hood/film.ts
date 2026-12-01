@@ -306,6 +306,10 @@ const STREET_TO_STAND: Film = {
  * to the whistle (`walkHomeOf`), never before.
  */
 const beside = (g: Geo, p: V) => add(p, g.r, 0.58)
+/** the two of them close, walking: the lens at a grown man's chest, aimed between the two heads, so the boy's head and
+ *  Dad's both hold in the frame on a desk (16:9, Dad's crown was cut at 32°) and on a phone held upright (390×844) */
+export const TWO_CLOSE = {dist: 2.6, y: 1.4, ly: 1.42, fov: 36, tallFov: 56} as const
+const twoClose = (g: Geo, mid: V): FilmCam => cam(add(add(mid, g.u, TWO_CLOSE.dist), g.r, -0.4), TWO_CLOSE.y, mid, TWO_CLOSE.ly, g.tall ? TWO_CLOSE.tallFov : TWO_CLOSE.fov)
 const kidMore = (g: Geo, p: V, pose: FilmPose) => (g.kid ? [{...add(p, g.r, -0.5), who: FILM_KID, face: fwd(g), pose}] : [])
 const WALK_HOME_WON: Film = {
   kind: 'bridge', with: 'dad', after: null,
@@ -313,7 +317,7 @@ const WALK_HOME_WON: Film = {
     {dur: 1.4, lens: 'long', cue: 'clap', at: (k, g) => { const p = add(g.H, g.u, mix(0, 2, k)), dad = beside(g, p), mid = add(p, g.r, 0.29)
       return {scarf: worn(g), cam: cam(add(add(mid, g.u, mix(4.6, 4.0, k)), g.r, 0.3), 1.2, mid, 1.2, g.tall ? 44 : 36), hero: stand(p, fwd(g), {speed: 1.4, mood: 'laugh', joy: 1, celebrate: k < 0.5}), other: stand(dad, fwd(g), {speed: 1.4, mood: 'laugh', joy: 1}), more: kidMore(g, p, {speed: 1.4, mood: 'laugh', joy: 1})} }},
     {dur: 1.2, lens: 'close', at: (k, g) => { const p = add(g.H, g.u, mix(2, 3, k)), dad = beside(g, p), mid = add(p, g.r, 0.29)
-      return {scarf: worn(g), cam: cam(add(add(mid, g.u, 2.3), g.r, -0.4), 1.1, mid, 1.15, g.tall ? 40 : 32), hero: stand(p, fwd(g) + 0.3, {speed: 1.2, mood: 'proud', lookDown: -0.4, joy: 1}), other: stand(dad, fwd(g) - 0.2, {speed: 1.2, mood: 'proud', lookDown: 0.3, reach: 'shoulder'}), more: kidMore(g, p, {speed: 1.2, mood: 'smile'})} }},
+      return {scarf: worn(g), cam: twoClose(g, mid), hero: stand(p, fwd(g) + 0.3, {speed: 1.2, mood: 'proud', lookDown: -0.4, joy: 1}), other: stand(dad, fwd(g) - 0.2, {speed: 1.2, mood: 'proud', lookDown: 0.3, reach: 'shoulder'}), more: kidMore(g, p, {speed: 1.2, mood: 'smile'})} }},
     {dur: 2.6, lens: 'crane', caption: 'hood.bridge.home.won', at: (k, g) => { const p = add(g.H, g.u, mix(3, 5, k)), dad = beside(g, p), e = ease(k)
       return {scarf: worn(g), cam: cam(add(add(p, g.u, -3.2), g.r, 0.3), mix(1.0, 1.8, e), add(p, g.u, 12), mix(2, 4.2, e), 44), hero: stand(p, fwd(g), {speed: 1.2, mood: 'proud', joy: 1}), other: stand(dad, fwd(g), {speed: 1.2, mood: 'proud', reach: 'shoulder'}), more: kidMore(g, p, {speed: 1.2, mood: 'smile'})} }},
   ],
@@ -333,7 +337,7 @@ const WALK_HOME_DREW: Film = {
     {dur: 1.4, lens: 'long', cue: 'murmur', at: (k, g) => { const p = g.H, dad = beside(g, p)
       return {scarf: worn(g), cam: cam(add(add(p, g.u, mix(-3.0, -3.4, k)), g.r, 0.3), 1.5, add(p, g.u, 6), 1.4, 42), hero: stand(p, fwd(g), {mood: 'neutral'}), other: stand(dad, fwd(g), {mood: 'neutral'}), more: kidMore(g, p, {mood: 'neutral'})} }},
     {dur: 1.2, lens: 'close', at: (k, g) => { const p = g.H, dad = beside(g, p), mid = add(p, g.r, 0.29)
-      return {scarf: worn(g), cam: cam(add(add(mid, g.u, 2.4 * (g.tall ? 1.5 : 1)), g.r, -0.4), 1.1, mid, 1.15, g.tall ? 40 : 32), hero: stand(p, face(p, add(dad, g.u, 1.2)), {mood: 'neutral', lookDown: -0.4}), other: stand(dad, face(dad, add(p, g.u, 1.2)), {mood: 'warm', lookDown: 0.3, gesture: k > 0.25 ? 'shrug' : null}), more: kidMore(g, p, {mood: 'neutral', lookDown: -0.4})} }},
+      return {scarf: worn(g), cam: twoClose(g, mid), hero: stand(p, face(p, add(dad, g.u, 1.2)), {mood: 'neutral', lookDown: -0.4}), other: stand(dad, face(dad, add(p, g.u, 1.2)), {mood: 'warm', lookDown: 0.3, gesture: k > 0.25 ? 'shrug' : null}), more: kidMore(g, p, {mood: 'neutral', lookDown: -0.4})} }},
     {dur: 2.6, lens: 'dolly', caption: 'hood.bridge.home.drew', at: (k, g) => { const p = add(g.H, g.u, mix(0, 2.4, k)), dad = beside(g, p)
       return {scarf: worn(g), cam: cam(add(add(g.H, g.u, -2.4), g.r, -0.6), 0.8, add(g.H, g.u, 8), 1.4, 44), hero: stand(p, fwd(g), {speed: 1.1, mood: 'warm'}), other: stand(dad, fwd(g), {speed: 1.1, mood: 'warm'}), more: kidMore(g, p, {speed: 1.1, mood: 'neutral'})} }},
   ],

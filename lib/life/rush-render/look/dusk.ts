@@ -15,6 +15,10 @@ import type {VoxelSkin} from '@/lib/life/universal/skin'
 import type {Level} from '@/lib/life/rush/level'
 import {decadeOf, lampTone} from '../era'
 import {dressTown, shopTexture, shutterTexture, signMarks, type Front, type Town} from './town'
+import {townRow} from './townTable'
+import {balloonColours} from './balloons'
+import {scooterGeometry} from './scooter'
+import {CLUB_TOWN} from '@/lib/life/flowArtSpec'
 
 export const DUSK = {
   fog: '#8d93ad', fogDensity: 0.0074, exposure: 1.05,
@@ -100,6 +104,8 @@ const WET_FRAG = `uniform vec3 color; uniform sampler2D tDiffuse,tMask; uniform 
     gl_FragColor=vec4(c*color,clamp(a,0.,.94)); }`
 
 export function dressDusk(x: DuskCtx): Dusk {
+  /** the town's row (townTable.ts): its wall, frames, shutters and trees */
+  const TROW = townRow(CLUB_TOWN[x.clubId ?? ''] ?? x.skin.town ?? null)
   const {scene, renderer, level, skin, lite, keep, rnd, glowTex} = x
   const pick = <T,>(a: readonly T[]) => a[Math.floor(rnd() * a.length)]!
   // the street lamps of the story's decade: sodium orange into the nineties, whiter LED after (era.ts)
@@ -251,7 +257,7 @@ export function dressDusk(x: DuskCtx): Dusk {
 
 
   /* ---- real facades: the town's own wall texture in metres, damp toward the ground, with frames, sills, shutters, plants ---- */
-  { const key = ({ath: 'athens', tlv: 'tel-aviv', mos: 'mostar', ham: 'hamburg', gla: 'glasgow'} as Record<string, string>)[skin.town ?? ''] ?? 'glasgow'
+  { const key = TROW.facade.tex, tint = new THREE.Color(TROW.facade.tint)
     const loader = new THREE.TextureLoader()
     const wall = loader.load(`/life/town/tex/walls/${key}-a.webp`, t => { t.needsUpdate = true; x.facadeMats.forEach(m => { m.needsUpdate = true }) })
     wall.wrapS = wall.wrapT = THREE.RepeatWrapping; wall.colorSpace = THREE.SRGBColorSpace; wall.anisotropy = 4; keep(wall)
@@ -268,20 +274,21 @@ export function dressDusk(x: DuskCtx): Dusk {
           vBumpMapUv = wUv;
           #endif`)
         sh.fragmentShader = 'varying float vWy;\n' + sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
-          diffuseColor.rgb *= mix(0.5, 1.0, smoothstep(0.0, 4.5, vWy)) * (0.85 + 0.15 * smoothstep(8.0, 20.0, vWy));`)
+          diffuseColor.rgb *= mix(0.5, 1.0, smoothstep(0.0, 4.5, vWy)) * (0.85 + 0.15 * smoothstep(8.0, 20.0, vWy));
+          diffuseColor.rgb *= vec3(${tint.r.toFixed(3)}, ${tint.g.toFixed(3)}, ${tint.b.toFixed(3)});`)
       }
-      m.customProgramCacheKey = () => 'dusk-facade'; m.needsUpdate = true
+      m.customProgramCacheKey = () => 'dusk-facade-' + TROW.town; m.needsUpdate = true
     }
     const B = x.blocks, rows: {s: number; px: number; py: number; pz: number}[] = []
     for (const b of B) { const s = Math.sign(b.x); for (let fl = 1; fl * 3.2 + 1 < b.h; fl++) for (let k = 0; k < Math.floor(b.w / 2.6); k++) rows.push({s, px: s * (walk - 0.04), py: fl * 3.2 + 0.4, pz: b.z + b.w / 2 - 1.3 - k * 2.6}) }
     const fb = (w: number, h: number, d: number, px: number, py: number, pz: number) => new THREE.BoxGeometry(w, h, d).translate(px, py, pz)
     const frameG = keep(mergeGeometries([fb(1.42, 0.09, 0.14, 0, 0.84, 0.06), fb(1.42, 0.09, 0.14, 0, -0.84, 0.06), fb(0.09, 1.7, 0.14, -0.66, 0, 0.06), fb(0.09, 1.7, 0.14, 0.66, 0, 0.06), fb(0.05, 1.6, 0.06, 0, 0, 0.03), fb(1.62, 0.09, 0.3, 0, -0.93, 0.15)])!)
-    const frames = instanced(frameG, std('#e4ddd0', {roughness: 0.7}), rows.length)
+    const frames = instanced(frameG, std(x.allowed([TROW.facade.frames])[0] ?? '#e4ddd0', {roughness: 0.7}), rows.length)
     const shutG = keep(mergeGeometries([fb(0.5, 1.6, 0.05, -0.98, 0, 0.05), fb(0.5, 1.6, 0.05, 0.98, 0, 0.05)])!), shutters = instanced(shutG, std('#ffffff', {roughness: 0.8}), rows.length)
     const acG = keep(new THREE.BoxGeometry(0.8, 0.5, 0.45)), acu = instanced(acG, std('#c9ccd2', {roughness: 0.6}), rows.length)
-    const shCols = x.allowed(['#5f7f66', '#7a8aa8', '#a9856a', '#6e7b88', '#b5aea0']); let fi = 0, si = 0, ai = 0
+    const shCols = x.allowed([...TROW.facade.shutters]), shP = shCols.length ? 0.3 : 0; let fi = 0, si = 0, ai = 0
     for (const r of rows) { put(frames, fi++, r.px, r.py, r.pz, 1, 1, 1, -r.s * Math.PI / 2)
-      if (rnd() < 0.3) { put(shutters, si, r.px, r.py, r.pz, 1, 1, 1, -r.s * Math.PI / 2); shutters.setColorAt(si, C(pick(shCols))); si++ }
+      if (rnd() < shP) { put(shutters, si, r.px, r.py, r.pz, 1, 1, 1, -r.s * Math.PI / 2); shutters.setColorAt(si, C(pick(shCols))); si++ }
       if (rnd() < 0.1) put(acu, ai++, r.px - r.s * 0.4, r.py - 1.35, r.pz, 1, 1, 1, -r.s * Math.PI / 2) }
     frames.count = fi; shutters.count = si; acu.count = ai; front.push(frames, shutters, acu)
     // drainpipes and cables between the facades
@@ -302,12 +309,13 @@ export function dressDusk(x: DuskCtx): Dusk {
   { const spots: number[] = []; for (let z = zTop - 10; z > goalZ + 30; z -= 31) if (!nearCross(z, 8)) spots.push(z)
     const bins = instanced(keep(new THREE.CylinderGeometry(0.28, 0.25, 0.9, 12)), std('#3f4a45', {roughness: 0.6, metalness: 0.2}), spots.length * 2)
     const bench = instanced(keep(mergeGeometries([fb2(1.6, 0.08, 0.5, 0, 0.45, 0), fb2(1.6, 0.5, 0.06, 0, 0.8, -0.23), fb2(0.08, 0.45, 0.45, -0.7, 0.22, 0), fb2(0.08, 0.45, 0.45, 0.7, 0.22, 0)])!), std('#4a3a2c', {roughness: 0.8}), spots.length)
-    const scoot = instanced(keep(mergeGeometries([fb2(0.2, 0.1, 1.1, 0, 0.38, 0), fb2(0.05, 0.9, 0.05, 0, 0.8, 0.5), fb2(0.5, 0.05, 0.05, 0, 1.25, 0.5), new THREE.CylinderGeometry(0.17, 0.17, 0.09, 12).rotateZ(Math.PI / 2).translate(0, 0.17, 0.45), new THREE.CylinderGeometry(0.17, 0.17, 0.09, 12).rotateZ(Math.PI / 2).translate(0, 0.17, -0.45)])!), std('#7a7f89', {roughness: 0.4, metalness: 0.5}), spots.length)
+    // a scooter's own measures and two tones, along the wall (look/scooter.ts): it was a dark bar on two big discs across the lane
+    const scoot = instanced(keep(scooterGeometry()), std('#ffffff', {roughness: 0.45, metalness: 0.35, vertexColors: true}), spots.length)
     let bi = 0, ci = 0, si = 0; spots.forEach((z, k) => { const s = k % 2 ? 1 : -1
       put(bins, bi++, s * 10.3, 0.62, z + 3); put(bins, bi++, -s * 10.4, 0.62, z - 9)
       put(bench, ci++, -s * 10.2, 0.16, z - 3, 1, 1, 1, -s * Math.PI / 2)
-      put(scoot, si++, s * 9.4, 0.16, z - 14, 1, 1, 1, Math.PI / 2 + rnd() * 0.4)
-      taken.push({x: s * 10.3, z: z + 3, r: 0.6}, {x: -s * 10.4, z: z - 9, r: 0.6}, {x: -s * 10.2, z: z - 3, r: 1.1}, {x: s * 9.4, z: z - 14, r: 0.8}) })
+      put(scoot, si++, s * 10.05, 0.16, z - 14, 1, 1, 1, (rnd() - 0.5) * 0.3)
+      taken.push({x: s * 10.3, z: z + 3, r: 0.6}, {x: -s * 10.4, z: z - 9, r: 0.6}, {x: -s * 10.2, z: z - 3, r: 1.1}, {x: s * 10.05, z: z - 14, r: 0.5}) })
     bins.count = bi; bench.count = ci; scoot.count = si
     // two bus stops: a lit shelter on the pavement
     for (const [sx, sz] of [[1, -46], [-1, -186]] as const) { const z = nearCross(sz, 9) ? sz - 12 : sz; taken.push({x: sx * 9.5, z, r: 2.2})
@@ -360,8 +368,9 @@ export function dressDusk(x: DuskCtx): Dusk {
   { const sg = x.allowed([skin.p, '#efe6da']), stripes = (a: string) => canvasTex(64, 64, g => { for (let i = 0; i < 6; i++) { g.fillStyle = i % 2 ? '#efe6da' : a; g.fillRect(0, i * 10.7, 64, 11) } })
     const awn = keep(stripes(sg[0]!)), want = [-24, -96, -168, -252]
     const words = [skin.strings.snack, skin.strings.kiosk, skin.strings.cafe, skin.strings.shop].filter((w): w is string => !!w)
-    const glow: number[] = []; const bl = instanced(keep(new THREE.SphereGeometry(0.2, 10, 8)), std('#ffffff', {roughness: 0.3}), 4 * 6)
-    let bn = 0; const cols = x.allowed([skin.p, '#efe6da', skin.s])
+    const glow: number[] = []; const bl = instanced(keep(new THREE.SphereGeometry(0.2, 10, 8)), std('#ffffff', {roughness: 0.55}), 4 * 6)
+    // the club's own colours only, never white under the amber glow, nothing that turns yellow in it (balloons.ts)
+    let bn = 0; const cols = balloonColours([skin.p, skin.s], x.allowed)
     want.forEach((zw, k) => {
       let z = zw; while (nearCross(z, 9) || Math.abs(z - (level.hood?.kiosk.z ?? 1e9)) < 5 || level.hood?.people.some(p => Math.abs(p.z - z) < 4 && Math.abs(p.x) > 8)) z -= 3
       const s = k % 2 ? 1 : -1, bx = s * 9.7, g = new THREE.Group(); g.position.set(bx, 0, z); g.rotation.y = s > 0 ? -Math.PI / 2 : Math.PI / 2; taken.push({x: bx, z, r: 2.2})
@@ -379,16 +388,17 @@ export function dressDusk(x: DuskCtx): Dusk {
 
   /* ---- trees with volume (never where green is a rival's) ---- */
   const townId = skin.town === 'ath' || skin.town === 'tlv' ? skin.town : 'other'
-  if (townId === 'other') {
+  // the rig's round tree only where the town plants none of its own (town.ts): Haifa and Petah Tikva had both; Glasgow has none
+  if (townId === 'other' && !TROW.trees && TROW.rigTree !== 'none') { const plane = TROW.rigTree === 'plane'
     const spots: number[] = []; for (let z = zTop - 6; z > goalZ + 30; z -= 24) if (!nearCross(z, 9)) spots.push(z)
     const blobs: THREE.BufferGeometry[] = []
     ;([[0, 0, 0, 1.5], [0.9, 0.5, 0.3, 1.1], [-0.9, 0.3, -0.4, 1.2], [0.2, 1.2, -0.3, 1.0], [-0.3, 0.9, 0.8, 1.0], [0.7, -0.2, -0.8, 0.9]] as const).forEach(([bx, by, bz, r]) => {
       const g = new THREE.IcosahedronGeometry(r, 2).translate(bx, by, bz), n = g.attributes.position!.count, col = new Float32Array(n * 3)
-      for (let i = 0; i < n; i++) { const t = THREE.MathUtils.clamp((g.attributes.position!.getY(i) + 1.5) / 3.4, 0, 1), c = C('#1c3622').lerp(C('#5a7d3c'), t * t); col.set([c.r, c.g, c.b], i * 3) }
+      for (let i = 0; i < n; i++) { const t = THREE.MathUtils.clamp((g.attributes.position!.getY(i) + 1.5) / 3.4, 0, 1), c = C(plane ? '#2c4626' : '#1c3622').lerp(C(plane ? '#7a9a4a' : '#5a7d3c'), t * t); col.set([c.r, c.g, c.b], i * 3) }
       g.setAttribute('color', new THREE.BufferAttribute(col, 3)); blobs.push(g) })
     const crownG = keep(mergeGeometries(blobs)!), cr = instanced(crownG, keep(new THREE.MeshStandardMaterial({vertexColors: true, roughness: 0.9})), spots.length * 2)
-    const tr = instanced(keep(new THREE.CylinderGeometry(0.12, 0.2, 4.4, 8)), std('#3d2c22'), spots.length * 2)
-    let ti = 0; for (const z of spots) for (const s of [-1, 1]) { const zz = z + (s > 0 ? 12 : 0), sc = 0.95 + rnd() * 0.4; put(tr, ti, s * 9.7, 2.2, zz); put(cr, ti, s * 9.7, 5.6 * sc, zz, sc, sc, sc, rnd() * 6); taken.push({x: s * 9.7, z: zz, r: 1.4}); ti++ }
+    const tr = instanced(keep(new THREE.CylinderGeometry(0.12, 0.2, 4.4, 8)), std(plane ? '#8a8270' : '#3d2c22'), spots.length * 2)
+    let ti = 0; for (const z of spots) for (const s of [-1, 1]) { const zz = z + (s > 0 ? 12 : 0), sc = (0.95 + rnd() * 0.4) * (plane ? 1.3 : 1); put(tr, ti, s * 9.7, 2.2 * (plane ? 1.25 : 1), zz, 1, plane ? 1.25 : 1, 1); put(cr, ti, s * 9.7, 5.6 * sc, zz, sc, sc * (plane ? 0.8 : 1), sc, rnd() * 6); taken.push({x: s * 9.7, z: zz, r: 1.4}); ti++ }
     cr.count = tr.count = ti
   }
 
@@ -421,7 +431,7 @@ export function dressDusk(x: DuskCtx): Dusk {
 
   const resize = (w: number, h: number) => refl.getRenderTarget().setSize(Math.max(64, Math.floor(w * mirrorScale)), Math.max(64, Math.floor(h * mirrorScale)))
   return {
-    resize, front, ground, sky: skyM, wet: [mat, ...overlays.map(o => o.material as THREE.ShaderMaterial)], bakeEnv,
+    resize, front: (front.forEach(o => { o.userData.noMirror = true }), front), ground, sky: skyM, wet: [mat, ...overlays.map(o => o.material as THREE.ShaderMaterial)], bakeEnv,
     mirrorEvery(n) { mirrorN = Math.max(1, Math.min(4, Math.round(n))) },
     mirrorHold(on) { mirrorHeld = on },
     blockers: () => town?.blockers() ?? taken,
