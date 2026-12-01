@@ -22,8 +22,11 @@ const WOOD: Record<string, string> = {table: '#7a5234', 'kitchen-table': '#8a6a4
 export const CUT_WALL = 0.95
 
 export function dressHome(c: HomeCtx): {lights: THREE.PointLight[]; /** the scarf caught in his door: hidden once he has pulled it free */ doorScarf: THREE.Object3D
-  /** the one lens is filming: the ceiling off, the walls on its side (street and kitchen) cut down, what hangs on them away */ cut(on: boolean): void} {
-  const {scene, plan: p, keep, std} = c
+  /** the one lens is filming: the ceiling off, the walls on its side (street and kitchen) cut down, what hangs on them away */ cut(on: boolean): void
+  /** the flat is drawn (he is in it or near its door) */ show(on: boolean): void} {
+  const {plan: p, keep, std} = c
+  // the whole flat in one group: the stage draws it only while he is in it or near its door (behind the facade it is never seen)
+  const scene = new THREE.Group(); scene.name = 'home'; c.scene.add(scene)
   const tb0 = () => p.things.find(b => b.id === 'table')!, bd0 = () => p.things.find(b => b.id === 'bed')!
   const box = keep(new THREE.BoxGeometry(1, 1, 1))
   const put = (mat: THREE.Material, r: Rect, y0: number, y1: number) => { const m = new THREE.Mesh(box, mat); m.scale.set(r.x1 - r.x0, y1 - y0, r.z1 - r.z0); m.position.set((r.x0 + r.x1) / 2, (y0 + y1) / 2, (r.z0 + r.z1) / 2); m.receiveShadow = true; scene.add(m); return m }
@@ -144,5 +147,7 @@ export function dressHome(c: HomeCtx): {lights: THREE.PointLight[]; /** the scar
     for (const w of low) { const h = on ? Math.min(w.h, CUT_WALL) : w.h; w.m.scale.y = h; w.m.position.y = w.y0 + h / 2 }
     for (const o of away) o.visible = !on
   }
-  return {lights, doorScarf, cut}
+  let shown = true
+  const show = (on: boolean) => { if (on === shown) return; shown = on; scene.visible = on; for (const l of lights) l.visible = on }
+  return {lights, doorScarf, cut, show}
 }

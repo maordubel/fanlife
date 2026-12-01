@@ -62,15 +62,17 @@ describe('LIFE · one lens at home and at school', () => {
   it('takes the ceiling off and cuts the walls on the lens side down while it films, and puts them back', () => {
     const scene = new THREE.Scene(), keep = <T,>(x: T) => x
     const h = dressHome({scene, plan: p, skin: {p: '#c8102e', s: '#ffffff'} as never, lite: true, keep, std: (c, o) => new THREE.MeshStandardMaterial({color: c, ...o}), floor: (_k, m) => m, banned: () => false})
-    const top = p.y + p.ceiling
-    const tall = () => scene.children.filter(o => (o as THREE.Mesh).isMesh && o.visible && o.position.y + (o as THREE.Mesh).scale.y / 2 > top - 0.01 && (o as THREE.Mesh).scale.y > 2).length
+    const top = p.y + p.ceiling, flat = scene.getObjectByName('home')!
+    const tall = () => flat.children.filter(o => (o as THREE.Mesh).isMesh && o.visible && o.position.y + (o as THREE.Mesh).scale.y / 2 > top - 0.01 && (o as THREE.Mesh).scale.y > 2).length
     const before = tall()
     h.cut(true)
-    const cutDown = scene.children.filter(o => (o as THREE.Mesh).isMesh && o.visible && Math.abs((o as THREE.Mesh).scale.y - CUT_WALL) < 1e-6).length
+    const cutDown = flat.children.filter(o => (o as THREE.Mesh).isMesh && o.visible && Math.abs((o as THREE.Mesh).scale.y - CUT_WALL) < 1e-6).length
     expect(cutDown).toBeGreaterThanOrEqual(6)
     expect(tall()).toBeLessThan(before)
     // nothing is left over the lens's head: the ceiling is gone
-    expect(scene.children.some(o => o.visible && o.position.y > top)).toBe(false)
+    expect(flat.children.some(o => o.visible && o.position.y > top)).toBe(false)
+    // zone visibility: the whole flat (and its lamps) is put away from the street
+    h.show(false); expect(flat.visible).toBe(false); expect(h.lights.every(l => !l.visible)).toBe(true); h.show(true); expect(flat.visible).toBe(true)
     h.cut(false); expect(tall()).toBe(before)
   })
 })
