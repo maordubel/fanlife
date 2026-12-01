@@ -1068,6 +1068,21 @@
 ],
 "id": "beat:job-11485d34-d377-4574-8e89-fea2ac68b8e6/13162056-bd32460cb628588d"
 },
+"129b6c69011223d6": {
+"caption": "A person trips and falls backwards on the pitch while another person runs past.",
+"people": 6,
+"faces": true,
+"action": "falling on pitch",
+"place": "pitch",
+"era": "2010s",
+"mood": "tension",
+"text": "22",
+"avoid": [
+"a clean tackle",
+"a goal celebration"
+],
+"id": "beat:job-30727860-3e8b-4f77-879d-026a7cb8ac8d/08-pitch-invasion-fall-057600ce8a2050f0"
+},
 "12afec03964cd745": {
 "caption": "A papercraft cutout of a child supporter seen from behind wearing a red shirt and black trousers.",
 "people": 1,
@@ -1105,6 +1120,20 @@
 "riots after match"
 ],
 "id": "beat:common/street-dusk-kr"
+},
+"14599505bb6e4a31": {
+"caption": "A wider view shows a shirtless invader clashing with a yellow-shirted player on the pitch.",
+"people": 10,
+"faces": true,
+"action": "pitch invasion clash",
+"place": "pitch",
+"era": "2010s",
+"mood": "tension",
+"avoid": [
+"normal match play",
+"team huddle"
+],
+"id": "beat:job-30727860-3e8b-4f77-879d-026a7cb8ac8d/03-confrontation-wide-1950045eb40e9cd6"
 },
 "146c90e1029fdf1b": {
 "caption": "The blue and white shield crest of Everton Football Club features Prince Rupert's Tower, wreaths, and the motto Nil Satis Nisi Optimum.",
@@ -1468,6 +1497,21 @@
 "match day chaos"
 ],
 "id": "beat:hapoel-tel-aviv-1999-00/ball-touchline-old-ground"
+},
+"19d21ac87903cca6": {
+"caption": "A player in a yellow and blue kit is held back by staff members on the pitch, presented with a textured border.",
+"people": 3,
+"faces": true,
+"action": "restraining a player",
+"place": "pitch",
+"era": "2010s",
+"mood": "tension",
+"text": "Coca-Cola",
+"avoid": [
+"celebrating a goal",
+"substitute walking off happily"
+],
+"id": "beat:job-30727860-3e8b-4f77-879d-026a7cb8ac8d/11-player-escorted-22c2936eb5caf9ed"
 },
 "1a13d86a7ac4a2ea": {
 "caption": "An extreme close-up abstract view of grey stadium seating rows.",
@@ -2213,6 +2257,21 @@
 ],
 "id": "beat:job-11485d34-d377-4574-8e89-fea2ac68b8e6/42104925-00fc9fbda377dc2f"
 },
+"28837fc43b1160fe": {
+"caption": "Several yellow-shirted players crowd around a referee in the middle of the pitch.",
+"people": 8,
+"faces": true,
+"action": "crowding the referee",
+"place": "pitch",
+"era": "2010s",
+"mood": "tension",
+"text": "20 24",
+"avoid": [
+"players celebrating",
+"a peaceful match"
+],
+"id": "beat:job-30727860-3e8b-4f77-879d-026a7cb8ac8d/09-referee-surrounded-7e0229507bca7589"
+},
 "28ac4df796be9031": {
 "caption": "A clipboard with a form lies in the foreground while a player stands on the pitch at night.",
 "people": 7,
@@ -2318,6 +2377,21 @@
 "stadium floodlights"
 ],
 "id": "lib:sup-rain-kr"
+},
+"2a532949ac76a6be": {
+"caption": "A collage shows a fallen pitch invader on the turf while security and players look on.",
+"people": 9,
+"faces": true,
+"action": "falling on turf",
+"place": "pitch",
+"era": "2010s",
+"mood": "tension",
+"text": "3008 145",
+"avoid": [
+"player celebrating a goal",
+"injured player receiving medical help"
+],
+"id": "beat:job-30727860-3e8b-4f77-879d-026a7cb8ac8d/06-on-the-ground-1875f0f53a17d67a"
 },
 "2a8de74451887cb5": {
 "caption": "An illustrated knitted football scarf with red, white, and black horizontal stripes.",
@@ -2882,6 +2956,21 @@
 ],
 "id": "cut:common/close-hand-press-n"
 },
+"34a93b7d7485d0cf": {
+"caption": "A shirtless pitch invader and a player in a yellow kit confront each other on the pitch.",
+"people": 8,
+"faces": true,
+"action": "confronting on pitch",
+"place": "pitch",
+"era": "2010s",
+"mood": "tension",
+"text": "2000",
+"avoid": [
+"peaceful pitch invasion",
+"friendly greeting"
+],
+"id": "beat:job-30727860-3e8b-4f77-879d-026a7cb8ac8d/03-confrontation-wide-source-0904b17b820e714c"
+},
 "34aad18df1a9d208": {
 "caption": "A green Panathinaikos home football shirt laid flat against a white background.",
 "people": 0,
@@ -3291,6 +3380,20 @@
 "a street scene"
 ],
 "id": "beat:common/close-boots-tunnel-b-n"
+},
+"3aba9f1eb37189c4": {
+"caption": "A vintage transistor radio, a striped scarf, and a match ticket sit on a table against a plain wall.",
+"people": 0,
+"faces": false,
+"place": "room",
+"era": "1970s",
+"mood": "calm",
+"avoid": [
+"modern smartphones",
+"stadium crowds",
+"live action on pitch"
+],
+"id": "beat:job-30727860-3e8b-4f77-879d-026a7cb8ac8d/fanlife-football-scene-still-vintage-radio-match-a-392bffb9e5bc2ef2"
 },
 "3b298de352194eb4": {
 "caption": "A tabletop football game is laid out with various player cards, a formation dial, and tactical instruction boards on a green surface.",
@@ -4266,6 +4369,20 @@
 ],
 "id": "beat:common/stadium-night-bowl-n"
 },
+"4df8d38ab610bef1": {
+"caption": "A shirtless pitch invader approaches a player in yellow during a match.",
+"people": 8,
+"faces": true,
+"action": "approaching player",
+"place": "pitch",
+"era": "2010s",
+"mood": "tension",
+"avoid": [
+"training session",
+"friendly match"
+],
+"id": "beat:job-30727860-3e8b-4f77-879d-026a7cb8ac8d/04-facing-off-source-76108a694b4239de"
+},
 "4e2c7492da7a73b8": {
 "caption": "A vintage membership card featuring an illustration of fans watching a football match above three blank lines for writing.",
 "people": 6,
@@ -4675,6 +4792,19 @@
 ],
 "id": "beat:common/father-son-walk-b-kr"
 },
+"55017672643225bb": {
+"caption": "A blank vintage-style paper match ticket with perforated edges and decorative corners.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "calm",
+"avoid": [
+"filled ticket",
+"crowded turnstiles",
+"real stadium"
+],
+"id": "beat:job-30727860-3e8b-4f77-879d-026a7cb8ac8d/match-ticket-44acd2c64e56348b"
+},
 "557b52b47a5761af": {
 "caption": "High angle wide shot of a crowded indoor arena with a red and white basketball court.",
 "people": 100,
@@ -4688,6 +4818,35 @@
 "empty arenas"
 ],
 "id": "beat:job-6aa2c3d5-8cba-413e-bd43-fcaab486e702/other-basketball-arena-court-red-crowd-wide-v2-1670bc0579e25566"
+},
+"5629897496eb2f05": {
+"caption": "A shirtless man in jeans runs across the pitch with arms raised in front of the crowd.",
+"people": 25,
+"faces": true,
+"action": "running across pitch",
+"place": "pitch",
+"era": "2010s",
+"mood": "defiance",
+"avoid": [
+"a player celebrating",
+"a pitch invader being caught"
+],
+"id": "beat:job-30727860-3e8b-4f77-879d-026a7cb8ac8d/07-pitch-invasion-runner-20c07b2b98676cde"
+},
+"562b9204fae2407a": {
+"caption": "A smartphone displays a live match center sports app showing a score between Manchester City and Bayern Munich.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"era": "2020s",
+"mood": "tension",
+"text": "LIVE MATCH CENTER Manchester City 1 - 1 Bayern Munich",
+"avoid": [
+"actual broadcast footage",
+"real players",
+"stadium stands"
+],
+"id": "beat:job-30727860-3e8b-4f77-879d-026a7cb8ac8d/offsides-mockup-phone-app-match-screen-v1-dbfdf8187c609a1f"
 },
 "56575d40defcac4c": {
 "caption": "A vintage comic illustration shows a footballer in a red kit kicking a ball across a newspaper background.",
@@ -4811,6 +4970,20 @@
 "heraldry history"
 ],
 "id": "beat:job-9de426c8-c257-4800-8f90-124a1785b7b2/aston-villa-2394fbb235a95a65"
+},
+"5831c905d7729816": {
+"caption": "A detailed street mural depicts a historic football team squad standing and crouching in two rows.",
+"people": 11,
+"faces": true,
+"action": "team portrait mural",
+"place": "street",
+"mood": "calm",
+"text": "XEISEN 1963",
+"avoid": [
+"modern team",
+"live match action"
+],
+"id": "beat:commons-job-30727860-3e8b-4f77-879d-026a7cb8ac8d/147303859"
 },
 "585c3176b9382654": {
 "caption": "A man leans out of a bus window waving a red and black scarf.",
@@ -5110,6 +5283,20 @@
 ],
 "id": "lib:obj-medal-n"
 },
+"5db170c0e8e4dab1": {
+"caption": "A shirtless pitch invader raises his leg towards a yellow-shirted player on the grass.",
+"people": 6,
+"faces": true,
+"action": "invader kicking out",
+"place": "pitch",
+"era": "2010s",
+"mood": "tension",
+"avoid": [
+"friendly handshake",
+"goal celebration"
+],
+"id": "beat:job-30727860-3e8b-4f77-879d-026a7cb8ac8d/02-raised-leg-close-source-474516e165788a71"
+},
 "5dff8805f485f1c4": {
 "caption": "An illustrated interior brick corridor with exposed pipes and handrails leading towards a corner.",
 "people": 0,
@@ -5334,6 +5521,21 @@
 "text": "Plus500 19 72",
 "avoid": "crowd celebration: stadium stands are empty",
 "id": "beat:job-0c14b1f5-d59b-4302-859d-22da7fc306b1/1-a2e9c28291ca6240"
+},
+"632227a34a583b59": {
+"caption": "A person trips and falls backwards on the pitch while another person runs past.",
+"people": 6,
+"faces": true,
+"action": "falling on pitch",
+"place": "pitch",
+"era": "2010s",
+"mood": "tension",
+"text": "22",
+"avoid": [
+"a clean tackle",
+"a goal celebration"
+],
+"id": "beat:job-30727860-3e8b-4f77-879d-026a7cb8ac8d/08-pitch-invasion-fall-source-db5f719c3527f636"
 },
 "63a5102a8bbebdf4": {
 "caption": "An illustrated crowd of people in red hoodies raising scarves and flags in celebration.",
@@ -6465,6 +6667,20 @@
 ],
 "id": "beat:job-79bbd741-811c-49a5-9ddb-d5de2abd88e9/1095-home-03c1ca80eee96a73"
 },
+"7768694c8a643ced": {
+"caption": "A shirtless pitch invader confronts a yellow-shirted footballer on the field in a stylized bordered frame.",
+"people": 6,
+"faces": true,
+"action": "confrontation on pitch",
+"place": "pitch",
+"era": "2010s",
+"mood": "tension",
+"avoid": [
+"player celebrating",
+"referee carding"
+],
+"id": "beat:job-30727860-3e8b-4f77-879d-026a7cb8ac8d/01-confrontation-close-549fb7b741badcc2"
+},
 "77a8cb04cbe798ca": {
 "caption": "One hand hands over a folded red scarf to another outstretched hand.",
 "people": 2,
@@ -6967,6 +7183,21 @@
 ],
 "id": "beat:common/last-minute-clock-n"
 },
+"814489742fcb680e": {
+"caption": "A player in a yellow and blue kit is restrained by two staff members on the pitch.",
+"people": 3,
+"faces": true,
+"action": "restraining a player",
+"place": "pitch",
+"era": "2010s",
+"mood": "tension",
+"text": "Coca-Cola",
+"avoid": [
+"celebrating a goal",
+"substitute walking off happily"
+],
+"id": "beat:job-30727860-3e8b-4f77-879d-026a7cb8ac8d/11-player-escorted-source-f2959e5810411d5c"
+},
 "820ffa29b762e40b": {
 "caption": "A retro illustrated match programme depicts players on a pitch surrounded by stadium crowds.",
 "people": 0,
@@ -7034,6 +7265,20 @@
 "foul"
 ],
 "id": "lib:ins-penalty-spot-fl2-kr"
+},
+"83e12d0128a3a0f5": {
+"caption": "A referee in dark kit blows his whistle and holds a red card high in the air.",
+"people": 1,
+"faces": true,
+"action": "showing red card",
+"place": "studio",
+"era": "2010s",
+"mood": "tension",
+"avoid": [
+"referee showing yellow card",
+"referee checking watch"
+],
+"id": "beat:job-30727860-3e8b-4f77-879d-026a7cb8ac8d/13-red-card-cutout-612732d20aee01fb"
 },
 "84a80ddc8e8a9ccb": {
 "caption": "A supporter from behind holds up a knitted scarf with arms raised in front of a dark backdrop.",
@@ -7367,6 +7612,18 @@
 ],
 "id": "beat:common/old-photo-wall-kr"
 },
+"8bd189fac2e30ba8": {
+"caption": "An artistic background of torn paper with newspaper clippings, red accents, and a green pitch design.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "calm",
+"avoid": [
+"match action",
+"players on the pitch"
+],
+"id": "beat:job-30727860-3e8b-4f77-879d-026a7cb8ac8d/14-editorial-background-74abd3f0e5feaf3e"
+},
 "8bd793125d7e5534": {
 "caption": "A goalkeeper in a red jersey dives to make a save in a crowded stadium.",
 "people": 5,
@@ -7528,6 +7785,21 @@
 ],
 "id": "lib:obj-turnstile-fl2-kr"
 },
+"8ed7eae565c692a6": {
+"caption": "A topless fan in sweatpants stands next to a football player in a yellow kit against a plain background.",
+"people": 2,
+"faces": true,
+"action": "pitch invasion aftermath",
+"place": "studio",
+"era": "2010s",
+"mood": "tension",
+"text": "7",
+"avoid": [
+"official team photo",
+"brand new kit launch"
+],
+"id": "beat:job-30727860-3e8b-4f77-879d-026a7cb8ac8d/12-confrontation-cutout-3b74a4db8a038808"
+},
 "8f0a47e47a97327b": {
 "caption": "An illustrated vintage document displays a player in motion kicking a football inside an ornate frame with a postage stamp.",
 "people": 1,
@@ -7674,6 +7946,20 @@
 "match action: never for on-pitch play"
 ],
 "id": "beat:job-9de426c8-c257-4800-8f90-124a1785b7b2/oud-heverlee-leuven-7d123743a1ea6f47"
+},
+"90e47ed4ed3389b4": {
+"caption": "A shirtless pitch invader raises his leg as he approaches a yellow-shirted player in a torn-edge frame.",
+"people": 6,
+"faces": true,
+"action": "invader kicking out",
+"place": "pitch",
+"era": "2010s",
+"mood": "tension",
+"avoid": [
+"friendly handshake",
+"goal celebration"
+],
+"id": "beat:job-30727860-3e8b-4f77-879d-026a7cb8ac8d/02-raised-leg-close-ce501f446d187d56"
 },
 "914981435ce4f112": {
 "caption": "A green short-sleeved football jersey with white accents laid out flat.",
@@ -7878,6 +8164,20 @@
 "digital video footage"
 ],
 "id": "lib:thumb-hero-penalty-kr"
+},
+"9532e2257e2ee5a8": {
+"caption": "A shirtless fan on the ground is approached by security and players during a match.",
+"people": 8,
+"faces": true,
+"action": "pitch invasion scuffle",
+"place": "pitch",
+"era": "2010s",
+"mood": "tension",
+"avoid": [
+"celebrating a goal",
+"a peaceful pitch invasion"
+],
+"id": "beat:job-30727860-3e8b-4f77-879d-026a7cb8ac8d/06-on-the-ground-source-1a63b372b04e7f30"
 },
 "954e5e1b731512d6": {
 "caption": "An illustrated monochrome football player in a kit sliding on the ground with one leg extended.",
@@ -10117,6 +10417,20 @@
 ],
 "id": "lib:ppl-girl-flag-fl2-kr"
 },
+"bb9a8097cf72a85a": {
+"caption": "A shirtless pitch invader confronts a yellow-shirted footballer on the pitch.",
+"people": 6,
+"faces": true,
+"action": "confrontation on pitch",
+"place": "pitch",
+"era": "2010s",
+"mood": "tension",
+"avoid": [
+"player celebrating",
+"referee carding"
+],
+"id": "beat:job-30727860-3e8b-4f77-879d-026a7cb8ac8d/01-confrontation-close-source-3e44c4250f11ea00"
+},
 "bbc09a54c695a418": {
 "caption": "A heavily pixelated shield graphic featuring a central red triangle pattern.",
 "people": 0,
@@ -10556,6 +10870,20 @@
 "training session"
 ],
 "id": "lib:city-piraeus-fl1-kr"
+},
+"c3bb48b99466e9c2": {
+"caption": "A textured montage shows players on the pitch alongside a shirtless man.",
+"people": 8,
+"faces": true,
+"action": "facing off",
+"place": "pitch",
+"era": "2010s",
+"mood": "tension",
+"avoid": [
+"vintage archive footage",
+"historical match from the 1970s"
+],
+"id": "beat:job-30727860-3e8b-4f77-879d-026a7cb8ac8d/04-facing-off-cab41f6fc294fea3"
 },
 "c3c6866d7729bf7b": {
 "caption": "Two fans seen from behind wearing heavy winter coats and a red scarf.",
@@ -11893,6 +12221,21 @@
 ],
 "id": "lib:ppl-kid-ball-fl2-kr"
 },
+"e015c210b16d3c0b": {
+"caption": "A wide shot shows players and a shirtless pitch invader kicking out on the pitch.",
+"people": 7,
+"faces": true,
+"action": "kicking and fighting",
+"place": "pitch",
+"era": "2010s",
+"mood": "tension",
+"text": "1 ONE אוסישקין",
+"avoid": [
+"martial arts demonstration",
+"acrobatic goal celebration"
+],
+"id": "beat:job-30727860-3e8b-4f77-879d-026a7cb8ac8d/05-touchline-wide-source-6608560a571ab933"
+},
 "e035fff8e3d757f1": {
 "caption": "A paper cutout illustration of supporters crowded around a classic car on a city street.",
 "people": 13,
@@ -12260,6 +12603,19 @@
 ],
 "id": "lib:ground-2020s-int-fl1-kr"
 },
+"e6718769f5674761": {
+"caption": "A layered papercraft booklet opens to reveal a 3D stadium scene with floodlights and silhouetted fans.",
+"people": 0,
+"faces": false,
+"place": "stadium",
+"mood": "joy",
+"avoid": [
+"real photograph",
+"electronic scoreboards",
+"modern arenas"
+],
+"id": "beat:job-30727860-3e8b-4f77-879d-026a7cb8ac8d/obj-season-ticket-book-n-png-b20c0b05-2921a0aacc9e0ee2"
+},
 "e6a53f58436df8ac": {
 "caption": "A headshot portrait of a Black man with short dark hair and a goatee in a teal jersey.",
 "people": 1,
@@ -12433,6 +12789,21 @@
 "Match action"
 ],
 "id": "beat:job-4e8a30ef-da94-4800-88af-6895c5156986/panathinaikos-fc-2026-27-away-kit-495732-aafba53c4d3c8ff9"
+},
+"e8e36f0d2acfbda0": {
+"caption": "A referee in a dark uniform is surrounded by protesting players in yellow jerseys on the pitch.",
+"people": 8,
+"faces": true,
+"action": "protesting referee decision",
+"place": "pitch",
+"era": "2010s",
+"mood": "tension",
+"text": "FIFA 21 24",
+"avoid": [
+"referee congratulating player",
+"friendly chat on the pitch"
+],
+"id": "beat:job-30727860-3e8b-4f77-879d-026a7cb8ac8d/09-referee-surrounded-source-ffe52761a9fd95b0"
 },
 "e8f2cdde54c05b35": {
 "caption": "A stadium diorama filled with paper cutout fans in the stands and a pitch below.",
@@ -12946,6 +13317,21 @@
 ],
 "id": "beat:hapoel-tel-aviv-1999-00/trophy-shelf-empty"
 },
+"f0ce6403d3f41c91": {
+"caption": "A dark-themed software interface displays a final match score of 1-1 between Atletico Madrid and Sevilla.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"era": "2020s",
+"mood": "tension",
+"text": "Atletico Madrid vs Sevilla FINAL 1 - 1",
+"avoid": [
+"live stadium atmosphere",
+"players on pitch",
+"historic matches"
+],
+"id": "beat:job-30727860-3e8b-4f77-879d-026a7cb8ac8d/offsides-app-screenshot-match-score-panel-v1-2d55495cb1e53f3e"
+},
 "f0f27f62d5b48436": {
 "caption": "An illustrated night-time view shows a corner flag fluttering on a green football pitch inside an empty stadium.",
 "people": 0,
@@ -13250,6 +13636,34 @@
 "colour footage"
 ],
 "id": "beat:commons-job-9517c5fd-0953-47a3-99a0-20b6cec787f2/78372281"
+},
+"f6a77fd1d0e2acdd": {
+"caption": "The circular crest of Dundee United Football Club featuring a black rampant lion inside a diamond pattern.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "defiance",
+"text": "DUNDEE UNITED FOOTBALL CLUB",
+"avoid": [
+"real animals",
+"actual team players",
+"live matches"
+],
+"id": "beat:job-30727860-3e8b-4f77-879d-026a7cb8ac8d/dundee-united-fc-093d7e4ae49075a0"
+},
+"f6aff004dbdc5302": {
+"caption": "A shirtless man in jeans runs across the pitch with arms raised in front of the crowd.",
+"people": 25,
+"faces": true,
+"action": "running across pitch",
+"place": "pitch",
+"era": "2010s",
+"mood": "defiance",
+"avoid": [
+"a player celebrating",
+"a pitch invader being caught"
+],
+"id": "beat:job-30727860-3e8b-4f77-879d-026a7cb8ac8d/07-pitch-invasion-runner-source-bdf6c28a4388b822"
 },
 "f6ca9b60a92c64b8": {
 "caption": "Supporters march down a narrow urban street holding red scarves and banners beneath stadium floodlights.",
@@ -13680,6 +14094,21 @@
 "players leaving the pitch"
 ],
 "id": "beat:common/rain-pitch-n"
+},
+"ff3a0ba9640d8595": {
+"caption": "A stylized collage depicts a violent altercation on the pitch near a banner in Hebrew.",
+"people": 8,
+"faces": true,
+"action": "fighting on pitch",
+"place": "pitch",
+"era": "2010s",
+"mood": "tension",
+"text": "1 ONE אוסישקין",
+"avoid": [
+"normal game play",
+"referee whistle"
+],
+"id": "beat:job-30727860-3e8b-4f77-879d-026a7cb8ac8d/05-touchline-wide-503b6d53aa528f4e"
 },
 "ff455ee2c1ba5ece": {
 "caption": "A collection of green and white stickers featuring Celtic-themed symbols including a football, scarf, megaphone, and archway.",
