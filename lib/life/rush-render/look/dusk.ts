@@ -17,6 +17,7 @@ import {decadeOf, lampTone} from '../era'
 import {dressTown, shopTexture, shutterTexture, signMarks, type Front, type Town} from './town'
 import {townRow} from './townTable'
 import {balloonColours} from './balloons'
+import {yellowBanned} from '@/lib/brand/yellowBan'
 import {scooterGeometry} from './scooter'
 import {CLUB_TOWN} from '@/lib/life/flowArtSpec'
 
@@ -198,9 +199,10 @@ export function dressDusk(x: DuskCtx): Dusk {
     // a scarf: short bars, alternating the club's two colours, hung on the line like a long knitted scarf
     const bar = keep(new THREE.BoxGeometry(1, 0.15, 0.03))
     const scarf = instanced(bar, keep(new THREE.MeshBasicMaterial({color: '#ffffff'})), spans.length * NS)
-    // never yellow (rule 8), whatever the club wears: a yellow kit's cloth is hung in its other colour and cream
+    // never yellow on Hapoel Tel Aviv's street (rule yellow-hapoel-only); another club's yellow cloth hangs as itself
+    const noYellow = yellowBanned(x.clubId ?? null)
     const yellowish = (h: string) => { const c = C(h), o = {h: 0, s: 0, l: 0}; c.getHSL(o, THREE.SRGBColorSpace); return o.s > 0.2 && o.h * 360 >= 36 && o.h * 360 <= 72 }
-    const cream = x.allowed(['#efe6da'])[0]!, cols0 = x.allowed([skin.p, skin.s]).filter(c => !yellowish(c)), cols = cols0.length ? cols0 : [cream, '#8a8f99']
+    const cream = x.allowed(['#efe6da'])[0]!, cols0 = x.allowed([skin.p, skin.s]).filter(c => !(noYellow && yellowish(c))), cols = cols0.length ? cols0 : [cream, '#8a8f99']
     let bi = 0, pi = 0, si = 0
     spans.forEach((z, k) => {
       const H = 11.2 + (k % 3) * 0.4
@@ -369,8 +371,8 @@ export function dressDusk(x: DuskCtx): Dusk {
     const awn = keep(stripes(sg[0]!)), want = [-24, -96, -168, -252]
     const words = [skin.strings.snack, skin.strings.kiosk, skin.strings.cafe, skin.strings.shop].filter((w): w is string => !!w)
     const glow: number[] = []; const bl = instanced(keep(new THREE.SphereGeometry(0.2, 10, 8)), std('#ffffff', {roughness: 0.55}), 4 * 6)
-    // the club's own colours only, never white under the amber glow, nothing that turns yellow in it (balloons.ts)
-    let bn = 0; const cols = balloonColours([skin.p, skin.s], x.allowed)
+    // the club's own colours only, never white under the amber glow; on Hapoel's street nothing that turns yellow in it (balloons.ts)
+    let bn = 0; const cols = balloonColours([skin.p, skin.s], x.allowed, x.clubId ?? null)
     want.forEach((zw, k) => {
       let z = zw; while (nearCross(z, 9) || Math.abs(z - (level.hood?.kiosk.z ?? 1e9)) < 5 || level.hood?.people.some(p => Math.abs(p.z - z) < 4 && Math.abs(p.x) > 8)) z -= 3
       const s = k % 2 ? 1 : -1, bx = s * 9.7, g = new THREE.Group(); g.position.set(bx, 0, z); g.rotation.y = s > 0 ? -Math.PI / 2 : Math.PI / 2; taken.push({x: bx, z, r: 2.2})

@@ -57,7 +57,8 @@ describe('the magazine is the house style (rule 91)',()=>{
   const css=read('app/magazine.css')
   for(const t of ['--mag-ink','--mag-paper','--mag-vermilion','--mag-navy','--mag-purple','--mag-green','--mag-orange','--mag-goal','--mag-shout'])expect(css).toContain(t)
   for(const f of ['shrikhand-latin-ext-400-normal','knewave-latin-ext-400-normal','ultra-latin-ext-400-normal','weekly-head-latin-ext','weekly-caps-latin-ext','weekly-body-latin-ext'])expect(existsSync(join(root,`public/fonts/${f}.woff2`)),f).toBe(true)
-  // the weekly's one highlighter ink lives on ONE line; every other hex in the house stylesheet is not yellow
+  // the weekly's one highlighter ink lives on ONE line; every other hex in the house stylesheet is not yellow — the hub may
+  // print yellow (rule yellow-hapoel-only), but only through this token, because the token is what Hapoel's pages re-point
   const yellowLine=css.split('\n').filter(l=>/--mag-yellow:\s*#/.test(l))
   expect(yellowLine).toHaveLength(1)
   for(const [,hex] of css.split('\n').filter(l=>!/--mag-yellow:\s*#/.test(l)).join('\n').matchAll(/#([0-9a-f]{6})\b/gi)){const n=parseInt(hex!,16);expect(isYellow((n>>16)&255,(n>>8)&255,n&255),`#${hex} is yellow`).toBe(false)}

@@ -15,12 +15,18 @@ describe('LIFE · Mostar\'s lanterns (QA 01.12.2026: pale yellow, orange and min
       expect(Math.max(...rgb(g))).toBeLessThanOrEqual(255)
     }
   })
-  it('no lantern colour is or reads yellow, lit or not, even when a club hands in its own yellow', () => {
+  it('on Hapoel Tel Aviv\'s street no lantern colour is or reads yellow, lit or not, even when a yellow is handed in (rule yellow-hapoel-only)', () => {
     for (const gain of [1.1, 2.2]) for (const list of [[...LANTERN_PAPER], ['#c9772e', '#f2c200', '#d2462e']]) {
-      const out = lanternColours(list, gain); expect(out.length).toBeGreaterThan(0)
+      const out = lanternColours(list, gain, 'hapoel-tel-aviv'); expect(out.length).toBeGreaterThan(0)
       for (const c of out) { const o = hueSat(rgb(c)); expect(isYellowHex(c), c).toBe(false); expect(o.h >= 38 && o.h <= 70 && o.s > 0.2, c).toBe(false) }
     }
     expect(LANTERN_PAPER).not.toContain('#c9772e')
+  })
+  it('on any other street the paper is lit as it is, a yellow one included', () => {
+    const list = ['#c9772e', '#f2c200', '#d2462e']
+    for (const id of ['aek-athens', 'zrinjski-mostar', null]) expect(lanternColours(list, 1.1, id)).toEqual(list.map(p => glowKeepHue(p, 1.1)))
+    // the bazaar's own paper is unchanged by the decision: nothing in it was being dropped
+    expect(lanternColours(LANTERN_PAPER, 2.2, 'zrinjski-mostar')).toEqual(lanternColours(LANTERN_PAPER, 2.2, 'hapoel-tel-aviv'))
   })
   it('hangs on its cord above a grown man\'s head, close to the wall, shaded from the waist to the caps', () => {
     const g = lanternGeometry(); g.computeBoundingBox(); const bb = g.boundingBox!

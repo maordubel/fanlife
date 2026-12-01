@@ -16,6 +16,7 @@ import * as THREE from 'three'
 import type {Level} from '@/lib/life/rush/level'
 import {DUSK, skyMaterial, type Block} from './dusk'
 import {facadeMetres, flowFits, flowPieces, flowSize, flowTown, flowUrl, loadFlowManifest, type FlowPiece} from './flowArt'
+import {yellowBanned} from '@/lib/brand/yellowBan'
 import {shopTexture, shutterTexture, type Front as TownFront} from './town'
 
 export type FlowCtx = {
@@ -83,8 +84,10 @@ export function dressFlow(x: FlowCtx): FlowDress {
   const group = new THREE.Group(); group.name = 'flow-art'; group.visible = false; scene.add(group)
   const urls: string[] = []
   let band: THREE.Mesh | null = null, dead = false
-  // a wall carrying a rival's colour is skipped; a plate or a skyline is judged on yellow only (its sky is always blue)
-  const fits = (p: FlowPiece) => flowFits(p, f => f === 'yellow' || (p.kind === 'facade' && x.banned(FAMILY_HEX[f])))
+  // a wall carrying a rival's colour is skipped; a plate or a skyline is judged on yellow only (its sky is always blue).
+  // Yellow is skipped on Hapoel Tel Aviv's street (rule yellow-hapoel-only) and wherever the club's own policy bans it
+  const noYellow = yellowBanned(x.clubId) || x.banned(FAMILY_HEX.yellow)
+  const fits = (p: FlowPiece) => flowFits(p, f => f === 'yellow' ? noYellow : p.kind === 'facade' && x.banned(FAMILY_HEX[f]))
   const town = flowTown(x.clubId, x.skinTown)
 
   /* ---- 1 · facades ---- */

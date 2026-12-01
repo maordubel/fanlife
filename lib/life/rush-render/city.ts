@@ -15,6 +15,7 @@ import * as THREE from 'three'
 import type {VoxelSkin} from '@/lib/life/universal/skin'
 import type {Level} from '@/lib/life/rush/level'
 import {signMarks} from './look/town'
+import {yellowBanned} from '@/lib/brand/yellowBan'
 import {LANTERN_HANG, LANTERN_PAPER, lanternColours, lanternGeometry} from './look/lanterns'
 
 export type Town = NonNullable<VoxelSkin['town']>
@@ -235,8 +236,8 @@ function bazaar(x: CityCtx, rnd: () => number, paint: Paint, std: Std, lit: Lit,
     }
   }
   // lanterns, rugs, copper plates
-  // lit paper that keeps its hue, never yellow, hung on a cord close to the wall over the doors (look/lanterns.ts)
-  const lanternCols = lanternColours(LANTERN_PAPER.map(c => paint(c, '#b9b1a3')), night ? 2.2 : 1.1)
+  // lit paper that keeps its hue (never yellow on Hapoel's street), hung on a cord close to the wall over the doors (look/lanterns.ts)
+  const lanternCols = lanternColours(LANTERN_PAPER.map(c => paint(c, '#b9b1a3')), night ? 2.2 : 1.1, x.clubId)
   const lantern = new THREE.InstancedMesh(keep(lanternGeometry()), keep(new THREE.MeshBasicMaterial({vertexColors: true, toneMapped: false})), bays.length * 4)
   let li = 0
   const rugGeo = keep(new THREE.PlaneGeometry(1.3, 1.9))
@@ -306,12 +307,13 @@ function rides(x: CityCtx, parked: {side: number; z: number; kind: 'vespa' | 'sc
 /**
  * The club's cloth across the street, high and sparse: small pennants in its two colours and cream on a line, a string
  * of bulbs beside them at night. Never a national flag (owner: Israeli identity stays low-key; no flags in pictures),
- * never a rival's colour and never yellow. At dusk the look rig hangs its own lights and cloth (look/dusk.ts).
+ * never a rival's colour, and never yellow on Hapoel Tel Aviv's street (rule yellow-hapoel-only). At dusk the look rig hangs its own lights and cloth (look/dusk.ts).
  */
 function bunting(x: CityCtx, rnd: () => number, paint: Paint) {
   const {scene, keep, level, night} = x
   const yellowish = (h: string) => { const o = {h: 0, s: 0, l: 0}; C(h).getHSL(o, THREE.SRGBColorSpace); return o.s > 0.2 && o.h * 360 >= 36 && o.h * 360 <= 72 }
-  const cloth = [x.skin.p, x.skin.s].map(c => paint(c, '#c9c2b4')).filter(c => !yellowish(c))
+  const noYellow = yellowBanned(x.clubId)
+  const cloth = [x.skin.p, x.skin.s].map(c => paint(c, '#c9c2b4')).filter(c => !(noYellow && yellowish(c)))
   const cols = [...(cloth.length ? cloth : ['#c9c2b4']), '#efe9de']
   const tex = keep(canvas(64, 64, (g, w, h) => { g.fillStyle = '#ffffff'; g.beginPath(); g.moveTo(0, 0); g.lineTo(w / 2, h); g.lineTo(w, 0); g.fill() }))
   const geo = keep(new THREE.PlaneGeometry(0.36, 0.5))
