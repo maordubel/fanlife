@@ -409,7 +409,7 @@ export function dressTown(x: TownCtx): Town {
 
   // street signs at every crossing: the plate's shape and enamel, never a word
   { const plate = keep(canvasTex(128, 48, g => { g.fillStyle = ok(row.plate.bg, '#2b3a52'); g.fillRect(0, 0, 128, 48); g.strokeStyle = row.plate.ink; g.lineWidth = 4; g.strokeRect(4, 4, 120, 40); signMarks(g, 128, 48, row.plate.ink, rnd) }))
-    const pole = inst(new THREE.CylinderGeometry(0.04, 0.05, 3.2, 6).translate(0, 1.6, 0), std('#55585e', {metalness: 0.5}), level.crossings.length * 2)
+    const pole = inst(new THREE.CylinderGeometry(0.04, 0.05, 3.2, 6).translate(0, 1.6, 0), std(ok(row.post, '#55585e'), {metalness: 0.5}), level.crossings.length * 2)
     const pl = inst(new THREE.PlaneGeometry(0.9, 0.34), keep(new THREE.MeshBasicMaterial({map: plate, color: C('#ffffff').multiplyScalar(0.75), side: THREE.DoubleSide})), level.crossings.length * 2)
     const round2 = inst(new THREE.CylinderGeometry(0.3, 0.3, 0.03, 18).rotateX(Math.PI / 2), keep(new THREE.MeshStandardMaterial({map: keep(canvasTex(64, 64, g => { g.fillStyle = '#f2f0ea'; g.beginPath(); g.arc(32, 32, 31, 0, 7); g.fill(); g.strokeStyle = ok('#b8322a', '#2b3a52'); g.lineWidth = 9; g.beginPath(); g.arc(32, 32, 26, 0, 7); g.stroke() })), roughness: 0.5})), level.crossings.length * 2)
     let k = 0; for (const c of level.crossings) for (const s of [-1, 1]) { const px = s * (half + 0.5), pz = c + s * 7.6; put(pole, k, px, 0.17, pz); put(pl, k, px, 3.1, pz, 0); put(round2, k, px, 2.4, pz, Math.PI / 2 * (1 + s)); k++ }
@@ -465,7 +465,14 @@ export function dressTown(x: TownCtx): Town {
   { const cat = painted([[new THREE.CapsuleGeometry(0.09, 0.26, 4, 8).rotateX(Math.PI / 2).translate(0, 0.16, 0), '#ffffff'], [new THREE.SphereGeometry(0.075, 8, 6).translate(0, 0.27, 0.2), '#ffffff'], [new THREE.ConeGeometry(0.025, 0.05, 4).translate(-0.04, 0.34, 0.2), '#ffffff'], [new THREE.ConeGeometry(0.025, 0.05, 4).translate(0.04, 0.34, 0.2), '#ffffff'],
       [new THREE.CylinderGeometry(0.018, 0.012, 0.3, 5).rotateX(-0.9).translate(0, 0.25, -0.28), '#ffffff'], ...[[-0.05, 0.1], [0.05, 0.1], [-0.05, -0.1], [0.05, -0.1]].map(([a, b]) => [new THREE.CylinderGeometry(0.018, 0.018, 0.12, 4).translate(a!, 0.06, b!), '#ffffff'] as [THREE.BufferGeometry, string])])
     const n = lite ? 5 : 8, cm = inst(cat, vc({roughness: 0.9}), n), cols = ['#2a2624', '#c08a5a', '#8a8580', '#e8e4dc', '#4a3a30', '#d8a878']
-    for (let i = 0; i < n; i++) { const s = i % 2 ? 1 : -1, z = zTop - 20 - rnd() * (zTop - goalZ - 60), px = s * (half + 0.6 + rnd() * 3.2); put(cm, i, px, 0.17, z, rnd() * 6); cm.setColorAt(i, C(cols[i % cols.length]!)) } cm.count = n }
+    // by the wall, off the line he walks; and shy: one he comes close to slinks off along the wall (QA 01.12.2026, Mostar:
+    // a dark cat right in front of a child's low lens filled the picture like a black capsule at head height)
+    const cats = Array.from({length: n}, (_, i) => { const s = i % 2 ? 1 : -1; return {x: s * (walk - 0.45 - rnd() * 0.5), z: zTop - 20 - rnd() * (zTop - goalZ - 60), ry: rnd() * 6} })
+    cats.forEach((c, i) => { put(cm, i, c.x, 0.17, c.z, c.ry); cm.setColorAt(i, C(cols[i % cols.length]!)) }); cm.count = n
+    ticks.push((_t, dt, sim) => { let moved = false
+      for (const [i, c] of cats.entries()) { const dz = c.z - sim.z, d = Math.hypot(c.x - sim.x, dz); if (d > 3.2) continue
+        const dir = dz >= 0 ? 1 : -1; c.z += dir * 3.2 * dt; c.ry = dir > 0 ? 0 : Math.PI; put(cm, i, c.x, 0.17, c.z, c.ry); moved = true }
+      if (moved) cm.instanceMatrix.needsUpdate = true }) }
   // pigeons: a flock pecking near the café or the kiosk; they lift when the boy comes near and settle again
   const flockAt = tables[1] ?? {x: -(walk - 2), z: zTop - 40}
   { const N = lite ? 10 : 16, bird = painted([[new THREE.SphereGeometry(0.1, 7, 5).scale(0.8, 0.7, 1.4).translate(0, 0.1, 0), '#ffffff'], [new THREE.SphereGeometry(0.055, 6, 4).translate(0, 0.18, 0.12), '#ffffff'], [fb(0.36, 0.01, 0.12, 0, 0.13, -0.02), '#ffffff']])

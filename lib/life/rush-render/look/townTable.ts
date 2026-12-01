@@ -49,6 +49,14 @@ export type TownRow = {
   /** the town's paper colours (old bills, the notice's paper) */
   paper: readonly string[]
   extras: readonly Extra[]
+  /** the procedural blocks' wall: which baked wall texture, the tint it is multiplied by, the window frames, the shutters (none: no shutters) */
+  facade: {tex: 'athens' | 'tel-aviv' | 'mostar' | 'hamburg' | 'glasgow'; tint: string; frames: string; shutters: readonly string[]}
+  /** the dusk rig's own kerb tree where the town plants none: a round lime, a tall plane, or nothing */
+  rigTree: 'round' | 'plane' | 'none'
+  /** posts and poles: grey or green-grey, never yellow */
+  post: string
+  /** the one big silhouette over the roofs at the street's ends (look/edge.ts, merged with the end blocks) */
+  landmark: 'crane' | 'minaret' | 'mosque' | 'minaretBell' | 'bell' | 'spire' | null
 }
 
 const GREYS = ['#c9c6bf', '#8a8f99', '#5f646c'] as const
@@ -68,74 +76,74 @@ const ISRAEL = (extra: Extra[]): Extra[] => [
 ]
 
 export const TOWN_TABLE: Readonly<Record<LifeTown, TownRow>> = {
-  ath: {town: 'ath', pavement: 'marble', trees: 'orange', treeStep: 15, balconies: 'poly', motos: 0.75, cables: 26, frontCables: true, trolley: true, cafes: 4, kiosk: 'periptero', grocery: false,
+  ath: {town: 'ath', facade: {tex: 'athens', tint: '#ffffff', frames: '#e4ddd0', shutters: ['#6a7a88', '#7a8aa8', '#a9856a', '#6e7b88', '#b5aea0']}, rigTree: 'round', post: '#55585e', landmark: null, pavement: 'marble', trees: 'orange', treeStep: 15, balconies: 'poly', motos: 0.75, cables: 26, frontCables: true, trolley: true, cafes: 4, kiosk: 'periptero', grocery: false,
     plate: {bg: '#1f4e8c', ink: '#eeeae0'}, end: null, paper: PAPER_SOUTH, extras: [
       {kind: 'fountain', n: 1, place: 'kerb', body: ['#e4e0d6', '#b9b4aa']},
       {kind: 'kafeneio', n: 2, place: 'wall', body: ['#6a4a34', '#d8d2c6']},
       {kind: 'fishCart', n: 1, place: 'kerb', body: ['#5c6e66', '#d8dadc', '#8a8f99']},
       {kind: 'crates', n: 2, place: 'wall', body: ['#7a5a3a', '#c8502e', '#7a9a3a']},
       ...PAPER(PAPER_SOUTH)]},
-  tlv: {town: 'tlv', pavement: 'slab', trees: 'ficus', treeStep: 19, balconies: 'bauhaus', motos: 0.4, cables: 12, frontCables: true, trolley: false, cafes: 4, kiosk: 'stall', grocery: true,
+  tlv: {town: 'tlv', facade: {tex: 'tel-aviv', tint: '#ffffff', frames: '#e4ddd0', shutters: ['#6a7a88', '#7a8aa8', '#a9856a', '#6e7b88', '#b5aea0']}, rigTree: 'round', post: '#55585e', landmark: null, pavement: 'slab', trees: 'ficus', treeStep: 19, balconies: 'bauhaus', motos: 0.4, cables: 12, frontCables: true, trolley: false, cafes: 4, kiosk: 'stall', grocery: true,
     plate: {bg: '#e9e6de', ink: '#2b3a52'}, end: 'sea', paper: PAPER_SOUTH, extras: ISRAEL([
       {kind: 'falafel', n: 1, place: 'wall', body: ['#8a7a68', '#c8502e', '#e8e2d4']},
       {kind: 'awningStall', n: 1, place: 'kerb', body: ['#8a8f99', '#b8c2c8', '#e8e2d4']}])},
-  hfa: {town: 'hfa', pavement: 'slab', trees: 'ficus', treeStep: 17, balconies: 'bauhaus', motos: 0.35, cables: 10, frontCables: true, trolley: false, cafes: 3, kiosk: 'stall', grocery: true,
+  hfa: {town: 'hfa', facade: {tex: 'tel-aviv', tint: '#f2efe8', frames: '#e4ddd0', shutters: ['#7a8aa8', '#6e7b88', '#b5aea0']}, rigTree: 'round', post: '#55585e', landmark: null, pavement: 'slab', trees: 'ficus', treeStep: 17, balconies: 'bauhaus', motos: 0.35, cables: 10, frontCables: true, trolley: false, cafes: 3, kiosk: 'stall', grocery: true,
     plate: {bg: '#e9e6de', ink: '#2b3a52'}, end: 'bay', paper: PAPER_SOUTH, extras: ISRAEL([
       {kind: 'falafel', n: 1, place: 'wall', body: ['#8a7a68', '#c8502e', '#e8e2d4']}])},
-  ptk: {town: 'ptk', pavement: 'slab', trees: 'ficus', treeStep: 17, balconies: 'bauhaus', motos: 0.35, cables: 10, frontCables: true, trolley: false, cafes: 3, kiosk: 'stall', grocery: true,
+  ptk: {town: 'ptk', facade: {tex: 'tel-aviv', tint: '#f2efe8', frames: '#e4ddd0', shutters: ['#7a8aa8', '#6e7b88', '#b5aea0']}, rigTree: 'round', post: '#55585e', landmark: null, pavement: 'slab', trees: 'ficus', treeStep: 17, balconies: 'bauhaus', motos: 0.35, cables: 10, frontCables: true, trolley: false, cafes: 3, kiosk: 'stall', grocery: true,
     plate: {bg: '#e9e6de', ink: '#2b3a52'}, end: null, paper: PAPER_SOUTH, extras: ISRAEL([
       {kind: 'crates', n: 3, place: 'wall', body: ['#7a5a3a', '#e07a2a', '#7a9a3a']},
       {kind: 'awningStall', n: 1, place: 'kerb', body: ['#8a8f99', '#b8c2c8', '#e8e2d4']}])},
-  mos: {town: 'mos', pavement: null, trees: null, treeStep: 0, balconies: null, motos: 0.2, cables: 8, frontCables: false, trolley: false, cafes: 3, kiosk: 'stall', grocery: false,
+  mos: {town: 'mos', facade: {tex: 'mostar', tint: '#e8e0d2', frames: '#6a4a34', shutters: ['#6a4a34', '#5a3e2c', '#7a5a42']}, rigTree: 'plane', post: '#3e4652', landmark: 'minaretBell', pavement: null, trees: null, treeStep: 0, balconies: null, motos: 0.2, cables: 8, frontCables: false, trolley: false, cafes: 3, kiosk: 'stall', grocery: false,
     plate: {bg: '#2b3a52', ink: '#eeeae0'}, end: null, paper: PAPER_SOUTH, extras: [
       {kind: 'coffeeStall', n: 1, place: 'wall', body: ['#6a4a34', '#b8743a', '#d8d2c6']},
       {kind: 'pump', n: 1, place: 'kerb', body: ['#3a3e46', '#8a8f99']},
       {kind: 'boxyCar', n: 2, place: 'side', from: 1970, to: 2010, body: ['#c9c6bf', '#5f646c', '#3a5e88']},
       ...PAPER(PAPER_SOUTH)]},
-  bgo: {town: 'bgo', pavement: null, trees: null, treeStep: 0, balconies: null, motos: 0.35, cables: 6, frontCables: false, trolley: false, cafes: 3, kiosk: 'stall', grocery: false,
+  bgo: {town: 'bgo', facade: {tex: 'mostar', tint: '#ead8cc', frames: '#e4ddd0', shutters: ['#5a6878', '#6a6e80']}, rigTree: 'round', post: '#4a4e54', landmark: 'bell', pavement: null, trees: null, treeStep: 0, balconies: null, motos: 0.35, cables: 6, frontCables: false, trolley: false, cafes: 3, kiosk: 'stall', grocery: false,
     plate: {bg: '#e9e6de', ink: '#2b3a52'}, end: null, paper: PAPER_SOUTH, extras: [
       {kind: 'kafeneio', n: 2, place: 'wall', body: ['#5a5650', '#d8d2c6']},
       {kind: 'awningStall', n: 1, place: 'kerb', body: ['#5f646c', '#b8c2c8', '#e8e2d4']},
       {kind: 'boxyCar', n: 2, place: 'side', from: 1960, to: 2000, body: ['#c9c6bf', '#9c3a2e', '#3a5e88']},
       ...PAPER(PAPER_SOUTH)]},
-  ist: {town: 'ist', pavement: null, trees: null, treeStep: 0, balconies: null, motos: 0.3, cables: 10, frontCables: false, trolley: false, cafes: 3, kiosk: 'stall', grocery: false,
+  ist: {town: 'ist', facade: {tex: 'athens', tint: '#ece6de', frames: '#f2f0ea', shutters: ['#7a5a48', '#6a4a3a']}, rigTree: 'plane', post: '#4a4e54', landmark: 'mosque', pavement: null, trees: null, treeStep: 0, balconies: null, motos: 0.3, cables: 10, frontCables: false, trolley: false, cafes: 3, kiosk: 'stall', grocery: false,
     plate: {bg: '#2b3a52', ink: '#eeeae0'}, end: 'sea', paper: PAPER_SOUTH, extras: [
       {kind: 'simit', n: 1, place: 'kerb', body: ['#d8d2c6', '#9a5a2e', '#3a5e88']},
       {kind: 'teaTray', n: 2, place: 'wall', body: ['#b8743a', '#c9d6d8', '#7a2e22']},
       {kind: 'minibus', n: 2, place: 'side', from: 1970, body: ['#c9c6bf', '#3a5e88']},
       ...PAPER(PAPER_SOUTH)]},
-  beg: {town: 'beg', pavement: null, trees: null, treeStep: 0, balconies: null, motos: 0.15, cables: 8, frontCables: false, trolley: true, cafes: 3, kiosk: 'stall', grocery: false,
+  beg: {town: 'beg', facade: {tex: 'glasgow', tint: '#c9c6c2', frames: '#d8d4cc', shutters: ['#6e7b88', '#8a8f99']}, rigTree: 'round', post: '#4a4e54', landmark: 'bell', pavement: null, trees: null, treeStep: 0, balconies: null, motos: 0.15, cables: 8, frontCables: false, trolley: true, cafes: 3, kiosk: 'stall', grocery: false,
     plate: {bg: '#2b3a52', ink: '#eeeae0'}, end: null, paper: PAPER_NORTH, extras: [
       {kind: 'shelter', n: 2, place: 'kerb', body: ['#5f646c', '#3a5e88', ...PAPER_NORTH]},
       {kind: 'boxyCar', n: 3, place: 'side', from: 1970, to: 2008, body: ['#c9c6bf', '#5f646c', '#9c3a2e']},
       {kind: 'paperRack', n: 1, place: 'kerb', body: ['#3a3e46', ...PAPER_NORTH]},
       ...PAPER(PAPER_NORTH)]},
-  gla: {town: 'gla', pavement: null, trees: null, treeStep: 0, balconies: null, motos: 0.08, cables: 4, frontCables: false, trolley: false, cafes: 2, kiosk: 'stall', grocery: false,
+  gla: {town: 'gla', facade: {tex: 'glasgow', tint: '#d99a86', frames: '#ece8de', shutters: []}, rigTree: 'none', post: '#3e4652', landmark: 'spire', pavement: null, trees: null, treeStep: 0, balconies: null, motos: 0.08, cables: 4, frontCables: false, trolley: false, cafes: 2, kiosk: 'stall', grocery: false,
     plate: {bg: '#2b3a52', ink: '#eeeae0'}, end: null, paper: PAPER_NORTH, extras: [
       {kind: 'chipHatch', n: 1, place: 'wall', body: ['#3a4a5e', '#c9d6d8', '#e8e2d4']},
       {kind: 'shelter', n: 2, place: 'kerb', body: ['#5f646c', '#2b3a52', ...PAPER_NORTH]},
       {kind: 'phone', n: 1, place: 'kerb', from: 1950, to: 2008, body: ['#8a8f99', '#c9d3da']},
       ...PAPER(PAPER_NORTH)]},
-  ham: {town: 'ham', pavement: null, trees: null, treeStep: 0, balconies: null, motos: 0.1, cables: 4, frontCables: false, trolley: false, cafes: 2, kiosk: 'stall', grocery: false,
+  ham: {town: 'ham', facade: {tex: 'hamburg', tint: '#a98478', frames: '#f2f0ea', shutters: []}, rigTree: 'round', post: '#3a3e46', landmark: 'crane', pavement: null, trees: null, treeStep: 0, balconies: null, motos: 0.1, cables: 4, frontCables: false, trolley: false, cafes: 2, kiosk: 'stall', grocery: false,
     plate: {bg: '#2b3a52', ink: '#eeeae0'}, end: null, paper: PAPER_NORTH, extras: [
       {kind: 'buedchen', n: 1, place: 'wall', body: ['#3a3e46', '#c9d6d8', '#6a7280']},
       {kind: 'bikeRack', n: 3, place: 'kerb', body: ['#5f646c', '#25282e']},
       {kind: 'shelter', n: 1, place: 'kerb', body: ['#5f646c', '#2b3a52', ...PAPER_NORTH]},
       ...PAPER(PAPER_NORTH)]},
-  cas: {town: 'cas', pavement: null, trees: null, treeStep: 0, balconies: null, motos: 0.3, cables: 8, frontCables: false, trolley: false, cafes: 3, kiosk: 'stall', grocery: false,
+  cas: {town: 'cas', facade: {tex: 'athens', tint: '#f6f3ec', frames: '#f2f0ea', shutters: ['#3a5e88', '#4a5a7a']}, rigTree: 'round', post: '#6a6e72', landmark: 'minaret', pavement: null, trees: 'ficus', treeStep: 21, balconies: null, motos: 0.3, cables: 8, frontCables: false, trolley: false, cafes: 3, kiosk: 'stall', grocery: false,
     plate: {bg: '#e9e6de', ink: '#2b3a52'}, end: null, paper: PAPER_SOUTH, extras: [
       {kind: 'teaTray', n: 2, place: 'wall', body: ['#b8743a', '#c9d6d8', '#5a7a5a']},
       {kind: 'produceCart', n: 1, place: 'kerb', body: ['#6a4a34', '#c8502e', '#7a9a3a']},
       {kind: 'awningStall', n: 1, place: 'kerb', body: ['#8a8f99', '#c9b9a6', '#e8e2d4']},
       ...PAPER(PAPER_SOUTH)]},
-  cai: {town: 'cai', pavement: null, trees: null, treeStep: 0, balconies: null, motos: 0.3, cables: 12, frontCables: true, trolley: false, cafes: 3, kiosk: 'stall', grocery: false,
+  cai: {town: 'cai', facade: {tex: 'athens', tint: '#eadfce', frames: '#e8e2d4', shutters: ['#6a7a88', '#6e7b88', '#7a5a48']}, rigTree: 'round', post: '#6a6e72', landmark: 'minaret', pavement: null, trees: 'ficus', treeStep: 21, balconies: null, motos: 0.3, cables: 12, frontCables: true, trolley: false, cafes: 3, kiosk: 'stall', grocery: false,
     plate: {bg: '#2b3a52', ink: '#eeeae0'}, end: null, paper: PAPER_SOUTH, extras: [
       {kind: 'teaTray', n: 2, place: 'wall', body: ['#b8743a', '#c9d6d8', '#7a2e22']},
       {kind: 'produceCart', n: 1, place: 'kerb', body: ['#6a4a34', '#c8502e', '#7a9a3a']},
       // the city's taxi in black and white (never a yellow body)
       {kind: 'cityTaxi', n: 2, place: 'side', from: 1960, body: ['#18191d', '#eeeae0']},
       ...PAPER(PAPER_SOUTH)]},
-  eur: {town: 'eur', pavement: null, trees: null, treeStep: 0, balconies: null, motos: 0.18, cables: 6, frontCables: false, trolley: false, cafes: 2, kiosk: 'stall', grocery: false,
+  eur: {town: 'eur', facade: {tex: 'glasgow', tint: '#ffffff', frames: '#e4ddd0', shutters: ['#6e7b88', '#7a8aa8']}, rigTree: 'round', post: '#55585e', landmark: 'spire', pavement: null, trees: null, treeStep: 0, balconies: null, motos: 0.18, cables: 6, frontCables: false, trolley: false, cafes: 2, kiosk: 'stall', grocery: false,
     plate: {bg: '#2b3a52', ink: '#eeeae0'}, end: null, paper: PAPER_NORTH, extras: [
       {kind: 'shelter', n: 2, place: 'kerb', body: ['#5f646c', '#2b3a52', ...PAPER_NORTH]},
       // a phone box in grey (a red one would be a club's colour)
