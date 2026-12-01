@@ -31,6 +31,8 @@ export type DaylightCtx = {
   bloom: {strength: number} | null
   /** re-light the environment map from the sky as it is now */
   bakeEnv: () => void
+  /** below this much wet the road is dry: no mirror at all (the phone's sunny hours, look round 1.12.2026) */
+  dryBelow?: number
 }
 export type Daylight = {
   /** put this minute of the day on the street (cheap; call every frame or on a change) */
@@ -43,6 +45,10 @@ export type Daylight = {
   /** the bloom this hour wants before the stage adds its own beats */
   readonly bloomBase: number
   readonly dark: boolean
+  /** the road is dry this hour: the stage holds the mirror's pass */
+  readonly dry: boolean
+  /** paint the hour again at the next `set` (a surface changed under it) */
+  again(): void
 }
 
 const GLASS = new THREE.Color('#1d2733'), PANEL = 0.4
@@ -77,7 +83,7 @@ export function createDaylight(x: DaylightCtx): Daylight {
     if (t.kind === 'glow') m.color!.copy(t.base).multiplyScalar(light.glow)
     else if (t.kind === 'lit') { const k = Math.min(1, light.lit); m.color!.copy(tmp.copy(t.day).lerp(t.base, k)); if (light.lit > 1) m.color!.multiplyScalar(light.lit) }
     else m.emissiveIntensity = t.k * light.lit
-    if (t.ground) { const g = m as unknown as THREE.MeshStandardMaterial, dry = Math.max(0, Math.min(1, 1 - light.wet)); g.roughness = t.ground.rough + (0.92 - t.ground.rough) * dry; g.metalness = t.ground.metal * (1 - dry); g.color.copy(t.ground.col).multiplyScalar(1 + dry * 1.6) }
+    if (t.ground) { const g = m as unknown as THREE.MeshStandardMaterial, dry = Math.max(0, Math.min(1, 1 - light.wet)); g.roughness = t.ground.rough + (0.92 - t.ground.rough) * dry; g.metalness = t.ground.metal * (1 - dry); const ud = (m as unknown as THREE.Material).userData, tn = ud.groundTint as readonly number[] | undefined; g.color.copy(t.ground.col).multiplyScalar((1 + dry * 1.6) * (ud.groundGain ?? 1)); if (tn) { g.color.r *= tn[0]!; g.color.g *= tn[1]!; g.color.b *= tn[2]! } }
     if (t.wall) m.color!.copy(t.wall).multiplyScalar(1 + (light.plate - 1) * 1.5 * (light.plate > 1 ? 1 : 0.6))
   }
   function scan() {
@@ -130,7 +136,8 @@ export function createDaylight(x: DaylightCtx): Daylight {
     x.lamps.forEach((l, i) => { l.intensity = lampBase[i]! * light.glow; l.visible = light.glow > 0.02 })
     x.fixed?.forEach((l, i) => { l.intensity = fixedBase[i]! * light.glow; l.visible = light.glow > 0.02 })
     if (x.gate) x.gate.intensity = gateBase * (0.2 + 0.8 * Math.min(1, light.lit))
-    x.wet.forEach((m, i) => { const b = wetBase[i]!; if (m.uniforms.uBase) m.uniforms.uBase.value = b.base * light.wet; if (m.uniforms.uPud) m.uniforms.uPud.value = b.pud * Math.min(1.05, 0.12 + 0.9 * light.wet); if (m.uniforms.uFog) m.uniforms.uFog.value = light.fogDensity })
+    const dry = light.wet < (x.dryBelow ?? -1)
+    x.wet.forEach((m, i) => { const b = wetBase[i]!; if (m.uniforms.uBase) m.uniforms.uBase.value = dry ? 0 : b.base * light.wet; if (m.uniforms.uPud) m.uniforms.uPud.value = dry ? 0 : b.pud * Math.min(1.05, 0.12 + 0.9 * light.wet); if (m.uniforms.uFog) m.uniforms.uFog.value = light.fogDensity })
     for (const e of list) paint(e.m, e.t)
     for (const p of plates) paintPlate(p)
     // what the sky lights changes slowly: the reflections are re-lit at most every twenty game minutes
@@ -138,5 +145,5 @@ export function createDaylight(x: DaylightCtx): Daylight {
   }
 
   scan()
-  return {set, scan, sun, get light() { return light }, get bloomBase() { return bloomBase }, get dark() { return light.lit > 0.5 }}
+  return {set, scan, sun, get light() { return light }, get bloomBase() { return bloomBase }, get dark() { return light.lit > 0.5 }, get dry() { return light.wet < (x.dryBelow ?? -1) }, again() { last = -1 }}
 }

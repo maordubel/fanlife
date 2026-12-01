@@ -10,10 +10,12 @@ import {useEffect, useState} from 'react'
 import css from './hood.module.css'
 import {Icon} from './Icons'
 import type {AlbumPage} from '@/lib/life/hood/album'
+import type {StickerWing} from '@/lib/life/hood/things'
+import {LifeSticker} from './LifeSticker'
 
 type W = (k: string, v?: Record<string, string>) => string
 
-export function AlbumScreen({w, pages, crest, fresh, where, onSeen, onClose}: {w: W; pages: AlbumPage[]; crest: string | null; /** stickers pasted since the album was last open: they go in with a press */ fresh: readonly string[]; /** where a sticker is to be had this week, a line each */ where: string[]; onSeen: () => void; onClose: () => void}) {
+export function AlbumScreen({w, pages, wing, crest, fresh, where, onSeen, onClose}: {w: W; pages: AlbumPage[]; /** THE ALBUM's wing: a pasted sticker wears its face */ wing?: StickerWing; crest: string | null; /** stickers pasted since the album was last open: they go in with a press */ fresh: readonly string[]; /** where a sticker is to be had this week, a line each */ where: string[]; onSeen: () => void; onClose: () => void}) {
   const nowIx = Math.max(0, pages.findIndex(p => p.now))
   // it opens on the page a new sticker went into, else on the season he is living
   const freshIx = fresh.length ? pages.findIndex(p => p.now && p.slots.some(s => fresh.includes(s.card.id))) : -1
@@ -55,7 +57,7 @@ export function AlbumScreen({w, pages, crest, fresh, where, onSeen, onClose}: {w
                 <span className={css.lgAlbumNo}>{w('hood.album.no', {n: String(s.no)})}</span>
                 {s.got ? (
                   <>
-                    <span className={css.lgAlbumFace}>{s.card.src ? <img src={s.card.src} alt="" loading="lazy" decoding="async" /> : s.card.kit ? <img src={s.card.kit} alt="" data-kit="true" loading="lazy" decoding="async" /> : page.kit ? <img src={page.kit.src} alt="" data-kit="true" loading="lazy" decoding="async" /> : null}</span>
+                    <span className={css.lgAlbumFace} data-face={wing ? 'album' : undefined}>{wing ? <LifeSticker card={s.card} wing={wing} /> : s.card.src ? <img src={s.card.src} alt="" loading="lazy" decoding="async" /> : s.card.kit ? <img src={s.card.kit} alt="" data-kit="true" loading="lazy" decoding="async" /> : page.kit ? <img src={page.kit.src} alt="" data-kit="true" loading="lazy" decoding="async" /> : null}</span>
                     <b>{s.card.name}</b><small>{w('hood.card.years', {from: String(s.card.from), to: String(s.card.to)})}</small>
                   </>
                 ) : (

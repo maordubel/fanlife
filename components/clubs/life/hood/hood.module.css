@@ -543,6 +543,10 @@
 .lgStickerCard { display: grid; gap: 3px; justify-items: center; text-align: center; }
 .lgStickerCard img, .lgStickerCard > span { inline-size: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 8px; border: 2px solid var(--lg-cream); background: var(--lg-navy-3); box-shadow: 0 6px 14px -8px color-mix(in srgb, var(--life-scene-black) 80%, transparent); }
 .lgStickerCard img[data-kit='true'] { object-fit: contain; padding: 6px; }
+/* THE ALBUM's own sticker face (LifeSticker → StickerFace): its shape, its print, its own edge (look round, 1.12.2026) */
+.lgStickerCard[data-face='album'] > span { aspect-ratio: 5 / 7; border: 0; background: transparent; border-radius: 0; box-shadow: none; }
+.lgFoundCard:has([data-life='sticker-face']) { aspect-ratio: 5 / 7; border: 0; background: transparent; overflow: visible; }
+.lgAlbumFace[data-face='album'] { aspect-ratio: 5 / 7; overflow: visible; }
 .lgStickerCard b { font-size: .6875rem; line-height: 1.15; font-weight: 600; }
 .lgStickerCard small { font-family: var(--lg-head); letter-spacing: .08em; font-size: .625rem; color: var(--lg-cream-dim); }
 /* a sticker found: the card turns up out of the street and settles beside its name */

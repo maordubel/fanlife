@@ -9,8 +9,11 @@
  * invented: a club with no kit on file shows no shirt, a year with no sticker gives the nearest man in time.
  */
 export type KitThing = {year: number; season: string; src: string}
-export type CardThing = {id: string; code: string; name: string; from: number; to: number; /** the pressed sticker, when one exists */ src: string | null; /** the shirt of his years */ kit: string | null}
-export type HoodThings = {crest: string | null; kits: KitThing[]; cards: CardThing[]; /** sourced questions of the club's own trivia bank, for the kiosk's slip (`slip.ts`) */ quiz?: import('./slip').QuizThing[]}
+export type CardThing = {id: string; code: string; name: string; from: number; to: number; /** the pressed sticker, when one exists (THE ALBUM's own address for it) */ src: string | null; /** the shirt of his years */ kit: string | null
+  /** THE ALBUM's era line for his page (empty for a man the album has no sticker of) */ era?: string}
+/** THE ALBUM's wing of the club: what its sticker face is printed in (name, colours, code), so a street sticker is the album's */
+export type StickerWing = import('@/lib/album/view').WingInfo
+export type HoodThings = {crest: string | null; kits: KitThing[]; cards: CardThing[]; wing?: StickerWing; /** sourced questions of the club's own trivia bank, for the kiosk's slip (`slip.ts`) */ quiz?: import('./slip').QuizThing[]}
 
 export const NO_THINGS: HoodThings = {crest: null, kits: [], cards: []}
 
