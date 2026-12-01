@@ -6,6 +6,8 @@ import {HoodDoor} from '@/components/clubs/life/hood/HoodDoor'
 import {rushView} from '@/lib/clubs/life/rush'
 import {LIFE_TIMELINE} from '@/lib/clubs/life/packs'
 import {storyLegs, storyNights} from '@/lib/life/hood/story/night'
+import {trackBorn} from '@/lib/life/hood/story/tracks'
+import {trackNights} from '@/lib/clubs/life/tracks'
 import {lifeThings} from '@/lib/clubs/life/things'
 import {markFor} from '@/lib/brand/logos'
 import {clubLife} from '@/lib/clubs/life/pack'
@@ -42,9 +44,11 @@ export default async function Page({params, searchParams}: {params: {slug: strin
   if (!pack.readiness.playable) notFound()
   // the nights the Fitter dated for this club's life, over the years its birth year puts them in
   const life = (LIFE_TIMELINE as Record<string, {birthYear?: number; chapterNights?: Record<string, string>} | undefined>)[id]
-  const birth = life?.birthYear
+  // a club's track sets the hero's birth year where the directors' book does (lib/life/hood/story/tracks)
+  const birth = trackBorn(id) ?? life?.birthYear
   const born = typeof birth === 'number' ? birth : null
-  const hoodNights = storyNights(rushView(club.data), born, undefined, life?.chapterNights)
+  // the Fitter's nights, and the nights the club's track stations stand on (lib/clubs/life/tracks.ts)
+  const hoodNights = {...storyNights(rushView(club.data), born, undefined, life?.chapterNights), ...trackNights(id)}
   return (
     <ClubSurface theme={club.data.theme} clubId={id} locale="en" tabbar={false}>
       <main id="main">
