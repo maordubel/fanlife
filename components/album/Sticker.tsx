@@ -1,6 +1,7 @@
 'use client'
 import type {CSSProperties} from 'react'
 import Link from 'next/link'
+import './sticker.css'
 import type {Slot,Variant,WingInfo} from '@/lib/album/view'
 
 /** THE ALBUM's sticker: its front (pressed image, or the drawn frame), the drawn figure, and its back */

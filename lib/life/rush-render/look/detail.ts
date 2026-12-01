@@ -25,7 +25,7 @@ const FAR = 1 << 1
 export function createDetail(scene: THREE.Scene, lite: boolean): Detail {
   const items: Item[] = [], seen = new WeakSet<THREE.Object3D>()
   // how far a thing of one metre's radius is drawn; bigger things proportionally farther
-  const REACH = lite ? 44 : 110, MIRROR = lite ? 10 : 30, SMALL = 2.6
+  const REACH = lite ? 44 : 110, MIRROR = lite ? 6 : 30, SMALL = 2.6
   const v = new THREE.Vector3(), sc = new THREE.Vector3(), eyeAt = new THREE.Vector3()
   let cursor = 0
   function scan() {

@@ -101,35 +101,7 @@
 .alb-pg[aria-current]{background:var(--mag-paper);color:var(--mag-ink);opacity:1}
 .alb-book + .alb-fine,.alb > .alb-fine{color:var(--mag-paper);opacity:.6}
 
-/* a sticker (owner notes 18.11.2026): calm club colour, faint dots, an ivory printed plate, the code (AEK–05), a thin
-   ink line; gold and silver keep the club's colours and add a metal edge, a stamp and a slow sheen — readable when still */
-.alb-stk{--ivory:var(--mag-paper);position:relative;display:block;inline-size:100%;block-size:100%;border-radius:.45rem;overflow:hidden;background:var(--ivory);
- padding:3%;box-shadow:0 1px 0 rgb(0 0 0 / .2),0 5px 12px rgb(0 0 0 / .22);container-type:inline-size}
-.alb-stk:has(.alb-stk-img){padding:0;background:transparent}
-.alb-stk-img{display:block;inline-size:100%;block-size:100%;object-fit:cover}
-.alb-stk-draw{position:absolute;inset:3%;display:grid;grid-template-rows:minmax(0,1fr) auto auto;gap:3.5cqi;padding:4cqi;border-radius:.2rem;background:var(--alb-c)}
-.alb-stk-win{position:relative;overflow:hidden;border:2px solid var(--mag-ink);background:radial-gradient(rgb(0 0 0 / .08) 1px,transparent 1.3px) 0 0/5px 5px,linear-gradient(transparent 62%,rgb(0 0 0 / .26)),radial-gradient(circle at 50% 36%,rgb(255 246 224 / .4),rgb(255 246 224 / .06) 55%,rgb(0 0 0 / .2)),var(--alb-c)}
-.alb-stk-fig{position:absolute;inset:0;inline-size:100%;block-size:100%}
-.alb-fig{filter:drop-shadow(5px 4px 0 rgb(0 0 0 / .28))}
-.alb-stk-fig path,.alb-stk-fig rect,.alb-stk-fig ellipse{stroke:var(--mag-ink);stroke-width:2.6;stroke-linejoin:round}
-.alb-stk-fig .shirt{fill:var(--ivory)}.alb-stk-fig .skin{fill:color-mix(in srgb,var(--mag-paper) 82%,var(--mag-salmon))}.alb-stk-fig .hair{fill:var(--mag-ink)}
-.alb-stk-logo{position:absolute;inset-block-start:5cqi;inset-inline-end:5cqi;inline-size:16cqi;aspect-ratio:1;border-radius:50%;border:1.5px solid var(--mag-ink);
- background:var(--ivory) url('/brand/fanlife/logo-192.png') center/86% no-repeat}
-.alb-stk-plate{display:grid;justify-items:center;padding:3cqi 5cqi 2.5cqi;border:2px solid var(--mag-ink);background:var(--ivory);color:var(--mag-ink);line-height:1;min-inline-size:0}
-.alb-stk-plate small{font-family:var(--mag-condensed);text-transform:uppercase;letter-spacing:.14em;font-size:5cqi;color:var(--mag-muted);max-inline-size:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.alb-stk-plate b{font-family:var(--mag-display);text-transform:uppercase;font-size:min(15cqi,calc(112cqi / var(--len,8)));letter-spacing:.01em;max-inline-size:100%;overflow:hidden;white-space:nowrap}
-.alb-stk-foot{display:flex;align-items:center;justify-content:space-between;gap:2cqi;min-inline-size:0}
-.alb-stk-foot i{flex:none;font-style:normal;padding:.5cqi 2.5cqi;background:var(--mag-ink);color:var(--ivory);font-family:var(--mag-display);font-size:6.2cqi;letter-spacing:.05em}
-.alb-stk-foot em{font-style:normal;font-family:var(--mag-condensed);font-weight:700;text-transform:uppercase;font-size:4.4cqi;letter-spacing:.04em;color:var(--alb-on);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-inline-size:0}
-.alb-stk[data-variant='gold']{--metal-d:color-mix(in srgb,var(--mag-orange) 55%,var(--mag-ink));--metal:color-mix(in srgb,var(--mag-orange) 70%,var(--mag-paper));--metal-l:color-mix(in srgb,var(--mag-orange) 25%,var(--mag-white))}
-.alb-stk[data-variant='silver']{--metal-d:color-mix(in srgb,var(--mag-muted) 80%,var(--mag-ink));--metal:color-mix(in srgb,var(--mag-muted) 45%,var(--mag-white));--metal-l:var(--mag-white)}
-.alb-stk[data-variant='gold'],.alb-stk[data-variant='silver']{background:linear-gradient(135deg,var(--metal-l),var(--metal) 35%,var(--metal-d) 55%,var(--metal) 75%,var(--metal-l));padding:3%}
-.alb-stk[data-variant='gold']::after,.alb-stk[data-variant='silver']::after{content:'';position:absolute;inset:0;pointer-events:none;
- background:linear-gradient(115deg,transparent 40%,rgb(255 255 255 / .28) 48%,transparent 56%) 0 0/250% 100%;animation:alb-foil 6s linear infinite}
-.alb-stk-tag{position:absolute;inset-block-end:30%;inset-inline-start:8%;display:grid;place-content:center;inline-size:22%;aspect-ratio:1;border-radius:50%;transform:rotate(-12deg);
- background:var(--metal);box-shadow:inset 0 0 0 2px var(--metal-d),inset 0 0 0 4px var(--metal-l);color:var(--mag-ink);text-align:center;line-height:1;
- font-family:var(--mag-condensed);font-weight:700;text-transform:uppercase;font-size:clamp(.4rem,2.4cqi,.7rem);letter-spacing:.08em}
-.alb-stk-tag b{font-family:var(--mag-display);font-weight:400;font-size:1.7em;letter-spacing:.04em}
+/* the sticker itself lives with its component (components/album/sticker.css): LIFE wears the same face */
 
 /* the back of a sticker: what the front leaves out, and the photo credit in a size you can read */
 .alb-flip{inline-size:min(72vw,17rem);aspect-ratio:5/7;animation:alb-flip .45s ease both}
