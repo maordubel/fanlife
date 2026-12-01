@@ -10,16 +10,16 @@ import { isAce, lit, swapList, wingView, type AceRow, type CatalogRow, type Pres
 const info = { id: 'club-a', code: 'CLA', name: 'Club A' } as unknown as Parameters<typeof wingView>[0]
 const catalog = [['club-a:1', 'club-a', 1, 1, 'p1', 'One'], ['club-a:2', 'club-a', 2, 1, 'p2', 'Two'], ['club-a:3', 'club-a', 3, 2, 'p3', 'Three']] as unknown as CatalogRow[]
 const face = { status: 'photo', frame: 'club', file: '/album/stickers/club-a/2.webp', portrait: 'card' } as unknown as Pressed
-const aceRows: AceRow[] = [{ id: 'club-a:101', club: 'club-a', slot: 101, base: 'club-a:2', name: 'Two', era: '1980s', person: 'p2' }, { id: 'club-a:102', club: 'club-a', slot: 102, base: 'club-a:3', name: 'Three', era: '1990s', person: 'p3' }]
+const aceRows: AceRow[] = [{ id: 'club-a:901', club: 'club-a', slot: 901, base: 'club-a:2', name: 'Two', era: '1980s', person: 'p2' }, { id: 'club-a:902', club: 'club-a', slot: 902, base: 'club-a:3', name: 'Three', era: '1990s', person: 'p3' }]
 
 describe('aces in the view', () => {
-  const w = wingView(info, catalog, [['club-a:1', 3, true, 'base'], ['club-a:2', 1, false, 'base'], ['club-a:101', 1, true, 'gold']], { 'club-a:2': face }, {}, {}, aceRows)
+  const w = wingView(info, catalog, [['club-a:1', 3, true, 'base'], ['club-a:2', 1, false, 'base'], ['club-a:901', 1, true, 'gold']], { 'club-a:2': face }, {}, {}, aceRows)
   it('an ace is a card IN the album, on the page of his own years — never counted in the page or the wing total', () => {
     expect(w.total).toBe(3)
-    expect(w.pages[0]!.slots.map((s) => s.id)).toEqual(['club-a:1', 'club-a:2', 'club-a:101'])
-    expect(w.pages[1]!.slots.map((s) => s.id)).toEqual(['club-a:3', 'club-a:102'])
+    expect(w.pages[0]!.slots.map((s) => s.id)).toEqual(['club-a:1', 'club-a:2', 'club-a:901'])
+    expect(w.pages[1]!.slots.map((s) => s.id)).toEqual(['club-a:3', 'club-a:902'])
     expect(w.pages.map((p) => p.size)).toEqual([2, 1])
-    expect(w.aces.map((a) => a.id)).toEqual(['club-a:101', 'club-a:102'])
+    expect(w.aces.map((a) => a.id)).toEqual(['club-a:901', 'club-a:902'])
   })
   it('a won ace is held and stuck, gold, and wears the face pressed for his regular sticker', () => {
     const [won, locked] = w.aces
@@ -28,8 +28,9 @@ describe('aces in the view', () => {
     expect(locked).toMatchObject({ have: false, stuck: false })
   })
   it('an ace id is told apart from a sticker id', () => {
-    expect(isAce('club-a:101')).toBe(true)
+    expect(isAce('club-a:901')).toBe(true)
     expect(isAce('club-a:36')).toBe(false)
+    expect(isAce('hapoel-tel-aviv:103')).toBe(false)
   })
   it('the filter lights the right slots and dims the rest', () => {
     const s = w.pages.flatMap((p) => p.slots).filter((x) => !x.ace)
@@ -52,7 +53,7 @@ describe('the aces file', () => {
       expect(rows.length).toBeGreaterThan(0)
       expect(rows.length).toBeLessThanOrEqual(3)
       for (const a of rows) {
-        expect(a.slot).toBeGreaterThan(100)
+        expect(a.slot).toBeGreaterThan(900)
         const base = wings[club]!.find((r) => `${club}:${r.slot}` === a.base)
         expect(base?.name).toBe(a.name)
         expect(base?.person_id).toBe(a.person_id)
@@ -66,10 +67,11 @@ describe('the aces file', () => {
       expect(pressed[a.base]?.portrait).not.toBe('painted')
     }
   })
-  it('the migration inserts exactly the aces of the file', () => {
+  it('the migrations insert exactly the aces of the file (inserted as 101+, renumbered 901+ by the page-7 migration)', () => {
     const ids = Object.entries(file.aces).flatMap(([club, rows]) => rows.map((r) => `${club}:${r.slot}`))
-    const inSql = [...sql.matchAll(/\('([a-z-]+:10\d)',/g)].map((m) => m[1])
+    const inSql = [...sql.matchAll(/\('([a-z-]+):(10\d)',/g)].map((m) => `${m[1]}:${Number(m[2]) + 800}`)
     expect(inSql.sort()).toEqual(ids.sort())
+    expect(readFileSync('supabase/migrations/20261201110000_worker_album_page_7.sql', 'utf8')).toContain("id = club || ':' || (slot + 800), slot = slot + 800")
   })
   it('every reason the database pays for has its words on the envelope', () => {
     const reasons = [...sql.matchAll(/\('([a-z0-9_]+)',\s*'(?:club|ace|envelope)',\s*'(?:day|week|month|ever)'/g)].map((m) => m[1]!)
@@ -88,5 +90,29 @@ describe('the next page', () => {
   it('hides itself on its own day — a page that has not arrived is never promised as already open', async () => {
     const { nextPageOf } = await import('@/lib/album/view')
     expect(nextPageOf(w, plan, '2026-12-15')).toBeNull()
+  })
+})
+
+describe('page 7', () => {
+  const seven = JSON.parse(readFileSync('content/manual/album-page-7.json', 'utf8')) as { opens: string; page: number; clubs: Record<string, { slot: number; name: string; person_id: string; file: string }[]> }
+  const wings = (edition as unknown as { wings: Record<string, { name: string; person_id: string }[]> }).wings
+  const sql7 = readFileSync('supabase/migrations/20261201110000_worker_album_page_7.sql', 'utf8')
+  it('six men a club, none already in the album, each keeping the number printed on him', () => {
+    for (const [club, rows] of Object.entries(seven.clubs)) {
+      expect(rows).toHaveLength(6)
+      const inAlbum = new Set(wings[club]!.map((r) => r.person_id))
+      for (const r of rows) {
+        expect(inAlbum.has(r.person_id)).toBe(false)
+        expect(r.slot).toBeGreaterThan(36)
+        expect(r.slot).toBeLessThan(900)
+        expect(r.file).toMatch(new RegExp(`^/album/roster/${club}/`))
+      }
+    }
+  })
+  it('the migration holds the same rows, waiting for their day', () => {
+    const ids = Object.entries(seven.clubs).flatMap(([club, rows]) => rows.map((r) => `${club}:${r.slot}`)).sort()
+    const inSql = [...sql7.matchAll(/\('([a-z-]+:\d+)','[a-z-]+',2,/g)].map((m) => m[1]).sort()
+    expect(inSql).toEqual(ids)
+    expect(sql7).toContain(`date '${seven.opens}'`)
   })
 })

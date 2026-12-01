@@ -1,7 +1,7 @@
 import type {Metadata} from 'next'
 import {notFound} from 'next/navigation'
 import {door} from '@/lib/features-server'
-import {ACES,CATALOG,ERAS,KITS,PRESSED,openWings,readHall,readMe,readStanding,signedIn,syncOpenWings} from '@/lib/album/server'
+import {ACES,CATALOG,ERAS,KITS,PRESSED,openToday,openWings,readHall,readMe,readStanding,signedIn,syncOpenWings} from '@/lib/album/server'
 import {AlbumClient} from '@/components/album/AlbumClient'
 import {Shell} from '@/components/master/Shell'
 import './album.css'
@@ -15,5 +15,5 @@ export default async function AlbumPage(){
  const [wings,inside]=await Promise.all([openWings(d.preview),signedIn(),syncOpenWings()])
  const ids=new Set(wings.map(w=>w.id))
  const [me,standing,hall]=await Promise.all([inside?readMe():null,inside?readStanding():null,readHall()])
- return <Shell locale="en"><AlbumClient wings={wings} catalog={CATALOG.filter(r=>ids.has(r[1]))} eras={ERAS} kits={KITS} aces={ACES.filter(a=>ids.has(a.club))} standing={standing?.ok?standing.data:null} hall={hall.ok?hall.data:null} pressed={PRESSED} me={me?.ok?me.data:null} signedIn={inside} profiles={d.features.profiles} error={me&&!me.ok?me.error:null}/></Shell>
+ return <Shell locale="en"><AlbumClient wings={wings} catalog={openToday(CATALOG).filter(r=>ids.has(r[1]))} eras={ERAS} kits={KITS} aces={ACES.filter(a=>ids.has(a.club))} standing={standing?.ok?standing.data:null} hall={hall.ok?hall.data:null} pressed={PRESSED} me={me?.ok?me.data:null} signedIn={inside} profiles={d.features.profiles} error={me&&!me.ok?me.error:null}/></Shell>
 }

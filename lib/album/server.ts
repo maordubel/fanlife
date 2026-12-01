@@ -3,6 +3,7 @@ import edition from '@/content/generated/album-edition-1.json'
 import ledger from '@/content/generated/album-stickers.json'
 import albumClubs from '@/content/generated/album-clubs.json'
 import acesFile from '@/content/manual/album-aces.json'
+import pageSeven from '@/content/manual/album-page-7.json'
 import {createClient} from '@/lib/supabase/server'
 import {readState} from '@/lib/master/store'
 import {evaluationMode} from '@/lib/master/mode'
@@ -19,15 +20,31 @@ import {pressMark} from './view'
  */
 const ED=edition as unknown as EditionFile
 const CLUBS=albumClubs as unknown as Record<string,{name:string;primary:string;on:string;initials:string;code:string}>
-export const PRESSED=(ledger as unknown as {stickers:Record<string,Pressed>}).stickers
+/**
+ * A page that opens on its date (01.12.2026, page 7): six more men a club from the stickers already pressed for every squad.
+ * Its rows join the catalog with their opening day; the page shows them from that day (`openToday`), the database switches
+ * them on at the same midnight (marketing:album-pages-open).
+ */
+type Scheduled={opens:string;page:number;era:string;clubs:Record<string,{slot:number;person_id:string;record_id:string;name:string;kit:string|null;file:string;rev?:string|null;source?:Pressed['source']}[]>}
+const LATER:Scheduled[]=[pageSeven as unknown as Scheduled]
+export const OPENS:Record<string,string>=Object.fromEntries(LATER.flatMap(p=>Object.entries(p.clubs).flatMap(([club,rows])=>rows.map(r=>[`${club}:${r.slot}`,p.opens]))))
+export const PRESSED:Record<string,Pressed>={...(ledger as unknown as {stickers:Record<string,Pressed>}).stickers,
+ ...Object.fromEntries(LATER.flatMap(p=>Object.entries(p.clubs).flatMap(([club,rows])=>rows.map(r=>[`${club}:${r.slot}`,{file:r.file,status:'photo',portrait:'card',source:r.source??null,rev:r.rev??undefined} as Pressed]))))}
+/** today in Athens, the album's day (YYYY-MM-DD) */
+export const athensToday=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Athens'}).format(new Date())
+/** the catalog rows a fan may see today: every edition row, and a scheduled page from its own day */
+export const openToday=(rows:readonly CatalogRow[],today=athensToday())=>rows.filter(r=>!OPENS[r[0]]||OPENS[r[0]]!<=today)
 /** the repository catalog (the database holds the same rows once album-sync has run) */
 export const CATALOG:CatalogRow[]=Object.entries(ED.wings).flatMap(([club,rows])=>rows.map(r=>[`${club}:${r.slot}`,club,r.slot,r.page,r.person_id,r.name] as CatalogRow))
+ .concat(LATER.flatMap(p=>Object.entries(p.clubs).flatMap(([club,rows])=>rows.map(r=>[`${club}:${r.slot}`,club,r.slot,p.page,r.person_id,r.name] as CatalogRow))))
 /** the measured club shirt each drawn figure wears (rule club-shirt-only) */
-export const KITS:Record<string,string>=Object.fromEntries(Object.entries(ED.wings).flatMap(([club,rows])=>rows.filter(r=>r.kit).map(r=>[`${club}:${r.slot}`,r.kit!])))
+export const KITS:Record<string,string>=Object.fromEntries([...Object.entries(ED.wings).flatMap(([club,rows])=>rows.filter(r=>r.kit).map(r=>[`${club}:${r.slot}`,r.kit!])),
+ ...LATER.flatMap(p=>Object.entries(p.clubs).flatMap(([club,rows])=>rows.filter(r=>r.kit).map(r=>[`${club}:${r.slot}`,r.kit!])))])
 /** the aces (content/manual/album-aces.json — the database holds the same rows as edition 90, ace = true) */
 export const ACES:AceRow[]=Object.entries((acesFile as unknown as {aces:Record<string,{slot:number;base:string;name:string;era:string;person_id:string}[]>}).aces)
  .flatMap(([club,rows])=>rows.map(r=>({id:`${club}:${r.slot}`,club,slot:r.slot,base:r.base,name:r.name,era:r.era,person:r.person_id})))
-export const ERAS:Record<string,string>=Object.fromEntries(Object.entries(ED.wings).flatMap(([club,rows])=>rows.map(r=>[`${club}:${r.slot}`,r.era])))
+export const ERAS:Record<string,string>=Object.fromEntries([...Object.entries(ED.wings).flatMap(([club,rows])=>rows.map(r=>[`${club}:${r.slot}`,r.era])),
+ ...LATER.flatMap(p=>Object.entries(p.clubs).flatMap(([club,rows])=>rows.map(r=>[`${club}:${r.slot}`,p.era])))])
 
 export async function openWings(owner:boolean):Promise<WingInfo[]>{
  const state=await readState().catch(()=>null),preview=evaluationMode()

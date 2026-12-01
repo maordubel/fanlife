@@ -22,7 +22,8 @@ export type AceRow={id:string;club:string;slot:number;base:string;name:string;er
 export type Standing={stuck:number;thisWeek:number;bestWeek:number;collectors:number;ahead:number|null;firsts:{club:string;page:number;place:number}[];race:{club:string;stuck:number}[];awards:{reason:AwardReason;at:string}[]}
 /** the album's public record (worker_album_hall): how many collectors hold each ace, and who finished each page first */
 export type Hall={aces:Record<string,number>;firsts:{club:string;page:number;place:number;who:string}[]}
-export const isAce=(id:string)=>Number(id.split(':')[1])>100
+/** aces are numbered 901+ (01.12.2026): a squad's own numbers run past 100 (HTA–103) */
+export const isAce=(id:string)=>Number(id.split(':')[1])>=900
 
 /** a short mark of what the press made (photo or drawn face): a new pressing gets a new address, so no cache keeps the old one */
 export function pressMark(p:Pressed):string{
@@ -38,7 +39,7 @@ export function wingView(info:WingInfo,catalog:readonly CatalogRow[],copies:read
  const slots:Slot[]=rows.map(([id,,slot,page,person,name])=>{const c=mine.get(id),p=pressed[id]
   return {id,slot,page,person,name,era:eras[id]??'',have:!!c&&c[1]>0,stuck:!!c?.[2],copies:c?.[1]??0,best:c?.[3]??'base',image:p?.file?`${p.file}?v=${pressMark(p)}`:null,credit:p?.status==='photo'&&p.portrait!=='card'&&p.source?.author?p.source:null,archive:p?.frame==='archive',painted:p?.portrait==='painted',card:p?.portrait==='card',fm:p?.portrait==='card'&&/Football Manager/.test(p?.source?.file??''),code:stickerCode(info.code,slot),kit:kits[id]??null,crossed:!!c?.[4]&&!!c?.[2]}})
  const aces:Slot[]=aceRows.filter(a=>a.club===info.id).sort((a,b)=>a.slot-b.slot).map(a=>{const c=mine.get(a.id),p=pressed[a.base],b=slots.find(x=>x.id===a.base)
-  return {id:a.id,slot:a.slot,page:b?.page??0,person:a.person,name:a.name,era:a.era,have:!!c&&c[1]>0,stuck:!!c&&c[1]>0,copies:c?.[1]??0,best:'gold',image:p?.file?`${p.file}?v=${pressMark(p)}`:null,credit:null,archive:false,painted:p?.portrait==='painted',card:p?.portrait==='card',code:`${info.code}\u2013A${a.slot-100}`,kit:b?.kit??kits[a.base]??null,ace:true}})
+  return {id:a.id,slot:a.slot,page:b?.page??0,person:a.person,name:a.name,era:a.era,have:!!c&&c[1]>0,stuck:!!c&&c[1]>0,copies:c?.[1]??0,best:'gold',image:p?.file?`${p.file}?v=${pressMark(p)}`:null,credit:null,archive:false,painted:p?.portrait==='painted',card:p?.portrait==='card',code:`${info.code}\u2013A${a.slot-900}`,kit:b?.kit??kits[a.base]??null,ace:true}})
 /* an ace is a card IN the album (owner, 01.12.2026): a gold frame on the page of his own years, after the page's stickers. The page's
   count and the wing's total stay the stickers' own — an ace is won, never collected toward a page */
  const pages=[...new Set(slots.map(s=>s.page))].sort((a,b)=>a-b).map(no=>{const s=slots.filter(x=>x.page===no);return {no,era:s[0]?.era??'',slots:[...s,...aces.filter(a=>a.page===no)],done:s.filter(x=>x.stuck).length,size:s.length}})
