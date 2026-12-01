@@ -53,7 +53,7 @@ import {dressBoards, type Boards} from './look/boards'
 import {dressEdge} from './look/edge'
 import {townOfClub} from '@/lib/life/hood/bills'
 import {kitCanvas} from '../hood/kitWear'
-import {ask as askStreet, glance, newBrain, type Body as StreetBody, type StreetCtx} from '../hood/streetBrain'
+import {ask as askStreet, glance, newBrain, shutterHalf, type Body as StreetBody, type StreetCtx} from '../hood/streetBrain'
 import {disposeFigure, HAIR, kitTexture, makeFigure, lookAt, makeHand, PANTS, pose, seedFigure, turnTo, SKIN_TONES, TOPS, type Cloth, type FigureData, type Gesture, type Mood} from './figure'
 
 export type Quality = 'high' | 'lite'
@@ -81,6 +81,8 @@ export type Stage = {
   setClock(minutes: number): void
   /** the club's own pictures pasted in the bill frames of his street (hood/boards.ts chooses them) */
   setBoards(urls: readonly string[], crest?: string | null): void
+  /** QA probe of the street's mood in picture: the kiosk shutter, the known people's last bodies (look: hood.ts, life.ts) */
+  street(): {shutter: boolean; bodies: Record<string, string>} | null
   /** QA probe of the street's paper (look/boards.ts `probe`) */
   bills(): {spots: number; drawn: number; filled: number; kinds: Record<'party' | 'hoarding' | 'post' | 'board' | 'kiosk', number>; first: {x: number; y: number; z: number; face: string; kind: string}[]} | null
   /** what the last second of frames cost, and what the governor made of it (the QA stand and the settings screen read it) */
@@ -1234,9 +1236,11 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
       })
     }
 
-    ambNow = lifeDress ? lifeDress.update(sim, view.hood?.amb ?? null, t, dt) : null
+    ambNow = lifeDress ? lifeDress.update(sim, view.hood?.amb ?? null, t, dt, view.hood?.street ?? null) : null
     const film = level.hood ? view.film ?? null : null
     talkFace = hoodDress ? hoodDress.update(sim, view, t, dt, talkDir, ambNow, child, hero, film ? new Set(film.cast.map(c => c.who)) : null) : null
+    // the morning after a loss he lived the kiosk's shutter is half down (streetBrain.ts, from the host's `street:mood`)
+    if (hoodDress) { const sc = view.hood?.street; hoodDress.shutter(!!sc && shutterHalf(sc)) }
     duskDress?.update(sim, t, dt, cam.position)
     flowDress?.update(cam.position)
     if (troupe) crowdExtras.forEach(f => { f.visible = false })
@@ -1728,5 +1732,5 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     })
     return [...rows.values()].sort((a, b) => byCalls ? b.n - a.n : b.tris - a.tris).slice(0, 40).map(r => ({...r, tris: Math.round(r.tris)}))
   }
-  return {render, resize, viewYaw, project, captionAt, setAge, setClock, setBoards: (urls, crest) => bills?.show(urls, crest), bills: () => bills?.probe() ?? null, stats, profile, dispose}
+  return {render, resize, viewYaw, project, captionAt, setAge, setClock, setBoards: (urls, crest) => bills?.show(urls, crest), bills: () => bills?.probe() ?? null, street: () => hoodDress ? {shutter: hoodDress.shut, bodies: lifeDress?.bodies() ?? {}} : null, stats, profile, dispose}
 }

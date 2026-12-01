@@ -8,7 +8,8 @@
 import * as THREE from 'three'
 import type {Level, Look} from '@/lib/life/rush/level'
 import {hoodAmbient, spotAt, stepAmbient, type AmbSpot, type AmbState} from '@/lib/life/hood/ambient'
-import {pose, turnTo, type FigureOptions, type Pose} from './figure'
+import {pose, turnTo, type FigureOptions, type Gesture, type Pose} from './figure'
+import {ask as askStreet, newBrain, type Body as StreetBody, type StreetCtx} from '@/lib/life/hood/streetBrain'
 import {isSkinned} from './human/human'
 
 export type LifeCtx = {
@@ -18,7 +19,9 @@ export type LifeCtx = {
 }
 export type LifeDress = {
   /** `amb` is the host's own state (it knows the player's presses); without one the street runs its own */
-  update(me: {x: number; z: number}, amb: AmbState | null, t: number, dt: number): AmbState
+  update(me: {x: number; z: number}, amb: AmbState | null, t: number, dt: number, /** who he is to the street now (streetBrain.ts): a known face answers it with the body */ street?: StreetCtx | null): AmbState
+  /** QA probe: the body each known person last gave him (spot id → nod, wave, turn, away…) */
+  bodies(): Record<string, string>
   /** where a spot's speaker's head is, for the caption */
   anchor(spot: string): {x: number; y: number; z: number} | null
 }
@@ -35,11 +38,21 @@ export function dressLife(x: LifeCtx): LifeDress {
   const far = lite ? 30 : 44
   type Fig = THREE.Group & {userData: {hy?: number}}
   const fig = (o: Partial<Look>, fo: FigureOptions = {}): Fig => { const f = x.lookFig(x.rlook({scarf: false, cap: false, ...o}), fo) as Fig; scene.add(f); return f }
-  /** the head goes to the boy when he is near, and the face is glad to see him */
+  // the street's brain for the people he knows: asked once as he comes within three metres, its body held a moment
+  const brain = newBrain(), react = new Map<string, {body: StreetBody; until: number}>(), asked = new Set<string>(), last: Record<string, string> = {}
+  let cur: AmbSpot | null = null, now = 0
+  const BODY: Partial<Record<StreetBody, {gesture?: Gesture; mood?: Pose['mood']; lookDown?: number; gaze?: boolean; still?: boolean}>> = {
+    nod: {gesture: 'nod', mood: 'warm'}, wave: {gesture: 'wave', mood: 'smile'}, turn: {mood: 'smile'}, sing: {gesture: 'cheer', mood: 'laugh'},
+    away: {mood: 'neutral', lookDown: 0.5, gaze: false, still: true}, look: {mood: 'warm'},
+  }
+  /** the head goes to the boy when he is near, and the face is glad to see him (or, the days after a loss, the eyes kept down) */
   const notice = (f: THREE.Object3D, me: {x: number; z: number}, near = 6.5, yaw = f.rotation.y, px = f.position.x, pz = f.position.z): Pose => {
     const d = Math.hypot(me.x - px, me.z - pz)
     if (d > near) return {}
-    return {lookY: clamp(ang(Math.atan2(me.x - px, me.z - pz) - yaw), -1.15, 1.15), gaze: true, mood: 'smile', lookDown: 0.12}
+    const rc = cur ? react.get(cur.id) : undefined, b = rc && now < rc.until ? BODY[rc.body] : undefined
+    const base: Pose = {lookY: clamp(ang(Math.atan2(me.x - px, me.z - pz) - yaw), -1.15, 1.15), gaze: true, mood: 'smile', lookDown: 0.12}
+    if (!b) return base
+    return {...base, ...(b.still ? {lookY: 0} : {}), ...(b.gesture ? {gesture: b.gesture} : {}), ...(b.mood ? {mood: b.mood} : {}), ...(b.lookDown !== undefined ? {lookDown: b.lookDown} : {}), ...(b.gaze !== undefined ? {gaze: b.gaze} : {})}
   }
   type Part = {s: AmbSpot; tick(me: {x: number; z: number}, a: AmbState, t: number, dt: number, p: {x: number; z: number}, d: number): void; show(v: boolean): void; head?: () => {x: number; y: number; z: number}}
   const parts: Part[] = []
@@ -158,14 +171,20 @@ export function dressLife(x: LifeCtx): LifeDress {
 
   let lastAmb: AmbState = own
   return {
-    update(me, amb, t, dt) {
+    bodies: () => ({...last}),
+    update(me, amb, t, dt, street) {
       const a = amb ?? own
+      now = t
       if (!amb && dt > 0) stepAmbient(own, me, false, dt)
       lastAmb = a
       for (const part of parts) {
         const s = a.spots.find(q => q.id === part.s.id) ?? part.s, p = spotAt(s, a.t), d = Math.hypot(p.x - me.x, p.z - me.z)
         const on = d < far; part.show(on)
+        if (street && d < 3 && !asked.has(s.id)) { asked.add(s.id); const r = askStreet(brain, street, {id: s.id, kind: s.kind, bond: 2}, a.t, {words: false}); if (r.body !== 'none') { react.set(s.id, {body: r.body, until: t + 2.4}); last[s.id] = r.body } }
+        else if (d > 5) asked.delete(s.id)
+        cur = s
         if (on) part.tick(me, a, t, dt, p, d)
+        cur = null
       }
       for (const w of wins) { const u = Math.sin(t * 0.21 + w.ph), in_ = Math.sin(t * 0.09 + w.ph * 1.7) > -0.3; w.fig.position.x = u * 0.5; w.fig.visible = in_; w.fig.scale.x = Math.cos(t * 0.21 + w.ph) > 0 ? 1 : -1; (w.pool.material as THREE.MeshBasicMaterial).opacity = (x.night ? 0.42 : 0.12) * (in_ ? 0.82 + Math.abs(u) * 0.18 : 1) }
       return a

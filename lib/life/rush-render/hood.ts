@@ -11,12 +11,16 @@ import type {AmbState} from '@/lib/life/hood/ambient'
 import {lookAt, pose, turnTo, type FigureData, type Gesture, type Mood} from './figure'
 import {humanPoint, isSkinned} from './human/human'
 import {dressEra} from './era'
-import {signMarks} from './look/town'
+import {shutterTexture, signMarks} from './look/town'
 
 /** a conversation as the picture plays it: who speaks, with what face and hands, and how long this line has been on */
 export type TalkDir = {who: string; mood?: Mood; gesture?: Gesture | null; you?: Mood; shot?: 'two' | 'close'; beat?: 'scarf' | null; speak: number; tt: number}
 export type HoodDress = {
   /** returns where the face of whoever is being talked to is (for the camera), or null */
+  /** the kiosk's roller shutter half down (the morning after a loss he lived: streetBrain.ts `shutterHalf`, read from `street:mood`) */
+  shutter(on: boolean): void
+  /** QA probe: is the shutter drawn down now */
+  readonly shut: boolean
   update(sim: Sim, view: {hood?: {job: 'idle' | 'active' | 'done'}}, t: number, dt: number, talk: TalkDir | null, amb: AmbState | null, child: boolean, hero?: THREE.Object3D, /** people a film is directing this frame (`View.film`): left alone here */ film?: ReadonlySet<string> | null): {x: number; y: number; z: number; fig?: THREE.Object3D} | null
 }
 export type HoodCtx = {
@@ -59,6 +63,13 @@ export function dressHood(x: HoodCtx): HoodDress {
     const sg = mesh(keep(new THREE.PlaneGeometry(2.6, 0.6)), keep(new THREE.MeshBasicMaterial({map: marks('#1b1e26', '#f3efe6'), toneMapped: false})), k.x + 0.95, 2.85, k.z); sg.rotation.y = Math.PI / 2
     if (night && !x.lite) { const l = new THREE.PointLight('#ffd6a8', 7.5, 8, 1.6) /* was 22: a lamp at head height burned the pavement and whatever stood under it white */; l.position.set(k.x + 1.8, 1.8, k.z); add(l); x.lights?.push(l) } }
 
+  /* the kiosk's roller shutter, drawn half down over the lit wares the morning after a loss he lived (one plane, hidden
+     until the street's mood asks for it: no draw on any other day) */
+  const shutterMesh = (() => { const k = hood.kiosk, ath = skin.town === 'ath'
+    const tex = keep(shutterTexture(rnd)), h = ath ? 0.92 : 0.82, top = ath ? 2.38 : 2.02
+    const m = mesh(keep(new THREE.PlaneGeometry(ath ? 2.3 : 2.5, h)), std('#ffffff', {map: tex, roughness: 0.6, metalness: 0.3}), k.x + (ath ? 0.995 : 0.955), top - h / 2, k.z)
+    m.rotation.y = Math.PI / 2; m.visible = false; m.name = 'kiosk-shutter'; return m })()
+
   /* the school gate: two piers, an arch with the word over it, railings along the wall */
   { const s = hood.school, zf = s.z + 0.2
     for (const dx of [-2.2, 2.2]) mesh(box, std('#8f8a80'), s.x + dx, 1.6, zf, 0.7, 3.2, 0.7)
@@ -94,6 +105,8 @@ export function dressHood(x: HoodCtx): HoodDress {
   void W
 
   return {
+    shutter(on) { shutterMesh.visible = on },
+    get shut() { return shutterMesh.visible },
     update(sim, view, t, dt, talk, amb, child, hero, film) {
       const job = view.hood?.job ?? 'idle'
       const j = hood.jobs[0]!
