@@ -1,6 +1,6 @@
 -- THE ALBUM 2 (01.12.2026): aces, awards and the quiet race. Stages 1–2 of the owner's approved plan; nothing here takes money.
 --
--- Aces: one or two legends per club (content/manual/album-aces.json), kept as edition 90 rows with `ace = true`. An ace is never
+-- Aces: two or three stars per club on real faces only (content/manual/album-aces.json), kept as edition 90 rows with `ace = true`. An ace is never
 --   drawn, never picked, never traded in or swapped: it is won (a page or a club made whole, a Manager title, a Rumble streak),
 --   and it goes straight onto the club's Aces page. Its rarity is the real count of collectors who hold it.
 -- Awards: every achievement on FAN LIFE that the database can see pays an envelope through ONE function, worker_album_award.
@@ -47,29 +47,34 @@ revoke all on public.worker_album_award, public.worker_album_first from anon, au
 -- ------------------------------------------------------------------ the aces (edition 90; page 20 is never drawn as a page)
 insert into public.worker_album_sticker (id, club, edition, slot, page, person_id, record_id, name, active, ace, updated_at) values
   ('hapoel-tel-aviv:101','hapoel-tel-aviv',90,101,20,'pl_5c50316169','p_d5b6d6ee0a','Moshe Sinai',true,true,now()),
-  ('hapoel-tel-aviv:102','hapoel-tel-aviv',90,102,20,'pl_1a26a15de9','p_9ee57e128a','Rifaat Turk',true,true,now()),
-  ('hapoel-petah-tikva:101','hapoel-petah-tikva',90,101,20,'pl_996662bd18','hapoel-petah-tikva:r26-nahum-stelmach','Nahum Stelmach',true,true,now()),
-  ('hapoel-petah-tikva:102','hapoel-petah-tikva',90,102,20,'pl_049c8292f7','hapoel-petah-tikva:wv-dc39928c71','Walid Badir',true,true,now()),
-  ('panathinaikos:101','panathinaikos',90,101,20,'pl_c75b58b946','panathinaikos:mimis-domazos','Mimis Domazos',true,true,now()),
-  ('panathinaikos:102','panathinaikos',90,102,20,'pl_7006205c21','panathinaikos:krzysztof-warzycha','Krzysztof Warzycha',true,true,now()),
-  ('aek-athens:101','aek-athens',90,101,20,'pl_2f0b1773bb','aek-athens:p-bc8a5032677b79','Mimis Papaioannou',true,true,now()),
+  ('hapoel-tel-aviv:102','hapoel-tel-aviv',90,102,20,'pl_24eed6093f','p_5f3ad834a6','Gidon Tish',true,true,now()),
+  ('hapoel-tel-aviv:103','hapoel-tel-aviv',90,103,20,'pl_a3a0da73ab','p_2cc60c0e20','Salim Toama',true,true,now()),
+  ('zrinjski-mostar:101','zrinjski-mostar',90,101,20,'pl_82edeeb6f1','zrinjski-mostar:nardin-mulahusejnovic','Nardin Mulahusejnović',true,true,now()),
+  ('zrinjski-mostar:102','zrinjski-mostar',90,102,20,'pl_806388380d','zrinjski-mostar:r26-ognjen-todorovic','Ognjen Todorović',true,true,now()),
+  ('hapoel-petah-tikva:101','hapoel-petah-tikva',90,101,20,'pl_b4008496c2','hapoel-petah-tikva:r26-rafi-cohen-gk','Rafi Cohen',true,true,now()),
+  ('hapoel-petah-tikva:102','hapoel-petah-tikva',90,102,20,'pl_610f51c917','hapoel-petah-tikva:r26-itzhak-vissoker','Yitzhak Vissoker',true,true,now()),
+  ('panathinaikos:101','panathinaikos',90,101,20,'pl_576c8c46f7','panathinaikos:giorgos-karagounis','Giorgos Karagounis',true,true,now()),
+  ('panathinaikos:102','panathinaikos',90,102,20,'pl_6e5d098fc2','panathinaikos:antonis-nikopolidis','Antonis Nikopolidis',true,true,now()),
+  ('aek-athens:101','aek-athens',90,101,20,'pl_f7544dce6a','aek-athens:p-46c0ff1549ef2d','Demis Nikolaidis',true,true,now()),
   ('aek-athens:102','aek-athens',90,102,20,'pl_90f19259eb','aek-athens:p-2cef59e24a5992','Thomas Mavros',true,true,now()),
-  ('celtic:101','celtic',90,101,20,'pl_6ed005ffba','celtic:p-bba452e5216b39','Billy McNeill',true,true,now()),
-  ('celtic:102','celtic',90,102,20,'pl_83542659d7','celtic:p-f9f9d9206e0593','Henrik Larsson',true,true,now()),
+  ('celtic:101','celtic',90,101,20,'pl_83542659d7','celtic:p-f9f9d9206e0593','Henrik Larsson',true,true,now()),
+  ('celtic:102','celtic',90,102,20,'pl_6ed005ffba','celtic:p-bba452e5216b39','Billy McNeill',true,true,now()),
   ('st-pauli:101','st-pauli',90,101,20,'pl_a79f368f04','st-pauli:wv-608e53af93','Holger Stanislawski',true,true,now()),
-  ('st-pauli:102','st-pauli',90,102,20,'pl_52afa7b955','st-pauli:wv-e25e4a2408','Volker Ippig',true,true,now()),
+  ('st-pauli:102','st-pauli',90,102,20,'pl_b947066947','st-pauli:wv-2b3aa662d5','Klaus Thomforde',true,true,now()),
   ('olympiacos:101','olympiacos',90,101,20,'pl_c18d42a8a9','olympiacos:r26-rivaldo','Rivaldo',true,true,now()),
-  ('olympiacos:102','olympiacos',90,102,20,'pl_b25f5a3533','olympiacos:wv-87748c4d97','Predrag Đorđević',true,true,now()),
-  ('raja-casablanca:101','raja-casablanca',90,101,20,'pl_2ddbb946d5','raja-casablanca:p-mg-436694741e14','Mustapha Chadli',true,true,now()),
-  ('wydad-casablanca:101','wydad-casablanca',90,101,20,'pl_ec1bd909aa','wydad-casablanca:p-mg-33be8eabf7ab','Ezzaki Badou',true,true,now()),
-  ('wydad-casablanca:102','wydad-casablanca',90,102,20,'pl_cc5771fdff','wydad-casablanca:p-mg-6b832f3d36a3','Hassan Nader',true,true,now()),
+  ('olympiacos:102','olympiacos',90,102,20,'pl_3cc7728e69','olympiacos:r26-djordjevic','Predrag Djordjevic',true,true,now()),
+  ('olympiacos:103','olympiacos',90,103,20,'pl_8d32903a41','olympiacos:r26-fortounis','Kostas Fortounis',true,true,now()),
+  ('raja-casablanca:101','raja-casablanca',90,101,20,'pl_a43e7fa427','raja-casablanca:p-mg-601e2994fe00','Said Ghandi',true,true,now()),
+  ('raja-casablanca:102','raja-casablanca',90,102,20,'pl_39610f6b33','raja-casablanca:p-mg-342be4ab1aab','Mustapha Khalif',true,true,now()),
+  ('wydad-casablanca:101','wydad-casablanca',90,101,20,'pl_0f90811cbe','wydad-casablanca:p-mg-c9e863a2577d','Aziz Bouderbala',true,true,now()),
+  ('wydad-casablanca:102','wydad-casablanca',90,102,20,'pl_61db26c62e','wydad-casablanca:p-mg-144a8cc17e08','Fadel Jilal',true,true,now()),
   ('al-ahly:101','al-ahly',90,101,20,'pl_0a079b5187','al-ahly:p-mg-ec5ebe2cf877','Mahmoud El Khatib',true,true,now()),
   ('al-ahly:102','al-ahly',90,102,20,'pl_d72b74fc7b','al-ahly:p-mg-60ac6c7935e8','Mohamed Aboutrika',true,true,now()),
+  ('al-ahly:103','al-ahly',90,103,20,'pl_4e256aaaa5','al-ahly:p-mg-cd8a94cb5f64','Hossam Hassan',true,true,now()),
   ('atalanta:101','atalanta',90,101,20,'pl_60638ade07','atalanta:p-u-9f452b2dfbe6a27c','Josip Iličić',true,true,now()),
-  ('atalanta:102','atalanta',90,102,20,'pl_8e09fc373b','atalanta:p-u-ba185866b12c345b','Alejandro Gómez',true,true,now()),
+  ('atalanta:102','atalanta',90,102,20,'pl_d79ab8015e','atalanta:p-u-a5d8cc4cc513d576','Duván Zapata',true,true,now()),
   ('maccabi-haifa:101','maccabi-haifa',90,101,20,'pl_e19a7efc5a','maccabi-haifa:p-u-b9e3924824fdf221','Yaniv Katan',true,true,now()),
-  ('maccabi-haifa:102','maccabi-haifa',90,102,20,'pl_408cd698f6','maccabi-haifa:p-u-9ef0aad3fd3ffa9f','Alon Harazi',true,true,now()),
-  ('zrinjski-mostar:101','zrinjski-mostar',90,101,20,'pl_d161b8fd6b','zrinjski-mostar:wv-355a736a20','Slaven Musa',true,true,now())
+  ('maccabi-haifa:102','maccabi-haifa',90,102,20,'pl_408cd698f6','maccabi-haifa:p-u-9ef0aad3fd3ffa9f','Alon Harazi',true,true,now())
 on conflict (id) do update set person_id = excluded.person_id, record_id = excluded.record_id, name = excluded.name,
   active = true, ace = true, updated_at = now();
 
@@ -301,28 +306,40 @@ drop trigger if exists worker_album_award_listing on public.worker_collector_ite
 create trigger worker_album_award_listing after insert or update of for_sale, for_trade on public.worker_collector_item
   for each row execute function public.worker_album_award_listing();
 
--- ------------------------------------------------------------------ award: five Royal Rumble wins in a row (one row per collector, so it never grows past them)
+-- ------------------------------------------------------------------ Royal Rumble results, recorded on the server (owner, 01.12.2026: "solve the recording of Rumble wins")
+-- One row per collector, so it never grows past them: played, won, the current run and the best run, and the keys of the last
+-- 300 matches he played. A match counts ONCE — the same solo deal (s:<seed>), lived deal (l:<seed>) or live room (r:<room>)
+-- submitted again is a replay and changes nothing, so a lost deal cannot be played again until it is won.
 create table if not exists public.worker_rumble_streak (
   user_id    uuid primary key,
+  played     integer not null default 0,
+  won        integer not null default 0,
   run        smallint not null default 0,
   best       smallint not null default 0,
+  recent     text[] not null default '{}',
   updated_at timestamptz not null default now()
 );
 alter table public.worker_rumble_streak enable row level security;
 revoke all on public.worker_rumble_streak from anon, authenticated;
 
-create or replace function public.worker_rumble_result(p_user uuid, p_won boolean)
+create or replace function public.worker_rumble_result(p_user uuid, p_key text, p_won boolean)
  returns jsonb language plpgsql security definer set search_path to 'public' as $function$
-declare v_run int; v_award jsonb;
+declare v_row public.worker_rumble_streak; v_award jsonb;
 begin
-  insert into public.worker_rumble_streak as r (user_id, run, best) values (p_user, case when p_won then 1 else 0 end, case when p_won then 1 else 0 end)
-  on conflict (user_id) do update set run = case when p_won then least(r.run + 1, 999) else 0 end,
-    best = greatest(r.best, case when p_won then least(r.run + 1, 999) else 0 end), updated_at = now()
-  returning run into v_run;
-  if p_won and v_run > 0 and v_run % 5 = 0 then
+  if p_key is null or p_key !~ '^[slr]:[0-9a-f-]{1,40}$' then return jsonb_build_object('ok', false, 'error', 'bad key'); end if;
+  insert into public.worker_rumble_streak (user_id) values (p_user) on conflict do nothing;
+  select * into v_row from public.worker_rumble_streak where user_id = p_user for update;
+  if p_key = any(v_row.recent) then return jsonb_build_object('ok', true, 'replay', true, 'run', v_row.run); end if;
+  update public.worker_rumble_streak set
+    played = played + 1, won = won + case when p_won then 1 else 0 end,
+    run = case when p_won then least(run + 1, 999) else 0 end,
+    best = greatest(best, case when p_won then least(run + 1, 999) else 0 end),
+    recent = (array[p_key] || recent)[1:300], updated_at = now()
+   where user_id = p_user returning * into v_row;
+  if p_won and v_row.run > 0 and v_row.run % 5 = 0 then
     v_award := public.worker_album_award(p_user, 'rumble_streak5', to_char(public.worker_album_today(), 'IYYY-IW'));
   end if;
-  return jsonb_build_object('ok', true, 'run', v_run, 'award', v_award);
+  return jsonb_build_object('ok', true, 'run', v_row.run, 'best', v_row.best, 'won', v_row.won, 'played', v_row.played, 'award', v_award);
 end $function$;
 
 -- ------------------------------------------------------------------ me: a reward envelope says what it was won for (rebuilt from the live definition)
@@ -345,7 +362,7 @@ end $function$;
 revoke all on function public.worker_album_award_rule(text), public.worker_album_award(uuid, text, text, text),
   public.worker_album_standing(), public.worker_album_hall() from public, anon, authenticated;
 grant execute on function public.worker_album_award(uuid, text, text, text) to service_role;
-revoke all on function public.worker_album_award_listing(), public.worker_rumble_result(uuid, boolean) from public, anon, authenticated;
-grant execute on function public.worker_rumble_result(uuid, boolean) to service_role;
+revoke all on function public.worker_album_award_listing(), public.worker_rumble_result(uuid, text, boolean) from public, anon, authenticated;
+grant execute on function public.worker_rumble_result(uuid, text, boolean) to service_role;
 grant execute on function public.worker_album_standing() to authenticated;
 grant execute on function public.worker_album_hall() to anon, authenticated;

@@ -11,7 +11,8 @@ import {Swaps,type SwapActions} from './Swaps'
 import {AcesShelf,AceFace} from './Aces'
 import {Race} from './Race'
 import copy from '@/messages/en.album.json'
-import {daysToPick,lit,spareFive,swapList,wingView,type AceRow,type CatalogRow,type Filter,type Hall,type Me,type Pressed,type Slot,type Standing,type Variant,type Wing,type WingInfo} from '@/lib/album/view'
+import nextPlan from '@/content/manual/album-next.json'
+import {daysToPick,lit,nextPageOf,spareFive,swapList,wingView,type AceRow,type CatalogRow,type Filter,type Hall,type Me,type Pressed,type Slot,type Standing,type Variant,type Wing,type WingInfo} from '@/lib/album/view'
 
 /**
  * THE ALBUM (18.11.2026). An eighties sticker album you can almost touch: ivory pages, a spine and staples, numbered
@@ -141,6 +142,8 @@ export function AlbumApp({wings,catalog,eras,kits,pressed,me:initial,signedIn,pr
   try{if(navigator.share){await navigator.share({title:copy.list.title,text});return}}catch{/* closed, or no share sheet: the clipboard below */}
   try{await navigator.clipboard.writeText(text);setNote(copy.list.copied)}catch{setErr(text)}}
  const pages=wing?.pages??[],spread=Math.floor(page/2)*2
+ const next=wing?nextPageOf(wing,nextPlan,me.today):null,opensOn=next?new Date(`${next.opens}T12:00:00Z`).toLocaleDateString('en-GB',{day:'numeric',month:'long',timeZone:'Europe/Athens'}):''
+ const say=(t:string,v:Record<string,string|number>)=>t.replace(/\{(\w+)\}/g,(_,k:string)=>String(v[k]??''))
  const loose=views.flatMap(v=>v.pages.flatMap(p=>p.slots.filter(s=>s.have&&!s.stuck).map(slot=>({slot,club:v.info.name}))))
  const base=Math.floor(page/step)*step
  const turn=(direction:number)=>turnTo(base+direction*step,page,pages.length-1)
@@ -207,10 +210,17 @@ export function AlbumApp({wings,catalog,eras,kits,pressed,me:initial,signedIn,pr
     {leaf&&step===2&&<div key={leaf.k} className="rk-leaf rk-leaf-spread" data-dir={leaf.dir} onAnimationEnd={()=>setLeaf(null)} aria-hidden="true" ref={node=>{if(node)node.inert=true}}>{pages[leaf.dir>0?Math.floor(leaf.from/2)*2+1:Math.floor(leaf.from/2)*2]&&<PageView p={pages[leaf.dir>0?Math.floor(leaf.from/2)*2+1:Math.floor(leaf.from/2)*2]!} w={wing.info} act={act} side={leaf.dir>0?'right':'left'}/>}</div>}</div>
    <nav className="alb-pager" aria-label="Pages">
     <button type="button" className="alb-btn ghost min-h-tap" disabled={page===0} onClick={()=>turn(-1)}>Back</button>
-    <span className="alb-pages">{pages.map((p,i)=><button key={p.no} type="button" className="alb-pg min-h-tap" aria-current={i===page||undefined} aria-label={`Page ${p.no}`} onClick={()=>turnTo(i,page,pages.length-1)}>{p.no}</button>)}</span>
+    <span className="alb-pages">{pages.map((p,i)=><button key={p.no} type="button" className="alb-pg min-h-tap" aria-current={i===page||undefined} aria-label={`Page ${p.no}`} onClick={()=>turnTo(i,page,pages.length-1)}>{p.no}</button>)}{next&&<span className="alb-pg alb-pg-soon" aria-label={say(copy.next.pill,{page:next.no,date:opensOn})}>{next.no}</span>}</span>
     <button type="button" className="alb-btn ghost min-h-tap" disabled={base+step>=pages.length} onClick={()=>turn(1)}>Next</button>
    </nav>
   </div>}
+  {!showSwaps&&wing&&!covered&&next&&<section className="alb-next" aria-label={say(copy.next.title,{page:next.no,date:opensOn})}>
+   <span className="alb-next-tape" aria-hidden="true"/>
+   <p className="alb-k">{copy.next.kicker}</p>
+   <h3>{say(copy.next.title,{page:next.no,date:opensOn})}</h3>
+   <p>{say(copy.next.lede,{n:next.stickers,club:wing.info.name})}</p>
+   <ol className="alb-next-frames" aria-hidden="true">{Array.from({length:Math.min(6,next.stickers)},(_,k)=><li key={k}><span>{String(k+1).padStart(2,'0')}</span></li>)}</ol>
+  </section>}
   {!showSwaps&&wing&&!covered&&<AcesShelf aces={wing.aces} w={wing.info} hall={hall} open={s=>setDetail(s)}/>}
   <details className="alb-rules"><summary className="min-h-tap">How collecting works</summary><ul>
    <li><b>One envelope a day</b> — two stickers from the whole album.</li>

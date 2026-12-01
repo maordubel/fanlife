@@ -66,3 +66,11 @@ export function swapList(wings:readonly Wing[]):{need:string[];spare:string[]}{
  const all=wings.flatMap(w=>w.pages.flatMap(p=>p.slots))
  return {need:all.filter(s=>!s.have).map(s=>s.code),spare:all.filter(s=>s.copies>1).map(s=>s.copies>2?`${s.code} \u00d7${s.copies-1}`:s.code)}
 }
+
+/** the page that opens next (content/manual/album-next.json): its number follows the club's last page, its date is the owner's */
+export type NextPage={no:number;opens:string;stickers:number}
+export function nextPageOf(w:Pick<Wing,'pages'|'info'>,plan:{default:{opens:string;stickers:number};clubs:Record<string,{opens:string;stickers:number}>},today:string):NextPage|null{
+ const p=plan.clubs[w.info.id]??plan.default
+ if(!p||!/^\d{4}-\d{2}-\d{2}$/.test(p.opens)||p.opens<=today)return null
+ return {no:(w.pages.at(-1)?.no??0)+1,opens:p.opens,stickers:p.stickers}
+}

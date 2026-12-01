@@ -65,5 +65,11 @@
   "made": {
     "page": "Page complete! An envelope is waiting on the table.",
     "club": "The whole club! An ace is waiting on the table."
+  },
+  "next": {
+    "kicker": "Coming soon",
+    "title": "Page {page} opens on {date}",
+    "lede": "{n} new {club} stickers join the album that day — every collector can find them in the packets.",
+    "pill": "Page {page}, opens {date}"
   }
 }

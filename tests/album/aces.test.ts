@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import aces from '@/content/manual/album-aces.json'
 import edition from '@/content/generated/album-edition-1.json'
 import copy from '@/messages/en.album.json'
+import ledger from '@/content/generated/album-stickers.json'
 import { isAce, lit, swapList, wingView, type AceRow, type CatalogRow, type Pressed } from '@/lib/album/view'
 
 /** THE ALBUM 2 (01.12.2026): aces, the page filter, the swap list — and the aces file and the migration saying the same thing */
@@ -56,6 +57,13 @@ describe('the aces file', () => {
       }
     }
   })
+  it('every ace wears a real face — a photograph or a card, never a painted one (owner, 01.12.2026)', () => {
+    const pressed = (ledger as unknown as { stickers: Record<string, { status: string; portrait?: string | null }> }).stickers
+    for (const rows of Object.values(file.aces)) for (const a of rows) {
+      expect(pressed[a.base]?.status).toBe('photo')
+      expect(pressed[a.base]?.portrait).not.toBe('painted')
+    }
+  })
   it('the migration inserts exactly the aces of the file', () => {
     const ids = Object.entries(file.aces).flatMap(([club, rows]) => rows.map((r) => `${club}:${r.slot}`))
     const inSql = [...sql.matchAll(/\('([a-z-]+:10\d)',/g)].map((m) => m[1])
@@ -65,5 +73,18 @@ describe('the aces file', () => {
     const reasons = [...sql.matchAll(/\('([a-z0-9_]+)',\s*'(?:club|ace|envelope)',\s*'(?:day|week|month|ever)'/g)].map((m) => m[1]!)
     expect(reasons.length).toBe(6)
     for (const r of reasons) expect((copy.why as Record<string, string>)[r]).toBeTruthy()
+  })
+})
+
+describe('the next page', () => {
+  const w = wingView(info, catalog, [], {}, {})
+  const plan = { default: { opens: '2026-12-15', stickers: 6 }, clubs: { 'club-b': { opens: '2027-01-10', stickers: 12 } } }
+  it('follows the club\'s last page, with its date and its count', async () => {
+    const { nextPageOf } = await import('@/lib/album/view')
+    expect(nextPageOf(w, plan, '2026-12-01')).toEqual({ no: 3, opens: '2026-12-15', stickers: 6 })
+  })
+  it('hides itself on its own day — a page that has not arrived is never promised as already open', async () => {
+    const { nextPageOf } = await import('@/lib/album/view')
+    expect(nextPageOf(w, plan, '2026-12-15')).toBeNull()
   })
 })

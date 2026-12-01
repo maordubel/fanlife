@@ -1,5 +1,5 @@
 {
- "note": "THE ALBUM's aces (01.12.2026): one or two legends per club, never sold, never drawn, never swapped. Won only (page/club complete, Manager title, Rumble streak). Draft list awaiting the owner's yes per club.",
+ "note": "THE ALBUM's aces (01.12.2026): the club's stars, on real faces only (a photograph or a Football Manager card — never a painted face). Never sold, drawn, picked or swapped; only won.",
  "aces": {
   "hapoel-tel-aviv": [
    {
@@ -12,57 +12,83 @@
    },
    {
     "slot": 102,
-    "base": "hapoel-tel-aviv:12",
-    "person_id": "pl_1a26a15de9",
-    "record_id": "p_9ee57e128a",
-    "name": "Rifaat Turk",
+    "base": "hapoel-tel-aviv:8",
+    "person_id": "pl_24eed6093f",
+    "record_id": "p_5f3ad834a6",
+    "name": "Gidon Tish",
     "era": "1950s–1970s"
+   },
+   {
+    "slot": 103,
+    "base": "hapoel-tel-aviv:24",
+    "person_id": "pl_a3a0da73ab",
+    "record_id": "p_2cc60c0e20",
+    "name": "Salim Toama",
+    "era": "1990s–2000s"
+   }
+  ],
+  "zrinjski-mostar": [
+   {
+    "slot": 101,
+    "base": "zrinjski-mostar:26",
+    "person_id": "pl_82edeeb6f1",
+    "record_id": "zrinjski-mostar:nardin-mulahusejnovic",
+    "name": "Nardin Mulahusejnović",
+    "era": "2010s–2020s"
+   },
+   {
+    "slot": 102,
+    "base": "zrinjski-mostar:21",
+    "person_id": "pl_806388380d",
+    "record_id": "zrinjski-mostar:r26-ognjen-todorovic",
+    "name": "Ognjen Todorović",
+    "era": "The 2010s"
    }
   ],
   "hapoel-petah-tikva": [
    {
     "slot": 101,
-    "base": "hapoel-petah-tikva:2",
-    "person_id": "pl_996662bd18",
-    "record_id": "hapoel-petah-tikva:r26-nahum-stelmach",
-    "name": "Nahum Stelmach",
-    "era": "1940s–1970s"
+    "base": "hapoel-petah-tikva:12",
+    "person_id": "pl_b4008496c2",
+    "record_id": "hapoel-petah-tikva:r26-rafi-cohen-gk",
+    "name": "Rafi Cohen",
+    "era": "1970s–1990s"
    },
    {
     "slot": 102,
-    "base": "hapoel-petah-tikva:9",
-    "person_id": "pl_049c8292f7",
-    "record_id": "hapoel-petah-tikva:wv-dc39928c71",
-    "name": "Walid Badir",
-    "era": "1970s–1990s"
+    "base": "hapoel-petah-tikva:6",
+    "person_id": "pl_610f51c917",
+    "record_id": "hapoel-petah-tikva:r26-itzhak-vissoker",
+    "name": "Yitzhak Vissoker",
+    "era": "1940s–1970s"
    }
   ],
   "panathinaikos": [
    {
     "slot": 101,
-    "base": "panathinaikos:4",
-    "person_id": "pl_c75b58b946",
-    "record_id": "panathinaikos:mimis-domazos",
-    "name": "Mimis Domazos",
-    "era": "1910s–1970s"
+    "base": "panathinaikos:22",
+    "person_id": "pl_576c8c46f7",
+    "record_id": "panathinaikos:giorgos-karagounis",
+    "name": "Giorgos Karagounis",
+    "era": "1990s–2010s"
    },
    {
     "slot": 102,
-    "base": "panathinaikos:18",
-    "person_id": "pl_7006205c21",
-    "record_id": "panathinaikos:krzysztof-warzycha",
-    "name": "Krzysztof Warzycha",
+    "base": "panathinaikos:17",
+    "person_id": "pl_6e5d098fc2",
+    "record_id": "panathinaikos:antonis-nikopolidis",
+    "name": "Antonis Nikopolidis",
     "era": "1980s–1990s"
    }
   ],
   "aek-athens": [
    {
     "slot": 101,
-    "base": "aek-athens:16",
-    "person_id": "pl_2f0b1773bb",
-    "record_id": "aek-athens:p-bc8a5032677b79",
-    "name": "Mimis Papaioannou",
-    "era": "1960s–1970s"
+    "base": "aek-athens:27",
+    "person_id": "pl_f7544dce6a",
+    "record_id": "aek-athens:p-46c0ff1549ef2d",
+    "name": "Demis Nikolaidis",
+    "era": "1980s–2000s"
    },
    {
     "slot": 102,
@@ -76,19 +102,19 @@
   "celtic": [
    {
     "slot": 101,
-    "base": "celtic:17",
-    "person_id": "pl_6ed005ffba",
-    "record_id": "celtic:p-bba452e5216b39",
-    "name": "Billy McNeill",
-    "era": "1950s–1960s"
-   },
-   {
-    "slot": 102,
     "base": "celtic:29",
     "person_id": "pl_83542659d7",
     "record_id": "celtic:p-f9f9d9206e0593",
     "name": "Henrik Larsson",
     "era": "1980s–2000s"
+   },
+   {
+    "slot": 102,
+    "base": "celtic:17",
+    "person_id": "pl_6ed005ffba",
+    "record_id": "celtic:p-bba452e5216b39",
+    "name": "Billy McNeill",
+    "era": "1950s–1960s"
    }
   ],
   "st-pauli": [
@@ -102,10 +128,10 @@
    },
    {
     "slot": 102,
-    "base": "st-pauli:7",
-    "person_id": "pl_52afa7b955",
-    "record_id": "st-pauli:wv-e25e4a2408",
-    "name": "Volker Ippig",
+    "base": "st-pauli:10",
+    "person_id": "pl_b947066947",
+    "record_id": "st-pauli:wv-2b3aa662d5",
+    "name": "Klaus Thomforde",
     "era": "1980s–1990s"
    }
   ],
@@ -120,39 +146,55 @@
    },
    {
     "slot": 102,
-    "base": "olympiacos:23",
-    "person_id": "pl_b25f5a3533",
-    "record_id": "olympiacos:wv-87748c4d97",
-    "name": "Predrag Đorđević",
-    "era": "1990s–2000s"
+    "base": "olympiacos:28",
+    "person_id": "pl_3cc7728e69",
+    "record_id": "olympiacos:r26-djordjevic",
+    "name": "Predrag Djordjevic",
+    "era": "2000s–2010s"
+   },
+   {
+    "slot": 103,
+    "base": "olympiacos:30",
+    "person_id": "pl_8d32903a41",
+    "record_id": "olympiacos:r26-fortounis",
+    "name": "Kostas Fortounis",
+    "era": "2000s–2010s"
    }
   ],
   "raja-casablanca": [
    {
     "slot": 101,
-    "base": "raja-casablanca:27",
-    "person_id": "pl_2ddbb946d5",
-    "record_id": "raja-casablanca:p-mg-436694741e14",
-    "name": "Mustapha Chadli",
-    "era": "1990s–2000s"
+    "base": "raja-casablanca:10",
+    "person_id": "pl_a43e7fa427",
+    "record_id": "raja-casablanca:p-mg-601e2994fe00",
+    "name": "Said Ghandi",
+    "era": "1960s–1970s"
+   },
+   {
+    "slot": 102,
+    "base": "raja-casablanca:23",
+    "person_id": "pl_39610f6b33",
+    "record_id": "raja-casablanca:p-mg-342be4ab1aab",
+    "name": "Mustapha Khalif",
+    "era": "1980s–1990s"
    }
   ],
   "wydad-casablanca": [
    {
     "slot": 101,
-    "base": "wydad-casablanca:5",
-    "person_id": "pl_ec1bd909aa",
-    "record_id": "wydad-casablanca:p-mg-33be8eabf7ab",
-    "name": "Ezzaki Badou",
-    "era": "1940s–1980s"
+    "base": "wydad-casablanca:7",
+    "person_id": "pl_0f90811cbe",
+    "record_id": "wydad-casablanca:p-mg-c9e863a2577d",
+    "name": "Aziz Bouderbala",
+    "era": "1980s–2000s"
    },
    {
     "slot": 102,
-    "base": "wydad-casablanca:6",
-    "person_id": "pl_cc5771fdff",
-    "record_id": "wydad-casablanca:p-mg-6b832f3d36a3",
-    "name": "Hassan Nader",
-    "era": "1940s–1980s"
+    "base": "wydad-casablanca:9",
+    "person_id": "pl_61db26c62e",
+    "record_id": "wydad-casablanca:p-mg-144a8cc17e08",
+    "name": "Fadel Jilal",
+    "era": "1980s–2000s"
    }
   ],
   "al-ahly": [
@@ -171,6 +213,14 @@
     "record_id": "al-ahly:p-mg-60ac6c7935e8",
     "name": "Mohamed Aboutrika",
     "era": "2000s–2010s"
+   },
+   {
+    "slot": 103,
+    "base": "al-ahly:10",
+    "person_id": "pl_4e256aaaa5",
+    "record_id": "al-ahly:p-mg-cd8a94cb5f64",
+    "name": "Hossam Hassan",
+    "era": "1970s–1990s"
    }
   ],
   "atalanta": [
@@ -184,10 +234,10 @@
    },
    {
     "slot": 102,
-    "base": "atalanta:13",
-    "person_id": "pl_8e09fc373b",
-    "record_id": "atalanta:p-u-ba185866b12c345b",
-    "name": "Alejandro Gómez",
+    "base": "atalanta:17",
+    "person_id": "pl_d79ab8015e",
+    "record_id": "atalanta:p-u-a5d8cc4cc513d576",
+    "name": "Duván Zapata",
     "era": "2010s–2020s"
    }
   ],
@@ -207,16 +257,6 @@
     "record_id": "maccabi-haifa:p-u-9ef0aad3fd3ffa9f",
     "name": "Alon Harazi",
     "era": "The 2000s"
-   }
-  ],
-  "zrinjski-mostar": [
-   {
-    "slot": 101,
-    "base": "zrinjski-mostar:1",
-    "person_id": "pl_d161b8fd6b",
-    "record_id": "zrinjski-mostar:wv-355a736a20",
-    "name": "Slaven Musa",
-    "era": "1990s–2000s"
    }
   ]
  }

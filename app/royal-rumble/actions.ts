@@ -33,7 +33,7 @@ export async function submitRoyalRumble(
   const cut = window && typeof window.before === 'number' && Number.isFinite(window.before) ? { before: Math.round(window.before) } : undefined
   const result = playRoyalRumble(seed, picks, cut)
   // THE ALBUM (01.12.2026): the result decided here joins the fan's run; every fifth win in a row pays a club envelope (once a week)
-  if (result) await rumbleResult(result.winner === 'us')
+  if (result) await rumbleResult(`s:${(seed >>> 0).toString(16)}`, result.winner === 'us')
   return result
 }
 
@@ -79,6 +79,6 @@ export async function submitLivedRumble(seed: number, selection: RoyalRumbleSele
   const window = livedRumbleWindow(cleanChapters(chapters))
   if (!picks || !window || !Number.isFinite(seed)) return null
   const result = playRoyalRumble(seed >>> 0, picks, window)
-  if (result) await rumbleResult(result.winner === 'us')
+  if (result) await rumbleResult(`l:${(seed >>> 0).toString(16)}`, result.winner === 'us')
   return result
 }

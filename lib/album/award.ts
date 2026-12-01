@@ -22,8 +22,13 @@ export async function albumAward(reason:AwardReason,ref:string,club?:string|null
  try{await serviceRpc('worker_album_award',{p_user:user,p_reason:reason,p_ref:ref.slice(0,120),p_club:club??null})}catch{/* nothing waits on the album */}
 }
 
-/** one Royal Rumble result for the signed-in fan: the database keeps his run and pays an envelope on every fifth win in a row */
-export async function rumbleResult(won:boolean):Promise<void>{
+/**
+ * one Royal Rumble result for the signed-in fan, decided on this server. `key` names the match — `s:<seed>` a solo deal,
+ * `l:<seed>` a lived deal, `r:<room>` a live room — and the database counts each match once (a replay changes nothing), keeps
+ * his played/won/run/best and pays a club envelope on every fifth win in a row
+ */
+export type RumbleKey=`s:${string}`|`l:${string}`|`r:${string}`
+export async function rumbleResult(key:RumbleKey,won:boolean):Promise<void>{
  const user=await signedInUser();if(!user)return
- try{await serviceRpc('worker_rumble_result',{p_user:user,p_won:won})}catch{/* the match is already played; the run is a bonus */}
+ try{await serviceRpc('worker_rumble_result',{p_user:user,p_key:key,p_won:won})}catch{/* the match is already played; the record is a bonus */}
 }
