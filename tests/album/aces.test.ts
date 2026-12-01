@@ -1,0 +1,69 @@
+import { readFileSync } from 'node:fs'
+import { describe, expect, it } from 'vitest'
+import aces from '@/content/manual/album-aces.json'
+import edition from '@/content/generated/album-edition-1.json'
+import copy from '@/messages/en.album.json'
+import { isAce, lit, swapList, wingView, type AceRow, type CatalogRow, type Pressed } from '@/lib/album/view'
+
+/** THE ALBUM 2 (01.12.2026): aces, the page filter, the swap list — and the aces file and the migration saying the same thing */
+const info = { id: 'club-a', code: 'CLA', name: 'Club A' } as unknown as Parameters<typeof wingView>[0]
+const catalog = [['club-a:1', 'club-a', 1, 1, 'p1', 'One'], ['club-a:2', 'club-a', 2, 1, 'p2', 'Two'], ['club-a:3', 'club-a', 3, 2, 'p3', 'Three']] as unknown as CatalogRow[]
+const face = { status: 'photo', frame: 'club', file: '/album/stickers/club-a/2.webp', portrait: 'card' } as unknown as Pressed
+const aceRows: AceRow[] = [{ id: 'club-a:101', club: 'club-a', slot: 101, base: 'club-a:2', name: 'Two', era: '1980s', person: 'p2' }, { id: 'club-a:102', club: 'club-a', slot: 102, base: 'club-a:3', name: 'Three', era: '1990s', person: 'p3' }]
+
+describe('aces in the view', () => {
+  const w = wingView(info, catalog, [['club-a:1', 3, true, 'base'], ['club-a:2', 1, false, 'base'], ['club-a:101', 1, true, 'gold']], { 'club-a:2': face }, {}, {}, aceRows)
+  it('an ace is on the Aces page, never on a numbered page or in the wing total', () => {
+    expect(w.total).toBe(3)
+    expect(w.pages.flatMap((p) => p.slots).some((s) => s.ace)).toBe(false)
+    expect(w.aces.map((a) => a.id)).toEqual(['club-a:101', 'club-a:102'])
+  })
+  it('a won ace is held and stuck, gold, and wears the face pressed for his regular sticker', () => {
+    const [won, locked] = w.aces
+    expect(won).toMatchObject({ have: true, stuck: true, best: 'gold', ace: true, code: 'CLA–A1' })
+    expect(won!.image).toMatch(/^\/album\/stickers\/club-a\/2\.webp\?v=/)
+    expect(locked).toMatchObject({ have: false, stuck: false })
+  })
+  it('an ace id is told apart from a sticker id', () => {
+    expect(isAce('club-a:101')).toBe(true)
+    expect(isAce('club-a:36')).toBe(false)
+  })
+  it('the filter lights the right slots and dims the rest', () => {
+    const s = w.pages.flatMap((p) => p.slots)
+    expect(s.filter((x) => lit(x, 'missing')).map((x) => x.id)).toEqual(['club-a:3'])
+    expect(s.filter((x) => lit(x, 'hand')).map((x) => x.id)).toEqual(['club-a:2'])
+    expect(s.filter((x) => lit(x, 'spares')).map((x) => x.id)).toEqual(['club-a:1'])
+    expect(s.every((x) => lit(x, 'all'))).toBe(true)
+  })
+  it('the swap list says what is needed and what can be given, by code — never an ace', () => {
+    expect(swapList([w])).toEqual({ need: ['CLA–03'], spare: ['CLA–01 ×2'] })
+  })
+})
+
+describe('the aces file', () => {
+  const file = aces as unknown as { aces: Record<string, { slot: number; base: string; name: string; person_id: string }[]> }
+  const wings = (edition as unknown as { wings: Record<string, { slot: number; name: string; person_id: string }[]> }).wings
+  const sql = readFileSync('supabase/migrations/20261201090000_worker_album_aces_awards.sql', 'utf8')
+  it('every ace is a man of the edition, numbered past the pages, at most three a club', () => {
+    for (const [club, rows] of Object.entries(file.aces)) {
+      expect(rows.length).toBeGreaterThan(0)
+      expect(rows.length).toBeLessThanOrEqual(3)
+      for (const a of rows) {
+        expect(a.slot).toBeGreaterThan(100)
+        const base = wings[club]!.find((r) => `${club}:${r.slot}` === a.base)
+        expect(base?.name).toBe(a.name)
+        expect(base?.person_id).toBe(a.person_id)
+      }
+    }
+  })
+  it('the migration inserts exactly the aces of the file', () => {
+    const ids = Object.entries(file.aces).flatMap(([club, rows]) => rows.map((r) => `${club}:${r.slot}`))
+    const inSql = [...sql.matchAll(/\('([a-z-]+:10\d)',/g)].map((m) => m[1])
+    expect(inSql.sort()).toEqual(ids.sort())
+  })
+  it('every reason the database pays for has its words on the envelope', () => {
+    const reasons = [...sql.matchAll(/\('([a-z0-9_]+)',\s*'(?:club|ace|envelope)',\s*'(?:day|week|month|ever)'/g)].map((m) => m[1]!)
+    expect(reasons.length).toBe(6)
+    for (const r of reasons) expect((copy.why as Record<string, string>)[r]).toBeTruthy()
+  })
+})

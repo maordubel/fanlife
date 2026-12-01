@@ -1,0 +1,69 @@
+{
+  "aces": {
+    "title": "Aces",
+    "lede": "The legends of {club}. Never in a packet, never for sale, never swapped — only won.",
+    "held": "Yours · on this page for good",
+    "locked": "Not yet won",
+    "holders0": "Nobody holds him yet",
+    "holders1": "1 collector holds him",
+    "holdersN": "{n} collectors hold him",
+    "howTitle": "How an ace is won",
+    "how": [
+      "Finish the whole {club} wing",
+      "Win a title in Legends Manager",
+      "Every ace you win is one you still miss"
+    ],
+    "stamp": "Ace",
+    "reveal": "An ace — straight onto your Aces page",
+    "kept": "On your Aces page"
+  },
+  "why": {
+    "page_complete": "Won: a page made whole",
+    "club_complete": "Won: a whole club — an ace inside",
+    "manager_title": "Won: a title in Legends Manager — an ace inside",
+    "trivia_perfect": "Won: trivia with no mistake",
+    "rumble_streak5": "Won: five Royal Rumble wins in a row",
+    "market_listing": "A gift for your listing on the market"
+  },
+  "filter": {
+    "label": "Show on the page",
+    "all": "All",
+    "missing": "Missing",
+    "hand": "In hand",
+    "spares": "Spares"
+  },
+  "list": {
+    "button": "Share my swap list",
+    "copied": "Your swap list is copied — paste it to a friend.",
+    "title": "My FAN LIFE album",
+    "need": "Need",
+    "spare": "Spares",
+    "none": "none"
+  },
+  "race": {
+    "title": "Your race",
+    "week": "Stuck this week",
+    "best": "Your best week",
+    "newBest": "A new best week",
+    "ahead": "Your album is fuller than {n}% of collectors",
+    "early": "{n} collectors so far — the race board opens at five",
+    "firsts": "Among the first ten to finish",
+    "firstOne": "{club}, page {page} — no. {place}",
+    "clubs": "This week's club race",
+    "clubsNote": "Stickers stuck this week, by the collectors of each club",
+    "mine": "your club",
+    "earn": "Ways to win an envelope",
+    "earnList": [
+      "Make a page whole — an envelope, and a place among its first ten",
+      "Finish a club — one of its aces",
+      "Win a title in Legends Manager — an ace of that club",
+      "Trivia with no mistake — an envelope, once a day",
+      "Five Royal Rumble wins in a row — a club envelope, once a week",
+      "List something on the market — a gift envelope, three a month"
+    ]
+  },
+  "made": {
+    "page": "Page complete! An envelope is waiting on the table.",
+    "club": "The whole club! An ace is waiting on the table."
+  }
+}

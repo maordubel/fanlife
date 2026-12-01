@@ -301,3 +301,76 @@
 .alb-env-done b{font-weight:700}
 @media (min-width:64rem){.alb-stats{grid-template-columns:repeat(4,8.5rem)}.alb-loose-one{inline-size:6.6rem}.alb-page-stamp{inline-size:6.4rem}}
 @media (prefers-reduced-motion:reduce){.alb-page-bar,.alb-tab::after{transition:none}}
+
+/* ---------------------------------------------------------------- THE ALBUM 2 (01.12.2026): aces, the page filter, the swap list, the quiet race */
+/* an ace: the gold sticker in a foil frame with an ink ribbon — orange metal, never yellow (rule 8) */
+.alb-ace{--foil-d:color-mix(in srgb,var(--mag-orange) 50%,var(--mag-ink));--foil:color-mix(in srgb,var(--mag-orange) 72%,var(--mag-paper));--foil-l:color-mix(in srgb,var(--mag-orange) 22%,var(--mag-white));
+ position:relative;display:block;inline-size:100%;block-size:100%;padding:4%;border-radius:.55rem;container-type:inline-size;
+ background:conic-gradient(from 210deg,var(--foil-l),var(--foil) 18%,var(--foil-d) 34%,var(--foil) 52%,var(--foil-l) 68%,var(--foil-d) 84%,var(--foil-l));
+ box-shadow:0 0 0 2px var(--mag-ink),0 10px 26px rgb(0 0 0 / .45)}
+.alb-ace::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;mix-blend-mode:soft-light;
+ background:linear-gradient(115deg,transparent 30%,rgb(255 255 255 / .7) 45%,transparent 60%) -150% 0/250% 100% no-repeat;animation:alb-foil 4.5s ease-in-out infinite}
+.alb-ace .alb-stk{border-radius:.35rem}
+.alb-ace-ribbon{position:absolute;inset-block-start:-1.5%;inset-inline-start:50%;translate:-50% 0;padding:.1em .7em;transform:rotate(-3deg);background:var(--mag-ink);color:var(--foil-l);
+ font-family:var(--mag-display);font-size:max(.8rem,9cqi);letter-spacing:.12em;text-transform:uppercase;box-shadow:0 3px 0 var(--foil-d)}
+@keyframes alb-foil{0%,55%{background-position:-150% 0}100%{background-position:150% 0}}
+
+.alb-aces{margin-block:1.4rem;padding:1rem .9rem 1.2rem;border-radius:.6rem;color:var(--mag-paper);
+ background:radial-gradient(120% 80% at 50% 0,color-mix(in srgb,var(--alb-c) 45%,var(--mag-ink)),var(--mag-ink) 70%);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--mag-orange) 40%,transparent)}
+.alb-aces-head{display:flex;gap:.8rem;align-items:center;margin-block-end:1rem}
+.alb-aces-head h3{margin:0;font-family:var(--mag-display);font-size:1.6rem;letter-spacing:.04em;text-transform:uppercase}
+.alb-aces-head p{margin:.15rem 0 0;font-size:.9rem;opacity:.85}
+.alb-aces-mark{flex:none;display:grid;place-items:center;inline-size:2.6rem;aspect-ratio:1;border-radius:50%;font-family:var(--mag-display);font-size:1.5rem;color:var(--mag-ink);
+ background:conic-gradient(from 200deg,color-mix(in srgb,var(--mag-orange) 22%,var(--mag-white)),var(--mag-orange),color-mix(in srgb,var(--mag-orange) 50%,var(--mag-ink)),color-mix(in srgb,var(--mag-orange) 22%,var(--mag-white)))}
+.alb-aces-row{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem .7rem}
+@media (min-width:48rem){.alb-aces-row{grid-template-columns:repeat(auto-fill,minmax(10rem,12.5rem));gap:1.2rem}}
+.alb-ace-slot{display:grid;gap:.35rem}
+.alb-ace-btn{display:block;inline-size:100%;aspect-ratio:5/7;padding:0;border:0;background:none;cursor:pointer}
+.alb-ace-btn:focus-visible{outline:3px solid var(--mag-orange);outline-offset:3px;border-radius:.55rem}
+.alb-ace-lock{position:relative;display:grid;place-items:center;aspect-ratio:5/7;border-radius:.55rem;overflow:hidden;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--mag-orange) 45%,transparent)}
+.alb-ace-lock-foil{position:absolute;inset:0;opacity:.35;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--mag-orange) 50%,transparent) 0 6px,transparent 6px 14px)}
+.alb-ace-lock-q{position:relative;font-family:var(--mag-display);font-size:clamp(2.4rem,14vw,4rem);color:color-mix(in srgb,var(--mag-orange) 70%,var(--mag-paper))}
+.alb-ace-cap{margin:0;display:flex;flex-wrap:wrap;gap:0 .4rem;align-items:baseline;min-inline-size:0;font-size:.92rem}
+.alb-ace-cap span{font-family:var(--mag-mono);font-weight:700;color:color-mix(in srgb,var(--mag-orange) 70%,var(--mag-paper))}
+.alb-ace-cap b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.alb-ace-meta{margin:0;font-size:.8rem;opacity:.8}
+.alb-aces-how{margin-block-start:1rem}.alb-aces-how summary{cursor:pointer;font-weight:700}.alb-aces-how ul{margin:.4rem 0 0;padding-inline-start:1.2rem}
+
+/* the page filter: the rest of the page dims, never disappears (the album keeps its order) */
+.alb-tools{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between;margin-block:1rem .6rem}
+.alb-filter{display:flex;gap:.35rem;overflow-x:auto;scrollbar-width:none}
+.alb-chip{flex:none;padding:.45rem .9rem;border:2px solid var(--alb-c);border-radius:999px;background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer}
+.alb-chip[aria-checked='true']{background:var(--alb-c);color:var(--alb-on)}
+.alb-slot{transition:opacity .25s,filter .25s}
+.alb-slot[data-dim]{opacity:.28;filter:grayscale(1)}
+
+/* a reward envelope on the table: the same envelope, with a foil edge */
+.alb-env-card[data-reward]{box-shadow:0 0 0 3px var(--mag-orange),0 10px 24px rgb(0 0 0 / .4)}
+
+/* the quiet race */
+.alb-race{margin-block:.8rem;border-radius:.6rem;background:var(--mag-card);color:var(--mag-ink);box-shadow:0 8px 20px rgb(0 0 0 / .25)}
+.alb-race>summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.6rem 1rem;cursor:pointer;font-family:var(--mag-condensed);font-weight:700;text-transform:uppercase;letter-spacing:.06em;list-style:none}
+.alb-race>summary::-webkit-details-marker{display:none}
+.alb-race-peek{font-family:var(--mag-display);font-size:1.4rem;color:var(--alb-c)}.alb-race-peek small{font-size:.9rem;opacity:.6}
+.alb-race-body{display:grid;gap:1rem;padding:0 1rem 1rem}
+.alb-race-body h3{margin:0 0 .4rem}
+.alb-race-me{display:grid;grid-template-columns:1fr 1fr;gap:.2rem 1rem;align-items:end}
+.alb-race-me p{margin:0;display:grid}.alb-race-me b{font-family:var(--mag-display);font-size:2.2rem;line-height:1}
+.alb-race-bar{grid-column:1/-1;block-size:.5rem;border-radius:999px;background:color-mix(in srgb,var(--alb-c) 15%,transparent);overflow:hidden;position:relative}
+.alb-race-bar::after{content:'';position:absolute;inset-block:0;inset-inline-start:0;inline-size:calc(var(--p)*100%);background:var(--alb-c);border-radius:inherit;transition:inline-size .6s}
+.alb-race-best{grid-column:1/-1;font-weight:700;color:var(--alb-c)}
+.alb-race-ahead{margin:0;font-weight:700}
+.alb-race-firsts,.alb-race-earn{margin:0;padding-inline-start:1.2rem;display:grid;gap:.25rem}
+.alb-race-firsts li,.alb-race-earn li,.alb-aces-how li{margin:0;line-height:1.35}
+.alb-race-clubs{list-style:none;margin:0;padding:0;display:grid;gap:.35rem}
+.alb-race-clubs li{position:relative;display:flex;justify-content:space-between;gap:.6rem;padding:.35rem .6rem;border-radius:.35rem;overflow:hidden;isolation:isolate}
+.alb-race-clubs li i{position:absolute;inset-block:0;inset-inline-start:0;inline-size:calc(var(--p)*100%);z-index:-1;background:color-mix(in srgb,var(--mag-ink) 10%,transparent)}
+.alb-race-clubs li[data-mine] i{background:color-mix(in srgb,var(--alb-c) 30%,transparent)}
+.alb-race-clubs li[data-mine]{box-shadow:inset 0 0 0 2px var(--alb-c);font-weight:700}
+.alb-race-club small{font-weight:400;opacity:.75}
+@media (min-width:64rem){.alb-race-body{grid-template-columns:1fr 1fr}.alb-race-me,.alb-race-ahead{grid-column:1}}
+@media (prefers-reduced-motion:reduce){.alb-ace::after{animation:none}.alb-slot{transition:none}}
+.alb-tools{color:var(--mag-paper)}
+.alb-tools .alb-btn.ghost{color:var(--mag-paper);border-color:color-mix(in srgb,var(--mag-paper) 60%,transparent)}
+.alb-chip{border-color:color-mix(in srgb,var(--alb-c) 70%,var(--mag-paper))}
+@media (min-width:64rem){.alb-aces{inline-size:fit-content;max-inline-size:100%;margin-inline:auto}.alb-aces-head p{max-inline-size:34ch}}
