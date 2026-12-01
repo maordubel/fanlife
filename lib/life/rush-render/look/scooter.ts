@@ -33,3 +33,14 @@ export function scooterGeometry(dark = '#1d1f24', metal = '#9aa0a8'): THREE.Buff
   g.computeBoundingSphere()
   return g
 }
+
+/** a bicycle parked along the wall (the street before e-scooters: `lib/life/hood/era.ts`), the same axes and tones as the scooter */
+export function bicycleGeometry(dark = '#1d1f24', metal = '#7a7f86'): THREE.BufferGeometry {
+  const D = new THREE.Color(dark), M = new THREE.Color(metal)
+  const tone = (g: THREE.BufferGeometry, c: THREE.Color) => { const n = g.attributes.position!.count, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) c.toArray(a, i * 3); g.setAttribute('color', new THREE.BufferAttribute(a, 3)); g.deleteAttribute('uv'); return g.index ? g.toNonIndexed() : g }
+  const wheel = (z: number) => new THREE.TorusGeometry(0.33, 0.025, 5, 16).rotateY(Math.PI / 2).translate(0, 0.33, z)
+  const bar = (len: number, ax: number, y: number, z: number) => new THREE.BoxGeometry(0.03, len, 0.03).rotateX(ax).translate(0, y, z)
+  const parts = [tone(wheel(0.52), D), tone(wheel(-0.52), D), tone(bar(0.72, 1.2, 0.58, 0.05), M), tone(bar(0.6, -0.35, 0.6, -0.25), M), tone(bar(0.62, 0.3, 0.62, 0.42), M),
+    tone(new THREE.BoxGeometry(0.06, 0.03, 0.24).translate(0, 0.9, -0.34), D), tone(new THREE.BoxGeometry(0.48, 0.03, 0.03).translate(0, 0.98, 0.5), M)]
+  const g = mergeGeometries(parts)!; parts.forEach(p => p.dispose()); g.computeBoundingSphere(); return g
+}

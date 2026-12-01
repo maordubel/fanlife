@@ -10,9 +10,10 @@
  * (uz, -ux) rotated to the street (`out`). Pure numbers in, meshes out; nothing reads the level here.
  */
 import * as THREE from 'three'
+import {streetKit} from '@/lib/life/hood/era'
 
 export type Wall = {x: number; z: number; ux: number; uz: number; W: number; H: number; /** the face's outward normal */ nx: number; nz: number; tint: string}
-export type FlankCtx = {walls: Wall[]; rnd: () => number; banned: (hex: string) => boolean; keep: <T extends {dispose(): void}>(x: T) => T}
+export type FlankCtx = {walls: Wall[]; rnd: () => number; banned: (hex: string) => boolean; keep: <T extends {dispose(): void}>(x: T) => T; /** the street's year: air-conditioners are rare before the 90s and absent before 1975 (lib/life/hood/era.ts) */ year?: number | null}
 
 /** shutters in the colours a Mediterranean street paints them (the club's rival colours never come from here: these are
  *  the town's, and a banned one is skipped) */
@@ -57,7 +58,7 @@ export function dressFlanks(c: FlankCtx): THREE.Object3D[] {
   type Put = {m: THREE.Matrix4; c?: THREE.Color}
   const lists: Record<'recess' | 'sill' | 'shutter' | 'slab' | 'rail' | 'pot' | 'ac', Put[]> = {recess: [], sill: [], shutter: [], slab: [], rail: [], pot: [], ac: []}
   const q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), p3 = new THREE.Vector3(), s3 = new THREE.Vector3()
-  const allowed = SHUTTERS.filter(h => !c.banned(h))
+  const allowed = SHUTTERS.filter(h => !c.banned(h)), kit = streetKit(c.year), acF = kit.ac ? kit.acRate / 0.42 : 0
   for (const w of walls) {
     q.setFromAxisAngle(up, Math.atan2(w.nx, w.nz))
     const at = (u: number, y: number, d: number) => p3.set(w.x + w.ux * u + w.nx * d, y, w.z + w.uz * u + w.nz * d)
@@ -70,7 +71,7 @@ export function dressFlanks(c: FlankCtx): THREE.Object3D[] {
       const r = rnd()
       if (r < 0.22 && v > 5) { put('slab', u, v - 0.08, 0.55, 1.8, 0.12, 1.0); put('rail', u, v + 0.45, 1.02, 1.8, 0.9, 0.04); put('rail', u - 0.88, v + 0.45, 0.55, 0.04, 0.9, 1.0); put('rail', u + 0.88, v + 0.45, 0.55, 0.04, 0.9, 1.0)
         if (rnd() < 0.7) put('pot', u + (rnd() - 0.5) * 1.1, v + 0.1, 0.75, 0.3, 0.28, 0.3) }
-      else if (r < 0.36) put('ac', u + 0.95, v + 0.25, 0.25, 0.7, 0.5, 0.35)
+      else if (r < 0.22 + 0.14 * acF) put('ac', u + 0.95, v + 0.25, 0.25, 0.7, 0.5, 0.35)
       else if (r < 0.5) put('pot', u, v + 0.08, 0.16, 0.34, 0.24, 0.2)
     }
   }
@@ -89,7 +90,7 @@ export function dressFlanks(c: FlankCtx): THREE.Object3D[] {
     const im = new THREE.InstancedMesh(box, mats[k], l.length)
     l.forEach((p, i) => { im.setMatrixAt(i, p.m); if (p.c) im.setColorAt(i, p.c) })
     im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true
-    im.computeBoundingSphere(); im.receiveShadow = true; im.userData.noMirror = true; im.name = `flank-${k}`; out.push(im)
+    im.computeBoundingSphere(); im.receiveShadow = true; im.userData.noMirror = true; im.name = `flank-${k}`; if (k === 'ac' && kit.ac) im.userData.era = kit.ac; out.push(im)
   }
   return out
 }

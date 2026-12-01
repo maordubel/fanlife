@@ -18,7 +18,8 @@ import {dressTown, shopTexture, shutterTexture, signMarks, type Front, type Town
 import {townRow} from './townTable'
 import {balloonColours} from './balloons'
 import {yellowBanned} from '@/lib/brand/yellowBan'
-import {scooterGeometry} from './scooter'
+import {bicycleGeometry, scooterGeometry} from './scooter'
+import {streetKit} from '@/lib/life/hood/era'
 import {CLUB_TOWN} from '@/lib/life/flowArtSpec'
 
 export const DUSK = {
@@ -111,6 +112,8 @@ export function dressDusk(x: DuskCtx): Dusk {
   const pick = <T,>(a: readonly T[]) => a[Math.floor(rnd() * a.length)]!
   // the street lamps of the story's decade: sodium orange into the nineties, whiter LED after (era.ts)
   const year = level.hood?.year ?? null, lampC = lampTone(typeof year === 'number' ? decadeOf(year) : null)
+  // what the street of this year may show (lib/life/hood/era.ts): every era thing below asks it and is tagged `userData.era`
+  const kit = streetKit(year)
   const taken: {x: number; z: number; r: number}[] = []
   const half = level.half, walk = level.walk, goalZ = level.goal.z, zTop = level.bounds.z1
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), one = new THREE.Vector3(1, 1, 1), p3 = new THREE.Vector3(), s3 = new THREE.Vector3()
@@ -309,10 +312,12 @@ export function dressDusk(x: DuskCtx): Dusk {
   /* ---- street furniture: bins, benches, scooters, bus stops; bay lines and contact shadows ---- */
   const blobT = keep(canvasTex(64, 64, g => { const r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(0,0,0,.7)'); r.addColorStop(0.6, 'rgba(0,0,0,.35)'); r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64) }, false))
   { const spots: number[] = []; for (let z = zTop - 10; z > goalZ + 30; z -= 31) if (!nearCross(z, 8)) spots.push(z)
-    const bins = instanced(keep(new THREE.CylinderGeometry(0.28, 0.25, 0.9, 12)), std('#3f4a45', {roughness: 0.6, metalness: 0.2}), spots.length * 2)
+    // the bin of the year: a metal drum until the late 90s, then the plastic wheelie bin with its lid
+    const bins = instanced(keep(kit.bin === 'bin-drum' ? new THREE.CylinderGeometry(0.28, 0.25, 0.9, 12) : mergeGeometries([new THREE.BoxGeometry(0.6, 0.95, 0.7).translate(0, 0.02, 0), new THREE.BoxGeometry(0.64, 0.06, 0.76).translate(0, 0.52, 0)])!), std(kit.bin === 'bin-drum' ? '#5d625f' : '#3f4a45', {roughness: 0.6, metalness: kit.bin === 'bin-drum' ? 0.45 : 0.05}), spots.length * 2); bins.userData.era = kit.bin
     const bench = instanced(keep(mergeGeometries([fb2(1.6, 0.08, 0.5, 0, 0.45, 0), fb2(1.6, 0.5, 0.06, 0, 0.8, -0.23), fb2(0.08, 0.45, 0.45, -0.7, 0.22, 0), fb2(0.08, 0.45, 0.45, 0.7, 0.22, 0)])!), std('#4a3a2c', {roughness: 0.8}), spots.length)
     // a scooter's own measures and two tones, along the wall (look/scooter.ts): it was a dark bar on two big discs across the lane
-    const scoot = instanced(keep(scooterGeometry()), std('#ffffff', {roughness: 0.45, metalness: 0.35, vertexColors: true}), spots.length)
+    // e-scooters only from about 2010 (owner, 1.12.2026): before them a bicycle leans there
+    const scoot = instanced(keep(kit.parked === 'e-scooter' ? scooterGeometry() : bicycleGeometry()), std('#ffffff', {roughness: 0.45, metalness: 0.35, vertexColors: true}), spots.length); scoot.userData.era = kit.parked
     let bi = 0, ci = 0, si = 0; spots.forEach((z, k) => { const s = k % 2 ? 1 : -1
       put(bins, bi++, s * 10.3, 0.62, z + 3); put(bins, bi++, -s * 10.4, 0.62, z - 9)
       put(bench, ci++, -s * 10.2, 0.16, z - 3, 1, 1, 1, -s * Math.PI / 2)
@@ -321,26 +326,30 @@ export function dressDusk(x: DuskCtx): Dusk {
     bins.count = bi; bench.count = ci; scoot.count = si
     // two bus stops: a lit shelter on the pavement
     for (const [sx, sz] of [[1, -46], [-1, -186]] as const) { const z = nearCross(sz, 9) ? sz - 12 : sz; taken.push({x: sx * 9.5, z, r: 2.2})
-      const roof = new THREE.Mesh(box, std('#2a2c34')); roof.scale.set(1.6, 0.1, 3.4); roof.position.set(sx * 9.5, 2.5, z); add(roof)
-      const back = new THREE.Mesh(keep(new THREE.PlaneGeometry(3.2, 2.2)), keep(new THREE.MeshBasicMaterial({color: HDR('#bcd2ff', 1.1), toneMapped: false}))); back.position.set(sx * 10.2, 1.3, z); back.rotation.y = -sx * Math.PI / 2; add(back)
+      // the shelter of the year: a concrete roof over a painted back until the 2000s, then glass lit from inside
+      const glassy = kit.shelter === 'shelter-glass'
+      const roof = new THREE.Mesh(box, std(glassy ? '#2a2c34' : '#a39d92')); roof.scale.set(1.6, glassy ? 0.1 : 0.22, 3.4); roof.position.set(sx * 9.5, 2.5, z); roof.userData.era = kit.shelter; add(roof)
+      const back = new THREE.Mesh(keep(new THREE.PlaneGeometry(3.2, 2.2)), glassy ? keep(new THREE.MeshBasicMaterial({color: HDR('#bcd2ff', 1.1), toneMapped: false})) : std('#8e8a80')); back.position.set(sx * 10.2, 1.3, z); back.rotation.y = -sx * Math.PI / 2; back.userData.era = kit.shelter; add(back)
       for (const dz of [-1.6, 1.6]) { const p = new THREE.Mesh(box, std('#2a2c34')); p.scale.set(0.08, 2.5, 0.08); p.position.set(sx * 9.0, 1.25, z + dz); add(p) } } }
   function fb2(w: number, h: number, d: number, px: number, py: number, pz: number) { return new THREE.BoxGeometry(w, h, d).translate(px, py, pz) }
 
   /* ---- cars: one extruded body, parked along the kerbs and a few rolling slowly ---- */
-  const carShape = new THREE.Shape()
-  carShape.moveTo(-2.2, 0.35).lineTo(-2.2, 0.85).quadraticCurveTo(-2.2, 1.0, -2.0, 1.03).lineTo(-1.2, 1.06).lineTo(-0.9, 1.38).quadraticCurveTo(-0.8, 1.5, -0.5, 1.5).lineTo(0.5, 1.5).quadraticCurveTo(0.8, 1.5, 1.0, 1.36).lineTo(1.35, 1.06).lineTo(2.05, 0.96).quadraticCurveTo(2.25, 0.9, 2.25, 0.75).lineTo(2.25, 0.35).lineTo(-2.2, 0.35)
-  const bodyG = keep(new THREE.ExtrudeGeometry(carShape, {depth: 1.5, bevelEnabled: true, bevelSize: 0.12, bevelThickness: 0.12, bevelSegments: 2, curveSegments: 6}).translate(0, 0, -0.75))
+  const carShape = new THREE.Shape(), boxy = kit.car === 'car-boxy'
+  // a car of the year: before the mid 90s a three-box saloon, flat bonnet, upright glass and square corners; after, the rounded one
+  if (boxy) carShape.moveTo(-2.2, 0.35).lineTo(-2.2, 1.0).lineTo(-1.15, 1.02).lineTo(-0.95, 1.46).lineTo(0.62, 1.46).lineTo(0.92, 1.04).lineTo(2.2, 1.0).lineTo(2.2, 0.35).lineTo(-2.2, 0.35)
+  else carShape.moveTo(-2.2, 0.35).lineTo(-2.2, 0.85).quadraticCurveTo(-2.2, 1.0, -2.0, 1.03).lineTo(-1.2, 1.06).lineTo(-0.9, 1.38).quadraticCurveTo(-0.8, 1.5, -0.5, 1.5).lineTo(0.5, 1.5).quadraticCurveTo(0.8, 1.5, 1.0, 1.36).lineTo(1.35, 1.06).lineTo(2.05, 0.96).quadraticCurveTo(2.25, 0.9, 2.25, 0.75).lineTo(2.25, 0.35).lineTo(-2.2, 0.35)
+  const bodyG = keep(new THREE.ExtrudeGeometry(carShape, {depth: 1.5, bevelEnabled: true, bevelSize: boxy ? 0.04 : 0.12, bevelThickness: boxy ? 0.04 : 0.12, bevelSegments: 2, curveSegments: 6}).translate(0, 0, -0.75))
   const glassS = new THREE.Shape(); glassS.moveTo(-0.85, 1.1).lineTo(-0.6, 1.43).lineTo(0.5, 1.43).lineTo(0.92, 1.3).lineTo(1.22, 1.1)
   const glassG = keep(new THREE.ExtrudeGeometry(glassS, {depth: 1.62, bevelEnabled: false}).translate(0, 0, -0.81))
   const wheelG = keep(new THREE.CylinderGeometry(0.34, 0.34, 0.24, 14).rotateX(Math.PI / 2))
-  const carCols = x.allowed([...lampC.cars, '#7a7f89', '#1d1f24']); scene.userData.duskCars = true
+  const carCols = x.allowed([...lampC.cars, '#7a7f89', '#1d1f24']); scene.userData.duskCars = true; scene.userData.carEra = kit.car
   type Car = {x: number; z: number; dir: -1 | 1; v: number; moving: boolean; col: string; lit: boolean}
   const cars: Car[] = []
   { const stall = (z: number) => nearCross(z, 9) || z > -34
     for (const s of [-1, 1]) { let z = -14 - rnd() * 6; while (z > goalZ + 30) { if (!stall(z) && rnd() < 0.62) cars.push({x: s * 5.95, z, dir: s > 0 ? -1 : 1, v: 0, moving: false, col: pick(carCols), lit: rnd() < 0.4}); z -= 6.6 + rnd() * 9 } }
     for (let k = 0; k < (lite ? 3 : 5); k++) { const dir: -1 | 1 = k % 2 ? 1 : -1; cars.push({x: dir < 0 ? 2.6 : -2.6, z: -60 - k * 52, dir, v: 4.5 + rnd() * 2, moving: true, col: pick(carCols), lit: true}) } }
   const N = cars.length
-  const bodyM = instanced(bodyG, keep(new THREE.MeshStandardMaterial({color: '#ffffff', roughness: 0.28, metalness: 0.55})), N)
+  const bodyM = instanced(bodyG, keep(new THREE.MeshStandardMaterial({color: '#ffffff', roughness: 0.28, metalness: 0.55})), N); bodyM.userData.era = boxy ? 'car-boxy' : 'car-round'
   const glassM = instanced(glassG, keep(new THREE.MeshStandardMaterial({color: '#0b0e18', roughness: 0.08, metalness: 0.9})), N)
   const wheelM = instanced(wheelG, std('#101114', {roughness: 0.9}), N * 4)
   const lampG = keep(new THREE.BoxGeometry(0.08, 0.14, 0.34))
