@@ -297,3 +297,4 @@ Adding a rule: write `docs/rules/<next number>.md` and add one line here under i
 - [life-the-shirt-is-worn](life-the-shirt-is-worn.md) · the season's shirt is read from its kit SVG by one module (`kitWear.ts`) and worn on his body; the shirt and scarf are directed moments, a still card under reduced motion, one noticer line, a scarf given away leaves the Box (30.11.2026)
 - [life-opening-a-mission](life-opening-a-mission.md) · LIFE: opening a mission: the delays, one banner, one save, the slate only on a new hour, the loading mark (Spin).
 - [life-play-ways](life-play-ways.md) · LIFE: no default clock on a mission way (only a deadline the story names); PLAY ways (PACE, HOLD, the street's skills) have no clock and a partial is a flag, never a loss (30.11.2026)
+- [life-first-in-flow](life-first-in-flow.md) · The game goes first in every waiting queue: Flow draws LIFE's pieces before panels and the art library, Scenario is spent on LIFE first (1.12.2026)

@@ -49,7 +49,7 @@ worker edits → the film arrives on Telegram
    answer then lists the art-library pieces not drawn yet.
    Send also `life`: the `pieces` of `scripts/life/flow/life-library.json` from main — the answer's `life` list is
    LIFE's own pictures not drawn yet, most valuable first (§LIFE's picture order below).
-4. One job per run, oldest first (or up to 20 CLASSIFIED panels); when neither waits, up to 12 art-library pieces
+4. LIFE's pieces before anything else (§LIFE's picture order, step 2). Then one job per run, oldest first (or up to 20 CLASSIFIED panels); when neither waits, up to 12 art-library pieces
    (Image, the piece's aspect, its prompt) — uploaded with `op:'urls', lib:true, names:[stem]`, no `done` needed. In a Flow project named after it:
    * characters (a Short): Image, 9:16, Nano Banana, each `characters[].prompt`;
    * each missing `clip-N.mp4`: Video · Ingredients, 9:16, the step's model, 720p, its seconds, ×1, its character
@@ -96,10 +96,10 @@ Towns: `ath` `tlv` `mos` `gla` `ham` `bgo` `cas` `cai` `hfa` `ptk`, and `eur` (a
 1. With the queue request send `life`: the `pieces` array of
    `https://raw.githubusercontent.com/maordubel/fanlife/main/scripts/life/flow/life-library.json`.
    The answer's `life` list holds at most 40 pieces not stored yet, sorted by `priority` (1 first).
-2. Order inside one run: CLASSIFIED panels first (a film waits for them); then any art-library piece whose stem starts
-   `person-` (a named man's picture a film is holding a card for, rule `studio-pictures` §3); then **up to 6 LIFE
-   pieces**; then up to 6 art-library pieces. So the studio's blocking needs stay first, and LIFE's small order (77
-   pictures, about 13 runs) is not parked behind the open-ended library of 167.
+2. Order inside one run (owner, 1.12.2026: the game goes first, ahead of everything waiting in Flow; rule
+   `life-first-in-flow`): **LIFE pieces first, up to 12**, top of the `life` list; then CLASSIFIED panels; then a
+   film's `person-` pieces; then art-library pieces with what is left of the run's credits. When `life` is empty the
+   old order holds.
 3. Each LIFE piece, top of the list first: Flow → Image, the piece's `aspect`, its `prompt` exactly as given (it
    already carries the look and the negatives; add nothing, name nothing), ×1. One prompt submitted before the next is
    typed.
