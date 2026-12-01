@@ -15,7 +15,6 @@ import {lightState} from '@/lib/master/lightState'
 import {checkUpstream} from '@/lib/master/upstream'
 import {clubSummary,allSummaries} from '@/lib/master/summary'
 import {ADAPTER_LIST} from '@/lib/master/adapters'
-import {validateDisplay,saveDraft,publish,revert,reset,changedKeys,emptyDisplay} from '@/lib/master/lifeDisplay'
 import {readRuns,planClub,collectClub} from '@/lib/research/service'
 import {runWorker} from '@/lib/research/worker'
 import {loadProfile} from '@/lib/research/bundle'
@@ -72,7 +71,6 @@ export async function GET(r:NextRequest,{params}:{params:{action:string[]}}){try
  // F19: entries rotated out of control.json stay readable, one month at a time
  if(a==='gates/blind-cow/ladder'){const {loadClub}=await import('@/lib/clubs/resolver'),{mysteryReport}=await import('@/lib/clubs/mystery'),club=await loadClub(q.get('club')||'');return club?json(mysteryReport(club.data)):json({error:'Unknown club'},404)}
  if(a==='audit/archive'){const m=q.get('month');return json(m?{month:m,rows:await readAuditArchive(m)}:{months:await auditArchiveMonths()})}
- if(a==='life-display')return json((await readState()).lifeDisplay||emptyDisplay())
  if(a==='export')return new NextResponse(JSON.stringify(await readState(),null,2),{headers:{'Content-Type':'application/json','Content-Disposition':'attachment; filename="fan-life-control.json"','Cache-Control':'no-store'}})
  return json({error:'Not found'},404)}catch(e){const m=e instanceof Error?e.message:'Operation failed';/* a storage refusal says which credentials are configured and which one answered — booleans only, never a value */return json(/blob/i.test(m)?{error:m,storage:blobAuthReport()}:{error:m},400)}}
 export async function POST(r:NextRequest,{params}:{params:{action:string[]}}){try{
@@ -147,8 +145,4 @@ if(a==='ads/top'){if(typeof b.enabled!=='boolean')throw new Error('enabled must 
 if(a==='crm/task')return json(await taskActionNow(b,by.actor||'owner'))
 if(a==='legends/settings'||a==='legends/ratings'){const out=await legendsAdminPost(a,b);await mutate(s=>{audit(s,out.audit.what,out.audit.target,out.audit.detail,{...by,before:out.audit.before,after:out.audit.after});return true});return json(out.result)}
 if(a==='features'){const v=validateFeaturePatch(b.patch);if(!v.ok)throw new Error(v.error);return json(await mutate(s=>{const cur=featuresOf(s),next=applyFeaturePatch(cur,v.patch,new Date().toISOString());s.features=next;audit(s,'features.updated','global',Object.keys(v.patch).join(', '),{...by,before:JSON.stringify(cur),after:JSON.stringify(next)});return next}))}
-if(a.startsWith('life-display/')){const op=a.slice(13);return json(await mutate(s=>{const cur=s.lifeDisplay||emptyDisplay(),now=new Date().toISOString();let next=cur
- if(op==='save-draft'){const v=validateDisplay(b.patch,{partial:true});if(!v.ok)throw new Error(`Rejected: ${v.errors.map(e=>`${e.key} (${e.problem})`).join(', ')}`);next=saveDraft(cur,v.value)}
- else if(op==='publish')next=publish(cur,now);else if(op==='revert')next=revert(cur,now);else if(op==='reset')next=reset(cur,now);else throw new Error('Unknown display operation.')
- const keys=op==='save-draft'?changedKeys(cur.draft||cur.live,next.draft!):changedKeys(cur.live,next.live);s.lifeDisplay=next;audit(s,`life-display.${op}`,'global',keys.join(', ')||'no change',{...by,before:JSON.stringify(op==='save-draft'?cur.draft||cur.live:cur.live),after:JSON.stringify(op==='save-draft'?next.draft:next.live)});return next}))}
 return json({error:'Unknown operation'},404)}catch(e){if(isReadOnlyError(e))return json({error:READ_ONLY_HINT},503);return json({error:e instanceof Error?e.message:'Operation failed',...(e instanceof MigrationPending?{code:e.code}:{})},e instanceof Conflict?409:e instanceof MigrationPending?503:400)}}

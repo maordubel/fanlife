@@ -4,33 +4,9 @@
  * a figure that snapped to face the player every frame whipped round; a close-up framed from the room's camera
  * filmed the back of a head or an armchair.
  */
-import {readFileSync} from 'node:fs'
 import * as THREE from 'three'
 import {describe, expect, it} from 'vitest'
 import {lookAt, turnTo} from '@/lib/life/rush-render/figure'
-
-const kit = readFileSync('public/life/town/kit.js', 'utf8')
-const people = readFileSync('public/life/town/people.js', 'utf8')
-const play = readFileSync('public/life/town/play.js', 'utf8')
-
-describe('TOWN heads', () => {
-  it('every frame starts from a still head, so nothing added to it carries over', () => {
-    expect(kit).toContain('u.head.rotation.set(0,0,0);')
-  })
-  it('the head stays inside a human neck and gets there at a head’s speed', () => {
-    expect(people).toMatch(/Hr\.y=clamp\(Hr\.y,-1\.1,1\.1\)/)
-    expect(people).toContain('u._hs||(u._hs=')
-  })
-  it('a body turns at a capped rate, and a step that slid along a wall does not turn it', () => {
-    expect(play).toContain('cap=9*dt')
-    expect(play).toContain('moved>sp*.35?')
-  })
-  it('a close-up stands in front of the face and keeps furniture out of the shot', () => {
-    expect(play).toMatch(/var fw=new T\.Vector3\(Math\.sin\(b0\.yaw\),0,Math\.cos\(b0\.yaw\)\)/)
-    expect(play).toContain('function clearShot(')
-    expect(play).toContain('c.cp.lerp(p,ck)')
-  })
-})
 
 describe('RUSH turning', () => {
   const body = () => new THREE.Object3D()

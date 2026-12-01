@@ -1,5 +1,6 @@
 'use client'
-import {useEffect,useId} from 'react'
+import {useEffect,useId,useState} from 'react'
+import copy from '@/messages/en.album.json'
 import {albumSound} from './sound'
 
 /**
@@ -33,4 +34,31 @@ export function CrossOut({draw=false}:{draw?:boolean}){
    <circle className="alb-x-dot alb-x-dot-b" cx="85.5" cy="15.5" r="5"/>
   </g>
  </svg>
+}
+
+/**
+ * The marker itself (owner, 01.12.2026: "more fun, more modest, and it can be undone"): not a button in the row but a felt-tip pen
+ * lying by the corner of the card. Tap it and it is uncapped, glides across the face in two strokes while the X is drawn, and lies
+ * back down. Once he is crossed out the pen becomes an eraser: tap it and it rubs over the card while the X fades, then he is back.
+ */
+export function MarkerTool({crossed,busy,onUse}:{crossed:boolean;busy:boolean;onUse:(on:boolean)=>void}){
+ const [act,setAct]=useState<'rest'|'draw'|'erase'>('rest')
+ useEffect(()=>{if(act==='rest')return;const t=setTimeout(()=>setAct('rest'),act==='draw'?1200:760);return()=>clearTimeout(t)},[act])
+ const eraser=crossed&&act!=='draw'
+ const use=()=>{if(busy||act!=='rest')return
+  if(crossed){setAct('erase');albumSound.marker(260);setTimeout(()=>albumSound.marker(240),300);setTimeout(()=>onUse(false),640)}
+  else{setAct('draw');onUse(true)}}
+ return <>
+  {act==='erase'&&<span className="alb-x-erasing" aria-hidden="true"/>}
+  <button type="button" className="alb-pen min-h-tap" data-act={act} data-tool={eraser?'eraser':'pen'} disabled={busy&&act==='rest'} onClick={use}
+   aria-label={eraser?copy.cross.undo:copy.cross.do} title={eraser?copy.cross.undo:copy.cross.do}>
+   {eraser?<svg viewBox="0 0 64 24" aria-hidden="true"><rect x="2" y="3" width="60" height="18" rx="4" className="alb-pen-eraser"/><rect x="2" y="3" width="22" height="18" rx="4" className="alb-pen-sleeve"/></svg>
+    :<svg viewBox="0 0 96 24" aria-hidden="true">
+     <path d="M2 12 L14 7 L14 17 Z" className="alb-pen-tip"/>
+     <rect x="14" y="5" width="60" height="14" rx="3" className="alb-pen-body"/>
+     <rect x="20" y="9" width="30" height="6" rx="1.5" className="alb-pen-label"/>
+     <rect x="72" y="4" width="22" height="16" rx="4" className="alb-pen-cap"/>
+    </svg>}
+  </button>
+ </>
 }

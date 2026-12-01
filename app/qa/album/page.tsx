@@ -1,6 +1,6 @@
 import {notFound} from 'next/navigation'
 import {qaAllowed} from '@/lib/qa'
-import {ACES,CATALOG,ERAS,KITS,PRESSED} from '@/lib/album/server'
+import {ACES,CATALOG,ERAS,KITS,PRESSED,openToday} from '@/lib/album/server'
 import albumClubs from '@/content/generated/album-clubs.json'
 import {crestFor} from '@/lib/clubs/crest'
 import type {WingInfo} from '@/lib/album/view'
@@ -14,9 +14,9 @@ import '../../album/ritual.css'
  * (first visit), `book` (a collector mid-album) or `envelope` (the tear ritual open). Every intent is answered in
  * memory by the same rules the database applies. `notFound()` on the live site, like every harness under `app/qa/`.
  */
-export default function AlbumQaPage({searchParams}:{searchParams:{view?:string}}){
+export default function AlbumQaPage({searchParams}:{searchParams:{view?:string;today?:string}}){
  if(!qaAllowed())notFound()
  const C=albumClubs as unknown as Record<string,{name:string;primary:string;on:string;initials:string;code:string}>
  const wings:WingInfo[]=Object.entries(C).map(([id,c])=>({id,name:c.name,primary:c.primary,on:c.on,initials:c.initials,code:c.code,crest:crestFor(id)})).sort((a,b)=>a.name.localeCompare(b.name))
- return <Shell locale="en"><AlbumHarness view={searchParams.view??'book'} wings={wings} catalog={CATALOG} eras={ERAS} kits={KITS} pressed={PRESSED} aces={ACES}/></Shell>
+ return <Shell locale="en"><AlbumHarness today={searchParams.today??'2026-11-18'} view={searchParams.view??'book'} wings={wings} catalog={openToday(CATALOG,searchParams.today??'2026-11-18')} eras={ERAS} kits={KITS} pressed={PRESSED} aces={ACES}/></Shell>
 }

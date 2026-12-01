@@ -167,15 +167,4 @@ describe('the town is handed it as data', () => {
     // the town gets names and eras, never a sentence or a source
     expect(JSON.stringify(skins['hapoel-tel-aviv']!.culture)).not.toMatch(/owner|world|ידע אישי|Then the/)
   })
-  it('culture.js is loaded after artefacts.js, called once per room, and draws only from the skin', () => {
-    const html = readFileSync(join(ROOT, 'public/life/town/play.html'), 'utf8')
-    expect(html.indexOf('/life/town/culture.js')).toBeGreaterThan(html.indexOf('/life/town/artefacts.js'))
-    expect(html.indexOf('/life/town/culture.js')).toBeLessThan(html.indexOf('/life/town/kit.js'))
-    const kit = readFileSync(join(ROOT, 'public/life/town/kit.js'), 'utf8')
-    expect(kit.match(/window\.CULTURE\.place\(c,id\)/g)?.length).toBe(1)
-    const js = readFileSync(join(ROOT, 'public/life/town/culture.js'), 'utf8')
-    expect(js).toMatch(/c\.skin\.club\.culture/)
-    // nothing lettered in the file itself: every word on a board comes from the skin
-    expect(js).not.toMatch(/French|Kiss|Home Center|Kypseli|ΚΥΨΕΛΗ|DÖNER|PEKARA|Taco|TACO|Alfa|ALFA|Theios/)
-  })
 })

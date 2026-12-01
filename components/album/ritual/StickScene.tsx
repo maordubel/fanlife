@@ -3,6 +3,7 @@ import {useCallback,useEffect,useLayoutEffect,useRef,useState,type CSSProperties
 import {albumSound} from '../sound'
 import {StickerFace,livery} from '../Sticker'
 import {AceFace} from '../Aces'
+import {Confetti} from '../Confetti'
 import type {Page,Slot,Variant,WingInfo} from '@/lib/album/view'
 
 /**
@@ -46,7 +47,7 @@ export function StickScene({s,w,variant,page,onStick,onDone}:{s:Slot;w:WingInfo;
   if(phase==='peel'){let k=pRef.current;const step=()=>{k+=0.045;setP(Math.min(1,k));if(k<1)requestAnimationFrame(step);else setTimeout(()=>void press(),520)};requestAnimationFrame(step);return}
   if(phase==='carry')void press()
  }
- useEffect(()=>{if(phase==='stuck'){const t=setTimeout(()=>onDone(true),1700);return()=>clearTimeout(t)}},[phase,onDone])
+ useEffect(()=>{if(phase==='stuck'){if(completes)setTimeout(()=>albumSound.fanfare(),250);const t=setTimeout(()=>onDone(true),completes?3400:1700);return()=>clearTimeout(t)}},[phase,onDone,completes])
  useLayoutEffect(()=>{target.current?.scrollIntoView({block:'center',behavior:'smooth'})},[])
 
  const corner=Math.min(1,peel)*0.9 // the peeled share of the width
@@ -67,10 +68,10 @@ export function StickScene({s,w,variant,page,onStick,onDone}:{s:Slot;w:WingInfo;
    else{const r=tray.current!.getBoundingClientRect();setPos({x:r.left+r.width/2,y:r.top+r.height/2,r:0})}
   }}>
   <section className="alb-page rk-scene-page" aria-label={`Page ${page.no}: ${page.era}`}>
-   {phase==='stuck'&&completes&&<p className="alb-page-stamp" aria-hidden="true"><b>Page</b>complete</p>}
+   {phase==='stuck'&&completes&&<><p className="alb-page-stamp rk-stamp-big" aria-hidden="true"><b>Page</b>complete</p><span className="rk-burst-center"><Confetti size={3.2} seed={`page-${page.no}`}/></span></>}
    <header className="alb-page-head"><span className="alb-k">Page {page.no}</span><h3>{page.era}</h3><span className="alb-page-done tabular-nums">{page.done}/{page.size}</span></header>
-   <ol className="alb-grid">{page.slots.map((x,i)=>x.ace?<li key={x.id} className="alb-slot alb-slot-ace" data-state={x.stuck?'stuck':'empty'}>
-    <div className="alb-frame alb-frame-ace">{x.stuck?<span className="alb-stuck rk-static"><AceFace s={x} w={w}/></span>:<span className="alb-ace-lock" aria-hidden="true"><span className="alb-ace-lock-foil"/></span>}</div>
+   <ol className="alb-grid">{page.slots.map((x,i)=>x.aceCard?.have?<li key={x.id} className="alb-slot" data-state="stuck">
+    <div className="alb-frame"><span className="alb-stuck rk-static" style={{['--tilt' as string]:`${TILT[i%TILT.length]}deg`}}><AceFace s={x.aceCard} w={w}/></span></div>
     <p className="alb-cap"><span className="tabular-nums">{x.code}</span> <b dir="auto">{x.name}</b></p>
    </li>:<li key={x.id} className="alb-slot" data-state={x.stuck?'stuck':'empty'}>
     <div className="alb-frame" ref={x.id===s.id?target:undefined} data-target={x.id===s.id||undefined} data-near={x.id===s.id&&near||undefined}>

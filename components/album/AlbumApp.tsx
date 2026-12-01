@@ -7,9 +7,10 @@ import {albumSound} from './sound'
 import {Ritual} from './ritual/Ritual'
 import {StickScene} from './ritual/StickScene'
 import {Cover} from './ritual/Cover'
+import {RetroFront} from './ritual/RetroFront'
 import {Swaps,type SwapActions} from './Swaps'
 import {AceFace,holders} from './Aces'
-import {CrossOut} from './CrossOut'
+import {CrossOut,MarkerTool} from './CrossOut'
 import {Race} from './Race'
 import copy from '@/messages/en.album.json'
 import nextPlan from '@/content/manual/album-next.json'
@@ -53,18 +54,19 @@ function NextIn(){
 }
 
 function SlotView({s,w,i,act}:{s:Slot;w:WingInfo;i:number;act:{stick:(s:Slot)=>void;pick:((s:Slot)=>void)|null;trade:((s:Slot)=>void)|null;open:(s:Slot)=>void;busy:boolean;filter?:Filter;hall?:Hall|null;justCrossed?:string|null}}){
- // an ace is a card in the album (owner, 01.12.2026): a gold frame on his own page — held, or locked with the count of who holds him
- if(s.ace)return <li className="alb-slot alb-slot-ace" data-state={s.have?'stuck':'empty'} data-dim={act.filter&&!lit(s,act.filter)||undefined}>
-  <div className="alb-frame alb-frame-ace">
-   {s.have?<button type="button" className="alb-stuck alb-ace-btn" onClick={()=>act.open(s)} aria-label={`${s.name}, ${s.code}`}><AceFace s={s} w={w}/></button>
-    :<span className="alb-ace-lock" aria-hidden="true"><span className="alb-ace-lock-foil"/><span className="alb-ace-lock-q">{copy.aces.stamp}</span></span>}
+ // a won ace takes his place in his own frame (owner, 01.12.2026: part of the album, never beside it) — gold, for good
+ const ace=s.aceCard?.have?s.aceCard:null
+ if(ace)return <li className="alb-slot" data-state="stuck" data-ace-won data-dim={act.filter&&!lit({...s,stuck:true,have:true},act.filter)||undefined}>
+  <div className="alb-frame">
+   <span className="alb-frame-no" aria-hidden="true">{String(s.slot).padStart(2,'0')}</span>
+   <button type="button" className="alb-stuck alb-ace-btn" style={{['--tilt' as string]:`${TILT[i%TILT.length]}deg`}} onClick={()=>act.open(ace)} aria-label={`${ace.name}, ${copy.aces.stamp}`}><AceFace s={ace} w={w}/></button>
   </div>
   <p className="alb-cap"><span className="tabular-nums">{s.code}</span> <b dir="auto">{s.name}</b></p>
-  <p className="alb-ace-meta">{s.have?copy.aces.held:copy.aces.locked}{holders(act.hall?.aces[s.id])&&<> · {holders(act.hall?.aces[s.id])}</>}</p>
  </li>
  return <li className="alb-slot" data-state={s.stuck?'stuck':s.have?'held':'empty'} data-dim={act.filter&&!lit(s,act.filter)||undefined}>
   <div className="alb-frame">
    <span className="alb-frame-no" aria-hidden="true">{String(s.slot).padStart(2,'0')}</span>
+   {s.aceCard&&<span className="alb-ace-hint" title={`${copy.aces.stamp} · ${copy.aces.locked}${holders(act.hall?.aces[s.aceCard.id])?` · ${holders(act.hall?.aces[s.aceCard.id])}`:''}`}>{copy.aces.stamp}</span>}
    {s.stuck?<button type="button" className="alb-stuck" style={{['--tilt' as string]:`${TILT[i%TILT.length]}deg`}} onClick={()=>act.open(s)} aria-label={s.crossed?`${s.name}, ${s.code} — ${copy.cross.label}`:`${s.name}, ${s.code}`}><span className="alb-xwrap"><StickerFace s={s} w={w} variant={s.best}/>{s.crossed&&<CrossOut draw={act.justCrossed===s.id}/>}</span></button>
     :s.have?<button type="button" className="alb-peel min-h-tap" disabled={act.busy} onClick={()=>act.stick(s)} aria-label={`Stick ${s.name} in`}>
       {/* eslint-disable-next-line @next/next/no-img-element -- the held sticker peeks out of its backing */}
@@ -87,7 +89,8 @@ function PageView({p,w,act,side}:{p:Wing['pages'][number];w:WingInfo;act:Paramet
 }
 
 export function AlbumApp({wings,catalog,eras,kits,pressed,me:initial,signedIn,profiles,actions,error:initialError=null,aces=[],standing=null,hall=null}:AlbumProps){
- const [filter,setFilter]=useState<Filter>('all'),[justCrossed,setJustCrossed]=useState<string|null>(null)
+ const [filter,setFilter]=useState<Filter>('all'),[justCrossed,setJustCrossed]=useState<string|null>(null),[undo,setUndo]=useState<string|null>(null)
+ useEffect(()=>{if(!undo)return;const t=setTimeout(()=>setUndo(null),7000);return()=>clearTimeout(t)},[undo])
  const [me,setMe]=useState<Me|null>(initial),[err,setErr]=useState<string|null>(initialError),[note,setNote]=useState<string|null>(null),[busy,setBusy]=useState(false)
  const [draw,setDraw]=useState<Drawn|null>(null),[page,setPage]=useState(0),[viewWing,setViewWing]=useState<string|null>(initial?.book?.wing??null),[detail,setDetail]=useState<Slot|null>(null),[back,setBack]=useState(false)
  const [pickWing,setPickWing]=useState<string>(wings[0]?.id??''),[coverName,setCoverName]=useState('')
@@ -106,7 +109,7 @@ export function AlbumApp({wings,catalog,eras,kits,pressed,me:initial,signedIn,pr
  useEffect(()=>{const m=window.matchMedia('(min-width: 64rem)'),f=()=>setStep(m.matches?2:1);f();m.addEventListener('change',f);return()=>m.removeEventListener('change',f)},[])
  const byId=useMemo(()=>new Map(wings.map(w=>[w.id,w])),[wings])
  const views=useMemo(()=>wings.map(w=>wingView(w,catalog,me?.copies??[],pressed,eras,kits,aces)),[wings,catalog,me,pressed,eras,kits,aces])
- const allSlots=useMemo(()=>new Map([...views.flatMap(v=>v.pages.flatMap(p=>p.slots))].map(s=>[s.id,s])),[views])
+ const allSlots=useMemo(()=>new Map([...views.flatMap(v=>v.pages.flatMap(p=>p.slots)),...views.flatMap(v=>v.aces)].map(s=>[s.id,s])),[views])
  const wing=views.find(v=>v.info.id===(viewWing??me?.book?.wing))??views[0]
  const pageOf=(id:string)=>views.flatMap(v=>v.pages).find(p=>p.slots.some(x=>x.id===id))
  const reload=async()=>{const r=await actions.refresh();if(r.ok)setMe(r.data)}
@@ -187,12 +190,13 @@ export function AlbumApp({wings,catalog,eras,kits,pressed,me:initial,signedIn,pr
   {err&&<p className="alb-err" role="alert">{err}</p>}{note&&<p className="alb-ok" role="status">{note}</p>}
   <section className="alb-desk" aria-label="Your envelope">
    {waiting.length||!claimed?<button type="button" className="alb-env-card min-h-tap" data-reward={waiting[0]?.kind==='reward'||undefined} disabled={busy} onClick={()=>void openNext()}>
-     <span className="alb-env-mini" aria-hidden="true"/><span><b>{waiting.length?`${waiting.length} envelope${waiting.length===1?'':'s'} waiting`:'Today’s envelope is here'}</b><small>{waiting[0]?.why?copy.why[waiting[0].why]:'Two stickers from the whole album · tap to tear it open'}</small></span></button>
-    :<p className="alb-env-done"><b>Today’s envelope is open.</b> The next one lands in <NextIn/>.</p>}
+     <span className="alb-env-pack" aria-hidden="true"><svg viewBox="0 0 300 420"><RetroFront kind="pack" wing={byId.get(book.wing)?.name??''} count={2} chips={wings.map(x=>x.primary)}/></svg><i/></span><span className="alb-env-say"><b>{waiting.length?`${waiting.length} envelope${waiting.length===1?'':'s'} waiting`:'Today’s envelope is here'}</b><small>{waiting[0]?.why?copy.why[waiting[0].why]:'Two stickers from the whole album · tap to tear it open'}</small><em className="alb-env-go">Tear it open</em></span></button>
+    :<p className="alb-env-done"><span className="alb-env-mini sleeping" aria-hidden="true"/><b>Today’s envelope is open.</b> The next one lands in <NextIn/>.</p>}
+   <details className="alb-code-wrap" open={!!code||undefined}><summary className="min-h-tap">Have a code?</summary>
    <form className="alb-code" onSubmit={e=>{e.preventDefault();const c=code.trim();if(c)void run(()=>actions.redeem(c),'Free packet! It is waiting on the table — tap it to tear it open.').then(ok=>{if(ok)setCode('')})}}>
     <label><span>Have a code?</span><input className="min-h-tap" value={code} onChange={e=>setCode(e.target.value.toUpperCase().replace(/[^A-Z0-9_-]/g,''))} placeholder="From our socials" maxLength={40} autoComplete="off" autoCapitalize="characters" spellCheck={false}/></label>
     <button type="submit" className="alb-btn min-h-tap" disabled={busy||code.length<3}>Get my packet</button>
-   </form>
+   </form></details>
    <details className="alb-change"><summary className="min-h-tap">My club: {byId.get(book.wing)?.name} · change</summary>
     <div className="alb-wing-grid">{wings.map(w=><button key={w.id} type="button" className="alb-wing-pick min-h-tap" data-on={book.wing===w.id||undefined} style={livery(w)} disabled={busy}
      onClick={()=>void run(()=>actions.wing(w.id),`${w.name} is your club — its colours on your cover.`).then(ok=>{if(ok){setViewWing(w.id);setLeaf(null);setPage(0)}})}>
@@ -244,15 +248,19 @@ export function AlbumApp({wings,catalog,eras,kits,pressed,me:initial,signedIn,pr
     onStick={async()=>{const r=await actions.stick(stickOne.id);if(!r.ok)setErr(r.error);else stuckMade.current=madeNote(r.data);return r.ok}}
     onDone={ok=>{setStickOne(null);if(ok){setNote(stuckMade.current??`${stickOne.name} is in your album.`);stuckMade.current=null;void reload()}}}/></div></Overlay>}
   {detail&&wing&&<Overlay label={detail.name}><div className="alb-table alb-detail">
+   <div className="alb-detail-card">
    <div className="alb-flip" data-back={back||undefined}>{back?<StickerBack s={detail} w={byId.get(detail.id.split(':')[0]!)!} profiles={profiles}/>:detail.ace?<AceFace s={detail} w={byId.get(detail.id.split(':')[0]!)!} big/>:<span className="alb-xwrap"><StickerFace s={detail} w={byId.get(detail.id.split(':')[0]!)!} variant={detail.best} big/>{detail.crossed&&<CrossOut draw={justCrossed===detail.id}/>}</span>}</div>
+    {!detail.ace&&detail.stuck&&!back&&<MarkerTool crossed={!!detail.crossed} busy={busy} onUse={async on=>{const d=detail;setDetail({...d,crossed:on});setJustCrossed(on?d.id:null);setUndo(on?d.id:null)
+     setBusy(true);setErr(null);const r=await actions.cross(d.id,on);setBusy(false);if(!r.ok){setErr(r.error);setDetail({...d});setUndo(null);return}await reload()}}/>}
+   </div>
+   <div className="alb-detail-info"><p className="alb-k"><span className="tabular-nums">{detail.code}</span> · {byId.get(detail.id.split(':')[0]!)?.name}</p><h2 dir="auto">{detail.name}</h2>{detail.era&&<p>{detail.era}</p>}
+    {profiles&&<Link className="alb-detail-profile" href={`/players/${detail.person}`}>His profile — every club ›</Link>}</div>
+   {undo===detail.id&&<p className="alb-undo" role="status"><span>{copy.cross.label}</span><button type="button" className="min-h-tap" onClick={async()=>{const d=detail;setUndo(null);setDetail({...d,crossed:false});setJustCrossed(null);const r=await actions.cross(d.id,false);if(!r.ok){setErr(r.error);return}await reload()}}>{copy.cross.undoNow}</button></p>}
    <div className="alb-reveal-act">{(()=>{const ring=(wing?.pages??[]).flatMap(p=>p.slots).filter(x=>x.stuck),i=ring.findIndex(x=>x.id===detail.id);return ring.length>1&&i>=0?<>
      <button type="button" className="alb-btn ghost min-h-tap" aria-label="Previous sticker" onClick={()=>{setBack(false);setDetail(ring[(i-1+ring.length)%ring.length]!)}}>‹</button>
      <button type="button" className="alb-btn min-h-tap" onClick={()=>setBack(b=>!b)}>{back?'Front':'Turn it over'}</button>
      <button type="button" className="alb-btn ghost min-h-tap" aria-label="Next sticker" onClick={()=>{setBack(false);setDetail(ring[(i+1)%ring.length]!)}}>›</button></>
      :<button type="button" className="alb-btn min-h-tap" onClick={()=>setBack(b=>!b)}>{back?'Front':'Turn it over'}</button>})()}
-    {!detail.ace&&detail.stuck&&!back&&<button type="button" className="alb-btn alb-btn-marker min-h-tap" disabled={busy} data-on={detail.crossed||undefined}
-     onClick={async()=>{const on=!detail.crossed,d=detail;setDetail({...d,crossed:on});setJustCrossed(on?d.id:null);setBusy(true);setErr(null)
-      const r=await actions.cross(d.id,on);setBusy(false);if(!r.ok){setErr(r.error);setDetail({...d});return}setNote(on?copy.cross.done:copy.cross.undone);await reload()}}>{detail.crossed?copy.cross.undo:copy.cross.do}</button>}
     <button type="button" className="alb-btn ghost min-h-tap" onClick={()=>{setDetail(null);setBack(false)}}>Close</button></div>
   </div></Overlay>}
  </main>
