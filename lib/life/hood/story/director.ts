@@ -74,7 +74,9 @@ export function nextMissions(state: StoryState): Offer[] {
   // (the one done least often first, so the week is never the same chore twice in a row)
   const standing = main.length ? [] : rotate(standingFor(state.age), state).map(m => offer(state, m, 'standing'))
   // the Monday after a big night comes first: the one he gave up for it is waiting (heist.ts)
-  const monday = sides.filter(o => isMonday(o.mission)), rest = sides.filter(o => !isMonday(o.mission))
+  // the club's own track comes first among the small jobs: its station is the story of that club (tracks/), never under the fold of a menu
+  const track = (o: Offer) => (o.mission.needs?.has ?? []).some(f => f.startsWith('track:')) ? 0 : 1
+  const monday = sides.filter(o => isMonday(o.mission)), rest = sides.filter(o => !isMonday(o.mission)).map((o, i) => ({o, i})).sort((a, b) => track(a.o) - track(b.o) || a.i - b.i).map(x => x.o)
   return [...monday, ...main, ...rest, ...standing].filter(o => o.approaches.length > 0)
 }
 
