@@ -8,7 +8,7 @@ export type CopyRow=[id:string,copies:number,stuck:boolean,best:Variant]
 export type Waiting={id:string;kind:'daily'|'starter'|'bonus'|'pick'|'trade'|'swap'|'coupon';stickers:string[];variants:Variant[];fresh:boolean[]}
 export type Book={wing:string;cover:{name?:string};picks:number;weekDays:number;claimedToday:boolean|null;envelopes:number;since:string}
 export type Me={ok:boolean;today:string;book:Book|null;copies?:CopyRow[];waiting?:Waiting[]}
-export type Pressed={file:string;status:'photo'|'silhouette';frame?:'club'|'archive'|null;source?:{author?:string;license?:string;page?:string;licenseUrl?:string;file?:string;via?:string;image?:string}|null;traits?:unknown;portrait?:'painted'|'card'|null}
+export type Pressed={file:string;status:'photo'|'silhouette';frame?:'club'|'archive'|null;source?:{author?:string;license?:string;page?:string;licenseUrl?:string;file?:string;via?:string;image?:string}|null;traits?:unknown;portrait?:'painted'|'card'|null;rev?:string}
 export type WingInfo={id:string;name:string;primary:string;on:string;initials:string;code:string;crest:string|null}
 export type Slot={id:string;slot:number;page:number;person:string;name:string;era:string;have:boolean;stuck:boolean;copies:number;best:Variant;image:string|null;credit:Pressed['source'];archive:boolean;painted?:boolean;card?:boolean;fm?:boolean;code:string;kit:string|null}
 export type Page={no:number;era:string;slots:Slot[];done:number}
@@ -16,7 +16,7 @@ export type Wing={info:WingInfo;pages:Page[];have:number;stuck:number;total:numb
 
 /** a short mark of what the press made (photo or drawn face): a new pressing gets a new address, so no cache keeps the old one */
 export function pressMark(p:Pressed):string{
- const t=JSON.stringify([p.status,p.frame,p.source?.file??null,p.traits??null,p.portrait??null,'manager-1'])
+ const t=JSON.stringify([p.status,p.frame,p.source?.file??null,p.traits??null,p.portrait??null,p.rev??null,'rev-1'])
  let h=2166136261
  for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}
  return (h>>>0).toString(36)
