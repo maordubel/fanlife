@@ -2,13 +2,14 @@ import 'server-only'
 import edition from '@/content/generated/album-edition-1.json'
 import ledger from '@/content/generated/album-stickers.json'
 import albumClubs from '@/content/generated/album-clubs.json'
+import acesFile from '@/content/manual/album-aces.json'
 import {createClient} from '@/lib/supabase/server'
 import {readState} from '@/lib/master/store'
 import {evaluationMode} from '@/lib/master/mode'
 import {gateAccess} from '@/lib/clubs/access'
 import {crestFor} from '@/lib/clubs/crest'
 import type {EditionFile} from './curate'
-import type {CatalogRow,Me,Pressed,WingInfo} from './view'
+import type {AceRow,CatalogRow,Hall,Me,Pressed,Standing,WingInfo} from './view'
 import {pressMark} from './view'
 
 /**
@@ -23,6 +24,9 @@ export const PRESSED=(ledger as unknown as {stickers:Record<string,Pressed>}).st
 export const CATALOG:CatalogRow[]=Object.entries(ED.wings).flatMap(([club,rows])=>rows.map(r=>[`${club}:${r.slot}`,club,r.slot,r.page,r.person_id,r.name] as CatalogRow))
 /** the measured club shirt each drawn figure wears (rule club-shirt-only) */
 export const KITS:Record<string,string>=Object.fromEntries(Object.entries(ED.wings).flatMap(([club,rows])=>rows.filter(r=>r.kit).map(r=>[`${club}:${r.slot}`,r.kit!])))
+/** the aces (content/manual/album-aces.json — the database holds the same rows as edition 90, ace = true) */
+export const ACES:AceRow[]=Object.entries((acesFile as unknown as {aces:Record<string,{slot:number;base:string;name:string;era:string;person_id:string}[]>}).aces)
+ .flatMap(([club,rows])=>rows.map(r=>({id:`${club}:${r.slot}`,club,slot:r.slot,base:r.base,name:r.name,era:r.era,person:r.person_id})))
 export const ERAS:Record<string,string>=Object.fromEntries(Object.entries(ED.wings).flatMap(([club,rows])=>rows.map(r=>[`${club}:${r.slot}`,r.era])))
 
 export async function openWings(owner:boolean):Promise<WingInfo[]>{
@@ -81,3 +85,7 @@ export async function heldOf(ids:string[]):Promise<Set<string>>{
  const r=await readMe().catch(()=>null)
  return new Set((r&&r.ok?r.data.copies??[]:[]).filter(c=>ids.includes(c[0])&&(c[1]>0||c[2])).map(c=>c[0]))
 }
+
+/** the quiet race and the album's public record (01.12.2026); a failure reads as nothing to show, never a broken page */
+export const readStanding=()=>call<Standing>('worker_album_standing')
+export const readHall=()=>call<Hall>('worker_album_hall')

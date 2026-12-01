@@ -1,5 +1,6 @@
 'use server'
 
+import { rumbleResult } from '@/lib/album/award'
 import { playRoyalRumbleHeadToHead, type RoyalRumbleResult, type RoyalRumbleSelection } from '@/lib/game/royal-rumble'
 import { ROYAL_RUMBLE_DRAFT_VERSION, parseLivePicks, parseSelection, toLivePicks } from '@/lib/game/royal-rumble-public'
 import { createClient } from '@/lib/supabase/server'
@@ -89,5 +90,8 @@ export async function resolveRoyalRumbleLive(roomId: string): Promise<RoyalRumbl
   if (matchSeed === null || hostOfferSeed === null || guestOfferSeed === null || !hostPicks || !guestPicks) return null
   const resolved = playRoyalRumbleHeadToHead(matchSeed, hostOfferSeed, hostPicks, guestOfferSeed, guestPicks)
   if (!resolved) return null
-  return auth.user.id === row.host_user_id ? resolved.home : resolved.away
+  const mine = auth.user.id === row.host_user_id ? resolved.home : resolved.away
+  // the live room's result, recorded once for this fan (a poll that resolves the room again is a replay and counts nothing)
+  if (mine) await rumbleResult(`r:${String(roomId).toLowerCase()}`, mine.winner === 'us')
+  return mine
 }

@@ -10,6 +10,7 @@ import {careerView,type CardView,type CareerView} from '@/lib/legends/view'
 import {withHighlights} from '@/lib/legends/kits'
 import {coversFor,type CoverData} from '@/lib/legends/cover'
 import {buildRecords,type Records,type SeasonSource} from '@/lib/legends/records'
+import {albumAward} from '@/lib/album/award'
 
 /**
  * LEGENDS MANAGER's server actions. The browser sends an intent with the revision it saw and a fresh key; the server reads who
@@ -52,6 +53,8 @@ export async function legendsAction(id:string,raw:unknown):Promise<{ok:true;view
   if(!out)return {ok:false,error:'Career not found.',code:'missing'}
   if('error' in out)return out.error as Fail
   if(out.career.pendingArchive?.length)await flushArchives(id).catch(()=>0)
+  // THE ALBUM (01.12.2026): a title won here pays an ace of the club — decided on this server, keyed by career and season
+  if(cur)for(const h of out.career.history.slice(cur.career.history.length))if(h.champion)await albumAward('manager_title',`${id}:${h.ordinal}`,out.career.clubId)
   return {ok:true,view:await withHighlights(slim(careerView(out.career)),out.career),replay:out.replay,...(note?{note}:{})}
  }catch(e){return fail(e,'The move could not be saved. Try again.')}
 }

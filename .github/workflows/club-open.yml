@@ -68,7 +68,7 @@ jobs:
       - name: Check — types
         id: types
         if: steps.ask.outputs.ids != ''
-        run: NODE_OPTIONS=--max-old-space-size=6000 npx tsc --noEmit -p tsconfig.all.json
+        run: NODE_OPTIONS=--max-old-space-size=6000 npm run typecheck
       - name: Check — club tests and the compile
         id: tests
         if: steps.ask.outputs.ids != ''

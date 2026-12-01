@@ -49,3 +49,6 @@ export async function swapAccept(id:string):Promise<R<unknown>>{const g=await ga
 
 /** a promotion code (posted on FAN LIFE's social accounts) → free packets, checked and spent by the database */
 export async function redeemCode(code:string):Promise<R<{packets:number}>>{const g=await gate();if(!g.ok)return g;const c=code.replace(/\s/g,'').slice(0,40);if(c.length<3)return {ok:false,error:'That is not a code.'};return call<{packets:number}>('worker_album_redeem',{p_code:c})}
+
+/** the black-marker X over a man the fan cannot stand (01.12.2026): his own album only; `on:false` rubs it out */
+export async function crossOut(id:string,on:boolean):Promise<R<unknown>>{const g=await gate();if(!g.ok)return g;if(!ID.test(id)||typeof on!=='boolean')return {ok:false,error:'Bad sticker.'};return call('worker_album_cross',{p_sticker:id,p_on:on})}
