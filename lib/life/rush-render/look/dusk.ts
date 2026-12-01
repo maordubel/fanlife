@@ -17,6 +17,7 @@ import {decadeOf, lampTone} from '../era'
 import {dressTown, shopTexture, shutterTexture, signMarks, type Front, type Town} from './town'
 import {townRow} from './townTable'
 import {balloonColours} from './balloons'
+import {scooterGeometry} from './scooter'
 import {CLUB_TOWN} from '@/lib/life/flowArtSpec'
 
 export const DUSK = {
@@ -308,12 +309,13 @@ export function dressDusk(x: DuskCtx): Dusk {
   { const spots: number[] = []; for (let z = zTop - 10; z > goalZ + 30; z -= 31) if (!nearCross(z, 8)) spots.push(z)
     const bins = instanced(keep(new THREE.CylinderGeometry(0.28, 0.25, 0.9, 12)), std('#3f4a45', {roughness: 0.6, metalness: 0.2}), spots.length * 2)
     const bench = instanced(keep(mergeGeometries([fb2(1.6, 0.08, 0.5, 0, 0.45, 0), fb2(1.6, 0.5, 0.06, 0, 0.8, -0.23), fb2(0.08, 0.45, 0.45, -0.7, 0.22, 0), fb2(0.08, 0.45, 0.45, 0.7, 0.22, 0)])!), std('#4a3a2c', {roughness: 0.8}), spots.length)
-    const scoot = instanced(keep(mergeGeometries([fb2(0.2, 0.1, 1.1, 0, 0.38, 0), fb2(0.05, 0.9, 0.05, 0, 0.8, 0.5), fb2(0.5, 0.05, 0.05, 0, 1.25, 0.5), new THREE.CylinderGeometry(0.17, 0.17, 0.09, 12).rotateZ(Math.PI / 2).translate(0, 0.17, 0.45), new THREE.CylinderGeometry(0.17, 0.17, 0.09, 12).rotateZ(Math.PI / 2).translate(0, 0.17, -0.45)])!), std('#7a7f89', {roughness: 0.4, metalness: 0.5}), spots.length)
+    // a scooter's own measures and two tones, along the wall (look/scooter.ts): it was a dark bar on two big discs across the lane
+    const scoot = instanced(keep(scooterGeometry()), std('#ffffff', {roughness: 0.45, metalness: 0.35, vertexColors: true}), spots.length)
     let bi = 0, ci = 0, si = 0; spots.forEach((z, k) => { const s = k % 2 ? 1 : -1
       put(bins, bi++, s * 10.3, 0.62, z + 3); put(bins, bi++, -s * 10.4, 0.62, z - 9)
       put(bench, ci++, -s * 10.2, 0.16, z - 3, 1, 1, 1, -s * Math.PI / 2)
-      put(scoot, si++, s * 9.4, 0.16, z - 14, 1, 1, 1, Math.PI / 2 + rnd() * 0.4)
-      taken.push({x: s * 10.3, z: z + 3, r: 0.6}, {x: -s * 10.4, z: z - 9, r: 0.6}, {x: -s * 10.2, z: z - 3, r: 1.1}, {x: s * 9.4, z: z - 14, r: 0.8}) })
+      put(scoot, si++, s * 10.05, 0.16, z - 14, 1, 1, 1, (rnd() - 0.5) * 0.3)
+      taken.push({x: s * 10.3, z: z + 3, r: 0.6}, {x: -s * 10.4, z: z - 9, r: 0.6}, {x: -s * 10.2, z: z - 3, r: 1.1}, {x: s * 10.05, z: z - 14, r: 0.5}) })
     bins.count = bi; bench.count = ci; scoot.count = si
     // two bus stops: a lit shelter on the pavement
     for (const [sx, sz] of [[1, -46], [-1, -186]] as const) { const z = nearCross(sz, 9) ? sz - 12 : sz; taken.push({x: sx * 9.5, z, r: 2.2})
