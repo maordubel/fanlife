@@ -7,8 +7,8 @@ import type {AceRow,CatalogRow,CopyRow,Hall,Me,Pressed,Standing,Variant,WingInfo
 export function AlbumHarness({view,wings,catalog,eras,kits,pressed,aces,today='2026-11-18'}:{today?:string;view:string;wings:WingInfo[];catalog:CatalogRow[];eras:Record<string,string>;kits:Record<string,string>;pressed:Record<string,Pressed>;aces:AceRow[]}){
  const wing=wings.find(w=>w.id==='panathinaikos')?.id??wings[0]!.id
  const st=useRef({book:view==='new'||view==='out'?null as Me['book']:{wing,cover:{name:'Nikos'},picks:1,weekDays:3,claimedToday:view==='envelope'?false:false,envelopes:9,since:'2026-11-01T10:00:00Z'},
-  copies:new Map<string,CopyRow>(),seq:0,offers:[] as {id:string;give:string;want:string;since:string}[]})
- useMemo(()=>{if(!st.current.book)return;const ids=catalog.filter(r=>r[1]===wing).map(r=>r[0]);ids.slice(0,14).forEach((id,i)=>st.current.copies.set(id,[id,i%4===0?3:1,i<10,i===2?'gold':i===5?'silver':'base']));ids.slice(20,23).forEach(id=>st.current.copies.set(id,[id,2,false,'base']))},[catalog,wing])
+  copies:new Map<string,CopyRow>(),seq:0,bag:[] as string[],mine:[] as string[],recent:[] as {gave:string;got:string;at:string}[]})
+ useMemo(()=>{st.current.bag=catalog.filter(r=>r[1]!==wing).slice(5,6).map(r=>r[0]);if(!st.current.book)return;const ids=catalog.filter(r=>r[1]===wing).map(r=>r[0]);ids.slice(0,14).forEach((id,i)=>st.current.copies.set(id,[id,i%4===0?3:1,i<10,i===2?'gold':i===5?'silver':'base']));ids.slice(20,23).forEach(id=>st.current.copies.set(id,[id,2,false,'base']))},[catalog,wing])
  const me=():Me=>({ok:true,today,book:st.current.book,copies:[...st.current.copies.values()],waiting:[]})
  const ok=<T,>(data:T)=>Promise.resolve({ok:true as const,data})
  const draw=():Drawn=>{const b=st.current.book!,pool=catalog.filter(r=>r[1]===b.wing).map(r=>r[0]),out:string[]=[]
@@ -25,12 +25,12 @@ export function AlbumHarness({view,wings,catalog,eras,kits,pressed,aces,today='2
   trade:(give,want)=>{for(const g of give){const c=st.current.copies.get(g)!;st.current.copies.set(g,[g,c[1]-1,c[2],c[3]])}st.current.copies.set(want,[want,1,false,'base']);return ok({})},
   refresh:()=>ok(me()),signIn:()=>{},
   cross:(id,on)=>{const c=st.current.copies.get(id);if(!c||!c[2])return Promise.resolve({ok:false as const,error:'Stick him in first.'});st.current.copies.set(id,[c[0],c[1],c[2],c[3],on]);return ok({})},
-  // a sample board (labelled sample in the QA screen): two collectors' offers built from this catalogue
-  swaps:()=>{const ids=catalog.map(r=>r[0]),mine=[...st.current.copies.values()].filter(c=>c[1]>1).map(c=>c[0]),miss=ids.filter(id=>!st.current.copies.has(id))
-   return ok({mine:st.current.offers,board:[{id:'00000000-0000-4000-8000-0000000000a1',give:miss[3]!,want:mine[0]??ids[0]!,since:'2026-11-18T09:00:00Z',who:'Collector #'+'40675',fits:!!mine[0]},{id:'00000000-0000-4000-8000-0000000000a2',give:miss[40]!,want:ids[200]!,since:'2026-11-18T08:00:00Z',who:'Collector #'+'08812',fits:false}],done:[]})},
-  swapOffer:(give,want)=>{st.current.offers=[...st.current.offers,{id:'00000000-0000-4000-8000-0000000000b'+st.current.offers.length,give,want,since:'2026-11-18T10:00:00Z'}];return ok({})},
-  swapCancel:(id)=>{st.current.offers=st.current.offers.filter(o=>o.id!==id);return ok({})},
-  swapAccept:()=>ok({}),
+  // the swap bag in memory: one sample spare waits from another collector; the first drop pulls it, the next one waits
+  bag:()=>ok({inBag:st.current.bag.length,waiting:st.current.mine.map((x,k)=>({id:'00000000-0000-4000-8000-0000000000c'+k,sticker:x,at:'2026-11-18T10:00:00Z'})),recent:st.current.recent}),
+  bagDrop:(give)=>{const c=st.current.copies.get(give);if(!c||c[1]<2)return Promise.resolve({ok:false as const,error:'Only a spare goes in the bag.'});st.current.copies.set(give,[c[0],c[1]-1,c[2],c[3],c[4]])
+   const other=st.current.bag.shift();if(!other){st.current.mine.push(give);return ok({waiting:true})}
+   const o=st.current.copies.get(other);st.current.copies.set(other,o?[o[0],o[1]+1,o[2],o[3],o[4]]:[other,1,false,'base']);st.current.recent.unshift({gave:give,got:other,at:'2026-11-18T10:05:00Z'});return ok({got:other,from:'Collector #'+'40675'})},
+  bagTakeBack:()=>{const x=st.current.mine.pop();if(x){const c=st.current.copies.get(x)!;st.current.copies.set(x,[c[0],c[1]+1,c[2],c[3],c[4]])}return ok({})},
   redeem:(c)=>c==='WRONG'?Promise.resolve({ok:false as const,error:'That code is not valid (or not any more).'}):ok({packets:1})}
  const initial=view==='out'?null:me()
  // ?view=ace — a reward envelope from a Legends Manager title, with an ace of the club as its last card (01.12.2026)

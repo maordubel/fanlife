@@ -52,3 +52,9 @@ export async function redeemCode(code:string):Promise<R<{packets:number}>>{const
 
 /** the black-marker X over a man the fan cannot stand (01.12.2026): his own album only; `on:false` rubs it out */
 export async function crossOut(id:string,on:boolean):Promise<R<unknown>>{const g=await gate();if(!g.ok)return g;if(!ID.test(id)||typeof on!=='boolean')return {ok:false,error:'Bad sticker.'};return call('worker_album_cross',{p_sticker:id,p_on:on})}
+
+/** the swap bag (01.12.2026): drop a spare, pull out another collector's at random — checked and moved by the database */
+export type BagBoard={inBag:number;waiting:{id:string;sticker:string;at:string}[];recent:{gave:string;got:string;at:string}[]}
+export async function bag():Promise<R<BagBoard>>{const g=await gate();if(!g.ok)return g;return call<BagBoard>('worker_album_bag_board')}
+export async function bagDrop(give:string):Promise<R<{got?:string;from?:string;waiting?:boolean}>>{const g=await gate();if(!g.ok)return g;if(!ID.test(give))return {ok:false,error:'Bad sticker.'};return call('worker_album_bag_drop',{p_give:give})}
+export async function bagTakeBack(id:string):Promise<R<unknown>>{const g=await gate();if(!g.ok)return g;if(!UUID.test(id))return {ok:false,error:'Bad bag.'};return call('worker_album_bag_take_back',{p_bag:id})}
