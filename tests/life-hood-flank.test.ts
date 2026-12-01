@@ -34,7 +34,7 @@ describe('LIFE · depth on the bare walls', () => {
   })
   it('wears the street\'s own PBR sets: plaster under the walls, asphalt and slabs on the ground, with provenance', () => {
     expect(readFileSync('lib/life/rush-render/look/flank.ts', 'utf8')).toContain('/life/town/tex/scn/plaster')
-    expect(readFileSync('lib/life/rush-render/surfaces.ts', 'utf8')).toMatch(/set: 'sidewalk', tile: 0\.8, gain/)
+    expect(readFileSync('lib/life/rush-render/surfaces.ts', 'utf8')).toMatch(/set: 'sidewalk', tile: 0\.8, gain: 0\.72/)
     expect(readFileSync('public/life/town/REALISM-ASSETS.md', 'utf8')).toContain('Scenario PATINA Material')
     for (const m of ['plaster', 'asphalt', 'sidewalk']) for (const k of ['basecolor', 'normal', 'roughness']) for (const s of [512, 1024])
       expect(readFileSync(`public/life/town/tex/scn/${m}/${k}-${s}.webp`).length).toBeLessThan(s === 512 ? 160_000 : 600_000)

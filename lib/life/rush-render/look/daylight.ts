@@ -83,7 +83,7 @@ export function createDaylight(x: DaylightCtx): Daylight {
     if (t.kind === 'glow') m.color!.copy(t.base).multiplyScalar(light.glow)
     else if (t.kind === 'lit') { const k = Math.min(1, light.lit); m.color!.copy(tmp.copy(t.day).lerp(t.base, k)); if (light.lit > 1) m.color!.multiplyScalar(light.lit) }
     else m.emissiveIntensity = t.k * light.lit
-    if (t.ground) { const g = m as unknown as THREE.MeshStandardMaterial, dry = Math.max(0, Math.min(1, 1 - light.wet)); g.roughness = t.ground.rough + (0.92 - t.ground.rough) * dry; g.metalness = t.ground.metal * (1 - dry); g.color.copy(t.ground.col).multiplyScalar((1 + dry * 1.6) * ((m as unknown as THREE.Material).userData.groundGain ?? 1)) }
+    if (t.ground) { const g = m as unknown as THREE.MeshStandardMaterial, dry = Math.max(0, Math.min(1, 1 - light.wet)); g.roughness = t.ground.rough + (0.92 - t.ground.rough) * dry; g.metalness = t.ground.metal * (1 - dry); const ud = (m as unknown as THREE.Material).userData, tn = ud.groundTint as readonly number[] | undefined; g.color.copy(t.ground.col).multiplyScalar((1 + dry * 1.6) * (ud.groundGain ?? 1)); if (tn) { g.color.r *= tn[0]!; g.color.g *= tn[1]!; g.color.b *= tn[2]! } }
     if (t.wall) m.color!.copy(t.wall).multiplyScalar(1 + (light.plate - 1) * 1.5 * (light.plate > 1 ? 1 : 0.6))
   }
   function scan() {

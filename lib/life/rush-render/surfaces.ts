@@ -72,7 +72,9 @@ export function loadSurface(name: SurfaceName, base = '/life/rush/tex'): Promise
  * The pavement is 40 cm slabs, four to a tile (0.8 m); the road tile is 4 m. Laid instead of the loom tiles when they load.
  */
 /** `gain`: these colour maps are lighter than the loom tiles (asphalt mean ~125 against ~35), so the tone the day lifts is scaled to match */
-export const SCN: Partial<Record<SurfaceName, {set: string; tile: number; gain: number}>> = {asphalt: {set: 'asphalt', tile: 4, gain: 0.34}, slabs: {set: 'sidewalk', tile: 0.8, gain: 0.72}}
+/** `tint`: the asphalt map is a cool grey and the sky's fill is blue; a warm tint keeps the road a neutral-warm grey (measured
+ *  on the 390 frames, 1.12.2026: road luminance 0.26 before the set, 0.56 at gain 0.34, 0.34 at 0.16: 0.125 with the tint) */
+export const SCN: Partial<Record<SurfaceName, {set: string; tile: number; gain: number; tint?: readonly [number, number, number]}>> = {asphalt: {set: 'asphalt', tile: 4, gain: 0.125, tint: [1.2, 1.02, 0.78]}, slabs: {set: 'sidewalk', tile: 0.8, gain: 0.72}}
 const scnCache = new Map<string, Promise<Loaded | null>>()
 export function loadScn(name: SurfaceName, size: 512 | 1024, base = '/life/town/tex/scn'): Promise<Loaded | null> {
   const sp = SCN[name]; if (!sp) return Promise.resolve(null)
@@ -87,7 +89,7 @@ export function dressSurface(mat: THREE.MeshStandardMaterial, name: SurfaceName,
   if (SPEC[name].own) { mat.roughnessMap = s.rough; mat.roughness = 1; mat.metalness = 0 }
   else if (wet) { mat.roughnessMap = s.rough; mat.roughness = 1; mat.metalness = Math.min(mat.metalness, 0.12) } else { mat.roughnessMap = null; mat.roughness = Math.max(mat.roughness, 0.78) }
   const sc = scn ? SCN[name] : undefined
-  mat.color.set(SPEC[name].tone); if (sc) { mat.color.multiplyScalar(sc.gain); mat.userData.groundGain = sc.gain }
+  mat.color.set(SPEC[name].tone); if (sc) { mat.color.multiplyScalar(sc.gain); mat.userData.groundGain = sc.gain; if (sc.tint) { mat.color.r *= sc.tint[0]; mat.color.g *= sc.tint[1]; mat.color.b *= sc.tint[2]; mat.userData.groundTint = sc.tint } }
   const k = 1 / (sc?.tile ?? SPEC[name].tile)
   mat.onBeforeCompile = sh => {
     sh.uniforms.uWorldUv = {value: k}
