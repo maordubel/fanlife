@@ -66,12 +66,29 @@ export function loadSurface(name: SurfaceName, base = '/life/rush/tex'): Promise
  * Lays a loaded surface on a material in world space (x/z on the ground). `wet`: the roughness tile is used
  * (puddles become mirrors); dry, the ground keeps one dull roughness and only the relief changes.
  */
-export function dressSurface(mat: THREE.MeshStandardMaterial, name: SurfaceName, s: Loaded, wet: boolean) {
+/**
+ * The street's own PBR sets (look round, 1.12.2026; Scenario PATINA Material, the owner's account; public/life/town/tex/scn):
+ * colour, a real normal map and roughness for the road and the pavement, 512 px on a phone and 1024 on a full machine.
+ * The pavement is 40 cm slabs, four to a tile (0.8 m); the road tile is 4 m. Laid instead of the loom tiles when they load.
+ */
+/** `gain`: these colour maps are lighter than the loom tiles (asphalt mean ~125 against ~35), so the tone the day lifts is scaled to match */
+export const SCN: Partial<Record<SurfaceName, {set: string; tile: number; gain: number}>> = {asphalt: {set: 'asphalt', tile: 4, gain: 0.34}, slabs: {set: 'sidewalk', tile: 0.8, gain: 0.72}}
+const scnCache = new Map<string, Promise<Loaded | null>>()
+export function loadScn(name: SurfaceName, size: 512 | 1024, base = '/life/town/tex/scn'): Promise<Loaded | null> {
+  const sp = SCN[name]; if (!sp) return Promise.resolve(null)
+  const key = `${name}-${size}`, hit = scnCache.get(key); if (hit) return hit
+  const p = Promise.all(['basecolor', 'normal', 'roughness'].map(k => image(`${base}/${sp.set}/${k}-${size}.webp`)))
+    .then(([c, n, r]) => ({map: wrap(new THREE.Texture(c!), true), normal: wrap(new THREE.Texture(n!)), rough: wrap(new THREE.Texture(r!))}), () => null)
+  scnCache.set(key, p); return p
+}
+
+export function dressSurface(mat: THREE.MeshStandardMaterial, name: SurfaceName, s: Loaded, wet: boolean, scn = false) {
   mat.map = s.map; mat.normalMap = s.normal; mat.normalScale.set(1, 1)
   if (SPEC[name].own) { mat.roughnessMap = s.rough; mat.roughness = 1; mat.metalness = 0 }
   else if (wet) { mat.roughnessMap = s.rough; mat.roughness = 1; mat.metalness = Math.min(mat.metalness, 0.12) } else { mat.roughnessMap = null; mat.roughness = Math.max(mat.roughness, 0.78) }
-  mat.color.set(SPEC[name].tone)
-  const k = 1 / SPEC[name].tile
+  const sc = scn ? SCN[name] : undefined
+  mat.color.set(SPEC[name].tone); if (sc) { mat.color.multiplyScalar(sc.gain); mat.userData.groundGain = sc.gain }
+  const k = 1 / (sc?.tile ?? SPEC[name].tile)
   mat.onBeforeCompile = sh => {
     sh.uniforms.uWorldUv = {value: k}
     sh.vertexShader = 'uniform float uWorldUv;\n' + sh.vertexShader.replace('#include <uv_vertex>', `#include <uv_vertex>
@@ -90,6 +107,6 @@ vNormalMapUv = wUv;
 vRoughnessMapUv = wUv;
 #endif`)
   }
-  mat.customProgramCacheKey = () => `rush-ground-${name}-${wet ? 'w' : 'd'}`
+  mat.customProgramCacheKey = () => `rush-ground-${name}-${wet ? 'w' : 'd'}-${sc ? 's' : 'l'}`
   mat.needsUpdate = true
 }

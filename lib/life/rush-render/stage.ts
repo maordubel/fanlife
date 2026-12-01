@@ -35,7 +35,7 @@ import {dressHood, type HoodDress, type TalkDir} from './hood'
 import {dressLife, type LifeDress} from './life'
 import type {AmbState} from '@/lib/life/hood/ambient'
 import {dressFlat} from './flat'
-import {dressSurface, loadSurface, type SurfaceName} from './surfaces'
+import {dressSurface, loadScn, loadSurface, SCN, type SurfaceName} from './surfaces'
 import {loadProps, propCopy} from './props'
 import {dressDusk, DUSK, type Block, type Dusk} from './look/dusk'
 import {createDaylight, type Daylight} from './look/daylight'
@@ -1725,7 +1725,8 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
 
   // the loom ground (surfaces.ts): laid on when it arrives, never waited for; textures are shared by every run, so not disposed here
   let gone = false
-  for (const name of Object.keys(grounds) as SurfaceName[]) if (grounds[name].length) void loadSurface(name).then(s2 => { if (s2 && !gone) grounds[name].forEach(m => dressSurface(m, name, s2, wet)) })
+  // the road and the pavement wear the street's own PBR sets when they load (surfaces.ts → SCN), the loom tiles otherwise
+  for (const name of Object.keys(grounds) as SurfaceName[]) if (grounds[name].length) void (SCN[name] && level.hood ? loadScn(name, lite ? 512 : 1024) : Promise.resolve(null)).then(sc => sc ? {s2: sc, scn: true} : loadSurface(name).then(s2 => ({s2, scn: false}))).then(({s2, scn}) => { if (s2 && !gone) { grounds[name].forEach(m => dressSurface(m, name, s2, wet, scn)); day?.again() } })
   // the kiln models (props.ts) take the place of the drawn pickups and bins when they arrive; the sticker keeps its printed face
   void loadProps().then(lib => {
     if (!lib || gone) return

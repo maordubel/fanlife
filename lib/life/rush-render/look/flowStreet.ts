@@ -13,6 +13,7 @@
  * `lite` asks for the 512/1024 files and no normal/roughness maps; `high` for 1024/2048 and every map.
  */
 import * as THREE from 'three'
+import {dressFlanks, type Wall} from './flank'
 import type {Level} from '@/lib/life/rush/level'
 import {DUSK, skyMaterial, type Block} from './dusk'
 import {facadeMetres, flowFits, flowPieces, flowSize, flowTown, flowUrl, loadFlowManifest, type FlowPiece} from './flowArt'
@@ -208,6 +209,7 @@ export function dressFlow(x: FlowCtx): FlowDress {
     x.onFronts?.(fronts.map(fr => ({s: fr.s, zc: fr.zc, W: fr.W, H: fr.H, lift: fr.lift, floors: Math.max(1, Math.round((fr.H - 5.1) / 3.1) + 1)})))
     // the side streets wear the town's pictures too (they were bare blocks): both rows of every crossing, out to the barrier
     sideStreets(own)
+    for (const o of dressFlanks({walls: flankWalls.splice(0), rnd, banned: x.banned, keep})) group.add(o)
     // a drawn shop or café front over the foot of some buildings (the Flow ground-floor pieces, once drawn)
     if (gf.length) { const pick = fronts.filter(fr => !fr.lift && !loaded[fr.i]!.max && fr.W > 6 && rnd() < 0.35)
       pick.forEach(fr => { const G = gf[Math.floor(rnd() * gf.length)]!, w = 4.6, m = new THREE.Mesh(keep(new THREE.PlaneGeometry(w, w)), G.m); m.rotation.y = -fr.s * Math.PI / 2; m.position.set(fr.s * (walk - 0.04), w / 2, fr.zc + (rnd() - 0.5) * (fr.W - w) * 0.6); group.add(m) }) }
@@ -251,7 +253,10 @@ export function dressFlow(x: FlowCtx): FlowDress {
     // a drainpipe down the corner of each gable
     const pipes = new THREE.InstancedMesh(keep(new THREE.CylinderGeometry(0.06, 0.06, 1, 6)), keep(new THREE.MeshStandardMaterial({color: '#6a6a70', metalness: 0.4, roughness: 0.6})), ends.length), m = new THREE.Matrix4()
     ends.forEach((e, k) => pipes.setMatrixAt(k, m.makeScale(1, e.H, 1).setPosition(e.s * (walk0() + 1.2), e.H / 2, e.ze + e.out * 0.1))); pipes.frustumCulled = false; group.add(pipes)
+    // depth on them (look/flank.ts): sills, shutters, balconies, air-conditioners, the foot and the eave darker
+    for (const e of ends) flankWalls.push({x: e.s * (walk0() + 0.06), z: e.ze, ux: e.s, uz: 0, W: 9.9, H: e.H, nx: 0, nz: e.out, tint: e.c})
   }
+  const flankWalls: Wall[] = []
   const walk0 = () => level.walk
 
   /* ---- 1a · the side streets: the town's pictures on both rows of every crossing, from the corner to the barrier ---- */
@@ -277,6 +282,8 @@ export function dressFlow(x: FlowCtx): FlowDress {
         b.uv.push(ul, 0, ur, 0, ur, 1, ul, 1)
         b.idx.push(n0, n0 + 1, n0 + 2, n0, n0 + 2, n0 + 3)
         vols.push({x: side * (xa + W / 2), z: cz + row * (6.98 + 5.02), W, H, c: L.avg})
+        // the first house of a row shows its flank to the main street: that wall gets windows, sills and shutters
+        if (xa === level.walk + 10) flankWalls.push({x: side * xa, z: fz, ux: 0, uz: row, W: 10, H, nx: -side, nz: 0, tint: '#' + C(L.avg).lerp(C('#d8d0c2'), 0.45).getHexString()})
         xa += W + 0.05
       }
     }
