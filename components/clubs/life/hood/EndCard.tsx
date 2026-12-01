@@ -11,6 +11,7 @@
  * drawn page (rule two-logos: that badge only there).
  */
 import {useEffect, useRef, useState} from 'react'
+import {END_CARD_INK} from '@/lib/life/hood/endCardInk'
 import type {EndCard as Model} from '@/lib/life/hood/story/ending'
 import css from './hood.module.css'
 
@@ -38,7 +39,7 @@ export async function paintEndCard(o: {format: Format; line: string; ask: string
   c.width = w; c.height = h
   const ctx = c.getContext('2d')
   if (!ctx) return null
-  const paper = token('--life-scene-cream', 'rgb(240 232 216)'), ink = token('--life-scene-black', 'rgb(24 20 18)'), accent = token('--life-scene-car-red', 'rgb(196 40 40)')
+  const paper = token('--life-scene-cream', END_CARD_INK.paper), ink = token('--life-scene-black', END_CARD_INK.ink), accent = token('--life-scene-car-red', END_CARD_INK.accent)
   if (o.page) {
     const img = new Image(); img.src = o.page
     await img.decode().catch(() => null)
