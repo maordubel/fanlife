@@ -58,9 +58,10 @@ export function flowSize(p: FlowPiece, want: readonly (number | string)[]): stri
   return null
 }
 
-/** a picture showing too much of a colour family the club may not show (its rivals', or yellow) is skipped */
+/** a picture showing too much of a colour family the club may not show (its rivals', or yellow where yellow is banned:
+ *  Hapoel Tel Aviv, rule yellow-hapoel-only — the caller's `banned('yellow')` says so) is skipped */
 export function flowFits(p: FlowPiece, banned: (family: 'red' | 'yellow' | 'green' | 'blue') => boolean, limit = 0.015): boolean {
-  if ((p.yellow ?? 0) > 0.04) return false
+  if ((p.yellow ?? 0) > 0.04 && banned('yellow')) return false
   return !Object.entries(p.families ?? {}).some(([f, share]) => share > limit && banned(f as 'red' | 'yellow' | 'green' | 'blue'))
 }
 

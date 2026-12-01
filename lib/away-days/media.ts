@@ -30,6 +30,8 @@ export type AwayMediaFile = {
 export type AwayMedia = {
   id: string
   venueId?: string
+  /** the one club whose pages alone show this photograph; absent: it may stand on Hapoel Tel Aviv's journey and is held to its no-yellow rule (rule yellow-hapoel-only) */
+  club?: string
   matchId?: string
   kind: MediaKind
   /** 1600×900 */

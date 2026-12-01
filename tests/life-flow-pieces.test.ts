@@ -32,11 +32,13 @@ describe('the Flow pictures as the game reads them (look/flowArt.ts, rule life-f
     expect(flowTown('hapoel-tel-aviv')).toBe('tlv')
     expect(flowTown('unknown', 'mos')).toBe('mos')
   })
-  it('skips a picture carrying a rival\'s colour family or yellow, and sizes a facade by its storeys', () => {
+  it('skips a picture carrying a rival\'s colour family, or yellow where yellow is banned, and sizes a facade by its storeys', () => {
     const p = piece('life-facade-ath-03-fl1', {families: {green: 0.05, red: 0.001}})
     expect(flowFits(p, fam => fam === 'green')).toBe(false)
     expect(flowFits(p, fam => fam === 'red')).toBe(true)
-    expect(flowFits(piece('y', {yellow: 0.2}), () => false)).toBe(false)
+    // yellow is skipped only where the caller bans it (Hapoel Tel Aviv, or a club whose policy bans it: rule yellow-hapoel-only)
+    expect(flowFits(piece('y', {yellow: 0.2}), fam => fam === 'yellow')).toBe(false)
+    expect(flowFits(piece('y', {yellow: 0.2}), () => false)).toBe(true)
     expect(facadeMetres(piece('x', {floors: 3}))).toBeCloseTo(11.3, 1)
     expect(facadeMetres(piece('x', {floors: 7}))).toBeCloseTo(23.7, 1)
   })
