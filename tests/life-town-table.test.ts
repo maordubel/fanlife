@@ -5,7 +5,7 @@ import {EXTRA_KINDS, TOWN_TABLE, townExtras, townRow, type TownRow} from '@/lib/
 import {extraGeo} from '@/lib/life/rush-render/look/town'
 
 const colours = (r: TownRow) => [r.plate.bg, r.plate.ink, ...r.paper, ...r.extras.flatMap(e => e.body)]
-const tris = (g: {index: {count: number} | null; attributes: {position: {count: number}}}) => (g.index ? g.index.count : g.attributes.position.count) / 3
+const tris = (g: {index: {count: number} | null; attributes: {position?: {count: number}}}) => (g.index ? g.index.count : g.attributes.position?.count ?? 0) / 3
 
 describe('LIFE · the town table (look/townTable.ts): one row per town, data instead of a switch', () => {
   it('every LifeTown has its own row, and an unknown town stands on the European one', () => {
