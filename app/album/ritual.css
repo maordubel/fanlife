@@ -208,3 +208,22 @@
 @keyframes rk-ace-spin{to{transform:rotate(1turn)}}
 @keyframes rk-ace-dark{from{opacity:0}}
 @keyframes rk-ace-stamp{from{transform:scale(2.4) rotate(-12deg);opacity:0}}
+
+/* paper thrown up from a card (01.12.2026) */
+.rk-burst-center{position:absolute;inset-block-start:40%;inset-inline-start:50%;inline-size:0;block-size:0;z-index:6;pointer-events:none}
+.alb-confetti{position:absolute;inset:0}
+.alb-confetti i{position:absolute;inset-block-start:0;inset-inline-start:0;border-radius:1px;opacity:0;background:var(--club-primary,var(--mag-vermilion));
+ animation:alb-confetti 1.2s cubic-bezier(.15,.7,.35,1) forwards}
+.alb-confetti i[data-k='1']{background:var(--mag-orange)}
+.alb-confetti i[data-k='2']{background:var(--mag-paper)}
+.alb-confetti i[data-k='3']{background:var(--mag-ink)}
+.alb-confetti i[data-round]{border-radius:50%}
+@keyframes alb-confetti{0%{opacity:1;transform:translate(0,0) rotate(0)}70%{opacity:1}100%{opacity:0;transform:translate(var(--dx),calc(var(--dy) + 140px)) rotate(var(--rot))}}
+/* the page made whole: the stamp lands big, then settles */
+.rk-stamp-big{animation:rk-stamp-big .55s cubic-bezier(.2,1.6,.4,1) both;z-index:5}
+@keyframes rk-stamp-big{from{transform:scale(3) rotate(-18deg);opacity:0}}
+/* a packet with something rare inside glows at its edges before you tear it — a gold one warm, an ace hot */
+.rk[data-rare] .rk-pack{filter:drop-shadow(0 0 14px color-mix(in srgb,var(--mag-orange) 55%,transparent))}
+.rk[data-ace-inside] .rk-pack{animation:rk-rare-pulse 1.4s ease-in-out infinite}
+@keyframes rk-rare-pulse{50%{filter:drop-shadow(0 0 26px color-mix(in srgb,var(--mag-orange) 85%,transparent))}}
+@media (prefers-reduced-motion:reduce){.alb-confetti{display:none}.rk[data-ace-inside] .rk-pack{animation:none}}

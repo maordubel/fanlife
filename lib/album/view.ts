@@ -12,7 +12,7 @@ export type Book={wing:string;cover:{name?:string};picks:number;weekDays:number;
 export type Me={ok:boolean;today:string;book:Book|null;copies?:CopyRow[];waiting?:Waiting[]}
 export type Pressed={file:string;status:'photo'|'silhouette';frame?:'club'|'archive'|null;source?:{author?:string;license?:string;page?:string;licenseUrl?:string;file?:string;via?:string;image?:string}|null;traits?:unknown;portrait?:'painted'|'card'|null;rev?:string}
 export type WingInfo={id:string;name:string;primary:string;on:string;initials:string;code:string;crest:string|null}
-export type Slot={id:string;slot:number;page:number;person:string;name:string;era:string;have:boolean;stuck:boolean;copies:number;best:Variant;image:string|null;credit:Pressed['source'];archive:boolean;painted?:boolean;card?:boolean;fm?:boolean;code:string;kit:string|null;ace?:boolean;/** the fan's own black-marker X over a man he cannot stand */crossed?:boolean}
+export type Slot={id:string;slot:number;page:number;person:string;name:string;era:string;have:boolean;stuck:boolean;copies:number;best:Variant;image:string|null;credit:Pressed['source'];archive:boolean;painted?:boolean;card?:boolean;fm?:boolean;code:string;kit:string|null;ace?:boolean;/** this man's ace (a gold card of the same man): when won, it takes his place in his own frame */aceCard?:Slot;/** the fan's own black-marker X over a man he cannot stand */crossed?:boolean}
 export type Page={no:number;era:string;slots:Slot[];done:number;/** the page's stickers, aces not counted */size:number}
 export type Wing={info:WingInfo;pages:Page[];have:number;stuck:number;total:number;spares:number;aces:Slot[]}
 /** an ace (01.12.2026): a legend of the club on a card of his own — never drawn, picked, traded or swapped; only won.
@@ -40,9 +40,11 @@ export function wingView(info:WingInfo,catalog:readonly CatalogRow[],copies:read
   return {id,slot,page,person,name,era:eras[id]??'',have:!!c&&c[1]>0,stuck:!!c?.[2],copies:c?.[1]??0,best:c?.[3]??'base',image:p?.file?`${p.file}?v=${pressMark(p)}`:null,credit:p?.status==='photo'&&p.portrait!=='card'&&p.source?.author?p.source:null,archive:p?.frame==='archive',painted:p?.portrait==='painted',card:p?.portrait==='card',fm:p?.portrait==='card'&&/Football Manager/.test(p?.source?.file??''),code:stickerCode(info.code,slot),kit:kits[id]??null,crossed:!!c?.[4]&&!!c?.[2]}})
  const aces:Slot[]=aceRows.filter(a=>a.club===info.id).sort((a,b)=>a.slot-b.slot).map(a=>{const c=mine.get(a.id),p=pressed[a.base],b=slots.find(x=>x.id===a.base)
   return {id:a.id,slot:a.slot,page:b?.page??0,person:a.person,name:a.name,era:a.era,have:!!c&&c[1]>0,stuck:!!c&&c[1]>0,copies:c?.[1]??0,best:'gold',image:p?.file?`${p.file}?v=${pressMark(p)}`:null,credit:null,archive:false,painted:p?.portrait==='painted',card:p?.portrait==='card',code:`${info.code}\u2013A${a.slot-900}`,kit:b?.kit??kits[a.base]??null,ace:true}})
-/* an ace is a card IN the album (owner, 01.12.2026): a gold frame on the page of his own years, after the page's stickers. The page's
-  count and the wing's total stay the stickers' own — an ace is won, never collected toward a page */
- const pages=[...new Set(slots.map(s=>s.page))].sort((a,b)=>a-b).map(no=>{const s=slots.filter(x=>x.page===no);return {no,era:s[0]?.era??'',slots:[...s,...aces.filter(a=>a.page===no)],done:s.filter(x=>x.stuck).length,size:s.length}})
+/* an ace is part of the album itself (owner, 01.12.2026: "not separate — part of the album"): it is the gold card of a man who already
+  has a frame, and when it is won it takes his place in that frame. No extra cell, no page of its own; a won ace fills his frame */
+ for(const a of aces){const b=slots.find(x=>x.id===aceRows.find(r=>r.id===a.id)?.base);if(b)b.aceCard=a}
+ const filled=(x:Slot)=>x.stuck||!!x.aceCard?.have
+ const pages=[...new Set(slots.map(s=>s.page))].sort((a,b)=>a-b).map(no=>{const s=slots.filter(x=>x.page===no);return {no,era:s[0]?.era??'',slots:s,done:s.filter(filled).length,size:s.length}})
  return {info,pages,have:slots.filter(s=>s.have).length,stuck:slots.filter(s=>s.stuck).length,total:slots.length,spares:slots.reduce((n,s)=>n+Math.max(0,s.copies-1),0),aces}
 }
 
