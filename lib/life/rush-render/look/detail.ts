@@ -36,6 +36,9 @@ export function createDetail(scene: THREE.Scene, lite: boolean): Detail {
       const mat = m.material as THREE.Material | THREE.Material[]
       // what the player steers by, and anything that is light itself, is never dropped
       if ((Array.isArray(mat) ? mat : [mat]).some(k => k?.userData?.dayFixed || k?.blending === THREE.AdditiveBlending || (k as THREE.Material & {fog?: boolean})?.fog === false)) return
+      // a stretch of small things merged into one mesh (town.ts extras) says how far it reads: `userData.detail`, in metres of one
+      const own = typeof m.userData?.detail === 'number' ? m.userData.detail as number : null
+      if (own !== null) { items.push({o, r: own, near: true, held: false}); return }
       if (!m.geometry.boundingSphere) m.geometry.computeBoundingSphere()
       m.getWorldScale(sc)
       const r = (m.geometry.boundingSphere?.radius ?? 9) * Math.max(Math.abs(sc.x), Math.abs(sc.y), Math.abs(sc.z))
