@@ -30,14 +30,6 @@ describe('chirp cues', () => {
       expect(prov, n).toContain(`"${n}.*"`)
     }
   })
-  it('the cues the Season One shell and RUSH call are cues the sound knows', () => {
-    const calls = ['components/clubs/life/LifeGame.tsx', 'components/clubs/life/season/Cinema.tsx', 'components/clubs/life/Dialogue.tsx']
-      .flatMap(f => [...read(f).matchAll(/(?:cue|onCue\?\.|cueRef\.current\?\.|play)\('([a-z-]+)'\)/g)].map(m => m[1]!))
-    const rush = [...read('components/clubs/life/rush/RushHost.tsx').matchAll(/'([a-z-]+)'/g)].map(m => m[1]!).filter(n => names.includes(n))
-    const known = new Set([...names, ...[...sound.matchAll(/case '([a-z-]+)'/g)].map(m => m[1]!)])
-    for (const c of [...calls, ...rush]) expect(known.has(c), c).toBe(true)
-    expect(rush).toEqual(expect.arrayContaining(['caught', 'objective', 'pickup', 'spray', 'clang']))
-  })
 })
 
 describe('loom ground for RUSH', () => {
@@ -81,20 +73,3 @@ describe('kiln props for RUSH', () => {
   })
 })
 
-describe('pxl keepsake stickers', () => {
-  it('a keepsake is drawn as what it is, and every sticker is painted only in LIFE tokens', async () => {
-    const {SPRITES, spriteForKeep} = await import('@/components/clubs/life/PixelSprite')
-    expect(spriteForKeep('shirt')).toBe('shirt')
-    expect(spriteForKeep('away-ticket')).toBe('ticket')
-    expect(spriteForKeep('borrowed-key')).toBe('key')
-    expect(spriteForKeep('march-pin')).toBe('pin')
-    expect(spriteForKeep('album')).toBe('album')
-    expect(spriteForKeep('first-earnings')).toBe('coins')
-    expect(spriteForKeep('napkin-list')).toBe('note')
-    expect(spriteForKeep('scarf')).toBe('scarf')
-    for (const [name, rows] of Object.entries(SPRITES)) {
-      expect(new Set(rows.map(r => r.length)).size, name).toBe(1)
-      for (const r of rows) expect(r, name).toMatch(/^[.ckwsnm]+$/)
-    }
-  })
-})

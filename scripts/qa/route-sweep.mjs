@@ -107,18 +107,13 @@ try{
  await page.waitForURL(u=>u.pathname==='/master/admin',{timeout:30000}).catch(()=>fail('admin','the right key did not open the control room'))
  errors.length=0;await page.waitForLoadState('load');if(errors.length)fail('admin',`page error: ${errors[0]}`)
 
- // 5b · admin flow, end to end with the owner's cookie: save a draft → publish → players see it → revert → reset;
+ // 5b · admin flow, end to end with the owner's cookie (the voxel display flow left with the room engine, 1.12.2026):
  //      pause a club → the hub stops listing it → put it back live with the same gates → the hub lists it again
  {// the owner's cookie is Secure: the browser sends it to the loopback host, Playwright's Node-side request client does not — so calls go from the page
   await page.goto(base+'/master/admin',{waitUntil:'domcontentloaded'})
   const call=(path,body)=>page.evaluate(async([u,b])=>{const r=await fetch(u,b===undefined?{cache:'no-store'}:{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});return {ok:r.ok,status:r.status,text:await r.text()}},[path,body])
   const api=(path,body)=>call(`/api/master/${path}`,body??{})
-  const live=async()=>JSON.parse((await call('/life/voxel/display.json')).text||'{}')
   const step=async(name,r)=>{if(!r.ok)fail('admin flow',`${name}: HTTP ${r.status} ${r.text.slice(0,140)}`);return r.ok}
-  if(await step('save draft',await api('life-display/save-draft',{patch:{zoom:1.4}}))&&await step('publish',await api('life-display/publish'))){
-   if((await live()).zoom!==1.4)fail('admin flow','a published display did not reach /life/voxel/display.json')
-   await step('revert',await api('life-display/revert'));if((await live()).zoom===1.4)fail('admin flow','revert left the published value live')
-   await step('reset',await api('life-display/reset'))}
   const st=JSON.parse((await call('/api/master/state')).text||'{}'),club=(st.clubs||[]).find(c=>c.id==='olympiacos')
   const onHub=async()=>{await page.goto(base+'/',{waitUntil:'domcontentloaded'});return page.locator('a[data-club-tile="open"][data-club="olympiacos"]').count()}
   if(!club)fail('admin flow','olympiacos missing from the control state')

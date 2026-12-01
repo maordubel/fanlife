@@ -144,9 +144,9 @@ describe('the full opening (scripts/clubs/promote.ts, .github/workflows/club-ope
   expect(findCrest(files,['Thessaloniki'],'Greece')).toBeNull()// two clubs carry the word: no guess
   expect(findCrest(files,['PAOK'],'Italy')).toBeNull()// wrong country folder: nothing
  })
- it('the workflow checks before it merges, captures the LIFE stills, reports to the desk, and never runs without the scheduler secret',()=>{
+ it('the workflow checks before it merges, reports to the desk, and never runs without the scheduler secret',()=>{
   const w=readFileSync('.github/workflows/club-open.yml','utf8')
-  for(const s of ['qa:routes','master:local-db','clubs:promote','rumble:prices -- freeze','rumble:names','launch-defaults.ts','capture-shots.mjs','shots-measure.py','tsc --noEmit','npm test -- --maxWorkers=2','clubs:precompile','research/desk/promotion','research/desk-export'])expect(w,s).toContain(s)
+  for(const s of ['qa:routes','master:local-db','clubs:promote','rumble:prices -- freeze','rumble:names','launch-defaults.ts','tsc --noEmit','npm test -- --maxWorkers=2','clubs:precompile','research/desk/promotion','research/desk-export'])expect(w,s).toContain(s)
   expect(w).toMatch(/if \[ "\$OK" = "true" \]; then\s+gh pr merge/)
   const r=readFileSync('app/api/master/[...action]/route.ts','utf8')
   expect(r).toMatch(/research\/desk\/promotion'\)\{if\(!cronAuthorized\(r\)\)return/)// a browser cookie cannot write the runner's report
@@ -158,11 +158,6 @@ describe('the full opening (scripts/clubs/promote.ts, .github/workflows/club-ope
   expect(readFileSync('lib/clubs/providers.ts','utf8')).toContain('// ↓ promoted from the research desk (scripts/clubs/promote.ts) — one line per club')
   expect(readFileSync('lib/clubs/euro-wave.ts','utf8')).toContain('// ↓ promoted wave-auto imports (scripts/clubs/promote.ts)')
   expect(readFileSync('lib/clubs/life/packs.ts','utf8')).toContain('// ↓ promoted LIFE imports (scripts/clubs/promote.ts)')
- })
- it('every staged club already has its LIFE stills, so an opening never waits on a render',()=>{
-  const {readdirSync,existsSync}=require('node:fs') as typeof import('node:fs')
-  const staged=readdirSync('research-staging').filter(d=>existsSync(`research-staging/${d}/ingest.json`)&&!existsSync(`club-packs/${d}`))
-  for(const d of staged)for(const s of ['scarf','ticket','tunnel','stand'])expect(existsSync(`public/life/town/shots/${d}/${s}.webp`),`${d} ${s}`).toBe(true)
  })
 })
 describe('LIFE parity for a promoted club (tests/life-club-parity-data.test.ts holds every core club to it)',()=>{

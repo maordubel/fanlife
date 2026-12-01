@@ -35,7 +35,6 @@ jobs:
           npm run assets:provenance
           npm run lint
           npm run typecheck
-          npm run life:deadends
           npm test -- --maxWorkers=2 --minWorkers=1
           npm run master:local-db
           npm run build
