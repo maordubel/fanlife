@@ -10,7 +10,7 @@ Rule: `docs/rules/life-cast-is-the-workers.md`. Data: `lib/life/hood/cast.ts` (w
 | Mum (scenes, aftermath lines, `story.mum.*`) | generic Mum | `rachel` Rachel | 0 faceRachel · 12 faceRachel90 · 32 faceRachel60 |
 | `mate` (giver, corner, the gang) | "your mate" | `ofir` Ofir | 0 faceOfir · 12 faceOfir90 · 32 faceOfir40 |
 | `kiosk` (giver, counter, the slip) | the kiosk man | `shopkeeper` Rafi | faceOldMan (shared with Ilan: gap) |
-| `neighbour` (giver, balcony, food) | the neighbour (Hapoel pack: "Mrs. Levi") | `batya` Batya | faceBatya from 22 (THE WORKER: 2000+) |
+| `neighbour` (giver; the radio through the wall, the balcony, food) | the neighbour (Hapoel pack: "Mrs. Levi") | until 1999 `neighbour` Ilan; from 2000 `batya` Batya | Ilan none (shares faceOldMan with Rafi: gap); faceBatya from 2000 |
 | the boy | named by the player (Hapoel pack: "Yoni") | `pogi` Pogi (default name on Hapoel) | 0 facePogi · 12 faceHero80 · 18 faceHero90 · 32/38/45 facePogi32/40/47 |
 | old man with the paper (street scene E03) | the elder | `barry` Barry | faceBarry from 8 (not wired: scenes have no portrait) |
 | not yet in the street | — | `amit`, `efi` (4 years older), `keren`, `ilan`, `yonatan` | Amit/Efi/Keren plates by age; Ilan and Yonatan none |
@@ -37,7 +37,7 @@ Never in the hood (any club): composite, real and open-history rows and the forb
 
 ## Canon questions for the owner
 
-- Batya is THE WORKER's only from 2000, and Ilan is the 1986 neighbour; the hood's neighbour (a woman, the radio, the balcony, food) is lived from the age of six. Kept as Batya with no plate before 22; the radio-through-the-wall beats are Ilan's in the book.
+- Decided (coordinator, by the book): the neighbour slot is Ilan until 1999 and Batya from 2000. A few neighbour lines say "her" (the balcony, "you still owe her one"); the mission round should check those before 2000.
 - `faceAmit40` shows glasses; the canon (and the book) says Amit has none. The look data says none.
 - Efi is four years older (book); THE WORKER gives him the 44-year-old body from 2010, when he is 36.
 - Ilan and Rafi share `faceOldMan`; Ilan gets no plate here.
