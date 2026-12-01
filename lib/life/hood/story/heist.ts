@@ -64,7 +64,9 @@ export const tableWho = (age: number): PersonId => (age >= AFTER_DAD ? 'neighbou
 const talk = (who: PersonId, say: string): StoryStep => ({do: 'talk', who, say})
 const get = (at: PlaceId, item: Extract<StoryStep, {do: 'collect'}>['item'], n = 1): StoryStep => ({do: 'collect', at, item, n})
 const go = (at: PlaceId): StoryStep => ({do: 'reach', at})
-const a = (id: string, steps: StoryStep[], effects: Effect[]): Approach => ({id, steps, effects})
+const a = (id: string, steps: StoryStep[], effects: Effect[], needs?: Approach['needs']): Approach => ({id, steps, effects, ...(needs ? {needs} : {})})
+/** money buys three things only (owner's screenplay): a ticket at the kiosk window, travel (`trip.ts`), a season shirt (`cupboard.ts`) */
+export const TICKET_PRICE = 3
 
 /** the ways each question is answered in the street: two or three, none conditional (two always-open ways, one last step) */
 const PREP_WAYS: Readonly<Record<Need, readonly Approach[]>> = {
@@ -73,6 +75,8 @@ const PREP_WAYS: Readonly<Record<Need, readonly Approach[]>> = {
     // the only shift going is the night's own: he will hear it from behind the counter
     a('shift', [get('kiosk', 'bag', 2), talk('kiosk', 'story.s.heist.money.shift')], [{money: 2}]),
     a('loan', [talk('mate', 'story.s.heist.money.loan')], [{flag: 'story:owe:crew'}, {bond: 'mate', n: 1}]),
+    // he has the money already: the ticket bought at the kiosk window
+    a('buy', [talk('kiosk', 'story.s.heist.money.buy')], [{money: -TICKET_PRICE}], {money: TICKET_PRICE}),
   ],
   people: [
     a('dad', [talk('dad', 'story.s.heist.people.dad')], [{bond: 'dad', n: 1}]),
@@ -86,7 +90,7 @@ const PREP_WAYS: Readonly<Record<Need, readonly Approach[]>> = {
 }
 /** after the empty seat, the one talked round is next door */
 const NEXT_DOOR: Approach = a('neighbour', [talk('neighbour', 'story.s.heist.people.neighbour')], [{bond: 'neighbour', n: 1}])
-export const PREP_WAY_IDS: Readonly<Record<Need, readonly string[]>> = {money: ['coupon', 'shift', 'loan'], people: ['dad', 'mate', 'neighbour'], thing: ['flag', 'confetti', 'radio']}
+export const PREP_WAY_IDS: Readonly<Record<Need, readonly string[]>> = {money: ['coupon', 'shift', 'loan', 'buy'], people: ['dad', 'mate', 'neighbour'], thing: ['flag', 'confetti', 'radio']}
 
 /** where the Monday talk is had: at the person's own spot */
 const SPOT: Readonly<Record<PersonId, PlaceId>> = {dad: 'home', mate: 'corner', kiosk: 'kiosk', neighbour: 'home'}

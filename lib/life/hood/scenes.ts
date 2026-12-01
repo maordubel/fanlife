@@ -11,10 +11,11 @@
  * is only ever "a player who left".
  */
 import type {GestureView} from './gesture'
+import {STREET_ECHOES, STREET_SCENES, rareThisWeek} from './streetPeople'
 
 export type SceneAt = 'room' | 'living' | 'hall' | 'court' | 'barrier' | 'corner' | 'kiosk' | /** the swap wall in the school yard, with a double in his pocket (opened by the swap itself) */ 'wall' | /** beside the radio, the first evening the station comes in (opened by the dial itself) */ 'radio'
-export type SceneEffect = {bond?: ['dad' | 'mate' | 'kiosk' | 'neighbour' | 'child', number]; rep?: number; money?: number}
-export type Scene = {id: string; /** the screenplay's chapter (F01–F32), or a beat of its opening ten minutes (O..), or one of its four directed scenes (S..), or the writer's own, closing a person the screenplay leaves open (N..) */ f: string; from: number; to: number; at: SceneAt; /** only while the street is walking to the ground */ matchday?: true; picks: {id: string; icon: GestureView['picks'][number]['icon']; fx: SceneEffect}[]}
+export type SceneEffect = {bond?: ['dad' | 'mate' | 'kiosk' | 'neighbour' | 'child', number]; rep?: number; money?: number; /** something that stays on the shelf (`streetPeople.ts`) */ keep?: string; /** a mark that stays (a mend that shows) */ flag?: [string, string | boolean]}
+export type Scene = {id: string; /** the screenplay's chapter (F01–F32), or a beat of its opening ten minutes (O..), or one of its four directed scenes (S..), or the writer's own, closing a person the screenplay leaves open (N..) */ f: string; from: number; to: number; at: SceneAt; /** only while the street is walking to the ground */ matchday?: true; /** flags that must hold (the meeting before, an eye for a shirt) */ needs?: string[]; /** a street event: there only in its own weeks (`streetPeople.rareThisWeek`) */ rare?: true; picks: {id: string; icon: GestureView['picks'][number]['icon']; fx: SceneEffect}[]}
 
 const p = (id: string, icon: Scene['picks'][number]['icon'], fx: SceneEffect = {}) => ({id, icon, fx})
 export const SCENES: readonly Scene[] = [
@@ -61,14 +62,16 @@ export const SCENES: readonly Scene[] = [
   {id: 'the-evening-chosen', f: 'F31', from: 45, to: 48, at: 'living', picks: [p('the-one-unseen', 'coat', {bond: ['mate', 2]}), p('the-one-always', 'sit', {bond: ['dad', 1], rep: 1}), p('both-doors', 'knot', {bond: ['neighbour', 1]})]},
 ]
 
+/** the street's people and events (`streetPeople.ts`) are scenes too: after the screenplay's, so none of those moves */
+export const ALL_SCENES: readonly Scene[] = [...SCENES, ...STREET_SCENES]
 export const sceneFlag = (id: string) => `scene:${id}`
 /** the scene that is there for him now, where he stands (the first by age that he has not looked at), or null */
-export function sceneAt(o: {age: number; at: readonly SceneAt[]; flags: Readonly<Record<string, unknown>>; /** a chapter is open: its own steps come first */ busy: boolean; matchday?: boolean}): Scene | null {
+export function sceneAt(o: {age: number; at: readonly SceneAt[]; flags: Readonly<Record<string, unknown>>; /** a chapter is open: its own steps come first */ busy: boolean; matchday?: boolean; /** the week he is living (a rare event is there in its own weeks only) */ week?: number}): Scene | null {
   if (o.busy) return null
-  return SCENES.find(s => o.age >= s.from && o.age <= s.to && o.at.includes(s.at) && (!s.matchday || !!o.matchday) && !o.flags[sceneFlag(s.id)]) ?? null
+  return ALL_SCENES.find(s => o.age >= s.from && o.age <= s.to && o.at.includes(s.at) && (!s.matchday || !!o.matchday) && !o.flags[sceneFlag(s.id)] && (s.needs ?? []).every(f => !!o.flags[f]) && (!s.rare || rareThisWeek(s.id, o.week ?? 0))) ?? null
 }
 export const sceneView = (s: Scene): GestureView => ({id: 'scene', kickerKey: `hood.scene.${s.id}.kicker`, titleKey: `hood.scene.${s.id}.title`, sayKey: `hood.scene.${s.id}.say`, picks: s.picks.map(q => ({id: q.id, key: `hood.scene.${s.id}.${q.id}`, icon: q.icon}))})
-export const sceneById = (id: string): Scene | null => SCENES.find(s => s.id === id) ?? null
+export const sceneById = (id: string): Scene | null => ALL_SCENES.find(s => s.id === id) ?? null
 /** every key a scene needs words for */
 export const sceneKeys = (s: Scene): string[] => [`hood.scene.${s.id}.see`, `hood.scene.${s.id}.kicker`, `hood.scene.${s.id}.title`, `hood.scene.${s.id}.say`, ...s.picks.flatMap(q => [`hood.scene.${s.id}.${q.id}`, `hood.scene.${s.id}.${q.id}.after`])]
 
@@ -118,7 +121,7 @@ export const echoFlag = (id: string) => `echo:${id}`
 /** the echo that comes back to him here, now (never while a chapter is open, never twice), or null */
 export function echoAt(o: {age: number; at: readonly SceneAt[]; flags: Readonly<Record<string, unknown>>; busy: boolean}): Echo | null {
   if (o.busy) return null
-  return ECHOES.find(e => o.flags[e.flag] === e.is && o.age >= e.from && o.at.includes(e.at) && !o.flags[echoFlag(e.id)]) ?? null
+  return [...ECHOES, ...STREET_ECHOES].find(e => o.flags[e.flag] === e.is && o.age >= e.from && o.at.includes(e.at) && !o.flags[echoFlag(e.id)]) ?? null
 }
 
 /** F07, the three-way swap: what each gesture does with the double (album.ts) — `now` pastes a man he misses today;

@@ -460,6 +460,17 @@ const EN = {
   'story.s.the-way-home.mate': '“Remember when you couldn’t see over this wall?”',
   'story.mem.tickets.your-gate': '“They still go in your gate. They say it’s the lucky one.”',
   'story.mem.tickets.their-way': '“They still go in their way. They say you showed them.”',
+  /* the gang (season 2): first at the gate, every result remembered, the one who holds the group after a loss */
+  'story.m.gang-gate.title': 'First at the Gate', 'story.m.gang-gate.offer': '“Gates open in an hour. I’m first. Always. Coming?”', 'story.m.gang-gate.again': '“First. Not second.”', 'story.m.gang-gate.done': '“First again.”',
+  'story.m.gang-gate.a.run-with-him': 'Run there with him', 'story.m.gang-gate.a.hold-the-place': 'Hold the place with your scarf', 'story.m.gang-gate.aftermath': 'Your hands on the cold gate before anybody’s.',
+  'story.s.gang-gate.after': '“See? Nobody’s ever beaten us here.”',
+  'story.m.gang-results.title': 'Every Result', 'story.m.gang-results.offer': '“Go on. Any season. I’ll tell you how it went.”', 'story.m.gang-results.again': '“Test me.”', 'story.m.gang-results.done': '“Told you.”',
+  'story.m.gang-results.a.test-him': 'Test him at school', 'story.m.gang-results.a.the-notebook': 'Buy him a notebook for it', 'story.m.gang-results.aftermath': 'He knows every one. Nobody asks how.',
+  'story.s.gang-results.test': '“Ask harder ones.”', 'story.s.gang-results.after': '“Write that down. One day nobody else will remember.”',
+  'story.m.gang-after-loss.title': 'After a Loss', 'story.m.gang-after-loss.offer': '“Everybody’s gone quiet. Help me get them laughing.”', 'story.m.gang-after-loss.again': '“They’re still quiet.”', 'story.m.gang-after-loss.done': '“There. Same time next week.”',
+  'story.m.gang-after-loss.a.the-joke': 'Let him do the joke', 'story.m.gang-after-loss.a.chips-for-all': 'Chips for everybody', 'story.m.gang-after-loss.aftermath': 'Nobody goes home alone after a loss.',
+  'story.s.gang-after-loss.joke': '“What’s worse than that? Being them.”', 'story.s.gang-after-loss.after': '“See? Still a gang.”',
+  'story.mem.gang.gate': 'The one who’s always first is already at the front, saving your place.', 'story.mem.gang.results': 'The one with the notebook writes tonight down before the whistle.', 'story.mem.gang.joker': 'The joker has the whole end singing before it starts.',
 } as const
 
 export type ArcKey = keyof typeof EN

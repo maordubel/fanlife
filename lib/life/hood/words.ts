@@ -5,6 +5,7 @@
  * person's first name from the club's cast, or the role's own word when the pack has no name. Same shape as
  * `lib/life/rush/words.ts`: a key table and one function, so a second language is a second table.
  */
+import {STREET_PEOPLE_WORDS} from './street-people-words'
 const EN = {
   // the play glass (playGlass.ts): a mission way played with an ability. No clock, and the weaker ending is only a different memory
   'hood.play.leave': 'Leave it', 'hood.play.n': '{n} of {of}', 'hood.play.end.clean': 'That is how it is done.', 'hood.play.end.part': 'Not quite. It will do.',
@@ -248,9 +249,9 @@ const EN = {
 } as const
 
 export type HoodKey = keyof typeof EN
-export const HOOD_WORDS: Record<string, string> = EN
+export const HOOD_WORDS: Record<string, string> = {...EN, ...STREET_PEOPLE_WORDS}
 
 export function hoodWord(key: HoodKey | string, vars: Record<string, string> = {}): string {
-  const s = (EN as Record<string, string>)[key] ?? key
+  const s = HOOD_WORDS[key] ?? key
   return s.replace(/\{(\w+)\}/g, (_, k: string) => vars[k] ?? `{${k}}`)
 }

@@ -77,6 +77,8 @@ export type Stage = {
   viewYaw(): number
   /** the story's age now: the player's body follows it (a boy to twelve, a teenager to eighteen, then a man) */
   setAge(age: number): void
+  /** the street's people who are not in it any more (Dad after the empty seat): their figures are not drawn */
+  setGone(ids: readonly string[]): void
   /** the hood's clock, in minutes of the day: the light, the lamps and the windows follow it (look/daylight.ts) */
   setClock(minutes: number): void
   /** the club's own pictures pasted in the bill frames of his street (hood/boards.ts chooses them) */
@@ -1707,6 +1709,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     bills?.paper({town: townOfClub(spec.skin, skin.town), year: billYear()})
   }
   const setClock = (minutes: number) => { clock = minutes }
+  const setGone = (ids: readonly string[]) => { for (const [id, f] of named) f.visible = !ids.includes(id) }
   // the bill frames on the lamp posts of the open street (look/boards.ts)
   if (level.hood && duskDress) {
     bills = dressBoards({scene, level, lite, banned: h => bannedColour(h, skin), town: townOfClub(spec.skin, skin.town), year: billYear()})
@@ -1728,5 +1731,5 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     })
     return [...rows.values()].sort((a, b) => byCalls ? b.n - a.n : b.tris - a.tris).slice(0, 40).map(r => ({...r, tris: Math.round(r.tris)}))
   }
-  return {render, resize, viewYaw, project, captionAt, setAge, setClock, setBoards: (urls, crest) => bills?.show(urls, crest), bills: () => bills?.probe() ?? null, stats, profile, dispose}
+  return {render, resize, viewYaw, project, captionAt, setAge, setGone, setClock, setBoards: (urls, crest) => bills?.show(urls, crest), bills: () => bills?.probe() ?? null, stats, profile, dispose}
 }

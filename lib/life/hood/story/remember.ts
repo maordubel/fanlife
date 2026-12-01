@@ -73,6 +73,8 @@ export const AFTER: readonly {mission: string; when: (s: S) => boolean; key: str
   {mission: 'the-only-bus', when: () => true, key: 'story.mum.the-only-bus'},
   {mission: 'the-news', when: () => true, key: 'story.mum.the-news'},
   {mission: 'the-empty-seat', when: () => true, key: 'story.mum.the-empty-seat'},
+  // the gang he ran with in the teens says it at the end behind the goal
+  ...(['gate', 'results', 'joker'] as const).map(v => ({mission: 'the-end', when: is('story:gang', v), key: `story.mem.gang.${v}`})),
   // the tickets at fifty-six: which way they went in is said on the way home
   ...(['your-gate', 'their-way'] as const).map(v => ({mission: 'the-way-home', when: is('story:tickets', v), key: `story.mem.tickets.${v}`})),
 ]

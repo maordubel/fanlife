@@ -20,7 +20,7 @@ import {kitOfYear, yearOf, type HoodThings, type KitThing} from './things'
 export const FIRST_SHIRT_AGE = 7
 export type Hung = KitThing & {how: 'first' | 'bought'}
 export type OnRail = KitThing & {price: number; can: boolean}
-export type Kept = {id: string; nameKey: string; mission: string; age: number; year: number | null; lineKey: string; momentKey: string | null; film: FilmId | null; art: string | null}
+export type Kept = {/** the seamstress mended it: the mend shows */ mended?: boolean; id: string; nameKey: string; mission: string; age: number; year: number | null; lineKey: string; momentKey: string | null; film: FilmId | null; art: string | null}
 export type Stub = {mission: string; date: string; result: string; title: string; watch: boolean; /** he cut this night's report from the paper the morning after (home.ts) */ clipped?: boolean; /** a big night: how he lived it (the stub of that version, `story/heist.ts`) */ how?: 'inside' | 'gate' | 'radio' | 'witness'}
 /** DAD'S RAIL (4.6 the cupboard): his shirts, the club's seasons before the boy could wear one, hung beside his under his name */
 export type DadsRail = {shirts: KitThing[]; gaveOne: boolean}
@@ -36,7 +36,7 @@ export function seasonsLived(things: HoodThings | null | undefined, born: number
   return (things?.kits ?? []).filter(k => k.year >= from && k.year <= to)
 }
 
-export function cupboardOf(o: {things: HoodThings | null | undefined; born: number | null | undefined; age: number; money: number; keeps: readonly string[]; /** the gesture he chose at a chapter's end, by mission */ moments: Readonly<Record<string, string>>; sources: readonly KeepSource[]; /** kit years bought off the rail */ shirts: readonly number[]; cards: readonly string[]; stubs: readonly Stub[]; /** the cupboard chapter's answer (`story:dads-rail`), once he has cleared the flat */ dadsRail?: string | null}): Cupboard {
+export function cupboardOf(o: {things: HoodThings | null | undefined; born: number | null | undefined; age: number; money: number; keeps: readonly string[]; /** the gesture he chose at a chapter's end, by mission */ moments: Readonly<Record<string, string>>; sources: readonly KeepSource[]; /** kit years bought off the rail */ shirts: readonly number[]; cards: readonly string[]; stubs: readonly Stub[]; /** the cupboard chapter's answer (`story:dads-rail`), once he has cleared the flat */ dadsRail?: string | null; /** keep ids the seamstress mended (`streetPeople.mendedOf`) */ mended?: readonly string[]}): Cupboard {
   const first = o.keeps.includes('shirt') ? kitOfYear(o.things, yearOf(o.born, FIRST_SHIRT_AGE)) : null
   const lived = seasonsLived(o.things, o.born, o.age)
   const bought = lived.filter(k => o.shirts.includes(k.year) && k.year !== first?.year)
@@ -46,7 +46,7 @@ export function cupboardOf(o: {things: HoodThings | null | undefined; born: numb
     const s = o.sources.find(x => x.keep === k)
     if (!s) return []
     const m = o.moments[s.mission]
-    return [{id: k, nameKey: `story.keep.${k}`, mission: s.mission, age: s.age, year: yearOf(o.born, s.age), lineKey: `story.m.${s.mission}.aftermath`, momentKey: m ? `story.moment.${s.mission}.${m}.after` : null, film: FILM_OF_KEEP[k] ?? null, art: k === 'shirt' ? first?.src ?? null : null}]
+    return [{...(o.mended?.includes(k) ? {mended: true} : {}), id: k, nameKey: `story.keep.${k}`, mission: s.mission, age: s.age, year: yearOf(o.born, s.age), lineKey: `story.m.${s.mission}.aftermath`, momentKey: m ? `story.moment.${s.mission}.${m}.after` : null, film: FILM_OF_KEEP[k] ?? null, art: k === 'shirt' ? first?.src ?? null : null}]
   })
   const all = o.things?.cards.length ?? 0, n = o.cards.filter(id => o.things?.cards.some(c => c.id === id)).length
   const dads = dadsRailOf(o.things, o.born, o.dadsRail ?? null)
