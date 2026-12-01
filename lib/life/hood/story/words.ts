@@ -26,6 +26,10 @@ const EN = {
   'story.idle.dad': '“Go on, have a wander. I’m here.”', 'story.idle.mate': '“Same corner as always. Where else would I be?”', 'story.idle.kiosk': '“Papers, sweets, batteries. Take your time.”', 'story.idle.neighbour': '“Mind how you go. I’m always on the balcony if you want me.”',
   'story.chapter': 'Chapter {n}', 'story.begin': 'It starts here.', 'story.later.1': 'A year later.', 'story.later.n': '{k} years later.',
   'story.num.2': 'Two', 'story.num.3': 'Three', 'story.num.4': 'Four', 'story.num.5': 'Five', 'story.num.6': 'Six',
+  // the end card (story/ending.ts): one sentence from what he did at the door, then the question
+  'story.end.tie': 'You tied the knot for them, the way it was once tied for you.', 'story.end.hold': 'You held one end while they learned the knot.', 'story.end.give': 'You gave them the scarf, and walked in without it.',
+  'story.end.ask': 'Where were you?', 'story.end.kicker': 'A life in the stands', 'story.end.share': 'Share', 'story.end.save': 'Save the picture', 'story.end.close': 'Close', 'story.end.alt': 'The end card of a life in the stands',
+  'story.end.brand': 'FAN LIFE',
   'story.stage-end.child': 'That was a childhood.', 'story.stage-end.teen': 'That was growing up.', 'story.stage-end.young': 'That was your own time.', 'story.stage-end.adult': 'That was a life.',
   'story.stage-end.line': 'The street is still yours. The next chapter starts when you are ready.', 'story.stage-end.last': 'The Box belongs to somebody else now. The street is still yours.',
   'story.delta.money': 'Money', 'story.delta.rep': 'The street', 'story.delta.kept': 'Into the Box', 'story.delta.none': 'Nothing changed but the day.',

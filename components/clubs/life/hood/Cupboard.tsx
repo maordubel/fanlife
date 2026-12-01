@@ -26,6 +26,13 @@ export function Cupboard({w, c, crest, art, links, onBuy, onFilm, onClose, onTab
         <p className={css.lgCupPride}>{crest && <img src={crest} alt="" decoding="async" />}<b>{String(c.total)}</b><span>{w('hood.cup.pride')}</span><em>{w('hood.cup.money', {n: String(c.money)})}</em></p>
       </header>
       <div className={css.lgCupBody}>
+        {c.dads && (
+          <section className={css.lgWard} aria-label={w('hood.cup.dads')} data-life="hood-dads-rail">
+            <h2>{w('hood.cup.dads')}{c.dads.gaveOne && <small>{w('hood.cup.dads.gave')}</small>}</h2>
+            {c.dads.shirts.length === 0 && <p className={css.lgCupNone}>{w('hood.cup.dads.none')}</p>}
+            <ul className={css.lgWardGrid}>{c.dads.shirts.map(k => <li key={k.year}><img src={k.src} alt="" loading="lazy" decoding="async" /><b>{k.season}</b></li>)}</ul>
+          </section>
+        )}
         {ward && (
           <section className={css.lgWard} aria-label={w('hood.ward.title')} data-life="hood-wardrobe">
             <h2>{w('hood.ward.title')}<small>{ward.lived > 0 ? w('hood.ward.count', {n: String(ward.mine), all: String(ward.lived)}) : ''}</small><a className="min-h-tap" href={links.kits}>{w('hood.ward.kits')}<Icon n="chevron" /></a></h2>

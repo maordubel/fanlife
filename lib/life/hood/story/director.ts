@@ -33,8 +33,9 @@ export function holds(state: StoryState, c: Cond | undefined): boolean {
 
 /** how many slots of the spine are behind him */
 export function chapter(state: StoryState): number {
-  let i = 0
-  while (i < SPINE.length && SPINE[i]!.some(id => state.done.includes(id))) i++
+  // one past the last slot lived: a slot written later between two he has already lived is never put back in front of him (saves)
+  let i = SPINE.length
+  while (i > 0 && !SPINE[i - 1]!.some(id => state.done.includes(id))) i--
   return i
 }
 
@@ -82,6 +83,15 @@ export function accept(state: StoryState, missionId: string, approachId: string)
   if (!o) throw new Error(`STORY_NOT_OFFERED: ${missionId}`)
   if (!o.approaches.some(a => a.id === approachId)) throw new Error(`STORY_APPROACH: ${missionId}.${approachId}`)
   return {...state, open: {id: missionId, approach: approachId}}
+}
+
+/** the way a quiet chapter is let go: nothing walked, nothing lost (`skip`) */
+export const SKIP = 'skip'
+/** a quiet chapter, let go: it lands as lived (its aftermath, the life moves on) with no way's effects and no answer asked */
+export function skip(state: StoryState, missionId: string): {state: StoryState; events: StoryEvent[]} {
+  const m = BY_ID.get(missionId)
+  if (!m?.quiet || state.open || !nextMissions(state).some(o => o.mission.id === missionId)) throw new Error(`STORY_NOT_QUIET: ${missionId}`)
+  return resolve({...state, open: {id: missionId, approach: SKIP}})
 }
 
 /** he changed his mind before the end: the mission closes with nothing changed and is offered again */
@@ -140,9 +150,10 @@ export function endDay(state: StoryState): {state: StoryState; events: StoryEven
 export function resolve(state: StoryState, choice?: string): {state: StoryState; events: StoryEvent[]} {
   if (!state.open) throw new Error('STORY_NOTHING_OPEN')
   const m = BY_ID.get(state.open.id)!
-  const how = m.approaches.find(a => a.id === state.open!.approach) ?? m.approaches[0]!
+  const skipped = !!m.quiet && state.open.approach === SKIP
+  const how = skipped ? {id: SKIP, steps: [], effects: []} : m.approaches.find(a => a.id === state.open!.approach) ?? m.approaches[0]!
   const events: StoryEvent[] = []
-  const picked = m.complication ? m.complication.choices.find(c => c.id === choice) ?? m.complication.choices[0]! : null
+  const picked = skipped ? null : m.complication ? m.complication.choices.find(c => c.id === choice) ?? m.complication.choices[0]! : null
   let s = apply({...state, open: null}, how.effects, events)
   if (picked) s = apply(s, picked.effects, events)
   // a big night lands the night he prepared for (heist.ts): the version, and how he knew it

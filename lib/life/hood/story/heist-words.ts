@@ -5,6 +5,7 @@
  * the night's own.
  */
 import {HEISTS, NEEDS, PREP_WAY_IDS, mondayId, prepId} from './heist'
+import {LIFE_MISSIONS} from './stages'
 
 const NIGHT: Record<string, string> = {
   // 1 · the word in the street, night by night
@@ -42,13 +43,13 @@ const SHARED: Record<string, string> = {
   'story.heist.done': 'Back at the table.',
   'story.heist.after.money': 'The money’s on the table.', 'story.heist.after.people': 'Nobody goes alone.', 'story.heist.after.thing': 'It’s by the door, ready.',
   'story.heist.a.coupon': 'The coupon at the kiosk', 'story.heist.a.shift': 'A shift behind the counter', 'story.heist.a.loan': 'Borrow it',
-  'story.heist.a.dad': 'Talk Dad round', 'story.heist.a.mate': 'Find your mate',
+  'story.heist.a.dad': 'Talk Dad round', 'story.heist.a.neighbour': 'Ask next door', 'story.heist.a.mate': 'Find your mate',
   'story.heist.a.flag': 'Paint a flag', 'story.heist.a.confetti': 'Cut confetti', 'story.heist.a.radio': 'Get the radio working',
   'story.s.heist.money.coupon': '“Fill it in right and it pays. Don’t tell your father I helped.”',
   'story.s.heist.money.shift': '“The only shift I’ve got is the big night’s. Take it or leave it.”',
   'story.s.heist.money.loan': '“Pay me back when you can. I know where you live.”',
   'story.s.heist.people.dad': '“Fine. But you hold my hand at the gate.”',
-  'story.s.heist.people.mate': '“Thought you’d never ask.”',
+  'story.s.heist.people.mate': '“Thought you’d never ask.”', 'story.s.heist.people.neighbour': '“Me? At my age? Go on, then.”',
   'story.s.heist.thing.radio': '“Batteries in, aerial up. There. It talks.”',
   // 4 · the night he got
   'story.heist.was.inside': 'Inside: elbows, sleeves, a roar. You saw it.',
@@ -76,7 +77,7 @@ const MISSIONS: Record<string, string> = Object.fromEntries(HEISTS.flatMap(h => 
   ...NEEDS.flatMap(n => { const k = `story.m.${prepId(h.night, n)}`; return [
     [`${k}.title`, SHARED[`story.heist.title.${n}`]!], [`${k}.offer`, SHARED[`story.heist.offer.${n}`]!], [`${k}.again`, SHARED['story.heist.again']!],
     [`${k}.done`, SHARED['story.heist.done']!], [`${k}.aftermath`, SHARED[`story.heist.after.${n}`]!],
-    ...PREP_WAY_IDS[n].map(w => [`${k}.a.${w}`, SHARED[`story.heist.a.${w}`]!]),
+    ...(LIFE_MISSIONS.find(m => m.id === prepId(h.night, n))?.approaches.map(x => x.id) ?? PREP_WAY_IDS[n]).map(w => [`${k}.a.${w}`, SHARED[`story.heist.a.${w}`]!]),
   ] }),
   ...(['title', 'offer', 'again', 'done'] as const).map(x => [`story.m.${mondayId(h.night)}.${x}`, SHARED[`story.heist.monday.${x}`]!]),
   [`story.m.${mondayId(h.night)}.aftermath`, SHARED['story.heist.monday.after']!],

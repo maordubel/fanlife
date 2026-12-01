@@ -6,7 +6,7 @@
  */
 import {describe, expect, it} from 'vitest'
 import {accept, ahead, applyEffects, missionById, MISSIONS, newLife, nextMissions, resolve} from '@/lib/life/hood/story/director'
-import {HEISTS, NEEDS, VERSIONS, VERSION_HOW, heistBeat, mondayId, prepId, streetAfter, tableFlag, versionOf, wasOf, wordFlag} from '@/lib/life/hood/story/heist'
+import {HEISTS, NEEDS, tableWho, VERSIONS, VERSION_HOW, heistBeat, mondayId, prepId, streetAfter, tableFlag, versionOf, wasOf, wordFlag} from '@/lib/life/hood/story/heist'
 import {fastForward, storyTalk, newPlay} from '@/lib/life/hood/story/play'
 import {STORY_WORDS as WORDS} from '@/lib/life/hood/story/words'
 import {HEIST_WORDS} from '@/lib/life/hood/story/heist-words'
@@ -38,7 +38,7 @@ describe('the big night is a heist', () => {
       const word = storyTalk(newPlay(s), h.word)
       expect(word.nodes[word.start]!.line).toBe(`story.heist.${h.night}.word`)
       const heard = applyEffects(s, [{flag: wordFlag(h.night)}]).state
-      const table = storyTalk(newPlay(heard), 'dad'), node = table.nodes[table.start]!
+      const table = storyTalk(newPlay(heard), tableWho(missionById(h.night)!.age)), node = table.nodes[table.start]!
       expect(node.line).toBe('story.heist.table')
       expect(node.choices!.filter(c => c.effect === `story:heist:${h.night}:table`).map(c => c.key)).toEqual(NEEDS.map(n => `story.heist.q.${n}`))
     }

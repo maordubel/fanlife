@@ -12,7 +12,7 @@
  */
 /** a BRIDGE: a transition between two states of the life (an age, a morning, a gate, the way home), after THE WORKER's own cuts: short, no fact, skippable */
 export type BridgeId = 'age-jump' | 'same-scarf' | 'matchday-morning' | 'dial-to-floodlight' | 'street-to-stand' | 'walk-home-won' | 'walk-home-lost' | 'walk-home-drew' | 'morning-after' | 'shirt-in-street'
-export type FilmId = 'the-scarf' | 'first-shirt' | 'with-dad' | 'same-step' | 'their-first' | 'kick-off' | 'the-goal' | 'cold-open' | BridgeId
+export type FilmId = 'last-shot' | 'the-scarf' | 'first-shirt' | 'with-dad' | 'same-step' | 'their-first' | 'kick-off' | 'the-goal' | 'cold-open' | BridgeId
 /** how a shot is taken: from the crane, on a dolly, close, long, a picture on the glass, or the SAME frame as an earlier shot (a match cut) */
 export type FilmLens = 'crane' | 'dolly' | 'close' | 'long' | 'plate' | 'match'
 export type FilmMood = 'neutral' | 'warm' | 'smile' | 'laugh' | 'proud' | 'surprised'
@@ -390,7 +390,30 @@ export const bridgeDue = (q: readonly BridgeAsk[], h: BridgeHere): number => h.b
 /** the decade a bill on the wall is of */
 export const decadeOf = (year: number): number => Math.floor(year / 10) * 10
 
-export const FILMS: Readonly<Record<FilmId, Film>> = {...BRIDGES, 'the-scarf': THE_SCARF, 'first-shirt': FIRST_SHIRT, 'with-dad': WITH_DAD, 'same-step': SAME_STEP, 'their-first': THEIR_FIRST, 'kick-off': KICK_OFF, 'the-goal': THE_GOAL, 'cold-open': COLD_OPEN_FILM}
+/**
+ * THE LAST SHOT (the owner's screenplay, the ending): the open cupboard, his rail, the shelf, the stubs. A second hand comes
+ * into the frame and hangs its own first shirt: the season the game is played in, never a result (the future is open).
+ * It follows the door at the end of the way home (the host plays it after the gesture, `story/ending.ts → LAST_SHOT`).
+ */
+const LAST_SHOT_FILM: Film = {
+  with: null, after: null,
+  shots: [
+    // the cupboard, open: held still, the camera at his shoulder, looking where he looks
+    {dur: 3.6, lens: 'plate', caption: 'film.last-shot.1', at: (k, g) => {
+      const c = cam(add(add(g.H, g.d, -1.1), g.r, 0.35), 1.6, add(g.H, g.d, 0.9), 1.3, mix(40, 36, ease(k)))
+      return {cam: c, hero: {...g.H, face: face(g.H, add(g.H, g.d, 1)), pose: {mood: 'warm', lookDown: 0.15}}, other: {...g.H, face: 0, pose: {}}} }},
+    // the second hand: somebody small comes into the frame and hangs a first shirt of their own beside his
+    {dur: 4.4, insert: 'shirt', cue: 'stamp-new', caption: 'film.last-shot.2', at: (k, g) => {
+      const kid = add(add(g.H, g.r, mix(1.4, 0.55, ease(Math.min(1, k * 1.6)))), g.d, 0.2), hang = add(g.H, g.d, 0.85)
+      const c = cam(add(add(g.H, g.d, -1.3), g.r, 0.2), 1.45, add(g.H, g.d, 0.8), 1.15, 38)
+      return {cam: c, prop: {kind: 'shirt', x: hang.x, y: mix(1.0, 1.25, ease(k)), z: hang.z, face: face(hang, g.H), w: 0.46},
+        hero: {...g.H, face: face(g.H, kid), pose: {mood: 'smile', lookDown: 0.3}},
+        other: {...g.H, face: 0, pose: {}},
+        more: [{...kid, who: FILM_KID, face: face(kid, hang), pose: {mood: 'proud', gesture: 'give', reach: 'chest'}}]} }},
+  ],
+}
+
+export const FILMS: Readonly<Record<FilmId, Film>> = {...BRIDGES, 'last-shot': LAST_SHOT_FILM, 'the-scarf': THE_SCARF, 'first-shirt': FIRST_SHIRT, 'with-dad': WITH_DAD, 'same-step': SAME_STEP, 'their-first': THEIR_FIRST, 'kick-off': KICK_OFF, 'the-goal': THE_GOAL, 'cold-open': COLD_OPEN_FILM}
 export const FILM_IDS = Object.keys(FILMS) as FilmId[]
 /** the films that are moments of their own (a chapter's last step); the cold open's picture is not one */
 export const MOMENT_FILMS = FILM_IDS.filter(id => FILMS[id].after !== null) as Exclude<FilmId, BridgeId>[]

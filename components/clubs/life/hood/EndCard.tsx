@@ -1,0 +1,111 @@
+'use client'
+/**
+ * LIFE · the hood — THE END CARD (story round 1.12.2026; the owner's screenplay, "the end card", share approved 29.11).
+ * One sentence from what he did at the door, the last night he lived as the archive records it, the club, and the
+ * question. Offered only after the last shot (`story/ending.ts`). The picture is painted here, in the browser: nothing is
+ * sent anywhere, nothing posted by us, no name or anything personal on it. Shared through the Web Share API with the
+ * file when the device can, otherwise saved as a picture.
+ *
+ * Its own look: a torn stub from a turnstile, the line written across it, the question stamped at the foot. Two
+ * layouts: a tall card for a phone (stories), a square one for a desktop. Hapoel's own host may lay it on THE WORKER's
+ * drawn page (rule two-logos: that badge only there).
+ */
+import {useEffect, useRef, useState} from 'react'
+import type {EndCard as Model} from '@/lib/life/hood/story/ending'
+import css from './hood.module.css'
+
+type W = (k: string, extra?: Record<string, string>) => string
+type Format = 'story' | 'square'
+const SIZE: Record<Format, {w: number; h: number}> = {story: {w: 1080, h: 1920}, square: {w: 1080, h: 1080}}
+
+/** the colours come from the design tokens on the page (no literal colour in code); a missing token falls back to ink on paper */
+function token(name: string, fallback: string): string {
+  if (typeof document === 'undefined') return fallback
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback
+}
+
+function lines(ctx: CanvasRenderingContext2D, text: string, width: number): string[] {
+  const out: string[] = []
+  let cur = ''
+  for (const word of text.split(/\s+/)) { const t = cur ? `${cur} ${word}` : word; if (ctx.measureText(t).width > width && cur) { out.push(cur); cur = word } else cur = t }
+  if (cur) out.push(cur)
+  return out
+}
+
+/** paint the card; resolves with a PNG blob */
+export async function paintEndCard(o: {format: Format; line: string; ask: string; club: string; date: string | null; result: string | null; brand: string; kicker: string; page: string | null}): Promise<Blob | null> {
+  const {w, h} = SIZE[o.format], c = document.createElement('canvas')
+  c.width = w; c.height = h
+  const ctx = c.getContext('2d')
+  if (!ctx) return null
+  const paper = token('--life-scene-cream', 'rgb(240 232 216)'), ink = token('--ink', 'rgb(24 20 18)'), accent = token('--life-scene-car-red', 'rgb(196 40 40)')
+  if (o.page) {
+    const img = new Image(); img.src = o.page
+    await img.decode().catch(() => null)
+    if (img.complete && img.naturalWidth) ctx.drawImage(img, 0, 0, w, h)
+  } else { ctx.fillStyle = ink; ctx.fillRect(0, 0, w, h) }
+  // the stub: a paper slip, its top edge torn
+  const m = Math.round(w * 0.08), top = Math.round(h * (o.format === 'story' ? 0.2 : 0.14)), bottom = h - Math.round(h * (o.format === 'story' ? 0.16 : 0.12))
+  ctx.save(); ctx.fillStyle = paper; ctx.beginPath(); ctx.moveTo(m, top)
+  for (let x = m, i = 0; x <= w - m; x += 18, i++) ctx.lineTo(x, top + (i % 2 ? 9 : -5))
+  ctx.lineTo(w - m, bottom); ctx.lineTo(m, bottom); ctx.closePath(); ctx.fill()
+  // the perforation across the foot of the stub
+  ctx.fillStyle = ink; for (let x = m + 14; x < w - m; x += 28) { ctx.beginPath(); ctx.arc(x, bottom - 150, 4, 0, Math.PI * 2); ctx.fill() }
+  ctx.restore()
+  const pad = m + 56, width = w - pad * 2
+  ctx.fillStyle = accent; ctx.font = `700 34px system-ui, sans-serif`; ctx.fillText(o.kicker.toUpperCase(), pad, top + 90)
+  ctx.fillStyle = ink; ctx.font = `600 ${o.format === 'story' ? 76 : 62}px Georgia, serif`
+  let y = top + (o.format === 'story' ? 240 : 190)
+  const lh = o.format === 'story' ? 96 : 78
+  for (const l of lines(ctx, o.line, width).slice(0, 6)) { ctx.fillText(l, pad, y); y += lh }
+  // the night, as the archive records it, and the club
+  ctx.font = `500 38px system-ui, sans-serif`; y += 30
+  for (const l of [o.date, o.result, o.club].filter((x): x is string => !!x)) { ctx.fillText(l, pad, y); y += 52 }
+  // the question, stamped
+  ctx.save(); ctx.translate(pad, bottom - 60); ctx.rotate(-0.04); ctx.strokeStyle = accent; ctx.lineWidth = 5
+  ctx.font = `800 ${o.format === 'story' ? 72 : 60}px system-ui, sans-serif`; const qw = ctx.measureText(o.ask).width
+  ctx.strokeRect(-18, -66, qw + 36, 88); ctx.fillStyle = accent; ctx.fillText(o.ask, 0, 0); ctx.restore()
+  ctx.fillStyle = paper; ctx.font = `700 30px system-ui, sans-serif`; ctx.fillText(o.brand, m, h - Math.round(m * 0.9))
+  return await new Promise(r => c.toBlob(b => r(b), 'image/png'))
+}
+
+export function EndCard({w, card, club, page, onClose}: {w: W; card: Model; club: string; /** THE WORKER's drawn page, on Hapoel's own host only */ page: string | null; onClose: () => void}) {
+  const [url, setUrl] = useState<string | null>(null)
+  const blobRef = useRef<Blob | null>(null)
+  const line = w(card.lineKey), ask = w(card.askKey)
+  useEffect(() => {
+    let gone = false, made: string | null = null
+    const format: Format = window.innerWidth < window.innerHeight ? 'story' : 'square'
+    void paintEndCard({format, line, ask, club, date: card.night?.date ?? null, result: card.night?.result ?? null, brand: w('story.end.brand'), kicker: w('story.end.kicker'), page}).then(b => {
+      if (gone || !b) return
+      blobRef.current = b; made = URL.createObjectURL(b); setUrl(made)
+    })
+    return () => { gone = true; if (made) URL.revokeObjectURL(made) }
+  }, [line, ask, club, card.night, page, w])
+  const save = () => { if (!url) return; const a = document.createElement('a'); a.href = url; a.download = 'where-were-you.png'; a.click() }
+  const share = async () => {
+    const b = blobRef.current
+    if (!b) return
+    const file = new File([b], 'where-were-you.png', {type: 'image/png'})
+    if (navigator.canShare?.({files: [file]})) { await navigator.share({files: [file], title: ask}).catch(() => null); return }
+    save()
+  }
+  return (
+    <section className={css.lgScreen} data-solid="true" aria-label={ask} data-life="hood-end-card">
+      <div className={css.lgCupBody}>
+        <p className={css.lgKicker}>{w('story.end.kicker')}</p>
+        <h1 className={css.lgH1}>{ask}</h1>
+        <p>{line}</p>
+        {card.night && <p><small>{[card.night.date, card.night.result, club].filter(Boolean).join(' · ')}</small></p>}
+        {url && <img src={url} alt={w('story.end.alt')} style={{maxInlineSize: '100%', blockSize: 'auto'}} />}
+        {card.share && (
+          <p>
+            <button type="button" className={css.lgWardBtn + ' min-h-tap'} onClick={() => { void share() }} disabled={!url}>{w('story.end.share')}</button>
+            <button type="button" className={css.lgWardBtn + ' min-h-tap'} onClick={save} disabled={!url}>{w('story.end.save')}</button>
+          </p>
+        )}
+        <button type="button" className={css.lgWardBtn + ' min-h-tap'} onClick={onClose}>{w('story.end.close')}</button>
+      </div>
+    </section>
+  )
+}

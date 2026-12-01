@@ -16,6 +16,8 @@ const on = (f: string) => (s: S) => !!s.flags[f]
 
 /** a line that is said differently because of what he did: the first that holds wins */
 export const MEMORIES: readonly {key: string; when: (s: S) => boolean; to: string}[] = [
+  // the empty seat let go: the night stayed in (4.5, quiet and skippable)
+  {key: 'story.m.the-empty-seat.aftermath', when: is('story:how:the-empty-seat', 'skip'), to: 'story.m.the-empty-seat.skipped'},
   // the night at twelve, said back at seventeen
   ...(['inside', 'with-dad', 'radio'] as const).map(v => ({key: 'story.m.stand-through-it.offer', when: is('story:night', v), to: `story.m.stand-through-it.offer.${v}`})),
   // the letter at sixteen is read out at twenty-three; the message run at thirteen makes him the older lot
@@ -36,6 +38,8 @@ export const MEMORIES: readonly {key: string; when: (s: S) => boolean; to: strin
   {key: 'story.m.the-steps.aftermath', when: is('story:scarf', 'given'), to: 'story.m.the-steps.aftermath.given'},
   {key: 'story.m.handed-on.a.the-scarf', when: s => s.flags['story:scarf'] === 'given' && s.keeps.includes('scarf'), to: 'story.m.handed-on.a.the-scarf.back'},
   {key: 'story.m.handed-on.aftermath', when: is('story:handed', 'later'), to: 'story.m.handed-on.aftermath.later'},
+  // the key at fifty: who locked up is who walks him home
+  ...(['given', 'kept'] as const).map(v => ({key: 'story.m.the-way-home.offer', when: is('story:key', v), to: `story.m.the-way-home.offer.${v}`})),
 ]
 export const remembered = (s: S, key: string): string => MEMORIES.find(m => m.key === key && m.when(s))?.to ?? key
 
@@ -69,6 +73,8 @@ export const AFTER: readonly {mission: string; when: (s: S) => boolean; key: str
   {mission: 'the-only-bus', when: () => true, key: 'story.mum.the-only-bus'},
   {mission: 'the-news', when: () => true, key: 'story.mum.the-news'},
   {mission: 'the-empty-seat', when: () => true, key: 'story.mum.the-empty-seat'},
+  // the tickets at fifty-six: which way they went in is said on the way home
+  ...(['your-gate', 'their-way'] as const).map(v => ({mission: 'the-way-home', when: is('story:tickets', v), key: `story.mem.tickets.${v}`})),
 ]
 const kindOf = (key: string): 'child' | 'mum' | 'memory' => key.startsWith('story.child.') ? 'child' : key.startsWith('story.mum.') ? 'mum' : 'memory'
 /** at most two lines, one of a kind (one memory, one of the child's, one of Mum's), in the order written */

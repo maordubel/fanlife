@@ -22,7 +22,10 @@ export type Hung = KitThing & {how: 'first' | 'bought'}
 export type OnRail = KitThing & {price: number; can: boolean}
 export type Kept = {id: string; nameKey: string; mission: string; age: number; year: number | null; lineKey: string; momentKey: string | null; film: FilmId | null; art: string | null}
 export type Stub = {mission: string; date: string; result: string; title: string; watch: boolean; /** he cut this night's report from the paper the morning after (home.ts) */ clipped?: boolean; /** a big night: how he lived it (the stub of that version, `story/heist.ts`) */ how?: 'inside' | 'gate' | 'radio' | 'witness'}
-export type Cupboard = {rail: Hung[]; shop: OnRail[]; seasons: number; shelf: Kept[]; stubs: Stub[]; stickers: {n: number; all: number}; money: number; /** everything in it, counted: the number he is proud of */ total: number}
+/** DAD'S RAIL (4.6 the cupboard): his shirts, the club's seasons before the boy could wear one, hung beside his under his name */
+export type DadsRail = {shirts: KitThing[]; gaveOne: boolean}
+export const DADS_RAIL_MAX = 8
+export type Cupboard = {dads: DadsRail | null; rail: Hung[]; shop: OnRail[]; seasons: number; shelf: Kept[]; stubs: Stub[]; stickers: {n: number; all: number}; money: number; /** everything in it, counted: the number he is proud of */ total: number}
 
 export type KeepSource = {keep: string; mission: string; age: number}
 
@@ -33,7 +36,7 @@ export function seasonsLived(things: HoodThings | null | undefined, born: number
   return (things?.kits ?? []).filter(k => k.year >= from && k.year <= to)
 }
 
-export function cupboardOf(o: {things: HoodThings | null | undefined; born: number | null | undefined; age: number; money: number; keeps: readonly string[]; /** the gesture he chose at a chapter's end, by mission */ moments: Readonly<Record<string, string>>; sources: readonly KeepSource[]; /** kit years bought off the rail */ shirts: readonly number[]; cards: readonly string[]; stubs: readonly Stub[]}): Cupboard {
+export function cupboardOf(o: {things: HoodThings | null | undefined; born: number | null | undefined; age: number; money: number; keeps: readonly string[]; /** the gesture he chose at a chapter's end, by mission */ moments: Readonly<Record<string, string>>; sources: readonly KeepSource[]; /** kit years bought off the rail */ shirts: readonly number[]; cards: readonly string[]; stubs: readonly Stub[]; /** the cupboard chapter's answer (`story:dads-rail`), once he has cleared the flat */ dadsRail?: string | null}): Cupboard {
   const first = o.keeps.includes('shirt') ? kitOfYear(o.things, yearOf(o.born, FIRST_SHIRT_AGE)) : null
   const lived = seasonsLived(o.things, o.born, o.age)
   const bought = lived.filter(k => o.shirts.includes(k.year) && k.year !== first?.year)
@@ -46,7 +49,16 @@ export function cupboardOf(o: {things: HoodThings | null | undefined; born: numb
     return [{id: k, nameKey: `story.keep.${k}`, mission: s.mission, age: s.age, year: yearOf(o.born, s.age), lineKey: `story.m.${s.mission}.aftermath`, momentKey: m ? `story.moment.${s.mission}.${m}.after` : null, film: FILM_OF_KEEP[k] ?? null, art: k === 'shirt' ? first?.src ?? null : null}]
   })
   const all = o.things?.cards.length ?? 0, n = o.cards.filter(id => o.things?.cards.some(c => c.id === id)).length
-  return {rail, shop, seasons: Math.max(lived.length, rail.length), shelf, stubs: [...o.stubs], stickers: {n, all}, money: o.money, total: rail.length + shelf.filter(k => k.id !== 'shirt').length + o.stubs.length + o.stubs.filter(s => s.clipped).length + n}
+  const dads = dadsRailOf(o.things, o.born, o.dadsRail ?? null)
+  return {dads, rail, shop, seasons: Math.max(lived.length, rail.length), shelf, stubs: [...o.stubs], stickers: {n, all}, money: o.money, total: rail.length + shelf.filter(k => k.id !== 'shirt').length + o.stubs.length + o.stubs.filter(s => s.clipped).length + n + (dads?.shirts.length ?? 0)}
+}
+
+/** his shirts: the club's real home shirts of the seasons before the boy's first (as many as are on file, the latest last); one fewer when one went next door */
+export function dadsRailOf(things: HoodThings | null | undefined, born: number | null | undefined, answer: string | null): DadsRail | null {
+  if (answer !== 'all' && answer !== 'gave-one') return null
+  const before = yearOf(born, FIRST_SHIRT_AGE), gaveOne = answer === 'gave-one'
+  const his = before === null ? [] : (things?.kits ?? []).filter(k => k.year < before).sort((a, b) => a.year - b.year).slice(-DADS_RAIL_MAX)
+  return {shirts: gaveOne ? his.slice(0, -1) : his, gaveOne}
 }
 
 /** buying a shirt off the rail: the year joins what he owns and the money is spent; null when he cannot */

@@ -18,7 +18,7 @@ import type {ArchiveRef} from '@/lib/life/universal/types'
 import {acceptJob, offerJobs, type HoodRun} from '../run'
 import type {TalkChoice, TalkNode, TalkScript} from '../talk'
 import type {HoodJob, PersonId} from '../types'
-import {accept as acceptMission, ahead, endDay, isFinished, missionById, MISSIONS, newLife, nextMissions, resolve, stageOf, walkAway, waits} from './director'
+import {accept as acceptMission, SKIP, ahead, endDay, isFinished, missionById, MISSIONS, newLife, nextMissions, resolve, stageOf, walkAway, waits} from './director'
 import {toHoodJob, walkableNear, type StoryJobPlan} from './job'
 import {MOMENTS, momentFlag} from './moments'
 import {layFinds} from './challenge/run'
@@ -113,9 +113,12 @@ export function storyTalk(play: StoryPlay, who: PersonId): TalkScript {
   const nodes: Record<string, TalkNode> = {later}
   for (const o of mine) {
     const k = `story.m.${o.mission.id}`
-    nodes[`m:${o.mission.id}`] = {id: `m:${o.mission.id}`, who, line: remembered(play.state, `${k}.offer`), choices: [...o.approaches.map(a => ({key: remembered(play.state, `${k}.a.${a.id}`), to: null, effect: `story:accept:${o.mission.id}:${a.id}` as const})), LATER]}
+    // a quiet chapter can be let go, at no cost (director.skip)
+    const quiet: TalkChoice[] = o.mission.quiet && o.why === 'main' ? [{key: `${k}.skip`, to: null, effect: `story:skip:${o.mission.id}`}] : []
+    nodes[`m:${o.mission.id}`] = {id: `m:${o.mission.id}`, who, line: remembered(play.state, `${k}.offer`), choices: [...o.approaches.map(a => ({key: remembered(play.state, `${k}.a.${a.id}`), to: null, effect: `story:accept:${o.mission.id}:${a.id}` as const})), ...quiet, LATER]}
   }
-  const dayOff = who === 'dad' && waits(play.state) > 0
+  // after the empty seat it is the neighbour who sends him to bed
+  const dayOff = who === (play.state.flags['story:empty-seat'] ? 'neighbour' : 'dad') && waits(play.state) > 0
   if (dayOff) nodes.night = {id: 'night', who, line: 'story.end-day.line', next: null}
   if (!mine.length && !dayOff) return idle(who)
   if (mine.length === 1 && !dayOff) return {who, start: `m:${mine[0]!.mission.id}`, nodes}
@@ -151,6 +154,8 @@ export type StoryAct =
   | {k: 'answered'; choice: string}
   | {k: 'day'; events: StoryEvent[]}
   | {k: 'dropped'; mission: Mission}
+  /** a quiet chapter let go: the host finishes it at once */
+  | {k: 'skipped'; mission: Mission}
 
 /** what a choice in a story talk does. Anything not a story effect changes nothing. */
 export function applyEffect(run: HoodRun, sl: StoryLevel, play: StoryPlay, effect: string | null): {play: StoryPlay; act: StoryAct | null} {
@@ -175,6 +180,14 @@ export function applyEffect(run: HoodRun, sl: StoryLevel, play: StoryPlay, effec
     const next: StoryPlay = {...play, state: {...play.state, flags: {...play.state.flags, [flag]: true, ...(b === 'table' ? {[wordFlag(a)]: true} : {})}}}
     syncOffers(run, sl, next)
     return {play: next, act: null}
+  }
+  // a quiet chapter let go: it is open with nothing to walk, and the host lands it as finished on its next tick
+  if (what === 'skip' && a && !play.plan) {
+    const m = missionById(a)
+    if (!m?.quiet || !nextMissions(play.state).some(o => o.mission.id === a && o.why === 'main')) return {play, act: null}
+    const next: StoryPlay = {state: {...play.state, open: {id: a, approach: SKIP}}, plan: planKey(a, SKIP), choice: null, asked: true}
+    keepOff(run, sl, next)
+    return {play: next, act: {k: 'skipped', mission: m}}
   }
   if (what === 'answer' && a && play.plan) return {play: {...play, choice: a, asked: true}, act: {k: 'answered', choice: a}}
   if (what === 'end-day' && !play.plan) {

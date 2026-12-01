@@ -40,7 +40,7 @@ const STAGES_AS_WRITTEN: readonly LifeStage[] = [
   {id: 'child', ages: [6, 12], authored: true, question: 'story.question.child', theme: 'story.theme.child', love: 'inherited', missions: CHILDHOOD, spine: CHILDHOOD_SPINE, sides: CHILDHOOD_SIDES, standing: STANDING, routeFork: null},
   {id: 'teen', ages: [13, 18], authored: true, question: 'story.question.teen', theme: 'story.theme.teen', love: 'chosen', missions: TEEN, spine: TEEN_SPINE, sides: TEEN_SIDES, standing: TEEN_STANDING, routeFork: 'teen-route'},
   {id: 'young', ages: [19, 30], authored: true, question: 'story.question.young', theme: 'story.theme.young', love: 'carried', missions: YOUNG, spine: YOUNG_SPINE, sides: YOUNG_SIDES, standing: YOUNG_STANDING, routeFork: 'young-route'},
-  {id: 'adult', ages: [31, 48], authored: true, question: 'story.question.adult', theme: 'story.theme.adult', love: 'handed-on', missions: ADULT, spine: ADULT_SPINE, sides: ADULT_SIDES, standing: ADULT_STANDING, routeFork: null},
+  {id: 'adult', ages: [31, 60], authored: true, question: 'story.question.adult', theme: 'story.theme.adult', love: 'handed-on', missions: ADULT, spine: ADULT_SPINE, sides: ADULT_SIDES, standing: ADULT_STANDING, routeFork: null},
 ]
 
 /** every big night's week (the table's three preps and the Monday talk) as small jobs (`heist.ts`) */

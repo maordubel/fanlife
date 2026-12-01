@@ -46,7 +46,7 @@ export const HEISTS: readonly Heist[] = [
   {night: 'away-abroad', word: 'kiosk', hitch: 'neighbour', gaveUp: 'dad'},
   {night: 'the-promise', word: 'mate', hitch: 'neighbour', gaveUp: 'mate'},
   {night: 'the-new-gate', word: 'kiosk', hitch: 'mate', gaveUp: 'neighbour'},
-  {night: 'nobody-went-home', word: 'kiosk', hitch: 'mate', gaveUp: 'dad'},
+  {night: 'nobody-went-home', word: 'kiosk', hitch: 'mate', gaveUp: 'mate'},
 ]
 const BY_NIGHT = new Map(HEISTS.map(h => [h.night, h]))
 export const heistOf = (night: string): Heist | null => BY_NIGHT.get(night) ?? null
@@ -56,8 +56,10 @@ export const mondayId = (night: string) => `${night}-monday`
 export const wordFlag = (night: string) => `heist:${night}:word`
 export const tableFlag = (night: string) => `heist:${night}:table`
 export const wasFlag = (night: string) => `heist:${night}:was`
-/** the table sits at home, with Dad */
+/** the table sits at home, with Dad; from the empty seat on, with the neighbour */
 export const TABLE: {who: PersonId; at: PlaceId} = {who: 'dad', at: 'home'}
+export const AFTER_DAD = 40
+export const tableWho = (age: number): PersonId => (age >= AFTER_DAD ? 'neighbour' : TABLE.who)
 
 const talk = (who: PersonId, say: string): StoryStep => ({do: 'talk', who, say})
 const get = (at: PlaceId, item: Extract<StoryStep, {do: 'collect'}>['item'], n = 1): StoryStep => ({do: 'collect', at, item, n})
@@ -82,7 +84,9 @@ const PREP_WAYS: Readonly<Record<Need, readonly Approach[]>> = {
     a('radio', [get('kiosk', 'battery', 2), talk('neighbour', 'story.s.heist.thing.radio')], [{bond: 'neighbour', n: 1}]),
   ],
 }
-export const PREP_WAY_IDS: Readonly<Record<Need, readonly string[]>> = {money: ['coupon', 'shift', 'loan'], people: ['dad', 'mate'], thing: ['flag', 'confetti', 'radio']}
+/** after the empty seat, the one talked round is next door */
+const NEXT_DOOR: Approach = a('neighbour', [talk('neighbour', 'story.s.heist.people.neighbour')], [{bond: 'neighbour', n: 1}])
+export const PREP_WAY_IDS: Readonly<Record<Need, readonly string[]>> = {money: ['coupon', 'shift', 'loan'], people: ['dad', 'mate', 'neighbour'], thing: ['flag', 'confetti', 'radio']}
 
 /** where the Monday talk is had: at the person's own spot */
 const SPOT: Readonly<Record<PersonId, PlaceId>> = {dad: 'home', mate: 'corner', kiosk: 'kiosk', neighbour: 'home'}
@@ -93,10 +97,10 @@ export function heistMissions(night: Mission, siblings: readonly string[] = []):
   if (!h || night.kind !== 'main' || !night.template) return []
   const side = {kind: 'side', stage: night.stage as StageId, age: night.age, day: 'any', complication: null, episode: null, template: night.template, prep: night.id} as const
   const preps: Mission[] = NEEDS.map(need => ({
-    ...side, id: prepId(night.id, need), giver: TABLE.who, place: TABLE.at,
+    ...side, id: prepId(night.id, need), giver: tableWho(night.age), place: TABLE.at,
     // open from the table until the night is lived
     needs: {has: [tableFlag(night.id)], not: [night.id, ...siblings].map(id => `story:done:${id}`)},
-    approaches: [...PREP_WAYS[need]],
+    approaches: need === 'people' && night.age >= AFTER_DAD ? [NEXT_DOOR, PREP_WAYS.people[1]!] : [...PREP_WAYS[need]],
     // every way ends back at the kitchen table
     converge: go(TABLE.at),
     aftermath: [],
@@ -161,11 +165,11 @@ export function heistAhead(s: Pick<StoryState, 'done'>, ahead: readonly Mission[
  * What a person says about the night ahead, before anything else: the one who brings the word, until it is heard; then
  * Dad at the kitchen table, until it is sat at. Null: nothing to say about it.
  */
-export function heistBeat(s: Pick<StoryState, 'flags' | 'done'>, ahead: readonly Mission[], who: PersonId): {night: string; what: 'word' | 'table'} | null {
+export function heistBeat(s: Pick<StoryState, 'flags' | 'done' | 'age'>, ahead: readonly Mission[], who: PersonId): {night: string; what: 'word' | 'table'} | null {
   const h = heistAhead(s, ahead)
   if (!h) return null
   if (!s.flags[wordFlag(h.night)]) return who === h.word ? {night: h.night, what: 'word'} : null
-  if (!s.flags[tableFlag(h.night)]) return who === TABLE.who ? {night: h.night, what: 'table'} : null
+  if (!s.flags[tableFlag(h.night)]) return who === tableWho(ahead.find(m => m.id === h.night)?.age ?? s.age) ? {night: h.night, what: 'table'} : null
   return null
 }
 
