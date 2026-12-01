@@ -1,5 +1,5 @@
 import {describe, expect, it} from 'vitest'
-import {SCHOOL, SCHOOL_ROOMS, inYard, onSchoolFloor, schoolLens, schoolPlan, schoolRoomAt, schoolUse, yardChildren, yardLens} from '@/lib/life/hood/places/school'
+import {SCHOOL, SCHOOL_ROOMS, inYard, onSchoolFloor, schoolCornerLens, schoolPlan, schoolRoomAt, schoolUse, yardChildren, yardLens} from '@/lib/life/hood/places/school'
 import {HOOD, hoodLevel} from '@/lib/life/hood/level'
 import {rng} from '@/lib/life/rush/level'
 import {startSim, stepSim, steer} from '@/lib/life/rush/sim'
@@ -41,15 +41,15 @@ describe('LIFE · the school is part of the street (lib/life/hood/places/school.
     const mine = p.desks[p.mine]!; expect(Math.hypot(p.spots.desk.x - (mine.x0 + mine.x1) / 2, p.spots.desk.z - mine.z1)).toBeLessThan(0.8)
     expect(reach({x: gate.x, z: gate.z + 3}, {x: c.x0 + 0.5, z: c.z0 + 0.4})).toBe(true)   // the board's end, by the window
   })
-  it('films the corridor and the classroom from inside them, the classroom from the corridor\'s side', () => {
+  it('a mission corner lens films the corridor and the classroom from inside them, the classroom from the corridor\'s side', () => {
     for (const r of SCHOOL_ROOMS) { const q = p.rooms[r]
       for (const at of [{x: q.x0 + 0.5, z: q.z0 + 0.5}, {x: q.x1 - 0.5, z: q.z1 - 0.5}, {x: (q.x0 + q.x1) / 2, z: (q.z0 + q.z1) / 2}]) {
-        const L = schoolLens(p, r, at)
+        const L = schoolCornerLens(p, r, at)
         expect(L.x).toBeGreaterThan(q.x0); expect(L.x).toBeLessThan(q.x1); expect(L.z).toBeGreaterThan(q.z0); expect(L.z).toBeLessThan(q.z1)
         expect(L.y).toBeLessThan(p.y + p.ceiling); expect(L.y).toBeGreaterThan(1.8)
         if (r === 'class') expect(L.z).toBeGreaterThan((q.z0 + q.z1) / 2)
       } }
-    const q = p.rooms.class, a = schoolLens(p, 'class', {x: q.x0 + 1, z: q.z0 + 1}), b = schoolLens(p, 'class', {x: (q.x0 + q.x1) / 2 - 0.3, z: q.z0 + 2}, a.corner)
+    const q = p.rooms.class, a = schoolCornerLens(p, 'class', {x: q.x0 + 1, z: q.z0 + 1}), b = schoolCornerLens(p, 'class', {x: (q.x0 + q.x1) / 2 - 0.3, z: q.z0 + 2}, a.corner)
     expect(b.corner).toBe(a.corner)
   })
   it('holds the yard\'s lens inside the walls, or out through the gateway, never in the school\'s front', () => {

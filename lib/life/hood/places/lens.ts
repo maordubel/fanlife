@@ -16,3 +16,20 @@ export function cornerLens(q: Rect, y: number, at: {x: number; z: number}, prev:
   const use = prev !== null && from.includes(prev) && d[prev]! > d[best]! - 1.5 ? prev : best
   return {x: corners[use]![0], y, z: corners[use]![1], fov, corner: use}
 }
+
+/**
+ * One lens for a whole place (owner, 1.12.2026: "one fixed kind of camera; it may change only in a mission"). The
+ * angle never changes: the lens stands at a fixed offset from the point it looks at, follows him, and is held inside
+ * `keep` (the place's footprint). When it is held, the point it looks at moves with it, so the angle — and with it which
+ * way the stick points on the screen — is the same in every room. Nothing here cuts: the stage eases toward it.
+ */
+export type Offset = {dx: number; dy: number; dz: number; look: number; fov: number}
+export type FollowLens = {x: number; y: number; z: number; lx: number; ly: number; lz: number; fov: number}
+/** `far` pulls the lens back along its own line (a phone held upright sees a narrow picture: 1.3 there) */
+export function followLens(keep: Rect, floorY: number, at: {x: number; z: number}, o: Offset, far = 1): FollowLens {
+  const dx = o.dx * far, dz = o.dz * far, dy = o.look + (o.dy - o.look) * far
+  const x = Math.min(keep.x1, Math.max(keep.x0, at.x + dx)), z = Math.min(keep.z1, Math.max(keep.z0, at.z + dz)), y = floorY + dy
+  return {x, y, z, lx: x - dx, ly: floorY + o.look, lz: z - dz, fov: o.fov}
+}
+/** the lens's yaw (the way it looks across the floor), for the stick: atan2(x, z) of the look direction */
+export const followYaw = (o: Offset) => Math.atan2(-o.dx, -o.dz)

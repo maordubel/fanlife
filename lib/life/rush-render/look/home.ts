@@ -18,12 +18,20 @@ export type HomeCtx = {
 
 const WOOD: Record<string, string> = {table: '#7a5234', 'kitchen-table': '#8a6a48', sideboard: '#5e3f29', desk: '#7a5a3c', cupboard: '#4f3626', counter: '#b9b2a4', stove: '#d8d4cb', sofa: '#6d5a52', bed: '#c9c2b4'}
 
-export function dressHome(c: HomeCtx): {lights: THREE.PointLight[]; /** the scarf caught in his door: hidden once he has pulled it free */ doorScarf: THREE.Object3D} {
+/** how high a wall nearest the one lens stands while it films the flat (rule life-one-lens-at-home) */
+export const CUT_WALL = 0.95
+
+export function dressHome(c: HomeCtx): {lights: THREE.PointLight[]; /** the scarf caught in his door: hidden once he has pulled it free */ doorScarf: THREE.Object3D
+  /** the one lens is filming: the ceiling off, the walls on its side (street and kitchen) cut down, what hangs on them away */ cut(on: boolean): void} {
   const {scene, plan: p, keep, std} = c
   const tb0 = () => p.things.find(b => b.id === 'table')!, bd0 = () => p.things.find(b => b.id === 'bed')!
   const box = keep(new THREE.BoxGeometry(1, 1, 1))
   const put = (mat: THREE.Material, r: Rect, y0: number, y1: number) => { const m = new THREE.Mesh(box, mat); m.scale.set(r.x1 - r.x0, y1 - y0, r.z1 - r.z0); m.position.set((r.x0 + r.x1) / 2, (y0 + y1) / 2, (r.z0 + r.z1) / 2); m.receiveShadow = true; scene.add(m); return m }
   const R = p.rooms, y = p.y, top = y + p.ceiling, T = 0.14
+  // the walls the lens looks over, and what hangs on them
+  const low: {m: THREE.Mesh; y0: number; h: number}[] = [], away: THREE.Object3D[] = []
+  const cutWall = (m: THREE.Mesh) => { low.push({m, y0: m.position.y - m.scale.y / 2, h: m.scale.y}); return m }
+  const hang = <T extends THREE.Object3D>(m: T) => { away.push(m); return m }
   const boards = keep(c.floor('boards', std('#8a6444', {roughness: 0.62}))), tiles = keep(c.floor('tiles', std('#c9c5b8', {roughness: 0.4})))
   for (const id of ['hall', 'living', 'room'] as const) put(boards, R[id], y - 0.06, y)
   put(tiles, R.kitchen, y - 0.06, y)
@@ -34,17 +42,17 @@ export function dressHome(c: HomeCtx): {lights: THREE.PointLight[]; /** the scar
   const all: Rect = {x0: R.living.x0, x1: R.hall.x1, z0: R.room.z0, z1: R.kitchen.z1}
   put(plaster, {x0: all.x0 - T, x1: all.x0, z0: all.z0 - T, z1: all.z1 + T}, y, top)                       // the back wall
   put(plaster, {x0: all.x0, x1: R.living.x1, z0: all.z0 - T, z1: all.z0}, y, top)                          // his room's far wall
-  put(cool, {x0: all.x0, x1: R.living.x1, z0: all.z1, z1: all.z1 + T}, y, top)                              // the kitchen's far wall
+  cutWall(put(cool, {x0: all.x0, x1: R.living.x1, z0: all.z1, z1: all.z1 + T}, y, top))                              // the kitchen's far wall
   // the wall on the hall's side of the three rooms, open where the hall comes in
-  put(plaster, {x0: R.living.x1, x1: R.living.x1 + T, z0: all.z0, z1: R.hall.z0}, y, top)
-  put(plaster, {x0: R.living.x1, x1: R.living.x1 + T, z0: R.hall.z1, z1: all.z1}, y, top)
+  cutWall(put(plaster, {x0: R.living.x1, x1: R.living.x1 + T, z0: all.z0, z1: R.hall.z0}, y, top))
+  cutWall(put(plaster, {x0: R.living.x1, x1: R.living.x1 + T, z0: R.hall.z1, z1: all.z1}, y, top))
   // the hall's two walls, and the facade's inner face either side of the door
   put(paper, {x0: R.hall.x0, x1: R.hall.x1, z0: R.hall.z0 - T, z1: R.hall.z0}, y, top)
-  put(paper, {x0: R.hall.x0, x1: R.hall.x1, z0: R.hall.z1, z1: R.hall.z1 + T}, y, top)
-  put(paper, {x0: p.wallX - T, x1: p.wallX, z0: R.hall.z0, z1: p.door.z - 0.6}, y, top)
-  put(paper, {x0: p.wallX - T, x1: p.wallX, z0: p.door.z + 0.6, z1: R.hall.z1}, y, top)
-  put(paper, {x0: p.wallX - T, x1: p.wallX, z0: p.door.z - 0.6, z1: p.door.z + 0.6}, y + 2.15, top)
-  put(keep(std('#efe9dc', {roughness: 0.95})), {x0: all.x0 - T, x1: R.hall.x1, z0: all.z0 - T, z1: all.z1 + T}, top, top + 0.1)  // the ceiling
+  cutWall(put(paper, {x0: R.hall.x0, x1: R.hall.x1, z0: R.hall.z1, z1: R.hall.z1 + T}, y, top))
+  cutWall(put(paper, {x0: p.wallX - T, x1: p.wallX, z0: R.hall.z0, z1: p.door.z - 0.6}, y, top))
+  cutWall(put(paper, {x0: p.wallX - T, x1: p.wallX, z0: p.door.z + 0.6, z1: R.hall.z1}, y, top))
+  hang(put(paper, {x0: p.wallX - T, x1: p.wallX, z0: p.door.z - 0.6, z1: p.door.z + 0.6}, y + 2.15, top))
+  hang(put(keep(std('#efe9dc', {roughness: 0.95})), {x0: all.x0 - T, x1: R.hall.x1, z0: all.z0 - T, z1: all.z1 + T}, top, top + 0.1))  // the ceiling
 
   /* what the plan stands in the rooms: furniture with legs, tops and backs, not blocks */
   const wood = (hex: string) => keep(std(hex, {roughness: 0.6}))
@@ -54,7 +62,7 @@ export function dressHome(c: HomeCtx): {lights: THREE.PointLight[]; /** the scar
     put(mat, back === 'x0' ? {...b, x1: b.x0 + 0.04} : back === 'x1' ? {...b, x0: b.x1 - 0.04} : back === 'z0' ? {...b, z1: b.z0 + 0.04} : {...b, z0: b.z1 - 0.04}, y + 0.48, y + 0.9) }
   for (const b of p.things) {
     const m = wood(WOOD[b.id] ?? '#7a5a3c')
-    if (b.id.startsWith('wall')) { put(keep(std('#dccfb8', {roughness: 0.92})), b, y, y + b.h); continue }
+    if (b.id.startsWith('wall')) { cutWall(put(keep(std('#dccfb8', {roughness: 0.92})), b, y, y + b.h)); continue }
     if (b.id === 'table' || b.id === 'kitchen-table' || b.id === 'desk') {
       legs(b, b.h - 0.05, m); put(m, b, y + b.h - 0.05, y + b.h).castShadow = true
       if (b.id === 'table') { chair(b.x0 + 0.45, b.z0 - 0.3, 'z0', m); chair(b.x1 - 0.45, b.z0 - 0.3, 'z0', m); chair((b.x0 + b.x1) / 2, b.z1 + 0.3, 'z1', m) }
@@ -97,17 +105,17 @@ export function dressHome(c: HomeCtx): {lights: THREE.PointLight[]; /** the scar
   put(keep(std('#3b4250', {roughness: 0.95})), {x0: H.x0 + 1.2, x1: H.x0 + 1.75, z0: H.z0 + 0.03, z1: H.z0 + 0.14}, y + 0.55, y + 1.6)
   put(keep(std('#6b5a48', {roughness: 0.98})), {x0: H.x1 - 1.1, x1: H.x1 - 0.2, z0: H.z1 - 0.55, z1: H.z1 - 0.05}, y, y + 0.015)
   for (const [i, sx] of [0, 0.3, 0.52].entries()) put(i === 2 ? darkM : wood('#4a3a2c'), {x0: H.x1 - 1.0 + sx, x1: H.x1 - 0.78 + sx - (i === 2 ? 0.06 : 0), z0: H.z1 - 0.42, z1: H.z1 - 0.14}, y + 0.015, y + (i === 2 ? 0.09 : 0.11))
-  put(keep(std('#d8d4cb', {roughness: 0.6})), {x0: H.x1 - 0.5, x1: H.x1 - 0.14, z0: H.z1 - 0.06, z1: H.z1}, y + 1.5, y + 1.9)
+  hang(put(keep(std('#d8d4cb', {roughness: 0.6})), {x0: H.x1 - 0.5, x1: H.x1 - 0.14, z0: H.z1 - 0.06, z1: H.z1}, y + 1.5, y + 1.9))
   // the living room: a rug under the table, the clock, the framed team picture in the club's colours (no faces), a glass by the radio, curtains
   put(keep(std('#7c3b34', {roughness: 0.98})), {x0: tb0().x0 - 0.5, x1: tb0().x1 + 0.5, z0: tb0().z0 - 0.7, z1: tb0().z1 + 0.7}, y, y + 0.012)
   { const zc = (L.z0 + L.z1) / 2 + 2.0; put(cream, {x0: L.x0, x1: L.x0 + 0.03, z0: zc - 0.16, z1: zc + 0.16}, y + 1.85, y + 2.17); put(darkM, {x0: L.x0 + 0.03, x1: L.x0 + 0.04, z0: zc - 0.01, z1: zc + 0.01}, y + 2.0, y + 2.12); put(darkM, {x0: L.x0 + 0.03, x1: L.x0 + 0.04, z0: zc, z1: zc + 0.08}, y + 2.0, y + 2.02) }
-  { const x = L.x1 - 1.6; put(wood('#3a2c22'), {x0: x - 0.42, x1: x + 0.42, z0: L.z0 + 0.1, z1: L.z0 + 0.13}, y + 1.35, y + 1.95); put(keep(std(club, {roughness: 0.85})), {x0: x - 0.36, x1: x + 0.36, z0: L.z0 + 0.13, z1: L.z0 + 0.14}, y + 1.41, y + 1.89); put(cream, {x0: x - 0.3, x1: x + 0.3, z0: L.z0 + 0.14, z1: L.z0 + 0.145}, y + 1.5, y + 1.7) }
+  { const x = L.x1 - 1.6; hang(put(wood('#3a2c22'), {x0: x - 0.42, x1: x + 0.42, z0: L.z0 + 0.1, z1: L.z0 + 0.13}, y + 1.35, y + 1.95)); hang(put(keep(std(club, {roughness: 0.85})), {x0: x - 0.36, x1: x + 0.36, z0: L.z0 + 0.13, z1: L.z0 + 0.14}, y + 1.41, y + 1.89)); hang(put(cream, {x0: x - 0.3, x1: x + 0.3, z0: L.z0 + 0.14, z1: L.z0 + 0.145}, y + 1.5, y + 1.7)) }
   // the kitchen: two cups and the bread on the table, the kettle on the stove, the calendar by the back door, a tea towel
   { const kt = p.things.find(b => b.id === 'kitchen-table')!, st = p.things.find(b => b.id === 'stove')!
     for (const [dx, dz] of [[0.3, 0.3], [0.85, 0.6]] as const) put(cream, {x0: kt.x0 + dx, x1: kt.x0 + dx + 0.08, z0: kt.z0 + dz, z1: kt.z0 + dz + 0.08}, y + kt.h, y + kt.h + 0.09)
     put(wood('#b98a55'), {x0: kt.x0 + 0.5, x1: kt.x0 + 0.78, z0: kt.z0 + 0.12, z1: kt.z0 + 0.26}, y + kt.h, y + kt.h + 0.1)
     put(keep(std('#9aa0a6', {roughness: 0.35, metalness: 0.6})), {x0: st.x0 + 0.2, x1: st.x0 + 0.42, z0: st.z0 + 0.3, z1: st.z0 + 0.52}, y + st.h, y + st.h + 0.2)
-    put(cream, {x0: K.x1 - 0.03, x1: K.x1, z0: K.z1 - 1.3, z1: K.z1 - 0.95}, y + 1.3, y + 1.8); put(keep(std(club, {roughness: 0.9})), {x0: K.x1 - 0.035, x1: K.x1 - 0.03, z0: K.z1 - 1.3, z1: K.z1 - 0.95}, y + 1.68, y + 1.8)
+    hang(put(cream, {x0: K.x1 - 0.03, x1: K.x1, z0: K.z1 - 1.3, z1: K.z1 - 0.95}, y + 1.3, y + 1.8)); hang(put(keep(std(club, {roughness: 0.9})), {x0: K.x1 - 0.035, x1: K.x1 - 0.03, z0: K.z1 - 1.3, z1: K.z1 - 0.95}, y + 1.68, y + 1.8))
     put(keep(std(second, {roughness: 0.95})), {x0: st.x0 + 0.66, x1: st.x0 + 0.69, z0: st.z1 - 0.5, z1: st.z1 - 0.2}, y + 0.45, y + 0.85) }
   // his room: the ball under the bed, a shelf of annuals, yesterday's socks, the lamp on the desk
   { const ball = new THREE.Mesh(keep(new THREE.IcosahedronGeometry(0.11, 1)), cream); ball.position.set(bd0().x1 - 0.5, y + 0.11, bd0().z1 + 0.25); ball.castShadow = true; scene.add(ball)
@@ -132,5 +140,9 @@ export function dressHome(c: HomeCtx): {lights: THREE.PointLight[]; /** the scar
     strip(wool, y + 0.2, y + 1.12); for (const k of [0.34, 0.62, 0.9]) strip(band, y + k, y + k + 0.08)
     for (let i = 0; i < 5; i++) { const f = new THREE.Mesh(box, wool); f.scale.set(0.02, 0.14, 0.02); f.position.set(at.x - 0.064 + i * 0.032, y + 0.13, at.z); doorScarf.add(f) }
     scene.add(doorScarf) }
-  return {lights, doorScarf}
+  const cut = (on: boolean) => {
+    for (const w of low) { const h = on ? Math.min(w.h, CUT_WALL) : w.h; w.m.scale.y = h; w.m.position.y = w.y0 + h / 2 }
+    for (const o of away) o.visible = !on
+  }
+  return {lights, doorScarf, cut}
 }

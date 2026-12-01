@@ -4,12 +4,13 @@
  * one of them his. It is part of the street: he opens no screen and waits for no cut, he walks in through the gate.
  *
  * The yard is out of doors and is filmed the way the street is (over his shoulder, held inside the yard's walls).
- * The corridor and the classroom have their own lenses (`places/lens.ts`): the classroom from the corridor's side,
- * looking toward its windows, so the board and the rows are in the picture.
+ * Inside, one lens films the corridor and the classroom (`schoolLens`, rule life-one-lens-at-home): from the yard's
+ * side, high over the cut walls with the ceiling off, the same angle in both rooms, following him and never cutting.
+ * A mission may ask for a room's corner lens (`schoolCornerLens`) while it runs.
  * It is break: the children are in the yard, their coats are in the corridor and their bags hang on their desks.
  * Pure: numbers only. The level lays its floor from this; `rush-render/look/school.ts` builds it.
  */
-import {cornerLens, type Lens, type Rect} from './lens'
+import {cornerLens, followLens, type FollowLens, type Lens, type Offset, type Rect} from './lens'
 
 export type SchoolRoom = 'corridor' | 'class'
 export type SchoolThing = Rect & {id: string; h: number}
@@ -82,8 +83,13 @@ export const schoolRoomAt = (p: SchoolPlan, x: number, z: number): SchoolRoom | 
 export const inYard = (p: SchoolPlan, x: number, z: number) => inside(p.yard, x, z) || (Math.abs(x - p.gate.x) <= SCHOOL.gate && z > p.yard.z1 && z <= p.gate.z)
 export const onSchoolFloor = (p: SchoolPlan, x: number, z: number) => p.floor.some(r => inside(r, x, z)) && !p.things.some(b => x > b.x0 && x < b.x1 && z > b.z0 && z < b.z1)
 
-/** the corridor is filmed from either end; the classroom from the corridor's side, toward its windows */
-export function schoolLens(p: SchoolPlan, room: SchoolRoom, at: {x: number; z: number}, prev: number | null = null): Lens {
+/** the one lens inside the school: from the yard's side, a little east, high over the cut walls */
+export const SCHOOL_LENS: Offset = {dx: 1.0, dy: 4.5, dz: 2.3, look: 0.9, fov: 52}
+export const schoolKeep = (p: SchoolPlan): Rect => ({x0: p.lot.x0 + 0.5, x1: p.lot.x1 - 0.5, z0: p.lot.z0 + 0.5, z1: p.facadeZ - 0.5})
+export const schoolLens = (p: SchoolPlan, at: {x: number; z: number}, far = 1): FollowLens => followLens(schoolKeep(p), p.y, at, SCHOOL_LENS, far)
+
+/** a mission's lens: the corridor filmed from either end; the classroom from the corridor's side, toward its windows */
+export function schoolCornerLens(p: SchoolPlan, room: SchoolRoom, at: {x: number; z: number}, prev: number | null = null): Lens {
   return cornerLens(p.rooms[room], p.y + p.ceiling - 0.5, at, prev, room === 'corridor' ? [0, 1, 2, 3] : [2, 3], room === 'corridor' ? 60 : 64)
 }
 

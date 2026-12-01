@@ -23,13 +23,13 @@ import {bannedColour} from './colour'
 import {dressCity} from './city'
 import {dressStand} from './look/stand'
 import {dressHome} from './look/home'
-import {dressSchool} from './look/school'
+import {dressSchool, type SchoolCut} from './look/school'
 import {dressCourt} from './look/court'
 import {courtLens, inCourt} from '@/lib/life/hood/places/court'
-import {inYard, schoolLens, schoolRoomAt, yardLens, type SchoolRoom} from '@/lib/life/hood/places/school'
+import {inYard, schoolCornerLens, schoolLens, schoolRoomAt, yardLens, type SchoolRoom} from '@/lib/life/hood/places/school'
 import {yardOpen} from '@/lib/life/hood/school'
 import {lensYaw, type LensYaw} from '@/lib/life/hood/steer'
-import {roomAt, roomLens, type RoomId} from '@/lib/life/hood/places/home'
+import {homeLens, roomAt, roomLens, type RoomId} from '@/lib/life/hood/places/home'
 import {standHeight} from '@/lib/life/hood/places/stand'
 import {dressHood, type HoodDress, type TalkDir} from './hood'
 import {dressLife, type LifeDress} from './life'
@@ -62,6 +62,8 @@ import {disposeFigure, HAIR, kitTexture, makeFigure, lookAt, makeHand, PANTS, po
 
 export type Quality = 'high' | 'lite'
 export type View = {cam: 'chase' | 'eyes'; ending: boolean; endT: number; outcome: 'good' | 'ok' | 'slip' | null; intro: number; /** the briefing: the place seen from a slow crane before the run */ brief?: boolean; /** a film moment (`lib/life/hood/film.ts`): the camera and the people do what the frame says, nothing else moves them */ film?: import('../hood/film').FilmFrame | null; /** the hood: how the job stands (the marker over whoever gives or takes it) */ hood?: {job: 'idle' | 'active' | 'done';
+  /** the running mission asked for the room's own corner lens indoors (`Mission.lens`); otherwise one lens per place */
+  lens?: 'corner' | null
   /** a conversation the player started: who speaks, the line's feeling (`talk.ts` → `feelOf`), and whether the words are still being typed */
   talk?: {who: string; key: string; mood?: Mood; gesture?: Gesture | null; you?: Mood; shot?: 'two' | 'close'; beat?: 'scarf' | null; speak: number} | null
   /** where to walk now to get to what he is after (`steer.ts → wayTo`): the marks on the ground at his feet point there */ way?: {x: number; z: number} | null
@@ -705,13 +707,16 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   const hoodDress: HoodDress | null = level.hood ? dressHood({lights: doorLights, scene, keep, level, skin, night, lite, banned: h => bannedColour(h, skin), tint, person: (L, id) => { const f = lookFig(L, {rank: 1, cast: id === 'dad' ? 'father' : id === 'kiosk' ? 'father_heavy' : id === 'neighbour' ? 'grandfather' : id === 'mate' ? 'teen' : undefined, scale: id === 'mate' ? 0.81 : undefined}); if (id) named.set(id, f); return f }, sign: (a, b, c, w, h) => signTex(a, b, c, w, h)}) : null
   // the flat behind the front door (look/home.ts): part of the street's own scene
   let doorScarf: THREE.Object3D | null = null, courtBall: THREE.Mesh | null = null
-  if (level.hood?.home) { try { doorScarf = dressHome({scene, plan: level.hood.home, skin, lite, keep, std, floor: (k, m) => ground(k, m), banned: h => bannedColour(h, skin)}).doorScarf } catch { /* a flat that cannot be built leaves the door a wall */ } }
+  // the one indoor lens takes the ceiling off and cuts the walls nearest it down (look/home.ts, look/school.ts)
+  let homeCut: ((on: boolean) => void) | null = null, schoolCut: ((how: SchoolCut) => void) | null = null, cutNow = ''
+  const cutAway = (how: 'off' | 'home' | SchoolCut) => { if (how === cutNow) return; cutNow = how; homeCut?.(how === 'home'); schoolCut?.(how === 'home' || how === 'off' ? 'off' : how) }
+  if (level.hood?.home) { try { const hd = dressHome({scene, plan: level.hood.home, skin, lite, keep, std, floor: (k, m) => ground(k, m), banned: h => bannedColour(h, skin)}); doorScarf = hd.doorScarf; homeCut = hd.cut } catch { /* a flat that cannot be built leaves the door a wall */ } }
   // the school behind its gate (look/school.ts): the yard, the corridor and one classroom, in the street's own scene
-  let schoolDress: {update(clock: number): void} | null = null
-  if (level.hood?.yard) { try { schoolDress = dressSchool({scene, plan: level.hood.yard, skin, lite, night, keep, std, floor: (k, m) => ground(k, m), banned: h => bannedColour(h, skin), rnd: seeded(spec.seed ^ 6045697)}) } catch { /* a school that cannot be built leaves the gate a front */ } }
+  let schoolDress: {update(clock: number): void; cut(how: SchoolCut): void} | null = null
+  if (level.hood?.yard) { try { schoolDress = dressSchool({scene, plan: level.hood.yard, skin, lite, night, keep, std, floor: (k, m) => ground(k, m), banned: h => bannedColour(h, skin), rnd: seeded(spec.seed ^ 6045697)}); schoolCut = schoolDress.cut } catch { /* a school that cannot be built leaves the gate a front */ } }
   // the court beside the second side street (look/court.ts); a court that cannot be built leaves the old painted rectangle
   if (level.hood?.court) { try { dressCourt({scene, plan: level.hood.court, skin, lite, night, keep, std, floor: (k, m) => ground(k, m), banned: h => bannedColour(h, skin), rnd: seeded(spec.seed ^ 5190337)}) } catch { /* nothing */ } }
-  let homeRoom: RoomId | SchoolRoom | null = null, homeCorner = -1
+  let homeRoom: RoomId | SchoolRoom | 'in' | null = null, homeCorner = -1
   type Npc = {fig: THREE.Group; step: number; extra: THREE.Group[]; x: number; z: number}
   const npcs: Npc[] = []
   level.steps.forEach((st, i) => {
@@ -1461,24 +1466,34 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
       camPos.lerp(target, Math.min(dt * 5, 1)); cam.position.copy(camPos)
       camLook.lerp(tmp3.set(sim.x * 0.8, 1.2, sim.z - 14), Math.min(dt * 6, 1)); cam.lookAt(camLook)
       const fov = 58 + Math.min(sim.speed, 30) * 0.5; cam.fov += (fov - cam.fov) * Math.min(dt * 3, 1)
-    } else if (level.hood?.home && roomAt(level.hood.home, sim.x, sim.z)) {
-      // indoors: the room's own lens, high in its corner, turning to keep him in the picture; a doorway is a cut
+    } else if (level.hood?.home && roomAt(level.hood.home, sim.x, sim.z) && view.hood?.lens === 'corner') {
+      // a mission's own lens: the room's corner, turning to keep him in the picture; a doorway is a cut
       const room = roomAt(level.hood.home, sim.x, sim.z)!, L = roomLens(level.hood.home, room, sim, room === homeRoom ? homeCorner : null), cut = room !== homeRoom || L.corner !== homeCorner
-      homeRoom = room; homeCorner = L.corner
+      homeRoom = room; homeCorner = L.corner; cutAway('off')
       if (cut) { camPos.set(L.x, L.y, L.z); camLook.set(sim.x, 1.0, sim.z); cam.fov = L.fov }
       else { camPos.lerp(tmp.set(L.x, L.y, L.z), Math.min(1, dt * 4)); camLook.lerp(tmp3.set(sim.x, child ? 0.85 : 1.1, sim.z), Math.min(1, dt * 5)); cam.fov += (L.fov - cam.fov) * Math.min(1, dt * 4) }
       cam.position.copy(camPos); cam.lookAt(camLook)
-    } else if (level.hood?.yard && schoolRoomAt(level.hood.yard, sim.x, sim.z)) {
-      // the school's corridor and its classroom: the same grammar as the rooms at home
-      const room = schoolRoomAt(level.hood.yard, sim.x, sim.z)!, L = schoolLens(level.hood.yard, room, sim, room === homeRoom ? homeCorner : null), cut = room !== homeRoom || L.corner !== homeCorner
-      homeRoom = room; homeCorner = L.corner
-      // the picture is the room with him in it: the lens looks a third of the way from him to the middle of the room
+    } else if (level.hood?.yard && schoolRoomAt(level.hood.yard, sim.x, sim.z) && view.hood?.lens === 'corner') {
+      const room = schoolRoomAt(level.hood.yard, sim.x, sim.z)!, L = schoolCornerLens(level.hood.yard, room, sim, room === homeRoom ? homeCorner : null), cut = room !== homeRoom || L.corner !== homeCorner
+      homeRoom = room; homeCorner = L.corner; cutAway('off')
       const rq = level.hood.yard.rooms[room], lookX = sim.x + ((rq.x0 + rq.x1) / 2 - sim.x) * 0.35, lookZ = sim.z + ((rq.z0 + rq.z1) / 2 - sim.z) * 0.35
       if (cut) { camPos.set(L.x, L.y, L.z); camLook.set(lookX, 1.0, lookZ); cam.fov = L.fov }
       else { camPos.lerp(tmp.set(L.x, L.y, L.z), Math.min(1, dt * 4)); camLook.lerp(tmp3.set(lookX, child ? 0.85 : 1.1, lookZ), Math.min(1, dt * 5)); cam.fov += (L.fov - cam.fov) * Math.min(1, dt * 4) }
       cam.position.copy(camPos); cam.lookAt(camLook)
+    } else if ((level.hood?.home && roomAt(level.hood.home, sim.x, sim.z)) || (level.hood?.yard && schoolRoomAt(level.hood.yard, sim.x, sim.z))) {
+      // indoors: ONE lens for the place (rule life-one-lens-at-home). The same angle in every room, high over the street
+      // or the yard side with the ceiling off and the near walls cut down; it follows him and never cuts, so the stick
+      // points the same way up the screen wherever he is. The threshold from the street is the one cut. An upright
+      // phone sees a narrow picture, so it widens the lens rather than lifting it: the building's roof is not far above.
+      const home = !!(level.hood.home && roomAt(level.hood.home, sim.x, sim.z)), L = home ? homeLens(level.hood.home!, sim) : schoolLens(level.hood.yard!, sim), wide = cam.aspect < 1 ? 1.22 : 1
+      const first = homeRoom !== 'in'
+      homeRoom = 'in'; homeCorner = -1; cutAway(home ? 'home' : schoolRoomAt(level.hood.yard!, sim.x, sim.z) === 'class' ? 'class' : 'corridor')
+      const k = first ? 1 : Math.min(1, dt * 5)
+      if (first) { camPos.set(L.x, L.y, L.z); camLook.set(L.lx, L.ly, L.lz); cam.fov = L.fov * wide }
+      camPos.lerp(tmp.set(L.x, L.y, L.z), k); camLook.lerp(tmp3.set(L.lx, L.ly, L.lz), k); cam.fov += (L.fov * wide - cam.fov) * Math.min(1, dt * 4)
+      cam.position.copy(camPos); cam.lookAt(camLook)
     } else if (view.cam === 'chase') {
-      homeRoom = null
+      homeRoom = null; cutAway('off')
       const back = dusk ? 6.4 + sp * 0.1 : 3.1 + sp * 0.1, high = dusk ? 3.5 : (child ? 1.55 : 1.85) + sp * 0.02, side = dusk ? 0.9 : 0.75
       // behind the way the LENS looks, over his right shoulder: the lens follows his walk lazily and comes round in one
       // move when he walks at it (steer.ts); his own turning on the spot never swings the picture. (−fz, fx) is its right hand

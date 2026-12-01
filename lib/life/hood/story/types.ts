@@ -86,6 +86,9 @@ export type Mission = {
   prep?: string
   /** a painful night: quiet, no night under it, and he may let it go at no cost (`director.skip`) */
   quiet?: true
+  /** indoors the flat and the school have one lens (rule life-one-lens-at-home); a mission that needs the room's own
+   *  corner lens asks for it here, and has it only while it runs */
+  lens?: 'corner'
 }
 
 export type OpenMission = {id: string; approach: string}
