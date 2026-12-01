@@ -4,12 +4,12 @@ import {AlbumApp,type AlbumActions,type Drawn} from '@/components/album/AlbumApp
 import type {AceRow,CatalogRow,CopyRow,Hall,Me,Pressed,Standing,Variant,WingInfo} from '@/lib/album/view'
 
 /** an in-memory album that answers like the database: 2 distinct stickers a day, pity on the 5th, picks, 5-for-1 */
-export function AlbumHarness({view,wings,catalog,eras,kits,pressed,aces}:{view:string;wings:WingInfo[];catalog:CatalogRow[];eras:Record<string,string>;kits:Record<string,string>;pressed:Record<string,Pressed>;aces:AceRow[]}){
+export function AlbumHarness({view,wings,catalog,eras,kits,pressed,aces,today='2026-11-18'}:{today?:string;view:string;wings:WingInfo[];catalog:CatalogRow[];eras:Record<string,string>;kits:Record<string,string>;pressed:Record<string,Pressed>;aces:AceRow[]}){
  const wing=wings.find(w=>w.id==='panathinaikos')?.id??wings[0]!.id
  const st=useRef({book:view==='new'||view==='out'?null as Me['book']:{wing,cover:{name:'Nikos'},picks:1,weekDays:3,claimedToday:view==='envelope'?false:false,envelopes:9,since:'2026-11-01T10:00:00Z'},
   copies:new Map<string,CopyRow>(),seq:0,offers:[] as {id:string;give:string;want:string;since:string}[]})
  useMemo(()=>{if(!st.current.book)return;const ids=catalog.filter(r=>r[1]===wing).map(r=>r[0]);ids.slice(0,14).forEach((id,i)=>st.current.copies.set(id,[id,i%4===0?3:1,i<10,i===2?'gold':i===5?'silver':'base']));ids.slice(20,23).forEach(id=>st.current.copies.set(id,[id,2,false,'base']))},[catalog,wing])
- const me=():Me=>({ok:true,today:'2026-11-18',book:st.current.book,copies:[...st.current.copies.values()],waiting:[]})
+ const me=():Me=>({ok:true,today,book:st.current.book,copies:[...st.current.copies.values()],waiting:[]})
  const ok=<T,>(data:T)=>Promise.resolve({ok:true as const,data})
  const draw=():Drawn=>{const b=st.current.book!,pool=catalog.filter(r=>r[1]===b.wing).map(r=>r[0]),out:string[]=[]
   const miss=pool.filter(id=>!st.current.copies.has(id))

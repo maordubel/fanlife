@@ -178,6 +178,17 @@
 ],
 "id": "beat:common/close-armband-b-kr"
 },
+"04ce40bd83fe6d94": {
+"caption": "A paper-art artwork depicts seated stadium crowds restrained by police above players competing on a pitch in front of flames.",
+"people": 30,
+"faces": true,
+"action": "police keeping fans apart while players compete",
+"place": "stadium",
+"era": "2000s",
+"mood": "tension",
+"avoid": "riot police: never for peaceful fan gatherings",
+"id": "beat:job-909d0427-47c8-4b6b-91bb-5d3cc1a89ae3/01-rivalry-crowds-and-police-2cc29bcf7e6b0301"
+},
 "04de60c289c642e2": {
 "caption": "A large crowd of supporters filling the stadium terraces with red scarves and flags.",
 "people": 40,
@@ -730,6 +741,17 @@
 "post-match interviews"
 ],
 "id": "beat:job-11485d34-d377-4574-8e89-fea2ac68b8e6/42104419-775013e53c2c9f86"
+},
+"0b87bbe7d20449ec": {
+"caption": "A green short-sleeved football jersey with thin white vertical stripes, a V-neck, and printed chest logos.",
+"people": 0,
+"faces": false,
+"place": "studio",
+"era": "1980s",
+"mood": "calm",
+"text": "INTERAMERICAN ASICS TIGER P.A.O. 1908",
+"avoid": "modern kits: this is a vintage jersey",
+"id": "beat:job-909d0427-47c8-4b6b-91bb-5d3cc1a89ae3/panathinaikos-fc-1986-87-home-kit-140768-57471f9ce6c7915e"
 },
 "0b8c0124d3f044fc": {
 "caption": "A black and white comic-style illustration of a football player lifting a trophy surrounded by celebrating teammates under floodlights.",
@@ -1335,6 +1357,17 @@
 ],
 "id": "beat:commons-job-75cea319-6c2c-451a-80f6-47fe135e3daa/20471438"
 },
+"177b9c06fad2b475": {
+"caption": "A long-sleeved light blue football jersey with red shoulders, red collar, and red sponsor text across the front.",
+"people": 0,
+"faces": false,
+"place": "studio",
+"era": "1980s",
+"mood": "calm",
+"text": "CITIZEN",
+"avoid": "citizenship rights: never for political or voting context",
+"id": "beat:job-909d0427-47c8-4b6b-91bb-5d3cc1a89ae3/olympiacos-fc-1986-87-european-away-kit-101130-2e9e667ab9afb57f"
+},
 "17c41a04108d0159": {
 "caption": "A family of four is seen from behind walking together while holding hands.",
 "people": 4,
@@ -1524,6 +1557,19 @@
 "people"
 ],
 "id": "beat:job-cb5fda72-1548-41f4-99ad-47978b9f1ff9/kitchen-ground-1cf5819b531d8377"
+},
+"1a221741ddaf1b4d": {
+"caption": "The official crest of Real Betis features a green and white striped triangular shield with a crown on top.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "calm",
+"text": "BB",
+"avoid": [
+"real betis club history",
+"la liga match action"
+],
+"id": "beat:job-30727860-3e8b-4f77-879d-026a7cb8ac8d/real-betis-balompi-92f834aa6721d409"
 },
 "1a6e138d871c0173": {
 "caption": "A vintage newspaper clipping displaying a headline about a football match result between Celtic and Rangers.",
@@ -1783,6 +1829,20 @@
 "trophy lift"
 ],
 "id": "lib:ppl-riot-line-n"
+},
+"2082a11ab6e3a425": {
+"caption": "The circular crest of Sparta Rotterdam features a football player in red and white stripes kicking a ball.",
+"people": 1,
+"faces": true,
+"action": "playing football",
+"place": "abstract",
+"mood": "calm",
+"text": "SPARTA ROTTERDAM",
+"avoid": [
+"live match coverage",
+"rotterdam city views"
+],
+"id": "beat:job-30727860-3e8b-4f77-879d-026a7cb8ac8d/sparta-rotterdam-39fa3c70644dd676"
 },
 "208489de0d0c9553": {
 "caption": "An illustrated view from the pitch looking towards a packed stadium end filled with red flags during a night match.",
@@ -2192,6 +2252,17 @@
 ],
 "id": "lib:obj-rosette-fl1-kr"
 },
+"268d43774171c80f": {
+"caption": "A paper cutout illustration of two football players in mid-air competing for a ball under stadium lights.",
+"people": 2,
+"faces": true,
+"action": "competing for a ball",
+"place": "stadium",
+"era": "2000s",
+"mood": "tension",
+"avoid": "celebration: never for a goal celebration or trophy lift",
+"id": "beat:job-909d0427-47c8-4b6b-91bb-5d3cc1a89ae3/soccer-players-competing-for-ball-4db300cb-2k-bf3f0893cd9ae5c2"
+},
 "271df1b4bc6693d2": {
 "caption": "The Manchester City football club crest featuring a sailing ship and a red rose inside a circular border.",
 "people": 0,
@@ -2326,6 +2397,17 @@
 ],
 "id": "beat:common/airport-gate-b-kr"
 },
+"29dd13d6196a1c0b": {
+"caption": "A green football shirt with a dark central band and white collar shown flat against a white background.",
+"people": 0,
+"faces": false,
+"place": "studio",
+"era": "1990s",
+"mood": "calm",
+"text": "MOTOR OIL adidas",
+"avoid": "petrol station",
+"id": "beat:job-d8e6ee90-a47c-49dc-8442-905b6d9ebb76/panathinaikos-fc-1999-00-home-kit-36940-30342e354140b685"
+},
 "29ddc4bffde706a1": {
 "caption": "A paper-cut art display features a triangular football pennant in front of a stadium silhouette.",
 "people": 0,
@@ -2392,6 +2474,17 @@
 "injured player receiving medical help"
 ],
 "id": "beat:job-30727860-3e8b-4f77-879d-026a7cb8ac8d/06-on-the-ground-1875f0f53a17d67a"
+},
+"2a7134ddaa807718": {
+"caption": "A four-panel paper art composition shows players arguing, jumping for a ball, leaving a burning stadium, and being escorted away.",
+"people": 18,
+"faces": true,
+"action": "players arguing and match disturbance",
+"place": "stadium",
+"era": "2010s",
+"mood": "tension",
+"avoid": "burning stadium: never for normal match recaps",
+"id": "beat:job-909d0427-47c8-4b6b-91bb-5d3cc1a89ae3/06-four-panel-match-and-fans-d88c9daeea157a9c"
 },
 "2a8de74451887cb5": {
 "caption": "An illustrated knitted football scarf with red, white, and black horizontal stripes.",
@@ -2460,6 +2553,17 @@
 "referee"
 ],
 "id": "beat:job-4e8a30ef-da94-4800-88af-6895c5156986/panathinaikos-fc-2011-12-third-kit-22935-b07ed1633a4528f0"
+},
+"2c8ec691a65ce29d": {
+"caption": "A paper-cut illustration depicts a goalkeeper in grey diving toward a football as outfield players approach.",
+"people": 4,
+"faces": false,
+"action": "goalkeeper diving to save ball",
+"place": "pitch",
+"era": "1980s",
+"mood": "tension",
+"avoid": "goalkeeper save: never for a goal scored",
+"id": "beat:job-909d0427-47c8-4b6b-91bb-5d3cc1a89ae3/goalkeeper-diving-to-save-soccer-754d368f-2k-a8ded371c1b66b45"
 },
 "2d08b78273288673": {
 "caption": "A football goal frame with net is shown against a dark backdrop.",
@@ -2792,6 +2896,17 @@
 ],
 "id": "beat:job-6aa2c3d5-8cba-413e-bd43-fcaab486e702/other-basketball-arena-court-red-crowd-wide-v1-99f49ed86a51cd84"
 },
+"30f46fede0a7a75b": {
+"caption": "A paper-cut style illustration shows a player in green raising a silver trophy amidst cheering teammates and fans.",
+"people": 15,
+"faces": false,
+"action": "lifting a trophy",
+"place": "stadium",
+"era": "1970s",
+"mood": "joy",
+"avoid": "trophy lift: never for a match defeat",
+"id": "beat:job-909d0427-47c8-4b6b-91bb-5d3cc1a89ae3/07-cup-lift-57ff277216d261f3"
+},
 "30f5e933f23a634a": {
 "caption": "A papercraft illustration of a large trophy centered in a stadium surrounded by cheering silhouetted fans.",
 "people": 25,
@@ -2928,6 +3043,16 @@
 "colour television broadcast"
 ],
 "id": "beat:job-75cea319-6c2c-451a-80f6-47fe135e3daa/football-match-through-goal-net-a7ef58cb-2k-75f33409d1b69a39"
+},
+"33b0736253866a19": {
+"caption": "A paper-cut artwork featuring rival fans separated by riot police above players competing in front of fiery paper backdrop.",
+"people": 20,
+"faces": true,
+"action": "stadium clash and player contest",
+"place": "stadium",
+"mood": "tension",
+"avoid": "live photograph: this is a paper collage illustration",
+"id": "beat:job-909d0427-47c8-4b6b-91bb-5d3cc1a89ae3/soccer-match-paper-cut-collage-d-f5bfe0df-2k-0c0e072c3b3f3873"
 },
 "33bbadad3bb6ee95": {
 "caption": "Papercraft stadium scene with a football hitting the back of the net and cheering fans holding red scarves in the foreground.",
@@ -3786,6 +3911,17 @@
 ],
 "id": "beat:job-11485d34-d377-4574-8e89-fea2ac68b8e6/42106780-43acb2a58d941da4"
 },
+"4321e94ee3d08006": {
+"caption": "A short-sleeved red and white striped football shirt with white Adidas shoulder stripes and sponsor lettering.",
+"people": 0,
+"faces": false,
+"place": "studio",
+"era": "2020s",
+"mood": "calm",
+"text": "Stoiximan",
+"avoid": "gambling: do not use to illustrate betting addiction or regulations",
+"id": "beat:job-909d0427-47c8-4b6b-91bb-5d3cc1a89ae3/olympiacos-fc-2026-27-home-kit-485564-0bff12c8a6fc48a9"
+},
 "433b1ca958ef9d56": {
 "caption": "A round green emblem shows white club initials, a founding year, and city name inside concentric rings.",
 "people": 0,
@@ -3795,6 +3931,17 @@
 "text": "FCSG 1879 ST. GALLEN",
 "avoid": "live gameplay: graphic crest only",
 "id": "beat:job-4e8a30ef-da94-4800-88af-6895c5156986/fc-st-gallen-1879-5b0629a146b98c85"
+},
+"43d37ecfc40c846c": {
+"caption": "A paper cutout artwork shows a goalkeeper diving low to reach the ball near an opponent in green.",
+"people": 4,
+"faces": false,
+"action": "goalkeeper diving to catch ball",
+"place": "pitch",
+"era": "2000s",
+"mood": "tension",
+"avoid": "goalkeeper save: never for open-goal missed shots",
+"id": "beat:job-909d0427-47c8-4b6b-91bb-5d3cc1a89ae3/04-goalkeeper-attack-93e7b74beb20be4a"
 },
 "43fa133acc06d014": {
 "caption": "A red shirt hangs on a hook in a locker room while a silhouette walks through a doorway.",
@@ -4205,6 +4352,17 @@
 "referee whistle"
 ],
 "id": "beat:job-a25fd4eb-d15e-41e0-b409-2a26eb77c3ac/images-752883e4ae3729d2"
+},
+"4bb72b32d3d64ff9": {
+"caption": "A detailed paper artwork shows a player in green moving past a defender with dreadlocks in red under floodlights.",
+"people": 2,
+"faces": true,
+"action": "dueling for position",
+"place": "stadium",
+"era": "2000s",
+"mood": "defiance",
+"avoid": "close-up duel: never for off-pitch discussions",
+"id": "beat:job-909d0427-47c8-4b6b-91bb-5d3cc1a89ae3/05-green-attacker-vs-red-defenders-00e1b32064b14f74"
 },
 "4c05913043088fc6": {
 "caption": "A blurred abstract shot showing warm brownish and dark tones.",
@@ -4640,6 +4798,17 @@
 ],
 "id": "beat:job-6aa2c3d5-8cba-413e-bd43-fcaab486e702/tikva-away-1baed5bc7dcfaaee"
 },
+"51ee993d9af820a5": {
+"caption": "A long-sleeved bright blue goalkeeper jersey featuring subtle graphic patterns and red text.",
+"people": 0,
+"faces": false,
+"place": "studio",
+"era": "2020s",
+"mood": "calm",
+"text": "Stoiximan",
+"avoid": "gambling: do not use to illustrate betting addiction or regulations",
+"id": "beat:job-909d0427-47c8-4b6b-91bb-5d3cc1a89ae3/olympiacos-fc-2026-27-gk-1-kit-492578-31733795285356c5"
+},
 "524492ab79163542": {
 "caption": "A smartphone application interface displays football fixtures and gaming arena options under the heading Offside.",
 "people": 0,
@@ -4749,6 +4918,17 @@
 "locker room interior"
 ],
 "id": "beat:job-11485d34-d377-4574-8e89-fea2ac68b8e6/a5-wall-tel-aviv-a-ef6aff7408a85818"
+},
+"5309e8324c6e38c6": {
+"caption": "A blue short-sleeved football jersey featuring white shoulder stripes and white lettering on the front.",
+"people": 0,
+"faces": false,
+"place": "studio",
+"era": "1990s",
+"mood": "calm",
+"text": "ASPIS BANK",
+"avoid": "financial crisis",
+"id": "beat:job-d8e6ee90-a47c-49dc-8442-905b6d9ebb76/olympiacos-fc-1999-00-special-kit-301268-2bda167ac5774a9f"
 },
 "53227914b33eacff": {
 "caption": "A supporter from behind raises a scarf overhead in a floodlit stadium crowd.",
@@ -5766,6 +5946,16 @@
 ],
 "id": "beat:job-4e8a30ef-da94-4800-88af-6895c5156986/panathinaikos-fc-2026-27-home-kit-495731-4e2e3741322f2f0e"
 },
+"66eb14e11c3ce35e": {
+"caption": "A solid green long-sleeved football shirt with a white collar, white wrist cuffs, and a white shamrock emblem.",
+"people": 0,
+"faces": false,
+"place": "studio",
+"era": "1970s",
+"mood": "calm",
+"avoid": "modern kits: this is a vintage shirt display",
+"id": "beat:job-909d0427-47c8-4b6b-91bb-5d3cc1a89ae3/panathinaikos-fc-1969-70-home-kit-208371-5ad54bb72fc6f19e"
+},
 "671abb26ddbebb6b": {
 "caption": "A papercut artwork depicts a single player celebrating on a football pitch in front of a stadium crowd.",
 "people": 1,
@@ -5984,6 +6174,16 @@
 "calm matchday walk"
 ],
 "id": "beat:job-6aa2c3d5-8cba-413e-bd43-fcaab486e702/fanlife-generic-scene-supporters-storming-terrace--a744918ed171061b"
+},
+"6c4cf73889cc8562": {
+"caption": "A monochrome engraving depicts men in traditional attire seated under a shaded courtyard vine in front of a domed structure.",
+"people": 7,
+"faces": true,
+"action": "sitting and smoking pipes",
+"place": "other",
+"mood": "calm",
+"avoid": "historical illustration: never for modern tactical analysis",
+"id": "beat:commons-job-d8e6ee90-a47c-49dc-8442-905b6d9ebb76/141222264"
 },
 "6c9f207cf192aeb4": {
 "caption": "A headshot of a young dark-haired man with short hair and facial hair against a plain backdrop.",
@@ -6374,6 +6574,17 @@
 ],
 "id": "beat:job-302cbed5-9ef4-4d42-a7c3-6969a933bdc2/sticker-quiz-proof-213bc61ae7b59c73"
 },
+"7246195521eee262": {
+"caption": "A paper-cut illustration shows a football player hoisting a silver trophy high above a crowd of supporters.",
+"people": 15,
+"faces": false,
+"action": "hoisting a trophy",
+"place": "stadium",
+"era": "1970s",
+"mood": "joy",
+"avoid": "trophy lift: never for a match defeat",
+"id": "beat:job-909d0427-47c8-4b6b-91bb-5d3cc1a89ae3/athlete-raising-trophy-in-arena-f5b4c2a7-2k-1a533ca0ad26d98d"
+},
 "7296ff42476717c8": {
 "caption": "Comic illustration of a referee in a vintage black kit sprinting while blowing a whistle and pointing forward.",
 "people": 1,
@@ -6415,6 +6626,17 @@
 "goal celebration"
 ],
 "id": "beat:common/boots-ball-touchline"
+},
+"736369aeb0727a14": {
+"caption": "A long-sleeved red and white vertical striped football shirt with a white collar and black sponsor text.",
+"people": 0,
+"faces": false,
+"place": "studio",
+"era": "1980s",
+"mood": "calm",
+"text": "CITIZEN Vendora",
+"avoid": "citizenship rights: never for political or voting context",
+"id": "beat:job-909d0427-47c8-4b6b-91bb-5d3cc1a89ae3/olympiacos-fc-1986-87-home-kit-111430-38dcf851c9b6790b"
 },
 "73666f6362ff5403": {
 "caption": "An illustrated vintage matchday programme cover shows an aerial view of a packed football stadium.",
@@ -7047,6 +7269,17 @@
 ],
 "id": "beat:job-6aa2c3d5-8cba-413e-bd43-fcaab486e702/spurs-7026391d8777c51c"
 },
+"7db0a41dadc4f99a": {
+"caption": "A white football jersey with red trim and Greek text sponsor branding laid out flat on a plain background.",
+"people": 0,
+"faces": false,
+"place": "studio",
+"era": "1990s",
+"mood": "calm",
+"text": "ΑΣΠΙΣ ΠΡΟΝΟΙΑ",
+"avoid": "shirt display: never for live match action",
+"id": "beat:job-d8e6ee90-a47c-49dc-8442-905b6d9ebb76/olympiacos-fc-1999-00-away-kit-80865-399b4ffde43e568c"
+},
 "7df144e42bbe0de3": {
 "caption": "Supporters wearing yellow and black scarves walk down a street towards a brightly lit stadium at night.",
 "people": 10,
@@ -7362,6 +7595,17 @@
 "loneliness"
 ],
 "id": "beat:job-302cbed5-9ef4-4d42-a7c3-6969a933bdc2/misc-2026-05-12-abcdfaee-478f-4a2a-b96f-a0e1975f9d-560e121283a9cc43"
+},
+"85ae9e839b86e029": {
+"caption": "A white football shirt featuring a green horizontal stripe across the chest with sponsor lettering.",
+"people": 0,
+"faces": false,
+"place": "studio",
+"era": "1990s",
+"mood": "calm",
+"text": "MOTOR OIL adidas",
+"avoid": "industrial pollution",
+"id": "beat:job-d8e6ee90-a47c-49dc-8442-905b6d9ebb76/panathinaikos-fc-1999-00-away-kit-55651-c71ff6cf13a77c66"
 },
 "86250fc8e2d91f30": {
 "caption": "A club crest featuring a figure carrying a heavy stone and the year 1926 is shown.",
@@ -7758,6 +8002,15 @@
 "warm weather training"
 ],
 "id": "beat:common/training-rain-kr"
+},
+"8da07f536c3ad132": {
+"caption": "A layered paper emblem features a green three-leaf shamrock framed by concentric green and black rings.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "calm",
+"avoid": "clover emblem: never for teams without an Irish or shamrock connection",
+"id": "beat:job-909d0427-47c8-4b6b-91bb-5d3cc1a89ae3/09-green-shamrock-emblem-9c7df01215a81b37"
 },
 "8e700e0d510ff1d3": {
 "caption": "A high angle shot of scattered red, black, and white paper confetti on a dark surface.",
@@ -8693,6 +8946,17 @@
 ],
 "id": "beat:common/tunnel-gate-silhouette-n"
 },
+"a14ca8fc76954133": {
+"caption": "A red and white striped football shirt with Greek lettering displayed flat against a plain background.",
+"people": 0,
+"faces": false,
+"place": "studio",
+"era": "1990s",
+"mood": "calm",
+"text": "ΑΣΠΙΣ ΠΡΟΝΟΙΑ",
+"avoid": "live action match",
+"id": "beat:job-d8e6ee90-a47c-49dc-8442-905b6d9ebb76/olympiacos-fc-1999-00-home-kit-80864-34b6f1da9d37e58d"
+},
 "a1b3fb21a95e010c": {
 "caption": "A football player in a purple kit stands on a pitch looking to the side.",
 "people": 1,
@@ -9621,6 +9885,17 @@
 ],
 "id": "beat:job-cb5fda72-1548-41f4-99ad-47978b9f1ff9/shared-ground-1920s-ext-kr-7fhxx9-93ea71760778a1e5"
 },
+"afe6a983ab5c5cf5": {
+"caption": "A paper-cut illustration depicts a football squad celebrating on a podium with confetti falling as a player lifts a trophy.",
+"people": 12,
+"faces": false,
+"action": "celebrating a trophy win",
+"place": "stadium",
+"era": "1970s",
+"mood": "joy",
+"avoid": "trophy ceremony: never for an elimination or loss",
+"id": "beat:job-909d0427-47c8-4b6b-91bb-5d3cc1a89ae3/athletes-celebrating-victory-wit-67c7c33c-2k-5f277aa2400ef129"
+},
 "afeb9df6373ad3de": {
 "caption": "Three male supporters wearing scarves walk along talking.",
 "people": 3,
@@ -10238,6 +10513,17 @@
 ],
 "id": "beat:common/street-lamp-crowd-kr"
 },
+"b85b8f323575475a": {
+"caption": "A paper cutout illustration of a football team in green jerseys celebrating a trophy win while wearing medals.",
+"people": 11,
+"faces": false,
+"action": "celebrating trophy victory",
+"place": "stadium",
+"era": "2000s",
+"mood": "joy",
+"avoid": "defeat: never for a loss or elimination",
+"id": "beat:job-909d0427-47c8-4b6b-91bb-5d3cc1a89ae3/soccer-players-celebrating-with-50265e50-2k-be3006dfd8f1929c"
+},
 "b88df86f80af168a": {
 "caption": "A collage featuring an aerial night view of a stadium, players, and fans celebrating.",
 "people": 7,
@@ -10714,6 +11000,16 @@
 ],
 "id": "beat:hapoel-tel-aviv-1999-00/penalty-taker-back"
 },
+"c191fa898914271b": {
+"caption": "A narrow street made of steep stone stairs ascends between multistory residential buildings under construction.",
+"people": 0,
+"faces": false,
+"place": "street",
+"era": "2000s",
+"mood": "calm",
+"avoid": "construction site: never for a finished stadium",
+"id": "beat:commons-job-d8e6ee90-a47c-49dc-8442-905b6d9ebb76/137120300"
+},
 "c1dc16322591740e": {
 "caption": "Red double-decker buses and a large crowd approach a football stadium featuring tall floodlight pylons.",
 "people": 100,
@@ -10978,6 +11274,18 @@
 ],
 "id": "beat:common/stand-roof-rain-b-kr"
 },
+"c5d1ccf0aac317c3": {
+"caption": "A football player in a red training bib and white kit walks across the grass pitch near the stadium benches.",
+"people": 2,
+"faces": true,
+"action": "walking on pitch",
+"place": "pitch",
+"era": "2010s",
+"mood": "calm",
+"text": "6",
+"avoid": "training bib: never for an official match goal celebration",
+"id": "beat:commons-job-d8e6ee90-a47c-49dc-8442-905b6d9ebb76/42284126"
+},
 "c5d51e43645af990": {
 "caption": "A paper cutout interior view of a pub filled with supporters wearing scarves while watching a television screen.",
 "people": 15,
@@ -10991,6 +11299,27 @@
 "outdoor street"
 ],
 "id": "beat:common/pub-before-kr"
+},
+"c5ed5a24b4607536": {
+"caption": "The classical stone columns of an ancient Greek temple stand amidst trees with a city hill in the background.",
+"people": 0,
+"faces": false,
+"place": "city",
+"era": "2010s",
+"mood": "calm",
+"avoid": "ancient ruins: never for modern stadium infrastructure",
+"id": "beat:commons-job-d8e6ee90-a47c-49dc-8442-905b6d9ebb76/41534807"
+},
+"c620f5075e8c350c": {
+"caption": "A blue short-sleeved football shirt with a white collar laid flat on a wooden floor.",
+"people": 0,
+"faces": false,
+"place": "other",
+"era": "1990s",
+"mood": "calm",
+"text": "PUMA ΑΣΠΙΣ ΠΡΟΝΟΙΑ",
+"avoid": "pitch action",
+"id": "beat:job-d8e6ee90-a47c-49dc-8442-905b6d9ebb76/olympiacos-fc-1999-00-third-kit-395295-bc060f8597147b2d"
 },
 "c6522a85356ca228": {
 "caption": "A blue short-sleeved football jersey with a dark abstract pattern throughout and white Hebrew text across the chest.",
@@ -11359,6 +11688,17 @@
 ],
 "id": "cut:common/crowd-row-umbrellas-b-n"
 },
+"cf06f83f59693796": {
+"caption": "A short-sleeved white football shirt with red shoulder stripes and red sponsor branding on the front.",
+"people": 0,
+"faces": false,
+"place": "studio",
+"era": "2020s",
+"mood": "calm",
+"text": "Stoiximan",
+"avoid": "gambling: do not use to illustrate betting addiction or regulations",
+"id": "beat:job-909d0427-47c8-4b6b-91bb-5d3cc1a89ae3/olympiacos-fc-2026-27-away-kit-493261-447159f1c1eb4893"
+},
 "cf91e7476fd4333b": {
 "caption": "A shield-shaped crest with a black and white checkerboard pattern.",
 "people": 0,
@@ -11371,6 +11711,28 @@
 "player celebration"
 ],
 "id": "beat:job-9517c5fd-0953-47a3-99a0-20b6cec787f2/1471-59975925d71d7c36"
+},
+"cf9fa1ec064edc66": {
+"caption": "A white vintage football jersey with thin red pinstripes and the word CITIZEN is presented on a mannequin.",
+"people": 0,
+"faces": false,
+"place": "studio",
+"era": "1980s",
+"mood": "calm",
+"text": "CITIZEN",
+"avoid": "shirt display: never for live match action",
+"id": "beat:job-909d0427-47c8-4b6b-91bb-5d3cc1a89ae3/olympiacos-fc-1986-87-away-kit-111429-761f4e4ad347ed2b"
+},
+"cfaae07186a5ce77": {
+"caption": "A dark blue short-sleeved football shirt with cream-coloured accents and a circular club crest.",
+"people": 0,
+"faces": false,
+"place": "studio",
+"era": "2020s",
+"mood": "calm",
+"text": "Stoiximan SHOP",
+"avoid": "match action: this is product photography",
+"id": "beat:job-909d0427-47c8-4b6b-91bb-5d3cc1a89ae3/olympiacos-fc-2026-27-third-kit-493558-1abf3e7d46bd0b25"
 },
 "d0340fcfe139846a": {
 "caption": "The Beerschot football club crest features a white bear standing upright inside a purple shield.",
@@ -11933,6 +12295,17 @@
 ],
 "id": "beat:job-9517c5fd-0953-47a3-99a0-20b6cec787f2/102850-49b2f1aceed60ebd"
 },
+"dbb6fae4c1486a0c": {
+"caption": "A paper collage shows players wearing green shirts and medals gathered around a silver trophy.",
+"people": 10,
+"faces": false,
+"action": "celebrating with trophy",
+"place": "stadium",
+"era": "2000s",
+"mood": "joy",
+"avoid": "winning medals: never for team relegation",
+"id": "beat:job-909d0427-47c8-4b6b-91bb-5d3cc1a89ae3/03-team-with-cup-315085a190d6a71f"
+},
 "dbb77b27b064c044": {
 "caption": "An empty press conference table with microphones is set up against a paper-textured wall.",
 "people": 0,
@@ -12019,6 +12392,17 @@
 ],
 "id": "beat:common/tr-ink-cover-n"
 },
+"dc9ce8f15592e967": {
+"caption": "A vintage long-sleeved football jersey split horizontally between white on top and green on the bottom, hanging on a hanger.",
+"people": 0,
+"faces": false,
+"place": "room",
+"era": "1980s",
+"mood": "calm",
+"text": "INTERAMERICAN ASICS TIGER P.A.O. 1908",
+"avoid": "modern kits: this is a vintage jersey",
+"id": "beat:job-909d0427-47c8-4b6b-91bb-5d3cc1a89ae3/panathinaikos-fc-1986-87-home-2-kit-140778-08d202a40c662e5a"
+},
 "dcc11494c002fed5": {
 "caption": "Football players contest the ball near the goalmouth in front of a packed terrace waving red flags.",
 "people": 100,
@@ -12085,6 +12469,16 @@
 "daytime exterior"
 ],
 "id": "beat:job-cb5fda72-1548-41f4-99ad-47978b9f1ff9/shared-ground-neutral-final-n-ihuoyk-8156d68c700eb092"
+},
+"de6aaccffd6394d3": {
+"caption": "A broad flight of stone outdoor stairs rises between residential buildings with a black car parked at the base.",
+"people": 0,
+"faces": false,
+"place": "street",
+"era": "2000s",
+"mood": "calm",
+"avoid": "empty street: never for matchday crowd scenes",
+"id": "beat:commons-job-d8e6ee90-a47c-49dc-8442-905b6d9ebb76/137120304"
 },
 "de8c147cc506c92d": {
 "caption": "An illustrated red and white rosette badge featuring a classic football graphic in the center.",
@@ -12192,6 +12586,17 @@
 "referees officiating"
 ],
 "id": "lib:era-scoreboard-fl2-kr"
+},
+"df8547741b5126fa": {
+"caption": "A long-sleeved orange goalkeeper shirt featuring a patterned graphic hem and red sponsor text across the chest.",
+"people": 0,
+"faces": false,
+"place": "studio",
+"era": "2020s",
+"mood": "calm",
+"text": "Stoiximan",
+"avoid": "gambling: do not use to illustrate betting addiction or regulations",
+"id": "beat:job-909d0427-47c8-4b6b-91bb-5d3cc1a89ae3/olympiacos-fc-2026-27-gk-2-kit-492275-a17e050efda04b4f"
 },
 "dfad74ce0a98a20e": {
 "caption": "The circular club crest of Maccabi Tel Aviv FC featuring a Star of David.",
@@ -13115,6 +13520,16 @@
 ],
 "id": "beat:common/tr-iris-floodlight-b-n"
 },
+"ed461ddc1ad7b0ca": {
+"caption": "A four-panel paper artwork diorama depicting player altercations, pitch action, stadium flares, and a player being helped off.",
+"people": 15,
+"faces": true,
+"action": "player confrontation and match disruption",
+"place": "stadium",
+"mood": "tension",
+"avoid": "live photograph: this is a paper cut illustration",
+"id": "beat:job-909d0427-47c8-4b6b-91bb-5d3cc1a89ae3/soccer-match-paper-cut-diorama-6874b129-2k-cd839f005a786432"
+},
 "ed49131f2c9b6fd1": {
 "caption": "Silhouettes of football fans holding scarves behind a wire fence made of papercut art.",
 "people": 30,
@@ -13622,6 +14037,17 @@
 "real person"
 ],
 "id": "lib:pup-manager-pose-n"
+},
+"f63463de130435f7": {
+"caption": "A red long-sleeved football shirt with a white-trimmed collar and Greek text displayed on a mannequin torso.",
+"people": 0,
+"faces": false,
+"place": "studio",
+"era": "1990s",
+"mood": "calm",
+"text": "ΑΣΠΙΣ ΠΡΟΝΟΙΑ",
+"avoid": "player celebrating",
+"id": "beat:job-d8e6ee90-a47c-49dc-8442-905b6d9ebb76/olympiacos-fc-1999-00-special-2-kit-342604-1d8b42aab986dbe6"
 },
 "f64256cf1a27d389": {
 "caption": "Black and white action shot of football players contesting the ball in a packed stadium.",
@@ -14147,6 +14573,17 @@
 "match footage: this is a digital kit presentation"
 ],
 "id": "beat:job-79bbd741-811c-49a5-9ddb-d5de2abd88e9/1083-third-8ee7177f1c3e968e"
+},
+"ffc58ea24630e192": {
+"caption": "A paper cutout illustration shows a football team celebrating under stadium rafters as one player raises a trophy overhead.",
+"people": 12,
+"faces": false,
+"action": "lifting trophy during victory celebration",
+"place": "stadium",
+"era": "2000s",
+"mood": "joy",
+"avoid": "trophy lift: never for a defeat or match loss",
+"id": "beat:job-909d0427-47c8-4b6b-91bb-5d3cc1a89ae3/02-wide-trophy-celebration-e920e2b89ccc2223"
 }
 }
 }

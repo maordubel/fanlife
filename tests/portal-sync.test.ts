@@ -501,6 +501,7 @@ describe('פרויקט משותף עם DUBID — THE WORKER touches only what it
       '20261118120000_worker_album.sql', // 18.11.2026: THE ALBUM — sticker album tables and functions, standalone (tests/album)
       '20261201090000_worker_album_aces_awards.sql', // 1.12.2026: THE ALBUM 2 — aces, awards, the quiet race, Rumble results, the X (docs/rules/album-aces-awards.md) — standalone
       '20261201100000_worker_album_bots.sql', // 1.12.2026: THE ALBUM's house collectors (docs/rules/album-aces-awards.md) — standalone
+      '20261201110000_worker_album_page_7.sql', // 1.12.2026: THE ALBUM's page 7 on its date (docs/rules/album-aces-awards.md) — standalone
       '20261009180000_worker_game_origin.sql', // one closet, two apps: game-built shirts (supabase/tests/73-game-origin.sql)
       '20261009210000_worker_market_text_search.sql', // search by words (supabase/tests/70-market-search.sql)
       '20261014120000_worker_market_managed_listings.sql', // 14.10.2026: managed listings + admin copy of activity

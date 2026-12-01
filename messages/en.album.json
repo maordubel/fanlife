@@ -6,8 +6,8 @@
     "holders1": "1 collector holds him",
     "holdersN": "{n} collectors hold him",
     "stamp": "Ace",
-    "reveal": "An ace — straight onto your Aces page",
-    "kept": "On your Aces page"
+    "reveal": "An ace — straight into his own frame in your album, for good",
+    "kept": "In his frame"
   },
   "why": {
     "page_complete": "Won: a page made whole",
@@ -47,7 +47,7 @@
     "earn": "Ways to win an envelope",
     "earnList": [
       "Make a page whole — an envelope, and a place among its first ten",
-      "Finish a club — one of its aces",
+      "Finish a club — one of its aces, in his own frame",
       "Win a title in Legends Manager — an ace of that club",
       "Trivia with no mistake — an envelope, once a day",
       "Five Royal Rumble wins in a row — a club envelope, once a week",
@@ -65,10 +65,9 @@
     "pill": "Page {page}, opens {date}"
   },
   "cross": {
-    "do": "Cross him out",
-    "undo": "Rub it out",
-    "done": "Crossed out. Only in your album — rub it out any time.",
-    "undone": "Rubbed out. He is back.",
-    "label": "Crossed out"
+    "do": "Cross him out with a marker",
+    "undo": "Rub the X out",
+    "undoNow": "Undo",
+    "label": "Crossed out — only in your album"
   }
 }

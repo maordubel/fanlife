@@ -26,7 +26,6 @@ import {refreshMigrationState} from '@/lib/master/durable'
 import {requireAdmin} from '@/lib/master/admin'
 import {ADAPTER_LIST,adapterAvailable} from '@/lib/master/adapters'
 import {readRuns} from '@/lib/research/service'
-import {emptyDisplay} from '@/lib/master/lifeDisplay'
 import {integrations,release,storageMap} from '@/lib/master/storageMap'
 import {deskNow} from '@/lib/master/crm/now'
 import {featuresOf} from '@/lib/features'
@@ -105,7 +104,7 @@ async function DeskContent({section,view,club,owner,searchParams,overview,scoped
  const adapters:AdapterInfo[]=section==='clubs'&&club?ADAPTER_LIST.map(a=>({...a,available:{[club]:adapterAvailable(a.id,club)}})):[]
  const admin=ADMIN_SECTIONS.has(section)?section as DeskSection:'overview'
  const glance=section==='overview'&&owner?<Suspense fallback={null}><InsightGlance/></Suspense>:null
- return <>{glance}<Admin initial={initial} summaries={summaries} adapters={adapters} runs={runs} display={state.lifeDisplay||emptyDisplay()} ads={state.ads} storage={storage} features={features}
+ return <>{glance}<Admin initial={initial} summaries={summaries} adapters={adapters} runs={runs} ads={state.ads} storage={storage} features={features}
     section={admin} view={view} club={club} attention={overviewData?.items??[]}
     tasks={overviewData?<TaskDesk initial={overviewData.desk.view} scope={club} players={overviewData.desk.players}/>:undefined}
     ops={{storage:storageMap(),integrations:integrations(),release:release()}}

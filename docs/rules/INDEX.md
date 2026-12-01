@@ -8,6 +8,7 @@ Adding a rule: write `docs/rules/<next number>.md` and add one line here under i
 ## LIFE — the game runtime
 
 - [life-one-engine-hood](life-one-engine-hood.md) · LIFE is one engine: RUSH becomes the open neighbourhood; the player performs every action; a job starts from a person (23.11.2026)
+- [life-one-engine-only](life-one-engine-only.md) · LIFE is the open neighbourhood and nothing else: the room engine, its tests, scripts and assets removed; /life is a door (1.12.2026)
 - [life-day-and-weight](life-day-and-weight.md) · The club's LIFE address is the new game; one clock set by the story, the hours in daylight.ts; instances are packed, only what is seen is drawn, the governor measures (28.11.2026)
 - [life-true-story-package](life-true-story-package.md) · "Based on a true story" said only as it is true; the documentary slate; a conversation is a scene; two marks in their places; the season's shirt and THE ALBUM's stickers chosen by the year; the street is heard (28.11.2026)
 - [life-people-on-the-ground](life-people-on-the-ground.md) · a body's height is read off the ground under it (shoes were inside the pavement slab); paving is not a mirror for the sun; door lamps are practicals
