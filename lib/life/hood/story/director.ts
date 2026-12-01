@@ -9,6 +9,7 @@
  *   · the week walks to matchday (day 6) and starts again; a chapter moves the life on to its own age.
  * It never reads a club: the club arrives later, as a cast, a skin and (through `night.ts`) an archive night.
  */
+import {nightEffects} from './heist'
 import {LIFE_MISSIONS, LIFE_SPINE, routeOf, standingFor} from './stages'
 import {MATCHDAY, STAGES, type Approach, type Cond, type Effect, type Mission, type Offer, type StageId, type StoryEvent, type StoryState} from './types'
 
@@ -144,7 +145,8 @@ export function resolve(state: StoryState, choice?: string): {state: StoryState;
   const picked = m.complication ? m.complication.choices.find(c => c.id === choice) ?? m.complication.choices[0]! : null
   let s = apply({...state, open: null}, how.effects, events)
   if (picked) s = apply(s, picked.effects, events)
-  s = apply(s, m.aftermath, events)
+  // a big night lands the night he prepared for (heist.ts): the version, and how he knew it
+  s = apply(s, [...m.aftermath, ...nightEffects(s, m.id)], events)
   s.flags[`story:how:${m.id}`] = how.id
   if (picked) s.flags[`story:met:${m.id}`] = picked.id
   // the route he leans into follows the last fork's lean (a lean, not a lock)
@@ -158,7 +160,8 @@ export function resolve(state: StoryState, choice?: string): {state: StoryState;
     if (next && next.age > s.age) { events.push({k: 'bridge', from: s.age, to: next.age}); s = {...s, age: next.age} }
     if (!next || stageOf(next.age) !== m.stage) events.push({k: 'stage-end', stage: m.stage})
   }
-  return {state: tomorrow(s, events), events}
+  // the week of a big night is lived at the kitchen table's pace: a prep does not move the day on
+  return {state: m.prep ? s : tomorrow(s, events), events}
 }
 
 /** the steps of the open mission as he must do them: the approach's own, then the one every approach ends on */

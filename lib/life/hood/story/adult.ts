@@ -7,6 +7,7 @@
  * childhood began: a radio at home, and somebody listening for you. Authored fiction only. Words in `arc-words.ts`.
  */
 import type {Approach, Effect, Mission, StoryStep} from './types'
+import {withRoad} from './heist'
 
 const talk = (who: Extract<StoryStep, {do: 'talk'}>['who'], say: string): StoryStep => ({do: 'talk', who, say})
 const get = (at: Extract<StoryStep, {do: 'collect'}>['at'], item: Extract<StoryStep, {do: 'collect'}>['item'], n = 1): StoryStep => ({do: 'collect', at, item, n})
@@ -14,7 +15,7 @@ const go = (at: Extract<StoryStep, {do: 'reach'}>['at']): StoryStep => ({do: 're
 const a = (id: string, steps: StoryStep[], effects: Effect[], needs?: Approach['needs']): Approach => ({id, steps, effects, ...(needs ? {needs} : {})})
 const adult = {stage: 'adult', kind: 'main', template: null, episode: null} as const
 
-export const ADULT: Mission[] = [
+export const ADULT: Mission[] = ([
   /* 1 — arms up: a first shirt, the other way round */
   {
     ...adult, id: 'arms-up', age: 31, giver: 'kiosk', place: 'kiosk', day: 'any',
@@ -136,7 +137,7 @@ export const ADULT: Mission[] = [
     converge: talk('dad', 'story.s.handed-on.dad'),
     aftermath: [{flag: 'story:handed-on'}, {flag: 'story:life-written'}, {keep: 'empty-shelf'}],
   },
-]
+] satisfies Mission[]).map(withRoad) // every big night has its road (heist.ts)
 
 export const ADULT_SPINE: readonly (readonly string[])[] = ADULT.map(m => [m.id])
 

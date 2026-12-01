@@ -21,7 +21,7 @@ export const FIRST_SHIRT_AGE = 7
 export type Hung = KitThing & {how: 'first' | 'bought'}
 export type OnRail = KitThing & {price: number; can: boolean}
 export type Kept = {id: string; nameKey: string; mission: string; age: number; year: number | null; lineKey: string; momentKey: string | null; film: FilmId | null; art: string | null}
-export type Stub = {mission: string; date: string; result: string; title: string; watch: boolean; /** he cut this night's report from the paper the morning after (home.ts) */ clipped?: boolean}
+export type Stub = {mission: string; date: string; result: string; title: string; watch: boolean; /** he cut this night's report from the paper the morning after (home.ts) */ clipped?: boolean; /** a big night: how he lived it (the stub of that version, `story/heist.ts`) */ how?: 'inside' | 'gate' | 'radio' | 'witness'}
 export type Cupboard = {rail: Hung[]; shop: OnRail[]; seasons: number; shelf: Kept[]; stubs: Stub[]; stickers: {n: number; all: number}; money: number; /** everything in it, counted: the number he is proud of */ total: number}
 
 export type KeepSource = {keep: string; mission: string; age: number}

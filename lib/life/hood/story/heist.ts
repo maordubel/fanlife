@@ -1,0 +1,192 @@
+/**
+ * LIFE · the hood — THE BIG NIGHT IS A HEIST (the owner's screenplay, "the big nights"; story round 1.12.2026). Pure.
+ *
+ * A big night is a chapter that stands on a Fitter night template. It is lived as a week leading to one night:
+ *   1. THE WORD: somebody in the street says it is coming (the chapter card shows the night as recorded, no result);
+ *   2. THE KITCHEN TABLE: at home, three questions (money for a ticket? who comes? how do we get there?); sitting at it
+ *      opens three short PREP missions in the street, any order, each a normal side mission linked to the night by its
+ *      `template` and `prep`, each ending back at the table;
+ *   3. THE ROAD: one hitch on the way, always a person at its centre (a talk step before the last one, never a fail);
+ *   4. THE NIGHT he gets: what he prepared decides how he knows it (`matchday.ts` GoalHow): inside and seeing it; at the
+ *      gate, hearing it (no money); at the kiosk with the radio (nobody to go with); on shift, a customer his witness;
+ *   5. MONDAY: the street talks about the night, and the person he gave up for it waits with a talk of two answers.
+ * Club-agnostic: no club, no date, no score, no real person. Words in `heist-words.ts`. A life that never sat at the
+ * table lives the night as before (no version): nothing is taken from a save.
+ */
+import type {PersonId, PlaceId} from '../types'
+import type {GoalHow} from '../matchday'
+import type {Approach, Effect, Mission, StageId, StoryState, StoryStep} from './types'
+
+export type Need = 'money' | 'people' | 'thing'
+export const NEEDS: readonly Need[] = ['money', 'people', 'thing']
+/** the night he got: what he prepared, never a failure */
+export type HeistVersion = 'inside' | 'gate' | 'radio' | 'witness'
+export const VERSIONS: readonly HeistVersion[] = ['inside', 'gate', 'radio', 'witness']
+/** how each version knows the night (the six ways of knowing in `matchday.ts`) */
+export const VERSION_HOW: Readonly<Record<HeistVersion, GoalHow>> = {inside: 'seen', gate: 'heard', radio: 'radio', witness: 'work'}
+
+export type Heist = {
+  /** the chapter (a main mission with a night template) */
+  night: string
+  /** who says it is coming */
+  word: PersonId
+  /** who is at the centre of the hitch on the road */
+  hitch: PersonId
+  /** who he gave up for the night, waiting on Monday */
+  gaveUp: PersonId
+}
+
+/** seasons one and two first (1.3 the way in, 1.7 no ticket, 2.3 first away, 2.5 too dear, 2.6 the end), then the rest */
+export const HEISTS: readonly Heist[] = [
+  {night: 'the-way-in', word: 'neighbour', hitch: 'mate', gaveUp: 'mate'},
+  {night: 'no-ticket', word: 'kiosk', hitch: 'neighbour', gaveUp: 'neighbour'},
+  {night: 'first-away', word: 'kiosk', hitch: 'dad', gaveUp: 'neighbour'},
+  {night: 'too-dear', word: 'neighbour', hitch: 'mate', gaveUp: 'dad'},
+  {night: 'the-end', word: 'kiosk', hitch: 'neighbour', gaveUp: 'dad'},
+  {night: 'away-abroad', word: 'kiosk', hitch: 'neighbour', gaveUp: 'dad'},
+  {night: 'the-promise', word: 'mate', hitch: 'neighbour', gaveUp: 'mate'},
+  {night: 'the-new-gate', word: 'kiosk', hitch: 'mate', gaveUp: 'neighbour'},
+  {night: 'nobody-went-home', word: 'kiosk', hitch: 'mate', gaveUp: 'dad'},
+]
+const BY_NIGHT = new Map(HEISTS.map(h => [h.night, h]))
+export const heistOf = (night: string): Heist | null => BY_NIGHT.get(night) ?? null
+
+export const prepId = (night: string, need: Need) => `${night}-${need}`
+export const mondayId = (night: string) => `${night}-monday`
+export const wordFlag = (night: string) => `heist:${night}:word`
+export const tableFlag = (night: string) => `heist:${night}:table`
+export const wasFlag = (night: string) => `heist:${night}:was`
+/** the table sits at home, with Dad */
+export const TABLE: {who: PersonId; at: PlaceId} = {who: 'dad', at: 'home'}
+
+const talk = (who: PersonId, say: string): StoryStep => ({do: 'talk', who, say})
+const get = (at: PlaceId, item: Extract<StoryStep, {do: 'collect'}>['item'], n = 1): StoryStep => ({do: 'collect', at, item, n})
+const go = (at: PlaceId): StoryStep => ({do: 'reach', at})
+const a = (id: string, steps: StoryStep[], effects: Effect[]): Approach => ({id, steps, effects})
+
+/** the ways each question is answered in the street: two or three, none conditional (two always-open ways, one last step) */
+const PREP_WAYS: Readonly<Record<Need, readonly Approach[]>> = {
+  money: [
+    a('coupon', [get('kiosk', 'paper'), talk('kiosk', 'story.s.heist.money.coupon')], [{bond: 'kiosk', n: 1}]),
+    // the only shift going is the night's own: he will hear it from behind the counter
+    a('shift', [get('kiosk', 'bag', 2), talk('kiosk', 'story.s.heist.money.shift')], [{money: 2}]),
+    a('loan', [talk('mate', 'story.s.heist.money.loan')], [{flag: 'story:owe:crew'}, {bond: 'mate', n: 1}]),
+  ],
+  people: [
+    a('dad', [talk('dad', 'story.s.heist.people.dad')], [{bond: 'dad', n: 1}]),
+    a('mate', [go('corner'), talk('mate', 'story.s.heist.people.mate')], [{bond: 'mate', n: 1}]),
+  ],
+  thing: [
+    a('flag', [get('home', 'cloth'), get('kiosk', 'paint')], [{rep: 1}]),
+    a('confetti', [get('kiosk', 'paper', 2), get('home', 'scissors')], [{rep: 1}]),
+    a('radio', [get('kiosk', 'battery', 2), talk('neighbour', 'story.s.heist.thing.radio')], [{bond: 'neighbour', n: 1}]),
+  ],
+}
+export const PREP_WAY_IDS: Readonly<Record<Need, readonly string[]>> = {money: ['coupon', 'shift', 'loan'], people: ['dad', 'mate'], thing: ['flag', 'confetti', 'radio']}
+
+/** where the Monday talk is had: at the person's own spot */
+const SPOT: Readonly<Record<PersonId, PlaceId>> = {dad: 'home', mate: 'corner', kiosk: 'kiosk', neighbour: 'home'}
+
+/** the three prep missions and the Monday talk of one big night, as normal side missions */
+export function heistMissions(night: Mission, siblings: readonly string[] = []): Mission[] {
+  const h = heistOf(night.id)
+  if (!h || night.kind !== 'main' || !night.template) return []
+  const side = {kind: 'side', stage: night.stage as StageId, age: night.age, day: 'any', complication: null, episode: null, template: night.template, prep: night.id} as const
+  const preps: Mission[] = NEEDS.map(need => ({
+    ...side, id: prepId(night.id, need), giver: TABLE.who, place: TABLE.at,
+    // open from the table until the night is lived
+    needs: {has: [tableFlag(night.id)], not: [night.id, ...siblings].map(id => `story:done:${id}`)},
+    approaches: [...PREP_WAYS[need]],
+    // every way ends back at the kitchen table
+    converge: go(TABLE.at),
+    aftermath: [],
+  }))
+  const monday: Mission = {
+    ...side, id: mondayId(night.id), giver: h.gaveUp, place: SPOT[h.gaveUp],
+    needs: {has: [`story:done:${night.id}`, tableFlag(night.id)]},
+    // a talk of two answers
+    approaches: [
+      a('own-it', [talk(h.gaveUp, 'story.s.heist.monday.own-it')], [{bond: h.gaveUp, n: 1}]),
+      a('make-it-up', [get('kiosk', 'sandwich'), talk(h.gaveUp, 'story.s.heist.monday.make-it-up')], [{bond: h.gaveUp, n: 2}, {money: -1}]),
+    ],
+    converge: talk(h.gaveUp, `story.s.heist.monday.${h.gaveUp}`),
+    aftermath: [],
+  }
+  return [...preps, monday]
+}
+
+/** the night with its road: one hitch, a person at its centre, a step before the last one (never a fail) */
+export function withRoad(m: Mission): Mission {
+  const h = heistOf(m.id)
+  if (!h || m.kind !== 'main' || !m.template) return m
+  const hitch = talk(h.hitch, `story.s.heist.${m.id}.road`)
+  return {...m, approaches: m.approaches.map(x => ({...x, steps: [...x.steps, hitch]}))}
+}
+
+type S = Pick<StoryState, 'flags'>
+const prepDone = (s: S, night: string, need: Need) => !!s.flags[`story:done:${prepId(night, need)}`]
+
+/**
+ * The night he gets, from what he prepared: a shift for the money puts him behind the counter; no money, outside the
+ * gate; nobody to go with, at the kiosk with the radio; all of it, inside. Null when he never sat at the table.
+ */
+export function versionOf(s: S, night: string): HeistVersion | null {
+  if (!heistOf(night) || !s.flags[tableFlag(night)]) return null
+  if (s.flags[`story:how:${prepId(night, 'money')}`] === 'shift') return 'witness'
+  if (!prepDone(s, night, 'money')) return 'gate'
+  if (!prepDone(s, night, 'people')) return 'radio'
+  return 'inside'
+}
+
+/** what the night lands, by version (called by the director when the night ends): the version, and how he knew it */
+export function nightEffects(s: S, night: string): Effect[] {
+  const v = versionOf(s, night)
+  if (!v) return []
+  return [{flag: wasFlag(night), v}, ...(s.flags[`stand:goal:${night}`] ? [] : [{flag: `stand:goal:${night}`, v: VERSION_HOW[v]}])]
+}
+
+/** the version a night was lived in (for the stub, the aftermath and Monday) */
+export const wasOf = (flags: Readonly<Record<string, unknown>>, night: string): HeistVersion | null => {
+  const v = flags[wasFlag(night)]
+  return v === 'inside' || v === 'gate' || v === 'radio' || v === 'witness' ? v : null
+}
+
+/** the big night ahead of him, if the spine points at one he has not lived */
+export function heistAhead(s: Pick<StoryState, 'done'>, ahead: readonly Mission[]): Heist | null {
+  for (const m of ahead) { const h = heistOf(m.id); if (h && !s.done.includes(m.id)) return h }
+  return null
+}
+
+/**
+ * What a person says about the night ahead, before anything else: the one who brings the word, until it is heard; then
+ * Dad at the kitchen table, until it is sat at. Null: nothing to say about it.
+ */
+export function heistBeat(s: Pick<StoryState, 'flags' | 'done'>, ahead: readonly Mission[], who: PersonId): {night: string; what: 'word' | 'table'} | null {
+  const h = heistAhead(s, ahead)
+  if (!h) return null
+  if (!s.flags[wordFlag(h.night)]) return who === h.word ? {night: h.night, what: 'word'} : null
+  if (!s.flags[tableFlag(h.night)]) return who === TABLE.who ? {night: h.night, what: 'table'} : null
+  return null
+}
+
+/** the street on Monday: the last big night lived whose Monday talk is still waiting, and how he lived it */
+export function streetAfter(s: Pick<StoryState, 'flags' | 'done'>): HeistVersion | null {
+  for (let i = s.done.length - 1; i >= 0; i--) {
+    const id = s.done[i]!, v = heistOf(id) ? wasOf(s.flags, id) : null
+    if (v) return s.done.includes(mondayId(id)) ? null : v
+  }
+  return null
+}
+
+/** the lines a lived big night adds to its aftermath card: the version, then what he made for it */
+export function heistLines(s: S, night: string): string[] {
+  const v = wasOf(s.flags, night)
+  if (!v) return []
+  const thing = s.flags[`story:how:${prepId(night, 'thing')}`]
+  return [`story.heist.was.${v}`, ...(typeof thing === 'string' ? [`story.heist.made.${thing}`] : [])]
+}
+
+/** the heist missions a mission list grows by (the director's whole life) */
+export const heistSides = (missions: readonly Mission[]): Mission[] =>
+  // a fork's night closes its preps when he takes another side of the fork
+  missions.flatMap(m => heistMissions(m, m.fork ? missions.filter(x => x.fork === m.fork && x.id !== m.id).map(x => x.id) : []))

@@ -8,6 +8,7 @@
  */
 import {ARC_WORDS} from './arc-words'
 import {FEEL_WORDS} from './feel/words'
+import {HEIST_WORDS} from './heist-words'
 
 const EN = {
   // a way that is PLAYED: how it ended, clean and partial (never a failure)
@@ -174,7 +175,7 @@ const EN = {
 
 export type StoryKey = keyof typeof EN
 /** childhood's words and the rest of the life's (`arc-words.ts`), one table */
-export const STORY_WORDS: Record<string, string> = {...ARC_WORDS, ...FEEL_WORDS, ...EN}
+export const STORY_WORDS: Record<string, string> = {...ARC_WORDS, ...FEEL_WORDS, ...HEIST_WORDS, ...EN}
 
 export function storyWord(key: StoryKey | string, vars: Record<string, string> = {}): string {
   const s = STORY_WORDS[key] ?? key

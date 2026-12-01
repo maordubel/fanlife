@@ -23,6 +23,7 @@ import {toHoodJob, walkableNear, type StoryJobPlan} from './job'
 import {MOMENTS, momentFlag} from './moments'
 import {layFinds} from './challenge/run'
 import {remembered} from './remember'
+import {heistAhead, heistBeat, heistOf, NEEDS, streetAfter, tableFlag, wordFlag} from './heist'
 import type {Mission, Offer, StoryEvent, StoryState} from './types'
 
 export const planKey = (mission: string, approach: string): string => `${mission}/${approach}`
@@ -97,9 +98,15 @@ const LATER: TalkChoice = {key: 'story.talk.later', to: 'later'}
  */
 export function storyTalk(play: StoryPlay, who: PersonId): TalkScript {
   const later: TalkNode = {id: 'later', who, line: 'story.talk.later.line', next: null}
+  // a big night ahead (heist.ts): the word in the street first, then the kitchen table's three questions
+  const hb = play.plan ? null : heistBeat(play.state, ahead(play.state), who)
+  if (hb?.what === 'word') return {who, start: 'w', nodes: {w: {id: 'w', who, line: `story.heist.${hb.night}.word`, choices: [{key: 'story.heist.word.ok', to: null, effect: `story:heist:${hb.night}:word` as const}]}}}
+  if (hb?.what === 'table') return {who, start: 't', nodes: {later, t: {id: 't', who, line: 'story.heist.table', choices: [...NEEDS.map(n => ({key: `story.heist.q.${n}`, to: null, effect: `story:heist:${hb.night}:table` as const})), LATER]}}}
+  // Monday: the street talks about the night he lived, until the person he gave up for it has had their talk
+  const idle = (w: PersonId): TalkScript => { const v = streetAfter(play.state); return single(w, v ? `story.heist.street.${v}` : `story.idle.${w}`) }
   if (play.plan) {
     const m = missionById(play.plan.split('/')[0]!)!
-    if (m.giver !== who) return single(who, `story.idle.${who}`)
+    if (m.giver !== who) return idle(who)
     return {who, start: 'a', nodes: {a: {id: 'a', who, line: `story.m.${m.id}.again`, choices: [{key: 'story.talk.carry-on', to: null}, {key: 'story.talk.drop', to: 'later', effect: 'story:drop'}]}, later}}
   }
   const mine = nextMissions(play.state).filter(o => o.mission.giver === who)
@@ -110,7 +117,7 @@ export function storyTalk(play: StoryPlay, who: PersonId): TalkScript {
   }
   const dayOff = who === 'dad' && waits(play.state) > 0
   if (dayOff) nodes.night = {id: 'night', who, line: 'story.end-day.line', next: null}
-  if (!mine.length && !dayOff) return single(who, `story.idle.${who}`)
+  if (!mine.length && !dayOff) return idle(who)
   if (mine.length === 1 && !dayOff) return {who, start: `m:${mine[0]!.mission.id}`, nodes}
   const menu: TalkChoice[] = [...mine.slice(0, 4).map(o => ({key: `story.m.${o.mission.id}.title`, to: `m:${o.mission.id}`})), ...(dayOff ? [{key: 'story.end-day', to: 'night', effect: 'story:end-day' as const}] : []), LATER]
   nodes.menu = {id: 'menu', who, line: 'story.talk.menu', choices: menu}
@@ -161,6 +168,14 @@ export function applyEffect(run: HoodRun, sl: StoryLevel, play: StoryPlay, effec
   }
   // the moment: remembered, never scored (moments.ts). Only a moment the story knows, and only once.
   if (what === 'moment' && a && b) { const m = MOMENTS.find(x => x.mission === a); if (!m || !(m.ids as readonly string[]).includes(b) || play.state.flags[momentFlag(a)] !== undefined) return {play, act: null}; return {play: {...play, state: {...play.state, flags: {...play.state.flags, [momentFlag(a)]: b}}}, act: null} }
+  // the word heard, the table sat at: the week of a big night opens (heist.ts)
+  if (what === 'heist' && a && (b === 'word' || b === 'table') && heistOf(a) && !play.plan) {
+    const flag = b === 'word' ? wordFlag(a) : tableFlag(a)
+    if (play.state.flags[flag]) return {play, act: null}
+    const next: StoryPlay = {...play, state: {...play.state, flags: {...play.state.flags, [flag]: true, ...(b === 'table' ? {[wordFlag(a)]: true} : {})}}}
+    syncOffers(run, sl, next)
+    return {play: next, act: null}
+  }
   if (what === 'answer' && a && play.plan) return {play: {...play, choice: a, asked: true}, act: {k: 'answered', choice: a}}
   if (what === 'end-day' && !play.plan) {
     const out = endDay(play.state), next = {...play, state: out.state}
@@ -272,7 +287,10 @@ export const storyOver = (play: StoryPlay): boolean => isFinished(play.state)
  */
 export function fastForward(state: StoryState, missionId: string, cap = 200): StoryState {
   let s = state
+  // a big night's prep or Monday: the word is heard and the table sat at as soon as its night is ahead
+  const night = missionById(missionId)?.prep ?? null
   for (let i = 0; i < cap && !nextMissions(s).some(o => o.mission.id === missionId) && !isFinished(s); i++) {
+    if (night && heistAhead(s, ahead(s))?.night === night && !s.flags[tableFlag(night)]) { s = {...s, flags: {...s.flags, [wordFlag(night)]: true, [tableFlag(night)]: true}}; continue }
     const offers = nextMissions(s), main = offers.find(o => o.why === 'main')
     if (!main && waits(s) > 0) { s = endDay(s).state; continue }
     const o = main ?? offers[0]!

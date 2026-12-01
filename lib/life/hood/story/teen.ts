@@ -11,6 +11,7 @@
  * `arc-words.ts`. Sources per mission: `docs/life/LIFE-FULL-ARC-2026-11-24.md`.
  */
 import type {Approach, Effect, Mission, StoryStep} from './types'
+import {withRoad} from './heist'
 
 const talk = (who: Extract<StoryStep, {do: 'talk'}>['who'], say: string): StoryStep => ({do: 'talk', who, say})
 const get = (at: Extract<StoryStep, {do: 'collect'}>['at'], item: Extract<StoryStep, {do: 'collect'}>['item'], n = 1): StoryStep => ({do: 'collect', at, item, n})
@@ -18,7 +19,7 @@ const go = (at: Extract<StoryStep, {do: 'reach'}>['at']): StoryStep => ({do: 're
 const a = (id: string, steps: StoryStep[], effects: Effect[], needs?: Approach['needs']): Approach => ({id, steps, effects, ...(needs ? {needs} : {})})
 const teen = {stage: 'teen', kind: 'main', template: null, episode: null} as const
 
-export const TEEN: Mission[] = [
+export const TEEN: Mission[] = ([
   /* 1 — the older lot at the wall */
   {
     ...teen, id: 'the-wall', age: 13, giver: 'mate', place: 'corner', day: 'any',
@@ -182,7 +183,7 @@ export const TEEN: Mission[] = [
     converge: talk('mate', 'story.s.the-steps.after'),
     aftermath: [{flag: 'story:teen-done'}, {rep: 1}],
   },
-]
+] satisfies Mission[]).map(withRoad) // every big night has its road (heist.ts)
 
 /** the spine of the teens; the slot of four is the route fork */
 export const TEEN_SPINE: readonly (readonly string[])[] = [

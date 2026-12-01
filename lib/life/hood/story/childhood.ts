@@ -6,6 +6,7 @@
  * Authored fiction only: the four people of the hood, six places, no club, no date, no score. Words in `words.ts`.
  */
 import type {Approach, Effect, Mission, StoryStep} from './types'
+import {withRoad} from './heist'
 
 const talk = (who: Extract<StoryStep, {do: 'talk'}>['who'], say: string): StoryStep => ({do: 'talk', who, say})
 const get = (at: Extract<StoryStep, {do: 'collect'}>['at'], item: Extract<StoryStep, {do: 'collect'}>['item'], n = 1): StoryStep => ({do: 'collect', at, item, n})
@@ -13,7 +14,7 @@ const go = (at: Extract<StoryStep, {do: 'reach'}>['at']): StoryStep => ({do: 're
 const a = (id: string, steps: StoryStep[], effects: Effect[], needs?: Approach['needs']): Approach => ({id, steps, effects, ...(needs ? {needs} : {})})
 const child = {stage: 'child', kind: 'main', template: null, episode: null} as const
 
-export const CHILDHOOD: Mission[] = [
+export const CHILDHOOD: Mission[] = ([
   /* 1 · S1E1 — the radio, the scarf, the first noise */
   {
     ...child, id: 'first-noise', age: 6, giver: 'dad', place: 'home', day: 'matchday', episode: 'S1E1', template: 'kickoff-run',
@@ -145,7 +146,7 @@ export const CHILDHOOD: Mission[] = [
     converge: talk('dad', 'story.s.the-box.dad'),
     aftermath: [{keep: 'box'}, {flag: 'story:box-started'}, {bond: 'dad', n: 2}],
   },
-]
+] satisfies Mission[]).map(withRoad) // every big night has its road (heist.ts)
 
 /** the spine: one slot after another; a slot with two ids is a fork */
 export const CHILDHOOD_SPINE: readonly (readonly string[])[] = [

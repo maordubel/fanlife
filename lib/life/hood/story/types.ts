@@ -82,6 +82,8 @@ export type Mission = {
   episode: string | null
   /** two missions with the same fork are offered together; doing one closes the other */
   fork?: string
+  /** a big night's prep (or its Monday): the night it belongs to (`heist.ts`). It does not move the day on. */
+  prep?: string
 }
 
 export type OpenMission = {id: string; approach: string}

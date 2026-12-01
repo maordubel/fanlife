@@ -1,0 +1,121 @@
+/**
+ * LIFE · the hood — the big night is a heist (story round 1.12.2026, `lib/life/hood/story/heist.ts`).
+ * Every big night: the word in the street, a kitchen table with three questions, three prep missions reachable from it
+ * (any order, two always-open ways, one last step), a road hitch with a person at its centre, a version for every way it
+ * can go short, and a Monday talk of two answers. Nothing in them carries a score.
+ */
+import {describe, expect, it} from 'vitest'
+import {accept, ahead, applyEffects, missionById, MISSIONS, newLife, nextMissions, resolve} from '@/lib/life/hood/story/director'
+import {HEISTS, NEEDS, VERSIONS, VERSION_HOW, heistBeat, mondayId, prepId, streetAfter, tableFlag, versionOf, wasOf, wordFlag} from '@/lib/life/hood/story/heist'
+import {fastForward, storyTalk, newPlay} from '@/lib/life/hood/story/play'
+import {STORY_WORDS as WORDS} from '@/lib/life/hood/story/words'
+import {HEIST_WORDS} from '@/lib/life/hood/story/heist-words'
+import type {StoryState} from '@/lib/life/hood/story/types'
+
+const SEASONS_1_2 = ['the-way-in', 'no-ticket', 'first-away', 'too-dear', 'the-end']
+/** walked up to the eve of a big night: the director's own fast-forward, nothing faked */
+const at = (night: string): StoryState => fastForward(newLife(), night)
+const sit = (s: StoryState, night: string): StoryState => ({...s, flags: {...s.flags, [wordFlag(night)]: true, [tableFlag(night)]: true}})
+/** a mission played through by its first open way */
+const play = (s: StoryState, id: string, way?: string): StoryState => {
+  const o = nextMissions(s).find(x => x.mission.id === id)
+  expect(o, `${id} is offered`).toBeTruthy()
+  return resolve(accept(s, id, way ?? o!.approaches[0]!.id)).state
+}
+
+describe('the big night is a heist', () => {
+  it('covers the big nights of seasons one and two, each a main chapter on a night template', () => {
+    for (const id of SEASONS_1_2) expect(HEISTS.some(h => h.night === id), id).toBe(true)
+    for (const h of HEISTS) { const m = missionById(h.night)!; expect(m.kind, h.night).toBe('main'); expect(m.template, h.night).toBeTruthy() }
+  })
+
+  it('every big night has its word in the street, then the kitchen table with three questions', () => {
+    for (const h of HEISTS) {
+      expect(WORDS[`story.heist.${h.night}.word`], h.night).toBeTruthy()
+      const s = at(h.night)
+      expect(ahead(s).map(m => m.id)).toContain(h.night)
+      expect(heistBeat(s, ahead(s), h.word)).toEqual({night: h.night, what: 'word'})
+      const word = storyTalk(newPlay(s), h.word)
+      expect(word.nodes[word.start]!.line).toBe(`story.heist.${h.night}.word`)
+      const heard = applyEffects(s, [{flag: wordFlag(h.night)}]).state
+      const table = storyTalk(newPlay(heard), 'dad'), node = table.nodes[table.start]!
+      expect(node.line).toBe('story.heist.table')
+      expect(node.choices!.filter(c => c.effect === `story:heist:${h.night}:table`).map(c => c.key)).toEqual(NEEDS.map(n => `story.heist.q.${n}`))
+    }
+  })
+
+  it('the table opens three prep missions in the street, in any order, each with two always-open ways ending at the table', () => {
+    for (const h of HEISTS) {
+      const night = missionById(h.night)!
+      const before = at(h.night)
+      for (const n of NEEDS) expect(nextMissions(before).some(o => o.mission.id === prepId(h.night, n)), `${h.night} ${n} before the table`).toBe(false)
+      const s = sit(before, h.night)
+      for (const n of NEEDS) {
+        const p = missionById(prepId(h.night, n))!
+        expect(p.kind).toBe('side'); expect(p.template).toBe(night.template); expect(p.prep).toBe(h.night)
+        expect(p.approaches.filter(a => !a.needs).length, p.id).toBeGreaterThanOrEqual(2)
+        expect(p.converge).toEqual({do: 'reach', at: 'home'})
+        expect(nextMissions(s).some(o => o.mission.id === p.id), p.id).toBe(true)
+        for (const k of ['title', 'offer', 'again', 'done', 'aftermath', ...p.approaches.map(a => `a.${a.id}`)]) expect(WORDS[`story.m.${p.id}.${k}`], `${p.id}.${k}`).toBeTruthy()
+      }
+      // any order, and the week does not move on under him
+      let t = s
+      for (const n of [...NEEDS].reverse()) { const day = t.day; t = play(t, prepId(h.night, n)); expect(t.day).toBe(day) }
+      expect(versionOf(t, h.night)).toBe('inside')
+    }
+  })
+
+  it('every big night has a road: one hitch, a person at its centre, before the last step', () => {
+    for (const h of HEISTS) {
+      const m = missionById(h.night)!
+      expect(WORDS[`story.s.heist.${h.night}.road`], h.night).toBeTruthy()
+      for (const a of m.approaches) expect(a.steps[a.steps.length - 1], `${h.night}.${a.id}`).toEqual({do: 'talk', who: h.hitch, say: `story.s.heist.${h.night}.road`})
+    }
+  })
+
+  it('nothing fails: no money, no ride, a shift — each a whole night with its own way of knowing and its own stub', () => {
+    expect(VERSION_HOW).toEqual({inside: 'seen', gate: 'heard', radio: 'radio', witness: 'work'})
+    for (const v of VERSIONS) for (const k of [`story.heist.was.${v}`, `story.heist.stub.${v}`, `story.heist.street.${v}`]) expect(WORDS[k], k).toBeTruthy()
+    for (const h of HEISTS) {
+      const s = sit(at(h.night), h.night)
+      expect(versionOf(s, h.night), 'no money: the gate').toBe('gate')
+      const paid = play(s, prepId(h.night, 'money'), 'coupon')
+      expect(versionOf(paid, h.night), 'no ride: the radio').toBe('radio')
+      const shift = play(s, prepId(h.night, 'money'), 'shift')
+      expect(versionOf(play(shift, prepId(h.night, 'people')), h.night), 'on shift: the witness').toBe('witness')
+      // the night lands the version he prepared, and how he knew it
+      const night = fastForward(paid, h.night), o = nextMissions(night).find(x => x.mission.id === h.night)
+      if (!o) continue
+      const after = resolve(accept(night, h.night, o.approaches[0]!.id)).state
+      expect(wasOf(after.flags, h.night)).toBe('radio')
+      expect(after.flags[`stand:goal:${h.night}`]).toBe('radio')
+    }
+    // a life that never sat at the table lives the night as before
+    expect(versionOf(at('the-way-in'), 'the-way-in')).toBeNull()
+  })
+
+  it('on Monday the street talks, and the one he gave up waits with a talk of two answers', () => {
+    for (const h of HEISTS) {
+      const m = missionById(mondayId(h.night))!
+      expect(m.giver).toBe(h.gaveUp); expect(m.approaches.map(a => a.id)).toEqual(['own-it', 'make-it-up'])
+      expect(m.approaches.every(a => !a.needs)).toBe(true)
+    }
+    const s = sit(at('the-way-in'), 'the-way-in')
+    const o = nextMissions(s).find(x => x.mission.id === 'the-way-in')!
+    const after = resolve(accept(s, 'the-way-in', o.approaches[0]!.id)).state
+    expect(streetAfter(after)).toBe('gate')
+    const idle = storyTalk(newPlay(after), 'kiosk')
+    expect(idle.nodes[idle.start]!.line).toBe('story.heist.street.gate')
+    expect(nextMissions(after).some(x => x.mission.id === mondayId('the-way-in'))).toBe(true)
+    const done = play(after, mondayId('the-way-in'))
+    expect(streetAfter(done)).toBeNull()
+  })
+
+  it('carries no score, no date, no club in its words', () => {
+    for (const [k, v] of Object.entries(HEIST_WORDS)) {
+      expect(v, k).not.toMatch(/\d/)
+      expect(v, k).not.toMatch(/\{/)
+    }
+    expect(MISSIONS.filter(m => m.prep).length).toBe(HEISTS.length * 4)
+  })
+})
