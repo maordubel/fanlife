@@ -23,6 +23,7 @@ import {readSettings, browserStore} from '@/lib/life/hood/save'
 import {decadeOf, ERA_DRESS, type Decade} from '../era'
 import {CLUB_TOWN} from '@/lib/life/flowArtSpec'
 import {townExtras, townRow, type ExtraKind, type TownRow} from './townTable'
+import {streetKit} from '@/lib/life/hood/era'
 
 export type TownId = 'ath' | 'tlv' | 'other'
 export type Front = {s: number; zc: number; W: number; H: number; floors: number; lift?: number}
@@ -40,7 +41,7 @@ export type Town = {/** QA probe: the town's row and how many of each of its own
 const C = (h: THREE.ColorRepresentation) => new THREE.Color(h)
 const fb = (w: number, h: number, d: number, px: number, py: number, pz: number) => new THREE.BoxGeometry(w, h, d).translate(px, py, pz)
 /** a merged geometry with one flat vertex colour per part, so a whole figure is one instanced draw */
-function painted(parts: [THREE.BufferGeometry, string][]): THREE.BufferGeometry {
+export function painted(parts: [THREE.BufferGeometry, string][]): THREE.BufferGeometry {
   return mergeGeometries(parts.map(([g0, c]) => {
     const g = g0.index ? g0.toNonIndexed() : g0, n = g.attributes.position!.count, col = new Float32Array(n * 3), cc = C(c)
     for (let i = 0; i < n; i++) col.set([cc.r, cc.g, cc.b], i * 3)
@@ -95,6 +96,8 @@ export function dressTown(x: TownCtx): Town {
   const root = new THREE.Group(); root.name = 'town'; x.scene.add(root)
   const half = level.half, walk = level.walk, zTop = level.bounds.z1, goalZ = level.goal.z
   const decade: Decade | null = typeof x.year === 'number' ? decadeOf(x.year) : null
+  // the street's years (lib/life/hood/era.ts): air-conditioners rare before the 90s
+  const eraKit = streetKit(x.year), acF = eraKit.ac ? eraKit.acRate / 0.42 : 0
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), p3 = new THREE.Vector3(), s3 = new THREE.Vector3()
   const put = (im: THREE.InstancedMesh, i: number, px: number, py: number, pz: number, ry = 0, sx = 1, sy = 1, sz = 1, rx = 0, rz = 0) => { q.setFromEuler(e.set(rx, ry, rz, 'YXZ')); im.setMatrixAt(i, m4.compose(p3.set(px, py, pz), q, s3.set(sx, sy, sz))) }
   const std = (c: THREE.ColorRepresentation, o: THREE.MeshStandardMaterialParameters = {}) => keep(new THREE.MeshStandardMaterial({color: c, roughness: 0.8, ...o}))
@@ -135,7 +138,7 @@ export function dressTown(x: TownCtx): Town {
             if (r2() < 0.55) awn.push({px: fx, y: y + 2.95, z, s, w: 3.1, k: Math.floor(r2() * AWN.ath.length)})
             if (r2() < 0.45) plants.push([fx - s * (1.2 + r2() * 0.1), y + 0.32, z + (r2() - 0.5) * 2])
             if (r2() < 0.22) laundry.push([fx - s * 1.05, y + 1.2, z + (r2() - 0.5) * 1.4, ry])
-            if (r2() < 0.3) ac.push([fx - s * 0.35, y + 0.42, z + 1.1, ry])
+            if (r2() < 0.3 * acF) ac.push([fx - s * 0.35, y + 0.42, z + 1.1, ry])
             if (r2() < 0.06) tvs.push([fx - s * 0.03, y + 1.5, z, ry])
           }
         } else if (row.balconies === 'bauhaus') {
@@ -144,7 +147,7 @@ export function dressTown(x: TownCtx): Town {
             round.push([fx - s * 0.6, y, z, ry, w]); if (r2() < 0.7) trisim.push([fx - s * 0.02, y + 1.3, z - 0.2, ry, w * 0.7])
             if (r2() < 0.2) laundry.push([fx - s * 0.85, y + 1.5, z, ry]); if (r2() < 0.4) plants.push([fx - s * 1.0, y + 1.1, z + w / 2 - 0.4]) }
           else if (r2() < 0.6) trisim.push([fx - s * 0.02, y + 1.4, f.zc + (r2() - 0.5) * f.W * 0.5, ry, 1.6])
-          if (r2() < 0.6) ac.push([fx - s * 0.32, y + 2.2, f.zc + (r2() - 0.5) * f.W * 0.8, ry])
+          if (r2() < 0.6 * acF) ac.push([fx - s * 0.32, y + 2.2, f.zc + (r2() - 0.5) * f.W * 0.8, ry])
           if (r2() < 0.08) tvs.push([fx - s * 0.03, y + 1.5, f.zc + (r2() - 0.5) * f.W * 0.6, ry])
         } else {
           // every other town: a balcony here and there, and the life on it
@@ -152,7 +155,7 @@ export function dressTown(x: TownCtx): Town {
             const z = f.zc + b + 0.3
             if (r2() < 0.18) { slabs.push([fx - s * 0.5, y, z, ry, 1.9, 1.0, 1]); if (r2() < 0.5) plants.push([fx - s * 0.9, y + 0.32, z]); else if (r2() < 0.5) laundry.push([fx - s * 0.8, y + 1.2, z, ry]) }
             if (r2() < 0.07) tvs.push([fx - s * 0.03, y + 1.5, z, ry])
-            if (r2() < 0.08) ac.push([fx - s * 0.3, y + 0.5, z + 1, ry])
+            if (r2() < 0.08 * acF) ac.push([fx - s * 0.3, y + 0.5, z + 1, ry])
           }
         }
       }
@@ -179,7 +182,7 @@ export function dressTown(x: TownCtx): Town {
       const pm = inst(pg, vc(), plants.length, G); plants.forEach(([px, y, z], i) => put(pm, i, px, y, z, r2() * 6, 1, 0.8 + r2() * 0.6, 1)); pm.count = plants.length }
     // air-conditioners on brackets
     const acM = inst(painted([[fb(0.8, 0.52, 0.32, 0, 0, 0), '#d2d3cf'], [new THREE.CylinderGeometry(0.17, 0.17, 0.02, 14).rotateX(Math.PI / 2).translate(0.12, 0, 0.17), '#55585e']]), vc({roughness: 0.55}), ac.length, G)
-    ac.forEach(([px, y, z, ry], i) => put(acM, i, px, y, z, ry)); acM.count = ac.length
+    ac.forEach(([px, y, z, ry], i) => put(acM, i, px, y, z, ry)); acM.count = ac.length; if (eraKit.ac) acM.userData.era = eraKit.ac
     // trisim: the slatted roller shutter, at every height between open and shut
     const triTex = keep(canvasTex(64, 128, g => { for (let y = 0; y < 128; y += 5) { g.fillStyle = '#d9d4c8'; g.fillRect(0, y, 64, 4); g.fillStyle = '#8f8a80'; g.fillRect(0, y + 4, 64, 1) } }))
     const triM = inst(new THREE.PlaneGeometry(1, 1), keep(new THREE.MeshStandardMaterial({map: triTex, roughness: 0.7})), trisim.length, G)
@@ -331,7 +334,7 @@ export function dressTown(x: TownCtx): Town {
     const old = decade === '70s' || decade === '80s' || decade === '90s'
     const moto = painted([[new THREE.TorusGeometry(0.27, 0.07, 6, 14).rotateY(Math.PI / 2).translate(0, 0.27, -0.6), '#141416'], [new THREE.TorusGeometry(0.27, 0.07, 6, 14).rotateY(Math.PI / 2).translate(0, 0.27, 0.6), '#141416'],
       [fb(0.34, old ? 0.42 : 0.32, 0.95, 0, 0.55, 0.15), '#ffffff'], [fb(0.36, old ? 0.8 : 0.6, 0.1, 0, old ? 0.72 : 0.68, -0.48).rotateX(-0.18), '#ffffff'], [fb(0.28, 0.1, 0.62, 0, 0.86, 0.25), '#1a1a1c'], [fb(0.62, 0.04, 0.04, 0, 1.15, -0.55), '#2a2b30'], [fb(0.12, 0.12, 0.08, 0, 1.0, -0.6), '#d8d6d0']])
-    const mm = inst(moto, vc({roughness: 0.32, metalness: 0.35}), spots.length)
+    const mm = inst(moto, vc({roughness: 0.32, metalness: 0.35}), spots.length); mm.userData.era = old ? 'moped-two-stroke' : 'scooter-moped'
     const cols = (old ? ['#9c3a2e', '#e8e2d4', '#4a7a5a', '#3a5e88', '#8a8f99'] : ['#d8dadc', '#25282e', '#8a8f99', '#6c2a2a', '#3a4a5e']).map(c => ok(c))
     spots.forEach((p, i) => { put(mm, i, p.x, 0.17, p.z, p.r + (rnd() - 0.5) * 0.25, 1, 1, 1, 0, 0.08 * Math.sign(p.x)); mm.setColorAt(i, C(cols[Math.floor(rnd() * cols.length)]!)) }); mm.count = spots.length; mm.castShadow = !lite
   }
@@ -512,7 +515,7 @@ export function dressTown(x: TownCtx): Town {
   // a moped passes down the street now and then, with its own two-stroke sound when sound is on
   { const moped = painted([[new THREE.TorusGeometry(0.24, 0.07, 6, 14).rotateY(Math.PI / 2).translate(0, 0.24, -0.55), '#141416'], [new THREE.TorusGeometry(0.24, 0.07, 6, 14).rotateY(Math.PI / 2).translate(0, 0.24, 0.55), '#141416'], [fb(0.32, 0.38, 0.9, 0, 0.5, 0.1), ok('#8a2e2a', '#4a5a6a')], [fb(0.34, 0.7, 0.1, 0, 0.7, -0.45), ok('#8a2e2a', '#4a5a6a')],
       [fb(0.14, 0.6, 0.14, -0.1, 0.85, 0.2), '#2c2f36'], [fb(0.14, 0.6, 0.14, 0.1, 0.85, 0.2), '#2c2f36'], [new THREE.CapsuleGeometry(0.17, 0.32, 4, 8).translate(0, 1.4, 0.1).rotateX(0.0), '#3a3f48'], [new THREE.SphereGeometry(0.15, 10, 8).translate(0, 1.85, 0.0), '#2a2c30'], [fb(0.6, 0.04, 0.04, 0, 1.15, -0.5), '#2a2b30']])
-    const mesh = new THREE.Mesh(keep(moped), vc({roughness: 0.35, metalness: 0.3})); root.add(mesh)
+    const mesh = new THREE.Mesh(keep(moped), vc({roughness: 0.35, metalness: 0.3})); mesh.userData.era = streetKit(x.year).moped; root.add(mesh)
     const lampG = keep(new THREE.BufferGeometry()); lampG.setAttribute('position', new THREE.BufferAttribute(new Float32Array(3), 3))
     const lamp = new THREE.Points(lampG, keep(new THREE.PointsMaterial({map: glowTex, size: 2.4, color: C('#fff0e0').multiplyScalar(1.2), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending}))); root.add(lamp)
     const L = zTop - (goalZ + 40), v = 9.5, lane = 3.9

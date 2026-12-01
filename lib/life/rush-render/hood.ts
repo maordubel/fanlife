@@ -12,6 +12,8 @@ import {lookAt, pose, turnTo, type FigureData, type Gesture, type Mood} from './
 import {humanPoint, isSkinned} from './human/human'
 import {dressEra} from './era'
 import {shutterTexture, signMarks} from './look/town'
+import {dressKiosk} from './look/places'
+import {placesLook, type PlacesLook} from '@/lib/life/hood/places/worker'
 
 /** a conversation as the picture plays it: who speaks, with what face and hands, and how long this line has been on */
 export type TalkDir = {who: string; mood?: Mood; gesture?: Gesture | null; you?: Mood; shot?: 'two' | 'close'; beat?: 'scarf' | null; speak: number; tt: number}
@@ -29,6 +31,7 @@ export type HoodCtx = {
   /** the door and kiosk lamps go in here, so the day can turn them down (look/daylight.ts): by day they burned the pavement white */ lights?: THREE.PointLight[]
   person: (l: Look, id?: string) => THREE.Group
   sign: (text: string, bg: string, fg: string, w?: number, h?: number) => THREE.Texture
+  /** how THE WORKER's places are built for this club (`lib/life/hood/places/worker.ts`) */ look?: PlacesLook
 }
 
 export function dressHood(x: HoodCtx): HoodDress {
@@ -55,18 +58,15 @@ export function dressHood(x: HoodCtx): HoodDress {
     pl.rotation.y = Math.PI / 2
     if (night && !x.lite) { const l = new THREE.PointLight('#ffd6a8', 7, 9, 1.6); l.position.set(d.x + 1.6, 2.4, d.z); add(l); x.lights?.push(l) } }
 
-  /* the kiosk stall (a periptero is already there in Athens) */
+  /* the kiosk stall (a periptero is already there in Athens): Rafi's kiosk after THE WORKER's (look/places.ts) */
   if (skin.town !== 'ath') { const k = hood.kiosk
-    mesh(box, std(ok(skin.p, '#4a505c')), k.x, 1.2, k.z, 1.8, 2.4, 2.6)
-    mesh(box, std('#e9e4da'), k.x, 2.5, k.z, 2.3, 0.18, 3.1)
-    const shelf = mesh(keep(new THREE.PlaneGeometry(2.4, 1.5)), keep(new THREE.MeshBasicMaterial({color: new THREE.Color('#ffcf9e').multiplyScalar(night ? 1.1 : 0.7), toneMapped: false})), k.x + 0.92, 1.25, k.z); shelf.rotation.y = Math.PI / 2
-    const sg = mesh(keep(new THREE.PlaneGeometry(2.6, 0.6)), keep(new THREE.MeshBasicMaterial({map: marks('#1b1e26', '#f3efe6'), toneMapped: false})), k.x + 0.95, 2.85, k.z); sg.rotation.y = Math.PI / 2
+    dressKiosk({scene, at: k, skin, look: x.look ?? placesLook('', hood.year), night, keep, banned: x.banned, rnd, year: hood.year})
     if (night && !x.lite) { const l = new THREE.PointLight('#ffd6a8', 7.5, 8, 1.6) /* was 22: a lamp at head height burned the pavement and whatever stood under it white */; l.position.set(k.x + 1.8, 1.8, k.z); add(l); x.lights?.push(l) } }
 
   /* the kiosk's roller shutter, drawn half down over the lit wares the morning after a loss he lived (one plane, hidden
      until the street's mood asks for it: no draw on any other day) */
   const shutterMesh = (() => { const k = hood.kiosk, ath = skin.town === 'ath'
-    const tex = keep(shutterTexture(rnd)), h = ath ? 0.92 : 0.82, top = ath ? 2.38 : 2.02
+    const tex = keep(shutterTexture(rnd)), h = ath ? 0.92 : 1.18, top = 2.38
     const m = mesh(keep(new THREE.PlaneGeometry(ath ? 2.3 : 2.5, h)), std('#ffffff', {map: tex, roughness: 0.6, metalness: 0.3}), k.x + (ath ? 0.995 : 0.955), top - h / 2, k.z)
     m.rotation.y = Math.PI / 2; m.visible = false; m.name = 'kiosk-shutter'; return m })()
 
