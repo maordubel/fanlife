@@ -1,11 +1,12 @@
 'use client'
+import albumCopy from '@/messages/en.album.json'
 import {useId} from 'react'
 
 /**
  * The printed front of THE ALBUM's packet and cover (18.11.2026), in the style of the owner's reference artwork
  * (brand/source/album/): an eighties kiosk album — lime board, a blue band crossing it, red arcs, chunky lettering with
  * a printed gradient and a hard ink shadow, the illustrated terrace scene in an oval, a shield, a starburst, the roundel.
- * Only true claims are printed: the wing, the real counts, edition one. The scene is the owner's art, cut by
+ * Only true claims are printed: the wing (on the cover — a packet says every club, since it may hold any), the real counts, edition one. The scene is the owner's art, cut by
  * scripts/brand/album-art.py; the colour chips are the wings' own colours. All inks come from album.css (--rt-*).
  */
 export type RetroProps={kind:'pack'|'cover';wing:string;count?:number;total?:number;chips:string[];owner?:string}
@@ -18,9 +19,10 @@ export function RetroFront({kind,wing,count=2,total=0,chips,owner}:RetroProps){
  // the printed card sits inside the foil (packet) or inside the worn board edge (cover)
  const [x,y,w,h]=pack?[16,28,268,364]:[14,12,272,396]
  const cx=x+w/2,oy=y+(pack?186:176),rx=w*0.47,ry=pack?92:96
- const words=wing.toUpperCase()
+ // a packet can hold stickers of any club, so it never prints one club's name (owner, 01.12.2026); the cover keeps its wing
+ const words=(pack?albumCopy.pack.line:wing).toUpperCase()
  const wingSize=Math.min(30,(w-30)/(words.length*0.82))
- return <svg className="rt" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={pack?`THE ALBUM packet, ${wing}, ${count} stickers`:`THE ALBUM, ${wing}`}>
+ return <svg className="rt" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={pack?albumCopy.pack.aria.replace('{n}',String(count)):`THE ALBUM, ${wing}`}>
   <defs>
    <linearGradient id={`t${u}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" className="rt-st-teal"/><stop offset=".5" className="rt-st-blue"/><stop offset="1" className="rt-st-green"/></linearGradient>
    <linearGradient id={`o${u}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" className="rt-st-orange"/><stop offset="1" className="rt-st-red"/></linearGradient>

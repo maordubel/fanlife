@@ -69,5 +69,9 @@
     "undo": "Rub the X out",
     "undoNow": "Undo",
     "label": "Crossed out — only in your album"
+  },
+  "pack": {
+    "line": "Every club",
+    "aria": "THE ALBUM packet, every club, {n} stickers"
   }
 }
