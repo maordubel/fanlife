@@ -5,7 +5,7 @@ Canon: THE WORKER `faceOfir.webp`, `faceOfir90.webp` (buzz-cut, lean, hard stare
 | Measure | Target | Tolerance |
 |---|---|---|
 | h / H | 0.145 (6.9 heads) | ±0.012 |
-| eyeball diameter / h | 0.100 | ±0.015 |
+| eyeball diameter / h | 0.115 | ±0.015 |
 | eye line from skull top | 0.50 h | ±0.04 |
 | shoulders | 0.24 H | ±0.03 |
 

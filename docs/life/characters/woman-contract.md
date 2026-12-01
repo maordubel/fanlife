@@ -6,7 +6,7 @@ Canon: THE WORKER `faceRachel*.webp` (dark hair, tired eyes, "arms folded in the
 |---|---|---|
 | h / H | 0.138 (7.2 heads) | ±0.012 |
 | Batya's standing height | 1.60 m | ±0.03 |
-| eyeball diameter / h | 0.098 | ±0.015 |
+| eyeball diameter / h | 0.112 | ±0.015 |
 | eye line from skull top | 0.50 h | ±0.04 |
 
 Palette: skin olive / light olive; Rachel's hair dark brown; Batya's hair ash blonde (desaturated ≤ 0.26 on Hapoel, rule 44); dark top, navy skirt.

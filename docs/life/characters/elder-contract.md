@@ -5,7 +5,7 @@ Canon: THE WORKER `faceOldMan.webp` (Rafi: grey hair, grey moustache, reading gl
 | Measure | Target | Tolerance |
 |---|---|---|
 | h / H | 0.135 (7.4 heads) | ±0.012 |
-| eyeball diameter / h | 0.092 | ±0.015 |
+| eyeball diameter / h | 0.108 | ±0.015 |
 | eye line from skull top | 0.50 h | ±0.04 |
 | stoop (head forward of chest) | 0.02–0.05 H | — |
 

@@ -42,7 +42,7 @@ import {createDaylight, type Daylight} from './look/daylight'
 import {createDetail, type Detail} from './look/detail'
 import {lookIndex, type LookRow} from './human/kit'
 import {lookFor, ROLE_OF} from '@/lib/life/hood/looks'
-import {decadeOf as decadeOfYear} from './era'
+import {DECADES as ERA_DECADES, decadeOf as decadeOfYear} from './era'
 import {dressCrowd} from './look/crowd'
 import {dressFlow, type FlowDress} from './look/flowStreet'
 import {castFor, createTroupe, humanOf, humanPoint, isSkinned, type Troupe} from './human/human'
@@ -610,7 +610,10 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   const sim0 = {x: 0, z: 0}
   const figOf = (opts: Parameters<typeof makeFigure>[2]) => makeFigure(cloth, kitMap, opts)
   // the hood's people are skinned humans (human/): the nearest few drawn as people, everybody else the cheap figure in the same colours
-  const troupe: Troupe | null = level.hood && o.people !== 'classic' && charNow('boy') && charNow('father') ? createTroupe({max: lite ? 8 : 16, lite}) : null
+  const troupe: Troupe | null = level.hood && o.people !== 'classic' && charNow('boy') && charNow('father') ? createTroupe({max: lite ? 8 : 16, lite, year: () => level.hood && typeof level.hood.year === 'number' ? level.hood.year + (heroAgeNow() - 11) : null}) : null
+  if (troupe) scene.add(troupe.shadows)
+  // the street's year moves with the boy's age (the same sum as `decadeNow` below); read late, so the hoisted age is ready
+  function heroAgeNow(): number { try { return heroAge } catch { return spec.age } }
   const scarfOf = {p: skin.p, s: bannedColour(skin.s, skin) ? '#f3efe6' : skin.s}
   const nobody = () => new THREE.Group()
   // the crowd: one posed template, each part instanced
@@ -695,7 +698,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     if (!troupe) return classic()
     const cast = (o.cast as CastId | undefined) ?? castFor({child: o.child, female, grey: L.grey && !o.child, heavy: h % 5 === 2, pick: h})
     return troupe.make(cast, {top: L.kit ? skin.p : o.top ?? L.hex?.top ?? tops[L.top % tops.length]!, skin: o.skinTone ?? L.hex?.skin ?? SKIN_TONES[L.tone % SKIN_TONES.length], hair: L.grey && !o.child ? undefined : L.hex?.hair ?? (o.rank === 1 ? undefined : HAIR[L.hair % HAIR.length]),
-      pants: L.hex?.pants ?? PANTS[L.pants % PANTS.length], height: (o.scale ?? L.size * 0.94 * kidK) * 1.87, child: o.child, scarf: (o.scarf ?? L.scarf) ? scarfOf : null, pack: o.pack, noBlob: o.noBlob, rank: o.rank ?? 2, wear: {cap: (L.cap || !!o.cap) && !female, beard: L.beard && !female, glasses: h % 6 === 0}}, o.rank === 3 ? nobody : classic)
+      pants: L.hex?.pants ?? PANTS[L.pants % PANTS.length], height: (o.scale ?? L.size * 0.94 * kidK) * 1.87, child: o.child, scarf: (o.scarf ?? L.scarf) ? scarfOf : null, pack: o.pack, noBlob: o.noBlob, rank: o.rank ?? 2, wear: {cap: (L.cap || !!o.cap) && !female, beard: L.beard && !female, glasses: (o.rank ?? 2) >= 2 && h % 6 === 0}}, o.rank === 3 ? nobody : classic)
   }
   const classicFig = (L: Look, o: Parameters<typeof makeFigure>[2], h: number, female: boolean) => {
     return figOf({kit: L.kit, scarf: L.scarf, cap: L.cap && !female, mustache: L.beard, hair: hairOf(L), skinTone: L.hex?.skin ?? SKIN_TONES[L.tone % SKIN_TONES.length], top: L.hex?.top ?? tops[L.top % tops.length], pants: L.hex?.pants ?? PANTS[L.pants % PANTS.length], longSleeves: !L.kit, scale: L.size * 0.94 * kidK,
@@ -726,7 +729,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   const shirtProp = new THREE.Mesh(keep(new THREE.PlaneGeometry(1, 1.12)), keep(new THREE.MeshBasicMaterial({transparent: true, side: THREE.DoubleSide, alphaTest: 0.2, toneMapped: false})))
   shirtProp.visible = false; shirtProp.userData.dayFixed = true; shirtProp.renderOrder = 4; scene.add(shirtProp)
   const doorLights: THREE.PointLight[] = []
-  const hoodDress: HoodDress | null = level.hood ? dressHood({lights: doorLights, scene, keep, level, skin, night, lite, banned: h => bannedColour(h, skin), tint, person: (L, id) => { const f = lookFig(L, {rank: 1, cast: id === 'dad' ? 'father' : id === 'kiosk' ? 'father_heavy' : id === 'neighbour' ? 'grandfather' : id === 'mate' ? 'teen' : undefined, scale: id === 'mate' ? 0.81 : undefined}); if (id) named.set(id, f); return f }, sign: (a, b, c, w, h) => signTex(a, b, c, w, h)}) : null
+  const hoodDress: HoodDress | null = level.hood ? dressHood({lights: doorLights, scene, keep, level, skin, night, lite, banned: h => bannedColour(h, skin), tint, person: (L, id) => { const f = lookFig(L, {rank: 1, female: id === 'neighbour' ? true : undefined, cast: id === 'dad' ? 'father' : id === 'kiosk' ? 'father_heavy' : id === 'neighbour' ? 'grandmother' : id === 'mate' ? 'teen' : undefined, scale: id === 'mate' ? 0.81 : undefined}); if (id) named.set(id, f); return f }, sign: (a, b, c, w, h) => signTex(a, b, c, w, h)}) : null
   // the flat behind the front door (look/home.ts): part of the street's own scene
   let doorScarf: THREE.Object3D | null = null, courtBall: THREE.Mesh | null = null
   // the one indoor lens takes the ceiling off and cuts the walls nearest it down (look/home.ts, look/school.ts)
@@ -1084,7 +1087,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     if (who === 'hero') return hero
     const n = named.get(who); if (n) return n
     if (!troupe || !who.startsWith('street')) return null
-    const k = +(who.split(':')[1] ?? 0), list = troupe.roots().filter(r => { const h = humanOf(r); return !!h && (h.o.rank ?? 2) === 2 && r.parent && r.visible })
+    const k = +(who.split(':')[1] ?? 0), list = troupe.roots().filter(r => { const h = humanOf(r); return !!h && !!h.model && (h.o.rank ?? 2) === 2 && !!r.parent && r.visible && !h.o.child })
     list.sort((a, b) => a.position.distanceTo(hero.position) - b.position.distanceTo(hero.position))
     return list[k] ?? null
   }
@@ -1103,7 +1106,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     cam.position.copy(look).addScaledVector(fwd, d); cam.position.y = look.y + (face ? 0.02 : tall * 0.08)
     cam.fov = p.fov ?? 35; cam.lookAt(look)
     // whatever stands between the lens and him (a post, a door frame) is in front of the near plane
-    portraitNear = Math.max(0.03, d - (face ? 0.3 : 0.6))
+    portraitNear = Math.max(0.03, d - (face ? 0.42 : 0.6))
     lastAim = {cam: cam.position.toArray().map(v => +v.toFixed(2)), look: look.toArray().map(v => +v.toFixed(2)), base: base.toArray().map(v => +v.toFixed(2)), vis: f.visible && !lensHidden(f), skinned: !!h?.model && !!h.skinned}
   }
   function render(sim: Sim, view: View, dtReal: number) {
@@ -1800,8 +1803,10 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   let lookRows: LookRow[] = [], heroAge = spec.age
   const billYear = (): number | null => (level.hood && typeof level.hood.year === 'number' ? level.hood.year + (heroAge - 11) : null)
   const decadeNow = () => (level.hood && typeof level.hood.year === 'number' ? decadeOfYear(level.hood.year + (heroAge - 11)) : null)
-  const dressHero = () => { if (troupe && level.hood && shirtOn !== null) { troupe.wear(hero, null); return } if (troupe && level.hood && lookRows.length) troupe.wear(hero, heroAge < 19 ? lookFor(lookRows, {role: 'hero', club: spec.skin, decade: decadeNow(), age: heroAge}) : null) }
-  const dressPeople = () => { if (!troupe || !level.hood || !lookRows.length) return; for (const [id, f] of named) { const role = ROLE_OF[id]; if (!role || (lite && id !== 'dad')) continue; const row = lookFor(lookRows, {role, club: spec.skin, decade: decadeNow()}); if (row) troupe.wear(f, row) } }
+  // a look of a LATER decade than the street's never dresses anybody (owner, 1.12.2026: nothing out of its decade); the plain body stands in
+  const inDecade = <T extends {decade: string}>(row: T | null): T | null => { const d = decadeNow(); return row && d && ERA_DECADES.indexOf(row.decade as never) > ERA_DECADES.indexOf(d) ? null : row }
+  const dressHero = () => { if (troupe && level.hood && shirtOn !== null) { troupe.wear(hero, null); return } if (troupe && level.hood && lookRows.length) troupe.wear(hero, heroAge < 19 ? inDecade(lookFor(lookRows, {role: 'hero', club: spec.skin, decade: decadeNow(), age: heroAge})) : null) }
+  const dressPeople = () => { if (!troupe || !level.hood || !lookRows.length) return; for (const [id, f] of named) { const role = ROLE_OF[id]; if (!role || (lite && id !== 'dad')) continue; const row = inDecade(lookFor(lookRows, {role, club: spec.skin, decade: decadeNow()})); if (row) troupe.wear(f, row) } }
   if (troupe && level.hood) void lookIndex().then(ix => { if (gone) return; lookRows = ix; dressHero(); dressPeople() })
   const setAge = (age: number) => {
     if (!troupe || !level.hood) return
@@ -1844,10 +1849,17 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     // eyeball (Eyes mesh), hair top, feet; head height = 2 × (skull top − eye line) (the eyes sit half way down a head)
     const wbox = (name: string) => { const o = h.model?.getObjectByName(name); if (!o) return null; const bx = new THREE.Box3(); o.updateWorldMatrix(true, true); o.traverse(n => { const sm = n as THREE.SkinnedMesh; if (!sm.isMesh) return; if (sm.isSkinnedMesh) { sm.computeBoundingBox(); bx.union(sm.boundingBox!.clone().applyMatrix4(sm.matrixWorld)) } else { sm.geometry.computeBoundingBox(); bx.union(sm.geometry.boundingBox!.clone().applyMatrix4(sm.matrixWorld)) } }); return bx.isEmpty() ? null : bx }
     let m: Record<string, number> | null = null
-    if (h.model) { const hd = wbox('Head'), ey = wbox('Eyes'), hr = wbox('Hair'), foot = f!.getWorldPosition(new THREE.Vector3()).y
-      if (hd && ey) { const eyeLine = (ey.min.y + ey.max.y) / 2, skull = hd.max.y, headH = 2 * (skull - eyeLine), H = Math.max(skull, hr?.max.y ?? 0) - foot
+    // measured in the bind pose (a pitched head would move the eye line): the skeleton is posed, its given scales put back
+    const skel = (() => { let k: THREE.Skeleton | null = null; h.model?.traverse(n => { const sk = (n as THREE.SkinnedMesh).skeleton; if (sk && !k) k = sk }); return k as THREE.Skeleton | null })()
+    const keep3 = skel ? skel.bones.map(b => [b.position.clone(), b.quaternion.clone(), b.scale.clone()] as const) : []
+    if (skel && p!.at !== 'body') { skel.pose(); skel.bones.forEach((b, i) => b.scale.copy(keep3[i]![2])); h.model?.updateMatrixWorld(true) }
+    if (h.model && p!.at !== 'body') { const hd = wbox('Head'), ey = wbox('Eyes'), hr = wbox('Hair'), foot = f!.getWorldPosition(new THREE.Vector3()).y
+      const sh = wbox('Shoes') ?? wbox('Body'); void foot
+      if (hd && ey && sh) { const eyeLine = (ey.min.y + ey.max.y) / 2, skull = hd.max.y, headH = 2 * (skull - eyeLine), H = Math.max(skull, hr?.max.y ?? 0) - sh.min.y
         const eyeD = Math.min(ey.max.y - ey.min.y, (ey.max.z - ey.min.z) * 1.0), span = Math.max(ey.max.x - ey.min.x, ey.max.z - ey.min.z)
         m = {H: +H.toFixed(3), headH: +headH.toFixed(3), headsTall: +(H / headH).toFixed(2), headFrac: +(headH / H).toFixed(3), eyeD: +eyeD.toFixed(4), eyeFrac: +(eyeD / headH).toFixed(3), eyeSpanFrac: +(span / headH).toFixed(3), hairOver: +(((hr?.max.y ?? skull) - skull) / headH).toFixed(3)} } }
+    // the skeleton back as the clips left it (the mixer writes only what changes: a posed bone would stay posed)
+    if (skel && p!.at !== 'body') { skel.bones.forEach((b, i) => { b.position.copy(keep3[i]![0]); b.quaternion.copy(keep3[i]![1]); b.scale.copy(keep3[i]![2]) }); h.model?.updateMatrixWorld(true) }
     const mats: Record<string, {e: string; ei: number; c: string; r: number}> = {}
     h.model?.traverse(n => { const mm = (n as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined; if (mm && (n as THREE.Mesh).isMesh && !Array.isArray(mm) && !mats[mm.name]) mats[mm.name] = {e: mm.emissive?.getHexString() ?? '', ei: mm.emissiveIntensity ?? 0, c: mm.color?.getHexString() ?? '', r: mm.roughness} })
     const at = (bn: string) => { const b = h.b[bn]; if (!b) return null; const w = b.getWorldPosition(new THREE.Vector3()); return f!.worldToLocal(w).toArray().map(v => +v.toFixed(4)) }
