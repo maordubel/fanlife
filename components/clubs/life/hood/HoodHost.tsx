@@ -592,8 +592,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       const ff = feelFinish(feelRef.current, {run, sl, play: playRef.current})
       showNotes(ff.notes)
       const fin = finishStory(run, sl, ff.play)
-      // a new week's stickers are out on the pavements when a mission is done
-      for (const i of sl.free) run.sim.got[i] = false
+      // (a new week's stickers are out on the pavements: finishStory puts them back)
       setPlay(fin.play); setJobState(run.job); setObjIx(-1)
       const night = fin.mission.kind === 'main' ? nightOf(fin.mission.id) : null
       // the night joins the worn shirt's record only when he has lived it (the spoiler gate); the lucky one is spoken of

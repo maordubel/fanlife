@@ -617,6 +617,18 @@ export function steer(s: Pick<Sim, 'x' | 'z' | 't'>, x: number, z: number, sprin
   let dx = x - s.x, dz = z - s.z
   const d = Math.hypot(dx, dz) || 1
   dx /= d; dz /= d
+  // a kiosk in the street: a person walks round it, to the side away from its middle (the bot walked into the kiosk on the
+  // pavement and backed off and walked into it again for twenty seconds of the first half hour). At home the
+  // furniture has its own way round (flatVia)
+  for (const b of level && level.place !== 'flat' ? level.blocks ?? [] : []) {
+    const cx = (b.x0 + b.x1) / 2, cz = (b.z0 + b.z1) / 2, hw = (b.x1 - b.x0) / 2 + 0.55, hd = (b.z1 - b.z0) / 2 + 0.55
+    let hit = false
+    for (let a = 0.3; a <= Math.min(2.4, d); a += 0.3) if (Math.abs(s.x + dx * a - cx) < hw && Math.abs(s.z + dz * a - cz) < hd) { hit = true; break }
+    if (!hit) continue
+    const side = (cx - s.x) * dz - (cz - s.z) * dx
+    const sx = side >= 0 ? -dz : dz, sz = side >= 0 ? dx : -dx
+    dx += sx * 1.2; dz += sz * 1.2
+  }
   const inWay = level ? [...level.standers, ...(level.place === 'flat' ? level.patrols.map(p => patrolAt(p, s.t + 0.4)) : [])] : []
   for (const p of inWay) {
     const px = p.x - s.x, pz = p.z - s.z, along = px * dx + pz * dz

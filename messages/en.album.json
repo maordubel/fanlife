@@ -7,7 +7,8 @@
     "holdersN": "{n} collectors hold him",
     "stamp": "Ace",
     "reveal": "An ace — straight into his own frame in your album, for good",
-    "kept": "In his frame"
+    "kept": "In his frame",
+    "how1": "Won, never drawn"
   },
   "why": {
     "page_complete": "Won: a page made whole",
@@ -69,5 +70,26 @@
     "undo": "Rub the X out",
     "undoNow": "Undo",
     "label": "Crossed out — only in your album"
+  },
+  "pack": {
+    "line": "Every club",
+    "aria": "THE ALBUM packet, every club, {n} stickers"
+  },
+  "bag": {
+    "title": "The swap bag",
+    "lede": "Drop a spare in. Pull out whatever another collector dropped — at random, and one you still miss whenever there is one.",
+    "inside": "inside",
+    "yours": "Your spares — tap one to drop it in",
+    "dropOne": "Drop {name} ({code}) in the bag",
+    "noSpares": "No spares yet. Every second copy you get lands here.",
+    "pulled": "You pulled {name} from the bag!",
+    "from": "Dropped by {who}.",
+    "onTable": "He is waiting on the table — open the packet to stick him in.",
+    "parked": "{name} is in the bag. The next collector who drops one gets him — and you get theirs.",
+    "waiting": "Yours, waiting in the bag",
+    "takeBack": "Take it back",
+    "recent": "Your swaps",
+    "swapped": "You gave {gave} and pulled {got}",
+    "tab": "Swap bag"
   }
 }

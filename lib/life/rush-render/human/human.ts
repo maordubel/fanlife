@@ -13,6 +13,7 @@ import type {Gesture, Pose} from '../figure'
 import {CAST_LITE, charNow, loadChar, loadLook, STAND_IN, type CastId, type CharAsset, type Layer, type LookRow} from './kit'
 import {reachTwoBone} from './ik'
 import {MOOD_ROWS, speak, U, UNITS} from './face'
+import {inLens, lensHidden, lensHide} from '../lens'
 
 export type HumanOptions = {
   /** the top's colour (already through the colour policy), what multiplies the skin, the hair and the trousers */
@@ -33,7 +34,7 @@ type Live = {sp: number; ph: number; yaw: number; yr: number; hy: number; hx: nu
 export type Human = {
   root: THREE.Group; o: HumanOptions; cast: CastId; asset: CharAsset | null; model: THREE.Object3D | null; classic: THREE.Group | null; fallback: () => THREE.Group
   mixer: THREE.AnimationMixer | null; acts: Map<string, Act>; b: Record<string, THREE.Object3D>; qb: Record<string, THREE.Quaternion>; qi: Record<string, THREE.Quaternion>
-  mem: {b: THREE.Object3D; base: THREE.Quaternion; last: THREE.Quaternion}[]; morph: {inf: number[]; i: number}[][]; mouth: THREE.Object3D[]; tails: THREE.Object3D[]; pack: THREE.Object3D | null; scarf: THREE.Object3D[]; blob: THREE.Object3D | null
+  mem: {b: THREE.Object3D; base: THREE.Quaternion; last: THREE.Quaternion}[]; morph: {inf: number[]; i: number}[][]; mouth: THREE.Object3D[]; tails: THREE.Object3D[]; /** what reads only up close (brows, lashes, eyes, mouth, catch-lights): off the camera's layer past FINE metres */ fine: THREE.Object3D[]; far: boolean; pack: THREE.Object3D | null; scarf: THREE.Object3D[]; blob: THREE.Object3D | null
   s: Live; skinned: boolean; dist: number; tR: THREE.Vector3; tL: THREE.Vector3; scale: number; dead: boolean
 }
 export type Troupe = {
@@ -43,8 +44,10 @@ export type Troupe = {
   /** dress somebody in a LOOK (its face, hair and the clothes of its decade) when its file arrives; `null` gives him back the plain body */
   wear(fig: THREE.Object3D, look: LookRow | null): void
   /** who is drawn as a person this frame: the nearest `max` to the eye (the player and whoever speaks first) */
-  update(eye: THREE.Vector3, speaker?: THREE.Object3D | null): void
+  update(eye: THREE.Vector3, speaker?: THREE.Object3D | null, lens?: {reach: number; minRank: number}): void
   count(): {made: number; skinned: number}
+  /** every person the troupe made (the wet road's mirror keeps only the ones near him) */
+  roots(): readonly THREE.Object3D[]
   dispose(): void
 }
 
@@ -54,6 +57,8 @@ const PROC = ['spine_01', 'spine_02', 'spine_03', 'neck_01', 'head', 'eye_l', 'e
 /** bones turned by hand after the clips. The mixer only writes a bone when its own result changed, so each keeps what the
  *  clips last gave it (`base`) and what was left on it (`last`): a held pose is never turned twice. */
 const HAND = [...PROC, 'upperarm_l', 'upperarm_r', 'lowerarm_l', 'lowerarm_r'] as const
+/** past this many metres a face's brows, lashes, eyes, mouth and catch-lights are not drawn */
+export const FINE = 16
 const ONCE = new Set(['sit', 'crouch_to_child', 'hand_on_shoulder', 'hug', 'put_scarf_on', 'ruffle_hair', 'kick_ball', 'laugh_body'])
 const v1 = new THREE.Vector3(), v2 = new THREE.Vector3(), q1 = new THREE.Quaternion(), q2 = new THREE.Quaternion(), e1 = new THREE.Euler()
 const WHITE = new THREE.Color('#ffffff')
@@ -158,6 +163,7 @@ export function createTroupe(x: {max: number; lite: boolean}): Troupe {
       else if (nm.includes('_clothes') && o.pants) m.material = mat(`${a.id}|${nm}|${o.pants}`, src, c => { c.color.set(o.pants!).lerp(new THREE.Color('#ffffff'), 0.45) })
       if (x.lite) m.castShadow = false
       if (/Teeth|Tongue/.test(n.name) || /Teeth|Tongue/.test(n.parent?.name ?? '')) h.mouth.push(m)
+      if (/^(Brows|Lashes|Eyes|Teeth|Tongue)/.test(n.name) || /Teeth|Tongue/.test(n.parent?.name ?? '')) h.fine.push(m)
       const dict = m.morphTargetDictionary, inf = m.morphTargetInfluences
       if (dict && inf) UNITS.forEach((u, i) => { const k = dict[u]; if (k !== undefined) h.morph[i]!.push({inf, i: k}) })
     })
@@ -172,7 +178,7 @@ export function createTroupe(x: {max: number; lite: boolean}): Troupe {
     const chest = anchor('spine_03'); chest.name = 'chest-anchor'; h.b.chestAnchor = chest
     // a catch-light in each eye: what makes a face look back at you
     { const head = anchor('head'), r = 0.0026 * hs * (o.child ? 1.1 : 1)
-      for (const e of ['eye_l', 'eye_r']) { const g = new THREE.Mesh(geo.glint, glintMat); local('head', e, g.position); g.position.x += 0.0035 * hs; g.position.y += 0.0042 * hs; g.position.z += 0.0128 * hs * (o.child ? 1.04 : 1); g.scale.setScalar(r); head.add(g) } }
+      for (const e of ['eye_l', 'eye_r']) { const g = new THREE.Mesh(geo.glint, glintMat); h.fine.push(g); local('head', e, g.position); g.position.x += 0.0035 * hs; g.position.y += 0.0042 * hs; g.position.z += 0.0128 * hs * (o.child ? 1.04 : 1); g.scale.setScalar(r); head.add(g) } }
     if (o.scarf) {
       const m = scarfMat(o.scarf.p), ms = scarfMat(o.scarf.s), R = (0.058 + (o.child ? 0.006 : 0)) * hs + 0.012, at = local('spine_03', 'neck_01', new THREE.Vector3())
       const ring = new THREE.Mesh(geo.ring, m); ring.position.set(at.x, at.y + 0.012 * hs, at.z + 0.012 * hs); ring.rotation.x = Math.PI / 2 + 0.34; ring.scale.set(R, R * 1.08, R * 0.9); chest.add(ring); h.scarf.push(ring)
@@ -206,13 +212,13 @@ export function createTroupe(x: {max: number; lite: boolean}): Troupe {
   function strip(h: Human): void {
     h.mixer?.stopAllAction(); if (h.model) { h.mixer?.uncacheRoot(h.model); h.model.traverse(n => { const sk = (n as THREE.SkinnedMesh).skeleton; if (sk) sk.dispose() }); h.root.remove(h.model) }
     if (h.blob) h.root.remove(h.blob)
-    Object.assign(h, {asset: null, model: null, mixer: null, acts: new Map(), b: {}, qb: {}, qi: {}, mem: [], morph: [], mouth: [], tails: [], pack: null, scarf: [], blob: null})
+    Object.assign(h, {asset: null, model: null, mixer: null, acts: new Map(), b: {}, qb: {}, qi: {}, mem: [], morph: [], mouth: [], fine: [], far: false, tails: [], pack: null, scarf: [], blob: null})
     h.s.fresh = true; h.s.gName = ''; h.s.gT = 0; h.s.kick = 0
   }
   return {
     make(cast, o, fallback) {
       const root = new THREE.Group()
-      const h: Human = {root, o, cast, asset: null, model: null, classic: null, fallback, mixer: null, acts: new Map(), b: {}, qb: {}, qi: {}, mem: [], morph: [], mouth: [], tails: [], pack: null, scarf: [], blob: null,
+      const h: Human = {root, o, cast, asset: null, model: null, classic: null, fallback, mixer: null, acts: new Map(), b: {}, qb: {}, qi: {}, mem: [], morph: [], mouth: [], fine: [], far: false, tails: [], pack: null, scarf: [], blob: null,
         s: {sp: 0, ph: Math.random(), yaw: 0, yr: 0, hy: 0, hx: 0, sx: 0, sy: 0, sac: 0, blink: 1 + Math.random() * 4, seed: Math.random() * 40, fresh: true, bend: 0, ikR: 0, ikL: 0, gName: '', gT: 0, face: new Float32Array(UNITS.length), kick: 0},
         skinned: (o.rank ?? 2) <= 1, dist: 0, tR: new THREE.Vector3(), tL: new THREE.Vector3(), scale: 1, dead: false}
       root.userData = {human: h, J: new Proxy({}, {get: () => DUMMY}), scarf: [], meshes: [], materials: [], face: {eyes: [], irises: [], brows: [], tails: []}, blink: 0, phase: 0, child: !!o.child, tall: o.height / 1.87,
@@ -246,7 +252,7 @@ export function createTroupe(x: {max: number; lite: boolean}): Troupe {
       // never waited for: he stands in his plain body until the look is here, then changes between two frames
       loadLook(look).then(a => { if (!gone && !h.dead && looks.get(h) === look) { strip(h); build(h, a) } }, () => { looks.delete(h) })
     },
-    update(eye, speaker) {
+    update(eye, speaker, lens) {
       // rank the people by how near the eye they are (the player, then whoever is spoken to, then names, then the street)
       for (const h of all) {
         let vis = true; for (let p: THREE.Object3D | null = h.root; p; p = p.parent) if (!p.visible) { vis = false; break }
@@ -256,6 +262,12 @@ export function createTroupe(x: {max: number; lite: boolean}): Troupe {
       }
       const order = all.slice().sort((p, q) => p.dist - q.dist)
       order.forEach((h, i) => {
+        // nobody walks through the lens: a head within reach of it is not in the picture (lens.ts)
+        if (lens) { const cut = h.dist < 1e8 && (h.o.rank ?? 2) >= lens.minRank && h.root !== speaker && (h.root.getWorldPosition(v1), inLens(eye, v1.x, v1.y, v1.z, h.o.height, lens.reach))
+          if (cut || lensHidden(h.root)) lensHide(h.root, cut) }
+        // a face's small parts are a pixel or two past FINE metres: each was a draw call of its own, for every person
+        if (h.dist < 1e8) { h.root.getWorldPosition(v1); const far = (h.o.rank ?? 2) > 0 && v1.distanceTo(eye) > FINE
+          if (far !== h.far) { h.far = far; for (const f of h.fine) f.layers.mask = far ? 2 : 1 } }
         const on = i < x.max && h.dist < 1e8 && h.dist < (x.lite ? 34 : 60)
         if (on !== h.skinned) { h.skinned = on; h.s.fresh = true }
         if (h.model) h.model.visible = on
@@ -264,6 +276,7 @@ export function createTroupe(x: {max: number; lite: boolean}): Troupe {
         if (c) { c.visible = !(on && h.model); const u = c.userData as {base?: number}; u.base ??= c.scale.x; c.scale.setScalar(u.base / (h.root.scale.x || 1)) }
       })
     },
+    roots: () => all.map(h => h.root),
     count: () => ({made: all.length, skinned: all.filter(h => h.skinned && h.model && h.dist < 1e8).length}),
     dispose() {
       gone = true

@@ -42,10 +42,13 @@ export function wingView(info:WingInfo,catalog:readonly CatalogRow[],copies:read
   return {id:a.id,slot:a.slot,page:b?.page??0,person:a.person,name:a.name,era:a.era,have:!!c&&c[1]>0,stuck:!!c&&c[1]>0,copies:c?.[1]??0,best:'gold',image:p?.file?`${p.file}?v=${pressMark(p)}`:null,credit:null,archive:false,painted:p?.portrait==='painted',card:p?.portrait==='card',code:`${info.code}\u2013A${a.slot-900}`,kit:b?.kit??kits[a.base]??null,ace:true}})
 /* an ace is part of the album itself (owner, 01.12.2026: "not separate — part of the album"): it is the gold card of a man who already
   has a frame, and when it is won it takes his place in that frame. No extra cell, no page of its own; a won ace fills his frame */
- for(const a of aces){const b=slots.find(x=>x.id===aceRows.find(r=>r.id===a.id)?.base);if(b)b.aceCard=a}
- const filled=(x:Slot)=>x.stuck||!!x.aceCard?.have
- const pages=[...new Set(slots.map(s=>s.page))].sort((a,b)=>a-b).map(no=>{const s=slots.filter(x=>x.page===no);return {no,era:s[0]?.era??'',slots:s,done:s.filter(filled).length,size:s.length}})
- return {info,pages,have:slots.filter(s=>s.have).length,stuck:slots.filter(s=>s.stuck).length,total:slots.length,spares:slots.reduce((n,s)=>n+Math.max(0,s.copies-1),0),aces}
+ /* and a man with an ace is ace-only (owner: "aces and regular cards are not duplicates"): his frame is the ace's, won or waiting — his
+  regular sticker is never shown, drawn or swapped, and his frame is not counted toward the page, since it is won and not collected */
+ for(const a of aces){const b=slots.find(x=>x.id===aceRows.find(r=>r.id===a.id)?.base);if(b){b.aceCard=a;b.have=a.have;b.stuck=a.have;b.copies=0;b.best='gold';b.crossed=false}}
+ const counted=(x:Slot)=>!x.aceCard
+ const pages=[...new Set(slots.map(s=>s.page))].sort((a,b)=>a-b).map(no=>{const s=slots.filter(x=>x.page===no);return {no,era:s[0]?.era??'',slots:s,done:s.filter(x=>counted(x)&&x.stuck).length,size:s.filter(counted).length}})
+ const own=slots.filter(counted)
+ return {info,pages,have:own.filter(s=>s.have).length,stuck:own.filter(s=>s.stuck).length,total:own.length,spares:slots.reduce((n,s)=>n+Math.max(0,s.copies-1),0),aces}
 }
 
 /** five spare copies to trade in, most-duplicated first (one of each always stays in the album) */
@@ -64,11 +67,11 @@ export const stickerCode=(code:string,slot:number)=>`${code}\u2013${String(slot)
 
 /** the page filter (01.12.2026): which slots to light up — the rest dim, so the page keeps its order and its feel */
 export type Filter='all'|'missing'|'hand'|'spares'
-export const lit=(s:Pick<Slot,'have'|'stuck'|'copies'>,f:Filter)=>f==='all'||(f==='missing'&&!s.have)||(f==='hand'&&s.have&&!s.stuck)||(f==='spares'&&s.copies>1)
+export const lit=(s:Pick<Slot,'have'|'stuck'|'copies'|'aceCard'>,f:Filter)=>f==='all'||!s.aceCard&&((f==='missing'&&!s.have)||(f==='hand'&&s.have&&!s.stuck)||(f==='spares'&&s.copies>1))
 
 /** the list a collector sends a friend to swap: what he needs and what he can give, by sticker code (what Panini's own app never let him export) */
 export function swapList(wings:readonly Wing[]):{need:string[];spare:string[]}{
- const all=wings.flatMap(w=>w.pages.flatMap(p=>p.slots)).filter(s=>!s.ace)
+ const all=wings.flatMap(w=>w.pages.flatMap(p=>p.slots)).filter(s=>!s.ace&&!s.aceCard)
  return {need:all.filter(s=>!s.have).map(s=>s.code),spare:all.filter(s=>s.copies>1).map(s=>s.copies>2?`${s.code} \u00d7${s.copies-1}`:s.code)}
 }
 
