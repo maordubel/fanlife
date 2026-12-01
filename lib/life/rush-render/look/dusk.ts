@@ -431,7 +431,7 @@ export function dressDusk(x: DuskCtx): Dusk {
 
   const resize = (w: number, h: number) => refl.getRenderTarget().setSize(Math.max(64, Math.floor(w * mirrorScale)), Math.max(64, Math.floor(h * mirrorScale)))
   return {
-    resize, front, ground, sky: skyM, wet: [mat, ...overlays.map(o => o.material as THREE.ShaderMaterial)], bakeEnv,
+    resize, front: (front.forEach(o => { o.userData.noMirror = true }), front), ground, sky: skyM, wet: [mat, ...overlays.map(o => o.material as THREE.ShaderMaterial)], bakeEnv,
     mirrorEvery(n) { mirrorN = Math.max(1, Math.min(4, Math.round(n))) },
     mirrorHold(on) { mirrorHeld = on },
     blockers: () => town?.blockers() ?? taken,

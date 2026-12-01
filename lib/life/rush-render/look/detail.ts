@@ -63,3 +63,19 @@ export function createDetail(scene: THREE.Scene, lite: boolean): Detail {
   scan()
   return {scan, update, mirror, get count() { return items.length }}
 }
+
+/** the meshes under anything marked `userData.noMirror` that do not light (an unlit material, not additive): the wet
+ *  road's mirror leaves them out. Rebuilt when the scene's dressing changes. */
+export function noMirrorList(scene: THREE.Object3D): THREE.Object3D[] {
+  const out: THREE.Object3D[] = [], seen = new Set<THREE.Object3D>()
+  scene.traverse(o => {
+    if (!o.userData?.noMirror) return
+    o.traverse(c => {
+      const m = c as THREE.Mesh; if (!m.isMesh || seen.has(c)) return; seen.add(c)
+      const mats = Array.isArray(m.material) ? m.material : [m.material]
+      if (mats.some(k => !k || (k as THREE.MeshBasicMaterial).isMeshBasicMaterial || k.blending === THREE.AdditiveBlending || (k as THREE.MeshStandardMaterial).emissiveMap)) return
+      out.push(c)
+    })
+  })
+  return out
+}

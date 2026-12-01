@@ -112,7 +112,8 @@ export function dressTown(x: TownCtx): Town {
   let frontGroup: THREE.Group | null = null
   const fronts = (list: Front[]) => {
     if (frontGroup) { root.remove(frontGroup); frontGroup.traverse(o => { const m = o as THREE.Mesh; m.geometry?.dispose?.() }) }
-    const G = new THREE.Group(); frontGroup = G; root.add(G)
+    // (the upper floors' kit is nothing in the wet road's mirror at its third of a screen; its lit doors and TVs stay in it)
+    const G = new THREE.Group(); G.userData.noMirror = true; frontGroup = G; root.add(G)
     const r2 = mulberry(list.length * 7919 + (x.clubId.length << 4))
     const slabs: [number, number, number, number, number, number, number][] = [] // x y z ry w d (railing kind)
     const awn: {px: number; y: number; z: number; s: number; w: number; k: number}[] = []
@@ -305,8 +306,8 @@ export function dressTown(x: TownCtx): Town {
       const blobs: THREE.BufferGeometry[] = []
       ;([[0, 0, 0, 1.15], [0.6, 0.3, 0.2, 0.85], [-0.6, 0.2, -0.3, 0.9], [0.1, 0.75, -0.2, 0.8], [-0.2, 0.4, 0.6, 0.8]] as const).forEach(([bx, by, bz, r]) => { const g = new THREE.IcosahedronGeometry(r, 2).translate(bx, by, bz); const c = g.attributes.position!.count, col = new Float32Array(c * 3); for (let i = 0; i < c; i++) { const tt = THREE.MathUtils.clamp((g.attributes.position!.getY(i) + 1.1) / 2.4, 0, 1), cc = C('#16301a').lerp(C('#3f6a34'), tt * tt); col.set([cc.r, cc.g, cc.b], i * 3) } g.setAttribute('color', new THREE.BufferAttribute(col, 3)); blobs.push(g) })
       const crown = inst(mergeGeometries(blobs)!, vc({roughness: 0.55}), n)
-      const fruit = inst(new THREE.SphereGeometry(0.075, 6, 4), keep(new THREE.MeshStandardMaterial({color: ok('#e8751a', '#b9a58a'), roughness: 0.5, emissive: C(ok('#a04a10', '#5a5048')), emissiveIntensity: 0.25})), n * 26)
-      let fk = 0
+      const fruit = inst(new THREE.IcosahedronGeometry(0.075, 0), keep(new THREE.MeshStandardMaterial({color: ok('#e8751a', '#b9a58a'), roughness: 0.5, emissive: C(ok('#a04a10', '#5a5048')), emissiveIntensity: 0.25})), n * 26)
+      fruit.userData.noMirror = true; let fk = 0
       treeZ.forEach((t, i) => { const sc = 0.9 + rnd() * 0.3; put(trunk, i, t.x, 0.17, t.z); put(crown, i, t.x, 2.9 * sc + 0.2, t.z, rnd() * 6, sc, sc * 0.95, sc)
         for (let k = 0; k < 26; k++) { const a = rnd() * 6.28, el = (rnd() - 0.35) * 1.3; put(fruit, fk++, t.x + Math.cos(a) * 1.15 * sc, 2.9 * sc + 0.2 + el, t.z + Math.sin(a) * 1.15 * sc) } })
       trunk.count = crown.count = n; fruit.count = fk; crown.castShadow = !lite
