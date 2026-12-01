@@ -12,7 +12,7 @@
  */
 /** a BRIDGE: a transition between two states of the life (an age, a morning, a gate, the way home), after THE WORKER's own cuts: short, no fact, skippable */
 export type BridgeId = 'age-jump' | 'same-scarf' | 'matchday-morning' | 'dial-to-floodlight' | 'street-to-stand' | 'walk-home-won' | 'walk-home-lost' | 'walk-home-drew' | 'morning-after' | 'shirt-in-street'
-export type FilmId = 'last-shot' | 'the-scarf' | 'first-shirt' | 'with-dad' | 'same-step' | 'their-first' | 'kick-off' | 'the-goal' | 'cold-open' | BridgeId
+export type FilmId = 'last-shot' | 'the-scarf' | 'first-shirt' | 'with-dad' | 'same-step' | 'their-first' | 'kick-off' | 'the-goal' | 'cold-open' | 'first-arrival' | 'on-the-shoulders' | BridgeId
 /** how a shot is taken: from the crane, on a dolly, close, long, a picture on the glass, or the SAME frame as an earlier shot (a match cut) */
 export type FilmLens = 'crane' | 'dolly' | 'close' | 'long' | 'plate' | 'match'
 export type FilmMood = 'neutral' | 'warm' | 'smile' | 'laugh' | 'proud' | 'surprised'
@@ -236,6 +236,47 @@ const COLD_OPEN_FILM: Film = {
 }
 
 /**
+ * THE FIRST ARRIVAL (directors' book, 1.12.2026, every club): the first time he physically reaches the ground for a night,
+ * one continuous take from the road to his father's shoulder and the child's look; the street is given back only once he
+ * has taken in where he stands. Cast and town are the club's own (the father is the street's `dad`). An away night heard
+ * at home never plays it (`arrival.ts`). No fact on the glass: no night, no score.
+ */
+const FIRST_ARRIVAL: Film = {
+  with: 'dad', after: null,
+  shots: [
+    // the road: low behind the two of them, walking up to the noise; the camera keeps coming (one take with the next shot)
+    {dur: 4.2, lens: 'dolly', cue: 'crowd', at: (k, g) => { const p = add(g.H, g.u, mix(-FILM_WALK, -FILM_WALK * 0.3, k)), dad = add(p, g.r, 0.58), f = fwd(g)
+      return {cam: cam(add(add(p, g.u, -3.0), g.r, 0.25), mix(0.95, 1.25, ease(k)), add(p, g.u, 8), mix(1.7, 2.2, k), 42), hero: {...p, face: f, pose: {speed: 1.3, mood: 'smile', lookDown: -0.2}}, other: {...dad, face: f, pose: {speed: 1.3, mood: 'warm', reach: 'shoulder'}}} }},
+    // the shoulder: the same move goes on and rises past his father's shoulder to where a boy on it sees the ground open up
+    {dur: 3.8, lens: 'dolly', caption: 'film.first-arrival.1', at: (k, g) => { const p = add(g.H, g.u, mix(-FILM_WALK * 0.3, 0, ease(k))), dad = add(p, g.r, 0.58), f = fwd(g)
+      return {cam: cam(add(add(p, g.u, mix(-3.0, -0.6, ease(k))), g.r, mix(0.25, 0.5, ease(k))), mix(1.25, 2.05, ease(k)), add(p, g.u, 12), mix(2.2, 3.4, ease(k)), mix(42, 54, k)), hero: {...p, face: f, pose: {speed: k < 0.85 ? 1 : 0, mood: 'surprised', lookDown: -0.5}}, other: {...dad, face: f, pose: {speed: k < 0.85 ? 1 : 0, mood: 'proud', gesture: 'shoulder', reach: 'shoulder'}}} }},
+    // the child's look: close, up at it all, and then at his father; the street is his again after this
+    {dur: 3.6, lens: 'close', caption: 'film.first-arrival.2', at: (k, g) => { const p = g.H, dad = add(p, g.r, 0.58)
+      return {cam: closeCam(g, k, g.tall ? 38 : 32), hero: {...p, face: k < 0.55 ? fwd(g) : face(p, dad), pose: {mood: k < 0.5 ? 'surprised' : 'proud', lookDown: k < 0.55 ? -0.55 : -0.35, joy: 1}}, other: {...dad, face: face(dad, p), pose: {mood: 'warm', lookDown: 0.3, reach: 'shoulder', bend: 0.25}}} }},
+  ],
+}
+
+/**
+ * ON THE SHOULDERS (Hapoel Tel Aviv's opening, the book's 1983): no control, no clock, no score, no button to press. The
+ * picture is a child's on his father's shoulders, from the street to the grass, held low and close at first; when the
+ * crowd rises, the whole frame rises with it. Then a cut to the alley, and the life begins.
+ */
+const ON_THE_SHOULDERS: Film = {
+  with: 'dad', after: null,
+  shots: [
+    // dark and close: the back of his father's head and collar, the breath, a hand round his ankle (the near plane cuts the rest)
+    {dur: 2.6, lens: 'close', at: (k, g) => { const dad = add(g.H, g.u, -0.2)
+      return {cam: {...cam(add(dad, g.u, -0.42), 2.02, add(dad, g.u, 3), mix(1.55, 1.7, k), 30), near: 0.25}, hero: {...add(g.H, g.u, -30), face: fwd(g), pose: {}}, other: {...dad, face: fwd(g), pose: {speed: 0.9, mood: 'warm', reach: 'shoulder'}}} }},
+    // the street to the grass from the shoulders: high, carried, the ground ahead
+    {dur: 5.2, lens: 'dolly', caption: 'film.on-the-shoulders.1', cue: 'crowd', at: (k, g) => { const dad = add(g.H, g.u, mix(-FILM_WALK, 0, k))
+      return {cam: cam(add(dad, g.u, -0.15), 2.15 + Math.sin(k * 18) * 0.03, add(dad, g.u, 10), 1.6, 50), hero: {...add(g.H, g.u, -30), face: fwd(g), pose: {}}, other: {...dad, face: fwd(g), pose: {speed: 1.2, mood: 'warm', reach: 'shoulder'}}} }},
+    // the crowd rises, and the frame rises with it
+    {dur: 3.2, lens: 'dolly', cue: 'swell', at: (k, g) => { const dad = g.H
+      return {cam: cam(add(dad, g.u, -0.15), mix(2.15, 2.75, ease(k)), add(dad, g.u, 10), mix(1.6, 4.2, ease(k)), mix(50, 58, k)), hero: {...add(g.H, g.u, -30), face: fwd(g), pose: {}}, other: {...dad, face: fwd(g), pose: {mood: 'proud', celebrate: k > 0.3, joy: 1}}} }},
+  ],
+}
+
+/**
  * BRIDGES (owner, 30.11.2026: "new transitions must be created, inspired by THE WORKER's, so the story is whole and flows").
  * THE WORKER's law, kept: a bridge is a CUT, not a fact. It says nothing about the match it leads into or out of: a year,
  * an age, a town, a morning. Every shot is under three seconds, taken in the live street by the same camera, skippable
@@ -419,7 +460,7 @@ const LAST_SHOT_FILM: Film = {
   ],
 }
 
-export const FILMS: Readonly<Record<FilmId, Film>> = {...BRIDGES, 'last-shot': LAST_SHOT_FILM, 'the-scarf': THE_SCARF, 'first-shirt': FIRST_SHIRT, 'with-dad': WITH_DAD, 'same-step': SAME_STEP, 'their-first': THEIR_FIRST, 'kick-off': KICK_OFF, 'the-goal': THE_GOAL, 'cold-open': COLD_OPEN_FILM}
+export const FILMS: Readonly<Record<FilmId, Film>> = {...BRIDGES, 'last-shot': LAST_SHOT_FILM, 'the-scarf': THE_SCARF, 'first-shirt': FIRST_SHIRT, 'with-dad': WITH_DAD, 'same-step': SAME_STEP, 'their-first': THEIR_FIRST, 'kick-off': KICK_OFF, 'the-goal': THE_GOAL, 'cold-open': COLD_OPEN_FILM, 'first-arrival': FIRST_ARRIVAL, 'on-the-shoulders': ON_THE_SHOULDERS}
 export const FILM_IDS = Object.keys(FILMS) as FilmId[]
 /** the films that are moments of their own (a chapter's last step); the cold open's picture is not one */
 export const MOMENT_FILMS = FILM_IDS.filter(id => FILMS[id].after !== null) as Exclude<FilmId, BridgeId>[]
