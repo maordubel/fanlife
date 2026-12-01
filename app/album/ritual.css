@@ -199,3 +199,12 @@
 @keyframes rk-deal{from{transform:translateY(60%) rotate(0) scale(.7);opacity:0}}
 @media (min-width:64rem){.rk-haul-card{inline-size:10rem}.rk-haul li{margin-inline:-.3rem}}
 @media (prefers-reduced-motion:reduce){.rk-rays,.rk-pop,.rk-haul li{animation:none!important}.rk-pop{display:none}}
+
+/* an ace turned over (01.12.2026): the room goes dark, a foil burst behind the card, the stamp says ACE */
+.rk-stack[data-ace]{--rk-ace:color-mix(in srgb,var(--mag-orange) 75%,var(--mag-white))}
+.rk-stack[data-ace] .rk-rays{opacity:1;background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--mag-orange) 55%,transparent) 0 8deg,transparent 8deg 20deg);animation:rk-ace-spin 14s linear infinite}
+.rk-stack[data-ace]::before{content:'';position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 50% 40%,transparent 20%,rgb(0 0 0 / .65) 70%);animation:rk-ace-dark .6s ease-out both}
+.rk-stamp[data-ace]{background:var(--mag-ink);color:var(--rk-ace,var(--mag-orange));border-color:var(--mag-orange);font-family:var(--mag-display);letter-spacing:.2em;animation:rk-ace-stamp .5s .6s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes rk-ace-spin{to{transform:rotate(1turn)}}
+@keyframes rk-ace-dark{from{opacity:0}}
+@keyframes rk-ace-stamp{from{transform:scale(2.4) rotate(-12deg);opacity:0}}

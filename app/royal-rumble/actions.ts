@@ -13,6 +13,7 @@ import { cleanChapters, livedRumbleWindow } from '@/lib/life/livedPool'
 import { parseSelection } from '@/lib/game/royal-rumble-public'
 import { resolvePlayerId } from '@/lib/archive/player-master'
 import { recommend, type NextAction, type ResultContext } from '@/lib/results/context'
+import { rumbleResult } from '@/lib/album/award'
 
 /**
  * Resolve a locked Royal Rumble five on the server.
@@ -30,7 +31,10 @@ export async function submitRoyalRumble(
   if (!picks) return null
   // `window` is THE WORKER LIFE's pack: the same match, over the men of the life's years only
   const cut = window && typeof window.before === 'number' && Number.isFinite(window.before) ? { before: Math.round(window.before) } : undefined
-  return playRoyalRumble(seed, picks, cut)
+  const result = playRoyalRumble(seed, picks, cut)
+  // THE ALBUM (01.12.2026): the result decided here joins the fan's run; every fifth win in a row pays a club envelope (once a week)
+  if (result) await rumbleResult(`s:${(seed >>> 0).toString(16)}`, result.winner === 'us')
+  return result
 }
 
 /**
@@ -74,5 +78,7 @@ export async function submitLivedRumble(seed: number, selection: RoyalRumbleSele
   const picks = parseSelection(selection)
   const window = livedRumbleWindow(cleanChapters(chapters))
   if (!picks || !window || !Number.isFinite(seed)) return null
-  return playRoyalRumble(seed >>> 0, picks, window)
+  const result = playRoyalRumble(seed >>> 0, picks, window)
+  if (result) await rumbleResult(`l:${(seed >>> 0).toString(16)}`, result.winner === 'us')
+  return result
 }

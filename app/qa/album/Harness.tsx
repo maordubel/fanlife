@@ -1,10 +1,10 @@
 'use client'
 import {useMemo,useRef} from 'react'
 import {AlbumApp,type AlbumActions,type Drawn} from '@/components/album/AlbumApp'
-import type {CatalogRow,CopyRow,Me,Pressed,Variant,WingInfo} from '@/lib/album/view'
+import type {AceRow,CatalogRow,CopyRow,Hall,Me,Pressed,Standing,Variant,WingInfo} from '@/lib/album/view'
 
 /** an in-memory album that answers like the database: 2 distinct stickers a day, pity on the 5th, picks, 5-for-1 */
-export function AlbumHarness({view,wings,catalog,eras,kits,pressed}:{view:string;wings:WingInfo[];catalog:CatalogRow[];eras:Record<string,string>;kits:Record<string,string>;pressed:Record<string,Pressed>}){
+export function AlbumHarness({view,wings,catalog,eras,kits,pressed,aces}:{view:string;wings:WingInfo[];catalog:CatalogRow[];eras:Record<string,string>;kits:Record<string,string>;pressed:Record<string,Pressed>;aces:AceRow[]}){
  const wing=wings.find(w=>w.id==='panathinaikos')?.id??wings[0]!.id
  const st=useRef({book:view==='new'||view==='out'?null as Me['book']:{wing,cover:{name:'Nikos'},picks:1,weekDays:3,claimedToday:view==='envelope'?false:false,envelopes:9,since:'2026-11-01T10:00:00Z'},
   copies:new Map<string,CopyRow>(),seq:0,offers:[] as {id:string;give:string;want:string;since:string}[]})
@@ -24,6 +24,7 @@ export function AlbumHarness({view,wings,catalog,eras,kits,pressed}:{view:string
   pick:(id)=>{const b=st.current.book!;if(b.picks<1)return Promise.resolve({ok:false as const,error:'No pick.'});b.picks--;st.current.copies.set(id,[id,1,false,'base']);return ok({})},
   trade:(give,want)=>{for(const g of give){const c=st.current.copies.get(g)!;st.current.copies.set(g,[g,c[1]-1,c[2],c[3]])}st.current.copies.set(want,[want,1,false,'base']);return ok({})},
   refresh:()=>ok(me()),signIn:()=>{},
+  cross:(id,on)=>{const c=st.current.copies.get(id);if(!c||!c[2])return Promise.resolve({ok:false as const,error:'Stick him in first.'});st.current.copies.set(id,[c[0],c[1],c[2],c[3],on]);return ok({})},
   // a sample board (labelled sample in the QA screen): two collectors' offers built from this catalogue
   swaps:()=>{const ids=catalog.map(r=>r[0]),mine=[...st.current.copies.values()].filter(c=>c[1]>1).map(c=>c[0]),miss=ids.filter(id=>!st.current.copies.has(id))
    return ok({mine:st.current.offers,board:[{id:'00000000-0000-4000-8000-0000000000a1',give:miss[3]!,want:mine[0]??ids[0]!,since:'2026-11-18T09:00:00Z',who:'Collector #'+'40675',fits:!!mine[0]},{id:'00000000-0000-4000-8000-0000000000a2',give:miss[40]!,want:ids[200]!,since:'2026-11-18T08:00:00Z',who:'Collector #'+'08812',fits:false}],done:[]})},
@@ -32,6 +33,12 @@ export function AlbumHarness({view,wings,catalog,eras,kits,pressed}:{view:string
   swapAccept:()=>ok({}),
   redeem:(c)=>c==='WRONG'?Promise.resolve({ok:false as const,error:'That code is not valid (or not any more).'}):ok({packets:1})}
  const initial=view==='out'?null:me()
+ // ?view=ace — a reward envelope from a Legends Manager title, with an ace of the club as its last card (01.12.2026)
+ if(view==='ace'&&initial?.book){const a=aces.find(x=>x.club===wing)!,two=catalog.filter(r=>r[1]===wing).slice(30,32).map(r=>r[0]);st.current.copies.set(a.id,[a.id,1,true,'gold'])
+  initial.copies=[...st.current.copies.values()];initial.waiting=[{id:'00000000-0000-4000-8000-0000000000ac',kind:'reward',why:'manager_title',stickers:[...two,a.id],variants:['base','base','gold'],fresh:[true,true,true]}]}
+ // a sample race and record, labelled as fixtures by this harness (no live database here)
+ const standing:Standing={stuck:10,thisWeek:7,bestWeek:9,collectors:41,ahead:72,firsts:[{club:wing,page:1,place:3}],race:[{club:'celtic',stuck:118},{club:wing,stuck:96},{club:'hapoel-tel-aviv',stuck:88},{club:'olympiacos',stuck:51},{club:'aek-athens',stuck:12}],awards:[{reason:'manager_title',at:'2026-11-30T10:00:00Z'}]}
+ const hall:Hall={aces:Object.fromEntries(aces.map((a,i)=>[a.id,i%5===0?0:(i*7)%31])),firsts:[]}
  if(view==='envelope'&&initial?.book)initial.waiting=[{id:'00000000-0000-4000-8000-000000000001',kind:'daily',...(()=>{const d=draw();return {stickers:d.stickers,variants:d.variants,fresh:d.fresh}})()}]
- return <AlbumApp wings={wings} catalog={catalog} eras={eras} kits={kits} pressed={pressed} me={initial} signedIn={view!=='out'} profiles actions={actions}/>
+ return <AlbumApp wings={wings} catalog={catalog} eras={eras} kits={kits} pressed={pressed} aces={aces} standing={view==='out'||view==='new'?null:standing} hall={hall} me={initial} signedIn={view!=='out'} profiles actions={actions}/>
 }

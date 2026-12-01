@@ -1,4 +1,5 @@
 import 'server-only'
+import {albumAward} from '@/lib/album/award'
 import {cookies} from 'next/headers'
 import {dealMode,reviewMissed,categoryOf,type Blocker,type Bank} from '@/lib/clubs/trivia-deck'
 import {factsOf,resolveHint,type HintPlan} from '@/lib/clubs/trivia-bank'
@@ -151,6 +152,8 @@ async function answerTriviaRun(slug:string,version:string,run:string,index:numbe
  const r=settleQuestion(l,index,Date.now(),{correct:graded.correct,difficulty:graded.difficulty},timeout)
  if(!r.ok)return r
  if(!r.duplicate)write(r.ledger)
+ // THE ALBUM (01.12.2026): a run with every answer right, graded here, pays an envelope (once a day; the run key keeps a retry from paying twice)
+ if(!r.duplicate&&isOver(r.ledger)&&perfectRun(r.ledger))await albumAward('trivia_perfect',r.ledger.run,r.ledger.club)
  return {ok:true,duplicate:r.duplicate,timeout:r.timeout,correct:r.correct,hinted:r.hinted,gained:r.gained,combo:r.combo,multiplier:r.multiplier,left:r.left,session:r.session,over:isOver(r.ledger),
   verdict:{correct:r.correct,correctAnswers:graded.correctAnswers,hits:graded.hits,explanation:graded.explanation,difficulty:graded.difficulty,source:original.source}}
 }
@@ -182,4 +185,9 @@ async function reviewMissedQuestions(slug:string,version:string,ids:string[]):Pr
 }
 
 return {startTriviaRun,resumeTriviaRun,openTriviaQuestion,answerTriviaRun,hintTriviaRun,reviewMissedQuestions}
+}
+
+/** every question asked and answered right, no hint, not practice — the only run THE ALBUM pays for */
+function perfectRun(l:{practice:boolean;ids:string[];e:{st:number;h:number}[]}):boolean{
+ return !l.practice&&l.ids.length>0&&l.e.length===l.ids.length&&l.e.every(e=>e.st===1&&e.h===0)
 }

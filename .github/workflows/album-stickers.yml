@@ -34,6 +34,8 @@ jobs:
         env: {ALBUM_LBF: '${{ runner.temp }}/lbf.yaml', ALBUM_GFPGAN: '${{ runner.temp }}/gfpgan.onnx', ALBUM_IDS: '${{ inputs.ids }}${{ env.PICK_IDS }}'}
         # the shirt for every man (scripts/album/card-kits.ts) is read by cards.py when a face is dressed
         run: python scripts/album/stickers.py ${{ inputs.club && format('--club {0}', inputs.club) || '' }} ${{ (inputs.redo == 'true' || github.event_name == 'push') && '--redo' || '' }} ${ALBUM_IDS:+--ids "$ALBUM_IDS"}
+      - name: Stamp each sticker with its file's hash (the cache key follows the picture)
+        run: python scripts/album/stamp-revs.py
       - uses: peter-evans/create-pull-request@v6
         with:
           branch: album/stickers-auto
