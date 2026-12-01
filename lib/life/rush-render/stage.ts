@@ -45,7 +45,7 @@ import {lookFor, ROLE_OF} from '@/lib/life/hood/looks'
 import {decadeOf as decadeOfYear} from './era'
 import {dressCrowd} from './look/crowd'
 import {dressFlow, type FlowDress} from './look/flowStreet'
-import {castFor, createTroupe, humanPoint, isSkinned, type Troupe} from './human/human'
+import {castFor, createTroupe, humanOf, humanPoint, isSkinned, type Troupe} from './human/human'
 import {heroBody} from './human/age'
 export {heroBody}
 import {charNow, type CastId} from './human/kit'
@@ -105,6 +105,10 @@ export type Stage = {
   stats(): StageStats
   /** the QA stand only: what is in the street, heaviest first (triangles after instancing) */
   profile(byCalls?: boolean): {name: string; tris: number; n: number; skinned: boolean}[]
+  /** the QA stand only: hold the lens on one person's face or body (`who`: hero, a named id, or `street` = the nearest
+   *  street person), `yaw` degrees round from his front, `dist` metres, `at` 'face' | 'body'; null gives the lens back.
+   *  Returns what it is looking at (cast id, rank, skinned) or null. */
+  portrait(p: {who: string; yaw?: number; dist?: number; at?: 'face' | 'body'; fov?: number} | null): {cast: string; rank: number; skinned: boolean; height: number; scale: number; m: Record<string, number> | null; mats: Record<string, {e: string; ei: number; c: string; r: number}>; aim: Record<string, unknown> | null; pts: Record<string, number[] | number | null> | null} | null
   dispose(): void
 }
 export type StageStats = {calls: number; triangles: number; ms: number; fps: number; scale: number; mirror: number; textures: number; geometries: number; /** the road is dry: no mirror pass */ dry?: boolean; wet?: number}
@@ -1074,6 +1078,34 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   const talkLight = new THREE.PointLight('#ffc79a', 0, 6, 1.8); if (level.hood) scene.add(talkLight)
   const eyeH = () => child ? 1.2 : 1.62
 
+  // QA stand only: the lens held on one person (`portrait`)
+  let portraitQA: {who: string; yaw?: number; dist?: number; at?: 'face' | 'body'; fov?: number} | null = null
+  const portraitFig = (who: string): THREE.Object3D | null => {
+    if (who === 'hero') return hero
+    const n = named.get(who); if (n) return n
+    if (!troupe || !who.startsWith('street')) return null
+    const k = +(who.split(':')[1] ?? 0), list = troupe.roots().filter(r => { const h = humanOf(r); return !!h && (h.o.rank ?? 2) === 2 && r.parent && r.visible })
+    list.sort((a, b) => a.position.distanceTo(hero.position) - b.position.distanceTo(hero.position))
+    return list[k] ?? null
+  }
+  const pqv = new THREE.Vector3()
+  let lastAim: Record<string, unknown> | null = null, portraitNear = 0.03
+  const aimPortrait = (p: NonNullable<typeof portraitQA>) => {
+    const f = portraitFig(p.who); if (!f) return
+    f.updateWorldMatrix(true, true)
+    const h = humanOf(f), face = p.at !== 'body'
+    const head = humanPoint(f, 'eyes', pqv) ? pqv.clone() : f.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0, (h?.o.height ?? 1.7) * 0.92, 0))
+    const base = f.getWorldPosition(new THREE.Vector3()), tall = head.y - base.y
+    const look = face ? head : base.clone().add(new THREE.Vector3(0, tall * 0.55, 0))
+    const yaw = f.getWorldQuaternion(new THREE.Quaternion()), fwd = new THREE.Vector3(0, 0, 1).applyQuaternion(yaw); fwd.y = 0; fwd.normalize()
+    fwd.applyAxisAngle(new THREE.Vector3(0, 1, 0), THREE.MathUtils.degToRad(p.yaw ?? 0))
+    const d = p.dist ?? (face ? 0.9 : tall * 1.9)
+    cam.position.copy(look).addScaledVector(fwd, d); cam.position.y = look.y + (face ? 0.02 : tall * 0.08)
+    cam.fov = p.fov ?? 35; cam.lookAt(look)
+    // whatever stands between the lens and him (a post, a door frame) is in front of the near plane
+    portraitNear = Math.max(0.03, d - (face ? 0.3 : 0.6))
+    lastAim = {cam: cam.position.toArray().map(v => +v.toFixed(2)), look: look.toArray().map(v => +v.toFixed(2)), base: base.toArray().map(v => +v.toFixed(2)), vis: f.visible && !lensHidden(f), skinned: !!h?.model && !!h.skinned}
+  }
   function render(sim: Sim, view: View, dtReal: number) {
     // the conversation's own clock: a new line starts it again; the scarf going on is held a little longer than life
     const vt = view.hood?.talk ?? null
@@ -1694,10 +1726,11 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
       grade.uniforms.uWarm!.value = warm; grade.uniforms.uFocus!.value = Math.max(talkK * 0.75, beatK)
       if (bloom) bloom.strength = (day?.bloomBase ?? bloomBase) + beatK * 0.4 + talkK * 0.08
     }
+    if (portraitQA) aimPortrait(portraitQA)
     // over his shoulder in the street, whatever stands within arm's reach of the lens (a post, a bike, an awning's edge) is not in the picture
-    { const near = level.hood && view.film ? view.film.cam.near ?? 0.05 : level.hood && view.cam === 'chase' && !view.hood?.talk && homeRoom === null && !view.brief ? 1.6 : 0.05; if (cam.near !== near) cam.near = near }
+    { const near = portraitQA ? portraitNear : level.hood && view.film ? view.film.cam.near ?? 0.05 : level.hood && view.cam === 'chase' && !view.hood?.talk && homeRoom === null && !view.brief ? 1.6 : 0.05; if (cam.near !== near) cam.near = near }
     cam.updateProjectionMatrix()
-    troupe?.update(cam.position, talkDir ? talkFace?.fig ?? null : null, {reach: lensReach(cam.near), minRank: view.film ? 2 : 1})
+    troupe?.update(cam.position, talkDir ? talkFace?.fig ?? null : null, portraitQA ? undefined : {reach: lensReach(cam.near), minRank: view.film ? 2 : 1})
     speedFx += (((sim.sprinting || (heroCar && sim.speed > 20)) ? 1 : sp > 4 ? 0.35 : 0) * (reduced ? 0 : 1) - speedFx) * Math.min(dt * 4, 1)
     heart += ((tired && !view.ending ? 1 : 0) - heart) * Math.min(dt * 3, 1)
     flash = Math.max(0, flash - dt * 2.4)
@@ -1806,5 +1839,18 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     })
     return [...rows.values()].sort((a, b) => byCalls ? b.n - a.n : b.tris - a.tris).slice(0, byCalls ? 400 : 40).map(r => ({...r, tris: Math.round(r.tris)}))
   }
-  return {render, resize, viewYaw, project, captionAt, setAge, setGone, setClock, setBoards: (urls, crest) => bills?.show(urls, crest), setStickers: (list, wing) => { faces = list; faceWing = wing ?? null; faceT = 1 }, shirt: () => shirtDrawn, stickerFaces: () => stickerIx.map(i => (pickups[i]!.item.userData.face as string | null | undefined) ?? null), bills: () => bills?.probe() ?? null, street: () => hoodDress ? {shutter: hoodDress.shut, bodies: lifeDress?.bodies() ?? {}} : null, stats, profile, dispose}
+  return {render, resize, viewYaw, project, captionAt, setAge, setGone, setClock, setBoards: (urls, crest) => bills?.show(urls, crest), setStickers: (list, wing) => { faces = list; faceWing = wing ?? null; faceT = 1 }, shirt: () => shirtDrawn, stickerFaces: () => stickerIx.map(i => (pickups[i]!.item.userData.face as string | null | undefined) ?? null), bills: () => bills?.probe() ?? null, street: () => hoodDress ? {shutter: hoodDress.shut, bodies: lifeDress?.bodies() ?? {}} : null, stats, profile, portrait: p => { portraitQA = p; const f = p ? portraitFig(p.who) : null, h = humanOf(f); f?.updateWorldMatrix(true, true); if (!h) return null
+    // the face in numbers, from the posed, skinned geometry in the world (metres): skull top (Head mesh), eye line and one
+    // eyeball (Eyes mesh), hair top, feet; head height = 2 × (skull top − eye line) (the eyes sit half way down a head)
+    const wbox = (name: string) => { const o = h.model?.getObjectByName(name); if (!o) return null; const bx = new THREE.Box3(); o.updateWorldMatrix(true, true); o.traverse(n => { const sm = n as THREE.SkinnedMesh; if (!sm.isMesh) return; if (sm.isSkinnedMesh) { sm.computeBoundingBox(); bx.union(sm.boundingBox!.clone().applyMatrix4(sm.matrixWorld)) } else { sm.geometry.computeBoundingBox(); bx.union(sm.geometry.boundingBox!.clone().applyMatrix4(sm.matrixWorld)) } }); return bx.isEmpty() ? null : bx }
+    let m: Record<string, number> | null = null
+    if (h.model) { const hd = wbox('Head'), ey = wbox('Eyes'), hr = wbox('Hair'), foot = f!.getWorldPosition(new THREE.Vector3()).y
+      if (hd && ey) { const eyeLine = (ey.min.y + ey.max.y) / 2, skull = hd.max.y, headH = 2 * (skull - eyeLine), H = Math.max(skull, hr?.max.y ?? 0) - foot
+        const eyeD = Math.min(ey.max.y - ey.min.y, (ey.max.z - ey.min.z) * 1.0), span = Math.max(ey.max.x - ey.min.x, ey.max.z - ey.min.z)
+        m = {H: +H.toFixed(3), headH: +headH.toFixed(3), headsTall: +(H / headH).toFixed(2), headFrac: +(headH / H).toFixed(3), eyeD: +eyeD.toFixed(4), eyeFrac: +(eyeD / headH).toFixed(3), eyeSpanFrac: +(span / headH).toFixed(3), hairOver: +(((hr?.max.y ?? skull) - skull) / headH).toFixed(3)} } }
+    const mats: Record<string, {e: string; ei: number; c: string; r: number}> = {}
+    h.model?.traverse(n => { const mm = (n as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined; if (mm && (n as THREE.Mesh).isMesh && !Array.isArray(mm) && !mats[mm.name]) mats[mm.name] = {e: mm.emissive?.getHexString() ?? '', ei: mm.emissiveIntensity ?? 0, c: mm.color?.getHexString() ?? '', r: mm.roughness} })
+    const at = (bn: string) => { const b = h.b[bn]; if (!b) return null; const w = b.getWorldPosition(new THREE.Vector3()); return f!.worldToLocal(w).toArray().map(v => +v.toFixed(4)) }
+    const pts = h.model ? {handR: at('hand_r'), handL: at('hand_l'), head: at('head'), chest: at('spine_03'), idxR: at('index_03_r'), t: performance.now()} : null
+    return {cast: String(h.asset?.id ?? h.cast), rank: h.o.rank ?? 2, skinned: !!h.model && h.skinned, height: h.o.height, scale: h.scale, m, mats, aim: lastAim, pts} }, dispose}
 }

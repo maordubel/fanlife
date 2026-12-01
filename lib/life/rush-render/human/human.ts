@@ -299,7 +299,7 @@ export function createTroupe(x: {max: number; lite: boolean}): Troupe {
       order.forEach((h, i) => {
         // nobody walks through the lens: a head within reach of it is not in the picture (lens.ts)
         if (lens) { const cut = h.dist < 1e8 && (h.o.rank ?? 2) >= lens.minRank && h.root !== speaker && (h.root.getWorldPosition(v1), inLens(eye, v1.x, v1.y, v1.z, h.o.height, lens.reach))
-          if (cut || lensHidden(h.root)) lensHide(h.root, cut) }
+          if (cut || lensHidden(h.root)) lensHide(h.root, cut) } else if (lensHidden(h.root)) lensHide(h.root, false)
         // a face's small parts are a pixel or two past FINE metres: each was a draw call of its own, for every person
         if (h.dist < 1e8) { h.root.getWorldPosition(v1); const far = (h.o.rank ?? 2) > 0 && v1.distanceTo(eye) > FINE
           if (far !== h.far) { h.far = far; for (const f of h.fine) f.layers.mask = far ? 2 : 1 } }
