@@ -1,18 +1,10 @@
 {
   "aces": {
-    "title": "Aces",
-    "lede": "The legends of {club}. Never in a packet, never for sale, never swapped — only won.",
-    "held": "Yours · on this page for good",
+    "held": "Yours for good",
     "locked": "Not yet won",
     "holders0": "Nobody holds him yet",
     "holders1": "1 collector holds him",
     "holdersN": "{n} collectors hold him",
-    "howTitle": "How an ace is won",
-    "how": [
-      "Finish the whole {club} wing",
-      "Win a title in Legends Manager",
-      "Every ace you win is one you still miss"
-    ],
     "stamp": "Ace",
     "reveal": "An ace — straight onto your Aces page",
     "kept": "On your Aces page"
@@ -71,5 +63,12 @@
     "title": "Page {page} opens on {date}",
     "lede": "{n} new {club} stickers join the album that day — every collector can find them in the packets.",
     "pill": "Page {page}, opens {date}"
+  },
+  "cross": {
+    "do": "Cross him out",
+    "undo": "Rub it out",
+    "done": "Crossed out. Only in your album — rub it out any time.",
+    "undone": "Rubbed out. He is back.",
+    "label": "Crossed out"
   }
 }

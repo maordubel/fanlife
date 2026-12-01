@@ -14,9 +14,11 @@ const aceRows: AceRow[] = [{ id: 'club-a:101', club: 'club-a', slot: 101, base: 
 
 describe('aces in the view', () => {
   const w = wingView(info, catalog, [['club-a:1', 3, true, 'base'], ['club-a:2', 1, false, 'base'], ['club-a:101', 1, true, 'gold']], { 'club-a:2': face }, {}, {}, aceRows)
-  it('an ace is on the Aces page, never on a numbered page or in the wing total', () => {
+  it('an ace is a card IN the album, on the page of his own years — never counted in the page or the wing total', () => {
     expect(w.total).toBe(3)
-    expect(w.pages.flatMap((p) => p.slots).some((s) => s.ace)).toBe(false)
+    expect(w.pages[0]!.slots.map((s) => s.id)).toEqual(['club-a:1', 'club-a:2', 'club-a:101'])
+    expect(w.pages[1]!.slots.map((s) => s.id)).toEqual(['club-a:3', 'club-a:102'])
+    expect(w.pages.map((p) => p.size)).toEqual([2, 1])
     expect(w.aces.map((a) => a.id)).toEqual(['club-a:101', 'club-a:102'])
   })
   it('a won ace is held and stuck, gold, and wears the face pressed for his regular sticker', () => {
@@ -30,7 +32,7 @@ describe('aces in the view', () => {
     expect(isAce('club-a:36')).toBe(false)
   })
   it('the filter lights the right slots and dims the rest', () => {
-    const s = w.pages.flatMap((p) => p.slots)
+    const s = w.pages.flatMap((p) => p.slots).filter((x) => !x.ace)
     expect(s.filter((x) => lit(x, 'missing')).map((x) => x.id)).toEqual(['club-a:3'])
     expect(s.filter((x) => lit(x, 'hand')).map((x) => x.id)).toEqual(['club-a:2'])
     expect(s.filter((x) => lit(x, 'spares')).map((x) => x.id)).toEqual(['club-a:1'])

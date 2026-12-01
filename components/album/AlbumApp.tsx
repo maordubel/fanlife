@@ -8,7 +8,8 @@ import {Ritual} from './ritual/Ritual'
 import {StickScene} from './ritual/StickScene'
 import {Cover} from './ritual/Cover'
 import {Swaps,type SwapActions} from './Swaps'
-import {AcesShelf,AceFace} from './Aces'
+import {AceFace,holders} from './Aces'
+import {CrossOut} from './CrossOut'
 import {Race} from './Race'
 import copy from '@/messages/en.album.json'
 import nextPlan from '@/content/manual/album-next.json'
@@ -27,7 +28,7 @@ export type {Drawn}
 export type AlbumActions=SwapActions&{redeem:(code:string)=>Promise<R<{packets:number}>>;
  start:(wing:string,name:string)=>Promise<R<Me>>;wing:(wing:string)=>Promise<R<unknown>>;daily:()=>Promise<R<Drawn>>
  opened:(id:string)=>Promise<R<unknown>>;stick:(id:string)=>Promise<R<unknown>>;pick:(id:string)=>Promise<R<unknown>>
- trade:(give:string[],want:string)=>Promise<R<unknown>>;refresh:()=>Promise<R<Me>>;signIn:()=>void
+ trade:(give:string[],want:string)=>Promise<R<unknown>>;refresh:()=>Promise<R<Me>>;signIn:()=>void;cross:(id:string,on:boolean)=>Promise<R<unknown>>
 }
 export type AlbumProps={wings:WingInfo[];catalog:CatalogRow[];eras:Record<string,string>;kits:Record<string,string>;pressed:Record<string,Pressed>;me:Me|null;signedIn:boolean;profiles:boolean;actions:AlbumActions;error?:string|null;aces?:AceRow[];standing?:Standing|null;hall?:Hall|null}
 /** what a stick answered (worker_album_stick, 01.12.2026): a page or a whole club made, each with its award */
@@ -51,11 +52,20 @@ function NextIn(){
  return <b className="tabular-nums">{t||'a few hours'}</b>
 }
 
-function SlotView({s,w,i,act}:{s:Slot;w:WingInfo;i:number;act:{stick:(s:Slot)=>void;pick:((s:Slot)=>void)|null;trade:((s:Slot)=>void)|null;open:(s:Slot)=>void;busy:boolean;filter?:Filter}}){
+function SlotView({s,w,i,act}:{s:Slot;w:WingInfo;i:number;act:{stick:(s:Slot)=>void;pick:((s:Slot)=>void)|null;trade:((s:Slot)=>void)|null;open:(s:Slot)=>void;busy:boolean;filter?:Filter;hall?:Hall|null;justCrossed?:string|null}}){
+ // an ace is a card in the album (owner, 01.12.2026): a gold frame on his own page — held, or locked with the count of who holds him
+ if(s.ace)return <li className="alb-slot alb-slot-ace" data-state={s.have?'stuck':'empty'} data-dim={act.filter&&!lit(s,act.filter)||undefined}>
+  <div className="alb-frame alb-frame-ace">
+   {s.have?<button type="button" className="alb-stuck alb-ace-btn" onClick={()=>act.open(s)} aria-label={`${s.name}, ${s.code}`}><AceFace s={s} w={w}/></button>
+    :<span className="alb-ace-lock" aria-hidden="true"><span className="alb-ace-lock-foil"/><span className="alb-ace-lock-q">{copy.aces.stamp}</span></span>}
+  </div>
+  <p className="alb-cap"><span className="tabular-nums">{s.code}</span> <b dir="auto">{s.name}</b></p>
+  <p className="alb-ace-meta">{s.have?copy.aces.held:copy.aces.locked}{holders(act.hall?.aces[s.id])&&<> · {holders(act.hall?.aces[s.id])}</>}</p>
+ </li>
  return <li className="alb-slot" data-state={s.stuck?'stuck':s.have?'held':'empty'} data-dim={act.filter&&!lit(s,act.filter)||undefined}>
   <div className="alb-frame">
    <span className="alb-frame-no" aria-hidden="true">{String(s.slot).padStart(2,'0')}</span>
-   {s.stuck?<button type="button" className="alb-stuck" style={{['--tilt' as string]:`${TILT[i%TILT.length]}deg`}} onClick={()=>act.open(s)} aria-label={`${s.name}, ${s.code}`}><StickerFace s={s} w={w} variant={s.best}/></button>
+   {s.stuck?<button type="button" className="alb-stuck" style={{['--tilt' as string]:`${TILT[i%TILT.length]}deg`}} onClick={()=>act.open(s)} aria-label={s.crossed?`${s.name}, ${s.code} — ${copy.cross.label}`:`${s.name}, ${s.code}`}><span className="alb-xwrap"><StickerFace s={s} w={w} variant={s.best}/>{s.crossed&&<CrossOut draw={act.justCrossed===s.id}/>}</span></button>
     :s.have?<button type="button" className="alb-peel min-h-tap" disabled={act.busy} onClick={()=>act.stick(s)} aria-label={`Stick ${s.name} in`}>
       {/* eslint-disable-next-line @next/next/no-img-element -- the held sticker peeks out of its backing */}
       {s.image&&<img className="alb-peel-ghost" src={s.image} alt="" loading="lazy" decoding="async"/>}
@@ -69,15 +79,15 @@ function SlotView({s,w,i,act}:{s:Slot;w:WingInfo;i:number;act:{stick:(s:Slot)=>v
 
 function PageView({p,w,act,side}:{p:Wing['pages'][number];w:WingInfo;act:Parameters<typeof SlotView>[0]['act'];side?:'left'|'right'}){
  return <section className="alb-page" data-side={side} aria-label={`Page ${p.no}: ${p.era}`}>
-  <header className="alb-page-head"><span className="alb-k">Page {p.no}</span><h3>{p.era}</h3><span className="alb-page-done tabular-nums">{p.done}/{p.slots.length}</span><span className="alb-page-bar" aria-hidden="true" style={{['--p' as string]:String(p.slots.length?p.done/p.slots.length:0)}}/></header>
+  <header className="alb-page-head"><span className="alb-k">Page {p.no}</span><h3>{p.era}</h3><span className="alb-page-done tabular-nums">{p.done}/{p.size}</span><span className="alb-page-bar" aria-hidden="true" style={{['--p' as string]:String(p.size?p.done/p.size:0)}}/></header>
   <ol className="alb-grid">{p.slots.map((s,i)=><SlotView key={s.id} s={s} w={w} i={i} act={act}/>)}</ol>
-  {p.slots.length>0&&p.done===p.slots.length&&<p className="alb-page-stamp" aria-label="Page complete"><b>Page</b>complete</p>}
+  {p.size>0&&p.done===p.size&&<p className="alb-page-stamp" aria-label="Page complete"><b>Page</b>complete</p>}
   <p className="alb-folio tabular-nums" aria-hidden="true">— {p.no+1} —</p>
  </section>
 }
 
 export function AlbumApp({wings,catalog,eras,kits,pressed,me:initial,signedIn,profiles,actions,error:initialError=null,aces=[],standing=null,hall=null}:AlbumProps){
- const [filter,setFilter]=useState<Filter>('all')
+ const [filter,setFilter]=useState<Filter>('all'),[justCrossed,setJustCrossed]=useState<string|null>(null)
  const [me,setMe]=useState<Me|null>(initial),[err,setErr]=useState<string|null>(initialError),[note,setNote]=useState<string|null>(null),[busy,setBusy]=useState(false)
  const [draw,setDraw]=useState<Drawn|null>(null),[page,setPage]=useState(0),[viewWing,setViewWing]=useState<string|null>(initial?.book?.wing??null),[detail,setDetail]=useState<Slot|null>(null),[back,setBack]=useState(false)
  const [pickWing,setPickWing]=useState<string>(wings[0]?.id??''),[coverName,setCoverName]=useState('')
@@ -96,7 +106,7 @@ export function AlbumApp({wings,catalog,eras,kits,pressed,me:initial,signedIn,pr
  useEffect(()=>{const m=window.matchMedia('(min-width: 64rem)'),f=()=>setStep(m.matches?2:1);f();m.addEventListener('change',f);return()=>m.removeEventListener('change',f)},[])
  const byId=useMemo(()=>new Map(wings.map(w=>[w.id,w])),[wings])
  const views=useMemo(()=>wings.map(w=>wingView(w,catalog,me?.copies??[],pressed,eras,kits,aces)),[wings,catalog,me,pressed,eras,kits,aces])
- const allSlots=useMemo(()=>new Map([...views.flatMap(v=>v.pages.flatMap(p=>p.slots)),...views.flatMap(v=>v.aces)].map(s=>[s.id,s])),[views])
+ const allSlots=useMemo(()=>new Map([...views.flatMap(v=>v.pages.flatMap(p=>p.slots))].map(s=>[s.id,s])),[views])
  const wing=views.find(v=>v.info.id===(viewWing??me?.book?.wing))??views[0]
  const pageOf=(id:string)=>views.flatMap(v=>v.pages).find(p=>p.slots.some(x=>x.id===id))
  const reload=async()=>{const r=await actions.refresh();if(r.ok)setMe(r.data)}
@@ -123,7 +133,7 @@ export function AlbumApp({wings,catalog,eras,kits,pressed,me:initial,signedIn,pr
  </main>
 
  const book=me.book,waiting=me.waiting??[],claimed=!!book.claimedToday
- const act={busy,filter,open:(s:Slot)=>setDetail(s),
+ const act={busy,filter,hall,justCrossed,open:(s:Slot)=>setDetail(s),
   stick:(s:Slot)=>setStickOne(s),
   pick:book.picks>0?(s:Slot)=>void run(()=>actions.pick(s.id),`${s.name} — picked. Stick him in.`):null,
   trade:wing&&spareFive(views)?(s:Slot)=>{const five=spareFive(views);if(five)void run(()=>actions.trade(five,s.id),`Five spares for ${s.name}. Stick him in.`)}:null}
@@ -221,7 +231,6 @@ export function AlbumApp({wings,catalog,eras,kits,pressed,me:initial,signedIn,pr
    <p>{say(copy.next.lede,{n:next.stickers,club:wing.info.name})}</p>
    <ol className="alb-next-frames" aria-hidden="true">{Array.from({length:Math.min(6,next.stickers)},(_,k)=><li key={k}><span>{String(k+1).padStart(2,'0')}</span></li>)}</ol>
   </section>}
-  {!showSwaps&&wing&&!covered&&<AcesShelf aces={wing.aces} w={wing.info} hall={hall} open={s=>setDetail(s)}/>}
   <details className="alb-rules"><summary className="min-h-tap">How collecting works</summary><ul>
    <li><b>One envelope a day</b> — two stickers from the whole album.</li>
    <li><b>Never stuck for long</b> — every fifth envelope brings a sticker you still miss.</li>
@@ -235,12 +244,15 @@ export function AlbumApp({wings,catalog,eras,kits,pressed,me:initial,signedIn,pr
     onStick={async()=>{const r=await actions.stick(stickOne.id);if(!r.ok)setErr(r.error);else stuckMade.current=madeNote(r.data);return r.ok}}
     onDone={ok=>{setStickOne(null);if(ok){setNote(stuckMade.current??`${stickOne.name} is in your album.`);stuckMade.current=null;void reload()}}}/></div></Overlay>}
   {detail&&wing&&<Overlay label={detail.name}><div className="alb-table alb-detail">
-   <div className="alb-flip" data-back={back||undefined}>{back?<StickerBack s={detail} w={byId.get(detail.id.split(':')[0]!)!} profiles={profiles}/>:detail.ace?<AceFace s={detail} w={byId.get(detail.id.split(':')[0]!)!} big/>:<StickerFace s={detail} w={byId.get(detail.id.split(':')[0]!)!} variant={detail.best} big/>}</div>
+   <div className="alb-flip" data-back={back||undefined}>{back?<StickerBack s={detail} w={byId.get(detail.id.split(':')[0]!)!} profiles={profiles}/>:detail.ace?<AceFace s={detail} w={byId.get(detail.id.split(':')[0]!)!} big/>:<span className="alb-xwrap"><StickerFace s={detail} w={byId.get(detail.id.split(':')[0]!)!} variant={detail.best} big/>{detail.crossed&&<CrossOut draw={justCrossed===detail.id}/>}</span>}</div>
    <div className="alb-reveal-act">{(()=>{const ring=(wing?.pages??[]).flatMap(p=>p.slots).filter(x=>x.stuck),i=ring.findIndex(x=>x.id===detail.id);return ring.length>1&&i>=0?<>
      <button type="button" className="alb-btn ghost min-h-tap" aria-label="Previous sticker" onClick={()=>{setBack(false);setDetail(ring[(i-1+ring.length)%ring.length]!)}}>‹</button>
      <button type="button" className="alb-btn min-h-tap" onClick={()=>setBack(b=>!b)}>{back?'Front':'Turn it over'}</button>
      <button type="button" className="alb-btn ghost min-h-tap" aria-label="Next sticker" onClick={()=>{setBack(false);setDetail(ring[(i+1)%ring.length]!)}}>›</button></>
      :<button type="button" className="alb-btn min-h-tap" onClick={()=>setBack(b=>!b)}>{back?'Front':'Turn it over'}</button>})()}
+    {!detail.ace&&detail.stuck&&!back&&<button type="button" className="alb-btn alb-btn-marker min-h-tap" disabled={busy} data-on={detail.crossed||undefined}
+     onClick={async()=>{const on=!detail.crossed,d=detail;setDetail({...d,crossed:on});setJustCrossed(on?d.id:null);setBusy(true);setErr(null)
+      const r=await actions.cross(d.id,on);setBusy(false);if(!r.ok){setErr(r.error);setDetail({...d});return}setNote(on?copy.cross.done:copy.cross.undone);await reload()}}>{detail.crossed?copy.cross.undo:copy.cross.do}</button>}
     <button type="button" className="alb-btn ghost min-h-tap" onClick={()=>{setDetail(null);setBack(false)}}>Close</button></div>
   </div></Overlay>}
  </main>

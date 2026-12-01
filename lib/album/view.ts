@@ -4,7 +4,7 @@
  */
 export type Variant='base'|'silver'|'gold'
 export type CatalogRow=[id:string,club:string,slot:number,page:number,person:string,name:string]
-export type CopyRow=[id:string,copies:number,stuck:boolean,best:Variant]
+export type CopyRow=[id:string,copies:number,stuck:boolean,best:Variant,crossed?:boolean]
 export type Waiting={id:string;kind:'daily'|'starter'|'bonus'|'pick'|'trade'|'swap'|'coupon'|'reward';stickers:string[];variants:Variant[];fresh:boolean[];why?:AwardReason|null}
 /** what an achievement on FAN LIFE pays for (supabase/migrations/20261201090000 → worker_album_award_rule) */
 export type AwardReason='page_complete'|'club_complete'|'manager_title'|'trivia_perfect'|'rumble_streak5'|'market_listing'
@@ -12,8 +12,8 @@ export type Book={wing:string;cover:{name?:string};picks:number;weekDays:number;
 export type Me={ok:boolean;today:string;book:Book|null;copies?:CopyRow[];waiting?:Waiting[]}
 export type Pressed={file:string;status:'photo'|'silhouette';frame?:'club'|'archive'|null;source?:{author?:string;license?:string;page?:string;licenseUrl?:string;file?:string;via?:string;image?:string}|null;traits?:unknown;portrait?:'painted'|'card'|null;rev?:string}
 export type WingInfo={id:string;name:string;primary:string;on:string;initials:string;code:string;crest:string|null}
-export type Slot={id:string;slot:number;page:number;person:string;name:string;era:string;have:boolean;stuck:boolean;copies:number;best:Variant;image:string|null;credit:Pressed['source'];archive:boolean;painted?:boolean;card?:boolean;fm?:boolean;code:string;kit:string|null;ace?:boolean}
-export type Page={no:number;era:string;slots:Slot[];done:number}
+export type Slot={id:string;slot:number;page:number;person:string;name:string;era:string;have:boolean;stuck:boolean;copies:number;best:Variant;image:string|null;credit:Pressed['source'];archive:boolean;painted?:boolean;card?:boolean;fm?:boolean;code:string;kit:string|null;ace?:boolean;/** the fan's own black-marker X over a man he cannot stand */crossed?:boolean}
+export type Page={no:number;era:string;slots:Slot[];done:number;/** the page's stickers, aces not counted */size:number}
 export type Wing={info:WingInfo;pages:Page[];have:number;stuck:number;total:number;spares:number;aces:Slot[]}
 /** an ace (01.12.2026): a legend of the club on a card of his own — never drawn, picked, traded or swapped; only won.
  * It wears the face pressed for his regular sticker (`base`), so one man is never pressed twice. */
@@ -36,10 +36,12 @@ export function wingView(info:WingInfo,catalog:readonly CatalogRow[],copies:read
  const mine=new Map(copies.map(c=>[c[0],c]))
  const rows=catalog.filter(r=>r[1]===info.id).sort((a,b)=>a[2]-b[2])
  const slots:Slot[]=rows.map(([id,,slot,page,person,name])=>{const c=mine.get(id),p=pressed[id]
-  return {id,slot,page,person,name,era:eras[id]??'',have:!!c&&c[1]>0,stuck:!!c?.[2],copies:c?.[1]??0,best:c?.[3]??'base',image:p?.file?`${p.file}?v=${pressMark(p)}`:null,credit:p?.status==='photo'&&p.portrait!=='card'&&p.source?.author?p.source:null,archive:p?.frame==='archive',painted:p?.portrait==='painted',card:p?.portrait==='card',fm:p?.portrait==='card'&&/Football Manager/.test(p?.source?.file??''),code:stickerCode(info.code,slot),kit:kits[id]??null}})
- const pages=[...new Set(slots.map(s=>s.page))].sort((a,b)=>a-b).map(no=>{const s=slots.filter(x=>x.page===no);return {no,era:s[0]?.era??'',slots:s,done:s.filter(x=>x.stuck).length}})
+  return {id,slot,page,person,name,era:eras[id]??'',have:!!c&&c[1]>0,stuck:!!c?.[2],copies:c?.[1]??0,best:c?.[3]??'base',image:p?.file?`${p.file}?v=${pressMark(p)}`:null,credit:p?.status==='photo'&&p.portrait!=='card'&&p.source?.author?p.source:null,archive:p?.frame==='archive',painted:p?.portrait==='painted',card:p?.portrait==='card',fm:p?.portrait==='card'&&/Football Manager/.test(p?.source?.file??''),code:stickerCode(info.code,slot),kit:kits[id]??null,crossed:!!c?.[4]&&!!c?.[2]}})
  const aces:Slot[]=aceRows.filter(a=>a.club===info.id).sort((a,b)=>a.slot-b.slot).map(a=>{const c=mine.get(a.id),p=pressed[a.base],b=slots.find(x=>x.id===a.base)
-  return {id:a.id,slot:a.slot,page:0,person:a.person,name:a.name,era:a.era,have:!!c&&c[1]>0,stuck:!!c&&c[1]>0,copies:c?.[1]??0,best:'gold',image:p?.file?`${p.file}?v=${pressMark(p)}`:null,credit:null,archive:false,painted:p?.portrait==='painted',card:p?.portrait==='card',code:`${info.code}\u2013A${a.slot-100}`,kit:b?.kit??kits[a.base]??null,ace:true}})
+  return {id:a.id,slot:a.slot,page:b?.page??0,person:a.person,name:a.name,era:a.era,have:!!c&&c[1]>0,stuck:!!c&&c[1]>0,copies:c?.[1]??0,best:'gold',image:p?.file?`${p.file}?v=${pressMark(p)}`:null,credit:null,archive:false,painted:p?.portrait==='painted',card:p?.portrait==='card',code:`${info.code}\u2013A${a.slot-100}`,kit:b?.kit??kits[a.base]??null,ace:true}})
+/* an ace is a card IN the album (owner, 01.12.2026): a gold frame on the page of his own years, after the page's stickers. The page's
+  count and the wing's total stay the stickers' own — an ace is won, never collected toward a page */
+ const pages=[...new Set(slots.map(s=>s.page))].sort((a,b)=>a-b).map(no=>{const s=slots.filter(x=>x.page===no);return {no,era:s[0]?.era??'',slots:[...s,...aces.filter(a=>a.page===no)],done:s.filter(x=>x.stuck).length,size:s.length}})
  return {info,pages,have:slots.filter(s=>s.have).length,stuck:slots.filter(s=>s.stuck).length,total:slots.length,spares:slots.reduce((n,s)=>n+Math.max(0,s.copies-1),0),aces}
 }
 
@@ -63,7 +65,7 @@ export const lit=(s:Pick<Slot,'have'|'stuck'|'copies'>,f:Filter)=>f==='all'||(f=
 
 /** the list a collector sends a friend to swap: what he needs and what he can give, by sticker code (what Panini's own app never let him export) */
 export function swapList(wings:readonly Wing[]):{need:string[];spare:string[]}{
- const all=wings.flatMap(w=>w.pages.flatMap(p=>p.slots))
+ const all=wings.flatMap(w=>w.pages.flatMap(p=>p.slots)).filter(s=>!s.ace)
  return {need:all.filter(s=>!s.have).map(s=>s.code),spare:all.filter(s=>s.copies>1).map(s=>s.copies>2?`${s.code} \u00d7${s.copies-1}`:s.code)}
 }
 

@@ -57,7 +57,7 @@ export function Ritual({draw,wings,slots,pageOf,onStick,onDone,muted,setMuted}:{
     {!flipped?<p className="rk-say">Tap to turn it over</p>:<>
      <p className="alb-reveal-name"><b>{s.name}</b><span>{s.ace?copy.aces.reveal:`${s.code} · ${w.name}${s.era?` · ${s.era}`:''}`}</span></p>
      <div className="alb-reveal-act">
-      {draw.fresh[i]&&!stuck.has(cur!)&&pageOf(cur!)&&<button type="button" className="alb-btn min-h-tap" onClick={()=>setStage('stick')}>Stick it in</button>}
+      {draw.fresh[i]&&!stuck.has(cur!)&&!s.ace&&pageOf(cur!)&&<button type="button" className="alb-btn min-h-tap" onClick={()=>setStage('stick')}>Stick it in</button>}
       <button type="button" className={`alb-btn ${draw.fresh[i]&&!stuck.has(cur!)&&!s.ace?'ghost':''} min-h-tap`} onClick={next}>{i>=ids.length-1?'Done':s.ace?'Next':draw.fresh[i]&&!stuck.has(cur!)?'Keep for later':'Onto the swaps pile'}</button>
      </div>
     </>}

@@ -2,7 +2,7 @@
 --
 -- Aces: two or three stars per club on real faces only (content/manual/album-aces.json), kept as edition 90 rows with `ace = true`. An ace is never
 --   drawn, never picked, never traded in or swapped: it is won (a page or a club made whole, a Manager title, a Rumble streak),
---   and it goes straight onto the club's Aces page. Its rarity is the real count of collectors who hold it.
+--   and it goes straight into its gold frame on the page of the man's own years. Its rarity is the real count of collectors who hold it.
 -- Awards: every achievement on FAN LIFE that the database can see pays an envelope through ONE function, worker_album_award.
 --   Each prize is keyed (user, reason, ref) so the same deed never pays twice, and capped per day/week/month.
 -- The race: when a sticker was stuck, the best week, the first ten to finish each page, and this week's club race.
@@ -13,6 +13,8 @@
 alter table public.worker_album_sticker add column if not exists ace boolean not null default false;
 alter table public.worker_album_copy    add column if not exists stuck_at timestamptz;
 alter table public.worker_album_book    add column if not exists best_week smallint not null default 0;
+-- the black-marker X a fan draws over a man he cannot stand (owner, 01.12.2026): his own album only, undone any time
+alter table public.worker_album_copy    add column if not exists crossed boolean not null default false;
 update public.worker_album_copy set stuck_at = first_at where stuck and stuck_at is null;
 create index if not exists worker_album_copy_stuck_at on public.worker_album_copy (stuck_at) where stuck;
 
@@ -352,10 +354,21 @@ begin
   return jsonb_build_object('ok', true, 'today', v_today,
     'book', jsonb_build_object('wing', v_book.wing, 'cover', v_book.cover, 'picks', v_book.picks, 'weekDays', case when v_book.week_start = date_trunc('week', v_today)::date then v_book.week_days else 0 end,
       'claimedToday', v_book.last_day = v_today, 'envelopes', v_book.envelopes, 'since', v_book.created_at),
-    'copies', coalesce((select jsonb_agg(jsonb_build_array(sticker_id, copies, stuck, best)) from public.worker_album_copy where user_id = v_user and copies > 0), '[]'::jsonb),
+    'copies', coalesce((select jsonb_agg(jsonb_build_array(sticker_id, copies, stuck, best, crossed)) from public.worker_album_copy where user_id = v_user and copies > 0), '[]'::jsonb),
     'waiting', coalesce((select jsonb_agg(jsonb_build_object('id', e.id, 'kind', e.kind, 'stickers', e.stickers, 'variants', e.variants, 'fresh', e.fresh,
                                   'why', (select a.reason from public.worker_album_award a where a.envelope = e.id and a.user_id = v_user limit 1)) order by e.created_at)
                           from public.worker_album_envelope e where e.user_id = v_user and e.opened_at is null), '[]'::jsonb));
+end $function$;
+
+-- ------------------------------------------------------------------ the X: a fan crosses out (or rubs out) a stuck sticker in his own album; an ace is never crossed
+create or replace function public.worker_album_cross(p_sticker text, p_on boolean)
+ returns jsonb language plpgsql security definer set search_path to 'public' as $function$
+declare v_user uuid := public.worker_album_uid();
+begin
+  if exists (select 1 from public.worker_album_sticker where id = p_sticker and ace) then return jsonb_build_object('ok', false, 'error', 'An ace stays as he is.'); end if;
+  update public.worker_album_copy set crossed = coalesce(p_on, false) where user_id = v_user and sticker_id = p_sticker and stuck;
+  if not found then return jsonb_build_object('ok', false, 'error', 'Stick him in first.'); end if;
+  return jsonb_build_object('ok', true, 'sticker', p_sticker, 'crossed', coalesce(p_on, false));
 end $function$;
 
 -- ------------------------------------------------------------------ grants
@@ -364,5 +377,7 @@ revoke all on function public.worker_album_award_rule(text), public.worker_album
 grant execute on function public.worker_album_award(uuid, text, text, text) to service_role;
 revoke all on function public.worker_album_award_listing(), public.worker_rumble_result(uuid, text, boolean) from public, anon, authenticated;
 grant execute on function public.worker_rumble_result(uuid, text, boolean) to service_role;
+revoke all on function public.worker_album_cross(text, boolean) from public, anon;
+grant execute on function public.worker_album_cross(text, boolean) to authenticated;
 grant execute on function public.worker_album_standing() to authenticated;
 grant execute on function public.worker_album_hall() to anon, authenticated;

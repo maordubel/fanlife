@@ -24,6 +24,7 @@ export function AlbumHarness({view,wings,catalog,eras,kits,pressed,aces}:{view:s
   pick:(id)=>{const b=st.current.book!;if(b.picks<1)return Promise.resolve({ok:false as const,error:'No pick.'});b.picks--;st.current.copies.set(id,[id,1,false,'base']);return ok({})},
   trade:(give,want)=>{for(const g of give){const c=st.current.copies.get(g)!;st.current.copies.set(g,[g,c[1]-1,c[2],c[3]])}st.current.copies.set(want,[want,1,false,'base']);return ok({})},
   refresh:()=>ok(me()),signIn:()=>{},
+  cross:(id,on)=>{const c=st.current.copies.get(id);if(!c||!c[2])return Promise.resolve({ok:false as const,error:'Stick him in first.'});st.current.copies.set(id,[c[0],c[1],c[2],c[3],on]);return ok({})},
   // a sample board (labelled sample in the QA screen): two collectors' offers built from this catalogue
   swaps:()=>{const ids=catalog.map(r=>r[0]),mine=[...st.current.copies.values()].filter(c=>c[1]>1).map(c=>c[0]),miss=ids.filter(id=>!st.current.copies.has(id))
    return ok({mine:st.current.offers,board:[{id:'00000000-0000-4000-8000-0000000000a1',give:miss[3]!,want:mine[0]??ids[0]!,since:'2026-11-18T09:00:00Z',who:'Collector #'+'40675',fits:!!mine[0]},{id:'00000000-0000-4000-8000-0000000000a2',give:miss[40]!,want:ids[200]!,since:'2026-11-18T08:00:00Z',who:'Collector #'+'08812',fits:false}],done:[]})},
