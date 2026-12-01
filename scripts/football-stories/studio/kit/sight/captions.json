@@ -1525,6 +1525,19 @@
 ],
 "id": "beat:job-cb5fda72-1548-41f4-99ad-47978b9f1ff9/kitchen-ground-1cf5819b531d8377"
 },
+"1a221741ddaf1b4d": {
+"caption": "The official crest of Real Betis features a green and white striped triangular shield with a crown on top.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "calm",
+"text": "BB",
+"avoid": [
+"real betis club history",
+"la liga match action"
+],
+"id": "beat:job-30727860-3e8b-4f77-879d-026a7cb8ac8d/real-betis-balompi-92f834aa6721d409"
+},
 "1a6e138d871c0173": {
 "caption": "A vintage newspaper clipping displaying a headline about a football match result between Celtic and Rangers.",
 "people": 0,
@@ -1783,6 +1796,20 @@
 "trophy lift"
 ],
 "id": "lib:ppl-riot-line-n"
+},
+"2082a11ab6e3a425": {
+"caption": "The circular crest of Sparta Rotterdam features a football player in red and white stripes kicking a ball.",
+"people": 1,
+"faces": true,
+"action": "playing football",
+"place": "abstract",
+"mood": "calm",
+"text": "SPARTA ROTTERDAM",
+"avoid": [
+"live match coverage",
+"rotterdam city views"
+],
+"id": "beat:job-30727860-3e8b-4f77-879d-026a7cb8ac8d/sparta-rotterdam-39fa3c70644dd676"
 },
 "208489de0d0c9553": {
 "caption": "An illustrated view from the pitch looking towards a packed stadium end filled with red flags during a night match.",
