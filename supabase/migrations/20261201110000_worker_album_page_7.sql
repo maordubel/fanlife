@@ -107,8 +107,10 @@ grant execute on function public.worker_album_pages_open() to service_role;
 
 -- a minute after midnight in Athens (22:01 UTC in winter, 21:01 in summer: both run, the second finds nothing to do)
 do $do$ begin
-  perform cron.unschedule('marketing:album-pages-open') where exists (select 1 from cron.job where jobname = 'marketing:album-pages-open');
-  perform cron.schedule('marketing:album-pages-open', '1 21,22 * * *', 'select public.worker_album_pages_open()');
+  if exists (select 1 from pg_extension where extname = 'pg_cron') then
+    execute $x$select cron.unschedule(jobid) from cron.job where jobname = 'marketing:album-pages-open'$x$;
+    execute $x$select cron.schedule('marketing:album-pages-open', '1 21,22 * * *', 'select public.worker_album_pages_open()')$x$;
+  end if;
 end $do$;
 
 -- a whole club is every active sticker of the club, whichever edition: page 7 counts toward the club's ace
