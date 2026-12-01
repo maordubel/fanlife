@@ -1,7 +1,10 @@
 /**
  * Is this colour yellow?
  *
- * Rule 8 forbids yellow absolutely, so this question needs one answer that the unit
+ * WHO may not print yellow is `lib/brand/yellowBan.ts → yellowBanned` (Hapoel Tel Aviv only, rule
+ * yellow-hapoel-only, 1.12.2026); this file answers only WHAT yellow is.
+ *
+ * Rule 8 forbade yellow absolutely, so this question needs one answer that the unit
  * test and the screenshot scanner both use — otherwise the two drift and "no yellow"
  * quietly becomes "no yellow according to whichever check ran last".
  *

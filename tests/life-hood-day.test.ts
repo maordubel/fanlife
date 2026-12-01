@@ -36,7 +36,8 @@ describe('LIFE · the day (lib/life/hood/daylight.ts)', () => {
     }
     expect(lightAt(DAY_MINUTES)).toEqual(lightAt(0))
   })
-  it('never prints yellow in the sky, the haze or the sun (rule 8)', () => {
+  // one sky for every street, Hapoel Tel Aviv's included, so it is held to Hapoel's rule (rule yellow-hapoel-only)
+  it('never prints yellow in the sky, the haze or the sun (rule 8, Hapoel Tel Aviv\'s street shares it)', () => {
     for (let m = 0; m < DAY_MINUTES; m += 5) {
       const l = lightAt(m)
       for (const c of [...l.sky, l.fog, l.sun, l.hemiSky, l.hemiGround]) { expect(c).toMatch(/^#[0-9a-f]{6}$/); expect(isYellowHex(c), `${clockLabel(m)} ${c}`).toBe(false) }
@@ -117,11 +118,11 @@ describe('LIFE · the brand accent', () => {
     const {clubLife} = await import('@/lib/clubs/life/pack')
     for (const id of ['olympiacos', 'panathinaikos', 'hapoel-tel-aviv']) {
       const club = await loadClub(id); const skin = clubLife(club!.data).skin
-      const a = brandAccent(skin)
+      const a = brandAccent(skin, id)
       expect([LIME, CREAM]).toContain(a)
       if (bannedColour('#2f8a4c', skin)) expect(a, id).toBe(CREAM)
     }
     const oly = clubLife((await loadClub('olympiacos'))!.data).skin
-    expect(brandAccent(oly)).toBe(CREAM)
+    expect(brandAccent(oly, 'olympiacos')).toBe(CREAM)
   }, 120_000)
 })

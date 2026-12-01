@@ -1,6 +1,7 @@
 import {describe, expect, it} from 'vitest'
 import {LIFE_TOWNS} from '@/lib/life/flowArtSpec'
 import {isYellowHex} from '@/lib/isYellow'
+import {flowTown} from '@/lib/life/rush-render/look/flowArt'
 import {EXTRA_KINDS, TOWN_TABLE, townExtras, townRow, type TownRow} from '@/lib/life/rush-render/look/townTable'
 import {extraGeo} from '@/lib/life/rush-render/look/town'
 
@@ -12,8 +13,10 @@ describe('LIFE · the town table (look/townTable.ts): one row per town, data ins
     for (const t of LIFE_TOWNS) { expect(TOWN_TABLE[t], t).toBeTruthy(); expect(TOWN_TABLE[t].town).toBe(t); expect(TOWN_TABLE[t].extras.length, t).toBeGreaterThan(2) }
     expect(townRow('nowhere').town).toBe('eur'); expect(townRow(null).town).toBe('eur')
   })
-  it('nothing in any row is yellow (taxis, buses, trams, phone boxes included)', () => {
-    for (const t of LIFE_TOWNS) for (const c of colours(TOWN_TABLE[t])) expect(isYellowHex(c), `${t} ${c}`).toBe(false)
+  // the no-yellow rule is Hapoel Tel Aviv's only (rule yellow-hapoel-only): its town is held to it in full
+  it('nothing in Hapoel Tel Aviv\'s town row is yellow (taxis, buses, trams, phone boxes included)', () => {
+    const hta = LIFE_TOWNS.filter(t => t === flowTown('hapoel-tel-aviv')); expect(hta).toHaveLength(1)
+    for (const t of hta) for (const c of colours(TOWN_TABLE[t])) expect(isYellowHex(c), `${t} ${c}`).toBe(false)
   })
   it('no item before its era, none after it', () => {
     for (const t of LIFE_TOWNS) for (const e of TOWN_TABLE[t].extras) {

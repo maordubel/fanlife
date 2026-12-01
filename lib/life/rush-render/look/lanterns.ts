@@ -13,6 +13,7 @@
  */
 import * as THREE from 'three'
 import {isYellowHex} from '@/lib/isYellow'
+import {yellowBanned} from '@/lib/brand/yellowBan'
 import {hueSat} from './balloons'
 
 /** the bazaar's lantern paper (orange left the list: lit, it reads yellow) */
@@ -28,9 +29,10 @@ export function glowKeepHue(colour: string, gain: number): string {
   const c = rgb(colour), mx = Math.max(...c, 1), k = Math.min(gain, 255 / mx)
   return hex(c.map(v => v * k))
 }
-/** the lantern colours for one street: each one lit, and none that is (or turns) yellow */
-export function lanternColours(paper: readonly string[], gain: number): string[] {
-  const out = paper.map(p => glowKeepHue(p, gain)).filter(c => { const o = hueSat(rgb(c)); return !isYellowHex(c) && !(o.h >= 38 && o.h <= 70 && o.s > 0.2) })
+/** the lantern colours for one street: each one lit, and — on Hapoel Tel Aviv's street (rule yellow-hapoel-only) — none that is (or turns) yellow */
+export function lanternColours(paper: readonly string[], gain: number, clubId: string | null = null): string[] {
+  const lit = paper.map(p => glowKeepHue(p, gain))
+  const out = yellowBanned(clubId) ? lit.filter(c => { const o = hueSat(rgb(c)); return !isYellowHex(c) && !(o.h >= 38 && o.h <= 70 && o.s > 0.2) }) : lit
   return out.length ? out : [glowKeepHue('#2f7fb8', gain)]
 }
 
