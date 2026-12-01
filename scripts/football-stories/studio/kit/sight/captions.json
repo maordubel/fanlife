@@ -2397,6 +2397,17 @@
 ],
 "id": "beat:common/airport-gate-b-kr"
 },
+"29dd13d6196a1c0b": {
+"caption": "A green football shirt with a dark central band and white collar shown flat against a white background.",
+"people": 0,
+"faces": false,
+"place": "studio",
+"era": "1990s",
+"mood": "calm",
+"text": "MOTOR OIL adidas",
+"avoid": "petrol station",
+"id": "beat:job-d8e6ee90-a47c-49dc-8442-905b6d9ebb76/panathinaikos-fc-1999-00-home-kit-36940-30342e354140b685"
+},
 "29ddc4bffde706a1": {
 "caption": "A paper-cut art display features a triangular football pennant in front of a stadium silhouette.",
 "people": 0,
@@ -4908,6 +4919,17 @@
 ],
 "id": "beat:job-11485d34-d377-4574-8e89-fea2ac68b8e6/a5-wall-tel-aviv-a-ef6aff7408a85818"
 },
+"5309e8324c6e38c6": {
+"caption": "A blue short-sleeved football jersey featuring white shoulder stripes and white lettering on the front.",
+"people": 0,
+"faces": false,
+"place": "studio",
+"era": "1990s",
+"mood": "calm",
+"text": "ASPIS BANK",
+"avoid": "financial crisis",
+"id": "beat:job-d8e6ee90-a47c-49dc-8442-905b6d9ebb76/olympiacos-fc-1999-00-special-kit-301268-2bda167ac5774a9f"
+},
 "53227914b33eacff": {
 "caption": "A supporter from behind raises a scarf overhead in a floodlit stadium crowd.",
 "people": 15,
@@ -6153,6 +6175,16 @@
 ],
 "id": "beat:job-6aa2c3d5-8cba-413e-bd43-fcaab486e702/fanlife-generic-scene-supporters-storming-terrace--a744918ed171061b"
 },
+"6c4cf73889cc8562": {
+"caption": "A monochrome engraving depicts men in traditional attire seated under a shaded courtyard vine in front of a domed structure.",
+"people": 7,
+"faces": true,
+"action": "sitting and smoking pipes",
+"place": "other",
+"mood": "calm",
+"avoid": "historical illustration: never for modern tactical analysis",
+"id": "beat:commons-job-d8e6ee90-a47c-49dc-8442-905b6d9ebb76/141222264"
+},
 "6c9f207cf192aeb4": {
 "caption": "A headshot of a young dark-haired man with short hair and facial hair against a plain backdrop.",
 "people": 1,
@@ -7237,6 +7269,17 @@
 ],
 "id": "beat:job-6aa2c3d5-8cba-413e-bd43-fcaab486e702/spurs-7026391d8777c51c"
 },
+"7db0a41dadc4f99a": {
+"caption": "A white football jersey with red trim and Greek text sponsor branding laid out flat on a plain background.",
+"people": 0,
+"faces": false,
+"place": "studio",
+"era": "1990s",
+"mood": "calm",
+"text": "ΑΣΠΙΣ ΠΡΟΝΟΙΑ",
+"avoid": "shirt display: never for live match action",
+"id": "beat:job-d8e6ee90-a47c-49dc-8442-905b6d9ebb76/olympiacos-fc-1999-00-away-kit-80865-399b4ffde43e568c"
+},
 "7df144e42bbe0de3": {
 "caption": "Supporters wearing yellow and black scarves walk down a street towards a brightly lit stadium at night.",
 "people": 10,
@@ -7552,6 +7595,17 @@
 "loneliness"
 ],
 "id": "beat:job-302cbed5-9ef4-4d42-a7c3-6969a933bdc2/misc-2026-05-12-abcdfaee-478f-4a2a-b96f-a0e1975f9d-560e121283a9cc43"
+},
+"85ae9e839b86e029": {
+"caption": "A white football shirt featuring a green horizontal stripe across the chest with sponsor lettering.",
+"people": 0,
+"faces": false,
+"place": "studio",
+"era": "1990s",
+"mood": "calm",
+"text": "MOTOR OIL adidas",
+"avoid": "industrial pollution",
+"id": "beat:job-d8e6ee90-a47c-49dc-8442-905b6d9ebb76/panathinaikos-fc-1999-00-away-kit-55651-c71ff6cf13a77c66"
 },
 "86250fc8e2d91f30": {
 "caption": "A club crest featuring a figure carrying a heavy stone and the year 1926 is shown.",
@@ -8891,6 +8945,17 @@
 "cell escape"
 ],
 "id": "beat:common/tunnel-gate-silhouette-n"
+},
+"a14ca8fc76954133": {
+"caption": "A red and white striped football shirt with Greek lettering displayed flat against a plain background.",
+"people": 0,
+"faces": false,
+"place": "studio",
+"era": "1990s",
+"mood": "calm",
+"text": "ΑΣΠΙΣ ΠΡΟΝΟΙΑ",
+"avoid": "live action match",
+"id": "beat:job-d8e6ee90-a47c-49dc-8442-905b6d9ebb76/olympiacos-fc-1999-00-home-kit-80864-34b6f1da9d37e58d"
 },
 "a1b3fb21a95e010c": {
 "caption": "A football player in a purple kit stands on a pitch looking to the side.",
@@ -10935,6 +11000,16 @@
 ],
 "id": "beat:hapoel-tel-aviv-1999-00/penalty-taker-back"
 },
+"c191fa898914271b": {
+"caption": "A narrow street made of steep stone stairs ascends between multistory residential buildings under construction.",
+"people": 0,
+"faces": false,
+"place": "street",
+"era": "2000s",
+"mood": "calm",
+"avoid": "construction site: never for a finished stadium",
+"id": "beat:commons-job-d8e6ee90-a47c-49dc-8442-905b6d9ebb76/137120300"
+},
 "c1dc16322591740e": {
 "caption": "Red double-decker buses and a large crowd approach a football stadium featuring tall floodlight pylons.",
 "people": 100,
@@ -11199,6 +11274,18 @@
 ],
 "id": "beat:common/stand-roof-rain-b-kr"
 },
+"c5d1ccf0aac317c3": {
+"caption": "A football player in a red training bib and white kit walks across the grass pitch near the stadium benches.",
+"people": 2,
+"faces": true,
+"action": "walking on pitch",
+"place": "pitch",
+"era": "2010s",
+"mood": "calm",
+"text": "6",
+"avoid": "training bib: never for an official match goal celebration",
+"id": "beat:commons-job-d8e6ee90-a47c-49dc-8442-905b6d9ebb76/42284126"
+},
 "c5d51e43645af990": {
 "caption": "A paper cutout interior view of a pub filled with supporters wearing scarves while watching a television screen.",
 "people": 15,
@@ -11212,6 +11299,27 @@
 "outdoor street"
 ],
 "id": "beat:common/pub-before-kr"
+},
+"c5ed5a24b4607536": {
+"caption": "The classical stone columns of an ancient Greek temple stand amidst trees with a city hill in the background.",
+"people": 0,
+"faces": false,
+"place": "city",
+"era": "2010s",
+"mood": "calm",
+"avoid": "ancient ruins: never for modern stadium infrastructure",
+"id": "beat:commons-job-d8e6ee90-a47c-49dc-8442-905b6d9ebb76/41534807"
+},
+"c620f5075e8c350c": {
+"caption": "A blue short-sleeved football shirt with a white collar laid flat on a wooden floor.",
+"people": 0,
+"faces": false,
+"place": "other",
+"era": "1990s",
+"mood": "calm",
+"text": "PUMA ΑΣΠΙΣ ΠΡΟΝΟΙΑ",
+"avoid": "pitch action",
+"id": "beat:job-d8e6ee90-a47c-49dc-8442-905b6d9ebb76/olympiacos-fc-1999-00-third-kit-395295-bc060f8597147b2d"
 },
 "c6522a85356ca228": {
 "caption": "A blue short-sleeved football jersey with a dark abstract pattern throughout and white Hebrew text across the chest.",
@@ -12361,6 +12469,16 @@
 "daytime exterior"
 ],
 "id": "beat:job-cb5fda72-1548-41f4-99ad-47978b9f1ff9/shared-ground-neutral-final-n-ihuoyk-8156d68c700eb092"
+},
+"de6aaccffd6394d3": {
+"caption": "A broad flight of stone outdoor stairs rises between residential buildings with a black car parked at the base.",
+"people": 0,
+"faces": false,
+"place": "street",
+"era": "2000s",
+"mood": "calm",
+"avoid": "empty street: never for matchday crowd scenes",
+"id": "beat:commons-job-d8e6ee90-a47c-49dc-8442-905b6d9ebb76/137120304"
 },
 "de8c147cc506c92d": {
 "caption": "An illustrated red and white rosette badge featuring a classic football graphic in the center.",
@@ -13919,6 +14037,17 @@
 "real person"
 ],
 "id": "lib:pup-manager-pose-n"
+},
+"f63463de130435f7": {
+"caption": "A red long-sleeved football shirt with a white-trimmed collar and Greek text displayed on a mannequin torso.",
+"people": 0,
+"faces": false,
+"place": "studio",
+"era": "1990s",
+"mood": "calm",
+"text": "ΑΣΠΙΣ ΠΡΟΝΟΙΑ",
+"avoid": "player celebrating",
+"id": "beat:job-d8e6ee90-a47c-49dc-8442-905b6d9ebb76/olympiacos-fc-1999-00-special-2-kit-342604-1d8b42aab986dbe6"
 },
 "f64256cf1a27d389": {
 "caption": "Black and white action shot of football players contesting the ball in a packed stadium.",
