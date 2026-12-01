@@ -105,13 +105,15 @@ export function streetKit(year: number | null | undefined): StreetKit {
 }
 
 /**
- * The grade of a year, measured off THE WORKER's plates of the same places (street, street90, streetEast, street10;
- * kiosk, kiosk00, kiosk10; bedroom, bedroom90, bedroom00): the 80s and 90s plates are low in saturation (0.16) and a
- * touch warm; the 2010s ones brighter, cooler and flatter in colour. `warm` multiplies red and divides blue, `sat` is the
- * saturation the grade pass mixes to, `lift` raises the blacks (haze). Applied in the stage's grade pass.
+ * The grade of a year, measured off THE WORKER's plates of the same places and closed against the 3D frame in numbers
+ * (mean luminance, R−B warmth, luminance std, saturation; `docs/life/places-from-the-worker.md`). The street plates of
+ * the 80s and 90s read .44 / −.02 / .17 / .18 in their middle third; the 3D street at 12:30 read .43 / −.03 / .23 / .15:
+ * as bright, a touch cool, too contrasty and a little grey. The 2010s plates are brighter, cooler and flatter in colour.
+ * `warm` multiplies red and divides blue, `sat` scales the grade's saturation, `con` its S-curve (below 1: softer),
+ * `lift` raises the blacks (haze). Applied in the stage's grade pass.
  */
-export type EraGrade = {warm: number; sat: number; lift: number}
+export type EraGrade = {warm: number; sat: number; con: number; lift: number}
 export function eraGrade(year: number | null | undefined): EraGrade {
   const y = yearOr(year)
-  return y < 1990 ? {warm: 1.05, sat: 0.84, lift: 0.012} : y < 2000 ? {warm: 1.035, sat: 0.88, lift: 0.009} : y < 2010 ? {warm: 1.02, sat: 0.94, lift: 0.005} : {warm: 0.985, sat: 0.92, lift: 0.003}
+  return y < 1990 ? {warm: 1.03, sat: 1.1, con: 0.86, lift: 0.012} : y < 2000 ? {warm: 1.02, sat: 1.08, con: 0.88, lift: 0.009} : y < 2010 ? {warm: 1.01, sat: 1.04, con: 0.92, lift: 0.005} : {warm: 0.985, sat: 0.98, con: 0.95, lift: 0.003}
 }

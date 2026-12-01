@@ -1010,9 +1010,9 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   const grade = new ShaderPass({
     uniforms: {tDiffuse: {value: null}, uTime: {value: 0}, uSpeed: {value: 0}, uHeart: {value: 0}, uFlash: {value: 0}, uTint: {value: C(skin.p)}, uAspect: {value: 1}, uNight: {value: dusk ? 0.55 : night ? 1 : 0}, uClose: {value: 0}, uWarm: {value: 0}, uFocus: {value: 0},
       // the grade of the street's years, measured off THE WORKER's plates of the same places (lib/life/hood/era.ts → eraGrade)
-      uEraWarm: {value: level.hood ? eraGrade(level.hood.year).warm : 1}, uEraSat: {value: level.hood ? eraGrade(level.hood.year).sat : 1}, uEraLift: {value: level.hood ? eraGrade(level.hood.year).lift : 0}},
+      uEraWarm: {value: level.hood ? eraGrade(level.hood.year).warm : 1}, uEraSat: {value: level.hood ? eraGrade(level.hood.year).sat : 1}, uEraLift: {value: level.hood ? eraGrade(level.hood.year).lift : 0}, uEraCon: {value: level.hood ? eraGrade(level.hood.year).con : 1}},
     vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
-    fragmentShader: `uniform sampler2D tDiffuse; uniform float uTime,uSpeed,uFlash,uAspect,uHeart,uNight,uClose,uWarm,uFocus,uEraWarm,uEraSat,uEraLift; uniform vec3 uTint; varying vec2 vUv;
+    fragmentShader: `uniform sampler2D tDiffuse; uniform float uTime,uSpeed,uFlash,uAspect,uHeart,uNight,uClose,uWarm,uFocus,uEraWarm,uEraSat,uEraLift,uEraCon; uniform vec3 uTint; varying vec2 vUv;
       float h(float n){ return fract(sin(n)*43758.5453); }
       void main(){ vec2 p=vUv-.5; p.x*=uAspect; float r=length(p); vec2 dir=normalize(vUv-.5+1e-5);
         // a lens: a hair of colour fringing at the edge always, more at speed
@@ -1032,7 +1032,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
         c*=mix(vec3(1.),vec3(1.12,1.0,.84),uWarm*.7); c+=vec3(1.,.7,.4)*pow(max(l-.22,0.),1.4)*.3*uWarm;
         // saturation up, then a filmic S round middle grey: blacks that are black, whites that keep their colour
         l=dot(c,vec3(.2126,.7152,.0722)); c=max(mix(vec3(l),c,1.02*uEraSat),0.); c*=vec3(uEraWarm,1.,1./uEraWarm); c+=uEraLift*.18; // a saturated light pushed past zero would be NaN under pow: a black hole
-        c=pow(c/.18,vec3(1.1))*.18;
+        c=pow(c/.18,vec3(1.1*uEraCon))*.18;
         // speed: streaks at the rim; tired: a heartbeat that darkens the edge in the club's colour
         float a=atan(p.y,p.x); float n=h(floor(a*70.)+floor(uTime*14.)); c+=smoothstep(.93,1.,n)*smoothstep(.42,1.05,r)*uSpeed*.22*vec3(.9,.95,1.);
         float beat=pow(max(0.,sin(uTime*7.5)),6.)*uHeart;

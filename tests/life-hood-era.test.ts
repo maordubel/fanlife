@@ -39,7 +39,7 @@ describe('LIFE · the street\'s years (lib/life/hood/era.ts): nothing in the str
     const dusk = readFileSync(`${dir}/dusk.ts`, 'utf8')
     expect(dusk).toMatch(/kit\.parked === 'e-scooter' \? scooterGeometry\(\) : bicycleGeometry\(\)/)
   })
-  it('the grade of the years: the 80s warmer and flatter in colour than the 2010s (measured off THE WORKER\'s plates)', () => {
-    expect(eraGrade(1985).warm).toBeGreaterThan(eraGrade(2020).warm); expect(eraGrade(1985).sat).toBeLessThan(1)
+  it('the grade of the years: the 80s warmer, softer and fuller in colour than the 2010s (measured off THE WORKER\'s plates)', () => {
+    expect(eraGrade(1985).warm).toBeGreaterThan(eraGrade(2020).warm); expect(eraGrade(1985).sat).toBeGreaterThan(eraGrade(2020).sat); expect(eraGrade(1985).con).toBeLessThan(1)
   })
 })

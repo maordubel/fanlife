@@ -42,7 +42,7 @@ export function dressHome(c: HomeCtx): {lights: THREE.PointLight[]; /** the scar
   // patterned cement tile in the kitchen round the Mediterranean, tiles in the Maghreb, boards in the north
   const floorTex = (kind: 'terrazzo' | 'cement', rep: number) => { const cv = document.createElement('canvas'); cv.width = cv.height = 256; const g = cv.getContext('2d')!
     let sd = 11; const r = () => (sd = (sd * 16807) % 2147483647) / 2147483647
-    if (kind === 'terrazzo') { g.fillStyle = '#b9b3a7'; g.fillRect(0, 0, 256, 256); for (let i = 0; i < 3200; i++) { const v = 110 + Math.floor(r() * 110); g.fillStyle = `rgb(${v},${v - 5},${v - 12})`; g.fillRect(r() * 256, r() * 256, 1 + r() * 2.5, 1 + r() * 2.5) } }
+    if (kind === 'terrazzo') { g.fillStyle = '#9d978c'; g.fillRect(0, 0, 256, 256); for (let i = 0; i < 3200; i++) { const v = 80 + Math.floor(r() * 95); g.fillStyle = `rgb(${v},${v - 5},${v - 12})`; g.fillRect(r() * 256, r() * 256, 1 + r() * 2.5, 1 + r() * 2.5) } }
     else { g.fillStyle = '#c9c5b8'; g.fillRect(0, 0, 256, 256); g.fillStyle = '#9a978e'; for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++) { const cx = i * 64 + 32, cy = j * 64 + 32; g.beginPath(); g.moveTo(cx, cy - 18); g.lineTo(cx + 18, cy); g.lineTo(cx, cy + 18); g.lineTo(cx - 18, cy); g.fill(); g.fillRect(i * 64, j * 64, 6, 6) } g.strokeStyle = 'rgba(60,58,54,.4)'; for (let k = 0; k <= 4; k++) { g.beginPath(); g.moveTo(k * 64, 0); g.lineTo(k * 64, 256); g.moveTo(0, k * 64); g.lineTo(256, k * 64); g.stroke() } }
     const t = keep(new THREE.CanvasTexture(cv)); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep, rep); t.anisotropy = 4; return t }
   const boards = keep(c.floor(look.flat.floor === 'boards' ? 'boards' : 'tiles', look.flat.floor === 'boards' ? std('#8a6444', {roughness: 0.62}) : std('#ffffff', {map: floorTex('terrazzo', 4), roughness: 0.28, metalness: 0.05})))
@@ -52,7 +52,8 @@ export function dressHome(c: HomeCtx): {lights: THREE.PointLight[]; /** the scar
   put(boards, {x0: p.wallX - 0.2, x1: p.wallX + 0.9, z0: p.door.z - 0.6, z1: p.door.z + 0.6}, y - 0.06, y + 0.005)
 
   /* the walls, each a thin slab just outside the room it closes */
-  const plaster = keep(std('#dccfb8', {roughness: 0.92})), cool = keep(std('#cdd3cb', {roughness: 0.9})), paper = keep(std('#c9b9a0', {roughness: 0.95}))
+  // THE WORKER's rooms: grey-beige plaster gone dull with years (`bedroom`, `living`), not a warm cream
+  const plaster = keep(std('#cdc6b8', {roughness: 0.92})), cool = keep(std('#c8cfc8', {roughness: 0.9})), paper = keep(std('#c2b8a7', {roughness: 0.95}))
   const all: Rect = {x0: R.living.x0, x1: R.hall.x1, z0: R.room.z0, z1: R.kitchen.z1}
   put(plaster, {x0: all.x0 - T, x1: all.x0, z0: all.z0 - T, z1: all.z1 + T}, y, top)                       // the back wall
   put(plaster, {x0: all.x0, x1: R.living.x1, z0: all.z0 - T, z1: all.z0}, y, top)                          // his room's far wall
