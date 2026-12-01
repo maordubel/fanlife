@@ -56,6 +56,7 @@ import {CLUB_TOWN} from '@/lib/life/flowArtSpec'
 import {townOfClub} from '@/lib/life/hood/bills'
 import {kitCanvas} from '../hood/kitWear'
 import {ask as askStreet, glance, newBrain, shutterHalf, type Body as StreetBody, type StreetCtx} from '../hood/streetBrain'
+import {inLens, lensHidden, lensHide, lensReach} from './lens'
 import {disposeFigure, HAIR, kitTexture, makeFigure, lookAt, makeHand, PANTS, pose, seedFigure, turnTo, SKIN_TONES, TOPS, type Cloth, type FigureData, type Gesture, type Mood} from './figure'
 
 export type Quality = 'high' | 'lite'
@@ -1061,6 +1062,8 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     // indoors the walls hide the street: only somebody in the rooms, or in the doorway's own view, is drawn
     const hm = level.hood?.home, indoors = !!(hm && roomAt(hm, sim.x, sim.z))
     sim0.x = sim.x; sim0.z = sim.z; duskDress?.mirrorHold(indoors)
+    // nobody walks through the lens (lens.ts): within a film only the street's people, never the cast
+    const lensR = lensReach(cam.near)
     for (let i = 0; i < people.length; i++) {
       const p = people[i]!
       if (indoors && hm && !roomAt(hm, p.x, p.z) && (p.x - hm.door.x) ** 2 + (p.z - hm.door.z) ** 2 > 36) { const gone = extras[i]; if (gone) gone.visible = false; continue }
@@ -1070,6 +1073,8 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
       const dx = p.x - sim.x, dz = p.z - sim.z, d2 = dx * dx + dz * dz
       if (lensTo && p.mode !== 'target') { const u = Math.max(0, Math.min(1, ((p.x - lx0) * lvx + (p.z - lz0) * lvz) / lv2)), ox = p.x - (lx0 + lvx * u), oz = p.z - (lz0 + lvz * u); if (ox * ox + oz * oz < 0.8) { const gone = extras[i]; if (gone) gone.visible = false; continue } }
       if (d2 > 900 && p.mode !== 'target') continue
+      const cut = p.mode !== 'target' && inLens(cam.position, p.x, level.hood ? pGy[i]! : 0, p.z, 1.75 * p.look.size * kidK, lensR)
+      { const xf0 = extras[i]; if (xf0 && !troupe && (cut || lensHidden(xf0))) lensHide(xf0, cut) }
       // he is noticed, or not, once as he comes within three metres: the street's brain decides (seeded: streetBrain.ts)
       if (d2 < 9) { if (!p.near && !sim.ended) { p.near = true; const sc = view.hood?.street
         if (sc) { const r = askStreet(brain, sc, {id: 'p' + i, kind: p.mode === 'rival' ? 'rival' : p.look.size < 0.86 ? 'kid' : 'passer', bond: 0}, sim.t, {words: false}); if (r.body !== 'none') { p.react = 1.6; p.body = r.body } }
@@ -1104,6 +1109,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
           }
         }
       }
+      if (cut) continue
       const sing = p.mode === 'stand' && (hoodMode ? i % 5 === 0 && p.z < level.goal.z + 60 && Math.sin(t * 0.4 + i) > 0.2 : Math.sin(t * 2 + i) > -0.2 && level.place !== 'yard')
       const chat = hoodMode && p.mode === 'stand' && !sing && Math.sin(t * 0.55 + i * 1.3) > 0.45
       pose(tmpl, {speed: v, scarfUp: sing || bd === 'sing' || (!hoodMode && p.react > 0.6 && p.mode !== 'rival'), joy: p.mode === 'rival' ? 0 : standing || p.react > 0 ? 1 : 0.2, talk: !hoodMode && p.react > 0, speak: chat ? 1 : undefined, effort: p.mode === 'rival' ? 0.7 : 0,
@@ -1252,7 +1258,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
       f.visible = true; f.position.set(px, f.position.y, pz); f.rotation.y = yaw; standers.add(f)
       pose(f, {speed: v, mood: i % 3 ? 'warm' : 'smile', joy: 0.6, speak: v === 0 && Math.sin(t * 0.5 + i) > 0.6 ? 1 : 0, gesture: v === 0 && Math.sin(t * 0.5 + i) > 0.6 ? 'open' : null, lookY: Math.sin(t * 0.3 + i) * 0.3}, t, dt)
       return isSkinned(f)
-    } : undefined, (cam.getWorldDirection(eyeDir), {x: cam.position.x, z: cam.position.z, fx: eyeDir.x, fz: eyeDir.z, far: Math.min(280, 1.4 / Math.max(0.003, (scene.fog as THREE.FogExp2).density))}))
+    } : undefined, (cam.getWorldDirection(eyeDir), {x: cam.position.x, z: cam.position.z, fx: eyeDir.x, fz: eyeDir.z, far: Math.min(280, 1.4 / Math.max(0.003, (scene.fog as THREE.FogExp2).density)), y: cam.position.y, reach: lensReach(cam.near)}))
     flat?.update(sim, t, dt, view.ending, view.outcome, {x: camPos.x, z: camPos.z, close: closeK})
     // stewards and the ground they can see
     if (level.place !== 'flat') level.patrols.forEach((p, i) => {
@@ -1631,7 +1637,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     // over his shoulder in the street, whatever stands within arm's reach of the lens (a post, a bike, an awning's edge) is not in the picture
     { const near = level.hood && view.film ? view.film.cam.near ?? 0.05 : level.hood && view.cam === 'chase' && !view.hood?.talk && homeRoom === null && !view.brief ? 1.6 : 0.05; if (cam.near !== near) cam.near = near }
     cam.updateProjectionMatrix()
-    troupe?.update(cam.position, talkDir ? talkFace?.fig ?? null : null)
+    troupe?.update(cam.position, talkDir ? talkFace?.fig ?? null : null, {reach: lensReach(cam.near), minRank: view.film ? 2 : 1})
     speedFx += (((sim.sprinting || (heroCar && sim.speed > 20)) ? 1 : sp > 4 ? 0.35 : 0) * (reduced ? 0 : 1) - speedFx) * Math.min(dt * 4, 1)
     heart += ((tired && !view.ending ? 1 : 0) - heart) * Math.min(dt * 3, 1)
     flash = Math.max(0, flash - dt * 2.4)

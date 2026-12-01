@@ -5,6 +5,7 @@
  * Shirts come from the club's own colours through the colour policy; a rival's never appears.
  */
 import * as THREE from 'three'
+import {inLens} from '../lens'
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import type {VoxelSkin} from '@/lib/life/universal/skin'
 import type {Level} from '@/lib/life/rush/level'
@@ -177,8 +178,10 @@ export function dressCrowd(x: CrowdCtx) {
      * the instances are packed (an instance scaled to nothing still costs every one of its triangles): near the lens a
      * person has his full body, past the middle distance the low one.
      */
-    update(sim: {x: number; z: number}, t: number, dt: number, near?: CrowdNear, eye?: {x: number; z: number; fx: number; fz: number; far: number}) {
+    update(sim: {x: number; z: number}, t: number, dt: number, near?: CrowdNear, eye?: {x: number; z: number; fx: number; fz: number; far: number; y?: number; reach?: number}) {
       const ex = eye?.x ?? sim.x, ez = eye?.z ?? sim.z, far2 = (eye?.far ?? 400) ** 2
+      // nobody walks through the lens (lens.ts)
+      const lens = eye?.reach ? {x: ex, y: eye.y ?? 1.6, z: ez} : null, reach = eye?.reach ?? 0
       let fn = 0, farDirty = false
       for (const p of people) { if (p.walk) { p.z -= p.v * dt; p.d += p.v * dt; if (p.z < G + 12) p.z = L - 6 - rnd() * 20 }
         if (x.groundAt && Math.abs(p.gx - p.x) + Math.abs(p.gz - p.z) > 0.3) { p.gx = p.x; p.gz = p.z; p.gy = x.groundAt(p.x, p.z) }
@@ -199,6 +202,7 @@ export function dressCrowd(x: CrowdCtx) {
           if (v.walk) { const h = p.sc * 0.94, stride = h * Math.max(0.9, Math.min(3.3, 0.85 + 0.42 * p.v / h)), u = (p.d / stride) % 1; if (Math.floor(u * NPH) % NPH !== v.ph) continue }
           let px = p.x; const dx = px - sim.x, dz = p.z - sim.z
           if (Math.abs(dz) < 1.8 && Math.abs(dx) < 1.3) px = sim.x + (dx >= 0 ? 1.3 : -1.3)
+          if (lens && inLens(lens, px, p.gy, p.z, p.sc * 1.74, reach)) continue
           const bob = p.walk ? 0 : Math.sin(t * 2 + p.ph) * 0.006
           q.setFromEuler(e.set(0, p.yaw, p.walk ? 0 : Math.sin(t * 0.5 + p.ph) * 0.012)); im.setMatrixAt(n, m4.compose(p3.set(px, p.gy + bob, p.z), q, s3.set(p.sc, p.sc, p.sc)))
           if (own[n] !== p.i) { own[n] = p.i; im.setColorAt(n, p.col); dirty = true }

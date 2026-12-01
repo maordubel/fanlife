@@ -13,6 +13,7 @@ import type {Gesture, Pose} from '../figure'
 import {CAST_LITE, charNow, loadChar, loadLook, STAND_IN, type CastId, type CharAsset, type Layer, type LookRow} from './kit'
 import {reachTwoBone} from './ik'
 import {MOOD_ROWS, speak, U, UNITS} from './face'
+import {inLens, lensHidden, lensHide} from '../lens'
 
 export type HumanOptions = {
   /** the top's colour (already through the colour policy), what multiplies the skin, the hair and the trousers */
@@ -43,7 +44,7 @@ export type Troupe = {
   /** dress somebody in a LOOK (its face, hair and the clothes of its decade) when its file arrives; `null` gives him back the plain body */
   wear(fig: THREE.Object3D, look: LookRow | null): void
   /** who is drawn as a person this frame: the nearest `max` to the eye (the player and whoever speaks first) */
-  update(eye: THREE.Vector3, speaker?: THREE.Object3D | null): void
+  update(eye: THREE.Vector3, speaker?: THREE.Object3D | null, lens?: {reach: number; minRank: number}): void
   count(): {made: number; skinned: number}
   dispose(): void
 }
@@ -246,7 +247,7 @@ export function createTroupe(x: {max: number; lite: boolean}): Troupe {
       // never waited for: he stands in his plain body until the look is here, then changes between two frames
       loadLook(look).then(a => { if (!gone && !h.dead && looks.get(h) === look) { strip(h); build(h, a) } }, () => { looks.delete(h) })
     },
-    update(eye, speaker) {
+    update(eye, speaker, lens) {
       // rank the people by how near the eye they are (the player, then whoever is spoken to, then names, then the street)
       for (const h of all) {
         let vis = true; for (let p: THREE.Object3D | null = h.root; p; p = p.parent) if (!p.visible) { vis = false; break }
@@ -256,6 +257,9 @@ export function createTroupe(x: {max: number; lite: boolean}): Troupe {
       }
       const order = all.slice().sort((p, q) => p.dist - q.dist)
       order.forEach((h, i) => {
+        // nobody walks through the lens: a head within reach of it is not in the picture (lens.ts)
+        if (lens) { const cut = h.dist < 1e8 && (h.o.rank ?? 2) >= lens.minRank && h.root !== speaker && (h.root.getWorldPosition(v1), inLens(eye, v1.x, v1.y, v1.z, h.o.height, lens.reach))
+          if (cut || lensHidden(h.root)) lensHide(h.root, cut) }
         const on = i < x.max && h.dist < 1e8 && h.dist < (x.lite ? 34 : 60)
         if (on !== h.skinned) { h.skinned = on; h.s.fresh = true }
         if (h.model) h.model.visible = on
