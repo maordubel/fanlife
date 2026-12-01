@@ -13,6 +13,8 @@
 import {homePlan} from './places/home'
 import {schoolPlan, yardChildren} from './places/school'
 import {courtPlan} from './places/court'
+import {hallPlan} from './places/hall'
+import {placesLook} from './places/worker'
 import {frontRows, standFloor, standPlan, walkwayCrowd} from './places/stand'
 import {look, rng, type Car, type Level, type Look, type Pickup, type Stander, type Step, type Walker} from '@/lib/life/rush/level'
 import {knownLook} from '@/lib/life/rush/call'
@@ -100,13 +102,15 @@ export function hoodLevel(club: HoodClub, seed: number): Level {
   for (const w of frontRows(plan, r)) standers.push({x: w.x, z: w.z, face: w.face, look: look(r, {kit: r() < 0.9, scarf: r() < 0.6}), role: 'fan'})
 
   const flat = homePlan(door, walk)
+  // Hapoel Tel Aviv's own hall on the third side street (THE WORKER's Ussishkin, class hapoel-only): nobody else's street has it
+  const hall = placesLook(club.id, null).hall ? hallPlan(crossings[2]!, sideW, side) : null
 
   /* the school behind its gate: the children in the yard at break (their own stream: nobody else on the street moves) */
   const yard = schoolPlan(school), yr = rng(seed ^ 6045697), yardFrom = standers.length
   for (const k of yardChildren(yard, yr)) standers.push({x: k.x, z: k.z, face: k.face, look: look(yr, {size: k.size, kit: yr() < 0.5, scarf: false, cap: false, beard: false}), role: 'fan'})
 
   const meta: HoodMeta = {
-    stand: plan, home: flat, yard, court, yardKids: standers.slice(yardFrom),
+    stand: plan, home: flat, yard, court, ...(hall ? {hall} : {}), yardKids: standers.slice(yardFrom),
     people, door, kiosk, school, pitch, year: typeof club.born === 'number' ? club.born + HOOD.age - 2 : null,
     places: [
       {id: 'home', key: 'hood.place.home', x: door.x + 2, z: door.z, r: 14},
@@ -115,6 +119,7 @@ export function hoodLevel(club: HoodClub, seed: number): Level {
       {id: 'school', key: 'hood.place.school', x: school.x, z: school.z + 3, r: 11},
       {id: 'pitch', key: 'hood.place.pitch', x: pitch.x, z: pitch.z, r: 9},
       {id: 'ground', key: 'hood.place.ground', x: 0, z: gateZ + 12, r: 26},
+      ...(hall ? [{id: 'hall' as const, key: 'hood.place.hall', x: hall.door.x, z: hall.frontZ + 3, r: 12}] : []),
     ],
     jobs: [{id: 'before-kickoff', giver: 'dad', from: 0, steps: steps.length, titleKey: 'hood.job.before-kickoff', offerKey: 'hood.say.dad.offer', againKey: 'hood.say.dad.again', doneKey: 'hood.say.dad.done'}],
   }
@@ -124,10 +129,11 @@ export function hoodLevel(club: HoodClub, seed: number): Level {
     bounds: {x0: -side, x1: side, z0: plan.walkway.z0, z1: 20}, crossings, cars, walkers, standers, patrols: [], targets: [], throwers: [], checks: [], voice: [],
     // no clock: the sim's own clock is a number it never reaches
     realSeconds: 1e7, timeScale: 1, length: L + 14,
-    areas: [{x0: -walk + 0.5, x1: walk - 0.5, z0: gateZ + 1, z1: 20}, ...standFloor(plan), ...flat.floor, ...yard.floor, court.floor, ...crossings.map(z => ({x0: -side, x1: side, z0: z - sideW, z1: z + sideW}))],
+    areas: [{x0: -walk + 0.5, x1: walk - 0.5, z0: gateZ + 1, z1: 20}, ...standFloor(plan), ...flat.floor, ...yard.floor, court.floor, ...(hall?.floor ?? []), ...crossings.map(z => ({x0: -side, x1: side, z0: z - sideW, z1: z + sideW}))],
     steps, pickups, rings: [], noises: [], escort: null, side, kids: false, favours: [], surges: [], grip: 1, rooms: [],
     // the kiosk is a box on the pavement: nobody walks through it
-    blocks: [{x0: kiosk.x - 0.9, x1: kiosk.x + 0.9, z0: kz - 1.3, z1: kz + 1.3, kind: 'kiosk', h: 2.4}, ...flat.things.map(b => ({x0: b.x0, x1: b.x1, z0: b.z0, z1: b.z1, kind: 'home', h: b.h})), ...yard.things.map(b => ({x0: b.x0, x1: b.x1, z0: b.z0, z1: b.z1, kind: 'school', h: b.h})), ...court.things.map(b => ({x0: b.x0, x1: b.x1, z0: b.z0, z1: b.z1, kind: 'court', h: b.h}))],
+    // the bus at its stop by the second crossing (rush-render/look/places.ts draws it by the street's year)
+    blocks: [{x0: kiosk.x - 0.9, x1: kiosk.x + 0.9, z0: kz - 1.3, z1: kz + 1.3, kind: 'kiosk', h: 2.4}, {x0: half - 3.45, x1: half - 0.95, z0: c2 + 18 - 5.6, z1: c2 + 18 + 5.6, kind: 'bus', h: 3.1}, ...flat.things.map(b => ({x0: b.x0, x1: b.x1, z0: b.z0, z1: b.z1, kind: 'home', h: b.h})), ...yard.things.map(b => ({x0: b.x0, x1: b.x1, z0: b.z0, z1: b.z1, kind: 'school', h: b.h})), ...court.things.map(b => ({x0: b.x0, x1: b.x1, z0: b.z0, z1: b.z1, kind: 'court', h: b.h})), ...(hall?.things ?? []).map(b => ({x0: b.x0, x1: b.x1, z0: b.z0, z1: b.z1, kind: 'hall', h: b.h}))],
     trips: [], pace: 0.9, searches: [], creaks: [], house: null, hood: meta,
   }
 }
