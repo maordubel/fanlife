@@ -50,8 +50,9 @@ jobs:
     # The full test matrix, isolated LIFE simulator and browser sweeps can exceed an hour.
     timeout-minutes: 90
     env:
-      # The full type-check filled a 6 GB heap on 30.11.2026 (run 46497944295: 6,045 MB, then out of memory) with no
-      # change in what the commit costs to check. A public repository's runner has 16 GB, so the heap has room.
+      # The full type-check filled a 6 GB heap on 30.11.2026 (run 46497944295). The cause was 93 MB of data JSON typed
+      # to the last literal; scripts/typecheck.mjs now reads JSON over 300 kB as data (3.5 GB, 80 s for the whole tree).
+      # The heap stays generous for the tests and the build.
       NODE_OPTIONS: --max-old-space-size=9216
     steps:
       - uses: actions/checkout@v4

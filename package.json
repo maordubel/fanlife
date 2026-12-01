@@ -9,7 +9,7 @@
     "clubs:promote": "node --require ./scripts/master/server-only.cjs --import tsx scripts/clubs/promote.ts",
     "start": "next start",
     "lint": "next lint",
-    "typecheck": "tsc --noEmit -p tsconfig.all.json",
+    "typecheck": "node scripts/typecheck.mjs",
     "test": "vitest run",
     "repo:hygiene": "node scripts/check-repo-hygiene.mjs",
     "assets:provenance": "node scripts/life/asset-provenance.mjs",
