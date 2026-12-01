@@ -47,12 +47,9 @@ export function storyLevel(base: Level): StoryLevel {
     level.steps.push(...plan.steps); level.pickups.push(...plan.pickups)
     plans[planKey(m.id, a.id)] = plan; picks[planKey(m.id, a.id)] = plan.pickups.map((_, i) => at + i)
   }
-  // stickers on the pavements, a few along the whole street: nobody sends him for them, he comes across them
-  const free: number[] = [], gateZ = -(base.length - 14)
-  ;[0.12, 0.27, 0.41, 0.58, 0.72, 0.9].forEach((f, k) => {
-    const q = walkableNear(level, (k % 2 ? 1 : -1) * (base.half + 2.2 + (k % 3) * 0.7), Math.round(gateZ * f) + 3)
-    free.push(level.pickups.length); level.pickups.push({x: q.x, z: q.z, kind: 'sticker', step: null})
-  })
+  // stickers on the pavements: nobody sends him for them, he comes across them half way along the walks he is sent on
+  const free: number[] = []
+  for (const sp of stickerSpots(base)) { const q = walkableNear(level, sp.x, sp.z); free.push(level.pickups.length); level.pickups.push({x: q.x, z: q.z, kind: 'sticker', step: null}) }
   // knots of people singing on the main street, between the crossings (RUSH's own rings): on a matchday walk, stand in
   // one a moment and the song carries him — the walk to the ground has something in it (feel pass)
   const gate = -(base.length - 14)
@@ -63,6 +60,27 @@ export function storyLevel(base: Level): StoryLevel {
   // a new life's offers are in the level from the start: the picture always has somebody to mark
   level.hood!.jobs.push(...nextMissions(newLife()).map(o => offerJob(sl, o)))
   return sl
+}
+
+/**
+ * Where the street's own stickers lie (feel pass, 01.12.2026: the first half hour walked 110-120 s with nothing
+ * happening, most of it the same walk from home to the pitch three times). One half way along the walk from home to each
+ * place a boy is sent to (down the main street's pavement on that place's side, then along its side street), and two on
+ * the long way to the ground; six in all, whatever the club. The game puts them back after every mission.
+ */
+export function stickerSpots(base: Level): {x: number; z: number}[] {
+  const h = base.hood!, home = h.places.find(p => p.id === 'home') ?? {x: 0, z: base.start.z}, kerb = base.half + 2.2
+  const out: {x: number; z: number}[] = []
+  const along = (p: {x: number; z: number}, f: number, side: number) => {
+    const sideStreet = Math.abs(p.x) > kerb + 3, main = Math.abs(p.z - home.z), cross = sideStreet ? Math.abs(p.x) - kerb : 0, d = (main + cross) * f, dir = Math.sign(p.z - home.z) || -1
+    return d <= main ? {x: side * kerb, z: home.z + dir * d} : {x: side * (kerb + d - main), z: p.z}
+  }
+  for (const id of ['kiosk', 'corner', 'school', 'pitch'] as const) { const p = h.places.find(q => q.id === id); if (p) out.push(along(p, 0.5, Math.sign(p.x) || -1)) }
+  const ground = h.places.find(p => p.id === 'ground') ?? {x: 0, z: base.goal.z}
+  out.push(along(ground, 1 / 3, 1), along(ground, 2 / 3, -1))
+  // a club whose hood lacks a place still has six (the old spread along the street)
+  for (let k = 0; out.length < 6; k++) out.push({x: (k % 2 ? 1 : -1) * kerb, z: Math.round(base.goal.z * (0.2 + 0.15 * k))})
+  return out.slice(0, 6)
 }
 
 /** keep off the street everything that is not the open plan's (a thing is his only when a job asks for it) */
@@ -197,6 +215,8 @@ export function finishStory(run: HoodRun, sl: StoryLevel, play: StoryPlay): {pla
   const choice = mission.complication ? (mission.complication.choices.find(c => c.id === play.choice) ?? mission.complication.choices[0]!).id : null
   const next = newPlay(out.state)
   syncOffers(run, sl, next)
+  // a new week's stickers are out on the pavements when a mission is done (the game and the playthrough harness alike)
+  for (const i of sl.free) run.sim.got[i] = false
   return {play: next, mission, approach, choice, events: out.events, delta: deltaOf(play.state, out.state)}
 }
 
