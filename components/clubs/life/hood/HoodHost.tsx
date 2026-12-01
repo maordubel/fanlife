@@ -35,7 +35,7 @@ import {castFace, loadFlow, pick, PLATE_HINT, urlOf, type FlowManifest} from '@/
 import {CLUB_TOWN, TOWN_PEOPLE} from '@/lib/life/flowArtSpec'
 import type {ArchiveRef} from '@/lib/life/universal/types'
 import {WORKER_PAPER, workerBridge, workerDoc, workerFace, workerPlate, workerProp} from '@/lib/life/hood/workerArt'
-import {CAST_OF_PERSON, castName, castPlate, packNamesOf} from '@/lib/life/hood/cast'
+import {CAST_OF_PERSON, castName, castPlate, castWhoAt, packNamesOf} from '@/lib/life/hood/cast'
 import {BagScreen} from './BagScreen'
 import {COLD_OPEN, feelAfterCards, feelEffect, feelFinish, feelHud, feelStart, feelStep, feelVars, newFeel, type FeelHud, type FeelNote, type FeelState} from '@/lib/life/hood/story/feel/session'
 import {heartOf, recapOf} from '@/lib/life/hood/story/feel/voice'
@@ -250,11 +250,14 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   const accentRef = useRef(accent); accentRef.current = accent
 
   /** the names the words print: the cast's first name, or the role's own word */
+  const streetYear = yearOf(club.born, play.state.age)
   const names = useMemo(() => {
     const out: Record<string, string> = {}
     for (const p of level.hood!.people) out[p.id] = p.name ?? hoodWord(`hood.who.${p.id}` as HoodKey)
+    // the neighbour slot is Ilan until 1999 and Batya from 2000 (the owner's directors' book; cast.ts → castWhoAt)
+    if (castWhoAt('neighbour', streetYear) === 'ilan') out.neighbour = castName(club.id, 'ilan', packNamesOf(club), hoodWord) ?? out.neighbour!
     return out
-  }, [level])
+  }, [level, streetYear, club])
   const namesRef = useRef(names); namesRef.current = names
   /** THE WORKER's people (rule life-cast-is-the-workers): the boy's name THE WORKER gives him on its club, and the father's name as the street says it */
   const heroDefault = useMemo(() => castName(club.id, 'hero', null, hoodWord) ?? hoodWord('hood.name.default'), [club.id])
@@ -263,8 +266,8 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   // the story's words name people by their first names (or the role's own word, lower case, mid-sentence)
   const storyVars = useMemo(() => {
     const own = (id: string) => level.hood!.people.find(p => p.id === id)?.name ?? hoodWord(`hood.who.${id}` as HoodKey).toLowerCase()
-    return {mate: own('mate'), kiosk: own('kiosk'), neighbour: own('neighbour'), name: shell.name || heroDefault}
-  }, [level, shell.name, heroDefault])
+    return {mate: own('mate'), kiosk: own('kiosk'), neighbour: names.neighbour ?? own('neighbour'), name: shell.name || heroDefault}
+  }, [level, shell.name, heroDefault, names])
   // a line made for this talk alone (the street's own words about the club's record): printed as prepared
   const saidRef = useRef<Record<string, string>>({}), talksRef = useRef<Record<string, number>>({})
   const w = useCallback((k: string, extra: Record<string, string> = {}) => k === 'hood.name.default' ? heroDefault : k.startsWith('say:') ? saidRef.current[k] ?? '' : k.startsWith('story.') || k.startsWith('feel.') || k.startsWith('era.') ? storyWord(k, {...storyVars, ...feelVars(feelRef.current, playRef.current), ...extra}) : k.startsWith('watch.') ? watchWord(k as WatchKey, extra) : hoodWord(k, {...vars, ...extra}), [vars, storyVars, heroDefault])
@@ -1263,7 +1266,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   const faceOf = (who: string): string | null => {
     const a = play.state.age, as = who === 'dad' ? 'father' : who === 'mate' ? (a >= 19 ? 'man' : a >= 13 ? 'teen' : 'mate') : who === 'kiosk' ? 'kiosk' : who === 'neighbour' ? 'neighbour' : who === 'mum' ? 'mother' : who
     // THE WORKER's club: THE WORKER's own plate of this person at this age; every other club: its town's painted face, else a universal one
-    const own = who in CAST_OF_PERSON || who === 'mum' ? castPlate(club.id, who === 'mum' ? 'mum' : CAST_OF_PERSON[who as keyof typeof CAST_OF_PERSON], a) : null
+    const own = who in CAST_OF_PERSON || who === 'mum' ? castPlate(club.id, who === 'mum' ? 'mum' : castWhoAt(who as keyof typeof CAST_OF_PERSON, yearOf(club.born, a)), a, yearOf(club.born, a)) : null
     return own ?? castFace(flow, folk, as) ?? workerFace(who)
   }
   // the first shirt is the one the club wore the season he was seven (the kit archive's own studio-cut SVG)

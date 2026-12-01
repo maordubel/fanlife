@@ -1,6 +1,6 @@
 import {existsSync, readFileSync} from 'node:fs'
 import {describe, expect, it} from 'vitest'
-import {CAST_NEVER, CAST_WHO, HOOD_CAST, MEMORY_EVENTS, MEMORY_FROM_FLAGS, WORKER_CLUB, castLook, castName, castNameKeys, castPlate, memoryOf, packNamesOf, type CastWho} from '@/lib/life/hood/cast'
+import {CAST_NEVER, CAST_WHO, castWhoAt, HOOD_CAST, MEMORY_EVENTS, MEMORY_FROM_FLAGS, WORKER_CLUB, castLook, castName, castNameKeys, castPlate, memoryOf, packNamesOf, type CastWho} from '@/lib/life/hood/cast'
 import {BOOK_CLUBS, CAST_WORDS} from '@/lib/life/hood/cast-words'
 import {hoodWord, HOOD_WORDS} from '@/lib/life/hood/words'
 import {lookFor, type LookPick} from '@/lib/life/hood/looks'
@@ -106,6 +106,13 @@ describe('LIFE · the hood is THE WORKER\'s cast, on every club (lib/life/hood/c
     expect(lookFor(index, {role: 'friend', club: WORKER_CLUB, decade: '80s'})?.id).toBe('hta-ofir')
     expect(lookFor(index, {role: 'father', club: WORKER_CLUB, decade: '80s'})?.id).toBe('hta-kobi')
     expect(lookFor(index, {role: 'friend', club: 'olympiacos', decade: '80s'})?.family).toBe('universal')
+  })
+  it('the neighbour slot is Ilan until 1999 and Batya from 2000 (the owner\'s directors\' book), one person id', () => {
+    expect(castWhoAt('neighbour', 1986)).toBe('ilan'); expect(castWhoAt('neighbour', 1999)).toBe('ilan'); expect(castWhoAt('neighbour', 2000)).toBe('neighbour')
+    expect(castWhoAt('neighbour', null)).toBe('neighbour'); expect(castWhoAt('dad', 1986)).toBe('dad')
+    expect(castPlate(WORKER_CLUB, 'neighbour', 25, 1999)).toBeNull(); expect(castPlate(WORKER_CLUB, 'neighbour', 25, 2003)).toBe('/life/art/faceBatya.webp')
+    expect(castPlate(WORKER_CLUB, castWhoAt('neighbour', 1986), 8, 1986)).toBeNull()   // Ilan shares Rafi's plate: a gap, no face
+    expect(name(WORKER_CLUB, castWhoAt('neighbour', 1986))).toBe('Ilan'); expect(name('olympiacos', castWhoAt('neighbour', 1990))).toBe('Alexandros')
   })
   it('the street knows the family: the kiosk and next door name the father, with words for both', () => {
     const things = {crest: null, kits: [], cards: [{id: 'x', code: 'X', name: 'The Nine', from: 1980, to: 1990, src: null, kit: null}]}

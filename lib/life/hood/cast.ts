@@ -293,6 +293,16 @@ export const CAST_NEVER: readonly string[] = [
 /** the hood's person → his cast row */
 export const CAST_OF_PERSON: Readonly<Record<PersonId, CastWho>> = {dad: 'dad', mate: 'mate', kiosk: 'kiosk', neighbour: 'neighbour'}
 
+/**
+ * The neighbour slot by the year the street is in (owner's directors' book, 1.12.2026): Ilan, the 1986 neighbour who hears the
+ * match through the wall, until 1999; Batya from 2000. One person id (`neighbour`), so bonds and saves do not move.
+ */
+export const NEIGHBOUR_FROM_2000 = 2000
+export function castWhoAt(person: PersonId, year: number | null | undefined): CastWho {
+  const who = CAST_OF_PERSON[person]
+  return who === 'neighbour' && typeof year === 'number' && year < NEIGHBOUR_FROM_2000 ? 'ilan' : who
+}
+
 /** the stage of the hero's life at an age */
 export const stageAt = (age: number): StageId => (age >= 31 ? 'adult' : age >= 19 ? 'young' : age >= 13 ? 'teen' : 'child')
 
@@ -339,8 +349,9 @@ export function packNamesOf(club: {cast?: Readonly<Record<string, {name: string;
 }
 
 /** THE WORKER's plate of this person at the hero's age: THE WORKER's club only, and only from the year THE WORKER draws him */
-export function castPlate(club: string, who: CastWho, heroAge: number): string | null {
+export function castPlate(club: string, who: CastWho, heroAge: number, /** the street's year: Batya's plate only from 2000 */ year?: number | null): string | null {
   if (club !== WORKER_CLUB) return null
+  if (who === 'neighbour' && typeof year === 'number' && year < NEIGHBOUR_FROM_2000) return null
   let stem: string | null = null
   for (const [from, plate] of HOOD_CAST[who].faces) if (heroAge >= from) stem = plate
   return stem ? `/life/art/${stem}.webp` : null
