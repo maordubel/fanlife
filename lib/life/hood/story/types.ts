@@ -86,6 +86,8 @@ export type Mission = {
   prep?: string
   /** a painful night: quiet, no night under it, and he may let it go at no cost (`director.skip`) */
   quiet?: true
+  /** what failing it is (`miss.ts`): the club tracks carry it here; the written life's are in `WRITTEN_FAILS` */
+  fail?: import('./miss').Fail
 }
 
 export type OpenMission = {id: string; approach: string}

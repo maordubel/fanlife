@@ -30,7 +30,7 @@ import {ask as askStreet, lastLived, moodFlag, newBrain, type Reaction, type Str
 import {loadStep} from '@/lib/life/hood/matchday'
 import {afterLeaving, chapterEnd, due as liveDue, liveCue, liveLine, minuteAt, timeline, type LiveEv, type Timeline, type Way as LiveWay} from '@/lib/life/hood/liveMatch'
 import {chapter as chapterOf, missionById, stageOf as stageOfAge, storyWord} from '@/lib/life/hood/story'
-import {applyEffect, beatsAfter, carried, complicationTalk, fastForward, finishStory, focusOf, giversOf, keepOff, newPlay, openingBeat, planKey, stepDone, storyLevel, storyTalk, syncOffers, wantsComplication, type Beat, type StoryPlay} from '@/lib/life/hood/story/play'
+import {startAt as lifeAt, applyEffect, beatsAfter, carried, complicationTalk, finishStory, focusOf, giversOf, keepOff, newPlay, openingBeat, planKey, stepDone, storyLevel, storyTalk, syncOffers, wantsComplication, type Beat, type StoryPlay} from '@/lib/life/hood/story/play'
 import {castFace, loadFlow, pick, PLATE_HINT, urlOf, type FlowManifest} from '@/lib/life/hood/flowRef'
 import {CLUB_TOWN, TOWN_PEOPLE} from '@/lib/life/flowArtSpec'
 import type {ArchiveRef} from '@/lib/life/universal/types'
@@ -85,6 +85,16 @@ import {EYE_RIGHT, eyeFlag, shirtEye} from '@/lib/life/hood/shirtEye'
 import {seasonLabel} from '@/lib/life/hood/album'
 import {CaptionCard} from './CaptionCard'
 import {captionFlag, captionFor} from '@/lib/life/hood/caption'
+import {carryOn, missCardFor, type Fail} from '@/lib/life/hood/story/miss'
+import {MissedCard} from './MissedCard'
+import {trackOfMission} from '@/lib/life/hood/story/tracks'
+import {ARRIVAL_FLAG, OPENING_FILM, arrivalDue} from '@/lib/life/hood/arrival'
+import {SprayWall} from './SprayWall'
+import {reactionKey, sprayPalette, type SprayResult} from '@/lib/life/hood/spray'
+import {decalFlag, sprayedFlag, wallDue} from '@/lib/life/hood/story/tracks'
+import {yellowBanned} from '@/lib/brand/yellowBan'
+import {isYellowHex} from '@/lib/isYellow'
+import type {MissSnap} from '@/lib/life/hood/save'
 import {thoughtOf} from '@/lib/life/hood/resume'
 import {OWED_FLAG, echoAt, echoFlag, sceneAt, sceneById, sceneFlag, sceneView, type SceneAt} from '@/lib/life/hood/scenes'
 import {inCourt} from '@/lib/life/hood/places/court'
@@ -209,6 +219,8 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
     return ctx
   }, [seed])
   const shirtsRef = useRef<number[]>([]), [shirts, setShirts] = useState<number[]>([]), slipRef = useRef<string | null>(null)
+  // MISSED IT (story/miss.ts): the life as it stood before the decision now being played, the card when it slipped, and the rest of the ending it holds back
+  const missRef = useRef<MissSnap | null>(null), [missFail, setMissFail] = useState<Fail | null>(null), missLand = useRef<((witness: boolean) => void) | null>(null)
   const filmRef = useRef<{id: FilmId; t: number; world: FilmWorld; shot: number; cues: {at: number; cue: string}[]; frame: FilmFrame | null} | null>(null), [glass, setGlass] = useState<FilmGlass | null>(null), afterFilm = useRef<(() => void) | null>(null), /** bridges waiting for the street to be free (film.ts → BRIDGES), what each was played for, and the body's turn under an age cut */ bridgeQ = useRef<BridgeAsk[]>([]), bridgeSeen = useRef(new Set<string>()), /** sim.t when the last film ended (a bridge never follows a film at once) */ filmEnd = useRef(-1e9), bannerBusy = useRef(0), turnRef = useRef<(() => void) | null>(null), dayWas = useRef<{week: number; day: number} | null>(null), [filmTitle, setFilmTitle] = useState<{title: string | null; bill: {from: string; to: string} | null} | null>(null)
   const coldRef = useRef({t: 0, shot: -1})
   // the street as the way-finder reads it: the main road, its side streets, and the places with one way in
@@ -279,12 +291,12 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   const persist = useCallback(() => {
     const run = runRef.current!
     const p = playRef.current
-    writeSave(storeRef.current, club.id, snapshot(run, shellRef.current.name, waypointRef.current, wearRef.current, {state: p.state, plan: p.plan, choice: p.choice}, clockRef.current, cardsRef.current, {shirts: shirtsRef.current, slip: slipRef.current}))
+    writeSave(storeRef.current, club.id, snapshot(run, shellRef.current.name, waypointRef.current, wearRef.current, {state: p.state, plan: p.plan, choice: p.choice}, clockRef.current, cardsRef.current, {shirts: shirtsRef.current, slip: slipRef.current, miss: missRef.current}))
   }, [club.id])
   const freshRun = useCallback((p: StoryPlay = newPlay()) => {
     runRef.current = startHood(level)
     clockRef.current = clock0
-    cardsRef.current = []; setCards([]); setFound(null); shirtsRef.current = []; setShirts([]); slipRef.current = null; filmRef.current = null; setGlass(null); afterFilm.current = null; filmEnd.current = -1e9; bridgeQ.current = []; bridgeSeen.current.clear(); turnRef.current = null; dayWas.current = null; pgRef.current = null
+    cardsRef.current = []; setCards([]); setFound(null); shirtsRef.current = []; setShirts([]); slipRef.current = null; missRef.current = null; setMissFail(null); missLand.current = null; filmRef.current = null; setGlass(null); afterFilm.current = null; filmEnd.current = -1e9; bridgeQ.current = []; bridgeSeen.current.clear(); turnRef.current = null; dayWas.current = null; pgRef.current = null
     feelRef.current = newFeel({born: club.born, country: club.country, name: shellRef.current.name})
     if (probe) (window as unknown as {__hood?: unknown}).__hood = runRef.current
     setPlay(p); syncOffers(runRef.current, sl, p)
@@ -296,6 +308,8 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
     restore(run, s)
     if (clockAt === undefined && typeof s.clock === 'number') clockRef.current = wrapDay(s.clock)
     cardsRef.current = s.cards ?? []; setCards(cardsRef.current); shirtsRef.current = s.shirts ?? []; setShirts(shirtsRef.current); slipRef.current = s.slip ?? null
+    // a decision saved before it was played comes back with the life (a reload mid-decision: the same promise, the same keep)
+    missRef.current = s.miss ?? null
     // the story: a save from before it starts the story at its beginning; an open mission comes back where it stood
     const st = s.story, plan = st?.plan && sl.plans[st.plan] && st.state.open && planKey(st.state.open.id, st.state.open.approach) === st.plan ? sl.plans[st.plan]! : null
     const p: StoryPlay = st ? {state: plan ? st.state : {...st.state, open: null}, plan: plan ? st!.plan : null, choice: plan ? st!.choice : null, asked: false} : newPlay()
@@ -589,12 +603,18 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       // a glass still up when the mission ends (a walk that arrives with its last step): it ends as it stands, never unanswered
       if (pgRef.current) { const g = pgRef.current; pgApply.current({g, ev: [{k: 'end', result: glassLeave(g)}]}) }
       pgWalk.current(run)
-      const ff = feelFinish(feelRef.current, {run, sl, play: playRef.current})
+      const ff0 = feelFinish(feelRef.current, {run, sl, play: playRef.current})
+      const m0 = playRef.current.plan ? missionById(playRef.current.plan.split('/')[0]!) : null
+      const fail = m0 ? missCardFor(m0, {slip: ff0.slip, snapFor: missRef.current?.mission ?? null}) : null
+      // the way slipped on a mission that can be missed: the card first; the ending waits for his answer (Carry on), or never comes (Try again)
+      const land = (witness: boolean) => {
+      const ff = witness && m0 ? {...ff0, play: {...ff0.play, state: {...ff0.play.state, flags: {...ff0.play.state.flags, ...Object.fromEntries(carryOn(m0).flatMap(e => 'flag' in e ? [[e.flag, e.v ?? true]] : []))}}}} : ff0
+      missRef.current = null
       showNotes(ff.notes)
       const fin = finishStory(run, sl, ff.play)
       // (a new week's stickers are out on the pavements: finishStory puts them back)
       setPlay(fin.play); setJobState(run.job); setObjIx(-1)
-      const night = fin.mission.kind === 'main' ? nightOf(fin.mission.id) : null
+      const night = fin.mission.kind === 'main' || trackOfMission(fin.mission.id) ? nightOf(fin.mission.id) : null
       // the night joins the worn shirt's record only when he has lived it (the spoiler gate); the lucky one is spoken of
       { const wr = wardRef.current, ps = {...fin.play.state}, oc = outcomeOf(night?.match)
         // the street carries the mood of a night he has lived, for two days (streetBrain.ts → moodFlag asks the spoiler gate itself)
@@ -639,11 +659,14 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
         return
       }
       if (fid) playFilm(fid, cards); else cards()
+      }
+      if (fail) { missLand.current = land; setMissFail(fail); cue('click'); go({t: 'missed'}); return }
+      land(false)
       return
     }
     const cm = wantsComplication(run, playRef.current)
     if (cm) { setPlay({...playRef.current, asked: true}); const c = complicationTalk(cm); if (c) openScript(c) }
-  }, [sl, setPlay, nightOf, club.id, persist, showBanner, w, go, openScript, showNotes, playFilm])
+  }, [sl, setPlay, nightOf, club.id, persist, showBanner, w, go, openScript, showNotes, playFilm, cue])
 
   const handle = useCallback((evs: HoodEvent[]) => {
     const run = runRef.current!, j = run.level.hood!.jobs[0]
@@ -683,12 +706,18 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
         if (e.id) {
           setPlace(e.id); timers.current.place = window.setTimeout(() => setPlace(null), 2600)
           { const st = playRef.current.state; if (!st.flags[BEEN + e.id]) setPlay({...playRef.current, state: {...st, flags: {...st.flags, [BEEN + e.id]: true}}}) }
+          // the first time he is at the ground for a night: the road, his father's shoulder, the child's look (arrival.ts)
+          { const pl = playRef.current, om = pl.plan ? missionById(pl.plan.split('/')[0]!) : null, due = arrivalDue({place: e.id as PlaceId, flags: pl.state.flags, open: om})
+            if (due) { setPlay({...pl, state: {...pl.state, flags: {...pl.state.flags, [ARRIVAL_FLAG]: true}}}); window.setTimeout(persist, 0); if (due === 'film' && shellRef.current.screen === 'playing') playFilm('first-arrival', () => afterward()) } }
+          // the wall on the way up: the piece is sprayed now, as the real act (spray.ts)
+          { const pl = playRef.current, open = pl.plan?.split('/')[0] ?? null
+            if (wallDue({place: e.id, open, flags: pl.state.flags}) && shellRef.current.screen === 'playing') go({t: 'spray'}) }
           if (waypointRef.current === e.id) { setWaypoint(null); waypointRef.current = null; showBanner('minor', w('hood.hud.arrived', {place: w(`hood.place.${e.id}`)})) }
         } else setPlace(null)
       }
     }
     if (evs.length) afterward()
-  }, [openTalk, persist, showBanner, w, setPlay, afterward, cue, club.things, club.born])
+  }, [openTalk, persist, showBanner, w, setPlay, afterward, cue, club.things, club.born, playFilm, go])
 
   const endTalk = useCallback(() => {
     setTalk(null); go({t: 'talkEnd'})
@@ -705,11 +734,14 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
     if (s.effect === 'hood:rail') { setTalk(null); go({t: 'talkEnd'}); setAtKiosk(true); go({t: 'open', to: 'cupboard'}); return }
     const run = runRef.current!
     if (s.effect?.startsWith('story:feel:')) { const fe = feelEffect(feelRef.current, {run, sl, play: playRef.current}, s.effect); if (fe.play !== playRef.current) setPlay(fe.play); showNotes(fe.notes) }
+    // before a decision that can be missed, the whole life as it stands (story/miss.ts): Try again puts exactly this back
+    const pre = s.effect?.startsWith('story:accept:') ? snapshot(run, shellRef.current.name, waypointRef.current, wearRef.current, {state: playRef.current.state, plan: playRef.current.plan, choice: playRef.current.choice}, clockRef.current, cardsRef.current, {shirts: shirtsRef.current, slip: slipRef.current}) : null
     const before = playRef.current, out = applyEffect(run, sl, playRef.current, s.effect)
     if (out.play !== playRef.current) setPlay(out.play)
     const a = out.act
     let dirty = false
     if (a?.k === 'accepted') {
+      if (pre) missRef.current = {mission: a.mission.id, at: pre}
       cue('stamp-new')
       // one banner, the title only (the night's line would tell the result before he has lived it)
       showBanner('major', w('story.banner.accepted'), w(`story.m.${a.mission.id}.title`), OPEN.bannerMs)
@@ -718,7 +750,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       openAt.current = performance.now(); performance.mark('life:accept'); setOpening(true)
     } else if (a?.k === 'day') { showBanner(a.events.some(e => e.k === 'week') ? 'major' : 'minor', w(`story.day.${out.play.state.day}`), a.events.some(e => e.k === 'week') ? w('story.banner.week') : undefined); setJobState(run.job); dirty = true }
     else if (a?.k === 'skipped') { pendingDone.current = true; setJobState(run.job); dirty = true }
-    else if (a?.k === 'dropped') { setJobState(run.job); setObjIx(-1); dirty = true }
+    else if (a?.k === 'dropped') { missRef.current = null; setJobState(run.job); setObjIx(-1); dirty = true }
     // the table sat at for the first time: it opens at once
     if (s.effect && /^story:heist:.+:table$/.test(s.effect) && out.play !== before) window.setTimeout(() => setTableOn(true), 0)
     // one save per accept: endTalk saves when the talk ends here; a talk that goes on saves once, deferred
@@ -740,15 +772,24 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
 
   const finishIntro = useCallback(() => {
     // the QA stand may start at a later chapter (the director walked on without the street); a life always starts on its title card
-    const p = chapterAt && missionById(chapterAt) ? newPlay(fastForward(newPlay().state, chapterAt)) : newPlay()
+    const p = newPlay(lifeAt(club.id, chapterAt))
     freshRun(p); go({t: 'introDone'}); persist()
     // a new life wakes in his own room (opening.ts); the QA stand's later chapter starts in the street as before
     { const hp = level.hood?.home, r = runRef.current; wokeRef.current = !!hp && !!r && !chapterAt
       if (hp && r && wokeRef.current) { const wk = wakeSpot(hp); r.sim.x = wk.x; r.sim.z = wk.z; r.sim.heading = wk.heading } }
     // the cold open: Dad's offer is in his ear the moment the chapter card closes
     feelRef.current = feelStart({club, born: club.born ?? null, name: shellRef.current.name, run: runRef.current!, sl, play: p}).feel
-    setBeats([openingBeat(p.state)]); go({t: 'story'})
-  }, [freshRun, go, persist, chapterAt, club, sl])
+    const open = () => { setBeats([openingBeat(p.state)]); go({t: 'story'}) }
+    // Hapoel Tel Aviv's life opens on the shoulders (the book's first scene): no control, no clock, no score; then the life
+    if (OPENING_FILM[club.id] && !chapterAt && runRef.current) {
+      const r = runRef.current, wake = {x: r.sim.x, z: r.sim.z, h: r.sim.heading}
+      r.sim.x = level.start.x; r.sim.z = level.start.z
+      // (reduced motion, or nobody to carry him: the film is not played and the life opens at once, once)
+      playFilm(OPENING_FILM[club.id]!, () => { r.sim.x = wake.x; r.sim.z = wake.z; r.sim.heading = wake.h; open() })
+      return
+    }
+    open()
+  }, [freshRun, go, persist, chapterAt, club, sl, level, playFilm])
   const startNew = useCallback((raw: string) => { go({t: 'name', name: cleanName(raw)}) }, [go])
   /** the one line he leaves with and comes back to (resume.ts → thoughtOf), in words */
   const thoughtText = useCallback((p: StoryPlay): string | null => { const st = p.state, did = dreamOf(st.flags), dv = did ? dreamView(did, st as DreamLife) : null
@@ -756,6 +797,32 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
     if (!t) return null
     const v = {...t.vars}; if (v.thing) { const th = w(v.thing); v.thing = th.charAt(0).toLowerCase() + th.slice(1) } if (v.who) v.who = namesRef.current[v.who as PersonId] ?? hoodWord(`hood.who.${v.who}`); if (v.dream) v.dream = w(v.dream)
     return w(t.key, v) }, [w, nights])
+  /** the wall's piece is done: kept on the wall with the life, the street reacts, and a can that ran dry before the outline is the way's soft slip */
+  const sprayPal = useMemo(() => sprayPalette([club.skin.p, club.skin.s, club.skin.t], {banYellow: yellowBanned(club.id), yellow: isYellowHex, dark: 'black', light: 'white'}), [club.skin, club.id])
+  const sprayDone = useCallback((r: SprayResult, decal: string) => {
+    const pl = playRef.current, id = pl.plan?.split('/')[0] ?? null
+    if (id) setPlay({...pl, state: {...pl.state, flags: {...pl.state.flags, [sprayedFlag(id)]: r.grade, [decalFlag(id)]: decal}}})
+    if (r.grade === 'out' && feelRef.current.ch) feelRef.current.ch.late = true
+    go({t: 'sprayDone'}); cue(r.grade === 'clean' ? 'crowd-claps' : 'objective'); window.setTimeout(persist, 0)
+    showBanner('minor', hoodWord(reactionKey(r)))
+  }, [go, cue, persist, showBanner, setPlay])
+  /** MISSED IT → Try again: the life exactly as it stood before the decision (no film again, no second ticket or keep), and the offer again */
+  const missRetry = useCallback(() => {
+    const snap = missRef.current, m = snap ? missionById(snap.mission) : null, hint = missFail?.hint ?? null
+    setMissFail(null); missLand.current = null
+    if (snap) loadSave(snap.at)
+    go({t: 'missedDone'}); window.setTimeout(persist, 0)
+    if (hint) showBanner('minor', w(hint))
+    if (m) window.setTimeout(() => { if (shellRef.current.screen === 'playing') openScript(storyTalk(playRef.current, m.giver)) }, 350)
+  }, [missFail, loadSave, go, persist, showBanner, w, openScript])
+  /** MISSED IT → Carry on with what happened: where he was is kept as the way he lived it, and the ending goes on in order */
+  const missCarry = useCallback(() => {
+    const land = missLand.current
+    setMissFail(null); missLand.current = null
+    go({t: 'missedDone'})
+    showBanner('minor', w('hood.miss.carried'))
+    land?.(true)
+  }, [go, showBanner, w])
   const doContinue = useCallback(() => {
     const s = readSave(storeRef.current, club.id)
     if (!s) return
@@ -790,11 +857,11 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
     setSavedName(s?.name ?? '')
     go({t: 'booted', hasSave: !!s, play: start === 'play', name: s?.name ?? ''})
     // the QA stand goes straight to the street: a fresh life there, on its first card
-    if (start === 'play') { const p = chapterAt && missionById(chapterAt) ? newPlay(fastForward(newPlay().state, chapterAt)) : newPlay(); freshRun(p); feelRef.current = feelStart({club, born: club.born ?? null, name: shellRef.current.name, run: runRef.current!, sl, play: p}).feel; setBeats([openingBeat(p.state)]); go({t: 'story'}) }
+    if (start === 'play') { const p = newPlay(lifeAt(club.id, chapterAt)); freshRun(p); feelRef.current = feelStart({club, born: club.born ?? null, name: shellRef.current.name, run: runRef.current!, sl, play: p}).feel; setBeats([openingBeat(p.state)]); go({t: 'story'}) }
   }, [ready, club, go, start, chapterAt, freshRun, sl])
   useEffect(() => { if (shell.screen !== 'boot') { const t = window.setTimeout(() => setBootGone(true), 900); return () => window.clearTimeout(t) } }, [shell.screen])
   useEffect(() => () => { window.clearTimeout(timers.current.banner); window.clearTimeout(timers.current.place) }, [])
-  useEffect(() => { if (probe) { const win = window as unknown as {__hood?: unknown; __hoodShell?: unknown}; win.__hood = runRef.current; win.__hoodShell = {go, amb: () => ambRef.current, street: () => ({ctx: streetNow(), log: brainLog.current, mem: brainRef.current}), game: () => gameRef.current, beat: (b: Beat) => { setBeats([b]); go({t: 'story'}) }, after: (mission: string) => { setBeats([{k: 'aftermath', mission, night: nights[mission] ?? null, delta: {bonds: [], money: 0, rep: 0, kept: []}, approach: ''}]); go({t: 'story'}) }, nights: () => nights, state: () => playRef.current.state, film: (id: FilmId, from?: number) => { if (!isBridge(id)) return playFilm(id, null); const a = playRef.current.state.age; playBridge({id, ages: id === 'age-jump' || id === 'same-scarf' ? {from: from ?? Math.max(6, a - 10), to: a} : undefined}) }, bridges: () => bridgeQ.current, patch: (st: Partial<StoryPlay['state']>) => setPlay({...playRef.current, state: {...playRef.current.state, ...st}}), get screen() { return shellRef.current.screen }, openTalk, get story() { return playRef.current }, get giver() { return focusOf(playRef.current)?.giver ?? null }, nextBeat, get opened() { return lastOpen.current }} } }, [probe, go, openTalk, nextBeat, playFilm, playBridge])
+  useEffect(() => { if (probe) { const win = window as unknown as {__hood?: unknown; __hoodShell?: unknown}; win.__hood = runRef.current; win.__hoodShell = {go, amb: () => ambRef.current, street: () => ({ctx: streetNow(), log: brainLog.current, mem: brainRef.current}), game: () => gameRef.current, beat: (b: Beat) => { setBeats([b]); go({t: 'story'}) }, after: (mission: string) => { setBeats([{k: 'aftermath', mission, night: nights[mission] ?? null, delta: {bonds: [], money: 0, rep: 0, kept: []}, approach: ''}]); go({t: 'story'}) }, nights: () => nights, state: () => playRef.current.state, film: (id: FilmId, from?: number) => { if (!isBridge(id)) return playFilm(id, null); const a = playRef.current.state.age; playBridge({id, ages: id === 'age-jump' || id === 'same-scarf' ? {from: from ?? Math.max(6, a - 10), to: a} : undefined}) }, bridges: () => bridgeQ.current, patch: (st: Partial<StoryPlay['state']>) => setPlay({...playRef.current, state: {...playRef.current.state, ...st}}), get screen() { return shellRef.current.screen }, openTalk, /** the stand forces the open way to slip and lands it (MISSED IT is proved on the real path) */ slip: () => { if (feelRef.current.ch) feelRef.current.ch.late = true; pendingDone.current = true; afterward() }, miss: () => missRef.current, get story() { return playRef.current }, get giver() { return focusOf(playRef.current)?.giver ?? null }, nextBeat, get opened() { return lastOpen.current }} } }, [probe, go, openTalk, nextBeat, playFilm, playBridge, afterward])
 
   /* the picture */
   useEffect(() => {
@@ -1450,6 +1517,8 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       {matchMin !== null && screen === 'playing' && <div className={css.lgGlass + ' ' + css.lgMatchClock} role="status" data-life="hood-match-clock">{w('hood.md.clock', {minute: String(matchMin)})}</div>}
       {screen === 'film' && glass && <Film w={w} still={filmStill} scarf={{p: club.skin.p, s: club.skin.s}} glass={glass} shirt={(k => k ? {src: k.src, season: k.season} : null)(filmRef.current?.id === 'last-shot' ? nowKit : shirt)} crest={club.things?.crest ?? null} night={filmNight} goal={filmGoal} title={filmTitle?.title ?? null} bill={filmTitle?.bill ?? null} onSkip={endFilm} />}
       {screen === 'cupboard' && <Cupboard w={w} c={cup} crest={club.things?.crest ?? null} art={id => workerProp(`keep:${id}`)} links={{album: '/album', kits: `${clubHref}/kit-archive`, archive: `${clubHref}/history`}} onBuy={onBuy} onFilm={id => playFilm(id, null)} onClose={() => { setAtKiosk(false); go({t: 'back'}) }} onTab={to => { setAtKiosk(false); go({t: 'open', to}) }} ward={ward} kiosk={atKiosk ? kioskWindow(club.things, wardState, play.state.money, play.state.week) : null} onWear={y => wardDo(st => chooseShirt(club.things, st, y))} onLucky={y => wardDo(st => setLucky(club.things, st, y))} onRetire={y => wardDo(st => retireShirt(club.things, st, y))} onAgain={y => wardDo(st => wearAgain(st, y))} />}
+      {screen === 'spray' && <SprayWall w={w} palette={sprayPal} cue={cue} onDone={sprayDone} />}
+      {screen === 'missed' && missFail && <MissedCard w={w} fail={missFail} onRetry={missRetry} onCarry={missCarry} />}
       {screen === 'slip' && slipFrozen.current.length > 0 && <Slip w={w} slip={slipFrozen.current} triviaHref={`${clubHref}/play`} onPaid={onSlipPaid} onClose={() => go({t: 'back'})} />}
       {!bootGone && <Boot w={w} out={screen !== 'boot'} />}
       {error && <div className={css.lgErr}><section className={css.lgCard} role="alertdialog" aria-label={w('hood.boot.err')}><h2>{w('hood.brand')}</h2><p>{w('hood.err')}</p></section></div>}
