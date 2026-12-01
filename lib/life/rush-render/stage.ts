@@ -1319,7 +1319,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
         } else {
           // he looks at whoever calls to him and at the people he knows as he passes them
           let gx = 0, gz = 0, gd = 99
-          for (const q of level.hood.people) { const d = Math.hypot(q.x - sim.x, q.z - sim.z); if (d < 7 && d < gd) { gd = d; gx = q.x; gz = q.z } }
+          for (const q of level.hood.people) { if (q.gone) continue; const d = Math.hypot(q.x - sim.x, q.z - sim.z); if (d < 7 && d < gd) { gd = d; gx = q.x; gz = q.z } }
           const cap = ambNow?.captions[ambNow.captions.length - 1], ca = cap ? lifeDress?.anchor(cap.spot) : null
           if (ca && Math.hypot(ca.x - sim.x, ca.z - sim.z) < 14) { gd = 1; gx = ca.x; gz = ca.z }
           let gy = 0

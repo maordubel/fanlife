@@ -6,7 +6,7 @@
  */
 import {describe, expect, it} from 'vitest'
 import {accept, ahead, applyEffects, missionById, MISSIONS, newLife, nextMissions, resolve} from '@/lib/life/hood/story/director'
-import {HEISTS, NEEDS, tableWho, VERSIONS, VERSION_HOW, heistBeat, mondayId, prepId, streetAfter, tableFlag, versionOf, wasOf, wordFlag} from '@/lib/life/hood/story/heist'
+import {HEISTS, NEEDS, tableWho, tableView, isMonday, VERSIONS, VERSION_HOW, heistBeat, mondayId, prepId, streetAfter, tableFlag, versionOf, wasOf, wordFlag} from '@/lib/life/hood/story/heist'
 import {fastForward, storyTalk, newPlay} from '@/lib/life/hood/story/play'
 import {STORY_WORDS as WORDS} from '@/lib/life/hood/story/words'
 import {HEIST_WORDS} from '@/lib/life/hood/story/heist-words'
@@ -117,5 +117,25 @@ describe('the big night is a heist', () => {
       expect(v, k).not.toMatch(/\{/)
     }
     expect(MISSIONS.filter(m => m.prep).length).toBe(HEISTS.length * 4)
+  })
+
+  it('the kitchen table shows each thing open, being done or done (and how), and the night it adds up to; its preps are offered there only', () => {
+    const s0 = sit(at('the-way-in'), 'the-way-in')
+    const v = tableView(s0, ahead(s0), nextMissions(s0))!
+    expect(v.items.map(i => i.state)).toEqual(['open', 'open', 'open']); expect(v.version).toBe('gate')
+    expect(v.items[0]!.ways.map(w => w.effect)).toContain(`story:accept:${prepId('the-way-in', 'money')}:coupon`)
+    const s1 = play(s0, prepId('the-way-in', 'money'), 'coupon'), v1 = tableView(s1, ahead(s1), nextMissions(s1))!
+    expect(v1.items[0]).toMatchObject({state: 'done', way: 'coupon'}); expect(v1.version).toBe('radio')
+    const t = storyTalk(newPlay(s1), 'dad')
+    expect(t.nodes[t.start]!.line).toBe('story.heist.table.again')
+    expect(Object.values(t.nodes).flatMap(n => n.choices ?? []).some(c => String(c.effect).includes(prepId('the-way-in', 'people')))).toBe(false)
+    for (const k of ['story.heist.table.again', 'story.heist.table.open', 'story.heist.table.title', 'story.heist.table.hud', 'story.heist.table.as-it-stands', 'story.heist.table.close', 'story.heist.table.doing']) expect(WORDS[k], k).toBeTruthy()
+  })
+
+  it('the Monday talk is put first, before the next chapter, by the one he gave up', () => {
+    const s = fastForward(newLife(), 'too-dear-monday')
+    expect(isMonday(nextMissions(s)[0]!.mission)).toBe(true)
+    const t = storyTalk(newPlay(s), 'dad')
+    expect(t.start).toBe('m:too-dear-monday')
   })
 })

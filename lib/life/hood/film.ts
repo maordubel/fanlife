@@ -400,12 +400,14 @@ const LAST_SHOT_FILM: Film = {
   shots: [
     // the cupboard, open: held still, the camera at his shoulder, looking where he looks
     {dur: 3.6, lens: 'plate', caption: 'film.last-shot.1', at: (k, g) => {
-      const c = cam(add(add(g.H, g.d, -1.1), g.r, 0.35), 1.6, add(g.H, g.d, 0.9), 1.3, mix(40, 36, ease(k)))
+      // over his shoulder from a step back and to the side: he stands in the left of the frame, what he looks at fills the rest
+      const c = {...cam(add(add(g.H, g.d, -4.2), g.r, 2.0), mix(2.5, 2.3, ease(k)), add(g.H, g.d, 1.6), 1.0, mix(48, 44, ease(k))), near: 0.4}
       return {cam: c, hero: {...g.H, face: face(g.H, add(g.H, g.d, 1)), pose: {mood: 'warm', lookDown: 0.15}}, other: {...g.H, face: 0, pose: {}}} }},
     // the second hand: somebody small comes into the frame and hangs a first shirt of their own beside his
     {dur: 4.4, insert: 'shirt', cue: 'stamp-new', caption: 'film.last-shot.2', at: (k, g) => {
       const kid = add(add(g.H, g.r, mix(1.4, 0.55, ease(Math.min(1, k * 1.6)))), g.d, 0.2), hang = add(g.H, g.d, 0.85)
-      const c = cam(add(add(g.H, g.d, -1.3), g.r, 0.2), 1.45, add(g.H, g.d, 0.8), 1.15, 38)
+      // from the side, low: his hand and the small one's hand meet on the shirt between them
+      const c = {...cam(add(add(g.H, g.r, -2.4), g.d, 0.5), 1.35, add(g.H, g.d, 0.6), 1.05, g.tall ? 48 : 40), near: 0.4}
       return {cam: c, prop: {kind: 'shirt', x: hang.x, y: mix(1.0, 1.25, ease(k)), z: hang.z, face: face(hang, g.H), w: 0.46},
         hero: {...g.H, face: face(g.H, kid), pose: {mood: 'smile', lookDown: 0.3}},
         other: {...g.H, face: 0, pose: {}},

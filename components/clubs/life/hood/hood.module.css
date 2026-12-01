@@ -964,3 +964,35 @@
 @keyframes lgDialGlow { from { opacity: 0; transform: scale(.82); } 30% { opacity: 1; } to { opacity: 1; transform: scale(1.12); } }
 @media (min-width: 900px) { .lgBridgeTitle { font-size: 1.375rem; } }
 @media (prefers-reduced-motion: reduce) { .lgBill, .lgDial, .lgDial span, .lgDial i, .lgBridgeTitle { animation: none; } .lgBill b[data-new='true'] { animation: none; clip-path: inset(0); } }
+/* THE KITCHEN TABLE (TableCard.tsx): the table top, a sheet of paper on it, three lines in Dad's hand. On a phone a sheet
+   above the thumbs with the street behind; at a desk a card at the side */
+.lgTable { position: absolute; inset-inline: 10px; inset-block-end: calc(var(--lg-safe-b) + 96px); z-index: 7; display: grid; gap: 8px; padding: 12px; border-radius: 16px; border: 1px solid var(--lg-line);
+  background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--life-scene-black) 70%, var(--lg-accent) 12%) 0 38px, color-mix(in srgb, var(--life-scene-black) 78%, var(--lg-accent) 8%) 38px 40px); box-shadow: 0 10px 28px -10px color-mix(in srgb, var(--life-scene-black) 70%, transparent); }
+.lgTablePaper { transform: rotate(-1deg); background: var(--lg-cream); color: var(--life-scene-black); padding-block: 12px 10px; padding-inline: 16px; border-radius: 3px; box-shadow: 0 3px 0 color-mix(in srgb, var(--life-scene-black) 25%, transparent);
+  background-image: repeating-linear-gradient(to bottom, transparent 0 27px, color-mix(in srgb, var(--lg-accent) 22%, transparent) 27px 28px); }
+.lgTableKicker { margin: 0; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--lg-accent); }
+.lgTableList { margin: 6px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; counter-reset: q; }
+.lgTableList li { display: grid; gap: 4px; counter-increment: q; }
+.lgTableQ { font-family: var(--font-courier), ui-monospace, monospace; font-size: 1.0625rem; font-style: italic; }
+.lgTableQ::before { content: counter(q) '. '; }
+.lgTableList li[data-state='done'] .lgTableQ { text-decoration: line-through; text-decoration-color: var(--lg-accent); text-decoration-thickness: 2px; }
+.lgTableList em { font-family: var(--font-courier), ui-monospace, monospace; font-size: .875rem; color: var(--lg-accent); }
+.lgTableWays { display: flex; flex-wrap: wrap; gap: 6px; }
+.lgTableWays button { min-block-size: 44px; padding-inline: 12px; border-radius: 999px; border: 1.5px solid var(--life-scene-black); background: transparent; color: var(--life-scene-black); font-size: .875rem; }
+.lgTableWays button:focus-visible, .lgTableClose:focus-visible { outline: 2px solid var(--lg-accent); outline-offset: 2px; }
+.lgTableFoot { margin: 10px 0 0; font-size: .875rem; line-height: 1.3; }
+.lgTableClose { min-block-size: 44px; border-radius: 999px; border: 1px solid var(--lg-line); background: transparent; color: var(--lg-cream); }
+@media (min-width: 900px) { .lgTable { inset-inline: auto 24px; inset-block: 96px auto; inline-size: 340px; padding: 16px; } .lgTablePaper { padding-block: 16px 14px; padding-inline: 20px; } }
+@media (prefers-reduced-motion: reduce) { .lgTablePaper { transform: none; } }
+/* THE END CARD (EndCard.tsx): over everything, the question first and the picture under it on a phone; side by side at a desk */
+.lgEnd { position: fixed; inset: 0; z-index: 60; overflow-y: auto; background: var(--life-scene-black); color: var(--lg-cream); padding-block: calc(var(--lg-safe-t) + 20px) calc(var(--lg-safe-b) + 20px); padding-inline: 18px; }
+.lgEndBody { display: grid; gap: 18px; max-inline-size: 560px; margin-inline: auto; }
+.lgEndText { display: grid; gap: 10px; }
+.lgEndLine { margin: 0; font-size: 1.125rem; line-height: 1.4; }
+.lgEndNight { margin: 0; font-size: .875rem; color: var(--lg-cream-dim); }
+.lgEndActs { display: flex; flex-wrap: wrap; gap: 8px; }
+.lgEndBtn { min-block-size: 44px; padding-inline: 18px; border-radius: 999px; border: 1px solid var(--lg-line); background: transparent; color: var(--lg-cream); font-weight: 600; }
+.lgEndBtn[data-main='true'] { background: var(--lg-accent); border-color: var(--lg-accent); color: var(--lg-on-accent); }
+.lgEndBtn:focus-visible { outline: 2px solid var(--lg-cream); outline-offset: 2px; }
+.lgEndPic { display: block; inline-size: 100%; block-size: auto; max-block-size: 52vh; object-fit: contain; border-radius: 6px; }
+@media (min-width: 900px) { .lgEndBody { max-inline-size: 1040px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 40px; min-block-size: calc(100vh - 80px); } .lgEndPic { max-block-size: 80vh; } }

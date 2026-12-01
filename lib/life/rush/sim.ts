@@ -312,6 +312,7 @@ export function stepSim(level: Level, s: Sim, input0: Input, dt = STEP): Sim {
   })
   // standing people are solid; the other lot shove
   for (const p of level.standers) {
+    if (p.gone) continue
     const dx = s.x - p.x, dz = s.z - p.z, d2 = dx * dx + dz * dz
     if (d2 < 0.36) {
       const d = Math.sqrt(d2) || 0.01

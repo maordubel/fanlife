@@ -38,31 +38,34 @@ export async function paintEndCard(o: {format: Format; line: string; ask: string
   c.width = w; c.height = h
   const ctx = c.getContext('2d')
   if (!ctx) return null
-  const paper = token('--life-scene-cream', 'rgb(240 232 216)'), ink = token('--ink', 'rgb(24 20 18)'), accent = token('--life-scene-car-red', 'rgb(196 40 40)')
+  const paper = token('--life-scene-cream', 'rgb(240 232 216)'), ink = token('--life-scene-black', 'rgb(24 20 18)'), accent = token('--life-scene-car-red', 'rgb(196 40 40)')
   if (o.page) {
     const img = new Image(); img.src = o.page
     await img.decode().catch(() => null)
     if (img.complete && img.naturalWidth) ctx.drawImage(img, 0, 0, w, h)
   } else { ctx.fillStyle = ink; ctx.fillRect(0, 0, w, h) }
-  // the stub: a paper slip, its top edge torn
-  const m = Math.round(w * 0.08), top = Math.round(h * (o.format === 'story' ? 0.2 : 0.14)), bottom = h - Math.round(h * (o.format === 'story' ? 0.16 : 0.12))
+  // the stub: a paper slip, its top edge torn, as tall as what is written on it, in the middle of the picture
+  const m = Math.round(w * 0.08), pad = m + 56, width = w - pad * 2
+  const big = o.format === 'story' ? 76 : 62, lh = o.format === 'story' ? 96 : 78
+  ctx.font = `600 ${big}px Georgia, serif`
+  const said = lines(ctx, o.line, width).slice(0, 6), facts = [o.date, o.result, o.club].filter((x): x is string => !!x)
+  const height = 90 + 60 + said.length * lh + 30 + facts.length * 52 + 230
+  const top = Math.round((h - height) / 2), bottom = top + height
   ctx.save(); ctx.fillStyle = paper; ctx.beginPath(); ctx.moveTo(m, top)
   for (let x = m, i = 0; x <= w - m; x += 18, i++) ctx.lineTo(x, top + (i % 2 ? 9 : -5))
   ctx.lineTo(w - m, bottom); ctx.lineTo(m, bottom); ctx.closePath(); ctx.fill()
   // the perforation across the foot of the stub
   ctx.fillStyle = ink; for (let x = m + 14; x < w - m; x += 28) { ctx.beginPath(); ctx.arc(x, bottom - 150, 4, 0, Math.PI * 2); ctx.fill() }
   ctx.restore()
-  const pad = m + 56, width = w - pad * 2
   ctx.fillStyle = accent; ctx.font = `700 34px system-ui, sans-serif`; ctx.fillText(o.kicker.toUpperCase(), pad, top + 90)
-  ctx.fillStyle = ink; ctx.font = `600 ${o.format === 'story' ? 76 : 62}px Georgia, serif`
-  let y = top + (o.format === 'story' ? 240 : 190)
-  const lh = o.format === 'story' ? 96 : 78
-  for (const l of lines(ctx, o.line, width).slice(0, 6)) { ctx.fillText(l, pad, y); y += lh }
+  ctx.fillStyle = ink; ctx.font = `600 ${big}px Georgia, serif`
+  let y = top + 90 + 60 + big * 0.8
+  for (const l of said) { ctx.fillText(l, pad, y); y += lh }
   // the night, as the archive records it, and the club
-  ctx.font = `500 38px system-ui, sans-serif`; y += 30
-  for (const l of [o.date, o.result, o.club].filter((x): x is string => !!x)) { ctx.fillText(l, pad, y); y += 52 }
+  ctx.font = `500 38px system-ui, sans-serif`; y += 10
+  for (const l of facts) { ctx.fillText(l, pad, y); y += 52 }
   // the question, stamped
-  ctx.save(); ctx.translate(pad, bottom - 60); ctx.rotate(-0.04); ctx.strokeStyle = accent; ctx.lineWidth = 5
+  ctx.save(); ctx.translate(pad, bottom - 50); ctx.rotate(-0.04); ctx.strokeStyle = accent; ctx.lineWidth = 5
   ctx.font = `800 ${o.format === 'story' ? 72 : 60}px system-ui, sans-serif`; const qw = ctx.measureText(o.ask).width
   ctx.strokeRect(-18, -66, qw + 36, 88); ctx.fillStyle = accent; ctx.fillText(o.ask, 0, 0); ctx.restore()
   ctx.fillStyle = paper; ctx.font = `700 30px system-ui, sans-serif`; ctx.fillText(o.brand, m, h - Math.round(m * 0.9))
@@ -91,21 +94,23 @@ export function EndCard({w, card, club, page, onClose, rival = null}: {w: W; car
     save()
   }
   return (
-    <section className={css.lgScreen} data-solid="true" aria-label={ask} data-life="hood-end-card">
-      <div className={css.lgCupBody}>
-        <p className={css.lgKicker}>{w('story.end.kicker')}</p>
-        <h1 className={css.lgH1}>{ask}</h1>
-        <p>{line}</p>
-        {rival && <p>{w(rival)}</p>}
-        {card.night && <p><small>{[card.night.date, card.night.result, club].filter(Boolean).join(' · ')}</small></p>}
-        {url && <img src={url} alt={w('story.end.alt')} style={{maxInlineSize: '100%', blockSize: 'auto'}} />}
-        {card.share && (
-          <p>
-            <button type="button" className={css.lgWardBtn + ' min-h-tap'} onClick={() => { void share() }} disabled={!url}>{w('story.end.share')}</button>
-            <button type="button" className={css.lgWardBtn + ' min-h-tap'} onClick={save} disabled={!url}>{w('story.end.save')}</button>
-          </p>
-        )}
-        <button type="button" className={css.lgWardBtn + ' min-h-tap'} onClick={onClose}>{w('story.end.close')}</button>
+    <section className={css.lgEnd + " z-[60]"} role="dialog" aria-modal="true" aria-label={ask} data-life="hood-end-card">
+      <div className={css.lgEndBody}>
+        <div className={css.lgEndText}>
+          <p className={css.lgKicker}>{w('story.end.kicker')}</p>
+          <h1 className={css.lgH1}>{ask}</h1>
+          <p className={css.lgEndLine}>{line}</p>
+          {rival && <p>{w(rival)}</p>}
+          {card.night && <p className={css.lgEndNight}>{[card.night.date, card.night.result, club].filter(Boolean).join(' · ')}</p>}
+          <div className={css.lgEndActs}>
+            {card.share && <>
+              <button type="button" className={css.lgEndBtn + ' min-h-tap'} data-main="true" onClick={() => { void share() }} disabled={!url}>{w('story.end.share')}</button>
+              <button type="button" className={css.lgEndBtn + ' min-h-tap'} onClick={save} disabled={!url}>{w('story.end.save')}</button>
+            </>}
+            <button type="button" className={css.lgEndBtn + ' min-h-tap'} onClick={onClose}>{w('story.end.close')}</button>
+          </div>
+        </div>
+        {url && <img className={css.lgEndPic} src={url} alt={w('story.end.alt')} />}
       </div>
     </section>
   )

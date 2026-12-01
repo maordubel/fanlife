@@ -15,7 +15,7 @@
  */
 import type {PersonId, PlaceId} from '../types'
 import type {GoalHow} from '../matchday'
-import type {Approach, Effect, Mission, StageId, StoryState, StoryStep} from './types'
+import type {Approach, Effect, Mission, Offer, StageId, StoryState, StoryStep} from './types'
 
 export type Need = 'money' | 'people' | 'thing'
 export const NEEDS: readonly Need[] = ['money', 'people', 'thing']
@@ -53,6 +53,8 @@ export const heistOf = (night: string): Heist | null => BY_NIGHT.get(night) ?? n
 
 export const prepId = (night: string, need: Need) => `${night}-${need}`
 export const mondayId = (night: string) => `${night}-monday`
+/** the Monday talk after a big night (not one of its preps) */
+export const isMonday = (m: Pick<Mission, 'id' | 'prep'>): boolean => !!m.prep && m.id === mondayId(m.prep)
 export const wordFlag = (night: string) => `heist:${night}:word`
 export const tableFlag = (night: string) => `heist:${night}:table`
 export const wasFlag = (night: string) => `heist:${night}:was`
@@ -176,6 +178,25 @@ export function heistBeat(s: Pick<StoryState, 'flags' | 'done' | 'age'>, ahead: 
   if (!s.flags[tableFlag(h.night)]) return who === tableWho(ahead.find(m => m.id === h.night)?.age ?? s.age) ? {night: h.night, what: 'table'} : null
   return null
 }
+
+/** THE KITCHEN TABLE as it stands this week: each of the three things open (with the ways open to him now), being
+ * done, or done (and how); and the night it adds up to so far. Null when no big night is ahead or the table is not sat at. */
+export type TableItem = {need: Need; mission: string; state: 'open' | 'doing' | 'done'; way: string | null; ways: {id: string; effect: `story:accept:${string}`}[]}
+export type TableView = {night: string; items: TableItem[]; version: HeistVersion}
+export function tableView(s: Pick<StoryState, 'flags' | 'done' | 'open'>, ahead: readonly Mission[], offers: readonly Offer[]): TableView | null {
+  const h = heistAhead(s, ahead)
+  if (!h || !s.flags[tableFlag(h.night)]) return null
+  const items = NEEDS.map((need): TableItem => {
+    const id = prepId(h.night, need), how = s.flags[`story:how:${id}`]
+    if (s.done.includes(id)) return {need, mission: id, state: 'done', way: typeof how === 'string' ? how : null, ways: []}
+    if (s.open?.id === id) return {need, mission: id, state: 'doing', way: s.open.approach, ways: []}
+    const o = offers.find(x => x.mission.id === id)
+    return {need, mission: id, state: 'open', way: null, ways: (o?.approaches ?? []).map(a => ({id: a.id, effect: `story:accept:${id}:${a.id}` as const}))}
+  })
+  return {night: h.night, items, version: versionOf(s, h.night) ?? 'gate'}
+}
+/** the table is sat at and its night is ahead: the HUD keeps a way back to it */
+export const tableOpenFor = (s: Pick<StoryState, 'flags' | 'done'>, ahead: readonly Mission[]): string | null => { const h = heistAhead(s, ahead); return h && s.flags[tableFlag(h.night)] ? h.night : null }
 
 /** the street on Monday: the last big night lived whose Monday talk is still waiting, and how he lived it */
 export function streetAfter(s: Pick<StoryState, 'flags' | 'done'>): HeistVersion | null {

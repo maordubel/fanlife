@@ -34,6 +34,8 @@ const SHARED: Record<string, string> = {
   'story.heist.word.ok': 'Tell Dad.',
   // 2 · the kitchen table
   'story.heist.table': 'The kitchen table. Dad pushes the paper over. Three questions.',
+  'story.heist.table.again': '“Saturday. Three things.”', 'story.heist.table.open': 'Sit at the table', 'story.heist.table.title': 'The kitchen table', 'story.heist.table.hud': 'The table',
+  'story.heist.table.done': 'Done', 'story.heist.table.doing': 'On it', 'story.heist.table.as-it-stands': 'As it stands:', 'story.heist.table.close': 'Up from the table',
   'story.heist.q.money': 'Money for a ticket?', 'story.heist.q.people': 'Who comes with me?', 'story.heist.q.thing': 'What do we bring?',
   'story.heist.title.money': 'The ticket money', 'story.heist.title.people': 'Who comes', 'story.heist.title.thing': 'Something to hold up',
   'story.heist.offer.money': '“Find the money and the ticket’s yours. How is up to you.”',

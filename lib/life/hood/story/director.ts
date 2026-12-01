@@ -9,7 +9,7 @@
  *   · the week walks to matchday (day 6) and starts again; a chapter moves the life on to its own age.
  * It never reads a club: the club arrives later, as a cast, a skin and (through `night.ts`) an archive night.
  */
-import {nightEffects} from './heist'
+import {isMonday, nightEffects} from './heist'
 import {LIFE_MISSIONS, LIFE_SPINE, routeOf, standingFor} from './stages'
 import {MATCHDAY, STAGES, type Approach, type Cond, type Effect, type Mission, type Offer, type StageId, type StoryEvent, type StoryState} from './types'
 
@@ -73,7 +73,9 @@ export function nextMissions(state: StoryState): Offer[] {
   // the week's work of the stage he is living (a boy's papers round, a young man's shift)
   // (the one done least often first, so the week is never the same chore twice in a row)
   const standing = main.length ? [] : rotate(standingFor(state.age), state).map(m => offer(state, m, 'standing'))
-  return [...main, ...sides, ...standing].filter(o => o.approaches.length > 0)
+  // the Monday after a big night comes first: the one he gave up for it is waiting (heist.ts)
+  const monday = sides.filter(o => isMonday(o.mission)), rest = sides.filter(o => !isMonday(o.mission))
+  return [...monday, ...main, ...rest, ...standing].filter(o => o.approaches.length > 0)
 }
 
 /** he said yes to a person and picked a way: the mission is open, nothing else is offered until it ends */

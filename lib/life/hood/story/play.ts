@@ -23,7 +23,7 @@ import {toHoodJob, walkableNear, type StoryJobPlan} from './job'
 import {MOMENTS, momentFlag} from './moments'
 import {layFinds} from './challenge/run'
 import {remembered} from './remember'
-import {heistAhead, heistBeat, heistOf, NEEDS, streetAfter, tableFlag, wordFlag} from './heist'
+import {heistAhead, heistBeat, heistOf, isMonday, NEEDS, tableOpenFor, tableWho, streetAfter, tableFlag, wordFlag} from './heist'
 import type {Mission, Offer, StoryEvent, StoryState} from './types'
 
 export const planKey = (mission: string, approach: string): string => `${mission}/${approach}`
@@ -97,6 +97,15 @@ const LATER: TalkChoice = {key: 'story.talk.later', to: 'later'}
  * while the chapter waits for matchday. During a mission its giver can be told to leave it for now. Every talk can be left.
  */
 export function storyTalk(play: StoryPlay, who: PersonId): TalkScript {
+  const base = storyTalkPlain(play, who)
+  // the table is sat at and the night is ahead: at home, the table person says it in one line, and the table opens (TableCard)
+  const night = play.plan ? null : tableOpenFor(play.state, ahead(play.state))
+  if (!night || who !== tableWho(missionById(night)?.age ?? play.state.age) || base.nodes[base.start]?.line === 'story.heist.table') return base
+  const other: TalkChoice[] = base.nodes[base.start]?.choices?.length ? [{key: 'story.talk.other', to: base.start}] : []
+  return {...base, start: 'table-again', nodes: {...base.nodes, later: {id: 'later', who, line: 'story.talk.later.line', next: null}, 'table-again': {id: 'table-again', who, line: 'story.heist.table.again', choices: [{key: 'story.heist.table.open', to: null, effect: 'hood:table'}, ...other, LATER]}}}
+}
+
+function storyTalkPlain(play: StoryPlay, who: PersonId): TalkScript {
   const later: TalkNode = {id: 'later', who, line: 'story.talk.later.line', next: null}
   // a big night ahead (heist.ts): the word in the street first, then the kitchen table's three questions
   const hb = play.plan ? null : heistBeat(play.state, ahead(play.state), who)
@@ -109,7 +118,8 @@ export function storyTalk(play: StoryPlay, who: PersonId): TalkScript {
     if (m.giver !== who) return idle(who)
     return {who, start: 'a', nodes: {a: {id: 'a', who, line: `story.m.${m.id}.again`, choices: [{key: 'story.talk.carry-on', to: null}, {key: 'story.talk.drop', to: 'later', effect: 'story:drop'}]}, later}}
   }
-  const mine = nextMissions(play.state).filter(o => o.mission.giver === who)
+  // a big night's preps are offered from the kitchen table only (TableCard), never mixed into a person's other offers
+  const mine = nextMissions(play.state).filter(o => o.mission.giver === who && (!o.mission.prep || isMonday(o.mission)))
   const nodes: Record<string, TalkNode> = {later}
   for (const o of mine) {
     const k = `story.m.${o.mission.id}`
@@ -125,7 +135,8 @@ export function storyTalk(play: StoryPlay, who: PersonId): TalkScript {
   const menu: TalkChoice[] = [...mine.slice(0, 4).map(o => ({key: `story.m.${o.mission.id}.title`, to: `m:${o.mission.id}`})), ...(dayOff ? [{key: 'story.end-day', to: 'night', effect: 'story:end-day' as const}] : []), LATER]
   nodes.menu = {id: 'menu', who, line: 'story.talk.menu', choices: menu}
   // a chapter is never behind a menu (feel pass): its offer comes first, the small jobs behind "Something else?"
-  const main = mine.find(o => o.why === 'main')
+  // (the Monday talk after a big night is put first the same way: the one he gave up is waiting)
+  const main = mine.find(o => isMonday(o.mission)) ?? mine.find(o => o.why === 'main')
   if (main) { const n = nodes[`m:${main.mission.id}`]!; nodes[n.id] = {...n, choices: [...n.choices!.slice(0, -1), {key: 'story.talk.other', to: 'menu'}, LATER]}; return {who, start: n.id, nodes} }
   return {who, start: 'menu', nodes}
 }
