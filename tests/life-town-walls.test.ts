@@ -11,9 +11,6 @@ import {describe, expect, it} from 'vitest'
 import {REGISTRY} from '@/lib/master/registry'
 import {allSkins} from '@/lib/clubs/life/skins'
 
-const street = readFileSync('public/life/town/rooms_street.js', 'utf8')
-const home = readFileSync('public/life/town/rooms_home.js', 'utf8')
-const kit = readFileSync('public/life/town/kit.js', 'utf8')
 
 function body(src: string, head: string, next: string) {
   const i = src.indexOf(head)
@@ -21,28 +18,6 @@ function body(src: string, head: string, next: string) {
   return src.slice(i, src.indexOf(next, i + head.length))
 }
 
-describe('a wall says nothing of its own', () => {
-  it('the wall painter letters no text and takes no words', () => {
-    const graf = body(street, 'K.graf=function', ' K.ball=function')
-    expect(graf).not.toMatch(/fillText|strokeText|o\.words|o\.tag/)
-    expect(street).not.toMatch(/K\.graf\([^)]*\{\s*words/)
-    expect(street).not.toMatch(/K\.graf\([^)]*tag:/)
-  })
-  it('the old code-drawn graffiti texture is gone', () => {
-    expect(kit).not.toMatch(/function graffiti\(/)
-    expect(kit).not.toMatch(/graffiti:graffiti/)
-  })
-  it('the schoolyard writes no club name, no score and no invented school', () => {
-    const yard = body(home, "RM.def('schoolyard'", "RM.def(")
-    expect(yard).not.toContain("'1 : 0'")
-    expect(yard).not.toContain('Achdut')
-    expect(yard).not.toMatch(/fillText\([^)]*__CK\.SHORT/)
-    expect(yard).toContain('__CK.W.school')
-  })
-  it('a flag from a street window carries colours, not a word', () => {
-    expect(street).not.toMatch(/K\.cloth\(__CK\.(SHORT|City|CITY),/)
-  })
-})
 
 describe("the designer's graffiti reaches every club's walls", () => {
   const w: {__GRAFFITI?: {rects: Record<string, [string, number, number][]>; clubs: Record<string, [string, number][]>}} = {}
@@ -73,30 +48,4 @@ describe('every city its own street', () => {
     expect(skins[id]!.cityLayer ?? null).toBe(city)
     expect(typeof skins[id]!.city).toBe('string')
   })
-  it('each city has its signs and its own view through the gap', () => {
-    const table = body(street, ' K.CITY=({', '})[CK]||null;')
-    const land = body(street, 'K.landmark=function', ' var FLT=')
-    for (const k of ['ath', 'thes', 'tlv', 'pt', 'hfa', 'mos', 'gla', 'ham']) {
-      expect(table, k).toMatch(new RegExp(`\\b${k}:city\\(\\{cafe:'[^']+',food:'[^']+',plate:'[^']+'`))
-      expect(land, k).toContain(`CK==='${k}'`)
-    }
-  })
-  it('a national flag goes up only where it takes no side: Mostar, Glasgow and Hamburg fly the club string', () => {
-    for (const k of ['mos', 'gla', 'ham']) expect(street).toMatch(new RegExp(`\\b${k}:city\\(\\{[^}]*flag:'club'`))
-  })
-})
-
-describe('what a city built stands only in its years', () => {
-  it('the street reads the year it stands in', () => {
-    expect(body(street, 'function kit(c)', 'K.img=function')).toMatch(/c\.o\.year/)
-  })
-  it.each([
-    ['shared e-scooters from 2018', /K\.YR>=2018\)\{K\.scooter/],
-    ["Tel Aviv's towers from 1999", /YR>=1999\?\[\[1\.2,2\.6,15\]/],
-    ['no Stari Most from 1993 until 2004', /var MOST=!\(YR>=1993&&YR<2004\)/],
-    ["Haifa's Sail Tower from 2002", /YR>=2002\)\{g\.fillStyle/],
-    ["Glasgow's Hydro from 2013", /YR>=2013\)/],
-    ['the Elbphilharmonie from 2017', /YR>=2017\)/],
-    ["Petah Tikva's towers from 2000, its groves before 1995", /YR>=2000\)tower\([\s\S]*YR<1995\)/],
-  ])('%s', (_, re) => expect(street).toMatch(re))
 })

@@ -16,14 +16,22 @@ create table if not exists public.worker_album_bot (
 alter table public.worker_album_bot enable row level security;
 revoke all on public.worker_album_bot from anon, authenticated;
 
--- the first forty house accounts, chosen by a stable hash so the same forty are chosen on every run of this migration
-insert into public.worker_album_bot (user_id, zeal)
-select p.id, 0.35 + (('x' || substr(md5(p.id::text || 'album-zeal'), 1, 4))::bit(16)::int % 60) / 100.0
-  from offsides.profiles p
- where p.is_bot and exists (select 1 from auth.users u where u.id = p.id)
- order by md5(p.id::text || 'fanlife-album-house')
- limit 40
-on conflict (user_id) do nothing;
+-- the first forty house accounts, chosen by a stable hash so the same forty are chosen on every run of this migration.
+-- Only where OFFSIDES' table exists (the shared database); the local test database has no `offsides` schema (1.12.2026).
+do $$
+begin
+  if to_regclass('offsides.profiles') is not null then
+    execute $q$
+      insert into public.worker_album_bot (user_id, zeal)
+      select p.id, 0.35 + (('x' || substr(md5(p.id::text || 'album-zeal'), 1, 4))::bit(16)::int % 60) / 100.0
+        from offsides.profiles p
+       where p.is_bot and exists (select 1 from auth.users u where u.id = p.id)
+       order by md5(p.id::text || 'fanlife-album-house')
+       limit 40
+      on conflict (user_id) do nothing
+    $q$;
+  end if;
+end $$;
 
 -- an award is for a fan, never for a house collector
 create or replace function public.worker_album_is_bot(p_user uuid)
@@ -113,6 +121,8 @@ create trigger worker_album_first_fans_only before insert on public.worker_album
 -- the house's first day now, then every morning
 select public.worker_album_bots_run();
 do $do$ begin
-  perform cron.unschedule('marketing:album-bots') where exists (select 1 from cron.job where jobname = 'marketing:album-bots');
-  perform cron.schedule('marketing:album-bots', '13 8 * * *', 'select public.worker_album_bots_run()');
+  if exists (select 1 from pg_extension where extname = 'pg_cron') then
+    execute $x$select cron.unschedule(jobid) from cron.job where jobname = 'marketing:album-bots'$x$;
+    execute $x$select cron.schedule('marketing:album-bots', '13 8 * * *', 'select public.worker_album_bots_run()')$x$;
+  end if;
 end $do$;
