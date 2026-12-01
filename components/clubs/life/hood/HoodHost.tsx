@@ -35,6 +35,7 @@ import {castFace, loadFlow, pick, PLATE_HINT, urlOf, type FlowManifest} from '@/
 import {CLUB_TOWN, TOWN_PEOPLE} from '@/lib/life/flowArtSpec'
 import type {ArchiveRef} from '@/lib/life/universal/types'
 import {WORKER_PAPER, workerBridge, workerDoc, workerFace, workerPlate, workerProp} from '@/lib/life/hood/workerArt'
+import {CAST_OF_PERSON, castName, castPlate, packNamesOf} from '@/lib/life/hood/cast'
 import {BagScreen} from './BagScreen'
 import {COLD_OPEN, feelAfterCards, feelEffect, feelFinish, feelHud, feelStart, feelStep, feelVars, newFeel, type FeelHud, type FeelNote, type FeelState} from '@/lib/life/hood/story/feel/session'
 import {heartOf, recapOf} from '@/lib/life/hood/story/feel/voice'
@@ -255,15 +256,18 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
     return out
   }, [level])
   const namesRef = useRef(names); namesRef.current = names
-  const vars = useMemo(() => ({mate: names.mate!, kiosk: names.kiosk === hoodWord('hood.who.kiosk') ? hoodWord('hood.who.kiosk').toLowerCase() : `${names.kiosk}’s kiosk`, name: shell.name || hoodWord('hood.name.default')}), [names, shell.name])
+  /** THE WORKER's people (rule life-cast-is-the-workers): the boy's name THE WORKER gives him on its club, and the father's name as the street says it */
+  const heroDefault = useMemo(() => castName(club.id, 'hero', null, hoodWord) ?? hoodWord('hood.name.default'), [club.id])
+  const dadName = useMemo(() => castName(club.id, 'dad', packNamesOf(club), hoodWord), [club])
+  const vars = useMemo(() => ({mate: names.mate!, kiosk: names.kiosk === hoodWord('hood.who.kiosk') ? hoodWord('hood.who.kiosk').toLowerCase() : `${names.kiosk}’s kiosk`, name: shell.name || heroDefault}), [names, shell.name, heroDefault])
   // the story's words name people by their first names (or the role's own word, lower case, mid-sentence)
   const storyVars = useMemo(() => {
     const own = (id: string) => level.hood!.people.find(p => p.id === id)?.name ?? hoodWord(`hood.who.${id}` as HoodKey).toLowerCase()
-    return {mate: own('mate'), kiosk: own('kiosk'), neighbour: own('neighbour'), name: shell.name || hoodWord('hood.name.default')}
-  }, [level, shell.name])
+    return {mate: own('mate'), kiosk: own('kiosk'), neighbour: own('neighbour'), name: shell.name || heroDefault}
+  }, [level, shell.name, heroDefault])
   // a line made for this talk alone (the street's own words about the club's record): printed as prepared
   const saidRef = useRef<Record<string, string>>({}), talksRef = useRef<Record<string, number>>({})
-  const w = useCallback((k: string, extra: Record<string, string> = {}) => k.startsWith('say:') ? saidRef.current[k] ?? '' : k.startsWith('story.') || k.startsWith('feel.') || k.startsWith('era.') ? storyWord(k, {...storyVars, ...feelVars(feelRef.current, playRef.current), ...extra}) : k.startsWith('watch.') ? watchWord(k as WatchKey, extra) : hoodWord(k, {...vars, ...extra}), [vars, storyVars])
+  const w = useCallback((k: string, extra: Record<string, string> = {}) => k === 'hood.name.default' ? heroDefault : k.startsWith('say:') ? saidRef.current[k] ?? '' : k.startsWith('story.') || k.startsWith('feel.') || k.startsWith('era.') ? storyWord(k, {...storyVars, ...feelVars(feelRef.current, playRef.current), ...extra}) : k.startsWith('watch.') ? watchWord(k as WatchKey, extra) : hoodWord(k, {...vars, ...extra}), [vars, storyVars, heroDefault])
 
   /* the flow */
   const go = useCallback((e: ShellEvent) => {
@@ -341,7 +345,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
     if (!key.startsWith('story.s.') && !playRef.current.plan && (who === 'dad' || who === 'mate' || who === 'kiosk' || who === 'neighbour')) {
       const st = playRef.current.state, turn = (talksRef.current[who] = (talksRef.current[who] ?? 0) + 1) - 1
       const lived = st.done.flatMap(id => { const n = nights[id], v8 = n ? view(n, 'result') : null; return v8?.result ? [{date: v8.date, result: v8.result}] : [] })
-      const line = streetLine({who: who as StreetWho, things: club.things, year: yearOf(club.born, st.age), have: cardsRef.current, lived, turn})
+      const line = streetLine({who: who as StreetWho, things: club.things, year: yearOf(club.born, st.age), have: cardsRef.current, lived, turn, dad: dadName})
       // the kiosk is also a counter: the slip (three sourced questions for pocket money) and the rail (the cupboard)
       const counter = who === 'kiosk' && st.keeps.includes('shirt')
       // the morning after: Dad does not talk about Saturday's player, he talks about last night, as the archive records it
@@ -354,7 +358,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       }
     }
     setTalk({script, id: script.start}); go({t: 'talk'})
-  }, [go, nights, club.things, club.born, slipToday])
+  }, [go, nights, club.things, club.born, slipToday, dadName])
   const openScript = useCallback((script: TalkScript) => { setTalk({script, id: script.start}); go({t: 'talk'}) }, [go])
 
   /** the night under a mission, when the Fitter dated it (an archive row, printed as recorded) */
@@ -1258,7 +1262,9 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   /** the face of whoever is speaking: his Flow portrait when it has been painted (the mate grows up with the boy), else THE WORKER's */
   const faceOf = (who: string): string | null => {
     const a = play.state.age, as = who === 'dad' ? 'father' : who === 'mate' ? (a >= 19 ? 'man' : a >= 13 ? 'teen' : 'mate') : who === 'kiosk' ? 'kiosk' : who === 'neighbour' ? 'neighbour' : who === 'mum' ? 'mother' : who
-    return castFace(flow, folk, as) ?? workerFace(who)
+    // THE WORKER's club: THE WORKER's own plate of this person at this age; every other club: its town's painted face, else a universal one
+    const own = who in CAST_OF_PERSON || who === 'mum' ? castPlate(club.id, who === 'mum' ? 'mum' : CAST_OF_PERSON[who as keyof typeof CAST_OF_PERSON], a) : null
+    return own ?? castFace(flow, folk, as) ?? workerFace(who)
   }
   // the first shirt is the one the club wore the season he was seven (the kit archive's own studio-cut SVG)
   const shirt = kitOfYear(club.things, yearOf(club.born, 7))
@@ -1317,14 +1323,14 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
     if (b.k === 'paper') {
       // the paper the morning after: its headline is the archive row's own; his name is in the crowd photo's caption
       const s8 = view(b.night, 'result').slate
-      return {kind: 'aftermath', kicker: w('feel.paper.kicker'), title: s8?.result ?? s8?.title ?? '', lines: [w('feel.paper.caption', {name: shell.name || hoodWord('hood.name.default'), age: String(b.age)}), w('feel.paper.line')], chips: [],
+      return {kind: 'aftermath', kicker: w('feel.paper.kicker'), title: s8?.result ?? s8?.title ?? '', lines: [w('feel.paper.caption', {name: shell.name || heroDefault, age: String(b.age)}), w('feel.paper.line')], chips: [],
         archive: s8 ? {kicker: w('story.archive.paper'), date: s8.date ? slateDate(s8.date) : null, result: s8.result, title: s8.title, titleLocale: s8.titleLocale, source: s8.publisher ? w('story.archive.source', {publisher: s8.publisher}) : null} : null, plate: plateFor(b.mission, 2), paper: WORKER_PAPER, go: w('story.card.continue')}
     }
     if (b.k === 'recap') {
       // the stage looked back on: his name and age, the ways he chose, the Box, who stood by him, the Heart
       const r = recapOf(play.state, b.stage as 'child' | 'teen' | 'young' | 'adult')
       const ways = r.ways.map(x => w(`story.m.${x.mission}.a.${x.approach}`)).filter(x => !x.startsWith('story.')).slice(-4)
-      return {kind: 'stage-end', kicker: w('feel.recap.kicker', {stage: w(`story.stage.${b.stage}`).toLowerCase()}), title: w('feel.recap.title', {name: shell.name || hoodWord('hood.name.default'), age: String(r.age)}),
+      return {kind: 'stage-end', kicker: w('feel.recap.kicker', {stage: w(`story.stage.${b.stage}`).toLowerCase()}), title: w('feel.recap.title', {name: shell.name || heroDefault, age: String(r.age)}),
         lines: [`${w('feel.recap.ways')}: ${ways.join(' · ')}`, w('feel.recap.heart', {n: String(r.heart)}), ...(r.slips ? [w('feel.recap.slips', {n: String(r.slips)})] : [])],
         chips: [...r.keeps.map(k => ({label: w('feel.recap.box'), value: w(`story.keep.${k}`), tone: 'box' as const})), ...r.people.map(x => ({label: w('feel.recap.people'), value: names[x.who] ?? w(`hood.who.${x.who}`), tone: 'up' as const}))],
         archive: null, plate: plateFor('the-box', 3), go: w('story.card.continue')}
