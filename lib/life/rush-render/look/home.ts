@@ -42,10 +42,10 @@ export function dressHome(c: HomeCtx): {lights: THREE.PointLight[]; /** the scar
   // patterned cement tile in the kitchen round the Mediterranean, tiles in the Maghreb, boards in the north
   const floorTex = (kind: 'terrazzo' | 'cement', rep: number) => { const cv = document.createElement('canvas'); cv.width = cv.height = 256; const g = cv.getContext('2d')!
     let sd = 11; const r = () => (sd = (sd * 16807) % 2147483647) / 2147483647
-    if (kind === 'terrazzo') { g.fillStyle = '#b9b3a7'; g.fillRect(0, 0, 256, 256); for (let i = 0; i < 2600; i++) { const v = 70 + Math.floor(r() * 150); g.fillStyle = `rgb(${v},${v - 4},${v - 10})`; g.fillRect(r() * 256, r() * 256, 1 + r() * 3, 1 + r() * 3) } g.strokeStyle = 'rgba(70,64,56,.35)'; g.lineWidth = 1; g.strokeRect(0.5, 0.5, 255, 255) }
+    if (kind === 'terrazzo') { g.fillStyle = '#b9b3a7'; g.fillRect(0, 0, 256, 256); for (let i = 0; i < 3200; i++) { const v = 110 + Math.floor(r() * 110); g.fillStyle = `rgb(${v},${v - 5},${v - 12})`; g.fillRect(r() * 256, r() * 256, 1 + r() * 2.5, 1 + r() * 2.5) } }
     else { g.fillStyle = '#c9c5b8'; g.fillRect(0, 0, 256, 256); g.fillStyle = '#9a978e'; for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++) { const cx = i * 64 + 32, cy = j * 64 + 32; g.beginPath(); g.moveTo(cx, cy - 18); g.lineTo(cx + 18, cy); g.lineTo(cx, cy + 18); g.lineTo(cx - 18, cy); g.fill(); g.fillRect(i * 64, j * 64, 6, 6) } g.strokeStyle = 'rgba(60,58,54,.4)'; for (let k = 0; k <= 4; k++) { g.beginPath(); g.moveTo(k * 64, 0); g.lineTo(k * 64, 256); g.moveTo(0, k * 64); g.lineTo(256, k * 64); g.stroke() } }
     const t = keep(new THREE.CanvasTexture(cv)); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep, rep); t.anisotropy = 4; return t }
-  const boards = keep(c.floor(look.flat.floor === 'boards' ? 'boards' : 'tiles', look.flat.floor === 'boards' ? std('#8a6444', {roughness: 0.62}) : std('#ffffff', {map: floorTex('terrazzo', 2.5), roughness: 0.28, metalness: 0.05})))
+  const boards = keep(c.floor(look.flat.floor === 'boards' ? 'boards' : 'tiles', look.flat.floor === 'boards' ? std('#8a6444', {roughness: 0.62}) : std('#ffffff', {map: floorTex('terrazzo', 4), roughness: 0.28, metalness: 0.05})))
   const tiles = keep(c.floor('tiles', look.flat.floor === 'boards' ? std('#c9c5b8', {roughness: 0.4}) : std('#ffffff', {map: floorTex('cement', 3), roughness: 0.45})))
   for (const id of ['hall', 'living', 'room'] as const) put(look.flat.floor === 'tiles' ? tiles : boards, R[id], y - 0.06, y)
   put(tiles, R.kitchen, y - 0.06, y)

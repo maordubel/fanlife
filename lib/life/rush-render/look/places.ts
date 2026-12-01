@@ -16,6 +16,7 @@
  * policy; never yellow.
  */
 import * as THREE from 'three'
+import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import type {VoxelSkin} from '@/lib/life/universal/skin'
 import type {Level} from '@/lib/life/rush/level'
 import type {PlacesLook} from '@/lib/life/hood/places/worker'
@@ -89,21 +90,28 @@ export function dressKiosk(c: KioskCtx): THREE.Group {
   }))
   const caseTex = keep(canvasTex(256, 96, x => { x.fillStyle = '#cfc6b4'; x.fillRect(0, 0, 256, 96); x.fillStyle = '#7d7568'; x.fillRect(0, 46, 256, 4)
     const wares = WARES.filter(h => !c.banned(h)); for (const y of [10, 56]) for (let px = 4; px < 252; px += 14) { x.fillStyle = wares[Math.floor(c.rnd() * wares.length)]!; x.fillRect(px, y, 11, 30) } }))
-  const lit = (night: boolean) => night ? 1.05 : 0.78
-  const plane = (tex: THREE.Texture | null, hex: string, w: number, h: number, x: number, y: number, z: number, yaw: number, k = 1) => {
-    const m = new THREE.Mesh(keep(new THREE.PlaneGeometry(w, h)), keep(new THREE.MeshBasicMaterial({map: tex, color: new THREE.Color(hex).multiplyScalar(lit(c.night) * k), toneMapped: false})))
-    m.position.set(x, y, z); m.rotation.y = yaw; g.add(m); return m }
-  plane(shelves, '#ffffff', 2.3, 1.75, -0.765, 1.32, 0, Math.PI / 2)
-  plane(caseTex, '#ffffff', 2.3, 0.7, 0.925, 0.62, 0, Math.PI / 2)
-  const tube = new THREE.Mesh(keep(new THREE.BoxGeometry(0.05, 0.05, 1.3)), keep(new THREE.MeshBasicMaterial({color: new THREE.Color('#eef3f6').multiplyScalar(c.night ? 2.2 : 1.1), toneMapped: false}))); tube.position.set(0, 2.52, 0); g.add(tube)
-  if (look.kiosk.fridge) plane(null, '#cfe0ea', 0.48, 1.6, -0.48, 1.0, 1.165, Math.PI, 0.9)
-
-  // the sign over the hatch, in the light of its years: neon tubes, a lit box, a thin LED band (marks, never words)
-  { const sg = keep(canvasTex(512, 96, x => {
-      if (kit.sign === 'sign-neon') { x.fillStyle = '#1d1f24'; x.fillRect(0, 0, 512, 96); x.shadowColor = '#ff7a5a'; x.shadowBlur = 14; signMarks(x, 512, 96, '#ffb3a0', c.rnd) }
-      else if (kit.sign === 'sign-lightbox') { x.fillStyle = '#efe8d8'; x.fillRect(0, 0, 512, 96); signMarks(x, 512, 96, ok(c.skin.p, '#3b4250'), c.rnd) }
-      else { x.fillStyle = '#16181c'; x.fillRect(0, 0, 512, 96); x.fillStyle = '#e8f0f6'; x.fillRect(0, 40, 512, 14); signMarks(x, 512, 40, '#cfe0ec', c.rnd) } }))
-    const sm = plane(sg, '#ffffff', 2.3, 0.34, 0.91, 2.41, 0, Math.PI / 2, kit.sign === 'sign-lightbox' ? 1.0 : 1.25); sm.userData.era = kit.sign }
+  // one atlas, one draw for everything lit in the kiosk: the shelves (0..512 × 0..384), the glass case, the sign, the
+  // fridge's door and the tube (a white corner)
+  const signC = (() => { const cv = document.createElement('canvas'); cv.width = 512; cv.height = 96; const x = cv.getContext('2d')!
+    if (kit.sign === 'sign-neon') { x.fillStyle = '#1d1f24'; x.fillRect(0, 0, 512, 96); x.shadowColor = '#ff7a5a'; x.shadowBlur = 14; signMarks(x, 512, 96, '#ffb3a0', c.rnd) }
+    else if (kit.sign === 'sign-lightbox') { x.fillStyle = '#efe8d8'; x.fillRect(0, 0, 512, 96); signMarks(x, 512, 96, ok(c.skin.p, '#3b4250'), c.rnd) }
+    else { x.fillStyle = '#16181c'; x.fillRect(0, 0, 512, 96); x.fillStyle = '#e8f0f6'; x.fillRect(0, 40, 512, 14); signMarks(x, 512, 40, '#cfe0ec', c.rnd) }
+    return cv })()
+  const atlas = keep(canvasTex(1024, 512, x => { x.fillStyle = '#000000'; x.fillRect(0, 0, 1024, 512)
+    x.drawImage(shelves.image as HTMLCanvasElement, 0, 0, 512, 384); x.drawImage(caseTex.image as HTMLCanvasElement, 512, 0, 256, 96); x.drawImage(signC, 512, 128, 512, 96)
+    x.fillStyle = '#bccbd4'; x.fillRect(768, 0, 256, 96); x.fillStyle = '#ffffff'; x.fillRect(992, 480, 32, 32) }))
+  shelves.dispose(); caseTex.dispose()
+  const quad = (w: number, h: number, px: number, py: number, pz: number, yaw: number, u: [number, number, number, number]) => { const q = new THREE.PlaneGeometry(w, h).rotateY(yaw).translate(px, py, pz), uv = q.attributes.uv!
+    for (let k = 0; k < uv.count; k++) uv.setXY(k, u[0] + (u[2] - u[0]) * uv.getX(k), 1 - (u[3] - (u[3] - u[1]) * uv.getY(k))); return q }
+  // (atlas rectangles in pixels: x0, y0, x1, y1 over 1024 × 512, flipped to uv)
+  const px = (x0: number, y0: number, x1: number, y1: number): [number, number, number, number] => [x0 / 1024, y0 / 512, x1 / 1024, y1 / 512]
+  const tubeG = new THREE.BoxGeometry(0.05, 0.05, 1.3).translate(0, 2.52, 0); { const uv = tubeG.attributes.uv!; for (let k = 0; k < uv.count; k++) uv.setXY(k, 1000 / 1024, 1 - 500 / 512) }
+  const litParts = [quad(2.3, 1.75, -0.765, 1.32, 0, Math.PI / 2, px(0, 0, 512, 384)), quad(2.3, 0.7, 0.925, 0.62, 0, Math.PI / 2, px(512, 0, 768, 96)),
+    quad(2.3, 0.34, 0.91, 2.41, 0, Math.PI / 2, px(512, 128, 1024, 224)), tubeG.index ? tubeG.toNonIndexed() : tubeG,
+    ...(kit.fridge ? [quad(0.48, 1.6, -0.48, 1.0, 1.165, Math.PI, px(768, 0, 1024, 96))] : [])].map(q => q.index ? q.toNonIndexed() : q)
+  const litM = new THREE.Mesh(keep(mergeGeometries(litParts)!), keep(new THREE.MeshBasicMaterial({map: atlas, color: new THREE.Color('#ffffff').multiplyScalar(c.night ? 1.1 : 0.82), toneMapped: false})))
+  litM.name = 'kiosk-lit'; litM.userData.era = [kit.sign, 'tube-fluorescent', kit.bottles]; litM.userData.detail = 1.4; g.add(litM)
+  shell.userData.detail = 1.6
   // the wall's marks of the years on the kiosk's side over the freezer: painted slogans in brush, sprayed tags, stencils (no letter you could read)
   { const gt = keep(canvasTex(256, 128, x => { x.clearRect(0, 0, 256, 128); const ink = [ok('#8a2a24', '#3b4250'), '#1d1f24', '#3b4a62', '#5a6b52'].filter(h => !c.banned(h))
       if (kit.graffiti === 'graffiti-brush') { x.lineCap = 'round'; x.lineWidth = 11; x.strokeStyle = ink[0]!; x.globalAlpha = 0.75; for (let k = 0; k < 6; k++) { const bx0 = 18 + k * 36; x.beginPath(); x.moveTo(bx0, 40 + c.rnd() * 10); x.lineTo(bx0 + 10 + c.rnd() * 14, 44 + c.rnd() * 30); x.stroke() } x.lineWidth = 6; x.beginPath(); x.moveTo(14, 98); x.lineTo(236, 92); x.stroke() }
@@ -117,8 +125,9 @@ export function dressKiosk(c: KioskCtx): THREE.Group {
   const awnTex = keep(canvasTex(256, 64, x => { for (let i = 0; i < 16; i++) { x.fillStyle = i % 2 ? '#efe8d8' : stripe; x.fillRect(i * 16, 0, 16, 64) } }))
   const awn = keep(new THREE.MeshStandardMaterial({map: awnTex, roughness: 0.9, side: THREE.DoubleSide}))
   const run = 1.05, drop = 0.42, len = Math.hypot(run, drop)
-  const a = new THREE.Mesh(keep(new THREE.PlaneGeometry(2.9, len)), awn); a.rotation.set(-Math.PI / 2 + Math.atan2(drop, run), Math.PI / 2, 0, 'YXZ'); a.position.set(0.92 + run / 2, 2.5 - drop / 2, 0); g.add(a)
-  const val = new THREE.Mesh(keep(new THREE.PlaneGeometry(2.9, 0.2)), awn); val.rotation.y = Math.PI / 2; val.position.set(0.92 + run, 2.5 - drop - 0.1, 0); g.add(val)
+  const slope = new THREE.PlaneGeometry(2.9, len).applyMatrix4(new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(-Math.PI / 2 + Math.atan2(drop, run), Math.PI / 2, 0, 'YXZ'))).translate(0.92 + run / 2, 2.5 - drop / 2, 0)
+  const valance = new THREE.PlaneGeometry(2.9, 0.2).rotateY(Math.PI / 2).translate(0.92 + run, 2.5 - drop - 0.1, 0)
+  const awning = new THREE.Mesh(keep(mergeGeometries([slope, valance])!), awn); awning.userData.detail = 1.5; g.add(awning)
   return g
 }
 
@@ -135,7 +144,7 @@ export function dressPlaces(c: PlacesCtx): Places {
   const root = new THREE.Group(); root.name = 'worker-places'; c.scene.add(root)
   const mat = keep(new THREE.MeshStandardMaterial({vertexColors: true, roughness: 0.86}))
   const glow = keep(new THREE.MeshBasicMaterial({vertexColors: true, toneMapped: false, color: new THREE.Color('#ffffff').multiplyScalar(c.night ? 1.5 : 0.85)}))
-  const solid: Part[] = [], lights: Part[] = []
+  const solid: Part[] = [], lights: Part[] = [], tags: string[] = []
   let gateKind = 'none', masts = 0, canopy = false
 
   /* ---- the ground's street front: the wall the gate is cut through, after Bloomfield's gates and the approach ---- */
@@ -205,9 +214,8 @@ export function dressPlaces(c: PlacesCtx): Places {
   if (hood && level.crossings[1] !== undefined) {
     const bz = level.crossings[1] + 18, bxc = level.half - 2.2
     busId = kit.bus
-    const bus = busParts(kit.bus, bxc, bz, ok)
-    const bm = mesh(keep(painted(bus.solid)), mat, 'street-bus'); bm.userData.era = kit.bus; root.add(bm)
-    const bg = mesh(keep(painted(bus.glow)), glow, 'street-bus-glow'); bg.userData.era = kit.bus; root.add(bg)
+    // merged into the places' own two meshes: the bus costs no draw of its own
+    const bus = busParts(kit.bus, bxc, bz, ok); solid.push(...bus.solid); lights.push(...bus.glow); tags.push(kit.bus)
     if (look.busStop !== 'canopy') { const px = level.half + 0.6; solid.push([bx(px - 0.05, px + 0.05, 0.16, 2.6, bz - 3.05, bz - 2.95), '#4a4f56'], [bx(px - 0.03, px + 0.03, 2.2, 2.7, bz - 3.3, bz - 2.7), '#e9e4da']) }
   }
 
@@ -283,8 +291,8 @@ export function dressPlaces(c: PlacesCtx): Places {
     inside.add(mesh(keep(painted(parts)), mat, 'hall-inside'))
   }
 
-  if (solid.length) root.add(mesh(keep(painted(solid)), mat, 'worker-places'))
-  if (lights.length) root.add(mesh(keep(painted(lights)), glow, 'worker-places-glow'))
+  if (solid.length) { const m = mesh(keep(painted(solid)), mat, 'worker-places'); m.userData.era = tags; root.add(m) }
+  if (lights.length) { const m = mesh(keep(painted(lights)), glow, 'worker-places-glow'); m.userData.era = tags; root.add(m) }
   // the small things go off the camera at a distance with the street's detail pass (look/detail.ts reads userData)
   return {
     update(x, z) { if (inside && hallAt) inside.visible = x > hallAt.lot.x0 - 14 && x < hallAt.lot.x1 + 14 && z > hallAt.lot.z0 - 6 && z < hallAt.frontZ + 16 },
