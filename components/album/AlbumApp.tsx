@@ -54,19 +54,19 @@ function NextIn(){
 }
 
 function SlotView({s,w,i,act}:{s:Slot;w:WingInfo;i:number;act:{stick:(s:Slot)=>void;pick:((s:Slot)=>void)|null;trade:((s:Slot)=>void)|null;open:(s:Slot)=>void;busy:boolean;filter?:Filter;hall?:Hall|null;justCrossed?:string|null}}){
- // a won ace takes his place in his own frame (owner, 01.12.2026: part of the album, never beside it) — gold, for good
- const ace=s.aceCard?.have?s.aceCard:null
- if(ace)return <li className="alb-slot" data-state="stuck" data-ace-won data-dim={act.filter&&!lit({...s,stuck:true,have:true},act.filter)||undefined}>
-  <div className="alb-frame">
-   <span className="alb-frame-no" aria-hidden="true">{String(s.slot).padStart(2,'0')}</span>
-   <button type="button" className="alb-stuck alb-ace-btn" style={{['--tilt' as string]:`${TILT[i%TILT.length]}deg`}} onClick={()=>act.open(ace)} aria-label={`${ace.name}, ${copy.aces.stamp}`}><AceFace s={ace} w={w}/></button>
-  </div>
-  <p className="alb-cap"><span className="tabular-nums">{s.code}</span> <b dir="auto">{s.name}</b></p>
- </li>
+ // an ace-only man (owner, 01.12.2026): his frame is the ace's — gold when won, a sealed foil until then — and never a regular sticker
+ if(s.aceCard){const ace=s.aceCard,who=holders(act.hall?.aces[ace.id])
+  return <li className="alb-slot" data-state={ace.have?'stuck':'empty'} data-ace-slot data-dim={act.filter&&act.filter!=='all'||undefined}>
+   <div className="alb-frame alb-frame-ace">
+    {ace.have?<button type="button" className="alb-stuck alb-ace-btn" style={{['--tilt' as string]:`${TILT[i%TILT.length]}deg`}} onClick={()=>act.open(ace)} aria-label={`${ace.name}, ${copy.aces.stamp}`}><AceFace s={ace} w={w}/></button>
+     :<span className="alb-ace-sealed" aria-label={`${s.name} — ${copy.aces.stamp}, ${copy.aces.locked}`}><span className="alb-ace-sealed-foil" aria-hidden="true"/><b aria-hidden="true">{copy.aces.stamp}</b><small aria-hidden="true">{copy.aces.how1}</small></span>}
+   </div>
+   <p className="alb-cap"><span className="tabular-nums">{s.code}</span> <b dir="auto">{s.name}</b></p>
+   {!ace.have&&who&&<p className="alb-ace-meta">{who}</p>}
+  </li>}
  return <li className="alb-slot" data-state={s.stuck?'stuck':s.have?'held':'empty'} data-dim={act.filter&&!lit(s,act.filter)||undefined}>
   <div className="alb-frame">
    <span className="alb-frame-no" aria-hidden="true">{String(s.slot).padStart(2,'0')}</span>
-   {s.aceCard&&<span className="alb-ace-hint" title={`${copy.aces.stamp} · ${copy.aces.locked}${holders(act.hall?.aces[s.aceCard.id])?` · ${holders(act.hall?.aces[s.aceCard.id])}`:''}`}>{copy.aces.stamp}</span>}
    {s.stuck?<button type="button" className="alb-stuck" style={{['--tilt' as string]:`${TILT[i%TILT.length]}deg`}} onClick={()=>act.open(s)} aria-label={s.crossed?`${s.name}, ${s.code} — ${copy.cross.label}`:`${s.name}, ${s.code}`}><span className="alb-xwrap"><StickerFace s={s} w={w} variant={s.best}/>{s.crossed&&<CrossOut draw={act.justCrossed===s.id}/>}</span></button>
     :s.have?<button type="button" className="alb-peel min-h-tap" disabled={act.busy} onClick={()=>act.stick(s)} aria-label={`Stick ${s.name} in`}>
       {/* eslint-disable-next-line @next/next/no-img-element -- the held sticker peeks out of its backing */}
@@ -84,7 +84,7 @@ function PageView({p,w,act,side}:{p:Wing['pages'][number];w:WingInfo;act:Paramet
   <header className="alb-page-head"><span className="alb-k">Page {p.no}</span><h3>{p.era}</h3><span className="alb-page-done tabular-nums">{p.done}/{p.size}</span><span className="alb-page-bar" aria-hidden="true" style={{['--p' as string]:String(p.size?p.done/p.size:0)}}/></header>
   <ol className="alb-grid">{p.slots.map((s,i)=><SlotView key={s.id} s={s} w={w} i={i} act={act}/>)}</ol>
   {p.size>0&&p.done===p.size&&<p className="alb-page-stamp" aria-label="Page complete"><b>Page</b>complete</p>}
-  <p className="alb-folio tabular-nums" aria-hidden="true">— {p.no+1} —</p>
+  <p className="alb-folio tabular-nums" aria-hidden="true">— {p.no} —</p>
  </section>
 }
 
@@ -103,7 +103,8 @@ export function AlbumApp({wings,catalog,eras,kits,pressed,me:initial,signedIn,pr
  const [covered,setCovered]=useState(true)
  useEffect(()=>{try{if(sessionStorage.getItem('alb-cover')==='1')setCovered(false)}catch{/* */}},[])
  const [leaf,setLeaf]=useState<{from:number;dir:1|-1;k:number}|null>(null)
- const turnTo=(n:number,cur:number,max:number)=>{if(n<0||n>max||n===cur)return;const to=n;setLeaf({from:cur,dir:to>cur?1:-1,k:Date.now()});albumSound.page();setPage(to)}
+ const turnTo=(n:number,cur:number,max:number)=>{if(n<0||n>max||n===cur)return;const to=n;setLeaf({from:cur,dir:to>cur?1:-1,k:Date.now()});albumSound.page();setPage(to)
+  requestAnimationFrame(()=>document.querySelector('.alb-pg[aria-current]')?.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'}))}
  const swipe=useRef<{x:number;y:number}|null>(null),stuckMade=useRef<string|null>(null)
  const [step,setStep]=useState(1)
  useEffect(()=>{const m=window.matchMedia('(min-width: 64rem)'),f=()=>setStep(m.matches?2:1);f();m.addEventListener('change',f);return()=>m.removeEventListener('change',f)},[])
@@ -210,7 +211,7 @@ export function AlbumApp({wings,catalog,eras,kits,pressed,me:initial,signedIn,pr
     <button type="button" className="alb-loose-one min-h-tap" disabled={busy} onClick={()=>setStickOne(slot)} aria-label={`Stick ${slot.name}`}><StickerFace s={slot} w={lw} variant={slot.best}/></button>
    </li>})}</ul>
   </section>}
-  <nav className="alb-wing-tabs" aria-label="Clubs in the album"><button type="button" className="alb-tab alb-tab-swaps min-h-tap" aria-pressed={showSwaps} onClick={()=>setShowSwaps(x=>!x)}>⇄ Swaps</button>{views.map(v=><button key={v.info.id} type="button" className="alb-tab min-h-tap" aria-pressed={v.info.id===wing?.info.id} style={{...livery(v.info),['--p' as string]:String(v.total?v.stuck/v.total:0)}} onClick={()=>{setShowSwaps(false);setViewWing(v.info.id);setLeaf(null);setPage(0)}}><i className="alb-tab-dot" aria-hidden="true"/>{v.info.name} <small className="tabular-nums">{v.stuck}/{v.total}</small></button>)}</nav>
+  <nav className="alb-wing-tabs" aria-label="Clubs in the album"><button type="button" className="alb-tab alb-tab-swaps min-h-tap" aria-pressed={showSwaps} onClick={()=>setShowSwaps(x=>!x)}>⇄ {copy.bag.tab}</button>{views.map(v=><button key={v.info.id} type="button" className="alb-tab min-h-tap" aria-pressed={v.info.id===wing?.info.id} style={{...livery(v.info),['--p' as string]:String(v.total?v.stuck/v.total:0)}} onClick={()=>{setShowSwaps(false);setViewWing(v.info.id);setLeaf(null);setPage(0)}}><i className="alb-tab-dot" aria-hidden="true"/>{v.info.name} <small className="tabular-nums">{v.stuck}/{v.total}</small></button>)}</nav>
   {showSwaps&&<Swaps slots={allSlots} wings={byId} actions={actions} onDone={()=>void reload()}/>}
   {!showSwaps&&wing&&covered&&<Cover w={wing.info} name={book.cover.name} total={views.reduce((n,v)=>n+v.total,0)} chips={wings.map(x=>x.primary)} onOpen={()=>{setCovered(false);try{sessionStorage.setItem('alb-cover','1')}catch{/* */}}}/>}
   {!showSwaps&&wing&&!covered&&<div className="alb-tools">
@@ -224,7 +225,7 @@ export function AlbumApp({wings,catalog,eras,kits,pressed,me:initial,signedIn,pr
     {leaf&&step===2&&<div key={leaf.k} className="rk-leaf rk-leaf-spread" data-dir={leaf.dir} onAnimationEnd={()=>setLeaf(null)} aria-hidden="true" ref={node=>{if(node)node.inert=true}}>{pages[leaf.dir>0?Math.floor(leaf.from/2)*2+1:Math.floor(leaf.from/2)*2]&&<PageView p={pages[leaf.dir>0?Math.floor(leaf.from/2)*2+1:Math.floor(leaf.from/2)*2]!} w={wing.info} act={act} side={leaf.dir>0?'right':'left'}/>}</div>}</div>
    <nav className="alb-pager" aria-label="Pages">
     <button type="button" className="alb-btn ghost min-h-tap" disabled={page===0} onClick={()=>turn(-1)}>Back</button>
-    <span className="alb-pages">{pages.map((p,i)=><button key={p.no} type="button" className="alb-pg min-h-tap" aria-current={i===page||undefined} aria-label={`Page ${p.no}`} onClick={()=>turnTo(i,page,pages.length-1)}>{p.no}</button>)}{next&&<span className="alb-pg alb-pg-soon" aria-label={say(copy.next.pill,{page:next.no,date:opensOn})}>{next.no}</span>}</span>
+    <span className="alb-pages">{pages.map((p,i)=><button key={p.no} type="button" className="alb-pg min-h-tap" aria-current={i===page||undefined} data-spread={step===2&&Math.floor(i/2)===Math.floor(page/2)||undefined} aria-label={`Page ${p.no}`} onClick={()=>turnTo(i,page,pages.length-1)}>{p.no}</button>)}{next&&<span className="alb-pg alb-pg-soon" aria-label={say(copy.next.pill,{page:next.no,date:opensOn})}>{next.no}</span>}</span>
     <button type="button" className="alb-btn ghost min-h-tap" disabled={base+step>=pages.length} onClick={()=>turn(1)}>Next</button>
    </nav>
   </div>}

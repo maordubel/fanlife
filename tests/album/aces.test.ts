@@ -14,14 +14,14 @@ const aceRows: AceRow[] = [{ id: 'club-a:901', club: 'club-a', slot: 901, base: 
 
 describe('aces in the view', () => {
   const w = wingView(info, catalog, [['club-a:1', 3, true, 'base'], ['club-a:2', 1, false, 'base'], ['club-a:901', 1, true, 'gold']], { 'club-a:2': face }, {}, {}, aceRows)
-  it('an ace lives in his own man\'s frame — no extra cell, no page of its own; a won ace fills that frame', () => {
-    expect(w.total).toBe(3)
+  it('an ace man is ace-only: his frame is the ace\'s, never a regular sticker, and it is not counted toward the page', () => {
     expect(w.pages.flatMap((p) => p.slots).some((s) => s.ace)).toBe(false)
-    expect(w.pages[0]!.slots.map((s) => s.id)).toEqual(['club-a:1', 'club-a:2'])
     const two = w.pages[0]!.slots[1]!, three = w.pages[1]!.slots[0]!
     expect(two.aceCard?.id).toBe('club-a:901')
-    expect(three.aceCard?.id).toBe('club-a:902')
-    expect(w.pages.map((p) => [p.done, p.size])).toEqual([[2, 2], [0, 1]])
+    expect(two).toMatchObject({ have: true, stuck: true, copies: 0, best: 'gold' })
+    expect(three).toMatchObject({ have: false, stuck: false, copies: 0 })
+    expect(w.pages.map((p) => [p.done, p.size])).toEqual([[1, 1], [0, 0]])
+    expect(w.total).toBe(1)
   })
   it('a won ace is held and stuck, gold, and wears the face pressed for his regular sticker', () => {
     const [won, locked] = w.aces
@@ -36,13 +36,13 @@ describe('aces in the view', () => {
   })
   it('the filter lights the right slots and dims the rest', () => {
     const s = w.pages.flatMap((p) => p.slots)
-    expect(s.filter((x) => lit(x, 'missing')).map((x) => x.id)).toEqual(['club-a:3'])
-    expect(s.filter((x) => lit(x, 'hand')).map((x) => x.id)).toEqual(['club-a:2'])
+    expect(s.filter((x) => lit(x, 'missing')).map((x) => x.id)).toEqual([])
+    expect(s.filter((x) => lit(x, 'hand')).map((x) => x.id)).toEqual([])
     expect(s.filter((x) => lit(x, 'spares')).map((x) => x.id)).toEqual(['club-a:1'])
     expect(s.every((x) => lit(x, 'all'))).toBe(true)
   })
   it('the swap list says what is needed and what can be given, by code — never an ace', () => {
-    expect(swapList([w])).toEqual({ need: ['CLA–03'], spare: ['CLA–01 ×2'] })
+    expect(swapList([w])).toEqual({ need: [], spare: ['CLA\u201301 \u00d72'] })
   })
 })
 
