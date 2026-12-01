@@ -6,7 +6,7 @@
 import type {HoodRun, JobState} from './run'
 import type {PlaceId} from './types'
 import {newLife} from './story/director'
-import {ROUTES, type StoryState} from './story/types'
+import {ROUTES, STAGES, type StoryState} from './story/types'
 
 /** the story's own part of a save: the director's state, and where the open mission stands in the street */
 export type StorySave = {state: StoryState; /** the open mission's approach, as `mission/approach` */ plan: string | null; /** the complication's answer, once given */ choice: string | null}
@@ -41,7 +41,7 @@ export function parseStory(v: unknown): StorySave | null {
   if (isObj(o.times)) for (const [k, x] of Object.entries(o.times)) if (typeof x === 'number' && Number.isFinite(x)) times[k] = Math.max(0, Math.floor(x))
   const open = isObj(o.open) && typeof o.open.id === 'string' && typeof o.open.approach === 'string' ? {id: o.open.id, approach: o.open.approach} : null
   const state: StoryState = {
-    v: 1, age: Math.max(6, Math.min(48, Math.floor(num(o.age, base.age)))), week: Math.max(1, Math.floor(num(o.week, 1))), day: Math.max(0, Math.min(6, Math.floor(num(o.day, base.day)))),
+    v: 1, age: Math.max(6, Math.min(STAGES[STAGES.length - 1]!.ages[1], Math.floor(num(o.age, base.age)))), week: Math.max(1, Math.floor(num(o.week, 1))), day: Math.max(0, Math.min(6, Math.floor(num(o.day, base.day)))),
     money: Math.max(0, num(o.money, 0)), rep: num(o.rep, 0), flags, bonds, keeps: strs(o.keeps), done: strs(o.done, 256), times, open,
     route: ROUTES.includes(o.route as StoryState['route']) ? o.route as StoryState['route'] : 'family',
   }

@@ -7,6 +7,7 @@
  * Authored fiction only: no club, no date, no score. Words in `arc-words.ts`.
  */
 import type {Approach, Effect, Mission, StoryStep} from './types'
+import {withRoad} from './heist'
 
 const talk = (who: Extract<StoryStep, {do: 'talk'}>['who'], say: string): StoryStep => ({do: 'talk', who, say})
 const get = (at: Extract<StoryStep, {do: 'collect'}>['at'], item: Extract<StoryStep, {do: 'collect'}>['item'], n = 1): StoryStep => ({do: 'collect', at, item, n})
@@ -14,7 +15,7 @@ const go = (at: Extract<StoryStep, {do: 'reach'}>['at']): StoryStep => ({do: 're
 const a = (id: string, steps: StoryStep[], effects: Effect[], needs?: Approach['needs']): Approach => ({id, steps, effects, ...(needs ? {needs} : {})})
 const young = {stage: 'young', kind: 'main', template: null, episode: null} as const
 
-export const YOUNG: Mission[] = [
+export const YOUNG: Mission[] = ([
   /* 1 — your own seat, paid with your own wages */
   {
     ...young, id: 'own-seat', age: 19, giver: 'kiosk', place: 'kiosk', day: 'any',
@@ -144,7 +145,7 @@ export const YOUNG: Mission[] = [
     converge: talk('dad', 'story.s.the-news.dad'),
     aftermath: [{flag: 'story:expecting'}, {flag: 'story:young-done'}],
   },
-]
+] satisfies Mission[]).map(withRoad) // every big night has its road (heist.ts)
 
 export const YOUNG_SPINE: readonly (readonly string[])[] = [
   ['own-seat'], ['away-abroad'], ['the-drift'], ['their-banner', 'the-coach', 'the-vote', 'the-far-job'], ['the-promise'], ['the-calendar'], ['the-new-gate'], ['the-news'],

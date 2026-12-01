@@ -18,7 +18,7 @@ export type HudProps = {
   /** the objective is the notebook's door */ onNotebook?: () => void
   /** the album's page of the season he is living: how many of its men he has (the hunt, said on the glass) */ album?: {season: string; n: number; all: number; whole: boolean} | null; onAlbum?: () => void
   stickAt: {x: number; y: number; dx: number; dy: number} | null
-  onMap: () => void; onPause: () => void; onBag: () => void; onCam: () => void; onTalk: () => void; onSprint: (on: boolean) => void
+  onMap: () => void; onPause: () => void; onBag: () => void; onCam: () => void; onTalk: () => void; /** the kitchen table, while a big night is ahead (TableCard) */ onTable?: () => void; onSprint: (on: boolean) => void
   stick: {down: (e: RPE<HTMLDivElement>) => void; move: (e: RPE<HTMLDivElement>) => void; up: (e: RPE<HTMLDivElement>) => void}
   /** the feel pass: the open mission's clock and its reason, the promises, the watcher, carrying, a find's warmth */
   feel?: FeelHud | null
@@ -64,6 +64,7 @@ export function Hud(p: HudProps) {
       <div className={css.lgTopRight}>
         <button type="button" className={css.lgGlass + ' ' + css.lgIconBtn} aria-label={w('hood.hud.pause')} onClick={p.onPause}><Icon n="pause" /></button>
         <button type="button" className={css.lgGlass + ' ' + css.lgIconBtn} aria-label={w('hood.hud.bag')} onClick={p.onBag}><Icon n="bag" /></button>
+        {p.onTable && <button type="button" className={css.lgGlass + ' ' + css.lgIconBtn} aria-label={w('story.heist.table.hud')} data-life="hood-table-btn" onClick={p.onTable}><Icon n="ticket" /></button>}
       </div>
       {p.place && <div className={css.lgPlaceToast} key={p.place} data-life="hood-place"><div className={css.lgGlass}><small>{w('hood.hud.you')}</small><b>{p.place}</b></div></div>}
       {p.banner && <div className={css.lgBanner} key={p.banner.id} role="status" data-kind={p.banner.kind}><div><b>{p.banner.title}</b>{p.banner.sub && <span>{p.banner.sub}</span>}</div></div>}

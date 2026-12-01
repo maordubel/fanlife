@@ -33,14 +33,14 @@ describe('the whole life: shape', () => {
     expect(stageById('child').missions).toBe(CHILDHOOD); expect(stageById('child').standing).toBe(STANDING)
     for (const m of MISSIONS) expect(BY_ID.get(m.id), m.id).toBe(m)
     for (let i = 1; i < LIFE_STAGES.length; i++) expect(LIFE_STAGES[i]!.ages[0]).toBe(LIFE_STAGES[i - 1]!.ages[1] + 1)
-    expect(LIFE_STAGES[0]!.ages).toEqual([6, 12]); expect(LIFE_STAGES[3]!.ages).toEqual([31, 48])
+    expect(LIFE_STAGES[0]!.ages).toEqual([6, 12]); expect(LIFE_STAGES[3]!.ages).toEqual([31, 60]) // season 5 runs the last stage to the way home
     for (const s of LIFE_STAGES) { expect(s.question in WORDS, s.question).toBe(true); expect(s.theme in WORDS, s.theme).toBe(true) }
     expect(lifeStageOf(15).id).toBe('teen'); expect(lifeStageOf(60).id).toBe('adult')
     expect(new Set(LIFE_MISSIONS.map(m => m.id)).size).toBe(LIFE_MISSIONS.length)
   })
 
   it.each(LATER.map(s => [s.id, s]))('%s: eight to twelve chapters, each a valid mission by the director\'s rules', (_id, stage) => {
-    expect(stage.missions.length).toBeGreaterThanOrEqual(8); expect(stage.missions.length).toBeLessThanOrEqual(12)
+    expect(stage.missions.length).toBeGreaterThanOrEqual(8); expect(stage.missions.length).toBeLessThanOrEqual(stage.id === 'adult' ? 14 : 12) // season 5 (owner's screenplay, 1.12.2026) runs the last stage past forty-eight
     expect(stage.spine.flat().sort()).toEqual(stage.missions.map(m => m.id).sort())
     for (const m of stage.missions) {
       expect(m.kind, m.id).toBe('main'); expect(m.stage, m.id).toBe(stage.id)
@@ -66,7 +66,7 @@ describe('the whole life: shape', () => {
   it('walks one spine from six to forty-eight: real mains, ages never go back, a fork is one age', () => {
     const ages = LIFE_SPINE.map(slot => { const a = slot.map(id => BY_ID.get(id)!.age); expect(new Set(a).size, slot.join('|')).toBe(1); return a[0]! })
     expect([...ages].sort((x, y) => x - y)).toEqual(ages)
-    expect(ages[0]).toBe(6); expect(ages[ages.length - 1]).toBe(48)
+    expect(ages[0]).toBe(6); expect(ages[ages.length - 1]).toBe(BY_ID.get('the-way-home')!.age)
     for (const id of LIFE_SPINE.flat()) expect(BY_ID.get(id)?.kind, id).toBe('main')
   })
 
@@ -190,7 +190,7 @@ describe('the whole life: always a mission in front of you', () => {
       const seed = hash(`${id}#arc#${n}`)
       const a = liveWhole(seed), b = liveWhole(seed)
       expect(b.path, `${id} #${n} is not deterministic`).toEqual(a.path)
-      expect(a.state.age).toBe(48)
+      expect(a.state.age).toBe(BY_ID.get('the-way-home')!.age)
       expect(a.stageEnds).toEqual(['child', 'teen', 'young', 'adult'])
       expect(a.state.flags['story:life-written']).toBe(true)
       expect(a.state.keeps).toEqual(expect.arrayContaining(['box', 'away-ticket', 'season-card', 'small-shirt', 'empty-shelf']))

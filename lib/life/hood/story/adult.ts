@@ -7,6 +7,7 @@
  * childhood began: a radio at home, and somebody listening for you. Authored fiction only. Words in `arc-words.ts`.
  */
 import type {Approach, Effect, Mission, StoryStep} from './types'
+import {withRoad} from './heist'
 
 const talk = (who: Extract<StoryStep, {do: 'talk'}>['who'], say: string): StoryStep => ({do: 'talk', who, say})
 const get = (at: Extract<StoryStep, {do: 'collect'}>['at'], item: Extract<StoryStep, {do: 'collect'}>['item'], n = 1): StoryStep => ({do: 'collect', at, item, n})
@@ -14,7 +15,7 @@ const go = (at: Extract<StoryStep, {do: 'reach'}>['at']): StoryStep => ({do: 're
 const a = (id: string, steps: StoryStep[], effects: Effect[], needs?: Approach['needs']): Approach => ({id, steps, effects, ...(needs ? {needs} : {})})
 const adult = {stage: 'adult', kind: 'main', template: null, episode: null} as const
 
-export const ADULT: Mission[] = [
+export const ADULT: Mission[] = ([
   /* 1 — arms up: a first shirt, the other way round */
   {
     ...adult, id: 'arms-up', age: 31, giver: 'kiosk', place: 'kiosk', day: 'any',
@@ -75,17 +76,30 @@ export const ADULT: Mission[] = [
     converge: talk('neighbour', 'story.s.their-saturday.after'),
     aftermath: [{flag: 'story:watched-theirs'}, {keep: 'touchline-photo'}],
   },
-  /* 6 — the empty seat: he cannot climb the steps any more */
+  /* 6 · 4.5 — the empty seat: the first match after Dad. Quiet, no score (`night.ts` never dates a quiet chapter), and it can be let go at no
+     cost (`quiet`): staged by absence, his chair and his scarf. Never a scene of it, never the word. */
   {
-    ...adult, id: 'the-empty-seat', age: 40, giver: 'neighbour', place: 'ground', day: 'matchday', template: 'kickoff-run',
+    ...adult, id: 'the-empty-seat', age: 40, giver: 'neighbour', place: 'ground', day: 'matchday', template: 'kickoff-run', quiet: true,
     approaches: [
-      a('leave-it-empty', [go('ground')], [{flag: 'story:seat-beside', v: 'empty'}]),
+      a('leave-it-empty', [go('home'), go('ground')], [{flag: 'story:seat-beside', v: 'empty'}]),
       a('the-little-one', [talk('neighbour', 'story.s.the-empty-seat.neighbour'), go('ground')], [{flag: 'story:seat-beside', v: 'child'}, {bond: 'child', n: 2}]),
       a('his-scarf', [get('home', 'scarf'), go('ground')], [{flag: 'story:seat-beside', v: 'scarf'}, {bond: 'dad', n: 1}]),
     ],
-    complication: {choices: [{id: 'taken', effects: [{bond: 'dad', n: 1}]}, {id: 'sit-down', effects: [{rep: 1}]}]},
-    converge: talk('dad', 'story.s.the-empty-seat.dad'),
+    complication: {choices: [{id: 'scarf-on-it', effects: [{bond: 'dad', n: 1}]}, {id: 'give-it', effects: [{bond: 'neighbour', n: 1}, {rep: 1}]}]},
+    converge: talk('neighbour', 'story.s.the-empty-seat.after'),
     aftermath: [{flag: 'story:empty-seat'}, {keep: 'seat-number'}],
+  },
+  /* 6b · 4.6 — the cupboard: clearing his flat. His shirts, his stubs, the thing from his night; his rail joins yours, under his name */
+  {
+    ...adult, id: 'dads-cupboard', age: 41, giver: 'neighbour', place: 'home', day: 'any',
+    approaches: [
+      a('his-shirts', [go('home'), get('home', 'cloth')], [{bond: 'dad', n: 1}]),
+      a('his-stubs', [get('home', 'ticket', 2)], [{bond: 'dad', n: 1}]),
+      a('his-night', [talk('neighbour', 'story.s.dads-cupboard.night'), get('home', 'scarf')], [{bond: 'neighbour', n: 1}]),
+    ],
+    complication: {choices: [{id: 'keep-all', effects: [{flag: 'story:dads-rail', v: 'all'}]}, {id: 'one-for-her', effects: [{flag: 'story:dads-rail', v: 'gave-one'}, {bond: 'neighbour', n: 2}]}]},
+    converge: talk('neighbour', 'story.s.dads-cupboard.after'),
+    aftermath: [{keep: 'dads-rail'}],
   },
   /* 7 — the bucket: the club in trouble, and what you give back */
   {
@@ -108,8 +122,8 @@ export const ADULT: Mission[] = [
       a('the-fence', [go('pitch'), go('ground')], [{bond: 'child', n: 1}]),
       a('ring-them', [get('kiosk', 'phonecard'), go('ground')], [{bond: 'child', n: 1}]),
     ],
-    complication: {choices: [{id: 'lift-them', effects: [{bond: 'child', n: 2}]}, {id: 'ring-dad', effects: [{bond: 'dad', n: 2}]}]},
-    converge: talk('dad', 'story.s.nobody-went-home.dad'),
+    complication: {choices: [{id: 'lift-them', effects: [{bond: 'child', n: 2}]}, {id: 'the-old-crew', effects: [{bond: 'mate', n: 2}]}]},
+    converge: talk('neighbour', 'story.s.nobody-went-home.after'),
     aftermath: [{flag: 'story:big-night'}, {keep: 'blade-of-grass'}],
   },
   /* 9 — no reserved place, but friends */
@@ -118,7 +132,7 @@ export const ADULT: Mission[] = [
     approaches: [
       a('show-him', [go('ground')], [{bond: 'mate', n: 1}]),
       a('the-old-wall', [go('corner'), talk('kiosk', 'story.s.no-reserved-place.kiosk')], [{bond: 'kiosk', n: 1}]),
-      a('coming-home', [talk('dad', 'story.s.no-reserved-place.dad')], [{bond: 'dad', n: 2}, {flag: 'story:came-home'}], {has: ['story:route:far']}),
+      a('coming-home', [talk('neighbour', 'story.s.no-reserved-place.home')], [{bond: 'neighbour', n: 2}, {flag: 'story:came-home'}], {has: ['story:route:far']}),
     ],
     complication: {choices: [{id: 'the-old-step', effects: [{bond: 'mate', n: 2}]}, {id: 'a-new-one', effects: [{rep: 1}]}]},
     converge: talk('mate', 'story.s.no-reserved-place.after'),
@@ -126,17 +140,54 @@ export const ADULT: Mission[] = [
   },
   /* 10 — the Box handed on */
   {
-    ...adult, id: 'handed-on', age: 48, giver: 'dad', place: 'home', day: 'any',
+    ...adult, id: 'handed-on', age: 48, giver: 'neighbour', place: 'home', day: 'any',
     approaches: [
       a('the-scarf', [get('home', 'scarf')], [{bond: 'child', n: 2}]),
       a('walk-it-with-them', [go('pitch'), go('school'), go('ground')], [{bond: 'child', n: 1}, {rep: 1}]),
-      a('let-them-choose', [talk('dad', 'story.s.handed-on.choose')], [{bond: 'dad', n: 2}, {flag: 'story:they-chose'}]),
+      a('let-them-choose', [talk('neighbour', 'story.s.handed-on.choose')], [{bond: 'dad', n: 2}, {flag: 'story:they-chose'}]),
     ],
     complication: {choices: [{id: 'give-it', effects: [{flag: 'story:handed', v: 'given'}]}, {id: 'keep-it-for-later', effects: [{flag: 'story:handed', v: 'later'}]}]},
-    converge: talk('dad', 'story.s.handed-on.dad'),
-    aftermath: [{flag: 'story:handed-on'}, {flag: 'story:life-written'}, {keep: 'empty-shelf'}],
+    converge: talk('neighbour', 'story.s.handed-on.after'),
+    aftermath: [{flag: 'story:handed-on'}, {keep: 'empty-shelf'}],
   },
-]
+  /* season 5 · the way home (the owner's screenplay): the life runs on past forty-eight to its end */
+  /* 11 · 5.2 — the key: one evening, a meeting place opened, and who locks up after you */
+  {
+    ...adult, id: 'the-key', age: 50, giver: 'kiosk', place: 'kiosk', day: 'any',
+    approaches: [
+      a('sweep-it-out', [get('kiosk', 'bag', 2), go('kiosk')], [{bond: 'kiosk', n: 1}]),
+      a('the-old-radio', [get('kiosk', 'battery'), go('kiosk')], [{rep: 1}]),
+      a('call-them-in', [talk('mate', 'story.s.the-key.mate'), talk('neighbour', 'story.s.the-key.neighbour')], [{bond: 'mate', n: 1}, {bond: 'neighbour', n: 1}]),
+    ],
+    complication: {choices: [{id: 'give-the-key', effects: [{flag: 'story:key', v: 'given'}, {bond: 'child', n: 1}]}, {id: 'last-out', effects: [{flag: 'story:key', v: 'kept'}, {rep: 1}]}]},
+    converge: talk('kiosk', 'story.s.the-key.after'),
+    aftermath: [{keep: 'the-key'}],
+  },
+  /* 12 · 5.3 — who holds the tickets: he hands them out, and the way in is seen through the eyes of the one he invited */
+  {
+    ...adult, id: 'who-holds-the-tickets', age: 56, giver: 'mate', place: 'corner', day: 'matchday', template: 'lead-the-way',
+    approaches: [
+      a('hand-them-out', [get('home', 'ticket', 2), talk('mate', 'story.s.who-holds-the-tickets.mate')], [{bond: 'mate', n: 1}]),
+      a('the-young-one', [get('home', 'ticket'), talk('neighbour', 'story.s.who-holds-the-tickets.neighbour')], [{bond: 'child', n: 1}]),
+      a('meet-at-the-corner', [go('corner'), go('pitch')], [{rep: 1}]),
+    ],
+    complication: {choices: [{id: 'your-gate', effects: [{flag: 'story:tickets', v: 'your-gate'}, {rep: 1}]}, {id: 'their-way', effects: [{flag: 'story:tickets', v: 'their-way'}, {bond: 'child', n: 1}]}]},
+    // the entrance, through their eyes
+    converge: talk('neighbour', 'story.s.who-holds-the-tickets.eyes'),
+    aftermath: [{keep: 'spare-ticket'}],
+  },
+  /* 13 · 5.4 — the way home: the route learned at eight, walked back; at the door, a child with a crooked knot (the gesture, gesture.ts) */
+  {
+    ...adult, id: 'the-way-home', age: 60, giver: 'mate', place: 'ground', day: 'any',
+    approaches: [
+      a('the-old-route', [go('ground'), go('pitch')], [{bond: 'mate', n: 1}]),
+      a('slowly', [go('ground'), talk('mate', 'story.s.the-way-home.mate'), go('pitch')], [{bond: 'mate', n: 2}]),
+    ],
+    complication: {choices: [{id: 'stop-at-the-corner', effects: [{rep: 1}]}, {id: 'straight-home', effects: [{bond: 'neighbour', n: 1}]}]},
+    converge: go('home'),
+    aftermath: [{flag: 'story:life-written'}],
+  },
+] satisfies Mission[]).map(withRoad) // every big night has its road (heist.ts)
 
 export const ADULT_SPINE: readonly (readonly string[])[] = ADULT.map(m => [m.id])
 
@@ -149,6 +200,6 @@ export const ADULT_SIDES: Mission[] = [
 const standing = {stage: 'adult', kind: 'standing', template: null, episode: null, complication: null, day: 'any', age: 31} as const
 export const ADULT_STANDING: Mission[] = [
   {...standing, id: 'school-run', giver: 'neighbour', place: 'school', approaches: [a('walk', [go('school')], [{bond: 'child', n: 1}]), a('the-long-way', [go('pitch'), go('school')], [{bond: 'child', n: 1}, {rep: 1}])], converge: talk('neighbour', 'story.s.school-run.neighbour'), aftermath: []},
-  {...standing, id: 'pitch-with-them', giver: 'dad', place: 'pitch', approaches: [a('in-goal', [go('pitch')], [{bond: 'child', n: 1}]), a('with-grandad', [talk('dad', 'story.s.pitch-with-them.dad'), go('pitch')], [{bond: 'dad', n: 1}])], converge: talk('dad', 'story.s.pitch-with-them.after'), aftermath: []},
+  {...standing, id: 'pitch-with-them', giver: 'neighbour', place: 'pitch', approaches: [a('in-goal', [go('pitch')], [{bond: 'child', n: 1}]), a('with-grandad', [talk('dad', 'story.s.pitch-with-them.dad'), go('pitch')], [{bond: 'dad', n: 1}], {not: ['story:empty-seat']}), a('the-long-ball', [go('corner'), go('pitch')], [{rep: 1}])], converge: talk('neighbour', 'story.s.pitch-with-them.after'), aftermath: []},
   {...standing, id: 'the-shop', giver: 'kiosk', place: 'kiosk', approaches: [a('the-list', [get('kiosk', 'bag', 2)], [{money: 3}]), a('for-next-door', [get('kiosk', 'bag'), talk('neighbour', 'story.s.the-shop.neighbour')], [{money: 2}, {bond: 'neighbour', n: 1}])], converge: talk('kiosk', 'story.s.the-shop.kiosk'), aftermath: []},
 ]

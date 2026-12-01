@@ -26,6 +26,13 @@ export function Cupboard({w, c, crest, art, links, onBuy, onFilm, onClose, onTab
         <p className={css.lgCupPride}>{crest && <img src={crest} alt="" decoding="async" />}<b>{String(c.total)}</b><span>{w('hood.cup.pride')}</span><em>{w('hood.cup.money', {n: String(c.money)})}</em></p>
       </header>
       <div className={css.lgCupBody}>
+        {c.dads && (
+          <section className={css.lgWard} aria-label={w('hood.cup.dads')} data-life="hood-dads-rail">
+            <h2>{w('hood.cup.dads')}{c.dads.gaveOne && <small>{w('hood.cup.dads.gave')}</small>}</h2>
+            {c.dads.shirts.length === 0 && <p className={css.lgCupNone}>{w('hood.cup.dads.none')}</p>}
+            <ul className={css.lgWardGrid}>{c.dads.shirts.map(k => <li key={k.year}><img src={k.src} alt="" loading="lazy" decoding="async" /><b>{k.season}</b></li>)}</ul>
+          </section>
+        )}
         {ward && (
           <section className={css.lgWard} aria-label={w('hood.ward.title')} data-life="hood-wardrobe">
             <h2>{w('hood.ward.title')}<small>{ward.lived > 0 ? w('hood.ward.count', {n: String(ward.mine), all: String(ward.lived)}) : ''}</small><a className="min-h-tap" href={links.kits}>{w('hood.ward.kits')}<Icon n="chevron" /></a></h2>
@@ -58,7 +65,7 @@ export function Cupboard({w, c, crest, art, links, onBuy, onFilm, onClose, onTab
                 {things.map(k => (
                   <li key={k.id}>
                     {art(k.id) ? <img src={art(k.id)!} alt="" loading="lazy" decoding="async" /> : <span aria-hidden="true"><Icon n={k.id === 'scarf' ? 'scarf' : 'ticket'} /></span>}
-                    <div><b>{w(k.nameKey)}</b><Tag w={w} k={k} /><p>{w(k.lineKey)}</p>{k.momentKey && <p className={css.lgCupNote}>{w(k.momentKey)}</p>}
+                    <div><b>{w(k.nameKey)}</b>{k.mended && <em className={css.lgCupNote}>{w('hood.cup.mended')}</em>}<Tag w={w} k={k} /><p>{w(k.lineKey)}</p>{k.momentKey && <p className={css.lgCupNote}>{w(k.momentKey)}</p>}
                       {k.film && <button type="button" className={css.lgCupAgain + ' min-h-tap'} onClick={() => onFilm(k.film!)}><Icon n="chevron" />{w('hood.cup.again')}</button>}</div>
                   </li>
                 ))}
@@ -68,7 +75,7 @@ export function Cupboard({w, c, crest, art, links, onBuy, onFilm, onClose, onTab
           <section aria-label={w('hood.cup.stubs')}>
             <h2>{w('hood.cup.stubs')}<a className="min-h-tap" href={links.archive}>{w('hood.cup.archive')}<Icon n="chevron" /></a></h2>
             {c.stubs.length === 0 ? <p className={css.lgCupNone}>{w('hood.cup.stubs.none')}</p> : (
-              <ul className={css.lgCupStubs}>{c.stubs.map(s => <li key={s.mission} data-clip={s.clipped ? 'true' : undefined}><small>{s.date}</small><b>{s.result}</b><span>{s.title}</span>{s.clipped && <em>{w('hood.cup.clip')}</em>}</li>)}</ul>
+              <ul className={css.lgCupStubs}>{c.stubs.map(s => <li key={s.mission} data-clip={s.clipped ? 'true' : undefined}><small>{s.date}</small><b>{s.result}</b><span>{s.title}</span>{s.how && <em>{w(`story.heist.stub.${s.how}`)}</em>}{s.clipped && <em>{w('hood.cup.clip')}</em>}</li>)}</ul>
             )}
           </section>
           {c.stickers.all > 0 && (

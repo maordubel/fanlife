@@ -18,7 +18,7 @@ export const STAGES: readonly {id: StageId; ages: [number, number]; authored: bo
   {id: 'child', ages: [6, 12], authored: true},
   {id: 'teen', ages: [13, 18], authored: true},
   {id: 'young', ages: [19, 30], authored: true},
-  {id: 'adult', ages: [31, 48], authored: true},
+  {id: 'adult', ages: [31, 60], authored: true},
 ]
 /** the routes a life can lean into from the teens on; childhood is the family route for everyone */
 export const ROUTES: readonly RouteId[] = ['family', 'ultras', 'away', 'member', 'far']
@@ -82,6 +82,10 @@ export type Mission = {
   episode: string | null
   /** two missions with the same fork are offered together; doing one closes the other */
   fork?: string
+  /** a big night's prep (or its Monday): the night it belongs to (`heist.ts`). It does not move the day on. */
+  prep?: string
+  /** a painful night: quiet, no night under it, and he may let it go at no cost (`director.skip`) */
+  quiet?: true
 }
 
 export type OpenMission = {id: string; approach: string}

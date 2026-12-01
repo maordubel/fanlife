@@ -12,7 +12,7 @@ export type JobId = string
 /** a named place: a words key (`hood.place.*`), where it is and how near counts as "at" it */
 export type HoodPlace = {id: PlaceId; key: string; x: number; z: number; r: number}
 /** somebody standing in the world. `name` is the club cast's own first name, or null (the role's own word is printed instead). */
-export type HoodPerson = {id: PersonId; name: string | null; role: string; x: number; z: number; r: number; look: Look}
+export type HoodPerson = {/** not in the street any more (Dad after the empty seat): no talk, no body (`hood/gone.ts`) */ gone?: boolean; id: PersonId; name: string | null; role: string; x: number; z: number; r: number; look: Look}
 /**
  * A job is given by a person when you walk up and press talk. Its steps are the level's own steps from `from`
  * (RUSH's reach / talk / collect / goal), its pickups the level's pickups; no clock, no fail state.

@@ -28,10 +28,12 @@ export const CHOSEN_YEARS = 2
 /** the pack's own choice of night for a chapter: mission id → the ISO day (or fact id) the archive records it under (`life/timeline.json` → `chapterNights`) */
 export type ChosenNights = Readonly<Record<string, string>>
 
-export type ChapterNight = {dated: true; anchor: ArchiveRef; template: string} | {dated: false; anchor: null; template: string | null; why: 'no-template' | 'not-ready' | 'other-years'}
+export type ChapterNight = {dated: true; anchor: ArchiveRef; template: string} | {dated: false; anchor: null; template: string | null; why: 'no-template' | 'not-ready' | 'other-years' | 'quiet'}
 
 export function nightFor(m: Mission, fits: ChapterFits, birthYear: number | null = null, within: number = YEARS_EITHER_SIDE): ChapterNight {
   if (!m.template) return {dated: false, anchor: null, template: null, why: 'no-template'}
+  // a quiet chapter (the empty seat) is never dated: no score, no stub, no paper
+  if (m.quiet) return {dated: false, anchor: null, template: m.template, why: 'quiet'}
   const fit = Array.isArray(fits) ? (fits as readonly Fit[]).find(f => f.template === m.template) : (fits as Readonly<Record<string, Fit>>)[m.id]
   if (!fit || fit.state !== 'READY' || !fit.anchor) return {dated: false, anchor: null, template: m.template, why: 'not-ready'}
   if (birthYear !== null && Math.abs(fit.anchor.year - birthYear - m.age) > within) return {dated: false, anchor: null, template: m.template, why: 'other-years'}
@@ -50,7 +52,7 @@ export function chapterFits(view: ClubArchiveView, birthYear: number | null, mis
   // the nights the club's pack chose are bound first, so no other chapter takes one of them; a choice the archive
   // does not hold, that falls outside the chapter's years or that the chapter's template cannot stand on is not a choice
   for (const m of missions) {
-    const day = chosen[m.id], t = m.template ? templateById(m.template) : null
+    const day = chosen[m.id], t = m.template && !m.quiet ? templateById(m.template) : null
     if (!day || !t) continue
     const row = view.anchors.find(a => (a.on === day || a.factId === day) && Math.abs(a.year - birthYear - m.age) <= CHOSEN_YEARS && !taken.has(a.factId))
     if (!row) continue
@@ -61,7 +63,7 @@ export function chapterFits(view: ClubArchiveView, birthYear: number | null, mis
   }
   for (const m of missions) {
     if (out[m.id]) continue
-    const t = m.template ? templateById(m.template) : null
+    const t = m.template && !m.quiet ? templateById(m.template) : null
     if (!t) continue
     const at = birthYear + m.age
     // a night another chapter already stands on is not offered again: the Fitter only prefers a fresh one, the story requires it

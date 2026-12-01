@@ -11,6 +11,7 @@
  * `arc-words.ts`. Sources per mission: `docs/life/LIFE-FULL-ARC-2026-11-24.md`.
  */
 import type {Approach, Effect, Mission, StoryStep} from './types'
+import {withRoad} from './heist'
 
 const talk = (who: Extract<StoryStep, {do: 'talk'}>['who'], say: string): StoryStep => ({do: 'talk', who, say})
 const get = (at: Extract<StoryStep, {do: 'collect'}>['at'], item: Extract<StoryStep, {do: 'collect'}>['item'], n = 1): StoryStep => ({do: 'collect', at, item, n})
@@ -18,7 +19,7 @@ const go = (at: Extract<StoryStep, {do: 'reach'}>['at']): StoryStep => ({do: 're
 const a = (id: string, steps: StoryStep[], effects: Effect[], needs?: Approach['needs']): Approach => ({id, steps, effects, ...(needs ? {needs} : {})})
 const teen = {stage: 'teen', kind: 'main', template: null, episode: null} as const
 
-export const TEEN: Mission[] = [
+export const TEEN: Mission[] = ([
   /* 1 — the older lot at the wall */
   {
     ...teen, id: 'the-wall', age: 13, giver: 'mate', place: 'corner', day: 'any',
@@ -182,7 +183,7 @@ export const TEEN: Mission[] = [
     converge: talk('mate', 'story.s.the-steps.after'),
     aftermath: [{flag: 'story:teen-done'}, {rep: 1}],
   },
-]
+] satisfies Mission[]).map(withRoad) // every big night has its road (heist.ts)
 
 /** the spine of the teens; the slot of four is the route fork */
 export const TEEN_SPINE: readonly (readonly string[])[] = [
@@ -191,6 +192,10 @@ export const TEEN_SPINE: readonly (readonly string[])[] = [
 
 const side = {stage: 'teen', kind: 'side', template: null, episode: null, complication: null, day: 'any'} as const
 export const TEEN_SIDES: Mission[] = [
+  // the gang's three (the owner's screenplay, season 2): the one first at the gate, the one who remembers every result, the one who holds the group after a loss
+  {...side, id: 'gang-gate', age: 13, giver: 'mate', place: 'corner', approaches: [a('run-with-him', [go('corner'), go('ground')], [{rep: 1}, {flag: 'story:gang', v: 'gate'}]), a('hold-the-place', [get('home', 'scarf'), go('ground')], [{bond: 'mate', n: 1}, {flag: 'story:gang', v: 'gate'}])], converge: talk('mate', 'story.s.gang-gate.after'), aftermath: []},
+  {...side, id: 'gang-results', age: 14, giver: 'mate', place: 'school', approaches: [a('test-him', [go('school'), talk('mate', 'story.s.gang-results.test')], [{rep: 1}, {flag: 'story:gang', v: 'results'}]), a('the-notebook', [get('kiosk', 'paper'), go('school')], [{bond: 'mate', n: 1}, {flag: 'story:gang', v: 'results'}])], converge: talk('mate', 'story.s.gang-results.after'), aftermath: []},
+  {...side, id: 'gang-after-loss', age: 15, giver: 'mate', place: 'corner', approaches: [a('the-joke', [talk('mate', 'story.s.gang-after-loss.joke')], [{bond: 'mate', n: 1}, {flag: 'story:gang', v: 'joker'}]), a('chips-for-all', [get('kiosk', 'sandwich', 2), go('corner')], [{rep: 1}, {flag: 'story:gang', v: 'joker'}])], converge: talk('mate', 'story.s.gang-after-loss.after'), aftermath: []},
   {...side, id: 'grounded', age: 15, giver: 'dad', place: 'home', needs: {has: ['story:done:first-away']}, approaches: [a('the-window', [get('home', 'shoes'), go('corner')], [{rep: 1}, {flag: 'story:out-the-window'}]), a('under-the-pillow', [get('kiosk', 'battery'), go('home')], [{bond: 'dad', n: 1}])], converge: talk('dad', 'story.s.grounded.dad'), aftermath: [{flag: 'story:was-grounded'}]},
   {...side, id: 'shirt-swap', age: 16, giver: 'kiosk', place: 'kiosk', approaches: [a('swap', [get('home', 'bag'), talk('kiosk', 'story.s.shirt-swap.kiosk')], [{bond: 'kiosk', n: 1}]), a('buy', [talk('kiosk', 'story.s.shirt-swap.kiosk')], [{money: -3}], {money: 3})], converge: talk('kiosk', 'story.s.shirt-swap.after'), aftermath: [{keep: 'second-shirt'}]},
 ]
