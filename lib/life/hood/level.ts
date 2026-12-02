@@ -21,9 +21,11 @@ import {bannedColour} from '@/lib/life/rush-render/colour'
 import type {ArchiveRef, CastMember} from '@/lib/life/universal/types'
 import type {VoxelSkin} from '@/lib/life/universal/skin'
 import type {HoodMeta, HoodPerson, PersonId} from './types'
+import {CAST_OF_PERSON, castName, packNamesOf} from './cast'
+import {hoodWord} from './words'
 
 /** what the hood needs of a club: its skin and its cast (roles with names where the pack has them) */
-export type HoodClub = {id: string; /** the first leg under a chapter's night, by mission (story/night.ts → storyLegs) */ legs?: Readonly<Record<string, import('@/lib/life/universal/types').ArchiveRef>>; /** the club's own crest, home shirts by season and album stickers (`lib/clubs/life/things.ts`); absent on a stand that does not load them */ things?: import('./things').HoodThings; skin: VoxelSkin; cast: Readonly<Record<string, Pick<CastMember, 'name' | 'role' | 'look'>>>; /** the archive nights the Fitter dated, by chapter (`storyNights`); absent: every chapter is personal */ nights?: Readonly<Record<string, ArchiveRef>>; /** the club's own city as its pack records it (Tel Aviv pictures only for Tel Aviv) */ town?: string | null; /** the life's birth year (`LIFE_TIMELINE`), when the club has one: the street is dressed for the boy's years */ born?: number | null; /** the country the pack records, for the era's money */ country?: string | null}
+export type HoodClub = {id: string; /** the first leg under a chapter's night, by mission (story/night.ts → storyLegs) */ legs?: Readonly<Record<string, import('@/lib/life/universal/types').ArchiveRef>>; /** the club's own crest, home shirts by season and album stickers (`lib/clubs/life/things.ts`); absent on a stand that does not load them */ things?: import('./things').HoodThings; skin: VoxelSkin; cast: Readonly<Record<string, Pick<CastMember, 'name' | 'role' | 'look'>>>; /** the names the pack gives its people, Mum and Dad included (`LifePack.given`): how the street names the father */ given?: Readonly<Record<string, string>>; /** the archive nights the Fitter dated, by chapter (`storyNights`); absent: every chapter is personal */ nights?: Readonly<Record<string, ArchiveRef>>; /** the club's own city as its pack records it (Tel Aviv pictures only for Tel Aviv) */ town?: string | null; /** the life's birth year (`LIFE_TIMELINE`), when the club has one: the street is dressed for the boy's years */ born?: number | null; /** the country the pack records, for the era's money */ country?: string | null}
 
 export const HOOD = {length: 330, half: 7, walk: 11, side: 62, sideW: 7, age: 11, talk: 2.2} as const
 /** the universal cast role each person is, and how it looks to the sim */
@@ -62,8 +64,8 @@ export function hoodLevel(club: HoodClub, seed: number): Level {
 
   /* the people (solid in the sim, drawn and named by the hood's own dressing) */
   const who = (id: PersonId, x: number, z: number, scarf = false): HoodPerson => {
-    const m = club.cast[ROLE[id]]
-    const given = m && m.name !== m.role && id !== 'dad' ? m.name : null
+    // THE WORKER's people (rule life-cast-is-the-workers): THE WORKER's names on its club, a local name on every other; Dad stays Dad
+    const given = id === 'dad' ? null : castName(club.id, CAST_OF_PERSON[id], packNamesOf(club), hoodWord)
     return {id, name: given, role: ROLE[id], x, z, r: HOOD.talk, look: personLook(club, id, scarf)}
   }
   const people: HoodPerson[] = [who('dad', -walk + 1.9, door.z + 0.7), who('neighbour', walk - 2.1, 3.5), who('kiosk', -walk + 3.0, kz), who('mate', walk - 2.4, c2 + 9.2, true)]

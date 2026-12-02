@@ -24,7 +24,7 @@ const EN = {
   'story.next': 'Next: {title}', 'story.next.talk': 'Talk to {who}', 'story.next.life': '{who} is looking for you', 'story.next.kicker': '{stage} · Age {n} · {day}', 'story.active.kicker': '{title} · {n} of {m}',
   'story.talk.menu': '“Got a minute? There’s something.”', 'story.talk.later': 'Not now.', 'story.talk.carry-on': 'On it.', 'story.talk.drop': 'Leave it for now.', 'story.talk.later.line': '“Whenever you’re ready. I’m not going anywhere.”',
   'story.end-day.line': '“Get some sleep. Every night brings matchday closer.”',
-  'story.idle.dad': '“Go on, have a wander. I’m here.”', 'story.idle.mate': '“Same corner as always. Where else would I be?”', 'story.idle.kiosk': '“Papers, sweets, batteries. Take your time.”', 'story.idle.neighbour': '“Mind how you go. I’m always on the balcony if you want me.”',
+  'story.idle.dad': '“Have a wander. When it’s time I’ll call you. Don’t make me call twice.”', 'story.idle.mate': '“Same corner as always. So? You coming or not?”', 'story.idle.kiosk': '“Papers, sweets, batteries. Don’t stand about at my counter all day.”', 'story.idle.neighbour': '“Eat something first, you’re all elbows. I’m on the balcony if you want me.”',
   'story.chapter': 'Chapter {n}', 'story.begin': 'It starts here.', 'story.later.1': 'A year later.', 'story.later.n': '{k} years later.',
   'story.num.2': 'Two', 'story.num.3': 'Three', 'story.num.4': 'Four', 'story.num.5': 'Five', 'story.num.6': 'Six',
   // the end card (story/ending.ts): one sentence from what he did at the door, then the question
