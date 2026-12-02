@@ -5,6 +5,7 @@ import type {MasterQuestion,QTopic,QType,SourceRef} from '@/lib/game/questions/t
 import {localizedDate} from '@/lib/clubs/locale'
 import {englishName} from '@/lib/clubs/rumble-xi/names'
 import playerLabels from '@/content/manual/trivia-player-labels.json'
+import matchdayMemories from '@/content/manual/trivia-matchday-memories.json'
 import heritage from '@/content/manual/trivia-heritage-facts-2026-10-21.json'
 import goalReviews from '@/content/manual/trivia-goal-reviews.json'
 import editorialSelections from '@/content/manual/trivia-editorial-2026-10-21.json'
@@ -186,9 +187,18 @@ export function forgeTrivia(club:ClubData,extras:ForgeExtras={}):{trivia:ClubTri
   // scorers: one question per match, and only when it names one man without doubt
   const scoredBy=[...new Set(r.scorers.map(s=>s.name))],ours=scoredBy.filter(n=>players.has(normKey(n)))
   if(r.us>0&&r.scorers.length===r.us&&ours.length&&ours.length===scoredBy.length&&byDate.get(r.on)===1){
+   // A named scorer and the score give supporters two ways back into a big night.
+   if(notable(r)&&!r.derby&&r.year>=1960&&rivalsOf(r).length>=3){
+    const hero=scoredBy[0]!,goals=r.scorers.filter(g=>g.name===hero).length
+    const feat=goals===3?'hit a hat-trick':goals===2?'scored twice':'scored'
+    const L=clampLevel(r.final?1:2)
+    add({...common,key:`scorer-opponent:${r.id}`,template:'fl-scorer-opponent',type:'mcq',topic:t,tags:['players'],level:L,
+     prompt:`${hero} ${feat} for ${NAME}${compPhrase(r)} on ${when(r.on)}. A ${r.us}-${r.them} ${res} — who were they playing?`,
+     answer:r.opp,distractors:rivalsOf(r),explanation:`${hero} ${feat} against ${r.opp}. ${explanation}`,hint:{kind:'strike'},facets:[...facetsOf(r,L),'scorer']})
+   }
    const timed=r.scorers.filter(s=>s.minute!==null).sort((a,b)=>a.minute!-b.minute!)
    const one=scoredBy.length===1,first=timed[0]?.name
-   const answer=one?scoredBy[0]!:first&&timed.length===r.scorers.length?first:null
+   const answer=one?scoredBy[0]!:first&&timed.length===r.scorers.length&&timed[0]!.minute!==timed[1]?.minute?first:null
    if(answer){
     const played=[...r.lineup,...r.bench].filter(n=>!scoredBy.includes(n)&&players.has(normKey(n)))
     const L=clampLevel((notable(r)?3:4)+ageAdj(r.year)/2)
@@ -197,6 +207,22 @@ export function forgeTrivia(club:ClubData,extras:ForgeExtras={}):{trivia:ClubTri
   }
   // the starting eleven: three who started, three who were at the club then and were not in that matchday squad
   if(r.lineup.length>=11&&byDate.get(r.on)===1){
+   if(notable(r)&&r.year>=1960&&r.lineup.length===11){
+    const eleven=r.lineup.map(name=>players.get(normKey(name)))
+    const keepers=eleven.filter(p=>p?.positions.length===1&&p.positions[0]==='GK')
+    if(eleven.every(p=>p&&p.positions.length===1)&&new Set(eleven.map(p=>p?.id)).size===11&&keepers.length===1){
+     const keeper=keepers[0]!
+     const others=[...byId.values()].filter(p=>p.id!==keeper.id&&p.positions.length===1&&p.positions[0]==='GK'&&p.from!==null&&p.from<=r.year)
+      .sort((a,b)=>Math.abs(r.year-(a.to??a.from)!)-Math.abs(r.year-(b.to??b.from)!))
+     const wrong=[...new Set(others.map(p=>p.name))].filter(name=>normKey(name)!==normKey(keeper.name)).slice(0,5)
+     if(wrong.length>=3){
+      const L=clampLevel(r.final?2:3)
+      add({...common,key:`keeper:${r.id}`,template:'fl-match-keeper',type:'mcq',topic:t,tags:['players'],level:L,
+       prompt:`${NAME} ${verbPhrase(r)}${compPhrase(r)} on ${when(r.on)}. Who started in goal for ${NAME}?`,
+       answer:keeper.name,distractors:wrong,explanation:`${keeper.name} started in goal. ${explanation}`,hint:{kind:'strike'},facets:[...facetsOf(r,L),'lineup']})
+     }
+    }
+   }
    const starters=r.lineup.filter(n=>players.has(normKey(n)))
    const squad=new Set([...r.lineup,...r.bench].map(normKey))
    const absent=[...players.values()].filter(p=>p.from!==null&&p.to!==null&&p.from<=r.year&&p.to>=r.year&&!squad.has(normKey(p.name))).map(p=>p.name)
@@ -429,6 +455,15 @@ export function forgeTrivia(club:ClubData,extras:ForgeExtras={}):{trivia:ClubTri
  }
 
  // Original questions from individually reviewed primary-source facts. Related variants share a fact group.
+ // Match-report questions can share a fixture with a forged score or scorer question.
+ for(const memory of matchdayMemories.filter(m=>m.club===id)){
+  const year=Number(memory.on.slice(0,4)), matchFacts=rows.filter(r=>r.on===memory.on).map(r=>r.id)
+  const level=memory.kind==='scorer'?2:1, topic=memory.kind==='scorer'?'players':'history'
+  add({key:`memory:${memory.on}`,template:`fl-memory-${memory.kind}`,type:'mcq',topic,level,
+   prompt:memory.prompt,answer:memory.answer,distractors:memory.distractors,explanation:memory.explanation,hint:{kind:'strike'},
+   factIds:[`matchday:${id}:${memory.on}`,...matchFacts],decades:[decadeOf(year)],source:memory.source,
+   facets:[`level:${level}`,'matchday-memory',`decade:${decadeOf(year)}`]})
+ }
  for(const f of heritage.facts){
   if(f.club!==id||f.status!=='approved'||f.source.confidence<2||!f.source.url)continue
   add({key:`heritage:${f.id}`,template:`fl-heritage-${f.kind}`,type:'mcq',topic:'history',level:f.level,

@@ -8,6 +8,9 @@ import {crestFor} from '@/lib/clubs/crest'
 import {kitViews} from '@/lib/clubs/gate-content'
 import {kitTypeKey} from '@/lib/clubs/kit-model'
 import {kitArt} from '@/lib/clubs/kit-sources'
+import {clubBank} from '@/lib/clubs/trivia-deck'
+import {normKey} from '@/lib/clubs/trivia-bank'
+import {terraceQuestion} from '@/lib/trivia/editorial'
 import type {QuizThing} from '@/lib/life/hood/slip'
 import type {CardThing, HoodThings, KitThing, StickerWing} from '@/lib/life/hood/things'
 import {archiveIndex, seasonSquad} from '@/lib/archive-index'
@@ -88,24 +91,50 @@ export function squadCards(id: string, stickers: readonly CardThing[], kits: rea
 const PER_DECADE = 14
 const fnv = (s: string): number => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) } return h >>> 0 }
 
-/**
- * The kiosk's slip (`lib/life/hood/slip.ts`): one-answer questions of the club's own trivia bank, each with real wrong
- * answers of the same kind (its written alternatives, else its pool), and the decade it is about, so a boy is never
- * asked about a year that has not happened to him yet. A question about no decade is not carried: the slip cannot
- * place it in his life.
- */
+/** Include the latest year the player will actually read, including the end of a split season. */
+function knownBy(text:string, decade:number):number {
+  const years=Array.from(text.matchAll(/\b((?:19|20)\d{2})(?:[/-](\d{2})(?!\d))?\b/g), match=>{
+    const year=Number(match[1])
+    return match[2]===String((year+1)%100).padStart(2,'0') ? year+1 : year
+  })
+  return Math.max(decade, ...(years.length ? years : [decade+9]))
+}
+
 export function lifeQuiz(club: ClubData): QuizThing[] {
-  const pools = club.trivia.pools ?? {}
   const byDecade = new Map<number, QuizThing[]>()
-  for (const q of club.trivia.questions) {
-    if (q.type !== 'mcq' || typeof q.answer !== 'string' || !q.decades.length) continue
-    const answer = q.answer, alt = q.distractors?.length ? q.distractors : q.pool ? pools[q.pool] ?? [] : []
-    const wrong = [...new Set(alt.filter(x => x && x !== answer))].sort((a, b) => fnv(q.id + a) - fnv(q.id + b)).slice(0, 3)
-    if (wrong.length < 3) continue
-    const decade = Math.max(...q.decades)
-    const list = byDecade.get(decade) ?? []
-    list.push({id: q.id, prompt: q.prompt, answer, wrong, decade, explain: q.explanation})
-    byDecade.set(decade, list)
+  for (const q of clubBank(club).questions) {
+    if (!terraceQuestion(q) || typeof q.answer !== 'string' || !q.decades.length || Math.min(...q.decades)<1960) continue
+    const answer=q.answer, key=normKey(answer)
+    if (normKey(q.prompt).includes(key)) continue
+    const seen=new Set([key]), wrong:string[]=[]
+    for (const group of [q.distractors ?? [], q.pool ? club.trivia.pools[q.pool] ?? [] : []]) {
+      if(wrong.length===3) break
+      for(const value of [...group].sort((a,b)=>fnv(q.id+a)-fnv(q.id+b))){
+        const k=normKey(value)
+        if(!k || seen.has(k)) continue
+        seen.add(k); wrong.push(value)
+        if(wrong.length===3) break
+      }
+    }
+    if(wrong.length<3) continue
+    const decade=Math.max(...q.decades), list=byDecade.get(decade) ?? []
+    list.push({id:q.id,prompt:q.prompt,answer,wrong,decade,knownBy:knownBy(q.prompt+' '+q.explanation,decade),
+      family:q.template, facts:q.factIds, difficulty:q.difficulty, explain:q.explanation})
+    byDecade.set(decade,list)
   }
-  return [...byDecade.entries()].sort((a, b) => a[0] - b[0]).flatMap(([, list]) => list.sort((a, b) => fnv(a.id) - fnv(b.id)).slice(0, PER_DECADE))
+  // Deal across question families before filling the payload with a prolific one (usually shirts).
+  return [...byDecade.values()].flatMap(list=>{
+    const groups=new Map<string,QuizThing[]>()
+    for(const q of list.sort((a,b)=>Number(!!b.family?.startsWith('fl-memory-'))-Number(!!a.family?.startsWith('fl-memory-'))||fnv(a.id)-fnv(b.id))){
+      const family=q.family!, group=groups.get(family) ?? []
+      group.push(q); groups.set(family,group)
+    }
+    const mixed:QuizThing[]=[]
+    for(let i=0;mixed.length<PER_DECADE;i++){
+      const next=[...groups.values()].flatMap(group=>group[i] ?? [])
+      if(!next.length) break
+      mixed.push(...next)
+    }
+    return mixed.slice(0,PER_DECADE)
+  })
 }
