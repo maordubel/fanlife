@@ -108,8 +108,10 @@ describe('the bodies are the canon\'s', () => {
     for (const body of ['child', 'teen', 'man', 'woman', 'elder']) {
       const c = read(`docs/life/characters/${body}-contract.md`)
       const head = c.match(/\| (?:head height )?h \/ H[^|]*\| ([\d.]+)[^|]*\| ±([\d.]+)/), eye = c.match(/\| eyeball diameter \/ h \| ([\d.]+) \| ±([\d.]+)/)
-      expect(head, body).toBeTruthy(); expect(eye, body).toBeTruthy()
-      target[body] = {head: [+head![1], +head![2]], eye: [+eye![1], +eye![2]]}
+      if (!head?.[1] || !head[2] || !eye?.[1] || !eye[2]) {
+        throw new Error(`Missing head or eye measurements in ${body} contract`)
+      }
+      target[body] = {head: [+head[1], +head[2]], eye: [+eye[1], +eye[2]]}
     }
     expect(measured.rows.length).toBeGreaterThanOrEqual(5)
     for (const r of measured.rows) {
