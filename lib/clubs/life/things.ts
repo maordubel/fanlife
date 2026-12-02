@@ -125,7 +125,7 @@ export function lifeQuiz(club: ClubData): QuizThing[] {
   // Deal across question families before filling the payload with a prolific one (usually shirts).
   return [...byDecade.values()].flatMap(list=>{
     const groups=new Map<string,QuizThing[]>()
-    for(const q of list.sort((a,b)=>fnv(a.id)-fnv(b.id))){
+    for(const q of list.sort((a,b)=>Number(!!b.family?.startsWith('fl-memory-'))-Number(!!a.family?.startsWith('fl-memory-'))||fnv(a.id)-fnv(b.id))){
       const family=q.family!, group=groups.get(family) ?? []
       group.push(q); groups.set(family,group)
     }

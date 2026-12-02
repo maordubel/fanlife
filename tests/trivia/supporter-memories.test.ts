@@ -1,4 +1,6 @@
 import {describe,expect,it} from 'vitest'
+import memories from '@/content/manual/trivia-matchday-memories.json'
+import {clubBank} from '@/lib/clubs/trivia-deck'
 import {loadClub} from '@/lib/clubs/resolver'
 import {lifeQuiz} from '@/lib/clubs/life/things'
 import {slipOf,type QuizThing} from '@/lib/life/hood/slip'
@@ -12,6 +14,13 @@ describe('Supporter memories at the kiosk',()=>{
   expect(slip[0]!.id).not.toBe('keeper')
   expect(slipOf(bank,2007,'week-3')).toEqual(slip)
  })
+ for(const memory of memories)it(memory.club+' keeps its match report playable in both games',async()=>{
+  const club=(await loadClub(memory.club))!.data
+  const q=clubBank(club).questions.find(q=>q.facets?.includes('matchday-memory')&&q.prompt===memory.prompt)
+  expect(q?.answer).toBe(memory.answer)
+  expect(q?.source.url).toBe(memory.source.url)
+  expect(lifeQuiz(club).some(x=>x.id===q?.id)).toBe(true)
+ },120000)
  for(const id of ['hapoel-tel-aviv','olympiacos','celtic'])it(id+' deals three sourced memories from the live club archive',async()=>{
   const club=(await loadClub(id))!.data, quiz=lifeQuiz(club)
   const slip=slipOf(quiz,2025,id+':w1d1')

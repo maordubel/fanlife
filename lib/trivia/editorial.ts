@@ -26,6 +26,6 @@ export function terraceQuestion(q:MasterQuestion):boolean {
   case 'fl-player-position': return q.difficulty<=3
   case 'fl-kit-maker':
   case 'fl-kit-sponsor': return /\bhome\b/i.test(q.prompt)
-  default: return !!q.facets?.includes('heritage')
+  default: return !!q.facets?.some(f=>f==='heritage'||f==='matchday-memory')
  }
 }

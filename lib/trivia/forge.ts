@@ -5,6 +5,7 @@ import type {MasterQuestion,QTopic,QType,SourceRef} from '@/lib/game/questions/t
 import {localizedDate} from '@/lib/clubs/locale'
 import {englishName} from '@/lib/clubs/rumble-xi/names'
 import playerLabels from '@/content/manual/trivia-player-labels.json'
+import matchdayMemories from '@/content/manual/trivia-matchday-memories.json'
 import heritage from '@/content/manual/trivia-heritage-facts-2026-10-21.json'
 import goalReviews from '@/content/manual/trivia-goal-reviews.json'
 import editorialSelections from '@/content/manual/trivia-editorial-2026-10-21.json'
@@ -454,6 +455,15 @@ export function forgeTrivia(club:ClubData,extras:ForgeExtras={}):{trivia:ClubTri
  }
 
  // Original questions from individually reviewed primary-source facts. Related variants share a fact group.
+ // Match-report questions can share a fixture with a forged score or scorer question.
+ for(const memory of matchdayMemories.filter(m=>m.club===id)){
+  const year=Number(memory.on.slice(0,4)), matchFacts=rows.filter(r=>r.on===memory.on).map(r=>r.id)
+  const level=memory.kind==='scorer'?2:1, topic=memory.kind==='scorer'?'players':'history'
+  add({key:`memory:${memory.on}`,template:`fl-memory-${memory.kind}`,type:'mcq',topic,level,
+   prompt:memory.prompt,answer:memory.answer,distractors:memory.distractors,explanation:memory.explanation,hint:{kind:'strike'},
+   factIds:[`matchday:${id}:${memory.on}`,...matchFacts],decades:[decadeOf(year)],source:memory.source,
+   facets:[`level:${level}`,'matchday-memory',`decade:${decadeOf(year)}`]})
+ }
  for(const f of heritage.facts){
   if(f.club!==id||f.status!=='approved'||f.source.confidence<2||!f.source.url)continue
   add({key:`heritage:${f.id}`,template:`fl-heritage-${f.kind}`,type:'mcq',topic:'history',level:f.level,
