@@ -1,0 +1,67 @@
+/**
+ * LIFE · how a person's surfaces are lit (people round, 1.12.2026: "the graphics are still creepy and strange").
+ *
+ * Measured before: the skin carried a warm self-glow (`#ff9a70` × its own picture) that the day's lamps scaled with the
+ * dusk (`daylight.ts` treats every emissive as a lit sign), so at 19:00 every face lit itself orange and lost its shape; the
+ * eyes' and teeth's self-glow did the same (glowing eyes and teeth after dark); a shirt glowed at 0.4. A face is shaped by
+ * light, not by itself. Here:
+ *   - skin is never emissive; instead a soft WRAP of the key light round the terminator, tinted toward blood red, stands in
+ *     for light under the skin (the cheap form of subsurface: no extra pass, no extra texture);
+ *   - eyes and teeth keep a small FIXED lift (never scaled by the hour) so the whites read as off-white, not grey and not lit;
+ *   - clothes keep a small fixed lift so a colour holds at dusk without glowing.
+ * Pure three.js; one shader variant per kind (`customProgramCacheKey`), so every person shares a program.
+ */
+import * as THREE from 'three'
+
+/** how far the key light wraps past the terminator (0 Lambert; 0.5 very soft). Skin in the canon plates is soft-lit. */
+export const SKIN_WRAP = 0.38
+/** the colour light takes under skin, by the terminator (red carries furthest) */
+export const SKIN_SCATTER = new THREE.Color('#ff7a5c')
+/** a person's eyes and teeth: a fixed lift so the whites are white in shade, never a light of their own */
+export const EYE_LIFT = 0.06, TEETH_LIFT = 0.04
+/** what a garment may give of itself at most (shirts held their colour at dusk with 0.4: they glowed) */
+export const CLOTH_LIFT = 0.12
+/** a FILL, not a glow: the skin's own picture at this fixed level stands in for the sky and the street bouncing into a face
+ *  (lite draws no environment light; without it a face in the dusk went black). The hour never scales it (it was 0.2 × the
+ *  lamps, orange). Tests hold every skin at or under SKIN_EMISSIVE_MAX. */
+export const SKIN_FILL = 0.06
+export const SKIN_EMISSIVE_MAX = 0.07
+
+// the diffuse stays Lambert where the light is full on, and gains a red-tinted wrap that is largest at the terminator and fades
+// to nothing at full light and SKIN_WRAP past the edge (wrapNL − dotNL): shape is kept, the shadow edge goes soft and warm
+const WRAP_GLSL = `float ndlRaw = dot( geometryNormal, directLight.direction );
+	float dotNL = saturate( ndlRaw );
+	vec3 irradiance = dotNL * directLight.color;
+	float wrapNL = saturate( ( ndlRaw + ${SKIN_WRAP.toFixed(3)} ) / ${(1 + SKIN_WRAP).toFixed(3)} );
+	vec3 skinIrr = ( dotNL + max( wrapNL - dotNL, 0.0 ) * uSkinScatter ) * directLight.color;`
+
+const SHADED = new WeakSet<THREE.Material>()
+/** the key-light diffuse of three's physical material, made to wrap and blush at the terminator */
+export function shadeSkin(m: THREE.MeshStandardMaterial): THREE.MeshStandardMaterial {
+  // a clone keeps userData but not onBeforeCompile: the mark is the material itself
+  if (SHADED.has(m)) return m
+  SHADED.add(m); m.userData.skin = true
+  // a face is lit by the street, never by itself; the day's lamps leave it alone (daylight.ts skips dayFixed)
+  m.emissive.set('#ffe6d6'); m.emissiveIntensity = SKIN_FILL; m.emissiveMap = m.map
+  m.userData.dayFixed = true
+  m.roughness = Math.max(m.roughness, 0.55)
+  const scatter = SKIN_SCATTER.clone()
+  m.onBeforeCompile = sh => {
+    sh.uniforms.uSkinScatter = {value: scatter}
+    const chunk = THREE.ShaderChunk.lights_physical_pars_fragment
+      .replace(/float dotNL = saturate\( dot\( geometryNormal, directLight\.direction \) \);\s*vec3 irradiance = dotNL \* directLight\.color;/, WRAP_GLSL)
+      .replace(/reflectedLight\.directDiffuse \+= irradiance \* BRDF_Lambert\( material\.diffuseColor \);/, 'reflectedLight.directDiffuse += skinIrr * BRDF_Lambert( material.diffuseColor );')
+    sh.fragmentShader = 'uniform vec3 uSkinScatter;\n' + sh.fragmentShader.replace('#include <lights_physical_pars_fragment>', chunk)
+  }
+  m.customProgramCacheKey = () => 'life-skin-wrap'
+  m.needsUpdate = true
+  return m
+}
+
+/** a fixed, small lift (never scaled by the hour): eyes, teeth, cloth */
+export function lift(m: THREE.MeshStandardMaterial, k: number, colour?: THREE.ColorRepresentation): THREE.MeshStandardMaterial {
+  if (colour !== undefined) m.emissive.set(colour)
+  m.emissiveIntensity = k
+  m.userData.dayFixed = true
+  return m
+}
