@@ -76,4 +76,20 @@ export const albumSound={
    g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.12,t+0.01);g.gain.exponentialRampToValueAtTime(0.0001,t+0.5);o.connect(g).connect(c.destination);o.start(t);o.stop(t+0.55)})
   buzz([10,40,10])
  },
+ /** a page made whole: a little brass fanfare, the crowd's 'hey' in three notes and a held fourth */
+ fanfare(){
+  const c=ac();if(!c)return
+  ;[[523,0],[659,0.12],[784,0.24],[1047,0.4]].forEach(([f,d],i)=>{const o=c.createOscillator(),g=c.createGain(),t=c.currentTime+d!;o.type='sawtooth';o.frequency.value=f!
+   const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2400
+   g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.09,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+(i===3?0.9:0.2));o.connect(lp).connect(g).connect(c.destination);o.start(t);o.stop(t+(i===3?0.95:0.25))})
+  buzz([20,60,20,60,40])
+ },
+ /** a felt-tip marker dragged hard across a glossy sticker: a dry squeak with a scratchy body, one per stroke */
+ marker(ms=420){
+  const c=ac();if(c){const secs=ms/1000,s=noise(c,secs,t=>(0.55+0.45*Math.sin(t*90+Math.random()))*Math.min(1,t*12)*Math.min(1,(1-t)*8));out(c,s,0.32,'bandpass',3200,1.6)
+   const o=c.createOscillator(),g=c.createGain();o.type='sawtooth';o.frequency.setValueAtTime(1150,c.currentTime);o.frequency.linearRampToValueAtTime(1600,c.currentTime+secs)
+   g.gain.setValueAtTime(0,c.currentTime);g.gain.linearRampToValueAtTime(0.025,c.currentTime+0.04);g.gain.linearRampToValueAtTime(0,c.currentTime+secs);o.connect(g).connect(c.destination);o.start();o.stop(c.currentTime+secs)
+   s.start()}
+  buzz([18,20,18])
+ }
 }

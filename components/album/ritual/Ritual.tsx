@@ -4,7 +4,10 @@ import {albumSound} from '../sound'
 import {StickerFace,livery} from '../Sticker'
 import {Pack} from './Pack'
 import {StickScene} from './StickScene'
-import type {Page,Slot,Variant,WingInfo} from '@/lib/album/view'
+import {AceFace} from '../Aces'
+import {Confetti} from '../Confetti'
+import copy from '@/messages/en.album.json'
+import type {AwardReason,Page,Slot,Variant,WingInfo} from '@/lib/album/view'
 
 /**
  * The daily ritual, start to finish (18.11.2026): the packet on the table → tear it → the stickers come out face down,
@@ -12,7 +15,7 @@ import type {Page,Slot,Variant,WingInfo} from '@/lib/album/view'
  * NEW or SPARE) → a new one goes straight into the album (StickScene), a spare goes on the swaps pile at the side →
  * the next one. Every step can be done by touch or by one button, and every step can be skipped.
  */
-export type Drawn={envelope:string;stickers:string[];variants:Variant[];fresh:boolean[];pickEarned?:boolean;already?:boolean}
+export type Drawn={envelope:string;stickers:string[];variants:Variant[];fresh:boolean[];pickEarned?:boolean;already?:boolean;why?:AwardReason|null}
 
 function Back({s}:{s:Slot}){
  return <span className="rk-back" aria-hidden="true">
@@ -27,11 +30,11 @@ export function Ritual({draw,wings,slots,pageOf,onStick,onDone,muted,setMuted}:{
  const ids=draw.stickers,club=wings.get(ids[0]?.split(':')[0]??'')
  const cur=ids[i],s=cur?slots.get(cur):undefined,w=cur?wings.get(cur.split(':')[0]!):undefined
  const opened=useCallback(()=>setTimeout(()=>setStage('stack'),900),[])
- const turn=()=>{if(flipped)return;setFlipped(true);albumSound.flip();if(draw.variants[i]!=='base')setTimeout(()=>albumSound.glint(),380)}
+ const turn=()=>{if(flipped)return;setFlipped(true);albumSound.flip();if(draw.variants[i]!=='base')setTimeout(()=>albumSound.glint(),380);if(s?.ace)setTimeout(()=>albumSound.glint(),900)}
  const next=()=>{setGone(g=>[...g,i]);albumSound.flip();if(i>=ids.length-1){setStage('end');return}setTimeout(()=>{setI(i+1);setFlipped(false)},260)}
- return <div className="rk" style={club?livery(club):undefined}>
+ return <div className="rk" style={club?livery(club):undefined} data-rare={stage==='pack'&&(draw.variants.some(v=>v!=='base')||ids.some(x=>slots.get(x)?.ace))||undefined} data-ace-inside={stage==='pack'&&ids.some(x=>slots.get(x)?.ace)||undefined}>
   <div className="rk-top">
-   <p className="alb-k">{stage==='pack'?(draw.already?'Today’s packet':'A packet for you'):stage==='end'?'All in':`Sticker ${i+1} of ${ids.length}`}</p>
+   <p className="alb-k">{stage==='pack'?(draw.why?copy.why[draw.why]:draw.already?'Today’s packet':'A packet for you'):stage==='end'?'All in':`Sticker ${i+1} of ${ids.length}`}</p>
    <button type="button" className="alb-mute min-h-tap" aria-pressed={muted} onClick={()=>setMuted(!muted)}>{muted?'Sound off':'Sound on'}</button>
    {stage!=='stick'&&<button type="button" className="alb-skip min-h-tap" onClick={onDone}>{stage==='end'?'Close':'Skip'}</button>}
   </div>
@@ -39,24 +42,25 @@ export function Ritual({draw,wings,slots,pageOf,onStick,onDone,muted,setMuted}:{
   {stage==='pack'&&club&&<Pack id={draw.envelope} wing={club} count={ids.length} chips={[...wings.values()].map(x=>x.primary)} onOpen={opened}
    peek={<span className="rk-peek">{ids.map((id,k)=>{const x=slots.get(id);return x?<span key={id} className="rk-peek-card" style={{['--k' as string]:k}}><Back s={x}/></span>:null})}</span>}/>}
 
-  {stage==='stack'&&s&&w&&<div className="rk-stack" data-shine={flipped&&(draw.fresh[i]||draw.variants[i]!=='base')||undefined}>
+  {stage==='stack'&&s&&w&&<div className="rk-stack" data-shine={flipped&&(draw.fresh[i]||draw.variants[i]!=='base')||undefined} data-ace={flipped&&s.ace||undefined}>
    <span className="rk-rays" aria-hidden="true"/>
+   {flipped&&(s.ace||draw.fresh[i]||draw.variants[i]!=='base')&&<span key={`c${i}`} className="rk-burst-center"><Confetti size={s.ace?3.4:draw.variants[i]!=='base'?1.8:1} seed={`${cur}`}/></span>}
    {ids.map((id,k)=>{
     const x=slots.get(id),xw=wings.get(id.split(':')[0]!);if(!x||!xw||gone.includes(k))return null
     const top=k===i
     return <button key={id} type="button" className="rk-card min-h-tap" data-top={top||undefined} data-flipped={top&&flipped||undefined} data-variant={draw.variants[k]}
      style={{['--k' as string]:k-i}} disabled={!top} aria-label={top&&!flipped?'Turn the sticker over':x.name}
      onClick={()=>{if(top)turn()}}>
-     <span className="rk-card-in"><span className="rk-face rk-face-back"><Back s={x}/></span><span className="rk-face rk-face-front"><StickerFace s={x} w={xw} variant={draw.variants[k]} big/></span></span>
-     {top&&flipped&&<span className="alb-stamp rk-stamp" data-new={draw.fresh[k]||undefined}>{draw.fresh[k]?'New for the album':'Spare to swap'}</span>}
+     <span className="rk-card-in"><span className="rk-face rk-face-back"><Back s={x}/></span><span className="rk-face rk-face-front">{x.ace?<AceFace s={x} w={xw} big/>:<StickerFace s={x} w={xw} variant={draw.variants[k]} big/>}</span></span>
+     {top&&flipped&&<span className="alb-stamp rk-stamp" data-new={draw.fresh[k]||undefined} data-ace={x.ace||undefined}>{x.ace?copy.aces.stamp:draw.fresh[k]?'New for the album':'Spare to swap'}</span>}
     </button>
    })}
    <div className="rk-stack-say" aria-live="polite">
     {!flipped?<p className="rk-say">Tap to turn it over</p>:<>
-     <p className="alb-reveal-name"><b>{s.name}</b><span>{s.code} · {w.name}{s.era?` · ${s.era}`:''}</span></p>
+     <p className="alb-reveal-name"><b>{s.name}</b><span>{s.ace?copy.aces.reveal:`${s.code} · ${w.name}${s.era?` · ${s.era}`:''}`}</span></p>
      <div className="alb-reveal-act">
-      {draw.fresh[i]&&!stuck.has(cur!)&&pageOf(cur!)&&<button type="button" className="alb-btn min-h-tap" onClick={()=>setStage('stick')}>Stick it in</button>}
-      <button type="button" className={`alb-btn ${draw.fresh[i]&&!stuck.has(cur!)?'ghost':''} min-h-tap`} onClick={next}>{i>=ids.length-1?'Done':draw.fresh[i]&&!stuck.has(cur!)?'Keep for later':'Onto the swaps pile'}</button>
+      {draw.fresh[i]&&!stuck.has(cur!)&&!s.ace&&pageOf(cur!)&&<button type="button" className="alb-btn min-h-tap" onClick={()=>setStage('stick')}>Stick it in</button>}
+      <button type="button" className={`alb-btn ${draw.fresh[i]&&!stuck.has(cur!)&&!s.ace?'ghost':''} min-h-tap`} onClick={next}>{i>=ids.length-1?'Done':s.ace?'Next':draw.fresh[i]&&!stuck.has(cur!)?'Keep for later':'Onto the swaps pile'}</button>
      </div>
     </>}
    </div>
@@ -68,8 +72,8 @@ export function Ritual({draw,wings,slots,pageOf,onStick,onDone,muted,setMuted}:{
   {stage==='end'&&<div className="rk-end">
    <p className="rk-end-title">That’s today’s packet.</p>
    <ul className="rk-haul" aria-label="What came out of the packet">{ids.map((id,k)=>{const x=slots.get(id),xw=wings.get(id.split(':')[0]!);return x&&xw?<li key={id} style={{['--k' as string]:k-(ids.length-1)/2}}>
-    <span className="rk-haul-card"><StickerFace s={x} w={xw} variant={draw.variants[k]}/></span>
-    <span className="rk-haul-tag" data-new={draw.fresh[k]||undefined}>{stuck.has(id)?'In the album':draw.fresh[k]?'New · in your hand':'Spare'}</span>
+    <span className="rk-haul-card">{x.ace?<AceFace s={x} w={xw}/>:<StickerFace s={x} w={xw} variant={draw.variants[k]}/>}</span>
+    <span className="rk-haul-tag" data-new={draw.fresh[k]||undefined}>{x.ace?copy.aces.kept:stuck.has(id)?'In the album':draw.fresh[k]?'New · in your hand':'Spare'}</span>
    </li>:null})}</ul>
    <p className="rk-say">{stuck.size?`${stuck.size} new in the album.`:'Spares go on the swaps pile: five buy any sticker you miss.'}</p>
    {draw.pickEarned&&<p className="alb-note" role="status">Five collecting days this week — you earned a pick: choose any missing sticker.</p>}

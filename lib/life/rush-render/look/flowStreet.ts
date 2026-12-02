@@ -13,9 +13,11 @@
  * `lite` asks for the 512/1024 files and no normal/roughness maps; `high` for 1024/2048 and every map.
  */
 import * as THREE from 'three'
+import {dressFlanks, type Wall} from './flank'
 import type {Level} from '@/lib/life/rush/level'
 import {DUSK, skyMaterial, type Block} from './dusk'
 import {facadeMetres, flowFits, flowPieces, flowSize, flowTown, flowUrl, loadFlowManifest, type FlowPiece} from './flowArt'
+import {yellowBanned} from '@/lib/brand/yellowBan'
 import {shopTexture, shutterTexture, type Front as TownFront} from './town'
 
 export type FlowCtx = {
@@ -83,8 +85,10 @@ export function dressFlow(x: FlowCtx): FlowDress {
   const group = new THREE.Group(); group.name = 'flow-art'; group.visible = false; scene.add(group)
   const urls: string[] = []
   let band: THREE.Mesh | null = null, dead = false
-  // a wall carrying a rival's colour is skipped; a plate or a skyline is judged on yellow only (its sky is always blue)
-  const fits = (p: FlowPiece) => flowFits(p, f => f === 'yellow' || (p.kind === 'facade' && x.banned(FAMILY_HEX[f])))
+  // a wall carrying a rival's colour is skipped; a plate or a skyline is judged on yellow only (its sky is always blue).
+  // Yellow is skipped on Hapoel Tel Aviv's street (rule yellow-hapoel-only) and wherever the club's own policy bans it
+  const noYellow = yellowBanned(x.clubId) || x.banned(FAMILY_HEX.yellow)
+  const fits = (p: FlowPiece) => flowFits(p, f => f === 'yellow' ? noYellow : p.kind === 'facade' && x.banned(FAMILY_HEX[f]))
   const town = flowTown(x.clubId, x.skinTown)
 
   /* ---- 1 · facades ---- */
@@ -199,10 +203,13 @@ export function dressFlow(x: FlowCtx): FlowDress {
       m4.makeScale(9.9, fr.H - hol, fr.W - 0.02).setPosition(fr.s * (walk + 0.06 + 4.95), (fr.H + hol) / 2 + fr.lift, fr.zc); vol.setMatrixAt(k, m4); vol.setColorAt(k, C(L.avg).lerp(C('#d8d0c2'), 0.35).multiplyScalar(1.05)) })
     vol.receiveShadow = true; group.add(vol)
     roofs(fronts.map(fr => ({s: fr.s, zc: fr.zc, W: fr.W, H: fr.H + fr.lift})))
+    // the flanks the side streets expose: a gable wall (plaster, small windows, a drainpipe), lit like any wall, one merged mesh + one pipe instance set
+    gables(fronts)
     // the town's 3D modules on these walls: storeys read from each picture (a shop floor, then ~3.1 m a storey)
     x.onFronts?.(fronts.map(fr => ({s: fr.s, zc: fr.zc, W: fr.W, H: fr.H, lift: fr.lift, floors: Math.max(1, Math.round((fr.H - 5.1) / 3.1) + 1)})))
     // the side streets wear the town's pictures too (they were bare blocks): both rows of every crossing, out to the barrier
     sideStreets(own)
+    for (const o of dressFlanks({walls: flankWalls.splice(0), rnd, banned: x.banned, keep})) group.add(o)
     // a drawn shop or café front over the foot of some buildings (the Flow ground-floor pieces, once drawn)
     if (gf.length) { const pick = fronts.filter(fr => !fr.lift && !loaded[fr.i]!.max && fr.W > 6 && rnd() < 0.35)
       pick.forEach(fr => { const G = gf[Math.floor(rnd() * gf.length)]!, w = 4.6, m = new THREE.Mesh(keep(new THREE.PlaneGeometry(w, w)), G.m); m.rotation.y = -fr.s * Math.PI / 2; m.position.set(fr.s * (walk - 0.04), w / 2, fr.zc + (rnd() - 0.5) * (fr.W - w) * 0.6); group.add(m) }) }
@@ -219,6 +226,38 @@ export function dressFlow(x: FlowCtx): FlowDress {
     shops.count = shut.count = lit.length; group.add(shops, shut)
     return [...new Set(fronts.map(fr => loaded[fr.i]!.id))]
   }
+
+  /* ---- 1-flank · the gable walls: the end of a main-street building that faces a side street (it was a bare, dark box) ---- */
+  const gables = (list: {s: number; zc: number; W: number; H: number; lift: number}[]) => {
+    if (typeof document === 'undefined') return
+    const near = (z: number) => level.crossings.some(c => Math.abs(z - c) < 14)
+    const ends: {s: number; ze: number; out: number; H: number; c: string}[] = []
+    for (const fr of list) for (const out of [1, -1]) { const ze = fr.zc + out * fr.W / 2; if (near(ze)) ends.push({s: fr.s, ze, out, H: fr.H + fr.lift, c: ['#d9d0bf', '#cfc6b4', '#dcd2c2', '#c9bfae'][Math.floor(rnd() * 4)]!}) }
+    if (!ends.length) return
+    const cv = document.createElement('canvas'); cv.width = 128; cv.height = 64; const g = cv.getContext('2d')!
+    g.fillStyle = '#ffffff'; g.fillRect(0, 0, 128, 64)
+    for (let i = 0; i < 260; i++) { g.fillStyle = `rgba(90,80,70,${0.03 + rnd() * 0.05})`; g.fillRect(rnd() * 128, rnd() * 64, 1 + rnd() * 3, 1 + rnd() * 2) }
+    g.fillStyle = 'rgba(70,64,58,.5)'; g.fillRect(0, 62, 128, 2) // storey line
+    g.fillStyle = '#3a4250'; g.fillRect(52, 14, 24, 30); g.fillStyle = '#e6dfd0'; g.fillRect(50, 44, 28, 3); g.fillRect(50, 12, 28, 2); g.fillStyle = '#566174'; g.fillRect(63, 14, 2, 30)
+    const tex = keep(new THREE.CanvasTexture(cv)); tex.colorSpace = THREE.SRGBColorSpace; tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.anisotropy = 4
+    const pos: number[] = [], nor: number[] = [], uv: number[] = [], col: number[] = [], idx: number[] = []
+    for (const e of ends) { const x0 = e.s * (walk0() + 0.06), x1 = e.s * (walk0() + 9.96), z = e.ze + e.out * 0.03, n = pos.length / 3, c = C(e.c)
+      pos.push(x0, 0, z, x1, 0, z, x1, e.H, z, x0, e.H, z)
+      for (let k = 0; k < 4; k++) { nor.push(0, 0, e.out); col.push(c.r, c.g, c.b) }
+      uv.push(0, 0, 9.9 / 4, 0, 9.9 / 4, e.H / 3.2, 0, e.H / 3.2)
+      idx.push(n, n + 1, n + 2, n, n + 2, n + 3) }
+    const geo = keep(new THREE.BufferGeometry())
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); geo.setIndex(idx)
+    const mesh = new THREE.Mesh(geo, keep(new THREE.MeshStandardMaterial({map: tex, vertexColors: true, roughness: 0.95, side: THREE.DoubleSide, emissive: new THREE.Color('#2a2622'), emissiveIntensity: 0.6})))
+    mesh.receiveShadow = true; mesh.frustumCulled = false; group.add(mesh)
+    // a drainpipe down the corner of each gable
+    const pipes = new THREE.InstancedMesh(keep(new THREE.CylinderGeometry(0.06, 0.06, 1, 6)), keep(new THREE.MeshStandardMaterial({color: '#6a6a70', metalness: 0.4, roughness: 0.6})), ends.length), m = new THREE.Matrix4()
+    ends.forEach((e, k) => pipes.setMatrixAt(k, m.makeScale(1, e.H, 1).setPosition(e.s * (walk0() + 1.2), e.H / 2, e.ze + e.out * 0.1))); pipes.frustumCulled = false; group.add(pipes)
+    // depth on them (look/flank.ts): sills, shutters, balconies, air-conditioners, the foot and the eave darker
+    for (const e of ends) flankWalls.push({x: e.s * (walk0() + 0.06), z: e.ze, ux: e.s, uz: 0, W: 9.9, H: e.H, nx: 0, nz: e.out, tint: e.c})
+  }
+  const flankWalls: Wall[] = []
+  const walk0 = () => level.walk
 
   /* ---- 1a · the side streets: the town's pictures on both rows of every crossing, from the corner to the barrier ---- */
   const sideStreets = (own: {m: THREE.MeshStandardMaterial; H: number; avg: string}[]) => {
@@ -243,6 +282,8 @@ export function dressFlow(x: FlowCtx): FlowDress {
         b.uv.push(ul, 0, ur, 0, ur, 1, ul, 1)
         b.idx.push(n0, n0 + 1, n0 + 2, n0, n0 + 2, n0 + 3)
         vols.push({x: side * (xa + W / 2), z: cz + row * (6.98 + 5.02), W, H, c: L.avg})
+        // the first house of a row shows its flank to the main street: that wall gets windows, sills and shutters
+        if (xa === level.walk + 10) flankWalls.push({x: side * xa, z: fz, ux: 0, uz: row, W: 10, H, nx: -side, nz: 0, tint: '#' + C(L.avg).lerp(C('#d8d0c2'), 0.45).getHexString()})
         xa += W + 0.05
       }
     }

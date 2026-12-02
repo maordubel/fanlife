@@ -1,6 +1,7 @@
 'use client'
 /** LIFE · the game — a conversation: name plate, typed-on text low on the picture, tap to go on, A / B choices, always leavable. */
 import {useCallback, useEffect, useRef, useState} from 'react'
+import {OPEN} from '@/lib/life/hood/accept'
 import type {TalkNode} from '@/lib/life/hood/talk'
 import {Icon} from './Icons'
 import css from './hood.module.css'
@@ -14,7 +15,7 @@ function useTyped(text: string, instant: boolean): {shown: string; done: boolean
   useEffect(() => {
     if (instant) { setN(text.length); return }
     setN(0)
-    const t = window.setInterval(() => setN(c => { if (c >= text.length) { window.clearInterval(t); return c } return c + 1 }), 22)
+    const t = window.setInterval(() => setN(c => { if (c >= text.length) { window.clearInterval(t); return c } return c + 1 }), OPEN.typeMs)
     return () => window.clearInterval(t)
   }, [text, instant])
   return {shown: text.slice(0, n), done: n >= text.length, finish: () => setN(text.length)}

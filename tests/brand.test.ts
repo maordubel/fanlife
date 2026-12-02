@@ -6,6 +6,7 @@ import { PNG } from 'pngjs'
 
 import { crestArt } from '@/lib/kit/crestMarks'
 import { isYellow, isYellowHex } from '@/lib/isYellow'
+import { yellowBanned } from '@/lib/brand/yellowBan'
 import {
   YELLOW_EXEMPTIONS,
   YELLOW_PHOTO_FOLDERS,
@@ -97,8 +98,13 @@ describe('brand acceptance — colour', () => {
     expect(colours).toHaveLength(8)
   })
 
-  it('contains no yellow anywhere — the first absolute prohibition', () => {
-    // ABSOLUTE, and it applies to the press layer and the gate posters too. The
+  it('the Hapoel shell carries no yellow — THE WORKER\'s two plates and the press layer', () => {
+    // `app/globals.css` is the two-plate Hapoel identity (THE WORKER's shell) and the press layer
+    // it owns. Since 1.12.2026 the ban is Hapoel Tel Aviv's only (rule yellow-hapoel-only), and this
+    // file IS Hapoel's: it stays absolute here, and the scoped function agrees.
+    expect(yellowBanned({ surface: 'worker-shell' })).toBe(true)
+    expect(yellowBanned('hapoel-tel-aviv')).toBe(true)
+    // The
     // definition lives in lib/isYellow.ts so this test and the screenshot scanner
     // cannot drift apart; see that file for why hue beats channel inequalities.
     const css = readFileSync(TOKENS_FILE, 'utf8')

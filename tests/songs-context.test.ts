@@ -100,7 +100,7 @@ describe('in context, and at the floor the registry sets', () => {
       expect(hits, file).toBeLessThanOrEqual(1)
       screens += hits
     }
-    // the daily recap, the archive landing, the LIFE chapter recap
-    expect(screens).toBe(3)
+    // the daily recap and the archive landing (the LIFE chapter recap left with the room engine, 1.12.2026)
+    expect(screens).toBe(2)
   })
 })

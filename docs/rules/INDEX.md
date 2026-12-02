@@ -8,6 +8,7 @@ Adding a rule: write `docs/rules/<next number>.md` and add one line here under i
 ## LIFE — the game runtime
 
 - [life-one-engine-hood](life-one-engine-hood.md) · LIFE is one engine: RUSH becomes the open neighbourhood; the player performs every action; a job starts from a person (23.11.2026)
+- [life-one-engine-only](life-one-engine-only.md) · LIFE is the open neighbourhood and nothing else: the room engine, its tests, scripts and assets removed; /life is a door (1.12.2026)
 - [life-day-and-weight](life-day-and-weight.md) · The club's LIFE address is the new game; one clock set by the story, the hours in daylight.ts; instances are packed, only what is seen is drawn, the governor measures (28.11.2026)
 - [life-true-story-package](life-true-story-package.md) · "Based on a true story" said only as it is true; the documentary slate; a conversation is a scene; two marks in their places; the season's shirt and THE ALBUM's stickers chosen by the year; the street is heard (28.11.2026)
 - [life-people-on-the-ground](life-people-on-the-ground.md) · a body's height is read off the ground under it (shoes were inside the pavement slab); paving is not a mirror for the sun; door lamps are practicals
@@ -20,13 +21,14 @@ Adding a rule: write `docs/rules/<next number>.md` and add one line here under i
 - `life-the-note.md` — a second leg's chapter hands him the note: the first night from the archive on its back, he turns it over, writes or folds; who went through is never said
 - `life-gestures.md` — a directed moment is one picture, one line, three things his hands can do (the long way home at the barrier; the way home that ends the life); never an answer box
 - `life-a-chosen-dream.md` — from thirteen a dream written in the notebook counts what he already does, at three marks; only dreams that can be counted honestly are offered
-- `life-the-street-remembers.md` — a walk gives recognition back: the club's own things of the years he has lived, in the street (bill frames on the lamp posts); the Drive art library is THE WORKER's catalogue
+- `life-the-street-remembers.md` — a walk gives recognition back: the club's own things of the years he has lived, in the street (the town's own paper on the party walls, the club at most one bill in five, the crest once on the kiosk; the street closes behind a building); the Drive art library is THE WORKER's catalogue
 - `life-scenes-he-walks-into.md` — the screenplay's chapters as scenes that are THERE at their age and place; looking is his; three gestures; nothing lost by leaving one alone
 - `life-skills-of-a-supporter.md` — one mark on the glass, several skills (aim, listening, rhythm); never timed out, nothing lost; the song at the barrier is a press on every beat
 - `life-album-by-seasons.md` — the sticker album is a page to a season of his life; the hunt is said on the glass (HUD count, the found card names its page, where to look); a page made whole is said out loud
 - `life-the-boy-with-the-ball.md` — the pass is an invitation seen before it is needed, answered by slowing or walking toward them, played to where he will be; walking on costs nothing
 - [life-nights-of-a-life](life-nights-of-a-life.md) · a thin YEAR reads the club's recorded matches (not only a thin timeline); the pack may choose a chapter's night (`chapterNights`); one publisher is not a record
 - [life-film-cupboard](life-film-cupboard.md) · film moments played in the street (first shirt, the walk with Dad), the cupboard of what a life kept, the kiosk slip that pays in sourced trivia; only lived seasons hang
+- [life-bridges](life-bridges.md) · LIFE: bridges are the transitions of a life (age jump, the scarf, matchday morning, dial to floodlight, the gate, the walk home, the morning after, the shirt in the street): data with a lens in film.ts, a cut and never a fact, at most 8 s, skippable, held frames with reduced motion (30.11.2026)
 - [life-story-watch](life-story-watch.md) · LIFE always has a mission in front of you (approaches, complication, convergence, aftermath); a film is a recorded link or nothing; the studio is asked, not triggered (23.11.2026)
 - [life-worker-art](life-worker-art.md) · THE WORKER's art in LIFE: Tel Aviv art and films for Tel Aviv, universal art for every city, Hapoel's own stays in Hapoel's pack (24.11.2026)
 - [39](039.md) · THE WORKER LIFE is a GAME RUNTIME, not a fourteenth gate
@@ -209,6 +211,7 @@ Adding a rule: write `docs/rules/<next number>.md` and add one line here under i
 ## Brand, design and mobile
 
 - [8](008.md) · Design tokens only, in TWO scoped systems
+- [yellow-hapoel-only](yellow-hapoel-only.md) · The no-yellow rule is Hapoel Tel Aviv's only: `lib/brand/yellowBan.ts → yellowBanned` (Hapoel, THE WORKER's host, art, brand, shell); other clubs and the club-less hub may show yellow; rival-colour rules unchanged (1.12.2026)
 - [9](009.md) · RTL-first
 - [10](010.md) · No user-facing string in code
 - [23](023.md) · The product is called The Worker
@@ -273,6 +276,7 @@ Adding a rule: write `docs/rules/<next number>.md` and add one line here under i
 - [two-logos](two-logos.md) · FAN LIFE's colour roundel on every FAN LIFE surface; THE WORKER's badge only on Hapoel's own host; marks come from lib/brand/logos.ts, a guard test blocks raw paths (18.11.2026)
 - [one-album](one-album.md) · THE ALBUM is one album of every club open to the public; packets draw from the whole album; collectors swap spares through the database (18.11.2026)
 - [album-coupons](album-coupons.md) · Promotion codes give free album packets; only each code's hash is kept, once per collector, ten tries a day; the owner's master code is unlimited (18.11.2026)
+- [album-aces-awards](album-aces-awards.md) · THE ALBUM 2: aces are won and never sold, drawn or swapped; every achievement pays through worker_album_award, keyed and capped; the quiet race counts stickers, never money (01.12.2026)
 - [legends-match-flow-and-commentary](legends-match-flow-and-commentary.md) · Legends and Rumble: the commentary line in the shared theatre, exported picture constants, a two-screen kick-off, matchday in three phone pages, the desk rail beside the page (19.11.2026)
 - [front-doors](front-doors.md) · The front page opens with three actions (solo, friends, archive); every game card says how it plays; unuploaded films keep big files three days (22.11.2026)
 - [shop-europe-first](shop-europe-first.md) · The shop prints inside the EU first; live products move two an hour; a press never removes the old listing first; the product page names the country and parcel price (22.11.2026)
@@ -289,3 +293,11 @@ Adding a rule: write `docs/rules/<next number>.md` and add one line here under i
 - [studio-press](studio-press.md) · The film opens on a printed front page (the narrator's first sentence as the headline); a line with no picture is a pasted collage from the press kit, boiling at 8 fps, in the club's colour; `STORIES_PRESS=0` (23.11.2026)
 - [studio-owner-media](studio-owner-media.md) · The owner's uploaded and pinned pictures and clips enter as VOX reveals with the line's words, never slides; clips are muted proxies; thumbnail 1 is the FanLife Gazette cover from his picture, the same picture as the film's front page (24.11.2026)
 - [studio-reference-films](studio-reference-films.md) · Hand-written reference films (script + sourced dossier) a job names with "script | <name>"; held to every gate; Celtic 2016/17, Atalanta in Dublin, Partizan v Celtic 1989 (28.11.2026)
+- [life-the-result-is-lived](life-the-result-is-lived.md) · LIFE: the player does not know the result of the night in advance; one gate (spoiler.ts) and one live timeline (liveMatch.ts) of every recorded goal, ours and theirs, no scorer or minute invented, a running score only when the order is certain (30.11.2026)
+- [life-the-shirt-is-worn](life-the-shirt-is-worn.md) · the season's shirt is read from its kit SVG by one module (`kitWear.ts`) and worn on his body; the shirt and scarf are directed moments, a still card under reduced motion, one noticer line, a scarf given away leaves the Box (30.11.2026)
+- [life-opening-a-mission](life-opening-a-mission.md) · LIFE: opening a mission: the delays, one banner, one save, the slate only on a new hour, the loading mark (Spin).
+- [life-play-ways](life-play-ways.md) · LIFE: no default clock on a mission way (only a deadline the story names); PLAY ways (PACE, HOLD, the street's skills) have no clock and a partial is a flag, never a loss (30.11.2026)
+- [life-cast-is-the-workers](life-cast-is-the-workers.md) · LIFE: the hood's people are THE WORKER's cast on every club: WORKER names, plates and looks on Hapoel; the same people with the directors' book's local names elsewhere; only fiction is a face; art gaps stay gaps (1.12.2026)
+- [life-one-lens-at-home](life-one-lens-at-home.md) · LIFE indoors: one fixed lens per place (flat, school), the same angle in every room, following him and never cutting, ceiling off and the near walls cut down; only a mission's `lens: 'corner'` changes it while it runs (1.12.2026)
+- [life-street-stickers-are-the-albums](life-street-stickers-are-the-albums.md) · LIFE's stickers are THE ALBUM's: one StickerFace for reveal, bag and album glass; the album's id, face address and code; face up on the pavement in the order he will find them; LIFE's collection stays its own (1.12.2026)
+- [life-first-in-flow](life-first-in-flow.md) · The game goes first in every waiting queue: Flow draws LIFE's pieces before panels and the art library, Scenario is spent on LIFE first (1.12.2026)

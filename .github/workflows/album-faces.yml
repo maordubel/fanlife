@@ -100,6 +100,8 @@ jobs:
       - name: Press every sticker again
         env: {ALBUM_LBF: '${{ runner.temp }}/lbf.yaml', ALBUM_GFPGAN: '${{ runner.temp }}/gfpgan.onnx'}
         run: python scripts/album/stickers.py --redo
+      - name: Stamp each sticker with its file's hash (the cache key follows the picture)
+        run: python scripts/album/stamp-revs.py
       - uses: peter-evans/create-pull-request@v6
         with:
           branch: album/faces-auto

@@ -8,8 +8,12 @@
  */
 import {ARC_WORDS} from './arc-words'
 import {FEEL_WORDS} from './feel/words'
+import {HEIST_WORDS} from './heist-words'
+import {STREET_STORY_WORDS} from '../street-people-words'
 
 const EN = {
+  // a way that is PLAYED: how it ended, clean and partial (never a failure)
+  'story.play.the-way-in.with-dad.clean': 'Dad’s hand, all the way to the turnstile.', 'story.play.the-way-in.with-dad.part': 'A moment in the crowd with no hand. Then his, finding yours.',
   // the frame
   'story.stage.child': 'Childhood', 'story.stage.teen': 'The teens', 'story.stage.young': 'On your own', 'story.stage.adult': 'Your turn',
   'story.route.family': 'Family', 'story.route.ultras': 'The end behind the goal', 'story.route.away': 'Away days', 'story.route.member': 'The members’ room', 'story.route.far': 'Far from home',
@@ -20,12 +24,16 @@ const EN = {
   'story.next': 'Next: {title}', 'story.next.talk': 'Talk to {who}', 'story.next.life': '{who} is looking for you', 'story.next.kicker': '{stage} · Age {n} · {day}', 'story.active.kicker': '{title} · {n} of {m}',
   'story.talk.menu': '“Got a minute? There’s something.”', 'story.talk.later': 'Not now.', 'story.talk.carry-on': 'On it.', 'story.talk.drop': 'Leave it for now.', 'story.talk.later.line': '“Whenever you’re ready. I’m not going anywhere.”',
   'story.end-day.line': '“Get some sleep. Every night brings matchday closer.”',
-  'story.idle.dad': '“Go on, have a wander. I’m here.”', 'story.idle.mate': '“Same corner as always. Where else would I be?”', 'story.idle.kiosk': '“Papers, sweets, batteries. Take your time.”', 'story.idle.neighbour': '“Mind how you go. I’m always on the balcony if you want me.”',
+  'story.idle.dad': '“Have a wander. When it’s time I’ll call you. Don’t make me call twice.”', 'story.idle.mate': '“Same corner as always. So? You coming or not?”', 'story.idle.kiosk': '“Papers, sweets, batteries. Don’t stand about at my counter all day.”', 'story.idle.neighbour': '“Eat something first, you’re all elbows. I’m on the balcony if you want me.”',
   'story.chapter': 'Chapter {n}', 'story.begin': 'It starts here.', 'story.later.1': 'A year later.', 'story.later.n': '{k} years later.',
   'story.num.2': 'Two', 'story.num.3': 'Three', 'story.num.4': 'Four', 'story.num.5': 'Five', 'story.num.6': 'Six',
+  // the end card (story/ending.ts): one sentence from what he did at the door, then the question
+  'story.end.tie': 'You tied the knot for them, the way it was once tied for you.', 'story.end.hold': 'You held one end while they learned the knot.', 'story.end.give': 'You gave them the scarf, and walked in without it.',
+  'story.end.ask': 'Where were you?', 'story.end.kicker': 'A life in the stands', 'story.end.share': 'Share', 'story.end.save': 'Save the picture', 'story.end.close': 'Close', 'story.end.alt': 'The end card of a life in the stands',
+  'story.end.brand': 'FAN LIFE',
   'story.stage-end.child': 'That was a childhood.', 'story.stage-end.teen': 'That was growing up.', 'story.stage-end.young': 'That was your own time.', 'story.stage-end.adult': 'That was a life.',
-  'story.stage-end.line': 'The street is still yours. The next chapter starts when you are ready.', 'story.stage-end.last': 'The Box belongs to somebody smaller now. The street is still yours.',
-  'story.delta.money': 'Money', 'story.delta.rep': 'The street', 'story.delta.kept': 'Into the Box', 'story.delta.none': 'Nothing changed but the day.',
+  'story.stage-end.line': 'The street is still yours. The next chapter starts when you are ready.', 'story.stage-end.last': 'The Box belongs to somebody else now. The street is still yours.',
+  'story.delta.money': 'Money', 'story.delta.wage': 'This week’s wage', 'story.delta.rep': 'The street', 'story.delta.kept': 'Into the Box', 'story.delta.none': 'Nothing changed but the day.',
   'story.card.continue': 'Continue', 'story.card.go': 'Back to the street',
   'story.archive.kicker': 'From the archive', 'story.archive.paper': 'In the paper the next morning', 'story.archive.radio': 'On the radio that night', 'story.archive.source': 'Source: {publisher}', 'story.archive.tonight': 'Tonight, as the archive has it',
   'story.banner.accepted': 'Mission accepted', 'story.banner.week': 'A new week',
@@ -135,7 +143,7 @@ const EN = {
   'story.s.the-banner.neighbour': '“Take the old sheets. They’ve seen worse than paint.”', 'story.s.the-banner.after': '“Next season, a bigger one. With poles.”',
   /* 9 · no-ticket */
   'story.m.no-ticket.title': 'No Ticket',
-  'story.m.no-ticket.offer': '“Tonight’s the one, and you’ve got no ticket and you’re meant to be indoors. There’s a gap in the fence behind the pitch. I found it.”',
+  'story.m.no-ticket.offer': '“Tonight’s the one, and you’ve no ticket. There’s a gap in the fence behind the pitch. I found it.”',
   'story.m.no-ticket.again': '“It’s tonight. Decide.”', 'story.m.no-ticket.done': '“We never tell anyone. Agreed?”',
   'story.m.no-ticket.a.fence': 'The gap in the fence, with the crew', 'story.m.no-ticket.a.ask-dad': 'Go home and ask Dad straight', 'story.m.no-ticket.a.radio': 'Listen at the kiosk radio with {kiosk}',
   'story.m.no-ticket.c': 'Dad was not at work tonight. He was there. And he saw you, or he is about to hear.',
@@ -144,7 +152,7 @@ const EN = {
   'story.s.no-ticket.crew': '“Low, then left, then run. Don’t stop to look.”', 'story.s.no-ticket.ask': '“You came and asked. Sit down. Let me think what I’d have done at your age.”', 'story.s.no-ticket.radio': '“No ticket? Pull up a crate. Best seat on the street, this.”', 'story.s.no-ticket.home': '“I did the same once. My father waited up as well. Next time we go together, through the front.”',
   /* 10 · the-box */
   'story.m.the-box.title': 'The Box',
-  'story.m.the-box.offer': '“I had a box like this. My father gave it to me. Scarf, ticket, the album, whatever matters. Go and see what the street has kept for you.”',
+  'story.m.the-box.offer': '“My father gave me a box like this. Go and see what the street has kept for you.”',
   'story.m.the-box.again': '“The box is on your bed. It’s not full yet.”', 'story.m.the-box.done': '“Under the bed. One day you’ll hand it to somebody small.”',
   'story.m.the-box.a.gather': 'Ask the street what it kept for you', 'story.m.the-box.a.walk-it': 'Walk every place it happened', 'story.m.the-box.a.his-first': 'Ask Dad what was in his',
   'story.m.the-box.c': '{mate} has nothing to put in a box of their own.',
@@ -172,7 +180,7 @@ const EN = {
 
 export type StoryKey = keyof typeof EN
 /** childhood's words and the rest of the life's (`arc-words.ts`), one table */
-export const STORY_WORDS: Record<string, string> = {...ARC_WORDS, ...FEEL_WORDS, ...EN}
+export const STORY_WORDS: Record<string, string> = {...ARC_WORDS, ...FEEL_WORDS, ...HEIST_WORDS, ...STREET_STORY_WORDS, ...EN}
 
 export function storyWord(key: StoryKey | string, vars: Record<string, string> = {}): string {
   const s = STORY_WORDS[key] ?? key

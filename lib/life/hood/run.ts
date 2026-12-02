@@ -56,7 +56,7 @@ export const openStep = (run: HoodRun): number => run.job === 'active' ? run.sim
 /** the person within talking reach, nearest first */
 export function personNear(run: HoodRun): HoodPerson | null {
   let best: HoodPerson | null = null, bd = Infinity
-  for (const p of run.level.hood!.people) { const d = Math.hypot(p.x - run.sim.x, p.z - run.sim.z); if (d < p.r && d < bd) { bd = d; best = p } }
+  for (const p of run.level.hood!.people) { if (p.gone) continue; const d = Math.hypot(p.x - run.sim.x, p.z - run.sim.z); if (d < p.r && d < bd) { bd = d; best = p } }
   return best
 }
 

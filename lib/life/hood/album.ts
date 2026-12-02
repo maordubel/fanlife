@@ -10,7 +10,7 @@
  * Nothing is invented: a season with no man on file has no page; a club with no birth year has one page of them all.
  */
 import type {CardThing, HoodThings, KitThing} from './things'
-import {kitOfYear} from './things'
+import {cardFound, cardsHeld, kitOfYear} from './things'
 
 export const ALBUM_FROM_AGE = 6
 export type AlbumSlot = {no: number; card: CardThing; got: boolean}
@@ -71,3 +71,21 @@ export const doubleOf = <T extends {id: string}>(held: readonly T[], finds: numb
 type Flags = Record<string, string | number | boolean>
 export const afterFind = (flags: Readonly<Flags>, double: boolean): Flags => ({...flags, [FINDS_FLAG]: findsOf(flags) + 1, ...(double ? {[DOUBLES_FLAG]: doublesOf(flags) + 1} : {})})
 export const afterSwapDouble = (flags: Readonly<Flags>): Flags => ({...flags, [DOUBLES_FLAG]: Math.max(0, doublesOf(flags) - 1)})
+
+/**
+ * The faces the street's stickers wear (look round, 1.12.2026: a sticker on the pavement is THE ALBUM's sticker, face
+ * up). The k-th is the man the k-th envelope he picks up from now will be — the same rule the pickup itself follows
+ * (`cardFound`, a double by `isDouble`/`doubleOf`) — so the one nearest him, the one he steps on, is the one he gets.
+ */
+export function streetFaces(things: HoodThings | null | undefined, year: number | null, have: readonly string[], flags: Readonly<Record<string, unknown>>, n: number): CardThing[] {
+  const out: CardThing[] = [], own = [...have]
+  let finds = findsOf(flags)
+  for (let k = 0; k < n; k++) {
+    const card = cardFound(things, year, own), held = cardsHeld(things, own)
+    if ((card || held.length) && isDouble({have: held.length, finds, left: card ? 1 : 0})) out.push(doubleOf(held, finds)!)
+    else if (card) { out.push(card); own.push(card.id) }
+    else break
+    finds++
+  }
+  return out
+}

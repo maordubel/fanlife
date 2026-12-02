@@ -23,19 +23,19 @@ import {bannedColour} from './colour'
 import {dressCity} from './city'
 import {dressStand} from './look/stand'
 import {dressHome} from './look/home'
-import {dressSchool} from './look/school'
+import {dressSchool, type SchoolCut} from './look/school'
 import {dressCourt} from './look/court'
 import {courtLens, inCourt} from '@/lib/life/hood/places/court'
-import {inYard, schoolLens, schoolRoomAt, yardLens, type SchoolRoom} from '@/lib/life/hood/places/school'
+import {inYard, schoolCornerLens, schoolLens, schoolRoomAt, yardLens, type SchoolRoom} from '@/lib/life/hood/places/school'
 import {yardOpen} from '@/lib/life/hood/school'
 import {lensYaw, type LensYaw} from '@/lib/life/hood/steer'
-import {roomAt, roomLens, type RoomId} from '@/lib/life/hood/places/home'
+import {homeLens, roomAt, roomLens, type RoomId} from '@/lib/life/hood/places/home'
 import {standHeight} from '@/lib/life/hood/places/stand'
 import {dressHood, type HoodDress, type TalkDir} from './hood'
 import {dressLife, type LifeDress} from './life'
 import type {AmbState} from '@/lib/life/hood/ambient'
 import {dressFlat} from './flat'
-import {dressSurface, loadSurface, type SurfaceName} from './surfaces'
+import {dressSurface, loadScn, loadSurface, SCN, type SurfaceName} from './surfaces'
 import {loadProps, propCopy} from './props'
 import {dressDusk, DUSK, type Block, type Dusk} from './look/dusk'
 import {createDaylight, type Daylight} from './look/daylight'
@@ -50,18 +50,30 @@ import {heroBody} from './human/age'
 export {heroBody}
 import {charNow, type CastId} from './human/kit'
 import {dressBoards, type Boards} from './look/boards'
+import {dressEdge} from './look/edge'
+import {townRow} from './look/townTable'
+import {CLUB_TOWN} from '@/lib/life/flowArtSpec'
+import {townOfClub} from '@/lib/life/hood/bills'
+import {colourAt, kitSvgNow} from '../hood/kitWear'
+import {paintShirtPlain, paintShirtSvg, SHIRT_H, SHIRT_W, shirtSvg, viewBoxOf} from '../hood/shirtMap'
+import {ask as askStreet, glance, newBrain, shutterHalf, type Body as StreetBody, type StreetCtx} from '../hood/streetBrain'
+import {inLens, lensHidden, lensHide, lensReach} from './lens'
+import {noMirrorList} from './look/detail'
+import {stickerFace} from './look/stickerFace'
 import {disposeFigure, HAIR, kitTexture, makeFigure, lookAt, makeHand, PANTS, pose, seedFigure, turnTo, SKIN_TONES, TOPS, type Cloth, type FigureData, type Gesture, type Mood} from './figure'
 
 export type Quality = 'high' | 'lite'
 export type View = {cam: 'chase' | 'eyes'; ending: boolean; endT: number; outcome: 'good' | 'ok' | 'slip' | null; intro: number; /** the briefing: the place seen from a slow crane before the run */ brief?: boolean; /** a film moment (`lib/life/hood/film.ts`): the camera and the people do what the frame says, nothing else moves them */ film?: import('../hood/film').FilmFrame | null; /** the hood: how the job stands (the marker over whoever gives or takes it) */ hood?: {job: 'idle' | 'active' | 'done';
+  /** the running mission asked for the room's own corner lens indoors (`Mission.lens`); otherwise one lens per place */
+  lens?: 'corner' | null
   /** a conversation the player started: who speaks, the line's feeling (`talk.ts` → `feelOf`), and whether the words are still being typed */
   talk?: {who: string; key: string; mood?: Mood; gesture?: Gesture | null; you?: Mood; shot?: 'two' | 'close'; beat?: 'scarf' | null; speak: number} | null
   /** where to walk now to get to what he is after (`steer.ts → wayTo`): the marks on the ground at his feet point there */ way?: {x: number; z: number} | null
-  /** he has the club's shirt (false: he is a boy in a plain top; the shirt going on is a moment, `film.ts → first-shirt`) and the season's real shirt as a picture, for the film's prop */ shirt?: boolean; kit?: string | null
+  /** he has the club's shirt (false: he is a boy in a plain top; the shirt going on is a moment, `film.ts → first-shirt`) and the season's real shirt as a picture, for the film's prop */ shirt?: boolean; kit?: string | null; /** the season he wears (lib/life/hood/kitWear.ts): his body shows its colours and pattern */ wear?: import('../hood/kitWear').KitWear | null
   /** the scarf is round his neck (the job is done and he wears it) */ scarf?: boolean
   /** the scarf's end is still caught in the door of his room (tune.ts → doorScarfThere) */ doorScarf?: boolean
   /** the ball of a game on the court (courtGame.ts → gameBall) */ courtBall?: {x: number; y: number; z: number} | null
-  /** the street's small lives, stepped by the host (it knows the player's presses) */ amb?: AmbState | null}}
+  /** the street's small lives, stepped by the host (it knows the player's presses) */ amb?: AmbState | null; /** who he is to the street right now (streetBrain.ts): the passers-by ask it as he comes near */ street?: StreetCtx | null}}
 export type Stage = {
   render(sim: Sim, view: View, dt: number): void
   resize(w: number, h: number): void
@@ -73,17 +85,29 @@ export type Stage = {
   viewYaw(): number
   /** the story's age now: the player's body follows it (a boy to twelve, a teenager to eighteen, then a man) */
   setAge(age: number): void
+  /** the street's people who are not in it any more (Dad after the empty seat): their figures are not drawn */
+  setGone(ids: readonly string[]): void
   /** the hood's clock, in minutes of the day: the light, the lamps and the windows follow it (look/daylight.ts) */
   setClock(minutes: number): void
   /** the club's own pictures pasted in the bill frames of his street (hood/boards.ts chooses them) */
-  setBoards(urls: readonly string[]): void
+  setBoards(urls: readonly string[], crest?: string | null): void
+  /** the faces the street's stickers wear, in the order he will find them (`album.ts → streetFaces`), printed in THE ALBUM's wing */
+  setStickers(faces: readonly import('../hood/things').CardThing[], wing: import('../hood/things').StickerWing | null | undefined): void
+  /** QA probe: the key of the last shirt whose whole drawing has been laid on the body ('' none yet) */
+  shirt(): string
+  /** QA probe: which card's face each street sticker wears now (null: none yet / picked up) */
+  stickerFaces(): (string | null)[]
+  /** QA probe of the street's mood in picture: the kiosk shutter, the known people's last bodies (look: hood.ts, life.ts) */
+  street(): {shutter: boolean; bodies: Record<string, string>} | null
+  /** QA probe of the street's paper (look/boards.ts `probe`) */
+  bills(): {spots: number; drawn: number; filled: number; kinds: Record<'party' | 'hoarding' | 'post' | 'board' | 'kiosk', number>; first: {x: number; y: number; z: number; face: string; kind: string}[]} | null
   /** what the last second of frames cost, and what the governor made of it (the QA stand and the settings screen read it) */
   stats(): StageStats
   /** the QA stand only: what is in the street, heaviest first (triangles after instancing) */
   profile(byCalls?: boolean): {name: string; tris: number; n: number; skinned: boolean}[]
   dispose(): void
 }
-export type StageStats = {calls: number; triangles: number; ms: number; fps: number; scale: number; mirror: number; textures: number; geometries: number}
+export type StageStats = {calls: number; triangles: number; ms: number; fps: number; scale: number; mirror: number; textures: number; geometries: number; /** the road is dry: no mirror pass */ dry?: boolean; wet?: number}
 
 const C = (hex: THREE.ColorRepresentation) => new THREE.Color(hex)
 const std = (color: THREE.ColorRepresentation, o: THREE.MeshStandardMaterialParameters = {}) => new THREE.MeshStandardMaterial({color, roughness: 0.78, metalness: 0, ...o})
@@ -326,7 +350,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   const towers: THREE.Sprite[] = []
   let gateLight: THREE.PointLight | null = null
   let bowl: THREE.Object3D | null = null
-  let standDress: {update(t: number, roar?: number): void} | null = null, roarK = 0
+  let standDress: {update(t: number, roar?: number, eyeZ?: number): void} | null = null, roarK = 0
   const addGround = (z: number, wallZ: number) => {
     // the inside of the ground is real beyond the gate (look/stand.ts): the bowl stands round it, a little further back
     const inside = level.hood?.stand ?? null
@@ -525,10 +549,15 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   const eyeDir = new THREE.Vector3()
   let detail: Detail | null = null
   let duskDress: Dusk | null = null
+  // the street's paper hangs on the building fronts: remember them until the paper exists (the Flow fronts arrive later)
+  let edge: {dispose(): void} | null = null
+  let frontsGen = 0 // bumped when the Flow fronts (and the town's balcony slabs with them) are laid again: the camera's cached occluders go stale
+  let bills: Boards | null = null, billFronts: {s: number; zc: number; W: number; lift?: number}[] | null = null
+  const feedBills = (l: readonly {s: number; zc: number; W: number; lift?: number}[]) => { billFronts = l.map(f => ({s: f.s, zc: f.zc, W: f.W, lift: f.lift})); bills?.fronts(billFronts) }
   if (dusk && level.place === 'street') { try { duskDress = dressDusk({scene, renderer, level, skin, lite, skyline, keep, rnd, glowTex, allowed: l => allowed(l, skin), banned: h => bannedColour(h, skin), sign: (a, b, c, w, h) => signTex(a, b, c, w, h), blocks: duskBlocks, facadeMats: duskFacades, clubId: spec.skin, onMirror: on => { detail?.mirror(on); mirrorPeople(on) }}) } catch { duskDress = null } }
   // the town's own pictures (rule life-flow-art): facades, the ground's plate, the skyline band; lazy and failing soft
   let flowDress: FlowDress | null = null
-  if (duskDress && level.hood) { const dd = duskDress; try { flowDress = dressFlow({lots: lotsOf(level), hollow: level.hood.home ? {z0: level.hood.home.rooms.room.z0 - 0.3, z1: level.hood.home.rooms.kitchen.z1 + 0.3, top: level.hood.home.y + level.hood.home.ceiling + 0.12} : undefined, scene, renderer, level, clubId: spec.skin, skinTown: skin.town, lite, keep, rnd: seeded(spec.seed ^ 0xf10a), banned: h => bannedColour(h, skin), replaces: () => [...mainFronts, ...dd.front], wallMat: duskFacades[0] ?? null, bowl, ground: dd.ground, blocks: duskBlocks, onFronts: l => dd.onFronts(l)}) } catch { flowDress = null } }
+  if (duskDress && level.hood) { const dd = duskDress; try { flowDress = dressFlow({lots: lotsOf(level), hollow: level.hood.home ? {z0: level.hood.home.rooms.room.z0 - 0.3, z1: level.hood.home.rooms.kitchen.z1 + 0.3, top: level.hood.home.y + level.hood.home.ceiling + 0.12} : undefined, scene, renderer, level, clubId: spec.skin, skinTown: skin.town, lite, keep, rnd: seeded(spec.seed ^ 0xf10a), banned: h => bannedColour(h, skin), replaces: () => [...mainFronts, ...dd.front], wallMat: duskFacades[0] ?? null, bowl, ground: dd.ground, blocks: duskBlocks, onFronts: l => { dd.onFronts(l); feedBills(l); frontsGen++ }}) } catch { flowDress = null } }
 
   /* ───────────── cars ───────────── */
   type CarParts = {body: THREE.InstancedMesh; cab: THREE.InstancedMesh; wheel: THREE.InstancedMesh; head: THREE.InstancedMesh; tail: THREE.InstancedMesh; bar: THREE.InstancedMesh}
@@ -588,10 +617,12 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   const tooSmall = (g: THREE.BufferGeometry) => { if (!g.boundingSphere) g.computeBoundingSphere(); return (g.boundingSphere?.radius ?? 1) < 0.0265 }
   const tParts = (tmpl.userData as FigureData).meshes.filter(m => !['glint', 'blob'].includes(m.userData.role as string) && !(troupe && tooSmall(m.geometry)))
   const recolour = new Set(['skin', 'hair', 'pants', 'top', 'beard', 'brow'])
-  type Person = {x: number; z: number; face: number; look: Look; mode: 'walk' | 'stand' | 'steward' | 'rival' | 'target'; idx: number; react: number; turn: number; bubbleAt: number; hy?: number}
+  type Person = {x: number; z: number; face: number; look: Look; mode: 'walk' | 'stand' | 'steward' | 'rival' | 'target'; idx: number; react: number; turn: number; bubbleAt: number; hy?: number; /** what the street's brain had him do (streetBrain.ts), while `react` runs */ body?: StreetBody; /** he is inside the noticing ring: asked once as he comes in */ near?: boolean}
   const people: Person[] = []
   level.walkers.forEach((w, i) => people.push({x: w.x, z: w.z0, face: Math.PI, look: w.look, mode: 'walk', idx: i, react: 0, turn: Math.PI, bubbleAt: -9}))
   // the yard's children come from the hood's own list: the host takes them off the level's standers after school hours
+  /** the street's short memory of who has just reacted to him (streetBrain.ts) */
+  const brain = newBrain(), noticeSeed = spec.seed
   const yardKid: boolean[] = [], kidSet = new Set(level.hood?.yardKids ?? [])
   ;[...level.standers.filter(s => !kidSet.has(s)), ...kidSet].forEach((s, i) => { if (s.hidden) return; yardKid[people.length] = kidSet.has(s); people.push({x: s.x, z: s.z, face: s.face, look: s.look, mode: s.role === 'rival' ? 'rival' : 'stand', idx: i, react: 0, turn: s.face, bubbleAt: -9}) })
   const tgt = level.targets[0]
@@ -675,20 +706,36 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   let filmKid: THREE.Group | null = null
   // the shirt: plain until it is his; the season's real shirt held up in a film (a plane with the kit's own picture)
   const PLAIN_TOP = '#7b8088'
-  let shirtOn: boolean | null = null, kitSrc: string | null = null
+  let shirtOn: boolean | null = null, kitSrc: string | null = null, wornKey = ''
+  const kitTexes = new Map<string, THREE.Texture>()
+  let shirtGone = false, shirtDrawn = ''
+  // the season's shirt on his body: the whole kit drawing laid on the body's shirt map (hood/shirtMap.ts) — at once in the
+  // drawing's colours, then the drawing itself (crest, maker, sponsor, collar, trim) when it has been drawn large
+  const kitTexOf = (w: import('../hood/kitWear').KitWear) => { let t = kitTexes.get(w.key); if (!t) {
+    const cv = document.createElement('canvas'); cv.width = SHIRT_W; cv.height = SHIRT_H; const g = cv.getContext('2d'); if (!g) return null
+    paintShirtPlain(g, (u, v) => colourAt(w, u, v), w.sleeve)
+    const tx: THREE.CanvasTexture = keep(new THREE.CanvasTexture(cv)); tx.colorSpace = THREE.SRGBColorSpace; tx.wrapS = tx.wrapT = THREE.RepeatWrapping; tx.channel = 1; tx.anisotropy = 4; t = tx; kitTexes.set(w.key, t)
+    const svg = w.read ? kitSvgNow(w.url) : null
+    if (svg) { const S = 3, vb = viewBoxOf(svg), img = (side: 'front' | 'back') => new Promise<HTMLImageElement | null>(res => { const u = URL.createObjectURL(new Blob([shirtSvg(svg, side, S)], {type: 'image/svg+xml'})), i = new Image(); i.onload = () => { URL.revokeObjectURL(u); res(i) }; i.onerror = () => { URL.revokeObjectURL(u); res(null) }; i.src = u })
+      void Promise.all([img('front'), img('back')]).then(([f, b]) => { if (!f || !b || shirtGone) return; paintShirtSvg(g, f, b, vb, S, w.main, w.sleeve); tx.needsUpdate = true; shirtDrawn = w.key }) }
+  } return t }
   const shirtProp = new THREE.Mesh(keep(new THREE.PlaneGeometry(1, 1.12)), keep(new THREE.MeshBasicMaterial({transparent: true, side: THREE.DoubleSide, alphaTest: 0.2, toneMapped: false})))
   shirtProp.visible = false; shirtProp.userData.dayFixed = true; shirtProp.renderOrder = 4; scene.add(shirtProp)
   const doorLights: THREE.PointLight[] = []
   const hoodDress: HoodDress | null = level.hood ? dressHood({lights: doorLights, scene, keep, level, skin, night, lite, banned: h => bannedColour(h, skin), tint, person: (L, id) => { const f = lookFig(L, {rank: 1, cast: id === 'dad' ? 'father' : id === 'kiosk' ? 'father_heavy' : id === 'neighbour' ? 'grandfather' : id === 'mate' ? 'teen' : undefined, scale: id === 'mate' ? 0.81 : undefined}); if (id) named.set(id, f); return f }, sign: (a, b, c, w, h) => signTex(a, b, c, w, h)}) : null
   // the flat behind the front door (look/home.ts): part of the street's own scene
   let doorScarf: THREE.Object3D | null = null, courtBall: THREE.Mesh | null = null
-  if (level.hood?.home) { try { doorScarf = dressHome({scene, plan: level.hood.home, skin, lite, keep, std, floor: (k, m) => ground(k, m), banned: h => bannedColour(h, skin)}).doorScarf } catch { /* a flat that cannot be built leaves the door a wall */ } }
+  // the one indoor lens takes the ceiling off and cuts the walls nearest it down (look/home.ts, look/school.ts)
+  let homeShow: ((on: boolean) => void) | null = null
+  let homeCut: ((on: boolean) => void) | null = null, schoolCut: ((how: SchoolCut) => void) | null = null, cutNow = ''
+  const cutAway = (how: 'off' | 'home' | SchoolCut) => { if (how === cutNow) return; cutNow = how; homeCut?.(how === 'home'); schoolCut?.(how === 'home' || how === 'off' ? 'off' : how) }
+  if (level.hood?.home) { try { const hd = dressHome({scene, plan: level.hood.home, skin, lite, keep, std, floor: (k, m) => ground(k, m), banned: h => bannedColour(h, skin)}); doorScarf = hd.doorScarf; homeCut = hd.cut; homeShow = hd.show } catch { /* a flat that cannot be built leaves the door a wall */ } }
   // the school behind its gate (look/school.ts): the yard, the corridor and one classroom, in the street's own scene
-  let schoolDress: {update(clock: number): void} | null = null
-  if (level.hood?.yard) { try { schoolDress = dressSchool({scene, plan: level.hood.yard, skin, lite, night, keep, std, floor: (k, m) => ground(k, m), banned: h => bannedColour(h, skin), rnd: seeded(spec.seed ^ 6045697)}) } catch { /* a school that cannot be built leaves the gate a front */ } }
+  let schoolDress: {update(clock: number): void; cut(how: SchoolCut): void} | null = null
+  if (level.hood?.yard) { try { schoolDress = dressSchool({scene, plan: level.hood.yard, skin, lite, night, keep, std, floor: (k, m) => ground(k, m), banned: h => bannedColour(h, skin), rnd: seeded(spec.seed ^ 6045697)}); schoolCut = schoolDress.cut } catch { /* a school that cannot be built leaves the gate a front */ } }
   // the court beside the second side street (look/court.ts); a court that cannot be built leaves the old painted rectangle
   if (level.hood?.court) { try { dressCourt({scene, plan: level.hood.court, skin, lite, night, keep, std, floor: (k, m) => ground(k, m), banned: h => bannedColour(h, skin), rnd: seeded(spec.seed ^ 5190337)}) } catch { /* nothing */ } }
-  let homeRoom: RoomId | SchoolRoom | null = null, homeCorner = -1
+  let homeRoom: RoomId | SchoolRoom | 'in' | null = null, homeCorner = -1
   type Npc = {fig: THREE.Group; step: number; extra: THREE.Group[]; x: number; z: number}
   const npcs: Npc[] = []
   level.steps.forEach((st, i) => {
@@ -711,12 +758,14 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   scene.add(tag)
 
   // things on the ground: each its own small object, turning, with a glow — the ones a step needs carry a thin light
-  const stickerTex = keep(canvasTex(128, 128, (g, w) => { g.fillStyle = skin.p; g.beginPath(); g.arc(w / 2, w / 2, w * 0.47, 0, Math.PI * 2); g.fill(); g.fillStyle = skin.s; g.beginPath(); g.arc(w / 2, w / 2, w * 0.3, 0, Math.PI * 2); g.fill(); g.fillStyle = skin.p; g.font = `900 ${w * 0.3}px system-ui,sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(skin.initials ?? '', w / 2, w / 2 + 2) }))
+  // (a club with no album wing: a disc in its colours on a card of the sticker's shape)
+  const stickerTex = keep(canvasTex(128, 180, (g, w, h) => { g.fillStyle = '#f3ecdc'; g.fillRect(0, 0, w, h); g.fillStyle = skin.p; g.beginPath(); g.arc(w / 2, h / 2, w * 0.44, 0, Math.PI * 2); g.fill(); g.fillStyle = skin.s; g.beginPath(); g.arc(w / 2, h / 2, w * 0.28, 0, Math.PI * 2); g.fill(); g.fillStyle = skin.p; g.font = `900 ${w * 0.28}px system-ui,sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(skin.initials ?? '', w / 2, h / 2 + 2) }))
   const scarfTex = keep(canvasTex(128, 32, (g, w, h) => { for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? skin.s : skin.p; g.fillRect(i * w / 8, 0, w / 8, h) } }))
   const objOf = (k: PickupKind): THREE.Object3D => {
     const g = new THREE.Group()
     const add = (geo: THREE.BufferGeometry, mat: THREE.Material, y = 0) => { const m = new THREE.Mesh(keep(geo), keep(mat)); m.position.y = y; m.castShadow = !lite; g.add(m); return m }
-    if (k === 'sticker') add(new THREE.PlaneGeometry(0.42, 0.42), new THREE.MeshStandardMaterial({map: stickerTex, side: THREE.DoubleSide, roughness: 0.5, emissive: C('#ffffff'), emissiveMap: stickerTex, emissiveIntensity: 0.35}))
+    // THE ALBUM's sticker, its own shape (5:7) and, once the host has said who it is, its own face (setStickers)
+    if (k === 'sticker') add(new THREE.PlaneGeometry(0.36, 0.504), new THREE.MeshStandardMaterial({map: stickerTex, side: THREE.DoubleSide, roughness: 0.5, emissive: C('#ffffff'), emissiveMap: stickerTex, emissiveIntensity: 0.35}))
     else if (k === 'coin') add(new THREE.CylinderGeometry(0.15, 0.15, 0.035, 20).rotateX(Math.PI / 2), std('#d8dce4', {metalness: 0.9, roughness: 0.25}))
     else if (k === 'bottle') { add(new THREE.CylinderGeometry(0.075, 0.075, 0.24, 14), new THREE.MeshStandardMaterial({color: '#bcd6e6', roughness: 0.08, metalness: 0.1, transparent: true, opacity: 0.75})); add(new THREE.CylinderGeometry(0.028, 0.06, 0.12, 12), new THREE.MeshStandardMaterial({color: '#bcd6e6', roughness: 0.08, transparent: true, opacity: 0.75}), 0.18) }
     else if (k === 'roll') add(new THREE.CylinderGeometry(0.15, 0.15, 0.95, 16).rotateZ(Math.PI / 2), std('#efe9de', {roughness: 0.8}))
@@ -740,6 +789,16 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     if (p.step !== null && p.inside === undefined) { const b2 = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.12, 0.12, 9, 8, 1, true)), keep(new THREE.MeshBasicMaterial({map: beamTex, color: tint.clone(), transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false}))); b2.position.y = 4.5; g.add(b2) }
     return {g, item}
   })
+  // the street's stickers wear THE ALBUM's faces (look/stickerFace.ts): the nearest one he has not picked up is the man
+  // he will find next, the next nearest the one after, re-dealt as he walks — so the one he steps on is the one he gets
+  let faces: readonly import('../hood/things').CardThing[] = [], faceWing: import('../hood/things').StickerWing | null = null, faceT = 1
+  const faceTex = new Map<string, THREE.CanvasTexture>(), stickerIx = level.pickups.flatMap((p, i) => p.kind === 'sticker' ? [i] : [])
+  const faceOfCard = (c: import('../hood/things').CardThing) => { let t = faceTex.get(c.id); if (!t) { const tx: THREE.CanvasTexture = keep(new THREE.CanvasTexture(stickerFace(c, faceWing!, () => { tx.needsUpdate = true }))); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 4; t = tx; faceTex.set(c.id, t) } return t }
+  const dealFaces = (sim: Sim) => {
+    const order = stickerIx.filter(i => !sim.got[i]).sort((a, b) => Math.hypot(level.pickups[a]!.x - sim.x, level.pickups[a]!.z - sim.z) - Math.hypot(level.pickups[b]!.x - sim.x, level.pickups[b]!.z - sim.z))
+    order.forEach((i, k) => { const m = (pickups[i]!.item.children[0] as THREE.Mesh).material as THREE.MeshStandardMaterial, c = faceWing ? faces[k] : undefined, tex = c ? faceOfCard(c) : stickerTex
+      if (m.map !== tex) { m.map = tex; m.emissiveMap = tex; m.needsUpdate = true; pickups[i]!.item.userData.face = c?.id ?? null } })
+  }
   // what the player steers by reads the same at noon as at night: the day never dims a marker (look/daylight.ts)
   const dayFix = (o: THREE.Object3D) => o.traverse(c => { const m = (c as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined; for (const k of Array.isArray(m) ? m : m ? [m] : []) k.userData.dayFixed = true })
   ;[beacon, halo, tag, ...pickups.map(p => p.g)].forEach(dayFix)
@@ -784,7 +843,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     const sign = new THREE.Mesh(keep(new THREE.PlaneGeometry(0.9, 0.6)), keep(new THREE.MeshBasicMaterial({map: signTex('P', '#2c4d8a', '#f3efe6', 128, 96), toneMapped: false}))); sign.position.set(level.half + 4.9, 2.5, st.z - 1.94); scene.add(sign)
   }
   // who walks with you, and the ones who fall in behind the banner
-  const escFig = level.escort ? lookFig(level.escort.look, {child: level.escort.who === 'child', scale: level.escort.who === 'child' ? 0.74 : undefined}) : null
+  let escFig = level.escort ? lookFig(level.escort.look, {child: level.escort.who === 'child', scale: level.escort.who === 'child' ? 0.74 : undefined}) : null
   if (escFig) { escFig.visible = false; scene.add(escFig) }
   const marchers: THREE.Group[] = []
   const groupSteps = level.steps.filter(x => x.group > 0)
@@ -811,12 +870,20 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   const extras: (THREE.Group | undefined)[] = [], crowdExtras = new Map<number, THREE.Group>()
   // in the wet road's mirror a stranger past a few metres is a smear: the mirror keeps the ones close to him and lets the
   // rest go (they were being drawn twice, bone for bone). Layers, never `visible`: the frame's own loop owns `visible`.
-  const MIRROR_NEAR2 = lite ? 49 : 100, heldBack: THREE.Object3D[] = []
+  const MIRROR_NEAR2 = lite ? 12 : 100, heldBack: THREE.Object3D[] = []
   mirrorPeople = on => {
     if (!on) { for (const o2 of heldBack) o2.layers.enable(0); heldBack.length = 0; return }
     for (const im of crowd) { im.layers.disable(0); heldBack.push(im) }
     for (const xf of extras) { if (!xf || !xf.visible) continue; const dx = xf.position.x - sim0.x, dz = xf.position.z - sim0.z; if (dx * dx + dz * dz > MIRROR_NEAR2) xf.traverse(c => { if (c.layers.isEnabled(0)) { c.layers.disable(0); heldBack.push(c) } }) }
+    // every skinned person the troupe made, the same way (Dad, the kiosk man, the street's people: 66 draws, 180k triangles)
+    if (troupe) for (const r of troupe.roots()) { r.getWorldPosition(mirV); const dx = mirV.x - sim0.x, dz = mirV.z - sim0.z; if (dx * dx + dz * dz > MIRROR_NEAR2) r.traverse(c => { if (c.layers.isEnabled(0)) { c.layers.disable(0); heldBack.push(c) } }) }
+    // what a dresser marked `noMirror` (the upper floors' kit, the fruit on the trees, the crowd inside the ground): only
+    // what does not light; a lit shop front, a door's glow, a TV stays in the wet road
+    for (const c of mirrorSkip()) if (c.layers.isEnabled(0)) { c.layers.disable(0); heldBack.push(c) }
   }
+  const mirV = new THREE.Vector3()
+  let skipList: THREE.Object3D[] | null = null
+  const mirrorSkip = (): THREE.Object3D[] => skipList ??= noMirrorList(scene)
   const rimLight = new THREE.PointLight('#cfe0ff', 0, 5, 1.6); if (level.hood) scene.add(rimLight)
   // the banner he takes on the ultras route: rolled cloth in neutral grey and white, never the other club's colours
   const loot = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.14, 0.14, 1.2, 14).rotateZ(Math.PI / 2)), keep(std('#c9c5bd', {roughness: 0.85})))
@@ -967,7 +1034,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
 
   /* ───────────── the day, and what a frame may cost ───────────── */
   // the hood's street turns with the clock (look/daylight.ts); a mission's own stage keeps the hour it was built for
-  const day: Daylight | null = duskDress ? createDaylight({scene, renderer, sky: duskDress.sky, hemi, key, lamps: lampLights, fixed: doorLights, gate: gateLight, wet: duskDress.wet, grade: {uNight: grade.uniforms.uNight as {value: number}}, bloom, bakeEnv: duskDress.bakeEnv}) : null
+  const day: Daylight | null = duskDress ? createDaylight({scene, renderer, sky: duskDress.sky, hemi, key, lamps: lampLights, fixed: doorLights, gate: gateLight, wet: duskDress.wet, grade: {uNight: grade.uniforms.uNight as {value: number}}, bloom, bakeEnv: duskDress.bakeEnv, dryBelow: lite ? 0.3 : undefined}) : null
   if (level.hood) detail = createDetail(scene, lite)
   let clock = 18 * 60 + 40, scanIn = 0
   // The governor. A phone that cannot hold the frame gets a softer picture before it gets a slower game: the drawing
@@ -1001,8 +1068,8 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     for (let i = 0; i < 3; i++) { const m = new THREE.Mesh(g, keep(new THREE.MeshBasicMaterial({color: col, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide}))); m.userData.dayFixed = true; m.renderOrder = 3; m.visible = false; scene.add(m); wayMarks.push(m) } }
   let talkKey = '', talkT = 0, talkK = 0, shotKey = '', warm = 0, beatK = 0, talkFov = 40
   let talkFace: {x: number; y: number; z: number; fig?: THREE.Object3D} | null = null, ambNow: AmbState | null = null
-  const rayCaster = new THREE.Raycaster(), rayFrom = new THREE.Vector3(), rayDir = new THREE.Vector3()
-  let occluders: THREE.Object3D[] | null = null
+  const rayCaster = new THREE.Raycaster(), rayFrom = new THREE.Vector3(), rayDir = new THREE.Vector3(), up3 = new THREE.Vector3(0, 1, 0)
+  let occluders: THREE.Object3D[] | null = null, occGen = 0, under = false
   const talkPos = new THREE.Vector3(), talkLook = new THREE.Vector3(), talkWant = new THREE.Vector3(), talkAim = new THREE.Vector3()
   const talkLight = new THREE.PointLight('#ffc79a', 0, 6, 1.8); if (level.hood) scene.add(talkLight)
   const eyeH = () => child ? 1.2 : 1.62
@@ -1024,8 +1091,8 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
         mat.opacity += (want - mat.opacity) * Math.min(1, dt * 6); m.visible = mat.opacity > 0.02
         if (show) { const d = 2.1 + i * 1.15; m.scale.setScalar(1.7); m.position.set(sim.x + Math.sin(a) * d, hero.position.y + 0.05, sim.z + Math.cos(a) * d); m.rotation.y = a } }) }
     // a goal: the whole ground goes up while the goal's film is past its first shot, and comes down after it
-    { const up = view.film?.id === 'the-goal' && view.film.shot >= 1 ? 1 : 0; roarK += (up - roarK) * Math.min(1, dt * (up ? 9 : 1.2)); standDress?.update(t, roarK) }
-    if (day) { day.set(clock); if (--scanIn <= 0) { scanIn = 120; day.scan(); detail?.scan() } }
+    { const up = view.film?.id === 'the-goal' && view.film.shot >= 1 ? 1 : 0; roarK += (up - roarK) * Math.min(1, dt * (up ? 9 : 1.2)); standDress?.update(t, roarK, cam.position.z) }
+    if (day) { day.set(clock); if (--scanIn <= 0) { scanIn = 120; day.scan(); detail?.scan(); skipList = null } }
     detail?.update(cam.position)
     if (vt) talkT += dt
     const talkDir: TalkDir | null = vt ? {who: vt.who, mood: vt.mood, gesture: vt.gesture, you: vt.you, shot: vt.shot, beat: vt.beat, speak: vt.speak, tt: talkT} : null
@@ -1041,7 +1108,11 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     const yardIn = yardOpen(clock)
     // indoors the walls hide the street: only somebody in the rooms, or in the doorway's own view, is drawn
     const hm = level.hood?.home, indoors = !!(hm && roomAt(hm, sim.x, sim.z))
-    sim0.x = sim.x; sim0.z = sim.z; duskDress?.mirrorHold(indoors)
+    // the flat is drawn only while he is in it or within a few steps of its door, or a film looks in (zone visibility)
+    homeShow?.(indoors || !!view.film || (!!hm && Math.hypot(hm.door.x - sim.x, hm.door.z - sim.z) < 12))
+    sim0.x = sim.x; sim0.z = sim.z; duskDress?.mirrorHold(indoors || !!day?.dry)
+    // nobody walks through the lens (lens.ts): within a film only the street's people, never the cast
+    const lensR = lensReach(cam.near)
     for (let i = 0; i < people.length; i++) {
       const p = people[i]!
       if (indoors && hm && !roomAt(hm, p.x, p.z) && (p.x - hm.door.x) ** 2 + (p.z - hm.door.z) ** 2 > 36) { const gone = extras[i]; if (gone) gone.visible = false; continue }
@@ -1051,10 +1122,16 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
       const dx = p.x - sim.x, dz = p.z - sim.z, d2 = dx * dx + dz * dz
       if (lensTo && p.mode !== 'target') { const u = Math.max(0, Math.min(1, ((p.x - lx0) * lvx + (p.z - lz0) * lvz) / lv2)), ox = p.x - (lx0 + lvx * u), oz = p.z - (lz0 + lvz * u); if (ox * ox + oz * oz < 0.8) { const gone = extras[i]; if (gone) gone.visible = false; continue } }
       if (d2 > 900 && p.mode !== 'target') continue
-      if (d2 < 9 && !p.react && Math.random() < 0.5 && !sim.ended) p.react = 1.6
+      const cut = p.mode !== 'target' && inLens(cam.position, p.x, level.hood ? pGy[i]! : 0, p.z, 1.75 * p.look.size * kidK, lensR)
+      { const xf0 = extras[i]; if (xf0 && !troupe && (cut || lensHidden(xf0))) lensHide(xf0, cut) }
+      // he is noticed, or not, once as he comes within three metres: the street's brain decides (seeded: streetBrain.ts)
+      if (d2 < 9) { if (!p.near && !sim.ended) { p.near = true; const sc = view.hood?.street
+        if (sc) { const r = askStreet(brain, sc, {id: 'p' + i, kind: p.mode === 'rival' ? 'rival' : p.look.size < 0.86 ? 'kid' : 'passer', bond: 0}, sim.t, {words: false}); if (r.body !== 'none') { p.react = 1.6; p.body = r.body } }
+        else if (glance(noticeSeed, i, sim.t)) { p.react = 1.6; p.body = undefined } } }
+      else if (d2 > 16) p.near = false
       p.react = Math.max(0, p.react - dt)
-      const hoodMode = !!level.hood
-      const faceHero = hoodMode ? p.mode === 'rival' : p.mode === 'stand' || p.mode === 'rival' || p.react > 0
+      const hoodMode = !!level.hood, bd = p.react > 0 ? p.body : undefined
+      const faceHero = hoodMode ? p.mode === 'rival' || (p.mode === 'stand' && (bd === 'turn' || bd === 'wave' || bd === 'glare')) : p.mode === 'stand' || p.mode === 'rival' || p.react > 0
       const yaw = faceHero && p.mode !== 'target' ? Math.atan2(sim.x - p.x, sim.z - p.z) : p.mode === 'walk' ? Math.PI : p.face
       p.turn += (yaw - p.turn) * Math.min(dt * 4, 1)
       const standing = p.mode !== 'walk', v = standing ? 0 : level.walkers[p.idx]!.v, psc = p.look.size * kidK
@@ -1063,7 +1140,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
       seedFigure(tmpl, i * 2.39)
       // he notices the boy going by: the head and the eyes follow him, and the face is glad
       const rel = Math.atan2(sim.x - p.x, sim.z - p.z) - p.turn, relY = Math.atan2(Math.sin(rel), Math.cos(rel))
-      p.hy = (p.hy ?? 0) + ((hoodMode && d2 < 56 && Math.abs(relY) < 1.75 ? Math.max(-1.05, Math.min(1.05, relY)) : 0) - (p.hy ?? 0)) * Math.min(1, dt * 5)
+      p.hy = (p.hy ?? 0) + ((hoodMode && bd !== 'away' && d2 < 56 && Math.abs(relY) < 1.75 ? Math.max(-1.05, Math.min(1.05, relY)) : 0) - (p.hy ?? 0)) * Math.min(1, dt * 5)
       if (troupe) {
         let xf = extras[i]
         // a small one is a child in a child's body (the school yard, the school gate): never a short grown man
@@ -1076,15 +1153,16 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
             // at a goal everybody inside the ground has his arms up and is off the floor
             const up = roarK > 0.25 && !!level.hood?.stand && p.z < level.hood.stand.wallZ
             if (up) xf.position.y += Math.abs(Math.sin(t * 6.4 + i * 1.7)) * 0.14 * roarK
-            pose(xf, {speed: v, mood: up ? 'laugh' : p.mode === 'rival' ? 'neutral' : Math.abs(p.hy) > 0.15 ? 'smile' : chat2 ? 'laugh' : 'warm', lookY: up ? 0 : p.hy, gaze: !up && Math.abs(p.hy) > 0.1, speak: chat2 || up ? 1 : 0, gesture: up ? 'lift' : chat2 ? (i % 3 === 0 ? 'open' : i % 3 === 1 ? 'laugh' : null) : p.react > 0.8 && i % 3 === 0 ? 'lift' : null}, t, dt)
+            pose(xf, {speed: v, mood: up ? 'laugh' : p.mode === 'rival' || bd === 'away' || bd === 'glare' ? 'neutral' : Math.abs(p.hy) > 0.15 ? 'smile' : chat2 ? 'laugh' : 'warm', lookY: up ? 0 : p.hy, gaze: !up && Math.abs(p.hy) > 0.1, speak: chat2 || up ? 1 : 0, gesture: up ? 'lift' : chat2 ? (i % 3 === 0 ? 'open' : i % 3 === 1 ? 'laugh' : null) : p.react > 0.8 && (bd ? bd === 'wave' : i % 3 === 0) ? 'lift' : null}, t, dt)
             if (isSkinned(xf)) continue
           }
         }
       }
+      if (cut) continue
       const sing = p.mode === 'stand' && (hoodMode ? i % 5 === 0 && p.z < level.goal.z + 60 && Math.sin(t * 0.4 + i) > 0.2 : Math.sin(t * 2 + i) > -0.2 && level.place !== 'yard')
       const chat = hoodMode && p.mode === 'stand' && !sing && Math.sin(t * 0.55 + i * 1.3) > 0.45
-      pose(tmpl, {speed: v, scarfUp: sing || (!hoodMode && p.react > 0.6 && p.mode !== 'rival'), joy: p.mode === 'rival' ? 0 : standing || p.react > 0 ? 1 : 0.2, talk: !hoodMode && p.react > 0, speak: chat ? 1 : undefined, effort: p.mode === 'rival' ? 0.7 : 0,
-        gesture: chat ? (i % 3 === 0 ? 'open' : i % 3 === 1 ? 'laugh' : null) : hoodMode && p.react > 0.8 && i % 3 === 0 ? 'lift' : null, mood: hoodMode && p.mode !== 'rival' ? (Math.abs(p.hy) > 0.15 ? 'smile' : chat ? 'laugh' : 'warm') : undefined, lookY: p.hy, gaze: Math.abs(p.hy) > 0.1}, t, 0)
+      pose(tmpl, {speed: v, scarfUp: sing || bd === 'sing' || (!hoodMode && p.react > 0.6 && p.mode !== 'rival'), joy: p.mode === 'rival' ? 0 : standing || p.react > 0 ? 1 : 0.2, talk: !hoodMode && p.react > 0, speak: chat ? 1 : undefined, effort: p.mode === 'rival' ? 0.7 : 0,
+        gesture: chat ? (i % 3 === 0 ? 'open' : i % 3 === 1 ? 'laugh' : null) : hoodMode && p.react > 0.8 && (bd ? bd === 'wave' : i % 3 === 0) ? 'lift' : null, mood: hoodMode && p.mode !== 'rival' ? (bd === 'away' || bd === 'glare' ? 'neutral' : Math.abs(p.hy) > 0.15 ? 'smile' : chat ? 'laugh' : 'warm') : undefined, lookY: p.hy, gaze: Math.abs(p.hy) > 0.1}, t, 0)
       if (hoodMode && Math.abs(pGx[i]! - p.x) + Math.abs(pGz[i]! - p.z) > 0.3) { pGx[i] = p.x; pGz[i] = p.z; pGy[i] = groundAt(p.x, p.z) }
       tmpl.position.set(p.x, hoodMode ? pGy[i]! : p.mode === 'stand' ? Math.abs(Math.sin(t * 3 + i)) * 0.05 : 0, p.z); tmpl.rotation.y = p.turn
       const sc = p.look.size * kidK; tmpl.scale.set(sc, sc, sc)
@@ -1143,6 +1221,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
       b.ring.scale.setScalar(0.3 + k * 2.6); (b.ring.material as THREE.MeshBasicMaterial).opacity = (1 - k) * 0.9
       b.flash.scale.setScalar(0.6 + k * 2.2); (b.flash.material as THREE.SpriteMaterial).opacity = (1 - k) * 0.9; b.flash.position.y = 0.6 + k * 0.8
     })
+    faceT += dt; if (faceT > 0.35 && stickerIx.length) { faceT = 0; dealFaces(sim) }
     pickups.forEach((p, i) => {
       // what is hidden in a drawer is never on show: when he finds it, it comes up out of the place into the light
       const hidden = level.pickups[i]!.inside !== undefined
@@ -1186,6 +1265,9 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
       b.lid.position.y = 0.98 + (hit < 0.4 ? Math.sin(hit * 40) * 0.05 : 0); b.lid.rotation.z = hit < 0.6 ? Math.sin(hit * 30) * 0.2 : 0
       b.wave.scale.setScalar(1 + k * 9); ;(b.wave.material as THREE.MeshBasicMaterial).opacity = hit < 1.2 ? (1 - k) * 0.6 : 0
     })
+    // the hood has no escort of its own: the one who walks a PACE with him and is nobody of the street (his own little
+    // one) is given a body the first time the sim holds one (the same child figure an escort is)
+    if (!escFig && sim.esc && level.hood) { escFig = lookFig(rlook({kit: true, cap: false, beard: false}), {child: true, scale: 0.74}); scene.add(escFig) }
     if (escFig) {
       const e = sim.esc
       escFig.visible = !!e && !(view.cam === 'eyes' && !view.ending && e && Math.hypot(e.x - sim.x, e.z - sim.z) < 0.6)
@@ -1212,9 +1294,11 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
       })
     }
 
-    ambNow = lifeDress ? lifeDress.update(sim, view.hood?.amb ?? null, t, dt) : null
+    ambNow = lifeDress ? lifeDress.update(sim, view.hood?.amb ?? null, t, dt, view.hood?.street ?? null) : null
     const film = level.hood ? view.film ?? null : null
     talkFace = hoodDress ? hoodDress.update(sim, view, t, dt, talkDir, ambNow, child, hero, film ? new Set(film.cast.map(c => c.who)) : null) : null
+    // the morning after a loss he lived the kiosk's shutter is half down (streetBrain.ts, from the host's `street:mood`)
+    if (hoodDress) { const sc = view.hood?.street; hoodDress.shutter(!!sc && shutterHalf(sc)) }
     duskDress?.update(sim, t, dt, cam.position)
     flowDress?.update(cam.position)
     if (troupe) crowdExtras.forEach(f => { f.visible = false })
@@ -1224,7 +1308,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
       f.visible = true; f.position.set(px, f.position.y, pz); f.rotation.y = yaw; standers.add(f)
       pose(f, {speed: v, mood: i % 3 ? 'warm' : 'smile', joy: 0.6, speak: v === 0 && Math.sin(t * 0.5 + i) > 0.6 ? 1 : 0, gesture: v === 0 && Math.sin(t * 0.5 + i) > 0.6 ? 'open' : null, lookY: Math.sin(t * 0.3 + i) * 0.3}, t, dt)
       return isSkinned(f)
-    } : undefined, (cam.getWorldDirection(eyeDir), {x: cam.position.x, z: cam.position.z, fx: eyeDir.x, fz: eyeDir.z, far: Math.min(280, 1.4 / Math.max(0.003, (scene.fog as THREE.FogExp2).density))}))
+    } : undefined, (cam.getWorldDirection(eyeDir), {x: cam.position.x, z: cam.position.z, fx: eyeDir.x, fz: eyeDir.z, far: Math.min(280, 1.4 / Math.max(0.003, (scene.fog as THREE.FogExp2).density)), y: cam.position.y, reach: lensReach(cam.near)}))
     flat?.update(sim, t, dt, view.ending, view.outcome, {x: camPos.x, z: camPos.z, close: closeK})
     // stewards and the ground they can see
     if (level.place !== 'flat') level.patrols.forEach((p, i) => {
@@ -1246,7 +1330,8 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
       if (cb && !courtBall) { courtBall = new THREE.Mesh(keep(new THREE.IcosahedronGeometry(0.11, 1)), keep(std('#f1eee6', {roughness: 0.55}))); courtBall.castShadow = true; scene.add(courtBall) }
       if (courtBall) { courtBall.visible = !!cb; if (cb) { courtBall.position.set(cb.x, cb.y - 0.06, cb.z); courtBall.rotation.x += 0.2 } } }
     { const want = view.hood?.shirt !== false && !(film?.id === 'first-shirt' && film.shot < 2)
-      if (troupe && level.hood && want !== shirtOn) { shirtOn = want; troupe.recast(hero, heroCast, {top: want ? skin.p : PLAIN_TOP}); dressHero() }
+      const kw = want ? view.hood?.wear ?? null : null, kk = kw?.key ?? ''
+      if (troupe && level.hood && (want !== shirtOn || kk !== wornKey)) { shirtOn = want; wornKey = kk; const tex = kw ? kitTexOf(kw) : null; troupe.recast(hero, heroCast, {top: want ? (kw ? kw.main : skin.p) : PLAIN_TOP, kitTex: tex, kitKey: tex ? kk : '', trim: kw && tex ? kw.collar : undefined}); dressHero() }
       const pr = film?.prop ?? null, src = view.hood?.kit ?? null
       // (the kit is an SVG with no size of its own: it is drawn onto a canvas first, a picture a texture can always take)
       if (src && src !== kitSrc) { kitSrc = src; const im = new Image(); im.decoding = 'async'
@@ -1254,7 +1339,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
           const ar = im.naturalWidth && im.naturalHeight ? im.naturalWidth / im.naturalHeight : 0.9, w = Math.min(512, 574 * ar), h = w / ar; g.drawImage(im, (512 - w) / 2, (574 - h) / 2, w, h)
           const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; const m = shirtProp.material as THREE.MeshBasicMaterial; m.map?.dispose(); m.map = tx; m.needsUpdate = true }
         im.src = src }
-      shirtProp.visible = !!pr && !!(shirtProp.material as THREE.MeshBasicMaterial).map
+      shirtProp.visible = !!pr && film?.insert !== 'shirt' && !!(shirtProp.material as THREE.MeshBasicMaterial).map
       if (pr) { shirtProp.position.set(pr.x, pr.y, pr.z); shirtProp.rotation.y = pr.face; shirtProp.scale.setScalar(pr.w) } }
     if (film) {
       // a film moment: he and whoever is in it stand, walk and feel what the frame says (film.ts); the street goes on round them
@@ -1294,7 +1379,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
         } else {
           // he looks at whoever calls to him and at the people he knows as he passes them
           let gx = 0, gz = 0, gd = 99
-          for (const q of level.hood.people) { const d = Math.hypot(q.x - sim.x, q.z - sim.z); if (d < 7 && d < gd) { gd = d; gx = q.x; gz = q.z } }
+          for (const q of level.hood.people) { if (q.gone) continue; const d = Math.hypot(q.x - sim.x, q.z - sim.z); if (d < 7 && d < gd) { gd = d; gx = q.x; gz = q.z } }
           const cap = ambNow?.captions[ambNow.captions.length - 1], ca = cap ? lifeDress?.anchor(cap.spot) : null
           if (ca && Math.hypot(ca.x - sim.x, ca.z - sim.z) < 14) { gd = 1; gx = ca.x; gz = ca.z }
           let gy = 0
@@ -1415,24 +1500,34 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
       camPos.lerp(target, Math.min(dt * 5, 1)); cam.position.copy(camPos)
       camLook.lerp(tmp3.set(sim.x * 0.8, 1.2, sim.z - 14), Math.min(dt * 6, 1)); cam.lookAt(camLook)
       const fov = 58 + Math.min(sim.speed, 30) * 0.5; cam.fov += (fov - cam.fov) * Math.min(dt * 3, 1)
-    } else if (level.hood?.home && roomAt(level.hood.home, sim.x, sim.z)) {
-      // indoors: the room's own lens, high in its corner, turning to keep him in the picture; a doorway is a cut
+    } else if (level.hood?.home && roomAt(level.hood.home, sim.x, sim.z) && view.hood?.lens === 'corner') {
+      // a mission's own lens: the room's corner, turning to keep him in the picture; a doorway is a cut
       const room = roomAt(level.hood.home, sim.x, sim.z)!, L = roomLens(level.hood.home, room, sim, room === homeRoom ? homeCorner : null), cut = room !== homeRoom || L.corner !== homeCorner
-      homeRoom = room; homeCorner = L.corner
+      homeRoom = room; homeCorner = L.corner; cutAway('off')
       if (cut) { camPos.set(L.x, L.y, L.z); camLook.set(sim.x, 1.0, sim.z); cam.fov = L.fov }
       else { camPos.lerp(tmp.set(L.x, L.y, L.z), Math.min(1, dt * 4)); camLook.lerp(tmp3.set(sim.x, child ? 0.85 : 1.1, sim.z), Math.min(1, dt * 5)); cam.fov += (L.fov - cam.fov) * Math.min(1, dt * 4) }
       cam.position.copy(camPos); cam.lookAt(camLook)
-    } else if (level.hood?.yard && schoolRoomAt(level.hood.yard, sim.x, sim.z)) {
-      // the school's corridor and its classroom: the same grammar as the rooms at home
-      const room = schoolRoomAt(level.hood.yard, sim.x, sim.z)!, L = schoolLens(level.hood.yard, room, sim, room === homeRoom ? homeCorner : null), cut = room !== homeRoom || L.corner !== homeCorner
-      homeRoom = room; homeCorner = L.corner
-      // the picture is the room with him in it: the lens looks a third of the way from him to the middle of the room
+    } else if (level.hood?.yard && schoolRoomAt(level.hood.yard, sim.x, sim.z) && view.hood?.lens === 'corner') {
+      const room = schoolRoomAt(level.hood.yard, sim.x, sim.z)!, L = schoolCornerLens(level.hood.yard, room, sim, room === homeRoom ? homeCorner : null), cut = room !== homeRoom || L.corner !== homeCorner
+      homeRoom = room; homeCorner = L.corner; cutAway('off')
       const rq = level.hood.yard.rooms[room], lookX = sim.x + ((rq.x0 + rq.x1) / 2 - sim.x) * 0.35, lookZ = sim.z + ((rq.z0 + rq.z1) / 2 - sim.z) * 0.35
       if (cut) { camPos.set(L.x, L.y, L.z); camLook.set(lookX, 1.0, lookZ); cam.fov = L.fov }
       else { camPos.lerp(tmp.set(L.x, L.y, L.z), Math.min(1, dt * 4)); camLook.lerp(tmp3.set(lookX, child ? 0.85 : 1.1, lookZ), Math.min(1, dt * 5)); cam.fov += (L.fov - cam.fov) * Math.min(1, dt * 4) }
       cam.position.copy(camPos); cam.lookAt(camLook)
+    } else if ((level.hood?.home && roomAt(level.hood.home, sim.x, sim.z)) || (level.hood?.yard && schoolRoomAt(level.hood.yard, sim.x, sim.z))) {
+      // indoors: ONE lens for the place (rule life-one-lens-at-home). The same angle in every room, high over the street
+      // or the yard side with the ceiling off and the near walls cut down; it follows him and never cuts, so the stick
+      // points the same way up the screen wherever he is. The threshold from the street is the one cut. An upright
+      // phone sees a narrow picture, so it widens the lens rather than lifting it: the building's roof is not far above.
+      const home = !!(level.hood.home && roomAt(level.hood.home, sim.x, sim.z)), L = home ? homeLens(level.hood.home!, sim) : schoolLens(level.hood.yard!, sim), wide = cam.aspect < 1 ? 1.22 : 1
+      const first = homeRoom !== 'in'
+      homeRoom = 'in'; homeCorner = -1; cutAway(home ? 'home' : schoolRoomAt(level.hood.yard!, sim.x, sim.z) === 'class' ? 'class' : 'corridor')
+      const k = first ? 1 : Math.min(1, dt * 5)
+      if (first) { camPos.set(L.x, L.y, L.z); camLook.set(L.lx, L.ly, L.lz); cam.fov = L.fov * wide }
+      camPos.lerp(tmp.set(L.x, L.y, L.z), k); camLook.lerp(tmp3.set(L.lx, L.ly, L.lz), k); cam.fov += (L.fov * wide - cam.fov) * Math.min(1, dt * 4)
+      cam.position.copy(camPos); cam.lookAt(camLook)
     } else if (view.cam === 'chase') {
-      homeRoom = null
+      homeRoom = null; cutAway('off')
       const back = dusk ? 6.4 + sp * 0.1 : 3.1 + sp * 0.1, high = dusk ? 3.5 : (child ? 1.55 : 1.85) + sp * 0.02, side = dusk ? 0.9 : 0.75
       // behind the way the LENS looks, over his right shoulder: the lens follows his walk lazily and comes round in one
       // move when he walks at it (steer.ts); his own turning on the spot never swings the picture. (−fz, fx) is its right hand
@@ -1482,7 +1577,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
         if (occT > 0.07) { occT = 0
           rayDir.subVectors(cam.position, chest); const len = rayDir.length()
           if (len > 1.2) { rayCaster.set(chest, rayDir.divideScalar(len)); rayCaster.near = 0.35; rayCaster.far = len
-            if (!occluders) { const list: THREE.Object3D[] = []; occluders = list; scene.traverse(o => { const m = o as THREE.Mesh; if (!m.isMesh || (m as THREE.SkinnedMesh).isSkinnedMesh || !m.visible) return
+            if (!occluders || occGen !== frontsGen) { occGen = frontsGen; const list: THREE.Object3D[] = []; occluders = list; scene.traverse(o => { const m = o as THREE.Mesh; if (!m.isMesh || (m as THREE.SkinnedMesh).isSkinnedMesh || !m.visible) return
               const mt = m.material as THREE.Material; if (Array.isArray(mt) || mt.transparent || !mt.depthWrite || m.userData.role || m.geometry.attributes.aMask || m.geometry.attributes.aTint) return
               for (let p: THREE.Object3D | null = m; p; p = p.parent) if ((p.userData as {human?: unknown}).human || p === hero) return
               list.push(m) }) }
@@ -1492,9 +1587,13 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
             let wide = false
             if (hit) { const ox = -rayDir.z * 0.5, oz = rayDir.x * 0.5; wide = [-1, 1].every(sd => { rayFrom.set(chest.x + ox * sd, chest.y, chest.z + oz * sd); rayCaster.set(rayFrom, rayDir); return rayCaster.intersectObjects(occluders!, false).some(h => Math.abs(h.distance - hit.distance) < 1.2) }) }
             rayCaster.near = 0
-            pullWant = hit && wide ? Math.max(2.4, hit.distance - 0.4) / len : 1 } }
+            pullWant = hit && wide ? Math.max(2.4, hit.distance - 0.4) / len : 1
+            // a balcony slab or an awning over the lens: the underside would fill the picture, so the lens comes forward out from under it
+            rayFrom.copy(cam.position); rayFrom.x += poleDodge; rayCaster.set(rayFrom, up3); rayCaster.near = 0; rayCaster.far = 2.4
+            under = rayCaster.intersectObjects(occluders, false).length > 0; if (under) pullWant = Math.min(pullWant, 0.5)
+            rayCaster.far = Infinity } }
         pull += (pullWant - pull) * Math.min(1, dt * (pullWant < pull ? 16 : 2.2))
-        if (pull < 0.995) { cam.position.lerpVectors(chest, cam.position, pull); cam.position.y += (1 - pull) * 1.1 }
+        if (pull < 0.995) { cam.position.lerpVectors(chest, cam.position, pull); cam.position.y += (1 - pull) * (under ? 0.2 : 1.1) }
       }
       const ahead = dusk ? 24 : 7
       camLook.lerp(new THREE.Vector3(sim.x + fx * ahead - fz * side * 0.4, dusk ? 1.6 : 1.45, sim.z + fz * ahead + fx * side * 0.4), Math.min(dt * 6, 1)); cam.lookAt(camLook)
@@ -1512,7 +1611,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
       const blocked = (ax: number, ay: number, az: number, bx: number, by: number, bz: number) => {
         rayFrom.set(ax, ay, az); rayDir.set(bx - ax, by - ay, bz - az); const len = rayDir.length(); if (len < 0.3) return false
         rayCaster.set(rayFrom, rayDir.divideScalar(len)); rayCaster.far = len - 0.5
-        if (!occluders) { const list: THREE.Object3D[] = []; occluders = list; scene.traverse(o => { const m = o as THREE.Mesh; if (!m.isMesh || (m as THREE.SkinnedMesh).isSkinnedMesh || !m.visible) return
+        if (!occluders || occGen !== frontsGen) { occGen = frontsGen; const list: THREE.Object3D[] = []; occluders = list; scene.traverse(o => { const m = o as THREE.Mesh; if (!m.isMesh || (m as THREE.SkinnedMesh).isSkinnedMesh || !m.visible) return
           const mt = m.material as THREE.Material; if (Array.isArray(mt) || mt.transparent || !mt.depthWrite || m.userData.role || m.geometry.attributes.aMask || m.geometry.attributes.aTint) return
           for (let p: THREE.Object3D | null = m; p; p = p.parent) if ((p.userData as {human?: unknown}).human || p === hero) return
           list.push(m) }) }
@@ -1598,7 +1697,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     // over his shoulder in the street, whatever stands within arm's reach of the lens (a post, a bike, an awning's edge) is not in the picture
     { const near = level.hood && view.film ? view.film.cam.near ?? 0.05 : level.hood && view.cam === 'chase' && !view.hood?.talk && homeRoom === null && !view.brief ? 1.6 : 0.05; if (cam.near !== near) cam.near = near }
     cam.updateProjectionMatrix()
-    troupe?.update(cam.position, talkDir ? talkFace?.fig ?? null : null)
+    troupe?.update(cam.position, talkDir ? talkFace?.fig ?? null : null, {reach: lensReach(cam.near), minRank: view.film ? 2 : 1})
     speedFx += (((sim.sprinting || (heroCar && sim.speed > 20)) ? 1 : sp > 4 ? 0.35 : 0) * (reduced ? 0 : 1) - speedFx) * Math.min(dt * 4, 1)
     heart += ((tired && !view.ending ? 1 : 0) - heart) * Math.min(dt * 3, 1)
     flash = Math.max(0, flash - dt * 2.4)
@@ -1626,7 +1725,8 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
 
   // the loom ground (surfaces.ts): laid on when it arrives, never waited for; textures are shared by every run, so not disposed here
   let gone = false
-  for (const name of Object.keys(grounds) as SurfaceName[]) if (grounds[name].length) void loadSurface(name).then(s2 => { if (s2 && !gone) grounds[name].forEach(m => dressSurface(m, name, s2, wet)) })
+  // the road and the pavement wear the street's own PBR sets when they load (surfaces.ts → SCN), the loom tiles otherwise
+  for (const name of Object.keys(grounds) as SurfaceName[]) if (grounds[name].length) void (SCN[name] && level.hood ? loadScn(name, lite ? 512 : 1024) : Promise.resolve(null)).then(sc => sc ? {s2: sc, scn: true} : loadSurface(name).then(s2 => ({s2, scn: false}))).then(({s2, scn}) => { if (s2 && !gone) { grounds[name].forEach(m => dressSurface(m, name, s2, wet, scn)); day?.again() } })
   // the kiln models (props.ts) take the place of the drawn pickups and bins when they arrive; the sticker keeps its printed face
   void loadProps().then(lib => {
     if (!lib || gone) return
@@ -1648,7 +1748,8 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
 
   function captionAt(spot: string) { const a = lifeDress?.anchor(spot); return a ? project(a.x, a.y, a.z) : null }
   function dispose() {
-    bills?.dispose()
+    shirtGone = true
+    bills?.dispose(); edge?.dispose()
     gone = true
     scene.traverse(o2 => { const m = o2 as THREE.Mesh; if (m.isMesh) { m.geometry?.dispose?.() } })
     flowDress?.dispose()
@@ -1664,8 +1765,9 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   // so nobody waits for them: the street opens on the plain bodies and each person changes when his look arrives. A phone
   // dresses the two faces the story is about (the boy and his father); a full machine dresses the whole street corner.
   let lookRows: LookRow[] = [], heroAge = spec.age
+  const billYear = (): number | null => (level.hood && typeof level.hood.year === 'number' ? level.hood.year + (heroAge - 11) : null)
   const decadeNow = () => (level.hood && typeof level.hood.year === 'number' ? decadeOfYear(level.hood.year + (heroAge - 11)) : null)
-  const dressHero = () => { if (troupe && level.hood && shirtOn === false) { troupe.wear(hero, null); return } if (troupe && level.hood && lookRows.length) troupe.wear(hero, heroAge < 19 ? lookFor(lookRows, {role: 'hero', club: spec.skin, decade: decadeNow(), age: heroAge}) : null) }
+  const dressHero = () => { if (troupe && level.hood && shirtOn !== null) { troupe.wear(hero, null); return } if (troupe && level.hood && lookRows.length) troupe.wear(hero, heroAge < 19 ? lookFor(lookRows, {role: 'hero', club: spec.skin, decade: decadeNow(), age: heroAge}) : null) }
   const dressPeople = () => { if (!troupe || !level.hood || !lookRows.length) return; for (const [id, f] of named) { const role = ROLE_OF[id]; if (!role || (lite && id !== 'dad')) continue; const row = lookFor(lookRows, {role, club: spec.skin, decade: decadeNow()}); if (row) troupe.wear(f, row) } }
   if (troupe && level.hood) void lookIndex().then(ix => { if (gone) return; lookRows = ix; dressHero(); dressPeople() })
   const setAge = (age: number) => {
@@ -1676,23 +1778,33 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     child = b.child
     // the years pass for everybody: the boy's own look by his age, the street's people in the next decade's clothes
     const was = decadeNow(); heroAge = age; dressHero(); if (decadeNow() !== was) dressPeople()
+    bills?.paper({town: townOfClub(spec.skin, skin.town), year: billYear()})
   }
   const setClock = (minutes: number) => { clock = minutes }
+  const setGone = (ids: readonly string[]) => { for (const [id, f] of named) f.visible = !ids.includes(id) }
   // the bill frames on the lamp posts of the open street (look/boards.ts)
-  const bills: Boards | null = level.hood && duskDress ? dressBoards({scene, level, lite}) : null
-  const stats = (): StageStats => ({calls: lastCalls, triangles: lastTris, ms: Math.round(govMs * 10) / 10, fps: Math.round(1000 / Math.max(1, govMs)), scale: SCALES[gov]!, mirror: mirrorN, textures: renderer.info.memory.textures, geometries: renderer.info.memory.geometries})
+  if (level.hood && duskDress) {
+    bills = dressBoards({scene, level, lite, banned: h => bannedColour(h, skin), town: townOfClub(spec.skin, skin.town), year: billYear()})
+    // the end of the main street closes behind a building: no void past the last block (look/edge.ts)
+    try { edge = dressEdge({scene, level, night, keep, banned: h => bannedColour(h, skin), landmark: townRow(CLUB_TOWN[spec.skin] ?? skin.town ?? null).landmark}) } catch { edge = null }
+    bills.blockers(duskDress.blockers()); bills.fronts(billFronts ?? duskBlocks.map(b => ({s: Math.sign(b.x), zc: b.z, W: b.w})))
+  }
+  const stats = (): StageStats => ({calls: lastCalls, triangles: lastTris, ms: Math.round(govMs * 10) / 10, fps: Math.round(1000 / Math.max(1, govMs)), scale: SCALES[gov]!, mirror: mirrorN, textures: renderer.info.memory.textures, geometries: renderer.info.memory.geometries, dry: !!day?.dry, wet: day ? Math.round(day.light.wet * 100) / 100 : undefined})
   const profile = (byCalls = false) => {
     const rows = new Map<string, {name: string; tris: number; n: number; skinned: boolean}>()
+    // only what this camera draws: on its layer and inside its frustum (what costs a call in the main pass)
+    const fr = new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse))
     scene.traverseVisible(o2 => {
       const m = o2 as THREE.Mesh & {count?: number; isInstancedMesh?: boolean; isSkinnedMesh?: boolean}
       if (!(m.isMesh || (o2 as THREE.Points).isPoints) || !m.geometry) return
+      if (!o2.layers.test(cam.layers) || (o2.frustumCulled && !(m.isSkinnedMesh ? true : fr.intersectsObject(o2)))) return
       const g = m.geometry, per = (g.index ? g.index.count : g.attributes.position?.count ?? 0) / 3, inst = m.isInstancedMesh ? m.count ?? 1 : 1
       let par: THREE.Object3D | null = o2, path = ''
       for (let d = 0; par && d < 4; d++, par = par.parent) path = (par.name || par.type) + (path ? '/' + path : '')
       const key = `${path}|${g.type}|${Math.round(per)}`, r = rows.get(key) ?? {name: `${path} ${g.type} ${Math.round(per)}t${m.isInstancedMesh ? ' x' + inst : ''}`, tris: 0, n: 0, skinned: !!m.isSkinnedMesh}
       r.tris += per * inst; r.n++; rows.set(key, r)
     })
-    return [...rows.values()].sort((a, b) => byCalls ? b.n - a.n : b.tris - a.tris).slice(0, 40).map(r => ({...r, tris: Math.round(r.tris)}))
+    return [...rows.values()].sort((a, b) => byCalls ? b.n - a.n : b.tris - a.tris).slice(0, byCalls ? 400 : 40).map(r => ({...r, tris: Math.round(r.tris)}))
   }
-  return {render, resize, viewYaw, project, captionAt, setAge, setClock, setBoards: urls => bills?.show(urls), stats, profile, dispose}
+  return {render, resize, viewYaw, project, captionAt, setAge, setGone, setClock, setBoards: (urls, crest) => bills?.show(urls, crest), setStickers: (list, wing) => { faces = list; faceWing = wing ?? null; faceT = 1 }, shirt: () => shirtDrawn, stickerFaces: () => stickerIx.map(i => (pickups[i]!.item.userData.face as string | null | undefined) ?? null), bills: () => bills?.probe() ?? null, street: () => hoodDress ? {shutter: hoodDress.shut, bodies: lifeDress?.bodies() ?? {}} : null, stats, profile, dispose}
 }

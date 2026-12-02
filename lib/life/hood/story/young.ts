@@ -7,6 +7,7 @@
  * Authored fiction only: no club, no date, no score. Words in `arc-words.ts`.
  */
 import type {Approach, Effect, Mission, StoryStep} from './types'
+import {withRoad} from './heist'
 
 const talk = (who: Extract<StoryStep, {do: 'talk'}>['who'], say: string): StoryStep => ({do: 'talk', who, say})
 const get = (at: Extract<StoryStep, {do: 'collect'}>['at'], item: Extract<StoryStep, {do: 'collect'}>['item'], n = 1): StoryStep => ({do: 'collect', at, item, n})
@@ -14,7 +15,7 @@ const go = (at: Extract<StoryStep, {do: 'reach'}>['at']): StoryStep => ({do: 're
 const a = (id: string, steps: StoryStep[], effects: Effect[], needs?: Approach['needs']): Approach => ({id, steps, effects, ...(needs ? {needs} : {})})
 const young = {stage: 'young', kind: 'main', template: null, episode: null} as const
 
-export const YOUNG: Mission[] = [
+export const YOUNG: Mission[] = ([
   /* 1 — your own seat, paid with your own wages */
   {
     ...young, id: 'own-seat', age: 19, giver: 'kiosk', place: 'kiosk', day: 'any',
@@ -47,9 +48,9 @@ export const YOUNG: Mission[] = [
       a('his-door', [go('corner'), talk('mate', 'story.s.the-drift.door')], [{bond: 'mate', n: 1}, {rep: 1}]),
       a('ask-around', [talk('neighbour', 'story.s.the-drift.neighbour'), talk('kiosk', 'story.s.the-drift.kiosk')], [{bond: 'neighbour', n: 1}]),
     ],
-    complication: {choices: [{id: 'let-it-be', effects: [{flag: 'story:mate', v: 'drifted'}]}, {id: 'remind-him', effects: [{flag: 'story:mate', v: 'reminded'}, {bond: 'mate', n: 1}]}]},
+    complication: {choices: [{id: 'let-it-be', effects: [{flag: 'story:mate', v: 'drifted'}, {flag: 'story:mate-drifted'}]}, {id: 'remind-him', effects: [{flag: 'story:mate', v: 'reminded'}, {bond: 'mate', n: 1}]}]},
     converge: talk('mate', 'story.s.the-drift.mate'),
-    aftermath: [{flag: 'story:mate-drifted'}],
+    aftermath: [{bond: 'neighbour', n: 1}],
   },
   /* 4a–4d — the second fork: what you give your twenties to; all four reach the same night */
   {
@@ -66,7 +67,7 @@ export const YOUNG: Mission[] = [
   {
     ...young, id: 'the-coach', age: 23, giver: 'kiosk', place: 'corner', day: 'matchday', template: 'away-day', fork: 'young-route',
     approaches: [
-      a('the-list', [get('kiosk', 'paper'), talk('mate', 'story.s.the-coach.mate')], [{bond: 'mate', n: 1}]),
+      a('the-list', [go('corner')], [{bond: 'mate', n: 1}]),
       a('the-tin', [get('home', 'tin'), talk('kiosk', 'story.s.the-coach.kiosk')], [{bond: 'kiosk', n: 1}]),
       a('the-driver', [talk('neighbour', 'story.s.the-coach.neighbour')], [{bond: 'neighbour', n: 1}]),
     ],
@@ -77,7 +78,7 @@ export const YOUNG: Mission[] = [
   {
     ...young, id: 'the-vote', age: 23, giver: 'neighbour', place: 'school', day: 'any', fork: 'young-route',
     approaches: [
-      a('count-hands', [go('school'), talk('mate', 'story.s.the-vote.mate')], [{bond: 'mate', n: 1}]),
+      a('count-hands', [go('school')], [{bond: 'mate', n: 1}]),
       a('the-leaflet', [get('kiosk', 'paper', 2), get('home', 'glue')], [{rep: 1}]),
       a('the-speech', [talk('neighbour', 'story.s.the-vote.neighbour')], [{bond: 'neighbour', n: 1}, {rep: 1}]),
     ],
@@ -144,7 +145,7 @@ export const YOUNG: Mission[] = [
     converge: talk('dad', 'story.s.the-news.dad'),
     aftermath: [{flag: 'story:expecting'}, {flag: 'story:young-done'}],
   },
-]
+] satisfies Mission[]).map(withRoad) // every big night has its road (heist.ts)
 
 export const YOUNG_SPINE: readonly (readonly string[])[] = [
   ['own-seat'], ['away-abroad'], ['the-drift'], ['their-banner', 'the-coach', 'the-vote', 'the-far-job'], ['the-promise'], ['the-calendar'], ['the-new-gate'], ['the-news'],

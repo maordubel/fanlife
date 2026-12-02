@@ -11,6 +11,7 @@
  * `arc-words.ts`. Sources per mission: `docs/life/LIFE-FULL-ARC-2026-11-24.md`.
  */
 import type {Approach, Effect, Mission, StoryStep} from './types'
+import {withRoad} from './heist'
 
 const talk = (who: Extract<StoryStep, {do: 'talk'}>['who'], say: string): StoryStep => ({do: 'talk', who, say})
 const get = (at: Extract<StoryStep, {do: 'collect'}>['at'], item: Extract<StoryStep, {do: 'collect'}>['item'], n = 1): StoryStep => ({do: 'collect', at, item, n})
@@ -18,7 +19,7 @@ const go = (at: Extract<StoryStep, {do: 'reach'}>['at']): StoryStep => ({do: 're
 const a = (id: string, steps: StoryStep[], effects: Effect[], needs?: Approach['needs']): Approach => ({id, steps, effects, ...(needs ? {needs} : {})})
 const teen = {stage: 'teen', kind: 'main', template: null, episode: null} as const
 
-export const TEEN: Mission[] = [
+export const TEEN: Mission[] = ([
   /* 1 — the older lot at the wall */
   {
     ...teen, id: 'the-wall', age: 13, giver: 'mate', place: 'corner', day: 'any',
@@ -87,7 +88,7 @@ export const TEEN: Mission[] = [
       a('work-it', [get('kiosk', 'bag', 3), get('corner', 'bottle', 2)], [{money: 4}, {bond: 'kiosk', n: 1}]),
       a('dads-overtime', [talk('dad', 'story.s.too-dear.dad')], [{money: 4}, {bond: 'dad', n: 1}, {flag: 'story:dad-paid'}]),
       a('the-pot', [talk('mate', 'story.s.too-dear.mate')], [{money: 4}, {flag: 'story:owe:crew'}]),
-      a('sell-the-album', [talk('kiosk', 'story.s.too-dear.album')], [{money: 6}, {flag: 'story:sold-album'}], {has: ['story:done:missing-square']}),
+      a('sell-the-album', [talk('kiosk', 'story.s.too-dear.album')], [{money: 6}, {flag: 'story:sold-album'}, {drop: 'album'}], {has: ['story:done:missing-square']}),
     ],
     complication: {choices: [{id: 'take-it', effects: [{flag: 'story:owe:group'}, {bond: 'mate', n: 1}]}, {id: 'radio', effects: [{flag: 'story:final', v: 'radio'}, {rep: 1}]}]},
     converge: go('ground'),
@@ -98,7 +99,7 @@ export const TEEN: Mission[] = [
     ...teen, id: 'the-end', age: 16, giver: 'mate', place: 'pitch', day: 'matchday', template: 'tifo-carry', fork: 'teen-route',
     approaches: [
       a('carry', [get('kiosk', 'roll', 2), go('pitch')], [{rep: 2}]),
-      a('paint-night', [get('home', 'paint'), get('school', 'cloth')], [{bond: 'mate', n: 1}]),
+      a('paint-night', [get('home', 'paint'), go('pitch')], [{bond: 'mate', n: 1}]),
       a('lookout', [go('corner'), talk('mate', 'story.s.the-end.mate')], [{rep: 1}]),
       // (he has lifted his card with the whole end, on three: display.ts)
       a('count-them-in', [go('pitch')], [{rep: 2}, {bond: 'mate', n: 1}], {has: ['display:clean']}),
@@ -122,7 +123,7 @@ export const TEEN: Mission[] = [
     ...teen, id: 'the-room', age: 16, giver: 'neighbour', place: 'school', day: 'any', fork: 'teen-route',
     approaches: [
       a('the-meeting', [go('school'), talk('neighbour', 'story.s.the-room.neighbour')], [{bond: 'neighbour', n: 1}]),
-      a('the-fanzine', [get('kiosk', 'paper'), get('home', 'scissors'), get('home', 'glue')], [{rep: 1}]),
+      a('the-fanzine', [get('kiosk', 'paper'), get('home', 'scissors'), go('kiosk')], [{rep: 1}]),
       a('the-letter', [get('home', 'paper'), go('kiosk')], [{flag: 'story:wrote-letter'}]),
     ],
     complication: {choices: [{id: 'speak', effects: [{rep: 2}]}, {id: 'listen', effects: [{bond: 'neighbour', n: 1}]}]},
@@ -168,7 +169,7 @@ export const TEEN: Mission[] = [
       {id: 'silence', effects: [{bond: 'dad', n: 1}]},
     ]},
     converge: talk('dad', 'story.s.the-only-bus.dad'),
-    aftermath: [{flag: 'story:first-duty'}, {keep: 'late-slip'}],
+    aftermath: [{keep: 'late-slip'}],
   },
   /* 9 — the friend on the steps with nothing in his hands */
   {
@@ -178,11 +179,11 @@ export const TEEN: Mission[] = [
       a('fetch-the-scarf', [get('home', 'scarf'), go('ground')], [{bond: 'dad', n: 1}]),
       a('ask-her', [talk('neighbour', 'story.s.the-steps.neighbour'), go('ground')], [{bond: 'neighbour', n: 1}]),
     ],
-    complication: {choices: [{id: 'give', effects: [{flag: 'story:scarf', v: 'given'}, {bond: 'mate', n: 3}]}, {id: 'keep', effects: [{flag: 'story:scarf', v: 'kept'}]}]},
+    complication: {choices: [{id: 'give', effects: [{flag: 'story:scarf', v: 'given'}, {drop: 'scarf'}, {bond: 'mate', n: 3}]}, {id: 'keep', effects: [{flag: 'story:scarf', v: 'kept'}]}]},
     converge: talk('mate', 'story.s.the-steps.after'),
     aftermath: [{flag: 'story:teen-done'}, {rep: 1}],
   },
-]
+] satisfies Mission[]).map(withRoad) // every big night has its road (heist.ts)
 
 /** the spine of the teens; the slot of four is the route fork */
 export const TEEN_SPINE: readonly (readonly string[])[] = [
@@ -191,6 +192,10 @@ export const TEEN_SPINE: readonly (readonly string[])[] = [
 
 const side = {stage: 'teen', kind: 'side', template: null, episode: null, complication: null, day: 'any'} as const
 export const TEEN_SIDES: Mission[] = [
+  // the gang's three (the owner's screenplay, season 2): the one first at the gate, the one who remembers every result, the one who holds the group after a loss
+  {...side, id: 'gang-gate', age: 13, giver: 'mate', place: 'corner', approaches: [a('run-with-him', [go('corner'), go('ground')], [{rep: 1}, {flag: 'story:gang', v: 'gate'}]), a('hold-the-place', [get('home', 'scarf'), go('ground')], [{bond: 'mate', n: 1}, {flag: 'story:gang', v: 'gate'}])], converge: talk('mate', 'story.s.gang-gate.after'), aftermath: []},
+  {...side, id: 'gang-results', age: 14, giver: 'mate', place: 'school', approaches: [a('test-him', [go('school'), talk('mate', 'story.s.gang-results.test')], [{rep: 1}, {flag: 'story:gang', v: 'results'}]), a('the-notebook', [get('kiosk', 'paper'), go('school')], [{bond: 'mate', n: 1}, {flag: 'story:gang', v: 'results'}])], converge: talk('mate', 'story.s.gang-results.after'), aftermath: []},
+  {...side, id: 'gang-after-loss', age: 15, giver: 'mate', place: 'corner', approaches: [a('the-joke', [talk('mate', 'story.s.gang-after-loss.joke')], [{bond: 'mate', n: 1}, {flag: 'story:gang', v: 'joker'}]), a('chips-for-all', [get('kiosk', 'sandwich', 2), go('corner')], [{rep: 1}, {flag: 'story:gang', v: 'joker'}])], converge: talk('mate', 'story.s.gang-after-loss.after'), aftermath: []},
   {...side, id: 'grounded', age: 15, giver: 'dad', place: 'home', needs: {has: ['story:done:first-away']}, approaches: [a('the-window', [get('home', 'shoes'), go('corner')], [{rep: 1}, {flag: 'story:out-the-window'}]), a('under-the-pillow', [get('kiosk', 'battery'), go('home')], [{bond: 'dad', n: 1}])], converge: talk('dad', 'story.s.grounded.dad'), aftermath: [{flag: 'story:was-grounded'}]},
   {...side, id: 'shirt-swap', age: 16, giver: 'kiosk', place: 'kiosk', approaches: [a('swap', [get('home', 'bag'), talk('kiosk', 'story.s.shirt-swap.kiosk')], [{bond: 'kiosk', n: 1}]), a('buy', [talk('kiosk', 'story.s.shirt-swap.kiosk')], [{money: -3}], {money: 3})], converge: talk('kiosk', 'story.s.shirt-swap.after'), aftermath: [{keep: 'second-shirt'}]},
 ]

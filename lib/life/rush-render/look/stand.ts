@@ -18,7 +18,10 @@ export type StandCtx = {
   /** registers a material as floor people stand on */ floor: (m: THREE.MeshStandardMaterial) => THREE.MeshStandardMaterial
   banned: (hex: string) => boolean
 }
-export type StandDress = {/** the crowd breathes: called every frame; `roar` 0..1 is a goal going in */ update(t: number, roar?: number): void; people: number}
+export type StandDress = {/** the crowd breathes: called every frame; `roar` 0..1 is a goal going in; `eyeZ` where the lens stands */ update(t: number, roar?: number, eyeZ?: number): void; people: number}
+/** how far out in the street the lens may be and still see into the ground (the gate, the tunnel): past it the ground's
+ *  own front hides every one of its people, and they were drawn all the same (73k triangles, twice with the mirror) */
+export const STAND_SEEN = 30
 
 const SKIN = ['#f1c9a5', '#d9a47a', '#b9805a', '#8a5a3c']
 
@@ -106,7 +109,7 @@ export function dressStand(c: StandCtx): StandDress {
   // the crowd is alive in the shader: everybody sways a little in his own time, and at a goal everybody is in the air
   // in his own time (a phase from where he stands, so a man's trunk, legs and head go up together)
   const live = {uT: {value: 0}, uRoar: {value: 0}}
-  for (const m of [body, leg, head]) { m.frustumCulled = false
+  for (const m of [body, leg, head]) { m.frustumCulled = false; m.userData.noMirror = true
     const mat = m.material as THREE.MeshStandardMaterial
     mat.onBeforeCompile = sh => { sh.uniforms.uT = live.uT; sh.uniforms.uRoar = live.uRoar
       sh.vertexShader = 'uniform float uT;\nuniform float uRoar;\n' + sh.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
@@ -119,5 +122,9 @@ export function dressStand(c: StandCtx): StandDress {
     mat.customProgramCacheKey = () => 'lg-stand-crowd'
     scene.add(m) }
   void near
-  return {people: n, update(t: number, roar = 0) { live.uT.value = t; live.uRoar.value = roar }}
+  let seen = true
+  return {people: n, update(t: number, roar = 0, eyeZ?: number) { live.uT.value = t; live.uRoar.value = roar
+    // layers, never `visible`: off the camera's layer while the ground's front stands between the lens and them
+    const now = eyeZ === undefined || eyeZ < p.wallZ + STAND_SEEN
+    if (now !== seen) { seen = now; for (const m of [body, leg, head]) m.layers.mask = now ? 1 : 2 } }}
 }

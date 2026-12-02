@@ -21,9 +21,14 @@ import {hoodLevel} from '../../level'
 import type {PersonId} from '../../types'
 import {applyEffect, beatsAfter, complicationTalk, finishStory, newPlay, openingBeat, stepDone, storyLevel, storyTalk, syncOffers, walkToTalk, wantsComplication, type Beat, type StoryLevel, type StoryPlay} from '../play'
 import {nextMissions} from '../director'
+import {timeline} from '../../liveMatch'
+import {endsInside} from '../job'
+import {missionById} from '../index'
 import {storyWord} from '../words'
 import {feelStart, feelStep, feelFinish, feelAfterCards, feelEffect, type FeelState, type FeelNote} from './session'
-import {carefulInput, searchInput} from '../challenge/run'
+import {carefulInput, searchInput, playDone} from '../challenge/run'
+import {glassBot, glassHold, glassLeave, glassPick, glassPress, glassStart, glassStep, type Glass, type GlassEvent} from '../../playGlass'
+import {shirtEye} from '../../shirtEye'
 
 /** how long a person takes to read a line, tap on, pick a choice, read a card (screen-seconds; the street is paused) */
 const CARD: Record<string, number> = {chapter: 4, aftermath: 5, watch: 6, 'stage-end': 5, recap: 6, paper: 5}
@@ -73,6 +78,8 @@ function readTalk(s: TalkScript, pick: (n: number, keys: string[]) => number): {
   return {effects, lines, seconds}
 }
 
+/** seconds between two things the player does in the stand (the card on three, the song, the camera) */
+const STAND_SKILL = 25
 export type PlaythroughOpts = {club: HoodClub; nights?: Record<string, ArchiveRef>; seed?: number; seconds?: number; feel?: boolean; born?: number | null; name?: string; pick?: 'first' | 'random'; /** stop as soon as this is true of the story (e.g. childhood done) */ until?: (play: StoryPlay) => boolean; /** a careless player: runs everywhere, ignores watchers and knocks (the slips still end every mission) */ careless?: boolean}
 
 export function playthrough(o: PlaythroughOpts): FeelReport {
@@ -113,6 +120,9 @@ export function playthrough(o: PlaythroughOpts): FeelReport {
   const firstControl = now()
 
   let target: PersonId | null = null, saidAt = -9, unstick = 0, last = {x: run.sim.x, z: run.sim.z}, frames = 0
+  // a PLAY way's glass: the same machine the game puts up, played by the test's thumb in the street itself
+  let glass: Glass | null = null
+  const glassEv = (ev: GlassEvent[]) => { for (const e of ev) { beat('challenge', `play.${glass?.skill ?? ''}.${e.k}`); if (e.k === 'end' && fs?.ch) { playDone(fs.ch, e.result!); glass = null } } }
   const cards = (list: Beat[]) => { for (const b of list) { screen += READ.card[b.k] ?? 4; beat('card', `${b.k}:${'mission' in b ? b.mission : 'next' in b ? b.next : b.stage}`) } }
 
   // a talk the feel layer opened itself (the cold open, the next offer at the high): he reads it where he stands
@@ -146,11 +156,23 @@ export function playthrough(o: PlaythroughOpts): FeelReport {
     } else input = fs && !o.careless ? carefulInput(fs.ch, run, botInput(run.level, run.sim)) : searchInput(run, botInput(run.level, run.sim))
     if (frames % 120 === 0) { const moved = Math.hypot(run.sim.x - last.x, run.sim.z - last.z); last = {x: run.sim.x, z: run.sim.z}; if (moved < 0.3) unstick = 120 }
     if (unstick > 0) { unstick--; input = {...IDLE, x: Math.sin(seed + frames / 400), z: 0.6} }
+    if (glass && !fs?.ch) glass = null
+    if (glass) {
+      const g: Glass = glass, b = glassBot(g, !!o.careless)
+      if (g.skill !== 'pace') { input = IDLE; unstick = 0 }
+      else if (b.walk === 'stop') input = {...input, x: 0, z: 0, sprint: false}
+      else input = {...input, sprint: b.walk === 'run'}
+      if (b.pick !== null) { const r = glassPick(g, b.pick); glass = r.g; glassEv(r.ev) }
+      else if (b.press) { const r = glassPress(g); glass = r.g; glassEv(r.ev) }
+      if (glass) glass = glassHold(glass, b.hold)
+    }
     const x0 = run.sim.x, z0 = run.sim.z
     const ev = stepHood(run, input)
     sim += STEP
     const d = Math.hypot(run.sim.x - x0, run.sim.z - z0); walked += d; sinceBeat += d; if (at.cur) at.cur.walked += d
-    if (fs) { const n = feelStep(fs, {run, sl, play, ev}); play = n.play; for (const x of n.notes) { notes.push(x); beat(x.k, x.what) } if (n.talk) openTalk(n.talk) }
+    if (fs) { const n = feelStep(fs, {run, sl, play, ev}); play = n.play; for (const x of n.notes) { notes.push(x); beat(x.k, x.what) } if (n.talk) openTalk(n.talk)
+      if (n.ask && fs.ch) { const ps = play.state; glass = glassStart(n.ask, {from: run.level.hood!.people.find(q => q.id === n.ask!.who), eye: shirtEye({things: o.club.things, born: o.born ?? null, age: ps.age, week: ps.week, flags: {}}), bonds: ps.bonds, money: ps.money}); beat('challenge', `play.${n.ask.skill}.open`); if (glass.result) glassEv([{k: 'end', result: glass.result}]) }
+      if (glass) { const r = glassStep(glass, STEP, {x: run.sim.x, z: run.sim.z, sprinting: run.sim.sprinting, places: run.level.hood!.places, crossings: run.level.crossings}); glass = r.g; glassEv(r.ev) } }
     for (const e of ev) {
       if (e.k === 'say' && !play.plan && e.who === target && run.sim.t - saidAt > 0.5) {
         saidAt = run.sim.t
@@ -161,7 +183,14 @@ export function playthrough(o: PlaythroughOpts): FeelReport {
       } else if (e.k === 'step' && play.plan) { play = stepDone(play); if (at.cur) at.cur.steps++; if (firstStep < 0) firstStep = now(); beat('step', `${play.plan}#${e.next}`) }
       else if (e.k === 'pickup') beat('pickup', e.kind)
       else if (e.k === 'job' && e.state === 'done' && play.plan) {
+        // a matchday chapter that ends at the barrier is kick-off: the bot lives the match through, on the match's own clock, and
+        // every goal, half-time and full time is a beat. Between them the stand's own skills (the card, the song, the camera) are
+        // what the player does; the bot counts one every STAND_SKILL seconds (modelled, not played).
+        { const mid = play.plan!.split('/')[0]!, mm = missionById(mid), row = nights[mid]
+          if (mm && row?.match && endsInside(run.level, mm)) { let t = 0
+            for (const e of timeline(row).events) { for (; t + STAND_SKILL < e.t; t += STAND_SKILL) { sim += STAND_SKILL; beat('challenge', 'match:skill') } sim += e.t - t; t = e.t; beat('challenge', `match:${e.kind}`) } } }
         let pre = play
+        if (fs && glass) { if (fs.ch) playDone(fs.ch, glassLeave(glass)); glass = null }
         if (fs) { const n = feelFinish(fs, {run, sl, play}); pre = n.play; for (const x of n.notes) { notes.push(x); beat(x.k, x.what) } if (at.cur) at.cur.slip = n.slip }
         const fin = finishStory(run, sl, pre)
         const m = fin.mission

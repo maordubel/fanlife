@@ -9,6 +9,7 @@
  *   · the week walks to matchday (day 6) and starts again; a chapter moves the life on to its own age.
  * It never reads a club: the club arrives later, as a cast, a skin and (through `night.ts`) an archive night.
  */
+import {isMonday, nightEffects} from './heist'
 import {LIFE_MISSIONS, LIFE_SPINE, routeOf, standingFor} from './stages'
 import {MATCHDAY, STAGES, type Approach, type Cond, type Effect, type Mission, type Offer, type StageId, type StoryEvent, type StoryState} from './types'
 
@@ -32,8 +33,9 @@ export function holds(state: StoryState, c: Cond | undefined): boolean {
 
 /** how many slots of the spine are behind him */
 export function chapter(state: StoryState): number {
-  let i = 0
-  while (i < SPINE.length && SPINE[i]!.some(id => state.done.includes(id))) i++
+  // one past the last slot lived: a slot written later between two he has already lived is never put back in front of him (saves)
+  let i = SPINE.length
+  while (i > 0 && !SPINE[i - 1]!.some(id => state.done.includes(id))) i--
   return i
 }
 
@@ -71,7 +73,9 @@ export function nextMissions(state: StoryState): Offer[] {
   // the week's work of the stage he is living (a boy's papers round, a young man's shift)
   // (the one done least often first, so the week is never the same chore twice in a row)
   const standing = main.length ? [] : rotate(standingFor(state.age), state).map(m => offer(state, m, 'standing'))
-  return [...main, ...sides, ...standing].filter(o => o.approaches.length > 0)
+  // the Monday after a big night comes first: the one he gave up for it is waiting (heist.ts)
+  const monday = sides.filter(o => isMonday(o.mission)), rest = sides.filter(o => !isMonday(o.mission))
+  return [...monday, ...main, ...rest, ...standing].filter(o => o.approaches.length > 0)
 }
 
 /** he said yes to a person and picked a way: the mission is open, nothing else is offered until it ends */
@@ -81,6 +85,15 @@ export function accept(state: StoryState, missionId: string, approachId: string)
   if (!o) throw new Error(`STORY_NOT_OFFERED: ${missionId}`)
   if (!o.approaches.some(a => a.id === approachId)) throw new Error(`STORY_APPROACH: ${missionId}.${approachId}`)
   return {...state, open: {id: missionId, approach: approachId}}
+}
+
+/** the way a quiet chapter is let go: nothing walked, nothing lost (`skip`) */
+export const SKIP = 'skip'
+/** a quiet chapter, let go: it lands as lived (its aftermath, the life moves on) with no way's effects and no answer asked */
+export function skip(state: StoryState, missionId: string): {state: StoryState; events: StoryEvent[]} {
+  const m = BY_ID.get(missionId)
+  if (!m?.quiet || state.open || !nextMissions(state).some(o => o.mission.id === missionId)) throw new Error(`STORY_NOT_QUIET: ${missionId}`)
+  return resolve({...state, open: {id: missionId, approach: SKIP}})
 }
 
 /** he changed his mind before the end: the mission closes with nothing changed and is offered again */
@@ -103,6 +116,8 @@ function apply(state: StoryState, effects: readonly Effect[], events: StoryEvent
     else if ('bond' in e) s.bonds[e.bond] = (s.bonds[e.bond] ?? 0) + e.n
     else if ('money' in e) s.money = Math.max(0, s.money + e.money)
     else if ('rep' in e) s.rep = s.rep + e.rep
+    else if ('drop' in e) s.keeps = s.keeps.filter(k => k !== e.drop)
+    else if (e.ifFlag && s.flags[e.ifFlag[0]] !== e.ifFlag[1]) continue
     else if (!s.keeps.includes(e.keep)) { s.keeps.push(e.keep); events.push({k: 'kept', id: e.keep}) }
   }
   return s
@@ -137,12 +152,14 @@ export function endDay(state: StoryState): {state: StoryState; events: StoryEven
 export function resolve(state: StoryState, choice?: string): {state: StoryState; events: StoryEvent[]} {
   if (!state.open) throw new Error('STORY_NOTHING_OPEN')
   const m = BY_ID.get(state.open.id)!
-  const how = m.approaches.find(a => a.id === state.open!.approach) ?? m.approaches[0]!
+  const skipped = !!m.quiet && state.open.approach === SKIP
+  const how = skipped ? {id: SKIP, steps: [], effects: []} : m.approaches.find(a => a.id === state.open!.approach) ?? m.approaches[0]!
   const events: StoryEvent[] = []
-  const picked = m.complication ? m.complication.choices.find(c => c.id === choice) ?? m.complication.choices[0]! : null
+  const picked = skipped ? null : m.complication ? m.complication.choices.find(c => c.id === choice) ?? m.complication.choices[0]! : null
   let s = apply({...state, open: null}, how.effects, events)
   if (picked) s = apply(s, picked.effects, events)
-  s = apply(s, m.aftermath, events)
+  // a big night lands the night he prepared for (heist.ts): the version, and how he knew it
+  s = apply(s, [...m.aftermath, ...nightEffects(s, m.id)], events)
   s.flags[`story:how:${m.id}`] = how.id
   if (picked) s.flags[`story:met:${m.id}`] = picked.id
   // the route he leans into follows the last fork's lean (a lean, not a lock)
@@ -156,7 +173,8 @@ export function resolve(state: StoryState, choice?: string): {state: StoryState;
     if (next && next.age > s.age) { events.push({k: 'bridge', from: s.age, to: next.age}); s = {...s, age: next.age} }
     if (!next || stageOf(next.age) !== m.stage) events.push({k: 'stage-end', stage: m.stage})
   }
-  return {state: tomorrow(s, events), events}
+  // the week of a big night is lived at the kitchen table's pace: a prep does not move the day on
+  return {state: m.prep ? s : tomorrow(s, events), events}
 }
 
 /** the steps of the open mission as he must do them: the approach's own, then the one every approach ends on */

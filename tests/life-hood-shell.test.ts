@@ -14,6 +14,7 @@ import {districtModel, hudTarget, routeTo, jobPlaces, metresTo, placeNear, ringP
 import {clearSave, parseSave, readSave, readSettings, restore, saveKey, snapshot, writeSave, writeSettings, type Store} from '@/lib/life/hood/save'
 import {hoodWord, type HoodKey} from '@/lib/life/hood/words'
 import {isYellowHex} from '@/lib/isYellow'
+import {yellowBanned} from '@/lib/brand/yellowBan'
 import {bannedColour} from '@/lib/life/rush-render/colour'
 
 async function clubOf(id: string): Promise<HoodClub> {
@@ -87,11 +88,18 @@ describe('shell · the flow', () => {
 
 describe('shell · the colours', {timeout: 60_000}, () => {
   it('the lime is not yellow', () => { expect(isYellowHex(LIME)).toBe(false); expect(isYellowHex(CREAM)).toBe(false); expect(isYellowHex(NAVY)).toBe(false) })
-  for (const id of CORE_CLUB_IDS) it(`${id}: the brand accent and the in-game accent are allowed, not yellow, and readable on the navy`, async () => {
+  for (const id of CORE_CLUB_IDS) it(`${id}: the brand accent and the in-game accent are allowed, readable on the navy, and not yellow where yellow is banned`, async () => {
     const {skin} = await clubOf(id)
-    const b = brandAccent(skin), a = accentFor(skin)
-    for (const c of [b, a.accent]) { expect(isYellowHex(c), c).toBe(false); expect(bannedColour(c, skin), c).toBe(false); expect(contrast(c, NAVY), c).toBeGreaterThanOrEqual(3) }
+    const b = brandAccent(skin, id), a = accentFor(skin, id)
+    for (const c of [b, a.accent]) { if (yellowBanned(id)) expect(isYellowHex(c), c).toBe(false); expect(bannedColour(c, skin), c).toBe(false); expect(contrast(c, NAVY), c).toBeGreaterThanOrEqual(3) }
     expect(contrast(a.on, a.accent)).toBeGreaterThanOrEqual(3)
+  })
+  it('a yellow club colour is the accent for any club but Hapoel Tel Aviv (rule yellow-hapoel-only)', () => {
+    const skin = {p: '#f2c500', s: '#111111', policy: [], rivals: []}
+    expect(accentFor(skin, 'aek-athens').accent).toBe('#f2c500')
+    expect(accentFor(skin, null).accent).toBe('#f2c500')
+    expect(accentFor(skin, 'hapoel-tel-aviv').accent).not.toBe('#f2c500')
+    expect(isYellowHex(accentFor(skin, 'hapoel-tel-aviv').accent)).toBe(false)
   })
 })
 

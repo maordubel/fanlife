@@ -1,0 +1,5 @@
+{
+ "note": "THE ALBUM's next page (owner, 01.12.2026): every club shows the page that opens next, with its date and how many stickers it adds, so collectors see the album keeps growing. Change a date here and the album says it; a club with no entry uses the default.",
+ "default": {"opens": "2026-12-15", "stickers": 6},
+ "clubs": {}
+}

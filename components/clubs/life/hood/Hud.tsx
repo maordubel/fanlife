@@ -3,6 +3,7 @@
 import type {MutableRefObject, PointerEvent as RPE} from 'react'
 import {Icon} from './Icons'
 import type {FeelHud} from '@/lib/life/hood/story/feel/session'
+import {Spin} from './Spin'
 import css from './hood.module.css'
 
 type W = (k: string, extra?: Record<string, string>) => string
@@ -17,7 +18,7 @@ export type HudProps = {
   /** the objective is the notebook's door */ onNotebook?: () => void
   /** the album's page of the season he is living: how many of its men he has (the hunt, said on the glass) */ album?: {season: string; n: number; all: number; whole: boolean} | null; onAlbum?: () => void
   stickAt: {x: number; y: number; dx: number; dy: number} | null
-  onMap: () => void; onPause: () => void; onBag: () => void; onCam: () => void; onTalk: () => void; onSprint: (on: boolean) => void
+  onMap: () => void; onPause: () => void; onBag: () => void; onCam: () => void; onTalk: () => void; /** the kitchen table, while a big night is ahead (TableCard) */ onTable?: () => void; onSprint: (on: boolean) => void
   stick: {down: (e: RPE<HTMLDivElement>) => void; move: (e: RPE<HTMLDivElement>) => void; up: (e: RPE<HTMLDivElement>) => void}
   /** the feel pass: the open mission's clock and its reason, the promises, the watcher, carrying, a find's warmth */
   feel?: FeelHud | null
@@ -25,6 +26,8 @@ export type HudProps = {
   voice?: {id: number; text: string} | null
   /** how much the club is his, 0–100 (never popped, only shown) */
   heart?: number
+  /** a mission is opening: the loading mark sits in the objective pill (accept.ts) */
+  opening?: boolean
 }
 
 const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`
@@ -38,6 +41,7 @@ export function Hud(p: HudProps) {
         <svg className={css.lgRing} viewBox="0 0 100 100" aria-hidden="true"><circle className={css.lgRingBg} cx="50" cy="50" r={RING_R} /><circle ref={refs.ring} className={css.lgRingFg} cx="50" cy="50" r={RING_R} strokeDasharray={RING_LEN} strokeDashoffset={RING_LEN} /></svg>
       </button>
       <div className={css.lgGlass + ' ' + css.lgObj} aria-live="polite" data-free={p.free} data-life="hood-job">
+        {p.opening && <Spin w={w} size="sm" />}
         {p.onNotebook ? <button type="button" className={css.lgObjBtn} onClick={p.onNotebook} aria-label={w('hood.note.open')} data-life="hood-notebook-door"><small>{p.kicker}</small><b>{p.objective}</b></button> : <><small>{p.kicker}</small><b>{p.objective}</b></>}
         <span><i ref={refs.arrow} className={css.lgArrow} aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l8 19-8-5-8 5z" /></svg></i><bdi ref={refs.dist} /></span>
       </div>
@@ -60,6 +64,7 @@ export function Hud(p: HudProps) {
       <div className={css.lgTopRight}>
         <button type="button" className={css.lgGlass + ' ' + css.lgIconBtn} aria-label={w('hood.hud.pause')} onClick={p.onPause}><Icon n="pause" /></button>
         <button type="button" className={css.lgGlass + ' ' + css.lgIconBtn} aria-label={w('hood.hud.bag')} onClick={p.onBag}><Icon n="bag" /></button>
+        {p.onTable && <button type="button" className={css.lgGlass + ' ' + css.lgIconBtn} aria-label={w('story.heist.table.hud')} data-life="hood-table-btn" onClick={p.onTable}><Icon n="ticket" /></button>}
       </div>
       {p.place && <div className={css.lgPlaceToast} key={p.place} data-life="hood-place"><div className={css.lgGlass}><small>{w('hood.hud.you')}</small><b>{p.place}</b></div></div>}
       {p.banner && <div className={css.lgBanner} key={p.banner.id} role="status" data-kind={p.banner.kind}><div><b>{p.banner.title}</b>{p.banner.sub && <span>{p.banner.sub}</span>}</div></div>}

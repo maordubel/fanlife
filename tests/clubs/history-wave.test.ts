@@ -2,7 +2,11 @@ import {describe,it,expect} from 'vitest'
 import {mergeHistorical} from '@/lib/clubs/history-wave'
 import {loadClubBase} from '@/lib/clubs/resolver'
 import {buildEntries} from '@/lib/clubs/entities'
-import petah from '@/club-packs/hapoel-petah-tikva/wave-history-2026-10-18.json'
+import petahWave from '@/club-packs/hapoel-petah-tikva/wave-history-2026-10-18.json'
+
+// The wave is a data file, read as data by the type-check (scripts/typecheck.mjs); the rows this test reads, typed here.
+type WaveRow={id:string;value:Record<string,unknown>&{name?:string;season?:string}}
+const petah=petahWave as {matches:WaveRow[];archive:WaveRow[]}
 
 const source={id:'s',title:'Season record',url:'https://example.org/season',publisher:'Museum',access:'available',checkedAt:'2026-10-18'}
 const fact=(id:string,on:string,name:string,extra={})=>({id,status:'approved',confidence:2,sources:['s'],researchedAt:'2026-10-18',approvedAt:'2026-10-18',approvedBy:'owner: test',notes:'',value:{on,name,...extra}})

@@ -47,7 +47,7 @@
 @keyframes lgBarTop { from { transform: translateY(-101%); } }
 @keyframes lgBarBot { from { transform: translateY(101%); } }
 @keyframes lgBlink { 50% { opacity: .25; } }
-@keyframes lgPulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--lg-accent) 60%, transparent); } 100% { box-shadow: 0 0 0 14px transparent; } }
+@keyframes lgPulseRing { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--lg-accent) 60%, transparent); } 100% { box-shadow: 0 0 0 14px transparent; } }
 .lgIn { animation: lgRise .6s var(--lg-ease) both; animation-delay: calc(var(--i, 0) * 80ms + 120ms); }
 .lgFadeIn { animation: lgFade .5s both; }
 
@@ -77,7 +77,7 @@
 /* ───── boot ───── */
 .lgBoot { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: 18px; background: var(--lg-navy); z-index: 9; transition: opacity .6s; }
 .lgBoot img { inline-size: min(60vw, 260px); block-size: auto; animation: lgFade .8s both; }
-.lgBoot p { font-family: var(--lg-head); letter-spacing: .2em; font-size: .75rem; text-transform: uppercase; color: var(--lg-cream-dim); animation: lgBlink 1.4s infinite; }
+.lgBoot p { display: flex; align-items: center; gap: 10px; font-family: var(--lg-head); letter-spacing: .2em; font-size: .75rem; text-transform: uppercase; color: var(--lg-cream-dim); animation: lgBlink 1.4s infinite; }
 
 /* ───── title ───── */
 .lgTitle { justify-content: flex-end; gap: 0; padding-block-start: calc(70px + var(--lg-safe-t)); }
@@ -140,8 +140,8 @@
 .lgCardStats div { flex: 1; padding: 10px 12px; border-radius: 12px; background: var(--lg-navy-2); display: grid; gap: 2px; }
 .lgCardStats small { font-size: .6875rem; letter-spacing: .14em; text-transform: uppercase; color: var(--lg-cream-dim); }
 .lgCardStats b { font-family: var(--lg-head); font-size: 1.5rem; letter-spacing: .04em; }
-.lgTick { inline-size: 44px; block-size: 44px; border-radius: 50%; background: var(--lg-accent); color: var(--lg-on-accent); display: grid; place-items: center; }
-.lgTick svg { inline-size: 22px; block-size: 22px; }
+.lgJobTick { inline-size: 44px; block-size: 44px; border-radius: 50%; background: var(--lg-accent); color: var(--lg-on-accent); display: grid; place-items: center; }
+.lgJobTick svg { inline-size: 22px; block-size: 22px; }
 
 /* ───── district map ───── */
 .lgMapPage { gap: 12px; }
@@ -262,7 +262,7 @@
 .lgPad[data-kind='sprint'] { inset-inline-end: 0; inset-block-end: 0; inline-size: 88px; block-size: 88px; border-color: var(--lg-accent); }
 .lgPad[data-kind='sprint'][data-on='true'] { background: var(--lg-accent); color: var(--lg-on-accent); }
 .lgPad[data-kind='talk'] { inset-inline-end: 84px; inset-block-end: 70px; inline-size: 64px; block-size: 64px; }
-.lgPad[data-kind='talk'][data-hot='true'] { background: var(--lg-accent); color: var(--lg-on-accent); border-color: transparent; animation: lgPulse 1.1s infinite; }
+.lgPad[data-kind='talk'][data-hot='true'] { background: var(--lg-accent); color: var(--lg-on-accent); border-color: transparent; animation: lgPulseRing 1.1s infinite; }
 .lgPad[data-kind='cam'] { inset-inline-end: 2px; inset-block-end: 100px; inline-size: 44px; block-size: 44px; }
 .lgPad[data-kind='cam'] svg { inline-size: 20px; block-size: 20px; }
 .lgPad[data-kind='cam'][aria-pressed='true'] { border-color: var(--lg-accent); }
@@ -346,7 +346,7 @@
 .lgBtn[data-primary='true']:hover { background-color: var(--lg-brand); filter: brightness(1.06); }
 .lgH1 { text-shadow: 0 2px 20px color-mix(in srgb, var(--life-scene-black) 35%, transparent); }
 .lgKicker { font-weight: 700; }
-.lgSlot, .lgInfo, .lgRow, .lgHelpCol, .lgCard { box-shadow: inset 0 1px 0 color-mix(in srgb, var(--lg-cream) 10%, transparent), 0 12px 28px -16px color-mix(in srgb, var(--life-scene-black) 70%, transparent); }
+.lgSlot, .lgInfo, .lgRow, .lgHelpCol, .lgCard, .lgStickerCard { box-shadow: inset 0 1px 0 color-mix(in srgb, var(--lg-cream) 10%, transparent), 0 12px 28px -16px color-mix(in srgb, var(--life-scene-black) 70%, transparent); }
 .lgScreen { animation: lgFade .35s both, lgRise .45s var(--lg-ease) both; }
 
 /* coach mark: shown once, dismissible, clear of the stick */
@@ -525,8 +525,6 @@
 /* the door: what a club's LIFE address shows while the game's own code arrives (HoodDoor.tsx) */
 .lgDoor { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; align-content: center; gap: 22px; background: var(--life-scene-black); }
 .lgDoor img { inline-size: min(56vw, 240px); block-size: auto; animation: lgFade .6s both; }
-.lgDoor span { inline-size: 120px; block-size: 3px; border-radius: 3px; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--life-scene-skin) 80%, transparent), transparent); background-size: 200% 100%; animation: lgDoorRun 1.1s linear infinite; }
-@keyframes lgDoorRun { from { background-position: 200% 0; } to { background-position: -200% 0; } }
 
 /* ───── the club's own things (28.11.2026): the crest beside its name, the edition's mark beside "A FAN LIFE game",
    the season's shirt in the bag, THE ALBUM's stickers found in the street ───── */
@@ -542,11 +540,15 @@
 .lgCardsLink:hover { border-color: var(--lg-accent); }
 .lgCardsNone { font-size: .875rem; line-height: 1.4; color: var(--lg-cream-dim); }
 .lgCardsRow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 8px; }
-.lgCard { display: grid; gap: 3px; justify-items: center; text-align: center; }
-.lgCard img, .lgCard > span { inline-size: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 8px; border: 2px solid var(--lg-cream); background: var(--lg-navy-3); box-shadow: 0 6px 14px -8px color-mix(in srgb, var(--life-scene-black) 80%, transparent); }
-.lgCard img[data-kit='true'] { object-fit: contain; padding: 6px; }
-.lgCard b { font-size: .6875rem; line-height: 1.15; font-weight: 600; }
-.lgCard small { font-family: var(--lg-head); letter-spacing: .08em; font-size: .625rem; color: var(--lg-cream-dim); }
+.lgStickerCard { display: grid; gap: 3px; justify-items: center; text-align: center; }
+.lgStickerCard img, .lgStickerCard > span { inline-size: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 8px; border: 2px solid var(--lg-cream); background: var(--lg-navy-3); box-shadow: 0 6px 14px -8px color-mix(in srgb, var(--life-scene-black) 80%, transparent); }
+.lgStickerCard img[data-kit='true'] { object-fit: contain; padding: 6px; }
+/* THE ALBUM's own sticker face (LifeSticker → StickerFace): its shape, its print, its own edge (look round, 1.12.2026) */
+.lgStickerCard[data-face='album'] > span { aspect-ratio: 5 / 7; border: 0; background: transparent; border-radius: 0; box-shadow: none; }
+.lgFoundCard:has([data-life='sticker-face']) { aspect-ratio: 5 / 7; border: 0; background: transparent; overflow: visible; }
+.lgAlbumFace[data-face='album'] { aspect-ratio: 5 / 7; overflow: visible; }
+.lgStickerCard b { font-size: .6875rem; line-height: 1.15; font-weight: 600; }
+.lgStickerCard small { font-family: var(--lg-head); letter-spacing: .08em; font-size: .625rem; color: var(--lg-cream-dim); }
 /* a sticker found: the card turns up out of the street and settles beside its name */
 .lgFound { position: absolute; inset-block-start: calc(128px + var(--lg-safe-t)); inset-inline: 0; margin-inline: auto; inline-size: max-content; max-inline-size: calc(100% - 28px); display: flex; align-items: center; gap: 12px; padding-block: 10px; padding-inline: 10px 16px; border-radius: 18px; border: 1px solid var(--lg-line); background: var(--lg-glass-solid); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); animation: lgFoundIn .5s var(--lg-ease) both, lgFoundOut .5s var(--lg-ease) 3.6s both; pointer-events: none; }
 .lgFoundCard { flex: none; inline-size: 58px; aspect-ratio: 3 / 4; border-radius: 7px; border: 2px solid var(--lg-cream); overflow: hidden; background: var(--lg-navy-3); transform: rotate(-5deg); animation: lgFoundFlip .7s var(--lg-ease) both; box-shadow: 0 10px 20px -10px color-mix(in srgb, var(--life-scene-black) 90%, transparent); }
@@ -587,7 +589,8 @@
 /* ───────── film moments (lib/life/hood/film.ts): the frame closed, the real shirt or the recorded night on the glass, one line ───────── */
 .lgFilm { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
 .lgBars[data-film='true'] i { block-size: 11vh; }
-.lgFilmLine { position: absolute; inset-inline: 0; inset-block-end: calc(11vh + 18px + var(--lg-safe-b)); margin: 0 auto; inline-size: min(100% - 40px, 34rem); text-align: center; font-size: 1.125rem; line-height: 1.3; font-style: italic; color: var(--lg-cream); text-shadow: 0 2px 14px color-mix(in srgb, var(--life-scene-black) 90%, transparent), 0 0 2px var(--life-scene-black); animation: lgFilmLine .7s var(--lg-ease) .25s both; }
+/* the line is read in one second on a phone (owner's rule: at least 54px on a 1440 frame): big, upright, cream on a soft dark band */
+.lgFilmLine { position: absolute; inset-inline: 0; inset-block-end: calc(11vh + 14px + var(--lg-safe-b)); margin: 0 auto; inline-size: fit-content; max-inline-size: min(100% - 24px, 44rem); padding-block: .18em .24em; padding-inline: .6em; border-radius: .35em; text-align: center; font-family: var(--lg-head); font-weight: 700; font-size: clamp(1.5rem, 3.75vw, 3.375rem); line-height: 1.12; letter-spacing: .01em; text-wrap: balance; color: var(--lg-cream); background: color-mix(in srgb, var(--life-scene-black) 58%, transparent); box-shadow: 0 0 28px 10px color-mix(in srgb, var(--life-scene-black) 42%, transparent); text-shadow: 0 1px 2px var(--life-scene-black); animation: lgFilmLine .7s var(--lg-ease) .25s both; }
 .lgFilmSkip { pointer-events: auto; position: absolute; inset-block-start: calc(10px + var(--lg-safe-t)); inset-inline-end: 12px; min-block-size: 44px; min-inline-size: 64px; padding-inline: 14px; border-radius: 22px; border: 1px solid var(--lg-line); background: var(--lg-glass); color: var(--lg-cream-dim); font-family: var(--lg-head); letter-spacing: .14em; text-transform: uppercase; font-size: .75rem; z-index: 3; }
 .lgFilmShirt { position: absolute; inset: 11vh 0; display: grid; place-content: center; justify-items: center; gap: 10px; background: radial-gradient(ellipse at 50% 45%, color-mix(in srgb, var(--lg-navy) 55%, transparent), color-mix(in srgb, var(--life-scene-black) 88%, transparent)); animation: lgFade .5s both; }
 .lgFilmShirt > img { position: relative; inline-size: min(64vw, 44vh, 22rem); aspect-ratio: 1; object-fit: contain; filter: drop-shadow(0 26px 30px color-mix(in srgb, var(--life-scene-black) 75%, transparent)); animation: lgFilmShirt 3.4s var(--lg-ease) both; transform-origin: 50% 8%; }
@@ -604,7 +607,7 @@
 @keyframes lgFilmLine { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @keyframes lgFilmShirt { 0% { opacity: 0; transform: translateY(26px) scale(.86) rotate(-3deg); } 22% { opacity: 1; transform: translateY(0) scale(1) rotate(1.4deg); } 60% { transform: rotate(-.8deg); } 100% { opacity: 1; transform: scale(1.05) rotate(0); } }
 @keyframes lgFilmGlow { from { opacity: 0; transform: scale(.6); } 40% { opacity: 1; } to { opacity: .7; transform: scale(1.15); } }
-@media (min-width: 900px) { .lgFilmLine { font-size: 1.375rem; } .lgFilmNight { inset-inline-start: 6vw; max-inline-size: 420px; } .lgFilmNight b { font-size: 1.75rem; } .lgFilmNight img { inline-size: 54px; block-size: 54px; } }
+@media (min-width: 900px) { .lgFilmNight { inset-inline-start: 6vw; max-inline-size: 420px; } .lgFilmNight b { font-size: 1.75rem; } .lgFilmNight img { inline-size: 54px; block-size: 54px; } }
 @media (prefers-reduced-motion: reduce) { .lgFilmShirt > img, .lgFilmGlow, .lgFilmLine, .lgFilmShirt p, .lgFilmNight { animation: none; } }
 
 /* ───────── the cupboard (lib/life/hood/cupboard.ts): a rail of real shirts, a shelf, the stubs ───────── */
@@ -864,3 +867,137 @@
 .lgEyePicks { inline-size: min(100%, 22rem); display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .lgEyePicks .lgBtn { padding-inline: 6px; }
 @media (min-width: 900px) { .lgEyeShirt { inline-size: 280px; } .lgEyePicks { inline-size: 30rem; } }
+
+/* the match's clock on the glass: the minute only, never a score */
+.lgMatchClock { position: absolute; inset-block-start: calc(64px + var(--lg-safe-t, 0px)); inset-inline-end: 12px; padding: 4px 10px; border-radius: 12px; font-family: var(--lg-head); font-size: 1rem; letter-spacing: .05em; font-variant-numeric: tabular-nums; pointer-events: none; }
+@media (min-width: 900px) { .lgMatchClock { inset-block-start: 24px; inset-inline-end: 24px; } }
+
+/* the goal's line: the title of the goal film, large, from the first shot to the last */
+.lgFilmGoal { position: absolute; inset-inline: 0; inset-block-start: calc(24vh + var(--lg-safe-t, 0px)); margin: 0 auto; inline-size: min(100% - 32px, 34rem); text-align: center; font-family: var(--lg-head); font-size: clamp(1.375rem, 6.4vw, 2rem); line-height: 1.15; letter-spacing: .02em; text-wrap: balance; color: var(--lg-cream); text-shadow: 0 2px 16px color-mix(in srgb, var(--life-scene-black) 90%, transparent), 0 0 2px var(--life-scene-black); pointer-events: none; }
+
+/* the shirt unfolds: three panes of the real season shirt, the lower two start folded up behind the first (kitWear.ts: the same SVG the body wears) */
+.lgFold { position: relative; display: grid; grid-template-rows: repeat(3, 1fr); inline-size: min(64vw, 44vh, 22rem); aspect-ratio: 1; perspective: 900px; filter: drop-shadow(0 26px 30px color-mix(in srgb, var(--life-scene-black) 75%, transparent)); animation: lgFilmShirt 3.4s var(--lg-ease) both; transform-origin: 50% 8%; }
+.lgFold > i { display: block; background-size: 100% 300%; background-repeat: no-repeat; backface-visibility: hidden; transform-origin: 50% 0; }
+.lgFold > i[data-pane='0'] { background-position: 50% 0; }
+.lgFold > i[data-pane='1'] { background-position: 50% 50%; transform: rotateX(-180deg); animation: lgUnfold .45s var(--lg-ease) .35s forwards; }
+.lgFold > i[data-pane='2'] { background-position: 50% 100%; transform: rotateX(-180deg); animation: lgUnfold .45s var(--lg-ease) .85s forwards; }
+@keyframes lgUnfold { to { transform: rotateX(0deg); } }
+/* the scarf unfurls: a strip in the club's two colours, drawn open from one end, the fringe swaying once */
+.lgUnfurl { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); inline-size: min(78vw, 26rem); block-size: 7rem; background: linear-gradient(to inline-end, var(--sc-a) 0 12%, var(--sc-b) 12% 18%, var(--sc-a) 18% 82%, var(--sc-b) 82% 88%, var(--sc-a) 88%); border-block-end: 6px dotted var(--sc-b); clip-path: inset(0 0 0 100%); animation: lgUnfurl 1.2s var(--lg-ease) .1s forwards, lgFilmShirt 3.4s var(--lg-ease) both; }
+.lgUnfurl > i { display: none; }
+@keyframes lgUnfurl { to { clip-path: inset(0); } }
+.lgFilmShirt[data-still='true'] .lgFold, .lgFilmShirt[data-still='true'] .lgUnfurl { animation: none; clip-path: none; }
+.lgFilmShirt[data-still='true'] .lgFold > i { animation: none; transform: none; }
+@media (prefers-reduced-motion: reduce) { .lgFold, .lgFold > i, .lgUnfurl { animation: none; clip-path: none; transform: none; } }
+
+/* the wardrobe: his own shirts, a grid that wraps (no sideways menu), the real season SVGs */
+.lgWard { display: grid; gap: 10px; }
+.lgWardGrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: 14px 10px; }
+.lgWardGrid li { display: grid; justify-items: center; align-content: start; gap: 4px; padding: 10px 6px; text-align: center; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--lg-cream) 18%, transparent); }
+.lgWardGrid li img { inline-size: 100%; max-inline-size: 7rem; aspect-ratio: 1; object-fit: contain; }
+.lgWardGrid li[data-worn='true'] { border-color: var(--lg-cream); background: color-mix(in srgb, var(--lg-cream) 10%, transparent); }
+.lgWardGrid li[data-lucky='true'] { outline: 2px solid var(--lg-cream); outline-offset: 2px; }
+.lgWardGrid li[data-missing='true'] img { opacity: .28; filter: grayscale(1); }
+.lgWardGrid li[data-boxed='true'] img { opacity: .5; }
+.lgWardGrid em { font-style: normal; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--lg-cream); }
+.lgWardBtn { min-block-size: 44px; inline-size: 100%; padding-inline: 8px; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--lg-cream) 40%, transparent); background: transparent; color: var(--lg-cream); font: inherit; font-size: .8125rem; }
+.lgWardBtn:disabled { opacity: .6; }
+.lgWard { grid-column: 1 / -1; }
+
+/* the loading mark: a ball's panel seam turning (Spin.tsx). Colour from the tokens, never the accent alone. */
+.lgSpin { display: inline-grid; place-items: center; inline-size: 44px; block-size: 44px; flex: none; color: var(--lg-cream, currentColor); }
+.lgSpin[data-size='sm'] { inline-size: 28px; block-size: 28px; }
+.lgSpin svg { inline-size: 36px; block-size: 36px; overflow: visible; }
+.lgSpin[data-size='sm'] svg { inline-size: 24px; block-size: 24px; }
+.lgSpinBall { fill: none; stroke: currentColor; stroke-width: 2; opacity: .55; }
+.lgSpinPanel { fill: currentColor; opacity: .85; }
+.lgSpinLine { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.lgSpinSeam { transform-origin: 50% 50%; transform-box: fill-box; animation: lgSpinTurn 1.4s linear infinite; }
+@keyframes lgSpinTurn { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .lgSpinSeam { animation: none; } }
+[data-reduced='true'] .lgSpinSeam { animation: none; }
+.lgObj .lgSpin { position: absolute; inset-inline-end: 8px; inset-block-start: 4px; }
+.lgDoor { color: var(--life-scene-cream); }
+
+/* the play glass (PlayGlass.tsx): a way that is played. On a phone ONE slim strip directly above his thumbs (one short line, the meter under it, the button to the side); at a desk a card at the side. The street stays behind it */
+.lgPlay { position: absolute; inset-inline: 10px; inset-block-end: calc(var(--lg-safe-b) + 226px); z-index: 6; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px 10px; padding-block: 8px; padding-inline: 12px; max-block-size: 96px; border-radius: 14px; border: 1px solid var(--lg-line); background: color-mix(in srgb, var(--life-scene-black) 58%, transparent); color: var(--lg-cream); }
+/* (three at the wall, the dial and the count are played on the skill bar: the strip sits just above it) */
+.lgPlay[data-skill='aim'], .lgPlay[data-skill='tune'], .lgPlay[data-skill='count'] { inset-block-end: calc(var(--lg-safe-b) + 272px); }
+.lgPlay[data-skill='trip'] { max-block-size: none; }
+.lgPlayHead { display: grid; gap: 2px; min-inline-size: 0; }
+.lgPlayHead b { display: none; font-size: .8125rem; letter-spacing: .08em; text-transform: uppercase; color: var(--lg-accent); }
+.lgPlayHead span { font-size: .9375rem; line-height: 1.25; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.lgPlayHead em { display: none; font-style: normal; font-size: .8125rem; opacity: .82; }
+.lgPlayActs { grid-column: 2; grid-row: 1 / span 2; display: flex; flex-direction: row; align-items: center; gap: 4px; }
+.lgPlayBtn { min-inline-size: 96px; touch-action: none; user-select: none; }
+.lgPlayBtn:disabled { opacity: .45; }
+.lgPlayLeave { padding-inline: 8px; border: 0; background: none; color: var(--lg-cream); font-size: .8125rem; text-decoration: underline; text-underline-offset: 3px; opacity: .82; }
+.lgPlayPicks { grid-column: 1 / -1; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; }
+.lgPlayPicks button { font-size: .8125rem; padding-inline: 6px; line-height: 1.2; }
+.lgPlayMeter { grid-column: 1; position: relative; block-size: 12px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--lg-cream) 30%, transparent); background: color-mix(in srgb, var(--life-scene-black) 50%, transparent); overflow: hidden; }
+/* the steady hand: the band is level, the mark is the sheet, the fill underneath is how long it has been level */
+.lgPlayMeter[data-kind='hold'] span { position: absolute; inset-block: 0; inset-inline-start: 32.5%; inline-size: 35%; background: color-mix(in srgb, var(--lg-cream) 18%, transparent); border-inline: 2px solid var(--lg-cream); }
+.lgPlayMeter[data-kind='hold'] i { position: absolute; inset-block: 1px; inset-inline-start: calc(50% + var(--m, 0) * 46% - 5px); inline-size: 10px; border-radius: 999px; background: var(--lg-cream); }
+.lgPlayMeter[data-kind='hold'] u { position: absolute; inset-block-end: 0; inset-inline-start: 0; block-size: 2px; inline-size: calc(var(--p, 0) * 100%); background: var(--lg-accent); }
+/* the walk: they are the post at the start, he is the mark; the further the mark, the wider the gap; the fill is the way walked */
+.lgPlayMeter[data-kind='pace'] span { position: absolute; inset-block: 1px; inset-inline-start: 3px; inline-size: 10px; border-radius: 999px; background: var(--lg-accent); }
+.lgPlayMeter[data-kind='pace'] i { position: absolute; inset-block: 1px; inset-inline-start: calc(16px + var(--m, 0) * (100% - 30px)); inline-size: 10px; border-radius: 999px; background: var(--lg-cream); }
+.lgPlayMeter[data-kind='pace'] u { position: absolute; inset-block-end: 0; inset-inline-start: 0; block-size: 2px; inline-size: calc(var(--p, 0) * 100%); background: color-mix(in srgb, var(--lg-cream) 60%, transparent); }
+.lgPlay[data-ok='false'] .lgPlayMeter { border-color: var(--lg-brand); }
+.lgPlay[data-ok='false'] .lgPlayMeter i { background: var(--lg-brand); }
+.lgPlay[data-state='cross'] .lgPlayBtn:not(:disabled) { border-color: var(--lg-accent); }
+@media (max-width: 359px) { .lgPlay { inset-inline: 6px; padding-inline: 8px; gap: 4px 6px; } .lgPlayBtn { min-inline-size: 84px; } .lgPlayHead span { font-size: .875rem; } }
+/* at a desk: a card at the side of the street, read top to bottom, the action last */
+@media (min-width: 900px) {
+  .lgPlay, .lgPlay[data-skill='aim'], .lgPlay[data-skill='tune'], .lgPlay[data-skill='count'] { inset-inline: auto 24px; inset-block: 96px auto; inline-size: 320px; max-block-size: none; grid-template-columns: minmax(0, 1fr); gap: 12px; padding-block: 16px; padding-inline: 18px; }
+  .lgPlayHead b { display: block; font-size: .875rem; } .lgPlayHead span { font-size: 1.0625rem; display: block; } .lgPlayHead em { display: block; }
+  .lgPlayMeter { block-size: 28px; } .lgPlayMeter[data-kind='hold'] i, .lgPlayMeter[data-kind='pace'] i, .lgPlayMeter[data-kind='pace'] span { inset-block: 5px; inline-size: 16px; }
+  .lgPlayActs { grid-column: 1; grid-row: auto; justify-content: space-between; } .lgPlayBtn { flex: 1; }
+  .lgPlayPicks { grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); } .lgPlayPicks button { font-size: 1rem; }
+}
+
+/* BRIDGES (film.ts): the glass of a transition. The bill on the wall a decade on, the radio dial that becomes the floodlight, the title (a year, an age, the town). */
+.lgBill, .lgDial { position: absolute; inset: 11vh 0; display: grid; place-content: center; background: radial-gradient(ellipse at 50% 45%, color-mix(in srgb, var(--lg-navy) 62%, transparent), color-mix(in srgb, var(--life-scene-black) 92%, transparent)); animation: lgFade .35s both; }
+.lgBill span { position: relative; display: grid; place-items: center; inline-size: min(56vw, 15rem); aspect-ratio: 3 / 4; background: color-mix(in srgb, var(--lg-cream) 82%, var(--lg-navy)); border: 6px solid var(--lg-cream); box-shadow: 0 22px 40px color-mix(in srgb, var(--life-scene-black) 80%, transparent); transform: rotate(-1.5deg); overflow: hidden; }
+.lgBill b { grid-area: 1 / 1; font-family: var(--lg-head); font-size: clamp(2.25rem, 13vw, 3.75rem); letter-spacing: .04em; color: color-mix(in srgb, var(--life-scene-black) 70%, transparent); }
+.lgBill b[data-new='true'] { display: grid; place-items: center; inline-size: 100%; block-size: 100%; background: var(--lg-cream); color: var(--life-scene-black); clip-path: inset(0 0 100% 0); animation: lgBillPaste .9s var(--lg-ease) .55s forwards; }
+.lgDial span { position: relative; display: block; inline-size: min(46vw, 12rem); aspect-ratio: 1; border-radius: 50%; border: 3px solid var(--lg-cream); background: radial-gradient(circle, color-mix(in srgb, var(--lg-cream) 26%, transparent) 0 18%, transparent 19% 100%), repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--lg-cream) 70%, transparent) 0 1deg, transparent 1deg 15deg); box-shadow: 0 0 60px color-mix(in srgb, var(--lg-cream) 30%, transparent); animation: lgDialGlow 1.2s var(--lg-ease) both; }
+.lgDial i { position: absolute; inset-block: 8% 50%; inset-inline-start: calc(50% - 2px); inline-size: 4px; border-radius: 2px; background: var(--lg-cream); transform-origin: 50% 100%; animation: lgDialTurn 1.1s var(--lg-ease) both; }
+.lgBridgeTitle { position: absolute; inset-inline: 0; inset-block-end: calc(11vh + 18px + var(--lg-safe-b)); margin: 0 auto; inline-size: min(100% - 40px, 34rem); text-align: center; font-family: var(--lg-head); letter-spacing: .16em; text-transform: uppercase; font-size: 1.0625rem; line-height: 1.3; color: var(--lg-cream); text-shadow: 0 2px 14px color-mix(in srgb, var(--life-scene-black) 90%, transparent), 0 0 2px var(--life-scene-black); animation: lgFilmLine .6s var(--lg-ease) .2s both; }
+@keyframes lgBillPaste { to { clip-path: inset(0); } }
+@keyframes lgDialTurn { from { transform: rotate(-70deg); } to { transform: rotate(48deg); } }
+@keyframes lgDialGlow { from { opacity: 0; transform: scale(.82); } 30% { opacity: 1; } to { opacity: 1; transform: scale(1.12); } }
+@media (min-width: 900px) { .lgBridgeTitle { font-size: 1.375rem; } }
+@media (prefers-reduced-motion: reduce) { .lgBill, .lgDial, .lgDial span, .lgDial i, .lgBridgeTitle { animation: none; } .lgBill b[data-new='true'] { animation: none; clip-path: inset(0); } }
+/* THE KITCHEN TABLE (TableCard.tsx): the table top, a sheet of paper on it, three lines in Dad's hand. On a phone a sheet
+   above the thumbs with the street behind; at a desk a card at the side */
+.lgTable { position: absolute; inset-inline: 10px; inset-block-end: calc(var(--lg-safe-b) + 96px); z-index: 7; display: grid; gap: 8px; padding: 12px; border-radius: 16px; border: 1px solid var(--lg-line);
+  background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--life-scene-black) 70%, var(--lg-accent) 12%) 0 38px, color-mix(in srgb, var(--life-scene-black) 78%, var(--lg-accent) 8%) 38px 40px); box-shadow: 0 10px 28px -10px color-mix(in srgb, var(--life-scene-black) 70%, transparent); }
+.lgTablePaper { transform: rotate(-1deg); background: var(--lg-cream); color: var(--life-scene-black); padding-block: 12px 10px; padding-inline: 16px; border-radius: 3px; box-shadow: 0 3px 0 color-mix(in srgb, var(--life-scene-black) 25%, transparent);
+  background-image: repeating-linear-gradient(to bottom, transparent 0 27px, color-mix(in srgb, var(--lg-accent) 22%, transparent) 27px 28px); }
+.lgTableKicker { margin: 0; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--lg-accent); }
+.lgTableList { margin: 6px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; counter-reset: q; }
+.lgTableList li { display: grid; gap: 4px; counter-increment: q; }
+.lgTableQ { font-family: var(--font-courier), ui-monospace, monospace; font-size: 1.0625rem; font-style: italic; }
+.lgTableQ::before { content: counter(q) '. '; }
+.lgTableList li[data-state='done'] .lgTableQ { text-decoration: line-through; text-decoration-color: var(--lg-accent); text-decoration-thickness: 2px; }
+.lgTableList em { font-family: var(--font-courier), ui-monospace, monospace; font-size: .875rem; color: var(--lg-accent); }
+.lgTableWays { display: flex; flex-wrap: wrap; gap: 6px; }
+.lgTableWays button { min-block-size: 44px; padding-inline: 12px; border-radius: 999px; border: 1.5px solid var(--life-scene-black); background: transparent; color: var(--life-scene-black); font-size: .875rem; }
+.lgTableWays button:focus-visible, .lgTableClose:focus-visible { outline: 2px solid var(--lg-accent); outline-offset: 2px; }
+.lgTableFoot { margin: 10px 0 0; font-size: .875rem; line-height: 1.3; }
+.lgTableClose { min-block-size: 44px; border-radius: 999px; border: 1px solid var(--lg-line); background: transparent; color: var(--lg-cream); }
+@media (min-width: 900px) { .lgTable { inset-inline: auto 24px; inset-block: 96px auto; inline-size: 340px; padding: 16px; } .lgTablePaper { padding-block: 16px 14px; padding-inline: 20px; } }
+@media (prefers-reduced-motion: reduce) { .lgTablePaper { transform: none; } }
+/* THE END CARD (EndCard.tsx): over everything, the question first and the picture under it on a phone; side by side at a desk */
+.lgEnd { position: fixed; inset: 0; z-index: 60; overflow-y: auto; background: var(--life-scene-black); color: var(--lg-cream); padding-block: calc(var(--lg-safe-t) + 20px) calc(var(--lg-safe-b) + 20px); padding-inline: 18px; }
+.lgEndBody { display: grid; gap: 18px; max-inline-size: 560px; margin-inline: auto; }
+.lgEndText { display: grid; gap: 10px; }
+.lgEndLine { margin: 0; font-size: 1.125rem; line-height: 1.4; }
+.lgEndNight { margin: 0; font-size: .875rem; color: var(--lg-cream-dim); }
+.lgEndActs { display: flex; flex-wrap: wrap; gap: 8px; }
+.lgEndBtn { min-block-size: 44px; padding-inline: 18px; border-radius: 999px; border: 1px solid var(--lg-line); background: transparent; color: var(--lg-cream); font-weight: 600; }
+.lgEndBtn[data-main='true'] { background: var(--lg-accent); border-color: var(--lg-accent); color: var(--lg-on-accent); }
+.lgEndBtn:focus-visible { outline: 2px solid var(--lg-cream); outline-offset: 2px; }
+.lgEndPic { display: block; inline-size: 100%; block-size: auto; max-block-size: 52vh; object-fit: contain; border-radius: 6px; }
+@media (min-width: 900px) { .lgEndBody { max-inline-size: 1040px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 40px; min-block-size: calc(100vh - 80px); } .lgEndPic { max-block-size: 80vh; } }

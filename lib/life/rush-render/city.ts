@@ -15,6 +15,8 @@ import * as THREE from 'three'
 import type {VoxelSkin} from '@/lib/life/universal/skin'
 import type {Level} from '@/lib/life/rush/level'
 import {signMarks} from './look/town'
+import {yellowBanned} from '@/lib/brand/yellowBan'
+import {LANTERN_HANG, LANTERN_PAPER, lanternColours, lanternGeometry} from './look/lanterns'
 
 export type Town = NonNullable<VoxelSkin['town']>
 
@@ -234,8 +236,9 @@ function bazaar(x: CityCtx, rnd: () => number, paint: Paint, std: Std, lit: Lit,
     }
   }
   // lanterns, rugs, copper plates
-  const lanternCols = ['#d2462e', '#2f7fb8', '#3c9a62', '#c9772e', '#8a3fa0'].map(c => paint(c, '#b9b1a3'))
-  const lantern = new THREE.InstancedMesh(keep(new THREE.SphereGeometry(0.2, 10, 8)), keep(new THREE.MeshBasicMaterial({toneMapped: false})), bays.length * 4)
+  // lit paper that keeps its hue (never yellow on Hapoel's street), hung on a cord close to the wall over the doors (look/lanterns.ts)
+  const lanternCols = lanternColours(LANTERN_PAPER.map(c => paint(c, '#b9b1a3')), night ? 2.2 : 1.1, x.clubId)
+  const lantern = new THREE.InstancedMesh(keep(lanternGeometry()), keep(new THREE.MeshBasicMaterial({vertexColors: true, toneMapped: false})), bays.length * 4)
   let li = 0
   const rugGeo = keep(new THREE.PlaneGeometry(1.3, 1.9))
   const rugs = [0, 1, 2].map(k => keep(new THREE.MeshStandardMaterial({side: THREE.DoubleSide, roughness: 0.95, map: keep(canvas(96, 140, (g, w, h) => {
@@ -244,7 +247,7 @@ function bazaar(x: CityCtx, rnd: () => number, paint: Paint, std: Std, lit: Lit,
     g.fillStyle = cc; for (let y = 30; y < h - 20; y += 26) { g.beginPath(); g.moveTo(w / 2, y - 10); g.lineTo(w / 2 + 18, y); g.lineTo(w / 2, y + 10); g.lineTo(w / 2 - 18, y); g.fill() }
   }))})))
   for (const b of bays) {
-    if (rnd() < 0.5) for (let k = 0; k < 4; k++) { m4c.makeTranslation(b.side * (level.walk - 0.9 - rnd() * 0.3), 2.35 - rnd() * 0.3, b.z - 1.2 + k * 0.8); lantern.setMatrixAt(li, m4c); lantern.setColorAt(li, C(lanternCols[(li + k) % lanternCols.length]!).multiplyScalar(night ? 2.2 : 1.1)); li++ }
+    if (rnd() < 0.5) for (let k = 0; k < 4; k++) { m4c.makeTranslation(b.side * (level.walk - LANTERN_HANG.out - rnd() * 0.06), LANTERN_HANG.y + rnd() * LANTERN_HANG.jitter, b.z - 1.2 + k * 0.8); lantern.setMatrixAt(li, m4c); lantern.setColorAt(li, C(lanternCols[(li + k) % lanternCols.length]!)); li++ }
     if (rnd() < 0.35) onWall(rugGeo, rugs[Math.floor(rnd() * 3)]!, b.side, 1.45, b.z + 1.4, 0.12)
   }
   lantern.count = li; scene.add(lantern)
@@ -304,12 +307,13 @@ function rides(x: CityCtx, parked: {side: number; z: number; kind: 'vespa' | 'sc
 /**
  * The club's cloth across the street, high and sparse: small pennants in its two colours and cream on a line, a string
  * of bulbs beside them at night. Never a national flag (owner: Israeli identity stays low-key; no flags in pictures),
- * never a rival's colour and never yellow. At dusk the look rig hangs its own lights and cloth (look/dusk.ts).
+ * never a rival's colour, and never yellow on Hapoel Tel Aviv's street (rule yellow-hapoel-only). At dusk the look rig hangs its own lights and cloth (look/dusk.ts).
  */
 function bunting(x: CityCtx, rnd: () => number, paint: Paint) {
   const {scene, keep, level, night} = x
   const yellowish = (h: string) => { const o = {h: 0, s: 0, l: 0}; C(h).getHSL(o, THREE.SRGBColorSpace); return o.s > 0.2 && o.h * 360 >= 36 && o.h * 360 <= 72 }
-  const cloth = [x.skin.p, x.skin.s].map(c => paint(c, '#c9c2b4')).filter(c => !yellowish(c))
+  const noYellow = yellowBanned(x.clubId)
+  const cloth = [x.skin.p, x.skin.s].map(c => paint(c, '#c9c2b4')).filter(c => !(noYellow && yellowish(c)))
   const cols = [...(cloth.length ? cloth : ['#c9c2b4']), '#efe9de']
   const tex = keep(canvas(64, 64, (g, w, h) => { g.fillStyle = '#ffffff'; g.beginPath(); g.moveTo(0, 0); g.lineTo(w / 2, h); g.lineTo(w, 0); g.fill() }))
   const geo = keep(new THREE.PlaneGeometry(0.36, 0.5))

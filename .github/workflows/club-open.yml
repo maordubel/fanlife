@@ -65,27 +65,10 @@ jobs:
           npm run -s rumble:prices -- validate
           npm run -s rumble:names
           node --require ./scripts/master/server-only.cjs --import tsx scripts/master/launch-defaults.ts
-      - name: LIFE stills in the club's own town (the chapter reel's four shots, scripts/life/capture-shots.mjs)
-        id: shots
-        if: steps.ask.outputs.ids != ''
-        run: |
-          missing=""
-          for id in ${{ steps.ask.outputs.ids }}; do for s in scarf ticket tunnel stand; do [ -f "public/life/town/shots/$id/$s.webp" ] || missing="$missing $id"; done; done
-          missing=$(echo $missing | tr ' ' '\n' | sort -u | paste -sd, -)
-          if [ -z "$missing" ]; then echo "Every still is on file."; exit 0; fi
-          npx playwright install --with-deps chromium
-          npm run build
-          (npx next start -p 3300 > "$RUNNER_TEMP/next.log" 2>&1 &)
-          for i in $(seq 1 60); do curl -fs -o /dev/null http://127.0.0.1:3300/life/voxel/skins && break; sleep 2; done
-          CHROMIUM="$(node -e "console.log(require('playwright').chromium.executablePath())")" node scripts/life/capture-shots.mjs http://127.0.0.1:3300 "$missing"
-          python3 -m pip install --quiet numpy scipy pillow
-          python3 -I scripts/life/shots-measure.py
-          # the measure pass re-encodes every club's stills; only the new clubs' files are part of this opening
-          git diff --name-only -- public/life/town/shots | xargs -r git checkout --
       - name: Check — types
         id: types
         if: steps.ask.outputs.ids != ''
-        run: NODE_OPTIONS=--max-old-space-size=6000 npx tsc --noEmit -p tsconfig.all.json
+        run: NODE_OPTIONS=--max-old-space-size=6000 npm run typecheck
       - name: Check — club tests and the compile
         id: tests
         if: steps.ask.outputs.ids != ''
@@ -93,8 +76,7 @@ jobs:
           # the whole suite, exactly as CI runs it: this run pushes to main itself, and a push by the workflow token starts no other workflow
           npm run repo:hygiene
           npm run assets:provenance
-          npm test -- --maxWorkers=2 --minWorkers=1 --exclude tests/clubs/universal-life.test.ts
-          npx vitest run tests/clubs/universal-life.test.ts --maxWorkers=1 --minWorkers=1
+          npm test -- --maxWorkers=2 --minWorkers=1
           npm run -s clubs:precompile
       - name: Check — every door of every club in a real browser (the CI route sweep, the new club included)
         id: routes
@@ -107,12 +89,12 @@ jobs:
       - name: Pull request — merged when every check passed, left open (and the desk told why) when one did not
         if: always() && steps.ask.outputs.ids != '' && steps.promote.outcome != 'skipped'
         env:
-          OK: ${{ steps.promote.outcome == 'success' && steps.lists.outcome == 'success' && steps.shots.outcome == 'success' && steps.types.outcome == 'success' && steps.tests.outcome == 'success' && steps.routes.outcome == 'success' }}
-          FAILED_AT: ${{ steps.promote.outcome != 'success' && 'promotion' || steps.lists.outcome != 'success' && 'generated lists (Rumble prices / names / launch defaults)' || steps.shots.outcome != 'success' && 'LIFE stills' || steps.types.outcome != 'success' && 'type check' || steps.tests.outcome != 'success' && 'test suite' || steps.routes.outcome != 'success' && 'route sweep' || '' }}
+          OK: ${{ steps.promote.outcome == 'success' && steps.lists.outcome == 'success' && steps.types.outcome == 'success' && steps.tests.outcome == 'success' && steps.routes.outcome == 'success' }}
+          FAILED_AT: ${{ steps.promote.outcome != 'success' && 'promotion' || steps.lists.outcome != 'success' && 'generated lists (Rumble prices / names / launch defaults)' || steps.types.outcome != 'success' && 'type check' || steps.tests.outcome != 'success' && 'test suite' || steps.routes.outcome != 'success' && 'route sweep' || '' }}
         run: |
           ids="${{ steps.ask.outputs.ids }}"
           report() { for id in $ids; do curl -sS --max-time 60 -o /dev/null -X POST -H "Authorization: Bearer $CRON_SECRET" -H 'Content-Type: application/json' -d "{\"clubId\":\"$id\",\"state\":\"$1\",\"pr\":${2:-null},\"reason\":\"$3\"}" "$URL/api/master/research/desk/promotion" || true; done; }
-          rm -rf content/compiled .next; find public/life/town/shots -name '*.png' -delete
+          rm -rf content/compiled .next
           if [ -z "$(git status --porcelain)" ]; then report failed null "the opening produced no change"; exit 1; fi
           branch="club-open/$(echo $ids | tr ' ' '-')-$(date -u +%Y%m%d%H%M)"
           git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

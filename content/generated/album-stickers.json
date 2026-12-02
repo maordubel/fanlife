@@ -1,5 +1,5 @@
 {
- "note": "THE ALBUM sticker photographs: every image is a Wikimedia Commons file under a free licence, from the person’s Wikidata item (P18) or his Commons category, club-era first; credits are gathered on the one Credits & sources page (/credits). Written by scripts/album/stickers.py.",
+ "note": "THE ALBUM sticker photographs: every image is a Wikimedia Commons file under a free licence, from the person’s Wikidata item (P18) or his Commons category, club-era first; credits are shown on the back of each sticker. Written by scripts/album/stickers.py.",
  "stickers": {
   "aek-athens:1": {
    "person_id": "pl_e70f0a00f1",
@@ -293,7 +293,8 @@
      ]
     ]
    },
-   "file": "/album/stickers/aek-athens/1.webp"
+   "file": "/album/stickers/aek-athens/1.webp",
+   "rev": "21867408a4"
   },
   "aek-athens:2": {
    "person_id": "pl_f2e3cf335c",
@@ -313,7 +314,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/aek-athens/2.webp"
+   "file": "/album/stickers/aek-athens/2.webp",
+   "rev": "9713499572"
   },
   "aek-athens:3": {
    "person_id": "pl_c02892598b",
@@ -333,7 +335,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/aek-athens/3.webp"
+   "file": "/album/stickers/aek-athens/3.webp",
+   "rev": "6f043ae80f"
   },
   "aek-athens:4": {
    "person_id": "pl_846cb33418",
@@ -353,7 +356,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/aek-athens/4.webp"
+   "file": "/album/stickers/aek-athens/4.webp",
+   "rev": "f55e867c9a"
   },
   "aek-athens:5": {
    "person_id": "pl_60051fe32e",
@@ -373,7 +377,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/aek-athens/5.webp"
+   "file": "/album/stickers/aek-athens/5.webp",
+   "rev": "8ec7edb15e"
   },
   "aek-athens:6": {
    "person_id": "pl_350c983656",
@@ -393,7 +398,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/aek-athens/6.webp"
+   "file": "/album/stickers/aek-athens/6.webp",
+   "rev": "ad89ba264b"
   },
   "aek-athens:7": {
    "person_id": "pl_23a6d0991c",
@@ -413,7 +419,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/aek-athens/7.webp"
+   "file": "/album/stickers/aek-athens/7.webp",
+   "rev": "1650883005"
   },
   "aek-athens:8": {
    "person_id": "pl_54c22f8785",
@@ -707,7 +714,8 @@
      ]
     ]
    },
-   "file": "/album/stickers/aek-athens/8.webp"
+   "file": "/album/stickers/aek-athens/8.webp",
+   "rev": "cc4cce1ff0"
   },
   "aek-athens:9": {
    "person_id": "pl_384adac983",
@@ -1001,7 +1009,8 @@
      ]
     ]
    },
-   "file": "/album/stickers/aek-athens/9.webp"
+   "file": "/album/stickers/aek-athens/9.webp",
+   "rev": "a6085cb7e9"
   },
   "aek-athens:10": {
    "person_id": "pl_a9a4443429",
@@ -1021,7 +1030,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/aek-athens/10.webp"
+   "file": "/album/stickers/aek-athens/10.webp",
+   "rev": "496b82af09"
   },
   "aek-athens:11": {
    "person_id": "pl_96ec6cc048",
@@ -1041,7 +1051,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/aek-athens/11.webp"
+   "file": "/album/stickers/aek-athens/11.webp",
+   "rev": "88e9323b67"
   },
   "aek-athens:12": {
    "person_id": "pl_7039570931",
@@ -1061,7 +1072,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/aek-athens/12.webp"
+   "file": "/album/stickers/aek-athens/12.webp",
+   "rev": "6393325b1c"
   },
   "aek-athens:13": {
    "person_id": "pl_97b7ba7aa1",
@@ -1081,7 +1093,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/aek-athens/13.webp"
+   "file": "/album/stickers/aek-athens/13.webp",
+   "rev": "40d7c6bb36"
   },
   "aek-athens:14": {
    "person_id": "pl_98d48b675c",
@@ -1101,7 +1114,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/aek-athens/14.webp"
+   "file": "/album/stickers/aek-athens/14.webp",
+   "rev": "37b2c0f043"
   },
   "aek-athens:15": {
    "person_id": "pl_dc836647ad",
@@ -1121,7 +1135,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/aek-athens/15.webp"
+   "file": "/album/stickers/aek-athens/15.webp",
+   "rev": "af68c49f9e"
   },
   "aek-athens:16": {
    "person_id": "pl_2f0b1773bb",
@@ -1141,7 +1156,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/aek-athens/16.webp"
+   "file": "/album/stickers/aek-athens/16.webp",
+   "rev": "40960c39d3"
   },
   "aek-athens:17": {
    "person_id": "pl_f6cb9e958f",
@@ -1161,7 +1177,8 @@
     "moustache": true,
     "measured": false
    },
-   "file": "/album/stickers/aek-athens/17.webp"
+   "file": "/album/stickers/aek-athens/17.webp",
+   "rev": "63cb5921c8"
   },
   "aek-athens:18": {
    "person_id": "pl_77bc0fd9c6",
@@ -1455,7 +1472,8 @@
      ]
     ]
    },
-   "file": "/album/stickers/aek-athens/18.webp"
+   "file": "/album/stickers/aek-athens/18.webp",
+   "rev": "0ee4fa45fc"
   },
   "aek-athens:19": {
    "person_id": "pl_58556d5d00",
@@ -1475,7 +1493,8 @@
     "moustache": true,
     "measured": false
    },
-   "file": "/album/stickers/aek-athens/19.webp"
+   "file": "/album/stickers/aek-athens/19.webp",
+   "rev": "c14c9b3c60"
   },
   "aek-athens:20": {
    "person_id": "pl_3711f0302b",
@@ -1495,7 +1514,8 @@
     "moustache": true,
     "measured": false
    },
-   "file": "/album/stickers/aek-athens/20.webp"
+   "file": "/album/stickers/aek-athens/20.webp",
+   "rev": "6eca0c251e"
   },
   "aek-athens:21": {
    "person_id": "pl_90f19259eb",
@@ -1793,7 +1813,8 @@
      ]
     ]
    },
-   "file": "/album/stickers/aek-athens/21.webp"
+   "file": "/album/stickers/aek-athens/21.webp",
+   "rev": "0d74232832"
   },
   "aek-athens:22": {
    "person_id": "pl_d223ea75f6",
@@ -1813,7 +1834,8 @@
     "moustache": true,
     "measured": false
    },
-   "file": "/album/stickers/aek-athens/22.webp"
+   "file": "/album/stickers/aek-athens/22.webp",
+   "rev": "069ca0df96"
   },
   "aek-athens:23": {
    "person_id": "pl_f9453fe8a0",
@@ -1833,7 +1855,8 @@
     "moustache": true,
     "measured": false
    },
-   "file": "/album/stickers/aek-athens/23.webp"
+   "file": "/album/stickers/aek-athens/23.webp",
+   "rev": "d9f5c3c6e2"
   },
   "aek-athens:24": {
    "person_id": "pl_cc155bb8d3",
@@ -1853,7 +1876,8 @@
     "moustache": true,
     "measured": false
    },
-   "file": "/album/stickers/aek-athens/24.webp"
+   "file": "/album/stickers/aek-athens/24.webp",
+   "rev": "757b007b73"
   },
   "aek-athens:25": {
    "person_id": "pl_0fd42f4d48",
@@ -1873,7 +1897,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/aek-athens/25.webp"
+   "file": "/album/stickers/aek-athens/25.webp",
+   "rev": "a80c239d66"
   },
   "aek-athens:26": {
    "person_id": "pl_c41722329f",
@@ -1897,7 +1922,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/aek-athens/26.webp"
+   "file": "/album/stickers/aek-athens/26.webp",
+   "rev": "22eb12ed93"
   },
   "aek-athens:27": {
    "person_id": "pl_f7544dce6a",
@@ -1921,7 +1947,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/aek-athens/27.webp"
+   "file": "/album/stickers/aek-athens/27.webp",
+   "rev": "1e47acc061"
   },
   "aek-athens:28": {
    "person_id": "pl_7f58983734",
@@ -1945,7 +1972,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/aek-athens/28.webp"
+   "file": "/album/stickers/aek-athens/28.webp",
+   "rev": "3edca88c75"
   },
   "aek-athens:29": {
    "person_id": "pl_1342acdb97",
@@ -1961,7 +1989,8 @@
     "image": "cards/fm2008274.png"
    },
    "traits": null,
-   "file": "/album/stickers/aek-athens/29.webp"
+   "file": "/album/stickers/aek-athens/29.webp",
+   "rev": "00048fd37c"
   },
   "aek-athens:30": {
    "person_id": "pl_e1aec092a7",
@@ -1981,7 +2010,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/aek-athens/30.webp"
+   "file": "/album/stickers/aek-athens/30.webp",
+   "rev": "af7e3e64ce"
   },
   "aek-athens:31": {
    "person_id": "pl_a8d67e5b53",
@@ -1997,7 +2027,8 @@
     "image": "cards/fm959955.png"
    },
    "traits": null,
-   "file": "/album/stickers/aek-athens/31.webp"
+   "file": "/album/stickers/aek-athens/31.webp",
+   "rev": "74a3135112"
   },
   "aek-athens:32": {
    "person_id": "pl_09265e24f0",
@@ -2017,7 +2048,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/aek-athens/32.webp"
+   "file": "/album/stickers/aek-athens/32.webp",
+   "rev": "2459ffdaec"
   },
   "aek-athens:33": {
    "person_id": "pl_33e4b255fb",
@@ -2033,7 +2065,8 @@
     "image": "cards/5155f0e04d47c72777702f73.jpg"
    },
    "traits": null,
-   "file": "/album/stickers/aek-athens/33.webp"
+   "file": "/album/stickers/aek-athens/33.webp",
+   "rev": "f011cab07b"
   },
   "aek-athens:34": {
    "person_id": "pl_3d13627546",
@@ -2049,7 +2082,8 @@
     "image": "cards/ebbf072203b7b72054720ecc.jpg"
    },
    "traits": null,
-   "file": "/album/stickers/aek-athens/34.webp"
+   "file": "/album/stickers/aek-athens/34.webp",
+   "rev": "4ea2beba07"
   },
   "aek-athens:35": {
    "person_id": "pl_82c93f221a",
@@ -2073,7 +2107,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/aek-athens/35.webp"
+   "file": "/album/stickers/aek-athens/35.webp",
+   "rev": "bb95446111"
   },
   "aek-athens:36": {
    "person_id": "pl_5754d5c6f3",
@@ -2089,7 +2124,8 @@
     "image": "cards/fm62096212.png"
    },
    "traits": null,
-   "file": "/album/stickers/aek-athens/36.webp"
+   "file": "/album/stickers/aek-athens/36.webp",
+   "rev": "fd24d6236b"
   },
   "al-ahly:1": {
    "person_id": "pl_650d684a5d",
@@ -2109,7 +2145,8 @@
     "via": "commons"
    },
    "traits": null,
-   "file": "/album/stickers/al-ahly/1.webp"
+   "file": "/album/stickers/al-ahly/1.webp",
+   "rev": "b0c355a6ba"
   },
   "al-ahly:2": {
    "person_id": "pl_db06f0f23a",
@@ -2129,7 +2166,8 @@
     "via": "commons"
    },
    "traits": null,
-   "file": "/album/stickers/al-ahly/2.webp"
+   "file": "/album/stickers/al-ahly/2.webp",
+   "rev": "92da23157e"
   },
   "al-ahly:3": {
    "person_id": "pl_981a482228",
@@ -2149,7 +2187,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/al-ahly/3.webp"
+   "file": "/album/stickers/al-ahly/3.webp",
+   "rev": "3df0ef13f4"
   },
   "al-ahly:4": {
    "person_id": "pl_f78ff10903",
@@ -2169,7 +2208,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/al-ahly/4.webp"
+   "file": "/album/stickers/al-ahly/4.webp",
+   "rev": "9095486580"
   },
   "al-ahly:5": {
    "person_id": "pl_f346e97958",
@@ -2463,7 +2503,8 @@
      ]
     ]
    },
-   "file": "/album/stickers/al-ahly/5.webp"
+   "file": "/album/stickers/al-ahly/5.webp",
+   "rev": "0bfeb0f47d"
   },
   "al-ahly:6": {
    "person_id": "pl_ddac5edd4c",
@@ -2483,7 +2524,8 @@
     "moustache": true,
     "measured": false
    },
-   "file": "/album/stickers/al-ahly/6.webp"
+   "file": "/album/stickers/al-ahly/6.webp",
+   "rev": "dc16c4925c"
   },
   "al-ahly:7": {
    "person_id": "pl_0a079b5187",
@@ -2503,7 +2545,8 @@
     "via": "commons"
    },
    "traits": null,
-   "file": "/album/stickers/al-ahly/7.webp"
+   "file": "/album/stickers/al-ahly/7.webp",
+   "rev": "7c68dbb99c"
   },
   "al-ahly:8": {
    "person_id": "pl_b3a7642ebb",
@@ -2523,7 +2566,8 @@
     "moustache": true,
     "measured": false
    },
-   "file": "/album/stickers/al-ahly/8.webp"
+   "file": "/album/stickers/al-ahly/8.webp",
+   "rev": "2a0b8a3779"
   },
   "al-ahly:9": {
    "person_id": "pl_ac9a5448c9",
@@ -2543,7 +2587,8 @@
     "moustache": true,
     "measured": false
    },
-   "file": "/album/stickers/al-ahly/9.webp"
+   "file": "/album/stickers/al-ahly/9.webp",
+   "rev": "5bc0d62288"
   },
   "al-ahly:10": {
    "person_id": "pl_4e256aaaa5",
@@ -2559,7 +2604,8 @@
     "image": "cards/258a6db60009a0392b9e0f36.jpg"
    },
    "traits": null,
-   "file": "/album/stickers/al-ahly/10.webp"
+   "file": "/album/stickers/al-ahly/10.webp",
+   "rev": "2d8ec76930"
   },
   "al-ahly:11": {
    "person_id": "pl_4538ec084a",
@@ -2579,7 +2625,8 @@
     "moustache": true,
     "measured": false
    },
-   "file": "/album/stickers/al-ahly/11.webp"
+   "file": "/album/stickers/al-ahly/11.webp",
+   "rev": "95b0af1e70"
   },
   "al-ahly:12": {
    "person_id": "pl_8e3b0c1788",
@@ -2599,7 +2646,8 @@
     "moustache": true,
     "measured": false
    },
-   "file": "/album/stickers/al-ahly/12.webp"
+   "file": "/album/stickers/al-ahly/12.webp",
+   "rev": "3e9738bcd7"
   },
   "al-ahly:13": {
    "person_id": "pl_3dbde887d3",
@@ -2623,7 +2671,8 @@
     "moustache": true,
     "measured": false
    },
-   "file": "/album/stickers/al-ahly/13.webp"
+   "file": "/album/stickers/al-ahly/13.webp",
+   "rev": "96684c722a"
   },
   "al-ahly:14": {
    "person_id": "pl_b4184b8a86",
@@ -2643,7 +2692,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/al-ahly/14.webp"
+   "file": "/album/stickers/al-ahly/14.webp",
+   "rev": "41f33fac4e"
   },
   "al-ahly:15": {
    "person_id": "pl_46f37e6db1",
@@ -2937,7 +2987,8 @@
      ]
     ]
    },
-   "file": "/album/stickers/al-ahly/15.webp"
+   "file": "/album/stickers/al-ahly/15.webp",
+   "rev": "1fbb763ba9"
   },
   "al-ahly:16": {
    "person_id": "pl_cfbfac2ca2",
@@ -2957,7 +3008,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/al-ahly/16.webp"
+   "file": "/album/stickers/al-ahly/16.webp",
+   "rev": "32e39972dc"
   },
   "al-ahly:17": {
    "person_id": "pl_422b153468",
@@ -2977,7 +3029,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/al-ahly/17.webp"
+   "file": "/album/stickers/al-ahly/17.webp",
+   "rev": "72659a05b8"
   },
   "al-ahly:18": {
    "person_id": "pl_3136df826d",
@@ -2997,7 +3050,8 @@
     "via": "commons"
    },
    "traits": null,
-   "file": "/album/stickers/al-ahly/18.webp"
+   "file": "/album/stickers/al-ahly/18.webp",
+   "rev": "f57657a166"
   },
   "al-ahly:19": {
    "person_id": "pl_2358fe80db",
@@ -3013,7 +3067,8 @@
     "image": "cards/fm5370033.png"
    },
    "traits": null,
-   "file": "/album/stickers/al-ahly/19.webp"
+   "file": "/album/stickers/al-ahly/19.webp",
+   "rev": "4643e40e81"
   },
   "al-ahly:20": {
    "person_id": "pl_f3b455103e",
@@ -3029,7 +3084,8 @@
     "image": "cards/fm5370054.png"
    },
    "traits": null,
-   "file": "/album/stickers/al-ahly/20.webp"
+   "file": "/album/stickers/al-ahly/20.webp",
+   "rev": "686b948489"
   },
   "al-ahly:21": {
    "person_id": "pl_f2649e06ce",
@@ -3049,7 +3105,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/al-ahly/21.webp"
+   "file": "/album/stickers/al-ahly/21.webp",
+   "rev": "bee207b336"
   },
   "al-ahly:22": {
    "person_id": "pl_3fa0a6c2aa",
@@ -3069,7 +3126,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/al-ahly/22.webp"
+   "file": "/album/stickers/al-ahly/22.webp",
+   "rev": "e9967a4600"
   },
   "al-ahly:23": {
    "person_id": "pl_9620b826ab",
@@ -3093,7 +3151,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/al-ahly/23.webp"
+   "file": "/album/stickers/al-ahly/23.webp",
+   "rev": "262531bf39"
   },
   "al-ahly:24": {
    "person_id": "pl_698cf1977a",
@@ -3117,7 +3176,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/al-ahly/24.webp"
+   "file": "/album/stickers/al-ahly/24.webp",
+   "rev": "c2dc257978"
   },
   "al-ahly:25": {
    "person_id": "pl_6cfcb73b0b",
@@ -3415,7 +3475,8 @@
      ]
     ]
    },
-   "file": "/album/stickers/al-ahly/25.webp"
+   "file": "/album/stickers/al-ahly/25.webp",
+   "rev": "e7b344178b"
   },
   "al-ahly:26": {
    "person_id": "pl_b4c12151ef",
@@ -3713,7 +3774,8 @@
      ]
     ]
    },
-   "file": "/album/stickers/al-ahly/26.webp"
+   "file": "/album/stickers/al-ahly/26.webp",
+   "rev": "fb318038bb"
   },
   "al-ahly:27": {
    "person_id": "pl_eb01dd34a1",
@@ -3729,7 +3791,8 @@
     "image": "cards/5ed065ea82d3572136089125.jpg"
    },
    "traits": null,
-   "file": "/album/stickers/al-ahly/27.webp"
+   "file": "/album/stickers/al-ahly/27.webp",
+   "rev": "edc218cd85"
   },
   "al-ahly:28": {
    "person_id": "pl_d72b74fc7b",
@@ -3745,7 +3808,8 @@
     "image": "cards/ae7582fc3ffeda5029efd39f.jpg"
    },
    "traits": null,
-   "file": "/album/stickers/al-ahly/28.webp"
+   "file": "/album/stickers/al-ahly/28.webp",
+   "rev": "29496dca64"
   },
   "al-ahly:29": {
    "person_id": "pl_c5f368a13b",
@@ -3761,7 +3825,8 @@
     "image": "cards/fm12002289.png"
    },
    "traits": null,
-   "file": "/album/stickers/al-ahly/29.webp"
+   "file": "/album/stickers/al-ahly/29.webp",
+   "rev": "1e60c60fb1"
   },
   "al-ahly:30": {
    "person_id": "pl_f8b93ab202",
@@ -3785,7 +3850,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/al-ahly/30.webp"
+   "file": "/album/stickers/al-ahly/30.webp",
+   "rev": "c0856b2fc9"
   },
   "al-ahly:31": {
    "person_id": "pl_90887b126f",
@@ -3801,7 +3867,8 @@
     "image": "cards/fm12035916.png"
    },
    "traits": null,
-   "file": "/album/stickers/al-ahly/31.webp"
+   "file": "/album/stickers/al-ahly/31.webp",
+   "rev": "a080fb396e"
   },
   "al-ahly:32": {
    "person_id": "pl_92321623ac",
@@ -3825,7 +3892,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/al-ahly/32.webp"
+   "file": "/album/stickers/al-ahly/32.webp",
+   "rev": "026cd59770"
   },
   "al-ahly:33": {
    "person_id": "pl_cb679228f7",
@@ -3841,7 +3909,8 @@
     "image": "cards/fm8626308.png"
    },
    "traits": null,
-   "file": "/album/stickers/al-ahly/33.webp"
+   "file": "/album/stickers/al-ahly/33.webp",
+   "rev": "b723924f0f"
   },
   "al-ahly:34": {
    "person_id": "pl_a9c9e7a42e",
@@ -3865,7 +3934,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/al-ahly/34.webp"
+   "file": "/album/stickers/al-ahly/34.webp",
+   "rev": "69a8589131"
   },
   "al-ahly:35": {
    "person_id": "pl_5cdb8bb65b",
@@ -3881,7 +3951,8 @@
     "image": "cards/fm215684.png"
    },
    "traits": null,
-   "file": "/album/stickers/al-ahly/35.webp"
+   "file": "/album/stickers/al-ahly/35.webp",
+   "rev": "6f7ee452c2"
   },
   "al-ahly:36": {
    "person_id": "pl_938a6be4b0",
@@ -3897,7 +3968,8 @@
     "image": "cards/75c11d2556c260973de953be.jpg"
    },
    "traits": null,
-   "file": "/album/stickers/al-ahly/36.webp"
+   "file": "/album/stickers/al-ahly/36.webp",
+   "rev": "ac086c0b43"
   },
   "atalanta:1": {
    "person_id": "pl_f6126618d3",
@@ -4191,7 +4263,8 @@
      ]
     ]
    },
-   "file": "/album/stickers/atalanta/1.webp"
+   "file": "/album/stickers/atalanta/1.webp",
+   "rev": "e6768fec55"
   },
   "atalanta:2": {
    "person_id": "pl_399258deca",
@@ -4485,7 +4558,8 @@
      ]
     ]
    },
-   "file": "/album/stickers/atalanta/2.webp"
+   "file": "/album/stickers/atalanta/2.webp",
+   "rev": "eb8756ddb0"
   },
   "atalanta:3": {
    "person_id": "pl_8ea42b3c32",
@@ -4779,7 +4853,8 @@
      ]
     ]
    },
-   "file": "/album/stickers/atalanta/3.webp"
+   "file": "/album/stickers/atalanta/3.webp",
+   "rev": "4d50b7bbca"
   },
   "atalanta:4": {
    "person_id": "pl_c42387bbe7",
@@ -4799,7 +4874,8 @@
     "moustache": true,
     "measured": false
    },
-   "file": "/album/stickers/atalanta/4.webp"
+   "file": "/album/stickers/atalanta/4.webp",
+   "rev": "7f060381f2"
   },
   "atalanta:5": {
    "person_id": "pl_0804fffec7",
@@ -5093,7 +5169,8 @@
      ]
     ]
    },
-   "file": "/album/stickers/atalanta/5.webp"
+   "file": "/album/stickers/atalanta/5.webp",
+   "rev": "e9b54a842d"
   },
   "atalanta:6": {
    "person_id": "pl_200cad6be7",
@@ -5387,7 +5464,8 @@
      ]
     ]
    },
-   "file": "/album/stickers/atalanta/6.webp"
+   "file": "/album/stickers/atalanta/6.webp",
+   "rev": "a97141f2de"
   },
   "atalanta:7": {
    "person_id": "pl_86b11f6967",
@@ -5681,7 +5759,8 @@
      ]
     ]
    },
-   "file": "/album/stickers/atalanta/7.webp"
+   "file": "/album/stickers/atalanta/7.webp",
+   "rev": "c60d01a7e8"
   },
   "atalanta:8": {
    "person_id": "pl_cf5e3f392d",
@@ -5701,7 +5780,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/atalanta/8.webp"
+   "file": "/album/stickers/atalanta/8.webp",
+   "rev": "e6bff028b8"
   },
   "atalanta:9": {
    "person_id": "pl_a929bb50a6",
@@ -5721,7 +5801,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/atalanta/9.webp"
+   "file": "/album/stickers/atalanta/9.webp",
+   "rev": "b9535b3e29"
   },
   "atalanta:10": {
    "person_id": "pl_5d103a1046",
@@ -5741,7 +5822,8 @@
     "via": "commons"
    },
    "traits": null,
-   "file": "/album/stickers/atalanta/10.webp"
+   "file": "/album/stickers/atalanta/10.webp",
+   "rev": "23d31dac2f"
   },
   "atalanta:11": {
    "person_id": "pl_a88150a824",
@@ -5765,7 +5847,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/atalanta/11.webp"
+   "file": "/album/stickers/atalanta/11.webp",
+   "rev": "f1ed1884d8"
   },
   "atalanta:12": {
    "person_id": "pl_6559a4d2e1",
@@ -5781,7 +5864,8 @@
     "image": "cards/fm43091113.png"
    },
    "traits": null,
-   "file": "/album/stickers/atalanta/12.webp"
+   "file": "/album/stickers/atalanta/12.webp",
+   "rev": "2f7b3c9157"
   },
   "atalanta:13": {
    "person_id": "pl_8e09fc373b",
@@ -6075,7 +6159,8 @@
      ]
     ]
    },
-   "file": "/album/stickers/atalanta/13.webp"
+   "file": "/album/stickers/atalanta/13.webp",
+   "rev": "210fb567ee"
   },
   "atalanta:14": {
    "person_id": "pl_60638ade07",
@@ -6091,7 +6176,8 @@
     "image": "cards/fm29041284.png"
    },
    "traits": null,
-   "file": "/album/stickers/atalanta/14.webp"
+   "file": "/album/stickers/atalanta/14.webp",
+   "rev": "0bed4df94b"
   },
   "atalanta:15": {
    "person_id": "pl_fd360870a9",
@@ -6107,7 +6193,8 @@
     "image": "cards/fm43090278.png"
    },
    "traits": null,
-   "file": "/album/stickers/atalanta/15.webp"
+   "file": "/album/stickers/atalanta/15.webp",
+   "rev": "b1d2807d1e"
   },
   "atalanta:16": {
    "person_id": "pl_599f999cd1",
@@ -6131,7 +6218,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/atalanta/16.webp"
+   "file": "/album/stickers/atalanta/16.webp",
+   "rev": "07cf454674"
   },
   "atalanta:17": {
    "person_id": "pl_d79ab8015e",
@@ -6155,7 +6243,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/atalanta/17.webp"
+   "file": "/album/stickers/atalanta/17.webp",
+   "rev": "7120b3124d"
   },
   "atalanta:18": {
    "person_id": "pl_9c7036291f",
@@ -6171,7 +6260,8 @@
     "image": "cards/fm37046941.png"
    },
    "traits": null,
-   "file": "/album/stickers/atalanta/18.webp"
+   "file": "/album/stickers/atalanta/18.webp",
+   "rev": "e89ae3c007"
   },
   "atalanta:19": {
    "person_id": "pl_b0a7e2e840",
@@ -6187,7 +6277,8 @@
     "image": "cards/fm19052922.png"
    },
    "traits": null,
-   "file": "/album/stickers/atalanta/19.webp"
+   "file": "/album/stickers/atalanta/19.webp",
+   "rev": "2510a512aa"
   },
   "atalanta:20": {
    "person_id": "pl_94271898f4",
@@ -6203,7 +6294,8 @@
     "image": "cards/fm76015142.png"
    },
    "traits": null,
-   "file": "/album/stickers/atalanta/20.webp"
+   "file": "/album/stickers/atalanta/20.webp",
+   "rev": "207a700426"
   },
   "atalanta:21": {
    "person_id": "pl_5b249f7002",
@@ -6501,7 +6593,8 @@
      ]
     ]
    },
-   "file": "/album/stickers/atalanta/21.webp"
+   "file": "/album/stickers/atalanta/21.webp",
+   "rev": "17283cb3f8"
   },
   "atalanta:22": {
    "person_id": "pl_768aedec77",
@@ -6517,7 +6610,8 @@
     "image": "cards/fm24021244.png"
    },
    "traits": null,
-   "file": "/album/stickers/atalanta/22.webp"
+   "file": "/album/stickers/atalanta/22.webp",
+   "rev": "cdcd16fccd"
   },
   "atalanta:23": {
    "person_id": "pl_21a339eb83",
@@ -6533,7 +6627,8 @@
     "image": "cards/fm43058979.png"
    },
    "traits": null,
-   "file": "/album/stickers/atalanta/23.webp"
+   "file": "/album/stickers/atalanta/23.webp",
+   "rev": "fae07bb11f"
   },
   "atalanta:24": {
    "person_id": "pl_55b462aea5",
@@ -6557,7 +6652,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/atalanta/24.webp"
+   "file": "/album/stickers/atalanta/24.webp",
+   "rev": "7bb9f15265"
   },
   "atalanta:25": {
    "person_id": "pl_497fa2daf3",
@@ -6581,7 +6677,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/atalanta/25.webp"
+   "file": "/album/stickers/atalanta/25.webp",
+   "rev": "5941c33d8d"
   },
   "atalanta:26": {
    "person_id": "pl_7d9a4ef5c1",
@@ -6597,7 +6694,8 @@
     "image": "cards/fm37053643.png"
    },
    "traits": null,
-   "file": "/album/stickers/atalanta/26.webp"
+   "file": "/album/stickers/atalanta/26.webp",
+   "rev": "d8aff58fba"
   },
   "atalanta:27": {
    "person_id": "pl_9f40a49dba",
@@ -6621,7 +6719,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/atalanta/27.webp"
+   "file": "/album/stickers/atalanta/27.webp",
+   "rev": "880dff9229"
   },
   "atalanta:28": {
    "person_id": "pl_e7b07cc591",
@@ -6637,7 +6736,8 @@
     "image": "cards/fm43298002.png"
    },
    "traits": null,
-   "file": "/album/stickers/atalanta/28.webp"
+   "file": "/album/stickers/atalanta/28.webp",
+   "rev": "9b0969ca1e"
   },
   "atalanta:29": {
    "person_id": "pl_862b513b5f",
@@ -6653,7 +6753,8 @@
     "image": "cards/fm18110528.png"
    },
    "traits": null,
-   "file": "/album/stickers/atalanta/29.webp"
+   "file": "/album/stickers/atalanta/29.webp",
+   "rev": "bedca54b18"
   },
   "atalanta:30": {
    "person_id": "pl_fa07b8a646",
@@ -6677,7 +6778,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/atalanta/30.webp"
+   "file": "/album/stickers/atalanta/30.webp",
+   "rev": "ef8e4e8687"
   },
   "atalanta:31": {
    "person_id": "pl_dfaa8d24cf",
@@ -6701,7 +6803,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/atalanta/31.webp"
+   "file": "/album/stickers/atalanta/31.webp",
+   "rev": "4587020cde"
   },
   "atalanta:32": {
    "person_id": "pl_ce5394e530",
@@ -6725,7 +6828,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/atalanta/32.webp"
+   "file": "/album/stickers/atalanta/32.webp",
+   "rev": "3436c10fb8"
   },
   "atalanta:33": {
    "person_id": "pl_6fdcf24708",
@@ -6741,7 +6845,8 @@
     "image": "cards/fm93127195.png"
    },
    "traits": null,
-   "file": "/album/stickers/atalanta/33.webp"
+   "file": "/album/stickers/atalanta/33.webp",
+   "rev": "621901f2cb"
   },
   "atalanta:34": {
    "person_id": "pl_11fbeebe32",
@@ -6757,7 +6862,8 @@
     "image": "cards/fm2000145303.png"
    },
    "traits": null,
-   "file": "/album/stickers/atalanta/34.webp"
+   "file": "/album/stickers/atalanta/34.webp",
+   "rev": "b0773bd2a4"
   },
   "atalanta:35": {
    "person_id": "pl_b65436d72f",
@@ -6777,7 +6883,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/atalanta/35.webp"
+   "file": "/album/stickers/atalanta/35.webp",
+   "rev": "d5c0ae0d10"
   },
   "atalanta:36": {
    "person_id": "pl_441b98217b",
@@ -6793,7 +6900,8 @@
     "image": "cards/fm93083839.png"
    },
    "traits": null,
-   "file": "/album/stickers/atalanta/36.webp"
+   "file": "/album/stickers/atalanta/36.webp",
+   "rev": "ddd60a3048"
   },
   "celtic:1": {
    "person_id": "pl_f111a93f2b",
@@ -6813,7 +6921,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/celtic/1.webp"
+   "file": "/album/stickers/celtic/1.webp",
+   "rev": "26a3d7e020"
   },
   "celtic:2": {
    "person_id": "pl_d3c5864456",
@@ -6833,7 +6942,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/celtic/2.webp"
+   "file": "/album/stickers/celtic/2.webp",
+   "rev": "a5459a4f2f"
   },
   "celtic:3": {
    "person_id": "pl_fb7003bc1c",
@@ -6853,7 +6963,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/celtic/3.webp"
+   "file": "/album/stickers/celtic/3.webp",
+   "rev": "cdf8a4c47d"
   },
   "celtic:4": {
    "person_id": "pl_6d5c3a52ed",
@@ -6873,7 +6984,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/celtic/4.webp"
+   "file": "/album/stickers/celtic/4.webp",
+   "rev": "0324b8012e"
   },
   "celtic:5": {
    "person_id": "pl_538dd2b175",
@@ -6893,7 +7005,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/celtic/5.webp"
+   "file": "/album/stickers/celtic/5.webp",
+   "rev": "81b628277e"
   },
   "celtic:6": {
    "person_id": "pl_3cddd54cf6",
@@ -6913,7 +7026,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/celtic/6.webp"
+   "file": "/album/stickers/celtic/6.webp",
+   "rev": "d86286d851"
   },
   "celtic:7": {
    "person_id": "pl_2f95c35e41",
@@ -6933,7 +7047,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/celtic/7.webp"
+   "file": "/album/stickers/celtic/7.webp",
+   "rev": "8299e29bef"
   },
   "celtic:8": {
    "person_id": "pl_435d0c7139",
@@ -6953,7 +7068,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/celtic/8.webp"
+   "file": "/album/stickers/celtic/8.webp",
+   "rev": "a6a9564eb2"
   },
   "celtic:9": {
    "person_id": "pl_9cf3443691",
@@ -6973,7 +7089,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/celtic/9.webp"
+   "file": "/album/stickers/celtic/9.webp",
+   "rev": "e84eecf771"
   },
   "celtic:10": {
    "person_id": "pl_f6249b545b",
@@ -6993,7 +7110,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/celtic/10.webp"
+   "file": "/album/stickers/celtic/10.webp",
+   "rev": "6616c9ee54"
   },
   "celtic:11": {
    "person_id": "pl_47590e2152",
@@ -7013,7 +7131,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/celtic/11.webp"
+   "file": "/album/stickers/celtic/11.webp",
+   "rev": "79009b0dac"
   },
   "celtic:12": {
    "person_id": "pl_c9f2a420b2",
@@ -7033,7 +7152,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/celtic/12.webp"
+   "file": "/album/stickers/celtic/12.webp",
+   "rev": "ebc3bb6296"
   },
   "celtic:13": {
    "person_id": "pl_719ad10616",
@@ -7053,7 +7173,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/celtic/13.webp"
+   "file": "/album/stickers/celtic/13.webp",
+   "rev": "acb70a40eb"
   },
   "celtic:14": {
    "person_id": "pl_83dd005008",
@@ -7073,7 +7194,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/celtic/14.webp"
+   "file": "/album/stickers/celtic/14.webp",
+   "rev": "1e0091e699"
   },
   "celtic:15": {
    "person_id": "pl_dc60d90533",
@@ -7093,7 +7215,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/celtic/15.webp"
+   "file": "/album/stickers/celtic/15.webp",
+   "rev": "f2200986c1"
   },
   "celtic:16": {
    "person_id": "pl_cfa6d56f74",
@@ -7113,7 +7236,8 @@
     "via": "commons"
    },
    "traits": null,
-   "file": "/album/stickers/celtic/16.webp"
+   "file": "/album/stickers/celtic/16.webp",
+   "rev": "2fb011e84e"
   },
   "celtic:17": {
    "person_id": "pl_6ed005ffba",
@@ -7411,7 +7535,8 @@
      ]
     ]
    },
-   "file": "/album/stickers/celtic/17.webp"
+   "file": "/album/stickers/celtic/17.webp",
+   "rev": "defc6c71c6"
   },
   "celtic:18": {
    "person_id": "pl_68d832eff1",
@@ -7431,7 +7556,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/celtic/18.webp"
+   "file": "/album/stickers/celtic/18.webp",
+   "rev": "3e28c24c56"
   },
   "celtic:19": {
    "person_id": "pl_3e7be6a231",
@@ -7451,7 +7577,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/celtic/19.webp"
+   "file": "/album/stickers/celtic/19.webp",
+   "rev": "abead2505b"
   },
   "celtic:20": {
    "person_id": "pl_fb3257d9d3",
@@ -7467,7 +7594,8 @@
     "image": "cards/25f79cd013a03a627d0ea79a.jpg"
    },
    "traits": null,
-   "file": "/album/stickers/celtic/20.webp"
+   "file": "/album/stickers/celtic/20.webp",
+   "rev": "b4e381902d"
   },
   "celtic:21": {
    "person_id": "pl_05d986469d",
@@ -7487,7 +7615,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/celtic/21.webp"
+   "file": "/album/stickers/celtic/21.webp",
+   "rev": "db1cc8b351"
   },
   "celtic:22": {
    "person_id": "pl_5ee1a86104",
@@ -7503,7 +7632,8 @@
     "image": "cards/024a2da623a857021e80f8fa.jpg"
    },
    "traits": null,
-   "file": "/album/stickers/celtic/22.webp"
+   "file": "/album/stickers/celtic/22.webp",
+   "rev": "f6b98ab3c4"
   },
   "celtic:23": {
    "person_id": "pl_0c25d009fc",
@@ -7523,7 +7653,8 @@
     "moustache": true,
     "measured": false
    },
-   "file": "/album/stickers/celtic/23.webp"
+   "file": "/album/stickers/celtic/23.webp",
+   "rev": "c843f9fd50"
   },
   "celtic:24": {
    "person_id": "pl_94d3304690",
@@ -7543,7 +7674,8 @@
     "moustache": true,
     "measured": false
    },
-   "file": "/album/stickers/celtic/24.webp"
+   "file": "/album/stickers/celtic/24.webp",
+   "rev": "11ece8a8af"
   },
   "celtic:25": {
    "person_id": "pl_270a9604bf",
@@ -7563,7 +7695,8 @@
     "moustache": true,
     "measured": false
    },
-   "file": "/album/stickers/celtic/25.webp"
+   "file": "/album/stickers/celtic/25.webp",
+   "rev": "58d91c4f8f"
   },
   "celtic:26": {
    "person_id": "pl_fa40661f56",
@@ -7587,7 +7720,8 @@
     "moustache": true,
     "measured": false
    },
-   "file": "/album/stickers/celtic/26.webp"
+   "file": "/album/stickers/celtic/26.webp",
+   "rev": "d0f53d8201"
   },
   "celtic:27": {
    "person_id": "pl_1797f048ac",
@@ -7607,7 +7741,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/celtic/27.webp"
+   "file": "/album/stickers/celtic/27.webp",
+   "rev": "0086476b71"
   },
   "celtic:28": {
    "person_id": "pl_b4d62816ed",
@@ -7627,7 +7762,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/celtic/28.webp"
+   "file": "/album/stickers/celtic/28.webp",
+   "rev": "8a12c663b2"
   },
   "celtic:29": {
    "person_id": "pl_83542659d7",
@@ -7643,7 +7779,8 @@
     "image": "cards/1d20b0ac45a54bd5d024beb7.jpg"
    },
    "traits": null,
-   "file": "/album/stickers/celtic/29.webp"
+   "file": "/album/stickers/celtic/29.webp",
+   "rev": "9b1ddc58aa"
   },
   "celtic:30": {
    "person_id": "pl_4b502853a9",
@@ -7663,7 +7800,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/celtic/30.webp"
+   "file": "/album/stickers/celtic/30.webp",
+   "rev": "491a81f435"
   },
   "celtic:31": {
    "person_id": "pl_49b1c0b0c6",
@@ -7679,7 +7817,8 @@
     "image": "cards/fm5107466.png"
    },
    "traits": null,
-   "file": "/album/stickers/celtic/31.webp"
+   "file": "/album/stickers/celtic/31.webp",
+   "rev": "768b1c0e1b"
   },
   "celtic:32": {
    "person_id": "pl_a0fbc69c50",
@@ -7703,7 +7842,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/celtic/32.webp"
+   "file": "/album/stickers/celtic/32.webp",
+   "rev": "798571e3bb"
   },
   "celtic:33": {
    "person_id": "pl_f36acb36c7",
@@ -7719,7 +7859,8 @@
     "image": "cards/fm5128263.png"
    },
    "traits": null,
-   "file": "/album/stickers/celtic/33.webp"
+   "file": "/album/stickers/celtic/33.webp",
+   "rev": "bf362ea2e7"
   },
   "celtic:34": {
    "person_id": "pl_448fc237ef",
@@ -7735,7 +7876,8 @@
     "image": "cards/fm61009561.png"
    },
    "traits": null,
-   "file": "/album/stickers/celtic/34.webp"
+   "file": "/album/stickers/celtic/34.webp",
+   "rev": "d5547b72ef"
   },
   "celtic:35": {
    "person_id": "pl_5a8b9bbd9d",
@@ -7751,7 +7893,8 @@
     "image": "cards/fm29040974.png"
    },
    "traits": null,
-   "file": "/album/stickers/celtic/35.webp"
+   "file": "/album/stickers/celtic/35.webp",
+   "rev": "bbda9333f6"
   },
   "celtic:36": {
    "person_id": "pl_e1ae621d08",
@@ -7767,7 +7910,8 @@
     "image": "cards/fm61014162.png"
    },
    "traits": null,
-   "file": "/album/stickers/celtic/36.webp"
+   "file": "/album/stickers/celtic/36.webp",
+   "rev": "0ace4ce9da"
   },
   "hapoel-petah-tikva:1": {
    "person_id": "pl_e9dc9f5b2f",
@@ -7787,7 +7931,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/hapoel-petah-tikva/1.webp"
+   "file": "/album/stickers/hapoel-petah-tikva/1.webp",
+   "rev": "5392699d5c"
   },
   "hapoel-petah-tikva:2": {
    "person_id": "pl_996662bd18",
@@ -7807,7 +7952,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/hapoel-petah-tikva/2.webp"
+   "file": "/album/stickers/hapoel-petah-tikva/2.webp",
+   "rev": "cd39300be1"
   },
   "hapoel-petah-tikva:3": {
    "person_id": "pl_b03130201d",
@@ -7827,7 +7973,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/hapoel-petah-tikva/3.webp"
+   "file": "/album/stickers/hapoel-petah-tikva/3.webp",
+   "rev": "412740bff8"
   },
   "hapoel-petah-tikva:4": {
    "person_id": "pl_50a69a41a7",
@@ -7847,7 +7994,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/hapoel-petah-tikva/4.webp"
+   "file": "/album/stickers/hapoel-petah-tikva/4.webp",
+   "rev": "6504d2da1e"
   },
   "hapoel-petah-tikva:5": {
    "person_id": "pl_21e18dc426",
@@ -7867,7 +8015,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/hapoel-petah-tikva/5.webp"
+   "file": "/album/stickers/hapoel-petah-tikva/5.webp",
+   "rev": "bc33e90612"
   },
   "hapoel-petah-tikva:6": {
    "person_id": "pl_610f51c917",
@@ -7887,7 +8036,8 @@
     "via": "commons"
    },
    "traits": null,
-   "file": "/album/stickers/hapoel-petah-tikva/6.webp"
+   "file": "/album/stickers/hapoel-petah-tikva/6.webp",
+   "rev": "0fe665100d"
   },
   "hapoel-petah-tikva:7": {
    "person_id": "pl_c3b8c68518",
@@ -7907,7 +8057,8 @@
     "via": "commons"
    },
    "traits": null,
-   "file": "/album/stickers/hapoel-petah-tikva/7.webp"
+   "file": "/album/stickers/hapoel-petah-tikva/7.webp",
+   "rev": "678930e5d0"
   },
   "hapoel-petah-tikva:8": {
    "person_id": "pl_d8dd850cb4",
@@ -7923,7 +8074,8 @@
     "image": "cards/45fc304b928dbe63cf0bfd52.jpg"
    },
    "traits": null,
-   "file": "/album/stickers/hapoel-petah-tikva/8.webp"
+   "file": "/album/stickers/hapoel-petah-tikva/8.webp",
+   "rev": "34face55b7"
   },
   "hapoel-petah-tikva:9": {
    "person_id": "pl_049c8292f7",
@@ -7943,7 +8095,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/hapoel-petah-tikva/9.webp"
+   "file": "/album/stickers/hapoel-petah-tikva/9.webp",
+   "rev": "227f63d1d9"
   },
   "hapoel-petah-tikva:10": {
    "person_id": "pl_6ebc035880",
@@ -7963,7 +8116,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/hapoel-petah-tikva/10.webp"
+   "file": "/album/stickers/hapoel-petah-tikva/10.webp",
+   "rev": "6634602cad"
   },
   "hapoel-petah-tikva:11": {
    "person_id": "pl_f55949fc7b",
@@ -7983,7 +8137,8 @@
     "via": "commons"
    },
    "traits": null,
-   "file": "/album/stickers/hapoel-petah-tikva/11.webp"
+   "file": "/album/stickers/hapoel-petah-tikva/11.webp",
+   "rev": "bc826744ef"
   },
   "hapoel-petah-tikva:12": {
    "person_id": "pl_b4008496c2",
@@ -8003,7 +8158,8 @@
     "via": "commons"
    },
    "traits": null,
-   "file": "/album/stickers/hapoel-petah-tikva/12.webp"
+   "file": "/album/stickers/hapoel-petah-tikva/12.webp",
+   "rev": "068c0e1237"
   },
   "hapoel-petah-tikva:13": {
    "person_id": "pl_17db4112eb",
@@ -8023,7 +8179,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/hapoel-petah-tikva/13.webp"
+   "file": "/album/stickers/hapoel-petah-tikva/13.webp",
+   "rev": "12898da4cd"
   },
   "hapoel-petah-tikva:14": {
    "person_id": "pl_26a1365e3d",
@@ -8043,7 +8200,8 @@
     "via": "commons"
    },
    "traits": null,
-   "file": "/album/stickers/hapoel-petah-tikva/14.webp"
+   "file": "/album/stickers/hapoel-petah-tikva/14.webp",
+   "rev": "466f2e590d"
   },
   "hapoel-petah-tikva:15": {
    "person_id": "pl_646d75e9cf",
@@ -8063,7 +8221,8 @@
     "via": "commons"
    },
    "traits": null,
-   "file": "/album/stickers/hapoel-petah-tikva/15.webp"
+   "file": "/album/stickers/hapoel-petah-tikva/15.webp",
+   "rev": "0d783fc82c"
   },
   "hapoel-petah-tikva:16": {
    "person_id": "pl_3738bec4e3",
@@ -8083,7 +8242,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/hapoel-petah-tikva/16.webp"
+   "file": "/album/stickers/hapoel-petah-tikva/16.webp",
+   "rev": "ab18ed4a76"
   },
   "hapoel-petah-tikva:17": {
    "person_id": "pl_ee924ab642",
@@ -8103,27 +8263,25 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/hapoel-petah-tikva/17.webp"
+   "file": "/album/stickers/hapoel-petah-tikva/17.webp",
+   "rev": "8b445757f9"
   },
   "hapoel-petah-tikva:18": {
-   "person_id": "pl_8d516274d5",
+   "person_id": "pl_9f96b9a8ee",
    "name": "Yossi Shivhon",
    "code": "HPT–18",
    "status": "photo",
-   "portrait": null,
+   "portrait": "card",
    "frame": "club",
    "qid": "Q2776762",
    "source": {
-    "file": "Yossi Shevhon.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Yossi_Shevhon.jpg",
-    "author": "חן שטיין",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "date": "Unknown date",
-    "via": "commons"
+    "file": "Yossi Shivhon Section: Hapoel Tel-Aviv FC No. 134 / UEFA Champions League 2010-2011 (Panini)",
+    "via": "card",
+    "image": "cards/dcd251f18dee78358d97c426.jpg"
    },
    "traits": null,
-   "file": "/album/stickers/hapoel-petah-tikva/18.webp"
+   "file": "/album/stickers/hapoel-petah-tikva/18.webp",
+   "rev": "00a26c60d5"
   },
   "hapoel-petah-tikva:19": {
    "person_id": "pl_a737374672",
@@ -8147,7 +8305,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/hapoel-petah-tikva/19.webp"
+   "file": "/album/stickers/hapoel-petah-tikva/19.webp",
+   "rev": "c156aee5a1"
   },
   "hapoel-petah-tikva:20": {
    "person_id": "pl_4f004067ba",
@@ -8163,7 +8322,8 @@
     "image": "cards/fm7868837.png"
    },
    "traits": null,
-   "file": "/album/stickers/hapoel-petah-tikva/20.webp"
+   "file": "/album/stickers/hapoel-petah-tikva/20.webp",
+   "rev": "8d71302654"
   },
   "hapoel-petah-tikva:21": {
    "person_id": "pl_1097979730",
@@ -8187,7 +8347,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/hapoel-petah-tikva/21.webp"
+   "file": "/album/stickers/hapoel-petah-tikva/21.webp",
+   "rev": "c585934b10"
   },
   "hapoel-petah-tikva:22": {
    "person_id": "pl_65b1e4754d",
@@ -8211,7 +8372,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/hapoel-petah-tikva/22.webp"
+   "file": "/album/stickers/hapoel-petah-tikva/22.webp",
+   "rev": "000e84e47c"
   },
   "hapoel-petah-tikva:23": {
    "person_id": "pl_6eccd278ca",
@@ -8231,7 +8393,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/hapoel-petah-tikva/23.webp"
+   "file": "/album/stickers/hapoel-petah-tikva/23.webp",
+   "rev": "69e935a821"
   },
   "hapoel-petah-tikva:24": {
    "person_id": "pl_315022e80e",
@@ -8251,7 +8414,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/hapoel-petah-tikva/24.webp"
+   "file": "/album/stickers/hapoel-petah-tikva/24.webp",
+   "rev": "30a6c211d5"
   },
   "hapoel-petah-tikva:25": {
    "person_id": "pl_872452577d",
@@ -8271,7 +8435,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/hapoel-petah-tikva/25.webp"
+   "file": "/album/stickers/hapoel-petah-tikva/25.webp",
+   "rev": "d91634024b"
   },
   "hapoel-petah-tikva:26": {
    "person_id": "pl_b4d3f61cb8",
@@ -8569,7 +8734,8 @@
      ]
     ]
    },
-   "file": "/album/stickers/hapoel-petah-tikva/26.webp"
+   "file": "/album/stickers/hapoel-petah-tikva/26.webp",
+   "rev": "84c093b756"
   },
   "hapoel-petah-tikva:27": {
    "person_id": "pl_ed3c98c2de",
@@ -8585,7 +8751,8 @@
     "image": "cards/fm211969.png"
    },
    "traits": null,
-   "file": "/album/stickers/hapoel-petah-tikva/27.webp"
+   "file": "/album/stickers/hapoel-petah-tikva/27.webp",
+   "rev": "0b9a8df665"
   },
   "hapoel-petah-tikva:28": {
    "person_id": "pl_7e482fdcfe",
@@ -8601,7 +8768,8 @@
     "image": "cards/fm7860232.png"
    },
    "traits": null,
-   "file": "/album/stickers/hapoel-petah-tikva/28.webp"
+   "file": "/album/stickers/hapoel-petah-tikva/28.webp",
+   "rev": "9920f896fa"
   },
   "hapoel-petah-tikva:29": {
    "person_id": "pl_e6bc92dcc7",
@@ -8621,7 +8789,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/hapoel-petah-tikva/29.webp"
+   "file": "/album/stickers/hapoel-petah-tikva/29.webp",
+   "rev": "045d2745de"
   },
   "hapoel-petah-tikva:30": {
    "person_id": "pl_8ff4014e8d",
@@ -8645,7 +8814,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/hapoel-petah-tikva/30.webp"
+   "file": "/album/stickers/hapoel-petah-tikva/30.webp",
+   "rev": "8ff30af8a8"
   },
   "hapoel-petah-tikva:31": {
    "person_id": "pl_7536991d39",
@@ -8661,7 +8831,8 @@
     "image": "cards/fm7869523.png"
    },
    "traits": null,
-   "file": "/album/stickers/hapoel-petah-tikva/31.webp"
+   "file": "/album/stickers/hapoel-petah-tikva/31.webp",
+   "rev": "57cff0781f"
   },
   "hapoel-petah-tikva:32": {
    "person_id": "pl_82e9075adc",
@@ -8685,7 +8856,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/hapoel-petah-tikva/32.webp"
+   "file": "/album/stickers/hapoel-petah-tikva/32.webp",
+   "rev": "c175304e73"
   },
   "hapoel-petah-tikva:33": {
    "person_id": "pl_0ce95b9ccb",
@@ -8709,7 +8881,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/hapoel-petah-tikva/33.webp"
+   "file": "/album/stickers/hapoel-petah-tikva/33.webp",
+   "rev": "0b11497951"
   },
   "hapoel-petah-tikva:34": {
    "person_id": "pl_0d96b759e5",
@@ -8725,7 +8898,8 @@
     "image": "cards/fm42031238.png"
    },
    "traits": null,
-   "file": "/album/stickers/hapoel-petah-tikva/34.webp"
+   "file": "/album/stickers/hapoel-petah-tikva/34.webp",
+   "rev": "69821bd49f"
   },
   "hapoel-petah-tikva:35": {
    "person_id": "pl_ec9e19ed75",
@@ -8749,7 +8923,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/hapoel-petah-tikva/35.webp"
+   "file": "/album/stickers/hapoel-petah-tikva/35.webp",
+   "rev": "c4750ef35a"
   },
   "hapoel-petah-tikva:36": {
    "person_id": "pl_cdfc5abdbc",
@@ -8773,7 +8948,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/hapoel-petah-tikva/36.webp"
+   "file": "/album/stickers/hapoel-petah-tikva/36.webp",
+   "rev": "986f0a6e26"
   },
   "hapoel-tel-aviv:1": {
    "person_id": "pl_63e81edd47",
@@ -8793,7 +8969,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/hapoel-tel-aviv/1.webp"
+   "file": "/album/stickers/hapoel-tel-aviv/1.webp",
+   "rev": "2de4d0ca7d"
   },
   "hapoel-tel-aviv:2": {
    "person_id": "pl_e193b87001",
@@ -8813,7 +8990,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/hapoel-tel-aviv/2.webp"
+   "file": "/album/stickers/hapoel-tel-aviv/2.webp",
+   "rev": "00debd19c4"
   },
   "hapoel-tel-aviv:3": {
    "person_id": "pl_6e2ec589a1",
@@ -8833,7 +9011,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/hapoel-tel-aviv/3.webp"
+   "file": "/album/stickers/hapoel-tel-aviv/3.webp",
+   "rev": "66568153ce"
   },
   "hapoel-tel-aviv:4": {
    "person_id": "pl_308b265dba",
@@ -8853,7 +9032,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/hapoel-tel-aviv/4.webp"
+   "file": "/album/stickers/hapoel-tel-aviv/4.webp",
+   "rev": "912f06d96f"
   },
   "hapoel-tel-aviv:5": {
    "person_id": "pl_2642041911",
@@ -8877,7 +9057,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/hapoel-tel-aviv/5.webp"
+   "file": "/album/stickers/hapoel-tel-aviv/5.webp",
+   "rev": "daccb93efe"
   },
   "hapoel-tel-aviv:6": {
    "person_id": "pl_2811154cad",
@@ -8897,7 +9078,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/hapoel-tel-aviv/6.webp"
+   "file": "/album/stickers/hapoel-tel-aviv/6.webp",
+   "rev": "7fb506f716"
   },
   "hapoel-tel-aviv:7": {
    "person_id": "pl_434509234f",
@@ -8917,7 +9099,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/hapoel-tel-aviv/7.webp"
+   "file": "/album/stickers/hapoel-tel-aviv/7.webp",
+   "rev": "2e2c79e2ab"
   },
   "hapoel-tel-aviv:8": {
    "person_id": "pl_24eed6093f",
@@ -8941,7 +9124,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/hapoel-tel-aviv/8.webp"
+   "file": "/album/stickers/hapoel-tel-aviv/8.webp",
+   "rev": "790af357d0"
   },
   "hapoel-tel-aviv:9": {
    "person_id": "pl_d405443efb",
@@ -8961,7 +9145,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/hapoel-tel-aviv/9.webp"
+   "file": "/album/stickers/hapoel-tel-aviv/9.webp",
+   "rev": "7c00b87593"
   },
   "hapoel-tel-aviv:10": {
    "person_id": "pl_10c7e33702",
@@ -9255,7 +9440,8 @@
      ]
     ]
    },
-   "file": "/album/stickers/hapoel-tel-aviv/10.webp"
+   "file": "/album/stickers/hapoel-tel-aviv/10.webp",
+   "rev": "83c9c83771"
   },
   "hapoel-tel-aviv:11": {
    "person_id": "pl_d5f9b793fb",
@@ -9275,7 +9461,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/hapoel-tel-aviv/11.webp"
+   "file": "/album/stickers/hapoel-tel-aviv/11.webp",
+   "rev": "bd12a1dadd"
   },
   "hapoel-tel-aviv:12": {
    "person_id": "pl_1a26a15de9",
@@ -9295,7 +9482,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/hapoel-tel-aviv/12.webp"
+   "file": "/album/stickers/hapoel-tel-aviv/12.webp",
+   "rev": "6ce5028714"
   },
   "hapoel-tel-aviv:13": {
    "person_id": "pl_3db861caff",
@@ -9315,7 +9503,8 @@
     "moustache": true,
     "measured": false
    },
-   "file": "/album/stickers/hapoel-tel-aviv/13.webp"
+   "file": "/album/stickers/hapoel-tel-aviv/13.webp",
+   "rev": "c0ebef3665"
   },
   "hapoel-tel-aviv:14": {
    "person_id": "pl_c445c3af47",
@@ -9339,7 +9528,8 @@
     "moustache": true,
     "measured": false
    },
-   "file": "/album/stickers/hapoel-tel-aviv/14.webp"
+   "file": "/album/stickers/hapoel-tel-aviv/14.webp",
+   "rev": "efeeba4ff0"
   },
   "hapoel-tel-aviv:15": {
    "person_id": "pl_efbc167cad",
@@ -9359,7 +9549,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/hapoel-tel-aviv/15.webp"
+   "file": "/album/stickers/hapoel-tel-aviv/15.webp",
+   "rev": "0881446ecc"
   },
   "hapoel-tel-aviv:16": {
    "person_id": "pl_2d1eb74667",
@@ -9375,7 +9566,8 @@
     "image": "cards/sg134.jpg"
    },
    "traits": null,
-   "file": "/album/stickers/hapoel-tel-aviv/16.webp"
+   "file": "/album/stickers/hapoel-tel-aviv/16.webp",
+   "rev": "fa10f31073"
   },
   "hapoel-tel-aviv:17": {
    "person_id": "pl_5c50316169",
@@ -9391,7 +9583,8 @@
     "image": "cards/cf4b0330adc4b3fe7b21681d.jpg"
    },
    "traits": null,
-   "file": "/album/stickers/hapoel-tel-aviv/17.webp"
+   "file": "/album/stickers/hapoel-tel-aviv/17.webp",
+   "rev": "a2a2183be7"
   },
   "hapoel-tel-aviv:18": {
    "person_id": "pl_87dc2ac8cb",
@@ -9411,7 +9604,8 @@
     "moustache": true,
     "measured": false
    },
-   "file": "/album/stickers/hapoel-tel-aviv/18.webp"
+   "file": "/album/stickers/hapoel-tel-aviv/18.webp",
+   "rev": "cd16653543"
   },
   "hapoel-tel-aviv:19": {
    "person_id": "pl_dc86253f5a",
@@ -9431,7 +9625,8 @@
     "moustache": true,
     "measured": false
    },
-   "file": "/album/stickers/hapoel-tel-aviv/19.webp"
+   "file": "/album/stickers/hapoel-tel-aviv/19.webp",
+   "rev": "606a0945af"
   },
   "hapoel-tel-aviv:20": {
    "person_id": "pl_8399b0cbcd",
@@ -9451,7 +9646,8 @@
     "moustache": true,
     "measured": false
    },
-   "file": "/album/stickers/hapoel-tel-aviv/20.webp"
+   "file": "/album/stickers/hapoel-tel-aviv/20.webp",
+   "rev": "1cf128ee1a"
   },
   "hapoel-tel-aviv:21": {
    "person_id": "pl_8005350048",
@@ -9475,7 +9671,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/hapoel-tel-aviv/21.webp"
+   "file": "/album/stickers/hapoel-tel-aviv/21.webp",
+   "rev": "ada26fb759"
   },
   "hapoel-tel-aviv:22": {
    "person_id": "pl_6ac5c2b159",
@@ -9499,7 +9696,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/hapoel-tel-aviv/22.webp"
+   "file": "/album/stickers/hapoel-tel-aviv/22.webp",
+   "rev": "f9b43b5818"
   },
   "hapoel-tel-aviv:23": {
    "person_id": "pl_0a23142965",
@@ -9519,7 +9717,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/hapoel-tel-aviv/23.webp"
+   "file": "/album/stickers/hapoel-tel-aviv/23.webp",
+   "rev": "2973232d50"
   },
   "hapoel-tel-aviv:24": {
    "person_id": "pl_a3a0da73ab",
@@ -9535,7 +9734,8 @@
     "image": "cards/fm116600.png"
    },
    "traits": null,
-   "file": "/album/stickers/hapoel-tel-aviv/24.webp"
+   "file": "/album/stickers/hapoel-tel-aviv/24.webp",
+   "rev": "06d884d35d"
   },
   "hapoel-tel-aviv:25": {
    "person_id": "pl_406969b780",
@@ -9559,7 +9759,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/hapoel-tel-aviv/25.webp"
+   "file": "/album/stickers/hapoel-tel-aviv/25.webp",
+   "rev": "f663327ea6"
   },
   "hapoel-tel-aviv:26": {
    "person_id": "pl_1bf0230404",
@@ -9583,7 +9784,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/hapoel-tel-aviv/26.webp"
+   "file": "/album/stickers/hapoel-tel-aviv/26.webp",
+   "rev": "c44660f828"
   },
   "hapoel-tel-aviv:27": {
    "person_id": "pl_04a3c23a2f",
@@ -9881,7 +10083,8 @@
      ]
     ]
    },
-   "file": "/album/stickers/hapoel-tel-aviv/27.webp"
+   "file": "/album/stickers/hapoel-tel-aviv/27.webp",
+   "rev": "53d593b50b"
   },
   "hapoel-tel-aviv:28": {
    "person_id": "pl_108dc29b27",
@@ -9897,7 +10100,8 @@
     "image": "cards/fm42004125.png"
    },
    "traits": null,
-   "file": "/album/stickers/hapoel-tel-aviv/28.webp"
+   "file": "/album/stickers/hapoel-tel-aviv/28.webp",
+   "rev": "969f47cd4a"
   },
   "hapoel-tel-aviv:29": {
    "person_id": "pl_10e857a523",
@@ -9913,7 +10117,8 @@
     "image": "cards/fm42009328.png"
    },
    "traits": null,
-   "file": "/album/stickers/hapoel-tel-aviv/29.webp"
+   "file": "/album/stickers/hapoel-tel-aviv/29.webp",
+   "rev": "7f2af416c4"
   },
   "hapoel-tel-aviv:30": {
    "person_id": "pl_ca7f32362a",
@@ -9929,7 +10134,8 @@
     "image": "cards/fm42000032.png"
    },
    "traits": null,
-   "file": "/album/stickers/hapoel-tel-aviv/30.webp"
+   "file": "/album/stickers/hapoel-tel-aviv/30.webp",
+   "rev": "e809c8c910"
   },
   "hapoel-tel-aviv:31": {
    "person_id": "pl_e39533a1f5",
@@ -9949,7 +10155,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/hapoel-tel-aviv/31.webp"
+   "file": "/album/stickers/hapoel-tel-aviv/31.webp",
+   "rev": "9f540881bd"
   },
   "hapoel-tel-aviv:32": {
    "person_id": "pl_88d5b5e2c5",
@@ -9973,7 +10180,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/hapoel-tel-aviv/32.webp"
+   "file": "/album/stickers/hapoel-tel-aviv/32.webp",
+   "rev": "26c28dfaf7"
   },
   "hapoel-tel-aviv:33": {
    "person_id": "pl_2a440b4f17",
@@ -10267,7 +10475,8 @@
      ]
     ]
    },
-   "file": "/album/stickers/hapoel-tel-aviv/33.webp"
+   "file": "/album/stickers/hapoel-tel-aviv/33.webp",
+   "rev": "e3b3fc1ef5"
   },
   "hapoel-tel-aviv:34": {
    "person_id": "pl_6e080062cd",
@@ -10287,7 +10496,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/hapoel-tel-aviv/34.webp"
+   "file": "/album/stickers/hapoel-tel-aviv/34.webp",
+   "rev": "f4a8ec4d54"
   },
   "hapoel-tel-aviv:35": {
    "person_id": "pl_273c8fb6d6",
@@ -10311,7 +10521,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/hapoel-tel-aviv/35.webp"
+   "file": "/album/stickers/hapoel-tel-aviv/35.webp",
+   "rev": "26a5686674"
   },
   "hapoel-tel-aviv:36": {
    "person_id": "pl_cd4117daad",
@@ -10335,7 +10546,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/hapoel-tel-aviv/36.webp"
+   "file": "/album/stickers/hapoel-tel-aviv/36.webp",
+   "rev": "3b3c68a553"
   },
   "maccabi-haifa:1": {
    "person_id": "pl_b4008496c2",
@@ -10355,7 +10567,8 @@
     "via": "commons"
    },
    "traits": null,
-   "file": "/album/stickers/maccabi-haifa/1.webp"
+   "file": "/album/stickers/maccabi-haifa/1.webp",
+   "rev": "4dd742bcf5"
   },
   "maccabi-haifa:2": {
    "person_id": "pl_ac228d1bdf",
@@ -10375,7 +10588,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/maccabi-haifa/2.webp"
+   "file": "/album/stickers/maccabi-haifa/2.webp",
+   "rev": "d665966985"
   },
   "maccabi-haifa:3": {
    "person_id": "pl_e1c2de65b6",
@@ -10395,7 +10609,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/maccabi-haifa/3.webp"
+   "file": "/album/stickers/maccabi-haifa/3.webp",
+   "rev": "2d51bedd70"
   },
   "maccabi-haifa:4": {
    "person_id": "pl_5280fa4e64",
@@ -10415,7 +10630,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/maccabi-haifa/4.webp"
+   "file": "/album/stickers/maccabi-haifa/4.webp",
+   "rev": "abbd9bac35"
   },
   "maccabi-haifa:5": {
    "person_id": "pl_7b5e7876ef",
@@ -10435,7 +10651,8 @@
     "via": "commons"
    },
    "traits": null,
-   "file": "/album/stickers/maccabi-haifa/5.webp"
+   "file": "/album/stickers/maccabi-haifa/5.webp",
+   "rev": "02e4e3fb13"
   },
   "maccabi-haifa:6": {
    "person_id": "pl_b55955ea95",
@@ -10455,7 +10672,8 @@
     "via": "commons"
    },
    "traits": null,
-   "file": "/album/stickers/maccabi-haifa/6.webp"
+   "file": "/album/stickers/maccabi-haifa/6.webp",
+   "rev": "0ab045ec87"
   },
   "maccabi-haifa:7": {
    "person_id": "pl_408cd698f6",
@@ -10471,7 +10689,8 @@
     "image": "cards/fm128384.png"
    },
    "traits": null,
-   "file": "/album/stickers/maccabi-haifa/7.webp"
+   "file": "/album/stickers/maccabi-haifa/7.webp",
+   "rev": "b344f43dd5"
   },
   "maccabi-haifa:8": {
    "person_id": "pl_9468024b72",
@@ -10491,7 +10710,8 @@
     "via": "commons"
    },
    "traits": null,
-   "file": "/album/stickers/maccabi-haifa/8.webp"
+   "file": "/album/stickers/maccabi-haifa/8.webp",
+   "rev": "910d67b4cb"
   },
   "maccabi-haifa:9": {
    "person_id": "pl_1084734489",
@@ -10785,7 +11005,8 @@
      ]
     ]
    },
-   "file": "/album/stickers/maccabi-haifa/9.webp"
+   "file": "/album/stickers/maccabi-haifa/9.webp",
+   "rev": "08559423e1"
   },
   "maccabi-haifa:10": {
    "person_id": "pl_9435fbe497",
@@ -10805,7 +11026,8 @@
     "via": "commons"
    },
    "traits": null,
-   "file": "/album/stickers/maccabi-haifa/10.webp"
+   "file": "/album/stickers/maccabi-haifa/10.webp",
+   "rev": "226bab6ec3"
   },
   "maccabi-haifa:11": {
    "person_id": "pl_fad6735db8",
@@ -10825,7 +11047,8 @@
     "via": "commons"
    },
    "traits": null,
-   "file": "/album/stickers/maccabi-haifa/11.webp"
+   "file": "/album/stickers/maccabi-haifa/11.webp",
+   "rev": "1f184caace"
   },
   "maccabi-haifa:12": {
    "person_id": "pl_e19a7efc5a",
@@ -10841,17 +11064,22 @@
     "image": "cards/fm2008541.png"
    },
    "traits": null,
-   "file": "/album/stickers/maccabi-haifa/12.webp"
+   "file": "/album/stickers/maccabi-haifa/12.webp",
+   "rev": "d200e71d8c"
   },
   "maccabi-haifa:13": {
-   "person_id": "pl_296c685a5d",
+   "person_id": "pl_4646af2345",
    "name": "Shlomi Arbeitman",
    "code": "MHA–13",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q2455959",
-   "source": null,
+   "source": {
+    "file": "Shlomi Arbeitman Section: Football Manager cut-out face (sortitoutsi megapack, FM id 7861513)",
+    "via": "card",
+    "image": "cards/fm7861513.png"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -10861,7 +11089,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/maccabi-haifa/13.webp"
+   "file": "/album/stickers/maccabi-haifa/13.webp",
+   "rev": "ab5a1fdd02"
   },
   "maccabi-haifa:14": {
    "person_id": "pl_091ad58deb",
@@ -10885,7 +11114,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/maccabi-haifa/14.webp"
+   "file": "/album/stickers/maccabi-haifa/14.webp",
+   "rev": "798b4692e8"
   },
   "maccabi-haifa:15": {
    "person_id": "pl_cac8ea585f",
@@ -10901,7 +11131,8 @@
     "image": "cards/fm8830176.png"
    },
    "traits": null,
-   "file": "/album/stickers/maccabi-haifa/15.webp"
+   "file": "/album/stickers/maccabi-haifa/15.webp",
+   "rev": "40b5fd94a9"
   },
   "maccabi-haifa:16": {
    "person_id": "pl_e51c3df63e",
@@ -10917,7 +11148,8 @@
     "image": "cards/fm7861672.png"
    },
    "traits": null,
-   "file": "/album/stickers/maccabi-haifa/16.webp"
+   "file": "/album/stickers/maccabi-haifa/16.webp",
+   "rev": "292c3a310d"
   },
   "maccabi-haifa:17": {
    "person_id": "pl_aa4690a359",
@@ -10941,7 +11173,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/maccabi-haifa/17.webp"
+   "file": "/album/stickers/maccabi-haifa/17.webp",
+   "rev": "1dc64073f7"
   },
   "maccabi-haifa:18": {
    "person_id": "pl_c7bc70fb10",
@@ -10957,7 +11190,8 @@
     "image": "cards/fm42005879.png"
    },
    "traits": null,
-   "file": "/album/stickers/maccabi-haifa/18.webp"
+   "file": "/album/stickers/maccabi-haifa/18.webp",
+   "rev": "196fcabc40"
   },
   "maccabi-haifa:19": {
    "person_id": "pl_ab4c3c11ae",
@@ -10973,7 +11207,8 @@
     "image": "cards/fm5788753.png"
    },
    "traits": null,
-   "file": "/album/stickers/maccabi-haifa/19.webp"
+   "file": "/album/stickers/maccabi-haifa/19.webp",
+   "rev": "fb5785c5e0"
   },
   "maccabi-haifa:20": {
    "person_id": "pl_146816524f",
@@ -10989,7 +11224,8 @@
     "image": "cards/fm7861518.png"
    },
    "traits": null,
-   "file": "/album/stickers/maccabi-haifa/20.webp"
+   "file": "/album/stickers/maccabi-haifa/20.webp",
+   "rev": "c47971603c"
   },
   "maccabi-haifa:21": {
    "person_id": "pl_57635ef453",
@@ -11013,7 +11249,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/maccabi-haifa/21.webp"
+   "file": "/album/stickers/maccabi-haifa/21.webp",
+   "rev": "d6d1433c78"
   },
   "maccabi-haifa:22": {
    "person_id": "pl_2a6957880c",
@@ -11029,7 +11266,8 @@
     "image": "cards/fm42058059.png"
    },
    "traits": null,
-   "file": "/album/stickers/maccabi-haifa/22.webp"
+   "file": "/album/stickers/maccabi-haifa/22.webp",
+   "rev": "9cb93da971"
   },
   "maccabi-haifa:23": {
    "person_id": "pl_cc5769488d",
@@ -11045,7 +11283,8 @@
     "image": "cards/fm15001996.png"
    },
    "traits": null,
-   "file": "/album/stickers/maccabi-haifa/23.webp"
+   "file": "/album/stickers/maccabi-haifa/23.webp",
+   "rev": "315220e966"
   },
   "maccabi-haifa:24": {
    "person_id": "pl_4b9d29ceb8",
@@ -11061,7 +11300,8 @@
     "image": "cards/fm42058467.png"
    },
    "traits": null,
-   "file": "/album/stickers/maccabi-haifa/24.webp"
+   "file": "/album/stickers/maccabi-haifa/24.webp",
+   "rev": "1c89dd43a1"
   },
   "maccabi-haifa:25": {
    "person_id": "pl_16a6a34c08",
@@ -11085,7 +11325,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/maccabi-haifa/25.webp"
+   "file": "/album/stickers/maccabi-haifa/25.webp",
+   "rev": "f213dbc01a"
   },
   "maccabi-haifa:26": {
    "person_id": "pl_ba63c1c1de",
@@ -11105,7 +11346,8 @@
     "via": "commons"
    },
    "traits": null,
-   "file": "/album/stickers/maccabi-haifa/26.webp"
+   "file": "/album/stickers/maccabi-haifa/26.webp",
+   "rev": "f7f187fa32"
   },
   "maccabi-haifa:27": {
    "person_id": "pl_9cf67de908",
@@ -11121,7 +11363,8 @@
     "image": "cards/fm37000496.png"
    },
    "traits": null,
-   "file": "/album/stickers/maccabi-haifa/27.webp"
+   "file": "/album/stickers/maccabi-haifa/27.webp",
+   "rev": "b0a87c2aa2"
   },
   "maccabi-haifa:28": {
    "person_id": "pl_7a8904f18a",
@@ -11137,7 +11380,8 @@
     "image": "cards/fm42065660.png"
    },
    "traits": null,
-   "file": "/album/stickers/maccabi-haifa/28.webp"
+   "file": "/album/stickers/maccabi-haifa/28.webp",
+   "rev": "7016d3abaa"
   },
   "maccabi-haifa:29": {
    "person_id": "pl_76a5a2f17a",
@@ -11157,7 +11401,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/maccabi-haifa/29.webp"
+   "file": "/album/stickers/maccabi-haifa/29.webp",
+   "rev": "a189ff0ead"
   },
   "maccabi-haifa:30": {
    "person_id": "pl_4344d57676",
@@ -11177,7 +11422,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/maccabi-haifa/30.webp"
+   "file": "/album/stickers/maccabi-haifa/30.webp",
+   "rev": "c3a991a4ce"
   },
   "maccabi-haifa:31": {
    "person_id": "pl_6d138e0465",
@@ -11193,7 +11439,8 @@
     "image": "cards/fm42051397.png"
    },
    "traits": null,
-   "file": "/album/stickers/maccabi-haifa/31.webp"
+   "file": "/album/stickers/maccabi-haifa/31.webp",
+   "rev": "15eff18b0b"
   },
   "maccabi-haifa:32": {
    "person_id": "pl_322fef4dba",
@@ -11217,7 +11464,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/maccabi-haifa/32.webp"
+   "file": "/album/stickers/maccabi-haifa/32.webp",
+   "rev": "34973bd666"
   },
   "maccabi-haifa:33": {
    "person_id": "pl_21e4eaef8f",
@@ -11233,7 +11481,8 @@
     "image": "cards/fm13170056.png"
    },
    "traits": null,
-   "file": "/album/stickers/maccabi-haifa/33.webp"
+   "file": "/album/stickers/maccabi-haifa/33.webp",
+   "rev": "e8704e3592"
   },
   "maccabi-haifa:34": {
    "person_id": "pl_c58e3bfaf0",
@@ -11257,7 +11506,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/maccabi-haifa/34.webp"
+   "file": "/album/stickers/maccabi-haifa/34.webp",
+   "rev": "6ebb626ef1"
   },
   "maccabi-haifa:35": {
    "person_id": "pl_12dea11ecd",
@@ -11555,7 +11805,8 @@
      ]
     ]
    },
-   "file": "/album/stickers/maccabi-haifa/35.webp"
+   "file": "/album/stickers/maccabi-haifa/35.webp",
+   "rev": "155137d86a"
   },
   "maccabi-haifa:36": {
    "person_id": "pl_bf54e39730",
@@ -11575,7 +11826,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/maccabi-haifa/36.webp"
+   "file": "/album/stickers/maccabi-haifa/36.webp",
+   "rev": "7bb5d4b906"
   },
   "olympiacos:1": {
    "person_id": "pl_d91694c669",
@@ -11595,7 +11847,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/olympiacos/1.webp"
+   "file": "/album/stickers/olympiacos/1.webp",
+   "rev": "15551489bf"
   },
   "olympiacos:2": {
    "person_id": "pl_f37897bdc8",
@@ -11615,7 +11868,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/olympiacos/2.webp"
+   "file": "/album/stickers/olympiacos/2.webp",
+   "rev": "9ad7d80c2a"
   },
   "olympiacos:3": {
    "person_id": "pl_8cf849eb0d",
@@ -11909,7 +12163,8 @@
      ]
     ]
    },
-   "file": "/album/stickers/olympiacos/3.webp"
+   "file": "/album/stickers/olympiacos/3.webp",
+   "rev": "ee29737a16"
   },
   "olympiacos:4": {
    "person_id": "pl_5b2372f1c8",
@@ -11929,7 +12184,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/olympiacos/4.webp"
+   "file": "/album/stickers/olympiacos/4.webp",
+   "rev": "55ee54a53a"
   },
   "olympiacos:5": {
    "person_id": "pl_a4607c4c6c",
@@ -11949,7 +12205,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/olympiacos/5.webp"
+   "file": "/album/stickers/olympiacos/5.webp",
+   "rev": "4ce6a070e4"
   },
   "olympiacos:6": {
    "person_id": "pl_281d5b1b5e",
@@ -11969,7 +12226,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/olympiacos/6.webp"
+   "file": "/album/stickers/olympiacos/6.webp",
+   "rev": "e7f60c4518"
   },
   "olympiacos:7": {
    "person_id": "pl_03ad8c4dbb",
@@ -11989,7 +12247,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/olympiacos/7.webp"
+   "file": "/album/stickers/olympiacos/7.webp",
+   "rev": "7835e170fa"
   },
   "olympiacos:8": {
    "person_id": "pl_aeeeee7580",
@@ -12009,7 +12268,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/olympiacos/8.webp"
+   "file": "/album/stickers/olympiacos/8.webp",
+   "rev": "8c1540c5a4"
   },
   "olympiacos:9": {
    "person_id": "pl_68311278eb",
@@ -12029,7 +12289,8 @@
     "moustache": true,
     "measured": false
    },
-   "file": "/album/stickers/olympiacos/9.webp"
+   "file": "/album/stickers/olympiacos/9.webp",
+   "rev": "8b706d3daa"
   },
   "olympiacos:10": {
    "person_id": "pl_99e80b876a",
@@ -12049,7 +12310,8 @@
     "moustache": true,
     "measured": false
    },
-   "file": "/album/stickers/olympiacos/10.webp"
+   "file": "/album/stickers/olympiacos/10.webp",
+   "rev": "7cf9a1ec79"
   },
   "olympiacos:11": {
    "person_id": "pl_a5f6379c0a",
@@ -12069,7 +12331,8 @@
     "moustache": true,
     "measured": false
    },
-   "file": "/album/stickers/olympiacos/11.webp"
+   "file": "/album/stickers/olympiacos/11.webp",
+   "rev": "8d4c6f72c9"
   },
   "olympiacos:12": {
    "person_id": "pl_9c3e7f6119",
@@ -12089,7 +12352,8 @@
     "moustache": true,
     "measured": false
    },
-   "file": "/album/stickers/olympiacos/12.webp"
+   "file": "/album/stickers/olympiacos/12.webp",
+   "rev": "047e56ad49"
   },
   "olympiacos:13": {
    "person_id": "pl_f9ccf6e6f0",
@@ -12109,7 +12373,8 @@
     "via": "commons"
    },
    "traits": null,
-   "file": "/album/stickers/olympiacos/13.webp"
+   "file": "/album/stickers/olympiacos/13.webp",
+   "rev": "46194e86f2"
   },
   "olympiacos:14": {
    "person_id": "pl_3c13f31050",
@@ -12129,7 +12394,8 @@
     "moustache": true,
     "measured": false
    },
-   "file": "/album/stickers/olympiacos/14.webp"
+   "file": "/album/stickers/olympiacos/14.webp",
+   "rev": "ea62b5fefb"
   },
   "olympiacos:15": {
    "person_id": "pl_b216e31d7a",
@@ -12149,7 +12415,8 @@
     "moustache": true,
     "measured": false
    },
-   "file": "/album/stickers/olympiacos/15.webp"
+   "file": "/album/stickers/olympiacos/15.webp",
+   "rev": "96d9c057ea"
   },
   "olympiacos:16": {
    "person_id": "pl_6a067be6dc",
@@ -12443,7 +12710,8 @@
      ]
     ]
    },
-   "file": "/album/stickers/olympiacos/16.webp"
+   "file": "/album/stickers/olympiacos/16.webp",
+   "rev": "7bc26ee540"
   },
   "olympiacos:17": {
    "person_id": "pl_6d9b7d7d23",
@@ -12463,7 +12731,8 @@
     "moustache": true,
     "measured": false
    },
-   "file": "/album/stickers/olympiacos/17.webp"
+   "file": "/album/stickers/olympiacos/17.webp",
+   "rev": "3d16dcb761"
   },
   "olympiacos:18": {
    "person_id": "pl_2b222112b2",
@@ -12483,7 +12752,8 @@
     "moustache": true,
     "measured": false
    },
-   "file": "/album/stickers/olympiacos/18.webp"
+   "file": "/album/stickers/olympiacos/18.webp",
+   "rev": "985c8389cd"
   },
   "olympiacos:19": {
    "person_id": "pl_e6d3233714",
@@ -12503,17 +12773,22 @@
     "moustache": true,
     "measured": false
    },
-   "file": "/album/stickers/olympiacos/19.webp"
+   "file": "/album/stickers/olympiacos/19.webp",
+   "rev": "59958c82cf"
   },
   "olympiacos:20": {
-   "person_id": "pl_4bf4a33ff5",
+   "person_id": "pl_98c34bdb25",
    "name": "Alexandros Alexandris",
    "code": "OLY–20",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q610234",
-   "source": null,
+   "source": {
+    "file": "Alexis Alexandris Section: Olympiacos No. 228 / UEFA Champions League 2001-2002 (Panini)",
+    "via": "card",
+    "image": "cards/8f2029d0d99658f98734b813.jpg"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -12523,7 +12798,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/olympiacos/20.webp"
+   "file": "/album/stickers/olympiacos/20.webp",
+   "rev": "4c9898be40"
   },
   "olympiacos:21": {
    "person_id": "pl_d9e4bd1595",
@@ -12547,7 +12823,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/olympiacos/21.webp"
+   "file": "/album/stickers/olympiacos/21.webp",
+   "rev": "d387e2f158"
   },
   "olympiacos:22": {
    "person_id": "pl_891baea909",
@@ -12571,7 +12848,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/olympiacos/22.webp"
+   "file": "/album/stickers/olympiacos/22.webp",
+   "rev": "4546e0c043"
   },
   "olympiacos:23": {
    "person_id": "pl_b25f5a3533",
@@ -12591,7 +12869,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/olympiacos/23.webp"
+   "file": "/album/stickers/olympiacos/23.webp",
+   "rev": "d25990f2be"
   },
   "olympiacos:24": {
    "person_id": "pl_56af0bc260",
@@ -12615,17 +12894,22 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/olympiacos/24.webp"
+   "file": "/album/stickers/olympiacos/24.webp",
+   "rev": "962ea2e698"
   },
   "olympiacos:25": {
-   "person_id": "pl_6e5d098fc2",
+   "person_id": "pl_7ea71012a8",
    "name": "Antonis Nikopolidis",
    "code": "OLY–25",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q221138",
-   "source": null,
+   "source": {
+    "file": "Nikopolidis Antonios Section: Olympiacos F.C. No. 192 / Superleague Ελλάδα 2009-2010 (Panini)",
+    "via": "card",
+    "image": "cards/bf9237cf4b0ec4dc8f5c7523.jpg"
+   },
    "traits": {
     "skin": "#BF8862",
     "hair": "#9A4A2A",
@@ -12909,7 +13193,8 @@
      ]
     ]
    },
-   "file": "/album/stickers/olympiacos/25.webp"
+   "file": "/album/stickers/olympiacos/25.webp",
+   "rev": "ee1bfdc041"
   },
   "olympiacos:26": {
    "person_id": "pl_c18d42a8a9",
@@ -12929,7 +13214,8 @@
     "via": "commons"
    },
    "traits": null,
-   "file": "/album/stickers/olympiacos/26.webp"
+   "file": "/album/stickers/olympiacos/26.webp",
+   "rev": "764dac27d2"
   },
   "olympiacos:27": {
    "person_id": "pl_d7903346da",
@@ -12945,7 +13231,8 @@
     "image": "cards/fm35006608.png"
    },
    "traits": null,
-   "file": "/album/stickers/olympiacos/27.webp"
+   "file": "/album/stickers/olympiacos/27.webp",
+   "rev": "57056a67dc"
   },
   "olympiacos:28": {
    "person_id": "pl_3cc7728e69",
@@ -12969,7 +13256,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/olympiacos/28.webp"
+   "file": "/album/stickers/olympiacos/28.webp",
+   "rev": "9f5ec2832c"
   },
   "olympiacos:29": {
    "person_id": "pl_55aafcd300",
@@ -12985,7 +13273,8 @@
     "image": "cards/fm688241.png"
    },
    "traits": null,
-   "file": "/album/stickers/olympiacos/29.webp"
+   "file": "/album/stickers/olympiacos/29.webp",
+   "rev": "fc2d8b170c"
   },
   "olympiacos:30": {
    "person_id": "pl_8d32903a41",
@@ -13001,7 +13290,8 @@
     "image": "cards/fm36042095.png"
    },
    "traits": null,
-   "file": "/album/stickers/olympiacos/30.webp"
+   "file": "/album/stickers/olympiacos/30.webp",
+   "rev": "b1e675a04b"
   },
   "olympiacos:31": {
    "person_id": "pl_fbc43a2d3e",
@@ -13017,7 +13307,8 @@
     "image": "cards/fm8430055.png"
    },
    "traits": null,
-   "file": "/album/stickers/olympiacos/31.webp"
+   "file": "/album/stickers/olympiacos/31.webp",
+   "rev": "53b4192376"
   },
   "olympiacos:32": {
    "person_id": "pl_424c9dd21e",
@@ -13041,7 +13332,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/olympiacos/32.webp"
+   "file": "/album/stickers/olympiacos/32.webp",
+   "rev": "edf0ec7f89"
   },
   "olympiacos:33": {
    "person_id": "pl_7e7d0e7b6b",
@@ -13057,7 +13349,8 @@
     "image": "cards/fm29023774.png"
    },
    "traits": null,
-   "file": "/album/stickers/olympiacos/33.webp"
+   "file": "/album/stickers/olympiacos/33.webp",
+   "rev": "fadf131cad"
   },
   "olympiacos:34": {
    "person_id": "pl_94388bf32f",
@@ -13081,7 +13374,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/olympiacos/34.webp"
+   "file": "/album/stickers/olympiacos/34.webp",
+   "rev": "75a4753e16"
   },
   "olympiacos:35": {
    "person_id": "pl_ea727e18c9",
@@ -13097,17 +13391,22 @@
     "image": "cards/fm36095783.png"
    },
    "traits": null,
-   "file": "/album/stickers/olympiacos/35.webp"
+   "file": "/album/stickers/olympiacos/35.webp",
+   "rev": "e73f61f23c"
   },
   "olympiacos:36": {
-   "person_id": "pl_1526b220db",
+   "person_id": "pl_4444838214",
    "name": "Ayoub El Kaabi",
    "code": "OLY–36",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q42948040",
-   "source": null,
+   "source": {
+    "file": "Ayoub El Kaabi Section: Football Manager cut-out face (sortitoutsi megapack, FM id 13197862)",
+    "via": "card",
+    "image": "cards/fm13197862.png"
+   },
    "traits": {
     "skin": "#9C6745",
     "hair": "#6B4630",
@@ -13391,7 +13690,8 @@
      ]
     ]
    },
-   "file": "/album/stickers/olympiacos/36.webp"
+   "file": "/album/stickers/olympiacos/36.webp",
+   "rev": "e645eb1ca2"
   },
   "panathinaikos:1": {
    "person_id": "pl_b5ac3103bf",
@@ -13411,7 +13711,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/panathinaikos/1.webp"
+   "file": "/album/stickers/panathinaikos/1.webp",
+   "rev": "0b80c805d1"
   },
   "panathinaikos:2": {
    "person_id": "pl_cc0ed5384e",
@@ -13705,7 +14006,8 @@
      ]
     ]
    },
-   "file": "/album/stickers/panathinaikos/2.webp"
+   "file": "/album/stickers/panathinaikos/2.webp",
+   "rev": "142ff6c855"
   },
   "panathinaikos:3": {
    "person_id": "pl_88c88ffa59",
@@ -13725,7 +14027,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/panathinaikos/3.webp"
+   "file": "/album/stickers/panathinaikos/3.webp",
+   "rev": "8cf5d3f636"
   },
   "panathinaikos:4": {
    "person_id": "pl_c75b58b946",
@@ -13745,7 +14048,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/panathinaikos/4.webp"
+   "file": "/album/stickers/panathinaikos/4.webp",
+   "rev": "7e6ce8bbe0"
   },
   "panathinaikos:5": {
    "person_id": "pl_7a38a7b7ed",
@@ -13765,7 +14069,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/panathinaikos/5.webp"
+   "file": "/album/stickers/panathinaikos/5.webp",
+   "rev": "271723d9f0"
   },
   "panathinaikos:6": {
    "person_id": "pl_f41b20db8a",
@@ -13785,7 +14090,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/panathinaikos/6.webp"
+   "file": "/album/stickers/panathinaikos/6.webp",
+   "rev": "5ebc5c58fd"
   },
   "panathinaikos:7": {
    "person_id": "pl_5973d7c26d",
@@ -14079,7 +14385,8 @@
      ]
     ]
    },
-   "file": "/album/stickers/panathinaikos/7.webp"
+   "file": "/album/stickers/panathinaikos/7.webp",
+   "rev": "c22b96bbaf"
   },
   "panathinaikos:8": {
    "person_id": "pl_b301b8a856",
@@ -14099,7 +14406,8 @@
     "moustache": true,
     "measured": false
    },
-   "file": "/album/stickers/panathinaikos/8.webp"
+   "file": "/album/stickers/panathinaikos/8.webp",
+   "rev": "193e22ba6b"
   },
   "panathinaikos:9": {
    "person_id": "pl_8f985cf94a",
@@ -14119,7 +14427,8 @@
     "moustache": true,
     "measured": false
    },
-   "file": "/album/stickers/panathinaikos/9.webp"
+   "file": "/album/stickers/panathinaikos/9.webp",
+   "rev": "3acfcc7322"
   },
   "panathinaikos:10": {
    "person_id": "pl_069a7ca5b3",
@@ -14139,7 +14448,8 @@
     "moustache": true,
     "measured": false
    },
-   "file": "/album/stickers/panathinaikos/10.webp"
+   "file": "/album/stickers/panathinaikos/10.webp",
+   "rev": "d6c3f690a6"
   },
   "panathinaikos:11": {
    "person_id": "pl_828e96b052",
@@ -14159,7 +14469,8 @@
     "moustache": true,
     "measured": false
    },
-   "file": "/album/stickers/panathinaikos/11.webp"
+   "file": "/album/stickers/panathinaikos/11.webp",
+   "rev": "b186ae3576"
   },
   "panathinaikos:12": {
    "person_id": "pl_c6216de7d2",
@@ -14179,7 +14490,8 @@
     "moustache": true,
     "measured": false
    },
-   "file": "/album/stickers/panathinaikos/12.webp"
+   "file": "/album/stickers/panathinaikos/12.webp",
+   "rev": "fba0f21ab2"
   },
   "panathinaikos:13": {
    "person_id": "pl_5947620e94",
@@ -14199,7 +14511,8 @@
     "moustache": true,
     "measured": false
    },
-   "file": "/album/stickers/panathinaikos/13.webp"
+   "file": "/album/stickers/panathinaikos/13.webp",
+   "rev": "aedc7199bf"
   },
   "panathinaikos:14": {
    "person_id": "pl_fb3c07e268",
@@ -14219,7 +14532,8 @@
     "moustache": true,
     "measured": false
    },
-   "file": "/album/stickers/panathinaikos/14.webp"
+   "file": "/album/stickers/panathinaikos/14.webp",
+   "rev": "4b9e73fbec"
   },
   "panathinaikos:15": {
    "person_id": "pl_2fdd534337",
@@ -14239,7 +14553,8 @@
     "moustache": true,
     "measured": false
    },
-   "file": "/album/stickers/panathinaikos/15.webp"
+   "file": "/album/stickers/panathinaikos/15.webp",
+   "rev": "849342b16e"
   },
   "panathinaikos:16": {
    "person_id": "pl_0773c8b7ce",
@@ -14259,7 +14574,8 @@
     "moustache": true,
     "measured": false
    },
-   "file": "/album/stickers/panathinaikos/16.webp"
+   "file": "/album/stickers/panathinaikos/16.webp",
+   "rev": "911ff872b1"
   },
   "panathinaikos:17": {
    "person_id": "pl_6e5d098fc2",
@@ -14275,7 +14591,8 @@
     "image": "cards/bf9237cf4b0ec4dc8f5c7523.jpg"
    },
    "traits": null,
-   "file": "/album/stickers/panathinaikos/17.webp"
+   "file": "/album/stickers/panathinaikos/17.webp",
+   "rev": "22461cc770"
   },
   "panathinaikos:18": {
    "person_id": "pl_7006205c21",
@@ -14295,7 +14612,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/panathinaikos/18.webp"
+   "file": "/album/stickers/panathinaikos/18.webp",
+   "rev": "ac078e8cb3"
   },
   "panathinaikos:19": {
    "person_id": "pl_de830e9aff",
@@ -14315,17 +14633,22 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/panathinaikos/19.webp"
+   "file": "/album/stickers/panathinaikos/19.webp",
+   "rev": "7ef4a3d492"
   },
   "panathinaikos:20": {
-   "person_id": "pl_2ec8854188",
+   "person_id": "pl_c5061fb9fc",
    "name": "Angelos Basinas",
    "code": "PAO–20",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q221142",
-   "source": null,
+   "source": {
+    "file": "Angelos Basinas Section: Hellas No. 174 / FIFA World Cup South Africa 2010 (Panini)",
+    "via": "card",
+    "image": "cards/a1e6306fc4080883f9e907ee.jpg"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -14335,7 +14658,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/panathinaikos/20.webp"
+   "file": "/album/stickers/panathinaikos/20.webp",
+   "rev": "1a9da6cfe4"
   },
   "panathinaikos:21": {
    "person_id": "pl_242b335503",
@@ -14351,7 +14675,8 @@
     "image": "cards/0118aa205a0dc00a170deedf.jpg"
    },
    "traits": null,
-   "file": "/album/stickers/panathinaikos/21.webp"
+   "file": "/album/stickers/panathinaikos/21.webp",
+   "rev": "2a09f1ed79"
   },
   "panathinaikos:22": {
    "person_id": "pl_576c8c46f7",
@@ -14367,7 +14692,8 @@
     "image": "cards/fm36037258.png"
    },
    "traits": null,
-   "file": "/album/stickers/panathinaikos/22.webp"
+   "file": "/album/stickers/panathinaikos/22.webp",
+   "rev": "50d6285601"
   },
   "panathinaikos:23": {
    "person_id": "pl_607fbd170e",
@@ -14665,7 +14991,8 @@
      ]
     ]
    },
-   "file": "/album/stickers/panathinaikos/23.webp"
+   "file": "/album/stickers/panathinaikos/23.webp",
+   "rev": "68f55c53a3"
   },
   "panathinaikos:24": {
    "person_id": "pl_f8cab892a1",
@@ -14681,7 +15008,8 @@
     "image": "cards/fm678473.png"
    },
    "traits": null,
-   "file": "/album/stickers/panathinaikos/24.webp"
+   "file": "/album/stickers/panathinaikos/24.webp",
+   "rev": "06d75922d5"
   },
   "panathinaikos:25": {
    "person_id": "pl_60cff3ce83",
@@ -14697,7 +15025,8 @@
     "image": "cards/fm8111329.png"
    },
    "traits": null,
-   "file": "/album/stickers/panathinaikos/25.webp"
+   "file": "/album/stickers/panathinaikos/25.webp",
+   "rev": "efc367092d"
   },
   "panathinaikos:26": {
    "person_id": "pl_e525bf65c3",
@@ -14713,7 +15042,8 @@
     "image": "cards/fm36047397.png"
    },
    "traits": null,
-   "file": "/album/stickers/panathinaikos/26.webp"
+   "file": "/album/stickers/panathinaikos/26.webp",
+   "rev": "8f2738d54b"
   },
   "panathinaikos:27": {
    "person_id": "pl_36bb308848",
@@ -14733,7 +15063,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/panathinaikos/27.webp"
+   "file": "/album/stickers/panathinaikos/27.webp",
+   "rev": "75f3c6a5c1"
   },
   "panathinaikos:28": {
    "person_id": "pl_9e69c098a0",
@@ -14753,7 +15084,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/panathinaikos/28.webp"
+   "file": "/album/stickers/panathinaikos/28.webp",
+   "rev": "c034fb7ce0"
   },
   "panathinaikos:29": {
    "person_id": "pl_e1908f3c0f",
@@ -14777,7 +15109,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/panathinaikos/29.webp"
+   "file": "/album/stickers/panathinaikos/29.webp",
+   "rev": "703420e178"
   },
   "panathinaikos:30": {
    "person_id": "pl_9290102c2c",
@@ -14793,7 +15126,8 @@
     "image": "cards/fm5006431.png"
    },
    "traits": null,
-   "file": "/album/stickers/panathinaikos/30.webp"
+   "file": "/album/stickers/panathinaikos/30.webp",
+   "rev": "9c8114ce86"
   },
   "panathinaikos:31": {
    "person_id": "pl_7d4addcf72",
@@ -14817,7 +15151,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/panathinaikos/31.webp"
+   "file": "/album/stickers/panathinaikos/31.webp",
+   "rev": "4dfd5c85de"
   },
   "panathinaikos:32": {
    "person_id": "pl_cf5d25d7fa",
@@ -14841,7 +15176,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/panathinaikos/32.webp"
+   "file": "/album/stickers/panathinaikos/32.webp",
+   "rev": "205900ae08"
   },
   "panathinaikos:33": {
    "person_id": "pl_12e2690bce",
@@ -14865,7 +15201,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/panathinaikos/33.webp"
+   "file": "/album/stickers/panathinaikos/33.webp",
+   "rev": "478ac2efce"
   },
   "panathinaikos:34": {
    "person_id": "pl_752dc7abd1",
@@ -14881,7 +15218,8 @@
     "image": "cards/fm62083377.png"
    },
    "traits": null,
-   "file": "/album/stickers/panathinaikos/34.webp"
+   "file": "/album/stickers/panathinaikos/34.webp",
+   "rev": "7384ad8994"
   },
   "panathinaikos:35": {
    "person_id": "pl_5f2bc5b6f8",
@@ -14905,7 +15243,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/panathinaikos/35.webp"
+   "file": "/album/stickers/panathinaikos/35.webp",
+   "rev": "8e71d7f765"
   },
   "panathinaikos:36": {
    "person_id": "pl_8b95fc3568",
@@ -14921,7 +15260,8 @@
     "image": "cards/fm62015188.png"
    },
    "traits": null,
-   "file": "/album/stickers/panathinaikos/36.webp"
+   "file": "/album/stickers/panathinaikos/36.webp",
+   "rev": "6177add677"
   },
   "raja-casablanca:1": {
    "person_id": "pl_850f90e1f6",
@@ -14941,7 +15281,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/raja-casablanca/1.webp"
+   "file": "/album/stickers/raja-casablanca/1.webp",
+   "rev": "2f3b0a456e"
   },
   "raja-casablanca:2": {
    "person_id": "pl_3794e3c283",
@@ -14961,7 +15302,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/raja-casablanca/2.webp"
+   "file": "/album/stickers/raja-casablanca/2.webp",
+   "rev": "188fca2f44"
   },
   "raja-casablanca:3": {
    "person_id": "pl_b795aa8809",
@@ -14981,7 +15323,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/raja-casablanca/3.webp"
+   "file": "/album/stickers/raja-casablanca/3.webp",
+   "rev": "d6f62c26bc"
   },
   "raja-casablanca:4": {
    "person_id": "pl_f454206cde",
@@ -15001,7 +15344,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/raja-casablanca/4.webp"
+   "file": "/album/stickers/raja-casablanca/4.webp",
+   "rev": "2c35633d72"
   },
   "raja-casablanca:5": {
    "person_id": "pl_794b7e989e",
@@ -15021,7 +15365,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/raja-casablanca/5.webp"
+   "file": "/album/stickers/raja-casablanca/5.webp",
+   "rev": "0198e31a77"
   },
   "raja-casablanca:6": {
    "person_id": "pl_da152e6bc5",
@@ -15041,7 +15386,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/raja-casablanca/6.webp"
+   "file": "/album/stickers/raja-casablanca/6.webp",
+   "rev": "2e7531bf68"
   },
   "raja-casablanca:7": {
    "person_id": "pl_f144b30254",
@@ -15061,7 +15407,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/raja-casablanca/7.webp"
+   "file": "/album/stickers/raja-casablanca/7.webp",
+   "rev": "80db4c029c"
   },
   "raja-casablanca:8": {
    "person_id": "pl_1492605672",
@@ -15081,7 +15428,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/raja-casablanca/8.webp"
+   "file": "/album/stickers/raja-casablanca/8.webp",
+   "rev": "1c8471a907"
   },
   "raja-casablanca:9": {
    "person_id": "pl_e24a389437",
@@ -15101,7 +15449,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/raja-casablanca/9.webp"
+   "file": "/album/stickers/raja-casablanca/9.webp",
+   "rev": "e331aae62d"
   },
   "raja-casablanca:10": {
    "person_id": "pl_a43e7fa427",
@@ -15399,7 +15748,8 @@
      ]
     ]
    },
-   "file": "/album/stickers/raja-casablanca/10.webp"
+   "file": "/album/stickers/raja-casablanca/10.webp",
+   "rev": "5ba3823281"
   },
   "raja-casablanca:11": {
    "person_id": "pl_f2909e8737",
@@ -15419,7 +15769,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/raja-casablanca/11.webp"
+   "file": "/album/stickers/raja-casablanca/11.webp",
+   "rev": "65a21966a4"
   },
   "raja-casablanca:12": {
    "person_id": "pl_dd135cfc70",
@@ -15439,7 +15790,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/raja-casablanca/12.webp"
+   "file": "/album/stickers/raja-casablanca/12.webp",
+   "rev": "cd2cce77e4"
   },
   "raja-casablanca:13": {
    "person_id": "pl_a0ff919a8e",
@@ -15459,7 +15811,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/raja-casablanca/13.webp"
+   "file": "/album/stickers/raja-casablanca/13.webp",
+   "rev": "73fe7f0700"
   },
   "raja-casablanca:14": {
    "person_id": "pl_8814eb9eec",
@@ -15479,7 +15832,8 @@
     "moustache": true,
     "measured": false
    },
-   "file": "/album/stickers/raja-casablanca/14.webp"
+   "file": "/album/stickers/raja-casablanca/14.webp",
+   "rev": "b5a9020dad"
   },
   "raja-casablanca:15": {
    "person_id": "pl_f371678ccc",
@@ -15499,7 +15853,8 @@
     "moustache": true,
     "measured": false
    },
-   "file": "/album/stickers/raja-casablanca/15.webp"
+   "file": "/album/stickers/raja-casablanca/15.webp",
+   "rev": "e4641995b9"
   },
   "raja-casablanca:16": {
    "person_id": "pl_1cb8bb2be5",
@@ -15519,7 +15874,8 @@
     "moustache": true,
     "measured": false
    },
-   "file": "/album/stickers/raja-casablanca/16.webp"
+   "file": "/album/stickers/raja-casablanca/16.webp",
+   "rev": "1fc24a6f36"
   },
   "raja-casablanca:17": {
    "person_id": "pl_7e087f99c5",
@@ -15539,7 +15895,8 @@
     "moustache": true,
     "measured": false
    },
-   "file": "/album/stickers/raja-casablanca/17.webp"
+   "file": "/album/stickers/raja-casablanca/17.webp",
+   "rev": "1713716452"
   },
   "raja-casablanca:18": {
    "person_id": "pl_c0bef5f093",
@@ -15559,7 +15916,8 @@
     "moustache": true,
     "measured": false
    },
-   "file": "/album/stickers/raja-casablanca/18.webp"
+   "file": "/album/stickers/raja-casablanca/18.webp",
+   "rev": "7e9702c695"
   },
   "raja-casablanca:19": {
    "person_id": "pl_ac43b9b462",
@@ -15579,7 +15937,8 @@
     "moustache": true,
     "measured": false
    },
-   "file": "/album/stickers/raja-casablanca/19.webp"
+   "file": "/album/stickers/raja-casablanca/19.webp",
+   "rev": "1604d3c338"
   },
   "raja-casablanca:20": {
    "person_id": "pl_7fa583499c",
@@ -15599,7 +15958,8 @@
     "moustache": true,
     "measured": false
    },
-   "file": "/album/stickers/raja-casablanca/20.webp"
+   "file": "/album/stickers/raja-casablanca/20.webp",
+   "rev": "e35d91eddd"
   },
   "raja-casablanca:21": {
    "person_id": "pl_8035beea83",
@@ -15619,7 +15979,8 @@
     "moustache": true,
     "measured": false
    },
-   "file": "/album/stickers/raja-casablanca/21.webp"
+   "file": "/album/stickers/raja-casablanca/21.webp",
+   "rev": "e85f64d216"
   },
   "raja-casablanca:22": {
    "person_id": "pl_14368bc3fb",
@@ -15639,7 +16000,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/raja-casablanca/22.webp"
+   "file": "/album/stickers/raja-casablanca/22.webp",
+   "rev": "25099d44da"
   },
   "raja-casablanca:23": {
    "person_id": "pl_39610f6b33",
@@ -15663,7 +16025,8 @@
     "moustache": true,
     "measured": false
    },
-   "file": "/album/stickers/raja-casablanca/23.webp"
+   "file": "/album/stickers/raja-casablanca/23.webp",
+   "rev": "294d53bd23"
   },
   "raja-casablanca:24": {
    "person_id": "pl_45511bdf27",
@@ -15683,7 +16046,8 @@
     "moustache": true,
     "measured": false
    },
-   "file": "/album/stickers/raja-casablanca/24.webp"
+   "file": "/album/stickers/raja-casablanca/24.webp",
+   "rev": "0a8c246765"
   },
   "raja-casablanca:25": {
    "person_id": "pl_824b2c27d0",
@@ -15703,7 +16067,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/raja-casablanca/25.webp"
+   "file": "/album/stickers/raja-casablanca/25.webp",
+   "rev": "53c86455c7"
   },
   "raja-casablanca:26": {
    "person_id": "pl_9f6e0142d8",
@@ -15723,7 +16088,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/raja-casablanca/26.webp"
+   "file": "/album/stickers/raja-casablanca/26.webp",
+   "rev": "f1d2e92657"
   },
   "raja-casablanca:27": {
    "person_id": "pl_2ddbb946d5",
@@ -15743,7 +16109,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/raja-casablanca/27.webp"
+   "file": "/album/stickers/raja-casablanca/27.webp",
+   "rev": "eeb892647a"
   },
   "raja-casablanca:28": {
    "person_id": "pl_3af96a1cec",
@@ -15763,7 +16130,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/raja-casablanca/28.webp"
+   "file": "/album/stickers/raja-casablanca/28.webp",
+   "rev": "dbc8b3ffa6"
   },
   "raja-casablanca:29": {
    "person_id": "pl_d107703747",
@@ -15783,7 +16151,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/raja-casablanca/29.webp"
+   "file": "/album/stickers/raja-casablanca/29.webp",
+   "rev": "4de95210ef"
   },
   "raja-casablanca:30": {
    "person_id": "pl_2bd21d1ddb",
@@ -15799,7 +16168,8 @@
     "image": "cards/fm12016984.png"
    },
    "traits": null,
-   "file": "/album/stickers/raja-casablanca/30.webp"
+   "file": "/album/stickers/raja-casablanca/30.webp",
+   "rev": "495f6e056f"
   },
   "raja-casablanca:31": {
    "person_id": "pl_9f0a038458",
@@ -15815,7 +16185,8 @@
     "image": "cards/fm8627760.png"
    },
    "traits": null,
-   "file": "/album/stickers/raja-casablanca/31.webp"
+   "file": "/album/stickers/raja-casablanca/31.webp",
+   "rev": "31d1de884c"
   },
   "raja-casablanca:32": {
    "person_id": "pl_bffc223739",
@@ -15831,7 +16202,8 @@
     "image": "cards/fm12010853.png"
    },
    "traits": null,
-   "file": "/album/stickers/raja-casablanca/32.webp"
+   "file": "/album/stickers/raja-casablanca/32.webp",
+   "rev": "26e74df0f3"
   },
   "raja-casablanca:33": {
    "person_id": "pl_b3c3c88813",
@@ -15855,7 +16227,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/raja-casablanca/33.webp"
+   "file": "/album/stickers/raja-casablanca/33.webp",
+   "rev": "a6da39204b"
   },
   "raja-casablanca:34": {
    "person_id": "pl_2b6e5322a6",
@@ -15879,7 +16252,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/raja-casablanca/34.webp"
+   "file": "/album/stickers/raja-casablanca/34.webp",
+   "rev": "c4f77d9306"
   },
   "raja-casablanca:35": {
    "person_id": "pl_e866b24331",
@@ -15903,7 +16277,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/raja-casablanca/35.webp"
+   "file": "/album/stickers/raja-casablanca/35.webp",
+   "rev": "bfb4ce702b"
   },
   "raja-casablanca:36": {
    "person_id": "pl_b095846b58",
@@ -15927,7 +16302,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/raja-casablanca/36.webp"
+   "file": "/album/stickers/raja-casablanca/36.webp",
+   "rev": "dbc6ad26e8"
   },
   "st-pauli:1": {
    "person_id": "pl_e673aa139c",
@@ -15947,7 +16323,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/st-pauli/1.webp"
+   "file": "/album/stickers/st-pauli/1.webp",
+   "rev": "85e490f8ff"
   },
   "st-pauli:2": {
    "person_id": "pl_2c0466cb95",
@@ -15967,7 +16344,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/st-pauli/2.webp"
+   "file": "/album/stickers/st-pauli/2.webp",
+   "rev": "18ff192833"
   },
   "st-pauli:3": {
    "person_id": "pl_483087c17b",
@@ -15987,7 +16365,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/st-pauli/3.webp"
+   "file": "/album/stickers/st-pauli/3.webp",
+   "rev": "a0ccc8f051"
   },
   "st-pauli:4": {
    "person_id": "pl_240717d804",
@@ -16007,7 +16386,8 @@
     "moustache": true,
     "measured": false
    },
-   "file": "/album/stickers/st-pauli/4.webp"
+   "file": "/album/stickers/st-pauli/4.webp",
+   "rev": "aa5c80e397"
   },
   "st-pauli:5": {
    "person_id": "pl_37f5139a16",
@@ -16031,7 +16411,8 @@
     "moustache": true,
     "measured": false
    },
-   "file": "/album/stickers/st-pauli/5.webp"
+   "file": "/album/stickers/st-pauli/5.webp",
+   "rev": "64dda86365"
   },
   "st-pauli:6": {
    "person_id": "pl_3fd0f78d49",
@@ -16055,7 +16436,8 @@
     "moustache": true,
     "measured": false
    },
-   "file": "/album/stickers/st-pauli/6.webp"
+   "file": "/album/stickers/st-pauli/6.webp",
+   "rev": "bc779fd58e"
   },
   "st-pauli:7": {
    "person_id": "pl_52afa7b955",
@@ -16075,7 +16457,8 @@
     "moustache": true,
     "measured": false
    },
-   "file": "/album/stickers/st-pauli/7.webp"
+   "file": "/album/stickers/st-pauli/7.webp",
+   "rev": "e2a824a568"
   },
   "st-pauli:8": {
    "person_id": "pl_ef55af8598",
@@ -16091,7 +16474,8 @@
     "image": "cards/7ccf65744bb2f368e16c4430.jpg"
    },
    "traits": null,
-   "file": "/album/stickers/st-pauli/8.webp"
+   "file": "/album/stickers/st-pauli/8.webp",
+   "rev": "2907059302"
   },
   "st-pauli:9": {
    "person_id": "pl_4ba7d8d0ec",
@@ -16107,7 +16491,8 @@
     "image": "cards/b491e29f1f58b073aef49fd7.jpg"
    },
    "traits": null,
-   "file": "/album/stickers/st-pauli/9.webp"
+   "file": "/album/stickers/st-pauli/9.webp",
+   "rev": "04c4a5e158"
   },
   "st-pauli:10": {
    "person_id": "pl_b947066947",
@@ -16123,7 +16508,8 @@
     "image": "cards/f21469e75e9e8f041061f35f.jpg"
    },
    "traits": null,
-   "file": "/album/stickers/st-pauli/10.webp"
+   "file": "/album/stickers/st-pauli/10.webp",
+   "rev": "bd40bc77e8"
   },
   "st-pauli:11": {
    "person_id": "pl_e00c86fc1d",
@@ -16139,7 +16525,8 @@
     "image": "cards/8a825458bfbe204f3cba308c.jpg"
    },
    "traits": null,
-   "file": "/album/stickers/st-pauli/11.webp"
+   "file": "/album/stickers/st-pauli/11.webp",
+   "rev": "672db1150e"
   },
   "st-pauli:12": {
    "person_id": "pl_3ac666fafc",
@@ -16159,7 +16546,8 @@
     "moustache": true,
     "measured": false
    },
-   "file": "/album/stickers/st-pauli/12.webp"
+   "file": "/album/stickers/st-pauli/12.webp",
+   "rev": "4a5ed2cc0a"
   },
   "st-pauli:13": {
    "person_id": "pl_dfa9257147",
@@ -16175,7 +16563,8 @@
     "image": "cards/3dd386626bcb85b26725235d.jpg"
    },
    "traits": null,
-   "file": "/album/stickers/st-pauli/13.webp"
+   "file": "/album/stickers/st-pauli/13.webp",
+   "rev": "3867aedc5f"
   },
   "st-pauli:14": {
    "person_id": "pl_7aec0aecd6",
@@ -16191,7 +16580,8 @@
     "image": "cards/220705279a075a8ffdf490d6.jpg"
    },
    "traits": null,
-   "file": "/album/stickers/st-pauli/14.webp"
+   "file": "/album/stickers/st-pauli/14.webp",
+   "rev": "73287c0e8d"
   },
   "st-pauli:15": {
    "person_id": "pl_b3899f78ce",
@@ -16211,7 +16601,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/st-pauli/15.webp"
+   "file": "/album/stickers/st-pauli/15.webp",
+   "rev": "04be45c08c"
   },
   "st-pauli:16": {
    "person_id": "pl_a79f368f04",
@@ -16227,7 +16618,8 @@
     "image": "cards/04a301233acde90eba6a811a.jpg"
    },
    "traits": null,
-   "file": "/album/stickers/st-pauli/16.webp"
+   "file": "/album/stickers/st-pauli/16.webp",
+   "rev": "6680b5cb28"
   },
   "st-pauli:17": {
    "person_id": "pl_841541602b",
@@ -16243,7 +16635,8 @@
     "image": "cards/741b17a143690531ab94b525.jpg"
    },
    "traits": null,
-   "file": "/album/stickers/st-pauli/17.webp"
+   "file": "/album/stickers/st-pauli/17.webp",
+   "rev": "0c9da4ab63"
   },
   "st-pauli:18": {
    "person_id": "pl_b74e2e6449",
@@ -16263,7 +16656,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/st-pauli/18.webp"
+   "file": "/album/stickers/st-pauli/18.webp",
+   "rev": "6a486b0189"
   },
   "st-pauli:19": {
    "person_id": "pl_e64773570b",
@@ -16279,7 +16673,8 @@
     "image": "cards/fedb05c317f58f917963e91f.jpg"
    },
    "traits": null,
-   "file": "/album/stickers/st-pauli/19.webp"
+   "file": "/album/stickers/st-pauli/19.webp",
+   "rev": "571e50f9c5"
   },
   "st-pauli:20": {
    "person_id": "pl_802c4f0a4f",
@@ -16299,7 +16694,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/st-pauli/20.webp"
+   "file": "/album/stickers/st-pauli/20.webp",
+   "rev": "c58a145423"
   },
   "st-pauli:21": {
    "person_id": "pl_7602bd54b5",
@@ -16315,7 +16711,8 @@
     "image": "cards/fm8708026.png"
    },
    "traits": null,
-   "file": "/album/stickers/st-pauli/21.webp"
+   "file": "/album/stickers/st-pauli/21.webp",
+   "rev": "e5c419a72f"
   },
   "st-pauli:22": {
    "person_id": "pl_6fa37de643",
@@ -16331,7 +16728,8 @@
     "image": "cards/fm15462.png"
    },
    "traits": null,
-   "file": "/album/stickers/st-pauli/22.webp"
+   "file": "/album/stickers/st-pauli/22.webp",
+   "rev": "fa8b2caafa"
   },
   "st-pauli:23": {
    "person_id": "pl_30104e95ea",
@@ -16629,7 +17027,8 @@
      ]
     ]
    },
-   "file": "/album/stickers/st-pauli/23.webp"
+   "file": "/album/stickers/st-pauli/23.webp",
+   "rev": "caab1e4fd9"
   },
   "st-pauli:24": {
    "person_id": "pl_a576838474",
@@ -16645,7 +17044,8 @@
     "image": "cards/fm890211.png"
    },
    "traits": null,
-   "file": "/album/stickers/st-pauli/24.webp"
+   "file": "/album/stickers/st-pauli/24.webp",
+   "rev": "30a6be446e"
   },
   "st-pauli:25": {
    "person_id": "pl_582d072470",
@@ -16661,7 +17061,8 @@
     "image": "cards/b8cfa2fd0453050863ea2495.jpg"
    },
    "traits": null,
-   "file": "/album/stickers/st-pauli/25.webp"
+   "file": "/album/stickers/st-pauli/25.webp",
+   "rev": "f651a0752c"
   },
   "st-pauli:26": {
    "person_id": "pl_2b7e961db0",
@@ -16677,7 +17078,8 @@
     "image": "cards/fm35005529.png"
    },
    "traits": null,
-   "file": "/album/stickers/st-pauli/26.webp"
+   "file": "/album/stickers/st-pauli/26.webp",
+   "rev": "4573dc4057"
   },
   "st-pauli:27": {
    "person_id": "pl_95f851fe63",
@@ -16693,7 +17095,8 @@
     "image": "cards/fm92018031.png"
    },
    "traits": null,
-   "file": "/album/stickers/st-pauli/27.webp"
+   "file": "/album/stickers/st-pauli/27.webp",
+   "rev": "ef17f756a5"
   },
   "st-pauli:28": {
    "person_id": "pl_90dc61c317",
@@ -16709,7 +17112,8 @@
     "image": "cards/fm91003497.png"
    },
    "traits": null,
-   "file": "/album/stickers/st-pauli/28.webp"
+   "file": "/album/stickers/st-pauli/28.webp",
+   "rev": "59b29ab0bc"
   },
   "st-pauli:29": {
    "person_id": "pl_3690a5a0c4",
@@ -16725,7 +17129,8 @@
     "image": "cards/fm92065520.png"
    },
    "traits": null,
-   "file": "/album/stickers/st-pauli/29.webp"
+   "file": "/album/stickers/st-pauli/29.webp",
+   "rev": "0f22fe6aea"
   },
   "st-pauli:30": {
    "person_id": "pl_2d3478826b",
@@ -16741,7 +17146,8 @@
     "image": "cards/fm91003948.png"
    },
    "traits": null,
-   "file": "/album/stickers/st-pauli/30.webp"
+   "file": "/album/stickers/st-pauli/30.webp",
+   "rev": "394f03b624"
   },
   "st-pauli:31": {
    "person_id": "pl_1214260f2c",
@@ -16757,7 +17163,8 @@
     "image": "cards/fm96000016.png"
    },
    "traits": null,
-   "file": "/album/stickers/st-pauli/31.webp"
+   "file": "/album/stickers/st-pauli/31.webp",
+   "rev": "a0ef2ad8af"
   },
   "st-pauli:32": {
    "person_id": "pl_dfab3661d6",
@@ -16781,7 +17188,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/st-pauli/32.webp"
+   "file": "/album/stickers/st-pauli/32.webp",
+   "rev": "de16d58c28"
   },
   "st-pauli:33": {
    "person_id": "pl_b752c2af4f",
@@ -16805,7 +17213,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/st-pauli/33.webp"
+   "file": "/album/stickers/st-pauli/33.webp",
+   "rev": "40eab7cb5f"
   },
   "st-pauli:34": {
    "person_id": "pl_062980ce89",
@@ -16821,7 +17230,8 @@
     "image": "cards/fm91143690.png"
    },
    "traits": null,
-   "file": "/album/stickers/st-pauli/34.webp"
+   "file": "/album/stickers/st-pauli/34.webp",
+   "rev": "636157584b"
   },
   "st-pauli:35": {
    "person_id": "pl_55eae7c823",
@@ -16845,27 +17255,29 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/st-pauli/35.webp"
+   "file": "/album/stickers/st-pauli/35.webp",
+   "rev": "c012272001"
   },
   "st-pauli:36": {
    "person_id": "pl_5da9b46e0e",
    "name": "Dapo Afolayan",
    "code": "STP–36",
-   "status": "silhouette",
+   "status": "photo",
    "portrait": null,
-   "frame": null,
+   "frame": "club",
    "qid": "Q59924705",
-   "source": null,
-   "traits": {
-    "skin": "#D7A57E",
-    "hair": "#3B2A20",
-    "hairName": "dark",
-    "length": "short",
-    "beard": false,
-    "moustache": false,
-    "measured": false
+   "source": {
+    "file": "2025-04-23 - FC St Pauli - Oladapo Afolayan.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:2025-04-23_-_FC_St_Pauli_-_Oladapo_Afolayan.jpg",
+    "author": "Lanthan2003",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "date": "2025-04-23 12:51:46",
+    "via": "commons"
    },
-   "file": "/album/stickers/st-pauli/36.webp"
+   "traits": null,
+   "file": "/album/stickers/st-pauli/36.webp",
+   "rev": "24439d8041"
   },
   "wydad-casablanca:1": {
    "person_id": "pl_21e9519372",
@@ -16885,7 +17297,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/wydad-casablanca/1.webp"
+   "file": "/album/stickers/wydad-casablanca/1.webp",
+   "rev": "61bc6f4e4e"
   },
   "wydad-casablanca:2": {
    "person_id": "pl_d98ca1acdc",
@@ -16905,7 +17318,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/wydad-casablanca/2.webp"
+   "file": "/album/stickers/wydad-casablanca/2.webp",
+   "rev": "3aa4c5d5cf"
   },
   "wydad-casablanca:3": {
    "person_id": "pl_3a38ee24cc",
@@ -16925,7 +17339,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/wydad-casablanca/3.webp"
+   "file": "/album/stickers/wydad-casablanca/3.webp",
+   "rev": "a8a0d2a435"
   },
   "wydad-casablanca:4": {
    "person_id": "pl_4236668194",
@@ -16945,7 +17360,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/wydad-casablanca/4.webp"
+   "file": "/album/stickers/wydad-casablanca/4.webp",
+   "rev": "20d759bf38"
   },
   "wydad-casablanca:5": {
    "person_id": "pl_ec1bd909aa",
@@ -17239,7 +17655,8 @@
      ]
     ]
    },
-   "file": "/album/stickers/wydad-casablanca/5.webp"
+   "file": "/album/stickers/wydad-casablanca/5.webp",
+   "rev": "3b578a1a51"
   },
   "wydad-casablanca:6": {
    "person_id": "pl_cc5771fdff",
@@ -17533,7 +17950,8 @@
      ]
     ]
    },
-   "file": "/album/stickers/wydad-casablanca/6.webp"
+   "file": "/album/stickers/wydad-casablanca/6.webp",
+   "rev": "9d572fc6e2"
   },
   "wydad-casablanca:7": {
    "person_id": "pl_0f90811cbe",
@@ -17549,17 +17967,22 @@
     "image": "cards/9519f57402431b73ac9182ca.jpg"
    },
    "traits": null,
-   "file": "/album/stickers/wydad-casablanca/7.webp"
+   "file": "/album/stickers/wydad-casablanca/7.webp",
+   "rev": "c2c4739a7c"
   },
   "wydad-casablanca:8": {
-   "person_id": "pl_6bd522c71c",
+   "person_id": "pl_a8ecc4c768",
    "name": "Khalil Azmi",
    "code": "WAC–08",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q2627231",
-   "source": null,
+   "source": {
+    "file": "Khalil Azmi Section: Marrocos No. 397 / Campeonato De Futebol Mundial 1994 (Panini)",
+    "via": "card",
+    "image": "cards/b5316f6b6104d07b1d2ea7bd.jpg"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -17569,7 +17992,8 @@
     "moustache": true,
     "measured": false
    },
-   "file": "/album/stickers/wydad-casablanca/8.webp"
+   "file": "/album/stickers/wydad-casablanca/8.webp",
+   "rev": "aa1c114efb"
   },
   "wydad-casablanca:9": {
    "person_id": "pl_61db26c62e",
@@ -17589,7 +18013,8 @@
     "via": "commons"
    },
    "traits": null,
-   "file": "/album/stickers/wydad-casablanca/9.webp"
+   "file": "/album/stickers/wydad-casablanca/9.webp",
+   "rev": "780512b7de"
   },
   "wydad-casablanca:10": {
    "person_id": "pl_b2b23916e0",
@@ -17613,7 +18038,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/wydad-casablanca/10.webp"
+   "file": "/album/stickers/wydad-casablanca/10.webp",
+   "rev": "772076a4ae"
   },
   "wydad-casablanca:11": {
    "person_id": "pl_aa4776fb4b",
@@ -17637,7 +18063,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/wydad-casablanca/11.webp"
+   "file": "/album/stickers/wydad-casablanca/11.webp",
+   "rev": "e837edf050"
   },
   "wydad-casablanca:12": {
    "person_id": "pl_42b0e237d9",
@@ -17657,7 +18084,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/wydad-casablanca/12.webp"
+   "file": "/album/stickers/wydad-casablanca/12.webp",
+   "rev": "b122c9b861"
   },
   "wydad-casablanca:13": {
    "person_id": "pl_d10f3ca923",
@@ -17955,7 +18383,8 @@
      ]
     ]
    },
-   "file": "/album/stickers/wydad-casablanca/13.webp"
+   "file": "/album/stickers/wydad-casablanca/13.webp",
+   "rev": "6251f16e63"
   },
   "wydad-casablanca:14": {
    "person_id": "pl_ed1a546398",
@@ -17975,7 +18404,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/wydad-casablanca/14.webp"
+   "file": "/album/stickers/wydad-casablanca/14.webp",
+   "rev": "e13e8f838e"
   },
   "wydad-casablanca:15": {
    "person_id": "pl_c7b3df4ac1",
@@ -17991,7 +18421,8 @@
     "image": "cards/ea6096ecf06ce6b2e58017d4.jpg"
    },
    "traits": null,
-   "file": "/album/stickers/wydad-casablanca/15.webp"
+   "file": "/album/stickers/wydad-casablanca/15.webp",
+   "rev": "e1e796b17c"
   },
   "wydad-casablanca:16": {
    "person_id": "pl_b101a0a6ac",
@@ -18289,7 +18720,8 @@
      ]
     ]
    },
-   "file": "/album/stickers/wydad-casablanca/16.webp"
+   "file": "/album/stickers/wydad-casablanca/16.webp",
+   "rev": "09ca08f11e"
   },
   "wydad-casablanca:17": {
    "person_id": "pl_4fb7d282ac",
@@ -18309,7 +18741,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/wydad-casablanca/17.webp"
+   "file": "/album/stickers/wydad-casablanca/17.webp",
+   "rev": "a9f73b047a"
   },
   "wydad-casablanca:18": {
    "person_id": "pl_91241aa78a",
@@ -18329,7 +18762,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/wydad-casablanca/18.webp"
+   "file": "/album/stickers/wydad-casablanca/18.webp",
+   "rev": "0162c5809a"
   },
   "wydad-casablanca:19": {
    "person_id": "pl_bc1ea80216",
@@ -18349,7 +18783,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/wydad-casablanca/19.webp"
+   "file": "/album/stickers/wydad-casablanca/19.webp",
+   "rev": "a1d5e1d2d8"
   },
   "wydad-casablanca:20": {
    "person_id": "pl_911cd31050",
@@ -18373,7 +18808,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/wydad-casablanca/20.webp"
+   "file": "/album/stickers/wydad-casablanca/20.webp",
+   "rev": "e193890c58"
   },
   "wydad-casablanca:21": {
    "person_id": "pl_8ee2c19bd7",
@@ -18389,7 +18825,8 @@
     "image": "cards/fm7601584.png"
    },
    "traits": null,
-   "file": "/album/stickers/wydad-casablanca/21.webp"
+   "file": "/album/stickers/wydad-casablanca/21.webp",
+   "rev": "4d3d0e7f00"
   },
   "wydad-casablanca:22": {
    "person_id": "pl_b5db33915f",
@@ -18413,7 +18850,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/wydad-casablanca/22.webp"
+   "file": "/album/stickers/wydad-casablanca/22.webp",
+   "rev": "cfc1960128"
   },
   "wydad-casablanca:23": {
    "person_id": "pl_c3649ce0fd",
@@ -18433,7 +18871,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/wydad-casablanca/23.webp"
+   "file": "/album/stickers/wydad-casablanca/23.webp",
+   "rev": "8435e0148a"
   },
   "wydad-casablanca:24": {
    "person_id": "pl_47b896c6a3",
@@ -18457,7 +18896,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/wydad-casablanca/24.webp"
+   "file": "/album/stickers/wydad-casablanca/24.webp",
+   "rev": "d165727b00"
   },
   "wydad-casablanca:25": {
    "person_id": "pl_f1a370f71b",
@@ -18481,17 +18921,22 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/wydad-casablanca/25.webp"
+   "file": "/album/stickers/wydad-casablanca/25.webp",
+   "rev": "caaa89f2af"
   },
   "wydad-casablanca:26": {
-   "person_id": "pl_2c2188ef75",
+   "person_id": "pl_2e0aa76e8e",
    "name": "Lys Mouithys",
    "code": "WAC–26",
-   "status": "silhouette",
-   "portrait": "painted",
-   "frame": null,
+   "status": "photo",
+   "portrait": "card",
+   "frame": "club",
    "qid": "Q1856221",
-   "source": null,
+   "source": {
+    "file": "Lys Mouithys Section: Football Manager cut-out face (sortitoutsi megapack, FM id 8448088)",
+    "via": "card",
+    "image": "cards/fm8448088.png"
+   },
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -18501,7 +18946,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/wydad-casablanca/26.webp"
+   "file": "/album/stickers/wydad-casablanca/26.webp",
+   "rev": "4c856bcf1b"
   },
   "wydad-casablanca:27": {
    "person_id": "pl_59a7e85590",
@@ -18799,7 +19245,8 @@
      ]
     ]
    },
-   "file": "/album/stickers/wydad-casablanca/27.webp"
+   "file": "/album/stickers/wydad-casablanca/27.webp",
+   "rev": "fcd529690a"
   },
   "wydad-casablanca:28": {
    "person_id": "pl_9bb1c728d4",
@@ -18815,7 +19262,8 @@
     "image": "cards/fm12032582.png"
    },
    "traits": null,
-   "file": "/album/stickers/wydad-casablanca/28.webp"
+   "file": "/album/stickers/wydad-casablanca/28.webp",
+   "rev": "834838abcc"
   },
   "wydad-casablanca:29": {
    "person_id": "pl_6150f6acab",
@@ -18839,7 +19287,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/wydad-casablanca/29.webp"
+   "file": "/album/stickers/wydad-casablanca/29.webp",
+   "rev": "7e81084bc5"
   },
   "wydad-casablanca:30": {
    "person_id": "pl_27353e487c",
@@ -18863,7 +19312,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/wydad-casablanca/30.webp"
+   "file": "/album/stickers/wydad-casablanca/30.webp",
+   "rev": "cd22041dde"
   },
   "wydad-casablanca:31": {
    "person_id": "pl_55dfc473a7",
@@ -18887,7 +19337,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/wydad-casablanca/31.webp"
+   "file": "/album/stickers/wydad-casablanca/31.webp",
+   "rev": "d3cb4fd26a"
   },
   "wydad-casablanca:32": {
    "person_id": "pl_b070c00283",
@@ -18903,7 +19354,8 @@
     "image": "cards/fm13164763.png"
    },
    "traits": null,
-   "file": "/album/stickers/wydad-casablanca/32.webp"
+   "file": "/album/stickers/wydad-casablanca/32.webp",
+   "rev": "9406f9fd72"
   },
   "wydad-casablanca:33": {
    "person_id": "pl_d52e6f9faf",
@@ -18927,7 +19379,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/wydad-casablanca/33.webp"
+   "file": "/album/stickers/wydad-casablanca/33.webp",
+   "rev": "da8b75fab1"
   },
   "wydad-casablanca:34": {
    "person_id": "pl_45abc59b16",
@@ -19221,7 +19674,8 @@
      ]
     ]
    },
-   "file": "/album/stickers/wydad-casablanca/34.webp"
+   "file": "/album/stickers/wydad-casablanca/34.webp",
+   "rev": "f3b69eaf86"
   },
   "wydad-casablanca:35": {
    "person_id": "pl_af8cb36737",
@@ -19515,7 +19969,8 @@
      ]
     ]
    },
-   "file": "/album/stickers/wydad-casablanca/35.webp"
+   "file": "/album/stickers/wydad-casablanca/35.webp",
+   "rev": "7dbc1bd569"
   },
   "wydad-casablanca:36": {
    "person_id": "pl_e2e8a351d6",
@@ -19531,7 +19986,8 @@
     "image": "cards/fm13199374.png"
    },
    "traits": null,
-   "file": "/album/stickers/wydad-casablanca/36.webp"
+   "file": "/album/stickers/wydad-casablanca/36.webp",
+   "rev": "db802db1b8"
   },
   "zrinjski-mostar:1": {
    "person_id": "pl_d161b8fd6b",
@@ -19825,7 +20281,8 @@
      ]
     ]
    },
-   "file": "/album/stickers/zrinjski-mostar/1.webp"
+   "file": "/album/stickers/zrinjski-mostar/1.webp",
+   "rev": "d1491087be"
   },
   "zrinjski-mostar:2": {
    "person_id": "pl_772995ddf3",
@@ -19845,7 +20302,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/zrinjski-mostar/2.webp"
+   "file": "/album/stickers/zrinjski-mostar/2.webp",
+   "rev": "f38c0c081d"
   },
   "zrinjski-mostar:3": {
    "person_id": "pl_ebc776792d",
@@ -19865,7 +20323,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/zrinjski-mostar/3.webp"
+   "file": "/album/stickers/zrinjski-mostar/3.webp",
+   "rev": "b66e52db6f"
   },
   "zrinjski-mostar:4": {
    "person_id": "pl_fb685c8f9d",
@@ -19885,7 +20344,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/zrinjski-mostar/4.webp"
+   "file": "/album/stickers/zrinjski-mostar/4.webp",
+   "rev": "edad11399d"
   },
   "zrinjski-mostar:5": {
    "person_id": "pl_fb158b0beb",
@@ -19905,7 +20365,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/zrinjski-mostar/5.webp"
+   "file": "/album/stickers/zrinjski-mostar/5.webp",
+   "rev": "f493489bc3"
   },
   "zrinjski-mostar:6": {
    "person_id": "pl_cb5f1bb195",
@@ -19925,7 +20386,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/zrinjski-mostar/6.webp"
+   "file": "/album/stickers/zrinjski-mostar/6.webp",
+   "rev": "b14d289c4b"
   },
   "zrinjski-mostar:7": {
    "person_id": "pl_6e75ceba14",
@@ -19945,7 +20407,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/zrinjski-mostar/7.webp"
+   "file": "/album/stickers/zrinjski-mostar/7.webp",
+   "rev": "475edfe63f"
   },
   "zrinjski-mostar:8": {
    "person_id": "pl_e53b6b5b0f",
@@ -19969,7 +20432,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/zrinjski-mostar/8.webp"
+   "file": "/album/stickers/zrinjski-mostar/8.webp",
+   "rev": "cb3b3a7e9f"
   },
   "zrinjski-mostar:9": {
    "person_id": "pl_902e45915d",
@@ -19989,7 +20453,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/zrinjski-mostar/9.webp"
+   "file": "/album/stickers/zrinjski-mostar/9.webp",
+   "rev": "c4614bfcb6"
   },
   "zrinjski-mostar:10": {
    "person_id": "pl_f8e5cff78e",
@@ -20283,7 +20748,8 @@
      ]
     ]
    },
-   "file": "/album/stickers/zrinjski-mostar/10.webp"
+   "file": "/album/stickers/zrinjski-mostar/10.webp",
+   "rev": "0d99b8f731"
   },
   "zrinjski-mostar:11": {
    "person_id": "pl_0ee2145732",
@@ -20303,7 +20769,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/zrinjski-mostar/11.webp"
+   "file": "/album/stickers/zrinjski-mostar/11.webp",
+   "rev": "7a9ca90b6f"
   },
   "zrinjski-mostar:12": {
    "person_id": "pl_8ca2809627",
@@ -20327,7 +20794,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/zrinjski-mostar/12.webp"
+   "file": "/album/stickers/zrinjski-mostar/12.webp",
+   "rev": "0c57d899d5"
   },
   "zrinjski-mostar:13": {
    "person_id": "pl_44cd69143f",
@@ -20351,7 +20819,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/zrinjski-mostar/13.webp"
+   "file": "/album/stickers/zrinjski-mostar/13.webp",
+   "rev": "376bf3434b"
   },
   "zrinjski-mostar:14": {
    "person_id": "pl_962de9bed2",
@@ -20375,7 +20844,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/zrinjski-mostar/14.webp"
+   "file": "/album/stickers/zrinjski-mostar/14.webp",
+   "rev": "7527a1f7d3"
   },
   "zrinjski-mostar:15": {
    "person_id": "pl_7c54d031b7",
@@ -20399,7 +20869,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/zrinjski-mostar/15.webp"
+   "file": "/album/stickers/zrinjski-mostar/15.webp",
+   "rev": "a3b32af04e"
   },
   "zrinjski-mostar:16": {
    "person_id": "pl_48400df499",
@@ -20423,7 +20894,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/zrinjski-mostar/16.webp"
+   "file": "/album/stickers/zrinjski-mostar/16.webp",
+   "rev": "d60e8408b3"
   },
   "zrinjski-mostar:17": {
    "person_id": "pl_b30e8c92d0",
@@ -20447,7 +20919,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/zrinjski-mostar/17.webp"
+   "file": "/album/stickers/zrinjski-mostar/17.webp",
+   "rev": "1182062687"
   },
   "zrinjski-mostar:18": {
    "person_id": "pl_4cc2d61b90",
@@ -20471,7 +20944,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/zrinjski-mostar/18.webp"
+   "file": "/album/stickers/zrinjski-mostar/18.webp",
+   "rev": "80fb8dc083"
   },
   "zrinjski-mostar:19": {
    "person_id": "pl_de1a83ef8c",
@@ -20495,7 +20969,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/zrinjski-mostar/19.webp"
+   "file": "/album/stickers/zrinjski-mostar/19.webp",
+   "rev": "f341ffb7a5"
   },
   "zrinjski-mostar:20": {
    "person_id": "pl_d8f00a4b10",
@@ -20519,7 +20994,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/zrinjski-mostar/20.webp"
+   "file": "/album/stickers/zrinjski-mostar/20.webp",
+   "rev": "2936d2e01a"
   },
   "zrinjski-mostar:21": {
    "person_id": "pl_806388380d",
@@ -20543,7 +21019,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/zrinjski-mostar/21.webp"
+   "file": "/album/stickers/zrinjski-mostar/21.webp",
+   "rev": "2ec458a51c"
   },
   "zrinjski-mostar:22": {
    "person_id": "pl_13341cd524",
@@ -20567,7 +21044,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/zrinjski-mostar/22.webp"
+   "file": "/album/stickers/zrinjski-mostar/22.webp",
+   "rev": "e9fa85a634"
   },
   "zrinjski-mostar:23": {
    "person_id": "pl_c800f501f1",
@@ -20591,7 +21069,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/zrinjski-mostar/23.webp"
+   "file": "/album/stickers/zrinjski-mostar/23.webp",
+   "rev": "e0037bfe22"
   },
   "zrinjski-mostar:24": {
    "person_id": "pl_a05053bfd4",
@@ -20615,7 +21094,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/zrinjski-mostar/24.webp"
+   "file": "/album/stickers/zrinjski-mostar/24.webp",
+   "rev": "c632d2f71e"
   },
   "zrinjski-mostar:25": {
    "person_id": "pl_4b2b1ca8db",
@@ -20635,7 +21115,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/zrinjski-mostar/25.webp"
+   "file": "/album/stickers/zrinjski-mostar/25.webp",
+   "rev": "1533ea0b17"
   },
   "zrinjski-mostar:26": {
    "person_id": "pl_82edeeb6f1",
@@ -20659,7 +21140,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/zrinjski-mostar/26.webp"
+   "file": "/album/stickers/zrinjski-mostar/26.webp",
+   "rev": "ffc6a97d57"
   },
   "zrinjski-mostar:27": {
    "person_id": "pl_da05acf513",
@@ -20675,7 +21157,8 @@
     "image": "cards/fm2000044656.png"
    },
    "traits": null,
-   "file": "/album/stickers/zrinjski-mostar/27.webp"
+   "file": "/album/stickers/zrinjski-mostar/27.webp",
+   "rev": "36e63d23b4"
   },
   "zrinjski-mostar:28": {
    "person_id": "pl_303a6a2a99",
@@ -20699,7 +21182,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/zrinjski-mostar/28.webp"
+   "file": "/album/stickers/zrinjski-mostar/28.webp",
+   "rev": "113ad18134"
   },
   "zrinjski-mostar:29": {
    "person_id": "pl_efb59a7646",
@@ -20723,7 +21207,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/zrinjski-mostar/29.webp"
+   "file": "/album/stickers/zrinjski-mostar/29.webp",
+   "rev": "6cc895579a"
   },
   "zrinjski-mostar:30": {
    "person_id": "pl_b0fa80a15c",
@@ -20747,7 +21232,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/zrinjski-mostar/30.webp"
+   "file": "/album/stickers/zrinjski-mostar/30.webp",
+   "rev": "424e714947"
   },
   "zrinjski-mostar:31": {
    "person_id": "pl_7b8747b7cd",
@@ -20771,7 +21257,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/zrinjski-mostar/31.webp"
+   "file": "/album/stickers/zrinjski-mostar/31.webp",
+   "rev": "f0f6775cf6"
   },
   "zrinjski-mostar:32": {
    "person_id": "pl_857480b698",
@@ -20795,7 +21282,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/zrinjski-mostar/32.webp"
+   "file": "/album/stickers/zrinjski-mostar/32.webp",
+   "rev": "8ffab57d1b"
   },
   "zrinjski-mostar:33": {
    "person_id": "pl_13ca4dbb46",
@@ -20811,7 +21299,8 @@
     "image": "cards/fm2000153503.png"
    },
    "traits": null,
-   "file": "/album/stickers/zrinjski-mostar/33.webp"
+   "file": "/album/stickers/zrinjski-mostar/33.webp",
+   "rev": "979b447c9b"
   },
   "zrinjski-mostar:34": {
    "person_id": "pl_b05910aa37",
@@ -20835,7 +21324,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/zrinjski-mostar/34.webp"
+   "file": "/album/stickers/zrinjski-mostar/34.webp",
+   "rev": "9cbc33e77e"
   },
   "zrinjski-mostar:35": {
    "person_id": "pl_16598d61a4",
@@ -20859,7 +21349,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/zrinjski-mostar/35.webp"
+   "file": "/album/stickers/zrinjski-mostar/35.webp",
+   "rev": "2b3649d53c"
   },
   "zrinjski-mostar:36": {
    "person_id": "pl_98fffe4cb0",
@@ -20883,7 +21374,8 @@
     "moustache": false,
     "measured": false
    },
-   "file": "/album/stickers/zrinjski-mostar/36.webp"
+   "file": "/album/stickers/zrinjski-mostar/36.webp",
+   "rev": "c1d805aaf0"
   }
  }
 }

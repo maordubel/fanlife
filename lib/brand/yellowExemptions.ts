@@ -24,6 +24,9 @@
  *    and the owner's own sentence beside it.
  *
  * Owner-granted, asset-scoped, and never a precedent.
+ *
+ * 1.12.2026: the rule itself is now Hapoel Tel Aviv's only (rule yellow-hapoel-only,
+ * `lib/brand/yellowBan.ts`). Every entry here is a Hapoel or THE WORKER surface and stays as it is.
  */
 export type YellowExemption = {
   /** the file, relative to the repo root — matched exactly, never as a prefix */

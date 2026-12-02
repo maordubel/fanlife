@@ -1,0 +1,92 @@
+/**
+ * LIFE · the hood — THE LIFE REMEMBERS (the writer's pass, 30.11.2026). Pure.
+ *
+ * One life, not thirty-seven chapters: what he chose years ago is said back to him, once, by the person it touched.
+ *   · `remembered` swaps a line (an offer, a way's label, an aftermath) for the one that knows what he did;
+ *   · `afterLines` adds to an aftermath card the line somebody says because of an older choice, then the child's own
+ *     voice, then Mum's: at most two, the most particular first (a film, not a book).
+ * Every flag a chapter sets is read here, by a `needs`, or by the feel voice; a flag nobody reads is not written.
+ * Words in `arc-words.ts` (`story.mem.*` and the `.offer.<what>` / `.aftermath.<what>` variants).
+ */
+import type {StoryState} from './types'
+
+type S = Pick<StoryState, 'flags' | 'keeps'>
+const is = (f: string, v: string | number | boolean = true) => (s: S) => s.flags[f] === v
+const on = (f: string) => (s: S) => !!s.flags[f]
+
+/** a line that is said differently because of what he did: the first that holds wins */
+export const MEMORIES: readonly {key: string; when: (s: S) => boolean; to: string}[] = [
+  // the empty seat let go: the night stayed in (4.5, quiet and skippable)
+  {key: 'story.m.the-empty-seat.aftermath', when: is('story:how:the-empty-seat', 'skip'), to: 'story.m.the-empty-seat.skipped'},
+  // the night at twelve, said back at seventeen
+  ...(['inside', 'with-dad', 'radio'] as const).map(v => ({key: 'story.m.stand-through-it.offer', when: is('story:night', v), to: `story.m.stand-through-it.offer.${v}`})),
+  // the letter at sixteen is read out at twenty-three; the message run at thirteen makes him the older lot
+  {key: 'story.m.the-vote.offer', when: on('story:wrote-letter'), to: 'story.m.the-vote.offer.letter'},
+  {key: 'story.m.the-older-lot.offer', when: on('story:ran-a-message'), to: 'story.m.the-older-lot.offer.ran'},
+  // the friend who drifted: what he did about it, then and since
+  {key: 'story.m.the-drift.aftermath', when: is('story:mate', 'reminded'), to: 'story.m.the-drift.aftermath.reminded'},
+  {key: 'story.m.no-reserved-place.offer', when: is('story:mate', 'back'), to: 'story.m.no-reserved-place.offer.back'},
+  {key: 'story.m.no-reserved-place.offer', when: is('story:mate', 'reminded'), to: 'story.m.no-reserved-place.offer.reminded'},
+  {key: 'story.m.no-reserved-place.offer', when: on('story:mate-drifted'), to: 'story.m.no-reserved-place.offer.drifted'},
+  // the club or the promise: the neighbour he promised answers a year on
+  ...(['promise', 'club', 'both'] as const).map(v => ({key: 'story.m.the-calendar.offer', when: is('story:chose', v), to: `story.m.the-calendar.offer.${v}`})),
+  // he left town: the new gate knows it
+  {key: 'story.m.the-new-gate.offer', when: on('story:route:far'), to: 'story.m.the-new-gate.offer.far'},
+  // the first shirt, the other way round
+  {key: 'story.m.arms-up.offer', when: is('story:shirt', 'with-dad'), to: 'story.m.arms-up.offer.with-dad'},
+  // the scarf: given at eighteen, back at forty-six, handed on at forty-eight
+  {key: 'story.m.the-steps.aftermath', when: is('story:scarf', 'given'), to: 'story.m.the-steps.aftermath.given'},
+  {key: 'story.m.handed-on.a.the-scarf', when: s => s.flags['story:scarf'] === 'given' && s.keeps.includes('scarf'), to: 'story.m.handed-on.a.the-scarf.back'},
+  {key: 'story.m.handed-on.aftermath', when: is('story:handed', 'later'), to: 'story.m.handed-on.aftermath.later'},
+  // the key at fifty: who locked up is who walks him home
+  ...(['given', 'kept'] as const).map(v => ({key: 'story.m.the-way-home.offer', when: is('story:key', v), to: `story.m.the-way-home.offer.${v}`})),
+]
+export const remembered = (s: S, key: string): string => MEMORIES.find(m => m.key === key && m.when(s))?.to ?? key
+
+/** what somebody says on the aftermath card because of an older choice; then the child; then Mum */
+export const AFTER: readonly {mission: string; when: (s: S) => boolean; key: string}[] = [
+  {mission: 'no-reserved-place', when: is('story:scarf', 'given'), key: 'story.m.no-reserved-place.scarf-back'},
+  {mission: 'dads-last-away', when: on('story:lied-once'), key: 'story.mem.bus.lied'},
+  {mission: 'dads-last-away', when: on('story:told-truth'), key: 'story.mem.bus.truth'},
+  {mission: 'dads-last-away', when: is('story:bus', 'boarded'), key: 'story.mem.bus.boarded'},
+  {mission: 'dads-last-away', when: is('story:bus', 'refused'), key: 'story.mem.bus.refused'},
+  {mission: 'dads-last-away', when: is('story:bus', 'searched'), key: 'story.mem.bus.searched'},
+  {mission: 'the-armchair', when: on('story:hero-doubt'), key: 'story.mem.hero.doubt'},
+  {mission: 'the-armchair', when: on('story:hero-both'), key: 'story.mem.hero.both'},
+  {mission: 'nobody-went-home', when: is('story:seat-beside', 'empty'), key: 'story.mem.seat.empty'},
+  {mission: 'nobody-went-home', when: is('story:seat-beside', 'scarf'), key: 'story.mem.seat.scarf'},
+  {mission: 'nobody-went-home', when: is('story:seat-beside', 'child'), key: 'story.mem.seat.child'},
+  {mission: 'their-first', when: is('story:small-shirt', 'old'), key: 'story.mem.small-shirt.old'},
+  {mission: 'their-first', when: is('story:small-shirt', 'dads'), key: 'story.mem.small-shirt.dads'},
+  {mission: 'the-shutters', when: on('story:sold-album'), key: 'story.mem.album-back'},
+  {mission: 'her-seat', when: () => true, key: 'story.mem.dad-shift'},
+  // the child speaks (authored, never a real person)
+  {mission: 'their-first', when: is('story:their-first', 'stayed'), key: 'story.child.their-first.stayed'},
+  {mission: 'their-first', when: () => true, key: 'story.child.their-first'},
+  {mission: 'their-saturday', when: () => true, key: 'story.child.their-saturday'},
+  {mission: 'nobody-went-home', when: () => true, key: 'story.child.nobody-went-home'},
+  {mission: 'handed-on', when: on('story:they-chose'), key: 'story.child.handed-on.chose'},
+  {mission: 'handed-on', when: () => true, key: 'story.child.handed-on'},
+  // Mum is a person: she is there at the hinges of the life
+  {mission: 'first-noise', when: () => true, key: 'story.mum.first-noise'},
+  {mission: 'six-short', when: () => true, key: 'story.mum.six-short'},
+  {mission: 'the-only-bus', when: () => true, key: 'story.mum.the-only-bus'},
+  {mission: 'the-news', when: () => true, key: 'story.mum.the-news'},
+  // (not when he let the night go and stayed in: she does not send him out)
+  {mission: 'the-empty-seat', when: s => s.flags['story:how:the-empty-seat'] !== 'skip', key: 'story.mum.the-empty-seat'},
+  // the gang he ran with in the teens says it at the end behind the goal
+  ...(['gate', 'results', 'joker'] as const).map(v => ({mission: 'the-end', when: is('story:gang', v), key: `story.mem.gang.${v}`})),
+  // the tickets at fifty-six: which way they went in is said on the way home
+  ...(['your-gate', 'their-way'] as const).map(v => ({mission: 'the-way-home', when: is('story:tickets', v), key: `story.mem.tickets.${v}`})),
+]
+const kindOf = (key: string): 'child' | 'mum' | 'memory' => key.startsWith('story.child.') ? 'child' : key.startsWith('story.mum.') ? 'mum' : 'memory'
+/** at most two lines, one of a kind (one memory, one of the child's, one of Mum's), in the order written */
+export function afterLines(s: S, mission: string, cap = 2): string[] {
+  const out: string[] = [], seen = new Set<string>()
+  for (const a of AFTER) {
+    if (out.length >= cap) break
+    if (a.mission !== mission || seen.has(kindOf(a.key)) || !a.when(s)) continue
+    seen.add(kindOf(a.key)); out.push(a.key)
+  }
+  return out
+}

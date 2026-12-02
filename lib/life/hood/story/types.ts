@@ -18,7 +18,7 @@ export const STAGES: readonly {id: StageId; ages: [number, number]; authored: bo
   {id: 'child', ages: [6, 12], authored: true},
   {id: 'teen', ages: [13, 18], authored: true},
   {id: 'young', ages: [19, 30], authored: true},
-  {id: 'adult', ages: [31, 48], authored: true},
+  {id: 'adult', ages: [31, 60], authored: true},
 ]
 /** the routes a life can lean into from the teens on; childhood is the family route for everyone */
 export const ROUTES: readonly RouteId[] = ['family', 'ultras', 'away', 'member', 'far']
@@ -30,7 +30,9 @@ export type Effect =
   | {money: number}
   | {rep: number}
   /** something he keeps for good: it goes in the Box */
-  | {keep: string}
+  | {keep: string; /** only when this flag holds this value (a thing given away comes back) */ ifFlag?: [string, string | number | boolean]}
+  /** something he gives away leaves the Box */
+  | {drop: string}
 
 /** when an approach or a mission is open. Every listed flag must be set / unset; `money` is the least he must hold. */
 export type Cond = {has?: string[]; not?: string[]; money?: number}
@@ -80,6 +82,13 @@ export type Mission = {
   episode: string | null
   /** two missions with the same fork are offered together; doing one closes the other */
   fork?: string
+  /** a big night's prep (or its Monday): the night it belongs to (`heist.ts`). It does not move the day on. */
+  prep?: string
+  /** a painful night: quiet, no night under it, and he may let it go at no cost (`director.skip`) */
+  quiet?: true
+  /** indoors the flat and the school have one lens (rule life-one-lens-at-home); a mission that needs the room's own
+   *  corner lens asks for it here, and has it only while it runs */
+  lens?: 'corner'
 }
 
 export type OpenMission = {id: string; approach: string}
