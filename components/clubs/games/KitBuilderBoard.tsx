@@ -65,7 +65,7 @@ export function KitBuilderBoard({items,nextHref,club,version,locale}:{items:Item
   </header>
   <progress className={css.buildProgress} max={items.length} value={n+(res?1:0)} aria-label={say('kb.rec.progress')}/>
   <div key={k.id} className={css.recognitionShirt} data-revealed={res!==null} role="img" aria-label={say('kb.rec.shirt')}>
-   <KitPlate kit={{id:k.id,design:k.design,colours:k.colours,season:'?'}} label={false} decorative detail/>
+   {res?.artwork?<img src={res.artwork} width={360} height={320} alt="" className={css.revealedKit}/>:<KitPlate kit={{id:k.id,design:k.design,colours:k.colours,season:'?'}} label={false} decorative detail/>}
   </div>
   {row('season',copy.kitSeason,k.seasons)}{row('maker',copy.kitMaker,k.makers)}{row('design',copy.kitDesign,k.designs)}
   {error&&<p role="alert">{say('kb.err.invalid')}</p>}

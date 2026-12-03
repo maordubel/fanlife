@@ -58,7 +58,7 @@ export function KitCloth({spec,view='front',missing=[],texture=true,title,classN
   const makerSrc=!gone.has('maker')&&spec.maker?.toLowerCase()==='nike'?'/club-kits/marks/nike-swoosh-white.svg':undefined
   const sponsorSrc=!gone.has('sponsor')&&spec.sponsor?sponsorMark(spec.sponsor,sponsorContext)?.src:undefined
   return <svg viewBox={DOUBLE_HOME_VIEWBOX} preserveAspectRatio="xMidYMid meet" className={className} role={title?'img':'presentation'} aria-label={title} aria-hidden={title?undefined:true} data-cloth-view={view} data-cloth-base={spec.base} data-cloth-pattern={spec.pattern}>
-   <HapoelDoubleShirt base={spec.base==='red'?DOUBLE_HOME_RED:baseFill} stripes={patternInk} texture={texture} crest={!gone.has('crest')} makerSrc={makerSrc} sponsorSrc={sponsorSrc}>
+   <HapoelDoubleShirt base={spec.base==='red'?DOUBLE_HOME_RED:baseFill} stripes={patternInk} texture={texture} crest={spec.crest&&!gone.has('crest')} makerSrc={makerSrc} sponsorSrc={sponsorSrc}>
     {!makerSrc&&<g transform="translate(112 73) scale(1.6)">{gone.has('maker')?<Gap slot="maker"/>:<Word slot="maker" text={spec.maker} ink={text} halo={baseFill} size={12} markId={id('maker')}/>}</g>}
     {!sponsorSrc&&<g transform="translate(191 136) scale(1.2)">{gone.has('sponsor')?<Gap slot="sponsor"/>:<Word slot="sponsor" text={spec.sponsor} ink={text} halo={baseFill} size={26} markId={id('sponsor')} sponsorContext={sponsorContext}/>}</g>}
    </HapoelDoubleShirt>
@@ -95,10 +95,10 @@ export function KitCloth({spec,view='front',missing=[],texture=true,title,classN
    <path d={back?BODY_BACK:BODY} fill={baseFill} stroke="var(--mag-ink)" strokeWidth="2" strokeLinejoin="round" strokeDasharray={spec.base?undefined:'6 4'}/>
   </>}
   <g clipPath={`url(#${id('cut')})`}>
-   <g clipPath={!outline&&spec.sleeveInk==='trim'?`url(#${id('body')})`:undefined}>
+   <g data-kit-layer="pattern" clipPath={!outline&&spec.sleeveInk==='trim'?`url(#${id('body')})`:undefined}>
     <Pattern id={spec.pattern} ink={patternInk}/>
    </g>
-   {texture&&spec.base&&<g aria-hidden="true">
+   {texture&&spec.base&&<g data-kit-layer="fabric" aria-hidden="true">
     <rect x="46" y="48" width="228" height="250" fill={`url(#${id('folds')})`}/>
     <rect x="46" y="48" width="228" height="250" fill={`url(#${id('drape')})`}/>
     <rect x="46" y="48" width="228" height="250" fill={`url(#${id('knit')})`}/>
@@ -107,7 +107,7 @@ export function KitCloth({spec,view='front',missing=[],texture=true,title,classN
      <path d="M92 283C126 292 194 292 228 283"/>
     </g>}
    </g>}
-   {!outline&&<g fill="none" stroke="var(--mag-ink)" strokeOpacity="0.3" strokeWidth="1" strokeDasharray="3 2.5">
+   {!outline&&<g data-kit-layer="stitching" fill="none" stroke="var(--mag-ink)" strokeOpacity="0.3" strokeWidth="1" strokeDasharray="3 2.5">
     <path d="M96 112C98 90 102 72 106 56"/><path d="M224 112C222 90 218 72 214 56"/><path d="M88 285C122 294 198 294 232 285"/><path d="M56 128C64 140 74 149 88 154"/><path d="M264 128C256 140 246 149 232 154"/>
    </g>}
   </g>
@@ -115,7 +115,7 @@ export function KitCloth({spec,view='front',missing=[],texture=true,title,classN
    <path d={CUFFS} fill="none" stroke={sleeve} strokeWidth="7"/>
    <path d={CUFFS} fill="none" stroke="var(--mag-ink)" strokeWidth="1.2" opacity="0.7"/>
   </>}
-  {back?<Back name={spec.name} number={spec.number} ink={text} halo={baseFill}/>:<g clipPath={`url(#${id('cut')})`}>
+  {back?<Back name={spec.name} number={spec.number} ink={text} halo={baseFill}/>:<g data-kit-layer="prints" clipPath={`url(#${id('cut')})`}>
    {gone.has('maker')?<Gap slot="maker"/>:<Word slot="maker" text={spec.maker} ink={text} halo={baseFill} size={12} markId={id('maker')}/>}
    {gone.has('crest')?<Gap slot="crest"/>:spec.crest?<Crest letters={monogram} src={spec.crestArt??crestSrc} ink={lightCloth(spec.trim??spec.base)?'var(--mag-ink)':'var(--mag-white)'} fill={trimHex??baseFill} halo={baseFill}/>:null}
    {gone.has('sponsor')?<Gap slot="sponsor" box={sponsorSlot}/>:<Word slot="sponsor" text={spec.sponsor} ink={text} halo={baseFill} size={26} markId={id('sponsor')} sponsorContext={printContext} box={sponsorSlot}/>}

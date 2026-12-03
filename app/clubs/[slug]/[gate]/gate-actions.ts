@@ -1,4 +1,6 @@
 'use server'
+import {kitFrontOf} from '@/lib/clubs/kit-fronts'
+import {kitVisual} from '@/lib/clubs/kit-wardrobe'
 import {requestClub} from '@/lib/clubs/request'
 import {ratedPool,dealDraft,play,rumbleReadiness} from '@/lib/clubs/rumble'
 import {opponentFor} from '@/lib/clubs/rumble-opponent'
@@ -30,7 +32,8 @@ export async function gradeKit(slug:string,version:string,kitId:string,season:st
  if(!resolved||resolved.data.version!==version||!resolved.data.gates['kit-builder']?.playable)return null
  const k=buildableKits(resolved.data).find(x=>x.id===kitId)
  if(!k)return null
- return {season:k.season===season,maker:k.maker===maker,design:k.design===design,truth:{season:k.season,maker:k.maker,design:k.design},sources:k.sources}
+ const artwork=kitFrontOf(k)?.photo??kitVisual(slug,k).svg
+ return {artwork,season:k.season===season,maker:k.maker===maker,design:k.design===design,truth:{season:k.season,maker:k.maker,design:k.design},sources:k.sources}
 }
 export const kitCount=async(slug:string)=>{const r=await requestClub(slug,5);return r?kitViews(r.data).length:0}
 /**
