@@ -1,6 +1,6 @@
 import type {ClubData} from './contract'
 import {kitViews,type KitView} from './gate-content'
-import {kitVisual} from './kit-wardrobe'
+import {clubKitIndex} from './kit-index'
 import type {KitParts} from './kit-parts'
 import {forbiddenColor} from './theme'
 import {COLOUR_KEYS,colourHex,documentedCloth,variantOf,type ClothSpec,type ColourKey,type Variant} from './kit-model'
@@ -8,7 +8,6 @@ import type {StudioLimits} from './kit-studio'
 import type {StudioIdentity} from './kit-design'
 import {SWATCH} from './rumble-kit'
 import type {ShirtOutline,SponsorBox} from './kit-model'
-import {kitFrontOf,measuredSponsor} from './kit-fronts'
 
 /**
  * Gate 5 · The Kit Studio — what the collection may show (Wave kits, 8.10.2026).
@@ -32,8 +31,9 @@ const paintable=(data:ClubData)=>(hex:string)=>forbiddenColor(data.theme,hex)
 /** one kit as the collection card shows it, with the sources resolved to titles */
 export function openKit(data:ClubData,k:KitView):OpenKit{
  const cloth=documentedCloth(k,()=>false)
- const front=kitFrontOf(k),referencePhoto=front?.photo
- return {id:k.id,season:k.season,variant:variantOf(k.type),type:k.type,maker:k.maker,design:k.design,sponsor:k.sponsor??null,colours:k.colours,cloth,sponsorBox:measuredSponsor(front),shirtOutline:front?.outline,...kitVisual(data.identity.id,k),sources:k.sources.map(id=>data.sources.find(s=>s.id===id)).filter((s):s is NonNullable<typeof s>=>!!s).slice(0,4).map(s=>({title:s.title,url:s.url})),...(referencePhoto?{referencePhoto}:{})}
+ const record=clubKitIndex(data).byId.get(k.id)!
+ const referencePhoto=record.photo
+ return {id:k.id,season:k.season,variant:variantOf(k.type),type:k.type,maker:k.maker,design:k.design,sponsor:k.sponsor??null,colours:k.colours,cloth,sponsorBox:record.sponsorBox,shirtOutline:record.shirtOutline,svg:record.svg??undefined,parts:record.parts,sources:k.sources.map(id=>data.sources.find(s=>s.id===id)).filter((s):s is NonNullable<typeof s>=>!!s).slice(0,4).map(s=>({title:s.title,url:s.url})),...(referencePhoto?{referencePhoto}:{})}
 }
 /** a shirt gate 4 can deal: drawable under this club's colour policy */
 export const isBuildable=(data:ClubData,k:KitView)=>documentedCloth(k,()=>false)!==null

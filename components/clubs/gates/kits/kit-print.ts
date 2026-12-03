@@ -40,18 +40,18 @@ export async function kitPrint(svg: SVGSVGElement, club: string, title: string, 
   canvas.height = 1350
   const ctx = canvas.getContext('2d')
   if (!ctx) throw new Error('Canvas unavailable')
-  ctx.fillStyle = '#f3eee3'
+  ctx.fillStyle = theme.getPropertyValue('--mag-paper').trim()
   ctx.fillRect(0, 0, 1080, 1350)
-  ctx.fillStyle = '#18201f'
+  ctx.fillStyle = theme.getPropertyValue('--mag-ink').trim()
   ctx.fillRect(36, 36, 1008, 132)
-  ctx.fillStyle = '#fffaf0'
+  ctx.fillStyle = theme.getPropertyValue('--mag-white').trim()
   ctx.font = 'bold 48px sans-serif'
   ctx.fillText('FAN LIFE', 66, 119)
   ctx.textAlign = 'right'
   ctx.font = 'bold 30px sans-serif'
   ctx.fillText(side, 1008, 116, 530)
   ctx.drawImage(image, 65, 180, 950, 930)
-  ctx.fillStyle = '#18201f'
+  ctx.fillStyle = theme.getPropertyValue('--mag-ink').trim()
   ctx.fillRect(60, 1115, 960, 3)
   ctx.textAlign = 'left'
   ctx.font = 'bold 60px sans-serif'
