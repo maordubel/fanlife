@@ -1571,6 +1571,20 @@
 ],
 "id": "beat:job-30727860-3e8b-4f77-879d-026a7cb8ac8d/real-betis-balompi-92f834aa6721d409"
 },
+"1a42809602f935c3": {
+"caption": "A circular red and white football club crest featuring Hebrew text and a figure inside a football.",
+"people": 1,
+"faces": false,
+"action": "crest display",
+"place": "abstract",
+"mood": "defiance",
+"text": "הפועל חדרה הפועל שולם שוורץ",
+"avoid": [
+"real players",
+"live match action"
+],
+"id": "beat:job-10b046ba-e799-4336-a23e-f46760b1a7e9/42074476-6c0723d77fc31589"
+},
 "1a6e138d871c0173": {
 "caption": "A vintage newspaper clipping displaying a headline about a football match result between Celtic and Rangers.",
 "people": 0,
@@ -2343,6 +2357,19 @@
 ],
 "id": "beat:job-30727860-3e8b-4f77-879d-026a7cb8ac8d/09-referee-surrounded-7e0229507bca7589"
 },
+"2896fecf696bcd39": {
+"caption": "The KVC Westerlo emblem depicting a golden medieval castle, smaller coats of arms, and a football against a blue background.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "calm",
+"avoid": [
+"real castles",
+"actual football matches",
+"players on pitch"
+],
+"id": "beat:job-10b046ba-e799-4336-a23e-f46760b1a7e9/kvc-westerlo-42d90caccf0ec7bc"
+},
 "28ac4df796be9031": {
 "caption": "A clipboard with a form lies in the foreground while a player stands on the pitch at night.",
 "people": 7,
@@ -2866,6 +2893,20 @@
 ],
 "id": "lib:obj-pennant-fl1-kr"
 },
+"308e9f1f1d69fceb": {
+"caption": "The KV Mechelen crest featuring a crown, a shield with red and yellow stripes, an eagle, and a laurel wreath.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "defiance",
+"text": "K V M 1904 K.V.MECHELEN",
+"avoid": [
+"historic match action",
+"crowd shots",
+"real players"
+],
+"id": "beat:job-10b046ba-e799-4336-a23e-f46760b1a7e9/kv-mechelen-d895bab39d219406"
+},
 "309b71733e44183e": {
 "caption": "A promotional graphic showing a retro illustration of a football player kicking a ball alongside text Find Your Game.",
 "people": 1,
@@ -3195,6 +3236,20 @@
 ],
 "id": "beat:job-11485d34-d377-4574-8e89-fea2ac68b8e6/42057512-3fff99d76714f42c"
 },
+"357b836b2420570b": {
+"caption": "A blue and white football club crest featuring a sailboat and Hebrew text on a banner.",
+"people": 0,
+"faces": false,
+"action": "crest display",
+"place": "abstract",
+"mood": "calm",
+"text": "מועדון הכדורגל הפועל עכו",
+"avoid": [
+"real players",
+"live match action"
+],
+"id": "beat:job-10b046ba-e799-4336-a23e-f46760b1a7e9/7861698-8d338511e71c0930"
+},
 "359a0deeb037982a": {
 "caption": "A shield-shaped football club crest depicting a castle, a football, and two smaller heraldic shields.",
 "people": 0,
@@ -3328,6 +3383,19 @@
 "players celebrating"
 ],
 "id": "beat:job-79bbd741-811c-49a5-9ddb-d5de2abd88e9/1300671-away-1db3488fd9624cfb"
+},
+"375099f11ebd7f50": {
+"caption": "Portrait of a man with short dark hair and a beard, wearing a red top.",
+"people": 1,
+"faces": true,
+"action": "posing for portrait",
+"place": "studio",
+"mood": "calm",
+"avoid": [
+"action shot",
+"matchday"
+],
+"id": "beat:job-10b046ba-e799-4336-a23e-f46760b1a7e9/42009340-bdece7e47f54adac"
 },
 "381ed899c87f80a6": {
 "caption": "A papercut artwork shows a crowd celebrating and lifting a trophy amidst confetti.",
@@ -3870,6 +3938,32 @@
 ],
 "id": "beat:common/radio-street-b-kr"
 },
+"42b3f6e1a9459fc5": {
+"caption": "A wide square view featuring a light-colored public building with a large glass facade and a palm tree in the foreground.",
+"people": 0,
+"faces": false,
+"place": "city",
+"mood": "calm",
+"avoid": [
+"crowd",
+"people protesting"
+],
+"id": "beat:commons-job-10b046ba-e799-4336-a23e-f46760b1a7e9/11239882"
+},
+"42c956a1c2ba5bd8": {
+"caption": "A green graphic logo forming the word CERCLE around a football design.",
+"people": 0,
+"faces": false,
+"action": "logo display",
+"place": "abstract",
+"mood": "calm",
+"text": "CERCLE",
+"avoid": [
+"real players",
+"live match action"
+],
+"id": "beat:job-10b046ba-e799-4336-a23e-f46760b1a7e9/cercle-brugge-269be84ccb0a972a"
+},
 "42d39d488177721b": {
 "caption": "An adult and a child seen from behind walk together wearing red scarves and patchwork coats.",
 "people": 2,
@@ -4136,6 +4230,21 @@
 "text": "הכשרה חברה לביטוח, HAPOEL TEL-AVIV F.C.",
 "avoid": "live match action: this is a kit display illustration",
 "id": "beat:job-79bbd741-811c-49a5-9ddb-d5de2abd88e9/1090-away-fb5f18cf9ad68ea9"
+},
+"48ba9af13a3166f7": {
+"caption": "A commemorative crest featuring a shield, crown, star, and laurel wreath on a plain beige background.",
+"people": 0,
+"faces": false,
+"action": "crest displayed",
+"place": "abstract",
+"mood": "defiance",
+"text": "1898 CXXV 2023",
+"avoid": [
+"action photos on the pitch",
+"fans celebrating in the stands",
+"player interviews"
+],
+"id": "beat:job-10b046ba-e799-4336-a23e-f46760b1a7e9/standard-li-ge-9d57cd0bac15600b"
 },
 "490b962d67d23e46": {
 "caption": "A referee stands with a raised arm blowing a whistle in a packed stadium.",
@@ -5408,6 +5517,20 @@
 ],
 "id": "beat:common/tr-newspaper-cover-b-n"
 },
+"5c6bae8d8aaaac0c": {
+"caption": "Portrait of a man with dark hair, a trimmed beard, and a mustache against a plain background.",
+"people": 1,
+"faces": true,
+"action": "posing for portrait",
+"place": "studio",
+"era": "2020s",
+"mood": "calm",
+"avoid": [
+"action shots",
+"crowd scenes"
+],
+"id": "beat:job-10b046ba-e799-4336-a23e-f46760b1a7e9/42100483-f21ef8d48dce99d8"
+},
 "5cb0a1e6c79eeb6b": {
 "caption": "A supporter stands with arms raised holding a red and white striped scarf above their head.",
 "people": 1,
@@ -5811,6 +5934,19 @@
 ],
 "id": "beat:job-9de426c8-c257-4800-8f90-124a1785b7b2/atromitos-athens-0705e3962f7952a7"
 },
+"64f4b5b5d64fdc1f": {
+"caption": "Portrait of a man with a short beard and dark hair wearing a blue and yellow collar shirt.",
+"people": 1,
+"faces": true,
+"action": "posing for portrait",
+"place": "studio",
+"mood": "calm",
+"avoid": [
+"match celebration",
+"on pitch"
+],
+"id": "beat:job-10b046ba-e799-4336-a23e-f46760b1a7e9/42059688-6bea40775b819b55"
+},
 "652f1bbf8a4d2d8c": {
 "caption": "A layered papercraft artwork depicts a pale pink sunset sky with undulating grey and cream clouds.",
 "people": 0,
@@ -6076,6 +6212,20 @@
 "player transfer"
 ],
 "id": "beat:common/grandfather-bench-b-kr"
+},
+"69d339b48db81cac": {
+"caption": "The official club crest of Club Brugge featuring blue and black stripes within a circle, crowned and surrounded by a wreath and text.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "defiance",
+"text": "CLUB BRUGGE KV 1891",
+"avoid": [
+"actual football match action",
+"players on pitch",
+"stadium views"
+],
+"id": "beat:job-10b046ba-e799-4336-a23e-f46760b1a7e9/club-brugge-kv-21a5a1c3c7cc8121"
 },
 "69e9565fca321cd5": {
 "caption": "An illustrated football player in a red shirt celebrates with arms outstretched.",
@@ -6706,6 +6856,20 @@
 "live broadcast angle"
 ],
 "id": "beat:commons-job-92160ae2-eda7-4b60-bac8-46d538d8e5f7/4851150"
+},
+"7465f90d4f824d03": {
+"caption": "A green graphic logo featuring the word CERCLE arranged circularly around a football element.",
+"people": 0,
+"faces": false,
+"action": "logo display",
+"place": "abstract",
+"mood": "calm",
+"text": "CERCLE",
+"avoid": [
+"real players",
+"live match action"
+],
+"id": "beat:job-10b046ba-e799-4336-a23e-f46760b1a7e9/cercle-brugge-962975282ba5a3b6"
 },
 "7532d196409df36e": {
 "caption": "An illustrated paper-craft style image of a player in a red kit kneeling on the grass with head bowed in a packed stadium.",
@@ -7800,6 +7964,20 @@
 ],
 "id": "prop:board_member"
 },
+"8940826d3f2c12d1": {
+"caption": "Portrait of a man with short dark hair, a beard, and mustache wearing a yellow and black collar shirt.",
+"people": 1,
+"faces": true,
+"action": "posing for portrait",
+"place": "studio",
+"era": "2020s",
+"mood": "calm",
+"avoid": [
+"action shots",
+"crowd scenes"
+],
+"id": "beat:job-10b046ba-e799-4336-a23e-f46760b1a7e9/42100650-968a1509b8c13717"
+},
 "894d762a9b1bfa3b": {
 "caption": "A textured cut-out figure walks through a metal turnstile gate.",
 "people": 1,
@@ -8053,6 +8231,20 @@
 ],
 "id": "beat:job-30727860-3e8b-4f77-879d-026a7cb8ac8d/12-confrontation-cutout-3b74a4db8a038808"
 },
+"8edeca81b4136c5f": {
+"caption": "The football club logo of FCV Dender EH showing a shield with two figures shaking hands and a football.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "calm",
+"text": "F.C.V. DENDER E.H.",
+"avoid": [
+"actual players shaking hands",
+"match footage",
+"stadium atmosphere"
+],
+"id": "beat:job-10b046ba-e799-4336-a23e-f46760b1a7e9/fcv-dender-eh-765c687c248a070c"
+},
 "8f0a47e47a97327b": {
 "caption": "An illustrated vintage document displays a player in motion kicking a football inside an ornate frame with a postage stamp.",
 "people": 1,
@@ -8254,6 +8446,20 @@
 "historical archive footage"
 ],
 "id": "beat:job-cb5fda72-1548-41f4-99ad-47978b9f1ff9/20241124-131334-catharsis-2021-2023-100x120cm-acry-ec299b1b6eedac87"
+},
+"925fd87f735c97cf": {
+"caption": "The RWDM Molenbeek logo featuring bold lettering, a red and black block, vertical stripes, and a star within a circle.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "defiance",
+"text": "RWD MOLENBEEK",
+"avoid": [
+"street scenes in Molenbeek",
+"real fans",
+"match action"
+],
+"id": "beat:job-10b046ba-e799-4336-a23e-f46760b1a7e9/rwd-molenbeek-825b7fc0726aa872"
 },
 "92af07ae66ec0118": {
 "caption": "An illustrated supporter sits on concrete steps, looking down while holding a red and black scarf.",
@@ -9885,6 +10091,18 @@
 ],
 "id": "beat:job-cb5fda72-1548-41f4-99ad-47978b9f1ff9/shared-ground-1920s-ext-kr-7fhxx9-93ea71760778a1e5"
 },
+"af8c2063f5ff04c6": {
+"caption": "A pink administrative building viewed behind a decorative green metal gate.",
+"people": 0,
+"faces": false,
+"place": "city",
+"mood": "calm",
+"avoid": [
+"prison",
+"stadium gates"
+],
+"id": "beat:commons-job-10b046ba-e799-4336-a23e-f46760b1a7e9/6966148"
+},
 "afe6a983ab5c5cf5": {
 "caption": "A paper-cut illustration depicts a football squad celebrating on a podium with confetti falling as a player lifts a trophy.",
 "people": 12,
@@ -9909,6 +10127,20 @@
 "player transfers"
 ],
 "id": "lib:sup-walk-fl2-kr"
+},
+"b090365220956814": {
+"caption": "The KRC Genk club badge displaying a prominent white letter G enclosing a blue striped shield.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "calm",
+"text": "KRC GENK",
+"avoid": [
+"real players celebrating",
+"live match photos",
+"stadium stands"
+],
+"id": "beat:job-10b046ba-e799-4336-a23e-f46760b1a7e9/krc-genk-c88d60115059821b"
 },
 "b0b1ee2912721971": {
 "caption": "An illustrated football player in a light-coloured kit walks along barefoot, holding his boots.",
@@ -11659,6 +11891,21 @@
 "celebrating a goal"
 ],
 "id": "lib:sup-radio-fl2-kr"
+},
+"ceccab7431d91026": {
+"caption": "A multi-story government building in Berrechid with several flags and palm trees in front of it.",
+"people": 6,
+"faces": true,
+"action": "people sitting outside",
+"place": "city",
+"mood": "calm",
+"text": "PROVINCE DE BERRECHID عمالة إقليم برشيد",
+"avoid": [
+"riot",
+"protest",
+"football stadium"
+],
+"id": "beat:commons-job-10b046ba-e799-4336-a23e-f46760b1a7e9/155246177"
 },
 "cef2a90db0cdfb59": {
 "caption": "An advertisement for a wine and art event shows two visitors viewing an abstract painting in a gallery.",
@@ -13413,6 +13660,18 @@
 "a defender tackling cleanly"
 ],
 "id": "beat:olympiacos-maccabi-2024/03-fortounis-break"
+},
+"ebd1af70b36342d3": {
+"caption": "A neatly manicured public park with floral arrangements and trees lining a paved walkway.",
+"people": 0,
+"faces": false,
+"place": "city",
+"mood": "calm",
+"avoid": [
+"football pitch",
+"training ground"
+],
+"id": "beat:commons-job-10b046ba-e799-4336-a23e-f46760b1a7e9/9730108"
 },
 "ebd52949b0af843f": {
 "caption": "A headshot of a bald man with a light beard looking directly at the camera.",
