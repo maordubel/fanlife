@@ -24,7 +24,7 @@ import { crestFor } from '@/lib/clubs/crest'
 
 type Tab='studio'|'collection'
 type Tool='body'|'trim'|'design'|'collar'|'sleeves'|'maker'|'sponsor'|'crest'|'back'
-type Sheet=null|{k:'shirt';id:string}|{k:'save'}|{k:'designs'}|{k:'brief'}|{k:'score'}|{k:'start'}|{k:'help'}
+type Sheet=null|{k:'share'}|{k:'shirt';id:string}|{k:'save'}|{k:'designs'}|{k:'brief'}|{k:'score'}|{k:'start'}|{k:'help'}
 const TRIM_PREFERENCE:ColourKey[]=['white','cream','black','navy','red','blue','green','grey','purple']
 /** the pattern table's tool marks — one stroke, currentColor, decorative */
 const TOOL_ICON:Record<Tool,string>={body:'M8 3L3 6l2 5 2-1v11h10V10l2 1 2-5-5-3c-1 2-2 3-4 3S9 5 8 3z',trim:'M8 3L3 6l2 5 2-1v11h10V10l2 1 2-5-5-3M8 3c1 2 2 3 4 3s3-1 4-3',design:'M4 4h16v16H4zM9 4v16M15 4v16',collar:'M5 5l7 10 7-10M8 5l4 6 4-6',sleeves:'M3 8l5-3 2 6-4 3zM21 8l-5-3-2 6 4 3z',maker:'M4 18l4-12 4 12M5.5 14h5M15 12a3 3 0 1 1 0 6a3 3 0 1 1 0-6M18 12v6',sponsor:'M3 9h18v6H3zM6 12h2M10 12h2M14 12h2M18 12h0',crest:'M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z',back:'M9 4L7 20M15 4l-2 16M4 9h16M3 15h16'}
@@ -45,6 +45,8 @@ export function KitStudio(props:KitStudioProps){
  const [opened,setOpened]=useState<Record<string,OpenKit>>(()=>Object.fromEntries(rows.flatMap(r=>r.open?[[r.id,r.open]]:[])))
  const [built,setBuilt]=useState<Record<string,Built>>({}),[filter,setFilter]=useState<'all'|'home'|'away'|'third'>('all')
  const [query,setQuery]=useState(''),[onlyOpen,setOnlyOpen]=useState(false)
+ const [print,setPrint]=useState<{file:File;url:string}|null>(null)
+ const [printFailed,setPrintFailed]=useState(false)
  const [zoom,setZoom]=useState(false)
  const [compareIds,setCompareIds]=useState<string[]>([]),[art,setArt]=useState<'photo'|'vector'>('photo')
  const [briefId,setBriefId]=useState<BriefId>('free'),[memoryId,setMemoryId]=useState<string|null>(null)
@@ -127,10 +129,24 @@ export function KitStudio(props:KitStudioProps){
   if(!k.cloth)return
   setHist(h=>resetTo(h,k.cloth!));setFromKit(k.id);setDesignId(null);setDesignName('');setTool('body');setView('front');setSheet(null);showTab('studio');setNotice(say('ks.start.done',{season:k.season}))
  }
+ const sharing=sheet?.k==='share'
+ useEffect(()=>{
+  if(!sharing)return
+  let active=true,url=''
+  const svg=garmentRef.current?.querySelector<SVGSVGElement>('svg[data-cloth-view]')
+  setPrint(null);setPrintFailed(false)
+  if(svg)void import('./kit-print').then(({kitPrint})=>
+   kitPrint(svg,club,designName||say('ks.untitled'),clubName,say('ks.view.'+view))
+  ).then(file=>{
+   if(active){url=URL.createObjectURL(file);setPrint({file,url})}
+  }).catch(()=>{if(active)setPrintFailed(true)})
+  else setPrintFailed(true)
+  return ()=>{active=false;if(url)URL.revokeObjectURL(url)}
+ },[sharing,club,clubName,designName,view,say])
  async function share(){
   const link=`${location.origin}/clubs/${club}/kits?${new URLSearchParams({design:encodeDesign(spec),lang:locale})}`
   const text=say('ks.share.text',{club:clubName,name:designName||say('ks.untitled')})+` ${link}`
-  try{if(typeof navigator.share==='function'){await navigator.share({title:say('ks.title'),text});setNotice(say('ks.share.done'))}else{await navigator.clipboard.writeText(text);setNotice(say('ks.share.copied'))}}catch(e){if((e as Error)?.name!=='AbortError')setNotice(say('ks.share.fail'))}
+  try{if(typeof navigator.share==='function'){const files=print&&navigator.canShare?.({files:[print.file]})?[print.file]:undefined;await navigator.share({title:say('ks.title'),text,...(files?{files}:{})});setNotice(say('ks.share.done'))}else{await navigator.clipboard.writeText(text);setNotice(say('ks.share.copied'))}}catch(e){if((e as Error)?.name!=='AbortError')setNotice(say('ks.share.fail'))}
  }
 
  // ---- the collection
@@ -221,15 +237,15 @@ export function KitStudio(props:KitStudioProps){
      {tool==='design'&&<div className={`${css.strip} ${css.patterns}`}>{PATTERNS.map(p=>{
       const base=spec.base??limits.colours[0]??null,trim=spec.trim??trimFor(base)
       return <button key={p} type="button" className={css.pattern} aria-pressed={spec.pattern===p} onClick={()=>setPattern(p)} disabled={!spec.base} data-testid={`ks-pattern-${p}`}><span className={css.patternArt}><KitCloth spec={{...BLANK,base,trim,pattern:p,collar:spec.collar}} texture={false} viewBox="40 36 240 262"/></span><span>{say(`kb.pattern.${p}`)}</span></button>})}</div>}
-     {tool==='collar'&&<><div className={css.strip}>{COLLARS.map((c:CollarId)=><button key={c} type="button" className={`min-h-tap ${css.chip}`} aria-pressed={spec.collar===c} onClick={()=>apply({collar:c})} disabled={!spec.base} data-testid={`ks-collar-${c}`}>{say(`ks.collar.${c}`)}</button>)}</div>
+     {tool==='collar'&&<><div className={css.strip}>{COLLARS.map((c:CollarId)=><button key={c} type="button" className={`min-h-tap ${css.partTile}`} aria-pressed={spec.collar===c} onClick={()=>apply({collar:c})} disabled={!spec.base} data-testid={`ks-collar-${c}`}><span className={css.collarSample}><KitCloth spec={{...BLANK,base:spec.base,trim:spec.trim,collar:c,collarInk:spec.collarInk}} texture={false} viewBox="120 39 80 55"/></span>{say(`ks.collar.${c}`)}</button>)}</div>
       <div className={css.strip}>{(['base','trim'] as const).map(i=><button key={i} type="button" className={`min-h-tap ${css.chip}`} aria-pressed={spec.collarInk===i} onClick={()=>apply({collarInk:i})} disabled={!spec.base||(i==='trim'&&!trimOk)}>{say(`ks.ink.${i}`)}</button>)}</div></>}
      {tool==='sleeves'&&<div className={css.strip}>{(['base','trim'] as const).map(i=><button key={i} type="button" className={`min-h-tap ${css.chip}`} aria-pressed={spec.sleeveInk===i} onClick={()=>apply({sleeveInk:i})} disabled={!spec.base||(i==='trim'&&!trimOk)} data-testid={`ks-sleeve-${i}`}>{say(`ks.ink.${i}`)}</button>)}</div>}
      {tool==='maker'&&<div className={css.strip}>
       <button type="button" className={`min-h-tap ${css.chip}`} aria-pressed={!spec.maker} onClick={()=>apply({maker:null})} disabled={!spec.base}>{say('ks.none')}</button>
-      {limits.makers.map(m=><button key={m} type="button" className={`min-h-tap ${css.chip}`} lang={contentLocale} dir="auto" aria-pressed={spec.maker===m} onClick={()=>apply({maker:m})} disabled={!spec.base} data-testid="ks-maker">{m}</button>)}</div>}
+      {limits.makers.map(m=><button key={m} type="button" className={`min-h-tap ${css.partTile}`} lang={contentLocale} dir="auto" aria-pressed={spec.maker===m} onClick={()=>apply({maker:m})} disabled={!spec.base} data-testid="ks-maker" aria-label={m} title={m}><KitPartMark parts={{maker:m}} kind="maker"/></button>)}</div>}
      {tool==='sponsor'&&<div className={css.strip}>
       <button type="button" className={`min-h-tap ${css.chip}`} aria-pressed={!spec.sponsor} onClick={()=>apply({sponsor:null})} disabled={!spec.base}>{say('ks.none')}</button>
-      {limits.sponsors.map(m=><button key={m} type="button" className={`min-h-tap ${css.chip}`} lang={contentLocale} dir="auto" aria-pressed={spec.sponsor===m} onClick={()=>apply({sponsor:m})} disabled={!spec.base} data-testid="ks-sponsor">{m}</button>)}</div>}
+      {limits.sponsors.map(m=><button key={m} type="button" className={`min-h-tap ${css.partTile}`} lang={contentLocale} dir="auto" aria-pressed={spec.sponsor===m} onClick={()=>apply({sponsor:m})} disabled={!spec.base} data-testid="ks-sponsor" aria-label={m} title={m}><KitPartMark parts={{sponsor:m}} kind="sponsor"/></button>)}</div>}
      {tool==='crest'&&<div className={css.strip}>{([false,true] as const).map(on=><button key={String(on)} type="button" className={`min-h-tap ${css.chip}`} aria-pressed={spec.crest===on} onClick={()=>apply({crest:on})} disabled={!spec.base} data-testid={`ks-crest-${on?'on':'off'}`}>{on?say('ks.crest.on'):say('ks.crest.off')}</button>)}</div>}
      {tool==='back'&&<div className={css.fields}>
       <label>{say('ks.back.name')}<input type="text" inputMode="text" maxLength={NAME_MAX} value={spec.name??''} disabled={!spec.base} dir="auto" lang={contentLocale} autoComplete="off" onChange={e=>apply({name:e.target.value.trim()?e.target.value.slice(0,NAME_MAX):null})} data-testid="ks-name"/></label>
@@ -250,7 +266,7 @@ export function KitStudio(props:KitStudioProps){
     <div className={css.bar2}>
      <button type="button" className={`min-h-tap ${css.tool}`} onClick={openSheet({k:'designs'})} data-testid="ks-designs"><b>{say('ks.designs')}</b><small>{designs.length}</small></button>
      <button type="button" className={`min-h-tap ${css.tool}`} onClick={openSheet({k:'start'})} disabled={!startable.length} data-testid="ks-start"><b>{say('ks.startFrom')}</b></button>
-     <button type="button" className={`min-h-tap ${css.tool}`} onClick={share} disabled={!hasDesign}><b>{say('ks.share')}</b></button>
+     <button type="button" className={`min-h-tap ${css.tool}`} onClick={openSheet({k:'share'})} disabled={!hasDesign}><b>{say('ks.share')}</b></button>
      <button type="button" className={`min-h-tap ${css.tool} ${css.helpBtn}`} onClick={openSheet({k:'help'})} aria-label={say('ks.help.open')}><span aria-hidden="true">?</span></button>
     </div>
     <p className={css.status} role="status" data-testid="ks-status">{notice}</p>
@@ -277,7 +293,7 @@ export function KitStudio(props:KitStudioProps){
    {comparison.length>0&&<section ref={compareShelf} tabIndex={-1} className={css.comparison} aria-label={say('ks.compare.title')}>
     <header><h3>{say('ks.compare.title')}</h3><button type="button" className={`min-h-tap ${css.tool}`} onClick={()=>setCompareIds([])}>{say('ks.compare.clear')}</button></header>
     <div className={css.compareGrid}>{comparison.map(kit=><figure key={kit.id}>
-     <div className={css.compareArt}>{kit.svg?<img src={kit.svg} alt="" width={240} height={240}/>:kit.cloth?<KitCloth spec={kit.cloth} sponsorContext={{club,season:kit.season,variant:kit.variant}} monogram={monogram} crestSrc={crestFor(club)}/>:photoOf(kit)?<img src={photoOf(kit)} alt="" width={240} height={240}/>:<span>{say('ks.card.undrawn')}</span>}</div>
+     <div className={css.compareArt}>{photoOf(kit)?<img src={photoOf(kit)} alt="" width={240} height={240}/>:kit.svg?<img src={kit.svg} alt="" width={240} height={240}/>:kit.cloth?<KitCloth spec={kit.cloth} sponsorContext={{club,season:kit.season,variant:kit.variant}} monogram={monogram} crestSrc={kit.parts.crest?.src??crestFor(club)} sponsorBox={kit.sponsorBox} shirtOutline={kit.shirtOutline}/>:<span>{say('ks.card.undrawn')}</span>}</div>
      <figcaption><bdi>{kit.season}</bdi> · {variantName(kit.variant)}</figcaption>
      <p><bdi>{[kit.design,kit.maker,kit.sponsor].filter(Boolean).join(' · ')}</bdi></p>
     </figure>)}
@@ -324,7 +340,7 @@ export function KitStudio(props:KitStudioProps){
       <button type="button" className={`min-h-tap ${css.chip}`} aria-pressed={art==='photo'} onClick={()=>setArt('photo')}>{say('ks.card.photo')}</button>
       <button type="button" className={`min-h-tap ${css.chip}`} aria-pressed={art==='vector'} onClick={()=>setArt('vector')}>{say('ks.card.vector')}</button>
      </div>}
-     {((art==='photo'&&photoOf(sheetOpen))||sheetOpen.svg)?<div className={css.bigShirt}><img src={(art==='photo'?photoOf(sheetOpen):null)||sheetOpen.svg} alt={`${sheetOpen.season} ${variantName(sheetOpen.variant)}`} width={320} height={320} data-archive-photo={art==='photo'&&photoOf(sheetOpen)?'':undefined}/></div>:sheetOpen.cloth?<div className={css.bigShirt}><KitCloth spec={sheetOpen.cloth} sponsorContext={{club,season:sheetOpen.season,variant:sheetOpen.variant}} monogram={monogram} crestSrc={crestFor(club)} title={`${sheetOpen.season} ${variantName(sheetOpen.variant)}`}/></div>:<p className={css.note}>{say('ks.card.undrawn')}</p>}
+     {((art==='photo'&&photoOf(sheetOpen))||sheetOpen.svg)?<div className={css.bigShirt}><img src={(art==='photo'?photoOf(sheetOpen):null)||sheetOpen.svg} alt={`${sheetOpen.season} ${variantName(sheetOpen.variant)}`} width={320} height={320} data-archive-photo={art==='photo'&&photoOf(sheetOpen)?'':undefined}/></div>:sheetOpen.cloth?<div className={css.bigShirt}><KitCloth spec={sheetOpen.cloth} sponsorContext={{club,season:sheetOpen.season,variant:sheetOpen.variant}} monogram={monogram} crestSrc={sheetOpen.parts.crest?.src??crestFor(club)} sponsorBox={sheetOpen.sponsorBox} shirtOutline={sheetOpen.shirtOutline} title={`${sheetOpen.season} ${variantName(sheetOpen.variant)}`}/></div>:<p className={css.note}>{say('ks.card.undrawn')}</p>}
      <button type="button" className={`min-h-tap ${css.cta}`} aria-pressed={compareIds.includes(sheetOpen.id)} onClick={()=>toggleCompare(sheetOpen.id)}>{say(compareIds.includes(sheetOpen.id)?'ks.compare.remove':'ks.compare.add')}</button>
      <dl className={css.facts}>
       <div><dt>{say('ks.fact.season')}</dt><dd><bdi>{sheetOpen.season}</bdi></dd></div>
@@ -332,12 +348,12 @@ export function KitStudio(props:KitStudioProps){
       {sheetOpen.colours.length>0&&<div><dt>{say('ks.fact.colours')}</dt><dd>{sheetOpen.cloth?colourLabel(copy,{base:sheetOpen.cloth.base,trim:sheetOpen.cloth.trim}):<bdi lang={contentLocale}>{sheetOpen.colours.join(' · ')}</bdi>}</dd></div>}
       {sheetOpen.design&&<div><dt>{say('ks.fact.design')}</dt><dd><bdi lang={contentLocale}>{sheetOpen.design}</bdi></dd></div>}
       {sheetOpen.maker&&<div><dt>{say('ks.fact.maker')}</dt><dd><span lang={contentLocale}><KitPartMark parts={sheetOpen.parts} kind="maker"/></span></dd></div>}
-      {sheetOpen.sponsor&&<div><dt>{say('ks.fact.sponsor')}</dt><dd><span lang={contentLocale}><KitPartMark parts={sheetOpen.parts} kind="sponsor"/></span></dd></div>}
+      {sheetOpen.sponsor&&<div><dt>{say('ks.fact.sponsor')}</dt><dd><span lang={contentLocale}><KitPartMark parts={sheetOpen.parts} context={{club,season:sheetOpen.season,variant:sheetOpen.variant,base:sheetOpen.cloth?.base}} kind="sponsor"/></span></dd></div>}
       <div><dt>{say('ks.fact.shelf')}</dt><dd>{rows.find(r=>r.id===sheetOpen.id)?.open?say('ks.own.shelf'):say('ks.own.earned')}</dd></div>
       {built[sheetOpen.id]&&<div><dt>{say('ks.fact.built')}</dt><dd>{say('ks.fact.builtAcc',{f:built[sheetOpen.id]!.f})} · {built[sheetOpen.id]!.p?say('ks.fact.builtPerfect'):say('ks.fact.builtBest',{n:built[sheetOpen.id]!.s})}</dd></div>}
      </dl>
      {slugs[sheetOpen.id]&&rows.find(r=>r.id===sheetOpen.id)?.open&&<KitOwnProvider slugs={[slugs[sheetOpen.id]!]}><KitOwnBar slug={slugs[sheetOpen.id]!} copy={{have:say('ks.own.have'),haveOn:say('ks.own.haveOn'),want:say('ks.own.want'),wantOn:say('ks.own.wantOn'),closet:say('ks.own.closet'),market:say('ks.own.market'),saved:say('ks.own.saved'),label:say('ks.own.label')}}/></KitOwnProvider>}
-     {sheetOpen.cloth&&!sheetOpen.svg&&!photos[sheetOpen.id]&&<p className={css.fine}>{say('ks.card.recon')}</p>}
+     {sheetOpen.cloth&&!sheetOpen.svg&&!photoOf(sheetOpen)&&<p className={css.fine}>{say('ks.card.recon')}</p>}
      {sheetOpen.cloth&&<button type="button" className={`min-h-tap ${css.cta} ${css.primary}`} onClick={()=>startFrom(sheetOpen)} data-testid="ks-design-from"><b>{say('ks.card.designFrom')}</b></button>}
     </>:<>
      <div className={css.bigShirt} data-locked="true"><KitCloth spec={BLANK} texture={false} title={say('ks.card.lockedArt')}/></div>
@@ -349,6 +365,14 @@ export function KitStudio(props:KitStudioProps){
   </SlideSheet>
 
   {/* ---- save */}
+  <SlideSheet open={sharing} onClose={closeSheet} title={say('ks.share')} closeLabel={copy['play.close']}>
+   {print&&<img className={css.printPreview} src={print.url} width={270} height={338} alt={designName||say('ks.untitled')}/>}
+   <div className={css.artModes}>
+    {print&&<a className={css.tool} download={print.file.name} href={print.url}>↓ PNG</a>}
+    <button type="button" className={css.tool} disabled={!print&&!printFailed} onClick={share}>{say('ks.share')}</button>
+   </div>
+   <p role="status">{!print&&!printFailed?'…':printFailed?say('ks.share.fail'):notice}</p>
+  </SlideSheet>
   <SlideSheet open={sheet?.k==='save'} onClose={closeSheet} title={say('ks.save.title')} closeLabel={copy['play.close']}>
    <form className={css.sheetBody} onSubmit={e=>{e.preventDefault();save(false)}}>
     <div className={css.saveShirt}><KitCloth spec={spec} monogram={monogram} crestSrc={crestFor(club)} texture={false} title={say('ks.stamp')}/></div>

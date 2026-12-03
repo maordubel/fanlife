@@ -9,13 +9,14 @@ import type {GameCopy} from '@/lib/clubs/game-copy'
 import type {UiLocale} from '@/lib/clubs/locale'
 import {completeRun} from '@/lib/clubs/completion'
 import {markStep} from '@/lib/analytics/meter'
-import {BLANK,colourHex,type ClothSpec,type SlotKey} from '@/lib/clubs/kit-model'
+import {BLANK,type ClothSpec,type SlotKey} from '@/lib/clubs/kit-model'
 import {DNA_THRESHOLD,HINT_LIMIT,HINT_PENALTY,MODE_SIZE,PERFECT_BONUS,RULES,STEP_FIELDS,nextCursor,roundScore,type HintReceipt,type KitMode,type Option,type PublicPuzzle,type Step,type Verdict} from '@/lib/clubs/kit-rules'
 import {ShareComposer} from '@/components/share/v3/ShareComposer'
 import {kitShare} from '@/lib/share/v3/adapters'
 import {saveBuilt} from '@/lib/clubs/kit-studio'
 import {gradeKitShirt,hintKitShirt,type Fail,type Graded} from './actions'
 import {KitCloth,moveKitLight,resetKitLight} from './KitCloth'
+import type {SponsorContext} from '@/lib/clubs/marks'
 import {KitPartMark} from '@/components/clubs/games/KitPartMark'
 import css from './kit-builder.module.css'
 import {KitOwnBar,KitOwnProvider} from '@/components/clubs/KitOwn'
@@ -275,7 +276,7 @@ export function KitBuilder(props:KitBuilderProps){
     <div className={css.work}>
     {!inReview&&row?<div className={css.panel} role="tabpanel">
      <p className={css.question}>{say(`kb.q.${row.step}`,{season:puzzle.seasonLabel,variant:variantName})}</p>
-     <ul className={css.cards} data-testid="kb-cards">{row.options.map(o=><li key={o.id}><OptionCard o={o} label={optionLabel(copy,o)} copy={copy} selected={mine[row.step]===o.id} busy={pending!==null} struck={struck.includes(o.id)} wide={wide} cloth={cloth} contentLocale={contentLocale} monogram={monogram} onPlace={()=>place(row.step,o.id)} onDropped={()=>place(row.step,o.id)} onInfo={openSheet({kind:'info',option:o})} infoLabel={say('kb.info.open',{name:optionLabel(copy,o)})} struckLabel={say('kb.struck')}/></li>)}</ul>
+     <ul className={css.cards} data-testid="kb-cards">{row.options.map(o=><li key={o.id}><OptionCard context={{club,season:puzzle.seasonLabel,variant:puzzle.variant,base:cloth.base}} o={o} label={optionLabel(copy,o)} copy={copy} selected={mine[row.step]===o.id} busy={pending!==null} struck={struck.includes(o.id)} wide={wide} cloth={cloth} contentLocale={contentLocale} monogram={monogram} onPlace={()=>place(row.step,o.id)} onDropped={()=>place(row.step,o.id)} onInfo={openSheet({kind:'info',option:o})} infoLabel={say('kb.info.open',{name:optionLabel(copy,o)})} struckLabel={say('kb.struck')}/></li>)}</ul>
      {!auto&&mine[row.step]&&!allPlaced&&<button type="button" className={`min-h-tap ${css.cta} ${css.primary}`} onClick={()=>openStep(nextOpen(stepIx,mine))}>{say('kb.step.next')}</button>}
      <label className={css.autoRow}><input type="checkbox" checked={auto} onChange={e=>{cancelAdvance();setAuto(e.target.checked)}}/>{say('kb.auto')}</label>
     </div>
@@ -302,17 +303,17 @@ export function KitBuilder(props:KitBuilderProps){
  </section>
 }
 
-function OptionCard({o,label,copy,selected,busy,struck,wide,cloth,contentLocale,monogram,onPlace,onDropped,onInfo,infoLabel,struckLabel}:{o:Option;label:string;copy:GameCopy;selected:boolean;busy:boolean;struck:boolean;wide:boolean;cloth:ClothSpec;contentLocale:string;monogram:string;onPlace:()=>void;onDropped:()=>void;onInfo:(e:React.SyntheticEvent)=>void;infoLabel:string;struckLabel:string}){
+function OptionCard({context,o,label,copy,selected,busy,struck,wide,cloth,contentLocale,monogram,onPlace,onDropped,onInfo,infoLabel,struckLabel}:{context:SponsorContext;o:Option;label:string;copy:GameCopy;selected:boolean;busy:boolean;struck:boolean;wide:boolean;cloth:ClothSpec;contentLocale:string;monogram:string;onPlace:()=>void;onDropped:()=>void;onInfo:(e:React.SyntheticEvent)=>void;infoLabel:string;struckLabel:string}){
  const drag=useDragSource({payload:o.id,disabled:struck||busy,axis:wide?'any':'up',onDrop:zone=>{if(zone==='kit-shirt')onDropped()}})
  // a design card shows the cut on the cloth already chosen — or on neutral cloth if nothing is placed yet
  const preview:ClothSpec={...cloth,maker:null,sponsor:null,crest:false,...o.patch,...(o.step==='construction'?{pattern:o.patch.pattern!}:{})}
  return <div className={css.cardWrap} data-struck={struck}>
   <button type="button" className={`min-h-tap ${css.card}`} aria-pressed={selected} disabled={struck||busy} aria-label={struck?`${label} — ${struckLabel}`:label} data-testid={`kb-option-${o.step}`} data-option={o.id} onClick={onPlace} {...drag}>
    <span className={css.cardArt}>
-    {o.step==='body'&&<span className={css.discs} aria-hidden="true"><i style={{background:colourHex(o.patch.base!)}}/>{o.patch.trim&&<i style={{background:colourHex(o.patch.trim)}}/>}</span>}
+    {o.step==='body'&&<KitCloth spec={{...preview,pattern:'solid',sleeveInk:o.patch.trim?'trim':'base',collarInk:'base'}} texture={false} viewBox="40 36 240 262"/>}
     {o.step==='construction'&&<KitCloth spec={{...preview,base:cloth.base??'grey',trim:cloth.trim??(cloth.base?null:'white')}} texture={false} monogram={monogram} viewBox="40 36 240 262"/>}
     {o.step==='crest'&&o.patch.crestArt&&<KitPartMark parts={{crest:{src:o.patch.crestArt,kind:'historical'}}} kind="crest"/>}
-    {(o.step==='maker'||o.step==='sponsor')&&<span lang={contentLocale} dir="auto" data-kind={o.step}><KitPartMark parts={{maker:o.patch.maker??null,sponsor:o.patch.sponsor??null}} kind={o.step} className={css.word}/></span>}
+    {(o.step==='maker'||o.step==='sponsor')&&<span lang={contentLocale} dir="auto" data-kind={o.step}><KitPartMark context={context} parts={{maker:o.patch.maker??null,sponsor:o.patch.sponsor??null}} kind={o.step} className={css.word}/></span>}
    </span>
    <span className={css.cardLabel} lang={o.step==='maker'||o.step==='sponsor'?contentLocale:undefined} dir="auto">{label}</span>
   </button>

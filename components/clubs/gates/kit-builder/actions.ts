@@ -1,7 +1,7 @@
 'use server'
 import {existsSync} from 'node:fs'
 import {join} from 'node:path'
-import {kitArt} from '@/lib/clubs/kit-sources'
+import {clubKitIndex} from '@/lib/clubs/kit-index'
 import {requestClub} from '@/lib/clubs/request'
 import {eligibleKits,dealKitRun,gradePuzzle,strikeFor,KIT_ROUND,HINT_LIMIT,RULES,STEP_ORDER,type HintReceipt,type KitGame,type Step,type Verdict} from '@/lib/clubs/kit-run'
 import {signHint,signUnlock,verifyHint} from '@/lib/clubs/kit-unlock'
@@ -55,7 +55,9 @@ export async function gradeKitShirt(slug:string,version:string,seed:number,curso
  const out={f:verdict.fieldPoints,o:verdict.scored,r:RULES}
  const shirtSlug=await shirtSlugFor(slug,{id:verdict.kitId,season:verdict.seasonLabel,type:verdict.variant})
  const kit=r.deal[index]!.eligible.kit
- const svg=kitArt(slug,kit.id,kit.season,kit.type,kit.also)?.svg
+ const record=clubKitIndex(r.club).byId.get(kit.id)
+ const svg=record?.svg
+ if(record?.photo)verdict.referencePhoto=record.photo
  const archiveSvg=svg&&existsSync(join(process.cwd(),'public',svg.slice(1)))?svg:null
  return {ok:true,verdict,sources,shirtSlug,archiveSvg,unlock:verdict.dna?{kitId:verdict.kitId,token:signUnlock(slug,verdict.kitId,out),...out}:null}
 }

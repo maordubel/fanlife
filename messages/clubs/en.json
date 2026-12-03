@@ -1,4 +1,6 @@
 {
+  "kitArchiveIndexDownload": "Download shirt index (JSON)",
+  "kitCatalogueSourceImage": "Catalogue source image",
   "clubs": "The clubs",
   "gates": "The gates",
   "data": "Club data",

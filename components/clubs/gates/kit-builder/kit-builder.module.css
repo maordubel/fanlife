@@ -240,3 +240,7 @@
  @keyframes shirt-settle { from { transform:scale(.97); } to { transform:scale(1); } }
 }
 @media (prefers-reduced-motion:reduce) { .pairShirt > svg,.pairShirt > img { transition:none; } }
+
+.revealedKit { display:block; width:100%; height:100%; max-height:320px; object-fit:contain; }
+.card[aria-pressed='true'] .cardArt { background:radial-gradient(ellipse at center, color-mix(in srgb,var(--mag-white) 60%,transparent), transparent 72%); }
+.card:focus-visible { outline:3px solid var(--mag-ink); outline-offset:3px; }

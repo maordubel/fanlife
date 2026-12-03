@@ -6,8 +6,8 @@ import type { CollectorShirt } from '@/lib/collector/types'
 import { kitViews, type KitView } from '@/lib/clubs/gate-content'
 import { CORE_CLUB_IDS, loadClub } from '@/lib/clubs/resolver'
 import { REGISTRY } from '@/lib/master/registry'
-import { cfsFor, cfsPhoto } from '@/lib/clubs/kit-cfs'
-import { clubKitPhotoOf } from '@/lib/clubs/kitArchive'
+import { cfsFor } from '@/lib/clubs/kit-cfs'
+import { clubKitIndex } from '@/lib/clubs/kit-index'
 import { kitTypeKey } from '@/lib/clubs/kit-model'
 
 /**
@@ -69,12 +69,13 @@ export function fanShirts(): Promise<FanShirt[]> {
       const club = REGISTRY.find((c) => c.id === id)
       const pack = await loadClub(id)
       if (!club || !pack) continue
-      for (const kit of kitViews(pack.data)) {
+      for (const record of clubKitIndex(pack.data).records) {
+        const kit = record.kit
         const year = yearOf(kit.season)
         if (year === null) continue
         out.push({
           slug: fanSlug(club.sub, kit.id),
-          src: clubKitPhotoOf(club.id, kit) ?? cfsPhoto(club.id, kit.season, kit.type) ?? '',
+          src: record.photo ?? '',
           seasonLabel: kit.season,
           yearRaw: year,
           seasonAmbiguous: false,
@@ -95,7 +96,7 @@ export function fanShirts(): Promise<FanShirt[]> {
       const club = REGISTRY.find((c) => c.id === id)
       const set = cfsFor(id)
       if (!club || !set) continue
-      const have = new Set(out.filter((s) => s.club === id).map((s) => `${s.seasonLabel}|${kitTypeKey(s.variant)}`))
+      const have = new Set(out.filter((s) => s.club === id && s.src).map((s) => `${s.seasonLabel}|${kitTypeKey(s.variant)}`))
       for (const k of set.kits) {
         const key = `${k.season}|${kitTypeKey(k.type)}`
         if (have.has(key)) continue
