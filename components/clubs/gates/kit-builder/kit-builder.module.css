@@ -244,3 +244,29 @@
 .revealedKit { display:block; width:100%; height:100%; max-height:320px; object-fit:contain; }
 .card[aria-pressed='true'] .cardArt { background:radial-gradient(ellipse at center, color-mix(in srgb,var(--mag-white) 60%,transparent), transparent 72%); }
 .card:focus-visible { outline:3px solid var(--mag-ink); outline-offset:3px; }
+
+/* A lit display cabinet, with the selected season directly underneath the shirt. */
+.exhibit { display:grid; min-width:0; gap:0; color:var(--mag-paper); background:var(--mag-ink); }
+.displayCase,.liveCase { position:relative; isolation:isolate; display:grid; place-items:center; overflow:hidden; background:radial-gradient(ellipse at 50% 30%,color-mix(in srgb,var(--kb-lit) 28%,var(--mag-muted)),var(--mag-navy) 68%,var(--mag-ink)); }
+.displayCase { height:clamp(210px,32dvh,340px); padding:12px 18px 36px; }
+.displayCase::before,.liveCase::before { content:''; position:absolute; z-index:-1; bottom:9%; width:52%; height:7%; border-radius:50%; background:var(--mag-ink); opacity:.6; filter:blur(8px); }
+.exhibitShirt,.displayCase>svg { width:100%; height:100%; min-height:0; object-fit:contain; filter:drop-shadow(0 12px 10px color-mix(in srgb,var(--mag-ink) 50%,transparent)); }
+.exhibitPlate { position:absolute; inset-inline:18px; bottom:9px; display:flex; align-items:baseline; justify-content:space-between; gap:12px; color:var(--mag-white); font-family:var(--mag-mono); }
+.exhibitPlate strong { font-size:clamp(20px,3vw,34px); }
+.exhibitRack { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); padding:6px; gap:6px; }
+.exhibitRack button { min-width:0; min-height:46px; display:flex; align-items:center; justify-content:center; gap:4px; color:var(--mag-paper); background:var(--mag-navy); border:2px solid transparent; font:700 12px var(--mag-mono); cursor:pointer; }
+.exhibitRack img { width:clamp(24px,7vw,56px); height:40px; object-fit:contain; }
+.exhibitRack button[aria-pressed='true'] { background:var(--mag-paper); color:var(--mag-ink); border-color:var(--kb-lit); }
+.exhibitRack button:focus-visible,.startNow:focus-visible { outline:3px solid var(--mag-muted); outline-offset:2px; }
+.startNow { display:flex; justify-content:space-between; align-items:center; gap:12px; width:100%; min-height:54px; padding:8px 18px; border:2px solid var(--mag-ink); color:var(--kb-on); background:var(--kb-lit); font:700 22px var(--mag-display); cursor:pointer; }
+.garment.liveCase { border:0; box-shadow:none; padding:18px 14px 12px; }
+.garment.liveCase svg { filter:drop-shadow(0 10px 8px color-mix(in srgb,var(--mag-ink) 56%,transparent)); }
+.buildCount { position:absolute; top:8px; inset-inline-end:12px; font:14px var(--mag-mono); color:var(--mag-white); }
+@media(min-width:901px){
+ .displayCase { height:clamp(360px,54dvh,600px); padding:22px 25px 50px; }
+ .intro { grid-template-columns:minmax(0,1.35fr) minmax(280px,.8fr); }
+ .layout { grid-template-columns:minmax(0,1.3fr) minmax(300px,1fr); grid-template-areas:'top steps' 'shirt work' 'progress progress'; grid-template-rows:auto 1fr auto; gap:12px 24px; }
+ .layout .rail { grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:3px; }
+ .layout .railBtn { flex-direction:column; justify-content:center; min-height:44px; font-size:11px; padding:3px; }
+ .layout>.colWork>.buildProgress { grid-area:progress; }
+}

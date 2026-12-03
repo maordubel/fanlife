@@ -30,7 +30,8 @@ const SLOT_OF:Partial<Record<Step,SlotKey>>={crest:'crest',maker:'maker',sponsor
 const noHints=():HintState=>({n:0,struck:{},receipts:[]})
 const NO_STEPS:PublicPuzzle['steps']=[],NO_PLACED:Placed={}
 
-export type KitBuilderProps={club:string;clubName:string;version:string;locale:UiLocale;contentLocale:string;copy:GameCopy;seed:number;cursor:number;game:'assembly'|'practice';/** other modes the club can play now, for the intro's links */modes:{recognition:boolean;practice:boolean;assembly:boolean};puzzles:PublicPuzzle[];mode:KitMode|null;monogram:string;drawable:number;/** opened from a link made before the rules marker (KB-R12) */legacy:boolean}
+export type Exhibit={src:string;season:string;label:string}
+export type KitBuilderProps={exhibits?:Exhibit[];club:string;clubName:string;version:string;locale:UiLocale;contentLocale:string;copy:GameCopy;seed:number;cursor:number;game:'assembly'|'practice';/** other modes the club can play now, for the intro's links */modes:{recognition:boolean;practice:boolean;assembly:boolean};puzzles:PublicPuzzle[];mode:KitMode|null;monogram:string;drawable:number;/** opened from a link made before the rules marker (KB-R12) */legacy:boolean}
 
 /** Colour names, design names and variants — shared with the studio so a word is spelled once */
 export const colourLabel=(copy:GameCopy,patch:Partial<ClothSpec>)=>patch.base?[tr(copy,`kb.colour.${patch.base}`),patch.trim?tr(copy,`kb.colour.${patch.trim}`):null].filter(Boolean).join(' · '):''
@@ -43,6 +44,8 @@ export function KitBuilder(props:KitBuilderProps){
  const [mode,setMode]=useState<KitMode|null>(props.mode)
  const [phase,setPhase]=useState<Phase>(props.mode?'play':'intro')
  const size=mode?Math.min(MODE_SIZE[mode],puzzles.length):0
+ const [exhibitIndex,setExhibitIndex]=useState(0)
+ const exhibits=props.exhibits??[],exhibit=exhibits[exhibitIndex]
  const [closeup,setCloseup]=useState(false)
  const [idx,setIdx]=useState(0),[stepIx,setStepIx]=useState(0),[auto,setAuto]=useState(false)
  const [placed,setPlaced]=useState<Record<number,Placed>>({}),[hints,setHints]=useState<Record<number,HintState>>({})
@@ -164,15 +167,22 @@ export function KitBuilder(props:KitBuilderProps){
   const start=(m:KitMode)=>()=>{setMode(m);setPhase('play')}
   return <section className={css.stage} data-testid="kit-builder" data-phase="intro">
    <div className={css.intro}>
-    <div className={`wk-panel wk-lift wk-sky ${css.introShirt}`}><span className="wk-speed" aria-hidden="true"/><p className={`wk-banner ${css.introBanner}`}>{clubName} · {say(`kb.game.${game}`)}</p><KitCloth spec={BLANK} missing={['maker','sponsor']} texture={false} monogram={monogram} crestSrc={crestFor(club)}/><span className={`wk-burst ${css.introBurst}`} aria-hidden="true">{say('kb.intro.burst')}</span></div>
+    <div className={css.exhibit}>
+     <div className={css.displayCase}>
+      {exhibit?<img key={exhibit.src} className={css.exhibitShirt} src={exhibit.src} alt={`${clubName} · ${exhibit.season} · ${exhibit.label}`} width={480} height={480}/>:<KitCloth spec={BLANK} missing={['maker','sponsor']} monogram={monogram}/>}
+      {exhibit&&<div className={css.exhibitPlate} aria-live="polite"><strong dir="ltr">{exhibit.season}</strong><span>{exhibit.label}</span></div>}
+     </div>
+     {exhibits.length>1&&<div className={css.exhibitRack} role="group" aria-label={say('ks.tab.collection')}>{exhibits.map((item,i)=>
+      <button key={item.src} type="button" aria-pressed={i===exhibitIndex} aria-label={`${item.season} · ${item.label}`} onClick={()=>setExhibitIndex(i)}>
+       <img src={item.src} alt="" width={60} height={60}/><bdi>{item.season}</bdi>
+      </button>)}</div>}
+    </div>
     <div className={css.introText}>
      <p className={css.kicker}>{clubName} · {say(`kb.game.${game}`)}</p>
      <h2 className={`wk-logo red ${css.introTitle}`}>{say('kb.intro.title')}</h2>
-     <p>{say('kb.intro.body')}</p>
+     <button type="button" className={css.startNow} onClick={start('single')} data-testid="kb-single">{say('kb.mode.single')} <span aria-hidden="true">↗</span></button>
      <p className={css.fine} data-testid="kb-game-note">{say(`kb.game.${game}.note`)}</p>
      {legacy&&<p className={css.notice} role="note" data-testid="kb-legacy">{say('kb.legacy')}</p>}
-     <ol className={css.partList}>{puzzles[0]!.steps.map(s=><li key={s.step}>{stepName(s.step)}</li>)}</ol>
-     <button type="button" className={`min-h-tap ${css.cta} ${css.primary}`} onClick={start('single')} data-testid="kb-single">{say('kb.mode.single')}</button>
      <div className={css.modes}>
       {quick===full
        ?<button type="button" className={`min-h-tap ${css.cta} ${css.primary}`} onClick={start('full')} data-testid="kb-start">{say('kb.mode.only',{n:full})}</button>
@@ -262,8 +272,8 @@ export function KitBuilder(props:KitBuilderProps){
      <button type="button" className={`min-h-tap ${css.tool}`} onClick={askHint} disabled={!canHint||inReview} aria-label={say('kb.hint.aria',{pts:HINT_PENALTY,left:HINT_LIMIT-hint.n})} data-testid="kb-hint"><span aria-hidden="true">?</span><small>{HINT_LIMIT-hint.n}</small></button>
      <button type="button" className={`min-h-tap ${css.tool}`} onClick={openSheet({kind:'rules'})} aria-label={say('kb.rules.open')}><span aria-hidden="true">i</span></button>
     </div>
-    <div className={`wk-sky ${css.garment}`} ref={garmentRef} onPointerMove={moveKitLight} onPointerLeave={resetKitLight} aria-busy={pending!==null} {...dropZone('kit-shirt')} data-testid="kb-garment">
-     <span className="wk-speed" aria-hidden="true"/>
+    <div className={`${css.garment} ${css.liveCase}`} ref={garmentRef} onPointerMove={moveKitLight} onPointerLeave={resetKitLight} aria-busy={pending!==null} {...dropZone('kit-shirt')} data-testid="kb-garment">
+     <div className={css.buildCount} aria-hidden="true"><b>{progress}</b> / {steps.length}</div>
      <KitCloth spec={cloth} sponsorContext={{club,season:puzzle.seasonLabel,variant:puzzle.variant}} sponsorBox={puzzle.sponsorBox} shirtOutline={puzzle.shirtOutline} missing={missing} monogram={monogram} crestSrc={crestFor(club)} title={say('kb.garment.aria',{season:puzzle.seasonLabel,variant:variantName,done:progress,n:steps.length})}/>
     </div>
    </div>
