@@ -2,7 +2,7 @@ import 'server-only'
 import type {ClubData} from './contract'
 import {kitViews} from './gate-content'
 import {kitTypeKey} from './kit-model'
-import {kitArt} from './kit-sources'
+import {clubKitArtwork,clubKitSourceRows,kitArt} from './kit-sources'
 import {kitFrontOf,measuredSponsor} from './kit-fronts'
 import {kitPartsFor} from './kit-parts'
 import {clubKitArchive} from './kitArchive'
@@ -77,6 +77,18 @@ function buildIndex(data:ClubData) {
  for(const p of worker)add('worker',p.slug,p.seasonLabel,p.variant,media('garment-photo',p.src,null,'source-record'))
  for(const p of cfs?.kits??[])add('catalogue',p.image,p.season,p.type,media('garment-photo',p.image,p.credit?.page??p.page??p.credit?.url??cfs?.source.archivePage??null,'source-record'))
  for(const p of hfkFor(club)?.kits??[])add('hfk',p.id,p.period,p.type,media('historical-drawing',p.image,p.page,'source-record'))
+ function indexSource(row:{id:string;season:string;type:string},asset:KitMedia){
+  if(used.has(asset.url))return
+  const owner=byId.get(club+':'+row.id)??byId.get(row.id)
+  if(owner){owner.assets.push({...asset,basis:'record'});used.add(asset.url)}
+  else add(asset.kind,row.id,row.season,row.type,asset)
+ }
+ for(const row of clubKitArtwork(club)){
+  indexSource(row,media('svg-reconstruction','/club-kits/'+club+'/svg/'+row.id+'.svg',row.reference??null,'source-record'))
+ }
+ for(const row of clubKitSourceRows(club)){
+  if(row.image)indexSource(row,media('source-image',row.image,row.reference??null,'source-record'))
+ }
  return {club,records,byId,supplements}
 }
 

@@ -83,3 +83,7 @@ export function kitArt(club:string,kitId:string,season:string,type:string,also:r
  return art(club,hit,exact?'record':'unique-season-type')
 }
 export const clubHasKitArt=(club:string)=>Object.hasOwn(FILES,club)
+
+/** Includes alternate artwork for source records folded into one playable shirt. */
+export const clubKitArtwork=(club:string)=>FILES[club]??[]
+export const clubKitSourceRows=(club:string)=>CATALOGUE[club]??[]

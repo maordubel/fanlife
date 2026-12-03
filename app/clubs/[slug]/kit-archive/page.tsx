@@ -15,7 +15,6 @@ import {clubTheme} from '@/lib/clubs/theme'
 import {uiLocale} from '@/lib/clubs/locale'
 import {clubHref} from '@/lib/clubs/club-href'
 import type {KitView} from '@/lib/clubs/gate-content'
-import {variantOf} from '@/lib/clubs/kit-model'
 import {clubKitIndex} from '@/lib/clubs/kit-index'
 import {hfkFor} from '@/lib/clubs/kit-hfk'
 import {cfsFor} from '@/lib/clubs/kit-cfs'
@@ -57,7 +56,7 @@ export default async function KitArchive({params,searchParams}:{params:{slug:str
  if(!c)notFound()
  const locale=uiLocale(searchParams.lang),copy=locale==='he'?he:en,theme=core?.data.theme||clubTheme(REGISTRY.find(r=>r.id===id)||c)
  const index=core?clubKitIndex(core.data):null
- const variant=id==='atalanta'?archiveVariant:variantOf
+ const variant=archiveVariant
  const all=index?.records.map(r=>r.kit)??[],type=(TYPES as readonly string[]).includes(searchParams.type??'')?searchParams.type!:'all'
  const maker=searchParams.maker?.trim()||null,sponsor=searchParams.sponsor?.trim()||null,same=(a:string|null|undefined,b:string)=>(a??'').toLowerCase()===b.toLowerCase()
  const kits=all.filter(k=>(type==='all'||variant(k.type)===type)&&(!maker||same(k.maker,maker))&&(!sponsor||same(k.sponsor,sponsor))).sort((a,b)=>year(b.season)-year(a.season)||TYPES.indexOf(variant(a.type))-TYPES.indexOf(variant(b.type))||a.id.localeCompare(b.id))
@@ -92,7 +91,7 @@ export default async function KitArchive({params,searchParams}:{params:{slug:str
  // the album's index (29.11.2026): who made the shirts and who paid for the chest, era by era — every era one tap to its shirts
  const eras=(field:'maker'|'sponsor')=>{const bySeason=[...new Map([...all].sort((a,b)=>year(a.season)-year(b.season)).map(k=>[k.season,all.filter(x=>x.season===k.season)] as const))]
   const out:{name:string;from:string;to:string;n:number}[]=[]
-  for(const [season,row] of bySeason){const home=row.find(k=>variantOf(k.type)==='home')??row[0]!,v=home[field];if(!v)continue
+  for(const [season,row] of bySeason){const home=row.find(k=>variant(k.type)==='home')??row[0]!,v=home[field];if(!v)continue
    const last=out[out.length-1];if(last&&last.name===v){last.to=season;last.n+=row.filter(k=>k[field]===v).length}else out.push({name:v,from:season,to:season,n:row.filter(k=>k[field]===v).length})}
   return out.reverse()}
  const makerEras=eras('maker'),sponsorEras=eras('sponsor')
@@ -108,7 +107,7 @@ export default async function KitArchive({params,searchParams}:{params:{slug:str
   const data={id:k.id,season:k.season,label:cardLabel(k.type,k.id),type:v,maker:k.maker,sponsor:k.sponsor??null,design:k.design,colours:k.colours,
    shorts:k.shorts?[k.shorts.colour,k.shorts.trim].filter(Boolean).join(' / '):null,socks:k.socks?[k.socks.colour,k.socks.trim].filter(Boolean).join(' / '):null,
    sources:src(k.sources).map(x=>({publisher:x.publisher,url:x.url??null})),svg:record?.svg??null,photo:realPhoto,title:`${c.name} ${k.season} · ${cardLabel(k.type,k.id)}`}
-  const extra=<>{sourceImage&&<p><a href={sourceImage.url}>{locale==='he'?'תמונת המקור בקטלוג':'Catalogue source image'}</a></p>}{reference&&<details className="wkk-kit-more"><summary>{copy.kitArchivePhoto}</summary><figure>
+  const extra=<>{sourceImage&&<p><a href={sourceImage.url}>{copy.kitCatalogueSourceImage}</a></p>}{reference&&<details className="wkk-kit-more"><summary>{copy.kitArchivePhoto}</summary><figure>
      {/* eslint-disable-next-line @next/next/no-img-element */}
      <img src={reference.file} alt={`${c.name} ${k.season} · ${label(k.type)}`} width={640} height={420} loading="lazy" style={{width:'100%',height:'auto'}}/>
      <figcaption>{copy.kitPhotoResized}</figcaption>
@@ -122,10 +121,10 @@ export default async function KitArchive({params,searchParams}:{params:{slug:str
   {rest.length>0&&<p className="wkk-season-more" data-testid="kit-archive-undrawn"><span className="wk-k">{copy.kitAlsoOnRecord}</span>{rest.map(k=><span key={k.id} id={k.id} data-kit-id={k.id} title={k.id} className="wkk-chip">{cardLabel(k.type,k.id)}{k.maker?` · ${k.maker}`:''}{k.sponsor?` · ${k.sponsor}`:''}</span>)}</p>}
  </section>}
  // a decade's cover: its newest home shirt, drawn
- const decadeCover=(ss:string[])=>{const k=kits.find(x=>ss.includes(x.season)&&variantOf(x.type)==='home')??kits.find(x=>ss.includes(x.season));return k?index?.byId.get(k.id)?.svg??null:null}
+ const decadeCover=(ss:string[])=>{const k=kits.find(x=>ss.includes(x.season)&&variant(x.type)==='home')??kits.find(x=>ss.includes(x.season));return k?index?.byId.get(k.id)?.svg??null:null}
  const decadeKits=(ss:string[])=>kits.filter(k=>ss.includes(k.season)).length
  return <ClubSurface theme={theme} clubId={id} locale={locale}><main id="main" className="wkk wkk-kits kit-archive">
-  {index&&<a className="mag-fine" href={`/clubs/${id}/kit-archive/index.json`} download>{locale==='he'?'הורדת אינדקס המדים (JSON)':'Download shirt index (JSON)'}</a>}
+  {index&&<a className="mag-fine" href={`/clubs/${id}/kit-archive/index.json`} download>{copy.kitArchiveIndexDownload}</a>}
   <KitOwnProvider slugs={ownSlugs}><div className="wkk-kits-layout">
    <aside className="wkk-kits-side">
     <section className="wk-panel shadow wkk-kits-cover wk-stripes" aria-labelledby="kits-h">
@@ -137,7 +136,7 @@ export default async function KitArchive({params,searchParams}:{params:{slug:str
     </section>
     <p className="wkk-kits-lede">{copy.kitArchiveLede.replace('{n}',String(all.length))}</p>
     {all.length>0&&<nav className="wk-seg wkk-kits-types" aria-label={copy.kitArchiveFilter}>
-     {(['all',...present] as const).map(t=><Link key={t} className="min-h-tap" aria-current={t===type?'page':undefined} href={typeHref(t)}>{t==='all'?copy.kitArchiveAll:copy[`kitType_${t}` as keyof typeof copy] as string}<small dir="ltr">{t==='all'?all.length:all.filter(k=>variantOf(k.type)===t).length}</small></Link>)}
+     {(['all',...present] as const).map(t=><Link key={t} className="min-h-tap" aria-current={t===type?'page':undefined} href={typeHref(t)}>{t==='all'?copy.kitArchiveAll:copy[`kitType_${t}` as keyof typeof copy] as string}<small dir="ltr">{t==='all'?all.length:all.filter(k=>variant(k.type)===t).length}</small></Link>)}
     </nav>}
     {all.length>0&&<div className="wkk-tools">
      <KitSurprise label={copy.kitSurprise}/>

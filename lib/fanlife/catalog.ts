@@ -96,7 +96,7 @@ export function fanShirts(): Promise<FanShirt[]> {
       const club = REGISTRY.find((c) => c.id === id)
       const set = cfsFor(id)
       if (!club || !set) continue
-      const have = new Set(out.filter((s) => s.club === id).map((s) => `${s.seasonLabel}|${kitTypeKey(s.variant)}`))
+      const have = new Set(out.filter((s) => s.club === id && s.src).map((s) => `${s.seasonLabel}|${kitTypeKey(s.variant)}`))
       for (const k of set.kits) {
         const key = `${k.season}|${kitTypeKey(k.type)}`
         if (have.has(key)) continue
