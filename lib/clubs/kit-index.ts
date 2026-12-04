@@ -61,16 +61,16 @@ function buildIndex(data:ClubData) {
   if(art?.image)assets.push(media('source-image',art.image,art.reference,art.matchedBy))
   if(art)assets.push(media('svg-reconstruction',art.svg,art.reference,art.matchedBy))
   if(art?.preview)assets.push(media('render-preview',art.preview,art.reference,art.matchedBy))
-  const unique=assets.filter((a,i)=>assets.findIndex(x=>x.url===a.url)===i)
+  const unique=assets.filter((a,i)=>a.url!=='/kits/fka-2026-27-away.webp'&&assets.findIndex(x=>x.url===a.url)===i)
   for(const a of unique)used.add(a.url)
   return {id:kit.id,aliases:ids.slice(1),kit,assets:unique,parts:kitPartsFor(club,kit),
    sponsorBox:measuredSponsor(front),shirtOutline:front?.outline,approximate:art?.approximate??null,
-   photo:unique.find(a=>a.kind==='garment-photo')?.url??null,svg:art?.svg??null}
+   photo:unique.find(a=>a.kind==='garment-photo')?.url??null,svg:art?.image&&!art.approximate?art.svg:null}
  })
  const byId=new Map(records.flatMap(row=>[row.id,...row.aliases].map(id=>[id,row] as const)))
  const supplements:{id:string;season:string|null;type:string;asset:KitMedia}[]=[]
  function add(origin:string,id:string,season:string|null,type:string,asset:KitMedia){
-  if(used.has(asset.url))return
+  if(asset.url==='/kits/fka-2026-27-away.webp'||used.has(asset.url))return
   used.add(asset.url);supplements.push({id:[club,origin,id].join(':'),season,type,asset})
  }
  for(const p of cutouts)add('cutout',p.slug,p.seasonLabel,p.variant,media('garment-photo','/kits/'+club+'/'+p.file.split('/').pop(),p.sourcePage,'source-record'))
