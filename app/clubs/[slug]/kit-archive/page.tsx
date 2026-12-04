@@ -111,7 +111,7 @@ export default async function KitArchive({params,searchParams}:{params:{slug:str
      <img src={reference.file} alt={`${c.name} ${k.season} · ${label(k.type)}`} width={640} height={420} loading="lazy" style={{width:'100%',height:'auto'}}/>
      <figcaption>{copy.kitPhotoResized}</figcaption>
     </figure></details>}</>
-  return <KitCard k={data} copy={realPhoto||!sourceImage?cardCopy:{...cardCopy,photo:copy.kitCatalogueSourceImage,photoBadge:copy.kitCatalogueSourceImage}} fallback={<span className="wk-k">{locale==='he'?'ממתין לתמונה מתועדת':'Awaiting a documented image'}</span>} rebuildHref={rebuildHref} extra={extra} own={slugOf[k.id]?<KitOwnBar slug={slugOf[k.id]!} copy={own}/>:undefined}/>}
+  return <KitCard k={data} copy={realPhoto||!sourceImage?cardCopy:{...cardCopy,photo:copy.kitCatalogueSourceImage,photoBadge:copy.kitCatalogueSourceImage}} fallback={<span className="wk-k">{copy.kitAwaitingDocumentedImage}</span>} rebuildHref={rebuildHref} extra={extra} own={slugOf[k.id]?<KitOwnBar slug={slugOf[k.id]!} copy={own}/>:undefined}/>}
  // a record with no drawing, no photograph and no named colour can only be a blank shirt: it is listed under the grid, not drawn as one
  const bare=(k:KitView)=>!k.colours.length&&!index?.byId.get(k.id)?.svg&&!index?.byId.get(k.id)?.photo
  const Season=({s}:{s:string})=>{const all=kits.filter(k=>k.season===s),row=all.filter(k=>!bare(k)),rest=all.filter(bare);return <section key={s} id={anchor(s)} className="wkk-season-sec" data-testid="kit-archive-season" aria-labelledby={`${anchor(s)}-h`}>
