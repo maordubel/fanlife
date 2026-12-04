@@ -47,7 +47,7 @@ export function KitBuilder(props:KitBuilderProps){
  const [exhibitIndex,setExhibitIndex]=useState(0)
  const exhibits=props.exhibits??[],exhibit=exhibits[exhibitIndex]
  const [closeup,setCloseup]=useState(false)
- const [idx,setIdx]=useState(0),[stepIx,setStepIx]=useState(0),[auto,setAuto]=useState(false)
+ const [idx,setIdx]=useState(0),[stepIx,setStepIx]=useState(0),[auto,setAuto]=useState(true)
  const [placed,setPlaced]=useState<Record<number,Placed>>({}),[hints,setHints]=useState<Record<number,HintState>>({})
  const [graded,setGraded]=useState<Record<number,Graded>>({}),[error,setError]=useState<Fail['error']|'network'|null>(null),[notice,setNotice]=useState('')
  const [pending,setPending]=useState<'hint'|'grade'|null>(null),inFlight=useRef(false)
@@ -184,7 +184,7 @@ export function KitBuilder(props:KitBuilderProps){
     <div className={css.introText}>
 
      <button type="button" className={css.startNow} onClick={start('single')} data-testid="kb-single">{say('kb.mode.single')} <span aria-hidden="true">↗</span></button>
-     <p className={css.fine} data-testid="kb-game-note">{say(`kb.game.${game}.note`)}</p>
+
      {legacy&&<p className={css.notice} role="note" data-testid="kb-legacy">{say('kb.legacy')}</p>}
      <div className={css.modes}>
       {quick===full
@@ -193,7 +193,11 @@ export function KitBuilder(props:KitBuilderProps){
         <button type="button" className={`min-h-tap ${css.cta}`} onClick={start('quick')} data-testid="kb-quick"><b>{say('kb.mode.quick')}</b><small>{say('kb.mode.shirts',{n:quick})}</small></button>
         <button type="button" className={`min-h-tap ${css.cta} ${css.primary}`} onClick={start('full')} data-testid="kb-full"><b>{say('kb.mode.full')}</b><small>{say('kb.mode.shirts',{n:full})}</small></button></>}
      </div>
-     <p className={css.fine}>{say('kb.intro.fine',{n:drawable})}</p>
+     <details className={css.roundHelp}>
+      <summary>{say('kb.rules.open')}</summary>
+      <p className={css.fine} data-testid="kb-game-note">{say(`kb.game.${game}.note`)}</p>
+      <p className={css.fine}>{say('kb.intro.fine',{n:drawable})}</p>
+     </details>
      {modes.recognition&&<p className={css.fine}><Link href={`${base}/kit-builder?${q({mode:'recognition'})}`} data-testid="kb-to-recognition">{say('kb.game.recognition.link')}</Link></p>}
     </div>
    </div>
@@ -288,6 +292,7 @@ export function KitBuilder(props:KitBuilderProps){
     </ol>
     <div className={css.work}>
     {!inReview&&row?<div className={css.panel} role="tabpanel">
+     <p className={css.stepCaption} aria-live="polite"><bdi>{stepIx+1} / {steps.length}</bdi> · {stepName(row.step)}</p>
      <p className={css.question}>{say(`kb.q.${row.step}`,{season:puzzle.seasonLabel,variant:variantName})}</p>
      <ul className={css.cards} data-testid="kb-cards">{row.options.map(o=><li key={o.id}><OptionCard context={{club,season:puzzle.seasonLabel,variant:puzzle.variant,base:cloth.base}} o={o} label={optionLabel(copy,o)} copy={copy} selected={mine[row.step]===o.id} busy={pending!==null} struck={struck.includes(o.id)} wide={wide} cloth={cloth} contentLocale={contentLocale} monogram={monogram} onPlace={()=>place(row.step,o.id)} onDropped={()=>place(row.step,o.id)} onInfo={openSheet({kind:'info',option:o})} infoLabel={say('kb.info.open',{name:optionLabel(copy,o)})} struckLabel={say('kb.struck')}/></li>)}</ul>
      {!auto&&mine[row.step]&&!allPlaced&&<button type="button" className={`min-h-tap ${css.cta} ${css.primary}`} onClick={()=>openStep(nextOpen(stepIx,mine))}>{say('kb.step.next')}</button>}
