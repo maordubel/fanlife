@@ -83,6 +83,10 @@ export function KitStudio(props:KitStudioProps){
  // ---- editing
  const apply=(patch:Partial<ClothSpec>)=>{setHist(h=>edit(h,patch));setNotice('');window.requestAnimationFrame(()=>firePickFxAt(garmentRef.current,{}))}
  const trimFor=(base:ColourKey|null)=>TRIM_PREFERENCE.find(k=>k!==base&&limits.colours.includes(k))??null
+ const starterBase=identity.primary??limits.colours[0]??null
+ const starterTrim=identity.secondary&&identity.secondary!==starterBase?identity.secondary:trimFor(starterBase)
+ const starterPatterns:PatternId[]=starterTrim?['solid','stripe-wide','sash']:['solid']
+ const starter=(pattern:PatternId):ClothSpec=>({...BLANK,base:starterBase,trim:starterTrim,pattern,collarInk:starterTrim?'trim':'base',crest:true})
  const setBase=(k:ColourKey)=>apply(spec.trim===k?{base:k,trim:null,pattern:'solid',collarInk:'base',sleeveInk:'base'}:{base:k})
  const setTrim=(k:ColourKey|null)=>apply(k?{trim:k}:{trim:null,pattern:'solid',collarInk:'base',sleeveInk:'base'})
  const setPattern=(p:PatternId)=>{
@@ -210,13 +214,16 @@ export function KitStudio(props:KitStudioProps){
      <button type="button" className={`min-h-tap ${css.tool}`} aria-pressed={zoom} onClick={()=>setZoom(value=>!value)}>{say(zoom?'ks.zoom.out':'ks.zoom.in')}</button>
      <button type="button" className={`min-h-tap ${css.tool}`} aria-pressed={view==='back'} onClick={()=>setView(v=>v==='front'?'back':'front')} data-testid="ks-flip">{view==='front'?say('ks.view.back'):say('ks.view.front')}</button>
     </div>
-    <div className={css.garment} ref={garmentRef} data-zoom={zoom} onPointerMove={moveKitLight} onPointerLeave={resetKitLight} data-testid="ks-garment">
-     <span className={css.ruler} aria-hidden="true">{Array.from({length:10},(_,i)=><i key={i}>{i+1}</i>)}</span>
+    <div className={`${css.garment} ${css.studioCase}`} ref={garmentRef} data-zoom={zoom} onPointerMove={moveKitLight} onPointerLeave={resetKitLight} data-testid="ks-garment">
      <span className={css.stamp} data-testid="ks-stamp">{say('ks.stamp')}</span>
      <span className={css.designName}><bdi>{designName||say('ks.untitled')}</bdi></span>
-     <svg className={css.scissors} viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/></svg>
-     <KitCloth key={view} className={css.previewCloth} spec={spec} view={view} monogram={monogram} crestSrc={crestFor(club)} title={hasDesign?say('ks.garment.aria',{view:view==='front'?say('ks.view.front'):say('ks.view.back')}):say('ks.garment.blank')}/>
+     <KitCloth key={view} className={css.previewCloth} spec={hasDesign?spec:starter('solid')} view={view} monogram={monogram} crestSrc={crestFor(club)} title={hasDesign?say('ks.garment.aria',{view:view==='front'?say('ks.view.front'):say('ks.view.back')}):say('ks.garment.blank')}/>
     </div>
+    {!hasDesign&&starterBase&&<div className={css.starterRack} role="group" aria-label={say('ks.tool.design')}>
+     {starterPatterns.map(pattern=><button key={pattern} type="button" onClick={()=>{apply(starter(pattern));setTool2('design')}}>
+      <KitCloth spec={starter(pattern)} monogram={monogram} crestSrc={crestFor(club)} texture={false}/><span>{say(`kb.pattern.${pattern}`)}</span>
+     </button>)}
+    </div>}
    </div>
 
    <div className={css.toolsCol}>

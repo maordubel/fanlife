@@ -277,3 +277,12 @@
  .side { grid-row:2; }
  .garment { height:clamp(340px,60vh,630px); min-height:0; }
 }
+
+.garment.studioCase { background:radial-gradient(ellipse at 50% 36%,color-mix(in srgb,var(--club-primary,var(--mag-muted)) 30%,var(--mag-muted)),var(--mag-navy) 66%,var(--mag-ink)); border:0; box-shadow:none; padding:36px 10px 12px; }
+.studioCase .stamp,.studioCase .designName { top:9px; font-size:12px; transform:none; border:0; box-shadow:none; }
+.studioCase .stamp { background:transparent; color:var(--mag-white); }
+.studioCase .designName { color:var(--mag-ink); background:var(--mag-paper); }
+.starterRack { display:grid; grid-template-columns:repeat(auto-fit,minmax(72px,1fr)); gap:6px; background:var(--mag-ink); padding:6px; }
+.starterRack button { display:grid; place-items:center; border:1px solid var(--mag-muted); background:var(--mag-navy); color:var(--mag-white); font:700 12px var(--mag-mono); cursor:pointer; padding:4px; }
+.starterRack svg { height:54px; width:100%; }
+.starterRack button:hover,.starterRack button:focus-visible { background:var(--mag-card); color:var(--mag-ink); outline:2px solid var(--mag-ink); }
