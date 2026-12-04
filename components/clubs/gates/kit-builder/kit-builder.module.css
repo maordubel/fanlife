@@ -270,3 +270,36 @@
  .layout .railBtn { flex-direction:column; justify-content:center; min-height:44px; font-size:11px; padding:3px; }
  .layout>.colWork>.buildProgress { grid-area:progress; }
 }
+
+/* The locker is a single instrument panel with a vertical season selector. */
+.stage[data-phase='intro'],.stage[data-phase='play'] {
+ color:#eff5f3; background:#101a20; border-radius:16px; overflow:clip;
+ border:1px solid #394850; box-shadow:0 12px 35px #09111633;
+}
+.consoleHead { padding:16px 18px 8px; }
+.consoleHead .kicker { color:#bbcbcd; font:650 11px/1.4 var(--mag-mono); letter-spacing:.08em; }
+.consoleHead .introTitle { color:#fff; font-size:clamp(24px,6vw,48px); margin:4px 0; text-shadow:none; }
+.stage .intro { padding:8px; gap:8px; background:transparent; }
+.intro .exhibit { display:grid; grid-template-columns:minmax(0,1fr) clamp(64px,18vw,98px); border-radius:12px; overflow:hidden; background:#192831; }
+.exhibit .displayCase,.layout .liveCase { background:radial-gradient(ellipse at 50% 39%,#556571 0%,#2a3944 49%,#132028 91%); }
+.exhibit .displayCase { height:clamp(245px,37svh,460px); padding:14px 8px 42px; }
+.displayCase:only-child { grid-column:1/-1; }
+.exhibit .exhibitRack { display:flex; flex-direction:column; justify-content:center; gap:6px; padding:6px; background:#10191e; }
+.exhibitRack button { flex:1; flex-direction:column; justify-content:center; border-radius:7px; color:#d6e1e1; background:#223039; border:1px solid #4a5c64; }
+.exhibitRack button[aria-pressed='true'] { color:white; background:#344852; border:2px solid #d1ebe9; }
+.exhibitRack img { width:100%; height:clamp(30px,4.8svh,54px); }
+.intro .introText,.layout .work { background:#1b272e; color:#eff5f3; padding:14px; border-radius:10px; box-shadow:none; }
+.introText .startNow { color:#101a20; background:#f1f6f1; border:0; border-radius:8px; }
+.introText .fine,.layout .question,.layout .autoRow {color:#dce6e7;}
+.layout .panel { background:transparent; box-shadow:none; border:0; }
+.layout .top { background:#17232b; padding:8px; }
+.layout .plate { color:#f5f9fa; background:#253640; }
+.layout .rail { display:flex; overflow:auto; padding:5px; background:#142129; }
+.layout .rail li { flex:1 0 auto; }
+.layout .railBtn { border-radius:20px; min-height:44px; }
+.layout .card { border-radius:9px; overflow:hidden; }
+@media(max-width:900px) {
+ .stage .layout { padding:6px; gap:5px; }
+ .layout .liveCase { height:clamp(180px,28svh,290px); }
+ .introText .modes { margin-block:8px; }
+}

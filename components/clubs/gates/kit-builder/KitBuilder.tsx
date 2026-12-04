@@ -166,6 +166,10 @@ export function KitBuilder(props:KitBuilderProps){
   const quick=Math.min(MODE_SIZE.quick,puzzles.length),full=Math.min(MODE_SIZE.full,puzzles.length)
   const start=(m:KitMode)=>()=>{setMode(m);setPhase('play')}
   return <section className={css.stage} data-testid="kit-builder" data-phase="intro">
+   <div className={css.consoleHead}>
+     <p className={css.kicker}>{clubName} · {say(`kb.game.${game}`)}</p>
+     <h2 className={`wk-logo red ${css.introTitle}`}>{say('kb.intro.title')}</h2>
+   </div>
    <div className={css.intro}>
     <div className={css.exhibit}>
      <div className={css.displayCase}>
@@ -178,8 +182,7 @@ export function KitBuilder(props:KitBuilderProps){
       </button>)}</div>}
     </div>
     <div className={css.introText}>
-     <p className={css.kicker}>{clubName} · {say(`kb.game.${game}`)}</p>
-     <h2 className={`wk-logo red ${css.introTitle}`}>{say('kb.intro.title')}</h2>
+
      <button type="button" className={css.startNow} onClick={start('single')} data-testid="kb-single">{say('kb.mode.single')} <span aria-hidden="true">↗</span></button>
      <p className={css.fine} data-testid="kb-game-note">{say(`kb.game.${game}.note`)}</p>
      {legacy&&<p className={css.notice} role="note" data-testid="kb-legacy">{say('kb.legacy')}</p>}
