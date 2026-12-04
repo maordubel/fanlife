@@ -2114,6 +2114,126 @@
    "publisher": "English Wikipedia",
    "checkedAt": "2026-11-22",
    "access": "available"
+  },
+  {
+   "id": "daily-src-4091cb25696aabfcf5e3b04f",
+   "url": "https://www.uefa.com/uefachampionsleague/match/2050373--",
+   "title": "UEFA: Hajduk Split 0-2 Sint-Truidense, 2026-11-26",
+   "publisher": "UEFA",
+   "checkedAt": "2026-12-04",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-8cc4556df8f5d2b13ae165b8",
+   "url": "https://www.uefa.com/uefachampionsleague/match/58039--",
+   "title": "UEFA: Tottenham 4-3 Hajduk Split, 1967-09-27",
+   "publisher": "UEFA",
+   "checkedAt": "2026-12-04",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-6a2d485a5e6167ba1e9206b3",
+   "url": "https://www.uefa.com/uefachampionsleague/match/58038--",
+   "title": "UEFA: Hajduk Split 0-2 Tottenham, 1967-09-20",
+   "publisher": "UEFA",
+   "checkedAt": "2026-12-04",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-ed794f5e40a3a15d0b586d55",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1381846156",
+   "title": "Bernard Barnjak",
+   "publisher": "English Wikipedia",
+   "checkedAt": "2026-12-04",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-51e957bea290186a604d3ae2",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1385450334",
+   "title": "Toma Bašić",
+   "publisher": "English Wikipedia",
+   "checkedAt": "2026-12-04",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-4910c7defce65026f043215c",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1382380503",
+   "title": "Mate Baturina",
+   "publisher": "English Wikipedia",
+   "checkedAt": "2026-12-04",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-23ccfe76c42e9eb46de03b49",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1383112566",
+   "title": "Vladimir Beara",
+   "publisher": "English Wikipedia",
+   "checkedAt": "2026-12-04",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-59b0e86dd2db80f31e3b7ad1",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1382663026",
+   "title": "Zvonko Bego",
+   "publisher": "English Wikipedia",
+   "checkedAt": "2026-12-04",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-9bd7934b1920d38fdf60c430",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1382522932",
+   "title": "Vinko Begović",
+   "publisher": "English Wikipedia",
+   "checkedAt": "2026-12-04",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-4d0c1be5c3bc8cac56d5cdeb",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1382702786",
+   "title": "Ljubo Benčić",
+   "publisher": "English Wikipedia",
+   "checkedAt": "2026-12-04",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-2e46933176869bee6dbae2e0",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1385426457",
+   "title": "Marko Bencun",
+   "publisher": "English Wikipedia",
+   "checkedAt": "2026-12-04",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-6969bd3d8252169497893749",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1389248767",
+   "title": "2026–27 HNK Hajduk Split season",
+   "publisher": "English Wikipedia",
+   "checkedAt": "2026-12-04",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-d78d796910176a5d959a33b4",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1388306702",
+   "title": "2015–16 HNK Hajduk Split season",
+   "publisher": "English Wikipedia",
+   "checkedAt": "2026-12-04",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-7325786691c7dba8e273fcbd",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1388300021",
+   "title": "2014–15 HNK Hajduk Split season",
+   "publisher": "English Wikipedia",
+   "checkedAt": "2026-12-04",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-87aa7594b2adfe1e304e981e",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1388294771",
+   "title": "2013–14 HNK Hajduk Split season",
+   "publisher": "English Wikipedia",
+   "checkedAt": "2026-12-04",
+   "access": "available"
   }
  ],
  "archive": [
@@ -10809,6 +10929,426 @@
    "conflictFree": true,
    "researchedAt": "2026-11-22",
    "approvedAt": "2026-11-22",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-d81505569f63c51dd0698fbe-moment",
+   "value": {
+    "name": "Hajduk Split 0–2 Sint-Truidense",
+    "on": "2026-11-26",
+    "precision": "day",
+    "hint": "UEFA Conference League",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-4091cb25696aabfcf5e3b04f"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-a6616c1913a3601ee8526849-moment",
+   "value": {
+    "name": "Tottenham 4–3 Hajduk Split",
+    "on": "1967-09-27",
+    "precision": "day",
+    "hint": "European Cup Winners' Cup",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-8cc4556df8f5d2b13ae165b8"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-f18601c7cd20ca4acad227e2-moment",
+   "value": {
+    "name": "Hajduk Split 0–2 Tottenham",
+    "on": "1967-09-20",
+    "precision": "day",
+    "hint": "European Cup Winners' Cup",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-6a2d485a5e6167ba1e9206b3"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-373bc6c8e3f7a172af804a7b-moment",
+   "value": {
+    "name": "Slavonija Požega 0–4 Hajduk Split",
+    "on": "2026-12-02",
+    "precision": "day",
+    "hint": "Croatian Football Cup",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-6969bd3d8252169497893749"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-011b6fafc14250698f2c8c29-moment",
+   "value": {
+    "name": "Sloga Nova Gradiška 0–7 Hajduk Split",
+    "on": "2015-09-23",
+    "precision": "day",
+    "hint": "Croatian Cup",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-d78d796910176a5d959a33b4"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-1b230faa324006e79c4f321a-moment",
+   "value": {
+    "name": "Lekenik 1–5 Hajduk Split",
+    "on": "2015-10-28",
+    "precision": "day",
+    "hint": "Croatian Cup",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-d78d796910176a5d959a33b4"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-e4323465ff741b85331e5b8f-moment",
+   "value": {
+    "name": "NK Zagreb 1–2 Hajduk Split",
+    "on": "2015-12-02",
+    "precision": "day",
+    "hint": "Croatian Cup",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-d78d796910176a5d959a33b4"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-8155ef0ccd271da4c49a937a-moment",
+   "value": {
+    "name": "Hajduk Split 0–2 Dinamo Zagreb",
+    "on": "2016-03-16",
+    "precision": "day",
+    "hint": "Croatian Cup",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-d78d796910176a5d959a33b4"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-688c22b6d4be3979417798be-moment",
+   "value": {
+    "name": "Dinamo Zagreb 4–0 Hajduk Split",
+    "on": "2016-04-06",
+    "precision": "day",
+    "hint": "Croatian Cup",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-d78d796910176a5d959a33b4"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-661e1114ec69745495d6004f-moment",
+   "value": {
+    "name": "Funtana 0–2 Hajduk Split",
+    "on": "2014-09-24",
+    "precision": "day",
+    "hint": "Croatian Football Cup",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-7325786691c7dba8e273fcbd"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-1c5db90aa081872906d1d385-moment",
+   "value": {
+    "name": "Novigrad 2–3 Hajduk Split",
+    "on": "2014-10-29",
+    "precision": "day",
+    "hint": "Croatian Football Cup",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-7325786691c7dba8e273fcbd"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-fa82806f974e05ac17c46300-moment",
+   "value": {
+    "name": "Vinogradar 0–3 Hajduk Split",
+    "on": "2015-02-11",
+    "precision": "day",
+    "hint": "Croatian Football Cup",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-7325786691c7dba8e273fcbd"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-c778a12b3a09c33e8762eebb-moment",
+   "value": {
+    "name": "Hajduk Split 3–0 Vinogradar",
+    "on": "2015-03-04",
+    "precision": "day",
+    "hint": "Croatian Football Cup",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-7325786691c7dba8e273fcbd"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-659d1821973ff6dbb507cddd-moment",
+   "value": {
+    "name": "Hajduk Split 1–1 RNK Split",
+    "on": "2015-04-08",
+    "precision": "day",
+    "hint": "Croatian Football Cup",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-7325786691c7dba8e273fcbd"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-c97ea53ee6e76fd926e798aa-moment",
+   "value": {
+    "name": "RNK Split 1–0 Hajduk Split",
+    "on": "2015-04-22",
+    "precision": "day",
+    "hint": "Croatian Football Cup",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-7325786691c7dba8e273fcbd"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-e26a5a99b2ac705a485abb92-moment",
+   "value": {
+    "name": "Dinamo Zagreb 1–1 Hajduk Split",
+    "on": "2013-07-06",
+    "precision": "day",
+    "hint": "Croatian Football Super Cup",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-87aa7594b2adfe1e304e981e"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-6a2d0bfd96aad5df0907215c-moment",
+   "value": {
+    "name": "Kustošija 1–5 Hajduk Split",
+    "on": "2013-10-01",
+    "precision": "day",
+    "hint": "Croatian Football Cup",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-87aa7594b2adfe1e304e981e"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-82becaa851b37b9050b83983-moment",
+   "value": {
+    "name": "Vinogradar 2–3 Hajduk Split",
+    "on": "2013-10-30",
+    "precision": "day",
+    "hint": "Croatian Football Cup",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-87aa7594b2adfe1e304e981e"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-c8b68c64aa721d7a0cd3125d-moment",
+   "value": {
+    "name": "Dinamo Zagreb 5–0 Hajduk Split",
+    "on": "2013-12-04",
+    "precision": "day",
+    "hint": "Croatian Football Cup",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-87aa7594b2adfe1e304e981e"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-25517cfcbed389e5bfba65eb-moment",
+   "value": {
+    "name": "Hajduk Split 1–2 Dinamo Zagreb",
+    "on": "2013-12-18",
+    "precision": "day",
+    "hint": "Croatian Football Cup",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-87aa7594b2adfe1e304e981e"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
    "approvedBy": "automated:daily-research-single-source"
   }
  ],
@@ -26584,6 +27124,619 @@
    "researchedAt": "2026-11-22",
    "approvedAt": "2026-11-22",
    "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-d81505569f63c51dd0698fbe",
+   "value": {
+    "name": "Hajduk Split 0–2 Sint-Truidense",
+    "on": "2026-11-26",
+    "home": "Hajduk Split",
+    "away": "Sint-Truidense",
+    "score": "0-2",
+    "homeGoals": 0,
+    "awayGoals": 2,
+    "us": "home",
+    "competition": "UEFA Conference League",
+    "lineup": [
+     "Toni Silić",
+     "Dennis Hadžikadunić",
+     "Abdoulie Sanyang",
+     "Khalil Fayad",
+     "Dalisson",
+     "Dario Maresic",
+     "Alberto Del Moral",
+     "Mathieu Acapandie",
+     "Marin Šotiček",
+     "Šimun Hrgović",
+     "Carlos Martín"
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-4091cb25696aabfcf5e3b04f"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-a6616c1913a3601ee8526849",
+   "value": {
+    "name": "Tottenham 4–3 Hajduk Split",
+    "on": "1967-09-27",
+    "home": "Tottenham",
+    "away": "Hajduk Split",
+    "score": "4-3",
+    "homeGoals": 4,
+    "awayGoals": 3,
+    "us": "away",
+    "competition": "European Cup Winners' Cup",
+    "lineup": [
+     "Radomir Vukčević",
+     "Miroslav Boškovic",
+     "Aleksandar Ristic",
+     "Dragomir Sliskovic",
+     "Dragan Holcer",
+     "Ante Zaja",
+     "Džemaludin Mušović",
+     "Miroslav Vardic",
+     "Zlatomir Obradov",
+     "Petar Nadoveza",
+     "Ivica Hlevnjak"
+    ],
+    "scorers": [
+     {
+      "name": "Miroslav Vardic",
+      "minute": 81
+     },
+     {
+      "name": "Džemaludin Mušović",
+      "minute": 82
+     },
+     {
+      "name": "Ivica Hlevnjak",
+      "minute": 89
+     }
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-8cc4556df8f5d2b13ae165b8"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-f18601c7cd20ca4acad227e2",
+   "value": {
+    "name": "Hajduk Split 0–2 Tottenham",
+    "on": "1967-09-20",
+    "home": "Hajduk Split",
+    "away": "Tottenham",
+    "score": "0-2",
+    "homeGoals": 0,
+    "awayGoals": 2,
+    "us": "home",
+    "competition": "European Cup Winners' Cup",
+    "lineup": [
+     "Radomir Vukčević",
+     "Milutin Folic",
+     "Aleksandar Ristic",
+     "Dragomir Sliskovic",
+     "Dragan Holcer",
+     "Miroslav Boškovic",
+     "Miroslav Feric",
+     "Miroslav Vardic",
+     "Petar Nadoveza",
+     "Zlatomir Obradov",
+     "Ivica Hlevnjak"
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-6a2d485a5e6167ba1e9206b3"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-373bc6c8e3f7a172af804a7b",
+   "value": {
+    "name": "Slavonija Požega 0–4 Hajduk Split",
+    "on": "2026-12-02",
+    "home": "Slavonija Požega",
+    "away": "Hajduk Split",
+    "score": "0-4",
+    "homeGoals": 0,
+    "awayGoals": 4,
+    "us": "away",
+    "competition": "Croatian Football Cup",
+    "season": "2026/27",
+    "scorers": [
+     {
+      "name": "Adam Huram",
+      "minute": "54"
+     }
+    ],
+    "venue": "Stadion NK Slavonija",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-6969bd3d8252169497893749"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-011b6fafc14250698f2c8c29",
+   "value": {
+    "name": "Sloga Nova Gradiška 0–7 Hajduk Split",
+    "on": "2015-09-23",
+    "home": "Sloga Nova Gradiška",
+    "away": "Hajduk Split",
+    "score": "0-7",
+    "homeGoals": 0,
+    "awayGoals": 7,
+    "us": "away",
+    "competition": "Croatian Cup",
+    "season": "2015/16",
+    "venue": "Gradski Stadion",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-d78d796910176a5d959a33b4"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-1b230faa324006e79c4f321a",
+   "value": {
+    "name": "Lekenik 1–5 Hajduk Split",
+    "on": "2015-10-28",
+    "home": "Lekenik",
+    "away": "Hajduk Split",
+    "score": "1-5",
+    "homeGoals": 1,
+    "awayGoals": 5,
+    "us": "away",
+    "competition": "Croatian Cup",
+    "season": "2015/16",
+    "venue": "ŠRC Lekenik",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-d78d796910176a5d959a33b4"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-e4323465ff741b85331e5b8f",
+   "value": {
+    "name": "NK Zagreb 1–2 Hajduk Split",
+    "on": "2015-12-02",
+    "home": "NK Zagreb",
+    "away": "Hajduk Split",
+    "score": "1-2",
+    "homeGoals": 1,
+    "awayGoals": 2,
+    "us": "away",
+    "competition": "Croatian Cup",
+    "season": "2015/16",
+    "venue": "Stadion Kranjčevićeva",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-d78d796910176a5d959a33b4"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-8155ef0ccd271da4c49a937a",
+   "value": {
+    "name": "Hajduk Split 0–2 Dinamo Zagreb",
+    "on": "2016-03-16",
+    "home": "Hajduk Split",
+    "away": "Dinamo Zagreb",
+    "score": "0-2",
+    "homeGoals": 0,
+    "awayGoals": 2,
+    "us": "home",
+    "competition": "Croatian Cup",
+    "season": "2015/16",
+    "venue": "Stadion Poljud",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-d78d796910176a5d959a33b4"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-688c22b6d4be3979417798be",
+   "value": {
+    "name": "Dinamo Zagreb 4–0 Hajduk Split",
+    "on": "2016-04-06",
+    "home": "Dinamo Zagreb",
+    "away": "Hajduk Split",
+    "score": "4-0",
+    "homeGoals": 4,
+    "awayGoals": 0,
+    "us": "away",
+    "competition": "Croatian Cup",
+    "season": "2015/16",
+    "venue": "Stadion Maksimir",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-d78d796910176a5d959a33b4"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-661e1114ec69745495d6004f",
+   "value": {
+    "name": "Funtana 0–2 Hajduk Split",
+    "on": "2014-09-24",
+    "home": "Funtana",
+    "away": "Hajduk Split",
+    "score": "0-2",
+    "homeGoals": 0,
+    "awayGoals": 2,
+    "us": "away",
+    "competition": "Croatian Football Cup",
+    "season": "2014/15",
+    "venue": "Stadion Funtana",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-7325786691c7dba8e273fcbd"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-1c5db90aa081872906d1d385",
+   "value": {
+    "name": "Novigrad 2–3 Hajduk Split",
+    "on": "2014-10-29",
+    "home": "Novigrad",
+    "away": "Hajduk Split",
+    "score": "2-3",
+    "homeGoals": 2,
+    "awayGoals": 3,
+    "us": "away",
+    "competition": "Croatian Football Cup",
+    "season": "2014/15",
+    "venue": "Stadion Lako",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-7325786691c7dba8e273fcbd"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-fa82806f974e05ac17c46300",
+   "value": {
+    "name": "Vinogradar 0–3 Hajduk Split",
+    "on": "2015-02-11",
+    "home": "Vinogradar",
+    "away": "Hajduk Split",
+    "score": "0-3",
+    "homeGoals": 0,
+    "awayGoals": 3,
+    "us": "away",
+    "competition": "Croatian Football Cup",
+    "season": "2014/15",
+    "venue": "SC Mladina",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-7325786691c7dba8e273fcbd"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-c778a12b3a09c33e8762eebb",
+   "value": {
+    "name": "Hajduk Split 3–0 Vinogradar",
+    "on": "2015-03-04",
+    "home": "Hajduk Split",
+    "away": "Vinogradar",
+    "score": "3-0",
+    "homeGoals": 3,
+    "awayGoals": 0,
+    "us": "home",
+    "competition": "Croatian Football Cup",
+    "season": "2014/15",
+    "venue": "Stadion Poljud",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-7325786691c7dba8e273fcbd"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-659d1821973ff6dbb507cddd",
+   "value": {
+    "name": "Hajduk Split 1–1 RNK Split",
+    "on": "2015-04-08",
+    "home": "Hajduk Split",
+    "away": "RNK Split",
+    "score": "1-1",
+    "homeGoals": 1,
+    "awayGoals": 1,
+    "us": "home",
+    "competition": "Croatian Football Cup",
+    "season": "2014/15",
+    "venue": "Stadion Poljud",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-7325786691c7dba8e273fcbd"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-c97ea53ee6e76fd926e798aa",
+   "value": {
+    "name": "RNK Split 1–0 Hajduk Split",
+    "on": "2015-04-22",
+    "home": "RNK Split",
+    "away": "Hajduk Split",
+    "score": "1-0",
+    "homeGoals": 1,
+    "awayGoals": 0,
+    "us": "away",
+    "competition": "Croatian Football Cup",
+    "season": "2014/15",
+    "venue": "Stadion Park Mladeži",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-7325786691c7dba8e273fcbd"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-e26a5a99b2ac705a485abb92",
+   "value": {
+    "name": "Dinamo Zagreb 1–1 Hajduk Split",
+    "on": "2013-07-06",
+    "home": "Dinamo Zagreb",
+    "away": "Hajduk Split",
+    "score": "1-1",
+    "homeGoals": 1,
+    "awayGoals": 1,
+    "us": "away",
+    "competition": "Croatian Football Super Cup",
+    "season": "2013/14",
+    "venue": "Stadion Maksimir",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-87aa7594b2adfe1e304e981e"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-6a2d0bfd96aad5df0907215c",
+   "value": {
+    "name": "Kustošija 1–5 Hajduk Split",
+    "on": "2013-10-01",
+    "home": "Kustošija",
+    "away": "Hajduk Split",
+    "score": "1-5",
+    "homeGoals": 1,
+    "awayGoals": 5,
+    "us": "away",
+    "competition": "Croatian Football Cup",
+    "season": "2013/14",
+    "venue": "Igralište Kustošije",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-87aa7594b2adfe1e304e981e"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-82becaa851b37b9050b83983",
+   "value": {
+    "name": "Vinogradar 2–3 Hajduk Split",
+    "on": "2013-10-30",
+    "home": "Vinogradar",
+    "away": "Hajduk Split",
+    "score": "2-3",
+    "homeGoals": 2,
+    "awayGoals": 3,
+    "us": "away",
+    "competition": "Croatian Football Cup",
+    "season": "2013/14",
+    "venue": "SC Mladina",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-87aa7594b2adfe1e304e981e"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-c8b68c64aa721d7a0cd3125d",
+   "value": {
+    "name": "Dinamo Zagreb 5–0 Hajduk Split",
+    "on": "2013-12-04",
+    "home": "Dinamo Zagreb",
+    "away": "Hajduk Split",
+    "score": "5-0",
+    "homeGoals": 5,
+    "awayGoals": 0,
+    "us": "away",
+    "competition": "Croatian Football Cup",
+    "season": "2013/14",
+    "venue": "Stadion Maksimir",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-87aa7594b2adfe1e304e981e"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-25517cfcbed389e5bfba65eb",
+   "value": {
+    "name": "Hajduk Split 1–2 Dinamo Zagreb",
+    "on": "2013-12-18",
+    "home": "Hajduk Split",
+    "away": "Dinamo Zagreb",
+    "score": "1-2",
+    "homeGoals": 1,
+    "awayGoals": 2,
+    "us": "home",
+    "competition": "Croatian Football Cup",
+    "season": "2013/14",
+    "venue": "Stadion Poljud",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-87aa7594b2adfe1e304e981e"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
   }
  ],
  "players": [
@@ -30350,10 +31503,16 @@
     "fromYear": 2017,
     "toYear": 2018,
     "sport": "football",
-    "sensitive": false
+    "sensitive": false,
+    "career": {
+     "apps": 60,
+     "goals": 9,
+     "basis": "English Wikipedia club stint table"
+    }
    },
    "sources": [
-    "daily-src-8b5b4b5fdaa3c1c4ed5f0b3e"
+    "daily-src-8b5b4b5fdaa3c1c4ed5f0b3e",
+    "daily-src-51e957bea290186a604d3ae2"
    ],
    "status": "approved",
    "confidence": 2,
@@ -30568,10 +31727,16 @@
     "fromYear": 2016,
     "toYear": 2017,
     "sport": "football",
-    "sensitive": false
+    "sensitive": false,
+    "career": {
+     "apps": 50,
+     "goals": 9,
+     "basis": "English Wikipedia club stint table"
+    }
    },
    "sources": [
-    "daily-src-528b1290b47ada5f8d85b9b6"
+    "daily-src-528b1290b47ada5f8d85b9b6",
+    "daily-src-2e46933176869bee6dbae2e0"
    ],
    "status": "approved",
    "confidence": 2,
@@ -30675,6 +31840,1045 @@
    "conflictFree": true,
    "researchedAt": "2026-11-22",
    "approvedAt": "2026-11-22",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-a181963666291a318d9620c1",
+   "value": {
+    "name": "Bernard Barnjak",
+    "aliases": [],
+    "positions": [
+     "FW"
+    ],
+    "fromYear": 1989,
+    "toYear": 1990,
+    "career": {
+     "apps": 23,
+     "goals": 4,
+     "basis": "English Wikipedia club stint table"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-ed794f5e40a3a15d0b586d55"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-7e359fbc8e46eb7377cffe8a",
+   "value": {
+    "name": "Mate Baturina",
+    "aliases": [],
+    "positions": [
+     "MF"
+    ],
+    "fromYear": 1998,
+    "toYear": 2000,
+    "career": {
+     "apps": 40,
+     "goals": 19,
+     "basis": "English Wikipedia club stint table"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-4910c7defce65026f043215c"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-d11781d4b5ae601b3e3d029c",
+   "value": {
+    "name": "Vladimir Beara",
+    "aliases": [],
+    "positions": [
+     "GK"
+    ],
+    "fromYear": 1947,
+    "toYear": 1955,
+    "career": {
+     "apps": 136,
+     "goals": 0,
+     "basis": "English Wikipedia club stint table"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-23ccfe76c42e9eb46de03b49"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-261aeef89a54763b4a359319",
+   "value": {
+    "name": "Zvonko Bego",
+    "aliases": [],
+    "positions": [
+     "MF"
+    ],
+    "fromYear": 1957,
+    "toYear": 1967,
+    "career": {
+     "apps": 169,
+     "goals": 35,
+     "basis": "English Wikipedia club stint table"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-59b0e86dd2db80f31e3b7ad1"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-09bfe936e1e0fd7b51bcf850",
+   "value": {
+    "name": "Vinko Begović",
+    "aliases": [],
+    "positions": [],
+    "fromYear": 1963,
+    "toYear": 1968,
+    "career": {
+     "apps": 13,
+     "goals": 2,
+     "basis": "English Wikipedia club stint table"
+    },
+    "archiveOnly": true,
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-9bd7934b1920d38fdf60c430"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-3ca5cbb044533e696d5bcc95",
+   "value": {
+    "name": "Ljubo Benčić",
+    "aliases": [],
+    "positions": [
+     "FW"
+    ],
+    "fromYear": 1923,
+    "toYear": 1933,
+    "career": {
+     "apps": 52,
+     "goals": 28,
+     "basis": "English Wikipedia club stint table"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-4d0c1be5c3bc8cac56d5cdeb"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-794ebc892eecd9b4a70c54d1",
+   "value": {
+    "name": "Julián Velázquez",
+    "aliases": [],
+    "positions": [
+     "DF"
+    ],
+    "fromYear": 2015,
+    "toYear": 2016,
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-d78d796910176a5d959a33b4"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-71372add1910d779a484c29c",
+   "value": {
+    "name": "Hrvoje Milić",
+    "aliases": [],
+    "positions": [
+     "DF"
+    ],
+    "fromYear": 2015,
+    "toYear": 2016,
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-d78d796910176a5d959a33b4"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-29f6edaa16ea67da75bc9745",
+   "value": {
+    "name": "Maksym Bilyi",
+    "aliases": [
+     "Maksym Bilyi (footballer, born 1990)"
+    ],
+    "positions": [
+     "DF"
+    ],
+    "fromYear": 2015,
+    "toYear": 2016,
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-d78d796910176a5d959a33b4"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-574d51aaf51e7a414415642f",
+   "value": {
+    "name": "Lorenco Šimić",
+    "aliases": [],
+    "positions": [
+     "DF"
+    ],
+    "fromYear": 2015,
+    "toYear": 2016,
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-d78d796910176a5d959a33b4"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-073af5c7b1fe49dd4bc25b65",
+   "value": {
+    "name": "Artem Radchenko",
+    "aliases": [],
+    "positions": [
+     "MF"
+    ],
+    "fromYear": 2015,
+    "toYear": 2016,
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-d78d796910176a5d959a33b4"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-58d68d10c3d618e7bb74b1a3",
+   "value": {
+    "name": "Nicolás Vélez",
+    "aliases": [],
+    "positions": [
+     "FW"
+    ],
+    "fromYear": 2015,
+    "toYear": 2016,
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-d78d796910176a5d959a33b4"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-3c82d05ded2b545fc5a5e46f",
+   "value": {
+    "name": "Tonći Mujan",
+    "aliases": [],
+    "positions": [
+     "MF"
+    ],
+    "fromYear": 2015,
+    "toYear": 2016,
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-d78d796910176a5d959a33b4"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-8df166f15a5373e97a68a797",
+   "value": {
+    "name": "Ivan Mastelić",
+    "aliases": [],
+    "positions": [
+     "FW"
+    ],
+    "fromYear": 2015,
+    "toYear": 2016,
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-d78d796910176a5d959a33b4"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-0b57f02a7c1b0ed959c69fef",
+   "value": {
+    "name": "Elvir Maloku",
+    "aliases": [],
+    "positions": [
+     "MF"
+    ],
+    "fromYear": 2015,
+    "toYear": 2016,
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-d78d796910176a5d959a33b4"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-fe301d7351e79be7f3931029",
+   "value": {
+    "name": "Ivan Prskalo",
+    "aliases": [],
+    "positions": [
+     "FW"
+    ],
+    "fromYear": 2015,
+    "toYear": 2016,
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-d78d796910176a5d959a33b4"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-cf392e2e381f47b3b443b8f4",
+   "value": {
+    "name": "Marko Pejić",
+    "aliases": [],
+    "positions": [
+     "DF"
+    ],
+    "fromYear": 2015,
+    "toYear": 2016,
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-d78d796910176a5d959a33b4"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-231741a781bb860c1b26c828",
+   "value": {
+    "name": "Tino-Sven Sušić",
+    "aliases": [],
+    "positions": [
+     "MF"
+    ],
+    "fromYear": 2015,
+    "toYear": 2016,
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-d78d796910176a5d959a33b4"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-836b84cd60f26b0e551e2ec0",
+   "value": {
+    "name": "Ante Roguljić",
+    "aliases": [],
+    "positions": [
+     "MF"
+    ],
+    "fromYear": 2015,
+    "toYear": 2016,
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-d78d796910176a5d959a33b4"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-6567ddf0be3e0591ced3d0e9",
+   "value": {
+    "name": "Marko Ranilović",
+    "aliases": [],
+    "positions": [
+     "GK"
+    ],
+    "fromYear": 2014,
+    "toYear": 2015,
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-7325786691c7dba8e273fcbd"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-9dc0a45e4f49393fac39db2d",
+   "value": {
+    "name": "Goran Milović",
+    "aliases": [],
+    "positions": [
+     "DF"
+    ],
+    "fromYear": 2014,
+    "toYear": 2015,
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-7325786691c7dba8e273fcbd"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-f909db7c85a9495074ceb4a2",
+   "value": {
+    "name": "Avdija Vršajević",
+    "aliases": [],
+    "positions": [
+     "DF"
+    ],
+    "fromYear": 2014,
+    "toYear": 2015,
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-7325786691c7dba8e273fcbd"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-dc3d4d2d4b4cc1d22c7cc319",
+   "value": {
+    "name": "Ruslan Qurbanov",
+    "aliases": [],
+    "positions": [
+     "MF"
+    ],
+    "fromYear": 2014,
+    "toYear": 2015,
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-7325786691c7dba8e273fcbd"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-5a90860c1b1472950c6283c1",
+   "value": {
+    "name": "Anton Maglica",
+    "aliases": [],
+    "positions": [
+     "FW"
+    ],
+    "fromYear": 2014,
+    "toYear": 2015,
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-7325786691c7dba8e273fcbd"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-d7d0eae76bb45eea9a6fdcee",
+   "value": {
+    "name": "Artem Milevskyi",
+    "aliases": [],
+    "positions": [
+     "FW"
+    ],
+    "fromYear": 2014,
+    "toYear": 2015,
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-7325786691c7dba8e273fcbd"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-1edef6e8aaef3f54778802f9",
+   "value": {
+    "name": "Sandro Gotal",
+    "aliases": [],
+    "positions": [
+     "FW"
+    ],
+    "fromYear": 2014,
+    "toYear": 2015,
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-7325786691c7dba8e273fcbd"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-094fb8139c0b8f520cdada10",
+   "value": {
+    "name": "Ivan Anton Vasilj",
+    "aliases": [],
+    "positions": [
+     "MF"
+    ],
+    "fromYear": 2014,
+    "toYear": 2015,
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-7325786691c7dba8e273fcbd"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-b68ab62eaf56503222fd8211",
+   "value": {
+    "name": "Goran Jozinović",
+    "aliases": [],
+    "positions": [
+     "DF"
+    ],
+    "fromYear": 2014,
+    "toYear": 2015,
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-7325786691c7dba8e273fcbd"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-9b91594365361078657c1ebb",
+   "value": {
+    "name": "Mario Maloča",
+    "aliases": [],
+    "positions": [
+     "DF"
+    ],
+    "fromYear": 2014,
+    "toYear": 2015,
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-7325786691c7dba8e273fcbd"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-9688c80f0ccdd75b17c04bc3",
+   "value": {
+    "name": "Zvonimir Milić",
+    "aliases": [],
+    "positions": [
+     "DF"
+    ],
+    "fromYear": 2014,
+    "toYear": 2015,
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-7325786691c7dba8e273fcbd"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-67e663e22807b4dfe25a4b39",
+   "value": {
+    "name": "Dejan Mezga",
+    "aliases": [],
+    "positions": [
+     "MF"
+    ],
+    "fromYear": 2014,
+    "toYear": 2015,
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-7325786691c7dba8e273fcbd"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-f6ceea4f33c11b84b1ae555e",
+   "value": {
+    "name": "Andrija Balić",
+    "aliases": [],
+    "positions": [
+     "MF"
+    ],
+    "fromYear": 2014,
+    "toYear": 2015,
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-7325786691c7dba8e273fcbd"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-08beee42046b6dc3ee9f56a8",
+   "value": {
+    "name": "Fabjan Tomić",
+    "aliases": [],
+    "positions": [
+     "GK"
+    ],
+    "fromYear": 2013,
+    "toYear": 2014,
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-87aa7594b2adfe1e304e981e"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-b9c562897c54123ef3b6c592",
+   "value": {
+    "name": "Antonio Milić",
+    "aliases": [],
+    "positions": [
+     "DF"
+    ],
+    "fromYear": 2013,
+    "toYear": 2014,
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-87aa7594b2adfe1e304e981e"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-a7bceb8e85ac4c34ba8b27ac",
+   "value": {
+    "name": "Mislav Anđelković",
+    "aliases": [],
+    "positions": [
+     "MF"
+    ],
+    "fromYear": 2013,
+    "toYear": 2014,
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-87aa7594b2adfe1e304e981e"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-c333f27f1f6af4c926033ea3",
+   "value": {
+    "name": "Mario Pašalić",
+    "aliases": [],
+    "positions": [
+     "MF"
+    ],
+    "fromYear": 2013,
+    "toYear": 2014,
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-87aa7594b2adfe1e304e981e"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-662e349ae66474def021c7f8",
+   "value": {
+    "name": "Ismar Hairlahović",
+    "aliases": [],
+    "positions": [
+     "MF"
+    ],
+    "fromYear": 2013,
+    "toYear": 2014,
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-87aa7594b2adfe1e304e981e"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-c01da47e17d3984d2bea0400",
+   "value": {
+    "name": "Ivan Tomičić",
+    "aliases": [],
+    "positions": [
+     "FW"
+    ],
+    "fromYear": 2013,
+    "toYear": 2014,
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-87aa7594b2adfe1e304e981e"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-56f2fc0318fae5221f6c670d",
+   "value": {
+    "name": "Arlind Basha",
+    "aliases": [],
+    "positions": [
+     "FW"
+    ],
+    "fromYear": 2013,
+    "toYear": 2014,
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-87aa7594b2adfe1e304e981e"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-7d3018a3356a1dad45c7ffe4",
+   "value": {
+    "name": "Filip Bradarić",
+    "aliases": [],
+    "positions": [
+     "MF"
+    ],
+    "fromYear": 2013,
+    "toYear": 2014,
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-87aa7594b2adfe1e304e981e"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-9dd83cc3709579d2bbfd83de",
+   "value": {
+    "name": "Luka Lučić",
+    "aliases": [],
+    "positions": [
+     "DF"
+    ],
+    "fromYear": 2013,
+    "toYear": 2014,
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-87aa7594b2adfe1e304e981e"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-22eaf8fa1019664ef692346c",
+   "value": {
+    "name": "Jean Evrard Kouassi",
+    "aliases": [],
+    "positions": [
+     "FW"
+    ],
+    "fromYear": 2013,
+    "toYear": 2014,
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-87aa7594b2adfe1e304e981e"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
    "approvedBy": "automated:daily-research-single-source"
   }
  ],
@@ -30897,6 +33101,66 @@
    "conflictFree": true,
    "researchedAt": "2026-11-22",
    "approvedAt": "2026-11-22",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-season-f421bdb8af2c5110ed085c18",
+   "value": {
+    "name": "2015/16 season",
+    "season": "2015/16",
+    "league": "Prva HNL",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-d78d796910176a5d959a33b4"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-season-d173134916387fdbe6951185",
+   "value": {
+    "name": "2014/15 season",
+    "season": "2014/15",
+    "league": "Prva HNL",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-7325786691c7dba8e273fcbd"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-season-5f9b9903c91889f8a386ffa8",
+   "value": {
+    "name": "2013/14 season",
+    "season": "2013/14",
+    "league": "Prva HNL",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-87aa7594b2adfe1e304e981e"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
    "approvedBy": "automated:daily-research-single-source"
   }
  ],
@@ -31682,6 +33946,180 @@
    "conflictFree": true,
    "researchedAt": "2026-11-22",
    "approvedAt": "2026-11-22",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-kit-b62d69d8260e10a1e8d49daf",
+   "value": {
+    "name": "Hajduk Split 2015/16 home kit",
+    "season": "2015/16",
+    "type": "HOME",
+    "referenceUrl": "https://en.wikipedia.org/w/index.php?oldid=1388306702",
+    "wikiKit": {
+     "pattern": "_nyskylinersh",
+     "body": "ffffff",
+     "left": "ffffff",
+     "right": "ffffff",
+     "shorts": "0000d2",
+     "socks": "0000d2"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-d78d796910176a5d959a33b4"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-kit-54d573973f1526c8cf55de59",
+   "value": {
+    "name": "Hajduk Split 2015/16 away kit",
+    "season": "2015/16",
+    "type": "AWAY",
+    "referenceUrl": "https://en.wikipedia.org/w/index.php?oldid=1388306702",
+    "wikiKit": {
+     "pattern": "_hajduk1314a",
+     "body": "0540a0",
+     "left": "0540a0",
+     "right": "0540a0",
+     "shorts": "0000d2",
+     "socks": "0000d2"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-d78d796910176a5d959a33b4"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-kit-4f0f18ebebf26f4f48677eed",
+   "value": {
+    "name": "Hajduk Split 2014/15 home kit",
+    "season": "2014/15",
+    "type": "HOME",
+    "referenceUrl": "https://en.wikipedia.org/w/index.php?oldid=1388300021",
+    "wikiKit": {
+     "pattern": "_nyskylinersh",
+     "body": "ffffff",
+     "left": "ffffff",
+     "right": "ffffff",
+     "shorts": "0000d2",
+     "socks": "0000d2"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-7325786691c7dba8e273fcbd"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-kit-4945edb00d79a100a0dd76f3",
+   "value": {
+    "name": "Hajduk Split 2014/15 away kit",
+    "season": "2014/15",
+    "type": "AWAY",
+    "referenceUrl": "https://en.wikipedia.org/w/index.php?oldid=1388300021",
+    "wikiKit": {
+     "pattern": "_hajduk1314a",
+     "body": "0540a0",
+     "left": "0540a0",
+     "right": "0540a0",
+     "shorts": "0000d2",
+     "socks": "0000d2"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-7325786691c7dba8e273fcbd"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-kit-e31b29482e1e11ed392e10d0",
+   "value": {
+    "name": "Hajduk Split 2013/14 home kit",
+    "season": "2013/14",
+    "type": "HOME",
+    "referenceUrl": "https://en.wikipedia.org/w/index.php?oldid=1388294771",
+    "wikiKit": {
+     "pattern": "_nyskylinersh",
+     "body": "ffffff",
+     "left": "ffffff",
+     "right": "ffffff",
+     "shorts": "0000d2",
+     "socks": "0000d2"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-87aa7594b2adfe1e304e981e"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-kit-c51460c8e5b5b796ef4a98fd",
+   "value": {
+    "name": "Hajduk Split 2013/14 away kit",
+    "season": "2013/14",
+    "type": "AWAY",
+    "referenceUrl": "https://en.wikipedia.org/w/index.php?oldid=1388294771",
+    "wikiKit": {
+     "pattern": "_hajduk1314a",
+     "body": "0540a0",
+     "left": "0540a0",
+     "right": "0540a0",
+     "shorts": "0000d2",
+     "socks": "0000d2"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-87aa7594b2adfe1e304e981e"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-04",
+   "approvedAt": "2026-12-04",
    "approvedBy": "automated:daily-research-single-source"
   }
  ]
