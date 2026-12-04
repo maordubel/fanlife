@@ -11,8 +11,8 @@ import {useRef,useState,type ReactNode} from 'react'
 export type KitCardCopy={open:string;close:string;drawing:string;photo:string;noMaker:string;design:string;colours:string;shorts:string;socks:string;sources:string;download:string;rebuild:string;photoBadge:string;season:string}
 export type KitCardData={id:string;season:string;label:string;type:string;maker:string|null;sponsor:string|null;design:string|null;colours:string[];shorts:string|null;socks:string|null;sources:{publisher:string;url:string|null}[];svg:string|null;photo:string|null;title:string}
 export function KitCard({k,copy,fallback,rebuildHref,own,extra}:{k:KitCardData;copy:KitCardCopy;fallback:ReactNode;rebuildHref:string|null;own?:ReactNode;extra?:ReactNode}){
- const dlg=useRef<HTMLDialogElement>(null),[view,setView]=useState<'drawing'|'photo'>(k.svg?'drawing':'photo'),[shown,setShown]=useState(false)
- const main=k.svg??k.photo
+ const dlg=useRef<HTMLDialogElement>(null),[view,setView]=useState<'drawing'|'photo'>(k.photo?'photo':'drawing'),[shown,setShown]=useState(false)
+ const main=k.photo??k.svg
  const close=()=>dlg.current?.close()
  return <li className="wk-sticker wkk-kit2" data-testid="kit-archive-kit" data-type={k.type} id={k.id} data-kit-id={k.id}>
   <button type="button" className="wkk-kit2-open" data-kit-card="" onClick={()=>{setShown(true);dlg.current?.showModal()}} aria-label={`${copy.open}: ${k.title}`}>

@@ -1,6 +1,7 @@
 {
   "kitArchiveIndexDownload": "Download shirt index (JSON)",
   "kitCatalogueSourceImage": "Catalogue source image",
+  "kitAwaitingDocumentedImage": "Awaiting a documented image",
   "clubs": "The clubs",
   "gates": "The gates",
   "data": "Club data",

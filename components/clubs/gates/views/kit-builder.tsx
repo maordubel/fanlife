@@ -47,8 +47,8 @@ export const view:GateView=({club,locale,copy,round,gameKey,searchParams})=>{
  if(!kitModeFrom(searchParams.n)&&puzzles.length){
   const seasons=new Set(deal.map(d=>d.eligible.kit.season))
   const records=[...clubKitIndex(club).records].sort((a,b)=>b.kit.season.localeCompare(a.kit.season))
-  for(const {photo,svg,kit} of records){
-   const src=photo??svg
+  for(const {photo,svg,kit,assets} of records){
+   const src=photo??assets.find(asset=>asset.kind==='source-image')?.url??svg
    if(!src||seasons.has(kit.season))continue
    seasons.add(kit.season)
    exhibits.push({src,season:kit.season,label:copy[`kb.variant.${variantOf(kit.type)}`]??kit.type})

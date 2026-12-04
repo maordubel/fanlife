@@ -5,7 +5,6 @@ import {notFound} from 'next/navigation'
 import {Suspense,type CSSProperties} from 'react'
 import {ShopStrip} from '@/components/shop/ShopStrip'
 import {ClubSurface} from '@/components/clubs/ClubSurface'
-import {KitPlate} from '@/components/clubs/games/KitPlate'
 import {ShirtMark} from '@/components/clubs/ClubGateWall'
 import {readState} from '@/lib/master/store'
 import {loadClub,resolveClubId} from '@/lib/clubs/resolver'
@@ -102,17 +101,17 @@ export default async function KitArchive({params,searchParams}:{params:{slug:str
  const Card=({k}:{k:KitView})=>{
   const record=index?.byId.get(k.id),v=variant(k.type)
   const reference=id==='atalanta'?[k.id,...(k.also??[])].map(key=>atalantaPhotosById.get(key)).find(Boolean):undefined
-  const realPhoto=record?.photo??null
+  const realPhoto=record?.photo??reference?.file??null
   const sourceImage=record?.assets.find(asset=>asset.kind==='source-image')
   const data={id:k.id,season:k.season,label:cardLabel(k.type,k.id),type:v,maker:k.maker,sponsor:k.sponsor??null,design:k.design,colours:k.colours,
    shorts:k.shorts?[k.shorts.colour,k.shorts.trim].filter(Boolean).join(' / '):null,socks:k.socks?[k.socks.colour,k.socks.trim].filter(Boolean).join(' / '):null,
-   sources:src(k.sources).map(x=>({publisher:x.publisher,url:x.url??null})),svg:record?.svg??null,photo:realPhoto,title:`${c.name} ${k.season} · ${cardLabel(k.type,k.id)}`}
+   sources:src(k.sources).map(x=>({publisher:x.publisher,url:x.url??null})),svg:record?.svg??null,photo:realPhoto??sourceImage?.url??null,title:`${c.name} ${k.season} · ${cardLabel(k.type,k.id)}`}
   const extra=<>{sourceImage&&<p><a href={sourceImage.url}>{copy.kitCatalogueSourceImage}</a></p>}{reference&&<details className="wkk-kit-more"><summary>{copy.kitArchivePhoto}</summary><figure>
      {/* eslint-disable-next-line @next/next/no-img-element */}
      <img src={reference.file} alt={`${c.name} ${k.season} · ${label(k.type)}`} width={640} height={420} loading="lazy" style={{width:'100%',height:'auto'}}/>
      <figcaption>{copy.kitPhotoResized}</figcaption>
     </figure></details>}</>
-  return <KitCard k={data} copy={cardCopy} fallback={<KitPlate kit={k} label={false}/>} rebuildHref={rebuildHref} extra={extra} own={slugOf[k.id]?<KitOwnBar slug={slugOf[k.id]!} copy={own}/>:undefined}/>}
+  return <KitCard k={data} copy={realPhoto||!sourceImage?cardCopy:{...cardCopy,photo:copy.kitCatalogueSourceImage,photoBadge:copy.kitCatalogueSourceImage}} fallback={<span className="wk-k">{copy.kitAwaitingDocumentedImage}</span>} rebuildHref={rebuildHref} extra={extra} own={slugOf[k.id]?<KitOwnBar slug={slugOf[k.id]!} copy={own}/>:undefined}/>}
  // a record with no drawing, no photograph and no named colour can only be a blank shirt: it is listed under the grid, not drawn as one
  const bare=(k:KitView)=>!k.colours.length&&!index?.byId.get(k.id)?.svg&&!index?.byId.get(k.id)?.photo
  const Season=({s}:{s:string})=>{const all=kits.filter(k=>k.season===s),row=all.filter(k=>!bare(k)),rest=all.filter(bare);return <section key={s} id={anchor(s)} className="wkk-season-sec" data-testid="kit-archive-season" aria-labelledby={`${anchor(s)}-h`}>
@@ -121,7 +120,10 @@ export default async function KitArchive({params,searchParams}:{params:{slug:str
   {rest.length>0&&<p className="wkk-season-more" data-testid="kit-archive-undrawn"><span className="wk-k">{copy.kitAlsoOnRecord}</span>{rest.map(k=><span key={k.id} id={k.id} data-kit-id={k.id} title={k.id} className="wkk-chip">{cardLabel(k.type,k.id)}{k.maker?` · ${k.maker}`:''}{k.sponsor?` · ${k.sponsor}`:''}</span>)}</p>}
  </section>}
  // a decade's cover: its newest home shirt, drawn
- const decadeCover=(ss:string[])=>{const k=kits.find(x=>ss.includes(x.season)&&variant(x.type)==='home')??kits.find(x=>ss.includes(x.season));return k?index?.byId.get(k.id)?.svg??null:null}
+ const decadeCover=(ss:string[])=>{
+  const rows=kits.filter(k=>ss.includes(k.season)).map(k=>index?.byId.get(k.id))
+  return rows.find(row=>row?.photo)?.photo??rows.map(row=>row?.assets.find(asset=>asset.kind==='source-image'||asset.kind==='historical-photo')?.url).find(Boolean)??rows.find(row=>row?.svg)?.svg??null
+ }
  const decadeKits=(ss:string[])=>kits.filter(k=>ss.includes(k.season)).length
  return <ClubSurface theme={theme} clubId={id} locale={locale}><main id="main" className="wkk wkk-kits kit-archive">
   {index&&<a className="mag-fine" href={`/clubs/${id}/kit-archive/index.json`} download>{copy.kitArchiveIndexDownload}</a>}
