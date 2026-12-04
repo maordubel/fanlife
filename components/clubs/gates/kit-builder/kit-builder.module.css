@@ -305,7 +305,7 @@
 }
 
 .stage[data-phase='intro'] { height:auto; min-height:0; padding-block-start:0; gap:0; }
-.stage .intro { overflow:visible; }
+.stage .intro { flex:none; overflow:visible; }
 .consoleHead .introTitle { font-family:var(--mag-body); font-weight:850; letter-spacing:-.025em; line-height:1.06; -webkit-text-stroke:0; }
 .introText .modes { position:static; background:transparent; margin:0; padding:0; gap:8px; }
 .modes .cta { flex-direction:row; gap:8px; min-height:46px; color:#edf3ef; background:#283842; border:1px solid #546873; border-radius:8px; box-shadow:none; font:650 15px var(--mag-body); text-transform:none; }
