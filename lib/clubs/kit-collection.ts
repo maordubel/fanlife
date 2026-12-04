@@ -21,7 +21,7 @@ import type {ShirtOutline,SponsorBox} from './kit-model'
  *
  * Pure, server-side. Nothing here reads a browser API.
  */
-export type OpenKit={id:string;season:string;variant:Variant;type:string;maker:string|null;design:string|null;sponsor:string|null;colours:string[];/** null when the archive names something we cannot paint faithfully */cloth:ClothSpec|null;svg?:string;parts:KitParts;sources:{title:string;url:string|null}[];referencePhoto?:string;sponsorBox?:SponsorBox;shirtOutline?:ShirtOutline}
+export type OpenKit={id:string;season:string;variant:Variant;type:string;maker:string|null;design:string|null;sponsor:string|null;colours:string[];/** null when the archive names something we cannot paint faithfully */cloth:ClothSpec|null;svg?:string;parts:KitParts;sources:{title:string;url:string|null}[];referencePhoto?:string;sourceImage?:string;sponsorBox?:SponsorBox;shirtOutline?:ShirtOutline}
 export type CollectionRow={id:string;season:string;variant:Variant;/** facts travel only for an open shirt */open:OpenKit|null}
 
 const year=(season:string)=>{const m=/(\d{4})/.exec(season);return m?Number(m[1]):0}
@@ -33,7 +33,8 @@ export function openKit(data:ClubData,k:KitView):OpenKit{
  const cloth=documentedCloth(k,()=>false)
  const record=clubKitIndex(data).byId.get(k.id)!
  const referencePhoto=record.photo
- return {id:k.id,season:k.season,variant:variantOf(k.type),type:k.type,maker:k.maker,design:k.design,sponsor:k.sponsor??null,colours:k.colours,cloth,sponsorBox:record.sponsorBox,shirtOutline:record.shirtOutline,svg:record.svg??undefined,parts:record.parts,sources:k.sources.map(id=>data.sources.find(s=>s.id===id)).filter((s):s is NonNullable<typeof s>=>!!s).slice(0,4).map(s=>({title:s.title,url:s.url})),...(referencePhoto?{referencePhoto}:{})}
+ const sourceImage=record.assets.find(asset=>asset.kind==='source-image'||asset.kind==='historical-photo')?.url
+ return {id:k.id,season:k.season,variant:variantOf(k.type),type:k.type,maker:k.maker,design:k.design,sponsor:k.sponsor??null,colours:k.colours,cloth,sponsorBox:record.sponsorBox,shirtOutline:record.shirtOutline,svg:record.svg??undefined,parts:record.parts,sources:k.sources.map(id=>data.sources.find(s=>s.id===id)).filter((s):s is NonNullable<typeof s>=>!!s).slice(0,4).map(s=>({title:s.title,url:s.url})),...(referencePhoto?{referencePhoto}:{}),...(sourceImage?{sourceImage}:{})}
 }
 /** a shirt gate 4 can deal: drawable under this club's colour policy */
 export const isBuildable=(data:ClubData,k:KitView)=>documentedCloth(k,()=>false)!==null

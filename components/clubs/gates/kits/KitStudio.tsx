@@ -37,7 +37,11 @@ export type KitStudioProps={/** Build the Kit's shared gate number, printed on t
 /** Gate 5 · The Kit Studio — the club's documented shirts as a collection, and a free designer for your own FAN DESIGN. */
 export function KitStudio(props:KitStudioProps){
  const {builderNo=null,club,clubName,locale,contentLocale,copy,monogram,limits,identity,rows,gate4,focusKit,sharedDesign,photos={},slugs={}}=props
- const photoOf=(k:OpenKit)=>k.referencePhoto??photos[k.id]
+ const photoOf=(k:OpenKit)=>{
+  const url=k.referencePhoto??photos[k.id]
+  return url==='/kits/fka-2026-27-away.webp'?undefined:url
+ }
+ const archiveImage=(k:OpenKit)=>photoOf(k)||k.sourceImage||k.svg
  const say=useCallback((k:string,v?:Record<string,string|number>)=>tr(copy,k,v),[copy])
  const [tab,setTab]=useState<Tab>(focusKit?'collection':'studio')
  const [hist,setHist]=useState(()=>startHistory()),[tool,setTool]=useState<Tool>('body'),[view,setView]=useState<'front'|'back'>('front')
@@ -300,7 +304,7 @@ export function KitStudio(props:KitStudioProps){
    {comparison.length>0&&<section ref={compareShelf} tabIndex={-1} className={css.comparison} aria-label={say('ks.compare.title')}>
     <header><h3>{say('ks.compare.title')}</h3><button type="button" className={`min-h-tap ${css.tool}`} onClick={()=>setCompareIds([])}>{say('ks.compare.clear')}</button></header>
     <div className={css.compareGrid}>{comparison.map(kit=><figure key={kit.id}>
-     <div className={css.compareArt}>{photoOf(kit)?<img src={photoOf(kit)} alt="" width={240} height={240}/>:kit.svg?<img src={kit.svg} alt="" width={240} height={240}/>:kit.cloth?<KitCloth spec={kit.cloth} sponsorContext={{club,season:kit.season,variant:kit.variant}} monogram={monogram} crestSrc={kit.parts.crest?.src??crestFor(club)} sponsorBox={kit.sponsorBox} shirtOutline={kit.shirtOutline}/>:<span>{say('ks.card.undrawn')}</span>}</div>
+     <div className={css.compareArt}>{archiveImage(kit)?<img src={archiveImage(kit)} alt="" width={240} height={240}/>:<span>{say('ks.card.undrawn')}</span>}</div>
      <figcaption><bdi>{kit.season}</bdi> · {variantName(kit.variant)}</figcaption>
      <p><bdi>{[kit.design,kit.maker,kit.sponsor].filter(Boolean).join(' · ')}</bdi></p>
     </figure>)}
@@ -315,7 +319,7 @@ export function KitStudio(props:KitStudioProps){
      const body=<ul className={css.grid}>{pg.rows.map(r=>{
       const k=opened[r.id],b=built[r.id]
       return <li key={r.id}><button type="button" className={css.kcard} data-open={!!k} data-testid="ks-card" onClick={openSheet({k:'shirt',id:r.id})} aria-label={k?say('ks.card.open',{season:r.season,variant:variantName(r.variant)}):say('ks.card.locked',{season:r.season,variant:variantName(r.variant)})}>
-       <span className={css.kcardArt}>{k?((photoOf(k)||k.svg)?<img src={photoOf(k)||k.svg} alt={`${k.season} ${variantName(k.variant)}`} width={160} height={160} loading="lazy" data-archive-photo={photoOf(k)?'':undefined}/>:k.cloth?<KitCloth spec={k.cloth} sponsorContext={{club,season:k.season,variant:k.variant}} texture={false} monogram={monogram} crestSrc={crestFor(club)} viewBox="24 30 292 270"/>:<span className={css.textOnly}><bdi>{k.design||variantName(k.variant)}</bdi></span>):<span className={css.locked}><KitCloth spec={BLANK} texture={false} viewBox="24 30 292 270"/></span>}</span>
+       <span className={css.kcardArt}>{k?(archiveImage(k)?<img src={archiveImage(k)} alt={`${k.season} ${variantName(k.variant)}`} width={160} height={160} loading="lazy" data-archive-photo={photoOf(k)?'':undefined}/>:<span className={css.textOnly}><bdi>{k.design||variantName(k.variant)}</bdi></span>):<span className={css.locked}><KitCloth spec={BLANK} texture={false} viewBox="24 30 292 270"/></span>}</span>
        <span className={css.kcardText}><b><bdi>{r.season}</bdi></b><small>{variantName(r.variant)}{b?.p&&<i aria-label={say('ks.card.perfect')}> ★</i>}</small></span>
        {!k&&<span className={css.lockTag}>{say('ks.card.tag')}</span>}
        {k&&<span className={css.ownTag} data-ownership={r.open?'shelf':'earned'}>{r.open?say('ks.own.shelf'):say('ks.own.earned')}</span>}
@@ -343,11 +347,11 @@ export function KitStudio(props:KitStudioProps){
   <SlideSheet open={sheet?.k==='shirt'} onClose={closeSheet} title={sheetKit?`${sheetKit.season} · ${variantName(sheetKit.variant)}`:''} closeLabel={copy['play.close']}>
    {sheetKit&&<div className={css.sheetBody} data-testid="ks-shirt-card">
     {sheetOpen?<>
-     {photoOf(sheetOpen)&&(sheetOpen.svg||sheetOpen.cloth)&&<div className={css.artModes} role="group" aria-label={say('ks.card.art')}>
+     {photoOf(sheetOpen)&&sheetOpen.svg&&<div className={css.artModes} role="group" aria-label={say('ks.card.art')}>
       <button type="button" className={`min-h-tap ${css.chip}`} aria-pressed={art==='photo'} onClick={()=>setArt('photo')}>{say('ks.card.photo')}</button>
       <button type="button" className={`min-h-tap ${css.chip}`} aria-pressed={art==='vector'} onClick={()=>setArt('vector')}>{say('ks.card.vector')}</button>
      </div>}
-     {((art==='photo'&&photoOf(sheetOpen))||sheetOpen.svg)?<div className={css.bigShirt}><img src={(art==='photo'?photoOf(sheetOpen):null)||sheetOpen.svg} alt={`${sheetOpen.season} ${variantName(sheetOpen.variant)}`} width={320} height={320} data-archive-photo={art==='photo'&&photoOf(sheetOpen)?'':undefined}/></div>:sheetOpen.cloth?<div className={css.bigShirt}><KitCloth spec={sheetOpen.cloth} sponsorContext={{club,season:sheetOpen.season,variant:sheetOpen.variant}} monogram={monogram} crestSrc={sheetOpen.parts.crest?.src??crestFor(club)} sponsorBox={sheetOpen.sponsorBox} shirtOutline={sheetOpen.shirtOutline} title={`${sheetOpen.season} ${variantName(sheetOpen.variant)}`}/></div>:<p className={css.note}>{say('ks.card.undrawn')}</p>}
+     {archiveImage(sheetOpen)?<div className={css.bigShirt}><img src={(art==='vector'?sheetOpen.svg:null)||archiveImage(sheetOpen)} alt={`${sheetOpen.season} ${variantName(sheetOpen.variant)}`} width={320} height={320} data-archive-photo={art==='photo'&&photoOf(sheetOpen)?'':undefined}/></div>:<p className={css.note}>{say('ks.card.undrawn')}</p>}
      <button type="button" className={`min-h-tap ${css.cta}`} aria-pressed={compareIds.includes(sheetOpen.id)} onClick={()=>toggleCompare(sheetOpen.id)}>{say(compareIds.includes(sheetOpen.id)?'ks.compare.remove':'ks.compare.add')}</button>
      <dl className={css.facts}>
       <div><dt>{say('ks.fact.season')}</dt><dd><bdi>{sheetOpen.season}</bdi></dd></div>
@@ -360,7 +364,7 @@ export function KitStudio(props:KitStudioProps){
       {built[sheetOpen.id]&&<div><dt>{say('ks.fact.built')}</dt><dd>{say('ks.fact.builtAcc',{f:built[sheetOpen.id]!.f})} · {built[sheetOpen.id]!.p?say('ks.fact.builtPerfect'):say('ks.fact.builtBest',{n:built[sheetOpen.id]!.s})}</dd></div>}
      </dl>
      {slugs[sheetOpen.id]&&rows.find(r=>r.id===sheetOpen.id)?.open&&<KitOwnProvider slugs={[slugs[sheetOpen.id]!]}><KitOwnBar slug={slugs[sheetOpen.id]!} copy={{have:say('ks.own.have'),haveOn:say('ks.own.haveOn'),want:say('ks.own.want'),wantOn:say('ks.own.wantOn'),closet:say('ks.own.closet'),market:say('ks.own.market'),saved:say('ks.own.saved'),label:say('ks.own.label')}}/></KitOwnProvider>}
-     {sheetOpen.cloth&&!sheetOpen.svg&&!photoOf(sheetOpen)&&<p className={css.fine}>{say('ks.card.recon')}</p>}
+
      {sheetOpen.cloth&&<button type="button" className={`min-h-tap ${css.cta} ${css.primary}`} onClick={()=>startFrom(sheetOpen)} data-testid="ks-design-from"><b>{say('ks.card.designFrom')}</b></button>}
     </>:<>
      <div className={css.bigShirt} data-locked="true"><KitCloth spec={BLANK} texture={false} title={say('ks.card.lockedArt')}/></div>
