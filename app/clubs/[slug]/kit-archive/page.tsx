@@ -106,7 +106,7 @@ export default async function KitArchive({params,searchParams}:{params:{slug:str
   const data={id:k.id,season:k.season,label:cardLabel(k.type,k.id),type:v,maker:k.maker,sponsor:k.sponsor??null,design:k.design,colours:k.colours,
    shorts:k.shorts?[k.shorts.colour,k.shorts.trim].filter(Boolean).join(' / '):null,socks:k.socks?[k.socks.colour,k.socks.trim].filter(Boolean).join(' / '):null,
    sources:src(k.sources).map(x=>({publisher:x.publisher,url:x.url??null})),svg:record?.svg??null,photo:realPhoto??sourceImage?.url??null,title:`${c.name} ${k.season} · ${cardLabel(k.type,k.id)}`}
-  const extra=<>{sourceImage&&<p><a href={sourceImage.url}>{copy.kitCatalogueSourceImage}</a></p>}{reference&&<details className="wkk-kit-more"><summary>{copy.kitArchivePhoto}</summary><figure>
+  const extra=<>{sourceImage&&<p><a href={sourceImage.url}>{copy.kitCatalogueSourceImage}</a>{sourceImage.source&&<> · <a href={sourceImage.source}>{copy.kitArchiveSources}</a></>}</p>}{reference&&<details className="wkk-kit-more"><summary>{copy.kitArchivePhoto}</summary><figure>
      {/* eslint-disable-next-line @next/next/no-img-element */}
      <img src={reference.file} alt={`${c.name} ${k.season} · ${label(k.type)}`} width={640} height={420} loading="lazy" style={{width:'100%',height:'auto'}}/>
      <figcaption>{copy.kitPhotoResized}</figcaption>

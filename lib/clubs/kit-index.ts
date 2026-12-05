@@ -9,6 +9,7 @@ import {clubKitArchive} from './kitArchive'
 import {cfsFor} from './kit-cfs'
 import {hfkFor} from './kit-hfk'
 import {collectorShirts} from '@/lib/collector/catalog'
+import catalogueReferences from '@/content/manual/kit-catalogue-references.json'
 import atalantaPhotos from '@/content/manual/kit-photos-atalanta.json'
 
 type Medium='garment-photo'|'historical-photo'|'source-image'|'svg-reconstruction'|'render-preview'|'historical-drawing'
@@ -19,6 +20,7 @@ function media(kind:Medium,url:string,source:string|null,basis:Basis='record'):K
 }
 const cache=new WeakMap<ClubData,ReturnType<typeof buildIndex>>()
 const seasonType=(season:string,type:string)=>JSON.stringify([season,kitTypeKey(type)])
+const catalogueById=new Map(catalogueReferences.map(row=>[row.id,row]))
 const historical=new Map(atalantaPhotos.map(p=>[p.id,p]))
 
 function buildIndex(data:ClubData) {
@@ -61,6 +63,12 @@ function buildIndex(data:ClubData) {
   if(art?.image)assets.push(media('source-image',art.image,art.reference,art.matchedBy))
   if(art)assets.push(media('svg-reconstruction',art.svg,art.reference,art.matchedBy))
   if(art?.preview)assets.push(media('render-preview',art.preview,art.reference,art.matchedBy))
+  for(const id of ids){
+   const ref=catalogueById.get(id)
+   if(!ref||ref.season!==kit.season||ref.type!==kit.type)continue
+   const file=ref.id.replace(':','/')
+   assets.push(media('source-image',`/club-kits/catalogue/${file}.webp`,ref.source))
+  }
   const unique=assets.filter((a,i)=>a.url!=='/kits/fka-2026-27-away.webp'&&assets.findIndex(x=>x.url===a.url)===i)
   for(const a of unique)used.add(a.url)
   return {id:kit.id,aliases:ids.slice(1),kit,assets:unique,parts:kitPartsFor(club,kit),
