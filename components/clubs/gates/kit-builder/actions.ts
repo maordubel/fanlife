@@ -56,9 +56,10 @@ export async function gradeKitShirt(slug:string,version:string,seed:number,curso
  const shirtSlug=await shirtSlugFor(slug,{id:verdict.kitId,season:verdict.seasonLabel,type:verdict.variant})
  const kit=r.deal[index]!.eligible.kit
  const record=clubKitIndex(r.club).byId.get(kit.id)
- const svg=record?.svg
+ const archivePath=record?.assets.find(asset=>asset.kind==='source-image')?.url??record?.svg
  if(record?.photo)verdict.referencePhoto=record.photo
- const archiveSvg=svg&&existsSync(join(process.cwd(),'public',svg.slice(1)))?svg:null
+ else if(record)delete verdict.referencePhoto
+ const archiveSvg=archivePath?.startsWith('/')&&existsSync(join(process.cwd(),'public',archivePath.slice(1)))?archivePath:null
  return {ok:true,verdict,sources,shirtSlug,archiveSvg,unlock:verdict.dna?{kitId:verdict.kitId,token:signUnlock(slug,verdict.kitId,out),...out}:null}
 }
 
