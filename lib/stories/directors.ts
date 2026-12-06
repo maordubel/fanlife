@@ -11,7 +11,7 @@ export type DirectorId=typeof DIRECTOR_IDS[number]
 export const DIRECTORS:readonly Director[]=[
  {id:"broadcaster",name:"The Broadcaster",tagline:"Live from the gantry: the clock, the score, the tension.",
   pitch_taste:"a decider, a derby, a title race, a final, a season-defining run",
-  owner_facet:"His demand for precision and his feel for what is at stake: the right minute, the right score, the derby as THE match, the clock that makes a whole terrace hold its breath."},
+  owner_facet:"His demand for precision and his feel for what is at stake: the right minute, the right score, the derby (same city) or the big rivalry as THE match, the clock that makes a whole terrace hold its breath."},
  {id:"terrace",name:"The Terrace",tagline:"From the stands: the journey, the songs, the people who were there.",
   pitch_taste:"an away day, a rivalry, a cult season, a comeback the fans still talk about, a club's first time",
   owner_facet:"His heart: the capo on the fence, the father and son on the terrace, the kept ticket stub, the demolished ground remembered, self-irony and pride — football as belonging."},
@@ -34,7 +34,7 @@ export const HOUSE_SOUL={
  feels:[
   "Football is belonging and inheritance — a father taking his son to the ground, the first shirt, the step on the terrace that becomes yours. The emotion lives in the people around the match as much as in the match.",
   "Memory is sacred: the old ground, the floodlight pylons, the club that was demolished, the ticket stub, the paper the morning after. Nostalgia is warm, never sugary.",
-  'Rivalry is real and personal — the derby is THE match, each club and its supporters keep their own colours; the rival may appear in its own colours — and it is lived with pride, wit and respect for the game, never with hate for people.'],
+  'Rivalry is real and personal — the derby (two clubs of ONE city; across cities it is a rivalry, never a "derby") is THE match, each club and its supporters keep their own colours; the rival may appear in its own colours — and it is lived with pride, wit and respect for the game, never with hate for people.'],
  demands:[
   "Accuracy is respect (\"I ask for precision in the details!\"): the right man, the right date, the right score. Nothing invented, ever — a wrong fact in front of supporters is a betrayal.",
   "Never boring, never mechanical (\"the movement fakes it\"; \"just reads results\"): it must have rhythm, movement, cinema — the bar is the films and games he loves, not \"good enough\".",
