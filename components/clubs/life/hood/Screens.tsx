@@ -1,7 +1,7 @@
 'use client'
 /** LIFE · the game — the screens that are not the street: boot, title, name entry, cinematic, pause, settings, help, job card. */
 import Link from 'next/link'
-import {useEffect, useRef, useState} from 'react'
+import {useEffect, useRef, useState, type ReactNode} from 'react'
 import type {HoodSettings} from '@/lib/life/hood/save'
 import {Icon} from './Icons'
 import {Spin} from './Spin'
@@ -121,7 +121,7 @@ function Switch({label, on, onChange, w}: {label: string; on: boolean; onChange:
   )
 }
 
-export function Settings({w, s, quality, onChange, onBack}: {w: W; s: HoodSettings; quality: 'lite' | 'high'; onChange: (s: HoodSettings) => void; onBack: () => void}) {
+export function Settings({w, s, quality, onChange, onBack, children}: {w: W; s: HoodSettings; quality: 'lite' | 'high'; onChange: (s: HoodSettings) => void; onBack: () => void; /** more rows of his own (HudSettings) */ children?: ReactNode}) {
   return (
     <section className={css.lgScreen + ' ' + css.lgPanelPage} data-solid="true" aria-label={w('hood.set.title')} data-life="hood-settings">
       <div className={css.lgBar}><button type="button" className={css.lgIconBtn} aria-label={w('hood.back')} onClick={onBack}><Icon n="back" /></button><span className={css.lgBrandMark}>{w('hood.brand')}</span><span style={{inlineSize: 44}} /></div>
@@ -138,6 +138,7 @@ export function Settings({w, s, quality, onChange, onBack}: {w: W; s: HoodSettin
         <Switch w={w} label={w('hood.set.reduced')} on={s.reduced} onChange={v => onChange({...s, reduced: v})} />
       </div>
       <p className={css.lgNote}>{w('hood.set.note')}</p>
+      {children}
     </section>
   )
 }
