@@ -52,7 +52,7 @@ export default async function Page({params, searchParams}: {params: {slug: strin
   return (
     <ClubSurface theme={club.data.theme} clubId={id} locale="en" tabbar={false}>
       <main id="main">
-        <HoodDoor mark={markFor(headers().get('host'), 192)} club={{id, things: lifeThings(club.data), skin: pack.skin, cast: pack.cast, nights: hoodNights, legs: storyLegs(rushView(club.data), hoodNights), town: club.data.identity.city, born, country: club.data.identity.country}} quality={searchParams.quality === 'high' ? 'high' : searchParams.quality === 'lite' ? 'lite' : undefined} />
+        <HoodDoor mark={markFor(headers().get('host'), 192)} club={{id, things: lifeThings(club.data), skin: pack.skin, cast: pack.cast, given: pack.given, nights: hoodNights, legs: storyLegs(rushView(club.data), hoodNights), town: club.data.identity.city, born, country: club.data.identity.country}} quality={searchParams.quality === 'high' ? 'high' : searchParams.quality === 'lite' ? 'lite' : undefined} />
       </main>
     </ClubSurface>
   )

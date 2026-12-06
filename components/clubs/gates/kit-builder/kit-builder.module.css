@@ -240,3 +240,89 @@
  @keyframes shirt-settle { from { transform:scale(.97); } to { transform:scale(1); } }
 }
 @media (prefers-reduced-motion:reduce) { .pairShirt > svg,.pairShirt > img { transition:none; } }
+
+.revealedKit { display:block; width:100%; height:100%; max-height:320px; object-fit:contain; }
+.card[aria-pressed='true'] .cardArt { background:radial-gradient(ellipse at center, color-mix(in srgb,var(--mag-white) 60%,transparent), transparent 72%); }
+.card:focus-visible { outline:3px solid var(--mag-ink); outline-offset:3px; }
+
+/* A lit display cabinet, with the selected season directly underneath the shirt. */
+.exhibit { display:grid; min-width:0; gap:0; color:var(--mag-paper); background:var(--mag-ink); }
+.displayCase,.liveCase { position:relative; isolation:isolate; display:grid; place-items:center; overflow:hidden; background:radial-gradient(ellipse at 50% 30%,color-mix(in srgb,var(--kb-lit) 28%,var(--mag-muted)),var(--mag-navy) 68%,var(--mag-ink)); }
+.displayCase { height:clamp(210px,32dvh,340px); padding:12px 18px 36px; }
+.displayCase::before,.liveCase::before { content:''; position:absolute; z-index:-1; bottom:9%; width:52%; height:7%; border-radius:50%; background:var(--mag-ink); opacity:.6; filter:blur(8px); }
+.exhibitShirt,.displayCase>svg { width:100%; height:100%; min-height:0; object-fit:contain; filter:drop-shadow(0 12px 10px color-mix(in srgb,var(--mag-ink) 50%,transparent)); }
+.exhibitPlate { position:absolute; inset-inline:18px; bottom:9px; display:flex; align-items:baseline; justify-content:space-between; gap:12px; color:var(--mag-white); font-family:var(--mag-mono); }
+.exhibitPlate strong { font-size:clamp(20px,3vw,34px); }
+.exhibitRack { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); padding:6px; gap:6px; }
+.exhibitRack button { min-width:0; min-height:46px; display:flex; align-items:center; justify-content:center; gap:4px; color:var(--mag-paper); background:var(--mag-navy); border:2px solid transparent; font:700 12px var(--mag-mono); cursor:pointer; }
+.exhibitRack img { width:clamp(24px,7vw,56px); height:40px; object-fit:contain; }
+.exhibitRack button[aria-pressed='true'] { background:var(--mag-paper); color:var(--mag-ink); border-color:var(--kb-lit); }
+.exhibitRack button:focus-visible,.startNow:focus-visible { outline:3px solid var(--mag-muted); outline-offset:2px; }
+.startNow { display:flex; justify-content:space-between; align-items:center; gap:12px; width:100%; min-height:54px; padding:8px 18px; border:2px solid var(--mag-ink); color:var(--kb-on); background:var(--kb-lit); font:700 22px var(--mag-display); cursor:pointer; }
+.garment.liveCase { border:0; box-shadow:none; padding:18px 14px 12px; }
+.garment.liveCase svg { filter:drop-shadow(0 10px 8px color-mix(in srgb,var(--mag-ink) 56%,transparent)); }
+.buildCount { position:absolute; top:8px; inset-inline-end:12px; font:14px var(--mag-mono); color:var(--mag-white); }
+@media(min-width:901px){
+ .displayCase { height:clamp(360px,54dvh,600px); padding:22px 25px 50px; }
+ .intro { grid-template-columns:minmax(0,1.35fr) minmax(280px,.8fr); }
+ .layout { grid-template-columns:minmax(0,1.3fr) minmax(300px,1fr); grid-template-areas:'top steps' 'shirt work' 'progress progress'; grid-template-rows:auto 1fr auto; gap:12px 24px; }
+ .layout .rail { grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:3px; }
+ .layout .railBtn { flex-direction:column; justify-content:center; min-height:44px; font-size:11px; padding:3px; }
+ .layout>.colWork>.buildProgress { grid-area:progress; }
+}
+
+/* The locker is a single instrument panel with a vertical season selector. */
+.stage[data-phase='intro'],.stage[data-phase='play'] {
+ color:var(--mag-white); background:color-mix(in srgb,var(--mag-ink) 88%,var(--mag-navy)); border-radius:16px; overflow:clip;
+ border:1px solid color-mix(in srgb,var(--mag-ink) 64%,var(--mag-white)); box-shadow:0 12px 35px color-mix(in srgb,var(--mag-ink) 20%,transparent);
+}
+.consoleHead { padding:16px 18px 8px; }
+.consoleHead .kicker { color:var(--mag-paper); font:650 11px/1.4 var(--mag-mono); letter-spacing:.08em; }
+.consoleHead .introTitle { color:var(--mag-white); font-size:clamp(24px,6vw,48px); margin:4px 0; text-shadow:none; }
+.stage .intro { padding:8px; gap:8px; background:transparent; }
+.intro .exhibit { display:grid; grid-template-columns:minmax(0,1fr) clamp(64px,18vw,98px); border-radius:12px; overflow:hidden; background:color-mix(in srgb,var(--mag-ink) 85%,var(--mag-white)); }
+.exhibit .displayCase,.layout .liveCase { background:radial-gradient(ellipse at 50% 39%,color-mix(in srgb,var(--mag-ink) 64%,var(--mag-white)) 0%,color-mix(in srgb,var(--mag-ink) 85%,var(--mag-white)) 49%,color-mix(in srgb,var(--mag-ink) 88%,var(--mag-navy)) 91%); }
+.exhibit .displayCase { height:clamp(245px,37svh,460px); padding:14px 8px 42px; }
+.displayCase:only-child { grid-column:1/-1; }
+.exhibit .exhibitRack { display:flex; flex-direction:column; justify-content:center; gap:6px; padding:6px; background:color-mix(in srgb,var(--mag-ink) 88%,var(--mag-navy)); }
+.exhibitRack button { flex:1; flex-direction:column; justify-content:center; border-radius:7px; color:var(--mag-paper); background:color-mix(in srgb,var(--mag-ink) 85%,var(--mag-white)); border:1px solid color-mix(in srgb,var(--mag-ink) 64%,var(--mag-white)); }
+.exhibitRack button[aria-pressed='true'] { color:white; background:color-mix(in srgb,var(--mag-ink) 64%,var(--mag-white)); border:2px solid var(--mag-white); }
+.exhibitRack img { width:100%; height:clamp(30px,4.8svh,54px); }
+.intro .introText,.layout .work { background:color-mix(in srgb,var(--mag-ink) 88%,var(--mag-navy)); color:var(--mag-white); padding:14px; border-radius:10px; box-shadow:none; }
+.introText .startNow { color:color-mix(in srgb,var(--mag-ink) 88%,var(--mag-navy)); background:var(--mag-white); border:0; border-radius:8px; }
+.introText .fine,.layout .question,.layout .autoRow {color:var(--mag-paper);}
+.layout .panel { background:transparent; box-shadow:none; border:0; }
+.layout .top { background:color-mix(in srgb,var(--mag-ink) 88%,var(--mag-navy)); padding:8px; }
+.layout .plate { color:var(--mag-white); background:color-mix(in srgb,var(--mag-ink) 85%,var(--mag-white)); }
+.layout .rail { display:flex; overflow:auto; padding:5px; background:color-mix(in srgb,var(--mag-ink) 88%,var(--mag-navy)); }
+.layout .rail li { flex:1 0 auto; }
+.layout .railBtn { border-radius:20px; min-height:44px; }
+.layout .card { border-radius:9px; overflow:hidden; }
+@media(max-width:900px) {
+ .stage .layout { padding:6px; gap:5px; }
+ .layout .liveCase { height:clamp(180px,28svh,290px); }
+ .introText .modes { margin-block:8px; }
+}
+
+.stage[data-phase='intro'] { height:auto; min-height:0; padding-block-start:0; gap:0; }
+.stage .intro { flex:none; overflow:visible; }
+.consoleHead .introTitle { font-family:var(--mag-body); font-weight:850; letter-spacing:-.025em; line-height:1.06; -webkit-text-stroke:0; }
+.introText .modes { position:static; background:transparent; margin:0; padding:0; gap:8px; }
+.modes .cta { flex-direction:row; gap:8px; min-height:46px; color:var(--mag-white); background:color-mix(in srgb,var(--mag-ink) 85%,var(--mag-white)); border:1px solid color-mix(in srgb,var(--mag-ink) 64%,var(--mag-white)); border-radius:8px; box-shadow:none; font:650 15px var(--mag-body); text-transform:none; }
+.roundHelp { color:var(--mag-white); border-block-start:1px solid color-mix(in srgb,var(--mag-ink) 64%,var(--mag-white)); }
+.roundHelp summary { padding:12px 2px; min-height:44px; cursor:pointer; font-weight:700; }
+.roundHelp p { padding-block:0 8px; }
+.stepCaption { margin:0; color:var(--mag-paper); font:650 12px var(--mag-mono); }
+.layout .question { font:700 clamp(17px,2vw,24px)/1.2 var(--mag-body); text-transform:none; text-shadow:none; -webkit-text-stroke:0; }
+.layout .railBtn { background:color-mix(in srgb,var(--mag-ink) 85%,var(--mag-white)); color:var(--mag-white); box-shadow:none; border:1px solid color-mix(in srgb,var(--mag-ink) 64%,var(--mag-white)); padding:4px 7px; }
+.layout .railBtn i { color:color-mix(in srgb,var(--mag-ink) 88%,var(--mag-navy)); border:0; width:24px; height:24px; }
+.layout .railBtn[aria-selected='true'] { color:color-mix(in srgb,var(--mag-ink) 88%,var(--mag-navy)); background:var(--mag-white); }
+.layout .railBtn[aria-selected='true'] i { background:color-mix(in srgb,var(--mag-ink) 85%,var(--mag-white)); color:white; box-shadow:none; }
+.stage :is(button,summary,a):focus-visible { outline:3px solid var(--mag-paper); outline-offset:2px; }
+@media(max-width:900px) {
+ .stage[data-phase='play'] { height:auto; min-height:0; }
+ .layout .colWork { max-height:none; }
+ .layout .liveCase { flex:none; }
+ .layout .railBtn { flex-direction:row; border-radius:6px; gap:4px; }
+ .layout .panel { overflow:visible; }
+}

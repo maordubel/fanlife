@@ -13,7 +13,7 @@
   "state": "ok",
   "status": 200,
   "reason": null,
-  "checkedAt": "2026-11-22T11:41:33.551Z"
+  "checkedAt": "2026-12-04T04:53:12.381Z"
  },
  "torcida:/wp-json/wp/v2/pages": {
   "endpoint": "/wp-json/wp/v2/pages",
@@ -21,7 +21,7 @@
   "state": "ok",
   "status": 200,
   "reason": null,
-  "checkedAt": "2026-11-21T16:50:43.207Z"
+  "checkedAt": "2026-12-04T04:53:16.246Z"
  },
  "wikipedia-hajduk-records:/wiki/HNK_Hajduk_Split_statistics_and_records": {
   "endpoint": "/wiki/HNK_Hajduk_Split_statistics_and_records",
@@ -29,7 +29,7 @@
   "state": "ok",
   "status": 200,
   "reason": null,
-  "checkedAt": "2026-11-22T11:41:34.150Z"
+  "checkedAt": "2026-12-04T04:53:16.430Z"
  },
  "hajduk-official-history-en:/eng/history": {
   "endpoint": "/eng/history",

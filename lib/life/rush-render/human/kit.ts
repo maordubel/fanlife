@@ -7,6 +7,7 @@
 import * as THREE from 'three'
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
 import {MeshoptDecoder} from 'three/examples/jsm/libs/meshopt_decoder.module.js'
+import {EYE_LIFT, lift, shadeSkin, TEETH_LIFT} from './skin'
 
 export const CAST = ['boy', 'girl', 'teen', 'father', 'father_heavy', 'mother', 'mother_heavy', 'grandfather', 'grandmother'] as const
 export type CastId = typeof CAST[number]
@@ -87,11 +88,15 @@ function dress(scene: THREE.Object3D): void {
       if (seen.has(mat)) continue
       seen.add(mat)
       const n = mat.name
-      if (n === 'skin') { mat.roughness = 0.6; mat.emissiveMap = mat.map; mat.emissive = new THREE.Color('#ff9a70'); mat.emissiveIntensity = 0.2; mat.envMapIntensity = 1.3 }
-      else if (n.endsWith('_eyes')) { mat.roughness = 0.08; mat.envMapIntensity = 2.2; mat.emissiveMap = mat.map; mat.emissive = new THREE.Color('#ffffff'); mat.emissiveIntensity = 0.3 }
-      else if (n.endsWith('_teeth')) { mat.emissiveMap = mat.map; mat.emissive = new THREE.Color('#fff2e6'); mat.emissiveIntensity = 0.22; mat.roughness = 0.35 }
-      else if (n.endsWith('_hair')) { mat.roughness = 0.62; mat.emissiveMap = mat.map; mat.emissive = new THREE.Color('#ffd0a8'); mat.emissiveIntensity = 0.08; mat.alphaTest = 0.4; mat.side = THREE.DoubleSide }
-      else if (n === 'tint_top' || n.includes('_clothes')) { mat.emissiveMap = mat.map; mat.emissive = new THREE.Color('#ffffff'); mat.emissiveIntensity = 0.05 }
+      // skin is lit, never lighting (human/skin.ts): no self-glow, a warm wrap at the terminator instead
+      if (n === 'skin') { mat.roughness = 0.6; mat.envMapIntensity = 1.1; shadeSkin(mat) }
+      else if (n.endsWith('_eyes')) { mat.roughness = 0.08; mat.envMapIntensity = 1.6; mat.emissiveMap = mat.map; lift(mat, EYE_LIFT, '#ffffff') }
+      else if (n.endsWith('_teeth')) { mat.emissiveMap = mat.map; lift(mat, TEETH_LIFT, '#fff2e6'); mat.roughness = 0.35 }
+      // a look's hair material is named plain `hair`: the same cut-out and both faces, or its cards draw as solid sheets
+      else if (n.endsWith('_hair') || n === 'hair') { mat.roughness = 0.62; mat.emissiveMap = null; lift(mat, 0, '#000000'); mat.alphaTest = 0.4; mat.side = THREE.DoubleSide }
+      // a moustache and a beard are hair: cut out at the same threshold, both faces, never a solid black plate
+      else if (n === 'acc_moustache' || n === 'acc_beard') { mat.alphaTest = 0.4; mat.transparent = false; mat.depthWrite = true; mat.side = THREE.DoubleSide; mat.roughness = 0.7 }
+      else if (n === 'tint_top' || n.includes('_clothes')) { mat.emissiveMap = mat.map; lift(mat, 0.05, '#ffffff') }
       if (mat.map) mat.map.anisotropy = 4
     }
   })

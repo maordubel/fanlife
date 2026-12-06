@@ -261,3 +261,28 @@
  .garment .previewCloth { transition:transform 240ms cubic-bezier(.2,.7,.2,1); animation:cloth-turned 230ms ease-out both; }
  @keyframes cloth-turned { from { opacity:.45; } to { opacity:1; } }
 }
+
+.partTile { display:grid; place-items:center; align-content:center; gap:4px; padding:8px; min-width:0; min-height:62px; overflow-wrap:anywhere; border:1px solid var(--mag-muted); border-radius:5px; background:var(--mag-card); color:var(--mag-ink); }
+.partTile[aria-pressed='true'] { box-shadow:inset 0 0 0 3px var(--mag-ink); }
+.partTile:focus-visible { outline:3px solid var(--mag-ink); outline-offset:2px; }
+.partTile:disabled { opacity:.5; }
+.collarSample { display:block; width:100%; height:44px; overflow:hidden; }
+.collarSample svg { display:block; width:100%; height:100%; }
+.printPreview { display:block; width:auto; height:auto; max-height:48dvh; max-width:100%; margin:0 auto 16px; }
+@media (min-width:901px) {
+ .studio { grid-template-columns:minmax(300px,1.25fr) minmax(0,1fr); }
+ .garmentCol { grid-column:1; grid-row:1 / span 2; align-self:start; position:sticky; top:12px; }
+ .toolsCol,.side { grid-column:2; }
+ .toolsCol { grid-row:1; }
+ .side { grid-row:2; }
+ .garment { height:clamp(340px,60vh,630px); min-height:0; }
+}
+
+.garment.studioCase { background:radial-gradient(ellipse at 50% 36%,color-mix(in srgb,var(--club-primary,var(--mag-muted)) 30%,var(--mag-muted)),var(--mag-navy) 66%,var(--mag-ink)); border:0; box-shadow:none; padding:36px 10px 12px; }
+.studioCase .stamp,.studioCase .designName { top:9px; font-size:12px; transform:none; border:0; box-shadow:none; }
+.studioCase .stamp { background:transparent; color:var(--mag-white); }
+.studioCase .designName { color:var(--mag-ink); background:var(--mag-paper); }
+.starterRack { display:grid; grid-template-columns:repeat(auto-fit,minmax(72px,1fr)); gap:6px; background:var(--mag-ink); padding:6px; }
+.starterRack button { display:grid; place-items:center; border:1px solid var(--mag-muted); background:var(--mag-navy); color:var(--mag-white); font:700 12px var(--mag-mono); cursor:pointer; padding:4px; }
+.starterRack svg { height:54px; width:100%; }
+.starterRack button:hover,.starterRack button:focus-visible { background:var(--mag-card); color:var(--mag-ink); outline:2px solid var(--mag-ink); }

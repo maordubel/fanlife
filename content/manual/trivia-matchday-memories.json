@@ -1,0 +1,272 @@
+[
+  {
+    "club": "hapoel-tel-aviv",
+    "on": "2002-03-14",
+    "kind": "place",
+    "prompt": "Hapoel beat Milan in 2002 with a Kleschenko volley. Their ‘home’ crowd had to travel. Which city hosted the game?",
+    "answer": "Nicosia",
+    "distractors": [
+      "Athens",
+      "Istanbul",
+      "Sofia"
+    ],
+    "explanation": "The first leg moved to Cyprus. Hapoel’s fans saw a 1–0 win at the GSP Stadium in Nicosia.",
+    "source": {
+      "title": "uefa.com · hapoel-tel-aviv · 2002-03-14",
+      "url": "https://www.uefa.com/uefaeuropaleague/news/0183-0eaa43ba228a-d6fe8d77e124-1000--clescenko-stuns-milan/",
+      "confidence": 2
+    }
+  },
+  {
+    "club": "hapoel-petah-tikva",
+    "on": "1992-09-30",
+    "kind": "tie",
+    "prompt": "Rotterdam, 1992: a 1–0 defeat. Back home: a 2–1 win. With the tie level, what sent Feyenoord through?",
+    "answer": "Away goals",
+    "distractors": [
+      "A penalty shoot-out",
+      "A replay",
+      "A golden goal"
+    ],
+    "explanation": "Each side scored twice over the two legs. Feyenoord scored once away and Hapoel Petah Tikva did not.",
+    "source": {
+      "title": "hpt.co.il · hapoel-petah-tikva · 1992-09-30",
+      "url": "https://hpt.co.il/statistics/opponents/feyenoord",
+      "confidence": 2
+    }
+  },
+  {
+    "club": "aek-athens",
+    "on": "2006-11-21",
+    "kind": "finish",
+    "prompt": "Athens, 2006. Júlio César beat Dida for the only goal against Milan. How did he score?",
+    "answer": "A direct free kick",
+    "distractors": [
+      "A diving header",
+      "A penalty",
+      "A backheel"
+    ],
+    "explanation": "Júlio César curled the free kick past his fellow Brazilian in the 32nd minute.",
+    "source": {
+      "title": "uefa.com · aek-athens · 2006-11-21",
+      "url": "https://www.uefa.com/uefachampionsleague/news/01bb-0e6dbe47467e-1dbe6ce38861-1000--athens-hails-julio-cesar/",
+      "confidence": 2
+    }
+  },
+  {
+    "club": "olympiacos",
+    "on": "2024-05-02",
+    "kind": "opponent",
+    "prompt": "Before the 2024 final, El Kaabi scored a hat-trick in a 4–2 away win. Which English ground were Olympiacos celebrating at?",
+    "answer": "Villa Park",
+    "distractors": [
+      "London Stadium",
+      "Amex Stadium",
+      "St James’ Park"
+    ],
+    "explanation": "Aston Villa hosted the first leg. El Kaabi scored three of Olympiacos’ four goals at Villa Park.",
+    "source": {
+      "title": "uefa.com · olympiacos · 2024-05-02",
+      "url": "https://www.uefa.com/uefaconferenceleague/news/028d-1acb87e80493-a2c21428ae7d-1000--report-el-kaabi-hits-fine-hat-trick/",
+      "confidence": 2
+    }
+  },
+  {
+    "club": "panathinaikos",
+    "on": "2002-04-03",
+    "kind": "finish",
+    "prompt": "Barcelona held out until late in Athens in 2002. How did Angelos Basinas give Panathinaikos the lead to take to Camp Nou?",
+    "answer": "From the penalty spot",
+    "distractors": [
+      "With a direct free kick",
+      "With a near-post header",
+      "From open play on the counter"
+    ],
+    "explanation": "Basinas converted the late penalty for a 1–0 first-leg win in the Champions League quarter-final.",
+    "source": {
+      "title": "uefa.com · panathinaikos · 2002-04-03",
+      "url": "https://www.uefa.com/uefachampionsleague/news/0184-0e6a3de98d45-3ba44984d66b-1000--panathinaikos-in-driving-seat/",
+      "confidence": 2
+    }
+  },
+  {
+    "club": "zrinjski-mostar",
+    "on": "2023-09-21",
+    "kind": "comeback",
+    "prompt": "Zrinjski beat AZ 4–3 in Mostar in 2023. What did the scoreboard say when the players went in at half-time?",
+    "answer": "Zrinjski were 3–0 down",
+    "distractors": [
+      "It was 2–2",
+      "Zrinjski led 3–1",
+      "AZ led 2–1"
+    ],
+    "explanation": "AZ had scored all three before the break. Zrinjski scored four without reply in the second half.",
+    "source": {
+      "title": "uefa.com · zrinjski-mostar · 2023-09-21",
+      "url": "https://www.uefa.com/newsfiles/uefaeuropaconferenceleague/2024/2039291_FR.pdf",
+      "confidence": 2
+    }
+  },
+  {
+    "club": "celtic",
+    "on": "2003-05-21",
+    "kind": "scorer",
+    "prompt": "Porto went ahead twice in Seville in 2003. Which Celtic striker equalised both times?",
+    "answer": "Henrik Larsson",
+    "distractors": [
+      "Chris Sutton",
+      "John Hartson",
+      "Shaun Maloney"
+    ],
+    "explanation": "Larsson levelled in the 47th and 57th minutes. Porto finally pulled away in extra time.",
+    "source": {
+      "title": "uefa.com · celtic · 2003-05-21",
+      "url": "https://www.uefa.com/uefaeuropaleague/match/71041--celtic-vs-porto/",
+      "confidence": 2
+    }
+  },
+  {
+    "club": "st-pauli",
+    "on": "2024-05-12",
+    "kind": "scorer",
+    "prompt": "St. Pauli needed a win for promotion in 2024. Who scored twice and set up the other goal in the 3–1 against Osnabrück?",
+    "answer": "Dapo Afolayan",
+    "distractors": [
+      "Marcel Hartel",
+      "Johannes Eggestein",
+      "Jackson Irvine"
+    ],
+    "explanation": "Afolayan had a hand in all three goals on the day St. Pauli went up.",
+    "source": {
+      "title": "zdf.de · st-pauli · 2024-05-12",
+      "url": "https://www.zdf.de/video/kurzfassungen/2-bundesliga-fussball-highlights-zusammenfassung-102/fc-st-pauli-vfl-osnabrueck-highlights-zusammenfassung-saison-2023-24-100",
+      "confidence": 2
+    }
+  },
+  {
+    "club": "partizan-belgrade",
+    "on": "2003-08-27",
+    "kind": "tie",
+    "prompt": "Partizan won 1–0 at Newcastle in 2003, leaving the Champions League qualifier level on aggregate. What settled it?",
+    "answer": "A penalty shoot-out",
+    "distractors": [
+      "Away goals",
+      "A replay in Belgrade",
+      "A golden goal"
+    ],
+    "explanation": "The two legs finished 1–1 on aggregate. Partizan won the shoot-out 4–3 at St James’ Park.",
+    "source": {
+      "title": "uefa.com · partizan-belgrade · 2003-08-27",
+      "url": "https://www.uefa.com/uefachampionsleague/news/0194-0e6a6e0b04ab-4fa51275e9ff-1000--newcastle-pay-partizan-penalty/",
+      "confidence": 2
+    }
+  },
+  {
+    "club": "fenerbahce",
+    "on": "2008-04-02",
+    "kind": "scorer",
+    "prompt": "He put Chelsea ahead with an own goal, then hit the winner for Fenerbahçe from distance. Who lived both halves of that night in 2008?",
+    "answer": "Deivid",
+    "distractors": [
+      "Alex de Souza",
+      "Mateja Kežman",
+      "Colin Kâzım-Richards"
+    ],
+    "explanation": "Deivid’s early own goal gave Chelsea the lead. His long-range strike won the first leg for Fenerbahçe.",
+    "source": {
+      "title": "uefa.com · fenerbahce · 2008-04-02",
+      "url": "https://www.uefa.com/uefachampionsleague/news/0254-0d7bd3b2a2b4-2532fdd969ef-1000--deivid-crowns-fenerbahce-fightback/",
+      "confidence": 2
+    }
+  },
+  {
+    "club": "atalanta",
+    "on": "2024-05-22",
+    "kind": "opponent",
+    "prompt": "Dublin, 2024. Lookman scored all three and Atalanta ended a 51-game unbeaten run. Which team finally lost?",
+    "answer": "Bayer Leverkusen",
+    "distractors": [
+      "Liverpool",
+      "Sporting CP",
+      "Marseille"
+    ],
+    "explanation": "Leverkusen arrived unbeaten. Lookman’s hat-trick gave Atalanta a 3–0 win in the Europa League final.",
+    "source": {
+      "title": "uefa.com · atalanta · 2024-05-22",
+      "url": "https://www.uefa.com/uefaeuropaleague/news/028d-1af3bf5e7e68-7d9202792002-1000--atalanta-3-0-leverkusen-lookman-treble-brings-uefa-europa/",
+      "confidence": 2
+    }
+  },
+  {
+    "club": "wydad-casablanca",
+    "on": "2022-05-30",
+    "kind": "scorer",
+    "prompt": "One goal in each half of the 2022 African Champions League final. Who scored both for Wydad against Al Ahly?",
+    "answer": "Zouheir El Moutaraji",
+    "distractors": [
+      "Yahya Jabrane",
+      "Ayoub El Amloud",
+      "Achraf Dari"
+    ],
+    "explanation": "El Moutaraji scored either side of the break as Wydad won 2–0 in Casablanca.",
+    "source": {
+      "title": "cafonline.com · wydad-casablanca · 2022-05-30",
+      "url": "https://www.cafonline.com/caf-champions-league/news/el-moutaraji-double-delivers-third-totalenergies-caf-champions-league-title-to-w/",
+      "confidence": 2
+    }
+  },
+  {
+    "club": "al-ahly",
+    "on": "2023-06-11",
+    "kind": "finish",
+    "prompt": "Al Ahly were a goal down in Casablanca in the 2023 Champions League final return leg. How did Mohamed Abdelmonem equalise?",
+    "answer": "With a header",
+    "distractors": [
+      "From the penalty spot",
+      "With a free kick",
+      "With a long-range volley"
+    ],
+    "explanation": "Abdelmonem’s 78th-minute header made it 1–1 on the night and secured Al Ahly’s eleventh African title.",
+    "source": {
+      "title": "cafonline.com · al-ahly · 2023-06-11",
+      "url": "https://www.cafonline.com/caf-champions-league/news/abdelmonem-goal-hands-ahly-record-extending-11th-totalenergies-caf-cl-title/",
+      "confidence": 2
+    }
+  },
+  {
+    "club": "raja-casablanca",
+    "on": "2013-12-18",
+    "kind": "opponent",
+    "prompt": "Ronaldinho bent in a free kick, but Raja still beat Atlético Mineiro 3–1 in 2013. Who awaited Raja in the Club World Cup final?",
+    "answer": "Bayern Munich",
+    "distractors": [
+      "Chelsea",
+      "Corinthians",
+      "Santos"
+    ],
+    "explanation": "Raja won the semi-final in Marrakesh to earn a meeting with the European champions from Munich.",
+    "source": {
+      "title": "theguardian.com · raja-casablanca · 2013-12-18",
+      "url": "https://www.theguardian.com/football/2013/dec/19/raja-casablanca-atletico-mineiro-club-world-cup",
+      "confidence": 2
+    }
+  },
+  {
+    "club": "maccabi-haifa",
+    "on": "2022-10-11",
+    "kind": "scorer",
+    "prompt": "Juventus went in at half-time two goals down in Haifa in 2022. Which Maccabi player had scored both?",
+    "answer": "Omer Atzili",
+    "distractors": [
+      "Tjaronn Chery",
+      "Frantzdy Pierrot",
+      "Dean David"
+    ],
+    "explanation": "Atzili struck twice before half-time. The score stayed 2–0.",
+    "source": {
+      "title": "juventus.com · maccabi-haifa · 2022-10-11",
+      "url": "https://www.juventus.com/en/news/articles/juve-lose-to-maccabi-haifa-in-the-champions-league",
+      "confidence": 2
+    }
+  }
+]

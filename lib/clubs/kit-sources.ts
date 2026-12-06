@@ -34,7 +34,7 @@ import hapoelPetahTikva from '@/content/manual/kit-archive-hapoel-petah-tikva.js
  */
 export type KitArtRow={id:string;season:string;type:string;euro:boolean;image?:string|null;indexed?:boolean;readUnsure?:boolean;reference?:string}
 type Row=KitArtRow
-type Art={image:string|null;svg:string;icon:string;preview:string|null;approximate:boolean;reference:string|null}
+type Art={matchedBy:'record'|'unique-season-type';image:string|null;svg:string;icon:string;preview:string|null;approximate:boolean;reference:string|null}
 const CATALOGUE:Record<string,Row[]>={
  'aek-athens':aek.kits as Row[],celtic:celtic.kits as Row[],panathinaikos:panathinaikos.kits as Row[],'st-pauli':stPauli.kits as Row[],
  'zrinjski-mostar':zrinjski.kits as Row[],'hapoel-petah-tikva':hapoelPetahTikva.kits as Row[],olympiacos:olympiacos.kits as Row[],'hapoel-tel-aviv':hta.kits as Row[],
@@ -62,7 +62,7 @@ const FILES:Record<string,Row[]>=Object.fromEntries(Object.entries(INDEX).map(([
  const catalogue=new Map(CATALOGUE[club]?.map(row=>[row.id,row])??[])
  return [club,rows.map(row=>({...row,euro:false,...catalogue.get(row.id),indexed:true}))]
 }))
-const art=(club:string,r:Row):Art=>({image:r.image??null,svg:`/club-kits/${club}/svg/${r.id}.svg`,icon:`/club-kits/${club}/icons/${r.id}.svg`,preview:club==='atalanta'?`/club-kits/${club}/previews/${r.id}.webp`:null,approximate:!!r.readUnsure,reference:r.reference??null})
+const art=(club:string,r:Row,matchedBy:Art['matchedBy']):Art=>({matchedBy,image:r.image??null,svg:`/club-kits/${club}/svg/${r.id}.svg`,icon:`/club-kits/${club}/icons/${r.id}.svg`,preview:club==='atalanta'?`/club-kits/${club}/previews/${r.id}.webp`:null,approximate:!!r.readUnsure,reference:r.reference??null})
 const seasonKey=(season:string)=>season.replace(/\s/g,'').replace(/[-–]/g,'/').replace(/\/(\d{2})(\d{2})$/,'/$2')
 /** An exact id wins. Fallback is safe only if the season and type identify one candidate. */
 export function matchKitArt(rows:readonly Row[],club:string,kitId:string,season:string,type:string,also:readonly string[]=[]):Row|null{
@@ -78,6 +78,12 @@ export function matchKitArt(rows:readonly Row[],club:string,kitId:string,season:
 export function kitArt(club:string,kitId:string,season:string,type:string,also:readonly string[]=[]):Art|null{
  const rows=FILES[club];if(!rows)return null
  const hit=matchKitArt(rows,club,kitId,season,type,also)
- return hit?art(club,hit):null
+ if(!hit)return null
+ const exact=[kitId,...also].some(id=>id===hit.id||id===club+':'+hit.id)
+ return art(club,hit,exact?'record':'unique-season-type')
 }
 export const clubHasKitArt=(club:string)=>Object.hasOwn(FILES,club)
+
+/** Includes alternate artwork for source records folded into one playable shirt. */
+export const clubKitArtwork=(club:string)=>FILES[club]??[]
+export const clubKitSourceRows=(club:string)=>CATALOGUE[club]??[]

@@ -9,13 +9,14 @@ import type {GameCopy} from '@/lib/clubs/game-copy'
 import type {UiLocale} from '@/lib/clubs/locale'
 import {completeRun} from '@/lib/clubs/completion'
 import {markStep} from '@/lib/analytics/meter'
-import {BLANK,colourHex,type ClothSpec,type SlotKey} from '@/lib/clubs/kit-model'
+import {BLANK,type ClothSpec,type SlotKey} from '@/lib/clubs/kit-model'
 import {DNA_THRESHOLD,HINT_LIMIT,HINT_PENALTY,MODE_SIZE,PERFECT_BONUS,RULES,STEP_FIELDS,nextCursor,roundScore,type HintReceipt,type KitMode,type Option,type PublicPuzzle,type Step,type Verdict} from '@/lib/clubs/kit-rules'
 import {ShareComposer} from '@/components/share/v3/ShareComposer'
 import {kitShare} from '@/lib/share/v3/adapters'
 import {saveBuilt} from '@/lib/clubs/kit-studio'
 import {gradeKitShirt,hintKitShirt,type Fail,type Graded} from './actions'
 import {KitCloth,moveKitLight,resetKitLight} from './KitCloth'
+import type {SponsorContext} from '@/lib/clubs/marks'
 import {KitPartMark} from '@/components/clubs/games/KitPartMark'
 import css from './kit-builder.module.css'
 import {KitOwnBar,KitOwnProvider} from '@/components/clubs/KitOwn'
@@ -29,7 +30,8 @@ const SLOT_OF:Partial<Record<Step,SlotKey>>={crest:'crest',maker:'maker',sponsor
 const noHints=():HintState=>({n:0,struck:{},receipts:[]})
 const NO_STEPS:PublicPuzzle['steps']=[],NO_PLACED:Placed={}
 
-export type KitBuilderProps={club:string;clubName:string;version:string;locale:UiLocale;contentLocale:string;copy:GameCopy;seed:number;cursor:number;game:'assembly'|'practice';/** other modes the club can play now, for the intro's links */modes:{recognition:boolean;practice:boolean;assembly:boolean};puzzles:PublicPuzzle[];mode:KitMode|null;monogram:string;drawable:number;/** opened from a link made before the rules marker (KB-R12) */legacy:boolean}
+export type Exhibit={src:string;season:string;label:string}
+export type KitBuilderProps={exhibits?:Exhibit[];club:string;clubName:string;version:string;locale:UiLocale;contentLocale:string;copy:GameCopy;seed:number;cursor:number;game:'assembly'|'practice';/** other modes the club can play now, for the intro's links */modes:{recognition:boolean;practice:boolean;assembly:boolean};puzzles:PublicPuzzle[];mode:KitMode|null;monogram:string;drawable:number;/** opened from a link made before the rules marker (KB-R12) */legacy:boolean}
 
 /** Colour names, design names and variants — shared with the studio so a word is spelled once */
 export const colourLabel=(copy:GameCopy,patch:Partial<ClothSpec>)=>patch.base?[tr(copy,`kb.colour.${patch.base}`),patch.trim?tr(copy,`kb.colour.${patch.trim}`):null].filter(Boolean).join(' · '):''
@@ -42,8 +44,10 @@ export function KitBuilder(props:KitBuilderProps){
  const [mode,setMode]=useState<KitMode|null>(props.mode)
  const [phase,setPhase]=useState<Phase>(props.mode?'play':'intro')
  const size=mode?Math.min(MODE_SIZE[mode],puzzles.length):0
+ const [exhibitIndex,setExhibitIndex]=useState(0)
+ const exhibits=props.exhibits??[],exhibit=exhibits[exhibitIndex]
  const [closeup,setCloseup]=useState(false)
- const [idx,setIdx]=useState(0),[stepIx,setStepIx]=useState(0),[auto,setAuto]=useState(false)
+ const [idx,setIdx]=useState(0),[stepIx,setStepIx]=useState(0),[auto,setAuto]=useState(true)
  const [placed,setPlaced]=useState<Record<number,Placed>>({}),[hints,setHints]=useState<Record<number,HintState>>({})
  const [graded,setGraded]=useState<Record<number,Graded>>({}),[error,setError]=useState<Fail['error']|'network'|null>(null),[notice,setNotice]=useState('')
  const [pending,setPending]=useState<'hint'|'grade'|null>(null),inFlight=useRef(false)
@@ -162,16 +166,26 @@ export function KitBuilder(props:KitBuilderProps){
   const quick=Math.min(MODE_SIZE.quick,puzzles.length),full=Math.min(MODE_SIZE.full,puzzles.length)
   const start=(m:KitMode)=>()=>{setMode(m);setPhase('play')}
   return <section className={css.stage} data-testid="kit-builder" data-phase="intro">
-   <div className={css.intro}>
-    <div className={`wk-panel wk-lift wk-sky ${css.introShirt}`}><span className="wk-speed" aria-hidden="true"/><p className={`wk-banner ${css.introBanner}`}>{clubName} · {say(`kb.game.${game}`)}</p><KitCloth spec={BLANK} missing={['maker','sponsor']} texture={false} monogram={monogram} crestSrc={crestFor(club)}/><span className={`wk-burst ${css.introBurst}`} aria-hidden="true">{say('kb.intro.burst')}</span></div>
-    <div className={css.introText}>
+   <div className={css.consoleHead}>
      <p className={css.kicker}>{clubName} · {say(`kb.game.${game}`)}</p>
      <h2 className={`wk-logo red ${css.introTitle}`}>{say('kb.intro.title')}</h2>
-     <p>{say('kb.intro.body')}</p>
-     <p className={css.fine} data-testid="kb-game-note">{say(`kb.game.${game}.note`)}</p>
+   </div>
+   <div className={css.intro}>
+    <div className={css.exhibit}>
+     <div className={css.displayCase}>
+      {exhibit?<img key={exhibit.src} className={css.exhibitShirt} src={exhibit.src} alt={`${clubName} · ${exhibit.season} · ${exhibit.label}`} width={480} height={480}/>:<KitCloth spec={BLANK} missing={['maker','sponsor']} monogram={monogram}/>}
+      {exhibit&&<div className={css.exhibitPlate} aria-live="polite"><strong dir="ltr">{exhibit.season}</strong><span>{exhibit.label}</span></div>}
+     </div>
+     {exhibits.length>1&&<div className={css.exhibitRack} role="group" aria-label={say('ks.tab.collection')}>{exhibits.map((item,i)=>
+      <button key={item.src} type="button" aria-pressed={i===exhibitIndex} aria-label={`${item.season} · ${item.label}`} onClick={()=>setExhibitIndex(i)}>
+       <img src={item.src} alt="" width={60} height={60}/><bdi>{item.season}</bdi>
+      </button>)}</div>}
+    </div>
+    <div className={css.introText}>
+
+     <button type="button" className={css.startNow} onClick={start('single')} data-testid="kb-single">{say('kb.mode.single')} <span aria-hidden="true">↗</span></button>
+
      {legacy&&<p className={css.notice} role="note" data-testid="kb-legacy">{say('kb.legacy')}</p>}
-     <ol className={css.partList}>{puzzles[0]!.steps.map(s=><li key={s.step}>{stepName(s.step)}</li>)}</ol>
-     <button type="button" className={`min-h-tap ${css.cta} ${css.primary}`} onClick={start('single')} data-testid="kb-single">{say('kb.mode.single')}</button>
      <div className={css.modes}>
       {quick===full
        ?<button type="button" className={`min-h-tap ${css.cta} ${css.primary}`} onClick={start('full')} data-testid="kb-start">{say('kb.mode.only',{n:full})}</button>
@@ -179,7 +193,11 @@ export function KitBuilder(props:KitBuilderProps){
         <button type="button" className={`min-h-tap ${css.cta}`} onClick={start('quick')} data-testid="kb-quick"><b>{say('kb.mode.quick')}</b><small>{say('kb.mode.shirts',{n:quick})}</small></button>
         <button type="button" className={`min-h-tap ${css.cta} ${css.primary}`} onClick={start('full')} data-testid="kb-full"><b>{say('kb.mode.full')}</b><small>{say('kb.mode.shirts',{n:full})}</small></button></>}
      </div>
-     <p className={css.fine}>{say('kb.intro.fine',{n:drawable})}</p>
+     <details className={css.roundHelp}>
+      <summary>{say('kb.rules.open')}</summary>
+      <p className={css.fine} data-testid="kb-game-note">{say(`kb.game.${game}.note`)}</p>
+      <p className={css.fine}>{say('kb.intro.fine',{n:drawable})}</p>
+     </details>
      {modes.recognition&&<p className={css.fine}><Link href={`${base}/kit-builder?${q({mode:'recognition'})}`} data-testid="kb-to-recognition">{say('kb.game.recognition.link')}</Link></p>}
     </div>
    </div>
@@ -261,8 +279,8 @@ export function KitBuilder(props:KitBuilderProps){
      <button type="button" className={`min-h-tap ${css.tool}`} onClick={askHint} disabled={!canHint||inReview} aria-label={say('kb.hint.aria',{pts:HINT_PENALTY,left:HINT_LIMIT-hint.n})} data-testid="kb-hint"><span aria-hidden="true">?</span><small>{HINT_LIMIT-hint.n}</small></button>
      <button type="button" className={`min-h-tap ${css.tool}`} onClick={openSheet({kind:'rules'})} aria-label={say('kb.rules.open')}><span aria-hidden="true">i</span></button>
     </div>
-    <div className={`wk-sky ${css.garment}`} ref={garmentRef} onPointerMove={moveKitLight} onPointerLeave={resetKitLight} aria-busy={pending!==null} {...dropZone('kit-shirt')} data-testid="kb-garment">
-     <span className="wk-speed" aria-hidden="true"/>
+    <div className={`${css.garment} ${css.liveCase}`} ref={garmentRef} onPointerMove={moveKitLight} onPointerLeave={resetKitLight} aria-busy={pending!==null} {...dropZone('kit-shirt')} data-testid="kb-garment">
+     <div className={css.buildCount} aria-hidden="true"><b>{progress}</b> / {steps.length}</div>
      <KitCloth spec={cloth} sponsorContext={{club,season:puzzle.seasonLabel,variant:puzzle.variant}} sponsorBox={puzzle.sponsorBox} shirtOutline={puzzle.shirtOutline} missing={missing} monogram={monogram} crestSrc={crestFor(club)} title={say('kb.garment.aria',{season:puzzle.seasonLabel,variant:variantName,done:progress,n:steps.length})}/>
     </div>
    </div>
@@ -274,8 +292,9 @@ export function KitBuilder(props:KitBuilderProps){
     </ol>
     <div className={css.work}>
     {!inReview&&row?<div className={css.panel} role="tabpanel">
+     <p className={css.stepCaption} aria-live="polite"><bdi>{stepIx+1} / {steps.length}</bdi> · {stepName(row.step)}</p>
      <p className={css.question}>{say(`kb.q.${row.step}`,{season:puzzle.seasonLabel,variant:variantName})}</p>
-     <ul className={css.cards} data-testid="kb-cards">{row.options.map(o=><li key={o.id}><OptionCard o={o} label={optionLabel(copy,o)} copy={copy} selected={mine[row.step]===o.id} busy={pending!==null} struck={struck.includes(o.id)} wide={wide} cloth={cloth} contentLocale={contentLocale} monogram={monogram} onPlace={()=>place(row.step,o.id)} onDropped={()=>place(row.step,o.id)} onInfo={openSheet({kind:'info',option:o})} infoLabel={say('kb.info.open',{name:optionLabel(copy,o)})} struckLabel={say('kb.struck')}/></li>)}</ul>
+     <ul className={css.cards} data-testid="kb-cards">{row.options.map(o=><li key={o.id}><OptionCard context={{club,season:puzzle.seasonLabel,variant:puzzle.variant,base:cloth.base}} o={o} label={optionLabel(copy,o)} copy={copy} selected={mine[row.step]===o.id} busy={pending!==null} struck={struck.includes(o.id)} wide={wide} cloth={cloth} contentLocale={contentLocale} monogram={monogram} onPlace={()=>place(row.step,o.id)} onDropped={()=>place(row.step,o.id)} onInfo={openSheet({kind:'info',option:o})} infoLabel={say('kb.info.open',{name:optionLabel(copy,o)})} struckLabel={say('kb.struck')}/></li>)}</ul>
      {!auto&&mine[row.step]&&!allPlaced&&<button type="button" className={`min-h-tap ${css.cta} ${css.primary}`} onClick={()=>openStep(nextOpen(stepIx,mine))}>{say('kb.step.next')}</button>}
      <label className={css.autoRow}><input type="checkbox" checked={auto} onChange={e=>{cancelAdvance();setAuto(e.target.checked)}}/>{say('kb.auto')}</label>
     </div>
@@ -302,17 +321,17 @@ export function KitBuilder(props:KitBuilderProps){
  </section>
 }
 
-function OptionCard({o,label,copy,selected,busy,struck,wide,cloth,contentLocale,monogram,onPlace,onDropped,onInfo,infoLabel,struckLabel}:{o:Option;label:string;copy:GameCopy;selected:boolean;busy:boolean;struck:boolean;wide:boolean;cloth:ClothSpec;contentLocale:string;monogram:string;onPlace:()=>void;onDropped:()=>void;onInfo:(e:React.SyntheticEvent)=>void;infoLabel:string;struckLabel:string}){
+function OptionCard({context,o,label,copy,selected,busy,struck,wide,cloth,contentLocale,monogram,onPlace,onDropped,onInfo,infoLabel,struckLabel}:{context:SponsorContext;o:Option;label:string;copy:GameCopy;selected:boolean;busy:boolean;struck:boolean;wide:boolean;cloth:ClothSpec;contentLocale:string;monogram:string;onPlace:()=>void;onDropped:()=>void;onInfo:(e:React.SyntheticEvent)=>void;infoLabel:string;struckLabel:string}){
  const drag=useDragSource({payload:o.id,disabled:struck||busy,axis:wide?'any':'up',onDrop:zone=>{if(zone==='kit-shirt')onDropped()}})
  // a design card shows the cut on the cloth already chosen — or on neutral cloth if nothing is placed yet
  const preview:ClothSpec={...cloth,maker:null,sponsor:null,crest:false,...o.patch,...(o.step==='construction'?{pattern:o.patch.pattern!}:{})}
  return <div className={css.cardWrap} data-struck={struck}>
   <button type="button" className={`min-h-tap ${css.card}`} aria-pressed={selected} disabled={struck||busy} aria-label={struck?`${label} — ${struckLabel}`:label} data-testid={`kb-option-${o.step}`} data-option={o.id} onClick={onPlace} {...drag}>
    <span className={css.cardArt}>
-    {o.step==='body'&&<span className={css.discs} aria-hidden="true"><i style={{background:colourHex(o.patch.base!)}}/>{o.patch.trim&&<i style={{background:colourHex(o.patch.trim)}}/>}</span>}
+    {o.step==='body'&&<KitCloth spec={{...preview,pattern:'solid',sleeveInk:o.patch.trim?'trim':'base',collarInk:'base'}} texture={false} viewBox="40 36 240 262"/>}
     {o.step==='construction'&&<KitCloth spec={{...preview,base:cloth.base??'grey',trim:cloth.trim??(cloth.base?null:'white')}} texture={false} monogram={monogram} viewBox="40 36 240 262"/>}
     {o.step==='crest'&&o.patch.crestArt&&<KitPartMark parts={{crest:{src:o.patch.crestArt,kind:'historical'}}} kind="crest"/>}
-    {(o.step==='maker'||o.step==='sponsor')&&<span lang={contentLocale} dir="auto" data-kind={o.step}><KitPartMark parts={{maker:o.patch.maker??null,sponsor:o.patch.sponsor??null}} kind={o.step} className={css.word}/></span>}
+    {(o.step==='maker'||o.step==='sponsor')&&<span lang={contentLocale} dir="auto" data-kind={o.step}><KitPartMark context={context} parts={{maker:o.patch.maker??null,sponsor:o.patch.sponsor??null}} kind={o.step} className={css.word}/></span>}
    </span>
    <span className={css.cardLabel} lang={o.step==='maker'||o.step==='sponsor'?contentLocale:undefined} dir="auto">{label}</span>
   </button>

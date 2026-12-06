@@ -8,7 +8,7 @@
  * shirt hangs in his cupboard. One slip a day of the STORY (never a wall-clock timer: rule, no wait mechanics).
  * The same day deals the same slip: no dice.
  */
-export type QuizThing = {id: string; prompt: string; answer: string; wrong: string[]; /** the latest decade the question is about */ decade: number; explain: string}
+export type QuizThing = {id: string; prompt: string; answer: string; wrong: string[]; /** the latest decade the question is about */ decade: number; knownBy?: number; family?: string; facts?: string[]; difficulty?: number; explain: string}
 export type SlipQuestion = {id: string; prompt: string; options: string[]; right: number; explain: string}
 
 export const SLIP_LENGTH = 3
@@ -24,9 +24,20 @@ export const slipKey = (week: number, day: number): string => `w${week}d${day}`
 /** today's slip: questions about years he has lived through or heard of, in an order only the day decides; [] when the bank is thin */
 export function slipOf(quiz: readonly QuizThing[] | null | undefined, year: number | null, key: string, n = SLIP_LENGTH): SlipQuestion[] {
   if (!quiz?.length || year === null) return []
-  const ok = quiz.filter(q => q.decade <= year && q.wrong.length >= 2)
+  const ok = quiz.filter(q => q.decade >= 1960 && (q.knownBy ?? q.decade) <= year && year - (q.knownBy ?? q.decade) <= 30 && q.wrong.length >= 3)
   if (ok.length < n) return []
-  return [...ok].sort((a, b) => hash(key + a.id) - hash(key + b.id) || (a.id < b.id ? -1 : 1)).slice(0, n).map(q => {
+  const ordered=[...ok].sort((a,b)=>hash(key+a.id)-hash(key+b.id)||a.id.localeCompare(b.id))
+  const picks:QuizThing[]=[], facts=new Set<string>(), families=new Set<string>(), answers=new Set<string>()
+  while(picks.length<n){
+    const available=ordered.filter(q=>!answers.has(q.answer)&&!(q.facts ?? [q.id]).some(f=>facts.has(f)))
+    const varied=available.filter(q=>!families.has(q.family ?? q.id))
+    const lane=varied.length?varied:available
+    const pick=(picks.length===0?lane.find(q=>(q.difficulty ?? 2)<=3):undefined) ?? lane[0]
+    if(!pick) return []
+    picks.push(pick); answers.add(pick.answer); families.add(pick.family ?? pick.id)
+    for(const fact of pick.facts ?? [pick.id]) facts.add(fact)
+  }
+  return picks.map(q => {
     const options = [q.answer, ...q.wrong.slice(0, 3)].sort((a, b) => hash(key + q.id + a) - hash(key + q.id + b) || (a < b ? -1 : 1))
     return {id: q.id, prompt: q.prompt, options, right: options.indexOf(q.answer), explain: q.explain}
   })

@@ -11,10 +11,10 @@ import {useRef,useState,type ReactNode} from 'react'
 export type KitCardCopy={open:string;close:string;drawing:string;photo:string;noMaker:string;design:string;colours:string;shorts:string;socks:string;sources:string;download:string;rebuild:string;photoBadge:string;season:string}
 export type KitCardData={id:string;season:string;label:string;type:string;maker:string|null;sponsor:string|null;design:string|null;colours:string[];shorts:string|null;socks:string|null;sources:{publisher:string;url:string|null}[];svg:string|null;photo:string|null;title:string}
 export function KitCard({k,copy,fallback,rebuildHref,own,extra}:{k:KitCardData;copy:KitCardCopy;fallback:ReactNode;rebuildHref:string|null;own?:ReactNode;extra?:ReactNode}){
- const dlg=useRef<HTMLDialogElement>(null),[view,setView]=useState<'drawing'|'photo'>(k.svg?'drawing':'photo'),[shown,setShown]=useState(false)
- const main=k.svg??k.photo
+ const dlg=useRef<HTMLDialogElement>(null),[view,setView]=useState<'drawing'|'photo'>(k.photo?'photo':'drawing'),[shown,setShown]=useState(false)
+ const main=k.photo??k.svg
  const close=()=>dlg.current?.close()
- return <li className="wk-sticker wkk-kit2" data-testid="kit-archive-kit" data-type={k.type}>
+ return <li className="wk-sticker wkk-kit2" data-testid="kit-archive-kit" data-type={k.type} id={k.id} data-kit-id={k.id}>
   <button type="button" className="wkk-kit2-open" data-kit-card="" onClick={()=>{setShown(true);dlg.current?.showModal()}} aria-label={`${copy.open}: ${k.title}`}>
    <span className={`wkk-kit2-art wkk-surface-${k.type}`}>
     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -40,6 +40,7 @@ export function KitCard({k,copy,fallback,rebuildHref,own,extra}:{k:KitCardData;c
     </div>
     <p className="wk-head wkk-sheet-maker">{k.maker??copy.noMaker}{k.sponsor&&<> · {k.sponsor}</>}</p>
     <dl className="wkk-kit-dl wkk-sheet-dl">
+     <dt>ID</dt><dd><bdi>{k.id}</bdi></dd>
      <dt>{copy.design}</dt><dd>{k.design??'—'}</dd>
      <dt>{copy.colours}</dt><dd>{k.colours.length?k.colours.map(c=><span key={c} className="wkk-chip">{c}</span>):'—'}</dd>
      {k.shorts&&<><dt>{copy.shorts}</dt><dd>{k.shorts}</dd></>}{k.socks&&<><dt>{copy.socks}</dt><dd>{k.socks}</dd></>}

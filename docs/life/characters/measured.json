@@ -1,0 +1,126 @@
+{
+ "measured": "2026-12-01, QA stand /qa/life-world quality=lite clock=12:30, window.__hoodPortrait at=face (bind pose, after the people round: head bone by headScale, eyeballs EYE_SCALE 0.9)",
+ "how": "h = 2 x (Head skull top - Eyes centre line); eyeFrac = Eyes height / h; H = hair top - shoe sole",
+ "rows": [
+  {
+   "body": "child",
+   "who": "hero",
+   "club": "olympiacos",
+   "asset": "boy",
+   "H": 1.18,
+   "headFrac": 0.172,
+   "eyeFrac": 0.107,
+   "headsTall": 5.81
+  },
+  {
+   "body": "man",
+   "who": "dad",
+   "club": "olympiacos",
+   "asset": "look-father",
+   "H": 1.955,
+   "headFrac": 0.131,
+   "eyeFrac": 0.124,
+   "headsTall": 7.66
+  },
+  {
+   "body": "teen",
+   "who": "mate",
+   "club": "olympiacos",
+   "asset": "teen",
+   "H": 1.536,
+   "headFrac": 0.145,
+   "eyeFrac": 0.119,
+   "headsTall": 6.92
+  },
+  {
+   "body": "elder",
+   "who": "kiosk",
+   "club": "olympiacos",
+   "asset": "father",
+   "H": 1.775,
+   "headFrac": 0.132,
+   "eyeFrac": 0.123,
+   "headsTall": 7.59
+  },
+  {
+   "body": "woman",
+   "who": "neighbour",
+   "club": "olympiacos",
+   "asset": "mother",
+   "H": 1.739,
+   "headFrac": 0.14,
+   "eyeFrac": 0.122,
+   "headsTall": 7.17
+  },
+  {
+   "body": "woman",
+   "who": "street",
+   "club": "olympiacos",
+   "asset": "mother",
+   "H": 1.736,
+   "headFrac": 0.14,
+   "eyeFrac": 0.122,
+   "headsTall": 7.17
+  },
+  {
+   "body": "child",
+   "who": "hero",
+   "club": "hapoel-tel-aviv",
+   "asset": "boy",
+   "H": 1.18,
+   "headFrac": 0.172,
+   "eyeFrac": 0.107,
+   "headsTall": 5.81
+  },
+  {
+   "body": "man",
+   "who": "dad",
+   "club": "hapoel-tel-aviv",
+   "asset": "look-hta-kobi",
+   "H": 1.948,
+   "headFrac": 0.131,
+   "eyeFrac": 0.12,
+   "headsTall": 7.63
+  },
+  {
+   "body": "teen",
+   "who": "mate",
+   "club": "hapoel-tel-aviv",
+   "asset": "teen",
+   "H": 1.536,
+   "headFrac": 0.145,
+   "eyeFrac": 0.119,
+   "headsTall": 6.92
+  },
+  {
+   "body": "elder",
+   "who": "kiosk",
+   "club": "hapoel-tel-aviv",
+   "asset": "father",
+   "H": 1.775,
+   "headFrac": 0.132,
+   "eyeFrac": 0.123,
+   "headsTall": 7.59
+  },
+  {
+   "body": "woman",
+   "who": "neighbour",
+   "club": "hapoel-tel-aviv",
+   "asset": "mother",
+   "H": 1.739,
+   "headFrac": 0.14,
+   "eyeFrac": 0.122,
+   "headsTall": 7.17
+  },
+  {
+   "body": "woman",
+   "who": "street",
+   "club": "hapoel-tel-aviv",
+   "asset": "mother",
+   "H": 1.783,
+   "headFrac": 0.14,
+   "eyeFrac": 0.122,
+   "headsTall": 7.17
+  }
+ ]
+}
