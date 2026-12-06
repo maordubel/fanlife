@@ -63,6 +63,8 @@ export type FlatFloor = 'terrazzo' | 'boards' | 'tiles'
  *  stand; new from 2019: the white perforated wrap and the roof truss) for Tel Aviv, a ground in the same language anywhere else */
 export type GroundLook = 'bloomfield-old' | 'bloomfield-new' | 'ground'
 export type HallLook = 'ussishkin' | null
+/** the alley of the hybrid trial (docs/life/hybrid-trial.md): Hapoel's street in the 80s and 90s; elsewhere and later, none */
+export type AlleyLook = 'hybrid' | null
 
 export type PlacesLook = {
   club: string; town: LifeTown | null; era: Era
@@ -74,6 +76,7 @@ export type PlacesLook = {
   busStop: 'canopy' | 'shelter'
   ground: GroundLook
   hall: HallLook
+  alley: AlleyLook
   /** the plates the world was modelled after, each allowed for this club */
   refs: PlaceRef[]
 }
@@ -92,6 +95,7 @@ export function placesLook(clubId: string, year: number | null | undefined): Pla
     busStop: tlv ? 'canopy' : 'shelter',
     ground: tlv ? (y >= 2019 ? 'bloomfield-new' : 'bloomfield-old') : 'ground',
     hall: clubId === HAPOEL ? 'ussishkin' : null,
+    alley: clubId === HAPOEL && (era === '80s' || era === '90s') ? 'hybrid' : null,
     refs,
   }
 }

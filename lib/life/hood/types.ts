@@ -4,7 +4,7 @@
  */
 import type {Look} from '@/lib/life/rush/level'
 
-export type PlaceId = 'home' | 'kiosk' | 'corner' | 'school' | 'pitch' | 'ground' | /** Hapoel Tel Aviv only: Ussishkin (places/hall.ts) */ 'hall'
+export type PlaceId = 'home' | 'kiosk' | 'corner' | 'school' | 'pitch' | 'ground' | /** Hapoel Tel Aviv only: Ussishkin (places/hall.ts) */ 'hall' | /** Hapoel Tel Aviv, the 80s and 90s: the alley, the hybrid trial (places/alley.ts) */ 'alley'
 export type PersonId = 'dad' | 'mate' | 'kiosk' | 'neighbour'
 /** a job's id: the M1 job, or a story mission's id (`lib/life/hood/story`) */
 export type JobId = string
@@ -33,6 +33,8 @@ export type HoodMeta = {
   yardKids?: import('@/lib/life/rush/level').Stander[]
   /** Hapoel Tel Aviv only: the hall on the third side street, open through its doors (`places/hall.ts`, after THE WORKER's Ussishkin) */
   hall?: import('./places/hall').HallPlan
+  /** Hapoel Tel Aviv in the 80s and 90s: the alley's courtyard at the west end of the first side street, the hybrid trial (`places/alley.ts`, `docs/life/hybrid-trial.md`) */
+  alley?: import('./places/alley').AlleyPlan
   /** the inside of the ground, beyond the gate (`places/stand.ts`): absent, the gate is a wall */
   stand?: import('./places/stand').StandPlan
   /** fixtures the renderer builds, so the level and the picture agree */

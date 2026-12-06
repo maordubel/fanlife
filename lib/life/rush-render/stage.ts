@@ -26,6 +26,8 @@ import {dressHome} from './look/home'
 import {dressSchool, type SchoolCut} from './look/school'
 import {dressCourt} from './look/court'
 import {dressPlaces, type Places} from './look/places'
+import {dressAlley, type AlleyDress} from './look/alley'
+import {inAlley, alleyLens} from '@/lib/life/hood/places/alley'
 import {placesLook} from '@/lib/life/hood/places/worker'
 import {eraGrade} from '@/lib/life/hood/era'
 import {hallLens, inHall} from '@/lib/life/hood/places/hall'
@@ -134,7 +136,7 @@ function canvasTex(w: number, h: number, draw: (g: CanvasRenderingContext2D, w: 
   return t
 }
 /** the ground that belongs to a place (the school, the court): no row of houses is built across it */
-const lotsOf = (level: Level): {x0: number; x1: number; z0: number; z1: number}[] => [...(level.hood?.yard ? [level.hood.yard.lot] : []), ...(level.hood?.court ? [level.hood.court.lot] : []), ...(level.hood?.hall ? [level.hood.hall.lot] : [])]
+const lotsOf = (level: Level): {x0: number; x1: number; z0: number; z1: number}[] => [...(level.hood?.yard ? [level.hood.yard.lot] : []), ...(level.hood?.court ? [level.hood.court.lot] : []), ...(level.hood?.hall ? [level.hood.hall.lot] : []), ...(level.hood?.alley ? [level.hood.alley.lot] : [])]
 function seeded(seed: number) { let s = (seed >>> 0) % 2147483647 || 1984; return () => (s = (s * 16807) % 2147483647) / 2147483647 }
 
 /* ───────────── the stage ───────────── */
@@ -405,8 +407,11 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     const blocks: {x: number; z: number; w: number; h: number; c: string}[] = [], wins: {x: number; y: number; z: number; lit: boolean; warm: boolean; face: number}[] = []
     const fronts: {x: number; z: number; face: number}[] = []
     for (const cz of level.crossings) {
+      // the alley's courtyard (look/alley.ts) closes the west end of its side street: the pavements stop where it opens
+      const alleyHere = level.hood?.alley && Math.abs(level.hood.alley.z0 - cz) < 0.5 ? -level.hood.alley.lot.x1 : null
       for (const side of [-1, 1]) for (const zz of [cz + 5.6, cz - 5.6]) {
-        const pv = new THREE.Mesh(box, tileM); pv.scale.set(far - w, 0.16, 3.2); pv.position.set(side * (w + (far - w) / 2), 0.08, zz); pv.receiveShadow = true; scene.add(pv)
+        const end = side < 0 && alleyHere !== null ? alleyHere : far
+        const pv = new THREE.Mesh(box, tileM); pv.scale.set(end - w, 0.16, 3.2); pv.position.set(side * (w + (end - w) / 2), 0.08, zz); pv.receiveShadow = true; scene.add(pv)
       }
       for (const side of [-1, 1]) for (const row of [1, -1]) {
         const zz = cz + row * 12, face = row > 0 ? Math.PI : 0, fz = cz + row * 7.02
@@ -427,13 +432,14 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
       }
       // where the walk ends: a barrier across each pavement, lit
       for (const side of [-1, 1]) for (const zz of [cz + 5.6, cz - 5.6]) {
+        if (side < 0 && level.hood?.alley && Math.abs(level.hood.alley.z0 - cz) < 0.5) continue
         const b = new THREE.Mesh(box, keep(std('#f3efe6', {emissive: C('#f3efe6'), emissiveIntensity: night ? 0.35 : 0.05}))); b.scale.set(0.12, 1.0, 3); b.position.set(side * (level.side + 0.8), 0.6, zz); scene.add(b)
         const s2 = new THREE.Mesh(box, keep(std('#2b2f3a'))); s2.scale.set(0.14, 0.18, 3.02); s2.position.set(side * (level.side + 0.8), 0.75, zz); scene.add(s2)
       }
     }
     // lamps down every side street, a warm pool under each: the way in is lit
     const lamps: [number, number][] = []
-    for (const cz of level.crossings) for (const side of [-1, 1]) for (let x = w + 9; x < level.side + 2; x += 13) lamps.push([side * x, cz + (Math.round(x / 13) % 2 ? 6.6 : -6.6)])
+    for (const cz of level.crossings) for (const side of [-1, 1]) for (let x = w + 9; x < level.side + 2; x += 13) if (!(side < 0 && level.hood?.alley && Math.abs(level.hood.alley.z0 - cz) < 0.5 && x > -level.hood.alley.lot.x1 - 1)) lamps.push([side * x, cz + (Math.round(x / 13) % 2 ? 6.6 : -6.6)])
     const poles = new THREE.InstancedMesh(keep(new THREE.CylinderGeometry(0.06, 0.09, 5.4, 8)), keep(std('#22252c')), lamps.length)
     const heads = new THREE.InstancedMesh(keep(new THREE.SphereGeometry(0.22, 10, 8)), keep(new THREE.MeshBasicMaterial({color: C('#ffd9b8').multiplyScalar(night ? 3.2 : 1), toneMapped: false})), lamps.length)
     const pools = new THREE.InstancedMesh(keep(new THREE.PlaneGeometry(1, 1)), keep(new THREE.MeshBasicMaterial({map: glowTex, color: C('#ff9c5c').multiplyScalar(night ? 0.9 : 0), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending})), lamps.length)
@@ -750,6 +756,10 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   // THE WORKER's places in 3D (look/places.ts): the ground's street front, Tel Aviv's bus canopy, Hapoel's hall
   let placesDress: Places | null = null
   if (level.hood) { try { placesDress = dressPlaces({scene, level, skin, look: placesLook(spec.skin, level.hood.year), lite, night, keep, banned: h => bannedColour(h, skin), rnd: seeded(spec.seed ^ 7368787), floor: m => ground('boards', m)}) } catch { placesDress = null } }
+  // the alley's courtyard, the hybrid trial (look/alley.ts, docs/life/hybrid-trial.md): the picture's far ground on proxies, its near ground in 3D
+  let alleyDress: AlleyDress | null = null
+  if (level.hood?.alley) { try { alleyDress = dressAlley({scene, plan: level.hood.alley, lite, keep, ground: m => m}) } catch { alleyDress = null } }
+  if (typeof window !== 'undefined') Object.assign(window, {__hoodHybrid: () => ({...(alleyDress?.probe() ?? {ready: false}), cam: [cam.position.x, cam.position.y, cam.position.z]})})
   // QA probes (no effect on play): every era tag in the built scene with its count, and how the places were built
   if (level.hood && typeof window !== 'undefined') Object.assign(window, {
     __hoodEra: () => { const n: Record<string, number> = {}; scene.traverse(o => { const e = o.userData.era; for (const id of typeof e === 'string' ? [e] : Array.isArray(e) ? e as string[] : []) n[id] = (n[id] ?? 0) + 1 }); return {year: level.hood?.year ?? null, tags: n} },
@@ -1610,6 +1620,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
       if (yardNow) { const q = yardLens(yardNow, camPos.x, camPos.z); camPos.x = q.x; camPos.z = q.z }
       else if (level.hood?.court && inCourt(level.hood.court, sim.x, sim.z)) { const q = courtLens(level.hood.court, camPos.x, camPos.z); camPos.x = q.x; camPos.z = q.z }
       else if (level.hood?.hall && inHall(level.hood.hall, sim.x, sim.z)) { const q = hallLens(level.hood.hall, camPos.x, camPos.z); camPos.x = q.x; camPos.z = q.z }
+      else if (level.hood?.alley && inAlley(level.hood.alley, sim.x, sim.z)) { const q = alleyLens(level.hood.alley, camPos.x, camPos.z); camPos.x = q.x; camPos.z = q.z }
       else if (dusk && !level.crossings.some(c => Math.abs(camPos.z - c) < 8)) camPos.x = THREE.MathUtils.clamp(camPos.x, -(level.walk - 0.8), level.walk - 0.8)
       // a lamp post is never between the lens and the boy: if one stands on that line (they are every 16 m along the
       // kerb, look/dusk.ts), the lens slides round it toward the open road, eased so it is a drift and not a jump
