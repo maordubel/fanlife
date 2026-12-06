@@ -13,11 +13,11 @@ import css from './hood.module.css'
 
 type W = (k: string, extra?: Record<string, string>) => string
 
-export function ActCard({w, act, seed, mode, cue, onDone}: {w: W; act: ActId; seed: number; mode?: 'pass' | 'shoot'; cue: (name: string) => void; onDone: (r: ActResult) => void}) {
+export function ActCard({w, act, seed, mode, onDone}: {w: W; act: ActId; seed: number; mode?: 'pass' | 'shoot'; onDone: (r: ActResult) => void}) {
   const cv = useRef<HTMLCanvasElement>(null), box = useRef<HTMLElement>(null)
   const st = useRef<ActState>(newAct(act, {seed, mode})), idle = useRef(0)
   const [, setTick] = useState(0), [hint, setHint] = useState(false)
-  const feel = (evs: ActCue[]) => { if (evs.length) { idle.current = 0; setHint(false); actSound(cue, evs) } }
+  const feel = (evs: ActCue[]) => { if (evs.length) { idle.current = 0; setHint(false); actSound(evs) } }
 
   useEffect(() => {
     let raf = 0, prev = performance.now()

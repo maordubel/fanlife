@@ -1,7 +1,10 @@
 /**
- * LIFE, universal — sound. Synthesised, never a file: nothing to license, nothing to load.
+ * LIFE, universal — sound: the game's recordings (public/life/sfx) with a synthesised fallback, and the owner's score
+ * (public/life/music) on its own bus beneath them.
  * Woken by the first gesture, silent until then, and off the moment the supporter says so.
  */
+import {left, resumeAt, type MusicMemory, type MusicTrack} from '@/lib/life/hood/music'
+
 const KEY = 'fan-life:life:sound'
 /** the chirp-made cues and the level each plays at (files are peak-normalised, like the recordings) */
 const CHIRP: Record<string, number> = {
@@ -10,8 +13,18 @@ const CHIRP: Record<string, number> = {
   clang: 0.55, pickup: 0.42, objective: 0.45, caught: 0.5, spray: 0.4,
 }
 
+
+type Deck = {el: HTMLAudioElement; gain: GainNode | null; track: MusicTrack | null; stopAt: number}
+
 export class LifeSound {
   private ctx: AudioContext | null = null
+  /** every cue and loop goes through the effects bus; the score has its own bus beneath it (music.ts) */
+  private sfxBus: GainNode | null = null
+  private musicBus: GainNode | null = null
+  private bus(c: AudioContext): AudioNode {
+    if (!this.sfxBus) { this.sfxBus = c.createGain(); this.sfxBus.gain.value = 1; this.sfxBus.connect(c.destination) }
+    return this.sfxBus
+  }
   private noise: AudioBuffer | null = null
   on = true
 
@@ -22,6 +35,7 @@ export class LifeSound {
   set(on: boolean) {
     this.on = on
     try { window.localStorage.setItem(KEY, on ? 'on' : 'off') } catch { /* not remembered, still obeyed */ }
+    if (!on) this.decks.forEach(d => d.el.pause())
     if (!on && this.ctx) void this.ctx.suspend()
     if (on && this.ctx) void this.ctx.resume()
   }
@@ -53,7 +67,7 @@ export class LifeSound {
     g.gain.setValueAtTime(0.0001, t)
     g.gain.exponentialRampToValueAtTime(gain, t + 0.012)
     g.gain.exponentialRampToValueAtTime(0.0001, t + len)
-    o.connect(g).connect(c.destination)
+    o.connect(g).connect(this.bus(c))
     o.start(t)
     o.stop(t + len + 0.05)
   }
@@ -71,7 +85,7 @@ export class LifeSound {
     g.gain.setValueAtTime(0.0001, t)
     g.gain.exponentialRampToValueAtTime(gain, t + Math.min(0.25, len / 3))
     g.gain.exponentialRampToValueAtTime(0.0001, t + len)
-    s.connect(f).connect(g).connect(c.destination)
+    s.connect(f).connect(g).connect(this.bus(c))
     s.start(t)
     s.stop(t + len + 0.05)
   }
@@ -97,7 +111,7 @@ export class LifeSound {
     if (!c || !this.on || !b) return false
     const s = c.createBufferSource(), g = c.createGain()
     s.buffer = b; s.playbackRate.value = rate; g.gain.value = gain
-    s.connect(g).connect(c.destination)
+    s.connect(g).connect(this.bus(c))
     s.start(c.currentTime + delay)
     return true
   }
@@ -134,6 +148,15 @@ export class LifeSound {
       case 'year': return this.sample('year-turn', 0.5)
       case 'swell': return this.sample('crowd-swell', 0.45)
       case 'schoolbell': return this.sample('bell-school', 0.4)
+      // the cues the story's indicators call (lib/life/hood/sfx.ts)
+      case 'sticker': return this.sample('stamp', 0.45, 1.35 * jit)
+      case 'album': return this.sample('page', 0.5, 0.86 * jit)
+      case 'static': return this.sample('radio-open', 0.42)
+      case 'groan': return this.sample('crowd-groan', 0.45)
+      case 'hush': return this.sample('crowd-hush', 0.4)
+      case 'gauge-up': return this.sample('gauge-up', 0.4)
+      case 'gauge-down': return this.sample('gauge-down', 0.4)
+      case 'stamp': return this.sample('stamp', 0.5)
       default: {
         // Season One and RUSH cues synthesised with chirp (scripts/life/audio/life-cues.cx.js): one file each, named as the cue
         const g = CHIRP[cue]
@@ -160,7 +183,7 @@ export class LifeSound {
     if (!b) { window.setTimeout(() => { if (this.ambWant === name && !this.amb) this.ambience(name, level) }, 900); return }
     const src = c.createBufferSource(), g = c.createGain()
     src.buffer = b; src.loop = true; g.gain.value = 0.0001
-    src.connect(g).connect(c.destination); src.start()
+    src.connect(g).connect(this.bus(c)); src.start()
     g.gain.setTargetAtTime(level, c.currentTime, 0.9)
     this.amb = {name, gain: g, src}
   }
@@ -188,7 +211,7 @@ export class LifeSound {
     if (!b) { window.setTimeout(() => { if (this.loopWant.get(id) === name && !this.loops.has(id)) this.loop(id, name, level) }, 900); return }
     const src = c.createBufferSource(), g = c.createGain()
     src.buffer = b; src.loop = true; g.gain.value = 0.0001
-    src.connect(g).connect(c.destination); src.start()
+    src.connect(g).connect(this.bus(c)); src.start()
     g.gain.setTargetAtTime(Math.max(0.0001, level), c.currentTime, 1.1)
     this.loops.set(id, {name, gain: g, src})
   }
@@ -225,12 +248,77 @@ export class LifeSound {
       s.buffer = this.noise; s.loop = true
       f.type = 'bandpass'; f.frequency.value = 420; f.Q.value = 0.5
       g.gain.value = 0.0001
-      s.connect(f).connect(g).connect(c.destination)
+      s.connect(f).connect(g).connect(this.bus(c))
       s.start()
       this.bedGain = g
     }
     this.bedGain.gain.setTargetAtTime(Math.max(0.0001, Math.min(1, level) * 0.05), c.currentTime, 1.4)
   }
 
-  close() { try { void this.ctx?.close() } catch { /* already gone */ } this.ctx = null; this.bedGain = null; this.amb = null; this.loops.clear(); this.loopWant.clear(); this.bufs.clear() }
+  /* ---------- the score (the owner's own music, public/life/music; music.ts chooses, this plays) ---------- */
+  private decks: Deck[] = []
+  private live: Deck | null = null
+  private mem: MusicMemory = {}
+  private missing = new Set<string>()
+  private musicExt(): 'webm' | 'm4a' {
+    try { return document.createElement('audio').canPlayType('audio/webm; codecs="opus"') ? 'webm' : 'm4a' } catch { return 'm4a' }
+  }
+  private deck(): Deck | null {
+    const c = this.ctx
+    if (!c) return null
+    const free = this.decks.find(d => d !== this.live && d.stopAt === 0 && d.el.paused) ?? (this.decks.length < 2 ? null : this.decks.find(d => d !== this.live) ?? null)
+    if (free) return free
+    // streamed, never decoded whole: a media element through the music bus (falls back to the element's own volume)
+    const el = new Audio(); el.loop = true; el.preload = 'none'; el.crossOrigin = 'anonymous'
+    let gain: GainNode | null = null
+    try {
+      if (!this.musicBus) { this.musicBus = c.createGain(); this.musicBus.gain.value = 1; this.musicBus.connect(c.destination) }
+      const src = c.createMediaElementSource(el); gain = c.createGain(); gain.gain.value = 0.0001; src.connect(gain).connect(this.musicBus)
+    } catch { el.volume = 0 }
+    const d: Deck = {el, gain, track: null, stopAt: 0}
+    el.addEventListener('error', () => { if (d.track) this.missing.add(d.track) })
+    this.decks.push(d)
+    return d
+  }
+  private ramp(d: Deck, level: number, fade: number) {
+    const c = this.ctx
+    if (d.gain && c) { d.gain.gain.cancelScheduledValues(c.currentTime); d.gain.gain.setTargetAtTime(Math.max(0.0001, level), c.currentTime, Math.max(0.05, fade / 3)) }
+    else d.el.volume = Math.max(0, Math.min(1, level))
+  }
+  private retire(d: Deck, fade: number) {
+    if (d.track) this.mem = left(this.mem, d.track, performance.now() / 1000, d.el.currentTime || 0)
+    this.ramp(d, 0, fade)
+    const at = d.stopAt = performance.now() + fade * 1000 + 200
+    window.setTimeout(() => { if (d.stopAt === at) { d.el.pause(); d.stopAt = 0 } }, fade * 1000 + 220)
+  }
+  /** The score: the director's track at its level, crossfaded in `fade` seconds. Null fades it out. Never waits on a file. */
+  music(track: MusicTrack | null, level: number, fade: number) {
+    const c = this.ctx
+    if (!c || !this.on) return
+    if (track && this.missing.has(track)) track = null
+    const cur = this.live
+    if (cur && cur.track === track) {
+      if (level <= 0.001) { if (!cur.el.paused && cur.stopAt === 0) { this.ramp(cur, 0, fade); const at = cur.stopAt = performance.now() + fade * 1000 + 200; window.setTimeout(() => { if (cur.stopAt === at) { cur.el.pause(); cur.stopAt = 0 } }, fade * 1000 + 220) } return }
+      cur.stopAt = 0
+      if (cur.el.paused) void cur.el.play().catch(() => { /* refused: tried again on the next call */ })
+      this.ramp(cur, level, fade); return
+    }
+    if (cur) { this.live = null; this.retire(cur, fade) }
+    if (!track || level <= 0.001) return
+    const d = this.deck()
+    if (!d) return
+    d.stopAt = 0
+    if (d.track !== track) { d.track = track; d.el.preload = 'auto'; d.el.src = `/life/music/${track}.${this.musicExt()}` }
+    const pos = resumeAt(this.mem, track, performance.now() / 1000)
+    const start = () => { try { if (pos > 0 && Math.abs(d.el.currentTime - pos) > 0.5) d.el.currentTime = pos } catch { /* not seekable yet */ } }
+    if (d.el.readyState >= 1) start(); else d.el.addEventListener('loadedmetadata', start, {once: true})
+    if (!d.gain) d.el.volume = 0
+    void d.el.play().catch(() => { /* refused until a gesture: the next call tries again */ })
+    this.live = d
+    this.ramp(d, level, fade)
+  }
+  /** the music's own volume (settings): applied on the bus at once */
+  musicVolume(v: number) { const c = this.ctx; if (this.musicBus && c) this.musicBus.gain.setTargetAtTime(Math.max(0.0001, v), c.currentTime, 0.1) }
+
+  close() { this.decks.forEach(d => { try { d.el.pause(); d.el.removeAttribute('src'); d.el.load() } catch { /* gone */ } }); this.decks = []; this.live = null; this.sfxBus = null; this.musicBus = null; try { void this.ctx?.close() } catch { /* already gone */ } this.ctx = null; this.bedGain = null; this.amb = null; this.loops.clear(); this.loopWant.clear(); this.bufs.clear() }
 }

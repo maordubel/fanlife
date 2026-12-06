@@ -78,6 +78,9 @@
 .lgBoot { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: 18px; background: var(--lg-navy); z-index: 9; transition: opacity .6s; }
 .lgBoot img { inline-size: min(60vw, 260px); block-size: auto; animation: lgFade .8s both; }
 .lgBoot p { display: flex; align-items: center; gap: 10px; font-family: var(--lg-head); letter-spacing: .2em; font-size: .75rem; text-transform: uppercase; color: var(--lg-cream-dim); animation: lgBlink 1.4s infinite; }
+.lgBootBar { inline-size: min(56vw, 240px); block-size: 3px; border-radius: 2px; background: color-mix(in srgb, var(--lg-cream-dim) 25%, transparent); overflow: hidden; }
+.lgBootBar i { display: block; block-size: 100%; inline-size: 100%; background: var(--lg-cream); transform-origin: left center; transition: transform .25s ease-out; }
+:global([dir="rtl"]) .lgBootBar i { transform-origin: right center; }
 
 /* ───── title ───── */
 .lgTitle { justify-content: flex-end; gap: 0; padding-block-start: calc(70px + var(--lg-safe-t)); }
@@ -1001,6 +1004,14 @@
 .lgEndBtn:focus-visible { outline: 2px solid var(--lg-cream); outline-offset: 2px; }
 .lgEndPic { display: block; inline-size: 100%; block-size: auto; max-block-size: 52vh; object-fit: contain; border-radius: 6px; }
 @media (min-width: 900px) { .lgEndBody { max-inline-size: 1040px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 40px; min-block-size: calc(100vh - 80px); } .lgEndPic { max-block-size: 80vh; } }
+
+/* ───── one step to an account (CloudCard): the life follows him to every device ───── */
+.lgCloudWrap { position: absolute; inset: 0; z-index: 12; display: grid; place-items: end center; padding: 14px 14px calc(14px + var(--lg-safe-b, 0px)); background: color-mix(in srgb, var(--lg-navy) 72%, transparent); }
+.lgCloud { max-block-size: 88dvh; overflow-y: auto; }
+.lgCloud :global(.wk-btn) { min-block-size: 48px; }
+@media (min-width: 900px) { .lgCloudWrap { place-items: center; } }
+.lgCloudBtn { min-block-size: 44px; display: inline-flex; align-items: center; gap: 8px; padding-inline: 14px; border-radius: 999px; border: 1px solid var(--lg-line); background: transparent; color: var(--lg-cream-dim); font: inherit; font-size: .8125rem; letter-spacing: .06em; cursor: pointer; }
+.lgCloudBtn[data-on="true"] { color: var(--lg-cream); border-color: transparent; cursor: default; }
 
 /* ───────── MISSED IT (lib/life/hood/story/miss.ts): the moment's line, two buttons of equal size ───────── */
 .lgMiss { justify-content: center; gap: 18px; background: color-mix(in srgb, var(--life-scene-black) 72%, transparent); }

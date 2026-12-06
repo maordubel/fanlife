@@ -7,7 +7,8 @@ import {readFileSync} from 'node:fs'
 import {describe, expect, it} from 'vitest'
 import {ACTS} from '@/lib/life/hood/story/script'
 import {ECHO, KICK, RADIO, actDone, actInput, actResult, actStep, actTap, actWords, actEffects, beatOff, DRAWER, newAct, radioSignal, type ActState, type Pt} from '@/lib/life/hood/acts/acts'
-import {ACT_SAMPLE} from '@/lib/life/hood/acts/cue'
+import {ACT_BUZZ} from '@/lib/life/hood/acts/cue'
+import {SFX} from '@/lib/life/hood/sfx'
 import {STORY_WORDS} from '@/lib/life/hood/story/words'
 import {AFTER} from '@/lib/life/hood/story/remember'
 
@@ -115,7 +116,8 @@ describe('the acts', () => {
       const w = actWords(s); expect(w.goal in STORY_WORDS, w.goal).toBe(true); expect(w.hint in STORY_WORDS, w.hint).toBe(true)
     }
     for (const k of ['story.act.packet-open.goal.sort', 'story.act.packet-open.hint.sort', 'story.act.terrace-echo.goal.answer', 'story.act.terrace-echo.goal.rest', 'story.act.radio-dial.hint.mum', 'story.act.first-touch.goal.shoot', 'story.act.done', 'story.act.carry-on', 'story.act.leave']) expect(k in STORY_WORDS, k).toBe(true)
-    for (const v of Object.values(ACT_SAMPLE)) expect(v.length).toBeGreaterThan(0)
+    // every act sound is one of the game's named sounds (the type holds it; this holds the buzzing ones too)
+    for (const k of Object.keys(ACT_BUZZ)) expect(k in SFX, k).toBe(true)
     const src = readFileSync('components/clubs/life/hood/ActCard.tsx', 'utf8')
     expect(src).not.toMatch(/#[0-9a-f]{3,8}\b/i); expect(src).not.toMatch(/rgba?\(/)
     // what an act leaves is said on the card after it
