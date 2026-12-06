@@ -1046,8 +1046,9 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
         float beat=pow(max(0.,sin(uTime*7.5)),6.)*uHeart;
         // the vignette: a real lens falls off at the corners; a close-up tightens it
         c*=mix(1.,smoothstep(1.12-uClose*.2,.3-beat*.15,r),.7+uHeart*.18+uClose*.1); c=mix(c,c*uTint*1.5,beat*.25*smoothstep(.3,.9,r));
-        // grain, finer in the light
-        c+=(h(dot(vUv,vec2(12.9898,78.233))+fract(uTime*7.))-.5)*mix(.035,.012,smoothstep(.0,.6,l));
+        // grain, finer in the light. It scales the light (film's grain lives in the exposure): added in linear light, a
+        // fixed .035 lifted a black to sRGB .2 and read as a broken material, black walls in coloured speckle (hybrid round)
+        c*=1.+(h(dot(vUv,vec2(12.9898,78.233))+fract(uTime*7.))-.5)*mix(.07,.03,smoothstep(.0,.6,l));
         c+=uFlash*vec3(.85,.9,1.); gl_FragColor=vec4(c,1.); }`,
   })
   composer.addPass(grade)
