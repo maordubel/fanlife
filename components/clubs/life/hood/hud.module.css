@@ -69,7 +69,7 @@
 .mastTop span { overflow: hidden; text-overflow: ellipsis; min-inline-size: 0; }
 .mastTop::after { content: ''; flex: 1; block-size: 1px; background: var(--rule); min-inline-size: var(--s-3); }
 .mastDot { inline-size: 6px; block-size: 6px; border-radius: 50%; background: var(--lg-accent); flex: none; }
-.job { display: grid; gap: 2px; text-align: start; padding: 0; margin: 0; border: 0; background: none; color: inherit; min-block-size: 44px; align-content: center; border-radius: 8px; transition: transform var(--m-fast) var(--e-out); }
+.job { display: grid; gap: 2px; text-align: start; padding: 0; margin: 0; border: 0; background: none; color: inherit; min-block-size: 48px; align-content: center; border-radius: 8px; transition: transform var(--m-fast) var(--e-out); }
 button.job:active { transform: scale(.98); }
 .job b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-family: var(--lg-head); font-weight: 400; font-size: var(--t-lg); line-height: 1.04; text-transform: uppercase; letter-spacing: .02em; }
 .job[data-free='true'] b { font-size: var(--t-md); }
@@ -106,13 +106,13 @@ button.job:active { transform: scale(.98); }
 .meter[data-low='true'] > i > u { background: var(--deny); }
 .meter[data-low='true'] { color: var(--ink); }
 .meter b { font-weight: 600; color: var(--ink); min-inline-size: 2ch; text-align: end; }
-.things { display: flex; flex-wrap: wrap; gap: var(--s-1); }
-.thing { display: inline-flex; align-items: center; gap: 6px; min-block-size: 32px; padding-inline: 10px; border-radius: var(--r-chip); border: 1px solid var(--rule); background: color-mix(in srgb, var(--lg-navy) 40%, transparent); font-size: var(--t-xs); letter-spacing: .04em; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.things { display: flex; flex-wrap: wrap; gap: var(--tap-gap); }
+.thing { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-block-size: 32px; min-inline-size: 48px; padding-inline: 10px; border-radius: var(--r-chip); border: 1px solid var(--rule); background: color-mix(in srgb, var(--lg-navy) 40%, transparent); font-size: var(--t-xs); letter-spacing: .04em; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .thing svg { inline-size: 15px; block-size: 15px; flex: none; }
 .thing b { font-weight: 700; }
 /* a thing that opens something is a real target: 48px tall with its hit area, 32px to the eye */
 button.thing { position: relative; cursor: pointer; transition: transform var(--m-fast) var(--e-out), border-color var(--m-base), background-color var(--m-base); }
-button.thing::after { content: ''; position: absolute; inset: -8px -2px; }
+button.thing::after { content: ''; position: absolute; inset: -9px 0; }
 button.thing[data-whole='true'] { border-color: var(--lg-accent); color: var(--lg-accent); }
 
 /* ───── bottom-right: the action bar ───── */
@@ -135,7 +135,7 @@ button.thing[data-whole='true'] { border-color: var(--lg-accent); color: var(--l
 .act > .gauge { position: absolute; inset: 0; border-radius: 50%; pointer-events: none; background: conic-gradient(var(--ringc) calc(var(--gauge, 1) * 360deg), color-mix(in srgb, var(--lg-cream) 14%, transparent) 0); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), var(--life-scene-black) calc(100% - 3px)); mask: radial-gradient(farthest-side, transparent calc(100% - 4px), var(--life-scene-black) calc(100% - 3px)); transition: background-color var(--m-base); }
 .act:not([data-id='sprint']) > .gauge { background: none; border: 2px solid var(--rule); -webkit-mask: none; mask: none; }
 .act[data-id='talk'][data-state='ready'] > .gauge, .act[data-state='on'] > .gauge { border-color: transparent; }
-.act > .veil { position: absolute; inset: 4px; border-radius: 50%; pointer-events: none; background: conic-gradient(color-mix(in srgb, var(--lg-navy) 78%, transparent) var(--ring, 0deg), transparent 0); opacity: 0; transition: opacity var(--m-base); }
+.act > .veil { position: absolute; inset: 4px; border-radius: 50%; pointer-events: none; background: conic-gradient(color-mix(in srgb, var(--lg-cream) 34%, transparent) var(--ring, 0deg), var(--lg-cream) var(--ring, 0deg) calc(var(--ring, 0deg) + 3deg), transparent 0); opacity: 0; transition: opacity var(--m-base); }
 .act > kbd { position: absolute; inset-block-start: -4px; inset-inline-end: -4px; z-index: 2; min-inline-size: 22px; block-size: 22px; padding-inline: 5px; display: grid; place-items: center; border-radius: 6px; background: var(--lg-cream); color: var(--lg-navy); font-family: var(--lg-head); font-size: .75rem; letter-spacing: 0; box-shadow: 0 2px 0 color-mix(in srgb, var(--lg-navy) 60%, transparent); }
 .act > .badge { position: absolute; inset-block-end: -2px; inset-inline-end: -2px; z-index: 2; inline-size: 20px; block-size: 20px; border-radius: 50%; display: none; place-items: center; background: var(--lg-navy); border: 1px solid var(--rule); }
 .act > .badge svg { inline-size: 12px; block-size: 12px; }
@@ -150,7 +150,7 @@ button.thing[data-whole='true'] { border-color: var(--lg-accent); color: var(--l
 .act[data-state='on'] { background: var(--lg-accent); color: var(--lg-on-accent); text-shadow: none; }
 .act[data-state='on']::before { border-color: color-mix(in srgb, var(--lg-on-accent) 40%, transparent); }
 .act[data-state='cooling'] > .veil { opacity: 1; }
-.act[data-state='cooling'] { color: var(--ink-dim); }
+.act[data-state='cooling'] { color: color-mix(in srgb, var(--lg-cream) 60%, transparent); --ringc: color-mix(in srgb, var(--lg-cream) 40%, transparent); }
 .act[data-state='locked'] { color: color-mix(in srgb, var(--lg-cream) 55%, transparent); background: color-mix(in srgb, var(--lg-navy) calc(var(--lg-scrim, 72%) - 12%), transparent); }
 .act[data-state='locked']::before { border-style: dotted; border-color: color-mix(in srgb, var(--lg-cream) 18%, transparent); }
 .act[data-state='locked'] > .badge { display: grid; }
