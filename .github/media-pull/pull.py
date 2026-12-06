@@ -6,6 +6,12 @@ def get(params):
     q=API+'?'+urllib.parse.urlencode({**params,'format':'json'})
     return json.load(urllib.request.urlopen(urllib.request.Request(q,headers={'User-Agent':UA}),timeout=60))
 req=json.load(open(sys.argv[1])); out=Path(sys.argv[2]); out.mkdir(parents=True,exist_ok=True); credits=[]
+drive=req.pop('_drive',[])
+if drive:
+    sys.path.insert(0,'scripts/football-stories/matchday'); import drive_fetch as d
+    for f in drive:
+        try: print(f['name'], d.download(f['id'], out/'drive'/f['name']))
+        except Exception as e: print('drive fail',f['name'],e)
 for slot,qs in req.items():
     n=0
     for query in qs:
