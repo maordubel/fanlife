@@ -1106,3 +1106,6 @@
 .lgStamp span { display: inline-block; padding: 6px 14px 4px; border-width: 3px; border-style: double; font-size: 1.375rem; letter-spacing: .12em; background: color-mix(in srgb, var(--lg-navy) 70%, transparent); }
 @media (prefers-reduced-motion: reduce) { .lgBtn[disabled]:active { animation: none; } .lgBtn:hover, .lgBtn:active, .lgChoice:hover, .lgChoice:active, .lgIconBtn:hover, .lgChip:hover, .lgSlot:hover { transform: none; } }
 .lgRoot[data-reduced='true'] .lgBtn:hover, .lgRoot[data-reduced='true'] .lgBtn:active, .lgRoot[data-reduced='true'] .lgChoice:hover, .lgRoot[data-reduced='true'] .lgChoice:active { transform: none; }
+/* #756's loading bar in the HUD's language: a knitted scarf filling in the club's two colours, the accent at its edge */
+.lgBootBar { inline-size: min(64vw, 280px); block-size: 8px; border-radius: 4px; background: color-mix(in srgb, var(--lg-cream) 12%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lg-cream) 18%, transparent); }
+.lgBootBar i { border-radius: inherit; background: repeating-linear-gradient(90deg, var(--club-primary, var(--lg-accent)) 0 10px, var(--lg-accent-2, var(--lg-cream)) 10px 20px); box-shadow: inset -3px 0 0 var(--lg-accent); }
