@@ -1,0 +1,20 @@
+name: Media pull (Commons)
+# Runs only on a media-pull/* branch: fetches freely licensed Commons pictures listed in .github/media-pull/request.json
+# with their credits, and commits them to media-pull-out/<branch>. The branches are deleted after use.
+on:
+  push:
+    branches: ['media-pull/**']
+permissions:
+  contents: write
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/media-pull/pull.py .github/media-pull/request.json "$RUNNER_TEMP/out"
+      - run: |
+          cd "$RUNNER_TEMP/out" && git init -q && git checkout -q -b "media-pull-out/${GITHUB_REF_NAME#media-pull/}"
+          git config user.name fanlife-pull && git config user.email actions@users.noreply.github.com
+          git add -A && git commit -qm "media pull ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD
