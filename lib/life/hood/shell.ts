@@ -14,7 +14,7 @@ import {bannedColour} from '@/lib/life/rush-render/colour'
 import type {VoxelSkin} from '@/lib/life/universal/skin'
 
 /** `story`: the story's own cards over the street (a chapter's title card, the watch card, the aftermath), one after another */
-export type Screen = 'boot' | 'title' | 'name' | 'intro' | 'playing' | 'pause' | 'map' | 'bag' | 'dialogue' | 'cutscene' | 'jobdone' | 'settings' | 'help' | 'story' | /** a film moment in the street (film.ts) */ 'film' | /** what a life kept (cupboard.ts) */ 'cupboard' | /** the kiosk's slip (slip.ts) */ 'slip' | /** the sticker album, a page to a season (album.ts) */ 'album' | /** the notebook: heard about, promised, my places (notebook.ts) */ 'notebook'
+export type Screen = 'boot' | 'title' | 'name' | 'intro' | 'playing' | 'pause' | 'map' | 'bag' | 'dialogue' | 'cutscene' | 'jobdone' | 'settings' | 'help' | 'story' | /** a film moment in the street (film.ts) */ 'film' | /** what a life kept (cupboard.ts) */ 'cupboard' | /** the kiosk's slip (slip.ts) */ 'slip' | /** the sticker album, a page to a season (album.ts) */ 'album' | /** the notebook: heard about, promised, my places (notebook.ts) */ 'notebook' | /** a mission missed: Try again or Carry on (story/miss.ts) */ 'missed' | /** the wall: a graffiti piece, played (spray.ts) */ 'spray'
 export type Shell = {screen: Screen; /** where settings / help / map / bag go back to */ back: Screen | null; hasSave: boolean; name: string}
 export type ShellEvent =
   | {t: 'booted'; hasSave: boolean; play?: boolean; name?: string}
@@ -23,6 +23,9 @@ export type ShellEvent =
   | {t: 'film'} | {t: 'filmDone'}
   | {t: 'back'} | {t: 'resume'} | {t: 'talk'} | {t: 'talkEnd'} | {t: 'jobDone'} | {t: 'cutDone'} | {t: 'cardDone'} | {t: 'quit'} | {t: 'esc'}
   | {t: 'story'} | {t: 'storyDone'}
+  /** the way slipped on a mission that can be missed: the card, until he picks one of its two buttons */
+  | {t: 'missed'} | {t: 'missedDone'}
+  | {t: 'spray'} | {t: 'sprayDone'}
 
 export const initialShell: Shell = {screen: 'boot', back: null, hasSave: false, name: ''}
 /** only here does the street simulate with the player's input */
@@ -30,7 +33,7 @@ export const simRuns = (s: Screen): boolean => s === 'playing'
 /** screens over the live street where the picture turns slowly by itself (the crane), no player in it */
 export const isCrane = (s: Screen): boolean => s === 'title' || s === 'name' || s === 'intro' || s === 'cutscene' || s === 'boot'
 /** screens that dim the picture behind a full panel */
-export const isFull = (s: Screen): boolean => s === 'pause' || s === 'map' || s === 'bag' || s === 'settings' || s === 'help' || s === 'jobdone' || s === 'story' || s === 'cupboard' || s === 'slip' || s === 'album' || s === 'notebook'
+export const isFull = (s: Screen): boolean => s === 'pause' || s === 'map' || s === 'bag' || s === 'settings' || s === 'help' || s === 'jobdone' || s === 'story' || s === 'cupboard' || s === 'slip' || s === 'album' || s === 'notebook' || s === 'missed' || s === 'spray'
 
 export const NAME_MAX = 14
 /** letters, digits, space, apostrophe and hyphen only; collapsed spaces; at most NAME_MAX */
@@ -72,11 +75,18 @@ export function reduce(s: Shell, e: ShellEvent): Shell {
     // the story's cards open over the street once a talk has closed, and always give it back
     case 'story': return at === 'playing' || at === 'dialogue' ? go(s, 'story') : s
     case 'storyDone': return at === 'story' ? go(s, 'playing') : s
+    case 'missed': return at === 'playing' || at === 'dialogue' ? go(s, 'missed') : s
+    case 'missedDone': return at === 'missed' ? go(s, 'playing') : s
+    case 'spray': return at === 'playing' ? go(s, 'spray') : s
+    case 'sprayDone': return at === 'spray' ? go(s, 'playing') : s
     case 'esc': switch (at) {
       case 'playing': return go(s, 'pause')
       case 'pause': return go(s, 'playing')
       case 'map': case 'bag': case 'cupboard': case 'slip': case 'album': case 'notebook': case 'settings': case 'help': return s.back ? go(s, s.back) : go(s, 'playing')
       case 'film': return go(s, 'playing')
+      // the card is answered by one of its two buttons, never dismissed
+      case 'missed': return s
+      case 'spray': return s
       case 'dialogue': return go(s, 'playing')
       case 'intro': return go(s, 'playing', null, {hasSave: true})
       case 'cutscene': return go(s, 'jobdone')

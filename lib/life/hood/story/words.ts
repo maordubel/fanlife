@@ -9,6 +9,7 @@
 import {ARC_WORDS} from './arc-words'
 import {FEEL_WORDS} from './feel/words'
 import {HEIST_WORDS} from './heist-words'
+import {TRACK_WORDS} from './track-words'
 import {STREET_STORY_WORDS} from '../street-people-words'
 
 const EN = {
@@ -64,7 +65,7 @@ const EN = {
   'story.m.first-noise.title': 'The First Noise',
   'story.m.first-noise.offer': '“Kick-off soon and the radio is dead. Two batteries. And {mate} still has my scarf. Go on, you’re quick.”',
   'story.m.first-noise.again': '“Batteries and the scarf. Any order you like.”', 'story.m.first-noise.done': '“Hear that? That is them coming out.”',
-  'story.m.first-noise.a.kiosk-first': 'Kiosk first, then the scarf', 'story.m.first-noise.a.scarf-first': 'Scarf first, then the kiosk', 'story.m.first-noise.a.next-door': 'Ask {neighbour}: her radio always works',
+  'story.m.first-noise.a.kiosk-first': 'Kiosk first, then the scarf', 'story.m.first-noise.a.scarf-first': 'Scarf first, then the kiosk', 'story.m.first-noise.a.next-door': 'Ask {neighbour}: that radio next door always works',
   'story.m.first-noise.c': 'The crossing is jammed with people in colours and the noise from the ground has already started.',
   'story.m.first-noise.c.run': 'Run the long way round', 'story.m.first-noise.c.ask': 'Ask {neighbour} to see you across',
   'story.m.first-noise.aftermath': 'The scarf is longer than you are. Dad winds it round you twice and turns the radio up.',
@@ -100,10 +101,10 @@ const EN = {
   'story.m.the-window.title': 'The Window',
   'story.m.the-window.offer': '“That ball came through my kitchen window. I’m not cross. I am curious who is going to put it right.”',
   'story.m.the-window.again': '“The window is still a window with a hole in it.”', 'story.m.the-window.done': '“Good as new. Better: now it has a story.”',
-  'story.m.the-window.a.own-up': 'Own up and tape it till the glass comes', 'story.m.the-window.a.work-it-off': 'Work it off: her shopping and her step', 'story.m.the-window.a.pay': 'Pay for it from your tin',
+  'story.m.the-window.a.own-up': 'Own up and tape it till the glass comes', 'story.m.the-window.a.work-it-off': 'Work it off: the shopping and the front step', 'story.m.the-window.a.pay': 'Pay for it from your tin',
   'story.m.the-window.c': '{mate} kicked it, not you. Nobody saw.',
   'story.m.the-window.c.tell-dad': 'Tell Dad how it really went', 'story.m.the-window.c.keep-quiet': 'Keep it between you and {mate}',
-  'story.m.the-window.aftermath': 'She gives the ball back at the door. Every door on the street knows your name now.',
+  'story.m.the-window.aftermath': '{neighbour} gives the ball back at the door. Every door on the street knows your name now.',
   'story.s.the-window.own-up': '“You came and said so. That is most of the job done.”', 'story.s.the-window.work': '“Two bags from the corner and my step swept. Then we are even.”', 'story.s.the-window.pay': '“Put half of that back in your tin. Half is plenty.”', 'story.s.the-window.after': '“Play at the pitch next time. And knock when there’s a match on, I like the company.”',
   /* 5 · missing-square */
   'story.m.missing-square.title': 'The Missing Square',
@@ -115,13 +116,13 @@ const EN = {
   'story.m.missing-square.aftermath': 'The album goes under the bed. Full or one short, you know every page by heart.',
   'story.s.missing-square.mate': '“Doubles out. Don’t show them the good ones first.”', 'story.s.missing-square.kiosk': '“Three packets. I don’t know what’s in them either, that’s the point.”', 'story.s.missing-square.pitch': '“First to three. Winner picks from the other one’s pile.”',
   /* 6 · her-seat */
-  'story.m.her-seat.title': 'Her Seat',
+  'story.m.her-seat.title': 'The Old Seat',
   'story.m.her-seat.offer': '“Your dad’s working today, I heard. I’m going anyway, I always go. My bag is heavier than it used to be.”',
   'story.m.her-seat.again': '“The bag’s by your door. Mind the flask.”', 'story.m.her-seat.done': '“Same seat next time. You know where it is now.”',
-  'story.m.her-seat.a.carry': 'Carry her bag and walk at her pace', 'story.m.her-seat.a.ahead': 'Run ahead and keep her place', 'story.m.her-seat.a.sandwiches': 'Bring something from the kiosk for half-time',
-  'story.m.her-seat.c': 'Somebody is already in her place, and they are bigger than both of you.',
+  'story.m.her-seat.a.carry': 'Carry the bag and walk at {neighbour}’s pace', 'story.m.her-seat.a.ahead': 'Run ahead and keep the old seat', 'story.m.her-seat.a.sandwiches': 'Bring something from the kiosk for half-time',
+  'story.m.her-seat.c': 'Somebody is already in the old seat, and they are bigger than both of you.',
   'story.m.her-seat.c.hold': 'Tell them whose place it is', 'story.m.her-seat.c.share': 'Squeeze along and make room',
-  'story.m.her-seat.aftermath': 'She tells you about her first time here. You tell Dad all of it that night, in the wrong order.',
+  'story.m.her-seat.aftermath': '{neighbour} tells you about the first time here. You tell Dad all of it that night, in the wrong order.',
   'story.s.her-seat.walk': '“Slowly. The ground isn’t going anywhere. I’ve checked, for years.”', 'story.s.her-seat.after': '“I came here with my father. He stood just there. Tell yours I said he raised you right.”',
   /* 7 · lead-the-way */
   'story.m.lead-the-way.title': 'Lead the Way',
@@ -164,11 +165,11 @@ const EN = {
   'story.m.old-photo.title': 'The Old Photo', 'story.m.old-photo.offer': '“There’s a photo on the shelf by the door. Have a look, then ask me.”', 'story.m.old-photo.again': '“On the shelf. Go on.”', 'story.m.old-photo.done': '“That was me. Younger than you are now.”',
   'story.m.old-photo.a.look': 'Go and look', 'story.m.old-photo.aftermath': 'A small boy on big shoulders, outside the same gate.', 'story.s.old-photo.dad': '“My first time. I don’t remember the match. I remember the shoulders.”',
   'story.m.lost-ball.title': 'The Lost Ball', 'story.m.lost-ball.offer': '“The ball went over. Again. It’s somewhere between here and the corner.”', 'story.m.lost-ball.again': '“No ball, no game.”', 'story.m.lost-ball.done': '“Right. You’re in goal.”',
-  'story.m.lost-ball.a.search': 'Search from the pitch to the corner', 'story.m.lost-ball.a.ask': 'Ask {neighbour}, she sees everything', 'story.m.lost-ball.aftermath': 'It was in a doorway the whole time.', 'story.s.lost-ball.neighbour': '“Behind the bins at the corner. I watched it roll.”', 'story.s.lost-ball.mate': '“Found it? You’re still in goal.”',
+  'story.m.lost-ball.a.search': 'Search from the pitch to the corner', 'story.m.lost-ball.a.ask': 'Ask {neighbour}, who sees everything', 'story.m.lost-ball.aftermath': 'It was in a doorway the whole time.', 'story.s.lost-ball.neighbour': '“Behind the bins at the corner. I watched it roll.”', 'story.s.lost-ball.mate': '“Found it? You’re still in goal.”',
   'story.m.pay-back.title': 'Square with the Kiosk', 'story.m.pay-back.offer': '“You still owe me one. I haven’t forgotten, I just haven’t said.”', 'story.m.pay-back.again': '“One coin. Or ten minutes of work.”', 'story.m.pay-back.done': '“Square. I knew you were good for it.”',
   'story.m.pay-back.a.coin': 'Bring the coin from your tin', 'story.m.pay-back.a.work': 'Work it off behind the counter', 'story.m.pay-back.aftermath': 'Nothing owed on this street.', 'story.s.pay-back.kiosk': '“There. Now we can both stop thinking about it.”',
   'story.m.radio-aerial.title': 'The Aerial', 'story.m.radio-aerial.offer': '“My radio crackles the moment anything happens. Every time. Could you look at the aerial?”', 'story.m.radio-aerial.again': '“Still crackling.”', 'story.m.radio-aerial.done': '“Clear as a bell. Here, for your tin.”',
-  'story.m.radio-aerial.a.fix': 'Tape it up yourself', 'story.m.radio-aerial.a.swap': 'Ask Dad, he has a spare', 'story.m.radio-aerial.aftermath': 'She can hear every word now, and so can the landing.', 'story.s.radio-aerial.dad': '“The spare is in the drawer. Tell her it’s a loan she never has to return.”', 'story.s.radio-aerial.neighbour': '“Listen to that. Lovely.”',
+  'story.m.radio-aerial.a.fix': 'Tape it up yourself', 'story.m.radio-aerial.a.swap': 'Ask Dad, he has a spare', 'story.m.radio-aerial.aftermath': '{neighbour} can hear every word now, and so can the landing.', 'story.s.radio-aerial.dad': '“The spare is in the drawer. Say it’s a loan that never has to come back.”', 'story.s.radio-aerial.neighbour': '“Listen to that. Lovely.”',
   /* the week's standing work */
   'story.m.papers.title': 'The Papers', 'story.m.papers.offer': '“Papers need taking round before the street wakes up. There’s a coin or two in it.”', 'story.m.papers.again': '“Papers. Before they’re old news.”', 'story.m.papers.done': '“Same time tomorrow if you want it.”',
   'story.m.papers.a.round': 'Do the round', 'story.m.papers.a.counter': 'Help behind the counter instead', 'story.m.papers.aftermath': 'Ink on your fingers and something in your pocket.', 'story.s.papers.kiosk': '“Back page first, I know, I know. Everyone reads it that way.”',
@@ -180,7 +181,7 @@ const EN = {
 
 export type StoryKey = keyof typeof EN
 /** childhood's words and the rest of the life's (`arc-words.ts`), one table */
-export const STORY_WORDS: Record<string, string> = {...ARC_WORDS, ...FEEL_WORDS, ...HEIST_WORDS, ...STREET_STORY_WORDS, ...EN}
+export const STORY_WORDS: Record<string, string> = {...ARC_WORDS, ...FEEL_WORDS, ...HEIST_WORDS, ...STREET_STORY_WORDS, ...TRACK_WORDS, ...EN}
 
 export function storyWord(key: StoryKey | string, vars: Record<string, string> = {}): string {
   const s = STORY_WORDS[key] ?? key

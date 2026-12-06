@@ -2541,6 +2541,25 @@
       ],
       "confidence": 1,
       "noteHe": "ארכיון מדים של המועדון לפי קובץ kit-photos-panathinaikos.json. צילום מוצר של החולצה בלבד (לא שחקן לבוש); זכויות התצלומים טרם הוסדרו מול המקור — החלטת הבעלים לפני עלייה לפרודקשן."
+    },
+    {
+      "key": "music-owner",
+      "kind": "audio",
+      "origin": "maor-upload",
+      "folder": "public/life/music",
+      "sourceUrl": "https://drive.google.com/drive/folders/1ef4Pra2AL7vulTKsDxYDpuHB9ua-2vak",
+      "sourceTitle": "המוזיקה שלך — תיקיית Drive 1ef4Pra2AL7vulTKsDxYDpuHB9ua-2vak, תשעה קבצי MP3, 6.12.2026. קודד ב־scripts/life/music/encode.py (life-music.yml)",
+      "treatment": [
+        "normalise",
+        "encode-ogg-m4a"
+      ],
+      "confidence": 2,
+      "noteHe": "פסקול LIFE: תשעה קטעים שהלחנת בעצמך. כל אחד מנורמל לכ־20- LUFS, נפתח ונסגר בדעיכה קצרה, ומקודד ל־webm (Opus) ול־m4a (AAC לספארי). הבמאי ב־lib/life/hood/music.ts בוחר ביניהם לפי מקום, משימה ושעה. manifest.json הוא המפתח: אורך, קצב משוער, עוצמה ותגיות.",
+      "match": [
+        "*.webm",
+        "*.m4a",
+        "manifest.json"
+      ]
     }
   ]
 }

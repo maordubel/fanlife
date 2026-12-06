@@ -2,7 +2,7 @@
 /** LIFE · the game — the screens that are not the street: boot, title, name entry, cinematic, pause, settings, help, job card. */
 import Link from 'next/link'
 import {useEffect, useRef, useState, type ReactNode} from 'react'
-import type {HoodSettings} from '@/lib/life/hood/save'
+import {MUSIC_STEPS, type HoodSettings} from '@/lib/life/hood/save'
 import {Icon} from './Icons'
 import {Spin} from './Spin'
 import css from './hood.module.css'
@@ -15,8 +15,9 @@ export function Wordmark({className}: {className?: string}) {
   return <span className={className}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={`${LOGO}-600.webp`} srcSet={`${LOGO}-300.webp 300w, ${LOGO}-600.webp 600w, ${LOGO}-1200.webp 1200w`} sizes="(min-width: 900px) 340px, 62vw" alt="LIFE" decoding="async" /></span>
 }
 
-export function Boot({w, out}: {w: (k: string) => string; out: boolean}) {
-  return <div className={css.lgBoot} style={out ? {opacity: 0, pointerEvents: 'none'} : undefined} role="status" aria-label={w('hood.boot')}><Wordmark /><p><Spin w={w} />{w('hood.boot')}</p></div>
+export function Boot({w, out, k = 0}: {w: (k: string) => string; out: boolean; /** how much of the street is ready, 0..1 (scripts, people, the street, its textures and shaders) */ k?: number}) {
+  const pc = Math.round(Math.max(0, Math.min(1, k)) * 100)
+  return <div className={css.lgBoot} style={out ? {opacity: 0, pointerEvents: 'none'} : undefined} role="status" aria-label={w('hood.boot')}><Wordmark /><p><Spin w={w} />{w('hood.boot')}</p><div className={css.lgBootBar} role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pc} aria-label={w('hood.boot')}><i style={{transform: `scaleX(${pc / 100})`}} /></div></div>
 }
 
 /** whose game this is: the edition's own mark beside the words (FAN LIFE's roundel; rule two-logos) */
@@ -24,7 +25,7 @@ export function Brand({w, mark}: {w: W; mark?: string | null}) {
   return <span className={css.lgBrandMark} data-mark={!!mark}>{mark && <img src={mark} alt="" width={26} height={26} decoding="async" />}{w(mark ? 'hood.brand.game' : 'hood.brand')}</span>
 }
 
-export function Title({w, mark, crest, club, clubHref, hasSave, saveName, onContinue, onNew, onSettings}: {w: W; mark?: string | null; crest?: string | null; club: string; clubHref: string; hasSave: boolean; saveName: string; onContinue: () => void; onNew: () => void; onSettings: () => void}) {
+export function Title({w, mark, crest, club, clubHref, hasSave, saveName, onContinue, onNew, onSettings, cloud, onCloud}: {w: W; mark?: string | null; crest?: string | null; club: string; clubHref: string; hasSave: boolean; saveName: string; onContinue: () => void; onNew: () => void; onSettings: () => void; /** the account (cloud.ts): off in a build without one, out = offer sign-in, in = saved to it */ cloud?: 'off' | 'out' | 'in'; onCloud?: () => void}) {
   const first = useRef<HTMLButtonElement | null>(null)
   useEffect(() => { first.current?.focus({preventScroll: true }) }, [])
   let i = 0
@@ -43,6 +44,7 @@ export function Title({w, mark, crest, club, clubHref, hasSave, saveName, onCont
         <Link href={clubHref} className={css.lgBtn + ' ' + css.lgIn} data-quiet="true" style={{'--i': 4 + i++, textDecoration: 'none'} as React.CSSProperties}>{w('hood.title.club')}<Icon n="back" /></Link>
       </div>
       <p className={css.lgFoot}>{hasSave && saveName ? w('hood.title.saved', {name: saveName}) : ''}</p>
+      <CloudLine w={w} cloud={cloud} onCloud={onCloud} />
     </section>
   )
 }
@@ -94,7 +96,7 @@ export function Cinematic({lines, w, reduced, onBeat, onDone, ms = 2800}: {lines
   )
 }
 
-export function Pause({w, mark, crest, club, name, thought, onResume, onMap, onBag, onCupboard, onSettings, onHelp, onQuit}: {w: W; mark?: string | null; crest?: string | null; club: string; name: string; /** the one line he leaves with (resume.ts → thoughtOf) */ thought?: string | null; onResume: () => void; onMap: () => void; onBag: () => void; onCupboard?: () => void; onSettings: () => void; onHelp: () => void; onQuit: () => void}) {
+export function Pause({w, mark, crest, club, name, thought, onResume, onMap, onBag, onCupboard, onSettings, onHelp, onQuit, cloud, onCloud}: {cloud?: 'off' | 'out' | 'in'; onCloud?: () => void; w: W; mark?: string | null; crest?: string | null; club: string; name: string; /** the one line he leaves with (resume.ts → thoughtOf) */ thought?: string | null; onResume: () => void; onMap: () => void; onBag: () => void; onCupboard?: () => void; onSettings: () => void; onHelp: () => void; onQuit: () => void}) {
   const first = useRef<HTMLButtonElement | null>(null)
   useEffect(() => { first.current?.focus({preventScroll: true}) }, [])
   const items: [string, () => void, 'chevron' | 'map' | 'bag' | 'back', boolean?][] = [[w('hood.pause.resume'), onResume, 'chevron', true], [w('hood.pause.map'), onMap, 'map'], [w('hood.pause.bag'), onBag, 'bag'], ...(onCupboard ? [[w('hood.pause.cupboard'), onCupboard, 'chevron'] as [string, () => void, 'chevron']] : []), [w('hood.pause.settings'), onSettings, 'chevron'], [w('hood.pause.help'), onHelp, 'chevron'], [w('hood.pause.quit'), onQuit, 'back']]
@@ -106,8 +108,16 @@ export function Pause({w, mark, crest, club, name, thought, onResume, onMap, onB
       </div>
       {thought && <p className={css.lgThought} data-life="hood-thought"><small>{w('hood.thought.kicker')}</small>{thought}</p>}
       <p className={css.lgSaved}>{w('hood.pause.saved')}</p>
+      <CloudLine w={w} cloud={cloud} onCloud={onCloud} />
     </section>
   )
+}
+
+/** where his life is kept: a one-tap way to an account, or the quiet line that it is already there */
+function CloudLine({w, cloud, onCloud}: {w: W; cloud?: 'off' | 'out' | 'in'; onCloud?: () => void}) {
+  if (!cloud || cloud === 'off') return null
+  if (cloud === 'in') return <p className={css.lgCloudBtn} data-on="true" data-life="hood-cloud-on">{w('hood.cloud.on')}</p>
+  return <button type="button" className={css.lgCloudBtn} onClick={onCloud} data-life="hood-cloud-cta">{w('hood.cloud.cta')}<Icon n="chevron" /></button>
 }
 
 function Switch({label, on, onChange, w}: {label: string; on: boolean; onChange: (v: boolean) => void; w: W}) {
@@ -128,6 +138,11 @@ export function Settings({w, s, quality, onChange, onBack, children}: {w: W; s: 
       <h1 className={css.lgH1}>{w('hood.set.title')}</h1>
       <div className={css.lgRows}>
         <Switch w={w} label={w('hood.set.sound')} on={s.sound} onChange={v => onChange({...s, sound: v})} />
+        <div className={css.lgRow}><span id="lg-music">{w('hood.set.music')}</span>
+          <div className={css.lgSeg} role="radiogroup" aria-labelledby="lg-music">
+            {(['off', 'low', 'full'] as const).map(k => <button key={k} type="button" role="radio" aria-checked={Math.abs(s.music - MUSIC_STEPS[k]) < 0.05} disabled={!s.sound} onClick={() => onChange({...s, music: MUSIC_STEPS[k]})}>{w(`hood.set.music.${k}`)}</button>)}
+          </div>
+        </div>
         <Switch w={w} label={w('hood.set.invert')} on={s.invert} onChange={v => onChange({...s, invert: v})} />
         <div className={css.lgRow}><span id="lg-quality">{w('hood.set.quality')}</span>
           <div className={css.lgSeg} role="radiogroup" aria-labelledby="lg-quality">

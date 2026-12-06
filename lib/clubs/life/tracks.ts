@@ -1,0 +1,159 @@
+/**
+ * LIFE · the club tracks — the dated night each station stands on, where that record is, and the films the directors'
+ * book (1.12.2026) links to it. The station itself (its people, ways, fail kind) is the hood's
+ * (`lib/life/hood/story/tracks`).
+ *
+ * A night is printed only as recorded: from the club's own archive file (`archive`, a path in this repository that the
+ * test opens and reads the row from), or, where the archive lacks the match, from the station's own documented source in
+ * the book (`book`, a URL). Nothing here is shown before the station is lived: it reaches a screen only through the
+ * spoiler gate (`lib/life/hood/spoiler.ts`) as the mission's night. A film opens only after the scene (`watchAfter`),
+ * and a film of another match or of the period is labelled as context.
+ */
+import type {ArchiveRef} from '@/lib/life/universal/types'
+
+export type TrackSource = {archive: string} | {book: string}
+export type TrackNight = {on: string; home: string; away: string; score: [number, number]; note?: string; src: TrackSource}
+/** match: the night itself · ours: a FAN LIFE film · context: another match or the period, labelled so */
+export type TrackFilm = {yt: string; kind: 'match' | 'ours' | 'context'}
+export type TrackStationRecord = {night: TrackNight | null; films: TrackFilm[]; /** where the book's own note on a night without a match row comes from */ ref?: string}
+
+/** the club's own name in its archive rows, to know which side we were */
+const US: Record<string, RegExp> = {
+  olympiacos: /Olympiacos/, 'hapoel-petah-tikva': /Petah Tikva/, 'aek-athens': /AEK/, panathinaikos: /Panathinaikos/, atalanta: /Atalanta/, celtic: /Celtic/,
+  'st-pauli': /St\. Pauli/, 'partizan-belgrade': /Partizan/, fenerbahce: /Fenerbah/, 'raja-casablanca': /Raja/, 'zrinjski-mostar': /Zrinjski/,
+}
+
+const A = (archive: string): TrackSource => ({archive})
+const n = (on: string, home: string, h: number, a: number, away: string, src: TrackSource, note?: string): TrackNight => ({on, home, away, score: [h, a], src, ...(note ? {note} : {})})
+const m = (yt: string): TrackFilm => ({yt, kind: 'match'}), ours = (yt: string): TrackFilm => ({yt, kind: 'ours'}), ctx = (yt: string): TrackFilm => ({yt, kind: 'context'})
+const OLY = 'club-packs/olympiacos/', HPT = 'club-packs/hapoel-petah-tikva/', AEK = 'club-packs/aek-athens/', PAO = 'club-packs/panathinaikos/', ATA = 'club-packs/atalanta/', CEL = 'club-packs/celtic/', STP = 'club-packs/st-pauli/', PAR = 'club-packs/partizan-belgrade/core.json', FEN = 'club-packs/fenerbahce/core.json', RAJ = 'club-packs/raja-casablanca/', ZRI = 'club-packs/zrinjski-mostar/'
+const DFB = 'https://datencenter.dfb.de/competitions/dfb-pokal/seasons/2005-2006/teams/fc-st-pauli'
+
+/** by station mission id (`<key>-<n>`) */
+export const TRACK_RECORDS: Readonly<Record<string, TrackStationRecord>> = {
+  'oly-fold': {night: n('1983-09-28', 'Olympiacos', 2, 0, 'Ajax', A(OLY + 'wave-auto.json')), films: [m('4R0e2s5BC2c')]},
+  'oly-dont-throw': {night: n('2024-03-07', 'Olympiacos', 1, 4, 'Maccabi Tel Aviv', A(OLY + 'core.json')), films: [m('Kw9V476d-dI'), ours('-ozy76t1ByM')]},
+  'oly-unfold': {night: n('2024-03-14', 'Maccabi Tel Aviv', 1, 6, 'Olympiacos', A(OLY + 'core.json'), 'after extra time'), films: [m('yAoLDYwDxYc'), ours('tfnc4EziPxc'), ours('-ozy76t1ByM')]},
+  'oly-may-slot': {night: n('2024-05-09', 'Olympiacos', 2, 0, 'Aston Villa', A(OLY + 'wave-auto.json')), films: [m('zVB8mP0PL0w'), ours('-ozy76t1ByM')]},
+  'oly-hands-up': {night: n('2024-05-29', 'Olympiacos', 1, 0, 'Fiorentina', A(OLY + 'wave-c-2026-10-06.json'), 'after extra time'), films: [m('R-ffD-U9eTw'), ours('-ozy76t1ByM')]},
+
+  'hpt-scarf': {night: n('1992-06-02', 'Hapoel Petah Tikva', 1, 0, 'Beitar Tel Aviv', A(HPT + 'wave-history-2026-10-18.json')), films: [ctx('ESgWWMsfDpQ')]},
+  'hpt-final': {night: n('1992-06-09', 'Hapoel Petah Tikva', 3, 1, 'Maccabi Tel Aviv', A(HPT + 'wave-history-2026-10-18.json'), 'after extra time'), films: [m('epxfTv8GSQA')]},
+  'hpt-clippings': {night: n('1992-09-02', 'Hapoel Petah Tikva', 2, 0, 'Strømsgodset', A(HPT + 'wave-history-2026-10-18.json')), films: [ctx('HSxtGgRoL0E')]},
+  'hpt-rotterdam': {night: n('1992-09-16', 'Feyenoord', 1, 0, 'Hapoel Petah Tikva', A(HPT + 'wave-history-2026-10-18.json')), films: [m('Li4SjDfi3dA'), ours('HSxtGgRoL0E')]},
+  'hpt-but-we-won': {night: n('1992-09-30', 'Hapoel Petah Tikva', 2, 1, 'Feyenoord', A(HPT + 'wave-history-2026-10-18.json')), films: [m('izVyZTTQUd8'), ours('HSxtGgRoL0E')]},
+
+  'aek-empty-side': {night: n('1976-10-20', 'AEK Athens', 2, 0, 'Derby', A(AEK + 'wave-auto.json')), films: [m('oPieV5gzNgM'), ours('kFaPCogZD8w')]},
+  'aek-other-room': {night: n('1976-11-03', 'Derby', 2, 3, 'AEK Athens', A(AEK + 'wave-auto.json')), films: [m('fbdUojj7sNA'), ours('kFaPCogZD8w')]},
+  'aek-leaves-early': {night: n('1977-03-16', 'AEK Athens', 3, 0, 'QPR', A(AEK + 'wave-auto.json')), films: [m('Oqo3wHVux-8')]},
+  'aek-return-it': {night: n('1977-04-20', 'AEK Athens', 0, 1, 'Juventus', A(AEK + 'wave-auto.json')), films: [m('gBvlE6IqwPw')]},
+  'aek-six-results': {night: n('2002-10-02', 'AEK Athens', 3, 3, 'Real Madrid', A(AEK + 'wave-auto.json')), films: [m('uHzfcMchnyg'), ours('_W-P6QSj3Fs')]},
+
+  'pao-circle': {night: n('1971-04-14', 'Crvena Zvezda', 4, 1, 'Panathinaikos', A(PAO + 'wave-auto.json')), films: [m('yO5ZCU9ZOmU'), ours('4PWugcU8r6U')]},
+  'pao-first-to-see': {night: n('1971-04-28', 'Panathinaikos', 3, 0, 'Crvena Zvezda', A(PAO + 'wave-auto.json')), films: [m('QEMxE54X5vQ'), ours('4PWugcU8r6U')]},
+  'pao-the-chair': {night: n('1971-06-02', 'Ajax', 2, 0, 'Panathinaikos', A(PAO + 'wave-auto.json')), films: [m('gPwWxwqmOXY')]},
+  'pao-first-look': {night: n('2004-05-08', 'Panathinaikos', 3, 1, 'Olympiacos', A(PAO + 'wave-parity-2026-10-06.json')), films: [m('g048UokW2iI'), ours('4rdUKojVOiE')]},
+  'pao-call-me': {night: n('2008-11-26', 'Inter', 0, 1, 'Panathinaikos', A(PAO + 'wave-auto.json')), films: [m('pZOWhTlmkac'), ours('qK2p4-7SC5U')]},
+
+  'ata-first-page': {night: n('1988-04-20', 'Atalanta', 1, 2, 'Mechelen', A(ATA + 'core.json')), films: [m('iRfGFAfBsD0')]},
+  'ata-other-city': {night: n('2020-02-19', 'Atalanta', 4, 1, 'Valencia CF', A(ATA + 'wave-history-2026-10-20.json')), films: [m('HyDVbmbYG2c'), ours('ft9K5YywahE')]},
+  'ata-the-window': {night: n('2020-03-10', 'Valencia CF', 3, 4, 'Atalanta', A(ATA + 'wave-history-2026-10-20.json')), films: [m('SPkSH8G-bMI')]},
+  'ata-dont-throw': {night: n('2020-08-12', 'Atalanta', 1, 2, 'Paris Saint-Germain', A(ATA + 'wave-history-2026-10-20.json')), films: [m('RQkTC23VM-g')]},
+  'ata-third-drawing': {night: n('2024-05-22', 'Atalanta', 3, 0, 'Bayer Leverkusen', A(ATA + 'wave-history-2026-10-20.json')), films: [m('YOJPjwEfhb0')]},
+
+  'cel-folding-chair': {night: n('1988-05-14', 'Celtic', 2, 1, 'Dundee United', A(CEL + 'wave-history-scotland.json')), films: [m('qcWKPDGh0gA'), ctx('SXaxLFMymfQ')]},
+  'cel-two-names': {night: n('2002-11-14', 'Blackburn Rovers', 0, 2, 'Celtic', A(CEL + 'wave-history-scotland.json')), films: [m('Wah4lypOk9U'), ours('b5eOGZzA-ec')]},
+  'cel-postcard': {night: n('2003-04-24', 'Boavista', 0, 1, 'Celtic', A(CEL + 'wave-auto.json')), films: [m('J0IIYaeS8_I'), ours('b5eOGZzA-ec')]},
+  'cel-way-home': {night: n('2003-05-21', 'Celtic', 2, 3, 'FC Porto', A(CEL + 'core.json')), films: [m('mvPNakjRQyw'), ours('b5eOGZzA-ec')]},
+
+  'stp-backwards': {night: n('1988-05-29', 'SSV Ulm 1846', 0, 1, 'FC St. Pauli', A(STP + 'wave-existing-archive-2026-10-09.json')), films: [ctx('n11QPD7nOFo')]},
+  // not in the club's archive: the book's documented source (the DFB's own record of the 2005/06 cup run)
+  'stp-ink-runs': {night: n('2005-12-21', 'FC St. Pauli', 4, 3, 'Hertha BSC', {book: DFB}, 'after extra time'), films: [m('bUN209Y5Edo')]},
+  'stp-low-window': {night: n('2006-01-25', 'FC St. Pauli', 3, 1, 'Werder Bremen', {book: DFB}), films: [m('cmhrrPx_91c')]},
+  'stp-black-card': {night: n('2006-04-12', 'FC St. Pauli', 0, 3, 'FC Bayern München', {book: DFB}), films: [m('C1L2qsRREPk')], ref: STP + 'wave-deep-history-2026-10-08.json'},
+  'stp-next-hands': {night: n('2024-05-12', 'FC St. Pauli', 3, 1, 'VfL Osnabrück', A(STP + 'wave-existing-archive-2026-10-09.json')), films: [m('zH0A64dN6hA')]},
+
+  'par-chalk': {night: n('1966-03-09', 'Partizan', 5, 0, 'Sparta Praha', A(PAR)), films: [m('4MsGdeat8Rw')]},
+  'par-empty-side': {night: n('1966-04-13', 'Partizan', 2, 0, 'Man Utd', A(PAR)), films: [m('xSC9dSpznYM')]},
+  'par-when-to-cheer': {night: n('1966-04-20', 'Man Utd', 1, 0, 'Partizan', A(PAR)), films: [m('G6YVpZidTa0')]},
+  'par-after-the-lead': {night: n('1966-05-11', 'Real Madrid', 2, 1, 'Partizan', A(PAR)), films: [m('iKGIQLjdBm8')]},
+  'par-you-explain': {night: n('2003-08-27', 'Newcastle', 0, 1, 'Partizan', A(PAR)), films: [m('reuK3MXKX9Q')]},
+
+  'fen-busy-line': {night: n('1985-09-18', 'Bordeaux', 2, 3, 'Fenerbahçe', A(FEN)), films: [m('nSkBohWA1m0')]},
+  'fen-agreed-ring': {night: n('1985-10-02', 'Fenerbahçe', 0, 0, 'Bordeaux', A(FEN)), films: [m('rvw64h_Doag')]},
+  'fen-side-a': {night: n('2008-02-20', 'Fenerbahçe', 3, 2, 'Sevilla', A(FEN)), films: [m('jTLeZJ7p8L4')]},
+  'fen-breaths': {night: n('2008-03-04', 'Sevilla', 3, 2, 'Fenerbahçe', A(FEN)), films: [m('OaSC-8UiKz0')]},
+  'fen-dads-side': {night: n('2008-04-02', 'Fenerbahçe', 2, 1, 'Chelsea', A(FEN)), films: [m('z8cPiE1wO6Q')]},
+  'fen-unsent': {night: n('2008-04-08', 'Chelsea', 2, 0, 'Fenerbahçe', A(FEN)), films: [ctx('z8cPiE1wO6Q')]},
+
+  'raj-stamp': {night: n('2013-12-11', 'Raja CA', 2, 1, 'Auckland City', A(RAJ + 'wave-history-2026-11-13.json')), films: [m('9YYlJMBjN6Y')]},
+  'raj-empty-bench': {night: n('2013-12-14', 'Raja CA', 2, 1, 'Monterrey', A(RAJ + 'wave-history-2026-11-13.json')), films: [m('37nmZGZC1Yo')]},
+  'raj-two-sides': {night: n('2013-12-18', 'Raja CA', 3, 1, 'Atlético Mineiro', A(RAJ + 'wave-history-2026-11-13.json')), films: [m('urk8eaGfcQY')]},
+  'raj-after-a-loss': {night: n('2013-12-21', 'Bayern Munich', 2, 0, 'Raja CA', A(RAJ + 'core.json')), films: [m('IDGu3ANxr_A')]},
+  'raj-changed-hand': {night: n('2021-07-10', 'Raja CA', 2, 1, 'JS Kabylie', A(RAJ + 'wave-history-2026-11-13.json')), films: [m('-3OzZ8OJufc')]},
+
+  // a title season, not one match: no night (the book's own source for it is recorded)
+  'zri-through-the-window': {night: null, films: [ctx('M0YLgbs70mw')], ref: 'https://www.uefa.com/news-media/news/01a9-0f847135cddd-a724af7951a3-1000--zrinjski-make-mostar-proud/'},
+  'zri-six-marks': {night: n('2023-08-10', 'HŠK Zrinjski Mostar', 6, 2, 'Breidablik', A(ZRI + 'wave-c-2026-10-06.json')), films: [m('qboz5DKdeRE')]},
+  'zri-which-cup': {night: n('2023-08-31', 'Zrinjski', 1, 1, 'LASK', A(ZRI + 'wave-auto.json')), films: [m('Fw_t8TfR6m8')]},
+  'zri-the-coat': {night: n('2023-09-21', 'HŠK Zrinjski Mostar', 4, 3, 'AZ Alkmaar', A(ZRI + 'wave-c-2026-10-06.json')), films: [m('UI07EHSzwwc'), ours('Z-m24IHgOLM'), ours('Vlbj4twpbxE')]},
+  'zri-two-witnesses': {night: n('2023-12-14', 'HŠK Zrinjski Mostar', 1, 1, 'Aston Villa', A(ZRI + 'wave-c-2026-10-06.json')), films: [m('v6S7G30rAtE')]},
+
+  // Hapoel Tel Aviv: its nights stay the Fitter's (the club's archive is read there); the book's films are context
+  'hta-how-many': {night: null, films: [ctx('TxhaPnb1FgI')]},
+  'hta-another-home': {night: null, films: [ctx('UPSXsNoEp8Y')]},
+  'hta-cup-stall': {night: null, films: [ctx('I5FHT27dRgY')]},
+  'hta-sixteen-years': {night: null, films: [ctx('0z6DE0LL-2g')]},
+  'hta-four-days': {night: null, films: [ctx('ckPwO6Xr8sI')]},
+  'hta-the-double': {night: null, films: [ctx('RO14bGFcD-Q'), ours('ckPwO6Xr8sI')]},
+}
+
+/** Hapoel Tel Aviv's 1983 opening: the book's film of the year, a context link after the opening, never during it */
+export const HTA_OPENING_FILM: TrackFilm = ctx('OWzhIseBIwk')
+
+/**
+ * THE WORKER's registry stations for Hapoel Tel Aviv (the book's list), and what plays each one in the hood today:
+ * `opening` the 1983 film · `life:<mission>` a chapter of the written life · `track:<id>` a station of this track ·
+ * null: not played yet (the round's report lists them).
+ */
+export const HTA_REGISTRY: readonly {id: string; unit: string; plays: string | null}[] = [
+  {id: '1983', unit: 'opening', plays: 'opening'},
+  {id: 'a2-alley', unit: 'A2', plays: null}, {id: 'a4-shirt', unit: 'A4', plays: 'life:six-short'}, {id: 'a5-first', unit: 'A5', plays: 'life:the-way-in'},
+  {id: 'a6-radio', unit: 'A6', plays: null}, {id: 'a7-week', unit: 'A7', plays: null}, {id: '1986', unit: 'A8', plays: 'life:no-ticket'},
+  {id: '1990', unit: 'B1', plays: 'track:hta-how-many'}, {id: '1991', unit: 'B2', plays: 'track:hta-another-home'}, {id: 'a3-hall', unit: 'B2b', plays: null},
+  {id: '1993-cup', unit: 'B3', plays: 'track:hta-cup-stall'}, {id: '1993-galil', unit: 'B4', plays: null}, {id: '1995-sinai', unit: 'B5', plays: null}, {id: '1996-army', unit: 'B6', plays: null},
+  {id: '1997-basket', unit: 'B7', plays: null}, {id: '1998-laces', unit: 'B8', plays: null}, {id: '1999-basket', unit: 'B9', plays: null}, {id: '1999-cup', unit: 'B10', plays: 'track:hta-sixteen-years'},
+  {id: '2000-title', unit: 'B11a', plays: 'track:hta-four-days'}, {id: '2000-double', unit: 'B11b', plays: 'track:hta-the-double'}, {id: '2000-bridge', unit: 'B00-B02', plays: null},
+  {id: '2000-team', unit: 'Y01-Y05', plays: null}, {id: '2001-terrace', unit: 'T01', plays: null}, {id: '2002-europe', unit: 'E01-E05', plays: null}, {id: '2002-desk', unit: 'J01', plays: null},
+  {id: '2006-home', unit: 'H01-H04', plays: null}, {id: '2006-desk', unit: 'J02', plays: null}, {id: '2007-table', unit: 'U01', plays: null}, {id: '2007-registered', unit: 'U02-U03', plays: null},
+  {id: '2007-key', unit: 'U04', plays: null}, {id: '2009-up', unit: 'U05', plays: null}, {id: '2010-cup', unit: 'D01-D04', plays: null}, {id: '2010-teddy', unit: 'D05-D09', plays: null},
+  {id: '2010-qualify', unit: 'C01-C02', plays: null}, {id: '2010-friends', unit: 'I01-I03', plays: null}, {id: '2010-anthem', unit: 'C03-C07', plays: null}, {id: '2011-people', unit: 'L01-L03', plays: null},
+  {id: '2012-cups', unit: 'N01', plays: null}, {id: '2012-five', unit: 'N02-N04', plays: null}, {id: '2012-terrace', unit: 'T02', plays: null}, {id: '2013-household', unit: 'L04-L06', plays: null},
+  {id: '2015-newhall', unit: 'N05-N06', plays: null}, {id: '2016-crisis', unit: 'P01-P04', plays: null}, {id: '2017-after', unit: 'P05-P07', plays: null}, {id: '2017-distance', unit: 'K01-K03', plays: null},
+  {id: '2018-return', unit: 'R01-R02', plays: null}, {id: '2019-armchair', unit: 'A01-A03', plays: null}, {id: '2021-losses', unit: 'R03-R05', plays: null}, {id: '2021-promises', unit: 'L07-L09', plays: null},
+  {id: '2021-suitcase', unit: 'X01', plays: null}, {id: '2023-tournament', unit: 'Z01-Z03', plays: null}, {id: '2023-abroad', unit: 'X02-X03', plays: null}, {id: '2023-quiet', unit: 'Z04-Z05', plays: null},
+  {id: '2023-visit', unit: 'X04', plays: null}, {id: '2024-terrace', unit: 'T03', plays: null}, {id: '2024-lina', unit: 'I04', plays: null}, {id: '2024-home', unit: 'H24a-H24c', plays: null},
+  {id: '2025-eurocup', unit: 'Z06-Z07', plays: null}, {id: '2025-interview', unit: 'J03', plays: null}, {id: '2025-owner', unit: 'O01-O05', plays: null}, {id: '2025-abroad', unit: 'X05', plays: null},
+  {id: '2026-plan', unit: 'F00-F01', plays: null}, {id: '2026-finale', unit: 'F02-F04', plays: null},
+]
+
+/** a station's night as the hood reads every night (an archive row's shape), keyed by mission id; only this club's */
+export function trackNights(club: string, missions: readonly string[] = Object.keys(TRACK_RECORDS)): Record<string, ArchiveRef> {
+  const us = US[club], out: Record<string, ArchiveRef> = {}
+  if (!us) return out
+  for (const id of missions) {
+    const r = TRACK_RECORDS[id], x = r?.night
+    if (!x || !(us.test(x.home) || us.test(x.away))) continue
+    const [h, a] = x.score, side = us.test(x.home) ? 'home' : 'away', ours = side === 'home' ? h : a, theirs = side === 'home' ? a : h
+    const url = 'book' in x.src ? x.src.book : null
+    out[id] = {factId: `track:${id}`, title: `${x.home} ${h}-${a} ${x.away}${x.note ? ` (${x.note})` : ''}`, on: x.on, year: Number(x.on.slice(0, 4)), precision: 'day', hint: '', locale: 'en',
+      sources: [{title: 'archive' in x.src ? x.src.archive : 'DFB', publisher: 'archive' in x.src ? 'FAN LIFE archive' : 'DFB', url}],
+      match: {home: x.home, away: x.away, homeGoals: h, awayGoals: a, us: side, result: ours > theirs ? 'won' : ours < theirs ? 'lost' : 'drew', note: x.note ?? null}}
+  }
+  return out
+}
+
+/** the films of a station, only once he has lived it; a film of another night says so */
+export function watchAfter(id: string, lived: boolean): TrackFilm[] {
+  return lived ? TRACK_RECORDS[id]?.films ?? [] : []
+}
