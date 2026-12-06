@@ -103,16 +103,40 @@ plate = cv2.resize(big, (W_OUT, int(round(H * scale))), interpolation=cv2.INTER_
 alpha_out = cv2.resize(alpha, (W_OUT, int(round(H * scale))), interpolation=cv2.INTER_NEAREST)
 cv2.imwrite(str(out / 'alley-plate.png'), plate)
 
-# ---- 3. the paving, rectified: a ∈ [3.2, 5.2] m, s ∈ [−1, 1] m, 256 px/m (pixel (u, v) → ground (s, a) → picture)
+# ---- 3. the paving. The picture's own paving near the lens is soft and under leaf shade (rectified it is mush), so the
+# tile is LAID: worn flagstones 25..60 cm in the picture's own sunlit stone colours (measured off its brightest paving),
+# their joints, chips and grain, 2 m x 2 m at 256 px/m, seamless (it wraps); the renderer lays the shade over it
 N = 512
-us, vs = np.meshgrid(np.arange(N), np.arange(N))
-s = -1 + 2 * (us + 0.5) / N; a = 5.2 - 2 * (vs + 0.5) / N
-mx = (cx + f * s / a).astype(np.float32); my = (cy + f * eye / a).astype(np.float32)
-floor = cv2.remap(clean, mx, my, cv2.INTER_CUBIC)
-# the tree shade is the picture's light, not the stone's: take it out (divide by the stone's own low frequencies) so a
-# mirrored tile repeats stone and not shadow; the renderer lays its own shade over the courtyard
-lo = cv2.GaussianBlur(floor.astype(np.float32), (0, 0), 90)
-floor = np.clip(floor.astype(np.float32) / np.maximum(lo, 8) * lo.reshape(-1, 3).mean(0) * 1.08, 0, 255).astype(np.uint8)
+near = clean[600:783, 900:1800].reshape(-1, 3).astype(np.float32)
+lum = near.mean(1); sun = near[lum > np.percentile(lum, 75)]
+base, spread = sun.mean(0), sun.std(0)
+floor = np.zeros((N, N, 3), np.float32)
+def octave(n, sigma):
+    z = rng.normal(0, 1, (n, n)).astype(np.float32); z = np.tile(z, (3, 3)); z = cv2.GaussianBlur(z, (0, 0), sigma); return z[n:2 * n, n:2 * n] / max(z.std(), 1e-6)
+grain = octave(N, 1.2) * 0.5 + octave(N, 4) * 0.35 + octave(N, 16) * 0.5
+joint = np.zeros((N, N), np.float32)
+# rows of slabs of varying depth, each row cut into slabs of varying width (a laid courtyard, not a grid)
+y = 0
+rows = []
+while y < N:
+    h = int(rng.integers(70, 140)); h = min(h, N - y) if N - y - h < 60 else h; rows.append((y, h)); y += h
+for (y0, h) in rows:
+    x = int(rng.integers(0, 90))
+    while x < N + 90:
+        w = int(rng.integers(80, 160)); k = rng.normal(0, 1); tint = k * spread.mean() * 0.22 + np.array([1.0, 0.0, -1.0]) * rng.normal(0, 2.5)
+        xs = np.arange(x, x + w) % N
+        floor[y0:y0 + h][:, xs] += tint
+        joint[y0:y0 + h, xs[0]] = 1; joint[y0, xs] = 1
+        x += w
+joint = cv2.dilate(joint, np.ones((3, 3), np.uint8)); joint = cv2.GaussianBlur(joint, (0, 0), 1.0)
+floor += base + grain[..., None] * spread.mean() * 0.5
+floor *= (1 - 0.45 * joint)[..., None]
+# chips and dark weathering at random, wrapped
+for _ in range(60):
+    cx, cy2, r = int(rng.integers(0, N)), int(rng.integers(0, N)), int(rng.integers(3, 14))
+    m = np.zeros((N, N), np.float32); cv2.circle(m, (cx, cy2), r, 1, -1); m = cv2.GaussianBlur(m, (0, 0), r * 0.6)
+    floor *= (1 - 0.16 * m)[..., None]
+floor = np.clip(floor, 0, 255).astype(np.uint8)
 cv2.imwrite(str(out / 'alley-floor.png'), floor)
 
 # ---- 4. a storey of house front, square-on (the right house: 3.8 m x 3.3 m at 115 px/m)

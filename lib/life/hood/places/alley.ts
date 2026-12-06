@@ -51,9 +51,10 @@ export function alleyPlan(crossing: number, side: number): AlleyPlan {
 
 /** he is in the courtyard or its neck (the lens keeps to it) */
 export const inAlley = (p: AlleyPlan, x: number, z: number): boolean => x >= p.court.x0 - 0.5 && x <= p.lot.x1 && Math.abs(z - p.z0) <= ALLEY.courtHalf
-/** the lens stays between the courtyard's walls: inside the neck the street's width, past the jog the courtyard's */
+/** the lens stays between the courtyard's walls: inside the neck the street's width, past the jog the courtyard's. The
+ *  neck is open to the street on the east, so the lens is never held back on that side (held, it jumped 6 m as he came in) */
 export function alleyLens(p: AlleyPlan, x: number, z: number): {x: number; z: number} {
-  const a = p.x0 - x, cx = Math.max(p.court.x0 + 0.4, Math.min(p.lot.x1, x)), half = (a > ALLEY.jog + 0.4 ? ALLEY.courtHalf : ALLEY.street) - 0.6
+  const a = p.x0 - x, cx = Math.max(p.court.x0 + 0.4, x), half = (a > ALLEY.jog + 0.4 ? ALLEY.courtHalf : ALLEY.street) - 0.6
   return {x: cx, z: Math.max(p.z0 - half, Math.min(p.z0 + half, z))}
 }
 

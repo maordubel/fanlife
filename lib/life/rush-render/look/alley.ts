@@ -31,7 +31,7 @@ function vnoise(x: number, y: number): number { const i = Math.floor(x), j = Mat
 /** the paving under the street's sun, matched to the picture's paving (measured: the court's frame was L .39 against the picture's .32) */
 const FLOOR_TONE = '#a39a8e'
 /** a narrow alley's plaster lights itself: the sun off the opposite wall and the paving (the picture's shaded walls are never black) */
-const BOUNCE = '#7a6f60'
+const BOUNCE = '#a29482'
 
 export function dressAlley(c: AlleyCtx): AlleyDress {
   const {plan, keep} = c
@@ -55,18 +55,19 @@ export function dressAlley(c: AlleyCtx): AlleyDress {
     uMap: {value: null as THREE.Texture | null}, uEye: {value: W(0, ALLEY_CAM.eye, 0)},
     uCam: {value: new THREE.Vector4(ALLEY_CAM.f * k, ALLEY_CAM.cx * k, (ALLEY_CAM.cy + ALLEY_CAM.ext) * k, 0)}, uSize: {value: new THREE.Vector2(ALLEY_PLATE.w, plateH())},
     // the painted backdrops' convention (look/daylight.ts): the haze's colour and a grade the hour multiplies
-    uFog: {value: new THREE.Color('#c9d2dc')}, uGrade: {value: new THREE.Vector3(0.86, 0.86, 0.86)}, uHaze: {value: 0.0035},
+    uFog: {value: new THREE.Color('#c9d2dc')}, uGrade: {value: new THREE.Vector3(0.97, 0.97, 0.97)}, uHaze: {value: 0.0035},
   }
   const projM = keep(new THREE.ShaderMaterial({
     uniforms: projU, fog: false, side: THREE.DoubleSide,
     vertexShader: 'varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position, 1.); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }',
-    // the alley frame: a = −(x − eye.x), s = −(z − eye.z); the picture's pixel (x right, y down), its top row first
+    // the alley frame: a = −(x − eye.x), s = −(z − eye.z); the picture's pixel (x right, y down), its top row first.
+    // The street's grade and tone curve flatten a photograph: a gentle S gives it back its contrast (measured .144 against .184)
     fragmentShader: `uniform sampler2D uMap; uniform vec3 uEye, uFog, uGrade; uniform vec4 uCam; uniform vec2 uSize; uniform float uHaze; varying vec3 vW;
       void main(){ vec3 d = vW - uEye; float a = -d.x, s = -d.z; if (a < .05) discard;
         vec2 px = vec2(uCam.y + uCam.x * s / a, uCam.z - uCam.x * d.y / a);
         vec4 t = texture2D(uMap, clamp(vec2(px.x / uSize.x, 1. - px.y / uSize.y), vec2(.0005), vec2(.9995)));
         if (t.a < .5) discard;
-        vec3 c = t.rgb * uGrade; float h = 1. - exp(-uHaze * max(a - 10., 0.)); gl_FragColor = vec4(mix(c, uFog, h * .5), 1.); }`,
+        vec3 c = t.rgb * uGrade; c = max(.18 * pow(c / .18, vec3(1.12)), 0.); float h = 1. - exp(-uHaze * max(a - 10., 0.)); gl_FragColor = vec4(mix(c, uFog, h * .5), 1.); }`,
   }))
   const proj: THREE.BufferGeometry[] = []
   const {front: F, mouth: [m0, m1], height: H} = ALLEY, CH = ALLEY.courtHalf
@@ -92,7 +93,7 @@ export function dressAlley(c: AlleyCtx): AlleyDress {
     if (a < ALLEY.jog) wall(ALLEY.street - Math.abs(s)); else if (a < F) { wall(F - a); wall(CH - Math.abs(s)); if (Math.abs(s) > ALLEY.street) wall(a - ALLEY.jog) } else { wall(s - m0, 0.7); wall(m1 - s, 0.7) }
     // the trees' shade the picture lays over its paving: soft leaf-shaped dapple over the courtyard, none in the alley
     if (a < F) { const n = vnoise(s / 0.9, a / 0.9) * 0.62 + vnoise(s / 0.33 + 17, a / 0.33 + 5) * 0.38, cover = vnoise(s / 4 + 40, a / 4 + 9)
-      o *= 1 - 0.26 * Math.min(1, Math.max(0, (cover - 0.35) * 2.2)) * Math.min(1, Math.max(0, (n - 0.42) * 4)) }
+      o *= 1 - 0.3 * Math.min(1, Math.max(0, (cover - 0.45) * 2.5)) * Math.min(1, Math.max(0, (n - 0.42) * 4)) }
     for (const b of blobs) { const d = Math.hypot(s - b.s, a - b.a); if (d < b.r) o *= 1 - b.k * (1 - d / b.r) ** 1.4 }
     return o
   }
@@ -215,7 +216,7 @@ export function dressAlley(c: AlleyCtx): AlleyDress {
     l.load(src, bmp => { if (gone) { (bmp as ImageBitmap).close?.(); return } const t = new THREE.Texture(bmp as unknown as HTMLImageElement); t.colorSpace = THREE.SRGBColorSpace; t.flipY = false; t.anisotropy = c.lite ? 2 : 4; t.needsUpdate = true; loaded.push(keep(t)); onTex(t); ready++ }, undefined, () => { ready++ })
   }
   load(ALLEY_PLATE.src, t => { t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; projU.uMap.value = t; projMesh.visible = true })
-  load(ALLEY_PLATE.floor, t => { t.wrapS = t.wrapT = THREE.MirroredRepeatWrapping; floorM.map = t; floorM.color.set(FLOOR_TONE); floorM.needsUpdate = true })
+  load(ALLEY_PLATE.floor, t => { t.wrapS = t.wrapT = THREE.RepeatWrapping; floorM.map = t; floorM.color.set(FLOOR_TONE); floorM.needsUpdate = true })
   load(ALLEY_PLATE.wall, t => { t.wrapS = t.wrapT = THREE.RepeatWrapping; wallM.map = t; wallM.color.set('#f2ebe0'); wallM.emissiveMap = t; wallM.emissive.set(BOUNCE); wallM.needsUpdate = true })
   load(ALLEY_PLATE.props, t => { atlasM.map = t; atlasM.color.set('#ffffff'); atlasM.needsUpdate = true })
 

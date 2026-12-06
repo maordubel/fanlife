@@ -34,6 +34,29 @@ Every line is measured on the build, at `?club=hapoel-tel-aviv&start=play&qualit
 If all seven hold, a one-page proposal names the next places and the plate budget. If one fails, this file says
 where, with the number.
 
-## Results
+## Results (6.12.2026, branch `claude/life-hybrid`)
 
-(filled in after the build: see below)
+Built: `lib/life/hood/places/alley.ts` (plan, projector, audit), `lib/life/rush-render/look/alley.ts` (6 draws),
+plates `public/life/hybrid/` from `scripts/life/hybrid/alley-plate.py`, test `tests/life-hood-alley.test.ts`.
+Shots: `/tmp/qa/shots/hybrid/alley-ref-before-after-{390,1366}.jpg`.
+
+| # | Result | Verdict |
+|---|---|---|
+| 1 | 390 lite: 151–244 calls, 183k–197k triangles at the four viewpoints (1366: 160–375 calls, ≤ 226k) | pass |
+| 2 | 21 MB of texture (plate 2048×1370 15 MB, wall 2.7, props 2.8, floor 1.4); 0.62 MB download; decoded off the main thread (ImageBitmapLoader), the street opens before them | pass |
+| 3 | software GL: every frame is a long task, with and without the place (20 s walk: 249 long tasks, max 182 ms, median frame 66.6 ms; control 275, max 141 ms, median 66.7 ms). No extra hitch is visible, but the test cannot be met or failed here | not provable without a phone |
+| 4 | 5,568 eyes, 295,772 samples: 0 holes, largest stretch 1.52× (held by test). Up close at the fronts the picture is magnified up to 15× (soft, not stretched). Projecting the alley's side walls, the doorways and the steps failed this audit (5× and 20×, and holes): they are real 3D | pass |
+| 5 | against the picture's matching part: goal view L .296/.327, warmth .106/.099, contrast .156/.184 (−15 %), sat +12 %; mouth L .324/.357, .080/.088, −5 %, −8 %; courtyard L .348/.324, .091/.088, +4 %, −11 % — **pass**. Steps view L .202/.285 and 1366 views L .265/.324, sat +29 % — **fail** | fail where the 3D walls fill the frame |
+| 6 | bounds identical with and without the place (−62…62, −354…20); places add only `alley`; the map opens and zooms. Found and fixed: the map pin's letter was missing for the alley (and for the hall) | pass |
+| 7 | the street's chase lens, no new rig, no cut. A 6 m jump on entering the courtyard was found and fixed (the lens was held at the neck). After: largest move 1.42 m in a frame against the control's 1.32 m, at ~15 fps software frames; 0.5 m per frame assumes 60 fps and the control does not meet it either | pass against the control |
+
+**Where it fails, exactly.** Test 5 at the steps view and at 1366: the courtyard's side walls and the neck (3D, faced
+with one storey cut from the right-hand house) read darker (L −0.06 to −0.08) and more saturated than the picture's
+walls when they fill the frame, and the one tile repeats visibly at 1366. The projected half matches. Tests 3 and 7
+need a real phone.
+
+**To pass.** (1) Two or three wall crops instead of one, chosen per bay, and the side walls lit from the picture's
+side (their colour lifted ~25 %). (2) Re-measure on a phone for tests 3 and 7. Then the next places, in the owner's
+order: Allenby 90s (record shop and café front), the street to the stadium, Gate 7, Ussishkin outside and in, the
+promenade by decade, the kiosk. Plate budget per place: one projected plate ≤ 2048 px wide (~15 MB, ~0.45 MB), one
+wall tile and one props atlas (~5 MB, ~0.15 MB): about 20 MB and 0.6 MB per place, loaded only near it.
