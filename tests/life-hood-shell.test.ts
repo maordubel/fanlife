@@ -229,7 +229,7 @@ describe('shell · save', {timeout: 60_000}, () => {
     expect(readSettings(mem())).toMatchObject({sound: true, invert: false, quality: null, reduced: false})
   })
   it('settings persist', () => {
-    const st = mem(); writeSettings(st, {sound: false, invert: true, quality: 'lite', reduced: true})
-    expect(readSettings(st)).toEqual({sound: false, invert: true, quality: 'lite', reduced: true})
+    const st = mem(); writeSettings(st, {sound: false, invert: true, quality: 'lite', reduced: true, music: 0.45})
+    expect(readSettings(st)).toEqual({sound: false, invert: true, quality: 'lite', reduced: true, music: 0.45})
   })
 })

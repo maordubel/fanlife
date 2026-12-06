@@ -43,6 +43,9 @@ import {heartOf, recapOf} from '@/lib/life/hood/story/feel/voice'
 import {OPEN, openMeasure, openingShows, slateKey as slateKeyOf, slateMayFire} from '@/lib/life/hood/accept'
 import {clockAfter, clockForMission, clockLabel, dayPart, FIRST_CLOCK, wrapDay} from '@/lib/life/hood/daylight'
 import {soundScene} from '@/lib/life/hood/soundScene'
+import {direct, moodOf, musicPlace, type MusicPlace} from '@/lib/life/hood/music'
+import {setSfxSink} from '@/lib/life/hood/sfx'
+import {townOfClub} from '@/lib/life/hood/bills'
 import {streetLine, type StreetWho} from '@/lib/life/hood/streetTalk'
 import {atBarrier, inStand, pitchCentre} from '@/lib/life/hood/places/stand'
 import {steerFrame, toWorld, wayTo, type SteerFrame, type Way} from '@/lib/life/hood/steer'
@@ -196,7 +199,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   // the feel layer (feel/session.ts): the mission's challenge, his voice, the era; the HUD's clock; the sound when allowed
   const feelRef = useRef<FeelState>(newFeel({born: club.born, country: club.country}))
   const [feelHudV, setFeelHud] = useState<FeelHud | null>(null), [voice, setVoice] = useState<{id: number; text: string} | null>(null)
-  const soundRef = useRef<LifeSound | null>(null), soundOn = useRef(true)
+  const soundRef = useRef<LifeSound | null>(null), soundOn = useRef(true), /** the place the street last named (run events), for the score */ atPlaceRef = useRef<string | null>(null), musicVol = useRef(0.8)
   // THE ALBUM's stickers found in the street (things.ts): kept with the life, shown in the kit bag
   // the cupboard's rail (kit years bought), the last slip's day, and the film that is playing (film.ts)
   const wardRef = useRef<{view: WardrobeView; state: WardState} | null>(null)
@@ -233,12 +236,14 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   const cue = useCallback((name: string) => { if (soundOn.current) soundRef.current?.play(name) }, [])
   const reducedEff = reduced || settings.reduced || osReduced
   const reducedRef = useRef(reducedEff); reducedRef.current = reducedEff
-  soundOn.current = settings.sound
+  soundOn.current = settings.sound; musicVol.current = settings.music
   useEffect(() => {
     // synthesised cues only (sound.ts); browsers refuse audio nobody asked for, so the first gesture wakes it
     const wake = () => { if (!soundOn.current) return; if (!soundRef.current) soundRef.current = new LifeSound(); soundRef.current.wake() }
     window.addEventListener('pointerdown', wake, {once: true}); window.addEventListener('keydown', wake, {once: true})
-    return () => { window.removeEventListener('pointerdown', wake); window.removeEventListener('keydown', wake); soundRef.current?.close(); soundRef.current = null }
+    // the one door for every other sound in the game (sfx.ts): the story's stamps, popups and indicators call it by name
+    setSfxSink(name => { if (soundOn.current) soundRef.current?.play(name) })
+    return () => { setSfxSink(null); window.removeEventListener('pointerdown', wake); window.removeEventListener('keydown', wake); soundRef.current?.close(); soundRef.current = null }
   }, [])
   const qualityEff: Quality = settings.quality ?? quality ?? (coarse ? 'lite' : 'high')
   // the street's small lives: one state per street and picture quality (the picture draws the same spots)
@@ -688,6 +693,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       else if (e.k === 'hit') showBanner('minor', w('hood.ev.hit'))
       else if (e.k === 'place') {
         window.clearTimeout(timers.current.place)
+        atPlaceRef.current = e.id ?? null
         if (e.id) {
           setPlace(e.id); timers.current.place = window.setTimeout(() => setPlace(null), 2600)
           { const st = playRef.current.state; if (!st.flags[BEEN + e.id]) setPlay({...playRef.current, state: {...st, flags: {...st.flags, [BEEN + e.id]: true}}}) }
@@ -872,7 +878,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
 
   /* the loop: fixed steps for the simulation, one picture per frame */
   useEffect(() => {
-    let raf = 0, last = performance.now(), acc = 0, tick = 0, ph = '', kickNow = false, capSig = '', drawn = '', fno = 0, stepGap = 0, stepIn = 0
+    let raf = 0, last = performance.now(), acc = 0, tick = 0, ph = '', kickNow = false, capSig = '', drawn = '', fno = 0, stepGap = 0, stepIn = 0, surface = 'street'
     const redraw = () => { drawn = '' }
     window.addEventListener('resize', redraw)
     const pad = (): Input => {
@@ -1091,8 +1097,14 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
         const g = level.goal, sc = soundScene({clock: clockRef.current, toGround: Math.hypot(sim.x - g.x, sim.z - g.z), matchday: playRef.current.state.day === 6, speed: sim.speed, sprinting: sim.sprinting, covered: isFull(scr) || isCrane(scr), talking: scr === 'dialogue'})
         snd.loop('street', sc.street.name, sc.street.level); snd.loop('ground', sc.ground?.name ?? null, sc.ground?.level ?? 0)
         stepGap = sc.stepEvery
+        // the score (music.ts): by place, town, hour and mission; under talk, gone under a film, below the crowd
+        const h = level.hood, ps = playRef.current.state, open = playRef.current.plan ? ps.open : null
+        const mp: MusicPlace = musicPlace({inHome: !!h?.home && roomAt(h.home, sim.x, sim.z) !== null, inSchool: !!h?.yard && (inYard(h.yard, sim.x, sim.z) || schoolRoomAt(h.yard, sim.x, sim.z) !== null), inStand: !!h?.stand && (inStand(h.stand, sim.x, sim.z) || atBarrier(h.stand, sim.x, sim.z)), nearKiosk: atPlaceRef.current === 'kiosk'})
+        const mu = direct({place: mp, town: townOfClub(club.id), clock: clockRef.current, dayIx: dayIndex(ps.week, ps.day), matchday: ps.day === 6, mood: open ? moodOf({id: open.id, challenge: feelRef.current.ch?.c.kind ?? null}) : null, talking: scr === 'dialogue', film: !!filmRef.current, crowd: Math.min(1, (sc.ground?.level ?? 0) * 2), covered: isFull(scr) || isCrane(scr), volume: musicVol.current, quiet: reducedRef.current})
+        snd.music(mu.track, mu.level, mu.fade)
+        surface = mp === 'stand' ? 'terrace' : mp === 'home' || mp === 'school' || mp === 'hall' ? 'floor' : 'street'
       }
-      if (snd && playing && stepGap > 0) { stepIn -= real; if (stepIn <= 0) { stepIn = stepGap; snd.setSurface('street'); snd.play('step') } } else stepIn = 0.1
+      if (snd && playing && stepGap > 0) { stepIn -= real; if (stepIn <= 0) { stepIn = stepGap; snd.setSurface(surface); snd.play('step') } } else stepIn = 0.1
       if (playing) {
         const fm = playRef.current.plan ? null : focusOf(playRef.current)
         const tg = hudTarget(run, waypointRef.current, tracksGiver({done: playRef.current.state.done.length, looking: lookingRef.current, giver: fm?.giver ?? null}) ? fm!.giver : null)

@@ -11,10 +11,12 @@ import {ROUTES, STAGES, type StoryState} from './story/types'
 /** the story's own part of a save: the director's state, and where the open mission stands in the street */
 export type StorySave = {state: StoryState; /** the open mission's approach, as `mission/approach` */ plan: string | null; /** the complication's answer, once given */ choice: string | null}
 export type HoodSave = {v: 1; name: string; job: JobState; step: number; got: boolean[]; x: number; z: number; t: number; waypoint: PlaceId | null; wear: boolean; /** absent in a save from before the story: such a save starts the story at its beginning */ story?: StorySave; /** the street's clock, minutes of the day (absent in a save from before the day turned: it opens on the matchday afternoon) */ clock?: number; /** THE ALBUM's stickers found in the street, by id, in the order found */ cards?: string[]; /** the kit years bought off the kiosk rail (cupboard.ts) */ shirts?: number[]; /** the story day of the last slip filled in (slip.ts) */ slip?: string}
-export type HoodSettings = {sound: boolean; invert: boolean; quality: 'lite' | 'high' | null; reduced: boolean}
+export type HoodSettings = {sound: boolean; invert: boolean; quality: 'lite' | 'high' | null; reduced: boolean; /** the score's volume, 0..1 (music.ts): off, low or normal */ music: number}
 export type Store = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>
 
-export const DEFAULT_SETTINGS: HoodSettings = {sound: true, invert: false, quality: null, reduced: false}
+export const DEFAULT_SETTINGS: HoodSettings = {sound: true, invert: false, quality: null, reduced: false, music: 0.8}
+/** the three music steps the settings offer */
+export const MUSIC_STEPS = {off: 0, low: 0.45, full: 0.8} as const
 export const saveKey = (clubId: string): string => `fanlife.life.hood.v1.${clubId}`
 export const settingsKey = 'fanlife.life.hood.settings.v1'
 const PLACES: readonly string[] = ['home', 'kiosk', 'corner', 'school', 'pitch', 'ground']
@@ -78,7 +80,7 @@ export function readSettings(store: Store | null): HoodSettings {
   try {
     const o = JSON.parse(store?.getItem(settingsKey) ?? 'null') as Partial<HoodSettings> | null
     if (!o) return {...DEFAULT_SETTINGS}
-    return {sound: o.sound !== false, invert: o.invert === true, quality: o.quality === 'lite' || o.quality === 'high' ? o.quality : null, reduced: o.reduced === true}
+    return {sound: o.sound !== false, invert: o.invert === true, quality: o.quality === 'lite' || o.quality === 'high' ? o.quality : null, reduced: o.reduced === true, music: typeof o.music === 'number' && Number.isFinite(o.music) ? Math.max(0, Math.min(1, o.music)) : DEFAULT_SETTINGS.music}
   } catch { return {...DEFAULT_SETTINGS} }
 }
 export function writeSettings(store: Store | null, s: HoodSettings): void { try { store?.setItem(settingsKey, JSON.stringify(s)) } catch { /* not saved */ } }

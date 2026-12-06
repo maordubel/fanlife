@@ -2,7 +2,7 @@
 /** LIFE · the game — the screens that are not the street: boot, title, name entry, cinematic, pause, settings, help, job card. */
 import Link from 'next/link'
 import {useEffect, useRef, useState} from 'react'
-import type {HoodSettings} from '@/lib/life/hood/save'
+import {MUSIC_STEPS, type HoodSettings} from '@/lib/life/hood/save'
 import {Icon} from './Icons'
 import {Spin} from './Spin'
 import css from './hood.module.css'
@@ -128,6 +128,11 @@ export function Settings({w, s, quality, onChange, onBack}: {w: W; s: HoodSettin
       <h1 className={css.lgH1}>{w('hood.set.title')}</h1>
       <div className={css.lgRows}>
         <Switch w={w} label={w('hood.set.sound')} on={s.sound} onChange={v => onChange({...s, sound: v})} />
+        <div className={css.lgRow}><span id="lg-music">{w('hood.set.music')}</span>
+          <div className={css.lgSeg} role="radiogroup" aria-labelledby="lg-music">
+            {(['off', 'low', 'full'] as const).map(k => <button key={k} type="button" role="radio" aria-checked={Math.abs(s.music - MUSIC_STEPS[k]) < 0.05} disabled={!s.sound} onClick={() => onChange({...s, music: MUSIC_STEPS[k]})}>{w(`hood.set.music.${k}`)}</button>)}
+          </div>
+        </div>
         <Switch w={w} label={w('hood.set.invert')} on={s.invert} onChange={v => onChange({...s, invert: v})} />
         <div className={css.lgRow}><span id="lg-quality">{w('hood.set.quality')}</span>
           <div className={css.lgSeg} role="radiogroup" aria-labelledby="lg-quality">
