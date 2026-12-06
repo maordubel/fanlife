@@ -1,0 +1,321 @@
+{
+  "week": "2026-W50",
+  "monday": "2026-12-07",
+  "built": "2026-12-06T22:24:12.468Z",
+  "shorts": [
+    {
+      "kind": "quiz",
+      "club": "hapoel-petah-tikva",
+      "prompt": "Turn back the clock: 21 Feb 2014 in the Israeli League. A 1-1 draw — against which club?",
+      "options": [
+        "Hakoah Ramat Gan",
+        "Hapoel Nazareth Illit",
+        "Bnei Sakhnin",
+        "Hapoel Ra'anana"
+      ],
+      "answer": "Hakoah Ramat Gan",
+      "explanation": "Hakoah Ramat Gan 1-1 Hapoel Petah Tikva, Israeli League, 21 Feb 2014.",
+      "source": {
+        "title": "Hapoel Petah Tikva Museum — 2013/14",
+        "url": "https://hpt.co.il/seasons/2014",
+        "confidence": 2
+      },
+      "qid": "q_76e18c2b4dde1359",
+      "day": "Mon",
+      "hook": "If you know, you know. Hapoel Petah Tikva edition",
+      "clubName": "Hapoel Petah Tikva",
+      "primary": "#1F4E9C",
+      "on": "#FFFFFF",
+      "secondary": "#FFFFFF",
+      "url": "https://fanlife.dubelteam.com/clubs/hapoel-petah-tikva/trivia",
+      "gate": "trivia",
+      "title": "If you know, you know. Hapoel Petah Tikva edition #Shorts",
+      "caption": "If you know, you know. Hapoel Petah Tikva edition 👀\nAnswer in the comments before the reveal — then play the full round on FAN LIFE (link in bio).\n\n#FANLIFE #HapoelPetahTikva #HPT #IsraeliFootball #FootballQuiz #FootballTrivia #Shorts",
+      "comment": "Answer: Hakoah Ramat Gan\nHakoah Ramat Gan 1-1 Hapoel Petah Tikva, Israeli League, 21 Feb 2014.\nPlay the full Hapoel Petah Tikva round: https://fanlife.dubelteam.com/clubs/hapoel-petah-tikva/trivia",
+      "tags": "#FANLIFE #HapoelPetahTikva #HPT #IsraeliFootball #FootballQuiz #FootballTrivia"
+    },
+    {
+      "kind": "whoami",
+      "club": "olympiacos",
+      "prompt": "Who am I?",
+      "clues": [
+        {
+          "label": "Era",
+          "value": "First recorded at the club in the 2000s."
+        },
+        {
+          "label": "Position",
+          "value": "A defender."
+        },
+        {
+          "label": "Competition",
+          "value": "Started a UEFA Champions League match for the club."
+        },
+        {
+          "label": "Team sheet",
+          "value": "Started against Lyon — UEFA Champions League, 19 Oct 2005."
+        },
+        {
+          "label": "Goal",
+          "value": "Scored against Real Madrid — UEFA Champions League, 6 Dec 2005."
+        }
+      ],
+      "answer": "Erol Bulut",
+      "explanation": "Erol Bulut — Olympiacos, 2005–2010.",
+      "source": null,
+      "qid": "olympiacos:arch-m-9809b545d26f",
+      "day": "Tue",
+      "hook": "Five clues. One Olympiacos player. Who is it?",
+      "clubName": "Olympiacos",
+      "primary": "#D71920",
+      "on": "#FFFFFF",
+      "secondary": "#FFFFFF",
+      "url": "https://fanlife.dubelteam.com/clubs/olympiacos/blind-cow",
+      "gate": "blind-cow",
+      "title": "Five clues. One Olympiacos player. Who is it? #Shorts",
+      "caption": "Five clues. One Olympiacos player. Who is it? 👀\nAnswer in the comments before the reveal — then play the full round on FAN LIFE (link in bio).\n\n#FANLIFE #Olympiacos #Thrylos #SuperLeagueGreece #FootballQuiz #FootballTrivia #FootballNerd #Shorts",
+      "comment": "Answer: Erol Bulut\nErol Bulut — Olympiacos, 2005–2010.\nPlay the full Olympiacos round: https://fanlife.dubelteam.com/clubs/olympiacos/blind-cow",
+      "tags": "#FANLIFE #Olympiacos #Thrylos #SuperLeagueGreece #FootballQuiz #FootballTrivia #FootballNerd"
+    },
+    {
+      "kind": "score",
+      "club": "panathinaikos",
+      "prompt": "Panathinaikos v Olympiacos in the Greek Super League play-offs, 9 Apr 2023. Name the final score (Panathinaikos first).",
+      "options": [
+        "3-1",
+        "2-0",
+        "0-2",
+        "4-0"
+      ],
+      "answer": "2-0",
+      "explanation": "Panathinaikos 2-0 Olympiacos, Greek Super League play-offs, 9 Apr 2023.",
+      "source": {
+        "title": "results-2022-2023",
+        "url": "https://www.pao.gr/en/the-matches/results/?seasons=season-2022-2023&leagues=all",
+        "confidence": 2
+      },
+      "qid": "q_2cce650df1ae2955",
+      "day": "Wed",
+      "hook": "Guess the score. Panathinaikos edition",
+      "clubName": "Panathinaikos",
+      "primary": "#0B7A3B",
+      "on": "#FFFFFF",
+      "secondary": "#FFFFFF",
+      "url": "https://fanlife.dubelteam.com/clubs/panathinaikos/trivia",
+      "gate": "trivia",
+      "title": "Guess the score. Panathinaikos edition #Shorts",
+      "caption": "Guess the score. Panathinaikos edition 👀\nAnswer in the comments before the reveal — then play the full round on FAN LIFE (link in bio).\n\n#FANLIFE #Panathinaikos #PAO #SuperLeagueGreece #GuessTheScore #FootballQuiz #RetroFootball #Shorts",
+      "comment": "Answer: 2-0\nPanathinaikos 2-0 Olympiacos, Greek Super League play-offs, 9 Apr 2023.\nPlay the full Panathinaikos round: https://fanlife.dubelteam.com/clubs/panathinaikos/trivia",
+      "tags": "#FANLIFE #Panathinaikos #PAO #SuperLeagueGreece #GuessTheScore #FootballQuiz #RetroFootball"
+    },
+    {
+      "kind": "order",
+      "club": "aek-athens",
+      "prompt": "Oldest first. Put them in order.",
+      "items": [
+        "The new stadium in Nea Filadelfeia opens",
+        "Olympiakos Piraeus 3-0 AEK Athen",
+        "A friendly in Belgrade while the city is under bombing",
+        "Olympiacos 0-1 AEK Athens"
+      ],
+      "answer": "Olympiacos 0-1 AEK Athens (1989) → A friendly in Belgrade while the city is under bombing (1999) → Olympiakos Piraeus 3-0 AEK Athen (2019) → The new stadium in Nea Filadelfeia opens (2022)",
+      "order": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "years": [
+        "1989",
+        "1999",
+        "2019",
+        "2022"
+      ],
+      "explanation": "",
+      "source": null,
+      "day": "Thu",
+      "hook": "Oldest first. AEK Athens fans only",
+      "clubName": "AEK Athens",
+      "primary": "#F3C613",
+      "on": "#151515",
+      "secondary": "#FFFFFF",
+      "url": "https://fanlife.dubelteam.com/clubs/aek-athens/timeline",
+      "gate": "timeline",
+      "title": "Oldest first. AEK Athens fans only #Shorts",
+      "caption": "Oldest first. AEK Athens fans only 👀\nAnswer in the comments before the reveal — then play the full round on FAN LIFE (link in bio).\n\n#FANLIFE #AEK #AEKAthens #SuperLeagueGreece #GuessTheYear #FootballTrivia #FootballHistory #Shorts",
+      "comment": "Answer: Olympiacos 0-1 AEK Athens (1989) → A friendly in Belgrade while the city is under bombing (1999) → Olympiakos Piraeus 3-0 AEK Athen (2019) → The new stadium in Nea Filadelfeia opens (2022)\nPlay the full AEK Athens round: https://fanlife.dubelteam.com/clubs/aek-athens/timeline",
+      "tags": "#FANLIFE #AEK #AEKAthens #SuperLeagueGreece #GuessTheYear #FootballTrivia #FootballHistory"
+    },
+    {
+      "kind": "scorer",
+      "club": "celtic",
+      "prompt": "Whose name went on the scoresheet for Celtic against Midtjylland in the UEFA Champions League on 20 Jul 2021?",
+      "options": [
+        "Callum McGregor",
+        "Liel Abada",
+        "David Turnbull",
+        "Nir Bitton"
+      ],
+      "answer": "Liel Abada",
+      "explanation": "Celtic 1-1 Midtjylland, UEFA Champions League, 20 Jul 2021. Liel Abada scored for Celtic.",
+      "source": {
+        "title": "UEFA: Celtic 1-1 Midtjylland, 2021-07-20",
+        "url": "https://www.uefa.com/uefachampionsleague/match/2032593--",
+        "confidence": 2
+      },
+      "qid": "q_7bde989b3ebb24ee",
+      "day": "Fri",
+      "hook": "Who scored it? Celtic edition",
+      "clubName": "Celtic",
+      "primary": "#0B7A3B",
+      "on": "#FFFFFF",
+      "secondary": "#FFFFFF",
+      "url": "https://fanlife.dubelteam.com/clubs/celtic/trivia",
+      "gate": "trivia",
+      "title": "Who scored it? Celtic edition #Shorts",
+      "caption": "Who scored it? Celtic edition 👀\nAnswer in the comments before the reveal — then play the full round on FAN LIFE (link in bio).\n\n#FANLIFE #Celtic #CelticFC #COYBIG #SPFL #Goals #FootballMemories #Shorts",
+      "comment": "Answer: Liel Abada\nCeltic 1-1 Midtjylland, UEFA Champions League, 20 Jul 2021. Liel Abada scored for Celtic.\nPlay the full Celtic round: https://fanlife.dubelteam.com/clubs/celtic/trivia",
+      "tags": "#FANLIFE #Celtic #CelticFC #COYBIG #SPFL #Goals #FootballMemories"
+    },
+    {
+      "kind": "tf",
+      "club": "hapoel-tel-aviv",
+      "prompt": "Scoreboard check: Hapoel Tel Aviv v Maccabi Netanya, 28 Oct 1989 in the Toto Cup. It finished 3-2 (Hapoel Tel Aviv first). True or false?",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": "False",
+      "explanation": "Hapoel Tel Aviv 3-1 Maccabi Netanya, Toto Cup, 28 Oct 1989.",
+      "source": {
+        "title": "תיעוד כובשים · העותק השמור ב־FANLIFE",
+        "url": "https://raw.githubusercontent.com/maordubel/fanlife/8422603f43ed4617b35afbd8f93c1879e3f648d1/content/manual/match-scorers.json",
+        "confidence": 2
+      },
+      "qid": "q_2eb535c2bd0562ea",
+      "day": "Sat",
+      "hook": "True or false? Hapoel Tel Aviv fans only",
+      "clubName": "Hapoel Tel Aviv",
+      "primary": "#B02D10",
+      "on": "#FFFFFF",
+      "secondary": "#FFFFFF",
+      "url": "https://fanlife.dubelteam.com/clubs/hapoel-tel-aviv/trivia",
+      "gate": "trivia",
+      "title": "True or false? Hapoel Tel Aviv fans only #Shorts",
+      "caption": "True or false? Hapoel Tel Aviv fans only 👀\nAnswer in the comments before the reveal — then play the full round on FAN LIFE (link in bio).\n\n#FANLIFE #HapoelTelAviv #Hapoel #IsraeliFootball #FootballQuiz #FootballTrivia #Shorts",
+      "comment": "Answer: False\nHapoel Tel Aviv 3-1 Maccabi Netanya, Toto Cup, 28 Oct 1989.\nPlay the full Hapoel Tel Aviv round: https://fanlife.dubelteam.com/clubs/hapoel-tel-aviv/trivia",
+      "tags": "#FANLIFE #HapoelTelAviv #Hapoel #IsraeliFootball #FootballQuiz #FootballTrivia"
+    },
+    {
+      "kind": "decade",
+      "club": "zrinjski-mostar",
+      "prompt": "Zvonimir Kožulj joins the Zrinjski Mostar story. In which decade does he first appear?",
+      "options": [
+        "2000s",
+        "2010s",
+        "2020s",
+        "1990s"
+      ],
+      "answer": "2020s",
+      "explanation": "Zvonimir Kožulj's recorded years at Zrinjski Mostar: 2023–2024.",
+      "source": {
+        "title": "Wikipedia: HSK Zrinjski Mostar and UEFA competition pages",
+        "url": "https://en.wikipedia.org/wiki/H%C5%A0K_Zrinjski_Mostar",
+        "confidence": 3
+      },
+      "qid": "q_e30a402beeefba78",
+      "day": "Sun",
+      "hook": "Zrinjski Mostar fans: when did he play for you?",
+      "clubName": "Zrinjski Mostar",
+      "primary": "#C92D39",
+      "on": "#FFFFFF",
+      "secondary": "#FFFFFF",
+      "url": "https://fanlife.dubelteam.com/clubs/zrinjski-mostar/trivia",
+      "gate": "trivia",
+      "title": "Zrinjski Mostar fans: when did he play for you? #Shorts",
+      "caption": "Zrinjski Mostar fans: when did he play for you? 👀\nAnswer in the comments before the reveal — then play the full round on FAN LIFE (link in bio).\n\n#FANLIFE #Zrinjski #HSKZrinjski #ZrinjskiMostar #GuessTheYear #FootballTrivia #FootballHistory #Shorts",
+      "comment": "Answer: 2020s\nZvonimir Kožulj's recorded years at Zrinjski Mostar: 2023–2024.\nPlay the full Zrinjski Mostar round: https://fanlife.dubelteam.com/clubs/zrinjski-mostar/trivia",
+      "tags": "#FANLIFE #Zrinjski #HSKZrinjski #ZrinjskiMostar #GuessTheYear #FootballTrivia #FootballHistory"
+    }
+  ],
+  "film": {
+    "feature": "legends-manager",
+    "name": "Legends Manager",
+    "title": "Manage your club's legends for a whole season | FAN LIFE Legends Manager",
+    "path": "/all-football/legends",
+    "shots": [
+      {
+        "name": "door"
+      },
+      {
+        "name": "run",
+        "click": "{club}"
+      },
+      {
+        "name": "deeper",
+        "scroll": 600
+      }
+    ],
+    "beats": [
+      {
+        "shot": "door",
+        "say": "Legends Manager: take your club's legends, and play a full season with them."
+      },
+      {
+        "shot": "run",
+        "say": "You draft the squad from the club's own history, inside a budget. Every player is rated in stars, never in numbers."
+      },
+      {
+        "shot": "run",
+        "say": "Then the matches play live. At half time, on the hour and with fifteen to go, you decide what changes."
+      },
+      {
+        "shot": "deeper",
+        "say": "Pick a captain, survive the injuries and the cards, and see if your legends can win the league."
+      }
+    ],
+    "hook": "Your club's legends. One season. You're the manager.",
+    "clubs": [
+      {
+        "id": "panathinaikos",
+        "name": "Panathinaikos",
+        "primary": "#0B7A3B"
+      },
+      {
+        "id": "aek-athens",
+        "name": "AEK Athens",
+        "primary": "#F3C613"
+      },
+      {
+        "id": "st-pauli",
+        "name": "FC St. Pauli",
+        "primary": "#5A3A22"
+      },
+      {
+        "id": "celtic",
+        "name": "Celtic",
+        "primary": "#0B7A3B"
+      },
+      {
+        "id": "hapoel-tel-aviv",
+        "name": "Hapoel Tel Aviv",
+        "primary": "#B02D10"
+      },
+      {
+        "id": "zrinjski-mostar",
+        "name": "Zrinjski Mostar",
+        "primary": "#C92D39"
+      },
+      {
+        "id": "hapoel-petah-tikva",
+        "name": "Hapoel Petah Tikva",
+        "primary": "#1F4E9C"
+      },
+      {
+        "id": "olympiacos",
+        "name": "Olympiacos",
+        "primary": "#D71920"
+      }
+    ]
+  }
+}

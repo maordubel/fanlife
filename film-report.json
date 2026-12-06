@@ -1,0 +1,18 @@
+{
+  "made": true,
+  "feature": "legends-manager",
+  "club": "aek-athens",
+  "url": "https://fanlife.dubelteam.com/all-football/legends",
+  "tried": [
+    {
+      "club": "panathinaikos",
+      "url": "https://fanlife.dubelteam.com/all-football/legends",
+      "why": "Page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"https://fanlife.dubelteam.com/all-football/legends\", waiting until \"networkidle\"\n"
+    }
+  ],
+  "seconds": 68.2,
+  "mb": 17.0,
+  "file": "fl-feature-legends-manager.mp4",
+  "title": "Manage your club's legends for a whole season | FAN LIFE Legends Manager",
+  "description": "Your club's legends. One season. You're the manager. Legends Manager on FAN LIFE, shown with AEK Athens: Legends Manager: take your club's legends, and play a full season with them. You draft the squad from the club's own history, inside a budget. Every player is rated in stars, never in numbers. Then the matches play live. At half time, on the hour and with fifteen to go, you decide what changes. Pick a captain, survive the injuries and the cards, and see if your legends can win the league.\n\n▶ Play it: https://fanlife.dubelteam.com/all-football/legends\n\nNarration is synthetic. #FANLIFE #FootballGames #FootballFans"
+}
