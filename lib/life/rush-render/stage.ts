@@ -25,6 +25,10 @@ import {dressStand} from './look/stand'
 import {dressHome} from './look/home'
 import {dressSchool, type SchoolCut} from './look/school'
 import {dressCourt} from './look/court'
+import {dressPlaces, type Places} from './look/places'
+import {placesLook} from '@/lib/life/hood/places/worker'
+import {eraGrade} from '@/lib/life/hood/era'
+import {hallLens, inHall} from '@/lib/life/hood/places/hall'
 import {courtLens, inCourt} from '@/lib/life/hood/places/court'
 import {inYard, schoolCornerLens, schoolLens, schoolRoomAt, yardLens, type SchoolRoom} from '@/lib/life/hood/places/school'
 import {yardOpen} from '@/lib/life/hood/school'
@@ -138,7 +142,7 @@ function canvasTex(w: number, h: number, draw: (g: CanvasRenderingContext2D, w: 
   return t
 }
 /** the ground that belongs to a place (the school, the court): no row of houses is built across it */
-const lotsOf = (level: Level): {x0: number; x1: number; z0: number; z1: number}[] => [...(level.hood?.yard ? [level.hood.yard.lot] : []), ...(level.hood?.court ? [level.hood.court.lot] : [])]
+const lotsOf = (level: Level): {x0: number; x1: number; z0: number; z1: number}[] => [...(level.hood?.yard ? [level.hood.yard.lot] : []), ...(level.hood?.court ? [level.hood.court.lot] : []), ...(level.hood?.hall ? [level.hood.hall.lot] : [])]
 function seeded(seed: number) { let s = (seed >>> 0) % 2147483647 || 1984; return () => (s = (s * 16807) % 2147483647) / 2147483647 }
 
 /* ───────────── the stage ───────────── */
@@ -743,19 +747,26 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   const shirtProp = new THREE.Mesh(keep(new THREE.PlaneGeometry(1, 1.12)), keep(new THREE.MeshBasicMaterial({transparent: true, side: THREE.DoubleSide, alphaTest: 0.2, toneMapped: false})))
   shirtProp.visible = false; shirtProp.userData.dayFixed = true; shirtProp.renderOrder = 4; scene.add(shirtProp)
   const doorLights: THREE.PointLight[] = []
-  const hoodDress: HoodDress | null = level.hood ? dressHood({lights: doorLights, scene, keep, level, skin, night, lite, banned: h => bannedColour(h, skin), tint, person: (L, id) => { const nb = neighbourBody(streetYear()); const f = lookFig(L, {rank: 1, female: id === 'neighbour' ? nb.female : undefined, cast: id === 'dad' ? 'father' : id === 'kiosk' ? 'father_heavy' : id === 'neighbour' ? nb.cast : id === 'mate' ? 'teen' : undefined, scale: id === 'mate' ? 0.81 : id === 'neighbour' ? nb.height / 1.87 : undefined, drop: id ? NEVER_WORN[id] : undefined}); if (id) named.set(id, f); return f }, sign: (a, b, c, w, h) => signTex(a, b, c, w, h)}) : null
+  const hoodDress: HoodDress | null = level.hood ? dressHood({look: level.hood ? placesLook(spec.skin, level.hood.year) : undefined, lights: doorLights, scene, keep, level, skin, night, lite, banned: h => bannedColour(h, skin), tint, person: (L, id) => { const nb = neighbourBody(streetYear()); const f = lookFig(L, {rank: 1, female: id === 'neighbour' ? nb.female : undefined, cast: id === 'dad' ? 'father' : id === 'kiosk' ? 'father_heavy' : id === 'neighbour' ? nb.cast : id === 'mate' ? 'teen' : undefined, scale: id === 'mate' ? 0.81 : id === 'neighbour' ? nb.height / 1.87 : undefined, drop: id ? NEVER_WORN[id] : undefined}); if (id) named.set(id, f); return f }, sign: (a, b, c, w, h) => signTex(a, b, c, w, h)}) : null
   // the flat behind the front door (look/home.ts): part of the street's own scene
   let doorScarf: THREE.Object3D | null = null, courtBall: THREE.Mesh | null = null
   // the one indoor lens takes the ceiling off and cuts the walls nearest it down (look/home.ts, look/school.ts)
   let homeShow: ((on: boolean) => void) | null = null
   let homeCut: ((on: boolean) => void) | null = null, schoolCut: ((how: SchoolCut) => void) | null = null, cutNow = ''
   const cutAway = (how: 'off' | 'home' | SchoolCut) => { if (how === cutNow) return; cutNow = how; homeCut?.(how === 'home'); schoolCut?.(how === 'home' || how === 'off' ? 'off' : how) }
-  if (level.hood?.home) { try { const hd = dressHome({scene, plan: level.hood.home, skin, lite, keep, std, floor: (k, m) => ground(k, m), banned: h => bannedColour(h, skin)}); doorScarf = hd.doorScarf; homeCut = hd.cut; homeShow = hd.show } catch { /* a flat that cannot be built leaves the door a wall */ } }
+  if (level.hood?.home) { try { const hd = dressHome({look: placesLook(spec.skin, level.hood.year), scene, plan: level.hood.home, skin, lite, keep, std, floor: (k, m) => ground(k, m), banned: h => bannedColour(h, skin)}); doorScarf = hd.doorScarf; homeCut = hd.cut; homeShow = hd.show } catch { /* a flat that cannot be built leaves the door a wall */ } }
   // the school behind its gate (look/school.ts): the yard, the corridor and one classroom, in the street's own scene
   let schoolDress: {update(clock: number): void; cut(how: SchoolCut): void} | null = null
   if (level.hood?.yard) { try { schoolDress = dressSchool({scene, plan: level.hood.yard, skin, lite, night, keep, std, floor: (k, m) => ground(k, m), banned: h => bannedColour(h, skin), rnd: seeded(spec.seed ^ 6045697)}); schoolCut = schoolDress.cut } catch { /* a school that cannot be built leaves the gate a front */ } }
   // the court beside the second side street (look/court.ts); a court that cannot be built leaves the old painted rectangle
   if (level.hood?.court) { try { dressCourt({scene, plan: level.hood.court, skin, lite, night, keep, std, floor: (k, m) => ground(k, m), banned: h => bannedColour(h, skin), rnd: seeded(spec.seed ^ 5190337)}) } catch { /* nothing */ } }
+  // THE WORKER's places in 3D (look/places.ts): the ground's street front, Tel Aviv's bus canopy, Hapoel's hall
+  let placesDress: Places | null = null
+  if (level.hood) { try { placesDress = dressPlaces({scene, level, skin, look: placesLook(spec.skin, level.hood.year), lite, night, keep, banned: h => bannedColour(h, skin), rnd: seeded(spec.seed ^ 7368787), floor: m => ground('boards', m)}) } catch { placesDress = null } }
+  // QA probes (no effect on play): every era tag in the built scene with its count, and how the places were built
+  if (level.hood && typeof window !== 'undefined') Object.assign(window, {
+    __hoodEra: () => { const n: Record<string, number> = {}; scene.traverse(o => { const e = o.userData.era; for (const id of typeof e === 'string' ? [e] : Array.isArray(e) ? e as string[] : []) n[id] = (n[id] ?? 0) + 1 }); return {year: level.hood?.year ?? null, tags: n} },
+    __hoodPlaces: () => placesDress?.probe() ?? null })
   let homeRoom: RoomId | SchoolRoom | 'in' | null = null, homeCorner = -1
   type Npc = {fig: THREE.Group; step: number; extra: THREE.Group[]; x: number; z: number}
   const npcs: Npc[] = []
@@ -1018,9 +1029,11 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   const bloom = lite ? null : new UnrealBloomPass(new THREE.Vector2(256, 256), bloomBase, dusk ? 0.5 : 0.6, dusk ? 1.05 : night ? 0.9 : 1.1)
   if (bloom) composer.addPass(bloom)
   const grade = new ShaderPass({
-    uniforms: {tDiffuse: {value: null}, uTime: {value: 0}, uSpeed: {value: 0}, uHeart: {value: 0}, uFlash: {value: 0}, uTint: {value: C(skin.p)}, uAspect: {value: 1}, uNight: {value: dusk ? 0.55 : night ? 1 : 0}, uClose: {value: 0}, uWarm: {value: 0}, uFocus: {value: 0}},
+    uniforms: {tDiffuse: {value: null}, uTime: {value: 0}, uSpeed: {value: 0}, uHeart: {value: 0}, uFlash: {value: 0}, uTint: {value: C(skin.p)}, uAspect: {value: 1}, uNight: {value: dusk ? 0.55 : night ? 1 : 0}, uClose: {value: 0}, uWarm: {value: 0}, uFocus: {value: 0},
+      // the grade of the street's years, measured off THE WORKER's plates of the same places (lib/life/hood/era.ts → eraGrade)
+      uEraWarm: {value: level.hood ? eraGrade(level.hood.year).warm : 1}, uEraSat: {value: level.hood ? eraGrade(level.hood.year).sat : 1}, uEraLift: {value: level.hood ? eraGrade(level.hood.year).lift : 0}, uEraCon: {value: level.hood ? eraGrade(level.hood.year).con : 1}},
     vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
-    fragmentShader: `uniform sampler2D tDiffuse; uniform float uTime,uSpeed,uFlash,uAspect,uHeart,uNight,uClose,uWarm,uFocus; uniform vec3 uTint; varying vec2 vUv;
+    fragmentShader: `uniform sampler2D tDiffuse; uniform float uTime,uSpeed,uFlash,uAspect,uHeart,uNight,uClose,uWarm,uFocus,uEraWarm,uEraSat,uEraLift,uEraCon; uniform vec3 uTint; varying vec2 vUv;
       float h(float n){ return fract(sin(n)*43758.5453); }
       void main(){ vec2 p=vUv-.5; p.x*=uAspect; float r=length(p); vec2 dir=normalize(vUv-.5+1e-5);
         // a lens: a hair of colour fringing at the edge always, more at speed
@@ -1039,8 +1052,8 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
         // warmth: the lights go to amber and bloom a little into what is beside them
         c*=mix(vec3(1.),vec3(1.12,1.0,.84),uWarm*.7); c+=vec3(1.,.7,.4)*pow(max(l-.22,0.),1.4)*.3*uWarm;
         // saturation up, then a filmic S round middle grey: blacks that are black, whites that keep their colour
-        l=dot(c,vec3(.2126,.7152,.0722)); c=max(mix(vec3(l),c,1.02),0.); // a saturated light pushed past zero would be NaN under pow: a black hole
-        c=pow(c/.18,vec3(1.1))*.18;
+        l=dot(c,vec3(.2126,.7152,.0722)); c=max(mix(vec3(l),c,1.02*uEraSat),0.); c*=vec3(uEraWarm,1.,1./uEraWarm); c+=uEraLift*.18; // a saturated light pushed past zero would be NaN under pow: a black hole
+        c=pow(c/.18,vec3(1.1*uEraCon))*.18;
         // speed: streaks at the rim; tired: a heartbeat that darkens the edge in the club's colour
         float a=atan(p.y,p.x); float n=h(floor(a*70.)+floor(uTime*14.)); c+=smoothstep(.93,1.,n)*smoothstep(.42,1.05,r)*uSpeed*.22*vec3(.9,.95,1.);
         float beat=pow(max(0.,sin(uTime*7.5)),6.)*uHeart;
@@ -1348,6 +1361,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
 
     ambNow = lifeDress ? lifeDress.update(sim, view.hood?.amb ?? null, t, dt, view.hood?.street ?? null) : null
     const film = level.hood ? view.film ?? null : null
+    placesDress?.update(sim.x, sim.z)
     talkFace = hoodDress ? hoodDress.update(sim, view, t, dt, talkDir, ambNow, child, hero, film ? new Set(film.cast.map(c => c.who)) : null) : null
     // the morning after a loss he lived the kiosk's shutter is half down (streetBrain.ts, from the host's `street:mood`)
     if (hoodDress) { const sc = view.hood?.street; hoodDress.shutter(!!sc && shutterHalf(sc)) }
@@ -1610,6 +1624,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
       const yardNow = level.hood?.yard && inYard(level.hood.yard, sim.x, sim.z) ? level.hood.yard : null
       if (yardNow) { const q = yardLens(yardNow, camPos.x, camPos.z); camPos.x = q.x; camPos.z = q.z }
       else if (level.hood?.court && inCourt(level.hood.court, sim.x, sim.z)) { const q = courtLens(level.hood.court, camPos.x, camPos.z); camPos.x = q.x; camPos.z = q.z }
+      else if (level.hood?.hall && inHall(level.hood.hall, sim.x, sim.z)) { const q = hallLens(level.hood.hall, camPos.x, camPos.z); camPos.x = q.x; camPos.z = q.z }
       else if (dusk && !level.crossings.some(c => Math.abs(camPos.z - c) < 8)) camPos.x = THREE.MathUtils.clamp(camPos.x, -(level.walk - 0.8), level.walk - 0.8)
       // a lamp post is never between the lens and the boy: if one stands on that line (they are every 16 m along the
       // kerb, look/dusk.ts), the lens slides round it toward the open road, eased so it is a drift and not a jump

@@ -503,6 +503,7 @@ describe('פרויקט משותף עם DUBID — THE WORKER touches only what it
       '20261201100000_worker_album_bots.sql', // 1.12.2026: THE ALBUM's house collectors (docs/rules/album-aces-awards.md) — standalone
       '20261201110000_worker_album_page_7.sql', // 1.12.2026: THE ALBUM's page 7 on its date (docs/rules/album-aces-awards.md) — standalone
       '20261201120000_worker_album_bag.sql', // 1.12.2026: THE ALBUM's swap bag; an ace man is ace-only (docs/rules/album-aces-awards.md) — standalone
+      '20261206120000_worker_life_save.sql', // 6.12.2026: LIFE's cloud save, one row per player and club (docs/rules/life-score.md) — standalone
       '20261009180000_worker_game_origin.sql', // one closet, two apps: game-built shirts (supabase/tests/73-game-origin.sql)
       '20261009210000_worker_market_text_search.sql', // search by words (supabase/tests/70-market-search.sql)
       '20261014120000_worker_market_managed_listings.sql', // 14.10.2026: managed listings + admin copy of activity

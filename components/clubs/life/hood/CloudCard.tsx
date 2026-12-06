@@ -13,7 +13,7 @@ export function CloudCard({w, onClose}: {w: (k: string) => string; onClose: () =
   return (
     <div className={css.lgCloudWrap + ' z-[60]'} role="dialog" aria-modal="true" aria-label={w('hood.cloud.title')} data-life="hood-cloud">
       <section className={css.lgCard + ' ' + css.lgCloud}>
-        <div className={css.lgBar}><span className={css.lgBrandMark}>{w('hood.brand')}</span><button type="button" className={css.lgIconBtn} aria-label={w('hood.cloud.close')} onClick={onClose}><Icon n="back" /></button></div>
+        <div className={css.lgBar}><span className={css.lgBrandMark}>{w('hood.brand')}</span><button type="button" className={`${css.lgIconBtn} min-h-tap`} aria-label={w('hood.cloud.close')} onClick={onClose}><Icon n="back" /></button></div>
         <h2 className={css.lgH1}>{w('hood.cloud.title')}</h2>
         <p className={css.lgNote}>{w('hood.cloud.sub')}</p>
         <SignInChoices next={next} onSignedIn={onClose} />

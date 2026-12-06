@@ -10,7 +10,9 @@ import {ROUTES, STAGES, type StoryState} from './story/types'
 
 /** the story's own part of a save: the director's state, and where the open mission stands in the street */
 export type StorySave = {state: StoryState; /** the open mission's approach, as `mission/approach` */ plan: string | null; /** the complication's answer, once given */ choice: string | null}
-export type HoodSave = {v: 1; name: string; job: JobState; step: number; got: boolean[]; x: number; z: number; t: number; waypoint: PlaceId | null; wear: boolean; /** absent in a save from before the story: such a save starts the story at its beginning */ story?: StorySave; /** the street's clock, minutes of the day (absent in a save from before the day turned: it opens on the matchday afternoon) */ clock?: number; /** THE ALBUM's stickers found in the street, by id, in the order found */ cards?: string[]; /** the kit years bought off the kiosk rail (cupboard.ts) */ shirts?: number[]; /** the story day of the last slip filled in (slip.ts) */ slip?: string; /** when this copy was written (ms since 1970): a tie-break between devices (cloud.ts) */ at?: number; /** the cloud revision this copy last agreed with (0: never synced) */ rev?: number}
+export type HoodSave = {v: 1; name: string; job: JobState; step: number; got: boolean[]; x: number; z: number; t: number; waypoint: PlaceId | null; wear: boolean; /** absent in a save from before the story: such a save starts the story at its beginning */ story?: StorySave; /** the street's clock, minutes of the day (absent in a save from before the day turned: it opens on the matchday afternoon) */ clock?: number; /** THE ALBUM's stickers found in the street, by id, in the order found */ cards?: string[]; /** the kit years bought off the kiosk rail (cupboard.ts) */ shirts?: number[]; /** the story day of the last slip filled in (slip.ts) */ slip?: string; /** when this copy was written (ms since 1970): a tie-break between devices (cloud.ts) */ at?: number; /** the cloud revision this copy last agreed with (0: never synced) */ rev?: number; /** the life as it stood before the decision now being played (story/miss.ts): Try again puts it back */ miss?: MissSnap}
+/** the snapshot taken before a decision that can be missed: the mission, and the whole save as it stood (never itself holding a snapshot) */
+export type MissSnap = {mission: string; at: HoodSave}
 export type HoodSettings = {sound: boolean; invert: boolean; quality: 'lite' | 'high' | null; reduced: boolean; /** the score's volume, 0..1 (music.ts): off, low or normal */ music: number}
 export type Store = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>
 
@@ -19,7 +21,7 @@ export const DEFAULT_SETTINGS: HoodSettings = {sound: true, invert: false, quali
 export const MUSIC_STEPS = {off: 0, low: 0.45, full: 0.8} as const
 export const saveKey = (clubId: string): string => `fanlife.life.hood.v1.${clubId}`
 export const settingsKey = 'fanlife.life.hood.settings.v1'
-const PLACES: readonly string[] = ['home', 'kiosk', 'corner', 'school', 'pitch', 'ground']
+const PLACES: readonly string[] = ['home', 'kiosk', 'corner', 'school', 'pitch', 'ground', 'hall']
 
 /** the browser's storage, or null where it is missing or refuses */
 export function browserStore(): Store | null {
@@ -65,6 +67,7 @@ export function parseSave(raw: string | null): HoodSave | null {
       ...(typeof o.slip === 'string' && /^w\d{1,4}d\d$/.test(o.slip) ? {slip: o.slip} : {}),
       ...(typeof o.at === 'number' && Number.isFinite(o.at) && o.at > 0 ? {at: Math.floor(o.at)} : {}),
       ...(typeof o.rev === 'number' && Number.isInteger(o.rev) && o.rev >= 0 ? {rev: o.rev} : {}),
+      ...(isObj(o.miss) && typeof o.miss.mission === 'string' && /^[a-z0-9-]{1,60}$/.test(o.miss.mission) ? (() => { const at = parseSave(JSON.stringify({...(o.miss.at as object), miss: undefined})); return at ? {miss: {mission: o.miss.mission as string, at}} : {} })() : {}),
       ...(Array.isArray(o.cards) ? {cards: [...new Set(o.cards.filter((x): x is string => typeof x === 'string' && /^[a-z0-9-]{2,60}:\d{1,3}$/.test(x)))].slice(0, 200)} : {}),
     }
   } catch { return null }
@@ -87,9 +90,9 @@ export function readSettings(store: Store | null): HoodSettings {
 }
 export function writeSettings(store: Store | null, s: HoodSettings): void { try { store?.setItem(settingsKey, JSON.stringify(s)) } catch { /* not saved */ } }
 
-export function snapshot(run: HoodRun, name: string, waypoint: PlaceId | null, wear: boolean, story?: StorySave, clock?: number, cards?: readonly string[], more?: {shirts?: readonly number[]; slip?: string | null}): HoodSave {
+export function snapshot(run: HoodRun, name: string, waypoint: PlaceId | null, wear: boolean, story?: StorySave, clock?: number, cards?: readonly string[], more?: {shirts?: readonly number[]; slip?: string | null; miss?: MissSnap | null}): HoodSave {
   const {sim} = run
-  return {v: 1, name, job: run.job, step: sim.step, got: [...sim.got], x: sim.x, z: sim.z, t: sim.t, waypoint, wear, ...(story ? {story} : {}), ...(typeof clock === 'number' ? {clock: Math.round(clock * 10) / 10} : {}), ...(cards?.length ? {cards: [...cards]} : {}), ...(more?.shirts?.length ? {shirts: [...more.shirts]} : {}), ...(more?.slip ? {slip: more.slip} : {}), at: Date.now()}
+  return {v: 1, name, job: run.job, step: sim.step, got: [...sim.got], x: sim.x, z: sim.z, t: sim.t, waypoint, wear, ...(story ? {story} : {}), ...(typeof clock === 'number' ? {clock: Math.round(clock * 10) / 10} : {}), ...(cards?.length ? {cards: [...cards]} : {}), ...(more?.shirts?.length ? {shirts: [...more.shirts]} : {}), ...(more?.slip ? {slip: more.slip} : {}), ...(more?.miss ? {miss: more.miss} : {}), at: Date.now()}
 }
 
 /** put a saved life back into a fresh run; a save that no longer fits the level restores only what fits */

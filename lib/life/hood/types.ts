@@ -4,7 +4,7 @@
  */
 import type {Look} from '@/lib/life/rush/level'
 
-export type PlaceId = 'home' | 'kiosk' | 'corner' | 'school' | 'pitch' | 'ground'
+export type PlaceId = 'home' | 'kiosk' | 'corner' | 'school' | 'pitch' | 'ground' | /** Hapoel Tel Aviv only: Ussishkin (places/hall.ts) */ 'hall'
 export type PersonId = 'dad' | 'mate' | 'kiosk' | 'neighbour'
 /** a job's id: the M1 job, or a story mission's id (`lib/life/hood/story`) */
 export type JobId = string
@@ -31,6 +31,8 @@ export type HoodMeta = {
   court?: import('./places/court').CourtPlan
   /** the yard's children (they are among the level's standers too): the host takes them off the level after school hours (`school.ts → yardOpen`), and the picture draws them from here */
   yardKids?: import('@/lib/life/rush/level').Stander[]
+  /** Hapoel Tel Aviv only: the hall on the third side street, open through its doors (`places/hall.ts`, after THE WORKER's Ussishkin) */
+  hall?: import('./places/hall').HallPlan
   /** the inside of the ground, beyond the gate (`places/stand.ts`): absent, the gate is a wall */
   stand?: import('./places/stand').StandPlan
   /** fixtures the renderer builds, so the level and the picture agree */

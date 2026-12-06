@@ -44,8 +44,9 @@ export type Challenge =
    */
   | {kind: 'play'; skill: PlaySkill; at: PlaceId; who?: PersonId | 'child'; slow?: boolean; points?: PlaceId[]; shots?: number; need?: number}
 
-/** the ways of the written life that play as a challenge, by `mission/approach` */
-export const CHALLENGES: Readonly<Record<string, Challenge>> = {
+import {TRACK_CHALLENGES} from '../tracks'
+
+const WRITTEN_CHALLENGES: Readonly<Record<string, Challenge>> = {
   // childhood
   'first-noise/kiosk-first': {kind: 'timed', clock: {reason: 'kickoff', seconds: 95}},
   'first-noise/scarf-first': {kind: 'promise', who: ['mate', 'dad'], seconds: [45, 95]},
@@ -101,6 +102,8 @@ export const CHALLENGES: Readonly<Record<string, Challenge>> = {
   'kickabout/play': {kind: 'timed', clock: {reason: 'curfew', seconds: 60}},
   'radio-check/batteries': {kind: 'bargain', at: 'kiosk', units: 1},
 }
+/** the ways of the written life and of every club track (`tracks/`) that play as a challenge, by `mission/approach` */
+export const CHALLENGES: Readonly<Record<string, Challenge>> = {...WRITTEN_CHALLENGES, ...TRACK_CHALLENGES}
 
 /**
  * A way that is not in the table plays as its steps alone. There is NO default clock (owner round, 30.11.2026): a clock
@@ -129,6 +132,8 @@ export const CLEAN: Readonly<Record<Challenge['kind'], Effect[]>> = {
 }
 /** what a PLAY way's partial ending leaves, by `mission/approach`: a flag or a smaller bond, never anything taken away */
 export const PLAY_PART: Readonly<Record<string, Effect[]>> = {
+  // a club track (tracks/hapoel-petah-tikva): half a name through the hiss, Dad jumped first
+  'hpt-scarf/tune': [{flag: 'track:hpt-scarf:heard', v: 'half'}],
   'the-way-in/with-dad': [{bond: 'dad', n: 1}, {flag: 'story:lost-in-crowd'}],
   'the-wall/kick-first': [{flag: 'story:end-of-the-row'}],
   'know-in-time/phone-box': [{flag: 'story:half-heard'}],

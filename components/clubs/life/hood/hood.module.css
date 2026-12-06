@@ -1012,3 +1012,63 @@
 @media (min-width: 900px) { .lgCloudWrap { place-items: center; } }
 .lgCloudBtn { min-block-size: 44px; display: inline-flex; align-items: center; gap: 8px; padding-inline: 14px; border-radius: 999px; border: 1px solid var(--lg-line); background: transparent; color: var(--lg-cream-dim); font: inherit; font-size: .8125rem; letter-spacing: .06em; cursor: pointer; }
 .lgCloudBtn[data-on="true"] { color: var(--lg-cream); border-color: transparent; cursor: default; }
+
+/* ───────── MISSED IT (lib/life/hood/story/miss.ts): the moment's line, two buttons of equal size ───────── */
+.lgMiss { justify-content: center; gap: 18px; background: color-mix(in srgb, var(--life-scene-black) 72%, transparent); }
+.lgMissCard { align-self: center; inline-size: min(100%, 30rem); display: grid; gap: 14px; text-align: center; }
+.lgMissKicker { margin: 0; font-family: var(--lg-head); letter-spacing: .22em; text-transform: uppercase; font-size: .75rem; color: var(--lg-cream-dim); }
+.lgMissBig { margin: 0; font-family: var(--lg-head); font-size: clamp(3.25rem, 17vw, 6.5rem); line-height: .86; letter-spacing: .02em; text-transform: uppercase; color: var(--lg-cream); transform: rotate(-3deg); text-shadow: 0 4px 0 color-mix(in srgb, var(--lg-accent) 70%, transparent), 0 18px 40px color-mix(in srgb, var(--life-scene-black) 90%, transparent); animation: lgMissStamp .5s var(--lg-ease) both; }
+.lgMissLine { margin: 0; font-size: 1.0625rem; line-height: 1.4; color: var(--lg-cream); text-wrap: balance; }
+.lgMissCard[data-kind='soft'] .lgMissLine { font-family: var(--lg-head); font-size: 1.5rem; letter-spacing: .02em; line-height: 1.15; }
+/* the two answers: one row, the same width and the same height, whatever their words */
+.lgMissBtns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: stretch; margin-block-start: 6px; }
+.lgMissBtns .lgBtn { min-block-size: 64px; justify-content: center; text-align: center; font-size: .9375rem; line-height: 1.15; padding-inline: 12px; }
+.lgMissBtns .lgBtn[data-primary='true'] { background: var(--lg-accent); color: var(--lg-on-accent); border-color: transparent; }
+@keyframes lgMissStamp { from { opacity: 0; transform: rotate(-3deg) scale(1.35); } to { opacity: 1; transform: rotate(-3deg) scale(1); } }
+@media (min-width: 900px) {
+  .lgMissCard { inline-size: min(100%, 40rem); gap: 18px; }
+  .lgMissBtns { gap: 16px; }
+  .lgMissBtns .lgBtn { min-block-size: 72px; font-size: 1.125rem; }
+}
+@media (prefers-reduced-motion: reduce) { .lgMissBig { animation: none; } }
+
+/* ───────── THE WALL (lib/life/hood/spray.ts): the piece, the can, the hands ───────── */
+.lgSpray { gap: 10px; }
+.lgSprayTop { display: grid; gap: 4px; }
+.lgSprayGoal { margin: 0; font-family: var(--lg-head); font-size: 1.75rem; letter-spacing: .04em; text-transform: uppercase; color: var(--lg-cream); }
+.lgSprayHint { margin: 0; font-size: .875rem; line-height: 1.35; color: var(--lg-cream-dim); }
+.lgSprayWall { inline-size: 100%; aspect-ratio: 48 / 30; border-radius: 6px; touch-action: none; cursor: crosshair; box-shadow: 0 18px 30px -18px color-mix(in srgb, var(--life-scene-black) 90%, transparent); }
+.lgSprayMeters { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; align-items: center; font-family: var(--lg-head); font-size: .6875rem; letter-spacing: .12em; text-transform: uppercase; color: var(--lg-cream-dim); }
+.lgSprayMeter { position: relative; display: block; padding-block-start: 10px; }
+.lgSprayMeter i { position: absolute; inset-block-start: 0; inset-inline-start: 0; block-size: 6px; border-radius: 3px; background: var(--lg-cream); transition: inline-size .2s linear; }
+.lgSprayMeter[data-low='true'] { color: var(--lg-cream); animation: lgSprayLow 1s steps(2) infinite; }
+.lgSprayChips { display: flex; gap: 6px; }
+.lgSprayChips b { inline-size: 18px; block-size: 18px; border-radius: 50%; border: 2px solid var(--lg-line); opacity: .45; }
+.lgSprayChips b[data-on='true'] { opacity: 1; border-color: var(--lg-cream); transform: scale(1.15); }
+.lgSprayDist { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; min-block-size: 44px; font-size: .75rem; color: var(--lg-cream-dim); }
+.lgSprayDist input { inline-size: 100%; min-block-size: 44px; accent-color: var(--lg-accent); }
+.lgSprayBtns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.lgSprayBtns .lgBtn { justify-content: center; font-size: .875rem; padding-inline: 8px; min-block-size: 52px; }
+.lgSprayBtns .lgBtn[data-primary='true'] { background: var(--lg-accent); color: var(--lg-on-accent); border-color: transparent; }
+@keyframes lgSprayLow { 50% { opacity: .4; } }
+@media (min-width: 900px) {
+  .lgSpray { padding-inline: max(18px, calc((100% - 64rem) / 2)); display: grid; grid-template-columns: minmax(0, 1fr) 20rem; align-content: center; column-gap: 24px; }
+  .lgSprayTop { grid-column: 1 / -1; }
+  .lgSprayWall { grid-column: 1; grid-row: 2 / span 3; }
+  .lgSprayMeters, .lgSprayDist, .lgSprayBtns { grid-column: 2; }
+  .lgSprayBtns { grid-template-columns: 1fr 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .lgSprayMeter[data-low='true'] { animation: none; } .lgSprayMeter i { transition: none; } }
+
+/* ───────── what a choice did (story/indicators.ts): chips that rise and fade, and a mission's stamp ───────── */
+.lgInd { position: absolute; inset-inline: 0; inset-block-start: calc(118px + var(--lg-safe-t)); margin: 0; padding: 0; list-style: none; display: grid; justify-items: center; gap: 6px; pointer-events: none; z-index: 55; }
+.lgIndChip { padding: 6px 12px; border-radius: 999px; font-family: var(--lg-head); font-size: .8125rem; letter-spacing: .06em; text-transform: uppercase; color: var(--lg-cream); background: color-mix(in srgb, var(--lg-navy) 82%, transparent); border: 1px solid var(--lg-line); animation: lgIndRise 2.6s var(--lg-ease) both; }
+.lgIndChip[data-tone='up'] { border-color: var(--lg-accent); }
+.lgIndChip[data-tone='down'] { opacity: .85; border-style: dashed; }
+.lgStamp { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; z-index: 56; }
+.lgStamp span { padding: 10px 22px; border: 4px solid var(--lg-cream); border-radius: 10px; font-family: var(--lg-head); font-size: clamp(2rem, 11vw, 4rem); letter-spacing: .08em; text-transform: uppercase; color: var(--lg-cream); transform: rotate(-8deg); animation: lgStampIn 1.8s var(--lg-ease) both; box-shadow: 0 0 0 4px color-mix(in srgb, var(--life-scene-black) 40%, transparent); }
+.lgStamp[data-kind='done'] span { border-color: var(--lg-accent); color: var(--lg-accent); }
+@keyframes lgIndRise { 0% { opacity: 0; transform: translateY(10px); } 12%, 80% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-14px); } }
+@keyframes lgStampIn { 0% { opacity: 0; transform: rotate(-8deg) scale(1.6); } 18% { opacity: 1; transform: rotate(-8deg) scale(1); } 85% { opacity: 1; } 100% { opacity: 0; } }
+@media (min-width: 900px) { .lgInd { inset-inline: auto 24px; justify-items: end; inset-block-start: 96px; } }
+@media (prefers-reduced-motion: reduce) { .lgIndChip, .lgStamp span { animation: none; } }
