@@ -41,7 +41,7 @@ export function ActCard({w, act, seed, mode, cue, onDone}: {w: W; act: ActId; se
   const at = (e: React.PointerEvent): Pt => { const r = cv.current!.getBoundingClientRect(); return {x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height} }
   const s = st.current, words = actWords(s), done = actDone(s), meter = actMeter(s)
   return (
-    <section ref={box} className={css.lgScreen + ' ' + css.lgSpray} data-solid="true" aria-label={w(`story.act.${act}.title`)} data-life="hood-act" data-act={act} data-done={done}>
+    <section ref={box} className={css.lgScreen + ' ' + css.lgSpray + ' ' + css.lgAct} data-solid="true" aria-label={w(`story.act.${act}.title`)} data-life="hood-act" data-act={act} data-done={done}>
       <div className={css.lgSprayTop}>
         <p className={css.lgKicker}>{w(`story.act.${act}.title`)}</p>
         <h1 className={css.lgSprayGoal}>{w(done ? 'story.act.done' : words.goal)}</h1>
@@ -124,7 +124,7 @@ function draw(g: CanvasRenderingContext2D, W: number, H: number, s: ActState, in
         g.fillStyle = ink.b3; g.fillRect(0, Y(0.75), X(0.3), Y(0.2)); g.fillRect(X(0.7), Y(0.75), X(0.3), Y(0.2))
         s.stickers.forEach((k, j) => {
           const x = k.sorted === 'doubles' ? 0.08 + j * 0.05 : k.sorted === 'page' ? 0.75 + j * 0.05 : 0.2 + j * 0.2, y = k.sorted ? 0.85 : 0.45
-          g.fillStyle = k.turned ? (k.double ? ink.dim : ink.cream) : ink.b2; g.fillRect(X(x) - 28, Y(y) - 38, 56, 76)
+          g.fillStyle = k.turned ? (k.double ? ink.dim : ink.cream) : ink.b2; g.fillRect(X(x) - 28, Y(y) - 38, 56, 76); g.strokeStyle = ink.cream; g.lineWidth = 2; g.strokeRect(X(x) - 28, Y(y) - 38, 56, 76)
           if (k.turned && !k.double) { g.fillStyle = ink.accent; g.fillRect(X(x) - 20, Y(y) - 30, 40, 12) }
         })
       }
