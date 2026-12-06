@@ -89,6 +89,8 @@ import {CaptionCard} from './CaptionCard'
 import {captionFlag, captionFor} from '@/lib/life/hood/caption'
 import {carryOn, missCardFor, type Fail} from '@/lib/life/hood/story/miss'
 import {MissedCard} from './MissedCard'
+import {Indicators} from './Indicators'
+import {INDICATOR_MAX, INDICATOR_MS, STAMP_MS, fresh, indicatorsFor, stampFor, type Indicator, type Stamp} from '@/lib/life/hood/story/indicators'
 import {trackOfMission} from '@/lib/life/hood/story/tracks'
 import {ARRIVAL_FLAG, OPENING_FILM, arrivalDue} from '@/lib/life/hood/arrival'
 import {SprayWall} from './SprayWall'
@@ -171,7 +173,20 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   const [savedName, setSavedName] = useState(''), [coach, setCoach] = useState(true)
   // the story: the director's state and the open plan (a ref for the loop, a state for the screen), the cards waiting to be shown
   const playRef = useRef<StoryPlay>(newPlay()), [play, setPlayState] = useState<StoryPlay>(playRef.current)
-  const setPlay = useCallback((p: StoryPlay) => { playRef.current = p; setPlayState(p) }, [])
+  // what a choice did, on the glass (story/indicators.ts): one event, one reward id; a life loaded or begun is not news
+  const [inds, setInds] = useState<Indicator[]>([]), [stamp, setStamp] = useState<Stamp | null>(null), seenInd = useRef<Set<string>>(new Set()), muteInd = useRef(false)
+  const setPlay = useCallback((p: StoryPlay) => {
+    const prev = playRef.current
+    playRef.current = p; setPlayState(p)
+    if (muteInd.current || prev === p) return
+    const cause = p.plan?.split('/')[0] ?? prev.plan?.split('/')[0] ?? `street:${p.state.week}:${p.state.day}`
+    const f = fresh(indicatorsFor(prev.state, p.state, cause), seenInd.current)
+    seenInd.current = f.seen
+    if (!f.show.length) return
+    setInds(list => [...list, ...f.show].slice(-INDICATOR_MAX))
+    const ids = new Set(f.show.map(i => i.id))
+    window.setTimeout(() => setInds(list => list.filter(i => !ids.has(i.id))), INDICATOR_MS)
+  }, [])
   const [beats, setBeats] = useState<Beat[]>([]), [flow, setFlow] = useState<FlowManifest | null>(null)
   const nights: Readonly<Record<string, ArchiveRef>> = useMemo(() => club.nights ?? {}, [club.nights])
   const [caps, setCaps] = useState<{id: number; spot: string; key: string}[]>([]), [kick, setKick] = useState(false), [shoot, setShoot] = useState(false), aimEl = useRef<HTMLDivElement | null>(null), /** his hand is on the dial (tune.ts) */ lateRef = useRef<string | null>(null), /** the song he is leading at the barrier (chant.ts) */ chantRef = useRef<Chant | null>(null), [chanting, setChanting] = useState(false), /** the ball at the threshold (threshold.ts): `due` once the first talk is over */ threshRef = useRef<Threshold | 'due' | null>(null), threshPress = useRef(false), /** the screenplay scene that is there where he stands (scenes.ts) */ sceneRef = useRef<string | null>(null), [sceneNow, setSceneNow] = useState<string | null>(null), /** a directed moment waiting for the film to end (gesture.ts) */ gestureRef = useRef<{id: 'long-way'; mission: string} | null>(null), /** Mum's loaf (bread.ts) */ breadRef = useRef<Bread | null>(null), /** the card he holds as the end counts to three (display.ts) */ dispRef = useRef<Display | null>(null), [lifting, setLifting] = useState(false), /** the camera lifted in the stand (shutter.ts), and where he stands with it */ shutRef = useRef<Shutter | null>(null), angleRef = useRef<Angle>('barrier'), [shooting, setShooting] = useState(false), insideRef = useRef(true), tvSince = useRef<number | null>(null), tuneRef = useRef<Tune | null>(null), [tuning, setTuning] = useState(false), /** a game to two on the court (courtGame.ts) */ gameRef = useRef<CourtGame | null>(null), [gameOn, setGameOn] = useState(false)
@@ -307,7 +322,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
     cardsRef.current = []; setCards([]); setFound(null); shirtsRef.current = []; setShirts([]); slipRef.current = null; missRef.current = null; setMissFail(null); missLand.current = null; filmRef.current = null; setGlass(null); afterFilm.current = null; filmEnd.current = -1e9; bridgeQ.current = []; bridgeSeen.current.clear(); turnRef.current = null; dayWas.current = null; pgRef.current = null
     feelRef.current = newFeel({born: club.born, country: club.country, name: shellRef.current.name})
     if (probe) (window as unknown as {__hood?: unknown}).__hood = runRef.current
-    setPlay(p); syncOffers(runRef.current, sl, p)
+    muteInd.current = true; setPlay(p); muteInd.current = false; syncOffers(runRef.current, sl, p)
     setJobState(runRef.current.job); setObjIx(-1); setWaypoint(null); waypointRef.current = null; setWear(true); wearRef.current = true; pendingDone.current = false; holdRef.current = null; matchEnd.current = null; liveM.current = null; setMatchMin(null); setPlace(null); setTalk(null); setBeats([])
   }, [level, probe, sl, setPlay, club.born, club.country, clock0])
   const loadSave = useCallback((s: HoodSave) => {
@@ -321,7 +336,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
     // the story: a save from before it starts the story at its beginning; an open mission comes back where it stood
     const st = s.story, plan = st?.plan && sl.plans[st.plan] && st.state.open && planKey(st.state.open.id, st.state.open.approach) === st.plan ? sl.plans[st.plan]! : null
     const p: StoryPlay = st ? {state: plan ? st.state : {...st.state, open: null}, plan: plan ? st!.plan : null, choice: plan ? st!.choice : null, asked: false} : newPlay()
-    setPlay(p)
+    muteInd.current = true; setPlay(p); muteInd.current = false
     if (plan) {
       const h = run.level.hood!
       h.jobs.splice(0, h.jobs.length, plan.job)
@@ -620,6 +635,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       missRef.current = null
       showNotes(ff.notes)
       const fin = finishStory(run, sl, ff.play)
+      { const st = stampFor(fin.mission.id, {missed: witness ? fail?.kind === 'missed-moment' ? 'missed-moment' : 'soft' : null, skipped: fin.approach === 'skip'}); if (fin.mission.kind !== 'standing') { setStamp(st); window.setTimeout(() => setStamp(x => (x?.id === st.id ? null : x)), STAMP_MS) } }
       // (a new week's stickers are out on the pavements: finishStory puts them back)
       setPlay(fin.play); setJobState(run.job); setObjIx(-1)
       const night = fin.mission.kind === 'main' || trackOfMission(fin.mission.id) ? nightOf(fin.mission.id) : null
@@ -1530,6 +1546,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       {matchMin !== null && screen === 'playing' && <div className={css.lgGlass + ' ' + css.lgMatchClock} role="status" data-life="hood-match-clock">{w('hood.md.clock', {minute: String(matchMin)})}</div>}
       {screen === 'film' && glass && <Film w={w} still={filmStill} scarf={{p: club.skin.p, s: club.skin.s}} glass={glass} shirt={(k => k ? {src: k.src, season: k.season} : null)(filmRef.current?.id === 'last-shot' ? nowKit : shirt)} crest={club.things?.crest ?? null} night={filmNight} goal={filmGoal} title={filmTitle?.title ?? null} bill={filmTitle?.bill ?? null} onSkip={endFilm} />}
       {screen === 'cupboard' && <Cupboard w={w} c={cup} crest={club.things?.crest ?? null} art={id => workerProp(`keep:${id}`)} links={{album: '/album', kits: `${clubHref}/kit-archive`, archive: `${clubHref}/history`}} onBuy={onBuy} onFilm={id => playFilm(id, null)} onClose={() => { setAtKiosk(false); go({t: 'back'}) }} onTab={to => { setAtKiosk(false); go({t: 'open', to}) }} ward={ward} kiosk={atKiosk ? kioskWindow(club.things, wardState, play.state.money, play.state.week) : null} onWear={y => wardDo(st => chooseShirt(club.things, st, y))} onLucky={y => wardDo(st => setLucky(club.things, st, y))} onRetire={y => wardDo(st => retireShirt(club.things, st, y))} onAgain={y => wardDo(st => wearAgain(st, y))} />}
+      <Indicators w={w} items={inds} stamp={stamp} name={who => namesRef.current[who as PersonId] ?? hoodWord(`hood.who.${who}`)} />
       {screen === 'spray' && <SprayWall w={w} palette={sprayPal} cue={cue} onDone={sprayDone} />}
       {screen === 'missed' && missFail && <MissedCard w={w} fail={missFail} onRetry={missRetry} onCarry={missCarry} />}
       {screen === 'slip' && slipFrozen.current.length > 0 && <Slip w={w} slip={slipFrozen.current} triviaHref={`${clubHref}/play`} onPaid={onSlipPaid} onClose={() => go({t: 'back'})} />}
