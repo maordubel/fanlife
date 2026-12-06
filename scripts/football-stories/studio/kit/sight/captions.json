@@ -1558,6 +1558,21 @@
 ],
 "id": "beat:job-21e2ae3d-342e-4a71-bd88-877538b803f2/layer-away-end-kr-full-png-d6567be1-ff9f184870f7391d"
 },
+"18fae2c117fbfd58": {
+"caption": "A goalkeeper wearing a neon green kit stands ready next to the goal net.",
+"people": 1,
+"faces": true,
+"action": "standing by goal",
+"place": "pitch",
+"era": "2010s",
+"mood": "tension",
+"text": "adidas",
+"avoid": [
+"outfield players",
+"historical matches"
+],
+"id": "beat:job-6cf767b1-f956-49b9-a919-700fac1b1f02/panathinaikos-fc-2014-15-gk-2-kit-362072-55844f75816be275"
+},
 "195439e229abd925": {
 "caption": "An illustrated male supporter in a parka stands with arms raised, holding a red and white scarf above his head.",
 "people": 1,
@@ -1571,6 +1586,20 @@
 "referee signaling"
 ],
 "id": "lib:sup-scarf-up-fl2-kr"
+},
+"1989b2b00655644a": {
+"caption": "A white and blue Panathinaikos third jersey featuring a green clover crest is laid flat on a white background.",
+"people": 0,
+"faces": false,
+"place": "studio",
+"era": "2010s",
+"mood": "calm",
+"text": "adidas, ΠΑΜΕ ΣΤΟΙΧΗΜΑ, climacool",
+"avoid": [
+"team celebrations after winning a trophy",
+"manager standing on the touchline"
+],
+"id": "beat:job-6cf767b1-f956-49b9-a919-700fac1b1f02/panathinaikos-fc-2014-15-third-kit-31399-d177cde3106e2d86"
 },
 "19af3c8d0832678e": {
 "caption": "A football sits on the touchline of a historic stadium with empty stands and city buildings in the background.",
@@ -6213,6 +6242,21 @@
 ],
 "id": "cut:common/fig-supporter-scarf-up-kr"
 },
+"67d38d6812ff0cf0": {
+"caption": "A wide angle shot of a football match taking place in a crowded stadium at dusk.",
+"people": 20,
+"faces": false,
+"action": "playing football",
+"place": "stadium",
+"era": "2010s",
+"mood": "calm",
+"text": "BILBAO TEXASA 3",
+"avoid": [
+"empty stadium",
+"daytime match"
+],
+"id": "beat:commons-job-6cf767b1-f956-49b9-a919-700fac1b1f02/6779472"
+},
 "685696e3189f31ad": {
 "caption": "An illustrated set of clasped prayer hands emerges from a torn paper background, wearing red and dark sleeves.",
 "people": 1,
@@ -6695,6 +6739,19 @@
 "live match action"
 ],
 "id": "beat:job-92160ae2-eda7-4b60-bac8-46d538d8e5f7/panathinaikos-fc-2009-10-third-kit-55631-1e4d850f80d9a613"
+},
+"6ff70b4735a5948b": {
+"caption": "A green football shirt with a white clover crest laid flat against a white background.",
+"people": 0,
+"faces": false,
+"place": "studio",
+"era": "1970s",
+"mood": "calm",
+"avoid": [
+"worn shirt",
+"match action"
+],
+"id": "beat:job-6cf767b1-f956-49b9-a919-700fac1b1f02/panathinaikos-fc-1970-71-home-kit-214563-9cabb6cd541c144a"
 },
 "700f29f423ac48af": {
 "caption": "A crowd of people stand facing away with arms and scarves raised.",
@@ -8515,6 +8572,20 @@
 ],
 "id": "beat:job-4e8a30ef-da94-4800-88af-6895c5156986/panathinaikos-fc-2011-12-home-kit-22937-58cd5751ae466d02"
 },
+"916fda9713baba58": {
+"caption": "A long-sleeved green Panathinaikos jersey with white sponsorship text is shown on a mannequin torso.",
+"people": 0,
+"faces": false,
+"place": "studio",
+"era": "2010s",
+"mood": "calm",
+"text": "adidas, ΠΑΜΕ ΣΤΟΙΧΗΜΑ",
+"avoid": [
+"a player signing a contract in an office",
+"action shots from a live match"
+],
+"id": "beat:job-6cf767b1-f956-49b9-a919-700fac1b1f02/panathinaikos-fc-2014-15-home-v2-kit-354925-456d12fa797df896"
+},
 "919ae6d5003a7b5c": {
 "caption": "Disassembled paper cutout parts of a football player including head, torso, arms, and legs.",
 "people": 1,
@@ -9368,6 +9439,20 @@
 "empty stadium during pandemic"
 ],
 "id": "beat:common/old-ground-wide-kr"
+},
+"a434a7e938450322": {
+"caption": "A light blue goalkeeper jersey hangs on a hanger against a textured wall.",
+"people": 0,
+"faces": false,
+"place": "room",
+"era": "2010s",
+"mood": "calm",
+"text": "adidas RESPEC",
+"avoid": [
+"player wearing the shirt",
+"match action"
+],
+"id": "beat:job-6cf767b1-f956-49b9-a919-700fac1b1f02/panathinaikos-fc-2014-15-gk-kit-60655-83216bf8a5c24db7"
 },
 "a4b4b47a14ff407b": {
 "caption": "An aerial view shows a large open-air stadium with blue and yellow seating surrounding a pitch and running track.",
@@ -10756,6 +10841,20 @@
 ],
 "id": "cut:common/close-hands-clasp-prayer-c-kr"
 },
+"b67209a3d1f3b13f": {
+"caption": "A green Panathinaikos home jersey with gold details is displayed against a white background.",
+"people": 0,
+"faces": false,
+"place": "studio",
+"era": "2010s",
+"mood": "calm",
+"text": "adidas, οπαπ",
+"avoid": [
+"players celebrating a goal on the pitch",
+"fans in the stands cheering"
+],
+"id": "beat:job-6cf767b1-f956-49b9-a919-700fac1b1f02/panathinaikos-fc-2014-15-home-kit-21390-ba39b8401f1045df"
+},
 "b680fb98d724ba1c": {
 "caption": "The crest of Real Oviedo featuring a crown, a cross, and a football.",
 "people": 0,
@@ -11081,6 +11180,20 @@
 "crowd"
 ],
 "id": "lib:obj-thermos-fl2-kr"
+},
+"bc2092bf29d50dae": {
+"caption": "A close-up of a goalkeeper wearing a vintage black jersey walking on the pitch.",
+"people": 5,
+"faces": true,
+"action": "walking on pitch",
+"place": "pitch",
+"era": "1970s",
+"mood": "tension",
+"avoid": [
+"modern kit launches",
+"refereeing"
+],
+"id": "beat:job-6cf767b1-f956-49b9-a919-700fac1b1f02/panathinaikos-fc-1970-71-gk-kit-243921-9157bb32cb5d1f48"
 },
 "bc9ad63c2b2e977a": {
 "caption": "An illustrated supporter in a red jacket leaps vertically with arms raised.",
@@ -12874,6 +12987,20 @@
 "players celebrating"
 ],
 "id": "beat:job-79bbd741-811c-49a5-9ddb-d5de2abd88e9/brentford-fc-2cc89f380892082f"
+},
+"dee16a0bcbc870bf": {
+"caption": "A purple and green football jersey laid out flat on a white surface.",
+"people": 0,
+"faces": false,
+"place": "studio",
+"era": "2010s",
+"mood": "calm",
+"text": "adidas",
+"avoid": [
+"old kits",
+"match worn"
+],
+"id": "beat:job-6cf767b1-f956-49b9-a919-700fac1b1f02/panathinaikos-fc-2014-15-away-kit-22944-9f82e2762890b006"
 },
 "def1443606a4e8ef": {
 "caption": "A football player in a red shirt and shorts kneels on the ground with his hands on his head.",
