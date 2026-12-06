@@ -40,11 +40,11 @@ Generated 6.12.2026 from the owner's full production screenplay and the master c
 
 | Scene | Title | Place | People | Props | Era | Mini-game | Music | SFX | Status |
 |---|---|---|---|---|---|---|---|---|---|
-| OPEN | The view above the smoke | ground (terrace) → home → kitchen / yard | Pogi, Kobi, Rachel, Ofir, Amit, Efi, a vendor, a stranger | scarf, ticket, two radios, aerial and cable, chair, ball, jackets, two bags, orange basketball | age 6 | radio-dial · first-touch | fast | crowd, radio hiss, ball off brick, whistle | to build |
-| OPEN.01 | Shoulders | ground (terrace steps, vendor’s scarf rail) | Pogi on Kobi’s shoulders, a vendor, a stranger | scarf, ticket, two transistor radios | age 6 | — (film, pause/skip only) | fast | crowd, radio, vendor call, roar | exists (film on-the-shoulders, Hapoel Tel Aviv only) |
-| OPEN.02 | Morning light | bedroom → kitchen / yard (the morning after) | Pogi, Kobi, Rachel, Ofir (off, outside) | ticket by the bed, radio, ball | age 6 | — (first control: walk toward a sound) | slow | radio hiss, ball off brick, birds | to build |
-| OPEN.03 | Hold it there | kitchen (radio on the sill, Rachel’s chair) | Pogi, Kobi, Rachel | radio, aerial, cable, chair, window sill | age 6 | radio-dial | slow | radio static, tuning, commentary | to build |
-| OPEN.04 | The wall | yard (wall, jackets for posts) | Pogi, Ofir, Amit, Efi | ball, two jackets, two bags, orange basketball | age 6 | first-touch | fast | ball thud, shouts, bounce | partial (the wall mini-game: spray.ts) |
+| OPEN | The view above the smoke | ground (terrace) → home → kitchen / yard | Pogi, Kobi, Rachel, Ofir, Amit, Efi, a vendor, a stranger | scarf, ticket, two radios, aerial and cable, chair, ball, jackets, two bags, orange basketball | age 6 | radio-dial · first-touch | slow → fast | crowd, radio hiss, ball off brick, whistle | built (open-radio + open-wall; OPEN.01 is the film) |
+| OPEN.01 | Shoulders | ground (terrace steps, vendor’s scarf rail) | Pogi on Kobi’s shoulders, a vendor, a stranger | scarf, ticket, two transistor radios | age 6 | — (film, pause/skip only) | fast | crowd, radio, vendor call, roar | exists (film on-the-shoulders; arrival film on every club) |
+| OPEN.02 | Morning light | bedroom → kitchen / yard (the morning after) | Pogi, Kobi, Rachel, Ofir (off, outside) | ticket by the bed, radio, ball | age 6 | — (first control: walk toward a sound) | slow | radio hiss, ball off brick, birds | built (mission open-radio / open-wall offer) |
+| OPEN.03 | Hold it there | kitchen (radio on the sill, Rachel’s chair) | Pogi, Kobi, Rachel | radio, aerial, cable, chair, window sill | age 6 | radio-dial | slow | radio static, tuning, commentary | built (open-radio + act radio-dial) |
+| OPEN.04 | The wall | yard (wall, jackets for posts) | Pogi, Ofir, Amit, Efi | ball, two jackets, two bags, orange basketball | age 6 | first-touch | fast | ball thud, shouts, bounce | built (open-wall + act first-touch) |
 | KIT | What fits in a pocket | kiosk | Pogi, Rachel, Amit, Rafi | album, photo, shirt, coin, bag, badge | — | kit-detective | slow | rain, door, paper, footsteps | to build |
 | KIT.01 | The bag with a name | kiosk | Pogi, Rafi | coin, bag | — | kit-detective | slow | paper, footsteps | to build |
 | KIT.02 | Two albums | kiosk | Pogi, Amit | album, photo | — | tifo-mosaic | slow | traffic | to build |
@@ -179,55 +179,55 @@ Generated 6.12.2026 from the owner's full production screenplay and the master c
 
 | Scene | Title | Place | People | Props | Era | Mini-game | Music | SFX | Status |
 |---|---|---|---|---|---|---|---|---|---|
-| F01 | The Drawer That Is Not Yours | kitchen (drawer by the sink, shelf by the stove) | Pogi, Kobi | drawer, spoon, a small kept thing, shelf, pencil | age 7 | drawer pull (who-was-there) | slow | drawer, kettle, cutlery | to build |
-| F01-S1 | It will not open | kitchen (drawer by the sink) | Pogi, Kobi | drawer, spoon | age 7 | drawer pull | slow | drawer rattle, cutlery | to build |
-| F01-S2 | Before you were born | kitchen (table) | Pogi, Kobi | the kept thing, table | age 7 | who-was-there | slow | kettle | to build |
-| F01-S3 | Where it goes back | kitchen (shelf by the stove) | Pogi, Kobi | the kept thing, shelf, pencil and paper | age 7 | — | slow | drawer close, pencil | to build |
-| F02 | The Colour You Chose to Wear | home (chair, lamp, tv) → schoolyard | Pogi, Kobi, Ofir | scarf, chair | age 7 | lost-scarf | slow | chair creak, school bell, door | partial (written life first-noise: scarf + radio) |
-| F02-S1 | The chair | home (chair under the lamp) | Pogi, Kobi | scarf, chair, lamp | age 7 | lost-scarf (scarf tie) | slow | chair creak | to build |
-| F02-S2 | Who sees first | schoolyard (wall) | Pogi, Ofir | scarf, ball | age 7 | — (wall ball) | slow | school bell, ball off wall | to build |
-| F02-S3 | Your name on the street | home (tv) | Pogi, Kobi | scarf, tv | age 7 | — | slow | door, tv murmur | to build |
-| F03 | The Shirt in the Window | street (shop window) → kiosk crates → corner wall | Pogi, a seller, Rafi, Ofir | tin, coins, price card, shirt, crates, bag | age 9 | kit-detective · shirt-rescue | slow | coins, crates, traffic | to build |
-| F03-S1 | How much is missing | street (shop window) | Pogi, a seller | tin, coins, price card, shirt | age 9 | kit-detective (count against the card) | slow | coins on the sill, traffic | to build |
-| F03-S2 | Money that can do something | kiosk (delivery on the pavement) | Pogi, Rafi, Ofir | crates, bottles | age 9 | — (carry: stack the crates) | slow | crates, bottles, traffic | to build |
-| F03-S3 | Show it, or do not | corner (graffiti wall) | Pogi, Ofir | shirt, coins, bag | age 9 | shirt-rescue | slow | door, street | to build |
-| F04 | One More Round | home → street → ground (pitch) → kitchen | Pogi, Kobi, Ofir, Rafi, a steward | tickets, door, goalpost, scrap of paper | age 9 | four-journeys · find-my-people | fast | crowd, whistle, roar, door | to build |
-| F04-S1 | Leaving soon | home (frame, tickets) | Pogi, Kobi | tickets, frame | age 9 | — | slow | paper, door, shouts outside | to build |
-| F04-S2 | The way you chose | street (car, the way to the ground) | Pogi, Ofir / Rafi | door | age 9 | four-journeys | fast | door, footsteps, traffic | to build |
-| F04-S4 | Lost on the grass | ground (on the grass, goalpost) | Pogi, Kobi, a steward | goalpost, floodlights | age 9 | find-my-people | fast | whistle, crowd on the grass, roar | to build |
-| F04-S3 | Where you were | kitchen (table) | Pogi, Kobi | scrap of paper, table | age 9 | — | slow | kettle, paper | to build |
-| F05 | The Day After | classroom → pitch → schoolyard | Pogi, Ofir, a teacher | scrap of paper, coats, ball, chalk | age 10 | penalty-wall · street-two | slow | classroom murmur, ball, chalk | to build |
-| F05-S1 | Everyone asks | school (classroom desk) | Pogi, Ofir, a teacher | scrap of paper | age 10 | who-was-there | slow | classroom murmur | to build |
-| F05-S2 | Two coats and a goal | pitch (two coats for a goal) | Pogi, Ofir | coats, ball | age 10 | penalty-wall | fast | ball, shouts | to build |
-| F05-S3 | What is left of the story | schoolyard (wall, chalk lines) | Pogi, Ofir | chalk | age 10 | — | slow | quiet yard | to build |
-| F06 | First Envelope | kiosk counter → schoolyard bench → bedroom | Pogi, Rafi, Ofir | sealed packets, coins, album page, doubles | age 10 | sticker-triangle | slow | paper tear, coins, page | to build |
-| F06-S1 | On the counter | kiosk (counter, the window page) | Pogi, Rafi | sealed packets, coins | age 10 | — | slow | coins, paper | to build |
-| F06-S2 | Slowly, in the corner | schoolyard (bench) | Pogi, Ofir | one packet | age 10 | sticker-triangle (open the packet) | slow | paper tear | to build |
-| F06-S3 | Who is that to you | bedroom (desk) | Pogi, Ofir | album page, stickers, doubles | age 10 | sticker-triangle | slow | page | to build |
-| F07 | At the One Who Has It | schoolyard → bus stop → bedroom | Pogi, Ofir, the boy who has it | album, doubles tin, favourite sticker, bicycle tyre | age 11 | sticker-triangle | slow | bus, paper | to build |
-| F07-S1 | The list | schoolyard (bench) | Pogi, Ofir | album page | age 11 | — | slow | school murmur | to build |
-| F07-S2 | His card | bus stop (bench, sign) | Pogi, the boy who has it | doubles tin, stickers, tyre | age 11 | sticker-triangle (check the swap) | slow | bus passing | to build |
-| F07-S3 | The square | bedroom (desk) | Pogi, Ofir | album page | age 11 | — | slow | page | to build |
-| F08 | The Other Side of the Table | schoolyard bench → pitch → street window table | Pogi, a boy in the other colours, Ofir and the group | scarf in another colour, stickers, table | age 14 | street-two | slow | yard, laughter, traffic | to build |
-| F08-S1 | A free seat | schoolyard (bench) | Pogi, the other boy | rival scarf, bench | age 14 | — | slow | yard murmur | to build |
-| F08-S2 | The joke | pitch (jackets) | Pogi, Ofir, the group | jackets | age 14 | — | slow | laughter | to build |
-| F08-S3 | After they left | street (table by the window) | Pogi, the other boy | table, a swapped thing | age 14 | — | slow | traffic, café | to build |
-| F09 | My Place | street (crates) → terrace → schoolyard bench | Pogi, Kobi, Ofir and the crew | banner, scarf | age 16 | terrace-echo | fast | crowd, chant, footsteps | to build |
-| F09-S1 | We saved you a spot | street (on the way up) | Pogi, Kobi, Ofir | — | age 16 | — | fast | crowd, footsteps | to build |
-| F09-S2 | It sounds different from here | ground (terrace, by the banner) | Pogi, Ofir, the crew | banner | age 16 | terrace-echo | fast | chant, crowd | to build |
-| F09-S3 | I did not see you | schoolyard (bench, after) | Pogi, Kobi | bench | age 16 | — | slow | quiet street | to build |
-| F10 | Nobody Who Knows the Way | bus station → bus stop → street | Pogi, Ofir, a new person, a driver, a seller | departures board, envelope, coins, ticket | age 18 | four-journeys · ticket-desk | fast | bus, station crowd, coins | to build |
-| F10-S1 | There is one seat | bus station (board) | Pogi, Ofir, the new person | departures board, envelope | age 18 | ticket-desk | fast | station crowd, bus | to build |
-| F10-S2 | The stop | bus stop (sign) | Pogi, Ofir | coins, envelope | age 18 | — | slow | bus, coins | to build |
-| F10-S3 | What you bring back | street (a stall window) | Pogi, a seller | coins, a small thing from the road | age 18 | — | slow | traffic | to build |
-| F11 | The Last One Has Already Gone | bus stop at night → kitchen | Pogi, Ofir, Kobi (on the phone), Rachel | timetable, phone, bench, cup | age 19 | last-bus | slow | empty street, phone ringing, kettle | to build |
-| F11-S1 | The bench | bus stop (timetable, bench) | Pogi, Ofir | timetable, bench, coins | age 19 | last-bus | fast | distant bus, phone | to build |
-| F11-S2 | Who picks up | bus stop (sign) | Pogi, Kobi (voice) | phone | age 19 | — | slow | phone ringing | to build |
-| F11-S3 | The door in the morning | kitchen (morning) | Pogi, Rachel | cup, table | age 19 | — | slow | kettle, door | to build |
-| F12 | The Face on the Wall | bedroom → schoolyard | Pogi, Ofir, Kobi | poster, four pins, the old drawing, box | age 20 | one-exposure | slow | pins, paper, door | to build |
-| F12-S1 | Everyone knows more than you | bedroom (the poster) | Pogi, Ofir | poster, pins, the old drawing | age 20 | — | slow | — | to build |
-| F12-S2 | At home | bedroom (wardrobe) | Pogi, Kobi | poster, pins, box | age 20 | one-exposure (take it down) | slow | pins, paper, door | to build |
-| F12-S3 | What you tell your friend | schoolyard (wall) | Pogi, Ofir | the poster or nothing | age 20 | — | slow | yard | to build |
+| F01 | The Drawer That Is Not Yours | kitchen (drawer by the sink, shelf by the stove) | Pogi, Kobi | drawer, spoon, a small kept thing, shelf, pencil | age 7 | drawer pull (who-was-there) | slow | drawer, kettle, cutlery | built (f01-drawer + act drawer-pull) |
+| F01-S1 | It will not open | kitchen (drawer by the sink) | Pogi, Kobi | drawer, spoon | age 7 | drawer pull | slow | drawer rattle, cutlery | built (f01-drawer ways) |
+| F01-S2 | Before you were born | kitchen (table) | Pogi, Kobi | the kept thing, table | age 7 | who-was-there | slow | kettle | built (f01-drawer complication) |
+| F01-S3 | Where it goes back | kitchen (shelf by the stove) | Pogi, Kobi | the kept thing, shelf, pencil and paper | age 7 | — | slow | drawer close, pencil | built (f01-drawer last word) |
+| F02 | The Colour You Chose to Wear | home (chair, lamp, tv) → schoolyard | Pogi, Kobi, Ofir | scarf, chair | age 7 | lost-scarf | slow | chair creak, school bell, door | built (f02-colour) |
+| F02-S1 | The chair | home (chair under the lamp) | Pogi, Kobi | scarf, chair, lamp | age 7 | lost-scarf (scarf tie) | slow | chair creak | built (ways) |
+| F02-S2 | Who sees first | schoolyard (wall) | Pogi, Ofir | scarf, ball | age 7 | — (wall ball) | slow | school bell, ball off wall | built (complication) |
+| F02-S3 | Your name on the street | home (tv) | Pogi, Kobi | scarf, tv | age 7 | — | slow | door, tv murmur | built (last word) |
+| F03 | The Shirt in the Window | street (shop window) → kiosk crates → corner wall | Pogi, a seller, Rafi, Ofir | tin, coins, price card, shirt, crates, bag | age 9 | kit-detective · shirt-rescue | slow | coins, crates, traffic | built (f03-window + act coin-count) |
+| F03-S1 | How much is missing | street (shop window) | Pogi, a seller | tin, coins, price card, shirt | age 9 | kit-detective (count against the card) | slow | coins on the sill, traffic | built (ways) |
+| F03-S2 | Money that can do something | kiosk (delivery on the pavement) | Pogi, Rafi, Ofir | crates, bottles | age 9 | — (carry: stack the crates) | slow | crates, bottles, traffic | built (complication) |
+| F03-S3 | Show it, or do not | corner (graffiti wall) | Pogi, Ofir | shirt, coins, bag | age 9 | shirt-rescue | slow | door, street | built (last word) |
+| F04 | One More Round | home → street → ground (pitch) → kitchen | Pogi, Kobi, Ofir, Rafi, a steward | tickets, door, goalpost, scrap of paper | age 9 | four-journeys · find-my-people | fast | crowd, whistle, roar, door | built (f04-round) |
+| F04-S1 | Leaving soon | home (frame, tickets) | Pogi, Kobi | tickets, frame | age 9 | — | slow | paper, door, shouts outside | built (ways) |
+| F04-S2 | The way you chose | street (car, the way to the ground) | Pogi, Ofir / Rafi | door | age 9 | four-journeys | fast | door, footsteps, traffic | built (ways: pace / clock) |
+| F04-S4 | Lost on the grass | ground (on the grass, goalpost) | Pogi, Kobi, a steward | goalpost, floodlights | age 9 | find-my-people | fast | whistle, crowd on the grass, roar | built (complication) |
+| F04-S3 | Where you were | kitchen (table) | Pogi, Kobi | scrap of paper, table | age 9 | — | slow | kettle, paper | built (last word) |
+| F05 | The Day After | classroom → pitch → schoolyard | Pogi, Ofir, a teacher | scrap of paper, coats, ball, chalk | age 10 | penalty-wall · street-two | slow | classroom murmur, ball, chalk | built (f05-after) |
+| F05-S1 | Everyone asks | school (classroom desk) | Pogi, Ofir, a teacher | scrap of paper | age 10 | who-was-there | slow | classroom murmur | built (ways) |
+| F05-S2 | Two coats and a goal | pitch (two coats for a goal) | Pogi, Ofir | coats, ball | age 10 | penalty-wall | fast | ball, shouts | built (complication) |
+| F05-S3 | What is left of the story | schoolyard (wall, chalk lines) | Pogi, Ofir | chalk | age 10 | — | slow | quiet yard | built (last word) |
+| F06 | First Envelope | kiosk counter → schoolyard bench → bedroom | Pogi, Rafi, Ofir | sealed packets, coins, album page, doubles | age 10 | sticker-triangle | slow | paper tear, coins, page | built (f06-envelope + act packet-open) |
+| F06-S1 | On the counter | kiosk (counter, the window page) | Pogi, Rafi | sealed packets, coins | age 10 | — | slow | coins, paper | built (ways) |
+| F06-S2 | Slowly, in the corner | schoolyard (bench) | Pogi, Ofir | one packet | age 10 | sticker-triangle (open the packet) | slow | paper tear | built (complication + act) |
+| F06-S3 | Who is that to you | bedroom (desk) | Pogi, Ofir | album page, stickers, doubles | age 10 | sticker-triangle | slow | page | built (last word) |
+| F07 | At the One Who Has It | schoolyard → bus stop → bedroom | Pogi, Ofir, the boy who has it | album, doubles tin, favourite sticker, bicycle tyre | age 11 | sticker-triangle | slow | bus, paper | built (f07-holder) |
+| F07-S1 | The list | schoolyard (bench) | Pogi, Ofir | album page | age 11 | — | slow | school murmur | built (ways) |
+| F07-S2 | His card | bus stop (bench, sign) | Pogi, the boy who has it | doubles tin, stickers, tyre | age 11 | sticker-triangle (check the swap) | slow | bus passing | built (complication) |
+| F07-S3 | The square | bedroom (desk) | Pogi, Ofir | album page | age 11 | — | slow | page | built (last word) |
+| F08 | The Other Side of the Table | schoolyard bench → pitch → street window table | Pogi, a boy in the other colours, Ofir and the group | scarf in another colour, stickers, table | age 14 | street-two | slow | yard, laughter, traffic | built (f08-table) |
+| F08-S1 | A free seat | schoolyard (bench) | Pogi, the other boy | rival scarf, bench | age 14 | — | slow | yard murmur | built (ways) |
+| F08-S2 | The joke | pitch (jackets) | Pogi, Ofir, the group | jackets | age 14 | — | slow | laughter | built (complication) |
+| F08-S3 | After they left | street (table by the window) | Pogi, the other boy | table, a swapped thing | age 14 | — | slow | traffic, café | built (last word) |
+| F09 | My Place | street (crates) → terrace → schoolyard bench | Pogi, Kobi, Ofir and the crew | banner, scarf | age 16 | terrace-echo | fast | crowd, chant, footsteps | built (f09-place + act terrace-echo) |
+| F09-S1 | We saved you a spot | street (on the way up) | Pogi, Kobi, Ofir | — | age 16 | — | fast | crowd, footsteps | built (ways) |
+| F09-S2 | It sounds different from here | ground (terrace, by the banner) | Pogi, Ofir, the crew | banner | age 16 | terrace-echo | fast | chant, crowd | built (complication + act) |
+| F09-S3 | I did not see you | schoolyard (bench, after) | Pogi, Kobi | bench | age 16 | — | slow | quiet street | built (last word) |
+| F10 | Nobody Who Knows the Way | bus station → bus stop → street | Pogi, Ofir, a new person, a driver, a seller | departures board, envelope, coins, ticket | age 18 | four-journeys · ticket-desk | fast | bus, station crowd, coins | built (f10-way) |
+| F10-S1 | There is one seat | bus station (board) | Pogi, Ofir, the new person | departures board, envelope | age 18 | ticket-desk | fast | station crowd, bus | built (ways) |
+| F10-S2 | The stop | bus stop (sign) | Pogi, Ofir | coins, envelope | age 18 | — | slow | bus, coins | built (complication) |
+| F10-S3 | What you bring back | street (a stall window) | Pogi, a seller | coins, a small thing from the road | age 18 | — | slow | traffic | built (last word) |
+| F11 | The Last One Has Already Gone | bus stop at night → kitchen | Pogi, Ofir, Kobi (on the phone), Rachel | timetable, phone, bench, cup | age 19 | last-bus | slow | empty street, phone ringing, kettle | built (f11-last + act last-bus) |
+| F11-S1 | The bench | bus stop (timetable, bench) | Pogi, Ofir | timetable, bench, coins | age 19 | last-bus | fast | distant bus, phone | built (ways + act) |
+| F11-S2 | Who picks up | bus stop (sign) | Pogi, Kobi (voice) | phone | age 19 | — | slow | phone ringing | built (complication) |
+| F11-S3 | The door in the morning | kitchen (morning) | Pogi, Rachel | cup, table | age 19 | — | slow | kettle, door | built (last word) |
+| F12 | The Face on the Wall | bedroom → schoolyard | Pogi, Ofir, Kobi | poster, four pins, the old drawing, box | age 20 | one-exposure | slow | pins, paper, door | built (f12-face) |
+| F12-S1 | Everyone knows more than you | bedroom (the poster) | Pogi, Ofir | poster, pins, the old drawing | age 20 | — | slow | — | built (ways) |
+| F12-S2 | At home | bedroom (wardrobe) | Pogi, Kobi | poster, pins, box | age 20 | one-exposure (take it down) | slow | pins, paper, door | built (complication) |
+| F12-S3 | What you tell your friend | schoolyard (wall) | Pogi, Ofir | the poster or nothing | age 20 | — | slow | yard | built (last word) |
 | F13 | The First Money That Is Yours | workshop | — | radio, drawer, paint, calendar, broom, shirt |  · age 21 | late-shift | fast | radio, door, bus, phone | to build |
 | F13-S1 | The hour that was left | workshop | — | radio, paint, calendar, broom, shirt, coin | — | late-shift | fast | radio, door, bus, phone | to build |
 | F13-S2 | Somebody has to leave | workshop | — | calendar, coin, watch | — | late-shift | fast | door, bus, traffic | to build |
