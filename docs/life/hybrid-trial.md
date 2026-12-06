@@ -60,3 +60,19 @@ side (their colour lifted ~25 %). (2) Re-measure on a phone for tests 3 and 7. T
 order: Allenby 90s (record shop and café front), the street to the stadium, Gate 7, Ussishkin outside and in, the
 promenade by decade, the kiosk. Plate budget per place: one projected plate ≤ 2048 px wide (~15 MB, ~0.45 MB), one
 wall tile and one props atlas (~5 MB, ~0.15 MB): about 20 MB and 0.6 MB per place, loaded only near it.
+
+## Round 2 (6.12.2026, evening): the alley as a real scene
+
+The owner and the main thread judged round 1 short of the reference; the route changed to a scene modelled in
+Blender (`scripts/life/hybrid/alley-blender.py`, textures `alley-tex.py`, packing `alley-pack.py`) with Cycles baking a
+warm sun and a sky fill into one lightmap, loaded as one GLB (`lib/life/rush-render/look/alley.ts`), with the place's
+own lens (lower and closer, eased in over the square, never a cut). Projection is gone, so test 4 no longer applies.
+
+First comparison (`/tmp/qa/shots/hybrid/alley2-ref-before-after-{390,1366}.jpg`):
+- weight: 390 lite 152–353 calls, 180k–239k triangles; 1366 ≤ 455 calls, ≤ 265k (the alley itself 7 draws, 6.9k triangles);
+  download 1.44 MB; texture memory 42.7 MB (lightmap 2048² is half of it: a 1024² light for phones is the next cut)
+- match: L .26 against the reference's .36, warmth −0.02 against +0.09, contrast .18/.19, saturation .21/.26: **fails**
+  on light and warmth. It reads as a real narrow street, not as the photograph: the plaster reads grey-violet under the
+  street's cool grade and haze, the sunlit wall and the leaf shade are too weak, the windows are flat dark panels.
+- next: exempt the place from the street's cool split-tone and haze (or grade the bake for them), a stronger sun with
+  the bake's range kept, recessed windows and doorways with their stairs, the plaster's peel from the reference itself.

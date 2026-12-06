@@ -27,7 +27,7 @@ import {dressSchool, type SchoolCut} from './look/school'
 import {dressCourt} from './look/court'
 import {dressPlaces, type Places} from './look/places'
 import {dressAlley, type AlleyDress} from './look/alley'
-import {inAlley, alleyLens} from '@/lib/life/hood/places/alley'
+import {inAlley, alleyLens, alleyDepth} from '@/lib/life/hood/places/alley'
 import {placesLook} from '@/lib/life/hood/places/worker'
 import {eraGrade} from '@/lib/life/hood/era'
 import {hallLens, inHall} from '@/lib/life/hood/places/hall'
@@ -758,7 +758,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   if (level.hood) { try { placesDress = dressPlaces({scene, level, skin, look: placesLook(spec.skin, level.hood.year), lite, night, keep, banned: h => bannedColour(h, skin), rnd: seeded(spec.seed ^ 7368787), floor: m => ground('boards', m)}) } catch { placesDress = null } }
   // the alley's courtyard, the hybrid trial (look/alley.ts, docs/life/hybrid-trial.md): the picture's far ground on proxies, its near ground in 3D
   let alleyDress: AlleyDress | null = null
-  if (level.hood?.alley) { try { alleyDress = dressAlley({scene, plan: level.hood.alley, lite, keep, ground: m => m}) } catch { alleyDress = null } }
+  if (level.hood?.alley) { try { alleyDress = dressAlley({scene, plan: level.hood.alley, lite, keep}) } catch { alleyDress = null } }
   if (typeof window !== 'undefined') Object.assign(window, {__hoodHybrid: () => ({...(alleyDress?.probe() ?? {ready: false}), cam: [cam.position.x, cam.position.y, cam.position.z]})})
   // QA probes (no effect on play): every era tag in the built scene with its count, and how the places were built
   if (level.hood && typeof window !== 'undefined') Object.assign(window, {
@@ -1089,7 +1089,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   /* ───────────── the frame ───────────── */
   const camPos = new THREE.Vector3(level.start.x, 2, level.start.z + 4), camLook = new THREE.Vector3(level.start.x, 1.4, level.start.z - 6)
   let t = 0, shake = 0, speedFx = 0, flash = 0, heart = 0, lastHits = 0, lastCaught = 0
-  let poleDodge = 0
+  let poleDodge = 0, alleyK = 0
   // the street's lens has its own direction: it comes round behind the way he walks, lazily (steer.ts → lensYaw)
   let lens: LensYaw | null = null, pull = 1, pullWant = 1, occT = 0
   const chest = new THREE.Vector3(), viewDir = new THREE.Vector3()
@@ -1613,7 +1613,11 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
         if (ct && lens && view.hood?.courtBall) { const to = Math.atan2(ct.lines.x1 - sim.x, ct.centre.z - sim.z), off = Math.atan2(Math.sin(to - lens.yaw), Math.cos(to - lens.yaw)); lens = {yaw: lens.yaw + off * Math.min(1, dt * 2.2), at: 0} } }
       const fx = Math.sin(lens.yaw), fz = Math.cos(lens.yaw)
       const drop = Math.max(0, view.intro) / 2.4
-      const target = tmp.set(sim.x - fx * (back + drop * 6) - fz * side + jx, high + jy + breath + drop * drop * 10, sim.z - fz * (back + drop * 6) + fx * side)
+      // the alley (hood/places/alley.ts) has its own lens, the reference's: a walker's eye, close behind him. It eases in
+      // over the square's first metres and out the same way, never a cut
+      alleyK += ((level.hood?.alley ? alleyDepth(level.hood.alley, sim.x, sim.z) : 0) - alleyK) * Math.min(1, dt * 2.5)
+      const backA = back + (3.4 - back) * alleyK, highA = high + ((child ? 1.45 : 1.7) - high) * alleyK
+      const target = tmp.set(sim.x - fx * (backA + drop * 6) - fz * side + jx, highA + jy + breath + drop * drop * 10, sim.z - fz * (backA + drop * 6) + fx * side)
       camPos.lerp(target, Math.min(dt * (dusk ? 3.5 : 5), 1))
       // the lens never goes into a facade: on the main street it stays inside the pavements (a crossing lets it out)
       const yardNow = level.hood?.yard && inYard(level.hood.yard, sim.x, sim.z) ? level.hood.yard : null
@@ -1659,8 +1663,8 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
         if (pull < 0.995) { cam.position.lerpVectors(chest, cam.position, pull); cam.position.y += (1 - pull) * (under ? 0.2 : 1.1) }
       }
       const ahead = dusk ? 24 : 7
-      camLook.lerp(new THREE.Vector3(sim.x + fx * ahead - fz * side * 0.4, dusk ? 1.6 : 1.45, sim.z + fz * ahead + fx * side * 0.4), Math.min(dt * 6, 1)); cam.lookAt(camLook)
-      const fov = (view.intro > 0 ? 48 : dusk ? 64 : 54) + Math.min(sp, 10) * 1.2; cam.fov += (fov - cam.fov) * Math.min(dt * 4, 1)
+      camLook.lerp(new THREE.Vector3(sim.x + fx * ahead - fz * side * 0.4, (dusk ? 1.6 : 1.45) + 0.9 * alleyK, sim.z + fz * ahead + fx * side * 0.4), Math.min(dt * 6, 1)); cam.lookAt(camLook)
+      const fov = ((view.intro > 0 ? 48 : dusk ? 64 : 54) + Math.min(sp, 10) * 1.2) * (1 - alleyK) + 52 * alleyK; cam.fov += (fov - cam.fov) * Math.min(dt * 4, 1)
     } else {
       const hb = reduced ? 0 : Math.sin(t * (6 + sp * 1.2)) * 0.055 * Math.min(sp / 6, 1.4)
       cam.position.set(sim.x + jx, eyeH() + hb + jy + breath - (level.place === 'yard' && !sim.sprinting ? 0.35 : 0), sim.z)
