@@ -151,6 +151,16 @@
 ],
 "id": "beat:hapoel-tel-aviv-1999-00/window-trophy-newspaper"
 },
+"03e203447892cd99": {
+"caption": "A headshot portrait of a male football player with dark hair and a neat beard wearing a red kit against a plain background.",
+"people": 1,
+"faces": true,
+"action": "posing for portrait",
+"place": "studio",
+"era": "2020s",
+"mood": "calm",
+"id": "beat:job-d9484876-f9de-4be6-85c0-dce302abd1f7/2000186354-f11df69f50bb8609"
+},
 "0417b4f80aaa7a3c": {
 "caption": "A papercut scene shows players scrambling on the pitch as a goalkeeper dives to save a shot.",
 "people": 4,
@@ -592,6 +602,16 @@
 ],
 "id": "lib:ppl-tv-presenter-n"
 },
+"091edd7f20018652": {
+"caption": "Headshot portrait of a man with short hair and facial hair wearing a red shirt.",
+"people": 1,
+"faces": true,
+"place": "studio",
+"era": "2020s",
+"mood": "calm",
+"avoid": "match action: never for game footage",
+"id": "beat:job-d9484876-f9de-4be6-85c0-dce302abd1f7/2000301332-3296cf98f54c3733"
+},
 "0962fe9d43ff239d": {
 "caption": "A very dark, out-of-focus abstract texture shot with mottled grey and white patterns.",
 "people": 0,
@@ -631,6 +651,16 @@
 "a silent stadium"
 ],
 "id": "beat:olympiacos-maccabi-2024/06-victory-away-end"
+},
+"09b398bc567e859e": {
+"caption": "Headshot portrait of a young man with short dark hair looking forward against a plain background.",
+"people": 1,
+"faces": true,
+"place": "studio",
+"era": "2020s",
+"mood": "calm",
+"avoid": "match action: never for game footage",
+"id": "beat:job-d9484876-f9de-4be6-85c0-dce302abd1f7/2000298913-266af4f10adbcdca"
 },
 "09b6d15822f611fe": {
 "caption": "A white short-sleeved football shirt with green details and sponsor text laid flat.",
@@ -1101,6 +1131,16 @@
 ],
 "id": "lib:obj-pennant-fl2-kr"
 },
+"12070d436be55bd1": {
+"caption": "A headshot portrait of a male football player with short dark hair and stubble wearing a green shirt against a plain background.",
+"people": 1,
+"faces": true,
+"action": "posing for portrait",
+"place": "studio",
+"era": "2020s",
+"mood": "calm",
+"id": "beat:job-d9484876-f9de-4be6-85c0-dce302abd1f7/2000035993-e87db638362e775b"
+},
 "12628b472192f5ae": {
 "caption": "A paper craft model of a vintage stadium scoreboard with small figures on scaffolding.",
 "people": 3,
@@ -1358,6 +1398,16 @@
 ],
 "id": "beat:job-19324d9d-b95c-4388-a19b-062dd2002d03/player-heading-football-in-stadium-9e44c776-7b09298e10c53f61"
 },
+"162586374eee9224": {
+"caption": "A headshot portrait of a male football player with side-parted dark hair and a thin moustache against a plain background.",
+"people": 1,
+"faces": true,
+"action": "posing for portrait",
+"place": "studio",
+"era": "2020s",
+"mood": "calm",
+"id": "beat:job-d9484876-f9de-4be6-85c0-dce302abd1f7/2000140942-dba5bf65326f88f1"
+},
 "166a081a35b19284": {
 "caption": "A pixelated shield crest with red and white vertical stripes.",
 "people": 0,
@@ -1407,6 +1457,16 @@
 "text": "CITIZEN",
 "avoid": "citizenship rights: never for political or voting context",
 "id": "beat:job-909d0427-47c8-4b6b-91bb-5d3cc1a89ae3/olympiacos-fc-1986-87-european-away-kit-101130-2e9e667ab9afb57f"
+},
+"17c2bb8b15915d13": {
+"caption": "Headshot portrait of a man with short cropped hair and a short beard looking straight ahead.",
+"people": 1,
+"faces": true,
+"action": "posing for portrait",
+"place": "studio",
+"era": "2020s",
+"mood": "calm",
+"id": "beat:job-d9484876-f9de-4be6-85c0-dce302abd1f7/42077458-08d1fbdb7a1bcd83"
 },
 "17c41a04108d0159": {
 "caption": "A family of four is seen from behind walking together while holding hands.",
@@ -3602,6 +3662,21 @@
 ],
 "id": "lib:obj-pie-n"
 },
+"39a48a3b4085c3c3": {
+"caption": "A vintage-style portrait card of a bald, middle-aged man wearing a red and dark blue collared top against a red backdrop with a club crest.",
+"people": 1,
+"faces": true,
+"action": "posing for a portrait",
+"place": "studio",
+"era": "2000s",
+"mood": "calm",
+"text": "דרור קשטן",
+"avoid": [
+"action shots",
+"celebrations on the pitch"
+],
+"id": "beat:job-d9484876-f9de-4be6-85c0-dce302abd1f7/652321891-10163839344374373-1681149829260192837-n-396567631d2749e6"
+},
 "39e1d0393bdf8320": {
 "caption": "The crest of PAS Giannina featuring an ox inside a laurel wreath and the year 1966.",
 "people": 0,
@@ -4159,6 +4234,20 @@
 "red card"
 ],
 "id": "beat:olympiacos-maccabi-2024/el-kaabi-strike"
+},
+"443f1703b29e874c": {
+"caption": "A headshot of a male footballer with dark short hair and a neat beard.",
+"people": 1,
+"faces": true,
+"action": "posing",
+"place": "studio",
+"era": "2020s",
+"mood": "calm",
+"avoid": [
+"crowd scenes",
+"training drills"
+],
+"id": "beat:job-d9484876-f9de-4be6-85c0-dce302abd1f7/57108584-921892eb1fd20a73"
 },
 "44666a88c627b048": {
 "caption": "An illustrated close-up shows a hand gripping a vintage stopwatch with motion lines around it.",
@@ -6257,6 +6346,21 @@
 ],
 "id": "beat:commons-job-6cf767b1-f956-49b9-a919-700fac1b1f02/6779472"
 },
+"6817b147963d028d": {
+"caption": "A vintage-style trading card showing a close-up portrait of a dark-haired male footballer in a red and white Diadora kit with club crest.",
+"people": 1,
+"faces": true,
+"action": "posing for portrait",
+"place": "studio",
+"era": "2000s",
+"mood": "calm",
+"text": "שי אבוטבול",
+"avoid": [
+"match action",
+"goal celebrations"
+],
+"id": "beat:job-d9484876-f9de-4be6-85c0-dce302abd1f7/653403990-10163839343844373-7968447333274485523-n-75fb99836a401178"
+},
 "685696e3189f31ad": {
 "caption": "An illustrated set of clasped prayer hands emerges from a torn paper background, wearing red and dark sleeves.",
 "people": 1,
@@ -6818,6 +6922,21 @@
 "stadium photo"
 ],
 "id": "beat:job-9de426c8-c257-4800-8f90-124a1785b7b2/valencia-cf-010e5dff5c9ea1ed"
+},
+"712236d109725274": {
+"caption": "A vintage-style trading card featuring a male football player in a red and white kit celebrating with his finger to his lips.",
+"people": 1,
+"faces": true,
+"action": "celebrating a goal",
+"place": "pitch",
+"era": "2000s",
+"mood": "defiance",
+"text": "סלים טועמה",
+"avoid": [
+"referee decisions",
+"team huddles"
+],
+"id": "beat:job-d9484876-f9de-4be6-85c0-dce302abd1f7/652692676-10163839344569373-7115658593328930926-n-5092c80a3fa5fb85"
 },
 "716e28b6ab373791": {
 "caption": "A packed football stadium with fans holding up a massive banner and a mosaic display.",
@@ -7623,6 +7742,20 @@
 ],
 "id": "cut:common/crowd-row-away-small-b-kr"
 },
+"7f1c6828a9f1442e": {
+"caption": "A close-up portrait of a male soccer player with short dark hair and facial stubble.",
+"people": 1,
+"faces": true,
+"action": "posing",
+"place": "studio",
+"era": "2020s",
+"mood": "calm",
+"avoid": [
+"match action",
+"team huddle"
+],
+"id": "beat:job-d9484876-f9de-4be6-85c0-dce302abd1f7/42102178-a053a801c87880f0"
+},
 "7f7e4b9b86d10204": {
 "caption": "The Burnley FC crest featuring a castle-like design and a lion.",
 "people": 0,
@@ -7648,6 +7781,16 @@
 "specific player: graphic art only"
 ],
 "id": "beat:job-4e8a30ef-da94-4800-88af-6895c5156986/a8-stickers-panathinaikos-original-7ccec96367a1e391"
+},
+"7f8fa5c12d4bd039": {
+"caption": "A headshot portrait of a male football player with dreadlocks and a black headband against a plain background.",
+"people": 1,
+"faces": true,
+"action": "posing for portrait",
+"place": "studio",
+"era": "2020s",
+"mood": "calm",
+"id": "beat:job-d9484876-f9de-4be6-85c0-dce302abd1f7/18076773-9745b325561f224f"
 },
 "8030aa023b97a2cd": {
 "caption": "An aerial diorama shows a double-decker bus moving down a city street surrounded by a massive crowd of cheering fans.",
@@ -7715,6 +7858,21 @@
 "text": "רדיו ירושלים, 89.5 | 101",
 "avoid": "live match action: this is a kit display illustration",
 "id": "beat:job-79bbd741-811c-49a5-9ddb-d5de2abd88e9/1091-home-690babc89ed087d0"
+},
+"80d7645dee24d0b4": {
+"caption": "A vintage-style trading card featuring a close-up portrait of a dark-haired male footballer in a red and white Diadora kit.",
+"people": 1,
+"faces": true,
+"action": "posing for portrait",
+"place": "studio",
+"era": "2000s",
+"mood": "calm",
+"text": "גאבור הלמאי",
+"avoid": [
+"match action",
+"fans celebrating"
+],
+"id": "beat:job-d9484876-f9de-4be6-85c0-dce302abd1f7/653394089-10163839344799373-510023056689506792-n-7bcf2a9e4a2a2c96"
 },
 "80ff045ed7574140": {
 "caption": "A papercraft illustration shows a stadium pitch with a clock tower and multiple silhouetted players.",
@@ -8557,6 +8715,18 @@
 ],
 "id": "beat:job-30727860-3e8b-4f77-879d-026a7cb8ac8d/02-raised-leg-close-ce501f446d187d56"
 },
+"9126a6e6a280c79d": {
+"caption": "Two vintage collectible trading cards showing football players posing in front of blue stadium seats.",
+"people": 2,
+"faces": true,
+"action": "posing",
+"place": "stadium",
+"era": "2000s",
+"mood": "calm",
+"text": "DIADORA",
+"avoid": "modern digital portrait: never for contemporary profile photos",
+"id": "beat:job-d9484876-f9de-4be6-85c0-dce302abd1f7/2002-3-379627b95d5c275a"
+},
 "914981435ce4f112": {
 "caption": "A green short-sleeved football jersey with white accents laid out flat.",
 "people": 0,
@@ -8707,6 +8877,16 @@
 "transfer announcement"
 ],
 "id": "beat:common/city-skyline-dawn-b-kr"
+},
+"94511a264c8dcfd1": {
+"caption": "Headshot portrait of a man with short cropped hair and stubble wearing a red top.",
+"people": 1,
+"faces": true,
+"place": "studio",
+"era": "2020s",
+"mood": "calm",
+"avoid": "match action: never for game footage",
+"id": "beat:job-d9484876-f9de-4be6-85c0-dce302abd1f7/42056253-6c303fd486339db6"
 },
 "9453797856f09079": {
 "caption": "An illustrated vintage ticket stub frames a dynamic player in a red jersey dribbling a football.",
@@ -10882,6 +11062,21 @@
 ],
 "id": "beat:job-6aa2c3d5-8cba-413e-bd43-fcaab486e702/tipota-venue-two-level-terrace-red-lit-dusk-v1-c6844e4b86ae0dc8"
 },
+"b744c528a89beeb0": {
+"caption": "A vintage-style trading card with a portrait of a fair-haired male footballer in a red and white Diadora kit.",
+"people": 1,
+"faces": true,
+"action": "posing for portrait",
+"place": "studio",
+"era": "2000s",
+"mood": "calm",
+"text": "סרגי קלשנקו",
+"avoid": [
+"playing on the pitch",
+"fans in the stadium"
+],
+"id": "beat:job-d9484876-f9de-4be6-85c0-dce302abd1f7/653406951-10163839344519373-1609308193930330786-n-4cab8b1c299ccf08"
+},
 "b777a8151f06b8b7": {
 "caption": "The Atalanta BC football club logo features a stylized profile of a woman's head.",
 "people": 1,
@@ -11030,6 +11225,20 @@
 "historical labor movement"
 ],
 "id": "beat:job-11485d34-d377-4574-8e89-fea2ac68b8e6/hapoel-petah-tikva-050913bbcab792fd"
+},
+"ba5e65cbe43611c7": {
+"caption": "A headshot portrait of a bearded male football player looking directly at the camera.",
+"people": 1,
+"faces": true,
+"action": "posing",
+"place": "studio",
+"era": "2020s",
+"mood": "calm",
+"avoid": [
+"goal celebration",
+"refereeing"
+],
+"id": "beat:job-d9484876-f9de-4be6-85c0-dce302abd1f7/42103554-08f8b65efbe1c54c"
 },
 "ba9ad7be70546d5b": {
 "caption": "A papercraft cutout shows a modern oval stadium surrounded by fans holding red flags and wearing red scarves.",
@@ -11316,6 +11525,16 @@
 ],
 "id": "beat:zrinjski-az-2023/kozulj-cutout"
 },
+"be00f2ecb12e27d0": {
+"caption": "A headshot portrait of a male football player with dark cropped hair and a facial hair trim against a plain background.",
+"people": 1,
+"faces": true,
+"action": "posing for portrait",
+"place": "studio",
+"era": "2020s",
+"mood": "calm",
+"id": "beat:job-d9484876-f9de-4be6-85c0-dce302abd1f7/2000199034-453420cd9979d2b0"
+},
 "be3795daccb9119f": {
 "caption": "A papercraft model shows ground staff shovelling snow off a football pitch under floodlights.",
 "people": 30,
@@ -11328,6 +11547,21 @@
 "actual groundskeepers"
 ],
 "id": "beat:common/snow-pitch-b-kr"
+},
+"be7c20b55957d14b": {
+"caption": "A trading card style portrait of a smiling male footballer against a red branded background.",
+"people": 1,
+"faces": true,
+"action": "posing for trading card",
+"place": "studio",
+"era": "2000s",
+"mood": "joy",
+"text": "יגל אנקבי",
+"avoid": [
+"modern match action",
+"stadium panorama"
+],
+"id": "beat:job-d9484876-f9de-4be6-85c0-dce302abd1f7/651238713-10163839343739373-7033694082576789318-n-c9cdaa33d090bd1a"
 },
 "be88ae7ae58640b3": {
 "caption": "A blank match ticket with perforated stub outline is shown.",
@@ -11618,6 +11852,17 @@
 "training session"
 ],
 "id": "lib:city-piraeus-fl1-kr"
+},
+"c3b8c2049fd46aaa": {
+"caption": "Close-up headshot of a smiling man with short dark hair looking directly at the camera.",
+"people": 1,
+"faces": true,
+"action": "smiling",
+"place": "studio",
+"era": "2020s",
+"mood": "joy",
+"avoid": "match action: never for game footage",
+"id": "beat:job-d9484876-f9de-4be6-85c0-dce302abd1f7/37017297-3247eec027c81af6"
 },
 "c3bb48b99466e9c2": {
 "caption": "A textured montage shows players on the pitch alongside a shirtless man.",
@@ -12403,6 +12648,30 @@
 ],
 "id": "lib:ppl-tv-presenter-fl2-kr"
 },
+"d3116f2708f04fc0": {
+"caption": "A portrait of a male player with short dark hair and a light stubble.",
+"people": 1,
+"faces": true,
+"action": "posing",
+"place": "studio",
+"era": "2020s",
+"mood": "calm",
+"avoid": [
+"post-match interview",
+"tactical board"
+],
+"id": "beat:job-d9484876-f9de-4be6-85c0-dce302abd1f7/62123724-7c084be18f5eccbb"
+},
+"d34aaca60b09d8d4": {
+"caption": "Headshot portrait of a man with dark wavy hair and a trimmed beard against a plain background.",
+"people": 1,
+"faces": true,
+"action": "posing for portrait",
+"place": "studio",
+"era": "2020s",
+"mood": "calm",
+"id": "beat:job-d9484876-f9de-4be6-85c0-dce302abd1f7/42058246-9e03504184acef98"
+},
 "d360be26fb77ff33": {
 "caption": "A paper doll kit of a football player's uniform pieces laid out flat with a trophy.",
 "people": 0,
@@ -12509,6 +12778,17 @@
 "player interviews"
 ],
 "id": "beat:job-79973818-6a71-4152-8b75-ece090c35465/t7-slide-05-908a7e96a259466a"
+},
+"d5ea897ac3116366": {
+"caption": "Headshot of a smiling man with a high-top fade haircut.",
+"people": 1,
+"faces": true,
+"action": "smiling",
+"place": "studio",
+"era": "2020s",
+"mood": "joy",
+"avoid": "match action: never for game footage",
+"id": "beat:job-d9484876-f9de-4be6-85c0-dce302abd1f7/42017652-268b4f36190f16ba"
 },
 "d67cf5bddb0e96fb": {
 "caption": "A young fan with painted cheeks jumps in the air with fists raised in celebration.",
@@ -12697,6 +12977,16 @@
 "actual silverware"
 ],
 "id": "lib:obj-medal-fl2-kr"
+},
+"da6e2716d31888aa": {
+"caption": "Headshot portrait of a bearded man with short dark hair looking forward against a light background.",
+"people": 1,
+"faces": true,
+"action": "posing for portrait",
+"place": "studio",
+"era": "2020s",
+"mood": "calm",
+"id": "beat:job-d9484876-f9de-4be6-85c0-dce302abd1f7/42071710-f068c24356a3fa67"
 },
 "dac513e80ba552cb": {
 "caption": "A line of football supporters wave red and white flags in the air.",
@@ -12896,6 +13186,20 @@
 "interior scenes"
 ],
 "id": "beat:commons-job-302cbed5-9ef4-4d42-a7c3-6969a933bdc2/9797937"
+},
+"dccb9490b1cbe687": {
+"caption": "A headshot portrait of a male footballer against a plain background.",
+"people": 1,
+"faces": true,
+"action": "posing for portrait",
+"place": "studio",
+"era": "2020s",
+"mood": "calm",
+"avoid": [
+"action on the pitch",
+"celebration"
+],
+"id": "beat:job-d9484876-f9de-4be6-85c0-dce302abd1f7/42091431-364b3cadd7613d27"
 },
 "de2e969a5faa2c13": {
 "caption": "A red stadium seat is depicted as a paper model surrounded by torn pieces of paper.",
@@ -13323,6 +13627,16 @@
 "busy restaurant"
 ],
 "id": "lib:layer-kitchen-radio-kr-bg"
+},
+"e390a1bb8a514aee": {
+"caption": "Headshot portrait of a man with dark hair, defined eyebrows, and a neat beard.",
+"people": 1,
+"faces": true,
+"action": "posing for portrait",
+"place": "studio",
+"era": "2020s",
+"mood": "calm",
+"id": "beat:job-d9484876-f9de-4be6-85c0-dce302abd1f7/42083134-1559907dc6be0b65"
 },
 "e3a5097aad67b68a": {
 "caption": "An aerial view of a football stadium filled with red and green smoke.",
@@ -13814,6 +14128,26 @@
 ],
 "id": "lib:ppl-referee-fl1-kr"
 },
+"ea7dbfaa0e7e8156": {
+"caption": "A headshot portrait of a male football player with short cropped hair looking straight at the camera against a plain background.",
+"people": 1,
+"faces": true,
+"action": "posing for portrait",
+"place": "studio",
+"era": "2020s",
+"mood": "calm",
+"id": "beat:job-d9484876-f9de-4be6-85c0-dce302abd1f7/2000166485-2cae6c8c59ce04f9"
+},
+"eb1924d4572d597e": {
+"caption": "Headshot portrait of a man with close-cropped hair and beard looking at the camera.",
+"people": 1,
+"faces": true,
+"action": "posing for portrait",
+"place": "studio",
+"era": "2020s",
+"mood": "calm",
+"id": "beat:job-d9484876-f9de-4be6-85c0-dce302abd1f7/42077641-fda08381ebb25111"
+},
 "eb523a807681494a": {
 "caption": "A headshot portrait of a man with dark curly hair and a trimmed beard wearing a light blue and white jersey.",
 "people": 1,
@@ -14198,6 +14532,21 @@
 "travel agency logo"
 ],
 "id": "beat:job-4e8a30ef-da94-4800-88af-6895c5156986/volos-nps-c4dafdb8747566bd"
+},
+"efbbd04c12f8c8c9": {
+"caption": "A vintage-style trading card depicting a bald male footballer dribbling a football on the pitch in a red and white kit.",
+"people": 1,
+"faces": true,
+"action": "dribbling the ball",
+"place": "pitch",
+"era": "2000s",
+"mood": "tension",
+"text": "יוסי אבוקסיס",
+"avoid": [
+"managers on the touchline",
+"trophy lifting"
+],
+"id": "beat:job-d9484876-f9de-4be6-85c0-dce302abd1f7/653421221-10163839343169373-2819283416704267698-n-4189837c0c5e2e19"
 },
 "efce330dd96441a8": {
 "caption": "A scattered collage of aged newspaper style print layouts over a dark background.",
@@ -14874,6 +15223,16 @@
 "official logo"
 ],
 "id": "beat:job-9517c5fd-0953-47a3-99a0-20b6cec787f2/47-6003dafb334a15f2"
+},
+"fc7e4fc706a7285c": {
+"caption": "Headshot portrait of a man with dark styled hair and a short beard looking directly at the camera.",
+"people": 1,
+"faces": true,
+"action": "posing for portrait",
+"place": "studio",
+"era": "2020s",
+"mood": "calm",
+"id": "beat:job-d9484876-f9de-4be6-85c0-dce302abd1f7/42068780-32c3d18ded74d4fb"
 },
 "fca6eb402de96e64": {
 "caption": "Two football players standing on the pitch during a match.",
