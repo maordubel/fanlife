@@ -82,6 +82,20 @@
 ],
 "id": "beat:job-a25fd4eb-d15e-41e0-b409-2a26eb77c3ac/create-paper-cut-graphic-from-6223a423-cfa26db50782f3a1"
 },
+"02a9de555c49d081": {
+"caption": "Three smiling friends walk together wearing striped scarves and winter coats.",
+"people": 3,
+"faces": true,
+"action": "walking and laughing together",
+"place": "street",
+"era": "1970s",
+"mood": "joy",
+"avoid": [
+"match defeat",
+"supporters fighting"
+],
+"id": "beat:job-21e2ae3d-342e-4a71-bd88-877538b803f2/fanlife-football-stories-art-1970s-away-day-trio-v-e9d7e617a58dc3a3"
+},
 "02f500a68e11f5df": {
 "caption": "Papercraft view of a packed football stadium where red-shirted players celebrate a goal near the corner flag.",
 "people": 30,
@@ -377,6 +391,19 @@
 "post-match"
 ],
 "id": "beat:hapoel-tel-aviv-1999-00/tunnel-view-pitch"
+},
+"075ec1fe56834194": {
+"caption": "The circular club crest features a castle building and foundation year inside a red circle.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "defiance",
+"text": "FC ST. PAULI 1910",
+"avoid": [
+"real match footage",
+"players celebrating on pitch"
+],
+"id": "beat:job-21e2ae3d-342e-4a71-bd88-877538b803f2/fc-st-pauli-3ed7008e576f9f0c"
 },
 "076a2afda66dfb71": {
 "caption": "A man in military fatigues walks forward carrying a duffel bag.",
@@ -912,6 +939,19 @@
 "prison bars: never for a transfer or a signing"
 ],
 "id": "cut:common/close-fingers-crossed-c-kr"
+},
+"0e21ab49f4e56a81": {
+"caption": "The circular crest features a red eagle with a crown and letter in the center.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "defiance",
+"text": "E",
+"avoid": [
+"actual live match action",
+"real players on pitch"
+],
+"id": "beat:job-21e2ae3d-342e-4a71-bd88-877538b803f2/eintracht-frankfurt-9544c9addbb0e566"
 },
 "0e446e783cbac218": {
 "caption": "Paper cutout artwork depicts a football match in a packed stadium with fans cheering.",
@@ -1504,6 +1544,19 @@
 "players celebrating on the pitch"
 ],
 "id": "beat:job-79bbd741-811c-49a5-9ddb-d5de2abd88e9/1097-away-2bb504aa14832072"
+},
+"18c5453bb39dba6e": {
+"caption": "A packed stadium bowl viewed from behind a netted fence with supporters holding red scarves in the foreground.",
+"people": 50,
+"faces": false,
+"action": "filling the stands",
+"place": "stadium",
+"mood": "tension",
+"avoid": [
+"empty training ground",
+"quiet street"
+],
+"id": "beat:job-21e2ae3d-342e-4a71-bd88-877538b803f2/layer-away-end-kr-full-png-d6567be1-ff9f184870f7391d"
 },
 "195439e229abd925": {
 "caption": "An illustrated male supporter in a parka stands with arms raised, holding a red and white scarf above his head.",
@@ -2565,6 +2618,19 @@
 "handcuffs"
 ],
 "id": "beat:common/close-fingers-crossed-b-kr"
+},
+"2c0f5462940ad11c": {
+"caption": "A crowd of fans stands behind a chain link fence holding up red scarves.",
+"people": 25,
+"faces": false,
+"action": "holding scarves behind fence",
+"place": "terrace",
+"mood": "tension",
+"avoid": [
+"peaceful quiet stadium",
+"empty stands"
+],
+"id": "beat:job-21e2ae3d-342e-4a71-bd88-877538b803f2/layer-away-end-kr-fg-png-e9ed3987-49cffa920f40dec8"
 },
 "2c7e65990a5264c4": {
 "caption": "A black short-sleeved football jersey with white stripes laid flat.",
@@ -4678,6 +4744,20 @@
 ],
 "id": "lib:ppl-family-four-fl1-kr"
 },
+"4e4aacc3e7764781": {
+"caption": "A football player in a vintage white kit walks from side view.",
+"people": 1,
+"faces": true,
+"action": "walking in profile",
+"place": "studio",
+"era": "1970s",
+"mood": "calm",
+"avoid": [
+"celebrating a goal",
+"running fast"
+],
+"id": "beat:job-21e2ae3d-342e-4a71-bd88-877538b803f2/tikva-away-side-56f36c20b861759f"
+},
 "4e8a7a0bca2e536d": {
 "caption": "A red round club crest featuring a central figure.",
 "people": 0,
@@ -5178,6 +5258,20 @@
 "singing celebration"
 ],
 "id": "cut:common/crowd-row-still-b-kr"
+},
+"56e649d9bfb95a9f": {
+"caption": "A football player in a vintage white kit stands with hands on hips.",
+"people": 1,
+"faces": true,
+"action": "standing with hands on hips",
+"place": "studio",
+"era": "1970s",
+"mood": "calm",
+"avoid": [
+"running on the pitch",
+"celebrating"
+],
+"id": "beat:job-21e2ae3d-342e-4a71-bd88-877538b803f2/tikva-away-smile-7e526f17a120d942"
 },
 "5751c149bb4efdf2": {
 "caption": "A few figures walk towards an empty stadium illuminated by a single set of floodlights.",
@@ -8772,6 +8866,19 @@
 "live action"
 ],
 "id": "beat:hapoel-tel-aviv-1999-00/ball-crowd-skyline"
+},
+"990eae98084d5c38": {
+"caption": "A passenger looks out the window of a bus at dusk while two empty photo frames sit on the right.",
+"people": 1,
+"faces": true,
+"action": "looking out bus window",
+"place": "room",
+"mood": "calm",
+"avoid": [
+"matchday chaos",
+"pitch invasion"
+],
+"id": "beat:job-21e2ae3d-342e-4a71-bd88-877538b803f2/shared-supporter-on-bus-with-two-blank-title-frame-cf55fb260fd626b2"
 },
 "99961de41a3d4b12": {
 "caption": "A man sits at a kitchen table listening intently to a vintage radio at night.",
@@ -14549,6 +14656,20 @@
 "actual television broadcast"
 ],
 "id": "beat:common/shootout-line-kr"
+},
+"fc091f92ef9af72c": {
+"caption": "A young person with curly hair wearing a red long-sleeved shirt and blue jeans walks away from the camera.",
+"people": 1,
+"faces": false,
+"action": "walking away",
+"place": "studio",
+"era": "2010s",
+"mood": "calm",
+"avoid": [
+"facing the camera",
+"historical footage"
+],
+"id": "beat:job-21e2ae3d-342e-4a71-bd88-877538b803f2/teen-away-2b5017b5d605b6f3"
 },
 "fc2e41641dbf9173": {
 "caption": "A black and white football club crest with the text KAS EUPEN and a shield design.",
