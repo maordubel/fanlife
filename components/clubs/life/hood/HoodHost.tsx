@@ -431,7 +431,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   const paste = (card: CardThing) => {
     const st = playRef.current.state, whole = madeWhole(club.things, club.born, st.age, cardsRef.current, card.id)
     cardsRef.current = [...cardsRef.current, card.id]; setCards(cardsRef.current); freshRef.current = [...freshRef.current, card.id]
-    setFound(card); cue('envelope-tear')
+    setFound(card); cue('envelope-tear'); window.setTimeout(() => cue('sticker'), 420)
     window.clearTimeout(foundT.current); foundT.current = window.setTimeout(() => setFound(null), 5200)
     if (whole.length) window.setTimeout(() => { cue('stamp-new'); showBanner('major', hoodWord('hood.album.pagewhole'), hoodWord('hood.album.pagewhole.sub', {season: whole[0]!.season || hoodWord('hood.album.all')})) }, OPEN.stagger)
   }
@@ -518,10 +518,10 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       // the dial (tune.ts): static first; the press that catches the station brings the voice in, and it stays in for the evening
       const justTuned = !st.flags[tunedFlag(st.day)]
       if (!st.flags[tunedFlag(st.day)]) { const now = performance.now() / 1000, tu = tuneRef.current
-        if (!tu) { tuneRef.current = tuneStart(now); setTuning(true); showBanner('minor', hoodWord('hood.home.tune'), hoodWord('hood.home.tune.sub')); return }
+        if (!tu) { tuneRef.current = tuneStart(now); setTuning(true); cue('static'); showBanner('minor', hoodWord('hood.home.tune'), hoodWord('hood.home.tune.sub')); return }
         const pr = tunePress(tu, now)
-        if (!pr.in) { tuneRef.current = pr.tune; showBanner('minor', hoodWord('hood.home.tune.miss'), hoodWord(tuneZone(pr.tune) > tuneZone(tu) ? 'hood.home.tune.help' : 'hood.home.tune.sub')); return }
-        tuneRef.current = null; setTuning(false); cue('objective')
+        if (!pr.in) { tuneRef.current = pr.tune; cue('static'); showBanner('minor', hoodWord('hood.home.tune.miss'), hoodWord(tuneZone(pr.tune) > tuneZone(tu) ? 'hood.home.tune.help' : 'hood.home.tune.sub')); return }
+        tuneRef.current = null; setTuning(false); cue('radio'); cue('objective')
         const mum = !st.flags[MUM_LINE]
         st = {...st, flags: {...st.flags, [tunedFlag(st.day)]: true, ...(mum ? {[MUM_LINE]: true} : {})}}; setPlay({...playRef.current, state: st}); window.setTimeout(persist, 0)
         // (Mum, from the hall: can the neighbours hear ours as well? What he does with the radio decides who hears first: scenes.ts, 'who-hears')
@@ -928,7 +928,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   // the loading mark can never stick: it ends at the cap whatever happens
   useEffect(() => { if (!opening) return; const t = window.setTimeout(() => { openAt.current = null; setOpening(false) }, OPEN.capMs); return () => window.clearTimeout(t) }, [opening])
   // the QA stand reads what a frame costs
-  useEffect(() => { if (probe && ready) (window as unknown as {__hoodGl?: unknown}).__hoodGl = () => ({...stageRef.current?.stats(), clock: clockLabel(clockRef.current)}); if (probe && ready) (window as unknown as {__hoodProfile?: unknown}).__hoodProfile = (byCalls?: boolean) => stageRef.current?.profile(byCalls); if (probe && ready) { (window as unknown as {__hoodBills?: unknown}).__hoodBills = () => stageRef.current?.bills(); (window as unknown as {__hoodStickers?: unknown}).__hoodStickers = () => stageRef.current?.stickerFaces(); (window as unknown as {__hoodShirt?: unknown}).__hoodShirt = () => stageRef.current?.shirt(); (window as unknown as {__hoodPortrait?: unknown}).__hoodPortrait = (p: Parameters<NonNullable<typeof stageRef.current>['portrait']>[0]) => stageRef.current?.portrait(p) ?? null } }, [probe, ready])
+  useEffect(() => { if (probe && ready) (window as unknown as {__hoodGl?: unknown}).__hoodGl = () => ({...stageRef.current?.stats(), clock: clockLabel(clockRef.current)}); if (probe && ready) (window as unknown as {__hoodProfile?: unknown}).__hoodProfile = (byCalls?: boolean) => stageRef.current?.profile(byCalls); if (probe && ready) { const wv = window as unknown as {__hoodPrograms?: unknown; __hoodTextures?: unknown}; wv.__hoodPrograms = () => stageRef.current?.programs(); wv.__hoodTextures = () => stageRef.current?.textures() } if (probe && ready) { (window as unknown as {__hoodBills?: unknown}).__hoodBills = () => stageRef.current?.bills(); (window as unknown as {__hoodStickers?: unknown}).__hoodStickers = () => stageRef.current?.stickerFaces(); (window as unknown as {__hoodShirt?: unknown}).__hoodShirt = () => stageRef.current?.shirt(); (window as unknown as {__hoodPortrait?: unknown}).__hoodPortrait = (p: Parameters<NonNullable<typeof stageRef.current>['portrait']>[0]) => stageRef.current?.portrait(p) ?? null } }, [probe, ready])
 
   /* the loop: fixed steps for the simulation, one picture per frame */
   useEffect(() => {
@@ -1018,7 +1018,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
           else { const q = bridgeQ.current, i = bridgeDue(q, {x: sim.x, z: sim.z, inGround: inG, inRoom: !!level.hood?.home && roomAt(level.hood.home, sim.x, sim.z) !== null, morning: part === 'dawn' || part === 'morning', busy, since: sim.t - filmEnd.current})
             if (i >= 0) { const [b] = q.splice(i, 1); playBridgeRef.current(b!) } } }
         if (sp && fno % 10 === 0 && scr === 'playing' && ps.day === 6 && ps.flags['stand:kick-off'] !== key && atBarrier(sp, sim.x, sim.z)) {
-          setPlay({...playRef.current, state: {...ps, flags: {...ps.flags, 'stand:kick-off': key}}}); kicked.current = sim.t; { const lk = wardRef.current ? luckyLine(wardRef.current.view, {when: 'turn'}) : null; if (lk) window.setTimeout(() => showBanner('minor', hoodWord(lk)), 600) } playFilm('kick-off', null)
+          setPlay({...playRef.current, state: {...ps, flags: {...ps.flags, 'stand:kick-off': key}}}); kicked.current = sim.t; cue('whistle'); cue('swell'); { const lk = wardRef.current ? luckyLine(wardRef.current.view, {when: 'turn'}) : null; if (lk) window.setTimeout(() => showBanner('minor', hoodWord(lk)), 600) } playFilm('kick-off', null)
           // the live match starts here (liveMatch.ts): every goal the archive records, ours and theirs, falls on its clock
           // late (matchday.ts): deep into the evening some of it has already happened; the man beside him tells him, after the film
           const tn = tonight(), lt = tn ? isLate({open: tn.of, day: ps.day, clock: clockRef.current, nights, flags: ps.flags}) : null, L = tn ? liveFor(tn) : null
@@ -1145,6 +1145,8 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
         else if (inside && br) { const end = breadHome(br); if (end) breadEnd(end, br.slate) }
         // out of the door on a matchday, the first time that day: the dial is the floodlight (a bridge)
         if (insideRef.current && !inside && ps.day === 6 && playRef.current.state.flags['bridge:dial'] !== `w${ps.week}`) { const cur = playRef.current.state; setPlay({...playRef.current, state: {...cur, flags: {...cur.flags, 'bridge:dial': `w${ps.week}`}}}); window.setTimeout(persist, 0); bridgeQ.current.push({id: 'dial-to-floodlight', out: true, until: dayIndex(ps.week, ps.day)}) }
+        // (the front door: a sound every time he goes through it, in or out)
+        if (insideRef.current !== inside) cue('door')
         insideRef.current = inside }
       const snd = soundOn.current ? soundRef.current : null
       if (snd && fno % 20 === 0) {

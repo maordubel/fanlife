@@ -112,10 +112,14 @@ export type Stage = {
   /** Before the first playable frame (owner, 6.12.2026: "no loading while walking"): upload every texture in the world
    *  and compile every material's program for both lamp states (the dusk crossing never compiles mid-walk). */
   warm(onProgress?: (k: number) => void): Promise<WarmReport>
+  /** the QA stand only: every shader program built so far, by name and the start of its key */
+  programs(): string[]
+  /** the QA stand only: every texture the scene's materials read now, by name or size */
+  textures(): string[]
   dispose(): void
 }
 export type WarmReport = {textures: number; programs: number; ms: number}
-export type StageStats = {/** shader programs built so far (a rise while he walks is a compile hitch) */ programs?: number; calls: number; triangles: number; ms: number; fps: number; scale: number; mirror: number; textures: number; geometries: number; /** the road is dry: no mirror pass */ dry?: boolean; wet?: number}
+export type StageStats = {/** objects compiled off the camera after boot (QA) */ lateWarm?: number; /** shader programs built so far (a rise while he walks is a compile hitch) */ programs?: number; calls: number; triangles: number; ms: number; fps: number; scale: number; mirror: number; textures: number; geometries: number; /** the road is dry: no mirror pass */ dry?: boolean; wet?: number}
 
 const C = (hex: THREE.ColorRepresentation) => new THREE.Color(hex)
 const std = (color: THREE.ColorRepresentation, o: THREE.MeshStandardMaterialParameters = {}) => new THREE.MeshStandardMaterial({color, roughness: 0.78, metalness: 0, ...o})
@@ -141,6 +145,11 @@ function seeded(seed: number) { let s = (seed >>> 0) % 2147483647 || 1984; retur
 
 /** the missions played at another club's ground: no sign of ours goes up there (rule 135) */
 const AWAY_GROUNDS: readonly string[] = ['away-pen', 'europe-night']
+
+/** every `add` anywhere in three bumps this, so the stage knows when something new may need a program (stage → warmNew) */
+let addGen = 0
+{ const P = THREE.Object3D.prototype as THREE.Object3D & {__lifeAdd?: boolean}
+  if (!P.__lifeAdd) { const orig = P.add; P.add = function (this: THREE.Object3D, ...a: THREE.Object3D[]) { addGen++; return orig.apply(this, a) }; P.__lifeAdd = true } }
 
 export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: MissionSpec; skin: VoxelSkin; quality: Quality; reduced: boolean; gateLabel: string; /** the hood's people: skinned humans when the kit is loaded (the default), or the code-built figures */ people?: 'human' | 'classic'}): Stage {
   const {canvas, level, spec, skin, quality, reduced} = o
@@ -1757,6 +1766,8 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     heart += ((tired && !view.ending ? 1 : 0) - heart) * Math.min(dt * 3, 1)
     flash = Math.max(0, flash - dt * 2.4)
     grade.uniforms.uSpeed!.value = view.ending ? 0 : speedFx; grade.uniforms.uHeart!.value = reduced ? 0 : heart; grade.uniforms.uFlash!.value = flash * 0.5; grade.uniforms.uTime!.value = t; grade.uniforms.uClose!.value = Math.max(closeK, view.ending ? 1 : 0)
+    // something arrived this frame (a look, a passer-by, a board): built off the camera before it is ever drawn
+    if (warmOn && !warmBusy && addGen !== seenGen && --warmGap <= 0) { seenGen = addGen; warmGap = 3; warmNew() }
     composer.render()
     lastCalls = renderer.info.render.calls; lastTris = renderer.info.render.triangles
   }
@@ -1866,7 +1877,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     return true
   }
   const nextFrame = () => new Promise<void>(r => (typeof requestAnimationFrame === 'function' ? requestAnimationFrame(() => r()) : setTimeout(r, 0)))
-  let warmBusy = false, warmOn = false
+  let warmBusy = false, warmOn = false, seenGen = -1, warmGap = 0, /** materials compiled off the camera after the boot card (QA) */ lateWarm = 0
   /** content that arrived since the last look (a look, a Flow face, a board): uploaded and compiled while hidden, then shown */
   const warmNew = () => {
     if (warmBusy || !warmOn) return
@@ -1881,6 +1892,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     let n = 0
     for (const tx of texs) if (upload(tx) && ++n >= 6) break // a few a look: an upload is never a hitch of its own
     if (!fresh.length) return
+    lateWarm += fresh.length
     // held off the camera's layer (never `visible`: the game's own show/hide stays the game's; rush-render/lens.ts)
     const shown = fresh.filter(o => o.layers.isEnabled(0))
     shown.forEach(o => o.layers.disable(0))
@@ -1910,7 +1922,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     const info = renderer.info as THREE.WebGLInfo & {programs?: unknown[] | null}
     return {textures: uniq.length, programs: info.programs?.length ?? 0, ms: Math.round(performance.now() - t0)}
   }
-  const stats = (): StageStats => ({programs: (renderer.info as THREE.WebGLInfo & {programs?: unknown[] | null}).programs?.length ?? 0, calls: lastCalls, triangles: lastTris, ms: Math.round(govMs * 10) / 10, fps: Math.round(1000 / Math.max(1, govMs)), scale: SCALES[gov]!, mirror: mirrorN, textures: renderer.info.memory.textures, geometries: renderer.info.memory.geometries, dry: !!day?.dry, wet: day ? Math.round(day.light.wet * 100) / 100 : undefined})
+  const stats = (): StageStats => ({lateWarm, programs: (renderer.info as THREE.WebGLInfo & {programs?: unknown[] | null}).programs?.length ?? 0, calls: lastCalls, triangles: lastTris, ms: Math.round(govMs * 10) / 10, fps: Math.round(1000 / Math.max(1, govMs)), scale: SCALES[gov]!, mirror: mirrorN, textures: renderer.info.memory.textures, geometries: renderer.info.memory.geometries, dry: !!day?.dry, wet: day ? Math.round(day.light.wet * 100) / 100 : undefined})
   const profile = (byCalls = false) => {
     const rows = new Map<string, {name: string; tris: number; n: number; skinned: boolean}>()
     // only what this camera draws: on its layer and inside its frustum (what costs a call in the main pass)
@@ -1927,7 +1939,9 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     })
     return [...rows.values()].sort((a, b) => byCalls ? b.n - a.n : b.tris - a.tris).slice(0, byCalls ? 400 : 40).map(r => ({...r, tris: Math.round(r.tris)}))
   }
-  return {warm: warmUp, render, resize, viewYaw, project, captionAt, setAge, setGone, setClock, setBoards: (urls, crest) => bills?.show(urls, crest), setStickers: (list, wing) => { faces = list; faceWing = wing ?? null; faceT = 1 }, shirt: () => shirtDrawn, stickerFaces: () => stickerIx.map(i => (pickups[i]!.item.userData.face as string | null | undefined) ?? null), bills: () => bills?.probe() ?? null, street: () => hoodDress ? {shutter: hoodDress.shut, bodies: lifeDress?.bodies() ?? {}} : null, stats, profile, portrait: p => { portraitQA = p; const f = p ? portraitFig(p.who) : null, h = humanOf(f); f?.updateWorldMatrix(true, true); if (!h) return null
+  const programs = () => ((renderer.info as THREE.WebGLInfo & {programs?: {name: string; cacheKey: string}[] | null}).programs ?? []).map(p => `${p.name}|${p.cacheKey.length}`)
+  const textures = () => { const out = new Set<string>(); scene.traverse(o => { const mat = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined; if (mat) for (const m of Array.isArray(mat) ? mat : [mat]) { const t: THREE.Texture[] = []; texOf(m, t); for (const x of t) { const im = x.image as {width?: number; height?: number; src?: string} | null; out.add(`${x.uuid.slice(0, 6)} ${o.name || (o.parent?.name ?? '')} ${m.type} ${im?.src ? im.src.split('/').slice(-2).join('/') : `${im?.width ?? 0}x${im?.height ?? 0}`}`) } } }); return [...out] }
+  return {warm: warmUp, programs, textures, render, resize, viewYaw, project, captionAt, setAge, setGone, setClock, setBoards: (urls, crest) => bills?.show(urls, crest), setStickers: (list, wing) => { faces = list; faceWing = wing ?? null; faceT = 1 }, shirt: () => shirtDrawn, stickerFaces: () => stickerIx.map(i => (pickups[i]!.item.userData.face as string | null | undefined) ?? null), bills: () => bills?.probe() ?? null, street: () => hoodDress ? {shutter: hoodDress.shut, bodies: lifeDress?.bodies() ?? {}} : null, stats, profile, portrait: p => { portraitQA = p; const f = p ? portraitFig(p.who) : null, h = humanOf(f); f?.updateWorldMatrix(true, true); if (!h) return null
     // the face in numbers, from the posed, skinned geometry in the world (metres): skull top (Head mesh), eye line and one
     // eyeball (Eyes mesh), hair top, feet; head height = 2 × (skull top − eye line) (the eyes sit half way down a head)
     const wbox = (name: string) => { const o = h.model?.getObjectByName(name); if (!o) return null; const bx = new THREE.Box3(); o.updateWorldMatrix(true, true); o.traverse(n => { const sm = n as THREE.SkinnedMesh; if (!sm.isMesh) return; if (sm.isSkinnedMesh) { sm.computeBoundingBox(); bx.union(sm.boundingBox!.clone().applyMatrix4(sm.matrixWorld)) } else { sm.geometry.computeBoundingBox(); bx.union(sm.geometry.boundingBox!.clone().applyMatrix4(sm.matrixWorld)) } }); return bx.isEmpty() ? null : bx }
