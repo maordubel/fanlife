@@ -65,7 +65,7 @@ describe('the eleven club tracks', () => {
         if (!n) continue
         expect(n.on.slice(0, 4), id).toBe(String(s.year))
         if ('book' in n.src) { expect(n.src.book, id).toMatch(/^https:\/\//); continue }
-        const file = JSON.parse(readFileSync(n.src.archive, 'utf8')) as {matches?: {value?: {on?: string; name?: string; score?: string}}[]; archive?: {value?: {on?: string; name?: string}}[]}
+        const file = JSON.parse(readFileSync(n.src.archive, 'utf8')) as {matches?: {value?: {on?: string; name?: string; score?: string}}[]; archive?: {value?: {on?: string; name?: string; score?: string}}[]}
         const rows = [...(file.matches ?? []), ...(file.archive ?? [])].map(w => w.value ?? {}).filter(v => v.on === n.on)
         const score = `${n.score[0]}-${n.score[1]}`
         expect(rows.some(v => (v.score === score || (v.name ?? '').includes(score)) && (v.name ?? '').includes(n.home.split(' ')[0]!)), `${id} ${n.on} ${n.home} ${score} in ${n.src.archive}`).toBe(true)
