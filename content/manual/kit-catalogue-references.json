@@ -1,0 +1,961 @@
+[
+  {
+    "id": "atalanta:at-fka-20080",
+    "season": "2000/01",
+    "type": "away",
+    "original": "https://www.colours-of-football.com/colours03/ita/atalanta/ita_atalanta_2_0001.gif",
+    "source": "https://www.colours-of-football.com/colours03/ita/atalanta/atalanta_1.html"
+  },
+  {
+    "id": "atalanta:at-fka-27140",
+    "season": "2000/01",
+    "type": "home",
+    "original": "https://www.colours-of-football.com/colours03/ita/atalanta/ita_atalanta_1_0001.gif",
+    "source": "https://www.colours-of-football.com/colours03/ita/atalanta/atalanta_1.html"
+  },
+  {
+    "id": "atalanta:at-fka-27143",
+    "season": "2003/04",
+    "type": "home",
+    "original": "https://www.colours-of-football.com/colours03/ita/atalanta/ita_atalanta_1_0304.gif",
+    "source": "https://www.colours-of-football.com/colours03/ita/atalanta/atalanta_1.html"
+  },
+  {
+    "id": "atalanta:at-fka-27145",
+    "season": "2004/05",
+    "type": "away",
+    "original": "https://www.colours-of-football.com/colours03/ita/atalanta/ita_atalanta_2_0405.gif",
+    "source": "https://www.colours-of-football.com/colours03/ita/atalanta/atalanta_1.html"
+  },
+  {
+    "id": "atalanta:at-fka-27146",
+    "season": "2004/05",
+    "type": "home",
+    "original": "https://www.colours-of-football.com/colours03/ita/atalanta/ita_atalanta_1_0405.gif",
+    "source": "https://www.colours-of-football.com/colours03/ita/atalanta/atalanta_1.html"
+  },
+  {
+    "id": "atalanta:at-fka-27147",
+    "season": "2005/06",
+    "type": "home",
+    "original": "https://www.colours-of-football.com/colours03/ita/atalanta/ita_atalanta_1_0506.gif",
+    "source": "https://www.colours-of-football.com/colours03/ita/atalanta/atalanta_1.html"
+  },
+  {
+    "id": "atalanta:at-fka-27148",
+    "season": "2006/07",
+    "type": "home",
+    "original": "https://www.colours-of-football.com/colours03/ita/atalanta/ita_atalanta_1_0607_1.png",
+    "source": "https://www.colours-of-football.com/colours03/ita/atalanta/atalanta_1.html"
+  },
+  {
+    "id": "atalanta:at-fka-27149",
+    "season": "2007/08",
+    "type": "home",
+    "original": "https://www.colours-of-football.com/colours03/ita/atalanta/ita_atalanta_1_0708.gif",
+    "source": "https://www.colours-of-football.com/colours03/ita/atalanta/atalanta_1.html"
+  },
+  {
+    "id": "atalanta:at-fka-27150",
+    "season": "2008/09",
+    "type": "away",
+    "original": "https://www.colours-of-football.com/colours03/ita/atalanta/ita_atalanta_2_0809.gif",
+    "source": "https://www.colours-of-football.com/colours03/ita/atalanta/atalanta_2.html"
+  },
+  {
+    "id": "atalanta:at-fka-27151",
+    "season": "2008/09",
+    "type": "home",
+    "original": "https://www.colours-of-football.com/colours03/ita/atalanta/ita_atalanta_1_0809.gif",
+    "source": "https://www.colours-of-football.com/colours03/ita/atalanta/atalanta_1.html"
+  },
+  {
+    "id": "atalanta:at-fka-27152",
+    "season": "2009/10",
+    "type": "away",
+    "original": "https://www.colours-of-football.com/colours03/ita/atalanta/ita_atalanta_2_0910.gif",
+    "source": "https://www.colours-of-football.com/colours03/ita/atalanta/atalanta_2.html"
+  },
+  {
+    "id": "atalanta:at-fka-2838",
+    "season": "2018/19",
+    "type": "home",
+    "original": "https://www.colours-of-football.com/colours03/ita/atalanta/ita_atalanta_1_1819.png",
+    "source": "https://www.colours-of-football.com/colours03/ita/atalanta/atalanta_3.html"
+  },
+  {
+    "id": "atalanta:at-fka-2839",
+    "season": "2018/19",
+    "type": "third",
+    "original": "https://www.colours-of-football.com/colours03/ita/atalanta/ita_atalanta_3_1819.png",
+    "source": "https://www.colours-of-football.com/colours03/ita/atalanta/atalanta_3.html"
+  },
+  {
+    "id": "atalanta:at-fka-2840",
+    "season": "2018/19",
+    "type": "away",
+    "original": "https://www.colours-of-football.com/colours03/ita/atalanta/ita_atalanta_2_1819.png",
+    "source": "https://www.colours-of-football.com/colours03/ita/atalanta/atalanta_3.html"
+  },
+  {
+    "id": "atalanta:at-fka-2841",
+    "season": "2017/18",
+    "type": "home",
+    "original": "https://www.colours-of-football.com/colours03/ita/atalanta/ita_atalanta_1_1718.png",
+    "source": "https://www.colours-of-football.com/colours03/ita/atalanta/atalanta_3.html"
+  },
+  {
+    "id": "atalanta:at-fka-2842",
+    "season": "2017/18",
+    "type": "away",
+    "original": "https://www.colours-of-football.com/colours03/ita/atalanta/ita_atalanta_2_1718.png",
+    "source": "https://www.colours-of-football.com/colours03/ita/atalanta/atalanta_3.html"
+  },
+  {
+    "id": "atalanta:at-fka-2843",
+    "season": "2017/18",
+    "type": "third",
+    "original": "https://www.colours-of-football.com/colours03/ita/atalanta/ita_atalanta_3_1718.png",
+    "source": "https://www.colours-of-football.com/colours03/ita/atalanta/atalanta_3.html"
+  },
+  {
+    "id": "atalanta:at-fka-2845",
+    "season": "2016/17",
+    "type": "home",
+    "original": "https://www.colours-of-football.com/colours03/ita/atalanta/ita_atalanta_1_1617.png",
+    "source": "https://www.colours-of-football.com/colours03/ita/atalanta/atalanta_3.html"
+  },
+  {
+    "id": "atalanta:at-fka-2846",
+    "season": "2016/17",
+    "type": "away",
+    "original": "https://www.colours-of-football.com/colours03/ita/atalanta/ita_atalanta_2_1617.png",
+    "source": "https://www.colours-of-football.com/colours03/ita/atalanta/atalanta_3.html"
+  },
+  {
+    "id": "atalanta:at-fka-2847",
+    "season": "2014/15",
+    "type": "home",
+    "original": "https://www.colours-of-football.com/colours03/ita/atalanta/ita_atalanta_1_1415.png",
+    "source": "https://www.colours-of-football.com/colours03/ita/atalanta/atalanta_2.html"
+  },
+  {
+    "id": "atalanta:at-fka-2848",
+    "season": "2015/16",
+    "type": "home",
+    "original": "https://www.colours-of-football.com/colours03/ita/atalanta/ita_atalanta_1_1516.png",
+    "source": "https://www.colours-of-football.com/colours03/ita/atalanta/atalanta_2.html"
+  },
+  {
+    "id": "atalanta:at-fka-2850",
+    "season": "2015/16",
+    "type": "third",
+    "original": "https://www.colours-of-football.com/colours03/ita/atalanta/ita_atalanta_3_1516.png",
+    "source": "https://www.colours-of-football.com/colours03/ita/atalanta/atalanta_3.html"
+  },
+  {
+    "id": "atalanta:at-fka-2851",
+    "season": "2014/15",
+    "type": "away",
+    "original": "https://www.colours-of-football.com/colours03/ita/atalanta/ita_atalanta_2_1415.png",
+    "source": "https://www.colours-of-football.com/colours03/ita/atalanta/atalanta_2.html"
+  },
+  {
+    "id": "atalanta:at-fka-2852",
+    "season": "2014/15",
+    "type": "third",
+    "original": "https://www.colours-of-football.com/colours03/ita/atalanta/ita_atalanta_3_1415.png",
+    "source": "https://www.colours-of-football.com/colours03/ita/atalanta/atalanta_2.html"
+  },
+  {
+    "id": "atalanta:at-fka-2853",
+    "season": "2013/14",
+    "type": "home",
+    "original": "https://www.colours-of-football.com/colours03/ita/atalanta/ita_atalanta_1_1314.png",
+    "source": "https://www.colours-of-football.com/colours03/ita/atalanta/atalanta_2.html"
+  },
+  {
+    "id": "atalanta:at-fka-2854",
+    "season": "2013/14",
+    "type": "away",
+    "original": "https://www.colours-of-football.com/colours03/ita/atalanta/ita_atalanta_2_1314.png",
+    "source": "https://www.colours-of-football.com/colours03/ita/atalanta/atalanta_2.html"
+  },
+  {
+    "id": "atalanta:at-fka-2856",
+    "season": "2012/13",
+    "type": "home",
+    "original": "https://www.colours-of-football.com/colours03/ita/atalanta/ita_atalanta_1_1213.png",
+    "source": "https://www.colours-of-football.com/colours03/ita/atalanta/atalanta_2.html"
+  },
+  {
+    "id": "atalanta:at-fka-2857",
+    "season": "2012/13",
+    "type": "away",
+    "original": "https://www.colours-of-football.com/colours03/ita/atalanta/ita_atalanta_2_1213.png",
+    "source": "https://www.colours-of-football.com/colours03/ita/atalanta/atalanta_2.html"
+  },
+  {
+    "id": "atalanta:at-fka-2858",
+    "season": "2012/13",
+    "type": "third",
+    "original": "https://www.colours-of-football.com/colours03/ita/atalanta/ita_atalanta_3_1213.png",
+    "source": "https://www.colours-of-football.com/colours03/ita/atalanta/atalanta_2.html"
+  },
+  {
+    "id": "atalanta:at-fka-2859",
+    "season": "2011/12",
+    "type": "home",
+    "original": "https://www.colours-of-football.com/colours03/ita/atalanta/ita_atalanta_1_1112.png",
+    "source": "https://www.colours-of-football.com/colours03/ita/atalanta/atalanta_2.html"
+  },
+  {
+    "id": "atalanta:at-fka-2860",
+    "season": "2011/12",
+    "type": "away",
+    "original": "https://www.colours-of-football.com/colours03/ita/atalanta/ita_atalanta_2_1112.png",
+    "source": "https://www.colours-of-football.com/colours03/ita/atalanta/atalanta_2.html"
+  },
+  {
+    "id": "atalanta:at-fka-37797",
+    "season": "2009/10",
+    "type": "home",
+    "original": "https://www.colours-of-football.com/colours03/ita/atalanta/ita_atalanta_1_0910.gif",
+    "source": "https://www.colours-of-football.com/colours03/ita/atalanta/atalanta_2.html"
+  },
+  {
+    "id": "atalanta:at-fka-38284",
+    "season": "2010/11",
+    "type": "home",
+    "original": "https://www.colours-of-football.com/colours03/ita/atalanta/ita_atalanta_1_1011.png",
+    "source": "https://www.colours-of-football.com/colours03/ita/atalanta/atalanta_2.html"
+  },
+  {
+    "id": "atalanta:at-fka-38326",
+    "season": "2002/03",
+    "type": "away",
+    "original": "https://www.colours-of-football.com/colours03/ita/atalanta/ita_atalanta_2_0203.gif",
+    "source": "https://www.colours-of-football.com/colours03/ita/atalanta/atalanta_1.html"
+  },
+  {
+    "id": "atalanta:at-fka-38388",
+    "season": "2007/08",
+    "type": "away",
+    "original": "https://www.colours-of-football.com/colours03/ita/atalanta/ita_atalanta_2_0708.gif",
+    "source": "https://www.colours-of-football.com/colours03/ita/atalanta/atalanta_1.html"
+  },
+  {
+    "id": "atalanta:at-fka-38390",
+    "season": "2002/03",
+    "type": "home",
+    "original": "https://www.colours-of-football.com/colours03/ita/atalanta/ita_atalanta_1_0203.gif",
+    "source": "https://www.colours-of-football.com/colours03/ita/atalanta/atalanta_1.html"
+  },
+  {
+    "id": "atalanta:at-fka-38953",
+    "season": "2006/07",
+    "type": "away",
+    "original": "https://www.colours-of-football.com/colours03/ita/atalanta/ita_atalanta_2_0607_1.png",
+    "source": "https://www.colours-of-football.com/colours03/ita/atalanta/atalanta_1.html"
+  },
+  {
+    "id": "atalanta:at-fka-426956",
+    "season": "2009/10",
+    "type": "third",
+    "original": "https://www.colours-of-football.com/colours03/ita/atalanta/ita_atalanta_3_0910.gif",
+    "source": "https://www.colours-of-football.com/colours03/ita/atalanta/atalanta_2.html"
+  },
+  {
+    "id": "atalanta:at-fka-67853",
+    "season": "2005/06",
+    "type": "away",
+    "original": "https://www.colours-of-football.com/colours03/ita/atalanta/ita_atalanta_2_0506.gif",
+    "source": "https://www.colours-of-football.com/colours03/ita/atalanta/atalanta_1.html"
+  },
+  {
+    "id": "atalanta:at-fka-8954",
+    "season": "2019/20",
+    "type": "third",
+    "original": "https://www.colours-of-football.com/colours03/ita/atalanta/ita_atalanta_3_1920.png",
+    "source": "https://www.colours-of-football.com/colours03/ita/atalanta/atalanta_3.html"
+  },
+  {
+    "id": "atalanta:at-fka-91681",
+    "season": "2003/04",
+    "type": "away",
+    "original": "https://www.colours-of-football.com/colours03/ita/atalanta/ita_atalanta_2_0304.gif",
+    "source": "https://www.colours-of-football.com/colours03/ita/atalanta/atalanta_1.html"
+  },
+  {
+    "id": "atalanta:at-kit-2019-20-away",
+    "season": "2019/20",
+    "type": "away",
+    "original": "https://www.colours-of-football.com/colours03/ita/atalanta/ita_atalanta_2_1920.png",
+    "source": "https://www.colours-of-football.com/colours03/ita/atalanta/atalanta_3.html"
+  },
+  {
+    "id": "atalanta:at-kit-2019-20-home",
+    "season": "2019/20",
+    "type": "home",
+    "original": "https://www.colours-of-football.com/colours03/ita/atalanta/ita_atalanta_1_1920.png",
+    "source": "https://www.colours-of-football.com/colours03/ita/atalanta/atalanta_3.html"
+  },
+  {
+    "id": "atalanta:at-kit-2020-21-away",
+    "season": "2020/21",
+    "type": "away",
+    "original": "https://www.colours-of-football.com/colours03/ita/atalanta/ita_atalanta_2_2021.png",
+    "source": "https://www.colours-of-football.com/colours03/ita/atalanta/atalanta_3.html"
+  },
+  {
+    "id": "atalanta:at-kit-2020-21-home",
+    "season": "2020/21",
+    "type": "home",
+    "original": "https://www.colours-of-football.com/colours03/ita/atalanta/ita_atalanta_1_2021.png",
+    "source": "https://www.colours-of-football.com/colours03/ita/atalanta/atalanta_3.html"
+  },
+  {
+    "id": "atalanta:at-kit-2020-21-third",
+    "season": "2020/21",
+    "type": "third",
+    "original": "https://www.colours-of-football.com/colours03/ita/atalanta/ita_atalanta_3_2021.png",
+    "source": "https://www.colours-of-football.com/colours03/ita/atalanta/atalanta_4.html"
+  },
+  {
+    "id": "atalanta:at-kit-2021-22-away",
+    "season": "2021/22",
+    "type": "away",
+    "original": "https://www.colours-of-football.com/colours03/ita/atalanta/ita_atalanta_2_2122.png",
+    "source": "https://www.colours-of-football.com/colours03/ita/atalanta/atalanta_4.html"
+  },
+  {
+    "id": "atalanta:at-kit-2021-22-home",
+    "season": "2021/22",
+    "type": "home",
+    "original": "https://www.colours-of-football.com/colours03/ita/atalanta/ita_atalanta_1_2122.png",
+    "source": "https://www.colours-of-football.com/colours03/ita/atalanta/atalanta_4.html"
+  },
+  {
+    "id": "atalanta:at-kit-2021-22-third",
+    "season": "2021/22",
+    "type": "third",
+    "original": "https://www.colours-of-football.com/colours03/ita/atalanta/ita_atalanta_3_2122.png",
+    "source": "https://www.colours-of-football.com/colours03/ita/atalanta/atalanta_4.html"
+  },
+  {
+    "id": "atalanta:at-kit-2022-23-away",
+    "season": "2022/23",
+    "type": "away",
+    "original": "https://www.colours-of-football.com/colours03/ita/atalanta/ita_atalanta_2_2223.png",
+    "source": "https://www.colours-of-football.com/colours03/ita/atalanta/atalanta_4.html"
+  },
+  {
+    "id": "atalanta:at-kit-2022-23-home",
+    "season": "2022/23",
+    "type": "home",
+    "original": "https://www.colours-of-football.com/colours03/ita/atalanta/ita_atalanta_1_2223.png",
+    "source": "https://www.colours-of-football.com/colours03/ita/atalanta/atalanta_4.html"
+  },
+  {
+    "id": "atalanta:at-kit-2022-23-third",
+    "season": "2022/23",
+    "type": "third",
+    "original": "https://www.colours-of-football.com/colours03/ita/atalanta/ita_atalanta_3_2223.png",
+    "source": "https://www.colours-of-football.com/colours03/ita/atalanta/atalanta_4.html"
+  },
+  {
+    "id": "atalanta:at-kit-2023-24-away",
+    "season": "2023/24",
+    "type": "away",
+    "original": "https://www.colours-of-football.com/colours03/ita/atalanta/ita_atalanta_2_2324.png",
+    "source": "https://www.colours-of-football.com/colours03/ita/atalanta/atalanta_4.html"
+  },
+  {
+    "id": "atalanta:at-kit-2023-24-home",
+    "season": "2023/24",
+    "type": "home",
+    "original": "https://www.colours-of-football.com/colours03/ita/atalanta/ita_atalanta_1_2324.png",
+    "source": "https://www.colours-of-football.com/colours03/ita/atalanta/atalanta_4.html"
+  },
+  {
+    "id": "atalanta:at-kit-2024-25-away",
+    "season": "2024/25",
+    "type": "away",
+    "original": "https://www.colours-of-football.com/colours03/ita/atalanta/ita_atalanta_2_2425.png",
+    "source": "https://www.colours-of-football.com/colours03/ita/atalanta/atalanta_4.html"
+  },
+  {
+    "id": "atalanta:at-kit-2024-25-home",
+    "season": "2024/25",
+    "type": "home",
+    "original": "https://www.colours-of-football.com/colours03/ita/atalanta/ita_atalanta_1_2425.png",
+    "source": "https://www.colours-of-football.com/colours03/ita/atalanta/atalanta_4.html"
+  },
+  {
+    "id": "atalanta:at-kit-2025-26-away",
+    "season": "2025/26",
+    "type": "away",
+    "original": "https://www.colours-of-football.com/colours03/ita/atalanta/ita_atalanta_2_2526.png",
+    "source": "https://www.colours-of-football.com/colours03/ita/atalanta/atalanta_4.html"
+  },
+  {
+    "id": "atalanta:at-kit-2025-26-home",
+    "season": "2025/26",
+    "type": "home",
+    "original": "https://www.colours-of-football.com/colours03/ita/atalanta/ita_atalanta_1_2526.png",
+    "source": "https://www.colours-of-football.com/colours03/ita/atalanta/atalanta_4.html"
+  },
+  {
+    "id": "atalanta:at-kit-2025-26-third",
+    "season": "2025/26",
+    "type": "third",
+    "original": "https://www.colours-of-football.com/colours03/ita/atalanta/ita_atalanta_3_2526.png",
+    "source": "https://www.colours-of-football.com/colours03/ita/atalanta/atalanta_4.html"
+  },
+  {
+    "id": "atalanta:at-kit-2026-27-away",
+    "season": "2026/27",
+    "type": "away",
+    "original": "https://www.colours-of-football.com/colours03/ita/atalanta/ita_atalanta_2_2627.png",
+    "source": "https://www.colours-of-football.com/colours03/ita/atalanta/atalanta_4.html"
+  },
+  {
+    "id": "atalanta:at-kit-2026-27-home",
+    "season": "2026/27",
+    "type": "home",
+    "original": "https://www.colours-of-football.com/colours03/ita/atalanta/ita_atalanta_1_2627.png",
+    "source": "https://www.colours-of-football.com/colours03/ita/atalanta/atalanta_4.html"
+  },
+  {
+    "id": "atalanta:at-kit-2026-27-third",
+    "season": "2026/27",
+    "type": "third",
+    "original": "https://www.colours-of-football.com/colours03/ita/atalanta/ita_atalanta_3_2627.png",
+    "source": "https://www.colours-of-football.com/colours03/ita/atalanta/atalanta_5.html"
+  },
+  {
+    "id": "fenerbahce:comm-2004-away",
+    "season": "2004/05",
+    "type": "away",
+    "original": "https://www.colours-of-football.com/colours03/tur/fenerbahce/tur_fenerbahce_2_0405.png",
+    "source": "https://www.colours-of-football.com/colours03/tur/fenerbahce/fenerbahce_1.html"
+  },
+  {
+    "id": "fenerbahce:comm-2004-home",
+    "season": "2004/05",
+    "type": "home",
+    "original": "https://www.colours-of-football.com/colours03/tur/fenerbahce/tur_fenerbahce_1_0405.png",
+    "source": "https://www.colours-of-football.com/colours03/tur/fenerbahce/fenerbahce_1.html"
+  },
+  {
+    "id": "fenerbahce:comm-2004-third",
+    "season": "2004/05",
+    "type": "third",
+    "original": "https://www.colours-of-football.com/colours03/tur/fenerbahce/tur_fenerbahce_3_0405.png",
+    "source": "https://www.colours-of-football.com/colours03/tur/fenerbahce/fenerbahce_1.html"
+  },
+  {
+    "id": "fenerbahce:comm-2005-away",
+    "season": "2005/06",
+    "type": "away",
+    "original": "https://www.colours-of-football.com/colours03/tur/fenerbahce/tur_fenerbahce_2_0506.png",
+    "source": "https://www.colours-of-football.com/colours03/tur/fenerbahce/fenerbahce_1.html"
+  },
+  {
+    "id": "fenerbahce:comm-2005-home",
+    "season": "2005/06",
+    "type": "home",
+    "original": "https://www.colours-of-football.com/colours03/tur/fenerbahce/tur_fenerbahce_1_0506.png",
+    "source": "https://www.colours-of-football.com/colours03/tur/fenerbahce/fenerbahce_1.html"
+  },
+  {
+    "id": "fenerbahce:comm-2005-third",
+    "season": "2005/06",
+    "type": "third",
+    "original": "https://www.colours-of-football.com/colours03/tur/fenerbahce/tur_fenerbahce_3_0506.png",
+    "source": "https://www.colours-of-football.com/colours03/tur/fenerbahce/fenerbahce_1.html"
+  },
+  {
+    "id": "fenerbahce:comm-2006-away",
+    "season": "2006/07",
+    "type": "away",
+    "original": "https://www.colours-of-football.com/colours03/tur/fenerbahce/tur_fenerbahce_2_0607.gif",
+    "source": "https://www.colours-of-football.com/colours03/tur/fenerbahce/fenerbahce_1.html"
+  },
+  {
+    "id": "fenerbahce:comm-2006-home",
+    "season": "2006/07",
+    "type": "home",
+    "original": "https://www.colours-of-football.com/colours03/tur/fenerbahce/tur_fenerbahce_1_0607.gif",
+    "source": "https://www.colours-of-football.com/colours03/tur/fenerbahce/fenerbahce_1.html"
+  },
+  {
+    "id": "fenerbahce:comm-2006-third",
+    "season": "2006/07",
+    "type": "third",
+    "original": "https://www.colours-of-football.com/colours03/tur/fenerbahce/tur_fenerbahce_3_0607.gif",
+    "source": "https://www.colours-of-football.com/colours03/tur/fenerbahce/fenerbahce_1.html"
+  },
+  {
+    "id": "fenerbahce:comm-2007-away",
+    "season": "2007/08",
+    "type": "away",
+    "original": "https://www.colours-of-football.com/colours03/tur/fenerbahce/tur_fenerbahce_2_0708.gif",
+    "source": "https://www.colours-of-football.com/colours03/tur/fenerbahce/fenerbahce_2.html"
+  },
+  {
+    "id": "fenerbahce:comm-2007-home",
+    "season": "2007/08",
+    "type": "home",
+    "original": "https://www.colours-of-football.com/colours03/tur/fenerbahce/tur_fenerbahce_1_0708.gif",
+    "source": "https://www.colours-of-football.com/colours03/tur/fenerbahce/fenerbahce_1.html"
+  },
+  {
+    "id": "fenerbahce:comm-2007-third",
+    "season": "2007/08",
+    "type": "third",
+    "original": "https://www.colours-of-football.com/colours03/tur/fenerbahce/tur_fenerbahce_3_0708.gif",
+    "source": "https://www.colours-of-football.com/colours03/tur/fenerbahce/fenerbahce_2.html"
+  },
+  {
+    "id": "fenerbahce:comm-2009-away",
+    "season": "2009/10",
+    "type": "away",
+    "original": "https://www.colours-of-football.com/colours03/tur/fenerbahce/tur_fenerbahce_2_0910.png",
+    "source": "https://www.colours-of-football.com/colours03/tur/fenerbahce/fenerbahce_2.html"
+  },
+  {
+    "id": "fenerbahce:comm-2009-home",
+    "season": "2009/10",
+    "type": "home",
+    "original": "https://www.colours-of-football.com/colours03/tur/fenerbahce/tur_fenerbahce_1_0910.png",
+    "source": "https://www.colours-of-football.com/colours03/tur/fenerbahce/fenerbahce_2.html"
+  },
+  {
+    "id": "fenerbahce:comm-2009-third",
+    "season": "2009/10",
+    "type": "third",
+    "original": "https://www.colours-of-football.com/colours03/tur/fenerbahce/tur_fenerbahce_3_0910.png",
+    "source": "https://www.colours-of-football.com/colours03/tur/fenerbahce/fenerbahce_2.html"
+  },
+  {
+    "id": "fenerbahce:comm-2010-away",
+    "season": "2010/11",
+    "type": "away",
+    "original": "https://www.colours-of-football.com/colours03/tur/fenerbahce/tur_fenerbahce_2_1011.png",
+    "source": "https://www.colours-of-football.com/colours03/tur/fenerbahce/fenerbahce_2.html"
+  },
+  {
+    "id": "fenerbahce:comm-2010-home",
+    "season": "2010/11",
+    "type": "home",
+    "original": "https://www.colours-of-football.com/colours03/tur/fenerbahce/tur_fenerbahce_1_1011.png",
+    "source": "https://www.colours-of-football.com/colours03/tur/fenerbahce/fenerbahce_2.html"
+  },
+  {
+    "id": "fenerbahce:comm-2010-third",
+    "season": "2010/11",
+    "type": "third",
+    "original": "https://www.colours-of-football.com/colours03/tur/fenerbahce/tur_fenerbahce_3_1011.png",
+    "source": "https://www.colours-of-football.com/colours03/tur/fenerbahce/fenerbahce_2.html"
+  },
+  {
+    "id": "fenerbahce:comm-2013-away",
+    "season": "2013/14",
+    "type": "away",
+    "original": "https://www.colours-of-football.com/colours03/tur/fenerbahce/tur_fenerbahce_2_1314.png",
+    "source": "https://www.colours-of-football.com/colours03/tur/fenerbahce/fenerbahce_3.html"
+  },
+  {
+    "id": "fenerbahce:comm-2014-away",
+    "season": "2014/15",
+    "type": "away",
+    "original": "https://www.colours-of-football.com/colours03/tur/fenerbahce/tur_fenerbahce_2_1415.png",
+    "source": "https://www.colours-of-football.com/colours03/tur/fenerbahce/fenerbahce_3.html"
+  },
+  {
+    "id": "fenerbahce:comm-2014-third",
+    "season": "2014/15",
+    "type": "third",
+    "original": "https://www.colours-of-football.com/colours03/tur/fenerbahce/tur_fenerbahce_3_1415.png",
+    "source": "https://www.colours-of-football.com/colours03/tur/fenerbahce/fenerbahce_3.html"
+  },
+  {
+    "id": "fenerbahce:comm-2015-away",
+    "season": "2015/16",
+    "type": "away",
+    "original": "https://www.colours-of-football.com/colours03/tur/fenerbahce/tur_fenerbahce_2_1516.png",
+    "source": "https://www.colours-of-football.com/colours03/tur/fenerbahce/fenerbahce_3.html"
+  },
+  {
+    "id": "fenerbahce:comm-2015-third",
+    "season": "2015/16",
+    "type": "third",
+    "original": "https://www.colours-of-football.com/colours03/tur/fenerbahce/tur_fenerbahce_3_1516.png",
+    "source": "https://www.colours-of-football.com/colours03/tur/fenerbahce/fenerbahce_3.html"
+  },
+  {
+    "id": "fenerbahce:comm-2016-away",
+    "season": "2016/17",
+    "type": "away",
+    "original": "https://www.colours-of-football.com/colours03/tur/fenerbahce/tur_fenerbahce_2_1617.png",
+    "source": "https://www.colours-of-football.com/colours03/tur/fenerbahce/fenerbahce_3.html"
+  },
+  {
+    "id": "fenerbahce:comm-2017-third",
+    "season": "2017/18",
+    "type": "third",
+    "original": "https://www.colours-of-football.com/colours03/tur/fenerbahce/tur_fenerbahce_3_1718.png",
+    "source": "https://www.colours-of-football.com/colours03/tur/fenerbahce/fenerbahce_4.html"
+  },
+  {
+    "id": "fenerbahce:comm-2018-third",
+    "season": "2018/19",
+    "type": "third",
+    "original": "https://www.colours-of-football.com/colours03/tur/fenerbahce/tur_fenerbahce_3_1819.png",
+    "source": "https://www.colours-of-football.com/colours03/tur/fenerbahce/fenerbahce_4.html"
+  },
+  {
+    "id": "fenerbahce:comm-2019-away",
+    "season": "2019/20",
+    "type": "away",
+    "original": "https://www.colours-of-football.com/colours03/tur/fenerbahce/tur_fenerbahce_2_1920.png",
+    "source": "https://www.colours-of-football.com/colours03/tur/fenerbahce/fenerbahce_4.html"
+  },
+  {
+    "id": "fenerbahce:comm-2019-third",
+    "season": "2019/20",
+    "type": "third",
+    "original": "https://www.colours-of-football.com/colours03/tur/fenerbahce/tur_fenerbahce_3_1920.png",
+    "source": "https://www.colours-of-football.com/colours03/tur/fenerbahce/fenerbahce_4.html"
+  },
+  {
+    "id": "fenerbahce:comm-2020-away",
+    "season": "2020/21",
+    "type": "away",
+    "original": "https://www.colours-of-football.com/colours03/tur/fenerbahce/tur_fenerbahce_2_2021.png",
+    "source": "https://www.colours-of-football.com/colours03/tur/fenerbahce/fenerbahce_4.html"
+  },
+  {
+    "id": "fenerbahce:comm-2020-third",
+    "season": "2020/21",
+    "type": "third",
+    "original": "https://www.colours-of-football.com/colours03/tur/fenerbahce/tur_fenerbahce_3_2021.png",
+    "source": "https://www.colours-of-football.com/colours03/tur/fenerbahce/fenerbahce_4.html"
+  },
+  {
+    "id": "fenerbahce:comm-2021-away",
+    "season": "2021/22",
+    "type": "away",
+    "original": "https://www.colours-of-football.com/colours03/tur/fenerbahce/tur_fenerbahce_2_2122.png",
+    "source": "https://www.colours-of-football.com/colours03/tur/fenerbahce/fenerbahce_5.html"
+  },
+  {
+    "id": "fenerbahce:comm-2022-third",
+    "season": "2022/23",
+    "type": "third",
+    "original": "https://www.colours-of-football.com/colours03/tur/fenerbahce/tur_fenerbahce_3_2223.png",
+    "source": "https://www.colours-of-football.com/colours03/tur/fenerbahce/fenerbahce_5.html"
+  },
+  {
+    "id": "fenerbahce:comm-2024-third",
+    "season": "2024/25",
+    "type": "third",
+    "original": "https://www.colours-of-football.com/colours03/tur/fenerbahce/tur_fenerbahce_3_2425.png",
+    "source": "https://www.colours-of-football.com/colours03/tur/fenerbahce/fenerbahce_6.html"
+  },
+  {
+    "id": "fenerbahce:comm-2026-away",
+    "season": "2026/27",
+    "type": "away",
+    "original": "https://www.colours-of-football.com/colours03/tur/fenerbahce/tur_fener_2_2627.png",
+    "source": "https://www.colours-of-football.com/colours03/tur/fenerbahce/fenerbahce_6.html"
+  },
+  {
+    "id": "fenerbahce:comm-2026-third",
+    "season": "2026/27",
+    "type": "third",
+    "original": "https://www.colours-of-football.com/colours03/tur/fenerbahce/tur_fener_3_2627.png",
+    "source": "https://www.colours-of-football.com/colours03/tur/fenerbahce/fenerbahce_7.html"
+  },
+  {
+    "id": "fenerbahce:fb-fka-28787",
+    "season": "2001/02",
+    "type": "away",
+    "original": "https://www.colours-of-football.com/colours03/tur/fenerbahce/tur_fenerbahce_2_0102.png",
+    "source": "https://www.colours-of-football.com/colours03/tur/fenerbahce/fenerbahce_1.html"
+  },
+  {
+    "id": "fenerbahce:fb-fka-28788",
+    "season": "2001/02",
+    "type": "home",
+    "original": "https://www.colours-of-football.com/colours03/tur/fenerbahce/tur_fenerbahce_1_0102.png",
+    "source": "https://www.colours-of-football.com/colours03/tur/fenerbahce/fenerbahce_1.html"
+  },
+  {
+    "id": "fenerbahce:fb-fka-28791",
+    "season": "2002/03",
+    "type": "home",
+    "original": "https://www.colours-of-football.com/colours03/tur/fenerbahce/tur_fenerbahce_1_0203.png",
+    "source": "https://www.colours-of-football.com/colours03/tur/fenerbahce/fenerbahce_1.html"
+  },
+  {
+    "id": "fenerbahce:fb-fka-94448",
+    "season": "2002/03",
+    "type": "away",
+    "original": "https://www.colours-of-football.com/colours03/tur/fenerbahce/tur_fenerbahce_2_0203.png",
+    "source": "https://www.colours-of-football.com/colours03/tur/fenerbahce/fenerbahce_1.html"
+  },
+  {
+    "id": "fenerbahce:fen-004",
+    "season": "2008/09",
+    "type": "home",
+    "original": "https://www.colours-of-football.com/colours03/tur/fenerbahce/tur_fenerbahce_1_0809.gif",
+    "source": "https://www.colours-of-football.com/colours03/tur/fenerbahce/fenerbahce_2.html"
+  },
+  {
+    "id": "fenerbahce:fen-005",
+    "season": "2008/09",
+    "type": "away",
+    "original": "https://www.colours-of-football.com/colours03/tur/fenerbahce/tur_fenerbahce_2_0809.gif",
+    "source": "https://www.colours-of-football.com/colours03/tur/fenerbahce/fenerbahce_2.html"
+  },
+  {
+    "id": "fenerbahce:fen-006",
+    "season": "2008/09",
+    "type": "third",
+    "original": "https://www.colours-of-football.com/colours03/tur/fenerbahce/tur_fenerbahce_3_0809.gif",
+    "source": "https://www.colours-of-football.com/colours03/tur/fenerbahce/fenerbahce_2.html"
+  },
+  {
+    "id": "fenerbahce:fen-010",
+    "season": "2013/14",
+    "type": "home",
+    "original": "https://www.colours-of-football.com/colours03/tur/fenerbahce/tur_fenerbahce_1_1314.png",
+    "source": "https://www.colours-of-football.com/colours03/tur/fenerbahce/fenerbahce_3.html"
+  },
+  {
+    "id": "fenerbahce:fen-011",
+    "season": "2014/15",
+    "type": "home",
+    "original": "https://www.colours-of-football.com/colours03/tur/fenerbahce/tur_fenerbahce_1_1415.png",
+    "source": "https://www.colours-of-football.com/colours03/tur/fenerbahce/fenerbahce_3.html"
+  },
+  {
+    "id": "fenerbahce:fen-012",
+    "season": "2016/17",
+    "type": "third",
+    "original": "https://www.colours-of-football.com/colours03/tur/fenerbahce/tur_fenerbahce_3_1617.png",
+    "source": "https://www.colours-of-football.com/colours03/tur/fenerbahce/fenerbahce_3.html"
+  },
+  {
+    "id": "fenerbahce:fen-013",
+    "season": "2017/18",
+    "type": "away",
+    "original": "https://www.colours-of-football.com/colours03/tur/fenerbahce/tur_fenerbahce_2_1718.png",
+    "source": "https://www.colours-of-football.com/colours03/tur/fenerbahce/fenerbahce_4.html"
+  },
+  {
+    "id": "fenerbahce:fen-017",
+    "season": "2021/22",
+    "type": "third",
+    "original": "https://www.colours-of-football.com/colours03/tur/fenerbahce/tur_fenerbahce_3_2122.png",
+    "source": "https://www.colours-of-football.com/colours03/tur/fenerbahce/fenerbahce_5.html"
+  },
+  {
+    "id": "fenerbahce:fen-019",
+    "season": "2023/24",
+    "type": "third",
+    "original": "https://www.colours-of-football.com/colours03/tur/fenerbahce/tur_fenerbahce_3_2324.png",
+    "source": "https://www.colours-of-football.com/colours03/tur/fenerbahce/fenerbahce_5.html"
+  },
+  {
+    "id": "fenerbahce:fen-020",
+    "season": "2018/19",
+    "type": "away",
+    "original": "https://www.colours-of-football.com/colours03/tur/fenerbahce/tur_fenerbahce_2_1819.png",
+    "source": "https://www.colours-of-football.com/colours03/tur/fenerbahce/fenerbahce_4.html"
+  },
+  {
+    "id": "fenerbahce:fen-021",
+    "season": "2022/23",
+    "type": "away",
+    "original": "https://www.colours-of-football.com/colours03/tur/fenerbahce/tur_fenerbahce_2_2223.png",
+    "source": "https://www.colours-of-football.com/colours03/tur/fenerbahce/fenerbahce_5.html"
+  },
+  {
+    "id": "fenerbahce:k-fb-home-2020-21",
+    "season": "2020/21",
+    "type": "home",
+    "original": "https://www.colours-of-football.com/colours03/tur/fenerbahce/tur_fenerbahce_1_2021.png",
+    "source": "https://www.colours-of-football.com/colours03/tur/fenerbahce/fenerbahce_4.html"
+  },
+  {
+    "id": "fenerbahce:k-fb-home-2026-27",
+    "season": "2026/27",
+    "type": "home",
+    "original": "https://www.colours-of-football.com/colours03/tur/fenerbahce/tur_fener_1_2627.png",
+    "source": "https://www.colours-of-football.com/colours03/tur/fenerbahce/fenerbahce_6.html"
+  },
+  {
+    "id": "maccabi-haifa:mh-fka-20161",
+    "season": "2015/16",
+    "type": "away",
+    "original": "https://www.colours-of-football.com/colours03/israel/maccabi_haifa/isr_maccabi_haifa_2_1516.png",
+    "source": "https://www.colours-of-football.com/colours03/israel/maccabi_haifa/maccabi_haifa_1.html"
+  },
+  {
+    "id": "maccabi-haifa:mh-fka-20163",
+    "season": "2016/17",
+    "type": "away",
+    "original": "https://www.colours-of-football.com/colours03/israel/maccabi_haifa/isr_maccabi_haifa_2_1617.png",
+    "source": "https://www.colours-of-football.com/colours03/israel/maccabi_haifa/maccabi_haifa_2.html"
+  },
+  {
+    "id": "maccabi-haifa:mh-fka-24741",
+    "season": "2008/09",
+    "type": "home",
+    "original": "https://www.colours-of-football.com/colours03/israel/maccabi_haifa/isr_maccabi_haifa_1_0809.png",
+    "source": "https://www.colours-of-football.com/colours03/israel/maccabi_haifa/maccabi_haifa_1.html"
+  },
+  {
+    "id": "maccabi-haifa:mh-fka-24745",
+    "season": "2006/07",
+    "type": "away",
+    "original": "https://www.colours-of-football.com/colours03/israel/maccabi_haifa/isr_maccabi_haifa_2_0607.png",
+    "source": "https://www.colours-of-football.com/colours03/israel/maccabi_haifa/maccabi_haifa_1.html"
+  },
+  {
+    "id": "maccabi-haifa:mh-kit-2013-14-third",
+    "season": "2013/14",
+    "type": "third",
+    "original": "https://www.colours-of-football.com/colours03/israel/maccabi_haifa/isr_maccabi_haifa_3_1314.png",
+    "source": "https://www.colours-of-football.com/colours03/israel/maccabi_haifa/maccabi_haifa_1.html"
+  },
+  {
+    "id": "partizan-belgrade:commons-2007-away",
+    "season": "2007/08",
+    "type": "away",
+    "original": "https://www.colours-of-football.com/colours03/scg/partizan/srb_partizan_2_0708.gif",
+    "source": "https://www.colours-of-football.com/colours03/scg/partizan/partizan_1.html"
+  },
+  {
+    "id": "partizan-belgrade:commons-2010-home",
+    "season": "2010/11",
+    "type": "home",
+    "original": "https://www.colours-of-football.com/colours03/scg/partizan/srb_partizan_1_1011.png",
+    "source": "https://www.colours-of-football.com/colours03/scg/partizan/partizan_1.html"
+  },
+  {
+    "id": "partizan-belgrade:commons-2011-home",
+    "season": "2011/12",
+    "type": "home",
+    "original": "https://www.colours-of-football.com/colours03/scg/partizan/srb_partizan_1_1112.png",
+    "source": "https://www.colours-of-football.com/colours03/scg/partizan/partizan_2.html"
+  },
+  {
+    "id": "partizan-belgrade:commons-2013-home",
+    "season": "2013/14",
+    "type": "home",
+    "original": "https://www.colours-of-football.com/colours03/scg/partizan/srb_partizan_1_1314.png",
+    "source": "https://www.colours-of-football.com/colours03/scg/partizan/partizan_2.html"
+  },
+  {
+    "id": "partizan-belgrade:commons-2014-home",
+    "season": "2014/15",
+    "type": "home",
+    "original": "https://www.colours-of-football.com/colours03/scg/partizan/srb_partizan_1_1415.png",
+    "source": "https://www.colours-of-football.com/colours03/scg/partizan/partizan_2.html"
+  },
+  {
+    "id": "partizan-belgrade:commons-2015-home",
+    "season": "2015/16",
+    "type": "home",
+    "original": "https://www.colours-of-football.com/colours03/scg/partizan/srb_partizan_1_1516.png",
+    "source": "https://www.colours-of-football.com/colours03/scg/partizan/partizan_2.html"
+  },
+  {
+    "id": "partizan-belgrade:commons-2016-home",
+    "season": "2016/17",
+    "type": "home",
+    "original": "https://www.colours-of-football.com/colours03/scg/partizan/srb_partizan_1_1617.png",
+    "source": "https://www.colours-of-football.com/colours03/scg/partizan/partizan_2.html"
+  },
+  {
+    "id": "partizan-belgrade:commons-2018-home",
+    "season": "2018/19",
+    "type": "home",
+    "original": "https://www.colours-of-football.com/colours03/scg/partizan/srb_partizan_1_1819.png",
+    "source": "https://www.colours-of-football.com/colours03/scg/partizan/partizan_3.html"
+  },
+  {
+    "id": "partizan-belgrade:commons-2021-home",
+    "season": "2021/22",
+    "type": "home",
+    "original": "https://www.colours-of-football.com/colours03/scg/partizan/srb_partizan_1_2122.png",
+    "source": "https://www.colours-of-football.com/colours03/scg/partizan/partizan_3.html"
+  },
+  {
+    "id": "partizan-belgrade:commons-2023-home",
+    "season": "2023/24",
+    "type": "home",
+    "original": "https://www.colours-of-football.com/colours03/scg/partizan/srb_partizan_1_2324.png",
+    "source": "https://www.colours-of-football.com/colours03/scg/partizan/partizan_4.html"
+  },
+  {
+    "id": "partizan-belgrade:commons-2025-third",
+    "season": "2025/26",
+    "type": "third",
+    "original": "https://www.colours-of-football.com/colours03/scg/partizan/srb_partizan_3_2526.png",
+    "source": "https://www.colours-of-football.com/colours03/scg/partizan/partizan_4.html"
+  },
+  {
+    "id": "partizan-belgrade:pz-fka-252462",
+    "season": "2002/03",
+    "type": "away",
+    "original": "https://www.colours-of-football.com/colours03/scg/partizan/srb_partizan_2_0203.png",
+    "source": "https://www.colours-of-football.com/colours03/scg/partizan/partizan_1.html"
+  },
+  {
+    "id": "partizan-belgrade:pz-fka-252463",
+    "season": "2002/03",
+    "type": "home",
+    "original": "https://www.colours-of-football.com/colours03/scg/partizan/srb_partizan_1_0203.png",
+    "source": "https://www.colours-of-football.com/colours03/scg/partizan/partizan_1.html"
+  },
+  {
+    "id": "partizan-belgrade:pz-fka-25903",
+    "season": "2004/05",
+    "type": "home",
+    "original": "https://www.colours-of-football.com/colours03/scg/partizan/srb_partizan_1_0405.png",
+    "source": "https://www.colours-of-football.com/colours03/scg/partizan/partizan_1.html"
+  },
+  {
+    "id": "partizan-belgrade:pz-fka-25906",
+    "season": "2001/02",
+    "type": "home",
+    "original": "https://www.colours-of-football.com/colours03/scg/partizan/srb_partizan_1_0102.png",
+    "source": "https://www.colours-of-football.com/colours03/scg/partizan/partizan_1.html"
+  },
+  {
+    "id": "partizan-belgrade:pz-fka-382537",
+    "season": "2005/06",
+    "type": "away",
+    "original": "https://www.colours-of-football.com/colours03/scg/partizan/srb_partizan_2_0506.gif",
+    "source": "https://www.colours-of-football.com/colours03/scg/partizan/partizan_1.html"
+  },
+  {
+    "id": "partizan-belgrade:pz-fka-52217",
+    "season": "2006/07",
+    "type": "away",
+    "original": "https://www.colours-of-football.com/colours03/scg/partizan/srb_partizan_2_0607.gif",
+    "source": "https://www.colours-of-football.com/colours03/scg/partizan/partizan_1.html"
+  },
+  {
+    "id": "partizan-belgrade:pz-fka-52220",
+    "season": "2005/06",
+    "type": "home",
+    "original": "https://www.colours-of-football.com/colours03/scg/partizan/srb_partizan_1_0506.gif",
+    "source": "https://www.colours-of-football.com/colours03/scg/partizan/partizan_1.html"
+  }
+]

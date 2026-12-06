@@ -1,4 +1,6 @@
-import {KitBuilder} from '@/components/clubs/gates/kit-builder/KitBuilder'
+import {clubKitIndex} from '@/lib/clubs/kit-index'
+import {variantOf} from '@/lib/clubs/kit-model'
+import {KitBuilder,type Exhibit} from '@/components/clubs/gates/kit-builder/KitBuilder'
 import {KitBuilderBoard} from '@/components/clubs/games/KitBuilderBoard'
 import Link from 'next/link'
 import {rng,shuffle} from '@/lib/game/random'
@@ -39,7 +41,20 @@ export const view:GateView=({club,locale,copy,round,gameKey,searchParams})=>{
   </div>
  }
  if(!game)return <p data-testid="kit-builder">{copy['kb.none']??''}</p>
- const puzzles=canRun(list,game)?publicRun(dealKitRun(list,round.seed,round.cursor,KIT_ROUND,game)):[]
+ const deal=canRun(list,game)?dealKitRun(list,round.seed,round.cursor,KIT_ROUND,game):[]
+ const puzzles=publicRun(deal)
+ const exhibits:Exhibit[]=[]
+ if(!kitModeFrom(searchParams.n)&&puzzles.length){
+  const seasons=new Set(deal.map(d=>d.eligible.kit.season))
+  const records=[...clubKitIndex(club).records].sort((a,b)=>b.kit.season.localeCompare(a.kit.season))
+  for(const {photo,svg,kit,assets} of records){
+   const src=photo??assets.find(asset=>asset.kind==='source-image')?.url??svg
+   if(!src||seasons.has(kit.season))continue
+   seasons.add(kit.season)
+   exhibits.push({src,season:kit.season,label:copy[`kb.variant.${variantOf(kit.type)}`]??kit.type})
+   if(exhibits.length===3)break
+  }
+ }
  const legacy=searchParams.seed!==undefined&&searchParams.kv!==RULES
- return <KitBuilder key={`${gameKey}:${game}`} club={club.identity.id} clubName={club.identity.name} version={club.version} locale={locale} contentLocale={club.locales.content} copy={copy} seed={round.seed} cursor={round.cursor} game={game} modes={{recognition:recognitionOk,practice:runnable.includes('practice'),assembly:runnable.includes('assembly')}} puzzles={puzzles} mode={kitModeFrom(searchParams.n)} monogram={livery(club.identity.id)?.initials??''} drawable={list.length} legacy={legacy}/>
+ return <KitBuilder exhibits={exhibits} key={`${gameKey}:${game}`} club={club.identity.id} clubName={club.identity.name} version={club.version} locale={locale} contentLocale={club.locales.content} copy={copy} seed={round.seed} cursor={round.cursor} game={game} modes={{recognition:recognitionOk,practice:runnable.includes('practice'),assembly:runnable.includes('assembly')}} puzzles={puzzles} mode={kitModeFrom(searchParams.n)} monogram={livery(club.identity.id)?.initials??''} drawable={list.length} legacy={legacy}/>
 }

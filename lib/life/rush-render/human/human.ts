@@ -14,6 +14,8 @@ import type {Gesture, Pose} from '../figure'
 import {CAST_LITE, charNow, loadChar, loadLook, STAND_IN, type CastId, type CharAsset, type Layer, type LookRow} from './kit'
 import {reachTwoBone} from './ik'
 import {MOOD_ROWS, speak, U, UNITS} from './face'
+import {CLOTH_LIFT, lift, shadeSkin} from './skin'
+import {wornIn} from './wornEra'
 import {inLens, lensHidden, lensHide} from '../lens'
 import {mendWrap, shirtUv} from '../../hood/shirtMap'
 
@@ -29,6 +31,8 @@ export type HumanOptions = {
   wear?: {cap?: boolean; beard?: boolean; glasses?: boolean}
   /** the season's real shirt on the body (lib/life/hood/kitWear.ts): its strip on the second UV set, and the collar's colour */
   kitTex?: THREE.Texture | null; kitKey?: string; trim?: string
+  /** pieces this person never wears, whatever a look or the street hands him (the canon's: Rafi wears no cap, Ofir no glasses) */
+  drop?: readonly string[]
 }
 type Act = {a: THREE.AnimationAction; w: number; want: number; once: boolean; manual: boolean; dur: number; on: boolean}
 type Live = {sp: number; ph: number; yaw: number; yr: number; hy: number; hx: number; sx: number; sy: number; sac: number; blink: number; seed: number; fresh: boolean
@@ -37,7 +41,7 @@ export type Human = {
   root: THREE.Group; o: HumanOptions; cast: CastId; asset: CharAsset | null; model: THREE.Object3D | null; classic: THREE.Group | null; fallback: () => THREE.Group
   mixer: THREE.AnimationMixer | null; acts: Map<string, Act>; b: Record<string, THREE.Object3D>; qb: Record<string, THREE.Quaternion>; qi: Record<string, THREE.Quaternion>
   mem: {b: THREE.Object3D; base: THREE.Quaternion; last: THREE.Quaternion}[]; morph: {inf: number[]; i: number}[][]; mouth: THREE.Object3D[]; tails: THREE.Object3D[]; /** the stand-in's far tier, one merged mesh (`mergeFigure`) */ merged?: THREE.Mesh | null; /** what reads only up close (brows, lashes, eyes, mouth, catch-lights): off the camera's layer past FINE metres */ fine: THREE.Object3D[]; far: boolean; pack: THREE.Object3D | null; scarf: THREE.Object3D[]; blob: THREE.Object3D | null
-  s: Live; skinned: boolean; dist: number; tR: THREE.Vector3; tL: THREE.Vector3; scale: number; dead: boolean
+  s: Live; /** the head bone's scale this body was given (`headScale`) */ headK?: number; skinned: boolean; dist: number; tR: THREE.Vector3; tL: THREE.Vector3; scale: number; dead: boolean
 }
 export type Troupe = {
   make(cast: CastId, o: HumanOptions, fallback: () => THREE.Group): THREE.Group
@@ -48,6 +52,8 @@ export type Troupe = {
   /** who is drawn as a person this frame: the nearest `max` to the eye (the player and whoever speaks first) */
   update(eye: THREE.Vector3, speaker?: THREE.Object3D | null, lens?: {reach: number; minRank: number}): void
   count(): {made: number; skinned: number}
+  /** the soft shadows under everybody: one instanced draw, the stage adds it to its scene */
+  readonly shadows: THREE.InstancedMesh
   /** every person the troupe made (the wet road's mirror keeps only the ones near him) */
   roots(): readonly THREE.Object3D[]
   dispose(): void
@@ -127,7 +133,8 @@ export function mergeFigure(fig: THREE.Object3D): THREE.Mesh | null {
   return out
 }
 
-export function createTroupe(x: {max: number; lite: boolean}): Troupe {
+/** a troupe's people wear only what their street's year has (`wornEra.ts`); `year` is read when a body is dressed */
+export function createTroupe(x: {max: number; lite: boolean; year?: () => number | null}): Troupe {
   const mats = new Map<string, THREE.Material>(), own: {dispose(): void}[] = [], all: Human[] = []
   const keep = <T extends {dispose(): void}>(d: T) => { own.push(d); return d }
   let gone = false
@@ -135,18 +142,32 @@ export function createTroupe(x: {max: number; lite: boolean}): Troupe {
   // shared small things: the scarf's cloth, a bag, a catch-light, the shadow under the feet
   const geo = {ring: keep(new THREE.TorusGeometry(1, 0.42, 8, 20)), tail: keep(new THREE.BoxGeometry(1, 1, 0.2).translate(0, -0.5, 0)), pack: keep(new THREE.CapsuleGeometry(0.5, 0.5, 5, 12)), strap: keep(new THREE.TorusGeometry(1, 0.11, 5, 14, Math.PI * 1.15)),
     glint: keep(new THREE.SphereGeometry(1, 6, 5)), blob: keep(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2))}
-  const glintMat = keep(new THREE.MeshBasicMaterial({color: new THREE.Color('#fff4e2').multiplyScalar(1.6), toneMapped: false}))
+  // the catch-light is a highlight, not a lamp: the day's lamps leave it alone (daylight.ts painted it dark glass by day — a black
+  // dot in each eye at noon — and a glowing point after dark)
+  const glintMat = keep(new THREE.MeshBasicMaterial({color: new THREE.Color('#fff4e2').multiplyScalar(1.0), toneMapped: false, transparent: true, opacity: 0.45, depthWrite: false})); glintMat.userData.dayFixed = true
   const packMat = keep(new THREE.MeshStandardMaterial({color: '#b98a56', roughness: 0.85, emissive: new THREE.Color('#b98a56'), emissiveIntensity: 0.12})), strapMat = keep(new THREE.MeshStandardMaterial({color: '#7a5a3a', roughness: 0.85, emissive: new THREE.Color('#7a5a3a'), emissiveIntensity: 0.1}))
   let blobMat: THREE.MeshBasicMaterial | null = null
-  const blob = () => { if (!blobMat) { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d')!, r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(0,0,0,.5)'); r.addColorStop(0.4, 'rgba(0,0,0,.28)'); r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); blobMat = keep(new THREE.MeshBasicMaterial({map: keep(new THREE.CanvasTexture(c)), transparent: true, depthWrite: false, opacity: 0.6})) } return blobMat }
+  // the soft shadow under every person (lite draws no shadow maps: without it the street's people float). One instanced
+  // draw for the whole troupe, packed each frame (`update`): a skinned body, its stand-in and its far merged tier alike.
+  const blob = () => { if (!blobMat) { const tex = typeof document === 'undefined' ? null : (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); if (!g) return null; const r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(0,0,0,.62)'); r.addColorStop(0.45, 'rgba(0,0,0,.36)'); r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); return keep(new THREE.CanvasTexture(c)) })()
+    blobMat = keep(new THREE.MeshBasicMaterial({map: tex, color: tex ? '#ffffff' : '#000000', transparent: true, depthWrite: false, opacity: tex ? 0.7 : 0.25})); blobMat.userData.dayFixed = true } return blobMat }
+  const SHADOW_CAP = 96
+  const shadows = new THREE.InstancedMesh(geo.blob, blob(), SHADOW_CAP); shadows.name = 'people-shadows'; shadows.count = 0; shadows.frustumCulled = false; shadows.renderOrder = 1; shadows.userData.dayFixed = true
+  shadows.instanceMatrix.setUsage(THREE.DynamicDrawUsage)
+  const sq = new THREE.Quaternion(), ss = new THREE.Vector3(), sp = new THREE.Vector3(), sm = new THREE.Matrix4(), up = new THREE.Vector3(0, 1, 0)
   const scarfMats = new Map<string, THREE.Material>()
-  // a club scarf: the club's colour with bars of its second, lit a little from inside so it keeps its colour at dusk.
+  // a club scarf: the club's colour with bars of its second, a small fixed lift so it keeps its colour at dusk (skin.ts).
   // Never the pure hue: a fully saturated colour goes out of gamut under the film tone map and the grade turns it black.
-  const scarfMat = (c: string) => { let m = scarfMats.get(c); if (!m) { const soft = new THREE.Color(c).lerp(WHITE, 0.12); m = keep(new THREE.MeshStandardMaterial({color: soft, roughness: 0.95, emissive: soft.clone(), emissiveIntensity: 0.4})); scarfMats.set(c, m) } return m }
+  const scarfMat = (c: string) => { let m = scarfMats.get(c); if (!m) { const soft = new THREE.Color(c).lerp(WHITE, 0.12); m = keep(lift(new THREE.MeshStandardMaterial({color: soft, roughness: 0.95, emissive: soft.clone()}), CLOTH_LIFT)); scarfMats.set(c, m) } return m }
 
   // the street's people in one body are told apart: a second hairstyle, a cap or a beanie, glasses, a moustache or a beard
   const seen = new Map<string, number>()
   function wearOf(h: Human, a: CharAsset): Set<string> {
+    const out = wearAll(h, a), y = x.year?.() ?? null
+    for (const w of out) if (!wornIn(w, y) || h.o.drop?.includes(w)) out.delete(w)
+    return out
+  }
+  function wearAll(h: Human, a: CharAsset): Set<string> {
     const o = h.o, adult = !o.child && a.id !== 'teen', out = new Set<string>()
     // a look is dressed already: its moustache, its cap, its apron, its glasses
     // (the boy's look was drawn with a school bag: he carries none unless this body is asked to — `pack`, age.ts)
@@ -187,12 +208,13 @@ export function createTroupe(x: {max: number; lite: boolean}): Troupe {
       const src = m.material as THREE.MeshStandardMaterial, nm = src.name
       // a look wears its own clothes in its own colours: only a plain body takes the club's top and a borrowed skin and hair
       if (a.look) { /* as dressed */ }
+      // a shirt holds its colour at dusk by a small fixed lift (skin.ts CLOTH_LIFT), never by glowing (it was 0.4, scaled up by the lamps)
       else if (nm === 'tint_top' && o.kitTex) { const tex = o.kitTex; m.geometry = kitGeometry(m.geometry)
-        m.material = mat(`${a.id}|top|kit|${o.kitKey}`, src, c => { c.map = tex; c.emissiveMap = tex; c.color.set('#ffffff'); c.emissive.set('#ffffff'); c.emissiveIntensity = 0.38; c.needsUpdate = true }) }
-      else if (nm === 'tint_top') m.material = mat(`${a.id}|top|${o.top}`, src, c => { c.color.set(o.top).lerp(WHITE, 0.12); c.emissive.copy(c.color); c.emissiveIntensity = 0.4 })
+        m.material = mat(`${a.id}|top|kit|${o.kitKey}`, src, c => { c.map = tex; c.emissiveMap = tex; c.color.set('#ffffff'); lift(c, CLOTH_LIFT, '#ffffff'); c.needsUpdate = true }) }
+      else if (nm === 'tint_top') m.material = mat(`${a.id}|top|${o.top}`, src, c => { c.color.set(o.top).lerp(WHITE, 0.12); c.emissive.copy(c.color); lift(c, CLOTH_LIFT) })
       // the collar and cuffs in the scarf's second colour (the club's), or a deeper shade of the top
-      else if (nm === 'tint_trim') { const tc = o.trim ?? (o.scarf ? o.scarf.s : '#' + new THREE.Color(o.top).multiplyScalar(0.62).getHexString()); m.material = mat(`${a.id}|trim|${tc}`, src, c => { c.color.set(tc).lerp(WHITE, 0.1); c.emissive.copy(c.color); c.emissiveIntensity = 0.3 }) }
-      else if (nm === 'skin' && tone) m.material = mat(`${a.id}|skin|${o.skin}`, src, c => { c.color.copy(tone); c.emissive.set('#ff9a70').multiply(tone) })
+      else if (nm === 'tint_trim') { const tc = o.trim ?? (o.scarf ? o.scarf.s : '#' + new THREE.Color(o.top).multiplyScalar(0.62).getHexString()); m.material = mat(`${a.id}|trim|${tc}`, src, c => { c.color.set(tc).lerp(WHITE, 0.1); c.emissive.copy(c.color); lift(c, CLOTH_LIFT) }) }
+      else if (nm === 'skin' && tone) m.material = mat(`${a.id}|skin|${o.skin}`, src, c => { c.color.copy(tone); shadeSkin(c) })
       else if (nm.endsWith('_hair') && o.hair) m.material = mat(`${a.id}|hair|${o.hair}`, src, c => { c.color.set(o.hair!).lerp(new THREE.Color('#ffffff'), 0.35) })
       else if (nm.endsWith('_brows') && o.hair) m.material = mat(`${a.id}|brow|${o.hair}`, src, c => { c.color.set(o.hair!).lerp(new THREE.Color('#ffffff'), 0.3) })
       else if (nm.includes('_clothes') && o.pants) m.material = mat(`${a.id}|${nm}|${o.pants}`, src, c => { c.color.set(o.pants!).lerp(new THREE.Color('#ffffff'), 0.45) })
@@ -212,8 +234,8 @@ export function createTroupe(x: {max: number; lite: boolean}): Troupe {
     const local = (bone: string, of: string, out: THREE.Vector3) => { h.b[of]!.getWorldPosition(out); h.b[bone]!.getWorldPosition(v2); return out.sub(v2).applyQuaternion(q1).divideScalar(h.scale) }
     const chest = anchor('spine_03'); chest.name = 'chest-anchor'; h.b.chestAnchor = chest
     // a catch-light in each eye: what makes a face look back at you
-    { const head = anchor('head'), r = 0.0026 * hs * (o.child ? 1.1 : 1)
-      for (const e of ['eye_l', 'eye_r']) { const g = new THREE.Mesh(geo.glint, glintMat); h.fine.push(g); local('head', e, g.position); g.position.x += 0.0035 * hs; g.position.y += 0.0042 * hs; g.position.z += 0.0128 * hs * (o.child ? 1.04 : 1); g.scale.setScalar(r); head.add(g) } }
+    { const head = anchor('head'), r = 0.0015 * hs * (o.child ? 1.1 : 1)
+      for (const e of ['eye_l', 'eye_r']) { const g = new THREE.Mesh(geo.glint, glintMat); h.fine.push(g); local('head', e, g.position); g.position.x += 0.0035 * hs; g.position.y += 0.0042 * hs; g.position.z += 0.0116 * hs * (o.child ? 1.04 : 1); g.scale.setScalar(r); head.add(g) } }
     if (o.scarf) {
       const m = scarfMat(o.scarf.p), ms = scarfMat(o.scarf.s), R = (0.058 + (o.child ? 0.006 : 0)) * hs + 0.012, at = local('spine_03', 'neck_01', new THREE.Vector3())
       const ring = new THREE.Mesh(geo.ring, m); ring.position.set(at.x, at.y + 0.012 * hs, at.z + 0.012 * hs); ring.rotation.x = Math.PI / 2 + 0.34; ring.scale.set(R, R * 1.08, R * 0.9); chest.add(ring); h.scarf.push(ring)
@@ -227,7 +249,14 @@ export function createTroupe(x: {max: number; lite: boolean}): Troupe {
       const pocket = new THREE.Mesh(geo.pack, strapMat); pocket.scale.set(0.18 * hs, 0.12 * hs, 0.06 * hs); pocket.position.set(0, -0.07 * hs, -0.07 * hs); p.add(pocket)
       for (const sd of [-1, 1]) { const st = new THREE.Mesh(geo.strap, strapMat); st.scale.setScalar(0.125 * hs); st.rotation.set(0, Math.PI / 2, 0.25); st.position.set(sd * 0.085 * hs, -0.03 * hs, -0.035 * hs); chest.add(st) }
     }
-    if (!o.noBlob) { const bl = new THREE.Mesh(geo.blob, blob()); bl.position.y = 0.012; bl.scale.set(0.7 * hs, 1, 0.56 * hs); bl.renderOrder = 1; h.root.add(bl); h.blob = bl }
+    // the shadow under his feet is the troupe's one instanced draw (`shadows`), not a mesh of his own
+    // a child's head is a child's (contracts: a six-year-old stands 5.9 heads, the bodies' boy stood 7.5 — a small man): the
+    // head bone carries the face, eyes, hair and everything hung on it, so one scale fixes the proportion (set last: the
+    // catch-lights above were placed in the unscaled head and grow with it)
+    { const s = headScale(o, measureHead(a, model)); if (h.b.head && Math.abs(s - 1) > 0.005) h.b.head.scale.setScalar(s); h.headK = s }
+    // the kit's eyeballs read 0.13–0.15 of a head (a living eye is about 0.10–0.11): a doll's stare. A tenth off stays inside
+    // the lids (a larger cut opens a gap round the ball)
+    for (const e of ['eye_l', 'eye_r']) h.b[e]?.scale.setScalar(EYE_SCALE)
     h.mixer = new THREE.AnimationMixer(model)
     for (const n of HAND) { const b = h.b[n]; if (b) h.mem.push({b, base: b.quaternion.clone(), last: new THREE.Quaternion(9, 9, 9, 9)}) }
     const u = h.root.userData as {J: Record<string, THREE.Object3D>; scarf: THREE.Object3D[]}
@@ -237,7 +266,7 @@ export function createTroupe(x: {max: number; lite: boolean}): Troupe {
   }
   /** the cheap figure in his place: the kit never came, or he is beyond the people this picture can afford */
   function standIn(h: Human): THREE.Group | null {
-    if (!h.classic && !gone) { try { const c = h.fallback(); c.userData.standIn = true; h.root.add(c); h.classic = c; if (!h.model) { const u = h.root.userData as Record<string, unknown>, cu = c.userData as Record<string, unknown>; u.J = cu.J; u.scarf = cu.scarf } } catch { /* nobody there */ } }
+    if (!h.classic && !gone) { try { const c = h.fallback(); c.userData.standIn = true; c.traverse(n => { if ((n.userData as {role?: string}).role === 'blob') n.visible = false }); h.root.add(c); h.classic = c; if (!h.model) { const u = h.root.userData as Record<string, unknown>, cu = c.userData as Record<string, unknown>; u.J = cu.J; u.scarf = cu.scarf } } catch { /* nobody there */ } }
     return h.classic
   }
 
@@ -299,14 +328,13 @@ export function createTroupe(x: {max: number; lite: boolean}): Troupe {
       order.forEach((h, i) => {
         // nobody walks through the lens: a head within reach of it is not in the picture (lens.ts)
         if (lens) { const cut = h.dist < 1e8 && (h.o.rank ?? 2) >= lens.minRank && h.root !== speaker && (h.root.getWorldPosition(v1), inLens(eye, v1.x, v1.y, v1.z, h.o.height, lens.reach))
-          if (cut || lensHidden(h.root)) lensHide(h.root, cut) }
+          if (cut || lensHidden(h.root)) lensHide(h.root, cut) } else if (lensHidden(h.root)) lensHide(h.root, false)
         // a face's small parts are a pixel or two past FINE metres: each was a draw call of its own, for every person
         if (h.dist < 1e8) { h.root.getWorldPosition(v1); const far = (h.o.rank ?? 2) > 0 && v1.distanceTo(eye) > FINE
           if (far !== h.far) { h.far = far; for (const f of h.fine) f.layers.mask = far ? 2 : 1 } }
         const on = i < x.max && h.dist < 1e8 && h.dist < (x.lite ? 34 : 60)
         if (on !== h.skinned) { h.skinned = on; h.s.fresh = true }
         if (h.model) h.model.visible = on
-        if (h.blob) h.blob.visible = on
         const c = on && h.model ? h.classic : h.dist < 1e8 ? standIn(h) : h.classic
         // the far tier: past MERGED_FROM metres a stand-in is its one merged mesh (built once, the first time it is far)
         const far = !!c && !(on && h.model) && h.dist > MERGED_FROM && h.dist < 1e8
@@ -314,13 +342,24 @@ export function createTroupe(x: {max: number; lite: boolean}): Troupe {
         if (h.merged) { h.merged.visible = far; const u0 = (c?.userData ?? {}) as {base?: number}; h.merged.scale.setScalar((u0.base ?? 1) / (h.root.scale.x || 1)) }
         if (c) { c.visible = !(on && h.model) && !(far && h.merged); const u = c.userData as {base?: number}; u.base ??= c.scale.x; c.scale.setScalar(u.base / (h.root.scale.x || 1)) }
       })
+      // everybody who is drawn stands on a soft shadow (nearest first, at most SHADOW_CAP)
+      let n = 0
+      for (const h of order) {
+        if (n >= SHADOW_CAP || h.dist >= 1e8 || h.o.noBlob || lensHidden(h.root)) continue
+        h.root.getWorldPosition(sp); if (sp.distanceTo(eye) > (x.lite ? 40 : 70)) continue
+        const w = h.o.height * (h.o.child ? 0.46 : 0.4)
+        sp.y += 0.014; sq.setFromAxisAngle(up, h.root.rotation.y); ss.set(w, 1, w * 0.8)
+        shadows.setMatrixAt(n++, sm.compose(sp, sq, ss))
+      }
+      shadows.count = n; shadows.instanceMatrix.needsUpdate = true
     },
+    shadows,
     roots: () => all.map(h => h.root),
     count: () => ({made: all.length, skinned: all.filter(h => h.skinned && h.model && h.dist < 1e8).length}),
     dispose() {
       gone = true
       for (const h of all) { h.dead = true; h.mixer?.stopAllAction(); if (h.model) h.mixer?.uncacheRoot(h.model); h.model?.traverse(n => { const sk = (n as THREE.SkinnedMesh).skeleton; if (sk) sk.dispose() }); if (h.classic) (h.classic.userData as {materials?: THREE.Material[]}).materials?.forEach(m => m.dispose()) }
-      mats.forEach(m => m.dispose()); own.forEach(d => d.dispose()); all.length = 0
+      shadows.removeFromParent(); shadows.dispose(); mats.forEach(m => m.dispose()); own.forEach(d => d.dispose()); all.length = 0
     },
   }
 }
@@ -398,6 +437,9 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
   if (upName) want(h, upName, ARMS.has(upName) ? 'arms' : 'up', up * (1 - full) + (sit || kneel ? up * full : 0))
   const hand = gest ? HANDSHAPE[gest] : undefined
   if (hand && a.clip(hand, 'arms')) want(h, hand, 'arms', 0.85)
+  // a hand with nothing to do is never a flat fan: the fingers rest curled (about three parts relaxed to one part of the
+  // clip's own straight fingers) and close and open a little, slowly, as hands at rest do (`RELAX_W`, `GRIP_W`)
+  else { const r = relaxHands(t, S.seed); if (a.clip('hand_relaxed', 'arms')) want(h, 'hand_relaxed', 'arms', r.relax); if (a.clip('hand_fist', 'arms')) want(h, 'hand_fist', 'arms', r.grip) }
   const rate = ez(5.5)
   for (const A of h.acts.values()) {
     A.w += (A.want - A.w) * rate
@@ -482,6 +524,50 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
   S.fresh = false
 }
 const FACE = new Float32Array(UNITS.length)
+
+/** the hood's neighbour is two of THE WORKER's people (cast round, 1.12.2026): Ilan, an older man, until 1999; Batya
+ *  (a woman of sixty, 1.60 m) from 2000. The body follows the street's year; no year: Batya. */
+export const NEIGHBOUR_WOMAN_FROM = 2000
+export function neighbourBody(year: number | null | undefined): {cast: CastId; female: boolean; height: number} {
+  return year !== null && year !== undefined && year < NEIGHBOUR_WOMAN_FROM ? {cast: 'grandfather', female: false, height: 1.72} : {cast: 'grandmother', female: true, height: 1.6}
+}
+/** what the canon says a named person never wears (THE WORKER's plates): Rafi has reading glasses pushed up and no cap; Ofir and Amit no glasses */
+export const NEVER_WORN: Readonly<Record<string, readonly string[]>> = {kiosk: ['Acc_cap_flat', 'Hair_hat'], mate: ['Acc_glasses_round', 'Acc_glasses_square']}
+
+/** the eyeballs' scale (see build) */
+export const EYE_SCALE = 0.9
+/** the head height each kind of body should have, as a fraction of standing height (docs/life/characters/*-contract.md) */
+export const HEAD_FRAC = {man: 0.133, woman: 0.138, teen: 0.145, elder: 0.135} as const
+/** a child's head by age: 0.170 at six to 0.147 at twelve (the hero's age is read back from his height, `age.ts heroBody`) */
+export const childHeadFrac = (height: number): number => { const age = clamp(6 + (height - 1.16) / ((1.5 - 1.16) / 6), 6, 12); return 0.170 - (age - 6) * (0.023 / 6) }
+/** what scale the head bone needs to bring a body's measured head (`measured`, a fraction of its height) to its contract */
+export function headScale(o: {child?: boolean; height: number}, measured: {frac: number; id: string} | null): number {
+  if (!measured || !(measured.frac > 0.05)) return 1
+  const id = measured.id, want = o.child ? childHeadFrac(o.height) : id === 'teen' || id.includes('ofir') || id.includes('friend') || id.includes('amit') || id.includes('efi') ? HEAD_FRAC.teen
+    : /grandmother|mother|rachel|neighbour|keren/.test(id) ? HEAD_FRAC.woman : /grandfather|kiosk/.test(id) ? HEAD_FRAC.elder : HEAD_FRAC.man
+  // a bigger head also stands taller by about its own growth: 3% over the plain ratio lands inside the tolerance
+  return clamp(want / measured.frac * (o.child ? 1.03 : 1.01), 0.97, 1.32)
+}
+const HEAD_MEASURE = new Map<string, {frac: number; id: string} | null>()
+/** a body's own head, measured once in its bind pose: 2 × (skull top − eye line) over its standing height */
+function measureHead(a: CharAsset, model: THREE.Object3D): {frac: number; id: string} | null {
+  if (HEAD_MEASURE.has(a.id)) return HEAD_MEASURE.get(a.id)!
+  let out: {frac: number; id: string} | null = null
+  try {
+    model.updateMatrixWorld(true)
+    const box = (name: string) => { const o = model.getObjectByName(name); if (!o) return null; const bx = new THREE.Box3(); o.traverse(n => { const sm = n as THREE.SkinnedMesh; if (!sm.isSkinnedMesh) return; sm.computeBoundingBox(); bx.union(sm.boundingBox!.clone().applyMatrix4(sm.matrixWorld)) }); return bx.isEmpty() ? null : bx }
+    const hd = box('Head'), ey = box('Eyes'), ws = model.getWorldScale(new THREE.Vector3()).y
+    if (hd && ey && a.height > 0.5 && ws > 0) out = {frac: 2 * (hd.max.y - (ey.min.y + ey.max.y) / 2) / (a.height * ws), id: String(a.id)}
+  } catch { out = null }
+  HEAD_MEASURE.set(a.id, out); return out
+}
+
+/** the resting hand: weights of the relaxed shape and of a light grip, over time (the mixer averages them with the clip's
+ *  own fingers, weight 1). Never at rest exactly: the grip breathes between GRIP_W ± GRIP_AMP at about 0.07 Hz. */
+export const RELAX_W = 2.6, RELAX_AMP = 0.45, GRIP_W = 0.38, GRIP_AMP = 0.22
+export function relaxHands(t: number, seed: number): {relax: number; grip: number} {
+  return {relax: RELAX_W + Math.sin(t * 0.63 + seed) * RELAX_AMP, grip: GRIP_W + Math.sin(t * 0.41 + seed * 1.7) * GRIP_AMP}
+}
 
 /** which body plays whom: a child, a woman, a man of an age and a build — the same person always the same body */
 export function castFor(o: {child?: boolean; female?: boolean; grey?: boolean; heavy?: boolean; teen?: boolean; pick?: number}): CastId {

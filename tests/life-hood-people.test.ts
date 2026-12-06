@@ -73,6 +73,6 @@ describe('the cast and the fallback', () => {
     expect(fig).toContain('if (hp) { hp(fig, st, t, dt, pose); return }')
     expect(src('app/qa/life-world/page.tsx')).toContain("searchParams.people === 'classic'")
     // the people this picture can afford: capped, the rest the cheap figure
-    expect(stage).toContain('createTroupe({max: lite ? 8 : 16, lite})')
+    expect(stage).toContain('createTroupe({max: lite ? 8 : 16, lite, year: ')
   })
 })

@@ -1,7 +1,7 @@
 import type {MasterQuestion,QType} from '@/lib/game/questions/types'
 import {rng,shuffle} from '@/lib/game/random'
 import {bandOf,factsOf} from './trivia-bank'
-import {EDITORIAL_TAG,editorialKey,interaction,questionFamily,standardQuestion} from '@/lib/trivia/editorial'
+import {EDITORIAL_TAG,editorialKey,interaction,terraceQuestion,questionFamily,standardQuestion} from '@/lib/trivia/editorial'
 
 /** Stable seed/cursor selection for the club Standard mode; the native Worker engine is untouched.
  * Caps are real constraints, never silently relaxed. A sparse bank returns null and keeps its labelled History mode.
@@ -25,6 +25,7 @@ function dealOnce(questions:readonly MasterQuestion[],seed:number,cursor:number)
  const bands=[0,1,2].map(b=>pool.filter(q=>bandOf(q.difficulty,false)===b))
  if(bands.some(xs=>xs.length<4))return null
  const wantTopics=Math.min(4,new Set(pool.map(q=>q.topic)).size),needAction=pool.some(interaction)
+ const contemporary=new Set(pool.filter(q=>q.decades.length&&Math.min(...q.decades)>=1990&&terraceQuestion(q)).map(q=>q.id))
  const decks=bands.map((qs,b)=>{
   const lanes=[qs.filter(q=>q.facets?.includes(EDITORIAL_TAG)),qs.filter(q=>!q.facets?.includes(EDITORIAL_TAG))]
   const [ed,rest]=lanes.map((xs,k)=>{
@@ -56,7 +57,9 @@ function dealOnce(questions:readonly MasterQuestion[],seed:number,cursor:number)
     const story=!hasStory&&(q.facets?.includes('heritage')||q.template==='fl-goal-finisher')?-16:0
     const curated=q.facets?.includes(EDITORIAL_TAG)?-8:0
     // Rotation's front window wins within otherwise comparable content. Editorial does not monopolise a seed forever.
-    return repeated+same+action+welcome+story+curated+i/2
+    const memory=contemporary.has(q.id)?-20:0
+    const old=q.decades.length&&Math.min(...q.decades)<1960?24:0
+    return repeated+same+action+welcome+story+curated+memory+old+i/2
    }
    const q=candidates[0]?.q;if(!q)break
    picked.push(q);factsOf(q).forEach(f=>facts.add(f));prompts.add(editorialKey(q))

@@ -1,0 +1,3 @@
+{"code":"NEEDS_PARSER","providerId":"hajduk-official","url":null,"message":"No tested parser for HNK Hajduk Split yet: documents are kept, nothing is extracted."}
+{"code":"NEEDS_PARSER","providerId":"wikipedia-hajduk-records","url":null,"message":"No tested parser for Wikipedia yet: documents are kept, nothing is extracted."}
+{"code":"BUDGET_EXHAUSTED","providerId":"*","url":null,"message":"Budget used; the next run resumes from the checkpoint."}

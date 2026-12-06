@@ -86,10 +86,11 @@ function SheetBody({
     if (start.current === null) return
     setDy(Math.max(0, event.clientY - start.current))
   }
-  function up() {
+  function up(event: React.PointerEvent) {
     if (start.current === null) return
+    const distance = event.clientY - start.current
     start.current = null
-    if (dy > 80) onClose()
+    if (distance > 80) onClose()
     setDy(0)
   }
 
@@ -104,7 +105,7 @@ function SheetBody({
       onClick={onClose}
     >
       <div
-        className={`${height} flex w-full animate-fx-sheet-up flex-col border-t-rule ${
+        className={`${height} flex w-full animate-fx-sheet-up motion-reduce:animate-none flex-col border-t-rule ${
           night ? 'border-red bg-ink text-paper' : 'border-ink bg-sheet text-ink'
         } sm:mx-auto sm:max-w-[480px] sm:border-x-rule`}
         style={dy ? { transform: `translateY(${dy}px)`, transition: 'none' } : undefined}
@@ -115,7 +116,7 @@ function SheetBody({
           onPointerDown={down}
           onPointerMove={move}
           onPointerUp={up}
-          onPointerCancel={up}
+          onPointerCancel={() => { start.current = null; setDy(0) }}
         >
           <span aria-hidden="true" className={`mx-auto block h-[5px] w-12 ${night ? 'bg-concrete/60' : 'bg-ink/35'}`} />
           <div className="mt-2 flex items-baseline justify-between gap-3">

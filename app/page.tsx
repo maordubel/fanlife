@@ -105,6 +105,7 @@ async function Home({searchParams}:{searchParams:{lang?:string}}){
  const live=open.filter(c=>isOpen(c.id)),shop=open.filter(c=>!isOpen(c.id))
  const seed=seedVotes(shop.map(c=>c.id)),order2=rank(seed,shop.map(c=>c.id))
  const shopClubs=order2.map(id=>{const c=shop.find(x=>x.id===id)!,l=livery(id);return {id,name:c.name,city:c.city,initials:l?.initials??c.initials,pattern:l?.pattern??'',seed:seed[id]??0,href:preview?`/clubs/${id}?lang=${locale}`:null}})
+ const kitClubs=model.filter(c=>isOpen(c.id)&&c.gates['kit-builder']?.href)
  const chooser={title:copy.chooseClub,search:copy.chooserSearch,close:copy.chooserClose,none:copy.chooserNone,workshop:copy.chooserWorkshop,partial:''}
  // English reads day-month-year (rule 94.5)
  const date=new Intl.DateTimeFormat(locale==='en'?'en-GB':locale,{dateStyle:'full',timeZone:'UTC'}).format(now),iso=now.toISOString().slice(0,10)
@@ -170,6 +171,13 @@ async function Home({searchParams}:{searchParams:{lang?:string}}){
   {/* THE FIRST SCREEN (H1): a new fan sees the crests and taps one; a returning fan continues where they were. */}
   {short?<ClubPicker live={pickLive} soon={pickSoon} lang={locale==='en'?'':`?lang=${locale}`} copy={{kicker:copy.wkhHeroNewK,title:copy.wkhHeroNewT,sub:copy.pickSub,back:copy.pickBack,cont:copy.dockContinue,change:copy.pickChange,search:copy.pickSearch,all:copy.pickAll,none:copy.chooserNone,enter:copy.pickEnter,moreK:copy.pickMoreK,surprise:copy.pickSurprise,surpriseSub:copy.pickSurpriseSub,allClubs:copy.pickAllClubs,allClubsSub:copy.pickAllClubsSub,noClub:copy.pickNoClub,noClubSub:copy.pickNoClubSub,soonK:copy.pickSoonK,soonT:copy.pickSoonT,vote:copy.pickVote}}/>
   :<HubHero clubs={heroClubs} lang={locale==='en'?'':`?lang=${locale}`} copy={heroCopy} crests={<ul className="wkh-hero-crests">{live.map(c=>{const l=livery(c.id);return <li key={c.id}><Link className="wkh-hero-crest min-h-tap" href={`/clubs/${c.id}?lang=${locale}`} style={wearLivery(l)}><span className="wkh-disc">{l&&<Badge club={l}/>}</span><b>{c.name}</b></Link></li>})}</ul>}/>}
+
+  {kitClubs.length>0&&<div className="wkh-shirt-entry" data-testid="hub-kit-room">
+   <GateChooser gate="kit-builder" clubs={kitClubs} copy={chooser} className="wkh-shirt-door">
+    <Image src="/kits/vp-2000-home.webp" alt="" width={100} height={92} unoptimized/>
+    <span><b>{copy.buildKitEntry}</b><small>{copy.chooseClub}</small></span><span aria-hidden="true">↗</span>
+   </GateChooser>
+  </div>}
 
   {/* THE SHOP WINDOW (owner, 23.11.2026): the shop has its own spread on the front page, only while it sells */}
   {short&&<Suspense fallback={null}><ShopWindow/></Suspense>}

@@ -9,6 +9,8 @@
  *   - the boy wears the look nearest his age, never an older boy's when a younger one fits.
  * Nothing is invented: no look for a role, no change (he keeps the plain body he had).
  */
+import {HOOD_CAST} from './cast'
+
 export type LookPick = {id: string; asset: string; family: 'canon' | 'universal'; club: string | null; role: string; age: number; decade: string}
 export type LookRole = 'father' | 'mother' | 'hero' | 'friend' | 'kiosk' | 'neighbour'
 
@@ -20,9 +22,16 @@ export function lookFor<T extends LookPick>(index: readonly T[], o: {role: LookR
   const mine = index.filter(r => r.role === o.role && (r.family === 'universal' ? r.club === null : r.club === o.club))
   if (!mine.length) return null
   const ageGap = (r: T) => (o.role === 'hero' && typeof o.age === 'number' ? (r.age <= o.age ? o.age - r.age : (r.age - o.age) + 4) : 0)
-  // a club's own people first; then the right age; then the right decade; the list's own order settles the rest
-  return [...mine].sort((a, b) => Number(b.family === 'canon') - Number(a.family === 'canon') || ageGap(a) - ageGap(b) || decadeGap(a.decade, o.decade) - decadeGap(b.decade, o.decade))[0]!
+  // a club's own people first; then THE person of the role (the hood's friend is Ofir, not Amit or Efi: rule life-cast-is-the-workers);
+  // then the right age; then the right decade; the list's own order settles the rest
+  const own = CANON_LOOK[o.role]
+  return [...mine].sort((a, b) => Number(b.family === 'canon') - Number(a.family === 'canon') || Number(b.id === own) - Number(a.id === own) || ageGap(a) - ageGap(b) || decadeGap(a.decade, o.decade) - decadeGap(b.decade, o.decade))[0]!
 }
 
 /** the people of the hood, by the id the level gives them */
 export const ROLE_OF: Readonly<Record<string, LookRole>> = {dad: 'father', mate: 'friend', kiosk: 'kiosk', neighbour: 'neighbour', mum: 'mother'}
+/** the canon look of the one person who IS each role in the hood, on THE WORKER's club (`cast.ts → canonLook`) */
+export const CANON_LOOK: Readonly<Partial<Record<LookRole, string>>> = {
+  father: HOOD_CAST.dad.canonLook ?? undefined, mother: HOOD_CAST.mum.canonLook ?? undefined, friend: HOOD_CAST.mate.canonLook ?? undefined,
+  kiosk: HOOD_CAST.kiosk.canonLook ?? undefined, neighbour: HOOD_CAST.neighbour.canonLook ?? undefined,
+}

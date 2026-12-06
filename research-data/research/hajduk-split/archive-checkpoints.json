@@ -19,7 +19,7 @@
    "/povijest/2001-danas"
   ],
   "state": "blocked",
-  "updatedAt": "2026-11-22T11:41:10.164Z",
+  "updatedAt": "2026-12-04T04:53:01.106Z",
   "lastError": "HTTP 403 — a refusal is an answer"
  },
  "torcida:posts": {
@@ -28,13 +28,13 @@
   "collection": "posts",
   "queryFingerprint": "c488f57275050bce",
   "parserVersion": "editorial-catalogue-v1",
-  "nextPage": 10,
-  "lastCommittedPage": 9,
+  "nextPage": 14,
+  "lastCommittedPage": 13,
   "observedTotalDocuments": 657,
   "observedTotalPages": 27,
   "perPage": 25,
   "state": "partial_budget",
-  "updatedAt": "2026-11-22T11:41:33.553Z",
+  "updatedAt": "2026-12-04T04:53:12.383Z",
   "lastError": null
  },
  "torcida:pages": {
@@ -49,7 +49,7 @@
   "observedTotalPages": 1,
   "perPage": 25,
   "state": "listed",
-  "updatedAt": "2026-11-22T11:41:33.553Z",
+  "updatedAt": "2026-12-04T04:53:16.248Z",
   "lastError": null
  },
  "wikipedia-hajduk-records:html": {
@@ -68,7 +68,7 @@
    "/wiki/HNK_Hajduk_Split_statistics_and_records"
   ],
   "state": "listed",
-  "updatedAt": "2026-11-22T11:41:34.176Z",
+  "updatedAt": "2026-12-04T04:53:16.453Z",
   "lastError": null
  },
  "hajduk-official-history-en:html": {
@@ -87,7 +87,7 @@
    "/eng/history"
   ],
   "state": "blocked",
-  "updatedAt": "2026-11-22T11:41:34.925Z",
+  "updatedAt": "2026-12-04T04:53:16.453Z",
   "lastError": "HTTP 403 — a refusal is an answer"
  }
 }

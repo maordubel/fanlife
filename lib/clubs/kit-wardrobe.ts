@@ -1,7 +1,8 @@
 import 'server-only'
 
 import type {ClubData} from './contract'
-import {kitViews,type KitView} from './gate-content'
+import {clubKitIndex} from './kit-index'
+import type {KitView} from './gate-content'
 import {kitPartsFor} from './kit-parts'
 import {kitArt} from './kit-sources'
 import {rumbleWardrobe} from './rumble-kit'
@@ -12,5 +13,9 @@ export function kitVisual(club:string,kit:KitView){
 }
 
 export function clubWardrobe(club:ClubData,_forbidden?: (hex:string)=>boolean){
- return rumbleWardrobe(kitViews(club),()=>false,kit=>kitVisual(club.identity.id,kit))
+ const index=clubKitIndex(club)
+ return rumbleWardrobe(index.records.map(r=>r.kit),()=>false,kit=>{
+  const record=index.byId.get(kit.id)!
+  return {svg:record.svg??undefined,parts:record.parts}
+ })
 }
