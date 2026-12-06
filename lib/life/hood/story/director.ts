@@ -74,8 +74,8 @@ export function nextMissions(state: StoryState): Offer[] {
   // (the one done least often first, so the week is never the same chore twice in a row)
   const standing = main.length ? [] : rotate(standingFor(state.age), state).map(m => offer(state, m, 'standing'))
   // the Monday after a big night comes first: the one he gave up for it is waiting (heist.ts)
-  // the club's own track comes first among the small jobs: its station is the story of that club (tracks/), never under the fold of a menu
-  const track = (o: Offer) => (o.mission.needs?.has ?? []).some(f => f.startsWith('track:')) ? 0 : 1
+  // the screenplay's shared chapters, then the club's own track, come first among the small jobs: its station is the story of that club (tracks/), never under the fold of a menu
+  const track = (o: Offer) => o.mission.shared ? 0 : (o.mission.needs?.has ?? []).some(f => f.startsWith('track:')) ? 1 : 2
   const monday = sides.filter(o => isMonday(o.mission)), rest = sides.filter(o => !isMonday(o.mission)).map((o, i) => ({o, i})).sort((a, b) => track(a.o) - track(b.o) || a.i - b.i).map(x => x.o)
   return [...monday, ...main, ...rest, ...standing].filter(o => o.approaches.length > 0)
 }
@@ -114,7 +114,7 @@ export function applyEffects(state: StoryState, effects: readonly Effect[]): {st
 function apply(state: StoryState, effects: readonly Effect[], events: StoryEvent[]): StoryState {
   const s = {...state, flags: {...state.flags}, bonds: {...state.bonds}, keeps: [...state.keeps]}
   for (const e of effects) {
-    if ('flag' in e) s.flags[e.flag] = e.v ?? true
+    if ('flag' in e) { if (!e.when || s.flags[e.when[0]] === e.when[1]) s.flags[e.flag] = e.v ?? true }
     else if ('bond' in e) s.bonds[e.bond] = (s.bonds[e.bond] ?? 0) + e.n
     else if ('money' in e) s.money = Math.max(0, s.money + e.money)
     else if ('rep' in e) s.rep = s.rep + e.rep

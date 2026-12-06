@@ -39,6 +39,13 @@ export const MEMORIES: readonly {key: string; when: (s: S) => boolean; to: strin
   {key: 'story.m.handed-on.a.the-scarf', when: s => s.flags['story:scarf'] === 'given' && s.keeps.includes('scarf'), to: 'story.m.handed-on.a.the-scarf.back'},
   {key: 'story.m.handed-on.aftermath', when: is('story:handed', 'later'), to: 'story.m.handed-on.aftermath.later'},
   // the key at fifty: who locked up is who walks him home
+  // the shared chapters (script/): what he did at seven is said back to him at seven, nine and sixteen
+  {key: 'story.m.f02-colour.offer', when: is('script:F01:place', 'kept'), to: 'story.m.f02-colour.offer.kept'},
+  {key: 'story.m.f03-window.offer', when: is('script:F02:told', 'kept'), to: 'story.m.f03-window.offer.quiet'},
+  {key: 'story.m.f09-place.offer', when: is('script:F02:told', 'feeling'), to: 'story.m.f09-place.offer.feeling'},
+  {key: 'story.m.f09-place.offer', when: is('script:F01:place', 'kept'), to: 'story.m.f09-place.offer.kept'},
+  {key: 'story.m.f12-face.offer', when: is('script:F01:place', 'drawn'), to: 'story.m.f12-face.offer.drawn'},
+  {key: 'story.m.f11-last.offer', when: is('script:F10:cost', 'loan'), to: 'story.m.f11-last.offer.owed'},
   ...(['given', 'kept'] as const).map(v => ({key: 'story.m.the-way-home.offer', when: is('story:key', v), to: `story.m.the-way-home.offer.${v}`})),
 ]
 export const remembered = (s: S, key: string): string => MEMORIES.find(m => m.key === key && m.when(s))?.to ?? key

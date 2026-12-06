@@ -45,6 +45,7 @@ export type Challenge =
   | {kind: 'play'; skill: PlaySkill; at: PlaceId; who?: PersonId | 'child'; slow?: boolean; points?: PlaceId[]; shots?: number; need?: number}
 
 import {TRACK_CHALLENGES} from '../tracks'
+import {SCRIPT_CHALLENGES} from '../script'
 
 const WRITTEN_CHALLENGES: Readonly<Record<string, Challenge>> = {
   // childhood
@@ -103,7 +104,7 @@ const WRITTEN_CHALLENGES: Readonly<Record<string, Challenge>> = {
   'radio-check/batteries': {kind: 'bargain', at: 'kiosk', units: 1},
 }
 /** the ways of the written life and of every club track (`tracks/`) that play as a challenge, by `mission/approach` */
-export const CHALLENGES: Readonly<Record<string, Challenge>> = {...WRITTEN_CHALLENGES, ...TRACK_CHALLENGES}
+export const CHALLENGES: Readonly<Record<string, Challenge>> = {...WRITTEN_CHALLENGES, ...TRACK_CHALLENGES, ...SCRIPT_CHALLENGES}
 
 /**
  * A way that is not in the table plays as its steps alone. There is NO default clock (owner round, 30.11.2026): a clock
@@ -135,6 +136,8 @@ export const PLAY_PART: Readonly<Record<string, Effect[]>> = {
   // a club track (tracks/hapoel-petah-tikva): half a name through the hiss, Dad jumped first
   'hpt-scarf/tune': [{flag: 'track:hpt-scarf:heard', v: 'half'}],
   'the-way-in/with-dad': [{bond: 'dad', n: 1}, {flag: 'story:lost-in-crowd'}],
+  // the shared chapters (script/): his pace on the way up at nine, a step behind
+  'f04-round/go': [{flag: 'script:F04:a-step-behind'}],
   'the-wall/kick-first': [{flag: 'story:end-of-the-row'}],
   'know-in-time/phone-box': [{flag: 'story:half-heard'}],
   'the-end/paint-night': [{flag: 'story:tifo-crooked'}],
