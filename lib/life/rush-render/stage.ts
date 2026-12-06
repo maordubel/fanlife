@@ -758,7 +758,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   if (level.hood) { try { placesDress = dressPlaces({scene, level, skin, look: placesLook(spec.skin, level.hood.year), lite, night, keep, banned: h => bannedColour(h, skin), rnd: seeded(spec.seed ^ 7368787), floor: m => ground('boards', m)}) } catch { placesDress = null } }
   // the alley's courtyard, the hybrid trial (look/alley.ts, docs/life/hybrid-trial.md): the picture's far ground on proxies, its near ground in 3D
   let alleyDress: AlleyDress | null = null
-  if (level.hood?.alley) { try { alleyDress = dressAlley({scene, plan: level.hood.alley, lite, keep}) } catch { alleyDress = null } }
+  if (level.hood?.alley) { try { alleyDress = dressAlley({scene, plan: level.hood.alley, lite, keep, ground: m => m}) } catch { alleyDress = null } }
   if (typeof window !== 'undefined') Object.assign(window, {__hoodHybrid: () => ({...(alleyDress?.probe() ?? {ready: false}), cam: [cam.position.x, cam.position.y, cam.position.z]})})
   // QA probes (no effect on play): every era tag in the built scene with its count, and how the places were built
   if (level.hood && typeof window !== 'undefined') Object.assign(window, {
@@ -1028,9 +1028,11 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   const grade = new ShaderPass({
     uniforms: {tDiffuse: {value: null}, uTime: {value: 0}, uSpeed: {value: 0}, uHeart: {value: 0}, uFlash: {value: 0}, uTint: {value: C(skin.p)}, uAspect: {value: 1}, uNight: {value: dusk ? 0.55 : night ? 1 : 0}, uClose: {value: 0}, uWarm: {value: 0}, uFocus: {value: 0},
       // the grade of the street's years, measured off THE WORKER's plates of the same places (lib/life/hood/era.ts → eraGrade)
-      uEraWarm: {value: level.hood ? eraGrade(level.hood.year).warm : 1}, uEraSat: {value: level.hood ? eraGrade(level.hood.year).sat : 1}, uEraLift: {value: level.hood ? eraGrade(level.hood.year).lift : 0}, uEraCon: {value: level.hood ? eraGrade(level.hood.year).con : 1}},
+      uEraWarm: {value: level.hood ? eraGrade(level.hood.year).warm : 1}, uEraSat: {value: level.hood ? eraGrade(level.hood.year).sat : 1}, uEraLift: {value: level.hood ? eraGrade(level.hood.year).lift : 0}, uEraCon: {value: level.hood ? eraGrade(level.hood.year).con : 1},
+      // a place drawn from a photograph (look/alley.ts) carries its own light and grade: inside it the street's are eased off
+      uPlace: {value: 0}},
     vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
-    fragmentShader: `uniform sampler2D tDiffuse; uniform float uTime,uSpeed,uFlash,uAspect,uHeart,uNight,uClose,uWarm,uFocus,uEraWarm,uEraSat,uEraLift,uEraCon; uniform vec3 uTint; varying vec2 vUv;
+    fragmentShader: `uniform sampler2D tDiffuse; uniform float uTime,uSpeed,uFlash,uAspect,uHeart,uNight,uClose,uWarm,uFocus,uEraWarm,uEraSat,uEraLift,uEraCon,uPlace; uniform vec3 uTint; varying vec2 vUv;
       float h(float n){ return fract(sin(n)*43758.5453); }
       void main(){ vec2 p=vUv-.5; p.x*=uAspect; float r=length(p); vec2 dir=normalize(vUv-.5+1e-5);
         // a lens: a hair of colour fringing at the edge always, more at speed
@@ -1043,7 +1045,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
             +texture2D(tDiffuse,vUv+o*1.6).rgb+texture2D(tDiffuse,vUv-o*1.6).rgb+texture2D(tDiffuse,vUv+vec2(o.x,-o.y)*1.6).rgb+texture2D(tDiffuse,vUv-vec2(o.x,-o.y)*1.6).rgb;
           c=mix(c,max(b,0.)/8.,f); c*=1.-f*.3; }
         // split tone: the shadows go cool, the lights go warm (at night the shadows go ink-blue and the lights stay sodium)
-        float l=dot(c,vec3(.2126,.7152,.0722));
+        vec3 raw=c; float l=dot(c,vec3(.2126,.7152,.0722));
         vec3 sh=mix(vec3(.86,.94,1.14),vec3(.78,.86,1.22),uNight), hi=mix(vec3(1.08,1.0,.9),vec3(1.1,.98,.84),uNight);
         c*=mix(sh,hi,smoothstep(.03,.7,l));
         // warmth: the lights go to amber and bloom a little into what is beside them
@@ -1051,14 +1053,15 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
         // saturation up, then a filmic S round middle grey: blacks that are black, whites that keep their colour
         l=dot(c,vec3(.2126,.7152,.0722)); c=max(mix(vec3(l),c,1.02*uEraSat),0.); c*=vec3(uEraWarm,1.,1./uEraWarm); c+=uEraLift*.18; // a saturated light pushed past zero would be NaN under pow: a black hole
         c=pow(c/.18,vec3(1.1*uEraCon))*.18;
+        c=mix(c,raw,uPlace);
         // speed: streaks at the rim; tired: a heartbeat that darkens the edge in the club's colour
         float a=atan(p.y,p.x); float n=h(floor(a*70.)+floor(uTime*14.)); c+=smoothstep(.93,1.,n)*smoothstep(.42,1.05,r)*uSpeed*.22*vec3(.9,.95,1.);
         float beat=pow(max(0.,sin(uTime*7.5)),6.)*uHeart;
         // the vignette: a real lens falls off at the corners; a close-up tightens it
-        c*=mix(1.,smoothstep(1.12-uClose*.2,.3-beat*.15,r),.7+uHeart*.18+uClose*.1); c=mix(c,c*uTint*1.5,beat*.25*smoothstep(.3,.9,r));
+        c*=mix(1.,smoothstep(1.12-uClose*.2,.3-beat*.15,r),(.7+uHeart*.18+uClose*.1)*(1.-.6*uPlace)); c=mix(c,c*uTint*1.5,beat*.25*smoothstep(.3,.9,r));
         // grain, finer in the light. It scales the light (film's grain lives in the exposure): added in linear light, a
         // fixed .035 lifted a black to sRGB .2 and read as a broken material, black walls in coloured speckle (hybrid round)
-        c*=1.+(h(dot(vUv,vec2(12.9898,78.233))+fract(uTime*7.))-.5)*mix(.07,.03,smoothstep(.0,.6,l));
+        c*=1.+(h(dot(vUv,vec2(12.9898,78.233))+fract(uTime*7.))-.5)*mix(.07,.03,smoothstep(.0,.6,l))*(1.-uPlace);
         c+=uFlash*vec3(.85,.9,1.); gl_FragColor=vec4(c,1.); }`,
   })
   composer.addPass(grade)
@@ -1601,6 +1604,13 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
         // (a lens left looking at a wall, coming out of a side street, turns up the street as soon as he stands in it)
         if (mv === null && lens) { const a = Math.abs(Math.atan2(Math.sin(lens.yaw - Math.PI), Math.cos(lens.yaw - Math.PI))); if (a > 0.5 && a < Math.PI - 0.5) mv = a < Math.PI / 2 ? Math.PI : 0 }
       }
+      // in the alley (hood/places/alley.ts) the picture looks along it, as the owner's photograph does: a walk within
+      // seventy degrees of the alley's axis turns the lens to the axis, and a lens left looking at a wall comes round
+      if (level.hood?.alley && inAlley(level.hood.alley, sim.x, sim.z)) {
+        const W0 = Math.PI / 2, off = (y: number) => Math.abs(Math.atan2(Math.sin(y - W0), Math.cos(y - W0)))
+        if (mv !== null) { const o = off(mv); mv = o < 1.22 ? W0 : o > Math.PI - 1.22 ? -W0 : mv }
+        else if (lens) { const o = off(lens.yaw); if (o > 0.25 && o < Math.PI - 0.25) mv = o < Math.PI / 2 ? W0 : -W0 }
+      }
       lens = lensYaw(lens ?? {yaw: Math.cos(heading) > 0.3 ? 0 : Math.PI, at: 0}, mv, dt)
       // somebody calls him: while the boy holds the ball out for him (and while it is on its way) and he is not walking
       // off down the street, the picture turns to the boy. An invitation outside the picture is an invitation nobody saw.
@@ -1615,7 +1625,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
       const drop = Math.max(0, view.intro) / 2.4
       // the alley (hood/places/alley.ts) has its own lens, the reference's: a walker's eye, close behind him. It eases in
       // over the square's first metres and out the same way, never a cut
-      alleyK += ((level.hood?.alley ? alleyDepth(level.hood.alley, sim.x, sim.z) : 0) - alleyK) * Math.min(1, dt * 2.5)
+      alleyK += ((level.hood?.alley ? alleyDepth(level.hood.alley, sim.x, sim.z) : 0) - alleyK) * Math.min(1, dt * 2.5); (grade.uniforms.uPlace as {value: number}).value = alleyK
       const backA = back + (3.4 - back) * alleyK, highA = high + ((child ? 1.45 : 1.7) - high) * alleyK
       const target = tmp.set(sim.x - fx * (backA + drop * 6) - fz * side + jx, highA + jy + breath + drop * drop * 10, sim.z - fz * (backA + drop * 6) + fx * side)
       camPos.lerp(target, Math.min(dt * (dusk ? 3.5 : 5), 1))

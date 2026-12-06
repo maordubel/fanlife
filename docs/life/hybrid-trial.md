@@ -76,3 +76,21 @@ First comparison (`/tmp/qa/shots/hybrid/alley2-ref-before-after-{390,1366}.jpg`)
   street's cool grade and haze, the sunlit wall and the leaf shade are too weak, the windows are flat dark panels.
 - next: exempt the place from the street's cool split-tone and haze (or grade the bake for them), a stronger sun with
   the bake's range kept, recessed windows and doorways with their stairs, the plaster's peel from the reference itself.
+
+## Round 3 (6.12.2026, night): the place from the photo
+
+The owner's picture is the look again, projected from its matched camera (f 1100 px on 2007, horizon 480, eye 0.8 m,
+fronts 9.6 m: measured off the door widths) onto geometry laid where its surfaces stand: the two fronts, the alley's two
+walls, the card that closes it; doorways, steps, goal, crates and olive in 3D; the paving the street's concrete tile.
+He now walks the alley itself; the lens looks along it (a walk within 70° of its axis turns the lens to the axis), and
+inside the place the street's cool grade, haze, grain and most of the vignette ease off (`uPlace`). Where a wall is seen
+more squarely than the picture saw it (stretch past 1.6x) its colour is kept blurred and the grain is the plaster tile.
+
+4-up: `/tmp/qa/shots/hybrid/alley3-4up-1366.jpg`, `alley3-390.jpg` (ref | round 2 | round 3 at the ref's eye | halfway in).
+- the ref's eye: L .303 against .324, warmth .114 against .088 (both within .03), contrast .163/.178, saturation .40/.28
+  (too saturated). By eye it reads as the photograph.
+- halfway in: **fails**. The walls beside him were seen edge-on by the photo; the fallback makes them plain plaster
+  (no windows, no balconies) and a smeared band remains where the blend starts. A person can tell this frame is the game.
+- weight: 390 148–223 calls, ≤ 227k triangles; 1366 ≤ 231 calls. Download 0.82 MB.
+- not yet: the halfway walls (they need their own pictures: the reference's alley walls cut square-on, or a second
+  photograph from inside the alley), a warm key for the boy, the phone tier (1024) of the plate, the method doc.

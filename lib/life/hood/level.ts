@@ -138,7 +138,7 @@ export function hoodLevel(club: HoodClub, seed: number): Level {
     bounds: {x0: -side, x1: side, z0: plan.walkway.z0, z1: 20}, crossings, cars, walkers, standers, patrols: [], targets: [], throwers: [], checks: [], voice: [],
     // no clock: the sim's own clock is a number it never reaches
     realSeconds: 1e7, timeScale: 1, length: L + 14,
-    areas: [{x0: -walk + 0.5, x1: walk - 0.5, z0: gateZ + 1, z1: 20}, ...standFloor(plan), ...flat.floor, ...yard.floor, court.floor, ...(hall?.floor ?? []), ...crossings.map(z => ({x0: -side, x1: side, z0: z - sideW, z1: z + sideW}))],
+    areas: [{x0: -walk + 0.5, x1: walk - 0.5, z0: gateZ + 1, z1: 20}, ...standFloor(plan), ...flat.floor, ...yard.floor, court.floor, ...(hall?.floor ?? []), ...(alley ? [{x0: alley.court.x0, x1: alley.court.x1, z0: alley.court.z0, z1: alley.court.z1}] : []), ...crossings.map(z => ({x0: -side, x1: side, z0: z - sideW, z1: z + sideW}))],
     steps, pickups, rings: [], noises: [], escort: null, side, kids: false, favours: [], surges: [], grip: 1, rooms: [],
     // the kiosk is a box on the pavement: nobody walks through it
     // the bus at its stop by the second crossing (rush-render/look/places.ts draws it by the street's year)
