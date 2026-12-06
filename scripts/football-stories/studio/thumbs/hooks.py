@@ -93,7 +93,10 @@ def stake(why: str, f: dict, st: dict, by: dict, also: list[str] | None = None) 
             return 'KNOCKED OUT', extra
         return 'ALL OR NOTHING', extra
     if why == 'derby':
-        return ('DERBY DAY' if o == 'win' else 'DERBY HEARTBREAK' if o == 'loss' else 'THE DERBY'), extra
+        from ..derby import same_city   # a derby is one city; a rivalry across cities is "the big one" (owner, 6.12.2026)
+        if same_city(f.get('club'), f.get('opponent')):
+            return ('DERBY DAY' if o == 'win' else 'DERBY HEARTBREAK' if o == 'loss' else 'THE DERBY'), extra
+        return ('BIG-MATCH DAY' if o == 'win' else 'RIVALRY HEARTBREAK' if o == 'loss' else 'THE BIG ONE'), extra
     if why == 'turning-point':
         return 'THE NIGHT IT TURNED', extra
     if why == 'biggest-win':
@@ -158,7 +161,8 @@ def questions(st: dict, by: dict) -> list[tuple[str, list[str], str]]:
         if 'worst-defeat' in reasons:
             out.append(('HOW DID THIS HAPPEN?', [m['id']], 'despair'))
         if 'derby' in reasons:
-            out.append(('WHO WON THE DERBY?', [m['id']], 'derby'))
+            from ..derby import same_city
+            out.append(('WHO WON THE DERBY?' if same_city(f.get('club'), f.get('opponent')) else 'WHO WON THE BIG ONE?', [m['id']], 'derby'))
         if 'title-decided' in reasons:
             out.append(('WHERE WAS IT DECIDED?', [m['id']], 'trophy'))
     played = (st.get('totals') or {}).get('played') or len(st.get('matches') or [])
@@ -166,7 +170,7 @@ def questions(st: dict, by: dict) -> list[tuple[str, list[str], str]]:
     if first:
         out.append(('HOW DID IT END?', [first], 'terrace'))
     rank = ['WHO STOPPED THEM?', 'HOW DID THEY COME BACK?', 'WHO WON IT LATE?', 'HOW DID THEY WIN IT?', 'WHAT WENT WRONG?',
-            'WHO WON THE DERBY?', 'HOW DID THIS HAPPEN?', 'WHERE WAS IT DECIDED?']
+            'WHO WON THE DERBY?', 'WHO WON THE BIG ONE?', 'HOW DID THIS HAPPEN?', 'WHERE WAS IT DECIDED?']
     out.sort(key=lambda q: rank.index(q[0]) if q[0] in rank else len(rank))
     seen, uniq = set(), []
     for q in out:

@@ -186,7 +186,21 @@ HOOK LAWS (the first 5 seconds decide everything; every opening, title, thumbnai
 - HUMOUR when the record allows it: the absurd fixture, the self-irony every supporter knows ("of course they did it the
   hard way"), a club that only ever wins when nobody believes. Never at a named person's expense, never invented.
 - DERBIES AND RIVALS are personal: say who the rival is (only names in "rivals" or the film's opponent), what the
-  derby result did to the week, and show it with a "versus" card.
+  result did to the week, and show it with a "versus" card. "DERBY" MEANS ONE CITY: call a match a derby only when both
+  clubs are from the same city (Olympiacos–Panathinaikos, Celtic–Rangers, Partizan–Red Star, Hapoel–Maccabi Tel Aviv).
+  Two clubs from different cities are a RIVALRY, however fierce — "the rivalry", "the big one", "the clash", "the grudge
+  match" — never "derby" (PAOK–Olympiacos, Atalanta–Brescia). A supporter hears the wrong word at once.
+- STREET VOICE (the house tone, 6.12.2026): talk like a supporter on the terrace telling his mate the story — fast,
+  flowing, a little cheeky, proud, never a TV presenter. Short lines, present tense for the big moment ("Minute 86. He
+  shoots."), concrete nouns (the ground, the gate, the scarf, the away end), verbs that move. Terrace words the fans
+  themselves use (the away end, the curva, the gate, the capo, away day, the old ground) — no slang that mocks anyone, no
+  swearing, no hate. Never the clichés: no "passion for the game", "a testament to", "a rollercoaster season", "in the
+  annals of", "etched in history", "little did they know", "fast forward to". One line per beat a supporter would quote
+  back. Respect every club and every terrace you name: their pride is told as their own fans would tell it.
+- OUR OWN SIGNATURE (6.12.2026): this channel does not sound like any other football documentary on YouTube. Give the film
+  ONE structural device of its own and pay it off (a date that happens twice, a gate number, a ticket, an object that
+  returns at the end); open chapters on a slug "CITY · YEAR"; prefer one surprising true detail over a general summary.
+  Never "in this video", "let's dive in", "buckle up", countdown framing, or a generic "the beautiful game" line.
 - RISE AND FALL: say where the form went ("unbeaten in twelve", "one win in seven") — cite "story" for a number the story
   counted, or the matches themselves.
 

@@ -187,7 +187,7 @@ SCHEMA_TEXT = '''{
   }]}],
   "description": string — 2-4 natural paragraphs; NO sources, credits or chapters (they are appended from the cut),
   "tags": [string] 8-15, total under 450 characters,
-  "shorts": [{"hook": string, "idea": string, "narration": string, "claim_ids": [string], "hook_law": "know-it-all" | "is-this-real", "cast_sheet": [{"id": string, "look": string}], "cartoon": [{"say": string, "scene": string, "cast": [{"id": string, "action": string, "motion": string}], "show": string}]}] — 2 or 3. Each is an independently written hook-led short, 25–55 spoken words, under 30 seconds including ending. Start narration with hook, use cited evidence, do not copy film narration. "cartoon" splits the narration into 5–7 beats (their "say" joined is the narration): "scene" is the painted set, "cast" who acts in it and how (ids from "cast_sheet").
+  "shorts": [{"hook": string, "idea": string, "narration": string, "claim_ids": [string], "hook_law": "know-it-all" | "is-this-real", "cast_sheet": [{"id": string, "look": string}], "cartoon": [{"say": string, "scene": string, "cast": [{"id": string, "action": string, "motion": string}], "show": string}]}] — 4 (each a different moment and a different hook: two go out in the film's week, one three weeks later, one six weeks later; owner, 6.12.2026). Each is an independently written hook-led short, 25–55 spoken words, under 30 seconds including ending. Start narration with hook, use cited evidence, do not copy film narration. "cartoon" splits the narration into 5–7 beats (their "say" joined is the narration): "scene" is the painted set, "cast" who acts in it and how (ids from "cast_sheet").
   "thumbnails": [{"text": string <= 4 words, "concept": string, "claim": claim id or null}] — EXACTLY 3
 }'''
 
@@ -566,8 +566,8 @@ def validate_script(s: dict, ledger: dict, minutes: float, kind: str | None = No
     if not isinstance(tags, list) or not 5 <= len(tags) <= 20 or len(','.join(map(str, tags))) > 450:
         errs.append('Tags: 5–20, under 450 characters together')
     sh = s.get('shorts')
-    if not isinstance(sh, list) or not 2 <= len(sh) <= 3:
-        errs.append('Two or three Shorts ideas are required')
+    if not isinstance(sh, list) or not 2 <= len(sh) <= 5:
+        errs.append('Two to five Shorts ideas are required (four asked: week 0, week 0, +3 weeks, +6 weeks)')
     if isinstance(sh, list):
         film_text = ' '.join(b.get('narration', '') for ch in chapters for b in ch.get('beats') or [] if isinstance(b, dict)).lower()
         for i, short in enumerate(sh):
@@ -1096,6 +1096,8 @@ def ensure_valid(s: dict, ledger: dict, minutes: float, kind: str | None = None)
 
 def ensure_football_accuracy(s: dict, ledger: dict) -> None:
     """Recheck selected/resumed scripts before voice, without reapplying unrelated length rules."""
+    from . import derby
+    derby.clean_script(s, ledger)   # "derby" only for a same-city match (owner, 6.12.2026) — every writer passes here
     story = story_of(ledger) if any((c.get('fact') or {}).get('kind') == 'match' for c in ledger.get('claims') or []) else {}
     errors = identity_guard(str(s.get('motif') or ''), ledger, motif=True)
     for ci, bi, _, beat in all_beats(s):

@@ -25,7 +25,7 @@ DIRECTORS: list[dict] = [
         'music': 'drive',
         'pitch_taste': 'a decider, a derby, a title race, a final, a season-defining run',
         'owner_facet': 'His demand for precision and his feel for what is at stake: the right minute, the right score, '
-                       'the derby as THE match, the clock that makes a whole terrace hold its breath.',
+                       'the derby (same city) or the big rivalry as THE match, the clock that makes a whole terrace hold its breath.',
     },
     {
         'id': 'terrace',

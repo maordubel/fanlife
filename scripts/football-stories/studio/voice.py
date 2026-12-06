@@ -191,7 +191,7 @@ def _words_aligned(text: str, a, sr: int, offset: float) -> list[dict]:
 DELIVERY = {  # pitch: a hush sits a little lower, excitement a little higher (a person's voice rises when it races)
     'hush':    {'speed': 0.86, 'gap': 0.62, 'breath': 0.70, 'gain': 0.82, 'pitch': 0.985, 'arc': 0.0},
     'tense':   {'speed': 0.92, 'gap': 0.48, 'breath': 0.55, 'gain': 0.90, 'pitch': 1.0, 'arc': 0.018},
-    'normal':  {'speed': 1.00, 'gap': 0.30, 'breath': 0.40, 'gain': 0.92, 'pitch': 1.0, 'arc': 0.0},
+    'normal':  {'speed': 1.00, 'gap': 0.26, 'breath': 0.34, 'gain': 0.92, 'pitch': 1.0, 'arc': 0.0},
     'punch':   {'speed': 0.96, 'gap': 0.55, 'breath': 0.45, 'gain': 0.98, 'pitch': 0.995, 'arc': 0.0},
     'excited': {'speed': 1.09, 'gap': 0.16, 'breath': 0.28, 'gain': 1.00, 'pitch': 1.03, 'arc': 0.012},
 }
@@ -283,7 +283,7 @@ def kokoro_beat(text: str, out: Path, extra: dict | None, delivery: str = 'norma
     voice = os.environ.get('STORIES_KOKORO_VOICE', 'bm_george')
     style = voice_style(k, voice)
     dv = DELIVERY.get(delivery, DELIVERY['normal'])
-    speed = float(os.environ.get('STORIES_KOKORO_SPEED', '1.0')) * dv['speed']
+    speed = float(os.environ.get('STORIES_KOKORO_SPEED', '1.06')) * dv['speed']   # the street pace (owner, 6.12.2026): faster, flowing
     breaths = os.environ.get('STORIES_BREATHS', '1') != '0'
     pr = pronounce.Pronouncer(extra)
     # seeded by the text: the same beat always sounds the same, a resumed job never changes its voice
