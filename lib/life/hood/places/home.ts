@@ -43,6 +43,8 @@ export function homePlan(door: {x: number; z: number}, walk: number): HomePlan {
     t('counter', X1 + 0.9, xh - 1.6, dz + 3.05, dz + 3.55, 0.95),
     t('table', X1 + 2.6, X1 + 4.2, dz - 0.6, dz + 0.5, 0.74), t('sofa', X1 + 0.15, X1 + 1.05, dz - 2.2, dz + 0.4, 0.8), t('sideboard', X1 + 0.15, X1 + 0.7, dz + 1.2, dz + 2.6, 0.9),
     t('kitchen-table', X1 + 2.2, X1 + 3.5, dz + 4.5, dz + 5.5, 0.74), t('stove', X1 + 0.15, X1 + 0.8, dz + 4.0, dz + 6.3, 0.9),
+    // THE WORKER's living room and kitchen (`living`, `kitchen`): the television on its cabinet against his room's wall, the fridge in the kitchen's far corner
+    t('tv', X1 + 1.5, X1 + 2.4, dz - 2.9, dz - 2.4, 0.62), t('fridge', xh - 0.78, xh - 0.12, dz + 5.85, dz + 6.5, 1.65),
     t('bed', X1 + 0.15, X1 + 2.15, dz - 6.45, dz - 5.45, 0.5), t('cupboard', xh - 2.0, xh - 0.5, dz - 6.5, dz - 5.95, 2.0), t('desk', X1 + 0.15, X1 + 0.75, dz - 4.6, dz - 3.5, 0.74),
   ]
   return {

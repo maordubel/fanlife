@@ -12,6 +12,7 @@
  */
 import * as THREE from 'three'
 import type {Level} from '@/lib/life/rush/level'
+import {streetKit} from '@/lib/life/hood/era'
 
 export type Decade = '70s' | '80s' | '90s' | '00s' | '10s' | '20s'
 export const DECADES: readonly Decade[] = ['70s', '80s', '90s', '00s', '10s', '20s']
@@ -117,13 +118,15 @@ export function dressEra(x: DressCtx): void {
     k++
   }
   // the phone box (or the payphone on its post) across the main street from the kiosk
-  if (t.phone !== 'none') {
+  // the street's years (lib/life/hood/era.ts) decide what stands; every piece is tagged with its id
+  const kit = streetKit(year), tag = (m: THREE.Mesh, id: string) => { m.userData.era = id; return m }
+  if (kit.phone) {
     const px = W - 1.0, pz = hood.kiosk.z + 5
-    if (t.phone === 'phone-box') { put('#5b5f66', px, 1.25, pz, 1.1, 2.5, 1.1); put('#e9e4da', px, 2.45, pz, 1.15, 0.2, 1.15) }
-    else { put('#6a6e74', px, 0.8, pz, 0.12, 1.6, 0.12); put('#3d4148', px, 1.5, pz, 0.35, 0.5, 0.3) }
+    if (kit.phone === 'phone-box') { tag(put('#5b5f66', px, 1.25, pz, 1.1, 2.5, 1.1), 'phone-box'); tag(put('#e9e4da', px, 2.45, pz, 1.15, 0.2, 1.15), 'phone-box') }
+    else { tag(put('#6a6e74', px, 0.8, pz, 0.12, 1.6, 0.12), 'payphone'); tag(put('#3d4148', px, 1.5, pz, 0.35, 0.5, 0.3), 'payphone') }
   }
   if (x.lite) return
   // aerials and dishes on the roof line both sides of the main street
-  for (let i = 0; i < t.aerials; i++) { const z = -10 - i * 34, sx = i % 2 ? 1 : -1; put('#4a4d52', sx * (W + 3), 9.5, z, 0.08, 2.2, 0.08); put('#4a4d52', sx * (W + 3), 10.4, z, 0.08, 0.08, 1.6) }
-  for (let i = 0; i < t.dishes; i++) { const z = -27 - i * 51, sx = i % 2 ? -1 : 1; put('#c8c9cb', sx * (W + 0.3), 6.5, z, 0.12, 0.8, 0.8) }
+  for (let i = 0; i < (kit.aerials ? t.aerials : 0); i++) { const z = -10 - i * 34, sx = i % 2 ? 1 : -1; tag(put('#4a4d52', sx * (W + 3), 9.5, z, 0.08, 2.2, 0.08), 'tv-aerial'); tag(put('#4a4d52', sx * (W + 3), 10.4, z, 0.08, 0.08, 1.6), 'tv-aerial') }
+  for (let i = 0; i < (kit.dishes ? t.dishes : 0); i++) { const z = -27 - i * 51, sx = i % 2 ? -1 : 1; tag(put('#c8c9cb', sx * (W + 0.3), 6.5, z, 0.12, 0.8, 0.8), 'satellite-dish') }
 }

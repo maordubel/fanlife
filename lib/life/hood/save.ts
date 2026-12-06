@@ -17,7 +17,7 @@ export type Store = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>
 export const DEFAULT_SETTINGS: HoodSettings = {sound: true, invert: false, quality: null, reduced: false}
 export const saveKey = (clubId: string): string => `fanlife.life.hood.v1.${clubId}`
 export const settingsKey = 'fanlife.life.hood.settings.v1'
-const PLACES: readonly string[] = ['home', 'kiosk', 'corner', 'school', 'pitch', 'ground']
+const PLACES: readonly string[] = ['home', 'kiosk', 'corner', 'school', 'pitch', 'ground', 'hall']
 
 /** the browser's storage, or null where it is missing or refuses */
 export function browserStore(): Store | null {
