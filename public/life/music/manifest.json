@@ -1,0 +1,181 @@
+{
+  "provenance": {
+    "owner": "owner-composed",
+    "driveFolder": "1ef4Pra2AL7vulTKsDxYDpuHB9ua-2vak",
+    "licence": "the owner's own music, used with his instruction"
+  },
+  "targetLufs": -20.0,
+  "formats": [
+    "webm",
+    "m4a"
+  ],
+  "tracks": [
+    {
+      "id": "cobblestone-pursuit",
+      "title": "Fanlife_cobblestone_pursuit",
+      "seconds": 180.17,
+      "bpm": 136,
+      "lufs": -20.0,
+      "sourceLufs": -12.0,
+      "tags": [
+        "urgent",
+        "chase",
+        "street"
+      ],
+      "drive": "1E3e5WrBa93pEwCAPerMwxd2mOIciTqYu",
+      "bytes": {
+        "webm": 1584404,
+        "m4a": 1846824
+      }
+    },
+    {
+      "id": "daysounds",
+      "title": "Fanlife daysounds",
+      "seconds": 179.33,
+      "bpm": 117,
+      "lufs": -20.0,
+      "sourceLufs": -12.2,
+      "tags": [
+        "roam",
+        "day",
+        "light"
+      ],
+      "drive": "1xDoCo0eOn4cTjISWNFm3LEi4qceBDlJe",
+      "bytes": {
+        "webm": 1715753,
+        "m4a": 1837537
+      }
+    },
+    {
+      "id": "third-table",
+      "title": "Fanlife third_table_from_the_left",
+      "seconds": 179.8,
+      "bpm": 117,
+      "lufs": -20.0,
+      "sourceLufs": -12.9,
+      "tags": [
+        "slow",
+        "indoor",
+        "kiosk",
+        "talk"
+      ],
+      "drive": "1xZRkSJ2DbPnhLiJgQ-TVTFxOkn-3HkZ0",
+      "bytes": {
+        "webm": 1596512,
+        "m4a": 1847182
+      }
+    },
+    {
+      "id": "way-to-syntagma",
+      "title": "Fanlife way to syntgama",
+      "seconds": 180.27,
+      "bpm": 117,
+      "lufs": -20.0,
+      "sourceLufs": -11.6,
+      "tags": [
+        "travel",
+        "away",
+        "greek",
+        "rhythmic"
+      ],
+      "drive": "1lOT6NY02JE-1TnMPcj5yvRn_ggJ39XuI",
+      "bytes": {
+        "webm": 1546432,
+        "m4a": 1846153
+      }
+    },
+    {
+      "id": "hustle",
+      "title": "Fanlife_hustle",
+      "seconds": 62.82,
+      "bpm": 123,
+      "lufs": -20.8,
+      "sourceLufs": -13.1,
+      "tags": [
+        "urgent",
+        "rhythmic",
+        "preparation"
+      ],
+      "drive": "1ZUl4Bnq3x8AEI-Z0LO8jnnNFjZtggToX",
+      "bytes": {
+        "webm": 523086,
+        "m4a": 626506
+      }
+    },
+    {
+      "id": "vocal-background",
+      "title": "Fanlife vocal background",
+      "seconds": 66.93,
+      "bpm": 89,
+      "lufs": -20.0,
+      "sourceLufs": -12.7,
+      "tags": [
+        "talk",
+        "under",
+        "slow"
+      ],
+      "drive": "1-LqFKKuJuEAW-ImGtSZYNEZb0jeEelRJ",
+      "bytes": {
+        "webm": 542700,
+        "m4a": 660318
+      }
+    },
+    {
+      "id": "street-match-point",
+      "title": "Fanlife street_match_point",
+      "seconds": 62.43,
+      "bpm": 83,
+      "lufs": -19.9,
+      "sourceLufs": -11.2,
+      "tags": [
+        "urgent",
+        "match",
+        "crowd",
+        "rhythmic"
+      ],
+      "drive": "1EYs03x3KD5YT2eYVBIncOdV3TVJCoGMS",
+      "bytes": {
+        "webm": 510585,
+        "m4a": 619503
+      }
+    },
+    {
+      "id": "greek-vibe",
+      "title": "Fanlife greek vibe",
+      "seconds": 180.69,
+      "bpm": 117,
+      "lufs": -20.0,
+      "sourceLufs": -12.1,
+      "tags": [
+        "greek",
+        "roam",
+        "town"
+      ],
+      "drive": "13xoq4b-etOuq8Gb4vp9RaBVY-K5xNpuN",
+      "bytes": {
+        "webm": 1546541,
+        "m4a": 1847645
+      }
+    },
+    {
+      "id": "daybyday",
+      "title": "Fanlife daybyday",
+      "seconds": 66.66,
+      "bpm": 89,
+      "lufs": -20.0,
+      "sourceLufs": -12.8,
+      "tags": [
+        "roam",
+        "day",
+        "reflective",
+        "home"
+      ],
+      "drive": "1xXRDda-PlO4v80n4lnJ_0RkGehk6R01y",
+      "bytes": {
+        "webm": 527338,
+        "m4a": 665836
+      }
+    }
+  ],
+  "failed": []
+}
