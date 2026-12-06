@@ -266,11 +266,16 @@ export function stepSim(level: Level, s: Sim, input0: Input, dt = STEP): Sim {
     s.stamina = clamp(s.stamina + (s.sprinting ? -drain : free ? 0.5 : 0.16) * dt, 0, 1)
     const top = (s.sprinting ? sprint : !free && s.stamina < 0.25 ? tired : walk) * (s.stagger > 0 ? 0.35 : 1)
     // the grip is how fast he gets up to pace (wet ground is slower), never the pace itself
-    const quick = (free ? 9.5 : 7) * level.grip
+    // (owner, 6.12.2026: "smooth, instant movement"): in the hood he gets up to pace faster than before and stops faster
+    // still, the way a thumb lifting off the glass means stand (a quarter of a second each way, measured in the legs test)
+    const held = ix * ix + iz * iz > 0.01, stopping = !held || ix * s.vx + iz * s.vz < 0
+    const quick = (free ? (stopping ? 16 : 12) : 7) * level.grip
     s.vx += (ix * top - s.vx) * Math.min(dt * quick, 1)
     s.vz += (iz * top - s.vz) * Math.min(dt * quick, 1)
     s.speed = Math.hypot(s.vx, s.vz)
-    if (s.speed > 0.4) { const want = Math.atan2(s.vx, s.vz); let d = want - s.heading; d = Math.atan2(Math.sin(d), Math.cos(d)); s.heading += d * Math.min(dt * 10, 1) }
+    // he turns to where the stick points at once from standing (a tap is a look that way), and in a quick arc on the move
+    if (free && held && s.speed <= 0.4) { const want = Math.atan2(ix, iz); let d = want - s.heading; d = Math.atan2(Math.sin(d), Math.cos(d)); s.heading += d * Math.min(dt * 18, 1) }
+    else if (s.speed > 0.4) { const want = Math.atan2(s.vx, s.vz); let d = want - s.heading; d = Math.atan2(Math.sin(d), Math.cos(d)); s.heading += d * Math.min(dt * (free ? 13 : 10), 1) }
   }
   s.stagger = Math.max(0, s.stagger - dt)
   moveIn(level, s, s.vx * dt, s.vz * dt)

@@ -1,0 +1,25 @@
+/**
+ * LIFE · the hood — `sfx(name)`: the one way anything in the game asks for a sound (owner, 6.12.2026: "a sound for every
+ * action"). The floating indicators, stamps and popups call it by name; the host (`HoodHost`) plugs the player in with
+ * `setSfxSink`. Before the first gesture, with sound off, or outside the game, a call does nothing and never throws.
+ * Every name plays one of the game's recordings (public/life/sfx), mixed above the score and with a synthesised fallback.
+ */
+export const SFX = {
+  coins: 'coin', static: 'static', tune: 'radio', whistle: 'whistle', sticker: 'sticker', 'album-page': 'album',
+  'crowd-swell': 'swell', 'crowd-roar': 'roar', 'crowd-murmur': 'murmur', 'crowd-groan': 'groan', 'crowd-hush': 'hush', clap: 'clap',
+  door: 'door', step: 'step', page: 'page', stamp: 'stamp', 'stamp-pass': 'stamp-pass', 'stamp-miss': 'stamp-miss', 'stamp-new': 'stamp-new',
+  objective: 'objective', pickup: 'pickup', reveal: 'reveal', keep: 'keep', click: 'click', open: 'open', close: 'close', choice: 'choice',
+  'gauge-up': 'gauge-up', 'gauge-down': 'gauge-down', tick: 'tick', bell: 'bell', 'school-bell': 'schoolbell', kick: 'kick', bounce: 'bounce',
+  bus: 'bus', car: 'car', year: 'year', heart: 'heart', phone: 'phone-text', letter: 'letter', secret: 'secret',
+} as const
+export type SfxName = keyof typeof SFX
+
+let sink: ((cue: string) => void) | null = null
+/** the host plugs its player in (null when it leaves) */
+export function setSfxSink(fn: ((cue: string) => void) | null): void { sink = fn }
+/** play the named sound; unknown names are ignored */
+export function sfx(name: SfxName): void {
+  const cue = SFX[name]
+  if (!cue || !sink) return
+  try { sink(cue) } catch { /* a sound never breaks the game */ }
+}

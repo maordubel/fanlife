@@ -7,6 +7,7 @@
  * beside them. No words in code: every string is a key.
  */
 import {useEffect, useState} from 'react'
+import {sfx} from '@/lib/life/hood/sfx'
 import css from './hood.module.css'
 import {Icon} from './Icons'
 import type {AlbumPage} from '@/lib/life/hood/album'
@@ -34,7 +35,7 @@ export function AlbumScreen({w, pages, wing, crest, fresh, where, onSeen, onClos
         {pages.length > 1 && (
           <nav className={css.lgAlbumSeasons} aria-label={w('hood.album.seasons')}>
             {pages.map((p, i) => (
-              <button key={p.year ?? 'all'} type="button" className={css.lgAlbumSeason + ' min-h-tap'} aria-current={i === ix} data-whole={p.whole} data-now={p.now} onClick={() => setIx(i)}>
+              <button key={p.year ?? 'all'} type="button" className={css.lgAlbumSeason + ' min-h-tap'} aria-current={i === ix} data-whole={p.whole} data-now={p.now} onClick={() => { if (i !== ix) sfx('album-page'); setIx(i) }}>
                 <b>{label(p)}</b><span>{w('hood.album.count', {n: String(p.got), all: String(p.all)})}</span>
               </button>
             ))}
@@ -71,9 +72,9 @@ export function AlbumScreen({w, pages, wing, crest, fresh, where, onSeen, onClos
           </ol>
           {pages.length > 1 && (
             <div className={css.lgAlbumTurn}>
-              <button type="button" className={css.lgIconBtn} aria-label={w('hood.album.prev')} disabled={ix <= 0} onClick={() => setIx(i => Math.max(0, i - 1))}><Icon n="chevron" /></button>
+              <button type="button" className={css.lgIconBtn} aria-label={w('hood.album.prev')} disabled={ix <= 0} onClick={() => { sfx('album-page'); setIx(i => Math.max(0, i - 1)) }}><Icon n="chevron" /></button>
               <span>{w('hood.album.page', {n: String(ix + 1), all: String(pages.length)})}</span>
-              <button type="button" className={css.lgIconBtn} aria-label={w('hood.album.next')} disabled={ix >= pages.length - 1} onClick={() => setIx(i => Math.min(pages.length - 1, i + 1))}><Icon n="chevron" /></button>
+              <button type="button" className={css.lgIconBtn} aria-label={w('hood.album.next')} disabled={ix >= pages.length - 1} onClick={() => { sfx('album-page'); setIx(i => Math.min(pages.length - 1, i + 1)) }}><Icon n="chevron" /></button>
             </div>
           )}
         </article>

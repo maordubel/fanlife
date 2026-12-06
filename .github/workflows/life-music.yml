@@ -1,0 +1,44 @@
+name: LIFE · Music
+# The owner's own music (Drive folder 1ef4Pra2AL7vulTKsDxYDpuHB9ua-2vak, shared by link) into small loop-friendly web
+# files for LIFE's background score: public/life/music/*.webm (Opus) + *.m4a (AAC) + manifest.json, normalised to about
+# -20 LUFS. Commits back to the branch it ran for, never to main. A workflow-token push starts no CI.
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/life-flow]
+    paths:
+      - scripts/life/music/encode.py
+      - .github/workflows/life-music.yml
+permissions:
+  contents: write
+concurrency:
+  group: life-music
+  cancel-in-progress: false
+jobs:
+  encode:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TARGET: ${{ github.ref_name }}
+    steps:
+      - name: Refuse main
+        run: '[ "$TARGET" != "main" ] || { echo "the music job never commits to main"; exit 1; }'
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - run: pip install --quiet librosa==0.10.2.post1 soundfile==0.12.1 || true
+      - run: python scripts/life/music/encode.py --out public/life/music
+      - name: Commit what changed
+        run: |
+          git add public/life/music
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -F - <<'MSG'
+          LIFE music: the owner's tracks encoded into public/life/music
+
+          Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+          Claude-Session: https://claude.ai/code/session_01M6WcLs5g49tk3By1YiHrDS
+          MSG
+          for i in 1 2 3; do git pull -q --rebase origin "$TARGET" && git push -q origin "HEAD:$TARGET" && exit 0; sleep 5; done
+          exit 1

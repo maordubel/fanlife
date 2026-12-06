@@ -77,6 +77,8 @@ const SHIPPED = [
   'public/life/transitions',
   'public/life/opening',
   'public/life/sfx',
+  // 6.12.2026 — the owner's own score (life-music.yml)
+  'public/life/music',
   // 7.9.2026 — תבניות השיתוף, שני קבצים שמאור צייר לפי הבריף
   'public/life/share',
   // 16.9.2026 — ארכיון החולצות. The only folder in this list that is NOT part of THE
