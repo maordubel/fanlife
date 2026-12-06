@@ -1054,6 +1054,8 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
         l=dot(c,vec3(.2126,.7152,.0722)); c=max(mix(vec3(l),c,1.02*uEraSat),0.); c*=vec3(uEraWarm,1.,1./uEraWarm); c+=uEraLift*.18; // a saturated light pushed past zero would be NaN under pow: a black hole
         c=pow(c/.18,vec3(1.1*uEraCon))*.18;
         c=mix(c,raw,uPlace);
+        // the photographed place is a touch quieter than the street likes colour (measured: saturation .40 against the photo's .28)
+        c=mix(vec3(dot(c,vec3(.2126,.7152,.0722))),c,1.-.3*uPlace);
         // speed: streaks at the rim; tired: a heartbeat that darkens the edge in the club's colour
         float a=atan(p.y,p.x); float n=h(floor(a*70.)+floor(uTime*14.)); c+=smoothstep(.93,1.,n)*smoothstep(.42,1.05,r)*uSpeed*.22*vec3(.9,.95,1.);
         float beat=pow(max(0.,sin(uTime*7.5)),6.)*uHeart;
@@ -1634,7 +1636,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
       if (yardNow) { const q = yardLens(yardNow, camPos.x, camPos.z); camPos.x = q.x; camPos.z = q.z }
       else if (level.hood?.court && inCourt(level.hood.court, sim.x, sim.z)) { const q = courtLens(level.hood.court, camPos.x, camPos.z); camPos.x = q.x; camPos.z = q.z }
       else if (level.hood?.hall && inHall(level.hood.hall, sim.x, sim.z)) { const q = hallLens(level.hood.hall, camPos.x, camPos.z); camPos.x = q.x; camPos.z = q.z }
-      else if (level.hood?.alley && inAlley(level.hood.alley, sim.x, sim.z)) { const q = alleyLens(level.hood.alley, camPos.x, camPos.z); camPos.x = q.x; camPos.z = q.z }
+      else if (level.hood?.alley && inAlley(level.hood.alley, sim.x, sim.z)) { const q = alleyLens(level.hood.alley, camPos.x, camPos.z, sim.x); camPos.x = q.x; camPos.z = q.z }
       else if (dusk && !level.crossings.some(c => Math.abs(camPos.z - c) < 8)) camPos.x = THREE.MathUtils.clamp(camPos.x, -(level.walk - 0.8), level.walk - 0.8)
       // a lamp post is never between the lens and the boy: if one stands on that line (they are every 16 m along the
       // kerb, look/dusk.ts), the lens slides round it toward the open road, eased so it is a drift and not a jump

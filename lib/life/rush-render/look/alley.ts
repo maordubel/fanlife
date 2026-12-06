@@ -31,6 +31,10 @@ function vnoise(x: number, y: number): number { const i = Math.floor(x), j = Mat
 /** the paving under the street's sun, matched to the picture's paving (measured: the court's frame was L .39 against the picture's .32) */
 /** the picture's gain under the street's tone curve (measured: see docs/life/hybrid-trial.md, round 3) */
 const GAIN = 0.97
+/** a bay of the facade kit (scripts/life/hybrid/place-kit.py): one column, one storey */
+const BAY = {w: 2.6, h: 3.3} as const
+/** from this bay on the alley's walls always wear the kit and its 3D (slabs, rails, washing): the picture never has them */
+const DRESSED = 2
 const FLOOR_TONE = '#a39a8e'
 /** a narrow alley's plaster lights itself: the sun off the opposite wall and the paving (the picture's shaded walls are never black) */
 const BOUNCE = '#a29482'
@@ -59,24 +63,40 @@ export function dressAlley(c: AlleyCtx): AlleyDress {
     // the painted backdrops' convention (look/daylight.ts): the haze's colour and a grade the hour multiplies
     uFog: {value: new THREE.Color('#c9d2dc')}, uGrade: {value: new THREE.Vector3(GAIN, GAIN, GAIN)}, uHaze: {value: 0.0035},
     // where the picture spreads (a wall beside him that the picture saw edge-on) its colour stays and its grain is the plaster's own
-    uTile: {value: null as THREE.Texture | null}
+    uKit: {value: null as THREE.Texture | null},
+    /** the alley's bays: where its walls start (a), a bay's width, a storey's height */ uBay: {value: new THREE.Vector4(ALLEY.front, BAY.w, BAY.h, DRESSED)}
   }
   const projM = keep(new THREE.ShaderMaterial({
     uniforms: projU, fog: false, side: THREE.DoubleSide,
     vertexShader: 'varying vec3 vW, vN; void main(){ vec4 w = modelMatrix * vec4(position, 1.); vW = w.xyz; vN = normalize(mat3(modelMatrix) * normal); gl_Position = projectionMatrix * viewMatrix * w; }',
     // the alley frame: a = −(x − eye.x), s = −(z − eye.z); the picture's pixel (x right, y down), its top row first.
     // The street's grade and tone curve flatten a photograph: a gentle S gives it back its contrast (measured .144 against .184)
-    fragmentShader: `uniform sampler2D uMap, uTile; uniform vec3 uEye, uFog, uGrade; uniform vec4 uCam; uniform vec2 uSize; uniform float uHaze; varying vec3 vW, vN;
+    fragmentShader: `uniform sampler2D uMap, uKit; uniform vec3 uEye, uFog, uGrade; uniform vec4 uCam, uBay; uniform vec2 uSize; uniform float uHaze; varying vec3 vW, vN;
+      // the stretch at a point: how much more squarely the eye sees the surface than the picture did
+      float stretch(vec3 p, vec3 n) { return abs(dot(n, normalize(cameraPosition - p))) / max(abs(dot(n, normalize(uEye - p))), .02); }
       void main(){ vec3 d = vW - uEye; float a = -d.x, s = -d.z; if (a < .05) discard;
-        vec2 px = vec2(uCam.y + uCam.x * s / a, uCam.z - uCam.x * d.y / a), uv = clamp(vec2(px.x / uSize.x, 1. - px.y / uSize.y), vec2(.0005), vec2(.9995));
-        vec4 t = texture2D(uMap, uv);
-        if (t.a < .5) discard;
-        // the stretch: how much more squarely the eye sees this surface than the picture did. Past 2x the picture's own
-        // pixels would smear, so its colour is kept (a blurred read) and the grain comes from the plaster tile
-        vec3 n = normalize(vN); float st = abs(dot(n, normalize(cameraPosition - vW))) / max(abs(dot(n, normalize(uEye - vW))), .02);
-        float kf = smoothstep(1.6, 3.2, st);
-        if (kf > 0.) { vec3 lo = texture2D(uMap, uv, 7.).rgb; vec3 tile = texture2D(uTile, vec2((abs(n.x) > .5 ? vW.z : -vW.x) / 3.8, vW.y / 3.3)).rgb;
-          t.rgb = mix(t.rgb, lo * mix(vec3(1.), tile / vec3(.49, .37, .31), .45), kf); }
+        vec3 n = normalize(vN); vec4 t;
+        // the alley's walls: bay by bay (2.6 m x one storey), the picture where it holds at the bay's middle, else a bay
+        // of the facade kit (the photographs' own fronts cut square-on). The choice is per bay: a hard cut at its edges.
+        bool wall = abs(n.z) > .5 && a > uBay.x;
+        float side = s < 0. ? 0. : 1., bi = floor((a - uBay.x) / uBay.y), bj = floor(vW.y / uBay.z);
+        vec3 pc = vec3(uEye.x - (uBay.x + (bi + .5) * uBay.y), (bj + .5) * uBay.z, vW.z);
+        bool kit = wall && (stretch(pc, n) > 1.6 || bi >= uBay.w);
+        if (!kit) {
+          vec2 px = vec2(uCam.y + uCam.x * s / a, uCam.z - uCam.x * d.y / a), uv = clamp(vec2(px.x / uSize.x, 1. - px.y / uSize.y), vec2(.0005), vec2(.9995));
+          t = texture2D(uMap, uv);
+          // a wall where the picture has sky (the alley's walls rise above what the photo shows) wears the kit, never a hole
+          if (t.a < .5) { if (wall) kit = true; else discard; }
+        }
+        if (kit) {
+          if (bj > 2.) discard;
+          float cell = bj < .5 ? mod(bi * 3. + side * 5., 8.) : 8. + mod(bi * 3. + bj * 5. + side * 7., 8.);
+          float u = fract((a - uBay.x) / uBay.y); u = side > .5 ? 1. - u : u; float v = fract(vW.y / uBay.z);
+          vec2 kuv = vec2((mod(cell, 4.) + u) / 4., 1. - (floor(cell / 4.) + 1. - v) / 4.);
+          t = texture2D(uKit, kuv);
+          // the alley's light on the kit: the north wall faces the sun, the south wall stands in its own shade, the foot is darker
+          t.rgb *= (side > .5 ? 1. : .68) * (.72 + .28 * smoothstep(0., 6., vW.y));
+        }
         vec3 c = t.rgb * uGrade; c = max(.18 * pow(c / .18, vec3(1.12)), 0.); float h = 1. - exp(-uHaze * max(a - 10., 0.)); gl_FragColor = vec4(mix(c, uFog, h * .5), 1.); }`,
   }))
   const proj: THREE.BufferGeometry[] = []
@@ -184,6 +204,29 @@ export function dressAlley(c: AlleyCtx): AlleyDress {
   const leaves = (s: number, y: number, a: number, r: number, n: number, seed: number) => { for (let i = 0; i < n; i++) { const t = seed * 13.1 + i * 2.39, g = new THREE.IcosahedronGeometry(r * (0.6 + 0.4 * ((i * 7) % 5) / 4), 0), p = W(s + Math.cos(t) * r * 0.7, y + (i % 3) * r * 0.45, a + Math.sin(t) * r * 0.6); g.translate(p.x, p.y, p.z)
     const nn = g.toNonIndexed(), uv = nn.attributes.uv!; for (let q = 0; q < uv.count; q++) uv.setXY(q, 0.02 + 0.46 * ((q * 0.37 + i * 0.13) % 1), 0.02 + 0.44 * ((q * 0.61 + i * 0.29) % 1)); nn.setAttribute('color', new THREE.Float32BufferAttribute(new Float32Array(nn.attributes.position!.count * 3).fill(0.92), 3)); atlas.push(nn) } }
   leaves(-7.95, 1.5, 9.05, 0.55, 7, 1)
+  // the alley's walls past where the picture holds: real depth on the kit's bays (balcony slabs with their rail and
+  // washing, air conditioners, down-pipes), seeded by bay so nothing repeats side by side
+  { const dress: THREE.BufferGeometry[] = []
+    for (const side of [0, 1]) { const sw = side ? m1 : m0, out = side ? -1 : 1
+      for (let i = DRESSED; ; i++) { const a0 = F + i * BAY.w, a1 = a0 + BAY.w; if (a1 > ALLEY_END - 2) break
+        for (const j of [1, 2]) if ((i * 3 + j + side * 5) % 3 !== 0) {
+          const y = j * BAY.h + 0.12, e = sw + out * 0.82
+          dress.push(colour(boxL(sw, e, y - 0.14, y, a0 + 0.25, a1 - 0.25), '#9d9282', 0.9))
+          atlas.push(quad(side ? [[e, y, a1 - 0.25], [e, y, a0 + 0.25], [e, y + 1.0, a0 + 0.25], [e, y + 1.0, a1 - 0.25]] : [[e, y, a0 + 0.25], [e, y, a1 - 0.25], [e, y + 1.0, a1 - 0.25], [e, y + 1.0, a0 + 0.25]], P(768, 0, 1024, 256)))
+          for (let k = 0; k < 2; k++) { const ac = a0 + 0.7 + k * 1.1, slot = (i * 5 + j * 3 + k + side) % 8, x = 256 + (slot % 4) * 128, yy = Math.floor(slot / 4) * 128
+            atlas.push(quad([[e + out * 0.02, y + 0.15, ac - 0.3], [e + out * 0.02, y + 0.15, ac + 0.3], [e + out * 0.02, y + 0.95, ac + 0.3], [e + out * 0.02, y + 0.95, ac - 0.3]], P(x + 4, yy + 4, x + 124, yy + 124))) } }
+        if ((i + side) % 3 === 1) dress.push(colour(boxL(sw, sw + out * 0.26, 2.4, 2.82, a0 + 1.0, a0 + 1.65), '#7f7a72'))
+        if ((i + side * 2) % 4 === 0) dress.push(colour(boxL(sw + out * 0.02, sw + out * 0.09, 0, 3 * BAY.h, a0 - 0.035, a0 + 0.035), '#4a4440'))
+      } }
+    const dm = new THREE.Mesh(keep(mergeGeometries(dress)!), solidM); dm.name = 'alley-bays'; dm.receiveShadow = true; root.add(dm) }
+  // the photograph's own trees and bougainvillea, cut out by colour and stood at their depth (two layers each, so they
+  // move against the walls behind them as he walks)
+  const photoCard = (x0: number, y0: number, x1: number, y1: number, a: number) => { const S = (x: number) => (x - ALLEY_CAM.cx) / ALLEY_CAM.f * a, Y = (y: number) => ALLEY_CAM.eye + (ALLEY_CAM.cy - y) / ALLEY_CAM.f * a
+    return quad([[S(x0), Y(y1), a], [S(x1), Y(y1), a], [S(x1), Y(y0), a], [S(x0), Y(y0), a]]) }
+  const cards: [string, [number, number, number, number], number][] = [['tree-l', [0, 0, 400, 350], 7], ['tree-r', [1660, 0, 2007, 280], 7], ['bouga', [1140, 170, 1430, 600], 9.45]]
+  const cardMeshes = cards.map(([name, r, a]) => { const m = keep(new THREE.MeshBasicMaterial({color: '#ffffff', alphaTest: 0.5, side: THREE.DoubleSide, toneMapped: true}))
+    const g = mergeGeometries([photoCard(r[0], r[1], r[2], r[3], a), photoCard(r[0] - 30, r[1] - 20, r[2] + 30, r[3] + 10, a * 1.1)].map(x => { x.deleteAttribute('color'); return x }))!
+    const mesh = new THREE.Mesh(keep(g), m); mesh.name = `alley-${name}`; mesh.visible = false; root.add(mesh); return {name, m, mesh} })
   const atlasM = keep(new THREE.MeshStandardMaterial({color: '#e8e2d8', vertexColors: true, roughness: 0.9, side: THREE.DoubleSide, alphaTest: 0.5, transparent: false}))
   const atlasMesh = new THREE.Mesh(keep(mergeGeometries(atlas)!), atlasM); atlasMesh.name = 'alley-cloth'; atlasMesh.castShadow = true; atlasMesh.receiveShadow = true; root.add(atlasMesh)
 
@@ -205,9 +248,10 @@ export function dressAlley(c: AlleyCtx): AlleyDress {
     const l = new THREE.ImageBitmapLoader(); l.setOptions({imageOrientation: 'flipY', premultiplyAlpha: 'none'})
     l.load(src, bmp => { if (gone) { (bmp as ImageBitmap).close?.(); return } const t = new THREE.Texture(bmp as unknown as HTMLImageElement); t.colorSpace = THREE.SRGBColorSpace; t.flipY = false; t.anisotropy = c.lite ? 2 : 4; t.needsUpdate = true; loaded.push(keep(t)); onTex(t); ready++ }, undefined, () => { ready++ })
   }
-  load(ALLEY_PLATE.src, t => { t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; projU.uMap.value = t; projMesh.visible = true })
+  load(c.lite ? ALLEY_PLATE.src.replace('.webp', '-1024.webp') : ALLEY_PLATE.src, t => { t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; projU.uMap.value = t; projMesh.visible = true })
   load(ALLEY_PLATE.floor, t => { t.wrapS = t.wrapT = THREE.RepeatWrapping; floorM.map = t; floorM.color.set(FLOOR_TONE); floorM.needsUpdate = true })
-  load('/life/hybrid/plaster.webp', t => { t.wrapS = t.wrapT = THREE.RepeatWrapping; projU.uTile.value = t })
+  for (const cm of cardMeshes) load(`/life/hybrid/alley-${cm.name}${c.lite ? '-1024' : ''}.webp`, t => { cm.m.map = t; cm.m.needsUpdate = true; cm.mesh.visible = true })
+  load(c.lite ? '/life/hybrid/alley-kit-1024.webp' : '/life/hybrid/alley-kit.webp', t => { t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; projU.uKit.value = t })
   load(ALLEY_PLATE.wall, t => { t.wrapS = t.wrapT = THREE.RepeatWrapping; wallM.map = t; wallM.color.set('#f2ebe0'); wallM.emissiveMap = t; wallM.emissive.set(BOUNCE); wallM.needsUpdate = true })
   load(ALLEY_PLATE.props, t => { atlasM.map = t; atlasM.color.set('#ffffff'); atlasM.needsUpdate = true })
 

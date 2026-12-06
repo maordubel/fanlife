@@ -54,8 +54,8 @@ export const inAlley = (p: AlleyPlan, x: number, z: number): boolean => x <= p.l
 /** 0..1: how far into the place he is (its own lens and its own light ease in over the neck, never a cut) */
 export const alleyDepth = (p: AlleyPlan, x: number, z: number): number => Math.abs(z - p.z0) > ALLEY.courtHalf ? 0 : Math.max(0, Math.min(1, (p.lot.x1 - x) / 8))
 /** the lens stays between the walls: the street's width in the neck, the courtyard's past the jog, the alley's in it */
-export function alleyLens(p: AlleyPlan, x: number, z: number): {x: number; z: number} {
-  const a = p.x0 - x
+export function alleyLens(p: AlleyPlan, x: number, z: number, /** where he stands: once he is in the alley the lens is held in it too, wherever it lags */ heX = x): {x: number; z: number} {
+  const a = Math.max(p.x0 - x, p.x0 - heX)
   const [s0, s1] = a > ALLEY.front + 0.3 ? [ALLEY.mouth[0] + 0.45, ALLEY.mouth[1] - 0.45] : a > ALLEY.jog + 0.4 ? [-ALLEY.courtHalf + 0.6, ALLEY.courtHalf - 0.6] : [-ALLEY.street + 0.6, ALLEY.street - 0.6]
   return {x, z: Math.max(p.z0 - s1, Math.min(p.z0 - s0, z))}
 }

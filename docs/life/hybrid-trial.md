@@ -94,3 +94,21 @@ more squarely than the picture saw it (stretch past 1.6x) its colour is kept blu
 - weight: 390 148–223 calls, ≤ 227k triangles; 1366 ≤ 231 calls. Download 0.82 MB.
 - not yet: the halfway walls (they need their own pictures: the reference's alley walls cut square-on, or a second
   photograph from inside the alley), a warm key for the boy, the phone tier (1024) of the plate, the method doc.
+
+## Round 4 (7.12.2026): the facade kit
+
+The alley's walls past where the picture holds wear the facade kit (bays cut square-on from the alley's own fronts and
+from Allenby's ground and first floors, `place-kit.py`), chosen per bay with a hard cut, with 3D balconies, rails,
+washing, air conditioners and pipes; the picture's trees and bougainvillea are photo cut-out cards at their depth;
+the place eases off the street's grade and brings saturation down; 1024 textures on phones. Method:
+`docs/life/place-from-photo.md`.
+
+Six-up: `/tmp/qa/shots/hybrid/alley4-6up-1366.jpg` (ref | round 2 | the ref's eye | halfway in | the far end | round 3
+halfway), `alley4-390.jpg`.
+- the ref's eye: L .296/.324, warmth .079/.088, contrast .157/.178, saturation .30/.28: within the targets.
+- halfway in: reads as a real alley (doors, windows, peeling plaster, balconies with washing); L .292, warmth .060
+  (−.028), saturation .20 (the shaded south wall pulls it down).
+- the far end: L .313, warmth .050 (−.038, just outside .03); at 1366 a strip at the right edge still shows the world
+  past the alley's wall (not yet found).
+- weight: 390 150–237 calls, ≤ 234k triangles; 1366 ≤ 235 calls. Download: 1.2 MB desktop, less on phones.
+- not done: the boy's warm key light, recessed windows (the kit's are painted), the far end's strip.

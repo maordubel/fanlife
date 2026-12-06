@@ -12,7 +12,10 @@ import {ALLEY, ALLEY_PLATE, alleyDepth, alleyLens, alleyPlan, inAlley, plateH, p
 import {placesLook} from '@/lib/life/hood/places/worker'
 
 const ROOT = join(__dirname, '..')
-const files = [ALLEY_PLATE.src, ALLEY_PLATE.wall, ALLEY_PLATE.props, '/life/hybrid/ground.webp', '/life/hybrid/plaster.webp'].map(p => join(ROOT, 'public', p))
+// the desktop set (the phone set is the same files at 1024, checked for yellow below)
+const desktop = [ALLEY_PLATE.src, ALLEY_PLATE.wall, ALLEY_PLATE.props, '/life/hybrid/ground.webp', '/life/hybrid/alley-kit.webp', '/life/hybrid/alley-tree-l.webp', '/life/hybrid/alley-tree-r.webp', '/life/hybrid/alley-bouga.webp']
+const phone = ['/life/hybrid/alley-plate-1024.webp', '/life/hybrid/alley-kit-1024.webp', '/life/hybrid/alley-tree-l-1024.webp', '/life/hybrid/alley-tree-r-1024.webp', '/life/hybrid/alley-bouga-1024.webp']
+const files = [...desktop, ...phone].map(p => join(ROOT, 'public', p))
 
 describe('the alley (hybrid trial)', () => {
   it('is Hapoel Tel Aviv’s, in the street’s 80s and 90s only', () => {
@@ -36,9 +39,10 @@ describe('the alley (hybrid trial)', () => {
     expect(projectionAudit(1).holes).toBe(0)
   })
 
-  it('downloads in at most 2 MB, and no picture of it holds a yellow pixel (rule yellow-hapoel-only)', async () => {
+  it('downloads in at most 2 MB on a desktop (less on a phone), and no picture of it holds a yellow pixel (rule yellow-hapoel-only)', async () => {
     let bytes = 0
-    for (const f of files) { expect(existsSync(f), f).toBe(true); bytes += statSync(f).size }
+    for (const f of files) expect(existsSync(f), f).toBe(true)
+    for (const f of desktop.map(p => join(ROOT, 'public', p))) bytes += statSync(f).size
     expect(bytes).toBeLessThanOrEqual(2 * 1024 * 1024)
     for (const f of files) {
       const {data, info} = await sharp(readFileSync(f)).ensureAlpha().raw().toBuffer({resolveWithObject: true})
