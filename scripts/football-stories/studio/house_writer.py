@@ -767,7 +767,10 @@ def cold_open(pen: Pen, hook: dict) -> dict:
     first, rest = ' '.join(s[:2]), ' '.join(s[2:])
     beats = []
     if pen.w == 'mythmaker':
-        lines = {'final': ['One final.', 'One night.', 'No way back.'], 'derby': ['One city.', 'Two sides.', 'One night.'],
+        from .derby import same_city   # one city only when the rival is from the same city (owner, 6.12.2026)
+        local = same_city(b.ledger.get('club_name') if hasattr(b, 'ledger') else b.club, b.opp(top))
+        lines = {'final': ['One final.', 'One night.', 'No way back.'],
+                 'derby': ['One city.', 'Two sides.', 'One night.'] if local else ['Two clubs.', 'One grudge.', 'One night.'],
                  'decider': ['One tie.', 'One chance.', 'No second leg.']}.get(b.why.get(top, ''), ['One night.', 'Everything on it.', 'No way back.'])
         beats.append(beat(first, [top], {'type': 'trailer', 'lines': lines}, 1.0, True, camera='slow', sfx='drum'))
     else:
@@ -1169,7 +1172,7 @@ def tags(pen: Pen) -> list[str]:
 
 
 def shorts(pen: Pen) -> list[dict]:
-    """Two or three Shorts, each its own hook and its own words (never the film's sentences)."""
+    """Up to four Shorts, each its own hook and its own words (never the film's sentences)."""
     b = pen.b
     out = []
     top = b.top
@@ -1193,11 +1196,18 @@ def shorts(pen: Pen) -> list[dict]:
         t3 = (f'{h3} ' + {'win': f'A {b.score(alt)} win for {b.club}.', 'loss': f'A {b.score(alt)} defeat for {b.club}.',
                           'draw': f'A {b.score(alt)} draw.'}[g['outcome']] + ' One of the nights of the story. The full film is on the channel.')
         out.append({'hook': h3, 'idea': 'another night', 'narration': t3, 'claim_ids': [alt], 'hook_law': 'know-it-all'})
+    alt2 = next((m['id'] for m in b.moments[2:] if m['id'] != alt), None)   # a fourth Short for the +6-week slot (owner, 6.12.2026)
+    if alt2 and alt2 != top:
+        g = b.f(alt2)
+        h5 = f'{day(g["date"])}. {b.club} and {b.opp(alt2)}. Who was there?'
+        t5 = (f'{h5} ' + {'win': f'It finished {b.score(alt2)} to {b.club}.', 'loss': f'It finished {b.score(alt2)} to {b.opp(alt2)}.',
+                          'draw': f'It finished {b.score(alt2)}.'}[g['outcome']] + ' The night is in the full film on the channel.')
+        out.append({'hook': h5, 'idea': 'one more night', 'narration': t5, 'claim_ids': [alt2], 'hook_law': 'know-it-all'})
     if len(out) < 2:
         h4 = f'{b.club}, {b.season}. Do you know how it ended?'
         out.append({'hook': h4, 'idea': 'the question', 'narration': f'{h4} {spoken(f.get("competition"))}, {b.opp(top)}, {day(f["date"])}. '
                                                                      'The answer is in the full film on the channel.', 'claim_ids': [top], 'hook_law': 'is-this-real'})
-    return out[:3]
+    return out[:4]
 
 
 def thumbnails(pen: Pen) -> list[dict]:

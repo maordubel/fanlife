@@ -188,3 +188,11 @@ numbers became. Newest first. The skill reads this before touching the editor an
   name must be unique: the press engine first reused `press`, the designer's clipping, and overrode it (now `gazette`).
   (4) `immediateRender:false` on a single entrance shows its end state before it starts (the front page's headline was
   visible at frame 0): only a second tween of the same property takes it.
+
+## 6.12.2026 — street voice, our own signature, "derby" = one city
+- Owner: refresh the studio to the ULTRAS pilot's atmosphere (street language, fast, flowing, inviting); be original,
+  not like every YouTube documentary; stop calling a cross-city rivalry a "derby".
+- Changes: `studio/derby.py` (city table + guard on every script line, title, hook and stamp), STREET VOICE and OUR OWN
+  SIGNATURE in the writer brief and the house soul, Kokoro pace 1.06 with shorter gaps, four Shorts per film.
+- Measured: 778 studio tests green; `tests/test_derby.py` covers same-city pairs, cross-city pairs and the rewrites.
+- Next: render a sample film with the new pace and compare changes/minute and words/minute with the ULTRAS Ep.1 cut.

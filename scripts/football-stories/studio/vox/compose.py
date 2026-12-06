@@ -620,7 +620,8 @@ def versus(ed, s, B: Builder) -> Panel:
     P.targets['score_value'] = f"{hs[-1][1]}–{as_[-1][1]}"
     B.circle(score_rect, end + 0.3, 'score')
     if B.cin.get('derby'):
-        B.stamp('DERBY', 520 if lt == ink.accent else 1400, 200, 1.5, rot=8, size=80)
+        from ..derby import word as derby_word   # "DERBY" only for a same-city match (owner, 6.12.2026)
+        B.stamp(derby_word(f.get('club') or ed.ledger.get('club_name'), f.get('opponent'), 'stamp'), 520 if lt == ink.accent else 1400, 200, 1.5, rot=8, size=80)
     sw = shout_word(ed, f, s['n'])
     if sw and P.targets['score_value'] == f"{f['score_home']}–{f['score_away']}":
         B.stamp(sw[0], 1460, 790, end + 0.2, size=84, tone=sw[1])

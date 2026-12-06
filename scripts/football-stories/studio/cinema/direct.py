@@ -380,12 +380,12 @@ class Flash:
 class DerbyBands:
     """A derby splits the frame: the club's colour field on one edge, ink on the other, and the word."""
 
-    def __init__(self, ink: gfx.Inks):
+    def __init__(self, ink: gfx.Inks, word: str = 'DERBY'):
         self.l = Image.new('RGBA', (90, H), gfx.a(ink.accent, 235))
         self.r = Image.new('RGBA', (90, H), gfx.a(ink.ink, 235))
         ImageDraw.Draw(self.l).line([(86, 0), (86, H)], fill=gfx.a(ink.ink), width=8)
         ImageDraw.Draw(self.r).line([(4, 0), (4, H)], fill=gfx.a(ink.paper), width=8)
-        w = gfx.text('DERBY', 'shout', 56, gfx.a(ink.accent), stroke=3, stroke_fill=gfx.a(ink.ink)).rotate(90, expand=True)
+        w = gfx.text(word, 'shout', 56, gfx.a(ink.accent), stroke=3, stroke_fill=gfx.a(ink.ink)).rotate(90, expand=True)
         self.word = w
 
     def __call__(self, t: float):
@@ -448,7 +448,9 @@ def dress(ed, shot, s: dict) -> None:
     rest = [o for o in ovs if not isinstance(o, Captions)]
     glass = []
     if cin.get('derby') and kind in ('score', 'matchday', 'ticket', 'illustration'):
-        glass.append(DerbyBands(ink))
+        from ..derby import word as derby_word   # "DERBY" only for a same-city match (owner, 6.12.2026)
+        fx = (ed.by.get(s['visual'].get('claim') or '') or {}).get('fact') or {}
+        glass.append(DerbyBands(ink, derby_word(fx.get('club') or ed.ledger.get('club_name'), fx.get('opponent'), 'stamp')))
     if kind == 'score':
         f = (ed.by.get(s['visual'].get('claim') or '') or {}).get('fact') or {}
         if f.get('outcome') == 'win':

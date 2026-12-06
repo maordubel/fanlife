@@ -339,6 +339,7 @@ def run(job_dir: Path, brief: dict, palette: Palette, progress=None, script_file
         log(f'Script: "{sc.selected_title(s)}" · {sum(len(b["narration"].split()) for *_, b in sc.all_beats(s))} words')
     s = read_json(sp_)
     sc.ensure_football_accuracy(s, ledger)
+    write_json(sp_, s)   # the derby check may have rewritten a line: every later stage reads the corrected script
     archive = commons.discover(brief, ledger, s, commons_cache, log)
     write_json(job_dir / 'commons-search.json', archive)
     if brief.get('stop_after') == 'script':
