@@ -1041,7 +1041,7 @@
 .lgSprayBtns .lgBtn[data-primary='true'] { background: var(--lg-accent); color: var(--lg-on-accent); border-color: transparent; }
 @keyframes lgSprayLow { 50% { opacity: .4; } }
 /* the acts (ActCard): the same card as the wall, the scene a little squarer on a phone */
-.lgAct { z-index: 40; background: var(--lg-navy); }
+.lgScreen.lgAct, .lgScreen.lgAct[data-solid='true'] { z-index: 80; background: var(--lg-navy); }
 .lgActScene { inline-size: 100%; aspect-ratio: 4 / 3; border-radius: 6px; touch-action: none; box-shadow: 0 18px 30px -18px color-mix(in srgb, var(--life-scene-black) 90%, transparent); }
 .lgSprayBtns .lgBtn:disabled { opacity: .45; }
 @media (min-width: 900px) {
