@@ -107,6 +107,32 @@ export const SCRIPT_WORDS: Record<string, string> = {
   'story.m.f11-last.offer.owed': '“We missed it. And you already owe me one. It’s just us and the bench.”',
 
   'story.play.f04-round.go.clean': 'His pace, step for step, all the way up.', 'story.play.f04-round.go.part': 'A step behind him most of the way. His hand came back for you.',
+
+  /* the acts (lib/life/hood/acts): one goal, how to do it, a hint from inside the scene, the tap way */
+  'story.act.done': 'Done', 'story.act.carry-on': 'Carry on', 'story.act.leave': 'That’ll do',
+  'story.act.radio-dial.title': 'The radio', 'story.act.radio-dial.goal': 'Find the station and hold it', 'story.act.radio-dial.how': 'Drag the dial along the bottom. Drag up above it to lift the aerial.',
+  'story.act.radio-dial.hint': '“Slowly. Where the snow thins, stop, and lift the aerial.”', 'story.act.radio-dial.hint.mum': '“I’ve got the cable. Now the dial, gently.”', 'story.act.radio-dial.tap': 'Turn a notch', 'story.act.radio-dial.meter': 'Signal', 'story.act.radio-dial.scene': 'A kitchen radio with an aerial and a dial',
+  'story.act.first-touch.title': 'The yard', 'story.act.first-touch.goal.pass': 'Find his run', 'story.act.first-touch.goal.shoot': 'Between the jackets', 'story.act.first-touch.how': 'Flick up from the ball. Faster flick, harder ball.',
+  'story.act.first-touch.hint.pass': '“Not where he is. Where he’s going.”', 'story.act.first-touch.hint.shoot': '“He looks one way first. Go the other.”', 'story.act.first-touch.tap': 'Kick it there', 'story.act.first-touch.meter': 'Goes', 'story.act.first-touch.scene': 'A concrete yard, two jackets for posts',
+  'story.act.drawer-pull.title': 'The drawer', 'story.act.drawer-pull.goal': 'Pull on two', 'story.act.drawer-pull.how': 'Drag down toward you when the light pulses.',
+  'story.act.drawer-pull.hint': '“On two. Not one, not three. Two.”', 'story.act.drawer-pull.tap': 'Pull', 'story.act.drawer-pull.meter': 'Giving', 'story.act.drawer-pull.scene': 'A stuck kitchen drawer',
+  'story.act.coin-count.title': 'The window', 'story.act.coin-count.goal': 'Coins in a row against the card', 'story.act.coin-count.how': 'Drag each coin down onto the sill.',
+  'story.act.coin-count.hint': '“All of them on the sill. Then look at what’s missing.”', 'story.act.coin-count.tap': 'Next coin', 'story.act.coin-count.meter': 'Counted', 'story.act.coin-count.scene': 'Coins on a window sill under a price card',
+  'story.act.packet-open.title': 'The packet', 'story.act.packet-open.goal.peel': 'Open it along the seam', 'story.act.packet-open.goal.sort': 'Turn them, sort them', 'story.act.packet-open.how': 'Slide along the dotted seam. Tap a sticker to turn it, drag left for doubles, right for the page.',
+  'story.act.packet-open.hint.peel': '“Slowly. Fast tears it.”', 'story.act.packet-open.hint.sort': '“Doubles left. New ones right.”', 'story.act.packet-open.tap': 'Next', 'story.act.packet-open.meter': 'Opened', 'story.act.packet-open.scene': 'A sealed sticker packet on a bench',
+  'story.act.terrace-echo.title': 'The terrace', 'story.act.terrace-echo.goal.call': 'Listen', 'story.act.terrace-echo.goal.answer': 'Your turn', 'story.act.terrace-echo.goal.rest': 'Again', 'story.act.terrace-echo.how': 'Watch the banner pulse, then tap the same rhythm back in the gap.',
+  'story.act.terrace-echo.hint': '“Count it in your feet. The hands follow.”', 'story.act.terrace-echo.tap': 'Sing along', 'story.act.terrace-echo.meter': 'Rounds', 'story.act.terrace-echo.scene': 'A banner on a concrete terrace',
+  'story.act.last-bus.title': 'The timetable', 'story.act.last-bus.goal': 'The last one still to leave', 'story.act.last-bus.how': 'Run your finger down the times. Let go on the one.',
+  'story.act.last-bus.hint': '“Below the line is still tonight. The bottom one is the last.”', 'story.act.last-bus.tap': 'Next row', 'story.act.last-bus.meter': 'Read', 'story.act.last-bus.scene': 'A bus stop timetable at night',
+  /* what an act leaves, said on the street afterwards */
+  'story.act.drawer.thing.stub': 'a ticket stub', 'story.act.drawer.thing.badge': 'a little enamel badge', 'story.act.drawer.thing.photo': 'a creased photo', 'story.act.drawer.thing.pennant': 'a faded pennant',
+  'story.mem.act.station.clear': 'You held the station yourself. Dad never forgets who found it.', 'story.mem.act.station.with-mum': 'Mum held the cable and you found it. Two hands, one station.', 'story.mem.act.station.hiss': 'It never came clear. You all listened to the hiss and guessed.',
+  'story.mem.act.touch.assist': 'Your pass found his run. He told everyone it was his idea.', 'story.mem.act.touch.score': 'Between the jackets. The good jacket, too.', 'story.mem.act.touch.recovered': 'You lost it, then chased it back. That counted for more.',
+  'story.mem.act.drawer.stub': 'Inside: a ticket stub, soft as cloth.', 'story.mem.act.drawer.badge': 'Inside: a little enamel badge, one corner chipped.', 'story.mem.act.drawer.photo': 'Inside: a creased photo of people shouting.', 'story.mem.act.drawer.pennant': 'Inside: a faded pennant, folded twice.',
+  'story.mem.act.drawer.again': 'You think of the thing in the drawer, the one that was there before you.',
+  'story.mem.act.gap': 'The gap on the sill was a number, and you knew it.', 'story.mem.act.no-gap': 'The coins covered the card exactly. You counted twice to be sure.',
+  'story.mem.act.packet.careful': 'Opened along the seam. The packet is in the album too.', 'story.mem.act.packet.torn': 'Torn open in one go. Half the wrapper is still in your pocket.', 'story.mem.act.packet.torn-later': 'He looked at your torn packet and smiled. He tears his too.',
+  'story.mem.act.echo.in-time': 'You answered the end in time. Somebody behind you nodded.', 'story.mem.act.timetable.read': 'You read the board right first time. That bench taught you timetables.',
   /* MISSED IT and the slips */
   'story.miss.f03-window': 'The crates slid and the glass went.', 'story.miss.f03-window.hint': '“Heavy at the bottom. Walk, don’t run.”',
   'story.miss.f04-round': 'The gates were shut by the time you got there; you heard the end from the street.', 'story.miss.f04-round.hint': '“The yard can wait. The gate can’t.”',

@@ -55,7 +55,7 @@ import {EndCard} from './EndCard'
 import {setGone} from '@/lib/life/hood/gone'
 import {TableCard} from './TableCard'
 import {tableOpenFor, tableView} from '@/lib/life/hood/story/heist'
-import {ahead as aheadOf, nextMissions as offersOf} from '@/lib/life/hood/story/director'
+import {ahead as aheadOf, applyEffects, nextMissions as offersOf} from '@/lib/life/hood/story/director'
 import {radioFlag, radioNow, seasonOnRadio} from '@/lib/life/hood/streetRadio'
 import {STREET_KEEPS, mendedOf, oldManNight, rivalAtTheEnd} from '@/lib/life/hood/streetPeople'
 import {homeUse, roomAt, type HomeUse} from '@/lib/life/hood/places/home'
@@ -94,6 +94,9 @@ import {INDICATOR_MAX, INDICATOR_MS, STAMP_MS, fresh, indicatorsFor, stampFor, t
 import {trackOfMission} from '@/lib/life/hood/story/tracks'
 import {ARRIVAL_FLAG, OPENING_FILM, arrivalDue} from '@/lib/life/hood/arrival'
 import {SprayWall} from './SprayWall'
+import {ActCard} from './ActCard'
+import {actAfterSay, type ActId} from '@/lib/life/hood/story/script'
+import {actEffects, type ActResult} from '@/lib/life/hood/acts/acts'
 import {reactionKey, sprayPalette, type SprayResult} from '@/lib/life/hood/spray'
 import {decalFlag, sprayedFlag, wallDue} from '@/lib/life/hood/story/tracks'
 import {yellowBanned} from '@/lib/brand/yellowBan'
@@ -371,6 +374,8 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
     return slipRef.current === key ? [] : slipOf(club.things?.quiz, yearOf(club.born, st.age), `${club.id}:${key}`)
   }, [club.things, club.born, club.id])
   const openTalk = useCallback((who: PersonId, key: string) => {
+    // a step's line that opens a real act (story/script): the act opens when this talk ends
+    sayRef.current = key.startsWith('story.s.') ? key : null
     // a step's own line is played as written; anything else a person says comes from the story (offers, ways, idle words)
     let script = key.startsWith('story.s.') ? talkScript(who, key, {job: 'active', giver: who, offerKey: ''}) : storyTalk(playRef.current, who)
     // The street knows (streetTalk.ts): before anybody offers him anything he talks about the club, from its own record
@@ -392,6 +397,9 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
     }
     setTalk({script, id: script.start}); go({t: 'talk'})
   }, [go, nights, club.things, club.born, slipToday, dadName])
+  /** the act a step's line opened (ActCard), and the line said last */
+  const [playAct, setAct] = useState<ActId | null>(null)
+  const sayRef = useRef<string | null>(null)
   const openScript = useCallback((script: TalkScript) => { setTalk({script, id: script.start}); go({t: 'talk'}) }, [go])
 
   /** the night under a mission, when the Fitter dated it (an archive row, printed as recorded) */
@@ -747,6 +755,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
 
   const endTalk = useCallback(() => {
     setTalk(null); go({t: 'talkEnd'})
+    { const a = actAfterSay(sayRef.current); sayRef.current = null; if (a && playRef.current.plan && !playRef.current.state.flags[`act:${playRef.current.plan.split('/')[0]}`]) setAct(a) }
     window.setTimeout(persist, 0)
     afterward()
   }, [go, persist, afterward])
@@ -832,6 +841,13 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
     go({t: 'sprayDone'}); cue(r.grade === 'clean' ? 'crowd-claps' : 'objective'); window.setTimeout(persist, 0)
     showBanner('minor', hoodWord(reactionKey(r)))
   }, [go, cue, persist, showBanner, setPlay])
+  /** an act is over: what it left lands on the life (its flags, the grade, a keep when it makes one); the street goes on */
+  const actDone = useCallback((r: ActResult) => {
+    const pl = playRef.current, id = pl.plan?.split('/')[0] ?? null
+    setAct(null)
+    if (id) setPlay({...pl, state: applyEffects(pl.state, actEffects(id, r)).state})
+    cue(r.grade === 'clean' ? 'keep' : 'close'); window.setTimeout(persist, 0)
+  }, [setPlay, cue, persist])
   /** MISSED IT → Try again: the life exactly as it stood before the decision (no film again, no second ticket or keep), and the offer again */
   const missRetry = useCallback(() => {
     const snap = missRef.current, m = snap ? missionById(snap.mission) : null, hint = missFail?.hint ?? null
@@ -1549,6 +1565,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       {screen === 'film' && glass && <Film w={w} still={filmStill} scarf={{p: club.skin.p, s: club.skin.s}} glass={glass} shirt={(k => k ? {src: k.src, season: k.season} : null)(filmRef.current?.id === 'last-shot' ? nowKit : shirt)} crest={club.things?.crest ?? null} night={filmNight} goal={filmGoal} title={filmTitle?.title ?? null} bill={filmTitle?.bill ?? null} onSkip={endFilm} />}
       {screen === 'cupboard' && <Cupboard w={w} c={cup} crest={club.things?.crest ?? null} art={id => workerProp(`keep:${id}`)} links={{album: '/album', kits: `${clubHref}/kit-archive`, archive: `${clubHref}/history`}} onBuy={onBuy} onFilm={id => playFilm(id, null)} onClose={() => { setAtKiosk(false); go({t: 'back'}) }} onTab={to => { setAtKiosk(false); go({t: 'open', to}) }} ward={ward} kiosk={atKiosk ? kioskWindow(club.things, wardState, play.state.money, play.state.week) : null} onWear={y => wardDo(st => chooseShirt(club.things, st, y))} onLucky={y => wardDo(st => setLucky(club.things, st, y))} onRetire={y => wardDo(st => retireShirt(club.things, st, y))} onAgain={y => wardDo(st => wearAgain(st, y))} />}
       <Indicators w={w} items={inds} stamp={stamp} name={who => namesRef.current[who as PersonId] ?? hoodWord(`hood.who.${who}`)} />
+      {playAct && screen === 'playing' && <ActCard w={w} act={playAct} seed={(club.id.length * 7919 + play.state.week * 31 + play.state.age) >>> 0} mode={play.plan?.endsWith('/shoot') ? 'shoot' : 'pass'} cue={cue} onDone={actDone} />}
       {screen === 'spray' && <SprayWall w={w} palette={sprayPal} cue={cue} onDone={sprayDone} />}
       {screen === 'missed' && missFail && <MissedCard w={w} fail={missFail} onRetry={missRetry} onCarry={missCarry} />}
       {screen === 'slip' && slipFrozen.current.length > 0 && <Slip w={w} slip={slipFrozen.current} triviaHref={`${clubHref}/play`} onPaid={onSlipPaid} onClose={() => go({t: 'back'})} />}
