@@ -1,0 +1,43 @@
+/**
+ * LIFE · the hood — a club track's stations as the hood's missions (pure; `tracks/types.ts`).
+ *
+ * A station becomes a side mission of the life, open only on its own club's track (`trackFlag`), at the age the track's
+ * birth year gives him in that station's year, after the station before it (a track is lived in order). Every way ends
+ * on the giver's last line; the complication's answer is remembered (`track:<id>`), the Box keeps what the book says
+ * stays, and the giver is a little closer for it.
+ */
+import {STAGES, type Approach, type Mission, type StageId} from '../types'
+import type {Challenge} from '../challenge/table'
+import type {Station, Track} from './types'
+
+export const trackFlag = (club: string): string => `track:${club}`
+export const stationId = (t: Pick<Track, 'key'>, s: Pick<Station, 'n'>): string => `${t.key}-${s.n}`
+/** how old he is in a station: from the track's birth year, never younger than the life's first age */
+export const stationAge = (t: Pick<Track, 'born'>, s: Pick<Station, 'year'>): number => Math.max(STAGES[0]!.ages[0], s.year - t.born)
+const stageAt = (age: number): StageId => (STAGES.find(x => age >= x.ages[0] && age <= x.ages[1]) ?? STAGES[STAGES.length - 1]!).id
+
+export function trackMissions(t: Track): Mission[] {
+  return t.stations.map((s, i): Mission => {
+    const id = stationId(t, s), prev = i > 0 ? stationId(t, t.stations[i - 1]!) : null, who = s.giver[1], age = stationAge(t, s)
+    const approaches: Approach[] = s.ways.map(w => ({id: w.id, ...(w.needs ? {needs: w.needs} : {}), effects: [...(w.fx ?? []), {flag: `track:${id}:way`, v: w.id}],
+      // a talk written with no line says the station's own line for that way
+      steps: w.steps.map(st => st.do === 'talk' && !st.say ? {...st, say: `story.s.${id}.${w.id}`} : st)}))
+    return {
+      id, kind: 'side', stage: stageAt(age), age, giver: who, place: s.place, day: s.day,
+      needs: {has: [trackFlag(t.club), ...(prev ? [`story:done:${prev}`] : [])]},
+      approaches,
+      complication: {choices: s.choices.map(c => ({id: c, effects: [{flag: `track:${id}`, v: c}]}))},
+      converge: {do: 'talk', who, say: `story.s.${id}.end`},
+      aftermath: [...(s.keep ? [{keep: s.keep}] : []), ...(s.flags ?? []).map(f => ({flag: f})), {bond: who, n: 1}, {flag: `track:${id}:where`, v: s.where}],
+      template: null, episode: null,
+      fail: s.fail === 'none' ? {kind: 'none', words: ''} : {kind: s.fail, words: `story.miss.${id}`, hint: `story.miss.${id}.hint`},
+    }
+  })
+}
+
+/** the ways that play as a challenge, by `mission/way` (merged into `challenge/table.ts`) */
+export function trackChallenges(t: Track): Record<string, Challenge> {
+  const out: Record<string, Challenge> = {}
+  for (const s of t.stations) for (const w of s.ways) if (w.challenge) out[`${stationId(t, s)}/${w.id}`] = w.challenge
+  return out
+}

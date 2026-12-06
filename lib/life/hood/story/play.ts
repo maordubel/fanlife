@@ -25,6 +25,7 @@ import {layFinds} from './challenge/run'
 import {remembered} from './remember'
 import {heistAhead, heistBeat, heistOf, isMonday, NEEDS, tableOpenFor, tableWho, streetAfter, tableFlag, wordFlag} from './heist'
 import type {Mission, Offer, StoryEvent, StoryState} from './types'
+import {trackOfMission, withTrack} from './tracks'
 
 export const planKey = (mission: string, approach: string): string => `${mission}/${approach}`
 
@@ -329,15 +330,23 @@ export const storyOver = (play: StoryPlay): boolean => isFinished(play.state)
  * The QA stand only: the director walked on, without the street, until `missionId` is offered (first open way, first
  * answer each time). It never runs in the game; it lets a test or a screenshot start at a later chapter.
  */
+/** a new life, on its club's track when the club has one; the QA stand may start it at a later mission */
+export function startAt(club: string | null | undefined, missionId?: string | null): StoryState {
+  const s0 = withTrack(newLife(), club)
+  return missionId && missionById(missionId) ? fastForward(s0, missionId) : s0
+}
+
 export function fastForward(state: StoryState, missionId: string, cap = 200): StoryState {
   let s = state
   // a big night's prep or Monday: the word is heard and the table sat at as soon as its night is ahead
-  const night = missionById(missionId)?.prep ?? null
+  const night = missionById(missionId)?.prep ?? null, track = trackOfMission(missionId)
   for (let i = 0; i < cap && !nextMissions(s).some(o => o.mission.id === missionId) && !isFinished(s); i++) {
     if (night && heistAhead(s, ahead(s))?.night === night && !s.flags[tableFlag(night)]) { s = {...s, flags: {...s.flags, [wordFlag(night)]: true, [tableFlag(night)]: true}}; continue }
     const offers = nextMissions(s), main = offers.find(o => o.why === 'main')
-    if (!main && waits(s) > 0) { s = endDay(s).state; continue }
-    const o = main ?? offers[0]!
+    // a club track's station: the stations before it on the same track are lived first, as they come
+    const pre = track ? offers.find(o => o.mission.id !== missionId && trackOfMission(o.mission.id) === track) : undefined
+    if (!pre && !main && waits(s) > 0) { s = endDay(s).state; continue }
+    const o = pre ?? main ?? offers[0]!
     s = resolve(acceptMission(s, o.mission.id, o.approaches[0]!.id)).state
   }
   return s
