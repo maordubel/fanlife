@@ -1383,6 +1383,19 @@
 ],
 "id": "beat:job-11485d34-d377-4574-8e89-fea2ac68b8e6/2000223050-c7ebcb29bebf081d"
 },
+"16106f96d7ee1e68": {
+"caption": "Portrait of a male football player with dark hair and a beard wearing a red and white collar.",
+"people": 1,
+"faces": true,
+"action": "posing for portrait",
+"place": "studio",
+"era": "2000s",
+"mood": "calm",
+"avoid": [
+"prison bars: never for a transfer or a signing"
+],
+"id": "beat:job-d9484876-f9de-4be6-85c0-dce302abd1f7/654416547-10163839344124373-5217278976293913295-n-1340e50b868f7937"
+},
 "1617f762a3d8d128": {
 "caption": "A diorama art piece depicting a football match at night with red flares lit in the stands behind the goal.",
 "people": 8,
@@ -2629,6 +2642,19 @@
 ],
 "id": "lib:sup-rain-kr"
 },
+"2a508e4833cab264": {
+"caption": "An empty indoor arena with tiered seating surrounding a basketball court.",
+"people": 0,
+"faces": false,
+"action": "empty arena ready for event",
+"place": "stadium",
+"mood": "calm",
+"avoid": [
+"crowded basketball game",
+"concert crowd"
+],
+"id": "beat:job-d9484876-f9de-4be6-85c0-dce302abd1f7/menoraseats-3a5a8ea5a26f8259"
+},
 "2a532949ac76a6be": {
 "caption": "A collage shows a fallen pitch invader on the turf while security and players look on.",
 "people": 9,
@@ -3405,6 +3431,20 @@
 ],
 "id": "beat:job-10b046ba-e799-4336-a23e-f46760b1a7e9/7861698-8d338511e71c0930"
 },
+"357ccc5e6ea1ddeb": {
+"caption": "Portrait of a male football player wearing a red and white kit against a red graphic backdrop.",
+"people": 1,
+"faces": true,
+"action": "posing for portrait",
+"place": "studio",
+"era": "2000s",
+"mood": "defiance",
+"text": "DIADORA",
+"avoid": [
+"prison bars: never for a transfer or a signing"
+],
+"id": "beat:job-d9484876-f9de-4be6-85c0-dce302abd1f7/653454576-10163839342734373-8840224092222008624-n-31c6006c9a93f4cd"
+},
 "359a0deeb037982a": {
 "caption": "A shield-shaped football club crest depicting a castle, a football, and two smaller heraldic shields.",
 "people": 0,
@@ -3843,6 +3883,19 @@
 "pre-match handshake"
 ],
 "id": "beat:job-a25fd4eb-d15e-41e0-b409-2a26eb77c3ac/images-2-fa56334b2d0a42ba"
+},
+"3d9ac607669ab020": {
+"caption": "An empty football stadium at dusk with floodlights illuminated over the green pitch and blue and red seating tiers.",
+"people": 0,
+"faces": false,
+"action": "stadium before match",
+"place": "stadium",
+"mood": "calm",
+"avoid": [
+"packed stadium cheering",
+"goal celebration"
+],
+"id": "beat:job-d9484876-f9de-4be6-85c0-dce302abd1f7/lyon2010-3a12088d2060eaa9"
 },
 "3de613e84ef6c342": {
 "caption": "A black and white photograph captures a large crowd of spectators in a stadium stand during a night match.",
@@ -4335,6 +4388,19 @@
 ],
 "id": "cut:common/close-ball-under-arm-c-n"
 },
+"465ec1912ed8146f": {
+"caption": "A modern coach bus stands at a wet, empty bus station at dusk.",
+"people": 0,
+"faces": false,
+"place": "street",
+"era": "2020s",
+"mood": "tension",
+"avoid": [
+"matchday arrival",
+"team bus in motion"
+],
+"id": "beat:job-d9484876-f9de-4be6-85c0-dce302abd1f7/busstation20-4a0fc427b835d0bb"
+},
 "4731f89f5aea8750": {
 "caption": "Two people stand in front of a wooden ticket booth window with bars.",
 "people": 2,
@@ -4537,6 +4603,21 @@
 "referee blowing whistle"
 ],
 "id": "prop:coach"
+},
+"4a6a794ceef1c024": {
+"caption": "An exterior view of a modern sports arena building at night with lit entrance doors and a wet paved square.",
+"people": 0,
+"faces": false,
+"action": "night arena facade",
+"place": "stadium",
+"mood": "calm",
+"text": "АРЕНА БОТЕВГРАД",
+"avoid": [
+"fans entering stadium",
+"matchday chaos",
+"post-match riots"
+],
+"id": "beat:job-d9484876-f9de-4be6-85c0-dce302abd1f7/botevgradout2026-43ee3840ad28a572"
 },
 "4aefa0ae4dbad73b": {
 "caption": "An illustration of a player taking a shot on goal in front of a packed stadium.",
@@ -4834,6 +4915,20 @@
 ],
 "id": "beat:job-30727860-3e8b-4f77-879d-026a7cb8ac8d/04-facing-off-source-76108a694b4239de"
 },
+"4e0dbf9ca8025b5a": {
+"caption": "An empty football stadium at dusk with red seating tiers and green pitch illuminated by floodlights.",
+"people": 0,
+"faces": false,
+"action": "stadium overview",
+"place": "stadium",
+"mood": "calm",
+"avoid": [
+"packed crowd scenes",
+"goal celebrations",
+"player interviews"
+],
+"id": "beat:job-d9484876-f9de-4be6-85c0-dce302abd1f7/benfica2010-29ce3946b019918d"
+},
 "4e2c7492da7a73b8": {
 "caption": "A vintage membership card featuring an illustration of fans watching a football match above three blank lines for writing.",
 "people": 6,
@@ -4861,6 +4956,19 @@
 "a protest march"
 ],
 "id": "lib:ppl-family-four-fl1-kr"
+},
+"4e470394f4bfd075": {
+"caption": "Portrait of a male football player with short dark hair wearing a red shirt with white trim.",
+"people": 1,
+"faces": true,
+"action": "posing for portrait",
+"place": "studio",
+"era": "2000s",
+"mood": "calm",
+"avoid": [
+"prison bars: never for a transfer or a signing"
+],
+"id": "beat:job-d9484876-f9de-4be6-85c0-dce302abd1f7/654788325-10163839343409373-6561140603101694989-n-8883b51c71ebb0a9"
 },
 "4e4aacc3e7764781": {
 "caption": "A football player in a vintage white kit walks from side view.",
@@ -6645,6 +6753,19 @@
 ],
 "id": "beat:job-79bbd741-811c-49a5-9ddb-d5de2abd88e9/1097-third-c395e15a8f329fe4"
 },
+"6d2f6989d0bec202": {
+"caption": "A collection of red and black fan sticker designs featuring cityscapes, waves, a football, a hand, a megaphone, and a scarf.",
+"people": 0,
+"faces": false,
+"action": "displaying graphic illustrations",
+"place": "abstract",
+"mood": "defiance",
+"avoid": [
+"actual football match",
+"real stadium riot"
+],
+"id": "beat:job-d9484876-f9de-4be6-85c0-dce302abd1f7/hapoel-tel-aviv-fan-life-stickers-137db1d4321c144f"
+},
 "6e17538f90688570": {
 "caption": "A blue and white sports logo featuring a profile of a Native American chief in a headdress.",
 "people": 1,
@@ -6843,6 +6964,20 @@
 "live match action"
 ],
 "id": "beat:job-92160ae2-eda7-4b60-bac8-46d538d8e5f7/panathinaikos-fc-2009-10-third-kit-55631-1e4d850f80d9a613"
+},
+"6feaf673f8e89cf3": {
+"caption": "Headshot portrait of a male football player with short dark hair and slight stubble.",
+"people": 1,
+"faces": true,
+"action": "posing for portrait",
+"place": "studio",
+"era": "2020s",
+"mood": "calm",
+"avoid": [
+"match action",
+"team photo"
+],
+"id": "beat:job-d9484876-f9de-4be6-85c0-dce302abd1f7/89069459-69818355beeddaab"
 },
 "6ff70b4735a5948b": {
 "caption": "A green football shirt with a white clover crest laid flat against a white background.",
@@ -8424,6 +8559,21 @@
 ],
 "id": "beat:job-75cea319-6c2c-451a-80f6-47fe135e3daa/10-red-card-source-3dae0435477b1a5e"
 },
+"8c8d89ce44c4584d": {
+"caption": "A large squad of football players in red and white kits poses for a vintage-styled team portrait.",
+"people": 27,
+"faces": true,
+"action": "team posing",
+"place": "studio",
+"era": "2010s",
+"mood": "calm",
+"text": "הפועל תל אביב",
+"avoid": [
+"modern match action",
+"individual player profile"
+],
+"id": "beat:job-d9484876-f9de-4be6-85c0-dce302abd1f7/656865590-10163839342704373-7606193270081711898-n-33093bb32fa6b7a1"
+},
 "8ca004e18dfcb364": {
 "caption": "A packed stadium terrace filled with cheering fans holding up red scarves.",
 "people": 50,
@@ -8865,6 +9015,20 @@
 ],
 "id": "beat:common/dugout-substitutes"
 },
+"93f874007806562c": {
+"caption": "A male football player in a red and white kit kicks a football on the pitch.",
+"people": 1,
+"faces": true,
+"action": "kicking a ball",
+"place": "pitch",
+"era": "2000s",
+"mood": "tension",
+"text": "כטר",
+"avoid": [
+"prison bars: never for a transfer or a signing"
+],
+"id": "beat:job-d9484876-f9de-4be6-85c0-dce302abd1f7/656533101-10163839342529373-5441980228286095209-n-72dd82f7e3e0a000"
+},
 "943960f9bb07c89d": {
 "caption": "An aerial papercut illustration shows a stadium nestled inside an industrial city skyline at dawn.",
 "people": 5,
@@ -9281,6 +9445,20 @@
 ],
 "id": "beat:job-9517c5fd-0953-47a3-99a0-20b6cec787f2/1952-c65cb61305f0439e"
 },
+"9be34ff9761b0959": {
+"caption": "Headshot portrait of a male football player with short dark hair and facial hair.",
+"people": 1,
+"faces": true,
+"action": "posing for portrait",
+"place": "studio",
+"era": "2020s",
+"mood": "calm",
+"avoid": [
+"match action",
+"team photo"
+],
+"id": "beat:job-d9484876-f9de-4be6-85c0-dce302abd1f7/83328809-a8eb57ef446fc3fb"
+},
 "9c3678fdfcb6d4f0": {
 "caption": "Disassembled paper doll parts of an older man with a flat cap and red scarf.",
 "people": 0,
@@ -9606,6 +9784,21 @@
 ],
 "id": "lib:sup-walk-kr"
 },
+"a406db19202d331b": {
+"caption": "A digital user interface dashboard displays football club assets, player cards, and kit designs.",
+"people": 1,
+"faces": true,
+"action": "ui dashboard display",
+"place": "abstract",
+"era": "2020s",
+"mood": "calm",
+"text": "THE WORKER",
+"avoid": [
+"real match action",
+"live stadium broadcast"
+],
+"id": "beat:job-d9484876-f9de-4be6-85c0-dce302abd1f7/chatgpt-image-sep-19-2026-12-01-11-pm-ef6e67eb96c8434a"
+},
 "a41925c4da21db53": {
 "caption": "An elevated view of an old football ground filled with spectators waving red flags.",
 "people": 45,
@@ -9619,6 +9812,21 @@
 "empty stadium during pandemic"
 ],
 "id": "beat:common/old-ground-wide-kr"
+},
+"a4297469e48ee66d": {
+"caption": "An empty indoor arena featuring rows of green seats, a polished floor court, and basketball hoops.",
+"people": 0,
+"faces": false,
+"action": "arena interior view",
+"place": "room",
+"mood": "calm",
+"text": "БОТЕВГРАД",
+"avoid": [
+"basketball match",
+"crowded supporters",
+"players on court"
+],
+"id": "beat:job-d9484876-f9de-4be6-85c0-dce302abd1f7/botevgradseats2026-79833fe59fa5fe9d"
 },
 "a434a7e938450322": {
 "caption": "A light blue goalkeeper jersey hangs on a hanger against a textured wall.",
@@ -9978,6 +10186,20 @@
 "Clyde"
 ],
 "id": "lib:city-glasgow-fl1-kr"
+},
+"a8fd3c9ae5593499": {
+"caption": "A small vintage corner shop interior with wooden shelves, drinks fridge, and counter register.",
+"people": 0,
+"faces": false,
+"action": "empty shop interior",
+"place": "room",
+"era": "1990s",
+"mood": "calm",
+"avoid": [
+"supermarket aisle",
+"full shopping mall"
+],
+"id": "beat:job-d9484876-f9de-4be6-85c0-dce302abd1f7/kiosk20-b9c6a574f4355e6a"
 },
 "a8fe84c7d15bedbf": {
 "caption": "An illustrated crowd of fans seen from behind, holding red scarves up in the air.",
@@ -11091,6 +11313,20 @@
 ],
 "id": "beat:job-9de426c8-c257-4800-8f90-124a1785b7b2/atalanta-bc-baa340a0913934d7"
 },
+"b77eca65db6d6154": {
+"caption": "A headshot portrait of a man with dark hair, a beard, and a slight mustache against a plain background.",
+"people": 1,
+"faces": true,
+"action": "posing for portrait",
+"place": "studio",
+"mood": "calm",
+"avoid": [
+"crowd celebration",
+"match action",
+"coach speaking"
+],
+"id": "beat:job-d9484876-f9de-4be6-85c0-dce302abd1f7/95076410-b4e35bf62914ac46"
+},
 "b7831300ac0775a9": {
 "caption": "A collage featuring a vintage ticket for Maccabi Tel Aviv FC versus Olympiacos FC layered over newspapers and a team flag.",
 "people": 0,
@@ -11324,6 +11560,20 @@
 ],
 "id": "lib:thumb-classified-heart"
 },
+"bb248ad3d61c8fe4": {
+"caption": "Headshot portrait of a male football player with dark hair and no facial hair.",
+"people": 1,
+"faces": true,
+"action": "posing for portrait",
+"place": "studio",
+"era": "2020s",
+"mood": "calm",
+"avoid": [
+"match action",
+"team photo"
+],
+"id": "beat:job-d9484876-f9de-4be6-85c0-dce302abd1f7/87039436-0d5760acc01e4c11"
+},
 "bb27e8522a4d1d3e": {
 "caption": "A blurred abstract dark image with faint light reflections suggesting a wet street.",
 "people": 0,
@@ -11441,6 +11691,20 @@
 "actual team crest"
 ],
 "id": "beat:job-9517c5fd-0953-47a3-99a0-20b6cec787f2/62043341-5a72d7f9a3d49e67"
+},
+"bd2a52971407c9db": {
+"caption": "Headshot portrait of a male football player with a closely cropped haircut and a trimmed beard.",
+"people": 1,
+"faces": true,
+"action": "posing for portrait",
+"place": "studio",
+"era": "2020s",
+"mood": "calm",
+"avoid": [
+"match action",
+"team photo"
+],
+"id": "beat:job-d9484876-f9de-4be6-85c0-dce302abd1f7/95039354-2d46e511aa7e96bf"
 },
 "bd9fb9547a035d55": {
 "caption": "An illustrated football player in a red shirt and black socks jumps to head a football.",
@@ -11696,6 +11960,20 @@
 "avoid": "construction site: never for a finished stadium",
 "id": "beat:commons-job-d8e6ee90-a47c-49dc-8442-905b6d9ebb76/137120300"
 },
+"c19f28004e76e15d": {
+"caption": "Interior view of a convenience store counter displaying shelves of beverages and tobacco products.",
+"people": 0,
+"faces": false,
+"action": "empty shop interior",
+"place": "room",
+"era": "1990s",
+"mood": "calm",
+"avoid": [
+"busy shop assistant",
+"supermarket checkout"
+],
+"id": "beat:job-d9484876-f9de-4be6-85c0-dce302abd1f7/kiosk10-05f5fb513adf906b"
+},
 "c1dc16322591740e": {
 "caption": "Red double-decker buses and a large crowd approach a football stadium featuring tall floodlight pylons.",
 "people": 100,
@@ -11709,6 +11987,21 @@
 "rural setting"
 ],
 "id": "lib:ground-1960s-ext-fl1-kr"
+},
+"c1f25abd537fd39a": {
+"caption": "A street view of two commercial store fronts with outdoor seating tables and awnings under daylight.",
+"people": 0,
+"faces": false,
+"action": "empty street view",
+"place": "street",
+"mood": "calm",
+"text": "סלולר",
+"avoid": [
+"matchday congestion",
+"football riots",
+"crowded stadium concourse"
+],
+"id": "beat:job-d9484876-f9de-4be6-85c0-dce302abd1f7/allenby20-4ae772442e971bc9"
 },
 "c209216581c47630": {
 "caption": "A large crowd of fans wearing red scarves stand inside an airport terminal watching an airplane outside.",
@@ -12163,6 +12456,21 @@
 ],
 "id": "cut:common/fig-referee-card-n"
 },
+"cad5a95301ad183f": {
+"caption": "Interior view of an old corner shop or kiosk with shelves stocked with drinks, cigarettes, and snacks.",
+"people": 0,
+"faces": false,
+"action": "empty shop interior",
+"place": "room",
+"era": "1990s",
+"mood": "calm",
+"text": "KitKat",
+"avoid": [
+"modern supermarket",
+"crowded store"
+],
+"id": "beat:job-d9484876-f9de-4be6-85c0-dce302abd1f7/kiosk00-5f876bdd0af1e843"
+},
 "cb4e32cf829c5511": {
 "caption": "A man in a flat cap and a child walk hand-in-hand toward a glowing stadium floodlight.",
 "people": 2,
@@ -12176,6 +12484,20 @@
 "post-match"
 ],
 "id": "lib:sup-child-hand-fl2-kr"
+},
+"cb67c871aeaf3f8d": {
+"caption": "A male goalkeeper wearing a grey and black kit with number 1 stands on a pitch pointing away.",
+"people": 1,
+"faces": true,
+"action": "pointing instructions",
+"place": "pitch",
+"era": "2000s",
+"mood": "tension",
+"text": "1",
+"avoid": [
+"prison bars: never for a transfer or a signing"
+],
+"id": "beat:job-d9484876-f9de-4be6-85c0-dce302abd1f7/654361342-10163839344669373-9163581863543893200-n-e5f1d33be80360f3"
 },
 "cbd4e968491719f0": {
 "caption": "A vintage-style comic illustration shows a football player leaping to head the ball in a crowded penalty box under a bright sun.",
@@ -12386,6 +12708,20 @@
 "stadium view"
 ],
 "id": "beat:job-9517c5fd-0953-47a3-99a0-20b6cec787f2/arthina-reference-wine-and-art-poster-2023-cc11ba17ba630307"
+},
+"cef45e3885973aec": {
+"caption": "A collection of red and black vector graphic illustrations featuring a football, wave patterns, stadium stairs, a hand gesture, and a megaphone.",
+"people": 0,
+"faces": false,
+"action": "graphic icons arrangement",
+"place": "abstract",
+"mood": "defiance",
+"avoid": [
+"actual match footage",
+"real stadium photography",
+"historical player portraits"
+],
+"id": "beat:job-d9484876-f9de-4be6-85c0-dce302abd1f7/a8-stickers-hapoel-tel-aviv-original-c929d38175ed419f"
 },
 "cefc3a60d8436308": {
 "caption": "An illustrated crowd of supporters viewed from behind under a canopy of black umbrellas.",
@@ -12789,6 +13125,21 @@
 "mood": "joy",
 "avoid": "match action: never for game footage",
 "id": "beat:job-d9484876-f9de-4be6-85c0-dce302abd1f7/42017652-268b4f36190f16ba"
+},
+"d5fca29d203ed9b0": {
+"caption": "A trivia quiz graphic displays a fan celebrating with a raised fist alongside score results.",
+"people": 1,
+"faces": true,
+"action": "celebrating",
+"place": "abstract",
+"era": "1970s",
+"mood": "joy",
+"text": "THINK YOU KNOW YOUR CLUB?",
+"avoid": [
+"live video footage",
+"actual match highlights"
+],
+"id": "beat:job-d9484876-f9de-4be6-85c0-dce302abd1f7/hapoel-tel-aviv-8ba1b880f0d1cba6"
 },
 "d67cf5bddb0e96fb": {
 "caption": "A young fan with painted cheeks jumps in the air with fists raised in celebration.",
@@ -14086,6 +14437,20 @@
 ],
 "id": "cut:common/crowd-row-umbrellas-n"
 },
+"e9f4de6567506caf": {
+"caption": "Close portrait of a bald male football player wearing a red and white jersey with a silver chain.",
+"people": 1,
+"faces": true,
+"action": "posing for portrait",
+"place": "studio",
+"era": "2000s",
+"mood": "tension",
+"text": "ADORA",
+"avoid": [
+"prison bars: never for a transfer or a signing"
+],
+"id": "beat:job-d9484876-f9de-4be6-85c0-dce302abd1f7/655979782-10163839343729373-6010544129032549753-n-36785aa4c4d08ca8"
+},
 "ea49b5e6abf592e2": {
 "caption": "A shield-shaped club crest with vertical red and white stripes and a green center.",
 "people": 0,
@@ -14147,6 +14512,19 @@
 "era": "2020s",
 "mood": "calm",
 "id": "beat:job-d9484876-f9de-4be6-85c0-dce302abd1f7/42077641-fda08381ebb25111"
+},
+"eb500e7759eaca87": {
+"caption": "Fans stand under a stadium concourse looking out toward a sunny pitch.",
+"people": 25,
+"faces": false,
+"action": "spectators gathering",
+"place": "stadium",
+"mood": "joy",
+"avoid": [
+"empty stadium",
+"night match"
+],
+"id": "beat:job-d9484876-f9de-4be6-85c0-dce302abd1f7/fanlife-hapoel-tel-aviv-background-bloomfield-stad-3ced74ad9f86f810"
 },
 "eb523a807681494a": {
 "caption": "A headshot portrait of a man with dark curly hair and a trimmed beard wearing a light blue and white jersey.",
@@ -14603,6 +14981,20 @@
 ],
 "id": "beat:papercut-library/corner-flag-fluttering-on-pitch-8feb737b"
 },
+"f119a5f3a653e2f7": {
+"caption": "Headshot portrait of a male football player with a beard against a neutral background.",
+"people": 1,
+"faces": true,
+"action": "posing for portrait",
+"place": "studio",
+"era": "2020s",
+"mood": "calm",
+"avoid": [
+"match action",
+"team photo"
+],
+"id": "beat:job-d9484876-f9de-4be6-85c0-dce302abd1f7/7868189-01549af039308f6a"
+},
 "f128b2bbbe3f74a6": {
 "caption": "An illustrated bus carrying supporters drives along a winding country road toward a floodlit stadium at sunset.",
 "people": 0,
@@ -14742,6 +15134,19 @@
 ],
 "id": "beat:job-4e8a30ef-da94-4800-88af-6895c5156986/panathinaikos-fc-2026-27-third-kit-495733-3fed6f0ebc08f9bc"
 },
+"f32da9a8db89aba4": {
+"caption": "A stadium concourse features concrete pillars and a red door marked with the number seven.",
+"people": 0,
+"faces": false,
+"place": "stadium",
+"mood": "calm",
+"text": "7",
+"avoid": [
+"matchday crowds",
+"active turnstiles"
+],
+"id": "beat:job-d9484876-f9de-4be6-85c0-dce302abd1f7/gate7old-6a1125aafce6bc63"
+},
 "f3e835f1127bc394": {
 "caption": "The front page of a 1957 newspaper featuring football match scores and league tables.",
 "people": 3,
@@ -14782,6 +15187,20 @@
 "dramatic final score"
 ],
 "id": "beat:job-79973818-6a71-4152-8b75-ece090c35465/02-scoreboard-1e5e43d68859763c"
+},
+"f497fc50bdfa1bc0": {
+"caption": "A round football club crest featuring a figure with a hammer and sickle emblem.",
+"people": 1,
+"faces": true,
+"place": "abstract",
+"era": "1920s",
+"mood": "defiance",
+"text": "HAPOEL TEL-AVIV F.C.",
+"avoid": [
+"modern logo redesigns",
+"live match photos"
+],
+"id": "beat:job-d9484876-f9de-4be6-85c0-dce302abd1f7/hapoel-tel-aviv-84a66b20a9b9834f"
 },
 "f4c9a33b3310ac72": {
 "caption": "An illustrated row of football supporters hold scarves and raise their arms in the air.",
