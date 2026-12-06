@@ -54,10 +54,11 @@ export function dressSchool(c: SchoolCtx): {lights: THREE.PointLight[]; /** the 
   const brick = '#9a6a52', cap = '#cfc8ba', stone = '#8f8a80', iron = '#2b2f3a', chalk = '#ece8dc', plaster = '#d9cdb6', cream = '#efe8d8'
   for (const x of [L.x0, L.x1 - 0.25]) { bx(brick, {x0: x, x1: x + 0.25, z0: fz, z1: p.gate.z}, 0, y + p.wall); bx(cap, {x0: x - 0.04, x1: x + 0.29, z0: fz, z1: p.gate.z}, y + p.wall, y + p.wall + 0.08) }
   for (const [x0, x1] of [[L.x0, p.gate.x - 2.55], [p.gate.x + 2.55, L.x1]] as const) { bx(brick, {x0, x1, z0: p.gate.z - 0.1, z1: p.gate.z + 0.14}, 0, 0.62); bx(cap, {x0, x1, z0: p.gate.z - 0.13, z1: p.gate.z + 0.17}, 0.62, 0.7) }
-  // the two leaves of the gate, swung in and left open
+  // the two leaves of the gate, swung in and left open (THE WORKER's school gate is a dark green)
+  const gateIron = c.banned('#33463c') ? iron : '#33463c'
   for (const sd of [-1, 1]) { const hx = p.gate.x + sd * 1.85, hz = p.gate.z - 0.12, dx = sd * 0.41, dz = -0.91, len = 1.7, yaw = Math.atan2(-dz, dx)
-    for (let i = 0; i <= 6; i++) { const u = (i / 6) * len; at(iron, hx + dx * u, hz + dz * u, 0.05, 0.05, y, y + 1.85) }
-    for (const yy of [0.12, 1.8]) at(iron, hx + dx * len / 2, hz + dz * len / 2, len, 0.05, y + yy, y + yy + 0.06, yaw) }
+    for (let i = 0; i <= 6; i++) { const u = (i / 6) * len; at(gateIron, hx + dx * u, hz + dz * u, 0.05, 0.05, y, y + 1.85) }
+    for (const yy of [0.12, 1.8]) at(gateIron, hx + dx * len / 2, hz + dz * len / 2, len, 0.05, y + yy, y + yy + 0.06, yaw) }
   // painted on the concrete: a hopscotch by the gate, the centre spot of the game that never stops
   { const hx = Y.x0 + 3.2, hz = Y.z1 - 2.2, s = 0.62, line = (x: number, z: number, w: number, d: number) => at(chalk, x, z, w, d, y + 0.002, y + 0.008)
     for (let i = 0; i < 6; i++) { const z = hz - i * s, two = i === 2 || i === 4; for (const dx of two ? [-s / 2, s / 2] : [0]) { line(hx + dx, z - s / 2, s, 0.04); line(hx + dx, z + s / 2, s, 0.04); line(hx + dx - s / 2, z, 0.04, s); line(hx + dx + s / 2, z, 0.04, s) } }
@@ -76,13 +77,15 @@ export function dressSchool(c: SchoolCtx): {lights: THREE.PointLight[]; /** the 
     if (b.id === 'fountain') { bx(stone, b, y, y + 0.82); bx('#b9b4a6', {x0: b.x0 - 0.05, x1: b.x1 + 0.05, z0: b.z0, z1: b.z1 + 0.05}, y + 0.82, y + 0.9); at('#9aa0a6', (b.x0 + b.x1) / 2, b.z0 + 0.1, 0.04, 0.04, y + 0.9, y + 1.08) }
     if (b.id === 'tree') { const tx = (b.x0 + b.x1) / 2, tz = (b.z0 + b.z1) / 2
       const trunk = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.16, 0.24, 3.2, 7)), keep(std('#5a4636', {roughness: 0.95}))); trunk.position.set(tx, y + 1.6, tz); trunk.castShadow = true; scene.add(trunk)
+      const wash = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.25, 0.27, 1.1, 7)), keep(std('#ece8de', {roughness: 0.95}))); wash.position.set(tx, y + 0.55, tz); scene.add(wash)
       const leaf = keep(std('#4c7a3c', {roughness: 0.95, flatShading: true}))
       for (const [dx, dy, dz, s] of [[0, 3.9, 0, 1.7], [0.9, 3.4, 0.4, 1.1], [-0.8, 3.5, -0.5, 1.2], [0.2, 4.7, -0.3, 1.0]] as const) { const m = new THREE.Mesh(keep(new THREE.IcosahedronGeometry(s, 1)), leaf); m.position.set(tx + dx, y + dy, tz + dz); m.castShadow = true; scene.add(m) }
       for (const [dx, dz, w, d] of [[0, -0.62, 1.4, 0.16], [0, 0.62, 1.4, 0.16], [-0.62, 0, 0.16, 1.4], [0.62, 0, 0.16, 1.4]] as const) at(stone, tx + dx, tz + dz, w, d, y, y + 0.3) }
   }
 
   /* the school: its front across the back of the yard, two storeys */
-  const D = p.door, wallOut = '#cdbfa6', plinth = '#8f8676'
+  // THE WORKER's school (`schoolyard`, `schoolyard20`): white plaster, a flat roof with a thin lip, a stair tower with a slot of glass
+  const D = p.door, wallOut = '#e4dfd3', plinth = '#8f8676'
   // the front, open at the door
   bx(wallOut, {x0: L.x0, x1: D.x - 0.7, z0: fz - T, z1: fz}, y, H); bx(wallOut, {x0: D.x + 0.7, x1: L.x1, z0: fz - T, z1: fz}, y, H); bx(wallOut, {x0: D.x - 0.7, x1: D.x + 0.7, z0: fz - T, z1: fz}, y + 2.25, H)
   bx(plinth, {x0: L.x0, x1: D.x - 0.78, z0: fz, z1: fz + 0.05}, y, y + 0.9); bx(plinth, {x0: D.x + 0.78, x1: L.x1, z0: fz, z1: fz + 0.05}, y, y + 0.9)
@@ -93,7 +96,9 @@ export function dressSchool(c: SchoolCtx): {lights: THREE.PointLight[]; /** the 
   { const b = p.spots.bell; at(iron, b.x, fz + 0.12, 0.05, 0.24, y + 1.95, y + 2.0); at('#7d8288', b.x, fz + 0.22, 0.2, 0.2, y + 1.7, y + 1.93); at(iron, b.x, fz + 0.22, 0.02, 0.02, y + 1.25, y + 1.7) }
   // the other three walls and the roof; the ceiling over the two rooms
   bx(wallOut, {x0: L.x0, x1: L.x0 + T, z0: L.z0, z1: fz}, y, H); bx(wallOut, {x0: L.x1 - T, x1: L.x1, z0: L.z0, z1: fz}, y, H); bx(wallOut, {x0: L.x0, x1: L.x1, z0: L.z0, z1: L.z0 + T}, y, H)
-  bx('#5a4a44', {x0: L.x0 - 0.25, x1: L.x1 + 0.25, z0: L.z0 - 0.25, z1: fz + 0.3}, H, H + 0.22)
+  bx('#cfc9bd', {x0: L.x0 - 0.25, x1: L.x1 + 0.25, z0: L.z0 - 0.25, z1: fz + 0.3}, H, H + 0.22)
+  { const tx0 = L.x0 + 0.35, tx1 = L.x0 + 2.15; bx(wallOut, {x0: tx0, x1: tx1, z0: fz, z1: fz + 0.55}, 0, H + 1.4); bx('#cfc9bd', {x0: tx0 - 0.12, x1: tx1 + 0.12, z0: fz - 0.1, z1: fz + 0.67}, H + 1.4, H + 1.55)
+    bx('#4a5560', {x0: (tx0 + tx1) / 2 - 0.22, x1: (tx0 + tx1) / 2 + 0.22, z0: fz + 0.55, z1: fz + 0.57}, y + 1.0, H + 0.9) }
   into = ceil; bx(cream, {x0: L.x0 + T, x1: L.x1 - T, z0: L.z0 + T, z1: fz - T}, top, top + 0.1); into = boxes
   // the windows of the front: the corridor's below, a row above
   const glass = keep(std('#c4d6e2', {emissive: new THREE.Color('#a9c4d6'), emissiveIntensity: 0.5, roughness: 0.25})), careGlass = keep(std('#c4d6e2', {emissive: new THREE.Color('#a9c4d6'), emissiveIntensity: 0.5, roughness: 0.25}))

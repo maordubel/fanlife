@@ -209,7 +209,7 @@ export function dressFlow(x: FlowCtx): FlowDress {
     x.onFronts?.(fronts.map(fr => ({s: fr.s, zc: fr.zc, W: fr.W, H: fr.H, lift: fr.lift, floors: Math.max(1, Math.round((fr.H - 5.1) / 3.1) + 1)})))
     // the side streets wear the town's pictures too (they were bare blocks): both rows of every crossing, out to the barrier
     sideStreets(own)
-    for (const o of dressFlanks({walls: flankWalls.splice(0), rnd, banned: x.banned, keep})) group.add(o)
+    for (const o of dressFlanks({walls: flankWalls.splice(0), rnd, banned: x.banned, keep, year: x.level.hood?.year ?? null})) group.add(o)
     // a drawn shop or café front over the foot of some buildings (the Flow ground-floor pieces, once drawn)
     if (gf.length) { const pick = fronts.filter(fr => !fr.lift && !loaded[fr.i]!.max && fr.W > 6 && rnd() < 0.35)
       pick.forEach(fr => { const G = gf[Math.floor(rnd() * gf.length)]!, w = 4.6, m = new THREE.Mesh(keep(new THREE.PlaneGeometry(w, w)), G.m); m.rotation.y = -fr.s * Math.PI / 2; m.position.set(fr.s * (walk - 0.04), w / 2, fr.zc + (rnd() - 0.5) * (fr.W - w) * 0.6); group.add(m) }) }

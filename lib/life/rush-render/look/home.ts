@@ -7,6 +7,7 @@
 import * as THREE from 'three'
 import type {VoxelSkin} from '@/lib/life/universal/skin'
 import {doorScarfAt, type HomePlan, type Rect} from '@/lib/life/hood/places/home'
+import {placesLook, type PlacesLook} from '@/lib/life/hood/places/worker'
 
 export type HomeCtx = {
   scene: THREE.Scene; plan: HomePlan; skin: VoxelSkin; lite: boolean
@@ -14,6 +15,7 @@ export type HomeCtx = {
   std: (c: THREE.ColorRepresentation, o?: THREE.MeshStandardMaterialParameters) => THREE.MeshStandardMaterial
   /** registers a material as floor people stand on */ floor: (kind: 'boards' | 'tiles', m: THREE.MeshStandardMaterial) => THREE.MeshStandardMaterial
   banned: (hex: string) => boolean
+  /** the flat by decade and by town, after THE WORKER's rooms (`lib/life/hood/places/worker.ts`) */ look?: PlacesLook
 }
 
 const WOOD: Record<string, string> = {table: '#7a5234', 'kitchen-table': '#8a6a48', sideboard: '#5e3f29', desk: '#7a5a3c', cupboard: '#4f3626', counter: '#b9b2a4', stove: '#d8d4cb', sofa: '#6d5a52', bed: '#c9c2b4'}
@@ -35,13 +37,23 @@ export function dressHome(c: HomeCtx): {lights: THREE.PointLight[]; /** the scar
   const low: {m: THREE.Mesh; y0: number; h: number}[] = [], away: THREE.Object3D[] = []
   const cutWall = (m: THREE.Mesh) => { low.push({m, y0: m.position.y - m.scale.y / 2, h: m.scale.y}); return m }
   const hang = <T extends THREE.Object3D>(m: T) => { away.push(m); return m }
-  const boards = keep(c.floor('boards', std('#8a6444', {roughness: 0.62}))), tiles = keep(c.floor('tiles', std('#c9c5b8', {roughness: 0.4})))
-  for (const id of ['hall', 'living', 'room'] as const) put(boards, R[id], y - 0.06, y)
+  const look = c.look ?? placesLook('', null), era = look.flat.era
+  // the floors THE WORKER's flats stand on (`bedroom`, `living`, `kitchen`): polished terrazzo through the rooms and a
+  // patterned cement tile in the kitchen round the Mediterranean, tiles in the Maghreb, boards in the north
+  const floorTex = (kind: 'terrazzo' | 'cement', rep: number) => { const cv = document.createElement('canvas'); cv.width = cv.height = 256; const g = cv.getContext('2d')!
+    let sd = 11; const r = () => (sd = (sd * 16807) % 2147483647) / 2147483647
+    if (kind === 'terrazzo') { g.fillStyle = '#9d978c'; g.fillRect(0, 0, 256, 256); for (let i = 0; i < 3200; i++) { const v = 80 + Math.floor(r() * 95); g.fillStyle = `rgb(${v},${v - 5},${v - 12})`; g.fillRect(r() * 256, r() * 256, 1 + r() * 2.5, 1 + r() * 2.5) } }
+    else { g.fillStyle = '#c9c5b8'; g.fillRect(0, 0, 256, 256); g.fillStyle = '#9a978e'; for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++) { const cx = i * 64 + 32, cy = j * 64 + 32; g.beginPath(); g.moveTo(cx, cy - 18); g.lineTo(cx + 18, cy); g.lineTo(cx, cy + 18); g.lineTo(cx - 18, cy); g.fill(); g.fillRect(i * 64, j * 64, 6, 6) } g.strokeStyle = 'rgba(60,58,54,.4)'; for (let k = 0; k <= 4; k++) { g.beginPath(); g.moveTo(k * 64, 0); g.lineTo(k * 64, 256); g.moveTo(0, k * 64); g.lineTo(256, k * 64); g.stroke() } }
+    const t = keep(new THREE.CanvasTexture(cv)); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep, rep); t.anisotropy = 4; return t }
+  const boards = keep(c.floor(look.flat.floor === 'boards' ? 'boards' : 'tiles', look.flat.floor === 'boards' ? std('#8a6444', {roughness: 0.62}) : std('#ffffff', {map: floorTex('terrazzo', 4), roughness: 0.28, metalness: 0.05})))
+  const tiles = keep(c.floor('tiles', look.flat.floor === 'boards' ? std('#c9c5b8', {roughness: 0.4}) : std('#ffffff', {map: floorTex('cement', 3), roughness: 0.45})))
+  for (const id of ['hall', 'living', 'room'] as const) put(look.flat.floor === 'tiles' ? tiles : boards, R[id], y - 0.06, y)
   put(tiles, R.kitchen, y - 0.06, y)
   put(boards, {x0: p.wallX - 0.2, x1: p.wallX + 0.9, z0: p.door.z - 0.6, z1: p.door.z + 0.6}, y - 0.06, y + 0.005)
 
   /* the walls, each a thin slab just outside the room it closes */
-  const plaster = keep(std('#dccfb8', {roughness: 0.92})), cool = keep(std('#cdd3cb', {roughness: 0.9})), paper = keep(std('#c9b9a0', {roughness: 0.95}))
+  // THE WORKER's rooms: grey-beige plaster gone dull with years (`bedroom`, `living`), not a warm cream
+  const plaster = keep(std('#cdc6b8', {roughness: 0.92})), cool = keep(std('#c8cfc8', {roughness: 0.9})), paper = keep(std('#c2b8a7', {roughness: 0.95}))
   const all: Rect = {x0: R.living.x0, x1: R.hall.x1, z0: R.room.z0, z1: R.kitchen.z1}
   put(plaster, {x0: all.x0 - T, x1: all.x0, z0: all.z0 - T, z1: all.z1 + T}, y, top)                       // the back wall
   put(plaster, {x0: all.x0, x1: R.living.x1, z0: all.z0 - T, z1: all.z0}, y, top)                          // his room's far wall
@@ -63,8 +75,23 @@ export function dressHome(c: HomeCtx): {lights: THREE.PointLight[]; /** the scar
   const chair = (x: number, z: number, back: 'x0' | 'x1' | 'z0' | 'z1', mat: THREE.Material) => { const s = 0.4, b: Rect = {x0: x - s / 2, x1: x + s / 2, z0: z - s / 2, z1: z + s / 2}
     legs(b, 0.44, mat, 0.04); put(mat, b, y + 0.44, y + 0.48)
     put(mat, back === 'x0' ? {...b, x1: b.x0 + 0.04} : back === 'x1' ? {...b, x0: b.x1 - 0.04} : back === 'z0' ? {...b, z1: b.z0 + 0.04} : {...b, z0: b.z1 - 0.04}, y + 0.48, y + 0.9) }
+  const darkM0 = keep(std('#2a2622', {roughness: 0.7}))
   for (const b of p.things) {
     const m = wood(WOOD[b.id] ?? '#7a5a3c')
+    if (b.id === 'tv') { // the set of the decade: a cabinet set, a CRT on a stand, a bigger CRT, a flat screen
+      const tv = look.flat.tv, top = y + b.h, cx = (b.x0 + b.x1) / 2, zb = b.z0 + 0.05
+      put(m, b, y, top).castShadow = true
+      const cab = tv === 'cabinet', w = tv === 'flat' ? 0.86 : tv === 'big-crt' ? 0.62 : 0.5, hgt = tv === 'flat' ? 0.5 : tv === 'big-crt' ? 0.5 : 0.42, dp = tv === 'flat' ? 0.05 : 0.44
+      put(keep(std(cab ? '#5e3f29' : tv === 'flat' ? '#1c1d20' : '#2a2b2e', {roughness: 0.55})), {x0: cx - w / 2, x1: cx + w / 2, z0: zb, z1: zb + dp}, top, top + hgt)
+      put(keep(std('#20262c', {roughness: 0.15, metalness: 0.3, emissive: new THREE.Color('#3a5068'), emissiveIntensity: 0.35})), {x0: cx - w / 2 + 0.05, x1: cx + w / 2 - (cab ? 0.14 : 0.05), z0: zb + dp, z1: zb + dp + 0.01}, top + 0.05, top + hgt - 0.05)
+      if (tv !== 'flat') put(darkM0, {x0: cx - 0.01, x1: cx + 0.01, z0: zb + 0.15, z1: zb + 0.17}, top + hgt, top + hgt + 0.3)
+      continue }
+    if (b.id === 'fridge') { const old = era === '80s' || era === '90s', body = keep(std(old ? '#e9e2d0' : '#e6e7e8', {roughness: old ? 0.4 : 0.3, metalness: old ? 0 : 0.2}))
+      put(body, {...b, x0: b.x0 + 0.02}, y, y + b.h - (old ? 0.08 : 0)).castShadow = true
+      if (old) put(body, {x0: b.x0 + 0.06, x1: b.x1 - 0.04, z0: b.z0 + 0.04, z1: b.z1 - 0.04}, y + b.h - 0.08, y + b.h)
+      put(keep(std('#9aa0a6', {roughness: 0.3, metalness: 0.7})), {x0: b.x0 - 0.02, x1: b.x0 + 0.02, z0: b.z1 - 0.14, z1: b.z1 - 0.1}, y + (old ? 1.0 : 0.95), y + (old ? 1.3 : 1.4))
+      if (!old) put(keep(std('#b9bcc0', {roughness: 0.4})), {x0: b.x0 - 0.005, x1: b.x0 + 0.005, z0: b.z0 + 0.02, z1: b.z1 - 0.02}, y + 1.08, y + 1.1)
+      continue }
     if (b.id.startsWith('wall')) { cutWall(put(keep(std('#dccfb8', {roughness: 0.92})), b, y, y + b.h)); continue }
     if (b.id === 'table' || b.id === 'kitchen-table' || b.id === 'desk') {
       legs(b, b.h - 0.05, m); put(m, b, y + b.h - 0.05, y + b.h).castShadow = true
@@ -74,7 +101,10 @@ export function dressHome(c: HomeCtx): {lights: THREE.PointLight[]; /** the scar
     } else if (b.id === 'bed') {
       legs(b, 0.22, m, 0.08); put(m, b, y + 0.22, y + 0.3); put(keep(std('#d9d2c2', {roughness: 0.95})), {x0: b.x0 + 0.04, x1: b.x1 - 0.04, z0: b.z0 + 0.04, z1: b.z1 - 0.04}, y + 0.3, y + 0.48)
       put(keep(std('#f1ebdd', {roughness: 0.95})), {x0: b.x0 + 0.08, x1: b.x0 + 0.5, z0: b.z0 + 0.15, z1: b.z1 - 0.15}, y + 0.48, y + 0.58); put(m, {x0: b.x0, x1: b.x0 + 0.06, z0: b.z0, z1: b.z1}, y, y + 0.85)
-      put(keep(std(c.banned(c.skin.p) ? '#8a8f99' : c.skin.p, {roughness: 0.9})), {x0: b.x0 + 0.7, x1: b.x1 - 0.04, z0: b.z0 + 0.04, z1: b.z1 - 0.04}, y + 0.48, y + 0.5)
+      // the bedspread: THE WORKER's 80s check (`bedroom`) or the plain one of the 90s on (`bedroom90`), in the club's colour
+      const spread = c.banned(c.skin.p) ? '#8a8f99' : c.skin.p
+      const sm = look.flat.spread === 'check' ? std('#ffffff', {roughness: 0.95, map: (() => { const cv = document.createElement('canvas'); cv.width = cv.height = 64; const g = cv.getContext('2d')!; g.fillStyle = '#e9e2d2'; g.fillRect(0, 0, 64, 64); g.globalAlpha = 0.75; g.fillStyle = spread; for (let i = 0; i < 4; i++) { g.fillRect(i * 16, 0, 8, 64); g.fillRect(0, i * 16, 64, 8) } const t = keep(new THREE.CanvasTexture(cv)); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3, 2); return t })()}) : std(spread, {roughness: 0.9})
+      put(keep(sm), {x0: b.x0 + 0.7, x1: b.x1 - 0.04, z0: b.z0 + 0.04, z1: b.z1 - 0.04}, y + 0.48, y + 0.5)
     } else if (b.id === 'sofa') {
       const cloth = keep(std('#6d5a52', {roughness: 0.95}))
       put(cloth, {...b, x0: b.x0 + 0.22}, y + 0.12, y + 0.44); put(cloth, {...b, x1: b.x0 + 0.24}, y + 0.12, y + 0.86)
@@ -128,6 +158,26 @@ export function dressHome(c: HomeCtx): {lights: THREE.PointLight[]; /** the scar
     const dk = p.things.find(b => b.id === 'desk')!; put(darkM, {x0: dk.x0 + 0.1, x1: dk.x0 + 0.16, z0: dk.z0 + 0.12, z1: dk.z0 + 0.18}, y + dk.h, y + dk.h + 0.32); put(cream, {x0: dk.x0 + 0.04, x1: dk.x0 + 0.26, z0: dk.z0 + 0.06, z1: dk.z0 + 0.24}, y + dk.h + 0.3, y + dk.h + 0.42) }
   // curtains at the three windows
   for (const id of ['living', 'kitchen', 'room'] as const) { const q = R[id], zc = (q.z0 + q.z1) / 2; for (const sd of [-1, 1]) put(keep(std(id === 'room' ? club : '#b9a58a', {roughness: 0.98})), {x0: q.x0 + 0.02, x1: q.x0 + 0.07, z0: zc + sd * 0.95 - 0.22, z1: zc + sd * 0.95 + 0.22}, y + 0.85, y + 2.25) }
+
+  /* by decade, after THE WORKER's rooms: the kitchen's oil-painted dado, the shelf of things over his bed and the
+     pictures round it (more in the 90s), a standing fan until the 2010s, a computer on his desk from the 2000s */
+  { const dado = keep(std(c.banned('#7f97a6') ? '#8e9a96' : '#7f97a6', {roughness: 0.55}))
+    put(dado, {x0: all.x0, x1: all.x0 + 0.012, z0: K.z0, z1: K.z1}, y, y + 1.3)
+    hang(put(dado, {x0: all.x0, x1: R.living.x1, z0: all.z1 - 0.012, z1: all.z1}, y, y + 1.3))
+    // the shelf over the bed, and the things on it: a trophy, a ball, a box, a radio
+    const bd = bd0(); put(wood('#5e3f29'), {x0: bd.x0 + 0.2, x1: bd.x1 - 0.1, z0: B.z0, z1: B.z0 + 0.18}, y + 1.62, y + 1.66)
+    for (const [i, hex] of ['#efe8d8', club, '#3b4250', '#6b4a3c', second].entries()) put(keep(std(hex, {roughness: 0.7})), {x0: bd.x0 + 0.3 + i * 0.34, x1: bd.x0 + 0.46 + i * 0.34, z0: B.z0 + 0.03, z1: B.z0 + 0.15}, y + 1.66, y + 1.78 + (i % 2) * 0.08)
+    // pictures pinned on his walls: the club's colour and cream, no faces, no words
+    for (let k = 0; k < look.flat.posters; k++) { const onBack = k % 2 === 1, w = 0.34 + (k % 3) * 0.08, h = 0.46 + (k % 2) * 0.1, hex = k % 3 === 0 ? club : k % 3 === 1 ? '#efe8d8' : second
+      if (onBack) { const zc = B.z0 + 1.2 + k * 0.32; hang(put(keep(std(hex, {roughness: 0.9})), {x0: B.x0, x1: B.x0 + 0.012, z0: zc - w / 2, z1: zc + w / 2}, y + 1.1 + (k % 3) * 0.28, y + 1.1 + (k % 3) * 0.28 + h)) }
+      else { const xc = bd.x0 + 0.4 + k * 0.32; put(keep(std(hex, {roughness: 0.9})), {x0: xc - w / 2, x1: xc + w / 2, z0: B.z0, z1: B.z0 + 0.012}, y + 1.85 + (k % 2) * 0.1, y + 1.85 + (k % 2) * 0.1 + h * 0.8) } }
+    if (look.flat.fan) for (const [fx, fz] of [[L.x0 + 0.4, L.z1 - 0.4], [B.x0 + 2.5, B.z0 + 0.35]] as const) {
+      put(darkM, {x0: fx - 0.16, x1: fx + 0.16, z0: fz - 0.16, z1: fz + 0.16}, y, y + 0.04); put(darkM, {x0: fx - 0.02, x1: fx + 0.02, z0: fz - 0.02, z1: fz + 0.02}, y, y + 1.15)
+      const head = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.2, 0.2, 0.1, 12).rotateX(Math.PI / 2)), keep(std('#d8d4cb', {roughness: 0.5}))); head.position.set(fx, y + 1.25, fz); head.lookAt(fx + 1, y + 1.25, fz - 1); scene.add(head) }
+    if (look.flat.computer) { const dk = p.things.find(b => b.id === 'desk')!, cz = (dk.z0 + dk.z1) / 2
+      put(keep(std('#d9d6cf', {roughness: 0.5})), {x0: dk.x0 + 0.05, x1: dk.x0 + 0.42, z0: cz - 0.2, z1: cz + 0.2}, y + dk.h, y + dk.h + 0.34)
+      put(keep(std('#20262c', {roughness: 0.15, emissive: new THREE.Color('#4a6680'), emissiveIntensity: 0.4})), {x0: dk.x0 + 0.42, x1: dk.x0 + 0.43, z0: cz - 0.16, z1: cz + 0.16}, y + dk.h + 0.05, y + dk.h + 0.3)
+      put(keep(std('#cfccc4', {roughness: 0.6})), {x0: dk.x0 + 0.44, x1: dk.x0 + 0.56, z0: cz - 0.22, z1: cz + 0.22}, y + dk.h, y + dk.h + 0.025) } }
 
   /* a window in the back wall of each room, lit from outside by day and from inside by night */
   const glass = keep(std('#eef3f7', {emissive: new THREE.Color('#dfe9f2'), emissiveIntensity: 0.9, roughness: 0.3}))
