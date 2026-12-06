@@ -109,9 +109,13 @@ export type Stage = {
    *  street person), `yaw` degrees round from his front, `dist` metres, `at` 'face' | 'body'; null gives the lens back.
    *  Returns what it is looking at (cast id, rank, skinned) or null. */
   portrait(p: {who: string; yaw?: number; dist?: number; at?: 'face' | 'body'; fov?: number} | null): {cast: string; rank: number; skinned: boolean; height: number; scale: number; m: Record<string, number> | null; mats: Record<string, {e: string; ei: number; c: string; r: number}>; aim: Record<string, unknown> | null; pts: Record<string, number[] | number | null> | null} | null
+  /** Before the first playable frame (owner, 6.12.2026: "no loading while walking"): upload every texture in the world
+   *  and compile every material's program for both lamp states (the dusk crossing never compiles mid-walk). */
+  warm(onProgress?: (k: number) => void): Promise<WarmReport>
   dispose(): void
 }
-export type StageStats = {calls: number; triangles: number; ms: number; fps: number; scale: number; mirror: number; textures: number; geometries: number; /** the road is dry: no mirror pass */ dry?: boolean; wet?: number}
+export type WarmReport = {textures: number; programs: number; ms: number}
+export type StageStats = {/** shader programs built so far (a rise while he walks is a compile hitch) */ programs?: number; calls: number; triangles: number; ms: number; fps: number; scale: number; mirror: number; textures: number; geometries: number; /** the road is dry: no mirror pass */ dry?: boolean; wet?: number}
 
 const C = (hex: THREE.ColorRepresentation) => new THREE.Color(hex)
 const std = (color: THREE.ColorRepresentation, o: THREE.MeshStandardMaterialParameters = {}) => new THREE.MeshStandardMaterial({color, roughness: 0.78, metalness: 0, ...o})
@@ -1067,6 +1071,8 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   let t = 0, shake = 0, speedFx = 0, flash = 0, heart = 0, lastHits = 0, lastCaught = 0
   let poleDodge = 0
   // the street's lens has its own direction: it comes round behind the way he walks, lazily (steer.ts → lensYaw)
+  let lensFam = '', blendT = 1e9, blendFov = 50, prevFov = 50
+  const blendPos = new THREE.Vector3(), blendQ = new THREE.Quaternion(), prevPos = new THREE.Vector3(), prevQ = new THREE.Quaternion()
   let lens: LensYaw | null = null, pull = 1, pullWant = 1, occT = 0
   const chest = new THREE.Vector3(), viewDir = new THREE.Vector3()
   // the marks on the ground at his feet that point the way (three chevrons; a game mark, so the day never tints them)
@@ -1128,7 +1134,8 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
         if (show) { const d = 2.1 + i * 1.15; m.scale.setScalar(1.7); m.position.set(sim.x + Math.sin(a) * d, hero.position.y + 0.05, sim.z + Math.cos(a) * d); m.rotation.y = a } }) }
     // a goal: the whole ground goes up while the goal's film is past its first shot, and comes down after it
     { const up = view.film?.id === 'the-goal' && view.film.shot >= 1 ? 1 : 0; roarK += (up - roarK) * Math.min(1, dt * (up ? 9 : 1.2)); standDress?.update(t, roarK, cam.position.z) }
-    if (day) { day.set(clock); if (--scanIn <= 0) { scanIn = 120; day.scan(); detail?.scan(); skipList = null } }
+    if (day) { day.set(clock); if (--scanIn <= 0) { scanIn = 120; day.scan(); detail?.scan(); skipList = null; warmNew() } }
+    else if (--scanIn <= 0) { scanIn = 120; warmNew() }
     detail?.update(cam.position)
     if (vt) talkT += dt
     const talkDir: TalkDir | null = vt ? {who: vt.who, mood: vt.mood, gesture: vt.gesture, you: vt.you, shot: vt.shot, beat: vt.beat, speak: vt.speak, tt: talkT} : null
@@ -1641,6 +1648,17 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
       hands.children.forEach((a, i) => { if ((a as THREE.Group).isGroup) a.position.y = -0.3 + Math.sin(t * (6 + sp * 1.2) + (i ? Math.PI : 0)) * 0.03 * Math.min(sp / 4, 1.5) })
       const fov = 76 + Math.min(sp, 10) * 1.1; cam.fov += (fov - cam.fov) * Math.min(dt * 4, 1)
     }
+    // ONE camera (owner, 6.12.2026: "one consistent camera in every space, no jumpy changes"): a change of lens family
+    // (the street's chase, the one lens indoors, a mission's corner) is an eased move from where the lens was, lifted a
+    // little over the wall it crosses, never a cut. Films, talks and the first-person eyes keep their own frames.
+    { const fam = view.film || view.ending ? 'film' : view.cam !== 'chase' ? 'eyes' : homeRoom === 'in' ? 'in' : homeRoom !== null ? 'corner' : 'street'
+      if (fam !== lensFam) { const ease = lensFam !== '' && fam !== 'film' && lensFam !== 'film' && fam !== 'eyes' && lensFam !== 'eyes'
+        blendT = ease ? 0 : 1e9; if (ease) { blendPos.copy(prevPos); blendQ.copy(prevQ); blendFov = prevFov } lensFam = fam }
+      const span = reduced ? 0.35 : 0.7
+      if (blendT < span) { blendT += dtReal; const u = Math.min(1, blendT / span), e = u * u * (3 - 2 * u)
+        cam.position.lerpVectors(blendPos, cam.position, e); cam.position.y += Math.sin(Math.PI * u) * 0.6
+        cam.quaternion.slerpQuaternions(blendQ, cam.quaternion, e); cam.fov = blendFov + (cam.fov - blendFov) * e }
+      prevPos.copy(cam.position); prevQ.copy(cam.quaternion); prevFov = cam.fov }
     if (level.hood) {
       // whatever solid stands between a lens and the two people (a post, a tree, a stall, a wall the plan does not know):
       // a ray from the lens to the middle of the pair, against the scene's opaque things, not the people themselves
@@ -1831,7 +1849,68 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     try { edge = dressEdge({scene, level, night, keep, banned: h => bannedColour(h, skin), landmark: townRow(CLUB_TOWN[spec.skin] ?? skin.town ?? null).landmark}) } catch { edge = null }
     bills.blockers(duskDress.blockers()); bills.fronts(billFronts ?? duskBlocks.map(b => ({s: Math.sign(b.x), zc: b.z, W: b.w})))
   }
-  const stats = (): StageStats => ({calls: lastCalls, triangles: lastTris, ms: Math.round(govMs * 10) / 10, fps: Math.round(1000 / Math.max(1, govMs)), scale: SCALES[gov]!, mirror: mirrorN, textures: renderer.info.memory.textures, geometries: renderer.info.memory.geometries, dry: !!day?.dry, wet: day ? Math.round(day.light.wet * 100) / 100 : undefined})
+  /* ───────────── warming: nothing is uploaded or compiled while he walks ───────────── */
+  // a material three has not built a program for yet, and the textures it reads (maps and shader uniforms)
+  const warmed = new WeakSet<THREE.Material>(), uploaded = new WeakSet<THREE.Texture>()
+  const texOf = (m: THREE.Material, out: THREE.Texture[]) => {
+    for (const v of Object.values(m)) if (v && (v as THREE.Texture).isTexture) out.push(v as THREE.Texture)
+    const u = (m as THREE.ShaderMaterial).uniforms
+    if (u) for (const x of Object.values(u)) { const v = x?.value as unknown; if (v && (v as THREE.Texture).isTexture) out.push(v as THREE.Texture); else if (Array.isArray(v)) for (const y of v) if (y && (y as THREE.Texture).isTexture) out.push(y as THREE.Texture) }
+  }
+  const upload = (t: THREE.Texture): boolean => {
+    if (uploaded.has(t)) return false
+    const img = t.image as {width?: number; data?: unknown} | null | undefined, rt = (t as THREE.Texture & {isRenderTargetTexture?: boolean}).isRenderTargetTexture
+    if (rt || !img || (!img.width && !img.data && !(t as THREE.CubeTexture).isCubeTexture)) return false // not arrived yet: the next look takes it
+    uploaded.add(t)
+    try { renderer.initTexture(t) } catch { /* drawn on first use instead */ }
+    return true
+  }
+  const nextFrame = () => new Promise<void>(r => (typeof requestAnimationFrame === 'function' ? requestAnimationFrame(() => r()) : setTimeout(r, 0)))
+  let warmBusy = false, warmOn = false
+  /** content that arrived since the last look (a look, a Flow face, a board): uploaded and compiled while hidden, then shown */
+  const warmNew = () => {
+    if (warmBusy || !warmOn) return
+    const fresh: THREE.Object3D[] = [], texs: THREE.Texture[] = []
+    scene.traverse(o => {
+      const mat = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined
+      if (!mat) return
+      let isNew = false
+      for (const m of Array.isArray(mat) ? mat : [mat]) { if (!warmed.has(m)) { warmed.add(m); isNew = true } texOf(m, texs) }
+      if (isNew) fresh.push(o)
+    })
+    let n = 0
+    for (const tx of texs) if (upload(tx) && ++n >= 6) break // a few a look: an upload is never a hitch of its own
+    if (!fresh.length) return
+    // held off the camera's layer (never `visible`: the game's own show/hide stays the game's; rush-render/lens.ts)
+    const shown = fresh.filter(o => o.layers.isEnabled(0))
+    shown.forEach(o => o.layers.disable(0))
+    const root = new THREE.Group()
+    root.children = fresh // a view of the new things for the compiler, never parented: their own parents stay theirs
+    warmBusy = true
+    renderer.compileAsync(root, cam, scene).catch(() => { /* drawn on first use instead */ }).finally(() => { root.children = []; shown.forEach(o => o.layers.enable(0)); warmBusy = false })
+  }
+  const warmUp = async (onProgress?: (k: number) => void): Promise<WarmReport> => {
+    const t0 = performance.now(), texs: THREE.Texture[] = []
+    warmOn = true
+    scene.updateMatrixWorld(true)
+    scene.traverse(o => { const mat = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined; if (mat) for (const m of Array.isArray(mat) ? mat : [mat]) { warmed.add(m); texOf(m, texs) } })
+    const uniq = [...new Set(texs)]
+    for (let i = 0; i < uniq.length; i++) { upload(uniq[i]!); if (i % 6 === 5) { onProgress?.(0.6 * (i + 1) / uniq.length); await nextFrame() } }
+    onProgress?.(0.6)
+    // both lamp states: the lamps and door lights come on and go off with the hour, and a light count is a program key
+    const lamps: THREE.Light[] = [...lampLights, ...doorLights], was = lamps.map(l => l.visible)
+    const states = lamps.length ? [true, false] : [true]
+    for (let k = 0; k < states.length; k++) {
+      lamps.forEach(l => { l.visible = states[k]! })
+      try { await renderer.compileAsync(scene, cam) } catch { /* the first frame compiles what is left */ }
+      onProgress?.(0.6 + 0.4 * (k + 1) / states.length)
+      await nextFrame()
+    }
+    lamps.forEach((l, i) => { l.visible = was[i]! })
+    const info = renderer.info as THREE.WebGLInfo & {programs?: unknown[] | null}
+    return {textures: uniq.length, programs: info.programs?.length ?? 0, ms: Math.round(performance.now() - t0)}
+  }
+  const stats = (): StageStats => ({programs: (renderer.info as THREE.WebGLInfo & {programs?: unknown[] | null}).programs?.length ?? 0, calls: lastCalls, triangles: lastTris, ms: Math.round(govMs * 10) / 10, fps: Math.round(1000 / Math.max(1, govMs)), scale: SCALES[gov]!, mirror: mirrorN, textures: renderer.info.memory.textures, geometries: renderer.info.memory.geometries, dry: !!day?.dry, wet: day ? Math.round(day.light.wet * 100) / 100 : undefined})
   const profile = (byCalls = false) => {
     const rows = new Map<string, {name: string; tris: number; n: number; skinned: boolean}>()
     // only what this camera draws: on its layer and inside its frustum (what costs a call in the main pass)
@@ -1848,7 +1927,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     })
     return [...rows.values()].sort((a, b) => byCalls ? b.n - a.n : b.tris - a.tris).slice(0, byCalls ? 400 : 40).map(r => ({...r, tris: Math.round(r.tris)}))
   }
-  return {render, resize, viewYaw, project, captionAt, setAge, setGone, setClock, setBoards: (urls, crest) => bills?.show(urls, crest), setStickers: (list, wing) => { faces = list; faceWing = wing ?? null; faceT = 1 }, shirt: () => shirtDrawn, stickerFaces: () => stickerIx.map(i => (pickups[i]!.item.userData.face as string | null | undefined) ?? null), bills: () => bills?.probe() ?? null, street: () => hoodDress ? {shutter: hoodDress.shut, bodies: lifeDress?.bodies() ?? {}} : null, stats, profile, portrait: p => { portraitQA = p; const f = p ? portraitFig(p.who) : null, h = humanOf(f); f?.updateWorldMatrix(true, true); if (!h) return null
+  return {warm: warmUp, render, resize, viewYaw, project, captionAt, setAge, setGone, setClock, setBoards: (urls, crest) => bills?.show(urls, crest), setStickers: (list, wing) => { faces = list; faceWing = wing ?? null; faceT = 1 }, shirt: () => shirtDrawn, stickerFaces: () => stickerIx.map(i => (pickups[i]!.item.userData.face as string | null | undefined) ?? null), bills: () => bills?.probe() ?? null, street: () => hoodDress ? {shutter: hoodDress.shut, bodies: lifeDress?.bodies() ?? {}} : null, stats, profile, portrait: p => { portraitQA = p; const f = p ? portraitFig(p.who) : null, h = humanOf(f); f?.updateWorldMatrix(true, true); if (!h) return null
     // the face in numbers, from the posed, skinned geometry in the world (metres): skull top (Head mesh), eye line and one
     // eyeball (Eyes mesh), hair top, feet; head height = 2 × (skull top − eye line) (the eyes sit half way down a head)
     const wbox = (name: string) => { const o = h.model?.getObjectByName(name); if (!o) return null; const bx = new THREE.Box3(); o.updateWorldMatrix(true, true); o.traverse(n => { const sm = n as THREE.SkinnedMesh; if (!sm.isMesh) return; if (sm.isSkinnedMesh) { sm.computeBoundingBox(); bx.union(sm.boundingBox!.clone().applyMatrix4(sm.matrixWorld)) } else { sm.geometry.computeBoundingBox(); bx.union(sm.geometry.boundingBox!.clone().applyMatrix4(sm.matrixWorld)) } }); return bx.isEmpty() ? null : bx }
