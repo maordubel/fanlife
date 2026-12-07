@@ -21,14 +21,15 @@ const near = (a: Pt, b: Pt, r: number) => Math.hypot(a.x - b.x, a.y - b.y) < r
 /* ─────────── POCKET CHECK ─────────── */
 export type PocketKind = 'keys' | 'ticket' | 'card' | 'token' | 'umbrella' | 'pass' | 'remote'
 export type PocketItem = {id: number; kind: PocketKind; p: Pt; home: Pt; in: boolean}
-export type Pocket = ExtraState & {act: 'pocket-check'; items: PocketItem[]; held: number | null; wrong: number; full: number}
-export const POCKET = {room: 5, limitS: 40, at: {x: 0.78, y: 0.62}, r: 0.16} as const
+export type Pocket = ExtraState & {act: 'pocket-check'; items: PocketItem[]; held: number | null; wrong: number; full: number; knocks: number; knockAt: number}
+/** `knock`: the person at the door knocks again, sooner each time (the rising beat of a door you have not opened) */
+export const POCKET = {room: 5, limitS: 40, at: {x: 0.78, y: 0.62}, r: 0.16, knock: [10, 19, 26, 31, 35, 38] as const} as const
 export const NEEDED: readonly PocketKind[] = ['keys', 'ticket', 'ticket', 'card']
 export function pocket(seed: number): Pocket {
   const r = seeded(seed)
   const kinds: PocketKind[] = ['keys', 'ticket', 'ticket', 'card', 'token', 'umbrella', 'pass', 'remote'].sort(() => r() - 0.5) as PocketKind[]
   const items = kinds.map((kind, i) => { const home = {x: 0.1 + (i % 4) * 0.15, y: 0.25 + Math.floor(i / 4) * 0.28}; return {id: i, kind, p: {...home}, home, in: false} })
-  return {extra: true, act: 'pocket-check', t: 0, done: false, items, held: null, wrong: 0, full: 0}
+  return {extra: true, act: 'pocket-check', t: 0, done: false, items, held: null, wrong: 0, full: 0, knocks: 0, knockAt: -9}
 }
 const inPocket = (s: Pocket) => s.items.filter(k => k.in)
 const essentialsIn = (s: Pocket) => NEEDED.every((k, i) => inPocket(s).filter(x => x.kind === k).length >= NEEDED.slice(0, i + 1).filter(x => x === k).length)
@@ -42,7 +43,15 @@ function pocketPut(s: Pocket, k: PocketItem): ActCue[] {
 }
 registerAct<Pocket>({
   id: 'pocket-check', start: o => pocket(o.seed),
-  step: (s, dt) => { s.t += dt; if (s.t >= POCKET.limitS && !s.done) s.done = true; return [] },
+  step: (s, dt) => {
+    if (s.done) return []
+    s.t += dt
+    if (s.t >= POCKET.limitS) { s.done = true; return [] }
+    if (s.knocks < POCKET.knock.length && s.t >= POCKET.knock[s.knocks]!) { s.knocks++; s.knockAt = s.t; return ['door'] }
+    return []
+  },
+  limit: () => POCKET.limitS,
+  tier: s => (essentialsIn(s) ? 'scrappy' : 'missed'),
   input: (s, i) => {
     if (s.done) return []
     if (i.k === 'down') { const k = s.items.find(x => near(x.p, i.p, 0.07)); if (!k) return []; if (k.in) { k.in = false; k.p = {...k.home}; return ['page'] } s.held = k.id; return [] }
@@ -64,6 +73,8 @@ registerAct<Pocket>({
   draw: (g, W, H, s, ink) => {
     g.fillStyle = ink.b2; g.fillRect(W * 0.03, H * 0.12, W * 0.62, H * 0.7)                       // the hall table
     g.fillStyle = ink.b3; g.fillRect(W * (POCKET.at.x - 0.13), H * (POCKET.at.y - 0.25), W * 0.26, H * 0.36) // the coat
+    // the door at the edge of the card: it shakes on each knock
+    const kn = Math.max(0, 1 - (s.t - s.knockAt) * 3); g.fillStyle = ink.b2; g.fillRect(W * 0.93 + Math.sin(s.t * 80) * 4 * kn, H * 0.05, W * 0.06, H * 0.5); g.globalAlpha = kn; g.strokeStyle = ink.accent; g.lineWidth = 4; g.strokeRect(W * 0.93, H * 0.05, W * 0.06, H * 0.5); g.globalAlpha = 1
     g.strokeStyle = essentialsIn(s) ? ink.accent : ink.cream; g.lineWidth = 3; g.strokeRect(W * (POCKET.at.x - 0.1), H * (POCKET.at.y - 0.06), W * 0.2, H * 0.14)
     for (let k = 0; k < POCKET.room; k++) dot(g, W * (POCKET.at.x - 0.07 + k * 0.047), H * (POCKET.at.y + 0.13), 5, k < inPocket(s).length ? ink.accent : ink.line)
     for (const k of s.items) {
@@ -106,6 +117,8 @@ const personAt = (p: Pt) => [0, 1, 2].find(i => near(p, {x: jobX(i), y: YES.pers
 registerAct<Yes>({
   id: 'three-yeses', start: o => yeses(o.seed),
   step: (s, dt) => { s.t += dt; if (s.t >= s.limit && !s.done) { s.done = true; return ['whistle'] } return [] },
+  limit: s => s.limit,
+  tier: s => (s.jobs.filter(x => x.to !== null).length >= 2 ? 'scrappy' : 'missed'),
   input: (s, i) => {
     if (s.done) return []
     if (i.k === 'down') { const j = s.jobs.findIndex(x => x.to === null && near(i.p, {x: jobX(x.id), y: YES.jobY}, 0.1)); s.held = j >= 0 ? j : null; s.at = i.p; return j >= 0 ? ['page'] : [] }

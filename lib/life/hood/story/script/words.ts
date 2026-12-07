@@ -5,6 +5,7 @@
  */
 import {CLUB_WORDS} from './words-clubs'
 import {CARD_WORDS} from './words-cards'
+import {FUN_WORDS} from './words-fun'
 
 type Ch = {title: string; offer: string; again: string; done: string; a: Record<string, string>; c: string; cc: Record<string, string>; z?: string; zz?: Record<string, string>; after: string; s?: Record<string, string>}
 const ch = (id: string, w: Ch): Record<string, string> => ({
@@ -19,6 +20,7 @@ const ch = (id: string, w: Ch): Record<string, string> => ({
 export const SCRIPT_WORDS: Record<string, string> = {
   ...CLUB_WORDS,
   ...CARD_WORDS,
+  ...FUN_WORDS,
   'story.script.kicker': 'From the screenplay',
   ...ch('open-radio', {title: 'Morning light', offer: '“Come here. Three stations and every one of them is rain.”', again: '“The aerial. Hold it where it sings.”', done: '“Nobody breathe till half-time.”',
     a: {aerial: 'Hold the aerial for him', sill: 'Try it on the window sill'},
@@ -121,13 +123,13 @@ export const SCRIPT_WORDS: Record<string, string> = {
   'story.act.first-touch.hint.pass': '“Not where he is. Where he’s going.”', 'story.act.first-touch.hint.shoot': '“He looks one way first. Go the other.”', 'story.act.first-touch.tap': 'Kick it there', 'story.act.first-touch.meter': 'Goes', 'story.act.first-touch.scene': 'A concrete yard, two jackets for posts',
   'story.act.drawer-pull.title': 'The drawer', 'story.act.drawer-pull.goal': 'Pull on two', 'story.act.drawer-pull.how': 'Drag down toward you when the light pulses.',
   'story.act.drawer-pull.hint': '“On two. Not one, not three. Two.”', 'story.act.drawer-pull.tap': 'Pull', 'story.act.drawer-pull.meter': 'Giving', 'story.act.drawer-pull.scene': 'A stuck kitchen drawer',
-  'story.act.coin-count.title': 'The window', 'story.act.coin-count.goal': 'Coins in a row against the card', 'story.act.coin-count.how': 'Drag each coin down onto the sill.',
+  'story.act.coin-count.title': 'The window', 'story.act.coin-count.goal': 'Coins in a row against the card', 'story.act.coin-count.how': 'Drag each coin down onto the sill. A washer is not money.',
   'story.act.coin-count.hint': '“All of them on the sill. Then look at what’s missing.”', 'story.act.coin-count.tap': 'Next coin', 'story.act.coin-count.meter': 'Counted', 'story.act.coin-count.scene': 'Coins on a window sill under a price card',
   'story.act.packet-open.title': 'The packet', 'story.act.packet-open.goal.peel': 'Open it along the seam', 'story.act.packet-open.goal.sort': 'Turn them, sort them', 'story.act.packet-open.how': 'Slide along the dotted seam. Tap a sticker to turn it, drag left for doubles, right for the page.',
   'story.act.packet-open.hint.peel': '“Slowly. Fast tears it.”', 'story.act.packet-open.hint.sort': '“Doubles left. New ones right.”', 'story.act.packet-open.tap': 'Next', 'story.act.packet-open.meter': 'Opened', 'story.act.packet-open.scene': 'A sealed sticker packet on a bench',
   'story.act.terrace-echo.title': 'The terrace', 'story.act.terrace-echo.goal.call': 'Listen', 'story.act.terrace-echo.goal.answer': 'Your turn', 'story.act.terrace-echo.goal.rest': 'Again', 'story.act.terrace-echo.how': 'Watch the banner pulse, then tap the same rhythm back in the gap.',
   'story.act.terrace-echo.hint': '“Count it in your feet. The hands follow.”', 'story.act.terrace-echo.tap': 'Sing along', 'story.act.terrace-echo.meter': 'Rounds', 'story.act.terrace-echo.scene': 'A banner on a concrete terrace',
-  'story.act.last-bus.title': 'The timetable', 'story.act.last-bus.goal': 'The last one still to leave', 'story.act.last-bus.how': 'Run your finger down the times. Let go on the one.',
+  'story.act.last-bus.title': 'The timetable', 'story.act.last-bus.goal': 'The last one still to leave', 'story.act.last-bus.how': 'Run your finger down the times. Let go on the last one still running.',
   'story.act.last-bus.hint': '“Below the line is still tonight. The bottom one is the last.”', 'story.act.last-bus.tap': 'Next row', 'story.act.last-bus.meter': 'Read', 'story.act.last-bus.scene': 'A bus stop timetable at night',
   /* what an act leaves, said on the street afterwards */
   'story.act.drawer.thing.stub': 'a ticket stub', 'story.act.drawer.thing.badge': 'a little enamel badge', 'story.act.drawer.thing.photo': 'a creased photo', 'story.act.drawer.thing.pennant': 'a faded pennant',

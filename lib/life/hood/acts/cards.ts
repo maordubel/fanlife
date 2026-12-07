@@ -22,7 +22,7 @@ const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v))
 const dist = (a: Pt, b: Pt) => Math.hypot(a.x - b.x, a.y - b.y)
 const toward = (from: Pt, to: Pt, step: number): Pt => { const d = dist(from, to); return d <= step ? {...to} : {x: from.x + (to.x - from.x) * step / d, y: from.y + (to.y - from.y) * step / d} }
 const variantOf = (id: CardActId, v?: string): string => (v && CARD_VARIANTS[id].includes(v) ? v : CARD_VARIANTS[id][0])
-type Core<A extends CardActId> = {extra: true; act: A; v: string; phase: string; t: number; done: boolean}
+type Core<A extends CardActId> = {extra: true; act: A; v: string; phase: string; t: number; done: boolean; lv?: number}
 
 /* ─────────── KIT DETECTIVE · M03 / M12 / M13 / M19: sort by what you see, onto the right pile ─────────── */
 export type KitItem = {id: number; kind: number; mark: boolean; p: Pt; home: Pt; pile: number | null}
@@ -30,7 +30,7 @@ export type Kit = Core<'kit-detective'> & {items: KitItem[]; piles: number; asks
 /** `tenseAt`: the queue behind him: loose things start to slide on the counter, and the clock ticks */
 export const KIT = {pileY: 0.8, limitS: 45, grab: 0.08, tenseAt: 22} as const
 export const pileX = (i: number, n: number) => (i + 0.5) / n
-export function kit(seed: number, v?: string): Kit {
+export function kit(seed: number, v?: string, lv = 0): Kit {
   const r = seeded(seed), vv = variantOf('kit-detective', v)
   const n = vv === 'coins' ? 6 : vv === 'wages' ? 6 : vv === 'shirts' ? 5 : 4
   const piles = vv === 'coins' ? 2 : 3
@@ -43,7 +43,7 @@ export function kit(seed: number, v?: string): Kit {
   // the coins always hold both kinds (his money and Mum's change are both on the counter)
   if (vv === 'coins' && items.every(k => k.kind === items[0]!.kind)) { items[0]!.kind = 1 - items[0]!.kind; items[0]!.mark = items[0]!.kind === 1 }
   const stayer = Math.floor(r() * 3)
-  return {extra: true, act: 'kit-detective', v: vv, phase: vv, t: 0, done: false, items, piles, asks: vv === 'wages' ? [2, 3, null] : vv === 'shirts' ? [null, null, 1] : [null, null, null],
+  return {extra: true, act: 'kit-detective', v: vv, phase: vv, t: 0, done: false, lv, items, piles, asks: vv === 'wages' ? [2, 3, null] : vv === 'shirts' ? [null, null, 1] : [null, null, null],
     leaveAt: vv === 'tasks' ? [0, 1, 2].map(i => (i === stayer ? 999 : 14 + i * 5)) : [999, 999, 999], gone: [], stayer, held: null, wrong: 0}
 }
 const inPile = (s: Kit, i: number) => s.items.filter(k => k.pile === i)
@@ -76,7 +76,7 @@ const kitTap = (s: Kit): Cue[] => { const k = s.items.find(x => x.pile === null)
 function kitStep(s: Kit, dt: number): Cue[] {
   const ev: Cue[] = [], before = s.t
   s.t += dt
-  if (s.t >= KIT.tenseAt && !s.done) {
+  if (s.t >= KIT.tenseAt - 6 * (s.lv ?? 0) && !s.done) {
     for (const k of s.items) if (k.pile === null && k.id !== s.held) k.p = {x: clamp(k.p.x + Math.sin(s.t * 3 + k.id) * 0.02 * dt, 0.05, 0.95), y: k.p.y}
     if (Math.floor(s.t / 2) > Math.floor(before / 2)) ev.push('tick')
   }
@@ -100,10 +100,10 @@ export type Offered = {id: number; fake: boolean; flipped: boolean; took: boolea
 export type Stk = Core<'sticker-triangle'> & {cards: Offered[]; swipe: {p: Pt; i: number} | null; caught: number; fooled: number; angle: number; off: number; grab: Pt | null; moved: boolean}
 export const STK = {limitS: 50, cardY: 0.42, straight: 0.06} as const
 export const stkX = (i: number) => 0.2 + i * 0.2
-export function sticker(seed: number): Stk {
+export function sticker(seed: number, lv = 0): Stk {
   const r = seeded(seed), cards: Offered[] = Array.from({length: 4}, (_, i) => ({id: i, fake: r() < 0.35, flipped: false, took: null}))
   const f = Math.floor(r() * 4); cards[f]!.fake = true; cards[(f + 1) % 4]!.fake = false
-  return {extra: true, act: 'sticker-triangle', v: 'swap', phase: 'audit', t: 0, done: false, cards, swipe: null, caught: 0, fooled: 0, angle: (r() < 0.5 ? -1 : 1) * (0.25 + r() * 0.25), off: (r() - 0.5) * 0.12, grab: null, moved: false}
+  return {extra: true, act: 'sticker-triangle', v: 'swap', phase: 'audit', t: 0, done: false, lv, cards, swipe: null, caught: 0, fooled: 0, angle: (r() < 0.5 ? -1 : 1) * (0.25 + r() * 0.25), off: (r() - 0.5) * 0.12, grab: null, moved: false}
 }
 function decide(s: Stk, c: Offered, take: boolean): Cue[] {
   c.took = take; if (c.fake && !take) s.caught++; if (c.fake && take) s.fooled++
@@ -128,19 +128,19 @@ function stkInput(s: Stk, i: ActInput): Cue[] {
 }
 function stkTap(s: Stk): Cue[] {
   if (s.done) return []
-  if (s.phase === 'paste') { if (Math.abs(s.angle) > STK.straight) { s.angle -= Math.sign(s.angle) * Math.min(0.15, Math.abs(s.angle)); s.off *= 0.5; return ['tick'] } s.off = 0; return commitPaste(s) }
+  if (s.phase === 'paste') { if (Math.abs(s.angle) > STK.straight * (1 - 0.2 * (s.lv ?? 0))) { s.angle -= Math.sign(s.angle) * Math.min(0.15, Math.abs(s.angle)); s.off *= 0.5; return ['tick'] } s.off = 0; return commitPaste(s) }
   const c = s.cards.find(x => x.took === null)!
   if (!c.flipped) { c.flipped = true; return ['page'] }
   return decide(s, c, !c.fake)
 }
 const stkStep = (s: Stk, dt: number): Cue[] => { s.t += dt; if (s.t >= STK.limitS && !s.done) { for (const c of s.cards) if (c.took === null) decide(s, c, !c.fake); s.done = true } return [] }
-const pasteStraight = (s: Stk) => Math.abs(s.angle) <= STK.straight && Math.abs(s.off) < 0.05
+const pasteStraight = (s: Stk) => Math.abs(s.angle) <= STK.straight * (1 - 0.2 * (s.lv ?? 0)) && Math.abs(s.off) < 0.05
 const stkResult = (s: Stk): ActResult => ({grade: s.fooled === 0 && pasteStraight(s) ? 'clean' : 'part', flags: {'script:F06:audit': s.caught, 'script:F08:paste': pasteStraight(s) ? 'straight' : 'crooked'}, keep: null})
 
 /* ─────────── TILE FLICK · M04: flick a double along the paving to stop nearest the wall; too hard bends it ─────────── */
 export type Tile = Core<'tile-flick'> & {card: Pt; vel: number; moving: boolean; rival: number; best: number | null; flicks: number; bent: number; swipe: {p: Pt; t: number} | null}
 export const TILE = {wall: 0.12, startY: 0.88, decel: 1.6, bendV: 0.35, flicks: 3, limitS: 45} as const
-export const tile = (seed: number): Tile => ({extra: true, act: 'tile-flick', v: 'tiles', phase: 'tiles', t: 0, done: false, card: {x: 0.5, y: TILE.startY}, vel: 0, moving: false, rival: 0.04 + seeded(seed)() * 0.08, best: null, flicks: 0, bent: 0, swipe: null})
+export const tile = (seed: number, lv = 0): Tile => ({extra: true, act: 'tile-flick', v: 'tiles', phase: 'tiles', t: 0, done: false, lv, card: {x: 0.5, y: TILE.startY}, vel: 0, moving: false, rival: (0.04 + seeded(seed)() * 0.08) * (1 - 0.2 * lv), best: null, flicks: 0, bent: 0, swipe: null})
 /** the speed that stops a card `d` short of the wall */
 export const flickFor = (d: number) => Math.sqrt(2 * TILE.decel * Math.max(0, TILE.startY - TILE.wall - d))
 const flick = (s: Tile, v: number): Cue[] => { s.vel = clamp(v, 0.2, 2.5); s.moving = true; return ['click'] }
@@ -206,11 +206,14 @@ function scarfStep(s: Scarf, dt: number): Cue[] {
 const scarfResult = (s: Scarf): ActResult => ({grade: s.mine === 'tight' ? 'clean' : 'part', flags: {'script:F02:knot': s.mine ?? 'loose', 'script:F02:kid': s.kid ?? 'left'}, keep: null})
 
 /* ─────────── PROGRAMME HUNT · M18: the loupe over the collar to the odd seam, which kit it is, then the knot in the photo's corner ─────────── */
-export type Hunt = Core<'programme-hunt'> & {loupe: Pt; spot: Pt; knot: Pt; dwell: number; correct: 0 | 1; tries: number}
+export type Hunt = Core<'programme-hunt'> & {loupe: Pt; spot: Pt; knot: Pt; dwell: number; correct: 0 | 1; tries: number; beat: number}
 export const HUNT = {r: 0.06, dwellS: 0.8, step: 0.12, limitS: 50} as const
-export function hunt(seed: number): Hunt {
+/** how warm the loupe is (0 cold … 1 on it): the heartbeat on the card quickens with it */
+export const huntWarmth = (s: Pick<Hunt, 'loupe' | 'spot' | 'knot' | 'phase'>): number => s.phase === 'pick' ? 0 : clamp(1 - dist(s.loupe, s.phase === 'seam' ? s.spot : s.knot) / 0.6)
+const huntR = (s: Hunt) => HUNT.r * (1 - 0.15 * (s.lv ?? 0))
+export function hunt(seed: number, lv = 0): Hunt {
   const r = seeded(seed)
-  return {extra: true, act: 'programme-hunt', v: 'loupe', phase: 'seam', t: 0, done: false, loupe: {x: 0.5, y: 0.5}, spot: {x: 0.15 + r() * 0.7, y: 0.12 + r() * 0.45}, knot: {x: 0.55 + r() * 0.35, y: 0.08 + r() * 0.25}, dwell: 0, correct: r() < 0.5 ? 0 : 1, tries: 0}
+  return {extra: true, act: 'programme-hunt', v: 'loupe', phase: 'seam', t: 0, done: false, lv, beat: 0, loupe: {x: 0.5, y: 0.5}, spot: {x: 0.15 + r() * 0.7, y: 0.12 + r() * 0.45}, knot: {x: 0.55 + r() * 0.35, y: 0.08 + r() * 0.25}, dwell: 0, correct: r() < 0.5 ? 0 : 1, tries: 0}
 }
 const pick = (s: Hunt, side: 0 | 1): Cue[] => { if (side !== s.correct) { s.tries++; return ['bounce'] } s.phase = 'knot'; s.dwell = 0; s.loupe = {x: 0.5, y: 0.5}; return ['objective'] }
 function huntInput(s: Hunt, i: ActInput): Cue[] {
@@ -229,8 +232,11 @@ function huntStep(s: Hunt, dt: number): Cue[] {
   if (s.done) return []
   s.t += dt
   if (s.phase === 'seam' || s.phase === 'knot') {
-    if (dist(s.loupe, s.phase === 'seam' ? s.spot : s.knot) < (s.phase === 'knot' ? HUNT.r * 0.7 : HUNT.r)) s.dwell += dt; else s.dwell = 0
+    if (dist(s.loupe, s.phase === 'seam' ? s.spot : s.knot) < (s.phase === 'knot' ? huntR(s) * 0.7 : huntR(s))) s.dwell += dt; else s.dwell = 0
     if (s.dwell >= HUNT.dwellS) { if (s.phase === 'seam') { s.phase = 'pick'; return ['reveal'] } s.done = true; return ['reveal', 'keep'] }
+    // the heartbeat: warmer, quicker (the visual twin is the pulse round the loupe)
+    s.beat += dt * (0.8 + 5 * huntWarmth(s) ** 2)
+    if (s.beat >= 1) { s.beat -= 1; if (s.t < HUNT.limitS) return ['tick'] }
   }
   if (s.t >= HUNT.limitS) s.done = true
   return []
@@ -246,7 +252,7 @@ export const holeAt = (k: number): Pt => { const a = DIAL.start - k * DIAL.step;
 /** how far the hole must travel round to the finger stop */
 export const needTurn = (k: number) => (k + 1) * DIAL.step + 0.6
 const angOf = (p: Pt) => Math.atan2(p.y - DIAL.c.y, (p.x - DIAL.c.x) * DIAL.aspect)
-export const dial = (seed: number): Dial => { const r = seeded(seed); return {extra: true, act: 'phone-call', v: 'dial', phase: 'dial', t: 0, done: false, number: Array.from({length: 4}, () => Math.floor(r() * 10)), dialed: [], grab: null, wrong: 0, call: null} }
+export const dial = (seed: number, lv = 0): Dial => { const r = seeded(seed); return {extra: true, act: 'phone-call', v: 'dial', phase: 'dial', t: 0, done: false, lv, number: Array.from({length: 4 + (lv >= 2 ? 1 : 0)}, () => Math.floor(r() * 10)), dialed: [], grab: null, wrong: 0, call: null} }
 function dialDigit(s: Dial, d: number): Cue[] {
   if (d !== s.number[s.dialed.length]) { s.wrong++; s.dialed = []; return ['bounce'] }
   s.dialed.push(d)
@@ -273,11 +279,11 @@ export const CARD_PHASES: Readonly<Record<CardActId, readonly string[]>> = {
 }
 /** the goal and the hint of the moment: `story.act.<act>.goal.<phase>` / `.hint.<phase>` (a phase is the variant when there is one step) */
 const cardWords = (s: {act: string; phase: string}) => ({goal: `story.act.${s.act}.goal.${s.phase}`, hint: `story.act.${s.act}.hint.${s.phase}`})
-type Def<S extends CardActState> = {start: (o: {seed: number; v?: string}) => S; step: (s: S, dt: number) => Cue[]; input: (s: S, i: ActInput) => Cue[]; tap: (s: S) => Cue[]; result: (s: S) => ActResult; meter: (s: S) => number}
+type Def<S extends CardActState> = {start: (o: {seed: number; v?: string; level?: number}) => S; step: (s: S, dt: number) => Cue[]; input: (s: S, i: ActInput) => Cue[]; tap: (s: S) => Cue[]; result: (s: S) => ActResult; meter: (s: S) => number; limit: (s: S) => number; tier: (s: S) => 'scrappy' | 'missed'}
 const reg = <S extends CardActState>(id: CardActId, d: Def<S>) => registerAct<S>({id, ...d, words: cardWords, draw: drawCard})
-reg<Kit>('kit-detective', {start: o => kit(o.seed, o.v), step: kitStep, input: kitInput, tap: kitTap, result: kitResult, meter: s => s.items.filter(k => k.pile !== null).length / s.items.length})
-reg<Stk>('sticker-triangle', {start: o => sticker(o.seed), step: stkStep, input: stkInput, tap: stkTap, result: stkResult, meter: s => (s.phase === 'paste' ? 0.5 + 0.5 * clamp(1 - Math.abs(s.angle) / 0.5) : 0.5 * s.cards.filter(c => c.took !== null).length / s.cards.length)})
-reg<Tile>('tile-flick', {start: o => tile(o.seed), step: tileStep, input: tileInput, tap: tileTap, result: tileResult, meter: s => s.flicks / TILE.flicks})
-reg<Scarf>('lost-scarf', {start: () => scarf(), step: scarfStep, input: scarfInput, tap: scarfTap, result: scarfResult, meter: s => (s.phase === 'kid' ? 0.5 : 0) + 0.5 * clamp(Math.abs(s.ang) / SCARF.loop)})
-reg<Hunt>('programme-hunt', {start: o => hunt(o.seed), step: huntStep, input: huntInput, tap: huntTap, result: huntResult, meter: s => (s.phase === 'pick' ? 0.5 : (s.phase === 'knot' ? 0.5 : 0) + 0.5 * clamp(s.dwell / HUNT.dwellS))})
-reg<Dial>('phone-call', {start: o => dial(o.seed), step: dialStep, input: dialInput, tap: dialTap, result: dialResult, meter: s => s.dialed.length / s.number.length})
+reg<Kit>('kit-detective', {limit: () => KIT.limitS, tier: s => (s.items.every(k => k.pile !== null) ? 'scrappy' : 'missed'), start: o => kit(o.seed, o.v, o.level ?? 0), step: kitStep, input: kitInput, tap: kitTap, result: kitResult, meter: s => s.items.filter(k => k.pile !== null).length / s.items.length})
+reg<Stk>('sticker-triangle', {limit: () => STK.limitS, tier: s => (s.done && s.phase === 'paste' ? 'scrappy' : 'missed'), start: o => sticker(o.seed, o.level ?? 0), step: stkStep, input: stkInput, tap: stkTap, result: stkResult, meter: s => (s.phase === 'paste' ? 0.5 + 0.5 * clamp(1 - Math.abs(s.angle) / 0.5) : 0.5 * s.cards.filter(c => c.took !== null).length / s.cards.length)})
+reg<Tile>('tile-flick', {limit: () => TILE.limitS, tier: s => (s.best !== null ? 'scrappy' : 'missed'), start: o => tile(o.seed, o.level ?? 0), step: tileStep, input: tileInput, tap: tileTap, result: tileResult, meter: s => s.flicks / TILE.flicks})
+reg<Scarf>('lost-scarf', {limit: () => SCARF.limitS, tier: s => (s.mine !== null && s.kid === 'tied' ? 'scrappy' : 'missed'), start: () => scarf(), step: scarfStep, input: scarfInput, tap: scarfTap, result: scarfResult, meter: s => (s.phase === 'kid' ? 0.5 : 0) + 0.5 * clamp(Math.abs(s.ang) / SCARF.loop)})
+reg<Hunt>('programme-hunt', {limit: () => HUNT.limitS, tier: s => (s.phase !== 'seam' ? 'scrappy' : 'missed'), start: o => hunt(o.seed, o.level ?? 0), step: huntStep, input: huntInput, tap: huntTap, result: huntResult, meter: s => (s.phase === 'pick' ? 0.5 : (s.phase === 'knot' ? 0.5 : 0) + 0.5 * clamp(s.dwell / HUNT.dwellS))})
+reg<Dial>('phone-call', {limit: () => DIAL.deadline, tier: s => (s.call === 'late' ? 'scrappy' : 'missed'), start: o => dial(o.seed, o.level ?? 0), step: dialStep, input: dialInput, tap: dialTap, result: dialResult, meter: s => s.dialed.length / s.number.length})
