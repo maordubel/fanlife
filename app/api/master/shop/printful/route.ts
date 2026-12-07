@@ -3,7 +3,8 @@ import {adminOrCron} from '@/lib/master/admin'
 import {sameOrigin} from '@/lib/master/request'
 import {LIBRARY,thumb} from '@/lib/shop/library'
 import {FULL_SET} from '@/lib/shop/printful/plan'
-import {finishMockups,makeSet} from '@/lib/shop/printful/make'
+import {finishMockups,importFromStore,inspireFrom,makeFrom,makeSet} from '@/lib/shop/printful/make'
+import {SUBJECT_IDS} from '@/lib/shop/subjects'
 import {pfClient,pfToken,readPf,savePfToken,updatePf} from '@/lib/shop/printful/store'
 import {forgetPublicShop,readShop} from '@/lib/shop/store'
 export const dynamic='force-dynamic'
@@ -22,7 +23,9 @@ export async function POST(r:Request){
  const b=await r.json().catch(()=>({})) as Record<string,unknown>,action=cron?'finish':String(b.action??'')
  try{
   switch(action){
-   case 'finish':{const n=await finishMockups().catch(()=>0);if(n)forgetPublicShop();return json({finished:n,...(cron?{}:await state())})}
+   case 'finish':{const got=await importFromStore().catch(()=>[]),n=await finishMockups().catch(()=>0);if(n||got.length)forgetPublicShop();return json({finished:n,imported:got.length,...(cron?{}:await state())})}
+   case 'inspire':{const keys=(Array.isArray(b.keys)?b.keys:[]).filter((k):k is string=>typeof k==='string').slice(0,12);if(!keys.length)return json({error:'Tick at least one product.'},400)
+    const made=await inspireFrom(String(b.id??''),keys);await finishMockups().catch(()=>0);forgetPublicShop();return json({made:made.length,failed:made.filter(p=>p.status==='error').map(p=>`${p.title}: ${p.error}`),...await state()})}
    case 'token':{const t=String(b.token??'').trim();if(!/^[A-Za-z0-9]{20,100}$/.test(t))return json({error:'That does not look like a Printful token.'},400)
     await savePfToken(t);await updatePf(d=>{d.settings.storeId=null});await pfClient();return json(await state())}
    case 'settings':{await updatePf(d=>{const s=d.settings;if(typeof b.on==='boolean')s.on=b.on;if(typeof b.autoConfirm==='boolean')s.autoConfirm=b.autoConfirm
@@ -30,6 +33,18 @@ export async function POST(r:Request){
    case 'make':{const pic=String(b.pic??''),keys=(Array.isArray(b.keys)?b.keys:[]).filter((k):k is string=>typeof k==='string').slice(0,12)
     if(!pic||!keys.length)return json({error:'Choose a picture and at least one product.'},400)
     const made=await makeSet(pic,keys);await finishMockups().catch(()=>0);forgetPublicShop();return json({made:made.length,failed:made.filter(p=>p.status==='error').map(p=>`${p.title}: ${p.error}`),...await state()})}
+   case 'design':{// a design made elsewhere (a picture address): kept in Printful's file library, then a set made from it, under its club
+    const url=String(b.url??''),name=String(b.name??'').trim().slice(0,60),subject=SUBJECT_IDS.includes(String(b.subject))?String(b.subject):'fanlife'
+    const keys=(Array.isArray(b.keys)?b.keys:[]).filter((k):k is string=>typeof k==='string').slice(0,12)
+    if(!/^https:\/\//.test(url)||!name||!keys.length)return json({error:'A picture address, a name and at least one product.'},400)
+    const api=await pfClient();let f=await api.addFile(url,`${name.replace(/[^A-Za-z0-9-]+/g,'-')}.png`)
+    for(let i=0;i<20&&f.status!=='ok';i++){await new Promise(r=>setTimeout(r,3000));f=await api.file(f.id)}
+    if(f.status!=='ok'||!f.url)return json({error:`Printful could not keep the picture (${f.status}).`},502)
+    const made=await makeFrom({file:{url:f.url,name}},name,keys,subject);await finishMockups().catch(()=>0);forgetPublicShop()
+    return json({made:made.length,failed:made.filter(p=>p.status==='error').map(p=>`${p.title}: ${p.error}`),file:f.url,...await state()})}
+   case 'dropKey':{// a two-hour key for the design drop (app/api/shop/drop): Flow's page hands pictures to the shop with it
+    const {randomBytes}=await import('node:crypto'),{fileArea}=await import('@/lib/master/files'),key=randomBytes(24).toString('hex')
+    await fileArea('shop-secret').update<{key?:string;until?:string}>('drop.json',{},()=>({key,until:new Date(Date.now()+2*36e5).toISOString()}));return json({key})}
    case 'visible':{await updatePf(d=>{const p=d.products.find(x=>x.id===b.id);if(p)p.visible=!!b.on});forgetPublicShop();return json(await state())}
    case 'remove':{const d0=await readPf(),p=d0.products.find(x=>x.id===b.id);if(!p)return json({error:'No such product.'},404)
     if(p.syncId){const api=await pfClient();await api.removeProduct(p.syncId).catch(()=>null)}

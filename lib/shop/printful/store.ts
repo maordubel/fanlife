@@ -18,7 +18,9 @@ export async function savePfToken(token:string){await secret.update<{token:strin
 export async function pfClient(){
  const t=await pfToken();if(!t)throw new Error('Printful is not connected yet. Save the token in Shop → Printful.')
  let d=await readPf()
- if(!d.settings.storeId){const s=(await printful(t).stores()).find(x=>/api|manual/i.test(x.type)&&/site/i.test(x.name))??(await printful(t).stores()).find(x=>/api|manual/i.test(x.type))
-  if(!s)throw new Error('Printful has no “Manual order / API” store yet.');d=await updatePf(x=>{x.settings.storeId=s.id})}
+ if(!d.settings.storeId){const all=await printful(t).stores(),api=(x:{type:string})=>/api|manual|native/i.test(x.type)
+  // the API store: by its name first ("FAN LIFE Site"), else the one store that is not a marketplace's
+  const s=all.find(x=>/site/i.test(x.name)&&!/ebay|etsy|shopify|amazon/i.test(x.type))??all.find(api)
+  if(!s)throw new Error(`Printful has no “Manual order / API” store yet (stores: ${all.map(x=>`${x.name} · ${x.type}`).join(', ')}).`);d=await updatePf(x=>{x.settings.storeId=s.id})}
  return printful(t,d.settings.storeId)
 }
