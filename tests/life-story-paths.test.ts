@@ -156,7 +156,7 @@ function live(seed: number, code: string | null, club: string | null, target?: s
   const r = rng(seed), need = target ? needed([target]) : code ? needed(pathByCode(code)!.stages) : new Set<string>(), w = code || target ? wanted(code ?? '-', need) : new Set<string>()
   const first = new Set((target ? [target] : code ? pathByCode(code)!.stages : []).flatMap(id => { const sc = PATH_SCENES.find(x => x.id === id)!; return [...(sc.open ?? []), ...(sc.has ?? [])] }))
   let s = withTrack(newLife(), club)
-  for (let turn = 0; turn < 3000 && !isFinished(s); turn++) {
+  for (let turn = 0; turn < 3000 && !over(s); turn++) {
     const offers = nextMissions(s)
     expect(offers.length, `seed ${seed} age ${s.age}: nothing offered`).toBeGreaterThan(0)
     const mains = offers.filter(o => o.why === 'main')
@@ -175,6 +175,8 @@ function live(seed: number, code: string | null, club: string | null, target?: s
 }
 /** the last away day with Dad (LAST.01–04, `last-away` once round 3's chapters land), else the written life's last chapter */
 const LAST = missionById('last-away') ? 'last-away' : ENDING
+/** the life is over when the spine is behind him and the last away day is lived */
+const over = (s: StoryState) => isFinished(s) && s.done.includes(LAST)
 const clubFor = (code: string) => (code === 'JOB21' ? 'hapoel-tel-aviv' : 'celtic')
 
 describe('the paths: seeded lives reach every one, and every one converges', {timeout: 600_000}, () => {
@@ -200,7 +202,7 @@ describe('the paths: seeded lives reach every one, and every one converges', {ti
     for (let seed = 1; seed <= 6; seed++) {
       const r = rng(seed * 31)
       let s = withTrack(newLife(), seed % 2 ? 'hapoel-tel-aviv' : 'atalanta')
-      for (let i = 0; i < 4000 && !isFinished(s); i++) {
+      for (let i = 0; i < 4000 && !over(s); i++) {
         const o = nextMissions(s); expect(o.length).toBeGreaterThan(0)
         if (r() < 0.05) { s = endDay(s).state; continue }
         const pick = o[Math.floor(r() * o.length)]!, how = pick.approaches[Math.floor(r() * pick.approaches.length)]!, cs = pick.mission.complication?.choices ?? []
