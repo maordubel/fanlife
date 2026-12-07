@@ -1,66 +1,11 @@
-{
- "split": [
-  "Stari plac Split",
-  "Hajduk Split 1950",
-  "Torcida Split",
-  "Poljud stadium Torcida",
-  "Split Croatia riva"
- ],
- "brazil": [
-  "Maracana 1950 World Cup crowd",
-  "1950 FIFA World Cup final Maracana"
- ],
- "zagreb": [
-  "Zagreb 1950s"
- ],
- "milan68": [
-  "Milan 1968 student protest",
-  "Sessantotto Milano",
-  "San Siro stadium 1960s",
-  "Stadio San Siro curva sud",
-  "Fossa dei Leoni"
- ],
- "genoa": [
-  "Stadio Luigi Ferraris Marassi",
-  "Sampdoria Gradinata Sud",
-  "Ernesto Cucchiaroni",
-  "Sampdoria 1960s"
- ],
- "rome": [
-  "Stadio Olimpico Roma 1970s",
-  "Stadio Olimpico Rome curva",
-  "Lazio Roma derby",
-  "Vincenzo Paparelli"
- ],
- "italyultras": [
-  "ultras Italy flares curva",
-  "tifo choreography curva",
-  "Italian ultras banner"
- ],
- "years": [
-  "Anni di piombo",
-  "Italy 1970s protest"
- ],
- "_drive": [
-  {
-   "id": "1E3e5WrBa93pEwCAPerMwxd2mOIciTqYu",
-   "name": "cobblestone.mp3"
-  },
-  {
-   "id": "1xDoCo0eOn4cTjISWNFm3LEi4qceBDlJe",
-   "name": "daysounds.mp3"
-  },
-  {
-   "id": "1xZRkSJ2DbPnhLiJgQ-TVTFxOkn-3HkZ0",
-   "name": "third_table.mp3"
-  },
-  {
-   "id": "1lOT6NY02JE-1TnMPcj5yvRn_ggJ39XuI",
-   "name": "syntagma.mp3"
-  },
-  {
-   "id": "1ZUl4Bnq3x8AEI-Z0LO8jnnNFjZtggToX",
-   "name": "hustle.mp3"
-  }
- ]
-}
+{"milan":["Curva Sud Milano","AC Milan ultras curva sud","San Siro curva sud tifo","Fossa dei Leoni banner"],
+ "inter":["Curva Nord Inter","Inter ultras curva nord","San Siro Inter fans choreography"],
+ "juve":["Juventus ultras curva","Juventus Stadium curva sud"],
+ "banner":["ultras banner stadium","striscione ultras","football fans banner upside down","stolen banner ultras"],
+ "capo":["capo ultras megaphone","ultras megaphone fence","football ultras drum","tamburo ultras"],
+ "tifo":["tifo choreography stadium","coreografia curva","football choreography flags","card display football stadium"],
+ "france":["Parc des Princes Virage Auteuil","Stade Velodrome Virage Sud","Commando Ultra 84"],
+ "england":["football casuals","Stone Island","English football terrace 1980s","football hooligans 1980s"],
+ "money":["ultras merchandise stall","fanzine football","ultras scarves stall"],
+ "police":["police stadium Italy","Polizia di Stato stadio","riot police football"],
+ "pyro":["pyrotechnics football stadium","flares curva","Bengal fire football fans"]}
