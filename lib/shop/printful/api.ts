@@ -31,6 +31,9 @@ export function printful(token:string,storeId?:number|null){
   product:(id:number)=>call<SyncProduct>('Reading the product','/store/products/'+id),
   removeProduct:(id:number)=>call<object>('Removing the product','/store/products/'+id,{method:'DELETE'}),
   shipping:(body:unknown)=>call<{id:string;rate:string;currency:string;minDeliveryDays?:number;maxDeliveryDays?:number}[]>('Reading shipping rates','/shipping/rates',{method:'POST',body}),
+  /** keep a picture in Printful's file library (it fetches the address once): its own permanent address comes back */
+  addFile:(url:string,filename:string)=>call<{id:number;url?:string|null;preview_url?:string|null;status:string}>('Saving the design file',`/files`,{method:'POST',body:{url,filename}}),
+  file:(id:number)=>call<{id:number;url?:string|null;preview_url?:string|null;status:string}>('Reading the design file','/files/'+id),
   createOrder:(body:unknown,confirm:boolean)=>call<{id:number;status:string;dashboard_url?:string}>('Creating the print order',`/orders${confirm?'?confirm=true':''}`,{method:'POST',body}),
   order:(id:string|number)=>call<{id:number;status:string;shipments?:{carrier:string;tracking_number:string;tracking_url:string}[]}>('Reading the print order','/orders/'+id),
  }
