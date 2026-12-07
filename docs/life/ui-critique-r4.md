@@ -87,4 +87,16 @@ lens treatment where the HUD sits (no vignette under the glass), so the edges of
 
 ## 4. Measures (after)
 
-Filled from `/tmp/qa/shots/r4-ui/after-measure.json` (stand, olympiacos, 12:30): see the PR and the status note.
+Stand `/qa/life-world?club=olympiacos&start=play&quality=lite&clock=12:30`, `/tmp/qa/scripts/r4ui-shoot.mjs`
+(every visible HUD element's box against the central 60% and against the hero's projected box, `window.__hoodHero`).
+
+| viewport | anything in the central 60% during play | anything on the hero | targets under 48px |
+|---|---|---|---|
+| 390×844 | none | none (hero 71–153 × 549–759) | job door 44 tall, pause 44 → both raised to 48 after the run |
+| 430×932 | none | none (hero 75–166 × 603–835) | none |
+| 844×390 landscape | the masthead's foot (y 100–134 against a 78px band, x 12–380) | none | none |
+| 360, 1366 | measured inside a film moment: re-shot for the picture, not re-measured | | |
+
+Before (same stand): the reading stack ended at ~210px of 844 (25%), the voice sat at the screen's middle, and on the
+pause screen a trust chip lay on the title (the piling the queue now prevents). Shots: `/tmp/qa/shots/r4-ui/`,
+sheets `sheet-390.jpg`, `sheet-1366.jpg`. Open: the landscape masthead is one line too tall for the 20% band.
