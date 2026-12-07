@@ -18,7 +18,7 @@ export function EntryCard({w, view, crest, onGo}: {w: W; view: EntryView; crest:
       <div className={css.stub}>
         <p className={css.kicker}>{say(view.kicker)}</p>
         {view.name && <h2 className={css.name}>{view.name}</h2>}
-        <ul className={css.lines}>{view.lines.map((l, i) => <li key={i} data-first={i === 0 ? 'true' : undefined}>{say(l)}</li>)}</ul>
+        <ul className={css.lines}>{view.lines.map((l, i) => <li key={i} data-first={i === 0 && view.kind === 'who' ? 'true' : undefined}>{say(l)}</li>)}</ul>
         {view.thought && <p className={css.thought}>{view.thought}</p>}
         {crest && <img className={css.crest} src={crest} alt="" decoding="async" />}
         <i className={css.tear} aria-hidden="true" />

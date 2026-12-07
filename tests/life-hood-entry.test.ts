@@ -55,8 +55,8 @@ describe('the entry · the first scene', () => {
     let t = 0, shots = new Set<number>()
     for (const sh of f.shots) { const fr = filmFrame('on-the-shoulders', t + sh.dur / 2, world); shots.add(fr.shot); expect(fr.hero.up, `shot ${fr.shot}`).toBeGreaterThan(0.5); t += sh.dur }
     expect(shots.size).toBe(5)
-    // the place, the club and the words: a title, the club's colours, four lines of the family
-    expect(f.shots.map(s => s.insert ?? null)).toEqual(expect.arrayContaining(['title', 'scarf']))
+    // the place and the words: the town's title, four lines of the family
+    expect(f.shots.map(s => s.insert ?? null)).toContain('title')
     for (const s of f.shots) if (s.caption) expect(word(s.caption), s.caption).toBe(true)
   })
 

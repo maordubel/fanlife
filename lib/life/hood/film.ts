@@ -274,9 +274,9 @@ const ON_THE_SHOULDERS: Film = {
     // his face, up there: close, from in front and below
     {dur: 3.2, lens: 'close', caption: 'film.on-the-shoulders.1', at: (k, g) => { const dad = add(g.H, g.u, mix(-4.6, -4.0, k)), boy = add(dad, g.u, -0.06), f = fwd(g)
       return {cam: {...cam(add(add(dad, g.u, 1.7), g.r, 0.55), 1.95, boy, 2.35, g.tall ? 40 : 34), near: 0.3}, hero: {...boy, face: f, up: SHOULDERS_UP, pose: {mood: k < 0.5 ? 'surprised' : 'smile', lookDown: -0.45, joy: 0.9}}, other: {...dad, face: f, pose: {speed: 0.8, mood: 'smile', lookDown: -0.2, reach: 'shoulder'}}} }},
-    // the street to the ground from where he sits: high, carried; the club's colours unfold on the glass
-    {dur: 4.2, lens: 'dolly', caption: 'film.on-the-shoulders.2', insert: 'scarf', cue: 'swell', at: (k, g) => { const dad = add(g.H, g.u, mix(-4.0, 0, k)), boy = add(dad, g.u, -0.06), f = fwd(g)
-      return {cam: {...cam(add(dad, g.u, 0.05), 2.45 + Math.sin(k * 16) * 0.03, add(dad, g.u, 10), 1.9, 52), near: 0.4}, hero: {...boy, face: f, up: SHOULDERS_UP, pose: {mood: 'surprised', lookDown: -0.4}}, other: {...dad, face: f, pose: {speed: 1.2, mood: 'warm', reach: 'shoulder'}}} }},
+    // the street to the ground, the two of them from behind and below, walking into the noise (the club is the colour of every back in front of them)
+    {dur: 4.2, lens: 'dolly', caption: 'film.on-the-shoulders.2', cue: 'swell', at: (k, g) => { const dad = add(g.H, g.u, mix(-4.0, 0, k)), boy = add(dad, g.u, -0.06), f = fwd(g)
+      return {cam: cam(add(add(dad, g.u, -3.4), g.r, 0.5), 1.05, add(dad, g.u, 9), 2.4, g.tall ? 52 : 44), hero: {...boy, face: f, up: SHOULDERS_UP, pose: {mood: 'surprised', lookDown: -0.4}}, other: {...dad, face: f, pose: {speed: 1.2, mood: 'warm', reach: 'shoulder'}}} }},
     // the crowd goes up, and the frame goes up with it
     {dur: 3.4, lens: 'dolly', caption: 'film.on-the-shoulders.3', cue: 'crowd', at: (k, g) => { const dad = g.H, boy = add(dad, g.u, -0.06), f = fwd(g)
       return {cam: {...cam(add(dad, g.u, 0.05), mix(2.45, 3.1, ease(k)), add(dad, g.u, 10), mix(1.9, 4.4, ease(k)), mix(52, 60, k)), near: 0.4}, hero: {...boy, face: f, up: SHOULDERS_UP, pose: {mood: 'laugh', celebrate: k > 0.25, joy: 1}}, other: {...dad, face: f, pose: {mood: 'proud', celebrate: k > 0.3, joy: 1}}} }},
