@@ -42,6 +42,9 @@ export async function POST(r:Request){
     if(f.status!=='ok'||!f.url)return json({error:`Printful could not keep the picture (${f.status}).`},502)
     const made=await makeFrom({file:{url:f.url,name}},name,keys,subject);await finishMockups().catch(()=>0);forgetPublicShop()
     return json({made:made.length,failed:made.filter(p=>p.status==='error').map(p=>`${p.title}: ${p.error}`),file:f.url,...await state()})}
+   case 'dropKey':{// a two-hour key for the design drop (app/api/shop/drop): Flow's page hands pictures to the shop with it
+    const {randomBytes}=await import('node:crypto'),{fileArea}=await import('@/lib/master/files'),key=randomBytes(24).toString('hex')
+    await fileArea('shop-secret').update<{key?:string;until?:string}>('drop.json',{},()=>({key,until:new Date(Date.now()+2*36e5).toISOString()}));return json({key})}
    case 'visible':{await updatePf(d=>{const p=d.products.find(x=>x.id===b.id);if(p)p.visible=!!b.on});forgetPublicShop();return json(await state())}
    case 'remove':{const d0=await readPf(),p=d0.products.find(x=>x.id===b.id);if(!p)return json({error:'No such product.'},404)
     if(p.syncId){const api=await pfClient();await api.removeProduct(p.syncId).catch(()=>null)}
