@@ -18,7 +18,7 @@ import type {ArchiveRef} from '@/lib/life/universal/types'
 import {acceptJob, offerJobs, type HoodRun} from '../run'
 import type {TalkChoice, TalkNode, TalkScript} from '../talk'
 import type {HoodJob, PersonId} from '../types'
-import {accept as acceptMission, SKIP, ahead, applyEffects, endDay, isFinished, missionById, MISSIONS, newLife, nextMissions, resolve, stageOf, walkAway, waits} from './director'
+import {accept as acceptMission, SKIP, ahead, applyEffects, endDay, isFinished, missionById, MISSIONS, nextChapter, newLife, nextMissions, resolve, stageOf, walkAway, waits} from './director'
 import {toHoodJob, walkableNear, type StoryJobPlan} from './job'
 import {MOMENTS, momentFlag} from './moments'
 import {layFinds} from './challenge/run'
@@ -313,7 +313,7 @@ export function beatsAfter(o: {mission: Mission; approach: string; events: Story
   if (o.mission.kind === 'main' && o.night && o.canWatch) out.push({k: 'watch', mission: o.mission.id, night: o.night})
   if (o.mission.kind !== 'standing') out.push({k: 'aftermath', mission: o.mission.id, night: o.mission.kind === 'main' ? o.night : null, delta: o.delta, approach: o.approach})
   for (const e of o.events) {
-    if (e.k === 'bridge') { const next = ahead(o.state)[0] ?? null; out.push({k: 'chapter', from: e.from, to: e.to, next: next?.id ?? null, stage: stageOf(e.to)}) }
+    if (e.k === 'bridge') { const next = nextChapter(o.state); out.push({k: 'chapter', from: e.from, to: e.to, next: next?.id ?? null, stage: stageOf(e.to)}) }
     if (e.k === 'stage-end') out.push({k: 'stage-end', stage: e.stage})
   }
   return out
@@ -321,7 +321,7 @@ export function beatsAfter(o: {mission: Mission; approach: string; events: Story
 
 /** the card a new life opens on: the first chapter's title */
 export function openingBeat(state: StoryState): Beat {
-  const next = ahead(state)[0] ?? null
+  const next = nextChapter(state)
   return {k: 'chapter', from: null, to: state.age, next: next?.id ?? null, stage: stageOf(state.age)}
 }
 

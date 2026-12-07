@@ -19,6 +19,9 @@ const on = (f: string) => (s: S) => !!s.flags[f]
 
 /** a line that is said differently because of what he did: the first that holds wins */
 export const MEMORIES: readonly {key: string; when: (s: S) => boolean; to: string}[] = [
+  // the same thing, met a second time (the entry round, 7.12.2026): the scarf and the shirt are already his, so the chapter knows it
+  {key: 'story.m.f02-colour.offer', when: s => s.keeps.includes('scarf'), to: 'story.mem.f02-colour.offer.scarf'},
+  {key: 'story.m.f03-window.offer', when: s => s.keeps.includes('shirt'), to: 'story.mem.f03-window.offer.shirt'},
   // the empty seat let go: the night stayed in (4.5, quiet and skippable)
   {key: 'story.m.the-empty-seat.aftermath', when: is('story:how:the-empty-seat', 'skip'), to: 'story.m.the-empty-seat.skipped'},
   // the night at twelve, said back at seventeen

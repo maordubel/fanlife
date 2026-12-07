@@ -4,6 +4,7 @@
  * has taken on, where he has been. A line he taps is a line he chose: "Look for him" puts that person on the glass,
  * "Mark the way" puts a place on it. Nothing here starts a mission. No words in code.
  */
+import type React from 'react'
 import css from './hood.module.css'
 import {Icon} from './Icons'
 import type {Notebook} from '@/lib/life/hood/notebook'
@@ -11,7 +12,7 @@ import {DREAMS, type DreamId, type DreamView} from '@/lib/life/hood/dream'
 
 type W = (k: string, v?: Record<string, string>) => string
 
-export function NotebookScreen({w, book, who, place, looking, waypoint, onLook, onWay, onClose, dream, onDream}: {w: W; book: Notebook; /** his dream (dream.ts): `can` from thirteen, `view` once he has written one */ dream?: {can: boolean; view: DreamView | null}; onDream?: (id: DreamId | null) => void; who: (id: string) => string; place: (id: string) => string; /** the person he chose to look for */ looking: string | null; waypoint: string | null; onLook: (who: string | null) => void; onWay: (place: string | null) => void; onClose: () => void}) {
+export function NotebookScreen({w, book, who, place, looking, waypoint, onLook, onWay, onClose, dream, onDream, children}: {/** a page under the lists (the entry round: the life so far) */ children?: React.ReactNode; w: W; book: Notebook; /** his dream (dream.ts): `can` from thirteen, `view` once he has written one */ dream?: {can: boolean; view: DreamView | null}; onDream?: (id: DreamId | null) => void; who: (id: string) => string; place: (id: string) => string; /** the person he chose to look for */ looking: string | null; waypoint: string | null; onLook: (who: string | null) => void; onWay: (place: string | null) => void; onClose: () => void}) {
   return (
     <section className={css.lgScreen + ' ' + css.lgNotebook} data-solid="true" aria-label={w('hood.note.title')} data-life="hood-notebook">
       <div className={css.lgBar}>
@@ -55,6 +56,7 @@ export function NotebookScreen({w, book, who, place, looking, waypoint, onLook, 
             </div>
           ))}
         </section>
+        {children}
       </div>
     </section>
   )

@@ -1,0 +1,56 @@
+/**
+ * LIFE · the hood — THE ORDER OF A LIFE (owner, 7.12.2026: "the chronological order of the story still does not start
+ * well … close the gaps, connect the dots"). Pure.
+ *
+ * Three rules the director keeps on top of the spine (`director.nextMissions`), each one a gap a seeded life showed:
+ *
+ *   1. THE SHARED CHAPTERS ARE LIVED AT THEIR AGE. The screenplay's chapters (OPEN, F01–F32) are the spine of every life,
+ *      written for an age. The next written chapter does not move the life on past one of them: while a shared chapter
+ *      of a younger age (or the OPEN morning, which comes before anything else) is waiting for him, the next main
+ *      chapter waits too. Before this, a life of six reached twenty-one with the drawer of seven still offered.
+ *   2. AN ELECTIVE BELONGS TO ITS STAGE. A small chapter of childhood (a card, a path scene, a biography) that was never
+ *      taken is not offered to a man of twenty: it closes when the stage it was written for is behind him.
+ *   3. ONE CHAPTER AT A TIME. While a shared chapter is in front of him, the club's own chapter (`local-*`, `found-*`) waits for the
+ *      next free day, so two chapters never fight over the same afternoon.
+ */
+import {STAGES, type Mission, type StageId, type StoryState} from './types'
+import {CHAPTERS, CHAPTERS_LATE} from './script'
+
+/** the shared chapters every life lives, in the screenplay's order */
+export const CORE: readonly string[] = [...CHAPTERS, ...CHAPTERS_LATE].map(c => c.id)
+const CORE_SET = new Set(CORE)
+export const isCore = (id: string): boolean => CORE_SET.has(id)
+/** the shared chapters lived before the main chapter of their own age (the first morning comes before the first match) */
+export const BEFORE_SAME_AGE: ReadonlySet<string> = new Set(['open-radio', 'open-wall'])
+
+/** (the life also moves on to a shared chapter's own age: `director.nextAge`) */
+const stageIx = (age: number): number => { const i = STAGES.findIndex(s => age >= s.ages[0] && age <= s.ages[1]); return i < 0 ? STAGES.length - 1 : i }
+export const stageAtAge = (age: number): StageId => STAGES[stageIx(age)]!.id
+
+/** a small chapter he may take or leave: not shared, not a big night's week, not a club's own track, not the ending's chain */
+export function isElective(m: Pick<Mission, 'id' | 'kind' | 'prep' | 'needs'>): boolean {
+  if (m.kind !== 'side' || isCore(m.id) || m.prep) return false
+  if ((m.needs?.has ?? []).some(f => f.startsWith('track:'))) return false
+  return !/^(found-|famend|last-)/.test(m.id)
+}
+
+/** rule 2: an elective whose stage is behind him */
+export const expired = (state: Pick<StoryState, 'age'>, m: Pick<Mission, 'id' | 'kind' | 'prep' | 'needs' | 'age'>): boolean =>
+  isElective(m) && stageIx(state.age) > stageIx(m.age)
+
+/**
+ * Rule 1: the shared chapter the next main chapter waits for, or null. `available` says whether a mission could be
+ * offered now (its age is reached and its needs hold): a chapter that cannot be offered never holds anything up.
+ */
+export function heldBy(state: Pick<StoryState, 'age' | 'done'>, next: Pick<Mission, 'id' | 'age'> | null, available: (id: string) => boolean): string | null {
+  if (!next) return null
+  for (const id of CORE) {
+    if (state.done.includes(id) || !available(id)) continue
+    const c = [...CHAPTERS, ...CHAPTERS_LATE].find(x => x.id === id)!
+    if (c.age < next.age || (c.age === next.age && BEFORE_SAME_AGE.has(id))) return id
+  }
+  return null
+}
+
+/** rule 3: the club's own chapter waits while a shared one is in front of him */
+export const isLocal = (id: string): boolean => id.startsWith('local-') || id.startsWith('found-')

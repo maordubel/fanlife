@@ -17,7 +17,7 @@ export type FilmId = 'last-shot' | 'the-scarf' | 'first-shirt' | 'with-dad' | 's
 export type FilmLens = 'crane' | 'dolly' | 'close' | 'long' | 'plate' | 'match'
 export type FilmMood = 'neutral' | 'warm' | 'smile' | 'laugh' | 'proud' | 'surprised'
 export type FilmPose = {speed?: number; mood?: FilmMood; joy?: number; lookDown?: number; celebrate?: boolean; gesture?: 'give' | 'thumb' | 'shoulder' | 'shrug' | 'wave' | 'scarfOn' | 'ruffle' | null; /** his hand goes to the boy: chest (handing over) or shoulder */ reach?: 'chest' | 'shoulder' | null; bend?: number}
-export type FilmActor = {x: number; z: number; /** the way he faces, radians (atan2(dx, dz)) */ face: number; pose: FilmPose}
+export type FilmActor = {x: number; z: number; /** the way he faces, radians (atan2(dx, dz)) */ face: number; pose: FilmPose; /** lifted off the ground this far (metres): a boy on his father's shoulders */ up?: number}
 export type FilmCam = {x: number; y: number; z: number; lx: number; ly: number; lz: number; fov: number; /** nothing nearer the lens than this is in the picture (a bollard, a post beside a lens that stands in the street) */ near?: number}
 export type FilmInsert = 'shirt' | 'scarf' | 'night' | /** a bridge's glass: the bill on the wall changing decade, the radio dial, the title (year, age, place: never a result) */ 'bill' | 'dial' | 'title' | null
 export type FilmFrame = {id: FilmId; shot: number; /** the first frame of a shot: a cut, nothing eases across it */ cut: boolean; k: number; cam: FilmCam; hero: FilmActor; cast: (FilmActor & {who: string})[]; caption: string | null; insert: FilmInsert; done: boolean; /** the film's child has the scarf on in this frame (absent: on) */ kidScarf?: boolean; /** the scarf is round his neck in this frame (absent: as the life has it) */ scarf?: boolean; /** a thing held up in the picture (the season's real shirt): where it is, which way it faces, how wide */ prop: FilmProp | null; /** how the shot is taken (bridges) */ lens?: FilmLens; /** the body and the bills turn to the new age as this shot opens (the host does it under the cut) */ mark?: 'turn'; /** the hour the street is lit by in this shot (minutes), when the shot is of another hour than now */ clock?: number}
@@ -257,22 +257,32 @@ const FIRST_ARRIVAL: Film = {
 }
 
 /**
- * ON THE SHOULDERS (Hapoel Tel Aviv's opening, the book's 1983): no control, no clock, no score, no button to press. The
- * picture is a child's on his father's shoulders, from the street to the grass, held low and close at first; when the
- * crowd rises, the whole frame rises with it. Then a cut to the alley, and the life begins.
+ * ON THE SHOULDERS — the screenplay's OPEN.01, the hook of every life (entry round, 7.12.2026; it was Hapoel Tel Aviv's
+ * alone and filmed only from the boy's eyes, so a stranger saw an empty street). Five shots, about eighteen seconds,
+ * no control, no clock, no score, skippable: the two of them coming up the street toward the noise, the boy high on his
+ * father's shoulders (`up`); his face; the street to the ground from up there with the club's colours unfurling on the
+ * glass; the crowd rising and the frame with it; and the two of them from behind, both arms up. The words are the
+ * family's; nothing on the glass is a fact.
  */
+const SHOULDERS_UP = 0.95
 const ON_THE_SHOULDERS: Film = {
   with: 'dad', after: null,
   shots: [
-    // dark and close: the back of his father's head and collar, the breath, a hand round his ankle (the near plane cuts the rest)
-    {dur: 2.6, lens: 'close', at: (k, g) => { const dad = add(g.H, g.u, -0.2)
-      return {cam: {...cam(add(dad, g.u, -0.42), 2.02, add(dad, g.u, 3), mix(1.55, 1.7, k), 30), near: 0.25}, hero: {...add(g.H, g.u, -30), face: fwd(g), pose: {}}, other: {...dad, face: fwd(g), pose: {speed: 0.9, mood: 'warm', reach: 'shoulder'}}} }},
-    // the street to the grass from the shoulders: high, carried, the ground ahead
-    {dur: 5.2, lens: 'dolly', caption: 'film.on-the-shoulders.1', cue: 'crowd', at: (k, g) => { const dad = add(g.H, g.u, mix(-FILM_WALK, 0, k))
-      return {cam: cam(add(dad, g.u, -0.15), 2.15 + Math.sin(k * 18) * 0.03, add(dad, g.u, 10), 1.6, 50), hero: {...add(g.H, g.u, -30), face: fwd(g), pose: {}}, other: {...dad, face: fwd(g), pose: {speed: 1.2, mood: 'warm', reach: 'shoulder'}}} }},
-    // the crowd rises, and the frame rises with it
-    {dur: 3.2, lens: 'dolly', cue: 'swell', at: (k, g) => { const dad = g.H
-      return {cam: cam(add(dad, g.u, -0.15), mix(2.15, 2.75, ease(k)), add(dad, g.u, 10), mix(1.6, 4.2, ease(k)), mix(50, 58, k)), hero: {...add(g.H, g.u, -30), face: fwd(g), pose: {}}, other: {...dad, face: fwd(g), pose: {mood: 'proud', celebrate: k > 0.3, joy: 1}}} }},
+    // the place: the two of them walking up the street toward the lens, the boy riding high, the street's colours behind
+    {dur: 3.4, lens: 'long', cue: 'crowd', insert: 'title', at: (k, g) => { const dad = add(g.H, g.u, mix(-7.5, -4.6, k)), boy = add(dad, g.u, -0.06), f = fwd(g)
+      return {cam: cam(add(add(dad, g.u, g.tall ? 6.2 : 5.0), g.r, 0.9), 0.95, add(dad, g.u, 0.4), 1.75, g.tall ? 50 : 40), hero: {...boy, face: f, up: SHOULDERS_UP, pose: {mood: 'smile', lookDown: -0.3, joy: 0.7}}, other: {...dad, face: f, pose: {speed: 1.1, mood: 'warm', reach: 'shoulder'}}} }},
+    // his face, up there: close, from in front and below
+    {dur: 3.2, lens: 'close', caption: 'film.on-the-shoulders.1', at: (k, g) => { const dad = add(g.H, g.u, mix(-4.6, -4.0, k)), boy = add(dad, g.u, -0.06), f = fwd(g)
+      return {cam: {...cam(add(add(dad, g.u, 1.7), g.r, 0.55), 1.95, boy, 2.35, g.tall ? 40 : 34), near: 0.3}, hero: {...boy, face: f, up: SHOULDERS_UP, pose: {mood: k < 0.5 ? 'surprised' : 'smile', lookDown: -0.45, joy: 0.9}}, other: {...dad, face: f, pose: {speed: 0.8, mood: 'smile', lookDown: -0.2, reach: 'shoulder'}}} }},
+    // the street to the ground from where he sits: high, carried; the club's colours unfold on the glass
+    {dur: 4.2, lens: 'dolly', caption: 'film.on-the-shoulders.2', insert: 'scarf', cue: 'swell', at: (k, g) => { const dad = add(g.H, g.u, mix(-4.0, 0, k)), boy = add(dad, g.u, -0.06), f = fwd(g)
+      return {cam: {...cam(add(dad, g.u, 0.05), 2.45 + Math.sin(k * 16) * 0.03, add(dad, g.u, 10), 1.9, 52), near: 0.4}, hero: {...boy, face: f, up: SHOULDERS_UP, pose: {mood: 'surprised', lookDown: -0.4}}, other: {...dad, face: f, pose: {speed: 1.2, mood: 'warm', reach: 'shoulder'}}} }},
+    // the crowd goes up, and the frame goes up with it
+    {dur: 3.4, lens: 'dolly', caption: 'film.on-the-shoulders.3', cue: 'crowd', at: (k, g) => { const dad = g.H, boy = add(dad, g.u, -0.06), f = fwd(g)
+      return {cam: {...cam(add(dad, g.u, 0.05), mix(2.45, 3.1, ease(k)), add(dad, g.u, 10), mix(1.9, 4.4, ease(k)), mix(52, 60, k)), near: 0.4}, hero: {...boy, face: f, up: SHOULDERS_UP, pose: {mood: 'laugh', celebrate: k > 0.25, joy: 1}}, other: {...dad, face: f, pose: {mood: 'proud', celebrate: k > 0.3, joy: 1}}} }},
+    // the two of them from behind, low: both arms up, the ground ahead; the line that sends him to the morning
+    {dur: 3.6, lens: 'long', caption: 'film.on-the-shoulders.4', at: (k, g) => { const dad = g.H, boy = add(dad, g.u, -0.06), f = fwd(g)
+      return {cam: cam(add(add(dad, g.u, mix(-3.6, -4.4, ease(k))), g.r, 0.4), mix(1.1, 1.4, ease(k)), add(dad, g.u, 8), 2.6, g.tall ? 52 : 44), hero: {...boy, face: f, up: SHOULDERS_UP, pose: {mood: 'proud', celebrate: k < 0.6, joy: 1}}, other: {...dad, face: f, pose: {mood: 'proud', reach: 'shoulder'}}} }},
   ],
 }
 
