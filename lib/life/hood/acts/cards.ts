@@ -245,7 +245,7 @@ const huntResult = (s: Hunt): ActResult => ({grade: s.tries === 0 && s.phase ===
 
 /* ─────────── PHONE CALL · M17: the number on the calendar, dialled hole by hole round to the stop, before the evening goes ─────────── */
 export type Dial = Core<'phone-call'> & {number: number[]; dialed: number[]; grab: {k: number; a: number; turned: number} | null; wrong: number; call: 'early' | 'late' | 'missed' | null}
-export const DIAL = {c: {x: 0.5, y: 0.55}, r: 0.3, hole: 0.075, step: Math.PI / 6.5, start: -Math.PI / 3, early: 15, deadline: 25, limitS: 30, aspect: 640 / 480} as const
+export const DIAL = {c: {x: 0.5, y: 0.55}, r: 0.3, hole: 0.075, step: Math.PI / 6.5, start: -Math.PI / 3, early: 15, deadline: 25, limitS: 30, /** the playfield's width over its height (the close-up scene is 4:5, round 4) */ aspect: 0.8} as const
 /** the hole of a digit: 1 first, 0 last, round the dial */
 export const holeIndex = (d: number) => (d === 0 ? 9 : d - 1)
 export const holeAt = (k: number): Pt => { const a = DIAL.start - k * DIAL.step; return {x: DIAL.c.x + Math.cos(a) * DIAL.r / DIAL.aspect, y: DIAL.c.y + Math.sin(a) * DIAL.r} }

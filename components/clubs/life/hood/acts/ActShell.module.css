@@ -1,0 +1,181 @@
+/*
+ * LIFE · THE ACT SHELL (round 4) — "the close-up". An act is an insert shot: the playfield is the picture, edge to edge,
+ * and everything that is not the picture sits under it on a torn ticket stub (the HUD's match-ticket language):
+ * condensed cream type, the club's livery as a stripe, round stamped buttons. Phone first: the playfield on top,
+ * the thumb's buttons at the bottom. From 960px: the playfield grows to the screen's height and the stub becomes a
+ * side panel. Tokens only (--lg-*), logical properties only, targets 48px and up, motion off with reduced motion.
+ */
+.shell {
+  --act-aspect: .8;
+  --livery: var(--club-primary, var(--lg-accent));
+  --stub: color-mix(in srgb, var(--lg-navy) 92%, var(--lg-cream));
+  --rule: color-mix(in srgb, var(--lg-cream) 20%, transparent);
+  --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+  position: absolute; inset: 0; z-index: 80;
+  display: flex; flex-direction: column;
+  background: var(--lg-navy); color: var(--lg-cream);
+  overflow: hidden; touch-action: none;
+}
+
+/* ── the picture ── */
+.stage { position: relative; flex: 1 1 auto; min-block-size: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding-block-start: var(--lg-safe-t); }
+.field {
+  position: relative; flex: none;
+  aspect-ratio: var(--act-aspect);
+  inline-size: min(100%, calc((100dvh - 250px - var(--lg-safe-t) - var(--lg-safe-b)) * var(--act-aspect)));
+  max-block-size: 100%;
+  overflow: hidden;
+  box-shadow: 0 24px 40px -24px color-mix(in srgb, var(--life-scene-black) 90%, transparent);
+}
+.field canvas { display: block; inline-size: 100%; block-size: 100%; touch-action: none; }
+.shell[data-phase='play'] .stage { justify-content: flex-start; }
+
+/* the intro plays the demo under a soft veil, and says so */
+.introVeil { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, transparent 55%, color-mix(in srgb, var(--lg-navy) 70%, transparent)); }
+.demoTag {
+  position: absolute; inset-block-start: 12px; inset-inline-start: 12px;
+  padding: 6px 12px 6px 26px; border-radius: 999px;
+  background: color-mix(in srgb, var(--lg-navy) 72%, transparent); color: var(--lg-cream);
+  font-family: var(--lg-head); font-size: .8125rem; letter-spacing: .12em; text-transform: uppercase;
+}
+.demoTag::before { content: ''; position: absolute; inset-inline-start: 11px; inset-block-start: 50%; inline-size: 8px; block-size: 8px; margin-block-start: -4px; border-radius: 50%; background: var(--livery); animation: actRec 1s steps(2) infinite; }
+@keyframes actRec { 50% { opacity: .2; } }
+
+/* 3 · 2 · 1 · GO: the numbers land like a stamp */
+.count { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; background: color-mix(in srgb, var(--lg-navy) 35%, transparent); }
+.count span {
+  font-family: var(--lg-head); font-size: clamp(7rem, 42vw, 14rem); line-height: 1; color: var(--lg-cream);
+  text-transform: uppercase; letter-spacing: -.02em;
+  text-shadow: 0 6px 0 var(--livery), 0 18px 40px color-mix(in srgb, var(--life-scene-black) 70%, transparent);
+  animation: actBeat .72s var(--ease-spring) both;
+}
+.count[data-beat='go'] span { color: var(--lg-accent); text-shadow: 0 6px 0 color-mix(in srgb, var(--lg-navy) 80%, transparent), 0 18px 40px color-mix(in srgb, var(--life-scene-black) 70%, transparent); }
+@keyframes actBeat { 0% { transform: scale(2.4); opacity: 0; } 25% { transform: scale(1); opacity: 1; } 80% { transform: scale(.96); opacity: 1; } 100% { transform: scale(.8); opacity: 0; } }
+.resultVeil { position: absolute; inset: 0; background: color-mix(in srgb, var(--lg-navy) 55%, transparent); animation: actFade .4s both; }
+@keyframes actFade { from { opacity: 0; } }
+
+/* ── the HUD (over the stub on a phone, in the side panel on a wide screen) ── */
+.hud { display: grid; grid-template-columns: 52px 1fr auto; align-items: center; gap: 12px; inline-size: 100%; padding: 8px 14px; }
+.hud[data-where='side'] { display: none; }
+.ring { position: relative; inline-size: 52px; block-size: 52px; display: grid; place-items: center; }
+.ring svg { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; transform: rotate(-90deg); }
+.ringBack { fill: color-mix(in srgb, var(--lg-navy) 80%, transparent); stroke: var(--rule); stroke-width: 5; }
+.ringFront { fill: none; stroke: var(--lg-cream); stroke-width: 5; stroke-linecap: round; transition: stroke-dashoffset .25s linear; }
+.ring b { position: relative; font-family: var(--lg-head); font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.ring[data-last='true'] .ringFront { stroke: var(--livery); }
+.ring[data-last='true'] { animation: actPulse 1s ease-in-out infinite; }
+@keyframes actPulse { 50% { transform: scale(1.12); } }
+.goalBox { min-inline-size: 0; }
+.pips { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.pips i { inline-size: 14px; block-size: 14px; border-radius: 4px; border: 2px solid var(--rule); transition: background .2s, border-color .2s, transform .25s var(--ease-spring); }
+.pips i[data-on='true'] { background: var(--lg-accent); border-color: var(--lg-accent); transform: rotate(45deg) scale(.9); }
+.pips b { margin-inline-start: 6px; font-family: var(--lg-head); font-size: 1.5rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.pips small { font-size: .9rem; color: var(--lg-cream-dim); }
+.bar { block-size: 12px; border-radius: 999px; background: color-mix(in srgb, var(--lg-cream) 14%, transparent); overflow: hidden; }
+.bar i { display: block; block-size: 100%; background: linear-gradient(90deg, var(--livery), var(--lg-accent)); border-radius: inherit; transition: inline-size .2s linear; }
+.streak { min-inline-size: 48px; font-family: var(--lg-head); font-size: 1.6rem; line-height: 1; color: var(--lg-accent); text-align: end; }
+.streak[data-on='true'] { animation: actPop .3s var(--ease-spring) both; }
+@keyframes actPop { from { transform: scale(1.8); } }
+
+/* ── the stub: everything that is not the picture ── */
+.panel {
+  position: relative; flex: none;
+  padding: 18px 18px calc(16px + var(--lg-safe-b));
+  background: var(--stub);
+  /* the perforation of a torn ticket along its top edge */
+  -webkit-mask: radial-gradient(circle 5px at 50% 0, transparent 98%, var(--life-scene-black)) 0 0 / 16px 100% repeat-x;
+  mask: radial-gradient(circle 5px at 50% 0, transparent 98%, var(--life-scene-black)) 0 0 / 16px 100% repeat-x;
+}
+.panel::before { content: ''; position: absolute; inset-inline: 0; inset-block-start: 6px; block-size: 3px; background: repeating-linear-gradient(90deg, var(--livery) 0 18px, transparent 18px 26px); opacity: .7; }
+.kicker { font-family: var(--lg-head); font-size: .8125rem; letter-spacing: .16em; text-transform: uppercase; color: var(--lg-cream-dim); }
+
+.intro { display: grid; gap: 10px; animation: actRise .5s var(--lg-ease) both; }
+@keyframes actRise { from { transform: translateY(18px); opacity: 0; } }
+.title { font-family: var(--lg-head); font-size: clamp(2.75rem, 15vw, 5rem); line-height: .86; text-transform: uppercase; letter-spacing: -.01em; overflow-wrap: anywhere; }
+.goal { font-size: 1.25rem; line-height: 1.25; font-weight: 700; color: var(--lg-cream); padding-inline-start: 12px; border-inline-start: 4px solid var(--livery); }
+.play {
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  min-block-size: 60px; margin-block-start: 6px; border: 0; border-radius: 999px;
+  background: var(--lg-accent); color: var(--lg-on-accent);
+  font-family: var(--lg-head); font-size: 1.5rem; letter-spacing: .1em; text-transform: uppercase;
+  box-shadow: 0 6px 0 color-mix(in srgb, var(--lg-accent) 45%, var(--lg-navy)), 0 18px 30px -14px color-mix(in srgb, var(--lg-accent) 70%, transparent);
+  transition: transform .1s var(--lg-ease), box-shadow .1s;
+}
+.play:active { transform: translateY(4px); box-shadow: 0 2px 0 color-mix(in srgb, var(--lg-accent) 45%, var(--lg-navy)); }
+.play svg, .assist svg, .retry svg, .cont svg, .leave svg { inline-size: 22px; block-size: 22px; flex: none; }
+.quiet { min-block-size: 48px; border: 0; background: transparent; color: var(--lg-cream-dim); font-size: .9375rem; text-decoration: underline; text-underline-offset: 4px; }
+
+.playing { display: grid; gap: 10px; }
+.sideHead { display: none; }
+.goalSmall { font-size: 1rem; font-weight: 700; }
+.hint { min-block-size: 1.3em; font-size: .9375rem; line-height: 1.35; color: var(--lg-cream-dim); font-style: italic; }
+.row { display: flex; gap: 10px; }
+.assist, .retry, .cont {
+  flex: 1; display: flex; align-items: center; justify-content: center; gap: 10px;
+  min-block-size: 52px; padding-inline: 16px; border-radius: 999px;
+  font-family: var(--lg-head); font-size: 1.125rem; letter-spacing: .08em; text-transform: uppercase;
+  transition: transform .1s var(--lg-ease);
+}
+.assist { border: 2px solid var(--rule); background: transparent; color: var(--lg-cream); }
+.assist:disabled { opacity: .4; }
+.leave { flex: none; inline-size: 52px; block-size: 52px; display: grid; place-items: center; border-radius: 50%; border: 2px solid var(--rule); background: transparent; color: var(--lg-cream-dim); }
+.assist:active, .retry:active, .cont:active, .leave:active { transform: scale(.96); }
+.retry { border: 0; background: var(--lg-accent); color: var(--lg-on-accent); box-shadow: 0 5px 0 color-mix(in srgb, var(--lg-accent) 45%, var(--lg-navy)); }
+.cont { border: 2px solid var(--rule); background: transparent; color: var(--lg-cream); }
+.cont[data-primary='true'] { border: 0; background: var(--lg-accent); color: var(--lg-on-accent); box-shadow: 0 5px 0 color-mix(in srgb, var(--lg-accent) 45%, var(--lg-navy)); }
+
+/* ── the result: stars stamped, the verdict, the number, the story ── */
+.result { display: grid; gap: 8px; }
+.stars { display: flex; justify-content: center; gap: 6px; margin-block-start: -54px; }
+.star { inline-size: 64px; block-size: 64px; color: color-mix(in srgb, var(--lg-cream) 18%, var(--lg-navy)); filter: drop-shadow(0 6px 10px color-mix(in srgb, var(--life-scene-black) 60%, transparent)); }
+.star:nth-child(2) { inline-size: 84px; block-size: 84px; margin-block-start: -14px; }
+.star svg { inline-size: 100%; block-size: 100%; }
+.star[data-on='true'] { color: var(--lg-accent); animation: actStamp .5s var(--ease-spring) both; animation-delay: calc(var(--i) * 180ms); }
+@keyframes actStamp { 0% { transform: scale(3) rotate(-25deg); opacity: 0; } 60% { transform: scale(.9) rotate(4deg); opacity: 1; } 100% { transform: scale(1) rotate(0); } }
+.verdict { font-family: var(--lg-head); font-size: clamp(2.5rem, 13vw, 4rem); line-height: .9; text-transform: uppercase; text-align: center; animation: actStampWord .45s .55s var(--ease-spring) both; }
+.result[data-tier='clean'] .verdict { color: var(--lg-accent); }
+.result[data-tier='missed'] .verdict { color: var(--lg-cream-dim); }
+@keyframes actStampWord { from { transform: scale(1.7) rotate(-6deg); opacity: 0; } }
+.verdictLine { text-align: center; color: var(--lg-cream-dim); font-size: .9375rem; }
+.stat { text-align: center; font-family: var(--lg-head); font-size: 1.375rem; letter-spacing: .04em; text-transform: uppercase; padding-block: 6px; border-block: 1px dashed var(--rule); }
+.story { display: flex; gap: 10px; align-items: flex-start; font-size: 1rem; line-height: 1.35; padding: 10px 12px; border-radius: 12px; background: color-mix(in srgb, var(--lg-cream) 7%, transparent); }
+.story svg { inline-size: 20px; block-size: 20px; flex: none; margin-block-start: 1px; color: var(--livery); }
+
+/* short phones: the stub tightens so the playfield keeps its share */
+@media (max-height: 700px) {
+  .panel { padding-block: 12px calc(10px + var(--lg-safe-b)); }
+  .title { font-size: clamp(2.25rem, 12vw, 3.5rem); }
+  .goal { font-size: 1.0625rem; }
+  .field { inline-size: min(100%, calc((100dvh - 210px - var(--lg-safe-t) - var(--lg-safe-b)) * var(--act-aspect))); }
+}
+
+/* ── the wide screen: the playfield as tall as the screen, the stub as a side panel ── */
+@media (min-width: 960px) {
+  .shell { flex-direction: row; align-items: stretch; background: radial-gradient(ellipse at 30% 40%, color-mix(in srgb, var(--lg-navy) 80%, var(--lg-cream)) 0, var(--lg-navy) 60%); }
+  .stage { flex: 1 1 auto; padding: 24px; justify-content: center; }
+  .shell[data-phase='play'] .stage { justify-content: center; }
+  .stage > .hud { display: none; }
+  .field { inline-size: min(100%, calc((100dvh - 48px) * var(--act-aspect))); border-radius: 18px; box-shadow: 0 40px 80px -30px color-mix(in srgb, var(--life-scene-black) 95%, transparent), 0 0 0 1px var(--rule); }
+  .panel {
+    inline-size: 400px; flex: none; display: flex; flex-direction: column; justify-content: center;
+    padding: 40px 36px; -webkit-mask: none; mask: none;
+    background: var(--stub); border-inline-start: 1px solid var(--rule);
+  }
+  .panel::before { inset-block: 0; inset-inline-start: 0; inset-inline-end: auto; inline-size: 6px; block-size: auto; background: repeating-linear-gradient(180deg, var(--livery) 0 22px, transparent 22px 30px); }
+  .title { font-size: 4.5rem; }
+  .goal { font-size: 1.375rem; }
+  .sideHead { display: grid; gap: 6px; padding-block-end: 8px; border-block-end: 1px solid var(--rule); }
+  .hud[data-where='side'] { display: grid; grid-template-columns: 1fr; gap: 18px; padding: 8px 0; }
+  .hud[data-where='side'] .ring { inline-size: 120px; block-size: 120px; justify-self: center; }
+  .hud[data-where='side'] .ring b { font-size: 2.6rem; }
+  .hud[data-where='side'] .streak { text-align: center; font-size: 2.4rem; min-block-size: 2.4rem; }
+  .stars { margin-block-start: 0; }
+  .star { inline-size: 80px; block-size: 80px; }
+  .star:nth-child(2) { inline-size: 104px; block-size: 104px; }
+  .row { flex-wrap: wrap; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shell *, .shell *::before, .shell *::after { animation: none !important; transition: none !important; }
+}
+.shell[data-reduced='true'] *, .shell[data-reduced='true'] *::before, .shell[data-reduced='true'] *::after { animation: none !important; transition: none !important; }
