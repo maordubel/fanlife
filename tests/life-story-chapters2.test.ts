@@ -18,7 +18,7 @@ import {QUESTS} from '@/lib/life/hood/story/tracks'
 import {CAST_WHO} from '@/lib/life/hood/cast'
 import {actDone, actInput, actResult, actStep, actTap, actWords, actMeter, newAct, type ActState} from '@/lib/life/hood/acts/acts'
 import {extraIds} from '@/lib/life/hood/acts/registry'
-import {SPOT, WALL, CROWD} from '@/lib/life/hood/acts/chapters2'
+import {SPOT, WALL, CROWD, type Spot} from '@/lib/life/hood/acts/chapters2'
 import type {StoryState} from '@/lib/life/hood/story/types'
 
 const PERSONS = ['dad', 'mate', 'kiosk', 'neighbour'], PLACES = ['home', 'kiosk', 'corner', 'school', 'pitch', 'ground']
@@ -127,7 +127,7 @@ describe('the five new acts', () => {
   })
 
   it('spot the shirt: the loupe over each shirt, then a tap on the real one; a copy differs in exactly one detail', () => {
-    const s = newAct('spot-the-shirt', {seed: 3}) as ActState & {shirts: {stripes: number; collar: string; badge: string}[]; real: number; found: boolean}
+    const s = newAct('spot-the-shirt', {seed: 3}) as unknown as Spot
     const real = s.shirts[s.real]!
     for (const [i, sh] of s.shirts.entries()) if (i !== s.real) expect([sh.stripes !== real.stripes, sh.collar !== real.collar, sh.badge !== real.badge].filter(Boolean).length).toBe(1)
     for (const x of SPOT.x) { actInput(s, {k: 'down', p: {x, y: SPOT.y}, t: 0}); run(s, 0.8); actInput(s, {k: 'up', p: {x, y: SPOT.y}, t: 900}) }
