@@ -176,10 +176,10 @@ describe('the 24 playable mission cards', () => {
     const m15 = missionById('m15-espresso')!
     const host = applyEffects(reached('m24-two-tickets'), m15.complication!.choices.find(c => c.id === 'toast')!.effects).state
     expect(nextMissions(host).find(o => o.mission.id === 'm24-two-tickets')!.approaches.some(a => a.id === 'host')).toBe(true)
-    // the deputy he taught (the act) decides whether trusting him holds
+    // the tempo he taught the deputy (the act's own grade) decides whether trusting him holds
     const m14 = missionById('m14-two-jobs')!, trust = m14.complication!.choices.find(c => c.id === 'trust-him')!.effects
-    expect(applyEffects({...newLife(), flags: {'script:F15:deputy': 'trained'}}, trust).state.flags['script:F15:delegation']).toBe('held')
-    expect(applyEffects({...newLife(), flags: {'script:F15:deputy': 'shaky'}}, trust).state.flags['script:F15:delegation']).toBe('collapsed')
+    expect(applyEffects({...newLife(), flags: {'act:m14-two-jobs': 'clean'}}, trust).state.flags['script:F15:delegation']).toBe('held')
+    expect(applyEffects({...newLife(), flags: {'act:m14-two-jobs': 'part'}}, trust).state.flags['script:F15:delegation']).toBe('collapsed')
     // and what an act left is said on its card's aftermath
     expect(afterLines({flags: {'script:F01:stash': 'drawer'}, keeps: []}, 'm05-gold')).toContain('story.mem.card.stash.drawer')
   })

@@ -6,7 +6,8 @@
 import {STAGES, type Mission, type StageId} from '../types'
 import type {Challenge} from '../challenge/table'
 import {CHAPTERS} from './chapters'
-import {BIO_MISSIONS} from './bio'
+import {BIO_MISSIONS, BIO_ACTS} from './bio'
+import {CHAPTERS_LATE} from './chapters-late'
 import {CARDS, CARD_MISSIONS} from './cards'
 import type {ActId, Chapter} from './types'
 
@@ -29,12 +30,13 @@ export function chapterMission(c: Chapter): Mission {
   }
 }
 
-export const SCRIPT_MISSIONS: readonly Mission[] = [...CHAPTERS.map(chapterMission), ...BIO_MISSIONS, ...CARD_MISSIONS]
+export const SCRIPT_MISSIONS: readonly Mission[] = [...CHAPTERS.map(chapterMission), ...BIO_MISSIONS, ...CHAPTERS_LATE.map(chapterMission), ...CARD_MISSIONS]
 /** the ways of the chapters that play as a challenge, by `mission/way` (merged into `challenge/table.ts`) */
-export const SCRIPT_CHALLENGES: Readonly<Record<string, Challenge>> = Object.fromEntries([...CHAPTERS, ...CARDS].flatMap(c => c.ways.flatMap(w => w.challenge ? [[`${c.id}/${w.id}`, w.challenge]] : [])))
-const ACT_BY_SAY: ReadonlyMap<string, ActId> = new Map([...CHAPTERS, ...CARDS].flatMap(c => Object.entries(c.acts ?? {})))
+export const SCRIPT_CHALLENGES: Readonly<Record<string, Challenge>> = Object.fromEntries([...CHAPTERS, ...CHAPTERS_LATE, ...CARDS].flatMap(c => c.ways.flatMap(w => w.challenge ? [[`${c.id}/${w.id}`, w.challenge]] : [])))
+const ACT_BY_SAY: ReadonlyMap<string, ActId> = new Map([...[...CHAPTERS, ...CHAPTERS_LATE, ...CARDS].flatMap(c => Object.entries(c.acts ?? {})), ...Object.entries(BIO_ACTS)])
 /** a step's line that, once said, opens a real act (`lib/life/hood/acts`) */
 export const actAfterSay = (say: string | null | undefined): ActId | null => (say ? ACT_BY_SAY.get(say) ?? null : null)
-export const chapterOf = (id: string): Chapter | null => CHAPTERS.find(c => c.id === id) ?? null
+export const chapterOf = (id: string): Chapter | null => [...CHAPTERS, ...CHAPTERS_LATE].find(c => c.id === id) ?? null
+export {CHAPTERS_LATE} from './chapters-late'
 /** who asks the last word of a chapter (a cast role; a role with no body is heard in narration) */
 export const closeWho = (id: string) => chapterOf(id)?.close?.who ?? null

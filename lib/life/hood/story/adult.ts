@@ -2,7 +2,7 @@
  * LIFE · the hood — YOUR TURN, ages thirty-one to forty-eight: "who walks behind you now?"
  *
  * The love handed on (THE WORKER's family branch and finale, rewritten for every club): a shirt too big for somebody
- * small, the armchair years, their first match, the father's last away trip, their own Saturday, the empty seat, the
+ * small, the armchair years, their first match, the father's away trip in the passenger seat, their own Saturday, the empty seat (the steps have beaten Dad; he listens at home), the
  * bucket, the night nobody went home, the friend with no reserved place, and the Box handed on. The arc ends where
  * childhood began: a radio at home, and somebody listening for you. Authored fiction only. Words in `arc-words.ts`.
  */
@@ -76,29 +76,31 @@ export const ADULT: Mission[] = ([
     converge: talk('neighbour', 'story.s.their-saturday.after'),
     aftermath: [{flag: 'story:watched-theirs'}, {keep: 'touchline-photo'}],
   },
-  /* 6 · 4.5 — the empty seat: the first match after Dad. Quiet, no score (`night.ts` never dates a quiet chapter), and it can be let go at no
-     cost (`quiet`): staged by absence, his chair and his scarf. Never a scene of it, never the word. */
+  /* 6 · 4.5 — the empty seat: the first match Dad cannot climb the steps for (owner, 7.12.2026: Dad lives to the last away
+     day, rule life-dad-lives). He listens at home; his seat beside you is left empty, or given to the child, or to his scarf.
+     Quiet, no score (`night.ts` never dates a quiet chapter), and it can be let go at no cost (`quiet`): stay in and listen with him. */
   {
-    ...adult, id: 'the-empty-seat', age: 40, giver: 'neighbour', place: 'ground', day: 'matchday', template: 'kickoff-run', quiet: true,
+    ...adult, id: 'the-empty-seat', age: 40, giver: 'dad', place: 'ground', day: 'matchday', template: 'kickoff-run', quiet: true,
     approaches: [
       a('leave-it-empty', [go('home'), go('ground')], [{flag: 'story:seat-beside', v: 'empty'}]),
       a('the-little-one', [talk('neighbour', 'story.s.the-empty-seat.neighbour'), go('ground')], [{flag: 'story:seat-beside', v: 'child'}, {bond: 'child', n: 2}]),
       a('his-scarf', [get('home', 'scarf'), go('ground')], [{flag: 'story:seat-beside', v: 'scarf'}, {bond: 'dad', n: 1}]),
     ],
     complication: {choices: [{id: 'scarf-on-it', effects: [{bond: 'dad', n: 1}]}, {id: 'give-it', effects: [{bond: 'neighbour', n: 1}, {rep: 1}]}]},
-    converge: talk('neighbour', 'story.s.the-empty-seat.after'),
-    aftermath: [{flag: 'story:empty-seat'}, {keep: 'seat-number'}],
+    // home again: he wants every minute of it, from his chair by the radio
+    converge: talk('dad', 'story.s.the-empty-seat.after'),
+    aftermath: [{flag: 'story:dad-steps'}, {keep: 'seat-number'}],
   },
-  /* 6b · 4.6 — the cupboard: clearing his flat. His shirts, his stubs, the thing from his night; his rail joins yours, under his name */
+  /* 6b · 4.6 — the cupboard: Dad hands his things on while he is here to see it. His shirts, his stubs, the thing from his night; his rail joins yours, under his name */
   {
-    ...adult, id: 'dads-cupboard', age: 41, giver: 'neighbour', place: 'home', day: 'any',
+    ...adult, id: 'dads-cupboard', age: 41, giver: 'dad', place: 'home', day: 'any',
     approaches: [
       a('his-shirts', [go('home'), get('home', 'cloth')], [{bond: 'dad', n: 1}]),
       a('his-stubs', [get('home', 'ticket', 2)], [{bond: 'dad', n: 1}]),
-      a('his-night', [talk('neighbour', 'story.s.dads-cupboard.night'), get('home', 'scarf')], [{bond: 'neighbour', n: 1}]),
+      a('his-night', [talk('dad', 'story.s.dads-cupboard.night'), get('home', 'scarf')], [{bond: 'dad', n: 1}]),
     ],
     complication: {choices: [{id: 'keep-all', effects: [{flag: 'story:dads-rail', v: 'all'}]}, {id: 'one-for-her', effects: [{flag: 'story:dads-rail', v: 'gave-one'}, {bond: 'neighbour', n: 2}]}]},
-    converge: talk('neighbour', 'story.s.dads-cupboard.after'),
+    converge: talk('dad', 'story.s.dads-cupboard.after'),
     aftermath: [{keep: 'dads-rail'}],
   },
   /* 7 — the bucket: the club in trouble, and what you give back */
@@ -200,6 +202,6 @@ export const ADULT_SIDES: Mission[] = [
 const standing = {stage: 'adult', kind: 'standing', template: null, episode: null, complication: null, day: 'any', age: 31} as const
 export const ADULT_STANDING: Mission[] = [
   {...standing, id: 'school-run', giver: 'neighbour', place: 'school', approaches: [a('walk', [go('school')], [{bond: 'child', n: 1}]), a('the-long-way', [go('pitch'), go('school')], [{bond: 'child', n: 1}, {rep: 1}])], converge: talk('neighbour', 'story.s.school-run.neighbour'), aftermath: []},
-  {...standing, id: 'pitch-with-them', giver: 'neighbour', place: 'pitch', approaches: [a('in-goal', [go('pitch')], [{bond: 'child', n: 1}]), a('with-grandad', [talk('dad', 'story.s.pitch-with-them.dad'), go('pitch')], [{bond: 'dad', n: 1}], {not: ['story:empty-seat']}), a('the-long-ball', [go('corner'), go('pitch')], [{rep: 1}])], converge: talk('neighbour', 'story.s.pitch-with-them.after'), aftermath: []},
+  {...standing, id: 'pitch-with-them', giver: 'neighbour', place: 'pitch', approaches: [a('in-goal', [go('pitch')], [{bond: 'child', n: 1}]), a('with-grandad', [talk('dad', 'story.s.pitch-with-them.dad'), go('pitch')], [{bond: 'dad', n: 1}]), a('the-long-ball', [go('corner'), go('pitch')], [{rep: 1}])], converge: talk('neighbour', 'story.s.pitch-with-them.after'), aftermath: []},
   {...standing, id: 'the-shop', giver: 'kiosk', place: 'kiosk', approaches: [a('the-list', [get('kiosk', 'bag', 2)], [{money: 3}]), a('for-next-door', [get('kiosk', 'bag'), talk('neighbour', 'story.s.the-shop.neighbour')], [{money: 2}, {bond: 'neighbour', n: 1}])], converge: talk('kiosk', 'story.s.the-shop.kiosk'), aftermath: []},
 ]

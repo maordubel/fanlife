@@ -126,7 +126,7 @@ export const CHAPTERS: readonly Chapter[] = [
       {id: 'ask', steps: [talk('mate', s('f07-holder', 'ask')), go('corner')], fx: [sf('F07', 'gap', 'ask'), sf('F07', 'holder', 'known')]},
       {id: 'skip', steps: [go('home')], fx: [sf('F07', 'gap', 'left')]},
     ],
-    turn: [{id: 'copy', fx: [sf('F07', 'offer', 'copy')]}, {id: 'dear', fx: [sf('F07', 'offer', 'dear'), {drop: 'favourite-sticker'}]}, {id: 'help', fx: [sf('F07', 'offer', 'promise'), promise('mend-tyre', 'made')]}],
+    turn: [{id: 'copy', fx: [sf('F07', 'offer', 'copy')]}, {id: 'dear', fx: [sf('F07', 'offer', 'dear'), {drop: 'favourite-sticker'}, owner('favourite-sticker', 'holder')]}, {id: 'help', fx: [sf('F07', 'offer', 'promise'), promise('mend-tyre', 'made')]}],
     close: {who: 'mate', choices: [
       {id: 'paste', fx: [sf('F07', 'deal', 'filled'), {bond: 'mate', n: 1}]},
       {id: 'empty', fx: [sf('F07', 'deal', 'empty'), sf('F07', 'gap', 'kept')]},

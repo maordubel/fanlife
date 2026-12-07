@@ -186,16 +186,16 @@ export const CARDS: readonly Card[] = [
   {id: 'm14-two-jobs', code: 'M14', scenes: ['M14', 'F15'], of: null, needs: {has: GROWN}, age: 25, giver: ['mate', 'mate'], place: 'ground', day: 'matchday', mood: 'fast', verbs: ['penalty-wall', 'terrace-echo'], fail: 'none',
     ways: [
       {id: 'teach', steps: [go('ground'), talk('mate', s('m14-two-jobs', 'teach'))], fx: [sf('F15', 'jobs', 'taught')]},
-      {id: 'bench', steps: [go('pitch'), go('ground')], fx: [sf('F15', 'jobs', 'bench')]},
+      {id: 'bench', steps: [go('pitch'), talk('mate', s('m14-two-jobs', 'bench'))], fx: [sf('F15', 'jobs', 'bench')]},
       {id: 'rail', steps: [go('ground'), talk('mate', s('m14-two-jobs', 'rail'))], fx: [sf('F15', 'jobs', 'rail'), lean('crew')]},
     ],
     turn: [
-      {id: 'trust-him', fx: [{flag: 'script:F15:delegation', v: 'held', when: ['script:F15:deputy', 'trained']}, {flag: 'script:F15:delegation', v: 'collapsed', when: ['script:F15:deputy', 'shaky']}, sf('F15', 'took', 'bench')]},
+      {id: 'trust-him', fx: [{flag: 'script:F15:delegation', v: 'held', when: ['act:m14-two-jobs', 'clean']}, {flag: 'script:F15:delegation', v: 'collapsed', when: ['act:m14-two-jobs', 'part']}, sf('F15', 'took', 'bench')]},
       {id: 'stay', fx: [sf('F15', 'took', 'rail'), {bond: 'mate', n: 1}]},
       {id: 'bluff', fx: [sf('F15', 'delegation', 'collapsed'), sf('F15', 'took', 'bench')]}],
     close: null, converge: talk('mate', s('m14-two-jobs', 'end')),
     aftermath: [sf('F15', 'two-jobs')],
-    acts: {[s('m14-two-jobs', 'teach')]: 'penalty-wall', [s('m14-two-jobs', 'rail')]: 'terrace-echo'}},
+    acts: {[s('m14-two-jobs', 'teach')]: 'terrace-echo', [s('m14-two-jobs', 'rail')]: 'terrace-echo', [s('m14-two-jobs', 'bench')]: 'penalty-wall'}},
   /* M15 · F16 — espresso in their town: the goal again with cups across the table, then a toast or the door */
   {id: 'm15-espresso', code: 'M15', scenes: ['M15', 'F16'], of: null, needs: {has: GROWN}, age: 27, giver: ['neighbour', 'neighbour'], place: 'corner', day: 'any', mood: 'slow', verbs: ['who-was-there', 'four-journeys'], fail: 'none',
     ways: [
@@ -344,7 +344,7 @@ export const CARD_AFTER: readonly {mission: string; when: (s: S) => boolean; key
   ...(['pocket', 'drawer', 'envelope'] as const).map(v => ({mission: 'm05-gold', when: is('script:F01:stash', v), key: `story.mem.card.stash.${v}`})),
   ...(['tied', 'left'] as const).map(v => ({mission: 'm06-double-knot', when: is('script:F02:kid', v), key: `story.mem.card.kid.${v}`})),
   ...(['mine', 'his'] as const).map(v => ({mission: 'm07-chalk', when: is('script:F05:version', v), key: `story.mem.card.version.${v}`})),
-  ...(['held', 'sagged'] as const).map(v => ({mission: 'm09-wind', when: is('script:F09:banner', v), key: `story.mem.card.banner.${v}`})),
+  ...(['level', 'crooked'] as const).map(v => ({mission: 'm09-wind', when: is('script:banner:held', v), key: `story.mem.card.banner.${v}`})),
   ...(['caught', 'missed'] as const).map(v => ({mission: 'm10-rival-bus', when: is('script:F10:bus', v), key: `story.mem.card.bus.${v}`})),
   ...(['written', 'packed'] as const).map(v => ({mission: 'm11-wall', when: is('script:F12:portrait', v), key: `story.mem.card.portrait.${v}`})),
   ...(['paid', 'owed'] as const).map(v => ({mission: 'm12-paycheck', when: is('script:F13:debt', v), key: `story.mem.card.debt.${v}`})),

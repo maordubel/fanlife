@@ -65,7 +65,7 @@ describe('LIFE · bridges: the transitions of a life (lib/life/hood/film.ts)', (
     expect(css).toMatch(/prefers-reduced-motion: reduce\) \{ \.lgBill, \.lgDial[^}]*animation: none/)
   })
   it('every frame is drawable in every world: finite, off the ground, never inside him', () => {
-    const worlds: FilmWorld[] = [W, {...W, tall: true}, {...W, small: true}, {...W, kid: true}, {...W, gone: true}, {...W, door: undefined, scarf: false}, {hero: {x: 0, z: 0}, who: {x: 0, z: 0}, toward: {x: 0, z: 0}}]
+    const worlds: FilmWorld[] = [W, {...W, tall: true}, {...W, small: true}, {...W, kid: true}, {...W, listening: true}, {...W, door: undefined, scarf: false}, {hero: {x: 0, z: 0}, who: {x: 0, z: 0}, toward: {x: 0, z: 0}}]
     for (const id of BRIDGE_IDS) for (const w of worlds) { let cuts = 0; const fs = frames(id, w)
       for (const f of fs) {
         const nums = [f.cam.x, f.cam.y, f.cam.z, f.cam.lx, f.cam.ly, f.cam.lz, f.cam.fov, f.hero.x, f.hero.z, f.hero.face, ...f.cast.flatMap(c => [c.x, c.z, c.face])]
@@ -78,7 +78,7 @@ describe('LIFE · bridges: the transitions of a life (lib/life/hood/film.ts)', (
         if (f.cut) cuts++
       }
       expect(cuts, id).toBe(new Set(fs.map(f => f.shot)).size)
-      if (w.gone) expect(fs.every(f => f.cast.every(c => c.who !== 'dad')), id).toBe(true) }
+      if (w.listening) expect(fs.every(f => f.cast.every(c => c.who !== 'dad')), id).toBe(true) }
   })
   it('the age jump is a match cut: the crane frame it opens on is the frame it comes back to, and the body turns under the bill', () => {
     const fs = frames('age-jump'), first = fs.find(f => f.shot === 0)!, back = fs.find(f => f.shot === 2)!
@@ -110,7 +110,7 @@ describe('LIFE · bridges: the transitions of a life (lib/life/hood/film.ts)', (
   })
   it('the goal in the stand is taken along the barrier: no shot looks back over them at the gate and the street', () => {
     const w: FilmWorld = {hero: {x: 0, z: -40}, who: {x: 0.62, z: -40}, toward: {x: 0, z: -100}}
-    for (const v of [{}, {tall: true}, {small: true}, {kid: true}, {gone: true}]) { let shot = -1
+    for (const v of [{}, {tall: true}, {small: true}, {kid: true}, {listening: true}]) { let shot = -1
       for (let t = 0; t < filmLength('the-goal'); t += 1 / 20) { const f = filmFrame('the-goal', t, {...w, ...v}, shot); shot = f.shot
         const dx = f.cam.lx - f.cam.x, dz = f.cam.lz - f.cam.z, n = Math.hypot(dx, dz) || 1
         // toward the pitch is -z here: a lens looking back at the street would have dz/n near +1

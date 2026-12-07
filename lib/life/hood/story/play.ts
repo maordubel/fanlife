@@ -147,8 +147,8 @@ function storyTalkPlain(play: StoryPlay, who: PersonId): TalkScript {
     const quiet: TalkChoice[] = o.mission.quiet && o.why === 'main' ? [{key: `${k}.skip`, to: null, effect: `story:skip:${o.mission.id}`}] : []
     nodes[`m:${o.mission.id}`] = {id: `m:${o.mission.id}`, who, line: remembered(play.state, `${k}.offer`), choices: [...o.approaches.map(a => ({key: remembered(play.state, `${k}.a.${a.id}`), to: null, effect: `story:accept:${o.mission.id}:${a.id}` as const})), ...quiet, LATER]}
   }
-  // after the empty seat it is the neighbour who sends him to bed
-  const dayOff = who === (play.state.flags['story:empty-seat'] ? 'neighbour' : 'dad') && waits(play.state) > 0
+  // Dad sends him to bed, all his life (rule life-dad-lives)
+  const dayOff = who === 'dad' && waits(play.state) > 0
   if (dayOff) nodes.night = {id: 'night', who, line: 'story.end-day.line', next: null}
   if (!mine.length && !dayOff) return idle(who)
   if (mine.length === 1 && !dayOff) return {who, start: `m:${mine[0]!.mission.id}`, nodes}

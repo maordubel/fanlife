@@ -1,7 +1,7 @@
 /**
  * LIFE · the hood — THE CARDS' ACTS: the mini-games the 24 playable mission cards name (M01–M24, the checklist's
  * "24 playable mission cards"), played as the real thing on touch, at the wall's level (`spray.ts`). Pure and
- * deterministic (a seed, no dice), drawn by `components/clubs/life/hood/actCardsDraw.ts` inside the one ActCard.
+ * deterministic (a seed, no dice), registered with the act engine (`registry.ts`) and drawn by `cards-draw.ts`.
  * Every act: one physical verb and one goal, 20–60 seconds (`limitS`, it always ends), a TAP way that needs no steady
  * hand or timing, a meter for every sound, an in-scene hint after a stall, and a result that is a flag the story reads
  * (`script:<scene>:<what>`, the same flags the shared chapters write), never a score on screen.
@@ -9,7 +9,9 @@
  */
 import type {SfxName} from '../sfx'
 import type {ActInput, ActResult, Pt} from './acts'
-import {beatOff, seeded} from './acts'
+import {seeded} from './acts'
+import {registerAct} from './registry'
+import {drawCard} from './cards-draw'
 import {CARD_VARIANTS, type CardActId} from './card-ids'
 
 /** the sounds the cards' acts ask for, beyond the first acts' own (every one a named sound of the game) */
@@ -20,7 +22,7 @@ const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v))
 const dist = (a: Pt, b: Pt) => Math.hypot(a.x - b.x, a.y - b.y)
 const toward = (from: Pt, to: Pt, step: number): Pt => { const d = dist(from, to); return d <= step ? {...to} : {x: from.x + (to.x - from.x) * step / d, y: from.y + (to.y - from.y) * step / d} }
 const variantOf = (id: CardActId, v?: string): string => (v && CARD_VARIANTS[id].includes(v) ? v : CARD_VARIANTS[id][0])
-type Core<A extends CardActId> = {act: A; v: string; phase: string; t: number; done: boolean}
+type Core<A extends CardActId> = {extra: true; act: A; v: string; phase: string; t: number; done: boolean}
 
 /* ─────────── KIT DETECTIVE · M03 / M12 / M13 / M19: sort by what you see, onto the right pile ─────────── */
 export type KitItem = {id: number; kind: number; mark: boolean; p: Pt; home: Pt; pile: number | null}
@@ -40,7 +42,7 @@ export function kit(seed: number, v?: string): Kit {
   // the coins always hold both kinds (his money and Mum's change are both on the counter)
   if (vv === 'coins' && items.every(k => k.kind === items[0]!.kind)) { items[0]!.kind = 1 - items[0]!.kind; items[0]!.mark = items[0]!.kind === 1 }
   const stayer = Math.floor(r() * 3)
-  return {act: 'kit-detective', v: vv, phase: vv, t: 0, done: false, items, piles, asks: vv === 'wages' ? [2, 3, null] : vv === 'shirts' ? [null, null, 1] : [null, null, null],
+  return {extra: true, act: 'kit-detective', v: vv, phase: vv, t: 0, done: false, items, piles, asks: vv === 'wages' ? [2, 3, null] : vv === 'shirts' ? [null, null, 1] : [null, null, null],
     leaveAt: vv === 'tasks' ? [0, 1, 2].map(i => (i === stayer ? 999 : 14 + i * 5)) : [999, 999, 999], gone: [], stayer, held: null, wrong: 0}
 }
 const inPile = (s: Kit, i: number) => s.items.filter(k => k.pile === i)
@@ -96,7 +98,7 @@ export const stkX = (i: number) => 0.2 + i * 0.2
 export function sticker(seed: number): Stk {
   const r = seeded(seed), cards: Offered[] = Array.from({length: 4}, (_, i) => ({id: i, fake: r() < 0.35, flipped: false, took: null}))
   const f = Math.floor(r() * 4); cards[f]!.fake = true; cards[(f + 1) % 4]!.fake = false
-  return {act: 'sticker-triangle', v: 'swap', phase: 'audit', t: 0, done: false, cards, swipe: null, caught: 0, fooled: 0, angle: (r() < 0.5 ? -1 : 1) * (0.25 + r() * 0.25), off: (r() - 0.5) * 0.12, grab: null, moved: false}
+  return {extra: true, act: 'sticker-triangle', v: 'swap', phase: 'audit', t: 0, done: false, cards, swipe: null, caught: 0, fooled: 0, angle: (r() < 0.5 ? -1 : 1) * (0.25 + r() * 0.25), off: (r() - 0.5) * 0.12, grab: null, moved: false}
 }
 function decide(s: Stk, c: Offered, take: boolean): Cue[] {
   c.took = take; if (c.fake && !take) s.caught++; if (c.fake && take) s.fooled++
@@ -133,7 +135,7 @@ const stkResult = (s: Stk): ActResult => ({grade: s.fooled === 0 && pasteStraigh
 /* ─────────── TILE FLICK · M04: flick a double along the paving to stop nearest the wall; too hard bends it ─────────── */
 export type Tile = Core<'tile-flick'> & {card: Pt; vel: number; moving: boolean; rival: number; best: number | null; flicks: number; bent: number; swipe: {p: Pt; t: number} | null}
 export const TILE = {wall: 0.12, startY: 0.88, decel: 1.6, bendV: 0.35, flicks: 3, limitS: 45} as const
-export const tile = (seed: number): Tile => ({act: 'tile-flick', v: 'tiles', phase: 'tiles', t: 0, done: false, card: {x: 0.5, y: TILE.startY}, vel: 0, moving: false, rival: 0.04 + seeded(seed)() * 0.08, best: null, flicks: 0, bent: 0, swipe: null})
+export const tile = (seed: number): Tile => ({extra: true, act: 'tile-flick', v: 'tiles', phase: 'tiles', t: 0, done: false, card: {x: 0.5, y: TILE.startY}, vel: 0, moving: false, rival: 0.04 + seeded(seed)() * 0.08, best: null, flicks: 0, bent: 0, swipe: null})
 /** the speed that stops a card `d` short of the wall */
 export const flickFor = (d: number) => Math.sqrt(2 * TILE.decel * Math.max(0, TILE.startY - TILE.wall - d))
 const flick = (s: Tile, v: number): Cue[] => { s.vel = clamp(v, 0.2, 2.5); s.moving = true; return ['click'] }
@@ -174,7 +176,7 @@ export function ticket(seed: number, v?: string): Ticket {
   const taken = Array.from({length: n}, () => r() < 0.45)
   const pair = Math.floor(r() * SEATS.rows) * SEATS.cols + Math.floor(r() * (SEATS.cols - 1)); taken[pair] = false; taken[pair + 1] = false
   const order = Array.from({length: n}, (_, i) => i).filter(i => !taken[i]).map(i => ({i, k: r()})).sort((a, b) => a.k - b.k).map(x => x.i)
-  return {act: 'ticket-desk', v: vv, phase: vv, t: 0, done: false, taken, order, next: 0, picks: [], ticket: {x: 0.5, y: 0.35}, held: false, last: null, strain: 0, torn: false, spot: null, aim: -1, dwell: 0}
+  return {extra: true, act: 'ticket-desk', v: vv, phase: vv, t: 0, done: false, taken, order, next: 0, picks: [], ticket: {x: 0.5, y: 0.35}, held: false, last: null, strain: 0, torn: false, spot: null, aim: -1, dwell: 0}
 }
 export const seatAt = (p: Pt): number | null => {
   if (p.x < SEATS.x0 || p.x > SEATS.x1 || p.y < SEATS.y0 || p.y > SEATS.y1) return null
@@ -239,7 +241,7 @@ function ticketResult(s: Ticket): ActResult {
 /* ─────────── LOST SCARF · M06: a loop round the knot and a pull down; then the boy on the stairs, before the call goes ─────────── */
 export type Scarf = Core<'lost-scarf'> & {ang: number; lastA: number | null; from: Pt | null; tangles: number; mine: 'tight' | 'loose' | null; kid: 'tied' | 'left' | null; kidT: number}
 export const SCARF = {c: {x: 0.5, y: 0.45}, loop: 2 * Math.PI * 0.85, inner: 0.06, pull: 0.15, kidS: 12, limitS: 45} as const
-export const scarf = (): Scarf => ({act: 'lost-scarf', v: 'knot', phase: 'mine', t: 0, done: false, ang: 0, lastA: null, from: null, tangles: 0, mine: null, kid: null, kidT: 0})
+export const scarf = (): Scarf => ({extra: true, act: 'lost-scarf', v: 'knot', phase: 'mine', t: 0, done: false, ang: 0, lastA: null, from: null, tangles: 0, mine: null, kid: null, kidT: 0})
 const wrapA = (a: number) => Math.atan2(Math.sin(a), Math.cos(a))
 function knotDone(s: Scarf): Cue[] {
   s.ang = 0; s.lastA = null
@@ -278,7 +280,7 @@ export const WHO_SCENE: Readonly<Record<string, string>> = {breakfast: 'F05', ca
 export function who(seed: number, v?: string): Who {
   const r = seeded(seed), vv = variantOf('who-was-there', v)
   const marks: Pt[] = [{x: 0.18 + r() * 0.1, y: 0.72}, {x: 0.42 + r() * 0.15, y: 0.5}, {x: 0.6 + r() * 0.2, y: 0.24}]
-  return {act: 'who-was-there', v: vv, phase: 'build', t: 0, done: false, pieces: marks.map((mark, i) => ({id: i, mark, home: {x: 0.66 + i * 0.1, y: 0.88}, p: {x: 0.66 + i * 0.1, y: 0.88}, set: false})), held: null, nudged: null, argueT: 0, version: null}
+  return {extra: true, act: 'who-was-there', v: vv, phase: 'build', t: 0, done: false, pieces: marks.map((mark, i) => ({id: i, mark, home: {x: 0.66 + i * 0.1, y: 0.88}, p: {x: 0.66 + i * 0.1, y: 0.88}, set: false})), held: null, nudged: null, argueT: 0, version: null}
 }
 function setPiece(s: Who, k: Piece): Cue[] {
   k.set = true; k.p = {...k.mark}
@@ -316,7 +318,7 @@ export type Journey = Core<'four-journeys'> & {me: Pt; target: Pt | null; rows: 
 export const JOURNEY = {busS: 28, top: 0.12, gapW: 0.22, band: 0.04, walk: 0.55, limitS: 40, besideS: 12, dadV: 0.035} as const
 export function journey(seed: number, v?: string): Journey {
   const r = seeded(seed), vv = variantOf('four-journeys', v)
-  return {act: 'four-journeys', v: vv, phase: vv, t: 0, done: false, me: vv === 'crowd' ? {x: 0.5, y: 0.9} : {x: 0.05, y: 0.6}, target: null,
+  return {extra: true, act: 'four-journeys', v: vv, phase: vv, t: 0, done: false, me: vv === 'crowd' ? {x: 0.5, y: 0.9} : {x: 0.05, y: 0.6}, target: null,
     rows: Array.from({length: 5}, (_, i) => ({y: 0.25 + i * 0.12, speed: (r() < 0.5 ? -1 : 1) * (0.06 + r() * 0.08), gap0: r()})), bumps: 0, caught: false,
     dad: 0.08, beside: 0, rushed: 0, behind: 0, assist: 0, rest: Array.from({length: 4}, (_, i) => 4 + i * 6 + r() * 2)}
 }
@@ -375,7 +377,7 @@ export function exposure(seed: number, v?: string): Exposure {
   const heads: Head[] = []
   let x = 0.04 + r() * 0.04
   while (x < 0.9) { const w = 0.12 + r() * 0.06; heads.push({x: x + w / 2, w}); x += w + (heads.length % 2 ? 0.09 : 0.02) }
-  return {act: 'one-exposure', v: vv, phase: vv, t: 0, done: false, x: 0.5, h: 0.85, heads, hold: 0, railT: 0, grab: null, angle: (r() < 0.5 ? -1 : 1) * (0.2 + r() * 0.2), straight: false, how: null}
+  return {extra: true, act: 'one-exposure', v: vv, phase: vv, t: 0, done: false, x: 0.5, h: 0.85, heads, hold: 0, railT: 0, grab: null, angle: (r() < 0.5 ? -1 : 1) * (0.2 + r() * 0.2), straight: false, how: null}
 }
 /** at the child's eye the pitch shows only between two shoulders */
 export const sightOpen = (s: Pick<Exposure, 'x' | 'h' | 'heads'>) => s.h <= EXPO.childH && !s.heads.some(k => Math.abs(s.x - k.x) < k.w / 2)
@@ -416,45 +418,13 @@ function expoResult(s: Exposure): ActResult {
   return {grade: s.straight ? 'clean' : 'part', flags: {'script:F12:portrait': s.how ?? 'packed', 'script:F12:straight': s.straight}, keep: null}
 }
 
-/* ─────────── PENALTY WALL · M14: teach the deputy the tempo with your hand, then the touchline drill ─────────── */
-export type Drill = Core<'penalty-wall'> & {on: number; off: number; cones: number[]; phaseT: number; hits: number; hitAt: number}
-export const DRILL = {beatS: 0.6, window: 0.12, teach: 8, coneS: 0.9, cones: 8, limitS: 50} as const
-export const drill = (seed: number): Drill => { const r = seeded(seed); return {act: 'penalty-wall', v: 'deputy', phase: 'teach', t: 0, done: false, on: 0, off: 0, cones: Array.from({length: DRILL.cones}, () => (r() < 0.5 ? 0 : 1)), phaseT: 0, hits: 0, hitAt: -1} }
-export const coneNow = (s: Pick<Drill, 'phaseT'>) => Math.floor(s.phaseT / DRILL.coneS)
-function teachBeat(s: Drill, on: boolean): Cue[] {
-  if (on) s.on++; else s.off++
-  if (s.on >= DRILL.teach) { s.phase = 'drill'; s.phaseT = 0; return ['whistle'] }
-  return [on ? 'clap' : 'bounce']
-}
-function hitCone(s: Drill, side: number): Cue[] {
-  const c = coneNow(s)
-  if (c >= DRILL.cones || s.hitAt === c) return []
-  if (s.cones[c] !== side) return ['bounce']
-  s.hits++; s.hitAt = c; return ['kick']
-}
-function drillInput(s: Drill, i: ActInput): Cue[] {
-  if (s.done || i.k !== 'down') return []
-  return s.phase === 'teach' ? teachBeat(s, beatOff(s.t, DRILL.beatS) <= DRILL.window / DRILL.beatS) : hitCone(s, i.p.x < 0.5 ? 0 : 1)
-}
-/** the tap way: the deputy watches the hand, not the clock (every tap counts); in the drill a tap takes the lit cone */
-const drillTap = (s: Drill): Cue[] => (s.done ? [] : s.phase === 'teach' ? teachBeat(s, true) : hitCone(s, s.cones[coneNow(s)] ?? 0))
-function drillStep(s: Drill, dt: number): Cue[] {
-  if (s.done) return []
-  const before = s.t
-  s.t += dt
-  if (s.phase === 'drill') { s.phaseT += dt; if (coneNow(s) >= DRILL.cones) { s.done = true; return ['whistle'] } }
-  if (s.t >= DRILL.limitS) s.done = true
-  return s.phase === 'teach' && Math.floor(s.t / DRILL.beatS) > Math.floor(before / DRILL.beatS) ? ['tick'] : []
-}
-const drillResult = (s: Drill): ActResult => ({grade: s.off <= 3 && s.hits >= 6 ? 'clean' : 'part', flags: {'script:F15:deputy': s.on >= DRILL.teach && s.off <= 3 ? 'trained' : 'shaky', 'script:F15:drill': s.hits}, keep: null})
-
 /* ─────────── PRINT ROOM · M16 (live): hold the mic steady, call the friend's number off the board, hand it back in time ─────────── */
 export type Mic = Core<'print-room'> & {base: Pt; mic: Pt; finger: Pt | null; steady: number; board: number[]; mine: number; callT: number; wrong: number; queued: boolean; down: Pt | null; air: 'clean' | 'late' | 'freeze' | null; seed: number}
 export const MIC = {steadyS: 2.5, r: 0.1, showS: 1.4, liveS: 20, limitS: 50} as const
 export function mic(seed: number): Mic {
   const r = seeded(seed), board: number[] = []
   while (board.length < 4) { const n = 2 + Math.floor(r() * 38); if (!board.includes(n)) board.push(n) }
-  return {act: 'print-room', v: 'live', phase: 'hold', t: 0, done: false, base: {x: 0.5, y: 0.62}, mic: {x: 0.5, y: 0.62}, finger: null, steady: 0, board, mine: 1 + Math.floor(r() * 3), callT: 0, wrong: 0, queued: false, down: null, air: null, seed: r() * 6}
+  return {extra: true, act: 'print-room', v: 'live', phase: 'hold', t: 0, done: false, base: {x: 0.5, y: 0.62}, mic: {x: 0.5, y: 0.62}, finger: null, steady: 0, board, mine: 1 + Math.floor(r() * 3), callT: 0, wrong: 0, queued: false, down: null, air: null, seed: r() * 6}
 }
 export const boardShows = (s: Pick<Mic, 'callT' | 'board'>) => Math.floor(s.callT / MIC.showS) % s.board.length
 const call = (s: Mic): Cue[] => { s.queued = false; if (boardShows(s) !== s.mine) { s.wrong++; return ['bounce'] } s.phase = 'back'; return ['crowd-roar'] }
@@ -499,7 +469,7 @@ export type Hunt = Core<'programme-hunt'> & {loupe: Pt; spot: Pt; knot: Pt; dwel
 export const HUNT = {r: 0.06, dwellS: 0.8, step: 0.12, limitS: 50} as const
 export function hunt(seed: number): Hunt {
   const r = seeded(seed)
-  return {act: 'programme-hunt', v: 'loupe', phase: 'seam', t: 0, done: false, loupe: {x: 0.5, y: 0.5}, spot: {x: 0.15 + r() * 0.7, y: 0.12 + r() * 0.45}, knot: {x: 0.55 + r() * 0.35, y: 0.08 + r() * 0.25}, dwell: 0, correct: r() < 0.5 ? 0 : 1, tries: 0}
+  return {extra: true, act: 'programme-hunt', v: 'loupe', phase: 'seam', t: 0, done: false, loupe: {x: 0.5, y: 0.5}, spot: {x: 0.15 + r() * 0.7, y: 0.12 + r() * 0.45}, knot: {x: 0.55 + r() * 0.35, y: 0.08 + r() * 0.25}, dwell: 0, correct: r() < 0.5 ? 0 : 1, tries: 0}
 }
 const pick = (s: Hunt, side: 0 | 1): Cue[] => { if (side !== s.correct) { s.tries++; return ['bounce'] } s.phase = 'knot'; s.dwell = 0; s.loupe = {x: 0.5, y: 0.5}; return ['objective'] }
 function huntInput(s: Hunt, i: ActInput): Cue[] {
@@ -534,7 +504,7 @@ export const placeX = (i: number) => 0.1 + i * 0.8 / (SIGHT.places - 1)
 export const placeAt = (x: number) => clamp(Math.round((x - 0.1) / (0.8 / (SIGHT.places - 1))), 0, SIGHT.places - 1)
 export function sight(seed: number): Sight {
   const r = seeded(seed), barry = 2 + Math.floor(r() * 4)
-  return {act: 'four-sightlines', v: 'step', phase: 'step', t: 0, done: false, x: placeX(barry + 1), barry, clear: [barry - 1, barry < 4 ? SIGHT.places - 1 : 0], hold: 0, at: null}
+  return {extra: true, act: 'four-sightlines', v: 'step', phase: 'step', t: 0, done: false, x: placeX(barry + 1), barry, clear: [barry - 1, barry < 4 ? SIGHT.places - 1 : 0], hold: 0, at: null}
 }
 /** his step is taken by a stranger (barry + 1); barry's own place is his */
 export const standable = (s: Pick<Sight, 'barry' | 'clear'>, i: number) => i !== s.barry && i !== s.barry + 1 && s.clear.includes(i)
@@ -561,7 +531,7 @@ export type Shift = Core<'late-shift'> & {customers: Customer[]; checked: boolea
 export const SHIFT = {wait: 4.5, beat: 0.5, bar: 2, window: 0.15, encoreBars: 3, limitS: 50, phone: {x: 0.78, y: 0.3}} as const
 export function shift(seed: number): Shift {
   const r = seeded(seed)
-  return {act: 'late-shift', v: 'counter', phase: 'shift', t: 0, done: false, customers: Array.from({length: 6}, (_, i) => ({at: 2 + i * 3.8 + r() * 1.5, served: false, gone: false})), checked: false, encoreT: 0, bars: 0, pressAt: null, tappedBar: -1}
+  return {extra: true, act: 'late-shift', v: 'counter', phase: 'shift', t: 0, done: false, customers: Array.from({length: 6}, (_, i) => ({at: 2 + i * 3.8 + r() * 1.5, served: false, gone: false})), checked: false, encoreT: 0, bars: 0, pressAt: null, tappedBar: -1}
 }
 export const waiting = (s: Pick<Shift, 'customers' | 't'>) => s.customers.find(c => !c.served && !c.gone && s.t >= c.at && s.t < c.at + SHIFT.wait) ?? null
 export const phoneBuzz = (s: Pick<Shift, 't'>) => Math.sin(s.t * 0.8) > 0.7
@@ -609,41 +579,6 @@ function shiftStep(s: Shift, dt: number): Cue[] {
 }
 const shiftResult = (s: Shift): ActResult => ({grade: !s.checked && s.customers.every(c => c.served) ? 'clean' : 'part', flags: {'script:F25:shift': s.checked ? 'checked' : 'covered', 'script:F25:served': s.customers.filter(c => c.served).length, 'script:F26:encore': s.bars}, keep: null})
 
-/* ─────────── BANNER CREW · M09: the top corner rope against the gusts, then the rope passed to the young one ─────────── */
-export type Banner = Core<'banner-crew'> & {tension: number; gust: number; held: number; drops: number; slack: boolean; holding: boolean; assist: number; taught: boolean; from: Pt | null; seed: number}
-export const BANNER = {band: 0.15, slack: 0.3, holdS: 8, limitS: 45} as const
-export const gustAt = (t: number, seed: number) => clamp(0.5 + Math.sin(t * 0.9 + seed) * 0.2 + Math.sin(t * 2.3 + seed * 2) * 0.1, 0.15, 0.85)
-export const banner = (seed: number): Banner => ({act: 'banner-crew', v: 'rope', phase: 'hold', t: 0, done: false, tension: 0.3, gust: 0.5, held: 0, drops: 0, slack: false, holding: false, assist: 0, taught: false, from: null, seed: seeded(seed)() * 6})
-function bannerInput(s: Banner, i: ActInput): Cue[] {
-  if (s.done) return []
-  if (s.phase === 'pass') {
-    if (i.k === 'down') { s.from = i.p; return [] }
-    if (i.k === 'up' && s.from && i.p.x - s.from.x > 0.2) { s.taught = true; s.done = true; return ['clap', 'objective'] }
-    return []
-  }
-  s.holding = i.k !== 'up'
-  if (s.holding) s.tension = clamp(1 - i.p.y)
-  return []
-}
-const bannerTap = (s: Banner): Cue[] => { if (s.done) return []; if (s.phase === 'pass') { s.taught = true; s.done = true; return ['clap', 'objective'] } s.assist = 1.5; return ['tick'] }
-function bannerStep(s: Banner, dt: number): Cue[] {
-  if (s.done) return []
-  s.t += dt
-  if (s.phase === 'hold') {
-    s.gust = gustAt(s.t, s.seed)
-    if (s.assist > 0) { s.assist -= dt; s.tension = s.gust } else if (!s.holding) s.tension = Math.max(0, s.tension - 0.15 * dt)
-    const ev: Cue[] = []
-    if (Math.abs(s.tension - s.gust) < BANNER.band) { s.held += dt; s.slack = false }
-    else if (s.tension < s.gust - BANNER.slack) { if (!s.slack) { s.drops++; ev.push('crowd-groan') } s.slack = true }
-    if (s.held >= BANNER.holdS) { s.phase = 'pass'; ev.push('objective') }
-    if (s.t >= BANNER.limitS) s.done = true
-    return ev
-  }
-  if (s.t >= BANNER.limitS) s.done = true
-  return []
-}
-const bannerResult = (s: Banner): ActResult => ({grade: s.drops <= 1 && s.taught ? 'clean' : 'part', flags: {'script:F09:banner': s.held >= BANNER.holdS && s.drops <= 1 ? 'held' : 'sagged', 'script:F09:taught': s.taught}, keep: null})
-
 /* ─────────── PHONE CALL · M17: the number on the calendar, dialled hole by hole round to the stop, before the evening goes ─────────── */
 export type Dial = Core<'phone-call'> & {number: number[]; dialed: number[]; grab: {k: number; a: number; turned: number} | null; wrong: number; call: 'early' | 'late' | 'missed' | null}
 export const DIAL = {c: {x: 0.5, y: 0.55}, r: 0.3, hole: 0.075, step: Math.PI / 6.5, start: -Math.PI / 3, early: 15, deadline: 25, limitS: 30, aspect: 640 / 480} as const
@@ -653,7 +588,7 @@ export const holeAt = (k: number): Pt => { const a = DIAL.start - k * DIAL.step;
 /** how far the hole must travel round to the finger stop */
 export const needTurn = (k: number) => (k + 1) * DIAL.step + 0.6
 const angOf = (p: Pt) => Math.atan2(p.y - DIAL.c.y, (p.x - DIAL.c.x) * DIAL.aspect)
-export const dial = (seed: number): Dial => { const r = seeded(seed); return {act: 'phone-call', v: 'dial', phase: 'dial', t: 0, done: false, number: Array.from({length: 4}, () => Math.floor(r() * 10)), dialed: [], grab: null, wrong: 0, call: null} }
+export const dial = (seed: number): Dial => { const r = seeded(seed); return {extra: true, act: 'phone-call', v: 'dial', phase: 'dial', t: 0, done: false, number: Array.from({length: 4}, () => Math.floor(r() * 10)), dialed: [], grab: null, wrong: 0, call: null} }
 function dialDigit(s: Dial, d: number): Cue[] {
   if (d !== s.number[s.dialed.length]) { s.wrong++; s.dialed = []; return ['bounce'] }
   s.dialed.push(d)
@@ -672,85 +607,28 @@ const dialTap = (s: Dial): Cue[] => (s.done ? [] : dialDigit(s, s.number[s.diale
 function dialStep(s: Dial, dt: number): Cue[] { if (s.done) return []; s.t += dt; if (s.t >= DIAL.deadline) { s.call = 'missed'; s.done = true; return ['gauge-down'] } return [] }
 const dialResult = (s: Dial): ActResult => ({grade: s.call === 'early' ? 'clean' : 'part', flags: {'script:F18:call': s.call ?? 'missed'}, keep: null})
 
-/* ─────────── the cards' one interface (acts.ts hands its unknown ids here) ─────────── */
-export type CardActState = Kit | Stk | Tile | Ticket | Scarf | Who | Journey | Exposure | Drill | Mic | Hunt | Sight | Shift | Banner | Dial
-export function newCardAct(id: CardActId, o: {seed: number; v?: string}): CardActState {
-  switch (id) {
-    case 'kit-detective': return kit(o.seed, o.v)
-    case 'sticker-triangle': return sticker(o.seed)
-    case 'tile-flick': return tile(o.seed)
-    case 'ticket-desk': return ticket(o.seed, o.v)
-    case 'lost-scarf': return scarf()
-    case 'who-was-there': return who(o.seed, o.v)
-    case 'four-journeys': return journey(o.seed, o.v)
-    case 'one-exposure': return exposure(o.seed, o.v)
-    case 'penalty-wall': return drill(o.seed)
-    case 'print-room': return mic(o.seed)
-    case 'programme-hunt': return hunt(o.seed)
-    case 'four-sightlines': return sight(o.seed)
-    case 'late-shift': return shift(o.seed)
-    case 'banner-crew': return banner(o.seed)
-    case 'phone-call': return dial(o.seed)
-  }
-}
-export function cardStep(s: CardActState, dt: number): Cue[] {
-  switch (s.act) {
-    case 'kit-detective': return kitStep(s, dt); case 'sticker-triangle': return stkStep(s, dt); case 'tile-flick': return tileStep(s, dt); case 'ticket-desk': return ticketStep(s, dt)
-    case 'lost-scarf': return scarfStep(s, dt); case 'who-was-there': return whoStep(s, dt); case 'four-journeys': return journeyStep(s, dt); case 'one-exposure': return expoStep(s, dt)
-    case 'penalty-wall': return drillStep(s, dt); case 'print-room': return micStep(s, dt); case 'programme-hunt': return huntStep(s, dt); case 'four-sightlines': return sightStep(s, dt)
-    case 'late-shift': return shiftStep(s, dt); case 'banner-crew': return bannerStep(s, dt); case 'phone-call': return dialStep(s, dt)
-  }
-}
-export function cardInput(s: CardActState, i: ActInput): Cue[] {
-  switch (s.act) {
-    case 'kit-detective': return kitInput(s, i); case 'sticker-triangle': return stkInput(s, i); case 'tile-flick': return tileInput(s, i); case 'ticket-desk': return ticketInput(s, i)
-    case 'lost-scarf': return scarfInput(s, i); case 'who-was-there': return whoInput(s, i); case 'four-journeys': return journeyInput(s, i); case 'one-exposure': return expoInput(s, i)
-    case 'penalty-wall': return drillInput(s, i); case 'print-room': return micInput(s, i); case 'programme-hunt': return huntInput(s, i); case 'four-sightlines': return sightInput(s, i)
-    case 'late-shift': return shiftInput(s, i); case 'banner-crew': return bannerInput(s, i); case 'phone-call': return dialInput(s, i)
-  }
-}
-export function cardTap(s: CardActState): Cue[] {
-  switch (s.act) {
-    case 'kit-detective': return kitTap(s); case 'sticker-triangle': return stkTap(s); case 'tile-flick': return tileTap(s); case 'ticket-desk': return ticketTap(s)
-    case 'lost-scarf': return scarfTap(s); case 'who-was-there': return whoTap(s); case 'four-journeys': return journeyTap(s); case 'one-exposure': return expoTap(s)
-    case 'penalty-wall': return drillTap(s); case 'print-room': return micTap(s); case 'programme-hunt': return huntTap(s); case 'four-sightlines': return sightTap(s)
-    case 'late-shift': return shiftTap(s); case 'banner-crew': return bannerTap(s); case 'phone-call': return dialTap(s)
-  }
-}
-export function cardResult(s: CardActState): ActResult {
-  switch (s.act) {
-    case 'kit-detective': return kitResult(s); case 'sticker-triangle': return stkResult(s); case 'tile-flick': return tileResult(s); case 'ticket-desk': return ticketResult(s)
-    case 'lost-scarf': return scarfResult(s); case 'who-was-there': return whoResult(s); case 'four-journeys': return journeyResult(s); case 'one-exposure': return expoResult(s)
-    case 'penalty-wall': return drillResult(s); case 'print-room': return micResult(s); case 'programme-hunt': return huntResult(s); case 'four-sightlines': return sightResult(s)
-    case 'late-shift': return shiftResult(s); case 'banner-crew': return bannerResult(s); case 'phone-call': return dialResult(s)
-  }
-}
-/** the goal and the hint of the moment: `story.act.<act>.goal.<phase>` / `.hint.<phase>` (a phase is the variant when there is one step) */
-export const cardWords = (s: CardActState) => ({goal: `story.act.${s.act}.goal.${s.phase}`, hint: `story.act.${s.act}.hint.${s.phase}`})
+/* ─────────── registered with the act engine (`registry.ts`): the card plays them, `cards-draw.ts` paints them ─────────── */
+export type CardActState = Kit | Stk | Tile | Ticket | Scarf | Who | Journey | Exposure | Mic | Hunt | Sight | Shift | Dial
 /** every phase an act can show (its words must all exist) */
 export const CARD_PHASES: Readonly<Record<CardActId, readonly string[]>> = {
   'kit-detective': CARD_VARIANTS['kit-detective'], 'sticker-triangle': ['audit', 'paste'], 'tile-flick': ['tiles'], 'ticket-desk': CARD_VARIANTS['ticket-desk'],
   'lost-scarf': ['mine', 'kid'], 'who-was-there': ['build', 'argue'], 'four-journeys': CARD_VARIANTS['four-journeys'], 'one-exposure': CARD_VARIANTS['one-exposure'],
-  'penalty-wall': ['teach', 'drill'], 'print-room': ['hold', 'call', 'back'], 'programme-hunt': ['seam', 'pick', 'knot'], 'four-sightlines': ['step'],
-  'late-shift': ['shift', 'encore'], 'banner-crew': ['hold', 'pass'], 'phone-call': ['dial'],
+  'print-room': ['hold', 'call', 'back'], 'programme-hunt': ['seam', 'pick', 'knot'], 'four-sightlines': ['step'], 'late-shift': ['shift', 'encore'], 'phone-call': ['dial'],
 }
-/** 0..1: how far along the one goal is (the meter on the card) */
-export function cardMeter(s: CardActState): number {
-  switch (s.act) {
-    case 'kit-detective': return s.items.filter(k => k.pile !== null).length / s.items.length
-    case 'sticker-triangle': return s.phase === 'paste' ? 0.5 + 0.5 * clamp(1 - Math.abs(s.angle) / 0.5) : 0.5 * s.cards.filter(c => c.took !== null).length / s.cards.length
-    case 'tile-flick': return s.flicks / TILE.flicks
-    case 'ticket-desk': return s.v === 'window' ? s.picks.length / 2 : s.spot !== null ? 1 : 1 - clamp(s.strain)
-    case 'lost-scarf': return (s.phase === 'kid' ? 0.5 : 0) + 0.5 * clamp(Math.abs(s.ang) / SCARF.loop)
-    case 'who-was-there': return s.phase === 'argue' ? 1 - s.argueT / WHO.argueS : s.pieces.filter(k => k.set).length / s.pieces.length
-    case 'four-journeys': return s.v === 'crowd' ? clamp((0.9 - s.me.y) / (0.9 - JOURNEY.top)) : clamp(s.beside / JOURNEY.besideS)
-    case 'one-exposure': return s.v === 'eye' ? clamp(s.hold / EXPO.holdS) : clamp(1 - Math.abs(s.angle) / 0.4)
-    case 'penalty-wall': return s.phase === 'teach' ? 0.5 * s.on / DRILL.teach : 0.5 + 0.5 * clamp(coneNow(s) / DRILL.cones)
-    case 'print-room': return s.phase === 'hold' ? clamp(s.steady / MIC.steadyS) : clamp(1 - s.callT / MIC.liveS)
-    case 'programme-hunt': return s.phase === 'pick' ? 0.5 : (s.phase === 'knot' ? 0.5 : 0) + 0.5 * clamp(s.dwell / HUNT.dwellS)
-    case 'four-sightlines': return clamp(s.hold / SIGHT.holdS)
-    case 'late-shift': return s.phase === 'shift' ? 0.5 * s.customers.filter(c => c.served || c.gone).length / s.customers.length : 0.5 + 0.5 * clamp(s.encoreT / (SHIFT.encoreBars * SHIFT.bar))
-    case 'banner-crew': return s.phase === 'pass' ? 1 : clamp(s.held / BANNER.holdS)
-    case 'phone-call': return s.dialed.length / s.number.length
-  }
-}
+/** the goal and the hint of the moment: `story.act.<act>.goal.<phase>` / `.hint.<phase>` (a phase is the variant when there is one step) */
+const cardWords = (s: {act: string; phase: string}) => ({goal: `story.act.${s.act}.goal.${s.phase}`, hint: `story.act.${s.act}.hint.${s.phase}`})
+type Def<S extends CardActState> = {start: (o: {seed: number; v?: string}) => S; step: (s: S, dt: number) => Cue[]; input: (s: S, i: ActInput) => Cue[]; tap: (s: S) => Cue[]; result: (s: S) => ActResult; meter: (s: S) => number}
+const reg = <S extends CardActState>(id: CardActId, d: Def<S>) => registerAct<S>({id, ...d, words: cardWords, draw: drawCard})
+reg<Kit>('kit-detective', {start: o => kit(o.seed, o.v), step: kitStep, input: kitInput, tap: kitTap, result: kitResult, meter: s => s.items.filter(k => k.pile !== null).length / s.items.length})
+reg<Stk>('sticker-triangle', {start: o => sticker(o.seed), step: stkStep, input: stkInput, tap: stkTap, result: stkResult, meter: s => (s.phase === 'paste' ? 0.5 + 0.5 * clamp(1 - Math.abs(s.angle) / 0.5) : 0.5 * s.cards.filter(c => c.took !== null).length / s.cards.length)})
+reg<Tile>('tile-flick', {start: o => tile(o.seed), step: tileStep, input: tileInput, tap: tileTap, result: tileResult, meter: s => s.flicks / TILE.flicks})
+reg<Ticket>('ticket-desk', {start: o => ticket(o.seed, o.v), step: ticketStep, input: ticketInput, tap: ticketTap, result: ticketResult, meter: s => (s.v === 'window' ? s.picks.length / 2 : s.spot !== null ? 1 : 1 - clamp(s.strain))})
+reg<Scarf>('lost-scarf', {start: () => scarf(), step: scarfStep, input: scarfInput, tap: scarfTap, result: scarfResult, meter: s => (s.phase === 'kid' ? 0.5 : 0) + 0.5 * clamp(Math.abs(s.ang) / SCARF.loop)})
+reg<Who>('who-was-there', {start: o => who(o.seed, o.v), step: whoStep, input: whoInput, tap: whoTap, result: whoResult, meter: s => (s.phase === 'argue' ? 1 - s.argueT / WHO.argueS : s.pieces.filter(k => k.set).length / s.pieces.length)})
+reg<Journey>('four-journeys', {start: o => journey(o.seed, o.v), step: journeyStep, input: journeyInput, tap: journeyTap, result: journeyResult, meter: s => (s.v === 'crowd' ? clamp((0.9 - s.me.y) / (0.9 - JOURNEY.top)) : clamp(s.beside / JOURNEY.besideS))})
+reg<Exposure>('one-exposure', {start: o => exposure(o.seed, o.v), step: expoStep, input: expoInput, tap: expoTap, result: expoResult, meter: s => (s.v === 'eye' ? clamp(s.hold / EXPO.holdS) : clamp(1 - Math.abs(s.angle) / 0.4))})
+reg<Mic>('print-room', {start: o => mic(o.seed), step: micStep, input: micInput, tap: micTap, result: micResult, meter: s => (s.phase === 'hold' ? clamp(s.steady / MIC.steadyS) : clamp(1 - s.callT / MIC.liveS))})
+reg<Hunt>('programme-hunt', {start: o => hunt(o.seed), step: huntStep, input: huntInput, tap: huntTap, result: huntResult, meter: s => (s.phase === 'pick' ? 0.5 : (s.phase === 'knot' ? 0.5 : 0) + 0.5 * clamp(s.dwell / HUNT.dwellS))})
+reg<Sight>('four-sightlines', {start: o => sight(o.seed), step: sightStep, input: sightInput, tap: sightTap, result: sightResult, meter: s => clamp(s.hold / SIGHT.holdS)})
+reg<Shift>('late-shift', {start: o => shift(o.seed), step: shiftStep, input: shiftInput, tap: shiftTap, result: shiftResult, meter: s => (s.phase === 'shift' ? 0.5 * s.customers.filter(c => c.served || c.gone).length / s.customers.length : 0.5 + 0.5 * clamp(s.encoreT / (SHIFT.encoreBars * SHIFT.bar)))})
+reg<Dial>('phone-call', {start: o => dial(o.seed), step: dialStep, input: dialInput, tap: dialTap, result: dialResult, meter: s => s.dialed.length / s.number.length})

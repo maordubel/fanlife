@@ -58,7 +58,7 @@ export const isMonday = (m: Pick<Mission, 'id' | 'prep'>): boolean => !!m.prep &
 export const wordFlag = (night: string) => `heist:${night}:word`
 export const tableFlag = (night: string) => `heist:${night}:table`
 export const wasFlag = (night: string) => `heist:${night}:was`
-/** the table sits at home, with Dad; from the empty seat on, with the neighbour */
+/** the table sits at home, with Dad; from forty, when the steps have beaten him, next door's table (Dad listens from his chair) */
 export const TABLE: {who: PersonId; at: PlaceId} = {who: 'dad', at: 'home'}
 export const AFTER_DAD = 40
 export const tableWho = (age: number): PersonId => (age >= AFTER_DAD ? 'neighbour' : TABLE.who)
@@ -90,7 +90,7 @@ const PREP_WAYS: Readonly<Record<Need, readonly Approach[]>> = {
     a('radio', [get('kiosk', 'battery', 2), talk('neighbour', 'story.s.heist.thing.radio')], [{bond: 'neighbour', n: 1}]),
   ],
 }
-/** after the empty seat, the one talked round is next door */
+/** from forty, the one talked round is next door */
 const NEXT_DOOR: Approach = a('neighbour', [talk('neighbour', 'story.s.heist.people.neighbour')], [{bond: 'neighbour', n: 1}])
 export const PREP_WAY_IDS: Readonly<Record<Need, readonly string[]>> = {money: ['coupon', 'shift', 'loan', 'buy'], people: ['dad', 'mate', 'neighbour'], thing: ['flag', 'confetti', 'radio']}
 

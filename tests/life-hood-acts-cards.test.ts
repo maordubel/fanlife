@@ -8,7 +8,8 @@ import {describe, expect, it} from 'vitest'
 import {ACTS} from '@/lib/life/hood/story/script'
 import {actDone, actEffects, actInput, actMeter, actResult, actStep, actTap, actWords, newAct, type ActState, type Pt} from '@/lib/life/hood/acts/acts'
 import {CARD_ACTS, CARD_VARIANTS} from '@/lib/life/hood/acts/card-ids'
-import {CARD_PHASES, DIAL, DRILL, EXPO, KIT, MIC, SCARF, SEATS, SHIFT, STASH, TILE, besideEachOther, flickFor, gaps, gustAt, holeAt, needTurn, pileX, placeX, seatAt, waiting} from '@/lib/life/hood/acts/cards'
+import {CARD_PHASES, DIAL, EXPO, KIT, MIC, SCARF, SEATS, SHIFT, STASH, TILE, besideEachOther, flickFor, gaps, holeAt, needTurn, pileX, placeX, seatAt, waiting} from '@/lib/life/hood/acts/cards'
+import {extraDef} from '@/lib/life/hood/acts/registry'
 import {STORY_WORDS} from '@/lib/life/hood/story/words'
 import {SFX} from '@/lib/life/hood/sfx'
 
@@ -18,8 +19,10 @@ const drag = (s: ActState, from: Pt, to: Pt, ms = 400, t0 = 0, steps = 8) => { a
 const tapAt = (s: ActState, p: Pt) => { actInput(s, {k: 'down', p, t: 0}); return actInput(s, {k: 'up', p, t: 30}) }
 
 describe('the cards’ acts: shared rules', () => {
-  it('are acts of the one registry, each with its variants', () => {
-    for (const id of CARD_ACTS) { expect(ACTS).toContain(id); expect(CARD_VARIANTS[id].length).toBeGreaterThan(0) }
+  it('are acts of the one registry, each with its variants, and never a second copy of a chapter’s act', () => {
+    for (const id of CARD_ACTS) { expect(ACTS).toContain(id); expect(CARD_VARIANTS[id].length).toBeGreaterThan(0); expect(extraDef(id), id).not.toBeNull() }
+    expect(new Set(ACTS).size).toBe(ACTS.length)
+    for (const shared of ['banner-crew', 'penalty-wall']) expect(CARD_ACTS as readonly string[]).not.toContain(shared)
   })
 
   for (const id of CARD_ACTS) for (const v of CARD_VARIANTS[id]) it(`${id}/${v}: the tap way finishes it inside a minute, with flags the story reads`, () => {
@@ -53,7 +56,7 @@ describe('the cards’ acts: shared rules', () => {
     const cues = new Set<string>()
     for (const id of CARD_ACTS) for (const v of CARD_VARIANTS[id]) { const s = newAct(id, {seed: 5, v}); for (let i = 0; i < 1200 && !actDone(s); i++) { if (i % 7 === 0) actTap(s).forEach(c => cues.add(c)); actStep(s, 0.05).forEach(c => cues.add(c)) } }
     for (const c of cues) expect(c in SFX, c).toBe(true)
-    const src = readFileSync('components/clubs/life/hood/actCardsDraw.ts', 'utf8')
+    const src = readFileSync('lib/life/hood/acts/cards-draw.ts', 'utf8')
     expect(src).not.toMatch(/#[0-9a-f]{3,8}\b/i); expect(src).not.toMatch(/rgba?\(|hsla?\(/)
     expect(readFileSync('lib/life/hood/acts/cards.ts', 'utf8')).not.toMatch(/Math\.random|Date\.now/)
   })
@@ -174,15 +177,6 @@ describe('the cards’ acts: the real verbs', () => {
     expect(EXPO.childH).toBeLessThan(0.5)
   })
 
-  it('penalty wall: taps on the pulse teach the deputy, off it they do not; the drill wants the lit side', () => {
-    const s = newAct('penalty-wall', {seed: 1}) as Of<'penalty-wall'>
-    for (let b = 1; b <= DRILL.teach; b++) { s.t = b * DRILL.beatS; tapAt(s, {x: 0.5, y: 0.5}) }
-    expect(s.phase).toBe('drill'); expect(s.off).toBe(0)
-    const side = s.cones[0]!; tapAt(s, {x: side ? 0.8 : 0.2, y: 0.5}); expect(s.hits).toBe(1)
-    const o = newAct('penalty-wall', {seed: 1}) as Of<'penalty-wall'>
-    o.t = DRILL.beatS * 1.5; tapAt(o, {x: 0.5, y: 0.5}); expect(o.off).toBe(1); expect(o.on).toBe(0)
-  })
-
   it('print room: the finger kept on the moving mic, his number off the board, handed back: clean', () => {
     const s = newAct('print-room', {seed: 5}) as Of<'print-room'>
     run(s, 10, () => actInput(s, {k: 'move', p: {...s.mic}, t: 0}))
@@ -224,16 +218,6 @@ describe('the cards’ acts: the real verbs', () => {
     run(p, 3); tapAt(p, {x: 0.9, y: 0.1})
     expect(p.checked).toBe(true); expect(p.customers.some(c => c.gone)).toBe(true)
     expect(SHIFT.wait).toBeGreaterThan(3)
-  })
-
-  it('banner crew: easing the rope with the gusts holds it; passed across, the young one learns it', () => {
-    const s = newAct('banner-crew', {seed: 3}) as Of<'banner-crew'>
-    run(s, 12, () => actInput(s, {k: 'move', p: {x: 0.5, y: 1 - gustAt(s.t, s.seed)}, t: 0}))
-    expect(s.phase).toBe('pass')
-    actInput(s, {k: 'up', p: {x: 0.5, y: 0.5}, t: 0}); drag(s, {x: 0.3, y: 0.8}, {x: 0.8, y: 0.8})
-    expect(actResult(s)).toMatchObject({grade: 'clean', flags: {'script:F09:banner': 'held', 'script:F09:taught': true}})
-    const l = newAct('banner-crew', {seed: 3}) as Of<'banner-crew'>
-    run(l, 10); expect(l.drops).toBeGreaterThan(0)
   })
 
   it('phone call: each hole turned round to the stop dials its digit; the right number early is early', () => {

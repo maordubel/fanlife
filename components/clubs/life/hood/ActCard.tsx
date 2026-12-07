@@ -8,7 +8,7 @@
 import {useEffect, useRef, useState} from 'react'
 import {HINT_AFTER_S, KICK, COINS, ECHO, RADIO, actDone, actInput, actMeter, actResult, actStep, actTap, actWords, gapOf, newAct, onSill, beatOff, DRAWER, type ActCue, type ActResult, type ActState, type Pt} from '@/lib/life/hood/acts/acts'
 import {actSound} from '@/lib/life/hood/acts/cue'
-import {drawCard} from './actCardsDraw'
+import {extraDef, isExtra} from '@/lib/life/hood/acts/registry'
 import type {ActId} from '@/lib/life/hood/story/script/types'
 import css from './hood.module.css'
 
@@ -65,10 +65,12 @@ export function ActCard({w, act, seed, mode, v, onDone}: {w: W; act: ActId; seed
   )
 }
 
-export type Ink = {bg: string; b2: string; b3: string; cream: string; dim: string; accent: string; line: string}
+type Ink = {bg: string; b2: string; b3: string; cream: string; dim: string; accent: string; line: string}
 /** the scene of each act, drawn from the state (shapes only, no letters except the timetable's own times) */
 function draw(g: CanvasRenderingContext2D, W: number, H: number, s: ActState, ink: Ink, now: number) {
   g.globalAlpha = 1; g.fillStyle = ink.bg; g.fillRect(0, 0, W, H)
+  // an act registered in its own file draws itself (acts/registry.ts)
+  if (isExtra(s)) { extraDef(s.act)?.draw(g, W, H, s, ink, now); return }
   const X = (x: number) => x * W, Y = (y: number) => y * H
   const dot = (p: Pt, r: number, c: string) => { g.fillStyle = c; g.beginPath(); g.arc(X(p.x), Y(p.y), r, 0, Math.PI * 2); g.fill() }
   switch (s.act) {
@@ -156,6 +158,5 @@ function draw(g: CanvasRenderingContext2D, W: number, H: number, s: ActState, in
       g.fillStyle = ink.accent; g.fillRect(X(0.15), Y(0.15 + nowRow * rowH) - 2, X(0.7), 4)
       break
     }
-    default: drawCard(g, W, H, s, ink, now)
   }
 }

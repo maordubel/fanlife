@@ -11,7 +11,10 @@
  * Coordinates are 0..1 across the card (x right, y down).
  */
 import type {ActId} from '../story/script/types'
-import {cardInput, cardMeter, cardResult, cardStep, cardTap, cardWords, newCardAct, type CardActState, type CardCue} from './cards'
+import {extraDef, isExtra, type ExtraState} from './registry'
+import './chapters2'
+import './cards'
+import type {CardCue} from './cards'
 
 export type ActCue = 'static' | 'tune' | 'kick' | 'bounce' | 'clap' | 'tick' | 'coins' | 'page' | 'sticker' | 'reveal' | 'objective' | 'keep' | 'door' | 'bus' | 'crowd-roar' | 'whistle' | 'gauge-down' | CardCue
 export type Pt = {x: number; y: number}
@@ -293,9 +296,9 @@ const boardStep = (s: Board, dt: number): ActCue[] => { s.t += dt; if (s.t >= BO
 const boardResult = (s: Board): ActResult => ({grade: s.picked === lastLeft(s) && s.tries === 1 ? 'clean' : 'part', flags: {'script:F11:timetable': s.picked === lastLeft(s) ? 'read' : 'guessed'}, keep: null})
 
 /* ─────────── the one interface the card and the host use ─────────── */
-export type ActState = Radio | Kick | Drawer | Coins | Packet | Echo | Board | CardActState
-/** `v`: the card act's variant (`card-ids.ts`), from the mission that opens it */
+export type ActState = Radio | Kick | Drawer | Coins | Packet | Echo | Board | ExtraState
 export function newAct(id: ActId, o: {seed: number; mode?: 'pass' | 'shoot'; v?: string}): ActState {
+  const x = extraDef(id); if (x) return x.start(o)
   switch (id) {
     case 'radio-dial': return radio(o.seed)
     case 'first-touch': return kick(o.mode ?? 'pass')
@@ -304,27 +307,31 @@ export function newAct(id: ActId, o: {seed: number; mode?: 'pass' | 'shoot'; v?:
     case 'packet-open': return packet(o.seed)
     case 'terrace-echo': return echo()
     case 'last-bus': return board(o.seed)
-    default: return newCardAct(id, o)
   }
+  throw new Error(`ACT_UNKNOWN: ${id}`)
 }
 export function actStep(s: ActState, dt: number): ActCue[] {
-  switch (s.act) { case 'radio-dial': return radioStep(s, dt); case 'first-touch': return kickStep(s, dt); case 'drawer-pull': return drawerStep(s, dt); case 'coin-count': return coinsStep(s, dt); case 'packet-open': return packetStep(s, dt); case 'terrace-echo': return echoStep(s, dt); case 'last-bus': return boardStep(s, dt); default: return cardStep(s, dt) }
+  if (isExtra(s)) return extraDef(s.act)!.step(s, dt)
+  switch (s.act) { case 'radio-dial': return radioStep(s, dt); case 'first-touch': return kickStep(s, dt); case 'drawer-pull': return drawerStep(s, dt); case 'coin-count': return coinsStep(s, dt); case 'packet-open': return packetStep(s, dt); case 'terrace-echo': return echoStep(s, dt); case 'last-bus': return boardStep(s, dt) }
 }
 export function actInput(s: ActState, i: ActInput): ActCue[] {
-  switch (s.act) { case 'radio-dial': return radioInput(s, i); case 'first-touch': return kickInput(s, i); case 'drawer-pull': return drawerInput(s, i); case 'coin-count': return coinsInput(s, i); case 'packet-open': return packetInput(s, i); case 'terrace-echo': return echoInput(s, i); case 'last-bus': return boardInput(s, i); default: return cardInput(s, i) }
+  if (isExtra(s)) return extraDef(s.act)!.input(s, i)
+  switch (s.act) { case 'radio-dial': return radioInput(s, i); case 'first-touch': return kickInput(s, i); case 'drawer-pull': return drawerInput(s, i); case 'coin-count': return coinsInput(s, i); case 'packet-open': return packetInput(s, i); case 'terrace-echo': return echoInput(s, i); case 'last-bus': return boardInput(s, i) }
 }
 /** the TAP way of every act (`at`: where he tapped, used by the kick only) */
 export function actTap(s: ActState, at: Pt = {x: 0.5, y: 0.2}): ActCue[] {
-  switch (s.act) { case 'radio-dial': return radioTap(s); case 'first-touch': return kickTap(s, at); case 'drawer-pull': return drawerTap(s); case 'coin-count': return coinsTap(s); case 'packet-open': return packetTap(s); case 'terrace-echo': return echoTap(s); case 'last-bus': return boardTap(s); default: return cardTap(s) }
+  if (isExtra(s)) return extraDef(s.act)!.tap(s, at)
+  switch (s.act) { case 'radio-dial': return radioTap(s); case 'first-touch': return kickTap(s, at); case 'drawer-pull': return drawerTap(s); case 'coin-count': return coinsTap(s); case 'packet-open': return packetTap(s); case 'terrace-echo': return echoTap(s); case 'last-bus': return boardTap(s) }
 }
 export const actDone = (s: ActState): boolean => s.done
 export function actResult(s: ActState): ActResult {
-  switch (s.act) { case 'radio-dial': return radioResult(s); case 'first-touch': return kickResult(s); case 'drawer-pull': return drawerResult(s); case 'coin-count': return coinsResult(s); case 'packet-open': return packetResult(s); case 'terrace-echo': return echoResult(s); case 'last-bus': return boardResult(s); default: return cardResult(s) }
+  if (isExtra(s)) return extraDef(s.act)!.result(s)
+  switch (s.act) { case 'radio-dial': return radioResult(s); case 'first-touch': return kickResult(s); case 'drawer-pull': return drawerResult(s); case 'coin-count': return coinsResult(s); case 'packet-open': return packetResult(s); case 'terrace-echo': return echoResult(s); case 'last-bus': return boardResult(s) }
 }
 /** the goal line and the in-scene hint of the moment (`story.act.<act>.goal|hint[.<phase>]`); the hint shows after a stall */
 export function actWords(s: ActState): {goal: string; hint: string} {
+  if (isExtra(s)) return extraDef(s.act)!.words(s)
   const k = `story.act.${s.act}`
-  if (!isFirst(s)) return cardWords(s)
   if (s.act === 'packet-open') return {goal: `${k}.goal.${s.open ? 'sort' : 'peel'}`, hint: `${k}.hint.${s.open ? 'sort' : 'peel'}`}
   if (s.act === 'terrace-echo') return {goal: `${k}.goal.${s.phase}`, hint: `${k}.hint`}
   if (s.act === 'first-touch') return {goal: `${k}.goal.${s.mode}`, hint: `${k}.hint.${s.mode}`}
@@ -333,6 +340,7 @@ export function actWords(s: ActState): {goal: string; hint: string} {
 }
 /** 0..1: how far along the one goal is (the meter on the card, the visual cue for every sound) */
 export function actMeter(s: ActState): number {
+  if (isExtra(s)) return extraDef(s.act)!.meter(s)
   switch (s.act) {
     case 'radio-dial': return s.signal
     case 'first-touch': return s.tries / KICK.tries
@@ -341,11 +349,8 @@ export function actMeter(s: ActState): number {
     case 'packet-open': return s.open ? 0.5 + 0.5 * s.stickers.filter(k => k.sorted).length / s.stickers.length : s.seam * 0.5
     case 'terrace-echo': return (s.round + (s.phase === 'rest' ? 1 : 0)) / ECHO.rounds
     case 'last-bus': return s.finger === null ? 0 : (s.finger + 1) / s.rows.length
-    default: return cardMeter(s)
   }
 }
-const FIRST = new Set<string>(['radio-dial', 'first-touch', 'drawer-pull', 'coin-count', 'packet-open', 'terrace-echo', 'last-bus'])
-const isFirst = (s: ActState): s is Radio | Kick | Drawer | Coins | Packet | Echo | Board => FIRST.has(s.act)
 /** seconds after which the in-scene hint shows if nothing has moved on */
 export const HINT_AFTER_S = 8
 /** what an act's result changes in the life: its flags, a keep when it makes one, and the act's own grade */

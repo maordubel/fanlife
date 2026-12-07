@@ -1,15 +1,16 @@
 /**
- * LIFE · the game — the scenes of THE CARDS' ACTS (`lib/life/hood/acts/cards.ts`), drawn on the ActCard's canvas from
- * the state alone. Shapes only, in the card's own tokens (`Ink`, read from CSS by ActCard); no colour is written here,
+ * LIFE · the hood — the scenes of THE CARDS' ACTS (`cards.ts`), drawn on the ActCard's canvas from the state alone
+ * (registered as each act's `draw`). Shapes only, in the card's own tokens (`Ink`, read from CSS by ActCard); no colour is written here,
  * and no letters, only the numbers an object of the scene carries (a substitution board, a phone dial). The art pass
  * replaces these stand-ins (the checklist's Props column lists what each one needs).
  */
-import type {ActState, Pt} from '@/lib/life/hood/acts/acts'
-import {DIAL, EXPO, JOURNEY, KIT, MIC, SCARF, SEATS, STASH, STK, TILE, besideEachOther, boardShows, coneNow, gapX, holeAt, phoneBuzz, pileX, placeX, sightOpen, standable, waiting, type CardActState} from '@/lib/life/hood/acts/cards'
-import type {Ink} from './ActCard'
+import type {Pt} from './acts'
+import type {Ink} from './registry'
+import {DIAL, EXPO, JOURNEY, KIT, MIC, SCARF, SEATS, STASH, STK, TILE, besideEachOther, boardShows, gapX, holeAt, phoneBuzz, pileX, placeX, sightOpen, standable, waiting, type CardActState} from './cards'
 
-export function drawCard(g: CanvasRenderingContext2D, W: number, H: number, st: ActState, ink: Ink, now: number): void {
+export function drawCard(g: CanvasRenderingContext2D, W: number, H: number, st: {act: string}, ink: Ink, now: number): void {
   const s = st as CardActState
+  g.globalAlpha = 1; g.fillStyle = ink.bg; g.fillRect(0, 0, W, H)
   const X = (x: number) => x * W, Y = (y: number) => y * H
   const dot = (p: Pt, r: number, c: string) => { g.fillStyle = c; g.beginPath(); g.arc(X(p.x), Y(p.y), r, 0, Math.PI * 2); g.fill() }
   const box = (x: number, y: number, w: number, h: number, c: string) => { g.fillStyle = c; g.fillRect(X(x), Y(y), X(w), Y(h)) }
@@ -122,18 +123,6 @@ export function drawCard(g: CanvasRenderingContext2D, W: number, H: number, st: 
       }
       break
     }
-    case 'penalty-wall': {
-      if (s.phase === 'teach') {
-        const on = Math.abs(((s.t / 0.6) % 1) - 0.5) > 0.3
-        glow({x: 0.3, y: 0.45}, on ? 40 : 18, ink.accent); dot({x: 0.7, y: 0.45}, 16 + Math.min(20, s.on * 2), ink.cream)
-      } else {
-        const c = coneNow(s), side = s.cones[c]
-        for (const x of [0.25, 0.75]) dot({x, y: 0.6}, 26, ink.b3)
-        if (side !== undefined) glow({x: side ? 0.75 : 0.25, y: 0.6}, 34, ink.accent)
-      }
-      for (let i = 0; i < 8; i++) dot({x: 0.06 + i * 0.04, y: 0.95}, 5, i < (s.phase === 'teach' ? s.on : s.hits) ? ink.accent : ink.line)
-      break
-    }
     case 'print-room': {
       box(0.1, 0.05, 0.8, 0.35, ink.b3)
       if (s.phase !== 'hold') text(String(s.board[boardShows(s)]), {x: 0.5, y: 0.22}, 0.2, s.phase === 'call' && boardShows(s) === s.mine ? ink.accent : ink.cream)
@@ -177,14 +166,6 @@ export function drawCard(g: CanvasRenderingContext2D, W: number, H: number, st: 
         const beat = Math.floor((s.encoreT % 2) / 0.5)
         for (let i = 0; i < 4; i++) dot({x: 0.2 + i * 0.2, y: 0.5}, i === beat ? 26 : 14, i === 3 ? ink.accent : ink.cream)
       }
-      break
-    }
-    case 'banner-crew': {
-      box(0.05, 0.12, 0.9, 0.08, ink.b3)
-      const sag = s.gust - s.tension
-      g.fillStyle = ink.b2; g.beginPath(); g.moveTo(X(0.1), Y(0.2)); g.lineTo(X(0.9), Y(0.2)); g.lineTo(X(0.9), Y(0.7 + Math.max(0, sag) * 0.4)); g.lineTo(X(0.1), Y(0.7)); g.fill()
-      box(0.92, 1 - s.gust - 0.01, 0.05, 0.02, ink.dim); box(0.92, 1 - s.tension - 0.01, 0.05, 0.02, ink.accent)
-      if (s.phase === 'pass') glow({x: 0.85, y: 0.85}, 26, ink.accent)
       break
     }
     case 'phone-call': {
