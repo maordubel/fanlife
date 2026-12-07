@@ -19,6 +19,7 @@ import {STORY_WORDS, storyNights, nextMissions, missionById, CHILDHOOD} from '@/
 import {
   applyEffect, beatsAfter, complicationTalk, finishStory, keepOff, newPlay, openingBeat, planKey, stepDone, storyLevel, storyOver, storyTalk, syncOffers, walkToTalk, wantsComplication,
   type Beat, type StoryLevel, type StoryPlay,
+  startAt,
 } from '@/lib/life/hood/story/play'
 import {searchInput} from '@/lib/life/hood/story/challenge/run'
 import {HIGHLIGHTS, OUR_FILMS, slateOf, watchFor, watchForNight} from '@/lib/life/watch'
@@ -148,7 +149,8 @@ describe('the story in the street', {timeout: 120_000}, () => {
   it('a mission starts only from its giver\'s talk, by a choice of approach, and can always be left', async () => {
     const {hood} = await clubOf('celtic')
     const sl = storyLevel(hoodLevel(hood, 1)), run = startHood(sl.level)
-    let play = newPlay(); syncOffers(run, sl, play)
+    // (the first morning, the radio and the wall, is lived before the first match: story/order.ts)
+    let play = newPlay(startAt(null, 'first-noise')); syncOffers(run, sl, play)
     expect(run.level.hood!.jobs[0]!.id).toBe('first-noise'); expect(run.job).toBe('idle')
     const t = storyTalk(play, 'dad')
     // a chapter is never behind a menu (feel pass, 24.11.2026): its offer first, the small jobs behind "Something else?"
@@ -170,7 +172,7 @@ describe('the story in the street', {timeout: 120_000}, () => {
   it('saves round-trip mid-mission: the director state, the plan, the complication answer and the street', async () => {
     const {hood} = await clubOf('olympiacos')
     const sl = storyLevel(hoodLevel(hood, 2)), run = startHood(sl.level)
-    let play = newPlay(); syncOffers(run, sl, play)
+    let play = newPlay(startAt(null, 'first-noise')); syncOffers(run, sl, play)
     play = applyEffect(run, sl, play, 'story:accept:first-noise:kiosk-first').play
     let n = 0
     while (run.sim.step === sl.plans[play.plan!]!.job.from && n++ < 20_000) stepHood(run, botInput(run.level, run.sim))

@@ -104,7 +104,9 @@ describe('the big night is a heist', () => {
     const o = nextMissions(s).find(x => x.mission.id === 'the-way-in')!
     const after = resolve(accept(s, 'the-way-in', o.approaches[0]!.id)).state
     expect(streetAfter(after)).toBe('gate')
-    const idle = storyTalk(newPlay(after), 'kiosk')
+    // (somebody with nothing to offer him today: since the shared chapters are lived at their age, the kiosk may have one, story/order.ts)
+    const free = (['kiosk', 'neighbour', 'mate', 'dad'] as const).find(p => !nextMissions(after).some(x => x.mission.giver === p))!
+    const idle = storyTalk(newPlay(after), free)
     expect(idle.nodes[idle.start]!.line).toBe('story.heist.street.gate')
     expect(nextMissions(after).some(x => x.mission.id === mondayId('the-way-in'))).toBe(true)
     const done = play(after, mondayId('the-way-in'))
