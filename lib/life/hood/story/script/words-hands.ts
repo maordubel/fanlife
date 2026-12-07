@@ -48,4 +48,10 @@ export const HANDS_WORDS: Record<string, string> = {
     'story.clean': 'A clean print. It goes up first.', 'story.patchy': 'Patchy, but it says what it says.'}),
   ...act('fanzine-deadline', {do: 'Cut lines. Keep the source.', stat: '{n} lines, {of} fit',
     'story.kept': 'It fits, and the source stays in.', 'story.cut': 'You cut the source. Someone will ask where it came from.'}),
+  // the intro's goal for the acts the other groups draw (six words at most; theirs win where they write one)
+  'story.act.first-touch.do': 'Swipe it to him', 'story.act.terrace-echo.do': 'Clap it back in time', 'story.act.last-bus.do': 'Find tonight’s last bus',
+  'story.act.shirt-rescue.do': 'Scrub gently, then fold it', 'story.act.banner-crew.do': 'Keep the banner level', 'story.act.penalty-wall.do': 'Five shots, chalk squares',
+  'story.act.find-my-people.do': 'Find your people', 'story.act.tile-flick.do': 'Flick it nearest the wall', 'story.act.lost-scarf.do': 'Loop, pull, tie it',
+  'story.act.four-journeys.do': 'Draw the way through', 'story.act.late-shift.do': 'Each slip to its tray', 'story.act.who-was-there.do': 'Remember who stood where',
+  'story.act.tifo-mosaic.do': 'Match the plan', 'story.act.four-sightlines.do': 'Let every small one see',
 }

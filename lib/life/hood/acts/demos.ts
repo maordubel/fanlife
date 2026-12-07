@@ -54,7 +54,8 @@ const tap = (at: number, p: Pt): Stroke => ({at, dur: 0.12, pts: [p]})
 export function demoOf(s: ActState): Stroke[] | null {
   const x = s as unknown as Record<string, unknown>
   switch (s.act) {
-    case 'radio-dial': { const d = x.dial as number, st = x.station as number, y = RADIO.dialBand + 0.2; return [{at: 0.3, dur: 1.4, pts: [P(d, y), P(st + 0.06, y), P(st, y)]}] }
+    // lift the aerial first (up from its tip), then run the needle to the station
+    case 'radio-dial': { const d = x.dial as number, st = x.station as number, y = RADIO.dialBand + 0.2; return [{at: 0.15, dur: 0.6, pts: [P(0.7, 0.42), P(0.68, 0.08)]}, {at: 0.95, dur: 1.2, pts: [P(d, y), P(st + 0.06, y), P(st, y)]}] }
     case 'phone-call': {
       const k = holeIndex((x.number as number[])[0]!), h = holeAt(k), a0 = Math.atan2(h.y - DIAL.c.y, (h.x - DIAL.c.x) * DIAL.aspect)
       return [{at: 0.3, dur: 1.4, pts: arc(DIAL.c, DIAL.r, a0, a0 + needTurn(k), DIAL.aspect, 14)}]

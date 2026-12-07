@@ -179,3 +179,8 @@
   .shell *, .shell *::before, .shell *::after { animation: none !important; transition: none !important; }
 }
 .shell[data-reduced='true'] *, .shell[data-reduced='true'] *::before, .shell[data-reduced='true'] *::after { animation: none !important; transition: none !important; }
+
+/* while playing, the HUD sits over the playfield's top edge on a phone: the playfield gives it room */
+@media (max-width: 959px) {
+  .shell[data-phase='play'] .field, .shell[data-phase='count'] .field { inline-size: min(100%, calc((100dvh - 230px - var(--lg-safe-t) - var(--lg-safe-b)) * var(--act-aspect))); }
+}
