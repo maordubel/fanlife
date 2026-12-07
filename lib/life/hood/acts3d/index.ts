@@ -1,0 +1,76 @@
+/**
+ * LIFE · the acts in the street — which acts are played in the world (the physical ones), and the one door the host
+ * uses for all of them. The hands' acts (a radio dial, coins on a sill, a sticker packet) stay close-ups on the card.
+ * The ids, the flags and the determinism are the card versions': the story reads the same keys either way.
+ */
+import type {ActId} from '../story/script/types'
+import {CARRY_DEF} from './carry'
+import {CHANT_DEF} from './chant'
+import {KICK_DEF} from './kick'
+import {ROPE_DEF} from './rope'
+import {RUN_DEF} from './run'
+import {clamp, fxAlive, type Act3dDef, type Act3dState, type Anchor, type ArenaCam, type ArenaFrame, type Kind, type L3} from './types'
+
+export * from './types'
+
+const DEFS: Readonly<Partial<Record<ActId, Act3dDef>>> = {
+  'penalty-wall': KICK_DEF as unknown as Act3dDef, 'tile-flick': KICK_DEF as unknown as Act3dDef, 'first-touch': KICK_DEF as unknown as Act3dDef,
+  'shirt-rescue': CARRY_DEF as unknown as Act3dDef,
+  'last-bus': RUN_DEF as unknown as Act3dDef, 'four-journeys': RUN_DEF as unknown as Act3dDef,
+  'banner-crew': ROPE_DEF as unknown as Act3dDef,
+  'terrace-echo': CHANT_DEF as unknown as Act3dDef,
+}
+export const IN_WORLD: readonly ActId[] = Object.keys(DEFS) as ActId[]
+export const isInWorld = (id: string): id is ActId => id in DEFS
+export const def3d = (id: ActId): Act3dDef => DEFS[id]!
+
+export function newAct3d(id: ActId, o: {seed: number; level?: number; mode?: string; v?: string}): Act3dState {
+  return def3d(id).start({act: id, seed: o.seed, level: clamp(o.level ?? 0, 0, 2), mode: o.mode, v: o.v})
+}
+
+/** the act's lens, the bodies and the props, for the renderer (`rush-render/acts/arena.ts`) */
+export function frameOf(s: Act3dState, anchor: Anchor, o: {aspect: number; still: boolean; entry: {k: number; from: L3} | null; shake: {u: number; y: number}}): ArenaFrame {
+  const d = def3d(s.act), cam = d.cam(s, o.aspect), hero = d.hero(s)
+  // the entry: he walks from where he stood to his mark while the camera glides to the framing (nothing loads)
+  const e = o.entry, k = e ? e.k * e.k * (3 - 2 * e.k) : 1
+  const heroNow = e && k < 1 ? {...hero, at: {u: e.from.u + (hero.at.u - e.from.u) * k, y: hero.at.y, v: e.from.v + (hero.at.v - e.from.v) * k}, face: Math.atan2(-(hero.at.u - e.from.u), hero.at.v - e.from.v || 1e-3), pose: {speed: e.k < 1 ? 1.6 : 0}} : hero
+  const shaken: ArenaCam = {...cam, at: {u: cam.at.u + o.shake.u, y: cam.at.y + o.shake.y, v: cam.at.v}, rate: e && e.k < 1 ? 2.6 : cam.rate}
+  return {act: s.act, anchor, cam: shaken, hero: heroNow, cast: d.cast(s), scene: d.scene(s), fx: fxAlive(s), t: s.t, still: o.still}
+}
+
+/* ─────────── where an act is played ─────────── */
+
+/** the street as the anchor needs it (`HOOD` + the crossings of this hood) */
+export type StreetShape = {half: number; walk: number; gateZ: number; top: number; crossings: readonly number[]; sideW: number}
+/** metres an act needs: the wall acts look at the houses across from a spot in the road; the runs need the length of the pavement */
+const NEED: Record<Kind, number> = {kick: 12, carry: 22, run: 84, rope: 6, chant: 9}
+
+/**
+ * Where the act's local frame goes. The wall acts (kick, rope, chant) stand in the road facing the nearer row of houses,
+ * so the chalk wall is the house front; the carry and the run go up the pavement of his side, `+u` toward the road. A
+ * spot off the main street (a room, the school, the stand) plays the act on the main street nearest it. Never on a
+ * crossing (the traffic).
+ */
+export function anchorFor(kind: Kind, at: {x: number; z: number}, st: StreetShape): Anchor {
+  const side = at.x < 0 ? -1 : 1, z0 = clamp(at.z, st.gateZ + 30, st.top - 4), lo = st.gateZ + 25
+  if (kind === 'carry' || kind === 'run') {
+    // +u (the lanes, the bus) must point at the road: the left pavement runs up the street, the right one down it;
+    // when his side has no room that way, the act is played on the other pavement
+    const need = NEED[kind], room = (sd: number) => (sd < 0 ? z0 - need > lo : z0 + need < st.top)
+    const sd = room(side) ? side : -side
+    let z = sd < 0 ? clamp(z0, lo + need, st.top) : clamp(z0, lo, st.top - need)
+    // the carry keeps off the crossings (a stack of crates and the traffic): it starts past the crossing in its way
+    if (kind === 'carry') for (let k = 0; k < 3; k++) for (const c of st.crossings) { const a = sd < 0 ? z - need : z, b = sd < 0 ? z : z + need; if (c + st.sideW > a && c - st.sideW < b) z = sd < 0 ? c - st.sideW - 1 : c + st.sideW + 1 }
+    return {x: sd * (st.half + (st.walk - st.half) / 2), z, yaw: sd < 0 ? Math.PI : 0}
+  }
+  // facing the houses on his side: the act's wall (its own brick face) stands just off their fronts, never at a crossing
+  const dist = kind === 'kick' ? 7.5 : kind === 'rope' ? 3.6 : 8
+  let z = z0
+  for (const c of st.crossings) if (Math.abs(z - c) < st.sideW + 6) z = c + Math.sign(z - c || 1) * (st.sideW + 6)
+  return {x: side * (st.walk - 0.6) - side * dist, z, yaw: side > 0 ? Math.PI / 2 : -Math.PI / 2}
+}
+
+/** a local point in the world (the renderer and the host use the same turn: +v along the yaw, +u to the glass's right) */
+export const toWorld = (a: Anchor, p: {u: number; v: number}): {x: number; z: number} => ({x: a.x + Math.sin(a.yaw) * p.v - Math.cos(a.yaw) * p.u, z: a.z + Math.cos(a.yaw) * p.v + Math.sin(a.yaw) * p.u})
+/** a world point in the act's frame */
+export const toLocal = (a: Anchor, p: {x: number; z: number}): {u: number; v: number} => { const dx = p.x - a.x, dz = p.z - a.z; return {u: -Math.cos(a.yaw) * dx + Math.sin(a.yaw) * dz, v: Math.sin(a.yaw) * dx + Math.cos(a.yaw) * dz} }
