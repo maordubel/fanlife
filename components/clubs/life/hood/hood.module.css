@@ -1076,3 +1076,40 @@
 @keyframes lgStampIn { 0% { opacity: 0; transform: rotate(-8deg) scale(1.6); } 18% { opacity: 1; transform: rotate(-8deg) scale(1); } 85% { opacity: 1; } 100% { opacity: 0; } }
 @media (min-width: 900px) { .lgInd { inset-inline: auto 24px; justify-items: end; inset-block-start: 96px; } }
 @media (prefers-reduced-motion: reduce) { .lgIndChip, .lgStamp span { animation: none; } }
+
+/* his thumb side (HudSettings): the ghost stick stands where his thumb is */
+.lgStickGhost[data-hand='left'] { inset-inline: auto 22px; }
+
+/* ───────── the UI language round (6.12.2026, docs/life/ui-language.md): one touch, one feel, on every menu ───────── */
+/* 48px targets with 8px between, on every menu control */
+.lgIconBtn { inline-size: 48px; block-size: 48px; }
+.lgSeg button, .lgTab, .lgChip { min-block-size: 48px; }
+.lgSeg { gap: 0; }
+.lgRows, .lgPauseList, .lgMenu, .lgChoices { gap: 8px; }
+/* hover grows a little (a pointer only), a press squashes, a disabled press shakes */
+.lgBtn, .lgChoice, .lgSeg button, .lgChip, .lgSlot, .lgTab { transition: transform 110ms cubic-bezier(.2, .8, .2, 1), background-color 220ms, border-color 220ms, color 220ms; }
+@media (hover: hover) and (pointer: fine) {
+  .lgBtn:not([disabled]):hover, .lgChoice:hover { transform: translateX(3px) scale(1.01); }
+  .lgIconBtn:hover, .lgChip:hover, .lgSlot:hover { transform: scale(1.05); }
+}
+.lgBtn:not([disabled]):active, .lgChoice:active { transform: scale(.98, .94); transition-duration: 60ms; }
+.lgSeg button:active, .lgChip:active, .lgTab:active { transform: scale(.94); }
+.lgBtn[disabled]:active { animation: lgDeny 320ms cubic-bezier(.2, .8, .2, 1); border-color: var(--lg-deny, var(--life-scene-awning-red)); }
+@keyframes lgDeny { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-5px); } 45% { transform: translateX(4px); } 70% { transform: translateX(-2px); } }
+/* the pressed segment slides its colour in rather than snapping */
+.lgSeg button { transition: background-color 220ms cubic-bezier(.2, .8, .2, 1), color 220ms; }
+/* a menu leaves the way it came: the screen behind un-dims while the HUD slides back in from its corners */
+.lgScreen { animation: lgFade 260ms both, lgRise 380ms cubic-bezier(.2, .8, .2, 1) both; }
+.lgHud[data-hidden='true'] { transition: opacity 220ms, visibility 0s linear 220ms; }
+/* what a choice did (#755 Indicators) and a mission's stamp: #755's motion, placed under the HUD's stack (never in the middle, never under the thumbs) on the HUD's glass */
+.lgInd { position: absolute; inset-inline: 0; inset-block-start: calc(var(--stack-b, 150px) + 8px); margin: 0 auto; padding: 0; list-style: none; display: grid; justify-items: center; gap: 6px; pointer-events: none; z-index: 4; }
+.lgIndChip { display: inline-flex; align-items: center; gap: 8px; min-block-size: 32px; padding: 4px 14px; border-radius: 999px; background: color-mix(in srgb, var(--lg-navy) var(--lg-scrim, 72%), transparent); border: 1px solid color-mix(in srgb, var(--lg-cream) 22%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: var(--lg-cream); }
+.lgIndChip::before { content: ''; inline-size: 6px; block-size: 6px; border-radius: 50%; background: var(--lg-accent); }
+.lgIndChip[data-tone='down']::before, .lgIndChip[data-tone='bad']::before { background: var(--lg-deny, var(--life-scene-awning-red)); }
+.lgStamp { inset-block: calc(var(--stack-b, 150px) + 8px) auto; inset-inline: auto 16px; display: block; }
+.lgStamp span { display: inline-block; padding: 6px 14px 4px; border-width: 3px; border-style: double; font-size: 1.375rem; letter-spacing: .12em; background: color-mix(in srgb, var(--lg-navy) 70%, transparent); }
+@media (prefers-reduced-motion: reduce) { .lgBtn[disabled]:active { animation: none; } .lgBtn:hover, .lgBtn:active, .lgChoice:hover, .lgChoice:active, .lgIconBtn:hover, .lgChip:hover, .lgSlot:hover { transform: none; } }
+.lgRoot[data-reduced='true'] .lgBtn:hover, .lgRoot[data-reduced='true'] .lgBtn:active, .lgRoot[data-reduced='true'] .lgChoice:hover, .lgRoot[data-reduced='true'] .lgChoice:active { transform: none; }
+/* #756's loading bar in the HUD's language: a knitted scarf filling in the club's two colours, the accent at its edge */
+.lgBootBar { inline-size: min(64vw, 280px); block-size: 8px; border-radius: 4px; background: color-mix(in srgb, var(--lg-cream) 12%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lg-cream) 18%, transparent); }
+.lgBootBar i { border-radius: inherit; background: repeating-linear-gradient(90deg, var(--club-primary, var(--lg-accent)) 0 10px, var(--lg-accent-2, var(--lg-cream)) 10px 20px); box-shadow: inset -3px 0 0 var(--lg-accent); }

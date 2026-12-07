@@ -56,7 +56,7 @@ describe('LIFE · QA round, 30.11.2026: the bridge queue, the glass and the one 
   })
   it('the host keeps the small promises: the still card is left by its screen, a held key is one press, the hold is dropped with the screen', () => {
     expect(host).toMatch(/if \(!filmRef\.current && shellRef\.current\.screen !== 'film'\) return/)
-    expect(host).toMatch(/if \(!e\.repeat\) act\.current = true/)
+    expect(host).toMatch(/if \(!e\.repeat\) \{? ?act\.current = true/)
     expect(host).toMatch(/act\.current = false; pgHold\.current = false;/)
     expect(host).toMatch(/'bridge:dial'/); expect(host).toMatch(/'bridge:gate'/)
   })
