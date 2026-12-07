@@ -21,6 +21,7 @@ import {QUESTS} from '@/lib/life/hood/story/tracks'
 import {CAST_WHO} from '@/lib/life/hood/cast'
 import {CARD_VARIANTS, isCardAct} from '@/lib/life/hood/acts/card-ids'
 import {afterLines} from '@/lib/life/hood/story/remember'
+import {startAt} from '@/lib/life/hood/story/play'
 import type {StoryState} from '@/lib/life/hood/story/types'
 
 const PERSONS = ['dad', 'mate', 'kiosk', 'neighbour'], PLACES = ['home', 'kiosk', 'corner', 'school', 'pitch', 'ground']
@@ -93,6 +94,13 @@ describe('the 24 playable mission cards', () => {
     }
     // the first life: the morning cards wait for the morning itself
     expect(nextMissions(newLife()).some(o => o.mission.id === 'm01-frequency')).toBe(false)
+  })
+
+  it('the QA stand reaches every card through the life before it (startAt), on a club and with no club', () => {
+    for (const c of CARDS) for (const club of ['celtic', null]) {
+      const s = startAt(club, c.id)
+      expect(nextMissions(s).some(o => o.mission.id === c.id), `${club} ${c.id} (age ${s.age})`).toBe(true)
+    }
   })
 
   it('reads and writes its chapter’s own flags (script:<scene>), never a namespace of its own', () => {

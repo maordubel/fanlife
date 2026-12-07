@@ -18,7 +18,17 @@ export function drawCard(g: CanvasRenderingContext2D, W: number, H: number, st: 
   const text = (t: string, p: Pt, size: number, c: string) => { g.fillStyle = c; g.font = `${Math.round(H * size)}px monospace`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, X(p.x), Y(p.y)); g.textAlign = 'start' }
   switch (s.act) {
     case 'kit-detective': {
-      for (let i = 0; i < s.piles; i++) { const gone = s.gone.includes(i); g.globalAlpha = gone ? 0.3 : 1; box(pileX(i, s.piles) - 0.45 / s.piles, KIT.pileY, 0.9 / s.piles, 0.18, ink.b3); g.globalAlpha = 1 }
+      for (let i = 0; i < s.piles; i++) {
+        const gone = s.gone.includes(i), cx = pileX(i, s.piles)
+        g.globalAlpha = gone ? 0.3 : 1; box(cx - 0.45 / s.piles, KIT.pileY, 0.9 / s.piles, 0.18, ink.b3)
+        // what each pile takes, as a sign on it: the nick (his coins), the count an envelope asks, the open hands, a person
+        if (s.v === 'coins' && i === 1) dot({x: cx, y: KIT.pileY + 0.03}, 5, ink.accent)
+        const ask = s.asks[i]
+        if (s.v === 'wages' && ask != null) for (let k = 0; k < ask; k++) dot({x: cx - 0.04 + k * 0.03, y: KIT.pileY + 0.03}, 4, ink.cream)
+        if (s.v === 'shirts' && i === 2) ring({x: cx, y: KIT.pileY + 0.09}, 18, ink.accent)
+        if (s.v === 'tasks') dot({x: cx, y: KIT.pileY - 0.06}, 16, gone ? ink.dim : ink.cream)
+        g.globalAlpha = 1
+      }
       for (const k of s.items) {
         const r = s.v === 'coins' ? 16 : 22
         if (s.v === 'coins') dot(k.p, r, k.pile === null ? ink.cream : ink.dim)
