@@ -14,6 +14,7 @@ import {useEffect, useRef, useState} from 'react'
 import {END_CARD_INK} from '@/lib/life/hood/endCardInk'
 import type {EndCard as Model} from '@/lib/life/hood/story/ending'
 import css from './hood.module.css'
+import {useHoldLane} from './card/bus'
 
 type W = (k: string, extra?: Record<string, string>) => string
 type Format = 'story' | 'square'
@@ -74,6 +75,7 @@ export async function paintEndCard(o: {format: Format; line: string; ask: string
 }
 
 export function EndCard({w, card, club, page, onClose, rival = null}: {w: W; card: Model; /** the rival who reached the end with him (streetPeople.ts) */ rival?: string | null; club: string; /** THE WORKER's drawn page, on Hapoel's own host only */ page: string | null; onClose: () => void}) {
+  useHoldLane()
   const [url, setUrl] = useState<string | null>(null)
   const blobRef = useRef<Blob | null>(null)
   const line = w(card.lineKey), ask = w(card.askKey)

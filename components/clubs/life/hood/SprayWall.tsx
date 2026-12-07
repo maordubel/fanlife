@@ -16,10 +16,13 @@ export function SprayWall({w, palette, cue, onDone}: {w: W; palette: [string, st
   const st = useRef(newSpray()), finger = useRef<{x: number; y: number} | null>(null), dist = useRef(0.35), cardMode = useRef(false)
   const [, setTick] = useState(0), [card, setCard] = useState(false), [layer, setLayer] = useState<Layer>(0)
   const lastCue = useRef<Record<string, number>>({})
+  /** the pop of a covered layer: the wall flashes the layer's colour and the chip jumps (none under reduced motion) */
+  const popT = useRef(-9)
 
   const feel = (evs: SprayEvent[]) => {
     const now = performance.now()
     for (const e of new Set(evs)) {
+      if (e === 'covered') popT.current = now
       const f = SPRAY_FEEL[e]
       // the hiss is a loop of short samples, not one per frame
       if (f.cue && now - (lastCue.current[e] ?? 0) > (e === 'hiss' ? 260 : e === 'sputter' ? 120 : 60)) { cue(f.cue); lastCue.current[e] = now }
@@ -48,6 +51,9 @@ export function SprayWall({w, palette, cue, onDone}: {w: W; palette: [string, st
       // the card on the wall
       if (s.stencil) { g.globalAlpha = 0.55; g.fillStyle = cardInk
         for (let y = 0; y < SPRAY_H; y++) for (let x = 0; x < SPRAY_W; x++) if (!stencilLets(s.stencil, x, y) && Math.hypot(x - s.stencil.x, (y - s.stencil.y) * 1.45) < 13) g.fillRect(x * sx, y * sy, sx + 0.5, sy + 0.5) }
+      // a covered layer lands: a ring of its colour sweeps out from the middle of the piece
+      const k = (performance.now() - popT.current) / 500
+      if (k >= 0 && k < 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) { g.globalAlpha = 1 - k; g.strokeStyle = palette[s.layer]; g.lineWidth = 10 * (1 - k) + 2; g.beginPath(); g.arc(cw / 2, ch / 2, 40 + k * cw * 0.45, 0, Math.PI * 2); g.stroke() }
       g.globalAlpha = 1
     }
     const loop = (now: number) => {

@@ -12,6 +12,8 @@ import type {StoryState} from './types'
 import {doorPerson} from './script/found'
 import {SEASON_AFTER, SEASON_MEMORIES} from './script/season'
 import {CARD_AFTER} from './script/cards'
+import {FUN_MEMORIES} from './script/fun'
+import {flagsAsLived} from './script/act-owner'
 
 type S = Pick<StoryState, 'flags' | 'keeps'>
 const is = (f: string, v: string | number | boolean = true) => (s: S) => s.flags[f] === v
@@ -64,6 +66,8 @@ export const MEMORIES: readonly {key: string; when: (s: S) => boolean; to: strin
   ...(['given', 'kept'] as const).map(v => ({key: 'story.m.the-way-home.offer', when: is('story:key', v), to: `story.m.the-way-home.offer.${v}`})),
   // Season One: a life that carried on after the slip (script/season.ts)
   ...SEASON_MEMORIES,
+  // the ten sharpened chapters: each dilemma is heard again in the next chapter's first line (script/fun.ts)
+  ...FUN_MEMORIES,
   // the last rows (script/found.ts): who is at the door is the one his life has; Efi knows how he came to the hall
   ...(['trainee', 'partner', 'child', 'alone'] as const).map(p => ({key: 'story.m.famend-door.c', when: (s: S) => doorPerson(s.flags) === p, to: `story.m.famend-door.c.${p}`})),
   {key: 'story.m.found-morning.offer', when: on('bio:hall'), to: 'story.m.found-morning.offer.hall'},
@@ -133,9 +137,11 @@ const kindOf = (key: string): 'child' | 'mum' | 'memory' => key.startsWith('stor
 /** at most two lines, one of a kind (one memory, one of the child's, one of Mum's), in the order written */
 export function afterLines(s: S, mission: string, cap = 2): string[] {
   const out: string[] = [], seen = new Set<string>()
+  // a replayed act's memory is the replay's own (script/act-owner.ts)
+  const lived = {...s, flags: flagsAsLived(mission, s.flags)}
   for (const a of AFTER) {
     if (out.length >= cap) break
-    if (a.mission !== mission || seen.has(kindOf(a.key)) || !a.when(s)) continue
+    if (a.mission !== mission || seen.has(kindOf(a.key)) || !a.when(lived)) continue
     seen.add(kindOf(a.key)); out.push(a.key)
   }
   return out
