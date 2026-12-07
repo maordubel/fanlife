@@ -7,9 +7,8 @@
  * Staging with the street as it is: the hood has four bodies (Dad, the mate, the kiosk, the neighbour) and six places.
  * A role with no body of its own (the partner, the boss, an older hand, a child, Mum) is heard in narration or met at a
  * place; the art pass gives them bodies (the checklist's People column). The life ends at sixty, so F31, F32 and LAST are
- * lived at sixty (the screenplay authors F32 at sixty-two). Dad is not in the street after the empty seat (the written
- * life, `adult.ts`); LAST brings him back for the last away day, as the owner's screenplay and catalog require
- * (`dadInStreet`): that is an owner decision to confirm (see the round report).
+ * lived at sixty (the screenplay authors F32 at sixty-two). Dad lives to the last away day and is in the street all life
+ * (owner, 7.12.2026, rule life-dad-lives).
  */
 import type {Chapter} from './types'
 import {get, go, lean, owner, promise, sf, talk} from './types'
@@ -316,5 +315,3 @@ export const CHAPTERS_LATE: readonly Chapter[] = [
     acts: {[s('last-away', 'hand')]: 'terrace-echo', [s('last-away', 'pace')]: 'terrace-echo', [s('last-away', 'young')]: 'terrace-echo'}},
 ]
 
-/** Dad stands in the street before the empty seat, and again for the last away day (from the knock to the table) */
-export const dadInStreet = (flags: Readonly<Record<string, unknown>>): boolean => !flags['story:empty-seat'] || (!!flags['story:done:f32-road'] && !flags['story:done:last-away'])

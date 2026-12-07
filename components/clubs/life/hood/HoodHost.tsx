@@ -61,8 +61,6 @@ import {afterLines, remembered} from '@/lib/life/hood/story/remember'
 import {heistLines, heistOf, wasOf} from '@/lib/life/hood/story/heist'
 import {endCard, LAST_SHOT} from '@/lib/life/hood/story/ending'
 import {EndCard} from './EndCard'
-import {setGone} from '@/lib/life/hood/gone'
-import {dadInStreet} from '@/lib/life/hood/story/script/chapters-late'
 import {TableCard} from './TableCard'
 import {tableOpenFor, tableView} from '@/lib/life/hood/story/heist'
 import {ahead as aheadOf, applyEffects, nextMissions as offersOf} from '@/lib/life/hood/story/director'
@@ -639,9 +637,9 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
     // inside the ground the picture looks at the pitch, and whoever is in it stands beside him at the barrier
     const st = level.hood!.stand
     if ((id === 'kick-off' || id === 'the-goal') && st) {
-      // who is at the barrier with him: Dad until the steps are too much for him (the-empty-seat), his own child from their first day
+      // who is at the barrier with him: Dad until the steps are too much for him (the-empty-seat: he listens at home), his own child from their first day
       const ps = playRef.current.state, lived = (m: string) => ps.done.includes(m) || of === m
-      filmRef.current = {id, t: 0, world: {hero: {x: run.sim.x, z: run.sim.z}, who: {x: run.sim.x + 0.62, z: run.sim.z}, toward: pitchCentre(st), tall: window.innerWidth < window.innerHeight * 0.8, small: ps.age < 12, kid: lived('their-first'), gone: lived('the-empty-seat')}, shot: -1, cues: filmCues(id), frame: null}
+      filmRef.current = {id, t: 0, world: {hero: {x: run.sim.x, z: run.sim.z}, who: {x: run.sim.x + 0.62, z: run.sim.z}, toward: pitchCentre(st), tall: window.innerWidth < window.innerHeight * 0.8, small: ps.age < 12, kid: lived('their-first'), listening: lived('the-empty-seat')}, shot: -1, cues: filmCues(id), frame: null}
       afterFilm.current = then; go({t: 'film'}); return
     }
     // a scene between two people is played where the other one stands: beside him if he is already there, else a step
@@ -682,7 +680,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
     if (ages && ages.to > ages.from) { const stage = stageRef.current, set = (a: number) => { stage?.setAge(a); stage?.setBoards(boardsFor(club.things, yr(a), cardsRef.current), club.things?.crest ?? null) }
       set(ages.from); turnRef.current = () => set(ages.to) }
     const lived = (m: string) => ps.done.includes(m), dad = hood.people.find(q => q.id === 'dad')
-    filmRef.current = {id: b.id, t: 0, world: {hero, who: hero, toward: b.id === 'street-to-stand' && st ? pitchCentre(st) : home ? level.start : {x: level.goal.x, z: level.goal.z}, seenFrom: level.start, tall: window.innerWidth < window.innerHeight * 0.8, small: ps.age < 12, kid: lived('their-first'), gone: !dad || lived('the-empty-seat'), still: reducedRef.current, scarf: ps.keeps.includes('scarf') && wearRef.current, door: hood.home?.door}, shot: -1, cues: reducedRef.current ? [] : filmCues(b.id), frame: null}
+    filmRef.current = {id: b.id, t: 0, world: {hero, who: hero, toward: b.id === 'street-to-stand' && st ? pitchCentre(st) : home ? level.start : {x: level.goal.x, z: level.goal.z}, seenFrom: level.start, tall: window.innerWidth < window.innerHeight * 0.8, small: ps.age < 12, kid: lived('their-first'), listening: !dad || lived('the-empty-seat'), still: reducedRef.current, scarf: ps.keeps.includes('scarf') && wearRef.current, door: hood.home?.door}, shot: -1, cues: reducedRef.current ? [] : filmCues(b.id), frame: null}
     afterFilm.current = null
     go({t: 'film'})
   }, [go, level, club])
@@ -997,9 +995,6 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   const age = play.state.age
   useEffect(() => { if (ready) stageRef.current?.setAge(age) }, [ready, age])
   // Dad is not in the street after the empty seat (the first match after him): his figure is not drawn
-  // Dad is gone after the empty seat, and stands in the street again for the last away day (story/script/chapters-late.ts)
-  const dadGone = !dadInStreet(play.state.flags)
-  useEffect(() => { if (!ready) return; stageRef.current?.setGone(dadGone ? ['dad'] : []); const lv = runRef.current?.level; if (lv) setGone(lv, dadGone ? ['dad'] : []) }, [ready, dadGone])
   // BRIDGES asked for by the story: the chapter card of an age jump (the crane, or the scarf), and the day that turns into
   // a matchday or out of one with the paper waiting. They wait in `bridgeQ` until he is back in the street.
   useEffect(() => { const b = beats[0]; if (b?.k !== 'chapter' || b.from === null) return
@@ -1167,7 +1162,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
             const Lt = liveFor(tv), evs = liveDue(Lt.tl, Lt.sent, liveSec(Lt, sim.t))
             if (evs.length) { Lt.sent += evs.length; sayLive(Lt, evs, wk ? 'work' : 'tv') } } }
         // after a loss (gesture.ts): the next time he stands in the living room, Dad has left the radio on
-        if (fno % 30 === 15 && scr === 'playing' && !playRef.current.plan && level.hood?.home && roomAt(level.hood.home, sim.x, sim.z) === 'living') { const cur = playRef.current.state, cm = cur.done.includes('the-empty-seat') ? null : comfortFor({done: cur.done, nights, flags: cur.flags}) // (after the empty seat there is nobody at the sink)
+        if (fno % 30 === 15 && scr === 'playing' && !playRef.current.plan && level.hood?.home && roomAt(level.hood.home, sim.x, sim.z) === 'living') { const cur = playRef.current.state, cm = cur.done.includes('the-empty-seat') ? null : comfortFor({done: cur.done, nights, flags: cur.flags})
           if (cm) { setBeats([{k: 'gesture', id: 'after-loss', mission: cm}]); go({t: 'story'}) } }
         // his dream (dream.ts): a mark he has reached is said to him once, in the street, when nothing else is being said
         if (fno % 90 === 45 && scr === 'playing' && !playRef.current.plan) { const cur = playRef.current.state, nw = dreamNews(cur as DreamLife)

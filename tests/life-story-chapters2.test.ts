@@ -4,7 +4,7 @@
  */
 import {readFileSync} from 'node:fs'
 import {describe, expect, it} from 'vitest'
-import {CHAPTERS_LATE, dadInStreet, actAfterSay, ACTS, BIOS, bioMissionId} from '@/lib/life/hood/story/script'
+import {CHAPTERS_LATE, actAfterSay, ACTS, BIOS, bioMissionId} from '@/lib/life/hood/story/script'
 import {BIO_ACTS} from '@/lib/life/hood/story/script/bio'
 import {LATE_WORDS} from '@/lib/life/hood/story/script/words-late'
 import {STORY_WORDS} from '@/lib/life/hood/story/words'
@@ -51,8 +51,6 @@ describe('F13–F32 and LAST', () => {
     for (const a of m.approaches) { const ch = CHALLENGES[`${m.id}/${a.id}`]; if (ch) expect(ch.kind, `${c.id}/${a.id}`).not.toBe('timed') }
     for (const a of m.approaches) for (const st of [...a.steps, m.converge]) { if (st.do === 'talk') expect(PERSONS).toContain(st.who); else expect(PLACES).toContain(st.at) }
     for (const v of c.verbs) expect(QUESTS).toContain(v)
-    // after the empty seat only LAST is Dad's to give
-    if (c.age >= 40 && !c.id.startsWith('last-')) for (const a of m.approaches) for (const st of [...a.steps, m.converge]) expect(st.do === 'talk' ? st.who : 'x', c.id).not.toBe('dad')
   })
 
   it('words for every key, short, with no year, score, club or real name', () => {
@@ -78,11 +76,9 @@ describe('F13–F32 and LAST', () => {
     expect(indicatorsFor(s0, given, l.id).some(i => i.kind === 'owner' && i.vars.who === 'dad')).toBe(true)
   })
 
-  it('Dad: in the street before the empty seat, gone after it, and back for the last away day only', () => {
-    expect(dadInStreet({})).toBe(true)
-    expect(dadInStreet({'story:empty-seat': true})).toBe(false)
-    expect(dadInStreet({'story:empty-seat': true, 'story:done:f32-road': true})).toBe(true)
-    expect(dadInStreet({'story:empty-seat': true, 'story:done:f32-road': true, 'story:done:last-away': true})).toBe(false)
+  it('Dad lives to the last away day: LAST is his to give, and no way of a late chapter waits for him to be gone', () => {
+    for (const id of ['last-knock', 'last-away']) expect(missionById(id)!.giver).toBe('dad')
+    for (const c of CHAPTERS_LATE) for (const a of missionById(c.id)!.approaches) expect([...(a.needs?.not ?? []), ...(a.needs?.has ?? [])].some(f => /empty-seat|dad-steps/.test(f)), `${c.id}/${a.id}`).toBe(false)
   })
 
   it('every life ends at the last away day: seeded random lives walk six to sixty, through F13–F32, into LAST', () => {

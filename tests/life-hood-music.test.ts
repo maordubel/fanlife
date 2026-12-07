@@ -29,6 +29,7 @@ describe('LIFE music director', () => {
     expect(go({mood: 'slow', place: 'kiosk'}).track).toBe('third-table')
     expect(moodOf({challenge: 'timed'})).toBe('urgent')
     expect(moodOf({challenge: 'sneak'})).toBe('urgent')
+    // the empty seat: the first match the steps beat Dad, he listens at home (rule life-dad-lives): a slow chapter
     expect(moodOf({id: 'the-empty-seat'})).toBe('slow')
     expect(moodOf({id: 'away-day-bus'})).toBe('rhythmic')
     expect(moodOf({id: 'x', music: 'talk'})).toBe('talk')

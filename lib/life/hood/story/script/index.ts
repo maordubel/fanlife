@@ -35,6 +35,6 @@ const ACT_BY_SAY: ReadonlyMap<string, ActId> = new Map([...[...CHAPTERS, ...CHAP
 /** a step's line that, once said, opens a real act (`lib/life/hood/acts`) */
 export const actAfterSay = (say: string | null | undefined): ActId | null => (say ? ACT_BY_SAY.get(say) ?? null : null)
 export const chapterOf = (id: string): Chapter | null => [...CHAPTERS, ...CHAPTERS_LATE].find(c => c.id === id) ?? null
-export {CHAPTERS_LATE, dadInStreet} from './chapters-late'
+export {CHAPTERS_LATE} from './chapters-late'
 /** who asks the last word of a chapter (a cast role; a role with no body is heard in narration) */
 export const closeWho = (id: string) => chapterOf(id)?.close?.who ?? null
