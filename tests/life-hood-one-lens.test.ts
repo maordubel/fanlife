@@ -57,7 +57,8 @@ describe('LIFE · one lens at home and at school', () => {
     expect(host).toMatch(/lens: playRef\.current\.plan \? focusOf\(playRef\.current\)\?\.lens \?\? null : null/)
     const stage = readFileSync('lib/life/rush-render/stage.ts', 'utf8')
     expect(stage).toMatch(/view\.hood\?\.lens === 'corner'/)
-    expect(stage).toMatch(/homeLens\(level\.hood\.home!, sim\)/)
+    // the flat films with the composed interior frame (round 4: places/frame.ts, rule life-interior-frame); the school keeps its follow lens
+    expect(stage).toMatch(/homeFrame\(hm, sim/); expect(stage).toMatch(/schoolLens\(level\.hood\.yard!, sim\)/)
   })
   it('takes the ceiling off and cuts the walls on the lens side down while it films, and puts them back', () => {
     const scene = new THREE.Scene(), keep = <T,>(x: T) => x

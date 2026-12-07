@@ -33,7 +33,8 @@ import {courtLens, inCourt} from '@/lib/life/hood/places/court'
 import {inYard, schoolCornerLens, schoolLens, schoolRoomAt, yardLens, type SchoolRoom} from '@/lib/life/hood/places/school'
 import {yardOpen} from '@/lib/life/hood/school'
 import {lensYaw, type LensYaw} from '@/lib/life/hood/steer'
-import {homeLens, roomAt, roomLens, type RoomId} from '@/lib/life/hood/places/home'
+import {roomAt, roomLens, type RoomId} from '@/lib/life/hood/places/home'
+import {homeFocus, homeFrame, type Frame} from '@/lib/life/hood/places/frame'
 import {standHeight} from '@/lib/life/hood/places/stand'
 import {dressHood, type HoodDress, type TalkDir} from './hood'
 import {dressLife, type LifeDress} from './life'
@@ -123,7 +124,7 @@ export type Stage = {
   dispose(): void
 }
 export type WarmReport = {textures: number; programs: number; ms: number}
-export type StageStats = {/** objects compiled off the camera after boot (QA) */ lateWarm?: number; /** shader programs built so far (a rise while he walks is a compile hitch) */ programs?: number; calls: number; triangles: number; ms: number; fps: number; scale: number; mirror: number; textures: number; geometries: number; /** the road is dry: no mirror pass */ dry?: boolean; wet?: number}
+export type StageStats = {/** QA: where the lens is, and the interior frame it is easing to (places/frame.ts) */ lens?: {x: number; y: number; z: number; near: number; fov: number; frame: {pitch: number; d: number; ok: boolean; yaw: number} | null}; /** objects compiled off the camera after boot (QA) */ lateWarm?: number; /** shader programs built so far (a rise while he walks is a compile hitch) */ programs?: number; calls: number; triangles: number; ms: number; fps: number; scale: number; mirror: number; textures: number; geometries: number; /** the road is dry: no mirror pass */ dry?: boolean; wet?: number}
 
 const C = (hex: THREE.ColorRepresentation) => new THREE.Color(hex)
 const std = (color: THREE.ColorRepresentation, o: THREE.MeshStandardMaterialParameters = {}) => new THREE.MeshStandardMaterial({color, roughness: 0.78, metalness: 0, ...o})
@@ -768,6 +769,8 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     __hoodEra: () => { const n: Record<string, number> = {}; scene.traverse(o => { const e = o.userData.era; for (const id of typeof e === 'string' ? [e] : Array.isArray(e) ? e as string[] : []) n[id] = (n[id] ?? 0) + 1 }); return {year: level.hood?.year ?? null, tags: n} },
     __hoodPlaces: () => placesDress?.probe() ?? null })
   let homeRoom: RoomId | SchoolRoom | 'in' | null = null, homeCorner = -1
+  /** the flat's interior frame (places/frame.ts), solved again only when he has moved or what it holds has changed */
+  let homeFrameNow: (Frame & {yaw: number}) | null = null, homeFrameAt: {x: number; z: number} | null = null, homeFrameKey = ''
   type Npc = {fig: THREE.Group; step: number; extra: THREE.Group[]; x: number; z: number}
   const npcs: Npc[] = []
   level.steps.forEach((st, i) => {
@@ -1093,7 +1096,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   let t = 0, shake = 0, speedFx = 0, flash = 0, heart = 0, lastHits = 0, lastCaught = 0
   let poleDodge = 0
   // the street's lens has its own direction: it comes round behind the way he walks, lazily (steer.ts → lensYaw)
-  let lensFam = '', blendT = 1e9, blendFov = 50, prevFov = 50
+  let lensFam = '', blendT = 1e9, blendFov = 50, prevFov = 50, blendDoor = false
   const blendPos = new THREE.Vector3(), blendQ = new THREE.Quaternion(), prevPos = new THREE.Vector3(), prevQ = new THREE.Quaternion()
   let lens: LensYaw | null = null, pull = 1, pullWant = 1, occT = 0
   const chest = new THREE.Vector3(), viewDir = new THREE.Vector3()
@@ -1581,16 +1584,23 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
       else { camPos.lerp(tmp.set(L.x, L.y, L.z), Math.min(1, dt * 4)); camLook.lerp(tmp3.set(lookX, child ? 0.85 : 1.1, lookZ), Math.min(1, dt * 5)); cam.fov += (L.fov - cam.fov) * Math.min(1, dt * 4) }
       cam.position.copy(camPos); cam.lookAt(camLook)
     } else if ((level.hood?.home && roomAt(level.hood.home, sim.x, sim.z)) || (level.hood?.yard && schoolRoomAt(level.hood.yard, sim.x, sim.z))) {
-      // indoors: ONE lens for the place (rule life-one-lens-at-home). The same angle in every room, high over the street
-      // or the yard side with the ceiling off and the near walls cut down; it follows him and never cuts, so the stick
-      // points the same way up the screen wherever he is. The threshold from the street is the one cut. An upright
-      // phone sees a narrow picture, so it widens the lens rather than lifting it: the building's roof is not far above.
-      const home = !!(level.hood.home && roomAt(level.hood.home, sim.x, sim.z)), L = home ? homeLens(level.hood.home!, sim) : schoolLens(level.hood.yard!, sim), wide = cam.aspect < 1 ? 1.22 : 1
-      const first = homeRoom !== 'in'
+      // indoors: ONE kind of lens (rule life-one-lens-at-home). At home it is the composed interior frame (places/frame.ts,
+      // round 4): a three-quarter view from over the cut walls that holds him on the lower third AND the thing he can use
+      // (the step, Dad, the bed, the drawer, the TV, his door), clear of the HUD, from inside the flat. It is solved where
+      // he stands and eased toward, so a doorway is a glide. The school keeps its one follow lens.
+      const home = !!(level.hood.home && roomAt(level.hood.home, sim.x, sim.z))
       homeRoom = 'in'; homeCorner = -1; cutAway(home ? 'home' : schoolRoomAt(level.hood.yard!, sim.x, sim.z) === 'class' ? 'class' : 'corridor')
-      const k = first ? 1 : Math.min(1, dt * 5)
-      if (first) { camPos.set(L.x, L.y, L.z); camLook.set(L.lx, L.ly, L.lz); cam.fov = L.fov * wide }
-      camPos.lerp(tmp.set(L.x, L.y, L.z), k); camLook.lerp(tmp3.set(L.lx, L.ly, L.lz), k); cam.fov += (L.fov * wide - cam.fov) * Math.min(1, dt * 4)
+      if (home) {
+        const hm = level.hood.home!, st = view.hood?.job === 'active' ? stepTarget(level, sim) : null
+        const ppl = level.hood.people.filter(q => roomAt(hm, q.x, q.z)).map(q => ({x: q.x, z: q.z}))
+        const tg = homeFocus(hm, sim, st, ppl), tall = child ? 1.2 : 1.75, key = `${tg ? tg.x.toFixed(1) + ',' + tg.z.toFixed(1) : '-'}|${cam.aspect.toFixed(2)}|${tall}`
+        if (!homeFrameAt || homeFrameKey !== key || Math.hypot(homeFrameAt.x - sim.x, homeFrameAt.z - sim.z) > 0.12) { homeFrameNow = homeFrame(hm, sim, tall, cam.aspect, tg, homeFrameNow?.yaw ?? null); homeFrameAt = {x: sim.x, z: sim.z}; homeFrameKey = key }
+        const F = homeFrameNow!, k = Math.min(1, dt * 3.2)
+        camPos.lerp(tmp.set(F.x, F.y, F.z), k); camLook.lerp(tmp3.set(F.lx, F.ly, F.lz), k); cam.fov += (F.fov - cam.fov) * Math.min(1, dt * 3)
+      } else {
+        const L = schoolLens(level.hood.yard!, sim), wide = cam.aspect < 1 ? 1.22 : 1, k = Math.min(1, dt * 5)
+        camPos.lerp(tmp.set(L.x, L.y, L.z), k); camLook.lerp(tmp3.set(L.lx, L.ly, L.lz), k); cam.fov += (L.fov * wide - cam.fov) * Math.min(1, dt * 4)
+      }
       cam.position.copy(camPos); cam.lookAt(camLook)
     } else if (view.cam === 'chase') {
       homeRoom = null; cutAway('off')
@@ -1677,10 +1687,12 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     // little over the wall it crosses, never a cut. Films, talks and the first-person eyes keep their own frames.
     { const fam = view.film || view.ending ? 'film' : view.cam !== 'chase' ? 'eyes' : homeRoom === 'in' ? 'in' : homeRoom !== null ? 'corner' : 'street'
       if (fam !== lensFam) { const ease = lensFam !== '' && fam !== 'film' && lensFam !== 'film' && fam !== 'eyes' && lensFam !== 'eyes'
-        blendT = ease ? 0 : 1e9; if (ease) { blendPos.copy(prevPos); blendQ.copy(prevQ); blendFov = prevFov } lensFam = fam }
-      const span = reduced ? 0.35 : 0.7
+        blendT = ease ? 0 : 1e9; if (ease) { blendPos.copy(prevPos); blendQ.copy(prevQ); blendFov = prevFov } blendDoor = (fam === 'in' && lensFam === 'street') || (fam === 'street' && lensFam === 'in'); lensFam = fam }
+      // (the street and the flat hand over in a longer glide with no hop: the hop lifted it into the facade over the door;
+      // the facade itself is cut by the near plane while the lens passes it, below)
+      const doorway = blendDoor, span = reduced ? 0.35 : doorway ? 1.0 : 0.7
       if (blendT < span) { blendT += dtReal; const u = Math.min(1, blendT / span), e = u * u * (3 - 2 * u)
-        cam.position.lerpVectors(blendPos, cam.position, e); cam.position.y += Math.sin(Math.PI * u) * 0.6
+        cam.position.lerpVectors(blendPos, cam.position, e); if (!doorway) cam.position.y += Math.sin(Math.PI * u) * 0.6
         cam.quaternion.slerpQuaternions(blendQ, cam.quaternion, e); cam.fov = blendFov + (cam.fov - blendFov) * e }
       prevPos.copy(cam.position); prevQ.copy(cam.quaternion); prevFov = cam.fov }
     if (level.hood) {
@@ -1713,8 +1725,11 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
           talkFov = shot === 'close' ? 40 : 44
           const hf = 2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(talkFov) / 2) * cam.aspect)
           const dist = Math.max(2.1, Math.min(4.0, 1.1 / (2 * Math.tan(hf / 2))))
+          const hmT = level.hood.home && roomAt(level.hood.home, sim.x, sim.z) ? level.hood.home : null
           const free = (x: number, z: number) => {
-            if (!level.crossings.some(c => Math.abs(z - c) < level.half) && Math.abs(x) > level.walk - 0.9) return false
+            // a talk at home is filmed from inside the flat (round 4: never through its walls)
+            if (hmT) { if (!roomAt(hmT, x, z) || x > hmT.wallX - 0.3) return false }
+            else if (!level.crossings.some(c => Math.abs(z - c) < level.half) && Math.abs(x) > level.walk - 0.9) return false
             // nothing across the speaker's face, the boy's head or the middle of the pair
             const cy = hh + 0.25
             if (blocked(x, cy, z, mx, (hh + talkFace!.y) / 2, mz) || blocked(x, cy, z, talkFace!.x, talkFace!.y, talkFace!.z) || blocked(x, cy, z, hx, hh, hz)) return false
@@ -1774,7 +1789,14 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     }
     if (portraitQA) aimPortrait(portraitQA)
     // over his shoulder in the street, whatever stands within arm's reach of the lens (a post, a bike, an awning's edge) is not in the picture
-    { const near = portraitQA ? portraitNear : level.hood && view.film ? view.film.cam.near ?? 0.05 : level.hood && view.cam === 'chase' && !view.hood?.talk && homeRoom === null && !view.brief ? 1.6 : 0.05; if (cam.near !== near) cam.near = near }
+    { let near = portraitQA ? portraitNear : level.hood && view.film ? view.film.cam.near ?? 0.05 : level.hood && view.cam === 'chase' && !view.hood?.talk && homeRoom === null && !view.brief ? 1.6 : 0.05
+      // the flat's front wall between the lens and him (the hand-over at the door, a talk on the step): the near plane
+      // stands just past the facade, so the lens films through it instead of filming its plaster
+      const hmF = level.hood?.home
+      if (hmF && !view.film && !portraitQA && Math.abs(sim.z - hmF.door.z) < 8 && (sim.x < hmF.wallX) !== (cam.position.x < hmF.wallX)) { cam.getWorldDirection(viewDir)
+        const t = (hmF.wallX - cam.position.x) / (Math.abs(viewDir.x) > 0.05 ? viewDir.x : NaN), toHim = Math.hypot(sim.x - cam.position.x, sim.z - cam.position.z)
+        if (t > 0 && t + 0.15 < toHim - 0.5) near = Math.max(near, t + 0.15) }
+      if (cam.near !== near) cam.near = near }
     cam.updateProjectionMatrix()
     troupe?.update(cam.position, talkDir ? talkFace?.fig ?? null : null, portraitQA ? undefined : {reach: lensReach(cam.near), minRank: view.film ? 2 : 1})
     speedFx += (((sim.sprinting || (heroCar && sim.speed > 20)) ? 1 : sp > 4 ? 0.35 : 0) * (reduced ? 0 : 1) - speedFx) * Math.min(dt * 4, 1)
@@ -1937,7 +1959,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     const info = renderer.info as THREE.WebGLInfo & {programs?: unknown[] | null}
     return {textures: uniq.length, programs: info.programs?.length ?? 0, ms: Math.round(performance.now() - t0)}
   }
-  const stats = (): StageStats => ({lateWarm, programs: (renderer.info as THREE.WebGLInfo & {programs?: unknown[] | null}).programs?.length ?? 0, calls: lastCalls, triangles: lastTris, ms: Math.round(govMs * 10) / 10, fps: Math.round(1000 / Math.max(1, govMs)), scale: SCALES[gov]!, mirror: mirrorN, textures: renderer.info.memory.textures, geometries: renderer.info.memory.geometries, dry: !!day?.dry, wet: day ? Math.round(day.light.wet * 100) / 100 : undefined})
+  const stats = (): StageStats => ({lateWarm, programs: (renderer.info as THREE.WebGLInfo & {programs?: unknown[] | null}).programs?.length ?? 0, calls: lastCalls, triangles: lastTris, ms: Math.round(govMs * 10) / 10, fps: Math.round(1000 / Math.max(1, govMs)), scale: SCALES[gov]!, mirror: mirrorN, textures: renderer.info.memory.textures, geometries: renderer.info.memory.geometries, dry: !!day?.dry, wet: day ? Math.round(day.light.wet * 100) / 100 : undefined, lens: {x: +cam.position.x.toFixed(2), y: +cam.position.y.toFixed(2), z: +cam.position.z.toFixed(2), near: +cam.near.toFixed(2), fov: +cam.fov.toFixed(1), frame: homeRoom === 'in' && homeFrameNow ? {pitch: homeFrameNow.pitch, d: +homeFrameNow.d.toFixed(1), ok: homeFrameNow.ok, yaw: Math.round(homeFrameNow.yaw * 180 / Math.PI)} : null}})
   const profile = (byCalls = false) => {
     const rows = new Map<string, {name: string; tris: number; n: number; skinned: boolean}>()
     // only what this camera draws: on its layer and inside its frustum (what costs a call in the main pass)
