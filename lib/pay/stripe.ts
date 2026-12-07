@@ -47,3 +47,12 @@ export async function stripeGet<T>(path:string):Promise<T>{
  if(!r.ok)throw new Error(`Stripe: ${j.error?.message||r.status}`)
  return j
 }
+/** EUROPE: where printed goods are sent (Printful prints in the EU; the price holds the parcel to these countries) */
+export const SHIP_TO=['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','GB','CH','NO','IS']
+/** a Checkout Session for a printed product (the Printful line, 7.12.2026): the buyer's address collected by Stripe, our ids in metadata */
+export const checkoutGoods=(o:{key:string;name:string;blurb:string;image:string;cents:number;meta:Record<string,string>;success:string;cancel:string})=>call<Session>('checkout/sessions',{
+ mode:'payment',success_url:o.success,cancel_url:o.cancel,metadata:o.meta,payment_intent_data:{metadata:o.meta},
+ line_items:[{quantity:1,price_data:{currency:'eur',unit_amount:o.cents,product_data:{name:o.name,description:o.blurb.slice(0,300),images:[o.image]}}}],
+ shipping_address_collection:{allowed_countries:SHIP_TO},phone_number_collection:{enabled:true},
+ automatic_tax:{enabled:false},allow_promotion_codes:true,expires_at:Math.floor(Date.now()/1000)+3600,
+},o.key)

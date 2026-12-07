@@ -292,5 +292,12 @@
  "windowGo": "Open the shop",
  "ribbonSoon": "{label}: −{n}% · starts {day}",
  "windowSoonK": "The club shop · A sale is coming",
- "windowFrom": "from {day}"
+ "windowFrom": "from {day}",
+ "pfSize": "Choose your size",
+ "pfBuy": "Buy",
+ "pfOpening": "Opening the secure checkout…",
+ "pfFree": "Printed edge to edge in the EU and shipped free to you in Europe. Secure card payment by Stripe.",
+ "pfError": "The checkout did not open. Try again in a moment.",
+ "pfThanks": "Thank you! Your order is in. A receipt is on its way to your email, and the print goes to the printer now.",
+ "badgeFull": "Full print"
 }

@@ -4,6 +4,7 @@ import {getOrder,moveOrder} from '@/lib/pay/orders'
 import {deliver} from '@/lib/pay/deliver'
 import {SITE_URL} from '@/lib/brand'
 import {handleBookEvent} from '@/lib/book/fulfil'
+import {handlePfPaid} from '@/lib/shop/printful/orders'
 
 export const runtime='nodejs'
 export const dynamic='force-dynamic'
@@ -20,6 +21,8 @@ export async function POST(r:Request){
  const obj=ev.data.object,id=obj.metadata?.order
  // the book's own checkouts (Broken Collective, 17.11.2026) ride the same endpoint: metadata.book marks them
  if(obj.metadata?.book){await handleBookEvent(ev as Parameters<typeof handleBookEvent>[0]);return NextResponse.json({ok:true})}
+ // the Printful line's own checkouts (7.12.2026): metadata.pf marks them; paid → the print order is made
+ if(obj.metadata?.pf){if(ev.type==='checkout.session.completed'&&obj.payment_status==='paid')await handlePfPaid(obj.id);return NextResponse.json({ok:true})}
  if(!id)return NextResponse.json({ok:true})
  if(ev.type==='checkout.session.completed'&&obj.payment_status==='paid'){
   const now=new Date().toISOString()

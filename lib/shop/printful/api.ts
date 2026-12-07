@@ -1,0 +1,37 @@
+import 'server-only'
+/**
+ * Printful's API v1 (developers.printful.com/docs), spoken to directly: the catalogue, print files, the mock-up generator,
+ * products and orders of the API store, and shipping rates. An account-level token, the store named in X-PF-Store-Id.
+ * Every call names itself in its error, so the desk can say what failed.
+ */
+const API='https://api.printful.com'
+export class PfError extends Error{constructor(public status:number,message:string){super(message)}}
+export type CatalogVariant={id:number;product_id:number;name:string;size:string;color:string;price:string;in_stock?:boolean;availability_status?:{region:string;status:string}[]}
+export type Printfiles={product_id:number;available_placements:Record<string,string>;printfiles:{printfile_id:number;width:number;height:number;dpi:number;fill_mode:string}[];variant_printfiles:{variant_id:number;placements:Record<string,number>}[]}
+export type SyncProduct={sync_product:{id:number;name:string;thumbnail_url?:string};sync_variants:{id:number;variant_id:number;retail_price:string;name:string;size?:string;files?:{type:string;preview_url?:string}[]}[]}
+
+export function printful(token:string,storeId?:number|null){
+ const call=async<T>(what:string,path:string,init?:{method?:string;body?:unknown}):Promise<T>=>{
+  let r:Response
+  try{r=await fetch(API+path,{method:init?.method??'GET',cache:'no-store',signal:AbortSignal.timeout(60000),headers:{Authorization:`Bearer ${token}`,'Content-Type':'application/json',...(storeId?{'X-PF-Store-Id':String(storeId)}:{})},body:init?.body===undefined?undefined:JSON.stringify(init.body)})}
+  catch(e){throw new PfError(0,`${what}: Printful did not answer (${(e as Error).name}).`)}
+  const j=await r.json().catch(()=>({})) as {code?:number;result?:T;error?:{message?:string};message?:string}
+  if(!r.ok||(j.code&&j.code>=400))throw new PfError(r.status,r.status===401?`${what}: Printful refused the token — save a new one in Shop → Printful.`:`${what}: ${j.error?.message||j.message||'Printful refused'} (HTTP ${r.status})`)
+  return j.result as T
+ }
+ return {
+  stores:()=>call<{id:number;name:string;type:string}[]>('Reading the Printful stores','/stores'),
+  catalog:()=>call<{id:number;title:string;type:string;is_discontinued?:boolean;image?:string}[]>('Reading Printful’s catalogue','/products'),
+  catalogProduct:(id:number)=>call<{product:{id:number;title:string;image:string};variants:CatalogVariant[]}>('Reading the product','/products/'+id),
+  printfiles:(id:number)=>call<Printfiles>('Reading the print areas',`/mockup-generator/printfiles/${id}`),
+  createMockups:(id:number,body:unknown)=>call<{task_key:string;status:string}>('Making the mock-ups',`/mockup-generator/create-task/${id}`,{method:'POST',body}),
+  mockups:(key:string)=>call<{status:string;error?:string;mockups?:{placement:string;mockup_url:string;extra?:{title?:string;url:string}[]}[]}>('Reading the mock-ups',`/mockup-generator/task?task_key=${encodeURIComponent(key)}`),
+  createProduct:(body:unknown)=>call<{id:number}>('Creating the product','/store/products',{method:'POST',body}),
+  product:(id:number)=>call<SyncProduct>('Reading the product','/store/products/'+id),
+  removeProduct:(id:number)=>call<object>('Removing the product','/store/products/'+id,{method:'DELETE'}),
+  shipping:(body:unknown)=>call<{id:string;rate:string;currency:string;minDeliveryDays?:number;maxDeliveryDays?:number}[]>('Reading shipping rates','/shipping/rates',{method:'POST',body}),
+  createOrder:(body:unknown,confirm:boolean)=>call<{id:number;status:string;dashboard_url?:string}>('Creating the print order',`/orders${confirm?'?confirm=true':''}`,{method:'POST',body}),
+  order:(id:string|number)=>call<{id:number;status:string;shipments?:{carrier:string;tracking_number:string;tracking_url:string}[]}>('Reading the print order','/orders/'+id),
+ }
+}
+export type Printful=ReturnType<typeof printful>

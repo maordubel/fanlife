@@ -9,8 +9,10 @@ import {SITE_URL} from '@/lib/brand'
 import type {ShopProduct} from '../types'
 import type {Ebay} from './api'
 import {readEbay,updateEbay,ebayClient,ebaySecret} from './store'
-import {ebayDescription,ebayPrice,ebayTitle,fillAspects,listingVariants,monthKey,pickForEbay,regulatoryOf,type AspectMeta} from './plan'
-import {CURRENCY,ownSku,printSku,readSku,type EbayDoc,type EbayListing,type EbayOrder,type OwnItem} from './types'
+import {ebayDescription,ebayPrice,ebayTitle,fillAspects,listingVariants,monthKey,nameFree,pickForEbay,regulatoryOf,type AspectMeta} from './plan'
+import {CURRENCY,ownSku,pfSku,printSku,readSku,type EbayDoc,type EbayListing,type EbayOrder,type OwnItem} from './types'
+import {readPf,pfClient} from '../printful/store'
+import type {PfProduct} from '../printful/types'
 
 /**
  * THE eBay CHANNEL'S HOURLY RUN (owner, 7.12.2026: "full automation; my only part is paying for an order and sending it to print").
@@ -116,6 +118,23 @@ export async function listProduct(api:Ebay,d:EbayDoc,p:ShopProduct,ctx:{tree:str
  const listingId=group?(await api.publishGroup(key)).listingId:(await api.publish(offerIds[0]!)).listingId
  return {productId:p.id,sku:group?key:skus[0]!,group,skus,offerIds,listingId,price,currency:CURRENCY[d.settings.marketplace],status:'listed',at:new Date().toISOString()}
 }
+/** Printful's European print centre (Riga): where the full-print line ships from */
+async function pfPlace(api:Ebay):Promise<string>{const key='printful-eu';try{await api.location(key)}catch{await api.createLocation(key,{location:{address:{city:'Riga',country:'LV'}},name:'Print partner LV',merchantLocationStatus:'ENABLED',locationTypes:['WAREHOUSE']})};return key}
+/** PUT A PRINTFUL FULL-PRINT PRODUCT ON eBay (7.12.2026): its sizes as one listing; printed by Printful when it sells */
+export async function listPf(api:Ebay,d:EbayDoc,p:PfProduct,ctx:{tree:string;names:string[]}):Promise<EbayListing>{
+ const title=ebayTitle({title:p.title.split(' · ')[0]!,kind:'more',blueprint:{id:p.catalogId,title:p.catalogTitle}},ctx.names),desc=ebayDescription(p)
+ const cat=await categoryOf(api,d,ctx.tree,`pf-${p.catalogId}`,`${p.catalogTitle.replace(/All-Over Print/i,'').trim()} football`)
+ const meta=await aspectsFor(api,ctx.tree,cat),place=await pfPlace(api),price=ebayPrice(p.cost,0,d.settings)
+ const sizeName=meta.find(m=>/size|größe|grösse|taille|taglia|talla/i.test(m.name)&&!/type|typ/i.test(m.name))?.name??'Size'
+ const images=[...p.images,...(p.back?[p.back]:[])].slice(0,12),group=p.sizes.length>1,key=`GF-${p.id}`.slice(0,50),skus=p.sizes.map(z=>pfSku(z.id)),words=`${title} ${p.catalogTitle} ${p.description}`
+ for(const z of p.sizes){const aspects=fillAspects(meta,{brand:'FAN LIFE',size:z.label,colour:'Multicolour',words});if(group)aspects[sizeName]=[z.label]
+  await api.putItem(pfSku(z.id),{condition:'NEW',availability:{shipToLocationAvailability:{quantity:10}},product:{title,description:desc.replace(/<[^>]+>/g,' ').slice(0,3900),imageUrls:images,aspects}})}
+ if(group){const common=fillAspects(meta.filter(m=>m.name!==sizeName),{brand:'FAN LIFE',colour:'Multicolour',words})
+  await api.putGroup(key,{title,description:desc,imageUrls:images,aspects:common,variantSKUs:skus,variesBy:{aspectsImageVariesBy:[],specifications:[{name:sizeName,values:p.sizes.map(z=>z.label)}]}})}
+ const offerIds:string[]=[];for(const sku of skus)offerIds.push(await upsertOffer(api,offerBody(d,sku,cat,place,price,10,desc,d.settings.policies.fulfillment!)))
+ const listingId=group?(await api.publishGroup(key)).listingId:(await api.publish(offerIds[0]!)).listingId
+ return {productId:p.id,sku:group?key:skus[0]!,group,skus,offerIds,listingId,price,currency:CURRENCY[d.settings.marketplace],status:'listed',at:new Date().toISOString()}
+}
 /** PUT THE OWNER'S OWN ITEM ON eBay (from the desk): his photos, his words, his price; he posts it himself */
 export async function listOwnItem(id:string):Promise<OwnItem>{
  const d0=await readEbay(),api=await ebayClient(d0.settings.marketplace);if(!api)throw new Error('eBay is not connected yet.')
@@ -153,7 +172,7 @@ async function syncOrders(api:Ebay,d:EbayDoc,notes:string[]):Promise<number>{
  const got=await api.orders();let n=0
  for(const o of got.orders??[]){
   if(o.cancelStatus?.cancelState==='CANCELED'||d.orders.some(x=>x.orderId===o.orderId))continue
-  const lines=o.lineItems.map(l=>{const k=readSku(l.sku??'');return {lineItemId:l.lineItemId,sku:l.sku??'',quantity:l.quantity,title:l.title,kind:k.kind==='print'?'print' as const:k.kind==='own'?'own' as const:'unknown' as const}})
+  const lines=o.lineItems.map(l=>{const k=readSku(l.sku??'');return {lineItemId:l.lineItemId,sku:l.sku??'',quantity:l.quantity,title:l.title,kind:k.kind==='print'?'print' as const:k.kind==='own'?'own' as const:k.kind==='pf'?'pf' as const:'unknown' as const}})
   const to=o.fulfillmentStartInstructions?.[0]?.shippingStep?.shipTo,a=to?.contactAddress??{},[first,...rest]=(to?.fullName??'').split(' ')
   const rec:EbayOrder={orderId:o.orderId,at:o.creationDate,buyer:o.buyer?.username??'',total:`${o.pricingSummary?.total?.value??''} ${o.pricingSummary?.total?.currency??''}`.trim(),lines,printOrderId:null,printStatus:null,tracking:null,
    waiting:lines.some(l=>l.kind==='own')?'post':null,shippedToEbay:false,toldOwner:false}
@@ -169,8 +188,14 @@ async function syncOrders(api:Ebay,d:EbayDoc,notes:string[]):Promise<number>{
     if(d.settings.autoPrint){await pa.toProduction(shopId,made.id);rec.printStatus='sent'}else{rec.printStatus='on-hold';rec.waiting=rec.waiting??'approve'}
    }catch(e){rec.error=String((e as Error).message).slice(0,300);rec.waiting=rec.waiting??'approve'}
   }
+  const pfs=lines.filter(l=>l.kind==='pf')
+  if(pfs.length){try{const pf=await readPf(),pc=await pfClient()
+    const made=await pc.createOrder({external_id:`eb-${o.orderId}`.replace(/[^A-Za-z0-9_-]/g,'').slice(0,32),recipient:{name:to?.fullName||'eBay buyer',address1:a.addressLine1??'',address2:a.addressLine2??'',city:a.city??'',state_code:a.stateOrProvince||undefined,country_code:a.countryCode??'',zip:a.postalCode??'',email:to?.email??'',phone:to?.primaryPhone?.phoneNumber||undefined},
+     items:pfs.map(l=>({sync_variant_id:(readSku(l.sku) as {sync:number}).sync,quantity:l.quantity}))},pf.settings.autoConfirm)
+    rec.pfOrderId=made.id;if(!pf.settings.autoConfirm)rec.waiting=rec.waiting??'approve'}
+   catch(e){rec.error=`${rec.error?rec.error+' · ':''}Printful: ${(e as Error).message}`.slice(0,300);rec.waiting=rec.waiting??'approve'}}
   const shipTo=[to?.fullName,a.addressLine1,a.addressLine2,`${a.postalCode??''} ${a.city??''}`,a.countryCode].filter(Boolean).join('\n')
-  rec.toldOwner=await tellOwner(rec,rec.printOrderId?`https://printify.com/app/order/${rec.printOrderId}`:null,shipTo).catch(()=>false)
+  rec.toldOwner=await tellOwner(rec,rec.printOrderId?`https://printify.com/app/order/${rec.printOrderId}`:rec.pfOrderId?'https://www.printful.com/dashboard/default/orders':null,shipTo).catch(()=>false)
   d.orders.push(rec);n++
   for(const l of lines.filter(l=>l.kind==='own')){const it=d.items.find(x=>x.sku===l.sku);if(it&&it.quantity<=l.quantity){it.status='sold';it.updatedAt=new Date().toISOString()}}
  }
@@ -179,6 +204,12 @@ async function syncOrders(api:Ebay,d:EbayDoc,notes:string[]):Promise<number>{
   try{const po=await pa!.order(shopId!,o.printOrderId!);o.printStatus=po.status;if(o.waiting==='approve'&&po.status!=='on-hold'&&po.status!=='pending')o.waiting=o.lines.some(l=>l.kind==='own')?'post':null
    const sh=po.shipments?.[0];if(sh?.number){o.tracking={carrier:sh.carrier,number:sh.number}
     await api.ship(o.orderId,{lineItems:o.lines.filter(l=>l.kind==='print').map(l=>({lineItemId:l.lineItemId,quantity:l.quantity})),shippedDate:new Date().toISOString(),shippingCarrierCode:carrierCode(sh.carrier),trackingNumber:sh.number});o.shippedToEbay=true}}
+  catch(e){notes.push(`Order ${o.orderId}: ${(e as Error).message}`)}
+ }
+ for(const o of d.orders.filter(x=>x.pfOrderId&&!x.shippedToEbay).slice(-40)){
+  try{const po=await (await pfClient()).order(o.pfOrderId!);o.printStatus=po.status;if(o.waiting==='approve'&&po.status!=='draft')o.waiting=o.lines.some(l=>l.kind==='own')?'post':null
+   const sh=po.shipments?.[0];if(sh?.tracking_number){o.tracking={carrier:sh.carrier,number:sh.tracking_number}
+    await api.ship(o.orderId,{lineItems:o.lines.filter(l=>l.kind==='pf').map(l=>({lineItemId:l.lineItemId,quantity:l.quantity})),shippedDate:new Date().toISOString(),shippingCarrierCode:carrierCode(sh.carrier),trackingNumber:sh.tracking_number});o.shippedToEbay=true}}
   catch(e){notes.push(`Order ${o.orderId}: ${(e as Error).message}`)}
  }
  return n
@@ -233,6 +264,12 @@ export async function ebayRun(max=4):Promise<EbayDoc['runs'][number]>{
      catch(e){d.listings=[...d.listings.filter(x=>x.productId!==p.id),{productId:p.id,sku:'',group:false,skus:[],offerIds:[],listingId:null,price:0,currency:CURRENCY[d.settings.marketplace],status:'error',error:String((e as Error).message).slice(0,300),at:new Date().toISOString()}]}
     }
    }
+   // the full-print line (Printful) after the Printify picks, in the same monthly allowance
+   try{const pf=await readPf(),names=clubNames(),tree=(await api.categoryTree()).categoryTreeId,done=new Set(d.listings.filter(l=>l.status!=='error').map(l=>l.productId))
+    for(const p of pf.products.filter(x=>x.status==='live'&&x.visible&&x.sizes.length&&!done.has(x.id)&&nameFree(`${x.title} ${x.description}`,names)).slice(0,Math.max(0,Math.min(2,d.settings.monthlyCap-d.month.made)))){
+     try{const l=await listPf(api,d,p,{tree,names});d.listings=[...d.listings.filter(x=>x.productId!==p.id),l];d.month.made++;run.listed++}
+     catch(e){d.listings=[...d.listings.filter(x=>x.productId!==p.id),{productId:p.id,sku:'',group:false,skus:[],offerIds:[],listingId:null,price:0,currency:CURRENCY[d.settings.marketplace],status:'error',error:String((e as Error).message).slice(0,300),at:new Date().toISOString()}]}}
+   }catch(e){run.notes.push(`Full-print line: ${(e as Error).message}`)}
   }else run.notes.push('Listing waits for the policies and the business address.')
   await promote(api,d,run.notes)
   d.runs=[...d.runs,run].slice(-30)

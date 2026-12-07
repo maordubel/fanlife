@@ -9,3 +9,11 @@
 - **Orders.** A printed line becomes a Printify order held for the owner (`autoPrint` off): one email to fanlife@dubelteam.com with the approve-and-pay link. His own item: the email says where to post it; he types carrier and tracking in the desk. Tracking goes back to eBay by itself.
 - **GPSR.** Every EU listing carries the business as manufacturer and EU responsible person, from the address saved in the desk — never from code.
 - **Dropshipping (later).** Only a wholesale supplier with an agreement (eBay's policy), unbranded goods, EU stock, GPSR data. Never a retailer such as AliExpress shipping to the buyer.
+
+## The Printful line (owner, 7.12.2026: "Printful makes an excellent impression; I love FULL PRINT; connect it on the site and on eBay")
+
+- Printful's API store **"FAN LIFE Site"** holds the full-print range (`lib/shop/printful`, desk Shop → Printful). A set is made from one library picture: football jersey, tee, hoodie, sweatshirt, shorts, tote, backpack, gym bag, pillow, bandana, kids tee — whatever the catalogue has by title.
+- Print files are drawn on request by `/api/shop/pf-art` (library pictures only): front and back carry the whole picture, each sleeve its third, small areas the middle; labels are never filled.
+- Price = (cost + parcel to Germany) × (1 + mark-up 45%) + Stripe's fee, at .99; shipping is free in Europe. The shop's sales cover these products too, never below cost.
+- Sold on our own site: the product page shows the sizes and opens our **Stripe** checkout (address and phone collected by Stripe). The paid webhook makes a **draft** Printful order and emails the owner to confirm and pay — unless he switches on automatic printing.
+- On eBay the same products list through our connector (SKU `F-<sync variant>`), and their orders become Printful orders the same way. Printful's own eBay integration (store "FAN LIFE") stays connected for products pushed from Printful's dashboard.

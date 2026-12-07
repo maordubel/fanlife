@@ -4,6 +4,7 @@ import {notFound} from 'next/navigation'
 import {Shell} from '@/components/master/Shell'
 import {ShopCard,isNew,leftText} from '@/components/shop/ShopStrip'
 import {CheckoutButton} from '@/components/shop/Checkout'
+import {PfBuy} from '@/components/shop/PfBuy'
 import {Gallery} from '@/components/shop/Gallery'
 import {publicShop} from '@/lib/shop/store'
 import {subjectName} from '@/lib/shop/subjects'
@@ -46,11 +47,12 @@ export default async function Product({params}:{params:{id:string}}){
    <section className="wks-buybox wk-panel" aria-labelledby="wks-pdp-h">
     <p className="wk-banner">{club}{what?` · ${what}`:''}</p>
     <h1 className="wk-head wks-pdp-h1" id="wks-pdp-h">{design}</h1>
-    <p className="wks-badges static">{p.was?<span className="wks-badge sale">−{Math.round((1-p.priceFrom/p.was)*100)}%</span>:null}{isNew(p)?<span className="wks-badge new">{copy.badgeNew}</span>:null}{p.back?<span className="wks-badge">{copy.badgeBoth}</span>:null}</p>
+    <p className="wks-badges static">{p.was?<span className="wks-badge sale">−{Math.round((1-p.priceFrom/p.was)*100)}%</span>:null}{isNew(p)?<span className="wks-badge new">{copy.badgeNew}</span>:null}{p.back?<span className="wks-badge">{copy.badgeBoth}</span>:null}{p.pf?<span className="wks-badge full">{copy.badgeFull}</span>:null}</p>
     <p className="wks-pdp-price">{p.was?<s className="wks-was">{money(p.was,p.currency)}</s>:null}<b>{money(p.priceFrom,p.currency)}</b>{p.eur?<span className="wks-eur">{copy.eur.replace('{eur}',String(p.eur))}</span>:null}</p>
     {sale?<p className="wks-pdp-sale">{sale.label} · {leftText(sale.until)}</p>:null}
+    {p.pf?<PfBuy id={p.id} sizes={p.pf.sizes} money={Object.fromEntries(p.pf.sizes.map(z=>[z.id,money(z.price,p.currency)]))} copy={{size:copy.pfSize,buy:copy.pfBuy,opening:copy.pfOpening,free:copy.pfFree,error:copy.pfError,thanks:copy.pfThanks}}/>:<>
     <CheckoutButton url={p.url} copy={{buy:copy.pdpBuy,opening:copy.pdpOpening,k:copy.pdpOpenK,t:copy.pdpOpenT,sub:copy.pdpOpenSub,reopen:copy.pdpReopen,close:copy.pdpClose,blocked:copy.pdpBlocked,blockedCta:copy.pdpBlockedCta}}/>
-    <p className="wk-small">{copy.pdpPick}</p>
+    <p className="wk-small">{copy.pdpPick}</p></>}
     {p.madeIn&&<p className="wk-small wks-pdp-made" data-testid="pdp-made" data-europe={p.europe?'yes':'no'}>{(p.europe?copy.pdpMadeEu:copy.pdpMadeAbroad).replace('{country}',countryName(p.madeIn)??p.madeIn)}{p.shipFrom?<><br/>{copy.pdpShip.replace('{price}',money(p.shipFrom,p.currency))}</>:null}</p>}
     <ul className="wks-pdp-promise">{copy.pdpPromise.map(t=><li key={t}>{t}</li>)}</ul>
     <details className="wks-fold" open><summary className="min-h-tap">{copy.pdpDetails}</summary><p className="wk-small">{p.description}</p></details>
