@@ -7,7 +7,7 @@
 .map {
   --m-paper: var(--life-map-paper); --m-paper-2: var(--life-map-paper-deep); --m-ink: var(--life-map-ink); --m-sign: var(--life-map-sign);
   --m-cream: var(--life-scene-cream); --m-line: color-mix(in srgb, var(--m-ink) 22%, transparent);
-  --m-accent: var(--lg-accent); --m-ease: var(--lg-ease, cubic-bezier(.2, .8, .2, 1));
+  --m-ease: var(--lg-ease, cubic-bezier(.2, .8, .2, 1));
   position: absolute; inset: 0; overflow: hidden; background: var(--m-paper); color: var(--m-ink);
   animation: mOpen .42s var(--m-ease) both;
 }
@@ -75,6 +75,7 @@
 
 /* ── on the map: the route, the flag, the givers, him ── */
 .routeCase { fill: none; stroke: var(--m-cream); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.routeCase[data-light='true'] { stroke: var(--m-ink); }
 .route { fill: none; stroke-width: 5; stroke-dasharray: 10 8; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; animation: mMarch 1.2s linear infinite; }
 @keyframes mMarch { to { stroke-dashoffset: -18; } }
 .flagPole { stroke: var(--m-ink); stroke-width: 2.4; }
@@ -82,7 +83,7 @@
 .flagBase { fill: none; stroke: var(--m-ink); stroke-width: 2; }
 .giverBubble { fill: var(--m-paper); stroke: var(--m-ink); stroke-width: 2; }
 .giverText { font: 800 15px/1 var(--lg-head); fill: var(--m-ink); }
-.giverText[data-kind='main'] { fill: var(--lg-on-accent, var(--m-ink)); }
+.giverText[data-kind='main'] { fill: var(--m-on-accent, var(--m-ink)); }
 .giverPulse { fill: none; stroke-width: 2.5; animation: mPulse 1.8s ease-out infinite; transform-box: fill-box; transform-origin: center; }
 @keyframes mPulse { from { transform: scale(.6); opacity: .9; } to { transform: scale(1.5); opacity: 0; } }
 .me { filter: drop-shadow(0 2px 0 color-mix(in srgb, var(--m-ink) 40%, transparent)); }
@@ -106,7 +107,7 @@
 }
 .post[data-near='false'] .board { min-inline-size: 36px; justify-content: center; padding-inline: 8px; border-radius: 50%; }
 .post[data-kind='landmark'] .board { min-block-size: 30px; font-size: 14px; background: var(--m-paper); color: var(--m-ink); }
-.post[data-on='true'] .board, .post[data-way='true'] .board { color: var(--lg-on-accent, var(--m-ink)); transform: translateY(-4px) scale(1.06); }
+.post[data-on='true'] .board, .post[data-way='true'] .board { color: var(--m-on-accent, var(--m-ink)); transform: translateY(-4px) scale(1.06); }
 .post:focus-visible .board { outline: 3px solid var(--m-cream); outline-offset: 2px; }
 .pole { inline-size: 3px; block-size: 16px; background: var(--m-ink); }
 .foot { inline-size: 18px; block-size: 8px; border-radius: 50%; border: 3px solid; background: color-mix(in srgb, var(--m-ink) 30%, transparent); margin-block-start: -3px; }
@@ -166,13 +167,13 @@
 .cardText h2 { margin: 0; font: 400 28px/1 var(--lg-head); }
 .cardText p { margin: 0; font: 500 15px/1.4 var(--lg-body); }
 .flag { justify-self: start; padding: 3px 8px; border-radius: 6px; border: 1.5px solid var(--m-ink); font: 700 11px/1.2 var(--lg-body); }
-.flag[data-job='true'] { background: var(--m-accent); color: var(--lg-on-accent, var(--m-ink)); }
+.flag[data-job='true'] { background: var(--m-accent); color: var(--m-on-accent, var(--m-ink)); }
 .keeps { padding: 8px 10px; border-radius: 10px; border: 1.5px dashed var(--m-ink); }
 .keeps b { font: 700 12px/1.2 var(--lg-body); }
 .keeps ul { margin: 4px 0 0; padding-inline-start: 18px; font: 500 14px/1.35 var(--lg-body); }
 .dist { opacity: .75; font-size: 13px !important; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-block-size: 48px; padding-inline: 18px; border-radius: 12px; border: 2px solid var(--m-ink); background: var(--m-paper); color: var(--m-ink); font: 700 16px/1 var(--lg-body); box-shadow: 0 3px 0 var(--m-ink); }
-.btn[data-primary='true'] { background: var(--m-accent); color: var(--lg-on-accent, var(--m-ink)); }
+.btn[data-primary='true'] { background: var(--m-accent); color: var(--m-on-accent, var(--m-ink)); }
 .btn svg { inline-size: 18px; block-size: 18px; }
 .cardX { position: absolute; inset-block-start: 8px; inset-inline-end: 8px; }
 .art { inline-size: 100%; block-size: 96px; display: block; border-block-end: 2px solid var(--m-ink); }
@@ -203,7 +204,7 @@
 .rowPin { display: grid; place-items: center; inline-size: 32px; block-size: 32px; border-radius: 50%; background: var(--m-sign); color: var(--m-cream); font: 400 16px/1 var(--lg-head); }
 .rowName { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font: 700 15px/1.2 var(--lg-body); }
 .rowJob, .rowKeep { font: 700 10px/1 var(--lg-body); font-style: normal; padding: 3px 6px; border-radius: 5px; border: 1.5px solid var(--m-ink); }
-.rowJob { color: var(--lg-on-accent, var(--m-ink)); }
+.rowJob { color: var(--m-on-accent, var(--m-ink)); }
 .rowKeep { border-style: dashed; }
 .rowDist { font: 600 12px/1 var(--lg-body); opacity: .7; }
 .key p { display: flex; align-items: center; gap: 10px; margin: 4px 0; font: 600 13px/1.3 var(--lg-body); }

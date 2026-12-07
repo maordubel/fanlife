@@ -49,6 +49,10 @@ function PlaceArt({id}: {id: string}) {
 export function MapScreen({w, run, waypoint, wayLabel, onWaypoint, onClose, onTab, accent, mapKey, reduced, givers = [], clock, year = null, keeps = [], target = null, objective = ''}: {w: W; run: HoodRun; waypoint: PlaceId | null; wayLabel: string; onWaypoint: (id: PlaceId | null) => void; onClose: () => void; onTab: () => void; accent: string; mapKey: number; reduced: boolean; givers?: MapGiver[]; aerial?: MapAerial | null; /** the street's own clock (daylight.ts), so the map tells the same hour as the HUD */ clock?: string
   /** the street's year (the life's age), so the map shows the decade */ year?: number | null; /** the memories he keeps (the Box) */ keeps?: readonly string[]; /** what the HUD arrow points at, and its words */ target?: Target | null; objective?: string}) {
   const level = run.level
+  // on the map's paper a light accent (a club whose accent is cream) would vanish: him, his way and the buttons take the
+  // signboards' navy instead, and the light accent becomes the route's dash over an inked casing
+  const light = (() => { const m = /^#?([0-9a-f]{6})$/i.exec(accent.trim()); if (!m) return false; const n = parseInt(m[1]!, 16); return (0.2126 * (n >> 16) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255 > 0.62 })()
+  const mark = light ? 'var(--life-map-sign)' : accent
   const model = useMemo(() => districtModel(level, run), [level, run, mapKey])  // eslint-disable-line react-hooks/exhaustive-deps
   const A = useMemo(() => atlas(level, year), [level, year])
   const kept = useMemo(() => keepPlaces(keeps), [keeps])
@@ -68,11 +72,11 @@ export function MapScreen({w, run, waypoint, wayLabel, onWaypoint, onClose, onTa
   const inertia = useRef({vx: 0, vy: 0, raf: 0})
   const ptrs = useRef(new Map<number, {x: number; y: number}>())
   const gest = useRef<{x0: number; y0: number; t0: number; moved: boolean; pinch: number}>({x0: 0, y0: 0, t0: 0, moved: false, pinch: 0})
-  const desk = dim.w >= 900
-  /** the map's own width: a desk keeps its side panel */
-  const mapW = desk ? dim.w - 380 : dim.w
+  /** the map's own width (the view stops at the desk's side panel) */
+  const mapW = dim.w
+  const [desk, setDesk] = useState(false)
 
-  const limits = useCallback(() => { const mw = dimRef.current.w >= 900 ? dimRef.current.w - 380 : dimRef.current.w; return {minS: Math.max(0.9, Math.min(mw / (A.bounds.x1 - A.bounds.x0 + 50), dimRef.current.h / ((A.bounds.z1 - A.bounds.z0) * 0.82 + 60))), maxS: MAX_S} }, [A])
+  const limits = useCallback(() => { const mw = dimRef.current.w; return {minS: Math.max(0.9, Math.min(mw / (A.bounds.x1 - A.bounds.x0 + 50), dimRef.current.h / ((A.bounds.z1 - A.bounds.z0) * 0.82 + 60))), maxS: MAX_S} }, [A])
   const setView = useCallback((v: View) => {
     const {minS, maxS} = limits()
     const s = Math.max(minS, Math.min(maxS, v.s))
@@ -81,11 +85,11 @@ export function MapScreen({w, run, waypoint, wayLabel, onWaypoint, onClose, onTa
   }, [limits, pb])
   useEffect(() => {
     const el = box.current; if (!el) return
-    const f = () => { const d = {w: el.clientWidth || 390, h: el.clientHeight || 844}; dimRef.current = d; setDim(d); setView(vr.current) }
+    const f = () => { const d = {w: el.clientWidth || 390, h: el.clientHeight || 844}; dimRef.current = d; setDim(d); setDesk((el.parentElement?.clientWidth ?? d.w) >= 900); setView(vr.current) }
     f(); const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(f) : null; ro?.observe(el)
     const wheel = (e: WheelEvent) => {
       e.preventDefault()
-      const r = el.getBoundingClientRect(), v = vr.current, k = Math.exp(-e.deltaY * 0.0015), s2 = v.s * k, mw = dimRef.current.w >= 900 ? dimRef.current.w - 380 : dimRef.current.w
+      const r = el.getBoundingClientRect(), v = vr.current, k = Math.exp(-e.deltaY * 0.0015), s2 = v.s * k, mw = dimRef.current.w
       const wx = v.cx + (e.clientX - r.left - mw / 2) / v.s, wy = v.cy + (e.clientY - r.top - dimRef.current.h / 2) / v.s
       setView({s: s2, cx: wx - (e.clientX - r.left - mw / 2) / s2, cy: wy - (e.clientY - r.top - dimRef.current.h / 2) / s2})
     }
@@ -177,31 +181,31 @@ export function MapScreen({w, run, waypoint, wayLabel, onWaypoint, onClose, onTa
   )
 
   return (
-    <section className={css.map} aria-label={w('hood.map.title')} data-life="hood-map" data-reduced={reduced} data-desk={desk}>
+    <section style={{'--m-accent': mark, '--m-on-accent': light ? 'var(--life-scene-cream)' : 'var(--lg-on-accent)'} as React.CSSProperties} className={css.map} aria-label={w('hood.map.title')} data-life="hood-map" data-reduced={reduced} data-desk={desk}>
       <div ref={box} className={css.view} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={e => { ptrs.current.delete(e.pointerId) }}>
         <svg className={css.svg} width={mapW} height={dim.h} viewBox={`0 0 ${mapW} ${dim.h}`} role="img" aria-label={w('hood.map.aria')}>
           <g transform={tf}>
             <MapWorld a={A} accent={accent} />
-            {route && route.length > 1 && (() => { const pts = route.map(p => { const q = project(p.x, p.z); return `${q.x},${q.y}` }).join(' '); return <g><polyline points={pts} className={css.routeCase} /><polyline points={pts} className={css.route} style={{stroke: accent}} /></g> })()}
+            {route && route.length > 1 && (() => { const pts = route.map(p => { const q = project(p.x, p.z); return `${q.x},${q.y}` }).join(' '); return <g><polyline points={pts} className={css.routeCase} data-light={light} /><polyline points={pts} className={css.route} data-light={light} style={{stroke: light ? accent : mark}} /></g> })()}
           </g>
-          {goalS && <g transform={`translate(${goalS.x} ${goalS.y})`} aria-hidden="true"><line x1={0} y1={0} x2={0} y2={-30} className={css.flagPole} /><path d="M0 -30 L18 -24 L0 -18 Z" style={{fill: accent}} className={css.flagCloth} /><ellipse rx={7} ry={3} className={css.flagBase} /></g>}
+          {goalS && <g transform={`translate(${goalS.x} ${goalS.y})`} aria-hidden="true"><line x1={0} y1={0} x2={0} y2={-30} className={css.flagPole} /><path d="M0 -30 L18 -24 L0 -18 Z" style={{fill: mark}} className={css.flagCloth} /><ellipse rx={7} ry={3} className={css.flagBase} /></g>}
           {givers.map(g => {
             const s = toScreen(g.x, g.z, 2.2)
             if (s.x < -30 || s.x > mapW + 30 || s.y < -40 || s.y > dim.h + 30) return null
             return (
               <g key={`${g.kind}-${g.id}`} transform={`translate(${s.x} ${s.y - 14})`} className={css.giver} data-kind={g.kind} role="img" aria-label={g.label}>
-                {g.kind === 'main' && !reduced && <circle r={20} className={css.giverPulse} style={{stroke: accent}} />}
-                <path d="M-13 -12 h26 a4 4 0 0 1 4 4 v12 a4 4 0 0 1 -4 4 h-9 l-4 6 l-4 -6 h-9 a4 4 0 0 1 -4 -4 v-12 a4 4 0 0 1 4 -4z" className={css.giverBubble} style={g.kind === 'main' ? {fill: accent} : undefined} />
+                {g.kind === 'main' && !reduced && <circle r={20} className={css.giverPulse} style={{stroke: mark}} />}
+                <path d="M-13 -12 h26 a4 4 0 0 1 4 4 v12 a4 4 0 0 1 -4 4 h-9 l-4 6 l-4 -6 h-9 a4 4 0 0 1 -4 -4 v-12 a4 4 0 0 1 4 -4z" className={css.giverBubble} style={g.kind === 'main' ? {fill: mark} : undefined} />
                 <text y={3.6} textAnchor="middle" className={css.giverText} data-kind={g.kind}>{g.kind === 'main' ? '!' : '…'}</text>
               </g>
             )
           })}
           <g transform={`translate(${me.x} ${me.y})`} aria-hidden="true" className={css.me}>
-            {!reduced && <circle r={24} className={css.mePulse} style={{stroke: accent}} />}
+            {!reduced && <circle r={24} className={css.mePulse} style={{stroke: mark}} />}
             <ellipse rx={13} ry={6} cy={3} className={css.meShadow} />
-            <circle r={12} className={css.meDisc} style={{stroke: accent}} />
-            <g transform={`rotate(${heading})`}><path d="M0 -20 L8 -8 L-8 -8 Z" style={{fill: accent}} className={css.meCone} /></g>
-            <circle r={5.5} style={{fill: accent}} />
+            <circle r={12} className={css.meDisc} style={{stroke: mark}} />
+            <g transform={`rotate(${heading})`}><path d="M0 -20 L8 -8 L-8 -8 Z" style={{fill: mark}} className={css.meCone} /></g>
+            <circle r={5.5} style={{fill: mark}} />
           </g>
         </svg>
         {/* the signposts: one per place, a fat-finger button (lettered badges when the map is zoomed far out) */}
@@ -213,18 +217,18 @@ export function MapScreen({w, run, waypoint, wayLabel, onWaypoint, onClose, onTa
             if (small && !near) return null
             return (
               <button key={p.id} type="button" className={css.post} data-on={on} data-way={way} data-kind={p.kind} data-near={near} style={{transform: `translate(${s.x}px, ${s.y}px)`}} aria-pressed={on} aria-label={w('hood.map.open.place', {place: w(p.key)})} onClick={() => focus(p.id)}>
-                <span className={css.board} style={on || way ? {background: accent} : undefined}>
+                <span className={css.board} style={on || way ? {background: mark} : undefined}>
                   {(near || on || way) ? w(p.key) : w(`hood.pin.${p.id}`)}
                   {p.keeps.length > 0 && <i className={css.keepBadge} aria-hidden="true">{p.keeps.length}</i>}
-                  {p.job && <i className={css.jobBadge} style={{background: accent}} aria-hidden="true" />}
+                  {p.job && <i className={css.jobBadge} style={{background: mark}} aria-hidden="true" />}
                 </span>
                 <span className={css.pole} aria-hidden="true" />
-                <span className={css.foot} style={{borderColor: accent}} aria-hidden="true" />
+                <span className={css.foot} style={{borderColor: mark}} aria-hidden="true" />
               </button>
             )
           })}
         </div>
-        <div className={css.compass} aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" className={css.compassRing} /><path d="M20 6l5 14h-10z" style={{fill: accent}} /><path d="M20 34l-5-14h10z" className={css.compassS} /></svg><b>{w('hood.map.north')}</b></div>
+        <div className={css.compass} aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" className={css.compassRing} /><path d="M20 6l5 14h-10z" style={{fill: mark}} /><path d="M20 34l-5-14h10z" className={css.compassS} /></svg><b>{w('hood.map.north')}</b></div>
         <div className={css.scale} aria-hidden="true"><i style={{inlineSize: barM * view.s}} /><span>{w('hood.map.scale', {m: String(barM)})}</span></div>
       </div>
 
@@ -244,17 +248,18 @@ export function MapScreen({w, run, waypoint, wayLabel, onWaypoint, onClose, onTa
 
       {/* now: what he is on his way to, and how far along the streets */}
       <div className={css.now} data-lifted={!!spot && !desk}>
-        <span className={css.nowDot} style={{background: accent}} aria-hidden="true" />
+        <span className={css.nowDot} style={{background: mark}} aria-hidden="true" />
         <div><small>{w('hood.map.now')} · {clock ?? clockText(run.sim.t)}</small><b>{goal ? (wp ? wayLabel : objective) : w('hood.map.free')}</b>{goal && <span>{w('hood.map.route.m', {m: String(routeM)})}</span>}</div>
       </div>
 
       {desk ? (
         <aside className={css.panel} aria-label={w('hood.map.places')}>
+          <div className={css.deskCard} data-open={!!spot} aria-live="polite">{card}</div>
           <h2 className={css.panelH}>{w('hood.map.places')}</h2>
           <ul className={css.list}>
             {spots.filter(p => p.kind === 'place').map(p => <li key={p.id}><button type="button" className={css.row} aria-pressed={sel === p.id} data-way={!!p.place && waypoint === p.place} onClick={() => focus(p.id)}>
-              <span className={css.rowPin} style={sel === p.id ? {background: accent} : undefined}>{w(`hood.pin.${p.id}`)}</span>
-              <span className={css.rowName}>{w(p.key)}{p.job && <i className={css.rowJob} style={{background: accent}}>{w('hood.map.job')}</i>}{p.keeps.length > 0 && <i className={css.rowKeep}>{p.keeps.length === 1 ? w('hood.map.keeps.one') : w('hood.map.keeps.n', {n: String(p.keeps.length)})}</i>}</span>
+              <span className={css.rowPin} style={sel === p.id ? {background: mark} : undefined}>{w(`hood.pin.${p.id}`)}</span>
+              <span className={css.rowName}>{w(p.key)}{p.job && <i className={css.rowJob} style={{background: mark}}>{w('hood.map.job')}</i>}{p.keeps.length > 0 && <i className={css.rowKeep}>{p.keeps.length === 1 ? w('hood.map.keeps.one') : w('hood.map.keeps.n', {n: String(p.keeps.length)})}</i>}</span>
               <span className={css.rowDist}>{w('hood.map.scale', {m: String(Math.round(Math.hypot(p.x - run.sim.x, p.z - run.sim.z)))})}</span>
             </button></li>)}
           </ul>
@@ -262,12 +267,11 @@ export function MapScreen({w, run, waypoint, wayLabel, onWaypoint, onClose, onTa
           <ul className={css.list}>{spots.filter(p => p.kind === 'landmark').map(p => <li key={p.id}><button type="button" className={css.row} aria-pressed={sel === p.id} onClick={() => focus(p.id)}><span className={css.rowPin}>·</span><span className={css.rowName}>{w(p.key)}</span><span className={css.rowDist}>{w('hood.map.scale', {m: String(Math.round(Math.hypot(p.x - run.sim.x, p.z - run.sim.z)))})}</span></button></li>)}</ul>
           <div className={css.key}>
             <h2 className={css.panelH}>{w('hood.map.key')}</h2>
-            <p><i className={css.keyMe} style={{background: accent}} />{w('hood.map.key.you')}</p>
-            <p><i className={css.keyGiver} style={{background: accent}} />{w('hood.map.key.giver')}</p>
+            <p><i className={css.keyMe} style={{background: mark}} />{w('hood.map.key.you')}</p>
+            <p><i className={css.keyGiver} style={{background: mark}} />{w('hood.map.key.giver')}</p>
             <p><i className={css.keyKeep} />{w('hood.map.key.keep')}{totalKeeps ? ` · ${totalKeeps}` : ''}</p>
-            <p><i className={css.keyRoute} style={{borderColor: accent}} />{w('hood.map.key.route')}</p>
+            <p><i className={css.keyRoute} style={{borderColor: mark}} />{w('hood.map.key.route')}</p>
           </div>
-          <div className={css.deskCard} data-open={!!spot} aria-live="polite">{card}</div>
         </aside>
       ) : (
         <div className={css.sheet} data-open={!!spot} aria-live="polite">{card}</div>

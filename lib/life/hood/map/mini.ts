@@ -32,6 +32,8 @@ export type MiniMarks = {year: number | null; accent: string; heading: number
 
 export function drawAtlasMini(ctx: CanvasRenderingContext2D, size: number, level: Level, at: {x: number; z: number}, m: MiniMarks): void {
   const P = palette(ctx.canvas), A = atlasOf(level, m.year)
+  // a light accent (cream) vanishes on the paper: him and the next mission's giver take the signboards' navy
+  const hx6 = /^#?([0-9a-f]{6})$/i.exec(m.accent.trim()), lum = hx6 ? (n => (0.2126 * (n >> 16) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255)(parseInt(hx6[1]!, 16)) : 0, mark = lum > 0.62 ? P.sign : m.accent
   const dpr = ctx.canvas.width / size, k = size / MINI_SPAN, me = project(at.x, at.z)
   const X = (x: number, z: number, h = 0) => { const p = project(x, z, h); return [size / 2 + (p.x - me.x) * k, size / 2 + (p.y - me.y) * k + size * 0.08] as const }
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, size, size)
@@ -60,15 +62,15 @@ export function drawAtlasMini(ctx: CanvasRenderingContext2D, size: number, level
   // the places, as small signposts
   const rMax = size / 2 - 8
   for (const p of m.places ?? []) { const [x, y] = X(p.x, p.z); if (Math.hypot(x - size / 2, y - size / 2) > rMax) continue
-    ctx.fillStyle = P.ink; ctx.fillRect(x - 0.6, y - 7, 1.2, 7); ctx.fillStyle = p.job ? m.accent : P.sign; ctx.strokeStyle = P.ink; ctx.lineWidth = 1; ctx.beginPath(); ctx.rect(x - 4, y - 11, 8, 5); ctx.fill(); ctx.stroke() }
+    ctx.fillStyle = P.ink; ctx.fillRect(x - 0.6, y - 7, 1.2, 7); ctx.fillStyle = p.job ? mark : P.sign; ctx.strokeStyle = P.ink; ctx.lineWidth = 1; ctx.beginPath(); ctx.rect(x - 4, y - 11, 8, 5); ctx.fill(); ctx.stroke() }
   // who has a job for him: a bubble; the next mission's giver stays on the rim when off the window
   for (const g of m.givers ?? []) { let [x, y] = X(g.x, g.z, 2.2); const dx = x - size / 2, dy = y - size / 2, d = Math.hypot(dx, dy)
     if (d > rMax) { if (!g.main) continue; x = size / 2 + dx / d * rMax; y = size / 2 + dy / d * rMax }
-    ctx.beginPath(); ctx.arc(x, y, g.main ? 5 : 3.6, 0, Math.PI * 2); ctx.fillStyle = g.main ? m.accent : P.paper; ctx.fill(); ctx.lineWidth = 1.4; ctx.strokeStyle = P.ink; ctx.stroke() }
+    ctx.beginPath(); ctx.arc(x, y, g.main ? 5 : 3.6, 0, Math.PI * 2); ctx.fillStyle = g.main ? mark : P.paper; ctx.fill(); ctx.lineWidth = 1.4; ctx.strokeStyle = P.ink; ctx.stroke() }
   // him: a disc and the way he faces
   const [hx, hy] = X(at.x, at.z), a = Math.atan2(Math.sin(m.heading), -Math.cos(m.heading) * 0.82)
-  ctx.save(); ctx.translate(hx, hy); ctx.rotate(a); ctx.beginPath(); ctx.moveTo(0, -11); ctx.lineTo(5.5, -3); ctx.lineTo(-5.5, -3); ctx.closePath(); ctx.fillStyle = m.accent; ctx.fill(); ctx.lineWidth = 1.2; ctx.strokeStyle = P.ink; ctx.stroke(); ctx.restore()
-  ctx.beginPath(); ctx.arc(hx, hy, 5, 0, Math.PI * 2); ctx.fillStyle = P.paper; ctx.fill(); ctx.lineWidth = 2.4; ctx.strokeStyle = m.accent; ctx.stroke()
+  ctx.save(); ctx.translate(hx, hy); ctx.rotate(a); ctx.beginPath(); ctx.moveTo(0, -11); ctx.lineTo(5.5, -3); ctx.lineTo(-5.5, -3); ctx.closePath(); ctx.fillStyle = mark; ctx.fill(); ctx.lineWidth = 1.2; ctx.strokeStyle = P.ink; ctx.stroke(); ctx.restore()
+  ctx.beginPath(); ctx.arc(hx, hy, 5, 0, Math.PI * 2); ctx.fillStyle = P.paper; ctx.fill(); ctx.lineWidth = 2.4; ctx.strokeStyle = mark; ctx.stroke()
   ctx.restore()
   // the rim: an inked ring
   ctx.beginPath(); ctx.arc(size / 2, size / 2, size / 2 - 1.5, 0, Math.PI * 2); ctx.lineWidth = 2.5; ctx.strokeStyle = P.ink; ctx.stroke()
