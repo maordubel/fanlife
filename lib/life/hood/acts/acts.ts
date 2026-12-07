@@ -13,6 +13,7 @@
 import type {ActId} from '../story/script/types'
 import {extraDef, isExtra, type ExtraState} from './registry'
 import './chapters2'
+import './paths'
 import './cards'
 import type {CardCue} from './cards'
 

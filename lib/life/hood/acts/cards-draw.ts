@@ -6,7 +6,7 @@
  */
 import type {Pt} from './acts'
 import type {Ink} from './registry'
-import {DIAL, EXPO, JOURNEY, KIT, MIC, SCARF, SEATS, STASH, STK, TILE, besideEachOther, boardShows, gapX, holeAt, phoneBuzz, pileX, placeX, sightOpen, standable, waiting, type CardActState} from './cards'
+import {DIAL, KIT, SCARF, STK, TILE, holeAt, pileX, type CardActState} from './cards'
 
 export function drawCard(g: CanvasRenderingContext2D, W: number, H: number, st: {act: string}, ink: Ink, now: number): void {
   const s = st as CardActState
@@ -63,22 +63,6 @@ export function drawCard(g: CanvasRenderingContext2D, W: number, H: number, st: 
       for (let i = 0; i < TILE.flicks; i++) dot({x: 0.06 + i * 0.05, y: 0.95}, 6, i < s.flicks ? ink.accent : ink.line)
       break
     }
-    case 'ticket-desk': {
-      if (s.v === 'window') {
-        const cw = (SEATS.x1 - SEATS.x0) / SEATS.cols, rh = (SEATS.y1 - SEATS.y0) / SEATS.rows
-        s.taken.forEach((t, i) => {
-          const r = Math.floor(i / SEATS.cols), c = i % SEATS.cols, picked = s.picks.includes(i)
-          box(SEATS.x0 + c * cw + 0.008, SEATS.y0 + r * rh + 0.01, cw - 0.016, rh - 0.02, picked ? ink.accent : t ? ink.b3 : ink.cream)
-        })
-        if (s.picks.length === 2 && besideEachOther(s.picks[0]!, s.picks[1]!)) glow({x: 0.5, y: 0.85}, 30, ink.accent)
-      } else {
-        for (const sp of STASH) ring(sp.p, 26, ink.line)
-        g.save(); g.translate(X(s.ticket.x), Y(s.ticket.y)); g.fillStyle = s.torn ? ink.dim : ink.cream; g.fillRect(-36, -18, 72, 36)
-        // the perforation: it reddens to the accent as the strain rises (the visual twin of the paper's sound)
-        g.strokeStyle = s.strain > 0.5 ? ink.accent : ink.line; g.setLineDash([4, 4]); g.beginPath(); g.moveTo(18, -18); g.lineTo(18, 18); g.stroke(); g.setLineDash([]); g.restore()
-      }
-      break
-    }
     case 'lost-scarf': {
       box(0.1, 0.1, 0.8, 0.7, ink.b2)
       ring(SCARF.c, 70, ink.line, 2)
@@ -86,50 +70,6 @@ export function drawCard(g: CanvasRenderingContext2D, W: number, H: number, st: 
       g.strokeStyle = ink.accent; g.lineWidth = 10; g.beginPath(); g.arc(X(SCARF.c.x), Y(SCARF.c.y), 70, -Math.PI / 2, -Math.PI / 2 + sweep); g.stroke()
       dot(SCARF.c, 16, ink.cream)
       if (s.phase === 'kid') { const left = 1 - s.kidT / SCARF.kidS; box(0.1, 0.86, 0.8 * Math.max(0, left), 0.04, ink.dim) }
-      break
-    }
-    case 'who-was-there': {
-      box(0.05, 0.08, 0.9, 0.72, ink.b2)
-      g.strokeStyle = ink.line; g.setLineDash([6, 6]); g.lineWidth = 2; g.beginPath(); s.pieces.forEach((k, i) => (i ? g.lineTo(X(k.mark.x), Y(k.mark.y)) : g.moveTo(X(k.mark.x), Y(k.mark.y)))); g.stroke(); g.setLineDash([])
-      for (const k of s.pieces) { ring(k.mark, 18, ink.line, 2); dot(k.p, 14, k.set ? ink.accent : ink.cream) }
-      if (s.phase === 'argue' && s.nudged !== null) glow(s.pieces[s.nudged]!.p, 26, ink.dim)
-      break
-    }
-    case 'four-journeys': {
-      if (s.v === 'crowd') {
-        box(0, 0, 1, JOURNEY.top, ink.b3)
-        for (const r of s.rows) { box(0, r.y - JOURNEY.band, 1, JOURNEY.band * 2, ink.dim); const gx = gapX(r, s.t); box(gx - JOURNEY.gapW / 2, r.y - JOURNEY.band, JOURNEY.gapW, JOURNEY.band * 2, ink.bg) }
-        dot(s.me, 12, ink.accent)
-        box(0.05, 0.96, 0.9 * Math.max(0, 1 - s.t / JOURNEY.busS), 0.02, ink.cream)
-      } else {
-        box(0, 0.5, 1, 0.2, ink.b2)
-        dot({x: s.dad, y: 0.6}, 16, ink.cream); dot(s.me, 12, ink.accent)
-        g.globalAlpha = 0.25; box(s.dad - 0.08, 0.5, 0.15, 0.2, ink.accent); g.globalAlpha = 1
-      }
-      break
-    }
-    case 'one-exposure': {
-      if (s.v === 'eye') {
-        box(0, 0, 1, 0.5, ink.b3)
-        // the heads in front: the lower his eye, the more of the frame they fill
-        const top = 0.15 + (1 - s.h) * 0.55
-        for (const k of s.heads) { box(k.x - k.w / 2, top, k.w, 1 - top, ink.b2); dot({x: k.x, y: top}, X(k.w) * 0.35, ink.b2) }
-        if (sightOpen(s)) glow({x: s.x, y: 0.3}, 40, ink.accent)
-        g.strokeStyle = ink.cream; g.lineWidth = 2; g.beginPath(); g.moveTo(X(s.x), 0); g.lineTo(X(s.x), H); g.stroke()
-        if (s.x >= EXPO.railX) box(EXPO.railX, 0, 1 - EXPO.railX, 1, ink.dim)
-      } else {
-        g.save(); g.translate(X(0.5), Y(0.45)); g.rotate(s.angle); g.strokeStyle = s.straight ? ink.accent : ink.cream; g.lineWidth = 8; g.strokeRect(-X(0.2), -Y(0.28), X(0.4), Y(0.56)); g.fillStyle = ink.b2; g.fillRect(-X(0.18), -Y(0.26), X(0.36), Y(0.52)); g.restore()
-        dot({x: 0.5, y: 0.12}, 4, ink.dim)
-      }
-      break
-    }
-    case 'print-room': {
-      box(0.1, 0.05, 0.8, 0.35, ink.b3)
-      if (s.phase !== 'hold') text(String(s.board[boardShows(s)]), {x: 0.5, y: 0.22}, 0.2, s.phase === 'call' && boardShows(s) === s.mine ? ink.accent : ink.cream)
-      text(String(s.board[s.mine]), {x: 0.9, y: 0.92}, 0.06, ink.dim)
-      dot(s.mic, 22, ink.cream); ring(s.mic, X(MIC.r), ink.line, 2)
-      if (s.finger) dot(s.finger, 8, ink.accent)
-      if (s.phase !== 'hold') box(0.1, 0.45, 0.8 * Math.max(0, 1 - s.callT / MIC.liveS), 0.02, ink.accent)
       break
     }
     case 'programme-hunt': {
@@ -140,31 +80,6 @@ export function drawCard(g: CanvasRenderingContext2D, W: number, H: number, st: 
         g.save(); g.beginPath(); g.arc(X(s.loupe.x), Y(s.loupe.y), 44, 0, Math.PI * 2); g.clip(); box(0.05, 0.05, 0.9, 0.6, ink.b3)
         dot(target, 6, ink.accent); g.restore()
         ring(s.loupe, 44, ink.cream, 4)
-      }
-      break
-    }
-    case 'four-sightlines': {
-      box(0, 0, 1, 0.35, ink.b3)
-      dot({x: 0.82, y: 0.18}, 8, ink.cream)
-      for (let i = 0; i < 8; i++) {
-        const x = placeX(i)
-        box(x - 0.04, 0.6, 0.08, 0.06, ink.b2)
-        if (!standable(s, i) && i !== s.barry && i !== s.barry + 1) box(x - 0.035, 0.38, 0.07, 0.2, ink.dim)
-      }
-      dot({x: placeX(s.barry), y: 0.55}, 14, ink.cream); dot({x: placeX(s.barry + 1), y: 0.55}, 14, ink.dim)
-      dot({x: s.x, y: 0.55}, 12, ink.accent)
-      if (s.hold > 0) glow({x: s.x, y: 0.2}, 30, ink.accent)
-      break
-    }
-    case 'late-shift': {
-      if (s.phase === 'shift') {
-        box(0.05, 0.6, 0.7, 0.3, ink.b3)
-        const w = waiting(s)
-        s.customers.forEach((c, i) => { if (s.t >= c.at && !c.served && !c.gone) dot({x: 0.15 + i * 0.1, y: 0.45}, 16, c === w ? ink.cream : ink.dim) })
-        box(0.8, 0.05, 0.15, 0.22, phoneBuzz(s) ? ink.accent : ink.b2)
-      } else {
-        const beat = Math.floor((s.encoreT % 2) / 0.5)
-        for (let i = 0; i < 4; i++) dot({x: 0.2 + i * 0.2, y: 0.5}, i === beat ? 26 : 14, i === 3 ? ink.accent : ink.cream)
       }
       break
     }

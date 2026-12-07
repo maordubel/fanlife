@@ -8,7 +8,8 @@ import {describe, expect, it} from 'vitest'
 import {ACTS} from '@/lib/life/hood/story/script'
 import {actDone, actEffects, actInput, actMeter, actResult, actStep, actTap, actWords, newAct, type ActState, type Pt} from '@/lib/life/hood/acts/acts'
 import {CARD_ACTS, CARD_VARIANTS} from '@/lib/life/hood/acts/card-ids'
-import {CARD_PHASES, DIAL, EXPO, KIT, MIC, SCARF, SEATS, SHIFT, STASH, TILE, besideEachOther, flickFor, gaps, holeAt, needTurn, pileX, placeX, seatAt, waiting} from '@/lib/life/hood/acts/cards'
+import {CARD_PHASES, DIAL, KIT, SCARF, TILE, flickFor, holeAt, needTurn, pileX} from '@/lib/life/hood/acts/cards'
+import {PATH_ACTS} from '@/lib/life/hood/story/script/cards'
 import {extraDef} from '@/lib/life/hood/acts/registry'
 import {STORY_WORDS} from '@/lib/life/hood/story/words'
 import {SFX} from '@/lib/life/hood/sfx'
@@ -22,7 +23,7 @@ describe('the cards’ acts: shared rules', () => {
   it('are acts of the one registry, each with its variants, and never a second copy of a chapter’s act', () => {
     for (const id of CARD_ACTS) { expect(ACTS).toContain(id); expect(CARD_VARIANTS[id].length).toBeGreaterThan(0); expect(extraDef(id), id).not.toBeNull() }
     expect(new Set(ACTS).size).toBe(ACTS.length)
-    for (const shared of ['banner-crew', 'penalty-wall']) expect(CARD_ACTS as readonly string[]).not.toContain(shared)
+    for (const shared of ['banner-crew', 'penalty-wall', ...PATH_ACTS]) expect(CARD_ACTS as readonly string[]).not.toContain(shared)
   })
 
   for (const id of CARD_ACTS) for (const v of CARD_VARIANTS[id]) it(`${id}/${v}: the tap way finishes it inside a minute, with flags the story reads`, () => {
@@ -44,6 +45,7 @@ describe('the cards’ acts: shared rules', () => {
   it('the same seed, the same act (no dice); another seed, another table', () => {
     for (const id of CARD_ACTS) for (const v of CARD_VARIANTS[id]) expect(JSON.stringify(newAct(id, {seed: 11, v}))).toBe(JSON.stringify(newAct(id, {seed: 11, v})))
     expect(JSON.stringify(newAct('kit-detective', {seed: 1}))).not.toBe(JSON.stringify(newAct('kit-detective', {seed: 2})))
+    expect(JSON.stringify(newAct('kit-detective', {seed: 1, v: 'wages'}))).not.toBe(JSON.stringify(newAct('kit-detective', {seed: 1})))
   })
 
   it('every word an act shows exists, every sound is a named sound, and the scene writes no colour of its own', () => {
@@ -111,21 +113,6 @@ describe('the cards’ acts: the real verbs', () => {
     expect(h.bent).toBe(TILE.flicks); expect(actResult(h).flags['script:F08:flick']).toBe('bent')
   })
 
-  it('ticket desk: two seats side by side at the window; the stub carried slowly stays whole, rushed it tears', () => {
-    const s = newAct('ticket-desk', {seed: 6, v: 'window'}) as Of<'ticket-desk'>
-    const a = s.taken.findIndex((t, i) => !t && i % SEATS.cols < SEATS.cols - 1 && !s.taken[i + 1])
-    const cw = (SEATS.x1 - SEATS.x0) / SEATS.cols, rh = (SEATS.y1 - SEATS.y0) / SEATS.rows, at = (i: number) => ({x: SEATS.x0 + (i % SEATS.cols + 0.5) * cw, y: SEATS.y0 + (Math.floor(i / SEATS.cols) + 0.5) * rh})
-    expect(seatAt(at(a))).toBe(a)
-    tapAt(s, at(a)); tapAt(s, at(a + 1))
-    expect(s.done).toBe(true); expect(besideEachOther(s.picks[0]!, s.picks[1]!)).toBe(true); expect(actResult(s).flags['script:F30:seats']).toBe('beside')
-    const slow = newAct('ticket-desk', {seed: 6, v: 'stash'}) as Of<'ticket-desk'>
-    drag(slow, {...slow.ticket}, STASH[1].p, 3000, 0, 30)
-    expect(actResult(slow)).toMatchObject({grade: 'clean', flags: {'script:F01:stash': 'drawer', 'script:F01:stub': 'whole'}})
-    const fast = newAct('ticket-desk', {seed: 6, v: 'stash'}) as Of<'ticket-desk'>
-    drag(fast, {...fast.ticket}, {x: 0.95, y: 0.05}, 200, 0, 10); drag(fast, {x: 0.95, y: 0.05}, STASH[0].p, 200, 300, 10)
-    expect(fast.torn).toBe(true); expect(actResult(fast).flags['script:F01:stub']).toBe('torn')
-  })
-
   it('lost scarf: a loop round the knot and a pull down ties it; through the middle tangles; the boy waits only so long', () => {
     const s = newAct('lost-scarf', {seed: 0}) as Of<'lost-scarf'>
     const loop = () => { const r = 0.15; actInput(s, {k: 'down', p: {x: SCARF.c.x + r, y: SCARF.c.y}, t: 0}); for (let i = 1; i <= 24; i++) { const a = i / 24 * Math.PI * 2; actInput(s, {k: 'move', p: {x: SCARF.c.x + Math.cos(a) * r, y: SCARF.c.y + Math.sin(a) * r}, t: i * 20}) } actInput(s, {k: 'move', p: {x: SCARF.c.x, y: SCARF.c.y + 0.3}, t: 600}); return actInput(s, {k: 'up', p: {x: SCARF.c.x, y: SCARF.c.y + 0.3}, t: 620}) }
@@ -138,57 +125,6 @@ describe('the cards’ acts: the real verbs', () => {
     run(t, SCARF.kidS + 1); expect(t.kid).toBe('left')
   })
 
-  it('who was there: pieces to their marks, then one moved: put back is mine, let be is his', () => {
-    for (const keep of [true, false]) {
-      const s = newAct('who-was-there', {seed: 2, v: 'cafe'}) as Of<'who-was-there'>
-      for (const k of s.pieces) drag(s, {...k.p}, {...k.mark})
-      expect(s.phase).toBe('argue')
-      const n = s.pieces[s.nudged!]!
-      if (keep) drag(s, {...n.p}, {...n.mark}); else run(s, 5)
-      expect(actResult(s).flags['script:F16:version']).toBe(keep ? 'mine' : 'his')
-    }
-  })
-
-  it('four journeys: walking into a row of people is a bump; at Dad’s pace beside him is with, running ahead is rushed', () => {
-    const c = newAct('four-journeys', {seed: 3, v: 'crowd'}) as Of<'four-journeys'>
-    const row = c.rows[c.rows.length - 1]!, blocked = (row.gap0 + 0.5) % 1
-    c.me = {x: blocked, y: row.y + 0.08}; actInput(c, {k: 'down', p: {x: blocked, y: row.y - 0.1}, t: 0}); run(c, 0.5)
-    expect(c.bumps).toBeGreaterThan(0)
-    const p = newAct('four-journeys', {seed: 3, v: 'pace'}) as Of<'four-journeys'>
-    run(p, 40, () => actInput(p, {k: 'move', p: {x: p.dad + 0.01, y: 0.6}, t: 0}))
-    expect(actResult(p)).toMatchObject({grade: 'clean', flags: {'script:F27:pace': 'with'}})
-    const r = newAct('four-journeys', {seed: 3, v: 'pace'}) as Of<'four-journeys'>
-    run(r, 40, () => actInput(r, {k: 'move', p: {x: 0.99, y: 0.6}, t: 0}))
-    expect(actResult(r).flags['script:F27:pace']).toBe('rushed')
-  })
-
-  it('one exposure: down to the child’s eye in a gap opens the pitch; the portrait straightened is written, pulled down is packed', () => {
-    const e = newAct('one-exposure', {seed: 8, v: 'eye'}) as Of<'one-exposure'>
-    const g = gaps(e)[0]!
-    drag(e, {x: 0.5, y: 0.2}, {x: 0.5 + (g - e.x), y: 0.2 + (e.h - 0.15) / 1.2}, 300, 0, 4); run(e, 2)
-    expect(actResult(e).flags['script:F28:sight']).toBe('child')
-    const tall = newAct('one-exposure', {seed: 8, v: 'eye'}) as Of<'one-exposure'>
-    tall.x = g; run(tall, 3); expect(tall.done).toBe(false)
-    const p = newAct('one-exposure', {seed: 8, v: 'portrait'}) as Of<'one-exposure'>
-    drag(p, {x: 0.5, y: 0.5}, {x: 0.5 - p.angle / 1.5, y: 0.5}, 300, 0, 1); expect(p.straight).toBe(true)
-    drag(p, {x: 0.5, y: 0.6}, {x: 0.5, y: 0.3}); expect(actResult(p).flags).toMatchObject({'script:F12:portrait': 'written', 'script:F12:straight': true})
-    const q = newAct('one-exposure', {seed: 8, v: 'portrait'}) as Of<'one-exposure'>
-    drag(q, {x: 0.5, y: 0.3}, {x: 0.5, y: 0.7}); expect(actResult(q).flags['script:F12:portrait']).toBe('packed')
-    expect(EXPO.childH).toBeLessThan(0.5)
-  })
-
-  it('print room: the finger kept on the moving mic, his number off the board, handed back: clean', () => {
-    const s = newAct('print-room', {seed: 5}) as Of<'print-room'>
-    run(s, 10, () => actInput(s, {k: 'move', p: {...s.mic}, t: 0}))
-    expect(s.phase).toBe('call')
-    run(s, 8, () => { if (s.phase === 'call' && s.board[Math.floor(s.callT / MIC.showS) % s.board.length] === s.board[s.mine]) tapAt(s, {x: 0.5, y: 0.2}) })
-    expect(s.phase).toBe('back'); expect(s.wrong).toBe(0)
-    drag(s, {x: 0.5, y: 0.4}, {x: 0.5, y: 0.7})
-    expect(actResult(s)).toMatchObject({grade: 'clean', flags: {'script:F17:air': 'clean'}})
-    const f = newAct('print-room', {seed: 5}) as Of<'print-room'>
-    run(f, 60); expect(actResult(f).flags['script:F17:air']).toBe('freeze')
-  })
-
   it('programme hunt: the loupe rested on the seam, the wrong kit is a second look, the knot is found', () => {
     const s = newAct('programme-hunt', {seed: 4}) as Of<'programme-hunt'>
     actInput(s, {k: 'down', p: {...s.spot}, t: 0}); run(s, 1)
@@ -197,27 +133,6 @@ describe('the cards’ acts: the real verbs', () => {
     tapAt(s, {x: s.correct ? 0.8 : 0.2, y: 0.8}); expect(s.phase).toBe('knot')
     actInput(s, {k: 'move', p: {...s.knot}, t: 0}); run(s, 1)
     expect(actResult(s).flags).toMatchObject({'script:F19:seam': 'second-look', 'script:F20:knot': 'found'})
-  })
-
-  it('four sightlines: resting beside him is beside; the far clear place is alone; his taken step never settles', () => {
-    for (const [to, want] of [['beside', 'beside'], ['far', 'alone']] as const) {
-      const s = newAct('four-sightlines', {seed: 2}) as Of<'four-sightlines'>
-      const i = to === 'beside' ? s.barry - 1 : s.clear[1]!
-      tapAt(s, {x: placeX(i), y: 0.5}); run(s, 2)
-      expect(actResult(s).flags['script:F23:step']).toBe(want)
-    }
-    const n = newAct('four-sightlines', {seed: 2}) as Of<'four-sightlines'>
-    run(n, 5); expect(n.done).toBe(false)
-  })
-
-  it('late shift: the till served while the phone buzzes is covered; picking up the phone loses a customer', () => {
-    const s = newAct('late-shift', {seed: 1}) as Of<'late-shift'>
-    run(s, 50, () => { if (s.phase === 'shift' && waiting(s)) tapAt(s, {x: 0.3, y: 0.7}) })
-    expect(s.customers.every(c => c.served)).toBe(true); expect(actResult(s).flags['script:F25:shift']).toBe('covered')
-    const p = newAct('late-shift', {seed: 1}) as Of<'late-shift'>
-    run(p, 3); tapAt(p, {x: 0.9, y: 0.1})
-    expect(p.checked).toBe(true); expect(p.customers.some(c => c.gone)).toBe(true)
-    expect(SHIFT.wait).toBeGreaterThan(3)
   })
 
   it('phone call: each hole turned round to the stop dials its digit; the right number early is early', () => {

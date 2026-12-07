@@ -19,7 +19,13 @@ import type {ActId, Chapter} from './types'
 import {get, go, lean, owner, promise, sf, talk} from './types'
 
 /** a card: a chapter's shape, plus the chapter it is the free-roam form of, the life it waits for, and its acts' variants */
-export type Card = Omit<Chapter, 'after'> & {
+/** the acts the paths own (`acts/paths.ts`, registered by id): a card opens them as they are, never a copy */
+export const PATH_ACTS = ['ticket-desk', 'who-was-there', 'four-journeys', 'one-exposure', 'print-room', 'four-sightlines', 'late-shift'] as const
+export type CardAct = ActId | typeof PATH_ACTS[number]
+
+export type Card = Omit<Chapter, 'after' | 'acts'> & {
+  /** the say keys of its steps that open a real act, and which (one of ours, or one of the paths') */
+  acts: Readonly<Record<string, CardAct>>
   /** the card's code on the checklist (M01–M24) */
   code: string
   /** the shared chapter this card is the open-world form of (OPEN–F12: offered once it is lived) */
@@ -93,7 +99,7 @@ export const CARDS: readonly Card[] = [
     turn: [{id: 'invite', fx: [sf('F01', 'witness', 'dad'), {bond: 'dad', n: 1}]}, {id: 'alone', fx: [sf('F01', 'witness', 'nobody')]}, {id: 'tell-mum', fx: [sf('F01', 'witness', 'mum'), lean('family')]}],
     close: null, converge: talk('dad', s('m05-gold', 'end')),
     aftermath: [{keep: 'first-stub'}],
-    acts: {[s('m05-gold', 'stash')]: 'ticket-desk', [s('m05-gold', 'ask')]: 'ticket-desk'}, vary: {'ticket-desk': 'stash'}},
+    acts: {[s('m05-gold', 'stash')]: 'ticket-desk', [s('m05-gold', 'ask')]: 'ticket-desk'}},
   /* M06 · F02 — the double knot before kick-off, and the boy on the stairs who cannot make the loop stay */
   {id: 'm06-double-knot', code: 'M06', scenes: ['M06', 'F02-S1'], of: 'f02-colour', age: 7, giver: ['mate', 'mate'], place: 'home', day: 'any', mood: 'fast', verbs: ['lost-scarf'], fail: 'none',
     ways: [
@@ -115,7 +121,7 @@ export const CARDS: readonly Card[] = [
     turn: [{id: 'his-line', fx: [sf('F05', 'line', 'dad'), {bond: 'dad', n: 1}]}, {id: 'my-line', fx: [sf('F05', 'line', 'mine')]}, {id: 'both', fx: [sf('F05', 'line', 'both'), {bond: 'dad', n: 1}]}],
     close: null, converge: talk('dad', s('m07-chalk', 'end')),
     aftermath: [{keep: 'goal-sketch'}],
-    acts: {[s('m07-chalk', 'table')]: 'who-was-there'}, vary: {'who-was-there': 'breakfast'}},
+    acts: {[s('m07-chalk', 'table')]: 'who-was-there'}},
   /* M08 · F07 — trials at the dust pitch: beat your friend to it, or sing from behind the fence */
   {id: 'm08-dust-pitch', code: 'M08', scenes: ['M08', 'F07'], of: 'f07-holder', age: 11, giver: ['mate', 'mate'], place: 'pitch', day: 'any', mood: 'slow', verbs: ['first-touch', 'terrace-echo'], fail: 'none',
     ways: [
@@ -148,7 +154,7 @@ export const CARDS: readonly Card[] = [
     turn: [{id: 'board', fx: [sf('F10', 'rival-bus'), lean('away')]}, {id: 'refuse', fx: [sf('F10', 'loyal'), {rep: 1}]}, {id: 'fare', fx: [sf('F11', 'fare-covered'), {money: -2}]}],
     close: null, converge: talk('mate', s('m10-rival-bus', 'end')),
     aftermath: [sf('F11', 'cab')],
-    acts: {[s('m10-rival-bus', 'crowd')]: 'four-journeys'}, vary: {'four-journeys': 'crowd'}},
+    acts: {[s('m10-rival-bus', 'crowd')]: 'four-journeys'}},
   /* M11 · F12 — the portrait after the defeat: straighten it and write on the back, or take it down */
   {id: 'm11-wall', code: 'M11', scenes: ['M11', 'F12-S2'], of: 'f12-face', age: 20, giver: ['mate', 'mate'], place: 'home', day: 'any', mood: 'slow', verbs: ['one-exposure'], fail: 'none',
     ways: [
@@ -159,7 +165,7 @@ export const CARDS: readonly Card[] = [
     turn: [{id: 'his-side', fx: [sf('F12', 'side', 'mate'), {bond: 'mate', n: 1}]}, {id: 'the-goal', fx: [sf('F12', 'side', 'dad'), {bond: 'dad', n: 1}]}, {id: 'sorry', fx: [sf('F12', 'side', 'apology'), sf('F12', 'class-return')]}],
     close: null, converge: talk('mate', s('m11-wall', 'end')),
     aftermath: [sf('F14', 'back-note')],
-    acts: {[s('m11-wall', 'frame')]: 'one-exposure', [s('m11-wall', 'dad')]: 'one-exposure'}, vary: {'one-exposure': 'portrait'}},
+    acts: {[s('m11-wall', 'frame')]: 'one-exposure', [s('m11-wall', 'dad')]: 'one-exposure'}},
   /* M12 · F13 — the first wage, in three envelopes: what he owes, the shirt, his pocket */
   {id: 'm12-paycheck', code: 'M12', scenes: ['M12', 'F13'], of: null, needs: {has: GROWN}, age: 21, giver: ['kiosk', 'kiosk'], place: 'kiosk', day: 'any', mood: 'slow', verbs: ['kit-detective', 'late-shift'], fail: 'soft',
     ways: [
@@ -206,7 +212,7 @@ export const CARDS: readonly Card[] = [
     turn: [{id: 'toast', fx: [sf('F16', 'host'), {bond: 'neighbour', n: 2}, lean('away')]}, {id: 'sign', fx: [sf('F16', 'napkin-signed'), {bond: 'neighbour', n: 1}]}, {id: 'go', fx: [sf('F16', 'left-early')]}],
     close: null, converge: talk('neighbour', s('m15-espresso', 'end')),
     aftermath: [sf('F16', 'espresso')],
-    acts: {[s('m15-espresso', 'cups')]: 'who-was-there'}, vary: {'who-was-there': 'cafe'}},
+    acts: {[s('m15-espresso', 'cups')]: 'who-was-there'}},
   /* M16 · F17 — twenty seconds live: steady mic, the right number, and give it back in time */
   {id: 'm16-twenty-seconds', code: 'M16', scenes: ['M16', 'F17'], of: null, needs: {has: GROWN}, age: 28, giver: ['neighbour', 'neighbour'], place: 'ground', day: 'matchday', mood: 'slow', verbs: ['print-room', 'fanzine-deadline'], fail: 'none',
     ways: [
@@ -253,7 +259,7 @@ export const CARDS: readonly Card[] = [
     turn: [{id: 'to-the-worker', fx: [sf('F22', 'keys', 'worker'), {rep: 1}]}, {id: 'keep-them', fx: [sf('F22', 'keys', 'mine')]}, {id: 'to-the-loud', fx: [sf('F22', 'keys', 'talker')]}],
     close: null, converge: talk('neighbour', s('m19-ghost-hall', 'end')),
     aftermath: [sf('F21', 'hall-found')],
-    acts: {[s('m19-ghost-hall', 'stub')]: 'who-was-there', [s('m19-ghost-hall', 'brooms')]: 'kit-detective'}, vary: {'who-was-there': 'hall', 'kit-detective': 'tasks'}},
+    acts: {[s('m19-ghost-hall', 'stub')]: 'who-was-there', [s('m19-ghost-hall', 'brooms')]: 'kit-detective'}, vary: {'kit-detective': 'tasks'}},
   /* M20 · F23 / F24 — his step taken: a place beside him where the near post still shows; years on, a door and a tub */
   {id: 'm20-barrys-step', code: 'M20', scenes: ['M20', 'F23', 'F24'], of: null, needs: {has: GROWN}, age: 40, giver: ['neighbour', 'neighbour'], place: 'ground', day: 'matchday', mood: 'fast', verbs: ['four-sightlines', 'four-journeys'], fail: 'none',
     ways: [
@@ -287,7 +293,7 @@ export const CARDS: readonly Card[] = [
     turn: [{id: 'bench', fx: [sf('F27', 'rest', 'bench'), {bond: 'dad', n: 1}]}, {id: 'talk', fx: [sf('F27', 'rest', 'talked'), {bond: 'dad', n: 2}]}, {id: 'call', fx: [sf('F27', 'rest', 'called')]}],
     close: null, converge: talk('dad', s('m22-dads-pace', 'end')),
     aftermath: [{keep: 'dads-pace'}],
-    acts: {[s('m22-dads-pace', 'walk')]: 'four-journeys'}, vary: {'four-journeys': 'pace'}},
+    acts: {[s('m22-dads-pace', 'walk')]: 'four-journeys'}},
   /* M23 · F28 / F29 — the child's first match: down to his eye, find the gap; then a thing of yours into his hands */
   {id: 'm23-eye-level', code: 'M23', scenes: ['M23', 'F28', 'F29'], of: null, needs: {has: GROWN}, age: 50, giver: ['mate', 'mate'], place: 'ground', day: 'matchday', mood: 'fast', verbs: ['one-exposure', 'four-sightlines'], fail: 'none',
     ways: [
@@ -299,7 +305,7 @@ export const CARDS: readonly Card[] = [
     close: {who: 'mate', choices: [{id: 'their-story', fx: [sf('F29', 'page', 'theirs'), {bond: 'mate', n: 2}]}, {id: 'my-story', fx: [sf('F29', 'page', 'mine')]}, {id: 'leave-open', fx: [sf('F29', 'page', 'open')]}]},
     converge: talk('mate', s('m23-eye-level', 'end')),
     aftermath: [sf('F29', 'page-open')],
-    acts: {[s('m23-eye-level', 'kneel')]: 'one-exposure'}, vary: {'one-exposure': 'eye'}},
+    acts: {[s('m23-eye-level', 'kneel')]: 'one-exposure'}},
   /* M24 · F30–F32 — two seats side by side, the tunnel at his pace, the nod for the song, the walk back */
   {id: 'm24-two-tickets', code: 'M24', scenes: ['M24', 'F30', 'F31', 'F32'], of: null, needs: {has: GROWN}, age: 58, giver: ['dad', 'dad'], place: 'home', day: 'any', mood: 'fast', verbs: ['ticket-desk', 'four-journeys'], fail: 'none',
     ways: [
@@ -311,7 +317,7 @@ export const CARDS: readonly Card[] = [
     close: {who: 'dad', choices: [{id: 'the-nod', fx: [sf('F32', 'end', 'chant'), {bond: 'dad', n: 2}]}, {id: 'keepsake', fx: [sf('F32', 'end', 'keepsake'), owner('last-keepsake', 'dad')]}, {id: 'walk', fx: [sf('F32', 'end', 'walk'), {bond: 'dad', n: 1}]}]},
     converge: talk('dad', s('m24-two-tickets', 'end')),
     aftermath: [{keep: 'europe-tickets'}],
-    acts: {[s('m24-two-tickets', 'window')]: 'ticket-desk'}, vary: {'ticket-desk': 'window'}},
+    acts: {[s('m24-two-tickets', 'window')]: 'ticket-desk'}},
 ]
 
 const stageAt = (age: number): StageId => (STAGES.find(x => age >= x.ages[0] && age <= x.ages[1]) ?? STAGES[STAGES.length - 1]!).id
@@ -332,8 +338,13 @@ export function cardMission(c: Card): Mission {
 export const CARD_MISSIONS: readonly Mission[] = CARDS.map(cardMission)
 export const cardOf = (id: string): Card | null => CARDS.find(c => c.id === id) ?? null
 /** the variant a card's act plays (`card-ids.ts`), from the mission that opened it (null: the act's default) */
+/** the act a card's step line opens (ours, the chapters' or the paths', by id) */
+const CARD_ACT_BY_SAY: ReadonlyMap<string, CardAct> = new Map(CARDS.flatMap(c => Object.entries(c.acts)))
+export const cardActAfterSay = (say: string | null | undefined): ActId | null => (say ? (CARD_ACT_BY_SAY.get(say) as ActId | undefined) ?? null : null)
 export const actVariant = (missionId: string | null | undefined, act: ActId): string | undefined => (missionId ? (cardOf(missionId)?.vary as Partial<Record<string, string>> | undefined)?.[act] : undefined)
 
+/** the cards that play one of the paths' acts */
+const PATH_CARDS = ['m05-gold', 'm07-chalk', 'm10-rival-bus', 'm11-wall', 'm15-espresso', 'm16-twenty-seconds', 'm20-barrys-step', 'm21-alexs-shift', 'm22-dads-pace', 'm23-eye-level', 'm24-two-tickets'] as const
 /** what a card's act left, said on its aftermath card (`remember.ts → AFTER`) */
 type S = {flags: Record<string, string | number | boolean>}
 const is = (f: string, v: string | number | boolean) => (st: S) => st.flags[f] === v
@@ -341,22 +352,15 @@ export const CARD_AFTER: readonly {mission: string; when: (s: S) => boolean; key
   ...(['true', 'false'] as const).map(v => ({mission: 'm03-rafis-bank', when: is('script:F03:honest', v === 'true'), key: `story.mem.card.honest.${v}`})),
   ...(['straight', 'crooked'] as const).map(v => ({mission: 'm04-last-square', when: is('script:F08:paste', v), key: `story.mem.card.paste.${v}`})),
   ...(['won', 'lost', 'bent'] as const).map(v => ({mission: 'm04-last-square', when: is('script:F08:flick', v), key: `story.mem.card.flick.${v}`})),
-  ...(['pocket', 'drawer', 'envelope'] as const).map(v => ({mission: 'm05-gold', when: is('script:F01:stash', v), key: `story.mem.card.stash.${v}`})),
   ...(['tied', 'left'] as const).map(v => ({mission: 'm06-double-knot', when: is('script:F02:kid', v), key: `story.mem.card.kid.${v}`})),
-  ...(['mine', 'his'] as const).map(v => ({mission: 'm07-chalk', when: is('script:F05:version', v), key: `story.mem.card.version.${v}`})),
   ...(['level', 'crooked'] as const).map(v => ({mission: 'm09-wind', when: is('script:banner:held', v), key: `story.mem.card.banner.${v}`})),
-  ...(['caught', 'missed'] as const).map(v => ({mission: 'm10-rival-bus', when: is('script:F10:bus', v), key: `story.mem.card.bus.${v}`})),
-  ...(['written', 'packed'] as const).map(v => ({mission: 'm11-wall', when: is('script:F12:portrait', v), key: `story.mem.card.portrait.${v}`})),
   ...(['paid', 'owed'] as const).map(v => ({mission: 'm12-paycheck', when: is('script:F13:debt', v), key: `story.mem.card.debt.${v}`})),
   ...(['genuine', 'copy'] as const).map(v => ({mission: 'm13-one-chair', when: is('script:F14:gift', v), key: `story.mem.card.gift.${v}`})),
   ...(['held', 'collapsed'] as const).map(v => ({mission: 'm14-two-jobs', when: is('script:F15:delegation', v), key: `story.mem.card.deputy.${v}`})),
-  ...(['clean', 'late', 'freeze'] as const).map(v => ({mission: 'm16-twenty-seconds', when: is('script:F17:air', v), key: `story.mem.card.air.${v}`})),
   ...(['early', 'late', 'missed'] as const).map(v => ({mission: 'm17-two-circles', when: is('script:F18:call', v), key: `story.mem.card.call.${v}`})),
+  ...(['matched', 'second-look'] as const).map(v => ({mission: 'm18-loupe', when: is('script:F19:seam', v), key: `story.mem.card.seam.${v}`})),
   ...(['worker', 'talker'] as const).map(v => ({mission: 'm19-ghost-hall', when: is('script:F22:key', v), key: `story.mem.card.key.${v}`})),
-  ...(['beside', 'alone'] as const).map(v => ({mission: 'm20-barrys-step', when: is('script:F23:step', v), key: `story.mem.card.step.${v}`})),
-  ...(['covered', 'checked'] as const).map(v => ({mission: 'm21-alexs-shift', when: is('script:F25:shift', v), key: `story.mem.card.shift.${v}`})),
-  ...(['with', 'rushed', 'apart'] as const).map(v => ({mission: 'm22-dads-pace', when: is('script:F27:pace', v), key: `story.mem.card.pace.${v}`})),
   {mission: 'm22-dads-pace', when: st => !!st.flags['script:F27:fare-back'], key: 'story.mem.card.fare-back'},
-  ...(['child', 'rail'] as const).map(v => ({mission: 'm23-eye-level', when: is('script:F28:sight', v), key: `story.mem.card.sight.${v}`})),
-  ...(['beside', 'apart'] as const).map(v => ({mission: 'm24-two-tickets', when: is('script:F30:seats', v), key: `story.mem.card.seats.${v}`})),
+  // a card that plays one of the paths' acts: said by how the act went (its own grade, `act:<mission>`)
+  ...PATH_CARDS.flatMap(m => (['clean', 'part'] as const).map(v => ({mission: m, when: is(`act:${m}`, v), key: `story.mem.card.${m}.${v}`}))),
 ]

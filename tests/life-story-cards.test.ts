@@ -8,6 +8,9 @@
 import {readFileSync} from 'node:fs'
 import {describe, expect, it} from 'vitest'
 import {ACTS, CARDS, CARD_AFTER, CARD_MISSIONS, CHAPTERS, SCRIPT_MISSIONS, actAfterSay, actVariant, cardOf} from '@/lib/life/hood/story/script'
+import {PATH_ACTS} from '@/lib/life/hood/story/script/cards'
+import '@/lib/life/hood/acts/acts'
+import {extraDef} from '@/lib/life/hood/acts/registry'
 import {CARD_WORDS} from '@/lib/life/hood/story/script/words-cards'
 import {STORY_WORDS} from '@/lib/life/hood/story/words'
 import {ARC_WORDS} from '@/lib/life/hood/story/arc-words'
@@ -118,7 +121,7 @@ describe('the 24 playable mission cards', () => {
     for (const c of CARDS) {
       expect(Object.keys(c.acts ?? {}).length, c.id).toBeGreaterThan(0)
       for (const [say, act] of Object.entries(c.acts ?? {})) {
-        expect(ACTS).toContain(act); expect(actAfterSay(say)).toBe(act)
+        expect([...ACTS, ...PATH_ACTS] as string[]).toContain(act); expect(actAfterSay(say)).toBe(act)
         expect(c.ways.some(w => w.steps.some(st => st.do === 'talk' && st.say === say)), say).toBe(true)
         const v = actVariant(c.id, act)
         if (isCardAct(act)) { if (v) expect(CARD_VARIANTS[act]).toContain(v) } else expect(v).toBeUndefined()
@@ -129,6 +132,8 @@ describe('the 24 playable mission cards', () => {
     const named = new Set(CARDS.flatMap(c => Object.values(c.acts ?? {})))
     for (const id of ['radio-dial', 'first-touch', 'terrace-echo', 'kit-detective', 'sticker-triangle', 'tile-flick', 'ticket-desk', 'lost-scarf', 'who-was-there', 'four-journeys', 'one-exposure', 'penalty-wall', 'print-room', 'programme-hunt', 'four-sightlines', 'late-shift', 'banner-crew', 'phone-call']) expect(named.has(id as never), id).toBe(true)
     expect(actVariant(null, 'kit-detective')).toBeUndefined()
+    // the paths' and the chapters' acts the cards open are registered by their owners, once
+    for (const id of [...PATH_ACTS, 'banner-crew', 'penalty-wall']) expect(extraDef(id), id).not.toBeNull()
   })
 
   it('every path converges: seeded random lives through every card always end it, with its reward once', () => {
@@ -181,7 +186,7 @@ describe('the 24 playable mission cards', () => {
     expect(applyEffects({...newLife(), flags: {'act:m14-two-jobs': 'clean'}}, trust).state.flags['script:F15:delegation']).toBe('held')
     expect(applyEffects({...newLife(), flags: {'act:m14-two-jobs': 'part'}}, trust).state.flags['script:F15:delegation']).toBe('collapsed')
     // and what an act left is said on its card's aftermath
-    expect(afterLines({flags: {'script:F01:stash': 'drawer'}, keeps: []}, 'm05-gold')).toContain('story.mem.card.stash.drawer')
+    expect(afterLines({flags: {'act:m05-gold': 'clean'}, keeps: []}, 'm05-gold')).toContain('story.mem.card.m05-gold.clean')
   })
 
   it('the checklist marks every card built, with its mission id', () => {
