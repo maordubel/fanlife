@@ -101,6 +101,7 @@ import {MissedCard} from './MissedCard'
 import {Indicators} from './Indicators'
 import {INDICATOR_MAX, INDICATOR_MS, STAMP_MS, fresh, indicatorsFor, stampFor, type Indicator, type Stamp} from '@/lib/life/hood/story/indicators'
 import {trackOfMission} from '@/lib/life/hood/story/tracks'
+import {localOf} from '@/lib/life/hood/story/script/clubs'
 import {ARRIVAL_FLAG, OPENING_FILM, arrivalDue} from '@/lib/life/hood/arrival'
 import {SprayWall} from './SprayWall'
 import {ActCard} from './ActCard'
@@ -707,7 +708,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       { const st = stampFor(fin.mission.id, {missed: witness ? fail?.kind === 'missed-moment' ? 'missed-moment' : 'soft' : null, skipped: fin.approach === 'skip'}); if (fin.mission.kind !== 'standing') { setStamp(st); window.setTimeout(() => setStamp(x => (x?.id === st.id ? null : x)), STAMP_MS) } }
       // (a new week's stickers are out on the pavements: finishStory puts them back)
       setPlay(fin.play); setJobState(run.job); setObjIx(-1)
-      const night = fin.mission.kind === 'main' || trackOfMission(fin.mission.id) ? nightOf(fin.mission.id) : null
+      const night = fin.mission.kind === 'main' || trackOfMission(fin.mission.id) || localOf(fin.mission.id) ? nightOf(fin.mission.id) : null
       // the night joins the worn shirt's record only when he has lived it (the spoiler gate); the lucky one is spoken of
       { const wr = wardRef.current, ps = {...fin.play.state}, oc = outcomeOf(night?.match)
         // the street carries the mood of a night he has lived, for two days (streetBrain.ts → moodFlag asks the spoiler gate itself)

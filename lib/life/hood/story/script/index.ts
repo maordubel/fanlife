@@ -8,8 +8,12 @@ import type {Challenge} from '../challenge/table'
 import {CHAPTERS} from './chapters'
 import {BIO_MISSIONS} from './bio'
 import type {ActId, Chapter} from './types'
+import {LOCAL_MISSIONS, LOCAL_CHALLENGES, localCloseWho} from './clubs'
+import {SEASON_CHALLENGES} from './season'
 
 export {CHAPTERS} from './chapters'
+export {LOCALS, LOCAL_MISSIONS, localsOf, localOf, localAge, localBorn, bornAfter} from './clubs'
+export {SEASON_ONE, episodeCue} from './season'
 export {BIOS, BIO_MISSIONS, biosOf, leaningsOf, opensOf, bioFlag, leanFlag, bioMissionId, type BioId} from './bio'
 export * from './types'
 
@@ -27,12 +31,12 @@ export function chapterMission(c: Chapter): Mission {
   }
 }
 
-export const SCRIPT_MISSIONS: readonly Mission[] = [...CHAPTERS.map(chapterMission), ...BIO_MISSIONS]
+export const SCRIPT_MISSIONS: readonly Mission[] = [...CHAPTERS.map(chapterMission), ...BIO_MISSIONS, ...LOCAL_MISSIONS]
 /** the ways of the chapters that play as a challenge, by `mission/way` (merged into `challenge/table.ts`) */
-export const SCRIPT_CHALLENGES: Readonly<Record<string, Challenge>> = Object.fromEntries(CHAPTERS.flatMap(c => c.ways.flatMap(w => w.challenge ? [[`${c.id}/${w.id}`, w.challenge]] : [])))
+export const SCRIPT_CHALLENGES: Readonly<Record<string, Challenge>> = {...Object.fromEntries(CHAPTERS.flatMap(c => c.ways.flatMap(w => w.challenge ? [[`${c.id}/${w.id}`, w.challenge]] : []))), ...LOCAL_CHALLENGES, ...SEASON_CHALLENGES}
 const ACT_BY_SAY: ReadonlyMap<string, ActId> = new Map(CHAPTERS.flatMap(c => Object.entries(c.acts ?? {})))
 /** a step's line that, once said, opens a real act (`lib/life/hood/acts`) */
 export const actAfterSay = (say: string | null | undefined): ActId | null => (say ? ACT_BY_SAY.get(say) ?? null : null)
 export const chapterOf = (id: string): Chapter | null => CHAPTERS.find(c => c.id === id) ?? null
 /** who asks the last word of a chapter (a cast role; a role with no body is heard in narration) */
-export const closeWho = (id: string) => chapterOf(id)?.close?.who ?? null
+export const closeWho = (id: string) => chapterOf(id)?.close?.who ?? localCloseWho(id)
