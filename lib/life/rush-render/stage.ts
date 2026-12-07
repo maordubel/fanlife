@@ -34,7 +34,7 @@ import {inYard, schoolCornerLens, schoolLens, schoolRoomAt, yardLens, type Schoo
 import {yardOpen} from '@/lib/life/hood/school'
 import {lensYaw, type LensYaw} from '@/lib/life/hood/steer'
 import {roomAt, roomLens, type RoomId} from '@/lib/life/hood/places/home'
-import {homeFocus, homeFrame, type Frame} from '@/lib/life/hood/places/frame'
+import {armInFlat, chaseRig, flatWalls, homeFocus, keepAim, yawToward} from '@/lib/life/hood/places/frame'
 import {standHeight} from '@/lib/life/hood/places/stand'
 import {dressHood, type HoodDress, type TalkDir} from './hood'
 import {dressLife, type LifeDress} from './life'
@@ -124,7 +124,7 @@ export type Stage = {
   dispose(): void
 }
 export type WarmReport = {textures: number; programs: number; ms: number}
-export type StageStats = {/** QA: where the lens is, and the interior frame it is easing to (places/frame.ts) */ lens?: {x: number; y: number; z: number; near: number; fov: number; frame: {pitch: number; d: number; ok: boolean; yaw: number} | null}; /** objects compiled off the camera after boot (QA) */ lateWarm?: number; /** shader programs built so far (a rise while he walks is a compile hitch) */ programs?: number; calls: number; triangles: number; ms: number; fps: number; scale: number; mirror: number; textures: number; geometries: number; /** the road is dry: no mirror pass */ dry?: boolean; wet?: number}
+export type StageStats = {/** QA: where the lens is, and the interior frame it is easing to (places/frame.ts) */ lens?: {x: number; y: number; z: number; near: number; fov: number; /** the spring arm's share indoors (1: the whole arm) */ arm: number}; /** objects compiled off the camera after boot (QA) */ lateWarm?: number; /** shader programs built so far (a rise while he walks is a compile hitch) */ programs?: number; calls: number; triangles: number; ms: number; fps: number; scale: number; mirror: number; textures: number; geometries: number; /** the road is dry: no mirror pass */ dry?: boolean; wet?: number}
 
 const C = (hex: THREE.ColorRepresentation) => new THREE.Color(hex)
 const std = (color: THREE.ColorRepresentation, o: THREE.MeshStandardMaterialParameters = {}) => new THREE.MeshStandardMaterial({color, roughness: 0.78, metalness: 0, ...o})
@@ -753,9 +753,13 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   let doorScarf: THREE.Object3D | null = null, courtBall: THREE.Mesh | null = null
   // the one indoor lens takes the ceiling off and cuts the walls nearest it down (look/home.ts, look/school.ts)
   let homeShow: ((on: boolean) => void) | null = null
+  /** the flat's lamps (by the hour: a lamp at night, low by day) and its window light (by day) */
+  let homeLamps: {l: THREE.PointLight; base: number}[] = [], homeWindow: THREE.SpotLight | null = null
   let homeCut: ((on: boolean) => void) | null = null, schoolCut: ((how: SchoolCut) => void) | null = null, cutNow = ''
   const cutAway = (how: 'off' | 'home' | SchoolCut) => { if (how === cutNow) return; cutNow = how; homeCut?.(how === 'home'); schoolCut?.(how === 'home' || how === 'off' ? 'off' : how) }
-  if (level.hood?.home) { try { const hd = dressHome({look: placesLook(spec.skin, level.hood.year), scene, plan: level.hood.home, skin, lite, keep, std, floor: (k, m) => ground(k, m), banned: h => bannedColour(h, skin)}); doorScarf = hd.doorScarf; homeCut = hd.cut; homeShow = hd.show } catch { /* a flat that cannot be built leaves the door a wall */ } }
+  if (level.hood?.home) { try { const hd = dressHome({look: placesLook(spec.skin, level.hood.year), scene, plan: level.hood.home, skin, lite, keep, std, floor: (k, m) => ground(k, m), banned: h => bannedColour(h, skin)}); doorScarf = hd.doorScarf; homeCut = hd.cut; homeShow = hd.show; homeLamps = hd.lights.map(l => ({l, base: l.intensity}))
+    // the window light (ONE look): the hour's daylight through the back wall's windows, gone after dark
+    const R = level.hood.home.rooms, w = new THREE.SpotLight('#e4ecff', 0, 14, 0.9, 0.8, 1.4); w.position.set(R.living.x0 + 0.3, level.hood.home.y + 2.4, (R.room.z0 + R.kitchen.z1) / 2); w.target.position.set(R.living.x1, level.hood.home.y, (R.room.z0 + R.kitchen.z1) / 2); scene.add(w, w.target); homeWindow = w } catch { /* a flat that cannot be built leaves the door a wall */ } }
   // the school behind its gate (look/school.ts): the yard, the corridor and one classroom, in the street's own scene
   let schoolDress: {update(clock: number): void; cut(how: SchoolCut): void} | null = null
   if (level.hood?.yard) { try { schoolDress = dressSchool({scene, plan: level.hood.yard, skin, lite, night, keep, std, floor: (k, m) => ground(k, m), banned: h => bannedColour(h, skin), rnd: seeded(spec.seed ^ 6045697)}); schoolCut = schoolDress.cut } catch { /* a school that cannot be built leaves the gate a front */ } }
@@ -769,39 +773,9 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     __hoodEra: () => { const n: Record<string, number> = {}; scene.traverse(o => { const e = o.userData.era; for (const id of typeof e === 'string' ? [e] : Array.isArray(e) ? e as string[] : []) n[id] = (n[id] ?? 0) + 1 }); return {year: level.hood?.year ?? null, tags: n} },
     __hoodPlaces: () => placesDress?.probe() ?? null })
   let homeRoom: RoomId | SchoolRoom | 'in' | null = null, homeCorner = -1
-  /** the flat's interior frame (places/frame.ts), solved again only when he has moved or what it holds has changed */
-  let homeFrameNow: (Frame & {yaw: number}) | null = null, homeFrameAt: {x: number; z: number} | null = null, homeFrameKey = ''
-  const ceilPlane = new THREE.Plane(new THREE.Vector3(0, -1, 0), 0)
-  let ceilMats: THREE.Material[] = [], ceilOn = false, ceilGen = -1, ceilMatte: THREE.Group | null = null
-  const ceilingCut = (on: boolean) => {
-    const hm = level.hood?.home; if (!hm) return
-    if (on && ceilGen !== frontsGen) {
-      // what stands over the flat above its ceiling: a box over the footprint from the ceiling up
-      for (const m of ceilMats) m.clippingPlanes = null
-      ceilGen = frontsGen; ceilOn = false; ceilMats = []
-      const top = hm.y + hm.ceiling, over = new THREE.Box3(new THREE.Vector3(hm.rooms.living.x0 - 0.4, top + 0.05, hm.rooms.room.z0 - 0.4), new THREE.Vector3(hm.wallX + 0.2, 400, hm.rooms.kitchen.z1 + 0.4))
-      const bb = new THREE.Box3(), mm = new THREE.Matrix4(), found = new Set<THREE.Material>()
-      scene.traverse(o => { const m = o as THREE.Mesh; if (!m.isMesh || (m as THREE.SkinnedMesh).isSkinnedMesh || Array.isArray(m.material)) return
-        for (let p: THREE.Object3D | null = m; p; p = p.parent) if (p.name === 'home' || p.name === 'home-matte' || (p.userData as {human?: unknown}).human || p === hero) return
-        if (!m.geometry.boundingBox) m.geometry.computeBoundingBox()
-        const im = m as THREE.InstancedMesh
-        if (im.isInstancedMesh) { for (let i = 0; i < im.count; i++) { im.getMatrixAt(i, mm); bb.copy(m.geometry.boundingBox!).applyMatrix4(mm.premultiply(m.matrixWorld)); if (bb.intersectsBox(over)) { found.add(m.material as THREE.Material); break } } }
-        else { bb.copy(m.geometry.boundingBox!).applyMatrix4(m.matrixWorld); if (bb.intersectsBox(over)) found.add(m.material as THREE.Material) } })
-      ceilMats = [...found]; ceilPlane.constant = top; renderer.localClippingEnabled = true
-    }
-    if (on && !ceilMatte) {
-      // and round the flat, just outside its outer walls, a dark matte from the floor up: over the walls the picture shows
-      // the night of a stage set, never the cut-off street (a dollhouse with its lid off)
-      const R = hm.rooms, g = new THREE.Group(), mat = keep(new THREE.MeshBasicMaterial({color: '#0f1a28', fog: false})), H = 40, e = 0.18
-      const wall = (x0: number, x1: number, z0: number, z1: number) => { const m = new THREE.Mesh(keep(new THREE.BoxGeometry(Math.max(0.05, x1 - x0), H, Math.max(0.05, z1 - z0))), mat); m.position.set((x0 + x1) / 2, hm.y + H / 2, (z0 + z1) / 2); g.add(m) }
-      const x0 = R.living.x0 - 0.14 - e, x1 = hm.wallX + e, z0 = R.room.z0 - 0.14 - e, z1 = R.kitchen.z1 + 0.14 + e
-      wall(x0 - 0.05, x0, z0, z1); wall(x1, x1 + 0.05, z0, z1); wall(x0, x1, z0 - 0.05, z0); wall(x0, x1, z1, z1 + 0.05)
-      g.name = 'home-matte'; g.visible = false; scene.add(g); ceilMatte = g
-    }
-    if (on === ceilOn) return
-    ceilOn = on; for (const m of ceilMats) m.clippingPlanes = on ? [ceilPlane] : null
-    if (ceilMatte) ceilMatte.visible = on
-  }
+  /** the flat (places/frame.ts): the room he was last in (a new room turns the lens softly), the arm's share, its walls */
+  let flatRoom: RoomId | null = null, flatTurn = 0, armK = 1, flatWallList: ReturnType<typeof flatWalls> | null = null
+  const armFull = new THREE.Vector3()
   type Npc = {fig: THREE.Group; step: number; extra: THREE.Group[]; x: number; z: number}
   const npcs: Npc[] = []
   level.steps.forEach((st, i) => {
@@ -1209,6 +1183,8 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     const hm = level.hood?.home, indoors = !!(hm && roomAt(hm, sim.x, sim.z))
     // the flat is drawn only while he is in it or within a few steps of its door, or a film looks in (zone visibility)
     homeShow?.(indoors || !!view.film || (!!hm && Math.hypot(hm.door.x - sim.x, hm.door.z - sim.z) < 12))
+    if (hm && (indoors || view.film)) { const lit = day ? day.light.lit : night ? 1 : 0.2; for (const h of homeLamps) h.l.intensity = h.base * (0.3 + 0.9 * lit); if (homeWindow) homeWindow.intensity = 60 * Math.max(0, 1 - lit) }
+    else if (homeWindow) homeWindow.intensity = 0   // (never hidden: a light that comes and goes recompiles every lit material)
     sim0.x = sim.x; sim0.z = sim.z; duskDress?.mirrorHold(indoors || !!day?.dry)
     // nobody walks through the lens (lens.ts): within a film only the street's people, never the cast
     const lensR = lensReach(cam.near)
@@ -1614,28 +1590,17 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
       if (cut) { camPos.set(L.x, L.y, L.z); camLook.set(lookX, 1.0, lookZ); cam.fov = L.fov }
       else { camPos.lerp(tmp.set(L.x, L.y, L.z), Math.min(1, dt * 4)); camLook.lerp(tmp3.set(lookX, child ? 0.85 : 1.1, lookZ), Math.min(1, dt * 5)); cam.fov += (L.fov - cam.fov) * Math.min(1, dt * 4) }
       cam.position.copy(camPos); cam.lookAt(camLook)
-    } else if ((level.hood?.home && roomAt(level.hood.home, sim.x, sim.z)) || (level.hood?.yard && schoolRoomAt(level.hood.yard, sim.x, sim.z))) {
-      // indoors: ONE kind of lens (rule life-one-lens-at-home). At home it is the composed interior frame (places/frame.ts,
-      // round 4): a three-quarter view from over the cut walls that holds him on the lower third AND the thing he can use
-      // (the step, Dad, the bed, the drawer, the TV, his door), clear of the HUD, from inside the flat. It is solved where
-      // he stands and eased toward, so a doorway is a glide. The school keeps its one follow lens.
-      const home = !!(level.hood.home && roomAt(level.hood.home, sim.x, sim.z))
-      homeRoom = 'in'; homeCorner = -1; cutAway(home ? 'home' : schoolRoomAt(level.hood.yard!, sim.x, sim.z) === 'class' ? 'class' : 'corridor')
-      if (home) {
-        const hm = level.hood.home!, st = view.hood?.job === 'active' ? stepTarget(level, sim) : null
-        const ppl = level.hood.people.filter(q => roomAt(hm, q.x, q.z)).map(q => ({x: q.x, z: q.z}))
-        const tg = homeFocus(hm, sim, st, ppl), tall = child ? 1.2 : 1.75, key = `${tg ? tg.x.toFixed(1) + ',' + tg.z.toFixed(1) : '-'}|${cam.aspect.toFixed(2)}|${tall}`
-        if (!homeFrameAt || homeFrameKey !== key || Math.hypot(homeFrameAt.x - sim.x, homeFrameAt.z - sim.z) > 0.12) { homeFrameNow = homeFrame(hm, sim, tall, cam.aspect, tg, homeFrameNow?.yaw ?? null); homeFrameAt = {x: sim.x, z: sim.z}; homeFrameKey = key }
-        const F = homeFrameNow!, k = Math.min(1, dt * 3.2)
-        camPos.lerp(tmp.set(F.x, F.y, F.z), k); camLook.lerp(tmp3.set(F.lx, F.ly, F.lz), k); cam.fov += (F.fov - cam.fov) * Math.min(1, dt * 3)
-      } else {
-        const L = schoolLens(level.hood.yard!, sim), wide = cam.aspect < 1 ? 1.22 : 1, k = Math.min(1, dt * 5)
-        camPos.lerp(tmp.set(L.x, L.y, L.z), k); camLook.lerp(tmp3.set(L.lx, L.ly, L.lz), k); cam.fov += (L.fov * wide - cam.fov) * Math.min(1, dt * 4)
-      }
+    } else if (level.hood?.yard && schoolRoomAt(level.hood.yard, sim.x, sim.z)) {
+      // the school: its one follow lens (rule life-one-lens-at-home). The flat is filmed by the street's own camera (below).
+      homeRoom = 'in'; homeCorner = -1; cutAway(schoolRoomAt(level.hood.yard, sim.x, sim.z) === 'class' ? 'class' : 'corridor')
+      const L = schoolLens(level.hood.yard, sim), wide = cam.aspect < 1 ? 1.22 : 1, k = Math.min(1, dt * 5)
+      camPos.lerp(tmp.set(L.x, L.y, L.z), k); camLook.lerp(tmp3.set(L.lx, L.ly, L.lz), k); cam.fov += (L.fov * wide - cam.fov) * Math.min(1, dt * 4)
       cam.position.copy(camPos); cam.lookAt(camLook)
     } else if (view.cam === 'chase') {
       homeRoom = null; cutAway('off')
-      const back = dusk ? 6.4 + sp * 0.1 : 3.1 + sp * 0.1, high = dusk ? 3.5 : (child ? 1.55 : 1.85) + sp * 0.02, side = dusk ? 0.9 : 0.75
+      // ONE camera (owner, 7.12.2026 19:51): the same rig in the street and in the flat (places/frame.ts → chaseRig)
+      const rig = chaseRig(dusk, child, sp), back = rig.back, high = rig.high, side = rig.side
+      const hmIn = level.hood?.home && roomAt(level.hood.home, sim.x, sim.z) ? level.hood.home : null
       // behind the way the LENS looks, over his right shoulder: the lens follows his walk lazily and comes round in one
       // move when he walks at it (steer.ts); his own turning on the spot never swings the picture. (−fz, fx) is its right hand
       // On the main street the picture is the STREET: the lens looks up it or down it, never square at a facade. A walk
@@ -1657,6 +1622,13 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
       // a game on the court (courtGame.ts): while the ball is in it the picture looks down the court at the goal he shoots at
       { const ct = level.hood?.court
         if (ct && lens && view.hood?.courtBall) { const to = Math.atan2(ct.lines.x1 - sim.x, ct.centre.z - sim.z), off = Math.atan2(Math.sin(to - lens.yaw), Math.cos(to - lens.yaw)); lens = {yaw: lens.yaw + off * Math.min(1, dt * 2.2), at: 0} } }
+      // in the flat: walking into a room, the lens turns softly toward what he is sent to there or can use
+      if (hmIn && lens) { const rm = roomAt(hmIn, sim.x, sim.z)
+        if (rm !== flatRoom) { flatRoom = rm; flatTurn = 1.8 }
+        if (flatTurn > 0) { flatTurn -= dt
+          const st = view.hood?.job === 'active' ? stepTarget(level, sim) : null, tg = homeFocus(hmIn, sim, st, level.hood!.people.filter(q => roomAt(hmIn, q.x, q.z)))
+          if (tg && Math.hypot(tg.x - sim.x, tg.z - sim.z) > 0.8) { const off = Math.atan2(Math.sin(yawToward(sim, tg) - lens.yaw), Math.cos(yawToward(sim, tg) - lens.yaw)); lens = {yaw: lens.yaw + off * Math.min(1, dt * 2.2), at: 0} } } }
+      else flatRoom = null
       const fx = Math.sin(lens.yaw), fz = Math.cos(lens.yaw)
       const drop = Math.max(0, view.intro) / 2.4
       const target = tmp.set(sim.x - fx * (back + drop * 6) - fz * side + jx, high + jy + breath + drop * drop * 10, sim.z - fz * (back + drop * 6) + fx * side)
@@ -1666,6 +1638,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
       if (yardNow) { const q = yardLens(yardNow, camPos.x, camPos.z); camPos.x = q.x; camPos.z = q.z }
       else if (level.hood?.court && inCourt(level.hood.court, sim.x, sim.z)) { const q = courtLens(level.hood.court, camPos.x, camPos.z); camPos.x = q.x; camPos.z = q.z }
       else if (level.hood?.hall && inHall(level.hood.hall, sim.x, sim.z)) { const q = hallLens(level.hood.hall, camPos.x, camPos.z); camPos.x = q.x; camPos.z = q.z }
+      else if (hmIn) { /* the flat: the spring arm against its walls, below */ }
       else if (dusk && !level.crossings.some(c => Math.abs(camPos.z - c) < 8)) camPos.x = THREE.MathUtils.clamp(camPos.x, -(level.walk - 0.8), level.walk - 0.8)
       // a lamp post is never between the lens and the boy: if one stands on that line (they are every 16 m along the
       // kerb, look/dusk.ts), the lens slides round it toward the open road, eased so it is a drift and not a jump
@@ -1677,9 +1650,15 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
       }
       poleDodge += (Math.max(-2.2, Math.min(2.2, want)) - poleDodge) * Math.min(1, dt * 4)
       cam.position.copy(camPos); cam.position.x += poleDodge
+      // the spring arm indoors: the arm shortens smoothly against the flat's walls and stays under its ceiling
+      if (hmIn) { if (!flatWallList) flatWallList = flatWalls(hmIn); armFull.copy(cam.position)
+        const A = armInFlat(hmIn, chest.set(sim.x, hero.position.y + (child ? 0.9 : 1.3), sim.z), cam.position, flatWallList)
+        armK += (A.k - armK) * Math.min(1, dt * (A.k < armK ? 14 : 2.5))
+        cam.position.set(chest.x + (cam.position.x - chest.x) * armK, Math.min(A.y, chest.y + (cam.position.y - chest.y) * Math.max(armK, 0.6)), chest.z + (cam.position.z - chest.z) * armK) }
+      else armK = 1
       // nothing solid between the lens and him: a stall, a tree, a parked car, a wall. The lens comes in along its own
       // line to just this side of the thing (fast in, slow out) and lifts a little as it comes
-      if (level.hood) {
+      if (level.hood && !hmIn) {
         chest.set(sim.x, hero.position.y + (child ? 0.9 : 1.3), sim.z)
         occT += dt
         if (occT > 0.07) { occT = 0
@@ -1703,9 +1682,12 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
         pull += (pullWant - pull) * Math.min(1, dt * (pullWant < pull ? 16 : 2.2))
         if (pull < 0.995) { cam.position.lerpVectors(chest, cam.position, pull); cam.position.y += (1 - pull) * (under ? 0.2 : 1.1) }
       }
-      const ahead = dusk ? 24 : 7
-      camLook.lerp(new THREE.Vector3(sim.x + fx * ahead - fz * side * 0.4, dusk ? 1.6 : 1.45, sim.z + fz * ahead + fx * side * 0.4), Math.min(dt * 6, 1)); cam.lookAt(camLook)
-      const fov = (view.intro > 0 ? 48 : dusk ? 64 : 54) + Math.min(sp, 10) * 1.2; cam.fov += (fov - cam.fov) * Math.min(dt * 4, 1)
+      const ahead = rig.ahead
+      const rigLook = new THREE.Vector3(sim.x + fx * ahead - fz * side * 0.4, rig.lookY, sim.z + fz * ahead + fx * side * 0.4)
+      // (indoors, with the arm in, the lens keeps him where the whole arm would have him on the screen)
+      if (hmIn) { const a = keepAim(cam.position, {x: sim.x, y: hero.position.y + (child ? 0.9 : 1.3), z: sim.z}, armFull, rigLook); rigLook.set(a.x, a.y, a.z) }
+      camLook.lerp(rigLook, Math.min(dt * 6, 1)); cam.lookAt(camLook)
+      const fov = view.intro > 0 ? 48 + Math.min(sp, 10) * 1.2 : rig.fov; cam.fov += (fov - cam.fov) * Math.min(dt * 4, 1)
     } else {
       const hb = reduced ? 0 : Math.sin(t * (6 + sp * 1.2)) * 0.055 * Math.min(sp / 6, 1.4)
       cam.position.set(sim.x + jx, eyeH() + hb + jy + breath - (level.place === 'yard' && !sim.sprinting ? 0.35 : 0), sim.z)
@@ -1818,14 +1800,9 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
       grade.uniforms.uWarm!.value = warm; grade.uniforms.uFocus!.value = Math.max(talkK * 0.75, beatK)
       if (bloom) bloom.strength = (day?.bloomBase ?? bloomBase) + beatK * 0.4 + talkK * 0.08
     }
-    // the ceiling cut (round 4): while the interior frame films the flat from over its walls, whatever stands over the
-    // flat above its ceiling (the street's upper floors, the party walls between their blocks) is cut at the ceiling's
-    // height — a clipping plane on just those materials, found once from what overlaps the flat — and a dark matte stands
-    // round the flat's outer walls, so over them the picture shows a stage's dark and never the cut-off street.
-    ceilingCut(homeRoom === 'in' && !!level.hood?.home && !!roomAt(level.hood.home, sim.x, sim.z) && cam.position.x < level.hood.home.wallX - 0.05)
     if (portraitQA) aimPortrait(portraitQA)
     // over his shoulder in the street, whatever stands within arm's reach of the lens (a post, a bike, an awning's edge) is not in the picture
-    { let near = portraitQA ? portraitNear : level.hood && view.film ? view.film.cam.near ?? 0.05 : level.hood && view.cam === 'chase' && !view.hood?.talk && homeRoom === null && !view.brief ? 1.6 : 0.05
+    { let near = portraitQA ? portraitNear : level.hood && view.film ? view.film.cam.near ?? 0.05 : level.hood && view.cam === 'chase' && !view.hood?.talk && homeRoom === null && !view.brief ? (level.hood.home && roomAt(level.hood.home, sim.x, sim.z) ? 0.2 : 1.6) : 0.05
       // the flat's front wall between the lens and him (the hand-over at the door, a talk on the step): the near plane
       // stands just past the facade, so the lens films through it instead of filming its plaster
       const hmF = level.hood?.home
@@ -1995,7 +1972,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     const info = renderer.info as THREE.WebGLInfo & {programs?: unknown[] | null}
     return {textures: uniq.length, programs: info.programs?.length ?? 0, ms: Math.round(performance.now() - t0)}
   }
-  const stats = (): StageStats => ({lateWarm, programs: (renderer.info as THREE.WebGLInfo & {programs?: unknown[] | null}).programs?.length ?? 0, calls: lastCalls, triangles: lastTris, ms: Math.round(govMs * 10) / 10, fps: Math.round(1000 / Math.max(1, govMs)), scale: SCALES[gov]!, mirror: mirrorN, textures: renderer.info.memory.textures, geometries: renderer.info.memory.geometries, dry: !!day?.dry, wet: day ? Math.round(day.light.wet * 100) / 100 : undefined, lens: {x: +cam.position.x.toFixed(2), y: +cam.position.y.toFixed(2), z: +cam.position.z.toFixed(2), near: +cam.near.toFixed(2), fov: +cam.fov.toFixed(1), frame: homeRoom === 'in' && homeFrameNow ? {pitch: homeFrameNow.pitch, d: +homeFrameNow.d.toFixed(1), ok: homeFrameNow.ok, yaw: Math.round(homeFrameNow.yaw * 180 / Math.PI)} : null}})
+  const stats = (): StageStats => ({lateWarm, programs: (renderer.info as THREE.WebGLInfo & {programs?: unknown[] | null}).programs?.length ?? 0, calls: lastCalls, triangles: lastTris, ms: Math.round(govMs * 10) / 10, fps: Math.round(1000 / Math.max(1, govMs)), scale: SCALES[gov]!, mirror: mirrorN, textures: renderer.info.memory.textures, geometries: renderer.info.memory.geometries, dry: !!day?.dry, wet: day ? Math.round(day.light.wet * 100) / 100 : undefined, lens: {x: +cam.position.x.toFixed(2), y: +cam.position.y.toFixed(2), z: +cam.position.z.toFixed(2), near: +cam.near.toFixed(2), fov: +cam.fov.toFixed(1), arm: +armK.toFixed(2)}})
   const profile = (byCalls = false) => {
     const rows = new Map<string, {name: string; tris: number; n: number; skinned: boolean}>()
     // only what this camera draws: on its layer and inside its frustum (what costs a call in the main pass)

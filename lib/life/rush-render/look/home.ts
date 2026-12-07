@@ -54,6 +54,24 @@ export function dressHome(c: HomeCtx): {lights: THREE.PointLight[]; /** the scar
   /* the walls, each a thin slab just outside the room it closes */
   // THE WORKER's rooms: grey-beige plaster gone dull with years (`bedroom`, `living`), not a warm cream
   const plaster = keep(std('#cdc6b8', {roughness: 0.92})), cool = keep(std('#c8cfc8', {roughness: 0.9})), paper = keep(std('#c2b8a7', {roughness: 0.95}))
+  // ONE look (owner, 7.12.2026 19:51): the flat's walls wear the street's own plaster (Scenario PATINA plaster, the set the
+  // street's flanks wear, look/flank.ts), laid in world space so a metre of wall is a metre of plaster on every wall
+  if (typeof document !== 'undefined') { const L = new THREE.TextureLoader(), PL = '/life/town/tex/scn/plaster', tex = (k: string, srgb: boolean) => L.loadAsync(`${PL}/${k}-512.webp`).then(t => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.anisotropy = 4; return keep(t) })
+    void Promise.all([tex('basecolor', true), tex('normal', false), tex('roughness', false)]).then(([m, n, r]) => { for (const w of [plaster, cool, paper]) { w.map = m; w.normalMap = n; w.normalScale.set(0.5, 0.5); w.roughnessMap = r; w.roughness = 1
+      w.onBeforeCompile = sh => { sh.vertexShader = sh.vertexShader.replace('#include <uv_vertex>', `#include <uv_vertex>
+vec4 hwPos = modelMatrix * vec4(position, 1.0);
+vec3 hwN = abs(normalize(mat3(modelMatrix) * normal));
+vec2 hwUv = (hwN.x > 0.5 ? hwPos.zy : hwN.z > 0.5 ? hwPos.xy : hwPos.xz) * 0.4;
+#ifdef USE_MAP
+vMapUv = hwUv;
+#endif
+#ifdef USE_NORMALMAP
+vNormalMapUv = hwUv;
+#endif
+#ifdef USE_ROUGHNESSMAP
+vRoughnessMapUv = hwUv;
+#endif`) }
+      w.customProgramCacheKey = () => 'home-plaster'; w.needsUpdate = true } }, () => { /* the tint alone */ }) }
   const all: Rect = {x0: R.living.x0, x1: R.hall.x1, z0: R.room.z0, z1: R.kitchen.z1}
   put(plaster, {x0: all.x0 - T, x1: all.x0, z0: all.z0 - T, z1: all.z1 + T}, y, top)                       // the back wall
   put(plaster, {x0: all.x0, x1: R.living.x1, z0: all.z0 - T, z1: all.z0}, y, top)                          // his room's far wall
@@ -62,8 +80,7 @@ export function dressHome(c: HomeCtx): {lights: THREE.PointLight[]; /** the scar
   cutWall(put(plaster, {x0: R.living.x1, x1: R.living.x1 + T, z0: all.z0, z1: R.hall.z0}, y, top))
   cutWall(put(plaster, {x0: R.living.x1, x1: R.living.x1 + T, z0: R.hall.z1, z1: all.z1}, y, top))
   // the hall's two walls, and the facade's inner face either side of the door
-  // (the hall's far wall too: from the interior frame (places/frame.ts) it stands between the lens and his room)
-  cutWall(put(paper, {x0: R.hall.x0, x1: R.hall.x1, z0: R.hall.z0 - T, z1: R.hall.z0}, y, top))
+  put(paper, {x0: R.hall.x0, x1: R.hall.x1, z0: R.hall.z0 - T, z1: R.hall.z0}, y, top)
   cutWall(put(paper, {x0: R.hall.x0, x1: R.hall.x1, z0: R.hall.z1, z1: R.hall.z1 + T}, y, top))
   cutWall(put(paper, {x0: p.wallX - T, x1: p.wallX, z0: R.hall.z0, z1: p.door.z - 0.6}, y, top))
   cutWall(put(paper, {x0: p.wallX - T, x1: p.wallX, z0: p.door.z + 0.6, z1: R.hall.z1}, y, top))
