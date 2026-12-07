@@ -87,16 +87,18 @@ export const CHAPTERS_LATE: readonly Chapter[] = [
   /* F18 — the diary on the table */
   {id: 'f18-diary', scenes: ['F18-S1', 'F18-S2', 'F18-S3'], age: 30, giver: ['mate', 'mate'], place: 'home', day: 'any', after: 'f17-almost', mood: 'slow', verbs: ['who-was-there', 'one-exposure'], fail: 'none',
     ways: [
-      {id: 'keep', steps: [go('home')], fx: [sf('F18', 'dates', 'personal'), {bond: 'partner', n: 2}, promise('the-evening', 'made')]},
+      {id: 'keep', steps: [go('home'), talk('mate', s('f18-diary', 'keep'))], fx: [sf('F18', 'dates', 'personal'), {bond: 'partner', n: 2}, promise('the-evening', 'made')]},
       {id: 'move', steps: [go('home'), talk('mate', s('f18-diary', 'move'))], fx: [sf('F18', 'dates', 'split'), {bond: 'partner', n: 1}]},
       {id: 'game', steps: [talk('mate', s('f18-diary', 'game')), go('home')], fx: [sf('F18', 'dates', 'game')]},
     ],
-    turn: [{id: 'build', fx: [sf('F18', 'home', 'planned'), {bond: 'partner', n: 2}]}, {id: 'other', fx: [sf('F18', 'home', 'other')]}, {id: 'open', fx: [sf('F18', 'home', 'open')]}],
+    // the dilemma: a plan costs Saturdays (the mate feels it); another life costs the partner's trust; leaving it open costs nothing yet
+    turn: [{id: 'build', fx: [sf('F18', 'home', 'planned'), {bond: 'partner', n: 2}, {bond: 'mate', n: -1}]}, {id: 'other', fx: [sf('F18', 'home', 'other'), {bond: 'partner', n: -1}, lean('away')]}, {id: 'open', fx: [sf('F18', 'home', 'open')]}],
     close: {who: 'mate', choices: [
-      {id: 'there', fx: [sf('F18', 'night', 'there'), promise('the-evening', 'kept', ['promise:the-evening', 'made']), {bond: 'partner', n: 2}]},
+      {id: 'there', fx: [sf('F18', 'night', 'there'), promise('the-evening', 'kept', ['promise:the-evening', 'made']), {bond: 'partner', n: 2}, sf('F18', 'square', 'kept')]},
       {id: 'ask-again', fx: [sf('F18', 'night', 'asked')]},
-      {id: 'missed', fx: [sf('F18', 'night', 'missed'), promise('the-evening', 'broken', ['promise:the-evening', 'made'])]}]},
-    converge: go('home'), aftermath: [{keep: 'the-diary'}]},
+      {id: 'missed', fx: [sf('F18', 'night', 'missed'), promise('the-evening', 'broken', ['promise:the-evening', 'made']), sf('F18', 'square', 'crossed')]}]},
+    converge: talk('mate', s('f18-diary', 'end')), aftermath: [{keep: 'the-diary'}, {bond: 'partner', n: 1}, {flag: 'script:F18:plan', v: 'shared', when: ['script:F18:home', 'planned']}],
+    acts: {[s('f18-diary', 'keep')]: 'drawer-pull'}},
   /* F19 — another season on the shelf */
   {id: 'f19-shelf', scenes: ['F19-S1', 'F19-S2', 'F19-S3'], age: 32, giver: ['kiosk', 'kiosk'], place: 'kiosk', day: 'any', after: 'f18-diary', mood: 'slow', verbs: ['sticker-triangle', 'kit-detective'], fail: 'none',
     ways: [
@@ -128,41 +130,47 @@ export const CHAPTERS_LATE: readonly Chapter[] = [
   {id: 'f21-place', scenes: ['F21-S1', 'F21-S2', 'F21-S3'], age: 36, giver: ['elder', 'kiosk'], place: 'corner', day: 'any', after: 'f20-picture', mood: 'slow', verbs: ['four-journeys'], fail: 'none',
     ways: [
       {id: 'listen', steps: [talk('kiosk', s('f21-place', 'listen')), go('corner')], fx: [sf('F21', 'stop', 'memory'), {bond: 'kiosk', n: 2}]},
-      {id: 'follow', steps: [go('school'), go('corner')], fx: [sf('F21', 'stop', 'new'), {bond: 'child', n: 1}]},
+      {id: 'follow', steps: [go('school'), talk('mate', s('f21-place', 'follow'))], fx: [sf('F21', 'stop', 'new'), {bond: 'child', n: 1}]},
       {id: 'both', steps: [talk('kiosk', s('f21-place', 'listen')), go('school'), go('corner')], fx: [sf('F21', 'stop', 'both')]},
     ],
-    turn: [{id: 'search', fx: [sf('F21', 'mark', 'searched'), {bond: 'mate', n: 1}]}, {id: 'show', fx: [sf('F21', 'mark', 'shown'), sf('F21', 'held', 'kept')]}, {id: 'ritual', fx: [sf('F21', 'mark', 'ritual'), lean('maker')]}],
+    // the surprise: the green bench is in the council yard, waiting to be scrapped; search for it, show what you carry, or start over
+    turn: [{id: 'search', fx: [sf('F21', 'mark', 'searched'), {bond: 'mate', n: 1}, {bond: 'child', n: -1}]}, {id: 'show', fx: [sf('F21', 'mark', 'shown'), sf('F21', 'held', 'kept'), {bond: 'child', n: 1}]}, {id: 'ritual', fx: [sf('F21', 'mark', 'ritual'), lean('maker'), {bond: 'kiosk', n: -1}]}],
     close: {who: 'mate', choices: [
       {id: 'accept', fx: [sf('F21', 'place', 'new'), {bond: 'child', n: 1}]},
       {id: 'old', fx: [sf('F21', 'place', 'both')]},
       {id: 'unsure', fx: [sf('F21', 'place', 'open')]}]},
-    converge: go('corner'), aftermath: [{keep: 'map-with-a-mark'}]},
+    converge: talk('kiosk', s('f21-place', 'end')), aftermath: [{keep: 'map-with-a-mark'}, {flag: 'script:F21:bench', v: 'found', when: ['script:F21:mark', 'searched']}, {bond: 'child', n: 1}],
+    acts: {[s('f21-place', 'follow')]: 'last-bus'}},
   /* F22 — what is left now */
   {id: 'f22-left', scenes: ['F22-S1', 'F22-S2', 'F22-S3'], age: 38, giver: ['mate', 'mate'], place: 'home', day: 'any', after: 'f21-place', mood: 'slow', verbs: ['who-was-there'], fail: 'none',
     ways: [
       {id: 'group', steps: [go('corner'), talk('mate', s('f22-left', 'group'))], fx: [sf('F22', 'night', 'group'), {bond: 'mate', n: 2}]},
       {id: 'home', steps: [go('home'), talk('neighbour', s('f22-left', 'home'))], fx: [sf('F22', 'night', 'home'), {bond: 'neighbour', n: 2}]},
-      {id: 'off', steps: [go('home')], fx: [sf('F22', 'night', 'off')]},
+      {id: 'off', steps: [go('home'), talk('neighbour', s('f22-left', 'off'))], fx: [sf('F22', 'night', 'off')]},
     ],
-    turn: [{id: 'do', fx: [sf('F22', 'small', 'did'), {bond: 'kiosk', n: 2}]}, {id: 'stay', fx: [sf('F22', 'small', 'stayed'), {bond: 'kiosk', n: 1}]}, {id: 'no', fx: [sf('F22', 'small', 'declined')]}],
+    // the dilemma: the sheet he is asked to sign names him in public; doing it costs the evening at home
+    turn: [{id: 'do', fx: [sf('F22', 'small', 'did'), {bond: 'kiosk', n: 2}, {rep: 1}, {bond: 'mum', n: -1}]}, {id: 'stay', fx: [sf('F22', 'small', 'stayed'), {bond: 'kiosk', n: 1}]}, {id: 'no', fx: [sf('F22', 'small', 'declined'), {bond: 'kiosk', n: -1}, {bond: 'mum', n: 1}]}],
     close: {who: 'mum', choices: [
       {id: 'same', fx: [sf('F22', 'room', 'same'), {bond: 'mum', n: 2}]},
       {id: 'less', fx: [sf('F22', 'room', 'less'), {bond: 'mum', n: 1}]},
       {id: 'pause', fx: [sf('F22', 'room', 'pause'), {flag: 'script:route:distance'}]}]},
-    converge: go('home'), aftermath: [{keep: 'the-list'}]},
+    converge: talk('neighbour', s('f22-left', 'end')), aftermath: [{keep: 'the-list'}, {flag: 'script:F22:name', v: 'signed', when: ['script:F22:small', 'did']}, {bond: 'neighbour', n: 1}],
+    acts: {[s('f22-left', 'off')]: 'radio-dial'}},
   /* F23 — the place that was not kept */
   {id: 'f23-not-kept', scenes: ['F23-S1', 'F23-S2', 'F23-S3'], age: 40, giver: ['mate', 'mate'], place: 'corner', day: 'any', after: 'f22-left', mood: 'slow', verbs: ['find-my-people', 'shirt-rescue'], fail: 'none',
     ways: [
       {id: 'call', steps: [go('corner'), talk('mate', s('f23-not-kept', 'call'))], fx: [sf('F23', 'absent', 'reached')]},
       {id: 'here', steps: [talk('mate', s('f23-not-kept', 'here')), go('corner')], fx: [sf('F23', 'absent', 'company'), {bond: 'mate', n: 2}]},
-      {id: 'alone', steps: [go('corner')], fx: [sf('F23', 'absent', 'alone')]},
+      {id: 'alone', steps: [go('corner'), talk('kiosk', s('f23-not-kept', 'alone'))], fx: [sf('F23', 'absent', 'alone')]},
     ],
-    turn: [{id: 'tell', fx: [sf('F23', 'place', 'told'), {bond: 'child', n: 2}]}, {id: 'invite', fx: [sf('F23', 'place', 'invited'), {bond: 'child', n: 3}]}, {id: 'elsewhere', fx: [sf('F23', 'place', 'elsewhere'), {bond: 'child', n: 1}]}],
+    // the dilemma: a child in his place is a kindness to the child and a small loss to the man who is not here
+    turn: [{id: 'tell', fx: [sf('F23', 'place', 'told'), {bond: 'child', n: 2}]}, {id: 'invite', fx: [sf('F23', 'place', 'invited'), {bond: 'child', n: 3}, {bond: 'mate', n: -1}]}, {id: 'elsewhere', fx: [sf('F23', 'place', 'elsewhere'), {bond: 'child', n: 1}, {bond: 'mate', n: 1}]}],
     close: {who: 'mum', choices: [
       {id: 'leave', fx: [sf('F23', 'thing', 'left'), sf('F23', 'kept', 'in-place')]},
       {id: 'move', fx: [sf('F23', 'thing', 'moved'), sf('F23', 'kept', 'near'), {bond: 'mum', n: 1}]},
       {id: 'return', fx: [sf('F23', 'thing', 'offered'), promise('give-it-back', 'made'), {bond: 'mum', n: 2}]}]},
-    converge: go('home'), aftermath: [sf('F23', 'done')]},
+    converge: talk('mate', s('f23-not-kept', 'end')), aftermath: [sf('F23', 'done'), {flag: 'script:F23:his-place', v: 'held', when: ['script:F23:place', 'elsewhere']}, {flag: 'script:F23:his-place', v: 'passed-on', when: ['script:F23:place', 'invited']}, {bond: 'child', n: 1}],
+    acts: {[s('f23-not-kept', 'alone')]: 'find-my-people'}},
   /* F24 — the years that were elsewhere */
   {id: 'f24-elsewhere', scenes: ['F24-S1', 'F24-S2', 'F24-S3'], age: 42, giver: ['mate', 'mate'], place: 'home', day: 'any', after: 'f23-not-kept', mood: 'slow', verbs: ['four-journeys', 'ticket-desk'], fail: 'none',
     ways: [
@@ -194,16 +202,17 @@ export const CHAPTERS_LATE: readonly Chapter[] = [
   {id: 'f26-one-evening', scenes: ['F26-S1', 'F26-S2', 'F26-S3'], age: 46, giver: ['mate', 'mate'], place: 'ground', day: 'matchday', after: 'f25-ordinary', mood: 'slow', verbs: ['find-my-people', 'banner-crew'], fail: 'none',
     ways: [
       {id: 'come', steps: [talk('mate', s('f26-one-evening', 'come')), go('ground')], fx: [sf('F26', 'answer', 'come'), {bond: 'mate', n: 2}, promise('another-saturday', 'kept', ['promise:another-saturday', 'made'])]},
-      {id: 'after', steps: [go('ground'), go('kiosk')], fx: [sf('F26', 'answer', 'after'), {bond: 'mate', n: 1}]},
-      {id: 'not', steps: [go('home')], fx: [sf('F26', 'answer', 'declined')]},
+      {id: 'after', steps: [go('ground'), talk('kiosk', s('f26-one-evening', 'after'))], fx: [sf('F26', 'answer', 'after'), {bond: 'mate', n: 1}]},
+      {id: 'not', steps: [go('home'), talk('neighbour', s('f26-one-evening', 'not'))], fx: [sf('F26', 'answer', 'declined')]},
     ],
-    turn: [{id: 'crowd', fx: [sf('F26', 'place', 'crowd')]}, {id: 'help', fx: [sf('F26', 'place', 'helped'), {bond: 'mate', n: 1}, lean('maker')]}, {id: 'back', fx: [sf('F26', 'place', 'reclaim'), sf('F26', 'process', 'new')]}],
+    // the surprise: the one doing his old job is the boy he once tied a scarf for; help him, step back, or ask for it back
+    turn: [{id: 'crowd', fx: [sf('F26', 'place', 'crowd'), {bond: 'mate', n: -1}]}, {id: 'help', fx: [sf('F26', 'place', 'helped'), {bond: 'mate', n: 1}, lean('maker')]}, {id: 'back', fx: [sf('F26', 'place', 'reclaim'), sf('F26', 'process', 'new'), {rep: 1}, {bond: 'mate', n: -1}]}],
     close: {who: 'mate', choices: [
       {id: 'again', fx: [sf('F26', 'after', 'again'), promise('another-evening', 'made'), {bond: 'mate', n: 2}]},
       {id: 'once', fx: [sf('F26', 'after', 'once')]},
       {id: 'hard', fx: [sf('F26', 'after', 'hard'), {bond: 'mate', n: 1}]}]},
-    converge: go('corner'), aftermath: [{keep: 'one-evening-card'}],
-    acts: {[s('f26-one-evening', 'come')]: 'banner-crew'}},
+    converge: talk('mate', s('f26-one-evening', 'end')), aftermath: [{keep: 'one-evening-card'}, {flag: 'script:F26:job', v: 'handed-on', when: ['script:F26:place', 'helped']}, {flag: 'script:F26:job', v: 'taken-back', when: ['script:F26:place', 'reclaim']}, {bond: 'mate', n: 1}],
+    acts: {[s('f26-one-evening', 'come')]: 'banner-crew', [s('f26-one-evening', 'after')]: 'coin-count'}},
   /* F27 — who is waiting for whom */
   {id: 'f27-favour', scenes: ['F27-S1', 'F27-S2', 'F27-S3'], age: 48, giver: ['elder', 'kiosk'], place: 'kiosk', day: 'any', after: 'f26-one-evening', mood: 'fast', verbs: ['four-journeys'], fail: 'soft',
     ways: [
@@ -249,16 +258,17 @@ export const CHAPTERS_LATE: readonly Chapter[] = [
   {id: 'f30-tickets', scenes: ['F30-S1', 'F30-S2', 'F30-S3'], age: 58, giver: ['mate', 'mate'], place: 'home', day: 'any', after: 'f29-open-page', mood: 'slow', verbs: ['banner-crew', 'four-journeys', 'kit-detective'], fail: 'none',
     ways: [
       {id: 'invite', steps: [talk('mate', s('f30-tickets', 'invite')), go('home')], fx: [sf('F30', 'plan', 'invite'), {bond: 'mate', n: 2}]},
-      {id: 'home', steps: [go('home')], fx: [sf('F30', 'plan', 'home'), {money: 2}]},
-      {id: 'self', steps: [go('kiosk'), go('home')], fx: [sf('F30', 'plan', 'self')]},
+      {id: 'home', steps: [go('home'), talk('mate', s('f30-tickets', 'home'))], fx: [sf('F30', 'plan', 'home'), {money: 2}]},
+      {id: 'self', steps: [go('kiosk'), talk('kiosk', s('f30-tickets', 'self'))], fx: [sf('F30', 'plan', 'self')]},
     ],
-    turn: [{id: 'direct', fx: [sf('F30', 'way', 'direct')]}, {id: 'easy', fx: [sf('F30', 'way', 'easy'), {money: -4}]}, {id: 'lead', fx: [sf('F30', 'way', 'shared'), {bond: 'child', n: 2}]}],
+    // the dilemma: the direct way is cheap and hard on the slowest; the easy way costs; letting the child lead risks getting lost
+    turn: [{id: 'direct', fx: [sf('F30', 'way', 'direct'), {bond: 'dad', n: -1}]}, {id: 'easy', fx: [sf('F30', 'way', 'easy'), {money: -4}, {bond: 'dad', n: 1}]}, {id: 'lead', fx: [sf('F30', 'way', 'shared'), {bond: 'child', n: 2}]}],
     close: {who: 'mate', choices: [
       {id: 'wear', fx: [sf('F30', 'take', 'worn')]},
       {id: 'show', fx: [sf('F30', 'take', 'carried'), {bond: 'mate', n: 1}]},
       {id: 'none', fx: [sf('F30', 'take', 'none')]}]},
-    converge: talk('mate', s('f30-tickets', 'end')), aftermath: [{keep: 'the-plan'}],
-    acts: {[s('f30-tickets', 'invite')]: 'spot-the-shirt'}},
+    converge: talk('mate', s('f30-tickets', 'end')), aftermath: [{keep: 'the-plan'}, {flag: 'script:F30:pace', v: 'everyone', when: ['script:F30:way', 'easy']}, {flag: 'script:F30:pace', v: 'child-led', when: ['script:F30:way', 'shared']}, {bond: 'mate', n: 1}],
+    acts: {[s('f30-tickets', 'invite')]: 'spot-the-shirt', [s('f30-tickets', 'home')]: 'coin-count', [s('f30-tickets', 'self')]: 'last-bus'}},
   /* F31 — the evening we chose (the life ends at sixty: lived at sixty) */
   {id: 'f31-chosen', scenes: ['F31-S1', 'F31-S2', 'F31-S3'], age: 60, giver: ['mate', 'mate'], place: 'ground', day: 'matchday', after: 'f30-tickets', mood: 'fast', verbs: ['ticket-desk', 'four-sightlines', 'terrace-echo'], fail: 'none',
     ways: [
@@ -276,16 +286,18 @@ export const CHAPTERS_LATE: readonly Chapter[] = [
   /* F32 — the road home */
   {id: 'f32-road', scenes: ['F32-S1', 'F32-S2', 'F32-S3'], age: 60, giver: ['mate', 'mate'], place: 'ground', day: 'any', after: 'f31-chosen', mood: 'slow', verbs: ['four-journeys', 'one-exposure', 'who-was-there'], fail: 'none',
     ways: [
-      {id: 'lead', steps: [go('ground'), go('corner'), go('home')], fx: [sf('F32', 'way', 'led')]},
+      {id: 'lead', steps: [go('ground'), talk('mate', s('f32-road', 'lead')), go('home')], fx: [sf('F32', 'way', 'led')]},
       {id: 'let', steps: [talk('mate', s('f32-road', 'let')), go('home')], fx: [sf('F32', 'way', 'let'), {bond: 'mate', n: 2}]},
-      {id: 'linger', steps: [go('pitch'), go('home')], fx: [sf('F32', 'way', 'lingered')]},
+      {id: 'linger', steps: [go('pitch'), talk('mate', s('f32-road', 'linger'))], fx: [sf('F32', 'way', 'lingered')]},
     ],
-    turn: [{id: 'keep', fx: [sf('F32', 'stay', 'kept')]}, {id: 'offer', fx: [sf('F32', 'stay', 'handed'), {bond: 'mate', n: 2}]}, {id: 'tell', fx: [sf('F32', 'stay', 'told')]}],
+    // the dilemma: what he keeps stays whole and unseen; what he hands on is seen and no longer his
+    turn: [{id: 'keep', fx: [sf('F32', 'stay', 'kept'), {bond: 'child', n: -1}]}, {id: 'offer', fx: [sf('F32', 'stay', 'handed'), {bond: 'mate', n: 2}, {bond: 'child', n: 1}]}, {id: 'tell', fx: [sf('F32', 'stay', 'told'), {bond: 'child', n: 1}]}],
     close: {who: 'mate', choices: [
       {id: 'tell', fx: [sf('F32', 'end', 'told'), {bond: 'mate', n: 2}]},
       {id: 'private', fx: [sf('F32', 'end', 'private')]},
       {id: 'look', fx: [sf('F32', 'end', 'looked')]}]},
-    converge: go('home'), aftermath: [{keep: 'the-road-home'}]},
+    converge: talk('mate', s('f32-road', 'end')), aftermath: [{keep: 'the-road-home'}, {flag: 'script:F32:carried', v: 'handed-on', when: ['script:F32:stay', 'handed']}, {flag: 'script:F32:carried', v: 'kept', when: ['script:F32:stay', 'kept']}, {bond: 'mate', n: 1}],
+    acts: {[s('f32-road', 'lead')]: 'terrace-echo', [s('f32-road', 'linger')]: 'penalty-wall'}},
 
   /* LAST.01 + LAST.02 — the knock: two away tickets, and the handover of whatever he does on Saturdays */
   {id: 'last-knock', scenes: ['LAST.01', 'LAST.02'], age: 60, giver: ['dad', 'dad'], place: 'home', day: 'any', after: 'f32-road', mood: 'slow', verbs: ['ticket-desk'], fail: 'none',

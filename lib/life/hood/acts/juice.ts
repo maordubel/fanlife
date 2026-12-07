@@ -79,7 +79,7 @@ export function juiceStep(j: Juice, dt: number, left: number | null, done: boole
   j.sparks = j.sparks.filter(s => s.life < s.max)
   if (done && j.stampT < 1) j.stampT = Math.min(1, j.stampT + dt / JUICE.stampS)
   let tick = false
-  if (!done && left !== null && left <= JUICE.finalS && left > 0) { const sec = Math.ceil(left); if (sec !== j.lastSec) { tick = j.lastSec !== null || sec < JUICE.finalS; j.lastSec = sec } }
+  if (!done && left !== null && left <= JUICE.finalS && left > 0) { const sec = Math.ceil(left); if (sec !== j.lastSec) { tick = true; j.lastSec = sec } }
   return {frozen, tick}
 }
 
