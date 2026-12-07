@@ -1,0 +1,69 @@
+/**
+ * LIFE · the hood — the SHARED CHAPTERS of the owner's production screenplay (OPEN, F01–F12), played in the hood's loop:
+ * a person gives it → two to four ways (two always open) → one complication (the screenplay's middle scene) → the last
+ * word (its third scene, `close`) on the last step → one last step → an aftermath that changes people, things and promises.
+ *
+ * Data only and club-agnostic: no club, no date, no score, no real person, and none of the screenplay's own sentences
+ * (the words are ours, short, in `words.ts`). A person is THE WORKER's cast role (`CastWho`, named per club by the cast
+ * layer) played in the street by one of the hood's four bodies; a role with no body (Mum, Amit, Efi, the boy who has the
+ * sticker) is heard in narration and the step is a place, never somebody else's face.
+ */
+import type {PersonId, PlaceId} from '../../types'
+import type {CastWho} from '../../cast'
+import type {Challenge} from '../challenge/table'
+import type {FailKind} from '../miss'
+import type {QuestId} from '../tracks/types'
+import type {Cond, Effect, StoryStep} from '../types'
+
+/** the activities played as a real act on touch (`lib/life/hood/acts`), each opened by one line of the street */
+export const ACTS = ['radio-dial', 'first-touch', 'drawer-pull', 'coin-count', 'packet-open', 'terrace-echo', 'last-bus'] as const
+export type ActId = typeof ACTS[number]
+
+export type ScriptWay = {
+  id: string
+  steps: StoryStep[]
+  fx?: Effect[]
+  needs?: Cond
+  challenge?: Challenge
+}
+export type ScriptChoice = {id: string; fx?: Effect[]}
+
+export type Chapter = {
+  /** the mission id */
+  id: string
+  /** the screenplay's scene ids it plays (OPEN.02, F01-S1 …) */
+  scenes: readonly string[]
+  age: number
+  /** who gives it: the cast role and the body that plays it in the street */
+  giver: [CastWho, PersonId]
+  place: PlaceId
+  day: 'any' | 'matchday'
+  /** the chapter before it (a shared chapter is lived in order) */
+  after: string | null
+  /** the first scene's choices: how he goes about it */
+  ways: ScriptWay[]
+  /** the middle scene's choices: the thing that turns */
+  turn: [ScriptChoice, ScriptChoice, ...ScriptChoice[]]
+  /** the last scene: who asks it (a role with no body asks it in narration), and its answers */
+  close: {who: CastWho; choices: [ScriptChoice, ScriptChoice, ...ScriptChoice[]]} | null
+  /** the last step every way ends on */
+  converge: StoryStep
+  aftermath: Effect[]
+  fail: FailKind
+  /** the music director's mood for the chapter (the checklist column) */
+  mood: 'slow' | 'fast'
+  /** the book's activities it plays */
+  verbs: QuestId[]
+  /** the say keys of its steps that open a real act, and which */
+  acts?: Readonly<Record<string, ActId>>
+}
+
+export const talk = (who: PersonId, say: string): StoryStep => ({do: 'talk', who, say})
+export const get = (at: PlaceId, item: Extract<StoryStep, {do: 'collect'}>['item'], n = 1): StoryStep => ({do: 'collect', at, item, n})
+export const go = (at: PlaceId): StoryStep => ({do: 'reach', at})
+/** the screenplay's persistent flag, in our own namespace: `script:<scene>:<what>` */
+export const sf = (scene: string, what: string, v: string | number | boolean = true): Effect => ({flag: `script:${scene}:${what}`, v})
+/** a lean toward one of the eight early biographies (`bio.ts`) */
+export const lean = (bio: string): Effect => ({flag: `bio:lean:${bio}`})
+export const promise = (id: string, v: 'made' | 'kept' | 'broken', when?: [string, string]): Effect => ({flag: `promise:${id}`, v, ...(when ? {when} : {})})
+export const owner = (thing: string, who: PersonId): Effect => ({flag: `owner:${thing}`, v: who})

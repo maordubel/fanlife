@@ -154,6 +154,8 @@ function offersOf(s: StoryState): {m: Mission; ways: Approach[]; why: string}[] 
   const waits = !ahead.length || ahead.some(m => m.day === 'any') ? 0 : (MATCHDAY - s.day + 7) % 7
   const main = waits === 0 ? ahead.map(m => ({m, ways: openOf(s, m), why: 'main'})) : []
   const sides = LIFE_MISSIONS.filter(m => m.kind === 'side' && !s.done.includes(m.id) && m.age <= s.age && holds(s, m.needs)).map(m => ({m, ways: openOf(s, m), why: 'side'}))
+    // the screenplay's shared chapters first among the small jobs, then a club's track (director.nextMissions)
+    .map((x, i) => ({x, i, k: x.m.shared ? 0 : (x.m.needs?.has ?? []).some(f => f.startsWith('track:')) ? 1 : 2})).sort((p, q) => p.k - q.k || p.i - q.i).map(y => y.x)
   // the week's work, the one done least often first (feel pass, 24.11.2026)
   const standing = main.length ? [] : rotate(standingFor(s.age), s).map(m => ({m, ways: openOf(s, m), why: 'standing'}))
   return [...main, ...sides, ...standing].filter(o => o.ways.length > 0)

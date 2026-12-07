@@ -18,7 +18,7 @@ import type {ArchiveRef} from '@/lib/life/universal/types'
 import {acceptJob, offerJobs, type HoodRun} from '../run'
 import type {TalkChoice, TalkNode, TalkScript} from '../talk'
 import type {HoodJob, PersonId} from '../types'
-import {accept as acceptMission, SKIP, ahead, endDay, isFinished, missionById, MISSIONS, newLife, nextMissions, resolve, stageOf, walkAway, waits} from './director'
+import {accept as acceptMission, SKIP, ahead, applyEffects, endDay, isFinished, missionById, MISSIONS, newLife, nextMissions, resolve, stageOf, walkAway, waits} from './director'
 import {toHoodJob, walkableNear, type StoryJobPlan} from './job'
 import {MOMENTS, momentFlag} from './moments'
 import {layFinds} from './challenge/run'
@@ -33,7 +33,7 @@ export const planKey = (mission: string, approach: string): string => `${mission
 export type StoryLevel = {level: Level; plans: Readonly<Record<string, StoryJobPlan>>; picks: Readonly<Record<string, readonly number[]>>; /** stickers lying about the street whatever the mission: THE ALBUM's own, found in free roam (things.ts) */ free: readonly number[]}
 
 /** the story as it stands in this run: the director's state, the open plan, and the complication's answer once given */
-export type StoryPlay = {state: StoryState; plan: string | null; choice: string | null; /** the complication was put to him since the last step */ asked: boolean}
+export type StoryPlay = {state: StoryState; plan: string | null; choice: string | null; /** the complication was put to him since the last step */ asked: boolean; /** the last word (a shared chapter's `close`) was put to him */ closing?: boolean}
 
 export const newPlay = (state: StoryState = newLife()): StoryPlay => ({state, plan: null, choice: null, asked: false})
 
@@ -176,12 +176,32 @@ export function wantsComplication(run: HoodRun, play: StoryPlay): Mission | null
   return run.sim.step > j.from && run.sim.step < j.from + j.steps ? m : null
 }
 
+/** the last word, told as it happens (the screenplay's third scene): who asks it is heard, the answer lands at once */
+export const closeFlag = (mission: string) => `story:close:${mission}`
+export function closeTalk(m: Mission): TalkScript | null {
+  if (!m.close) return null
+  const k = `story.m.${m.id}.z`
+  return {who: m.giver, start: 'z', narration: true, nodes: {z: {id: 'z', who: m.giver, line: k, choices: m.close.choices.map(c => ({key: `${k}.${c.id}`, to: null, effect: `story:close:${c.id}` as const}))}}}
+}
+
+/** the open mission wants its last word now: he is on its last step, the complication is behind him, the word not yet said */
+export function wantsClose(run: HoodRun, play: StoryPlay): Mission | null {
+  if (!play.plan || play.closing || run.job !== 'active') return null
+  const m = missionById(play.plan.split('/')[0]!)
+  const j = run.level.hood!.jobs[0]
+  if (!m?.close || !j || play.state.flags[closeFlag(m.id)] !== undefined) return null
+  if (m.complication && !play.choice) return null
+  return run.sim.step === j.from + j.steps - 1 ? m : null
+}
+
 /** a step of the open mission was done: the complication may be put to him again if he walked away from it */
 export const stepDone = (play: StoryPlay): StoryPlay => (play.asked && !play.choice ? {...play, asked: false} : play)
 
 export type StoryAct =
   | {k: 'accepted'; mission: Mission; approach: string}
   | {k: 'answered'; choice: string}
+  /** the last word of a shared chapter was said */
+  | {k: 'closed'; choice: string}
   | {k: 'day'; events: StoryEvent[]}
   | {k: 'dropped'; mission: Mission}
   /** a quiet chapter let go: the host finishes it at once */
@@ -220,6 +240,13 @@ export function applyEffect(run: HoodRun, sl: StoryLevel, play: StoryPlay, effec
     return {play: next, act: {k: 'skipped', mission: m}}
   }
   if (what === 'answer' && a && play.plan) return {play: {...play, choice: a, asked: true}, act: {k: 'answered', choice: a}}
+  // the last word: it changes people, things and promises now (the indicators say so as he answers), once
+  if (what === 'close' && a && play.plan) {
+    const m = missionById(play.plan.split('/')[0]!), c = m?.close?.choices.find(x => x.id === a)
+    if (!m || !c || play.state.flags[closeFlag(m.id)] !== undefined) return {play, act: null}
+    const out = applyEffects(play.state, [...c.effects, {flag: closeFlag(m.id), v: c.id}])
+    return {play: {...play, state: out.state, closing: true}, act: {k: 'closed', choice: a}}
+  }
   if (what === 'end-day' && !play.plan) {
     const out = endDay(play.state), next = {...play, state: out.state}
     syncOffers(run, sl, next)
@@ -339,12 +366,12 @@ export function startAt(club: string | null | undefined, missionId?: string | nu
 export function fastForward(state: StoryState, missionId: string, cap = 200): StoryState {
   let s = state
   // a big night's prep or Monday: the word is heard and the table sat at as soon as its night is ahead
-  const night = missionById(missionId)?.prep ?? null, track = trackOfMission(missionId)
+  const night = missionById(missionId)?.prep ?? null, track = trackOfMission(missionId), shared = !!missionById(missionId)?.shared
   for (let i = 0; i < cap && !nextMissions(s).some(o => o.mission.id === missionId) && !isFinished(s); i++) {
     if (night && heistAhead(s, ahead(s))?.night === night && !s.flags[tableFlag(night)]) { s = {...s, flags: {...s.flags, [wordFlag(night)]: true, [tableFlag(night)]: true}}; continue }
     const offers = nextMissions(s), main = offers.find(o => o.why === 'main')
     // a club track's station: the stations before it on the same track are lived first, as they come
-    const pre = track ? offers.find(o => o.mission.id !== missionId && trackOfMission(o.mission.id) === track) : undefined
+    const pre = track ? offers.find(o => o.mission.id !== missionId && trackOfMission(o.mission.id) === track) : shared ? offers.find(o => o.mission.id !== missionId && !!o.mission.shared && o.mission.age <= (missionById(missionId)?.age ?? 0)) : undefined
     if (!pre && !main && waits(s) > 0) { s = endDay(s).state; continue }
     const o = pre ?? main ?? offers[0]!
     s = resolve(acceptMission(s, o.mission.id, o.approaches[0]!.id)).state

@@ -39,6 +39,13 @@ export const MEMORIES: readonly {key: string; when: (s: S) => boolean; to: strin
   {key: 'story.m.handed-on.a.the-scarf', when: s => s.flags['story:scarf'] === 'given' && s.keeps.includes('scarf'), to: 'story.m.handed-on.a.the-scarf.back'},
   {key: 'story.m.handed-on.aftermath', when: is('story:handed', 'later'), to: 'story.m.handed-on.aftermath.later'},
   // the key at fifty: who locked up is who walks him home
+  // the shared chapters (script/): what he did at seven is said back to him at seven, nine and sixteen
+  {key: 'story.m.f02-colour.offer', when: is('script:F01:place', 'kept'), to: 'story.m.f02-colour.offer.kept'},
+  {key: 'story.m.f03-window.offer', when: is('script:F02:told', 'kept'), to: 'story.m.f03-window.offer.quiet'},
+  {key: 'story.m.f09-place.offer', when: is('script:F02:told', 'feeling'), to: 'story.m.f09-place.offer.feeling'},
+  {key: 'story.m.f09-place.offer', when: is('script:F01:place', 'kept'), to: 'story.m.f09-place.offer.kept'},
+  {key: 'story.m.f12-face.offer', when: is('script:F01:place', 'drawn'), to: 'story.m.f12-face.offer.drawn'},
+  {key: 'story.m.f11-last.offer', when: is('script:F10:cost', 'loan'), to: 'story.m.f11-last.offer.owed'},
   ...(['given', 'kept'] as const).map(v => ({key: 'story.m.the-way-home.offer', when: is('story:key', v), to: `story.m.the-way-home.offer.${v}`})),
 ]
 export const remembered = (s: S, key: string): string => MEMORIES.find(m => m.key === key && m.when(s))?.to ?? key
@@ -60,6 +67,17 @@ export const AFTER: readonly {mission: string; when: (s: S) => boolean; key: str
   {mission: 'their-first', when: is('story:small-shirt', 'dads'), key: 'story.mem.small-shirt.dads'},
   {mission: 'the-shutters', when: on('story:sold-album'), key: 'story.mem.album-back'},
   {mission: 'her-seat', when: () => true, key: 'story.mem.dad-shift'},
+  // what an act left (lib/life/hood/acts): said on its own aftermath card, and a chapter later
+  ...(['clear', 'with-mum', 'hiss'] as const).map(v => ({mission: 'open-radio', when: is('script:OPEN:station', v), key: `story.mem.act.station.${v}`})),
+  ...(['assist', 'score', 'recovered'] as const).map(v => ({mission: 'open-wall', when: is('script:OPEN:first-touch', v), key: `story.mem.act.touch.${v}`})),
+  ...(['stub', 'badge', 'photo', 'pennant'] as const).map(v => ({mission: 'f01-drawer', when: is('script:F01:thing', v), key: `story.mem.act.drawer.${v}`})),
+  {mission: 'f03-window', when: s => typeof s.flags['script:F03:gap'] === 'number' && (s.flags['script:F03:gap'] as number) > 0, key: 'story.mem.act.gap'},
+  {mission: 'f03-window', when: is('script:F03:gap', 0), key: 'story.mem.act.no-gap'},
+  ...(['careful', 'torn'] as const).map(v => ({mission: 'f06-envelope', when: is('script:F06:opened', v), key: `story.mem.act.packet.${v}`})),
+  {mission: 'f07-holder', when: is('script:F06:opened', 'torn'), key: 'story.mem.act.packet.torn-later'},
+  {mission: 'f09-place', when: s => ((s.flags['script:F09:echo'] as number) ?? 0) >= 2, key: 'story.mem.act.echo.in-time'},
+  {mission: 'f11-last', when: is('script:F11:timetable', 'read'), key: 'story.mem.act.timetable.read'},
+  {mission: 'f12-face', when: on('script:F01:thing'), key: 'story.mem.act.drawer.again'},
   // the child speaks (authored, never a real person)
   {mission: 'their-first', when: is('story:their-first', 'stayed'), key: 'story.child.their-first.stayed'},
   {mission: 'their-first', when: () => true, key: 'story.child.their-first'},

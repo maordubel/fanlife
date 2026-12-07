@@ -25,7 +25,8 @@ export const ROUTES: readonly RouteId[] = ['family', 'ultras', 'away', 'member',
 
 /** what an outcome changes */
 export type Effect =
-  | {flag: string; v?: string | number | boolean}
+  /** `when`: only if that flag holds that value now (a promise made earlier is kept here) */
+  | {flag: string; v?: string | number | boolean; when?: [string, string | number | boolean]}
   | {bond: string; n: number}
   | {money: number}
   | {rep: number}
@@ -91,6 +92,11 @@ export type Mission = {
   /** indoors the flat and the school have one lens (rule life-one-lens-at-home); a mission that needs the room's own
    *  corner lens asks for it here, and has it only while it runs */
   lens?: 'corner'
+  /** a shared chapter of the screenplay (`script/`): the scene ids it plays; it comes first among the small jobs */
+  shared?: readonly string[]
+  /** the last word (the screenplay's third scene): asked on the last step, answered before the end; changes people,
+   *  things and promises at once (`play.ts → closeTalk`) */
+  close?: Complication
 }
 
 export type OpenMission = {id: string; approach: string}
