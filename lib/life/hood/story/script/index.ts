@@ -7,11 +7,13 @@ import {STAGES, type Mission, type StageId} from '../types'
 import type {Challenge} from '../challenge/table'
 import {CHAPTERS} from './chapters'
 import {BIO_MISSIONS} from './bio'
+import {CARDS, CARD_MISSIONS} from './cards'
 import type {ActId, Chapter} from './types'
 
 export {CHAPTERS} from './chapters'
 export {BIOS, BIO_MISSIONS, biosOf, leaningsOf, opensOf, bioFlag, leanFlag, bioMissionId, type BioId} from './bio'
 export * from './types'
+export {CARDS, CARD_MISSIONS, CARD_AFTER, cardOf, cardMission, actVariant, type Card} from './cards'
 
 const stageAt = (age: number): StageId => (STAGES.find(x => age >= x.ages[0] && age <= x.ages[1]) ?? STAGES[STAGES.length - 1]!).id
 
@@ -27,10 +29,10 @@ export function chapterMission(c: Chapter): Mission {
   }
 }
 
-export const SCRIPT_MISSIONS: readonly Mission[] = [...CHAPTERS.map(chapterMission), ...BIO_MISSIONS]
+export const SCRIPT_MISSIONS: readonly Mission[] = [...CHAPTERS.map(chapterMission), ...BIO_MISSIONS, ...CARD_MISSIONS]
 /** the ways of the chapters that play as a challenge, by `mission/way` (merged into `challenge/table.ts`) */
-export const SCRIPT_CHALLENGES: Readonly<Record<string, Challenge>> = Object.fromEntries(CHAPTERS.flatMap(c => c.ways.flatMap(w => w.challenge ? [[`${c.id}/${w.id}`, w.challenge]] : [])))
-const ACT_BY_SAY: ReadonlyMap<string, ActId> = new Map(CHAPTERS.flatMap(c => Object.entries(c.acts ?? {})))
+export const SCRIPT_CHALLENGES: Readonly<Record<string, Challenge>> = Object.fromEntries([...CHAPTERS, ...CARDS].flatMap(c => c.ways.flatMap(w => w.challenge ? [[`${c.id}/${w.id}`, w.challenge]] : [])))
+const ACT_BY_SAY: ReadonlyMap<string, ActId> = new Map([...CHAPTERS, ...CARDS].flatMap(c => Object.entries(c.acts ?? {})))
 /** a step's line that, once said, opens a real act (`lib/life/hood/acts`) */
 export const actAfterSay = (say: string | null | undefined): ActId | null => (say ? ACT_BY_SAY.get(say) ?? null : null)
 export const chapterOf = (id: string): Chapter | null => CHAPTERS.find(c => c.id === id) ?? null

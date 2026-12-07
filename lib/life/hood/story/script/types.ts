@@ -14,9 +14,10 @@ import type {Challenge} from '../challenge/table'
 import type {FailKind} from '../miss'
 import type {QuestId} from '../tracks/types'
 import type {Cond, Effect, StoryStep} from '../types'
+import {CARD_ACTS} from '../../acts/card-ids'
 
 /** the activities played as a real act on touch (`lib/life/hood/acts`), each opened by one line of the street */
-export const ACTS = ['radio-dial', 'first-touch', 'drawer-pull', 'coin-count', 'packet-open', 'terrace-echo', 'last-bus'] as const
+export const ACTS = ['radio-dial', 'first-touch', 'drawer-pull', 'coin-count', 'packet-open', 'terrace-echo', 'last-bus', ...CARD_ACTS] as const
 export type ActId = typeof ACTS[number]
 
 export type ScriptWay = {

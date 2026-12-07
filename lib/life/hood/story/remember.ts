@@ -9,6 +9,7 @@
  * Words in `arc-words.ts` (`story.mem.*` and the `.offer.<what>` / `.aftermath.<what>` variants).
  */
 import type {StoryState} from './types'
+import {CARD_AFTER} from './script/cards'
 
 type S = Pick<StoryState, 'flags' | 'keeps'>
 const is = (f: string, v: string | number | boolean = true) => (s: S) => s.flags[f] === v
@@ -77,6 +78,7 @@ export const AFTER: readonly {mission: string; when: (s: S) => boolean; key: str
   {mission: 'f07-holder', when: is('script:F06:opened', 'torn'), key: 'story.mem.act.packet.torn-later'},
   {mission: 'f09-place', when: s => ((s.flags['script:F09:echo'] as number) ?? 0) >= 2, key: 'story.mem.act.echo.in-time'},
   {mission: 'f11-last', when: is('script:F11:timetable', 'read'), key: 'story.mem.act.timetable.read'},
+  ...CARD_AFTER,
   {mission: 'f12-face', when: on('script:F01:thing'), key: 'story.mem.act.drawer.again'},
   // the child speaks (authored, never a real person)
   {mission: 'their-first', when: is('story:their-first', 'stayed'), key: 'story.child.their-first.stayed'},
