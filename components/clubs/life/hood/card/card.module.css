@@ -185,11 +185,13 @@
 .banner[data-major='true'] span { color: color-mix(in srgb, var(--lg-on-accent) 80%, transparent); }
 :is(.toast, .place, .banner)[data-phase='exit'] { animation: laneOut 220ms ease-in both; }
 
-/* the reward stamp: the turnstile's rubber stamp, thumped on the glass beside the masthead, in the club's ink */
+/* the reward stamp: the turnstile's rubber stamp, thumped onto his ticket stub (the masthead), in the club's ink —
+   on the HUD, never on the street's middle */
 .stamp {
-  position: absolute; z-index: 31; inset-block-start: calc(var(--stack-b, 136px) + 56px); inset-inline-end: 18px;
-  inline-size: 132px; block-size: 132px; display: grid; place-items: center; pointer-events: none;
-  color: var(--lg-accent); transform: rotate(-12deg);
+  position: absolute; z-index: 31; inset-block-start: max(4px, calc(var(--stack-b, 136px) - 92px)); inset-inline-end: calc(var(--map, 76px) + 28px);
+  inline-size: 112px; block-size: 112px; display: grid; place-items: center; pointer-events: none;
+  color: var(--lg-accent); transform: rotate(-12deg); border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--lg-navy) 82%, transparent) 0 62%, transparent 70%);
   filter: drop-shadow(0 0 18px color-mix(in srgb, var(--lg-accent) 45%, transparent));
   animation: stampThump 460ms cubic-bezier(.2, 1.6, .4, 1) both;
 }
@@ -199,7 +201,7 @@
 .stamp circle:last-child { stroke-width: 2.5; }
 .stamp span { max-inline-size: 100px; text-align: center; font-family: var(--lg-head); font-size: 1.375rem; line-height: .95; letter-spacing: .04em; text-transform: uppercase; text-shadow: 0 0 1px currentColor; }
 .stamp[data-phase='exit'] { animation: laneOut 300ms ease-in both; }
-@media (min-width: 900px) { .stamp { inset-block-start: 180px; inset-inline-end: auto; inset-inline-start: calc(50% + 140px); inline-size: 156px; block-size: 156px; } }
+@media (min-width: 900px) { .stamp { inset-block-start: max(8px, calc(var(--stack-b, 160px) - 120px)); inset-inline-end: auto; inset-inline-start: min(calc(28rem - 60px), 40vw); inline-size: 140px; block-size: 140px; } }
 
 /* ───── what the cards print ───── */
 .lead { font-family: var(--lg-head); font-size: 1.625rem; line-height: 1.05; letter-spacing: .01em; text-transform: uppercase; color: var(--ink); text-wrap: balance; }

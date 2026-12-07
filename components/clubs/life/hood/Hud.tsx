@@ -3,7 +3,7 @@
  * LIFE · the game — the HUD over the street, round 4 "the floodlit programme" (docs/life/ui-critique-r4.md).
  * What he READS is one compact cluster at the top: the masthead (clock, chapter, the job and its way, the mission's
  * clock) with the ticket stub under it (heart, album, cash, the people who remember him), the map beside it as an
- * enamel badge, the pause on the masthead. What his THUMB does is one arc at the bottom (sprint, talk, eyes, bag).
+ * enamel badge with the pause under it. What his THUMB does is one arc at the bottom (sprint, talk, eyes, bag).
  * The middle 60% of the screen is the street's. Toasts, the place, banners and stamps go through the card queue
  * (card/bus.ts); the voice is a film subtitle at the foot. Landscape phones and desks have their own layouts (CSS).
  * What moves every frame (breath, a knock's wait, who is in reach) is written straight onto the elements by the host
@@ -127,7 +127,6 @@ export function Hud(p: HudProps) {
             <span className={ui.kick}>{p.kicker}</span>
             {p.opening && <Spin w={w} size="sm" />}
             {p.hello && <span className={ui.hello}>{p.hello}</span>}
-            <button type="button" className={ui.pause + ' min-h-tap'} aria-label={w('hood.hud.pause')} onClick={p.onPause}><Icon n="pause" /><kbd aria-hidden="true">{w('hud.key.esc')}</kbd></button>
           </p>
           <div className={ui.jobRow}>
             {p.onNotebook
@@ -159,6 +158,7 @@ export function Hud(p: HudProps) {
             <svg className={ui.ring} viewBox="0 0 100 100" aria-hidden="true"><circle className={ui.ringBg} cx="50" cy="50" r={RING_R} /><circle ref={refs.ring} className={ui.ringFg} cx="50" cy="50" r={RING_R} strokeDasharray={RING_LEN} strokeDashoffset={RING_LEN} /></svg>
             <kbd aria-hidden="true">{HOTKEYS.map}</kbd>
           </button>
+          <button type="button" className={ui.pause + ' min-h-tap'} aria-label={w('hood.hud.pause')} onClick={p.onPause}><Icon n="pause" /><kbd aria-hidden="true">{w('hud.key.esc')}</kbd></button>
           {p.onTable && <button type="button" className={ui.glass + ' ' + ui.iconBtn + ' min-h-tap'} aria-label={w('story.heist.table.hud')} data-life="hood-table-btn" onClick={p.onTable}><Icon n="ticket" /></button>}
         </div>
       </div>

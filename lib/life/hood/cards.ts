@@ -58,7 +58,11 @@ export function push<V>(q: CardQueue<V>, card: QCard<V>, now: number): CardQueue
 }
 
 /** a modal mounted by a screen of its own (a card the host shows outside the queue) holds the small things back too */
-export const holdOutside = <V>(q: CardQueue<V>, on: boolean, now: number): CardQueue<V> => step({...q, outside: Math.max(0, q.outside + (on ? 1 : -1))}, now)
+export function holdOutside<V>(q: CardQueue<V>, on: boolean, now: number): CardQueue<V> {
+  // a screen coming up sends the small things on the glass out (they were shown), exactly as a modal of the queue does
+  const shown = on ? q.shown.map(s => (s.leaving === null && !CARD_SPEC[s.card.kind].modal && s.card.kind !== 'sheet' ? {...s, leaving: now} : s)) : q.shown
+  return step({...q, shown, outside: Math.max(0, q.outside + (on ? 1 : -1))}, now)
+}
 
 export function dismiss<V>(q: CardQueue<V>, id: string, now: number): CardQueue<V> {
   return step({...q, shown: q.shown.map(s => (s.card.id === id && s.leaving === null ? {...s, leaving: now} : s)), waiting: q.waiting.filter(w => w.card.id !== id)}, now)

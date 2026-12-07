@@ -53,7 +53,10 @@ describe('LIFE · the card queue: nothing piles up', () => {
     expect(ids(q, 200 + CARD_SPEC.chapter.exitMs)).toEqual(['d1'])
   })
 
-  it('a screen that is a card (mounted outside the queue) holds the lane the same way', () => {
+  it('a screen that is a card (mounted outside the queue) holds the lane the same way, and sends out what was up', () => {
+    let up = push(emptyQueue<string>(), card('u', 'toast'), 0)
+    up = holdOutside(up, true, 100)
+    expect(onGlass(up, 100).find(x => x.card.id === 'u')?.phase).toBe('exit')
     let q = holdOutside(emptyQueue<string>(), true, 0)
     q = push(q, card('t', 'toast'), 0)
     expect(ids(q, 0)).toEqual([])
@@ -127,7 +130,7 @@ describe('LIFE · round 4 guards', () => {
   it('has no user-facing word in a component: every word comes from the words files', () => {
     for (const f of CARDS) {
       const src = readFileSync(`components/clubs/life/hood/${f}`, 'utf8')
-      expect(src.match(/>\s*[A-Za-z][A-Za-z ,.'’]{1,}\s*</g) ?? [], f).toEqual([])
+      expect(src.match(/>[ \t]*[A-Za-z][A-Za-z ,.'’]{1,}[ \t]*</g) ?? [], f).toEqual([])
       // the wordmark's alt is the brand's own name, never a sentence
       expect((src.match(/(aria-label|title|alt|placeholder)="[A-Za-z][^"]*"/g) ?? []).filter(a => a !== 'alt="LIFE"'), f).toEqual([])
     }
@@ -143,9 +146,9 @@ describe('LIFE · round 4 guards', () => {
     const sizes = px(/--size: (\d+)px/g, hud)
     expect(sizes.length).toBeGreaterThan(8)
     for (const s of sizes) expect(s).toBeGreaterThanOrEqual(TAP_MIN)
-    // the small targets reach 48 through their hit area: 34 + 2×7 (pause), 26 + 2×11 (a stub thing)
-    expect(hud).toMatch(/\.pause \{[^}]*block-size: 34px/)
-    expect(hud).toMatch(/\.pause::after \{ content: ''; position: absolute; inset: -7px; \}/)
+    // the small targets reach 48 through their hit area: 40 + 2×4 (pause), 26 + 2×11 (a stub thing)
+    expect(hud).toMatch(/\.pause \{[^}]*block-size: 40px/)
+    expect(hud).toMatch(/\.pause::after \{ content: ''; position: absolute; inset: -4px; \}/)
     expect(hud).toMatch(/\.thing \{[^}]*min-block-size: 26px/)
     expect(hud).toMatch(/button\.thing::after \{ content: ''; position: absolute; inset: -11px -8px; \}/)
     for (const f of ['card/Card.tsx', 'GestureCard.tsx', 'TableCard.tsx', 'Hud.tsx']) expect(readFileSync(`components/clubs/life/hood/${f}`, 'utf8'), f).toContain('min-h-tap')

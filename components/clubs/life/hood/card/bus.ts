@@ -52,3 +52,6 @@ export function useHoldLane(on = true) {
     return () => cardBus.hold(false)
   }, [on])
 }
+
+// the QA stands only (app/qa/**): the bus is reachable from the page, so a shot can put several cards up at once
+if (typeof window !== 'undefined' && window.location.pathname.startsWith('/qa/')) (window as unknown as {__hoodCards?: unknown}).__hoodCards = cardBus
