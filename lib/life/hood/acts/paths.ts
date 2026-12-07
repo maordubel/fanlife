@@ -364,7 +364,8 @@ registerAct<Steps>({
   words: () => words('four-sightlines'),
   meter: s => 1 - blocked(s.h) / s.h.length,
   draw: (g, W, H, s, ink) => {
-    g.fillStyle = ink.accent; g.globalAlpha = 0.35; g.fillRect(0, 0, W, H * 0.1); g.globalAlpha = 1
+    // the pitch lies below the lowest step (the front row): looking down the terrace at it
+    g.fillStyle = ink.accent; g.globalAlpha = 0.35; g.fillRect(0, H * 0.86, W, H * 0.14); g.globalAlpha = 1
     for (let r = 0; r < STEPS.rows; r++) { g.fillStyle = ink.b2; g.fillRect(0, (STEPS.y0 + r * STEPS.dy + 0.06) * H, W, H * 0.05) }
     const bl = new Set(s.h.map((_, i) => i).filter(i => isBlocked(s.h, i)))
     s.h.forEach((v, i) => {
