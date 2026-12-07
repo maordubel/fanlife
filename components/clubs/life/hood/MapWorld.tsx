@@ -49,9 +49,9 @@ function Roof({b}: {b: Building}) {
   const {x0, x1, z0, z1, h} = b, w = x1 - x0, dz = z1 - z0
   if (b.roof === 'tile') {
     const t = TILE[b.tone % TILE.length]!, rise = Math.min(2.2, Math.min(w, dz) * 0.32)
-    if (w >= dz) { const zm = (z0 + z1) / 2, d = Math.min(dz / 2, w / 2) * 0.9, L = P(x0 + d, zm, h + rise), Rr = P(x1 - d, zm, h + rise)
+    if (w >= dz) { const zm = (z0 + z1) / 2, d = Math.min(dz / 2, w / 2) * 0.55, L = P(x0 + d, zm, h + rise), Rr = P(x1 - d, zm, h + rise)
       return <g className={t}><polygon points={poly([P(x0, z0, h), P(x1, z0, h), Rr, L])} className={css.mRoofBack} /><polygon points={poly([P(x0, z0, h), P(x0, z1, h), L])} className={css.mRoofSide} /><polygon points={poly([P(x1, z0, h), P(x1, z1, h), Rr])} className={css.mRoofSide} /><polygon points={poly([P(x0, z1, h), P(x1, z1, h), Rr, L])} className={css.mRoofFront} /><polyline points={poly([L, Rr])} className={css.mRidge} /></g> }
-    const xm = (x0 + x1) / 2, d = Math.min(w / 2, dz / 2) * 0.9, F = P(xm, z1 - d, h + rise), B = P(xm, z0 + d, h + rise)
+    const xm = (x0 + x1) / 2, d = Math.min(w / 2, dz / 2) * 0.55, F = P(xm, z1 - d, h + rise), B = P(xm, z0 + d, h + rise)
     return <g className={t}><polygon points={poly([P(x0, z0, h), P(x1, z0, h), B])} className={css.mRoofBack} /><polygon points={poly([P(x0, z0, h), P(x0, z1, h), F, B])} className={css.mRoofSide} /><polygon points={poly([P(x1, z0, h), P(x1, z1, h), F, B])} className={css.mRoofBack} /><polygon points={poly([P(x0, z1, h), P(x1, z1, h), F])} className={css.mRoofFront} /><polyline points={poly([B, F])} className={css.mRidge} /></g>
   }
   if (b.roof === 'green' || b.roof === 'slate') {
