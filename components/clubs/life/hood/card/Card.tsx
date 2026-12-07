@@ -111,7 +111,7 @@ export function CardLane({reduced}: {reduced?: boolean}) {
   const q = useLane()
   const list = onGlass(q, typeof performance !== 'undefined' ? performance.now() : 0)
   // the banner (a popup) heads the column, the toasts under it
-  const top = list.filter(x => x.card.kind === 'toast' || x.card.kind === 'popup').reverse()
+  const top = list.filter(x => x.card.kind === 'toast' || x.card.kind === 'popup').sort((a, b) => b.layer - a.layer)
   const stamp = list.find(x => x.card.kind === 'stamp')
   return (
     <>
