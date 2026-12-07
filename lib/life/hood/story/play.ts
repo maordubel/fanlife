@@ -162,10 +162,11 @@ function storyTalkPlain(play: StoryPlay, who: PersonId): TalkScript {
 }
 
 /** the complication, told as it happens: nobody in the street says it, he answers it (or leaves it, and it comes back) */
-export function complicationTalk(m: Mission): TalkScript | null {
+export function complicationTalk(m: Mission, state?: StoryState): TalkScript | null {
   if (!m.complication) return null
   const k = `story.m.${m.id}.c`
-  return {who: m.giver, start: 'c', narration: true, nodes: {c: {id: 'c', who: m.giver, line: k, mood: 'surprised', choices: m.complication.choices.map(c => ({key: `${k}.${c.id}`, to: null, effect: `story:answer:${c.id}` as const}))}}}
+  // the line may be said the way his life makes it (`remember.ts`: who is at the door, for one)
+  return {who: m.giver, start: 'c', narration: true, nodes: {c: {id: 'c', who: m.giver, line: state ? remembered(state, k) : k, mood: 'surprised', choices: m.complication.choices.map(c => ({key: `${k}.${c.id}`, to: null, effect: `story:answer:${c.id}` as const}))}}}
 }
 
 /** the open mission wants its complication now: at least one of his steps is done, the last one is not, and it is unanswered */

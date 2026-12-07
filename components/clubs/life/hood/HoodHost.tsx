@@ -758,7 +758,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       return
     }
     const cm = wantsComplication(run, playRef.current)
-    if (cm) { setPlay({...playRef.current, asked: true}); const c = complicationTalk(cm); if (c) openScript(c) }
+    if (cm) { setPlay({...playRef.current, asked: true}); const c = complicationTalk(cm, playRef.current.state); if (c) openScript(c) }
     // a shared chapter's last word, on its last step (story/play.ts → wantsClose)
     else { const zm = wantsClose(run, playRef.current); if (zm) { setPlay({...playRef.current, closing: true}); const z = closeTalk(zm); if (z) openScript(z) } }
   }, [sl, setPlay, nightOf, club.id, persist, showBanner, w, go, openScript, showNotes, playFilm, cue])

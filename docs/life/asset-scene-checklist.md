@@ -123,8 +123,8 @@ Generated 6.12.2026 from the owner's full production screenplay and the master c
 | CROWD.01 | The back row sings late | — | Pogi, Yosef, Melamed, Noam, Yevgeny | — | — | terrace-echo | fast | crowd, drum, rain | built (crowd-sings-late + act banner-crew once round 3's chapters acts land) |
 | CROWD.02 | Who did the work? | hall | Efi, Soko, Shachor, Michel | photo | — | one-exposure | slow | chant | built (crowd-the-work + act who-was-there) |
 | CROWD.03 | The argument on a ticket | stand | Pogi, Freddy | ticket, table | — | ticket-desk | slow | crowd | built (crowd-the-ticket + act ticket-desk) |
-| FAMEND | A seat for Dad | — | Pogi, Kobi | ticket, album, calendar, key, boots | — | ticket-desk | slow | chant, rain, door, tram/train | to build |
-| FAMEND.01 | The person at the door | — | Pogi, Kobi | ticket, album, calendar, key, boots | — | ticket-desk | slow | chant, rain, door, tram/train | partial (the-empty-seat chapter) |
+| FAMEND | A seat for Dad | home (the door) → corner | Pogi, Kobi (waiting at the corner), the one at the door (trainee, partner, child, or nobody) | keys, two tickets, travel card, coat, boots / calendar / album | age 60 | pocket-check (ticket-desk family) | slow | door, keys, rain | built (famend-door + act pocket-check) |
+| FAMEND.01 | The person at the door | home (the door) | Pogi, Kobi, the one at the door | keys, two tickets, travel card, the thing handed over | age 60 | pocket-check | slow | door, keys | built (famend-door complication + last word) |
 | BUS | Two ledgers | street | Pogi, Amit, Michal | ticket, drawer, key, badge, contract, chair | — | four-journeys | fast | chant, rain, door, bus | built (bus-minimum-order, bus-saturday, bus-envelope, bus-the-offer, bus-one-vote, bus-below-the-line) |
 | BUS.01 | The minimum order | street | Pogi | badge, envelope | — | four-journeys | slow | door, bus, phone, footsteps | built (bus-minimum-order + act who-was-there) |
 | BUS.02 | The Saturday contract | bus | Pogi, Amit | ticket | — | four-journeys | fast | rain, bus, tram/train | built (bus-saturday + act four-journeys) |
@@ -132,10 +132,10 @@ Generated 6.12.2026 from the owner's full production screenplay and the master c
 | BUS.04 | The offer with a hole in it | — | Pogi | — | — | four-journeys | slow | bus | built (bus-the-offer) |
 | BUS.05 | One vote Pogi cannot cast | bus | Pogi, Michal | key, chair | — | late-shift | slow | door, bus | built (bus-one-vote + act who-was-there) |
 | BUS.06 | The name below the line | — | Pogi | key, chair | — | four-journeys | slow | rain, bus, footsteps, tram/train | built (bus-below-the-line + act four-journeys) |
-| FOUND | The hall before the signature | hall | Pogi, Efi, Asaf | key, ball, shirt, whistle, chair, table | — | kit-detective | slow | crowd, whistle, chant, rain | to build |
-| FOUND.01 | The quiet morning | hall | Pogi, Efi | key, chair | — | — | slow | chant, rain, tram/train | to build |
-| FOUND.02 | Three people who said yes | hall | Pogi, Asaf | table | — | terrace-echo | slow | crowd, chant, rain, tram/train | to build |
-| FOUND.03 | The first whistle | street | Pogi, Efi | key, ball, shirt, chair | — | kit-detective | slow | crowd, rain, door, traffic | to build |
+| FOUND | The hall before the signature | hall | Pogi, Efi, Asaf | key, ball, shirt, whistle, chair, table | age 39 (Hapoel Tel Aviv track) | kit-detective | slow | crowd, whistle, chant, rain | built (found-morning, found-yeses, found-whistle; Hapoel Tel Aviv only) |
+| FOUND.01 | The quiet morning | hall | Pogi, Efi | key, shutters, chairs | age 39 | — (carry: the chairs) | slow | chant, rain, tram/train | built (found-morning) |
+| FOUND.02 | Three people who said yes | hall | Pogi, Asaf, three volunteers | table, three job cards, cashbook, pen | age 39 | three-yeses | slow | crowd, chant, rain, tram/train | built (found-yeses + act three-yeses) |
+| FOUND.03 | The first whistle | hall | Pogi, Efi | key, ball, sixteen shirts, team sheet, mop, whistle | age 39 | spot-the-shirt (kit-detective family) | slow | crowd, rain, door, traffic | built (found-whistle + act spot-the-shirt) |
 | STREET | A street that carries on | street | Pogi, Ofir, Amit, Rafi, Aliza | radio, chalk, album, photo, calendar, key | — | tifo-mosaic | fast | radio, chant, phone, paper | built (street-five-marks, street-kiosk-quiz, street-taxi, street-shutters, street-the-name, street-two-homes, street-two-witnesses) |
 | STREET.01 | Five marks | — | Pogi | stencil | — | — | slow | paper | built (street-five-marks) |
 | STREET.02 | The kiosk quiz | — | Amit, Rafi | photo, shirt, bag | — | tifo-mosaic | slow | chant, traffic | built (street-kiosk-quiz + act tifo-mosaic) |

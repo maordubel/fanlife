@@ -299,7 +299,7 @@ export const CHAPTERS_LATE: readonly Chapter[] = [
       {id: 'he-holds', fx: [sf('LAST', 'tickets', 'dad'), owner('away-tickets', 'dad'), promise('the-last-away', 'made')]}]},
     converge: talk('dad', s('last-knock', 'end')), aftermath: [{keep: 'two-away-tickets'}]},
   /* LAST.03 + LAST.04 — through the tunnel, and who was there. Every life ends here. */
-  {id: 'last-away', scenes: ['LAST.03', 'LAST.04'], age: 60, giver: ['dad', 'dad'], place: 'ground', day: 'any', after: 'last-knock', mood: 'slow', verbs: ['terrace-echo', 'who-was-there'], fail: 'none',
+  {id: 'last-away', scenes: ['LAST.03', 'LAST.04'], age: 60, giver: ['dad', 'dad'], place: 'ground', day: 'any', after: 'famend-door', mood: 'slow', verbs: ['terrace-echo', 'who-was-there'], fail: 'none',
     ways: [
       {id: 'hand', steps: [talk('dad', s('last-away', 'hand')), go('ground')], fx: [sf('LAST', 'tunnel', 'hand'), {bond: 'dad', n: 2}], challenge: {kind: 'play', skill: 'pace', at: 'ground', who: 'dad', slow: true}},
       {id: 'his-pace', steps: [go('corner'), talk('dad', s('last-away', 'pace')), go('ground')], fx: [sf('LAST', 'tunnel', 'pace'), {bond: 'dad', n: 1}]},
@@ -311,7 +311,7 @@ export const CHAPTERS_LATE: readonly Chapter[] = [
       {id: 'give-ticket', fx: [sf('LAST', 'table', 'ticket-given'), owner('the-last-ticket', 'dad'), {bond: 'dad', n: 1}]},
       {id: 'pocket', fx: [sf('LAST', 'table', 'pocket'), {keep: 'the-last-ticket'}]}]},
     converge: talk('dad', s('last-away', 'end')),
-    aftermath: [{flag: 'story:last-away-with-dad'}, {keep: 'the-last-away'}, promise('the-last-away', 'kept', ['promise:the-last-away', 'made'])],
+    aftermath: [{flag: 'story:last-away-with-dad'}, {keep: 'the-last-away'}, promise('the-last-away', 'kept', ['promise:the-last-away', 'made']), promise('bring-it-back', 'kept', ['promise:bring-it-back', 'made'])],
     acts: {[s('last-away', 'hand')]: 'terrace-echo', [s('last-away', 'pace')]: 'terrace-echo', [s('last-away', 'young')]: 'terrace-echo'}},
 ]
 

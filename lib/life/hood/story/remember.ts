@@ -9,6 +9,7 @@
  * Words in `arc-words.ts` (`story.mem.*` and the `.offer.<what>` / `.aftermath.<what>` variants).
  */
 import type {StoryState} from './types'
+import {doorPerson} from './script/found'
 import {SEASON_AFTER, SEASON_MEMORIES} from './script/season'
 import {CARD_AFTER} from './script/cards'
 
@@ -51,11 +52,23 @@ export const MEMORIES: readonly {key: string; when: (s: S) => boolean; to: strin
   ...(['given', 'kept'] as const).map(v => ({key: 'story.m.the-way-home.offer', when: is('story:key', v), to: `story.m.the-way-home.offer.${v}`})),
   // Season One: a life that carried on after the slip (script/season.ts)
   ...SEASON_MEMORIES,
+  // the last rows (script/found.ts): who is at the door is the one his life has; Efi knows how he came to the hall
+  ...(['trainee', 'partner', 'child', 'alone'] as const).map(p => ({key: 'story.m.famend-door.c', when: (s: S) => doorPerson(s.flags) === p, to: `story.m.famend-door.c.${p}`})),
+  {key: 'story.m.found-morning.offer', when: on('bio:hall'), to: 'story.m.found-morning.offer.hall'},
+  {key: 'story.m.found-morning.offer', when: on('script:OPEN:hall-invite'), to: 'story.m.found-morning.offer.ball'},
+  {key: 'story.m.found-morning.offer', when: is('script:F22:small', 'did'), to: 'story.m.found-morning.offer.notice'},
 ]
 export const remembered = (s: S, key: string): string => MEMORIES.find(m => m.key === key && m.when(s))?.to ?? key
 
 /** what somebody says on the aftermath card because of an older choice; then the child; then Mum */
 export const AFTER: readonly {mission: string; when: (s: S) => boolean; key: string}[] = [
+  // the last rows: what the door and the table left (script/found.ts, acts/last.ts)
+  {mission: 'last-away', when: is('script:FAMEND:token', true), key: 'story.mem.famend.token'},
+  {mission: 'last-away', when: is('script:FAMEND:pocket', 'light'), key: 'story.mem.famend.light'},
+  {mission: 'found-yeses', when: is('script:FOUND:yeses', 3), key: 'story.mem.found.three'},
+  {mission: 'found-yeses', when: s => typeof s.flags['script:FOUND:yeses'] === 'number' && (s.flags['script:FOUND:yeses'] as number) < 3, key: 'story.mem.found.short'},
+  {mission: 'found-whistle', when: is('script:FOUND:chair', 'kept'), key: 'story.mem.found.chair'},
+  {mission: 'found-whistle', when: is('script:FOUND:chair', 'signature'), key: 'story.mem.found.signature'},
   {mission: 'no-reserved-place', when: is('story:scarf', 'given'), key: 'story.m.no-reserved-place.scarf-back'},
   {mission: 'dads-last-away', when: on('story:lied-once'), key: 'story.mem.bus.lied'},
   {mission: 'dads-last-away', when: on('story:told-truth'), key: 'story.mem.bus.truth'},

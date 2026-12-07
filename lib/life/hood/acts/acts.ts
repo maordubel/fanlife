@@ -15,6 +15,7 @@ import {extraDef, isExtra, type ExtraState} from './registry'
 import './chapters2'
 import './paths'
 import './cards'
+import './last'
 import type {CardCue} from './cards'
 
 export type ActCue = 'static' | 'tune' | 'kick' | 'bounce' | 'clap' | 'tick' | 'coins' | 'page' | 'sticker' | 'reveal' | 'objective' | 'keep' | 'door' | 'bus' | 'crowd-roar' | 'whistle' | 'gauge-down' | CardCue
