@@ -703,9 +703,140 @@
    "publisher": "LiveScore",
    "access": "available",
    "checkedAt": "2026-11-22"
+  },
+  {
+   "id": "s365-4757600",
+   "title": "365Scores: St. Pauli 2-1 FC Heidenheim, 2026-12-06",
+   "url": "https://webws.365scores.com/web/game/?gameId=4757600",
+   "publisher": "365Scores",
+   "access": "available",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "id": "ls-lu-1813419",
+   "title": "LiveScore: St. Pauli 2-1 FC Heidenheim, 2026-12-06 (line-ups)",
+   "url": "https://prod-cdn-public-api.livescore.com/v1/api/app/lineups/soccer/1813419",
+   "publisher": "LiveScore",
+   "access": "available",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "id": "s365-4757607",
+   "title": "365Scores: Dynamo Dresden 2-1 St. Pauli, 2026-11-28",
+   "url": "https://webws.365scores.com/web/game/?gameId=4757607",
+   "publisher": "365Scores",
+   "access": "available",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "id": "ls-lu-1813390",
+   "title": "LiveScore: Dynamo Dresden 2-1 St. Pauli, 2026-11-28 (line-ups)",
+   "url": "https://prod-cdn-public-api.livescore.com/v1/api/app/lineups/soccer/1813390",
+   "publisher": "LiveScore",
+   "access": "available",
+   "checkedAt": "2026-12-07"
   }
  ],
  "matches": [
+  {
+   "id": "a-m-2026-12-06-st-pauli-fc-heidenheim",
+   "value": {
+    "name": "St. Pauli 2-1 FC Heidenheim",
+    "on": "2026-12-06",
+    "competition": "Bundesliga 2",
+    "score": "2-1",
+    "venue": null,
+    "lineup": [
+     "Ben Voll",
+     "Tomoya Ando",
+     "Marcus Mathisen",
+     "David Nemeth",
+     "Louis Oppie",
+     "Connor Metcalfe",
+     "Sam Klein",
+     "Arkadiusz Pyrka",
+     "Branimir Hrgota",
+     "Abdoulie Ceesay",
+     "Youssoupha Niang"
+    ],
+    "bench": [
+     "Lars Ritzka",
+     "Erik Ahlstrand",
+     "Matias Rasmussen",
+     "Ricky-Jade Jones",
+     "Martijn Kaars",
+     "Dimitar Mitov",
+     "Adam Dzwigala",
+     "Rony Jansson",
+     "Taichi Hara"
+    ],
+    "scorers": [
+     "David Nemeth",
+     "Arkadiusz Pyrka"
+    ]
+   },
+   "sources": [
+    "s365-4757600",
+    "ls-lu-1813419"
+   ],
+   "researchedAt": "2026-12-07",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "notes": "Two publishers (365Scores, LiveScore) agree on date, clubs, score and the starting eleven (≥10 of 11 surnames); both print the same scorers.",
+   "confidence": 3,
+   "status": "approved",
+   "approvedAt": "2026-12-07",
+   "approvedBy": "automated:cross-source-review-league-lineups-st-pauli"
+  },
+  {
+   "id": "a-m-2026-11-28-dynamo-dresden-st-pauli",
+   "value": {
+    "name": "Dynamo Dresden 2-1 St. Pauli",
+    "on": "2026-11-28",
+    "competition": "Bundesliga 2",
+    "score": "2-1",
+    "venue": null,
+    "lineup": [
+     "Ben Voll",
+     "Tomoya Ando",
+     "Marcus Mathisen",
+     "David Nemeth",
+     "Erik Ahlstrand",
+     "Joel Chima Fujita",
+     "Eric Smith",
+     "Arkadiusz Pyrka",
+     "Branimir Hrgota",
+     "Abdoulie Ceesay",
+     "Youssoupha Niang"
+    ],
+    "bench": [
+     "Sam Klein",
+     "Connor Metcalfe",
+     "Taichi Hara",
+     "Martijn Kaars",
+     "Dimitar Mitov",
+     "Adam Dzwigala",
+     "Rony Jansson",
+     "Lars Ritzka",
+     "Matias Rasmussen"
+    ],
+    "scorers": [
+     "Erik Ahlstrand"
+    ]
+   },
+   "sources": [
+    "s365-4757607",
+    "ls-lu-1813390"
+   ],
+   "researchedAt": "2026-12-07",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "notes": "Two publishers (365Scores, LiveScore) agree on date, clubs, score and the starting eleven (≥10 of 11 surnames); both print the same scorers.",
+   "confidence": 3,
+   "status": "approved",
+   "approvedAt": "2026-12-07",
+   "approvedBy": "automated:cross-source-review-league-lineups-st-pauli"
+  },
   {
    "id": "a-m-2026-11-21-st-pauli-vfl-bochum",
    "value": {

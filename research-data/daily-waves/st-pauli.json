@@ -970,6 +970,254 @@
    "publisher": "OpenFootball",
    "checkedAt": "2026-11-22",
    "access": "available"
+  },
+  {
+   "id": "daily-src-ed96a77a64ac7a749adcc977",
+   "url": "https://webws.365scores.com/web/game/?gameId=4757600",
+   "title": "365Scores: St. Pauli 2-1 FC Heidenheim, 2026-12-06",
+   "publisher": "365Scores",
+   "checkedAt": "2026-12-07",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-ffe39c721e7f239d98f4b696",
+   "url": "https://prod-cdn-public-api.livescore.com/v1/api/app/lineups/soccer/1813419",
+   "title": "LiveScore: St. Pauli 2-1 FC Heidenheim, 2026-12-06 (line-ups)",
+   "publisher": "LiveScore",
+   "checkedAt": "2026-12-07",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-66a0e2fb0b9bf626bdf9e334",
+   "url": "https://webws.365scores.com/web/game/?gameId=4757607",
+   "title": "365Scores: Dynamo Dresden 2-1 St. Pauli, 2026-11-28",
+   "publisher": "365Scores",
+   "checkedAt": "2026-12-07",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-70fc9760246a8c6caed47822",
+   "url": "https://prod-cdn-public-api.livescore.com/v1/api/app/lineups/soccer/1813390",
+   "title": "LiveScore: Dynamo Dresden 2-1 St. Pauli, 2026-11-28 (line-ups)",
+   "publisher": "LiveScore",
+   "checkedAt": "2026-12-07",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-7c4c130508064c9acae3c80e",
+   "url": "https://webws.365scores.com/web/game/?gameId=4464615",
+   "title": "365Scores: St. Pauli 1-3 Wolfsburg, 2026-05-16",
+   "publisher": "365Scores",
+   "checkedAt": "2026-11-12",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-afc7d4a3faf4fa7c24df1ab5",
+   "url": "https://prod-cdn-public-api.livescore.com/v1/api/app/lineups/soccer/1541183",
+   "title": "LiveScore: St. Pauli 1-3 Wolfsburg, 2026-05-16 (line-ups)",
+   "publisher": "LiveScore",
+   "checkedAt": "2026-11-12",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-5528646f008b5aa7ad972e87",
+   "url": "https://webws.365scores.com/web/game/?gameId=4464642",
+   "title": "365Scores: FC Heidenheim 2-0 St. Pauli, 2026-04-25",
+   "publisher": "365Scores",
+   "checkedAt": "2026-10-10",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-74f427a8431aee9c1e4d45a1",
+   "url": "https://prod-cdn-public-api.livescore.com/v1/api/app/lineups/soccer/1541190",
+   "title": "LiveScore: FC Heidenheim 2-0 St. Pauli, 2026-04-25 (line-ups)",
+   "publisher": "LiveScore",
+   "checkedAt": "2026-10-10",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-f555a118bc04d74ea8fff82f",
+   "url": "https://webws.365scores.com/web/game/?gameId=4464709",
+   "title": "365Scores: Hoffenheim 0-1 St. Pauli, 2026-02-28",
+   "publisher": "365Scores",
+   "checkedAt": "2026-11-12",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-97377d6680fc4ace09916e69",
+   "url": "https://prod-cdn-public-api.livescore.com/v1/api/app/lineups/soccer/1541057",
+   "title": "LiveScore: Hoffenheim 0-1 St. Pauli, 2026-02-28 (line-ups)",
+   "publisher": "LiveScore",
+   "checkedAt": "2026-11-12",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-7a70edddb7617f026479ff4c",
+   "url": "https://webws.365scores.com/web/game/?gameId=4464732",
+   "title": "365Scores: St. Pauli 2-1 Stuttgart, 2026-02-07",
+   "publisher": "365Scores",
+   "checkedAt": "2026-11-12",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-378a4d1219a765b6eca099b6",
+   "url": "https://prod-cdn-public-api.livescore.com/v1/api/app/lineups/soccer/1540736",
+   "title": "LiveScore: St. Pauli 2-1 Stuttgart, 2026-02-07 (line-ups)",
+   "publisher": "LiveScore",
+   "checkedAt": "2026-11-12",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-053fcc0449e96cff0ff92f7f",
+   "url": "https://webws.365scores.com/web/game/?gameId=4464771",
+   "title": "365Scores: Wolfsburg 2-1 St. Pauli, 2026-01-14",
+   "publisher": "365Scores",
+   "checkedAt": "2026-11-12",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-17dc3df46d92df2830d9053d",
+   "url": "https://prod-cdn-public-api.livescore.com/v1/api/app/lineups/soccer/1540638",
+   "title": "LiveScore: Wolfsburg 2-1 St. Pauli, 2026-01-14 (line-ups)",
+   "publisher": "LiveScore",
+   "checkedAt": "2026-11-12",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-1ab4327d729d77507ea1d9dd",
+   "url": "https://webws.365scores.com/web/game/?gameId=4464793",
+   "title": "365Scores: St. Pauli 2-1 FC Heidenheim, 2025-12-13",
+   "publisher": "365Scores",
+   "checkedAt": "2026-11-12",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-72cf714cc4bbe15d1577dbf2",
+   "url": "https://prod-cdn-public-api.livescore.com/v1/api/app/lineups/soccer/1540598",
+   "title": "LiveScore: St. Pauli 2-1 FC Heidenheim, 2025-12-13 (line-ups)",
+   "publisher": "LiveScore",
+   "checkedAt": "2026-11-12",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-3623125c3a1f7e915278ec5c",
+   "url": "https://webws.365scores.com/web/game/?gameId=4464858",
+   "title": "365Scores: St. Pauli 0-3 Hoffenheim, 2025-10-19",
+   "publisher": "365Scores",
+   "checkedAt": "2026-10-10",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-eadd735e8a62145b128f1771",
+   "url": "https://prod-cdn-public-api.livescore.com/v1/api/app/lineups/soccer/1540486",
+   "title": "LiveScore: St. Pauli 0-3 Hoffenheim, 2025-10-19 (line-ups)",
+   "publisher": "LiveScore",
+   "checkedAt": "2026-10-10",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-501951816647f3d057a00799",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1383424563",
+   "title": "Ralf Becker",
+   "publisher": "English Wikipedia",
+   "checkedAt": "2026-12-07",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-f2d3448a3f779bb5231f68c9",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1385406934",
+   "title": "Jakub Bednarczyk",
+   "publisher": "English Wikipedia",
+   "checkedAt": "2026-12-07",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-3838962b093e6ac2e74ddfae",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1382756205",
+   "title": "Marcel Beifus",
+   "publisher": "English Wikipedia",
+   "checkedAt": "2026-12-07",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-8ab48e082edec6c5dd2c5b63",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1388112793",
+   "title": "Rico Benatelli",
+   "publisher": "English Wikipedia",
+   "checkedAt": "2026-12-07",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-472057ae65efce9de6d4eb18",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1382013553",
+   "title": "Morten Berre",
+   "publisher": "English Wikipedia",
+   "checkedAt": "2026-12-07",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-4d38d7dd17058d04bc058074",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1381680214",
+   "title": "Andreas Biermann",
+   "publisher": "English Wikipedia",
+   "checkedAt": "2026-12-07",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-06154ec8fb21007ef3be3ae7",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1382467298",
+   "title": "Stefan Blank",
+   "publisher": "English Wikipedia",
+   "checkedAt": "2026-12-07",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-9276dc1fbc9123925d1e047e",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1383006983",
+   "title": "Rolf Blau",
+   "publisher": "English Wikipedia",
+   "checkedAt": "2026-12-07",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-9a4b7e572b5de0ef8ef2f0c6",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1383411268",
+   "title": "Michael Bochtler",
+   "publisher": "English Wikipedia",
+   "checkedAt": "2026-12-07",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-94988305b06ee1778d74cdc0",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1382562223",
+   "title": "Fabian Boll",
+   "publisher": "English Wikipedia",
+   "checkedAt": "2026-12-07",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-340275dff80d8cf45f851d1e",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1381807818",
+   "title": "Aziz Bouhaddouz",
+   "publisher": "English Wikipedia",
+   "checkedAt": "2026-12-07",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-6e25c3c445a85adeb1df2f7f",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1388310790",
+   "title": "2015–16 FC St. Pauli season",
+   "publisher": "English Wikipedia",
+   "checkedAt": "2026-12-07",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-470f1fd3a69407d41a476399",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1388302316",
+   "title": "2013–14 FC St. Pauli season",
+   "publisher": "English Wikipedia",
+   "checkedAt": "2026-12-07",
+   "access": "available"
   }
  ],
  "archive": [
@@ -11760,6 +12008,204 @@
    "conflictFree": true,
    "researchedAt": "2026-11-22",
    "approvedAt": "2026-11-22",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-48b371ee7dee62ef555d9195-moment",
+   "value": {
+    "name": "St. Pauli 2–1 FC Heidenheim",
+    "on": "2026-12-06",
+    "precision": "day",
+    "hint": "Bundesliga 2",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-ed96a77a64ac7a749adcc977",
+    "daily-src-ffe39c721e7f239d98f4b696"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-07",
+   "approvedAt": "2026-12-07",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-9d80cf4b988b2729f5b570c1-moment",
+   "value": {
+    "name": "Dynamo Dresden 2–1 St. Pauli",
+    "on": "2026-11-28",
+    "precision": "day",
+    "hint": "Bundesliga 2",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-66a0e2fb0b9bf626bdf9e334",
+    "daily-src-70fc9760246a8c6caed47822"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-07",
+   "approvedAt": "2026-12-07",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-2d1dfdad6d96ef7ce68ae3e1-moment",
+   "value": {
+    "name": "St. Pauli 1–3 Wolfsburg",
+    "on": "2026-05-16",
+    "precision": "day",
+    "hint": "Bundesliga",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-7c4c130508064c9acae3c80e",
+    "daily-src-afc7d4a3faf4fa7c24df1ab5"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-11-12",
+   "approvedAt": "2026-11-12",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-ddfeed9f83f90fc9d7688111-moment",
+   "value": {
+    "name": "FC Heidenheim 2–0 St. Pauli",
+    "on": "2026-04-25",
+    "precision": "day",
+    "hint": "Bundesliga",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-5528646f008b5aa7ad972e87",
+    "daily-src-74f427a8431aee9c1e4d45a1"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-10-10",
+   "approvedAt": "2026-10-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-97351c841cdc4099b4b0f907-moment",
+   "value": {
+    "name": "Hoffenheim 0–1 St. Pauli",
+    "on": "2026-02-28",
+    "precision": "day",
+    "hint": "Bundesliga",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f555a118bc04d74ea8fff82f",
+    "daily-src-97377d6680fc4ace09916e69"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-11-12",
+   "approvedAt": "2026-11-12",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-2323dc657ac105daba3dfe82-moment",
+   "value": {
+    "name": "St. Pauli 2–1 Stuttgart",
+    "on": "2026-02-07",
+    "precision": "day",
+    "hint": "Bundesliga",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-7a70edddb7617f026479ff4c",
+    "daily-src-378a4d1219a765b6eca099b6"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-11-12",
+   "approvedAt": "2026-11-12",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-15c82ba3c10649f8c07e4002-moment",
+   "value": {
+    "name": "Wolfsburg 2–1 St. Pauli",
+    "on": "2026-01-14",
+    "precision": "day",
+    "hint": "Bundesliga",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-053fcc0449e96cff0ff92f7f",
+    "daily-src-17dc3df46d92df2830d9053d"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-11-12",
+   "approvedAt": "2026-11-12",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-4e9bdfb650f4709c2f5daa8f-moment",
+   "value": {
+    "name": "St. Pauli 2–1 FC Heidenheim",
+    "on": "2025-12-13",
+    "precision": "day",
+    "hint": "Bundesliga",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-1ab4327d729d77507ea1d9dd",
+    "daily-src-72cf714cc4bbe15d1577dbf2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-11-12",
+   "approvedAt": "2026-11-12",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-7c6c2080174a3693b0d90c3c-moment",
+   "value": {
+    "name": "St. Pauli 0–3 Hoffenheim",
+    "on": "2025-10-19",
+    "precision": "day",
+    "hint": "Bundesliga",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-3623125c3a1f7e915278ec5c",
+    "daily-src-eadd735e8a62145b128f1771"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-10-10",
+   "approvedAt": "2026-10-10",
    "approvedBy": "automated:daily-research-single-source"
   }
  ],
@@ -26103,6 +26549,420 @@
    "researchedAt": "2026-11-22",
    "approvedAt": "2026-11-22",
    "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-48b371ee7dee62ef555d9195",
+   "value": {
+    "name": "St. Pauli 2–1 FC Heidenheim",
+    "on": "2026-12-06",
+    "home": "St. Pauli",
+    "away": "FC Heidenheim",
+    "score": "2-1",
+    "homeGoals": 2,
+    "awayGoals": 1,
+    "us": "home",
+    "competition": "Bundesliga 2",
+    "lineup": [
+     "Ben Voll",
+     "Tomoya Ando",
+     "Marcus Mathisen",
+     "David Nemeth",
+     "Louis Oppie",
+     "Connor Metcalfe",
+     "Sam Klein",
+     "Arkadiusz Pyrka",
+     "Branimir Hrgota",
+     "Abdoulie Ceesay",
+     "Youssoupha Niang"
+    ],
+    "scorers": [
+     {
+      "name": "David Nemeth",
+      "minute": null
+     },
+     {
+      "name": "Arkadiusz Pyrka",
+      "minute": null
+     }
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-ed96a77a64ac7a749adcc977",
+    "daily-src-ffe39c721e7f239d98f4b696"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-07",
+   "approvedAt": "2026-12-07",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-9d80cf4b988b2729f5b570c1",
+   "value": {
+    "name": "Dynamo Dresden 2–1 St. Pauli",
+    "on": "2026-11-28",
+    "home": "Dynamo Dresden",
+    "away": "St. Pauli",
+    "score": "2-1",
+    "homeGoals": 2,
+    "awayGoals": 1,
+    "us": "away",
+    "competition": "Bundesliga 2",
+    "lineup": [
+     "Ben Voll",
+     "Tomoya Ando",
+     "Marcus Mathisen",
+     "David Nemeth",
+     "Erik Ahlstrand",
+     "Joel Chima Fujita",
+     "Eric Smith",
+     "Arkadiusz Pyrka",
+     "Branimir Hrgota",
+     "Abdoulie Ceesay",
+     "Youssoupha Niang"
+    ],
+    "scorers": [
+     {
+      "name": "Erik Ahlstrand",
+      "minute": null
+     }
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-66a0e2fb0b9bf626bdf9e334",
+    "daily-src-70fc9760246a8c6caed47822"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-07",
+   "approvedAt": "2026-12-07",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-2d1dfdad6d96ef7ce68ae3e1",
+   "value": {
+    "name": "St. Pauli 1–3 Wolfsburg",
+    "on": "2026-05-16",
+    "home": "St. Pauli",
+    "away": "Wolfsburg",
+    "score": "1-3",
+    "homeGoals": 1,
+    "awayGoals": 3,
+    "us": "home",
+    "competition": "Bundesliga",
+    "lineup": [
+     "Nikola Vasilj",
+     "Tomoya Ando",
+     "Hauke Wahl",
+     "Adam Dzwigala",
+     "Louis Oppie",
+     "Joel Chima Fujita",
+     "Jackson Irvine",
+     "Arkadiusz Pyrka",
+     "Connor Metcalfe",
+     "Andréas Hountondji",
+     "Martijn Kaars"
+    ],
+    "scorers": [
+     {
+      "name": "Abdoulie Ceesay",
+      "minute": null
+     }
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-7c4c130508064c9acae3c80e",
+    "daily-src-afc7d4a3faf4fa7c24df1ab5"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-11-12",
+   "approvedAt": "2026-11-12",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-ddfeed9f83f90fc9d7688111",
+   "value": {
+    "name": "FC Heidenheim 2–0 St. Pauli",
+    "on": "2026-04-25",
+    "home": "FC Heidenheim",
+    "away": "St. Pauli",
+    "score": "2-0",
+    "homeGoals": 2,
+    "awayGoals": 0,
+    "us": "away",
+    "competition": "Bundesliga",
+    "lineup": [
+     "Nikola Vasilj",
+     "Karol Mets",
+     "Hauke Wahl",
+     "Tomoya Ando",
+     "Arkadiusz Pyrka",
+     "Jackson Irvine",
+     "Matias Rasmussen",
+     "Manolis Saliakas",
+     "Joel Chima Fujita",
+     "Danel Sinani",
+     "Andréas Hountondji"
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-5528646f008b5aa7ad972e87",
+    "daily-src-74f427a8431aee9c1e4d45a1"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-10-10",
+   "approvedAt": "2026-10-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-97351c841cdc4099b4b0f907",
+   "value": {
+    "name": "Hoffenheim 0–1 St. Pauli",
+    "on": "2026-02-28",
+    "home": "Hoffenheim",
+    "away": "St. Pauli",
+    "score": "0-1",
+    "homeGoals": 0,
+    "awayGoals": 1,
+    "us": "away",
+    "competition": "Bundesliga",
+    "lineup": [
+     "Nikola Vasilj",
+     "Karol Mets",
+     "Eric Smith",
+     "Hauke Wahl",
+     "Arkadiusz Pyrka",
+     "Jackson Irvine",
+     "James Sands",
+     "Manolis Saliakas",
+     "Mathias Lage",
+     "Joel Chima Fujita",
+     "Danel Sinani"
+    ],
+    "scorers": [
+     {
+      "name": "Mathias Lage",
+      "minute": null
+     }
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f555a118bc04d74ea8fff82f",
+    "daily-src-97377d6680fc4ace09916e69"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-11-12",
+   "approvedAt": "2026-11-12",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-2323dc657ac105daba3dfe82",
+   "value": {
+    "name": "St. Pauli 2–1 Stuttgart",
+    "on": "2026-02-07",
+    "home": "St. Pauli",
+    "away": "Stuttgart",
+    "score": "2-1",
+    "homeGoals": 2,
+    "awayGoals": 1,
+    "us": "home",
+    "competition": "Bundesliga",
+    "lineup": [
+     "Nikola Vasilj",
+     "Karol Mets",
+     "Tomoya Ando",
+     "Adam Dzwigala",
+     "Arkadiusz Pyrka",
+     "Jackson Irvine",
+     "James Sands",
+     "Manolis Saliakas",
+     "Matias Rasmussen",
+     "Danel Sinani",
+     "Martijn Kaars"
+    ],
+    "scorers": [
+     {
+      "name": "Manolis Saliakas",
+      "minute": null
+     },
+     {
+      "name": "Danel Sinani",
+      "minute": null
+     }
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-7a70edddb7617f026479ff4c",
+    "daily-src-378a4d1219a765b6eca099b6"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-11-12",
+   "approvedAt": "2026-11-12",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-15c82ba3c10649f8c07e4002",
+   "value": {
+    "name": "Wolfsburg 2–1 St. Pauli",
+    "on": "2026-01-14",
+    "home": "Wolfsburg",
+    "away": "St. Pauli",
+    "score": "2-1",
+    "homeGoals": 2,
+    "awayGoals": 1,
+    "us": "away",
+    "competition": "Bundesliga",
+    "lineup": [
+     "Nikola Vasilj",
+     "Karol Mets",
+     "Hauke Wahl",
+     "Adam Dzwigala",
+     "Lars Ritzka",
+     "Eric Smith",
+     "James Sands",
+     "Arkadiusz Pyrka",
+     "Joel Chima Fujita",
+     "Mathias Lage",
+     "Ricky-Jade Jones"
+    ],
+    "scorers": [
+     {
+      "name": "Eric Smith",
+      "minute": null
+     }
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-053fcc0449e96cff0ff92f7f",
+    "daily-src-17dc3df46d92df2830d9053d"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-11-12",
+   "approvedAt": "2026-11-12",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-4e9bdfb650f4709c2f5daa8f",
+   "value": {
+    "name": "St. Pauli 2–1 FC Heidenheim",
+    "on": "2025-12-13",
+    "home": "St. Pauli",
+    "away": "FC Heidenheim",
+    "score": "2-1",
+    "homeGoals": 2,
+    "awayGoals": 1,
+    "us": "home",
+    "competition": "Bundesliga",
+    "lineup": [
+     "Nikola Vasilj",
+     "Karol Mets",
+     "Eric Smith",
+     "Hauke Wahl",
+     "Louis Oppie",
+     "Jackson Irvine",
+     "James Sands",
+     "Arkadiusz Pyrka",
+     "Mathias Lage",
+     "Joel Chima Fujita",
+     "Martijn Kaars"
+    ],
+    "scorers": [
+     {
+      "name": "Martijn Kaars",
+      "minute": null
+     },
+     {
+      "name": "Martijn Kaars",
+      "minute": null
+     }
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-1ab4327d729d77507ea1d9dd",
+    "daily-src-72cf714cc4bbe15d1577dbf2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-11-12",
+   "approvedAt": "2026-11-12",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-7c6c2080174a3693b0d90c3c",
+   "value": {
+    "name": "St. Pauli 0–3 Hoffenheim",
+    "on": "2025-10-19",
+    "home": "St. Pauli",
+    "away": "Hoffenheim",
+    "score": "0-3",
+    "homeGoals": 0,
+    "awayGoals": 3,
+    "us": "home",
+    "competition": "Bundesliga",
+    "lineup": [
+     "Nikola Vasilj",
+     "Lars Ritzka",
+     "Eric Smith",
+     "Adam Dzwigala",
+     "Louis Oppie",
+     "Joel Chima Fujita",
+     "James Sands",
+     "Arkadiusz Pyrka",
+     "Danel Sinani",
+     "Mathias Lage",
+     "Martijn Kaars"
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-3623125c3a1f7e915278ec5c",
+    "daily-src-eadd735e8a62145b128f1771"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-10-10",
+   "approvedAt": "2026-10-10",
+   "approvedBy": "automated:daily-research-single-source"
   }
  ],
  "players": [
@@ -26934,6 +27794,325 @@
    "researchedAt": "2026-11-22",
    "approvedAt": "2026-11-22",
    "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-656cc55aed97cb5826c3fb8b",
+   "value": {
+    "name": "Ralf Becker",
+    "aliases": [],
+    "positions": [
+     "MF"
+    ],
+    "fromYear": 1995,
+    "toYear": 1996,
+    "career": {
+     "apps": 15,
+     "goals": 1,
+     "basis": "English Wikipedia club stint table"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-501951816647f3d057a00799"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-07",
+   "approvedAt": "2026-12-07",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-81306cf6f39b93ea9e96fda5",
+   "value": {
+    "name": "Jakub Bednarczyk",
+    "aliases": [],
+    "positions": [
+     "DF"
+    ],
+    "fromYear": 2019,
+    "toYear": 2019,
+    "career": {
+     "apps": 1,
+     "goals": 0,
+     "basis": "English Wikipedia club stint table"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f2d3448a3f779bb5231f68c9"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-07",
+   "approvedAt": "2026-12-07",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-2840adbd85a0fa584a446fae",
+   "value": {
+    "name": "Marcel Beifus",
+    "aliases": [],
+    "positions": [
+     "DF"
+    ],
+    "fromYear": 2021,
+    "toYear": 2023,
+    "career": {
+     "apps": 20,
+     "goals": 1,
+     "basis": "English Wikipedia club stint table"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-3838962b093e6ac2e74ddfae"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-07",
+   "approvedAt": "2026-12-07",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-b941d3dc414fd1ed339de3da",
+   "value": {
+    "name": "Rico Benatelli",
+    "aliases": [],
+    "positions": [
+     "MF"
+    ],
+    "fromYear": 2019,
+    "toYear": 2022,
+    "career": {
+     "apps": 63,
+     "goals": 3,
+     "basis": "English Wikipedia club stint table"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-8ab48e082edec6c5dd2c5b63"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-07",
+   "approvedAt": "2026-12-07",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-c3c59ed44464e7f73222a409",
+   "value": {
+    "name": "Morten Berre",
+    "aliases": [],
+    "positions": [
+     "FW"
+    ],
+    "fromYear": 2001,
+    "toYear": 2002,
+    "career": {
+     "apps": 10,
+     "goals": 0,
+     "basis": "English Wikipedia club stint table"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-472057ae65efce9de6d4eb18"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-07",
+   "approvedAt": "2026-12-07",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-8197e2365fe23938fc453155",
+   "value": {
+    "name": "Andreas Biermann",
+    "aliases": [],
+    "positions": [
+     "DF"
+    ],
+    "fromYear": 2008,
+    "toYear": 2010,
+    "career": {
+     "apps": 10,
+     "goals": 0,
+     "basis": "English Wikipedia club stint table"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-4d38d7dd17058d04bc058074"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-07",
+   "approvedAt": "2026-12-07",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-793acb81b7bcf84d90c67715",
+   "value": {
+    "name": "Stefan Blank",
+    "aliases": [],
+    "positions": [
+     "DF"
+    ],
+    "fromYear": 2003,
+    "toYear": 2003,
+    "career": {
+     "apps": 12,
+     "goals": 2,
+     "basis": "English Wikipedia club stint table"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-06154ec8fb21007ef3be3ae7"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-07",
+   "approvedAt": "2026-12-07",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-44407e17c2a46b4f012c7966",
+   "value": {
+    "name": "Rolf Blau",
+    "aliases": [],
+    "positions": [
+     "MF"
+    ],
+    "fromYear": 1977,
+    "toYear": 1978,
+    "career": {
+     "apps": 34,
+     "goals": 1,
+     "basis": "English Wikipedia club stint table"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-9276dc1fbc9123925d1e047e"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-07",
+   "approvedAt": "2026-12-07",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-cae00b49b6037e9aed9dca6e",
+   "value": {
+    "name": "Michael Bochtler",
+    "aliases": [],
+    "positions": [
+     "DF"
+    ],
+    "fromYear": 1996,
+    "toYear": 1997,
+    "career": {
+     "apps": 19,
+     "goals": 0,
+     "basis": "English Wikipedia club stint table"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-9a4b7e572b5de0ef8ef2f0c6"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-07",
+   "approvedAt": "2026-12-07",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-609f6d52d43fbf4df6541066",
+   "value": {
+    "name": "Fabian Boll",
+    "aliases": [],
+    "positions": [
+     "MF"
+    ],
+    "fromYear": 2002,
+    "toYear": 2014,
+    "career": {
+     "apps": 273,
+     "goals": 30,
+     "basis": "English Wikipedia club stint table"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-94988305b06ee1778d74cdc0"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-07",
+   "approvedAt": "2026-12-07",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-c25cd79dda78062f0887e9f6",
+   "value": {
+    "name": "Aziz Bouhaddouz",
+    "aliases": [],
+    "positions": [
+     "FW"
+    ],
+    "fromYear": 2016,
+    "toYear": 2018,
+    "career": {
+     "apps": 54,
+     "goals": 19,
+     "basis": "English Wikipedia club stint table"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-340275dff80d8cf45f851d1e"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-07",
+   "approvedAt": "2026-12-07",
+   "approvedBy": "automated:daily-research-single-source"
   }
  ],
  "seasons": [
@@ -27181,10 +28360,12 @@
     "name": "2013/14 season",
     "season": "2013/14",
     "sport": "football",
-    "sensitive": false
+    "sensitive": false,
+    "league": "2.Bundesliga"
    },
    "sources": [
-    "daily-src-49ba7025ac1701f3a75a81b9"
+    "daily-src-49ba7025ac1701f3a75a81b9",
+    "daily-src-470f1fd3a69407d41a476399"
    ],
    "status": "approved",
    "confidence": 2,
@@ -27219,10 +28400,12 @@
     "name": "2015/16 season",
     "season": "2015/16",
     "sport": "football",
-    "sensitive": false
+    "sensitive": false,
+    "league": "2. Bundesliga"
    },
    "sources": [
-    "daily-src-e2bfa5eb921d5de3e088c4e2"
+    "daily-src-e2bfa5eb921d5de3e088c4e2",
+    "daily-src-6e25c3c445a85adeb1df2f7f"
    ],
    "status": "approved",
    "confidence": 2,
@@ -28073,6 +29256,180 @@
    "conflictFree": true,
    "researchedAt": "2026-11-22",
    "approvedAt": "2026-11-22",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-kit-b62d69d8260e10a1e8d49daf",
+   "value": {
+    "name": "FC St. Pauli 2015/16 home kit",
+    "season": "2015/16",
+    "type": "HOME",
+    "referenceUrl": "https://en.wikipedia.org/w/index.php?oldid=1388310790",
+    "wikiKit": {
+     "pattern": "_stpauli1516h",
+     "body": "321a0a",
+     "left": "321a0a",
+     "right": "321a0a",
+     "shorts": "321a0a",
+     "socks": "321a0a"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-6e25c3c445a85adeb1df2f7f"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-07",
+   "approvedAt": "2026-12-07",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-kit-54d573973f1526c8cf55de59",
+   "value": {
+    "name": "FC St. Pauli 2015/16 away kit",
+    "season": "2015/16",
+    "type": "AWAY",
+    "referenceUrl": "https://en.wikipedia.org/w/index.php?oldid=1388310790",
+    "wikiKit": {
+     "pattern": "_stpauli1516a",
+     "body": "ffffff",
+     "left": "ffffff",
+     "right": "ffffff",
+     "shorts": "ffffff",
+     "socks": "ffffff"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-6e25c3c445a85adeb1df2f7f"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-07",
+   "approvedAt": "2026-12-07",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-kit-ae978faf1e12a3fe806e524c",
+   "value": {
+    "name": "FC St. Pauli 2015/16 third kit",
+    "season": "2015/16",
+    "type": "THIRD",
+    "referenceUrl": "https://en.wikipedia.org/w/index.php?oldid=1388310790",
+    "wikiKit": {
+     "pattern": "_stpauli1516t",
+     "body": "ff2a00",
+     "left": "ff2a00",
+     "right": "ff2a00",
+     "shorts": "ff2a00",
+     "socks": "ff2a00"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-6e25c3c445a85adeb1df2f7f"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-07",
+   "approvedAt": "2026-12-07",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-kit-e31b29482e1e11ed392e10d0",
+   "value": {
+    "name": "FC St. Pauli 2013/14 home kit",
+    "season": "2013/14",
+    "type": "HOME",
+    "referenceUrl": "https://en.wikipedia.org/w/index.php?oldid=1388302316",
+    "wikiKit": {
+     "pattern": "_stpauli1314h",
+     "body": "3f1e14",
+     "left": "3f1e14",
+     "right": "3f1e14",
+     "shorts": "3f1e14",
+     "socks": "3f1e14"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-470f1fd3a69407d41a476399"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-07",
+   "approvedAt": "2026-12-07",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-kit-c51460c8e5b5b796ef4a98fd",
+   "value": {
+    "name": "FC St. Pauli 2013/14 away kit",
+    "season": "2013/14",
+    "type": "AWAY",
+    "referenceUrl": "https://en.wikipedia.org/w/index.php?oldid=1388302316",
+    "wikiKit": {
+     "pattern": "_stpauli1314a",
+     "body": "ffffff",
+     "left": "ffffff",
+     "right": "ffffff",
+     "shorts": "ffffff",
+     "socks": "ffffff"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-470f1fd3a69407d41a476399"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-07",
+   "approvedAt": "2026-12-07",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-kit-391dae550c66e99190b0f3d5",
+   "value": {
+    "name": "FC St. Pauli 2013/14 third kit",
+    "season": "2013/14",
+    "type": "THIRD",
+    "referenceUrl": "https://en.wikipedia.org/w/index.php?oldid=1388302316",
+    "wikiKit": {
+     "pattern": "_stpauli1314t",
+     "body": "000000",
+     "left": "000000",
+     "right": "000000",
+     "shorts": "000000",
+     "socks": "000000"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-470f1fd3a69407d41a476399"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-07",
+   "approvedAt": "2026-12-07",
    "approvedBy": "automated:daily-research-single-source"
   }
  ]
