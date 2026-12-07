@@ -110,7 +110,8 @@ const TOAST_ICON: Record<NonNullable<Extract<LaneView, {t: 'toast'}>['icon']>, s
 export function CardLane({reduced}: {reduced?: boolean}) {
   const q = useLane()
   const list = onGlass(q, typeof performance !== 'undefined' ? performance.now() : 0)
-  const top = list.filter(x => x.card.kind === 'toast' || x.card.kind === 'popup')
+  // the banner (a popup) heads the column, the toasts under it
+  const top = list.filter(x => x.card.kind === 'toast' || x.card.kind === 'popup').reverse()
   const stamp = list.find(x => x.card.kind === 'stamp')
   return (
     <>
