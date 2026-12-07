@@ -10,6 +10,11 @@ import {DIAL, KIT, SCARF, STK, TILE, holeAt, pileX, type CardActState} from './c
 
 export function drawCard(g: CanvasRenderingContext2D, W: number, H: number, st: {act: string}, ink: Ink, now: number): void {
   const s = st as CardActState
+  scene(g, W, H, s, ink, now)
+  // the moment it lands: a burst of rings from the middle (a held frame under reduced motion is the same rings)
+  if (s.done) { const k = (now * 1.5) % 1; g.strokeStyle = ink.accent; g.lineWidth = 4; for (const r of [k, (k + 0.5) % 1]) { g.globalAlpha = 1 - r; g.beginPath(); g.arc(W / 2, H / 2, 20 + r * W * 0.4, 0, Math.PI * 2); g.stroke() } g.globalAlpha = 1 }
+}
+function scene(g: CanvasRenderingContext2D, W: number, H: number, s: CardActState, ink: Ink, now: number): void {
   g.globalAlpha = 1; g.fillStyle = ink.bg; g.fillRect(0, 0, W, H)
   const X = (x: number) => x * W, Y = (y: number) => y * H
   const dot = (p: Pt, r: number, c: string) => { g.fillStyle = c; g.beginPath(); g.arc(X(p.x), Y(p.y), r, 0, Math.PI * 2); g.fill() }

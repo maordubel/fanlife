@@ -27,7 +27,8 @@ type Core<A extends CardActId> = {extra: true; act: A; v: string; phase: string;
 /* ─────────── KIT DETECTIVE · M03 / M12 / M13 / M19: sort by what you see, onto the right pile ─────────── */
 export type KitItem = {id: number; kind: number; mark: boolean; p: Pt; home: Pt; pile: number | null}
 export type Kit = Core<'kit-detective'> & {items: KitItem[]; piles: number; asks: (number | null)[]; leaveAt: number[]; gone: number[]; stayer: number; held: number | null; wrong: number}
-export const KIT = {pileY: 0.8, limitS: 45, grab: 0.08} as const
+/** `tenseAt`: the queue behind him: loose things start to slide on the counter, and the clock ticks */
+export const KIT = {pileY: 0.8, limitS: 45, grab: 0.08, tenseAt: 22} as const
 export const pileX = (i: number, n: number) => (i + 0.5) / n
 export function kit(seed: number, v?: string): Kit {
   const r = seeded(seed), vv = variantOf('kit-detective', v)
@@ -73,8 +74,12 @@ function kitInput(s: Kit, i: ActInput): Cue[] {
 }
 const kitTap = (s: Kit): Cue[] => { const k = s.items.find(x => x.pile === null); return k && !s.done ? kitPlace(s, k, kitAim(s, k)) : [] }
 function kitStep(s: Kit, dt: number): Cue[] {
-  const ev: Cue[] = []
+  const ev: Cue[] = [], before = s.t
   s.t += dt
+  if (s.t >= KIT.tenseAt && !s.done) {
+    for (const k of s.items) if (k.pile === null && k.id !== s.held) k.p = {x: clamp(k.p.x + Math.sin(s.t * 3 + k.id) * 0.02 * dt, 0.05, 0.95), y: k.p.y}
+    if (Math.floor(s.t / 2) > Math.floor(before / 2)) ev.push('tick')
+  }
   s.leaveAt.forEach((at, i) => {
     if (s.t >= at && !s.gone.includes(i)) { s.gone.push(i); ev.push('door'); for (const k of inPile(s, i)) { k.pile = null; k.p = {...k.home} } }
   })
@@ -158,7 +163,7 @@ function tileStep(s: Tile, dt: number): Cue[] {
     let stopped = false
     if (s.card.y <= TILE.wall) { if (s.vel > TILE.bendV) { s.bent++; ev.push('bounce') } else { s.best = 0; ev.push('tick') } s.card.y = TILE.wall; stopped = true }
     else if (s.vel <= 0) { const d = s.card.y - TILE.wall; s.best = s.best === null ? d : Math.min(s.best, d); ev.push('tick'); stopped = true }
-    if (stopped) { s.moving = false; s.vel = 0; s.flicks++; s.card = {x: 0.5, y: TILE.startY}; if (s.flicks >= TILE.flicks) { s.done = true; ev.push(won(s) ? 'crowd-roar' : 'gauge-down') } }
+    if (stopped) { s.moving = false; s.vel = 0; s.flicks++; s.card = {x: 0.5, y: TILE.startY}; s.rival *= 0.75; if (s.flicks >= TILE.flicks) { s.done = true; ev.push(won(s) ? 'crowd-roar' : 'gauge-down') } }
   }
   if (s.t >= TILE.limitS) s.done = true
   return ev
@@ -194,7 +199,7 @@ const scarfTap = (s: Scarf): Cue[] => { if (s.done) return []; if (Math.abs(s.an
 function scarfStep(s: Scarf, dt: number): Cue[] {
   if (s.done) return []
   s.t += dt
-  if (s.phase === 'kid') { s.kidT += dt; if (s.kidT >= SCARF.kidS) { s.kid = 'left'; s.done = true; return ['door'] } }
+  if (s.phase === 'kid') { const was = s.kidT; s.kidT += dt; if (s.kidT >= SCARF.kidS) { s.kid = 'left'; s.done = true; return ['door'] } if (s.kidT > SCARF.kidS - 4 && Math.floor(s.kidT) > Math.floor(was)) return ['whistle'] }
   if (s.t >= SCARF.limitS) { s.mine = s.mine ?? 'loose'; s.kid = s.kid ?? 'left'; s.done = true }
   return []
 }
@@ -224,7 +229,7 @@ function huntStep(s: Hunt, dt: number): Cue[] {
   if (s.done) return []
   s.t += dt
   if (s.phase === 'seam' || s.phase === 'knot') {
-    if (dist(s.loupe, s.phase === 'seam' ? s.spot : s.knot) < HUNT.r) s.dwell += dt; else s.dwell = 0
+    if (dist(s.loupe, s.phase === 'seam' ? s.spot : s.knot) < (s.phase === 'knot' ? HUNT.r * 0.7 : HUNT.r)) s.dwell += dt; else s.dwell = 0
     if (s.dwell >= HUNT.dwellS) { if (s.phase === 'seam') { s.phase = 'pick'; return ['reveal'] } s.done = true; return ['reveal', 'keep'] }
   }
   if (s.t >= HUNT.limitS) s.done = true
@@ -257,7 +262,7 @@ function dialInput(s: Dial, i: ActInput): Cue[] {
   return g.turned >= needTurn(g.k) * 0.85 ? dialDigit(s, g.k === 9 ? 0 : g.k + 1) : ['tick']
 }
 const dialTap = (s: Dial): Cue[] => (s.done ? [] : dialDigit(s, s.number[s.dialed.length]!))
-function dialStep(s: Dial, dt: number): Cue[] { if (s.done) return []; s.t += dt; if (s.t >= DIAL.deadline) { s.call = 'missed'; s.done = true; return ['gauge-down'] } return [] }
+function dialStep(s: Dial, dt: number): Cue[] { if (s.done) return []; const was = s.t; s.t += dt; if (s.t >= DIAL.deadline) { s.call = 'missed'; s.done = true; return ['gauge-down'] } return s.t > DIAL.deadline - 6 && Math.floor(s.t) > Math.floor(was) ? ['tick'] : [] }
 const dialResult = (s: Dial): ActResult => ({grade: s.call === 'early' ? 'clean' : 'part', flags: {'script:F18:call': s.call ?? 'missed'}, keep: null})
 
 /* ─────────── registered with the act engine (`registry.ts`): the card plays them, `cards-draw.ts` paints them ─────────── */
