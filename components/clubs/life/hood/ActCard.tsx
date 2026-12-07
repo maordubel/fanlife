@@ -1,18 +1,24 @@
 'use client'
 /**
  * LIFE · the game — THE ACTS (`lib/life/hood/acts/acts.ts`): the book's activities played as the real thing on touch.
- * One card for all of them: the goal on top, the scene on a canvas his finger works on, a meter that shows what the sound
- * says, a TAP button that plays it with no steady hand, an in-scene hint after a stall, and Done when the act is over.
+ * Round 4: every act plays inside THE ACT SHELL (`./acts/ActShell.tsx`): an intro where the real playfield plays itself
+ * under a ghost hand (`acts/demos.ts`), 3-2-1-GO, the HUD outside the playfield, and a result with stars, the number
+ * that mattered and how the story changes. The hands acts are drawn as close-ups of the real thing (`acts/scenes/*`);
+ * the others keep their own drawing below until their group redraws them.
  * Over every act runs THE JUICE (`acts/juice.ts`): the touched element squashes, the key moment holds still for a
- * heartbeat, a slip gives a small shake (never under reduced motion), sparks fly, a streak counts, the last seconds
- * pulse, and the end lands as a stamp: clean, scrappy or missed. Anything but clean offers one more go, never a penalty.
- * Colours are the card's own tokens; the act's palette is read from them, never written here.
+ * heartbeat, a slip gives a small shake (never under reduced motion), sparks fly, a streak counts. Anything but clean
+ * offers one more go, never a penalty. Colours are the card's own tokens or the scenes' look file, never written here.
  */
 import {useEffect, useRef, useState} from 'react'
 import {HINT_AFTER_S, KICK, COINS, ECHO, RADIO, actDone, actInput, actLeft, actMeter, actResult, actStep, actTap, actTier, actWords, boardNow, drawerWindow, gapOf, lastLeft, newAct, onSill, beatOff, stickerX, DRAWER, type ActCue, type ActResult, type ActState, type Pt} from '@/lib/life/hood/acts/acts'
+import {DEMO, hudOf, statOf, storyLineOf} from '@/lib/life/hood/acts/shell'
+import {demoCursor, demoInputs, demoOf, type Stroke} from '@/lib/life/hood/acts/demos'
+import {SCENE_PX, sceneOf} from '@/lib/life/hood/acts/scenes'
+import {ghostHand} from '@/lib/life/hood/acts/scenes/hand'
+import {ActShell, useActFlow, type ShellOutcome} from './acts/ActShell'
 import {actSound, actStamp} from '@/lib/life/hood/acts/cue'
 import {drawJuice, juiceCues, juiceEnd, juiceStep, juiceTouch, newJuice, shakeAt, squashed, type Juice} from '@/lib/life/hood/acts/juice'
-import {extraDef, isExtra, type Fx} from '@/lib/life/hood/acts/registry'
+import {extraDef, isExtra, type Fx, type Ink} from '@/lib/life/hood/acts/registry'
 import type {ActId} from '@/lib/life/hood/story/script/types'
 import css from './hood.module.css'
 
@@ -21,33 +27,68 @@ type W = (k: string, extra?: Record<string, string>) => string
 export const ACT_AGAIN = 2
 
 export function ActCard({w, act, seed, mode, v, level = 0, reduced = false, onDone}: {w: W; act: ActId; seed: number; mode?: 'pass' | 'shoot'; /** a card act's variant (`acts/card-ids.ts`) */ v?: string; /** 0..2: the light curve across this life's repeats (`actLevel`) */ level?: number; /** the game's Reduced motion setting (the system's is read as well) */ reduced?: boolean; onDone: (r: ActResult) => void}) {
-  const cv = useRef<HTMLCanvasElement>(null), box = useRef<HTMLElement>(null)
+  const cv = useRef<HTMLCanvasElement>(null), box = useRef<HTMLDivElement>(null)
+  const scene = sceneOf(act), px = scene ? SCENE_PX : {w: 640, h: 480}
   const st = useRef<ActState>(newAct(act, {seed, mode, v, level})), idle = useRef(0), juice = useRef<Juice>(newJuice()), still = useRef(reduced)
+  // the intro's demo: a fresh copy of the act playing itself under the ghost hand, on a loop
+  const demo = useRef<{s: ActState; strokes: Stroke[] | null; t: number; trail: Pt[]}>(freshDemo(act, mode, v))
   const [, setTick] = useState(0), [hint, setHint] = useState(false), [goes, setGoes] = useState(0)
+  const [outcome, setOutcome] = useState<ShellOutcome | null>(null)
+  const flow = useActFlow({reduced})
+  const phase = useRef(flow.phase); phase.current = flow.phase
+  const endAt = useRef<number | null>(null)
   const feel = (evs: ActCue[], src: 'touch' | 'step', at: Pt | null = null) => { if (evs.length) { idle.current = 0; setHint(false); actSound(evs); juiceCues(juice.current, evs, src, at) } }
+  const finish = useRef<() => void>(() => {})
+  finish.current = () => {
+    const s = st.current, r = actResult(s), st2 = statOf(s)
+    setOutcome({tier: actTier(s), stat: st2, story: storyLineOf(act, r), progress: actMeter(s)})
+    flow.finish()
+  }
 
   useEffect(() => {
     let raf = 0, prev = performance.now()
     still.current = reduced || (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches)
     const tok = (n: string) => getComputedStyle(box.current!).getPropertyValue(n).trim()
-    const ink = {bg: tok('--lg-navy'), b2: tok('--lg-navy-2'), b3: tok('--lg-navy-3'), cream: tok('--lg-cream'), dim: tok('--lg-cream-dim'), accent: tok('--lg-accent'), line: tok('--lg-line')}
+    const ink: Ink = {bg: tok('--lg-navy'), b2: tok('--lg-navy-2'), b3: tok('--lg-navy-3'), cream: tok('--lg-cream'), dim: tok('--lg-cream-dim'), accent: tok('--lg-accent'), line: tok('--lg-line')}
+    const paint = (g: CanvasRenderingContext2D, W: number, H: number, s: ActState, now: number, fx: Fx) => { if (scene) scene.draw(g, W, H, s, ink, now, fx); else draw(g, W, H, s, ink, now, fx) }
     const loop = (now: number) => {
       const dt = Math.min(0.05, (now - prev) / 1000); prev = now
-      const s = st.current, j = juice.current, wasDone = actDone(s)
-      const {frozen, tick} = juiceStep(j, dt, actLeft(s), wasDone)
-      // the hit-stop: on the key moment the act's own clock stands still for a heartbeat
-      if (!frozen) feel(actStep(s, dt), 'step')
-      if (tick) actSound(['tick'])
-      if (actDone(s) && !j.stamp) { const t = actTier(s); juiceEnd(j, t); actStamp(t) }
-      idle.current += dt
-      if (idle.current > HINT_AFTER_S) setHint(true)
-      const c = cv.current
-      if (c) {
-        const g = c.getContext('2d')!, sh = shakeAt(j, now / 1000, still.current)
-        g.save(); g.translate(sh.x, sh.y)
-        draw(g, c.width, c.height, s, ink, now / 1000, {pop: j.pop, at: j.at, reduced: still.current})
-        g.restore()
-        drawJuice(g, c.width, c.height, j, ink, {left: actLeft(s), reduced: still.current, now: now / 1000})
+      const c = cv.current, g = c?.getContext('2d') ?? null, ph = phase.current
+      if (ph === 'intro') {
+        // the demo: the real act, fed the ghost's strokes; it starts again every loop
+        const d = demo.current, t0 = d.t; d.t += dt
+        if (d.t >= DEMO.loopS) { demo.current = freshDemo(act, mode, v) }
+        else {
+          if (d.strokes) for (const i of demoInputs(d.strokes, t0, d.t)) actInput(d.s, i)
+          else if (Math.floor(d.t / 0.7) !== Math.floor(t0 / 0.7)) actTap(d.s)
+          actStep(d.s, dt)
+          const cur = d.strokes ? demoCursor(d.strokes, d.t) : {p: {x: 0.5, y: 0.5}, down: (d.t % 0.7) < 0.15}
+          if (cur?.down) { d.trail.push(cur.p); if (d.trail.length > 14) d.trail.shift() } else d.trail = []
+          if (g && c) {
+            paint(g, c.width, c.height, d.s, now / 1000, {pop: cur?.down ? 0.6 : 0, at: cur?.p ?? null, reduced: still.current})
+            if (cur) ghostHand(g, cur.p.x * c.width, cur.p.y * c.height, c.width / 520, cur.down, d.trail.map(p => ({x: p.x * c.width, y: p.y * c.height})))
+          }
+        }
+      } else {
+        const s = st.current, j = juice.current, wasDone = actDone(s)
+        if (ph === 'play') {
+          const {frozen, tick} = juiceStep(j, dt, actLeft(s), wasDone)
+          // the hit-stop: on the key moment the act's own clock stands still for a heartbeat
+          if (!frozen) feel(actStep(s, dt), 'step')
+          if (tick) actSound(['tick'])
+          if (actDone(s) && !j.stamp) { const t = actTier(s); juiceEnd(j, t); actStamp(t); endAt.current = now }
+          // the end holds a beat on the playfield, then the result comes up
+          if (endAt.current !== null && now - endAt.current > 700) { endAt.current = null; finish.current() }
+          idle.current += dt
+          if (idle.current > HINT_AFTER_S) setHint(true)
+        } else juiceStep(j, dt, null, actDone(s))
+        if (g && c) {
+          const sh = shakeAt(j, now / 1000, still.current)
+          g.save(); g.translate(sh.x, sh.y)
+          paint(g, c.width, c.height, s, now / 1000, {pop: j.pop, at: j.at, reduced: still.current})
+          g.restore()
+          drawJuice(g, c.width, c.height, j, ink, {left: actLeft(s), reduced: still.current, now: now / 1000, shell: true})
+        }
       }
       setTick(t => (t + 1) % 1e6)
       raf = requestAnimationFrame(loop)
@@ -58,37 +99,33 @@ export function ActCard({w, act, seed, mode, v, level = 0, reduced = false, onDo
   }, [])
 
   const at = (e: React.PointerEvent): Pt => { const r = cv.current!.getBoundingClientRect(); return {x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height} }
-  /** one more go: the same act on the next seed of this life (never the same table twice), the juice fresh */
-  const again = () => { st.current = newAct(act, {seed: seed + goes + 1, mode, v, level}); juice.current = newJuice(); idle.current = 0; setHint(false); setGoes(goes + 1) }
-  const s = st.current, words = actWords(s), done = actDone(s), meter = actMeter(s), tier = done ? actTier(s) : null
-  const canAgain = done && tier !== 'clean' && goes < ACT_AGAIN
+  const live = () => flow.phase === 'play' && !actDone(st.current)
+  /** one more go: the same act on the next seed of this life (never the same table twice), the juice fresh, straight into the count */
+  const again = () => { st.current = newAct(act, {seed: seed + goes + 1, mode, v, level}); juice.current = newJuice(); idle.current = 0; endAt.current = null; setHint(false); setOutcome(null); setGoes(goes + 1); flow.retry() }
+  const s = st.current, words = actWords(s), tier = outcome?.tier ?? null
+  const canAgain = tier !== null && tier !== 'clean' && goes < ACT_AGAIN
+  const playfield = (
+    <canvas ref={cv} width={px.w} height={px.h} role="img" aria-label={w(`story.act.${act}.scene`)} data-life="act-canvas"
+      onPointerDown={e => { if (!live()) return; e.currentTarget.setPointerCapture(e.pointerId); const p = at(e); juiceTouch(juice.current, p); feel(actInput(st.current, {k: 'down', p, t: e.timeStamp}), 'touch', p) }}
+      onPointerMove={e => { if (live() && e.buttons) { const p = at(e); feel(actInput(st.current, {k: 'move', p, t: e.timeStamp}), 'touch', p) } }}
+      onPointerUp={e => { if (!live()) return; const p = at(e); feel(actInput(st.current, {k: 'up', p, t: e.timeStamp}), 'touch', p) }} />
+  )
   return (
-    <section ref={box} className={css.lgScreen + ' ' + css.lgSpray + ' ' + css.lgAct} data-solid="true" aria-label={w(`story.act.${act}.title`)} data-life="hood-act" data-act={act} data-done={done} data-tier={tier ?? undefined}>
-      <div className={css.lgSprayTop}>
-        <p className={css.lgKicker}>{w(`story.act.${act}.title`)}</p>
-        <h1 className={css.lgSprayGoal} aria-live="polite">{w(tier ? `story.act.tier.${tier}` : words.goal)}</h1>
-        <p className={css.lgSprayHint} data-life="act-hint" aria-live="polite">{tier ? w(`story.act.tier.${tier}.line`) : hint ? w(words.hint) : w(`story.act.${act}.how`)}</p>
-      </div>
-      <canvas ref={cv} width={640} height={480} className={css.lgActScene} role="img" aria-label={w(`story.act.${act}.scene`)}
-        onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); const p = at(e); juiceTouch(juice.current, p); feel(actInput(st.current, {k: 'down', p, t: e.timeStamp}), 'touch', p) }}
-        onPointerMove={e => { if (e.buttons) { const p = at(e); feel(actInput(st.current, {k: 'move', p, t: e.timeStamp}), 'touch', p) } }}
-        onPointerUp={e => { const p = at(e); feel(actInput(st.current, {k: 'up', p, t: e.timeStamp}), 'touch', p) }} />
-      <div className={css.lgSprayMeters} aria-hidden="true">
-        <span className={css.lgSprayMeter}><i style={{inlineSize: `${Math.round(meter * 100)}%`}} />{w(`story.act.${act}.meter`)}</span>
-        <span />
-        <span />
-      </div>
-      <div className={css.lgSprayBtns}>
-        {canAgain
-          ? <button type="button" className={css.lgBtn + ' min-h-tap'} data-life="act-again" onClick={again}>{w('story.act.again')}</button>
-          : <button type="button" className={css.lgBtn + ' min-h-tap'} data-life="act-tap" disabled={done} onClick={() => { juiceTouch(juice.current, {x: 0.5, y: 0.5}); feel(actTap(st.current), 'touch', null) }}>{w(`story.act.${act}.tap`)}</button>}
-        <button type="button" className={css.lgBtn + ' min-h-tap'} data-primary={done} data-life="act-done" onClick={() => onDone(actResult(st.current))}>{w(done ? 'story.act.carry-on' : 'story.act.leave')}</button>
-      </div>
-    </section>
+    <div ref={box} className={css.lgAct} data-tier={tier ?? undefined}>
+      <ActShell w={w} act={act} flow={flow} hud={hudOf(s)} streak={juice.current.streak} outcome={outcome} canRetry={canAgain} reduced={reduced}
+        aspect={px.w / px.h} playfield={playfield} tapLabel={w(`story.act.${act}.tap`)} hint={hint ? w(words.hint) : null}
+        onTap={() => { if (!live()) return; juiceTouch(juice.current, {x: 0.5, y: 0.5}); feel(actTap(st.current), 'touch', null) }}
+        onRetry={again} onContinue={() => onDone(actResult(st.current))} onLeave={() => onDone(actResult(st.current))} />
+    </div>
   )
 }
 
-type Ink = {bg: string; b2: string; b3: string; cream: string; dim: string; accent: string; line: string}
+/** a fresh copy of the act for the intro's demo (always the same seed, so the demo shows the same table every loop) */
+function freshDemo(act: ActId, mode?: 'pass' | 'shoot', v?: string): {s: ActState; strokes: Stroke[] | null; t: number; trail: Pt[]} {
+  const s = newAct(act, {seed: DEMO.seed, mode, v, level: 0})
+  return {s, strokes: demoOf(s), t: 0, trail: []}
+}
+
 /** the scene of each act, drawn from the state (shapes only, no letters except the timetable's own times) */
 function draw(g: CanvasRenderingContext2D, W: number, H: number, s: ActState, ink: Ink, now: number, fx: Fx) {
   g.globalAlpha = 1; g.fillStyle = ink.bg; g.fillRect(-20, -20, W + 40, H + 40)

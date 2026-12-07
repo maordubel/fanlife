@@ -1,0 +1,51 @@
+/**
+ * LIFE · the hood — the words of THE ACT SHELL and the close-up acts (round 4, group hands). The shell's own lines
+ * (watch, play, the countdown's GO, the HUD's readouts, the result), each act's goal in six words or fewer for the intro
+ * (`.do`), the one number that mattered (`.stat`), and how the act changes the story, as a human line per flag value
+ * (`.story.<value>`). English only; said like a mate, not a manual.
+ */
+const act = (id: string, w: Record<string, string>): Record<string, string> => Object.fromEntries(Object.entries(w).map(([k, v]) => [`story.act.${id}.${k}`, v]))
+
+export const HANDS_WORDS: Record<string, string> = {
+  // the shell
+  'story.act.shell.kicker': 'Your hands', 'story.act.shell.watch': 'Watch', 'story.act.shell.play': 'Play', 'story.act.shell.go': 'Go',
+  'story.act.shell.retry': 'Retry', 'story.act.shell.secs': '{n} seconds left', 'story.act.shell.count': '{n} of {of}',
+  'story.act.shell.progress': '{n}% there', 'story.act.shell.streak': '×{n}', 'story.act.shell.stars': '{n} of 3 stars',
+  'story.act.verdict.clean': 'Clean. Not a thing wrong.', 'story.act.verdict.scrappy': 'Scrappy. Done, not pretty.', 'story.act.verdict.missed': 'Missed. One more go?',
+  'story.act.story.clean': 'The story keeps it the way you did it.', 'story.act.story.scrappy': 'It happened. The story remembers it rough at the edges.', 'story.act.story.missed': 'It slipped. The story goes on without it.',
+
+  // the close-up acts: the intro's goal, the number that mattered, the story line per flag value
+  ...act('radio-dial', {do: 'Tune in the match', stat: 'Best signal {n}%',
+    'story.clear': 'You found the match on your own. Dad hears the kick-off.', 'story.with-mum': 'Mum held the aerial. You heard it together.', 'story.hiss': 'Only hiss. You learn the score from the street.'}),
+  ...act('phone-call', {do: 'Dial the number in time', stat: 'Dialled in {n} s',
+    'story.early': 'You got through early. A place is kept for you.', 'story.late': 'Late, but they answered. Last place on the list.', 'story.missed': 'The line rang out. Nobody picked up tonight.'}),
+  ...act('packet-open', {do: 'Peel it, sort the new ones', stat: '{n} new for the album',
+    'story.careful': 'Opened clean. The packet goes in the shoebox too.', 'story.torn': 'You tore it. Nobody cares, the stickers are fine.'}),
+  ...act('sticker-triangle', {do: 'Check the backs, paste it straight', stat: '{n} fakes caught',
+    'story.some': 'You caught the fake. The swap stays fair.', 'story.none': 'You took every card on trust. The album will tell.'}),
+  ...act('coin-count', {do: 'Coins on the sill. Enough?', stat: '{n} of {of} counted',
+    'story.some': 'Short. Now you know exactly how much.', 'story.none': 'It is all there. The shirt is yours.'}),
+  ...act('kit-detective', {do: 'Sort each one to its pile', stat: '{n} in the wrong pile',
+    'story.yes': 'Honest piles. Nobody is short-changed.', 'story.no': 'Mum’s change got mixed in. She will notice.',
+    'story.paid': 'The debt is paid first. You sleep better.', 'story.owed': 'The debt waits another week.',
+    'story.genuine': 'The real one goes in the box. He will know.', 'story.copy': 'A copy in the box. It looks right from here.', 'story.none': 'Nothing chosen. The stall closes.',
+    'story.worker': 'The quiet one gets the keys. Good call.', 'story.talker': 'The talker gets the keys. We will see.'}),
+  ...act('spot-the-shirt', {do: 'Find the real shirt', stat: '{n} picks',
+    'story.real': 'You spotted the real one. The seller nods.', 'story.fooled': 'The copy fooled you. It still feels like yours.'}),
+  ...act('programme-hunt', {do: 'Loupe over it. Find the seam.', stat: 'Found in {n} s',
+    'story.matched': 'The seam matches. The photo is real.', 'story.second-look': 'Second look, right answer.', 'story.unseen': 'The seam stayed hidden.'}),
+  ...act('drawer-pull', {do: 'Pull on the count', stat: '{n} pulls',
+    'story.stub': 'An old ticket stub was in there.', 'story.badge': 'A pin badge was in there.', 'story.photo': 'A photo from the old ground was in there.', 'story.pennant': 'A folded pennant was in there.'}),
+  ...act('pocket-check', {do: 'Pack what you need', stat: '{n} of {of} in the pocket',
+    'story.token': 'You took what they gave you. It goes with you.', 'story.light': 'Travelling light. Only what you need.', 'story.short': 'Something is missing. You will find out at the border.'}),
+  ...act('three-yeses', {do: 'Give each job a yes', stat: '{n} of {of} said yes',
+    'story.some': 'Yeses in ink. The hall opens Tuesday.', 'story.none': 'No yes tonight. Ask again tomorrow.'}),
+  ...act('one-exposure', {do: 'Frame everyone. One shot.', stat: '{n} of {of} in the frame',
+    'story.whole': 'Everyone in, eyes open. The photo goes on the wall.', 'story.blinked': 'Someone blinked. It is still the photo.', 'story.cropped': 'Someone is cut off. They will say so for years.'}),
+  ...act('ticket-desk', {do: 'Written or just said?', stat: '{n} slips',
+    'story.some': 'The book is straight. Every promise in its place.', 'story.none': 'Nothing sorted. The queue grumbles.'}),
+  ...act('print-room', {do: 'Pull the ink through', stat: '{n}% inked',
+    'story.clean': 'A clean print. It goes up first.', 'story.patchy': 'Patchy, but it says what it says.'}),
+  ...act('fanzine-deadline', {do: 'Cut lines. Keep the source.', stat: '{n} lines, {of} fit',
+    'story.kept': 'It fits, and the source stays in.', 'story.cut': 'You cut the source. Someone will ask where it came from.'}),
+}

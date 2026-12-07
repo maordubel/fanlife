@@ -6,6 +6,7 @@
 import {CLUB_WORDS} from './words-clubs'
 import {CARD_WORDS} from './words-cards'
 import {FUN_WORDS} from './words-fun'
+import {HANDS_WORDS} from './words-hands'
 
 type Ch = {title: string; offer: string; again: string; done: string; a: Record<string, string>; c: string; cc: Record<string, string>; z?: string; zz?: Record<string, string>; after: string; s?: Record<string, string>}
 const ch = (id: string, w: Ch): Record<string, string> => ({
@@ -21,6 +22,7 @@ export const SCRIPT_WORDS: Record<string, string> = {
   ...CLUB_WORDS,
   ...CARD_WORDS,
   ...FUN_WORDS,
+  ...HANDS_WORDS,
   'story.script.kicker': 'From the screenplay',
   ...ch('open-radio', {title: 'Morning light', offer: '“Come here. Three stations and every one of them is rain.”', again: '“The aerial. Hold it where it sings.”', done: '“Nobody breathe till half-time.”',
     a: {aerial: 'Hold the aerial for him', sill: 'Try it on the window sill'},

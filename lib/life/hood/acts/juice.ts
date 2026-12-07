@@ -102,12 +102,12 @@ export function squashed(g: CanvasRenderingContext2D, x: number, y: number, pop:
 }
 
 /** the layer over the act: the touch ring, the sparks, the streak, the last seconds, the flash and the tier stamp */
-export function drawJuice(g: CanvasRenderingContext2D, W: number, H: number, j: Juice, ink: Ink, o: {left: number | null; reduced: boolean; now: number}): void {
+export function drawJuice(g: CanvasRenderingContext2D, W: number, H: number, j: Juice, ink: Ink, o: {left: number | null; reduced: boolean; now: number; /** the act shell shows the streak, the seconds and the result itself: only the light is drawn here */ shell?: boolean}): void {
   g.save()
   if (j.at && j.pop > 0) { g.globalAlpha = j.pop * 0.6; g.strokeStyle = ink.cream; g.lineWidth = 3; g.beginPath(); g.arc(j.at.x * W, j.at.y * H, 14 + (1 - j.pop) * 26, 0, Math.PI * 2); g.stroke() }
   for (const s of j.sparks) { g.globalAlpha = Math.max(0, 1 - s.life / s.max); g.fillStyle = s.hot ? ink.accent : ink.cream; g.beginPath(); g.arc(s.x * W, s.y * H, s.r * (1 - 0.5 * s.life / s.max), 0, Math.PI * 2); g.fill() }
   // the streak: a row of pips and the count, popping as it grows
-  if (j.streak >= 2) {
+  if (j.streak >= 2 && !o.shell) {
     const k = 1 + 0.35 * j.streakPop
     g.globalAlpha = 0.95; g.fillStyle = ink.accent
     for (let i = 0; i < Math.min(j.streak, 8); i++) { g.beginPath(); g.arc(16 + i * 12, H - 16, 4 * k, 0, Math.PI * 2); g.fill() }
@@ -119,12 +119,12 @@ export function drawJuice(g: CanvasRenderingContext2D, W: number, H: number, j: 
     const f = o.left - Math.floor(o.left), p = o.reduced ? 0.6 : f
     g.globalAlpha = 0.35 + 0.55 * p; g.strokeStyle = ink.accent; g.lineWidth = 4 + 6 * p; g.strokeRect(2, 2, W - 4, H - 4)
     g.globalAlpha = 0.12 + 0.18 * p; g.fillStyle = ink.cream; g.font = `700 ${Math.round(H * (0.32 + 0.08 * p))}px monospace`; g.textAlign = 'center'; g.textBaseline = 'middle'
-    g.fillText(String(Math.ceil(o.left)), W / 2, H / 2)
+    if (!o.shell) g.fillText(String(Math.ceil(o.left)), W / 2, H / 2)
   }
   if (j.flash > 0) { g.globalAlpha = j.flash * (o.reduced ? 0.12 : 0.22); g.fillStyle = ink.accent; g.fillRect(0, 0, W, H) }
   if (j.slip > 0) { g.globalAlpha = j.slip * 0.25; g.fillStyle = ink.bg; g.fillRect(0, 0, W, H) }
   // the stamp: it drops in big and lands (clean: a double ring and a star; scrappy: one ring; missed: a broken ring)
-  if (j.stamp) {
+  if (j.stamp && !o.shell) {
     const t = o.reduced ? 1 : j.stampT, land = 1 + 0.6 * (1 - t) * (1 - t), r = Math.min(W, H) * 0.2 * land
     g.globalAlpha = 0.55 * t; g.fillStyle = ink.bg; g.beginPath(); g.arc(W / 2, H / 2, r * 1.15, 0, Math.PI * 2); g.fill()
     g.globalAlpha = Math.min(1, t * 1.4); g.lineWidth = 8

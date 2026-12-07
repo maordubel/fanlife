@@ -1,0 +1,72 @@
+/**
+ * THE WINDOW (coin-count) as a close-up: the shop window's glow along the top with the shirt behind the glass and the
+ * price card on its string (its six boxes fill with copper as the money goes down), his biscuit tin open in the middle
+ * with the coins in it, and the stone sill at the bottom where he lays them in a row. A coin lifts with a shadow under
+ * his finger and rings as it lands; the washer looks like money and is not. Same state and hit areas (`acts.ts`, COINS).
+ */
+import type {ActState, Coins} from '../acts'
+import {COINS, onSill} from '../acts'
+import type {Fx, Ink} from '../registry'
+import {LOOK} from './look'
+import {alpha, beacon, coin, disc, grain, hash, lin, noShadow, rad, rr, shade, TAU, vignette, type G} from './paint'
+
+export const coinsScene = {
+  aspect: 0.8,
+  draw(g: G, W: number, H: number, st: ActState, ink: Ink, now: number, fx: Fx) {
+    const s = st as Coins, u = W / 640
+    // the pavement under everything: dark stone at night
+    g.fillStyle = LOOK.night; g.fillRect(0, 0, W, H)
+    // ── the window: warm glass, the shirt behind it, the price card on its string ──
+    const wy = H * 0.15
+    g.fillStyle = lin(g, 0, 0, 0, wy, [[0, LOOK.glowDeep], [1, LOOK.glow]]); g.fillRect(0, 0, W, wy)
+    g.fillStyle = alpha(LOOK.white, 0.08); g.beginPath(); g.moveTo(W * 0.05, 0); g.lineTo(W * 0.2, 0); g.lineTo(W * 0.1, wy); g.lineTo(-W * 0.05, wy); g.fill()
+    // the shirt (its lower half), in the club's colour
+    g.save(); shade(g, 20, 6, 0.4); g.fillStyle = ink.accent; g.beginPath(); g.moveTo(W * 0.14, 0); g.lineTo(W * 0.46, 0); g.lineTo(W * 0.48, wy * 0.92); g.lineTo(W * 0.12, wy * 0.92); g.closePath(); g.fill(); noShadow(g)
+    g.fillStyle = alpha(LOOK.shadow, 0.18); for (let k = 0; k < 4; k++) g.fillRect(W * (0.16 + k * 0.08), 0, 6 * u, wy * 0.92)
+    g.restore()
+    // the price card: six boxes, filled as the coins on the sill add up
+    const cx = W * 0.56, cy = H * 0.02, cw = W * 0.4, ch = wy * 0.8
+    g.strokeStyle = alpha(LOOK.paperDark, 0.9); g.lineWidth = 2 * u; g.beginPath(); g.moveTo(cx + cw * 0.2, 0); g.lineTo(cx + cw * 0.2, cy); g.moveTo(cx + cw * 0.8, 0); g.lineTo(cx + cw * 0.8, cy); g.stroke()
+    shade(g, 12, 6, 0.5); g.fillStyle = LOOK.paper; rr(g, cx, cy, cw, ch, 6 * u); g.fill(); noShadow(g)
+    g.fillStyle = LOOK.stampRed; g.font = `700 ${Math.round(ch * 0.5)}px Georgia, serif`; g.textAlign = 'start'; g.textBaseline = 'middle'; g.fillText(String(s.price), cx + 12 * u, cy + ch / 2)
+    const have = onSill(s), bw = (cw - 70 * u) / s.price
+    for (let i = 0; i < s.price; i++) {
+      const bx = cx + 56 * u + i * bw, by = cy + ch * 0.28, bh = ch * 0.44
+      g.strokeStyle = LOOK.inkDark; g.lineWidth = 2 * u; g.strokeRect(bx, by, bw - 5 * u, bh)
+      if (i < have) { g.fillStyle = lin(g, bx, by, bx + bw, by + bh, [[0, LOOK.copperHi], [1, LOOK.copper]]); g.fillRect(bx + 3 * u, by + 3 * u, bw - 11 * u, bh - 6 * u) }
+      else if (s.done) { g.fillStyle = alpha(LOOK.stampRed, 0.35 + 0.3 * Math.sin(now * 6)); g.fillRect(bx + 3 * u, by + 3 * u, bw - 11 * u, bh - 6 * u) }
+    }
+    // the window's frame
+    g.fillStyle = LOOK.woodDark; g.fillRect(0, wy, W, 10 * u)
+    // ── the tin: a round biscuit tin, open, its lid half under it ──
+    const tx = W * 0.5, ty = H * 0.34, tr = W * 0.42
+    disc(g, tx + tr * 0.55, ty + tr * 0.3, tr * 0.8, LOOK.stampRed)
+    g.strokeStyle = alpha(LOOK.paper, 0.4); g.lineWidth = 6 * u; for (let k = 0; k < 3; k++) { g.beginPath(); g.arc(tx + tr * 0.55, ty + tr * 0.3, tr * (0.3 + k * 0.18), 0, TAU); g.stroke() }
+    shade(g, 30 * u, 18 * u, 0.7); disc(g, tx, ty, tr, LOOK.chromeDark); noShadow(g)
+    disc(g, tx, ty, tr * 0.96, rad(g, tx - tr * 0.3, ty - tr * 0.4, tr * 0.1, tr, [[0, LOOK.chrome], [1, LOOK.chromeDark]]))
+    disc(g, tx, ty, tr * 0.88, rad(g, tx, ty, tr * 0.2, tr * 0.88, [[0, LOOK.lens], [1, LOOK.shadow]]))
+    // ── the sill: granite, lit from the window above; where the coins go glows while one is held ──
+    const sy = H * (COINS.sillY - 0.06)
+    g.fillStyle = lin(g, 0, sy, 0, H, [[0, LOOK.paperDark], [0.08, LOOK.fabricShade], [1, LOOK.crowdA]]); g.fillRect(0, sy, W, H - sy)
+    for (let i = 0; i < 400; i++) { const x = hash(i * 3.1) * W, y = sy + hash(i * 7.7) * (H - sy); g.fillStyle = alpha(i % 2 ? LOOK.white : LOOK.shadow, 0.12); g.fillRect(x, y, 2.4 * u, 2.4 * u) }
+    g.fillStyle = lin(g, 0, sy, 0, sy + 30 * u, [[0, alpha(LOOK.white, 0.35)], [1, alpha(LOOK.white, 0)]]); g.fillRect(0, sy, W, 30 * u)
+    g.fillStyle = alpha(LOOK.glow, 0.12); g.fillRect(0, sy, W, H - sy)
+    if (s.held !== null && !s.done) { g.fillStyle = alpha(ink.accent, 0.12 + 0.08 * Math.sin(now * 6)); g.fillRect(0, sy, W, H - sy); g.strokeStyle = alpha(ink.accent, 0.7); g.setLineDash([12 * u, 10 * u]); g.lineWidth = 3 * u; g.strokeRect(8 * u, sy + 8 * u, W - 16 * u, H - sy - 16 * u); g.setLineDash([]) }
+    // the next place in the row, before the first coin is down
+    if (!s.done && s.held === null && have === 0) beacon(g, W * 0.25, H * (COINS.sillY + 0.08), 40 * u, now, ink.accent, fx.reduced)
+    // ── the coins: in the tin, in his fingers, or in the row on the sill ──
+    const order = [...s.coins].sort((a, b) => (a.id === s.held ? 1 : 0) - (b.id === s.held ? 1 : 0))
+    for (const c of order) {
+      const held = c.id === s.held, r = (c.v === 2 ? 40 : c.washer ? 34 : 32) * u, land = c.at !== undefined ? Math.max(0, 1 - (s.t - c.at) * 4) : 0
+      const x = c.p.x * W, y = c.p.y * H - (held ? 14 * u : 0)
+      const sq = fx.at && Math.hypot(fx.at.x - c.p.x, fx.at.y - c.p.y) < 0.08 ? fx.pop : 0
+      g.save(); g.translate(x, y); if (!fx.reduced) g.scale(1 + 0.15 * sq + 0.2 * land, 1 - 0.1 * sq + 0.2 * land); g.translate(-x, -y)
+      coin(g, x, y, r, c.washer ? 'washer' : c.v === 2 ? 'silver' : 'copper', {lift: held ? 1 : 0, seed: c.id})
+      if (!c.washer) { g.fillStyle = alpha(LOOK.inkDark, 0.55); g.font = `700 ${Math.round(r * 0.8)}px Georgia, serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(c.v), x + r * 0.05, y + r * 0.02) }
+      g.restore()
+      if (land > 0) { g.globalAlpha = land; g.fillStyle = ink.accent; g.font = `700 ${Math.round(42 * u)}px Georgia, serif`; g.textAlign = 'center'; g.fillText('+' + String(c.v), x, y - r - 30 * u * (1 - land)); g.globalAlpha = 1 }
+    }
+    // the washer goes back with a dull clink: a cross over it for a beat
+    vignette(g, W, H, 0.45); grain(g, W, H, Math.floor(now * 24), 0.04)
+  },
+}

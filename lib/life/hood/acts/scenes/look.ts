@@ -1,0 +1,24 @@
+/**
+ * LIFE · the hood — THE CLOSE-UP LOOK: the palette of the hands acts' scenes (round 4). A look file, so the colours are
+ * hex strings here and nowhere else (the palette guard, `tests/life-guards.test.ts`). Real things of the era under one
+ * warm lamp: wood, bakelite, brass, enamel, paper, foil, coins, skin. Every warm hue sits at 34° or below (amber, never
+ * yellow: `lib/isYellow.ts` starts at 38°), so a scene is safe on Hapoel Tel Aviv's screens; the club's own colour and
+ * the game's accent come from the card's tokens (`Ink`), never from here.
+ */
+export const LOOK = {
+  night: '#0c1119', room: '#17110d', roomLit: '#2a1d14',
+  wood: '#6b3f24', woodDark: '#3b2213', woodLight: '#93603b', woodGrain: '#4d2c18',
+  table: '#4a3424', tableLit: '#7a5638', cloth: '#26384a', clothLit: '#3a5470',
+  bakelite: '#2a1913', bakeliteHi: '#5e3a2a', enamel: '#7d2318', enamelHi: '#b8402c', enamelDark: '#4a120b',
+  brass: '#a8703f', brassHi: '#e0aa7c', brassDark: '#5c3a1e',
+  chrome: '#c8ccd2', chromeDark: '#5d636c', chromeHi: '#f4f6f8',
+  paper: '#efe5d3', paperShade: '#cdbfa8', paperDark: '#9c8f7a', inkDark: '#1f1b18', inkBlue: '#24406e', stampRed: '#b3321f',
+  glow: '#ff8a3d', glowSoft: '#ffb27f', glowDeep: '#c4521c', dialFace: '#3a1d0e',
+  copper: '#b4623a', copperHi: '#e39a72', silver: '#bfc3c8', silverHi: '#eef0f2', washer: '#8d949c',
+  foil: '#8e99a8', foilHi: '#e4e9ef', foilDark: '#4c5562',
+  skin: '#d39a70', skinShade: '#a8724e', skinHi: '#efc3a0', nail: '#e9c7b4',
+  fabric: '#c9cfd8', fabricShade: '#8f98a6', denim: '#2f4566', wool: '#7a2a22', leather: '#5a3420',
+  glass: '#9fb6c7', shadow: '#000000', white: '#ffffff', felt: '#1f3b2e', feltLit: '#2d5240',
+  film: '#0a0a0b', lens: '#1c2430', crowdA: '#3b4a5e', crowdB: '#5a4a44', crowdC: '#6d5a4c', sky: '#8fa8c4',
+} as const
+export type LookKey = keyof typeof LOOK
