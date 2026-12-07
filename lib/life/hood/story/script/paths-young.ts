@@ -34,15 +34,15 @@ export const YOUNG_SCENES: readonly PathScene[] = [
   {id: 'train-two-names', scenes: ['TRAIN.02'], age: 11, giver: AMIT, place: 'pitch', after: 'train-third-run', until: UNTIL.youth, mood: 'fast', verbs: ['first-touch', 'penalty-wall'],
     ways: [['the-trial', [go('pitch'), t('mate', 'trial')]], ['dads-fence', [t('dad', 'fence'), go('pitch')]]],
     turn: [['beat-him', [sf('TRAIN.02', 'squad', 'first'), bond('mate', 2)]], ['track-back', [sf('TRAIN.02', 'squad', 'development')]], ['stop', [sf('TRAIN.02', 'squad', 'none'), sf('TRAIN.02', 'amit-in')]]],
-    aftermath: [keep('trial-bib')], fail: 'soft', acts: {trial: 'penalty-wall'}},
+    aftermath: [keep('trial-bib')], fail: 'none', acts: {trial: 'penalty-wall'}},
   {id: 'train-last-sub', scenes: ['TRAIN.03'], age: 19, giver: AMIT, place: 'pitch', after: 'train-two-names', until: UNTIL.youth, mood: 'fast', verbs: ['first-touch'],
     ways: [['warm-up', [go('pitch'), t('mate', 'warm')]], ['find-dad', [t('dad', 'stoppage'), go('pitch')]]],
     turn: [['pass', [sf('TRAIN.03', 'attack', 'assist')]], ['shoot', [sf('TRAIN.03', 'attack', 'shot')]], ['wide', [sf('TRAIN.03', 'attack', 'decoy')]]],
-    aftermath: [{rep: 1}, ...opens('JOB02')], fail: 'soft'},
+    aftermath: [{rep: 1}, ...opens('JOB02')], fail: 'none'},
   {id: 'train-debut', scenes: ['TRAIN.04'], age: 20, giver: AMIT, place: 'ground', day: 'matchday', after: 'train-two-names', has: ['script:TRAIN.02:amit-in'], until: UNTIL.youth, mood: 'fast', verbs: ['four-sightlines'],
     ways: [['where-he-asked', [go('ground'), t('mate', 'asked')]], ['with-dad', [t('dad', 'jacket'), go('ground')]]],
     turn: [['describe', [sf('TRAIN.04', 'debut', 'described'), bond('mate', 2)]], ['ticket', [sf('TRAIN.04', 'debut', 'ticket'), {flag: 'owner:debut-ticket', v: 'mate'}]], ['late', [sf('TRAIN.04', 'debut', 'missed')]]],
-    aftermath: [keep('debut-stub')], fail: 'missed-moment', acts: {asked: 'four-sightlines'}},
+    aftermath: [keep('debut-stub')], fail: 'none', acts: {asked: 'four-sightlines'}},
 
   /* ── HALL · another roof (F04, F09, F21–F22): the hall with the orange ball; the founding is Hapoel Tel Aviv's own ── */
   {id: 'hall-the-door', scenes: ['HALL.01'], age: 9, giver: EFI, place: 'school', open: [...leans('hall'), 'script:OPEN:hall-invite'], until: UNTIL.midlife, mood: 'slow', verbs: ['terrace-echo'],
