@@ -41,7 +41,7 @@ import {castFace, loadFlow, pick, PLATE_HINT, urlOf, type FlowManifest} from '@/
 import {CLUB_TOWN, TOWN_PEOPLE} from '@/lib/life/flowArtSpec'
 import type {ArchiveRef} from '@/lib/life/universal/types'
 import {WORKER_PAPER, workerBridge, workerDoc, workerFace, workerPlate, workerProp} from '@/lib/life/hood/workerArt'
-import {CAST_OF_PERSON, castName, castPlate, castWhoAt, packNamesOf} from '@/lib/life/hood/cast'
+import {CAST_OF_PERSON, CAST_WHO, castName, type CastWho, castPlate, castWhoAt, packNamesOf} from '@/lib/life/hood/cast'
 import {BagScreen} from './BagScreen'
 import {LifeSticker} from './LifeSticker'
 import {COLD_OPEN, feelAfterCards, feelEffect, feelFinish, feelHud, feelStart, feelStep, feelVars, newFeel, type FeelHud, type FeelNote, type FeelState} from '@/lib/life/hood/story/feel/session'
@@ -62,6 +62,7 @@ import {heistLines, heistOf, wasOf} from '@/lib/life/hood/story/heist'
 import {endCard, LAST_SHOT} from '@/lib/life/hood/story/ending'
 import {EndCard} from './EndCard'
 import {setGone} from '@/lib/life/hood/gone'
+import {dadInStreet} from '@/lib/life/hood/story/script/chapters-late'
 import {TableCard} from './TableCard'
 import {tableOpenFor, tableView} from '@/lib/life/hood/story/heist'
 import {ahead as aheadOf, applyEffects, nextMissions as offersOf} from '@/lib/life/hood/story/director'
@@ -996,7 +997,8 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   const age = play.state.age
   useEffect(() => { if (ready) stageRef.current?.setAge(age) }, [ready, age])
   // Dad is not in the street after the empty seat (the first match after him): his figure is not drawn
-  const dadGone = !!play.state.flags['story:empty-seat']
+  // Dad is gone after the empty seat, and stands in the street again for the last away day (story/script/chapters-late.ts)
+  const dadGone = !dadInStreet(play.state.flags)
   useEffect(() => { if (!ready) return; stageRef.current?.setGone(dadGone ? ['dad'] : []); const lv = runRef.current?.level; if (lv) setGone(lv, dadGone ? ['dad'] : []) }, [ready, dadGone])
   // BRIDGES asked for by the story: the chapter card of an age jump (the crane, or the scarf), and the day that turns into
   // a matchday or out of one with the paper waiting. They wait in `bridgeQ` until he is back in the street.
@@ -1653,7 +1655,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       {matchMin !== null && screen === 'playing' && <div className={css.lgGlass + ' ' + css.lgMatchClock} role="status" data-life="hood-match-clock">{w('hood.md.clock', {minute: String(matchMin)})}</div>}
       {screen === 'film' && glass && <Film w={w} still={filmStill} scarf={{p: club.skin.p, s: club.skin.s}} glass={glass} shirt={(k => k ? {src: k.src, season: k.season} : null)(filmRef.current?.id === 'last-shot' ? nowKit : shirt)} crest={club.things?.crest ?? null} night={filmNight} goal={filmGoal} title={filmTitle?.title ?? null} bill={filmTitle?.bill ?? null} onSkip={endFilm} />}
       {screen === 'cupboard' && <Cupboard w={w} c={cup} crest={club.things?.crest ?? null} art={id => workerProp(`keep:${id}`)} links={{album: '/album', kits: `${clubHref}/kit-archive`, archive: `${clubHref}/history`}} onBuy={onBuy} onFilm={id => playFilm(id, null)} onClose={() => { setAtKiosk(false); go({t: 'back'}) }} onTab={to => { setAtKiosk(false); go({t: 'open', to}) }} ward={ward} kiosk={atKiosk ? kioskWindow(club.things, wardState, play.state.money, play.state.week) : null} onWear={y => wardDo(st => chooseShirt(club.things, st, y))} onLucky={y => wardDo(st => setLucky(club.things, st, y))} onRetire={y => wardDo(st => retireShirt(club.things, st, y))} onAgain={y => wardDo(st => wearAgain(st, y))} />}
-      <Indicators w={w} items={inds} stamp={stamp} name={who => namesRef.current[who as PersonId] ?? hoodWord(`hood.who.${who}`)} />
+      <Indicators w={w} items={inds} stamp={stamp} name={who => namesRef.current[who as PersonId] ?? ((CAST_WHO as readonly string[]).includes(who) ? castName(club.id, who as CastWho, packNamesOf(club), hoodWord) : null) ?? hoodWord(`hood.who.${who}`)} />
       {playAct && screen === 'playing' && <ActCard w={w} act={playAct} seed={(club.id.length * 7919 + play.state.week * 31 + play.state.age) >>> 0} mode={play.plan?.endsWith('/shoot') ? 'shoot' : 'pass'} onDone={actDone} />}
       {screen === 'spray' && <SprayWall w={w} palette={sprayPal} cue={cue} onDone={sprayDone} />}
       {screen === 'missed' && missFail && <MissedCard w={w} fail={missFail} onRetry={missRetry} onCarry={missCarry} />}

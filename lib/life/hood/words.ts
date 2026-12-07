@@ -31,7 +31,7 @@ const EN = {
   'hood.hud.near': 'Talk to {name}', 'hood.hud.done': 'Done', 'hood.hud.go': 'Walk on',
   'hood.pause.title': 'Paused', 'hood.pause.resume': 'Carry on', 'hood.pause.restart': 'Back to the front door',
   'hood.err': 'This device cannot draw the street.',
-  'hood.who.dad': 'Dad', 'hood.who.mate': 'Your mate', 'hood.who.kiosk': 'The kiosk', 'hood.who.neighbour': 'The neighbour',
+  'hood.who.dad': 'Dad', 'hood.who.mate': 'Your mate', 'hood.who.kiosk': 'The kiosk', 'hood.who.neighbour': 'The neighbour', 'hood.who.amit': 'Amit', 'hood.who.efi': 'Efi', 'hood.who.holder': 'The boy at the bus stop', 'hood.who.child': 'The little one', 'hood.who.partner': 'Your other half', 'hood.who.mum': 'Mum', 'hood.who.elder': 'The old hand', 'hood.who.keren': 'Keren', 'hood.who.yonatan': 'Yonatan',
   'hood.place.home': 'Home', 'hood.place.kiosk': 'Kiosk corner', 'hood.place.corner': 'The corner', 'hood.place.school': 'School', 'hood.place.pitch': 'The pitch', 'hood.place.ground': 'The ground', 'hood.place.hall': 'The hall', 'hood.place.street': 'Main street',
   'hood.job.before-kickoff': 'Before kick-off',
   'hood.obj.batteries': 'Two batteries from {kiosk}', 'hood.obj.scarf': 'Dad’s scarf from {mate}', 'hood.obj.dad': 'Back to Dad',

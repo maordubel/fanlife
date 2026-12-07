@@ -105,11 +105,11 @@ Generated 6.12.2026 from the owner's full production screenplay and the master c
 | RETURN | The person who went home | home | Pogi, Kobi | phone, sandwich, whistle | — | first-touch | slow | whistle, phone, traffic | to build |
 | RETURN.01 | The empty corner | home | Pogi, Kobi | phone, whistle | — | — | slow | whistle, phone, traffic | to build |
 | RETURN.02 | The quiet supporter | — | Pogi, Kobi | sandwich | — | sticker-triangle | slow | — | to build |
-| LAST | Two away tickets | pitch | Pogi, Kobi, Aliza | ticket, shirt, sandwich, table | — | ticket-desk | slow | crowd, chant, door, bus | to build |
-| LAST.01 | Knock | bus | Pogi, Kobi | ticket | — | ticket-desk | slow | door, bus, traffic | partial (dads-last-away chapter) |
-| LAST.02 | The handover | home | Pogi, Kobi | sandwich | — | shirt-rescue | slow | traffic | to build |
-| LAST.03 | Through the tunnel | pitch | Pogi, Kobi | — | — | terrace-echo | slow | crowd, chant, traffic | to build |
-| LAST.04 | Who was there? | stand | Pogi, Kobi, Aliza | ticket, shirt, table | — | ticket-desk | slow | crowd, footsteps, traffic | to build |
+| LAST | Two away tickets | pitch | Pogi, Kobi, Aliza | ticket, shirt, sandwich, table | — | ticket-desk | slow | crowd, chant, door, bus | built (last-knock + last-away) |
+| LAST.01 | Knock | bus | Pogi, Kobi | ticket | — | ticket-desk | slow | door, bus, traffic | built (last-knock ways) |
+| LAST.02 | The handover | home | Pogi, Kobi | sandwich | — | shirt-rescue | slow | traffic | built (last-knock complication) |
+| LAST.03 | Through the tunnel | pitch | Pogi, Kobi | — | — | terrace-echo | slow | crowd, chant, traffic | built (last-away ways + act terrace-echo) |
+| LAST.04 | Who was there? | stand | Pogi, Kobi, Aliza | ticket, shirt, table | — | ticket-desk | slow | crowd, footsteps, traffic | built (last-away last word) |
 | NIGHT | Where were you? | street | — | scarf, radio | — | late-shift | slow | crowd, radio, chant, door | to build |
 | NIGHT.01 | Four ways to hear it | street | — | scarf, radio | — | late-shift | slow | crowd, radio, chant, door | to build |
 | CUP | A cup in three rooms | school | Pogi | radio, programme, cup, bag, whistle | — | programme-hunt | fast | crowd, whistle, radio, door | to build |
@@ -228,87 +228,87 @@ Generated 6.12.2026 from the owner's full production screenplay and the master c
 | F12-S1 | Everyone knows more than you | bedroom (the poster) | Pogi, Ofir | poster, pins, the old drawing | age 20 | — | slow | — | built (ways) |
 | F12-S2 | At home | bedroom (wardrobe) | Pogi, Kobi | poster, pins, box | age 20 | one-exposure (take it down) | slow | pins, paper, door | built (complication) |
 | F12-S3 | What you tell your friend | schoolyard (wall) | Pogi, Ofir | the poster or nothing | age 20 | — | slow | yard | built (last word) |
-| F13 | The First Money That Is Yours | workshop | — | radio, drawer, paint, calendar, broom, shirt |  · age 21 | late-shift | fast | radio, door, bus, phone | to build |
-| F13-S1 | The hour that was left | workshop | — | radio, paint, calendar, broom, shirt, coin | — | late-shift | fast | radio, door, bus, phone | to build |
-| F13-S2 | Somebody has to leave | workshop | — | calendar, coin, watch | — | late-shift | fast | door, bus, traffic | to build |
-| F13-S3 | What it gets spent on | kitchen | — | drawer, coin, table | — | kit-detective | fast | bus | to build |
-| F14 | A Home That Is Not the Terrace | bus-stop | — | cup, whistle, table |  · age 24 | four-journeys | slow | crowd, whistle, door, bus | to build |
-| F14-S1 | What you do when there is no match | bus-stop | — | — | — | four-journeys | slow | crowd, bus, footsteps | to build |
-| F14-S2 | Their plan | kitchen | — | cup, table | — | who-was-there | slow | kettle | to build |
-| F14-S3 | What place to give this | street | — | — | — | — | slow | door, traffic | to build |
-| F15 | Someone Is Counting on You | workshop | — | radio, bag, bench, table |  · age 25 | four-sightlines | slow | crowd, radio, traffic | to build |
-| F15-S1 | Can we talk for a minute | workshop | — | radio, bench, table | — | — | slow | radio | to build |
-| F15-S2 | Not what you thought | workshop | — | — | — | four-sightlines | slow | — | to build |
-| F15-S3 | Next time | street | — | bag | — | — | slow | crowd, traffic | to build |
-| F16 | The World Is Bigger | bus-station | — | ticket, coin, bag, bench, money |  · age 27 | ticket-desk | slow | crowd, bus, traffic | to build |
-| F16-S1 | Three plans and money for one | bus-station | — | coin, money | — | — | slow | bus | to build |
-| F16-S2 | Someone who does not know you | flat-abroad | — | — | — | — | slow | bus | to build |
-| F16-S3 | In the end you have to go back | bus-station | — | ticket, coin, bag, bench | — | ticket-desk | slow | crowd, bus, traffic | to build |
-| F17 | Almost | room | — | flag, banner, key, cup, bag, sandwich |  · age 28 | four-journeys | fast | crowd, bus, phone, footsteps | to build |
-| F17-S1 | Everyone is already counting | room | — | bag | — | — | slow | crowd | to build |
-| F17-S4 | The lay-by | route | — | flag, key, cup, sandwich, watch | — | — | fast | bus, traffic | to build |
-| F17-S2 | What is known now | terrace | — | banner | — | four-sightlines | slow | crowd, traffic | to build |
-| F17-S3 | After it went not as you wanted | bus-stop | — | — | — | fanzine-deadline | slow | bus, phone, footsteps | to build |
-| F18 | The Diary on the Table | kitchen | — | photo, cup, table |  · age 30 | one-exposure | slow | crowd, paper, footsteps, traffic | to build |
-| F18-S1 | I already wrote it down | kitchen | — | table | — | who-was-there | slow | — | to build |
-| F18-S2 | What kind of home do you want | room | — | photo, cup | — | one-exposure | slow | footsteps | to build |
-| F18-S3 | On the evening itself | street | — | — | — | — | slow | crowd, traffic | to build |
-| F19 | Another Season on the Shelf | street | — | album, photo, coin, table, money, map |  · age 32 | sticker-triangle | slow | crowd, chant, traffic | to build |
-| F19-S1 | The one that was missing | street | — | coin, table, money | — | who-was-there | slow | traffic | to build |
-| F19-S2 | Two of the same | street | — | table, money | — | sticker-triangle | slow | traffic | to build |
-| F19-S3 | What collection are you building | room | — | photo, table, map | — | sticker-triangle | slow | crowd, traffic | to build |
-| F20 | Someone Is Missing from the Picture | street | — | drawer, photo, phone |  · age 34 | one-exposure | fast | crowd, chant, phone, kettle | to build |
-| F20-S1 | Just a moment, nobody move | street | — | photo | — | one-exposure | slow | crowd, traffic | to build |
-| F20-S2 | Who holds the camera | street | — | drawer, photo, phone | — | one-exposure | slow | phone, traffic | to build |
-| F20-S3 | Who you send it to | bedroom | — | photo, phone | — | terrace-echo | fast | chant, phone, kettle | to build |
-| F21 | It Used to Be Here | street | — | calendar, bench, map |  · age 36 | spray-wall | slow | crowd, bus, kettle, paper | to build |
-| F21-S1 | The stop | street | — | bench | — | spray-wall | slow | crowd, footsteps, traffic | to build |
-| F21-S2 | Not a mark left | street | — | — | — | spray-wall | slow | paper, traffic | to build |
-| F21-S3 | Next time | bus-stop | — | calendar, bench | — | four-journeys | slow | bus, kettle | to build |
-| F22 | What Is Left Now | kitchen | — | radio, phone, letter, table |  · age 38 | kit-detective | slow | crowd, radio, phone, traffic | to build |
-| F22-S1 | Everyone is talking | kitchen | — | radio, phone | — | — | slow | radio, phone | to build |
-| F22-S2 | The small thing you can do | street | — | — | — | — | slow | crowd, traffic | to build |
-| F22-S3 | How much room to give it | kitchen | — | table | — | — | slow | traffic | to build |
-| F23 | The Place That Was Not Kept | bus-station | — | scarf, bench |  · age 40 | ticket-desk | slow | crowd, bus, phone, traffic | to build |
-| F23-S1 | He is not coming today | bus-station | — | bench | — | — | slow | bus, phone, traffic, tram/train | to build |
-| F23-S2 | Who stands next to you | bus-station | — | bench | — | shirt-rescue | slow | crowd, bus | to build |
-| F23-S3 | What you do not move | room | — | scarf | — | — | slow | crowd, traffic | to build |
-| F24 | The Years That Were Elsewhere | flat-abroad | — | flag, ball, postcard, bench, table |  · age 42 | four-journeys | fast | crowd, phone, kettle, traffic | to build |
-| F24-S1 | A Saturday without the old plan | flat-abroad | — | flag, table | — | four-journeys | slow | crowd, kettle | to build |
-| F24-S2 | It has already started over there | kitchen | — | flag, postcard, table | — | ticket-desk | fast | phone, traffic | to build |
-| F24-S3 | There is something to tell | schoolyard | — | ball, bench | — | — | slow | crowd, phone | to build |
-| F25 | An Ordinary Saturday | street | — | album, bag, chair, table, box |  · age 44 | who-was-there | fast | crowd, chant, bus, traffic | to build |
-| F25-S1 | Why you came out early | street | — | bag | — | shirt-rescue | slow | crowd, chant, traffic | to build |
-| F25-S2 | The unimportant question | kitchen | — | album, chair, table, box | — | who-was-there | fast | bus, traffic | to build |
-| F25-S3 | A bit longer | street | — | box | — | — | slow | traffic | to build |
-| F26 | You Can Come for One Evening | kitchen | — | flag, phone, table |  · age 46 | four-journeys | slow | crowd, door, bus, phone | to build |
-| F26-S1 | The message | kitchen | — | flag, phone, table | — | four-journeys | slow | phone, kettle | to build |
-| F26-S2 | Someone Is Already Doing It | gate | — | flag | — | find-my-people | slow | crowd, traffic | to build |
-| F26-S3 | How Was It | bus-stop | — | table | — | four-journeys | slow | crowd, bus | to build |
-| F27 | Who Is Waiting for Whom | street | — | flag, coin, cup, letter, table, money |  · age 48 | four-journeys | fast | crowd, door, bus, traffic | partial (PACE: walking somebody’s speed, pace.ts) |
-| F27-S1 | You Once Took Me | street | — | flag | — | — | slow | door, traffic | to build |
-| F27-S2 | They Are Already On the Way | bus-station | — | flag, coin, letter, money | — | four-journeys | slow | crowd, door, bus | to build |
-| F27-S3 | You Do Not Have to Pay Me Back | kitchen | — | cup, table | — | — | slow | traffic | to build |
-| F28 | Someone Else's First Time | bedroom | — | coin |  · age 50 | four-sightlines | slow | crowd, bus, traffic | to build |
-| F28-S1 | He Asks What to Bring | bedroom | — | coin | — | — | slow | traffic | to build |
-| F28-S2 | Not What You Thought | terrace | — | — | — | four-sightlines | slow | crowd, traffic | to build |
-| F28-S3 | What He Remembers | bus-stop | — | — | — | four-journeys | slow | bus | to build |
-| F29 | The Page Left Open | bedroom | — | album, photo, shirt, coin, table, box |  · age 54 | kit-detective | slow | chant, phone, kettle, paper | to build |
-| F29-S1 | I Found This | bedroom | — | album, shirt, box | — | kit-detective | slow | chant, paper | to build |
-| F29-S2 | Who Held It Before | kitchen | — | table, money | — | who-was-there | slow | phone, kettle, paper | to build |
-| F29-S3 | Where It Goes Now | room | — | photo, shirt, coin | — | kit-detective | slow | paper, traffic | to build |
-| F30 | Who Holds the Tickets | kitchen | — | scarf, flag, shirt, coin, cup, table |  · age 58 | kit-detective | slow | chant, door, paper, traffic | to build |
-| F30-S1 | The Offer | kitchen | — | flag, coin, cup, table | — | banner-crew | slow | — | to build |
-| F30-S2 | The Way, at Our Pace | route | — | coin | — | four-journeys | slow | traffic | to build |
-| F30-S3 | What You Take | bedroom | — | scarf, shirt | — | kit-detective | slow | door, paper, traffic | to build |
-| F31 | The Evening We Chose | street | — | ticket, radio, banner, key, table |  · age 60 | ticket-desk | fast | radio, door, phone, footsteps | to build |
-| F31-S1 | At the Point We Agreed | street | — | ticket, key, table | — | ticket-desk | slow | door, footsteps, traffic | to build |
-| F31-S2 | While It Is Happening | terrace | — | banner | — | four-sightlines | slow | — | to build |
-| F31-S3 | Who Do You Tell | kitchen | — | radio, table | — | — | slow | radio, phone | to build |
-| F32 | The Road Home | street | — | flag, photo, table |  · age 62 | four-journeys | slow | crowd, door, phone, paper | to build |
-| F32-S1 | Who Goes First | street | — | — | — | four-journeys | slow | crowd, door, phone, footsteps | to build |
-| F32-S2 | What Stays With Whom | room | — | flag, photo | — | one-exposure | slow | paper, traffic | to build |
-| F32-S3 | One More Saturday | kitchen | — | table | — | who-was-there | slow | — | to build |
+| F13 | The First Money That Is Yours | workshop | — | radio, drawer, paint, calendar, broom, shirt | · age 21 | late-shift | fast | radio, door, bus, phone | built (f13-wage + act coin-count) |
+| F13-S1 | The hour that was left | workshop | — | radio, paint, calendar, broom, shirt, coin | — | late-shift | fast | radio, door, bus, phone | built (f13-wage ways) |
+| F13-S2 | Somebody has to leave | workshop | — | calendar, coin, watch | — | late-shift | fast | door, bus, traffic | built (f13-wage complication) |
+| F13-S3 | What it gets spent on | kitchen | — | drawer, coin, table | — | kit-detective | fast | bus | built (f13-wage last word) |
+| F14 | A Home That Is Not the Terrace | bus-stop | — | cup, whistle, table | · age 24 | four-journeys | slow | crowd, whistle, door, bus | built (f14-evening) |
+| F14-S1 | What you do when there is no match | bus-stop | — | — | — | four-journeys | slow | crowd, bus, footsteps | built (f14-evening ways) |
+| F14-S2 | Their plan | kitchen | — | cup, table | — | who-was-there | slow | kettle | built (f14-evening complication) |
+| F14-S3 | What place to give this | street | — | — | — | — | slow | door, traffic | built (f14-evening last word) |
+| F15 | Someone Is Counting on You | workshop | — | radio, bag, bench, table | · age 25 | four-sightlines | slow | crowd, radio, traffic | built (f15-trusted) |
+| F15-S1 | Can we talk for a minute | workshop | — | radio, bench, table | — | — | slow | radio | built (f15-trusted ways) |
+| F15-S2 | Not what you thought | workshop | — | — | — | four-sightlines | slow | — | built (f15-trusted complication) |
+| F15-S3 | Next time | street | — | bag | — | — | slow | crowd, traffic | built (f15-trusted last word) |
+| F16 | The World Is Bigger | bus-station | — | ticket, coin, bag, bench, money | · age 27 | ticket-desk | slow | crowd, bus, traffic | built (f16-bigger + act last-bus) |
+| F16-S1 | Three plans and money for one | bus-station | — | coin, money | — | — | slow | bus | built (f16-bigger ways) |
+| F16-S2 | Someone who does not know you | flat-abroad | — | — | — | — | slow | bus | built (f16-bigger complication) |
+| F16-S3 | In the end you have to go back | bus-station | — | ticket, coin, bag, bench | — | ticket-desk | slow | crowd, bus, traffic | built (f16-bigger last word) |
+| F17 | Almost | room | — | flag, banner, key, cup, bag, sandwich | · age 28 | four-journeys | fast | crowd, bus, phone, footsteps | built (f17-almost + act find-my-people) |
+| F17-S1 | Everyone is already counting | room | — | bag | — | — | slow | crowd | built (f17-almost ways) |
+| F17-S4 | The lay-by | route | — | flag, key, cup, sandwich, watch | — | — | fast | bus, traffic | built (f17-almost ways) |
+| F17-S2 | What is known now | terrace | — | banner | — | four-sightlines | slow | crowd, traffic | built (f17-almost complication) |
+| F17-S3 | After it went not as you wanted | bus-stop | — | — | — | fanzine-deadline | slow | bus, phone, footsteps | built (f17-almost last word) |
+| F18 | The Diary on the Table | kitchen | — | photo, cup, table | · age 30 | one-exposure | slow | crowd, paper, footsteps, traffic | built (f18-diary) |
+| F18-S1 | I already wrote it down | kitchen | — | table | — | who-was-there | slow | — | built (f18-diary ways) |
+| F18-S2 | What kind of home do you want | room | — | photo, cup | — | one-exposure | slow | footsteps | built (f18-diary complication) |
+| F18-S3 | On the evening itself | street | — | — | — | — | slow | crowd, traffic | built (f18-diary last word) |
+| F19 | Another Season on the Shelf | street | — | album, photo, coin, table, money, map | · age 32 | sticker-triangle | slow | crowd, chant, traffic | built (f19-shelf + act spot-the-shirt) |
+| F19-S1 | The one that was missing | street | — | coin, table, money | — | who-was-there | slow | traffic | built (f19-shelf ways) |
+| F19-S2 | Two of the same | street | — | table, money | — | sticker-triangle | slow | traffic | built (f19-shelf complication) |
+| F19-S3 | What collection are you building | room | — | photo, table, map | — | sticker-triangle | slow | crowd, traffic | built (f19-shelf last word) |
+| F20 | Someone Is Missing from the Picture | street | — | drawer, photo, phone | · age 34 | one-exposure | fast | crowd, chant, phone, kettle | built (f20-picture) |
+| F20-S1 | Just a moment, nobody move | street | — | photo | — | one-exposure | slow | crowd, traffic | built (f20-picture ways) |
+| F20-S2 | Who holds the camera | street | — | drawer, photo, phone | — | one-exposure | slow | phone, traffic | built (f20-picture complication) |
+| F20-S3 | Who you send it to | bedroom | — | photo, phone | — | terrace-echo | fast | chant, phone, kettle | built (f20-picture last word) |
+| F21 | It Used to Be Here | street | — | calendar, bench, map | · age 36 | spray-wall | slow | crowd, bus, kettle, paper | built (f21-place) |
+| F21-S1 | The stop | street | — | bench | — | spray-wall | slow | crowd, footsteps, traffic | built (f21-place ways) |
+| F21-S2 | Not a mark left | street | — | — | — | spray-wall | slow | paper, traffic | built (f21-place complication) |
+| F21-S3 | Next time | bus-stop | — | calendar, bench | — | four-journeys | slow | bus, kettle | built (f21-place last word) |
+| F22 | What Is Left Now | kitchen | — | radio, phone, letter, table | · age 38 | kit-detective | slow | crowd, radio, phone, traffic | built (f22-left) |
+| F22-S1 | Everyone is talking | kitchen | — | radio, phone | — | — | slow | radio, phone | built (f22-left ways) |
+| F22-S2 | The small thing you can do | street | — | — | — | — | slow | crowd, traffic | built (f22-left complication) |
+| F22-S3 | How much room to give it | kitchen | — | table | — | — | slow | traffic | built (f22-left last word) |
+| F23 | The Place That Was Not Kept | bus-station | — | scarf, bench | · age 40 | ticket-desk | slow | crowd, bus, phone, traffic | built (f23-not-kept) |
+| F23-S1 | He is not coming today | bus-station | — | bench | — | — | slow | bus, phone, traffic, tram/train | built (f23-not-kept ways) |
+| F23-S2 | Who stands next to you | bus-station | — | bench | — | shirt-rescue | slow | crowd, bus | built (f23-not-kept complication) |
+| F23-S3 | What you do not move | room | — | scarf | — | — | slow | crowd, traffic | built (f23-not-kept last word) |
+| F24 | The Years That Were Elsewhere | flat-abroad | — | flag, ball, postcard, bench, table | · age 42 | four-journeys | fast | crowd, phone, kettle, traffic | built (f24-elsewhere) |
+| F24-S1 | A Saturday without the old plan | flat-abroad | — | flag, table | — | four-journeys | slow | crowd, kettle | built (f24-elsewhere ways) |
+| F24-S2 | It has already started over there | kitchen | — | flag, postcard, table | — | ticket-desk | fast | phone, traffic | built (f24-elsewhere complication) |
+| F24-S3 | There is something to tell | schoolyard | — | ball, bench | — | — | slow | crowd, phone | built (f24-elsewhere last word) |
+| F25 | An Ordinary Saturday | street | — | album, bag, chair, table, box | · age 44 | who-was-there | fast | crowd, chant, bus, traffic | built (f25-ordinary + act penalty-wall) |
+| F25-S1 | Why you came out early | street | — | bag | — | shirt-rescue | slow | crowd, chant, traffic | built (f25-ordinary ways) |
+| F25-S2 | The unimportant question | kitchen | — | album, chair, table, box | — | who-was-there | fast | bus, traffic | built (f25-ordinary complication) |
+| F25-S3 | A bit longer | street | — | box | — | — | slow | traffic | built (f25-ordinary last word) |
+| F26 | You Can Come for One Evening | kitchen | — | flag, phone, table | · age 46 | four-journeys | slow | crowd, door, bus, phone | built (f26-one-evening + act banner-crew) |
+| F26-S1 | The message | kitchen | — | flag, phone, table | — | four-journeys | slow | phone, kettle | built (f26-one-evening ways) |
+| F26-S2 | Someone Is Already Doing It | gate | — | flag | — | find-my-people | slow | crowd, traffic | built (f26-one-evening complication) |
+| F26-S3 | How Was It | bus-stop | — | table | — | four-journeys | slow | crowd, bus | built (f26-one-evening last word) |
+| F27 | Who Is Waiting for Whom | street | — | flag, coin, cup, letter, table, money | · age 48 | four-journeys | fast | crowd, door, bus, traffic | built (f27-favour) |
+| F27-S1 | You Once Took Me | street | — | flag | — | — | slow | door, traffic | built (f27-favour ways) |
+| F27-S2 | They Are Already On the Way | bus-station | — | flag, coin, letter, money | — | four-journeys | slow | crowd, door, bus | built (f27-favour complication) |
+| F27-S3 | You Do Not Have to Pay Me Back | kitchen | — | cup, table | — | — | slow | traffic | built (f27-favour last word) |
+| F28 | Someone Else's First Time | bedroom | — | coin | · age 50 | four-sightlines | slow | crowd, bus, traffic | built (f28-their-first + act find-my-people) |
+| F28-S1 | He Asks What to Bring | bedroom | — | coin | — | — | slow | traffic | built (f28-their-first ways) |
+| F28-S2 | Not What You Thought | terrace | — | — | — | four-sightlines | slow | crowd, traffic | built (f28-their-first complication) |
+| F28-S3 | What He Remembers | bus-stop | — | — | — | four-journeys | slow | bus | built (f28-their-first last word) |
+| F29 | The Page Left Open | bedroom | — | album, photo, shirt, coin, table, box | · age 54 | kit-detective | slow | chant, phone, kettle, paper | built (f29-open-page + act shirt-rescue) |
+| F29-S1 | I Found This | bedroom | — | album, shirt, box | — | kit-detective | slow | chant, paper | built (f29-open-page ways) |
+| F29-S2 | Who Held It Before | kitchen | — | table, money | — | who-was-there | slow | phone, kettle, paper | built (f29-open-page complication) |
+| F29-S3 | Where It Goes Now | room | — | photo, shirt, coin | — | kit-detective | slow | paper, traffic | built (f29-open-page last word) |
+| F30 | Who Holds the Tickets | kitchen | — | scarf, flag, shirt, coin, cup, table | · age 58 | kit-detective | slow | chant, door, paper, traffic | built (f30-tickets + act spot-the-shirt) |
+| F30-S1 | The Offer | kitchen | — | flag, coin, cup, table | — | banner-crew | slow | — | built (f30-tickets ways) |
+| F30-S2 | The Way, at Our Pace | route | — | coin | — | four-journeys | slow | traffic | built (f30-tickets complication) |
+| F30-S3 | What You Take | bedroom | — | scarf, shirt | — | kit-detective | slow | door, paper, traffic | built (f30-tickets last word) |
+| F31 | The Evening We Chose | street | — | ticket, radio, banner, key, table | · age 60 | ticket-desk | fast | radio, door, phone, footsteps | built (f31-chosen + act terrace-echo) |
+| F31-S1 | At the Point We Agreed | street | — | ticket, key, table | — | ticket-desk | slow | door, footsteps, traffic | built (f31-chosen ways) |
+| F31-S2 | While It Is Happening | terrace | — | banner | — | four-sightlines | slow | — | built (f31-chosen complication) |
+| F31-S3 | Who Do You Tell | kitchen | — | radio, table | — | — | slow | radio, phone | built (f31-chosen last word) |
+| F32 | The Road Home | street | — | flag, photo, table | · age 62 | four-journeys | slow | crowd, door, phone, paper | built (f32-road) |
+| F32-S1 | Who Goes First | street | — | — | — | four-journeys | slow | crowd, door, phone, footsteps | built (f32-road ways) |
+| F32-S2 | What Stays With Whom | room | — | flag, photo | — | one-exposure | slow | paper, traffic | built (f32-road complication) |
+| F32-S3 | One More Saturday | kitchen | — | table | — | who-was-there | slow | — | built (f32-road last word) |
 | R-REG | A Fan Without a Role | terrace | — | flag, banner |  · age 22 | four-journeys | slow | bus, kettle, footsteps, traffic | to build |
 | R-TER | The Terrace | workshop | — | flag, banner, paint, stencil, whistle, watch |  · age 26 | banner-crew | fast | crowd, whistle, chant, rain | to build |
 | R-WAY | The Road | bus-station | — | flag, coin, watch, bench, money, map |  · age 26 | four-journeys | fast | crowd, chant, bus, traffic | to build |

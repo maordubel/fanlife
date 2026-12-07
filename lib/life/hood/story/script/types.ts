@@ -16,7 +16,7 @@ import type {QuestId} from '../tracks/types'
 import type {Cond, Effect, StoryStep} from '../types'
 
 /** the activities played as a real act on touch (`lib/life/hood/acts`), each opened by one line of the street */
-export const ACTS = ['radio-dial', 'first-touch', 'drawer-pull', 'coin-count', 'packet-open', 'terrace-echo', 'last-bus'] as const
+export const ACTS = ['radio-dial', 'first-touch', 'drawer-pull', 'coin-count', 'packet-open', 'terrace-echo', 'last-bus', 'spot-the-shirt', 'shirt-rescue', 'banner-crew', 'penalty-wall', 'find-my-people'] as const
 export type ActId = typeof ACTS[number]
 
 export type ScriptWay = {
@@ -66,4 +66,5 @@ export const sf = (scene: string, what: string, v: string | number | boolean = t
 /** a lean toward one of the eight early biographies (`bio.ts`) */
 export const lean = (bio: string): Effect => ({flag: `bio:lean:${bio}`})
 export const promise = (id: string, v: 'made' | 'kept' | 'broken', when?: [string, string]): Effect => ({flag: `promise:${id}`, v, ...(when ? {when} : {})})
-export const owner = (thing: string, who: PersonId): Effect => ({flag: `owner:${thing}`, v: who})
+/** who holds it now: a street person, or a cast role the indicator names (`hood.who.*`, the club's own name first) */
+export const owner = (thing: string, who: PersonId | 'amit' | 'efi' | 'holder' | 'child' | 'mum' | 'elder'): Effect => ({flag: `owner:${thing}`, v: who})
