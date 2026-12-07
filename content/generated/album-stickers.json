@@ -1,5 +1,5 @@
 {
- "note": "THE ALBUM sticker photographs: every image is a Wikimedia Commons file under a free licence, from the person’s Wikidata item (P18) or his Commons category, club-era first; credits are shown on the back of each sticker. Written by scripts/album/stickers.py.",
+ "note": "THE ALBUM sticker photographs: every image is a Wikimedia Commons file under a free licence, from the person’s Wikidata item (P18) or his Commons category, club-era first; credits are gathered on the one Credits & sources page (/credits). Written by scripts/album/stickers.py.",
  "stickers": {
   "aek-athens:1": {
    "person_id": "pl_e70f0a00f1",
@@ -2188,7 +2188,7 @@
     "measured": false
    },
    "file": "/album/stickers/al-ahly/3.webp",
-   "rev": "3df0ef13f4"
+   "rev": "4120198d19"
   },
   "al-ahly:4": {
    "person_id": "pl_f78ff10903",
@@ -2209,7 +2209,7 @@
     "measured": false
    },
    "file": "/album/stickers/al-ahly/4.webp",
-   "rev": "9095486580"
+   "rev": "e5b0861d64"
   },
   "al-ahly:5": {
    "person_id": "pl_f346e97958",
@@ -2504,7 +2504,7 @@
     ]
    },
    "file": "/album/stickers/al-ahly/5.webp",
-   "rev": "0bfeb0f47d"
+   "rev": "b1ff8e8469"
   },
   "al-ahly:6": {
    "person_id": "pl_ddac5edd4c",
@@ -2525,7 +2525,7 @@
     "measured": false
    },
    "file": "/album/stickers/al-ahly/6.webp",
-   "rev": "dc16c4925c"
+   "rev": "38f1c6a915"
   },
   "al-ahly:7": {
    "person_id": "pl_0a079b5187",
@@ -2567,7 +2567,7 @@
     "measured": false
    },
    "file": "/album/stickers/al-ahly/8.webp",
-   "rev": "2a0b8a3779"
+   "rev": "52595124b5"
   },
   "al-ahly:9": {
    "person_id": "pl_ac9a5448c9",
@@ -2588,7 +2588,7 @@
     "measured": false
    },
    "file": "/album/stickers/al-ahly/9.webp",
-   "rev": "5bc0d62288"
+   "rev": "2b24164285"
   },
   "al-ahly:10": {
    "person_id": "pl_4e256aaaa5",
@@ -2626,7 +2626,7 @@
     "measured": false
    },
    "file": "/album/stickers/al-ahly/11.webp",
-   "rev": "95b0af1e70"
+   "rev": "c717239660"
   },
   "al-ahly:12": {
    "person_id": "pl_8e3b0c1788",
@@ -2647,7 +2647,7 @@
     "measured": false
    },
    "file": "/album/stickers/al-ahly/12.webp",
-   "rev": "3e9738bcd7"
+   "rev": "8560afc571"
   },
   "al-ahly:13": {
    "person_id": "pl_3dbde887d3",
@@ -2693,7 +2693,7 @@
     "measured": false
    },
    "file": "/album/stickers/al-ahly/14.webp",
-   "rev": "41f33fac4e"
+   "rev": "70b7de720c"
   },
   "al-ahly:15": {
    "person_id": "pl_46f37e6db1",
@@ -2988,7 +2988,7 @@
     ]
    },
    "file": "/album/stickers/al-ahly/15.webp",
-   "rev": "1fbb763ba9"
+   "rev": "0d1778ab0b"
   },
   "al-ahly:16": {
    "person_id": "pl_cfbfac2ca2",
@@ -3009,7 +3009,7 @@
     "measured": false
    },
    "file": "/album/stickers/al-ahly/16.webp",
-   "rev": "32e39972dc"
+   "rev": "a4ec27aa1e"
   },
   "al-ahly:17": {
    "person_id": "pl_422b153468",
@@ -3030,7 +3030,7 @@
     "measured": false
    },
    "file": "/album/stickers/al-ahly/17.webp",
-   "rev": "72659a05b8"
+   "rev": "bc10611730"
   },
   "al-ahly:18": {
    "person_id": "pl_3136df826d",
@@ -3106,7 +3106,7 @@
     "measured": false
    },
    "file": "/album/stickers/al-ahly/21.webp",
-   "rev": "bee207b336"
+   "rev": "0a41856117"
   },
   "al-ahly:22": {
    "person_id": "pl_3fa0a6c2aa",
@@ -3127,7 +3127,7 @@
     "measured": false
    },
    "file": "/album/stickers/al-ahly/22.webp",
-   "rev": "e9967a4600"
+   "rev": "1f9d1c1ee7"
   },
   "al-ahly:23": {
    "person_id": "pl_9620b826ab",
@@ -4264,7 +4264,7 @@
     ]
    },
    "file": "/album/stickers/atalanta/1.webp",
-   "rev": "e6768fec55"
+   "rev": "7bc931b3a3"
   },
   "atalanta:2": {
    "person_id": "pl_399258deca",
@@ -4559,7 +4559,7 @@
     ]
    },
    "file": "/album/stickers/atalanta/2.webp",
-   "rev": "eb8756ddb0"
+   "rev": "b94dac50dd"
   },
   "atalanta:3": {
    "person_id": "pl_8ea42b3c32",
@@ -4854,7 +4854,7 @@
     ]
    },
    "file": "/album/stickers/atalanta/3.webp",
-   "rev": "4d50b7bbca"
+   "rev": "b566f6f818"
   },
   "atalanta:4": {
    "person_id": "pl_c42387bbe7",
@@ -4875,7 +4875,7 @@
     "measured": false
    },
    "file": "/album/stickers/atalanta/4.webp",
-   "rev": "7f060381f2"
+   "rev": "c562e7bf5c"
   },
   "atalanta:5": {
    "person_id": "pl_0804fffec7",
@@ -5170,7 +5170,7 @@
     ]
    },
    "file": "/album/stickers/atalanta/5.webp",
-   "rev": "e9b54a842d"
+   "rev": "cb9f82114e"
   },
   "atalanta:6": {
    "person_id": "pl_200cad6be7",
@@ -5465,7 +5465,7 @@
     ]
    },
    "file": "/album/stickers/atalanta/6.webp",
-   "rev": "a97141f2de"
+   "rev": "c4e471fab5"
   },
   "atalanta:7": {
    "person_id": "pl_86b11f6967",
@@ -5760,7 +5760,7 @@
     ]
    },
    "file": "/album/stickers/atalanta/7.webp",
-   "rev": "c60d01a7e8"
+   "rev": "7443add165"
   },
   "atalanta:8": {
    "person_id": "pl_cf5e3f392d",
@@ -5781,7 +5781,7 @@
     "measured": false
    },
    "file": "/album/stickers/atalanta/8.webp",
-   "rev": "e6bff028b8"
+   "rev": "24bc74df31"
   },
   "atalanta:9": {
    "person_id": "pl_a929bb50a6",
@@ -5802,7 +5802,7 @@
     "measured": false
    },
    "file": "/album/stickers/atalanta/9.webp",
-   "rev": "b9535b3e29"
+   "rev": "e94d819b83"
   },
   "atalanta:10": {
    "person_id": "pl_5d103a1046",
@@ -6160,7 +6160,7 @@
     ]
    },
    "file": "/album/stickers/atalanta/13.webp",
-   "rev": "210fb567ee"
+   "rev": "377e195525"
   },
   "atalanta:14": {
    "person_id": "pl_60638ade07",
@@ -6884,7 +6884,7 @@
     "measured": false
    },
    "file": "/album/stickers/atalanta/35.webp",
-   "rev": "d5c0ae0d10"
+   "rev": "a84817f32a"
   },
   "atalanta:36": {
    "person_id": "pl_441b98217b",
@@ -7578,7 +7578,7 @@
     "measured": false
    },
    "file": "/album/stickers/celtic/19.webp",
-   "rev": "abead2505b"
+   "rev": "cc89bb59ca"
   },
   "celtic:20": {
    "person_id": "pl_fb3257d9d3",
@@ -8267,21 +8267,25 @@
    "rev": "8b445757f9"
   },
   "hapoel-petah-tikva:18": {
-   "person_id": "pl_9f96b9a8ee",
+   "person_id": "pl_8d516274d5",
    "name": "Yossi Shivhon",
    "code": "HPT–18",
    "status": "photo",
-   "portrait": "card",
+   "portrait": null,
    "frame": "club",
    "qid": "Q2776762",
    "source": {
-    "file": "Yossi Shivhon Section: Hapoel Tel-Aviv FC No. 134 / UEFA Champions League 2010-2011 (Panini)",
-    "via": "card",
-    "image": "cards/dcd251f18dee78358d97c426.jpg"
+    "file": "Yossi Shevhon.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Yossi_Shevhon.jpg",
+    "author": "חן שטיין",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "date": "Unknown date",
+    "via": "commons"
    },
    "traits": null,
    "file": "/album/stickers/hapoel-petah-tikva/18.webp",
-   "rev": "00a26c60d5"
+   "rev": "f3abc07271"
   },
   "hapoel-petah-tikva:19": {
    "person_id": "pl_a737374672",
@@ -9462,7 +9466,7 @@
     "measured": false
    },
    "file": "/album/stickers/hapoel-tel-aviv/11.webp",
-   "rev": "bd12a1dadd"
+   "rev": "7610d713b6"
   },
   "hapoel-tel-aviv:12": {
    "person_id": "pl_1a26a15de9",
@@ -9483,7 +9487,7 @@
     "measured": false
    },
    "file": "/album/stickers/hapoel-tel-aviv/12.webp",
-   "rev": "6ce5028714"
+   "rev": "47bff40b65"
   },
   "hapoel-tel-aviv:13": {
    "person_id": "pl_3db861caff",
@@ -10589,7 +10593,7 @@
     "measured": false
    },
    "file": "/album/stickers/maccabi-haifa/2.webp",
-   "rev": "d665966985"
+   "rev": "f11c58432c"
   },
   "maccabi-haifa:3": {
    "person_id": "pl_e1c2de65b6",
@@ -10610,7 +10614,7 @@
     "measured": false
    },
    "file": "/album/stickers/maccabi-haifa/3.webp",
-   "rev": "2d51bedd70"
+   "rev": "696a346e7f"
   },
   "maccabi-haifa:4": {
    "person_id": "pl_5280fa4e64",
@@ -10631,7 +10635,7 @@
     "measured": false
    },
    "file": "/album/stickers/maccabi-haifa/4.webp",
-   "rev": "abbd9bac35"
+   "rev": "76198e56ff"
   },
   "maccabi-haifa:5": {
    "person_id": "pl_7b5e7876ef",
@@ -11006,7 +11010,7 @@
     ]
    },
    "file": "/album/stickers/maccabi-haifa/9.webp",
-   "rev": "08559423e1"
+   "rev": "036b3e0a3f"
   },
   "maccabi-haifa:10": {
    "person_id": "pl_9435fbe497",
@@ -11068,18 +11072,14 @@
    "rev": "d200e71d8c"
   },
   "maccabi-haifa:13": {
-   "person_id": "pl_4646af2345",
+   "person_id": "pl_296c685a5d",
    "name": "Shlomi Arbeitman",
    "code": "MHA–13",
-   "status": "photo",
-   "portrait": "card",
-   "frame": "club",
+   "status": "silhouette",
+   "portrait": "painted",
+   "frame": null,
    "qid": "Q2455959",
-   "source": {
-    "file": "Shlomi Arbeitman Section: Football Manager cut-out face (sortitoutsi megapack, FM id 7861513)",
-    "via": "card",
-    "image": "cards/fm7861513.png"
-   },
+   "source": null,
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -11090,7 +11090,7 @@
     "measured": false
    },
    "file": "/album/stickers/maccabi-haifa/13.webp",
-   "rev": "ab5a1fdd02"
+   "rev": "3e0848d615"
   },
   "maccabi-haifa:14": {
    "person_id": "pl_091ad58deb",
@@ -11402,7 +11402,7 @@
     "measured": false
    },
    "file": "/album/stickers/maccabi-haifa/29.webp",
-   "rev": "a189ff0ead"
+   "rev": "d3b087557f"
   },
   "maccabi-haifa:30": {
    "person_id": "pl_4344d57676",
@@ -11423,7 +11423,7 @@
     "measured": false
    },
    "file": "/album/stickers/maccabi-haifa/30.webp",
-   "rev": "c3a991a4ce"
+   "rev": "5eb71ecd04"
   },
   "maccabi-haifa:31": {
    "person_id": "pl_6d138e0465",
@@ -11848,7 +11848,7 @@
     "measured": false
    },
    "file": "/album/stickers/olympiacos/1.webp",
-   "rev": "15551489bf"
+   "rev": "2c7a47c055"
   },
   "olympiacos:2": {
    "person_id": "pl_f37897bdc8",
@@ -11869,7 +11869,7 @@
     "measured": false
    },
    "file": "/album/stickers/olympiacos/2.webp",
-   "rev": "9ad7d80c2a"
+   "rev": "64196c673d"
   },
   "olympiacos:3": {
    "person_id": "pl_8cf849eb0d",
@@ -12164,7 +12164,7 @@
     ]
    },
    "file": "/album/stickers/olympiacos/3.webp",
-   "rev": "ee29737a16"
+   "rev": "91d8a43636"
   },
   "olympiacos:4": {
    "person_id": "pl_5b2372f1c8",
@@ -12185,7 +12185,7 @@
     "measured": false
    },
    "file": "/album/stickers/olympiacos/4.webp",
-   "rev": "55ee54a53a"
+   "rev": "f4adff634e"
   },
   "olympiacos:5": {
    "person_id": "pl_a4607c4c6c",
@@ -12206,7 +12206,7 @@
     "measured": false
    },
    "file": "/album/stickers/olympiacos/5.webp",
-   "rev": "4ce6a070e4"
+   "rev": "01a3e50fbb"
   },
   "olympiacos:6": {
    "person_id": "pl_281d5b1b5e",
@@ -12227,7 +12227,7 @@
     "measured": false
    },
    "file": "/album/stickers/olympiacos/6.webp",
-   "rev": "e7f60c4518"
+   "rev": "2b418fefde"
   },
   "olympiacos:7": {
    "person_id": "pl_03ad8c4dbb",
@@ -12248,7 +12248,7 @@
     "measured": false
    },
    "file": "/album/stickers/olympiacos/7.webp",
-   "rev": "7835e170fa"
+   "rev": "934d67d0db"
   },
   "olympiacos:8": {
    "person_id": "pl_aeeeee7580",
@@ -12269,7 +12269,7 @@
     "measured": false
    },
    "file": "/album/stickers/olympiacos/8.webp",
-   "rev": "8c1540c5a4"
+   "rev": "0282e830a6"
   },
   "olympiacos:9": {
    "person_id": "pl_68311278eb",
@@ -12290,7 +12290,7 @@
     "measured": false
    },
    "file": "/album/stickers/olympiacos/9.webp",
-   "rev": "8b706d3daa"
+   "rev": "f18e6c0218"
   },
   "olympiacos:10": {
    "person_id": "pl_99e80b876a",
@@ -12311,7 +12311,7 @@
     "measured": false
    },
    "file": "/album/stickers/olympiacos/10.webp",
-   "rev": "7cf9a1ec79"
+   "rev": "d341e35148"
   },
   "olympiacos:11": {
    "person_id": "pl_a5f6379c0a",
@@ -12332,7 +12332,7 @@
     "measured": false
    },
    "file": "/album/stickers/olympiacos/11.webp",
-   "rev": "8d4c6f72c9"
+   "rev": "6a80f72225"
   },
   "olympiacos:12": {
    "person_id": "pl_9c3e7f6119",
@@ -12353,7 +12353,7 @@
     "measured": false
    },
    "file": "/album/stickers/olympiacos/12.webp",
-   "rev": "047e56ad49"
+   "rev": "f6fe1d14d6"
   },
   "olympiacos:13": {
    "person_id": "pl_f9ccf6e6f0",
@@ -12395,7 +12395,7 @@
     "measured": false
    },
    "file": "/album/stickers/olympiacos/14.webp",
-   "rev": "ea62b5fefb"
+   "rev": "248ef58a3e"
   },
   "olympiacos:15": {
    "person_id": "pl_b216e31d7a",
@@ -12416,7 +12416,7 @@
     "measured": false
    },
    "file": "/album/stickers/olympiacos/15.webp",
-   "rev": "96d9c057ea"
+   "rev": "aa0d2d3a38"
   },
   "olympiacos:16": {
    "person_id": "pl_6a067be6dc",
@@ -12711,7 +12711,7 @@
     ]
    },
    "file": "/album/stickers/olympiacos/16.webp",
-   "rev": "7bc26ee540"
+   "rev": "80d7573bd3"
   },
   "olympiacos:17": {
    "person_id": "pl_6d9b7d7d23",
@@ -12732,7 +12732,7 @@
     "measured": false
    },
    "file": "/album/stickers/olympiacos/17.webp",
-   "rev": "3d16dcb761"
+   "rev": "a88ce49e13"
   },
   "olympiacos:18": {
    "person_id": "pl_2b222112b2",
@@ -12753,7 +12753,7 @@
     "measured": false
    },
    "file": "/album/stickers/olympiacos/18.webp",
-   "rev": "985c8389cd"
+   "rev": "2fdedae298"
   },
   "olympiacos:19": {
    "person_id": "pl_e6d3233714",
@@ -12774,21 +12774,17 @@
     "measured": false
    },
    "file": "/album/stickers/olympiacos/19.webp",
-   "rev": "59958c82cf"
+   "rev": "ed68d0ace0"
   },
   "olympiacos:20": {
-   "person_id": "pl_98c34bdb25",
+   "person_id": "pl_4bf4a33ff5",
    "name": "Alexandros Alexandris",
    "code": "OLY–20",
-   "status": "photo",
-   "portrait": "card",
-   "frame": "club",
+   "status": "silhouette",
+   "portrait": "painted",
+   "frame": null,
    "qid": "Q610234",
-   "source": {
-    "file": "Alexis Alexandris Section: Olympiacos No. 228 / UEFA Champions League 2001-2002 (Panini)",
-    "via": "card",
-    "image": "cards/8f2029d0d99658f98734b813.jpg"
-   },
+   "source": null,
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -12799,7 +12795,7 @@
     "measured": false
    },
    "file": "/album/stickers/olympiacos/20.webp",
-   "rev": "4c9898be40"
+   "rev": "b9b4902b77"
   },
   "olympiacos:21": {
    "person_id": "pl_d9e4bd1595",
@@ -12870,7 +12866,7 @@
     "measured": false
    },
    "file": "/album/stickers/olympiacos/23.webp",
-   "rev": "d25990f2be"
+   "rev": "f987afb29a"
   },
   "olympiacos:24": {
    "person_id": "pl_56af0bc260",
@@ -12898,18 +12894,14 @@
    "rev": "962ea2e698"
   },
   "olympiacos:25": {
-   "person_id": "pl_7ea71012a8",
+   "person_id": "pl_6e5d098fc2",
    "name": "Antonis Nikopolidis",
    "code": "OLY–25",
-   "status": "photo",
-   "portrait": "card",
-   "frame": "club",
+   "status": "silhouette",
+   "portrait": "painted",
+   "frame": null,
    "qid": "Q221138",
-   "source": {
-    "file": "Nikopolidis Antonios Section: Olympiacos F.C. No. 192 / Superleague Ελλάδα 2009-2010 (Panini)",
-    "via": "card",
-    "image": "cards/bf9237cf4b0ec4dc8f5c7523.jpg"
-   },
+   "source": null,
    "traits": {
     "skin": "#BF8862",
     "hair": "#9A4A2A",
@@ -13194,7 +13186,7 @@
     ]
    },
    "file": "/album/stickers/olympiacos/25.webp",
-   "rev": "ee1bfdc041"
+   "rev": "d5071a5e95"
   },
   "olympiacos:26": {
    "person_id": "pl_c18d42a8a9",
@@ -13395,18 +13387,14 @@
    "rev": "e73f61f23c"
   },
   "olympiacos:36": {
-   "person_id": "pl_4444838214",
+   "person_id": "pl_1526b220db",
    "name": "Ayoub El Kaabi",
    "code": "OLY–36",
-   "status": "photo",
-   "portrait": "card",
-   "frame": "club",
+   "status": "silhouette",
+   "portrait": "painted",
+   "frame": null,
    "qid": "Q42948040",
-   "source": {
-    "file": "Ayoub El Kaabi Section: Football Manager cut-out face (sortitoutsi megapack, FM id 13197862)",
-    "via": "card",
-    "image": "cards/fm13197862.png"
-   },
+   "source": null,
    "traits": {
     "skin": "#9C6745",
     "hair": "#6B4630",
@@ -13691,7 +13679,7 @@
     ]
    },
    "file": "/album/stickers/olympiacos/36.webp",
-   "rev": "e645eb1ca2"
+   "rev": "a49029cfae"
   },
   "panathinaikos:1": {
    "person_id": "pl_b5ac3103bf",
@@ -14637,18 +14625,14 @@
    "rev": "7ef4a3d492"
   },
   "panathinaikos:20": {
-   "person_id": "pl_c5061fb9fc",
+   "person_id": "pl_2ec8854188",
    "name": "Angelos Basinas",
    "code": "PAO–20",
-   "status": "photo",
-   "portrait": "card",
-   "frame": "club",
+   "status": "silhouette",
+   "portrait": "painted",
+   "frame": null,
    "qid": "Q221142",
-   "source": {
-    "file": "Angelos Basinas Section: Hellas No. 174 / FIFA World Cup South Africa 2010 (Panini)",
-    "via": "card",
-    "image": "cards/a1e6306fc4080883f9e907ee.jpg"
-   },
+   "source": null,
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -14659,7 +14643,7 @@
     "measured": false
    },
    "file": "/album/stickers/panathinaikos/20.webp",
-   "rev": "1a9da6cfe4"
+   "rev": "5aedce1a16"
   },
   "panathinaikos:21": {
    "person_id": "pl_242b335503",
@@ -15303,7 +15287,7 @@
     "measured": false
    },
    "file": "/album/stickers/raja-casablanca/2.webp",
-   "rev": "188fca2f44"
+   "rev": "e0a8dff5e2"
   },
   "raja-casablanca:3": {
    "person_id": "pl_b795aa8809",
@@ -15324,7 +15308,7 @@
     "measured": false
    },
    "file": "/album/stickers/raja-casablanca/3.webp",
-   "rev": "d6f62c26bc"
+   "rev": "37903a86eb"
   },
   "raja-casablanca:4": {
    "person_id": "pl_f454206cde",
@@ -15345,7 +15329,7 @@
     "measured": false
    },
    "file": "/album/stickers/raja-casablanca/4.webp",
-   "rev": "2c35633d72"
+   "rev": "51c6be4650"
   },
   "raja-casablanca:5": {
    "person_id": "pl_794b7e989e",
@@ -15366,7 +15350,7 @@
     "measured": false
    },
    "file": "/album/stickers/raja-casablanca/5.webp",
-   "rev": "0198e31a77"
+   "rev": "ad6bce0ae2"
   },
   "raja-casablanca:6": {
    "person_id": "pl_da152e6bc5",
@@ -15387,7 +15371,7 @@
     "measured": false
    },
    "file": "/album/stickers/raja-casablanca/6.webp",
-   "rev": "2e7531bf68"
+   "rev": "228ca14fde"
   },
   "raja-casablanca:7": {
    "person_id": "pl_f144b30254",
@@ -15408,7 +15392,7 @@
     "measured": false
    },
    "file": "/album/stickers/raja-casablanca/7.webp",
-   "rev": "80db4c029c"
+   "rev": "c41a631ef7"
   },
   "raja-casablanca:8": {
    "person_id": "pl_1492605672",
@@ -15429,7 +15413,7 @@
     "measured": false
    },
    "file": "/album/stickers/raja-casablanca/8.webp",
-   "rev": "1c8471a907"
+   "rev": "a13e9a492e"
   },
   "raja-casablanca:9": {
    "person_id": "pl_e24a389437",
@@ -15450,7 +15434,7 @@
     "measured": false
    },
    "file": "/album/stickers/raja-casablanca/9.webp",
-   "rev": "e331aae62d"
+   "rev": "9ef31ea217"
   },
   "raja-casablanca:10": {
    "person_id": "pl_a43e7fa427",
@@ -15770,7 +15754,7 @@
     "measured": false
    },
    "file": "/album/stickers/raja-casablanca/11.webp",
-   "rev": "65a21966a4"
+   "rev": "375b910c15"
   },
   "raja-casablanca:12": {
    "person_id": "pl_dd135cfc70",
@@ -15791,7 +15775,7 @@
     "measured": false
    },
    "file": "/album/stickers/raja-casablanca/12.webp",
-   "rev": "cd2cce77e4"
+   "rev": "523511f2ff"
   },
   "raja-casablanca:13": {
    "person_id": "pl_a0ff919a8e",
@@ -15812,7 +15796,7 @@
     "measured": false
    },
    "file": "/album/stickers/raja-casablanca/13.webp",
-   "rev": "73fe7f0700"
+   "rev": "6e8a536eb6"
   },
   "raja-casablanca:14": {
    "person_id": "pl_8814eb9eec",
@@ -15833,7 +15817,7 @@
     "measured": false
    },
    "file": "/album/stickers/raja-casablanca/14.webp",
-   "rev": "b5a9020dad"
+   "rev": "07200164bc"
   },
   "raja-casablanca:15": {
    "person_id": "pl_f371678ccc",
@@ -15854,7 +15838,7 @@
     "measured": false
    },
    "file": "/album/stickers/raja-casablanca/15.webp",
-   "rev": "e4641995b9"
+   "rev": "fae2fa4abd"
   },
   "raja-casablanca:16": {
    "person_id": "pl_1cb8bb2be5",
@@ -15875,7 +15859,7 @@
     "measured": false
    },
    "file": "/album/stickers/raja-casablanca/16.webp",
-   "rev": "1fc24a6f36"
+   "rev": "68e1423bb0"
   },
   "raja-casablanca:17": {
    "person_id": "pl_7e087f99c5",
@@ -15896,7 +15880,7 @@
     "measured": false
    },
    "file": "/album/stickers/raja-casablanca/17.webp",
-   "rev": "1713716452"
+   "rev": "7f94c8c22f"
   },
   "raja-casablanca:18": {
    "person_id": "pl_c0bef5f093",
@@ -15917,7 +15901,7 @@
     "measured": false
    },
    "file": "/album/stickers/raja-casablanca/18.webp",
-   "rev": "7e9702c695"
+   "rev": "3cd6ced259"
   },
   "raja-casablanca:19": {
    "person_id": "pl_ac43b9b462",
@@ -15938,7 +15922,7 @@
     "measured": false
    },
    "file": "/album/stickers/raja-casablanca/19.webp",
-   "rev": "1604d3c338"
+   "rev": "eb17ce6ae9"
   },
   "raja-casablanca:20": {
    "person_id": "pl_7fa583499c",
@@ -15959,7 +15943,7 @@
     "measured": false
    },
    "file": "/album/stickers/raja-casablanca/20.webp",
-   "rev": "e35d91eddd"
+   "rev": "85834fcc89"
   },
   "raja-casablanca:21": {
    "person_id": "pl_8035beea83",
@@ -15980,7 +15964,7 @@
     "measured": false
    },
    "file": "/album/stickers/raja-casablanca/21.webp",
-   "rev": "e85f64d216"
+   "rev": "e0a19efbe4"
   },
   "raja-casablanca:22": {
    "person_id": "pl_14368bc3fb",
@@ -16001,7 +15985,7 @@
     "measured": false
    },
    "file": "/album/stickers/raja-casablanca/22.webp",
-   "rev": "25099d44da"
+   "rev": "112ef31698"
   },
   "raja-casablanca:23": {
    "person_id": "pl_39610f6b33",
@@ -16047,7 +16031,7 @@
     "measured": false
    },
    "file": "/album/stickers/raja-casablanca/24.webp",
-   "rev": "0a8c246765"
+   "rev": "c04b3a788c"
   },
   "raja-casablanca:25": {
    "person_id": "pl_824b2c27d0",
@@ -16068,7 +16052,7 @@
     "measured": false
    },
    "file": "/album/stickers/raja-casablanca/25.webp",
-   "rev": "53c86455c7"
+   "rev": "ba9752ef84"
   },
   "raja-casablanca:26": {
    "person_id": "pl_9f6e0142d8",
@@ -16089,7 +16073,7 @@
     "measured": false
    },
    "file": "/album/stickers/raja-casablanca/26.webp",
-   "rev": "f1d2e92657"
+   "rev": "4b7a054563"
   },
   "raja-casablanca:27": {
    "person_id": "pl_2ddbb946d5",
@@ -16110,7 +16094,7 @@
     "measured": false
    },
    "file": "/album/stickers/raja-casablanca/27.webp",
-   "rev": "eeb892647a"
+   "rev": "91139856ae"
   },
   "raja-casablanca:28": {
    "person_id": "pl_3af96a1cec",
@@ -16131,7 +16115,7 @@
     "measured": false
    },
    "file": "/album/stickers/raja-casablanca/28.webp",
-   "rev": "dbc8b3ffa6"
+   "rev": "3d6ed693f0"
   },
   "raja-casablanca:29": {
    "person_id": "pl_d107703747",
@@ -16152,7 +16136,7 @@
     "measured": false
    },
    "file": "/album/stickers/raja-casablanca/29.webp",
-   "rev": "4de95210ef"
+   "rev": "602e2c1012"
   },
   "raja-casablanca:30": {
    "person_id": "pl_2bd21d1ddb",
@@ -17298,7 +17282,7 @@
     "measured": false
    },
    "file": "/album/stickers/wydad-casablanca/1.webp",
-   "rev": "61bc6f4e4e"
+   "rev": "e994c1ce08"
   },
   "wydad-casablanca:2": {
    "person_id": "pl_d98ca1acdc",
@@ -17319,7 +17303,7 @@
     "measured": false
    },
    "file": "/album/stickers/wydad-casablanca/2.webp",
-   "rev": "3aa4c5d5cf"
+   "rev": "f86629ef3a"
   },
   "wydad-casablanca:3": {
    "person_id": "pl_3a38ee24cc",
@@ -17340,7 +17324,7 @@
     "measured": false
    },
    "file": "/album/stickers/wydad-casablanca/3.webp",
-   "rev": "a8a0d2a435"
+   "rev": "95bb17e67b"
   },
   "wydad-casablanca:4": {
    "person_id": "pl_4236668194",
@@ -17361,7 +17345,7 @@
     "measured": false
    },
    "file": "/album/stickers/wydad-casablanca/4.webp",
-   "rev": "20d759bf38"
+   "rev": "bd220c2d48"
   },
   "wydad-casablanca:5": {
    "person_id": "pl_ec1bd909aa",
@@ -17656,7 +17640,7 @@
     ]
    },
    "file": "/album/stickers/wydad-casablanca/5.webp",
-   "rev": "3b578a1a51"
+   "rev": "c49907c504"
   },
   "wydad-casablanca:6": {
    "person_id": "pl_cc5771fdff",
@@ -17951,7 +17935,7 @@
     ]
    },
    "file": "/album/stickers/wydad-casablanca/6.webp",
-   "rev": "9d572fc6e2"
+   "rev": "7a5a9e9ccc"
   },
   "wydad-casablanca:7": {
    "person_id": "pl_0f90811cbe",
@@ -17971,18 +17955,14 @@
    "rev": "c2c4739a7c"
   },
   "wydad-casablanca:8": {
-   "person_id": "pl_a8ecc4c768",
+   "person_id": "pl_6bd522c71c",
    "name": "Khalil Azmi",
    "code": "WAC–08",
-   "status": "photo",
-   "portrait": "card",
-   "frame": "club",
+   "status": "silhouette",
+   "portrait": "painted",
+   "frame": null,
    "qid": "Q2627231",
-   "source": {
-    "file": "Khalil Azmi Section: Marrocos No. 397 / Campeonato De Futebol Mundial 1994 (Panini)",
-    "via": "card",
-    "image": "cards/b5316f6b6104d07b1d2ea7bd.jpg"
-   },
+   "source": null,
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -17993,7 +17973,7 @@
     "measured": false
    },
    "file": "/album/stickers/wydad-casablanca/8.webp",
-   "rev": "aa1c114efb"
+   "rev": "ebe0b74754"
   },
   "wydad-casablanca:9": {
    "person_id": "pl_61db26c62e",
@@ -18085,7 +18065,7 @@
     "measured": false
    },
    "file": "/album/stickers/wydad-casablanca/12.webp",
-   "rev": "b122c9b861"
+   "rev": "bc0c8549a6"
   },
   "wydad-casablanca:13": {
    "person_id": "pl_d10f3ca923",
@@ -18405,7 +18385,7 @@
     "measured": false
    },
    "file": "/album/stickers/wydad-casablanca/14.webp",
-   "rev": "e13e8f838e"
+   "rev": "106e661951"
   },
   "wydad-casablanca:15": {
    "person_id": "pl_c7b3df4ac1",
@@ -18742,7 +18722,7 @@
     "measured": false
    },
    "file": "/album/stickers/wydad-casablanca/17.webp",
-   "rev": "a9f73b047a"
+   "rev": "1f0991794a"
   },
   "wydad-casablanca:18": {
    "person_id": "pl_91241aa78a",
@@ -18763,7 +18743,7 @@
     "measured": false
    },
    "file": "/album/stickers/wydad-casablanca/18.webp",
-   "rev": "0162c5809a"
+   "rev": "47514d8137"
   },
   "wydad-casablanca:19": {
    "person_id": "pl_bc1ea80216",
@@ -18784,7 +18764,7 @@
     "measured": false
    },
    "file": "/album/stickers/wydad-casablanca/19.webp",
-   "rev": "a1d5e1d2d8"
+   "rev": "9cbbf0147b"
   },
   "wydad-casablanca:20": {
    "person_id": "pl_911cd31050",
@@ -18872,7 +18852,7 @@
     "measured": false
    },
    "file": "/album/stickers/wydad-casablanca/23.webp",
-   "rev": "8435e0148a"
+   "rev": "d94d376ac1"
   },
   "wydad-casablanca:24": {
    "person_id": "pl_47b896c6a3",
@@ -18925,18 +18905,14 @@
    "rev": "caaa89f2af"
   },
   "wydad-casablanca:26": {
-   "person_id": "pl_2e0aa76e8e",
+   "person_id": "pl_2c2188ef75",
    "name": "Lys Mouithys",
    "code": "WAC–26",
-   "status": "photo",
-   "portrait": "card",
-   "frame": "club",
+   "status": "silhouette",
+   "portrait": "painted",
+   "frame": null,
    "qid": "Q1856221",
-   "source": {
-    "file": "Lys Mouithys Section: Football Manager cut-out face (sortitoutsi megapack, FM id 8448088)",
-    "via": "card",
-    "image": "cards/fm8448088.png"
-   },
+   "source": null,
    "traits": {
     "skin": "#D7A57E",
     "hair": "#3B2A20",
@@ -18947,7 +18923,7 @@
     "measured": false
    },
    "file": "/album/stickers/wydad-casablanca/26.webp",
-   "rev": "4c856bcf1b"
+   "rev": "563c2756f2"
   },
   "wydad-casablanca:27": {
    "person_id": "pl_59a7e85590",
@@ -19675,7 +19651,7 @@
     ]
    },
    "file": "/album/stickers/wydad-casablanca/34.webp",
-   "rev": "f3b69eaf86"
+   "rev": "cf37d3ec17"
   },
   "wydad-casablanca:35": {
    "person_id": "pl_af8cb36737",
@@ -19970,7 +19946,7 @@
     ]
    },
    "file": "/album/stickers/wydad-casablanca/35.webp",
-   "rev": "7dbc1bd569"
+   "rev": "d902e1f431"
   },
   "wydad-casablanca:36": {
    "person_id": "pl_e2e8a351d6",
@@ -21116,7 +21092,7 @@
     "measured": false
    },
    "file": "/album/stickers/zrinjski-mostar/25.webp",
-   "rev": "1533ea0b17"
+   "rev": "2f94721c06"
   },
   "zrinjski-mostar:26": {
    "person_id": "pl_82edeeb6f1",
