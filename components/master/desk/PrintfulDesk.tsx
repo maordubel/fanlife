@@ -42,12 +42,14 @@ export function PrintfulDesk(){
   {report.length>0&&<ul className="desk-list">{report.map(r=><li key={r}>{r}</li>)}</ul>}
 
   <h3 className="desk-h">The line · {d.products.filter(p=>p.status==='live'&&p.visible).length} in the shop</h3>
-  <button className="desk-btn ghost min-h-tap" disabled={api.busy} onClick={()=>void act({action:'finish'},'Mock-ups checked.')}>Check mock-ups now</button>
+  <button className="desk-btn ghost min-h-tap" disabled={api.busy} onClick={()=>void act({action:'finish'},'Your Printful designs brought in, mock-ups checked.')}>Bring in my Printful designs · check mock-ups</button>
+  <p className="desk-fine">A product you design and publish to the “FAN LIFE Site” store in Printful comes into the shop by itself within the hour. “More from this design” puts the same design on the products ticked above.</p>
   <ul className="pf-line">{d.products.slice().reverse().map(p=><li key={p.id} className="pf-item">
    {/* eslint-disable-next-line @next/next/no-img-element */}
    {p.images[0]?<img src={p.images[0]} alt="" width={96} height={96} loading="lazy"/>:<span className="pf-noimg" aria-hidden="true"/>}
-   <span><strong>{p.title}</strong><br/>{p.status==='live'?`${eur(p.priceFrom)} · ${p.sizes.length} size${p.sizes.length===1?'':'s'} · sold ${p.sold??0}`:p.status==='making'?'Mock-ups on the way':`Failed: ${p.error}`}</span>
+   <span><strong>{p.title}</strong>{p.imported?' · your design':''}<br/>{p.status==='live'?`${eur(p.priceFrom)} · ${p.sizes.length} size${p.sizes.length===1?'':'s'} · sold ${p.sold??0}`:p.status==='making'?'Mock-ups on the way':`Failed: ${p.error}`}</span>
    <span className="pf-acts">{p.status==='live'&&<label className="desk-check min-h-tap"><input type="checkbox" checked={p.visible} onChange={e=>void act({action:'visible',id:p.id,on:e.target.checked},e.target.checked?'Shown in the shop.':'Hidden.')}/> Shown</label>}
+    {p.status==='live'&&<button className="desk-btn ghost min-h-tap" disabled={api.busy||!keys.length} onClick={async()=>{const out=await act({action:'inspire',id:p.id,keys},'More made. Mock-ups arrive within the hour.');if(out)setReport(out.failed??[])}}>More from this design</button>}
     <button className="desk-btn ghost min-h-tap" disabled={api.busy} onClick={()=>{if(window.confirm(`Remove “${p.title}” from Printful and the shop?`))void act({action:'remove',id:p.id},'Removed.')}}>Remove</button></span></li>)}</ul>
 
   <h3 className="desk-h">Settings</h3>

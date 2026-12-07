@@ -30,3 +30,12 @@ describe('the Printful line',()=>{
  })
  it('reads a Printful SKU on eBay',()=>{expect(readSku(pfSku(987))).toEqual({kind:'pf',sync:987})})
 })
+describe('the owner’s own Printful designs',()=>{
+ it('keys a design by its library picture or its Printful file, and reads only Printful’s file hosts',async()=>{
+  const {artKey,PF_FILE}=await import('@/lib/shop/printful/types')
+  expect(artKey({library:{id:'abcdefghijklmnopqrst',name:'x'}})).toBe('l-klmnopqrst')
+  expect(artKey({file:{url:'https://files.cdn.printful.com/files/abc/123456789.png',name:'x'}})).toMatch(/^f-/)
+  expect(PF_FILE.test('https://files.cdn.printful.com/files/a/b.png')).toBe(true)
+  expect(PF_FILE.test('https://evil.example.com/files.cdn.printful.com/x.png')).toBe(false)
+ })
+})

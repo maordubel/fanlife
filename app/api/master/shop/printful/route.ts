@@ -3,7 +3,7 @@ import {adminOrCron} from '@/lib/master/admin'
 import {sameOrigin} from '@/lib/master/request'
 import {LIBRARY,thumb} from '@/lib/shop/library'
 import {FULL_SET} from '@/lib/shop/printful/plan'
-import {finishMockups,makeSet} from '@/lib/shop/printful/make'
+import {finishMockups,importFromStore,inspireFrom,makeSet} from '@/lib/shop/printful/make'
 import {pfClient,pfToken,readPf,savePfToken,updatePf} from '@/lib/shop/printful/store'
 import {forgetPublicShop,readShop} from '@/lib/shop/store'
 export const dynamic='force-dynamic'
@@ -22,7 +22,9 @@ export async function POST(r:Request){
  const b=await r.json().catch(()=>({})) as Record<string,unknown>,action=cron?'finish':String(b.action??'')
  try{
   switch(action){
-   case 'finish':{const n=await finishMockups().catch(()=>0);if(n)forgetPublicShop();return json({finished:n,...(cron?{}:await state())})}
+   case 'finish':{const got=await importFromStore().catch(()=>[]),n=await finishMockups().catch(()=>0);if(n||got.length)forgetPublicShop();return json({finished:n,imported:got.length,...(cron?{}:await state())})}
+   case 'inspire':{const keys=(Array.isArray(b.keys)?b.keys:[]).filter((k):k is string=>typeof k==='string').slice(0,12);if(!keys.length)return json({error:'Tick at least one product.'},400)
+    const made=await inspireFrom(String(b.id??''),keys);await finishMockups().catch(()=>0);forgetPublicShop();return json({made:made.length,failed:made.filter(p=>p.status==='error').map(p=>`${p.title}: ${p.error}`),...await state()})}
    case 'token':{const t=String(b.token??'').trim();if(!/^[A-Za-z0-9]{20,100}$/.test(t))return json({error:'That does not look like a Printful token.'},400)
     await savePfToken(t);await updatePf(d=>{d.settings.storeId=null});await pfClient();return json(await state())}
    case 'settings':{await updatePf(d=>{const s=d.settings;if(typeof b.on==='boolean')s.on=b.on;if(typeof b.autoConfirm==='boolean')s.autoConfirm=b.autoConfirm
