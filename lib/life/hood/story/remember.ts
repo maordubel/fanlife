@@ -9,6 +9,7 @@
  * Words in `arc-words.ts` (`story.mem.*` and the `.offer.<what>` / `.aftermath.<what>` variants).
  */
 import type {StoryState} from './types'
+import {SEASON_AFTER, SEASON_MEMORIES} from './script/season'
 
 type S = Pick<StoryState, 'flags' | 'keeps'>
 const is = (f: string, v: string | number | boolean = true) => (s: S) => s.flags[f] === v
@@ -47,6 +48,8 @@ export const MEMORIES: readonly {key: string; when: (s: S) => boolean; to: strin
   {key: 'story.m.f12-face.offer', when: is('script:F01:place', 'drawn'), to: 'story.m.f12-face.offer.drawn'},
   {key: 'story.m.f11-last.offer', when: is('script:F10:cost', 'loan'), to: 'story.m.f11-last.offer.owed'},
   ...(['given', 'kept'] as const).map(v => ({key: 'story.m.the-way-home.offer', when: is('story:key', v), to: `story.m.the-way-home.offer.${v}`})),
+  // Season One: a life that carried on after the slip (script/season.ts)
+  ...SEASON_MEMORIES,
 ]
 export const remembered = (s: S, key: string): string => MEMORIES.find(m => m.key === key && m.when(s))?.to ?? key
 
@@ -96,6 +99,8 @@ export const AFTER: readonly {mission: string; when: (s: S) => boolean; key: str
   ...(['gate', 'results', 'joker'] as const).map(v => ({mission: 'the-end', when: is('story:gang', v), key: `story.mem.gang.${v}`})),
   // the tickets at fifty-six: which way they went in is said on the way home
   ...(['your-gate', 'their-way'] as const).map(v => ({mission: 'the-way-home', when: is('story:tickets', v), key: `story.mem.tickets.${v}`})),
+  // Season One: the next episode's hook (script/season.ts)
+  ...SEASON_AFTER,
 ]
 const kindOf = (key: string): 'child' | 'mum' | 'memory' => key.startsWith('story.child.') ? 'child' : key.startsWith('story.mum.') ? 'mum' : 'memory'
 /** at most two lines, one of a kind (one memory, one of the child's, one of Mum's), in the order written */

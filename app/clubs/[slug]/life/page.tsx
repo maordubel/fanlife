@@ -8,6 +8,7 @@ import {LIFE_TIMELINE} from '@/lib/clubs/life/packs'
 import {storyLegs, storyNights} from '@/lib/life/hood/story/night'
 import {trackBorn} from '@/lib/life/hood/story/tracks'
 import {trackNights} from '@/lib/clubs/life/tracks'
+import {localNights} from '@/lib/clubs/life/local-nights'
 import {lifeThings} from '@/lib/clubs/life/things'
 import {markFor} from '@/lib/brand/logos'
 import {clubLife} from '@/lib/clubs/life/pack'
@@ -48,7 +49,9 @@ export default async function Page({params, searchParams}: {params: {slug: strin
   const birth = trackBorn(id) ?? life?.birthYear
   const born = typeof birth === 'number' ? birth : null
   // the Fitter's nights, and the nights the club's track stations stand on (lib/clubs/life/tracks.ts)
-  const hoodNights = {...storyNights(rushView(club.data), born, undefined, life?.chapterNights), ...trackNights(id)}
+  const lifeNights = storyNights(rushView(club.data), born, undefined, life?.chapterNights)
+  // and the nights the club's own screenplay scenes stand on (lib/clubs/life/local-nights.ts)
+  const hoodNights = {...lifeNights, ...localNights(rushView(club.data), born, lifeNights), ...trackNights(id)}
   return (
     <ClubSurface theme={club.data.theme} clubId={id} locale="en" tabbar={false}>
       <main id="main">

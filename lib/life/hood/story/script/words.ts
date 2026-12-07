@@ -3,6 +3,8 @@
  * English source, in our own short game words: the owner's screenplay lines stay with him; nothing here quotes it. No
  * year, no score, no club, no real person. `{mate}`, `{kiosk}`, `{neighbour}` are the club's own cast names.
  */
+import {CLUB_WORDS} from './words-clubs'
+
 type Ch = {title: string; offer: string; again: string; done: string; a: Record<string, string>; c: string; cc: Record<string, string>; z?: string; zz?: Record<string, string>; after: string; s?: Record<string, string>}
 const ch = (id: string, w: Ch): Record<string, string> => ({
   [`story.m.${id}.title`]: w.title, [`story.m.${id}.offer`]: w.offer, [`story.m.${id}.again`]: w.again, [`story.m.${id}.done`]: w.done,
@@ -14,6 +16,7 @@ const ch = (id: string, w: Ch): Record<string, string> => ({
 })
 
 export const SCRIPT_WORDS: Record<string, string> = {
+  ...CLUB_WORDS,
   'story.script.kicker': 'From the screenplay',
   ...ch('open-radio', {title: 'Morning light', offer: '“Come here. Three stations and every one of them is rain.”', again: '“The aerial. Hold it where it sings.”', done: '“Nobody breathe till half-time.”',
     a: {aerial: 'Hold the aerial for him', sill: 'Try it on the window sill'},

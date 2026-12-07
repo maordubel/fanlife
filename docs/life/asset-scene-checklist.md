@@ -163,17 +163,17 @@ Generated 6.12.2026 from the owner's full production screenplay and the master c
 | TURN | A face you recognize at work | street | Pogi, Kobi, Ofir, Vendor | scarf, ticket, radio, photo, phone, cup | 1998 | radio-dial | fast | crowd, whistle, radio, chant | built (turn-to-duty, turn-boardroom) |
 | TURN.01 | From crew to duty | — | Pogi, Kobi, Ofir | badge | — | four-journeys | slow | bus, kettle, footsteps | built (turn-to-duty + act four-journeys) |
 | TURN.02 | From crew to the boardroom | stand | Pogi, Ofir | ticket | — | ticket-desk | slow | crowd, bus | built (turn-boardroom + act ticket-desk) |
-| LOCAL.HTA | After the other whistle | pitch | Pogi, Kobi, Ofir | scarf, radio, watch | 1998 | lost-scarf | slow | radio, traffic | to build |
-| LOCAL.HPT | The man who hugged me | home | — | ticket, cup, watch | 1985 | — | slow | crowd | to build |
-| LOCAL.PAO | The pencil from Amsterdam | — | Pogi | phone | 1996 | — | slow | phone, footsteps, traffic | to build |
-| LOCAL.AEK | Enough room for two names | home | Pogi | photo, cutting, watch, table | 1999 | who-was-there | slow | — | to build |
-| LOCAL.OLY | The back of the receipt | — | Pogi, Vendor | cup | 2009 | penalty-wall | slow | paper, traffic | to build |
-| LOCAL.CEL | The radio two doors down | — | Pogi | — | 1994 | — | slow | paper | to build |
-| LOCAL.STP | One extra print | workshop | Pogi | — | 2003 | print-room | slow | paper | to build |
-| LOCAL.ZRI | The borrowed coat | street | — | photo | — | — | slow | traffic | to build |
-| LOCAL.DIN | The fixture with no score | home | — | scarf, box | 1990 | — | slow | traffic | to build |
-| LOCAL.PAR | The number in the margin | — | Pogi | — | 1989 | — | slow | chant, paper | to build |
-| LOCAL.UNI | We moved the view | — | Pogi | photo | 2008 | four-sightlines | slow | — | to build |
+| LOCAL.HTA | After the other whistle | pitch | Pogi, Kobi, Ofir | scarf, radio, watch | 1998 | lost-scarf | slow | radio, traffic | built (local-hta) |
+| LOCAL.HPT | The man who hugged me | home | — | ticket, cup, watch | 1985 | — | slow | crowd | built (local-hpt) |
+| LOCAL.PAO | The pencil from Amsterdam | — | Pogi | phone | 1996 | — | slow | phone, footsteps, traffic | built (local-pao) |
+| LOCAL.AEK | Enough room for two names | home | Pogi | photo, cutting, watch, table | 1999 | who-was-there | slow | — | built (local-aek) |
+| LOCAL.OLY | The back of the receipt | — | Pogi, Vendor | cup | 2009 | penalty-wall | slow | paper, traffic | built (local-oly) |
+| LOCAL.CEL | The radio two doors down | — | Pogi | — | 1994 | — | slow | paper | built (local-cel) |
+| LOCAL.STP | One extra print | workshop | Pogi | — | 2003 | print-room | slow | paper | built (local-stp) |
+| LOCAL.ZRI | The borrowed coat | street | — | photo | — | — | slow | traffic | built (local-zri) |
+| LOCAL.DIN | The fixture with no score | home | — | scarf, box | 1990 | — | slow | traffic | built (local-din) |
+| LOCAL.PAR | The number in the margin | — | Pogi | — | 1989 | — | slow | chant, paper | built (local-par) |
+| LOCAL.UNI | We moved the view | — | Pogi | photo | 2008 | four-sightlines | slow | — | built (local-uni) |
 
 ## Shared chapter performances and alternate routes
 
@@ -323,12 +323,12 @@ Generated 6.12.2026 from the owner's full production screenplay and the master c
 
 | Scene | Title | Place | People | Props | Era | Mini-game | Music | SFX | Status |
 |---|---|---|---|---|---|---|---|---|---|
-| S1E1 | The First Noise | kitchen | — | scarf, radio, drawer, flag, photo, key | 2000 | banner-crew | fast | crowd, radio, chant, door | to build |
-| S1E2 | Six Short | kitchen | — | ticket, flag, broom, ball, shirt, coin | 2000 | banner-crew | fast | crowd, bus, phone, footsteps | to build |
-| S1E3 | The Way In | street | — | scarf, ticket, flag, ball, shirt, coin | 2000 | ticket-desk | fast | crowd, whistle, chant, door | to build |
-| S1E4 | The Missing Square | bedroom | — | ticket, flag, album, sticker, clipping, bag | — | banner-crew | fast | crowd, door, bus, phone | to build |
-| S1E5 | No Ticket | bedroom | Rafi, Dudu | scarf, ticket, radio, flag, phone, thread | — | banner-crew | fast | crowd, radio, rain, door | to build |
-| S1E6 | Away | kitchen | — | scarf, ticket, radio, flag, phone, calendar | — | four-journeys | fast | crowd, radio, chant, door | to build |
+| S1E1 | The First Noise | kitchen | — | scarf, radio, drawer, flag, photo, key | 2000 | banner-crew | fast | crowd, radio, chant, door | built (first-noise, cues: script/season.ts) |
+| S1E2 | Six Short | kitchen | — | ticket, flag, broom, ball, shirt, coin | 2000 | banner-crew | fast | crowd, bus, phone, footsteps | built (six-short, cues: script/season.ts) |
+| S1E3 | The Way In | street | — | scarf, ticket, flag, ball, shirt, coin | 2000 | ticket-desk | fast | crowd, whistle, chant, door | built (the-way-in, cues: script/season.ts) |
+| S1E4 | The Missing Square | bedroom | — | ticket, flag, album, sticker, clipping, bag | — | banner-crew | fast | crowd, door, bus, phone | built (missing-square, cues: script/season.ts) |
+| S1E5 | No Ticket | bedroom | Rafi, Dudu | scarf, ticket, radio, flag, phone, thread | — | banner-crew | fast | crowd, radio, rain, door | built (no-ticket, cues: script/season.ts) |
+| S1E6 | Away | kitchen | — | scarf, ticket, radio, flag, phone, calendar | — | four-journeys | fast | crowd, radio, chant, door | built (first-away, cues: script/season.ts) |
 
 ## Roll-up for the builders
 
