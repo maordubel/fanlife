@@ -23,6 +23,7 @@ import {toHoodJob, walkableNear, type StoryJobPlan} from './job'
 import {MOMENTS, momentFlag} from './moments'
 import {layFinds} from './challenge/run'
 import {remembered} from './remember'
+import {isCore} from './order'
 import {heistAhead, heistBeat, heistOf, isMonday, NEEDS, tableOpenFor, tableWho, streetAfter, tableFlag, wordFlag} from './heist'
 import type {Mission, Offer, StoryEvent, StoryState} from './types'
 import {trackOfMission, withTrack} from './tracks'
@@ -156,7 +157,10 @@ function storyTalkPlain(play: StoryPlay, who: PersonId): TalkScript {
   nodes.menu = {id: 'menu', who, line: 'story.talk.menu', choices: menu}
   // a chapter is never behind a menu (feel pass): its offer comes first, the small jobs behind "Something else?"
   // (the Monday talk after a big night is put first the same way: the one he gave up is waiting)
-  const main = mine.find(o => isMonday(o.mission)) ?? mine.find(o => o.why === 'main')
+  // a shared chapter of the screenplay is a chapter too (story/order.ts): when he has exactly one to give, the talk opens on it
+  // (the first morning: one walk, one talk, one yes, never "Got a minute?")
+  const cores = mine.filter(o => isCore(o.mission.id))
+  const main = mine.find(o => isMonday(o.mission)) ?? mine.find(o => o.why === 'main') ?? (cores.length === 1 ? cores[0] : undefined)
   if (main) { const n = nodes[`m:${main.mission.id}`]!; nodes[n.id] = {...n, choices: [...n.choices!.slice(0, -1), {key: 'story.talk.other', to: 'menu'}, LATER]}; return {who, start: n.id, nodes} }
   return {who, start: 'menu', nodes}
 }

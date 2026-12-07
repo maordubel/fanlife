@@ -16,7 +16,7 @@ import {rng} from '@/lib/life/rush/level'
 import {hoodLevel} from '@/lib/life/hood/level'
 import {wakeSpot} from '@/lib/life/hood/opening'
 import {accept, ahead, endDay, isFinished, missionById, newLife, nextMissions, resolve, type StoryEvent, type StoryState} from '@/lib/life/hood/story/director'
-import {beatsAfter, startAt} from '@/lib/life/hood/story/play'
+import {beatsAfter, newPlay, startAt, storyTalk} from '@/lib/life/hood/story/play'
 import {CORE, expired, isCore, isElective} from '@/lib/life/hood/story/order'
 import {CHAPTERS, CHAPTERS_LATE} from '@/lib/life/hood/story/script'
 import {STORY_WORDS} from '@/lib/life/hood/story/words'
@@ -74,6 +74,16 @@ describe('the entry · the first scene', () => {
     expect(Math.hypot(dad.x - w.x, dad.z - w.z)).toBeLessThan(12 * 2.2)
   })
 
+  it('in a new life Dad\'s first talk is the first morning\'s offer itself, with its ways: one walk, one talk, one yes', () => {
+    for (const c of CLUBS) {
+      const t = storyTalk(newPlay(startAt(c)), 'dad')
+      expect(t.start, String(c)).toBe('m:open-radio')
+      const n = t.nodes[t.start]!
+      expect(n.line).toBe('story.m.open-radio.offer')
+      expect(n.choices!.filter(x => x.effect?.startsWith('story:accept:open-radio:')).length).toBeGreaterThanOrEqual(2)
+    }
+  })
+
   it('the first minutes teach by doing: walk, out of the flat, to Dad, talk — one hint at a time, gone once done', () => {
     const at = (o: Partial<Parameters<typeof firstHint>[0]>) => firstHint({moved: 0, inFlat: true, toGiver: 14, talked: false, touch: true, t: 1, ...o})
     expect(at({})!.hint).toBe('walk')
@@ -82,6 +92,14 @@ describe('the entry · the first scene', () => {
     expect(at({moved: 2, inFlat: false, toGiver: 3})!.hint).toBe('talk')
     expect(at({moved: 2, inFlat: false, toGiver: 3, talked: true})).toBeNull()
     for (const touch of [true, false]) for (const o of [{}, {moved: 2}, {moved: 2, inFlat: false}, {moved: 2, inFlat: false, toGiver: 3}]) expect(word(at({...o, touch})!.key)).toBe(true)
+  })
+
+  it('the name he typed reaches the who card, the room and every line that says it (never the pack\'s default)', () => {
+    const typed = 'Pogi-Two'
+    expect(whoCard({name: typed, age: 6, town: 'T', year: null, dad: 'D', mum: 'M', club: 'X'}).name).toBe(typed)
+    expect(roomDress({age: 6, keeps: [], done: []}, {name: typed, wearing: false, nights: []}).name).toBe(typed)
+    // Dad's call and the greetings carry {name}, filled by the host from the shell's typed name
+    for (const k of ['story.entry.call', 'story.mem.idle.dad.radio', 'story.mem.idle.mate.wall', 'story.mem.idle.kiosk.shirt']) expect(STORY_WORDS[k], k).toContain('{name}')
   })
 
   it('who you are: his name, the age, the town and the year only when the Fitter knows it, the family and the club', () => {
