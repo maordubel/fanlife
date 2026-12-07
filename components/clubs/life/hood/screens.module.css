@@ -64,7 +64,7 @@
 .albWhere { padding: 12px 14px; border-radius: 4px; background: color-mix(in srgb, var(--lg-cream) 8%, transparent); border-inline-start: 4px solid var(--lg-accent); font-size: .9375rem; line-height: 1.4; }
 .albWhere p { margin: 0 0 4px; font-family: var(--lg-head); letter-spacing: .08em; text-transform: uppercase; font-size: .8125rem; color: var(--lg-cream-dim); }
 .albWhere ul { margin: 0; padding-inline-start: 18px; }
-@media (min-width: 900px) { .album { padding: 26px 26px 16px; } .albGrid { grid-template-columns: repeat(5, minmax(0, 1fr)); } .albTitle h1 { font-size: 3.5rem; } }
+@media (min-width: 900px) { .album:first-child { grid-column: 1 / 3; } .albWhere { grid-column: 3; } .album { padding: 26px 26px 16px; } .albGrid { grid-template-columns: repeat(5, minmax(0, 1fr)); } .albTitle h1 { font-size: 3.5rem; } }
 
 /* ───── THE CUPBOARD: an open wardrobe, a rail of hangers, a shelf ───── */
 .cupboard {

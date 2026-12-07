@@ -14,7 +14,7 @@ const noop = () => {}
 export function CardsQa({ card }: { card: string }) {
   const style = { '--lg-accent': 'var(--life-scene-car-red)', '--lg-on-accent': 'var(--life-scene-cream)', '--club-primary': 'var(--life-scene-car-red)', '--lg-accent-2': 'var(--life-scene-cream)' } as CSSProperties
   return (
-    <div className={css.lgRoot} style={style}>
+    <div className={css.lgRoot} style={style} dir="ltr" lang="en">
       <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, var(--life-scene-illustration-sky), var(--life-scene-sidewalk) 60%, var(--life-scene-map-road))' }} />
       {card === 'missed' && <MissedCard w={w} fail={{ kind: 'missed-moment', words: w('hood.miss.qa.line') }} onRetry={noop} onCarry={noop} />}
       {card === 'soft' && <MissedCard w={w} fail={{ kind: 'soft', words: w('hood.miss.qa.soft') }} onRetry={noop} onCarry={noop} />}
