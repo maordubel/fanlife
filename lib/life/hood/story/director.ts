@@ -28,7 +28,7 @@ export function newLife(): StoryState {
 
 export function holds(state: StoryState, c: Cond | undefined): boolean {
   if (!c) return true
-  return (c.has ?? []).every(f => !!state.flags[f]) && (c.not ?? []).every(f => !state.flags[f]) && state.money >= (c.money ?? 0)
+  return (c.has ?? []).every(f => !!state.flags[f]) && (c.not ?? []).every(f => !state.flags[f]) && state.money >= (c.money ?? 0) && (!c.any?.length || c.any.some(f => !!state.flags[f]))
 }
 
 /** how many slots of the spine are behind him */
