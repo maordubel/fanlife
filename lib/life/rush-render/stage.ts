@@ -771,6 +771,37 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   let homeRoom: RoomId | SchoolRoom | 'in' | null = null, homeCorner = -1
   /** the flat's interior frame (places/frame.ts), solved again only when he has moved or what it holds has changed */
   let homeFrameNow: (Frame & {yaw: number}) | null = null, homeFrameAt: {x: number; z: number} | null = null, homeFrameKey = ''
+  const ceilPlane = new THREE.Plane(new THREE.Vector3(0, -1, 0), 0)
+  let ceilMats: THREE.Material[] = [], ceilOn = false, ceilGen = -1, ceilMatte: THREE.Group | null = null
+  const ceilingCut = (on: boolean) => {
+    const hm = level.hood?.home; if (!hm) return
+    if (on && ceilGen !== frontsGen) {
+      // what stands over the flat above its ceiling: a box over the footprint from the ceiling up
+      for (const m of ceilMats) m.clippingPlanes = null
+      ceilGen = frontsGen; ceilOn = false; ceilMats = []
+      const top = hm.y + hm.ceiling, over = new THREE.Box3(new THREE.Vector3(hm.rooms.living.x0 - 0.4, top + 0.05, hm.rooms.room.z0 - 0.4), new THREE.Vector3(hm.wallX + 0.2, 400, hm.rooms.kitchen.z1 + 0.4))
+      const bb = new THREE.Box3(), mm = new THREE.Matrix4(), found = new Set<THREE.Material>()
+      scene.traverse(o => { const m = o as THREE.Mesh; if (!m.isMesh || (m as THREE.SkinnedMesh).isSkinnedMesh || Array.isArray(m.material)) return
+        for (let p: THREE.Object3D | null = m; p; p = p.parent) if (p.name === 'home' || p.name === 'home-matte' || (p.userData as {human?: unknown}).human || p === hero) return
+        if (!m.geometry.boundingBox) m.geometry.computeBoundingBox()
+        const im = m as THREE.InstancedMesh
+        if (im.isInstancedMesh) { for (let i = 0; i < im.count; i++) { im.getMatrixAt(i, mm); bb.copy(m.geometry.boundingBox!).applyMatrix4(mm.premultiply(m.matrixWorld)); if (bb.intersectsBox(over)) { found.add(m.material as THREE.Material); break } } }
+        else { bb.copy(m.geometry.boundingBox!).applyMatrix4(m.matrixWorld); if (bb.intersectsBox(over)) found.add(m.material as THREE.Material) } })
+      ceilMats = [...found]; ceilPlane.constant = top; renderer.localClippingEnabled = true
+    }
+    if (on && !ceilMatte) {
+      // and round the flat, just outside its outer walls, a dark matte from the floor up: over the walls the picture shows
+      // the night of a stage set, never the cut-off street (a dollhouse with its lid off)
+      const R = hm.rooms, g = new THREE.Group(), mat = keep(new THREE.MeshBasicMaterial({color: '#0f1a28', fog: false})), H = 40, e = 0.18
+      const wall = (x0: number, x1: number, z0: number, z1: number) => { const m = new THREE.Mesh(keep(new THREE.BoxGeometry(Math.max(0.05, x1 - x0), H, Math.max(0.05, z1 - z0))), mat); m.position.set((x0 + x1) / 2, hm.y + H / 2, (z0 + z1) / 2); g.add(m) }
+      const x0 = R.living.x0 - 0.14 - e, x1 = hm.wallX + e, z0 = R.room.z0 - 0.14 - e, z1 = R.kitchen.z1 + 0.14 + e
+      wall(x0 - 0.05, x0, z0, z1); wall(x1, x1 + 0.05, z0, z1); wall(x0, x1, z0 - 0.05, z0); wall(x0, x1, z1, z1 + 0.05)
+      g.name = 'home-matte'; g.visible = false; scene.add(g); ceilMatte = g
+    }
+    if (on === ceilOn) return
+    ceilOn = on; for (const m of ceilMats) m.clippingPlanes = on ? [ceilPlane] : null
+    if (ceilMatte) ceilMatte.visible = on
+  }
   type Npc = {fig: THREE.Group; step: number; extra: THREE.Group[]; x: number; z: number}
   const npcs: Npc[] = []
   level.steps.forEach((st, i) => {
@@ -1787,6 +1818,11 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
       grade.uniforms.uWarm!.value = warm; grade.uniforms.uFocus!.value = Math.max(talkK * 0.75, beatK)
       if (bloom) bloom.strength = (day?.bloomBase ?? bloomBase) + beatK * 0.4 + talkK * 0.08
     }
+    // the ceiling cut (round 4): while the interior frame films the flat from over its walls, whatever stands over the
+    // flat above its ceiling (the street's upper floors, the party walls between their blocks) is cut at the ceiling's
+    // height — a clipping plane on just those materials, found once from what overlaps the flat — and a dark matte stands
+    // round the flat's outer walls, so over them the picture shows a stage's dark and never the cut-off street.
+    ceilingCut(homeRoom === 'in' && !!level.hood?.home && !!roomAt(level.hood.home, sim.x, sim.z) && cam.position.x < level.hood.home.wallX - 0.05)
     if (portraitQA) aimPortrait(portraitQA)
     // over his shoulder in the street, whatever stands within arm's reach of the lens (a post, a bike, an awning's edge) is not in the picture
     { let near = portraitQA ? portraitNear : level.hood && view.film ? view.film.cam.near ?? 0.05 : level.hood && view.cam === 'chase' && !view.hood?.talk && homeRoom === null && !view.brief ? 1.6 : 0.05

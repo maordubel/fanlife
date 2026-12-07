@@ -98,14 +98,14 @@ export function atlas(level: Level, year: number | null | undefined): Atlas {
   // the city past the side streets' ends: lower, quieter, in the paper's light
   for (let zz = page.z0 + 4; zz < page.z1 - 4; zz += 15 + r() * 6) for (const sd of [-1, 1]) {
     if (cz.some(c => Math.abs(zz - c) < sideW + 10)) continue
-    let x = side + 22 + r() * 6; while (x < -page.x0 - 6) { const len = 8 + r() * 8; if (!(zz < gateZ - 2 && Math.abs(x) < 40)) buildings.push({...R(sd * x, sd * (x + len - 1), zz, zz + 9 + r() * 3), h: 2.6 + r() * 2, roof: r() < 0.8 ? 'tile' : 'flat', tone: Math.floor(r() * 6), kind: 'far', top: null}); x += len + 2 }
+    let x = side + 22 + r() * 6; while (x < page.x1 - 3) { const len = Math.min(8 + r() * 8, page.x1 - 2 - x); if (len > 4 && zz + 12 < page.z1 - 2 && !(zz < gateZ - 2 && Math.abs(x) < 40)) buildings.push({...R(sd * x, sd * (x + len - 1), zz, zz + 9 + r() * 3), h: 2.6 + r() * 2, roof: r() < 0.8 ? 'tile' : 'flat', tone: Math.floor(r() * 6), kind: 'far', top: null}); x += len + 2 }
   }
   // the gardens in the middle of each block, and the trees down the pavements
   const trees: Tree[] = [], green: Rect[] = []
   for (const [z0, z1] of bands) for (const sd of [-1, 1]) if (z1 - z0 > 30) { const g = R(sd * (walk + 15), sd * (side + 28), z0 + 14, z1 - 14); if (!lots.some(l => hit(g, l))) green.push(g)
-    for (let k = 0; k < (z1 - z0) / 6; k++) { const t = {x: sd * (walk + 16 + r() * (side - walk - 2)), z: z0 + 15 + r() * (z1 - z0 - 30), r: 2 + r() * 1.6, v: Math.floor(r() * 3)}; if (!buildings.some(q => q.kind !== 'far' && t.x > q.x0 - 1 && t.x < q.x1 + 1 && t.z > q.z0 - 1 && t.z < q.z1 + 1) && !lots.some(l => t.x > l.x0 && t.x < l.x1 && t.z > l.z0 && t.z < l.z1)) trees.push(t) } }
+    for (let k = 0; k < (z1 - z0) / 3.5; k++) { const t = {x: sd * (walk + 16 + r() * (side - walk - 2)), z: z0 + 15 + r() * (z1 - z0 - 30), r: 2 + r() * 1.6, v: Math.floor(r() * 3)}; if (!buildings.some(q => q.kind !== 'far' && t.x > q.x0 - 1 && t.x < q.x1 + 1 && t.z > q.z0 - 1 && t.z < q.z1 + 1) && !lots.some(l => t.x > l.x0 && t.x < l.x1 && t.z > l.z0 && t.z < l.z1)) trees.push(t) } }
   for (let z = b.z1 + 20; z > gateZ + 4; z -= 9 + r() * 4) for (const sd of [-1, 1]) { if (cz.some(c => Math.abs(z - c) < sideW / 2 + 4)) continue; trees.push({x: sd * (half + 2), z, r: 1.6 + r() * 0.6, v: Math.floor(r() * 3)}) }
-  for (let i = 0; i < 140; i++) { const x = (r() < 0.5 ? -1 : 1) * (side + 26 + r() * 40), z = page.z0 + r() * (page.z1 - page.z0); if (!buildings.some(q => x > q.x0 - 1 && x < q.x1 + 1 && z > q.z0 - 1 && z < q.z1 + 1)) trees.push({x, z, r: 2.2 + r() * 1.8, v: Math.floor(r() * 3)}) }
+  for (let i = 0; i < 140; i++) { const x = (r() < 0.5 ? -1 : 1) * (side + 24 + r() * (page.x1 - side - 28)), z = page.z0 + 4 + r() * (page.z1 - page.z0 - 8); if (!buildings.some(q => x > q.x0 - 1 && x < q.x1 + 1 && z > q.z0 - 1 && z < q.z1 + 1)) trees.push({x, z, r: 2.2 + r() * 1.8, v: Math.floor(r() * 3)}) }
   // parked along the kerbs: the cars of the year
   const cars: Car[] = []
   for (let z = b.z1 + 10; z > gateZ + 8; z -= 8 + r() * 10) for (const sd of [-1, 1]) if (r() < 0.55 && !cz.some(c => Math.abs(z - c) < sideW / 2 + 5)) cars.push({x: sd * (half - 1.2), z, along: 'z', v: Math.floor(r() * 6)})

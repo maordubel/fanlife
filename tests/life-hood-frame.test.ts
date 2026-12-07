@@ -94,5 +94,7 @@ describe('LIFE · the interior frame at home (round 4)', () => {
     expect(stage).not.toMatch(/homeLens\(/)
     expect(stage).toMatch(/if \(!doorway\) cam\.position\.y \+= Math\.sin/)
     expect(stage).toMatch(/near = Math\.max\(near, t \+ 0\.15\)/)
+    // the ceiling cut: what stands over the flat above its ceiling is clipped, and a dark matte stands round its outer walls
+    expect(stage).toMatch(/ceilingCut\(homeRoom === 'in'/); expect(stage).toMatch(/m\.clippingPlanes = on \? \[ceilPlane\] : null/); expect(stage).toMatch(/g\.name = 'home-matte'/)
   })
 })

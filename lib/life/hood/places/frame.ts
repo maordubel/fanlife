@@ -23,9 +23,9 @@ export type Safe = {top: number; bottom: number; side: number}
 /**
  * The HUD's bands (lib/life/hood/hud.ts lays the HUD; measured off the 390 and 1366 shots of round 4): on an upright
  * phone the masthead card (clock, chapter, the job, heart) takes the top quarter, the stick, the ticket and the actions
- * the bottom fifth; on a desk the top tenth and the bottom seventh.
+ * the bottom fifth; on a desk the masthead the top fifth and the ticket and the action bar the bottom fifth.
  */
-export const HUD_SAFE: Readonly<{phone: Safe; desk: Safe}> = {phone: {top: 0.26, bottom: 0.2, side: 0.04}, desk: {top: 0.11, bottom: 0.15, side: 0.03}}
+export const HUD_SAFE: Readonly<{phone: Safe; desk: Safe}> = {phone: {top: 0.26, bottom: 0.2, side: 0.04}, desk: {top: 0.19, bottom: 0.21, side: 0.03}}
 export const safeFor = (aspect: number): Safe => aspect < 1 ? HUD_SAFE.phone : HUD_SAFE.desk
 
 export type FrameIn = {
@@ -34,6 +34,8 @@ export type FrameIn = {
   /** what he can use from here: its middle and how high its top is (null: nothing, the room is the subject) */ target: (V3 & {h?: number}) | null
   aspect: number
   /** where the lens may stand */ keep: Rect
+  /** the room's box: every ray of the picture must come down through the ceiling's height inside it (so nothing above
+   *  the ceiling outside it, the street's upper floors and the neighbours' walls, is ever in the picture) */ box?: Rect & {top: number}
   /** the one way the lens looks across the floor: atan2(x, z) of its direction */ yaw: number
   /** vertical field of view, degrees */ fov: number
   safe?: Safe
@@ -42,6 +44,7 @@ export type Frame = {x: number; y: number; z: number; lx: number; ly: number; lz
 
 /** the three-quarter view it wants, and the steeper ones it may use where there is no room behind him (degrees) */
 export const PITCHES = [38, 44, 50, 56, 62] as const
+const STEEPEST = 62
 /** how far back it wants to be: about a room across the picture; it comes in no closer, and goes no further than DMAX */
 export const DPREF = {phone: 6.6, desk: 5.6} as const
 export const DMAX = 11
@@ -79,10 +82,24 @@ export function holds(pts: V3[], c: V3, b: {f: V3; r: V3; u: V3}, fov: number, a
   return true
 }
 
+/** every ray through the picture's edge (corners and mid-edges, and the middle) meets the height `box.top` inside `box`, and
+ *  the lens is above it: the picture shows the inside of the box and nothing over its walls */
+export function boxed(c: V3, b: {f: V3; r: V3; u: V3}, fov: number, aspect: number, box: Rect & {top: number}, m = 0.25): boolean {
+  if (c.y <= box.top) return false
+  const tv = Math.tan(rad(fov) / 2), th = tv * aspect
+  for (const [sx, sy] of [[-1, 1], [0, 1], [1, 1], [-1, 0], [1, 0], [-1, -1], [0, -1], [1, -1], [0, 0]] as const) {
+    const dx = b.f.x + b.r.x * sx * th + b.u.x * sy * tv, dy = b.f.y + b.r.y * sx * th + b.u.y * sy * tv, dz = b.f.z + b.r.z * sx * th + b.u.z * sy * tv
+    if (dy >= -1e-6) return false
+    const t = (box.top - c.y) / dy, x = c.x + dx * t, z = c.z + dz * t
+    if (x < box.x0 - m || x > box.x1 + m || z < box.z0 - m || z > box.z1 + m) return false
+  }
+  return true
+}
+
 const inKeep = (k: Rect, x: number, z: number) => x >= k.x0 - 1e-6 && x <= k.x1 + 1e-6 && z >= k.z0 - 1e-6 && z <= k.z1 + 1e-6
 
 /** how far the lens may turn from the place's own way up the screen to compose a spot (degrees): a glide, never a flip */
-export const YAW_SWING = [0, -12, 12, -24, 24, -30, 30] as const
+export const YAW_SWING = [0, -12, 12, -24, 24, -34, 34, -45, 45] as const
 
 /**
  * The frame. Every candidate (pitch × turn × distance × where he stands on the screen) is scored: the gentlest pitch,
@@ -92,27 +109,28 @@ export const YAW_SWING = [0, -12, 12, -24, 24, -30, 30] as const
  */
 export function solveFrame(i: FrameIn & {/** the yaw the lens has now (hysteresis) */ prevYaw?: number | null}): Frame & {yaw: number} {
   const safe = i.safe ?? safeFor(i.aspect), phone = i.aspect < 1
-  const fov = i.fov, tv = Math.tan(rad(fov) / 2), th = tv * i.aspect
   const chest: V3 = {x: i.hero.x, y: i.floorY + i.tall * 0.62, z: i.hero.z}
   const pts = framePoints(i), heroPts = pts.slice(0, 2)
   const dPref = phone ? DPREF.phone : DPREF.desk
   const wrapA = (a: number) => Math.atan2(Math.sin(a), Math.cos(a))
   const prev = i.prevYaw ?? i.yaw
   let best: (Frame & {yaw: number}) | null = null, bestCost = Infinity, hold: (Frame & {yaw: number}) | null = null, holdCost = Infinity
+  // a wider lens is allowed where the room is too small to hold both from inside it (a small cost)
+  for (const [fov, fovCost] of [[i.fov, 0], [i.fov + 8, 0.35]] as const) { const tv = Math.tan(rad(fov) / 2), th = tv * i.aspect
   for (const sw of YAW_SWING) {
     const yaw = i.yaw + rad(sw), yawCost = Math.abs(sw) * 0.012 + Math.abs(wrapA(yaw - prev)) * 180 / Math.PI * 0.03
     for (const pitch of PITCHES) {
       const b = basis(yaw, pitch), pitchCost = (pitch - PITCHES[0]) * 0.05
       // where he goes across the screen: away from the thing, so the two of them share it
       const side = i.target ? (i.target.x - i.hero.x) * b.r.x + (i.target.z - i.hero.z) * b.r.z : 0, xPref = Math.abs(side) < 0.3 ? 0 : side > 0 ? -0.2 : 0.2
-      for (let d = 3.4; d <= DMAX + 1e-9; d += 0.4) {
+      for (let d = 2.6; d <= DMAX + 1e-9; d += 0.4) {
         const dCost = Math.abs(d - dPref) * (d < dPref ? 0.5 : 0.18)
         for (const yh of [-0.34, -0.24, -0.44, -0.12]) for (const xh of [0, -0.2, 0.2, -0.38, 0.38]) {
-          const cost = yawCost + pitchCost + dCost + Math.abs(yh + 0.34) * 1.2 + Math.abs(xh - xPref) * 0.8
+          const cost = fovCost + yawCost + pitchCost + dCost + Math.abs(yh + 0.34) * 1.2 + Math.abs(xh - xPref) * 0.8
           if (cost >= bestCost && cost >= holdCost) continue
           const sx = -xh * d * th, sy = -yh * d * tv
           const c = {x: chest.x - b.f.x * d + b.r.x * sx + b.u.x * sy, y: chest.y - b.f.y * d + b.r.y * sx + b.u.y * sy, z: chest.z - b.f.z * d + b.r.z * sx + b.u.z * sy}
-          if (!inKeep(i.keep, c.x, c.z)) continue
+          if (!inKeep(i.keep, c.x, c.z) || (i.box && !boxed(c, b, fov, i.aspect, i.box))) continue
           const f = {x: c.x, y: c.y, z: c.z, lx: c.x + b.f.x * d, ly: c.y + b.f.y * d, lz: c.z + b.f.z * d, fov, pitch, d, ok: true, yaw}
           if (cost < bestCost && holds(pts, c, b, fov, i.aspect, safe)) { best = f; bestCost = cost }
           else if (cost < holdCost && holds(heroPts, c, b, fov, i.aspect, safe)) { hold = {...f, ok: false}; holdCost = cost }
@@ -120,11 +138,12 @@ export function solveFrame(i: FrameIn & {/** the yaw the lens has now (hysteresi
       }
     }
   }
+  }
   if (best) return best
   if (hold) return hold
   // the last word: straight over him from the keep's nearest point, looking at him
-  const b = basis(i.yaw, PITCHES[PITCHES.length - 1]), cx = Math.min(i.keep.x1, Math.max(i.keep.x0, chest.x - b.f.x * 4)), cz = Math.min(i.keep.z1, Math.max(i.keep.z0, chest.z - b.f.z * 4))
-  return {x: cx, y: chest.y + 4.5, z: cz, lx: chest.x, ly: chest.y, lz: chest.z, fov, pitch: PITCHES[PITCHES.length - 1], d: 4, ok: false, yaw: i.yaw}
+  const b = basis(i.yaw, STEEPEST), cx = Math.min(i.keep.x1, Math.max(i.keep.x0, chest.x - b.f.x * 4)), cz = Math.min(i.keep.z1, Math.max(i.keep.z0, chest.z - b.f.z * 4))
+  return {x: cx, y: chest.y + 4.5, z: cz, lx: chest.x, ly: chest.y, lz: chest.z, fov: i.fov, pitch: STEEPEST, d: 4, ok: false, yaw: i.yaw}
 }
 
 /* ───────────── the flat ───────────── */
@@ -138,7 +157,7 @@ export function homeAims(p: HomePlan): HomeAim[] {
   const sc = doorScarfAt(p)
   return [
     ...mid('bed'), {id: 'drawer', x: p.spots.cupboard.x, z: (th('cupboard')?.z0 ?? p.spots.cupboard.z - 0.5) + 0.25, h: 2.0}, ...mid('tv', 1.15), ...mid('table'), ...mid('sideboard', 1.2),
-    ...mid('kitchen-table'), ...mid('fridge'), ...mid('stove'), ...mid('desk'),
+    ...mid('desk'),
     {id: 'door', x: sc.x, z: sc.z, h: 2.0},
   ]
 }
@@ -163,6 +182,8 @@ export function homeFocus(p: HomePlan, hero: {x: number; z: number}, step: {x: n
 export const HOME_YAW = -135 * Math.PI / 180
 /** where the lens may stand: the flat's footprint, a hand in from its outer walls (it films from over the cut walls) */
 export const homeFrameKeep = (p: HomePlan): Rect => ({x0: p.rooms.living.x0 + 0.3, x1: p.wallX - 0.15, z0: p.rooms.room.z0 + 0.3, z1: p.rooms.kitchen.z1 - 0.2})
+/** the flat's box: its outer walls and its ceiling's height */
+export const homeBox = (p: HomePlan): Rect & {top: number} => ({x0: p.rooms.living.x0, x1: p.wallX, z0: p.rooms.room.z0, z1: p.rooms.kitchen.z1, top: p.y + p.ceiling})
 /** the interior lens of the flat for where he stands */
 export function homeFrame(p: HomePlan, hero: {x: number; z: number}, tall: number, aspect: number, target: (V3 & {h?: number}) | null, prevYaw: number | null = null, fov = 50): Frame & {yaw: number} {
   return solveFrame({hero, tall, floorY: p.y, target, aspect, keep: homeFrameKeep(p), yaw: HOME_YAW, fov: aspect < 1 ? fov + 8 : fov, prevYaw})

@@ -62,7 +62,8 @@ export function dressHome(c: HomeCtx): {lights: THREE.PointLight[]; /** the scar
   cutWall(put(plaster, {x0: R.living.x1, x1: R.living.x1 + T, z0: all.z0, z1: R.hall.z0}, y, top))
   cutWall(put(plaster, {x0: R.living.x1, x1: R.living.x1 + T, z0: R.hall.z1, z1: all.z1}, y, top))
   // the hall's two walls, and the facade's inner face either side of the door
-  put(paper, {x0: R.hall.x0, x1: R.hall.x1, z0: R.hall.z0 - T, z1: R.hall.z0}, y, top)
+  // (the hall's far wall too: from the interior frame (places/frame.ts) it stands between the lens and his room)
+  cutWall(put(paper, {x0: R.hall.x0, x1: R.hall.x1, z0: R.hall.z0 - T, z1: R.hall.z0}, y, top))
   cutWall(put(paper, {x0: R.hall.x0, x1: R.hall.x1, z0: R.hall.z1, z1: R.hall.z1 + T}, y, top))
   cutWall(put(paper, {x0: p.wallX - T, x1: p.wallX, z0: R.hall.z0, z1: p.door.z - 0.6}, y, top))
   cutWall(put(paper, {x0: p.wallX - T, x1: p.wallX, z0: p.door.z + 0.6, z1: R.hall.z1}, y, top))
