@@ -58,7 +58,7 @@ export function frameOf(s: Act3dState, anchor: Anchor, o: {aspect: number; still
 /** the street as the anchor needs it (`HOOD` + the crossings of this hood) */
 export type StreetShape = {half: number; walk: number; gateZ: number; top: number; crossings: readonly number[]; sideW: number}
 /** metres an act needs: the wall acts look at the houses across from a spot in the road; the runs need the length of the pavement */
-const NEED: Record<Kind, number> = {kick: 12, carry: 22, run: 84, rope: 6, chant: 9}
+const NEED: Record<Kind, number> = {kick: 12, carry: 22, run: 84, rope: 6, chant: 9, spray: 4}
 
 /**
  * Where the act's local frame goes. The wall acts (kick, rope, chant) stand in the road facing the nearer row of houses,
@@ -79,7 +79,7 @@ export function anchorFor(kind: Kind, at: {x: number; z: number}, st: StreetShap
     return {x: sd * (st.half + (st.walk - st.half) / 2), z, yaw: sd < 0 ? Math.PI : 0}
   }
   // facing the houses on his side: the act's wall (its own brick face) stands just off their fronts, never at a crossing
-  const dist = kind === 'kick' ? 7.5 : kind === 'rope' ? 3.6 : 8
+  const dist = kind === 'kick' ? 7.5 : kind === 'rope' ? 3.6 : kind === 'spray' ? SPRAY3.wallV : 8
   let z = z0
   for (const c of st.crossings) if (Math.abs(z - c) < st.sideW + 6) z = c + Math.sign(z - c || 1) * (st.sideW + 6)
   return {x: side * (st.walk - 0.6) - side * dist, z, yaw: side > 0 ? Math.PI / 2 : -Math.PI / 2}
@@ -89,3 +89,29 @@ export function anchorFor(kind: Kind, at: {x: number; z: number}, st: StreetShap
 export const toWorld = (a: Anchor, p: {u: number; v: number}): {x: number; z: number} => ({x: a.x + Math.sin(a.yaw) * p.v - Math.cos(a.yaw) * p.u, z: a.z + Math.cos(a.yaw) * p.v + Math.sin(a.yaw) * p.u})
 /** a world point in the act's frame */
 export const toLocal = (a: Anchor, p: {x: number; z: number}): {u: number; v: number} => { const dx = p.x - a.x, dz = p.z - a.z; return {u: -Math.cos(a.yaw) * dx + Math.sin(a.yaw) * dz, v: Math.sin(a.yaw) * dx + Math.cos(a.yaw) * dz} }
+
+/* ─────────── the wall (spray.ts) in the street ─────────── */
+
+/** the piece on the wall: in front of him, at his reach; the lens over his shoulder, close enough to read the paint */
+export const SPRAY3 = {wallV: 1.9, piece: {u: 0, y: 1.45, w: 2.4, h: 1.5}} as const
+export const sprayPlane = {n: {u: 0, y: 0, v: 1}, d: SPRAY3.wallV - 0.02} as const
+export function sprayLens(aspect: number, center: {x: number; y: number} = {x: 0.5, y: 0.5}): ArenaCam {
+  const tall = aspect < 1, c: ArenaCam = {at: {u: tall ? 0.55 : 0.9, y: tall ? 1.75 : 1.65, v: tall ? -2.5 : -1.7}, look: {u: 0, y: SPRAY3.piece.y, v: SPRAY3.wallV}, fov: tall ? 62 : 50, rate: 5}
+  const fu = c.look.u - c.at.u, fy = c.look.y - c.at.y, fv = c.look.v - c.at.v, dist = Math.hypot(fu, fy, fv), th = Math.tan((c.fov * Math.PI) / 360), hu = Math.hypot(fu, fv) || 1
+  const r = {u: fv / hu, v: -fu / hu}, dx = (center.x - 0.5) * 2 * th * aspect * dist, dy = (center.y - 0.5) * 2 * th * dist
+  return {...c, look: {u: c.look.u - r.u * dx, y: c.look.y + dy, v: c.look.v - r.v * dx}}
+}
+/** a point on the wall → the spray game's cell (0..W, 0..H across the piece), or null off the piece */
+export function sprayCell(p: L3 | null, cols: number, rows: number): {x: number; y: number} | null {
+  if (!p) return null
+  const {u, y, w, h} = SPRAY3.piece, x = ((p.u - (u - w / 2)) / w) * cols, yy = ((y + h / 2 - p.y) / h) * rows
+  return x < -2 || x > cols + 2 || yy < -2 || yy > rows + 2 ? null : {x: clamp(x, 0, cols - 0.01), y: clamp(yy, 0, rows - 0.01)}
+}
+/** the wall's frame: the piece on the bricks, him at it with the can up where his finger sprays */
+export function sprayFrame(o: {anchor: Anchor; aspect: number; center?: {x: number; y: number}; canvas: HTMLCanvasElement | null; aim: L3 | null; hiss: boolean; t: number; still: boolean; entry: {k: number; from: L3} | null}): ArenaFrame {
+  const cam = sprayLens(o.aspect, o.center), hand = o.aim ? {u: o.aim.u * 0.55, y: clamp(o.aim.y, 0.9, 2.1), v: SPRAY3.wallV - 0.75} : {u: 0.25, y: 1.25, v: 0.45}
+  const e = o.entry, k = e ? e.k * e.k * (3 - 2 * e.k) : 1, walking = !!e && k < 1
+  const at = walking ? {u: e.from.u * (1 - k), y: 0, v: e.from.v * (1 - k)} : {u: 0, y: 0, v: 0}
+  return {act: 'spray' as ActId, anchor: o.anchor, cam, hero: {at, face: walking ? Math.atan2(e.from.u, -e.from.v || 1e-3) : 0, pose: walking ? {speed: 1.6} : {speed: 0, reachR: hand, gesture: null, effort: o.hiss ? 0.5 : 0.2, mood: 'neutral'}}, cast: [],
+    scene: {k: 'spray', wall: {v: SPRAY3.wallV, w: 6, h: 3.4}, piece: {...SPRAY3.piece}, canvas: o.canvas, aim: o.aim, hiss: o.hiss}, fx: [], t: o.t, still: o.still}
+}

@@ -69,8 +69,8 @@ export function ActWorld({w, act, seed, mode, v, level = 0, reduced = false, anc
       if (ph === 'intro') {
         // the act plays itself under the title (its tap way, silent), and starts again when it is over
         s = demo.current
-        if (life.current > ENTRY_S) { demoT.current += dt; if (demoT.current >= DEMO_TAP[s.kind]) { demoT.current = 0; d.tap(s) } d.step(s, dt) }
-        if (s.done && s.t > 0 && demoT.current > 1.2) { demo.current = make(DEMO.seed); demoT.current = 0 }
+        if (life.current > ENTRY_S && !s.done) { demoT.current += dt; if (demoT.current >= DEMO_TAP[s.kind]) { demoT.current = 0; d.tap(s) } d.step(s, dt) }
+        if (s.done && (demoEnd.current += dt) > 1.5) { demo.current = make(DEMO.seed); demoT.current = 0; demoEnd.current = 0 }
       } else {
         const {frozen} = juiceStep(j, dt, null, s.done)
         // the hit-stop: on a hit the act stands still for a heartbeat (60–90 ms); the street goes on

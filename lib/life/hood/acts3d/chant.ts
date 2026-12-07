@@ -74,8 +74,8 @@ export const chantStars = (s: ChantS): Stars => capped(s, (s.inTime >= s.rounds 
 /** where a mark is on the ground: from the crowd to his ring, landing at its time */
 export const markAt = (land: number, phaseT: number): L3 | null => { const k = 1 - (land - phaseT) / CHANT.travelS; if (k < 0 || k > 1.15) return null; return {u: 0, y: 0.02, v: CHANT.crowdV + (CHANT.ringV - CHANT.crowdV) * k} }
 
-/** the end: four of the street's own people in a knot in front of him (the hood's bodies), arms up as the roar grows */
-const CROWD = [{who: 'mate', u: -1.3, v: 5.6}, {who: 'dad', u: 1.4, v: 5.8}, {who: 'neighbour', u: -2.6, v: 6.4}, {who: 'kiosk', u: 2.7, v: 6.5}] as const
+/** the end: three of the street's own people in a knot in front of him (the hood's bodies, never Dad: he may be gone by then), arms up as the roar grows */
+const CROWD = [{who: 'mate', u: -1.2, v: 5.6}, {who: 'neighbour', u: 1.3, v: 5.9}, {who: 'kiosk', u: 0.1, v: 6.8}] as const
 
 export const CHANT_DEF: Act3dDef<ChantS> = {
   kind: 'chant',

@@ -11,7 +11,7 @@
  * act's own small palette; the club's colours come from its skin, minus every banned colour.
  */
 import * as THREE from 'three'
-import type {ArenaActor, ArenaFrame, ArenaPose, CarryScene, ChantScene, KickScene, L3, RopeScene, RunScene} from '@/lib/life/hood/acts3d/types'
+import type {ArenaActor, ArenaFrame, ArenaPose, CarryScene, ChantScene, KickScene, L3, RopeScene, RunScene, SprayScene} from '@/lib/life/hood/acts3d/types'
 import {toWorld} from '@/lib/life/hood/acts3d'
 import type {Pose} from '../figure'
 
@@ -23,6 +23,7 @@ export type Arena = {
   cam(f: ArenaFrame): {pos: THREE.Vector3; look: THREE.Vector3; fov: number; rate: number}
   /** the bodies in the world: where, which way, and the pose for `figure.pose` */
   actors(f: ArenaFrame): {hero: WorldActor; cast: (WorldActor & {who: string})[]}
+  dispose(): void
 }
 export type WorldActor = {x: number; z: number; y: number; face: number; pose: Pose}
 
@@ -134,7 +135,11 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
   // the chant: the marks rolling in, his ring, the lane they roll along
   const chantG = new THREE.Group(); root.add(chantG)
   const marks = inst(gFlat, mRing, 10, 'acts3d-marks', chantG, true), ring = mk(gFlat, mRing, 'acts3d-ring', chantG), lane = mk(gFlat, mBlob, 'acts3d-lane', chantG)
-  const groups = {kick, carry, run: runG, rope: ropeG, chant: chantG} as const
+  // the wall: the spray game's own canvas laid on the bricks (its texture follows the paint), and the can's mist
+  const sprayG = new THREE.Group(); root.add(sprayG)
+  const mPiece = basic({color: INK.glow, opacity: 1}), piece = mk(gPlane, mPiece, 'acts3d-piece', sprayG)
+  let pieceTex: THREE.CanvasTexture | null = null, pieceOf: HTMLCanvasElement | null = null, pieceTick = 0
+  const groups = {kick, carry, run: runG, rope: ropeG, chant: chantG, spray: sprayG} as const
 
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), sc = new THREE.Vector3(), ps = new THREE.Vector3(), col = new THREE.Color()
   const place = (im: THREE.InstancedMesh, i: number, p: L3, s: [number, number, number], rot: [number, number, number] = [0, 0, 0], c?: string) => {
@@ -233,6 +238,14 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
     ring.position.set(-s.ring.u, 0.03, s.ring.v); ring.scale.setScalar(near ? 1.35 : 1.1 + 0.05 * Math.sin(f.t * 6))
     lane.position.set(0, 0.012, (s.ring.v + 5.2) / 2); lane.scale.set(1.2, 1, 5.4)
   }
+  function drawSpray(s: SprayScene) {
+    drawWall(s.wall)
+    if (s.canvas !== pieceOf) { pieceTex?.dispose(); pieceOf = s.canvas; pieceTex = s.canvas ? new THREE.CanvasTexture(s.canvas) : null; if (pieceTex) pieceTex.colorSpace = THREE.SRGBColorSpace; mPiece.map = pieceTex; mPiece.needsUpdate = true }
+    // the paint is uploaded every other picture (a phone's budget), every picture while the can hisses
+    if (pieceTex && (s.hiss || ++pieceTick % 2 === 0)) pieceTex.needsUpdate = true
+    piece.visible = !!pieceTex
+    piece.position.set(-s.piece.u, s.piece.y, s.wall.v - 0.01); piece.rotation.set(0, Math.PI, 0); piece.scale.set(s.piece.w, s.piece.h, 1)
+  }
   /** the bursts: each a seeded spray of points from where it happened, falling and fading (additive, so they glow at dusk) */
   function drawFx(f: ArenaFrame) {
     let n = 0
@@ -281,6 +294,7 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
         case 'run': drawRun(f.scene, f); break
         case 'rope': drawRope(f.scene, f); break
         case 'chant': drawChant(f.scene, f); break
+        case 'spray': drawSpray(f.scene); break
       }
       drawFx(f)
     },
@@ -288,6 +302,7 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
       const p = toWorld(f.anchor, f.cam.at), l = toWorld(f.anchor, f.cam.look), y0 = f.scene.k === 'carry' || f.scene.k === 'run' ? groundY : 0
       return {pos: new THREE.Vector3(p.x, y0 + f.cam.at.y, p.z), look: new THREE.Vector3(l.x, y0 + f.cam.look.y, l.z), fov: f.cam.fov, rate: f.cam.rate}
     },
+    dispose: () => { pieceTex?.dispose() },
     actors(f) { return {hero: worldActor(f.hero, f), cast: f.cast.map(c => ({...worldActor(c, f), who: c.who}))} },
   }
 }

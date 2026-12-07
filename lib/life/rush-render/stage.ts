@@ -1484,7 +1484,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     }
     roll.visible = level.verb === 'carry' && !sim.holding && !!sim.dropped
     if (roll.visible && sim.dropped) roll.position.set(sim.dropped.x, 0.16, sim.dropped.z)
-    hands.visible = view.cam === 'eyes' && !view.ending && !heroCar
+    hands.visible = view.cam === 'eyes' && !view.ending && !heroCar && !view.arena
 
     // throws: the arc and where it will land
     for (let i = 0; i < 12; i++) {
@@ -1849,6 +1849,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     gone = true
     scene.traverse(o2 => { const m = o2 as THREE.Mesh; if (m.isMesh) { m.geometry?.dispose?.() } })
     flowDress?.dispose()
+    arena?.dispose()
     disposables.forEach(d => { try { d.dispose() } catch { /* already gone */ } })
     crowd.forEach(im => im.dispose())
     troupe?.dispose()

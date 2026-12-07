@@ -14,7 +14,7 @@ import type {ActId} from '../story/script/types'
 
 export type L3 = {u: number; y: number; v: number}
 export type Stars = 0 | 1 | 2 | 3
-export type Kind = 'kick' | 'carry' | 'run' | 'rope' | 'chant'
+export type Kind = 'kick' | 'carry' | 'run' | 'rope' | 'chant' | 'spray'
 
 /** a body in the act's picture: where, which way (local yaw: 0 faces +v, positive turns toward -u), and how */
 export type ArenaPose = {speed?: number; gesture?: 'kick' | 'cheer' | 'lift' | 'hold' | 'point' | 'wave' | null; celebrate?: boolean; carry?: boolean; effort?: number; joy?: number; lean?: number; lookDown?: number; crouch?: number; knees?: boolean; panting?: boolean; scarfUp?: boolean
@@ -37,7 +37,9 @@ export type CarryScene = {k: 'carry'; crates: number; dropped: number; tilt: num
 export type RunScene = {k: 'run'; lanes: readonly number[]; obstacles: {at: L3; kind: 'bin' | 'bench' | 'pram'; hit: boolean}[]; alleys: {v0: number; v1: number; u: number; open: boolean}[]; stop: number; bus: {v: number; u: number; leaving: boolean; doors: boolean}; finish: number}
 export type RopeScene = {k: 'rope'; wall: {v: number; w: number; h: number}; banner: {h: number; tilt: number; ripple: number}; pull: number; beat: number; window: number}
 export type ChantScene = {k: 'chant'; markers: {at: L3; mine: boolean; hit: 'in' | 'out' | null}[]; ring: L3; roar: number; call: boolean}
-export type ArenaScene = KickScene | CarryScene | RunScene | RopeScene | ChantScene
+/** the wall (spray.ts): the piece is painted on the canvas the spray game draws, laid on the bricks where he stands */
+export type SprayScene = {k: 'spray'; wall: {v: number; w: number; h: number}; piece: {u: number; y: number; w: number; h: number}; canvas: HTMLCanvasElement | null; aim: L3 | null; hiss: boolean}
+export type ArenaScene = KickScene | CarryScene | RunScene | RopeScene | ChantScene | SprayScene
 
 export type ArenaFrame = {
   act: ActId

@@ -37,3 +37,10 @@
 }
 @media (prefers-reduced-motion: reduce) { .pins *, .pins *::before { animation: none !important; transition: none !important; } }
 [data-reduced='true'] .pins *, [data-reduced='true'] .pins *::before { animation: none !important; }
+
+/* the wall in the street (SprayWall in world mode): the bricks are the street's; the words and the cans ride over it */
+.sprayWorld { background: transparent; }
+.sprayWorld > canvas { position: absolute; inset-block-start: 0; inset-inline-start: 0; inline-size: 2px; block-size: 2px; opacity: 0; pointer-events: none; }
+.sprayWorld > div:not(.spraySurface), .sprayWorld > label { position: relative; z-index: 1; padding: 10px 12px; border-radius: 14px; background: var(--lg-glass-solid, var(--lg-navy)); }
+.spraySurface { flex: 1 1 auto; min-block-size: 38vh; position: relative; touch-action: none; cursor: crosshair; }
+@media (min-width: 900px) { .spraySurface { grid-column: 1; grid-row: 2 / span 3; min-block-size: 62vh; } }
