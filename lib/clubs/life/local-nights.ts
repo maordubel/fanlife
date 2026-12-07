@@ -10,7 +10,7 @@
 import type {ClubArchiveView} from '@/lib/life/rush/archive'
 import type {ArchiveRef} from '@/lib/life/universal/types'
 import {storyNights} from '@/lib/life/hood/story/night'
-import {LOCAL_MISSIONS, localOf} from '@/lib/life/hood/story/script/clubs'
+import {LOCAL_MISSIONS, localNightAge, localOf} from '@/lib/life/hood/story/script/clubs'
 
 /** mission id → the day the club's archive records the scene's night under (`club-packs/<club>/…`) */
 export const LOCAL_CHOSEN: Readonly<Record<string, string>> = {
@@ -27,6 +27,7 @@ export const LOCAL_UNDATED: Readonly<Record<string, string>> = {
   'local-cel': 'the archive holds no row for the ownership news of the catalog\'s day (only matches either side of it)',
   'local-stp': 'the catalog gives a period, not a day',
   'local-zri': 'the catalog gives no year',
+  // owner, 7.12.2026: Dinamo Zagreb and Union Berlin not now; their scenes stay dormant (no pack, no track)
   'local-din': 'the scheduled match did not take place, and the club has no pack in this repository',
   'local-uni': 'a period of ground work, and the club has no pack in this repository',
 }
@@ -36,7 +37,8 @@ export const LOCAL_UNDATED: Readonly<Record<string, string>> = {
  * Fitter, never on a night the life's chapters already stand on (`taken`).
  */
 export function localNights(view: ClubArchiveView, birthYear: number | null, taken: Readonly<Record<string, ArchiveRef>> = {}): Record<string, ArchiveRef> {
-  const mine = LOCAL_MISSIONS.filter(m => localOf(m.id)?.club === view.clubId && LOCAL_CHOSEN[m.id])
+  // the Fitter's years are his real age on the night (a companion's scene is younger than the life's first age)
+  const mine = LOCAL_MISSIONS.filter(m => localOf(m.id)?.club === view.clubId && LOCAL_CHOSEN[m.id]).map(m => ({...m, age: localNightAge(localOf(m.id)!)}))
   if (!mine.length) return {}
   const used = new Set(Object.values(taken).map(n => n.factId))
   const nights = storyNights(view, birthYear, mine, LOCAL_CHOSEN)

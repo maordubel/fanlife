@@ -6,7 +6,7 @@
  * club layer's chosen archive row through the Fitter, or nothing; Season One's six missions carry their episode's cues.
  */
 import {describe, expect, it} from 'vitest'
-import {LOCALS, LOCAL_MISSIONS, localAge, localBorn, bornAfter, localsOf} from '@/lib/life/hood/story/script/clubs'
+import {LOCALS, LOCAL_MISSIONS, localAge, localBorn, localNightAge, localOf, bornAfter, localsOf} from '@/lib/life/hood/story/script/clubs'
 import {SEASON_ONE, SEASON_CHALLENGES} from '@/lib/life/hood/story/script/season'
 import {CLUB_WORDS} from '@/lib/life/hood/story/script/words-clubs'
 import {STORY_WORDS} from '@/lib/life/hood/story/words'
@@ -120,8 +120,11 @@ describe('the eleven club treatments', () => {
     }
   })
 
-  it('a scene the catalog dates before the hero is born on that club\'s track is flagged, never lived as dated', () => {
-    expect(LOCALS.filter(bornAfter).map(c => c.id)).toEqual(['local-hpt'])
+  it('nobody lives a scene before he is born; under five it is the companion\'s view, dated at his real age', () => {
+    expect(LOCALS.filter(bornAfter).map(c => c.id)).toEqual([])
+    for (const c of LOCALS) if (c.year !== null && localNightAge(c) < 5) expect(c.seen, c.id).toBe('companion')
+    // Petah Tikva (owner, 7.12.2026): born 1984, the first visit at about one, from his father's arms
+    expect(localBorn('hapoel-petah-tikva')).toBe(1984); expect(localNightAge(localOf('local-hpt')!)).toBe(1)
     // every treatment is either given a night to try, or says why it has none
     for (const c of LOCALS) expect(!!LOCAL_CHOSEN[c.id] !== !!LOCAL_UNDATED[c.id], c.id).toBe(true)
     // a treatment with no template stands on no night
@@ -152,8 +155,8 @@ describe('the nights of the treatments: the chosen archive row through the Fitte
     }
     // the cup final, printed as recorded (a title that reads as no scoreline keeps no score)
     { const {own} = await nightsOf('olympiacos'); expect(own['local-oly']?.on).toBe(LOCAL_CHOSEN['local-oly']) }
-    // the hero is not born yet on this track: no night
-    { const {own} = await nightsOf('hapoel-petah-tikva'); expect(own['local-hpt']).toBeUndefined() }
+    // the first visit, about a year old: the night itself, as recorded
+    { const {own, view} = await nightsOf('hapoel-petah-tikva'); expect(own['local-hpt']?.on).toBe(LOCAL_CHOSEN['local-hpt']); expect(view.anchors.some(a => a.factId === own['local-hpt']!.factId)).toBe(true) }
     // a report with no sides and no score cannot carry a night: personal
     { const {own} = await nightsOf('aek-athens'); expect(own['local-aek']).toBeUndefined() }
     // never a night other than the chosen one, and never one the life's chapters already stand on

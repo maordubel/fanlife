@@ -12,7 +12,8 @@
  *
  * The age: the catalog's year of the scene, less the hero's birth year on that club's track (the book's), never under
  * the life's first age; a club with no track in this repository takes rule 139's year. A scene with no year in the
- * catalog is lived as the child the screenplay shows.
+ * catalog is lived as the child the screenplay shows. A scene before the life's first age (Petah Tikva's first visit) is
+ * offered when the life opens, seen from the companion, and dated at his real age (`localNightAge`).
  */
 import type {Mission} from '../types'
 import {STAGES, type StageId} from '../types'
@@ -33,6 +34,8 @@ export type LocalChapter = Omit<Chapter, 'after' | 'age'> & {
   year: number | null
   /** only when `year` is null */
   age?: number
+  /** under five: the scene is seen from the companion (his father), never as the hero's own memory */
+  seen?: 'companion'
   /** the RUSH template the Fitter fits to the night the club layer chose (null: the scene stands on no match) */
   template: string | null
 }
@@ -41,7 +44,8 @@ const s = (id: string, k: string) => `story.s.${id}.${k}`
 const timed = (seconds: number): Challenge => ({kind: 'timed', clock: {reason: 'kickoff', seconds}})
 
 export const LOCALS: readonly LocalChapter[] = [
-  /* LOCAL.HTA — after the other whistle: the near pitch with Dad, or the far result on a friend's radio */
+  /* LOCAL.HTA — after the other whistle: the near pitch with Dad, or the far result on a friend's radio.
+   * Approved by the owner as written (7.12.2026): the words never name the other match of that day. */
   {id: 'local-hta', code: 'LOCAL.HTA', club: 'hapoel-tel-aviv', year: 1998, template: 'kickoff-run', scenes: ['LOCAL.HTA'], giver: ['dad', 'dad'], place: 'ground', day: 'matchday', mood: 'slow', verbs: ['radio-dial', 'four-sightlines'], fail: 'missed-moment',
     ways: [
       {id: 'near', steps: [talk('dad', s('local-hta', 'near')), go('ground')], fx: [sf('LOCAL.HTA', 'saw', 'near'), {bond: 'dad', n: 1}]},
@@ -53,10 +57,12 @@ export const LOCALS: readonly LocalChapter[] = [
       {id: 'sit', fx: [{bond: 'mate', n: 1}, {keep: 'other-whistle'}]}]},
     converge: talk('dad', s('local-hta', 'end')),
     aftermath: [{rep: 1}]},
-  /* LOCAL.HPT — the man who hugged me: the first visit, a goal, a stranger's arms, a folded ticket at home */
-  {id: 'local-hpt', code: 'LOCAL.HPT', club: 'hapoel-petah-tikva', year: 1985, template: 'first-step', scenes: ['LOCAL.HPT'], giver: ['dad', 'dad'], place: 'ground', day: 'matchday', mood: 'slow', verbs: ['find-my-people', 'who-was-there'], fail: 'none',
+  /* LOCAL.HPT — the man who hugged me: the first visit, a goal, a stranger's arms, a folded ticket at home. The hero is
+   * about one (owner, 7.12.2026: born 1984 on this track), so the night is played from his father's arms: the companion's
+   * view (rule: under five, the companion's point of view). It is offered when the life opens, and dated at his real age. */
+  {id: 'local-hpt', code: 'LOCAL.HPT', club: 'hapoel-petah-tikva', year: 1985, seen: 'companion', template: 'first-step', scenes: ['LOCAL.HPT'], giver: ['dad', 'dad'], place: 'ground', day: 'matchday', mood: 'slow', verbs: ['find-my-people', 'who-was-there'], fail: 'none',
     ways: [
-      {id: 'hand', steps: [talk('dad', s('local-hpt', 'hand')), go('ground')], fx: [{bond: 'dad', n: 1}]},
+      {id: 'arms', steps: [talk('dad', s('local-hpt', 'arms')), go('ground')], fx: [{bond: 'dad', n: 1}]},
       {id: 'shoulders', steps: [go('ground'), talk('dad', s('local-hpt', 'shoulders'))], fx: [{bond: 'dad', n: 2}]},
     ],
     turn: [{id: 'hug-back', fx: [sf('LOCAL.HPT', 'hug', 'back')]}, {id: 'hold-on', fx: [sf('LOCAL.HPT', 'hug', 'held'), {bond: 'dad', n: 1}]}],
@@ -181,8 +187,10 @@ const stageAt = (age: number): StageId => (STAGES.find(x => age >= x.ages[0] && 
 export const localBorn = (club: string): number => trackBorn(club) ?? DEFAULT_BORN
 /** how old he is in a club's scene */
 export const localAge = (c: Pick<LocalChapter, 'club' | 'year' | 'age'>): number => c.year === null ? c.age ?? STAGES[0]!.ages[0] : Math.max(STAGES[0]!.ages[0], c.year - localBorn(c.club))
+/** how old he really is on the scene's night (the Fitter's years; under the life's first age for a companion's scene) */
+export const localNightAge = (c: Pick<LocalChapter, 'club' | 'year' | 'age'>): number => c.year === null ? localAge(c) : c.year - localBorn(c.club)
 /** the scene's year is before the hero's birth on that club's track: it cannot be lived as dated (an owner decision) */
-export const bornAfter = (c: Pick<LocalChapter, 'club' | 'year'>): boolean => c.year !== null && c.year < localBorn(c.club) + STAGES[0]!.ages[0]
+export const bornAfter = (c: Pick<LocalChapter, 'club' | 'year'>): boolean => c.year !== null && c.year < localBorn(c.club)
 
 export function localMission(c: LocalChapter): Mission {
   const age = localAge(c)

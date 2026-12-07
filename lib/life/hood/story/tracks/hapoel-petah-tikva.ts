@@ -3,7 +3,7 @@ import type {Track} from './types'
 import {get, go} from './types'
 import {by, t} from './kit'
 
-export const PETAH_TIKVA: Track = {club: 'hapoel-petah-tikva', key: 'hpt', born: 1986, stations: [
+export const PETAH_TIKVA: Track = {club: 'hapoel-petah-tikva', key: 'hpt', born: 1984, stations: [
   {n: 'scarf', year: 1992, giver: ['kobi', 'dad'], place: 'home', where: 'home', day: 'matchday', verbs: ['radio-dial', 'lost-scarf'], keep: 'scarf-thread', fail: 'none',
     ways: [{id: 'tune', steps: [get('home', 'scarf'), t('dad')], challenge: {kind: 'play', skill: 'tune', at: 'home'}}, {id: 'mum', steps: [go('home'), t('dad')].map(st => st.do === 'talk' ? {...st, say: 'story.s.hpt-scarf.mum'} : st)}], choices: ['lower', 'chair', 'mum']},
   {n: 'final', year: 1992, giver: ['kobi', 'dad'], place: 'ground', where: 'stand', day: 'matchday', verbs: ['four-sightlines', 'find-my-people'], keep: 'final-stub', fail: 'soft',
