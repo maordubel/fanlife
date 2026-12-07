@@ -686,3 +686,22 @@ select.pcc-inline { inline-size: 92px; cursor: pointer; } select.pcc-inline:disa
   .ebay-desk .desk-grid > .desk-fine, .ebay-desk .desk-grid > textarea { grid-column: 1 / -1; }
   .ebay-desk .desk-row { grid-template-columns: 1fr 1fr auto; }
 }
+
+/* the Printful desk (7.12.2026): a picture wall to pick from, the products as ticks, the line as rows */
+.pf-pics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; list-style: none; padding: 0; margin: 8px 0 12px; max-block-size: 420px; overflow-y: auto; }
+.pf-pic { position: relative; display: block; inline-size: 100%; padding: 0; border: 3px solid transparent; background: none; cursor: pointer; }
+.pf-pic[aria-pressed="true"] { border-color: var(--mag-vermilion); }
+.pf-pic img { display: block; inline-size: 100%; aspect-ratio: 1; object-fit: cover; }
+.pf-fav { position: absolute; inset-block-start: 4px; inset-inline-end: 6px; color: var(--mag-paper); text-shadow: 0 1px 2px #000; }
+.pf-keys { display: grid; gap: 4px; margin-block-end: 10px; }
+.pf-line { list-style: none; padding: 0; display: grid; gap: 10px; }
+.pf-item { display: grid; grid-template-columns: 72px 1fr; gap: 10px; align-items: center; }
+.pf-item img, .pf-noimg { inline-size: 72px; block-size: 72px; object-fit: cover; background: var(--mag-card, #eee); }
+.pf-acts { grid-column: 1 / -1; display: flex; gap: 10px; flex-wrap: wrap; }
+@media (min-width: 900px) {
+  .pf-pics { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .pf-keys { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pf-item { grid-template-columns: 96px 1fr auto; }
+  .pf-item img, .pf-noimg { inline-size: 96px; block-size: 96px; }
+  .pf-acts { grid-column: auto; }
+}

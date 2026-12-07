@@ -1,0 +1,32 @@
+import {describe,expect,it} from 'vitest'
+import {findCatalog,pfPrice,regionFor,sortSizes,pfTitle} from '@/lib/shop/printful/plan'
+import {toPublicPf} from '@/lib/shop/printful/public'
+import {readSku,pfSku} from '@/lib/shop/ebay/types'
+import type {PfProduct} from '@/lib/shop/printful/types'
+
+const P:PfProduct={id:'pf-a',syncId:1,catalogId:1367,catalogTitle:'All-Over Print Boxy Football Jersey',title:'Terrace Dawn · Football jersey',description:'x',art:{library:{id:'abcdefghijklmnopqrst',name:'Terrace Dawn'}},subject:'fanlife',
+ images:['https://m/1.jpg'],sizes:[{id:11,catalogId:5,label:'S',price:4999},{id:12,catalogId:6,label:'M',price:4999}],priceFrom:4999,cost:2600,status:'live',visible:true,createdAt:'2026-12-07T00:00:00Z',updatedAt:'2026-12-07T00:00:00Z'}
+describe('the Printful line',()=>{
+ it('prices with the mark-up, the card fee and free shipping inside, at .99',()=>{
+  const p=pfPrice(2000,600,45);expect(p%100).toBe(99);expect(p).toBeGreaterThanOrEqual(Math.round(2600*1.45))
+  expect(pfPrice(100,0,45)).toBe(999)
+ })
+ it('finds the set by title and skips what the catalogue lacks',()=>{
+  const cat=[{id:1367,title:'All-Over Print Boxy Football Jersey'},{id:9,title:'All-Over Print Backpack',is_discontinued:true},{id:279,title:'All-Over Print Backpack'}]
+  expect(findCatalog(cat,['jersey','backpack','hoodie']).map(c=>c.id)).toEqual([1367,279])
+ })
+ it('gives every print area its piece of the picture and never fills a label',()=>{
+  expect(regionFor('front')).toEqual({x:0,y:0,w:1,h:1});expect(regionFor('back')).toEqual({x:0,y:0,w:1,h:1})
+  expect(regionFor('sleeve_left')!.x).toBe(0);expect(regionFor('sleeve_right')!.x).toBe(.6)
+  expect(regionFor('label_inside')).toBeNull();expect(regionFor('pocket')).toEqual({x:.25,y:.25,w:.5,h:.5})
+ })
+ it('orders sizes as they are worn',()=>{expect(sortSizes([{label:'XL'},{label:'S'},{label:'2XL'},{label:'M'}]).map(s=>s.label)).toEqual(['S','M','XL','2XL'])})
+ it('titles the product by design and kind',()=>{expect(pfTitle('Terrace Dawn','Hoodie')).toBe('Terrace Dawn · Hoodie')})
+ it('shows in the shop in euros with its sizes, cut by a running sale but never under cost',()=>{
+  const plain=toPublicPf(P,[]);expect(plain.currency).toBe('EUR');expect(plain.pf!.sizes.length).toBe(2);expect(plain.url).toContain('/shop/p/pf-a')
+  const now=new Date().toISOString(),later=new Date(Date.now()+864e5).toISOString()
+  const sale=toPublicPf(P,[{id:'s1',label:'X',percent:20,scope:{type:'all'},starts:now,until:later,on:true,createdAt:now}])
+  expect(sale.priceFrom).toBeLessThan(4999);expect(sale.was).toBe(4999);expect(sale.priceFrom).toBeGreaterThanOrEqual(2600)
+ })
+ it('reads a Printful SKU on eBay',()=>{expect(readSku(pfSku(987))).toEqual({kind:'pf',sync:987})})
+})

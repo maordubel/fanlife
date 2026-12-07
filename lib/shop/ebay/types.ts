@@ -44,10 +44,12 @@ export type EbayListing={productId:string;sku:string;group:boolean;skus:string[]
 /** something the owner holds himself and ships from home */
 export type OwnItem={id:string;title:string;description:string;condition:Condition;price:number;quantity:number;photos:string[];category?:string|null;
  status:'draft'|'listed'|'sold'|'error'|'ended';sku:string;offerId:string|null;listingId:string|null;error?:string;createdAt:string;updatedAt:string}
-export type OrderLine={lineItemId:string;sku:string;quantity:number;title:string;kind:'print'|'own'|'unknown'}
+export type OrderLine={lineItemId:string;sku:string;quantity:number;title:string;kind:'print'|'own'|'pf'|'unknown'}
 export type EbayOrder={orderId:string;at:string;buyer:string;total:string;lines:OrderLine[];
  /** the print order made at Printify for the printed lines, its state and the parcel's tracking */
- printOrderId:string|null;printStatus:string|null;tracking:{carrier:string;number:string}|null;
+ printOrderId:string|null;printStatus:string|null;
+ /** the Printful order made for its Printful lines */
+ pfOrderId?:number|null;tracking:{carrier:string;number:string}|null;
  /** what still waits: the owner approving the print, the owner posting his own item, nothing */
  waiting:'approve'|'post'|null;shippedToEbay:boolean;toldOwner:boolean;error?:string}
 export type EbayRun={at:string;listed:number;repriced:number;orders:number;notes:string[];ok:boolean}
@@ -60,7 +62,10 @@ export const EMPTY_EBAY:EbayDoc={v:1,settings:{on:false,marketplace:'EBAY_DE',fl
 /** an SKU says what it is: a printed product (`P-<product>-<variant>`) or the owner's own item (`O-<item>`) */
 export const printSku=(productId:string,variantId:number)=>`P-${productId}-${variantId}`.slice(0,50)
 export const ownSku=(itemId:string)=>`O-${itemId}`.slice(0,50)
-export function readSku(sku:string):{kind:'print';productId:string;variantId:number}|{kind:'own';itemId:string}|{kind:'unknown'}{
+/** a Printful size (its sync variant id) */
+export const pfSku=(syncVariantId:number)=>`F-${syncVariantId}`
+export function readSku(sku:string):{kind:'print';productId:string;variantId:number}|{kind:'own';itemId:string}|{kind:'pf';sync:number}|{kind:'unknown'}{
+ const f=/^F-(\d+)$/.exec(sku);if(f)return {kind:'pf',sync:Number(f[1])}
  const p=/^P-(.+)-(\d+)$/.exec(sku);if(p)return {kind:'print',productId:p[1]!,variantId:Number(p[2])}
  const o=/^O-(.+)$/.exec(sku);if(o)return {kind:'own',itemId:o[1]!}
  return {kind:'unknown'}

@@ -103,7 +103,9 @@ export type PublicProduct={
  /** the other categories it also sits in */
  also?:Shelf[];/** every club it is listed under: its own first */clubs?:string[];
  /** the sale this product is in (its id), when one is on */
- sale?:string|null;priceFrom:number;currency:string;url:string;/** ≈ whole euros at today's ECB rate (a guide; the checkout is in dollars) */eur?:number|null;/** printed inside the EU, the printer's country (code), and a parcel to the EU from (cents, the checkout's currency) */europe?:boolean;madeIn?:string|null;shipFrom?:number|null}
+ sale?:string|null;priceFrom:number;currency:string;url:string;
+ /** a Printful product: bought here, size by size, through our own checkout (7.12.2026) */
+ pf?:{sizes:{id:number;label:string;price:number}[]};/** ≈ whole euros at today's ECB rate (a guide; the checkout is in dollars) */eur?:number|null;/** printed inside the EU, the printer's country (code), and a parcel to the EU from (cents, the checkout's currency) */europe?:boolean;madeIn?:string|null;shipFrom?:number|null}
 /** below this share of the pixels a product needs, the print comes out blurred: the shop does not sell it, whatever the switch says */
 export const MIN_QUALITY=.2
 export const qualityOf=(p:ShopProduct)=>p.printify?.quality??(()=>{const m=/\((\d+)% of the print size\)/.exec(p.error||'');return m?Number(m[1])/100:1})()

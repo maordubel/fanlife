@@ -6,6 +6,7 @@ import {DesignControls,CutoutPreview,PrintSides,modeOf,type Stock} from './ShopD
 import {ShopSales} from './ShopSales'
 import {ShopManager} from './ShopManager'
 import {EbayDesk} from './EbayDesk'
+import {PrintfulDesk} from './PrintfulDesk'
 import {designKey,shelfOf,KINDS,MIN_QUALITY,qualityOf,type ArtRef,type ProductDesign,type Kind,type ShopDoc,type ShopProduct} from '@/lib/shop/types'
 
 /**
@@ -22,7 +23,7 @@ const thumb=(id:string)=>`https://drive.google.com/thumbnail?id=${id}&sz=w320`
 const BASIC=KINDS.filter(k=>k!=='more')
 const isWear=(p:ShopProduct)=>p.kind==='tee'||p.kind==='hoodie'||p.kind==='kids-tee'
 const CAT_L={wear:'Clothing',wall:'Wall art',gear:'Matchday gear',home:'Home & mugs',kids:'Kids',small:'Gifts & small things'} as const
-const TAB_L={overview:'Overview',create:'Create',products:'Products',sales:'Sales',ebay:'eBay',settings:'Settings'} as const
+const TAB_L={overview:'Overview',create:'Create',products:'Products',sales:'Sales',printful:'Printful',ebay:'eBay',settings:'Settings'} as const
 type CatItem={id:number;title:string;brand:string;image:string;group:string}
 
 export function ShopDesk({initial,subjects,pictures}:{initial:State;subjects:Subject[];pictures:DeskPicture[]}){
@@ -33,9 +34,9 @@ export function ShopDesk({initial,subjects,pictures}:{initial:State;subjects:Sub
  const [run,setRun]=useState<{done:number;total:number}|null>(null),stop=useRef(false)
  const [nSub,setNSub]=useState(subjects[0]?.id||'fanlife'),[nKinds,setNKinds]=useState<Kind[]>(['poster']),[nPic,setNPic]=useState<string>('own'),[nTitle,setNTitle]=useState(''),file=useRef<HTMLInputElement>(null)
  const [nDesign,setNDesign]=useState<ProductDesign>({}),[ownFile,setOwnFile]=useState<File|null>(null),[clean,setClean]=useState<string|null>(null)
- const [tab,setTab]=useState<'overview'|'create'|'products'|'sales'|'ebay'|'settings'>(initial.doc.products.length?'products':'create')
+ const [tab,setTab]=useState<'overview'|'create'|'products'|'sales'|'printful'|'ebay'|'settings'>(initial.doc.products.length?'products':'create')
  // eBay's sign-in comes back to ?tab=ebay: open that tab after hydration
- useEffect(()=>{if(new URLSearchParams(window.location.search).get('tab')==='ebay')setTab('ebay')},[])
+ useEffect(()=>{{const t=new URLSearchParams(window.location.search).get('tab');if(t==='ebay'||t==='printful')setTab(t)}},[])
  const [nStock,setNStock]=useState<Stock|null>(null)
  const uploadArt=async(f:File)=>{const data=await new Promise<string>((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result));r.onerror=()=>no(r.error);r.readAsDataURL(f)})
   return (await api.post<{art:ArtRef}>('shop',{action:'art',name:f.name,data},'Picture uploaded for this area.'))?.art??null}
@@ -87,7 +88,7 @@ export function ShopDesk({initial,subjects,pictures}:{initial:State;subjects:Sub
   <header className="desk-head"><p className="desk-kicker">Shop</p><h1 className="desk-h1">The print room</h1>
    <p className="desk-fine">Printed and shipped by Printify. {shown.length} shown in the shop · {live.length} on sale · {todo.length} waiting to be pressed.{personalN?` · ${personalN} supporters’ own prints (kept three days unless sold)`:""}</p>
    <p className="desk-actions"><a className="desk-btn ghost" href="/shop" target="_blank" rel="noreferrer">Open the shop ↗</a><a className="desk-btn ghost" href="https://printify.com/app/orders" target="_blank" rel="noreferrer">Orders in Printify ↗</a></p></header>
-  <nav className="shop-tabs" aria-label="Shop desk">{(['overview','create','products','sales','ebay','settings'] as const).map(t=><button key={t} type="button" className="desk-chip min-h-tap" aria-current={tab===t?'page':undefined} onClick={()=>setTab(t)}>{TAB_L[t]}{t==='products'?` · ${doc.products.length}`:''}{t==='sales'&&(s.sales??[]).some(x=>x.on)?' · on':''}{t==='overview'&&!(doc.health?.ok??true)?' •':''}</button>)}</nav>
+  <nav className="shop-tabs" aria-label="Shop desk">{(['overview','create','products','sales','printful','ebay','settings'] as const).map(t=><button key={t} type="button" className="desk-chip min-h-tap" aria-current={tab===t?'page':undefined} onClick={()=>setTab(t)}>{TAB_L[t]}{t==='products'?` · ${doc.products.length}`:''}{t==='sales'&&(s.sales??[]).some(x=>x.on)?' · on':''}{t==='overview'&&!(doc.health?.ok??true)?' •':''}</button>)}</nav>
   {api.error&&<p className="desk-state" role="alert" data-tone="bad">{api.error}</p>}
   {api.notice&&!run&&<p className="desk-state" role="status">{api.notice}</p>}
   {run&&<p className="desk-state shop-run" role="status"><b>Pressing {run.done} of {run.total}…</b> Keep this page open. <button className="desk-btn ghost" onClick={()=>{stop.current=true}}>Stop after this one</button></p>}
@@ -190,6 +191,7 @@ export function ShopDesk({initial,subjects,pictures}:{initial:State;subjects:Sub
    featured={s.promoters?.featured??[]} onFeature={(design,on)=>{void act('feature',{design,on},on?'On the fan favourites shelf.':'Taken off fan favourites.')}}
    printEditor={p=><PrintEdit key={p.id} p={p} margin={s.margin} busy={api.busy} connected={st.connected} act={act} stockOf={stockOf} pictures={picOptions(p.subject)} uploadArt={uploadArt}/>}/>}
   {tab==='sales'&&<ShopSales doc={doc} act={act} api={api} connected={st.connected} subjects={subjects} designs={allDesigns} onDoc={async()=>{const fresh=await api.get<State>('shop');if(fresh)setSt({doc:fresh.doc,connected:fresh.connected})}}/>}
+  {tab==='printful'&&<PrintfulDesk/>}
   {tab==='ebay'&&<EbayDesk/>}
   {tab==='settings'&&<>
   <section className="desk-card" aria-labelledby="shrelist"><h2 className="desk-h2" id="shrelist">Listings</h2>
