@@ -11,7 +11,7 @@ export type PProvider={id:number;title:string;location?:{country?:string|null;ci
 export type PShipping={handling_time?:{value:number;unit:string};profiles?:import('./europe').ShipProfile[]}
 export type PVariant={id:number;title:string;options:Record<string,string>;placeholders:{position:string;width:number;height:number}[]}
 export type PUpload={id:string;file_name:string;width:number;height:number;preview_url:string}
-export type PProduct={id:string;title:string;visible:boolean;is_locked:boolean;variants:{id:number;cost:number;price:number;is_enabled:boolean}[];images:{src:string;is_default:boolean;position?:string;variant_ids?:number[]}[];external?:{id?:string;handle?:string}}
+export type PProduct={id:string;title:string;visible:boolean;is_locked:boolean;variants:{id:number;cost:number;price:number;is_enabled:boolean;title?:string}[];images:{src:string;is_default:boolean;position?:string;variant_ids?:number[]}[];external?:{id?:string;handle?:string}}
 export type PrintArea={variant_ids:number[];placeholders:{position:string;images:{id:string;x:number;y:number;scale:number;angle:number}[]}[]}
 
 export function printify(token:string){
@@ -43,6 +43,10 @@ export function printify(token:string){
   publish:(shop:number,id:string)=>call<object>('Publishing the product',`/shops/${shop}/products/${id}/publish.json`,{method:'POST',body:{title:true,description:true,images:true,variants:true,tags:true,keyFeatures:true,shipping_template:true}}),
   unpublish:(shop:number,id:string)=>call<object>('Unpublishing the product',`/shops/${shop}/products/${id}/unpublish.json`,{method:'POST',body:{}}),
   orders:(shop:number,page=1)=>call<{current_page?:number;last_page?:number;data?:{id:string;status?:string;line_items?:{product_id:string;quantity?:number}[]}[]}>('Reading orders',`/shops/${shop}/orders.json?limit=50&page=${page}`),
+  /** an order made for a sale elsewhere (eBay): on hold until sent to production — the card on file pays then */
+  createOrder:(shop:number,body:unknown)=>call<{id:string}>('Creating the print order',`/shops/${shop}/orders.json`,{method:'POST',body}),
+  order:(shop:number,id:string)=>call<{id:string;status:string;shipments?:{carrier:string;number:string;url?:string}[]}>('Reading the print order',`/shops/${shop}/orders/${id}.json`),
+  toProduction:(shop:number,id:string)=>call<object>('Sending the order to print',`/shops/${shop}/orders/${id}/send_to_production.json`,{method:'POST',body:{}}),
   remove:(shop:number,id:string)=>call<object>('Deleting the product',`/shops/${shop}/products/${id}.json`,{method:'DELETE'}),
  }
 }
