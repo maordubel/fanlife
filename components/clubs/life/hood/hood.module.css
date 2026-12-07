@@ -1200,9 +1200,9 @@
 .lgSlot, .lgInfo, .lgCard, .lgStickerCard, .lgAlbumPage, .lgDreamOn, .lgHelpCol { box-shadow: inset 0 1px 0 color-mix(in srgb, var(--lg-flood) 30%, transparent), 0 16px 30px -18px color-mix(in srgb, var(--life-scene-black) 80%, transparent); }
 
 /* the talk: printed paper with an enamel name plate; the choices are torn slips with a letter */
-.lgTalkBox { background: linear-gradient(to bottom, var(--lg-paper), color-mix(in srgb, var(--lg-paper) 92%, var(--lg-ink))); color: var(--lg-ink); border: 0; border-radius: 6px 6px 16px 16px; padding: 24px 18px 14px; box-shadow: 0 2px 3px color-mix(in srgb, var(--life-scene-black) 30%, transparent), 0 24px 48px -16px color-mix(in srgb, var(--life-scene-black) 85%, transparent); -webkit-backdrop-filter: none; backdrop-filter: none; animation: lgTalkIn .42s cubic-bezier(.16, 1, .3, 1) both; }
-.lgTalkText { color: var(--lg-ink); font-size: 1.1875rem; }
-.lgPlate { inset-block-start: -16px; padding: 5px 16px 4px; border-radius: 4px; font-size: 1.0625rem; letter-spacing: .08em; box-shadow: 0 0 0 2px var(--lg-paper), 0 6px 14px -6px color-mix(in srgb, var(--life-scene-black) 70%, transparent); }
+.lgTalkBox { background: linear-gradient(to bottom, var(--lg-paper), color-mix(in srgb, var(--lg-paper) 92%, var(--lg-ink))); color: var(--lg-ink); border: 0; border-radius: 6px 6px 16px 16px; padding: 30px 18px 16px; box-shadow: 0 2px 3px color-mix(in srgb, var(--life-scene-black) 30%, transparent), 0 24px 48px -16px color-mix(in srgb, var(--life-scene-black) 85%, transparent); -webkit-backdrop-filter: none; backdrop-filter: none; animation: lgTalkIn .42s cubic-bezier(.16, 1, .3, 1) both; }
+.lgTalkText { color: var(--lg-ink); font-size: 1.25rem; line-height: 1.4; font-weight: 500; }
+.lgPlate { inset-block-start: -22px; padding: 7px 20px 5px; border-radius: 4px; font-size: 1.5rem; line-height: 1; letter-spacing: .08em; box-shadow: 0 0 0 2px var(--lg-paper), 0 6px 14px -6px color-mix(in srgb, var(--life-scene-black) 70%, transparent); }
 .lgTapHint { color: color-mix(in srgb, var(--lg-ink) 60%, transparent); }
 .lgLeave { inset-block-start: -24px; background: var(--lg-navy); color: var(--lg-cream); }
 .lgCaret { color: var(--lg-ink); }
@@ -1212,3 +1212,12 @@
 @media (hover: hover) and (pointer: fine) { .lgChoice:hover { background: var(--lg-ink); color: var(--lg-paper); transform: translateY(-2px); } .lgChoice:hover i { background: var(--lg-accent); color: var(--lg-on-accent); } }
 .lgChoice:active { transform: scale(1.02, .92); }
 @keyframes lgTalkIn { from { opacity: 0; transform: translateY(26px) rotate(.8deg); } }
+
+/* round 4, second pass — the bag: the figure big and lit under a floodlight, the things on a canvas bag */
+.lgBagPage .lgPortrait { min-block-size: min(52vh, 420px); background: radial-gradient(70% 60% at 50% 18%, color-mix(in srgb, var(--lg-flood) 34%, transparent), transparent 70%), radial-gradient(60% 14% at 50% 92%, color-mix(in srgb, var(--life-scene-black) 50%, transparent), transparent 70%), linear-gradient(to bottom, var(--lg-navy-3), var(--lg-navy)); border: 0; box-shadow: inset 0 1px 0 color-mix(in srgb, var(--lg-flood) 40%, transparent), 0 20px 40px -20px color-mix(in srgb, var(--life-scene-black) 90%, transparent); }
+.lgBagPage .lgPortrait svg { block-size: min(44vh, 360px); filter: drop-shadow(0 18px 24px color-mix(in srgb, var(--life-scene-black) 60%, transparent)); }
+.lgBagPage .lgSlots { padding: 12px; border-radius: 14px; background: repeating-linear-gradient(0deg, color-mix(in srgb, var(--life-scene-black) 7%, transparent) 0 2px, transparent 2px 4px), repeating-linear-gradient(90deg, color-mix(in srgb, var(--life-scene-black) 7%, transparent) 0 2px, transparent 2px 4px), color-mix(in srgb, var(--life-scene-trousers) 78%, var(--lg-navy)); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--life-scene-black) 18%, transparent), inset 0 0 0 5px color-mix(in srgb, var(--lg-cream) 10%, transparent); }
+.lgBagPage .lgSlot { background: color-mix(in srgb, var(--lg-paper) 92%, transparent); color: var(--lg-ink); border: 0; border-radius: 10px; box-shadow: 0 6px 12px -6px color-mix(in srgb, var(--life-scene-black) 60%, transparent); }
+.lgBagPage .lgSlot svg { inline-size: 34px; block-size: 34px; color: var(--lg-ink); }
+.lgBagPage .lgSlot[aria-pressed='true'] { box-shadow: 0 0 0 3px var(--lg-accent), 0 10px 18px -8px color-mix(in srgb, var(--life-scene-black) 70%, transparent); transform: translateY(-2px); }
+.lgBagPage .lgSlot[data-state='locked'] { background: color-mix(in srgb, var(--lg-paper) 40%, transparent); }

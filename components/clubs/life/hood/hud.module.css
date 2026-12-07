@@ -80,7 +80,7 @@
 .top > * { pointer-events: auto; }
 .hud[data-hidden='true'] .top { transform: translateY(-24px); opacity: 0; }
 
-.mast { display: grid; gap: 0; padding: 6px var(--s-3) 0 calc(var(--s-3) + 6px); overflow: hidden; min-inline-size: 0; }
+.mast { display: grid; gap: 0; padding: 2px var(--s-3) 0 calc(var(--s-3) + 6px); overflow: hidden; min-inline-size: 0; }
 /* the scarf: the club's livery knitted down the masthead's edge */
 .mast::before {
   content: ''; position: absolute; inset-block: 0; inset-inline-start: 0; inline-size: 6px;
@@ -88,9 +88,7 @@
     repeating-linear-gradient(45deg, color-mix(in srgb, var(--life-scene-black) 18%, transparent) 0 1.5px, transparent 1.5px 4px),
     repeating-linear-gradient(to bottom, var(--livery-a) 0 14px, var(--livery-b) 14px 20px);
 }
-.mastTop { position: relative; display: flex; align-items: center; gap: var(--s-2); min-inline-size: 0; min-block-size: 30px; font-size: var(--t-2xs); letter-spacing: .07em; text-transform: uppercase; color: var(--ink-dim); white-space: nowrap; }
-.mastTop > b { font-family: var(--lg-head); font-weight: 400; font-size: var(--t-md); letter-spacing: .04em; color: var(--ink); font-variant-numeric: tabular-nums; padding: 1px 6px 0; border-radius: 4px; background: color-mix(in srgb, var(--lg-cream) 12%, transparent); }
-.kick { overflow: hidden; text-overflow: ellipsis; min-inline-size: 0; flex: 1; }
+.kick { overflow: hidden; text-overflow: ellipsis; min-inline-size: 0; flex: 1; font-size: var(--t-2xs); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-dim); }
 .hello { display: none; }
 /* the pause: a small glass disc under the map badge (its hit area 48px) */
 .pause { position: relative; flex: none; inline-size: 48px; block-size: 48px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; color: var(--ink); background: var(--glass); box-shadow: inset 0 1px 0 var(--edge), inset 0 0 0 1px color-mix(in srgb, var(--lg-cream) 12%, transparent), 0 8px 16px -8px color-mix(in srgb, var(--life-scene-black) 80%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); cursor: pointer; transition: transform var(--m-fast) var(--e-out), background-color var(--m-base); }
@@ -98,7 +96,8 @@
 .pause svg { inline-size: 15px; block-size: 15px; }
 .pause > kbd { display: none; }
 
-.jobRow { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: var(--s-2); padding-block: 2px 6px; }
+.jobRow { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--s-2); padding-block: 6px 6px; min-block-size: 52px; }
+.clock { align-self: center; font-family: var(--lg-head); font-weight: 400; font-size: var(--t-md); letter-spacing: .03em; color: var(--lg-on-accent); background: var(--lg-accent); padding: 3px 7px 2px; border-radius: 5px; font-variant-numeric: tabular-nums; text-shadow: none; box-shadow: 0 0 14px color-mix(in srgb, var(--lg-accent) 40%, transparent); }
 .job { display: grid; text-align: start; padding: 0; margin: 0; border: 0; background: none; color: inherit; min-block-size: 48px; align-content: center; border-radius: 8px; transition: transform var(--m-fast) var(--e-out); cursor: pointer; }
 div.job { cursor: default; }
 button.job:active { transform: scale(.98); }
@@ -120,7 +119,8 @@ button.job:active { transform: scale(.98); }
 .heart > i > u, .breath > i > u { position: absolute; inset-block: 0; inset-inline-start: 0; inline-size: calc(var(--v, 0) * 100%); border-radius: inherit; background: var(--lg-accent); transition: inline-size var(--m-base) linear, background-color var(--m-base); }
 .heart b { font-weight: 700; }
 .thing { position: relative; display: inline-flex; align-items: center; gap: 5px; min-block-size: 26px; padding: 0; border: 0; background: none; font-size: var(--t-sm); color: var(--ink); font-variant-numeric: tabular-nums; }
-.thing svg { inline-size: 15px; block-size: 15px; flex: none; color: var(--ink-dim); }
+.thing svg { inline-size: 17px; block-size: 17px; flex: none; color: var(--ink-dim); }
+.thing[data-heart] svg { color: var(--lg-accent); }
 .thing b { font-weight: 700; }
 .thing small { font-size: var(--t-xs); color: var(--ink-dim); }
 /* a thing that opens something is a real target: 48px with its hit area, 26px to the eye */
@@ -290,9 +290,9 @@ button.thing:active, .iconBtn:active, .pause:active { transform: scale(.9); }
   .side { grid-column: 3; }
   .mast { padding: var(--s-2) var(--s-4) 0 calc(var(--s-4) + 8px); }
   .mast::before { inline-size: 8px; }
-  .mastTop { font-size: var(--t-xs); }
-  .mastTop > b { font-size: var(--t-lg); }
-  .hello { display: inline; text-transform: none; letter-spacing: .02em; font-size: var(--t-sm); color: var(--ink-dim); }
+  .hello { display: inline; font-size: var(--t-sm); color: var(--ink-dim); }
+  .clock { font-size: var(--t-lg); }
+  .kick { font-size: var(--t-xs); flex: 0 1 auto; }
   .pause { inline-size: 48px; block-size: 48px; }
   .pause::after { inset: 0; }
   .pause > kbd { display: grid; position: absolute; inset-block-end: -4px; inset-inline-end: -4px; min-inline-size: 18px; block-size: 16px; padding-inline: 3px; place-items: center; border-radius: 4px; background: var(--lg-cream); color: var(--lg-navy); font-family: var(--lg-head); font-size: .5625rem; letter-spacing: 0; }

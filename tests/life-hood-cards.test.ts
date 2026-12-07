@@ -106,9 +106,10 @@ const R4 = (f: string) => { const s = readFileSync(f, 'utf8'); const i = s.index
 const CSS = {
   'card.module.css': strip(readFileSync('components/clubs/life/hood/card/card.module.css', 'utf8')),
   'hud.module.css': strip(readFileSync('components/clubs/life/hood/hud.module.css', 'utf8')),
+  'screens.module.css': strip(readFileSync('components/clubs/life/hood/screens.module.css', 'utf8')),
   'hood.module.css (round 4 layer)': strip(R4('components/clubs/life/hood/hood.module.css')),
 }
-const CARDS = ['card/Card.tsx', 'MissedCard.tsx', 'NoteCard.tsx', 'CaptionCard.tsx', 'ShirtEyeCard.tsx', 'GestureCard.tsx', 'TableCard.tsx', 'CloudCard.tsx', 'Indicators.tsx', 'Hud.tsx', 'Screens.tsx']
+const CARDS = ['AlbumScreen.tsx', 'Cupboard.tsx', 'NotebookScreen.tsx', 'card/Card.tsx', 'MissedCard.tsx', 'NoteCard.tsx', 'CaptionCard.tsx', 'ShirtEyeCard.tsx', 'GestureCard.tsx', 'TableCard.tsx', 'CloudCard.tsx', 'Indicators.tsx', 'Hud.tsx', 'Screens.tsx']
 
 describe('LIFE · round 4 guards', () => {
   it('the round 4 layer exists and every style in it is a token: no hex, no rgb/hsl', () => {

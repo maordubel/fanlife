@@ -17,4 +17,6 @@ export const HUD_WORDS: Record<string, string> = {
   'hud.set.text': 'Text size', 'hud.set.text.s': 'S', 'hud.set.text.m': 'M', 'hud.set.text.l': 'L',
   'hud.set.glass': 'HUD glass', 'hud.set.glass.clear': 'Clear', 'hud.set.glass.balanced': 'Balanced', 'hud.set.glass.solid': 'Solid',
   'hud.set.note': 'The glass always stays dark enough to read over the brightest street.',
+  // the card stand only (app/qa/life-cards): a moment's line for each kind of MISSED IT
+  'hood.miss.qa.line': 'They walked out to the roar while you were still on the stairs.', 'hood.miss.qa.soft': 'Dad waited at the corner, then went on alone.',
 }

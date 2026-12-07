@@ -10,7 +10,7 @@
  * through `paintActions`, so nothing here re-renders while he plays. States and their rules: lib/life/hood/hud.ts.
  */
 import {useEffect, useRef} from 'react'
-import type {CSSProperties, KeyboardEvent as RKE, MouseEvent as RME, MutableRefObject, PointerEvent as RPE} from 'react'
+import type {KeyboardEvent as RKE, MouseEvent as RME, MutableRefObject, PointerEvent as RPE} from 'react'
 import {Icon, type IconName} from './Icons'
 import type {FeelHud} from '@/lib/life/hood/story/feel/session'
 import {actionView, BREATH_LOW, becameReady, DESK_ACTIONS, haptic, HOTKEYS, PHONE_ACTIONS, pressOutcome, ringDeg, type ActionId, type ActionInput, type ActionState, type HudHand} from '@/lib/life/hood/hud'
@@ -122,13 +122,9 @@ export function Hud(p: HudProps) {
       <div ref={top} className={ui.top}>
         <div className={ui.glass + ' ' + ui.mast} aria-live="polite" data-life="hood-job">
           <i className={ui.grain} aria-hidden="true" />
-          <p className={ui.mastTop}>
-            <b ref={refs.clock} aria-label={w('hood.hud.time')}>17:40</b>
-            <span className={ui.kick}>{p.kicker}</span>
-            {p.opening && <Spin w={w} size="sm" />}
-            {p.hello && <span className={ui.hello}>{p.hello}</span>}
-          </p>
+          {/* line 1: the clock tag and the job, big, with its way */}
           <div className={ui.jobRow}>
+            <b className={ui.clock} ref={refs.clock} aria-label={w('hood.hud.time')}>17:40</b>
             {p.onNotebook
               ? <button type="button" className={ui.job + ' min-h-tap'} data-free={p.free} onClick={p.onNotebook} aria-label={w('hood.note.open')} data-life="hood-notebook-door"><b key={p.objective}>{p.objective}</b></button>
               : <div className={ui.job} data-free={p.free}><b key={p.objective}>{p.objective}</b></div>}
@@ -143,9 +139,12 @@ export function Hud(p: HudProps) {
               {p.feel!.find && <span>{w(`feel.find.${p.feel!.find}`)}</span>}
             </div>
           )}
-          {/* the ticket stub: what he has, read at a glance (a perforation above it) */}
+          {/* line 2, the ticket stub: the chapter, then what he carries as icons with counts */}
           <div className={ui.stub} data-life="hood-ticket">
-            {typeof p.heart === 'number' && <span className={ui.heart} aria-label={w('feel.heart.label')} title={w('feel.heart.label')}><Icon n="heart" /><i aria-hidden="true"><u style={{'--v': Math.max(0.04, p.heart / 100)} as CSSProperties} /></i><b>{p.heart}</b></span>}
+            <span className={ui.kick}>{p.kicker}</span>
+            {p.opening && <Spin w={w} size="sm" />}
+            {p.hello && <span className={ui.hello}>{p.hello}</span>}
+            {typeof p.heart === 'number' && <span className={ui.thing} data-heart="true" aria-label={w('feel.heart.label')} title={w('feel.heart.label')}><Icon n="heart" /><b>{p.heart}</b></span>}
             {p.album && p.onAlbum && <button type="button" className={ui.thing + ' min-h-tap'} data-whole={p.album.whole} aria-label={w('hood.album.chip', {season: p.album.season, n: String(p.album.n), all: String(p.album.all)})} onClick={p.onAlbum} data-life="hood-album-chip"><Icon n="album" /><b>{p.album.n}</b><small>/{p.album.all}</small></button>}
             <span className={ui.thing} aria-label={w('hood.hud.cash')}><Icon n="coin" /><b>{p.cash}</b></span>
             {typeof p.people === 'number' && p.people > 0 && <span className={ui.thing} aria-label={w('hud.people.label', {n: String(p.people)})} title={w('hud.people.label', {n: String(p.people)})}><Icon n="people" /><b>{p.people}</b></span>}

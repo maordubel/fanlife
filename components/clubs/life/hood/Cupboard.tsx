@@ -6,6 +6,10 @@ import type {KioskWindow, WardrobeView} from '@/lib/life/hood/wardrobe'
 import {Icon} from './Icons'
 import css from './hood.module.css'
 import {useHoldLane} from './card/bus'
+import sc from './screens.module.css'
+
+/** a wire hanger, drawn: every shirt hangs on one, an empty one waits for the next */
+const Hanger = () => <svg className={sc.hanger} viewBox="0 0 60 30" aria-hidden="true"><path d="M30 9a4.5 4.5 0 1 1 4.5-4.5M30 9v4L4 27h52L30 13" /></svg>
 
 type W = (k: string, extra?: Record<string, string>) => string
 
@@ -36,13 +40,15 @@ export function Cupboard({w, c, crest, art, links, onBuy, onFilm, onClose, onTab
           </section>
         )}
         {ward && (
-          <section className={css.lgWard} aria-label={w('hood.ward.title')} data-life="hood-wardrobe">
+          <section className={css.lgWard + ' ' + sc.cupboard} aria-label={w('hood.ward.title')} data-life="hood-wardrobe">
+            <i className={sc.doorL} aria-hidden="true" /><i className={sc.doorR} aria-hidden="true" />
             <h2>{w('hood.ward.title')}<small>{ward.lived > 0 ? w('hood.ward.count', {n: String(ward.mine), all: String(ward.lived)}) : ''}</small><a className="min-h-tap" href={links.kits}>{w('hood.ward.kits')}<Icon n="chevron" /></a></h2>
-            {ward.owned.length === 0 && <p className={css.lgCupNone}>{w('hood.cup.rail.none')}</p>}
-            <ul className={css.lgWardGrid}>
+            <i className={sc.bar} aria-hidden="true" />
+            <ul className={css.lgWardGrid + ' ' + sc.rail}>
+              {ward.owned.length === 0 && [0, 1, 2].map(n => <li key={`h${n}`} className={sc.ghost} aria-hidden="true"><Hanger /></li>)}
               {ward.owned.map(o => (
                 <li key={o.year} data-worn={o.worn ? 'true' : undefined} data-lucky={o.lucky ? 'true' : undefined} data-boxed={o.retired ? 'true' : undefined}>
-                  <img src={o.src} alt="" loading="lazy" decoding="async" />
+                  <Hanger /><img src={o.src} alt="" loading="lazy" decoding="async" />
                   <b>{o.season}</b><small>{w(`hood.ward.how.${o.how}`)}</small>
                   {o.record.won + o.record.drew + o.record.lost > 0 && <small>{w('hood.ward.record', {won: String(o.record.won), drew: String(o.record.drew), lost: String(o.record.lost)})}</small>}
                   {o.retired ? <><em>{w('hood.ward.boxed')}</em><button type="button" className={css.lgWardBtn + ' min-h-tap'} onClick={() => onAgain?.(o.year)}>{w('hood.ward.again')}</button></> : <>
@@ -53,16 +59,17 @@ export function Cupboard({w, c, crest, art, links, onBuy, onFilm, onClose, onTab
                 </li>
               ))}
               {ward.missing.map(k => { const inWindow = kiosk?.kit.year === k.year
-                return <li key={`m${k.year}`} data-missing={inWindow ? undefined : 'true'} data-window={inWindow ? 'true' : undefined}><img src={k.src} alt="" loading="lazy" decoding="async" /><b>{k.season}</b><small>{w(inWindow ? 'hood.ward.window' : 'hood.ward.missing')}</small>
+                return <li key={`m${k.year}`} data-missing={inWindow ? undefined : 'true'} data-window={inWindow ? 'true' : undefined}><Hanger /><img src={k.src} alt="" loading="lazy" decoding="async" /><b>{k.season}</b><small>{w(inWindow ? 'hood.ward.window' : 'hood.ward.missing')}</small>
                   {inWindow && kiosk && <button type="button" className={css.lgWardBtn + ' min-h-tap'} disabled={!kiosk.can} onClick={() => onBuy(k.year)}>{kiosk.can ? w('hood.ward.buy', {n: String(kiosk.price)}) : w('hood.ward.window.short', {n: String(kiosk.price - c.money)})}</button>}</li> })}
             </ul>
+            {ward.owned.length === 0 && <p className={sc.invite}>{w('hood.cup.rail.none')}</p>}
             {kiosk && !kiosk.can && <p className={css.lgCupHint}>{w('hood.cup.slip.hint')}</p>}
           </section>
         )}
         <div className={css.lgCupSide}>
-          <section aria-label={w('hood.cup.shelf')}>
+          <section aria-label={w('hood.cup.shelf')} className={sc.shelf} data-empty={things.length === 0}>
             <h2>{w('hood.cup.shelf')}</h2>
-            {things.length === 0 ? <p className={css.lgCupNone}>{w('hood.cup.shelf.none')}</p> : (
+            {things.length === 0 ? <div className={sc.shelfEmpty}><span aria-hidden="true"><Icon n="scarf" /></span><span aria-hidden="true"><Icon n="ticket" /></span><span aria-hidden="true"><Icon n="pass" /></span><p className={sc.invite}>{w('hood.cup.shelf.none')}</p></div> : (
               <ul className={css.lgCupShelf}>
                 {things.map(k => (
                   <li key={k.id}>
