@@ -13,6 +13,7 @@
 import type {ActId} from '../story/script/types'
 import {extraDef, isExtra, type ExtraState} from './registry'
 import './chapters2'
+import './paths'
 
 export type ActCue = 'static' | 'tune' | 'kick' | 'bounce' | 'clap' | 'tick' | 'coins' | 'page' | 'sticker' | 'reveal' | 'objective' | 'keep' | 'door' | 'bus' | 'crowd-roar' | 'whistle' | 'gauge-down'
 export type Pt = {x: number; y: number}
