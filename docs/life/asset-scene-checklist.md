@@ -11,30 +11,30 @@ Generated 6.12.2026 from the owner's full production screenplay and the master c
 
 | Scene | Title | Place | People | Props | Era | Mini-game | Music | SFX | Status |
 |---|---|---|---|---|---|---|---|---|---|
-| M01 | (`S2` · Morning) · "Frequency Wars" — The Radio & The Brass Antenna | kitchen | Pogi, Kobi, Rachel | radio, antenna, ball, whistle, table | — | radio-dial | fast | crowd, whistle, radio, door | partial (tune skill, playGlass) |
-| M02 | (`S2` · Yard) · "Left Foot on Concrete" — Street Pickup & The Wall | hall | Pogi, Ofir, Amit, Efi | chalk, ball, thread, boots | — | spray-wall | fast | chant, rain, door, phone | to build |
-| M03 | (`S3A` / `S3C` / `F03`) · "Rafi’s Bank & The Giant Sleeves" | street | Pogi, Kobi, Rachel, Rafi | sticker, shirt, coin, bag, box | — | kit-detective | fast | phone, paper, traffic | to build |
-| M04 | (`S3B` / `F06` / `F08`) · "The Last Square & Tile Flick" | kiosk | Pogi, Amit, Rafi | chalk, album, sticker, ball, tile | — | sticker-triangle | fast | chant, phone, paper, traffic | to build |
-| M05 | (`F01`) · "Where Do You Hide Gold?" — The Bedside Drawer | — | Pogi, Kobi, Rachel | ticket, drawer, envelope | — | ticket-desk | slow | rain, phone, tram/train | to build |
-| M06 | (`F02`) · "Double Knot Before Kickoff" — The Scarf Rush | street | Pogi, Ofir | scarf, photo | — | lost-scarf | fast | crowd, chant, door, phone | partial (first-noise) |
-| M07 | (`F05`) · "Breakfast Chalk & Memory Wars" — Drawing the Goal | kitchen | Pogi, Kobi, Rachel, Aliza | chalk, album, table | — | who-was-there | slow | chant, phone, kettle | to build |
-| M08 | (`F07`) · "Trials at the Dust Pitch" — Recreating the Winger’s Run | gate | Pogi, Amit | chalk, ball, cutting, whistle, boots, watch | — | terrace-echo | slow | crowd, whistle, chant, rain | to build |
-| M09 | (`F09`) · "Wind on the Concrete Terrace" — The Display & Amit’s Debut | pitch | Pogi, Ofir, Amit | banner, bench | — | first-touch | fast | crowd, chant, rain, tram/train | to build |
-| M10 | (`F10` / `F11`) · "Rival Crest on the Platform & The Midnight Cab" | kiosk | Pogi | radio, paint, coin, bag, watch | — | four-journeys | fast | crowd, radio, chant, door | to build |
-| M11 | (`F12`) · "Wall of Shame or Wall of Honor" — The Portrait After Defeat | bedroom | Pogi, Kobi, Ofir | tape, badge | — | one-exposure | slow | crowd, chant, door, paper | to build |
-| M12 | (`F13`) · "First Paycheck Hustle" — Shift with Yaron | taxi | Pogi, Yaron | ticket, shirt, table, envelope, money | — | kit-detective | slow | chant, traffic | to build |
-| M13 | (`F14`) · "One Chair Too Many" — Making Room at Home | bedroom | Pogi | shirt, suitcase, watch, chair, box | 1994 | kit-detective | slow | crowd, chant, door | to build |
-| M14 | (`F15`) · "Two Jobs, One Whistle" — Stand Leader vs. Lower-League Bench | terrace | Pogi | scarf, flag, ball, megaphone, whistle, bench | — | penalty-wall | fast | crowd, whistle, chant, rain | to build |
-| M15 | (`F16`) · "Enemy Territory Espresso" — Cups Across the Table | bar | Pogi, Kobi | cup, table | — | who-was-there | slow | crowd, phone, kettle, footsteps | to build |
-| M16 | (`F17`) · "Twenty Seconds Live" — Touchline Mic Drop | stand | Pogi, Amit | ticket, shirt, mic, microphone, cassette | — | print-room | slow | crowd, chant, phone, traffic | to build |
-| M17 | (`F18`) · "Two Circles on the Kitchen Calendar" — The Phone Call | kitchen | Pogi, Melanie, Tamar | phone, calendar, key, chair | — | spray-wall | slow | crowd, chant, door, phone | to build |
-| M18 | (`F19` & `F20`) · "Loupe & Stitch" — The Archive Detective | terrace | Soko, Shani | scarf, photo, shirt, loupe, table | — | programme-hunt | fast | crowd, door, paper, traffic | to build |
-| M19 | (`F21` & `F22`) · "Ghost Hall & Dawn Brooms" — Second Home & Cleanup | hall | Pogi, Efi | ticket, paint, phone, key, broom, bag | — | who-was-there | slow | chant, door, phone, traffic | to build |
-| M20 | (`F23` & `F24`) · "Barry’s Step & Batya’s Kitchen Door" | kitchen | Pogi, Batya, Barry | photo, shirt, bag, sandwich, bench | — | four-sightlines | fast | crowd, chant, door, footsteps | to build |
-| M21 | (`F25` & `F26`) · "Covering Alex’s Shift & Keren’s Encore" | shop | Pogi, Keren, Alex, Yonatan | ticket, key, cup, chair | — | late-shift | fast | chant, phone | to build |
-| M22 | (`F27`) · "Walking Dad’s Pace" — The Missed Last Bus | stadium | Pogi, Kobi | phone, ball, watch, bench, wallet | — | four-journeys | fast | chant, bus, phone, footsteps | to build |
-| M23 | (`F28` & `F29`) · "Eye-Level Sightline & Two Generations at the Table" | pitch | Pogi, Amit | scarf, album, shirt, boots, table | — | one-exposure | fast | crowd, rain, phone, paper | to build |
-| M24 | (`F30` – `F32`) · "Two Tickets to Europe & The Last Away Day" | pitch | Pogi, Kobi | ticket, radio, album, passport, whistle | — | ticket-desk | fast | crowd, whistle, radio, chant | to build |
+| M01 | (`S2` · Morning) · "Frequency Wars" — The Radio & The Brass Antenna | kitchen | Pogi, Kobi, Rachel | radio, antenna, ball, whistle, table | — | radio-dial | fast | crowd, whistle, radio, door | built (m01-frequency + act radio-dial) |
+| M02 | (`S2` · Yard) · "Left Foot on Concrete" — Street Pickup & The Wall | hall | Pogi, Ofir, Amit, Efi | chalk, ball, thread, boots | — | first-touch | fast | chant, rain, door, phone | built (m02-left-foot + act first-touch) |
+| M03 | (`S3A` / `S3C` / `F03`) · "Rafi’s Bank & The Giant Sleeves" | street | Pogi, Kobi, Rachel, Rafi | sticker, shirt, coin, bag, box | — | kit-detective | fast | phone, paper, traffic | built (m03-rafis-bank + act kit-detective/coins) |
+| M04 | (`S3B` / `F06` / `F08`) · "The Last Square & Tile Flick" | kiosk | Pogi, Amit, Rafi | chalk, album, sticker, ball, tile | — | sticker-triangle · tile-flick | fast | chant, phone, paper, traffic | built (m04-last-square + act sticker-triangle, tile-flick) |
+| M05 | (`F01`) · "Where Do You Hide Gold?" — The Bedside Drawer | — | Pogi, Kobi, Rachel | ticket, drawer, envelope | — | ticket-desk | slow | rain, phone, tram/train | built (m05-gold + act ticket-desk) |
+| M06 | (`F02`) · "Double Knot Before Kickoff" — The Scarf Rush | street | Pogi, Ofir | scarf, photo | — | lost-scarf | fast | crowd, chant, door, phone | built (m06-double-knot + act lost-scarf) |
+| M07 | (`F05`) · "Breakfast Chalk & Memory Wars" — Drawing the Goal | kitchen | Pogi, Kobi, Rachel, Aliza | chalk, album, table | — | who-was-there | slow | chant, phone, kettle | built (m07-chalk + act who-was-there) |
+| M08 | (`F07`) · "Trials at the Dust Pitch" — Recreating the Winger’s Run | gate | Pogi, Amit | chalk, ball, cutting, whistle, boots, watch | — | first-touch · terrace-echo | slow | crowd, whistle, chant, rain | built (m08-dust-pitch + act first-touch, terrace-echo) |
+| M09 | (`F09`) · "Wind on the Concrete Terrace" — The Display & Amit’s Debut | pitch | Pogi, Ofir, Amit | banner, bench | — | banner-crew | fast | crowd, chant, rain, tram/train | built (m09-wind + act banner-crew) |
+| M10 | (`F10` / `F11`) · "Rival Crest on the Platform & The Midnight Cab" | kiosk | Pogi | radio, paint, coin, bag, watch | — | four-journeys | fast | crowd, radio, chant, door | built (m10-rival-bus + act four-journeys) |
+| M11 | (`F12`) · "Wall of Shame or Wall of Honor" — The Portrait After Defeat | bedroom | Pogi, Kobi, Ofir | tape, badge | — | one-exposure | slow | crowd, chant, door, paper | built (m11-wall + act one-exposure) |
+| M12 | (`F13`) · "First Paycheck Hustle" — Shift with Yaron | taxi | Pogi, Yaron | ticket, shirt, table, envelope, money | — | kit-detective | slow | chant, traffic | built (m12-paycheck + act kit-detective/wages) |
+| M13 | (`F14`) · "One Chair Too Many" — Making Room at Home | bedroom | Pogi | shirt, suitcase, watch, chair, box | 1994 | kit-detective | slow | crowd, chant, door | built (m13-one-chair + act kit-detective/shirts) |
+| M14 | (`F15`) · "Two Jobs, One Whistle" — Stand Leader vs. Lower-League Bench | terrace | Pogi | scarf, flag, ball, megaphone, whistle, bench | — | terrace-echo · penalty-wall | fast | crowd, whistle, chant, rain | built (m14-two-jobs + act terrace-echo, penalty-wall) |
+| M15 | (`F16`) · "Enemy Territory Espresso" — Cups Across the Table | bar | Pogi, Kobi | cup, table | — | who-was-there | slow | crowd, phone, kettle, footsteps | built (m15-espresso + act who-was-there) |
+| M16 | (`F17`) · "Twenty Seconds Live" — Touchline Mic Drop | stand | Pogi, Amit | ticket, shirt, mic, microphone, cassette | — | print-room | slow | crowd, chant, phone, traffic | built (m16-twenty-seconds + act print-room) |
+| M17 | (`F18`) · "Two Circles on the Kitchen Calendar" — The Phone Call | kitchen | Pogi, Melanie, Tamar | phone, calendar, key, chair | — | phone-call | slow | crowd, chant, door, phone | built (m17-two-circles + act phone-call) |
+| M18 | (`F19` & `F20`) · "Loupe & Stitch" — The Archive Detective | terrace | Soko, Shani | scarf, photo, shirt, loupe, table | — | programme-hunt | fast | crowd, door, paper, traffic | built (m18-loupe + act programme-hunt) |
+| M19 | (`F21` & `F22`) · "Ghost Hall & Dawn Brooms" — Second Home & Cleanup | hall | Pogi, Efi | ticket, paint, phone, key, broom, bag | — | who-was-there · kit-detective | slow | chant, door, phone, traffic | built (m19-ghost-hall + act who-was-there, kit-detective/tasks) |
+| M20 | (`F23` & `F24`) · "Barry’s Step & Batya’s Kitchen Door" | kitchen | Pogi, Batya, Barry | photo, shirt, bag, sandwich, bench | — | four-sightlines | fast | crowd, chant, door, footsteps | built (m20-barrys-step + act four-sightlines) |
+| M21 | (`F25` & `F26`) · "Covering Alex’s Shift & Keren’s Encore" | shop | Pogi, Keren, Alex, Yonatan | ticket, key, cup, chair | — | late-shift | fast | chant, phone | built (m21-alexs-shift + act late-shift) |
+| M22 | (`F27`) · "Walking Dad’s Pace" — The Missed Last Bus | stadium | Pogi, Kobi | phone, ball, watch, bench, wallet | — | four-journeys | fast | chant, bus, phone, footsteps | built (m22-dads-pace + act four-journeys) |
+| M23 | (`F28` & `F29`) · "Eye-Level Sightline & Two Generations at the Table" | pitch | Pogi, Amit | scarf, album, shirt, boots, table | — | one-exposure | fast | crowd, rain, phone, paper | built (m23-eye-level + act one-exposure) |
+| M24 | (`F30` – `F32`) · "Two Tickets to Europe & The Last Away Day" | pitch | Pogi, Kobi | ticket, radio, album, passport, whistle | — | ticket-desk | fast | crowd, whistle, radio, chant | built (m24-two-tickets + act ticket-desk) |
 
 ## Active shooting script · new, local and route-exclusive scenes
 

@@ -26,6 +26,7 @@ import {remembered} from './remember'
 import {heistAhead, heistBeat, heistOf, isMonday, NEEDS, tableOpenFor, tableWho, streetAfter, tableFlag, wordFlag} from './heist'
 import type {Mission, Offer, StoryEvent, StoryState} from './types'
 import {trackOfMission, withTrack} from './tracks'
+import {cardOf} from './script/cards'
 
 export const planKey = (mission: string, approach: string): string => `${mission}/${approach}`
 
@@ -366,7 +367,7 @@ export function startAt(club: string | null | undefined, missionId?: string | nu
 export function fastForward(state: StoryState, missionId: string, cap = 200): StoryState {
   let s = state
   // a big night's prep or Monday: the word is heard and the table sat at as soon as its night is ahead
-  const night = missionById(missionId)?.prep ?? null, track = trackOfMission(missionId), shared = !!missionById(missionId)?.shared
+  const night = missionById(missionId)?.prep ?? null, track = trackOfMission(missionId), shared = !!missionById(missionId)?.shared || !!cardOf(missionId)
   for (let i = 0; i < cap && !nextMissions(s).some(o => o.mission.id === missionId) && !isFinished(s); i++) {
     if (night && heistAhead(s, ahead(s))?.night === night && !s.flags[tableFlag(night)]) { s = {...s, flags: {...s.flags, [wordFlag(night)]: true, [tableFlag(night)]: true}}; continue }
     const offers = nextMissions(s), main = offers.find(o => o.why === 'main')

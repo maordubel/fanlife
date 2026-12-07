@@ -13,7 +13,8 @@ export type Ink = {bg: string; b2: string; b3: string; cream: string; dim: strin
 
 export type ActDef<S extends ExtraState = ExtraState> = {
   id: string
-  start(o: {seed: number; mode?: string}): S
+  /** `v`: a card act's variant (`card-ids.ts`), from the mission that opens it */
+  start(o: {seed: number; mode?: string; v?: string}): S
   step(s: S, dt: number): ActCue[]
   input(s: S, i: ActInput): ActCue[]
   tap(s: S, at: Pt): ActCue[]

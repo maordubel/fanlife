@@ -14,8 +14,10 @@ import type {ActId} from '../story/script/types'
 import {extraDef, isExtra, type ExtraState} from './registry'
 import './chapters2'
 import './paths'
+import './cards'
+import type {CardCue} from './cards'
 
-export type ActCue = 'static' | 'tune' | 'kick' | 'bounce' | 'clap' | 'tick' | 'coins' | 'page' | 'sticker' | 'reveal' | 'objective' | 'keep' | 'door' | 'bus' | 'crowd-roar' | 'whistle' | 'gauge-down'
+export type ActCue = 'static' | 'tune' | 'kick' | 'bounce' | 'clap' | 'tick' | 'coins' | 'page' | 'sticker' | 'reveal' | 'objective' | 'keep' | 'door' | 'bus' | 'crowd-roar' | 'whistle' | 'gauge-down' | CardCue
 export type Pt = {x: number; y: number}
 export type ActInput = {k: 'down' | 'move' | 'up'; p: Pt; t: number}
 export type ActGrade = 'clean' | 'part'
@@ -296,7 +298,7 @@ const boardResult = (s: Board): ActResult => ({grade: s.picked === lastLeft(s) &
 
 /* ─────────── the one interface the card and the host use ─────────── */
 export type ActState = Radio | Kick | Drawer | Coins | Packet | Echo | Board | ExtraState
-export function newAct(id: ActId, o: {seed: number; mode?: 'pass' | 'shoot'}): ActState {
+export function newAct(id: ActId, o: {seed: number; mode?: 'pass' | 'shoot'; v?: string}): ActState {
   const x = extraDef(id); if (x) return x.start(o)
   switch (id) {
     case 'radio-dial': return radio(o.seed)

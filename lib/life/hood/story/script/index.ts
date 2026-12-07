@@ -8,6 +8,7 @@ import type {Challenge} from '../challenge/table'
 import {CHAPTERS} from './chapters'
 import {BIO_MISSIONS, BIO_ACTS} from './bio'
 import {CHAPTERS_LATE} from './chapters-late'
+import {CARDS, CARD_MISSIONS, cardActAfterSay} from './cards'
 import type {ActId, Chapter} from './types'
 import {PATH_MISSIONS, pathActAfterSay} from './paths'
 import {LOCAL_MISSIONS, LOCAL_CHALLENGES, localCloseWho} from './clubs'
@@ -18,6 +19,7 @@ export {LOCALS, LOCAL_MISSIONS, localsOf, localOf, localAge, localBorn, bornAfte
 export {SEASON_ONE, episodeCue} from './season'
 export {BIOS, BIO_MISSIONS, biosOf, leaningsOf, opensOf, bioFlag, leanFlag, bioMissionId, type BioId} from './bio'
 export * from './types'
+export {CARDS, CARD_MISSIONS, CARD_AFTER, cardOf, cardMission, actVariant, type Card} from './cards'
 export {PATHS, PATH_SCENES, PATH_MISSIONS, pathByCode, pathOpen, pathProgress, pathRank, pathsOf, coveringToday, type PathDef, type PathScene, type PathRank} from './paths'
 
 const stageAt = (age: number): StageId => (STAGES.find(x => age >= x.ages[0] && age <= x.ages[1]) ?? STAGES[STAGES.length - 1]!).id
@@ -34,12 +36,12 @@ export function chapterMission(c: Chapter): Mission {
   }
 }
 
-export const SCRIPT_MISSIONS: readonly Mission[] = [...CHAPTERS.map(chapterMission), ...BIO_MISSIONS, ...CHAPTERS_LATE.map(chapterMission), ...PATH_MISSIONS, ...LOCAL_MISSIONS]
+export const SCRIPT_MISSIONS: readonly Mission[] = [...CHAPTERS.map(chapterMission), ...BIO_MISSIONS, ...CHAPTERS_LATE.map(chapterMission), ...CARD_MISSIONS, ...PATH_MISSIONS, ...LOCAL_MISSIONS]
 /** the ways of the chapters that play as a challenge, by `mission/way` (merged into `challenge/table.ts`) */
-export const SCRIPT_CHALLENGES: Readonly<Record<string, Challenge>> = {...Object.fromEntries([...CHAPTERS, ...CHAPTERS_LATE].flatMap(c => c.ways.flatMap(w => w.challenge ? [[`${c.id}/${w.id}`, w.challenge]] : []))), ...LOCAL_CHALLENGES, ...SEASON_CHALLENGES}
+export const SCRIPT_CHALLENGES: Readonly<Record<string, Challenge>> = {...Object.fromEntries([...CHAPTERS, ...CHAPTERS_LATE, ...CARDS].flatMap(c => c.ways.flatMap(w => w.challenge ? [[`${c.id}/${w.id}`, w.challenge]] : []))), ...LOCAL_CHALLENGES, ...SEASON_CHALLENGES}
 const ACT_BY_SAY: ReadonlyMap<string, ActId> = new Map([...[...CHAPTERS, ...CHAPTERS_LATE].flatMap(c => Object.entries(c.acts ?? {})), ...Object.entries(BIO_ACTS)])
 /** a step's line that, once said, opens a real act (`lib/life/hood/acts`) */
-export const actAfterSay = (say: string | null | undefined): ActId | null => (say ? ACT_BY_SAY.get(say) ?? pathActAfterSay(say) : null)
+export const actAfterSay = (say: string | null | undefined): ActId | null => (say ? ACT_BY_SAY.get(say) ?? cardActAfterSay(say) ?? pathActAfterSay(say) : null)
 export const chapterOf = (id: string): Chapter | null => [...CHAPTERS, ...CHAPTERS_LATE].find(c => c.id === id) ?? null
 export {CHAPTERS_LATE} from './chapters-late'
 /** who asks the last word of a chapter (a cast role; a role with no body is heard in narration) */
