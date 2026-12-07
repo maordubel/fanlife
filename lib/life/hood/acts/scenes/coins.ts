@@ -44,7 +44,8 @@ export const coinsScene = {
     g.strokeStyle = alpha(LOOK.paper, 0.4); g.lineWidth = 6 * u; for (let k = 0; k < 3; k++) { g.beginPath(); g.arc(tx + tr * 0.55, ty + tr * 0.3, tr * (0.3 + k * 0.18), 0, TAU); g.stroke() }
     shade(g, 30 * u, 18 * u, 0.7); disc(g, tx, ty, tr, LOOK.chromeDark); noShadow(g)
     disc(g, tx, ty, tr * 0.96, rad(g, tx - tr * 0.3, ty - tr * 0.4, tr * 0.1, tr, [[0, LOOK.chrome], [1, LOOK.chromeDark]]))
-    disc(g, tx, ty, tr * 0.88, rad(g, tx, ty, tr * 0.2, tr * 0.88, [[0, LOOK.lens], [1, LOOK.shadow]]))
+    disc(g, tx, ty, tr * 0.88, rad(g, tx - tr * 0.2, ty - tr * 0.3, tr * 0.1, tr * 0.95, [[0, LOOK.paper], [0.6, LOOK.paperShade], [1, LOOK.paperDark]]))
+    g.strokeStyle = alpha(LOOK.stampRed, 0.35); g.lineWidth = 3 * u; for (let k = 0; k < 4; k++) { g.beginPath(); g.arc(tx, ty, tr * (0.3 + k * 0.15), 0, TAU); g.stroke() }
     // ── the sill: granite, lit from the window above; where the coins go glows while one is held ──
     const sy = H * (COINS.sillY - 0.06)
     g.fillStyle = lin(g, 0, sy, 0, H, [[0, LOOK.paperDark], [0.08, LOOK.fabricShade], [1, LOOK.crowdA]]); g.fillRect(0, sy, W, H - sy)

@@ -48,7 +48,7 @@ export const cameraScene = {
     const fcx = (fx0 + fx1) / 2, fcy = H * 0.43
     g.strokeStyle = alpha(LOOK.paper, 0.6); g.lineWidth = 2 * u; g.beginPath(); g.arc(fcx, fcy, 36 * u, 0, TAU); g.stroke(); g.beginPath(); g.moveTo(fcx - 36 * u, fcy); g.lineTo(fcx + 36 * u, fcy); g.stroke()
     // the eyepiece's black surround with rounded corners, and the read-out strip (last exposure, a light meter needle)
-    g.fillStyle = LOOK.film; g.beginPath(); g.rect(0, 0, W, vy); rr(g, 16 * u, 16 * u, W - 32 * u, vy - 40 * u, 40 * u); g.fill('evenodd')
+    g.fillStyle = LOOK.film; g.beginPath(); g.rect(0, 0, W, vy); rr(g, 16 * u, 16 * u, W - 32 * u, vy - 40 * u, 40 * u, false); g.fill('evenodd')
     g.fillStyle = LOOK.film; g.fillRect(0, vy - 26 * u, W, 26 * u)
     g.fillStyle = LOOK.glow; g.font = `700 ${Math.round(18 * u)}px monospace`; g.textAlign = 'start'; g.textBaseline = 'middle'; g.fillText('36', 24 * u, vy - 13 * u)
     disc(g, W - 40 * u, vy - 13 * u, 6 * u, blinking(s.t + 0.6) && !s.shot ? LOOK.stampRed : alpha(LOOK.glow, 0.5))

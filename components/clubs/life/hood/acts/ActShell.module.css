@@ -126,9 +126,9 @@
 
 /* ── the result: stars stamped, the verdict, the number, the story ── */
 .result { display: grid; gap: 8px; }
-.stars { display: flex; justify-content: center; gap: 6px; margin-block-start: -54px; }
-.star { inline-size: 64px; block-size: 64px; color: color-mix(in srgb, var(--lg-cream) 18%, var(--lg-navy)); filter: drop-shadow(0 6px 10px color-mix(in srgb, var(--life-scene-black) 60%, transparent)); }
-.star:nth-child(2) { inline-size: 84px; block-size: 84px; margin-block-start: -14px; }
+.stars { display: flex; justify-content: center; align-items: flex-end; gap: 6px; padding-block-start: 6px; }
+.star { inline-size: 58px; block-size: 58px; color: color-mix(in srgb, var(--lg-cream) 18%, var(--lg-navy)); filter: drop-shadow(0 6px 10px color-mix(in srgb, var(--life-scene-black) 60%, transparent)); }
+.star:nth-child(2) { inline-size: 80px; block-size: 80px; }
 .star svg { inline-size: 100%; block-size: 100%; }
 .star[data-on='true'] { color: var(--lg-accent); animation: actStamp .5s var(--ease-spring) both; animation-delay: calc(var(--i) * 180ms); }
 @keyframes actStamp { 0% { transform: scale(3) rotate(-25deg); opacity: 0; } 60% { transform: scale(.9) rotate(4deg); opacity: 1; } 100% { transform: scale(1) rotate(0); } }

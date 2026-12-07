@@ -11,7 +11,7 @@ export const HANDS_WORDS: Record<string, string> = {
   'story.act.shell.kicker': 'Your hands', 'story.act.shell.watch': 'Watch', 'story.act.shell.play': 'Play', 'story.act.shell.go': 'Go',
   'story.act.shell.retry': 'Retry', 'story.act.shell.secs': '{n} seconds left', 'story.act.shell.count': '{n} of {of}',
   'story.act.shell.progress': '{n}% there', 'story.act.shell.streak': '×{n}', 'story.act.shell.stars': '{n} of 3 stars',
-  'story.act.verdict.clean': 'Clean. Not a thing wrong.', 'story.act.verdict.scrappy': 'Scrappy. Done, not pretty.', 'story.act.verdict.missed': 'Missed. One more go?',
+  'story.act.verdict.clean': 'Not a thing wrong.', 'story.act.verdict.scrappy': 'Done, not pretty. Beat it?', 'story.act.verdict.missed': 'Not this time. One more go?',
   'story.act.story.clean': 'The story keeps it the way you did it.', 'story.act.story.scrappy': 'It happened. The story remembers it rough at the edges.', 'story.act.story.missed': 'It slipped. The story goes on without it.',
 
   // the close-up acts: the intro's goal, the number that mattered, the story line per flag value
@@ -30,7 +30,7 @@ export const HANDS_WORDS: Record<string, string> = {
     'story.paid': 'The debt is paid first. You sleep better.', 'story.owed': 'The debt waits another week.',
     'story.genuine': 'The real one goes in the box. He will know.', 'story.copy': 'A copy in the box. It looks right from here.', 'story.none': 'Nothing chosen. The stall closes.',
     'story.worker': 'The quiet one gets the keys. Good call.', 'story.talker': 'The talker gets the keys. We will see.'}),
-  ...act('spot-the-shirt', {do: 'Find the real shirt', stat: '{n} picks',
+  ...act('spot-the-shirt', {do: 'Find the real shirt', stat: 'Picked on go {n}',
     'story.real': 'You spotted the real one. The seller nods.', 'story.fooled': 'The copy fooled you. It still feels like yours.'}),
   ...act('programme-hunt', {do: 'Loupe over it. Find the seam.', stat: 'Found in {n} s',
     'story.matched': 'The seam matches. The photo is real.', 'story.second-look': 'Second look, right answer.', 'story.unseen': 'The seam stayed hidden.'}),

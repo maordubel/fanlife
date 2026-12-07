@@ -22,9 +22,10 @@ export function mix(a: string, b: string, k: number): string {
 }
 export const hash = (n: number): number => { const h = Math.sin(n * 127.1 + 311.7) * 43758.5453; return h - Math.floor(h) }
 
-export function rr(g: G, x: number, y: number, w: number, h: number, r: number): void {
+export function rr(g: G, x: number, y: number, w: number, h: number, r: number, fresh = true): void {
   const k = Math.max(0, Math.min(r, w / 2, h / 2))
-  g.beginPath(); g.moveTo(x + k, y); g.arcTo(x + w, y, x + w, y + h, k); g.arcTo(x + w, y + h, x, y + h, k); g.arcTo(x, y + h, x, y, k); g.arcTo(x, y, x + w, y, k); g.closePath()
+  if (fresh) g.beginPath()
+  g.moveTo(x + k, y); g.arcTo(x + w, y, x + w, y + h, k); g.arcTo(x + w, y + h, x, y + h, k); g.arcTo(x, y + h, x, y, k); g.arcTo(x, y, x + w, y, k); g.closePath()
 }
 /** a soft shadow under the next fill (clear it with `noShadow`) */
 export function shade(g: G, blur: number, dy: number, a = 0.5, dx = 0): void { g.shadowColor = alpha(LOOK.shadow, a); g.shadowBlur = blur; g.shadowOffsetY = dy; g.shadowOffsetX = dx }
