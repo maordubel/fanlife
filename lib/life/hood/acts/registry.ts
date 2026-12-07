@@ -24,8 +24,7 @@ export type ActDef<S extends ExtraState = ExtraState> = {
 }
 
 const DEFS = new Map<string, ActDef>()
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-export const registerAct = <S extends ExtraState>(d: ActDef<S>): void => { DEFS.set(d.id, d as any) }
+export const registerAct = <S extends ExtraState>(d: ActDef<S>): void => { DEFS.set(d.id, d as unknown as ActDef) }
 export const isExtra = (s: {act: string}): s is ExtraState => 'extra' in s
 export const extraDef = (id: string): ActDef | null => DEFS.get(id) ?? null
 export const extraIds = (): string[] => [...DEFS.keys()]
