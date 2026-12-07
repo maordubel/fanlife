@@ -36,6 +36,7 @@ import {lensYaw, type LensYaw} from '@/lib/life/hood/steer'
 import {homeLens, roomAt, roomLens, type RoomId} from '@/lib/life/hood/places/home'
 import {standHeight} from '@/lib/life/hood/places/stand'
 import {dressHood, type HoodDress, type TalkDir} from './hood'
+import {createArena} from './acts/arena'
 import {dressLife, type LifeDress} from './life'
 import type {AmbState} from '@/lib/life/hood/ambient'
 import {dressFlat} from './flat'
@@ -67,7 +68,7 @@ import {stickerFace} from './look/stickerFace'
 import {disposeFigure, HAIR, kitTexture, makeFigure, lookAt, makeHand, PANTS, pose, seedFigure, turnTo, SKIN_TONES, TOPS, type Cloth, type FigureData, type Gesture, type Mood} from './figure'
 
 export type Quality = 'high' | 'lite'
-export type View = {cam: 'chase' | 'eyes'; ending: boolean; endT: number; outcome: 'good' | 'ok' | 'slip' | null; intro: number; /** the briefing: the place seen from a slow crane before the run */ brief?: boolean; /** a film moment (`lib/life/hood/film.ts`): the camera and the people do what the frame says, nothing else moves them */ film?: import('../hood/film').FilmFrame | null; /** the hood: how the job stands (the marker over whoever gives or takes it) */ hood?: {job: 'idle' | 'active' | 'done';
+export type View = {cam: 'chase' | 'eyes'; ending: boolean; endT: number; outcome: 'good' | 'ok' | 'slip' | null; intro: number; /** the briefing: the place seen from a slow crane before the run */ brief?: boolean; /** a film moment (`lib/life/hood/film.ts`): the camera and the people do what the frame says, nothing else moves them */ film?: import('../hood/film').FilmFrame | null; /** a physical act played in the street (`lib/life/hood/acts3d`): its lens, his body and its props */ arena?: import('../hood/acts3d/types').ArenaFrame | null; /** the hood: how the job stands (the marker over whoever gives or takes it) */ hood?: {job: 'idle' | 'active' | 'done';
   /** the running mission asked for the room's own corner lens indoors (`Mission.lens`); otherwise one lens per place */
   lens?: 'corner' | null
   /** a conversation the player started: who speaks, the line's feeling (`talk.ts` → `feelOf`), and whether the words are still being typed */
@@ -748,6 +749,8 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   shirtProp.visible = false; shirtProp.userData.dayFixed = true; shirtProp.renderOrder = 4; scene.add(shirtProp)
   const doorLights: THREE.PointLight[] = []
   const hoodDress: HoodDress | null = level.hood ? dressHood({look: level.hood ? placesLook(spec.skin, level.hood.year) : undefined, lights: doorLights, scene, keep, level, skin, night, lite, banned: h => bannedColour(h, skin), tint, person: (L, id) => { const nb = neighbourBody(streetYear()); const f = lookFig(L, {rank: 1, female: id === 'neighbour' ? nb.female : undefined, cast: id === 'dad' ? 'father' : id === 'kiosk' ? 'father_heavy' : id === 'neighbour' ? nb.cast : id === 'mate' ? 'teen' : undefined, scale: id === 'mate' ? 0.81 : id === 'neighbour' ? nb.height / 1.87 : undefined, drop: id ? NEVER_WORN[id] : undefined}); if (id) named.set(id, f); return f }, sign: (a, b, c, w, h) => signTex(a, b, c, w, h)}) : null
+  // the physical acts' props (acts/arena.ts): built with the street so they are warmed with it
+  const arena = level.hood ? createArena({scene, keep, skin, banned: h => bannedColour(h, skin), ground: (x, z) => groundAt(x, z)}) : null
   // the flat behind the front door (look/home.ts): part of the street's own scene
   let doorScarf: THREE.Object3D | null = null, courtBall: THREE.Mesh | null = null
   // the one indoor lens takes the ceiling off and cuts the walls nearest it down (look/home.ts, look/school.ts)
@@ -1149,7 +1152,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     if (dtReal > 0 && !view.brief) govern(dtReal * 1000)
     schoolDress?.update(clock)
     // the way: three marks on the ground in front of him, pointing where to walk now
-    { const wy = view.hood?.way, show = !!wy && !view.film && !view.hood?.talk && !view.ending && Math.hypot(wy.x - sim.x, wy.z - sim.z) > 3.2
+    { const wy = view.hood?.way, show = !!wy && !view.film && !view.arena && !view.hood?.talk && !view.ending && Math.hypot(wy.x - sim.x, wy.z - sim.z) > 3.2
       const a = show ? Math.atan2(wy!.x - sim.x, wy!.z - sim.z) : 0
       wayMarks.forEach((m, i) => { const mat = m.material as THREE.MeshBasicMaterial, want = show ? 0.2 + 0.6 * Math.max(0, Math.sin(t * 3.2 - i * 0.9)) : 0
         mat.opacity += (want - mat.opacity) * Math.min(1, dt * 6); m.visible = mat.opacity > 0.02
@@ -1267,7 +1270,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     const target = view.ending ? null : stepTarget(level, sim)
     const curStep = level.steps[sim.step]
     // (no objective light in a film or across a conversation's lens: it is a game mark, and those are pictures of people)
-    beacon.visible = halo.visible = !!target && !(level.place === 'crowd' && curStep?.kind === 'goal') && !view.film && !view.hood?.talk
+    beacon.visible = halo.visible = !!target && !(level.place === 'crowd' && curStep?.kind === 'goal') && !view.film && !view.arena && !view.hood?.talk
     if (target) {
       const bx = curStep?.kind === 'stop' ? curStep.x + 0.4 : target.x
       beacon.position.set(bx, level.place === 'flat' ? 2.1 : 13, target.z); beacon.scale.y = level.place === 'flat' ? 0.16 : 1; halo.position.set(bx, 0.04, target.z)
@@ -1361,8 +1364,10 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
 
     ambNow = lifeDress ? lifeDress.update(sim, view.hood?.amb ?? null, t, dt, view.hood?.street ?? null) : null
     const film = level.hood ? view.film ?? null : null
+    const af = level.hood && !film ? view.arena ?? null : null
+    arena?.update(af, dt, warmOn)
     placesDress?.update(sim.x, sim.z)
-    talkFace = hoodDress ? hoodDress.update(sim, view, t, dt, talkDir, ambNow, child, hero, film ? new Set(film.cast.map(c => c.who)) : null) : null
+    talkFace = hoodDress ? hoodDress.update(sim, view, t, dt, talkDir, ambNow, child, hero, film ? new Set(film.cast.map(c => c.who)) : af ? new Set(af.cast.map(c => c.who)) : null) : null
     // the morning after a loss he lived the kiosk's shutter is half down (streetBrain.ts, from the host's `street:mood`)
     if (hoodDress) { const sc = view.hood?.street; hoodDress.shutter(!!sc && shutterHalf(sc)) }
     duskDress?.update(sim, t, dt, cam.position)
@@ -1425,6 +1430,11 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
       if (!filmKid && troupe && film.cast.some(c => c.who === 'kid')) { const b = heroBody(7); filmKid = troupe.make(b.cast, {top: skin.p, height: b.height, child: true, scarf: scarfOf, pack: false, rank: 1}, () => figOf({...heroOpts, scale: 0.7})); filmKid.visible = false; scene.add(filmKid); named.set('kid', filmKid) }
       for (const c of film.cast) { const f = named.get(c.who); if (f) { f.visible = true; act(f, c, false) } }
       if (filmKid) (filmKid.userData as FigureData).scarf?.forEach(o => { o.visible = film.kidScarf !== false })
+    } else if (af && arena) {
+      // an act in the street (acts3d): he and the street's people it casts stand, move and feel what the act's frame says
+      const wa = arena.actors(af), put = (fig: THREE.Object3D, a: typeof wa.hero) => { fig.position.set(a.x, fig.position.y, a.z); standers.add(fig); turnTo(fig, a.face, dt, 14, 12); pose(fig, a.pose, t, dt) }
+      put(hero, wa.hero); hero.visible = true
+      for (const c of wa.cast) { const f = named.get(c.who); if (f) { f.visible = true; put(f, c) } }
     } else if (!heroCar) {
       hero.position.set(sim.x, hero.position.y, sim.z)
       // he turns the way he goes at a body's pace (the head gets there first, `pose`); in a conversation he turns to whoever he is talking to
@@ -1509,6 +1519,11 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
       const c = film.cam
       if (film.cut) { camPos.set(c.x, c.y, c.z); camLook.set(c.lx, c.ly, c.lz); cam.fov = c.fov }
       else { camPos.lerp(tmp.set(c.x, c.y, c.z), Math.min(1, dt * 6)); camLook.lerp(tmp3.set(c.lx, c.ly, c.lz), Math.min(1, dt * 6)); cam.fov += (c.fov - cam.fov) * Math.min(1, dt * 5) }
+      cam.position.copy(camPos); cam.lookAt(camLook)
+    } else if (af && arena) {
+      // the act's framing: the lens glides there from wherever it was (nothing loads), then holds on the act
+      const c = arena.cam(af), k = Math.min(1, dt * c.rate)
+      camPos.lerp(c.pos, k); camLook.lerp(c.look, k); cam.fov += (c.fov - cam.fov) * k
       cam.position.copy(camPos); cam.lookAt(camLook)
     } else if (view.brief) {
       // the briefing: a slow crane round the place, high, so you see where you are before you are in it

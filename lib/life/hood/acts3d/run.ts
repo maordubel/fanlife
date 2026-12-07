@@ -106,7 +106,7 @@ export const RUN_DEF: Act3dDef<RunS> = {
   stars: runStars,
   result: s => {
     const st = runStars(s)
-    if (s.act === 'four-journeys') return resultOf(st, {'act:four-journeys:route': s.made ? 'made' : 'late', 'act:four-journeys:stops': s.made ? 5 : 1 + Math.min(3, Math.floor((s.v / RUN.stop) * 4))})
+    if ((s.act as string) === 'four-journeys') return resultOf(st, {'act:four-journeys:route': s.made ? 'made' : 'late', 'act:four-journeys:stops': s.made ? 5 : 1 + Math.min(3, Math.floor((s.v / RUN.stop) * 4))})
     return resultOf(st, {'script:F11:timetable': s.made ? 'read' : 'guessed'})
   },
   words: s => ({goal: `story.act3d.run.goal.${s.done ? (s.made ? 'made' : 'gone') : s.t >= s.depart ? 'door' : alleyAt(s, s.v + 4) ? 'alley' : 'run'}`, hint: 'story.act3d.run.hint'}),

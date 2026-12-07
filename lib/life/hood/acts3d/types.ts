@@ -90,14 +90,17 @@ export const lerp = (a: number, b: number, k: number): number => a + (b - a) * k
 /** one seeded number generator (the same sequence for the same seed) */
 export const seeded = (seed: number) => { let r = (seed >>> 0) || 1; return () => { r = (Math.imul(r, 1103515245) + 12345) >>> 0; return (r >>> 8) / 16777216 } }
 
-/** the stars → the three grades the story already reads: two or three stars are clean, one is scrappy, none is missed */
-export const tierOf = (s: Stars): Tier => (s >= 2 ? 'clean' : s === 1 ? 'scrappy' : 'missed')
+/**
+ * The stars → the three grades the story already reads, the act shell's way (`acts/shell.ts → starsOf`: clean shows three
+ * stars, scrappy two, missed one): three stars are clean, one or two scrappy, none missed.
+ */
+export const tierOf = (s: Stars): Tier => (s >= 3 ? 'clean' : s >= 1 ? 'scrappy' : 'missed')
 /**
  * The result every act lands: the SAME flag keys the card version wrote (the story and `act-owner.ts` read those keys,
  * nothing new), the grade and the tier from its stars (`act-tier:<mission>` via actEffects).
  */
-export const resultOf = (stars: Stars, flags: ActResult['flags']): ActResult => ({grade: stars >= 2 ? 'clean' : 'part', flags, keep: null, tier: tierOf(stars)})
-/** the tap way never gives three stars (it is the act played for him, half way) */
+export const resultOf = (stars: Stars, flags: ActResult['flags']): ActResult => ({grade: stars >= 3 ? 'clean' : 'part', flags, keep: null, tier: tierOf(stars)})
+/** the tap way never gives three stars (it is the act played for him, half way): scrappy at best, never clean */
 export const capped = (s: Pick<Act3dState, 'assist'>, n: Stars): Stars => (s.assist && n > 2 ? 2 : n)
 /** the last seconds: the act tightens (moving targets, a keeper, gusts, a faster count) */
 export const FINAL_S = 10

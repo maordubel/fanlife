@@ -1,0 +1,39 @@
+/*
+ * LIFE · the act in the street — the glass over the street while a physical act runs. The ACT SHELL (acts/ActShell)
+ * frames it; here its playfield is made see-through and as big as the street it shows (the 3D picture is under it), and
+ * the street's own pins ride on top: the goal of the moment on a strip of gaffer tape, the swipe's power against its
+ * band, the rope's call closing on his hands, the bus's clock over the bus, the stack's lean. Tokens only, logical
+ * properties only; phone first, the desktop its own layout (the shell's side panel, the pins at the start edge).
+ */
+.wrap { position: absolute; inset: 0; z-index: 80; }
+/* the shell, see-through: the street is the picture */
+.wrap > section { background: transparent; }
+.wrap > section > div:first-child { align-items: stretch; }
+.wrap [data-life='act-field'] { flex: 1 1 auto; inline-size: 100%; max-block-size: none; aspect-ratio: auto; box-shadow: none; border-radius: 0; }
+.surface { position: absolute; inset: 0; touch-action: none; user-select: none; -webkit-user-select: none; cursor: crosshair; }
+
+.pins { position: absolute; inset: 0; pointer-events: none; color: var(--lg-cream); }
+.goalLive { position: absolute; inset-block-start: calc(var(--lg-safe-t, 0px) + 78px); inset-inline: 0; margin-inline: auto; inline-size: fit-content; max-inline-size: 88%; padding-block: 6px; padding-inline: 14px 16px; background: var(--lg-cream); color: var(--lg-navy); font-family: var(--lg-head); font-size: clamp(1.1rem, 5.2vw, 1.6rem); line-height: 1.05; text-transform: uppercase; text-align: center; transform: rotate(-1.2deg); box-shadow: 0 6px 18px var(--lg-navy); clip-path: polygon(1% 5%, 99% 0, 100% 92%, 97% 100%, 2% 96%, 0 9%); animation: tape .3s var(--lg-ease, ease-out); }
+@keyframes tape { from { transform: rotate(-5deg) scale(1.2); opacity: 0; } }
+
+.power { position: absolute; inline-size: 16px; block-size: 120px; margin-inline-start: 40px; margin-block-start: -120px; border-radius: 9px; border: 2px solid var(--lg-cream); overflow: hidden; background: linear-gradient(to top, transparent calc(var(--lo) * 100%), var(--lg-line) calc(var(--lo) * 100%), var(--lg-line) calc(var(--hi) * 100%), transparent calc(var(--hi) * 100%)); }
+.power i { position: absolute; inset-inline: 0; inset-block-end: 0; block-size: calc(var(--p) * 100%); background: var(--lg-cream-dim); }
+.power[data-good='true'] i { background: var(--lg-accent); }
+
+.call { position: absolute; inline-size: 68px; block-size: 68px; margin-inline-start: -34px; margin-block-start: -34px; border-radius: 50%; border: 4px solid var(--lg-cream); }
+.call i { position: absolute; inset: -4px; border-radius: 50%; border: 3px solid var(--lg-accent); transform: scale(calc(1 + (1 - var(--k)) * 1.6)); opacity: calc(.35 + var(--k) * .65); }
+.call[data-on='true'] { background: var(--lg-accent); border-color: var(--lg-accent); }
+
+.bus { position: absolute; transform: translate(-50%, -50%); padding-block: 4px; padding-inline: 10px; border-radius: 6px; background: var(--lg-navy); border: 2px solid var(--lg-cream); font-family: var(--lg-head); font-size: 1.5rem; letter-spacing: .06em; font-variant-numeric: tabular-nums; }
+.bus[data-late='true'] { border-color: var(--lg-accent); color: var(--lg-accent); animation: thump 1s var(--lg-ease, ease-out) infinite; }
+@keyframes thump { 0% { transform: translate(-50%, -50%) scale(1.2); } 40% { transform: translate(-50%, -50%) scale(1); } }
+
+.level { position: absolute; inset-inline-start: 50%; inline-size: 170px; block-size: 85px; margin-inline-start: -85px; border-start-start-radius: 85px; border-start-end-radius: 85px; border: 4px solid var(--lg-cream-dim); border-block-end: 0; }
+.level::before { content: ''; position: absolute; inset-inline-start: calc(50% - 22px); inset-block-start: -4px; inline-size: 44px; block-size: 12px; background: var(--lg-accent); border-end-start-radius: 6px; border-end-end-radius: 6px; }
+.level i { position: absolute; inset-inline-start: calc(50% - 2px); inset-block-end: 0; inline-size: 4px; block-size: 80px; background: var(--lg-cream); transform-origin: 50% 100%; transform: rotate(calc(var(--t) * 60deg)); border-radius: 2px; }
+
+@media (min-width: 960px) {
+  .goalLive { inset-block-start: 28px; inset-inline: 28px auto; margin-inline: 0; font-size: 2rem; max-inline-size: calc(100% - 480px); }
+}
+@media (prefers-reduced-motion: reduce) { .pins *, .pins *::before { animation: none !important; transition: none !important; } }
+[data-reduced='true'] .pins *, [data-reduced='true'] .pins *::before { animation: none !important; }

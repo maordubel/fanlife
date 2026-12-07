@@ -86,7 +86,7 @@ export const CARRY_DEF: Act3dDef<CarryS> = {
   plane: () => null,
   score: s => s.crates,
   scene: s => ({k: 'carry', crates: s.crates, dropped: s.dropped, tilt: s.tilt, hands: {u: 0, y: 1.05, v: s.v + 0.42}, finish: CARRY.route, kerbs: [...CARRY.kerbs], puddles: [{...CARRY.puddle}], walker: walkerAt(s.t) === null ? null : {u: walkerAt(s.t)!, y: 0, v: CARRY.walker.v}, wind: s.wind}),
-  hero: s => ({at: {u: 0, y: 0, v: s.v}, face: 0, pose: {speed: s.speed, carry: true, effort: 0.4 + Math.min(0.6, Math.abs(s.tilt)), lean: -s.tilt * 0.5, mood: s.arrived ? 'proud' : Math.abs(s.tilt) > 0.35 ? 'worried' : 'neutral', celebrate: s.arrived}}),
+  hero: s => ({at: {u: 0, y: 0, v: s.v}, face: 0, pose: {speed: s.speed, carry: true, effort: 0.4 + Math.min(0.6, Math.abs(s.tilt)), mood: s.arrived ? 'proud' : Math.abs(s.tilt) > 0.35 ? 'worried' : 'neutral', celebrate: s.arrived}}),
   cast: s => { const w = walkerAt(s.t); return w === null ? [] : [{who: 'neighbour', at: {u: w, y: 0, v: CARRY.walker.v}, face: -Math.PI / 2, pose: {speed: CARRY.walker.speed}}] },
   cam: (s, aspect) => ({at: {u: 0.55, y: aspect < 1 ? 2.7 : 2.3, v: s.v - (aspect < 1 ? 4.6 : 3.8)}, look: {u: 0, y: 1.25, v: s.v + 2.4}, fov: aspect < 1 ? 62 : 50, rate: 6}),
 }

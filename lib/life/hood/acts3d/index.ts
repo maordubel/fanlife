@@ -13,7 +13,8 @@ import {clamp, fxAlive, type Act3dDef, type Act3dState, type Anchor, type ArenaC
 
 export * from './types'
 
-const DEFS: Readonly<Partial<Record<ActId, Act3dDef>>> = {
+/** keyed by the act's id as the script opens it (a path's act may be a registry id outside `ActId`, as four-journeys is) */
+const DEFS: Readonly<Record<string, Act3dDef>> = {
   'penalty-wall': KICK_DEF as unknown as Act3dDef, 'tile-flick': KICK_DEF as unknown as Act3dDef, 'first-touch': KICK_DEF as unknown as Act3dDef,
   'shirt-rescue': CARRY_DEF as unknown as Act3dDef,
   'last-bus': RUN_DEF as unknown as Act3dDef, 'four-journeys': RUN_DEF as unknown as Act3dDef,
@@ -22,15 +23,29 @@ const DEFS: Readonly<Partial<Record<ActId, Act3dDef>>> = {
 }
 export const IN_WORLD: readonly ActId[] = Object.keys(DEFS) as ActId[]
 export const isInWorld = (id: string): id is ActId => id in DEFS
-export const def3d = (id: ActId): Act3dDef => DEFS[id]!
+export const def3d = (id: string): Act3dDef => DEFS[id]!
 
 export function newAct3d(id: ActId, o: {seed: number; level?: number; mode?: string; v?: string}): Act3dState {
   return def3d(id).start({act: id, seed: o.seed, level: clamp(o.level ?? 0, 0, 2), mode: o.mode, v: o.v})
 }
 
 /** the act's lens, the bodies and the props, for the renderer (`rush-render/acts/arena.ts`) */
-export function frameOf(s: Act3dState, anchor: Anchor, o: {aspect: number; still: boolean; entry: {k: number; from: L3} | null; shake: {u: number; y: number}}): ArenaFrame {
-  const d = def3d(s.act), cam = d.cam(s, o.aspect), hero = d.hero(s)
+/**
+ * The act's lens for a glass whose visible part is centred at `center` (0..1 of the glass; the act shell's stub covers
+ * the bottom of a phone and the end side of a desktop): the lens turns so what the act frames sits in the middle of
+ * what can be seen. The touch is projected through this same lens.
+ */
+export function lensOf(s: Act3dState, aspect: number, center: {x: number; y: number} = {x: 0.5, y: 0.5}): ArenaCam {
+  const c = def3d(s.act).cam(s, aspect)
+  const fu = c.look.u - c.at.u, fy = c.look.y - c.at.y, fv = c.look.v - c.at.v, dist = Math.hypot(fu, fy, fv) || 1
+  const th = Math.tan((c.fov * Math.PI) / 360), hu = Math.hypot(fu, fv) || 1
+  // the glass's right (level) and an up that is near enough for a small turn
+  const r = {u: fv / hu, v: -fu / hu}, dx = (center.x - 0.5) * 2 * th * aspect * dist, dy = (center.y - 0.5) * 2 * th * dist
+  return {...c, look: {u: c.look.u - r.u * dx, y: c.look.y + dy, v: c.look.v - r.v * dx}}
+}
+
+export function frameOf(s: Act3dState, anchor: Anchor, o: {aspect: number; still: boolean; entry: {k: number; from: L3} | null; shake: {u: number; y: number}; center?: {x: number; y: number}}): ArenaFrame {
+  const d = def3d(s.act), cam = lensOf(s, o.aspect, o.center), hero = d.hero(s)
   // the entry: he walks from where he stood to his mark while the camera glides to the framing (nothing loads)
   const e = o.entry, k = e ? e.k * e.k * (3 - 2 * e.k) : 1
   const heroNow = e && k < 1 ? {...hero, at: {u: e.from.u + (hero.at.u - e.from.u) * k, y: hero.at.y, v: e.from.v + (hero.at.v - e.from.v) * k}, face: Math.atan2(-(hero.at.u - e.from.u), hero.at.v - e.from.v || 1e-3), pose: {speed: e.k < 1 ? 1.6 : 0}} : hero

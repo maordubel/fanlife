@@ -34,7 +34,7 @@ export const KICK3 = {
   /** the ball comes back to his feet when it stops, runs off, or after this long */
   backS: 3.4, limitS: 40, curl: 0.16,
   /** stars by hits (the lit squares, the tiles, the goals, the passes), raised a notch on a harder life */
-  starsAt: {wall: [3, 6, 9], kerb: [2, 4, 6], goal: [1, 3, 5], pass: [1, 3, 5]} as Record<KickVariant, readonly [number, number, number]>,
+  starsAt: {wall: [2, 5, 8], kerb: [1, 3, 5], goal: [1, 3, 5], pass: [1, 3, 5]} as Record<KickVariant, readonly [number, number, number]>,
 } as const
 
 const restBall = (): Ball => ({p: {u: KICK3.rest.u, y: KICK3.r, v: KICK3.rest.v}, vel: {u: 0, y: 0, v: 0}, spin: 0, roll: 0, live: false, rest: true, since: 0, hitWall: false, trail: []})
