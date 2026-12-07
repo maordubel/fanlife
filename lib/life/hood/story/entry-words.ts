@@ -22,7 +22,7 @@ export const ENTRY_WORDS: Record<string, string> = {
   // the bridge beats: why a chapter opens (a voice, a note, the phone, the paper on the table)
   'story.entry.bridge.open-radio': 'Dad, from the living room: “{name}! Three stations, all rain. Come here.”',
   'story.entry.bridge.open-wall': 'A ball against the wall outside. Again. Somebody is counting goals out loud.',
-  'story.entry.bridge.first-noise': 'Matchday. The radio on the sideboard is dead, and Dad keeps looking at it.',
+  'story.entry.bridge.first-noise': 'Matchday. The radio on the sideboard has gone quiet, and Dad keeps looking at it.',
   'story.entry.bridge.f01-drawer': 'Dad is on his knees by the drawer in the bedroom, swearing at it quietly.',
   'story.entry.bridge.six-short': 'A shirt has gone up in the kiosk window. You have counted your coins twice.',
   'story.entry.bridge.f02-colour': 'Mum has left a scarf on the chair by the door. It is not hers.',
@@ -67,6 +67,14 @@ export const ENTRY_WORDS: Record<string, string> = {
   // the room says who he is (read by the renderer as the sign's letters only)
   'story.entry.room.door': '{name}’s room',
   // the same event, met a second time (remember.ts): the scarf and the shirt are already his
+  'story.mem.idle.dad.way-in': '“{name}. Still got your half of the ticket? Course you have.”',
+  'story.mem.idle.dad.radio': '“{name}, my aerial man. Nobody breathe till half-time.”',
+  'story.mem.idle.mate.score': '“{name}! You looked right and went left. Do it again tomorrow.”',
+  'story.mem.idle.mate.assist': '“{name}! Same pass tomorrow. I’ll say I meant it.”',
+  'story.mem.idle.mate.wall': '“{name}. Jackets are posts. Tomorrow, same time.”',
+  'story.mem.idle.kiosk.shirt': '“{name}. The shirt still fits? Course it does.”',
+  'story.mem.idle.neighbour.radio': '“{name}! The boy who borrowed my radio. The kettle’s on.”',
+  'story.mem.idle.neighbour.scarf': '“{name}, you and that scarf. It’s longer than you are.”',
   'story.mem.f02-colour.offer.scarf': '“It’s cold out. Your scarf is on the chair, where you left it.”',
   'story.mem.f03-window.offer.shirt': '“New season, new shirt in the window. Yours is short in the sleeve. It’s six. Count it.”',
 }

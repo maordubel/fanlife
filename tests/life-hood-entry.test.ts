@@ -161,6 +161,16 @@ describe('belonging over a life', () => {
     expect(grown.stubs).toBeGreaterThan(3); expect(grown.posters).toBeGreaterThan(six.posters); expect(grown.toys).toBe(0); expect(grown.photos).toBe(2)
   })
 
+  it('people remember him by name and by what he did: an idle word is the newest deed that person saw', () => {
+    const s0 = newLife()
+    expect(remembered(s0, 'story.idle.mate')).toBe('story.idle.mate')
+    const scored = {...s0, flags: {...s0.flags, 'story:done:open-wall': true, 'script:OPEN:wall': 'score'}}
+    expect(remembered(scored, 'story.idle.mate')).toBe('story.mem.idle.mate.score')
+    const both = {...s0, flags: {...s0.flags, 'script:OPEN:radio-shared': true, 'story:done:the-way-in': true}}
+    expect(remembered(both, 'story.idle.dad')).toBe('story.mem.idle.dad.way-in')
+    for (const k of Object.keys(STORY_WORDS).filter(k => k.startsWith('story.mem.idle.'))) expect(STORY_WORDS[k], k).toContain('{name}')
+  })
+
   it('previously and the life so far are the chapters he lived, in order, with the age and the way', () => {
     expect(previously(newLife(), missionById)).toBeNull()
     const s = live('olympiacos', 2, () => {})

@@ -132,7 +132,7 @@ function storyTalkPlain(play: StoryPlay, who: PersonId): TalkScript {
   if (hb?.what === 'word') return {who, start: 'w', nodes: {w: {id: 'w', who, line: `story.heist.${hb.night}.word`, choices: [{key: 'story.heist.word.ok', to: null, effect: `story:heist:${hb.night}:word` as const}]}}}
   if (hb?.what === 'table') return {who, start: 't', nodes: {later, t: {id: 't', who, line: 'story.heist.table', choices: [...NEEDS.map(n => ({key: `story.heist.q.${n}`, to: null, effect: `story:heist:${hb.night}:table` as const})), LATER]}}}
   // Monday: the street talks about the night he lived, until the person he gave up for it has had their talk
-  const idle = (w: PersonId): TalkScript => { const v = streetAfter(play.state); return single(w, v ? `story.heist.street.${v}` : `story.idle.${w}`) }
+  const idle = (w: PersonId): TalkScript => { const v = streetAfter(play.state); return single(w, v ? `story.heist.street.${v}` : remembered(play.state, `story.idle.${w}`)) }
   if (play.plan) {
     const m = missionById(play.plan.split('/')[0]!)!
     if (m.giver !== who) return idle(who)
