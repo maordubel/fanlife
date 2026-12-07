@@ -1,8 +1,11 @@
 'use client'
 /**
- * LIFE · the game — the HUD over the street (docs/life/ui-language.md). Four corners and an empty middle:
- *   top-left the masthead (clock · chapter · the job), top-right the map and the pause, bottom-left his ticket (his name,
- *   heart, breath, his own things), bottom-right the action bar (stamped round buttons with a ring and a key).
+ * LIFE · the game — the HUD over the street, round 4 "the floodlit programme" (docs/life/ui-critique-r4.md).
+ * What he READS is one compact cluster at the top: the masthead (clock, chapter, the job and its way, the mission's
+ * clock) with the ticket stub under it (heart, album, cash, the people who remember him), the map beside it as an
+ * enamel badge, the pause on the masthead. What his THUMB does is one arc at the bottom (sprint, talk, eyes, bag).
+ * The middle 60% of the screen is the street's. Toasts, the place, banners and stamps go through the card queue
+ * (card/bus.ts); the voice is a film subtitle at the foot. Landscape phones and desks have their own layouts (CSS).
  * What moves every frame (breath, a knock's wait, who is in reach) is written straight onto the elements by the host
  * through `paintActions`, so nothing here re-renders while he plays. States and their rules: lib/life/hood/hud.ts.
  */
@@ -12,6 +15,7 @@ import {Icon, type IconName} from './Icons'
 import type {FeelHud} from '@/lib/life/hood/story/feel/session'
 import {actionView, BREATH_LOW, becameReady, DESK_ACTIONS, haptic, HOTKEYS, PHONE_ACTIONS, pressOutcome, ringDeg, type ActionId, type ActionInput, type ActionState, type HudHand} from '@/lib/life/hood/hud'
 import {Spin} from './Spin'
+import {cardBus} from './card/bus'
 import css from './hood.module.css'
 import ui from './hud.module.css'
 
@@ -95,69 +99,72 @@ export function Hud(p: HudProps) {
     if (id === 'talk') p.onTalk(); else if (id === 'sprint') p.onSprint(true); else if (id === 'cam') p.onCam(); else if (id === 'map') p.onMap(); else p.onBag()
   }
   const quietAct = (id: ActionId) => w(`hud.act.${id}`)
-  // the phone stacks the ticket under the masthead: measure the masthead (its height and width) and where the stack ends
-  const mast = useRef<HTMLDivElement | null>(null), ticket = useRef<HTMLDivElement | null>(null)
+  // the banner and the place go through the one card queue (never piled on the toasts)
+  useEffect(() => { if (p.banner) cardBus.say({id: `banner:${p.banner.id}`, kind: p.banner.kind === 'major' ? 'popup' : 'toast', view: {t: 'banner', title: p.banner.title, sub: p.banner.sub, major: p.banner.kind === 'major'}}) }, [p.banner?.id]) // eslint-disable-line react-hooks/exhaustive-deps
+  const placeN = useRef(0)
+  useEffect(() => { if (p.place) cardBus.say({id: `place:${p.place}:${++placeN.current}`, kind: 'toast', view: {t: 'place', kicker: w('hood.hud.you'), title: p.place}}) }, [p.place]) // eslint-disable-line react-hooks/exhaustive-deps
+  // where the reading cluster ends: the lane, the story's chips and stamps (outside the HUD) start under it
+  const top = useRef<HTMLDivElement | null>(null)
   useEffect(() => {
-    const r = root(), m = mast.current, t = ticket.current
-    if (!r || !m || typeof ResizeObserver === 'undefined') return
-    const host = r.parentElement ?? r // the root: the story's chips and stamps (outside the HUD) read where the stack ends too
-    const put = () => { const a = m.getBoundingClientRect(), b = t?.getBoundingClientRect(), top = r.getBoundingClientRect().top; host.style.setProperty('--mast-h', `${Math.round(a.height)}px`); host.style.setProperty('--mast-w', `${Math.round(a.width)}px`); host.style.setProperty('--stack-b', `${Math.round(Math.max(a.bottom, b && b.top < a.bottom + 40 ? b.bottom : 0) - top)}px`) }
-    const ro = new ResizeObserver(put); ro.observe(m); if (t) ro.observe(t); put()
+    const r = root(), t = top.current
+    if (!r || !t || typeof ResizeObserver === 'undefined') return
+    const host = r.parentElement ?? r
+    const put = () => { const a = t.getBoundingClientRect(), o = r.getBoundingClientRect().top; host.style.setProperty('--mast-h', `${Math.round(a.height)}px`); host.style.setProperty('--mast-w', `${Math.round(a.width)}px`); host.style.setProperty('--stack-b', `${Math.round(a.bottom - o)}px`) }
+    const ro = new ResizeObserver(put); ro.observe(t); put()
     return () => ro.disconnect()
   }, [p.touch]) // eslint-disable-line react-hooks/exhaustive-deps
+  const tick = p.feel && (p.feel.clock || p.feel.promises.length > 0 || p.feel.watch || p.feel.carry || p.feel.find)
   return (
     <div ref={refs.acts} className={ui.hud} data-hidden={p.hidden} data-touch={p.touch} data-hand={p.hand ?? 'right'} data-quiet={!!p.quiet} data-life="hood-hud">
-      {/* ── top-left: the masthead ── */}
-      <div className={ui.corner + ' ' + ui.tl}>
-        <div ref={mast} className={ui.glass + ' ' + ui.mast} aria-live="polite" data-life="hood-job">
-          <p className={ui.mastTop}><span className={ui.mastDot} aria-hidden="true" /><b ref={refs.clock} aria-label={w('hood.hud.time')}>17:40</b><span>{p.kicker}</span>{p.opening && <Spin w={w} size="sm" />}</p>
-          {p.onNotebook
-            ? <button type="button" className={ui.job + ' min-h-tap'} data-free={p.free} onClick={p.onNotebook} aria-label={w('hood.note.open')} data-life="hood-notebook-door"><b>{p.objective}</b></button>
-            : <div className={ui.job} data-free={p.free}><b>{p.objective}</b></div>}
-          <span className={ui.way}><i ref={refs.arrow} aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l8 19-8-5-8 5z" /></svg></i><bdi ref={refs.dist} /></span>
-          {p.feel && (p.feel.clock || p.feel.promises.length > 0 || p.feel.watch || p.feel.carry || p.feel.find) && (
-            <div className={ui.tick} role="status" data-hot={!!p.feel.clock?.hot} data-life="hood-tick">
-              {p.feel.clock && <b>{p.feel.clock.late ? w('feel.clock.late') : w(p.feel.clock.key, {left: mmss(p.feel.clock.left)})}</b>}
-              {p.feel.promises.map(x => <span key={x.who}>{w(x.kept === null ? 'feel.promise' : x.kept ? 'feel.promise.kept' : 'feel.promise.broke', {who: w(`feel.bond.${x.who}`), left: mmss(x.left)})}</span>)}
-              {p.feel.watch && <span>{w('feel.watch.on')}</span>}
-              {p.feel.carry && <span>{w('feel.carry.on')}</span>}
-              {p.feel.find && <span>{w(`feel.find.${p.feel.find}`)}</span>}
+      <i className={ui.atmos} aria-hidden="true" />
+
+      {/* ── the reading cluster: masthead + stub, the map badge beside it ── */}
+      <div ref={top} className={ui.top}>
+        <div className={ui.glass + ' ' + ui.mast} aria-live="polite" data-life="hood-job">
+          <i className={ui.grain} aria-hidden="true" />
+          <p className={ui.mastTop}>
+            <b ref={refs.clock} aria-label={w('hood.hud.time')}>17:40</b>
+            <span className={ui.kick}>{p.kicker}</span>
+            {p.opening && <Spin w={w} size="sm" />}
+            {p.hello && <span className={ui.hello}>{p.hello}</span>}
+            <button type="button" className={ui.pause + ' min-h-tap'} aria-label={w('hood.hud.pause')} onClick={p.onPause}><Icon n="pause" /><kbd aria-hidden="true">{w('hud.key.esc')}</kbd></button>
+          </p>
+          <div className={ui.jobRow}>
+            {p.onNotebook
+              ? <button type="button" className={ui.job + ' min-h-tap'} data-free={p.free} onClick={p.onNotebook} aria-label={w('hood.note.open')} data-life="hood-notebook-door"><b key={p.objective}>{p.objective}</b></button>
+              : <div className={ui.job} data-free={p.free}><b key={p.objective}>{p.objective}</b></div>}
+            <span className={ui.way}><i ref={refs.arrow} aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l8 19-8-5-8 5z" /></svg></i><bdi ref={refs.dist} /></span>
+          </div>
+          {tick && (
+            <div className={ui.tick} role="status" data-hot={!!p.feel!.clock?.hot} data-life="hood-tick">
+              {p.feel!.clock && <b>{p.feel!.clock.late ? w('feel.clock.late') : w(p.feel!.clock.key, {left: mmss(p.feel!.clock.left)})}</b>}
+              {p.feel!.promises.map(x => <span key={x.who}>{w(x.kept === null ? 'feel.promise' : x.kept ? 'feel.promise.kept' : 'feel.promise.broke', {who: w(`feel.bond.${x.who}`), left: mmss(x.left)})}</span>)}
+              {p.feel!.watch && <span>{w('feel.watch.on')}</span>}
+              {p.feel!.carry && <span>{w('feel.carry.on')}</span>}
+              {p.feel!.find && <span>{w(`feel.find.${p.feel!.find}`)}</span>}
             </div>
           )}
+          {/* the ticket stub: what he has, read at a glance (a perforation above it) */}
+          <div className={ui.stub} data-life="hood-ticket">
+            {typeof p.heart === 'number' && <span className={ui.heart} aria-label={w('feel.heart.label')} title={w('feel.heart.label')}><Icon n="heart" /><i aria-hidden="true"><u style={{'--v': Math.max(0.04, p.heart / 100)} as CSSProperties} /></i><b>{p.heart}</b></span>}
+            {p.album && p.onAlbum && <button type="button" className={ui.thing + ' min-h-tap'} data-whole={p.album.whole} aria-label={w('hood.album.chip', {season: p.album.season, n: String(p.album.n), all: String(p.album.all)})} onClick={p.onAlbum} data-life="hood-album-chip"><Icon n="album" /><b>{p.album.n}</b><small>/{p.album.all}</small></button>}
+            <span className={ui.thing} aria-label={w('hood.hud.cash')}><Icon n="coin" /><b>{p.cash}</b></span>
+            {typeof p.people === 'number' && p.people > 0 && <span className={ui.thing} aria-label={w('hud.people.label', {n: String(p.people)})} title={w('hud.people.label', {n: String(p.people)})}><Icon n="people" /><b>{p.people}</b></span>}
+            <span className={ui.breath} data-meter="breath" data-low="false" aria-hidden="true"><i><u /></i></span>
+          </div>
         </div>
-      </div>
-
-      {/* ── top-right: the map, the pause ── */}
-      <div className={ui.corner + ' ' + ui.tr}>
-        <button type="button" className={ui.mapBtn + ' min-h-tap'} aria-label={w('hood.hud.map')} onClick={p.onMap}>
-          <canvas ref={refs.map} width={224} height={224} aria-hidden="true" />
-          <svg className={ui.ring} viewBox="0 0 100 100" aria-hidden="true"><circle className={ui.ringBg} cx="50" cy="50" r={RING_R} /><circle ref={refs.ring} className={ui.ringFg} cx="50" cy="50" r={RING_R} strokeDasharray={RING_LEN} strokeDashoffset={RING_LEN} /></svg>
-        </button>
-        <div className={ui.trRow}>
-          <button type="button" className={ui.glass + ' ' + ui.iconBtn + ' min-h-tap'} aria-label={w('hood.hud.pause')} onClick={p.onPause}><Icon n="pause" /><kbd aria-hidden="true">{w('hud.key.esc')}</kbd></button>
+        <div className={ui.side}>
+          <button type="button" className={ui.mapBtn + ' min-h-tap'} aria-label={w('hood.hud.map')} onClick={p.onMap}>
+            <canvas ref={refs.map} width={224} height={224} aria-hidden="true" />
+            <svg className={ui.ring} viewBox="0 0 100 100" aria-hidden="true"><circle className={ui.ringBg} cx="50" cy="50" r={RING_R} /><circle ref={refs.ring} className={ui.ringFg} cx="50" cy="50" r={RING_R} strokeDasharray={RING_LEN} strokeDashoffset={RING_LEN} /></svg>
+            <kbd aria-hidden="true">{HOTKEYS.map}</kbd>
+          </button>
           {p.onTable && <button type="button" className={ui.glass + ' ' + ui.iconBtn + ' min-h-tap'} aria-label={w('story.heist.table.hud')} data-life="hood-table-btn" onClick={p.onTable}><Icon n="ticket" /></button>}
         </div>
       </div>
 
-      {/* ── bottom-left: his ticket ── */}
-      <div className={ui.corner + ' ' + ui.bl}>
-        <div ref={ticket} className={ui.glass + ' ' + ui.ticket} data-life="hood-ticket">
-          <p className={ui.hello}><b>{p.hello ?? w('hud.hello.anon')}</b><small>{w('hud.you')}</small></p>
-          <div className={ui.meters}>
-            {typeof p.heart === 'number' && <span className={ui.meter} aria-label={w('feel.heart.label')} title={w('feel.heart.label')}><span>{w('hud.heart')}</span><i aria-hidden="true"><u style={{'--v': Math.max(0.04, p.heart / 100)} as CSSProperties} /></i><b>{p.heart}</b></span>}
-            <span className={ui.meter} data-meter="breath" data-low="false" aria-hidden="true"><span>{w('hud.breath')}</span><i><u /></i><b /></span>
-          </div>
-          <div className={ui.things}>
-            <button type="button" className={ui.thing + ' min-h-tap'} aria-label={w('hood.hud.bag')} onClick={p.onBag} data-life="hood-bag-chip" data-word="true"><Icon n="bag" /><span>{w('hud.bag')}</span></button>
-            {p.album && p.onAlbum && <button type="button" className={ui.thing + ' min-h-tap'} data-whole={p.album.whole} aria-label={w('hood.album.chip', {season: p.album.season, n: String(p.album.n), all: String(p.album.all)})} onClick={p.onAlbum} data-life="hood-album-chip"><Icon n="album" /><b>{p.album.n}</b>/{p.album.all}</button>}
-            <span className={ui.thing} aria-label={w('hood.hud.cash')}><Icon n="coin" /><b>{p.cash}</b></span>
-            {typeof p.people === 'number' && p.people > 0 && <span className={ui.thing} aria-label={w('hud.people.label', {n: String(p.people)})} title={w('hud.people.label', {n: String(p.people)})}><Icon n="people" /><b>{p.people}</b></span>}
-          </div>
-        </div>
-      </div>
-
-      {/* ── bottom-right: the action bar ── */}
-      <div className={ui.corner + ' ' + ui.br}>
+      {/* ── the thumb arc ── */}
+      <div className={ui.thumbs}>
         {p.near && <div className={ui.glass + ' ' + ui.reach} role="status">{p.touch ? <i aria-hidden="true"><Icon n="talk" /></i> : <kbd>{HOTKEYS.talk}</kbd>}<span>{p.near}</span></div>}
         <div className={ui.acts + (p.touch ? '' : ' ' + ui.glass)} data-touch={p.touch} role="toolbar" aria-label={w('hud.keys.title')}>
           {acts.map(id => (
@@ -177,12 +184,8 @@ export function Hud(p: HudProps) {
         </div>
       </div>
 
-      {/* ── the transient lines: under the masthead or at the foot, never in the middle ── */}
-      {(p.banner || p.place) && <div className={ui.top}>
-        {p.banner && <div className={ui.banner} key={p.banner.id} role="status" data-kind={p.banner.kind}><b>{p.banner.title}</b>{p.banner.sub && <span>{p.banner.sub}</span>}</div>}
-        {!p.banner && p.place && <div className={ui.glass + ' ' + ui.place} key={p.place} data-life="hood-place"><small>{w('hood.hud.you')}</small><b>{p.place}</b></div>}
-      </div>}
-      {p.voice && <p className={ui.glass + ' ' + ui.voice} key={p.voice.id} role="status">{p.voice.text}</p>}
+      {/* his inner voice: a film's subtitle at the foot, beside the thumbs, never over him */}
+      {p.voice && <p className={ui.voice} key={p.voice.id} role="status">{p.voice.text}</p>}
 
       {p.touch && (
         <>

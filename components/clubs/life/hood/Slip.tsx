@@ -4,10 +4,12 @@ import {useState} from 'react'
 import {SLIP_PAY, slipPay, type SlipQuestion} from '@/lib/life/hood/slip'
 import {Icon} from './Icons'
 import css from './hood.module.css'
+import {useHoldLane} from './card/bus'
 
 type W = (k: string, extra?: Record<string, string>) => string
 
 export function Slip({w, slip, triviaHref, onPaid, onClose}: {w: W; slip: SlipQuestion[]; triviaHref: string; /** called once, when the last answer is in */ onPaid: (pay: number) => void; onClose: () => void}) {
+  useHoldLane()
   const [picks, setPicks] = useState<number[]>([]), [ix, setIx] = useState(0)
   const done = ix >= slip.length, at = Math.min(ix, slip.length - 1), answered = picks.length > at, q = slip[at]!
   const over = picks.length === slip.length

@@ -5,6 +5,8 @@ import {useEffect, useRef, useState, type ReactNode} from 'react'
 import {MUSIC_STEPS, type HoodSettings} from '@/lib/life/hood/save'
 import {Icon} from './Icons'
 import {Spin} from './Spin'
+import {CardBtn, LgCard} from './card/Card'
+import {useHoldLane} from './card/bus'
 import css from './hood.module.css'
 
 type W = (k: string, extra?: Record<string, string>) => string
@@ -97,6 +99,7 @@ export function Cinematic({lines, w, reduced, onBeat, onDone, ms = 2800}: {lines
 }
 
 export function Pause({w, mark, crest, club, name, thought, onResume, onMap, onBag, onCupboard, onSettings, onHelp, onQuit, cloud, onCloud}: {cloud?: 'off' | 'out' | 'in'; onCloud?: () => void; w: W; mark?: string | null; crest?: string | null; club: string; name: string; /** the one line he leaves with (resume.ts → thoughtOf) */ thought?: string | null; onResume: () => void; onMap: () => void; onBag: () => void; onCupboard?: () => void; onSettings: () => void; onHelp: () => void; onQuit: () => void}) {
+  useHoldLane()
   const first = useRef<HTMLButtonElement | null>(null)
   useEffect(() => { first.current?.focus({preventScroll: true}) }, [])
   const items: [string, () => void, 'chevron' | 'map' | 'bag' | 'back', boolean?][] = [[w('hood.pause.resume'), onResume, 'chevron', true], [w('hood.pause.map'), onMap, 'map'], [w('hood.pause.bag'), onBag, 'bag'], ...(onCupboard ? [[w('hood.pause.cupboard'), onCupboard, 'chevron'] as [string, () => void, 'chevron']] : []), [w('hood.pause.settings'), onSettings, 'chevron'], [w('hood.pause.help'), onHelp, 'chevron'], [w('hood.pause.quit'), onQuit, 'back']]
@@ -132,6 +135,7 @@ function Switch({label, on, onChange, w}: {label: string; on: boolean; onChange:
 }
 
 export function Settings({w, s, quality, onChange, onBack, children}: {w: W; s: HoodSettings; quality: 'lite' | 'high'; onChange: (s: HoodSettings) => void; onBack: () => void; /** more rows of his own (HudSettings) */ children?: ReactNode}) {
+  useHoldLane()
   return (
     <section className={css.lgScreen + ' ' + css.lgPanelPage} data-solid="true" aria-label={w('hood.set.title')} data-life="hood-settings">
       <div className={css.lgBar}><button type="button" className={css.lgIconBtn} aria-label={w('hood.back')} onClick={onBack}><Icon n="back" /></button><span className={css.lgBrandMark}>{w('hood.brand')}</span><span style={{inlineSize: 44}} /></div>
@@ -159,6 +163,7 @@ export function Settings({w, s, quality, onChange, onBack, children}: {w: W; s: 
 }
 
 export function Help({w, onBack}: {w: W; onBack: () => void}) {
+  useHoldLane()
   return (
     <section className={css.lgScreen + ' ' + css.lgPanelPage} data-solid="true" aria-label={w('hood.help.title')} data-life="hood-help">
       <div className={css.lgBar}><button type="button" className={css.lgIconBtn} aria-label={w('hood.back')} onClick={onBack}><Icon n="back" /></button><span className={css.lgBrandMark}>{w('hood.brand')}</span><span style={{inlineSize: 44}} /></div>
@@ -172,20 +177,12 @@ export function Help({w, onBack}: {w: W; onBack: () => void}) {
 }
 
 export function JobCard({w, title, onGo, onMap}: {w: W; title: string; onGo: () => void; onMap: () => void}) {
-  const ref = useRef<HTMLButtonElement | null>(null)
-  useEffect(() => { ref.current?.focus({preventScroll: true}) }, [])
   return (
-    <section className={css.lgScreen + ' ' + css.lgCardWrap} data-solid="true" aria-label={w('hood.card.kicker')} data-life="hood-card">
-      <div className={css.lgCard}>
-        <span className={css.lgJobTick}><Icon n="check" /></span>
-        <p className={css.lgKicker}>{w('hood.card.kicker')}</p>
-        <h2>{title}</h2>
-        <p>{w('hood.card.line')}</p>
-        <div className={css.lgCardStats}><div><small>{w('hood.card.steps')}</small><b>3 / 3</b></div><div><small>{w('hood.card.cash')}</small><b>0</b></div></div>
-        <button ref={ref} type="button" className={css.lgBtn + ' min-h-tap'} data-primary="true" onClick={onGo}>{w('hood.card.go')}<Icon n="chevron" /></button>
-        <button type="button" className={css.lgBtn} data-quiet="true" onClick={onMap}>{w('hood.card.map')}<Icon n="map" /></button>
-      </div>
-    </section>
+    <LgCard kind="dialog" tone="win" label={w('hood.card.kicker')} kicker={w('hood.card.kicker')} title={title} life="hood-card"
+      actions={<><CardBtn primary onClick={onGo} i={0}>{w('hood.card.go')}</CardBtn><CardBtn quiet onClick={onMap} i={1}>{w('hood.card.map')}</CardBtn></>}>
+      <p>{w('hood.card.line')}</p>
+      <div className={css.lgCardStats}><div><small>{w('hood.card.steps')}</small><b>3 / 3</b></div><div><small>{w('hood.card.cash')}</small><b>0</b></div></div>
+    </LgCard>
   )
 }
 
@@ -207,32 +204,25 @@ export type StoryCardView = {
   go: string
 }
 
-/** a chapter's title card, the aftermath, the end of a stage: full-screen, a painted plate behind (or the drawn dusk), one way on */
+/** a chapter's title card, the aftermath, the end of a stage: the card system's chapter (card/Card.tsx) — the painted
+ *  plate (or the street's film) behind under the floodlight, the title huge, the way on in the thumbs' reach */
 export function StoryCard({view, onGo, reduced = false}: {view: StoryCardView; onGo: () => void; reduced?: boolean}) {
-  const ref = useRef<HTMLButtonElement | null>(null)
-  useEffect(() => { ref.current?.focus({preventScroll: true}) }, [view])
   return (
-    <section className={css.lgScreen + ' ' + css.lgStory} data-kind={view.kind} data-plate={!!view.plate} aria-label={view.title} data-life="hood-story">
-      {view.film && !reduced && <span className={css.lgStoryPlate} aria-hidden="true"><video src={view.film} autoPlay muted loop playsInline preload="auto" poster={view.plate ?? undefined} /></span>}
-      {view.plate && !(view.film && !reduced) && <span className={css.lgStoryPlate} aria-hidden="true">{/* eslint-disable-next-line @next/next/no-img-element */}<img src={view.plate} alt="" decoding="async" /></span>}
-      <span className={css.lgStoryShade} aria-hidden="true" />
-      <div className={css.lgStoryIn}>
-        <p className={css.lgKicker + ' ' + css.lgIn}>{view.kicker}</p>
-        <h1 className={css.lgStoryTitle + ' ' + css.lgIn} style={{'--i': 1} as React.CSSProperties}>{view.title}</h1>
-        {view.lines.map((l, i) => <p key={i} className={css.lgStoryLine + ' ' + css.lgIn} style={{'--i': 2 + i} as React.CSSProperties}>{l}</p>)}
-        {view.art && <img className={css.lgStoryArt + ' ' + css.lgIn} src={view.art} alt="" decoding="async" style={{'--i': 2} as React.CSSProperties} />}
-        {view.chips.length > 0 && <ul className={css.lgStoryChips + ' ' + css.lgIn} style={{'--i': 3} as React.CSSProperties}>{view.chips.map((c, i) => <li key={i} data-tone={c.tone}><small>{c.label}</small><b>{c.value}</b></li>)}</ul>}
-        {view.archive && (
-          <aside className={css.lgStoryPaper + ' ' + css.lgIn} style={{'--i': 4} as React.CSSProperties} aria-label={view.archive.kicker}>
-            {view.paper && <img className={css.lgStoryPaperArt} src={view.paper} alt="" decoding="async" />}
-            <small>{view.archive.kicker}</small>
-            {view.archive.date && <p className={css.lgStoryDate}>{view.archive.date}</p>}
-            {view.archive.result && <p className={css.lgStoryResult}><bdi dir="ltr">{view.archive.result}</bdi></p>}
-            {view.archive.title && <p lang={view.archive.titleLocale ?? undefined} dir="auto">{view.archive.title}</p>}
-          </aside>
-        )}
-        <button ref={ref} type="button" className={css.lgBtn + ' min-h-tap ' + css.lgIn} data-primary="true" style={{'--i': 5} as React.CSSProperties} onClick={onGo}>{view.go}<Icon n="chevron" /></button>
-      </div>
-    </section>
+    <LgCard kind="chapter" label={view.title} kicker={view.kicker} title={view.title} plate={view.plate} film={view.film && !reduced ? view.film : null} life="hood-story"
+      tone={view.kind === 'aftermath' ? 'warm' : 'note'} key={view.title}
+      actions={<CardBtn primary onClick={onGo}>{view.go}</CardBtn>}>
+      {view.lines.map((l, i) => <p key={i}>{l}</p>)}
+      {view.art && <img className={css.lgStoryArt} src={view.art} alt="" decoding="async" />}
+      {view.chips.length > 0 && <ul className={css.lgStoryChips}>{view.chips.map((c, i) => <li key={i} data-tone={c.tone}><small>{c.label}</small><b>{c.value}</b></li>)}</ul>}
+      {view.archive && (
+        <aside className={css.lgStoryPaper} aria-label={view.archive.kicker}>
+          {view.paper && <img className={css.lgStoryPaperArt} src={view.paper} alt="" decoding="async" />}
+          <small>{view.archive.kicker}</small>
+          {view.archive.date && <p className={css.lgStoryDate}>{view.archive.date}</p>}
+          {view.archive.result && <p className={css.lgStoryResult}><bdi dir="ltr">{view.archive.result}</bdi></p>}
+          {view.archive.title && <p lang={view.archive.titleLocale ?? undefined} dir="auto">{view.archive.title}</p>}
+        </aside>
+      )}
+    </LgCard>
   )
 }

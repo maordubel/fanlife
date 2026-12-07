@@ -1,0 +1,266 @@
+/*
+ * LIFE · the card system — "Floodlit programme" (docs/life/ui-critique-r4.md).
+ * Printed matter of the terrace (programme pages, ticket stubs, a knitted scarf's edge, the rubber stamp at the turnstile)
+ * lifted off the night glass under a floodlight: paper with grain and a real shadow, big condensed type, the club's
+ * livery knitted along the top. Tokens only (--lg-*), logical properties only, 48px targets, motion off when reduced.
+ */
+.wrap {
+  --paper: var(--lg-paper);
+  --ink: var(--lg-ink);
+  --ink-2: color-mix(in srgb, var(--lg-ink) 72%, var(--lg-paper));
+  --rule: color-mix(in srgb, var(--lg-ink) 22%, transparent);
+  --stripe-a: var(--club-primary, var(--lg-accent));
+  --stripe-b: var(--lg-accent-2, var(--lg-cream));
+  --tone: var(--lg-accent);
+  --e-out: cubic-bezier(.16, 1, .3, 1); --e-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --pad-b: max(16px, env(safe-area-inset-bottom, 0px)); --pad-t: max(12px, env(safe-area-inset-top, 0px));
+  position: absolute; inset: 0; z-index: 40; display: grid; align-content: end; justify-items: center;
+  padding: var(--pad-t) 12px var(--pad-b); pointer-events: none; overflow: hidden;
+}
+.wrap[data-tone='loss'] { --tone: var(--lg-deny, var(--life-scene-awning-red)); }
+.wrap[data-tone='warm'] { --tone: var(--lg-accent); }
+.wrap > * { pointer-events: auto; }
+.wrap > .scrim, .wrap > .plate, .wrap > .flood { pointer-events: none; }
+
+/* the street behind a modal goes quiet: darker at the foot where the paper stands, the floodlight's falloff at the top */
+.scrim {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(120% 70% at 50% 0%, color-mix(in srgb, var(--life-scene-floodlight) 10%, transparent), transparent 60%),
+    linear-gradient(to top, color-mix(in srgb, var(--life-scene-vignette) 86%, transparent) 0%, color-mix(in srgb, var(--life-scene-vignette) 40%, transparent) 55%, color-mix(in srgb, var(--life-scene-vignette) 22%, transparent) 100%);
+  -webkit-backdrop-filter: blur(3px) saturate(.9); backdrop-filter: blur(3px) saturate(.9);
+  animation: cardFade 360ms var(--e-out) both;
+}
+
+/* ───── the paper ───── */
+.paper {
+  position: relative; inline-size: min(100%, 26rem); display: grid; gap: 12px;
+  padding: 26px 20px 18px; border-radius: 6px 6px 18px 18px;
+  background:
+    radial-gradient(140% 90% at 20% 0%, color-mix(in srgb, var(--lg-white) 55%, transparent), transparent 55%),
+    linear-gradient(to bottom, var(--paper), color-mix(in srgb, var(--paper) 92%, var(--lg-ink)));
+  color: var(--ink);
+  box-shadow:
+    0 1px 0 color-mix(in srgb, var(--lg-white) 80%, transparent) inset,
+    0 -1px 0 color-mix(in srgb, var(--lg-ink) 14%, transparent) inset,
+    0 2px 3px color-mix(in srgb, var(--life-scene-black) 30%, transparent),
+    0 22px 48px -12px color-mix(in srgb, var(--life-scene-black) 78%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--life-scene-black) 18%, transparent);
+  transform-origin: 50% 100%;
+  animation: cardRise 520ms var(--e-out) both;
+}
+.wrap[data-leaving='true'] .paper { animation: cardLeave 260ms cubic-bezier(.5, 0, .75, 0) both; }
+.wrap[data-leaving='true'] .scrim { animation: cardFade 260ms reverse both; }
+
+/* the scarf's knitted edge along the top: the club's two colours in stitches */
+.knit {
+  position: absolute; inset-block-start: 0; inset-inline: 0; block-size: 12px; border-start-start-radius: 6px; border-start-end-radius: 6px;
+  background:
+    repeating-linear-gradient(135deg, color-mix(in srgb, var(--life-scene-black) 16%, transparent) 0 2px, transparent 2px 5px),
+    repeating-linear-gradient(90deg, var(--stripe-a) 0 22px, var(--stripe-b) 22px 30px, var(--stripe-a) 30px 52px, var(--lg-ink) 52px 56px);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--life-scene-black) 25%, transparent);
+}
+/* paper grain, alive: a few steps of a fine noise moving (still when motion is reduced) */
+.grain {
+  position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: .16; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .7 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  background-size: 180px 180px;
+  animation: cardGrain 1.2s steps(4) infinite;
+}
+
+.kicker { display: flex; align-items: center; gap: 10px; margin: 0; font-family: var(--lg-head); font-size: .8125rem; letter-spacing: .12em; color: var(--ink-2); }
+.kicker span { padding: 3px 8px 2px; border: 1.5px solid currentColor; border-radius: 3px; }
+.kicker::after { content: ''; flex: 1; block-size: 0; border-block-start: 2px dotted var(--rule); }
+.title { margin: 0; font-family: var(--lg-head); font-weight: 400; font-size: clamp(2rem, 9vw, 2.75rem); line-height: .92; letter-spacing: .005em; text-transform: uppercase; color: var(--ink); text-wrap: balance; }
+.body { display: grid; gap: 10px; font-size: 1rem; line-height: 1.45; color: var(--ink-2); }
+.body > p { margin: 0; }
+.body :is(b, strong) { color: var(--ink); }
+
+/* the ticket stub: the actions sit under a perforated tear with a notch at each end */
+.acts {
+  position: relative; display: grid; gap: 8px; margin-block-start: 6px; padding-block-start: 16px; margin-inline: -20px; padding-inline: 20px;
+  border-block-start: 2px dashed var(--rule);
+}
+.acts::before, .acts::after { content: ''; position: absolute; inset-block-start: -11px; inline-size: 20px; block-size: 20px; border-radius: 50%; background: var(--lg-ink); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--life-scene-black) 30%, transparent); }
+.acts::before { inset-inline-start: -10px; }
+.acts::after { inset-inline-end: -10px; }
+
+/* ───── buttons on paper ───── */
+.btn {
+  --i: 0;
+  position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  min-block-size: 52px; inline-size: 100%; padding: 0 18px; border-radius: 12px; cursor: pointer;
+  font-family: var(--lg-head); font-size: 1.1875rem; letter-spacing: .06em; text-transform: uppercase; text-align: start;
+  color: var(--ink); background: transparent; border: 2px solid var(--ink);
+  transition: transform 120ms var(--e-out), background-color 200ms, color 200ms, box-shadow 200ms;
+  animation: cardBtnIn 420ms var(--e-out) both; animation-delay: calc(160ms + var(--i) * 70ms);
+}
+.btn svg { inline-size: 20px; block-size: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.btn[data-primary='true'] {
+  background: var(--lg-ink); color: var(--lg-paper); border-color: var(--lg-ink);
+  box-shadow: 0 3px 0 var(--stripe-a), 0 10px 18px -10px color-mix(in srgb, var(--life-scene-black) 80%, transparent);
+}
+.btn[data-primary='true'] svg { color: var(--lg-accent); }
+.btn[data-quiet='true'] { border-color: transparent; color: var(--ink-2); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.btn[data-out='true'] { color: color-mix(in srgb, var(--ink) 40%, transparent); border-color: var(--rule); text-decoration: line-through; text-decoration-thickness: 2px; cursor: default; }
+.btn:disabled { cursor: default; }
+@media (hover: hover) and (pointer: fine) {
+  .btn:not(:disabled):hover { transform: scale(1.025); }
+  .btn[data-primary='true']:not(:disabled):hover { box-shadow: 0 4px 0 var(--stripe-a), 0 16px 26px -12px color-mix(in srgb, var(--life-scene-black) 85%, transparent); }
+}
+.btn:not(:disabled):active, .btn[data-press='true'] { transform: scale(1.03, .9); transition-duration: 60ms; }
+.btn[data-deny='true'] { animation: cardDeny 320ms var(--e-out); border-color: var(--lg-deny, var(--life-scene-awning-red)); }
+.btn[data-primary='true']:focus-visible { outline: 3px solid var(--lg-accent); outline-offset: 3px; }
+
+.close { position: absolute; inset-block-start: 18px; inset-inline-end: 10px; z-index: 2; inline-size: 48px; block-size: 48px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer; transition: transform 120ms var(--e-out), background-color 200ms; }
+.paper:has(.close) .kicker { padding-inline-end: 44px; }
+.close svg { inline-size: 22px; block-size: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.close:hover { background: color-mix(in srgb, var(--lg-ink) 8%, transparent); }
+.close:active { transform: scale(.9); }
+
+/* ───── kinds ───── */
+/* dialog: on a phone it stands on the thumbs' edge; at a desk it sits in the middle, a little turned like paper put down */
+@media (min-width: 900px) { .wrap[data-kind='dialog'] { align-content: center; } .wrap[data-kind='dialog'] .paper { transform: rotate(-.6deg); inline-size: min(100%, 30rem); padding: 32px 28px 22px; } .wrap[data-kind='dialog'] .acts { margin-inline: -28px; padding-inline: 28px; } }
+@media (orientation: landscape) and (max-height: 520px) { .wrap[data-kind='dialog'] { align-content: center; } .wrap[data-kind='dialog'] .paper { inline-size: min(100%, 36rem); grid-template-columns: 1fr 1fr; column-gap: 20px; } .wrap[data-kind='dialog'] .acts { grid-column: 2; grid-row: 1 / span 4; align-self: end; margin: 0; padding: 0; border: 0; } .wrap[data-kind='dialog'] .acts::before, .wrap[data-kind='dialog'] .acts::after { display: none; } .title { font-size: 1.75rem; } }
+
+/* sheet: a paper that stays while he plays, over the thumbs' row, no scrim; at a desk, a card at the side */
+.wrap[data-kind='sheet'] { inset: auto 0 0 0; padding-block-end: calc(var(--pad-b) + 180px); }
+.wrap[data-kind='sheet'] .paper { padding-block-start: 22px; gap: 8px; animation-name: cardSheet; }
+@media (min-width: 900px) { .wrap[data-kind='sheet'] { inset: auto auto 0 0; padding: 0 0 calc(var(--pad-b) + 150px) 16px; justify-items: start; } .wrap[data-kind='sheet'] .paper { inline-size: 24rem; transform: rotate(-1deg); } }
+
+/* popup: small, under the masthead, goes by itself */
+.wrap[data-kind='popup'] { inset: var(--stack-b, 140px) 0 auto 0; align-content: start; padding-block: 8px 0; }
+.wrap[data-kind='popup'] .paper { inline-size: min(100%, 22rem); padding: 20px 16px 14px; gap: 6px; animation-name: cardDrop; }
+.wrap[data-kind='popup'] .title { font-size: 1.5rem; }
+
+/* chapter: the whole frame; the plate behind under the floodlight; the title huge, the way on in the thumbs' reach */
+.wrap[data-kind='chapter'] { z-index: 45; align-content: end; padding-block-end: calc(var(--pad-b) + 8px); }
+.plate { position: absolute; inset: 0; overflow: hidden; }
+.plate :is(img, video) { inline-size: 100%; block-size: 100%; object-fit: cover; display: block; animation: cardKen 14s ease-out both; }
+.flood { position: absolute; inset: 0; background: radial-gradient(90% 55% at 70% -5%, color-mix(in srgb, var(--life-scene-floodlight) 30%, transparent), transparent 60%), linear-gradient(to top, var(--lg-navy) 0%, color-mix(in srgb, var(--lg-navy) 70%, transparent) 38%, transparent 75%); animation: cardFade 900ms both; }
+.wrap[data-kind='chapter'] .paper { inline-size: min(100%, 34rem); background: none; box-shadow: none; color: var(--lg-cream); padding: 0 6px; gap: 14px; animation: cardChapter 760ms var(--e-out) both; }
+.wrap[data-kind='chapter'] .knit { position: relative; inset: auto; inline-size: 96px; block-size: 10px; border-radius: 2px; order: -1; }
+.wrap[data-kind='chapter'] .grain { display: none; }
+.wrap[data-kind='chapter'] .kicker { color: var(--lg-cream); }
+.wrap[data-kind='chapter'] .kicker::after { border-color: color-mix(in srgb, var(--lg-cream) 30%, transparent); }
+.wrap[data-kind='chapter'] .title { color: var(--lg-cream); font-size: clamp(3rem, 15vw, 5.5rem); text-shadow: 0 2px 0 color-mix(in srgb, var(--life-scene-black) 40%, transparent), 0 18px 40px color-mix(in srgb, var(--life-scene-black) 60%, transparent); }
+.wrap[data-kind='chapter'] .body { color: color-mix(in srgb, var(--lg-cream) 88%, transparent); font-size: 1.0625rem; }
+.wrap[data-kind='chapter'] .acts { border-color: color-mix(in srgb, var(--lg-cream) 26%, transparent); margin-inline: 0; padding-inline: 0; }
+.wrap[data-kind='chapter'] .acts::before, .wrap[data-kind='chapter'] .acts::after { display: none; }
+.wrap[data-kind='chapter'] .btn { color: var(--lg-cream); border-color: color-mix(in srgb, var(--lg-cream) 60%, transparent); }
+.wrap[data-kind='chapter'] .btn[data-primary='true'] { background: var(--lg-accent); color: var(--lg-on-accent); border-color: var(--lg-accent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--lg-on-accent) 20%, transparent) inset, 0 14px 30px -12px color-mix(in srgb, var(--lg-accent) 70%, transparent); }
+.wrap[data-kind='chapter'] .btn[data-primary='true'] svg { color: var(--lg-on-accent); }
+@media (min-width: 900px) { .wrap[data-kind='chapter'] { justify-items: start; padding-inline: 8vw; padding-block-end: 9vh; } }
+
+/* ───── the lane: toasts, the place, the banner — one column under the masthead, queued ───── */
+.lane {
+  position: absolute; inset-inline: 0; inset-block-start: calc(var(--stack-b, 136px) + 8px); z-index: 30;
+  display: grid; justify-items: center; gap: 6px; margin: 0; padding: 0 12px; list-style: none; pointer-events: none;
+}
+@media (min-width: 900px) { .lane { inset-block-start: calc(max(16px, env(safe-area-inset-top, 0px)) + 4px); } }
+.toast, .place, .banner {
+  display: inline-flex; align-items: center; gap: 10px; max-inline-size: min(100%, 24rem);
+  color: var(--lg-cream); border-radius: 999px;
+  background: color-mix(in srgb, var(--lg-navy) 86%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--life-scene-floodlight) 30%, transparent), 0 0 0 1px color-mix(in srgb, var(--lg-cream) 14%, transparent), 0 12px 26px -14px color-mix(in srgb, var(--life-scene-black) 90%, transparent);
+  animation: laneIn 300ms cubic-bezier(.34, 1.56, .64, 1) both;
+}
+.toast { padding: 6px 16px 6px 6px; font-size: .9375rem; line-height: 1.2; }
+.toast > i { flex: none; inline-size: 30px; block-size: 30px; display: grid; place-items: center; border-radius: 50%; background: var(--lg-accent); color: var(--lg-on-accent); }
+.toast[data-tone='down'] > i { background: var(--lg-deny, var(--life-scene-awning-red)); color: var(--lg-cream); }
+.toast[data-tone='note'] > i { background: var(--lg-cream); color: var(--lg-navy); }
+.toast svg, .place svg { inline-size: 17px; block-size: 17px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.place { padding: 8px 18px 8px 12px; border-radius: 14px; }
+.place svg { color: var(--lg-accent); inline-size: 20px; block-size: 20px; }
+.place span { display: grid; }
+.place small { font-size: .6875rem; letter-spacing: .14em; text-transform: uppercase; color: color-mix(in srgb, var(--lg-cream) 80%, transparent); }
+.place b { font-family: var(--lg-head); font-weight: 400; font-size: 1.25rem; letter-spacing: .04em; text-transform: uppercase; line-height: 1.05; }
+/* the banner: a ribbon of enamel in the club's accent (major) or a printed strip (minor) */
+.banner { flex-direction: column; gap: 0; padding: 8px 22px 9px; border-radius: 4px; text-align: center; clip-path: polygon(0 0, 100% 0, 97% 50%, 100% 100%, 0 100%, 3% 50%); }
+.banner b { font-family: var(--lg-head); font-weight: 400; font-size: 1.375rem; letter-spacing: .05em; text-transform: uppercase; line-height: 1; }
+.banner span { font-size: .8125rem; color: color-mix(in srgb, var(--lg-cream) 85%, transparent); }
+.banner[data-major='true'] { background: var(--lg-accent); color: var(--lg-on-accent); padding: 10px 30px 11px; }
+.banner[data-major='true'] b { font-size: 1.75rem; }
+.banner[data-major='true'] span { color: color-mix(in srgb, var(--lg-on-accent) 80%, transparent); }
+:is(.toast, .place, .banner)[data-phase='exit'] { animation: laneOut 220ms ease-in both; }
+
+/* the reward stamp: the turnstile's rubber stamp, thumped on the glass beside the masthead, in the club's ink */
+.stamp {
+  position: absolute; z-index: 31; inset-block-start: calc(var(--stack-b, 136px) + 56px); inset-inline-end: 18px;
+  inline-size: 132px; block-size: 132px; display: grid; place-items: center; pointer-events: none;
+  color: var(--lg-accent); transform: rotate(-12deg);
+  filter: drop-shadow(0 0 18px color-mix(in srgb, var(--lg-accent) 45%, transparent));
+  animation: stampThump 460ms cubic-bezier(.2, 1.6, .4, 1) both;
+}
+.stamp[data-kind='missed'], .stamp[data-kind='let-go'] { color: var(--lg-deny, var(--life-scene-awning-red)); filter: drop-shadow(0 0 14px color-mix(in srgb, var(--lg-deny, var(--life-scene-awning-red)) 40%, transparent)); }
+.stamp svg { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; fill: none; stroke: currentColor; }
+.stamp circle:first-child { stroke-width: 7; stroke-dasharray: 3 2.2; }
+.stamp circle:last-child { stroke-width: 2.5; }
+.stamp span { max-inline-size: 100px; text-align: center; font-family: var(--lg-head); font-size: 1.375rem; line-height: .95; letter-spacing: .04em; text-transform: uppercase; text-shadow: 0 0 1px currentColor; }
+.stamp[data-phase='exit'] { animation: laneOut 300ms ease-in both; }
+@media (min-width: 900px) { .stamp { inset-block-start: 180px; inset-inline-end: auto; inset-inline-start: calc(50% + 140px); inline-size: 156px; block-size: 156px; } }
+
+/* ───── what the cards print ───── */
+.lead { font-family: var(--lg-head); font-size: 1.625rem; line-height: 1.05; letter-spacing: .01em; text-transform: uppercase; color: var(--ink); text-wrap: balance; }
+.missBig { display: block; font-size: clamp(3.75rem, 19vw, 6.5rem); line-height: .82; letter-spacing: -.01em; color: var(--tone); text-shadow: 2px 2px 0 color-mix(in srgb, var(--lg-ink) 14%, transparent); transform: rotate(-2deg); transform-origin: 0 100%; animation: cardStampIn 520ms cubic-bezier(.2, 1.6, .4, 1) 120ms both; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.two .btn { justify-content: center; text-align: center; font-size: 1rem; line-height: 1.05; padding-inline: 10px; min-block-size: 60px; }
+.two .btn svg { display: none; }
+.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.three .btn { justify-content: center; padding-inline: 6px; }
+.say { margin: 0; font-style: italic; font-size: 1.0625rem; line-height: 1.4; color: var(--ink-2); }
+.cutting { margin: 0; padding: 12px 14px; border: 1px solid var(--rule); background: color-mix(in srgb, var(--lg-ink) 5%, transparent); font-family: var(--font-courier), ui-monospace, monospace; font-size: .9375rem; line-height: 1.45; color: var(--ink); transform: rotate(-.6deg); }
+.wrong { margin: 0; font-size: .875rem; font-weight: 600; color: var(--lg-deny, var(--life-scene-awning-red)); }
+.shirt { justify-self: center; inline-size: min(52vw, 220px); aspect-ratio: 1; object-fit: contain; filter: drop-shadow(0 16px 18px color-mix(in srgb, var(--life-scene-black) 40%, transparent)); animation: cardHang 900ms var(--e-out) both; transform-origin: 50% 0; }
+/* the note: front and back of one paper, turned in place */
+.face { display: grid; gap: 8px; animation: cardTurn 520ms var(--e-out) both; }
+.face small { font-family: var(--lg-head); font-size: .8125rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
+.face b { font-family: var(--lg-head); font-weight: 400; font-size: 2rem; line-height: .98; text-transform: uppercase; color: var(--ink); }
+.face i { font-family: var(--font-courier), ui-monospace, monospace; font-size: 1.25rem; line-height: 1.25; color: var(--ink); transform: rotate(-.8deg); }
+.face span { font-size: .9375rem; font-weight: 600; color: var(--ink); }
+/* a gesture: the thing his hands do, drawn, beside the words */
+.pick { --i: 0; display: grid; grid-template-columns: 44px 1fr; align-items: center; gap: 12px; min-block-size: 64px; padding: 8px 14px; border-radius: 12px; border: 2px solid var(--ink); background: transparent; color: var(--ink); text-align: start; font-size: 1.0625rem; line-height: 1.25; cursor: pointer; transition: transform 120ms var(--e-out), background-color 200ms, color 200ms; animation: cardBtnIn 420ms var(--e-out) both; animation-delay: calc(160ms + var(--i) * 70ms); }
+.pick svg { inline-size: 40px; block-size: 40px; color: var(--ink); }
+@media (hover: hover) and (pointer: fine) { .pick:hover { background: var(--lg-ink); color: var(--lg-paper); transform: scale(1.02); } .pick:hover svg { color: var(--lg-accent); } }
+.pick:active { transform: scale(1.02, .92); transition-duration: 60ms; }
+@media (min-width: 900px) { .wrap[data-kind='dialog'][data-plate='true'] { align-content: end; justify-items: start; padding-inline: 6vw; padding-block-end: 6vh; } .wrap[data-plate='true'] .paper { inline-size: min(100%, 34rem); } }
+/* the kitchen table: Dad's list in his hand */
+.list { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; counter-reset: q; }
+.list li { display: grid; gap: 4px; counter-increment: q; }
+.q { font-family: var(--font-courier), ui-monospace, monospace; font-size: 1.0625rem; font-style: italic; color: var(--ink); }
+.q::before { content: counter(q) '. '; }
+.list li[data-state='done'] .q { text-decoration: line-through; text-decoration-color: var(--tone); text-decoration-thickness: 2px; }
+.list em { font-family: var(--font-courier), ui-monospace, monospace; font-size: .875rem; color: var(--ink-2); }
+.ways { display: flex; flex-wrap: wrap; gap: 6px; }
+.ways button { min-block-size: 44px; padding-inline: 14px; border-radius: 999px; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); font-weight: 600; cursor: pointer; transition: transform 120ms var(--e-out), background-color 200ms, color 200ms; }
+.ways button:hover { background: var(--lg-ink); color: var(--lg-paper); }
+.ways button:active { transform: scale(.94); }
+.foot { margin: 2px 0 0; padding-block-start: 8px; border-block-start: 2px dotted var(--rule); font-size: .875rem; line-height: 1.35; color: var(--ink-2); }
+.signin { display: grid; gap: 8px; }
+.signin :global(.wk-btn) { min-block-size: 48px; }
+
+/* ───── motion ───── */
+@keyframes cardFade { from { opacity: 0; } }
+@keyframes cardStampIn { 0% { opacity: 0; transform: rotate(-2deg) scale(1.6); } 60% { opacity: 1; transform: rotate(-3deg) scale(.96); } 100% { transform: rotate(-2deg) scale(1); } }
+@keyframes cardTurn { from { opacity: 0; transform: perspective(700px) rotateY(-70deg); } }
+@keyframes cardHang { 0% { opacity: 0; transform: rotate(-6deg) translateY(-14px); } 60% { opacity: 1; transform: rotate(2deg); } 100% { transform: none; } }
+@keyframes cardRise { 0% { opacity: 0; transform: translateY(48px) rotate(1.5deg) scale(.96); } 60% { opacity: 1; } 100% { transform: none; } }
+@keyframes cardLeave { to { opacity: 0; transform: translateY(32px) rotate(-1deg) scale(.97); } }
+@keyframes cardSheet { from { opacity: 0; transform: translateY(100%); } }
+@keyframes cardDrop { from { opacity: 0; transform: translateY(-18px) scale(.96); } }
+@keyframes cardChapter { from { opacity: 0; transform: translateY(26px); letter-spacing: .06em; } }
+@keyframes cardBtnIn { from { opacity: 0; transform: translateY(10px); } }
+@keyframes cardDeny { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-7px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(2px); } }
+@keyframes cardGrain { 0% { background-position: 0 0; } 25% { background-position: -40px 22px; } 50% { background-position: 30px -36px; } 75% { background-position: -18px -12px; } 100% { background-position: 0 0; } }
+@keyframes cardKen { from { transform: scale(1.08); } to { transform: scale(1); } }
+@keyframes laneIn { from { opacity: 0; transform: translateY(-14px) scale(.9); } }
+@keyframes laneOut { to { opacity: 0; transform: translateY(-8px) scale(.96); } }
+@keyframes stampThump { 0% { opacity: 0; transform: rotate(-4deg) scale(1.9); } 55% { opacity: 1; transform: rotate(-13deg) scale(.94); } 100% { transform: rotate(-12deg) scale(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .wrap *, .wrap *::before, .wrap *::after, .lane *, .stamp { animation: none !important; transition-duration: 0s !important; }
+  .btn:active, .btn[data-press='true'], .btn:hover { transform: none !important; }
+  .btn[data-deny='true'] { outline: 3px solid var(--lg-deny, var(--life-scene-awning-red)); outline-offset: 2px; }
+}
+[data-reduced='true'] .wrap *, [data-reduced='true'] .wrap *::before, [data-reduced='true'] .wrap *::after, [data-reduced='true'] .lane *, [data-reduced='true'] .stamp, .lane[data-reduced='true'] * { animation: none !important; transition-duration: 0s !important; }

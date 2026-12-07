@@ -31,6 +31,7 @@ Adding a rule: write `docs/rules/<next number>.md` and add one line here under i
 - [life-bridges](life-bridges.md) · LIFE: bridges are the transitions of a life (age jump, the scarf, matchday morning, dial to floodlight, the gate, the walk home, the morning after, the shirt in the street): data with a lens in film.ts, a cut and never a fact, at most 8 s, skippable, held frames with reduced motion (30.11.2026)
 - [life-story-watch](life-story-watch.md) · LIFE always has a mission in front of you (approaches, complication, convergence, aftermath); a film is a recorded link or nothing; the studio is asked, not triggered (23.11.2026)
 - [life-ui-language](life-ui-language.md) · LIFE's UI language: corners and an empty middle, glass at 4.5:1 over what is measured under it, action states read off the sim, 48px targets, a HUD that is his (6.12.2026)
+- [life-ui-placement-r4](life-ui-placement-r4.md) · LIFE's HUD placement and card system: one reading cluster on top, one thumb arc below, the middle 60% and the hero clear, three layouts, every pop-up one queued card family (7.12.2026)
 - [life-worker-art](life-worker-art.md) · THE WORKER's art in LIFE: Tel Aviv art and films for Tel Aviv, universal art for every city, Hapoel's own stays in Hapoel's pack (24.11.2026)
 - [39](039.md) · THE WORKER LIFE is a GAME RUNTIME, not a fourteenth gate
 - [40](040.md) · THE WORKER LIFE is drawn with Maor's concept boards, not around them

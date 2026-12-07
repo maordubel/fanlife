@@ -5,6 +5,7 @@ import type {FilmId} from '@/lib/life/hood/film'
 import type {KioskWindow, WardrobeView} from '@/lib/life/hood/wardrobe'
 import {Icon} from './Icons'
 import css from './hood.module.css'
+import {useHoldLane} from './card/bus'
 
 type W = (k: string, extra?: Record<string, string>) => string
 
@@ -13,6 +14,7 @@ function Tag({w, k}: {w: W; k: Kept}) {
 }
 
 export function Cupboard({w, c, crest, art, links, onBuy, onFilm, onClose, onTab, ward = null, kiosk = null, onWear, onLucky, onRetire, onAgain}: {w: W; /** his shirts: tap one to put it on (`wardrobe.ts`) */ ward?: WardrobeView | null; /** the shirt in the kiosk's window, only when he came from the kiosk counter */ kiosk?: KioskWindow | null; onWear?: (year: number) => void; onLucky?: (year: number | null) => void; onRetire?: (year: number) => void; onAgain?: (year: number) => void; c: Model; crest: string | null; /** a painted picture of a kept thing, where one exists */ art: (id: string) => string | null; links: {album: string; kits: string; archive: string}; onBuy: (year: number) => void; onFilm: (id: FilmId) => void; onClose: () => void; onTab: (to: 'map' | 'bag') => void}) {
+  useHoldLane()
   const things = c.shelf.filter(k => k.id !== 'shirt'), first = c.shelf.find(k => k.id === 'shirt') ?? null
   return (
     <section className={css.lgScreen + ' ' + css.lgCup} data-solid="true" aria-label={w('hood.cup.title')} data-life="hood-cupboard">

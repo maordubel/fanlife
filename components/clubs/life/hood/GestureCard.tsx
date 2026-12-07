@@ -2,9 +2,11 @@
 /**
  * LIFE · the hood — A GESTURE (lib/life/hood/gesture.ts): one picture, one line somebody says, three things his hands
  * can do. Each is drawn as the thing itself (the cloth's end, the coat, the rail, the knot), never as an answer.
+ * Round 4: a dialog of the card system (card/Card.tsx), the painted plate behind it.
  */
-import css from './hood.module.css'
 import type {GestureView} from '@/lib/life/hood/gesture'
+import {LgCard} from './card/Card'
+import c from './card/card.module.css'
 
 const GLYPH: Record<GestureView['picks'][number]['icon'], string> = {
   // the banner's end lifted · a coat on its collar · a cloth laid over a rail · a knot · a hand holding an end · a scarf handed on
@@ -22,22 +24,14 @@ const GLYPH: Record<GestureView['picks'][number]['icon'], string> = {
 
 export function GestureCard({w, view, plate, onPick}: {w: (k: string, v?: Record<string, string>) => string; view: GestureView; plate?: string | null; onPick: (id: string) => void}) {
   return (
-    <section className={css.lgScreen + ' ' + css.lgGesture} aria-label={w(view.titleKey)} data-life="hood-gesture" data-gesture={view.id}>
-      {plate && <span className={css.lgStoryPlate} aria-hidden="true">{/* eslint-disable-next-line @next/next/no-img-element */}<img src={plate} alt="" decoding="async" /></span>}
-      {plate && <span className={css.lgStoryShade} aria-hidden="true" />}
-      <div className={css.lgGestureIn}>
-        <p className={css.lgKicker + ' ' + css.lgIn}>{w(view.kickerKey)}</p>
-        <h1 className={css.lgStoryTitle + ' ' + css.lgIn} style={{'--i': 1} as React.CSSProperties}>{w(view.titleKey)}</h1>
-        <p className={css.lgGestureSay + ' ' + css.lgIn} style={{'--i': 2} as React.CSSProperties}>{w(view.sayKey, view.sayArgs)}</p>
-        <div className={css.lgGesturePicks}>
-          {view.picks.map((p, i) => (
-            <button key={p.id} type="button" className={css.lgGesturePick + ' min-h-tap ' + css.lgIn} style={{'--i': 3 + i} as React.CSSProperties} data-life={`hood-gesture-${p.id}`} onClick={() => onPick(p.id)}>
-              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d={GLYPH[p.icon]} /></svg>
-              <span>{w(p.key, p.args)}</span>
-            </button>
-          ))}
-        </div>
-      </div>
-    </section>
+    <LgCard kind="dialog" tone="warm" label={w(view.titleKey)} kicker={w(view.kickerKey)} title={w(view.titleKey)} plate={plate} life="hood-gesture"
+      actions={view.picks.map((p, i) => (
+        <button key={p.id} type="button" className={c.pick + ' min-h-tap'} style={{'--i': i} as React.CSSProperties} data-life={`hood-gesture-${p.id}`} onClick={() => onPick(p.id)}>
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d={GLYPH[p.icon]} /></svg>
+          <span>{w(p.key, p.args)}</span>
+        </button>
+      ))}>
+      <p className={c.say} data-gesture={view.id}>{w(view.sayKey, view.sayArgs)}</p>
+    </LgCard>
   )
 }

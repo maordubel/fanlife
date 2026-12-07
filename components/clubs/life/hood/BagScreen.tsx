@@ -6,6 +6,7 @@ import type {CardThing, StickerWing} from '@/lib/life/hood/things'
 import {LifeSticker} from './LifeSticker'
 import {Icon, type IconName} from './Icons'
 import css from './hood.module.css'
+import {useHoldLane} from './card/bus'
 
 type W = (k: string, extra?: Record<string, string>) => string
 const ICON: Record<string, IconName> = {scarf: 'scarf', ticket: 'ticket', pass: 'pass', bag: 'bag', batteries: 'battery', 'dads-scarf': 'scarf', 'carry:battery': 'battery', 'keep:scarf': 'scarf', 'keep:ticket': 'ticket', 'keep:box': 'pass'}
@@ -37,6 +38,7 @@ function Figure({scarf, accent, second}: {scarf: boolean; accent: string; second
 }
 
 export function BagScreen({w, items, cards = [], cardsAll = 0, wing, accent, second, onWear, onClose, onTab, onCupboard, onAlbum}: {w: W; /** the album on the glass (a page to a season) */ onAlbum?: () => void; items: BagItem[]; /** THE ALBUM's stickers found in the street */ cards?: CardThing[]; cardsAll?: number; /** THE ALBUM's wing: the stickers wear its face */ wing?: StickerWing; accent: string; second: string; onWear: (on: boolean) => void; onClose: () => void; onTab: () => void; /** to what the life kept (the cupboard) */ onCupboard?: () => void}) {
+  useHoldLane()
   const [sel, setSel] = useState<BagId>('scarf')
   const it = items.find(i => i.id === sel) ?? items[0]!
   const wearing = items.find(i => i.id === 'scarf')?.worn ?? false
