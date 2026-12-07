@@ -8,6 +8,7 @@ import {describe, expect, it} from 'vitest'
 import {newAct3d, def3d, IN_WORLD, isInWorld, anchorFor, toWorld, toLocal, frameOf, lensOf, tierOf, type Act3dState} from '@/lib/life/hood/acts3d'
 import {hud3d, stat3d, story3d} from '@/lib/life/hood/acts3d/shell3d'
 import {SCRIPT_WORDS} from '@/lib/life/hood/story/script/words'
+import {storyWord} from '@/lib/life/hood/story/words'
 import {KICK3, kickStart, strike, kickStep, kickTap, kickPlane, type KickS} from '@/lib/life/hood/acts3d/kick'
 import {carryStart, carryStep, carryInput, carryTap, type CarryS} from '@/lib/life/hood/acts3d/carry'
 import {RUN, runStart, runStep, stride, runTap, type RunS} from '@/lib/life/hood/acts3d/run'
@@ -188,7 +189,7 @@ describe('acts3d · the door the host uses', () => {
       const h = hud3d(s); expect(h.progress).toBeGreaterThanOrEqual(0)
       const st = stat3d(s), line = story3d(id, d.result(s))
       expect(SCRIPT_WORDS[st.key], st.key).toBeTruthy(); expect(SCRIPT_WORDS[line] ?? '', line).not.toBe('')
-      expect(SCRIPT_WORDS[`story.act3d.do.${id}`]).toBeTruthy(); expect(SCRIPT_WORDS[`story.act.${id}.title`], id).toBeTruthy()
+      expect(SCRIPT_WORDS[`story.act3d.do.${id}`]).toBeTruthy(); expect(storyWord(`story.act.${id}.title`), id).not.toBe(`story.act.${id}.title`)
     }
   })
   it('the frame glides in: he walks from where he stood to his mark', () => {

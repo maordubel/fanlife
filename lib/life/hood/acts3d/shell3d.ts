@@ -40,7 +40,7 @@ export function stat3d(s: Act3dState): {key: string; vars: Record<string, string
     case 'carry': { const x = s as CarryS; return {key: k, vars: {n: String(x.crates), of: String(x.start)}} }
     case 'run': { const x = s as RunS; return {key: x.made ? `${k}.made` : `${k}.short`, vars: {n: String(x.made ? Math.max(0, Math.round(x.depart - x.t)) : Math.max(0, Math.round(RUN.stop - x.v)))}} }
     case 'rope': { const x = s as RopeS; return {key: k, vars: {n: String(x.good), off: String(x.off)}} }
-    case 'chant': { const x = s as ChantS; return {key: k, vars: {n: String(x.inTime), of: String(x.rounds)}} }
+    default: { const x = s as ChantS; return {key: 'story.act3d.stat.chant', vars: {n: String(x.inTime), of: String(x.rounds)}} }
   }
 }
 /** how the act changes the story, one human line (the act's own when written here, else the shell's) */

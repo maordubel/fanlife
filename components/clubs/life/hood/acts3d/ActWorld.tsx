@@ -33,7 +33,7 @@ export const ENTRY_S = 1.4
 /** how many more goes an act offers after a result short of three stars */
 export const WORLD_AGAIN = 2
 /** how often the intro's demo presses the tap way (the act plays itself under the title) */
-const DEMO_TAP: Record<Act3dState['kind'], number> = {kick: 1.5, carry: 0.7, run: 0.5, rope: 0.9, chant: 0.4}
+const DEMO_TAP: Record<Act3dState['kind'], number> = {kick: 1.5, carry: 0.7, run: 0.5, rope: 0.9, chant: 0.4, spray: 1}
 
 export function ActWorld({w, act, seed, mode, v, level = 0, reduced = false, anchor, from, frameRef, onDone}: {
   w: W; act: ActId; seed: number; mode?: string; v?: string; level?: number; reduced?: boolean
@@ -45,7 +45,7 @@ export function ActWorld({w, act, seed, mode, v, level = 0, reduced = false, anc
 }) {
   const wrap = useRef<HTMLDivElement>(null)
   const make = useCallback((sd: number) => newAct3d(act, {seed: sd, level, mode, v}), [act, level, mode, v])
-  const st = useRef<Act3dState>(make(seed)), demo = useRef<Act3dState>(make(DEMO.seed)), demoT = useRef(0)
+  const st = useRef<Act3dState>(make(seed)), demo = useRef<Act3dState>(make(DEMO.seed)), demoT = useRef(0), demoEnd = useRef(0)
   const juice = useRef<Juice>(newJuice()), still = useRef(reduced), life = useRef(0), stamped = useRef(false)
   const view = useRef({aspect: 0.5, center: {x: 0.5, y: 0.5}})
   const [, setTick] = useState(0), [goes, setGoes] = useState(0), [finger, setFinger] = useState<{x: number; y: number} | null>(null)
