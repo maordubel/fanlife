@@ -15,6 +15,6 @@ export async function GET(r:Request){
  const src=await fetch(original(pic.id),{signal:AbortSignal.timeout(45e3)});if(!src.ok)return new Response('Library unavailable',{status:502})
  const buf=Buffer.from(await src.arrayBuffer()),img=sharp(buf,{limitInputPixels:3e8}).rotate(),m=await img.metadata()
  const W=m.width??1,H=m.height??1,left=Math.round(reg.x*W),top=Math.round(reg.y*H),width=Math.max(1,Math.round(reg.w*W)),height=Math.max(1,Math.round(reg.h*H))
- const out=await sharp(buf,{limitInputPixels:3e8}).rotate().extract({left,top,width:Math.min(width,W-left),height:Math.min(height,H-top)}).resize(w,h,{fit:'cover',position:'attention',kernel:'lanczos3'}).flatten({background:'#f4ecd8'}).jpeg({quality:92,chromaSubsampling:'4:4:4'}).toBuffer()
+ const out=await sharp(buf,{limitInputPixels:3e8}).rotate().extract({left,top,width:Math.min(width,W-left),height:Math.min(height,H-top)}).resize(w,h,{fit:'cover',position:'attention',kernel:'lanczos3'}).flatten({background:{r:244,g:236,b:216}}).jpeg({quality:92,chromaSubsampling:'4:4:4'}).toBuffer()
  return new Response(new Uint8Array(out),{headers:{'Content-Type':'image/jpeg','Cache-Control':'public, max-age=31536000, immutable'}})
 }
