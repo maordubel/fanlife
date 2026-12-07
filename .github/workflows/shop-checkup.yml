@@ -37,3 +37,15 @@ jobs:
           for n in h['notes']: print('::warning title=Shop::'+n.replace('\n',' '))
           sys.exit(0 if h['ok'] else 1)
           PY
+      # the eBay channel (7.12.2026): list a few, read new orders, make the print orders, send tracking back, keep the promotions
+      - name: eBay channel
+        if: always()
+        env:
+          URL: ${{ vars.FAN_LIFE_RESEARCH_URL }}
+          CRON_SECRET: ${{ secrets.FAN_LIFE_CRON_SECRET }}
+        run: |
+          set -euo pipefail
+          code=$(curl --silent --show-error --max-time 150 -X POST -o ebay.json -w '%{http_code}' -H "Authorization: Bearer $CRON_SECRET" -H 'Content-Type: application/json' -d '{}' "$URL/api/master/shop/ebay")
+          cat ebay.json; echo
+          if [ "$code" != "200" ]; then echo "::error title=eBay channel answered $code::$(head -c 300 ebay.json)"; exit 1; fi
+          python3 -c "import json;r=json.load(open('ebay.json'))['run'];print(f\"listed {r['listed']} · orders {r['orders']}\");[print('::warning title=eBay::'+n) for n in r['notes']]"
