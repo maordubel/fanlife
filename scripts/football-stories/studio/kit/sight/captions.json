@@ -799,6 +799,20 @@
 ],
 "id": "beat:job-11485d34-d377-4574-8e89-fea2ac68b8e6/42104419-775013e53c2c9f86"
 },
+"0b8200dd3cf34bfc": {
+"caption": "An isolated technical drawing of a football goal against a plain background.",
+"people": 0,
+"faces": false,
+"action": "goal framing",
+"place": "pitch",
+"era": "1970s",
+"mood": "calm",
+"avoid": [
+"goal celebration",
+"match action"
+],
+"id": "beat:job-e495c9ee-e67e-4f57-9cb6-a20fb8fb10d9/white-football-goal-isolated-object-138710d1-9e46ffa9707eac50"
+},
 "0b87bbe7d20449ec": {
 "caption": "A green short-sleeved football jersey with thin white vertical stripes, a V-neck, and printed chest logos.",
 "people": 0,
@@ -1617,6 +1631,20 @@
 "players celebrating on the pitch"
 ],
 "id": "beat:job-79bbd741-811c-49a5-9ddb-d5de2abd88e9/1097-away-2bb504aa14832072"
+},
+"18be383a13aa9238": {
+"caption": "An investigation board features blank frames, a football pitch diagram, and red strings connecting various clues.",
+"people": 3,
+"faces": true,
+"action": "connecting clues",
+"place": "room",
+"era": "1970s",
+"mood": "tension",
+"avoid": [
+"blank space: never for a missing person",
+"string: never for a goal net"
+],
+"id": "beat:job-e495c9ee-e67e-4f57-9cb6-a20fb8fb10d9/investigation-table-with-blank-p-7dfb3a14-48f5d1fdf4e100d4"
 },
 "18c5453bb39dba6e": {
 "caption": "A packed stadium bowl viewed from behind a netted fence with supporters holding red scarves in the foreground.",
@@ -3592,6 +3620,20 @@
 ],
 "id": "beat:job-10b046ba-e799-4336-a23e-f46760b1a7e9/42009340-bdece7e47f54adac"
 },
+"376d87b494441545": {
+"caption": "A graphic illustration of a football net hanging in a sagging curve.",
+"people": 0,
+"faces": false,
+"action": "holding a ball",
+"place": "pitch",
+"era": "1970s",
+"mood": "calm",
+"avoid": [
+"goal frame",
+"penalty shootout"
+],
+"id": "beat:job-e495c9ee-e67e-4f57-9cb6-a20fb8fb10d9/white-football-net-hanging-e112afc3-81f5c57468c17d55"
+},
 "381ed899c87f80a6": {
 "caption": "A papercut artwork shows a crowd celebrating and lifting a trophy amidst confetti.",
 "people": 12,
@@ -3646,6 +3688,20 @@
 "referee on pitch"
 ],
 "id": "lib:ppl-photographer-fl2-kr"
+},
+"38f9594010c8deda": {
+"caption": "A torn match ticket revealing a stadium crowd inside the cutouts against a grey background.",
+"people": 0,
+"faces": false,
+"action": "ticket tearing",
+"place": "stadium",
+"era": "1970s",
+"mood": "tension",
+"avoid": [
+"modern digital turnstile",
+"season ticket renewal form"
+],
+"id": "beat:job-e495c9ee-e67e-4f57-9cb6-a20fb8fb10d9/tr-ticket-tear-n-png-f9da853f-b74e0f282be1caa3"
 },
 "39460139183649fb": {
 "caption": "A solid brown circle inside a light-colored background with tiny text St_Pauli Crest.",
@@ -3952,6 +4008,20 @@
 "real human skin"
 ],
 "id": "lib:ins-tears-cheek-n"
+},
+"3e402c6493f9987e": {
+"caption": "A graphic collage shows a player in a red kit, tactical diagrams, and a man's silhouette over a map background.",
+"people": 4,
+"faces": false,
+"action": "analyzing a match",
+"place": "abstract",
+"era": "1970s",
+"mood": "tension",
+"avoid": [
+"map: never for a travel vlog",
+"target: never for a shooting drill"
+],
+"id": "beat:job-e495c9ee-e67e-4f57-9cb6-a20fb8fb10d9/football-documentary-graphic-ass-c13d66a4-35769caeec0e78c6"
 },
 "3e52e981566c103b": {
 "caption": "A physical model of a wooden football stadium stand with an industrial skyline backdrop.",
@@ -6053,6 +6123,19 @@
 ],
 "id": "beat:common/europe-stadium-night-n"
 },
+"5fe16dfe13416baf": {
+"caption": "The Maccabi Haifa F.C. club crest featuring a green and white striped football surrounded by Hebrew and English text under three stars.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "defiance",
+"text": "MACCABI HAIFA F.C.",
+"avoid": [
+"modern logo redrawing",
+"trophy lift"
+],
+"id": "beat:job-e495c9ee-e67e-4f57-9cb6-a20fb8fb10d9/maccabi-haifa-428c1e783a9686c4"
+},
 "605e9c16fb569d59": {
 "caption": "Black paper cutouts and splatters sweep across a cream textured background.",
 "people": 0,
@@ -7566,6 +7649,16 @@
 ],
 "id": "cut:common/fig-header-kr"
 },
+"78a7e827c04f9e7d": {
+"caption": "A design layout featuring a large blank stopwatch surrounded by tactical notes, player cutouts, and stadium sketches.",
+"people": 2,
+"faces": false,
+"action": "countdown timing graphic",
+"place": "abstract",
+"mood": "tension",
+"avoid": "live referee timing",
+"id": "beat:job-e495c9ee-e67e-4f57-9cb6-a20fb8fb10d9/documentary-graphic-asset-for-fo-5964e122-8fab2f5f3545451b"
+},
 "78af7994a58e0640": {
 "caption": "A dark papercraft locker room is lit by a beam of light from a window and an open doorway.",
 "people": 0,
@@ -8061,6 +8154,17 @@
 ],
 "id": "beat:job-30727860-3e8b-4f77-879d-026a7cb8ac8d/11-player-escorted-source-f2959e5810411d5c"
 },
+"81aa9b4c36e69b08": {
+"caption": "A retro design graphic showing cutout figures of football players, push pins, tactic sheets, and an aerial stadium photo on a grid.",
+"people": 5,
+"faces": false,
+"action": "tactical collage layout",
+"place": "abstract",
+"era": "1970s",
+"mood": "calm",
+"avoid": "live game play",
+"id": "beat:job-e495c9ee-e67e-4f57-9cb6-a20fb8fb10d9/documentary-graphic-asset-design-a4807864-5089071da650ae96"
+},
 "820ffa29b762e40b": {
 "caption": "A retro illustrated match programme depicts players on a pitch surrounded by stadium crowds.",
 "people": 0,
@@ -8156,6 +8260,20 @@
 "player celebration"
 ],
 "id": "art:supporter"
+},
+"84c5960deabe43e3": {
+"caption": "A retro graphic illustration shows a referee from behind raising his arm next to a metal whistle over a tactical grid.",
+"people": 1,
+"faces": false,
+"action": "raising arm",
+"place": "pitch",
+"era": "1970s",
+"mood": "tension",
+"avoid": [
+"actual photo of a match",
+"modern VAR review"
+],
+"id": "beat:job-e495c9ee-e67e-4f57-9cb6-a20fb8fb10d9/referee-raising-arm-with-whistle-85b5bc70-a057a80159a28cb1"
 },
 "84df564cccc29807": {
 "caption": "Workers in red tops paint large red and black patterned banners spread across the floor inside a factory.",
@@ -8342,6 +8460,18 @@
 "stadium displays"
 ],
 "id": "lib:obj-banner-rolled-fl1-kr"
+},
+"87cc1ee1c45aa0b5": {
+"caption": "A beach soccer player in a white kit celebrates with open arms on the sand during a match.",
+"people": 3,
+"faces": true,
+"action": "celebrating a goal",
+"place": "pitch",
+"era": "2000s",
+"mood": "joy",
+"text": "11 6 Europcar",
+"avoid": "standard grass pitch match",
+"id": "beat:commons-job-e495c9ee-e67e-4f57-9cb6-a20fb8fb10d9/7502292"
 },
 "87cec1f41e57b14e": {
 "caption": "A hand grenade rests on a stack of files on a desk illuminated by a spotlight.",
@@ -9009,6 +9139,19 @@
 ],
 "id": "lib:sup-sit-step-kr"
 },
+"92e7699b540437ff": {
+"caption": "An open vintage manila folder displays aged, gridded papers held together by metal clips and red index tabs.",
+"people": 0,
+"faces": false,
+"place": "room",
+"era": "1970s",
+"mood": "tension",
+"avoid": [
+"modern digital archives",
+"clean modern office"
+],
+"id": "beat:job-e495c9ee-e67e-4f57-9cb6-a20fb8fb10d9/open-manila-folder-on-transparen-c65cd730-7c9423cf33561347"
+},
 "93141f07fbc0cd49": {
 "caption": "An illustrated football player in a red jersey lifts a large trophy above his head.",
 "people": 1,
@@ -9427,6 +9570,19 @@
 ],
 "id": "beat:job-92160ae2-eda7-4b60-bac8-46d538d8e5f7/rival-panathinaikos-d3dd1cd2fa174dd2"
 },
+"9b1f2b9e573f6456": {
+"caption": "A plastic cup of beer sits on a concrete ledge overlooking a crowded paper-cutout stadium during a match.",
+"people": 20,
+"faces": false,
+"action": "watching match",
+"place": "stadium",
+"mood": "calm",
+"avoid": [
+"empty stadium",
+"post-match cleanup"
+],
+"id": "beat:job-e495c9ee-e67e-4f57-9cb6-a20fb8fb10d9/obj-beer-cup-n-png-8850f2ea-ed472f3cc2d3c0ba"
+},
 "9b3142e75202ebeb": {
 "caption": "Three people sit around a kitchen table listening to a radio.",
 "people": 3,
@@ -9611,6 +9767,15 @@
 "coach on touchline"
 ],
 "id": "beat:job-6aa2c3d5-8cba-413e-bd43-fcaab486e702/rsc-anderlecht-ea267aea8670cad1"
+},
+"9eca3464ea73e77d": {
+"caption": "An aged blank lined sheet of paper with crop marks and a red paperclip attached at the top.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "calm",
+"avoid": "official player contract",
+"id": "beat:job-e495c9ee-e67e-4f57-9cb6-a20fb8fb10d9/blank-rule-sheet-with-paperclip-76ce118a-29b9c30bcec8255a"
 },
 "a01c4de9892c59fd": {
 "caption": "A silhouetted figure looks out from an open hotel window towards a distant stadium skyline.",
@@ -10825,6 +10990,20 @@
 ],
 "id": "beat:common/old-ground-chimneys-n"
 },
+"b12d757fa6e17aec": {
+"caption": "A folder sits on a dark desk with a stopwatch, a magnifying glass, and photos of player silhouettes.",
+"people": 3,
+"faces": false,
+"action": "timing an investigation",
+"place": "room",
+"era": "1970s",
+"mood": "tension",
+"avoid": [
+"stopwatch: never for a race",
+"magnifying glass: never for a referee's tool"
+],
+"id": "beat:job-e495c9ee-e67e-4f57-9cb6-a20fb8fb10d9/investigative-desk-with-football-e5f08985-395a74e9de4c8e8b"
+},
 "b14a92a4e14ff13f": {
 "caption": "A referee in a striped jersey blows a whistle while overseeing a match in a packed stadium.",
 "people": 20,
@@ -11656,6 +11835,20 @@
 ],
 "id": "beat:job-30727860-3e8b-4f77-879d-026a7cb8ac8d/01-confrontation-close-source-3e44c4250f11ea00"
 },
+"bba9b58824f7aa6c": {
+"caption": "A vintage portable television set with a retractable antenna against a neutral background.",
+"people": 0,
+"faces": false,
+"action": "broadcasting",
+"place": "room",
+"era": "1970s",
+"mood": "calm",
+"avoid": [
+"flat screen modern TV",
+"radio broadcast studio"
+],
+"id": "beat:job-e495c9ee-e67e-4f57-9cb6-a20fb8fb10d9/vintage-television-graphic-asset-5f0ad500-bc05ac5b9c7e0f9d"
+},
 "bbc09a54c695a418": {
 "caption": "A heavily pixelated shield graphic featuring a central red triangle pattern.",
 "people": 0,
@@ -11921,6 +12114,20 @@
 ],
 "id": "prop:generic_trophy"
 },
+"bfdf5dc2c6118a32": {
+"caption": "A desk lit by a lamp holds a folder, black and white photos of players, a magnifying glass, and a single football boot.",
+"people": 3,
+"faces": true,
+"action": "investigating evidence",
+"place": "room",
+"era": "1970s",
+"mood": "tension",
+"avoid": [
+"coffee: never for a match day",
+"shoe: never for a kit launch"
+],
+"id": "beat:job-e495c9ee-e67e-4f57-9cb6-a20fb8fb10d9/fanlife-generic-scene-detective-desk-folder-magnif-1b91dcb751fc21e6"
+},
 "c001a84131b4f355": {
 "caption": "Crowds gather outside a football ground with construction cranes visible in the background.",
 "people": 100,
@@ -12129,6 +12336,20 @@
 "red card"
 ],
 "id": "beat:olympiacos-maccabi-2024/huddle-fortounis"
+},
+"c30627c30b1f3d31": {
+"caption": "A goalkeeper in a black kit dives horizontally to catch a ball against a grid background with tactical arrows.",
+"people": 1,
+"faces": false,
+"action": "diving for a save",
+"place": "pitch",
+"era": "1980s",
+"mood": "tension",
+"avoid": [
+"grid: never for a casual game",
+"arrows: never for a player injury"
+],
+"id": "beat:job-e495c9ee-e67e-4f57-9cb6-a20fb8fb10d9/goalkeeper-diving-sideways-graph-a7964257-f8d9e4beffa1ae2c"
 },
 "c34aa4469a225274": {
 "caption": "Close up of an open cardboard box containing old photographs, a red and white scarf, and papers inside an attic.",
@@ -12584,6 +12805,20 @@
 ],
 "id": "beat:common/tr-curtain-scarf-b-kr"
 },
+"cc4c470ae13155b6": {
+"caption": "An aged paper ticket stub features a cut-out illustration of a packed stadium under floodlights.",
+"people": 15,
+"faces": false,
+"action": "attending match",
+"place": "stadium",
+"era": "1970s",
+"mood": "joy",
+"avoid": [
+"digital e-ticket",
+"modern stadium tour"
+],
+"id": "beat:job-e495c9ee-e67e-4f57-9cb6-a20fb8fb10d9/shared-era-ticket-stub-n-cpmyd1-1939088aa85aa0f1"
+},
 "cc4e31f95011f99b": {
 "caption": "An elderly person's hands tightly hold a red and white scarf.",
 "people": 1,
@@ -12706,6 +12941,17 @@
 "black and white archival footage"
 ],
 "id": "beat:job-302cbed5-9ef4-4d42-a7c3-6969a933bdc2/20260621-180232-chatgpt-image-jun-21-2026-06-02-30-3b72c3e7e7610658"
+},
+"ce4b5d136063f220": {
+"caption": "A graphic collage styled like an investigation board with blank polaroid frames, red strings, and cutouts of football players.",
+"people": 3,
+"faces": false,
+"action": "investigation board graphic",
+"place": "abstract",
+"era": "1970s",
+"mood": "tension",
+"avoid": "actual police evidence",
+"id": "beat:job-e495c9ee-e67e-4f57-9cb6-a20fb8fb10d9/cork-investigation-board-with-re-116c126b-4917b61319985aea"
 },
 "ce691973a7a7494b": {
 "caption": "An illustrated fan in a red and black scarf listens intently to a portable radio.",
@@ -13317,6 +13563,20 @@
 "avoid": "live match action, full crowd scenes",
 "id": "beat:commons-job-79bbd741-811c-49a5-9ddb-d5de2abd88e9/149167085"
 },
+"d850395dedd8f6ad": {
+"caption": "A collage featuring a central football surrounded by a faceless man in a coat, a football player silhouette, tactical diagrams, and target crosshairs.",
+"people": 2,
+"faces": false,
+"action": "tactical planning and investigation",
+"place": "abstract",
+"era": "1970s",
+"mood": "tension",
+"avoid": [
+"real faces: never for historical accuracy",
+"actual match footage: never for live action"
+],
+"id": "beat:job-e495c9ee-e67e-4f57-9cb6-a20fb8fb10d9/white-leather-football-on-transp-6616787f-df324975f9d65bfa"
+},
 "d8c4a75d073b5f6e": {
 "caption": "The Chelsea FC football club logo features a blue lion holding a staff inside a circular emblem.",
 "people": 0,
@@ -13419,6 +13679,20 @@
 "manager interview"
 ],
 "id": "beat:common/boardroom-table-n"
+},
+"db5e7c33356516df": {
+"caption": "A tactical board illustration showing blue and white circular pieces and a football on a grid.",
+"people": 0,
+"faces": false,
+"action": "positioning pieces",
+"place": "abstract",
+"era": "1970s",
+"mood": "calm",
+"avoid": [
+"real players on pitch",
+"stadium crowd"
+],
+"id": "beat:job-e495c9ee-e67e-4f57-9cb6-a20fb8fb10d9/tactical-board-pieces-on-background-b0f406d4-573515a714aca305"
 },
 "db75fd287391f29d": {
 "caption": "View looking out from a stadium player tunnel towards a floodlit pitch.",
@@ -14182,6 +14456,16 @@
 ],
 "id": "beat:common/close-old-man-hands-scarf-b-kr"
 },
+"e61d7f64a8121224": {
+"caption": "A football graphic illustration featuring player silhouettes, directional arrows, torn paper banners, and a magnifying glass.",
+"people": 3,
+"faces": false,
+"action": "vector player illustrations",
+"place": "abstract",
+"mood": "tension",
+"avoid": "stadium match scene",
+"id": "beat:job-e495c9ee-e67e-4f57-9cb6-a20fb8fb10d9/documentary-graphic-asset-for-fa-dfba756d-c362231d2c8c50b1"
+},
 "e64dcda17c8c3559": {
 "caption": "An illustration of an action-packed goalmouth scramble with players and a diving goalkeeper.",
 "people": 9,
@@ -14276,6 +14560,19 @@
 "fan protest"
 ],
 "id": "beat:common/choreography-b-kr"
+},
+"e736b76f102f13ef": {
+"caption": "An old, worn manila case folder with a red-bordered label resting on a dark grid surface.",
+"people": 0,
+"faces": false,
+"place": "room",
+"era": "1970s",
+"mood": "tension",
+"avoid": [
+"digital database",
+"modern filing system"
+],
+"id": "beat:job-e495c9ee-e67e-4f57-9cb6-a20fb8fb10d9/manila-case-folder-on-background-d316e635-a105a0317e92ca73"
 },
 "e7867255fb69c42a": {
 "caption": "A young person with long hair enthusiastically waves a large flag.",
@@ -14818,6 +15115,20 @@
 ],
 "id": "lib:ppl-steward-n"
 },
+"edd53a0fc71ad255": {
+"caption": "A vintage tactical diagram of a football pitch with dotted movement arrows resting on old paper.",
+"people": 0,
+"faces": false,
+"action": "tactical planning",
+"place": "abstract",
+"era": "1970s",
+"mood": "calm",
+"avoid": [
+"live match action",
+"player portrait"
+],
+"id": "beat:job-e495c9ee-e67e-4f57-9cb6-a20fb8fb10d9/symmetrical-football-pitch-graph-8736ca05-58db71d831d1fd86"
+},
 "ede80a6e9a2bed11": {
 "caption": "A paper cutout of a football player in a grey kit standing in a wide stance.",
 "people": 1,
@@ -14858,6 +15169,20 @@
 "a post-match brawl"
 ],
 "id": "beat:job-75cea319-6c2c-451a-80f6-47fe135e3daa/vintage-football-team-posing-e8461940-2k-af7fe6a1339cbc15"
+},
+"ee172021e2c1c826": {
+"caption": "A torn vintage ticket stub for a championship match from 1982 is shown against a white background.",
+"people": 0,
+"faces": false,
+"place": "other",
+"era": "1980s",
+"mood": "calm",
+"text": "ADMIT ONE CHAMPIONSHIP MATCH OCTOBER 24, 1982 SECTION B ROW 14 SEAT 8 PRICE $5.00 NO. 827419",
+"avoid": [
+"torn paper: never for a contract signing",
+"price: never for a modern ticket"
+],
+"id": "beat:job-e495c9ee-e67e-4f57-9cb6-a20fb8fb10d9/iwt-ticket-stub-torn-png-5e6cd877-e80f31b5f561ee68"
 },
 "ee5c78ab88027add": {
 "caption": "A papercut artwork of a stadium with a medium-sized trophy on a pedestal and silhouetted reporters and fans in the foreground.",
