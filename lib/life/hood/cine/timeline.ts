@@ -102,10 +102,12 @@ export function wobble(s: number, hand: number, shake: {at: number; k: number} |
 
 export function camAt(shot: Shot, k: number, s: number, actors: readonly ActorNow[], m: MatchFrame | null): CamNow {
   const K = shot.cam, e = camEase(k), ats = K.map(c => c.at)
-  const eye = along(K.map(c => point(c.eye, actors, m)), ats, e), look = along(K.map(c => point(c.look, actors, m)), ats, e)
+  const eye: [number, number, number] = [...along(K.map(c => point(c.eye, actors, m)), ats, e)], look = along(K.map(c => point(c.look, actors, m)), ats, e)
   let fov = K[0]!.fov; for (let i = 0; i < K.length - 1; i++) if (e >= K[i]!.at) { const u = clamp((e - K[i]!.at) / Math.max(1e-6, K[i + 1]!.at - K[i]!.at), 0, 1); fov = K[i]!.fov + (K[i + 1]!.fov - K[i]!.fov) * u }
   if (K.length === 1) fov = K[0]!.fov
   const w = wobble(s, shot.hand ?? 0, shot.shake)
+  // a lens is never inside a step of the terrace or under a floor
+  eye[1] = Math.max(eye[1], floorAt(eye[0], eye[2]) + 0.45)
   return {eye: [eye[0] + w[0], eye[1] + w[1], eye[2] + w[2]], look: [look[0] + w[0] * 0.5, look[1] + w[1] * 0.5, look[2]], fov}
 }
 

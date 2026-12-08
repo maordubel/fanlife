@@ -129,7 +129,7 @@ export function createCine(o: CineOpts): CineView {
       case 'point': p.gesture = 'point'; break
       case 'down': p.lookDown = 0.6; break
       case 'look': p.lookDown = -0.45; break
-      case 'bend': p.bend = 0.75; p.lookDown = 0.5; { const sw = Math.sin(t * 5) * 0.18; p.reach = {x: a.x + fx * 0.5 + rx * sw, y: a.y + 0.2, z: a.z + fz * 0.5 + rz * sw}; p.kneel = 0.5 } break
+      case 'bend': p.bend = 0.8; p.lookDown = 0.6; { const sw = Math.sin(t * 5) * 0.18; p.reach = {x: a.x + fx * 0.45 + rx * sw, y: a.y + 0.12, z: a.z + fz * 0.45 + rz * sw}; p.kneel = 0.9 } break
       case 'clap': { const s = 0.06 + Math.abs(Math.sin(t * 6)) * 0.12, h = a.y + 1.25; p.reach = {x: a.x + fx * 0.35 - rx * s, y: h, z: a.z + fz * 0.35 - rz * s}; p.reachL = {x: a.x + fx * 0.35 + rx * s, y: h, z: a.z + fz * 0.35 + rz * s} } break
       case 'radio': p.reach = {x: a.x - rx * 0.2 + fx * 0.05, y: a.y + 1.6, z: a.z - rz * 0.2 + fz * 0.05}; p.lookDown = 0.1; break
       case 'programme': p.reach = {x: a.x + fx * 0.2 - rx * 0.2, y: a.y + 2.05, z: a.z + fz * 0.2 - rz * 0.2}; break

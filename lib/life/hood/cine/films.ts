@@ -69,7 +69,7 @@ const rideG = (b: B, gest: Gest, mood?: Mood) => (b.ride ? [g(0, 'ride', mood), 
 /** the breath: from the dark of the tunnel up past his head to the whole ground under the lights */
 function reveal(b: B, dur = 6.5): Shot {
   // from behind them in the tunnel's mouth, the light beyond; the lens rises past his shoulder and the ground opens under it
-  const lead: ActorId = b.ride ? 'dad' : 'hero', y = b.ride ? [1.6, 2.3, 2.55] : [0.95, 1.5, 1.75]
+  const lead: ActorId = b.ride ? 'dad' : 'hero', y = b.ride ? [1.6, 2.0, 2.15] : [0.95, 1.35, 1.5]
   return {beat: 'reveal', dur, still: 0.85,
     cam: [{at: 0, eye: {of: lead, d: v(2.6, y[0]!, 0.25)}, look: {of: lead, d: v(-3, y[0]! + 0.5, 0)}, fov: 50}, {at: 0.5, eye: {of: lead, d: v(1.9, y[1]!, 0.45)}, look: {of: 'centre', d: v(14, 2, 2)}, fov: 54}, {at: 1, eye: {of: lead, d: v(1.5, y[2]!, 0.5)}, look: {of: 'centre', d: v(4, 0, 1)}, fov: 60}],
     acts: b.ride ? {dad: {path: [at(0, 67.6, 0.2), at(0.6, 67.1, 0.4), at(1, 67.0, 0.4)], face: W, g: [g(0, 'carry', 'proud')]}, hero: {path: [p(67.6, 0.2)], face: W, g: [g(0, 'ride', 'surprised'), g(0.55, 'look', 'surprised')]}}
@@ -78,7 +78,7 @@ function reveal(b: B, dur = 6.5): Shot {
 }
 /** the match from high in the end: the whole pitch, the floodlights, open play */
 const wide = (from: number, dur = 5, crowd: CrowdKey[] = [[0, 'sing']]): Shot => ({beat: 'play', dur, match: [from, from + dur], still: 0.5,
-  cam: [{at: 0, eye: {of: v(84, 21, 15)}, look: {of: 'centre', d: v(-4, 0, 2)}, fov: 40}, {at: 1, eye: {of: v(83, 20, 7)}, look: {of: 'centre', d: v(-2, 0, 0)}, fov: 37}], acts: {}, crowd, bed: {name: 'amb-stadium', level: 0.6}, cues: [[1.2, 'clap']]})
+  cam: [{at: 0, eye: {of: v(79, 15.5, 12)}, look: {of: 'centre', d: v(-4, 0, 2)}, fov: 42}, {at: 1, eye: {of: v(78, 15, 5)}, look: {of: 'centre', d: v(-2, 0, 0)}, fov: 39}], acts: {}, crowd, bed: {name: 'amb-stadium', level: 0.6}, cues: [[1.2, 'clap']]})
 /** the match close, at the touchline, running with the ball */
 const close = (from: number, dur = 4.5): Shot => ({beat: 'play', dur, match: [from, from + dur], hand: 0.2, still: 0.5,
   cam: [{at: 0, eye: {of: 'ball', d: v(-5, 1.6, 15)}, look: {of: 'ball', d: v(0, 0.7, 0)}, fov: 30}, {at: 1, eye: {of: 'ball', d: v(-4, 1.7, 14)}, look: {of: 'ball', d: v(0, 0.7, 0)}, fov: 28}], acts: {}, crowd: [[0, 'sing']], bed: {name: 'amb-stadium', level: 0.55}, cues: [[0.6, 'kick']]})
@@ -96,7 +96,7 @@ function net(c: Climax): Shot {
   const beat = c === 'goal' ? 'goal' : c === 'against' ? 'against' : c === 'miss' ? 'miss' : 'play'
   const hit = NET_T - from
   return {beat, dur, match: [from, from + dur], still: c === 'goal' || c === 'against' ? Math.min(0.95, (hit + 0.15) / dur) : 0.55, shake: c === 'goal' ? {at: hit, k: 0.6} : undefined,
-    cam: [{at: 0, eye: {of: v(57.4, 1.25, -3.8)}, look: {of: v(48, 1.0, 1.2)}, fov: 44}, {at: 1, eye: {of: v(57.0, 1.3, -3.2)}, look: {of: v(50, 1.0, 1.6)}, fov: 40}], acts: {},
+    cam: [{at: 0, eye: {of: v(56.2, 1.15, -2.4)}, look: {of: v(47, 0.9, 2.2)}, fov: 46}, {at: 1, eye: {of: v(56.0, 1.15, -2.1)}, look: {of: v(50, 0.9, 2.3)}, fov: 42}], acts: {},
     crowd: c === 'goal' ? [[0, 'rise'], [hit / dur, 'erupt']] : c === 'against' ? [[0, 'tense', 'rise'], [hit / dur, 'silence', 'erupt']] : [[0, 'rise'], [0.5, 'sing']],
     bed: {name: 'crowd-real-build', level: 0.5}, cues: c === 'goal' ? [[0.5, 'kick'], [hit, 'roar']] : c === 'against' ? [[0.5, 'kick'], [hit, 'groan']] : c === 'miss' ? [[0.5, 'kick'], [hit, 'groan']] : [[1.3, 'kick']],
     lines: c === 'goal' ? [[hit + 0.2, 'cine.goal']] : c === 'against' ? [[hit + 0.3, 'cine.against']] : []}
@@ -174,7 +174,7 @@ function open(c: Climax): Shot[] {
       acts: {dad: {path: [at(0, 96, -1.2), at(1, 89.6, -0.3)], face: W, g: [g(0, 'carry', 'proud')]}, hero: {path: [p(96, -1.2)], face: W, g: [g(0, 'ride', 'surprised'), g(0.4, 'look', 'surprised')]}},
       crowd: [[0, 'murmur'], [0.5, 'sing']], bed: {name: 'amb-stadium', level: 0.45}, cues: [[1.6, 'swell']]},
     // inside: a hand brushes the concrete step clean; the boy at his side, at the height of the step
-    {beat: 'step', dur: 3.8, still: 0.6, cam: [{at: 0, eye: {of: 'dad', d: v(-0.5, 0.75, -1.9)}, look: {of: 'dad', d: v(-0.45, 0.45, 0)}, fov: 44}, {at: 1, eye: {of: 'dad', d: v(-0.5, 0.75, -1.7)}, look: {of: 'dad', d: v(-0.45, 0.45, 0)}, fov: 42}],
+    {beat: 'step', dur: 3.8, still: 0.6, cam: [{at: 0, eye: {of: 'dad', d: v(-1.7, 0.5, 0.7)}, look: {of: 'dad', d: v(-0.3, 0.45, 0.2)}, fov: 46}, {at: 1, eye: {of: 'dad', d: v(-1.55, 0.5, 0.65)}, look: {of: 'dad', d: v(-0.3, 0.45, 0.2)}, fov: 44}],
       acts: {dad: still(S[0], S[2] - 0.5, W + 0.2, g(0, 'bend', 'warm')), hero: still(S[0] + 0.15, S[2] + 0.2, W - 0.3, g(0, 'look', 'surprised'))},
       crowd: [[0, 'sing']], bed: {name: 'amb-stadium', level: 0.55}, cues: [[0.4, 'page']]},
     // the first sight of the grass, at the child's own eye level
@@ -197,7 +197,7 @@ function firstMatch(c: Climax): Shot[] {
       acts: {dad: {path: [at(0, 99, -1.2), at(1, 92.6, -0.7)], face: W, g: [g(0, 'carry', 'warm')]}, hero: {path: [p(99, -1.2)], face: W, g: [g(0, 'ride', 'smile'), g(0.5, 'look', 'surprised')]}},
       crowd: [[0, 'murmur']], bed: {name: 'crowd-real-murmur', level: 0.55}, lines: [[0.4, 'cine.first-match.1']]},
     // the gate and the turnstile: he goes under the bar first, Dad through the next one
-    {beat: 'turnstile', dur: 4.6, still: 0.45, cam: [{at: 0, eye: {of: v(85.1, 0.95, 3.9)}, look: {of: v(85.9, 0.8, 0.6)}, fov: 50}, {at: 1, eye: {of: v(84.7, 0.95, 3.7)}, look: {of: v(84.9, 0.8, 0.6)}, fov: 48}],
+    {beat: 'turnstile', dur: 4.6, still: 0.45, cam: [{at: 0, eye: {of: v(83.0, 1.9, 2.6)}, look: {of: v(85.8, 0.7, 0.8)}, fov: 52}, {at: 1, eye: {of: v(83.2, 1.85, 2.4)}, look: {of: v(85.0, 0.7, 0.8)}, fov: 50}],
       acts: {hero: {path: [at(0, 87.6, 0.9), at(0.2, 87.4, 0.9), at(0.75, 84.4, 0.9), at(1, 83.9, 1.0)], face: W, g: [g(0, 'walk', 'surprised')]}, dad: {path: [at(0, 88.8, -0.9), at(0.45, 88.4, -0.9), at(1, 85.0, -0.9)], face: W, g: [g(0, 'walk', 'smile')]}},
       crowd: [[0, 'murmur']], bed: {name: 'amb-stadium', level: 0.35}, cues: [[0.9, 'click'], [2.8, 'click']], lines: [[0.4, 'cine.first-match.2']]},
     climb(b, 'cine.first-match.3'),
