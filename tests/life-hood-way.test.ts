@@ -12,6 +12,7 @@ import {storyLevel} from '@/lib/life/hood/story/play'
 import {startHood, stepHood} from '@/lib/life/hood/run'
 import {wayTo} from '@/lib/life/hood/steer'
 import {inArea} from '@/lib/life/rush/level'
+import {pressIsTalk} from '@/lib/life/hood/playGlass'
 import {hoodWay} from '@/lib/life/hood/way'
 import {wakeSpot} from '@/lib/life/hood/opening'
 
@@ -55,5 +56,22 @@ describe('the arrow leads somewhere he can walk', () => {
     const steps = 20, clear = Array.from({length: steps + 1}, (_, i) => ({x: from.x + (wp.x - from.x) * i / steps, z: from.z + (wp.z - from.z) * i / steps})).every(p => !(p.x > k.x0 && p.x < k.x1 && p.z > k.z0 && p.z < k.z1))
     expect(clear).toBe(true); expect(inArea(level, wp.x, wp.z)).toBe(true)
     expect(follow(level, from, to, 30)).not.toBeNull()
+  }, 120_000)
+  it('on the walk with Dad the hitch at the corner can be talked: a press in reach of a talk step is the talk, elsewhere the hand', () => {
+    const step = {kind: 'talk', x: 8.6, z: -119.8, r: 2.2}
+    expect(pressIsTalk({skill: 'pace'}, step, {x: 7.4, z: -118.7})).toBe(true)
+    expect(pressIsTalk({skill: 'pace'}, step, {x: 0, z: -100})).toBe(false)
+    expect(pressIsTalk({skill: 'pace'}, {...step, kind: 'reach'}, {x: 8.6, z: -119.8})).toBe(false)
+    expect(pressIsTalk({skill: 'hold'}, step, {x: 8.6, z: -119.8})).toBe(false)
+    expect(pressIsTalk(null, step, {x: 8.6, z: -119.8})).toBe(false)
+  })
+  it('the step\'s own person says its line, not the one walking at his shoulder', async () => {
+    const level = await levelOf('hapoel-tel-aviv'), run = startHood(level), mate = level.hood!.people.find(p => p.id === 'mate')!, dad = level.hood!.people.find(p => p.id === 'dad')!
+    // a talk step at Ofir's corner is the open step; Dad has been carried to his shoulder (closer than Ofir)
+    const i = level.steps.findIndex(s => s.kind === 'talk' && Math.hypot(s.x - mate.x, s.z - mate.z) < 0.5)
+    run.job = 'active'; run.sim.step = i; run.sim.x = mate.x - 1.2; run.sim.z = mate.z + 1.0; dad.x = run.sim.x - 0.5; dad.z = run.sim.z + 0.3
+    let said: string | null = null
+    for (let k = 0; k < 20 && !said; k++) for (const e of stepHood(run, {x: 0, z: 0, sprint: false, act: k === 0})) if (e.k === 'say') said = e.who
+    expect(said).toBe('mate')
   }, 120_000)
 })

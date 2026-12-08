@@ -249,3 +249,12 @@ export function playBot(ask: GlassAsk, careless = false, ctx: GlassCtx = {}, dt 
 
 /** what a key does on a glass: a number picks, nothing else. Escape is the game's pause and never leaves a glass (leaving is its own button: a way left is recorded as partly done) */
 export const glassKey = (code: string, picks: number): {pick: number} | null => { const m = /^Digit([1-9])$/.exec(code), i = m ? Number(m[1]) - 1 : -1; return i >= 0 && i < picks ? {pick: i} : null }
+
+/**
+ * A press while a glass is up belongs to the glass, except on a walk beside somebody when he stands in the reach of a
+ * talk step of his mission: then it is the talk (playtest r5: walking to the ground with Dad, the hitch with Ofir at the
+ * corner could never be talked, because the walk swallowed every press and the mission stood still).
+ */
+export function pressIsTalk(g: {skill: GlassSkill} | null, step: {kind: string; x: number; z: number; r: number} | null | undefined, at: {x: number; z: number}): boolean {
+  return !!g && g.skill === 'pace' && !!step && step.kind === 'talk' && Math.hypot(step.x - at.x, step.z - at.z) <= step.r
+}

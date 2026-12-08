@@ -88,7 +88,7 @@ import {NotebookScreen} from './NotebookScreen'
 import {NoteCard} from './NoteCard'
 import {ShirtEyeCard} from './ShirtEyeCard'
 import {PlayGlass} from './PlayGlass'
-import {glassBar, glassEsc, glassEventWord, glassHold, glassLeave, glassMeter, glassPick, glassPress, glassSig, glassStart, glassStep, glassView, type Glass, type GlassEvent, type GlassView} from '@/lib/life/hood/playGlass'
+import {glassBar, glassEsc, glassEventWord, glassHold, glassLeave, glassMeter, glassPick, glassPress, glassSig, glassStart, glassStep, glassView, pressIsTalk, type Glass, type GlassEvent, type GlassView} from '@/lib/life/hood/playGlass'
 import {PACE, canHand} from '@/lib/life/hood/pace'
 import {carry, carryHome, carryTo, paceFrom, type Carrier} from '@/lib/life/hood/companion'
 import {playDone} from '@/lib/life/hood/story/challenge/run'
@@ -1183,7 +1183,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
           // carrying something: no running with it (the challenge says so on the HUD)
           // a play glass is up: the press is the glass's (on a walk, only when the hand can be taken), and anything but a
           // walk is played standing where he is
-          const pg0 = shellRef.current.screen === 'playing' ? pgRef.current : null, took = !!pg0 && raw.act
+          const pg0 = shellRef.current.screen === 'playing' ? pgRef.current : null, took = !!pg0 && raw.act && !pressIsTalk(pg0, run.job === 'active' ? run.level.steps[run.sim.step] : null, run.sim)
           // (a walk swallows every press: the hand is its only button, and Dad at his shoulder is not somebody to open a talk with)
           if (pg0 && took) { act.current = false; if (pg0.skill !== 'pace' || canHand(pg0.p)) pgApply.current(glassPress(pg0)) }
           const base = took ? {...raw, act: false} : raw

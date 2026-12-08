@@ -84,7 +84,9 @@ export function stepHood(run: HoodRun, input: Input, dt = STEP): HoodEvent[] {
   let spoke = false
   for (const e of sim.events) {
     // a step's line is said by whoever stands at the step (a story line's key does not name its speaker)
-    if (e.k === 'talk') { out.push({k: 'say', who: personNear(run)?.id ?? (e.key.split('.')[2] ?? 'dad') as PersonId, key: e.key}); spoke = true }
+    // (the one standing ON the step comes first: on a walk with Dad at his shoulder, the step at Ofir's corner is Ofir's)
+    if (e.k === 'talk') { const at = [level.steps[sim.step - 1], level.steps[sim.step]].find(q => q?.kind === 'talk' && Math.hypot(q.x - sim.x, q.z - sim.z) <= q.r + 0.5), on = at ? level.hood?.people.find(q => !q.gone && Math.hypot(q.x - at.x, q.z - at.z) < 1) : null
+      out.push({k: 'say', who: on?.id ?? personNear(run)?.id ?? (e.key.split('.')[2] ?? 'dad') as PersonId, key: e.key}); spoke = true }
     else if (e.k === 'step') out.push({k: 'step', next: e.next})
     else if (e.k === 'pickup') out.push({k: 'pickup', kind: e.kind})
     else if (e.k === 'hit') out.push({k: 'hit'})
