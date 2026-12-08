@@ -97,7 +97,7 @@ describe('Meta publishing (docs/fanlife/53-meta-publishing.md)', () => {
     await publishToMeta({id: 9, msg: msg('Carousel')}, [png, png], {env: ON, fetcher: g.fetcher})
     const photos = g.calls.filter(c => c.url.endsWith('/photos'))
     expect(photos.length).toBe(2)
-    expect(photos.every(c => c.body.access_token.startsWith('EAAPAGE'))).toBe(true)
+    expect(photos.every(c => String(c.body.access_token).startsWith('EAAPAGE'))).toBe(true)
   })
 
   it('a story-tall picture is set on a 4:5 sheet as JPEG; a broken one still reaches Facebook', async () => {
