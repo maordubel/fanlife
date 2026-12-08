@@ -8,10 +8,10 @@ import type {CineId} from './types'
 export const CINE_BUDGET = {calls: 500, tris: 600_000} as const
 export type Measured = {calls: number; tris: number; /** the beat of the heaviest frame */ beat: string; on: string}
 export const CINE_MEASURED: Readonly<Record<CineId, Measured>> = {
-  open: {calls: 0, tris: 0, beat: '', on: ''},
-  'first-match': {calls: 0, tris: 0, beat: '', on: ''},
-  'first-away': {calls: 0, tris: 0, beat: '', on: ''},
-  'cup-final': {calls: 0, tris: 0, beat: '', on: ''},
+  open: {calls: 165, tris: 237908, beat: 'lift', on: '2026-12-08'},
+  'first-match': {calls: 161, tris: 199683, beat: 'walk-home', on: '2026-12-08'},
+  'first-away': {calls: 142, tris: 226358, beat: 'erupt', on: '2026-12-08'},
+  'cup-final': {calls: 119, tris: 275258, beat: 'room', on: '2026-12-08'},
   'dream-dies': {calls: 0, tris: 0, beat: '', on: ''},
   derby: {calls: 0, tris: 0, beat: '', on: ''},
   'last-away': {calls: 0, tris: 0, beat: '', on: ''},
