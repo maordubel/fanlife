@@ -11,16 +11,16 @@ import {openStep, personNear, startHood, stepHood, type HoodEvent, type HoodRun}
 import {HOOD_WORDS, hoodWord, type HoodKey} from '@/lib/life/hood/words'
 import {IDLE, STEP, type Input} from '@/lib/life/rush/sim'
 import type {PersonId, PlaceId} from '@/lib/life/hood/types'
-import {accentFor, brandAccent, cleanName, initialShell, isCrane, isFull, NAVY, reduce, type Shell, type ShellEvent} from '@/lib/life/hood/shell'
+import {accentFor, brandAccent, cleanName, initialShell, isCrane, isFull, reduce, type Shell, type ShellEvent} from '@/lib/life/hood/shell'
 import {advance, choose, feelOf, nodeOf, talkScript, type TalkChoice, type TalkScript} from '@/lib/life/hood/talk'
 import {AIM, THREE_FLAG, ballAim, ballYours, hoodAmbient, stepAmbient, type AmbState} from '@/lib/life/hood/ambient'
 import {bagOf} from '@/lib/life/hood/bag'
-import {hudTarget, metresTo, ringProgress} from '@/lib/life/hood/district'
+import {hudTarget, metresTo, ringProgress, routeTo} from '@/lib/life/hood/district'
 import {browserStore, DEFAULT_SETTINGS, parseSave, readSave, readSettings, restore, snapshot, writeSave, writeSettings, type HoodSave, type HoodSettings} from '@/lib/life/hood/save'
 import {choose as chooseLife, pullLife, syncLife} from '@/lib/life/hood/cloud'
 import {CloudCard} from './CloudCard'
 import type {Quality, Stage} from '@/lib/life/rush-render/stage'
-import {drawMap} from '@/lib/life/rush-render/minimap'
+import {drawAtlasMini} from '@/lib/life/hood/map/mini'
 import {Hud, paintActions, pressAct, RING_LEN, type Banner} from './Hud'
 import {HudSettings} from './HudSettings'
 import {DEFAULT_HUD, denyFor, greetingKey, readHud, scrimNow, scrimPct, TEXT_SCALE, writeHud, type HudPrefs} from '@/lib/life/hood/hud'
@@ -142,19 +142,6 @@ export type HoodHostProps = {club: HoodClub; /** the mark of the edition this pa
 
 /** where the intro's camera subject stands on each beat: along the main street, mid-block, never on a crossing */
 const INTRO_Z = [8, -48, -108, -270]
-
-/** a person's mark on the minimap, drawn over RUSH's own map in its projection (110 m across, centred on him) */
-function drawGivers(ctx: CanvasRenderingContext2D, size: number, at: {x: number; z: number}, list: {x: number; z: number; main: boolean}[], accent: string, ink: string) {
-  const k = size / 110, rMax = size / 2 - 7
-  for (const g of list) {
-    let x = size / 2 + (g.x - at.x) * k, y = size / 2 + (g.z - at.z) * k
-    const dx = x - size / 2, dy = y - size / 2, d = Math.hypot(dx, dy)
-    if (d > rMax) { if (!g.main) continue; x = size / 2 + dx / d * rMax; y = size / 2 + dy / d * rMax }
-    ctx.beginPath(); ctx.arc(x, y, g.main ? 4.2 : 3, 0, Math.PI * 2)
-    ctx.lineWidth = 1.6; ctx.strokeStyle = g.main ? ink : accent; ctx.fillStyle = accent
-    if (g.main) ctx.fill(); ctx.stroke()
-  }
-}
 
 export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, quality, reduced = false, probe, start = 'title', people = 'human', chapterAt}: HoodHostProps) {
   // the street with every story plan laid in once (story/play.ts): the picture is built once, the story moves through it
@@ -308,6 +295,8 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
 
   /** the names the words print: the cast's first name, or the role's own word */
   const streetYear = yearOf(club.born, play.state.age)
+  /** the street's year for the corner map, read by the frame loop */
+  const yearRef = useRef(streetYear); yearRef.current = streetYear
   const names = useMemo(() => {
     const out: Record<string, string> = {}
     for (const p of level.hood!.people) out[p.id] = p.name ?? hoodWord(`hood.who.${p.id}` as HoodKey)
@@ -1355,13 +1344,11 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
         if (hud.map.current && tick % 3 === 0) {
           const c = hud.map.current.getContext('2d'), size = hud.map.current.clientWidth || 80
           if (c) {
-            drawMap(c, level, sim, club.skin, size)
-            // the givers: who has the next mission (filled), who has a small job (hollow)
+            // the corner map in the district map's own hand (lib/life/hood/map/mini.ts): the givers, the places, the way to the next thing
             const gv = giversOf(playRef.current), ppl = level.hood!.people
             const list = [...(gv.main ? [gv.main] : []).map(id => ({id, main: true})), ...gv.side.map(id => ({id, main: false}))].flatMap(g => { const p = ppl.find(q => q.id === g.id); return p ? [{x: p.x, z: p.z, main: g.main}] : [] })
-            const dpr = hud.map.current.width / size
-            c.setTransform(dpr, 0, 0, dpr, 0, 0); c.save(); c.beginPath(); c.arc(size / 2, size / 2, size / 2 - 3, 0, Math.PI * 2); c.clip()
-            drawGivers(c, size, sim, list, accentRef.current, NAVY); c.restore()
+            const tg = hudTarget(run, waypointRef.current, gv.main ?? null)
+            drawAtlasMini(c, size, level, sim, {year: yearRef.current, accent: accentRef.current, heading: sim.heading, givers: list, route: tg ? routeTo(level, sim, tg) : null, places: level.hood!.places.map(p => ({x: p.x, z: p.z, job: false}))})
           }
         }
         if (tick % 6 === 0) {
@@ -1634,7 +1621,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       {screen === 'pause' && <Pause thought={thoughtText(play)} onCupboard={() => go({t: 'open', to: 'cupboard'})} w={w} mark={mark} crest={club.things?.crest ?? null} club={club.skin.name} name={shell.name} onResume={() => go({t: 'resume'})} onMap={() => { setMapKey(k => k + 1); go({t: 'open', to: 'map'}) }} onBag={() => go({t: 'open', to: 'bag'})} onSettings={() => go({t: 'open', to: 'settings'})} onHelp={() => go({t: 'open', to: 'help'})} onQuit={() => { persist(true); setSavedName(shell.name); go({t: 'quit'}) }} cloud={cloud} onCloud={() => setCloudOpen(true)} />}
       {screen === 'settings' && <Settings w={w} s={settings} quality={qualityEff} onChange={changeSettings} onBack={() => go({t: 'back'})}><HudSettings w={w} p={hudPrefs} onChange={changeHud} /></Settings>}
       {screen === 'help' && <Help w={w} onBack={() => go({t: 'back'})} />}
-      {screen === 'map' && <MapScreen clock={clockLabel(clockRef.current)} w={w} run={run} waypoint={waypoint} wayLabel={wayName} accent={accent} mapKey={mapKey} reduced={reducedEff} givers={giverMarks} aerial={aerial} onWaypoint={id => { setWaypoint(id); waypointRef.current = id; persist() }} onClose={() => go({t: 'back'})} onTab={() => go({t: 'open', to: 'bag'})} />}
+      {screen === 'map' && <MapScreen year={streetYear} keeps={play.state.keeps} target={hudTarget(run, waypoint, tracked ? focus!.giver : null)} objective={objective} clock={clockLabel(clockRef.current)} w={w} run={run} waypoint={waypoint} wayLabel={wayName} accent={accent} mapKey={mapKey} reduced={reducedEff} givers={giverMarks} aerial={aerial} onWaypoint={id => { setWaypoint(id); waypointRef.current = id; persist() }} onClose={() => go({t: 'back'})} onTab={() => go({t: 'open', to: 'bag'})} />}
       <div ref={aimEl} className={css.lgAim} hidden role="img" aria-label={w(pgView?.skill === 'tune' ? 'hood.tune.label' : pgView?.skill === 'count' ? 'hood.display.label' : chanting ? 'hood.chant.label' : lifting ? 'hood.display.label' : shooting ? 'hood.frame.label' : tuning ? 'hood.tune.label' : 'hood.aim.label')} style={{'--zone': String(AIM.zone)} as React.CSSProperties}><span /><i /></div>
       {pgView && screen === 'playing' && (pgView.skill === 'eye' && pgView.eye
         ? <ShirtEyeCard w={w} eye={{...pgView.eye, kit: {...pgView.eye.kit, src: kitCard(club.things, pgView.eye.kit.year) ?? pgView.eye.kit.src}, options: pgView.eye.options.map(o => ({...o, src: kitCard(club.things, o.year) ?? o.src}))}} label={seasonLabel} onPick={right => { const g = pgRef.current; if (g?.skill === 'eye' && g.eye) pgApply.current(glassPick(g, right ? g.eye.right : (g.eye.right + 1) % g.eye.options.length)) }} />

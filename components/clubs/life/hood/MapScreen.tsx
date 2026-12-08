@@ -1,80 +1,106 @@
 'use client'
 /**
- * LIFE · the game — the district map, edge to edge: the neighbourhood drawn from above (`MapWorld`), pan and pinch and wheel with a
- * little inertia, lettered pins, a route drawn along the streets to the waypoint, a sheet that slides over for the picked place.
+ * LIFE · the game — the district map (round 4): the neighbourhood as an illustrated town (`MapWorld`, built by
+ * `lib/life/hood/map/atlas.ts` from the level itself), pinch and pan and wheel with a little inertia, the places named on
+ * signposts (fat-finger buttons, 48 px and up), who has a job for him, where his memories were made, where he is and which
+ * way he faces, and his way to the next thing drawn along the streets. A tap on a place opens its card. A phone gets the
+ * map edge to edge with a bottom card; a desk gets the map with a side panel (places, the key, the card).
  * Setting a waypoint only points the HUD arrow; nothing ever walks for him.
  */
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
 import {clockText} from '@/lib/life/hood/shell'
-import {districtModel, routeTo} from '@/lib/life/hood/district'
+import {districtModel, routeTo, type Target} from '@/lib/life/hood/district'
+import {atlas, eraKey, keepPlaces, project} from '@/lib/life/hood/map/atlas'
 import type {HoodRun} from '@/lib/life/hood/run'
 import type {PlaceId} from '@/lib/life/hood/types'
 import {Icon} from './Icons'
-import {MapWorld, type MapAerial} from './MapWorld'
-import css from './hood.module.css'
+import {MapWorld} from './MapWorld'
+import css from './map.module.css'
 
 type W = (k: string, extra?: Record<string, string>) => string
 type View = {cx: number; cy: number; s: number}
-const MAX_S = 11
+const MAX_S = 14
 
-/** a small drawn picture for the sheet, one per place */
-function PlaceArt({id}: {id: PlaceId}) {
+/** a person to mark on the map: who gives the next mission (filled) or a small job (hollow) */
+export type MapGiver = {id: string; x: number; z: number; kind: 'main' | 'side'; label: string; letter: string}
+/** the town's painted aerial (kept for the host's signature; the illustrated map draws its own town) */
+export type MapAerial = {href: string; world: {x: number; y: number; w: number; h: number} | null}
+
+type Spot = {id: string; place: PlaceId | null; key: string; descKey: string; x: number; z: number; job: boolean; kind: 'place' | 'landmark'; keeps: string[]}
+
+/** the little drawing on a place's card, in the map's own hand */
+function PlaceArt({id}: {id: string}) {
   return (
-    <svg viewBox="0 0 120 64" className={css.lgArt} aria-hidden="true" preserveAspectRatio="xMidYMid slice">
-      <rect width="120" height="64" className={css.lgArtSky} /><rect y="46" width="120" height="18" className={css.lgArtGround} />
-      {id === 'home' && <g><rect x="34" y="16" width="52" height="34" className={css.lgMRoof0} /><rect x="34" y="14" width="52" height="5" className={css.lgMWall} /><rect x="54" y="30" width="12" height="20" className={css.lgMVent} /><rect x="40" y="26" width="9" height="9" className={css.lgMWin} /><rect x="71" y="26" width="9" height="9" className={css.lgMWin} /></g>}
-      {id === 'kiosk' && <g><rect x="38" y="24" width="44" height="26" className={css.lgMWall} />{Array.from({length: 6}, (_, i) => <rect key={i} x={34 + i * 8.7} y="18" width="8.7" height="9" className={i % 2 ? css.lgMAw1 : css.lgMAw0} />)}<rect x="44" y="32" width="32" height="10" className={css.lgMWin} /></g>}
-      {id === 'corner' && <g><rect x="58" y="12" width="3" height="38" className={css.lgMVent} /><circle cx="59.5" cy="12" r="14" fill="url(#lgGlowL)" className={css.lgMLamp} /><rect x="76" y="40" width="20" height="4" className={css.lgMVent} /><rect x="22" y="30" width="26" height="20" className={css.lgMRoof3} /></g>}
-      {id === 'school' && <g><rect x="24" y="22" width="72" height="28" className={css.lgMRoof3} /><rect x="24" y="20" width="72" height="4" className={css.lgMWall} />{[0, 1, 2, 3, 4].map(i => <rect key={i} x={32 + i * 13} y="30" width="7" height="8" className={css.lgMWin} />)}<line x1="100" x2="100" y1="14" y2="50" className={css.lgMFlag} /></g>}
-      {id === 'pitch' && <g><rect x="20" y="22" width="80" height="26" className={css.lgMGrass} /><g className={css.lgMLine}><rect x="23" y="25" width="74" height="20" /><line x1="60" x2="60" y1="25" y2="45" /><circle cx="60" cy="35" r="5" /></g></g>}
-      {id === 'ground' && <g><path d="M10 50V30q0-12 14-12h72q14 0 14 12v20z" className={css.lgMBowl} /><path d="M18 50V32q0-8 10-8h64q10 0 10 8v18z" className={css.lgMSeats2} /><rect x="26" y="34" width="68" height="16" className={css.lgMGrass} /><line x1="14" x2="14" y1="6" y2="30" className={css.lgMVent} /><line x1="106" x2="106" y1="6" y2="30" className={css.lgMVent} /><circle cx="14" cy="8" r="9" fill="url(#lgGlowF)" className={css.lgMFlood} /><circle cx="106" cy="8" r="9" fill="url(#lgGlowF)" className={css.lgMFlood} /></g>}
+    <svg viewBox="0 0 120 64" className={css.art} aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+      <rect width="120" height="64" className={css.artSky} /><rect y="44" width="120" height="20" className={css.artGround} />
+      {id === 'home' && <g className={css.artInk}><polygon points="30,44 30,22 60,22 60,44" className={css.artWallWarm} /><polygon points="60,44 60,22 74,16 74,38" className={css.artShade} /><polygon points="26,23 45,8 64,23" className={css.artTile} /><rect x="38" y="32" width="9" height="12" className={css.artAccent} /><rect x="33" y="27" width="4" height="4" className={css.artWin} /><rect x="51" y="27" width="4" height="4" className={css.artWin} /></g>}
+      {id === 'kiosk' && <g className={css.artInk}><rect x="40" y="26" width="40" height="18" className={css.artWall} />{[0, 1, 2, 3, 4].map(i => <rect key={i} x={36 + i * 9.6} y="20" width="9.6" height="7" className={i % 2 ? css.artWall : css.artAccent} />)}<rect x="46" y="31" width="28" height="8" className={css.artWin} /></g>}
+      {id === 'corner' && <g className={css.artInk}><rect x="18" y="16" width="30" height="28" className={css.artWall} /><polygon points="48,44 48,16 58,12 58,40" className={css.artShade} /><line x1="84" y1="12" x2="84" y2="44" className={css.artPole} /><circle cx="84" cy="12" r="4" className={css.artWin} /></g>}
+      {id === 'school' && <g className={css.artInk}><rect x="20" y="20" width="70" height="24" className={css.artWallBlue} /><polygon points="16,21 55,10 94,21" className={css.artSlate} />{[0, 1, 2, 3, 4].map(i => <rect key={i} x={27 + i * 12} y="27" width="6" height="7" className={css.artWin} />)}<line x1="100" y1="10" x2="100" y2="44" className={css.artPole} /><rect x="100" y="10" width="10" height="6" className={css.artAccent} /></g>}
+      {id === 'pitch' && <g className={css.artInk}><polygon points="10,58 30,40 110,40 96,58" className={css.artPitch} /><path d="M60 40 L56 58" className={css.artLine} /><rect x="22" y="36" width="10" height="6" className={css.artLineBox} /></g>}
+      {id === 'ground' && <g className={css.artInk}><polygon points="8,44 8,22 112,22 112,44" className={css.artShade} /><polygon points="8,22 22,14 98,14 112,22" className={css.artAccent} /><polygon points="22,44 30,30 90,30 98,44" className={css.artPitch} /><line x1="10" y1="2" x2="10" y2="22" className={css.artPole} /><line x1="110" y1="2" x2="110" y2="22" className={css.artPole} /><rect x="6" y="0" width="8" height="5" className={css.artWin} /><rect x="106" y="0" width="8" height="5" className={css.artWin} /></g>}
+      {id === 'hall' && <g className={css.artInk}><rect x="14" y="22" width="92" height="22" className={css.artWallBlue} /><polygon points="10,23 60,8 110,23" className={css.artSlate} /><rect x="52" y="30" width="16" height="14" className={css.artAccent} /></g>}
+      {id.startsWith('bus') && <g className={css.artInk}><polygon points="30,44 30,24 90,24 90,44" className={css.artShade} /><polygon points="26,24 94,24 90,18 30,18" className={css.artWall} /><line x1="34" y1="38" x2="86" y2="38" className={css.artPole} /></g>}
+      {id === 'phone' && <g className={css.artInk}><rect x="52" y="14" width="16" height="30" className={css.artPhone} /><rect x="55" y="18" width="10" height="16" className={css.artWin} /></g>}
     </svg>
   )
 }
 
-/** a person to mark on the map: who gives the next mission (filled) or a small job (hollow) */
-export type MapGiver = {id: string; x: number; z: number; kind: 'main' | 'side'; label: string; letter: string}
-
-export function MapScreen({w, run, waypoint, wayLabel, onWaypoint, onClose, onTab, accent, mapKey, reduced, givers = [], aerial = null, clock}: {w: W; run: HoodRun; waypoint: PlaceId | null; wayLabel: string; onWaypoint: (id: PlaceId | null) => void; onClose: () => void; onTab: () => void; accent: string; mapKey: number; reduced: boolean; givers?: MapGiver[]; aerial?: MapAerial | null; /** the street's own clock (daylight.ts), so the map tells the same hour as the HUD */ clock?: string}) {
+export function MapScreen({w, run, waypoint, wayLabel, onWaypoint, onClose, onTab, accent, mapKey, reduced, givers = [], clock, year = null, keeps = [], target = null, objective = ''}: {w: W; run: HoodRun; waypoint: PlaceId | null; wayLabel: string; onWaypoint: (id: PlaceId | null) => void; onClose: () => void; onTab: () => void; accent: string; mapKey: number; reduced: boolean; givers?: MapGiver[]; aerial?: MapAerial | null; /** the street's own clock (daylight.ts), so the map tells the same hour as the HUD */ clock?: string
+  /** the street's year (the life's age), so the map shows the decade */ year?: number | null; /** the memories he keeps (the Box) */ keeps?: readonly string[]; /** what the HUD arrow points at, and its words */ target?: Target | null; objective?: string}) {
   const level = run.level
+  // on the map's paper a light accent (a club whose accent is cream) would vanish: him, his way and the buttons take the
+  // signboards' navy instead, and the light accent becomes the route's dash over an inked casing
+  const light = (() => { const m = /^#?([0-9a-f]{6})$/i.exec(accent.trim()); if (!m) return false; const n = parseInt(m[1]!, 16); return (0.2126 * (n >> 16) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255 > 0.62 })()
+  const mark = light ? 'var(--life-map-sign)' : accent
   const model = useMemo(() => districtModel(level, run), [level, run, mapKey])  // eslint-disable-line react-hooks/exhaustive-deps
-  const [sel, setSel] = useState<PlaceId | null>(waypoint)
+  const A = useMemo(() => atlas(level, year), [level, year])
+  const kept = useMemo(() => keepPlaces(keeps), [keeps])
+  const spots: Spot[] = useMemo(() => [
+    ...model.places.map(p => ({id: p.id, place: p.id, key: p.key, descKey: p.descKey, x: p.x, z: p.y, job: p.job, kind: 'place' as const, keeps: kept[p.id] ?? []})),
+    ...A.landmarks.map(l => ({id: l.id, place: null, key: l.key, descKey: `${l.key}.desc`, x: l.x, z: l.z, job: false, kind: 'landmark' as const, keeps: []})),
+  ], [model, A, kept])
+  const [sel, setSel] = useState<string | null>(waypoint)
   const box = useRef<HTMLDivElement | null>(null)
   const [dim, setDim] = useState({w: 390, h: 844})
   const dimRef = useRef(dim)
-  const b = model.bounds
-  const vr = useRef<View>({cx: run.sim.x, cy: run.sim.z - 16, s: 3.4})
+  // the page in map space
+  const pb = useMemo(() => { const a = project(A.page.x0, A.page.z0), c = project(A.page.x1, A.page.z1); return {x0: a.x, y0: a.y, x1: c.x, y1: c.y} }, [A])
+  const me0 = project(run.sim.x, run.sim.z)
+  const vr = useRef<View>({cx: me0.x, cy: me0.y - 18, s: 4.2})
   const [view, setViewState] = useState<View>(vr.current)
   const inertia = useRef({vx: 0, vy: 0, raf: 0})
   const ptrs = useRef(new Map<number, {x: number; y: number}>())
   const gest = useRef<{x0: number; y0: number; t0: number; moved: boolean; pinch: number}>({x0: 0, y0: 0, t0: 0, moved: false, pinch: 0})
+  /** the map's own width (the view stops at the desk's side panel) */
+  const mapW = dim.w
+  const [desk, setDesk] = useState(false)
 
-  const limits = useCallback(() => ({minS: Math.max(1.3, Math.min(dimRef.current.w / (b.w + 70), dimRef.current.h / (b.h + 50))), maxS: MAX_S}), [b])
+  const limits = useCallback(() => { const mw = dimRef.current.w; return {minS: Math.max(0.9, Math.min(mw / (A.bounds.x1 - A.bounds.x0 + 50), dimRef.current.h / ((A.bounds.z1 - A.bounds.z0) * 0.82 + 60))), maxS: MAX_S} }, [A])
   const setView = useCallback((v: View) => {
     const {minS, maxS} = limits()
     const s = Math.max(minS, Math.min(maxS, v.s))
-    const cx = Math.max(b.x - 10, Math.min(b.x + b.w + 10, v.cx)), cy = Math.max(b.y - 10, Math.min(b.y + b.h + 10, v.cy))
+    const cx = Math.max(pb.x0 + 10, Math.min(pb.x1 - 10, v.cx)), cy = Math.max(pb.y0 + 10, Math.min(pb.y1 - 10, v.cy))
     vr.current = {cx, cy, s}; setViewState(vr.current)
-  }, [b, limits])
+  }, [limits, pb])
   useEffect(() => {
     const el = box.current; if (!el) return
-    const f = () => { const d = {w: el.clientWidth || 390, h: el.clientHeight || 844}; dimRef.current = d; setDim(d); setView(vr.current) }
+    const f = () => { const d = {w: el.clientWidth || 390, h: el.clientHeight || 844}; dimRef.current = d; setDim(d); setDesk((el.parentElement?.clientWidth ?? d.w) >= 900); setView(vr.current) }
     f(); const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(f) : null; ro?.observe(el)
     const wheel = (e: WheelEvent) => {
       e.preventDefault()
-      const r = el.getBoundingClientRect(), v = vr.current, k = Math.exp(-e.deltaY * 0.0015), s2 = v.s * k
-      const wx = v.cx + (e.clientX - r.left - dimRef.current.w / 2) / v.s, wy = v.cy + (e.clientY - r.top - dimRef.current.h / 2) / v.s
-      setView({s: s2, cx: wx - (e.clientX - r.left - dimRef.current.w / 2) / s2, cy: wy - (e.clientY - r.top - dimRef.current.h / 2) / s2})
+      const r = el.getBoundingClientRect(), v = vr.current, k = Math.exp(-e.deltaY * 0.0015), s2 = v.s * k, mw = dimRef.current.w
+      const wx = v.cx + (e.clientX - r.left - mw / 2) / v.s, wy = v.cy + (e.clientY - r.top - dimRef.current.h / 2) / v.s
+      setView({s: s2, cx: wx - (e.clientX - r.left - mw / 2) / s2, cy: wy - (e.clientY - r.top - dimRef.current.h / 2) / s2})
     }
     el.addEventListener('wheel', wheel, {passive: false})
     return () => { ro?.disconnect(); el.removeEventListener('wheel', wheel); cancelAnimationFrame(inertia.current.raf) }
   }, [setView])
 
-  const toScreen = (x: number, y: number) => ({x: dim.w / 2 + (x - view.cx) * view.s, y: dim.h / 2 + (y - view.cy) * view.s})
-  const pinPos = (p: {x: number; y: number}) => toScreen(p.x, p.y)
-  const pinLetter = (id: PlaceId) => w(`hood.pin.${id}`)
+  const toScreen = (x: number, z: number, h = 0) => { const p = project(x, z, h); return {x: mapW / 2 + (p.x - view.cx) * view.s, y: dim.h / 2 + (p.y - view.cy) * view.s} }
 
   const onDown = (e: React.PointerEvent) => {
+    if ((e.target as HTMLElement).closest('button')) return
     cancelAnimationFrame(inertia.current.raf)
     ;(e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId)
     ptrs.current.set(e.pointerId, {x: e.clientX, y: e.clientY})
@@ -88,7 +114,12 @@ export function MapScreen({w, run, waypoint, wayLabel, onWaypoint, onClose, onTa
     const v = vr.current
     if (ptrs.current.size >= 2) {
       const [a, c] = [...ptrs.current.values()], d = Math.hypot(a!.x - c!.x, a!.y - c!.y)
-      if (gest.current.pinch > 0) setView({...v, s: v.s * (d / gest.current.pinch), cx: v.cx - dx / 2 / v.s, cy: v.cy - dy / 2 / v.s})
+      if (gest.current.pinch > 0) {
+        // the pinch zooms about the point between the fingers
+        const r = box.current!.getBoundingClientRect(), mx = (a!.x + c!.x) / 2 - r.left - mapW / 2, my = (a!.y + c!.y) / 2 - r.top - dim.h / 2, s2 = v.s * (d / gest.current.pinch)
+        const wx = v.cx + mx / v.s, wy = v.cy + my / v.s
+        setView({s: s2, cx: wx - mx / s2 - dx / 2 / s2, cy: wy - my / s2 - dy / 2 / s2})
+      }
       gest.current.pinch = d; return
     }
     if (!gest.current.moved && Math.hypot(e.clientX - gest.current.x0, e.clientY - gest.current.y0) < 6) return
@@ -97,14 +128,16 @@ export function MapScreen({w, run, waypoint, wayLabel, onWaypoint, onClose, onTa
     setView({...v, cx: v.cx - dx / v.s, cy: v.cy - dy / v.s})
   }
   const onUp = (e: React.PointerEvent) => {
+    if (!ptrs.current.has(e.pointerId)) return
     ptrs.current.delete(e.pointerId)
     const g = gest.current
     if (ptrs.current.size > 0) return
     if (!g.moved && performance.now() - g.t0 < 500) {
+      // a tap: the nearest place within a thumb's reach of where it landed
       const r = box.current!.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top
-      let best: PlaceId | null = null, bd = 30
-      for (const p of model.places) { const s = pinPos(p), d = Math.hypot(s.x - px, s.y - py); if (d < bd) { bd = d; best = p.id } }
-      if (best) setSel(best); else setSel(null)
+      let best: string | null = null, bd = 44
+      for (const s of spots) { const q = toScreen(s.x, s.z), d = Math.hypot(q.x - px, q.y - py); if (d < bd) { bd = d; best = s.id } }
+      setSel(best)
       return
     }
     if (reduced) return
@@ -113,93 +146,136 @@ export function MapScreen({w, run, waypoint, wayLabel, onWaypoint, onClose, onTa
     run0.raf = requestAnimationFrame(tick)
   }
   const zoomBy = (k: number) => { const v = vr.current; setView({...v, s: v.s * k}) }
-  const focus = (id: PlaceId) => { setSel(id); const p = model.places.find(q => q.id === id); if (p) setView({cx: p.x, cy: p.y + 8, s: Math.max(vr.current.s, 4)}) }
+  const focus = (id: string) => { setSel(id); const p = spots.find(q => q.id === id); if (p) { const q = project(p.x, p.z); setView({cx: q.x, cy: q.y + (desk ? 0 : 14), s: Math.max(vr.current.s, 5)}) } }
+  const fit = () => { const a = project(0, (A.bounds.z0 + A.bounds.z1) / 2); setView({cx: a.x, cy: a.y, s: 0}) }
 
-  const place = model.places.find(p => p.id === sel) ?? null
-  const dist = place ? Math.round(Math.hypot(place.x - run.sim.x, place.y - run.sim.z)) : 0
-  const isWay = !!place && waypoint === place.id
+  const spot = spots.find(p => p.id === sel) ?? null
+  const dist = spot ? Math.round(Math.hypot(spot.x - run.sim.x, spot.z - run.sim.z)) : 0
+  const isWay = !!spot?.place && waypoint === spot.place
+  // the way he is going: his waypoint first, else what the HUD points at (the step, the one who gives the next mission)
   const wp = waypoint ? model.places.find(p => p.id === waypoint) ?? null : null
-  const route = wp ? routeTo(level, {x: run.sim.x, z: run.sim.z}, {x: wp.x, z: wp.y}) : null
-  const school = model.places.find(p => p.id === 'school') ?? null
+  const goal = wp ? {x: wp.x, z: wp.y} : target ? {x: target.x, z: target.z} : null
+  const route = goal ? routeTo(level, {x: run.sim.x, z: run.sim.z}, goal) : null
+  const routeM = route ? Math.round(route.slice(1).reduce((s, p, i) => s + Math.hypot(p.x - route[i]!.x, p.z - route[i]!.z), 0)) : 0
   const me = toScreen(run.sim.x, run.sim.z)
-  const showLabels = view.s >= 3.3
-  // the scale bar: the nearest of 20 / 50 / 100 m that fits in a quarter of the width
-  const barM = [100, 50, 20, 10].find(m => m * view.s <= dim.w * 0.28) ?? 10
-  const tf = `translate(${dim.w / 2 - view.cx * view.s} ${dim.h / 2 - view.cy * view.s}) scale(${view.s})`
+  const hd = run.sim.heading, heading = Math.atan2(Math.sin(hd), -Math.cos(hd) * 0.82) * 180 / Math.PI
+  const near = view.s >= 3.2
+  const barM = [100, 50, 20, 10].find(m => m * view.s <= mapW * 0.26) ?? 10
+  const tf = `translate(${mapW / 2 - view.cx * view.s} ${dim.h / 2 - view.cy * view.s}) scale(${view.s})`
+  const goalS = goal ? toScreen(goal.x, goal.z) : null
+  const totalKeeps = Object.values(kept).reduce((s, l) => s + (l?.length ?? 0), 0)
+
+  const card = spot && (
+    <div className={css.cardIn}>
+      <PlaceArt id={spot.id} />
+      <div className={css.cardText}>
+        <span className={css.flag} data-job={spot.job}>{spot.job ? w('hood.map.job') : w('hood.map.landmark')}</span>
+        <h2>{w(spot.key)}</h2>
+        <p>{w(spot.descKey)}</p>
+        {spot.keeps.length > 0 && <div className={css.keeps}><b>{w('hood.map.keeps')}</b><ul>{spot.keeps.map(k => <li key={k}>{w(`story.keep.${k}`)}</li>)}</ul></div>}
+        <p className={css.dist}>{isWay ? w('hood.map.set.done', {place: w(spot.key)}) : w('hood.map.dist', {m: String(dist)})}</p>
+        {spot.place && <button type="button" className={css.btn} data-primary={!isWay} onClick={() => onWaypoint(isWay ? null : spot.place)}>{isWay ? w('hood.map.clear') : w('hood.map.set')}<Icon n="pin" /></button>}
+      </div>
+      <button type="button" className={css.iconBtn + ' ' + css.cardX} aria-label={w('hood.close')} onClick={() => setSel(null)}><Icon n="close" /></button>
+    </div>
+  )
 
   return (
-    <section className={css.lgMapFull} aria-label={w('hood.map.title')} data-life="hood-map" data-reduced={reduced}>
-      <div ref={box} className={css.lgMapView} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={e => { ptrs.current.delete(e.pointerId) }}>
-        <svg className={css.lgMapSvg} width={dim.w} height={dim.h} viewBox={`0 0 ${dim.w} ${dim.h}`} role="img" aria-label={w('hood.map.aria')}>
+    <section style={{'--m-accent': mark, '--m-on-accent': light ? 'var(--life-scene-cream)' : 'var(--lg-on-accent)'} as React.CSSProperties} className={css.map} aria-label={w('hood.map.title')} data-life="hood-map" data-reduced={reduced} data-desk={desk}>
+      <div ref={box} className={css.view} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={e => { ptrs.current.delete(e.pointerId) }}>
+        <svg className={css.svg} width={mapW} height={dim.h} viewBox={`0 0 ${mapW} ${dim.h}`} role="img" aria-label={w('hood.map.aria')}>
           <g transform={tf}>
-            <MapWorld model={model} seed={level.seed} crossings={level.crossings} half={level.half} walk={level.walk} accent={accent} schoolAt={school ? {x: school.x, y: school.y} : null} aerial={aerial} />
-            {route && route.length > 1 && <g><polyline points={route.map(p => `${p.x},${p.z}`).join(' ')} className={css.lgMRouteCase} style={{strokeWidth: 3.4 / view.s * 2.2}} /><polyline points={route.map(p => `${p.x},${p.z}`).join(' ')} className={css.lgMRoute} style={{stroke: accent, strokeWidth: 2 / view.s * 2.2, strokeDasharray: `${9 / view.s * 2.2} ${6 / view.s * 2.2}`}} /></g>}
+            <MapWorld a={A} accent={accent} />
+            {route && route.length > 1 && (() => { const pts = route.map(p => { const q = project(p.x, p.z); return `${q.x},${q.y}` }).join(' '); return <g><polyline points={pts} className={css.routeCase} data-light={light} /><polyline points={pts} className={css.route} data-light={light} style={{stroke: light ? accent : mark}} /></g> })()}
           </g>
-          {/* screen-space: pins and you */}
-          {model.places.map(p => {
-            const s = pinPos(p), on = sel === p.id, way = waypoint === p.id
-            if (s.x < -40 || s.x > dim.w + 40 || s.y < -40 || s.y > dim.h + 40) return null
-            return (
-              <g key={p.id} transform={`translate(${s.x} ${s.y})`} className={css.lgPin} data-on={on} data-way={way} tabIndex={0} role="button" aria-label={w(p.key)} aria-pressed={on} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); focus(p.id) } }}>
-                {p.job && <circle r={22} className={css.lgPinPulse} style={{stroke: accent}} />}
-                <ellipse cx={0} cy={19} rx={9} ry={3} className={css.lgMShadow} />
-                <circle r={on ? 19 : 16} className={css.lgPinBody} style={on || way ? {fill: accent} : undefined} />
-                <text y={5.5} textAnchor="middle" className={css.lgPinText} data-on={on || way}>{pinLetter(p.id)}</text>
-                {(on || way || showLabels) && <g transform="translate(0 34)"><rect x={-w(p.key).length * 3.6 - 9} y={-11} width={w(p.key).length * 7.2 + 18} height={22} rx={11} className={css.lgPinTag} /><text y={4.5} textAnchor="middle" className={css.lgPinTagText}>{w(p.key)}</text></g>}
-              </g>
-            )
-          })}
+          {goalS && <g transform={`translate(${goalS.x} ${goalS.y})`} aria-hidden="true"><line x1={0} y1={0} x2={0} y2={-30} className={css.flagPole} /><path d="M0 -30 L18 -24 L0 -18 Z" style={{fill: mark}} className={css.flagCloth} /><ellipse rx={7} ry={3} className={css.flagBase} /></g>}
           {givers.map(g => {
-            const s = toScreen(g.x, g.z)
-            if (s.x < -30 || s.x > dim.w + 30 || s.y < -30 || s.y > dim.h + 30) return null
+            const s = toScreen(g.x, g.z, 2.2)
+            if (s.x < -30 || s.x > mapW + 30 || s.y < -40 || s.y > dim.h + 30) return null
             return (
-              <g key={`${g.kind}-${g.id}`} transform={`translate(${s.x} ${s.y - 26})`} className={css.lgGiver} data-kind={g.kind} role="img" aria-label={g.label}>
-                {g.kind === 'main' && <circle r={20} className={css.lgPinPulse} style={{stroke: accent}} />}
-                <circle r={g.kind === 'main' ? 12 : 9} style={g.kind === 'main' ? {fill: accent, stroke: accent} : {fill: 'transparent', stroke: accent}} />
-                <text y={4.5} textAnchor="middle">{g.letter}</text>
+              <g key={`${g.kind}-${g.id}`} transform={`translate(${s.x} ${s.y - 14})`} className={css.giver} data-kind={g.kind} role="img" aria-label={g.label}>
+                {g.kind === 'main' && !reduced && <circle r={20} className={css.giverPulse} style={{stroke: mark}} />}
+                <path d="M-13 -12 h26 a4 4 0 0 1 4 4 v12 a4 4 0 0 1 -4 4 h-9 l-4 6 l-4 -6 h-9 a4 4 0 0 1 -4 -4 v-12 a4 4 0 0 1 4 -4z" className={css.giverBubble} style={g.kind === 'main' ? {fill: mark} : undefined} />
+                <text y={3.6} textAnchor="middle" className={css.giverText} data-kind={g.kind}>{g.kind === 'main' ? '!' : '…'}</text>
               </g>
             )
           })}
-          <g transform={`translate(${me.x} ${me.y})`} aria-hidden="true">
-            <circle r={26} className={css.lgYouPulse} style={{stroke: accent, fill: accent}} />
-            <g transform={`rotate(${180 - (run.sim.heading * 180) / Math.PI})`}><path d="M0 -15 L10 11 L0 5.5 L-10 11 Z" className={css.lgYouArrow} style={{fill: accent}} /></g>
+          <g transform={`translate(${me.x} ${me.y})`} aria-hidden="true" className={css.me}>
+            {!reduced && <circle r={24} className={css.mePulse} style={{stroke: mark}} />}
+            <ellipse rx={13} ry={6} cy={3} className={css.meShadow} />
+            <circle r={12} className={css.meDisc} style={{stroke: mark}} />
+            <g transform={`rotate(${heading})`}><path d="M0 -20 L8 -8 L-8 -8 Z" style={{fill: mark}} className={css.meCone} /></g>
+            <circle r={5.5} style={{fill: mark}} />
           </g>
         </svg>
-        <div className={css.lgVignette} /><div className={css.lgGrain} />
-        <div className={css.lgCompass} aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" className={css.lgCompassRing} /><path d="M20 6l5 14h-10z" style={{fill: accent}} /><path d="M20 34l-5-14h10z" className={css.lgCompassS} /></svg><b>{w('hood.map.north')}</b></div>
-        <div className={css.lgScale} aria-hidden="true"><i style={{inlineSize: barM * view.s}} /><span>{w('hood.map.scale', {m: String(barM)})}</span></div>
-      </div>
-      <div className={css.lgMapTop}>
-        <div className={css.lgGlass + ' ' + css.lgMapHeader}>
-          <button type="button" className={css.lgIconBtn} aria-label={w('hood.back')} onClick={onClose}><Icon n="back" /></button>
-          <div className={css.lgMapTitle}><small>{w('hood.map.kicker')}</small><h1>{w('hood.map.title')}</h1></div>
-          <div className={css.lgTabs}><button type="button" className={css.lgTab} aria-current="true">{w('hood.pause.map')}</button><button type="button" className={css.lgTab} onClick={onTab}>{w('hood.pause.bag')}</button></div>
+        {/* the signposts: one per place, a fat-finger button (lettered badges when the map is zoomed far out) */}
+        <div className={css.posts}>
+          {spots.map(p => {
+            const s = toScreen(p.x, p.z), on = sel === p.id, way = !!p.place && waypoint === p.place
+            if (s.x < -80 || s.x > mapW + 80 || s.y < -20 || s.y > dim.h + 120) return null
+            const small = p.kind === 'landmark'
+            if (small && !near) return null
+            return (
+              <button key={p.id} type="button" className={css.post} data-on={on} data-way={way} data-kind={p.kind} data-near={near} style={{transform: `translate(${s.x}px, ${s.y}px)`}} aria-pressed={on} aria-label={w('hood.map.open.place', {place: w(p.key)})} onClick={() => focus(p.id)}>
+                <span className={css.board} style={on || way ? {background: mark} : undefined}>
+                  {(near || on || way) ? w(p.key) : w(`hood.pin.${p.id}`)}
+                  {p.keeps.length > 0 && <i className={css.keepBadge} aria-hidden="true">{p.keeps.length}</i>}
+                  {p.job && <i className={css.jobBadge} style={{background: mark}} aria-hidden="true" />}
+                </span>
+                <span className={css.pole} aria-hidden="true" />
+                <span className={css.foot} style={{borderColor: mark}} aria-hidden="true" />
+              </button>
+            )
+          })}
         </div>
-        <div className={css.lgMapChips} role="group" aria-label={w('hood.map.places')}>
-          {model.places.map(p => <button key={p.id} type="button" className={css.lgChip + ' ' + css.lgGlass} aria-pressed={sel === p.id} data-way={waypoint === p.id} onClick={() => focus(p.id)}>{w(p.key)}</button>)}
-        </div>
+        <div className={css.compass} aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" className={css.compassRing} /><path d="M20 6l5 14h-10z" style={{fill: mark}} /><path d="M20 34l-5-14h10z" className={css.compassS} /></svg><b>{w('hood.map.north')}</b></div>
+        <div className={css.scale} aria-hidden="true"><i style={{inlineSize: barM * view.s}} /><span>{w('hood.map.scale', {m: String(barM)})}</span></div>
       </div>
-      <div className={css.lgMapTools}>
-        <button type="button" className={css.lgGlass + ' ' + css.lgIconBtn} aria-label={w('hood.map.zoomin')} onClick={() => zoomBy(1.5)}><span aria-hidden="true">+</span></button>
-        <button type="button" className={css.lgGlass + ' ' + css.lgIconBtn} aria-label={w('hood.map.zoomout')} onClick={() => zoomBy(1 / 1.5)}><span aria-hidden="true">−</span></button>
-        <button type="button" className={css.lgGlass + ' ' + css.lgIconBtn} aria-label={w('hood.map.centre')} onClick={() => setView({cx: run.sim.x, cy: run.sim.z - 14, s: Math.max(vr.current.s, 3.4)})}><Icon n="pin" /></button>
+
+      {/* the masthead: back, the title in its cartouche with the decade under it, the tabs */}
+      <header className={css.top}>
+        <button type="button" className={css.iconBtn} aria-label={w('hood.back')} onClick={onClose}><Icon n="back" /></button>
+        <div className={css.cartouche}><h1>{w('hood.map.title')}</h1><small>{w(eraKey(A.year))}</small></div>
+        <div className={css.tabs}><button type="button" className={css.tab} aria-current="true">{w('hood.pause.map')}</button><button type="button" className={css.tab} onClick={onTab}>{w('hood.pause.bag')}</button></div>
+      </header>
+
+      <div className={css.tools}>
+        <button type="button" className={css.iconBtn} aria-label={w('hood.map.zoomin')} onClick={() => zoomBy(1.5)}><span aria-hidden="true">+</span></button>
+        <button type="button" className={css.iconBtn} aria-label={w('hood.map.zoomout')} onClick={() => zoomBy(1 / 1.5)}><span aria-hidden="true">−</span></button>
+        <button type="button" className={css.iconBtn} aria-label={w('hood.map.centre')} onClick={() => setView({cx: me0.x, cy: me0.y - 10, s: Math.max(vr.current.s, 4.2)})}><Icon n="pin" /></button>
+        <button type="button" className={css.iconBtn} aria-label={w('hood.map.places')} onClick={fit}><Icon n="map" /></button>
       </div>
-      <div className={css.lgMapStatus + ' ' + css.lgGlass} data-lifted={!!place}><span>{w('hood.hud.time')}<b>{clock ?? clockText(run.sim.t)}</b></span><span>{w('hood.hud.waypoint')}<b>{wayLabel || '—'}</b></span></div>
-      <div className={css.lgSheet} data-open={!!place} aria-live="polite">
-        {place && (
-          <div className={css.lgSheetIn}>
-            <PlaceArt id={place.id} />
-            <div className={css.lgSheetText}>
-              <span className={css.lgInfoFlag}>{place.job ? w('hood.map.job') : w('hood.map.landmark')}</span>
-              <h2>{w(place.key)}</h2>
-              <p>{w(place.descKey)}</p>
-              <p className={css.lgSheetDist}>{isWay ? w('hood.map.set.done', {place: w(place.key)}) : w('hood.map.dist', {m: String(dist)})}</p>
-              <button type="button" className={css.lgBtn + ' min-h-tap'} data-primary={!isWay} onClick={() => onWaypoint(isWay ? null : place.id)}>{isWay ? w('hood.map.clear') : w('hood.map.set')}<Icon n="pin" /></button>
-            </div>
-            <button type="button" className={css.lgIconBtn + ' ' + css.lgSheetX} aria-label={w('hood.close')} onClick={() => setSel(null)}><Icon n="close" /></button>
+
+      {/* now: what he is on his way to, and how far along the streets */}
+      <div className={css.now} data-lifted={!!spot && !desk}>
+        <span className={css.nowDot} style={{background: mark}} aria-hidden="true" />
+        <div><small>{w('hood.map.now')} · {clock ?? clockText(run.sim.t)}</small><b>{goal ? (wp ? wayLabel : objective) : w('hood.map.free')}</b>{goal && <span>{w('hood.map.route.m', {m: String(routeM)})}</span>}</div>
+      </div>
+
+      {desk ? (
+        <aside className={css.panel} aria-label={w('hood.map.places')}>
+          <div className={css.deskCard} data-open={!!spot} aria-live="polite">{card}</div>
+          <h2 className={css.panelH}>{w('hood.map.places')}</h2>
+          <ul className={css.list}>
+            {spots.filter(p => p.kind === 'place').map(p => <li key={p.id}><button type="button" className={css.row} aria-pressed={sel === p.id} data-way={!!p.place && waypoint === p.place} onClick={() => focus(p.id)}>
+              <span className={css.rowPin} style={sel === p.id ? {background: mark} : undefined}>{w(`hood.pin.${p.id}`)}</span>
+              <span className={css.rowName}>{w(p.key)}{p.job && <i className={css.rowJob} style={{background: mark}}>{w('hood.map.job')}</i>}{p.keeps.length > 0 && <i className={css.rowKeep}>{p.keeps.length === 1 ? w('hood.map.keeps.one') : w('hood.map.keeps.n', {n: String(p.keeps.length)})}</i>}</span>
+              <span className={css.rowDist}>{w('hood.map.scale', {m: String(Math.round(Math.hypot(p.x - run.sim.x, p.z - run.sim.z)))})}</span>
+            </button></li>)}
+          </ul>
+          <h2 className={css.panelH}>{w('hood.map.landmarks')}</h2>
+          <ul className={css.list}>{spots.filter(p => p.kind === 'landmark').map(p => <li key={p.id}><button type="button" className={css.row} aria-pressed={sel === p.id} onClick={() => focus(p.id)}><span className={css.rowPin}>·</span><span className={css.rowName}>{w(p.key)}</span><span className={css.rowDist}>{w('hood.map.scale', {m: String(Math.round(Math.hypot(p.x - run.sim.x, p.z - run.sim.z)))})}</span></button></li>)}</ul>
+          <div className={css.key}>
+            <h2 className={css.panelH}>{w('hood.map.key')}</h2>
+            <p><i className={css.keyMe} style={{background: mark}} />{w('hood.map.key.you')}</p>
+            <p><i className={css.keyGiver} style={{background: mark}} />{w('hood.map.key.giver')}</p>
+            <p><i className={css.keyKeep} />{w('hood.map.key.keep')}{totalKeeps ? ` · ${totalKeeps}` : ''}</p>
+            <p><i className={css.keyRoute} style={{borderColor: mark}} />{w('hood.map.key.route')}</p>
           </div>
-        )}
-      </div>
+        </aside>
+      ) : (
+        <div className={css.sheet} data-open={!!spot} aria-live="polite">{card}</div>
+      )}
     </section>
   )
 }

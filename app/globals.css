@@ -1689,4 +1689,32 @@ select {
   --life-scene-cream: #fff1dc;
   --life-scene-white: #ffffff;
   --life-scene-vignette: #060a12;
+  /* LIFE · the district map, drawn as an illustrated town (round 4: refs 4bf9689c and 908aa482) — never a yellow */
+  --life-map-paper: #e9dfc7;
+  --life-map-paper-deep: #d8cba9;
+  --life-map-ink: #1e2433;
+  --life-map-grass: #7cb15a;
+  --life-map-grass-deep: #5c9446;
+  --life-map-meadow: #93c36b;
+  --life-map-asphalt: #535a69;
+  --life-map-lane: #f4ecd9;
+  --life-map-pave: #ddd3c0;
+  --life-map-kerb: #b9b1a1;
+  --life-map-wall: #f2e8d6;
+  --life-map-wall-shade: #cdbb9c;
+  --life-map-wall-warm: #e7c9a4;
+  --life-map-wall-blue: #c9d6dc;
+  --life-map-roof-tile: #c4573e;
+  --life-map-roof-tile-dark: #a8452f;
+  --life-map-roof-tile-light: #d27350;
+  --life-map-roof-flat: #c9c3b6;
+  --life-map-roof-slate: #6d7a8c;
+  --life-map-tree: #3f8a4a;
+  --life-map-tree-dark: #2f6e3d;
+  --life-map-tree-light: #5aa357;
+  --life-map-trunk: #6b4a32;
+  --life-map-pitch: #4f9a4c;
+  --life-map-pitch-stripe: #5aa857;
+  --life-map-window: #4c6378;
+  --life-map-sign: #16263a;
 }
