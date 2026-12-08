@@ -156,6 +156,8 @@ export function createCine(o: CineOpts): CineView {
     const here = new Set(f.actors.map(a => a.id))
     for (const [id, fig] of people) fig.visible = here.has(id)
     radio.visible = prog.visible = false
+    // a scarf given in the film is not there before its second (the first match: Dad puts it on at the ground)
+    for (const row of film.cast) if (row.scarfAt !== undefined) { const fig = people.get(row.id), sc = (fig?.userData as {scarf?: THREE.Object3D[]} | undefined)?.scarf; sc?.forEach(o => { o.visible = t >= row.scarfAt! }) }
     for (const a of f.actors) {
       const fig = people.get(a.id); if (!fig) continue
       fig.position.set(a.x, a.y, a.z)

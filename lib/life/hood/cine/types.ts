@@ -51,8 +51,8 @@ export type Shot = {
   /** the hour is night, the floodlights on (default); `dusk`: the walk to the ground */
   light?: 'dusk' | 'night'
 }
-export type Beat = 'arrive' | 'shoulders' | 'radio' | 'welcome' | 'gate' | 'turnstile' | 'step' | 'climb' | 'reveal' | 'display' | 'play' | 'buildup' | 'goal' | 'against' | 'miss' | 'whistle' | 'erupt' | 'lift' | 'hug' | 'silence' | 'stay' | 'chant' | 'room' | 'card' | 'walk-home' | 'home'
-export type CastRow = {id: ActorId; role: Role; age: number; scarf: boolean; /** a supporter's coat over it (the away end in winter, the old man) */ coat?: boolean}
+export type Beat = 'arrive' | 'shoulders' | /** the scarf goes on him, in Dad's hands (reveal.ts) */ 'scarf' | 'radio' | 'welcome' | 'gate' | 'turnstile' | 'step' | 'climb' | 'reveal' | 'display' | 'play' | 'buildup' | 'goal' | 'against' | 'miss' | 'whistle' | 'erupt' | 'lift' | 'hug' | 'silence' | 'stay' | 'chant' | 'room' | 'card' | 'walk-home' | 'home'
+export type CastRow = {id: ActorId; role: Role; age: number; scarf: boolean; /** the film second the scarf goes on (before it: not there). The scarf given IN the film (reveal.ts, the first match) */ scarfAt?: number; /** a supporter's coat over it (the away end in winter, the old man) */ coat?: boolean}
 export type CineFilm = {
   id: CineId; /** the chapter whose last step it follows (null: the hook) */ after: string | null
   /** what goal the night is about, and what the archive lets the film show (night.ts) */ want: Want; climax: Climax

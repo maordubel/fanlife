@@ -89,7 +89,10 @@ export function hoodLevel(club: HoodClub, seed: number): Level {
   const walkers: Walker[] = []
   for (let i = 0; i < 44; i++) { const onWalk = r() < 0.65, sd = r() < 0.5 ? -1 : 1; walkers.push({x: onWalk ? sd * (half + 1 + r() * (walk - half - 1.8)) : (r() - 0.5) * (half * 2 - 2), z0: 10 - r() * (L - 10), v: 1.2 + r() * 1.3, span: [gateZ + 16, 16], look: look(r)}) }
   const standers: Stander[] = people.map(p => ({x: p.x, z: p.z, face: 0, look: p.look, role: 'fan', hidden: true}))
-  const stand = (x: number, z: number, o: Partial<Look> = {}) => standers.push({x, z, face: r() * 6.28, look: look(r, {kit: r() < 0.85, scarf: r() < 0.7, ...o}), role: 'fan'})
+  // nobody stands at a person's elbow: a stranger 0.8 m from the man he came to talk to is a wall he is pinned against
+  // when he walks on (playtest r5: the corner's fan beside Ofir). The stranger steps back along the pavement instead.
+  const room = (x: number, z: number): number => people.some(p => Math.hypot(p.x - x, p.z - z) < 1.8) ? z + 2.4 : z
+  const stand = (x: number, z: number, o: Partial<Look> = {}) => standers.push({x, z: room(x, z), face: r() * 6.28, look: look(r, {kit: r() < 0.85, scarf: r() < 0.7, ...o}), role: 'fan'})
   for (let i = 0; i < 26; i++) { const sd = r() < 0.5 ? -1 : 1; stand(sd * (1.7 + r() * 7.3), gateZ + 6 + r() * 9) }
   for (const c of crossings) for (const sd of [-1, 1]) { stand(sd * (walk - 1.6), c + 8.6 + r()); if (r() < 0.6) stand(sd * (walk + 2 + r() * 12), c + (r() < 0.5 ? -4.6 : 4.6)) }
   for (let i = 0; i < 5; i++) stand(school.x - 3 + i * 1.5 + r() * 0.6, school.z + 1.6 + r() * 1.5, {size: 0.78, kit: true})
