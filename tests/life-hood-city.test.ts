@@ -59,6 +59,9 @@ describe('LIFE · the city (lib/life/hood/city): every core club lives in its re
       for (const l of h.landmarks) {
         const real = relBearing(bearingKm(groundAt(p, y).at, p.landmarks.find(q => q.id === l.id)!.at).bearing, appr)
         expect(l.rel, `${p.club} ${y} ${l.id}`).toBeCloseTo(real, 6)
+        // shown on the street halfway into its nearest open view: on the same side, never more than 23° off
+        expect(Math.abs(l.view - l.rel), `${p.club} ${l.id} view`).toBeLessThanOrEqual(22.5 + 1e-9)
+        if (Math.abs(l.rel) > 1 && Math.abs(l.rel) < 179) expect(Math.sign(l.view)).toBe(Math.sign(l.rel))
         const m = f.landmarks.find(q => q.id === l.id)!
         expect(m.rel).toBeCloseTo(real, 6)
         // on the map: drawn outside the district, never on its streets

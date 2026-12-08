@@ -94,8 +94,8 @@
 
 /* ── the real city round the district (round 5, MapCity.tsx) ── */
 .cCity { fill: var(--life-map-city); stroke: var(--life-map-ink); stroke-width: 2.4; }
-.cRoofs { fill: var(--life-map-city-roof); stroke: var(--life-map-ink); stroke-width: .5; opacity: .7; }
-.cRoofsDark { fill: var(--life-map-roof-tile-dark); stroke: var(--life-map-ink); stroke-width: .5; opacity: .55; }
+.cRoofs { fill: var(--life-map-city-roof); opacity: .42; }
+.cRoofsDark { fill: var(--life-map-wall-shade); opacity: .55; }
 .cRoofRidge { fill: none; stroke: var(--life-map-ink); stroke-width: .4; opacity: .45; }
 .cPark { fill: var(--life-map-meadow); stroke: var(--life-map-ink); stroke-width: 1; }
 .cHillFoot { fill: color-mix(in srgb, var(--life-map-hill) 70%, var(--life-map-city)); stroke: var(--life-map-ink); stroke-width: 1; }

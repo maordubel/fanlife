@@ -36,10 +36,9 @@ export const CityUnder = memo(function CityUnder({a}: {a: Atlas}) {
   return (
     <g>
       <defs>
-        <pattern id="lgCityRoofs" width="26" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(-6)">
-          <rect x="1.5" y="1.5" width="10" height="8" className={css.cRoofs} /><rect x="13.5" y="1.5" width="11" height="8" className={css.cRoofsDark} />
-          <rect x="1.5" y="12" width="7" height="8.5" className={css.cRoofsDark} /><rect x="10.5" y="12" width="14" height="8.5" className={css.cRoofs} />
-          <path d="M1.5 5.5h10M19 1.5v8M5 12v8.5M10.5 16h14" className={css.cRoofRidge} />
+        <pattern id="lgCityRoofs" width="40" height="34" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)">
+          <rect x="2" y="2" width="15" height="11" rx="1" className={css.cRoofs} /><rect x="20" y="2" width="9" height="11" rx="1" className={css.cRoofsDark} /><rect x="31" y="2" width="7" height="6" rx="1" className={css.cRoofs} />
+          <rect x="2" y="17" width="8" height="15" rx="1" className={css.cRoofsDark} /><rect x="13" y="17" width="16" height="7" rx="1" className={css.cRoofs} /><rect x="13" y="26" width="10" height="6" rx="1" className={css.cRoofs} /><rect x="31" y="12" width="7" height="20" rx="1" className={css.cRoofsDark} />
         </pattern>
       </defs>
       <rect x={pg.x0} y={pg.z0 * 0.82} width={pg.x1 - pg.x0} height={(pg.z1 - pg.z0) * 0.82} rx={18} className={css.cCity} />
@@ -53,7 +52,7 @@ export const CityUnder = memo(function CityUnder({a}: {a: Atlas}) {
 /** the water: the sea past its shore (a strip of beach, a line of foam), the rivers, the piers and the ships at them */
 export const CityWater = memo(function CityWater({a}: {a: Atlas}) {
   const c = a.city; if (!c) return null
-  const pg = rectPts({x0: a.page.x0 - 20, x1: a.page.x1 + 20, z0: a.page.z0 - 20, z1: a.page.z1 + 20}), o = c.anchor
+  const pg = rectPts({x0: a.page.x0 + 4, x1: a.page.x1 - 4, z0: a.page.z0 + 4, z1: a.page.z1 - 4}), o = c.anchor
   const sea = c.sea, nrm = sea ? sea.n : null
   return (
     <g>

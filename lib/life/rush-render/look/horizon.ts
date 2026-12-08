@@ -3,8 +3,8 @@
  * Tel Aviv you see the sea, in Athens the Acropolis, in Piraeus the port, in Mostar the bridge").
  *
  * Round the street, far past its last roofs, the club's real city (`lib/life/hood/city`): a ring of distant rooftops, and
- * over it each landmark as a flat, unlit silhouette standing at its REAL bearing from the ground (turned so that up the
- * street is the way the family's street really runs), sized by its real height and distance and lifted a little so that it
+ * over it each landmark as a flat, unlit silhouette standing toward its REAL bearing from the ground (turned so that up the
+ * street is the way the family's street really runs, and drawn halfway into the nearest open view of the street: `viewRel`), sized by its real height and distance and lifted a little so that it
  * clears the roofs, as a painted backdrop would. Where the city has a sea, the ring opens on it: the water to the horizon
  * and its light in the sky above. The drawings are the map's own (`city/glyphs.ts`); colours are hazed toward the hour's
  * fog and darkened after dark, when only what is floodlit stays lit. A landmark of the wrong decade is not there (Shalom
@@ -40,14 +40,14 @@ export const horizonR = (km: number) => 430 + 420 * (1 - Math.exp(-km / 3))
 /** the angle it rises over the horizon: its real angle, lifted so that it clears the street's roofs, never a wall */
 export function horizonRise(heightM: number, km: number, glyph: string): number {
   const real = Math.atan(heightM / Math.max(200, km * 1000)), lift = glyph === 'mountain' ? 1.8 : 3.4
-  const lo = glyph === 'mountain' ? 0.07 : 0.12, hi = glyph === 'mountain' ? 0.16 : 0.27
+  const lo = glyph === 'mountain' ? 0.09 : 0.17, hi = glyph === 'mountain' ? 0.2 : 0.34
   return Math.max(lo, Math.min(hi, real * lift))
 }
 
 /** the horizon's cost without building it: its draws and triangles (the ring, the sea, every silhouette) */
 export function horizonBudget(club: string, year: number): {draws: number; triangles: number} | null {
   const p = cityOf(club); if (!p) return null
-  const H = horizonOf(p, year), seaHalf = 62, onSea = (rel: number) => H.sea !== null && Math.abs(((rel - H.sea.rel + 540) % 360) - 180) < seaHalf
+  const H = horizonOf(p, year), seaHalf = 62, onSea = (rel: number) => H.sea !== null && Math.abs(((rel - H.sea.view + 540) % 360) - 180) < seaHalf
   let t = 0
   for (let i = 0; i < 180; i++) if (!onSea(-180 + (i + 0.5) * 2)) t += 2
   if (H.sea) t += 40 * 4
@@ -67,7 +67,7 @@ export function dressHorizon(o: {scene: THREE.Scene; level: Level; clubId: strin
   }
   const dirOf = (rel: number) => { const r = rel * Math.PI / 180; return {x: Math.sin(r), z: -Math.cos(r)} }
   // the sea's arc: where the ring of roofs opens
-  const seaRel = H.sea ? H.sea.rel : null, seaHalf = 62
+  const seaRel = H.sea ? H.sea.view : null, seaHalf = 62
   const onSea = (rel: number) => seaRel !== null && Math.abs(((rel - seaRel + 540) % 360) - 180) < seaHalf
   // the ring of distant roofs, all the way round (a jagged top, two greys), open on the sea
   const RR = 400, N = 180
@@ -104,8 +104,8 @@ export function dressHorizon(o: {scene: THREE.Scene; level: Level; clubId: strin
   H.landmarks.forEach((l, k) => {
     const d = drawing(l.glyph, l.state); if (!d) return
     const R = horizonR(l.km), rise = horizonRise(l.height, l.km, l.glyph), hz = 0.18 + 0.42 * (1 - Math.exp(-l.km / 6))
-    const sc = R * Math.tan(rise) / d.h, dir = dirOf(l.rel), t = {x: -dir.z, z: dir.x}, cx = centre.x + dir.x * R, cz = centre.z + dir.z * R
-    ids.push(l.id); items.push({id: l.id, rel: l.rel, R, h: d.h * sc})
+    const sc = R * Math.tan(rise) / d.h, dir = dirOf(l.view), t = {x: -dir.z, z: dir.x}, cx = centre.x + dir.x * R, cz = centre.z + dir.z * R
+    ids.push(l.id); items.push({id: l.id, rel: l.view, R, h: d.h * sc})
     for (const part of d.parts) {
       const pts = part.pts.map(([x, y]) => new THREE.Vector2(x, y)), tris = THREE.ShapeUtils.triangulateShape(pts, [])
       const at = (i: number) => { const q = part.pts[i]!; return [cx + t.x * q[0] * sc, q[1] * sc - 2, cz + t.z * q[0] * sc] }

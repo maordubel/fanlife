@@ -77,12 +77,12 @@ export function frameOf(p: CityProfile, year: number, district: Box, anchor: V):
     else if (sea && along(q) > sea.d - 10) v = toShore(q, -12)
     if (l.glyph === 'archBridge') v = onRiver(q) ?? v
     else if (!sea && (WATER_GLYPHS.includes(l.glyph) || l.glyph === 'cranes' || l.glyph === 'hammerhead')) { const r = onRiver(q); if (r) v = {x: r.x + (q.x - r.x) * 0.15, z: r.z + (q.z - r.z) * 0.15} }
-    const s = l.glyph === 'mountain' ? 1.3 : l.glyph === 'acropolis' || l.glyph === 'walledTown' ? 1.25 : l.glyph === 'archBridge' ? 1.2 : 1
+    const s = l.glyph === 'mountain' ? 2.2 : l.glyph === 'acropolis' || l.glyph === 'walledTown' ? 2.6 : l.glyph === 'archBridge' ? 2.6 : 2.2
     return [{id: l.id, glyph: l.glyph, state, x: v.x, z: v.z, rel: q.rel, km: q.km, height: l.height, lit: !!l.lit, horizon: l.horizon, s}]
   })
   // the labels: the ground's district by the ground, home's at the foot of the street, the water and the features by their own
   const labels: CityFrame['labels'] = [
-    {key: `city.place.${p.district}`, x: anchor.x + 44, z: anchor.z - 6, kind: 'district'},
+    {key: `city.place.${p.district}`, x: anchor.x + district.x1 - 30, z: anchor.z + 30, kind: 'district'},
     {key: `city.place.${p.home.id}`, x: 0, z: district.z1 + 4, kind: 'home'},
     ...(sea ? [{key: `city.water.${sea.id}`, x: anchor.x + sea.n.x * (sea.d + 40) - sea.n.z * 30, z: anchor.z + sea.n.z * (sea.d + 40) + sea.n.x * 30, kind: 'water' as const}] : []),
     ...rivers.map(r => ({key: `city.water.${r.id}`, x: r.p.x + r.dir.x * 30, z: r.p.z + r.dir.z * 30, kind: 'water' as const})),
@@ -100,9 +100,16 @@ export function frameOf(p: CityProfile, year: number, district: Box, anchor: V):
 }
 
 /** what stands on the street's horizon: each landmark's real bearing from the ground (street-relative) and its distance */
-export function horizonOf(p: CityProfile, year: number): {landmarks: {id: string; glyph: Glyph; state: LandmarkState; rel: number; km: number; height: number; lit: boolean}[]; sea: {rel: number; km: number} | null} {
+/**
+ * Where a landmark is SHOWN on the street's horizon: its real street-relative bearing, drawn halfway toward the nearest of
+ * the street's four open views (up the street past the ground, back past home, down the side streets either way), so that
+ * it stands in the sky the roofs leave open. It keeps its side and its order: a thing to the right stays to the right.
+ */
+export const viewRel = (rel: number): number => { const axis = Math.round(rel / 90) * 90; return axis + (rel - axis) * 0.5 }
+
+export function horizonOf(p: CityProfile, year: number): {landmarks: {id: string; glyph: Glyph; state: LandmarkState; rel: number; view: number; km: number; height: number; lit: boolean}[]; sea: {rel: number; view: number; km: number} | null} {
   const g = groundAt(p, year), appr = approach(p, year)
-  const landmarks = p.landmarks.filter(l => l.horizon).flatMap(l => { const state = landmarkState(l, year); if (state === 'gone') return []; const q = bearingKm(g.at, l.at); if (q.km < 0.25) return []; return [{id: l.id, glyph: l.glyph, state, rel: relBearing(q.bearing, appr), km: q.km, height: l.height, lit: !!l.lit}] })
+  const landmarks = p.landmarks.filter(l => l.horizon).flatMap(l => { const state = landmarkState(l, year); if (state === 'gone') return []; const q = bearingKm(g.at, l.at); if (q.km < 0.25) return []; const rel = relBearing(q.bearing, appr); return [{id: l.id, glyph: l.glyph, state, rel, view: viewRel(rel), km: q.km, height: l.height, lit: !!l.lit}] })
   const s = p.water.find(w => w.kind === 'sea')
-  return {landmarks, sea: s && s.kind === 'sea' ? {rel: relBearing(s.toward, appr), km: s.shore} : null}
+  return {landmarks, sea: s && s.kind === 'sea' ? (() => { const rel = relBearing(s.toward, appr); return {rel, view: viewRel(rel), km: s.shore} })() : null}
 }
