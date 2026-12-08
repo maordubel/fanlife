@@ -40,7 +40,7 @@ export const horizonR = (km: number) => 430 + 420 * (1 - Math.exp(-km / 3))
 /** the angle it rises over the horizon: its real angle, lifted so that it clears the street's roofs, never a wall */
 export function horizonRise(heightM: number, km: number, glyph: string): number {
   const real = Math.atan(heightM / Math.max(200, km * 1000)), lift = glyph === 'mountain' ? 1.8 : 3.4
-  const lo = glyph === 'mountain' ? 0.09 : 0.17, hi = glyph === 'mountain' ? 0.2 : 0.34
+  const lo = glyph === 'mountain' ? 0.06 : 0.17, hi = glyph === 'mountain' ? 0.11 : 0.34
   return Math.max(lo, Math.min(hi, real * lift))
 }
 
@@ -103,7 +103,7 @@ export function dressHorizon(o: {scene: THREE.Scene; level: Level; clubId: strin
   // the landmarks, each a flat drawing turned to the street, at its real bearing
   H.landmarks.forEach((l, k) => {
     const d = drawing(l.glyph, l.state); if (!d) return
-    const R = horizonR(l.km), rise = horizonRise(l.height, l.km, l.glyph), hz = 0.18 + 0.42 * (1 - Math.exp(-l.km / 6))
+    const R = horizonR(l.km) + (l.glyph === 'mountain' ? 120 : 0), rise = horizonRise(l.height, l.km, l.glyph), hz = l.glyph === 'mountain' ? 0.72 : 0.12 + 0.3 * (1 - Math.exp(-l.km / 6))
     const sc = R * Math.tan(rise) / d.h, dir = dirOf(l.view), t = {x: -dir.z, z: dir.x}, cx = centre.x + dir.x * R, cz = centre.z + dir.z * R
     ids.push(l.id); items.push({id: l.id, rel: l.view, R, h: d.h * sc, x: cx, z: cz})
     for (const part of d.parts) {
@@ -123,10 +123,12 @@ export function dressHorizon(o: {scene: THREE.Scene; level: Level; clubId: strin
   let focused = -1, lastClock = -1e9
   const fogC = new THREE.Color(), tmp = new THREE.Color(), warm = new THREE.Color('#f6d2b0'), night = new THREE.Color('#1a2133')
   const paint = (clock: number) => {
-    const L = lightAt(clock), dark = Math.min(1, Math.max(0, L.lit)), dim = 1 - 0.72 * dark
-    fogC.set(L.fog)
+    // a silhouette reads against the sky: the drawing's own colour, darkened, then hazed toward a darker sky (the far
+    // mountains almost into it); after dark only what is floodlit stays lit
+    const L = lightAt(clock), dark = Math.min(1, Math.max(0, L.lit)), dim = 0.62 - 0.4 * dark
+    fogC.set(L.fog).multiplyScalar(0.62 - 0.25 * dark)
     for (let v = 0; v < base.length / 3; v++) {
-      tmp.setRGB(base[v * 3]!, base[v * 3 + 1]!, base[v * 3 + 2]!).lerp(fogC, haze[v]!).multiplyScalar(dim).lerp(night, dark * 0.25)
+      tmp.setRGB(base[v * 3]!, base[v * 3 + 1]!, base[v * 3 + 2]!).multiplyScalar(dim).lerp(fogC, haze[v]!).lerp(night, dark * 0.3)
       const g = owner[v] === focused && focused >= 0 ? 0.55 : lit[v]! * dark
       if (g > 0) tmp.lerp(warm, Math.min(1, g))
       colours[v * 3] = tmp.r; colours[v * 3 + 1] = tmp.g; colours[v * 3 + 2] = tmp.b
