@@ -8,11 +8,13 @@
 export type PfArt={library:{id:string;name:string}}|{file:{url:string;name:string}}
 export const artKey=(a:PfArt)=>'library' in a?`l-${a.library.id.slice(-10)}`:`f-${a.file.url.replace(/[^a-z0-9]/gi,'').slice(-10)}`
 /** Printful's own file hosts: the only addresses /api/shop/pf-art reads besides the library */
-export const PF_FILE=/^https:\/\/(files\.cdn\.printful\.com|printful-upload\.s3[\w.-]*\.amazonaws\.com|[\w-]+\.cdn\.printful\.com)\//
+export const PF_FILE=/^https:\/\/(files\.cdn\.printful\.com|printful-upload\.s3[\w.-]*\.amazonaws\.com|[\w-]+\.cdn\.printful\.com|pfy-prod-image-storage\.s3[\w.-]*\.amazonaws\.com)\//
+/** a real mock-up (8.12.2026: products showed an empty card — their only picture was our own print file): the shop shows nothing less */
+export const hasMockup=(p:{images:string[]})=>p.images.some(i=>!!i&&!i.includes('/api/shop/pf-art'))
 export type PfSize={id:number;catalogId:number;label:string;price:number}
 export type PfProduct={id:string;syncId:number|null;catalogId:number;catalogTitle:string;title:string;description:string;
  art:PfArt;subject:string;images:string[];back?:string;sizes:PfSize[];priceFrom:number;/** the printer's cost and the parcel to Europe (euro cents): no sale goes below it */cost:number;
- status:'making'|'live'|'error';visible:boolean;/** made by the owner in Printful's designer and brought in, not made here */imported?:boolean;error?:string;mockTask?:string|null;sold?:number;createdAt:string;updatedAt:string}
+ status:'making'|'live'|'error';visible:boolean;/** mock-up tasks asked for so far (Printful sometimes returns none: asked again, three times at most) */mockTries?:number;/** made by the owner in Printful's designer and brought in, not made here */imported?:boolean;error?:string;mockTask?:string|null;sold?:number;createdAt:string;updatedAt:string}
 export type PfOrder={id:string;at:string;email:string;name:string;country:string;lines:{productId:string;size:string;sync:number;qty:number}[];
  paid:number;stripe:string;pfOrderId:number|null;status:'draft'|'confirmed'|'error';error?:string;toldOwner:boolean}
 export type PfDoc={v:1;settings:{on:boolean;storeId:number|null;markup:number;autoConfirm:boolean};products:PfProduct[];orders:PfOrder[]}

@@ -3,10 +3,10 @@ import {SITE_URL} from '@/lib/brand'
 import {pictureById,titleOf} from '../library'
 import {usdToEur} from '../fx'
 import {NOTE} from '../plan'
-import {FULL_SET,findCatalog,pfPrice,pfTitle,regionFor,sortSizes} from './plan'
+import {FULL_SET,findCatalog,mockupPictures,pfPrice,pfTitle,regionFor,sortSizes} from './plan'
 import {pfClient,readPf,updatePf} from './store'
 import type {Printful} from './api'
-import type {PfArt,PfProduct} from './types'
+import {hasMockup,type PfArt,type PfProduct} from './types'
 
 /**
  * MAKE A FULL-PRINT SET from one library picture: for each chosen catalogue product, every size in stock in Europe, a print
@@ -33,12 +33,34 @@ async function makeOne(api:Printful,rate:number,markup:number,src:PfArt,design:s
   if(!files0.length)throw new Error('Printful named no print area for it.')
   const made=await api.createProduct({sync_product:{name:base.title,thumbnail:files0[0]!.url},sync_variants:vs.map(v=>({variant_id:v.id,retail_price:(price/100).toFixed(2),files:filesOf(v.id)}))})
   const sp=await api.product(made.id),byCat=new Map(sp.sync_variants.map(s=>[s.variant_id,s.id]))
-  // the mock-ups: a middle size, front and back, the picture filling each area
-  const mid=vs[Math.floor(vs.length/2)]!,vp=pf.variant_printfiles.find(x=>x.variant_id===mid.id)
-  const show=Object.entries(vp?.placements??{}).filter(([pl])=>/^(front|back|default)$/.test(pl)).map(([pl,fid])=>{const d=dims.get(fid)!;return {placement:pl,image_url:art(src,pl,d.width,d.height),position:{area_width:d.width,area_height:d.height,width:d.width,height:d.height,top:0,left:0}}})
-  const task=show.length?await api.createMockups(c.id,{variant_ids:[mid.id],format:'jpg',files:show}).catch(()=>null):null
-  return {...base,syncId:made.id,sizes:vs.map(v=>({id:byCat.get(v.id)!,catalogId:v.id,label:v.label,price})).filter(s=>s.id),priceFrom:price,cost:cost+shipCents,mockTask:task?.task_key??null,images:[files0[0]!.url],status:task?'making':'live'}
+  const mid=vs[Math.floor(vs.length/2)]!,task=await askMockups(api,c.id,mid.id,src,pf)
+  // no picture until Printful's mock-ups arrive: a print file is not a product photo (8.12.2026)
+  return {...base,syncId:made.id,sizes:vs.map(v=>({id:byCat.get(v.id)!,catalogId:v.id,label:v.label,price})).filter(s=>s.id),priceFrom:price,cost:cost+shipCents,mockTask:task,mockTries:1,images:[],status:'making'}
  }catch(e){return {...base,status:'error',visible:false,error:String((e as Error).message).slice(0,300)}}
+}
+/**
+ * THE MOCK-UPS (owner, 8.12.2026: "show as many mock-ups as possible — it sells"): a middle size, every printed side, the
+ * picture filling each area; Printful answers the main view of each side and its extra styles (lifestyle, folded, flat).
+ */
+async function askMockups(api:Printful,catalogId:number,variantId:number,src:PfArt,pf?:Awaited<ReturnType<Printful['printfiles']>>):Promise<string|null>{
+ const files=pf??await api.printfiles(catalogId),dims=new Map(files.printfiles.map(f=>[f.printfile_id,f])),vp=files.variant_printfiles.find(x=>x.variant_id===variantId)??files.variant_printfiles[0]
+ const show=Object.entries(vp?.placements??{}).filter(([pl])=>/^(front|back|default)$/.test(pl)||/front|back|outside/.test(pl)&&!/label|sleeve|pocket|inside/.test(pl)).map(([pl,fid])=>{const d=dims.get(fid)!;return {placement:pl,image_url:art(src,pl,d.width,d.height),position:{area_width:d.width,area_height:d.height,width:d.width,height:d.height,top:0,left:0}}})
+ if(!show.length||!vp)return null
+ return (await api.createMockups(catalogId,{variant_ids:[vp.variant_id],format:'jpg',files:show}).catch(()=>null))?.task_key??null
+}
+/**
+ * A PRODUCT WITHOUT A MOCK-UP (8.12.2026): its task failed, came back empty, or was never asked — ask Printful again, a few
+ * per run, three times at most; after that it says so and stays out of the shop.
+ */
+export async function remock(limit=6):Promise<number>{
+ const d0=await readPf(),want=d0.products.filter(p=>p.syncId&&!p.imported&&p.status!=='error'&&!p.mockTask&&!hasMockup(p)).slice(0,limit)
+ if(!want.length)return 0
+ const api=await pfClient(),asked=new Map<string,string|null>()
+ for(const p of want){const mid=p.sizes[Math.floor(p.sizes.length/2)];if(!mid)continue;asked.set(p.id,await askMockups(api,p.catalogId,mid.catalogId,p.art).catch(()=>null))}
+ await updatePf(d=>{for(const p of d.products){if(!asked.has(p.id))continue;const t=asked.get(p.id)!,n=(p.mockTries??0)+1;p.mockTries=n
+  if(t){p.mockTask=t;p.status='making'}else if(n>=3){p.status='error';p.visible=false;p.error='Printful made no mock-up for it — remove it and make it again.'}
+  p.updatedAt=new Date().toISOString()}})
+ return asked.size
 }
 export async function makeSet(picId:string,keys:string[],subject='fanlife'):Promise<PfProduct[]>{
  const pic=pictureById(picId);if(!pic)throw new Error('That picture is not in the library.')
@@ -60,9 +82,9 @@ export async function finishMockups():Promise<number>{
  const api=await pfClient();let n=0
  await updatePf(async d=>{for(const p of d.products.filter(x=>x.mockTask)){
   const t=await api.mockups(p.mockTask!).catch(()=>null);if(!t||t.status==='pending')continue
-  if(t.status==='completed'&&t.mockups?.length){const front=t.mockups.find(m=>m.placement!=='back')??t.mockups[0]!,back=t.mockups.find(m=>m.placement==='back')
-   p.images=[front.mockup_url,...(front.extra??[]).map(x=>x.url)].slice(0,6);if(back)p.back=back.mockup_url}
-  p.mockTask=null;p.status='live';p.updatedAt=new Date().toISOString();n++}})
+  if(t.status==='completed'&&t.mockups?.length){const m=mockupPictures(t.mockups);p.images=m.images;if(m.back)p.back=m.back}
+  // live only with a real picture; otherwise the next run asks again (remock)
+  p.mockTask=null;p.status=hasMockup(p)?'live':'making';p.updatedAt=new Date().toISOString();n++}})
  return n
 }
 /**

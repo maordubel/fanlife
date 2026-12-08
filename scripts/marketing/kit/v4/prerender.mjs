@@ -61,10 +61,21 @@ function shopDoc() {
     .then(async r => { if (!r.ok) return null; let doc = (await r.json())[0]?.body; for (let i = 0; i < 2 && typeof doc === 'string'; i++) doc = JSON.parse(doc); return doc || null }).catch(() => null)
   return shopDocP
 }
+let pfDocP = null
+function pfDoc() {
+  pfDocP ??= fetch(`${DB}/rest/v1/worker_fanlife_files?name=eq.shop%2Fprintful.json&select=body`, {headers: {apikey: KEY, Authorization: `Bearer ${KEY}`}, signal: AbortSignal.timeout(30_000)})
+    .then(async r => { if (!r.ok) return null; let doc = (await r.json())[0]?.body; for (let i = 0; i < 2 && typeof doc === 'string'; i++) doc = JSON.parse(doc); return doc || null }).catch(() => null)
+  return pfDocP
+}
+/** the full-print line (8.12.2026) in the same shape: live, shown, with a real mock-up (never our own print file), priced in euros */
+export const fromPrintful = doc => doc?.settings?.on === false ? [] : (doc?.products || []).filter(p => p.visible && p.status === 'live' && p.priceFrom)
+  .map(p => ({...p, kind: 'more', full: true, printify: {images: (p.images || []).filter(u => u && !u.includes('/api/shop/pf-art')), priceFrom: p.priceFrom, currency: 'EUR', url: `/shop/p/${p.id}`}}))
+  .filter(p => p.printify.images.length)
 async function shopProducts() {
   const doc = await shopDoc()
   if (!doc || doc?.settings?.open === false) return []
-  return (doc?.products || []).filter(p => p.visible && p.status === 'live' && p.printify?.url && p.printify?.images?.length && p.printify?.priceFrom)
+  const printify = (doc?.products || []).filter(p => p.visible && p.status === 'live' && p.printify?.url && p.printify?.images?.length && p.printify?.priceFrom)
+  return [...printify, ...fromPrintful(await pfDoc())]
 }
 /** a post can ask for one club's products (data.subject); with none on the shelf it falls back to the whole shop */
 export const ofSubject = (list, subject) => { const own = subject ? list.filter(p => p.subject === subject) : []; return own.length ? own : list }
@@ -247,7 +258,8 @@ async function main() {
         }
         if (s.t === 'L-SHOP' && data.random) {
           products ??= await shopProducts()
-          const p = pickProduct(ofSubject(products, data.subject), used)
+          const pool = data.full ? products.filter(x => x.full) : products
+          const p = pickProduct(ofSubject(pool.length ? pool : products, data.subject), used)
           if (!p) throw Error('the shop has no live product')
           const f = shopFill(p)
           Object.assign(data, f.data)

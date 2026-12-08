@@ -9,7 +9,7 @@ export const saleOf=(sales:Sale[]|undefined,p:PfProduct)=>saleFor(asShop(p) as n
 /** what the public shop shows of a Printful product: the same card and page as every product, priced in euros, sizes on our page */
 export function toPublicPf(p:PfProduct,sales:Sale[]|undefined):PublicProduct{
  const s=saleFor(asShop(p) as never,sales),cut=(c:number)=>s?salePrice(c,p.cost,s.percent):c
- return {id:p.id,subject:p.subject,kind:'more',title:p.title,description:p.description,image:p.images[0]!,images:p.images.slice(0,4),...(p.back?{back:p.back}:{}),
+ return {id:p.id,subject:p.subject,kind:'more',title:p.title,description:p.description,image:p.images.find(i=>!i.includes('/api/shop/pf-art'))!,images:p.images.filter(i=>!i.includes('/api/shop/pf-art')).slice(0,10),...(p.back?{back:p.back}:{}),
   shelf:/kid/i.test(p.catalogTitle)?'kids':/bag|backpack|bandana|tote|hat|cap|beanie/i.test(p.catalogTitle)?'gear':/pillow|towel|blanket/i.test(p.catalogTitle)?'home':'wear',
   design:artKey(p.art),since:p.createdAt,sold:p.sold??0,...(s?{sale:s.id,was:p.priceFrom}:{}),priceFrom:cut(p.priceFrom),currency:'EUR',
   url:`/shop/p/${encodeURIComponent(p.id)}#buy`,eur:null,europe:true,madeIn:null,pf:{sizes:p.sizes.map(z=>({id:z.id,label:z.label,price:cut(z.price)}))}}

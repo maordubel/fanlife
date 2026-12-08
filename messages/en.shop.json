@@ -125,7 +125,7 @@
  "deptK": "Shop by category",
  "deptT": "What are you after?",
  "depts": {
-  "sale": "Sale",
+  "sale": "Sale", "full": "Full print",
   "new": "New in",
   "wear": "Clothing",
   "wall": "Wall art",
@@ -299,5 +299,10 @@
  "pfFree": "Printed edge to edge in the EU and shipped free to you in Europe. Secure card payment by Stripe.",
  "pfError": "The checkout did not open. Try again in a moment.",
  "pfThanks": "Thank you! Your order is in. A receipt is on its way to your email, and the print goes to the printer now.",
- "badgeFull": "Full print"
+ "badgeFull": "Full print",
+ "photos": "{n} photos",
+ "fullK": "Edge to edge · printed to order in Europe",
+ "fullT": "The full-print collection",
+ "fullSub": "One picture of a ground, a street, a night — printed across the whole piece, seam to seam.",
+ "fullFrom": "{n} pieces · from {price}"
 }

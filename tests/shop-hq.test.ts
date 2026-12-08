@@ -51,3 +51,26 @@ describe('the design ideas',()=>{
   expect(r[0]!.subject).not.toBe('fanlife');expect(r.findIndex(i=>i.subject==='fanlife')).toBeGreaterThan(r.findIndex(i=>i.subject==='celtic'))
  })
 })
+
+import {mockupPictures} from '@/lib/shop/printful/plan'
+import {hasMockup} from '@/lib/shop/printful/types'
+import {giftFor} from '@/lib/marketing/campaigns'
+// @ts-expect-error — a plain .mjs script
+import {fromPrintful} from '../scripts/marketing/kit/v4/prerender.mjs'
+describe('the full-print pictures',()=>{
+ it('show a product only with a real mock-up, never our own print file',()=>{
+  expect(hasMockup({images:['https://fanlife.dubelteam.com/api/shop/pf-art?src=x']})).toBe(false)
+  expect(hasMockup({images:['https://files.cdn.printful.com/m.jpg']})).toBe(true)
+ })
+ it('keep every mock-up: the front, its extras, the other views, then the back',()=>{
+  const m=mockupPictures([{placement:'back',mockup_url:'b',extra:[{url:'b2'}]},{placement:'front',mockup_url:'f',extra:[{url:'f2'},{url:'f3'}]},{placement:'sleeve',mockup_url:'s'}])
+  expect(m.images).toEqual(['f','f2','f3','s','b','b2']);expect(m.back).toBe('b')
+ })
+ it('reach the marketing posts, with real mock-ups only',()=>{
+  const out=fromPrintful({settings:{on:true},products:[{id:'pf-a',title:'X · Hoodie',visible:true,status:'live',priceFrom:5999,images:['https://fanlife.dubelteam.com/api/shop/pf-art?src=1','https://files.cdn.printful.com/m.jpg']},{id:'pf-b',visible:true,status:'live',priceFrom:1,images:['https://fanlife.dubelteam.com/api/shop/pf-art?src=1']}]})
+  expect(out.map((p:{id:string})=>p.id)).toEqual(['pf-a']);expect(out[0].printify).toMatchObject({currency:'EUR',url:'/shop/p/pf-a',images:['https://files.cdn.printful.com/m.jpg']})
+ })
+ it('give the Christmas angle only to the clubs the owner named',()=>{
+  expect(giftFor({id:'celtic'} as never)).toBe(true);expect(giftFor({id:'hapoel-tel-aviv'} as never)).toBe(false);expect(giftFor({id:'raja-casablanca'} as never)).toBe(false);expect(giftFor(null)).toBe(false)
+ })
+})

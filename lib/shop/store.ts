@@ -27,8 +27,8 @@ export async function publicShop():Promise<Public>{
  // the store's own address (14.11.2026: shop.fanlife.dubelteam.com): every checkout link goes through it, so the buyer stays on our domain to the end
  const own=/^https:\/\/(?![^/]*printify\.me)[^/]+/i.exec(d.settings.popupUrl||'')?.[0]??null,onOwn=(u:string)=>own?u.replace(/^https:\/\/[^/]+\.printify\.me/i,own):u
  // the Printify line and the Printful line (7.12.2026) on the same shelves: Printful's full-print products are bought on our own checkout
- const {readPf}=await import('./printful/store'),{toPublicPf}=await import('./printful/public'),pf=await readPf().catch(()=>null)
- const pfPublic=d.settings.open&&pf?.settings.on?pf.products.filter(p=>p.status==='live'&&p.visible&&p.images.length&&p.sizes.length).map(p=>toPublicPf(p,d.settings.sales)):[]
+ const {readPf}=await import('./printful/store'),{toPublicPf}=await import('./printful/public'),{hasMockup}=await import('./printful/types'),pf=await readPf().catch(()=>null)
+ const pfPublic=d.settings.open&&pf?.settings.on?pf.products.filter(p=>p.status==='live'&&p.visible&&hasMockup(p)&&p.sizes.length).map(p=>toPublicPf(p,d.settings.sales)):[]
  const value={open:d.settings.open,popupUrl:d.settings.popupUrl,promo,products:d.settings.open?[...pfPublic,...d.products.filter(isPublic).map(toPublic).map(p=>{
   const now=promo?Math.round(p.priceFrom*(1-promo.percent/100)):p.priceFrom
   return {...p,url:onOwn(p.url),...(promo?{was:p.was??p.priceFrom,priceFrom:now}:{}),...(p.sale&&!sales.some(x=>x.id===p.sale)?{sale:null}:{}),eur:p.currency==='USD'?eurGuide(now,rate):null}})]:[],
