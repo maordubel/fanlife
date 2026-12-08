@@ -1409,7 +1409,9 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
           const gs = guideStep(guideRef.current, {dt: real, key: `${pl.plan ?? ''}|${run.job === 'active' ? sim.step : '-'}|${pl.state.done.length}`, d: gd, tips: hudPrefsRef.current.tips === 'on', near: gp && !pl.plan && gd !== null && gd < GUIDE.call ? gp.id : null})
           guideRef.current = gs.g; for (const ge of gs.ev) guideEv.current(ge)
           const ed = edgeRef.current
-          if (ed && fno % 3 === 0) { const pr = gt && gd !== null && gd > 10 && !(level.hood?.home && roomAt(level.hood.home, sim.x, sim.z)) ? stage.project(gt.x, 1.7, gt.z) : null, box = ed.parentElement?.getBoundingClientRect()
+          if (ed && fno % 3 === 0) { const pr0 = gt && gd !== null && gd > 4 && !(level.hood?.home && roomAt(level.hood.home, sim.x, sim.z)) ? stage.project(gt.x, 1.7, gt.z) : null, box = ed.parentElement?.getBoundingClientRect()
+            // (near and in front, the light over them is in sight; near and behind him, the glow still says turn round)
+            const pr = pr0 && (gd! > 10 || !pr0.visible) ? pr0 : null
             const at = pr && box ? edgeAt({x: pr.x, y: pr.y, behind: !pr.visible}, box.width, box.height, 34) : null
             ed.dataset.on = at ? 'true' : 'false'
             if (at) { ed.style.transform = `translate(${Math.round(at.x)}px, ${Math.round(at.y)}px)`; (ed.firstElementChild as HTMLElement | null)?.style.setProperty('transform', `rotate(${at.angle}rad)`)
