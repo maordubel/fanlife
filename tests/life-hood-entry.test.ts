@@ -46,6 +46,7 @@ function live(club: string | null, seed: number, check: (s: StoryState, offers: 
   return s
 }
 
+const BASE_YEAR = 2000 - 20 // any year: the card prints what it is given
 describe('the entry · the first scene', () => {
   it('every club opens on the shoulders: the hook has five shots, the boy is up on his father, and Dad is in every shot', () => {
     for (const c of CLUBS) expect(openingFilm(c ?? 'x')).toBe('on-the-shoulders')
@@ -145,7 +146,7 @@ describe('the order of a life · seeded lives', {timeout: 300_000}, () => {
           const beats = beatsAfter({mission: m, approach, events, delta: {bonds: [], money: 0, rep: 0, kept: []}, state: after, night: null, canWatch: false})
           const card = beats.find(b => b.k === 'chapter')
           expect(card, `${mission}: no chapter card`).toBeTruthy()
-          if (card?.k === 'chapter') { const cc = chapterCard({to: card.to, from: card.from, year: 1980 + card.to, town: 'T', next: card.next}); expect(cc.stamp.vars!.age).toBe(String(after.age)); if (card.next) expect(word(`story.m.${card.next}.title`), card.next).toBe(true) }
+          if (card?.k === 'chapter') { const cc = chapterCard({to: card.to, from: card.from, year: BASE_YEAR + card.to, town: 'T', next: card.next}); expect(cc.stamp.vars!.age).toBe(String(after.age)); if (card.next) expect(word(`story.m.${card.next}.title`), card.next).toBe(true) }
         }
         expect(after.age).toBeGreaterThanOrEqual(before.age)
       })

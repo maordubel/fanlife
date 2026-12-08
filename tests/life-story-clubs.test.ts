@@ -11,6 +11,7 @@ import {SEASON_ONE, SEASON_CHALLENGES} from '@/lib/life/hood/story/script/season
 import {CLUB_WORDS} from '@/lib/life/hood/story/script/words-clubs'
 import {STORY_WORDS} from '@/lib/life/hood/story/words'
 import {accept, applyEffects, missionById, newLife, nextMissions, resolve, endDay} from '@/lib/life/hood/story/director'
+import {CORE} from '@/lib/life/hood/story/order'
 import {CHALLENGES} from '@/lib/life/hood/story/challenge/table'
 import {failOf, witnessFlag} from '@/lib/life/hood/story/miss'
 import {afterLines, remembered} from '@/lib/life/hood/story/remember'
@@ -79,17 +80,18 @@ describe('the eleven club treatments', () => {
       const own = localsOf(club).map(c => c.id)
       // a club with a treatment has a track: the life starts on it
       if (own.length) expect(trackOf(club), club).toBeTruthy()
-      const s: StoryState = {...withTrack(newLife(), club), age: 60}
+      // the shared chapters lived (order.ts rule 3: the club's own chapter waits while a shared one is in front of him)
+      const s: StoryState = {...withTrack(newLife(), club), age: 60, done: [...CORE]}
       const offered = nextMissions(s).map(o => o.mission.id).filter(id => ids.has(id))
       expect(offered.sort(), club).toEqual([...own].sort())
       for (const id of own) if (missionById(id)!.age > 6) expect(nextMissions({...s, age: missionById(id)!.age - 1}).some(o => o.mission.id === id), `${id} before its age`).toBe(false)
     }
     // a life with no club is offered none
-    expect(nextMissions({...newLife(), age: 60}).some(o => ids.has(o.mission.id))).toBe(false)
+    expect(nextMissions({...newLife(), age: 60, done: [...CORE]}).some(o => ids.has(o.mission.id))).toBe(false)
   })
 
   it('a club with no pack here (Dinamo Zagreb, Union Berlin) keeps its treatment dormant: no core life is offered it', () => {
-    for (const id of ['local-din', 'local-uni']) for (const club of CORE_CLUB_IDS) expect(nextMissions({...withTrack(newLife(), club), age: 60}).some(o => o.mission.id === id), `${club} ${id}`).toBe(false)
+    for (const id of ['local-din', 'local-uni']) for (const club of CORE_CLUB_IDS) expect(nextMissions({...withTrack(newLife(), club), age: 60, done: [...CORE]}).some(o => o.mission.id === id), `${club} ${id}`).toBe(false)
   })
 
   it.each(CORE_CLUB_IDS.map(id => [id]))('%s: seeded random lives never meet another club\'s treatment, and every own one converges whatever is chosen', club => {
@@ -112,7 +114,7 @@ describe('the eleven club treatments', () => {
     for (const id of own) {
       const m = missionById(id)!
       for (const a of m.approaches) for (const c of m.complication!.choices) for (const z of m.close!.choices) {
-        const s0: StoryState = {...withTrack(newLife(), club), age: 60}
+        const s0: StoryState = {...withTrack(newLife(), club), age: 60, done: [...CORE]}
         const s1 = applyEffects(resolve(accept(s0, id, a.id), c.id).state, z.effects).state
         expect(s1.done).toContain(id)
         expect(nextMissions(s1).some(o => o.mission.id === id)).toBe(false)
