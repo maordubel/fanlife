@@ -3,7 +3,8 @@ import {adminOrCron} from '@/lib/master/admin'
 import {sameOrigin} from '@/lib/master/request'
 import {LIBRARY,thumb} from '@/lib/shop/library'
 import {FULL_SET} from '@/lib/shop/printful/plan'
-import {finishMockups,importFromStore,inspireFrom,makeFrom,makeSet,retryFailed} from '@/lib/shop/printful/make'
+import {finishMockups,importFromStore,inspireFrom,makeFrom,makeSet,remock,retryFailed} from '@/lib/shop/printful/make'
+import {PF_FILE} from '@/lib/shop/printful/types'
 import {SUBJECT_IDS} from '@/lib/shop/subjects'
 import {pfClient,pfToken,readPf,savePfToken,updatePf} from '@/lib/shop/printful/store'
 import {forgetPublicShop,readShop} from '@/lib/shop/store'
@@ -23,7 +24,7 @@ export async function POST(r:Request){
  const b=await r.json().catch(()=>({})) as Record<string,unknown>,action=cron?'finish':String(b.action??'')
  try{
   switch(action){
-   case 'finish':{const got=await importFromStore().catch(()=>[]),again=await retryFailed(cron?4:2).catch(()=>({tried:0,made:0})),n=await finishMockups().catch(()=>0);if(n||got.length||again.made)forgetPublicShop();return json({finished:n,imported:got.length,retried:again,...(cron?{}:await state())})}
+   case 'finish':{const got=await importFromStore().catch(()=>[]),again=await retryFailed(cron?4:2).catch(()=>({tried:0,made:0})),asked=await remock(cron?8:4).catch(()=>0),n=await finishMockups().catch(()=>0);if(n||got.length||again.made)forgetPublicShop();return json({finished:n,imported:got.length,retried:again,asked,...(cron?{}:await state())})}
    case 'retry':{const ids=(Array.isArray(b.ids)?b.ids:[]).filter((k):k is string=>typeof k==='string').slice(0,8);const out=await retryFailed(8,ids.length?ids:undefined);await finishMockups().catch(()=>0);forgetPublicShop();return json({...out,...await state()})}
    case 'inspire':{const keys=(Array.isArray(b.keys)?b.keys:[]).filter((k):k is string=>typeof k==='string').slice(0,12);if(!keys.length)return json({error:'Tick at least one product.'},400)
     const made=await inspireFrom(String(b.id??''),keys);await finishMockups().catch(()=>0);forgetPublicShop();return json({made:made.length,failed:made.filter(p=>p.status==='error').map(p=>`${p.title}: ${p.error}`),...await state()})}
@@ -38,13 +39,17 @@ export async function POST(r:Request){
     // or a picture uploaded from the desk (the design studio, 8.12.2026): kept first at Printify's public image store, as the design drop does
     const data=String(b.data??'').replace(/^data:image\/(png|jpe?g|webp);base64,/,''),name=String(b.name??'').trim().slice(0,60),subject=SUBJECT_IDS.includes(String(b.subject))?String(b.subject):'fanlife'
     if(data&&(!/^[A-Za-z0-9+/=]{1000,}$/.test(data.slice(0,4000))||data.length>30e6))return json({error:'That file is not a picture.'},400)
-    const url=data?(await (await (await import('@/lib/shop/build')).client()).upload(`${name.replace(/[^A-Za-z0-9-]+/g,'-')||'design'}.jpg`,data)).preview_url:String(b.url??'')
+    // every design is kept at Printify's public image store first (an address the print-file route reads, that never expires —
+    // a Scenario or Flow address does): uploaded from the desk, or fetched there from the address given
+    const file=`${name.replace(/[^A-Za-z0-9-]+/g,'-')||'design'}.jpg`,given=String(b.url??''),printifyApi=await (await import('@/lib/shop/build')).client()
+    if(!data&&!/^https:\/\//.test(given))return json({error:'A picture address, a name and at least one product.'},400)
+    const url=data?(await printifyApi.upload(file,data)).preview_url:PF_FILE.test(given)?given:(await printifyApi.uploadUrl(file,given)).preview_url
     const keys=(Array.isArray(b.keys)?b.keys:[]).filter((k):k is string=>typeof k==='string').slice(0,12)
     if(!/^https:\/\//.test(url)||!name||!keys.length)return json({error:'A picture address, a name and at least one product.'},400)
     const api=await pfClient();let f=await api.addFile(url,`${name.replace(/[^A-Za-z0-9-]+/g,'-')}.png`)
     for(let i=0;i<20&&f.status!=='ok';i++){await new Promise(r=>setTimeout(r,3000));f=await api.file(f.id)}
     if(f.status!=='ok'||!f.url)return json({error:`Printful could not keep the picture (${f.status}).`},502)
-    const made=await makeFrom({file:{url:f.url,name}},name,keys,subject);await finishMockups().catch(()=>0);forgetPublicShop()
+    const made=await makeFrom({file:{url,name}},name,keys,subject);await finishMockups().catch(()=>0);forgetPublicShop()
     return json({made:made.length,failed:made.filter(p=>p.status==='error').map(p=>`${p.title}: ${p.error}`),file:f.url,...await state()})}
    case 'dropKey':{// a two-hour key for the design drop (app/api/shop/drop): Flow's page hands pictures to the shop with it
     const {randomBytes}=await import('node:crypto'),{fileArea}=await import('@/lib/master/files'),key=randomBytes(24).toString('hex')

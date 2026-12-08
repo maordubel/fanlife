@@ -50,3 +50,10 @@ export function regionFor(placement:string):{x:number;y:number;w:number;h:number
 }
 /** "Matchday Walk · Football jersey" */
 export const pfTitle=(design:string,label:string)=>`${design} · ${label}`.slice(0,90)
+
+/** every picture of a finished mock-up task, the front view first, then its extras, then the back and its extras */
+export function mockupPictures(m:{placement:string;mockup_url:string;extra?:{title?:string;url:string}[]}[]):{images:string[];back?:string}{
+ const front=m.find(x=>x.placement!=='back')??m[0],back=m.find(x=>x.placement==='back'&&x!==front)
+ const all=[front,...m.filter(x=>x!==front&&x!==back),back].filter((x):x is NonNullable<typeof x>=>!!x).flatMap(x=>[x.mockup_url,...(x.extra??[]).map(e=>e.url)])
+ return {images:[...new Set(all)].slice(0,12),...(back?{back:back.mockup_url}:{})}
+}

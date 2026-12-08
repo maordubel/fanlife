@@ -81,7 +81,12 @@ export function clubPost(c: ClubCard, k: C, opts: {kicker?: string; headline?: s
     kit: {t: 'L-CLUB', data: {club: {id: c.id, name: c.name}, crestName: c.crestName, name: c.name, nickname: c.nickname, city: c.city, local: c.local, kicker: opts.kicker,
       headline: opts.headline || 'Your club is already here.', ...(opts.teaser ? {noScreen: true, url: 'fanlife.dubelteam.com/clubs'} : {}), stats: [{n: n(c.stats.matches), label: 'Matches'}, {n: n(c.stats.players), label: 'Players'}, {n: c.stats.shirts, label: 'Shirts'}]}, to: ['feed', 'story']}}
 }
+/** the owner's Christmas rule (7.12.2026): the gift angle goes only to supporters of clubs from Christian-majority places —
+ *  never to Israeli clubs or to Arab and Muslim-majority clubs, and not to the whole hub at once */
+export const CHRISTMAS_CLUBS: readonly string[] = ['panathinaikos', 'olympiacos', 'aek-athens', 'celtic', 'st-pauli', 'atalanta', 'partizan-belgrade', 'zrinjski-mostar']
+export const giftFor = (c: ClubCard | null) => !!c && CHRISTMAS_CLUBS.includes(c.id)
 export function shopPost(c: ClubCard | null, k: C, angle: 'club' | 'gift' = 'club'): Omit<Main, 'campaign'> {
+  if (angle === 'gift' && !giftFor(c)) angle = 'club'
   const who = c ? `${c.name} ` : ''
   const hook = angle === 'gift' ? `A gift for the ${who}supporter who has everything: {name}. 🎁` : `New in the FAN LIFE shop for ${c ? c.name + ' supporters' : 'every supporter'}: {name}.`
   return {app: 'fanlife', label: c ? `Shop · ${c.name}` : 'Shop', tags: (c?.tags || '#FANLIFE #FootballShirts') + ' #FootballGifts',
@@ -90,6 +95,16 @@ export function shopPost(c: ClubCard | null, k: C, angle: 'club' | 'gift' = 'clu
     fill: {hook, body: `{product} — from {price}.\nFan art, no official crest — made for the terrace, printed to order and shipped to your door.\n\nWho are you getting it for? Tag them 👇`},
     url: track(c ? `/shop?club=${c.id}` : '/shop', k.id), visual: 'L-SHOP: a live product of this club, its own mock-up as the hero.',
     kit: {t: 'L-SHOP', data: {random: true, subject: c?.id, kicker: angle === 'gift' ? 'Christmas · the FAN LIFE shop' : undefined}, to: ['feed', 'story']}}
+}
+/** THE FULL-PRINT COLLECTION (8.12.2026): one design a day, a club's own ground printed edge to edge — the hero is its mock-up */
+export function fullPrintPost(c: ClubCard | null, k: C): Omit<Main, 'campaign'> {
+  const who = c ? `${c.name} ` : ''
+  return {app: 'fanlife', label: c ? `Full print · ${c.name}` : 'Full print', tags: (c?.tags || '#FANLIFE') + ' #FootballFashion #AllOverPrint #TerraceCulture',
+    hook: `Your ${who}ground, printed seam to seam. 🏟️`,
+    body: `A vintage collage of the terraces, the streets and the nights — printed across the whole piece, made to order in Europe.\n\nWhich one would you wear to the match? 👇`,
+    fill: {hook: `{name}: your ${who}ground, printed seam to seam. 🏟️`, body: `{product} — from {price}.\nA vintage collage of the terraces, the streets and the nights — printed across the whole piece, made to order in Europe.\n\nWhich one would you wear to the match? 👇`},
+    url: track(c ? `/shop?shelf=full&club=${c.id}` : '/shop?shelf=full', k.id), visual: 'L-SHOP: a full-print product of this club, its own mock-up as the hero.',
+    kit: {t: 'L-SHOP', data: {random: true, full: true, subject: c?.id, kicker: 'Full print · the FAN LIFE shop'}, to: ['feed', 'story']}}
 }
 export function salePost(c: ClubCard | null, k: C, phase: 'soon' | 'on' | 'last', defaults: {label: string; percent: number; ends: string}): Omit<Main, 'campaign'> {
   const head = {soon: 'starts {ends}', on: 'is on', last: 'ends today'}[phase]
@@ -276,6 +291,7 @@ export const TEMPLATES = {
   'club-days': {label: 'Club days', topic: 'club', hint: 'A club’s own days: its card, its shop, a game, its film — four posts a day.', needs: ['club'], days: 3},
   'club-opening': {label: 'New club opening', topic: 'opening', hint: 'Two teaser days, then opening night and its first week. Waits for the club to open.', needs: ['club'], days: 7},
   'product-push': {label: 'Shop products', topic: 'shop', hint: 'One live product of the club (or the whole shop) every day.', needs: [], days: 7},
+  'full-print': {label: 'Full-print collection', topic: 'shop', hint: 'One full-print design a day, club by club — the ground printed edge to edge, its mock-up as the hero.', needs: [], days: 7},
   'sale-beats': {label: 'Sale', topic: 'sale', hint: 'Every day of the sale saved in the shop: before, during, last day.', needs: [], days: 4},
   'film-push': {label: 'YouTube films', topic: 'youtube', hint: 'The club’s films, one a day, and the channel on Sundays.', needs: [], days: 7},
   'fanlife-brand': {label: 'FAN LIFE (all clubs)', topic: 'brand', hint: 'The hub itself: every club, the games, the archive, the album, the shop, YouTube — one a day.', needs: [], days: 6},
@@ -339,6 +355,8 @@ export function buildCampaign(i: CampaignInput): {campaign: C & {template: Templ
       }
     } else if (i.template === 'product-push') {
       put(day, T(0, '12:31'), shopPost(clubs.length ? c : null, k, i.name?.toLowerCase().includes('christmas') ? 'gift' : 'club'))
+    } else if (i.template === 'full-print') {
+      put(day, T(0, '19:21'), fullPrintPost(c, k))
     } else if (i.template === 'sale-beats') {
       const sale = i.sale || {label: 'Black Friday', percent: 30, ends: ''}
       const phase: 'soon' | 'on' | 'last' = i.sale?.starts && day < i.sale.starts ? 'soon' : d === days - 1 ? 'last' : 'on'

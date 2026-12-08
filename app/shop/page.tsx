@@ -14,9 +14,9 @@ import '../weekly/shop.css'
 export const dynamic='force-dynamic'
 export async function generateMetadata():Promise<Metadata>{const s=await publicShop().catch(()=>null);return {title:copy.title,description:copy.seoDesc,alternates:{canonical:'/shop'},robots:s?.open&&s.products.length?undefined:{index:false}}}
 
-type Dept=Shelf|'new'|'gifts'|'sale'|'fav'
+type Dept=Shelf|'new'|'gifts'|'sale'|'fav'|'full'
 const SHELVES:Shelf[]=['wear','wall','gear','home','kids','small']
-const DEPTS:Dept[]=['sale','new','fav','gifts',...SHELVES]
+const DEPTS:Dept[]=['sale','full','new','fav','gifts',...SHELVES]
 const BUDGETS=['u20','20-40','o40'] as const
 type Budget=(typeof BUDGETS)[number]
 const SORTS=['new','pop','low','high'] as const
@@ -50,7 +50,7 @@ export default async function Shop({searchParams}:{searchParams:{club?:string;sh
  // search (15.11.2026): every word must appear in the name, the club, the category or the description
  const found=(p:PublicProduct)=>{const hay=`${p.title} ${p.subject==='fanlife'?copy.house:subjectName(p.subject)} ${copy.depts[p.shelf as keyof typeof copy.depts]??''} ${p.description}`.toLowerCase();return words.every(w=>hay.includes(w))}
  const mine=(who?all.filter(p=>inClub(p,who)):all).filter(p=>!words.length||found(p))
- const inDept=(p:PublicProduct,d:Dept)=>d==='new'?isNew(p):d==='gifts'?eurOf(p)<=25:d==='sale'?!!p.was:d==='fav'?fav.has(p.design)||p.sold>0:p.shelf===d||!!p.also?.includes(d as Shelf)
+ const inDept=(p:PublicProduct,d:Dept)=>d==='full'?!!p.pf:d==='new'?isNew(p):d==='gifts'?eurOf(p)<=25:d==='sale'?!!p.was:d==='fav'?fav.has(p.design)||p.sold>0:p.shelf===d||!!p.also?.includes(d as Shelf)
  const href=(o:Partial<Record<'club'|'shelf'|'design'|'sort'|'price'|'view'|'q',string|null>>)=>{const u=new URLSearchParams()
   const v={club:who,shelf:dept,design,sort,price:budget,q:q||null,view:null,...o};for(const [k,x] of Object.entries(v))if(x)u.set(k,x);const t=u.toString();return t?`/shop?${t}`:'/shop?view=all'}
  const card=(p:PublicProduct)=><ShopCard key={p.id} p={p} clubLabel={who?(who!==p.subject&&p.subject!=='fanlife'?name(p.subject):undefined):p.subject!=='fanlife'?name(p.subject):undefined}/>
@@ -108,6 +108,11 @@ export default async function Shop({searchParams}:{searchParams:{club?:string;sh
  const picks=onePerDesign([...all.filter(p=>fav.has(p.design)).sort((a,b)=>shop.promoters.featured.indexOf(a.design)-shop.promoters.featured.indexOf(b.design)),...sorted(all,'pop').filter(p=>p.shelf==='wear'||p.shelf==='wall'),...sorted(all,'pop')]).slice(0,8)
  const best=all.some(p=>p.sold>0)
  const fresh=onePerDesign(sorted(all.filter(isNew),'new')).filter(p=>!picks.includes(p)).slice(0,4)
+ // THE FULL-PRINT COLLECTION (8.12.2026: "a store that captivates — show as many mock-ups as possible"): one big tile per design,
+ // its most worn-looking mock-up (a lifestyle shot when Printful made one), how many pieces carry it and the lowest price
+ const money=(c:number,cur:string)=>new Intl.NumberFormat('en',{style:'currency',currency:cur,maximumFractionDigits:c%100?2:0}).format(c/100)
+ const full=[...new Map(all.filter(p=>p.pf).map(p=>[p.design,all.filter(x=>x.pf&&x.design===p.design)])).values()].map(l=>{const lead=l.find(p=>/hoodie|bomber|sweatshirt/i.test(p.title))??l[0]!
+  return {key:lead.design,lead,n:l.length,from:Math.min(...l.map(p=>p.priceFrom)),pic:lead.images[1]??lead.image}}).slice(0,8)
  return <Shell locale="en"><main id="main" className="wks wks2">
   {ld?<script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(ld).replace(/</g,'\u003c')}}/>:null}
   {open&&ribbonEl}
@@ -120,6 +125,15 @@ export default async function Shop({searchParams}:{searchParams:{club?:string;sh
    {catTiles(null)}
    {clubChips}
    {onSale.length>0&&sale&&<Link className="wks2-sale wk-redplate min-h-tap" href="/shop?shelf=sale"><span className="wks-burst" aria-hidden="true">−{sale.percent}%</span><span><b className="wk-head white">{sale.label}</b><small>{copy.saleSub} · {leftText(sale.until)}</small></span><span aria-hidden="true">→</span></Link>}
+   {full.length>0&&<section className="wks-full" aria-labelledby="wks-full-h"><div className="wks-shelf-head"><div><p className="wk-banner">{copy.fullK}</p><h2 className="wk-head" id="wks-full-h">{copy.fullT}</h2><p className="wk-small">{copy.fullSub}</p></div>
+    <Link className="wks-more min-h-tap" href="/shop?shelf=full">{copy.seeAll.replace('{n}',String(all.filter(p=>p.pf).length))} <span aria-hidden="true">→</span></Link></div>
+    <ul className="wks-full-grid">{full.map(f=><li key={f.key}><Link className="wks-full-tile min-h-tap" href={href({design:f.key,view:'all'})}>
+     {/* eslint-disable-next-line @next/next/no-img-element */}
+     <img src={f.pic} alt="" loading="lazy" width={800} height={800}/>
+     {/* eslint-disable-next-line @next/next/no-img-element */}
+     {f.lead.images[2]?<img className="wks-full-alt" src={f.lead.images[2]} alt="" loading="lazy" width={800} height={800} aria-hidden="true"/>:null}
+     <span className="wks-full-t">{f.lead.subject!=='fanlife'?<span className="wks-club">{name(f.lead.subject)}</span>:null}<b>{f.lead.title.split(' · ')[0]}</b><small>{copy.fullFrom.replace('{n}',String(f.n)).replace('{price}',money(f.from,f.lead.currency))}</small></span>
+    </Link></li>)}</ul></section>}
    <section className="wks-shelf" aria-labelledby="wks2-picks-h"><div className="wks-shelf-head"><div><p className="wk-banner">{best?copy.bestK:copy.favK}</p><h2 className="wk-head" id="wks2-picks-h">{best?copy.bestT:copy.picksT}</h2></div></div>
     <ul className="wks-grid">{picks.map(card)}</ul></section>
    {fresh.length>0&&<section className="wks-shelf" aria-labelledby="wks2-new-h"><div className="wks-shelf-head"><div><p className="wk-banner">{copy.shelfSub.new}</p><h2 className="wk-head" id="wks2-new-h">{copy.depts.new}</h2></div>

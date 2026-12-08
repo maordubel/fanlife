@@ -26,6 +26,10 @@ export function ShopCard({p,clubLabel}:{p:PublicProduct;siblings?:number;clubLab
    <span className="wks-pics">
     {/* eslint-disable-next-line @next/next/no-img-element */}
     <img className="wks-img" src={p.image} alt="" loading="lazy" width={600} height={600}/>
+    {/* the second look on hover (8.12.2026: "as many mock-ups as possible — it sells"): a lifestyle or the back, fading in */}
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    {p.images[1]&&p.images[1]!==p.image?<img className="wks-img wks-img2" src={p.images[1]} alt="" loading="lazy" width={600} height={600} aria-hidden="true"/>:null}
+    {p.images.length>2?<span className="wks-photos">{copy.photos.replace('{n}',String(p.images.length))}</span>:null}
     {/* eslint-disable-next-line @next/next/no-img-element */}
     {p.back?<span className="wks-back"><img src={p.back} alt={copy.backAlt} loading="lazy" width={240} height={240}/><span>{copy.back}</span></span>:null}
     {badge||p.back||p.pf?<span className="wks-badges">{badge}{p.pf?<span className="wks-badge full">{copy.badgeFull}</span>:p.back&&!badge?<span className="wks-badge">{copy.badgeBoth}</span>:null}</span>:null}
