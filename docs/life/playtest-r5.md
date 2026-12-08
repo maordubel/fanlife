@@ -28,6 +28,10 @@ opens the notebook). Time is seconds from the title.
 | 879 | the-way-in (main, Dad, age 8) | Dad at once | 5 s | yes | pace walk: **stuck** before fixes 6–7; after them done in 210 s (run `way5`, from the stand's chapter) | film, card |
 | way5 346 | monday-colours (main, Ofir, age 9) | notebook | 109 s | yes | — | card |
 | way5 429→ | f03-window (Rafi at the kiosk) | notebook | — | **looped** at the counter (fix 8) | — | — |
+| f03 24 | monday-colours (main, age 9) | Ofir at once | 10 s | yes | — | card |
+| f03 155 | f03-window (Rafi, after fix 8) | notebook | 35 s | yes | coin-count (hands) clean 10 s | card |
+| f03 268 | f04-round (Dad) | notebook | 30 s | yes | — | card |
+| f03 484 | missing-square/swap (main, age 10) | notebook | 64 s | yes | FIND: the bot circled the hidden stickers for 13 minutes without standing within the 1.15 m search reach (see rough) | — |
 
 `g1` (guidance on, naive player): open-radio 42 s; Ofir found by the edge glow in 62 s (126 m away); open-wall 188 s
 (acts 139 s of it); Dad found again in 44 s (from inside the flat: the marks led him out at 25 s lost); old-photo,
@@ -87,6 +91,9 @@ line in the world's voice at 40 s and give the map route at 70 s.
   only after a few shoves.
 - The aftermath's "Into the Box" chip once showed an empty value in a screenshot taken as the card opened (the word
   exists: `story.keep.yard-debut`); likely the chip's entry animation, not confirmed.
+- FIND (missing-square, "Get the stickers"): "Close. Really close." with no word that he has to press to search, and a
+  1.15 m reach to get "Search here". A thumb on a phone will usually get there; the bot at 5 fps did not. Worth a wider
+  reach or "Close: look around you" with the Talk button lit.
 - A white picture appeared during one pace walk in `run3`; not seen again after the fixes; SwiftShader context loss is the
   likely cause (shader validation errors in the same run).
 
@@ -97,4 +104,5 @@ line in the world's voice at 40 s and give the map route at 70 s.
   pushed it out of memory (the cgroup OOM-killed the browser or the dev server mid-run); the Celtic desktop run reached
   open-radio only. Their streets were covered headlessly instead (`life-hood-way` walks every target for three clubs).
 - The adult path: not reached in a browser in this round.
-- Missions f03–f06 in the browser: see the last run below.
+- f05-after and f06-envelope in the browser: the last run spent its time on missing-square's search and the machine had
+  no room for another; both are offered after it and were not played.
