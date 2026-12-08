@@ -75,7 +75,7 @@ export function createCine(o: CineOpts): CineView {
     const b = heroBody(row.age), grey = row.age >= 55
     const cast: CastId = row.role === 'father' ? (row.age >= 72 ? 'grandfather' : 'father') : row.role === 'stranger' ? (i % 2 ? 'father_heavy' : 'father') : b.cast
     const height = row.role === 'father' ? (row.age >= 72 ? 1.74 : 1.8) : row.role === 'stranger' ? 1.76 : b.height
-    const top = row.id === 'hero' ? (o.heroTop?.top ?? '#7b8088') : row.coat ? '#2f3442' : row.role === 'father' ? TOPS[0] : row.role === 'friend' || row.role === 'child' ? o.colours.p : TOPS[(i * 3) % TOPS.length]!
+    const top = row.coat ? '#2f3442' : row.id === 'hero' ? (o.heroTop?.top ?? '#7b8088') : row.role === 'father' ? TOPS[0] : row.role === 'friend' || row.role === 'child' ? o.colours.p : TOPS[(i * 3) % TOPS.length]!
     const f = troupe.make(cast, {top, height, child: b.child && row.role !== 'father' && row.role !== 'stranger', scarf: row.scarf ? scarf : null, rank: row.id === 'hero' || row.id === 'dad' ? 0 : 1, hair: grey ? HAIR[4] : HAIR[i % HAIR.length], pants: PANTS[i % PANTS.length], skin: SKIN_TONES[(i * 2) % SKIN_TONES.length], noBlob: false,
       kitTex: row.id === 'hero' ? o.heroTop?.kitTex ?? null : null, trim: row.id === 'hero' ? o.heroTop?.trim : undefined}, fallback(top, b.child, b.child ? b.height / 1.5 : 1))
     scene.add(f); return f
@@ -85,7 +85,8 @@ export function createCine(o: CineOpts): CineView {
   const looks = lookIndex().then((ix: LookRow[]) => {
     for (const row of film.cast) {
       const f = people.get(row.id); if (!f) continue
-      const role = row.role === 'hero' ? (row.age < 19 ? 'hero' : null) : row.role === 'father' ? 'father' : row.role === 'friend' ? 'friend' : null
+      // (a father past fifty-five keeps his own grey head: the hood's look of him is a younger man's, and age-accuracy wins)
+      const role = row.role === 'hero' ? (row.age < 19 ? 'hero' : null) : row.role === 'father' ? (row.age < 55 ? 'father' : null) : row.role === 'friend' ? 'friend' : null
       if (!role) continue
       const look = lookFor(ix, {role, club: o.club, decade, age: row.age})
       if (look) troupe.wear(f, look)
