@@ -1,7 +1,7 @@
 /**
  * LIFE · the hood — the arrow is a way he can walk (playtest r5, 08.12.2026: the first walk of a new life, from his bed
  * to Dad on the front step, followed the arrow straight into his room's wall and stood there; coming home, the arrow
- * held him on the doorstep). Following `wayTo` from his bed, and from the ground, reaches every person, every thing in
+ * held him on the doorstep; leaving Ofir at the corner, a stranger at Ofir's elbow pinned him against the two of them). Following `wayTo` from his bed, and from the ground, reaches every person, every thing in
  * the flat and every place, for three clubs.
  */
 import {describe, expect, it} from 'vitest'
@@ -38,5 +38,12 @@ describe('the arrow leads somewhere he can walk', () => {
     // the first walk of a life is short: out of his room to Dad on the step
     const dad = h.people.find(p => p.id === 'dad')!
     expect(follow(level, bed, dad)).toBeLessThan(6)
+  }, 300_000)
+  for (const id of ['hapoel-tel-aviv', 'olympiacos']) it(`${id}: from beside each person he has talked to, on to every place (nobody pins him there)`, async () => {
+    const level = await levelOf(id), h = level.hood!, miss: string[] = []
+    // nobody stands at a person's elbow
+    for (const p of h.people) for (const st of level.standers) if (!st.hidden && Math.hypot(st.x - p.x, st.z - p.z) < 1.5) miss.push(`stranger at ${p.id}`)
+    for (const p of h.people) for (const pl of h.places) { const at = {x: p.x + 0.3, z: p.z + 0.5}; if (follow(level, at, pl) === null) miss.push(`${p.id} → ${pl.id}`) }
+    expect(miss).toEqual([])
   }, 300_000)
 })
