@@ -43,6 +43,8 @@ const GROUND: Readonly<Record<CineId, GroundKind>> = {open: 'home', 'first-match
 /** whose terraces burn flares, from when (the ultras' ends of the Mediterranean and the Balkans); nowhere else, never before */
 export const FLARES_FROM: Readonly<Record<string, number>> = {'hapoel-tel-aviv': 1985, olympiacos: 1980, panathinaikos: 1980, 'aek-athens': 1980, 'partizan-belgrade': 1980, 'zrinjski-mostar': 1995, fenerbahce: 1985, 'al-ahly': 1990, 'hapoel-petah-tikva': 1990, 'maccabi-haifa': 1990}
 export const flaresAllowed = (club: string, year: number | null): boolean => { const f = FLARES_FROM[club]; return f !== undefined && (year === null || year >= f) }
+/** a film may be skipped after its first second; with reduced motion each shot is one still, held this long */
+export const CINE_SKIP_AFTER = 1, CINE_STILL_HOLD = 3.4
 export const cineFor = (mission: string): CineId | null => CINE_IDS.find(id => CINE_AFTER[id] === mission) ?? null
 
 const p = (x: number, z: number): readonly [number, number, number] => [0, x, z]

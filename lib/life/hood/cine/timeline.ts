@@ -4,8 +4,8 @@
  * inside a shot and the lens never stops dead), every actor's place, facing and gesture, the match at its own clock,
  * the crowd's mood, the line on the glass and the sound cues. A test can ask any second of any film.
  */
-import {floorAt, SPOT, type V3} from './place'
-import {matchAt, type MatchFrame, type MatchScript} from './match'
+import {floorAt, floorEven, SPOT, type V3} from './place'
+import {ballAt, matchAt, type MatchFrame, type MatchScript} from './match'
 import type {Act, ActorId, Aim, CineFilm, CrowdMood, Gest, Mood, Shot, Target} from './types'
 
 /** a boy riding on his father's shoulders: his seat is this high over the father's feet (a 1.78 m man) */
@@ -17,7 +17,7 @@ const ease = (k: number) => k * k * (3 - 2 * k)
 export const camEase = (k: number) => 0.7 * ease(k) + 0.3 * k
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v))
 
-export type ActorNow = {id: ActorId; x: number; y: number; z: number; face: number; gest: Gest; mood: Mood; speed: number; eyes: V3 | null; /** on whose shoulders / in whose arms (the picture keeps him there) */ on: ActorId | null}
+export type ActorNow = {id: ActorId; x: number; y: number; z: number; /** the height a lens follows (the floor without its steps) */ ey: number; face: number; gest: Gest; mood: Mood; speed: number; eyes: V3 | null; /** on whose shoulders / in whose arms (the picture keeps him there) */ on: ActorId | null}
 export type CamNow = {eye: V3; look: V3; fov: number}
 export type Frame = {shot: number; k: number; /** seconds into the shot */ s: number; cut: boolean; cam: CamNow; actors: ActorNow[]; match: MatchFrame | null; matchT: number | null
   crowd: {ours: CrowdMood; theirs: CrowdMood; /** seconds since our mood changed */ since: number}; line: string | null; card: boolean; light: 'dusk' | 'night'}
@@ -60,7 +60,8 @@ export function actorsAt(shot: Shot, k: number, m: MatchFrame | null): ActorNow[
       }
     }
     const eyes = a.eyes ? point({of: a.eyes}, out, m) : null
-    out.push({id, x: X, y: Y, z: Z, face, gest, mood, speed: on ? 0 : speed, eyes, on})
+    const dad = on ? out.find(o => o.id === on) : null
+    out.push({id, x: X, y: Y, ey: dad ? dad.ey + (Y - dad.y) : floorEven(x, z), z: Z, face, gest, mood, speed: on ? 0 : speed, eyes, on})
   }
   return out
 }
@@ -76,7 +77,7 @@ export function point(aim: Aim, actors: readonly ActorNow[], m: MatchFrame | nul
   else if (o === 'ball') b = m ? [m.ball.x, m.ball.y, m.ball.z] : SPOT.centre
   else if (o === 'scorer') { const s = m?.players.find(p => p.pose === 'arms') ?? null; b = s ? [s.x, 0, s.z] : SPOT.goal }
   else if ((o as string) in SPOT) b = SPOT[o as keyof typeof SPOT]
-  else { const a = actors.find(x => x.id === o); b = a ? [a.x, a.y, a.z] : SPOT.stand }
+  else { const a = actors.find(x => x.id === o); b = a ? [a.x, a.ey, a.z] : SPOT.stand }
   return [b[0] + d[0], b[1] + d[1], b[2] + d[2]]
 }
 
@@ -105,12 +106,20 @@ export function camAt(shot: Shot, k: number, s: number, actors: readonly ActorNo
   return {eye: [eye[0] + w[0], eye[1] + w[1], eye[2] + w[2]], look: [look[0] + w[0] * 0.5, look[1] + w[1] * 0.5, look[2]], fov}
 }
 
+export function smoothBall(ms: MatchScript, mt: number): {x: number; y: number; z: number} {
+  // a triangle window of a second and a half either side: the lens leans into a pass and out of it, never at the touch
+  let x = 0, y = 0, z = 0, W = 0; const n = 31, half = 1.5
+  for (let i = 0; i < n; i++) { const u = -half + (2 * half * i) / (n - 1), w = 1 - Math.abs(u) / half + 1e-3, b = ballAt(ms, mt + u); x += b.x * w; y += b.y * w; z += b.z * w; W += w }
+  return {x: x / W, y: y / W, z: z / W}
+}
 /** the frame at second t of a film; `prevShot` tells a cut */
 export function frameAt(f: CineFilm, ms: MatchScript, t: number, prevShot = -1): Frame {
   const {i, s} = shotAt(f, t), shot = f.shots[i]!, k = clamp(s / shot.dur, 0, 1)
   const mt = shot.match ? shot.match[0] + (shot.match[1] - shot.match[0]) * k : null
   const m = mt === null ? null : matchAt(ms, mt)
-  const actors = actorsAt(shot, k, m), cam = camAt(shot, k, s, actors, m)
+  // the lens follows a smoothed ball (a second's average): it leans into a pass, it never jerks at a touch
+  const mc = m && mt !== null ? {...m, ball: smoothBall(ms, mt)} : m
+  const actors = actorsAt(shot, k, m), cam = camAt(shot, k, s, actors, mc)
   let ours: CrowdMood = 'murmur', theirs: CrowdMood = 'murmur', from = 0
   for (const c of shot.crowd) if (k >= c[0]) { if (c[1] !== ours) from = c[0]; ours = c[1]; theirs = c[2] ?? c[1] }
   let line: string | null = null; for (const l of shot.lines ?? []) if (s >= l[0]) line = l[1]

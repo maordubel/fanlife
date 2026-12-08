@@ -41,6 +41,12 @@ export function slotFloor(x: number): number {
   const k = (SLOT.x1 - x) / (SLOT.x1 - SLOT.x0), y = k * top
   return Math.floor(y / 0.2) * 0.2
 }
+/** the same floor without its steps (the line a lens follows up a stair, so it never hops a tread) */
+export function floorEven(x: number, z: number): number {
+  if (x >= SLOT.x0 && x <= SLOT.x1 && Math.abs(z) <= SLOT.half) return (SLOT.x1 - x) / (SLOT.x1 - SLOT.x0) * (END.base + MOUTH_ROW * END.riser)
+  if (x >= END.x0 && x < CONCOURSE.x0) return END.base + Math.max(0, (x - END.x0) / END.depth - 0.5) * END.riser
+  return floorAt(x, z)
+}
 /** the ground under a point of the world (street, gate, concourse, tunnel, terrace or pitch) */
 export function floorAt(x: number, z: number): number {
   if (x >= SLOT.x0 && x <= SLOT.x1 && Math.abs(z) <= SLOT.half) return slotFloor(x)
