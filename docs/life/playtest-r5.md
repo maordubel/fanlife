@@ -25,7 +25,9 @@ opens the notebook). Time is seconds from the title.
 | 720 | f02-colour | Dad at once | 5 s | yes | — | card, film |
 | 813 | lost-ball (side, Ofir) | notebook | 42 s | yes | search | card |
 | 856 | m01-frequency (club local, Dad) | notebook | 14 s | yes | radio-dial clean 12 s | card |
-| 879 | the-way-in (main, Dad, age 8) | Dad at once | 5 s | yes | pace walk: **stuck** (see open issues) | — |
+| 879 | the-way-in (main, Dad, age 8) | Dad at once | 5 s | yes | pace walk: **stuck** before fixes 6–7; after them done in 210 s (run `way5`, from the stand's chapter) | film, card |
+| way5 346 | monday-colours (main, Ofir, age 9) | notebook | 109 s | yes | — | card |
+| way5 429→ | f03-window (Rafi at the kiosk) | notebook | — | **looped** at the counter (fix 8) | — | — |
 
 `g1` (guidance on, naive player): open-radio 42 s; Ofir found by the edge glow in 62 s (126 m away); open-wall 188 s
 (acts 139 s of it); Dad found again in 44 s (from inside the flat: the marks led him out at 25 s lost); old-photo,
@@ -45,6 +47,16 @@ first-noise.
 4. **The first kick at the pitch was filmed from inside the bus.** An act in the street and its lens keep clear of the
    kiosk and the parked bus (nearest clear stretch of his street, never at a crossing).
 5. **The arrow pointed through the kiosk.** It goes round the kiosk's nearer corner.
+
+6. **The walk with Dad stood still on a phone.** The play glass strip sits over the stick's zone; a thumb that landed on
+   it never reached the stick. The strip's body now lets touches through; only its buttons take them.
+7. **The walk with Dad could never be finished.** The road's hitch is a talk with Ofir at the corner, but on a walk every
+   press was the glass's ("take hand"), so the talk never opened and the chapter stood still. A press in reach of a talk
+   step of the mission is now the talk (`playGlass.ts → pressIsTalk`), and the step's own person says its line, not Dad
+   at his shoulder (`run.ts`). Tests in `life-hood-way`.
+8. **Rafi's chapter hid behind "Just talk".** With the shirt kept, the kiosk talk opened on the counter (slip, rail, just
+   talk); a player who took the slip went round the counter for ten minutes and never heard the chapter. While Rafi has a
+   chapter for him, the talk is the chapter's.
 
 ## Guidance (owner, 8.12.2026)
 
@@ -66,8 +78,23 @@ line in the world's voice at 40 s and give the map route at 70 s.
 
 ## Still rough
 
-- (filled at the end of the round)
+- Acts are slow on this machine (the first kick 89–128 s, scrappy each time); on a phone at 60 fps unverified.
+- Banners stack at an accept: "Mission accepted", "That's it. The street is yours", and a call line on top of each other
+  (contact sheet frame 3).
+- The watch card after first-noise shows a night dated 1 June 1983 while the life is in 1984 (age 6): the dated night is
+  older than the boy's season. Not mine to change (the Fitter's night map); flagged.
+- The hitch talk at Ofir's corner took several presses: Ofir is ringed by people and the boy reaches the step's 2.2 m
+  only after a few shoves.
+- The aftermath's "Into the Box" chip once showed an empty value in a screenshot taken as the card opened (the word
+  exists: `story.keep.yard-debut`); likely the chip's entry animation, not confirmed.
+- A white picture appeared during one pace walk in `run3`; not seen again after the fixes; SwiftShader context loss is the
+  likely cause (shader validation errors in the same run).
 
 ## Not verified
 
 - Real-phone frame rate, sound, and act difficulty at 60 fps (acts here ran at a clock capped per frame).
+- Celtic and Olympiacos lives and the 1366 run: started, but the machine's other agents' dev servers and browsers
+  pushed it out of memory (the cgroup OOM-killed the browser or the dev server mid-run); the Celtic desktop run reached
+  open-radio only. Their streets were covered headlessly instead (`life-hood-way` walks every target for three clubs).
+- The adult path: not reached in a browser in this round.
+- Missions f03–f06 in the browser: see the last run below.
