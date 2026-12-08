@@ -1,0 +1,73 @@
+# LIFE · playtest round 5 (8.12.2026)
+
+A bot played new lives from the title with real input: the touch stick (CDP touch events) on a 390×844 phone, the
+Talk button, the talk's choices, and every act by its own buttons (the tap way). It never used `__hoodShell.act` or
+any other shortcut to play; the stand's probe was read only to log what happened and, in the "no-arrow" case, to
+measure. Bot and logs: `/tmp/qa/scripts/r5/bot.mjs`, `/tmp/qa/r5/<run>/events.jsonl`; shots `/tmp/qa/shots/r5-play/`.
+
+The machine renders with SwiftShader at 2–5 frames a second, and an act's clock is capped per frame, so every act took
+3–8× longer in real seconds than on a phone. Times below are real seconds on this machine; compare them with each other,
+not with a phone.
+
+## Playthrough (Hapoel Tel Aviv, phone, from the title)
+
+Runs `run2`, `run3` (before guidance, a player who knows the notebook) and `g1` (after guidance, a player who never
+opens the notebook). Time is seconds from the title.
+
+| t (run3) | Mission | How he learned where to go | Reach giver | Talk opened it | Act | Aftermath / next |
+|---|---|---|---|---|---|---|
+| 54 | OPEN · open-radio (Dad, the aerial) | Dad calls from the step; arrow | 13 s from waking (after fix 1) | yes | radio-dial (hands) clean, 29 s | MORNING LIGHT card, next offered |
+| 178 | OPEN · open-wall (Ofir, the pass) | "3 heard about" → notebook → Look for | 61 s | yes | spray wall (in the street) 11 s; first-touch kick (in the street) scrappy 89 s | THE WALL card |
+| 516 | old-photo (side, Dad) | notebook | 180 s (bot stuck, see below) | yes | — | card |
+| 523 | first-noise (main, age 6) | Dad offers at once | 5 s | yes | — | watch card (archive night), chapter card age 7 |
+| 640 | six-short (main, kiosk) | notebook | 61 s | yes | crates carry | card |
+| 697 | f01-drawer | notebook | 40 s | yes | drawer-pull (hands) clean 11 s | card |
+| 720 | f02-colour | Dad at once | 5 s | yes | — | card, film |
+| 813 | lost-ball (side, Ofir) | notebook | 42 s | yes | search | card |
+| 856 | m01-frequency (club local, Dad) | notebook | 14 s | yes | radio-dial clean 12 s | card |
+| 879 | the-way-in (main, Dad, age 8) | Dad at once | 5 s | yes | pace walk: **stuck** (see open issues) | — |
+
+`g1` (guidance on, naive player): open-radio 42 s; Ofir found by the edge glow in 62 s (126 m away); open-wall 188 s
+(acts 139 s of it); Dad found again in 44 s (from inside the flat: the marks led him out at 25 s lost); old-photo,
+first-noise.
+
+## Breaks found and fixed
+
+1. **The first walk of a life ran into a wall.** From his bed the arrow pointed at the front door through his room's
+   wall; he stood against it. `wayTo` now knows doorways with a step through them (`out`/`in`), inner rooms first (his
+   room, the kitchen's gap, the front door; the classroom, the school, the yard). The way home stalled on the doorstep
+   for the same reason. One way-finder for host and test (`lib/life/hood/way.ts`). Test: `life-hood-way` walks from his
+   bed and from the ground to every person, thing in the flat and place, for three clubs.
+2. **Pinned at the corner.** A stranger stood 0.8 m from Ofir; leaving Ofir, the boy was wedged between the two with
+   the arrow pointing through them. Strangers now step back from the people who give missions, and walking into somebody
+   who stands still slides round them (`rush/sim.ts`).
+3. **The wall in the street was blurred behind its own controls.** The in-world spray now leaves the picture sharp.
+4. **The first kick at the pitch was filmed from inside the bus.** An act in the street and its lens keep clear of the
+   kiosk and the parked bus (nearest clear stretch of his street, never at a crossing).
+5. **The arrow pointed through the kiosk.** It goes round the kiosk's nearer corner.
+
+## Guidance (owner, 8.12.2026)
+
+Rule `docs/rules/life-guidance.md`. The person with the next thing wears a soft light (a slimmer, fainter column than a
+step's) and a glow sits at the edge of the glass toward them, with name and metres, when they are off it. Lost (no
+progress for 25 s) brings the arrow and the marks on the ground. Tips from 40 s: two lines in the world's voice, the
+second puts the way on the map. The one with something for him waves him over within 14 m. A tap on the objective says
+what now in one line, with "Show me the way" and the notebook. Settings → Tips can be turned off.
+
+Measured (time from a mission's end to reaching the next giver, naive player who never opens the notebook):
+
+| | before guidance | with guidance |
+|---|---|---|
+| Ofir at the corner, 126 m | never (no arrow, nothing on the glass) | 62 s (edge glow, then the lost marks) |
+| Dad on the step, from inside the flat | never | 44 s (lost marks at 25 s) |
+
+With the notebook (a player who knows it): 14–61 s. With tips off the lost marks still come at 25 s; the tips add a
+line in the world's voice at 40 s and give the map route at 70 s.
+
+## Still rough
+
+- (filled at the end of the round)
+
+## Not verified
+
+- Real-phone frame rate, sound, and act difficulty at 60 fps (acts here ran at a clock capped per frame).

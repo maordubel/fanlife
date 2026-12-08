@@ -9,9 +9,11 @@ import {ballAt, matchAt, type MatchFrame, type MatchScript} from './match'
 import type {Act, ActorId, Aim, CineFilm, CrowdMood, Gest, Mood, Shot, Target} from './types'
 
 /** a boy riding on his father's shoulders: his seat is this high over the father's feet (a 1.78 m man) */
-export const RIDE_Y = 1.36
+export const RIDE_Y = 0.98
 /** a boy thrown up at a goal, held over the father's head; and held against his chest in the hug */
-export const LIFT_Y = 1.62, HUG_Y = 0.62
+/** a rider's seat over his own root (his feet hang below it) */
+export const SEAT = 0.55
+export const LIFT_Y = 1.25, HUG_Y = 0.42
 const ease = (k: number) => k * k * (3 - 2 * k)
 /** the camera's own ease: a smoothstep that never quite stops (a third of it linear): it keeps drifting through the hold */
 export const camEase = (k: number) => 0.7 * ease(k) + 0.3 * k
@@ -77,7 +79,8 @@ export function point(aim: Aim, actors: readonly ActorNow[], m: MatchFrame | nul
   else if (o === 'ball') b = m ? [m.ball.x, m.ball.y, m.ball.z] : SPOT.centre
   else if (o === 'scorer') { const s = m?.players.find(p => p.pose === 'arms') ?? null; b = s ? [s.x, 0, s.z] : SPOT.goal }
   else if ((o as string) in SPOT) b = SPOT[o as keyof typeof SPOT]
-  else { const a = actors.find(x => x.id === o); b = a ? [a.x, a.ey, a.z] : SPOT.stand }
+  // (a boy up on the shoulders is aimed at by his seat: his root is where his feet hang)
+  else { const a = actors.find(x => x.id === o); b = a ? [a.x, a.ey + (a.on ? SEAT : 0), a.z] : SPOT.stand }
   return [b[0] + d[0], b[1] + d[1], b[2] + d[2]]
 }
 
@@ -99,10 +102,12 @@ export function wobble(s: number, hand: number, shake: {at: number; k: number} |
 
 export function camAt(shot: Shot, k: number, s: number, actors: readonly ActorNow[], m: MatchFrame | null): CamNow {
   const K = shot.cam, e = camEase(k), ats = K.map(c => c.at)
-  const eye = along(K.map(c => point(c.eye, actors, m)), ats, e), look = along(K.map(c => point(c.look, actors, m)), ats, e)
+  const eye: [number, number, number] = [...along(K.map(c => point(c.eye, actors, m)), ats, e)], look = along(K.map(c => point(c.look, actors, m)), ats, e)
   let fov = K[0]!.fov; for (let i = 0; i < K.length - 1; i++) if (e >= K[i]!.at) { const u = clamp((e - K[i]!.at) / Math.max(1e-6, K[i + 1]!.at - K[i]!.at), 0, 1); fov = K[i]!.fov + (K[i + 1]!.fov - K[i]!.fov) * u }
   if (K.length === 1) fov = K[0]!.fov
   const w = wobble(s, shot.hand ?? 0, shot.shake)
+  // a lens is never inside a step of the terrace or under a floor
+  eye[1] = Math.max(eye[1], floorAt(eye[0], eye[2]) + 0.45)
   return {eye: [eye[0] + w[0], eye[1] + w[1], eye[2] + w[2]], look: [look[0] + w[0] * 0.5, look[1] + w[1] * 0.5, look[2]], fov}
 }
 

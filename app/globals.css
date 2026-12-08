@@ -1717,4 +1717,26 @@ select {
   --life-map-pitch-stripe: #5aa857;
   --life-map-window: #4c6378;
   --life-map-sign: #16263a;
+  /* the real city round the district (round 5, lib/life/hood/city): water, the lie of the land, the landmarks' inks */
+  --life-map-sea: #4f86a8;
+  --life-map-sea-deep: #3b6f93;
+  --life-map-foam: #eef3f0;
+  --life-map-sand-shore: #e6d9bc;
+  --life-map-river: #5f93b0;
+  --life-map-city: #d9cbb0;
+  --life-map-city-roof: #c98f74;
+  --life-map-rock: #b9a68a;
+  --life-map-hill: #8fae6b;
+  --life-map-far: #8ea0b4;
+  --life-map-stone: #f1eadb;
+  --life-map-mass: #8b8f9c;
+  --life-map-dark: #3a404e;
+  --life-map-copper: #6aa391;
+  --life-map-signal: #d2493c;
+  --life-map-brick: #9a5a44;
+  --life-map-glass: #b8d3e2;
+  --life-map-sand: #cbb796;
+  --life-map-lit: #f4dcc0;
+  --life-map-track: #b8664f;
+  --life-map-label: #2a3550;
 }

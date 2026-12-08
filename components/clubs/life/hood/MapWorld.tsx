@@ -8,6 +8,8 @@
  */
 import {memo, type ReactElement} from 'react'
 import {project, type Atlas, type Building, type Rect, type Tree} from '@/lib/life/hood/map/atlas'
+import {relBearing, relDir} from '@/lib/life/hood/city'
+import {CityLandmark, CityUnder, CityWater} from './MapCity'
 import css from './map.module.css'
 
 const P = (x: number, z: number, h = 0) => { const p = project(x, z, h); return `${p.x.toFixed(2)},${p.y.toFixed(2)}` }
@@ -88,25 +90,55 @@ function TreeMark({t}: {t: Tree}) {
   )
 }
 
-/** the ground: the stand behind the far goal, the pitch, the two side stands and the near stand with the gate */
+/** the ground: its four stands round the pitch (or a running track between them), its masts, and the gate on the street.
+ *  With a city profile the pitch lies the way the real one does (its long axis turned from the street's line), and a track
+ *  ground gets its track; without one it lies across the street, as round 4 drew it. */
 function Ground({a, accent}: {a: Atlas; accent: string}) {
-  const {bowl: g, pitch: p, masts} = a.ground, d = 8
-  const stand = (r: Rect, h: number, key: string) => <g key={key}><polygon points={poly([P(r.x1, r.z1), P(r.x1, r.z0), P(r.x1, r.z0, h), P(r.x1, r.z1, h)])} className={css.mShade} /><polygon points={poly([P(r.x0, r.z1), P(r.x1, r.z1), P(r.x1, r.z1, h), P(r.x0, r.z1, h)])} className={css.mStandFace} /><polygon points={flatRect(r, h)} className={css.mSeats} style={{fill: accent}} /><path d={Array.from({length: 4}, (_, i) => { const z = r.z0 + (r.z1 - r.z0) * (i + 1) / 5; return `M${P(r.x0 + 0.6, z, h)}L${P(r.x1 - 0.6, z, h)}` }).join('')} className={css.mRows} /></g>
+  const {bowl: g} = a.ground, c = a.city, era = c?.ground ?? null
+  const C = {x: (g.x0 + g.x1) / 2, z: (g.z0 + g.z1) / 2}
+  const u0 = era && era.axis !== null && c ? relDir(relBearing(era.axis, c.approach)) : {x: 1, z: 0}
+  const u = u0, v = {x: -u.z, z: u.x}
+  const track = era?.shape === 'track', d = 7, L0 = track ? 30 : 27, W0 = track ? 18 : 16
+  const hz = Math.abs(u.z) * (L0 + d) + Math.abs(v.z) * (W0 + d), k = Math.min(1, ((g.z1 - g.z0) / 2) / hz), L = L0 * k, W = W0 * k, D = d * k
+  const at = (lx: number, lz: number) => ({x: C.x + u.x * lx + v.x * lz, z: C.z + u.z * lx + v.z * lz})
+  const quad = (x0: number, x1: number, z0: number, z1: number) => [at(x0, z0), at(x1, z0), at(x1, z1), at(x0, z1)]
+  const up = (pts: {x: number; z: number}[], h: number) => poly(pts.map(p => P(p.x, p.z, h)))
+  /** a stand: its outer face (the one turned to the viewer), its rows on top */
+  const stand = (pts: {x: number; z: number}[], h: number, key: string) => {
+    const cz = pts.reduce((s, p) => s + p.z, 0) / 4, faces = pts.map((p, i) => [p, pts[(i + 1) % 4]!] as const).filter(([p, q]) => (p.z + q.z) / 2 > cz + 0.5)
+    return <g key={key}>{faces.map(([p, q], i) => <polygon key={i} points={poly([P(p.x, p.z), P(q.x, q.z), P(q.x, q.z, h), P(p.x, p.z, h)])} className={css.mStandFace} />)}<polygon points={up(pts, h)} className={css.mSeats} style={{fill: accent}} /></g>
+  }
+  const stands = [
+    {key: 'a', pts: quad(-L - D, L + D, -W - D, -W), h: 7, n: {x: -v.x, z: -v.z}},
+    {key: 'b', pts: quad(-L - D, L + D, W, W + D), h: 5, n: v},
+    {key: 'c', pts: quad(-L - D, -L, -W, W), h: 5.5, n: {x: -u.x, z: -u.z}},
+    {key: 'd', pts: quad(L, L + D, -W, W), h: 5.5, n: u},
+  ]
+  const masts = [at(-L - D, -W - D), at(L + D, -W - D), at(-L - D, W + D), at(L + D, W + D)].sort((p, q) => p.z - q.z)
   const mast = (m: {x: number; z: number}, i: number) => { const b0 = project(m.x, m.z), t0 = project(m.x, m.z, 16); return <g key={i}><line x1={b0.x} y1={b0.y} x2={t0.x} y2={t0.y} className={css.mMast} /><rect x={t0.x - 2.2} y={t0.y - 1.4} width={4.4} height={2.8} rx={0.4} className={css.mFlood} /></g> }
-  const north = {x0: g.x0, x1: g.x1, z0: g.z0, z1: g.z0 + d}, south = {x0: g.x0, x1: g.x1, z0: g.z1 - d * 0.7, z1: g.z1}
-  const west = {x0: g.x0, x1: g.x0 + d, z0: g.z0 + d, z1: g.z1 - d * 0.7}, east = {x0: g.x1 - d, x1: g.x1, z0: g.z0 + d, z1: g.z1 - d * 0.7}
+  const pitchPts = quad(-L * (track ? 0.78 : 1), L * (track ? 0.78 : 1), -W * (track ? 0.72 : 1), W * (track ? 0.72 : 1))
+  const sorted = [...stands].sort((p, q) => (p.pts.reduce((s, x) => s + x.z, 0)) - (q.pts.reduce((s, x) => s + x.z, 0)))
+  const back = sorted.slice(0, 2), front = sorted.slice(2)
   return (
     <g>
       {masts.slice(0, 2).map(mast)}
-      {stand(north, 8, 'n')}
-      <polygon points={flatRect({x0: g.x0 + d, x1: g.x1 - d, z0: g.z0 + d, z1: g.z1 - d * 0.7})} className={css.mPitch} />
-      <Pitch r={p} />
-      {stand(west, 5.5, 'w')}{stand(east, 5.5, 'e')}
-      {stand(south, 4.2, 's')}
+      {back.map(st => stand(st.pts, st.h, st.key))}
+      <polygon points={up(quad(-L, L, -W, W), 0)} className={track ? css.mTrack : css.mPitch} />
+      <polygon points={up(pitchPts, 0)} className={css.mPitch} />
+      <path d={`M${P(at(0, -W * 0.7).x, at(0, -W * 0.7).z)}L${P(at(0, W * 0.7).x, at(0, W * 0.7).z)}`} className={css.mLines} />
+      {front.map(st => stand(st.pts, st.h, st.key))}
       <polygon points={poly([P(-3, g.z1), P(3, g.z1), P(3, g.z1, 3.2), P(-3, g.z1, 3.2)])} className={css.mGate} style={{fill: accent}} />
       {masts.slice(2).map((m, i) => mast(m, i + 2))}
     </g>
   )
+}
+
+/** where the ground's named stands stand on the drawing: the stand whose face is turned most toward the real side */
+export function standSpots(a: Atlas): {id: string; x: number; z: number}[] {
+  const c = a.city, era = c?.ground; if (!c || !era) return []
+  const g = a.ground.bowl, C = {x: (g.x0 + g.x1) / 2, z: (g.z0 + g.z1) / 2}, SIDE = {n: 0, e: 90, s: 180, w: 270} as const
+  return era.stands.flatMap(st => { if (!st.side || (st.years && ((st.years.from ?? -1e9) > a.year || (st.years.to ?? 1e9) < a.year))) return []
+    const dir = relDir(relBearing(SIDE[st.side], c.approach)); return [{id: st.id, x: C.x + dir.x * 22, z: C.z + dir.z * 17}] })
 }
 
 function Pitch({r}: {r: Rect}) {
@@ -141,8 +173,8 @@ function CarMark({c, boxy}: {c: Atlas['cars'][number]; boxy: boolean}) {
   return <g className={body} data-boxy={boxy}><polygon points={poly([P(r.x0, r.z1), P(r.x1, r.z1), P(r.x1, r.z1, 1.1), P(r.x0, r.z1, 1.1)])} className={css.mCarSide} /><polygon points={flatRect(r, 1.1)} className={css.mCarTop} /><polygon points={flatRect(c.along === 'z' ? {...r, x0: r.x0 + 0.25, x1: r.x1 - 0.25, z0: c.z - 0.6, z1: c.z + 0.9} : {...r, z0: r.z0 + 0.25, z1: r.z1 - 0.25, x0: c.x - 0.6, x1: c.x + 0.9}, 1.12)} className={css.mCarGlass} /></g>
 }
 
-export const MapWorld = memo(function MapWorld({a, accent}: {a: Atlas; accent: string}) {
-  const pg = a.page, b = a.bounds
+export const MapWorld = memo(function MapWorld({a, accent, beat = null}: {a: Atlas; accent: string; /** the landmark the story points at now */ beat?: string | null}) {
+  const pg = a.page, tw = a.town, b = a.bounds
   const items: {z: number; el: ReactElement}[] = []
   a.buildings.forEach((bl, i) => items.push({z: bl.z1, el: <Box key={`b${i}`} b={bl} far={bl.kind === 'far'} />}))
   a.trees.forEach((t, i) => items.push({z: t.z, el: <TreeMark key={`t${i}`} t={t} />}))
@@ -151,6 +183,7 @@ export const MapWorld = memo(function MapWorld({a, accent}: {a: Atlas; accent: s
     if (l.kind === 'bus') { const r = {x0: l.x - 0.8, x1: l.x + 0.8, z0: l.z - 1.7, z1: l.z + 1.7}; items.push({z: r.z1, el: <g key={l.id} className={a.kit.shelter === 'shelter-glass' ? css.mShelterGlass : css.mShelter}><polygon points={poly([P(r.x0, r.z1), P(r.x1, r.z1), P(r.x1, r.z1, 2.4), P(r.x0, r.z1, 2.4)])} className={css.mShelterBack} /><polygon points={flatRect(r, 2.4)} className={css.mShelterRoof} /></g>}) }
     if (l.kind === 'phone') { const r = {x0: l.x - 0.5, x1: l.x + 0.5, z0: l.z - 0.5, z1: l.z + 0.5}; items.push({z: r.z1, el: <g key={l.id}><polygon points={poly([P(r.x1, r.z1), P(r.x1, r.z0), P(r.x1, r.z0, 2.5), P(r.x1, r.z1, 2.5)])} className={css.mShade} /><polygon points={poly([P(r.x0, r.z1), P(r.x1, r.z1), P(r.x1, r.z1, 2.5), P(r.x0, r.z1, 2.5)])} className={css.mPhone} /><polygon points={flatRect(r, 2.5)} className={css.mPhone} /></g>}) }
   }
+  for (const l of a.city?.landmarks ?? []) items.push({z: l.z, el: <CityLandmark key={`l-${l.id}`} l={l} beat={l.id === beat} />})
   items.sort((p, q) => p.z - q.z)
   const kiosk = a.buildings.find(q => q.kind === 'kiosk')
   const home = a.buildings.find(q => q.kind === 'home')
@@ -161,10 +194,12 @@ export const MapWorld = memo(function MapWorld({a, accent}: {a: Atlas; accent: s
       </defs>
       {/* the paper, the town's green, and the district inked round */}
       <rect x={pg.x0 - 400} y={pg.z0 * 0.82 - 400} width={pg.x1 - pg.x0 + 800} height={(pg.z1 - pg.z0) * 0.82 + 800} className={css.mPaper} />
-      <rect x={pg.x0} y={pg.z0 * 0.82} width={pg.x1 - pg.x0} height={(pg.z1 - pg.z0) * 0.82} rx={14} className={css.mGrass} />
-      <rect x={pg.x0} y={pg.z0 * 0.82} width={pg.x1 - pg.x0} height={(pg.z1 - pg.z0) * 0.82} rx={14} fill="url(#lgMapHatch)" />
+      <CityUnder a={a} />
+      <rect x={tw.x0} y={tw.z0 * 0.82} width={tw.x1 - tw.x0} height={(tw.z1 - tw.z0) * 0.82} rx={14} className={css.mGrass} />
+      <rect x={tw.x0} y={tw.z0 * 0.82} width={tw.x1 - tw.x0} height={(tw.z1 - tw.z0) * 0.82} rx={14} fill="url(#lgMapHatch)" />
       <rect x={b.x0 - 4} y={b.z0 * 0.82 - 4} width={b.x1 - b.x0 + 8} height={(b.z1 - b.z0) * 0.82 + 8} rx={10} className={css.mDistrict} />
       {a.green.map((g, i) => <polygon key={i} points={flatRect(g)} className={css.mMeadow} />)}
+      <CityWater a={a} />
       <Roads a={a} />
       {a.yard && <g><polygon points={flatRect(a.yard)} className={css.mYard} /><path d={`M${P(a.yard.x0 + 3, a.yard.z0 + 3)}L${P(a.yard.x1 - 3, a.yard.z0 + 3)}L${P(a.yard.x1 - 3, a.yard.z1 - 3)}L${P(a.yard.x0 + 3, a.yard.z1 - 3)}Z`} className={css.mLines} /></g>}
       {a.court && <g><polygon points={flatRect(a.court)} className={css.mCourt} /><path d={`M${P(a.court.x0 + 2, a.court.z0 + 2)}L${P(a.court.x1 - 2, a.court.z0 + 2)}L${P(a.court.x1 - 2, a.court.z1 - 2)}L${P(a.court.x0 + 2, a.court.z1 - 2)}ZM${P((a.court.x0 + a.court.x1) / 2, a.court.z0 + 2)}L${P((a.court.x0 + a.court.x1) / 2, a.court.z1 - 2)}`} className={css.mLines} /></g>}

@@ -54,7 +54,11 @@ export function createCine(o: CineOpts): CineView {
   const spec = groundSpec(film.ground, o.year), rnd = rng(7)
   const people = new Map<ActorId, THREE.Object3D>()
   // nobody of the crowd stands where the film's people stand at any moment of it
-  const clear = film.shots.flatMap(s => Object.values(s.acts).flatMap(a => a!.path.map(p => ({x: p[1], z: p[2], r: 0.75}))))
+  const clear = film.shots.flatMap(s => Object.values(s.acts).flatMap(a => a!.path.map(p => ({x: p[1], z: p[2], r: 1.0}))))
+  // nor where the lens stands, nor between the lens and whoever it is close on (the crowd is round them, never over the lens)
+  { const ms0 = cineMatch(film); let at = 0
+    for (const s of film.shots) { for (const k of [0, 0.25, 0.5, 0.75, 1]) { const f = frameAt(film, ms0, at + Math.min(k * s.dur, s.dur - 1e-3)), [ex, , ez] = f.cam.eye, [lx, , lz] = f.cam.look, d = Math.hypot(lx - ex, lz - ez)
+      clear.push({x: ex, z: ez, r: 2.0}); if (d < 9) for (const u of [0.3, 0.55, 0.8]) clear.push({x: ex + (lx - ex) * u, z: ez + (lz - ez) * u, r: 0.8}) } at += s.dur } }
   // another club's ground (the away end, a final's bowl) carries no name: nothing of ours is painted on it
   const ground = buildGround({spec, keep, colours: o.colours, signs: spec.kind === 'home' ? o.signs : {ground: null, end: null}, lite, rnd})
   const crowd = buildCrowd({spec, keep, ours: o.ours, theirs: o.theirs, scarf: [o.colours.p, o.colours.s], lite, rnd, farTheirs: spec.farTheirs || film.id === 'derby', flares: film.flares, clear}, {color: new THREE.Color(NIGHT.fog), density: NIGHT.fogD})
@@ -125,9 +129,9 @@ export function createCine(o: CineOpts): CineView {
       case 'point': p.gesture = 'point'; break
       case 'down': p.lookDown = 0.6; break
       case 'look': p.lookDown = -0.45; break
-      case 'bend': p.bend = 0.75; p.lookDown = 0.5; { const sw = Math.sin(t * 5) * 0.18; p.reach = {x: a.x + fx * 0.5 + rx * sw, y: a.y + 0.2, z: a.z + fz * 0.5 + rz * sw}; p.kneel = 0.5 } break
+      case 'bend': p.bend = 0.8; p.lookDown = 0.6; { const sw = Math.sin(t * 5) * 0.18; p.reach = {x: a.x + fx * 0.45 + rx * sw, y: a.y + 0.12, z: a.z + fz * 0.45 + rz * sw}; p.kneel = 0.9 } break
       case 'clap': { const s = 0.06 + Math.abs(Math.sin(t * 6)) * 0.12, h = a.y + 1.25; p.reach = {x: a.x + fx * 0.35 - rx * s, y: h, z: a.z + fz * 0.35 - rz * s}; p.reachL = {x: a.x + fx * 0.35 + rx * s, y: h, z: a.z + fz * 0.35 + rz * s} } break
-      case 'radio': p.reach = {x: a.x - rx * 0.14, y: a.y + 1.62, z: a.z - rz * 0.14}; p.lookDown = 0.1; break
+      case 'radio': p.reach = {x: a.x - rx * 0.2 + fx * 0.05, y: a.y + 1.6, z: a.z - rz * 0.2 + fz * 0.05}; p.lookDown = 0.1; break
       case 'programme': p.reach = {x: a.x + fx * 0.2 - rx * 0.2, y: a.y + 2.05, z: a.z + fz * 0.2 - rz * 0.2}; break
       case 'lift': { const kid = all.find(x => x.on === a.id); if (kid) { p.reach = {x: kid.x - rx * 0.14, y: kid.y + 0.62, z: kid.z - rz * 0.14}; p.reachL = {x: kid.x + rx * 0.14, y: kid.y + 0.62, z: kid.z + rz * 0.14} } p.celebrate = !kid; p.joy = 1 } break
       case 'shoulder': { const other = all.filter(x => x.id !== a.id && !x.on).sort((x, y) => Math.hypot(x.x - a.x, x.z - a.z) - Math.hypot(y.x - a.x, y.z - a.z))[0]; if (other) { const h = humanPoint(people.get(other.id), 'shoulderL', v1); p.reach = h ? {x: h.x, y: h.y, z: h.z} : {x: other.x, y: other.y + 1.4, z: other.z}; p.gesture = 'shoulder' } } break

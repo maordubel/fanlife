@@ -323,6 +323,17 @@ export function stepSim(level: Level, s: Sim, input0: Input, dt = STEP): Sim {
       const d = Math.sqrt(d2) || 0.01
       const ox = p.x + dx / d * 0.6, oz = p.z + dz / d * 0.6
       if (inArea(level, ox, oz)) { s.x = ox; s.z = oz }
+      // walking into somebody who stands still: he steps round them (to the side his walk leans, else the open side),
+      // never pinned between them and a wall (playtest r5: the boy stood against Ofir at the corner with the arrow
+      // pointing straight through him)
+      const nx = dx / d, nz = dz / d, into = -(s.vx * nx + s.vz * nz)
+      if (into > 0.2) {
+        const tx = -nz, tz = nx, lean = s.vx * tx + s.vz * tz, step = Math.min(0.06, into * dt)
+        for (const sg of Math.abs(lean) > 0.05 ? [Math.sign(lean), -Math.sign(lean)] : [1, -1]) {
+          const qx = s.x + tx * sg * step, qz = s.z + tz * sg * step
+          if (inArea(level, qx, qz)) { s.x = qx; s.z = qz; break }
+        }
+      }
       if (p.role === 'rival' && s.stagger <= 0 && (level.verb === 'carry' || level.verb === 'sneak')) knock(s, level, 'shove', p)
     }
   }

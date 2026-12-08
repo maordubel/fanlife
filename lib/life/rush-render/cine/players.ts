@@ -16,8 +16,9 @@ type Part = {geo: THREE.BufferGeometry; pivot: THREE.Vector3}
 export function buildPlayers(o: {keep: <T extends {dispose(): void}>(x: T) => T; kits: [KitLook, KitLook]; keeper: [string, string]}): Players {
   const {keep} = o, group = new THREE.Group(); group.name = 'cine-players'
   // parts in a body's own frame (feet at 0, facing +z); each turns about its pivot
-  const P: Record<'torso' | 'shorts' | 'head' | 'legL' | 'legR' | 'armL' | 'armR', Part> = {
-    torso: {geo: new THREE.BoxGeometry(0.44, 0.56, 0.24).translate(0, 1.3, 0), pivot: new THREE.Vector3()},
+  const P: Record<'torso' | 'shorts' | 'head' | 'hair' | 'legL' | 'legR' | 'armL' | 'armR', Part> = {
+    torso: {geo: new THREE.CapsuleGeometry(0.17, 0.3, 3, 8).scale(1.25, 1, 0.72).translate(0, 1.3, 0), pivot: new THREE.Vector3()},
+    hair: {geo: new THREE.SphereGeometry(0.128, 10, 6, 0, Math.PI * 2, 0, Math.PI * 0.55).scale(1, 1.15, 1).translate(0, 1.76, -0.01), pivot: new THREE.Vector3()},
     shorts: {geo: new THREE.BoxGeometry(0.42, 0.26, 0.25).translate(0, 0.92, 0), pivot: new THREE.Vector3()},
     head: {geo: new THREE.SphereGeometry(0.12, 10, 8).scale(1, 1.15, 1).translate(0, 1.74, 0), pivot: new THREE.Vector3()},
     legL: {geo: new THREE.BoxGeometry(0.14, 0.82, 0.15).translate(0, -0.41, 0), pivot: new THREE.Vector3(0.11, 0.86, 0)},
@@ -29,12 +30,13 @@ export function buildPlayers(o: {keep: <T extends {dispose(): void}>(x: T) => T;
   const tex = o.kits.map(k => { const c = kitCanvas(k); if (!c) return null; const t = keep(new THREE.CanvasTexture(c)); t.colorSpace = THREE.SRGBColorSpace; return t })
   const mat = (c: THREE.ColorRepresentation, map: THREE.Texture | null = null) => keep(new THREE.MeshStandardMaterial({color: map ? '#ffffff' : c, map, roughness: 0.8}))
   type Set = {parts: Record<keyof typeof P, THREE.InstancedMesh>}
-  const SKIN = '#c99470'
+  const SKINS = ['#e6b48f', '#c99470', '#b07a56', '#8d5a3e', '#d9a982', '#6b4430'], HAIRS = ['#2a1d16', '#15110e', '#3b2a1e', '#6b4a2e'], cs = new THREE.Color()
+  let tinted = false
   const sets: Set[] = [0, 1, 2].map(s => {
     const k = s < 2 ? o.kits[s]! : null
     const torsoM = k ? mat(k.main, tex[s]) : mat(o.keeper[0])
     const parts = {
-      torso: torsoM, shorts: mat(k ? (k.second === k.main ? '#1f2229' : k.second) : '#24262c'), head: mat(SKIN),
+      torso: torsoM, hair: mat('#ffffff'), shorts: mat(k ? (k.second === k.main ? '#1f2229' : k.second) : '#24262c'), head: mat('#ffffff'),
       legL: mat(k ? k.main : o.keeper[1]), legR: mat(k ? k.main : o.keeper[1]), armL: mat(k ? k.sleeve : o.keeper[0]), armR: mat(k ? k.sleeve : o.keeper[0]),
     }
     const out = {} as Set['parts']
@@ -61,14 +63,16 @@ export function buildPlayers(o: {keep: <T extends {dispose(): void}>(x: T) => T;
       const kneel = p.pose === 'knees' ? 0.42 : 0
       e.set(0, p.face, p.roll); q.setFromEuler(e); v.set(p.x, p.y - kneel, p.z); body.compose(v, q, one)
       const swing = p.pose === 'run' ? Math.sin(p.phase) * Math.min(0.75, 0.15 + p.speed * 0.1) : 0
-      put(set.torso, i, P.torso.pivot, 0); put(set.shorts, i, P.shorts.pivot, 0); put(set.head, i, P.head.pivot, p.pose === 'knees' ? 0.4 : 0)
+      put(set.torso, i, P.torso.pivot, 0); put(set.shorts, i, P.shorts.pivot, 0); put(set.head, i, P.head.pivot, p.pose === 'knees' ? 0.4 : 0); put(set.hair, i, P.hair.pivot, p.pose === 'knees' ? 0.4 : 0)
+      if (!tinted) { const k = (p.side * 11 + (n[s]! * 7)) % SKINS.length; set.head.setColorAt(i, cs.set(SKINS[k]!)); set.hair.setColorAt(i, cs.set(HAIRS[(k + p.side) % HAIRS.length]!)) }
       const legBend = p.pose === 'knees' ? -1.5 : 0
       put(set.legL, i, P.legL.pivot, swing + legBend); put(set.legR, i, P.legR.pivot, -swing + legBend)
       const up = p.pose === 'arms' ? -2.8 : p.pose === 'dive' ? -2.6 : 0, spread = p.pose === 'arms' ? 0.35 : 0.08
       put(set.armL, i, P.armL.pivot, up || -swing * 0.9, -spread); put(set.armR, i, P.armR.pivot, up || swing * 0.9, spread)
       v.set(p.x, 0.01, p.z); body.compose(v, q.identity(), v.clone().set(0.9, 1, 0.9)); shadows.setMatrixAt(si++, body)
     }
-    sets.forEach((s, k) => { for (const im of Object.values(s.parts)) { im.count = n[k]!; im.instanceMatrix.needsUpdate = true } })
+    sets.forEach((s, k) => { for (const im of Object.values(s.parts)) { im.count = n[k]!; im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true } })
+    tinted = true
     ball.position.set(m.ball.x, m.ball.y, m.ball.z); ball.rotation.x = m.ball.x * 2; ball.rotation.z = m.ball.z * 2
     v.set(m.ball.x, 0.012, m.ball.z); body.compose(v, q.identity(), v.clone().set(0.35, 1, 0.35)); shadows.setMatrixAt(si++, body)
     shadows.count = si; shadows.instanceMatrix.needsUpdate = true

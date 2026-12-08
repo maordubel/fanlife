@@ -100,7 +100,7 @@ export function buildCrowd(c: CrowdCtx, fog: {color: THREE.Color; density: numbe
   /* where every person of the ground stands, and whose they are */
   type P = {x: number; y: number; z: number; side: 0 | 1}
   const far: P[] = [], near: P[] = []
-  const nearR = lite ? 5.5 : 7.5, [hx, , hz] = SPOT.stand
+  const nearR = lite ? 4.6 : 6.5, [hx, , hz] = SPOT.stand
   const pen = (z: number) => (spec.kind === 'away' ? (Math.abs(z) < spec.penHalf ? 0 : Math.abs(z) < spec.penHalf + 3 ? -1 : 1) : 0)
   for (let i = 0; i < END.rows; i++) for (let z = -END.half + 0.5; z < END.half - 0.4; z += step) {
     const x = END.x0 + i * END.depth + 0.45 + (rnd() - 0.5) * 0.12, y = END.base + i * END.riser, zz = z + (rnd() - 0.5) * 0.2

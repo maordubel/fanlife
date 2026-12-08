@@ -57,6 +57,20 @@ export function homePlan(door: {x: number; z: number}, walk: number): HomePlan {
   }
 }
 
+/**
+ * The flat as the way-finder reads it (steer.ts → wayTo): his room's doorway and the gap round the kitchen counter,
+ * each with the step through it, then the front door. Inner rooms first: from his bed the arrow points at his own
+ * doorway, not at the front door through the wall (playtest r5: the first walk of a new life ran into that wall).
+ */
+export function homeWays(p: HomePlan): {inside(x: number, z: number): boolean; door: {x: number; z: number}; out?: {x: number; z: number}; in?: {x: number; z: number}}[] {
+  const xh = p.rooms.living.x1, dz = p.door.z, gap = xh - 1.7, side = xh - 0.8
+  return [
+    {inside: (x, z) => roomAt(p, x, z) === 'room', door: {x: gap, z: dz - 3}, out: {x: gap, z: dz - 2.1}, in: {x: gap, z: dz - 3.9}},
+    {inside: (x, z) => roomAt(p, x, z) === 'kitchen', door: {x: side, z: dz + 3.3}, out: {x: side, z: dz + 2.5}, in: {x: side, z: dz + 4.1}},
+    {inside: (x, z) => roomAt(p, x, z) !== null, door: {x: p.wallX + 0.5, z: dz}, out: {x: p.wallX + 2.2, z: dz}, in: {x: p.wallX - 1.4, z: dz}},
+  ]
+}
+
 export const roomAt = (p: HomePlan, x: number, z: number): RoomId | null => x > p.wallX ? null : ROOMS.find(r => { const q = p.rooms[r]; return x >= q.x0 && x <= q.x1 && z >= q.z0 && z <= q.z1 }) ?? null
 export const onHomeFloor = (p: HomePlan, x: number, z: number) => p.floor.some(r => x >= r.x0 && x <= r.x1 && z >= r.z0 && z <= r.z1) && !p.things.some(b => x > b.x0 && x < b.x1 && z > b.z0 && z < b.z1)
 
