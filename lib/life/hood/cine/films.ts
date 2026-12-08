@@ -189,6 +189,18 @@ function open(c: Climax): Shot[] {
   ]
 }
 
+/** the scarf goes on: close on the two of them under the stand, Dad's hands at his neck, the scarf not there and then there (`SCARF_ON` of the shot) */
+export const SCARF_ON = 0.45
+function scarfOn(): Shot {
+  // in profile, the two of them face to face: Dad steps round in front of him and takes it round his neck; the boy looks up at him
+  const hx = 83.6, hz = 0.9, mx = hx - 0.18
+  return {beat: 'scarf', dur: 4.6, still: 0.7, light: 'dusk',
+    cam: [{at: 0, eye: {of: v(mx + 0.25, 1.3, hz + 2.6)}, look: {of: v(mx, 1.0, hz)}, fov: 40}, {at: 1, eye: {of: v(mx + 0.2, 1.15, hz + 2.0)}, look: {of: v(mx, 0.95, hz)}, fov: 34}],
+    acts: {hero: {path: [p(hx, hz)], face: W, g: [g(0, 'look', 'surprised'), g(SCARF_ON + 0.1, 'still', 'smile')], eyes: 'dad'},
+      dad: {path: [at(0, hx - 0.3, hz - 1.0), at(0.3, hx - 0.5, hz - 0.12), at(1, hx - 0.5, hz - 0.12)], face: 'hero', g: [g(0, 'walk', 'warm'), g(0.3, 'shoulder', 'proud')]}},
+    crowd: [[0, 'murmur']], bed: {name: 'amb-stadium', level: 0.3}, cues: [[SCARF_ON * 4.6, 'stamp-new']], lines: [[0.3, 'cine.first-match.scarf.1'], [SCARF_ON * 4.6 + 0.4, 'cine.first-match.scarf.2']]}
+}
+
 function firstMatch(c: Climax): Shot[] {
   const b: B = {c, comp: 'dad', ride: true}
   return [
@@ -200,6 +212,9 @@ function firstMatch(c: Climax): Shot[] {
     {beat: 'turnstile', dur: 4.6, still: 0.45, cam: [{at: 0, eye: {of: v(83.0, 1.9, 2.6)}, look: {of: v(85.8, 0.7, 0.8)}, fov: 52}, {at: 1, eye: {of: v(83.2, 1.85, 2.4)}, look: {of: v(85.0, 0.7, 0.8)}, fov: 50}],
       acts: {hero: {path: [at(0, 87.6, 0.9), at(0.2, 87.4, 0.9), at(0.75, 84.4, 0.9), at(1, 83.9, 1.0)], face: W, g: [g(0, 'walk', 'surprised')]}, dad: {path: [at(0, 88.8, -0.9), at(0.45, 88.4, -0.9), at(1, 85.0, -0.9)], face: W, g: [g(0, 'walk', 'smile')]}},
       crowd: [[0, 'murmur']], bed: {name: 'amb-stadium', level: 0.35}, cues: [[0.9, 'click'], [2.8, 'click']], lines: [[0.4, 'cine.first-match.2']]},
+    // AT THE GROUND, inside the gate: he came without it; Dad takes the scarf from his own neck and puts it round his
+    // (sync, 8.12.2026: the first scarf is the first match's, so he is not seen in it before this; reveal.ts → REVEALS.scarf)
+    scarfOn(),
     climb(b, 'cine.first-match.3'),
     reveal(b),
     wide(-30), close(-12),
@@ -300,6 +315,7 @@ function lastAway(): Shot[] {
 function castOf(id: CineId, ctx: CineCtx): CastRow[] {
   const age = CINE_AGE[id], dad = (s = true): CastRow => ({id: 'dad', role: 'father', age: age + DAD_GAP, scarf: s})
   // the hook is before every chapter: he has nothing yet (the scarf is first-noise's); after it, the life decides
+  // the first match: he comes without it and Dad puts it on him at the ground (`scarfAt`, the scarf shot); the film's cast takes it from there
   const hero: CastRow = {id: 'hero', role: 'hero', age, scarf: id === 'open' ? false : id === 'first-match' ? true : ctx.scarf}
   switch (id) {
     case 'open': return [hero, dad(), {id: 'stranger', role: 'stranger', age: 45, scarf: true}, {id: 'radio', role: 'stranger', age: 55, scarf: false}, {id: 'vendor', role: 'stranger', age: 50, scarf: false}]
@@ -316,7 +332,9 @@ function castOf(id: CineId, ctx: CineCtx): CastRow[] {
 export function cineFilm(id: CineId, ctx: CineCtx): CineFilm {
   const n = cineNight(WANT[id], ctx.night), c = n.climax
   const shots = id === 'open' ? open(c) : id === 'first-match' ? firstMatch(c) : id === 'first-away' ? firstAway(c) : id === 'cup-final' ? cupFinal(c) : id === 'dream-dies' ? dreamDies(c) : id === 'derby' ? derby(c) : lastAway()
-  return {id, after: CINE_AFTER[id], want: WANT[id], climax: c, ground: GROUND[id], age: CINE_AGE[id], cast: castOf(id, ctx), shots, card: n.card, flares: flaresAllowed(ctx.club, ctx.year ?? n.year)}
+  const si = shots.findIndex(x => x.beat === 'scarf'), scarfT = si < 0 ? null : shots.slice(0, si).reduce((a, x) => a + x.dur, 0) + shots[si]!.dur * SCARF_ON
+  const cast = castOf(id, ctx).map(r => (r.id === 'hero' && scarfT !== null ? {...r, scarfAt: scarfT} : r))
+  return {id, after: CINE_AFTER[id], want: WANT[id], climax: c, ground: GROUND[id], age: CINE_AGE[id], cast, shots, card: n.card, flares: flaresAllowed(ctx.club, ctx.year ?? n.year)}
 }
 export const cineLength = (f: CineFilm): number => f.shots.reduce((s, x) => s + x.dur, 0)
 /** every words key a film can put on the glass */

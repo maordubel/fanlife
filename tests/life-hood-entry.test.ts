@@ -23,7 +23,7 @@ import {STORY_WORDS} from '@/lib/life/hood/story/words'
 import {remembered} from '@/lib/life/hood/story/remember'
 import {HOOD_WORDS} from '@/lib/life/hood/words'
 import {BRIDGES, bridgeKey, chapterCard, firstGoal, firstHint, lifeSoFar, newlyOpen, previously, whoCard} from '@/lib/life/hood/entry'
-import {roomDress} from '@/lib/life/hood/room'
+import {roomDress, stubNights} from '@/lib/life/hood/room'
 import {openingFilm} from '@/lib/life/hood/arrival'
 import {FILMS, filmFrame} from '@/lib/life/hood/film'
 
@@ -172,11 +172,11 @@ describe('the order of a life · seeded lives', {timeout: 300_000}, () => {
 })
 
 describe('belonging over a life', () => {
-  it('the room grows with him: his name, the photograph, the pennant from the first day; the scarf, the shirt and the stubs once they are his', () => {
+  it('the room grows with him: his name, the photograph, the pennant from the first day; the scarf, the shirt, the stubs and the posters once they are his', () => {
     const six = roomDress({age: 6, keeps: [], done: []}, {name: 'Noam', wearing: false, nights: []})
-    expect(six).toMatchObject({name: 'Noam', photos: 1, pennant: true, scarf: false, shirt: false, stubs: 0, toys: 2})
+    expect(six).toMatchObject({name: 'Noam', photos: 1, pennant: true, scarf: false, shirt: false, stubs: 0, posters: 0, toys: 2})
     const s = live('celtic', 3, () => {})
-    const grown = roomDress(s, {name: 'Noam', wearing: false, nights: s.done.filter(id => missionById(id)?.day === 'matchday')})
+    const grown = roomDress(s, {name: 'Noam', wearing: false, nights: stubNights(s.done, missionById)})
     expect(grown.stubs).toBeGreaterThan(3); expect(grown.posters).toBeGreaterThan(six.posters); expect(grown.toys).toBe(0); expect(grown.photos).toBe(2)
   })
 
