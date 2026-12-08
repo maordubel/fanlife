@@ -239,6 +239,37 @@ export class LifeSound {
 
   private bedGain: GainNode | null = null
 
+  /* ---------- the city's own air (round 5, soundScene.ts → cityAir): synthesised, nothing fetched ---------- */
+  private cityBed: {kind: string; gain: GainNode; lfo: OscillatorNode} | null = null
+  /** the sea's wash (a slow swell of low noise) or a river (a steady brighter murmur), at a level; null fades it out */
+  city(kind: 'sea' | 'river' | null, level: number) {
+    const c = this.ctx
+    if (!c || !this.on || !this.noise) return
+    if (this.cityBed && this.cityBed.kind !== kind) { const old = this.cityBed; old.gain.gain.setTargetAtTime(0.0001, c.currentTime, 1.2); window.setTimeout(() => { try { old.lfo.stop() } catch { /* stopped */ } }, 5000); this.cityBed = null }
+    if (!kind) return
+    if (!this.cityBed) {
+      const src = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(), swell = c.createGain(), lfo = c.createOscillator(), depth = c.createGain()
+      src.buffer = this.noise; src.loop = true
+      f.type = kind === 'sea' ? 'lowpass' : 'bandpass'; f.frequency.value = kind === 'sea' ? 520 : 900; f.Q.value = kind === 'sea' ? 0.4 : 0.6
+      // the swell: a slow wave on the gain (about one in nine seconds for the sea, a light ripple for a river)
+      lfo.frequency.value = kind === 'sea' ? 0.11 : 0.4; depth.gain.value = kind === 'sea' ? 0.5 : 0.15; swell.gain.value = 0.6
+      lfo.connect(depth).connect(swell.gain)
+      g.gain.value = 0.0001
+      src.connect(f).connect(swell).connect(g).connect(this.bus(c)); src.start(); lfo.start()
+      this.cityBed = {kind, gain: g, lfo}
+    }
+    this.cityBed.gain.gain.setTargetAtTime(Math.max(0.0001, Math.min(1, level) * 0.35), c.currentTime, 1.6)
+  }
+  /** a call across the city, far off: a ship's horn, a tram's bell, church bells, gulls */
+  cityCall(kind: 'horn' | 'tram' | 'bells' | 'gulls') {
+    switch (kind) {
+      case 'horn': this.tone(110, 2.4, 0.035, 'sawtooth'); this.tone(165, 2.4, 0.02, 'sawtooth'); break
+      case 'tram': this.tone(1320, 0.5, 0.018, 'triangle'); this.tone(1320, 0.5, 0.016, 'triangle', 0, 0.28); this.hiss(1.6, 0.012, 300, 200, 0.7, 0.1); break
+      case 'bells': [0, 1.1, 2.2].forEach((d, i) => { this.tone(i % 2 ? 392 : 330, 2.2, 0.016, 'sine', 0, d); this.tone(i % 2 ? 784 : 660, 1.4, 0.006, 'sine', 0, d) }); break
+      case 'gulls': [0, 0.35, 1.3].forEach(d => this.tone(1700 + Math.random() * 300, 0.32, 0.008, 'triangle', -700, d)); break
+    }
+  }
+
   /** The town's own sound: a crowd that is far away, and nearer the closer the supporter walks to the ground. 0 is silence. */
   bed(level: number) {
     const c = this.ctx

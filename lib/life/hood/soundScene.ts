@@ -10,6 +10,7 @@
  * Behind a menu the world is turned down, never off: he is still standing in it.
  */
 import {isDark, lightAt, wrapDay} from './daylight'
+import {callsAt, cityOf} from './city'
 
 export type SoundScene = {street: {name: string; level: number}; ground: {name: string; level: number} | null; /** seconds between his footfalls, or 0 when he stands */ stepEvery: number}
 
@@ -27,4 +28,19 @@ export function soundScene(o: {clock: number; /** how far he is from the ground'
   const ground = on ? {name: 'crowd-bed', level: Math.max(0.02, near ** 1.7 * 0.5) * duck} : null
   const stepEvery = o.covered || o.talking || o.speed < 0.4 ? 0 : o.sprinting ? 0.27 : Math.max(0.34, Math.min(0.62, 0.74 / Math.max(1, o.speed)))
   return {street, ground, stepEvery}
+}
+
+/**
+ * The CITY's own air under the street (round 5; owner, 8.12.2026: "a neighbourhood that really recalls the city"): the
+ * sea's wash where the city has a sea, the river where it has one, and now and then a call across it, each in its years
+ * (`city/<club>.ts` sound): a ship's horn from the port, a tram's bell where trams run that year, church bells by day,
+ * gulls by day. `sound.ts` synthesises them (no recording is fetched for them); `every` is the seconds between calls.
+ */
+export type CityAir = {bed: 'sea' | 'river' | null; level: number; calls: ('horn' | 'tram' | 'bells' | 'gulls')[]; every: number}
+export function cityAir(o: {club: string | null | undefined; year: number | null | undefined; clock: number; covered: boolean}): CityAir {
+  const p = cityOf(o.club)
+  if (!p) return {bed: null, level: 0, calls: [], every: 0}
+  const m = wrapDay(o.clock), day = m >= H(7) && m <= H(20), awake = m >= H(6) || m < H(0, 30)
+  const calls = callsAt(p, o.year).filter(k => (k === 'bells' || k === 'gulls' ? day : k === 'tram' ? awake : true))
+  return {bed: p.sound.bed, level: (p.sound.bed === 'sea' ? 0.16 : 0.1) * (o.covered ? 0.35 : 1), calls, every: o.covered ? 0 : 38}
 }
