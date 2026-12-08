@@ -126,6 +126,7 @@ import {AFTER_LOSS_VIEW, ENDING, LONG_WAY, LONG_WAY_VIEW, atTheDoor, comfortAfte
 import {noteFlag, noteHow, noteOf} from '@/lib/life/hood/note'
 import {BEEN, notebookOf, tracksGiver} from '@/lib/life/hood/notebook'
 import {offerNow, wakeSpot} from '@/lib/life/hood/opening'
+import {hoodWay} from '@/lib/life/hood/way'
 import {CHANT, CHANT_BEST, canChant, chantAim, chantFlag, chantPress, chantStart, chantStep, type Chant, type ChantEvent} from '@/lib/life/hood/chant'
 import {THRESHOLD, thresholdBall, thresholdHis, thresholdStart, thresholdStep, type Threshold} from '@/lib/life/hood/threshold'
 import {WINS_FLAG, WON_FLAG, gameAim, gameBall, gamePress, gameStart, gameStep, inCircle, TO_TWO, type CourtGame} from '@/lib/life/hood/courtGame'
@@ -251,14 +252,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   const filmRef = useRef<{id: FilmId; t: number; world: FilmWorld; shot: number; cues: {at: number; cue: string}[]; frame: FilmFrame | null} | null>(null), [glass, setGlass] = useState<FilmGlass | null>(null), afterFilm = useRef<(() => void) | null>(null), /** bridges waiting for the street to be free (film.ts → BRIDGES), what each was played for, and the body's turn under an age cut */ bridgeQ = useRef<BridgeAsk[]>([]), bridgeSeen = useRef(new Set<string>()), /** sim.t when the last film ended (a bridge never follows a film at once) */ filmEnd = useRef(-1e9), bannerBusy = useRef(0), turnRef = useRef<(() => void) | null>(null), dayWas = useRef<{week: number; day: number} | null>(null), [filmTitle, setFilmTitle] = useState<{title: string | null; bill: {from: string; to: string} | null} | null>(null)
   const coldRef = useRef({t: 0, shot: -1})
   // the street as the way-finder reads it: the main road, its side streets, and the places with one way in
-  const way = useMemo<Way>(() => { const h = level.hood, rooms: Way['rooms'][number][] = []
-    if (h?.home) { const p = h.home; rooms.push({inside: (x, z) => roomAt(p, x, z) !== null, door: {x: p.wallX + 1.1, z: p.door.z}}) }
-    if (h?.yard) { const y = h.yard, K = y.rooms.corridor
-      rooms.push({inside: (x, z) => inYard(y, x, z) || schoolRoomAt(y, x, z) !== null, door: {x: y.gate.x, z: y.gate.z + 1.4}})
-      rooms.push({inside: (x, z) => schoolRoomAt(y, x, z) !== null, door: {x: y.door.x, z: y.yard.z0 + 0.9}})
-      rooms.push({inside: (x, z) => schoolRoomAt(y, x, z) === 'class', door: {x: y.classDoor.x, z: (K.z0 + K.z1) / 2}}) }
-    if (h?.stand) { const st = h.stand; rooms.push({inside: (x, z) => inStand(st, x, z), door: {x: 0, z: st.wallZ + 2.2}}) }
-    return {walk: HOOD.walk - 0.5, crossings: level.crossings, sideW: HOOD.sideW, rooms} }, [level])
+  const way = useMemo<Way>(() => hoodWay(level), [level])
   // the person he chose to look for (the notebook): the only way the glass points at somebody who has a chapter for him, after the first
   const [looking, setLooking] = useState<string | null>(null), lookingRef = useRef<string | null>(null)
   /** the entry (entry.ts): the card over the street (who you are, previously), the first minutes' one hint, the chapters he has already heard of */

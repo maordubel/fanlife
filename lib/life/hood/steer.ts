@@ -50,7 +50,13 @@ export function lensYaw(prev: LensYaw, move: number | null, dt: number): LensYaw
 /* ── the way there ─────────────────────────────────────────────────────────────────────────────────────────────── */
 
 export type Way = {/** the street: the main road's half width, where the side streets cross it and how wide they are */ walk: number; crossings: readonly number[]; sideW: number
-  /** places with one way in: he is inside when `inside` says so, and the way in or out is `door` */ rooms: readonly {inside(x: number, z: number): boolean; door: {x: number; z: number}}[]}
+  /**
+   * places with one way in: he is inside when `inside` says so, and the way in or out is `door`. A door in a wall (a
+   * doorway between two rooms) also names the step through it: `out` just past it outside, `in` just past it inside, so
+   * the last metre is walked straight through the gap and never cut across the wall beside it. List inner rooms first.
+   */
+  rooms: readonly WayRoom[]}
+export type WayRoom = {inside(x: number, z: number): boolean; door: {x: number; z: number}; out?: {x: number; z: number}; in?: {x: number; z: number}}
 
 /**
  * Where to walk NOW to get to `to`: the point itself when the way is open, else the next corner — the door of the place
@@ -58,7 +64,14 @@ export type Way = {/** the street: the main road's half width, where the side st
  * target's side street when he is on the main street. An arrow that points through a wall is an arrow nobody can follow.
  */
 export function wayTo(w: Way, from: {x: number; z: number}, to: {x: number; z: number}): {x: number; z: number} {
-  for (const r of w.rooms) { const a = r.inside(from.x, from.z), b = r.inside(to.x, to.z); if (a !== b && Math.hypot(r.door.x - from.x, r.door.z - from.z) > 0.9) return a ? r.door : wayTo({...w, rooms: w.rooms.filter(q => q !== r)}, from, r.door) }
+  for (const r of w.rooms) {
+    const a = r.inside(from.x, from.z), b = r.inside(to.x, to.z)
+    if (a === b) continue
+    if (Math.hypot(r.door.x - from.x, r.door.z - from.z) > 0.9) return a ? r.door : wayTo({...w, rooms: w.rooms.filter(q => q !== r)}, from, r.door)
+    // at the doorway: through it, straight (`out` / `in`), then on
+    const through = a ? r.out : r.in
+    if (through) return through
+  }
   const main = (p: {x: number}) => Math.abs(p.x) <= w.walk
   const cross = (z: number) => w.crossings.find(c => Math.abs(z - c) <= w.sideW) ?? null
   if (main(from) && main(to)) return to
