@@ -1583,8 +1583,9 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
     // (the first morning has its own call from the step: never a second one over it)
     if (e.k === 'call') { if (who && pl.state.done.length > 0) showBanner('minor', w('guide.call', {who})); return }
     if (e.k !== 'tip') return
-    const tk = tipKey(f ? e.n : 2, {who, place: f ? w(`hood.place.${f.place}`) : null})
-    window.clearTimeout(timers.current.voice); setVoice({id: ++bannerId.current, text: w(tk.key, tk.vars)}); timers.current.voice = window.setTimeout(() => setVoice(null), OPEN.voiceMs * 1.5)
+    const pw = f ? w(`hood.place.${f.place}`) : null, tk = tipKey(f ? e.n : 2, {who, place: pw ? pw.charAt(0).toLowerCase() + pw.slice(1) : null})
+    // (on the banner at the top: the voice line at the foot of the glass sits under the stick on a phone — playtest r5)
+    showBanner('minor', w(tk.key, tk.vars), undefined, OPEN.voiceMs * 1.5)
     // the second tip gives him the way: the person goes on the glass and the map (the same as Look for in the notebook)
     if (e.n >= 2 && f) { lookingRef.current = f.giver; setLooking(f.giver) }
   }
