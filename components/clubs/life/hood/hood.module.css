@@ -929,6 +929,9 @@
 
 /* the play glass (PlayGlass.tsx): a way that is played. On a phone ONE slim strip directly above his thumbs (one short line, the meter under it, the button to the side); at a desk a card at the side. The street stays behind it */
 .lgPlay { position: absolute; inset-inline: 10px; inset-block-end: calc(var(--lg-safe-b) + 226px); z-index: 6; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px 10px; padding-block: 8px; padding-inline: 12px; max-block-size: 96px; border-radius: 14px; border: 1px solid var(--lg-line); background: color-mix(in srgb, var(--life-scene-black) 58%, transparent); color: var(--lg-cream); }
+/* the glass sits over the stick's zone on a phone: its body lets a thumb through to the stick, only its buttons take the touch (playtest r5: the walk with Dad stood still) */
+.lgPlay { pointer-events: none; }
+.lgPlay button { pointer-events: auto; }
 /* (three at the wall, the dial and the count are played on the skill bar: the strip sits just above it) */
 .lgPlay[data-skill='aim'], .lgPlay[data-skill='tune'], .lgPlay[data-skill='count'] { inset-block-end: calc(var(--lg-safe-b) + 272px); }
 .lgPlay[data-skill='trip'] { max-block-size: none; }
