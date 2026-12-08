@@ -75,7 +75,7 @@ export type View = {cam: 'chase' | 'eyes'; ending: boolean; endT: number; outcom
   lens?: 'corner' | null
   /** a conversation the player started: who speaks, the line's feeling (`talk.ts` → `feelOf`), and whether the words are still being typed */
   talk?: {who: string; key: string; mood?: Mood; gesture?: Gesture | null; you?: Mood; shot?: 'two' | 'close'; beat?: 'scarf' | null; speak: number} | null
-  /** where to walk now to get to what he is after (`steer.ts → wayTo`): the marks on the ground at his feet point there */ way?: {x: number; z: number} | null
+  /** where to walk now to get to what he is after (`steer.ts → wayTo`): the marks on the ground at his feet point there */ way?: {x: number; z: number} | null; /** the person who has the next thing for him, when nothing is open (guide.ts): a softer light over them */ giver?: {x: number; z: number} | null
   /** he has the club's shirt (false: he is a boy in a plain top; the shirt going on is a moment, `film.ts → first-shirt`) and the season's real shirt as a picture, for the film's prop */ shirt?: boolean; kit?: string | null; /** the season he wears (lib/life/hood/kitWear.ts): his body shows its colours and pattern */ wear?: import('../hood/kitWear').KitWear | null
   /** the scarf is round his neck (the job is done and he wears it) */ scarf?: boolean
   /** the scarf's end is still caught in the door of his room (tune.ts → doorScarfThere) */ doorScarf?: boolean
@@ -1282,7 +1282,8 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
       pose(n.fig, {speed: 0, wave: live && Math.hypot(sim.x - n.x, sim.z - n.z) < 14, joy: 0.6, talk: live && Math.hypot(sim.x - n.x, sim.z - n.z) < 3, scarfUp: st.group > 0 && Math.sin(t * 2.4 + n.step) > 0, lookY: nh}, t, dt)
       n.extra.forEach((f, k) => { if (f.visible) { const fh = lookAt(f, Math.atan2(sim.x - f.position.x, sim.z - f.position.z), dt); pose(f, {speed: 0, scarfUp: Math.sin(t * 2.4 + k) > -0.3, joy: 1, lookY: fh}, t, dt) } })
     })
-    const target = view.ending ? null : stepTarget(level, sim)
+    const stepT = view.ending ? null : stepTarget(level, sim), soft = !stepT && !!view.hood?.giver
+    const target = stepT ?? (view.ending ? null : view.hood?.giver ?? null)
     const curStep = level.steps[sim.step]
     // (no objective light in a film or across a conversation's lens: it is a game mark, and those are pictures of people)
     beacon.visible = halo.visible = !!target && !(level.place === 'crowd' && curStep?.kind === 'goal') && !view.film && !view.arena && !view.hood?.talk
@@ -1290,7 +1291,8 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
       const bx = curStep?.kind === 'stop' ? curStep.x + 0.4 : target.x
       beacon.position.set(bx, level.place === 'flat' ? 2.1 : 13, target.z); beacon.scale.y = level.place === 'flat' ? 0.16 : 1; halo.position.set(bx, 0.04, target.z)
       const pulse = 1 + Math.sin(t * 3.2) * 0.12; halo.scale.set(pulse * (curStep?.kind === 'stop' ? 2.2 : 1), 1, pulse * (curStep?.kind === 'stop' ? 6 : 1))
-      ;(beacon.material as THREE.MeshBasicMaterial).opacity = 0.32 + Math.sin(t * 2) * 0.08
+      ;(beacon.material as THREE.MeshBasicMaterial).opacity = soft ? 0.16 + Math.sin(t * 1.4) * 0.05 : 0.32 + Math.sin(t * 2) * 0.08
+      if (soft) { beacon.scale.x = beacon.scale.z = 0.55; halo.scale.multiplyScalar(0.7) } else beacon.scale.x = beacon.scale.z = 1
     }
     const talkNpc = curStep?.kind === 'talk' ? npcs.find(n => n.step === sim.step) : null
     tag.visible = !!talkNpc && !view.ending

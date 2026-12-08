@@ -98,8 +98,9 @@ export function denyFor(skin: Pick<VoxelSkin, 'rivals' | 'policy'>): 'red' | 'cr
 export type HudHand = 'right' | 'left'
 export type HudText = 's' | 'm' | 'l'
 export type HudGlass = 'clear' | 'balanced' | 'solid'
-export type HudPrefs = {hand: HudHand; text: HudText; glass: HudGlass}
-export const DEFAULT_HUD: HudPrefs = {hand: 'right', text: 'm', glass: 'balanced'}
+export type HudTips = 'on' | 'off'
+export type HudPrefs = {hand: HudHand; text: HudText; glass: HudGlass; /** the world's tips when he is stuck (guide.ts) */ tips: HudTips}
+export const DEFAULT_HUD: HudPrefs = {hand: 'right', text: 'm', glass: 'balanced', tips: 'on'}
 export const TEXT_SCALE: Readonly<Record<HudText, number>> = {s: 0.9, m: 1, l: 1.15}
 /** how much more navy than the floor each choice asks for; `solid` is the solid glass */
 const GLASS_LIFT: Readonly<Record<HudGlass, number>> = {clear: 0, balanced: 0.08, solid: 1}
@@ -110,6 +111,7 @@ export function cleanHud(o: unknown): HudPrefs {
     hand: x.hand === 'left' ? 'left' : 'right',
     text: x.text === 's' || x.text === 'l' ? x.text : 'm',
     glass: x.glass === 'clear' || x.glass === 'solid' ? x.glass : 'balanced',
+    tips: x.tips === 'off' ? 'off' : 'on',
   }
 }
 
