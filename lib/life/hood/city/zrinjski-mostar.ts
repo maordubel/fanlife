@@ -20,7 +20,7 @@ export const ZRINJSKI_MOSTAR: CityProfile = {
   ],
   landmarks: [
     {id: 'stari-most', glyph: 'archBridge', at: [43.3373, 17.8150], height: 24, horizon: true, lit: true,
-      looks: [{to: 1992, state: 'standing'}, {from: 1993, to: 2000, state: 'gone'}, {from: 2001, to: 2003, state: 'rising'}, {from: 2004, state: 'standing'}], confidence: 3, sources: [wiki('Stari_Most')]},
+      looks: [{to: 1992, state: 'standing'}, {from: 1993, to: 2000, state: 'ruin'}, {from: 2001, to: 2003, state: 'rising'}, {from: 2004, state: 'standing'}], confidence: 3, sources: [wiki('Stari_Most')]},
     {id: 'koski-mehmed', glyph: 'minaret', at: [43.3384, 17.8148], height: 28, horizon: true, looks: [{state: 'standing'}], confidence: 3, sources: [wiki('Koski_Mehmed_Pasha_Mosque')]},
     {id: 'franciscan-tower', glyph: 'belltower', at: [43.3425, 17.8115], height: 107, horizon: true, lit: true, looks: [{to: 1991, state: 'standing'}, {from: 1992, to: 1999, state: 'ruin'}, {from: 2000, state: 'standing'}], confidence: 2, sources: [wiki('Church_of_St._Peter_and_Paul,_Mostar')]},
     {id: 'hum-cross', glyph: 'crossHill', at: [43.3250, 17.8020], height: 400, horizon: true, lit: true, looks: [{to: 1999, state: 'gone'}, {from: 2000, state: 'standing'}], confidence: 3, sources: [wiki('Hum_(Mostar)')]},

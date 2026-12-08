@@ -58,6 +58,8 @@ export {heroBody}
 import {charNow, type CastId} from './human/kit'
 import {dressBoards, type Boards} from './look/boards'
 import {dressEdge} from './look/edge'
+import {dressHorizon, type Horizon} from './look/horizon'
+import {cityOf} from '@/lib/life/hood/city'
 import {townRow} from './look/townTable'
 import {CLUB_TOWN} from '@/lib/life/flowArtSpec'
 import {townOfClub} from '@/lib/life/hood/bills'
@@ -98,6 +100,10 @@ export type Stage = {
   setGone(ids: readonly string[]): void
   /** the hood's clock, in minutes of the day: the light, the lamps and the windows follow it (look/daylight.ts) */
   setClock(minutes: number): void
+  /** the city place the story points at now: its silhouette on the horizon is lit (look/horizon.ts) */
+  cityFocus?(id: string | null): void
+  /** QA: the city's horizon (what stands at which bearing) */
+  cityHorizon?(): ReturnType<Horizon['probe']> | null
   /** the club's own pictures pasted in the bill frames of his street (hood/boards.ts chooses them) */
   setBoards(urls: readonly string[], crest?: string | null): void
   /** the faces the street's stickers wear, in the order he will find them (`album.ts → streetFaces`), printed in THE ALBUM's wing */
@@ -577,6 +583,8 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   let duskDress: Dusk | null = null
   // the street's paper hangs on the building fronts: remember them until the paper exists (the Flow fronts arrive later)
   let edge: {dispose(): void} | null = null
+  // the real city round the street, on the horizon (look/horizon.ts): rebuilt when the street's decade turns
+  let horizon: Horizon | null = null, horizonDecade = -1, horizonFocus: string | null = null
   let frontsGen = 0 // bumped when the Flow fronts (and the town's balcony slabs with them) are laid again: the camera's cached occluders go stale
   let bills: Boards | null = null, billFronts: {s: number; zc: number; W: number; lift?: number}[] | null = null
   const feedBills = (l: readonly {s: number; zc: number; W: number; lift?: number}[]) => { billFronts = l.map(f => ({s: f.s, zc: f.zc, W: f.W, lift: f.lift})); bills?.fronts(billFronts) }
@@ -1175,6 +1183,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     if (day) { day.set(clock); if (--scanIn <= 0) { scanIn = 120; day.scan(); detail?.scan(); skipList = null; warmNew() } }
     else if (--scanIn <= 0) { scanIn = 120; warmNew() }
     detail?.update(cam.position)
+    horizon?.update(clock)
     if (vt) talkT += dt
     const talkDir: TalkDir | null = vt ? {who: vt.who, mood: vt.mood, gesture: vt.gesture, you: vt.you, shot: vt.shot, beat: vt.beat, speak: vt.speak, tt: talkT} : null
     t += dt
@@ -1887,7 +1896,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   function captionAt(spot: string) { const a = lifeDress?.anchor(spot); return a ? project(a.x, a.y, a.z) : null }
   function dispose() {
     shirtGone = true
-    bills?.dispose(); edge?.dispose()
+    bills?.dispose(); edge?.dispose(); horizon?.dispose()
     gone = true
     scene.traverse(o2 => { const m = o2 as THREE.Mesh; if (m.isMesh) { m.geometry?.dispose?.() } })
     flowDress?.dispose()
@@ -1911,6 +1920,13 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   const dressHero = () => { if (troupe && level.hood && shirtOn !== null) { troupe.wear(hero, null); return } if (troupe && level.hood && lookRows.length) troupe.wear(hero, heroAge < 19 ? inDecade(lookFor(lookRows, {role: 'hero', club: spec.skin, decade: decadeNow(), age: heroAge})) : null) }
   const dressPeople = () => { if (!troupe || !level.hood || !lookRows.length) return; for (const [id, f] of named) { const role = ROLE_OF[id]; if (!role || (lite && id !== 'dad')) continue; if (id === 'neighbour' && !neighbourBody(streetYear()).female) { troupe.wear(f, null); continue } const row = inDecade(lookFor(lookRows, {role, club: spec.skin, decade: decadeNow()})); if (row) troupe.wear(f, row) } }
   if (troupe && level.hood) void lookIndex().then(ix => { if (gone) return; lookRows = ix; dressHero(); dressPeople() })
+  function makeHorizon() {
+    if (!level.hood || !duskDress) return
+    const y = streetYear() ?? 2026, d = Math.floor(y / 5)
+    if (horizon && d === horizonDecade) return
+    horizon?.dispose(); horizonDecade = d
+    try { horizon = dressHorizon({scene, level, clubId: spec.skin, year: y, keep, banned: h => bannedColour(h, skin)}); horizon?.focus(horizonFocus); horizon?.update(clock) } catch { horizon = null }
+  }
   const setAge = (age: number) => {
     if (!troupe || !level.hood) return
     const b = heroBody(age)
@@ -1923,6 +1939,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     const nb = neighbourBody(streetYear()), nf = named.get('neighbour'); if (troupe && nf && nb.cast !== nbWas) troupe.recast(nf, nb.cast, {height: nb.height})
     if (decadeNow() !== was || nb.cast !== nbWas) dressPeople()
     bills?.paper({town: townOfClub(spec.skin, skin.town), year: billYear()})
+    makeHorizon()
   }
   const setClock = (minutes: number) => { clock = minutes }
   const setGone = (ids: readonly string[]) => { for (const [id, f] of named) f.visible = !ids.includes(id) }
@@ -1930,7 +1947,9 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   if (level.hood && duskDress) {
     bills = dressBoards({scene, level, lite, banned: h => bannedColour(h, skin), town: townOfClub(spec.skin, skin.town), year: billYear()})
     // the end of the main street closes behind a building: no void past the last block (look/edge.ts)
-    try { edge = dressEdge({scene, level, night, keep, banned: h => bannedColour(h, skin), landmark: townRow(CLUB_TOWN[spec.skin] ?? skin.town ?? null).landmark}) } catch { edge = null }
+    // a club with a real city keeps its real landmarks (look/horizon.ts), not the town's stock silhouette at the street's ends
+    try { edge = dressEdge({scene, level, night, keep, banned: h => bannedColour(h, skin), landmark: cityOf(spec.skin) ? null : townRow(CLUB_TOWN[spec.skin] ?? skin.town ?? null).landmark}) } catch { edge = null }
+    makeHorizon()
     bills.blockers(duskDress.blockers()); bills.fronts(billFronts ?? duskBlocks.map(b => ({s: Math.sign(b.x), zc: b.z, W: b.w})))
   }
   /* ───────────── warming: nothing is uploaded or compiled while he walks ───────────── */
@@ -2014,7 +2033,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   }
   const programs = () => ((renderer.info as THREE.WebGLInfo & {programs?: {name: string; cacheKey: string}[] | null}).programs ?? []).map(p => `${p.name}|${p.cacheKey.length}`)
   const textures = () => { const out = new Set<string>(); scene.traverse(o => { const mat = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined; if (mat) for (const m of Array.isArray(mat) ? mat : [mat]) { const t: THREE.Texture[] = []; texOf(m, t); for (const x of t) { const im = x.image as {width?: number; height?: number; src?: string} | null; out.add(`${x.uuid.slice(0, 6)} ${o.name || (o.parent?.name ?? '')} ${m.type} ${im?.src ? im.src.split('/').slice(-2).join('/') : `${im?.width ?? 0}x${im?.height ?? 0}`}`) } } }); return [...out] }
-  return {warm: warmUp, programs, textures, render, resize, viewYaw, project, captionAt, setAge, setRoom: d => roomDressing?.set(d), setGone, setClock, setBoards: (urls, crest) => bills?.show(urls, crest), setStickers: (list, wing) => { faces = list; faceWing = wing ?? null; faceT = 1 }, shirt: () => shirtDrawn, stickerFaces: () => stickerIx.map(i => (pickups[i]!.item.userData.face as string | null | undefined) ?? null), bills: () => bills?.probe() ?? null, street: () => hoodDress ? {shutter: hoodDress.shut, bodies: lifeDress?.bodies() ?? {}} : null, stats, profile, portrait: p => { portraitQA = p; const f = p ? portraitFig(p.who) : null, h = humanOf(f); f?.updateWorldMatrix(true, true); if (!h) return null
+  return {warm: warmUp, programs, textures, render, resize, viewYaw, project, captionAt, setAge, setRoom: d => roomDressing?.set(d), setGone, setClock, cityFocus: id => { horizonFocus = id; horizon?.focus(id) }, cityHorizon: () => horizon?.probe() ?? null, setBoards: (urls, crest) => bills?.show(urls, crest), setStickers: (list, wing) => { faces = list; faceWing = wing ?? null; faceT = 1 }, shirt: () => shirtDrawn, stickerFaces: () => stickerIx.map(i => (pickups[i]!.item.userData.face as string | null | undefined) ?? null), bills: () => bills?.probe() ?? null, street: () => hoodDress ? {shutter: hoodDress.shut, bodies: lifeDress?.bodies() ?? {}} : null, stats, profile, portrait: p => { portraitQA = p; const f = p ? portraitFig(p.who) : null, h = humanOf(f); f?.updateWorldMatrix(true, true); if (!h) return null
     // the face in numbers, from the posed, skinned geometry in the world (metres): skull top (Head mesh), eye line and one
     // eyeball (Eyes mesh), hair top, feet; head height = 2 × (skull top − eye line) (the eyes sit half way down a head)
     const wbox = (name: string) => { const o = h.model?.getObjectByName(name); if (!o) return null; const bx = new THREE.Box3(); o.updateWorldMatrix(true, true); o.traverse(n => { const sm = n as THREE.SkinnedMesh; if (!sm.isMesh) return; if (sm.isSkinnedMesh) { sm.computeBoundingBox(); bx.union(sm.boundingBox!.clone().applyMatrix4(sm.matrixWorld)) } else { sm.geometry.computeBoundingBox(); bx.union(sm.geometry.boundingBox!.clone().applyMatrix4(sm.matrixWorld)) } }); return bx.isEmpty() ? null : bx }

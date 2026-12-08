@@ -29,6 +29,7 @@ import {wearLivery} from '@/lib/club-livery'
 import {Talk} from './Talk'
 import {Boot, Cinematic, Help, NameEntry, Pause, Settings, StoryCard, Title, type StoryCardView} from './Screens'
 import {MapScreen, type MapGiver} from './MapScreen'
+import {cityBeat} from '@/lib/life/hood/city/beats'
 import {WatchCard} from '../watch/WatchCard'
 import {slateDate, watchForNight, watchWord, type WatchKey} from '@/lib/life/watch'
 import {knows, view} from '@/lib/life/hood/spoiler'
@@ -48,7 +49,7 @@ import {COLD_OPEN, feelAfterCards, feelEffect, feelFinish, feelHud, feelStart, f
 import {heartOf, recapOf} from '@/lib/life/hood/story/feel/voice'
 import {OPEN, openMeasure, openingShows, slateKey as slateKeyOf, slateMayFire} from '@/lib/life/hood/accept'
 import {clockAfter, clockForMission, clockLabel, dayPart, FIRST_CLOCK, wrapDay} from '@/lib/life/hood/daylight'
-import {soundScene} from '@/lib/life/hood/soundScene'
+import {cityAir, soundScene} from '@/lib/life/hood/soundScene'
 import {direct, moodOf, musicPlace, type MusicPlace} from '@/lib/life/hood/music'
 import {setSfxSink} from '@/lib/life/hood/sfx'
 import {townOfClub} from '@/lib/life/hood/bills'
@@ -1088,7 +1089,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
 
   /* the loop: fixed steps for the simulation, one picture per frame */
   useEffect(() => {
-    let raf = 0, last = performance.now(), acc = 0, tick = 0, ph = '', kickNow = false, capSig = '', drawn = '', fno = 0, stepGap = 0, stepIn = 0, surface = 'street'
+    let raf = 0, last = performance.now(), acc = 0, tick = 0, ph = '', kickNow = false, capSig = '', drawn = '', fno = 0, stepGap = 0, stepIn = 0, surface = 'street', cityCallIn = 25
     const redraw = () => { drawn = '' }
     window.addEventListener('resize', redraw)
     const pad = (): Input => {
@@ -1316,6 +1317,10 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       if (snd && fno % 20 === 0) {
         const g = level.goal, sc = soundScene({clock: clockRef.current, toGround: Math.hypot(sim.x - g.x, sim.z - g.z), matchday: playRef.current.state.day === 6, speed: sim.speed, sprinting: sim.sprinting, covered: isFull(scr) || isCrane(scr), talking: scr === 'dialogue'})
         snd.loop('street', sc.street.name, sc.street.level); snd.loop('ground', sc.ground?.name ?? null, sc.ground?.level ?? 0)
+        // the city's own air under the street (the sea, the river) and, now and then, a call across it (a horn, a tram, bells)
+        const air = cityAir({club: club.id, year: playRef.current.state.age ? (club.born ?? 1978) + playRef.current.state.age : null, clock: clockRef.current, covered: isFull(scr) || isCrane(scr) || scr === 'dialogue'})
+        snd.city(air.bed, air.level)
+        if (air.every && air.calls.length) { cityCallIn -= 20 / 60; if (cityCallIn <= 0) { cityCallIn = air.every * (0.7 + Math.random() * 0.8); snd.cityCall(air.calls[Math.floor(Math.random() * air.calls.length)]!) } }
         stepGap = sc.stepEvery
         // the score (music.ts): by place, town, hour and mission; under talk, gone under a film, below the crowd
         const h = level.hood, ps = playRef.current.state, open = playRef.current.plan ? ps.open : null
@@ -1473,6 +1478,10 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   // the HUD names what is in front of him: the step of the open mission, or the PERSON who has something for him.
   // Never the next mission's title: he reaches it by walking up and talking (streetTalk.ts), not off a list.
   const focus = play.plan ? null : focusOf(play)
+  // the city place the story points at now (lib/life/hood/city/beats.ts): the map marks it, the horizon lights it
+  const cityPoint = (() => { const m = focusOf(play); return cityBeat(club.id, m?.id ?? null, m?.place ?? null) })()
+  const cityMark = cityPoint?.landmark ?? null
+  useEffect(() => { stageRef.current?.cityFocus?.(cityMark); if (probe && ready) (window as unknown as {__hoodCity?: unknown}).__hoodCity = () => ({horizon: stageRef.current?.cityHorizon?.() ?? null, beat: cityMark}) }, [cityMark, ready, probe])
   const tracked = tracksGiver({done: play.state.done.length, looking, giver: focus?.giver ?? null})
   const book = notebookOf({today: play.state.day === MATCHDAY, offers: play.plan ? [] : nextMissions(play.state), open: play.plan && job ? {title: w(job.titleKey), step: objIx >= 0 ? w(run.level.steps[objIx]?.key ?? job.titleKey) : w(job.titleKey)} : null, flags: play.state.flags, places: level.hood!.places.map(q => q.id)})
   // the album: a page to a season of his life, the page of the season he is living on the glass (album.ts)
@@ -1637,7 +1646,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       {screen === 'pause' && <Pause thought={thoughtText(play)} onCupboard={() => go({t: 'open', to: 'cupboard'})} w={w} mark={mark} crest={club.things?.crest ?? null} club={club.skin.name} name={shell.name} onResume={() => go({t: 'resume'})} onMap={() => { setMapKey(k => k + 1); go({t: 'open', to: 'map'}) }} onBag={() => go({t: 'open', to: 'bag'})} onSettings={() => go({t: 'open', to: 'settings'})} onHelp={() => go({t: 'open', to: 'help'})} onQuit={() => { persist(true); setSavedName(shell.name); go({t: 'quit'}) }} cloud={cloud} onCloud={() => setCloudOpen(true)} />}
       {screen === 'settings' && <Settings w={w} s={settings} quality={qualityEff} onChange={changeSettings} onBack={() => go({t: 'back'})}><HudSettings w={w} p={hudPrefs} onChange={changeHud} /></Settings>}
       {screen === 'help' && <Help w={w} onBack={() => go({t: 'back'})} />}
-      {screen === 'map' && <MapScreen year={streetYear} keeps={play.state.keeps} target={hudTarget(run, waypoint, tracked ? focus!.giver : null)} objective={objective} clock={clockLabel(clockRef.current)} w={w} run={run} waypoint={waypoint} wayLabel={wayName} accent={accent} mapKey={mapKey} reduced={reducedEff} givers={giverMarks} aerial={aerial} onWaypoint={id => { setWaypoint(id); waypointRef.current = id; persist() }} onClose={() => go({t: 'back'})} onTab={() => go({t: 'open', to: 'bag'})} />}
+      {screen === 'map' && <MapScreen club={club.id} beat={cityPoint} year={streetYear} keeps={play.state.keeps} target={hudTarget(run, waypoint, tracked ? focus!.giver : null)} objective={objective} clock={clockLabel(clockRef.current)} w={w} run={run} waypoint={waypoint} wayLabel={wayName} accent={accent} mapKey={mapKey} reduced={reducedEff} givers={giverMarks} aerial={aerial} onWaypoint={id => { setWaypoint(id); waypointRef.current = id; persist() }} onClose={() => go({t: 'back'})} onTab={() => go({t: 'open', to: 'bag'})} />}
       <div ref={aimEl} className={css.lgAim} hidden role="img" aria-label={w(pgView?.skill === 'tune' ? 'hood.tune.label' : pgView?.skill === 'count' ? 'hood.display.label' : chanting ? 'hood.chant.label' : lifting ? 'hood.display.label' : shooting ? 'hood.frame.label' : tuning ? 'hood.tune.label' : 'hood.aim.label')} style={{'--zone': String(AIM.zone)} as React.CSSProperties}><span /><i /></div>
       {pgView && screen === 'playing' && (pgView.skill === 'eye' && pgView.eye
         ? <ShirtEyeCard w={w} eye={{...pgView.eye, kit: {...pgView.eye.kit, src: kitCard(club.things, pgView.eye.kit.year) ?? pgView.eye.kit.src}, options: pgView.eye.options.map(o => ({...o, src: kitCard(club.things, o.year) ?? o.src}))}} label={seasonLabel} onPick={right => { const g = pgRef.current; if (g?.skill === 'eye' && g.eye) pgApply.current(glassPick(g, right ? g.eye.right : (g.eye.right + 1) % g.eye.options.length)) }} />

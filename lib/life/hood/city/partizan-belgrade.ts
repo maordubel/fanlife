@@ -21,7 +21,7 @@ export const PARTIZAN_BELGRADE: CityProfile = {
   landmarks: [
     {id: 'kalemegdan', glyph: 'fortress', at: [44.8230, 20.4500], height: 60, horizon: true, lit: true, looks: [{state: 'standing'}], confidence: 3, sources: [wiki('Belgrade_Fortress')]},
     {id: 'avala-tower', glyph: 'tvtower', at: [44.6955, 20.5155], height: 205, horizon: true, lit: true,
-      looks: [{to: 1964, state: 'gone'}, {from: 1965, to: 1998, state: 'standing'}, {from: 1999, to: 2005, state: 'gone'}, {from: 2006, to: 2009, state: 'rising'}, {from: 2010, state: 'standing'}], confidence: 3, sources: [wiki('Avala_Tower')]},
+      looks: [{to: 1964, state: 'gone'}, {from: 1965, to: 1998, state: 'standing'}, {from: 1999, to: 2005, state: 'ruin'}, {from: 2006, to: 2009, state: 'rising'}, {from: 2010, state: 'standing'}], confidence: 3, sources: [wiki('Avala_Tower')]},
     {id: 'st-sava', glyph: 'dome', at: [44.7981, 20.4686], height: 79, horizon: true, lit: true, looks: [{to: 2003, state: 'rising'}, {from: 2004, state: 'standing'}], confidence: 3, sources: [wiki('Church_of_Saint_Sava')]},
     {id: 'avala-hill', glyph: 'mountain', at: [44.6900, 20.5150], height: 511, horizon: true, looks: [{state: 'standing'}], confidence: 3, sources: [wiki('Avala')]},
   ],

@@ -39,7 +39,7 @@ function exit(b: Box, p: V, d: V): number {
   return Math.max(0, Math.min(tx, tz))
 }
 /** a real distance squeezed onto the page: past the district's edge, near things near, far things at the page's rim */
-export const squeeze = (km: number) => 14 + 175 * (1 - Math.exp(-km / 2))
+export const squeeze = (km: number) => 20 + 290 * (1 - Math.exp(-km / 2.5))
 
 export function cityFrame(club: string | null | undefined, year: number, district: Box, anchor: V): CityFrame | null {
   const p = cityOf(club); return p ? frameOf(p, year, district, anchor) : null
@@ -70,14 +70,14 @@ export function frameOf(p: CityProfile, year: number, district: Box, anchor: V):
   const parks = p.features.filter(f => f.kind === 'park').map(f => { const q = at(f.at); return {id: f.id, x: q.x, z: q.z, r: Math.max(8, Math.min(26, (f.size ?? 0.5) * 22))} })
   const landmarks: FrameLandmark[] = p.landmarks.flatMap(l => {
     const state = landmarkState(l, year); if (state === 'gone') return []
-    const q = at(l.at)
+    const q = at(l.at); if (q.km < 0.25) return []
     let v: V = q
     if (sea && WATER_GLYPHS.includes(l.glyph)) v = toShore(q, 14)
     else if (sea && SHORE_GLYPHS.includes(l.glyph)) v = toShore(q, -3)
     else if (sea && along(q) > sea.d - 10) v = toShore(q, -12)
     if (l.glyph === 'archBridge') v = onRiver(q) ?? v
     else if (!sea && (WATER_GLYPHS.includes(l.glyph) || l.glyph === 'cranes' || l.glyph === 'hammerhead')) { const r = onRiver(q); if (r) v = {x: r.x + (q.x - r.x) * 0.15, z: r.z + (q.z - r.z) * 0.15} }
-    const s = l.glyph === 'mountain' ? 0.75 : l.glyph === 'acropolis' || l.glyph === 'walledTown' ? 0.7 : 0.55
+    const s = l.glyph === 'mountain' ? 1.3 : l.glyph === 'acropolis' || l.glyph === 'walledTown' ? 1.25 : l.glyph === 'archBridge' ? 1.2 : 1
     return [{id: l.id, glyph: l.glyph, state, x: v.x, z: v.z, rel: q.rel, km: q.km, height: l.height, lit: !!l.lit, horizon: l.horizon, s}]
   })
   // the labels: the ground's district by the ground, home's at the foot of the street, the water and the features by their own
@@ -102,7 +102,7 @@ export function frameOf(p: CityProfile, year: number, district: Box, anchor: V):
 /** what stands on the street's horizon: each landmark's real bearing from the ground (street-relative) and its distance */
 export function horizonOf(p: CityProfile, year: number): {landmarks: {id: string; glyph: Glyph; state: LandmarkState; rel: number; km: number; height: number; lit: boolean}[]; sea: {rel: number; km: number} | null} {
   const g = groundAt(p, year), appr = approach(p, year)
-  const landmarks = p.landmarks.filter(l => l.horizon).flatMap(l => { const state = landmarkState(l, year); if (state === 'gone') return []; const q = bearingKm(g.at, l.at); return [{id: l.id, glyph: l.glyph, state, rel: relBearing(q.bearing, appr), km: q.km, height: l.height, lit: !!l.lit}] })
+  const landmarks = p.landmarks.filter(l => l.horizon).flatMap(l => { const state = landmarkState(l, year); if (state === 'gone') return []; const q = bearingKm(g.at, l.at); if (q.km < 0.25) return []; return [{id: l.id, glyph: l.glyph, state, rel: relBearing(q.bearing, appr), km: q.km, height: l.height, lit: !!l.lit}] })
   const s = p.water.find(w => w.kind === 'sea')
   return {landmarks, sea: s && s.kind === 'sea' ? {rel: relBearing(s.toward, appr), km: s.shore} : null}
 }

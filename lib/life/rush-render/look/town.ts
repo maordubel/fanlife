@@ -24,6 +24,7 @@ import {decadeOf, ERA_DRESS, type Decade} from '../era'
 import {CLUB_TOWN} from '@/lib/life/flowArtSpec'
 import {townExtras, townRow, type ExtraKind, type TownRow} from './townTable'
 import {streetKit} from '@/lib/life/hood/era'
+import {cityOf} from '@/lib/life/hood/city'
 
 export type TownId = 'ath' | 'tlv' | 'other'
 export type Front = {s: number; zc: number; W: number; H: number; floors: number; lift?: number}
@@ -421,7 +422,9 @@ export function dressTown(x: TownCtx): Town {
   }
 
   /* ───────────── what lies at the end of the side streets ───────────── */
-  if (x.clubId === 'olympiacos') {
+  // a club with a real city has its port, its sea and its cranes at their real bearings on the horizon (look/horizon.ts)
+  const realCity = !!cityOf(x.clubId)
+  if (x.clubId === 'olympiacos' && !realCity) {
     // the port: container cranes over the roofs at the end of the side streets, a red light on each jib
     const crane = painted([[fb(0.8, 26, 0.8, -6, 13, -5), '#3a3e46'], [fb(0.8, 26, 0.8, 6, 13, -5), '#3a3e46'], [fb(0.8, 26, 0.8, -6, 13, 5), '#3a3e46'], [fb(0.8, 26, 0.8, 6, 13, 5), '#3a3e46'], [fb(13, 1.4, 11, 0, 26, 0), '#454a54'], [fb(1.6, 1.4, 52, 0, 30, 10), '#3e434c'], [fb(0.4, 12, 0.4, 0, 36, -4), '#3a3e46'], [fb(3, 3, 4, 0, 28.5, -2), '#50555e']])
     const cm = inst(crane, vc({roughness: 0.9}), 6); const red: number[] = []
@@ -431,7 +434,7 @@ export function dressTown(x: TownCtx): Town {
     const rg = keep(new THREE.BufferGeometry()); rg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(red), 3))
     root.add(new THREE.Points(rg, keep(new THREE.PointsMaterial({map: glowTex, size: 4, color: C('#ff5a3a').multiplyScalar(1.4), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending}))))
   }
-  if (row.end) {
+  if (row.end && !realCity) {
     // the sea's last light at the west end of every side street
     const sea = keep(canvasTex(16, 128, g => { const gr = g.createLinearGradient(0, 0, 0, 128); gr.addColorStop(0, 'rgba(255,190,150,0)'); gr.addColorStop(0.55, 'rgba(255,186,140,.85)'); gr.addColorStop(0.62, 'rgba(150,170,200,.9)'); gr.addColorStop(0.66, 'rgba(255,220,190,1)'); gr.addColorStop(0.7, 'rgba(60,80,110,.95)'); gr.addColorStop(1, 'rgba(30,44,66,.9)'); g.fillStyle = gr; g.fillRect(0, 0, 16, 128) }))
     for (const c of level.crossings) { const m = new THREE.Mesh(keep(new THREE.PlaneGeometry(26, 40)), keep(new THREE.MeshBasicMaterial({map: sea, transparent: true, depthWrite: false, fog: false, toneMapped: false}))); m.rotation.y = Math.PI / 2; m.position.set(-150, 8, c); m.renderOrder = -2; root.add(m) }

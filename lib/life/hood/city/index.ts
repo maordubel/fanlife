@@ -39,11 +39,10 @@ export function groundAt(p: CityProfile, year: number | null | undefined): Groun
   const y = year ?? CITY_TODAY
   return p.grounds.find(g => inYears(g, y)) ?? (y < (p.grounds[0]!.from ?? -Infinity) ? p.grounds[0]! : p.grounds[p.grounds.length - 1]!)
 }
-/** how a landmark looks in a year; one that stood and is gone for a while is what was left of it (`ruin`) */
+/** how a landmark looks in a year (`ruin`: what was left of it, the Old Bridge's two towers after November 1993) */
 export function landmarkState(l: CityLandmark, year: number | null | undefined): LandmarkState {
-  const y = year ?? CITY_TODAY, i = l.looks.findIndex(k => inYears(k, y)), s = i < 0 ? 'gone' : l.looks[i]!.state
-  if (s === 'gone' && l.looks.some((k, j) => (i < 0 ? (k.to ?? Infinity) < y : j < i) && k.state !== 'gone')) return 'ruin'
-  return s
+  const y = year ?? CITY_TODAY
+  return l.looks.find(k => inYears(k, y))?.state ?? 'gone'
 }
 
 const R_EARTH = 6371
