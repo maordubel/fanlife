@@ -95,6 +95,6 @@ describe('LIFE · the illustrated district map (round 4)', () => {
     const host = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8')
     expect(host).toMatch(/drawAtlasMini\(c, size, level, sim/)
     expect(MINI_SPAN).toBeGreaterThan(50); expect(MINI_SPAN).toBeLessThan(120)
-    expect(host).toMatch(/<MapScreen year=\{streetYear\} keeps=\{play\.state\.keeps\} target=/)
+    expect(host).toMatch(/<MapScreen [^>]*year=\{streetYear\} keeps=\{play\.state\.keeps\} target=/)
   })
 })

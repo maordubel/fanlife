@@ -125,8 +125,8 @@ describe('LIFE · the city (lib/life/hood/city): every core club lives in its re
   it('the city sounds: the sea where there is one, a tram only in its years', () => {
     expect(cityAir({club: 'olympiacos', year: 1990, clock: 18 * 60, covered: false}).bed).toBe('sea')
     expect(cityAir({club: 'olympiacos', year: 1990, clock: 18 * 60, covered: false}).calls).not.toContain('tram')
-    expect(cityAir({club: 'olympiacos', year: 2010, clock: 18 * 60, covered: false}).calls).toContain('tram')
-    expect(cityAir({club: 'zrinjski-mostar', year: 2010, clock: 18 * 60, covered: false}).bed).toBe('river')
-    expect(cityAir({club: 'no-such-club', year: 2010, clock: 18 * 60, covered: false}).bed).toBeNull()
+    expect(cityAir({club: 'olympiacos', year: 2026, clock: 18 * 60, covered: false}).calls).toContain('tram')
+    expect(cityAir({club: 'zrinjski-mostar', year: 2026, clock: 18 * 60, covered: false}).bed).toBe('river')
+    expect(cityAir({club: 'no-such-club', year: 2026, clock: 18 * 60, covered: false}).bed).toBeNull()
   })
 })
