@@ -449,7 +449,9 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       const lived = st.done.flatMap(id => { const n = nights[id], v8 = n ? view(n, 'result') : null; return v8?.result ? [{date: v8.date, result: v8.result}] : [] })
       const line = streetLine({who: who as StreetWho, things: club.things, year: yearOf(club.born, st.age), have: cardsRef.current, lived, turn, dad: dadName})
       // the kiosk is also a counter: the slip (three sourced questions for pocket money) and the rail (the cupboard)
-      const counter = who === 'kiosk' && hasThing(st, 'shirt')
+      // (but not while he has a chapter for him: then the talk is the chapter's, the counter waits for the next visit — playtest r5:
+      // the offer sat behind "Just talk" and a player who took the slip went round the counter for ten minutes)
+      const counter = who === 'kiosk' && hasThing(st, 'shirt') && !nextMissions(st).some(o => o.mission.giver === 'kiosk')
       // the morning after: Dad does not talk about Saturday's player, he talks about last night, as the archive records it
       const ma = who === 'dad' ? morningAfter({age: st.age, done: st.done, nights, flags: st.flags}) : null
       const after = ma ? hoodWord('hood.home.after', {night: view(ma.night, 'result').kicker}) : null
