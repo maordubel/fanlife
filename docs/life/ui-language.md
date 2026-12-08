@@ -1,5 +1,9 @@
 # LIFE — the UI language (6.12.2026)
 
+> **Round 4 (7.12.2026) replaces §1 (mood), §3 (layout) and the cards:** the floodlit programme, one reading cluster on
+> top, one thumb arc below, and the card system. See `ui-critique-r4.md` and rule `life-ui-placement-r4`. §4 (the glass
+> at 4.5:1) and §5 (action states) stand.
+
 The owner's brief (6.12.2026): buttons, menus and indicators designed beautifully in the mood of our brand; a clean HUD
 with the centre empty; every interaction alive; states told without words; smooth flow; a personal HUD for each player.
 

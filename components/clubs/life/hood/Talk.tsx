@@ -5,6 +5,7 @@ import {OPEN} from '@/lib/life/hood/accept'
 import type {TalkNode} from '@/lib/life/hood/talk'
 import {Icon} from './Icons'
 import css from './hood.module.css'
+import {useHoldLane} from './card/bus'
 
 type W = (k: string, extra?: Record<string, string>) => string
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F']
@@ -22,6 +23,7 @@ function useTyped(text: string, instant: boolean): {shown: string; done: boolean
 }
 
 export function Talk({portrait, face, node, name, w, reduced, onGo, onChoose, onLeave, onTyping}: {portrait: string; /** a painted face for a generic person (THE WORKER's universal portraits) */ face?: string | null; node: TalkNode; name: string; w: W; reduced: boolean; onGo: () => void; onChoose: (i: number) => void; onLeave: () => void; /** the words are being typed (the speaker's lips move in the picture) */ onTyping?: (typing: boolean) => void}) {
+  useHoldLane()
   const line = w(node.line)
   const {shown, done, finish} = useTyped(line, reduced)
   const typing = useRef(onTyping); typing.current = onTyping
