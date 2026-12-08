@@ -11,7 +11,9 @@
  */
 import {isMonday, nightEffects} from './heist'
 import {LIFE_MISSIONS, LIFE_SPINE, routeOf, standingFor} from './stages'
+import {CORE, expired, heldBy, isCore, isLocal} from './order'
 import {MATCHDAY, STAGES, type Approach, type Cond, type Effect, type Mission, type Offer, type StageId, type StoryEvent, type StoryState} from './types'
+export type {StoryEvent, StoryState}
 
 /** the whole written life, six to forty-eight (`stages.ts`): chapters, small jobs and the standing work of every stage */
 export const MISSIONS: readonly Mission[] = LIFE_MISSIONS
@@ -28,7 +30,7 @@ export function newLife(): StoryState {
 
 export function holds(state: StoryState, c: Cond | undefined): boolean {
   if (!c) return true
-  return (c.has ?? []).every(f => !!state.flags[f]) && (c.not ?? []).every(f => !state.flags[f]) && state.money >= (c.money ?? 0)
+  return (c.has ?? []).every(f => !!state.flags[f]) && (c.not ?? []).every(f => !state.flags[f]) && state.money >= (c.money ?? 0) && (!c.any?.length || c.any.some(f => !!state.flags[f]))
 }
 
 /** how many slots of the spine are behind him */
@@ -53,6 +55,19 @@ export function ahead(state: StoryState): Mission[] {
   return slot ? slot.map(id => BY_ID.get(id)!) : []
 }
 
+/** the age the life moves on to: the youngest of the next main chapter and the next shared chapter not yet lived (null: nothing ahead) */
+export function nextAge(state: StoryState): number | null {
+  const ages = [ahead(state)[0]?.age, CORE.map(id => BY_ID.get(id)).find(m => m && !state.done.includes(m.id))?.age].filter((a): a is number => typeof a === 'number')
+  return ages.length ? Math.min(...ages) : null
+}
+
+/** the chapter the life is walking toward now: a shared chapter of this age that is in front of him, else the next main one */
+export function nextChapter(state: StoryState): Mission | null {
+  const core = CORE.map(id => BY_ID.get(id)).find(m => m && !state.done.includes(m.id))
+  const main = ahead(state)[0] ?? null
+  return core && core.age <= state.age && core.age <= (main?.age ?? Infinity) && holds(state, core.needs) ? core : main
+}
+
 /** days until the chapter ahead can be played (0: today) */
 export function waits(state: StoryState): number {
   const next = ahead(state)
@@ -68,8 +83,13 @@ export function waits(state: StoryState): number {
  */
 export function nextMissions(state: StoryState): Offer[] {
   if (state.open) { const m = BY_ID.get(state.open.id); if (m) return [offer(state, m, 'open')] }
-  const main = waits(state) === 0 ? ahead(state).map(m => offer(state, m, 'main')) : []
-  const sides = MISSIONS.filter(m => m.kind === 'side' && !state.done.includes(m.id) && m.age <= state.age && holds(state, m.needs)).map(m => offer(state, m, 'side'))
+  // (order.ts) the next main chapter waits while a shared chapter of a younger age is in front of him; a small chapter of a stage behind him has closed
+  const open = (m: Mission) => m.kind === 'side' && !state.done.includes(m.id) && m.age <= state.age && holds(state, m.needs) && !expired(state, m)
+  const held = heldBy(state, ahead(state)[0] ?? null, id => { const m = BY_ID.get(id); return !!m && open(m) })
+  const main = waits(state) === 0 && !held ? ahead(state).map(m => offer(state, m, 'main')) : []
+  const open0 = MISSIONS.filter(open), core = open0.some(m => isCore(m.id))
+  // one chapter at a time: the club's own chapter waits while a shared one is in front of him
+  const sides = open0.filter(m => !(core && isLocal(m.id))).map(m => offer(state, m, 'side'))
   // the week's work of the stage he is living (a boy's papers round, a young man's shift)
   // (the one done least often first, so the week is never the same chore twice in a row)
   const standing = main.length ? [] : rotate(standingFor(state.age), state).map(m => offer(state, m, 'standing'))
@@ -169,11 +189,12 @@ export function resolve(state: StoryState, choice?: string): {state: StoryState;
   if (m.kind === 'standing') s = {...s, times: {...s.times, [m.id]: (s.times[m.id] ?? 0) + 1}}
   else { s = {...s, done: [...s.done, m.id]}; s.flags[doneFlag(m.id)] = true }
   events.push({k: 'aftermath', mission: m.id, key: `story.m.${m.id}.aftermath`})
-  if (m.kind === 'main') {
-    if (m.template) events.push({k: 'watch', mission: m.id, template: m.template})
-    const next = ahead(s)[0]
-    if (next && next.age > s.age) { events.push({k: 'bridge', from: s.age, to: next.age}); s = {...s, age: next.age} }
-    if (!next || stageOf(next.age) !== m.stage) events.push({k: 'stage-end', stage: m.stage})
+  if (m.kind === 'main' || isCore(m.id)) {
+    if (m.kind === 'main' && m.template) events.push({k: 'watch', mission: m.id, template: m.template})
+    // the life moves on to the age of what comes next: the next main chapter, or a shared chapter written for a younger age (order.ts)
+    const next = ahead(s)[0], to = nextAge(s)
+    if (to !== null && to > s.age) { events.push({k: 'bridge', from: s.age, to}); s = {...s, age: to} }
+    if (m.kind === 'main' && (!next || stageOf(next.age) !== m.stage)) events.push({k: 'stage-end', stage: m.stage})
   }
   // the week of a big night is lived at the kitchen table's pace: a prep does not move the day on
   return {state: m.prep ? s : tomorrow(s, events), events}

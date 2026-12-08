@@ -1,0 +1,22 @@
+/* LIFE · the hood — the entry's pieces (EntryCard.tsx): the lines on the card system's paper, the one hint, the life so far. Tokens only, logical properties only. */
+/* the who card's lines on the card system's paper */
+.lines { display: grid; gap: 6px; font-family: var(--lg-body); font-size: 1rem; line-height: 1.35; list-style: none; padding: 0; margin: 0; }
+.lines li[data-first] { font-family: var(--lg-head); letter-spacing: .12em; text-transform: uppercase; font-size: .8rem; padding-block: 6px; border-block: 1px dashed color-mix(in srgb, currentColor 35%, transparent); }
+.thought { margin-block-start: 10px; font-style: italic; }
+.crest { float: inline-end; inline-size: 44px; block-size: 44px; object-fit: contain; margin-inline-start: 12px; }
+
+.hint { position: absolute; z-index: 45; inset-inline: 0; margin-inline: auto; inset-block-end: calc(170px + var(--lg-safe-b, 0px)); inline-size: max-content; max-inline-size: calc(100% - 32px); padding: 12px 18px; border-radius: 999px; background: var(--lg-cream); color: var(--lg-navy); font-family: var(--lg-head); font-size: 1rem; letter-spacing: .06em; text-transform: uppercase; text-align: center; box-shadow: 0 8px 24px color-mix(in srgb, var(--lg-navy) 50%, transparent); animation: pop .35s var(--lg-ease) both; pointer-events: none; }
+.hint::after { content: ''; position: absolute; inset-block-end: -7px; inset-inline-start: 50%; inline-size: 14px; block-size: 14px; background: var(--lg-cream); transform: translateX(-50%) rotate(45deg); border-radius: 2px; }
+@keyframes pop { from { transform: translateY(12px) scale(.94); opacity: 0 } to { transform: none; opacity: 1 } }
+@media (min-width: 900px) { .hint { inset-block-end: 120px; } }
+@media (prefers-reduced-motion: reduce) { .hint { animation: none; } }
+
+.life { display: grid; gap: 10px; }
+.kicker { font-family: var(--lg-head); font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; opacity: .7; }
+.none { opacity: .7; }
+.stubs { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; list-style: none; padding: 0; margin: 0; }
+.stubs li { position: relative; display: grid; gap: 4px; padding: 10px 12px 12px; border-radius: 6px; background: var(--lg-cream); color: var(--lg-navy); rotate: var(--tilt, 0deg); border-inline-start: 6px solid var(--lg-accent); }
+.stubs li[data-ground] { border-inline-start-style: dashed; }
+.stubs b { font-family: var(--lg-head); font-size: .9rem; line-height: 1.1; text-transform: uppercase; }
+.stubs span { font-family: var(--lg-head); font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; opacity: .7; }
+.stubs small { font-size: .8rem; line-height: 1.25; }

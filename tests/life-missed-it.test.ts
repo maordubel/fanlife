@@ -76,7 +76,7 @@ describe('the card and the choice', () => {
 describe('the snapshot round-trip', () => {
   const save = (state: ReturnType<typeof newLife>, x: number): HoodSave => ({v: 1, name: 'Rafi', job: 'idle', step: 0, got: [false, true], x, z: -4, t: 12, waypoint: null, wear: true, story: {state, plan: null, choice: null}, clock: 1020})
   it('a reload mid-decision resumes the same promise and the same keep', () => {
-    const before = {...newLife(), money: 5, keeps: ['scarf'], done: ['first-noise'], flags: {'story:done:first-noise': true, 'feel:promise': 'mate'}, bonds: {dad: 3}}
+    const before = {...newLife(), money: 5, keeps: ['scarf'], done: ['open-radio', 'open-wall', 'first-noise'], flags: {'story:done:open-radio': true, 'story:done:open-wall': true, 'story:done:first-noise': true, 'feel:promise': 'mate'}, bonds: {dad: 3}}
     const pre = save(before, 1.5)
     const opened = accept(before, 'six-short', 'crates')
     const live: HoodSave = {...save(opened, 9), job: 'active', story: {state: opened, plan: 'six-short/crates', choice: null}, miss: {mission: 'six-short', at: pre}}
@@ -93,7 +93,7 @@ describe('the snapshot round-trip', () => {
     expect(again.miss).toBeUndefined()
   })
   it('no second ticket or keep after trying again', () => {
-    const before = {...newLife(), keeps: ['scarf'], done: ['first-noise'], flags: {'story:done:first-noise': true}}
+    const before = {...newLife(), keeps: ['scarf'], done: ['open-radio', 'open-wall', 'first-noise'], flags: {'story:done:open-radio': true, 'story:done:open-wall': true, 'story:done:first-noise': true}}
     const first = resolve(accept(before, 'six-short', 'crates')).state
     expect(first.keeps.filter(k => k === 'shirt')).toHaveLength(1)
     // he tried again from the snapshot: the state is the one before, and the same mission lands once

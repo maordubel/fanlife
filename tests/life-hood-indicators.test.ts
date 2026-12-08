@@ -6,7 +6,8 @@ import {HOOD_WORDS} from '@/lib/life/hood/words'
 
 describe('indicators', () => {
   it('a chapter lived says what it changed: trust, the Box, the pocket', () => {
-    const before = newLife(), after = resolve(accept(before, 'first-noise', 'kiosk-first'), 'run').state
+    // past the first morning (order.ts: the radio and the wall come before the first match)
+    const before = {...newLife(), done: ['open-radio', 'open-wall'], flags: {'story:done:open-radio': true, 'story:done:open-wall': true}}, after = resolve(accept(before, 'first-noise', 'kiosk-first'), 'run').state
     const list = indicatorsFor(before, after, 'first-noise')
     expect(list.some(i => i.kind === 'trust' && i.vars.who === 'dad' && i.tone === 'up')).toBe(true)
     expect(list.some(i => i.kind === 'keep' && i.vars.thing === 'story.keep.scarf')).toBe(true)

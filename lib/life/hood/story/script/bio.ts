@@ -52,6 +52,13 @@ const BEATS: Readonly<Record<BioId, {ways: [string, ReturnType<typeof go>[]][]; 
   family: {ways: [['the-step', [talk('dad', sw('family', 'step')), go('ground')]], ['the-table', [go('home'), talk('dad', sw('family', 'table'))]]], turn: ['with-him', 'with-mum']},
 }
 
+/** each beat's real act, opened by its step line (`index.ts → actAfterSay`) */
+export const BIO_ACTS: Readonly<Record<string, import('./types').ActId>> = {
+  [sw('yard', 'trials')]: 'penalty-wall', [sw('kiosk', 'ledger')]: 'spot-the-shirt', [sw('kiosk', 'tin')]: 'spot-the-shirt', [sw('crew', 'follow')]: 'find-my-people',
+  [sw('maker', 'drum')]: 'banner-crew', [sw('hall', 'chairs')]: 'drawer-pull', [sw('music', 'soundcheck')]: 'terrace-echo', [sw('away', 'manifest')]: 'last-bus',
+  [sw('family', 'step')]: 'radio-dial', [sw('family', 'table')]: 'radio-dial',
+}
+
 /** the eight beats as small jobs: open only on a life that leans that way, once */
 export const BIO_MISSIONS: readonly Mission[] = BIOS.map(b => {
   const beat = BEATS[b.id], id = bioMissionId(b.id)

@@ -29,8 +29,8 @@ export type ActionView = {id: ActionId; state: ActionState; /** the ring: how mu
 
 /** the desktop keys, as the host's keyboard reads them (HoodHost: E, Shift, V, M, B) */
 export const HOTKEYS: Readonly<Record<ActionId, string>> = {talk: 'E', sprint: '⇧', cam: 'V', map: 'M', bag: 'B'}
-/** the phone shows three of them under the thumb; the desk shows all five on one bar */
-export const PHONE_ACTIONS: readonly ActionId[] = ['cam', 'talk', 'sprint']
+/** the phone shows four under the right thumb (round 4: the bag moved down from the top, in reach); the desk shows all five on one bar */
+export const PHONE_ACTIONS: readonly ActionId[] = ['bag', 'cam', 'talk', 'sprint']
 export const DESK_ACTIONS: readonly ActionId[] = ['talk', 'sprint', 'cam', 'map', 'bag']
 
 /** the sim refuses a sprint at this breath or under (lib/life/rush/sim.ts: `s.stamina > 0.05`) */

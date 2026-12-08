@@ -1,0 +1,141 @@
+'use client'
+/**
+ * LIFE · the game — THE ACT IN THE STREET (`lib/life/hood/acts3d`): the physical acts played with his own body where he
+ * stands, framed by the ACT SHELL every act shares (`acts/ActShell.tsx`: intro, 3 · 2 · 1 · GO, the HUD, the stars).
+ * The shell's playfield here is the street itself: the glass over it is see-through, and this component feeds his finger
+ * to the act (projected through the act's lens onto the wall, the paving, the goal mouth), steps the act, and hands the
+ * frame to the stage (`frameRef` → View.arena), which glides the camera to the act's framing, poses him and draws the
+ * props. Under the intro the act plays itself (its tap way), so a stranger sees what happens before he plays. When it
+ * is over the frame goes null and the street's own camera takes him back, with nothing loaded.
+ *
+ * Over it runs the acts' JUICE (`acts/juice.ts`): the hit-stop holds the act still for a heartbeat, the lens shakes a
+ * little on a slip (never under reduced motion), chalk, sparks and dust fly in the street, a sound and a buzz.
+ */
+import {useCallback, useEffect, useRef, useState, type CSSProperties} from 'react'
+import {def3d, frameOf, lensOf, newAct3d, type Act3dState, type Anchor, type ArenaFrame, type L3} from '@/lib/life/hood/acts3d'
+import {carryTilt, type CarryS} from '@/lib/life/hood/acts3d/carry'
+import {KICK3, type KickS} from '@/lib/life/hood/acts3d/kick'
+import {RUN, type RunS} from '@/lib/life/hood/acts3d/run'
+import {callOff, type RopeS} from '@/lib/life/hood/acts3d/rope'
+import {glassOf, touchOn} from '@/lib/life/hood/acts3d/project'
+import {hud3d, stat3d, story3d, streak3d} from '@/lib/life/hood/acts3d/shell3d'
+import {actSound, actStamp} from '@/lib/life/hood/acts/cue'
+import {juiceCues, juiceStep, juiceTouch, newJuice, type Juice} from '@/lib/life/hood/acts/juice'
+import {DEMO, introGoalKey} from '@/lib/life/hood/acts/shell'
+import type {ActCue, ActResult} from '@/lib/life/hood/acts/acts'
+import type {ActId} from '@/lib/life/hood/story/script/types'
+import {ActShell, useActFlow} from '../acts/ActShell'
+import css from './acts3d.module.css'
+
+type W = (k: string, extra?: Record<string, string>) => string
+/** seconds he takes to walk to his mark while the lens glides to the act's framing */
+export const ENTRY_S = 1.4
+/** how many more goes an act offers after a result short of three stars */
+export const WORLD_AGAIN = 2
+/** how often the intro's demo presses the tap way (the act plays itself under the title) */
+const DEMO_TAP: Record<Act3dState['kind'], number> = {kick: 1.5, carry: 0.7, run: 0.5, rope: 0.9, chant: 0.4, spray: 1}
+
+export function ActWorld({w, act, seed, mode, v, level = 0, reduced = false, anchor, from, frameRef, onDone}: {
+  w: W; act: ActId; seed: number; mode?: string; v?: string; level?: number; reduced?: boolean
+  /** where the act is played (`anchorFor`), and where he stood when it opened (he walks from there to his mark) */
+  anchor: Anchor; from: L3
+  /** the stage reads the act's frame from here every picture (null: the street's own camera) */
+  frameRef: {current: ArenaFrame | null}
+  onDone: (r: ActResult, end: {x: number; z: number} | null) => void
+}) {
+  const wrap = useRef<HTMLDivElement>(null)
+  const make = useCallback((sd: number) => newAct3d(act, {seed: sd, level, mode, v}), [act, level, mode, v])
+  const st = useRef<Act3dState>(make(seed)), demo = useRef<Act3dState>(make(DEMO.seed)), demoT = useRef(0), demoEnd = useRef(0)
+  const juice = useRef<Juice>(newJuice()), still = useRef(reduced), life = useRef(0), stamped = useRef(false)
+  const view = useRef({aspect: 0.5, center: {x: 0.5, y: 0.5}})
+  const [, setTick] = useState(0), [goes, setGoes] = useState(0), [finger, setFinger] = useState<{x: number; y: number} | null>(null)
+  const flow = useActFlow({reduced})
+  const phase = useRef(flow.phase); phase.current = flow.phase
+  const finish = useRef(flow.finish); finish.current = flow.finish
+  const d = def3d(act)
+  const feel = (evs: ActCue[], src: 'touch' | 'step', at: {x: number; y: number} | null = null) => { if (evs.length) { actSound(evs); juiceCues(juice.current, evs, src, at) } }
+
+  useEffect(() => {
+    let raf = 0, prev = performance.now()
+    still.current = reduced || (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches)
+    const loop = (now: number) => {
+      const dt = Math.min(0.05, (now - prev) / 1000); prev = now
+      life.current += dt
+      // the part of the glass the street is seen through (the shell's stub covers the rest): the act is framed in its middle
+      const box = wrap.current, field = box?.querySelector('[data-life="act-field"]')
+      if (box) { const r = box.getBoundingClientRect(), f = field?.getBoundingClientRect(); if (r.height > 0) view.current = {aspect: r.width / r.height, center: f && f.height > 40 ? {x: (f.left + f.width / 2 - r.left) / r.width, y: (f.top + f.height / 2 - r.top) / r.height} : {x: 0.5, y: 0.5}} }
+      const ph = phase.current, j = juice.current
+      let s = st.current
+      if (ph === 'intro') {
+        // the act plays itself under the title (its tap way, silent), and starts again when it is over
+        s = demo.current
+        if (life.current > ENTRY_S && !s.done) { demoT.current += dt; if (demoT.current >= DEMO_TAP[s.kind]) { demoT.current = 0; d.tap(s) } d.step(s, dt) }
+        if (s.done && (demoEnd.current += dt) > 1.5) { demo.current = make(DEMO.seed); demoT.current = 0; demoEnd.current = 0 }
+      } else {
+        const {frozen} = juiceStep(j, dt, null, s.done)
+        // the hit-stop: on a hit the act stands still for a heartbeat (60–90 ms); the street goes on
+        if (ph === 'play' && !frozen && !s.done) feel(d.step(s, dt), 'step')
+        if (ph === 'play' && s.done && !stamped.current) { stamped.current = true; actStamp(d.result(s).tier ?? 'missed'); window.setTimeout(() => finish.current(), still.current ? 0 : 700) }
+      }
+      const sh = still.current || j.shake <= 0 || ph === 'intro' ? {u: 0, y: 0} : {u: Math.sin(now * 0.091) * 0.07 * j.shake, y: Math.cos(now * 0.077) * 0.05 * j.shake}
+      const k = Math.min(1, life.current / ENTRY_S)
+      frameRef.current = frameOf(s, anchor, {aspect: view.current.aspect, center: view.current.center, still: still.current, entry: k < 1 ? {k: still.current ? 1 : k, from} : null, shake: sh})
+      setTick(t => (t + 1) % 1e6)
+      raf = requestAnimationFrame(loop)
+    }
+    raf = requestAnimationFrame(loop)
+    // the phone tilted carries the stack as well as the finger does
+    const tilt = (e: DeviceOrientationEvent) => { if (st.current.kind === 'carry' && phase.current === 'play' && e.gamma !== null) carryTilt(st.current as CarryS, e.gamma) }
+    window.addEventListener('deviceorientation', tilt)
+    // the QA stand (software GL runs at a few frames a second): read the act, and play its clock forward in one go
+    const qa = window as unknown as {__hoodShell?: unknown; __act3d?: unknown}
+    if (qa.__hoodShell) qa.__act3d = {state: () => st.current, phase: () => phase.current, frame: () => frameRef.current,
+      ff: (secs: number, tapEvery = 0) => { const s = st.current; let k = 0; for (let t = 0; t < secs && !s.done; t += 1 / 60) { if (tapEvery && (k += 1 / 60) >= tapEvery) { k = 0; d.tap(s) } d.step(s, 1 / 60) } return s.done }}
+    return () => { cancelAnimationFrame(raf); window.removeEventListener('deviceorientation', tilt); frameRef.current = null; if (qa.__act3d) delete qa.__act3d }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  const s = st.current, playing = flow.phase === 'play' && !s.done, {aspect, center} = view.current
+  /** a finger on the glass, 0..1 of the whole glass (the 3D picture is the whole glass, whatever covers part of it) */
+  const pt = (e: React.PointerEvent) => { const r = wrap.current!.getBoundingClientRect(); return {x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height} }
+  const lens = lensOf(s, aspect, center)
+  /** where the finger meets the act's aim plane, through the act's own (unshaken) lens */
+  const aimOf = (p: {x: number; y: number}) => { const pl = d.plane(s); return pl ? touchOn(lens, aspect, p.x, p.y, pl) : null }
+  const touch = (k: 'down' | 'move' | 'up', e: React.PointerEvent) => {
+    if (!playing) return
+    const p = pt(e)
+    if (k === 'down') { e.currentTarget.setPointerCapture(e.pointerId); juiceTouch(juice.current, p) }
+    if (k === 'move' && !e.buttons && e.pointerType !== 'touch') return
+    setFinger(k === 'up' ? null : p)
+    feel(d.input(s, {k, p, t: e.timeStamp, aim: aimOf(p)}), 'touch', p)
+  }
+  const end = (): {x: number; z: number} | null => { const f = frameRef.current; if (!f) return null; const a = f.anchor, h = f.hero.at; return {x: a.x + Math.sin(a.yaw) * h.v - Math.cos(a.yaw) * h.u, z: a.z + Math.cos(a.yaw) * h.v + Math.sin(a.yaw) * h.u} }
+  const retry = () => { st.current = make(seed + goes + 1); juice.current = newJuice(); stamped.current = false; setGoes(goes + 1); flow.retry() }
+  const result = s.done ? d.result(s) : null
+  const outcome = result && flow.phase === 'result' ? {tier: result.tier ?? 'missed', stat: stat3d(s), story: story3d(act, result), progress: d.meter(s)} : null
+  // the shell's words, with the street's own intro (its kicker, and the act's goal as it is played here)
+  const sw: W = (key, extra) => key === introGoalKey(act) ? w(`story.act3d.do.${act}`) : key === 'story.act.shell.kicker' ? w('story.act3d.ui.kicker') : w(key, extra)
+
+  // the pins over the street: the swipe's power against the band; the rope's call closing on his hands; the bus's clock; the stack's lean
+  const kind = s.kind, power = kind === 'kick' ? (s as KickS).power : null
+  const ropePin = kind === 'rope' ? glassOf(lens, aspect, {u: 0, y: 1.55, v: 0.4}) : null
+  const busPin = kind === 'run' ? glassOf(lens, aspect, {u: RUN.busU, y: 3.8, v: (s as RunS).busV - 4}) : null
+  const busLeft = kind === 'run' ? Math.max(0, (s as RunS).depart - s.t) : 0
+
+  return (
+    <div ref={wrap} className={css.wrap} data-life="hood-act3d" data-act={act} data-kind={kind} data-phase={flow.phase} data-done={s.done} data-tier={result?.tier}>
+      <ActShell w={sw} act={act} flow={flow} hud={hud3d(s)} streak={streak3d(s)} outcome={outcome} canRetry={goes < WORLD_AGAIN && result?.tier !== 'clean'} reduced={reduced} aspect={aspect}
+        playfield={<div className={css.surface} data-life="act3d-surface" onPointerDown={e => touch('down', e)} onPointerMove={e => touch('move', e)} onPointerUp={e => touch('up', e)} onPointerCancel={e => touch('up', e)} />}
+        tapLabel={w(`story.act3d.tap.${kind}`)} onTap={() => { juiceTouch(juice.current, {x: 0.5, y: 0.5}); feel(d.tap(s), 'touch', null) }}
+        onRetry={retry} onContinue={() => onDone(d.result(s), end())} onLeave={() => onDone(d.result(s), end())}
+        hint={playing ? w(d.words(s).goal) : null} />
+      {playing && <div className={css.pins} aria-hidden="true">
+        {finger && power !== null && <span className={css.power} style={{insetInlineStart: `${finger.x * 100}%`, insetBlockStart: `${finger.y * 100}%`, '--p': String(power), '--lo': String(KICK3.sweet[0]), '--hi': String(KICK3.sweet[1])} as CSSProperties} data-good={power >= KICK3.sweet[0] && power <= KICK3.sweet[1]}><i /></span>}
+        {ropePin?.front && <span className={css.call} style={{insetInlineStart: `${ropePin.x * 100}%`, insetBlockStart: `${ropePin.y * 100}%`, '--k': String(1 - 2 * callOff(s as RopeS))} as CSSProperties} data-on={callOff(s as RopeS) < 0.12}><i /></span>}
+        {busPin?.front && <span className={css.bus} style={{insetInlineStart: `${Math.min(0.9, Math.max(0.1, busPin.x)) * 100}%`, insetBlockStart: `${Math.min(0.7, Math.max(0.14, busPin.y)) * 100}%`}} data-late={busLeft <= 5}>{`0:${String(Math.ceil(busLeft)).padStart(2, '0')}`}</span>}
+        {kind === 'carry' && <span className={css.level} style={{'--t': String((s as CarryS).tilt / 0.62), insetBlockStart: `${center.y * 100 + 18}%`} as CSSProperties}><i /></span>}
+        <p className={css.goalLive} key={d.words(s).goal}>{w(d.words(s).goal)}</p>
+      </div>}
+    </div>
+  )
+}

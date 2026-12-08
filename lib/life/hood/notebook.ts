@@ -22,9 +22,9 @@ export const BEEN = 'been:'
 /** the places he has set foot in, from the life's flags, in the order the street has them */
 export const placesBeen = (flags: Readonly<Record<string, unknown>>, order: readonly string[]): string[] => order.filter(id => !!flags[BEEN + id])
 
-export function notebookOf(o: {offers: readonly {mission: {id: string; giver: string; place: string; day: string; kind: string}}[]; open: {title: string; step: string} | null; flags: Readonly<Record<string, unknown>>; places: readonly string[]}): Notebook {
+export function notebookOf(o: {/** today is matchday: a matchday chapter waits for nothing (the first morning said "waits for matchday" on matchday itself) */ today?: boolean; offers: readonly {mission: {id: string; giver: string; place: string; day: string; kind: string}}[]; open: {title: string; step: string} | null; flags: Readonly<Record<string, unknown>>; places: readonly string[]}): Notebook {
   const seen = new Set<string>(), heard: Heard[] = []
   // one line a person: whoever has two things for him is still one person to go and see
-  for (const f of o.offers) { if (o.open || seen.has(f.mission.giver)) continue; seen.add(f.mission.giver); heard.push({id: f.mission.id, who: f.mission.giver, place: f.mission.place, matchday: f.mission.day === 'matchday', kind: f.mission.kind === 'side' ? 'side' : f.mission.kind === 'standing' ? 'standing' : 'main'}) }
+  for (const f of o.offers) { if (o.open || seen.has(f.mission.giver)) continue; seen.add(f.mission.giver); heard.push({id: f.mission.id, who: f.mission.giver, place: f.mission.place, matchday: f.mission.day === 'matchday' && !o.today, kind: f.mission.kind === 'side' ? 'side' : f.mission.kind === 'standing' ? 'standing' : 'main'}) }
   return {heard, promised: o.open, places: placesBeen(o.flags, o.places)}
 }

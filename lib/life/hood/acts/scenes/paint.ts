@@ -1,0 +1,125 @@
+/**
+ * LIFE · the hood — THE CLOSE-UP BRUSHES: what every hands scene paints with (round 4). Real light on real things,
+ * drawn in code: a lamp pool on a table, wood with grain, metal with a highlight, paper with a soft shadow, a coin that
+ * catches the light, a vignette. Deterministic (a seed, no dice), so a scene draws the same every frame. Sizes take
+ * `u`, the scene's unit (its width / 640), so a scene drawn on a bigger canvas is the same picture.
+ */
+import {LOOK} from './look'
+
+export type G = CanvasRenderingContext2D
+export const TAU = Math.PI * 2
+/** a colour with an alpha (hex in, rgba out) */
+export function alpha(hex: string, a: number): string {
+  const h = hex.replace('#', ''), f = h.length === 3 ? h.split('').map(c => c + c).join('') : h
+  const n = parseInt(f, 16)
+  return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${Math.max(0, Math.min(1, a))})`
+}
+/** a blend of two hex colours (k 0 → a, 1 → b), as hex */
+export function mix(a: string, b: string, k: number): string {
+  const p = (h: string) => { const n = parseInt(h.replace('#', ''), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255] }
+  const x = p(a), y = p(b), c = x.map((v, i) => Math.round(v + (y[i]! - v) * k))
+  return '#' + c.map(v => v.toString(16).padStart(2, '0')).join('')
+}
+export const hash = (n: number): number => { const h = Math.sin(n * 127.1 + 311.7) * 43758.5453; return h - Math.floor(h) }
+
+export function rr(g: G, x: number, y: number, w: number, h: number, r: number, fresh = true): void {
+  const k = Math.max(0, Math.min(r, w / 2, h / 2))
+  if (fresh) g.beginPath()
+  g.moveTo(x + k, y); g.arcTo(x + w, y, x + w, y + h, k); g.arcTo(x + w, y + h, x, y + h, k); g.arcTo(x, y + h, x, y, k); g.arcTo(x, y, x + w, y, k); g.closePath()
+}
+/** a soft shadow under the next fill (clear it with `noShadow`) */
+export function shade(g: G, blur: number, dy: number, a = 0.5, dx = 0): void { g.shadowColor = alpha(LOOK.shadow, a); g.shadowBlur = blur; g.shadowOffsetY = dy; g.shadowOffsetX = dx }
+export function noShadow(g: G): void { g.shadowColor = 'transparent'; g.shadowBlur = 0; g.shadowOffsetX = 0; g.shadowOffsetY = 0 }
+export function lin(g: G, x0: number, y0: number, x1: number, y1: number, stops: [number, string][]): CanvasGradient { const gr = g.createLinearGradient(x0, y0, x1, y1); for (const [k, c] of stops) gr.addColorStop(k, c); return gr }
+export function rad(g: G, x: number, y: number, r0: number, r1: number, stops: [number, string][], x1 = x, y1 = y): CanvasGradient { const gr = g.createRadialGradient(x, y, r0, x1, y1, r1); for (const [k, c] of stops) gr.addColorStop(k, c); return gr }
+export function disc(g: G, x: number, y: number, r: number, fill: string | CanvasGradient): void { g.fillStyle = fill; g.beginPath(); g.arc(x, y, Math.max(0.1, r), 0, TAU); g.fill() }
+
+/** the room behind a close-up: dark, with the lamp's pool where the hands work */
+export function room(g: G, W: number, H: number, o: {base?: string; lit?: string; lamp?: {x: number; y: number}; r?: number} = {}): void {
+  g.fillStyle = o.base ?? LOOK.room; g.fillRect(0, 0, W, H)
+  const l = o.lamp ?? {x: 0.5, y: 0.35}
+  g.fillStyle = rad(g, W * l.x, H * l.y, 0, Math.max(W, H) * (o.r ?? 0.75), [[0, alpha(o.lit ?? LOOK.roomLit, 1)], [1, alpha(o.lit ?? LOOK.roomLit, 0)]]); g.fillRect(0, 0, W, H)
+}
+/** a wooden surface with grain running across, lit from the lamp */
+export function wood(g: G, x: number, y: number, w: number, h: number, o: {base?: string; dark?: string; light?: string; seed?: number; vertical?: boolean; r?: number} = {}): void {
+  const base = o.base ?? LOOK.wood, dark = o.dark ?? LOOK.woodDark, light = o.light ?? LOOK.woodLight, seed = o.seed ?? 1
+  g.save(); rr(g, x, y, w, h, o.r ?? 0); g.clip()
+  g.fillStyle = o.vertical ? lin(g, x, y, x + w, y, [[0, dark], [0.5, base], [1, dark]]) : lin(g, x, y, x, y + h, [[0, light], [0.45, base], [1, dark]]); g.fillRect(x, y, w, h)
+  g.lineWidth = 1.2
+  const n = 26
+  for (let i = 0; i < n; i++) {
+    const k = hash(seed * 31 + i), y0 = (o.vertical ? x : y) + (i / n) * (o.vertical ? w : h) + k * 6, amp = 2 + k * 5
+    g.strokeStyle = alpha(i % 3 ? LOOK.woodGrain : light, 0.18 + 0.2 * k); g.beginPath()
+    for (let s = 0; s <= 24; s++) {
+      const t = s / 24, along = (o.vertical ? y : x) + t * (o.vertical ? h : w), off = Math.sin(t * 7 + k * 9) * amp + Math.sin(t * 23 + k * 3) * amp * 0.3
+      if (o.vertical) g[s ? 'lineTo' : 'moveTo'](y0 + off, along); else g[s ? 'lineTo' : 'moveTo'](along, y0 + off)
+    }
+    g.stroke()
+  }
+  // a knot or two
+  for (let i = 0; i < 2; i++) { const kx = x + w * hash(seed + i * 7), ky = y + h * hash(seed * 3 + i); g.strokeStyle = alpha(dark, 0.35); for (let r = 3; r < 16; r += 4) { g.beginPath(); g.ellipse(kx, ky, r * 2.2, r, 0, 0, TAU); g.stroke() } }
+  g.restore()
+}
+/** a table top seen from above, the lamp's pool on it, darker at the edges */
+export function tabletop(g: G, W: number, H: number, o: {base?: string; lit?: string; lamp?: {x: number; y: number}; seed?: number; cloth?: boolean} = {}): void {
+  if (o.cloth) {
+    g.fillStyle = o.base ?? LOOK.cloth; g.fillRect(0, 0, W, H)
+    g.strokeStyle = alpha(LOOK.white, 0.035); g.lineWidth = 1
+    for (let i = -H; i < W; i += 6) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i + H, H); g.stroke() }
+  } else wood(g, 0, 0, W, H, {base: o.base ?? LOOK.table, light: o.lit ?? LOOK.tableLit, seed: o.seed ?? 3})
+  const l = o.lamp ?? {x: 0.45, y: 0.35}
+  g.fillStyle = rad(g, W * l.x, H * l.y, 0, Math.max(W, H) * 0.7, [[0, alpha(LOOK.glowSoft, 0.22)], [0.5, alpha(LOOK.glow, 0.06)], [1, alpha(LOOK.shadow, 0.55)]]); g.fillRect(0, 0, W, H)
+}
+/** the dark round the edge of the picture (where the eye does not need to go) */
+export function vignette(g: G, W: number, H: number, a = 0.55): void {
+  g.fillStyle = rad(g, W / 2, H * 0.45, Math.min(W, H) * 0.35, Math.max(W, H) * 0.78, [[0, alpha(LOOK.shadow, 0)], [1, alpha(LOOK.shadow, a)]]); g.fillRect(0, 0, W, H)
+}
+/** film grain over the whole picture (seeded by the frame, so it crawls a little like film) */
+export function grain(g: G, W: number, H: number, frame: number, a = 0.06, n = 260): void {
+  for (let i = 0; i < n; i++) { const k = hash(frame * 13 + i), x = hash(i * 7 + frame) * W, y = k * H; g.fillStyle = alpha(k > 0.5 ? LOOK.white : LOOK.shadow, a); g.fillRect(x, y, 1.6, 1.6) }
+}
+/** a sheet of paper lying on something: a soft shadow, a faint fibre, a lighter top edge */
+export function paper(g: G, cx: number, cy: number, w: number, h: number, o: {rot?: number; color?: string; lift?: number; r?: number} = {}): void {
+  g.save(); g.translate(cx, cy); g.rotate(o.rot ?? 0)
+  const lift = o.lift ?? 0
+  shade(g, 10 + lift * 30, 4 + lift * 16, 0.45 + lift * 0.15)
+  rr(g, -w / 2, -h / 2, w, h, o.r ?? 3); g.fillStyle = o.color ?? LOOK.paper; g.fill(); noShadow(g)
+  g.fillStyle = lin(g, 0, -h / 2, 0, h / 2, [[0, alpha(LOOK.white, 0.25)], [1, alpha(LOOK.paperDark, 0.18)]]); g.fill()
+  g.restore()
+}
+/** a coin lying flat: its rim, its face, the lamp's glint (`kind`: copper, silver or a washer with its hole) */
+export function coin(g: G, x: number, y: number, r: number, kind: 'copper' | 'silver' | 'washer', o: {lift?: number; tilt?: number; seed?: number} = {}): void {
+  const lift = o.lift ?? 0, base = kind === 'copper' ? LOOK.copper : kind === 'silver' ? LOOK.silver : LOOK.washer, hi = kind === 'copper' ? LOOK.copperHi : kind === 'silver' ? LOOK.silverHi : LOOK.chrome
+  g.save(); g.translate(x, y); g.scale(1, 1 - (o.tilt ?? 0) * 0.5)
+  shade(g, 6 + lift * 22, 3 + lift * 14, 0.6)
+  disc(g, 0, 0, r, mix(base, LOOK.shadow, 0.35)); noShadow(g)
+  disc(g, 0, -r * 0.04, r * 0.94, rad(g, -r * 0.35, -r * 0.4, r * 0.05, r * 1.1, [[0, hi], [0.45, base], [1, mix(base, LOOK.shadow, 0.4)]]))
+  if (kind === 'washer') { disc(g, 0, 0, r * 0.38, mix(LOOK.shadow, base, 0.2)); g.strokeStyle = alpha(LOOK.white, 0.25); g.lineWidth = r * 0.06; g.beginPath(); g.arc(0, 0, r * 0.4, Math.PI * 1.1, Math.PI * 1.7); g.stroke() }
+  else {
+    g.strokeStyle = alpha(mix(base, LOOK.shadow, 0.5), 0.7); g.lineWidth = Math.max(1, r * 0.05); g.beginPath(); g.arc(0, -r * 0.04, r * 0.78, 0, TAU); g.stroke()
+    // the figure on the face: a profile, a sprig, a number, each a raised shape (no letters)
+    g.fillStyle = alpha(mix(base, LOOK.shadow, 0.3), 0.55)
+    const s = o.seed ?? 0
+    if (s % 2 === 0) { g.beginPath(); g.ellipse(r * 0.05, -r * 0.06, r * 0.32, r * 0.42, 0.2, 0, TAU); g.fill() }
+    else { for (let k = 0; k < 5; k++) { g.beginPath(); g.ellipse(-r * 0.3 + k * r * 0.15, -r * 0.05 - Math.abs(k - 2) * r * 0.08, r * 0.07, r * 0.2, -0.6 + k * 0.3, 0, TAU); g.fill() } }
+    g.fillStyle = alpha(LOOK.white, 0.55); g.beginPath(); g.ellipse(-r * 0.38, -r * 0.45, r * 0.22, r * 0.08, -0.7, 0, TAU); g.fill()
+  }
+  g.restore()
+}
+/** a ring of light that grows from a point (a target, a "here") */
+export function beacon(g: G, x: number, y: number, r: number, now: number, color: string, still = false): void {
+  const k = still ? 0.5 : (now * 1.2) % 1
+  g.strokeStyle = alpha(color, 0.9 * (1 - k)); g.lineWidth = 3 + 3 * (1 - k); g.beginPath(); g.arc(x, y, r * (0.7 + 0.6 * k), 0, TAU); g.stroke()
+}
+/** a stamp-style check or cross over a thing, landing (k 0..1) */
+export function verdictMark(g: G, x: number, y: number, r: number, ok: boolean, color: string, k = 1): void {
+  g.save(); g.translate(x, y); g.scale(1 + (1 - k) * 0.8, 1 + (1 - k) * 0.8); g.globalAlpha *= Math.min(1, k * 1.5)
+  g.strokeStyle = color; g.lineWidth = r * 0.22; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath()
+  if (ok) { g.moveTo(-r * 0.5, 0); g.lineTo(-r * 0.12, r * 0.4); g.lineTo(r * 0.55, -r * 0.45) } else { g.moveTo(-r * 0.45, -r * 0.45); g.lineTo(r * 0.45, r * 0.45); g.moveTo(r * 0.45, -r * 0.45); g.lineTo(-r * 0.45, r * 0.45) }
+  g.stroke(); g.restore()
+}
+/** a speaker's hiss drawn as snow: white noise that thins with `clear` (0 snow … 1 none) */
+export function snow(g: G, x: number, y: number, w: number, h: number, frame: number, density: number): void {
+  const n = Math.floor(900 * density)
+  for (let i = 0; i < n; i++) { const a = hash(frame * 17 + i * 3), b = hash(frame * 5 + i * 11); g.fillStyle = alpha(LOOK.white, 0.15 + 0.5 * hash(i + frame)); g.fillRect(x + a * w, y + b * h, 2, 2) }
+}

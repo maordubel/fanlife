@@ -1,9 +1,11 @@
 /*
- * LIFE · the HUD — the corners over the street (docs/life/ui-language.md).
- * "The match ticket": navy glass that thickens with the daylight under it (--lg-scrim, set from lib/life/hood/hud.ts),
- * cream condensed type, a hairline rule, the club's livery as a scarf stripe, stamped round buttons with a sewn ring.
- * The centre of the screen is empty: every piece lives in a corner. Logical properties only; tokens only;
- * targets 48px and up with 8px between; motion off with reduced motion.
+ * LIFE · the HUD — round 4, "the floodlit programme" (docs/life/ui-critique-r4.md, critique in ui-critique-r4.md).
+ * Night glass lit from above by a floodlight (a cold edge light on every panel's top, a live grain inside), the club's
+ * livery knitted down the masthead's edge, big condensed type, a ticket stub torn along a perforation.
+ * PLACEMENT (the owner's main point): what he reads is ONE compact cluster at the top; what his thumb does is ONE arc at
+ * the bottom; the middle 60% of the screen belongs to the street. Portrait phone, landscape phone and desk are three
+ * layouts. --lg-scrim (lib/life/hood/hud.ts, measured by glassProbe.ts) keeps every word at 4.5:1 over the street.
+ * Logical properties only; tokens only; targets 48px and up with 8px between; motion off with reduced motion.
  */
 .hud {
   /* type scale (× his text size) */
@@ -12,161 +14,191 @@
   --t-xs: calc(.75rem * var(--u));
   --t-sm: calc(.875rem * var(--u));
   --t-md: calc(1rem * var(--u));
-  --t-lg: calc(1.25rem * var(--u));
-  --t-xl: calc(1.625rem * var(--u));
+  --t-lg: calc(1.375rem * var(--u));
+  --t-xl: calc(1.875rem * var(--u));
   /* space, size, shape */
   --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px;
   --tap: 48px; --tap-gap: 8px;
-  --r-card: 16px; --r-chip: 999px;
+  --r-card: 14px; --r-chip: 999px;
+  --map: 76px;
   /* motion */
   --m-fast: 110ms; --m-base: 220ms; --m-slow: 420ms;
-  --e-out: cubic-bezier(.2, .8, .2, 1); --e-spring: cubic-bezier(.34, 1.56, .64, 1); --e-in: cubic-bezier(.5, 0, .75, 0);
+  --e-out: cubic-bezier(.16, 1, .3, 1); --e-spring: cubic-bezier(.34, 1.56, .64, 1); --e-in: cubic-bezier(.5, 0, .75, 0);
   /* the glass: --lg-scrim is the navy share the hour needs (never under the 4.5:1 floor) */
   --glass: color-mix(in srgb, var(--lg-navy) var(--lg-scrim, 72%), transparent);
   --ink: var(--lg-cream);
   --ink-dim: color-mix(in srgb, var(--lg-cream) 92%, transparent);
-  --rule: color-mix(in srgb, var(--lg-cream) 22%, transparent);
+  --rule: color-mix(in srgb, var(--lg-cream) 20%, transparent);
+  --edge: color-mix(in srgb, var(--lg-flood, var(--life-scene-floodlight)) 42%, transparent);
   --deny: var(--lg-deny, var(--life-scene-awning-red));
   --livery-a: var(--club-primary, var(--lg-accent));
   --livery-b: var(--lg-accent-2, var(--lg-cream));
   /* safe areas */
-  --pad-t: max(var(--s-3), env(safe-area-inset-top, 0px));
+  --pad-t: max(var(--s-2), env(safe-area-inset-top, 0px));
   --pad-b: max(var(--s-3), env(safe-area-inset-bottom, 0px));
-  --pad-s: max(var(--s-3), env(safe-area-inset-left, 0px));
-  --pad-e: max(var(--s-3), env(safe-area-inset-right, 0px));
+  --pad-s: max(var(--s-2), env(safe-area-inset-left, 0px));
+  --pad-e: max(var(--s-2), env(safe-area-inset-right, 0px));
   position: absolute; inset: 0; pointer-events: none;
   transition: opacity var(--m-slow) var(--e-out), visibility 0s linear 0s;
 }
 .hud[data-hidden='true'] { opacity: 0; visibility: hidden; transition: opacity var(--m-base) var(--e-out), visibility 0s linear var(--m-base); }
-@media (min-width: 900px) { .hud { --pad-t: max(var(--s-4), env(safe-area-inset-top, 0px)); --pad-b: max(var(--s-4), env(safe-area-inset-bottom, 0px)); --pad-s: var(--s-4); --pad-e: var(--s-4); } }
+
+/* ───── the atmosphere of the HUD layer: a lens vignette, a floodlight's edge at the top, a darker foot ───── */
+.atmos {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(to bottom, color-mix(in srgb, var(--lg-flood, var(--life-scene-floodlight)) 9%, transparent) 0, transparent 3%),
+    linear-gradient(to bottom, color-mix(in srgb, var(--life-scene-vignette) 46%, transparent) 0, transparent 20%),
+    linear-gradient(to top, color-mix(in srgb, var(--life-scene-vignette) 40%, transparent) 0, transparent 24%),
+    radial-gradient(130% 95% at 50% 48%, transparent 62%, color-mix(in srgb, var(--life-scene-vignette) 52%, transparent) 100%);
+}
 
 /* ───── the glass ───── */
 .glass {
-  background: var(--glass); color: var(--ink); border: 1px solid var(--rule); border-radius: var(--r-card);
-  -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
-  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--lg-cream) 16%, transparent), 0 10px 28px -14px color-mix(in srgb, var(--life-scene-black) 80%, transparent);
+  position: relative; background: var(--glass); color: var(--ink); border-radius: var(--r-card);
+  -webkit-backdrop-filter: blur(16px) saturate(1.25); backdrop-filter: blur(16px) saturate(1.25);
+  box-shadow:
+    inset 0 1px 0 var(--edge),
+    inset 0 0 0 1px color-mix(in srgb, var(--lg-cream) 10%, transparent),
+    0 14px 30px -16px color-mix(in srgb, var(--life-scene-black) 85%, transparent);
   text-shadow: 0 1px 2px color-mix(in srgb, var(--lg-navy) 70%, transparent);
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .glass { background: color-mix(in srgb, var(--lg-navy) 94%, transparent); } }
+/* a fine grain alive inside the glass, like film over the lens */
+.grain {
+  position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: .1; mix-blend-mode: screen;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .8 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  background-size: 140px 140px; animation: hudGrain 1s steps(3) infinite;
+}
 
-/* the corners come in from their own edge, and leave toward it */
-.corner { position: absolute; display: grid; gap: var(--tap-gap); pointer-events: none; transition: transform var(--m-slow) var(--e-out), opacity var(--m-slow) var(--e-out); }
-.corner > * { pointer-events: auto; }
-.tl { inset-block-start: var(--pad-t); inset-inline-start: var(--pad-s); }
-.tr { inset-block-start: var(--pad-t); inset-inline-end: var(--pad-e); justify-items: end; }
-.bl { inset-block-end: var(--pad-b); inset-inline-start: var(--pad-s); }
-.br { inset-block-end: var(--pad-b); inset-inline-end: var(--pad-e); justify-items: end; }
-.hud[data-hidden='true'] .tl, .hud[data-hidden='true'] .tr { transform: translateY(-24px); opacity: 0; }
-.hud[data-hidden='true'] .bl, .hud[data-hidden='true'] .br { transform: translateY(24px); opacity: 0; }
-/* a play glass is up: the corners step back so the strip is the one thing */
-.hud[data-quiet='true'] .bl { opacity: 0; transform: translateY(16px); pointer-events: none; }
-.hud[data-quiet='true'] .bl > * { pointer-events: none; }
+/* ───── the reading cluster (top) ───── */
+.top {
+  position: absolute; inset-block-start: var(--pad-t); inset-inline: var(--pad-s) var(--pad-e);
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: var(--s-2);
+  pointer-events: none; transition: transform var(--m-slow) var(--e-out), opacity var(--m-slow) var(--e-out);
+}
+.top > * { pointer-events: auto; }
+.hud[data-hidden='true'] .top { transform: translateY(-24px); opacity: 0; }
 
-/* ───── top-left: the masthead — day, clock, chapter, the job ───── */
-.mast { inline-size: min(calc(100vw - var(--pad-s) - var(--pad-e) - 96px - var(--tap-gap)), 26rem); padding: var(--s-2) var(--s-3) var(--s-2); display: grid; gap: 2px; }
-.mastTop { display: flex; align-items: center; gap: var(--s-2); min-inline-size: 0; font-size: var(--t-2xs); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-dim); white-space: nowrap; }
-.mastTop b { font-family: var(--lg-head); font-weight: 400; font-size: var(--t-sm); letter-spacing: .06em; color: var(--ink); font-variant-numeric: tabular-nums; }
-.mastTop span { overflow: hidden; text-overflow: ellipsis; min-inline-size: 0; }
-.mastTop::after { content: ''; flex: 1; block-size: 1px; background: var(--rule); min-inline-size: var(--s-3); }
-.mastDot { inline-size: 6px; block-size: 6px; border-radius: 50%; background: var(--lg-accent); flex: none; }
-.job { display: grid; gap: 2px; text-align: start; padding: 0; margin: 0; border: 0; background: none; color: inherit; min-block-size: 48px; align-content: center; border-radius: 8px; transition: transform var(--m-fast) var(--e-out); }
+.mast { display: grid; gap: 0; padding: 2px var(--s-3) 0 calc(var(--s-3) + 6px); overflow: hidden; min-inline-size: 0; }
+/* the scarf: the club's livery knitted down the masthead's edge */
+.mast::before {
+  content: ''; position: absolute; inset-block: 0; inset-inline-start: 0; inline-size: 6px;
+  background:
+    repeating-linear-gradient(45deg, color-mix(in srgb, var(--life-scene-black) 18%, transparent) 0 1.5px, transparent 1.5px 4px),
+    repeating-linear-gradient(to bottom, var(--livery-a) 0 14px, var(--livery-b) 14px 20px);
+}
+.kick { overflow: hidden; text-overflow: ellipsis; min-inline-size: 0; flex: 1; font-size: var(--t-2xs); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-dim); }
+.hello { display: none; }
+/* the pause: a small glass disc under the map badge (its hit area 48px) */
+.pause { position: relative; flex: none; inline-size: 48px; block-size: 48px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; color: var(--ink); background: var(--glass); box-shadow: inset 0 1px 0 var(--edge), inset 0 0 0 1px color-mix(in srgb, var(--lg-cream) 12%, transparent), 0 8px 16px -8px color-mix(in srgb, var(--life-scene-black) 80%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); cursor: pointer; transition: transform var(--m-fast) var(--e-out), background-color var(--m-base); }
+.pause::after { content: ''; position: absolute; inset: -4px; }
+.pause svg { inline-size: 15px; block-size: 15px; }
+.pause > kbd { display: none; }
+
+.jobRow { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--s-2); padding-block: 6px 6px; min-block-size: 52px; }
+.clock { align-self: center; font-family: var(--lg-head); font-weight: 400; font-size: var(--t-md); letter-spacing: .03em; color: var(--lg-on-accent); background: var(--lg-accent); padding: 3px 7px 2px; border-radius: 5px; font-variant-numeric: tabular-nums; text-shadow: none; box-shadow: 0 0 14px color-mix(in srgb, var(--lg-accent) 40%, transparent); }
+.job { display: grid; text-align: start; padding: 0; margin: 0; border: 0; background: none; color: inherit; min-block-size: 48px; align-content: center; border-radius: 8px; transition: transform var(--m-fast) var(--e-out); cursor: pointer; }
+div.job { cursor: default; }
 button.job:active { transform: scale(.98); }
-.job b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-family: var(--lg-head); font-weight: 400; font-size: var(--t-lg); line-height: 1.04; text-transform: uppercase; letter-spacing: .02em; }
-.job[data-free='true'] b { font-size: var(--t-md); }
-.way { display: inline-flex; align-items: center; gap: 6px; font-size: var(--t-xs); color: var(--ink-dim); font-variant-numeric: tabular-nums; min-block-size: 18px; }
-.way i { inline-size: 14px; block-size: 14px; display: inline-block; opacity: 0; transition: opacity var(--m-base); }
+.job b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-family: var(--lg-head); font-weight: 400; font-size: calc(1.625rem * var(--u)); line-height: .98; text-transform: uppercase; letter-spacing: .015em; text-wrap: balance; animation: hudJob 700ms var(--e-out) both; }
+.job[data-free='true'] b { font-size: var(--t-md); line-height: 1.1; }
+.way { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px 3px 6px; border-radius: var(--r-chip); background: color-mix(in srgb, var(--lg-cream) 10%, transparent); font-family: var(--lg-head); font-size: var(--t-sm); letter-spacing: .04em; color: var(--ink); font-variant-numeric: tabular-nums; min-block-size: 24px; white-space: nowrap; }
+.way:has(bdi:empty) { visibility: hidden; }
+.way i { inline-size: 13px; block-size: 13px; display: inline-block; opacity: 0; transition: opacity var(--m-base); }
 .way i svg { inline-size: 100%; block-size: 100%; display: block; fill: var(--lg-accent); }
-.tick { display: grid; gap: 2px; padding-block-start: var(--s-1); margin-block-start: 2px; border-block-start: 1px solid var(--rule); font-size: var(--t-xs); color: var(--ink-dim); font-variant-numeric: tabular-nums; }
-.tick b { font-family: var(--lg-head); font-weight: 400; font-size: var(--t-sm); letter-spacing: .05em; color: var(--ink); }
-.tick[data-hot='true'] b { color: var(--lg-accent); }
-.tick[data-hot='true'] { animation: hudBeat 1s var(--e-out) infinite alternate; }
+.tick { display: grid; gap: 1px; padding-block: 4px 6px; border-block-start: 1px solid var(--rule); font-size: var(--t-xs); color: var(--ink-dim); font-variant-numeric: tabular-nums; }
+.tick b { font-family: var(--lg-head); font-weight: 400; font-size: var(--t-md); letter-spacing: .04em; color: var(--ink); }
+.tick[data-hot='true'] b { color: var(--lg-accent); animation: hudBeat .9s var(--e-out) infinite alternate; }
 
-/* ───── top-right: the map and the pause ───── */
-.mapBtn { position: relative; inline-size: 88px; block-size: 88px; padding: 0; border: 0; background: none; border-radius: 50%; transition: transform var(--m-base) var(--e-spring); }
+/* the ticket stub: torn along a perforation, the numbers he carries */
+.stub { position: relative; display: flex; align-items: center; gap: var(--s-3); min-block-size: 34px; margin-inline: calc(-1 * (var(--s-3) + 6px)) calc(-1 * var(--s-3)); padding: 0 var(--s-3) 0 calc(var(--s-3) + 6px); border-block-start: 1.5px dashed var(--rule); background: color-mix(in srgb, var(--lg-navy) 26%, transparent); white-space: nowrap; overflow: hidden; }
+.heart { display: inline-flex; align-items: center; gap: 6px; font-size: var(--t-sm); font-variant-numeric: tabular-nums; color: var(--ink); }
+.heart svg { inline-size: 14px; block-size: 14px; color: var(--lg-accent); flex: none; }
+.heart > i { position: relative; inline-size: 40px; block-size: 5px; border-radius: 3px; background: color-mix(in srgb, var(--lg-cream) 16%, transparent); overflow: hidden; }
+.heart > i > u, .breath > i > u { position: absolute; inset-block: 0; inset-inline-start: 0; inline-size: calc(var(--v, 0) * 100%); border-radius: inherit; background: var(--lg-accent); transition: inline-size var(--m-base) linear, background-color var(--m-base); }
+.heart b { font-weight: 700; }
+.thing { position: relative; display: inline-flex; align-items: center; gap: 5px; min-block-size: 26px; padding: 0; border: 0; background: none; font-size: var(--t-sm); color: var(--ink); font-variant-numeric: tabular-nums; }
+.thing svg { inline-size: 17px; block-size: 17px; flex: none; color: var(--ink-dim); }
+.thing[data-heart] svg { color: var(--lg-accent); }
+.thing b { font-weight: 700; }
+.thing small { font-size: var(--t-xs); color: var(--ink-dim); }
+/* a thing that opens something is a real target: 48px with its hit area, 26px to the eye */
+button.thing { cursor: pointer; transition: transform var(--m-fast) var(--e-out), color var(--m-base); }
+button.thing::after { content: ''; position: absolute; inset: -11px -8px; }
+button.thing[data-whole='true'], button.thing[data-whole='true'] svg { color: var(--lg-accent); }
+.breath { display: none; }
+.breath[data-low='true'] > i > u { background: var(--deny); }
+
+/* the map: an enamel badge beside the masthead */
+.side { display: grid; justify-items: center; gap: var(--s-3); }
+.mapBtn { position: relative; inline-size: var(--map); block-size: var(--map); padding: 0; border: 0; background: none; border-radius: 50%; cursor: pointer; transition: transform var(--m-base) var(--e-spring); filter: drop-shadow(0 10px 16px color-mix(in srgb, var(--life-scene-black) 60%, transparent)); }
+.mapBtn::before { content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--glass); box-shadow: inset 0 1px 0 var(--edge), inset 0 0 0 1px color-mix(in srgb, var(--lg-cream) 14%, transparent), inset 0 0 0 4px color-mix(in srgb, var(--lg-navy) 80%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 .mapBtn canvas { position: absolute; inset: 6px; inline-size: calc(100% - 12px); block-size: calc(100% - 12px); border-radius: 50%; }
-.mapBtn::before { content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--glass); border: 1px solid var(--rule); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 .mapBtn svg.ring { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; transform: rotate(-90deg); }
 .ring circle { fill: none; stroke-width: 4; }
 .ringBg { stroke: var(--rule); stroke-dasharray: 2 3; }
 .ringFg { stroke: var(--lg-accent); stroke-linecap: round; transition: stroke-dashoffset var(--m-slow) var(--e-out); }
-.mapKey { position: absolute; inset-block-end: 2px; inset-inline-start: 2px; }
-.trRow { display: flex; gap: var(--tap-gap); }
+.mapBtn > kbd { position: absolute; inset-block-end: 2px; inset-inline-end: 2px; }
+.iconBtn { position: relative; inline-size: var(--tap); block-size: var(--tap); display: inline-grid; place-items: center; padding: 0; border: 0; border-radius: 50%; cursor: pointer; transition: transform var(--m-fast) var(--e-out); }
+.iconBtn svg { inline-size: 20px; block-size: 20px; }
 
-/* ───── bottom-left: the ticket — his name, heart, breath, his things ───── */
-.ticket { position: relative; inline-size: min(calc(100vw - var(--pad-s) - var(--pad-e)), 20rem); padding: var(--s-2) var(--s-3) var(--s-2) calc(var(--s-3) + 6px); display: grid; gap: var(--s-1); overflow: hidden; }
-/* the scarf stripe: the club's livery, two colours, down the ticket's edge */
-.ticket::before { content: ''; position: absolute; inset-block: 0; inset-inline-start: 0; inline-size: 6px; background: repeating-linear-gradient(to bottom, var(--livery-a) 0 10px, var(--livery-b) 10px 20px); }
-.hello { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-2); }
-.hello b { font-family: var(--lg-head); font-weight: 400; font-size: var(--t-md); letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.hello small { font-size: var(--t-2xs); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-dim); white-space: nowrap; }
-.meters { display: grid; gap: 3px; }
-.meter { display: grid; grid-template-columns: 4.2em 1fr auto; align-items: center; gap: var(--s-2); font-size: var(--t-2xs); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-dim); font-variant-numeric: tabular-nums; }
-.meter > i { position: relative; block-size: 6px; border-radius: 3px; background: color-mix(in srgb, var(--lg-cream) 14%, transparent); overflow: hidden; }
-.meter > i > u { position: absolute; inset-block: 0; inset-inline-start: 0; inline-size: calc(var(--v, 0) * 100%); border-radius: inherit; background: var(--lg-accent); transition: inline-size var(--m-base) linear, background-color var(--m-base); }
-.meter[data-low='true'] > i > u { background: var(--deny); }
-.meter[data-low='true'] { color: var(--ink); }
-.meter b { font-weight: 600; color: var(--ink); min-inline-size: 2ch; text-align: end; }
-.things { display: flex; flex-wrap: wrap; gap: var(--tap-gap); }
-.thing { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-block-size: 32px; min-inline-size: 48px; padding-inline: 10px; border-radius: var(--r-chip); border: 1px solid var(--rule); background: color-mix(in srgb, var(--lg-navy) 40%, transparent); font-size: var(--t-xs); letter-spacing: .04em; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.thing svg { inline-size: 15px; block-size: 15px; flex: none; }
-.thing b { font-weight: 700; }
-/* a thing that opens something is a real target: 48px tall with its hit area, 32px to the eye */
-button.thing { position: relative; cursor: pointer; transition: transform var(--m-fast) var(--e-out), border-color var(--m-base), background-color var(--m-base); }
-button.thing::after { content: ''; position: absolute; inset: -9px 0; }
-button.thing[data-whole='true'] { border-color: var(--lg-accent); color: var(--lg-accent); }
-
-/* ───── bottom-right: the action bar ───── */
+/* ───── the thumb arc (bottom) ───── */
+.thumbs { position: absolute; inset-block-end: var(--pad-b); inset-inline-end: var(--pad-e); display: grid; justify-items: end; gap: var(--tap-gap); pointer-events: none; transition: transform var(--m-slow) var(--e-out), opacity var(--m-slow) var(--e-out); }
+.thumbs > * { pointer-events: auto; }
+.hud[data-hidden='true'] .thumbs { transform: translateY(24px); opacity: 0; }
 .acts { display: flex; align-items: flex-end; gap: var(--s-3); }
 .act {
   --size: 64px; --ringc: var(--lg-accent);
   position: relative; inline-size: var(--size); block-size: var(--size); flex: none; padding: 0; border-radius: 50%;
   display: grid; place-items: center; align-content: center; gap: 1px; color: var(--ink);
-  border: 0; background: var(--glass); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
-  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--lg-cream) 20%, transparent), 0 10px 24px -12px color-mix(in srgb, var(--life-scene-black) 85%, transparent);
-  font-family: var(--lg-head); font-size: var(--t-2xs); letter-spacing: .1em; text-transform: uppercase;
+  border: 0; background: radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--lg-flood, var(--life-scene-floodlight)) 16%, transparent), transparent 55%), var(--glass); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  box-shadow: inset 0 1.5px 0 var(--edge), inset 0 -2px 0 color-mix(in srgb, var(--life-scene-black) 30%, transparent), 0 12px 24px -10px color-mix(in srgb, var(--life-scene-black) 85%, transparent);
+  font-family: var(--lg-head); font-size: var(--t-2xs); letter-spacing: .08em; text-transform: uppercase;
   touch-action: none; -webkit-user-select: none; user-select: none; cursor: pointer;
   transition: transform var(--m-fast) var(--e-out), background-color var(--m-base), color var(--m-base), opacity var(--m-base), filter var(--m-base);
 }
 .act svg { inline-size: 24px; block-size: 24px; position: relative; z-index: 1; }
 .act > span { position: relative; z-index: 1; }
 /* the sewn ring: a stitched hairline inside the edge, like a patch on a jacket */
-.act::before { content: ''; position: absolute; inset: 3px; border-radius: 50%; border: 1.5px dashed color-mix(in srgb, var(--lg-cream) 30%, transparent); pointer-events: none; }
-/* the meter ring (breath) and the countdown veil, drawn with conic gradients the host turns (--gauge, --ring) */
-.act > .gauge { position: absolute; inset: 0; border-radius: 50%; pointer-events: none; background: conic-gradient(var(--ringc) calc(var(--gauge, 1) * 360deg), color-mix(in srgb, var(--lg-cream) 14%, transparent) 0); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), var(--life-scene-black) calc(100% - 3px)); mask: radial-gradient(farthest-side, transparent calc(100% - 4px), var(--life-scene-black) calc(100% - 3px)); transition: background-color var(--m-base); }
-.act:not([data-id='sprint']) > .gauge { background: none; border: 2px solid var(--rule); -webkit-mask: none; mask: none; }
+.act::before { content: ''; position: absolute; inset: 4px; border-radius: 50%; border: 1.5px dashed color-mix(in srgb, var(--lg-cream) 26%, transparent); pointer-events: none; }
+.act > .gauge { position: absolute; inset: 0; border-radius: 50%; pointer-events: none; background: conic-gradient(var(--ringc) calc(var(--gauge, 1) * 360deg), color-mix(in srgb, var(--lg-cream) 14%, transparent) 0); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), var(--life-scene-black) calc(100% - 3px)); mask: radial-gradient(farthest-side, transparent calc(100% - 4px), var(--life-scene-black) calc(100% - 3px)); }
+.act:not([data-id='sprint']) > .gauge { background: none; border: 1.5px solid var(--rule); -webkit-mask: none; mask: none; }
 .act[data-id='talk'][data-state='ready'] > .gauge, .act[data-state='on'] > .gauge { border-color: transparent; }
 .act > .veil { position: absolute; inset: 4px; border-radius: 50%; pointer-events: none; background: conic-gradient(color-mix(in srgb, var(--lg-cream) 34%, transparent) var(--ring, 0deg), var(--lg-cream) var(--ring, 0deg) calc(var(--ring, 0deg) + 3deg), transparent 0); opacity: 0; transition: opacity var(--m-base); }
 .act > kbd { position: absolute; inset-block-start: -4px; inset-inline-end: -4px; z-index: 2; min-inline-size: 22px; block-size: 22px; padding-inline: 5px; display: grid; place-items: center; border-radius: 6px; background: var(--lg-cream); color: var(--lg-navy); font-family: var(--lg-head); font-size: .75rem; letter-spacing: 0; box-shadow: 0 2px 0 color-mix(in srgb, var(--lg-navy) 60%, transparent); }
 .act > .badge { position: absolute; inset-block-end: -2px; inset-inline-end: -2px; z-index: 2; inline-size: 20px; block-size: 20px; border-radius: 50%; display: none; place-items: center; background: var(--lg-navy); border: 1px solid var(--rule); }
 .act > .badge svg { inline-size: 12px; block-size: 12px; }
 
-/* sizes: the sprint is the big thumb button, talk the second, camera the small one */
+/* sizes: sprint is the big thumb button, talk the second, eyes and bag the small ones */
 .act[data-id='sprint'] { --size: 84px; }
+.act[data-id='sprint'] svg { inline-size: 30px; block-size: 30px; }
 .act[data-id='talk'] { --size: 68px; }
-.act[data-id='cam'] { --size: 52px; }
-.act[data-id='cam'] svg { inline-size: 20px; block-size: 20px; }
+.act[data-id='cam'], .act[data-id='bag'] { --size: 52px; }
+.act[data-id='cam'] svg, .act[data-id='bag'] svg { inline-size: 20px; block-size: 20px; }
+.act[data-id='cam'] > span, .act[data-id='bag'] > span { display: none; }
 
 /* states — told by shape and colour, never by extra words */
-.act[data-state='on'] { background: var(--lg-accent); color: var(--lg-on-accent); text-shadow: none; }
+.act[data-state='on'] { background: var(--lg-accent); color: var(--lg-on-accent); text-shadow: none; box-shadow: 0 0 0 4px color-mix(in srgb, var(--lg-accent) 25%, transparent), 0 0 28px color-mix(in srgb, var(--lg-accent) 50%, transparent); }
 .act[data-state='on']::before { border-color: color-mix(in srgb, var(--lg-on-accent) 40%, transparent); }
 .act[data-state='cooling'] > .veil { opacity: 1; }
 .act[data-state='cooling'] { color: color-mix(in srgb, var(--lg-cream) 60%, transparent); --ringc: color-mix(in srgb, var(--lg-cream) 40%, transparent); }
-.act[data-state='locked'] { color: color-mix(in srgb, var(--lg-cream) 55%, transparent); background: color-mix(in srgb, var(--lg-navy) calc(var(--lg-scrim, 72%) - 12%), transparent); }
-.act[data-state='locked']::before { border-style: dotted; border-color: color-mix(in srgb, var(--lg-cream) 18%, transparent); }
+.act[data-state='locked'] { color: color-mix(in srgb, var(--lg-cream) 55%, transparent); background: color-mix(in srgb, var(--lg-navy) calc(var(--lg-scrim, 72%) - 14%), transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lg-cream) 10%, transparent); }
+.act[data-state='locked']::before { border-style: dotted; border-color: color-mix(in srgb, var(--lg-cream) 16%, transparent); }
 .act[data-state='locked'] > .badge { display: grid; }
 .act[data-state='lacking'] { --ringc: var(--deny); color: var(--deny); }
 .act[data-state='lacking']::before { border-color: color-mix(in srgb, var(--deny) 60%, transparent); }
-.act[data-id='talk'][data-state='ready'] { background: color-mix(in srgb, var(--lg-accent) 88%, transparent); color: var(--lg-on-accent); text-shadow: none; }
+.act[data-id='talk'][data-state='ready'] { background: var(--lg-accent); color: var(--lg-on-accent); text-shadow: none; animation: hudCall 1.6s var(--e-out) infinite; }
 .act[data-id='talk'][data-state='ready']::before { border-color: color-mix(in srgb, var(--lg-on-accent) 45%, transparent); }
 
 /* micro-interactions: grow on hover, squash on press, a flash when it comes back, a shake when it cannot */
 @media (hover: hover) and (pointer: fine) {
   .act:hover { transform: scale(1.07); }
-  button.thing:hover, .iconBtn:hover { transform: scale(1.05); border-color: var(--ink-dim); }
+  button.thing:hover, .iconBtn:hover, .pause:hover { transform: scale(1.08); }
   .mapBtn:hover { transform: scale(1.04); }
 }
 .act:active, .act[data-press='true'] { transform: scale(1.08, .86); transition-duration: 60ms; }
-button.thing:active, .iconBtn:active { transform: scale(.94); }
+button.thing:active, .iconBtn:active, .pause:active { transform: scale(.9); }
 .act[data-flash='true'] { animation: hudReady var(--m-slow) var(--e-spring); }
 .act[data-flash='true']::after { content: ''; position: absolute; inset: -6px; border-radius: 50%; border: 2px solid var(--lg-accent); pointer-events: none; animation: hudBurst var(--m-slow) var(--e-out) forwards; }
 .act[data-deny='true'] { animation: hudShake 320ms var(--e-out); --ringc: var(--deny); color: var(--deny); }
@@ -175,40 +207,35 @@ button.thing:active, .iconBtn:active { transform: scale(.94); }
 @keyframes hudReady { 0% { transform: scale(.92); } 55% { transform: scale(1.12); filter: brightness(1.35); } 100% { transform: scale(1); } }
 @keyframes hudBurst { from { transform: scale(.9); opacity: 1; } to { transform: scale(1.35); opacity: 0; } }
 @keyframes hudShake { 0%, 100% { transform: translateX(0); } 18% { transform: translateX(-6px); } 36% { transform: translateX(5px); } 54% { transform: translateX(-4px); } 72% { transform: translateX(2px); } }
-@keyframes hudBeat { from { box-shadow: 0 0 0 0 transparent; } to { box-shadow: inset 0 0 0 1px var(--lg-accent); } }
+@keyframes hudBeat { from { opacity: 1; } to { opacity: .55; } }
+@keyframes hudCall { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--lg-accent) 55%, transparent); } 70%, 100% { box-shadow: 0 0 0 14px transparent; } }
 @keyframes hudIn { from { opacity: 0; transform: translateY(8px); } }
+@keyframes hudJob { 0% { opacity: 0; transform: translateY(6px); filter: brightness(1.8); } 60% { opacity: 1; } 100% { transform: none; filter: none; } }
+@keyframes hudGrain { 0% { background-position: 0 0; } 33% { background-position: -30px 20px; } 66% { background-position: 25px -30px; } 100% { background-position: 0 0; } }
 
-/* the phone: the three thumb buttons sit on an arc, the camera tucked above */
+/* the phone: the four thumb buttons on an arc — eyes and bag tucked over talk and sprint */
 .acts[data-touch='true'] { display: grid; grid-template-columns: auto auto; grid-template-rows: auto auto; align-items: end; justify-items: center; gap: var(--tap-gap) var(--s-3); }
+.acts[data-touch='true'] .act[data-id='bag'] { grid-column: 1; grid-row: 1; justify-self: end; margin-block-end: -2px; }
 .acts[data-touch='true'] .act[data-id='cam'] { grid-column: 2; grid-row: 1; }
-.acts[data-touch='true'] .act[data-id='talk'] { grid-column: 1; grid-row: 2; margin-block-end: 6px; }
+.acts[data-touch='true'] .act[data-id='talk'] { grid-column: 1; grid-row: 2; margin-block-end: 8px; }
 .acts[data-touch='true'] .act[data-id='sprint'] { grid-column: 2; grid-row: 2; }
-.acts[data-touch='true'] kbd { display: none; }
+.hud[data-touch='true'] kbd { display: none; }
 
-/* who is in reach: the name sits on the bar, over the button that talks to them */
-.reach { display: inline-flex; align-items: center; gap: var(--s-2); min-block-size: 36px; padding: 0 var(--s-3) 0 6px; border-radius: var(--r-chip); font-size: var(--t-sm); animation: hudIn var(--m-base) var(--e-out) both; max-inline-size: min(70vw, 22rem); }
+/* who is in reach: the name sits on the arc, over the button that talks to them */
+.reach { display: inline-flex; align-items: center; gap: var(--s-2); min-block-size: 36px; padding: 0 var(--s-3) 0 6px; border-radius: var(--r-chip); font-size: var(--t-sm); animation: hudIn var(--m-base) var(--e-out) both; max-inline-size: min(62vw, 22rem); }
 .reach kbd, .reach > i { flex: none; min-inline-size: 24px; block-size: 24px; display: grid; place-items: center; border-radius: 6px; background: var(--lg-accent); color: var(--lg-on-accent); font-family: var(--lg-head); font-style: normal; font-size: .8125rem; }
 .reach > i svg { inline-size: 15px; block-size: 15px; }
 .reach span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-/* small round icon buttons (pause, the table) */
-.iconBtn { position: relative; inline-size: var(--tap); block-size: var(--tap); display: inline-grid; place-items: center; padding: 0; border-radius: 14px; cursor: pointer; transition: transform var(--m-fast) var(--e-out), border-color var(--m-base); }
-.iconBtn svg { inline-size: 20px; block-size: 20px; }
-.iconBtn > kbd { position: absolute; inset-block-end: -5px; inset-inline-end: -5px; min-inline-size: 18px; block-size: 18px; padding-inline: 3px; display: grid; place-items: center; border-radius: 5px; background: var(--lg-cream); color: var(--lg-navy); font-family: var(--lg-head); font-size: .625rem; }
-.hud[data-touch='true'] kbd { display: none; }
-
-/* the transient lines: never in the middle — the voice at the foot between the corners, a banner and a place under the masthead */
-.voice { position: absolute; inset-inline: 0; inset-block-end: calc(var(--pad-b) + 200px); margin: 0 auto; inline-size: fit-content; max-inline-size: min(calc(100vw - 32px), 26rem); padding: var(--s-2) var(--s-4); font-style: italic; font-size: var(--t-sm); line-height: 1.35; text-align: center; pointer-events: none; animation: hudIn var(--m-slow) var(--e-out) both; }
-.top { position: absolute; inset-inline: 0; inset-block-start: calc(var(--pad-t) + 128px); display: grid; justify-items: center; gap: var(--s-2); pointer-events: none; }
-.banner { display: grid; justify-items: center; gap: 2px; padding: var(--s-2) var(--s-5) 10px; border-radius: var(--r-card); background: var(--lg-accent); color: var(--lg-on-accent); text-align: center; max-inline-size: calc(100vw - 32px); animation: hudDrop var(--m-slow) var(--e-spring) both; }
-.banner b { font-family: var(--lg-head); font-weight: 400; font-size: var(--t-xl); letter-spacing: .06em; text-transform: uppercase; line-height: 1; }
-.banner span { font-size: var(--t-sm); }
-.banner[data-kind='minor'] { background: var(--glass); color: var(--ink); border: 1px solid var(--lg-accent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
-.banner[data-kind='minor'] b { font-size: var(--t-lg); }
-.place { padding: 6px var(--s-4) var(--s-2); text-align: center; animation: hudDrop var(--m-slow) var(--e-out) both; }
-.place small { display: block; font-size: var(--t-2xs); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-dim); }
-.place b { font-family: var(--lg-head); font-weight: 400; font-size: var(--t-lg); text-transform: uppercase; letter-spacing: .05em; }
-@keyframes hudDrop { from { opacity: 0; transform: translateY(-12px) scale(.96); } }
+/* his voice: a film's subtitle at the foot, beside the thumbs */
+.voice {
+  position: absolute; inset-inline-start: var(--pad-s); inset-block-end: calc(var(--pad-b) + 4px); margin: 0;
+  max-inline-size: calc(100% - var(--pad-s) - var(--pad-e) - 184px); padding: 6px 10px; border-radius: 6px;
+  font-style: italic; font-size: var(--t-md); line-height: 1.3; color: var(--lg-cream);
+  background: color-mix(in srgb, var(--life-scene-cinema-bar) 62%, transparent);
+  text-shadow: 0 1px 2px var(--life-scene-black); pointer-events: none; animation: hudIn var(--m-slow) var(--e-out) both;
+  box-decoration-break: clone; -webkit-box-decoration-break: clone;
+}
 
 /* the coach (first run, phone) and the stick */
 .coach { position: absolute; inset-inline: var(--s-4); inset-block-end: calc(var(--pad-b) + 176px); max-inline-size: 22rem; margin-inline: auto; padding: var(--s-3) var(--s-4); display: grid; gap: var(--s-2); pointer-events: auto; animation: hudIn var(--m-slow) var(--e-out) .5s both; }
@@ -217,70 +244,79 @@ button.thing:active, .iconBtn:active { transform: scale(.94); }
 .stickZone { position: absolute; inset-block: 32% 0; inset-inline-start: 0; inline-size: 56%; pointer-events: auto; touch-action: none; }
 .hud[data-hand='left'] .stickZone { inset-inline: auto 0; }
 
-/* ───── his layout: left thumb mirrors the corners ───── */
-.hud[data-hand='left'] .bl { inset-inline: auto var(--pad-e); justify-items: end; }
-.hud[data-hand='left'] .br { inset-inline: var(--pad-s) auto; justify-items: start; }
+/* a play glass is up: the stub steps back so the strip is the one thing */
+.hud[data-quiet='true'] .stub { display: none; }
+
+/* ───── his layout: left thumb mirrors the arc ───── */
+.hud[data-hand='left'] .thumbs { inset-inline: var(--pad-s) auto; justify-items: start; }
+.hud[data-hand='left'] .voice { inset-inline: auto var(--pad-e); }
+.hud[data-hand='left'] .acts[data-touch='true'] .act[data-id='bag'] { grid-column: 2; justify-self: start; }
 .hud[data-hand='left'] .acts[data-touch='true'] .act[data-id='cam'] { grid-column: 1; }
 .hud[data-hand='left'] .acts[data-touch='true'] .act[data-id='talk'] { grid-column: 2; }
 .hud[data-hand='left'] .acts[data-touch='true'] .act[data-id='sprint'] { grid-column: 1; }
 
-/* ───── the phone ───── */
-@media (max-width: 899px) {
-  /* on a phone the bottom belongs to the thumbs and the boy: what he reads lives on top. The ticket is a strip under the
-     masthead (its top is measured: --mast-h), his breath rides on the sprint button's ring, and nothing sits over him. */
-  .hud[data-touch='true'] .bl { inset-block: calc(var(--pad-t) + var(--mast-h, 96px) + var(--s-1)) auto; }
-  .hud[data-touch='true'][data-hand='left'] .bl { inset-inline: var(--pad-s) auto; justify-items: start; }
-  .hud[data-touch='true'] .ticket { inline-size: var(--mast-w, 15rem); padding-block: 6px; gap: 2px; grid-template-columns: 1fr auto; align-items: center; column-gap: var(--s-2); }
-  .hud[data-touch='true'] .hello { grid-column: 1 / -1; }
-  .hud[data-touch='true'] .hello b { font-size: var(--t-sm); }
-  .hud[data-touch='true'] .hello small { display: none; }
-  .hud[data-touch='true'] .meters { grid-column: 1 / -1; }
-  .hud[data-touch='true'] [data-meter='breath'] { display: none; }
-  .hud[data-touch='true'] .things { grid-column: 1 / -1; flex-wrap: nowrap; }
-  .hud[data-touch='true'] .thing { min-block-size: 30px; padding-inline: 8px; }
-  .hud[data-touch='true'] .thing[data-word] > span { display: none; }
-  .hud[data-touch='true'] .meter { grid-template-columns: 3.6em 1fr auto; }
-  .hud[data-touch='true'] .top { inset-block-start: calc(var(--stack-b, 200px) + var(--s-2)); }
-  .hud[data-touch='true'] .voice { inset-block-end: calc(var(--pad-b) + 210px); }
-}
+/* ───── the smallest phones ───── */
 @media (max-width: 359px) {
-  .mapBtn { inline-size: 76px; block-size: 76px; }
-  .mast { inline-size: calc(100vw - var(--pad-s) - var(--pad-e) - 84px - var(--tap-gap)); }
+  .hud { --map: 64px; }
   .job b { font-size: var(--t-md); }
   .act[data-id='sprint'] { --size: 76px; }
-  .act[data-id='talk'] { --size: 62px; }
+  .act[data-id='talk'] { --size: 60px; }
+  .act[data-id='cam'], .act[data-id='bag'] { --size: 48px; }
+  .heart > i { display: none; }
 }
-@media (max-block-size: 700px) and (max-width: 899px) { .hud[data-touch='true'] .bl { inset-block-end: calc(var(--pad-b) + 142px); } .top { inset-block-start: calc(var(--pad-t) + 112px); } }
+@media (min-width: 420px) and (max-width: 899px) { .hud { --map: 84px; } }
 
-/* ───── the desk: its own layout ───── */
+/* ───── a phone on its side: the cluster narrows to the top-left, the map top-right, the arc smaller ───── */
+@media (orientation: landscape) and (max-height: 520px) {
+  .hud { --map: 64px; --pad-s: max(var(--s-3), env(safe-area-inset-left, 0px)); --pad-e: max(var(--s-3), env(safe-area-inset-right, 0px)); }
+  .top { grid-template-columns: minmax(0, 23rem) 1fr auto; }
+  .side { grid-column: 3; }
+  .job b { font-size: var(--t-md); -webkit-line-clamp: 1; }
+  .act[data-id='sprint'] { --size: 70px; }
+  .act[data-id='talk'] { --size: 58px; }
+  .act[data-id='cam'], .act[data-id='bag'] { --size: 48px; }
+  .acts[data-touch='true'] { display: flex; align-items: flex-end; gap: var(--s-2); }
+  .acts[data-touch='true'] .act { margin: 0; }
+  .acts[data-touch='true'] .act[data-id='talk'] { margin-block-end: 6px; }
+  .hud[data-hand='left'] .acts[data-touch='true'] { flex-direction: row-reverse; }
+  .voice { max-inline-size: 44%; }
+  .stickZone { inset-block: 25% 0; inline-size: 45%; }
+}
+
+/* ───── the desk: its own layout — masthead top-left, map top-right, one bar of five keys bottom-right ───── */
 @media (min-width: 900px) {
-  .mast { inline-size: 27rem; padding: var(--s-3) var(--s-4); }
-  .mastTop { font-size: var(--t-xs); }
-  .mastTop b { font-size: var(--t-lg); }
+  .hud { --map: 152px; --pad-t: max(var(--s-4), env(safe-area-inset-top, 0px)); --pad-b: max(var(--s-4), env(safe-area-inset-bottom, 0px)); --pad-s: 20px; --pad-e: 20px; }
+  .top { grid-template-columns: minmax(0, 28rem) 1fr auto; }
+  .side { grid-column: 3; }
+  .mast { padding: var(--s-2) var(--s-4) 0 calc(var(--s-4) + 8px); }
+  .mast::before { inline-size: 8px; }
+  .hello { display: inline; font-size: var(--t-sm); color: var(--ink-dim); }
+  .clock { font-size: var(--t-lg); }
+  .kick { font-size: var(--t-xs); flex: 0 1 auto; }
+  .pause { inline-size: 48px; block-size: 48px; }
+  .pause::after { inset: 0; }
+  .pause > kbd { display: grid; position: absolute; inset-block-end: -4px; inset-inline-end: -4px; min-inline-size: 18px; block-size: 16px; padding-inline: 3px; place-items: center; border-radius: 4px; background: var(--lg-cream); color: var(--lg-navy); font-family: var(--lg-head); font-size: .5625rem; letter-spacing: 0; }
   .job b { font-size: var(--t-xl); }
   .job[data-free='true'] b { font-size: var(--t-lg); }
-  .mapBtn { inline-size: 168px; block-size: 168px; }
-  .tr { grid-template-columns: auto auto; align-items: start; }
-  .trRow { flex-direction: column; order: -1; }
-  .ticket { inline-size: 21rem; padding: var(--s-3) var(--s-4) var(--s-3) calc(var(--s-4) + 6px); gap: var(--s-2); }
-  .ticket::before { inline-size: 8px; }
-  .hello b { font-size: var(--t-lg); }
-  .meter { font-size: var(--t-xs); }
-  .meter > i { block-size: 8px; border-radius: 4px; }
-  .acts { gap: var(--s-3); padding: var(--s-3); border-radius: 44px; }
-  .act, .act[data-id='sprint'], .act[data-id='talk'], .act[data-id='cam'] { --size: 64px; }
+  .stub { margin-inline: calc(-1 * (var(--s-4) + 8px)) calc(-1 * var(--s-4)); padding-inline: calc(var(--s-4) + 8px) var(--s-4); min-block-size: 40px; gap: var(--s-4); }
+  .heart > i { inline-size: 72px; block-size: 6px; }
+  .breath { display: inline-flex; align-items: center; margin-inline-start: auto; }
+  .breath > i { position: relative; inline-size: 72px; block-size: 6px; border-radius: 3px; background: color-mix(in srgb, var(--lg-cream) 16%, transparent); overflow: hidden; }
+  .mapBtn > kbd { min-inline-size: 22px; block-size: 22px; display: grid; place-items: center; border-radius: 6px; background: var(--lg-cream); color: var(--lg-navy); font-family: var(--lg-head); font-size: .75rem; inset-block-end: 8px; inset-inline-end: 8px; }
+  .acts { gap: var(--s-3); padding: var(--s-3); border-radius: 48px; }
+  .act, .act[data-id='sprint'], .act[data-id='talk'], .act[data-id='cam'], .act[data-id='bag'] { --size: 64px; }
+  .act[data-id='cam'] > span, .act[data-id='bag'] > span { display: inline; }
   .act > span { font-size: .625rem; }
-  .voice { inset-block-end: calc(var(--pad-b) + 24px); font-size: var(--t-md); max-inline-size: 34rem; }
-  .top { inset-block-start: calc(var(--pad-t) + 8px); }
+  .act[data-id='sprint'] svg { inline-size: 24px; block-size: 24px; }
+  .voice { inset-inline: 0; inset-block-end: calc(var(--pad-b) + 112px); margin-inline: auto; inline-size: fit-content; max-inline-size: 38rem; text-align: center; font-size: var(--t-lg); padding: 8px 16px; }
+  .stickZone { display: none; }
 }
-/* a wide desk keeps the job's card clear of the place line in the middle */
-@media (min-width: 900px) and (max-width: 1199px) { .top { inset-block-start: calc(var(--pad-t) + 150px); } }
 
-/* ───── reduced motion: no grow, no squash, no shake, no slide; the states stay (colour and shape) ───── */
+/* ───── reduced motion: no grow, no squash, no shake, no slide, still grain; the states stay (colour and shape) ───── */
 @media (prefers-reduced-motion: reduce) {
   .hud *, .hud *::before, .hud *::after { animation: none !important; transition-duration: 0s !important; }
-  .act:hover, .act:active, .act[data-press='true'], button.thing:hover, button.thing:active, .iconBtn:hover, .iconBtn:active, .mapBtn:hover { transform: none !important; }
-  .hud[data-hidden='true'] .tl, .hud[data-hidden='true'] .tr, .hud[data-hidden='true'] .bl, .hud[data-hidden='true'] .br { transform: none; }
+  .act:hover, .act:active, .act[data-press='true'], button.thing:hover, button.thing:active, .iconBtn:hover, .iconBtn:active, .mapBtn:hover, .pause:hover, .pause:active { transform: none !important; }
+  .hud[data-hidden='true'] .top, .hud[data-hidden='true'] .thumbs { transform: none; }
   .act[data-flash='true'] { outline: 2px solid var(--lg-accent); outline-offset: 3px; }
   .act[data-deny='true'] { outline: 2px solid var(--deny); outline-offset: 3px; }
 }

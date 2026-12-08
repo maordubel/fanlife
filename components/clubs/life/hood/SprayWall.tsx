@@ -8,18 +8,31 @@
 import {useEffect, useRef, useState} from 'react'
 import {LAYERS, SPRAY_FEEL, SPRAY_H, SPRAY_W, decalOf, inDesign, liftStencil, newSpray, nextLayer, placeStencil, shake, sprayResult, sprayStep, stencilLets, tapLayer, type Layer, type SprayEvent, type SprayResult} from '@/lib/life/hood/spray'
 import css from './hood.module.css'
+import w3 from './acts3d/acts3d.module.css'
+import {sprayCell, sprayFrame, sprayLens, sprayPlane, type Anchor, type ArenaFrame, type L3} from '@/lib/life/hood/acts3d'
+import {touchOn} from '@/lib/life/hood/acts3d/project'
 
 type W = (k: string, extra?: Record<string, string>) => string
 
-export function SprayWall({w, palette, cue, onDone}: {w: W; palette: [string, string, string]; cue: (name: string) => void; onDone: (r: SprayResult, decal: string) => void}) {
+/** the wall in the street (acts3d): where it is, where he stood, and the frame the stage draws it from */
+export type SprayWorld = {anchor: Anchor; from: L3; frameRef: {current: ArenaFrame | null}}
+
+export function SprayWall({w, palette, cue, onDone, world}: {w: W; palette: [string, string, string]; cue: (name: string) => void; onDone: (r: SprayResult, decal: string) => void
+  /** played on the wall in the street (the camera over his shoulder, his own arm on the can) instead of on a card */
+  world?: SprayWorld | null}) {
   const cv = useRef<HTMLCanvasElement>(null), box = useRef<HTMLElement>(null)
   const st = useRef(newSpray()), finger = useRef<{x: number; y: number} | null>(null), dist = useRef(0.35), cardMode = useRef(false)
   const [, setTick] = useState(0), [card, setCard] = useState(false), [layer, setLayer] = useState<Layer>(0)
   const lastCue = useRef<Record<string, number>>({})
+  /** the pop of a covered layer: the wall flashes the layer's colour and the chip jumps (none under reduced motion) */
+  const popT = useRef(-9)
+  // in the street: the visible part of the glass (between the words and the controls), where the finger meets the wall
+  const pad = useRef<HTMLDivElement>(null), view = useRef({aspect: 0.5, center: {x: 0.5, y: 0.5}}), aim = useRef<L3 | null>(null), born = useRef(performance.now())
 
   const feel = (evs: SprayEvent[]) => {
     const now = performance.now()
     for (const e of new Set(evs)) {
+      if (e === 'covered') popT.current = now
       const f = SPRAY_FEEL[e]
       // the hiss is a loop of short samples, not one per frame
       if (f.cue && now - (lastCue.current[e] ?? 0) > (e === 'hiss' ? 260 : e === 'sputter' ? 120 : 60)) { cue(f.cue); lastCue.current[e] = now }
@@ -48,6 +61,9 @@ export function SprayWall({w, palette, cue, onDone}: {w: W; palette: [string, st
       // the card on the wall
       if (s.stencil) { g.globalAlpha = 0.55; g.fillStyle = cardInk
         for (let y = 0; y < SPRAY_H; y++) for (let x = 0; x < SPRAY_W; x++) if (!stencilLets(s.stencil, x, y) && Math.hypot(x - s.stencil.x, (y - s.stencil.y) * 1.45) < 13) g.fillRect(x * sx, y * sy, sx + 0.5, sy + 0.5) }
+      // a covered layer lands: a ring of its colour sweeps out from the middle of the piece
+      const k = (performance.now() - popT.current) / 500
+      if (k >= 0 && k < 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) { g.globalAlpha = 1 - k; g.strokeStyle = palette[s.layer]; g.lineWidth = 10 * (1 - k) + 2; g.beginPath(); g.arc(cw / 2, ch / 2, 40 + k * cw * 0.45, 0, Math.PI * 2); g.stroke() }
       g.globalAlpha = 1
     }
     const loop = (now: number) => {
@@ -56,26 +72,40 @@ export function SprayWall({w, palette, cue, onDone}: {w: W; palette: [string, st
       if (finger.current && !cardMode.current) feel(sprayStep(s, {dt, at: finger.current, dist: dist.current}))
       else sprayStep(s, {dt, at: null, dist: dist.current})
       draw(); setTick(t => (t + 1) % 1e6)
+      if (world) {
+        const r = box.current?.getBoundingClientRect(), f = pad.current?.getBoundingClientRect()
+        if (r && r.height > 0) view.current = {aspect: r.width / r.height, center: f && f.height > 40 ? {x: (f.left + f.width / 2 - r.left) / r.width, y: (f.top + f.height / 2 - r.top) / r.height} : {x: 0.5, y: 0.5}}
+        const k = Math.min(1, (now - born.current) / 1400), still = matchMedia('(prefers-reduced-motion: reduce)').matches
+        world.frameRef.current = sprayFrame({anchor: world.anchor, aspect: view.current.aspect, center: view.current.center, canvas: cv.current, aim: finger.current ? aim.current : null, hiss: !!finger.current && !cardMode.current, t: (now - born.current) / 1000, still, entry: k < 1 && !still ? {k, from: world.from} : null})
+      }
       raf = requestAnimationFrame(loop)
     }
     raf = requestAnimationFrame(loop)
     // a real shake of the phone shakes the can
     const motion = (e: DeviceMotionEvent) => { const a = e.acceleration; if (a && Math.hypot(a.x ?? 0, a.y ?? 0, a.z ?? 0) > 14) feel(shake(st.current, 0.12)) }
     window.addEventListener('devicemotion', motion)
-    return () => { cancelAnimationFrame(raf); window.removeEventListener('devicemotion', motion) }
+    return () => { cancelAnimationFrame(raf); window.removeEventListener('devicemotion', motion); if (world) world.frameRef.current = null }
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [palette])
 
-  const cell = (e: React.PointerEvent) => { const r = cv.current!.getBoundingClientRect(); return {x: ((e.clientX - r.left) / r.width) * SPRAY_W, y: ((e.clientY - r.top) / r.height) * SPRAY_H} }
+  const cell = (e: React.PointerEvent): {x: number; y: number} | null => {
+    if (!world) { const r = cv.current!.getBoundingClientRect(); return {x: ((e.clientX - r.left) / r.width) * SPRAY_W, y: ((e.clientY - r.top) / r.height) * SPRAY_H} }
+    // in the street: through his own lens onto the wall, then across the piece
+    const r = box.current!.getBoundingClientRect(), {aspect, center} = view.current
+    aim.current = touchOn(sprayLens(aspect, center), aspect, (e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height, sprayPlane)
+    return sprayCell(aim.current, SPRAY_W, SPRAY_H)
+  }
   const down = (e: React.PointerEvent) => {
     e.currentTarget.setPointerCapture(e.pointerId)
-    if (cardMode.current) { const c = cell(e); feel(placeStencil(st.current, c.x, c.y)); cardMode.current = false; setCard(true); return }
-    finger.current = cell(e)
+    const c = cell(e)
+    if (!c) return
+    if (cardMode.current) { feel(placeStencil(st.current, c.x, c.y)); cardMode.current = false; setCard(true); return }
+    finger.current = c
   }
   const s = st.current, can = s.can[s.layer]!, out = can <= 0
   const finish = () => { const r = sprayResult(st.current); onDone(r, decalOf(st.current)) }
   return (
-    <section ref={box} className={css.lgScreen + ' ' + css.lgSpray} data-solid="true" aria-label={w('hood.spray.kicker')} data-life="hood-spray" data-layer={LAYERS[layer]}>
+    <section ref={box} className={css.lgScreen + ' ' + css.lgSpray + (world ? ' ' + w3.sprayWorld : '')} data-solid={world ? undefined : 'true'} aria-label={w('hood.spray.kicker')} data-life="hood-spray" data-layer={LAYERS[layer]} data-world={!!world}>
       <div className={css.lgSprayTop}>
         <p className={css.lgKicker}>{w('hood.spray.kicker')}</p>
         <h1 className={css.lgSprayGoal}>{w(`hood.spray.goal.${layer}`)}</h1>
@@ -83,6 +113,7 @@ export function SprayWall({w, palette, cue, onDone}: {w: W; palette: [string, st
       </div>
       <canvas ref={cv} width={SPRAY_W * 16} height={SPRAY_H * 16} className={css.lgSprayWall} role="img" aria-label={card ? w('hood.spray.wall') : cardMode.current ? w('hood.spray.place') : w('hood.spray.wall')}
         onPointerDown={down} onPointerMove={e => { if (finger.current) finger.current = cell(e) }} onPointerUp={() => { finger.current = null }} onPointerCancel={() => { finger.current = null }} />
+      {world && <div ref={pad} className={w3.spraySurface} data-life="spray-street" onPointerDown={down} onPointerMove={e => { if (finger.current) finger.current = cell(e) ?? finger.current }} onPointerUp={() => { finger.current = null }} onPointerCancel={() => { finger.current = null }} />}
       <div className={css.lgSprayMeters} aria-hidden="true">
         <span className={css.lgSprayMeter} data-low={can < 0.2}><i style={{inlineSize: `${Math.round(can * 100)}%`, background: palette[s.layer]}} />{w('hood.spray.can')}</span>
         <span className={css.lgSprayMeter}><i style={{inlineSize: `${Math.round(s.shake * 100)}%`}} />{w('hood.spray.shaken')}</span>

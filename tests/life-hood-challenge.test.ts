@@ -22,7 +22,8 @@ describe('no default clock', () => {
       expect(m.approaches.some(a => a.id === way), k).toBe(true)
       expect(clockOf(challengeFor(m, way)), k).toBeNull()
     }
-    for (const m of MISSIONS) if (m.stage !== 'child') for (const a of m.approaches) expect(clockOf(challengeFor(m, a.id)), `${m.id}/${a.id}`).toBeNull()
+    // past childhood a clock is only the story's own deadline on a dated night (rule life-play-ways: the S1E6 away bus)
+    for (const m of MISSIONS) if (m.stage !== 'child' && !m.template) for (const a of m.approaches) expect(clockOf(challengeFor(m, a.id)), `${m.id}/${a.id}`).toBeNull()
   })
   it('every clock that is left names a reason and belongs to a row of the table', () => {
     for (const m of MISSIONS) for (const a of m.approaches) { const k = clockOf(challengeFor(m, a.id)); if (k) { expect(`${m.id}/${a.id}` in CHALLENGES).toBe(true); expect(k.reason.length).toBeGreaterThan(0); expect(k.seconds).toBeGreaterThan(0) } }

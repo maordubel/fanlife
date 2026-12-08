@@ -1,0 +1,149 @@
+'use client'
+/**
+ * LIFE · the game — THE ACT SHELL (round 4): one frame for every act, the canvas ones (`ActCard`) and the in-world ones.
+ *   intro   the playfield full-bleed, playing itself under a ghost hand, the act's name big and one goal line; Play.
+ *   count   3 · 2 · 1 · GO over the playfield, a sound and a buzz on each beat.
+ *   play    the HUD sits outside the playfield: a timer ring, a counter or a progress bar, the streak.
+ *   result  one to three stars stamped, the verdict, the one number that mattered, how the story changes; Retry · Continue.
+ * Phone first (the playfield on top, everything else under the thumb); on a wide screen the playfield grows and the
+ * words and the HUD move into a side panel. Reduced motion: no stamp drop, no pulse, the numbers simply change.
+ * The pure half (timings, stars, stat, story line) is `lib/life/hood/acts/shell.ts`; words come in through `w`.
+ */
+import {useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode} from 'react'
+import {COUNT, countBeat, introGoalKey, starsOf, type ShellHud, type ShellPhase} from '@/lib/life/hood/acts/shell'
+import type {Tier} from '@/lib/life/hood/acts/juice'
+import {sfx} from '@/lib/life/hood/sfx'
+import css from './ActShell.module.css'
+
+type W = (k: string, extra?: Record<string, string>) => string
+const buzz = (p: number | number[]) => { try { navigator.vibrate?.(p) } catch { /* no buzz here */ } }
+
+/** the flow of one act: intro → count → play → result, and Retry straight back into the count */
+export function useActFlow(o: {reduced?: boolean; onGo?: () => void} = {}) {
+  const [phase, setPhase] = useState<ShellPhase>('intro')
+  const [countT, setCountT] = useState(0)
+  const go = useRef(o.onGo); go.current = o.onGo
+  useEffect(() => {
+    if (phase !== 'count') return
+    const t0 = performance.now(); let last = -1, raf = 0
+    const loop = (now: number) => {
+      const t = (now - t0) / 1000, beat = Math.floor(t / COUNT.beatS)
+      if (beat !== last && beat < COUNT.beats.length) { last = beat; const b = COUNT.beats[beat]; if (b === 'go') { sfx('whistle'); buzz([20, 30, 40]) } else { sfx('tick'); buzz(14) } }
+      setCountT(t)
+      if (beat >= COUNT.beats.length) { setPhase('play'); go.current?.(); return }
+      raf = requestAnimationFrame(loop)
+    }
+    raf = requestAnimationFrame(loop)
+    return () => cancelAnimationFrame(raf)
+  }, [phase])
+  const start = useCallback(() => { setCountT(0); setPhase('count') }, [])
+  const finish = useCallback(() => setPhase('result'), [])
+  return {phase, countT, start, finish, retry: start}
+}
+
+export type ShellOutcome = {tier: Tier; stat: {key: string; vars: Record<string, string>} | null; story: string; progress: number}
+
+export function ActShell({w, act, flow, hud, streak = 0, outcome, canRetry, reduced = false, aspect, playfield, tapLabel, onTap, onRetry, onContinue, onLeave, hint}: {
+  w: W
+  act: string
+  flow: ReturnType<typeof useActFlow>
+  hud: ShellHud
+  streak?: number
+  outcome: ShellOutcome | null
+  canRetry: boolean
+  reduced?: boolean
+  /** the playfield's width over its height */
+  aspect: number
+  playfield: ReactNode
+  /** the TAP way's button (kept for everyone who cannot drag) */
+  tapLabel: string
+  onTap: () => void
+  onRetry: () => void
+  onContinue: () => void
+  onLeave: () => void
+  /** the in-scene hint after a stall (a line in the panel, never over the playfield) */
+  hint?: string | null
+}) {
+  const {phase} = flow, beat = phase === 'count' ? countBeat(flow.countT) : null
+  const title = w(`story.act.${act}.title`), goal = w(introGoalKey(act))
+  const stars = outcome ? starsOf(outcome.tier) : 0
+  const style = {'--act-aspect': String(aspect)} as CSSProperties
+  return (
+    <section className={css.shell} style={style} data-life="hood-act" data-act={act} data-phase={phase} data-done={phase === 'result'} data-tier={outcome?.tier} data-reduced={reduced} aria-label={title}>
+      <div className={css.stage}>
+        {phase === 'play' && <Hud w={w} hud={hud} streak={streak} reduced={reduced} where="top" />}
+        <div className={css.field} data-life="act-field">
+          {playfield}
+          {phase === 'intro' && <div className={css.introVeil} aria-hidden="true"><span className={css.demoTag}>{w('story.act.shell.watch')}</span></div>}
+          {beat && <div className={css.count} aria-live="assertive" key={beat} data-beat={beat}><span>{beat === 'go' ? w('story.act.shell.go') : beat}</span></div>}
+          {phase === 'result' && outcome && <div className={css.resultVeil} aria-hidden="true" />}
+        </div>
+      </div>
+
+      <div className={css.panel}>
+        {phase === 'intro' && (
+          <div className={css.intro}>
+            <p className={css.kicker}>{w('story.act.shell.kicker')}</p>
+            <h1 className={css.title}>{title}</h1>
+            <p className={css.goal}>{goal}</p>
+            <button type="button" className={'min-h-tap ' + css.play} data-life="act-play" onClick={flow.start} autoFocus><PlayIcon /><span>{w('story.act.shell.play')}</span></button>
+            <button type="button" className={'min-h-tap ' + css.quiet} data-life="act-done" onClick={onLeave}>{w('story.act.leave')}</button>
+          </div>
+        )}
+        {(phase === 'count' || phase === 'play') && (
+          <div className={css.playing}>
+            <div className={css.sideHead}><p className={css.kicker}>{title}</p><p className={css.goalSmall}>{goal}</p></div>
+            {phase === 'play' && <Hud w={w} hud={hud} streak={streak} reduced={reduced} where="side" />}
+            <p className={css.hint} aria-live="polite" data-life="act-hint">{hint ?? ''}</p>
+            <div className={css.row}>
+              <button type="button" className={css.assist} data-life="act-tap" disabled={phase !== 'play'} onClick={onTap}><HandIcon /><span>{tapLabel}</span></button>
+              <button type="button" className={css.leave} data-life="act-done" onClick={onLeave} aria-label={w('story.act.leave')}><CloseIcon /></button>
+            </div>
+          </div>
+        )}
+        {phase === 'result' && outcome && (
+          <div className={css.result} data-tier={outcome.tier} role="status">
+            <div className={css.stars} aria-label={w('story.act.shell.stars', {n: String(stars)})}>
+              {[1, 2, 3].map(i => <span key={i} className={css.star} data-on={i <= stars} style={{'--i': i} as CSSProperties}><StarIcon /></span>)}
+            </div>
+            <p className={css.verdict}>{w(`story.act.tier.${outcome.tier}`)}</p>
+            <p className={css.verdictLine}>{w(`story.act.verdict.${outcome.tier}`)}</p>
+            <p className={css.stat} data-life="act-stat">{outcome.stat ? w(outcome.stat.key, outcome.stat.vars) : w('story.act.shell.progress', {n: String(Math.round(outcome.progress * 100))})}</p>
+            <p className={css.story} data-life="act-story"><StoryIcon />{w(outcome.story)}</p>
+            <div className={css.row}>
+              {canRetry && <button type="button" className={css.retry} data-life="act-again" onClick={onRetry} autoFocus><RetryIcon /><span>{w('story.act.shell.retry')}</span></button>}
+              <button type="button" className={css.cont} data-primary={!canRetry} data-life="act-continue" onClick={onContinue}><span>{w('story.act.carry-on')}</span><ArrowIcon /></button>
+            </div>
+          </div>
+        )}
+      </div>
+    </section>
+  )
+}
+
+/** the HUD: the clock as a ring with its seconds, the goal as a counter or a bar, the streak when it runs */
+function Hud({w, hud, streak, reduced, where}: {w: W; hud: ShellHud; streak: number; reduced: boolean; where: 'top' | 'side'}) {
+  const R = 20, C = 2 * Math.PI * R, last = hud.secs !== null && hud.secs <= 5
+  return (
+    <div className={css.hud} data-where={where} data-life={where === 'top' ? 'act-hud' : undefined} aria-hidden={where === 'side' ? true : undefined}>
+      <div className={css.ring} data-last={last && !reduced} aria-label={hud.secs === null ? undefined : w('story.act.shell.secs', {n: String(hud.secs)})}>
+        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r={R} className={css.ringBack} /><circle cx="24" cy="24" r={R} className={css.ringFront} style={{strokeDasharray: C, strokeDashoffset: C * (1 - (hud.clock ?? 1))}} /></svg>
+        <b>{hud.secs ?? ''}</b>
+      </div>
+      <div className={css.goalBox}>
+        {hud.count
+          ? <div className={css.pips} aria-label={w('story.act.shell.count', {n: String(hud.count.n), of: String(hud.count.of)})}>{Array.from({length: Math.min(12, hud.count.of)}, (_, i) => <i key={i} data-on={i < hud.count!.n} />)}<b>{hud.count.n}<small>/{hud.count.of}</small></b></div>
+          : <div className={css.bar} aria-label={w('story.act.shell.progress', {n: String(Math.round(hud.progress * 100))})}><i style={{inlineSize: `${Math.round(hud.progress * 100)}%`}} /></div>}
+      </div>
+      <div className={css.streak} data-on={streak >= 2} key={streak >= 2 ? streak : 0}>{streak >= 2 ? w('story.act.shell.streak', {n: String(streak)}) : null}</div>
+    </div>
+  )
+}
+
+const PlayIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor" /></svg>
+const HandIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5c0 3.6-2.4 6.5-6 6.5-2.6 0-4-1.2-5.3-3.2L4.4 14a1.5 1.5 0 0 1 2.5-1.6L9 15" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+const CloseIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" /></svg>
+const StarIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 6.1 6.6.7-5 4.5 1.4 6.6L12 17.2l-5.8 3.3 1.4-6.6-5-4.5 6.6-.7z" fill="currentColor" /></svg>
+const RetryIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+const ArrowIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+const StoryIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10l4 4v12H5z M15 4v4h4 M8 12h8M8 16h6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" /></svg>

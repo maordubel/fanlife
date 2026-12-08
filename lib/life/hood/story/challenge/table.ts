@@ -138,6 +138,7 @@ export const PLAY_PART: Readonly<Record<string, Effect[]>> = {
   'the-way-in/with-dad': [{bond: 'dad', n: 1}, {flag: 'story:lost-in-crowd'}],
   // the shared chapters (script/): his pace on the way up at nine, a step behind
   'f04-round/go': [{flag: 'script:F04:a-step-behind'}],
+  'last-away/hand': [{flag: 'script:LAST:went-ahead'}],
   'the-wall/kick-first': [{flag: 'story:end-of-the-row'}],
   'know-in-time/phone-box': [{flag: 'story:half-heard'}],
   'the-end/paint-night': [{flag: 'story:tifo-crooked'}],

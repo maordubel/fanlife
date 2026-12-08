@@ -74,7 +74,9 @@ export function loadSurface(name: SurfaceName, base = '/life/rush/tex'): Promise
 /** `gain`: these colour maps are lighter than the loom tiles (asphalt mean ~125 against ~35), so the tone the day lifts is scaled to match */
 /** `tint`: the asphalt map is a cool grey and the sky's fill is blue; a warm tint keeps the road a neutral-warm grey (measured
  *  on the 390 frames, 1.12.2026: road luminance 0.26 before the set, 0.56 at gain 0.34, 0.34 at 0.16: 0.125 with the tint) */
-export const SCN: Partial<Record<SurfaceName, {set: string; tile: number; gain: number; tint?: readonly [number, number, number]}>> = {asphalt: {set: 'asphalt', tile: 4, gain: 0.125, tint: [1.2, 1.02, 0.78]}, slabs: {set: 'sidewalk', tile: 0.8, gain: 0.72}}
+export const SCN: Partial<Record<SurfaceName, {set: string; tile: number; gain: number; tint?: readonly [number, number, number]}>> = {asphalt: {set: 'asphalt', tile: 4, gain: 0.125, tint: [1.2, 1.02, 0.78]}, slabs: {set: 'sidewalk', tile: 0.8, gain: 0.72},
+  // ONE look (owner, 7.12.2026 19:51): the flat's tiled floors wear the street's worn slabs, warmer and a little lighter indoors (no checker)
+  tiles: {set: 'sidewalk', tile: 1.2, gain: 0.86, tint: [1.08, 1.0, 0.88]}}
 const scnCache = new Map<string, Promise<Loaded | null>>()
 export function loadScn(name: SurfaceName, size: 512 | 1024, base = '/life/town/tex/scn'): Promise<Loaded | null> {
   const sp = SCN[name]; if (!sp) return Promise.resolve(null)

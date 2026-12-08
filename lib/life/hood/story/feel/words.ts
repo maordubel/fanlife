@@ -14,8 +14,8 @@ export const FEEL_WORDS: Record<string, string> = {
   'feel.spend.first-away.pack-the-bag.line': '“Coach leaves at six. Food for the road, or a card to ring home?”',
   'feel.spend.first-away.pack-the-bag.food': 'A sandwich ({p0})', 'feel.spend.first-away.pack-the-bag.card': 'A phonecard ({p1})', 'feel.spend.first-away.pack-the-bag.both': 'Both, and walk to the stop',
   /* the cold open: two lines, then Dad, then you */
-  'feel.open.1': 'A Saturday. The street smells of hot tarmac and somebody’s dinner.',
-  'feel.open.2': 'Dad is on the front step, shaking the radio like it owes him money.',
+  'feel.open.1': 'Everybody remembers the first time. Most of them only remember the noise.',
+  'feel.open.2': 'Yours was from up high, on Dad’s shoulders.',
   'story.talk.other': 'Something else?',
 
   /* the ticking reasons */

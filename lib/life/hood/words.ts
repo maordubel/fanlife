@@ -8,6 +8,7 @@
 import {STREET_PEOPLE_WORDS} from './street-people-words'
 import {CAST_WORDS} from './cast-words'
 import {HUD_WORDS} from './hud-words'
+import {MAP_WORDS} from './map/map-words'
 const EN = {
   // the play glass (playGlass.ts): a mission way played with an ability. No clock, and the weaker ending is only a different memory
   'hood.play.leave': 'Leave it', 'hood.play.n': '{n} of {of}', 'hood.play.end.clean': 'That is how it is done.', 'hood.play.end.part': 'Not quite. It will do.',
@@ -31,7 +32,7 @@ const EN = {
   'hood.hud.near': 'Talk to {name}', 'hood.hud.done': 'Done', 'hood.hud.go': 'Walk on',
   'hood.pause.title': 'Paused', 'hood.pause.resume': 'Carry on', 'hood.pause.restart': 'Back to the front door',
   'hood.err': 'This device cannot draw the street.',
-  'hood.who.dad': 'Dad', 'hood.who.mate': 'Your mate', 'hood.who.kiosk': 'The kiosk', 'hood.who.neighbour': 'The neighbour',
+  'hood.who.dad': 'Dad', 'hood.who.mate': 'Your mate', 'hood.who.kiosk': 'The kiosk', 'hood.who.neighbour': 'The neighbour', 'hood.who.amit': 'Amit', 'hood.who.efi': 'Efi', 'hood.who.holder': 'The boy at the bus stop', 'hood.who.child': 'The little one', 'hood.who.partner': 'Your other half', 'hood.who.mum': 'Mum', 'hood.who.elder': 'The old hand', 'hood.who.keren': 'Keren', 'hood.who.yonatan': 'Yonatan',
   'hood.place.home': 'Home', 'hood.place.kiosk': 'Kiosk corner', 'hood.place.corner': 'The corner', 'hood.place.school': 'School', 'hood.place.pitch': 'The pitch', 'hood.place.ground': 'The ground', 'hood.place.hall': 'The hall', 'hood.place.street': 'Main street',
   'hood.job.before-kickoff': 'Before kick-off',
   'hood.obj.batteries': 'Two batteries from {kiosk}', 'hood.obj.scarf': 'Dad’s scarf from {mate}', 'hood.obj.dad': 'Back to Dad',
@@ -55,7 +56,7 @@ const EN = {
   'hood.bridge.matchday': 'Matchday', 'hood.bridge.floodlight': 'The lights are on over the roofs.', 'hood.bridge.stand': 'Through the dark. Then the green.', 'hood.bridge.after': 'The morning after · the paper is on the table',
   'hood.bridge.home.won': 'The whole street sang it home.', 'hood.bridge.home.lost': 'Nobody said much on the way back.', 'hood.bridge.home.drew': '“We’ll see them again.”', 'hood.bridge.shirt': 'The street saw it before he said a word.',
   'film.the-scarf.1': 'Once round. Then the knot.', 'film.the-scarf.2': 'Now everybody can see whose you are.',
-  'film.the-goal.1': 'It’s in.', 'film.the-goal.small': 'You never saw it. You were in the air.', 'film.the-goal.kid': 'You lift them the way you were lifted.', 'film.the-goal.man': 'Strangers’ arms. Then his.', 'film.the-goal.gone': 'You turn to tell him. He is by the radio.', 'film.the-goal.4': 'You will always know where you were.',
+  'film.the-goal.1': 'It’s in.', 'film.the-goal.small': 'You never saw it. You were in the air.', 'film.the-goal.kid': 'You lift them the way you were lifted.', 'film.the-goal.man': 'Strangers’ arms. Then his.', 'film.the-goal.radio': 'You turn to tell him. He is at home, by the radio.', 'film.the-goal.4': 'You will always know where you were.',
   'hood.stand.roar': 'A roar from inside the ground', 'hood.stand.roar.sub': 'It went in without you.',
   'film.their-first.1': 'A small hand pulls at his sleeve.', 'film.their-first.2': '“Stay close. At the gate you hold my hand.”',
   'hood.cup.tab': 'Cupboard', 'hood.tab.map': 'Map', 'hood.tab.bag': 'Bag', 'hood.pause.cupboard': 'The cupboard', 'hood.cup.kicker': 'What a life kept', 'hood.cup.title': 'The cupboard', 'hood.cup.pride': 'things kept', 'hood.cup.money': 'Pocket money · {n}',
@@ -74,7 +75,7 @@ const EN = {
   'hood.ind.witness.heard-outside': 'You heard it from outside', 'hood.ind.witness.late': 'You got there late',
   'hood.stamp.done': 'Done', 'hood.stamp.missed': 'Missed it', 'hood.stamp.carried': 'Lived it', 'hood.stamp.let-go': 'Let go',
   'hood.miss.big': 'MISSED IT', 'hood.miss.kicker.big': 'You were not there', 'hood.miss.kicker.soft': 'Not this time', 'hood.miss.retry': 'Try again', 'hood.miss.carry': 'Carry on with what happened', 'hood.miss.carried': 'It happened like that. The story goes on.', 'hood.miss.label': 'The mission was missed',
-  'film.first-arrival.1': '“Look up. That’s ours.”', 'film.first-arrival.2': '“Now you know where you stand.”', 'film.on-the-shoulders.1': '“Hold on to my ears.”',
+  'film.first-arrival.1': '“Look up. That’s ours.”', 'film.first-arrival.2': '“Now you know where you stand.”', 'film.on-the-shoulders.1': '“Hold on to my ears.”', 'film.on-the-shoulders.2': '“First one?” “Is it that obvious?”', 'film.on-the-shoulders.3': '“Welcome, little man.”', 'film.on-the-shoulders.4': '“You can let go. It works tomorrow too.”', 'film.on-the-shoulders.title': '{town} · the first time',
   'hood.slip.kicker': 'At the kiosk', 'hood.slip.title': 'The slip', 'hood.slip.q': 'Question {n} of {all}', 'hood.slip.right': 'Right. +{n}', 'hood.slip.wrong': 'No. {answer}.', 'hood.slip.next': 'Next', 'hood.slip.count': 'Count it up',
   'hood.slip.done': '{right} of {all}', 'hood.slip.pocket': '{n} in your pocket. The rail is waiting.', 'hood.slip.nothing': 'Nothing today. Tomorrow there is a new slip.', 'hood.slip.close': 'Back to the street', 'hood.slip.deeper': 'Play the full trivia',
   'hood.kiosk.hello': '“What will it be?”', 'hood.kiosk.slip': 'Fill in the slip', 'hood.kiosk.rail': 'Look at the rail', 'hood.kiosk.on': 'Just talk',
@@ -262,7 +263,7 @@ const EN = {
 } as const
 
 export type HoodKey = keyof typeof EN
-export const HOOD_WORDS: Record<string, string> = {...EN, ...STREET_PEOPLE_WORDS, ...CAST_WORDS, ...HUD_WORDS}
+export const HOOD_WORDS: Record<string, string> = {...EN, ...STREET_PEOPLE_WORDS, ...CAST_WORDS, ...HUD_WORDS, ...MAP_WORDS}
 
 export function hoodWord(key: HoodKey | string, vars: Record<string, string> = {}): string {
   const s = HOOD_WORDS[key] ?? key

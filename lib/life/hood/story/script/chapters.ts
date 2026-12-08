@@ -95,15 +95,17 @@ export const CHAPTERS: readonly Chapter[] = [
     ways: [
       {id: 'exact', steps: [go('school'), talk('mate', s('f05-after', 'exact'))], fx: [sf('F05', 'told', 'exact')], challenge: {kind: 'timed', clock: {reason: 'bell', seconds: 90}}},
       {id: 'bigger', steps: [talk('mate', s('f05-after', 'bigger')), go('school')], fx: [sf('F05', 'told', 'bigger'), sf('F05', 'version', 'big')]},
-      {id: 'topic', steps: [go('school'), go('pitch')], fx: [sf('F05', 'told', 'subject')]},
+      {id: 'topic', steps: [go('school'), talk('mate', s('f05-after', 'topic'))], fx: [sf('F05', 'told', 'subject')]},
     ],
-    turn: [{id: 'win', fx: [sf('F05', 'game', 'win'), lean('yard')]}, {id: 'outside', fx: [sf('F05', 'game', 'outsiders'), {rep: 1}]}, {id: 'judge', fx: [sf('F05', 'game', 'judge'), {rep: 1}]}],
+    // the dilemma: the yard's best side, or the ones nobody picked (it costs him the captain's nod), or the whistle (nobody's friend)
+    turn: [{id: 'win', fx: [sf('F05', 'game', 'win'), lean('yard'), {rep: 1}, {bond: 'mate', n: -1}]}, {id: 'outside', fx: [sf('F05', 'game', 'outsiders'), {bond: 'mate', n: 2}, {rep: -1}]}, {id: 'judge', fx: [sf('F05', 'game', 'judge'), {rep: 1}]}],
     close: {who: 'mate', choices: [
       {id: 'stand', fx: [sf('F05', 'after', 'stood')]},
       {id: 'laugh', fx: [sf('F05', 'after', 'joke'), {bond: 'mate', n: 2}]},
       {id: 'detail', fx: [sf('F05', 'after', 'secret'), {bond: 'mate', n: 3}]}]},
     converge: talk('mate', s('f05-after', 'end')),
-    aftermath: [{keep: 'chalk-tally'}]},
+    aftermath: [{keep: 'chalk-tally'}, {flag: 'script:F05:tale', v: 'tall', when: ['script:F05:version', 'big']}, {flag: 'script:F05:tale', v: 'true', when: ['script:F05:told', 'exact']}, {bond: 'mate', n: 1}],
+    acts: {[s('f05-after', 'topic')]: 'penalty-wall'}},
   /* F06 — the first envelope */
   {id: 'f06-envelope', scenes: ['F06-S1', 'F06-S2', 'F06-S3'], age: 10, giver: ['kiosk', 'kiosk'], place: 'kiosk', day: 'any', after: 'f05-after', mood: 'slow', verbs: ['sticker-triangle'], fail: 'none',
     ways: [
@@ -126,7 +128,7 @@ export const CHAPTERS: readonly Chapter[] = [
       {id: 'ask', steps: [talk('mate', s('f07-holder', 'ask')), go('corner')], fx: [sf('F07', 'gap', 'ask'), sf('F07', 'holder', 'known')]},
       {id: 'skip', steps: [go('home')], fx: [sf('F07', 'gap', 'left')]},
     ],
-    turn: [{id: 'copy', fx: [sf('F07', 'offer', 'copy')]}, {id: 'dear', fx: [sf('F07', 'offer', 'dear'), {drop: 'favourite-sticker'}]}, {id: 'help', fx: [sf('F07', 'offer', 'promise'), promise('mend-tyre', 'made')]}],
+    turn: [{id: 'copy', fx: [sf('F07', 'offer', 'copy')]}, {id: 'dear', fx: [sf('F07', 'offer', 'dear'), {drop: 'favourite-sticker'}, owner('favourite-sticker', 'holder')]}, {id: 'help', fx: [sf('F07', 'offer', 'promise'), promise('mend-tyre', 'made')]}],
     close: {who: 'mate', choices: [
       {id: 'paste', fx: [sf('F07', 'deal', 'filled'), {bond: 'mate', n: 1}]},
       {id: 'empty', fx: [sf('F07', 'deal', 'empty'), sf('F07', 'gap', 'kept')]},
@@ -136,17 +138,19 @@ export const CHAPTERS: readonly Chapter[] = [
   /* F08 — the other side of the table */
   {id: 'f08-table', scenes: ['F08-S1', 'F08-S2', 'F08-S3'], age: 14, giver: ['mate', 'mate'], place: 'school', day: 'any', after: 'f07-holder', mood: 'slow', verbs: ['street-two'], fail: 'none',
     ways: [
-      {id: 'sit', steps: [go('school')], fx: [sf('F08', 'seat', 'beside')]},
-      {id: 'game', steps: [get('kiosk', 'sticker'), go('school')], fx: [sf('F08', 'seat', 'game')]},
+      {id: 'sit', steps: [go('school'), talk('mate', s('f08-table', 'sit'))], fx: [sf('F08', 'seat', 'beside')]},
+      {id: 'game', steps: [get('kiosk', 'sticker'), talk('mate', s('f08-table', 'game'))], fx: [sf('F08', 'seat', 'game')]},
       {id: 'group', steps: [talk('mate', s('f08-table', 'group')), go('school')], fx: [sf('F08', 'seat', 'group'), {bond: 'mate', n: 1}]},
     ],
-    turn: [{id: 'join', fx: [sf('F08', 'joke', 'joined'), {bond: 'mate', n: 1}]}, {id: 'self', fx: [sf('F08', 'joke', 'self'), {rep: 1}]}, {id: 'away', fx: [sf('F08', 'joke', 'left')]}],
+    // the dilemma: laugh with your table and lose the new boy, or take the joke on yourself and pay for it at the table
+    turn: [{id: 'join', fx: [sf('F08', 'joke', 'joined'), {bond: 'mate', n: 1}, {rep: -1}]}, {id: 'self', fx: [sf('F08', 'joke', 'self'), {rep: 1}, {bond: 'mate', n: -1}]}, {id: 'away', fx: [sf('F08', 'joke', 'left')]}],
     close: {who: 'mate', choices: [
       {id: 'swap', fx: [sf('F08', 'end', 'swapped'), {keep: 'their-badge'}]},
       {id: 'meet', fx: [sf('F08', 'end', 'meet'), promise('meet-again', 'made'), lean('away')]},
       {id: 'asis', fx: [sf('F08', 'end', 'asis')]}]},
-    converge: go('kiosk'),
-    aftermath: [{rep: 1}]},
+    converge: talk('mate', s('f08-table', 'end')),
+    aftermath: [{rep: 1}, {flag: 'script:F08:other-side', v: 'friend', when: ['script:F08:joke', 'self']}, {flag: 'script:F08:other-side', v: 'stranger', when: ['script:F08:joke', 'joined']}],
+    acts: {[s('f08-table', 'game')]: 'packet-open'}},
   /* F09 — my place */
   {id: 'f09-place', scenes: ['F09-S1', 'F09-S2', 'F09-S3'], age: 16, giver: ['dad', 'dad'], place: 'ground', day: 'matchday', after: 'f08-table', mood: 'fast', verbs: ['terrace-echo'], fail: 'soft',
     ways: [
@@ -196,13 +200,15 @@ export const CHAPTERS: readonly Chapter[] = [
     ways: [
       {id: 'defend', steps: [talk('mate', s('f12-face', 'defend')), go('home')], fx: [sf('F12', 'stand', 'defended'), lean('crew')]},
       {id: 'ask', steps: [go('school'), talk('mate', s('f12-face', 'ask'))], fx: [sf('F12', 'stand', 'asked'), {bond: 'mate', n: 1}]},
-      {id: 'quiet', steps: [go('home')], fx: [sf('F12', 'stand', 'silent')]},
+      {id: 'quiet', steps: [go('home'), talk('dad', s('f12-face', 'quiet'))], fx: [sf('F12', 'stand', 'silent')]},
     ],
-    turn: [{id: 'leave', fx: [sf('F12', 'item', 'wall'), {bond: 'dad', n: 1}]}, {id: 'fold', fx: [sf('F12', 'item', 'box'), {keep: 'the-poster'}]}, {id: 'give', fx: [sf('F12', 'item', 'given'), owner('the-poster', 'mate')]}],
+    // the surprise: the loose pin is Dad's (he put the poster up, years ago); whatever he does, Dad sees it
+    turn: [{id: 'leave', fx: [sf('F12', 'item', 'wall'), {bond: 'dad', n: 1}]}, {id: 'fold', fx: [sf('F12', 'item', 'box'), {keep: 'the-poster'}, {bond: 'mate', n: -1}]}, {id: 'give', fx: [sf('F12', 'item', 'given'), owner('the-poster', 'mate'), {bond: 'mate', n: 2}, {bond: 'dad', n: -1}]}],
     close: {who: 'mate', choices: [
       {id: 'tell', fx: [sf('F12', 'said', 'told'), {bond: 'mate', n: 1}]},
       {id: 'show', fx: [sf('F12', 'said', 'shown'), {bond: 'mate', n: 2}]},
       {id: 'mine', fx: [sf('F12', 'said', 'kept')]}]},
     converge: talk('mate', s('f12-face', 'end')),
-    aftermath: [sf('F12', 'done')]},
+    aftermath: [sf('F12', 'done'), {flag: 'script:F12:dad-saw', v: 'kept', when: ['script:F12:item', 'wall']}, {flag: 'script:F12:dad-saw', v: 'given', when: ['script:F12:item', 'given']}, {bond: 'mate', n: 1}],
+    acts: {[s('f12-face', 'quiet')]: 'shirt-rescue'}},
 ]

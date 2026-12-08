@@ -5,6 +5,7 @@
  * every branch converges and every life reaches the Box, the week walks to matchday, every word a mission prints
  * exists, the words carry no date, score or club, and a mission becomes the hood's own job shape.
  */
+import {isCore} from '@/lib/life/hood/story/order'
 import {describe, expect, it} from 'vitest'
 import {CORE_CLUB_IDS} from '@/lib/clubs/resolver'
 import {rng, type Level} from '@/lib/life/rush/level'
@@ -41,6 +42,18 @@ function live(seed: number, cap = 600): {state: StoryState; turns: number; event
     s = out.state; events.push(...out.events); path.push(`${o.mission.id}/${how.id}`)
   }
   return {state: s, turns, events, path}
+}
+
+/** the shared chapters in front of him, lived with their first way and first answer (order.ts: they come before the next main chapter) */
+function liveCore(s: StoryState): StoryState {
+  for (let g = 0; g < 40; g++) { const o = nextMissions(s).find(x => isCore(x.mission.id)); if (!o) return s; s = resolve(accept(s, o.mission.id, o.approaches[0]!.id)).state }
+  return s
+}
+/** a new life past its first morning (the radio and the wall), on the matchday of the first match */
+function opened(): StoryState {
+  let s = liveCore(newLife())
+  while (waits(s) > 0) s = endDay(s).state
+  return s
 }
 
 describe('the story graph', () => {
@@ -92,33 +105,38 @@ describe('the story graph', () => {
 })
 
 describe('a life', () => {
-  it('opens on matchday with the first chapter, and a chapter that waits for matchday leaves the week\'s work in front of him', () => {
+  it('opens on the first morning (the radio, the wall), then the first match on the radio; a chapter that waits for matchday leaves the week\'s work in front of him', () => {
     let s = newLife()
+    // order.ts: OPEN.02 comes before anything else; no main chapter until the morning is lived
+    expect(nextMissions(s).filter(o => o.why === 'main')).toEqual([])
+    expect(nextMissions(s).slice(0, 2).map(o => o.mission.id)).toEqual(['open-radio', 'open-wall'])
+    s = opened()
     expect(nextMissions(s).filter(o => o.why === 'main').map(o => o.mission.id)).toEqual(['first-noise'])
     s = resolve(accept(s, 'first-noise', 'kiosk-first'), 'run').state
-    expect(s.day).toBe(0); expect(s.week).toBe(2); expect(s.age).toBe(7); expect(s.keeps).toContain('scarf')
+    expect(s.age).toBe(7); expect(s.keeps).toContain('scarf')
     s = resolve(accept(s, 'six-short', 'crates'), 'dad').state
-    // the way in is a matchday chapter: until then, never nothing
+    // the drawer and the colour (seven) are lived before the way in (eight): the life waits at seven for them
+    expect(s.age).toBe(7)
+    expect(nextMissions(s).some(o => o.mission.id === 'the-way-in')).toBe(false)
+    s = liveCore(s)
+    expect(s.age).toBe(8)
     expect(ahead(s).map(m => m.id)).toEqual(['the-way-in'])
-    expect(waits(s)).toBe(MATCHDAY - s.day)
     let guard = 0
     while (waits(s) > 0) {
       const offers = nextMissions(s)
       expect(offers.length).toBeGreaterThan(0)
-      expect(offers.some(o => o.why === 'standing')).toBe(true)
       expect(offers.some(o => o.why === 'main')).toBe(false)
-      const o = offers.find(x => x.why === 'standing')!
-      s = resolve(accept(s, o.mission.id, o.approaches[0]!.id)).state
+      s = endDay(s).state
       expect(++guard).toBeLessThan(8)
     }
     expect(s.day).toBe(MATCHDAY)
-    expect(nextMissions(s)[0]!.mission.id).toBe('the-way-in')
+    expect(nextMissions(s).filter(o => o.why === 'main').map(o => o.mission.id)).toEqual(['the-way-in'])
   })
 
   it('forks and converges: either side of the fork closes the other and both lead to the same next chapter', () => {
     const upTo = (pick: string, how: string) => {
-      let s = newLife()
-      for (const [id, a] of [['first-noise', 'scarf-first'], ['six-short', 'bottles']] as const) s = resolve(accept(s, id, a)).state
+      let s = opened()
+      for (const [id, a] of [['first-noise', 'scarf-first'], ['six-short', 'bottles']] as const) s = liveCore(resolve(accept(s, id, a)).state)
       while (waits(s) > 0) s = endDay(s).state
       s = resolve(accept(s, 'the-way-in', 'with-dad')).state
       expect(nextMissions(s).filter(o => o.why === 'main').map(o => o.mission.id).sort()).toEqual(['monday-colours', 'the-window'])
@@ -134,7 +152,7 @@ describe('a life', () => {
   })
 
   it('never lets an accepted mission strand him, and refuses what was not offered', () => {
-    const s = newLife()
+    const s = opened()
     expect(() => accept(s, 'the-box', 'gather')).toThrow(/STORY_NOT_OFFERED/)
     expect(() => accept(s, 'first-noise', 'nope')).toThrow(/STORY_APPROACH/)
     const open = accept(s, 'first-noise', 'next-door')
@@ -143,7 +161,7 @@ describe('a life', () => {
     // an answer nobody wrote takes the first choice: the mission still ends
     const out = resolve(open, 'not-a-choice')
     expect(out.state.open).toBeNull(); expect(out.state.flags['story:met:first-noise']).toBe('run')
-    expect(out.events.map(e => e.k)).toEqual(expect.arrayContaining(['kept', 'aftermath', 'watch', 'bridge', 'week']))
+    expect(out.events.map(e => e.k)).toEqual(expect.arrayContaining(['kept', 'aftermath', 'watch', 'bridge']))
   })
 
   it.each(CORE_CLUB_IDS.map(id => [id]))('%s: twenty seeded random lives always have a mission in front of them and always reach the Box', id => {

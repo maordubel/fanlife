@@ -28,5 +28,7 @@ export function arrivalDue(o: {place: PlaceId | null; flags: Readonly<Record<str
   return ARRIVAL_COVERED.has(o.open.id) ? 'mark' : 'film'
 }
 
-/** a club whose life opens on a film before the room (the book: Hapoel Tel Aviv's first scene, on the shoulders); no other club has one */
-export const OPENING_FILM: Readonly<Record<string, 'on-the-shoulders'>> = {'hapoel-tel-aviv': 'on-the-shoulders'}
+/** the film a new life opens on before the room: the screenplay's OPEN.01, on the shoulders, for every club (the entry round,
+ * 7.12.2026: "for other clubs stage the embrace at a verified home goal or use the final whistle" — the film shows neither a
+ * goal nor a result, only the noise) */
+export const openingFilm = (_club: string): 'on-the-shoulders' => 'on-the-shoulders'

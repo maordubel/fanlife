@@ -1,0 +1,57 @@
+/**
+ * LIFE · the acts in the street — what the ACT SHELL (`acts/shell.ts`, `components/clubs/life/hood/acts/ActShell.tsx`)
+ * shows for an act played in the world: its HUD (the clock ring, a counter or a bar), the one number that mattered and
+ * how the act changes the story. Pure.
+ */
+import type {ShellHud, ShellPhase} from '../acts/shell'
+import {storyLineOf} from '../acts/shell'
+import type {ActResult} from '../acts/acts'
+import {def3d} from './index'
+import {KICK3, type KickS} from './kick'
+import type {CarryS} from './carry'
+import {RUN, type RunS} from './run'
+import type {ChantS} from './chant'
+import type {RopeS} from './rope'
+import type {Act3dState} from './types'
+import {ACTS3D_WORDS} from './words'
+
+export function hud3d(s: Act3dState): ShellHud {
+  const d = def3d(s.act), left = s.limit > 0 ? Math.max(0, s.limit - s.t) : null
+  return {clock: left === null ? null : left / s.limit, secs: left === null ? null : Math.ceil(left), progress: d.meter(s), count: count3d(s)}
+}
+/** the counter of the acts that have one: squares hit against three stars, crates in his arms, rounds sung in time */
+export function count3d(s: Act3dState): {n: number; of: number} | null {
+  switch (s.kind) {
+    case 'kick': { const k = s as KickS; return {n: k.hits, of: KICK3.starsAt[k.variant][2] + k.lv} }
+    case 'carry': { const c = s as CarryS; return {n: c.crates, of: c.start} }
+    case 'chant': { const c = s as ChantS; return {n: c.inTime, of: c.rounds} }
+    default: return null
+  }
+}
+/** the streak the HUD shows (good touches in a row) */
+export function streak3d(s: Act3dState): number {
+  switch (s.kind) { case 'kick': return (s as KickS).streak; case 'rope': return (s as RopeS).combo; case 'chant': return (s as ChantS).streak; default: return 0 }
+}
+/** the one number that mattered */
+export function stat3d(s: Act3dState): {key: string; vars: Record<string, string>} {
+  const k = `story.act3d.stat.${s.kind}`
+  switch (s.kind) {
+    case 'kick': { const x = s as KickS; return {key: `${k}.${x.variant}`, vars: {n: String(x.hits), best: String(x.best)}} }
+    case 'carry': { const x = s as CarryS; return {key: k, vars: {n: String(x.crates), of: String(x.start)}} }
+    case 'run': { const x = s as RunS; return {key: x.made ? `${k}.made` : `${k}.short`, vars: {n: String(x.made ? Math.max(0, Math.round(x.depart - x.t)) : Math.max(0, Math.round(RUN.stop - x.v)))}} }
+    case 'rope': { const x = s as RopeS; return {key: k, vars: {n: String(x.good), off: String(x.off)}} }
+    default: { const x = s as ChantS; return {key: 'story.act3d.stat.chant', vars: {n: String(x.inTime), of: String(x.rounds)}} }
+  }
+}
+/** how the act changes the story, one human line (the act's own when written here, else the shell's) */
+export function story3d(act: string, r: ActResult): string {
+  const first = Object.entries(r.flags)[0]
+  if (first) {
+    const v = first[1], val = typeof v === 'boolean' ? (v ? 'yes' : 'no') : typeof v === 'number' ? (v > 0 ? 'some' : 'none') : v
+    const key = `story.act.${act}.story.${val}`
+    if (key in ACTS3D_WORDS) return key
+  }
+  return storyLineOf(act, r)
+}
+/** what the world shows in each of the shell's phases: the act played for him under the intro, his act from the count */
+export const shows = (p: ShellPhase): 'demo' | 'act' => (p === 'intro' ? 'demo' : 'act')

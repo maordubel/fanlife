@@ -62,8 +62,8 @@ describe('LIFE · the action bar (lib/life/hood/hud.ts)', () => {
     expect(calls).toHaveLength(1)
   })
 
-  it('shows the phone three thumb buttons and the desk all five, each with the key the host listens to', () => {
-    expect(PHONE_ACTIONS).toEqual(['cam', 'talk', 'sprint'])
+  it('shows the phone four thumb buttons (the bag in reach since round 4) and the desk all five, each with the key the host listens to', () => {
+    expect(PHONE_ACTIONS).toEqual(['bag', 'cam', 'talk', 'sprint'])
     expect(DESK_ACTIONS).toHaveLength(5)
     expect(HOTKEYS).toMatchObject({talk: 'E', cam: 'V', map: 'M', bag: 'B'})
     const host = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8')

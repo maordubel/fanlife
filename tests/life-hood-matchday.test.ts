@@ -83,7 +83,7 @@ describe('LIFE · tonight, and whether a goal is due (lib/life/hood/matchday.ts)
 })
 
 describe('LIFE · the goal, the same picture at three ages (film.ts → the-goal)', () => {
-  const cases: [string, FilmWorld, string][] = [['a child', {...W, small: true}, 'film.the-goal.small'], ['a man', W, 'film.the-goal.man'], ['a father', {...W, kid: true}, 'film.the-goal.kid'], ['a man whose dad is by the radio', {...W, gone: true}, 'film.the-goal.gone'], ['a father, upright phone', {...W, kid: true, gone: true, tall: true}, 'film.the-goal.kid']]
+  const cases: [string, FilmWorld, string][] = [['a child', {...W, small: true}, 'film.the-goal.small'], ['a man', W, 'film.the-goal.man'], ['a father', {...W, kid: true}, 'film.the-goal.kid'], ['a man whose dad is by the radio', {...W, listening: true}, 'film.the-goal.radio'], ['a father, upright phone', {...W, kid: true, listening: true, tall: true}, 'film.the-goal.kid']]
   it('is short, has a roar, and says one line for who he is tonight', () => {
     expect(filmLength('the-goal')).toBeGreaterThan(9); expect(filmLength('the-goal')).toBeLessThan(14)
     expect(filmCues('the-goal').some(c => c.cue === 'roar')).toBe(true)
@@ -94,7 +94,7 @@ describe('LIFE · the goal, the same picture at three ages (film.ts → the-goal
   })
   it('casts who is really beside him: Dad until he stays home, the child once there is one', () => {
     for (const [name, w] of cases) for (const f of frames(w)) {
-      expect(f.cast.some(c => c.who === 'dad'), name).toBe(!w.gone)
+      expect(f.cast.some(c => c.who === 'dad'), name).toBe(!w.listening)
       expect(f.cast.some(c => c.who === FILM_KID), name).toBe(!!w.kid)
     }
   })

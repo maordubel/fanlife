@@ -25,7 +25,7 @@ export const LAYERS = ['outline', 'fill', 'light'] as const
 export type StencilShape = 'star' | 'stripe' | 'ball'
 export type Stencil = {shape: StencilShape; x: number; y: number; lifted: boolean}
 export type Drip = {x: number; y: number; len: number; layer: Layer}
-export type SprayEvent = 'rattle' | 'hiss' | 'sputter' | 'drip' | 'low' | 'empty' | 'place' | 'lift' | 'layer'
+export type SprayEvent = 'rattle' | 'hiss' | 'sputter' | 'drip' | 'low' | 'empty' | 'place' | 'lift' | 'layer' | 'covered'
 
 export type SprayState = {
   /** paint on the wall, per cell, per layer (0..1); the wall shows through where it is thin */
@@ -44,6 +44,8 @@ export type SprayState = {
   /** cells a stencil masks (only these take paint while it is down) */
   t: number
   warnedLow: boolean
+  /** the layers whose part is covered enough (each lands once, with a pop) */
+  covered: [boolean, boolean, boolean]
 }
 
 export const SPRAY = {
@@ -63,7 +65,7 @@ export const SPRAY = {
 
 const cells = SPRAY_W * SPRAY_H
 export function newSpray(): SprayState {
-  return {paint: [new Float32Array(cells), new Float32Array(cells), new Float32Array(cells)], layer: 0, shake: 0, can: [1, 1, 1], pressure: 0, still: 0, last: null, drips: [], stencil: null, t: 0, warnedLow: false}
+  return {paint: [new Float32Array(cells), new Float32Array(cells), new Float32Array(cells)], layer: 0, shake: 0, can: [1, 1, 1], pressure: 0, still: 0, last: null, drips: [], stencil: null, t: 0, warnedLow: false, covered: [false, false, false]}
 }
 
 /**
@@ -135,7 +137,16 @@ export function sprayStep(s: SprayState, o: {dt: number; at: {x: number; y: numb
   for (const d of s.drips) if (d.len < 4 && d.layer === s.layer) d.len = Math.min(4, d.len + o.dt * 0.6)
   if (!s.warnedLow && s.can[s.layer]! < 0.2) { s.warnedLow = true; ev.push('low') }
   if (s.can[s.layer]! <= 0) ev.push('empty')
+  // the moment the layer's part is covered: it lands once, with a pop (checked a few times a second)
+  if (!s.covered[s.layer] && Math.floor(s.t * 4) !== Math.floor((s.t - o.dt) * 4) && layerCover(s, s.layer) >= SPRAY.enough) { s.covered[s.layer] = true; ev.push('covered') }
   return ev
+}
+
+/** how much of a layer's own part of the design is painted (0..1) */
+export function layerCover(s: SprayState, l: Layer): number {
+  let n = 0, on = 0
+  for (let y = 0; y < SPRAY_H; y++) for (let x = 0; x < SPRAY_W; x++) if (inDesign(l, x, y)) { n++; if (s.paint[l]![y * SPRAY_W + x]! > 0.35) on++ }
+  return n ? on / n : 0
 }
 
 /** the next colour: outline → fill → light (the can of the new layer is full and unshaken) */
@@ -187,7 +198,7 @@ export const reactionKey = (r: SprayResult): string => `hood.spray.react.${r.gra
 /** what each verb sounds and feels like: a sample of the street's own set (`components/clubs/life/sound.ts`) and a buzz pattern */
 export const SPRAY_FEEL: Readonly<Record<SprayEvent, {cue: string | null; buzz: number | number[] | null}>> = {
   rattle: {cue: 'clang', buzz: [18, 30, 18]}, hiss: {cue: 'spray', buzz: null}, sputter: {cue: 'tick', buzz: 8}, drip: {cue: 'tick', buzz: 25},
-  low: {cue: 'gauge-down', buzz: [40, 60, 40]}, empty: {cue: 'stamp-miss', buzz: 80}, place: {cue: 'page', buzz: 12}, lift: {cue: 'stamp', buzz: 20}, layer: {cue: 'objective', buzz: 15},
+  low: {cue: 'gauge-down', buzz: [40, 60, 40]}, empty: {cue: 'stamp-miss', buzz: 80}, place: {cue: 'page', buzz: 12}, lift: {cue: 'stamp', buzz: 20}, layer: {cue: 'objective', buzz: 15}, covered: {cue: 'stamp-pass', buzz: [20, 30, 40]},
 }
 
 /**
