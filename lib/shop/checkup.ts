@@ -1,5 +1,4 @@
 import 'server-only'
-import {PrintifyError} from './printify'
 import {client,mockups,pressProduct,withCover} from './build'
 import {printSide} from './plan'
 import {readShop,updateShop,printifyToken} from './store'
@@ -44,9 +43,11 @@ export async function shopCheckup(by='autopilot'):Promise<ShopHealth>{
    const url=live.external?.handle||p.printify!.url,mk=live.images.length?withCover(mockups(live.images,p.printify!.side??printSide(p.design)),p.printify!.cover,live.images):{images:p.printify!.images,backImage:p.printify!.backImage}
    if(url!==p.printify!.url||mk.images.join()!==p.printify!.images.join()||mk.backImage!==p.printify!.backImage){repaired++;await patch(by,p.id,x=>{x.printify={...x.printify!,url,images:mk.images,...(mk.backImage?{backImage:mk.backImage}:{})}})}
   }catch(e){
-   if(e instanceof PrintifyError&&e.status===404){repaired++;notes.push(`“${p.title}” was deleted in Printify — hidden here.`)
+   // by its status, not its class: a module loaded twice by the bundler makes `instanceof` fail (8.12.2026: three deleted products stayed "live")
+   const st=(e as {status?:number}).status
+   if(st===404||/\(HTTP 404\)/.test((e as Error).message)){repaired++;notes.push(`“${p.title}” was deleted in Printify — hidden here.`)
     await patch(by,p.id,x=>{x.visible=false;x.status='error';x.error='Deleted in Printify. Press it again, or remove it.';delete x.printify})}
-   else if(e instanceof PrintifyError&&e.status===401){notes.push(e.message);return save(false)}
+   else if(st===401){notes.push((e as Error).message);return save(false)}
    else notes.push(`${p.title}: ${(e as Error).message}`)
   }
  }

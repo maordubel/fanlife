@@ -18,6 +18,8 @@ export const FULL_SET:{key:string;label:string;find:RegExp;avoid?:RegExp}[]=[
  {key:'pillow',label:'Pillow',find:/^All-Over Print Basic Pillow$/i},
  {key:'bandana',label:'Bandana',find:/^All-Over Print Bandana$/i},
  {key:'kids-tee',label:'Kids T-shirt',find:/^All-Over Print Kids Crew Neck T-Shirt$/i},
+ {key:'bomber',label:'Bomber jacket',find:/^All-Over Print (Unisex )?Bomber Jacket$/i},
+ {key:'bucket',label:'Bucket hat',find:/^All-Over Print (Reversible )?Bucket Hat$/i},
 ]
 export const findCatalog=(list:{id:number;title:string;is_discontinued?:boolean}[],keys:string[])=>keys.flatMap(k=>{
  const row=FULL_SET.find(r=>r.key===k);if(!row)return []

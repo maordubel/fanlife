@@ -705,3 +705,73 @@ select.pcc-inline { inline-size: 92px; cursor: pointer; } select.pcc-inline:disa
   .pf-item img, .pf-noimg { inline-size: 96px; block-size: 96px; }
   .pf-acts { grid-column: auto; }
 }
+
+/* THE SHOP HQ (8.12.2026): grouped tabs, number tiles, the to-do, channels, orders, reports, the design studio — phone first */
+.hq-nav { display: flex; gap: 6px 14px; overflow-x: auto; position: sticky; inset-block-start: 0; z-index: 2; padding-block: 8px; background: var(--mag-paper); border-block-end: 2px solid var(--mag-ink); scrollbar-width: none; }
+.hq-group { display: flex; align-items: center; gap: 6px; flex: none; }
+.hq-group-l { font-family: var(--mag-mono); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; opacity: .6; }
+.hq-nav .desk-chip { white-space: nowrap; min-height: 44px; }
+.hq-nav .desk-chip[aria-current="page"] { background: var(--mag-ink); color: var(--mag-paper); }
+.hq, .studio { display: grid; gap: 16px; margin-block-start: 16px; }
+.hq-tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 2px solid var(--mag-ink); background: var(--mag-card); }
+.hq-tiles li { display: grid; gap: 2px; padding: 14px; border-inline-end: 1px solid var(--desk-rule); border-block-end: 1px solid var(--desk-rule); }
+.hq-tiles span { font-family: var(--mag-mono); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+.hq-tiles b { font-family: var(--mag-condensed); font-size: 34px; line-height: 1; }
+.hq-tiles small { font-size: 13px; opacity: .75; }
+.hq-todo, .hq-channels, .hq-orders, .hq-top, .studio-ideas, .studio-designs { list-style: none; margin: 0; padding: 0; display: grid; }
+.hq-todo li { display: grid; gap: 8px; padding: 12px 10px; border-block-end: 1px solid var(--desk-rule); border-inline-start: 5px solid var(--desk-rule); }
+.hq-todo li[data-tone='act'] { border-inline-start-color: var(--mag-vermilion); }
+.hq-todo li[data-tone='warn'] { border-inline-start-color: var(--mag-navy); }
+.hq-acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.hq-acts em { font-style: normal; font-weight: 700; color: var(--mag-vermilion); }
+.hq-channels li { display: grid; gap: 4px; padding: 12px 4px; border-block-end: 1px solid var(--desk-rule); }
+.hq-channels li::before { content: '•'; color: var(--mag-vermilion); font-weight: 700; }
+.hq-channels li[data-ok='1']::before { content: '✓'; color: var(--mag-green); }
+.hq-orders li { display: grid; gap: 4px; padding: 12px 4px; border-block-end: 1px solid var(--desk-rule); }
+.hq-orders li[data-needs] { background: color-mix(in srgb, var(--mag-vermilion) 7%, transparent); }
+.hq-orders small { opacity: .75; }
+.hq-tag { justify-self: start; font-family: var(--mag-mono); font-size: 11px; font-weight: 700; text-transform: uppercase; padding: 2px 8px; border: 2px solid currentColor; }
+.hq-tag[data-ch='printful'] { color: var(--mag-green); }
+.hq-tag[data-ch='ebay'] { color: var(--mag-navy); }
+.hq-tag[data-ch='printify'] { color: var(--mag-vermilion); }
+.hq-filter { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-block-end: 10px; }
+.hq-filter .desk-input { flex: 1 1 220px; }
+.desk-chip[aria-pressed='true'] { background: var(--mag-ink); color: var(--mag-paper); }
+.hq-bars { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; align-items: end; }
+.hq-bars li { display: grid; gap: 4px; text-align: center; font-size: 12px; }
+.hq-bars b { font-family: var(--mag-mono); font-size: 12px; }
+.hq-bar { display: flex; flex-direction: column-reverse; block-size: 140px; border-block-end: 2px solid var(--mag-ink); }
+.hq-bar i, .hq-key { display: block; background: var(--mag-green); }
+.hq-bar i[data-ch='ebay'], .hq-key[data-ch='ebay'] { background: var(--mag-navy); }
+.hq-key { display: inline-block; inline-size: 12px; block-size: 12px; vertical-align: middle; }
+.hq-top li, .studio-designs li { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 4px; border-block-end: 1px solid var(--desk-rule); }
+.hq-top img, .studio-designs img { inline-size: 56px; block-size: 56px; object-fit: cover; border: 2px solid var(--mag-ink); }
+.hq-top span, .studio-designs span { display: grid; gap: 2px; min-inline-size: 0; }
+.hq-top small, .studio-designs small { font-size: 13px; opacity: .75; }
+.studio-ideas { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.studio-ideas li { display: grid; gap: 6px; padding: 14px; border: 2px solid var(--mag-ink); background: var(--mag-card); }
+.studio-ideas h3 { margin: 0; font-family: var(--mag-condensed); font-size: 26px; line-height: 1; text-transform: uppercase; }
+.studio-ideas p { margin: 0; }
+.studio-club { font-family: var(--mag-mono); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--mag-vermilion); }
+.studio-pal { font-size: 13px; font-style: italic; opacity: .8; }
+.studio-make { display: grid; gap: 16px; }
+.studio-drop { display: grid; gap: 10px; justify-items: start; }
+.studio-drop > span, .studio-drop img { inline-size: 160px; aspect-ratio: 2 / 3; block-size: auto; object-fit: cover; border: 2px dashed var(--mag-ink); display: grid; place-items: center; padding: 8px; font-size: 12px; text-align: center; }
+.studio-drop img { border-style: solid; padding: 0; }
+.studio-drop label input[type='file'] { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+.studio-drop label { position: relative; }
+.studio-designs li { grid-template-columns: 56px minmax(0, 1fr); }
+.studio-designs li > button { grid-column: 1 / -1; justify-self: start; }
+@media (min-width: 768px) {
+ .hq-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+ .hq-todo li { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+ .hq-channels li { grid-template-columns: 20px 180px minmax(0, 1fr) auto auto; align-items: center; }
+ .hq-orders li { grid-template-columns: 150px minmax(0, 1fr); column-gap: 12px; }
+ .hq-orders li small, .hq-orders li .hq-acts { grid-column: 2; }
+ .studio-ideas { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+ .studio-make { grid-template-columns: 240px minmax(0, 1fr); }
+ .studio-drop > span, .studio-drop img { inline-size: 240px; }
+ .studio-designs li { grid-template-columns: 56px minmax(0, 1fr) auto; }
+ .studio-designs li > button { grid-column: auto; }
+ .hq-bar { block-size: 200px; }
+}

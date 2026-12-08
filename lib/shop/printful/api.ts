@@ -11,7 +11,14 @@ export type Printfiles={product_id:number;available_placements:Record<string,str
 export type SyncProduct={sync_product:{id:number;name:string;thumbnail_url?:string};sync_variants:{id:number;variant_id:number;retail_price:string;name:string;size?:string;color?:string;product?:{product_id:number;name?:string};files?:{type:string;url?:string|null;preview_url?:string|null;thumbnail_url?:string|null;filename?:string|null;visible?:boolean}[]}[]}
 
 export function printful(token:string,storeId?:number|null){
- const call=async<T>(what:string,path:string,init?:{method?:string;body?:unknown}):Promise<T>=>{
+ const call=async<T>(what:string,path:string,init?:{method?:string;body?:unknown},tries=2):Promise<T>=>{
+  try{return await once<T>(what,path,init)}
+  catch(e){// Printful's rate limit names its own wait ("try again after 58 seconds"): wait that long once or twice, then give up
+   const m=e instanceof PfError&&e.status===429?/after (\d+) second/.exec(e.message):null
+   if(!m||tries<=0)throw e
+   await new Promise(r=>setTimeout(r,Math.min(65,Number(m[1])+1)*1000));return call<T>(what,path,init,tries-1)}
+ }
+ const once=async<T>(what:string,path:string,init?:{method?:string;body?:unknown}):Promise<T>=>{
   let r:Response
   try{r=await fetch(API+path,{method:init?.method??'GET',cache:'no-store',signal:AbortSignal.timeout(60000),headers:{Authorization:`Bearer ${token}`,'Content-Type':'application/json',...(storeId?{'X-PF-Store-Id':String(storeId)}:{})},body:init?.body===undefined?undefined:JSON.stringify(init.body)})}
   catch(e){throw new PfError(0,`${what}: Printful did not answer (${(e as Error).name}).`)}
