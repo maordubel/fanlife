@@ -101,9 +101,9 @@ import {Indicators} from './Indicators'
 import {INDICATOR_MAX, INDICATOR_MS, STAMP_MS, fresh, indicatorsFor, stampFor, type Indicator, type Stamp} from '@/lib/life/hood/story/indicators'
 import {trackOfMission} from '@/lib/life/hood/story/tracks'
 import {localOf} from '@/lib/life/hood/story/script/clubs'
-import {ARRIVAL_FLAG, arrivalDue, openingFilm} from '@/lib/life/hood/arrival'
+import {ARRIVAL_FLAG, arrivalDue} from '@/lib/life/hood/arrival'
 import {Cine} from './Cine'
-import {CINE_AGE, CINE_NIGHT, cineFilm, cineFor} from '@/lib/life/hood/cine/films'
+import {CINE_AGE, CINE_NIGHT, CINE_SKIP_AFTER, cineFilm, cineFor} from '@/lib/life/hood/cine/films'
 import {cineDress, type CineDress} from '@/lib/life/hood/cine/dress'
 import type {CineFilm, CineId} from '@/lib/life/hood/cine/types'
 import {kitWearNow} from '@/lib/life/hood/kitWear'
@@ -687,7 +687,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
    * at their ages. The street's stage sleeps under it (the loop draws nothing while one plays). The goal and the score are
    * the archive night's only (the Fitter's READY row), else a goal with no scoreline and no date.
    */
-  const cineRef = useRef(false), afterCine = useRef<(() => void) | null>(null)
+  const cineRef = useRef(false), afterCine = useRef<(() => void) | null>(null), cineAt = useRef(0)
   const [cine, setCine] = useState<{film: CineFilm; dress: CineDress; year: number | null; heroTop: {top: string; trim?: string} | null} | null>(null)
   const playCine = useCallback((id: CineId, then: (() => void) | null) => {
     const ps = playRef.current.state, night = CINE_NIGHT[id] ? nights[CINE_NIGHT[id]!] ?? null : null
@@ -695,7 +695,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
     const kit = kitWearNow(club.things, year), shirt = wearRef.current && ps.keeps.includes('shirt')
     const film = cineFilm(id, {night, club: club.id, year, scarf: wearRef.current && ps.keeps.includes('scarf')})
     setCine({film, dress: cineDress(club.skin, h => bannedColour(h, club.skin), kit), year, heroTop: shirt && kit ? {top: kit.main, trim: kit.collar} : null})
-    cineRef.current = true; afterCine.current = then; go({t: 'film'})
+    cineRef.current = true; cineAt.current = performance.now(); afterCine.current = then; go({t: 'film'})
   }, [club, go, nights])
   const endCine = useCallback(() => {
     if (!cineRef.current) return
@@ -703,6 +703,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
     go({t: 'filmDone'})
     const then = afterCine.current; afterCine.current = null; then?.()
   }, [go])
+  const endCineRef = useRef(endCine); endCineRef.current = endCine
   /**
    * A BRIDGE opens where he stands (film.ts → BRIDGES): the same camera, the same frame on the glass, skippable anywhere.
    * With reduced motion it is the same shots as held frames (cuts, no move, no sound cue). It never reads a night: nothing
@@ -932,8 +933,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       const r = runRef.current, wake = {x: r.sim.x, z: r.sim.z, h: r.sim.heading}
       r.sim.x = level.start.x; r.sim.z = level.start.z
       // (reduced motion, or nobody to carry him: the film is not played and the life opens at once, once)
-      // (the hook is staged in its own picture: cine 'open'; the street film `openingFilm` stays for the QA's film(id))
-      void openingFilm
+      // (the hook is staged in its own picture: cine 'open'; the street film `on-the-shoulders` stays for the QA's film(id))
       playCine('open', () => { r.sim.x = wake.x; r.sim.z = wake.z; r.sim.heading = wake.h; open() })
       return
     }
@@ -1463,7 +1463,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       const scr = shellRef.current.screen, t = e.target as HTMLElement | null
       if (e.code === 'Escape') {
         e.preventDefault()
-        if (scr === 'intro') finishIntro(); else if (scr === 'cutscene') go({t: 'cutDone'}); else if (scr === 'dialogue') endTalk(); else if (scr === 'story') { if (entryGoRef.current.on) entryGoRef.current.go(); else nextBeat() } else if (scr === 'film') endFilmRef.current(); else { if (scr === 'playing') persist(); go({t: 'esc'}) }
+        if (scr === 'intro') finishIntro(); else if (scr === 'cutscene') go({t: 'cutDone'}); else if (scr === 'dialogue') endTalk(); else if (scr === 'story') { if (entryGoRef.current.on) entryGoRef.current.go(); else nextBeat() } else if (scr === 'film') { if (!cineRef.current) endFilmRef.current(); else if (performance.now() - cineAt.current >= CINE_SKIP_AFTER * 1000) endCineRef.current() } else { if (scr === 'playing') persist(); go({t: 'esc'}) }
         return
       }
       if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return
