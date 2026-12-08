@@ -102,6 +102,13 @@ import {INDICATOR_MAX, INDICATOR_MS, STAMP_MS, fresh, indicatorsFor, stampFor, t
 import {trackOfMission} from '@/lib/life/hood/story/tracks'
 import {localOf} from '@/lib/life/hood/story/script/clubs'
 import {ARRIVAL_FLAG, arrivalDue, openingFilm} from '@/lib/life/hood/arrival'
+import {Cine} from './Cine'
+import {CINE_AGE, CINE_NIGHT, cineFilm, cineFor} from '@/lib/life/hood/cine/films'
+import {cineDress, type CineDress} from '@/lib/life/hood/cine/dress'
+import type {CineFilm, CineId} from '@/lib/life/hood/cine/types'
+import {kitWearNow} from '@/lib/life/hood/kitWear'
+import {bannedColour} from '@/lib/life/rush-render/colour'
+import {slateDate} from '@/lib/life/watch'
 import {BRIDGES as BRIDGE_HOW, bridgeKey, chapterCard, firstHint, lifeSoFar, newlyOpen, previously, whoCard, FIRST, type FirstHint as FirstHintId} from '@/lib/life/hood/entry'
 import {roomDress} from '@/lib/life/hood/room'
 import {EntryCard, FirstHint, LifeSoFar, type EntryView} from './EntryCard'
@@ -676,6 +683,27 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   }, [go])
   const endFilmRef = useRef(endFilm); endFilmRef.current = endFilm
   /**
+   * A STAGED FILM (lib/life/hood/cine): the screenplay's big nights in their own picture, with the real people of the life
+   * at their ages. The street's stage sleeps under it (the loop draws nothing while one plays). The goal and the score are
+   * the archive night's only (the Fitter's READY row), else a goal with no scoreline and no date.
+   */
+  const cineRef = useRef(false), afterCine = useRef<(() => void) | null>(null)
+  const [cine, setCine] = useState<{film: CineFilm; dress: CineDress; year: number | null; heroTop: {top: string; trim?: string} | null} | null>(null)
+  const playCine = useCallback((id: CineId, then: (() => void) | null) => {
+    const ps = playRef.current.state, night = CINE_NIGHT[id] ? nights[CINE_NIGHT[id]!] ?? null : null
+    const year = typeof club.born === 'number' ? club.born + CINE_AGE[id] : night?.year ?? null
+    const kit = kitWearNow(club.things, year), shirt = wearRef.current && ps.keeps.includes('shirt')
+    const film = cineFilm(id, {night, club: club.id, year, scarf: wearRef.current && ps.keeps.includes('scarf')})
+    setCine({film, dress: cineDress(club.skin, h => bannedColour(h, club.skin), kit), year, heroTop: shirt && kit ? {top: kit.main, trim: kit.collar} : null})
+    cineRef.current = true; afterCine.current = then; go({t: 'film'})
+  }, [club, go, nights])
+  const endCine = useCallback(() => {
+    if (!cineRef.current) return
+    cineRef.current = false; setCine(null); filmEnd.current = runRef.current?.sim.t ?? 0
+    go({t: 'filmDone'})
+    const then = afterCine.current; afterCine.current = null; then?.()
+  }, [go])
+  /**
    * A BRIDGE opens where he stands (film.ts → BRIDGES): the same camera, the same frame on the glass, skippable anywhere.
    * With reduced motion it is the same shots as held frames (cuts, no move, no sound cue). It never reads a night: nothing
    * of a match is on its glass, only a year, an age, the town.
@@ -742,6 +770,10 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       }
       // the chapter's film moment comes first (the shirt handed over, the walk to the ground with Dad), then its cards
       const fid = fin.mission.kind === 'main' ? filmAfter(fin.mission.id) : null
+      // a chapter the screenplay stages as a film (cine): its street film first, then the night itself; the night is lived in it
+      { const cid = fin.mission.kind === 'main' ? cineFor(fin.mission.id) : null
+        if (cid && !matchEnd.current) { const L = night ? liveFor({of: fin.mission.id, night}) : null; if (L) { L.sent = L.tl.events.length; L.filmed = true }
+          const then = () => playCine(cid, cards); if (fid) playFilm(fid, then); else then(); return } }
       // a matchday chapter that ended at the barrier: kick-off, and the goal on a night the archive records one, then the cards
       if (!fid && endsInside(run.level, fin.mission)) {
         // what of the night he has not lived yet is lived now, in order: the first goal of ours is the film (with the score as it stood),
@@ -773,7 +805,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
     if (cm) { setPlay({...playRef.current, asked: true}); const c = complicationTalk(cm, playRef.current.state); if (c) openScript(c) }
     // a shared chapter's last word, on its last step (story/play.ts → wantsClose)
     else { const zm = wantsClose(run, playRef.current); if (zm) { setPlay({...playRef.current, closing: true}); const z = closeTalk(zm); if (z) openScript(z) } }
-  }, [sl, setPlay, nightOf, club.id, persist, showBanner, w, go, openScript, showNotes, playFilm, cue])
+  }, [sl, setPlay, nightOf, club.id, persist, showBanner, w, go, openScript, showNotes, playFilm, playCine, cue])
 
   const handle = useCallback((evs: HoodEvent[]) => {
     const run = runRef.current!, j = run.level.hood!.jobs[0]
@@ -900,12 +932,13 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       const r = runRef.current, wake = {x: r.sim.x, z: r.sim.z, h: r.sim.heading}
       r.sim.x = level.start.x; r.sim.z = level.start.z
       // (reduced motion, or nobody to carry him: the film is not played and the life opens at once, once)
-      playFilm(openingFilm(club.id), () => { r.sim.x = wake.x; r.sim.z = wake.z; r.sim.heading = wake.h; open() })
-      setFilmTitle({title: club.town ? hoodWord('film.on-the-shoulders.title', {town: club.town}) : null, bill: null})
+      // (the hook is staged in its own picture: cine 'open'; the street film `openingFilm` stays for the QA's film(id))
+      void openingFilm
+      playCine('open', () => { r.sim.x = wake.x; r.sim.z = wake.z; r.sim.heading = wake.h; open() })
       return
     }
     open()
-  }, [freshRun, go, persist, chapterAt, club, sl, level, playFilm, heroDefault, dadName])
+  }, [freshRun, go, persist, chapterAt, club, sl, level, playCine, heroDefault, dadName])
   const startNew = useCallback((raw: string) => { go({t: 'name', name: cleanName(raw)}) }, [go])
   /** the entry card is answered: a new life wakes to Dad calling him by name and the first goal, taught by doing; a continued life carries on */
   const entryGo = useCallback(() => {
@@ -1379,6 +1412,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       const live = playing || isCrane(scr) || scr === 'dialogue' || scr === 'film'
       // a film moment: the seconds are counted here, the frame is the stage's, the glass hears only of a new shot
       const fm = scr === 'film' ? filmRef.current : null
+      if (scr === 'film' && cineRef.current) return
       // the cold open is a picture of the two of them, not a crane over roofs: Dad on his step, then the boy (film.ts)
       let cold: FilmFrame | null = null
       if (scr === 'intro' && !reducedRef.current) {
@@ -1707,6 +1741,8 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
         setPlay({...playRef.current, state: {...st, flags: {...st.flags, [noteFlag(beat.mission)]: how}, bonds: {...st.bonds, [who]: (st.bonds[who] ?? 0) + 1}}}); cue('pickup'); window.setTimeout(persist, 0) }} />}
       {beat && beat.k !== 'watch' && !(beat.k === 'aftermath' && noteNow) && !(beat.k === 'stage-end' && beat.stage === 'adult' && wayHomeNow(play.state.flags)) && cardOf(beat) && <StoryCard key={`${beat.k}-${beats.length}`} view={cardOf(beat)!} onGo={nextBeat} reduced={reducedEff} />}
       {matchMin !== null && screen === 'playing' && <div className={css.lgGlass + ' ' + css.lgMatchClock} role="status" data-life="hood-match-clock">{w('hood.md.clock', {minute: String(matchMin)})}</div>}
+      {screen === 'film' && cine && <Cine w={w} film={cine.film} dress={cine.dress} year={cine.year} heroTop={cine.heroTop} club={club.id} lite={qualityEff === 'lite'} reduced={reducedEff} crest={club.things?.crest ?? null}
+        signs={{ground: club.skin.stadium ?? null, end: null}} date={(on, y) => (on ? slateDate(on) : String(y))} sound={{play: cue, loop: (id, n, l) => { if (soundOn.current) soundRef.current?.loop(id, n, l) }}} onDone={endCine} />}
       {screen === 'film' && glass && <Film w={w} still={filmStill} scarf={{p: club.skin.p, s: club.skin.s}} glass={glass} shirt={(k => k ? {src: k.src, season: k.season} : null)(filmRef.current?.id === 'last-shot' ? nowKit : shirt)} crest={club.things?.crest ?? null} night={filmNight} goal={filmGoal} title={filmTitle?.title ?? null} bill={filmTitle?.bill ?? null} onSkip={endFilm} />}
       {screen === 'cupboard' && <Cupboard w={w} c={cup} crest={club.things?.crest ?? null} art={id => workerProp(`keep:${id}`)} links={{album: '/album', kits: `${clubHref}/kit-archive`, archive: `${clubHref}/history`}} onBuy={onBuy} onFilm={id => playFilm(id, null)} onClose={() => { setAtKiosk(false); go({t: 'back'}) }} onTab={to => { setAtKiosk(false); go({t: 'open', to}) }} ward={ward} kiosk={atKiosk ? kioskWindow(club.things, wardState, play.state.money, play.state.week) : null} onWear={y => wardDo(st => chooseShirt(club.things, st, y))} onLucky={y => wardDo(st => setLucky(club.things, st, y))} onRetire={y => wardDo(st => retireShirt(club.things, st, y))} onAgain={y => wardDo(st => wearAgain(st, y))} />}
       <Indicators w={w} items={inds} stamp={stamp} name={who => namesRef.current[who as PersonId] ?? ((CAST_WHO as readonly string[]).includes(who) ? castName(club.id, who as CastWho, packNamesOf(club), hoodWord) : null) ?? hoodWord(`hood.who.${who}`)} />
