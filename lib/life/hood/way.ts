@@ -18,5 +18,5 @@ export function hoodWay(level: Level): Way {
     rooms.push({inside: (x, z) => schoolRoomAt(y, x, z) !== null, door: {x: y.door.x, z: y.yard.z0 + 0.9}})
     rooms.push({inside: (x, z) => inYard(y, x, z) || schoolRoomAt(y, x, z) !== null, door: {x: y.gate.x, z: y.gate.z + 1.4}}) }
   if (h?.stand) { const st = h.stand; rooms.push({inside: (x, z) => inStand(st, x, z), door: {x: 0, z: st.wallZ + 2.2}}) }
-  return {walk: HOOD.walk - 0.5, crossings: level.crossings, sideW: HOOD.sideW, rooms}
+  return {walk: HOOD.walk - 0.5, crossings: level.crossings, sideW: HOOD.sideW, rooms, blocks: level.blocks.filter(b => b.kind === 'kiosk')}
 }

@@ -11,6 +11,7 @@ import {hoodLevel} from '@/lib/life/hood/level'
 import {storyLevel} from '@/lib/life/hood/story/play'
 import {startHood, stepHood} from '@/lib/life/hood/run'
 import {wayTo} from '@/lib/life/hood/steer'
+import {inArea} from '@/lib/life/rush/level'
 import {hoodWay} from '@/lib/life/hood/way'
 import {wakeSpot} from '@/lib/life/hood/opening'
 
@@ -46,4 +47,13 @@ describe('the arrow leads somewhere he can walk', () => {
     for (const p of h.people) for (const pl of h.places) { const at = {x: p.x + 0.3, z: p.z + 0.5}; if (follow(level, at, pl) === null) miss.push(`${p.id} → ${pl.id}`) }
     expect(miss).toEqual([])
   }, 300_000)
+  it('the arrow goes round the kiosk on the pavement, never through it', async () => {
+    const level = await levelOf('hapoel-tel-aviv'), way = hoodWay(level), k = level.blocks.find(b => b.kind === 'kiosk')!
+    const from = {x: (k.x0 + k.x1) / 2, z: k.z1 + 2}, to = {x: (k.x0 + k.x1) / 2, z: k.z0 - 30}
+    const wp = wayTo(way, from, to)
+    // the first leg clears the kiosk and stands on walkable ground
+    const steps = 20, clear = Array.from({length: steps + 1}, (_, i) => ({x: from.x + (wp.x - from.x) * i / steps, z: from.z + (wp.z - from.z) * i / steps})).every(p => !(p.x > k.x0 && p.x < k.x1 && p.z > k.z0 && p.z < k.z1))
+    expect(clear).toBe(true); expect(inArea(level, wp.x, wp.z)).toBe(true)
+    expect(follow(level, from, to, 30)).not.toBeNull()
+  }, 120_000)
 })
