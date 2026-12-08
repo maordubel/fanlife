@@ -11,5 +11,7 @@ export const REVEAL_WORDS: Record<string, string> = {
   'hood.reveal.drawer.line': 'What was in the drawer is in your hands.', 'hood.reveal.drawer.stamp': 'Kept', 'hood.reveal.drawer.sub': 'It is in your bag, and in the cupboard for good.',
   'hood.reveal.window-shirt.line': 'The one from the window. Paid for, coin by coin.', 'hood.reveal.window-shirt.stamp': 'Kept', 'hood.reveal.window-shirt.sub': 'It is in your bag, and in the cupboard for good.',
   'hood.reveal.poster.line': 'Rolled tight. It goes up tonight.', 'hood.reveal.poster.stamp': 'On your wall', 'hood.reveal.poster.sub': 'The first poster in your room.',
+  // the first match (cine first-match, the scarf shot): he came without it, Dad puts it on him at the ground
+  'cine.first-match.scarf.1': '“Come here. You can’t go up like that.”', 'cine.first-match.scarf.2': 'Once round. Then the knot.',
   'hood.reveal.key.line': 'Heavier than it looks.', 'hood.reveal.key.stamp': 'The key', 'hood.reveal.key.sub': 'It is in your bag, and in the cupboard for good.',
 }

@@ -797,9 +797,15 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       // the chapter's film moment comes first (the shirt handed over, the walk to the ground with Dad), then its cards
       const fid = fin.mission.kind === 'main' ? filmAfter(fin.mission.id) : null
       // a chapter the screenplay stages as a film (cine): its street film first, then the night itself; the night is lived in it
+      // what the chapter brought into his life is staged as it comes in (reveal.ts): by its own film or its night's cine
+      // when they stage it (the first scarf goes on at the ground, in the first match), else by its own beat; then the cards
+      const revs = revealsIn(fin.events, fin.play.state.flags)
+      const revealThen = (filmed: (r: (typeof revs)[number]) => boolean) => revs.reduceRight<() => void>((next, r) => () => playRevealRef.current(r.id, filmed(r), next), cards)
       { const cid = fin.mission.kind === 'main' ? cineFor(fin.mission.id) : null
         if (cid && !matchEnd.current) { const L = night ? liveFor({of: fin.mission.id, night}) : null; if (L) { L.sent = L.tl.events.length; L.filmed = true }
-          const then = () => playCine(cid, cards); if (fid) playFilm(fid, then); else then(); return } }
+          // (a thing the cine puts on him is not put on him in the street first: its street film is left out)
+          const inCine = revs.some(r => r.cine === cid && r.film === fid)
+          const then = () => playCine(cid, revealThen(r => r.cine === cid || (!inCine && !!fid && r.film === fid))); if (fid && !inCine) playFilm(fid, then); else then(); return } }
       // a matchday chapter that ended at the barrier: kick-off, and the goal on a night the archive records one, then the cards
       if (!fid && endsInside(run.level, fin.mission)) {
         // what of the night he has not lived yet is lived now, in order: the first goal of ours is the film (with the score as it stood),
@@ -822,8 +828,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
         return
       }
       // what the chapter brought into his life is staged as it comes in (reveal.ts): after its own film, before its cards
-      const revs = revealsIn(fin.events, fin.play.state.flags)
-      const thenCards = revs.reduceRight<() => void>((next, r) => () => playRevealRef.current(r.id, !!fid && r.film === fid, next), cards)
+      const thenCards = revealThen(r => !!fid && r.film === fid)
       if (fid) playFilm(fid, thenCards); else thenCards()
       }
       if (fail) { missLand.current = land; setMissFail(fail); cue('click'); go({t: 'missed'}); return }

@@ -17,6 +17,7 @@
  */
 import type {FilmCam, FilmFrame, FilmId, FilmPose, FilmWorld} from './film'
 import type {StoryEvent, StoryState} from './story/types'
+import type {CineId} from './cine/types'
 
 export type RevealId = 'scarf' | 'shirt' | 'stub' | 'album' | 'poster' | 'drawer' | 'window-shirt' | 'key'
 /** where a thing can be seen once it is his */
@@ -29,6 +30,8 @@ export type Reveal = {
   mission: string | null
   /** the chapter's own film already stages the hands (film.ts): the beat is that film, then the look at himself */
   film: FilmId | null
+  /** the night's staged film (cine) puts it on him instead, at the ground: the street film is then left out */
+  cine?: CineId
   /** he wears it: the first time, he sees himself in it */
   wear: boolean
   /** the first scarf, the first shirt, the first stub, the album's first sticker: a longer beat */
@@ -39,7 +42,7 @@ export type Reveal = {
 }
 
 export const REVEALS: readonly Reveal[] = [
-  {id: 'scarf', keeps: ['scarf'], mission: 'first-noise', film: 'the-scarf', wear: true, big: true, surfaces: ['wear', 'room', 'bag', 'cupboard'], cue: 'stamp-new'},
+  {id: 'scarf', keeps: ['scarf'], mission: 'first-noise', film: 'the-scarf', cine: 'first-match', wear: true, big: true, surfaces: ['wear', 'room', 'bag', 'cupboard'], cue: 'stamp-new'},
   {id: 'shirt', keeps: ['shirt'], mission: 'six-short', film: 'first-shirt', wear: true, big: true, surfaces: ['wear', 'room', 'bag', 'cupboard'], cue: 'stamp-new'},
   {id: 'stub', keeps: ['ticket'], mission: 'the-way-in', film: 'with-dad', wear: false, big: true, surfaces: ['room', 'bag', 'cupboard'], cue: 'stamp-new'},
   {id: 'album', keeps: ['album'], mission: null, film: null, wear: false, big: true, surfaces: ['hud', 'bag'], cue: 'sticker'},

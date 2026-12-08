@@ -16,6 +16,7 @@ import {bagOf} from '@/lib/life/hood/bag'
 import {cupboardOf} from '@/lib/life/hood/cupboard'
 import {filmAfter, filmFrame, filmLength, type FilmId, type FilmWorld} from '@/lib/life/hood/film'
 import {HOOD_WORDS} from '@/lib/life/hood/words'
+import {cineFilm, cineFor, cineWords} from '@/lib/life/hood/cine/films'
 
 const W: FilmWorld = {hero: {x: 0, z: 0}, who: {x: 0.8, z: 0.4}, toward: {x: 0, z: -20}, seenFrom: {x: 0, z: 6}}
 /** the frames of a film every tenth of a second */
@@ -156,6 +157,22 @@ describe('the first match follows the screenplay', () => {
     for (const id of ['on-the-shoulders', 'first-arrival', 'cold-open'] as FilmId[]) for (const f of frames(id)) expect(f.scarf, id).not.toBe(true)
     // and the life at the first match has none: the scarf is the first-noise chapter's, which comes after
     expect(worldShows(newLife(), {wearing: true, cards: 0}).hero.scarf).toBe(false)
+  })
+
+  it('the first match (cine): he comes to the ground without it, and Dad puts it on him there, inside the gate', () => {
+    const ctx = {night: null, club: 'hapoel-tel-aviv', year: 1990, scarf: false}
+    // the hook on the shoulders is before every chapter: no scarf at all
+    expect(cineFilm('open', ctx).cast.find(r => r.id === 'hero')!.scarf).toBe(false)
+    const f = cineFilm('first-match', ctx), hero = f.cast.find(r => r.id === 'hero')!
+    expect(cineFor('first-noise')).toBe('first-match'); expect(revealById('scarf').cine).toBe('first-match')
+    const i = f.shots.findIndex(x => x.beat === 'scarf'), start = f.shots.slice(0, i).reduce((a, x) => a + x.dur, 0)
+    // after the street and the turnstile, before the climb and the view of the pitch
+    expect(f.shots.slice(0, i).map(x => x.beat)).toEqual(['shoulders', 'turnstile'])
+    expect(f.shots[i + 1]!.beat).toBe('climb')
+    expect(hero.scarfAt).toBeGreaterThan(start); expect(hero.scarfAt).toBeLessThan(start + f.shots[i]!.dur)
+    // Dad is in the shot with his hands at the boy, and the shot has its words
+    expect(f.shots[i]!.acts.dad?.g.some(x => x[1] === 'shoulder')).toBe(true)
+    for (const k of cineWords(f)) expect(HOOD_WORDS[k], k).toBeTruthy()
   })
 
   it('the scarf arrives in Dad\'s hands: he is filmed without it, and then with it', () => {
