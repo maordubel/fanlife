@@ -73,8 +73,8 @@ export function createCine(o: CineOpts): CineView {
   const scarf = {p: o.colours.p, s: o.colours.s}
   const make = (row: CastRow, i: number): THREE.Object3D => {
     const b = heroBody(row.age), grey = row.age >= 55
-    const cast: CastId = row.role === 'father' ? (row.age >= 72 ? 'grandfather' : 'father') : row.role === 'stranger' ? (i % 2 ? 'father_heavy' : 'father') : b.cast
-    const height = row.role === 'father' ? (row.age >= 72 ? 1.74 : 1.8) : row.role === 'stranger' ? 1.76 : b.height
+    const cast: CastId = row.role === 'father' ? (row.age >= 58 ? 'grandfather' : 'father') : row.role === 'stranger' ? (i % 2 ? 'father_heavy' : 'father') : b.cast
+    const height = row.role === 'father' ? (row.age >= 58 ? 1.76 : 1.8) : row.role === 'stranger' ? 1.76 : b.height
     const top = row.coat ? '#2f3442' : row.id === 'hero' ? (o.heroTop?.top ?? '#7b8088') : row.role === 'father' ? TOPS[0] : row.role === 'friend' || row.role === 'child' ? o.colours.p : TOPS[(i * 3) % TOPS.length]!
     const f = troupe.make(cast, {top, height, child: b.child && row.role !== 'father' && row.role !== 'stranger', scarf: row.scarf ? scarf : null, rank: row.id === 'hero' || row.id === 'dad' ? 0 : 1, hair: grey ? HAIR[4] : HAIR[i % HAIR.length], pants: PANTS[i % PANTS.length], skin: SKIN_TONES[(i * 2) % SKIN_TONES.length], noBlob: false,
       kitTex: row.id === 'hero' ? o.heroTop?.kitTex ?? null : null, trim: row.id === 'hero' ? o.heroTop?.trim : undefined}, fallback(top, b.child, b.child ? b.height / 1.5 : 1))
