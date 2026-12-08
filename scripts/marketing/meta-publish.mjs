@@ -166,7 +166,7 @@ export async function publishToMeta(p, pngs, {env = process.env, fetcher = fetch
   const cfg = metaConfig(env), parts = partsOf(p.msg)
   const why = skipReason(p, parts, pngs, cfg)
   if (why) return {facebook: `skipped: ${why}`, instagram: `skipped: ${why}`, line: why === 'off' ? '' : `ℹ️ Not auto-published: ${why}.`}
-  const api = graph(cfg, fetcher)
+  let api = graph(cfg, fetcher)
   // a post meant for the feed AND the stories (plan v9) goes to both, in parallel; a story-only post stops here
   const tg = targetsOf(p, parts)
   let st = null
@@ -176,6 +176,12 @@ export async function publishToMeta(p, pngs, {env = process.env, fetcher = fetch
   const files = await Promise.all(pngs.slice(0, 10).map(b => asJpeg(b).catch(() => ({buf: b, type: 'image/png', ig: false}))))
   const out = {facebook: '', instagram: ''}
   const urls = []
+  // A carousel needs unpublished photos, which Facebook takes only from the Page's own token (8.12.2026: "#200
+  // Unpublished posts must be posted to a page as the page itself"). Ask for it once; keep the configured one otherwise.
+  if (files.length > 1) {
+    const own = await api(cfg.page, {fields: 'access_token'}, {method: 'GET'}).catch(() => null)
+    if (own?.access_token && own.access_token !== cfg.token) api = graph({...cfg, token: own.access_token}, fetcher)
+  }
   // Facebook first: its CDN copy of each picture is the public URL Instagram fetches.
   try {
     const ids = []

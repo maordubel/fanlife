@@ -23,6 +23,7 @@ function fakeGraph(fail?: (url: string) => boolean) {
     calls.push({method: init.method, url, body})
     if (fail?.(url)) return new Response(JSON.stringify({error: {message: `nope ${ON.META_PAGE_TOKEN}`}}), {status: 400})
     const id = String(++n)
+    if (init.method === 'GET' && url.includes('fields=access_token')) return Response.json({access_token: 'EAAPAGE' + 'p'.repeat(60)})
     if (init.method === 'GET' && url.includes('fields=images')) return Response.json({images: [{width: 1080, source: `https://scontent.fbcdn.net/${id}.jpg`}]})
     if (init.method === 'GET') return Response.json({status_code: 'FINISHED'})
     if (url.endsWith('/photos')) return Response.json({id: `ph${id}`, post_id: `page_post${id}`})
@@ -89,6 +90,14 @@ describe('Meta publishing (docs/fanlife/53-meta-publishing.md)', () => {
     const feed = g.calls.find(c => c.url.endsWith('/feed'))!
     expect(Object.keys(feed.body).filter(k => k.startsWith('attached_media'))).toHaveLength(3)
     expect(g.calls.find(c => c.body.media_type === 'CAROUSEL')!.body.children!.split(',')).toHaveLength(3)
+  })
+
+  it('8.12.2026: a carousel uploads its unpublished photos with the Page\'s own token', async () => {
+    const g = fakeGraph()
+    await publishToMeta({id: 9, msg: msg('Carousel')}, [png, png], {env: ON, fetcher: g.fetcher})
+    const photos = g.calls.filter(c => c.url.endsWith('/photos'))
+    expect(photos.length).toBe(2)
+    expect(photos.every(c => c.body.access_token.startsWith('EAAPAGE'))).toBe(true)
   })
 
   it('a story-tall picture is set on a 4:5 sheet as JPEG; a broken one still reaches Facebook', async () => {
