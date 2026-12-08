@@ -31,7 +31,7 @@ const RING = '#8c8f99', RING_DARK = '#6c707c', SEA_TOP = '#9cb8cc', SEA_LOW = '#
 export type Horizon = {
   /** the hour (minutes): the haze and the dark */ update(clock: number): void
   /** the story points at a landmark (lit warm, as if floodlit), or at none */ focus(id: string | null): void
-  /** QA: what stands where (street-relative bearing in degrees) */ probe(): {club: string; year: number; items: {id: string; rel: number; R: number; h: number}[]; sea: number | null; triangles: number}
+  /** QA: what stands where (street-relative bearing in degrees) */ probe(): {club: string; year: number; items: {id: string; rel: number; R: number; h: number; x: number; z: number}[]; sea: number | null; triangles: number}
   dispose(): void
 }
 
@@ -60,7 +60,7 @@ export function dressHorizon(o: {scene: THREE.Scene; level: Level; clubId: strin
   const year = o.year ?? 2026, H = horizonOf(p, year), ok = (h: string, f = '#8a8f99') => o.banned?.(h) ? f : h
   const centre = {x: 0, z: (o.level.bounds.z0 + o.level.bounds.z1) / 2}
   const pos: number[] = [], base: number[] = [], haze: number[] = [], lit: number[] = [], owner: number[] = []
-  const ids: string[] = [], items: {id: string; rel: number; R: number; h: number}[] = []
+  const ids: string[] = [], items: {id: string; rel: number; R: number; h: number; x: number; z: number}[] = []
   const col = new THREE.Color()
   const tri = (a: number[], b: number[], c: number[], colour: string, hz: number, glow: number, who: number) => {
     for (const v of [a, b, c]) { pos.push(v[0]!, v[1]!, v[2]!); col.set(ok(colour)); base.push(col.r, col.g, col.b); haze.push(hz); lit.push(glow); owner.push(who) }
@@ -105,7 +105,7 @@ export function dressHorizon(o: {scene: THREE.Scene; level: Level; clubId: strin
     const d = drawing(l.glyph, l.state); if (!d) return
     const R = horizonR(l.km), rise = horizonRise(l.height, l.km, l.glyph), hz = 0.18 + 0.42 * (1 - Math.exp(-l.km / 6))
     const sc = R * Math.tan(rise) / d.h, dir = dirOf(l.view), t = {x: -dir.z, z: dir.x}, cx = centre.x + dir.x * R, cz = centre.z + dir.z * R
-    ids.push(l.id); items.push({id: l.id, rel: l.view, R, h: d.h * sc})
+    ids.push(l.id); items.push({id: l.id, rel: l.view, R, h: d.h * sc, x: cx, z: cz})
     for (const part of d.parts) {
       const pts = part.pts.map(([x, y]) => new THREE.Vector2(x, y)), tris = THREE.ShapeUtils.triangulateShape(pts, [])
       const at = (i: number) => { const q = part.pts[i]!; return [cx + t.x * q[0] * sc, q[1] * sc - 2, cz + t.z * q[0] * sc] }
