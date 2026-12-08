@@ -9,6 +9,7 @@ import type {CineFilm} from '@/lib/life/hood/cine/types'
 import type {CineDress} from '@/lib/life/hood/cine/dress'
 import {CINE_SKIP_AFTER as SKIP_AFTER, CINE_STILL_HOLD as STILL_HOLD, cineLength} from '@/lib/life/hood/cine/films'
 import {cuesBetween, shotStart} from '@/lib/life/hood/cine/timeline'
+import {cardTitle} from '@/lib/life/hood/cine/night'
 import type {CineView} from '@/lib/life/rush-render/cine/cine'
 import css from './hood.module.css'
 
@@ -78,7 +79,7 @@ export function Cine({w, film, dress, signs, club, year, heroTop = null, lite, r
       <div className={css.lgFilm}>
         <div className={css.lgBars} data-on="true" data-film="true" aria-hidden="true"><i /><i /></div>
         {card && film.card && (
-          <p className={css.lgFilmNight} data-life="hood-cine-card">{crest && <img src={crest} alt="" decoding="async" />}<small>{w('cine.recorded')}</small><b>{date(film.card.on, film.card.year)}</b><span>{film.card.title}</span><i aria-hidden="true" /></p>
+          <p className={css.lgFilmNight} data-life="hood-cine-card">{crest && <img src={crest} alt="" decoding="async" />}<small>{w('cine.recorded')}</small><b>{date(film.card.on, film.card.year)}</b>{cardTitle(film.card.title) && <span>{cardTitle(film.card.title)}</span>}<i aria-hidden="true" /></p>
         )}
         {line && <p key={line} className={css.lgFilmLine} aria-live="polite">{w(line)}</p>}
         {reduced && !qa && <button type="button" className={css.lgCineNext + ' min-h-tap'} onClick={() => goRef.current?.(still + 1)}>{w('cine.next')}</button>}

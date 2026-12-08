@@ -4,6 +4,7 @@ import { Cine } from '@/components/clubs/life/hood/Cine'
 import css from '@/components/clubs/life/hood/hood.module.css'
 import { cineFilm, CINE_AGE, CINE_NIGHT } from '@/lib/life/hood/cine/films'
 import { cineDress } from '@/lib/life/hood/cine/dress'
+import { cineDate } from '@/lib/life/hood/cine/night'
 import type { CineId } from '@/lib/life/hood/cine/types'
 import { hoodWord } from '@/lib/life/hood/words'
 import { loadKitWear, type KitWear } from '@/lib/life/hood/kitWear'
@@ -21,11 +22,10 @@ export function CineQa({ film: id, club, skin, things, nights, born, signs, lite
   useEffect(() => { void loadKitWear(things, year, { main: skin.p, second: skin.s }).then(setKit, () => setKit(null)) }, [things, year, skin.p, skin.s])
   const dress = useMemo(() => cineDress(skin, h => bannedColour(h, skin), kit ?? null), [skin, kit])
   if (kit === undefined) return null
-  const date = (on: string | null, y: number) => (on ? new Date(on).toLocaleDateString(skin.lang ?? 'en', { day: 'numeric', month: 'long', year: 'numeric' }) : String(y))
   return (
     // (the game's own root: its tokens and its direction, as the film is shown inside the hood)
     <div className={css.lgRoot} dir="ltr" style={{ position: 'fixed', inset: 0 }}>
-      <Cine w={k => hoodWord(k)} film={film} dress={dress} signs={signs} club={club} year={year} lite={lite} reduced={reduced} crest={things.crest} date={date} onDone={() => undefined} qa />
+      <Cine w={k => hoodWord(k)} film={film} dress={dress} signs={signs} club={club} year={year} lite={lite} reduced={reduced} crest={things.crest} date={cineDate} onDone={() => undefined} qa />
     </div>
   )
 }

@@ -25,3 +25,13 @@ export function cineNight(want: Want, night: ArchiveRef | null | undefined): Cin
   if (want === 'ours') return us > 0 ? {climax: 'goal', card, score: {us, them}, year: night.year} : {climax: 'whistle', card, score: {us, them}, year: night.year}
   return them > 0 ? {climax: 'against', card, score: {us, them}, year: night.year} : {climax: 'miss', card, score: {us, them}, year: night.year}
 }
+
+/** the card's date in English (product copy is English): "3 October 1992", or the year alone when the archive knows only it */
+export function cineDate(on: string | null, year: number): string {
+  const m = on ? /^(\d{4})-(\d{2})-(\d{2})/.exec(on) : null
+  if (!m) return String(year)
+  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+  return `${Number(m[3])} ${MONTHS[Number(m[2]) - 1]} ${m[1]}`
+}
+/** the row's title as recorded, only when it is written in a Latin script (a row recorded in Hebrew, Greek or Cyrillic has no English form: it is not printed) */
+export const cardTitle = (title: string): string | null => (/[Ͱ-ϿЀ-ӿ֐-׿؀-ۿ]/.test(title) ? null : title)

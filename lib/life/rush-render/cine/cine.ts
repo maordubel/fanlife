@@ -67,7 +67,7 @@ export function createCine(o: CineOpts): CineView {
   const ms = cineMatch(film)
 
   /* the film's own people: the troupe's skinned bodies, dressed in their looks */
-  const troupe: Troupe = createTroupe({max: 8, lite, year: () => o.year})
+  const troupe: Troupe = createTroupe({max: 8, lite, year: () => o.year, also: film.cast.some(c => c.role === 'father' && c.age >= 58) ? ['grandfather'] : []})
   scene.add(troupe.shadows)
   const fallback = (top: string, child: boolean, scale: number) => () => makeFigure({primary: top, secondary: o.colours.s, trim: o.colours.s, pattern: 'plain'}, keep(kitTexture({primary: top, secondary: o.colours.s, trim: o.colours.s, pattern: 'plain'})), {child, scale, noBlob: true})
   const scarf = {p: o.colours.p, s: o.colours.s}
@@ -115,9 +115,12 @@ export function createCine(o: CineOpts): CineView {
 
   /* what each gesture is as a body's pose (figure.ts → Pose; the skinned body plays the captured clips) */
   const v1 = new THREE.Vector3()
+  const old = new Set(film.cast.filter(c => c.role === 'father' && c.age >= 58).map(c => c.id))
   const toPose = (a: ActorNow, all: ActorNow[], t: number): Pose => {
     const p: Pose = {speed: a.speed, mood: a.mood, joy: a.mood === 'laugh' ? 1 : a.mood === 'smile' || a.mood === 'proud' ? 0.6 : 0.3, gaze: !!a.eyes}
     const fx = Math.sin(a.face), fz = Math.cos(a.face), rx = Math.cos(a.face), rz = -Math.sin(a.face)
+    // an old man: a forward lean and a shorter, slower step (the film's path already walks him at his pace)
+    if (old.has(a.id)) { p.lean = 0.12; p.lookDown = 0.1 }
     if (a.on && a.gest !== 'lifted' && a.gest !== 'hugged') { p.ride = true; p.speed = 0; if (a.gest === 'arms') { p.gesture = 'cheer'; p.celebrate = true } else if (a.gest === 'look') p.lookDown = -0.5; else if (a.gest === 'down') p.lookDown = 0.55; return p }
     switch (a.gest) {
       case 'carry': p.gesture = 'carryKid'; break
@@ -149,7 +152,7 @@ export function createCine(o: CineOpts): CineView {
     cam.position.set(f.cam.eye[0], f.cam.eye[1], f.cam.eye[2]); cam.lookAt(f.cam.look[0], f.cam.look[1], f.cam.look[2])
     if (cam.fov !== f.cam.fov) { cam.fov = f.cam.fov; cam.updateProjectionMatrix() }
     players.update(f.match)
-    if (f.match) ground.net(f.match.net.k, f.match.net.y, f.match.net.z); else ground.net(0, 0, 0)
+    if (f.match) ground.net(f.match.net.k, f.match.net.y, f.match.net.z, f.match.net.age); else ground.net(0, 0, 0)
     const street = f.cam.eye[0] > 84.5
     crowd.update({t, cam: cam.position, ours: f.crowd.ours, theirs: f.crowd.theirs, since: f.crowd.since, street, light: f.light === 'dusk' ? 0.85 : 0.75})
     // the film's people: whoever the shot casts stands where it says; everyone else is off the picture

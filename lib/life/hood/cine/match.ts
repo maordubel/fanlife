@@ -15,7 +15,7 @@ import type {Climax} from './night'
 export type Side = 0 | 1
 export type PlayerPose = 'run' | 'dive' | 'arms' | 'knees' | 'still'
 export type PlayerState = {side: Side; keeper: boolean; x: number; z: number; y: number; face: number; speed: number; phase: number; pose: PlayerPose; /** the dive's roll, radians */ roll: number}
-export type MatchFrame = {players: PlayerState[]; ball: {x: number; y: number; z: number}; /** the net: how hard it is pushed (0..1) and where */ net: {k: number; y: number; z: number}; /** the whistle has gone */ over: boolean}
+export type MatchFrame = {players: PlayerState[]; ball: {x: number; y: number; z: number}; /** the net: how hard it is pushed (0..1) and where */ net: {k: number; y: number; z: number; /** seconds since the ball hit it (the ripple runs out from there) */ age: number}; /** the whistle has gone */ over: boolean}
 export type Touch = {t: number; x: number; z: number; side: Side; i: number; kind: 'pass' | 'carry' | 'cross' | 'shot' | 'clear'}
 export type MatchScript = {climax: Climax; touches: Touch[]; /** the shot's target (where the ball ends), the second it gets there */ shot: {t: number; at: number; x: number; y: number; z: number; who: number} | null; /** when the celebration (or the silence) starts and the whistle goes */ goalT: number | null; whistleT: number | null; atk: Side}
 
@@ -142,6 +142,6 @@ export function matchAt(m: MatchScript, t: number): MatchFrame {
     if (pose === 'run' && speed < 0.6) pose = 'still'
     players.push({side, keeper: i === 0, x, z, y, face, speed, phase: t * (2.2 + speed * 0.5) * Math.PI * 2 + i, pose, roll})
   }
-  const net = m.shot && m.climax !== 'miss' && t >= m.shot.at ? {k: Math.exp(-(t - m.shot.at) * 2.2) * (t - m.shot.at < 0.18 ? (t - m.shot.at) / 0.18 : 1), y: m.shot.y, z: m.shot.z} : {k: 0, y: 0, z: 0}
+  const net = m.shot && m.climax !== 'miss' && t >= m.shot.at ? {k: Math.exp(-(t - m.shot.at) * 1.6) * (t - m.shot.at < 0.12 ? (t - m.shot.at) / 0.12 : 1), y: m.shot.y, z: m.shot.z, age: t - m.shot.at} : {k: 0, y: 0, z: 0, age: 0}
   return {players, ball, net, over}
 }

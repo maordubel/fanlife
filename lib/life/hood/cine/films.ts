@@ -135,7 +135,8 @@ function walkHome(b: B, lines: [number, string][]): Shot {
   const acts: Partial<Record<ActorId, Act>> = b.ride
     ? {dad: {path: [at(0, 95, 1.2), at(1, 102.5, 1.2)], face: E, g: [g(0, 'carry', 'warm')]}, hero: {path: [p(95, 1.2)], face: E, g: [g(0, 'ride', 'warm'), g(0.55, 'down', 'warm')]}}
     : {hero: {path: [at(0, 95, 1.2), at(1, 102, 1.2)], face: E, g: [g(0, 'walk', 'warm')]}, [b.comp]: {path: [at(0, 95.1, 1.82), at(1, 102.1, 1.82)], face: E, g: [g(0, 'walk', 'warm'), g(0.5, 'shoulder', 'warm')]}}
-  return {beat: 'walk-home', dur: 6, light: 'night', still: 0.5, cam: [{at: 0, eye: {of: lead, d: v(5.6, b.ride ? 1.5 : 1.3, -1.7)}, look: {of: lead, d: v(0, b.ride ? 1.9 : 1.4, 0.3)}, fov: 36}, {at: 1, eye: {of: lead, d: v(5.0, b.ride ? 1.6 : 1.35, -1.4)}, look: {of: lead, d: v(0, b.ride ? 1.9 : 1.4, 0.3)}, fov: 34}],
+  return {beat: 'walk-home', dur: 6, light: 'night', still: 0.5, // from across the street, a little ahead: the two of them against the lit houses (the ground's sign is behind the lens's shoulder, never cut in half)
+    cam: [{at: 0, eye: {of: lead, d: v(3.0, b.ride ? 1.5 : 1.3, -4.6)}, look: {of: lead, d: v(0, b.ride ? 1.7 : 1.3, 0.3)}, fov: 40}, {at: 1, eye: {of: lead, d: v(2.6, b.ride ? 1.55 : 1.35, -4.2)}, look: {of: lead, d: v(0, b.ride ? 1.7 : 1.3, 0.3)}, fov: 38}],
     acts, crowd: [[0, 'leave']], bed: {name: 'crowd-real-after', level: 0.4}, lines}
 }
 /** up the tunnel's steps toward the light: hand in hand (a small boy), side by side, or at an old man's pace */
@@ -212,7 +213,7 @@ function firstMatch(c: Climax): Shot[] {
       acts: {dad: {path: [at(0, 99, -1.2), at(1, 92.6, -0.7)], face: W, g: [g(0, 'carry', 'warm')]}, hero: {path: [p(99, -1.2)], face: W, g: [g(0, 'ride', 'smile'), g(0.5, 'look', 'surprised')]}},
       crowd: [[0, 'murmur']], bed: {name: 'crowd-real-murmur', level: 0.55}, lines: [[0.4, 'cine.first-match.1']]},
     // the gate and the turnstile: he goes under the bar first, Dad through the next one
-    {beat: 'turnstile', dur: 4.6, still: 0.45, cam: [{at: 0, eye: {of: v(83.0, 1.9, 2.6)}, look: {of: v(85.8, 0.7, 0.8)}, fov: 52}, {at: 1, eye: {of: v(83.2, 1.85, 2.4)}, look: {of: v(85.0, 0.7, 0.8)}, fov: 50}],
+    {beat: 'turnstile', dur: 4.6, still: 0.45, cam: [{at: 0, eye: {of: v(82.0, 1.15, 0.95)}, look: {of: v(87.5, 1.0, 0.55)}, fov: 50}, {at: 1, eye: {of: v(82.3, 1.15, 0.95)}, look: {of: v(86.5, 0.95, 0.6)}, fov: 48}],
       acts: {hero: {path: [at(0, 87.6, 0.9), at(0.2, 87.4, 0.9), at(0.75, 84.4, 0.9), at(1, 83.9, 1.0)], face: W, g: [g(0, 'walk', 'surprised')]}, dad: {path: [at(0, 88.8, -0.9), at(0.45, 88.4, -0.9), at(1, 85.0, -0.9)], face: W, g: [g(0, 'walk', 'smile')]}},
       crowd: [[0, 'murmur']], bed: {name: 'amb-stadium', level: 0.35}, cues: [[0.9, 'click'], [2.8, 'click']], lines: [[0.4, 'cine.first-match.2']]},
     // AT THE GROUND, inside the gate: he came without it; Dad takes the scarf from his own neck and puts it round his

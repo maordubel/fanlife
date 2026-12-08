@@ -134,7 +134,7 @@ export function mergeFigure(fig: THREE.Object3D): THREE.Mesh | null {
 }
 
 /** a troupe's people wear only what their street's year has (`wornEra.ts`); `year` is read when a body is dressed */
-export function createTroupe(x: {max: number; lite: boolean; year?: () => number | null}): Troupe {
+export function createTroupe(x: {max: number; lite: boolean; year?: () => number | null; /** bodies a phone loads all the same when somebody needs them (a staged film's old man: cine) */ also?: readonly CastId[]}): Troupe {
   const mats = new Map<string, THREE.Material>(), own: {dispose(): void}[] = [], all: Human[] = []
   const keep = <T extends {dispose(): void}>(d: T) => { own.push(d); return d }
   let gone = false
@@ -289,7 +289,7 @@ export function createTroupe(x: {max: number; lite: boolean; year?: () => number
         pose: (fig: THREE.Object3D, st: Pose, t: number, dt: number, classicPose: (f: THREE.Object3D, st: Pose, t: number, dt: number) => void) => poseHuman(h, st, t, dt, classicPose)}
       all.push(h)
       // a phone downloads five bodies: whoever is not among them is played by his stand-in
-      const id = x.lite && !CAST_LITE.includes(cast) ? STAND_IN[cast] : charNow(cast) ? cast : charNow(STAND_IN[cast]) ? STAND_IN[cast] : cast, now = charNow(id)
+      const id = x.lite && !CAST_LITE.includes(cast) && !x.also?.includes(cast) ? STAND_IN[cast] : charNow(cast) ? cast : charNow(STAND_IN[cast]) ? STAND_IN[cast] : cast, now = charNow(id)
       if (now) build(h, now)
       else loadChar(id).then(a => build(h, a), () => loadChar(STAND_IN[cast]).then(a => build(h, a), () => { standIn(h) }))
       return root
@@ -302,7 +302,7 @@ export function createTroupe(x: {max: number; lite: boolean; year?: () => number
       strip(h)
       const u = h.root.userData as {child: boolean; tall: number}
       u.child = !!o.child; u.tall = o.height / 1.87
-      const id = x.lite && !CAST_LITE.includes(cast) ? STAND_IN[cast] : charNow(cast) ? cast : charNow(STAND_IN[cast]) ? STAND_IN[cast] : cast, now = charNow(id)
+      const id = x.lite && !CAST_LITE.includes(cast) && !x.also?.includes(cast) ? STAND_IN[cast] : charNow(cast) ? cast : charNow(STAND_IN[cast]) ? STAND_IN[cast] : cast, now = charNow(id)
       if (now) build(h, now)
       else loadChar(id).then(a => { if (h.cast === cast && !h.model) build(h, a) }, () => undefined)
       // a body that changed (the boy grew) is dressed again in whatever look he was given

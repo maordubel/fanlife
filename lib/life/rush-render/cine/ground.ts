@@ -11,7 +11,7 @@ import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import {CONCOURSE, END, FAR, GOAL, HOME_DOOR, MOUTH_ROW, PITCH, PYLONS, SIDE, SLOT, SPOT, STREET, WALL, slotFloor, type GroundSpec} from '@/lib/life/hood/cine/place'
 
 export type GroundCtx = {spec: GroundSpec; keep: <T extends {dispose(): void}>(x: T) => T; colours: {p: string; s: string}; /** words painted in the world, from the club's own data (never ours) */ signs: {ground: string | null; end: string | null}; lite: boolean; rnd: () => number}
-export type Ground = {group: THREE.Group; /** the net pushed at (y, z) by k (0..1) */ net(k: number, y: number, z: number): void; /** the floodlights' glow sprites follow the hour */ light(night: boolean): void}
+export type Ground = {group: THREE.Group; /** the net pushed at (y, z) by k (0..1) */ net(k: number, y: number, z: number, age?: number): void; /** the floodlights' glow sprites follow the hour */ light(night: boolean): void}
 
 const box = (w: number, h: number, d: number, x: number, y: number, z: number): THREE.BufferGeometry => new THREE.BoxGeometry(w, h, d).translate(x, y, z)
 
@@ -167,9 +167,11 @@ export function buildGround(c: GroundCtx): Ground {
   add([box(1.1, 2.1, 0.1, HOME_DOOR[0], 1.05, HOME_DOOR[2] - 0.05)], keep(new THREE.MeshBasicMaterial({color: new THREE.Color('#e9b97a').multiplyScalar(1.2), toneMapped: false})), 'door')
 
   const netBack = backs[0]!
-  const net = (k: number, y: number, z: number) => {
+  // the bulge (the ball's shape pushed through, a metre deep) and a ripple running out over the mesh from where it hit
+  const net = (k: number, y: number, z: number, age = 0) => {
     const pos = netBack.mesh.geometry.attributes.position!, a = pos.array as Float32Array, b = netBack.base
-    for (let i = 0; i < pos.count; i++) { const dy = b[i * 3 + 1]! - y, dz = b[i * 3 + 2]! - z, w = Math.exp(-(dy * dy + dz * dz) / 1.6); a[i * 3] = b[i * 3]! + k * 0.95 * w }
+    const rip = k > 0 ? Math.exp(-age * 1.2) : 0
+    for (let i = 0; i < pos.count; i++) { const dy = b[i * 3 + 1]! - y, dz = b[i * 3 + 2]! - z, r2 = dy * dy + dz * dz, w = Math.exp(-r2 / 1.1), r = Math.sqrt(r2); a[i * 3] = b[i * 3]! + k * 1.15 * w + rip * 0.16 * Math.sin(r * 4.5 - age * 13) * Math.exp(-r * 0.35) }
     pos.needsUpdate = true
   }
   const light = (night: boolean) => { for (const s of glows) s.visible = night || spec.lights === 'pylons' }
