@@ -3,7 +3,7 @@ import {SITE_URL} from '@/lib/brand'
 import {pictureById,titleOf} from '../library'
 import {usdToEur} from '../fx'
 import {NOTE} from '../plan'
-import {findCatalog,pfPrice,pfTitle,regionFor,sortSizes} from './plan'
+import {FULL_SET,findCatalog,pfPrice,pfTitle,regionFor,sortSizes} from './plan'
 import {pfClient,readPf,updatePf} from './store'
 import type {Printful} from './api'
 import type {PfArt,PfProduct} from './types'
@@ -49,7 +49,8 @@ export async function makeFrom(src:PfArt,design:string,keys:string[],subject='fa
  const api=await pfClient(),rate=await usdToEur();if(!rate)throw new Error('The euro rate could not be read — try again in a minute (no guessed prices).')
  const d=await readPf(),chosen=findCatalog(await api.catalog(),keys);if(!chosen.length)throw new Error('None of those products is in Printful’s catalogue now.')
  const out:PfProduct[]=[]
- for(const c of chosen)out.push(await makeOne(api,rate,d.settings.markup,src,design,c,subject))
+ // one at a time with a breath between: Printful counts product creations per minute (7.12.2026: a 429 wave)
+ for(const [i,c] of chosen.entries()){if(i)await new Promise(r=>setTimeout(r,2500));out.push(await makeOne(api,rate,d.settings.markup,src,design,c,subject))}
  await updatePf(x=>{x.products.push(...out)})
  return out
 }
@@ -99,4 +100,25 @@ export async function inspireFrom(id:string,keys:string[]):Promise<PfProduct[]>{
  const have=new Set(d.products.filter(x=>x.art&&'file' in x.art&&x.art.file.url===(p.art as {file:{url:string}}).file.url).map(x=>x.catalogId)),cat=await (await pfClient()).catalog()
  const fresh=keys.filter(k=>!findCatalog(cat,[k]).some(c=>have.has(c.id)))
  return fresh.length?makeFrom(p.art,p.title.split(' · ')[0]!,fresh,p.subject):[]
+}
+
+/** a failure worth trying again by itself: Printful busy or slow, not a product it cannot make */
+export const retryable=(e?:string)=>/HTTP 429|too many requests|did not answer|timeout|HTTP 5\d\d|euro rate/i.test(e||'')
+/**
+ * TRY THE FAILED ONES AGAIN (8.12.2026): a product that failed because Printful was busy is made again in its place, a few
+ * per run (hourly, and from the desk). Given ids, those are tried whatever the failure; a product Printful cannot make stays failed.
+ */
+export async function retryFailed(limit=4,ids?:string[]):Promise<{tried:number;made:number}>{
+ const d0=await readPf(),want=d0.products.filter(p=>p.status==='error'&&!p.imported&&(ids?ids.includes(p.id):retryable(p.error))).slice(0,limit)
+ if(!want.length)return {tried:0,made:0}
+ const api=await pfClient(),rate=await usdToEur();if(!rate)return {tried:0,made:0}
+ const cat=await api.catalog(),fresh=new Map<string,PfProduct>()
+ for(const [i,p] of want.entries()){
+  const row=FULL_SET.find(r=>r.find.test(p.catalogTitle.trim()))??FULL_SET.find(r=>p.title.endsWith(` · ${r.label}`)),c=row?findCatalog(cat,[row.key])[0]:null
+  if(!c)continue
+  if(i)await new Promise(r=>setTimeout(r,2500))
+  const made=await makeOne(api,rate,d0.settings.markup,p.art,p.title.split(' · ')[0]!,c,p.subject);fresh.set(p.id,{...made,id:p.id,createdAt:p.createdAt})
+ }
+ await updatePf(d=>{d.products=d.products.map(p=>fresh.get(p.id)??p)})
+ return {tried:fresh.size,made:[...fresh.values()].filter(p=>p.status!=='error').length}
 }
