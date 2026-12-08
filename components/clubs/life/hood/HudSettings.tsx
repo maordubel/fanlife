@@ -1,6 +1,6 @@
 'use client'
 /** LIFE · the game — "Your HUD": his layout, kept on the device (lib/life/hood/hud.ts readHud / writeHud). Three rows, one tap each. */
-import type {HudGlass, HudHand, HudPrefs, HudText} from '@/lib/life/hood/hud'
+import type {HudGlass, HudHand, HudPrefs, HudText, HudTips} from '@/lib/life/hood/hud'
 import css from './hood.module.css'
 
 type W = (k: string, extra?: Record<string, string>) => string
@@ -22,6 +22,7 @@ export function HudSettings({w, p, onChange}: {w: W; p: HudPrefs; onChange: (p: 
       <Seg<HudHand> id="hud-hand" label={w('hud.set.hand')} value={p.hand} options={['right', 'left']} w={w} word={o => `hud.set.hand.${o}`} onPick={v => onChange({...p, hand: v})} />
       <Seg<HudText> id="hud-text" label={w('hud.set.text')} value={p.text} options={['s', 'm', 'l']} w={w} word={o => `hud.set.text.${o}`} onPick={v => onChange({...p, text: v})} />
       <Seg<HudGlass> id="hud-glass" label={w('hud.set.glass')} value={p.glass} options={['clear', 'balanced', 'solid']} w={w} word={o => `hud.set.glass.${o}`} onPick={v => onChange({...p, glass: v})} />
+      <Seg<HudTips> id="hud-tips" label={w('hud.set.tips')} value={p.tips} options={['on', 'off']} w={w} word={o => `hud.set.tips.${o}`} onPick={v => onChange({...p, tips: v})} />
       <p className={css.lgNote}>{w('hud.set.note')}</p>
     </section>
   )

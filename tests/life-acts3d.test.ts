@@ -174,6 +174,15 @@ describe('acts3d · the door the host uses', () => {
     const p = toLocal(k, toWorld(k, {u: 1.3, v: -2}))
     expect(p.u).toBeCloseTo(1.3, 6); expect(p.v).toBeCloseTo(-2, 6)
   })
+  it('a wall act and its lens keep clear of what stands in the road (playtest r5: the pitch kick filmed from inside the bus)', () => {
+    const bus = {x0: 3.55, x1: 6.05, z0: -116.6, z1: -105.4}, kiosk = {x0: -10.8, x1: -9, z0: -57.8, z1: -55.2}
+    const st = {half: HOOD.half, walk: HOOD.walk, gateZ: -HOOD.length, top: 18, crossings: [-62, -129, -212], sideW: HOOD.sideW, blocks: [bus, kiosk]}
+    for (const kind of ['kick', 'rope', 'chant', 'spray'] as const) for (const at of [{x: -54, z: -129}, {x: -9, z: -112}, {x: 9, z: -110}, {x: -9, z: -56}]) {
+      const a = anchorFor(kind, at, st), lens = toWorld(a, {u: 0, v: -8}), x0 = Math.min(a.x, lens.x), x1 = Math.max(a.x, lens.x)
+      for (const b of st.blocks) expect(b.x1 > x0 && b.x0 < x1 && b.z1 > a.z - 3 && b.z0 < a.z + 3, `${kind} at ${at.x},${at.z} → ${a.x},${a.z}`).toBe(false)
+      for (const c of st.crossings) expect(Math.abs(a.z - c)).toBeGreaterThanOrEqual(st.sideW + 6 - 1e-6)
+    }
+  })
   it('the lens frames the act in the part of the glass the shell leaves open (the stub covers the rest)', () => {
     const s = newAct3d('penalty-wall', {seed: 1}), c0 = def3d('penalty-wall').cam(s, 0.46)
     for (const center of [{x: 0.5, y: 0.36}, {x: 0.36, y: 0.5}]) {
