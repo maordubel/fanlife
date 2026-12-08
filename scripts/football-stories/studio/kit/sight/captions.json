@@ -4577,6 +4577,18 @@
 ],
 "id": "beat:common/kick-off-centre-kr"
 },
+"49f7a0132720d4d7": {
+"caption": "A trivia game graphic displaying a monochrome photo of a man cheering with a raised fist.",
+"people": 1,
+"faces": true,
+"action": "cheering with raised fist",
+"place": "abstract",
+"era": "1970s",
+"mood": "joy",
+"text": "THINK YOU KNOW YOUR CLUB? 9/12 MY TRIVIA RESULT AEK ATHENS",
+"avoid": "quiz score: do not use to report actual match scores",
+"id": "beat:job-0c30b10a-93f4-4e06-ba80-f0d26218d89e/aek-athens-c0e71b834eb1a1cc"
+},
 "4a290d089d8a5e44": {
 "caption": "The round maroon crest of Servette FC with a large letter S and the founding year 1890, topped by a star.",
 "people": 0,
@@ -7115,6 +7127,16 @@
 ],
 "id": "beat:job-6aa2c3d5-8cba-413e-bd43-fcaab486e702/royal-antwerp-2756e4eb89b9c2f1"
 },
+"72025499a5baa914": {
+"caption": "A yellow shield crest featuring a black double-headed eagle with Greek lettering at the top.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "defiance",
+"text": "A.E.K. F.C.",
+"avoid": "heraldic eagle: do not use for national government news",
+"id": "beat:job-0c30b10a-93f4-4e06-ba80-f0d26218d89e/aek-athens-45584ef397db6f69"
+},
 "7224310a0d53499b": {
 "caption": "A comic-style speech bubble with the word QUIZ written in bold black letters.",
 "people": 0,
@@ -9604,6 +9626,17 @@
 ],
 "id": "beat:common/hotel-window-city-b-kr"
 },
+"a07982c3603095ca": {
+"caption": "A flat graphic illustration of a yellow football shirt with broad black vertical stripes.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"era": "2020s",
+"mood": "calm",
+"text": "AEK PAME STOIXIMA AEK Athens 2025-2026 Home Kit",
+"avoid": "shirt diagram: do not use as a photograph of a physical jersey",
+"id": "beat:job-0c30b10a-93f4-4e06-ba80-f0d26218d89e/aek-home-2025-2026-2e2af088d8d8fe60"
+},
 "a07f1836d975f46e": {
 "caption": "Football fans from behind hold up red scarves in a stadium crowd illustration.",
 "people": 6,
@@ -11475,6 +11508,15 @@
 "refereeing"
 ],
 "id": "beat:job-d9484876-f9de-4be6-85c0-dce302abd1f7/42103554-08f8b65efbe1c54c"
+},
+"ba5e9f03770250b9": {
+"caption": "A set of yellow and black vector illustrations including wings, a football, a vintage key, an olive branch, a scarf, a megaphone, stadium steps, and a sunburst.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "calm",
+"avoid": "wings: do not use for flight or aviation topics",
+"id": "beat:job-0c30b10a-93f4-4e06-ba80-f0d26218d89e/a8-stickers-aek-athens-original-59f4f43f17fc2d19"
 },
 "ba9ad7be70546d5b": {
 "caption": "A papercraft cutout shows a modern oval stadium surrounded by fans holding red flags and wearing red scarves.",

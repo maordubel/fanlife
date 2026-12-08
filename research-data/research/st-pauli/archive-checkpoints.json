@@ -5,13 +5,13 @@
   "collection": "posts",
   "queryFingerprint": "ad1182aa78108188",
   "parserVersion": "editorial-catalogue-v1",
-  "nextPage": 12,
-  "lastCommittedPage": 11,
-  "observedTotalDocuments": 4487,
-  "observedTotalPages": 180,
+  "nextPage": 17,
+  "lastCommittedPage": 16,
+  "observedTotalDocuments": 4520,
+  "observedTotalPages": 181,
   "perPage": 25,
   "state": "partial_budget",
-  "updatedAt": "2026-11-22T11:44:37.075Z",
+  "updatedAt": "2026-12-07T14:18:51.264Z",
   "lastError": null
  },
  "millernton:pages": {
@@ -26,7 +26,7 @@
   "observedTotalPages": 1,
   "perPage": 25,
   "state": "listed",
-  "updatedAt": "2026-11-22T11:44:37.075Z",
+  "updatedAt": "2026-12-07T14:18:54.604Z",
   "lastError": null
  },
  "fcstpauli-museum:posts": {
@@ -41,7 +41,7 @@
   "observedTotalPages": 2,
   "perPage": 25,
   "state": "listed",
-  "updatedAt": "2026-11-22T11:44:40.667Z",
+  "updatedAt": "2026-12-07T14:19:00.796Z",
   "lastError": null
  },
  "fcstpauli-museum:pages": {
@@ -56,7 +56,7 @@
   "observedTotalPages": 2,
   "perPage": 25,
   "state": "listed",
-  "updatedAt": "2026-11-22T11:44:43.120Z",
+  "updatedAt": "2026-12-07T14:19:06.985Z",
   "lastError": null
  }
 }

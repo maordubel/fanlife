@@ -13,24 +13,6 @@
   "evidence": [
    {
     "sourceId": "millernton",
-    "url": "https://millernton.de/2023/11/02/lage-am-millerntor-02-november-2023/",
-    "locator": "p123",
-    "quote": "Die ARD-Doku „WM der Schande“ wurde mit vier Episoden im Oktober 2022 veröffentlicht. Wer gestern Abend nach den Zusammenfassungen der Pokalspiele noch dran blieb, konnte ab 0.00h den fünften und letzten Teil sehen, die „Ein Jahr danach“ -Episode (30min).",
-    "bodyHash": "17c919da722bccc19006b5605bb175594639178a13b249183635899f00869cf4",
-    "fetchedAt": "2026-11-08T10:47:46.093Z",
-    "language": "en"
-   },
-   {
-    "sourceId": "millernton",
-    "url": "https://millernton.de/2023/12/03/viscapauli/",
-    "locator": "p30",
-    "quote": "Gestern wurde der Vlog dann online gestellt – und es war alles erwartbar in der buntesten Comicsprache: „Krass, boah, zack, wumm, peng, boing, huiuiuiui, geisteskrank!“ . // YouTube (30min)",
-    "bodyHash": "5a9ddbe4692a6299cc2dfe948e0ad651469457c354b645fe893e4ba0b33d73ed",
-    "fetchedAt": "2026-11-08T10:47:53.749Z",
-    "language": "en"
-   },
-   {
-    "sourceId": "millernton",
     "url": "https://millernton.de/2024/01/19/lage-am-millerntor-19-januar-2023-2/",
     "locator": "p4",
     "quote": "Die gestrige Pressekonferenz zum Spiel könnt Ihr in Text und Bild (30min) nachverfolgen. Der ausführliche Vorbericht von Tim ist ebenfalls bereits online .",
@@ -82,6 +64,24 @@
     "bodyHash": "6ef9802da2fd3f04204335271f9b9eb2344343c6e76a3c31fac5504cf4a18978",
     "fetchedAt": "2026-11-18T12:15:20.308Z",
     "language": "en"
+   },
+   {
+    "sourceId": "millernton",
+    "url": "https://millernton.de/2020/02/05/lage-am-millerntor-05-02-2020/",
+    "locator": "p30",
+    "quote": "Vom Hessischen Rundfunk gibt es außerdem eine sehenswerte Doku über „ Gewalt gegen Schiedsrichter “ (30min).",
+    "bodyHash": "06da88e2a5def715a598e94450dc44b0ef6eb89fad9003f1215539caf5475ea6",
+    "fetchedAt": "2026-12-07T14:18:48.554Z",
+    "language": "en"
+   },
+   {
+    "sourceId": "millernton",
+    "url": "https://millernton.de/2020/02/27/lage-am-millerntor-27-02-2020/",
+    "locator": "p14",
+    "quote": "„ Hass und Gewalt im Fußball – Wie Neonazis Vereine unterwandern “ (30min)",
+    "bodyHash": "88f160805f10c9832fc4048a56611a7989e69ecee33d9e680ab87b4f91cd4a57",
+    "fetchedAt": "2026-12-07T14:18:51.260Z",
+    "language": "en"
    }
   ],
   "steps": [],
@@ -89,8 +89,8 @@
   "issues": [],
   "extractorVersion": "goals-text-1",
   "pipelineVersion": "goals-auto-1",
-  "createdAt": "2026-11-18T12:15:20.308Z",
-  "updatedAt": "2026-11-18T12:15:20.308Z"
+  "createdAt": "2026-12-07T14:18:51.260Z",
+  "updatedAt": "2026-12-07T14:18:51.260Z"
  },
  {
   "id": "ga-03973ac070b40b9b",
@@ -199,15 +199,6 @@
   "evidence": [
    {
     "sourceId": "millernton",
-    "url": "https://millernton.de/2023/06/22/lage-am-millerntor-22-juni-2023/",
-    "locator": "p63",
-    "quote": "0:3 gegen Belgien (EM-Quali, 90min)",
-    "bodyHash": "5bcf56910b48fd880e62cafc42dda0fad6d091090f7fe6d50aebe942df337900",
-    "fetchedAt": "2026-11-06T11:31:20.129Z",
-    "language": "en"
-   },
-   {
-    "sourceId": "millernton",
     "url": "https://millernton.de/2023/06/25/wer-ist-andreas-albers-ein-spielerprofil/",
     "locator": "p38",
     "quote": "Mit dem Prognose-Tool des Global Soccer Network wurde dann berechnet, was man an Zahlen von ihm erwarten kann. Herausgekommen sind: 0.26 Tore pro 90min, 0.06 Vorlagen, ein xG-Wert von 0.36 und ein xA-Wert von 0.06. Das macht dann, sollte Albers rund die Hälfte der Spielzeit in der kommenden Saison auf dem Platz stehen (also knapp 1.500 Minuten) 4.33 Tore und 0.97 Vorlagen.",
@@ -268,6 +259,15 @@
     "bodyHash": "5b8785bfdee4177cd0ccf05441ed39507e8a8cfcfd8b0c814a65b8611e159d62",
     "fetchedAt": "2026-11-18T12:15:17.792Z",
     "language": "en"
+   },
+   {
+    "sourceId": "millernton",
+    "url": "https://millernton.de/2020/02/25/lage-am-millerntor-25-02-2020/",
+    "locator": "p13",
+    "quote": "4. Über die, die 90 Min. den Mund nicht aufkriegen, redet niemand.?‍♀️ #SGEFCU",
+    "bodyHash": "cdf5bf55ac162bc247b7976329919076ea3558406d59be84725f7bb16c9e980f",
+    "fetchedAt": "2026-12-07T14:18:51.256Z",
+    "language": "en"
    }
   ],
   "steps": [],
@@ -275,8 +275,8 @@
   "issues": [],
   "extractorVersion": "goals-text-1",
   "pipelineVersion": "goals-auto-1",
-  "createdAt": "2026-11-18T12:15:17.792Z",
-  "updatedAt": "2026-11-18T12:15:17.792Z"
+  "createdAt": "2026-12-07T14:18:51.256Z",
+  "updatedAt": "2026-12-07T14:18:51.256Z"
  },
  {
   "id": "ga-a41e98643556d4b1",
@@ -329,15 +329,6 @@
   "scorerAlias": null,
   "ownGoal": false,
   "evidence": [
-   {
-    "sourceId": "millernton",
-    "url": "https://millernton.de/2021/04/14/lage-am-millerntor-14-april-2021/",
-    "locator": "p21",
-    "quote": "Auch die Proteste gegen Dietmar Hopp sind natürlich Thema. WDR-Mediathek (10min)",
-    "bodyHash": "a3cc70841e1d85e592d5a6681fe42a1757caf9d6f8c1412fe983cd0724017290",
-    "fetchedAt": "2026-10-28T10:02:34.148Z",
-    "language": "en"
-   },
    {
     "sourceId": "millernton",
     "url": "https://millernton.de/2021/06/13/der-fall-christian-eriksen-gespraech-mit-sozialforscher-dr-udo-baer/",
@@ -400,6 +391,15 @@
     "bodyHash": "005bd957599f16989244b1deefc414481fce6825a42b89a5066352cab94b02f1",
     "fetchedAt": "2026-11-18T12:15:15.028Z",
     "language": "en"
+   },
+   {
+    "sourceId": "millernton",
+    "url": "https://millernton.de/2020/02/27/lage-am-millerntor-27-02-2020/",
+    "locator": "p15",
+    "quote": "„ Polizeigewalt – Besonders im Fußball ein Problem “ (10min)",
+    "bodyHash": "88f160805f10c9832fc4048a56611a7989e69ecee33d9e680ab87b4f91cd4a57",
+    "fetchedAt": "2026-12-07T14:18:51.260Z",
+    "language": "en"
    }
   ],
   "steps": [],
@@ -407,8 +407,8 @@
   "issues": [],
   "extractorVersion": "goals-text-1",
   "pipelineVersion": "goals-auto-1",
-  "createdAt": "2026-11-18T12:15:15.028Z",
-  "updatedAt": "2026-11-18T12:15:15.028Z"
+  "createdAt": "2026-12-07T14:18:51.260Z",
+  "updatedAt": "2026-12-07T14:18:51.260Z"
  },
  {
   "id": "ga-51b4860bcfa8ab6d",

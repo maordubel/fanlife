@@ -670,3 +670,38 @@ select.pcc-inline { inline-size: 92px; cursor: pointer; } select.pcc-inline:disa
 /* one click for everything waiting (components/master/ApproveEverything.tsx) */
 .desk-approve-all{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .75rem;margin-block:.75rem}
 .desk-approve-all>.desk-state{flex-basis:100%;margin:0}
+
+/* the eBay desk (7.12.2026): one column on a phone, two on a desk; every control at least 44px */
+.ebay-desk .desk-grid { display: grid; gap: 10px; margin: 8px 0 14px; }
+.ebay-desk .desk-grid label { display: grid; gap: 4px; font-size: 14px; }
+.ebay-desk .desk-input { min-block-size: 44px; inline-size: 100%; padding: 8px 10px; border: 1.5px solid var(--mag-ink); border-radius: 6px; background: var(--mag-paper); color: var(--mag-ink); font: inherit; }
+.ebay-desk textarea.desk-input { min-block-size: 88px; }
+.ebay-desk .desk-check { display: flex; align-items: center; gap: 10px; font-size: 15px; }
+.ebay-desk .desk-check input { inline-size: 22px; block-size: 22px; }
+.ebay-desk .desk-row { display: grid; gap: 8px; margin-block-start: 8px; }
+.ebay-desk .desk-link { color: inherit; font-weight: 700; text-decoration: underline; }
+.ebay-desk .desk-list li { margin-block-end: 10px; }
+@media (min-width: 900px) {
+  .ebay-desk .desk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; }
+  .ebay-desk .desk-grid > .desk-fine, .ebay-desk .desk-grid > textarea { grid-column: 1 / -1; }
+  .ebay-desk .desk-row { grid-template-columns: 1fr 1fr auto; }
+}
+
+/* the Printful desk (7.12.2026): a picture wall to pick from, the products as ticks, the line as rows */
+.pf-pics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; list-style: none; padding: 0; margin: 8px 0 12px; max-block-size: 420px; overflow-y: auto; }
+.pf-pic { position: relative; display: block; inline-size: 100%; padding: 0; border: 3px solid transparent; background: none; cursor: pointer; }
+.pf-pic[aria-pressed="true"] { border-color: var(--mag-vermilion); }
+.pf-pic img { display: block; inline-size: 100%; aspect-ratio: 1; object-fit: cover; }
+.pf-fav { position: absolute; inset-block-start: 4px; inset-inline-end: 6px; color: var(--mag-paper); text-shadow: 0 1px 2px #000; }
+.pf-keys { display: grid; gap: 4px; margin-block-end: 10px; }
+.pf-line { list-style: none; padding: 0; display: grid; gap: 10px; }
+.pf-item { display: grid; grid-template-columns: 72px 1fr; gap: 10px; align-items: center; }
+.pf-item img, .pf-noimg { inline-size: 72px; block-size: 72px; object-fit: cover; background: var(--mag-card, #eee); }
+.pf-acts { grid-column: 1 / -1; display: flex; gap: 10px; flex-wrap: wrap; }
+@media (min-width: 900px) {
+  .pf-pics { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .pf-keys { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pf-item { grid-template-columns: 96px 1fr auto; }
+  .pf-item img, .pf-noimg { inline-size: 96px; block-size: 96px; }
+  .pf-acts { grid-column: auto; }
+}

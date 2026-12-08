@@ -8,11 +8,11 @@
   "sourceFamilyId": "millernton-editorial",
   "scope": "mixed",
   "access": "available",
-  "checkedAt": "2026-11-22",
-  "retrievedAt": "2026-11-22T11:44:43.145Z",
+  "checkedAt": "2026-12-07",
+  "retrievedAt": "2026-12-07T14:19:07.011Z",
   "collected": {
    "documents": 3545,
-   "observedTotalDocuments": 4487,
+   "observedTotalDocuments": 4520,
    "state": "partial_budget",
    "parser": "editorial-catalogue-v1"
   },
@@ -29,8 +29,8 @@
   "sourceFamilyId": "millernton-editorial",
   "scope": "mixed",
   "access": "available",
-  "checkedAt": "2026-11-22",
-  "retrievedAt": "2026-11-22T11:44:43.145Z",
+  "checkedAt": "2026-12-07",
+  "retrievedAt": "2026-12-07T14:19:07.011Z",
   "collected": {
    "documents": 3545,
    "observedTotalDocuments": 20,
@@ -50,8 +50,8 @@
   "sourceFamilyId": "fcstpauli-museum",
   "scope": "club-history",
   "access": "available",
-  "checkedAt": "2026-11-22",
-  "retrievedAt": "2026-11-22T11:44:43.145Z",
+  "checkedAt": "2026-12-07",
+  "retrievedAt": "2026-12-07T14:19:07.011Z",
   "collected": {
    "documents": 60,
    "observedTotalDocuments": 31,
@@ -71,8 +71,8 @@
   "sourceFamilyId": "fcstpauli-museum",
   "scope": "club-history",
   "access": "available",
-  "checkedAt": "2026-11-22",
-  "retrievedAt": "2026-11-22T11:44:43.145Z",
+  "checkedAt": "2026-12-07",
+  "retrievedAt": "2026-12-07T14:19:07.011Z",
   "collected": {
    "documents": 60,
    "observedTotalDocuments": 29,
