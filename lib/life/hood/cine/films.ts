@@ -190,11 +190,12 @@ function open(c: Climax): Shot[] {
 /** the scarf goes on: close on the two of them under the stand, Dad's hands at his neck, the scarf not there and then there (`SCARF_ON` of the shot) */
 export const SCARF_ON = 0.45
 function scarfOn(): Shot {
-  const hx = 83.6, hz = 0.9
+  // in profile, the two of them face to face: Dad steps round in front of him and takes it round his neck; the boy looks up at him
+  const hx = 83.6, hz = 0.9, mx = hx - 0.18
   return {beat: 'scarf', dur: 4.6, still: 0.7, light: 'dusk',
-    cam: [{at: 0, eye: {of: v(hx - 1.5, 1.05, hz + 0.9)}, look: {of: v(hx, 0.95, hz)}, fov: 36}, {at: 1, eye: {of: v(hx - 1.05, 1.0, hz + 0.6)}, look: {of: v(hx, 0.92, hz)}, fov: 30}],
-    acts: {hero: {path: [p(hx, hz)], face: E + 0.35, g: [g(0, 'look', 'surprised'), g(SCARF_ON + 0.1, 'still', 'smile')], eyes: 'dad'},
-      dad: {path: [at(0, hx + 0.9, hz - 0.5), at(0.3, hx + 0.55, hz - 0.15), at(1, hx + 0.55, hz - 0.15)], face: 'hero', g: [g(0, 'walk', 'warm'), g(0.3, 'shoulder', 'proud')]}},
+    cam: [{at: 0, eye: {of: v(mx + 0.25, 1.3, hz + 2.6)}, look: {of: v(mx, 1.0, hz)}, fov: 40}, {at: 1, eye: {of: v(mx + 0.2, 1.15, hz + 2.0)}, look: {of: v(mx, 0.95, hz)}, fov: 34}],
+    acts: {hero: {path: [p(hx, hz)], face: W, g: [g(0, 'look', 'surprised'), g(SCARF_ON + 0.1, 'still', 'smile')], eyes: 'dad'},
+      dad: {path: [at(0, hx - 0.3, hz - 1.0), at(0.3, hx - 0.5, hz - 0.12), at(1, hx - 0.5, hz - 0.12)], face: 'hero', g: [g(0, 'walk', 'warm'), g(0.3, 'shoulder', 'proud')]}},
     crowd: [[0, 'murmur']], bed: {name: 'amb-stadium', level: 0.3}, cues: [[SCARF_ON * 4.6, 'stamp-new']], lines: [[0.3, 'cine.first-match.scarf.1'], [SCARF_ON * 4.6 + 0.4, 'cine.first-match.scarf.2']]}
 }
 
