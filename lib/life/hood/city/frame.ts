@@ -105,11 +105,11 @@ export function frameOf(p: CityProfile, year: number, district: Box, anchor: V):
  * the street's four open views (up the street past the ground, back past home, down the side streets either way), so that
  * it stands in the sky the roofs leave open. It keeps its side and its order: a thing to the right stays to the right.
  */
-export const viewRel = (rel: number): number => { const axis = Math.round(rel / 90) * 90; return axis + (rel - axis) * 0.5 }
+export const viewRel = (rel: number, hero = false): number => { const axis = Math.round(rel / 90) * 90; return axis + (rel - axis) * (hero ? 0.3 : 0.5) }
 
-export function horizonOf(p: CityProfile, year: number): {landmarks: {id: string; glyph: Glyph; state: LandmarkState; rel: number; view: number; km: number; height: number; lit: boolean}[]; sea: {rel: number; view: number; km: number} | null} {
+export function horizonOf(p: CityProfile, year: number): {landmarks: {id: string; glyph: Glyph; state: LandmarkState; rel: number; view: number; km: number; height: number; lit: boolean; hero: boolean}[]; sea: {rel: number; view: number; km: number} | null} {
   const g = groundAt(p, year), appr = approach(p, year)
-  const landmarks = p.landmarks.filter(l => l.horizon).flatMap(l => { const state = landmarkState(l, year); if (state === 'gone') return []; const q = bearingKm(g.at, l.at); if (q.km < 0.25) return []; const rel = relBearing(q.bearing, appr); return [{id: l.id, glyph: l.glyph, state, rel, view: viewRel(rel), km: q.km, height: l.height, lit: !!l.lit}] })
+  const landmarks = p.landmarks.filter(l => l.horizon).flatMap(l => { const state = landmarkState(l, year); if (state === 'gone') return []; const q = bearingKm(g.at, l.at); if (q.km < 0.25) return []; const rel = relBearing(q.bearing, appr); return [{id: l.id, glyph: l.glyph, state, rel, view: viewRel(rel, !!l.hero), km: q.km, height: l.height, lit: !!l.lit, hero: !!l.hero}] })
   const s = p.water.find(w => w.kind === 'sea')
   return {landmarks, sea: s && s.kind === 'sea' ? (() => { const rel = relBearing(s.toward, appr); return {rel, view: viewRel(rel), km: s.shore} })() : null}
 }

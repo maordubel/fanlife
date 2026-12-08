@@ -18,7 +18,7 @@ export const HAPOEL_TEL_AVIV: CityProfile = {
     {kind: 'park', id: 'charles-clore', at: [32.0610, 34.7590], size: 0.5, confidence: 2, sources: [wiki('Charles_Clore_Park')]},
   ],
   landmarks: [
-    {id: 'jaffa-clock', glyph: 'clock', at: [32.0550, 34.7563], height: 25, horizon: true, lit: true, looks: [{from: 1903, state: 'standing'}], confidence: 3, sources: [wiki('Jaffa_Clock_Tower')]},
+    {id: 'jaffa-clock', hero: true, glyph: 'clock', at: [32.0550, 34.7563], height: 25, horizon: true, lit: true, looks: [{from: 1903, state: 'standing'}], confidence: 3, sources: [wiki('Jaffa_Clock_Tower')]},
     {id: 'st-peter-jaffa', glyph: 'belltower', at: [32.0537, 34.7522], height: 30, horizon: true, looks: [{from: 1894, state: 'standing'}], confidence: 3, sources: [wiki("St._Peter's_Church,_Jaffa")]},
     {id: 'tlv-promenade', glyph: 'promenade', at: [32.0700, 34.7650], height: 4, horizon: false, looks: [{from: 1939, state: 'standing'}], confidence: 2, sources: [wiki('Tel_Aviv_Promenade')]},
     {id: 'shalom-tower', glyph: 'tower', at: [32.0656, 34.7716], height: 142, horizon: true, lit: true, looks: [{to: 1963, state: 'gone'}, {from: 1964, to: 1964, state: 'rising'}, {from: 1965, state: 'standing'}], confidence: 3, sources: [wiki('Shalom_Meir_Tower')]},

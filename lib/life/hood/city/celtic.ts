@@ -24,7 +24,7 @@ export const CELTIC: CityProfile = {
   landmarks: [
     {id: 'barras', glyph: 'market', at: [55.8553, -4.2365], height: 18, horizon: true, lit: true, looks: [{state: 'standing'}], confidence: 3, sources: [wiki('The_Barras')]},
     {id: 'necropolis', glyph: 'necropolis', at: [55.8625, -4.2330], height: 60, horizon: true, looks: [{state: 'standing'}], confidence: 3, sources: [wiki('Glasgow_Necropolis')]},
-    {id: 'finnieston-crane', glyph: 'hammerhead', at: [55.8597, -4.2863], height: 53, horizon: true, lit: true, looks: [{state: 'standing'}], confidence: 3, sources: [wiki('Finnieston_Crane')]},
+    {id: 'finnieston-crane', hero: true, glyph: 'hammerhead', at: [55.8597, -4.2863], height: 53, horizon: true, lit: true, looks: [{state: 'standing'}], confidence: 3, sources: [wiki('Finnieston_Crane')]},
     {id: 'govan-cranes', glyph: 'cranes', at: [55.8640, -4.3150], height: 60, horizon: true, looks: [{state: 'standing'}], confidence: 2, sources: [wiki('Govan'), wiki('BAE_Systems_Surface_Ships')]},
     {id: 'peoples-palace', glyph: 'palace', at: [55.8512, -4.2368], height: 20, horizon: false, looks: [{from: 1898, state: 'standing'}], confidence: 3, sources: [wiki("People's_Palace,_Glasgow")]},
   ],

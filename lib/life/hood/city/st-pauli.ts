@@ -23,7 +23,7 @@ export const ST_PAULI: CityProfile = {
   landmarks: [
     {id: 'feldstrasse-bunker', glyph: 'bunker', at: [53.5565, 9.9705], height: 39, horizon: true, looks: [{from: 1942, state: 'standing'}], confidence: 3, sources: [wiki('Flak_tower'), wiki('Heiligengeistfeld')]},
     {id: 'reeperbahn', glyph: 'palace', at: [53.5497, 9.9600], height: 12, horizon: false, lit: true, looks: [{state: 'standing'}], confidence: 3, sources: [wiki('Reeperbahn')]},
-    {id: 'harbour-cranes', glyph: 'cranes', at: [53.5390, 9.9690], height: 60, horizon: true, lit: true, looks: [{state: 'standing'}], confidence: 2, sources: [wiki('Port_of_Hamburg'), wiki('Blohm+Voss')]},
+    {id: 'harbour-cranes', hero: true, glyph: 'cranes', at: [53.5390, 9.9690], height: 60, horizon: true, lit: true, looks: [{state: 'standing'}], confidence: 2, sources: [wiki('Port_of_Hamburg'), wiki('Blohm+Voss')]},
     {id: 'michel', glyph: 'spire', at: [53.5482, 9.9786], height: 132, horizon: true, lit: true, looks: [{state: 'standing'}], confidence: 3, sources: [wiki("St._Michael's_Church,_Hamburg")]},
     {id: 'elbphilharmonie', glyph: 'concertHall', at: [53.5413, 9.9841], height: 110, horizon: true, lit: true, looks: [{to: 2006, state: 'gone'}, {from: 2007, to: 2016, state: 'rising'}, {from: 2017, state: 'standing'}], confidence: 3, sources: [wiki('Elbphilharmonie')]},
   ],

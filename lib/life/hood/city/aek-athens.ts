@@ -19,7 +19,7 @@ export const AEK_ATHENS: CityProfile = {
     {kind: 'hill', id: 'tourkovounia', at: [38.0100, 23.7600], size: 1.5, confidence: 2, sources: [wiki('Tourkovounia')]},
   ],
   landmarks: [
-    {id: 'acropolis', glyph: 'acropolis', at: [37.9715, 23.7257], height: 150, horizon: true, lit: true, looks: [{state: 'standing'}], confidence: 3, sources: [wiki('Acropolis_of_Athens')]},
+    {id: 'acropolis', hero: true, glyph: 'acropolis', at: [37.9715, 23.7257], height: 150, horizon: true, lit: true, looks: [{state: 'standing'}], confidence: 3, sources: [wiki('Acropolis_of_Athens')]},
     {id: 'lycabettus', glyph: 'chapelHill', at: [37.9819, 23.7433], height: 277, horizon: true, lit: true, looks: [{state: 'standing'}], confidence: 3, sources: [wiki('Mount_Lycabettus')]},
     {id: 'parnitha', glyph: 'mountain', at: [38.1700, 23.7200], height: 1413, horizon: true, looks: [{state: 'standing'}], confidence: 3, sources: [wiki('Mount_Parnitha')]},
     {id: 'oaka-roof', glyph: 'archRoof', at: [38.0362, 23.7876], height: 70, horizon: true, lit: true, looks: [{to: 2003, state: 'gone'}, {from: 2004, state: 'standing'}], confidence: 3, sources: [wiki('Olympic_Stadium_(Athens)')]},

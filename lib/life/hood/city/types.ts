@@ -47,6 +47,8 @@ export type CityLandmark = Sourced & {
   horizon: boolean
   /** lit after dark (floodlit, a lighthouse, a lit tower) */
   lit?: boolean
+  /** the city's own sign, the one thing that says this city at a glance: drawn large on the street's horizon, like the owner's painted backdrops */
+  hero?: boolean
 }
 
 export type Water =

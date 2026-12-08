@@ -38,7 +38,8 @@ export type Horizon = {
 /** how far out a landmark stands in the world, from its real distance */
 export const horizonR = (km: number) => 430 + 420 * (1 - Math.exp(-km / 3))
 /** the angle it rises over the horizon: its real angle, lifted so that it clears the street's roofs, never a wall */
-export function horizonRise(heightM: number, km: number, glyph: string): number {
+export function horizonRise(heightM: number, km: number, glyph: string, hero = false): number {
+  if (hero) return 0.4
   const real = Math.atan(heightM / Math.max(200, km * 1000)), lift = glyph === 'mountain' ? 1.8 : 3.4
   const lo = glyph === 'mountain' ? 0.06 : 0.17, hi = glyph === 'mountain' ? 0.11 : 0.34
   return Math.max(lo, Math.min(hi, real * lift))
@@ -103,7 +104,7 @@ export function dressHorizon(o: {scene: THREE.Scene; level: Level; clubId: strin
   // the landmarks, each a flat drawing turned to the street, at its real bearing
   H.landmarks.forEach((l, k) => {
     const d = drawing(l.glyph, l.state); if (!d) return
-    const R = horizonR(l.km) + (l.glyph === 'mountain' ? 120 : 0), rise = horizonRise(l.height, l.km, l.glyph), hz = l.glyph === 'mountain' ? 0.72 : 0.12 + 0.3 * (1 - Math.exp(-l.km / 6))
+    const R = horizonR(l.km) + (l.glyph === 'mountain' ? 120 : 0) + (l.hero ? 260 : 0), rise = horizonRise(l.height, l.km, l.glyph, l.hero), hz = l.glyph === 'mountain' ? 0.72 : 0.12 + 0.3 * (1 - Math.exp(-l.km / 6))
     const sc = R * Math.tan(rise) / d.h, dir = dirOf(l.view), t = {x: -dir.z, z: dir.x}, cx = centre.x + dir.x * R, cz = centre.z + dir.z * R
     ids.push(l.id); items.push({id: l.id, rel: l.view, R, h: d.h * sc, x: cx, z: cz})
     for (const part of d.parts) {

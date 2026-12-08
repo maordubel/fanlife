@@ -15,7 +15,7 @@ export const HAPOEL_PETAH_TIKVA: CityProfile = {
   landmarks: [
     {id: 'pt-groves', glyph: 'groves', at: [32.0800, 34.9050], height: 6, horizon: false, looks: [{to: 1989, state: 'standing'}, {from: 1990, state: 'gone'}], confidence: 2, sources: [wiki('Petah_Tikva')]},
     {id: 'shalom-tower', glyph: 'tower', at: [32.0656, 34.7716], height: 142, horizon: true, lit: true, looks: [{to: 1963, state: 'gone'}, {from: 1964, to: 1964, state: 'rising'}, {from: 1965, state: 'standing'}], confidence: 3, sources: [wiki('Shalom_Meir_Tower')]},
-    {id: 'azrieli', glyph: 'towers', at: [32.0744, 34.7919], height: 187, horizon: true, lit: true, looks: [{to: 1995, state: 'gone'}, {from: 1996, to: 1998, state: 'rising'}, {from: 1999, state: 'standing'}], confidence: 3, sources: [wiki('Azrieli_Center')]},
+    {id: 'azrieli', hero: true, glyph: 'towers', at: [32.0744, 34.7919], height: 187, horizon: true, lit: true, looks: [{to: 1995, state: 'gone'}, {from: 1996, to: 1998, state: 'rising'}, {from: 1999, state: 'standing'}], confidence: 3, sources: [wiki('Azrieli_Center')]},
     {id: 'tel-afek', glyph: 'fortress', at: [32.1050, 34.9300], height: 20, horizon: false, looks: [{state: 'standing'}], confidence: 3, sources: [wiki('Tel_Afek')]},
   ],
   sound: {bed: null, calls: []},

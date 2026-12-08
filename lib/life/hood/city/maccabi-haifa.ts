@@ -16,7 +16,7 @@ export const MACCABI_HAIFA: CityProfile = {
     {kind: 'hill', id: 'carmel', at: [32.7950, 34.9900], size: 3, confidence: 3, sources: [wiki('Mount_Carmel')]},
   ],
   landmarks: [
-    {id: 'bahai-shrine', glyph: 'shrine', at: [32.8143, 34.9871], height: 40, horizon: true, lit: true, looks: [{from: 1953, state: 'standing'}], confidence: 3, sources: [wiki('Shrine_of_the_Báb')]},
+    {id: 'bahai-shrine', hero: true, glyph: 'shrine', at: [32.8143, 34.9871], height: 40, horizon: true, lit: true, looks: [{from: 1953, state: 'standing'}], confidence: 3, sources: [wiki('Shrine_of_the_Báb')]},
     {id: 'stella-maris', glyph: 'lighthouse', at: [32.8270, 34.9705], height: 30, horizon: true, lit: true, looks: [{state: 'standing'}], confidence: 3, sources: [wiki('Stella_Maris_Monastery')]},
     {id: 'haifa-cranes', glyph: 'cranes', at: [32.8200, 35.0050], height: 60, horizon: true, lit: true, looks: [{state: 'standing'}], confidence: 2, sources: [wiki('Port_of_Haifa')]},
     {id: 'carmel', glyph: 'mountain', at: [32.7500, 35.0200], height: 525, horizon: true, looks: [{state: 'standing'}], confidence: 3, sources: [wiki('Mount_Carmel')]},

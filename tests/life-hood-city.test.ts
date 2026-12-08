@@ -24,6 +24,7 @@ describe('LIFE · the city (lib/life/hood/city): every core club lives in its re
       for (const f of facts) { expect(f.sources.length, `${id}: ${JSON.stringify(f).slice(0, 60)}`).toBeGreaterThan(0); expect([1, 2, 3]).toContain(f.confidence); for (const s of f.sources) expect(s.url).toMatch(/^(https:\/\/|club-packs\/)/) }
       expect(p!.landmarks.length, id).toBeGreaterThanOrEqual(3)
       expect(p!.landmarks.filter(l => l.horizon).length, id).toBeGreaterThanOrEqual(1)
+      expect(p!.landmarks.filter(l => l.hero && l.horizon).length, `${id}: one sign of the city`).toBe(1)
       // everything stands in the city round the ground: nothing is further than the horizon of a city (25 km)
       for (const l of p!.landmarks) expect(bearingKm(groundAt(p!, 2000).at, l.at).km, `${id}: ${l.id}`).toBeLessThan(25)
       expect(new Set(p!.landmarks.map(l => l.id)).size).toBe(p!.landmarks.length)
@@ -59,8 +60,8 @@ describe('LIFE · the city (lib/life/hood/city): every core club lives in its re
       for (const l of h.landmarks) {
         const real = relBearing(bearingKm(groundAt(p, y).at, p.landmarks.find(q => q.id === l.id)!.at).bearing, appr)
         expect(l.rel, `${p.club} ${y} ${l.id}`).toBeCloseTo(real, 6)
-        // shown on the street halfway into its nearest open view: on the same side, never more than 23° off
-        expect(Math.abs(l.view - l.rel), `${p.club} ${l.id} view`).toBeLessThanOrEqual(22.5 + 1e-9)
+        // shown on the street drawn into its nearest open view (the city's sign further): on the same side, never more than 32° off
+        expect(Math.abs(l.view - l.rel), `${p.club} ${l.id} view`).toBeLessThanOrEqual(31.5 + 1e-9)
         if (Math.abs(l.rel) > 1 && Math.abs(l.rel) < 179) expect(Math.sign(l.view)).toBe(Math.sign(l.rel))
         const m = f.landmarks.find(q => q.id === l.id)!
         expect(m.rel).toBeCloseTo(real, 6)
