@@ -742,7 +742,8 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       then?.()
     }
     const run = runRef.current, shots = revealShots(id, filmed), ps = playRef.current.state
-    if (!shots.length || reducedRef.current || !run || filmRef.current || shellRef.current.screen !== 'playing') { stamp(); return }
+    // (only the street being free decides: a film left behind by a screen change is not a film on the glass)
+    if (!shots.length || reducedRef.current || !run || shellRef.current.screen !== 'playing') { stamp(); return }
     cue(revealById(id).cue)
     const hero = {x: run.sim.x, z: run.sim.z}
     setFilmTitle(null); setFilmNight(null); setFilmGoal(null); setFilmStill(false)
