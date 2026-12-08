@@ -174,7 +174,7 @@ export function MapScreen({w, run, waypoint, wayLabel, onWaypoint, onClose, onTa
         <p>{w(spot.descKey)}</p>
         {spot.keeps.length > 0 && <div className={css.keeps}><b>{w('hood.map.keeps')}</b><ul>{spot.keeps.map(k => <li key={k}>{w(`story.keep.${k}`)}</li>)}</ul></div>}
         <p className={css.dist}>{isWay ? w('hood.map.set.done', {place: w(spot.key)}) : w('hood.map.dist', {m: String(dist)})}</p>
-        {spot.place && <button type="button" className={css.btn} data-primary={!isWay} onClick={() => onWaypoint(isWay ? null : spot.place)}>{isWay ? w('hood.map.clear') : w('hood.map.set')}<Icon n="pin" /></button>}
+        {spot.place && <button type="button" className={'min-h-tap ' + css.btn} data-primary={!isWay} onClick={() => onWaypoint(isWay ? null : spot.place)}>{isWay ? w('hood.map.clear') : w('hood.map.set')}<Icon n="pin" /></button>}
       </div>
       <button type="button" className={css.iconBtn + ' ' + css.cardX} aria-label={w('hood.close')} onClick={() => setSel(null)}><Icon n="close" /></button>
     </div>
@@ -234,16 +234,16 @@ export function MapScreen({w, run, waypoint, wayLabel, onWaypoint, onClose, onTa
 
       {/* the masthead: back, the title in its cartouche with the decade under it, the tabs */}
       <header className={css.top}>
-        <button type="button" className={css.iconBtn} aria-label={w('hood.back')} onClick={onClose}><Icon n="back" /></button>
+        <button type="button" className={'min-h-tap ' + css.iconBtn} aria-label={w('hood.back')} onClick={onClose}><Icon n="back" /></button>
         <div className={css.cartouche}><h1>{w('hood.map.title')}</h1><small>{w(eraKey(A.year))}</small></div>
         <div className={css.tabs}><button type="button" className={css.tab} aria-current="true">{w('hood.pause.map')}</button><button type="button" className={css.tab} onClick={onTab}>{w('hood.pause.bag')}</button></div>
       </header>
 
       <div className={css.tools}>
-        <button type="button" className={css.iconBtn} aria-label={w('hood.map.zoomin')} onClick={() => zoomBy(1.5)}><span aria-hidden="true">+</span></button>
-        <button type="button" className={css.iconBtn} aria-label={w('hood.map.zoomout')} onClick={() => zoomBy(1 / 1.5)}><span aria-hidden="true">−</span></button>
-        <button type="button" className={css.iconBtn} aria-label={w('hood.map.centre')} onClick={() => setView({cx: me0.x, cy: me0.y - 10, s: Math.max(vr.current.s, 4.2)})}><Icon n="pin" /></button>
-        <button type="button" className={css.iconBtn} aria-label={w('hood.map.places')} onClick={fit}><Icon n="map" /></button>
+        <button type="button" className={'min-h-tap ' + css.iconBtn} aria-label={w('hood.map.zoomin')} onClick={() => zoomBy(1.5)}><span aria-hidden="true">+</span></button>
+        <button type="button" className={'min-h-tap ' + css.iconBtn} aria-label={w('hood.map.zoomout')} onClick={() => zoomBy(1 / 1.5)}><span aria-hidden="true">−</span></button>
+        <button type="button" className={'min-h-tap ' + css.iconBtn} aria-label={w('hood.map.centre')} onClick={() => setView({cx: me0.x, cy: me0.y - 10, s: Math.max(vr.current.s, 4.2)})}><Icon n="pin" /></button>
+        <button type="button" className={'min-h-tap ' + css.iconBtn} aria-label={w('hood.map.places')} onClick={fit}><Icon n="map" /></button>
       </div>
 
       {/* now: what he is on his way to, and how far along the streets */}
@@ -257,14 +257,14 @@ export function MapScreen({w, run, waypoint, wayLabel, onWaypoint, onClose, onTa
           <div className={css.deskCard} data-open={!!spot} aria-live="polite">{card}</div>
           <h2 className={css.panelH}>{w('hood.map.places')}</h2>
           <ul className={css.list}>
-            {spots.filter(p => p.kind === 'place').map(p => <li key={p.id}><button type="button" className={css.row} aria-pressed={sel === p.id} data-way={!!p.place && waypoint === p.place} onClick={() => focus(p.id)}>
+            {spots.filter(p => p.kind === 'place').map(p => <li key={p.id}><button type="button" className={'min-h-tap ' + css.row} aria-pressed={sel === p.id} data-way={!!p.place && waypoint === p.place} onClick={() => focus(p.id)}>
               <span className={css.rowPin} style={sel === p.id ? {background: mark} : undefined}>{w(`hood.pin.${p.id}`)}</span>
               <span className={css.rowName}>{w(p.key)}{p.job && <i className={css.rowJob} style={{background: mark}}>{w('hood.map.job')}</i>}{p.keeps.length > 0 && <i className={css.rowKeep}>{p.keeps.length === 1 ? w('hood.map.keeps.one') : w('hood.map.keeps.n', {n: String(p.keeps.length)})}</i>}</span>
               <span className={css.rowDist}>{w('hood.map.scale', {m: String(Math.round(Math.hypot(p.x - run.sim.x, p.z - run.sim.z)))})}</span>
             </button></li>)}
           </ul>
           <h2 className={css.panelH}>{w('hood.map.landmarks')}</h2>
-          <ul className={css.list}>{spots.filter(p => p.kind === 'landmark').map(p => <li key={p.id}><button type="button" className={css.row} aria-pressed={sel === p.id} onClick={() => focus(p.id)}><span className={css.rowPin}>·</span><span className={css.rowName}>{w(p.key)}</span><span className={css.rowDist}>{w('hood.map.scale', {m: String(Math.round(Math.hypot(p.x - run.sim.x, p.z - run.sim.z)))})}</span></button></li>)}</ul>
+          <ul className={css.list}>{spots.filter(p => p.kind === 'landmark').map(p => <li key={p.id}><button type="button" className={'min-h-tap ' + css.row} aria-pressed={sel === p.id} onClick={() => focus(p.id)}><span className={css.rowPin}>·</span><span className={css.rowName}>{w(p.key)}</span><span className={css.rowDist}>{w('hood.map.scale', {m: String(Math.round(Math.hypot(p.x - run.sim.x, p.z - run.sim.z)))})}</span></button></li>)}</ul>
           <div className={css.key}>
             <h2 className={css.panelH}>{w('hood.map.key')}</h2>
             <p><i className={css.keyMe} style={{background: mark}} />{w('hood.map.key.you')}</p>

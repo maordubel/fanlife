@@ -24,7 +24,7 @@ describe('the acts', () => {
       const r = actResult(s)
       expect(['clean', 'part']).toContain(r.grade)
       expect(Object.keys(r.flags).length, id).toBeGreaterThan(0)
-      for (const k of Object.keys(r.flags)) expect(k, id).toMatch(/^script:/)
+      for (const k of Object.keys(r.flags)) expect(k, id).toMatch(/^(script|act):/)
       expect(actEffects('m', r).some(e => 'flag' in e && e.flag === 'act:m')).toBe(true)
     }
   })

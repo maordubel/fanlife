@@ -91,7 +91,7 @@ export function Cinematic({lines, w, reduced, onBeat, onDone, ms = 2800}: {lines
   return (
     <div className={css.lgCine} data-life="hood-cine" role="region" aria-label={w('hood.skip')} onClick={() => { if (i + 1 >= lines.length) onDone(); else setI(i + 1) }}>
       <div className={css.lgBarT} /><div className={css.lgBarB} />
-      <button type="button" className={css.lgCineSkip} onClick={e => { e.stopPropagation(); onDone() }}>{w('hood.skip')}</button>
+      <button type="button" className={'min-h-tap ' + css.lgCineSkip} onClick={e => { e.stopPropagation(); onDone() }}>{w('hood.skip')}</button>
       <p key={i} className={css.lgCineText} aria-live="polite" style={reduced ? {animation: 'none'} : undefined}>{lines[i]}</p>
       <div className={css.lgDots} aria-hidden="true">{lines.map((_, k) => <i key={k} data-on={k <= i} />)}</div>
     </div>
@@ -119,8 +119,8 @@ export function Pause({w, mark, crest, club, name, thought, onResume, onMap, onB
 /** where his life is kept: a one-tap way to an account, or the quiet line that it is already there */
 function CloudLine({w, cloud, onCloud}: {w: W; cloud?: 'off' | 'out' | 'in'; onCloud?: () => void}) {
   if (!cloud || cloud === 'off') return null
-  if (cloud === 'in') return <p className={css.lgCloudBtn} data-on="true" data-life="hood-cloud-on">{w('hood.cloud.on')}</p>
-  return <button type="button" className={css.lgCloudBtn} onClick={onCloud} data-life="hood-cloud-cta">{w('hood.cloud.cta')}<Icon n="chevron" /></button>
+  if (cloud === 'in') return <p className={'min-h-tap ' + css.lgCloudBtn} data-on="true" data-life="hood-cloud-on">{w('hood.cloud.on')}</p>
+  return <button type="button" className={'min-h-tap ' + css.lgCloudBtn} onClick={onCloud} data-life="hood-cloud-cta">{w('hood.cloud.cta')}<Icon n="chevron" /></button>
 }
 
 function Switch({label, on, onChange, w}: {label: string; on: boolean; onChange: (v: boolean) => void; w: W}) {

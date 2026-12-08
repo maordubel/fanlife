@@ -13,6 +13,7 @@ import {isMonday, nightEffects} from './heist'
 import {LIFE_MISSIONS, LIFE_SPINE, routeOf, standingFor} from './stages'
 import {CORE, expired, heldBy, isCore, isLocal} from './order'
 import {MATCHDAY, STAGES, type Approach, type Cond, type Effect, type Mission, type Offer, type StageId, type StoryEvent, type StoryState} from './types'
+export type {StoryEvent, StoryState}
 
 /** the whole written life, six to forty-eight (`stages.ts`): chapters, small jobs and the standing work of every stage */
 export const MISSIONS: readonly Mission[] = LIFE_MISSIONS

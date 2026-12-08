@@ -542,5 +542,5 @@ registerAct<Pull>({
 })
 
 /** the ids of the acts this file registers (tests, and the stand's index) */
-export const PATH_ACTS = ['four-journeys', 'late-shift', 'one-exposure', 'who-was-there', 'ticket-desk', 'tifo-mosaic', 'fanzine-deadline', 'four-sightlines', 'print-room'] as const
+export {PATH_ACTS} from './path-ids'
 export type PathActInput = ActInput

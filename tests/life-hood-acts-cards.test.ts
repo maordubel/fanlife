@@ -8,13 +8,13 @@ import {describe, expect, it} from 'vitest'
 import {ACTS} from '@/lib/life/hood/story/script'
 import {actDone, actEffects, actInput, actMeter, actResult, actStep, actTap, actWords, newAct, type ActState, type Pt} from '@/lib/life/hood/acts/acts'
 import {CARD_ACTS, CARD_VARIANTS} from '@/lib/life/hood/acts/card-ids'
-import {CARD_PHASES, DIAL, KIT, SCARF, TILE, flickFor, holeAt, needTurn, pileX} from '@/lib/life/hood/acts/cards'
+import {type CardActState, CARD_PHASES, DIAL, KIT, SCARF, TILE, flickFor, holeAt, needTurn, pileX} from '@/lib/life/hood/acts/cards'
 import {PATH_ACTS} from '@/lib/life/hood/story/script/cards'
 import {extraDef} from '@/lib/life/hood/acts/registry'
 import {STORY_WORDS} from '@/lib/life/hood/story/words'
 import {SFX} from '@/lib/life/hood/sfx'
 
-type Of<A extends string> = Extract<ActState, {act: A}>
+type Of<A extends string> = Extract<ActState | CardActState, {act: A}>
 const run = (s: ActState, sec: number, every?: () => void) => { for (let i = 0; i < sec * 20 && !actDone(s); i++) { every?.(); actStep(s, 0.05) } }
 const drag = (s: ActState, from: Pt, to: Pt, ms = 400, t0 = 0, steps = 8) => { actInput(s, {k: 'down', p: from, t: t0}); for (let i = 1; i <= steps; i++) actInput(s, {k: 'move', p: {x: from.x + (to.x - from.x) * i / steps, y: from.y + (to.y - from.y) * i / steps}, t: t0 + ms * i / steps}); return actInput(s, {k: 'up', p: to, t: t0 + ms}) }
 const tapAt = (s: ActState, p: Pt) => { actInput(s, {k: 'down', p, t: 0}); return actInput(s, {k: 'up', p, t: 30}) }

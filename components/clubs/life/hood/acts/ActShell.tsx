@@ -86,8 +86,8 @@ export function ActShell({w, act, flow, hud, streak = 0, outcome, canRetry, redu
             <p className={css.kicker}>{w('story.act.shell.kicker')}</p>
             <h1 className={css.title}>{title}</h1>
             <p className={css.goal}>{goal}</p>
-            <button type="button" className={css.play} data-life="act-play" onClick={flow.start} autoFocus><PlayIcon /><span>{w('story.act.shell.play')}</span></button>
-            <button type="button" className={css.quiet} data-life="act-done" onClick={onLeave}>{w('story.act.leave')}</button>
+            <button type="button" className={'min-h-tap ' + css.play} data-life="act-play" onClick={flow.start} autoFocus><PlayIcon /><span>{w('story.act.shell.play')}</span></button>
+            <button type="button" className={'min-h-tap ' + css.quiet} data-life="act-done" onClick={onLeave}>{w('story.act.leave')}</button>
           </div>
         )}
         {(phase === 'count' || phase === 'play') && (
