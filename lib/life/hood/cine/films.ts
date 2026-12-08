@@ -45,6 +45,9 @@ export const FLARES_FROM: Readonly<Record<string, number>> = {'hapoel-tel-aviv':
 export const flaresAllowed = (club: string, year: number | null): boolean => { const f = FLARES_FROM[club]; return f !== undefined && (year === null || year >= f) }
 /** a film may be skipped after its first second; with reduced motion each shot is one still, held this long */
 export const CINE_SKIP_AFTER = 1, CINE_STILL_HOLD = 3.4
+/** THE first time at the ground (owner, 8.12.2026): one night, at six, on Dad's shoulders: first-noise's night, filmed whole by
+ *  `first-match` (the hook is a flash-forward to the same night). Every other chapter that takes him in is a later night. */
+export const FIRST_AT_THE_GROUND = {mission: 'first-noise', film: 'first-match' as CineId, hook: 'open' as CineId, age: 6} as const
 export const cineFor = (mission: string): CineId | null => CINE_IDS.find(id => CINE_AFTER[id] === mission) ?? null
 
 const p = (x: number, z: number): readonly [number, number, number] => [0, x, z]

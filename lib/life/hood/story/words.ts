@@ -85,13 +85,13 @@ const EN = {
   'story.m.six-short.aftermath': 'You wear it to bed. Nobody tells you not to.',
   'story.s.six-short.kiosk': '“Tidy. Tidier than I’d have done it. Here.”', 'story.s.six-short.neighbour': '“The car? It hasn’t been washed since it was new. Bucket’s by your door.”', 'story.s.six-short.neighbour.paid': '“I can see my face in it. I’m not sure I wanted to.”', 'story.s.six-short.shirt': '“Arms up. There. Now you look like you belong on this street.”',
   /* 3 · the-way-in */
-  'story.m.the-way-in.title': 'The Way In',
-  'story.m.the-way-in.offer': '“Two tickets on the table. Count them. Two. You’re coming with me today.”',
-  'story.m.the-way-in.again': '“Tickets first. Then we walk.”', 'story.m.the-way-in.done': '“That step is yours now. Remember where it is.”',
+  'story.m.the-way-in.title': 'His Own Ticket',
+  'story.m.the-way-in.offer': '“Two tickets on the table. Count them. Two. One of them is yours. You hand it over yourself today.”',
+  'story.m.the-way-in.again': '“Your ticket, in your own pocket. Then we walk.”', 'story.m.the-way-in.done': '“Your own ticket, your own step. Remember where it is.”',
   'story.m.the-way-in.a.with-dad': 'Walk the main street with Dad', 'story.m.the-way-in.a.short-cut': 'Take {mate}’s short cut past the pitch', 'story.m.the-way-in.a.old-hand': 'Go early with {neighbour}, who has always gone',
   'story.m.the-way-in.c': 'At the gate the queue closes round you and somebody’s elbow takes half your ticket with it.',
   'story.m.the-way-in.c.wait': 'Hold on and wait your turn', 'story.m.the-way-in.c.squeeze': 'Squeeze through the gap',
-  'story.m.the-way-in.aftermath': 'You come up the steps and the green is brighter than anything on your street. Half a ticket goes in your pocket.',
+  'story.m.the-way-in.aftermath': 'The man at the turnstile tears your ticket like a grown-up’s. Not on the shoulders this time: on your own feet, your own step. Half a ticket goes in your pocket.',
   'story.s.the-way-in.dad': '“Stay close. If we lose each other: the gate, under the clock.”', 'story.s.the-way-in.mate': '“Round the back of the pitch. Nobody queues that way.”', 'story.s.the-way-in.neighbour': '“We go early. You learn the song before the ground is full, that’s how it’s done.”',
   /* 4a · monday-colours */
   'story.m.monday-colours.title': 'Monday Colours',
@@ -127,7 +127,7 @@ const EN = {
   'story.m.her-seat.a.carry': 'Carry the bag and walk at {neighbour}’s pace', 'story.m.her-seat.a.ahead': 'Run ahead and keep the old seat', 'story.m.her-seat.a.sandwiches': 'Bring something from the kiosk for half-time',
   'story.m.her-seat.c': 'Somebody is already in the old seat, and they are bigger than both of you.',
   'story.m.her-seat.c.hold': 'Tell them whose place it is', 'story.m.her-seat.c.share': 'Squeeze along and make room',
-  'story.m.her-seat.aftermath': '{neighbour} tells you about the first time here. You tell Dad all of it that night, in the wrong order.',
+  'story.m.her-seat.aftermath': '{neighbour} tells you about the night she first stood here. You tell Dad all of it that night, in the wrong order.',
   'story.s.her-seat.walk': '“Slowly. The ground isn’t going anywhere. I’ve checked, for years.”', 'story.s.her-seat.after': '“I came here with my father. He stood just there. Tell yours I said he raised you right.”',
   /* 7 · lead-the-way */
   'story.m.lead-the-way.title': 'Lead the Way',
@@ -137,7 +137,7 @@ const EN = {
   'story.m.lead-the-way.c': 'At the last crossing the noise from the ground gets big and the little one stops walking.',
   'story.m.lead-the-way.c.hand': 'Hold out your hand', 'story.m.lead-the-way.c.song': 'Teach them the first line of the song',
   'story.m.lead-the-way.aftermath': 'At the top of the steps they go quiet, the way you did. You know what they are looking at.',
-  'story.s.lead-the-way.dad': '“What did I tell you, your first time? Tell them that.”', 'story.s.lead-the-way.mate': '“Is that them? Small. Were we that small?”',
+  'story.s.lead-the-way.dad': '“What did I tell you up on my shoulders, that first night? Tell them that.”', 'story.s.lead-the-way.mate': '“Is that them? Small. Were we that small?”',
   /* 8 · the-banner */
   'story.m.the-banner.title': 'The Banner',
   'story.m.the-banner.offer': '“Last home game. We should have a banner. A real one. I’ve got an idea and no paint.”',

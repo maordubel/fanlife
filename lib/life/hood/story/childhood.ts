@@ -39,7 +39,7 @@ export const CHILDHOOD: Mission[] = ([
     converge: talk('kiosk', 'story.s.six-short.shirt'),
     aftermath: [{keep: 'shirt'}, {money: -6}, {rep: 1}],
   },
-  /* 3 · S1E3 — the first time at the ground */
+  /* 3 · S1E3 — his own ticket (owner, 8.12.2026: the ONE first time at the ground is first-noise's night at six, on Dad's shoulders) */
   {
     ...child, id: 'the-way-in', age: 8, giver: 'dad', place: 'ground', day: 'matchday', episode: 'S1E3', template: 'first-step',
     approaches: [

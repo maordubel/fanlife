@@ -1,5 +1,6 @@
 /**
- * Season One · Episode 3 — THE WAY IN. Age about eight. The first time at the ground, with Dad.
+ * Season One · Episode 3 — HIS OWN TICKET. Age about eight. Not the first time at the ground (that was at six, on Dad's
+ * shoulders: owner, 8.12.2026, there is ONE first time): the first time he goes in on a ticket of his own, beside Dad.
  *
  * The job: the tickets, the walk, the gate before the whistle, the step he will stand on for thirty years, and the one
  * line of the song an old regular teaches him. Then the night itself.
@@ -39,11 +40,11 @@ export function e3(anchor: ArchiveRef | null, age: number): EpisodeScript {
 
   return {
     id: E, no: 3, age, act: 1,
-    title: 'The Way In',
-    logline: 'The first time. Dad has checked the tickets eleven times.',
+    title: 'His Own Ticket',
+    logline: 'His own ticket. Dad has checked it eleven times.',
     next: 'The Missing Square',
     intro: 'Dad did not sleep. You slept fine. Today you are going in.',
-    keep: {id: 'ticket', name: 'The first torn ticket', note: 'Half of it. The other half went through the turnstile without you.'},
+    keep: {id: 'ticket', name: 'His own torn ticket', note: 'Half of it. The other half went through the turnstile without you.'},
     start: {room: 'room'},
     ...(anchor ? {anchor, lives: [liveDef]} : {}),
     open: {doc: 'e3-cold', cine: 'e3-open', mission: 'Through the gate before the whistle.'},
@@ -55,7 +56,7 @@ export function e3(anchor: ArchiveRef | null, age: number): EpisodeScript {
     clock: {
       id: 'whistle', s: 150, label: 'Kick-off', fail: LATE,
       from: has(done('tickets')), until: has(done('gate')),
-      lines: [room('From the other side of the wall: a roar. The whole ground goes up without you.'), say('dad', 'That is the kick-off. We are in a queue. Our first time and we are in a QUEUE.', 'tense')],
+      lines: [room('From the other side of the wall: a roar. The whole ground goes up without you.'), say('dad', 'That is the kick-off. We are in a queue. Your own ticket and we are in a QUEUE.', 'tense')],
       fx: [failed('The kick-off')],
     },
 
@@ -112,8 +113,8 @@ export function e3(anchor: ArchiveRef | null, age: number): EpisodeScript {
           {when: is('life:ticket:holder', 'dad'), lines: [say('dad', 'Tickets, tickets — where are the — ah. Front pocket. Always front pocket.')], group: 'holder'},
           {when: has(LATE), lines: [say('steward', 'You missed the start. Everybody misses something. In you go.')]},
         ],
-        lines: [say('steward', 'First time?'), me('How did you know?'), say('steward', 'Your face. Everybody has the same face the first time. In you go.')],
-        fx: [passed('Through the gate'), remember('gate', 'Went through the turnstile the first time. Half a ticket in your fist.')],
+        lines: [say('steward', 'Your own ticket?'), me('How did you know?'), say('steward', 'You are holding it like a medal. In you go.')],
+        fx: [passed('Through the gate'), remember('gate', 'Handed your own ticket over the turnstile. Half of it back in your fist.')],
       },
       {
         id: 'tunnel', goal: 'Walk towards the light', main: true,
@@ -203,7 +204,7 @@ export function e3(anchor: ArchiveRef | null, age: number): EpisodeScript {
         {cam: 'close', on: ['me'], ms: 2300, act: [{who: 'me', do: 'hold', item: null}, {who: 'me', do: 'emote', mood: 'wonder'}], say: think('Half a ticket, warm and folded small. You will keep it longer than anything you own.')},
       ]},
       {id: 'e3-flash', shots: [
-        {cam: 'close', on: ['me'], ms: 2600, act: [{who: 'me', do: 'emote', mood: 'wonder'}], say: think('In an hour you will see it for the first time. The green. Nobody warns you about the green.')},
+        {cam: 'close', on: ['me'], ms: 2600, act: [{who: 'me', do: 'emote', mood: 'wonder'}], say: think('In an hour you will see it from your own step. The green. Nobody warns you about the green.')},
       ]},
       {id: 'e3-open', shots: [
         {cam: 'close', on: ['dad'], ms: 2300, act: [{who: 'dad', do: 'emote', mood: 'tense'}], say: say('dad', 'Today.')},
@@ -222,9 +223,9 @@ export function e3(anchor: ArchiveRef | null, age: number): EpisodeScript {
     ],
 
     docs: [
-      {id: 'e3-cold', who: 'dad', role: 'Your father', lines: [{t: 'First time I took him, I did not sleep. He slept fine. I was the one who was eight that night.'}]},
+      {id: 'e3-cold', who: 'dad', role: 'Your father', lines: [{t: 'His own ticket. I did not sleep. He slept fine. I was the one who was eight that night.'}]},
       {id: 'e3-dad', who: 'dad', role: 'Your father', lines: [
-        {t: 'We missed the kick-off. Our first time. In a queue. I have never told his mother.', when: has(LATE), secret: 'Never told Mum'},
+        {t: 'We missed the kick-off. His own ticket, and we were in a queue. I have never told his mother.', when: has(LATE), secret: 'Never told Mum'},
         {t: 'He ran the whole way. I am not built for running. I ran anyway.', when: is('life:tunnel:way', 'lead')},
         {t: 'He held my hand at the end. I said it was so he would not get lost. It was so I would not.', when: is(`life:s1:${E}:night`, 'hold'), secret: 'Whose hand it was'},
         {t: 'Third step from the fence. Still ours. I still check nobody is standing on it.'},

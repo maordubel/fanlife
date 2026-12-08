@@ -19,7 +19,7 @@ export const E2: EpisodeScript = {
   id: E, no: 2, age: 7, act: 1,
   title: 'Six Short',
   logline: 'Twenty coins for the shirt. He has fourteen. It is Thursday.',
-  next: 'The Way In',
+  next: 'His Own Ticket',
   intro: 'There is a shirt in the kiosk window. It has been looking at you all week.',
   keep: {id: 'shirt', name: 'The first shirt', note: 'Too big. Then exactly right. Then too small. Never thrown away.'},
   start: {room: 'street', spawn: 'kiosk'},

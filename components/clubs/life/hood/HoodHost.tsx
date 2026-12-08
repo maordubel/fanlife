@@ -695,8 +695,10 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
     const kit = kitWearNow(club.things, year), shirt = wearRef.current && ps.keeps.includes('shirt')
     const film = cineFilm(id, {night, club: club.id, year, scarf: wearRef.current && ps.keeps.includes('scarf')})
     setCine({film, dress: cineDress(club.skin, h => bannedColour(h, club.skin), kit), year, heroTop: shirt && kit ? {top: kit.main, trim: kit.collar} : null})
+    // the first match IS the first time at the ground (owner, 8.12.2026: there is one): the street's own first-arrival film never follows it
+    if (id === 'first-match' && !ps.flags[ARRIVAL_FLAG]) { setPlay({...playRef.current, state: {...ps, flags: {...ps.flags, [ARRIVAL_FLAG]: true}}}); window.setTimeout(persist, 0) }
     cineRef.current = true; cineAt.current = performance.now(); afterCine.current = then; go({t: 'film'})
-  }, [club, go, nights])
+  }, [club, go, nights, setPlay, persist])
   const endCine = useCallback(() => {
     if (!cineRef.current) return
     cineRef.current = false; setCine(null); filmEnd.current = runRef.current?.sim.t ?? 0

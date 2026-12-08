@@ -53,7 +53,7 @@ const EN = {
   'hood.film.skip': 'Skip', 'hood.film.go': 'Go on', 'hood.film.scarf': 'Once round, then the knot', 'hood.greet.shirt.mate': 'Where did you get that? Can I touch it?', 'hood.greet.shirt.kiosk': 'That’s the one. It suits the street.', 'hood.greet.shirt.neighbour': '{season}. I remember that one on the pitch.', 'hood.greet.scarf.neighbour': 'Look at you. Now you’re one of us.', 'hood.greet.scarf.kiosk': 'Colours today, then? Good lad.', 'hood.greet.scarf.mate': 'Nice. Dad’s, is it? Don’t trail it in the road.', 'hood.film.shirt': '{season} · home', 'hood.film.recorded': 'As recorded',
   'film.last-shot.1': 'The cupboard, open. His rail, your rail, the stubs.', 'film.last-shot.2': 'Another hand. Its own first shirt. This season’s.',
   'film.first-shirt.1': '“Arms up. There. It will fit you by Christmas.”', 'film.first-shirt.2': 'He did not take it off for a week.',
-  'film.with-dad.1': '“Stay close. At the gate you hold my hand.”', 'film.with-dad.2': '“Now you know the way.”',
+  'film.with-dad.1': '“Stay close. At the gate you hold my hand.”', 'film.with-dad.2': '“Your own ticket. Now you know the way.”',
   'film.same-step.1': 'The same step. He sees over the coats now.', 'film.same-step.2': '“Go on. I know my way.”',
   'film.kick-off.1': 'Kick-off.', 'film.kick-off.3': 'Then the whole ground, at once.',
   'hood.bridge.age': 'Age {age} · {year} · {town}', 'hood.bridge.age.year': 'Age {age} · {year}', 'hood.bridge.age.bare': 'Age {age}', 'hood.bridge.bill': '{decade}s', 'hood.bridge.scarf': '{year} · the same colours', 'hood.bridge.scarf.bare': 'The same colours',
