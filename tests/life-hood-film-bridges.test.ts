@@ -48,7 +48,7 @@ describe('LIFE · bridges: the transitions of a life (lib/life/hood/film.ts)', (
     // the skip is drawn whatever the insert is (it is not inside any insert's branch)
     expect(tsx.lastIndexOf('lgFilmSkip')).toBeGreaterThan(tsx.lastIndexOf('glass.insert ==='))
     const host = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8')
-    expect(host).toMatch(/scr === 'film'\) endFilmRef\.current\(\)/)
+    expect(host).toMatch(/scr === 'film'\) \{ if \(!cineRef\.current\) endFilmRef\.current\(\); else if \(performance\.now\(\) - cineAt\.current >= CINE_SKIP_AFTER \* 1000\) endCineRef\.current\(\) \}/)
   })
   it('every bridge has a reduced variant: the same shots as held frames (a cut, no move), nobody walking on the spot', () => {
     for (const id of BRIDGE_IDS) {

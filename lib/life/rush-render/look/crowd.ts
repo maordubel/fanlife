@@ -35,7 +35,7 @@ const LOD_POSES: {body: [CastId, CastId]; clip: [string, string]; at: number}[] 
 
 /** a far body held still at one moment of a clip, skinned once on the CPU into a plain mesh: its atlas, and the tint mask
  *  (COLOR_0: R the top, B the trim) as an attribute the material mixes the shirt colour in by */
-function bakeLod(a: CharAsset, clip: string, at: number): {geo: THREE.BufferGeometry; map: THREE.Texture | null} | null {
+export function bakeLod(a: CharAsset, clip: string, at: number): {geo: THREE.BufferGeometry; map: THREE.Texture | null} | null {
   const model = SkeletonUtils.clone(a.scene)
   const c = a.clip(clip, 'full'); if (!c) return null
   const mixer = new THREE.AnimationMixer(model), act = mixer.clipAction(c); act.play(); act.time = c.duration * at; mixer.update(0)

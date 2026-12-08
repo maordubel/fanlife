@@ -116,8 +116,11 @@ describe('LIFE · the HUD is his', () => {
     const mem = new Map<string, string>()
     const store = {getItem: (k: string) => mem.get(k) ?? null, setItem: (k: string, v: string) => { mem.set(k, v) }, removeItem: (k: string) => { mem.delete(k) }}
     expect(readHud(store)).toEqual(DEFAULT_HUD)
-    writeHud(store, {hand: 'left', text: 'l', glass: 'solid'})
-    expect(readHud(store)).toEqual({hand: 'left', text: 'l', glass: 'solid'})
+    writeHud(store, {hand: 'left', text: 'l', glass: 'solid', tips: 'off'})
+    expect(readHud(store)).toEqual({hand: 'left', text: 'l', glass: 'solid', tips: 'off'})
+    // a layout kept before the tips setting existed plays with the tips on
+    mem.set(hudKey, '{"hand":"left","text":"s","glass":"clear"}')
+    expect(readHud(store)).toEqual({hand: 'left', text: 's', glass: 'clear', tips: 'on'})
     mem.set(hudKey, '{"hand":"up","text":9,"glass":"mirror"}')
     expect(readHud(store)).toEqual(DEFAULT_HUD)
     mem.set(hudKey, 'not json')

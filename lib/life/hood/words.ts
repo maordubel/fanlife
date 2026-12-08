@@ -8,7 +8,11 @@
 import {STREET_PEOPLE_WORDS} from './street-people-words'
 import {CAST_WORDS} from './cast-words'
 import {HUD_WORDS} from './hud-words'
+import {GUIDE_WORDS} from './guide-words'
 import {MAP_WORDS} from './map/map-words'
+import {REVEAL_WORDS} from './reveal-words'
+import {CINE_WORDS} from './cine/words'
+import {CITY_WORDS} from './city/city-words'
 const EN = {
   // the play glass (playGlass.ts): a mission way played with an ability. No clock, and the weaker ending is only a different memory
   'hood.play.leave': 'Leave it', 'hood.play.n': '{n} of {of}', 'hood.play.end.clean': 'That is how it is done.', 'hood.play.end.part': 'Not quite. It will do.',
@@ -263,7 +267,7 @@ const EN = {
 } as const
 
 export type HoodKey = keyof typeof EN
-export const HOOD_WORDS: Record<string, string> = {...EN, ...STREET_PEOPLE_WORDS, ...CAST_WORDS, ...HUD_WORDS, ...MAP_WORDS}
+export const HOOD_WORDS: Record<string, string> = {...EN, ...STREET_PEOPLE_WORDS, ...CAST_WORDS, ...HUD_WORDS, ...MAP_WORDS, ...REVEAL_WORDS, ...CINE_WORDS, ...GUIDE_WORDS, ...CITY_WORDS}
 
 export function hoodWord(key: HoodKey | string, vars: Record<string, string> = {}): string {
   const s = HOOD_WORDS[key] ?? key

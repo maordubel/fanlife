@@ -31,6 +31,7 @@
     "app/qa/auction/page.tsx",
     "app/qa/collector/page.tsx",
     "app/qa/life-cards/page.tsx",
+    "app/qa/life-cine/page.tsx",
     "app/qa/market/page.tsx",
     "app/qa/marks/page.tsx",
     "app/qa/stats/page.tsx",

@@ -1221,3 +1221,26 @@
 .lgBagPage .lgSlot svg { inline-size: 34px; block-size: 34px; color: var(--lg-ink); }
 .lgBagPage .lgSlot[aria-pressed='true'] { box-shadow: 0 0 0 3px var(--lg-accent), 0 10px 18px -8px color-mix(in srgb, var(--life-scene-black) 70%, transparent); transform: translateY(-2px); }
 .lgBagPage .lgSlot[data-state='locked'] { background: color-mix(in srgb, var(--lg-paper) 40%, transparent); }
+
+/* ───── cine: a staged film in its own picture (lib/life/rush-render/cine) ───── */
+.lgCine { position: absolute; inset: 0; z-index: 7; background: var(--life-scene-black); }
+.lgCine > canvas { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; display: block; }
+.lgCine[data-still='true'] > canvas { animation: lgFade .6s both; }
+.lgCineNext { pointer-events: auto; position: absolute; inset-block-end: calc(11vh + 14px + var(--lg-safe-b)); inset-inline-end: 12px; min-block-size: 44px; min-inline-size: 64px; padding-inline: 14px; border-radius: 22px; border: 1px solid var(--lg-line); background: var(--lg-glass); color: var(--lg-cream); font-family: var(--lg-head); letter-spacing: .14em; text-transform: uppercase; font-size: .75rem; z-index: 3; }
+/* ── GUIDANCE (lib/life/hood/guide.ts): the soft glow at the edge of the glass toward what he is after, and the what-now line ── */
+.lgEdge { position: absolute; inset-block-start: 0; inset-inline-start: 0; z-index: 25; pointer-events: none; opacity: 0; transition: opacity .6s var(--lg-ease); will-change: transform; }
+.lgEdge[data-on='true'] { opacity: 1; }
+.lgEdge i { position: absolute; inline-size: 64px; block-size: 64px; margin-inline-start: -32px; margin-block-start: -32px; border-radius: 50%;
+  background: radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--lg-accent) 70%, transparent) 0, color-mix(in srgb, var(--lg-accent) 22%, transparent) 38%, transparent 70%); }
+.lgEdge i::after { content: ''; position: absolute; inset-inline-start: 50%; inset-block-start: 10px; margin-inline-start: -6px; border-inline: 6px solid transparent; border-block-end: 10px solid var(--lg-cream); }
+.lgEdge b { position: absolute; transform: translate(-50%, 20px); white-space: nowrap; font: 600 .6875rem/1 var(--lg-head); letter-spacing: .06em; text-transform: uppercase; color: var(--lg-cream); text-shadow: 0 1px 6px var(--lg-navy); }
+@media (prefers-reduced-motion: no-preference) { .lgEdge[data-on='true'] i { animation: lgEdgeBreath 2.4s var(--lg-ease) infinite; } }
+@keyframes lgEdgeBreath { 50% { opacity: .55; } }
+.lgWhat { position: absolute; z-index: 45; inset-inline: 12px; inset-block-start: calc(var(--lg-safe-t) + 96px); padding: 12px 14px; border-radius: 14px; border: 1px solid var(--lg-line);
+  background: var(--lg-glass-solid); color: var(--lg-cream); display: grid; gap: 10px; animation: lgWhatIn .25s var(--lg-ease); }
+.lgWhat p { margin: 0; font-size: .9375rem; line-height: 1.35; }
+.lgWhat div { display: flex; gap: 8px; flex-wrap: wrap; }
+.lgWhat button { flex: 1 1 auto; min-block-size: 48px; padding-inline: 14px; border-radius: 10px; border: 1px solid var(--lg-line); background: transparent; color: var(--lg-cream); font: 400 .9375rem/1 var(--lg-head); letter-spacing: .04em; text-transform: uppercase; }
+.lgWhat button[data-primary='true'] { background: var(--lg-accent); color: var(--lg-on-accent); border-color: transparent; }
+@media (min-width: 900px) { .lgWhat { inset-inline: 24px auto; inline-size: 380px; inset-block-start: calc(var(--lg-safe-t) + 104px); } }
+@keyframes lgWhatIn { from { opacity: 0; transform: translateY(-6px); } }
