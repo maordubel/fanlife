@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useMemo, useState } from 'react'
 import { Cine } from '@/components/clubs/life/hood/Cine'
+import css from '@/components/clubs/life/hood/hood.module.css'
 import { cineFilm, CINE_AGE, CINE_NIGHT } from '@/lib/life/hood/cine/films'
 import { cineDress } from '@/lib/life/hood/cine/dress'
 import type { CineId } from '@/lib/life/hood/cine/types'
@@ -22,7 +23,8 @@ export function CineQa({ film: id, club, skin, things, nights, born, signs, lite
   if (kit === undefined) return null
   const date = (on: string | null, y: number) => (on ? new Date(on).toLocaleDateString(skin.lang ?? 'en', { day: 'numeric', month: 'long', year: 'numeric' }) : String(y))
   return (
-    <div style={{ position: 'fixed', inset: 0 }}>
+    // (the game's own root: its tokens and its direction, as the film is shown inside the hood)
+    <div className={css.lgRoot} dir="ltr" style={{ position: 'fixed', inset: 0 }}>
       <Cine w={k => hoodWord(k)} film={film} dress={dress} signs={signs} club={club} year={year} lite={lite} reduced={reduced} crest={things.crest} date={date} onDone={() => undefined} qa />
     </div>
   )
