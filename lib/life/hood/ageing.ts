@@ -5,7 +5,7 @@
  * thirty, the kiosk man plus fifty, the mate the hero's own age (cast.ts → `ageOffset`). Since a life only ever moves
  * forward, nobody is ever seen younger than in an earlier chapter (tests/life-hood-ageing.test.ts walks it).
  *
- * From that one age: the body (a father's body becomes a grandfather's in his late sixties, a mother's a grandmother's),
+ * From that one age: the body (a father's body becomes a grandfather's from fifty-eight, as the cine draws him; a mother's a grandmother's),
  * the height his stage of the canon gives (cast.ts → `looks`, from docs/life/characters), the hair (the canon's colour,
  * greying from forty to white by about seventy-five; thinning is drawn as the colour going lighter, the bodies have one
  * hairstyle), glasses where the canon has them and from the age it says ("glasses from about seventy"), the stoop of the
@@ -40,6 +40,8 @@ export type Aged = {
 }
 
 const WHITE_HAIR = '#d9d6d0'
+/** the age a body becomes the grandfather's / grandmother's: the same line the cine draws (rush-render/cine/cine.ts, Dad past fifty-eight) */
+export const OLD_BODY_FROM = 58
 const clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v))
 const hex2 = (h: string) => { const n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255] as const }
 /** the colour between two hexes */
@@ -80,7 +82,7 @@ export function growingHeight(age: number): number {
 export function agedAt(who: CastWho, heroAge: number): Aged {
   const p = HOOD_CAST[who], age = Math.max(0, heroAge + p.ageOffset), look = p.looks[stageAt(heroAge)]
   const f = p.sex === 'f', young = age < 19
-  const cast: AgedCast = young ? (age < 13 ? (f ? 'girl' : 'boy') : 'teen') : age >= 68 ? (f ? 'grandmother' : 'grandfather') : look.build === 'heavy' || look.build === 'stocky' ? (f ? 'mother_heavy' : 'father_heavy') : f ? 'mother' : 'father'
+  const cast: AgedCast = young ? (age < 13 ? (f ? 'girl' : 'boy') : 'teen') : age >= OLD_BODY_FROM ? (f ? 'grandmother' : 'grandfather') : look.build === 'heavy' || look.build === 'stocky' ? (f ? 'mother_heavy' : 'father_heavy') : f ? 'mother' : 'father'
   // the first colour the canon gives him is his own; the years grey it (a later stage's grey is the same years read again)
   const own = p.looks.child.hair.colour, grey = greyAt(age)
   // a man shrinks a little after sixty; the canon's height is his height at his best
