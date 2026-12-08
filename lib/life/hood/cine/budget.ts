@@ -1,0 +1,18 @@
+/**
+ * LIFE · CINE — the phone's budget while a film plays (the brief, 8.12.2026: under 500 draw calls and 600k triangles),
+ * and what each film was MEASURED at on the QA stand (`/qa/life-cine`, quality lite, 390×844, `window.__cine.seek` over
+ * every shot: the heaviest frame). A new measurement replaces the row; the test holds every row under the budget.
+ */
+import type {CineId} from './types'
+
+export const CINE_BUDGET = {calls: 500, tris: 600_000} as const
+export type Measured = {calls: number; tris: number; /** the beat of the heaviest frame */ beat: string; on: string}
+export const CINE_MEASURED: Readonly<Record<CineId, Measured>> = {
+  open: {calls: 0, tris: 0, beat: '', on: ''},
+  'first-match': {calls: 0, tris: 0, beat: '', on: ''},
+  'first-away': {calls: 0, tris: 0, beat: '', on: ''},
+  'cup-final': {calls: 0, tris: 0, beat: '', on: ''},
+  'dream-dies': {calls: 0, tris: 0, beat: '', on: ''},
+  derby: {calls: 0, tris: 0, beat: '', on: ''},
+  'last-away': {calls: 0, tris: 0, beat: '', on: ''},
+}
