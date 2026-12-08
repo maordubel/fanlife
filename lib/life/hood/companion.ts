@@ -23,10 +23,10 @@ export const paceFrom = (who: P | null | undefined, me: P, near: number): P => (
 /** how far apart they are, past the step they keep between them */
 export const companionGap = (c: Companion, me: P): number => Math.max(0, Math.hypot(me.x - c.x, me.z - c.z) - COMPANION.side)
 /** their speed: a share of his own walk */
-export const companionSpeed = (c: Companion, who: PaceWho): number => (c.vWalk || COMPANION.guess) * COMPANION.k[who]
+export const companionSpeed = (c: Companion, who: PaceWho, slow = 1): number => (c.vWalk || COMPANION.guess) * COMPANION.k[who] * slow
 
 /** one step of the street: `halted` is the pace saying they have lost each other (they stand and wait) */
-export function companionStep(c: Companion, dt: number, me: P & {sprinting: boolean}, who: PaceWho, halted = false): Companion {
+export function companionStep(c: Companion, dt: number, me: P & {sprinting: boolean}, who: PaceWho, halted = false, /** his years (ageing.ts → paceOf) */ slow = 1): Companion {
   const moved = c.mx === null ? 0 : Math.hypot(me.x - c.mx, me.z - c.mz), v = dt > 0 ? moved / dt : 0
   const vWalk = !me.sprinting && v < 12 ? Math.max(c.vWalk, v) : c.vWalk
   const last = c.trail[c.trail.length - 1] ?? c, crumb = Math.hypot(me.x - last.x, me.z - last.z) >= COMPANION.crumb
@@ -36,7 +36,7 @@ export function companionStep(c: Companion, dt: number, me: P & {sprinting: bool
   let {x, z, heading} = c, speed = 0
   const d = Math.hypot(me.x - x, me.z - z)
   if (!halted && d > COMPANION.side) {
-    let left = Math.min(companionSpeed({...c, vWalk}, who) * dt, d - COMPANION.side)
+    let left = Math.min(companionSpeed({...c, vWalk}, who, slow) * dt, d - COMPANION.side)
     const x0 = x, z0 = z
     while (left > 1e-6) {
       const to = trail[0] ?? me, td = Math.hypot(to.x - x, to.z - z)

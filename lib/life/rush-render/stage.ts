@@ -53,6 +53,7 @@ import {DECADES as ERA_DECADES, decadeOf as decadeOfYear} from './era'
 import {dressCrowd} from './look/crowd'
 import {dressFlow, type FlowDress} from './look/flowStreet'
 import {castFor, createTroupe, humanOf, humanPoint, isSkinned, NEVER_WORN, neighbourBody, type Troupe} from './human/human'
+import {agedAt, type Aged} from '../hood/ageing'
 import {heroBody} from './human/age'
 export {heroBody}
 import {charNow, type CastId} from './human/kit'
@@ -96,6 +97,10 @@ export type Stage = {
   setRoom?(d: import('../hood/room').RoomDress): void
   /** the street's people who are not in it any more (Dad after the empty seat): their figures are not drawn */
   setGone(ids: readonly string[]): void
+  /** the partner and the child, from the chapter each comes in (lib/life/hood/ageing.ts): street bodies by the home door, at their age */
+  setFamily?(f: {partner: import('../hood/ageing').Aged | null; child: import('../hood/ageing').Aged | null}): void
+  /** QA: what each aged person of the street is now (ageing.ts) */
+  aged?(): Record<string, import('../hood/ageing').Aged>
   /** the hood's clock, in minutes of the day: the light, the lamps and the windows follow it (look/daylight.ts) */
   setClock(minutes: number): void
   /** the club's own pictures pasted in the bill frames of his street (hood/boards.ts chooses them) */
@@ -1383,6 +1388,10 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     arena?.update(af, dt, warmOn)
     placesDress?.update(sim.x, sim.z)
     talkFace = hoodDress ? hoodDress.update(sim, view, t, dt, talkDir, ambNow, child, hero, film ? new Set(film.cast.map(c => c.who)) : af ? new Set(af.cast.map(c => c.who)) : null) : null
+    for (const k of ['partner', 'child'] as const) { const sl = family[k], at = sl.fig && sl.a && sl.fig.visible ? familyAt(k) : null
+      if (!sl.fig || !sl.a || !at || (film && film.cast.some(c => c.who === k))) continue
+      sl.fig.position.set(at.x, sl.fig.position.y, at.z); standers.add(sl.fig); turnTo(sl.fig, Math.hypot(sim.x - at.x, sim.z - at.z) < 9 ? Math.atan2(sim.x - at.x, sim.z - at.z) : at.face, dt, 5, 4)
+      pose(sl.fig, {speed: 0, mood: 'warm', joy: k === 'child' ? 0.8 : 0.5, gaze: Math.hypot(sim.x - at.x, sim.z - at.z) < 9, lean: sl.a.stoop}, t, dt) }
     // the morning after a loss he lived the kiosk's shutter is half down (streetBrain.ts, from the host's `street:mood`)
     if (hoodDress) { const sc = view.hood?.street; hoodDress.shutter(!!sc && shutterHalf(sc)) }
     duskDress?.update(sim, t, dt, cam.position)
@@ -1924,8 +1933,43 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     const was = decadeNow(), nbWas = neighbourBody(streetYear()).cast, grew = (heroAge < 19) !== (age < 19); heroAge = age; dressHero()
     // Ilan becomes Batya at 2000 (and back, if the story goes back): the neighbour's body follows the street's year
     const nb = neighbourBody(streetYear()), nf = named.get('neighbour'); if (troupe && nf && nb.cast !== nbWas) troupe.recast(nf, nb.cast, {height: nb.height})
+    // the people grow old with him (ageing.ts): Dad, Mum, the kiosk man and the neighbour by the hero's years, one body family
+    ageNamed(age, nb)
     if (decadeNow() !== was || nb.cast !== nbWas || grew) dressPeople()
     bills?.paper({town: townOfClub(spec.skin, skin.town), year: billYear()})
+  }
+  /** each named person at the hero's age: the body (a grandfather's from the late sixties), height, greying hair, glasses, stoop */
+  const agedNow: Record<string, Aged> = {}
+  const ageNamed = (age: number, nb: ReturnType<typeof neighbourBody>) => {
+    if (!troupe) return
+    for (const id of ['dad', 'mum', 'kiosk', 'neighbour'] as const) {
+      const f = named.get(id); if (!f) continue
+      // (the neighbour is Ilan before 2000 and Batya after: Batya is the canon's ageing woman; Ilan keeps his own body)
+      if (id === 'neighbour' && !nb.female) continue
+      const a = agedAt(id, age); agedNow[id] = a
+      troupe.recast(f, a.cast, {height: a.height, hair: a.hair, wear: {glasses: a.glasses}})
+      hoodDress?.stoop?.(id, a.stoop)
+    }
+    agedNow.mate = agedAt('mate', age)
+  }
+  /* the partner and the child: street bodies of their own by the home door, from the chapter each comes in */
+  const family: Record<'partner' | 'child', {fig: THREE.Group | null; a: Aged | null}> = {partner: {fig: null, a: null}, child: {fig: null, a: null}}
+  const setFamily = (fm: {partner: Aged | null; child: Aged | null}) => {
+    if (!troupe || !level.hood) return
+    for (const k of ['partner', 'child'] as const) {
+      const a = fm[k], slot = family[k]; slot.a = a
+      if (!a) { if (slot.fig) slot.fig.visible = false; continue }
+      const top = k === 'child' ? skin.p : '#6f5a64'
+      if (!slot.fig) { slot.fig = troupe.make(a.cast, {top, height: a.height, child: a.child, hair: a.hair, rank: 1, pack: false, scarf: k === 'child' ? scarfOf : null}, () => figOf({...heroOpts, scale: Math.max(0.5, a.height / 1.87)})); scene.add(slot.fig); named.set(k, slot.fig) }
+      else troupe.recast(slot.fig, a.cast, {height: a.height, child: a.child, hair: a.hair})
+      slot.fig.visible = true
+    }
+  }
+  const familyAt = (k: 'partner' | 'child'): {x: number; z: number; face: number} | null => {
+    const h = level.hood?.home; if (!h) return null
+    // on the pavement outside the door, a step apart: she at his side of it, the child in front of her
+    const out = h.wallX > 0 ? -1 : 1, x = h.door.x + out * (k === 'partner' ? 1.6 : 1.1), z = h.door.z + (k === 'partner' ? 0.9 : 1.6)
+    return {x, z, face: Math.atan2(-out, 0)}
   }
   const setClock = (minutes: number) => { clock = minutes }
   const setGone = (ids: readonly string[]) => { for (const [id, f] of named) f.visible = !ids.includes(id) }
@@ -2017,7 +2061,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   }
   const programs = () => ((renderer.info as THREE.WebGLInfo & {programs?: {name: string; cacheKey: string}[] | null}).programs ?? []).map(p => `${p.name}|${p.cacheKey.length}`)
   const textures = () => { const out = new Set<string>(); scene.traverse(o => { const mat = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined; if (mat) for (const m of Array.isArray(mat) ? mat : [mat]) { const t: THREE.Texture[] = []; texOf(m, t); for (const x of t) { const im = x.image as {width?: number; height?: number; src?: string} | null; out.add(`${x.uuid.slice(0, 6)} ${o.name || (o.parent?.name ?? '')} ${m.type} ${im?.src ? im.src.split('/').slice(-2).join('/') : `${im?.width ?? 0}x${im?.height ?? 0}`}`) } } }); return [...out] }
-  return {warm: warmUp, programs, textures, render, resize, viewYaw, project, captionAt, setAge, setRoom: d => roomDressing?.set(d), setGone, setClock, setBoards: (urls, crest) => bills?.show(urls, crest), setStickers: (list, wing) => { faces = list; faceWing = wing ?? null; faceT = 1 }, shirt: () => shirtDrawn, stickerFaces: () => stickerIx.map(i => (pickups[i]!.item.userData.face as string | null | undefined) ?? null), bills: () => bills?.probe() ?? null, street: () => hoodDress ? {shutter: hoodDress.shut, bodies: lifeDress?.bodies() ?? {}} : null, stats, profile, portrait: p => { portraitQA = p; const f = p ? portraitFig(p.who) : null, h = humanOf(f); f?.updateWorldMatrix(true, true); if (!h) return null
+  return {warm: warmUp, programs, textures, render, resize, viewYaw, project, captionAt, setAge, setRoom: d => roomDressing?.set(d), setGone, setFamily, aged: () => ({...agedNow}), setClock, setBoards: (urls, crest) => bills?.show(urls, crest), setStickers: (list, wing) => { faces = list; faceWing = wing ?? null; faceT = 1 }, shirt: () => shirtDrawn, stickerFaces: () => stickerIx.map(i => (pickups[i]!.item.userData.face as string | null | undefined) ?? null), bills: () => bills?.probe() ?? null, street: () => hoodDress ? {shutter: hoodDress.shut, bodies: lifeDress?.bodies() ?? {}} : null, stats, profile, portrait: p => { portraitQA = p; const f = p ? portraitFig(p.who) : null, h = humanOf(f); f?.updateWorldMatrix(true, true); if (!h) return null
     // the face in numbers, from the posed, skinned geometry in the world (metres): skull top (Head mesh), eye line and one
     // eyeball (Eyes mesh), hair top, feet; head height = 2 × (skull top − eye line) (the eyes sit half way down a head)
     const wbox = (name: string) => { const o = h.model?.getObjectByName(name); if (!o) return null; const bx = new THREE.Box3(); o.updateWorldMatrix(true, true); o.traverse(n => { const sm = n as THREE.SkinnedMesh; if (!sm.isMesh) return; if (sm.isSkinnedMesh) { sm.computeBoundingBox(); bx.union(sm.boundingBox!.clone().applyMatrix4(sm.matrixWorld)) } else { sm.geometry.computeBoundingBox(); bx.union(sm.geometry.boundingBox!.clone().applyMatrix4(sm.matrixWorld)) } }); return bx.isEmpty() ? null : bx }

@@ -23,6 +23,8 @@ export type HoodDress = {
   shutter(on: boolean): void
   /** QA probe: is the shutter drawn down now */
   readonly shut: boolean
+  /** a named person's stoop now (ageing.ts → `stoop`): the lean of his standing and walking pose */
+  stoop?(id: string, lean: number): void
   update(sim: Sim, view: {hood?: {job: 'idle' | 'active' | 'done'}}, t: number, dt: number, talk: TalkDir | null, amb: AmbState | null, child: boolean, hero?: THREE.Object3D, /** people a film is directing this frame (`View.film`): left alone here */ film?: ReadonlySet<string> | null): {x: number; y: number; z: number; fig?: THREE.Object3D} | null
 }
 export type HoodCtx = {
@@ -104,9 +106,11 @@ export function dressHood(x: HoodCtx): HoodDress {
   const ss = (a: number, b: number, v: number) => { const u = Math.max(0, Math.min(1, (v - a) / (b - a))); return u * u * (3 - 2 * u) }
   void W
 
+  const stoops = new Map<string, number>()
   return {
     shutter(on) { shutterMesh.visible = on },
     get shut() { return shutterMesh.visible },
+    stoop(id, lean) { stoops.set(id, lean) },
     update(sim, view, t, dt, talk, amb, child, hero, film) {
       const job = view.hood?.job ?? 'idle'
       const j = hood.jobs[0]!
@@ -161,7 +165,7 @@ export function dressHood(x: HoodCtx): HoodDress {
           // his eyes are on the boy's, wherever the boy's are
           let down = kneel ? 0 : small ? (hands ? 0.14 : 0.02) : 0
           if (real && humanPoint(hero, 'eyes', cr) && humanPoint(f, 'eyes', hd)) down = Math.max(-0.5, Math.min(0.62, Math.atan2(hd.y - cr.y, Math.max(0.3, Math.hypot(hd.x - cr.x, hd.z - cr.z))) - (kneel ? 0 : small ? (hands ? 0.25 : 0.12) : 0)))
-          pose(f, {speed: mv, mood, gesture: mv > 0.3 ? null : g, gestureYaw: Math.max(-1.25, Math.min(1.25, Math.atan2(Math.sin(py), Math.cos(py)))), speak: talk.speak, bend: kneel ? 0 : small ? (hands ? 0.5 : 0.24) : 0, lookDown: down, gaze: true, reach, reachL, kneel}, t, dt)
+          pose(f, {lean: stoops.get(p.id) ?? 0, speed: mv, mood, gesture: mv > 0.3 ? null : g, gestureYaw: Math.max(-1.25, Math.min(1.25, Math.atan2(Math.sin(py), Math.cos(py)))), speak: talk.speak, bend: kneel ? 0 : small ? (hands ? 0.5 : 0.24) : 0, lookDown: down, gaze: true, reach, reachL, kneel}, t, dt)
           faceAt = humanPoint(f, 'head', hd) ? {x: hd.x, y: hd.y + 0.085, z: hd.z, fig: f} : {x: f.position.x, y: tall * (small ? 1.5 : 1.62), z: f.position.z, fig: f}
           if (talk.beat === 'scarf' && talk.tt > 0.2 && talk.tt < 1.75 && mv < 0.3) {
             const J = (f.userData as FigureData).J
@@ -176,7 +180,7 @@ export function dressHood(x: HoodCtx): HoodDress {
           const hail = amb && p.id === 'kiosk' && amb.noticed.kiosk !== undefined && amb.t - amb.noticed.kiosk < 3.2
           const calls = !!amb?.captions.some(c => c.spot === p.id)
           // he sees the boy coming and smiles; a wave from far off, open arms as he gets near
-          pose(f, {speed: mv, mood: !nearHim ? 'neutral' : giver || job === 'done' && p.id === j.giver ? (d < 7 ? 'smile' : 'warm') : 'warm',
+          pose(f, {lean: stoops.get(p.id) ?? 0, speed: mv, mood: !nearHim ? 'neutral' : giver || job === 'done' && p.id === j.giver ? (d < 7 ? 'smile' : 'warm') : 'warm',
             gesture: mv > 0.3 ? null : giver && d < 14 && d > 6.5 ? 'wave' : giver && d <= 6.5 && d > p.r ? 'lift' : hail ? 'lift' : null,
             lookY: nh, gaze: nearHim && d < 9, lookDown: small && d < 4 ? 0.22 : 0, bend: small && giver && d < 3.2 ? 0.2 : 0, speak: calls ? 1 : 0}, t, dt)
         }

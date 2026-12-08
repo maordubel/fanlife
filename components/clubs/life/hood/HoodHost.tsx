@@ -110,6 +110,7 @@ import {kitWearNow} from '@/lib/life/hood/kitWear'
 import {bannedColour} from '@/lib/life/rush-render/colour'
 import {BRIDGES as BRIDGE_HOW, bridgeKey, chapterCard, firstHint, lifeSoFar, newlyOpen, previously, whoCard, FIRST, type FirstHint as FirstHintId} from '@/lib/life/hood/entry'
 import {roomDress, stubNights} from '@/lib/life/hood/room'
+import {childAt, partnerAt, paceOf} from '@/lib/life/hood/ageing'
 import {REVEAL_FRAME_ID, albumHeld, has as hasThing, revealById, revealFlag, revealFrame, revealLength, revealShots, revealsIn, revealStamp, revealStampSub, type RevealId, type RevealShot} from '@/lib/life/hood/reveal'
 import {EntryCard, FirstHint, LifeSoFar, type EntryView} from './EntryCard'
 import {SprayWall} from './SprayWall'
@@ -1036,6 +1037,8 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
     const st = play.state, nights = stubNights(st.done, missionById)
     stageRef.current?.setRoom?.(roomDress(st, {name: shell.name || heroDefault, wearing: hasThing(st, 'scarf') && wearRef.current, nights}))
   }, [ready, play.state, shell.name, heroDefault])
+  // the partner and the child, from the chapter each comes in, at their age (ageing.ts): street bodies by the door
+  useEffect(() => { if (ready) stageRef.current?.setFamily?.({partner: partnerAt(play.state), child: childAt(play.state)}) }, [ready, play.state])
   const doContinue = useCallback(() => {
     const s = readSave(storeRef.current, club.id)
     if (!s) return
@@ -1220,7 +1223,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
             if (fe.ask) { const ps = playRef.current.state, g = glassStart(fe.ask, {from: paceFrom(run.level.hood!.people.find(q => q.id === fe.ask!.who), run.sim, PACE.far), eye: fe.ask.skill === 'eye' ? shirtEye({things: club.things, born: club.born, age: ps.age, week: ps.week, flags: {}}) : null, bonds: ps.bonds, money: ps.money})
               pgApply.current({g, ev: g.result ? [{k: 'end', result: g.result}] : []}) }
             if (pgRef.current) { if (!feelRef.current.ch) { pgRef.current = null; pgHold.current = false }
-              else pgApply.current(glassStep(glassHold(pgRef.current, pgHold.current || !!keys.current.Space || !!keys.current.KeyE), STEP, {x: run.sim.x, z: run.sim.z, sprinting: run.sim.sprinting, places: run.level.hood!.places, crossings: run.level.crossings})) }
+              else pgApply.current(glassStep(glassHold(pgRef.current, pgHold.current || !!keys.current.Space || !!keys.current.KeyE), STEP, {x: run.sim.x, z: run.sim.z, sprinting: run.sim.sprinting, places: run.level.hood!.places, crossings: run.level.crossings, slow: pgRef.current.ask.slow ? 1 : paceOf(pgRef.current.ask.who ?? '', playRef.current.state.age)})) }
             pgWalk.current(run)
             if (fe.talk) { openScript(fe.talk); acc = 0; break }
           }

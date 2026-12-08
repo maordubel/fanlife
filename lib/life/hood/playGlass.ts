@@ -54,7 +54,7 @@ export function glassStart(ask: GlassAsk, ctx: GlassCtx = {}): Glass {
 const end = (g: Glass, result: GlassResult, ev: GlassEvent[]): Glass => { ev.push({k: 'end', result}); return {...g, result} }
 
 /** where he is on a pace: the host's street, or the test's */
-export type GlassWalk = {x: number; z: number; sprinting: boolean; places: readonly {id: string; x: number; z: number; r: number}[]; /** the level's crossings (z of each) */ crossings?: readonly number[]}
+export type GlassWalk = {x: number; z: number; sprinting: boolean; places: readonly {id: string; x: number; z: number; r: number}[]; /** the level's crossings (z of each) */ crossings?: readonly number[]; /** the companion's own pace with the years (ageing.ts → paceOf): 1 until sixty */ slow?: number}
 
 /** time passing (and, on a pace, his feet) */
 export function glassStep(g0: Glass, dt: number, walk?: GlassWalk): {g: Glass; ev: GlassEvent[]} {
@@ -68,7 +68,7 @@ export function glassStep(g0: Glass, dt: number, walk?: GlassWalk): {g: Glass; e
     // with nowhere said to set off from, they are at his shoulder
     if (g.d0 === null) return {g: {...g, d0: d, dPrev: d, nCross: crossingsBetween(walk.z, place.z, cross), c: g.c.x === 0 && g.c.z === 0 ? companionStart({x: walk.x + 1, z: walk.z + 1}) : g.c}, ev}
     // the two of them in the street: they walk his way at their own speed, and the gap is what lies between them
-    const c = companionStep(g.c, dt, walk, g.p.who, g.p.away), speed = Math.abs(g.dPrev - d) / dt < GLASS.moving ? 0 : 1
+    const c = companionStep(g.c, dt, walk, g.p.who, g.p.away, walk.slow ?? 1), speed = Math.abs(g.dPrev - d) / dt < GLASS.moving ? 0 : 1
     const crossing = crossingAt(walk.z, cross)
     const near = (g.ask.points ?? []).find(id => !g.pointed.includes(id) && walk.places.some(q => q.id === id && Math.hypot(q.x - walk.x, q.z - walk.z) < GLASS.pointNear))
     const r = paceStep(g.p, dt, {speed, crossing, point: !!near, gap: companionGap(c, walk)})
