@@ -1,0 +1,13 @@
+name: reel-drop
+on: push
+permissions: {contents: write}
+jobs:
+  up:
+    runs-on: ubuntu-latest
+    env: {GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}"}
+    steps:
+      - run: |
+          for f in aek_flags aek_81 aek_name aek_en; do
+            curl -sfL -o reel-$f.mp4 https://raw.githubusercontent.com/maordubel/fanlife/yt-up/ultras-ep1/$f.mp4
+          done
+          gh release upload social-reels reel-aek_*.mp4 --clobber -R maordubel/fanlife
