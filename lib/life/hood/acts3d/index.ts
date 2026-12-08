@@ -56,7 +56,7 @@ export function frameOf(s: Act3dState, anchor: Anchor, o: {aspect: number; still
 /* ─────────── where an act is played ─────────── */
 
 /** the street as the anchor needs it (`HOOD` + the crossings of this hood) */
-export type StreetShape = {half: number; walk: number; gateZ: number; top: number; crossings: readonly number[]; sideW: number}
+export type StreetShape = {half: number; walk: number; gateZ: number; top: number; crossings: readonly number[]; sideW: number; /** what stands in the street (the bus, the kiosk): the act and its lens keep clear of them */ blocks?: readonly {x0: number; x1: number; z0: number; z1: number}[]}
 /** metres an act needs: the wall acts look at the houses across from a spot in the road; the runs need the length of the pavement */
 const NEED: Record<Kind, number> = {kick: 12, carry: 22, run: 84, rope: 6, chant: 9, spray: 4}
 
@@ -80,9 +80,15 @@ export function anchorFor(kind: Kind, at: {x: number; z: number}, st: StreetShap
   }
   // facing the houses on his side: the act's wall (its own brick face) stands just off their fronts, never at a crossing
   const dist = kind === 'kick' ? 7.5 : kind === 'rope' ? 3.6 : kind === 'spray' ? SPRAY3.wallV : 8
+  const x = side * (st.walk - 0.6) - side * dist
+  // the act and its lens stand in the road between his wall and 9 m back from it: never at a crossing, never with the
+  // parked bus or the kiosk inside that (playtest r5: the first kick at the pitch was filmed from inside the bus).
+  // The nearest such stretch of his street, toward the town first.
+  const lo2 = Math.min(side * st.walk, x - side * 9), hi2 = Math.max(side * st.walk, x - side * 9), M = 3.5
+  const ok = (z: number) => st.crossings.every(c => Math.abs(z - c) >= st.sideW + 6) && !(st.blocks ?? []).some(q => q.x1 > lo2 && q.x0 < hi2 && q.z1 > z - M && q.z0 < z + M)
   let z = z0
-  for (const c of st.crossings) if (Math.abs(z - c) < st.sideW + 6) z = c + Math.sign(z - c || 1) * (st.sideW + 6)
-  return {x: side * (st.walk - 0.6) - side * dist, z, yaw: side > 0 ? Math.PI / 2 : -Math.PI / 2}
+  for (let d = 0; d <= 80; d += 0.5) { const c = [z0 + d, z0 - d].find(v => v <= st.top - 4 && v >= lo && ok(v)); if (c !== undefined) { z = c; break } }
+  return {x, z, yaw: side > 0 ? Math.PI / 2 : -Math.PI / 2}
 }
 
 /** a local point in the world (the renderer and the host use the same turn: +v along the yaw, +u to the glass's right) */
