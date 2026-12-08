@@ -71,7 +71,7 @@ function reveal(b: B, dur = 6.5): Shot {
   // from behind them in the tunnel's mouth, the light beyond; the lens rises past his shoulder and the ground opens under it
   const lead: ActorId = b.ride ? 'dad' : 'hero', y = b.ride ? [1.6, 2.0, 2.15] : [0.95, 1.35, 1.5]
   return {beat: 'reveal', dur, still: 0.85,
-    cam: [{at: 0, eye: {of: lead, d: v(2.6, y[0]!, 0.25)}, look: {of: lead, d: v(-3, y[0]! + 0.5, 0)}, fov: 50}, {at: 0.5, eye: {of: lead, d: v(1.9, y[1]!, 0.45)}, look: {of: 'centre', d: v(14, 2, 2)}, fov: 54}, {at: 1, eye: {of: lead, d: v(1.5, y[2]!, 0.5)}, look: {of: 'centre', d: v(4, 0, 1)}, fov: 60}],
+    cam: [{at: 0, eye: {of: lead, d: v(2.6, y[0]!, 0.25)}, look: {of: lead, d: v(-3, y[0]! + 0.5, 0)}, fov: 50}, {at: 0.5, eye: {of: lead, d: v(1.7, y[1]!, 0.3)}, look: {of: 'centre', d: v(14, 2, 2)}, fov: 56}, {at: 1, eye: {of: lead, d: v(1.25, y[2]!, 0.2)}, look: {of: 'centre', d: v(4, 0, 1.5)}, fov: 62}],
     acts: b.ride ? {dad: {path: [at(0, 67.6, 0.2), at(0.6, 67.1, 0.4), at(1, 67.0, 0.4)], face: W, g: [g(0, 'carry', 'proud')]}, hero: {path: [p(67.6, 0.2)], face: W, g: [g(0, 'ride', 'surprised'), g(0.55, 'look', 'surprised')]}}
       : {hero: {path: [at(0, 68.2, 0.3), at(0.6, 67.2, 0.5), at(1, 67.0, 0.5)], face: W, g: [g(0, 'walk', 'surprised'), g(0.6, 'look', 'surprised')]}, [b.comp]: {path: [at(0, 68.9, -0.4), at(0.7, 67.8, -0.5), at(1, 67.6, -0.5)], face: W, g: [g(0, 'walk', 'warm'), g(0.7, 'still', 'proud')]}},
     crowd: [[0, 'sing']], bed: {name: 'amb-stadium', level: 0.7}, cues: [[0.2, 'reveal'], [1.6, 'swell']], lines: [[2.2, 'cine.breath']]}
