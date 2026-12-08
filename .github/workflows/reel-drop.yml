@@ -1,0 +1,11 @@
+name: reel-drop
+on: push
+permissions: {contents: write}
+jobs:
+  up:
+    runs-on: ubuntu-latest
+    env: {GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}"}
+    steps:
+      - run: |
+          for n in 1 2 3 4 5 6; do curl -sfL -o aekcar-$n.png https://raw.githubusercontent.com/maordubel/fanlife/yt-up/ultras-ep1/aekcar-$n.png; done
+          gh release upload social-pictures aekcar-*.png --clobber -R maordubel/fanlife
