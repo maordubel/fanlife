@@ -12,7 +12,7 @@ export const CINE_MEASURED: Readonly<Record<CineId, Measured>> = {
   'first-match': {calls: 161, tris: 199683, beat: 'walk-home', on: '2026-12-08'},
   'first-away': {calls: 142, tris: 226358, beat: 'erupt', on: '2026-12-08'},
   'cup-final': {calls: 119, tris: 275258, beat: 'room', on: '2026-12-08'},
-  'dream-dies': {calls: 0, tris: 0, beat: '', on: ''},
-  derby: {calls: 0, tris: 0, beat: '', on: ''},
-  'last-away': {calls: 0, tris: 0, beat: '', on: ''},
+  'dream-dies': {calls: 94, tris: 232722, beat: 'silence', on: '2026-12-08'},
+  derby: {calls: 104, tris: 179622, beat: 'erupt', on: '2026-12-08'},
+  'last-away': {calls: 96, tris: 286626, beat: 'room', on: '2026-12-08'},
 }

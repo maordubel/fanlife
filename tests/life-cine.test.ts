@@ -146,7 +146,6 @@ describe('LIFE · cine — the screenplay\'s big nights staged in the engine', (
   })
 
   it('was measured on the stand under the phone budget (draw calls, triangles)', () => {
-    for (const id of ['open', 'first-match'] as const) expect(CINE_MEASURED[id].on, id).not.toBe('')
-    for (const id of CINE_IDS) { const m = CINE_MEASURED[id]; if (!m.on) continue; expect(m.calls, id).toBeGreaterThan(0); expect(m.calls, id).toBeLessThan(CINE_BUDGET.calls); expect(m.tris, id).toBeLessThan(CINE_BUDGET.tris) }
+    for (const id of CINE_IDS) { const m = CINE_MEASURED[id]; expect(m.on, id).not.toBe(''); expect(m.calls, id).toBeGreaterThan(0); expect(m.calls, id).toBeLessThan(CINE_BUDGET.calls); expect(m.tris, id).toBeLessThan(CINE_BUDGET.tris) }
   })
 })
