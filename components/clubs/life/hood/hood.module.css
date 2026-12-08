@@ -1221,3 +1221,9 @@
 .lgBagPage .lgSlot svg { inline-size: 34px; block-size: 34px; color: var(--lg-ink); }
 .lgBagPage .lgSlot[aria-pressed='true'] { box-shadow: 0 0 0 3px var(--lg-accent), 0 10px 18px -8px color-mix(in srgb, var(--life-scene-black) 70%, transparent); transform: translateY(-2px); }
 .lgBagPage .lgSlot[data-state='locked'] { background: color-mix(in srgb, var(--lg-paper) 40%, transparent); }
+
+/* ───── cine: a staged film in its own picture (lib/life/rush-render/cine) ───── */
+.lgCine { position: absolute; inset: 0; z-index: 7; background: var(--life-scene-black); }
+.lgCine > canvas { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; display: block; }
+.lgCine[data-still='true'] > canvas { animation: lgFade .6s both; }
+.lgCineNext { pointer-events: auto; position: absolute; inset-block-end: calc(11vh + 14px + var(--lg-safe-b)); inset-inline-end: 12px; min-block-size: 44px; min-inline-size: 64px; padding-inline: 14px; border-radius: 22px; border: 1px solid var(--lg-line); background: var(--lg-glass); color: var(--lg-cream); font-family: var(--lg-head); letter-spacing: .14em; text-transform: uppercase; font-size: .75rem; z-index: 3; }
