@@ -1,20 +1,9 @@
-/* LIFE · the hood — the entry's cards (EntryCard.tsx). Tokens only, logical properties only. Phone first: a ticket that
-   rises from the foot of the picture; on a wide screen it stands at the start edge and the street stays in view. */
-.entry { position: absolute; inset: 0; z-index: 70; display: flex; align-items: flex-end; justify-content: center; padding: 16px; padding-block-end: calc(16px + var(--lg-safe-b, 0px)); background: linear-gradient(to top, color-mix(in srgb, var(--lg-navy) 88%, transparent), transparent 70%); }
-.stub { position: relative; inline-size: min(100%, 420px); padding: 22px 20px 18px; border-radius: 18px 18px 6px 6px; background: var(--lg-cream); color: var(--lg-navy); box-shadow: 0 18px 50px color-mix(in srgb, var(--lg-navy) 60%, transparent); animation: rise .55s var(--lg-ease) both; overflow: hidden; }
-.stub::before { content: ''; position: absolute; inset-block-start: 0; inset-inline: 0; block-size: 8px; background: var(--lg-accent); }
-.kicker { font-family: var(--lg-head); font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; opacity: .7; margin-block-end: 6px; }
-.name { font-family: var(--lg-head); font-size: clamp(2.6rem, 13vw, 4rem); line-height: .9; text-transform: uppercase; letter-spacing: .01em; margin-block-end: 12px; word-break: break-word; }
+/* LIFE · the hood — the entry's pieces (EntryCard.tsx): the lines on the card system's paper, the one hint, the life so far. Tokens only, logical properties only. */
+/* the who card's lines on the card system's paper */
 .lines { display: grid; gap: 6px; font-family: var(--lg-body); font-size: 1rem; line-height: 1.35; list-style: none; padding: 0; margin: 0; }
-.lines li[data-first] { font-family: var(--lg-head); letter-spacing: .12em; text-transform: uppercase; font-size: .8rem; padding-block: 6px; border-block: 1px dashed color-mix(in srgb, var(--lg-navy) 35%, transparent); }
+.lines li[data-first] { font-family: var(--lg-head); letter-spacing: .12em; text-transform: uppercase; font-size: .8rem; padding-block: 6px; border-block: 1px dashed color-mix(in srgb, currentColor 35%, transparent); }
 .thought { margin-block-start: 10px; font-style: italic; }
-.crest { position: absolute; inset-block-start: 18px; inset-inline-end: 16px; inline-size: 44px; block-size: 44px; object-fit: contain; opacity: .9; }
-.tear { display: block; margin-block: 16px 12px; block-size: 10px; background: radial-gradient(circle at 5px 5px, var(--lg-navy) 4px, transparent 4.5px) 0 0 / 14px 10px repeat-x; opacity: .85; }
-.go { inline-size: 100%; min-block-size: 52px; border-radius: 12px; border: 0; background: var(--lg-navy); color: var(--lg-cream); font-family: var(--lg-head); font-size: 1.1rem; letter-spacing: .12em; text-transform: uppercase; }
-.go:focus-visible { outline: 3px solid var(--lg-accent); outline-offset: 3px; }
-@keyframes rise { from { transform: translateY(40px) rotate(-1.5deg); opacity: 0 } to { transform: none; opacity: 1 } }
-@media (min-width: 900px) { .entry { align-items: center; justify-content: flex-start; padding-inline-start: 6vw; background: linear-gradient(to right, color-mix(in srgb, var(--lg-navy) 85%, transparent), transparent 60%); } .stub { transform-origin: left center; rotate: -1.2deg; } }
-@media (prefers-reduced-motion: reduce) { .stub { animation: none; } }
+.crest { float: inline-end; inline-size: 44px; block-size: 44px; object-fit: contain; margin-inline-start: 12px; }
 
 .hint { position: absolute; z-index: 45; inset-inline: 0; margin-inline: auto; inset-block-end: calc(170px + var(--lg-safe-b, 0px)); inline-size: max-content; max-inline-size: calc(100% - 32px); padding: 12px 18px; border-radius: 999px; background: var(--lg-cream); color: var(--lg-navy); font-family: var(--lg-head); font-size: 1rem; letter-spacing: .06em; text-transform: uppercase; text-align: center; box-shadow: 0 8px 24px color-mix(in srgb, var(--lg-navy) 50%, transparent); animation: pop .35s var(--lg-ease) both; pointer-events: none; }
 .hint::after { content: ''; position: absolute; inset-block-end: -7px; inset-inline-start: 50%; inline-size: 14px; block-size: 14px; background: var(--lg-cream); transform: translateX(-50%) rotate(45deg); border-radius: 2px; }
@@ -23,6 +12,7 @@
 @media (prefers-reduced-motion: reduce) { .hint { animation: none; } }
 
 .life { display: grid; gap: 10px; }
+.kicker { font-family: var(--lg-head); font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; opacity: .7; }
 .none { opacity: .7; }
 .stubs { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; list-style: none; padding: 0; margin: 0; }
 .stubs li { position: relative; display: grid; gap: 4px; padding: 10px 12px 12px; border-radius: 6px; background: var(--lg-cream); color: var(--lg-navy); rotate: var(--tilt, 0deg); border-inline-start: 6px solid var(--lg-accent); }
