@@ -1880,6 +1880,15 @@
 ],
 "id": "beat:job-75cea319-6c2c-451a-80f6-47fe135e3daa/images-3-f76d608bbe6fc882"
 },
+"1a8409193585d502": {
+"caption": "A full-frame pattern of rectangular gray stone block pavement.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "calm",
+"avoid": "live action: never for match footage",
+"id": "beat:job-d2ff2140-f5ca-4c39-8130-0b683ef22e6d/a6-pavement-athens-a-990975b99b74fd57"
+},
 "1a8ea8ce31fcc240": {
 "caption": "A silhouetted crowd of football fans behind a red goal net stands against a transparent background.",
 "people": 50,
@@ -3718,6 +3727,16 @@
 ],
 "id": "beat:common/corner-taker-kr"
 },
+"36a71d18f0cd3657": {
+"caption": "A yellow and black shield emblem featuring a double-headed eagle holding a sword and orb, topped with Greek lettering.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "defiance",
+"text": "Α.Ε.Κ. F.C.",
+"avoid": "mythology: never for an ancient history segment without club context",
+"id": "beat:job-d2ff2140-f5ca-4c39-8130-0b683ef22e6d/aek-athens-1c6c5bc9af067c4d"
+},
 "36b9d17df543e626": {
 "caption": "An illustrated footballer in a red shirt and white shorts celebrates on his knees with arms outstretched.",
 "people": 1,
@@ -5433,6 +5452,17 @@
 ],
 "id": "beat:job-11485d34-d377-4574-8e89-fea2ac68b8e6/42101552-e3c4d6987e18d7a4"
 },
+"50da217f946604cc": {
+"caption": "A graphic illustration of a plain yellow football jersey with a black V-neck collar and chest sponsor logo.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"era": "2000s",
+"mood": "calm",
+"text": "AEK Adidas TIM AEK Athens 2005-2006 Home Kit",
+"avoid": "yellow jersey: never for Tour de France coverage",
+"id": "beat:job-d2ff2140-f5ca-4c39-8130-0b683ef22e6d/aek-home-2005-2006-0575ce1cc799fb98"
+},
 "5157198561b1d7c0": {
 "caption": "Two silhouetted figures wearing caps and scarves stand near a wall with a street lamp.",
 "people": 2,
@@ -5731,6 +5761,15 @@
 "stadium stands"
 ],
 "id": "beat:job-30727860-3e8b-4f77-879d-026a7cb8ac8d/offsides-mockup-phone-app-match-screen-v1-dbfdf8187c609a1f"
+},
+"5631b786c236508f": {
+"caption": "A full-frame texture showing a textured gray concrete brick surface.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "calm",
+"avoid": "live action: never for match footage",
+"id": "beat:job-d2ff2140-f5ca-4c39-8130-0b683ef22e6d/a5-wall-athens-a-eac20bdff3eba236"
 },
 "56575d40defcac4c": {
 "caption": "A vintage comic illustration shows a footballer in a red kit kicking a ball across a newspaper background.",
@@ -6582,6 +6621,15 @@
 "stadium atmosphere"
 ],
 "id": "beat:job-9de426c8-c257-4800-8f90-124a1785b7b2/atromitos-athens-0705e3962f7952a7"
+},
+"64882b14902e1954": {
+"caption": "A full-frame pattern of rectangular light gray stone paving tiles.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "calm",
+"avoid": "live action: never for match footage",
+"id": "beat:job-d2ff2140-f5ca-4c39-8130-0b683ef22e6d/a6-pavement-athens-a-315741bc0735b822"
 },
 "64f4b5b5d64fdc1f": {
 "caption": "Portrait of a man with a short beard and dark hair wearing a blue and yellow collar shirt.",
@@ -7937,6 +7985,15 @@
 ],
 "id": "beat:job-6aa2c3d5-8cba-413e-bd43-fcaab486e702/rsc-charleroi-1e0a12c20e44ec5d"
 },
+"77b53c59953d3782": {
+"caption": "A full-frame texture of a light gray concrete wall with horizontal lines.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "calm",
+"avoid": "live action: never for match footage",
+"id": "beat:job-d2ff2140-f5ca-4c39-8130-0b683ef22e6d/a5-wall-athens-a-7ebd86633d42af05"
+},
 "77ce13e3fd1da628": {
 "caption": "A technical design document for a 1980s-themed narrative game displays character sprites, street environments, and stadium assets.",
 "people": 7,
@@ -9160,6 +9217,15 @@
 "stadium stands"
 ],
 "id": "beat:job-cb5fda72-1548-41f4-99ad-47978b9f1ff9/bloomnewnight-ground-b044d30b3df5b146"
+},
+"8d1ebd85b2b9e8e1": {
+"caption": "A full-frame texture of beige terrazzo floor with small stone aggregate flecks.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "calm",
+"avoid": "live action: never for match footage",
+"id": "beat:job-d2ff2140-f5ca-4c39-8130-0b683ef22e6d/a5-wall-athens-b-4c6cce7df1902362"
 },
 "8d7362d9907e8551": {
 "caption": "A figure holding an umbrella watches players train around red cones on a rain-soaked football pitch under floodlights.",
@@ -12288,6 +12354,17 @@
 ],
 "id": "beat:job-cb5fda72-1548-41f4-99ad-47978b9f1ff9/busstation-ground-d10750e800575221"
 },
+"bb59ad93f11d1e50": {
+"caption": "A graphic illustration of a yellow football shirt featuring a thick black diagonal sash across the front.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"era": "2010s",
+"mood": "calm",
+"text": "AEK KINO AEK Athens 2011-2012 Home Kit",
+"avoid": "diagonal stripe: never for warning signs or road safety",
+"id": "beat:job-d2ff2140-f5ca-4c39-8130-0b683ef22e6d/aek-home-2011-2012-06794af12ac3acd6"
+},
 "bb7fd4f4f5e3922d": {
 "caption": "A young person with long hair enthusiastically waves a large red and black flag.",
 "people": 1,
@@ -12396,6 +12473,17 @@
 "pitch invasion"
 ],
 "id": "cut:common/fig-supporter-jump-b-kr"
+},
+"bcb05042918727cf": {
+"caption": "A graphic design of a yellow football jersey with broad black vertical stripes and a sponsor bar across the chest.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"era": "2000s",
+"mood": "calm",
+"text": "AEK ALPHA DIGITAL AEK Athens 2002-2003 Home Kit",
+"avoid": "barcodes: never for retail or scanning topics",
+"id": "beat:job-d2ff2140-f5ca-4c39-8130-0b683ef22e6d/aek-home-2002-2003-e2be4a1092e40a56"
 },
 "bcdc2aff2b0a5c6a": {
 "caption": "A football player in a red and white kit runs toward the goal as the ball hits the net.",
@@ -12943,6 +13031,17 @@
 "celebrating goals"
 ],
 "id": "lib:sup-hug-kr"
+},
+"c3cf8a22586385d7": {
+"caption": "A graphic illustration of a pink football shirt with black details, a circular crest, and central sponsor lettering.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"era": "2010s",
+"mood": "calm",
+"text": "AEK Nike PAME STOIXIMA AEK Athens 2016-2017 Away Kit",
+"avoid": "pink shirt: never for a non-sports fashion context",
+"id": "beat:job-d2ff2140-f5ca-4c39-8130-0b683ef22e6d/aek-away-2016-2017-a02a58c8efc8c25a"
 },
 "c44bce617520907f": {
 "caption": "Wide angle view from an upper tier overlooking an empty football pitch with blue tiered stands and sunlight slicing across the turf.",
@@ -15627,6 +15726,17 @@
 ],
 "id": "beat:job-4e8a30ef-da94-4800-88af-6895c5156986/volos-nps-3ec03ab74954210a"
 },
+"ecd9363207f998fd": {
+"caption": "Two silhouetted men stand in a storage room filled with equipment near an open doorway with light streaming in.",
+"people": 2,
+"faces": false,
+"action": "standing near doorway",
+"place": "room",
+"mood": "tension",
+"text": "RUSH THEIR BANNER",
+"avoid": "stadium crowd: never for a live match",
+"id": "beat:job-d2ff2140-f5ca-4c39-8130-0b683ef22e6d/a10-rush-their-banner-d27de75a7ff5f386"
+},
 "ece3725b08ff0d47": {
 "caption": "A paper cut style landscape showcases a large football stadium nestled among city rooftops at dawn.",
 "people": 0,
@@ -16078,6 +16188,17 @@
 "entrapment"
 ],
 "id": "lib:ins-net-bulge-n"
+},
+"f2c89c53ebf61e21": {
+"caption": "A graphic representation of a yellow football jersey decorated with black crisscrossing tiger stripes.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"era": "2020s",
+"mood": "calm",
+"text": "AEK PAME STOIXIMA AEK Athens 2022-2023 Home Kit (Tiger)",
+"avoid": "tiger print: never for animal welfare or zoo topics",
+"id": "beat:job-d2ff2140-f5ca-4c39-8130-0b683ef22e6d/aek-home-2022-2023-580b5489dbe8f731"
 },
 "f3105ea7ff72c7c1": {
 "caption": "A blurred abstract composition features dark vertical bands and faint ambient lighting.",
