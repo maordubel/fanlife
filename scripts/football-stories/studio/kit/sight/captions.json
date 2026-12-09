@@ -2450,6 +2450,20 @@
 ],
 "id": "beat:job-9de426c8-c257-4800-8f90-124a1785b7b2/fulham-fc-07c4cd2f60d4919c"
 },
+"2424ee6cceb9c062": {
+"caption": "A red and white striped football jersey with sponsor logos displayed flat against a white background.",
+"people": 0,
+"faces": false,
+"place": "studio",
+"era": "2020s",
+"mood": "calm",
+"text": "FUJITSU",
+"avoid": [
+"historic match worn shirt",
+"vintage jersey from the 1970s"
+],
+"id": "beat:job-93e3cb56-36f1-4d33-8a2d-80d7653ccf8b/worker-hapoel-tel-aviv-kit-hapoel-striped-shirt-fu-7711696d96838320"
+},
 "250f89af27f4f601": {
 "caption": "Fists grip tightly onto a wire stadium fence while holding a red and white scarf.",
 "people": 1,
@@ -4006,6 +4020,20 @@
 ],
 "id": "beat:job-30727860-3e8b-4f77-879d-026a7cb8ac8d/fanlife-football-scene-still-vintage-radio-match-a-392bffb9e5bc2ef2"
 },
+"3ac84d245a5a011d": {
+"caption": "A father and son sit together at a table indoors, painting football crests and drawings on paper.",
+"people": 2,
+"faces": true,
+"action": "painting drawings together",
+"place": "room",
+"era": "1980s",
+"mood": "joy",
+"avoid": [
+"matchday stadium action",
+"professional art studio"
+],
+"id": "beat:job-93e3cb56-36f1-4d33-8a2d-80d7653ccf8b/worker-hapoel-tel-aviv-scene-life-story-02-v1-f48717350bf16b6d"
+},
 "3b298de352194eb4": {
 "caption": "A tabletop football game is laid out with various player cards, a formation dial, and tactical instruction boards on a green surface.",
 "people": 0,
@@ -4663,6 +4691,19 @@
 "jail cell"
 ],
 "id": "lib:obj-turnstile-fl1-kr"
+},
+"476c36566065dc04": {
+"caption": "An old urban street features weathered buildings and a red painted symbol on a low wall.",
+"people": 0,
+"faces": false,
+"place": "street",
+"era": "1940s",
+"mood": "tension",
+"avoid": [
+"modern high rises",
+"crowded market"
+],
+"id": "beat:job-93e3cb56-36f1-4d33-8a2d-80d7653ccf8b/worker-hapoel-tel-aviv-game-background-street-graf-2da2eef914fe912b"
 },
 "47d71383e0ae330d": {
 "caption": "A line of supporters wearing red scarves waits by a stadium turnstile next to a police officer.",
@@ -6987,6 +7028,19 @@
 "avoid": "historical illustration: never for modern tactical analysis",
 "id": "beat:commons-job-d8e6ee90-a47c-49dc-8442-905b6d9ebb76/141222264"
 },
+"6c85a932636d9410": {
+"caption": "A quiet cobblestone street scene shows old multi-story buildings and a wall with red graffiti.",
+"people": 0,
+"faces": false,
+"place": "street",
+"era": "1940s",
+"mood": "calm",
+"avoid": [
+"car race",
+"riot"
+],
+"id": "beat:job-93e3cb56-36f1-4d33-8a2d-80d7653ccf8b/worker-hapoel-tel-aviv-game-background-street-graf-de5b359af86d9c94"
+},
 "6c9f207cf192aeb4": {
 "caption": "A headshot of a young dark-haired man with short hair and facial hair against a plain backdrop.",
 "people": 1,
@@ -8058,6 +8112,20 @@
 ],
 "id": "beat:common/newspaper-stand-n"
 },
+"7b3a1c692d71e241": {
+"caption": "An archive artifact pack display showing various numbered historical documents, tickets, and memorabilia.",
+"people": 0,
+"faces": false,
+"place": "studio",
+"era": "1990s",
+"mood": "calm",
+"text": "ARCHIVE ARTIFACT PACK MATCHDAY THE WORKER",
+"avoid": [
+"live stadium match",
+"modern transfer announcement"
+],
+"id": "beat:job-93e3cb56-36f1-4d33-8a2d-80d7653ccf8b/worker-hapoel-tel-aviv-prop-sheet-stadium-posters--303ff74227fd5230"
+},
 "7b5a6e8ee4adde73": {
 "caption": "A blurred, textured grey and dark neutral abstract background.",
 "people": 0,
@@ -8494,6 +8562,19 @@
 "post-match riot"
 ],
 "id": "beat:hapoel-tel-aviv-1999-00/street-march-scarves"
+},
+"82a05634f55fcb06": {
+"caption": "A large crowd of seated spectators fills a stadium stand.",
+"people": 150,
+"faces": false,
+"action": "cheering",
+"place": "stadium",
+"mood": "joy",
+"avoid": [
+"empty stadium",
+"individual portrait"
+],
+"id": "beat:job-93e3cb56-36f1-4d33-8a2d-80d7653ccf8b/worker-hapoel-tel-aviv-crowd-sprite-pixel-crowd-v1-e4703d3bed9ef8ca"
 },
 "82de138bcacc443a": {
 "caption": "A coastal stadium filled with supporters holding red flags, positioned near the ocean and a large mosque tower.",
@@ -9116,6 +9197,20 @@
 "match action"
 ],
 "id": "beat:common/tr-confetti-cover-b-kr"
+},
+"8e92daec9f21fe9d": {
+"caption": "A display sheet shows red football jerseys alongside club crests and sponsor logos.",
+"people": 0,
+"faces": false,
+"place": "studio",
+"era": "2020s",
+"mood": "calm",
+"text": "arkia macon",
+"avoid": [
+"players on the pitch",
+"match action"
+],
+"id": "beat:job-93e3cb56-36f1-4d33-8a2d-80d7653ccf8b/worker-hapoel-tel-aviv-kit-hapoel-kit-sheet-arkia--f29cc3d2576bd4d0"
 },
 "8ed6abda55e62c86": {
 "caption": "An illustrated rusted stadium turnstile stands isolated against a light background.",
@@ -10094,6 +10189,20 @@
 "avoid": "official player contract",
 "id": "beat:job-e495c9ee-e67e-4f57-9cb6-a20fb8fb10d9/blank-rule-sheet-with-paperclip-76ce118a-29b9c30bcec8255a"
 },
+"9f1c1c9b57183ab9": {
+"caption": "An indoor arena features tiered seating in red, white, and blue with Hebrew text along the perimeter.",
+"people": 0,
+"faces": false,
+"place": "stadium",
+"era": "2000s",
+"mood": "calm",
+"text": "USSISHKIN ARENA - TEL AVIV MAIN STAND",
+"avoid": [
+"an outdoor football stadium",
+"a packed crowd celebrating a goal"
+],
+"id": "beat:job-93e3cb56-36f1-4d33-8a2d-80d7653ccf8b/worker-hapoel-tel-aviv-stadium-bloomfield-view-v1-b2676f27eb7bbb5b"
+},
 "a01c4de9892c59fd": {
 "caption": "A silhouetted figure looks out from an open hotel window towards a distant stadium skyline.",
 "people": 1,
@@ -11023,6 +11132,21 @@
 "orchestra percussion section"
 ],
 "id": "lib:obj-drum-fl2-kr"
+},
+"acf7877fb44b9e1e": {
+"caption": "An infant sleeps inside a wooden cradle draped in a red and white scarf inside a warmly lit room.",
+"people": 1,
+"faces": true,
+"action": "sleeping in a cradle",
+"place": "room",
+"era": "1950s",
+"mood": "calm",
+"text": "הפועל",
+"avoid": [
+"an older child watching a game",
+"a matchday celebration"
+],
+"id": "beat:job-93e3cb56-36f1-4d33-8a2d-80d7653ccf8b/worker-hapoel-tel-aviv-scene-life-story-03-v1-2e9bc45091c3c00a"
 },
 "ad02bd16823a3c39": {
 "caption": "An abstract paper-cut composition features swirling grey and black layers punctuated by small white dots representing stars.",
@@ -11965,6 +12089,18 @@
 ],
 "id": "beat:zrinjski-az-2023/night-stadium-collage"
 },
+"b891d2e56c805452": {
+"caption": "An empty city sidewalk runs alongside a building and a utility pole under clear daylight.",
+"people": 0,
+"faces": false,
+"place": "street",
+"mood": "calm",
+"avoid": [
+"busy pedestrians",
+"car crash"
+],
+"id": "beat:job-93e3cb56-36f1-4d33-8a2d-80d7653ccf8b/worker-hapoel-tel-aviv-game-background-sidewalk-tr-c8601742de48c21c"
+},
 "b8da4f752ecdaa1e": {
 "caption": "An illustrated vintage tabletop radio emitting sound waves.",
 "people": 0,
@@ -12872,6 +13008,19 @@
 ],
 "id": "beat:common/tr-page-turn-n"
 },
+"c54919fe4c6aa1c1": {
+"caption": "An aerial view shows an oval stadium with a green pitch surrounded by stands and floodlight pylons.",
+"people": 0,
+"faces": false,
+"place": "stadium",
+"era": "1990s",
+"mood": "calm",
+"avoid": [
+"a close-up of a match",
+"players celebrating on the pitch"
+],
+"id": "beat:job-93e3cb56-36f1-4d33-8a2d-80d7653ccf8b/worker-hapoel-tel-aviv-stadium-old-bloomfield-lowr-5ca12c9eecc7aff7"
+},
 "c5a561792e547b64": {
 "caption": "Spectators stand under the stadium roof watching a match while heavy rain pours down.",
 "people": 25,
@@ -13051,6 +13200,20 @@
 "buying new tickets"
 ],
 "id": "beat:common/close-ticket-in-hand-b-kr"
+},
+"c9bbeaaa61671ad3": {
+"caption": "A flat lay of red football fan merchandise including scarves, banners, and badges on a green screen background.",
+"people": 0,
+"faces": false,
+"place": "studio",
+"era": "1990s",
+"mood": "joy",
+"text": "SAME PEOPLE ALWAYS HERE FOOTBALL BELONGS TO THE PEOPLE",
+"avoid": [
+"players celebrating on pitch",
+"live match broadcast"
+],
+"id": "beat:job-93e3cb56-36f1-4d33-8a2d-80d7653ccf8b/worker-hapoel-tel-aviv-prop-sheet-hapoel-merch-col-faf6b859348fe686"
 },
 "ca174ae1969f4e33": {
 "caption": "A red shield graphic containing two prominent white vertical shapes.",
@@ -14002,6 +14165,21 @@
 ],
 "id": "lib:obj-medal-fl2-kr"
 },
+"da54b2b753d5abb4": {
+"caption": "A young child sits by an open window holding a team scarf, looking out at a stadium floodlight.",
+"people": 1,
+"faces": true,
+"action": "looking out the window",
+"place": "room",
+"era": "1960s",
+"mood": "calm",
+"text": "הפועל",
+"avoid": [
+"a baby in a crib",
+"adult players on the pitch"
+],
+"id": "beat:job-93e3cb56-36f1-4d33-8a2d-80d7653ccf8b/worker-hapoel-tel-aviv-scene-life-story-04-v1-4e73d6de9f3e37cd"
+},
 "da6e2716d31888aa": {
 "caption": "Headshot portrait of a bearded man with short dark hair looking forward against a light background.",
 "people": 1,
@@ -14827,6 +15005,18 @@
 "crowd celebration"
 ],
 "id": "beat:commons-job-5dbc3497-39d1-496a-b9b2-d8e51d3b58d7/145421386"
+},
+"e5ded956eebb6a9c": {
+"caption": "A metal clothes rail with several wire hangers is mounted against a weathered two-tone wall.",
+"people": 0,
+"faces": false,
+"place": "room",
+"mood": "calm",
+"avoid": [
+"wardrobe full of clothes",
+"people dressing"
+],
+"id": "beat:job-93e3cb56-36f1-4d33-8a2d-80d7653ccf8b/worker-hapoel-tel-aviv-game-background-muted-wall--5ab3241db2db1a76"
 },
 "e5ef88c56c315e2c": {
 "caption": "An elderly person holds a neatly folded red football scarf in their hands.",
@@ -16174,6 +16364,20 @@
 ],
 "id": "beat:job-6aa2c3d5-8cba-413e-bd43-fcaab486e702/layer-follow-terrace-mid-kr-fca504a1f0104b92"
 },
+"f82efa8d609d623a": {
+"caption": "A collection of vintage-style football memorabilia and fan items arranged on a green background.",
+"people": 0,
+"faces": false,
+"place": "studio",
+"era": "1990s",
+"mood": "joy",
+"text": "ALL AREAS THE WORKER SAME PEOPLE ALWAYS HERE",
+"avoid": [
+"actual match action",
+"real stadium crowd"
+],
+"id": "beat:job-93e3cb56-36f1-4d33-8a2d-80d7653ccf8b/worker-hapoel-tel-aviv-prop-sheet-hapoel-merch-col-e25806f970af61c7"
+},
 "f8c6f9851794ddfb": {
 "caption": "A football rests on the pitch near the goal net under stadium floodlights at night.",
 "people": 0,
@@ -16433,6 +16637,20 @@
 "era": "2020s",
 "mood": "calm",
 "id": "beat:job-d9484876-f9de-4be6-85c0-dce302abd1f7/42068780-32c3d18ded74d4fb"
+},
+"fc8efa359b159090": {
+"caption": "A father joyfully lifts his young son up in the air amid a cheering stadium crowd celebrating a victory.",
+"people": 15,
+"faces": true,
+"action": "lifting child in celebration",
+"place": "stadium",
+"era": "1980s",
+"mood": "joy",
+"avoid": [
+"sad defeat",
+"empty stadium"
+],
+"id": "beat:job-93e3cb56-36f1-4d33-8a2d-80d7653ccf8b/worker-hapoel-tel-aviv-scene-life-story-01-v1-832baf6be60b6ded"
 },
 "fca6eb402de96e64": {
 "caption": "Two football players standing on the pitch during a match.",
