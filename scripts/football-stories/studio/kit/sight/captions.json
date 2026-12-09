@@ -29,6 +29,19 @@
 ],
 "id": "lib:obj-megaphone-fl2-kr"
 },
+"002d592002e036f5": {
+"caption": "The blue and white crest of OFK Beograd featuring text and a fortress illustration.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "defiance",
+"text": "ОФК БЕОГРАД",
+"avoid": [
+"actual team photograph",
+"stadium match scene"
+],
+"id": "beat:job-4757e726-729d-4fbc-9011-5287d858d416/ofk-beograd-185d6033586e07df"
+},
 "0151f914cedd5c15": {
 "caption": "A mustachioed football player in a red kit performs a mid-air volley.",
 "people": 1,
@@ -228,6 +241,20 @@
 "a protest"
 ],
 "id": "beat:common/close-armband-b-kr"
+},
+"04cb046cc6190e84": {
+"caption": "The blue shield-shaped emblem of Zeleznicar Pancevo features a winged symbol, wreath, football, and the year 1947.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"era": "1940s",
+"mood": "defiance",
+"text": "ЖЕЛЕЗНИЧАР СЖ 1947",
+"avoid": [
+"live match action",
+"human players"
+],
+"id": "beat:job-4757e726-729d-4fbc-9011-5287d858d416/zeleznicar-pancevo-0bce2b91275c233b"
 },
 "04ce40bd83fe6d94": {
 "caption": "A paper-art artwork depicts seated stadium crowds restrained by police above players competing on a pitch in front of flames.",
@@ -1982,6 +2009,19 @@
 ],
 "id": "lib:obj-thermos-n"
 },
+"1ce79709c571f806": {
+"caption": "A shield-shaped club crest in gold, white, and black bears Cyrillic lettering and a foundation year.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "calm",
+"text": "ФК ЧУКАРИЧКИ ОСНОВАН 1926.",
+"avoid": [
+"real club match action",
+"stadium atmosphere"
+],
+"id": "beat:job-4757e726-729d-4fbc-9011-5287d858d416/cukaricki-cd7f241d5c113134"
+},
 "1ce9b72a61b217e4": {
 "caption": "A dynamic graphic logo with a football and motion lines reading OffSide Bets.",
 "people": 0,
@@ -2252,6 +2292,19 @@
 "Stari Most"
 ],
 "id": "lib:city-mostar-fl1-kr"
+},
+"216cae5a968d0749": {
+"caption": "The shield crest of FK Vojvodina Novi Sad features a blue star on a white background and a red diagonal banner with white text.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "calm",
+"text": "ФК ВОЈВОДИНА 1914",
+"avoid": [
+"real players on pitch",
+"actual match footage"
+],
+"id": "beat:job-4757e726-729d-4fbc-9011-5287d858d416/fk-vojvodina-novi-sad-0b0c054bab2c1449"
 },
 "21a5a17248279f47": {
 "caption": "A tablet screen displays a tactical football formation overlay against a blurred stadium background.",
@@ -3052,6 +3105,20 @@
 ],
 "id": "lib:sup-radio-fl1-kr"
 },
+"2ea05dee50cb3bb1": {
+"caption": "The football club logo of FK Mladost Lučani features a blue and white striped shield with Cyrillic text and a vintage football.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "calm",
+"text": "ФК МЛАДОСТ 1952 ЛУЧАНИ",
+"avoid": [
+"live match footage",
+"stadium atmosphere",
+"real players"
+],
+"id": "beat:job-4757e726-729d-4fbc-9011-5287d858d416/fk-mladost-lucani-10b736f17dd15965"
+},
 "2ea539cbe549b123": {
 "caption": "Two players sliding tackle on a muddy pitch during a night match under floodlights.",
 "people": 2,
@@ -3330,6 +3397,19 @@
 "peaceful gathering"
 ],
 "id": "beat:job-6aa2c3d5-8cba-413e-bd43-fcaab486e702/other-football-crowd-red-fans-stand-getty-v2-8cb6f310dee04547"
+},
+"312bdce00e519317": {
+"caption": "The crest of FK Vozdovac features a red dragon graphic inside a shield topped by a football and the year 1912.",
+"people": 0,
+"faces": true,
+"place": "abstract",
+"mood": "defiance",
+"text": "ФК ВОЖДОВАЦ 1912",
+"avoid": [
+"real players on pitch",
+"actual match footage"
+],
+"id": "beat:job-4757e726-729d-4fbc-9011-5287d858d416/fk-vozdovac-0c8a2917ea55472a"
 },
 "31607a4b81efc10e": {
 "caption": "A football match is played in a harbor stadium surrounded by cranes, ships, and traditional brick warehouse buildings.",
@@ -3765,6 +3845,19 @@
 "stadium atmosphere"
 ],
 "id": "beat:job-79bbd741-811c-49a5-9ddb-d5de2abd88e9/celtic-6359229cba85e989"
+},
+"36df6673d250b37a": {
+"caption": "A football club crest features a red shield, an eagle with outstretched wings, and a football.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "calm",
+"text": "RAPID 1923 FOTBAL CLUB",
+"avoid": [
+"live match photo",
+"real team celebration"
+],
+"id": "beat:job-4757e726-729d-4fbc-9011-5287d858d416/fc-rapid-1923-2acfc80d4ba32547"
 },
 "373360d40b2a5292": {
 "caption": "A blurred close-up of a football club crest on a red and black background.",
@@ -4586,6 +4679,20 @@
 ],
 "id": "lib:ins-stopwatch-fl2-kr"
 },
+"449a9aa5da74112a": {
+"caption": "The football club logo of FK Novi Pazar displays a white and blue shield with a football and the foundation year 1928.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "calm",
+"text": "FK Novi Pazar 1928",
+"avoid": [
+"live match footage",
+"stadium atmosphere",
+"real players"
+],
+"id": "beat:job-4757e726-729d-4fbc-9011-5287d858d416/fk-novi-pazar-1bf864848df37014"
+},
 "44ad28b836c357a1": {
 "caption": "A textured paper page with black silhouette art depicting figures and landscape is being turned.",
 "people": 5,
@@ -5098,6 +5205,20 @@
 ],
 "id": "beat:job-79973818-6a71-4152-8b75-ece090c35465/shared-cl-folder-open-wjni9c-843b1b3d6ce3439c"
 },
+"4cd6ce19a8d5bb75": {
+"caption": "A vintage portrait photograph shows a military official in uniform within an oval frame.",
+"people": 1,
+"faces": true,
+"action": "posing for portrait",
+"place": "studio",
+"era": "1910s",
+"mood": "calm",
+"avoid": [
+"modern manager portrait",
+"contemporary coach profile"
+],
+"id": "beat:commons-job-4757e726-729d-4fbc-9011-5287d858d416/98195534"
+},
 "4cdad1ac054c2170": {
 "caption": "A headshot portrait of a man with dark curly hair and a goatee wearing an orange shirt.",
 "people": 1,
@@ -5194,6 +5315,20 @@
 "floodlight failure"
 ],
 "id": "beat:common/stadium-night-bowl-n"
+},
+"4df7c0cae031ba48": {
+"caption": "The football club logo of FK Proleter Novi Sad features a red shield with a star, blue diagonal stripe, and the year 1951.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "calm",
+"text": "НОВИ САД ФК ПРОЛЕТЕР 1951",
+"avoid": [
+"live match footage",
+"stadium atmosphere",
+"real players"
+],
+"id": "beat:job-4757e726-729d-4fbc-9011-5287d858d416/fk-proleter-novi-sad-ba2a8eae84111df7"
 },
 "4df8d38ab610bef1": {
 "caption": "A shirtless pitch invader approaches a player in yellow during a match.",
@@ -5771,6 +5906,20 @@
 "avoid": "live action: never for match footage",
 "id": "beat:job-d2ff2140-f5ca-4c39-8130-0b683ef22e6d/a5-wall-athens-a-eac20bdff3eba236"
 },
+"56543dd56862ce6f": {
+"caption": "The football club logo of FK Radnički 1923 Kragujevac shows a red shield containing an eagle graphic and the year 1923.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "calm",
+"text": "ФУДБАЛСКИ КЛУБ РАДНИЧКИ 1923",
+"avoid": [
+"live match footage",
+"stadium atmosphere",
+"real players"
+],
+"id": "beat:job-4757e726-729d-4fbc-9011-5287d858d416/fk-radnicki-1923-kragujevac-94108c9c1422c3dc"
+},
 "56575d40defcac4c": {
 "caption": "A vintage comic illustration shows a footballer in a red kit kicking a ball across a newspaper background.",
 "people": 1,
@@ -6178,6 +6327,20 @@
 ],
 "id": "beat:common/tr-newspaper-cover-b-n"
 },
+"5c695ffc7f3af64d": {
+"caption": "The football club logo of FK Napredak Kruševac shows a red and white split shield with a football and the year 1946.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "calm",
+"text": "ФК НАПРЕДАК КРУШЕВАЦ 1946",
+"avoid": [
+"live match footage",
+"stadium atmosphere",
+"real players"
+],
+"id": "beat:job-4757e726-729d-4fbc-9011-5287d858d416/fk-napredak-krusevac-194e9463f4b51e1d"
+},
 "5c6bae8d8aaaac0c": {
 "caption": "Portrait of a man with dark hair, a trimmed beard, and a mustache against a plain background.",
 "people": 1,
@@ -6246,6 +6409,19 @@
 "live match result"
 ],
 "id": "lib:obj-medal-n"
+},
+"5d983f96137de927": {
+"caption": "A circular club badge contains a stylized tractor, a bull silhouette, and text along the border.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "calm",
+"text": "IMT 19 53 FUDBALSKI KLUB",
+"avoid": [
+"actual machinery",
+"farm equipment exhibition"
+],
+"id": "beat:job-4757e726-729d-4fbc-9011-5287d858d416/fk-imt-belgrad-2bc9b1fcfe1d87f8"
 },
 "5db170c0e8e4dab1": {
 "caption": "A shirtless pitch invader raises his leg towards a yellow-shirted player on the grass.",
@@ -7732,6 +7908,19 @@
 ],
 "id": "beat:job-10b046ba-e799-4336-a23e-f46760b1a7e9/cercle-brugge-962975282ba5a3b6"
 },
+"746f3993b909f995": {
+"caption": "A club crest with a football, a green wheat branch, and red-and-white stripes shows team text.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "calm",
+"text": "ФК ЈАБОР ИВАЊИЦА",
+"avoid": [
+"real agricultural harvest",
+"botanical study"
+],
+"id": "beat:job-4757e726-729d-4fbc-9011-5287d858d416/fk-javor-matis-ivanjica-336b857e1e8342ff"
+},
 "74f8904c11f8a529": {
 "caption": "A headshot portrait of a man with dark hair, styled neatly, and a neatly trimmed beard.",
 "people": 1,
@@ -8673,6 +8862,32 @@
 "foul"
 ],
 "id": "lib:ins-penalty-spot-fl2-kr"
+},
+"83b7fcd1076fd31d": {
+"caption": "The triangular crest of FK Spartak Subotica features a red star, wings, a football, and the foundation year 1945.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "calm",
+"text": "FK SPARTAK SUBOTICA 1945",
+"avoid": [
+"real players on pitch",
+"actual match footage"
+],
+"id": "beat:job-4757e726-729d-4fbc-9011-5287d858d416/fk-spartak-subotica-1e6549eff8b0fc21"
+},
+"83ba4f6e6a351227": {
+"caption": "The shield-shaped crest of FK Radnik Surdulica features blue and white text, a football, and the foundation year 1926.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "calm",
+"text": "19 FK 26 РАДНИК СУРДУЛИЦА",
+"avoid": [
+"real players on pitch",
+"actual match footage"
+],
+"id": "beat:job-4757e726-729d-4fbc-9011-5287d858d416/fk-radnik-surdulica-6a84508a98b9ca7c"
 },
 "83e12d0128a3a0f5": {
 "caption": "A referee in dark kit blows his whistle and holds a red card high in the air.",
@@ -13146,6 +13361,19 @@
 "avoid": "training bib: never for an official match goal celebration",
 "id": "beat:commons-job-d8e6ee90-a47c-49dc-8442-905b6d9ebb76/42284126"
 },
+"c5d3b976ab271cf7": {
+"caption": "The blue and white shield crest of FK Metalac features monogram letters, a checkered pattern, and the foundation year 1961.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "calm",
+"text": "FK METALAC 1961",
+"avoid": [
+"real players on pitch",
+"actual match footage"
+],
+"id": "beat:job-4757e726-729d-4fbc-9011-5287d858d416/metalac-481f7578735f11a6"
+},
 "c5d51e43645af990": {
 "caption": "A paper cutout interior view of a pub filled with supporters wearing scarves while watching a television screen.",
 "people": 15,
@@ -13383,6 +13611,21 @@
 ],
 "id": "beat:job-d9484876-f9de-4be6-85c0-dce302abd1f7/654361342-10163839344669373-9163581863543893200-n-e5f1d33be80360f3"
 },
+"cbc013f0334ce789": {
+"caption": "A social media trivia graphic displays quiz results with a black and white image of a cheering man raising his fist.",
+"people": 1,
+"faces": true,
+"action": "celebrating with fist raised",
+"place": "abstract",
+"era": "1970s",
+"mood": "joy",
+"text": "THINK YOU KNOW YOUR CLUB? 9/12 MY TRIVIA RESULT",
+"avoid": [
+"real live match footage",
+"actual historical match photograph"
+],
+"id": "beat:job-4757e726-729d-4fbc-9011-5287d858d416/partizan-belgrade-58e9847dfbfb000b"
+},
 "cbd4e968491719f0": {
 "caption": "A vintage-style comic illustration shows a football player leaping to head the ball in a crowded penalty box under a bright sun.",
 "people": 12,
@@ -13507,6 +13750,19 @@
 "trophy lift"
 ],
 "id": "beat:common/newspaper-stand-b-n"
+},
+"cd90b1666e91aa1d": {
+"caption": "The circular crest of FK TSC Backa Topola features blue and white vertical stripes, a lion emblem, and the foundation year 1913.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "calm",
+"text": "BAČKA TOPOLA / TOPOLY TSC 19 13",
+"avoid": [
+"real players on pitch",
+"actual match footage"
+],
+"id": "beat:job-4757e726-729d-4fbc-9011-5287d858d416/fk-tsc-backa-topola-881e8ded71a19f54"
 },
 "cdda64033d5cc362": {
 "caption": "A black and white image showing a line of cars on a highway leading toward a brightly lit stadium at night.",
@@ -14795,6 +15051,20 @@
 ],
 "id": "lib:ppl-old-woman-scarf-fl1-kr"
 },
+"e109fe89d5a70316": {
+"caption": "The football club logo of FK Radnički Niš presents a red and white split shield with a fortress graphic and the year 1923.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "calm",
+"text": "1923 ФК РАДНИЧКИ НИШ",
+"avoid": [
+"live match footage",
+"stadium atmosphere",
+"real players"
+],
+"id": "beat:job-4757e726-729d-4fbc-9011-5287d858d416/fk-radnicki-nis-14b4500676bf2c4f"
+},
 "e1695b7a5ad82bf5": {
 "caption": "Groundsmen shovel thick snow off a red-lined football pitch inside a packed stadium during a snowstorm.",
 "people": 30,
@@ -15539,6 +15809,19 @@
 "era": "2020s",
 "mood": "calm",
 "id": "beat:job-d9484876-f9de-4be6-85c0-dce302abd1f7/42077641-fda08381ebb25111"
+},
+"eb26d5bb7beb8f16": {
+"caption": "A green and black striped shield features the year 1919 and Cyrillic club text on a white ribbon.",
+"people": 0,
+"faces": false,
+"place": "abstract",
+"mood": "calm",
+"text": "1919 ФК КОЛУБАРА",
+"avoid": [
+"historical battlefield",
+"geographical river map"
+],
+"id": "beat:job-4757e726-729d-4fbc-9011-5287d858d416/fk-kolubara-lazarevac-b21f22d659057a42"
 },
 "eb500e7759eaca87": {
 "caption": "Fans stand under a stadium concourse looking out toward a sunny pitch.",
