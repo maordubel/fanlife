@@ -8,7 +8,7 @@
  * one the club wore that season, and a sticker found in the street is a man who was in the squad then. Nothing here is
  * invented: a club with no kit on file shows no shirt, a year with no sticker gives the nearest man in time.
  */
-export type KitThing = {year: number; season: string; src: string}
+export type KitThing = {id?: string; year: number; season: string; src: string}
 export type CardThing = {id: string; code: string; name: string; from: number; to: number; /** the pressed sticker, when one exists (THE ALBUM's own address for it) */ src: string | null; /** the shirt of his years */ kit: string | null
   /** THE ALBUM's era line for his page (empty for a man the album has no sticker of) */ era?: string}
 /** THE ALBUM's wing of the club: what its sticker face is printed in (name, colours, code), so a street sticker is the album's */

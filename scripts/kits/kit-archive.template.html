@@ -164,7 +164,9 @@ const srcBadge=k=>k.verified?['ok','יצרן מאומת']:k.sources.length>1?['t
 
 /* controls */
 const F={type:'all',design:'all',maker:'all',src:'all',q:'',art:'svg'};
-const draw=(k,l)=>kitSVG({...k,crest:DATA.crest},l);
+const draw=(k,l)=>DATA.club.id==='zrinjski-mostar'
+  ? `<svg viewBox="0 0 430 470" role="img" aria-label="${esc(l)}"><image href="/club-kits/zrinjski-mostar/svg/${encodeURIComponent(k.id)}.svg" width="430" height="470" preserveAspectRatio="xMidYMin meet"/></svg>`
+  : kitSVG({...k,crest:DATA.crest},l);
 const art=(k,l)=>F.art==='src'&&(k.photo||k.image)?`<img src="${k.photo||k.image}" alt="${esc(l)}" loading="lazy" ${k.photo?'data-archive-photo="cfs" style="object-fit:contain"':''} width="160" height="215">`:draw(k,l);
 const ORDER=['home','away','third','special'];
 function list(){return K.filter(k=>(F.type==='all'||k.type===F.type)&&(F.design==='all'||k.shirt.design===F.design)&&(F.maker==='all'||(k.maker||'—')===F.maker)&&(F.src==='all'||(F.src==='full'&&k.origin==='catalogue')||(F.src==='two'&&k.sources.length>1)||(F.src==='drawing'&&k.origin==='drawing'))&&(!F.q||k.season.includes(F.q)))}

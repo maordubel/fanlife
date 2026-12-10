@@ -63,16 +63,26 @@ const FILES:Record<string,Row[]>=Object.fromEntries(Object.entries(INDEX).map(([
  return [club,rows.map(row=>({...row,euro:false,...catalogue.get(row.id),indexed:true}))]
 }))
 const art=(club:string,r:Row,matchedBy:Art['matchedBy']):Art=>({matchedBy,image:r.image??null,svg:`/club-kits/${club}/svg/${r.id}.svg`,icon:`/club-kits/${club}/icons/${r.id}.svg`,preview:club==='atalanta'?`/club-kits/${club}/previews/${r.id}.webp`:null,approximate:!!r.readUnsure,reference:r.reference??null})
-const seasonKey=(season:string)=>season.replace(/\s/g,'').replace(/[-–]/g,'/').replace(/\/(\d{2})(\d{2})$/,'/$2')
+/** Normalize equivalent season labels for exact joins. A calendar year stays a calendar year. */
+export function kitSeasonKey(season:string):string {
+ const label=season.trim().replace(/\s+/g,'').replace(/[-–—]/g,'/')
+ const match=/^(\d{4})\/(\d{2}|\d{4})$/.exec(label)
+ if(!match)return label
+ const start=Number(match[1]),end=Number(match[2])
+ const next=end<100?start-start%100+end+(end<start%100?100:0):end
+ return `${start}/${next}`
+}
 /** An exact id wins. Fallback is safe only if the season and type identify one candidate. */
 export function matchKitArt(rows:readonly Row[],club:string,kitId:string,season:string,type:string,also:readonly string[]=[]):Row|null{
  const idOf=(s:string)=>s.startsWith(`${club}:`)?s.slice(club.length+1):s
+ const sameSeasonType=(r:Row)=>kitSeasonKey(r.season)===kitSeasonKey(season)&&kitTypeKey(r.type)===kitTypeKey(type)
  const exact=rows.find(r=>r.id===idOf(kitId))
- if(exact)return exact
+ if(exact)return sameSeasonType(exact)?exact:null
  const ids=new Set(also.map(idOf)),aliased=rows.filter(r=>ids.has(r.id))
+ if(aliased.some(r=>!sameSeasonType(r)))return null
  if(aliased.length)return aliased.length===1?aliased[0]!:null
  if(['atalanta','fenerbahce','partizan-belgrade'].includes(club))return null
- const candidates=rows.filter(r=>seasonKey(r.season)===seasonKey(season)&&kitTypeKey(r.type)===kitTypeKey(type)&&!r.euro&&(r.indexed||r.image))
+ const candidates=rows.filter(r=>sameSeasonType(r)&&!r.euro&&(r.indexed||r.image))
  return candidates.length===1?candidates[0]!:null
 }
 export function kitArt(club:string,kitId:string,season:string,type:string,also:readonly string[]=[]):Art|null{

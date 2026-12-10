@@ -1,6 +1,7 @@
 // One standalone SVG per kit of a club: node scripts/kits/export-kit-svgs.mjs <club> [data.json]
 // The drawing is scripts/kits/kit-render.js (the same code the archive page inlines); the crest is embedded so the file stands alone.
 import {readFileSync,writeFileSync,mkdirSync,existsSync} from 'node:fs'
+import {correctZrinjskiSash} from './zrinjski-sash.mjs'
 const club=process.argv[2];if(!club){console.error('usage: export-kit-svgs.mjs <club> [data.json]');process.exit(1)}
 const data=JSON.parse(readFileSync(process.argv[3]||`content/manual/kit-archive-${club}.json`,'utf8'))
 const SPONSOR_TYPE=readFileSync('content/manual/sponsor-type.json','utf8')
@@ -31,7 +32,7 @@ for(const k of data.kits){
     .replace('<svg ','<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"'+tags+' ')
     .replace(/<g data-layer="([a-z-]+)"/g,'<g id="layer-$1" inkscape:groupmode="layer" inkscape:label="$1" data-layer="$1"').replace(/(<svg [^>]*>)/,`$1<title>${label.replace(/[&<>]/g,'')}${k.sponsor?' · '+String(k.sponsor).replace(/[&<>]/g,''):''}</title>`)
   index.push({id:k.id,season:k.season,type:k.type,design:k.shirt.design,maker:k.maker??null,sponsor:k.sponsor??null,origin:k.origin,readUnsure:!!k.readUnsure,crest:!!(shirtCrest||k.shirt.artwork?.crestSrc),...(own?{ownerArt:true}:{}),...(k.sourceUrl?{reference:k.sourceUrl}:{}),...(k.photo?{image:k.photo}:{}),...(k.assetSources&&Object.keys(k.assetSources).length?{assetSources:k.assetSources}:{})})
-  writeFileSync(`public/club-kits/${club}/svg/${k.id}.svg`,svg);n++
+  writeFileSync(`public/club-kits/${club}/svg/${k.id}.svg`,own?svg:correctZrinjskiSash(club,k.id,svg));n++
 }
 writeFileSync(`public/club-kits/${club}/svg/index.json`,JSON.stringify({club,count:n,kits:index})+'\n')
 console.log(club,n,'svgs',crest?'with crest':'no crest')

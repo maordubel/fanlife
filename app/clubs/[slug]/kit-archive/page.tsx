@@ -15,6 +15,7 @@ import {uiLocale} from '@/lib/clubs/locale'
 import {clubHref} from '@/lib/clubs/club-href'
 import type {KitView} from '@/lib/clubs/gate-content'
 import {clubKitIndex} from '@/lib/clubs/kit-index'
+import {kitSeasonKey} from '@/lib/clubs/kit-sources'
 import {hfkFor} from '@/lib/clubs/kit-hfk'
 import {cfsFor} from '@/lib/clubs/kit-cfs'
 import {cfsShirtSlug,fanShirts,shirtSlugFor} from '@/lib/fanlife/catalog'
@@ -59,7 +60,12 @@ export default async function KitArchive({params,searchParams}:{params:{slug:str
  const all=index?.records.map(r=>r.kit)??[],type=(TYPES as readonly string[]).includes(searchParams.type??'')?searchParams.type!:'all'
  const maker=searchParams.maker?.trim()||null,sponsor=searchParams.sponsor?.trim()||null,same=(a:string|null|undefined,b:string)=>(a??'').toLowerCase()===b.toLowerCase()
  const kits=all.filter(k=>(type==='all'||variant(k.type)===type)&&(!maker||same(k.maker,maker))&&(!sponsor||same(k.sponsor,sponsor))).sort((a,b)=>year(b.season)-year(a.season)||TYPES.indexOf(variant(a.type))-TYPES.indexOf(variant(b.type))||a.id.localeCompare(b.id))
- const seasons=[...new Set(kits.map(k=>k.season))]
+ const sourcePhotos=(index?.supplements??[]).filter(r=>r.id.startsWith(id+':cutout:')&&r.season)
+ const visiblePhotos=maker||sponsor?[]:sourcePhotos.filter(r=>type==='all'||variant(r.type)===type)
+ const seasonNames=new Map<string,string>()
+ for(const label of [...kits.map(k=>k.season),...visiblePhotos.map(p=>p.season!)])
+  if(!seasonNames.has(kitSeasonKey(label)))seasonNames.set(kitSeasonKey(label),label)
+ const seasons=[...seasonNames.values()].sort((a,b)=>year(b)-year(a)||b.localeCompare(a))
  const label=(t:string)=>copy[`kitType_${variant(t)}` as keyof typeof copy] as string
  const cardLabel=(t:string,kitId:string)=>{
   if(id==='atalanta'&&kitId.endsWith('dublin-2024-final'))return copy.kitDublinFinal
@@ -81,7 +87,7 @@ export default async function KitArchive({params,searchParams}:{params:{slug:str
  const ownSlugs=[...new Set([...Object.values(slugOf),...Object.values(photoSlug),...workerExtras.map(x=>x.slug)].filter((x):x is string=>!!x))]
  const hfk=hfkFor(id),cfs=cfsFor(id),morePhotos=cfs?.kits.filter(k=>unmatched.has(k.image))??[]
  const src=(ids:string[])=>ids.map(s=>core?.data.sources.find(x=>x.id===s)).filter((s):s is NonNullable<typeof s>=>!!s)
- const allSeasons=new Set(all.map(k=>k.season)).size
+ const allSeasons=new Set([...all.map(k=>k.season),...sourcePhotos.map(p=>p.season!)].map(kitSeasonKey)).size
  const decades=[...seasons.reduce((m,s)=>{const d=Math.floor(year(s)/10)*10;m.set(d,[...(m.get(d)??[]),s]);return m},new Map<number,string[]>())]
  const href=(p:{type?:string|null;maker?:string|null;sponsor?:string|null})=>{const base=clubHref(id,'kit-archive',locale),q=new URLSearchParams()
   const t=p.type===undefined?type:p.type,m=p.maker===undefined?maker:p.maker,sp=p.sponsor===undefined?sponsor:p.sponsor
@@ -101,7 +107,7 @@ export default async function KitArchive({params,searchParams}:{params:{slug:str
  const Card=({k}:{k:KitView})=>{
   const record=index?.byId.get(k.id),v=variant(k.type)
   const reference=id==='atalanta'?[k.id,...(k.also??[])].map(key=>atalantaPhotosById.get(key)).find(Boolean):undefined
-  const realPhoto=record?.photo??reference?.file??null
+  const realPhoto=record?.photo??record?.assets.find(asset=>asset.kind==='historical-photo')?.url??null
   const sourceImage=record?.assets.find(asset=>asset.kind==='source-image')
   const data={id:k.id,season:k.season,label:cardLabel(k.type,k.id),type:v,maker:k.maker,sponsor:k.sponsor??null,design:k.design,colours:k.colours,
    shorts:k.shorts?[k.shorts.colour,k.shorts.trim].filter(Boolean).join(' / '):null,socks:k.socks?[k.socks.colour,k.socks.trim].filter(Boolean).join(' / '):null,
@@ -113,18 +119,26 @@ export default async function KitArchive({params,searchParams}:{params:{slug:str
     </figure></details>}</>
   return <KitCard k={data} copy={realPhoto||!sourceImage?cardCopy:{...cardCopy,photo:copy.kitCatalogueSourceImage,photoBadge:copy.kitCatalogueSourceImage}} fallback={<span className="wk-k">{copy.kitAwaitingDocumentedImage}</span>} rebuildHref={rebuildHref} extra={extra} own={slugOf[k.id]?<KitOwnBar slug={slugOf[k.id]!} copy={own}/>:undefined}/>}
  // a record with no drawing, no photograph and no named colour can only be a blank shirt: it is listed under the grid, not drawn as one
- const bare=(k:KitView)=>!k.colours.length&&!index?.byId.get(k.id)?.svg&&!index?.byId.get(k.id)?.photo
- const Season=({s}:{s:string})=>{const all=kits.filter(k=>k.season===s),row=all.filter(k=>!bare(k)),rest=all.filter(bare);return <section key={s} id={anchor(s)} className="wkk-season-sec" data-testid="kit-archive-season" aria-labelledby={`${anchor(s)}-h`}>
-  <h3 className="wkk-season-bar" id={`${anchor(s)}-h`}><small className="wk-k">{copy.wkkSeason}</small><bdi className="wk-num">{s}</bdi><small className="wk-k wkk-season-n">{copy.wkkKitsN.replace('{n}',String(all.length))}</small></h3>
+ const bare=(k:KitView)=>!k.colours.length&&!index?.byId.get(k.id)?.assets.length
+ const Season=({s}:{s:string})=>{const key=kitSeasonKey(s),all=kits.filter(k=>kitSeasonKey(k.season)===key),row=all.filter(k=>!bare(k)),rest=all.filter(bare),photos=visiblePhotos.filter(p=>kitSeasonKey(p.season!)===key);return <section key={s} id={anchor(s)} className="wkk-season-sec" data-testid="kit-archive-season" aria-labelledby={`${anchor(s)}-h`}>
+  <h3 className="wkk-season-bar" id={`${anchor(s)}-h`}><small className="wk-k">{copy.wkkSeason}</small><bdi className="wk-num">{s}</bdi><small className="wk-k wkk-season-n">{copy.wkkKitsN.replace('{n}',String(all.length+photos.length))}</small></h3>
   {row.length>0&&<ul className="wkk-kits-grid2">{row.map(k=><Card key={k.id} k={k}/>)}</ul>}
   {rest.length>0&&<p className="wkk-season-more" data-testid="kit-archive-undrawn"><span className="wk-k">{copy.kitAlsoOnRecord}</span>{rest.map(k=><span key={k.id} id={k.id} data-kit-id={k.id} title={k.id} className="wkk-chip">{cardLabel(k.type,k.id)}{k.maker?` · ${k.maker}`:''}{k.sponsor?` · ${k.sponsor}`:''}</span>)}</p>}
+  {photos.length>0&&<div className="wkk-season-more">
+   <h4 className="wk-k">{copy.kitCatalogueSourceImage}</h4>
+   <ul className="wkk-kits-grid">{photos.map(p=><li key={p.id} data-kit-id={p.id} className="wk-sticker wkk-kit">
+    <img className="wkk-kit-img" src={p.asset.url} alt={p.season+' · '+p.type} width={160} height={160} loading="lazy" decoding="async"/>
+    <p className="wk-k">{label(p.type)}</p>
+    {p.asset.source&&<a href={p.asset.source} target="_blank" rel="noreferrer">{copy.kitArchiveSources}</a>}
+   </li>)}</ul>
+  </div>}
  </section>}
  // a decade's cover: its newest home shirt, drawn
  const decadeCover=(ss:string[])=>{
-  const rows=kits.filter(k=>ss.includes(k.season)).map(k=>index?.byId.get(k.id))
-  return rows.find(row=>row?.photo)?.photo??rows.map(row=>row?.assets.find(asset=>asset.kind==='source-image'||asset.kind==='historical-photo')?.url).find(Boolean)??rows.find(row=>row?.svg)?.svg??null
+  const keys=new Set(ss.map(kitSeasonKey)),rows=kits.filter(k=>keys.has(kitSeasonKey(k.season))).map(k=>index?.byId.get(k.id))
+  return rows.find(row=>row?.photo)?.photo??rows.map(row=>row?.assets.find(asset=>asset.kind==='source-image'||asset.kind==='historical-photo')?.url).find(Boolean)??rows.find(row=>row?.svg)?.svg??visiblePhotos.find(p=>keys.has(kitSeasonKey(p.season!)))?.asset.url??null
  }
- const decadeKits=(ss:string[])=>kits.filter(k=>ss.includes(k.season)).length
+ const decadeKits=(ss:string[])=>{const keys=new Set(ss.map(kitSeasonKey));return kits.filter(k=>keys.has(kitSeasonKey(k.season))).length+visiblePhotos.filter(p=>keys.has(kitSeasonKey(p.season!))).length}
  return <ClubSurface theme={theme} clubId={id} locale={locale}><main id="main" className="wkk wkk-kits kit-archive">
   {index&&<a className="mag-fine" href={`/clubs/${id}/kit-archive/index.json`} download>{copy.kitArchiveIndexDownload}</a>}
   <KitOwnProvider slugs={ownSlugs}><div className="wkk-kits-layout">

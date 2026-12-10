@@ -5,9 +5,8 @@ import albumClubs from '@/content/generated/album-clubs.json'
 import {pressMark, stickerCode, type Pressed as Press} from '@/lib/album/view'
 import type {ClubData} from '@/lib/clubs/contract'
 import {crestFor} from '@/lib/clubs/crest'
-import {kitViews} from '@/lib/clubs/gate-content'
+import {clubKitIndex} from '@/lib/clubs/kit-index'
 import {kitTypeKey} from '@/lib/clubs/kit-model'
-import {kitArt} from '@/lib/clubs/kit-sources'
 import {clubBank} from '@/lib/clubs/trivia-deck'
 import {normKey} from '@/lib/clubs/trivia-bank'
 import {terraceQuestion} from '@/lib/trivia/editorial'
@@ -32,12 +31,11 @@ export const lifeWing = (id: string): StickerWing => ({id, name: CLUBS[id]?.name
 export function lifeThings(club: ClubData): HoodThings {
   const id = club.identity.id
   const byYear = new Map<number, KitThing>()
-  for (const k of kitViews(club)) {
+  for (const {kit: k, id: kitId, svg: src} of clubKitIndex(club).records) {
     if (kitTypeKey(k.type) !== 'home') continue
     const year = Number(/^(\d{4})/.exec(k.season)?.[1])
-    const src = kitArt(id, k.id, k.season, k.type, k.also)?.svg
     if (!Number.isFinite(year) || !src || byYear.has(year)) continue
-    byYear.set(year, {year, season: k.season, src})
+    byYear.set(year, {id: kitId, year, season: k.season, src})
   }
   const wing = lifeWing(id)
   const cards: CardThing[] = (WINGS[id] ?? []).flatMap(r => {
