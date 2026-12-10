@@ -1962,6 +1962,430 @@
    "publisher": "OpenFootball",
    "checkedAt": "2026-11-22",
    "access": "available"
+  },
+  {
+   "id": "daily-src-e84866d7b5c6835e97d08018",
+   "url": "https://webws.365scores.com/web/game/?gameId=4755318",
+   "title": "365Scores: Schalke 04 0-1 Borussia Dortmund, 2026-12-06",
+   "publisher": "365Scores",
+   "checkedAt": "2026-12-10",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-9e12bb9a73832bf576271dc7",
+   "url": "https://prod-cdn-public-api.livescore.com/v1/api/app/lineups/soccer/1812785",
+   "title": "LiveScore: Schalke 04 0-1 Borussia Dortmund, 2026-12-06 (line-ups)",
+   "publisher": "LiveScore",
+   "checkedAt": "2026-12-10",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-28db1e5047e9eb3b45edf4ca",
+   "url": "https://webws.365scores.com/web/game/?gameId=4888753",
+   "title": "365Scores: Eintracht Frankfurt 5-2 Borussia Dortmund, 2026-12-02",
+   "publisher": "365Scores",
+   "checkedAt": "2026-12-10",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-f7621862d4fc475c43cc3953",
+   "url": "https://prod-cdn-public-api.livescore.com/v1/api/app/lineups/soccer/1914545",
+   "title": "LiveScore: Eintracht Frankfurt 5-2 Borussia Dortmund, 2026-12-02 (line-ups)",
+   "publisher": "LiveScore",
+   "checkedAt": "2026-12-10",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-8f51ff95cba36058a0202b13",
+   "url": "https://webws.365scores.com/web/game/?gameId=4755335",
+   "title": "365Scores: Borussia Dortmund 1-2 Bayer Leverkusen, 2026-11-29",
+   "publisher": "365Scores",
+   "checkedAt": "2026-12-10",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-0c59090644b4b01ffaa61f96",
+   "url": "https://prod-cdn-public-api.livescore.com/v1/api/app/lineups/soccer/1812757",
+   "title": "LiveScore: Borussia Dortmund 1-2 Bayer Leverkusen, 2026-11-29 (line-ups)",
+   "publisher": "LiveScore",
+   "checkedAt": "2026-12-10",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-32aa7d555d0d63160aa27d46",
+   "url": "https://www.uefa.com/uefachampionsleague/match/2049654--",
+   "title": "UEFA: B. Dortmund 2-1 Inter, 2026-12-09",
+   "publisher": "UEFA",
+   "checkedAt": "2026-12-10",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-6539be2f1a1c2bd010337f3c",
+   "url": "https://www.uefa.com/uefachampionsleague/match/2049627--",
+   "title": "UEFA: Arsenal 1-1 B. Dortmund, 2026-11-24",
+   "publisher": "UEFA",
+   "checkedAt": "2026-12-10",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-a5dc799ce9f548be59e4fcd9",
+   "url": "https://www.uefa.com/uefachampionsleague/match/73621--",
+   "title": "UEFA: Sochaux 4-0 B. Dortmund, 2003-11-27",
+   "publisher": "UEFA",
+   "checkedAt": "2026-12-10",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-7534b13e926c0086525649d3",
+   "url": "https://www.uefa.com/uefachampionsleague/match/73620--",
+   "title": "UEFA: B. Dortmund 2-2 Sochaux, 2003-11-06",
+   "publisher": "UEFA",
+   "checkedAt": "2026-12-10",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-f8e3d011c75ebab462cf8181",
+   "url": "https://www.uefa.com/uefachampionsleague/match/73480--",
+   "title": "UEFA: B. Dortmund 1-0 Austria Wien, 2003-10-15",
+   "publisher": "UEFA",
+   "checkedAt": "2026-12-10",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-1d9518cd0b2e5a30fd71c7aa",
+   "url": "https://www.uefa.com/uefachampionsleague/match/73479--",
+   "title": "UEFA: Austria Wien 1-2 B. Dortmund, 2003-09-24",
+   "publisher": "UEFA",
+   "checkedAt": "2026-12-10",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-5e01dca34b1c94f4bda2011e",
+   "url": "https://www.uefa.com/uefachampionsleague/match/73035--",
+   "title": "UEFA: B. Dortmund 2-1 Club Brugge, 2003-08-27",
+   "publisher": "UEFA",
+   "checkedAt": "2026-12-10",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-fef5d7fdced92d9ac0ace5a8",
+   "url": "https://www.uefa.com/uefachampionsleague/match/73034--",
+   "title": "UEFA: Club Brugge 2-1 B. Dortmund, 2003-08-13",
+   "publisher": "UEFA",
+   "checkedAt": "2026-12-10",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-9552a8807a1f448502b704bc",
+   "url": "https://www.uefa.com/uefachampionsleague/match/70461--",
+   "title": "UEFA: Milan 0-1 B. Dortmund, 2003-03-18",
+   "publisher": "UEFA",
+   "checkedAt": "2026-12-10",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-6afec36893f6c6cfe8173b3f",
+   "url": "https://www.uefa.com/uefachampionsleague/match/70460--",
+   "title": "UEFA: B. Dortmund 3-0 Lokomotiv Moskva, 2003-03-12",
+   "publisher": "UEFA",
+   "checkedAt": "2026-12-10",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-41ed983d08d555ded05c7d78",
+   "url": "https://www.uefa.com/uefachampionsleague/match/70457--",
+   "title": "UEFA: B. Dortmund 1-1 Real Madrid, 2003-02-25",
+   "publisher": "UEFA",
+   "checkedAt": "2026-12-10",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-0c6371b8a2a3311caffb7ffb",
+   "url": "https://www.uefa.com/uefachampionsleague/match/70455--",
+   "title": "UEFA: Real Madrid 2-1 B. Dortmund, 2003-02-19",
+   "publisher": "UEFA",
+   "checkedAt": "2026-12-10",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-cf1f5f8ad17ce244ee0d18da",
+   "url": "https://www.uefa.com/uefachampionsleague/match/70453--",
+   "title": "UEFA: B. Dortmund 0-1 Milan, 2002-12-11",
+   "publisher": "UEFA",
+   "checkedAt": "2026-12-10",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-753e681e0f4402961d713127",
+   "url": "https://www.uefa.com/uefachampionsleague/match/70452--",
+   "title": "UEFA: Lokomotiv Moskva 1-2 B. Dortmund, 2002-11-26",
+   "publisher": "UEFA",
+   "checkedAt": "2026-12-10",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-70056be93ea2187f82a7c605",
+   "url": "https://www.uefa.com/uefachampionsleague/match/70075--",
+   "title": "UEFA: Auxerre 1-0 B. Dortmund, 2002-11-12",
+   "publisher": "UEFA",
+   "checkedAt": "2026-12-10",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-29b81ea688c8173ef59291bc",
+   "url": "https://www.uefa.com/uefachampionsleague/match/70074--",
+   "title": "UEFA: B. Dortmund 2-1 Arsenal, 2002-10-30",
+   "publisher": "UEFA",
+   "checkedAt": "2026-12-10",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-3f87f1664221b39b3a9c88ea",
+   "url": "https://www.uefa.com/uefachampionsleague/match/70071--",
+   "title": "UEFA: B. Dortmund 1-1 PSV, 2002-10-22",
+   "publisher": "UEFA",
+   "checkedAt": "2026-12-10",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-3ffc33bd83871ebe6f053dd2",
+   "url": "https://www.uefa.com/uefachampionsleague/match/70069--",
+   "title": "UEFA: PSV 1-3 B. Dortmund, 2002-10-02",
+   "publisher": "UEFA",
+   "checkedAt": "2026-12-10",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-5c7a38632856d0de9c3bcec0",
+   "url": "https://www.uefa.com/uefachampionsleague/match/70067--",
+   "title": "UEFA: B. Dortmund 2-1 Auxerre, 2002-09-25",
+   "publisher": "UEFA",
+   "checkedAt": "2026-12-10",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-dbd77f09d72a9dd09ce01adc",
+   "url": "https://www.uefa.com/uefachampionsleague/match/70066--",
+   "title": "UEFA: Arsenal 2-0 B. Dortmund, 2002-09-17",
+   "publisher": "UEFA",
+   "checkedAt": "2026-12-10",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-20cd6e58d989e194ae99e270",
+   "url": "https://www.uefa.com/uefachampionsleague/match/69455--",
+   "title": "UEFA: Feyenoord 3-2 B. Dortmund, 2002-05-08",
+   "publisher": "UEFA",
+   "checkedAt": "2026-12-10",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-0711a21e23a3fdd5f0d5b245",
+   "url": "https://www.uefa.com/uefachampionsleague/match/69254--",
+   "title": "UEFA: Milan 3-1 B. Dortmund, 2002-04-11",
+   "publisher": "UEFA",
+   "checkedAt": "2026-12-10",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-eed56f33bf769df7364ce030",
+   "url": "https://www.uefa.com/uefachampionsleague/match/69253--",
+   "title": "UEFA: B. Dortmund 4-0 Milan, 2002-04-04",
+   "publisher": "UEFA",
+   "checkedAt": "2026-12-10",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-285bd0b0fde296e590bf99f8",
+   "url": "https://www.uefa.com/uefachampionsleague/match/69155--",
+   "title": "UEFA: B. Dortmund 4-0 Liberec, 2002-03-21",
+   "publisher": "UEFA",
+   "checkedAt": "2026-12-10",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-6639a6cd5bdce6acac76ce56",
+   "url": "https://www.uefa.com/uefachampionsleague/match/69154--",
+   "title": "UEFA: Liberec 0-0 B. Dortmund, 2002-03-14",
+   "publisher": "UEFA",
+   "checkedAt": "2026-12-10",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-9362c2360234baee45c69b20",
+   "url": "https://www.uefa.com/uefachampionsleague/match/68817--",
+   "title": "UEFA: B. Dortmund 0-0 Lille, 2002-02-28",
+   "publisher": "UEFA",
+   "checkedAt": "2026-12-10",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-76d26f609691d976a31c74c7",
+   "url": "https://www.uefa.com/uefachampionsleague/match/68816--",
+   "title": "UEFA: Lille 1-1 B. Dortmund, 2002-02-21",
+   "publisher": "UEFA",
+   "checkedAt": "2026-12-10",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-56a33d31c496267ac0ae318a",
+   "url": "https://www.uefa.com/uefachampionsleague/match/68689--",
+   "title": "UEFA: B. Dortmund 1-0 Copenhagen, 2001-12-04",
+   "publisher": "UEFA",
+   "checkedAt": "2026-12-10",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-e7230fa3c7a3e2a0563affcb",
+   "url": "https://www.uefa.com/uefachampionsleague/match/68688--",
+   "title": "UEFA: Copenhagen 0-1 B. Dortmund, 2001-11-22",
+   "publisher": "UEFA",
+   "checkedAt": "2026-12-10",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-a6af57542ca136f3f442c79a",
+   "url": "https://www.uefa.com/uefachampionsleague/match/68173--",
+   "title": "UEFA: Liverpool 2-0 B. Dortmund, 2001-10-30",
+   "publisher": "UEFA",
+   "checkedAt": "2026-12-10",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-b7c6ba873453fc1fbce15e25",
+   "url": "https://www.uefa.com/uefachampionsleague/match/68172--",
+   "title": "UEFA: B. Dortmund 1-0 Dynamo Kyiv, 2001-10-24",
+   "publisher": "UEFA",
+   "checkedAt": "2026-12-10",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-4c4809d2efdd06fddbc450de",
+   "url": "https://www.uefa.com/uefachampionsleague/match/68169--",
+   "title": "UEFA: B. Dortmund 2-1 Boavista, 2001-10-16",
+   "publisher": "UEFA",
+   "checkedAt": "2026-12-10",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-763728367b3ccb8dd036fb52",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1390113301",
+   "title": "Michy Batshuayi",
+   "publisher": "English Wikipedia",
+   "checkedAt": "2026-12-10",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-17652c85736607cc251e15c7",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1381397899",
+   "title": "Karsten Baumann",
+   "publisher": "English Wikipedia",
+   "checkedAt": "2026-12-10",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-3132ad1f51343e5aa2dd720a",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1390300244",
+   "title": "Wolfgang de Beer",
+   "publisher": "English Wikipedia",
+   "checkedAt": "2026-12-10",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-6dff0f456225962c3463a30f",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1390699860",
+   "title": "Maximilian Beier",
+   "publisher": "English Wikipedia",
+   "checkedAt": "2026-12-10",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-b73bf4a36ad6f3d71fcfada3",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1389675268",
+   "title": "Jobe Bellingham",
+   "publisher": "English Wikipedia",
+   "checkedAt": "2026-12-10",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-9b51398f866fb4750211e39a",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1390654874",
+   "title": "Jude Bellingham",
+   "publisher": "English Wikipedia",
+   "checkedAt": "2026-12-10",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-f9b651fa9364c8744c07242f",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1384824439",
+   "title": "Sven Bender",
+   "publisher": "English Wikipedia",
+   "checkedAt": "2026-12-10",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-67d12b7d54826cfefb7aa84c",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1386987453",
+   "title": "Elias Benkara",
+   "publisher": "English Wikipedia",
+   "checkedAt": "2026-12-10",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-a398ca75b0b01b48be61e3c1",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1389677272",
+   "title": "Ramy Bensebaini",
+   "publisher": "English Wikipedia",
+   "checkedAt": "2026-12-10",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-480375200fd345c94322f74e",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1381388194",
+   "title": "André Bergdølmo",
+   "publisher": "English Wikipedia",
+   "checkedAt": "2026-12-10",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-9cbe740e77c1808b2459c43e",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1385073918",
+   "title": "Patrik Berger",
+   "publisher": "English Wikipedia",
+   "checkedAt": "2026-12-10",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-4e79b84226b2aa78ddd0d129",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1390634394",
+   "title": "2026–27 Borussia Dortmund season",
+   "publisher": "English Wikipedia",
+   "checkedAt": "2026-12-10",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-df09f664b322ac668b85b098",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1388307732",
+   "title": "2015–16 Borussia Dortmund season",
+   "publisher": "English Wikipedia",
+   "checkedAt": "2026-12-10",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-c35fb4b210703dd2c493a75a",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1388301338",
+   "title": "2014–15 Borussia Dortmund season",
+   "publisher": "English Wikipedia",
+   "checkedAt": "2026-12-10",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-c8bb325eebada52dd0b26885",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1388294784",
+   "title": "2013–14 Borussia Dortmund season",
+   "publisher": "English Wikipedia",
+   "checkedAt": "2026-12-10",
+   "access": "available"
   }
  ],
  "archive": [
@@ -14976,6 +15400,744 @@
    "conflictFree": true,
    "researchedAt": "2026-11-22",
    "approvedAt": "2026-11-22",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-adf2a6ad00b6584142dd2c47-moment",
+   "value": {
+    "name": "Schalke 04 0–1 Borussia Dortmund",
+    "on": "2026-12-06",
+    "precision": "day",
+    "hint": "Bundesliga",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-e84866d7b5c6835e97d08018",
+    "daily-src-9e12bb9a73832bf576271dc7"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-412c2d757dfafb015b4c59a6-moment",
+   "value": {
+    "name": "Eintracht Frankfurt 5–2 Borussia Dortmund",
+    "on": "2026-12-02",
+    "precision": "day",
+    "hint": "DFB-Pokal - Round of 16",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-28db1e5047e9eb3b45edf4ca",
+    "daily-src-f7621862d4fc475c43cc3953"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-3f74542c44a7389e4204520e-moment",
+   "value": {
+    "name": "Borussia Dortmund 1–2 Bayer Leverkusen",
+    "on": "2026-11-29",
+    "precision": "day",
+    "hint": "Bundesliga",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-8f51ff95cba36058a0202b13",
+    "daily-src-0c59090644b4b01ffaa61f96"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-e1af0860adbf00cca15619aa-moment",
+   "value": {
+    "name": "B. Dortmund 2–1 Inter",
+    "on": "2026-12-09",
+    "precision": "day",
+    "hint": "UEFA Champions League",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-32aa7d555d0d63160aa27d46"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-a3722e46729c3941b21734f9-moment",
+   "value": {
+    "name": "Arsenal 1–1 B. Dortmund",
+    "on": "2026-11-24",
+    "precision": "day",
+    "hint": "UEFA Champions League",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-6539be2f1a1c2bd010337f3c"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-6c0e95ad23cf9c191207b841-moment",
+   "value": {
+    "name": "Sochaux 4–0 B. Dortmund",
+    "on": "2003-11-27",
+    "precision": "day",
+    "hint": "UEFA Europa League",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-a5dc799ce9f548be59e4fcd9"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-01721aba246c92dc54f33d14-moment",
+   "value": {
+    "name": "B. Dortmund 2–2 Sochaux",
+    "on": "2003-11-06",
+    "precision": "day",
+    "hint": "UEFA Europa League",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-7534b13e926c0086525649d3"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-72a4a40295de6648fa8894f0-moment",
+   "value": {
+    "name": "B. Dortmund 1–0 Austria Wien",
+    "on": "2003-10-15",
+    "precision": "day",
+    "hint": "UEFA Europa League",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f8e3d011c75ebab462cf8181"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-97c4018e61f8eb3bb3eb68c3-moment",
+   "value": {
+    "name": "Austria Wien 1–2 B. Dortmund",
+    "on": "2003-09-24",
+    "precision": "day",
+    "hint": "UEFA Europa League",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-1d9518cd0b2e5a30fd71c7aa"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-6d91672a6f0e6284e178a5a1-moment",
+   "value": {
+    "name": "B. Dortmund 2–1 Club Brugge",
+    "on": "2003-08-27",
+    "precision": "day",
+    "hint": "UEFA Champions League",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-5e01dca34b1c94f4bda2011e"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-213a86e38f59dd3153f04299-moment",
+   "value": {
+    "name": "Club Brugge 2–1 B. Dortmund",
+    "on": "2003-08-13",
+    "precision": "day",
+    "hint": "UEFA Champions League",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-fef5d7fdced92d9ac0ace5a8"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-9b4be97d99b8f93bf34b9d05-moment",
+   "value": {
+    "name": "Milan 0–1 B. Dortmund",
+    "on": "2003-03-18",
+    "precision": "day",
+    "hint": "UEFA Champions League",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-9552a8807a1f448502b704bc"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-afd7639afb4a1b8a4ad3011d-moment",
+   "value": {
+    "name": "B. Dortmund 3–0 Lokomotiv Moskva",
+    "on": "2003-03-12",
+    "precision": "day",
+    "hint": "UEFA Champions League",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-6afec36893f6c6cfe8173b3f"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-027773226973f3c6796b4880-moment",
+   "value": {
+    "name": "B. Dortmund 1–1 Real Madrid",
+    "on": "2003-02-25",
+    "precision": "day",
+    "hint": "UEFA Champions League",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-41ed983d08d555ded05c7d78"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-9f88645ebab99f906ca0fe44-moment",
+   "value": {
+    "name": "Real Madrid 2–1 B. Dortmund",
+    "on": "2003-02-19",
+    "precision": "day",
+    "hint": "UEFA Champions League",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-0c6371b8a2a3311caffb7ffb"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-b17403a00c249c60c9032a4a-moment",
+   "value": {
+    "name": "B. Dortmund 0–1 Milan",
+    "on": "2002-12-11",
+    "precision": "day",
+    "hint": "UEFA Champions League",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-cf1f5f8ad17ce244ee0d18da"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-c0b3cd7a484983701f89aec5-moment",
+   "value": {
+    "name": "Lokomotiv Moskva 1–2 B. Dortmund",
+    "on": "2002-11-26",
+    "precision": "day",
+    "hint": "UEFA Champions League",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-753e681e0f4402961d713127"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-689ec09961518463ef24ea7a-moment",
+   "value": {
+    "name": "Auxerre 1–0 B. Dortmund",
+    "on": "2002-11-12",
+    "precision": "day",
+    "hint": "UEFA Champions League",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-70056be93ea2187f82a7c605"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-7cea32cd125cf5d1b111888c-moment",
+   "value": {
+    "name": "B. Dortmund 2–1 Arsenal",
+    "on": "2002-10-30",
+    "precision": "day",
+    "hint": "UEFA Champions League",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-29b81ea688c8173ef59291bc"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-ebbe3c5ccf8bac52d1099e1c-moment",
+   "value": {
+    "name": "B. Dortmund 1–1 PSV",
+    "on": "2002-10-22",
+    "precision": "day",
+    "hint": "UEFA Champions League",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-3f87f1664221b39b3a9c88ea"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-477cf7d504f680288f8d20a0-moment",
+   "value": {
+    "name": "PSV 1–3 B. Dortmund",
+    "on": "2002-10-02",
+    "precision": "day",
+    "hint": "UEFA Champions League",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-3ffc33bd83871ebe6f053dd2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-eb27071ca94aca97e2adadd9-moment",
+   "value": {
+    "name": "B. Dortmund 2–1 Auxerre",
+    "on": "2002-09-25",
+    "precision": "day",
+    "hint": "UEFA Champions League",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-5c7a38632856d0de9c3bcec0"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-152a2b78d702d8be1a0d2516-moment",
+   "value": {
+    "name": "Arsenal 2–0 B. Dortmund",
+    "on": "2002-09-17",
+    "precision": "day",
+    "hint": "UEFA Champions League",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-dbd77f09d72a9dd09ce01adc"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-6f7e805af65cc3ae0f52b742-moment",
+   "value": {
+    "name": "Feyenoord 3–2 B. Dortmund",
+    "on": "2002-05-08",
+    "precision": "day",
+    "hint": "UEFA Europa League",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-20cd6e58d989e194ae99e270"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-117dfdd30e5ae2ab025943f7-moment",
+   "value": {
+    "name": "Milan 3–1 B. Dortmund",
+    "on": "2002-04-11",
+    "precision": "day",
+    "hint": "UEFA Europa League",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-0711a21e23a3fdd5f0d5b245"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-f04ba14c740ec815869d2c43-moment",
+   "value": {
+    "name": "B. Dortmund 4–0 Milan",
+    "on": "2002-04-04",
+    "precision": "day",
+    "hint": "UEFA Europa League",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-eed56f33bf769df7364ce030"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-a0a884010899588f01cc7e76-moment",
+   "value": {
+    "name": "B. Dortmund 4–0 Liberec",
+    "on": "2002-03-21",
+    "precision": "day",
+    "hint": "UEFA Europa League",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-285bd0b0fde296e590bf99f8"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-958b01b6661ee6387b8f5090-moment",
+   "value": {
+    "name": "Liberec 0–0 B. Dortmund",
+    "on": "2002-03-14",
+    "precision": "day",
+    "hint": "UEFA Europa League",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-6639a6cd5bdce6acac76ce56"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-614b0b3f400cd12f8fcf5704-moment",
+   "value": {
+    "name": "B. Dortmund 0–0 Lille",
+    "on": "2002-02-28",
+    "precision": "day",
+    "hint": "UEFA Europa League",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-9362c2360234baee45c69b20"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-b1acd23cec5e58b00d142e0e-moment",
+   "value": {
+    "name": "Lille 1–1 B. Dortmund",
+    "on": "2002-02-21",
+    "precision": "day",
+    "hint": "UEFA Europa League",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-76d26f609691d976a31c74c7"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-82ca6cb327e6ab6fc6f38654-moment",
+   "value": {
+    "name": "B. Dortmund 1–0 Copenhagen",
+    "on": "2001-12-04",
+    "precision": "day",
+    "hint": "UEFA Europa League",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-56a33d31c496267ac0ae318a"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-f2b4a8e61d09ced5b683e478-moment",
+   "value": {
+    "name": "Copenhagen 0–1 B. Dortmund",
+    "on": "2001-11-22",
+    "precision": "day",
+    "hint": "UEFA Europa League",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-e7230fa3c7a3e2a0563affcb"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-f124950e0f21e2f367b8ddae-moment",
+   "value": {
+    "name": "Liverpool 2–0 B. Dortmund",
+    "on": "2001-10-30",
+    "precision": "day",
+    "hint": "UEFA Champions League",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-a6af57542ca136f3f442c79a"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-52a7e245ca3ace69d1e1319f-moment",
+   "value": {
+    "name": "B. Dortmund 1–0 Dynamo Kyiv",
+    "on": "2001-10-24",
+    "precision": "day",
+    "hint": "UEFA Champions League",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-b7c6ba873453fc1fbce15e25"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-6098fbfedfd9d3cf6942cdeb-moment",
+   "value": {
+    "name": "B. Dortmund 2–1 Boavista",
+    "on": "2001-10-16",
+    "precision": "day",
+    "hint": "UEFA Champions League",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-4c4809d2efdd06fddbc450de"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
    "approvedBy": "automated:daily-research-single-source"
   }
  ],
@@ -36229,6 +37391,1626 @@
    "researchedAt": "2026-11-22",
    "approvedAt": "2026-11-22",
    "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-adf2a6ad00b6584142dd2c47",
+   "value": {
+    "name": "Schalke 04 0–1 Borussia Dortmund",
+    "on": "2026-12-06",
+    "home": "Schalke 04",
+    "away": "Borussia Dortmund",
+    "score": "0-1",
+    "homeGoals": 0,
+    "awayGoals": 1,
+    "us": "away",
+    "competition": "Bundesliga",
+    "lineup": [
+     "Gregor Kobel",
+     "Nico Schlotterbeck",
+     "Filippo Mané",
+     "Joane Gadou",
+     "Ramy Bensebaini",
+     "Felix Nmecha",
+     "Joey Veerman",
+     "Jobe Bellingham",
+     "Maximilian Beier",
+     "Fábio Silva",
+     "Serhou Guirassy"
+    ],
+    "scorers": [
+     {
+      "name": "Serhou Guirassy",
+      "minute": null
+     }
+    ],
+    "sport": "football",
+    "sensitive": false,
+    "season": "2026/27"
+   },
+   "sources": [
+    "daily-src-e84866d7b5c6835e97d08018",
+    "daily-src-9e12bb9a73832bf576271dc7",
+    "daily-src-4e79b84226b2aa78ddd0d129"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-412c2d757dfafb015b4c59a6",
+   "value": {
+    "name": "Eintracht Frankfurt 5–2 Borussia Dortmund",
+    "on": "2026-12-02",
+    "home": "Eintracht Frankfurt",
+    "away": "Borussia Dortmund",
+    "score": "5-2",
+    "homeGoals": 5,
+    "awayGoals": 2,
+    "us": "away",
+    "competition": "DFB-Pokal - Round of 16",
+    "lineup": [
+     "Gregor Kobel",
+     "Ramy Bensebaini",
+     "Nico Schlotterbeck",
+     "Waldemar Anton",
+     "Joey Veerman",
+     "Daniel Svensson",
+     "Julian Ryerson",
+     "Felix Nmecha",
+     "Carney Chukwuemeka",
+     "Fábio Silva",
+     "Serhou Guirassy"
+    ],
+    "scorers": [
+     {
+      "name": "Fábio Silva",
+      "minute": null
+     },
+     {
+      "name": "Felix Nmecha",
+      "minute": null
+     }
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-28db1e5047e9eb3b45edf4ca",
+    "daily-src-f7621862d4fc475c43cc3953"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-3f74542c44a7389e4204520e",
+   "value": {
+    "name": "Borussia Dortmund 1–2 Bayer Leverkusen",
+    "on": "2026-11-29",
+    "home": "Borussia Dortmund",
+    "away": "Bayer Leverkusen",
+    "score": "1-2",
+    "homeGoals": 1,
+    "awayGoals": 2,
+    "us": "home",
+    "competition": "Bundesliga",
+    "lineup": [
+     "Gregor Kobel",
+     "Nico Schlotterbeck",
+     "Waldemar Anton",
+     "Joane Gadou",
+     "Joey Veerman",
+     "Maximilian Beier",
+     "Daniel Svensson",
+     "Felix Nmecha",
+     "Jobe Bellingham",
+     "Serhou Guirassy",
+     "Konstantinos Karetsas"
+    ],
+    "scorers": [
+     {
+      "name": "Felix Nmecha",
+      "minute": null
+     }
+    ],
+    "sport": "football",
+    "sensitive": false,
+    "season": "2026/27"
+   },
+   "sources": [
+    "daily-src-8f51ff95cba36058a0202b13",
+    "daily-src-0c59090644b4b01ffaa61f96",
+    "daily-src-4e79b84226b2aa78ddd0d129"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-e1af0860adbf00cca15619aa",
+   "value": {
+    "name": "B. Dortmund 2–1 Inter",
+    "on": "2026-12-09",
+    "home": "B. Dortmund",
+    "away": "Inter",
+    "score": "2-1",
+    "homeGoals": 2,
+    "awayGoals": 1,
+    "us": "home",
+    "competition": "UEFA Champions League",
+    "lineup": [
+     "Gregor Kobel",
+     "Nico Schlotterbeck",
+     "Ramy Bensebaini",
+     "Felix Nmecha",
+     "Serhou Guirassy",
+     "Carney Chukwuemeka",
+     "Ethan Nwaneri",
+     "Joane Gadou",
+     "Joey Veerman",
+     "Julian Ryerson",
+     "Filippo Mane"
+    ],
+    "scorers": [
+     {
+      "name": "Serhou Guirassy",
+      "minute": 63
+     },
+     {
+      "name": "Maximilian Beier",
+      "minute": 90
+     }
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-32aa7d555d0d63160aa27d46"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-a3722e46729c3941b21734f9",
+   "value": {
+    "name": "Arsenal 1–1 B. Dortmund",
+    "on": "2026-11-24",
+    "home": "Arsenal",
+    "away": "B. Dortmund",
+    "score": "1-1",
+    "homeGoals": 1,
+    "awayGoals": 1,
+    "us": "away",
+    "competition": "UEFA Champions League",
+    "lineup": [
+     "Gregor Kobel",
+     "Waldemar Anton",
+     "Nico Schlotterbeck",
+     "Jobe Bellingham",
+     "Felix Nmecha",
+     "Maximilian Beier",
+     "Fábio Silva",
+     "Joane Gadou",
+     "Daniel Svensson",
+     "Joey Veerman",
+     "Julian Ryerson"
+    ],
+    "scorers": [
+     {
+      "name": "Maximilian Beier",
+      "minute": 55
+     }
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-6539be2f1a1c2bd010337f3c"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-6c0e95ad23cf9c191207b841",
+   "value": {
+    "name": "Sochaux 4–0 B. Dortmund",
+    "on": "2003-11-27",
+    "home": "Sochaux",
+    "away": "B. Dortmund",
+    "score": "4-0",
+    "homeGoals": 4,
+    "awayGoals": 0,
+    "us": "away",
+    "competition": "UEFA Europa League",
+    "lineup": [
+     "Roman Weidenfeller",
+     "Stefan Reuter",
+     "Christian Wörns",
+     "Juan Ramón Fernández",
+     "Flavio Conceição",
+     "Sebastian Kehl",
+     "Jan Koller",
+     "Tomáš Rosický",
+     "Ewerthon",
+     "Niclas Jensen",
+     "Salvatore Gambino"
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-a5dc799ce9f548be59e4fcd9"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-01721aba246c92dc54f33d14",
+   "value": {
+    "name": "B. Dortmund 2–2 Sochaux",
+    "on": "2003-11-06",
+    "home": "B. Dortmund",
+    "away": "Sochaux",
+    "score": "2-2",
+    "homeGoals": 2,
+    "awayGoals": 2,
+    "us": "home",
+    "competition": "UEFA Europa League",
+    "lineup": [
+     "Roman Weidenfeller",
+     "Juan Ramón Fernández",
+     "Christian Wörns",
+     "Sebastian Kehl",
+     "Stefan Reuter",
+     "Jan Koller",
+     "Ewerthon",
+     "Niclas Jensen",
+     "Lars Ricken",
+     "André Bergdølmo",
+     "Salvatore Gambino"
+    ],
+    "scorers": [
+     {
+      "name": "Saher Senesie",
+      "minute": 68
+     },
+     {
+      "name": "Ewerthon",
+      "minute": 76
+     }
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-7534b13e926c0086525649d3"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-72a4a40295de6648fa8894f0",
+   "value": {
+    "name": "B. Dortmund 1–0 Austria Wien",
+    "on": "2003-10-15",
+    "home": "B. Dortmund",
+    "away": "Austria Wien",
+    "score": "1-0",
+    "homeGoals": 1,
+    "awayGoals": 0,
+    "us": "home",
+    "competition": "UEFA Europa League",
+    "lineup": [
+     "Roman Weidenfeller",
+     "Juan Ramón Fernández",
+     "Christian Wörns",
+     "Sebastian Kehl",
+     "Stefan Reuter",
+     "Jan Koller",
+     "Ewerthon",
+     "Niclas Jensen",
+     "Dedê",
+     "Lars Ricken",
+     "André Bergdølmo"
+    ],
+    "scorers": [
+     {
+      "name": "Lars Ricken",
+      "minute": 16
+     }
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f8e3d011c75ebab462cf8181"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-97c4018e61f8eb3bb3eb68c3",
+   "value": {
+    "name": "Austria Wien 1–2 B. Dortmund",
+    "on": "2003-09-24",
+    "home": "Austria Wien",
+    "away": "B. Dortmund",
+    "score": "1-2",
+    "homeGoals": 1,
+    "awayGoals": 2,
+    "us": "away",
+    "competition": "UEFA Europa League",
+    "lineup": [
+     "Roman Weidenfeller",
+     "Christian Wörns",
+     "Ahmed Madouni",
+     "Stefan Reuter",
+     "André Bergdølmo",
+     "Ewerthon",
+     "Sebastian Kehl",
+     "Niclas Jensen",
+     "Dedê",
+     "Lars Ricken",
+     "Otto Addo"
+    ],
+    "scorers": [
+     {
+      "name": "Otto Addo",
+      "minute": 38
+     },
+     {
+      "name": "Lars Ricken",
+      "minute": 67
+     }
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-1d9518cd0b2e5a30fd71c7aa"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-6d91672a6f0e6284e178a5a1",
+   "value": {
+    "name": "B. Dortmund 2–1 Club Brugge",
+    "on": "2003-08-27",
+    "home": "B. Dortmund",
+    "away": "Club Brugge",
+    "score": "2-1",
+    "homeGoals": 2,
+    "awayGoals": 1,
+    "us": "home",
+    "competition": "UEFA Champions League",
+    "lineup": [
+     "Roman Weidenfeller",
+     "Christian Wörns",
+     "Sebastian Kehl",
+     "Stefan Reuter",
+     "Jan Koller",
+     "Tomáš Rosický",
+     "Dedê",
+     "Otto Addo",
+     "Marcio Amoroso",
+     "Ahmed Madouni",
+     "André Bergdølmo"
+    ],
+    "scorers": [
+     {
+      "name": "Marcio Amoroso",
+      "minute": 3
+     },
+     {
+      "name": "Ewerthon",
+      "minute": 86
+     }
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-5e01dca34b1c94f4bda2011e"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-213a86e38f59dd3153f04299",
+   "value": {
+    "name": "Club Brugge 2–1 B. Dortmund",
+    "on": "2003-08-13",
+    "home": "Club Brugge",
+    "away": "B. Dortmund",
+    "score": "2-1",
+    "homeGoals": 2,
+    "awayGoals": 1,
+    "us": "away",
+    "competition": "UEFA Champions League",
+    "lineup": [
+     "Roman Weidenfeller",
+     "Christian Wörns",
+     "Sebastian Kehl",
+     "Flavio Conceição",
+     "Stefan Reuter",
+     "Jan Koller",
+     "Tomáš Rosický",
+     "Dedê",
+     "Marcio Amoroso",
+     "Ahmed Madouni",
+     "André Bergdølmo"
+    ],
+    "scorers": [
+     {
+      "name": "Marcio Amoroso",
+      "minute": 53
+     }
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-fef5d7fdced92d9ac0ace5a8"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-9b4be97d99b8f93bf34b9d05",
+   "value": {
+    "name": "Milan 0–1 B. Dortmund",
+    "on": "2003-03-18",
+    "home": "Milan",
+    "away": "B. Dortmund",
+    "score": "0-1",
+    "homeGoals": 0,
+    "awayGoals": 1,
+    "us": "away",
+    "competition": "UEFA Champions League",
+    "lineup": [
+     "Jens Lehmann",
+     "Evanilson",
+     "Christian Wörns",
+     "Sebastian Kehl",
+     "Stefan Reuter",
+     "Torsten Frings",
+     "Jan Koller",
+     "Ewerthon",
+     "Dedê",
+     "Christoph Metzelder",
+     "Marcio Amoroso"
+    ],
+    "scorers": [
+     {
+      "name": "Jan Koller",
+      "minute": 80
+     }
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-9552a8807a1f448502b704bc"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-afd7639afb4a1b8a4ad3011d",
+   "value": {
+    "name": "B. Dortmund 3–0 Lokomotiv Moskva",
+    "on": "2003-03-12",
+    "home": "B. Dortmund",
+    "away": "Lokomotiv Moskva",
+    "score": "3-0",
+    "homeGoals": 3,
+    "awayGoals": 0,
+    "us": "home",
+    "competition": "UEFA Champions League",
+    "lineup": [
+     "Jens Lehmann",
+     "Evanilson",
+     "Christian Wörns",
+     "Sebastian Kehl",
+     "Stefan Reuter",
+     "Torsten Frings",
+     "Jan Koller",
+     "Ewerthon",
+     "Dedê",
+     "Christoph Metzelder",
+     "Marcio Amoroso"
+    ],
+    "scorers": [
+     {
+      "name": "Torsten Frings",
+      "minute": 39
+     },
+     {
+      "name": "Jan Koller",
+      "minute": 58
+     },
+     {
+      "name": "Marcio Amoroso",
+      "minute": 66
+     }
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-6afec36893f6c6cfe8173b3f"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-027773226973f3c6796b4880",
+   "value": {
+    "name": "B. Dortmund 1–1 Real Madrid",
+    "on": "2003-02-25",
+    "home": "B. Dortmund",
+    "away": "Real Madrid",
+    "score": "1-1",
+    "homeGoals": 1,
+    "awayGoals": 1,
+    "us": "home",
+    "competition": "UEFA Champions League",
+    "lineup": [
+     "Jens Lehmann",
+     "Evanilson",
+     "Christian Wörns",
+     "Sebastian Kehl",
+     "Stefan Reuter",
+     "Torsten Frings",
+     "Jan Koller",
+     "Ewerthon",
+     "Dedê",
+     "Christoph Metzelder",
+     "Ahmed Madouni"
+    ],
+    "scorers": [
+     {
+      "name": "Jan Koller",
+      "minute": 23
+     }
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-41ed983d08d555ded05c7d78"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-9f88645ebab99f906ca0fe44",
+   "value": {
+    "name": "Real Madrid 2–1 B. Dortmund",
+    "on": "2003-02-19",
+    "home": "Real Madrid",
+    "away": "B. Dortmund",
+    "score": "2-1",
+    "homeGoals": 2,
+    "awayGoals": 1,
+    "us": "away",
+    "competition": "UEFA Champions League",
+    "lineup": [
+     "Jens Lehmann",
+     "Evanilson",
+     "Christian Wörns",
+     "Stefan Reuter",
+     "Torsten Frings",
+     "Jan Koller",
+     "Tomáš Rosický",
+     "Ewerthon",
+     "Dedê",
+     "Christoph Metzelder",
+     "Marcio Amoroso"
+    ],
+    "scorers": [
+     {
+      "name": "Jan Koller",
+      "minute": 30
+     }
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-0c6371b8a2a3311caffb7ffb"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-b17403a00c249c60c9032a4a",
+   "value": {
+    "name": "B. Dortmund 0–1 Milan",
+    "on": "2002-12-11",
+    "home": "B. Dortmund",
+    "away": "Milan",
+    "score": "0-1",
+    "homeGoals": 0,
+    "awayGoals": 1,
+    "us": "home",
+    "competition": "UEFA Champions League",
+    "lineup": [
+     "Jens Lehmann",
+     "Christian Wörns",
+     "Sebastian Kehl",
+     "Jörg Heinrich",
+     "Torsten Frings",
+     "Jan Koller",
+     "Tomáš Rosický",
+     "Ewerthon",
+     "Dedê",
+     "Christoph Metzelder",
+     "Marcio Amoroso"
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-cf1f5f8ad17ce244ee0d18da"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-c0b3cd7a484983701f89aec5",
+   "value": {
+    "name": "Lokomotiv Moskva 1–2 B. Dortmund",
+    "on": "2002-11-26",
+    "home": "Lokomotiv Moskva",
+    "away": "B. Dortmund",
+    "score": "1-2",
+    "homeGoals": 1,
+    "awayGoals": 2,
+    "us": "away",
+    "competition": "UEFA Champions League",
+    "lineup": [
+     "Jens Lehmann",
+     "Christian Wörns",
+     "Sebastian Kehl",
+     "Jörg Heinrich",
+     "Stefan Reuter",
+     "Torsten Frings",
+     "Jan Koller",
+     "Tomáš Rosický",
+     "Ewerthon",
+     "Dedê",
+     "Christoph Metzelder"
+    ],
+    "scorers": [
+     {
+      "name": "Torsten Frings",
+      "minute": 33
+     },
+     {
+      "name": "Jan Koller",
+      "minute": 43
+     }
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-753e681e0f4402961d713127"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-689ec09961518463ef24ea7a",
+   "value": {
+    "name": "Auxerre 1–0 B. Dortmund",
+    "on": "2002-11-12",
+    "home": "Auxerre",
+    "away": "B. Dortmund",
+    "score": "1-0",
+    "homeGoals": 1,
+    "awayGoals": 0,
+    "us": "away",
+    "competition": "UEFA Champions League",
+    "lineup": [
+     "Jens Lehmann",
+     "Sebastian Kehl",
+     "Jörg Heinrich",
+     "Stefan Reuter",
+     "Torsten Frings",
+     "Jan Koller",
+     "Ewerthon",
+     "Dedê",
+     "Lars Ricken",
+     "Ahmed Madouni",
+     "Leandro"
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-70056be93ea2187f82a7c605"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-7cea32cd125cf5d1b111888c",
+   "value": {
+    "name": "B. Dortmund 2–1 Arsenal",
+    "on": "2002-10-30",
+    "home": "B. Dortmund",
+    "away": "Arsenal",
+    "score": "2-1",
+    "homeGoals": 2,
+    "awayGoals": 1,
+    "us": "home",
+    "competition": "UEFA Champions League",
+    "lineup": [
+     "Jens Lehmann",
+     "Evanilson",
+     "Christian Wörns",
+     "Sebastian Kehl",
+     "Torsten Frings",
+     "Jan Koller",
+     "Tomáš Rosický",
+     "Ewerthon",
+     "Dedê",
+     "Lars Ricken",
+     "Christoph Metzelder"
+    ],
+    "scorers": [
+     {
+      "name": "Tomáš Rosický",
+      "minute": 38
+     },
+     {
+      "name": "Tomáš Rosický",
+      "minute": 62
+     }
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-29b81ea688c8173ef59291bc"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-ebbe3c5ccf8bac52d1099e1c",
+   "value": {
+    "name": "B. Dortmund 1–1 PSV",
+    "on": "2002-10-22",
+    "home": "B. Dortmund",
+    "away": "PSV",
+    "score": "1-1",
+    "homeGoals": 1,
+    "awayGoals": 1,
+    "us": "home",
+    "competition": "UEFA Champions League",
+    "lineup": [
+     "Jens Lehmann",
+     "Evanilson",
+     "Christian Wörns",
+     "Sebastian Kehl",
+     "Stefan Reuter",
+     "Jan Koller",
+     "Tomáš Rosický",
+     "Ewerthon",
+     "Dedê",
+     "Lars Ricken",
+     "Ahmed Madouni"
+    ],
+    "scorers": [
+     {
+      "name": "Jan Koller",
+      "minute": 10
+     }
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-3f87f1664221b39b3a9c88ea"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-477cf7d504f680288f8d20a0",
+   "value": {
+    "name": "PSV 1–3 B. Dortmund",
+    "on": "2002-10-02",
+    "home": "PSV",
+    "away": "B. Dortmund",
+    "score": "1-3",
+    "homeGoals": 1,
+    "awayGoals": 3,
+    "us": "away",
+    "competition": "UEFA Champions League",
+    "lineup": [
+     "Jens Lehmann",
+     "Christian Wörns",
+     "Jörg Heinrich",
+     "Stefan Reuter",
+     "Torsten Frings",
+     "Jan Koller",
+     "Tomáš Rosický",
+     "Ewerthon",
+     "Dedê",
+     "Christoph Metzelder",
+     "Ahmed Madouni"
+    ],
+    "scorers": [
+     {
+      "name": "Jan Koller",
+      "minute": 21
+     },
+     {
+      "name": "Tomáš Rosický",
+      "minute": 69
+     },
+     {
+      "name": "Marcio Amoroso",
+      "minute": 90
+     }
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-3ffc33bd83871ebe6f053dd2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-eb27071ca94aca97e2adadd9",
+   "value": {
+    "name": "B. Dortmund 2–1 Auxerre",
+    "on": "2002-09-25",
+    "home": "B. Dortmund",
+    "away": "Auxerre",
+    "score": "2-1",
+    "homeGoals": 2,
+    "awayGoals": 1,
+    "us": "home",
+    "competition": "UEFA Champions League",
+    "lineup": [
+     "Jens Lehmann",
+     "Evanilson",
+     "Christian Wörns",
+     "Sebastian Kehl",
+     "Jörg Heinrich",
+     "Stefan Reuter",
+     "Torsten Frings",
+     "Jan Koller",
+     "Tomáš Rosický",
+     "Ewerthon",
+     "Christoph Metzelder"
+    ],
+    "scorers": [
+     {
+      "name": "Jan Koller",
+      "minute": 6
+     },
+     {
+      "name": "Marcio Amoroso",
+      "minute": 78
+     }
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-5c7a38632856d0de9c3bcec0"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-152a2b78d702d8be1a0d2516",
+   "value": {
+    "name": "Arsenal 2–0 B. Dortmund",
+    "on": "2002-09-17",
+    "home": "Arsenal",
+    "away": "B. Dortmund",
+    "score": "2-0",
+    "homeGoals": 2,
+    "awayGoals": 0,
+    "us": "away",
+    "competition": "UEFA Champions League",
+    "lineup": [
+     "Jens Lehmann",
+     "Evanilson",
+     "Juan Ramón Fernández",
+     "Sebastian Kehl",
+     "Jörg Heinrich",
+     "Torsten Frings",
+     "Jan Koller",
+     "Ewerthon",
+     "Dedê",
+     "Christoph Metzelder",
+     "Ahmed Madouni"
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-dbd77f09d72a9dd09ce01adc"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-6f7e805af65cc3ae0f52b742",
+   "value": {
+    "name": "Feyenoord 3–2 B. Dortmund",
+    "on": "2002-05-08",
+    "home": "Feyenoord",
+    "away": "B. Dortmund",
+    "score": "3-2",
+    "homeGoals": 3,
+    "awayGoals": 2,
+    "us": "away",
+    "competition": "UEFA Europa League",
+    "lineup": [
+     "Jens Lehmann",
+     "Christian Wörns",
+     "Evanilson",
+     "Jürgen Kohler",
+     "Stefan Reuter",
+     "Jan Koller",
+     "Tomáš Rosický",
+     "Ewerthon",
+     "Dedê",
+     "Lars Ricken",
+     "Marcio Amoroso"
+    ],
+    "scorers": [
+     {
+      "name": "Marcio Amoroso",
+      "minute": 47
+     },
+     {
+      "name": "Jan Koller",
+      "minute": 58
+     }
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-20cd6e58d989e194ae99e270"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-117dfdd30e5ae2ab025943f7",
+   "value": {
+    "name": "Milan 3–1 B. Dortmund",
+    "on": "2002-04-11",
+    "home": "Milan",
+    "away": "B. Dortmund",
+    "score": "3-1",
+    "homeGoals": 3,
+    "awayGoals": 1,
+    "us": "away",
+    "competition": "UEFA Europa League",
+    "lineup": [
+     "Jens Lehmann",
+     "Christian Wörns",
+     "Stefan Reuter",
+     "Jörg Heinrich",
+     "Christoph Metzelder",
+     "Dedê",
+     "Sunday Oliseh",
+     "Tomáš Rosický",
+     "Ewerthon",
+     "Jan Koller",
+     "Marcio Amoroso"
+    ],
+    "scorers": [
+     {
+      "name": "Lars Ricken",
+      "minute": 90
+     }
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-0711a21e23a3fdd5f0d5b245"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-f04ba14c740ec815869d2c43",
+   "value": {
+    "name": "B. Dortmund 4–0 Milan",
+    "on": "2002-04-04",
+    "home": "B. Dortmund",
+    "away": "Milan",
+    "score": "4-0",
+    "homeGoals": 4,
+    "awayGoals": 0,
+    "us": "home",
+    "competition": "UEFA Europa League",
+    "lineup": [
+     "Jens Lehmann",
+     "Christian Wörns",
+     "Jörg Heinrich",
+     "Stefan Reuter",
+     "Jan Koller",
+     "Tomáš Rosický",
+     "Ewerthon",
+     "Sunday Oliseh",
+     "Dedê",
+     "Christoph Metzelder",
+     "Marcio Amoroso"
+    ],
+    "scorers": [
+     {
+      "name": "Marcio Amoroso",
+      "minute": 7
+     },
+     {
+      "name": "Marcio Amoroso",
+      "minute": 33
+     },
+     {
+      "name": "Marcio Amoroso",
+      "minute": 39
+     },
+     {
+      "name": "Jörg Heinrich",
+      "minute": 63
+     }
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-eed56f33bf769df7364ce030"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-a0a884010899588f01cc7e76",
+   "value": {
+    "name": "B. Dortmund 4–0 Liberec",
+    "on": "2002-03-21",
+    "home": "B. Dortmund",
+    "away": "Liberec",
+    "score": "4-0",
+    "homeGoals": 4,
+    "awayGoals": 0,
+    "us": "home",
+    "competition": "UEFA Europa League",
+    "lineup": [
+     "Jens Lehmann",
+     "Christian Wörns",
+     "Evanilson",
+     "Jörg Heinrich",
+     "Stefan Reuter",
+     "Jan Koller",
+     "Tomáš Rosický",
+     "Dedê",
+     "Lars Ricken",
+     "Christoph Metzelder",
+     "Marcio Amoroso"
+    ],
+    "scorers": [
+     {
+      "name": "Marcio Amoroso",
+      "minute": 51
+     },
+     {
+      "name": "Jan Koller",
+      "minute": 57
+     },
+     {
+      "name": "Lars Ricken",
+      "minute": 70
+     },
+     {
+      "name": "Ewerthon",
+      "minute": 89
+     }
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-285bd0b0fde296e590bf99f8"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-958b01b6661ee6387b8f5090",
+   "value": {
+    "name": "Liberec 0–0 B. Dortmund",
+    "on": "2002-03-14",
+    "home": "Liberec",
+    "away": "B. Dortmund",
+    "score": "0-0",
+    "homeGoals": 0,
+    "awayGoals": 0,
+    "us": "away",
+    "competition": "UEFA Europa League",
+    "lineup": [
+     "Jens Lehmann",
+     "Christian Wörns",
+     "Evanilson",
+     "Miroslav Stevic",
+     "Jürgen Kohler",
+     "Jörg Heinrich",
+     "Jan Koller",
+     "Tomáš Rosický",
+     "Ewerthon",
+     "Sunday Oliseh",
+     "Marcio Amoroso"
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-6639a6cd5bdce6acac76ce56"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-614b0b3f400cd12f8fcf5704",
+   "value": {
+    "name": "B. Dortmund 0–0 Lille",
+    "on": "2002-02-28",
+    "home": "B. Dortmund",
+    "away": "Lille",
+    "score": "0-0",
+    "homeGoals": 0,
+    "awayGoals": 0,
+    "us": "home",
+    "competition": "UEFA Europa League",
+    "lineup": [
+     "Jens Lehmann",
+     "Christian Wörns",
+     "Evanilson",
+     "Stefan Reuter",
+     "Tomáš Rosický",
+     "Ewerthon",
+     "Sunday Oliseh",
+     "Dedê",
+     "Otto Addo",
+     "Christoph Metzelder",
+     "Marcio Amoroso"
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-9362c2360234baee45c69b20"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-b1acd23cec5e58b00d142e0e",
+   "value": {
+    "name": "Lille 1–1 B. Dortmund",
+    "on": "2002-02-21",
+    "home": "Lille",
+    "away": "B. Dortmund",
+    "score": "1-1",
+    "homeGoals": 1,
+    "awayGoals": 1,
+    "us": "away",
+    "competition": "UEFA Europa League",
+    "lineup": [
+     "Jens Lehmann",
+     "Christian Wörns",
+     "Evanilson",
+     "Jörg Heinrich",
+     "Stefan Reuter",
+     "Tomáš Rosický",
+     "Ewerthon",
+     "Dedê",
+     "Lars Ricken",
+     "Christoph Metzelder",
+     "Marcio Amoroso"
+    ],
+    "scorers": [
+     {
+      "name": "Ewerthon",
+      "minute": 67
+     }
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-76d26f609691d976a31c74c7"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-82ca6cb327e6ab6fc6f38654",
+   "value": {
+    "name": "B. Dortmund 1–0 Copenhagen",
+    "on": "2001-12-04",
+    "home": "B. Dortmund",
+    "away": "Copenhagen",
+    "score": "1-0",
+    "homeGoals": 1,
+    "awayGoals": 0,
+    "us": "home",
+    "competition": "UEFA Europa League",
+    "lineup": [
+     "Jens Lehmann",
+     "Evanilson",
+     "Christian Wörns",
+     "Jörg Heinrich",
+     "Dedê",
+     "Heiko Herrlich",
+     "Tomáš Rosický",
+     "Sunday Oliseh",
+     "Lars Ricken",
+     "Christoph Metzelder",
+     "Jan Sørensen"
+    ],
+    "scorers": [
+     {
+      "name": "Jan Sørensen",
+      "minute": 89
+     }
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-56a33d31c496267ac0ae318a"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-f2b4a8e61d09ced5b683e478",
+   "value": {
+    "name": "Copenhagen 0–1 B. Dortmund",
+    "on": "2001-11-22",
+    "home": "Copenhagen",
+    "away": "B. Dortmund",
+    "score": "0-1",
+    "homeGoals": 0,
+    "awayGoals": 1,
+    "us": "away",
+    "competition": "UEFA Europa League",
+    "lineup": [
+     "Jens Lehmann",
+     "Christian Wörns",
+     "Evanilson",
+     "Miroslav Stevic",
+     "Jürgen Kohler",
+     "Stefan Reuter",
+     "Jan Koller",
+     "Dedê",
+     "Lars Ricken",
+     "Marcio Amoroso",
+     "Jan Sørensen"
+    ],
+    "scorers": [
+     {
+      "name": "Heiko Herrlich",
+      "minute": 90
+     }
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-e7230fa3c7a3e2a0563affcb"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-f124950e0f21e2f367b8ddae",
+   "value": {
+    "name": "Liverpool 2–0 B. Dortmund",
+    "on": "2001-10-30",
+    "home": "Liverpool",
+    "away": "B. Dortmund",
+    "score": "2-0",
+    "homeGoals": 2,
+    "awayGoals": 0,
+    "us": "away",
+    "competition": "UEFA Champions League",
+    "lineup": [
+     "Jens Lehmann",
+     "Christian Wörns",
+     "Evanilson",
+     "Stefan Reuter",
+     "Jan Koller",
+     "Tomáš Rosický",
+     "Sunday Oliseh",
+     "Dedê",
+     "Lars Ricken",
+     "Christoph Metzelder",
+     "Jan Sørensen"
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-a6af57542ca136f3f442c79a"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-52a7e245ca3ace69d1e1319f",
+   "value": {
+    "name": "B. Dortmund 1–0 Dynamo Kyiv",
+    "on": "2001-10-24",
+    "home": "B. Dortmund",
+    "away": "Dynamo Kyiv",
+    "score": "1-0",
+    "homeGoals": 1,
+    "awayGoals": 0,
+    "us": "home",
+    "competition": "UEFA Champions League",
+    "lineup": [
+     "Jens Lehmann",
+     "Christian Wörns",
+     "Evanilson",
+     "Stefan Reuter",
+     "Jan Koller",
+     "Tomáš Rosický",
+     "Sunday Oliseh",
+     "Dedê",
+     "Lars Ricken",
+     "Christoph Metzelder",
+     "Jan Sørensen"
+    ],
+    "scorers": [
+     {
+      "name": "Tomáš Rosický",
+      "minute": 34
+     }
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-b7c6ba873453fc1fbce15e25"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-6098fbfedfd9d3cf6942cdeb",
+   "value": {
+    "name": "B. Dortmund 2–1 Boavista",
+    "on": "2001-10-16",
+    "home": "B. Dortmund",
+    "away": "Boavista",
+    "score": "2-1",
+    "homeGoals": 2,
+    "awayGoals": 1,
+    "us": "home",
+    "competition": "UEFA Champions League",
+    "lineup": [
+     "Jens Lehmann",
+     "Christian Wörns",
+     "Evanilson",
+     "Miroslav Stevic",
+     "Stefan Reuter",
+     "Jan Koller",
+     "Tomáš Rosický",
+     "Dedê",
+     "Lars Ricken",
+     "Christoph Metzelder",
+     "Jan Sørensen"
+    ],
+    "scorers": [
+     {
+      "name": "Lars Ricken",
+      "minute": 50
+     },
+     {
+      "name": "Jan Koller",
+      "minute": 68
+     }
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-4c4809d2efdd06fddbc450de"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
   }
  ],
  "players": [
@@ -37075,10 +39857,16 @@
     "fromYear": 2026,
     "toYear": 2027,
     "sport": "football",
-    "sensitive": false
+    "sensitive": false,
+    "career": {
+     "apps": 75,
+     "goals": 6,
+     "basis": "English Wikipedia club stint table"
+    }
    },
    "sources": [
-    "daily-src-ed2f8c06d9580ced50da516c"
+    "daily-src-ed2f8c06d9580ced50da516c",
+    "daily-src-a398ca75b0b01b48be61e3c1"
    ],
    "status": "approved",
    "confidence": 2,
@@ -37099,10 +39887,16 @@
     "fromYear": 2026,
     "toYear": 2027,
     "sport": "football",
-    "sensitive": false
+    "sensitive": false,
+    "career": {
+     "apps": 43,
+     "goals": 0,
+     "basis": "English Wikipedia club stint table"
+    }
    },
    "sources": [
-    "daily-src-ed2f8c06d9580ced50da516c"
+    "daily-src-ed2f8c06d9580ced50da516c",
+    "daily-src-b73bf4a36ad6f3d71fcfada3"
    ],
    "status": "approved",
    "confidence": 2,
@@ -37171,10 +39965,16 @@
     "fromYear": 2026,
     "toYear": 2027,
     "sport": "football",
-    "sensitive": false
+    "sensitive": false,
+    "career": {
+     "apps": 73,
+     "goals": 19,
+     "basis": "English Wikipedia club stint table"
+    }
    },
    "sources": [
-    "daily-src-ed2f8c06d9580ced50da516c"
+    "daily-src-ed2f8c06d9580ced50da516c",
+    "daily-src-6dff0f456225962c3463a30f"
    ],
    "status": "approved",
    "confidence": 2,
@@ -38575,10 +41375,16 @@
     "fromYear": 2022,
     "toYear": 2023,
     "sport": "football",
-    "sensitive": false
+    "sensitive": false,
+    "career": {
+     "apps": 92,
+     "goals": 12,
+     "basis": "English Wikipedia club stint table"
+    }
    },
    "sources": [
-    "daily-src-002dbe46783823eb26521774"
+    "daily-src-002dbe46783823eb26521774",
+    "daily-src-9b51398f866fb4750211e39a"
    ],
    "status": "approved",
    "confidence": 2,
@@ -39117,6 +41923,810 @@
    "researchedAt": "2026-11-22",
    "approvedAt": "2026-11-22",
    "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-a6839d2e889b9a3d84bfdfd8",
+   "value": {
+    "name": "Michy Batshuayi",
+    "aliases": [],
+    "positions": [
+     "FW"
+    ],
+    "fromYear": 2018,
+    "toYear": 2018,
+    "career": {
+     "apps": 10,
+     "goals": 7,
+     "basis": "English Wikipedia club stint table"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-763728367b3ccb8dd036fb52"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-38ab7e557a734e0a98c298c9",
+   "value": {
+    "name": "Karsten Baumann",
+    "aliases": [],
+    "positions": [
+     "DF"
+    ],
+    "fromYear": 1998,
+    "toYear": 2000,
+    "career": {
+     "apps": 41,
+     "goals": 0,
+     "basis": "English Wikipedia club stint table"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-17652c85736607cc251e15c7"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-26a681c91160ca95b5c1f09a",
+   "value": {
+    "name": "Wolfgang de Beer",
+    "aliases": [],
+    "positions": [
+     "GK"
+    ],
+    "fromYear": 1986,
+    "toYear": 2001,
+    "career": {
+     "apps": 181,
+     "goals": 0,
+     "basis": "English Wikipedia club stint table"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-3132ad1f51343e5aa2dd720a"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-c08a056fef68907d1de3e062",
+   "value": {
+    "name": "Sven Bender",
+    "aliases": [],
+    "positions": [
+     "MF"
+    ],
+    "fromYear": 2009,
+    "toYear": 2017,
+    "career": {
+     "apps": 158,
+     "goals": 4,
+     "basis": "English Wikipedia club stint table"
+    },
+    "archiveOnly": false,
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f9b651fa9364c8744c07242f",
+    "daily-src-c35fb4b210703dd2c493a75a"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-7f677b80e219ac604e1fbb12",
+   "value": {
+    "name": "Elias Benkara",
+    "aliases": [],
+    "positions": [
+     "DF"
+    ],
+    "fromYear": 2024,
+    "toYear": null,
+    "career": {
+     "apps": 0,
+     "goals": 0,
+     "basis": "English Wikipedia club stint table"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-67d12b7d54826cfefb7aa84c"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-ec01b6efa7f94c2efa98b721",
+   "value": {
+    "name": "André Bergdølmo",
+    "aliases": [],
+    "positions": [
+     "DF"
+    ],
+    "fromYear": 2003,
+    "toYear": 2005,
+    "career": {
+     "apps": 28,
+     "goals": 0,
+     "basis": "English Wikipedia club stint table"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-480375200fd345c94322f74e"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-3b699389a636c0aea93fb5bd",
+   "value": {
+    "name": "Patrik Berger",
+    "aliases": [],
+    "positions": [],
+    "fromYear": 1995,
+    "toYear": 1996,
+    "career": {
+     "apps": 27,
+     "goals": 4,
+     "basis": "English Wikipedia club stint table"
+    },
+    "archiveOnly": true,
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-9cbe740e77c1808b2459c43e"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-6af7dadcf2a510f99ab285aa",
+   "value": {
+    "name": "Jan-Luca Riedl",
+    "aliases": [],
+    "positions": [
+     "DF"
+    ],
+    "fromYear": 2026,
+    "toYear": 2027,
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-4e79b84226b2aa78ddd0d129"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-54b63f6dd5a0b4e02bf02a5b",
+   "value": {
+    "name": "Roman Weidenfeller",
+    "aliases": [],
+    "positions": [
+     "GK"
+    ],
+    "fromYear": 2014,
+    "toYear": 2015,
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-c35fb4b210703dd2c493a75a"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-a7592e870cc2bb00d7d4e8ef",
+   "value": {
+    "name": "Neven Subotić",
+    "aliases": [],
+    "positions": [
+     "DF"
+    ],
+    "fromYear": 2014,
+    "toYear": 2015,
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-c35fb4b210703dd2c493a75a"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-9b95d1c4af6e95b2bfc3d439",
+   "value": {
+    "name": "Sebastian Kehl",
+    "aliases": [],
+    "positions": [
+     "MF"
+    ],
+    "fromYear": 2014,
+    "toYear": 2015,
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-c35fb4b210703dd2c493a75a"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-e7d5c1f636ac2c047c967846",
+   "value": {
+    "name": "Shinji Kagawa",
+    "aliases": [],
+    "positions": [
+     "MF"
+    ],
+    "fromYear": 2014,
+    "toYear": 2015,
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-c35fb4b210703dd2c493a75a"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-4f3930c487177fb77009aceb",
+   "value": {
+    "name": "İlkay Gündoğan",
+    "aliases": [],
+    "positions": [
+     "MF"
+    ],
+    "fromYear": 2014,
+    "toYear": 2015,
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-c35fb4b210703dd2c493a75a"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-3efc620749438d7af09ba3d3",
+   "value": {
+    "name": "Ciro Immobile",
+    "aliases": [],
+    "positions": [
+     "FW"
+    ],
+    "fromYear": 2014,
+    "toYear": 2015,
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-c35fb4b210703dd2c493a75a"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-7a602e89972275e28b15fd98",
+   "value": {
+    "name": "Henrikh Mkhitaryan",
+    "aliases": [],
+    "positions": [
+     "MF"
+    ],
+    "fromYear": 2014,
+    "toYear": 2015,
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-c35fb4b210703dd2c493a75a"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-4d09003cab6240107318b33e",
+   "value": {
+    "name": "Miloš Jojić",
+    "aliases": [],
+    "positions": [
+     "MF"
+    ],
+    "fromYear": 2014,
+    "toYear": 2015,
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-c35fb4b210703dd2c493a75a"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-c8ad81a092751c4510c1ec16",
+   "value": {
+    "name": "Jakub Błaszczykowski",
+    "aliases": [],
+    "positions": [
+     "MF"
+    ],
+    "fromYear": 2014,
+    "toYear": 2015,
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-c35fb4b210703dd2c493a75a"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-d01ee1bf1bc2e0408ef0a643",
+   "value": {
+    "name": "Nuri Şahin",
+    "aliases": [],
+    "positions": [
+     "MF"
+    ],
+    "fromYear": 2014,
+    "toYear": 2015,
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-c35fb4b210703dd2c493a75a"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-d1b0dc0c171b01d746782878",
+   "value": {
+    "name": "Kevin Großkreutz",
+    "aliases": [],
+    "positions": [
+     "MF"
+    ],
+    "fromYear": 2014,
+    "toYear": 2015,
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-c35fb4b210703dd2c493a75a"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-73b1983388aa19a0248f1255",
+   "value": {
+    "name": "Adrián Ramos",
+    "aliases": [],
+    "positions": [
+     "FW"
+    ],
+    "fromYear": 2014,
+    "toYear": 2015,
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-c35fb4b210703dd2c493a75a"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-febe132977aa58e0ce5135f9",
+   "value": {
+    "name": "Oliver Kirch",
+    "aliases": [],
+    "positions": [
+     "MF"
+    ],
+    "fromYear": 2014,
+    "toYear": 2015,
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-c35fb4b210703dd2c493a75a"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-fce897bde9c96f06a60418c0",
+   "value": {
+    "name": "Mitchell Langerak",
+    "aliases": [],
+    "positions": [
+     "GK"
+    ],
+    "fromYear": 2014,
+    "toYear": 2015,
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-c35fb4b210703dd2c493a75a"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-832dc167955879c703c5ee65",
+   "value": {
+    "name": "Kevin Kampl",
+    "aliases": [],
+    "positions": [
+     "MF"
+    ],
+    "fromYear": 2014,
+    "toYear": 2015,
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-c35fb4b210703dd2c493a75a"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-1d5ac680eab6617bb9672e41",
+   "value": {
+    "name": "Marian Sarr",
+    "aliases": [],
+    "positions": [
+     "DF"
+    ],
+    "fromYear": 2014,
+    "toYear": 2015,
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-c35fb4b210703dd2c493a75a"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-13a14b5e6c56a3215b789e3f",
+   "value": {
+    "name": "Sokratis Papastathopoulos",
+    "aliases": [],
+    "positions": [
+     "DF"
+    ],
+    "fromYear": 2014,
+    "toYear": 2015,
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-c35fb4b210703dd2c493a75a"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-3e4dc4be9e19f18f603c68e8",
+   "value": {
+    "name": "Matthias Ginter",
+    "aliases": [],
+    "positions": [
+     "DF"
+    ],
+    "fromYear": 2014,
+    "toYear": 2015,
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-c35fb4b210703dd2c493a75a"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-b38a1f335680ad95ca518175",
+   "value": {
+    "name": "Erik Durm",
+    "aliases": [],
+    "positions": [
+     "DF"
+    ],
+    "fromYear": 2014,
+    "toYear": 2015,
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-c35fb4b210703dd2c493a75a"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-a0210f07da7c8ccae3db627a",
+   "value": {
+    "name": "Hendrik Bonmann",
+    "aliases": [],
+    "positions": [
+     "GK"
+    ],
+    "fromYear": 2014,
+    "toYear": 2015,
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-c35fb4b210703dd2c493a75a"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-0ee1f9aab3928ac4b23aa66d",
+   "value": {
+    "name": "Manuel Friedrich",
+    "aliases": [],
+    "positions": [
+     "DF"
+    ],
+    "fromYear": 2013,
+    "toYear": 2014,
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-c8bb325eebada52dd0b26885"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-c740ff308303026ed58bc7c0",
+   "value": {
+    "name": "Jonas Hofmann",
+    "aliases": [],
+    "positions": [
+     "MF"
+    ],
+    "fromYear": 2013,
+    "toYear": 2014,
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-c8bb325eebada52dd0b26885"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-f425e9e99ea64b57949e61a1",
+   "value": {
+    "name": "Robert Lewandowski",
+    "aliases": [],
+    "positions": [
+     "FW"
+    ],
+    "fromYear": 2013,
+    "toYear": 2014,
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-c8bb325eebada52dd0b26885"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-03cf7c3a09f2c3ba5a0907aa",
+   "value": {
+    "name": "Julian Schieber",
+    "aliases": [],
+    "positions": [
+     "FW"
+    ],
+    "fromYear": 2013,
+    "toYear": 2014,
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-c8bb325eebada52dd0b26885"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
   }
  ],
  "seasons": [
@@ -39403,10 +43013,12 @@
     "name": "2013/14 season",
     "season": "2013/14",
     "sport": "football",
-    "sensitive": false
+    "sensitive": false,
+    "league": "Bundesliga"
    },
    "sources": [
-    "daily-src-da30a9d4a99b79dcbfbed869"
+    "daily-src-da30a9d4a99b79dcbfbed869",
+    "daily-src-c8bb325eebada52dd0b26885"
    ],
    "status": "approved",
    "confidence": 2,
@@ -39422,10 +43034,12 @@
     "name": "2014/15 season",
     "season": "2014/15",
     "sport": "football",
-    "sensitive": false
+    "sensitive": false,
+    "league": "Bundesliga"
    },
    "sources": [
-    "daily-src-834b9ad540edde0ef6b417fe"
+    "daily-src-834b9ad540edde0ef6b417fe",
+    "daily-src-c35fb4b210703dd2c493a75a"
    ],
    "status": "approved",
    "confidence": 2,
@@ -39441,10 +43055,12 @@
     "name": "2015/16 season",
     "season": "2015/16",
     "sport": "football",
-    "sensitive": false
+    "sensitive": false,
+    "league": "Bundesliga"
    },
    "sources": [
-    "daily-src-8f4ca84abdb119cb8c65efe8"
+    "daily-src-8f4ca84abdb119cb8c65efe8",
+    "daily-src-df09f664b322ac668b85b098"
    ],
    "status": "approved",
    "confidence": 2,
@@ -40411,6 +44027,267 @@
    "conflictFree": true,
    "researchedAt": "2026-11-22",
    "approvedAt": "2026-11-22",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-kit-b62d69d8260e10a1e8d49daf",
+   "value": {
+    "name": "Borussia Dortmund 2015/16 home kit",
+    "season": "2015/16",
+    "type": "HOME",
+    "referenceUrl": "https://en.wikipedia.org/w/index.php?oldid=1388307732",
+    "wikiKit": {
+     "pattern": "_dortmund1516H",
+     "body": "ffff00",
+     "left": "ffff00",
+     "right": "ffff00",
+     "shorts": "000000",
+     "socks": "ffff00"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-df09f664b322ac668b85b098"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-kit-54d573973f1526c8cf55de59",
+   "value": {
+    "name": "Borussia Dortmund 2015/16 away kit",
+    "season": "2015/16",
+    "type": "AWAY",
+    "referenceUrl": "https://en.wikipedia.org/w/index.php?oldid=1388307732",
+    "wikiKit": {
+     "pattern": "_bvb1415a",
+     "body": "000000",
+     "left": "000000",
+     "right": "000000",
+     "shorts": "ffff00",
+     "socks": "000000"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-df09f664b322ac668b85b098"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-kit-ae978faf1e12a3fe806e524c",
+   "value": {
+    "name": "Borussia Dortmund 2015/16 third kit",
+    "season": "2015/16",
+    "type": "THIRD",
+    "referenceUrl": "https://en.wikipedia.org/w/index.php?oldid=1388307732",
+    "wikiKit": {
+     "pattern": "_bvb1516t",
+     "body": "ffffff",
+     "left": "ffffff",
+     "right": "ffffff",
+     "shorts": "ffffff",
+     "socks": "ffffff"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-df09f664b322ac668b85b098"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-kit-4f0f18ebebf26f4f48677eed",
+   "value": {
+    "name": "Borussia Dortmund 2014/15 home kit",
+    "season": "2014/15",
+    "type": "HOME",
+    "referenceUrl": "https://en.wikipedia.org/w/index.php?oldid=1388301338",
+    "wikiKit": {
+     "pattern": "_bvb1415h",
+     "body": "ffff00",
+     "left": "ffff00",
+     "right": "ffff00",
+     "shorts": "000000",
+     "socks": "ffff00"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-c35fb4b210703dd2c493a75a"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-kit-4945edb00d79a100a0dd76f3",
+   "value": {
+    "name": "Borussia Dortmund 2014/15 away kit",
+    "season": "2014/15",
+    "type": "AWAY",
+    "referenceUrl": "https://en.wikipedia.org/w/index.php?oldid=1388301338",
+    "wikiKit": {
+     "pattern": "_bvb1415a",
+     "body": "000000",
+     "left": "000000",
+     "right": "000000",
+     "shorts": "ffff00",
+     "socks": "000000"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-c35fb4b210703dd2c493a75a"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-kit-5b2b0788937742b51048defa",
+   "value": {
+    "name": "Borussia Dortmund 2014/15 third kit",
+    "season": "2014/15",
+    "type": "THIRD",
+    "referenceUrl": "https://en.wikipedia.org/w/index.php?oldid=1388301338",
+    "wikiKit": {
+     "pattern": "_bvb1314T",
+     "body": "ffffff",
+     "left": "ffffff",
+     "right": "ffffff",
+     "shorts": "ffffff",
+     "socks": "ffffff"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-c35fb4b210703dd2c493a75a"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-kit-e31b29482e1e11ed392e10d0",
+   "value": {
+    "name": "Borussia Dortmund 2013/14 home kit",
+    "season": "2013/14",
+    "type": "HOME",
+    "referenceUrl": "https://en.wikipedia.org/w/index.php?oldid=1388294784",
+    "wikiKit": {
+     "pattern": "_bvb1314h",
+     "body": "ffff00",
+     "left": "ffff00",
+     "right": "ffff00",
+     "shorts": "000000",
+     "socks": "ffff00"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-c8bb325eebada52dd0b26885"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-kit-c51460c8e5b5b796ef4a98fd",
+   "value": {
+    "name": "Borussia Dortmund 2013/14 away kit",
+    "season": "2013/14",
+    "type": "AWAY",
+    "referenceUrl": "https://en.wikipedia.org/w/index.php?oldid=1388294784",
+    "wikiKit": {
+     "pattern": "_bvb1314A",
+     "body": "000000",
+     "left": "000000",
+     "right": "000000",
+     "shorts": "ffff00",
+     "socks": "000000"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-c8bb325eebada52dd0b26885"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-kit-391dae550c66e99190b0f3d5",
+   "value": {
+    "name": "Borussia Dortmund 2013/14 third kit",
+    "season": "2013/14",
+    "type": "THIRD",
+    "referenceUrl": "https://en.wikipedia.org/w/index.php?oldid=1388294784",
+    "wikiKit": {
+     "pattern": "_bvb1314T",
+     "body": "ffffff",
+     "left": "ffffff",
+     "right": "ffffff",
+     "shorts": "ffffff",
+     "socks": "ffffff"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-c8bb325eebada52dd0b26885"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-10",
+   "approvedAt": "2026-12-10",
    "approvedBy": "automated:daily-research-single-source"
   }
  ]

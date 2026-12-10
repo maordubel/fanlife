@@ -295,9 +295,205 @@
    "publisher": "LiveScore",
    "access": "available",
    "checkedAt": "2026-11-22"
+  },
+  {
+   "id": "s365-4755318",
+   "title": "365Scores: Schalke 04 0-1 Borussia Dortmund, 2026-12-06",
+   "url": "https://webws.365scores.com/web/game/?gameId=4755318",
+   "publisher": "365Scores",
+   "access": "available",
+   "checkedAt": "2026-12-10"
+  },
+  {
+   "id": "ls-lu-1812785",
+   "title": "LiveScore: Schalke 04 0-1 Borussia Dortmund, 2026-12-06 (line-ups)",
+   "url": "https://prod-cdn-public-api.livescore.com/v1/api/app/lineups/soccer/1812785",
+   "publisher": "LiveScore",
+   "access": "available",
+   "checkedAt": "2026-12-10"
+  },
+  {
+   "id": "s365-4888753",
+   "title": "365Scores: Eintracht Frankfurt 5-2 Borussia Dortmund, 2026-12-02",
+   "url": "https://webws.365scores.com/web/game/?gameId=4888753",
+   "publisher": "365Scores",
+   "access": "available",
+   "checkedAt": "2026-12-10"
+  },
+  {
+   "id": "ls-lu-1914545",
+   "title": "LiveScore: Eintracht Frankfurt 5-2 Borussia Dortmund, 2026-12-02 (line-ups)",
+   "url": "https://prod-cdn-public-api.livescore.com/v1/api/app/lineups/soccer/1914545",
+   "publisher": "LiveScore",
+   "access": "available",
+   "checkedAt": "2026-12-10"
+  },
+  {
+   "id": "s365-4755335",
+   "title": "365Scores: Borussia Dortmund 1-2 Bayer Leverkusen, 2026-11-29",
+   "url": "https://webws.365scores.com/web/game/?gameId=4755335",
+   "publisher": "365Scores",
+   "access": "available",
+   "checkedAt": "2026-12-10"
+  },
+  {
+   "id": "ls-lu-1812757",
+   "title": "LiveScore: Borussia Dortmund 1-2 Bayer Leverkusen, 2026-11-29 (line-ups)",
+   "url": "https://prod-cdn-public-api.livescore.com/v1/api/app/lineups/soccer/1812757",
+   "publisher": "LiveScore",
+   "access": "available",
+   "checkedAt": "2026-12-10"
   }
  ],
  "matches": [
+  {
+   "id": "a-m-2026-12-06-schalke-04-borussia-dortmund",
+   "value": {
+    "name": "Schalke 04 0-1 Borussia Dortmund",
+    "on": "2026-12-06",
+    "competition": "Bundesliga",
+    "score": "0-1",
+    "venue": null,
+    "lineup": [
+     "Gregor Kobel",
+     "Nico Schlotterbeck",
+     "Filippo Mané",
+     "Joane Gadou",
+     "Ramy Bensebaini",
+     "Felix Nmecha",
+     "Joey Veerman",
+     "Jobe Bellingham",
+     "Maximilian Beier",
+     "Fábio Silva",
+     "Serhou Guirassy"
+    ],
+    "bench": [
+     "Jan-Luca Riedl",
+     "Kauã Prates",
+     "Carney Chukwuemeka",
+     "Marcel Sabitzer",
+     "Ethan Nwaneri",
+     "Alexander Meyer",
+     "Takato Yamamoto",
+     "Enzo dos Santos",
+     "Mathis Albert"
+    ],
+    "scorers": [
+     "Serhou Guirassy"
+    ]
+   },
+   "sources": [
+    "s365-4755318",
+    "ls-lu-1812785"
+   ],
+   "researchedAt": "2026-12-10",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "notes": "Two publishers (365Scores, LiveScore) agree on date, clubs, score and the starting eleven (≥10 of 11 surnames); both print the same scorers.",
+   "confidence": 3,
+   "status": "approved",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:cross-source-review-league-lineups-borussia-dortmund"
+  },
+  {
+   "id": "a-m-2026-12-02-eintracht-frankfurt-borussia-dortmund",
+   "value": {
+    "name": "Eintracht Frankfurt 5-2 Borussia Dortmund",
+    "on": "2026-12-02",
+    "competition": "DFB-Pokal - Round of 16",
+    "score": "5-2",
+    "venue": null,
+    "lineup": [
+     "Gregor Kobel",
+     "Ramy Bensebaini",
+     "Nico Schlotterbeck",
+     "Waldemar Anton",
+     "Joey Veerman",
+     "Daniel Svensson",
+     "Julian Ryerson",
+     "Felix Nmecha",
+     "Carney Chukwuemeka",
+     "Fábio Silva",
+     "Serhou Guirassy"
+    ],
+    "bench": [
+     "Joane Gadou",
+     "Jobe Bellingham",
+     "Ethan Nwaneri",
+     "Mathis Albert",
+     "Maximilian Beier",
+     "Alexander Meyer",
+     "Filippo Mané",
+     "Kauã Prates",
+     "Enzo dos Santos"
+    ],
+    "scorers": [
+     "Fábio Silva",
+     "Felix Nmecha"
+    ]
+   },
+   "sources": [
+    "s365-4888753",
+    "ls-lu-1914545"
+   ],
+   "researchedAt": "2026-12-10",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "notes": "Two publishers (365Scores, LiveScore) agree on date, clubs, score and the starting eleven (≥10 of 11 surnames); both print the same scorers.",
+   "confidence": 3,
+   "status": "approved",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:cross-source-review-league-lineups-borussia-dortmund"
+  },
+  {
+   "id": "a-m-2026-11-29-borussia-dortmund-bayer-leverkusen",
+   "value": {
+    "name": "Borussia Dortmund 1-2 Bayer Leverkusen",
+    "on": "2026-11-29",
+    "competition": "Bundesliga",
+    "score": "1-2",
+    "venue": null,
+    "lineup": [
+     "Gregor Kobel",
+     "Nico Schlotterbeck",
+     "Waldemar Anton",
+     "Joane Gadou",
+     "Joey Veerman",
+     "Maximilian Beier",
+     "Daniel Svensson",
+     "Felix Nmecha",
+     "Jobe Bellingham",
+     "Serhou Guirassy",
+     "Konstantinos Karetsas"
+    ],
+    "bench": [
+     "Ramy Bensebaini",
+     "Julian Ryerson",
+     "Carney Chukwuemeka",
+     "Ethan Nwaneri",
+     "Fábio Silva",
+     "Patrick Drewes",
+     "Filippo Mané",
+     "Marcel Sabitzer",
+     "Mathis Albert"
+    ],
+    "scorers": [
+     "Felix Nmecha"
+    ]
+   },
+   "sources": [
+    "s365-4755335",
+    "ls-lu-1812757"
+   ],
+   "researchedAt": "2026-12-10",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "notes": "Two publishers (365Scores, LiveScore) agree on date, clubs, score and the starting eleven (≥10 of 11 surnames); both print the same scorers.",
+   "confidence": 3,
+   "status": "approved",
+   "approvedAt": "2026-12-10",
+   "approvedBy": "automated:cross-source-review-league-lineups-borussia-dortmund"
+  },
   {
    "id": "a-m-2026-11-21-borussia-monchengladbach-borussia-dortmund",
    "value": {
