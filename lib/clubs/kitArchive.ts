@@ -16,6 +16,7 @@ export type ClubKitRecord = {
   file: string
   seasonLabel: string | null
   seasonAmbiguous: boolean
+  typeRaw?: string
   variant: 'home' | 'away' | 'third' | 'fourth' | 'fifth' | 'gk' | 'special'
   design: string | null
   colors: string | null

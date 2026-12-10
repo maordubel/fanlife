@@ -68,7 +68,7 @@ function buildIndex(data:ClubData) {
   if(front)assets.push(media('garment-photo',front.photo,front.source))
   for(const id of exactReferences){
    const number=/(?:fka-k-|-kit-)(\d+)\/?$/.exec(id)?.[1],p=number?cutoutById.get(number):null
-   if(p&&seasonType(p.seasonLabel,p.typeRaw||p.variant)===key)assets.push(media(p.usableInApp?'garment-photo':'historical-photo','/kits/'+club+'/'+p.file.split('/').pop(),p.sourcePage))
+   if(p?.seasonLabel&&seasonType(p.seasonLabel,p.typeRaw||p.variant)===key)assets.push(media(p.usableInApp?'garment-photo':'historical-photo','/kits/'+club+'/'+p.file.split('/').pop(),p.sourcePage))
    const archive=historical.get(id)
    if(archive)assets.push(media('historical-photo',archive.file,archive.sourceUrl))
   }
