@@ -60,7 +60,13 @@ export default async function KitArchive({params,searchParams}:{params:{slug:str
  const all=index?.records.map(r=>r.kit)??[],type=(TYPES as readonly string[]).includes(searchParams.type??'')?searchParams.type!:'all'
  const maker=searchParams.maker?.trim()||null,sponsor=searchParams.sponsor?.trim()||null,same=(a:string|null|undefined,b:string)=>(a??'').toLowerCase()===b.toLowerCase()
  const kits=all.filter(k=>(type==='all'||variant(k.type)===type)&&(!maker||same(k.maker,maker))&&(!sponsor||same(k.sponsor,sponsor))).sort((a,b)=>year(b.season)-year(a.season)||TYPES.indexOf(variant(a.type))-TYPES.indexOf(variant(b.type))||a.id.localeCompare(b.id))
- const sourcePhotos=(index?.supplements??[]).filter(r=>r.id.startsWith(id+':cutout:')&&r.season)
+ const cfs=cfsFor(id)
+ const cfsByImage=new Map(cfs?.kits.map(photo=>[photo.image,photo]))
+ const sourcePhotos=(index?.supplements??[]).filter(r=>r.season&&(
+  r.id.startsWith(id+':cutout:')||r.id.startsWith(id+':indexed-photo:')||
+  (r.id.startsWith(id+':catalogue:')&&cfsByImage.has(r.asset.url)&&!cfsByImage.get(r.asset.url)?.seasonAmbiguous&&
+   /^\d{4}(?:\s*[-/–]\s*\d{2,4})?$/.test(r.season))
+ ))
  const visiblePhotos=maker||sponsor?[]:sourcePhotos.filter(r=>type==='all'||variant(r.type)===type)
  const seasonNames=new Map<string,string>()
  for(const label of [...kits.map(k=>k.season),...visiblePhotos.map(p=>p.season!)])
@@ -77,7 +83,7 @@ export default async function KitArchive({params,searchParams}:{params:{slug:str
   const part=/^(?:goalkeeper|gk)[ -](home|away|third)$/i.exec(t)?.[1]
   return part?`${label(t)} · ${label(part.toLowerCase())}`:label(t)
  }
- const present=TYPES.filter(t=>all.some(k=>variant(k.type)===t))
+ const present=TYPES.filter(t=>all.some(k=>variant(k.type)===t)||sourcePhotos.some(p=>variant(p.type)===t))
  const slugOf=Object.fromEntries(await Promise.all(kits.map(async k=>[k.id,await shirtSlugFor(id,k)] as const)))
  const photoSlug=Object.fromEntries(await Promise.all((cfsFor(id)?.kits??[]).map(async k=>[k.image,await cfsShirtSlug(id,k.image)] as const)))
  const catalogue=await fanShirts()
@@ -85,7 +91,8 @@ export default async function KitArchive({params,searchParams}:{params:{slug:str
  const workerExtras=id==='hapoel-tel-aviv'?catalogue.filter(x=>x.club===id&&x.src.startsWith('/kits/')&&unmatched.has(x.src)).sort((a,b)=>b.year-a.year||a.variant.localeCompare(b.variant)):[]
  const own:OwnCopy={have:copy.kitOwnHave,haveOn:copy.kitOwnHaveOn,want:copy.kitOwnWant,wantOn:copy.kitOwnWantOn,closet:copy.kitOwnCloset,market:copy.kitOwnMarket,saved:copy.kitOwnSaved,label:copy.kitOwnLabel}
  const ownSlugs=[...new Set([...Object.values(slugOf),...Object.values(photoSlug),...workerExtras.map(x=>x.slug)].filter((x):x is string=>!!x))]
- const hfk=hfkFor(id),cfs=cfsFor(id),morePhotos=cfs?.kits.filter(k=>unmatched.has(k.image))??[]
+ const seasonPhotoUrls=new Set(sourcePhotos.map(row=>row.asset.url))
+ const hfk=hfkFor(id),morePhotos=cfs?.kits.filter(k=>unmatched.has(k.image)&&!seasonPhotoUrls.has(k.image))??[]
  const src=(ids:string[])=>ids.map(s=>core?.data.sources.find(x=>x.id===s)).filter((s):s is NonNullable<typeof s>=>!!s)
  const allSeasons=new Set([...all.map(k=>k.season),...sourcePhotos.map(p=>p.season!)].map(kitSeasonKey)).size
  const decades=[...seasons.reduce((m,s)=>{const d=Math.floor(year(s)/10)*10;m.set(d,[...(m.get(d)??[]),s]);return m},new Map<number,string[]>())]
@@ -128,7 +135,8 @@ export default async function KitArchive({params,searchParams}:{params:{slug:str
    <h4 className="wk-k">{copy.kitCatalogueSourceImage}</h4>
    <ul className="wkk-kits-grid">{photos.map(p=><li key={p.id} data-kit-id={p.id} className="wk-sticker wkk-kit">
     <img className="wkk-kit-img" src={p.asset.url} alt={p.season+' · '+p.type} width={160} height={160} loading="lazy" decoding="async"/>
-    <p className="wk-k">{label(p.type)}</p>
+    <p className="wk-k">{cardLabel(p.type,p.id)}{cfsByImage.get(p.asset.url)?.longSleeve?' · L/S':''}</p>
+    {photoSlug[p.asset.url]&&<KitOwnBar slug={photoSlug[p.asset.url]!} copy={own}/>}
     {p.asset.source&&<a href={p.asset.source} target="_blank" rel="noreferrer">{copy.kitArchiveSources}</a>}
    </li>)}</ul>
   </div>}

@@ -23,6 +23,14 @@ const cache=new WeakMap<ClubData,ReturnType<typeof buildIndex>>()
 const seasonType=(season:string,type:string)=>JSON.stringify([kitSeasonKey(season),kitTypeKey(type)])
 const catalogueById=new Map(catalogueReferences.map(row=>[row.id,row]))
 const historical=new Map(atalantaPhotos.map(p=>[p.id,p]))
+const fkaId=(value:string)=>/(?:^|-)fka-(?:k-)?(\d+)$/.exec(value)?.[1]
+
+/** The cutout pipeline stores accepted garment photographs separately from catalogue renderings. */
+function indexedGarmentPhoto(club:string,row:{id:string;image?:string|null}){
+ const number=fkaId(row.id)
+ if(!number||row.image!==`/club-kits/${club}/photos/fka-${number}.webp`)return null
+ return row.image
+}
 
 function buildIndex(data:ClubData) {
  const club=data.identity.id, kits=kitViews(data)
@@ -41,6 +49,9 @@ function buildIndex(data:ClubData) {
   const id=/-(\d+)\/?$/.exec(p.sourcePage)?.[1]
   return id?[[id,p] as const]:[]
  }))
+ const artwork=clubKitArtwork(club)
+ const photoRows=new Map(artwork.filter(row=>indexedGarmentPhoto(club,row)).map(row=>[row.id,row]))
+ const sourceUrls=new Map(data.sources.map(source=>[source.id,source.url]))
  const worker=club==='hapoel-tel-aviv'?collectorShirts():[]
  const used=new Set<string>()
  const records=kits.map(kit=>{
@@ -63,6 +74,16 @@ function buildIndex(data:ClubData) {
   }
   const shortIds=new Set(ids.map(id=>id.startsWith(club+':')?id.slice(club.length+1):id))
   for(const p of worker)if(p.kitId&&shortIds.has(p.kitId))assets.push(media('garment-photo',p.src,null))
+  for(const id of ids){
+   const local=id.startsWith(club+':')?id.slice(club.length+1):id
+   const row=photoRows.get(local)
+   if(!row||seasonType(row.season,row.type)!==key)continue
+   const photo=indexedGarmentPhoto(club,row)
+   const sourceId=fkaId(row.id)
+   const source=kit.sources.map(id=>sourceUrls.get(id)).find(url=>
+    url&&/^https:\/\/(?:www\.)?footballkitarchive\.com\//.test(url)&&url.endsWith(`-${sourceId}/`))
+   if(photo)assets.push(media('garment-photo',photo,source??row.reference??null))
+  }
   const options=shopBySeason.get(key)??[]
   if(bySeason.get(key)===1&&options.length===1){
    const p=options[0]!
@@ -99,7 +120,9 @@ function buildIndex(data:ClubData) {
   if(owner&&seasonType(owner.kit.season,owner.kit.type)===seasonType(row.season,row.type)){owner.assets.push({...asset,basis:'record'});used.add(asset.url)}
   else add(asset.kind,row.id,row.season,row.type,asset)
  }
- for(const row of clubKitArtwork(club)){
+ for(const row of artwork){
+  const photo=indexedGarmentPhoto(club,row)
+  if(photo)add('indexed-photo',row.id,row.season,row.type,media('garment-photo',photo,row.reference??null,'source-record'))
   indexSource(row,media('svg-reconstruction','/club-kits/'+club+'/svg/'+row.id+'.svg',row.reference??null,'source-record'))
  }
  for(const row of clubKitSourceRows(club)){
