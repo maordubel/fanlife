@@ -1,11 +1,10 @@
 import 'server-only'
-import {FIXTURE_TEAMS} from '@/lib/fixtures/teams'
+import {REGISTRY} from '@/lib/master/registry'
 import {parseFinals, providerUrl, type ProviderFinal} from '@/lib/fixtures/provider'
-import {readState} from '@/lib/master/store'
 import {readDoc,updateDoc} from '@/lib/final-whistle/store'
 import {s365TeamIdFor,teamIdFor,type Deps} from '@/lib/final-whistle/service'
 import {parseS365Finals,s365ResultsUrl} from '@/lib/final-whistle/s365'
-import {savedMatches,sameFixture,storeMatches,type RecentMatch,type Scorer} from './live-matches'
+import {recentMatches,sameFixture,storeMatches,type RecentMatch,type Scorer} from './live-matches'
 
 const object=(value:unknown):Record<string,unknown> =>
   value&&typeof value==='object'&&!Array.isArray(value)?value as Record<string,unknown>:{}
@@ -52,9 +51,8 @@ const rowOf=(p:ProviderFinal,now:Date):RecentMatch=>({
 })
 
 export async function scanMatchArchive(deps:Deps) {
-  const state=await readState()
-  const supported=new Set(FIXTURE_TEAMS.map(team=>team.clubId))
-  const clubs=state.clubs.filter(c=>c.status==='live'&&supported.has(c.id)).map(c=>c.id)
+  // Archive collection covers the registry independently of club publication and Telegram delivery.
+  const clubs=REGISTRY.map(club=>club.id)
   const cursor=(await readDoc<Record<string,string>>('archive-cursor.json',{})).value
   const ordered=clubs.sort((a,b)=>(cursor[a]??'').localeCompare(cursor[b]??'')||a.localeCompare(b))
   const clock=deps.clock??Date.now, start=clock(), now=deps.now, checked:Record<string,string>={}
@@ -74,12 +72,16 @@ export async function scanMatchArchive(deps:Deps) {
         finals=parseFinals(await deps.get(providerUrl(deps.key,`eventslast.php?id=${teamId}`)))
       }
       result.checked++
-      const existing=await savedMatches(club), incoming:RecentMatch[]=[]
+      const existing=await recentMatches(club), incoming:RecentMatch[]=[]
       for(const final of finals.filter(p=>p.homeId===teamId||p.awayId===teamId)){
         const kickoff=Date.parse(final.kickoff), age=now.getTime()-kickoff
         if(!Number.isFinite(kickoff)||age<0||age>14*86400_000||final.finalStatus==='PEN')continue
         const row=rowOf(final,now), old=existing.find(m=>sameFixture(m,row))
-        if(old&&old.homeGoals===row.homeGoals&&old.awayGoals===row.awayGoals&&old.scorers!==null)continue
+        if(old&&(old.homeGoals!==row.homeGoals||old.awayGoals!==row.awayGoals)){
+          result.conflicting++
+          continue
+        }
+        if(old&&old.scorers!==null)continue
         if(row.scorers===null&&final.id.startsWith('s365:')&&clock()-start<(deps.budgetMs??35_000)){
           try{row.scorers=verifiedScorers(await deps.get(detailUrl(final.id.slice(5))),final)}catch{/* a later scan will retry */}
         }
