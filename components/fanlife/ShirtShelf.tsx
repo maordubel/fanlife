@@ -31,7 +31,7 @@ function ArchiveImage({ shirt }: { shirt: ArchiveAlbumShirt }) {
   if (!shirt.media) return <span className="wk-k">{mediaLabel(null)}</span>
   // The documented cutout or SVG ships unchanged.
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src={shirt.media.url} alt={`${shirtDateText(shirt)} ${shirt.variantHe} · ${mediaLabel(shirt.media)}`} width={240} height={240} loading="lazy" decoding="async" style={{width:'100%',height:'100%',objectFit:'contain'}} />
+  return <img src={shirt.media.url} alt={`${shirtDateText(shirt)} ${shirt.variantHe} · ${mediaLabel(shirt.media)}`} width={240} height={240} loading="lazy" decoding="async" data-archive-photo={shirt.media.kind==='garment-photo'||shirt.media.kind==='historical-photo'?'':undefined} style={{width:'100%',height:'100%',objectFit:'contain'}} />
 }
 
 export function ShirtShelf({ shirts, focus, limit }: { shirts: ArchiveAlbumShirt[]; focus: string | null; /** how many show before "Show all" — it opens in place, nothing scrolls sideways */ limit?: number }) {
