@@ -1,0 +1,198 @@
+{
+  "kit-2024-25-home": {
+    "source": "https://www.footballkitarchive.com/hsk-zrinjski-2024-25-home-kit-274027/",
+    "front": "viewer-upper-right-to-lower-left",
+    "style": "broken-blocks",
+    "ink": "#c8102e"
+  },
+  "w-k-2026-home": {
+    "source": "https://www.footballkitarchive.com/hsk-zrinjski-2026-27-home-kit-501144/",
+    "front": "viewer-upper-right-to-lower-left",
+    "style": "broken",
+    "ink": "#c8102e"
+  },
+  "fka-k-168611": {
+    "source": "https://www.footballkitarchive.com/hsk-zrinjski-2023-24-home-kit-168611/",
+    "front": "viewer-upper-right-to-lower-left",
+    "style": "fine-lines",
+    "ink": "#c8102e"
+  },
+  "fka-k-274028": {
+    "source": "https://www.footballkitarchive.com/hsk-zrinjski-2024-25-away-kit-274028/",
+    "front": "viewer-upper-right-to-lower-left",
+    "style": "broken-blocks",
+    "ink": "#c8102e"
+  },
+  "fka-k-396094": {
+    "source": "https://www.footballkitarchive.com/hsk-zrinjski-2025-26-home-kit-396094/",
+    "front": "viewer-upper-right-to-lower-left",
+    "style": "cut-stripes",
+    "ink": "#c8102e"
+  },
+  "fka-k-396095": {
+    "source": "https://www.footballkitarchive.com/hsk-zrinjski-2025-26-away-kit-396095/",
+    "front": "viewer-upper-right-to-lower-left",
+    "style": "cut-stripes-two-tone",
+    "ink": "#c8102e"
+  },
+  "fka-k-181835": {
+    "source": "https://www.footballkitarchive.com/hsk-zrinjski-2023-24-away-kit-181835/",
+    "front": "viewer-upper-right-to-lower-left",
+    "style": "mirror"
+  },
+  "fka-k-154126": {
+    "source": "https://www.footballkitarchive.com/hsk-zrinjski-1997-98-home-kit-154126/",
+    "front": "viewer-upper-right-to-lower-left",
+    "style": "mirror"
+  },
+  "fka-k-154132": {
+    "source": "https://www.footballkitarchive.com/hsk-zrinjski-1999-00-away-kit-154132/",
+    "front": "viewer-upper-right-to-lower-left",
+    "style": "mirror"
+  },
+  "fka-k-154147": {
+    "source": "https://www.footballkitarchive.com/hsk-zrinjski-2001-02-away-kit-154147/",
+    "front": "viewer-upper-right-to-lower-left",
+    "style": "mirror"
+  },
+  "fka-k-154140": {
+    "source": "https://www.footballkitarchive.com/hsk-zrinjski-2001-02-home-kit-154140/",
+    "front": "viewer-upper-right-to-lower-left",
+    "style": "mirror"
+  },
+  "fka-k-154138": {
+    "source": "https://www.footballkitarchive.com/hsk-zrinjski-2002-03-home-kit-154138/",
+    "front": "viewer-upper-right-to-lower-left",
+    "style": "mirror"
+  },
+  "fka-k-154128": {
+    "source": "https://www.footballkitarchive.com/hsk-zrinjski-2003-04-home-kit-154128/",
+    "front": "viewer-upper-right-to-lower-left",
+    "style": "mirror"
+  },
+  "fka-k-154133": {
+    "source": "https://www.footballkitarchive.com/hsk-zrinjski-2004-05-home-kit-154133/",
+    "front": "viewer-upper-right-to-lower-left",
+    "style": "mirror"
+  },
+  "fka-k-472046": {
+    "source": "https://www.footballkitarchive.com/hsk-zrinjski-2000-01-home-kit-472046/",
+    "front": "viewer-upper-right-to-lower-left",
+    "style": "mirror"
+  },
+  "fka-k-154142": {
+    "source": "https://www.footballkitarchive.com/hsk-zrinjski-2006-07-home-kit-154142/",
+    "front": "viewer-upper-right-to-lower-left",
+    "style": "mirror"
+  },
+  "fka-k-154146": {
+    "source": "https://www.footballkitarchive.com/hsk-zrinjski-2007-08-away-kit-154146/",
+    "front": "viewer-upper-right-to-lower-left",
+    "style": "mirror"
+  },
+  "fka-k-154129": {
+    "source": "https://www.footballkitarchive.com/hsk-zrinjski-2007-08-home-kit-154129/",
+    "front": "viewer-upper-right-to-lower-left",
+    "style": "mirror"
+  },
+  "fka-k-154134": {
+    "source": "https://www.footballkitarchive.com/hsk-zrinjski-2009-10-home-kit-154134/",
+    "front": "viewer-upper-right-to-lower-left",
+    "style": "mirror"
+  },
+  "fka-k-479743": {
+    "source": "https://www.footballkitarchive.com/hsk-zrinjski-2012-13-away-kit-479743/",
+    "front": "viewer-upper-right-to-lower-left",
+    "style": "mirror"
+  },
+  "fka-k-479744": {
+    "source": "https://www.footballkitarchive.com/hsk-zrinjski-2012-13-third-kit-479744/",
+    "front": "viewer-upper-right-to-lower-left",
+    "style": "mirror"
+  },
+  "fka-k-479742": {
+    "source": "https://www.footballkitarchive.com/hsk-zrinjski-2013-14-home-kit-479742/",
+    "front": "viewer-upper-right-to-lower-left",
+    "style": "mirror"
+  },
+  "fka-k-479740": {
+    "source": "https://www.footballkitarchive.com/hsk-zrinjski-2014-15-home-kit-479740/",
+    "front": "viewer-upper-right-to-lower-left",
+    "style": "mirror"
+  },
+  "fka-k-479738": {
+    "source": "https://www.footballkitarchive.com/hsk-zrinjski-2014-15-third-kit-479738/",
+    "front": "viewer-upper-right-to-lower-left",
+    "style": "mirror"
+  },
+  "fka-k-154121": {
+    "source": "https://www.footballkitarchive.com/hsk-zrinjski-2015-16-away-kit-154121/",
+    "front": "viewer-upper-right-to-lower-left",
+    "style": "mirror"
+  },
+  "fka-k-154127": {
+    "source": "https://www.footballkitarchive.com/hsk-zrinjski-2015-16-third-kit-154127/",
+    "front": "viewer-upper-right-to-lower-left",
+    "style": "mirror"
+  },
+  "fka-k-154148": {
+    "source": "https://www.footballkitarchive.com/hsk-zrinjski-2017-18-third-kit-154148/",
+    "front": "viewer-upper-right-to-lower-left",
+    "style": "mirror"
+  },
+  "fka-k-102799": {
+    "source": "https://www.footballkitarchive.com/hsk-zrinjski-2019-20-home-kit-102799/",
+    "front": "viewer-upper-right-to-lower-left",
+    "style": "mirror"
+  },
+  "cof-k-17": {
+    "source": "/club-kits/zrinjski-mostar/cof/bih_zrinjski_mostar_1_2223.png",
+    "front": "viewer-upper-right-to-lower-left",
+    "style": "mirror"
+  },
+  "cof-k-10": {
+    "source": "/club-kits/zrinjski-mostar/cof/bih_zrinjski_mostar_2_1617.png",
+    "front": "viewer-upper-right-to-lower-left",
+    "style": "mirror"
+  },
+  "cof-k-02": {
+    "source": "/club-kits/zrinjski-mostar/cof/bih_zrinjski_mostar_2_0506.png",
+    "front": "viewer-upper-right-to-lower-left",
+    "style": "mirror"
+  },
+  "cof-k-15": {
+    "source": "https://www.footballkitarchive.com/hsk-zrinjski-2020-21-home-kit-102801/",
+    "front": "viewer-upper-right-to-lower-left",
+    "style": "mirror"
+  },
+  "cof-k-12": {
+    "source": "https://www.footballkitarchive.com/hsk-zrinjski-2018-19-home-kit-102797/",
+    "front": "viewer-upper-right-to-lower-left",
+    "style": "mirror"
+  },
+  "cof-k-09": {
+    "source": "https://www.footballkitarchive.com/hsk-zrinjski-2016-17-home-kit-173653/",
+    "front": "viewer-upper-right-to-lower-left",
+    "style": "mirror"
+  },
+  "cof-k-08": {
+    "source": "https://www.footballkitarchive.com/hsk-zrinjski-2015-16-home-kit-154131/",
+    "front": "viewer-upper-right-to-lower-left",
+    "style": "mirror"
+  },
+  "cof-k-01": {
+    "source": "https://www.footballkitarchive.com/hsk-zrinjski-2005-06-home-kit-154144/",
+    "front": "viewer-upper-right-to-lower-left",
+    "style": "mirror"
+  },
+  "cof-k-06": {
+    "source": "https://www.footballkitarchive.com/hsk-zrinjski-2013-14-away-kit-479741/",
+    "front": "viewer-upper-right-to-lower-left",
+    "style": "mirror"
+  },
+  "photo-k-03": {
+    "source": "https://www.footballkitarchive.com/hsk-zrinjski-2021-22-home-kit-102804/",
+    "front": "viewer-upper-right-to-lower-left",
+    "style": "mirror"
+  }
+}

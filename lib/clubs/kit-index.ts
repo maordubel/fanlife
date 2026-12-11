@@ -2,7 +2,7 @@ import 'server-only'
 import type {ClubData} from './contract'
 import {kitViews} from './gate-content'
 import {kitTypeKey} from './kit-model'
-import {clubKitArtwork,clubKitSourceRows,kitArt} from './kit-sources'
+import {clubKitArtwork,clubKitSourceRows,kitArt,kitSeasonKey} from './kit-sources'
 import {kitFrontOf,measuredSponsor} from './kit-fronts'
 import {kitPartsFor} from './kit-parts'
 import {clubKitArchive} from './kitArchive'
@@ -11,6 +11,7 @@ import {hfkFor} from './kit-hfk'
 import {collectorShirts} from '@/lib/collector/catalog'
 import catalogueReferences from '@/content/manual/kit-catalogue-references.json'
 import atalantaPhotos from '@/content/manual/kit-photos-atalanta.json'
+import zrinjskiSashes from '@/content/manual/kit-sash-zrinjski-mostar.json'
 
 type Medium='garment-photo'|'historical-photo'|'source-image'|'svg-reconstruction'|'render-preview'|'historical-drawing'
 type Basis='record'|'unique-season-type'|'source-record'
@@ -19,9 +20,17 @@ function media(kind:Medium,url:string,source:string|null,basis:Basis='record'):K
  return {kind,url,source,basis}
 }
 const cache=new WeakMap<ClubData,ReturnType<typeof buildIndex>>()
-const seasonType=(season:string,type:string)=>JSON.stringify([season,kitTypeKey(type)])
+const seasonType=(season:string,type:string)=>JSON.stringify([kitSeasonKey(season),kitTypeKey(type)])
 const catalogueById=new Map(catalogueReferences.map(row=>[row.id,row]))
 const historical=new Map(atalantaPhotos.map(p=>[p.id,p]))
+const fkaId=(value:string)=>/(?:^|-)fka-(?:k-)?(\d+)$/.exec(value)?.[1]
+
+/** The cutout pipeline stores accepted garment photographs separately from catalogue renderings. */
+function indexedGarmentPhoto(club:string,row:{id:string;image?:string|null}){
+ const number=fkaId(row.id)
+ if(!number||row.image!==`/club-kits/${club}/photos/fka-${number}.webp`)return null
+ return row.image
+}
 
 function buildIndex(data:ClubData) {
  const club=data.identity.id, kits=kitViews(data)
@@ -33,28 +42,48 @@ function buildIndex(data:ClubData) {
   const key=seasonType(photo.season,photo.type),group=shopBySeason.get(key)??[]
   group.push(photo);shopBySeason.set(key,group)
  }
- const cutouts=(clubKitArchive(club)?.records??[]).filter(p=>p.usableInApp)
- const cutoutById=new Map(cutouts.flatMap(p=>{
+ const references=clubKitArchive(club)?.records??[]
+ const cutouts=references.filter(p=>p.usableInApp&&!p.seasonAmbiguous)
+ const documentedWorn=references.filter(p=>p.photoKind==='worn'&&p.cutQuality==='ok'&&!p.seasonAmbiguous)
+ const cutoutById=new Map([...documentedWorn,...cutouts].flatMap(p=>{
   const id=/-(\d+)\/?$/.exec(p.sourcePage)?.[1]
   return id?[[id,p] as const]:[]
  }))
+ const artwork=clubKitArtwork(club)
+ const photoRows=new Map(artwork.filter(row=>indexedGarmentPhoto(club,row)).map(row=>[row.id,row]))
+ const sourceUrls=new Map((data.sources??[]).map(source=>[source.id,source.url]))
  const worker=club==='hapoel-tel-aviv'?collectorShirts():[]
  const used=new Set<string>()
  const records=kits.map(kit=>{
   const ids=[kit.id,...(kit.also??[])], assets:KitMedia[]=[]
   const front=kitFrontOf(kit)
   const key=seasonType(kit.season,kit.type)
+  const sashRefs=club==='zrinjski-mostar'?zrinjskiSashes as Record<string,{source:string}>:{}
+  const exactReferences=new Set(ids.flatMap(id=>{
+   const local=id.startsWith(club+':')?id.slice(club.length+1):id
+   return [id,sashRefs[local]?.source??'']
+  }))
   const candidate=kitArt(club,kit.id,kit.season,kit.type,kit.also)
   const art=candidate?.matchedBy==='unique-season-type'&&bySeason.get(key)!==1?null:candidate
   if(front)assets.push(media('garment-photo',front.photo,front.source))
-  for(const id of ids){
-   const number=/fka-k-(\d+)$/.exec(id)?.[1],p=number?cutoutById.get(number):null
-   if(p)assets.push(media('garment-photo','/kits/'+club+'/'+p.file.split('/').pop(),p.sourcePage))
+  for(const id of exactReferences){
+   const number=/(?:fka-k-|-kit-)(\d+)\/?$/.exec(id)?.[1],p=number?cutoutById.get(number):null
+   if(p?.seasonLabel&&seasonType(p.seasonLabel,p.typeRaw||p.variant)===key)assets.push(media(p.usableInApp?'garment-photo':'historical-photo','/kits/'+club+'/'+p.file.split('/').pop(),p.sourcePage))
    const archive=historical.get(id)
    if(archive)assets.push(media('historical-photo',archive.file,archive.sourceUrl))
   }
   const shortIds=new Set(ids.map(id=>id.startsWith(club+':')?id.slice(club.length+1):id))
   for(const p of worker)if(p.kitId&&shortIds.has(p.kitId))assets.push(media('garment-photo',p.src,null))
+  for(const id of ids){
+   const local=id.startsWith(club+':')?id.slice(club.length+1):id
+   const row=photoRows.get(local)
+   if(!row||seasonType(row.season,row.type)!==key)continue
+   const photo=indexedGarmentPhoto(club,row)
+   const sourceId=fkaId(row.id)
+   const source=kit.sources.map(id=>sourceUrls.get(id)).find(url=>
+    url&&/^https:\/\/(?:www\.)?footballkitarchive\.com\//.test(url)&&url.endsWith(`-${sourceId}/`))
+   if(photo)assets.push(media('garment-photo',photo,source??row.reference??null))
+  }
   const options=shopBySeason.get(key)??[]
   if(bySeason.get(key)===1&&options.length===1){
    const p=options[0]!
@@ -81,17 +110,19 @@ function buildIndex(data:ClubData) {
   if(asset.url==='/kits/fka-2026-27-away.webp'||used.has(asset.url))return
   used.add(asset.url);supplements.push({id:[club,origin,id].join(':'),season,type,asset})
  }
- for(const p of cutouts)add('cutout',p.slug,p.seasonLabel,p.variant,media('garment-photo','/kits/'+club+'/'+p.file.split('/').pop(),p.sourcePage,'source-record'))
+ for(const p of [...cutouts,...documentedWorn])add('cutout',p.slug,p.seasonLabel,p.variant,media(p.usableInApp?'garment-photo':'historical-photo','/kits/'+club+'/'+p.file.split('/').pop(),p.sourcePage,'source-record'))
  for(const p of worker)add('worker',p.slug,p.seasonLabel,p.variant,media('garment-photo',p.src,null,'source-record'))
  for(const p of cfs?.kits??[])add('catalogue',p.image,p.season,p.type,media('garment-photo',p.image,p.credit?.page??p.page??p.credit?.url??cfs?.source.archivePage??null,'source-record'))
  for(const p of hfkFor(club)?.kits??[])add('hfk',p.id,p.period,p.type,media('historical-drawing',p.image,p.page,'source-record'))
  function indexSource(row:{id:string;season:string;type:string},asset:KitMedia){
   if(used.has(asset.url))return
   const owner=byId.get(club+':'+row.id)??byId.get(row.id)
-  if(owner){owner.assets.push({...asset,basis:'record'});used.add(asset.url)}
+  if(owner&&seasonType(owner.kit.season,owner.kit.type)===seasonType(row.season,row.type)){owner.assets.push({...asset,basis:'record'});used.add(asset.url)}
   else add(asset.kind,row.id,row.season,row.type,asset)
  }
- for(const row of clubKitArtwork(club)){
+ for(const row of artwork){
+  const photo=indexedGarmentPhoto(club,row)
+  if(photo)add('indexed-photo',row.id,row.season,row.type,media('garment-photo',photo,row.reference??null,'source-record'))
   indexSource(row,media('svg-reconstruction','/club-kits/'+club+'/svg/'+row.id+'.svg',row.reference??null,'source-record'))
  }
  for(const row of clubKitSourceRows(club)){

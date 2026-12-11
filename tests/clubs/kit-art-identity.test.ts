@@ -1,6 +1,6 @@
 import {describe, expect, it, vi} from 'vitest'
 vi.mock('server-only',()=>({}))
-import {matchKitArt, type KitArtRow} from '@/lib/clubs/kit-sources'
+import {kitSeasonKey, matchKitArt, type KitArtRow} from '@/lib/clubs/kit-sources'
 import {kitTypeKey} from '@/lib/clubs/kit-model'
 import {cfsFor,cfsPhoto} from '@/lib/clubs/kit-cfs'
 
@@ -40,4 +40,13 @@ it('does not use a goalkeeper product photograph as an Olympiacos home shirt',()
  expect(set.kits.find(k=>k.image===keeper)?.type).toBe('gk')
  const home=cfsPhoto('olympiacos','2004/05','home')
  expect(home).not.toBe(keeper)
+})
+
+it('checks season and type even for exact ids and folded aliases',()=>{
+ const rows=[row('known',{season:'1999–2000'})]
+ expect(kitSeasonKey('1999/00')).toBe('1999/2000')
+ expect(kitSeasonKey('1999')).not.toBe(kitSeasonKey('1999/00'))
+ expect(matchKitArt(rows,'x','known','1999/00','home')?.id).toBe('known')
+ expect(matchKitArt(rows,'x','known','1998/99','home')).toBeNull()
+ expect(matchKitArt(rows,'x','other','1999/00','away',['known'])).toBeNull()
 })
