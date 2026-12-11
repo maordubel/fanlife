@@ -7,7 +7,7 @@ import { kitViews, type KitView } from '@/lib/clubs/gate-content'
 import { CORE_CLUB_IDS, loadClub } from '@/lib/clubs/resolver'
 import { REGISTRY } from '@/lib/master/registry'
 import { cfsFor } from '@/lib/clubs/kit-cfs'
-import { clubKitIndex } from '@/lib/clubs/kit-index'
+import { clubKitIndex, displayKitMedia, preferredKitMedia, type KitMedia } from '@/lib/clubs/kit-index'
 import { kitTypeKey } from '@/lib/clubs/kit-model'
 
 /**
@@ -27,8 +27,8 @@ import { kitTypeKey } from '@/lib/clubs/kit-model'
  *   away shirt") — so a shirt is never shown without its club. The field name is The Worker's.
  * - Nothing is a spoiler in FAN LIFE: the gate-4 shield belongs to The Worker's Hebrew game.
  */
-export type FanShirt = CollectorShirt & { club: string; clubName: string; kit: (Pick<KitView, 'id' | 'design' | 'colours' | 'season'> & Partial<Pick<KitView, 'shorts' | 'socks'>>) | null }
-export type FanAuctionShirt = AuctionShirt & { club: string; clubName: string; kit: FanShirt['kit'] }
+export type FanShirt = CollectorShirt & { club: string; clubName: string; archiveId?: string; media?: KitMedia | null; kit: (Pick<KitView, 'id' | 'design' | 'colours' | 'season'> & Partial<Pick<KitView, 'shorts' | 'socks'>>) | null }
+export type FanAuctionShirt = AuctionShirt & { club: string; clubName: string; archiveId?: string; media?: KitMedia | null; kit: FanShirt['kit'] }
 
 const VARIANT: Record<string, string> = { home: 'Home', away: 'Away', third: 'Third', fourth: 'Fourth', gk: 'Goalkeeper', special: 'Special' }
 const label = (v: string) => VARIANT[v.toLowerCase()] ?? v.charAt(0).toUpperCase() + v.slice(1)
@@ -51,7 +51,8 @@ export function fanShirts(): Promise<FanShirt[]> {
     const hapoel = REGISTRY.find((c) => c.id === 'hapoel-tel-aviv')!
     // Hapoel Tel Aviv's photographed shirts carry the archive's kit of the same shirt (by kit id, else one kit of that season and
     // type), so every surface that draws them — the closet, the personal prints — wears the shared drawing and colours
-    const hapoelKits = kitViews((await loadClub(hapoel.id))?.data ?? ({ kits: [] } as never))
+    const hapoelPack = await loadClub(hapoel.id)
+    const hapoelKits = kitViews(hapoelPack?.data ?? ({ kits: [] } as never))
     const kitOf = (shirt: { kitId: string | null; seasonLabel: string | null; year: number; variant: string }) => {
       const season = shirt.seasonLabel ?? `${shirt.year}/${String((shirt.year + 1) % 100).padStart(2, '0')}`
       const exact = shirt.kitId ? hapoelKits.find((k) => k.id === shirt.kitId || k.id.endsWith(`:${shirt.kitId}`) || k.also?.includes(shirt.kitId!)) : null
@@ -61,7 +62,7 @@ export function fanShirts(): Promise<FanShirt[]> {
     }
     for (const shirt of collectorShirts()) {
       const k = kitOf(shirt)
-      out.push({ ...shirt, variantHe: `${hapoel.name} ${label(shirt.variant).toLowerCase()}`, spoiler: null, club: hapoel.id, clubName: hapoel.name,
+      out.push({ ...shirt, archiveId: shirt.kitId && k ? k.id : `${hapoel.id}:worker:${shirt.slug}`, media: shirt.src && shirt.src !== '/kits/fka-2026-27-away.webp' ? {kind:'garment-photo',url:shirt.src,source:null,basis:'record'} : null, variantHe: `${hapoel.name} ${label(shirt.variant).toLowerCase()}`, spoiler: null, club: hapoel.id, clubName: hapoel.name,
         kit: k ? { id: k.id, design: k.design, colours: k.colours, season: k.season, shorts: k.shorts ?? null, socks: k.socks ?? null } : null })
     }
     for (const id of CORE_CLUB_IDS) {
@@ -76,6 +77,8 @@ export function fanShirts(): Promise<FanShirt[]> {
         out.push({
           slug: fanSlug(club.sub, kit.id),
           src: record.photo ?? '',
+          archiveId: record.id,
+          media: displayKitMedia(preferredKitMedia(record.assets)),
           seasonLabel: kit.season,
           yearRaw: year,
           seasonAmbiguous: false,
@@ -105,7 +108,9 @@ export function fanShirts(): Promise<FanShirt[]> {
         if (year === null) continue
         out.push({
           slug: fanSlug(club.sub, `cfs-${k.type}-${k.season}`),
-          src: k.image, seasonLabel: k.season, yearRaw: year, seasonAmbiguous: false, year, decade: Math.floor(year / 10) * 10,
+          src: k.image, archiveId: `${id}:catalogue:${k.id}`,
+          media: {kind:'garment-photo',url:k.image,source:k.credit?.page??k.page??k.credit?.url??set.source.archivePage??null,basis:'source-record'},
+          seasonLabel: k.season, yearRaw: year, seasonAmbiguous: !!k.seasonAmbiguous, year, decade: Math.floor(year / 10) * 10,
           variant: k.type as FanShirt['variant'], variantHe: `${club.name} ${label(k.type).toLowerCase()}`, kitId: null, spoiler: null,
           club: club.id, clubName: club.name, kit: null,
         })
@@ -126,7 +131,7 @@ export async function fanAuctionShirts(): Promise<Record<string, FanAuctionShirt
   for (const shirt of await fanShirts()) {
     const approx = shirt.seasonAmbiguous || !shirt.seasonLabel
     out[shirt.slug] = {
-      slug: shirt.slug, src: shirt.src, season: approx ? String(shirt.yearRaw ?? shirt.year) : (shirt.seasonLabel as string), approx,
+      slug: shirt.slug, src: shirt.src, media: shirt.media, archiveId: shirt.archiveId, season: approx ? String(shirt.yearRaw ?? shirt.year) : (shirt.seasonLabel as string), approx,
       variantHe: shirt.variantHe, kitId: shirt.kitId, spoiler: false, club: shirt.club, clubName: shirt.clubName, kit: shirt.kit,
     }
   }

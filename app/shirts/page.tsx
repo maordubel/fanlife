@@ -4,7 +4,8 @@ import Link from 'next/link'
 import { FanPage } from '@/components/fanlife/FanPage'
 import { ShirtShelf } from '@/components/fanlife/ShirtShelf'
 import { fl } from '@/lib/fanlife/copy'
-import { fanShirts, type FanShirt } from '@/lib/fanlife/catalog'
+import { albumShirts, openAlbumClubIds, type ArchiveAlbumShirt } from '@/lib/fanlife/shirt-archive'
+import { DEFAULT_CLUB } from '@/lib/master/registry'
 import { livery, wearLivery } from '@/lib/club-livery'
 import { Badge } from '@/components/clubs/Badge'
 
@@ -18,12 +19,12 @@ export const dynamic = 'force-dynamic'
  * and marks the shirt; `?club=` picks a club; `?decade=` a decade (all of them when absent). Clubs are in a–z order.
  */
 export default async function ShirtsPage({ searchParams }: { searchParams: { shirt?: string; club?: string; decade?: string } }) {
-  const all = await fanShirts()
+  const all = await albumShirts(await openAlbumClubIds())
   const names = new Map(all.map((s) => [s.club, s.clubName]))
   const clubs = [...names.keys()].sort((a, b) => names.get(a)!.localeCompare(names.get(b)!))
   const focus = typeof searchParams.shirt === 'string' ? searchParams.shirt : null
   const focused = focus ? all.find((s) => s.slug === focus) ?? null : null
-  const club = focused?.club ?? (searchParams.club && names.has(searchParams.club) ? searchParams.club : clubs[0]!)
+  const club = focused?.club ?? (searchParams.club && names.has(searchParams.club) ? searchParams.club : clubs[0] ?? DEFAULT_CLUB)
   const rows = all.filter((s) => s.club === club).sort((a, b) => a.year - b.year)
   const decades = [...new Set(rows.map((s) => s.decade))].sort((a, b) => a - b)
   const asked = Number(searchParams.decade)
@@ -33,7 +34,7 @@ export default async function ShirtsPage({ searchParams }: { searchParams: { shi
   const l = livery(club)
   const href = (c: string, d: number | 'all' | null = null) => `/shirts?club=${encodeURIComponent(c)}${d ? `&decade=${d}` : ''}`
   const at = decade === null ? -1 : decades.indexOf(decade)
-  const pages: { d: number; shirts: FanShirt[] }[] = (decade === null ? decades : [decade]).map((d) => ({ d, shirts: rows.filter((s) => s.decade === d) }))
+  const pages: { d: number; shirts: ArchiveAlbumShirt[] }[] = (decade === null ? decades : [decade]).map((d) => ({ d, shirts: rows.filter((s) => s.decade === d) }))
 
   return (
     <FanPage active="shirts" mast="full" spread title={fl('shirts.title')} sub={fl('shirts.sub')} kicker={fl('shirts.kicker')}
@@ -57,6 +58,7 @@ export default async function ShirtsPage({ searchParams }: { searchParams: { shi
 
         <section className="wkc-sec" aria-labelledby="shirts-decades" style={wearLivery(l)}>
           <div className="wkc-h2"><h2 id="shirts-decades" className="wk-head wkc-h2-head wkc-shirts-club"><Badge club={l ?? { id: club, initials: '' }} />{fl('shirts.byDecade', { club: names.get(club)! })}</h2><span className="wk-k wk-muted">{fl('shirts.count', { n: rows.length })}</span></div>
+          {names.has(club) && <p><Link className="wk-k min-h-tap" href={`/clubs/${club}/kit-archive`}>Full club archive →</Link> · <a className="wk-k min-h-tap" href="/shirts/index.json" download>Download kit index</a></p>}
           <nav className="wkc-decades" aria-label={fl('shirts.byDecade', { club: names.get(club)! })}>
             <Link href={href(club, 'all')} aria-current={decade === null ? 'page' : undefined}><b>{fl('shirts.all')}</b><small>{fl('shirts.count', { n: rows.length })}</small><i aria-hidden="true" style={{ inlineSize: '100%' }} /></Link>
             {decades.map((d) => {
@@ -81,7 +83,7 @@ export default async function ShirtsPage({ searchParams }: { searchParams: { shi
                 <span><i className="wk-tag orange" aria-hidden="true">{fl('shirts.tag.market')}</i>{fl('shirts.market')}</span>
               </p>
             ) : null}
-            <ShirtShelf shirts={p.shirts} focus={focus} limit={decade === null ? 10 : 15} />
+            <ShirtShelf key={`${club}:${p.d}`} shirts={p.shirts} focus={focus} limit={decade === null ? 10 : 15} />
           </section>
         ))}
         {decade !== null ? (
