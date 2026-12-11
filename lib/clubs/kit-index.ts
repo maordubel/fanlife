@@ -51,7 +51,7 @@ function buildIndex(data:ClubData) {
  }))
  const artwork=clubKitArtwork(club)
  const photoRows=new Map(artwork.filter(row=>indexedGarmentPhoto(club,row)).map(row=>[row.id,row]))
- const sourceUrls=new Map(data.sources.map(source=>[source.id,source.url]))
+ const sourceUrls=new Map((data.sources??[]).map(source=>[source.id,source.url]))
  const worker=club==='hapoel-tel-aviv'?collectorShirts():[]
  const used=new Set<string>()
  const records=kits.map(kit=>{
