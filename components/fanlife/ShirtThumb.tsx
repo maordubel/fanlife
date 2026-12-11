@@ -1,10 +1,11 @@
 'use client'
 
 import { KitPlate } from '@/components/clubs/games/KitPlate'
+import type { KitMedia } from '@/lib/clubs/kit-index'
 import type { CollectorShirt } from '@/lib/collector/types'
 import { shirtDateText } from '@/lib/fanlife/collector/cards'
 
-type Drawn = { kit?: { id: string; design: string | null; colours: string[]; season: string; shorts?: { colour: string; trim: string | null } | null; socks?: { colour: string; trim: string | null } | null } | null; clubName?: string }
+type Drawn = { media?: KitMedia | null; archiveId?: string; kit?: { id: string; design: string | null; colours: string[]; season: string; shorts?: { colour: string; trim: string | null } | null; socks?: { colour: string; trim: string | null } | null } | null; clubName?: string }
 
 /**
  * A shirt in FAN LIFE's closet, market and auction: the archive's photograph where the club has
@@ -15,6 +16,11 @@ type Drawn = { kit?: { id: string; design: string | null; colours: string[]; sea
 export function ShirtThumb({ shirt, className = '' }: { shirt: (CollectorShirt & Drawn) | undefined; shielded?: boolean; onUncover?: () => void; className?: string }) {
   if (!shirt) return <span className={`fl-thumb-empty block aspect-square w-full ${className}`} />
   const alt = `${shirt.variantHe} · ${shirtDateText(shirt)}`
+  if (shirt.media) return (
+    // eslint-disable-next-line @next/next/no-img-element -- preserve the archive asset and its precise drawing
+    <img src={shirt.media.url} alt={alt} width={760} height={760} loading="lazy" decoding="async" data-kit-id={shirt.archiveId} data-archive-medium={shirt.media.kind} data-archive-photo={shirt.media.kind==='garment-photo'||shirt.media.kind==='historical-photo'?'':undefined} className={`block aspect-square h-auto w-full object-contain ${className}`} />
+  )
+  if ('media' in shirt && shirt.media === null) return <span className={`fl-thumb-empty block aspect-square w-full ${className}`} role="img" aria-label={`${alt} · Image not documented`} />
   if (!shirt.src && !shirt.kit && (shirt as { world?: unknown }).world) {
     // a club outside the archive and no photograph yet: a printed shirt-shaped tag with the club's name, never a guess at its colours
     return (

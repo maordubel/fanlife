@@ -5,7 +5,7 @@ import albumClubs from '@/content/generated/album-clubs.json'
 import {pressMark, stickerCode, type Pressed as Press} from '@/lib/album/view'
 import type {ClubData} from '@/lib/clubs/contract'
 import {crestFor} from '@/lib/clubs/crest'
-import {clubKitIndex} from '@/lib/clubs/kit-index'
+import {clubKitIndex,displayKitMedia} from '@/lib/clubs/kit-index'
 import {kitTypeKey} from '@/lib/clubs/kit-model'
 import {clubBank} from '@/lib/clubs/trivia-deck'
 import {normKey} from '@/lib/clubs/trivia-bank'
@@ -31,7 +31,8 @@ export const lifeWing = (id: string): StickerWing => ({id, name: CLUBS[id]?.name
 export function lifeThings(club: ClubData): HoodThings {
   const id = club.identity.id
   const byYear = new Map<number, KitThing>()
-  for (const {kit: k, id: kitId, svg: src} of clubKitIndex(club).records) {
+  for (const {kit: k, id: kitId, assets} of clubKitIndex(club).records) {
+    const src = displayKitMedia(assets.find(asset=>asset.kind==='svg-reconstruction'&&!asset.approximate)??null)?.url
     if (kitTypeKey(k.type) !== 'home') continue
     const year = Number(/^(\d{4})/.exec(k.season)?.[1])
     if (!Number.isFinite(year) || !src || byYear.has(year)) continue

@@ -4,12 +4,11 @@ import Link from 'next/link'
 import { useEffect, useState } from 'react'
 
 import { HaveWantBar } from '@/components/fanlife/collector/HaveWantBar'
-import { ShirtThumb } from '@/components/fanlife/ShirtThumb'
 import { shirtSignals } from '@/lib/collector/api'
 import type { ShirtSignal } from '@/lib/collector/types'
 import { fl } from '@/lib/fanlife/copy'
 import { shirtDateText } from '@/lib/fanlife/collector/cards'
-import type { FanShirt } from '@/lib/fanlife/catalog'
+import type { ArchiveAlbumShirt } from '@/lib/fanlife/shirt-archive'
 
 /**
  * One club's shirts in the archive, and the archive's own "I have it / I'm looking for it" — The
@@ -17,17 +16,31 @@ import type { FanShirt } from '@/lib/fanlife/catalog'
  * writes to the same closet the closet, the market and the auction read.
  */
 /** the kit's own word — "away", "third" — without the club the album page already names */
-function kitWord(s: FanShirt): string {
+function kitWord(s: ArchiveAlbumShirt): string {
   return s.variantHe.startsWith(s.clubName) ? s.variantHe.slice(s.clubName.length).trim() || s.variantHe : s.variantHe
 }
 
-export function ShirtShelf({ shirts, focus, limit }: { shirts: FanShirt[]; focus: string | null; /** how many show before "Show all" — it opens in place, nothing scrolls sideways */ limit?: number }) {
+const mediaLabel = (media: ArchiveAlbumShirt['media']) => {
+  if (!media) return 'Image not documented'
+  if (media.kind === 'garment-photo' || media.kind === 'historical-photo') return 'Photograph'
+  if (media.kind === 'source-image') return 'Source image'
+  return 'Illustration'
+}
+
+function ArchiveImage({ shirt }: { shirt: ArchiveAlbumShirt }) {
+  if (!shirt.media) return <span className="wk-k">{mediaLabel(null)}</span>
+  // The documented cutout or SVG ships unchanged.
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src={shirt.media.url} alt={`${shirtDateText(shirt)} ${shirt.variantHe} · ${mediaLabel(shirt.media)}`} width={240} height={240} loading="lazy" decoding="async" data-archive-photo={shirt.media.kind==='garment-photo'||shirt.media.kind==='historical-photo'?'':undefined} style={{width:'100%',height:'100%',objectFit:'contain'}} />
+}
+
+export function ShirtShelf({ shirts, focus, limit }: { shirts: ArchiveAlbumShirt[]; focus: string | null; /** how many show before "Show all" — it opens in place, nothing scrolls sideways */ limit?: number }) {
   const [all, setAll] = useState(() => !limit || shirts.length <= limit || shirts.slice(limit).some((s) => s.slug === focus))
   const [open, setOpen] = useState<string | null>(shirts.some((s) => s.slug === focus) ? focus : null)
   const [signals, setSignals] = useState<Record<string, ShirtSignal>>({})
   useEffect(() => {
     let alive = true
-    const slugs = shirts.map((s) => s.slug)
+    const slugs = shirts.filter(s => !s.sourceOnly).map((s) => s.slug)
     void (async () => {
       for (let i = 0; i < slugs.length; i += 200) {
         const rows = await shirtSignals(slugs.slice(i, i + 200))
@@ -54,9 +67,9 @@ export function ShirtShelf({ shirts, focus, limit }: { shirts: FanShirt[]; focus
         {(all ? shirts : shirts.slice(0, limit)).map((s) => {
           const sig = signals[s.slug]
           return (
-            <li key={s.slug} id={s.slug} data-focus={s.slug === open || undefined}>
+            <li key={s.slug} id={s.slug} data-kit-id={s.archiveId} data-archive-medium={s.media?.kind ?? 'missing'} data-focus={s.slug === open || undefined}>
               <button type="button" className="fl-shirt-open min-h-tap" onClick={() => setOpen(s.slug)} aria-haspopup="dialog">
-                <span className="wkc-tile-pic"><ShirtThumb shirt={s} /></span>
+                <span className="wkc-tile-pic"><ArchiveImage shirt={s} /></span>
                 <b className="wk-num">{shirtDateText(s)}</b>
                 <small>{kitWord(s)}{sig?.youHave ? <span className="sr-only"> · {fl('shirts.hold')}</span> : null}{sig?.youWant ? <span className="sr-only"> · {fl('shirts.looking')}</span> : null}</small>
               </button>
@@ -73,12 +86,13 @@ export function ShirtShelf({ shirts, focus, limit }: { shirts: FanShirt[]; focus
         <div className="fl-shirt-pop z-[60]" role="dialog" aria-modal="true" aria-label={`${shirt.clubName} · ${shirtDateText(shirt)}`} onClick={(e) => { if (e.target === e.currentTarget) setOpen(null) }}>
           <section className="fl-shirt-sheet">
             <button type="button" className="fl-shirt-pop-x min-h-tap" onClick={() => setOpen(null)} aria-label={fl('shirts.close')}>✕</button>
-            <div className="fl-shirt-sheet-pic"><ShirtThumb shirt={shirt} /></div>
+            <div className="fl-shirt-sheet-pic"><ArchiveImage shirt={shirt} /></div>
             <div>
               <p className="wk-banner">{shirt.clubName}</p>
               <h3>{shirtDateText(shirt)} · {shirt.variantHe}</h3>
-              <HaveWantBar slug={shirt.slug} kitId={shirt.kitId} dateLabel={shirtDateText(shirt)} variantHe={shirt.variant === 'home' ? null : shirt.variantHe} signal={signals[shirt.slug]} onSignal={(next) => setSignals((p) => ({ ...p, [shirt.slug]: next }))} />
-              <p className="fl-shirt-links"><Link href={`/market?slug=${encodeURIComponent(shirt.slug)}`}>{fl('shirts.market')} →</Link></p>
+              <p className="wk-k">{mediaLabel(shirt.media)} · <bdi>{shirt.archiveId}</bdi>{shirt.media?.source && <> · <a href={shirt.media.source}>Source</a></>}</p>
+              {!shirt.sourceOnly && <HaveWantBar slug={shirt.slug} kitId={shirt.kitId} dateLabel={shirtDateText(shirt)} variantHe={shirt.variant === 'home' ? null : shirt.variantHe} signal={signals[shirt.slug]} onSignal={(next) => setSignals((p) => ({ ...p, [shirt.slug]: next }))} />}
+              {!shirt.sourceOnly && <p className="fl-shirt-links"><Link href={`/market?slug=${encodeURIComponent(shirt.slug)}`}>{fl('shirts.market')} →</Link></p>}
             </div>
           </section>
         </div>

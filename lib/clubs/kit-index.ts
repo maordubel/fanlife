@@ -1,4 +1,5 @@
 import 'server-only'
+import { KIT_ART_VERSION } from './kit-art-version'
 import type {ClubData} from './contract'
 import {kitViews} from './gate-content'
 import {kitTypeKey} from './kit-model'
@@ -15,7 +16,24 @@ import zrinjskiSashes from '@/content/manual/kit-sash-zrinjski-mostar.json'
 
 type Medium='garment-photo'|'historical-photo'|'source-image'|'svg-reconstruction'|'render-preview'|'historical-drawing'
 type Basis='record'|'unique-season-type'|'source-record'
-export type KitMedia={kind:Medium;url:string;source:string|null;basis:Basis}
+export type KitMedia={kind:Medium;url:string;source:string|null;basis:Basis;approximate?:boolean}
+const mediumRank: Record<KitMedia['kind'], number> = {
+  'garment-photo': 0, 'historical-photo': 1, 'source-image': 2,
+  'svg-reconstruction': 3, 'historical-drawing': 4, 'render-preview': 5,
+}
+
+export function preferredKitMedia(assets: readonly KitMedia[]): KitMedia | null {
+  return assets.reduce<KitMedia | null>((best, asset) => {
+    if (asset.kind === 'render-preview' || (asset.kind === 'svg-reconstruction' && asset.approximate)) return best
+    return !best || mediumRank[asset.kind] < mediumRank[best.kind] ? asset : best
+  }, null)
+}
+
+export function displayKitMedia(asset: KitMedia | null): KitMedia | null {
+  if (asset?.kind !== 'svg-reconstruction') return asset
+  return { ...asset, url: `${asset.url}?v=${KIT_ART_VERSION}` }
+}
+
 function media(kind:Medium,url:string,source:string|null,basis:Basis='record'):KitMedia {
  return {kind,url,source,basis}
 }
@@ -90,7 +108,7 @@ function buildIndex(data:ClubData) {
    if(!p.seasonAmbiguous&&!p.longSleeve)assets.push(media('garment-photo',p.image,p.credit?.page??p.page??p.credit?.url??cfs?.source.archivePage??null,'unique-season-type'))
   }
   if(art?.image)assets.push(media('source-image',art.image,art.reference,art.matchedBy))
-  if(art)assets.push(media('svg-reconstruction',art.svg,art.reference,art.matchedBy))
+  if(art)assets.push({...media('svg-reconstruction',art.svg,art.reference,art.matchedBy),approximate:art.approximate})
   if(art?.preview)assets.push(media('render-preview',art.preview,art.reference,art.matchedBy))
   for(const id of ids){
    const ref=catalogueById.get(id)
@@ -102,7 +120,7 @@ function buildIndex(data:ClubData) {
   for(const a of unique)used.add(a.url)
   return {id:kit.id,aliases:ids.slice(1),kit,assets:unique,parts:kitPartsFor(club,kit),
    sponsorBox:measuredSponsor(front),shirtOutline:front?.outline,approximate:art?.approximate??null,
-   photo:unique.find(a=>a.kind==='garment-photo')?.url??null,svg:art?.image&&!art.approximate?art.svg:null}
+   photo:unique.find(a=>a.kind==='garment-photo')?.url??null,svg:art&&!art.approximate?art.svg:null}
  })
  const byId=new Map(records.flatMap(row=>[row.id,...row.aliases].map(id=>[id,row] as const)))
  const supplements:{id:string;season:string|null;type:string;asset:KitMedia}[]=[]
@@ -112,7 +130,7 @@ function buildIndex(data:ClubData) {
  }
  for(const p of [...cutouts,...documentedWorn])add('cutout',p.slug,p.seasonLabel,p.variant,media(p.usableInApp?'garment-photo':'historical-photo','/kits/'+club+'/'+p.file.split('/').pop(),p.sourcePage,'source-record'))
  for(const p of worker)add('worker',p.slug,p.seasonLabel,p.variant,media('garment-photo',p.src,null,'source-record'))
- for(const p of cfs?.kits??[])add('catalogue',p.image,p.season,p.type,media('garment-photo',p.image,p.credit?.page??p.page??p.credit?.url??cfs?.source.archivePage??null,'source-record'))
+ for(const p of cfs?.kits??[])add('catalogue',p.id,p.seasonAmbiguous?null:p.season,p.type,media('garment-photo',p.image,p.credit?.page??p.page??p.credit?.url??cfs?.source.archivePage??null,'source-record'))
  for(const p of hfkFor(club)?.kits??[])add('hfk',p.id,p.period,p.type,media('historical-drawing',p.image,p.page,'source-record'))
  function indexSource(row:{id:string;season:string;type:string},asset:KitMedia){
   if(used.has(asset.url))return
@@ -123,7 +141,7 @@ function buildIndex(data:ClubData) {
  for(const row of artwork){
   const photo=indexedGarmentPhoto(club,row)
   if(photo)add('indexed-photo',row.id,row.season,row.type,media('garment-photo',photo,row.reference??null,'source-record'))
-  indexSource(row,media('svg-reconstruction','/club-kits/'+club+'/svg/'+row.id+'.svg',row.reference??null,'source-record'))
+  indexSource(row,{...media('svg-reconstruction','/club-kits/'+club+'/svg/'+row.id+'.svg',row.reference??null,'source-record'),approximate:!!row.readUnsure})
  }
  for(const row of clubKitSourceRows(club)){
   if(row.image)indexSource(row,media('source-image',row.image,row.reference??null,'source-record'))
