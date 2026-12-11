@@ -1,5 +1,397 @@
 [
   {
+    "clubId": "aek-athens",
+    "on": "2026-12-08",
+    "home": "AEK Athens",
+    "away": "Galatasaray",
+    "homeGoals": 3,
+    "awayGoals": 3,
+    "competition": "UEFA Champions League",
+    "source": {
+      "url": "https://www.sofascore.com/football/match/aek-athens-galatasaray/llbsapb",
+      "publisher": "Sofascore",
+      "checkedAt": "2026-12-11"
+    },
+    "scorers": [
+      {
+        "player": "Luka Jović",
+        "minute": 25,
+        "side": "home",
+        "kind": "penalty"
+      },
+      {
+        "player": "Lucas Torreira",
+        "minute": 41,
+        "side": "away"
+      },
+      {
+        "player": "Barış Alper Yılmaz",
+        "minute": 49,
+        "side": "away"
+      },
+      {
+        "player": "Zini",
+        "minute": 66,
+        "side": "home"
+      },
+      {
+        "player": "Barış Alper Yılmaz",
+        "minute": 69,
+        "side": "away"
+      },
+      {
+        "player": "Zini",
+        "minute": 90,
+        "side": "home",
+        "added": 2
+      }
+    ]
+  },
+  {
+    "clubId": "al-ahly",
+    "on": "2026-12-06",
+    "home": "ASKO Kara",
+    "away": "Al Ahly",
+    "homeGoals": 0,
+    "awayGoals": 2,
+    "competition": "CAF Confederation Cup",
+    "source": {
+      "url": "https://flashsportapp.com/en/football/match/asc-kara-al-ahly-2026-12-06-1647729/",
+      "publisher": "FlashSport",
+      "checkedAt": "2026-12-11"
+    },
+    "scorers": [
+      {
+        "player": "Yasser Ibrahim Hanafi",
+        "minute": 85,
+        "side": "away"
+      },
+      {
+        "player": "Aqtay Abdallah",
+        "minute": 90,
+        "side": "away",
+        "added": 3
+      }
+    ]
+  },
+  {
+    "clubId": "atalanta",
+    "on": "2026-12-10",
+    "home": "Riga FC",
+    "away": "Atalanta",
+    "homeGoals": 1,
+    "awayGoals": 6,
+    "competition": "UEFA Conference League",
+    "source": {
+      "url": "https://www.atalanta.it/news/uecl-md5-riga-atalanta-cronaca-testuale-10-12-2026",
+      "publisher": "Atalanta BC",
+      "checkedAt": "2026-12-11"
+    },
+    "scorers": [
+      {
+        "player": "Éderson",
+        "minute": 14,
+        "side": "away"
+      },
+      {
+        "player": "Jonathan Rowe",
+        "minute": 38,
+        "side": "away"
+      },
+      {
+        "player": "Charles De Ketelaere",
+        "minute": 53,
+        "side": "away"
+      },
+      {
+        "player": "Jonathan Rowe",
+        "minute": 64,
+        "side": "away"
+      },
+      {
+        "player": "Lazar Samardžić",
+        "minute": 75,
+        "side": "away"
+      },
+      {
+        "player": "Raivis Jurkovskis",
+        "minute": 88,
+        "side": "home"
+      },
+      {
+        "player": "Éderson",
+        "minute": 90,
+        "side": "away",
+        "added": 3,
+        "kind": "penalty"
+      }
+    ]
+  },
+  {
+    "clubId": "borussia-dortmund",
+    "on": "2026-12-09",
+    "home": "Borussia Dortmund",
+    "away": "Inter Milan",
+    "homeGoals": 2,
+    "awayGoals": 1,
+    "competition": "UEFA Champions League",
+    "source": {
+      "url": "https://datencenter.dfb.de/en/data-center/champions-league/2026-2027/6/2429575",
+      "publisher": "DFB",
+      "checkedAt": "2026-12-11"
+    },
+    "scorers": [
+      {
+        "player": "Federico Dimarco",
+        "minute": 44,
+        "side": "away"
+      },
+      {
+        "player": "Serhou Guirassy",
+        "minute": 63,
+        "side": "home",
+        "kind": "penalty"
+      },
+      {
+        "player": "Maximilian Beier",
+        "minute": 90,
+        "side": "home",
+        "added": 5
+      }
+    ]
+  },
+  {
+    "clubId": "celtic",
+    "on": "2026-12-10",
+    "home": "Omonia Nicosia",
+    "away": "Celtic",
+    "homeGoals": 2,
+    "awayGoals": 3,
+    "competition": "UEFA Europa League",
+    "source": {
+      "url": "https://www.omonoiafc.com.cy/match-report-%CE%B5%CE%BD%CF%84%CF%8C%CF%82-%CE%AD%CE%B4%CF%81%CE%B1%CF%82-%CE%AE%CF%84%CF%84%CE%B1-%CE%B1%CF%80%CF%8C-%CF%84%CE%B7-%CF%83%CE%AD%CE%BB%CF%84%CE%B9%CE%BA/",
+      "publisher": "Omonoia FC",
+      "checkedAt": "2026-12-11"
+    },
+    "scorers": [
+      {
+        "player": "Muamer Tanković",
+        "minute": 11,
+        "side": "home"
+      },
+      {
+        "player": "Camilo Durán",
+        "minute": 23,
+        "side": "away"
+      },
+      {
+        "player": "Ewandro",
+        "minute": 34,
+        "side": "home"
+      },
+      {
+        "player": "Yang Hyun-jun",
+        "minute": 48,
+        "side": "away"
+      },
+      {
+        "player": "Kasper Høgh",
+        "minute": 89,
+        "side": "away",
+        "kind": "penalty"
+      }
+    ]
+  },
+  {
+    "clubId": "dinamo-zagreb",
+    "on": "2026-12-10",
+    "home": "Rennes",
+    "away": "Dinamo Zagreb",
+    "homeGoals": 2,
+    "awayGoals": 1,
+    "competition": "UEFA Europa League",
+    "source": {
+      "url": "https://www.laliga.com/en-US/match/temporada-2026-2027-europa-league-rennes-dinamo-zagreb-6",
+      "publisher": "LALIGA",
+      "checkedAt": "2026-12-11"
+    },
+    "scorers": [
+      {
+        "player": "Dani Rodríguez",
+        "minute": 15,
+        "side": "away"
+      },
+      {
+        "player": "Sebastian Szymański",
+        "minute": 60,
+        "side": "home"
+      },
+      {
+        "player": "Estéban Lepaul",
+        "minute": 80,
+        "side": "home",
+        "kind": "penalty"
+      }
+    ]
+  },
+  {
+    "clubId": "fenerbahce",
+    "on": "2026-12-09",
+    "home": "LASK",
+    "away": "Fenerbahçe",
+    "homeGoals": 2,
+    "awayGoals": 2,
+    "competition": "UEFA Champions League",
+    "source": {
+      "url": "https://fb1907.org/en/news/lask-2-2-fenerbahce-sampiyonlar-ligi-mac-raporu",
+      "publisher": "FB1907",
+      "checkedAt": "2026-12-11"
+    },
+    "scorers": [
+      {
+        "player": "Mattéo Guendouzi",
+        "minute": 26,
+        "side": "away"
+      },
+      {
+        "player": "Samuel Adeniran",
+        "minute": 58,
+        "side": "home"
+      },
+      {
+        "player": "Mason Greenwood",
+        "minute": 76,
+        "side": "away"
+      },
+      {
+        "player": "Christoph Lang",
+        "minute": 83,
+        "side": "home"
+      }
+    ]
+  },
+  {
+    "clubId": "hajduk-split",
+    "on": "2026-12-10",
+    "home": "Hajduk Split",
+    "away": "Nordsjælland",
+    "homeGoals": 0,
+    "awayGoals": 4,
+    "competition": "UEFA Conference League",
+    "source": {
+      "url": "https://oddsmithhq.com/news/hnk-hajduk-split-vs-fc-nordsjaelland-2026-12-10-report",
+      "publisher": "Oddsmith HQ",
+      "checkedAt": "2026-12-11"
+    },
+    "scorers": [
+      {
+        "player": "Mark Brink",
+        "minute": 34,
+        "side": "away"
+      },
+      {
+        "player": "Ibrahim Adel",
+        "minute": 45,
+        "side": "away",
+        "added": 4,
+        "kind": "penalty"
+      },
+      {
+        "player": "Hjalte Rasmussen",
+        "minute": 68,
+        "side": "away"
+      },
+      {
+        "player": "Runar Robinsonn Norheim",
+        "minute": 75,
+        "side": "away"
+      }
+    ]
+  },
+  {
+    "clubId": "hapoel-petah-tikva",
+    "on": "2026-12-05",
+    "home": "Hapoel Petah Tikva",
+    "away": "Ironi Kiryat Shmona",
+    "homeGoals": 0,
+    "awayGoals": 0,
+    "competition": "Israeli Premier League",
+    "source": {
+      "url": "https://soccer24.mobi/football/israel/ligat-haal/hapoel-petah-tikva-vs-ironi-kiryat-shmona/1555565",
+      "publisher": "Soccer24",
+      "checkedAt": "2026-12-11"
+    },
+    "scorers": []
+  },
+  {
+    "clubId": "hapoel-tel-aviv",
+    "on": "2026-12-07",
+    "home": "Bnei Sakhnin",
+    "away": "Hapoel Tel Aviv",
+    "homeGoals": 0,
+    "awayGoals": 0,
+    "competition": "Israeli Premier League",
+    "source": {
+      "url": "https://escore.com/en/en/game/bnei-sakhnin-fc-hapoel-tel-aviv-fc/560088/summary",
+      "publisher": "Escore",
+      "checkedAt": "2026-12-11"
+    },
+    "scorers": []
+  },
+  {
+    "clubId": "leicester-city",
+    "on": "2026-12-10",
+    "home": "Leicester City",
+    "away": "Sheffield Wednesday",
+    "homeGoals": 2,
+    "awayGoals": 0,
+    "competition": "EFL League One",
+    "source": {
+      "url": "https://www.fotmob.com/matches/leicester-city-vs-sheffield-wednesday/2scvep",
+      "publisher": "FotMob",
+      "checkedAt": "2026-12-11"
+    },
+    "scorers": [
+      {
+        "player": "Emil Riis Jakobsen",
+        "minute": 50,
+        "side": "home"
+      },
+      {
+        "player": "Conor Chaplin",
+        "minute": 68,
+        "side": "home"
+      }
+    ]
+  },
+  {
+    "clubId": "maccabi-haifa",
+    "on": "2026-12-05",
+    "home": "Hapoel Haifa",
+    "away": "Maccabi Haifa",
+    "homeGoals": 0,
+    "awayGoals": 2,
+    "competition": "Israeli Premier League",
+    "source": {
+      "url": "https://scorix.io/match-details.html?id=1555564",
+      "publisher": "Scorix",
+      "checkedAt": "2026-12-11"
+    },
+    "scorers": [
+      {
+        "player": "Andrija Novakovich",
+        "minute": 30,
+        "side": "away"
+      },
+      {
+        "player": "Iyad Khalaili",
+        "minute": 90,
+        "side": "away",
+        "added": 4
+      }
+    ]
+  },
+  {
     "clubId": "olympiacos",
     "on": "2026-12-10",
     "home": "Celje",
@@ -57,51 +449,215 @@
     ]
   },
   {
-    "clubId": "aek-athens",
-    "on": "2026-12-08",
-    "home": "AEK Athens",
-    "away": "Galatasaray",
-    "homeGoals": 3,
-    "awayGoals": 3,
-    "competition": "UEFA Champions League",
+    "clubId": "paok",
+    "on": "2026-12-06",
+    "home": "PAOK",
+    "away": "Volos NFC",
+    "homeGoals": 2,
+    "awayGoals": 0,
+    "competition": "Super League Greece",
     "source": {
-      "url": "https://www.sofascore.com/football/match/aek-athens-galatasaray/llbsapb",
-      "publisher": "Sofascore",
+      "url": "https://scorix.io/match-details.html?id=1593379",
+      "publisher": "Scorix",
       "checkedAt": "2026-12-11"
     },
     "scorers": [
       {
-        "player": "Luka Jović",
-        "minute": 25,
+        "player": "Andrija Živković",
+        "minute": 45,
         "side": "home",
+        "added": 3,
         "kind": "penalty"
       },
       {
-        "player": "Lucas Torreira",
+        "player": "Anestis Mythou",
+        "minute": 57,
+        "side": "home"
+      }
+    ]
+  },
+  {
+    "clubId": "partizan-belgrade",
+    "on": "2026-12-10",
+    "home": "Radnički 1923",
+    "away": "Partizan Belgrade",
+    "homeGoals": 1,
+    "awayGoals": 3,
+    "competition": "Serbian SuperLiga",
+    "source": {
+      "url": "https://www.eurofotbal.cz/souteze/srbsko/super-liga/2026-2027/reportaz/fk-radnicki-1923-fk-partizan-1081047/",
+      "publisher": "Eurofotbal",
+      "checkedAt": "2026-12-11"
+    },
+    "scorers": [
+      {
+        "player": "Uroš Sremčević",
+        "minute": 18,
+        "side": "home"
+      },
+      {
+        "player": "Milan Vukotić",
+        "minute": 21,
+        "side": "away"
+      },
+      {
+        "player": "Milan Vukotić",
         "minute": 41,
         "side": "away"
       },
       {
-        "player": "Barış Alper Yılmaz",
-        "minute": 49,
+        "player": "Mario Jurčević",
+        "minute": 84,
+        "side": "away"
+      }
+    ]
+  },
+  {
+    "clubId": "raja-casablanca",
+    "on": "2026-12-05",
+    "home": "Primeiro de Agosto",
+    "away": "Raja Casablanca",
+    "homeGoals": 2,
+    "awayGoals": 1,
+    "competition": "CAF Confederation Cup",
+    "source": {
+      "url": "https://stadiro.com/matches/africa/caf-confederation-cup/2026-12-05/primeiro-de-agosto-v-raja-casablanca/",
+      "publisher": "Stadiro",
+      "checkedAt": "2026-12-11"
+    },
+    "scorers": [
+      {
+        "player": "Mohamed Boulacsout",
+        "minute": 15,
         "side": "away"
       },
       {
-        "player": "Zini",
-        "minute": 66,
+        "player": "Dago Tshibamba",
+        "minute": 32,
         "side": "home"
       },
       {
-        "player": "Barış Alper Yılmaz",
-        "minute": 69,
-        "side": "away"
-      },
-      {
-        "player": "Zini",
+        "player": "Fernandinho",
         "minute": 90,
         "side": "home",
         "added": 2
       }
     ]
+  },
+  {
+    "clubId": "st-pauli",
+    "on": "2026-12-06",
+    "home": "FC St. Pauli",
+    "away": "Heidenheim",
+    "homeGoals": 2,
+    "awayGoals": 1,
+    "competition": "2. Bundesliga",
+    "source": {
+      "url": "https://datencenter.dfb.de/en/data-center/2-bundesliga/2026-2027/14/2419437",
+      "publisher": "DFB",
+      "checkedAt": "2026-12-11"
+    },
+    "scorers": [
+      {
+        "player": "Budu Siwsiwadse",
+        "minute": 39,
+        "side": "away"
+      },
+      {
+        "player": "David Nemeth",
+        "minute": 79,
+        "side": "home"
+      },
+      {
+        "player": "Arkadiusz Pyrka",
+        "minute": 88,
+        "side": "home"
+      }
+    ]
+  },
+  {
+    "clubId": "union-berlin",
+    "on": "2026-12-05",
+    "home": "Union Berlin",
+    "away": "Hamburger SV",
+    "homeGoals": 1,
+    "awayGoals": 2,
+    "competition": "Bundesliga",
+    "source": {
+      "url": "https://www.fc-union-berlin.de/en/matchcenter-hfsBsYlWh77jlTSyVqkCxmmXZ?section=report",
+      "publisher": "1. FC Union Berlin",
+      "checkedAt": "2026-12-11"
+    },
+    "scorers": [
+      {
+        "player": "Fábio Vieira",
+        "minute": 17,
+        "side": "away",
+        "kind": "penalty"
+      },
+      {
+        "player": "Andrei Ilić",
+        "minute": 20,
+        "side": "home"
+      },
+      {
+        "player": "Nicolás Capaldo",
+        "minute": 90,
+        "side": "away",
+        "added": 2
+      }
+    ]
+  },
+  {
+    "clubId": "wydad-casablanca",
+    "on": "2026-12-06",
+    "home": "CR Khemis Zemamra",
+    "away": "Wydad Casablanca",
+    "homeGoals": 1,
+    "awayGoals": 3,
+    "competition": "Botola Pro",
+    "source": {
+      "url": "https://scorix.io/match-details.html?id=1651750",
+      "publisher": "Scorix",
+      "checkedAt": "2026-12-11"
+    },
+    "scorers": [
+      {
+        "player": "O. Zemraoui",
+        "minute": 3,
+        "side": "away"
+      },
+      {
+        "player": "Silvère Ganvoula",
+        "minute": 33,
+        "side": "away"
+      },
+      {
+        "player": "Yahia Attiyat Allah",
+        "minute": 73,
+        "side": "away"
+      },
+      {
+        "player": "A. El Hamzaoui",
+        "minute": 90,
+        "side": "home",
+        "added": 2
+      }
+    ]
+  },
+  {
+    "clubId": "zrinjski-mostar",
+    "on": "2026-12-06",
+    "home": "Velež Mostar",
+    "away": "Zrinjski Mostar",
+    "homeGoals": 0,
+    "awayGoals": 0,
+    "competition": "Premijer Liga",
+    "source": {
+      "url": "https://scorix.io/match-details.html?id=1635122",
+      "publisher": "Scorix",
+      "checkedAt": "2026-12-11"
+    },
+    "scorers": []
   }
 ]

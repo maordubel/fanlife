@@ -1,6 +1,9 @@
 import {describe,expect,it} from 'vitest'
 import {withRecentMatches,type RecentMatch} from '@/lib/archive/live-matches'
 import {verifiedScorers} from '@/lib/archive/live-scan'
+import {REGISTRY} from '@/lib/master/registry'
+import {FIXTURE_TEAMS} from '@/lib/fixtures/teams'
+import backfill from '@/content/manual/recent-match-backfill.json'
 import type {ClubData} from '@/lib/clubs/contract'
 import type {ProviderFinal} from '@/lib/fixtures/provider'
 
@@ -10,6 +13,15 @@ const entry:RecentMatch={on:'2026-12-10',home:'Celje',away:'Olympiacos',homeGoal
 const blank={matches:[],archive:[],sources:[]} as unknown as ClubData
 
 describe('live match archive',()=>{
+ it('has a provider mapping for every registered club and reconciles each backfilled score',()=>{
+  const registered=REGISTRY.map(({id})=>id).sort()
+  expect(FIXTURE_TEAMS.map(({clubId})=>clubId).sort()).toEqual(registered)
+  expect([...new Set(backfill.map(({clubId})=>clubId))].sort()).toEqual(registered)
+  for(const entry of backfill){
+   expect(entry.scorers.filter(goal=>goal.side==='home')).toHaveLength(entry.homeGoals)
+   expect(entry.scorers.filter(goal=>goal.side==='away')).toHaveLength(entry.awayGoals)
+  }
+ })
  it('preserves one canonical record, enriches the scorer list and exposes an archive report',()=>{
   const first=withRecentMatches(blank,[{...entry,scorers:null}])
   const next=withRecentMatches(first,[entry])
