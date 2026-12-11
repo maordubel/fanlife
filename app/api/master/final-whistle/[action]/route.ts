@@ -1,3 +1,4 @@
+import {scanMatchArchive} from '@/lib/archive/live-scan'
 import {issueLinkCode} from '@/lib/final-whistle/link'
 import {SITE_URL} from '@/lib/brand'
 import {NextRequest, NextResponse} from 'next/server'
@@ -37,12 +38,17 @@ export async function POST(r: NextRequest, {params}: {params: {action: string}})
       if (a === 'discover') {
         const q = r.nextUrl.searchParams.get('delivery')
         if (q === '0' || q === '1') await reportDelivery(q === '1', now)
-        return json(await discover({budgetMs: 40_000, get: async url => {
+        const deps = {budgetMs: 35_000, get: async (url:string) => {
           // the first provider's free key is shared with the world and often answers 429: no waiting here, discover asks the second provider instead
           const res = await fetch(url, {signal: AbortSignal.timeout(10_000), cache: 'no-store', headers: {accept: 'application/json', 'user-agent': 'FanLife-FinalWhistle/1.0 (results for a fan page; low volume)'}})
           if (!res.ok) throw new Error(`provider answered ${res.status}`)
           return res.json()
-        }, now, key: process.env.THESPORTSDB_KEY?.trim() || '123'}))
+        }, now, key: process.env.THESPORTSDB_KEY?.trim() || '123'}
+        const [telegram,archive] = await Promise.allSettled([discover(deps),scanMatchArchive(deps)])
+        const archiveResult = archive.status==='fulfilled'?archive.value:{errors:[String(archive.reason)]}
+        if(archiveResult.errors.length) console.warn('[match archive]',archiveResult.errors)
+        if(telegram.status==='rejected') throw telegram.reason
+        return json({...telegram.value,archive:archiveResult})
       }
       if (a === 'claim') {
         const got = await claim(str(b.by, 80) || 'runner', now)

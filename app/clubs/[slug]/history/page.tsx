@@ -10,6 +10,7 @@ import {GateArt,ShirtMark} from '@/components/clubs/ClubGateWall'
 import {Plate} from '@/components/weekly/Plate'
 import {readState} from '@/lib/master/store'
 import {loadClub,resolveClubId} from '@/lib/clubs/resolver'
+import {recentMatches} from '@/lib/archive/live-matches'
 import {gateAccess} from '@/lib/clubs/access'
 import {evaluationMode} from '@/lib/master/mode'
 import {REGISTRY} from '@/lib/master/registry'
@@ -47,6 +48,7 @@ export default async function History({params,searchParams}:{params:{slug:string
  if(!c)notFound()
  const locale=uiLocale(searchParams.lang),copy=locale==='he'?he:en,reg=REGISTRY.find(r=>r.id===id)||c,theme=core?.data.theme||clubTheme(reg),w=clubWorld(id),world=worldFor(reg),games=gameCopy(locale)
  const archive=gateAccess(c,sharedGate('archive')!.number,evaluationMode()).allowed?core?.data:null
+ const latest=archive&&c.status==='live'?(await recentMatches(id)).slice(0,8):[]
  const seasons=[...new Set((archive?.seasons||[]).flatMap(row=>{
   const label=documentedSeasonLabel((row.value as {season?:string}).season||row.value.name)
   return label?[label]:[]
@@ -105,6 +107,15 @@ export default async function History({params,searchParams}:{params:{slug:string
    </aside>
   </div>
 
+  {latest.length>0&&<section className="wk-panel shadow" aria-labelledby="latest-results-heading" data-testid="recent-match-archive">
+   <h2 id="latest-results-heading" className="wk-head">Recent results</h2>
+   <ul>{latest.map(m=><li key={m.on+'|'+m.home+'|'+m.away}>
+    <p><time dateTime={m.on}>{m.on}</time> · {m.competition} · <strong>{m.home} {m.homeGoals}–{m.awayGoals} {m.away}</strong></p>
+    {m.scorers?.length?<p>{m.scorers.map((g,i)=><span key={i}>{i?' · ':''}{g.player} {g.minute}{g.added?`+${g.added}`:''}′{g.kind?` (${g.kind})`:''}</span>)}</p>:m.scorers===null?<p>Scorers awaiting verification</p>:null}
+    <a href={m.source.url}>{m.source.publisher}</a>
+   </li>)}</ul>
+   <a href={`/clubs/${id}/matches/index.json`}>Download match index</a>
+  </section>}
   {!w?<p className="wk-cap white wkk-hist-empty" data-testid="history-empty">{copy.historyEmpty}</p>:<>
    <div className="wkk-hist-two">
     {w.founded&&<section className="wkk-began" aria-labelledby="began-h">
