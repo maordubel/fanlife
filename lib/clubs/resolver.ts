@@ -52,7 +52,7 @@ async function deskProvider(id:string){const reg=REGISTRY.find(c=>c.id===id);if(
  const enriched=m.withConfirmedRegisters(integrateDailyWave({data:r.data,diagnostics},reg,daily),reg)
  return {...enriched,data:m.withMemoryPairs(m.withArchiveMysteries(m.withForgedTrivia(m.withDocumentedSeasons(enriched.data))))}}
 /** Static packs are immutable within a deployment; content versions travel with each run. */
-export async function loadClub(id:string):Promise<{data:ClubData;diagnostics:Diagnostic[]}|null> {
+async function loadPublishedClub(id:string):Promise<{data:ClubData;diagnostics:Diagnostic[]}|null> {
  const isStatic=isStaticId(id)
  if(!isStatic&&!REGISTRY.some(c=>c.id===id))return null
  // the owner's published overrides (Player Control Center): refreshed at most every few seconds; a new revision rebuilds this club
@@ -63,6 +63,20 @@ export async function loadClub(id:string):Promise<{data:ClubData;diagnostics:Dia
  const p=(isStatic?loadClubBase(id):deskProvider(id)).then(r=>r?finish(isStatic?{...r,data:withPlayerOverrides(id,r.data)}:r):null).catch(e=>{cache.delete(id);throw e})
  cache.set(id,{at:Date.now(),desk:!isStatic,rev,p})
  return p
+}
+// Reuse the compiled club. Only its match evidence expires on a warm server.
+type LoadedClub=NonNullable<Awaited<ReturnType<typeof loadPublishedClub>>>
+const recentCache=new WeakMap<LoadedClub,{at:number;value:Promise<LoadedClub>}>()
+export async function loadClub(id:string):Promise<LoadedClub|null>{
+ const base=await loadPublishedClub(id)
+ if(!base)return null
+ const previous=recentCache.get(base)
+ if(previous&&Date.now()-previous.at<60_000)return previous.value
+ const value=import('@/lib/archive/live-matches')
+  .then(async m=>({...base,data:freeze(m.withRecentMatches(base.data,await m.recentMatches(id)))}))
+  .catch(error=>{recentCache.delete(base);console.warn('[match archive]',id,String(error));return base})
+ recentCache.set(base,{at:Date.now(),value})
+ return value
 }
 /** After a desk build: the next read compiles the new pack on this instance. */
 export function invalidateClub(id:string){cache.delete(id)}

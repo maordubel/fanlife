@@ -1,0 +1,107 @@
+[
+  {
+    "clubId": "olympiacos",
+    "on": "2026-12-10",
+    "home": "Celje",
+    "away": "Olympiacos",
+    "homeGoals": 1,
+    "awayGoals": 1,
+    "competition": "UEFA Europa League",
+    "source": {
+      "url": "https://www.olympiacos.org/en/2026/12/10/held-to-a-draw-by-nk-celje-in-slovenia/",
+      "publisher": "Olympiacos FC",
+      "checkedAt": "2026-12-11"
+    },
+    "scorers": [
+      {
+        "player": "Benjamin Verbič",
+        "minute": 25,
+        "side": "home"
+      },
+      {
+        "player": "Jota Silva",
+        "minute": 48,
+        "side": "away"
+      }
+    ]
+  },
+  {
+    "clubId": "panathinaikos",
+    "on": "2026-12-10",
+    "home": "SC Freiburg",
+    "away": "Panathinaikos",
+    "homeGoals": 2,
+    "awayGoals": 1,
+    "competition": "UEFA Conference League",
+    "source": {
+      "url": "https://www.skysports.com/football/sc-freiburg-vs-panathinaikos/577961",
+      "publisher": "Sky Sports",
+      "checkedAt": "2026-12-11"
+    },
+    "scorers": [
+      {
+        "player": "Elmin Rastoder",
+        "minute": 32,
+        "side": "away"
+      },
+      {
+        "player": "Matthias Ginter",
+        "minute": 49,
+        "side": "home"
+      },
+      {
+        "player": "Igor Matanović",
+        "minute": 53,
+        "side": "home"
+      }
+    ]
+  },
+  {
+    "clubId": "aek-athens",
+    "on": "2026-12-08",
+    "home": "AEK Athens",
+    "away": "Galatasaray",
+    "homeGoals": 3,
+    "awayGoals": 3,
+    "competition": "UEFA Champions League",
+    "source": {
+      "url": "https://www.sofascore.com/football/match/aek-athens-galatasaray/llbsapb",
+      "publisher": "Sofascore",
+      "checkedAt": "2026-12-11"
+    },
+    "scorers": [
+      {
+        "player": "Luka Jović",
+        "minute": 25,
+        "side": "home",
+        "kind": "penalty"
+      },
+      {
+        "player": "Lucas Torreira",
+        "minute": 41,
+        "side": "away"
+      },
+      {
+        "player": "Barış Alper Yılmaz",
+        "minute": 49,
+        "side": "away"
+      },
+      {
+        "player": "Zini",
+        "minute": 66,
+        "side": "home"
+      },
+      {
+        "player": "Barış Alper Yılmaz",
+        "minute": 69,
+        "side": "away"
+      },
+      {
+        "player": "Zini",
+        "minute": 90,
+        "side": "home",
+        "added": 2
+      }
+    ]
+  }
+]

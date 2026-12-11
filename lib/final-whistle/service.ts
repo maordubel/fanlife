@@ -57,7 +57,7 @@ export async function teamIdFor(clubId: string, deps: Deps): Promise<string | nu
   return null
 }
 /** 365scores has its own team ids; kept under `<club>@365` so the two providers never mix. */
-async function s365TeamIdFor(clubId: string, deps: Deps): Promise<string | null> {
+export async function s365TeamIdFor(clubId: string, deps: Deps): Promise<string | null> {
   const key = `${clubId}@365`
   const known = (await readDoc<Record<string, string>>('teams.json', {})).value[key]
   if (known) return known
