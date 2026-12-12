@@ -2102,6 +2102,18 @@
 ],
 "id": "lib:obj-flag-stick-fl1-kr"
 },
+"1ea9fe87ad7c13fc": {
+"caption": "An intricate papercraft model depicts a football stadium filled with crowds under floodlights.",
+"people": 0,
+"faces": false,
+"place": "stadium",
+"mood": "calm",
+"avoid": [
+"real match footage",
+"actual stadium architecture"
+],
+"id": "beat:job-c2b22e99-94f0-43a1-9570-4843ced59ff9/layer-away-end-kr-bg-png-d21c56b9-a2a4b260df00edd7"
+},
 "1eccbd277c72d36d": {
 "caption": "Drawing of a stern man in a red trench coat and flat cap resting his hand on an iron barred gate.",
 "people": 1,
@@ -4939,6 +4951,20 @@
 ],
 "id": "beat:job-79bbd741-811c-49a5-9ddb-d5de2abd88e9/arsenal-fc-0ef0346800dbfe30"
 },
+"49b7e6669a5c8d27": {
+"caption": "A reporter in a dark suit holding a green microphone stands outside with military personnel in the background.",
+"people": 15,
+"faces": true,
+"action": "reporting live outdoors",
+"place": "street",
+"era": "1990s",
+"mood": "tension",
+"avoid": [
+"matchday punditry",
+"football stadium interview"
+],
+"id": "beat:commons-job-c2b22e99-94f0-43a1-9570-4843ced59ff9/192687702"
+},
 "49dbb7718f1cc8ab": {
 "caption": "Five football fans wearing red scarves sit from behind in a stadium looking out at the pitch under floodlights.",
 "people": 5,
@@ -7171,6 +7197,21 @@
 "grief"
 ],
 "id": "cut:common/fig-keeper-stand-c-n"
+},
+"6a396e9527aa97ee": {
+"caption": "A mobile betting app interface displays a prediction question for a Portugal versus Croatia match.",
+"people": 0,
+"faces": false,
+"action": "betting prediction display",
+"place": "abstract",
+"era": "2020s",
+"mood": "tension",
+"text": "PORTUGAL VS CROATIA WILL CROATIA SCORE IN 0-15'?",
+"avoid": [
+"live match action",
+"official broadcast graphics"
+],
+"id": "beat:job-c2b22e99-94f0-43a1-9570-4843ced59ff9/offsides-app-screenshot-will-a-goal-be-scored-v1-a0d9bc1ab3b279a6"
 },
 "6aaec12255e190ef": {
 "caption": "Several strips of light-colored masking tape are diagonally placed across a black textured surface.",
