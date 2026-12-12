@@ -1450,6 +1450,20 @@
 ],
 "id": "lib:layer-rain-stand-kr-bg"
 },
+"159f307c853fb337": {
+"caption": "A paper-cutout style illustration of a person seen from behind wearing a red scarf and standing on a terrace railing.",
+"people": 1,
+"faces": false,
+"action": "watching a match",
+"place": "terrace",
+"mood": "calm",
+"avoid": [
+"a player signing a contract",
+"a protest",
+"a prison scene"
+],
+"id": "beat:job-2c06ba8d-41e1-450c-b58f-10c99ee20330/sup-stand-terrace-kr-png-16404685-7b3853faa89201f4"
+},
 "159f7dd62f46cdef": {
 "caption": "A cartoon goalkeeper with a mustache wearing a red jersey dives through the air to reach a football.",
 "people": 1,
@@ -3260,6 +3274,21 @@
 ],
 "id": "beat:job-92160ae2-eda7-4b60-bac8-46d538d8e5f7/paper-cut-style-design-5909ea22-fd8573e5ce9afb8e"
 },
+"300c82141c16c0f9": {
+"caption": "A sepia-toned illustration showing a crowded football terrace looking out onto a pitch under floodlights.",
+"people": 50,
+"faces": false,
+"action": "watching a football match",
+"place": "terrace",
+"era": "1970s",
+"mood": "joy",
+"avoid": [
+"a modern stadium",
+"a riot",
+"a quiet training session"
+],
+"id": "beat:job-2c06ba8d-41e1-450c-b58f-10c99ee20330/terrace-neutral-ai-66cb867148b29eb1"
+},
 "30376e7fb39114e8": {
 "caption": "A white football shirt with red trim, a central red and black vertical stripe pattern, and a sponsor logo.",
 "people": 0,
@@ -3504,6 +3533,18 @@
 ],
 "id": "beat:job-11485d34-d377-4574-8e89-fea2ac68b8e6/42106932-6c7f78d821af9243"
 },
+"32fce033cea0e67d": {
+"caption": "Three classical black-and-white engravings stacked vertically depicting mythological figures, Cupid shooting a bow, and stags.",
+"people": 6,
+"faces": true,
+"action": "classical figures in mythological scenes",
+"place": "other",
+"era": "1700s",
+"mood": "calm",
+"text": "33 34 35",
+"avoid": "mythological engravings: never for modern match analysis",
+"id": "beat:commons-job-2c06ba8d-41e1-450c-b58f-10c99ee20330/84682304"
+},
 "33087470589fd28e": {
 "caption": "The Crystal Palace FC football club logo features an eagle perched on a football above a building silhouette.",
 "people": 0,
@@ -3546,6 +3587,16 @@
 "press conference"
 ],
 "id": "beat:job-93e3cb56-36f1-4d33-8a2d-80d7653ccf8b/42009322-e987214fbcbda92c"
+},
+"336b77ef168b366e": {
+"caption": "Cutout paper silhouettes of football supporters holding red scarves on a transparent grid background.",
+"people": 0,
+"faces": false,
+"action": "supporters holding red scarves cutout layer",
+"place": "terrace",
+"mood": "defiance",
+"avoid": "paper silhouettes: never for live player action",
+"id": "beat:job-2c06ba8d-41e1-450c-b58f-10c99ee20330/layer-terrace-night-kr-fg-png-bcac930c-c2eaece8c7fcefcf"
 },
 "33b0736253866a19": {
 "caption": "A paper-cut artwork featuring rival fans separated by riot police above players competing in front of fiery paper backdrop.",
@@ -3793,6 +3844,16 @@
 "post-match interview"
 ],
 "id": "beat:job-4e8a30ef-da94-4800-88af-6895c5156986/panathinaikos-fc-2008-09-champions-league-home-kit-3bde799febd700d0"
+},
+"362ad2830c0200f1": {
+"caption": "A papercraft model of an empty football stadium illuminated by floodlights against a black background.",
+"people": 0,
+"faces": false,
+"action": "showing empty papercraft stadium model",
+"place": "stadium",
+"mood": "calm",
+"avoid": "paper cutout stadium: never for live match coverage",
+"id": "beat:job-2c06ba8d-41e1-450c-b58f-10c99ee20330/layer-terrace-night-kr-bg-png-5525565c-2f307346dfb071d8"
 },
 "3645843dcfefdce3": {
 "caption": "The club crest of RSC Anderlecht is presented in purple and gold with three stars above a crowned shield.",
@@ -10674,6 +10735,18 @@
 ],
 "id": "lib:era-scoreboard-fl1-kr"
 },
+"a211988d3aeb6d3c": {
+"caption": "The official oval crest of Pisa Sporting Club featuring black and blue vertical stripes, a red cross emblem, and tower graphic.",
+"people": 0,
+"faces": false,
+"action": "displaying Pisa Sporting Club crest",
+"place": "abstract",
+"era": "2010s",
+"mood": "calm",
+"text": "PISA SPORTING CLUB 1909",
+"avoid": "club emblem: never for live action pitch graphics",
+"id": "beat:job-2c06ba8d-41e1-450c-b58f-10c99ee20330/pisa-sporting-club-e147eb088982ce4b"
+},
 "a28d642d6f6478f7": {
 "caption": "A football player wearing number 56 shoots the ball towards the goal in a packed stadium.",
 "people": 8,
@@ -12913,6 +12986,16 @@
 ],
 "id": "prop:match_ticket"
 },
+"bf0deff26568a136": {
+"caption": "A full papercraft diorama of a football stadium filled with fan silhouettes holding red scarves under night floodlights.",
+"people": 0,
+"faces": false,
+"action": "showing illuminated paper stadium diorama",
+"place": "stadium",
+"mood": "joy",
+"avoid": "paper model stadium: never for real stadium broadcast",
+"id": "beat:job-2c06ba8d-41e1-450c-b58f-10c99ee20330/layer-terrace-night-kr-full-png-be4942b5-685f08ccb37141a8"
+},
 "bf129e7183eef80d": {
 "caption": "A silhouetted photographer in a cap and vest kneels down with a large camera lens against a neutral background.",
 "people": 1,
@@ -13010,6 +13093,16 @@
 "player profiles"
 ],
 "id": "lib:obj-ball-fl2-kr"
+},
+"c074660d3cff6e3a": {
+"caption": "A papercraft diorama of packed stadium stands with supporters waving red flags next to two blank rectangular frame slots.",
+"people": 0,
+"faces": false,
+"action": "showing papercraft stadium diorama layout with empty frames",
+"place": "stadium",
+"mood": "joy",
+"avoid": "empty frame template: never for full screen match visuals",
+"id": "beat:job-2c06ba8d-41e1-450c-b58f-10c99ee20330/shared-end-doc-terrace-kr-r1phqw-f68fa3f4dea00947"
 },
 "c0b3c7f6dde4da31": {
 "caption": "A freshly baked pie rests on a red and white striped wrapper, releasing visible steam.",
