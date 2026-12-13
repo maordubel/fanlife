@@ -119,7 +119,7 @@ export function venueUse(p: VenuePlan, x: number, z: number): VenueSpot | null {
   for (const s of p.spots) { if (s.shape === 'door') continue; const d = Math.hypot(s.x - x, s.z - z); if (d < s.r && d < bd) { best = s; bd = d } }
   return best
 }
-export const VENUE_LENS: Offset = {dx: 0.8, dy: 5.2, dz: 3.2, look: 1.0, fov: 54}
+export const VENUE_LENS: Offset = {dx: 0.5, dy: 3.0, dz: 4.8, look: 1.25, fov: 62}
 export function venueLens(p: VenuePlan, at: {x: number; z: number}, far = 1): FollowLens {
   const o = p.dir > 0 ? {...VENUE_LENS, dz: -VENUE_LENS.dz} : VENUE_LENS
   return followLens({x0: p.lot.x0 + 0.5, x1: p.lot.x1 - 0.5, z0: p.lot.z0 + 0.5, z1: p.lot.z1 - 0.5}, p.y, at, o, far)

@@ -116,6 +116,7 @@ export function hoodLevel(club: HoodClub, seed: number): Level {
   /* the school behind its gate: the children in the yard at break (their own stream: nobody else on the street moves) */
   const yard = schoolPlan(school), yr = rng(seed ^ 6045697), yardFrom = standers.length
   for (const k of yardChildren(yard, yr)) standers.push({x: k.x, z: k.z, face: k.face, look: look(yr, {size: k.size, kit: yr() < 0.5, scarf: false, cap: false, beard: false}), role: 'fan'})
+  const yardKids = standers.slice(yardFrom)
 
   /* the two shops on the street nearest the ground (places/shop.ts): the club's own and FAN LIFE's, walked into off the pavement */
   const site = shopSites(crossings, sideW, walk)
@@ -133,7 +134,7 @@ export function hoodLevel(club: HoodClub, seed: number): Level {
   for (const vp of Object.values(venues)) for (const pp of vp!.people) standers.push({x: pp.x, z: pp.z, face: pp.face, look: look(r, {kit: r() < 0.4, scarf: r() < 0.3}), role: 'fan'})
 
   const meta: HoodMeta = {
-    stand: plan, home: flat, yard, court, ...(hall ? {hall} : {}), shops, venues, fixtures: fixtures({home: flat, kiosk: {x: kiosk.x, z: kz}, corner: at('mate'), yard, court, bus: {x: walk - 2, z: c2 + 18}, ...(hall ? {hall} : {}), gateZ, stand: plan}), yardKids: standers.slice(yardFrom),
+    stand: plan, home: flat, yard, court, ...(hall ? {hall} : {}), shops, venues, fixtures: fixtures({home: flat, kiosk: {x: kiosk.x, z: kz}, corner: at('mate'), yard, court, bus: {x: walk - 2, z: c2 + 18}, ...(hall ? {hall} : {}), gateZ, stand: plan}), yardKids,
     people, door, kiosk, school, pitch, year: typeof club.born === 'number' ? club.born + HOOD.age - 2 : null,
     places: [
       {id: 'home', key: 'hood.place.home', x: door.x + 2, z: door.z, r: 14},

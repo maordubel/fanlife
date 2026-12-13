@@ -110,7 +110,7 @@ export function shopUse(p: ShopPlan, x: number, z: number): ShopSpot | null {
 }
 
 /** the one lens inside a shop (rule life-one-lens-at-home): from the street's side, high over the cut front, following him */
-export const SHOP_LENS: Offset = {dx: 0.8, dy: 4.8, dz: 3.0, look: 1.0, fov: 54}
+export const SHOP_LENS: Offset = {dx: 0.5, dy: 2.9, dz: 4.8, look: 1.25, fov: 62}
 export const shopKeep = (p: ShopPlan): Rect => ({x0: p.lot.x0 + 0.5, x1: p.lot.x1 - 0.5, z0: p.lot.z0 + 0.5, z1: p.lot.z1 - 0.5})
 export function shopLens(p: ShopPlan, at: {x: number; z: number}, far = 1): FollowLens {
   const o = p.dir > 0 ? {...SHOP_LENS, dz: -SHOP_LENS.dz} : SHOP_LENS
