@@ -27,6 +27,7 @@ export type ShopCtx = {
 export type ShopDress = {
   /** the real kit drawings for the hangers, the window stands and the display stand (oldest first) */ setShirts(urls: readonly string[]): void
   /** he is inside: the ceiling off, the front cut down so the one lens sees in */ cut(on: boolean): void
+  /** the shirt he has taken off its hanger (a preview): that hanger hangs empty until it goes back (bible §21) */ held(url: string | null): void
   lights: THREE.PointLight[]
 }
 
@@ -157,12 +158,12 @@ export function dressShop(c: ShopCtx): ShopDress {
   const shirtGeo = keep(new THREE.PlaneGeometry(1, 1)), shirts: THREE.Mesh[] = []
   const plain = keep(new THREE.MeshStandardMaterial({color: club, roughness: 0.8, side: THREE.DoubleSide}))
   for (const s of shirtsAt) { const m = new THREE.Mesh(shirtGeo, plain); m.scale.set(s.w, s.w, 1); m.position.set(s.x, s.y, s.z); m.rotation.y = s.face; scene.add(m); shirts.push(m) }
-  const loader = new THREE.TextureLoader(), made: THREE.Material[] = []
+  const loader = new THREE.TextureLoader(), made: THREE.Material[] = [], urlOf: string[] = []
   const setShirts = (urls: readonly string[]) => {
     if (!urls.length) return
     for (const m of made) m.dispose(); made.length = 0
     const byUrl = new Map<string, THREE.MeshStandardMaterial>()
-    shirts.forEach((m, i) => { const u = urls[i % urls.length]!; let mm = byUrl.get(u)
+    shirts.forEach((m, i) => { const u = urls[i % urls.length]!; urlOf[i] = u; let mm = byUrl.get(u)
       if (!mm) { const t = loader.load(u); t.colorSpace = THREE.SRGBColorSpace; mm = new THREE.MeshStandardMaterial({map: t, transparent: true, alphaTest: 0.05, roughness: 0.8, side: THREE.DoubleSide}); byUrl.set(u, mm); made.push(mm) }
       m.material = mm })
   }
@@ -176,5 +177,7 @@ export function dressShop(c: ShopCtx): ShopDress {
   /* lit by the stage's one interior light, moved here while he is inside (no light of its own: every light costs every
      material in the street) */
   const lights: THREE.PointLight[] = []
-  return {setShirts, cut, lights}
+  // the first hanger with that drawing goes empty (the window stands keep theirs: those are the display)
+  const held = (url: string | null) => { let done = false; shirts.forEach((m, i) => { const hide = !!url && !done && urlOf[i] === url && i < shirts.length - p.stands.length; if (hide) done = true; m.visible = !hide }) }
+  return {setShirts, cut, held, lights}
 }

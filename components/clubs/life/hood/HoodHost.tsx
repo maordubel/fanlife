@@ -27,10 +27,11 @@ import {CHECKPOINT_MS, lifeOf, onHide, wakeWanted} from '@/lib/life/hood/lifecyc
 import {makeWake, type WakeNav} from '@/lib/life/hood/wake'
 import {realShopOf, type Leave} from '@/lib/life/hood/realShop'
 import {LeaveCard} from './LeaveCard'
+import {GIVE_TO, canGive, give, type GiveTo} from '@/lib/life/hood/give'
 import {CardBtn, LgCard} from './card/Card'
 import {ShopModal, type ShopMode} from './ShopModal'
 import {addToBasket, commit, itemOf, removeFromBasket, storeOf, type ShirtItem} from '@/lib/life/hood/stores'
-import {shopUse, type ShopId, type ShopSpot} from '@/lib/life/hood/places/shop'
+import {inShop, shopUse, type ShopId, type ShopSpot} from '@/lib/life/hood/places/shop'
 import {venueUse, type VenueSpot} from '@/lib/life/hood/places/venue'
 import {fixtureUse} from '@/lib/life/hood/places/fixtures'
 import {DEFAULT_HUD, denyFor, greetingKey, readHud, scrimNow, scrimPct, TEXT_SCALE, writeHud, type HudPrefs} from '@/lib/life/hood/hud'
@@ -194,12 +195,17 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   /** U34: the save failed (once per run of failures, unless he chose to play on offline); U30: the last session was cut off */
   const [saveFail, setSaveFail] = useState(false), failSeen = useRef(false), offline = useRef(false)
   const [recover, setRecover] = useState(false)
+  /** U28 → U08: the thing he is giving away, and to whom */
+  const [giving, setGiving] = useState<{thing: string; to: GiveTo | null} | null>(null)
   /** the shop he is standing in and what is open over it (places/shop.ts, stores.ts, ShopModal) */
   const shopSpotRef = useRef<{shop: ShopId; spot: ShopSpot} | null>(null)
   const venueSpotRef = useRef<VenueSpot | null>(null)
   const [shopNow, setShopNow] = useState<{shop: ShopId; mode: ShopMode} | null>(null)
   const [heldKey, setHeldKey] = useState<string | null>(null)
   const [baskets, setBaskets] = useState<Record<ShopId, string[]>>({club: [], fanlife: []})
+  // the hanger he took a shirt from hangs empty while he holds it (bible §21); hung back, or bought, it is full again
+  useEffect(() => { const m = heldKey ? /^(club|fanlife):shirt:(\d+)$/.exec(heldKey) : null, sid = m ? m[1] as ShopId : null, y = m ? Number(m[2]) : null
+    const src = y !== null ? club.things?.kits.find(k => k.year === y)?.src ?? null : null; stageRef.current?.setShopHeld(src ? sid : null, src) }, [heldKey, club.things])
   // his HUD layout (hud.ts): thumb side, text size, how thick the glass is; the glass and the knock's length are read every frame
   const [hudPrefs, setHudPrefs] = useState<HudPrefs>(DEFAULT_HUD), hudPrefsRef = useRef<HudPrefs>(DEFAULT_HUD), knockOf = useRef(0), nearNow = useRef(false), underRef = useRef<number | null>(null)
   const [osReduced, setOsReduced] = useState(false), [touch, setTouch] = useState(false), [coarse, setCoarse] = useState(false)
@@ -1697,6 +1703,8 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   const wardDo = (f: (st: WardState) => Record<string, string | number | boolean> | Readonly<Record<string, string | number | boolean>>) => { const r = wardRef.current; if (!r) return
     setPlay({...playRef.current, state: {...playRef.current.state, flags: {...f(r.state)}}}); window.setTimeout(persist, 0) }
   /* the two shops in the street (places/shop.ts, stores.ts): what he can use where he stands, and what it opens */
+  // walking out of the shop with a preview in hand puts it back on its hanger (nothing leaves unpaid)
+  useEffect(() => { if (!heldKey) return; const id = window.setInterval(() => { const r = runRef.current, sh = level.hood?.shops; if (r && sh && !inShop(sh.club, r.sim.x, r.sim.z) && !inShop(sh.fanlife, r.sim.x, r.sim.z)) setHeldKey(null) }, 1000); return () => window.clearInterval(id) }, [heldKey, level])
   function shopSpotAt(x: number, z: number): boolean {
     const sh = level.hood?.shops; let found: {shop: ShopId; spot: ShopSpot} | null = null
     if (sh) for (const id of ['club', 'fanlife'] as const) { const s = shopUse(sh[id], x, z); if (s && s.use !== 'door') { found = {shop: id, spot: s}; break } }
@@ -1947,7 +1955,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       {screen === 'film' && cine && <Cine w={w} film={cine.film} dress={cine.dress} year={cine.year} heroTop={cine.heroTop} club={club.id} lite={qualityEff === 'lite'} reduced={reducedEff} crest={club.things?.crest ?? null}
         signs={{ground: club.skin.stadium ?? null, end: null}} date={(on, y) => (on ? slateDate(on) : String(y))} sound={{play: cue, loop: (id, n, l) => { if (soundOn.current) soundRef.current?.loop(id, n, l) }}} onDone={endCine} />}
       {screen === 'film' && glass && <Film w={w} still={filmStill} scarf={{p: club.skin.p, s: club.skin.s}} glass={glass} shirt={(k => k ? {src: k.src, season: k.season} : null)(filmRef.current?.id === 'last-shot' ? nowKit : shirt)} crest={club.things?.crest ?? null} night={filmNight} goal={filmGoal} title={filmTitle?.title ?? null} bill={filmTitle?.bill ?? null} onSkip={endFilm} />}
-      {screen === 'cupboard' && <Cupboard w={w} c={cup} crest={club.things?.crest ?? null} art={id => workerProp(`keep:${id}`)} links={{album: '/album', kits: `${clubHref}/kit-archive`, archive: `${clubHref}/history`}} onBuy={onBuy} onFilm={id => playFilm(id, null)} onClose={() => { setAtKiosk(false); go({t: 'back'}) }} onTab={to => { setAtKiosk(false); go({t: 'open', to}) }} ward={ward} kiosk={atKiosk ? kioskWindow(club.things, wardState, play.state.money, play.state.week) : null} onWear={y => wardDo(st => chooseShirt(club.things, st, y))} onLucky={y => wardDo(st => setLucky(club.things, st, y))} onRetire={y => wardDo(st => retireShirt(club.things, st, y))} onAgain={y => wardDo(st => wearAgain(st, y))} realShop={realShopOf(club.id, play.state.age)} onRealShop={() => { const href = realShopOf(club.id, play.state.age); if (href) setLeave({href, saved: persist(true)}) }} />}
+      {screen === 'cupboard' && <Cupboard w={w} c={cup} crest={club.things?.crest ?? null} art={id => workerProp(`keep:${id}`)} links={{album: '/album', kits: `${clubHref}/kit-archive`, archive: `${clubHref}/history`}} onBuy={onBuy} onFilm={id => playFilm(id, null)} onClose={() => { setAtKiosk(false); go({t: 'back'}) }} onTab={to => { setAtKiosk(false); go({t: 'open', to}) }} ward={ward} kiosk={atKiosk ? kioskWindow(club.things, wardState, play.state.money, play.state.week) : null} onWear={y => wardDo(st => chooseShirt(club.things, st, y))} onLucky={y => wardDo(st => setLucky(club.things, st, y))} onRetire={y => wardDo(st => retireShirt(club.things, st, y))} onAgain={y => wardDo(st => wearAgain(st, y))} realShop={realShopOf(club.id, play.state.age)} onRealShop={() => { const href = realShopOf(club.id, play.state.age); if (href) setLeave({href, saved: persist(true)}) }} canGive={id => canGive(play.state, id)} onGive={id => setGiving({thing: id, to: null})} />}
       {screen === 'store' && shopNow && (() => { const sid = shopNow.shop, store = storeOf(sid, shopCtx()), held = heldKey ? itemOf(store, heldKey) : null, wornK = ward.worn !== null ? store.wall.find(x => x.kit.year === ward.worn) ?? null : null
         return <ShopModal w={w} store={store} mode={shopNow.mode} held={held} wearing={wornK ? {...wornK, owned: true} as ShirtItem : null} basket={baskets[sid]}
           onMode={m => setShopNow({shop: sid, mode: m})} onAdd={k => setBaskets(b => ({...b, [sid]: addToBasket(b[sid], store, k)}))} onRemove={k => setBaskets(b => ({...b, [sid]: removeFromBasket(b[sid], k)}))}
@@ -1955,6 +1963,11 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
           onHeld={setHeldKey} onEquip={y => { wardDo(stt => chooseShirt(club.things, stt, y)); setHeldKey(null); closeShop() }}
           onConfirm={() => payShop(sid)} onArchive={() => setLeave({href: `${clubHref}/history`, saved: persist(true), kind: 'archive'})}
           onReal={() => { const href = realShopOf(club.id, play.state.age); if (href) setLeave({href, saved: persist(true), kind: 'shop'}) }} onClose={closeShop} /> })()}
+      {giving && <LgCard kind="dialog" className="z-[60]" label={w('hood.give.title')} kicker={w('hood.brand')} title={w('hood.give.title')} onClose={() => setGiving(null)} closeLabel={w('hood.give.cancel')} life="hood-give-card"
+        actions={<><CardBtn quiet onClick={() => setGiving(null)} life="hood-give-cancel">{w('hood.give.cancel')}</CardBtn><CardBtn primary disabled={!giving.to} onClick={() => { const g = giving.to ? give(playRef.current.state, giving.thing, giving.to) : null; if (g) { setPlay({...playRef.current, state: g}); cue('reveal'); showBanner('major', w('hood.give.done'), w(`hood.who.${giving.to}`)); window.setTimeout(persist, 0) } setGiving(null) }} life="hood-give-confirm">{w('hood.give.confirm')}</CardBtn></>}>
+        <p>{w('hood.give.sub', {thing: w(`story.keep.${giving.thing}`)})}</p>
+        <div role="radiogroup" aria-label={w('hood.give.to')} style={{display: 'flex', flexWrap: 'wrap', gap: 8}}>{GIVE_TO.map(who => <CardBtn key={who} quiet={giving.to !== who} primary={giving.to === who} onClick={() => setGiving({...giving, to: who})} life={`hood-give-${who}`}>{w(`hood.who.${who}`)}</CardBtn>)}</div>
+      </LgCard>}
       {saveFail && <LgCard kind="dialog" className="z-[60]" label={w('hood.savefail.title')} kicker={w('hood.brand')} title={w('hood.savefail.title')} onClose={() => setSaveFail(false)} closeLabel={w('hood.savefail.stay')} life="hood-savefail"
         actions={<><CardBtn quiet onClick={() => setSaveFail(false)} life="hood-savefail-stay">{w('hood.savefail.stay')}</CardBtn><CardBtn quiet onClick={() => { offline.current = true; setSaveFail(false) }} life="hood-savefail-offline">{w('hood.savefail.offline')}</CardBtn><CardBtn primary onClick={() => { failSeen.current = false; if (persist(true)) setSaveFail(false) }} life="hood-savefail-retry">{w('hood.savefail.retry')}</CardBtn></>}><p>{w('hood.savefail.sub')}</p></LgCard>}
       {recover && screen === 'title' && <LgCard kind="dialog" className="z-[60]" label={w('hood.recover.title')} kicker={w('hood.brand')} title={w('hood.recover.title')} onClose={() => setRecover(false)} closeLabel={w('hood.recover.resume')} life="hood-recover"

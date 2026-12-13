@@ -203,3 +203,16 @@ describe('U30 resume recovery', () => {
     markOpen(st, 'club', false); expect(wasCutOff(st, 'club')).toBe(false)
   })
 })
+
+import {canGive, give, giftFlag} from '@/lib/life/hood/give'
+describe('U28 / U08 · giving a thing away', () => {
+  const s = {keeps: ['programme', 'shirt'], flags: {} as Record<string, string | number | boolean>}
+  it('once, to a person of the street: it leaves his keeps, the owner is named, the memory says it was a gift', () => {
+    const g = give(s, 'programme', 'dad')!
+    expect(g.keeps).toEqual(['shirt']); expect(g.flags['owner:programme']).toBe('dad'); expect(g.flags[giftFlag('programme')]).toBe('dad')
+    expect(give(g, 'programme', 'mate')).toBeNull() // no double gift
+  })
+  it('never his first shirt, never a thing he does not have', () => {
+    expect(canGive(s, 'shirt')).toBe(false); expect(give(s, 'ticket', 'dad')).toBeNull()
+  })
+})
