@@ -16,7 +16,7 @@ import {advance, choose, feelOf, nodeOf, talkScript, type TalkChoice, type TalkS
 import {AIM, THREE_FLAG, ballAim, ballYours, hoodAmbient, stepAmbient, type AmbState} from '@/lib/life/hood/ambient'
 import {bagOf} from '@/lib/life/hood/bag'
 import {hudTarget, metresTo, ringProgress, routeTo} from '@/lib/life/hood/district'
-import {browserStore, DEFAULT_SETTINGS, parseSave, readSave, readSettings, restore, snapshot, writeSave, writeSettings, type HoodSave, type HoodSettings} from '@/lib/life/hood/save'
+import {browserStore, DEFAULT_SETTINGS, markOpen, parseSave, readSave, readSettings, restore, snapshot, restorePrev, wasCutOff, writeSave, writeSettings, type HoodSave, type HoodSettings} from '@/lib/life/hood/save'
 import {choose as chooseLife, pullLife, syncLife} from '@/lib/life/hood/cloud'
 import {CloudCard} from './CloudCard'
 import type {Quality, Stage} from '@/lib/life/rush-render/stage'
@@ -27,6 +27,7 @@ import {CHECKPOINT_MS, lifeOf, onHide, wakeWanted} from '@/lib/life/hood/lifecyc
 import {makeWake, type WakeNav} from '@/lib/life/hood/wake'
 import {realShopOf, type Leave} from '@/lib/life/hood/realShop'
 import {LeaveCard} from './LeaveCard'
+import {CardBtn, LgCard} from './card/Card'
 import {ShopModal, type ShopMode} from './ShopModal'
 import {addToBasket, commit, itemOf, removeFromBasket, storeOf, type ShirtItem} from '@/lib/life/hood/stores'
 import {shopUse, type ShopId, type ShopSpot} from '@/lib/life/hood/places/shop'
@@ -190,6 +191,9 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   const [leave, setLeave] = useState<Leave | null>(null)
   /** the last checkpoint failed to reach storage: Pause says so instead of saved */
   const [unsaved, setUnsaved] = useState(false)
+  /** U34: the save failed (once per run of failures, unless he chose to play on offline); U30: the last session was cut off */
+  const [saveFail, setSaveFail] = useState(false), failSeen = useRef(false), offline = useRef(false)
+  const [recover, setRecover] = useState(false)
   /** the shop he is standing in and what is open over it (places/shop.ts, stores.ts, ShopModal) */
   const shopSpotRef = useRef<{shop: ShopId; spot: ShopSpot} | null>(null)
   const venueSpotRef = useRef<VenueSpot | null>(null)
@@ -377,6 +381,8 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
     const ok = writeSave(storeRef.current, club.id, {...snapshot(run, shellRef.current.name, waypointRef.current, wearRef.current, {state: p.state, plan: p.plan, choice: p.choice}, clockRef.current, cardsRef.current, {shirts: shirtsRef.current, slip: slipRef.current, miss: missRef.current}), rev: cloudRev.current})
     pushCloud(now ? 0 : 8000)
     setUnsaved(!ok)
+    if (ok) failSeen.current = false
+    else if (!failSeen.current && !offline.current) { failSeen.current = true; setSaveFail(true) }
     return ok
   }, [club.id, pushCloud])
   // who is signed in, and the cloud's copy: a life that has lived further there becomes this browser's before Continue
@@ -1094,6 +1100,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
     if (!ready || shellRef.current.screen !== 'boot') return
     const s = readSave(storeRef.current, club.id)
     setSavedName(s?.name ?? '')
+    if (s && start !== 'play' && wasCutOff(storeRef.current, club.id)) setRecover(true)
     go({t: 'booted', hasSave: !!s, play: start === 'play', name: s?.name ?? ''})
     // the QA stand goes straight to the street: a fresh life there, on its first card
     if (start === 'play') { const p = newPlay(lifeAt(club.id, chapterAt)); freshRun(p); feelRef.current = feelStart({club, born: club.born ?? null, name: shellRef.current.name, run: runRef.current!, sl, play: p}).feel; setBeats([openingBeat(p.state)]); go({t: 'story'}) }
@@ -1541,6 +1548,8 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
     return () => { window.clearInterval(id); document.removeEventListener('visibilitychange', vis); window.removeEventListener('pagehide', away); window.removeEventListener('blur', blur); document.removeEventListener('click', out, true) }
   }, [persist, go])
 
+  /* a life is open while he is in the street; leaving through the menu closes it (save.ts → U30 at the next launch if not) */
+  useEffect(() => { const s = shell.screen; if (s === 'playing') markOpen(storeRef.current, club.id, true); else if (s === 'title') markOpen(storeRef.current, club.id, false) }, [shell.screen, club.id])
   /* the screen stays awake only while he plays, the page is seen and the setting is on (wake.ts) */
   const wakeRef = useRef<ReturnType<typeof makeWake> | null>(null)
   useEffect(() => {
@@ -1946,6 +1955,10 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
           onHeld={setHeldKey} onEquip={y => { wardDo(stt => chooseShirt(club.things, stt, y)); setHeldKey(null); closeShop() }}
           onConfirm={() => payShop(sid)} onArchive={() => setLeave({href: `${clubHref}/history`, saved: persist(true), kind: 'archive'})}
           onReal={() => { const href = realShopOf(club.id, play.state.age); if (href) setLeave({href, saved: persist(true), kind: 'shop'}) }} onClose={closeShop} /> })()}
+      {saveFail && <LgCard kind="dialog" className="z-[60]" label={w('hood.savefail.title')} kicker={w('hood.brand')} title={w('hood.savefail.title')} onClose={() => setSaveFail(false)} closeLabel={w('hood.savefail.stay')} life="hood-savefail"
+        actions={<><CardBtn quiet onClick={() => setSaveFail(false)} life="hood-savefail-stay">{w('hood.savefail.stay')}</CardBtn><CardBtn quiet onClick={() => { offline.current = true; setSaveFail(false) }} life="hood-savefail-offline">{w('hood.savefail.offline')}</CardBtn><CardBtn primary onClick={() => { failSeen.current = false; if (persist(true)) setSaveFail(false) }} life="hood-savefail-retry">{w('hood.savefail.retry')}</CardBtn></>}><p>{w('hood.savefail.sub')}</p></LgCard>}
+      {recover && screen === 'title' && <LgCard kind="dialog" className="z-[60]" label={w('hood.recover.title')} kicker={w('hood.brand')} title={w('hood.recover.title')} onClose={() => setRecover(false)} closeLabel={w('hood.recover.resume')} life="hood-recover"
+        actions={<><CardBtn quiet onClick={() => { setRecover(false); if (restorePrev(storeRef.current, club.id)) doContinue() }} life="hood-recover-prev">{w('hood.recover.prev')}</CardBtn><CardBtn primary onClick={() => { setRecover(false); doContinue() }} life="hood-recover-resume">{w('hood.recover.resume')}</CardBtn></>}><p>{w('hood.recover.sub')}</p></LgCard>}
       {leave && <LeaveCard w={w} leave={leave} onStay={() => setLeave(null)} />}
       <Indicators w={w} items={inds} stamp={stamp} name={who => namesRef.current[who as PersonId] ?? ((CAST_WHO as readonly string[]).includes(who) ? castName(club.id, who as CastWho, packNamesOf(club), hoodWord) : null) ?? hoodWord(`hood.who.${who}`)} />
       {playAct && screen === 'playing' && !world && <ActCard w={w} act={playAct} seed={(club.id.length * 7919 + play.state.week * 31 + play.state.age) >>> 0} mode={play.plan?.endsWith('/shoot') ? 'shoot' : 'pass'} v={actVariant(play.plan?.split('/')[0], playAct)} level={actLevel(play.state.flags)} reduced={reducedEff} onDone={actDone} />}

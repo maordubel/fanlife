@@ -192,3 +192,14 @@ describe('G04 · the first shirt: kept behind the counter until a day', () => {
     expect(reserveShirt(things, base, 0, 4, 1, 1850)).toBeNull()
   })
 })
+
+import {markOpen, readPrev, restorePrev, wasCutOff} from '@/lib/life/hood/save'
+describe('U30 resume recovery', () => {
+  it('a session cut off while playing is noticed at the next launch; loading the previous save keeps the newest as the one before', () => {
+    const st = mem(); writeSave(st, 'club', life('Old')); writeSave(st, 'club', life('New'))
+    expect(wasCutOff(st, 'club')).toBe(false)
+    markOpen(st, 'club', true); expect(wasCutOff(st, 'club')).toBe(true)
+    expect(restorePrev(st, 'club')!.name).toBe('Old'); expect(readSave(st, 'club')!.name).toBe('Old'); expect(readPrev(st, 'club')!.name).toBe('New')
+    markOpen(st, 'club', false); expect(wasCutOff(st, 'club')).toBe(false)
+  })
+})

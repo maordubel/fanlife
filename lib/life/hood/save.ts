@@ -107,7 +107,21 @@ export function writeSave(store: Store | null, clubId: string, save: HoodSave): 
     return store.getItem(saveKey(clubId)) === raw
   } catch { return false }
 }
-export function clearSave(store: Store | null, clubId: string): void { try { store?.removeItem(saveKey(clubId)); store?.removeItem(prevKey(clubId)) } catch { /* nothing to clear */ } }
+/** the copy before the newest, on its own (U30 Load previous save) */
+export function readPrev(store: Store | null, clubId: string): HoodSave | null {
+  try { return store ? unseal(store.getItem(prevKey(clubId))) : null } catch { return null }
+}
+/** a life is open in a tab: set while he plays, cleared when he leaves through the menu. Still set at launch means the
+ *  last session was cut off (a killed tab, a closed app): the title offers U30, Resume or Load previous save */
+export const openKey = (clubId: string): string => `${saveKey(clubId)}.open`
+export function markOpen(store: Store | null, clubId: string, on: boolean): void { try { if (on) store?.setItem(openKey(clubId), '1'); else store?.removeItem(openKey(clubId)) } catch { /* nothing */ } }
+export function wasCutOff(store: Store | null, clubId: string): boolean { try { return store?.getItem(openKey(clubId)) === '1' && !!readPrev(store, clubId) } catch { return false } }
+/** put the copy before the newest back as the newest (the newest is kept as the one before, nothing is lost) */
+export function restorePrev(store: Store | null, clubId: string): HoodSave | null {
+  try { if (!store) return null; const cur = store.getItem(saveKey(clubId)), prev = store.getItem(prevKey(clubId)); if (!prev || !unseal(prev)) return null
+    store.setItem(saveKey(clubId), prev); if (cur) store.setItem(prevKey(clubId), cur); return unseal(prev) } catch { return null }
+}
+export function clearSave(store: Store | null, clubId: string): void { try { store?.removeItem(saveKey(clubId)); store?.removeItem(prevKey(clubId)); store?.removeItem(openKey(clubId)) } catch { /* nothing to clear */ } }
 
 export function readSettings(store: Store | null): HoodSettings {
   try {
