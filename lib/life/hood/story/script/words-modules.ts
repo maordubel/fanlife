@@ -202,6 +202,8 @@ export const MODULE_WORDS: Record<string, string> = {
   'story.play.md21-first-touch.space.clean': 'Cushioned, out of your feet, away.', 'story.play.md21-first-touch.space.part': 'It bobbled, but it stayed yours.',
   'story.play.md22-three-passes.space.clean': 'Three passes and the box opens.', 'story.play.md22-three-passes.space.part': 'The third pass ran long. You chased it down.',
   'story.play.md23-defend.track.clean': 'Shoulder to shoulder to the end. He never turns.', 'story.play.md23-defend.track.part': 'He got half a yard. Not enough.',
+  /* the half-time counter (challenge spend offers) */
+  'feel.spend.md11-halftime.buy.one': 'One cup, paid in coins', 'feel.spend.md11-halftime.buy.none': 'Keep the coins',
   /* the things, and the promises */
   'story.keep.turnstile-stub': 'The stub from the turnstile', 'story.keep.the-moment': 'Where you stood when it went in', 'story.keep.match-drawing': 'The match, drawn on an envelope',
   'story.keep.warmup-note': 'What you saw in the warm-up', 'story.keep.halftime-cup': 'A paper cup from half-time', 'story.keep.match-sketch': 'Two versions of one move',
