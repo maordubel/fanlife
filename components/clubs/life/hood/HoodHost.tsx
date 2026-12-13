@@ -31,6 +31,7 @@ import {ShopModal, type ShopMode} from './ShopModal'
 import {addToBasket, commit, itemOf, removeFromBasket, storeOf, type ShirtItem} from '@/lib/life/hood/stores'
 import {shopUse, type ShopId, type ShopSpot} from '@/lib/life/hood/places/shop'
 import {venueUse, type VenueSpot} from '@/lib/life/hood/places/venue'
+import {fixtureUse} from '@/lib/life/hood/places/fixtures'
 import {DEFAULT_HUD, denyFor, greetingKey, readHud, scrimNow, scrimPct, TEXT_SCALE, writeHud, type HudPrefs} from '@/lib/life/hood/hud'
 import {measureUnder} from './glassProbe'
 import {wearLivery} from '@/lib/club-livery'
@@ -1382,7 +1383,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
           if ((chantRef.current && !chantRef.current.over) || canChant({age: ps.age, kicked: ps.flags['stand:kick-off'] === key, flags: ps.flags, dayKey: key})) return 'chant' as const
           // (the song is over, or not his to start: the camera — shutter.ts; where he stands is the angle the picture keeps)
           if ((shutRef.current && !shutRef.current.over) || canShoot({age: ps.age, kicked: ps.flags['stand:kick-off'] === key, flags: ps.flags, dayKey: key})) { angleRef.current = inStand(sp, sim.x, sim.z) ? 'stand' : 'barrier'; return 'camera' as const }
-          return null })(); if (u !== useRef_.current) { useRef_.current = u; setUseAt(u)
+          return null })() ?? (scr === 'playing' && !personNear(run) && fixtureAt(sim.x, sim.z) ? 'venue' as const : null); if (u !== useRef_.current) { useRef_.current = u; setUseAt(u)
         // (walking off the lines stops the game: nothing is lost, it simply goes on without him)
         if (u !== 'court' && gameRef.current && gameRef.current.phase !== 'done') { gameRef.current = null; setGameOn(false); showBanner('minor', hoodWord('hood.court.left')) }
         if (u !== 'chant' && chantRef.current && !chantRef.current.over) chantEvents([{k: 'over', blocks: chantRef.current.blocks, carried: false}])
@@ -1691,6 +1692,10 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
     const sh = level.hood?.shops; let found: {shop: ShopId; spot: ShopSpot} | null = null
     if (sh) for (const id of ['club', 'fanlife'] as const) { const s = shopUse(sh[id], x, z); if (s && s.use !== 'door') { found = {shop: id, spot: s}; break } }
     shopSpotRef.current = found; return !!found
+  }
+  /** the bible's props in the places that were already there (places/fixtures.ts): offered after the place's own uses */
+  function fixtureAt(x: number, z: number): boolean {
+    const s = fixtureUse(level.hood?.fixtures ?? [], x, z); venueSpotRef.current = s; return !!s
   }
   function venueSpotAt(x: number, z: number): boolean {
     let found: VenueSpot | null = null

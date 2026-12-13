@@ -37,6 +37,8 @@ export type HoodMeta = {
   shops?: Record<import('./places/shop').ShopId, import('./places/shop').ShopPlan>
   /** the rest of the bible's neighbourhood on the side streets (`places/venue.ts`): every one walked into */
   venues?: Partial<Record<import('./places/venue').VenueId, import('./places/venue').VenuePlan>>
+  /** the bible's props in the places that were already there (`places/fixtures.ts`) */
+  fixtures?: import('./places/fixtures').FixtureSpot[]
   /** the inside of the ground, beyond the gate (`places/stand.ts`): absent, the gate is a wall */
   stand?: import('./places/stand').StandPlan
   /** fixtures the renderer builds, so the level and the picture agree */

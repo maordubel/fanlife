@@ -16,6 +16,7 @@ import {courtPlan} from './places/court'
 import {hallPlan} from './places/hall'
 import {shopPlan, shopSites} from './places/shop'
 import {VENUES, solidThings, venuePlan, venueSites, type VenueId, type VenuePlan} from './places/venue'
+import {fixtures} from './places/fixtures'
 import {placesLook} from './places/worker'
 import {frontRows, standFloor, standPlan, walkwayCrowd} from './places/stand'
 import {look, rng, type Car, type Level, type Look, type Pickup, type Stander, type Step, type Walker} from '@/lib/life/rush/level'
@@ -132,7 +133,7 @@ export function hoodLevel(club: HoodClub, seed: number): Level {
   for (const vp of Object.values(venues)) for (const pp of vp!.people) standers.push({x: pp.x, z: pp.z, face: pp.face, look: look(r, {kit: r() < 0.4, scarf: r() < 0.3}), role: 'fan'})
 
   const meta: HoodMeta = {
-    stand: plan, home: flat, yard, court, ...(hall ? {hall} : {}), shops, venues, yardKids: standers.slice(yardFrom),
+    stand: plan, home: flat, yard, court, ...(hall ? {hall} : {}), shops, venues, fixtures: fixtures({home: flat, kiosk: {x: kiosk.x, z: kz}, corner: at('mate'), yard, court, bus: {x: walk - 2, z: c2 + 18}, ...(hall ? {hall} : {}), gateZ, stand: plan}), yardKids: standers.slice(yardFrom),
     people, door, kiosk, school, pitch, year: typeof club.born === 'number' ? club.born + HOOD.age - 2 : null,
     places: [
       {id: 'home', key: 'hood.place.home', x: door.x + 2, z: door.z, r: 14},

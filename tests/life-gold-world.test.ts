@@ -55,3 +55,21 @@ describe('the open world', () => {
     expect(shapeOf('Dad chair')).toBe('seat'); expect(shapeOf('stock rack')).toBe('tall'); expect(shapeOf('price board')).toBe('wall'); expect(shapeOf('small goals')).toBe('goal'); expect(shapeOf('door')).toBe('door')
   })
 })
+
+import {fixtures as _f} from '@/lib/life/hood/places/fixtures'
+describe('the bible’s props in the places that were already there', () => {
+  it('every prop of home, kiosk, corner, school, pitch, bus stop, ground, concourse and terrace is a spot (the hall’s on Hapoel’s street)', () => {
+    const h = lv(7).hood!, ids = new Set((h.fixtures ?? []).map(s => s.id))
+    for (const r of ROOMS) if (['home', 'kiosk', 'corner', 'school', 'pitch', 'bus', 'ground', 'concourse', 'terrace'].includes(r.place)) for (const p of r.props) expect(ids.has(p.id), p.id).toBe(true)
+    void _f
+  })
+  it('all 210 props of the bible are somewhere in the world (the hall’s seven on its own club’s street)', () => {
+    const h = lv(7).hood!, have = new Set([...(h.fixtures ?? []), ...Object.values(h.venues!).flatMap(v => v!.spots), ...h.shops!.club.spots, ...h.shops!.fanlife.spots].map(s => s.id))
+    const missing = ROOMS.flatMap(r => r.props.map(p => p.id)).filter(id => !have.has(id))
+    expect(missing.every(id => id.startsWith('hall.'))).toBe(true)
+  })
+  it('a fixture stands where he can walk', () => {
+    const l = lv(7), on = (x: number, z: number) => l.areas.some(a => x >= a.x0 && x <= a.x1 && z >= a.z0 && z <= a.z1)
+    for (const s of l.hood!.fixtures!) expect(on(s.x, s.z), s.id).toBe(true)
+  })
+})
