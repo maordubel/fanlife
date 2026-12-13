@@ -134,31 +134,65 @@ function Switch({label, on, onChange, w}: {label: string; on: boolean; onChange:
   )
 }
 
-export function Settings({w, s, quality, onChange, onBack, children}: {w: W; s: HoodSettings; quality: 'lite' | 'high'; onChange: (s: HoodSettings) => void; onBack: () => void; /** more rows of his own (HudSettings) */ children?: ReactNode}) {
+/** U33 — Settings: five sections (Controls / Graphics / Audio / Accessibility / Keep screen awake), stacked tabs on a phone,
+ *  side tabs on a desktop; arrows move between tabs, every row is one tap */
+export const SETTINGS_TABS = ['controls', 'graphics', 'audio', 'access', 'awake'] as const
+export type SettingsTab = typeof SETTINGS_TABS[number]
+
+export function Settings({w, s, quality, onChange, onBack, hud}: {w: W; s: HoodSettings; quality: 'lite' | 'high'; onChange: (s: HoodSettings) => void; onBack: () => void; /** his HUD rows for a tab (HudSettings) */ hud?: (part: 'controls' | 'graphics' | 'access') => ReactNode}) {
   useHoldLane()
+  const [tab, setTab] = useState<SettingsTab>('controls')
+  const tabsEl = useRef<HTMLDivElement>(null)
+  const onKey = (e: React.KeyboardEvent) => {
+    const i = SETTINGS_TABS.indexOf(tab)
+    const step = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0
+    const to = e.key === 'Home' ? 0 : e.key === 'End' ? SETTINGS_TABS.length - 1 : step ? (i + step + SETTINGS_TABS.length) % SETTINGS_TABS.length : -1
+    if (to < 0) return
+    e.preventDefault()
+    setTab(SETTINGS_TABS[to] ?? tab)
+    tabsEl.current?.querySelectorAll<HTMLButtonElement>('[role="tab"]')[to]?.focus()
+  }
   return (
     <section className={css.lgScreen + ' ' + css.lgPanelPage} data-solid="true" aria-label={w('hood.set.title')} data-life="hood-settings">
       <div className={css.lgBar}><button type="button" className={css.lgIconBtn} aria-label={w('hood.back')} onClick={onBack}><Icon n="back" /></button><span className={css.lgBrandMark}>{w('hood.brand')}</span><span style={{inlineSize: 44}} /></div>
       <h1 className={css.lgH1}>{w('hood.set.title')}</h1>
-      <div className={css.lgRows}>
-        <Switch w={w} label={w('hood.set.sound')} on={s.sound} onChange={v => onChange({...s, sound: v})} />
-        <div className={css.lgRow}><span id="lg-music">{w('hood.set.music')}</span>
-          <div className={css.lgSeg} role="radiogroup" aria-labelledby="lg-music">
-            {(['off', 'low', 'full'] as const).map(k => <button key={k} type="button" role="radio" aria-checked={Math.abs(s.music - MUSIC_STEPS[k]) < 0.05} disabled={!s.sound} onClick={() => onChange({...s, music: MUSIC_STEPS[k]})}>{w(`hood.set.music.${k}`)}</button>)}
-          </div>
+      <div className={css.lgSetWrap}>
+        <div ref={tabsEl} className={css.lgSetTabs} role="tablist" aria-label={w('hood.set.title')} onKeyDown={onKey}>
+          {SETTINGS_TABS.map(k => <button key={k} type="button" role="tab" id={`lg-set-tab-${k}`} aria-controls={`lg-set-${k}`} aria-selected={tab === k} tabIndex={tab === k ? 0 : -1} className="min-h-tap" data-life={`hood-set-tab-${k}`} onClick={() => setTab(k)}>{w(`hood.set.tab.${k}`)}</button>)}
         </div>
-        <Switch w={w} label={w('hood.set.invert')} on={s.invert} onChange={v => onChange({...s, invert: v})} />
-        <div className={css.lgRow}><span id="lg-quality">{w('hood.set.quality')}</span>
-          <div className={css.lgSeg} role="radiogroup" aria-labelledby="lg-quality">
-            <button type="button" role="radio" aria-checked={quality === 'lite'} onClick={() => onChange({...s, quality: 'lite'})}>{w('hood.set.lite')}</button>
-            <button type="button" role="radio" aria-checked={quality === 'high'} onClick={() => onChange({...s, quality: 'high'})}>{w('hood.set.high')}</button>
-          </div>
+        <div className={css.lgRows} role="tabpanel" id={`lg-set-${tab}`} aria-labelledby={`lg-set-tab-${tab}`} data-life={`hood-set-${tab}`}>
+          {tab === 'controls' && <>
+            <Switch w={w} label={w('hood.set.invert')} on={s.invert} onChange={v => onChange({...s, invert: v})} />
+            {hud?.('controls')}
+          </>}
+          {tab === 'graphics' && <>
+            <div className={css.lgRow}><span id="lg-quality">{w('hood.set.quality')}</span>
+              <div className={css.lgSeg} role="radiogroup" aria-labelledby="lg-quality">
+                <button type="button" role="radio" aria-checked={quality === 'lite'} onClick={() => onChange({...s, quality: 'lite'})}>{w('hood.set.lite')}</button>
+                <button type="button" role="radio" aria-checked={quality === 'high'} onClick={() => onChange({...s, quality: 'high'})}>{w('hood.set.high')}</button>
+              </div>
+            </div>
+            {hud?.('graphics')}
+          </>}
+          {tab === 'audio' && <>
+            <Switch w={w} label={w('hood.set.sound')} on={s.sound} onChange={v => onChange({...s, sound: v})} />
+            <div className={css.lgRow}><span id="lg-music">{w('hood.set.music')}</span>
+              <div className={css.lgSeg} role="radiogroup" aria-labelledby="lg-music">
+                {(['off', 'low', 'full'] as const).map(k => <button key={k} type="button" role="radio" aria-checked={Math.abs(s.music - MUSIC_STEPS[k]) < 0.05} disabled={!s.sound} onClick={() => onChange({...s, music: MUSIC_STEPS[k]})}>{w(`hood.set.music.${k}`)}</button>)}
+              </div>
+            </div>
+          </>}
+          {tab === 'access' && <>
+            <Switch w={w} label={w('hood.set.reduced')} on={s.reduced} onChange={v => onChange({...s, reduced: v})} />
+            {hud?.('access')}
+            <p className={css.lgNote}>{w('hood.set.note.reduced')}</p>
+          </>}
+          {tab === 'awake' && <>
+            <Switch w={w} label={w('hood.set.awake')} on={s.keepAwake} onChange={v => onChange({...s, keepAwake: v})} />
+            <p className={css.lgNote}>{w('hood.set.note.awake')}</p>
+          </>}
         </div>
-        <Switch w={w} label={w('hood.set.reduced')} on={s.reduced} onChange={v => onChange({...s, reduced: v})} />
-        <Switch w={w} label={w('hood.set.awake')} on={s.keepAwake} onChange={v => onChange({...s, keepAwake: v})} />
       </div>
-      <p className={css.lgNote}>{w('hood.set.note')}</p>
-      {children}
     </section>
   )
 }

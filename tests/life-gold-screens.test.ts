@@ -1,0 +1,29 @@
+/** LIFE GOLD — screen contracts held to the bible's exact primary labels (20_SCREENS_MOBILE_DESKTOP.md). */
+import {readFileSync} from 'node:fs'
+import {describe, expect, it} from 'vitest'
+import {HOOD_WORDS} from '@/lib/life/hood/words'
+
+const src = (f: string) => readFileSync(`components/clubs/life/hood/${f}`, 'utf8')
+
+describe('U33 — Settings', () => {
+  it('has the five sections in the bible order, with its exact labels', () => {
+    expect(src('Screens.tsx')).toMatch(/SETTINGS_TABS = \['controls', 'graphics', 'audio', 'access', 'awake'\]/)
+    expect(['controls', 'graphics', 'audio', 'access', 'awake'].map(k => HOOD_WORDS[`hood.set.tab.${k}`]))
+      .toEqual(['Controls', 'Graphics', 'Audio', 'Accessibility', 'Keep screen awake'])
+  })
+  it('is a keyboard tablist: arrows, Home and End, roving tabindex', () => {
+    const s = src('Screens.tsx')
+    for (const k of ['role="tablist"', 'role="tab"', 'role="tabpanel"', "'ArrowDown'", "'Home'", "'End'", 'tabIndex={tab === k ? 0 : -1}']) expect(s).toContain(k)
+  })
+  it('stacks the tabs on a phone and puts them at the side on a desktop', () => {
+    const c = readFileSync('components/clubs/life/hood/hood.module.css', 'utf8')
+    expect(c).toMatch(/\.lgSetTabs \{ display: flex; flex-wrap: wrap/)
+    expect(c).toMatch(/min-width: 900px\) \{\s*\.lgSetWrap \{ grid-template-columns: 14rem 1fr/)
+  })
+  it('spreads his HUD rows over the right sections', () => {
+    const s = src('HudSettings.tsx')
+    expect(s).toMatch(/part === 'controls' && <Seg<HudHand>/)
+    expect(s).toMatch(/part === 'access' && <Seg<HudText>/)
+    expect(s).toMatch(/part === 'graphics' && <Seg<HudGlass>/)
+  })
+})

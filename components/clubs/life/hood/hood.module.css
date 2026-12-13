@@ -1244,3 +1244,16 @@
 .lgWhat button[data-primary='true'] { background: var(--lg-accent); color: var(--lg-on-accent); border-color: transparent; }
 @media (min-width: 900px) { .lgWhat { inset-inline: 24px auto; inline-size: 380px; inset-block-start: calc(var(--lg-safe-t) + 104px); } }
 @keyframes lgWhatIn { from { opacity: 0; transform: translateY(-6px); } }
+
+/* U33 — Settings: stacked tabs on a phone (a wrapping strip above the section), side tabs on a desktop */
+.lgSetWrap { display: grid; gap: 14px; max-inline-size: 52rem; }
+.lgSetTabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.lgSetTabs button { min-block-size: 44px; padding-inline: 14px; border-radius: 999px; border: 1px solid var(--lg-line); background: color-mix(in srgb, var(--lg-cream) 6%, transparent); font-family: var(--lg-head); font-size: .95rem; letter-spacing: .05em; text-transform: uppercase; }
+.lgSetTabs button[aria-selected='true'] { background: var(--lg-accent); color: var(--lg-on-accent); border-color: transparent; }
+.lgSetTabs button:focus-visible { outline: 2px solid var(--lg-cream); outline-offset: 2px; }
+@media (min-width: 900px) {
+  .lgSetWrap { grid-template-columns: 14rem 1fr; align-items: start; gap: 28px; }
+  .lgSetTabs { flex-direction: column; flex-wrap: nowrap; position: sticky; inset-block-start: 12px; }
+  .lgSetTabs button { border-radius: 12px; text-align: start; min-block-size: 52px; }
+}
+@media (prefers-reduced-motion: no-preference) { .lgSetTabs button { transition: background-color .2s, color .2s; } }
