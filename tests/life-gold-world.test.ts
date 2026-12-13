@@ -73,3 +73,16 @@ describe('the bible’s props in the places that were already there', () => {
     for (const s of l.hood!.fixtures!) expect(on(s.x, s.z), s.id).toBe(true)
   })
 })
+
+describe('the shop clerk folds stock at the entrance table (GOLD §21)', async () => {
+  const {shopPlan} = await import('@/lib/life/hood/places/shop')
+  it('stands on the far side of the table, hands on it, out of the way in', () => {
+    const p = shopPlan('fanlife', 0, 10, 1)
+    const table = p.things.find(t => t.id === 'table')!, door = p.spots.find(s => s.use === 'door')!
+    expect(p.clerk.work.x).toBeGreaterThanOrEqual(table.x0); expect(p.clerk.work.x).toBeLessThanOrEqual(table.x1)
+    expect(p.clerk.work.z).toBeGreaterThanOrEqual(table.z0); expect(p.clerk.work.z).toBeLessThanOrEqual(table.z1)
+    expect(Math.hypot(p.clerk.x - door.x, p.clerk.z - door.z)).toBeGreaterThan(3)
+    const inside = (t: {x0: number; x1: number; z0: number; z1: number}) => p.clerk.x > t.x0 && p.clerk.x < t.x1 && p.clerk.z > t.z0 && p.clerk.z < t.z1
+    for (const t of p.things) expect(inside(t), t.id).toBe(false)
+  })
+})

@@ -122,7 +122,7 @@ export function hoodLevel(club: HoodClub, seed: number): Level {
   const site = shopSites(crossings, sideW, walk)
   const shops = {club: shopPlan('club', site.club.x0, site.club.frontZ, site.club.dir), fanlife: shopPlan('fanlife', site.fanlife.x0, site.fanlife.frontZ, site.fanlife.dir)}
   // a few people browsing in each, never in the doorway (the clerk is drawn by the shop itself)
-  for (const sp of [shops.club, shops.fanlife]) standers.push({x: sp.clerk.x, z: sp.clerk.z, face: sp.clerk.face, look: look(r, {kit: sp.id === 'club', scarf: false, cap: false}), role: 'fan'})
+  for (const sp of [shops.club, shops.fanlife]) standers.push({x: sp.clerk.x, z: sp.clerk.z, face: sp.clerk.face, look: look(r, {kit: sp.id === 'club', scarf: false, cap: false}), role: 'fan', work: sp.clerk.work})
   for (const sp of [shops.club, shops.fanlife]) for (let i = 0; i < 3; i++) { const f = sp.rooms.floor; standers.push({x: f.x0 + 2.4 + i * 3.1, z: (f.z0 + f.z1) / 2 + (i % 2 ? 1.6 : -1.4), face: r() * 6.28, look: look(r, {kit: r() < 0.8, scarf: r() < 0.5}), role: 'fan'}) }
 
   /* the rest of the bible's neighbourhood (places/venue.ts): the cafe, the workshop, the ticket office, the club office, the
