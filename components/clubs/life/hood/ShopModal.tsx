@@ -10,11 +10,12 @@
 import {useState} from 'react'
 import type {AccItem, Item, ShirtItem, Store} from '@/lib/life/hood/stores'
 import {checkout} from '@/lib/life/hood/stores'
+import {BLANK, PRINT_NAME_MAX, canPrint, cleanName, cleanNumber, type Print} from '@/lib/life/hood/print'
 import {CardBtn, LgCard} from './card/Card'
 import st from './store.module.css'
 
 type W = (k: string, extra?: Record<string, string>) => string
-export type ShopMode = {m: 'inspect'; key: string} | {m: 'fitting'} | {m: 'heritage'; i: number} | {m: 'bag'} | {m: 'confirm'} | {m: 'note'; key: string}
+export type ShopMode = {m: 'inspect'; key: string} | {m: 'fitting'} | {m: 'heritage'; i: number} | {m: 'bag'} | {m: 'confirm'} | {m: 'note'; key: string} | {m: 'print'; key: string}
 
 const label = (w: W, i: Item) => i.type === 'shirt' ? w('hood.shop.item.shirt', {season: i.kit.season}) : w(`hood.shop.item.${i.id}`, {store: w(`hood.store.${i.store}`)})
 
@@ -24,12 +25,15 @@ function Picture({i, turned}: {i: Item; turned: boolean}) {
     : <span className={st.acc} data-acc={i.id} aria-hidden="true" />
 }
 
-export function ShopModal({w, store, mode, held, wearing, basket, onMode, onAdd, onRemove, onHold, onHeld, onEquip, onConfirm, onArchive, onReal, onClose}: {
+export function ShopModal({w, store, mode, held, wearing, basket, onMode, onAdd, onRemove, onHold, onHeld, onEquip, onConfirm, onArchive, onReal, onClose, printOf, onPrint, myName = ''}: {
+  /** U26: the print on an owned shirt, and Apply */ printOf?: (year: number) => Print; onPrint?: (year: number, p: Print) => void; /** his name, the first suggestion for a print */ myName?: string
   w: W; store: Store; mode: ShopMode; /** what he has taken off a hanger (a preview: nothing changes hands) */ held: Item | null; /** the season he has on */ wearing: ShirtItem | null
   basket: readonly string[]; onMode: (m: ShopMode) => void; onAdd: (key: string) => void; onRemove: (key: string) => void; onHold: (year: number) => void; onHeld: (key: string | null) => void
   onEquip: (year: number) => void; onConfirm: () => void; onArchive: () => void; onReal: () => void; onClose: () => void
 }) {
   const [turned, setTurned] = useState(false)
+  const [draft, setDraft] = useState<Print | null>(null)
+  const [shown, setShown] = useState<Print | null>(null)
   const wallKeys = [...(store.window ? [store.window.item.key] : []), ...store.wall.map(i => i.key).filter(k => k !== store.window?.item.key), ...store.accessories.map(a => a.key)]
   const all = (k: string): Item | null => [...(store.window ? [store.window.item] : []), ...store.wall, ...store.accessories].find(i => i.key === k) ?? null
 
@@ -42,6 +46,7 @@ export function ShopModal({w, store, mode, held, wearing, basket, onMode, onAdd,
         actions={<>
           <CardBtn quiet onClick={() => setTurned(t => !t)} life="hood-shop-rotate">{w('hood.shop.rotate')}</CardBtn>
           <CardBtn quiet onClick={() => { onHeld(i.key); onMode({m: 'fitting'}) }} life="hood-shop-try">{w('hood.shop.try')}</CardBtn>
+          {canPrint(i, store.id) && i.type === 'shirt' && onPrint && <CardBtn quiet onClick={() => { const cur = printOf?.(i.kit.year) ?? BLANK; setDraft(cur.name || cur.number ? cur : {name: cleanName(myName).trim(), number: null}); setShown(cur); onMode({m: 'print', key: i.key}) }} life="hood-shop-print">{w('hood.print.open')}</CardBtn>}
           {!i.owned && <CardBtn primary disabled={inBasket} onClick={() => onAdd(i.key)} life="hood-shop-add">{w(inBasket ? 'hood.shop.in-bag' : 'hood.shop.add', {n: String(i.price)})}</CardBtn>}
           <CardBtn quiet onClick={onClose} life="hood-shop-back">{w('hood.shop.back')}</CardBtn>
         </>}>
@@ -56,9 +61,40 @@ export function ShopModal({w, store, mode, held, wearing, basket, onMode, onAdd,
           <div><dt>{w('hood.shop.tag.price')}</dt><dd>{w('hood.shop.price', {n: String(i.price)})}</dd></div>
           <div><dt>{w('hood.shop.tag.pocket')}</dt><dd>{w('hood.shop.price', {n: String(store.money)})}</dd></div>
         </dl>
+        {i.type === 'shirt' && <p className={st.note} data-life="hood-shop-clerk">{w('hood.shop.clerk.collar')}</p>}
         {i.owned && <p className={st.note}>{w('hood.shop.owned')}</p>}
         {win?.hold && <p className={st.note}><button type="button" className={st.link + ' min-h-tap'} onClick={() => onHold(win.item.kit.year)} data-life="hood-store-hold">{w('hood.store.hold')}</button></p>}
         {win?.until !== undefined && <p className={st.note} data-life="hood-store-held">{w('hood.store.held')}</p>}
+      </LgCard>
+    )
+  }
+
+  if (mode.m === 'print') {
+    const i = all(mode.key); if (!i || i.type !== 'shirt' || !canPrint(i, store.id) || !onPrint) return null
+    const d = draft ?? BLANK, view = shown ?? BLANK, num = d.number
+    return (
+      <LgCard kind="sheet" className="z-[60]" label={w('hood.print.title')} kicker={w(`hood.store.${store.id}`)} title={w('hood.print.title')} onClose={() => onMode({m: 'inspect', key: i.key})} closeLabel={w('hood.shop.back')} life="hood-shop-print-sheet"
+        actions={<>
+          <CardBtn quiet onClick={() => setShown(d)} life="hood-print-preview">{w('hood.print.preview')}</CardBtn>
+          <CardBtn quiet onClick={() => { setDraft(BLANK); setShown(BLANK) }} life="hood-print-reset">{w('hood.print.reset')}</CardBtn>
+          <CardBtn primary onClick={() => { onPrint(i.kit.year, d); setShown(d); onMode({m: 'note', key: 'hood.print.done'}) }} life="hood-print-apply">{w('hood.print.apply')}</CardBtn>
+        </>}>
+        <div className={st.printPreview} data-life="hood-print-view">
+          <img className={st.pic} data-turned src={i.kit.src} alt="" decoding="async" />
+          <span className={st.printName} aria-hidden="true">{view.name}</span>
+          <span className={st.printNum} aria-hidden="true">{view.number ?? ''}</span>
+        </div>
+        <p className={st.note}>{w('hood.print.variant', {season: i.kit.season})}</p>
+        <label className={st.printField}><span>{w('hood.print.name')}</span>
+          <input type="text" inputMode="text" autoCapitalize="characters" maxLength={PRINT_NAME_MAX} value={d.name} onChange={e => setDraft({...d, name: cleanName(e.target.value)})} data-life="hood-print-name" />
+        </label>
+        <div className={st.printField} role="group" aria-label={w('hood.print.number')}><span>{w('hood.print.number')}</span>
+          <span className={st.printStep}>
+            <button type="button" className="min-h-tap" aria-label={w('hood.print.less')} disabled={num === null} onClick={() => setDraft({...d, number: num === null || num <= 1 ? null : num - 1})}>−</button>
+            <output aria-live="polite">{num ?? w('hood.print.none')}</output>
+            <button type="button" className="min-h-tap" aria-label={w('hood.print.more')} disabled={num === 99} onClick={() => setDraft({...d, number: cleanNumber((num ?? 0) + 1)})}>+</button>
+          </span>
+        </div>
       </LgCard>
     )
   }

@@ -47,3 +47,30 @@ describe('U11 — People & work', async () => {
     expect(c).toMatch(/min-width: 900px\) \{\s*\.lgPwTabs \{ display: none; \}\s*\.lgPwCols \{ grid-template-columns: repeat\(3/)
   })
 })
+
+describe('U26 — Customization', async () => {
+  const P = await import('@/lib/life/hood/print')
+  it('carries the exact labels Preview / Reset / Apply', () => {
+    expect(['preview', 'reset', 'apply'].map(k => HOOD_WORDS[`hood.print.${k}`])).toEqual(['Preview', 'Reset', 'Apply'])
+  })
+  it('prints only on a reproduction he owns, at the FAN LIFE store', () => {
+    const kit = {year: 1990, season: '1990/91', src: '/x.webp'} as never
+    const shirt = (kind: 'original' | 'reproduction', owned: boolean) => ({key: 'k', type: 'shirt', kind, kit, price: 4, owned}) as never
+    expect(P.canPrint(shirt('reproduction', true), 'fanlife')).toBe(true)
+    expect(P.canPrint(shirt('original', true), 'fanlife')).toBe(false)
+    expect(P.canPrint(shirt('reproduction', false), 'fanlife')).toBe(false)
+    expect(P.canPrint(shirt('reproduction', true), 'club')).toBe(false)
+  })
+  it('cleans the text, clamps the number, round-trips, and a blank print clears the flag', () => {
+    expect(P.cleanName('  dé jong!7 o’neil-long-name')).toBe('D JONG ONEIL'.slice(0, 12))
+    expect(P.cleanNumber(140)).toBe(99); expect(P.cleanNumber(0)).toBe(1)
+    const f = P.applyPrint({a: 1}, 1990, {name: 'cohen', number: 7})
+    expect(P.readPrint(f, 1990)).toEqual({name: 'COHEN', number: 7})
+    expect(P.applyPrint(f, 1990, P.BLANK)).toEqual({a: 1})
+  })
+  it('uses tap controls for the number, never drag only', () => {
+    const s = src('ShopModal.tsx')
+    expect(s).toContain("w('hood.print.less')"); expect(s).toContain("w('hood.print.more')")
+    expect(s).not.toMatch(/type="range"/)
+  })
+})
