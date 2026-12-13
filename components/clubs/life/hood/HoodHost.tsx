@@ -1589,7 +1589,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       const scr = shellRef.current.screen, t = e.target as HTMLElement | null
       if (e.code === 'Escape') {
         e.preventDefault()
-        if (sheetRef.current) return
+        if (sheetRef.current) { setPeopleOpen(false); setHub(false); setDesk(null); return }
         if (scr === 'intro') finishIntro(); else if (scr === 'cutscene') go({t: 'cutDone'}); else if (scr === 'dialogue') endTalk(); else if (scr === 'story') { if (entryGoRef.current.on) entryGoRef.current.go(); else nextBeat() } else if (scr === 'film') { if (!cineRef.current) endFilmRef.current(); else if (performance.now() - cineAt.current >= CINE_SKIP_AFTER * 1000) endCineRef.current() } else { if (scr === 'playing') persist(); go({t: 'esc'}) }
         return
       }
