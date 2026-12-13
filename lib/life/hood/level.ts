@@ -14,6 +14,8 @@ import {homePlan} from './places/home'
 import {schoolPlan, yardChildren} from './places/school'
 import {courtPlan} from './places/court'
 import {hallPlan} from './places/hall'
+import {shopPlan, shopSites} from './places/shop'
+import {VENUES, solidThings, venuePlan, venueSites, type VenueId, type VenuePlan} from './places/venue'
 import {placesLook} from './places/worker'
 import {frontRows, standFloor, standPlan, walkwayCrowd} from './places/stand'
 import {look, rng, type Car, type Level, type Look, type Pickup, type Stander, type Step, type Walker} from '@/lib/life/rush/level'
@@ -114,8 +116,23 @@ export function hoodLevel(club: HoodClub, seed: number): Level {
   const yard = schoolPlan(school), yr = rng(seed ^ 6045697), yardFrom = standers.length
   for (const k of yardChildren(yard, yr)) standers.push({x: k.x, z: k.z, face: k.face, look: look(yr, {size: k.size, kit: yr() < 0.5, scarf: false, cap: false, beard: false}), role: 'fan'})
 
+  /* the two shops on the street nearest the ground (places/shop.ts): the club's own and FAN LIFE's, walked into off the pavement */
+  const site = shopSites(crossings, sideW, walk)
+  const shops = {club: shopPlan('club', site.club.x0, site.club.frontZ, site.club.dir), fanlife: shopPlan('fanlife', site.fanlife.x0, site.fanlife.frontZ, site.fanlife.dir)}
+  // a few people browsing in each, never in the doorway (the clerk is drawn by the shop itself)
+  for (const sp of [shops.club, shops.fanlife]) standers.push({x: sp.clerk.x, z: sp.clerk.z, face: sp.clerk.face, look: look(r, {kit: sp.id === 'club', scarf: false, cap: false}), role: 'fan'})
+  for (const sp of [shops.club, shops.fanlife]) for (let i = 0; i < 3; i++) { const f = sp.rooms.floor; standers.push({x: f.x0 + 2.4 + i * 3.1, z: (f.z0 + f.z1) / 2 + (i % 2 ? 1.6 : -1.4), face: r() * 6.28, look: look(r, {kit: r() < 0.8, scarf: r() < 0.5}), role: 'fan'}) }
+
+  /* the rest of the bible's neighbourhood (places/venue.ts): the cafe, the workshop, the ticket office, the club office, the
+     press desk, the travel hub, his adult home, his business, the training ground and the quiet square, each on a side
+     street, walked into; the bible's occupants in each */
+  const vsite = venueSites(crossings, sideW, walk, side, [yard.lot, court.lot, ...(hall ? [hall.lot] : []), shops.club.lot, shops.fanlife.lot])
+  const venues: Partial<Record<VenueId, VenuePlan>> = {}
+  for (const id of VENUES) { const s = vsite[id]; if (s) venues[id] = venuePlan(id, s.x0, s.frontZ, s.dir) }
+  for (const vp of Object.values(venues)) for (const pp of vp!.people) standers.push({x: pp.x, z: pp.z, face: pp.face, look: look(r, {kit: r() < 0.4, scarf: r() < 0.3}), role: 'fan'})
+
   const meta: HoodMeta = {
-    stand: plan, home: flat, yard, court, ...(hall ? {hall} : {}), yardKids: standers.slice(yardFrom),
+    stand: plan, home: flat, yard, court, ...(hall ? {hall} : {}), shops, venues, yardKids: standers.slice(yardFrom),
     people, door, kiosk, school, pitch, year: typeof club.born === 'number' ? club.born + HOOD.age - 2 : null,
     places: [
       {id: 'home', key: 'hood.place.home', x: door.x + 2, z: door.z, r: 14},
@@ -125,6 +142,9 @@ export function hoodLevel(club: HoodClub, seed: number): Level {
       {id: 'pitch', key: 'hood.place.pitch', x: pitch.x, z: pitch.z, r: 9},
       {id: 'ground', key: 'hood.place.ground', x: 0, z: gateZ + 12, r: 26},
       ...(hall ? [{id: 'hall' as const, key: 'hood.place.hall', x: hall.door.x, z: hall.frontZ + 3, r: 12}] : []),
+      {id: 'club-store', key: 'hood.place.club-store', x: shops.club.door.x, z: shops.club.frontZ - 2, r: 10},
+      {id: 'fanlife-store', key: 'hood.place.fanlife-store', x: shops.fanlife.door.x, z: shops.fanlife.frontZ - 2, r: 10},
+      ...Object.values(venues).map(vp => ({id: vp!.id, key: `hood.place.${vp!.id}`, x: vp!.door.x, z: vp!.frontZ - vp!.dir * 2, r: 10})),
     ],
     jobs: [{id: 'before-kickoff', giver: 'dad', from: 0, steps: steps.length, titleKey: 'hood.job.before-kickoff', offerKey: 'hood.say.dad.offer', againKey: 'hood.say.dad.again', doneKey: 'hood.say.dad.done'}],
   }
@@ -134,11 +154,11 @@ export function hoodLevel(club: HoodClub, seed: number): Level {
     bounds: {x0: -side, x1: side, z0: plan.walkway.z0, z1: 20}, crossings, cars, walkers, standers, patrols: [], targets: [], throwers: [], checks: [], voice: [],
     // no clock: the sim's own clock is a number it never reaches
     realSeconds: 1e7, timeScale: 1, length: L + 14,
-    areas: [{x0: -walk + 0.5, x1: walk - 0.5, z0: gateZ + 1, z1: 20}, ...standFloor(plan), ...flat.floor, ...yard.floor, court.floor, ...(hall?.floor ?? []), ...crossings.map(z => ({x0: -side, x1: side, z0: z - sideW, z1: z + sideW}))],
+    areas: [{x0: -walk + 0.5, x1: walk - 0.5, z0: gateZ + 1, z1: 20}, ...standFloor(plan), ...flat.floor, ...yard.floor, court.floor, ...(hall?.floor ?? []), ...shops.club.floor, ...shops.fanlife.floor, ...Object.values(venues).flatMap(vp => vp!.floor), ...crossings.map(z => ({x0: -side, x1: side, z0: z - sideW, z1: z + sideW}))],
     steps, pickups, rings: [], noises: [], escort: null, side, kids: false, favours: [], surges: [], grip: 1, rooms: [],
     // the kiosk is a box on the pavement: nobody walks through it
     // the bus at its stop by the second crossing (rush-render/look/places.ts draws it by the street's year)
-    blocks: [{x0: kiosk.x - 0.9, x1: kiosk.x + 0.9, z0: kz - 1.3, z1: kz + 1.3, kind: 'kiosk', h: 2.4}, {x0: half - 3.45, x1: half - 0.95, z0: c2 + 18 - 5.6, z1: c2 + 18 + 5.6, kind: 'bus', h: 3.1}, ...flat.things.map(b => ({x0: b.x0, x1: b.x1, z0: b.z0, z1: b.z1, kind: 'home', h: b.h})), ...yard.things.map(b => ({x0: b.x0, x1: b.x1, z0: b.z0, z1: b.z1, kind: 'school', h: b.h})), ...court.things.map(b => ({x0: b.x0, x1: b.x1, z0: b.z0, z1: b.z1, kind: 'court', h: b.h})), ...(hall?.things ?? []).map(b => ({x0: b.x0, x1: b.x1, z0: b.z0, z1: b.z1, kind: 'hall', h: b.h}))],
+    blocks: [{x0: kiosk.x - 0.9, x1: kiosk.x + 0.9, z0: kz - 1.3, z1: kz + 1.3, kind: 'kiosk', h: 2.4}, {x0: half - 3.45, x1: half - 0.95, z0: c2 + 18 - 5.6, z1: c2 + 18 + 5.6, kind: 'bus', h: 3.1}, ...flat.things.map(b => ({x0: b.x0, x1: b.x1, z0: b.z0, z1: b.z1, kind: 'home', h: b.h})), ...yard.things.map(b => ({x0: b.x0, x1: b.x1, z0: b.z0, z1: b.z1, kind: 'school', h: b.h})), ...court.things.map(b => ({x0: b.x0, x1: b.x1, z0: b.z0, z1: b.z1, kind: 'court', h: b.h})), ...(hall?.things ?? []).map(b => ({x0: b.x0, x1: b.x1, z0: b.z0, z1: b.z1, kind: 'hall', h: b.h})), ...[shops.club, shops.fanlife].flatMap(sp => sp.things.map(b => ({x0: b.x0, x1: b.x1, z0: b.z0, z1: b.z1, kind: 'shop', h: b.h}))), ...Object.values(venues).flatMap(vp => solidThings(vp!).map(b => ({x0: b.x0, x1: b.x1, z0: b.z0, z1: b.z1, kind: 'venue', h: b.h})))],
     trips: [], pace: 0.9, searches: [], creaks: [], house: null, hood: meta,
   }
 }

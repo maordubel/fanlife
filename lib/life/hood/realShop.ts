@@ -16,6 +16,7 @@ export function realShopOf(clubId: string, age: number): string | null {
   return `/shop?club=${encodeURIComponent(clubId)}`
 }
 
-export type Leave = {href: string; saved: boolean | null}
+/** U24 (the real shop's secure checkout) or U29 (the archive, a website): both leave only after a real save */
+export type Leave = {href: string; saved: boolean | null; kind?: 'shop' | 'archive'}
 /** the leave card's state after the checkpoint: the button is live only on a real save */
 export const leaveReady = (l: Leave | null): boolean => !!l && l.saved === true

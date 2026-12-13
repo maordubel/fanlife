@@ -30,6 +30,11 @@ import {dressPlaces, type Places} from './look/places'
 import {placesLook} from '@/lib/life/hood/places/worker'
 import {eraGrade} from '@/lib/life/hood/era'
 import {hallLens, inHall} from '@/lib/life/hood/places/hall'
+import {inShop, shopLens, type ShopId} from '@/lib/life/hood/places/shop'
+import {dressShop, type ShopDress} from './look/shop'
+import {inVenue, venueLens, type VenueId} from '@/lib/life/hood/places/venue'
+import {dressVenue, type VenueDress} from './look/venue'
+import {hoodWord} from '@/lib/life/hood/words'
 import {courtLens, inCourt} from '@/lib/life/hood/places/court'
 import {inYard, schoolCornerLens, schoolLens, schoolRoomAt, yardLens, type SchoolRoom} from '@/lib/life/hood/places/school'
 import {yardOpen} from '@/lib/life/hood/school'
@@ -106,6 +111,8 @@ export type Stage = {
   cityHorizon?(): ReturnType<Horizon['probe']> | null
   /** the club's own pictures pasted in the bill frames of his street (hood/boards.ts chooses them) */
   setBoards(urls: readonly string[], crest?: string | null): void
+  /** the kit drawings on the two shops' hangers and stands (look/shop.ts) */
+  setShops(o: Partial<Record<ShopId, readonly string[]>>): void
   /** the faces the street's stickers wear, in the order he will find them (`album.ts → streetFaces`), printed in THE ALBUM's wing */
   setStickers(faces: readonly import('../hood/things').CardThing[], wing: import('../hood/things').StickerWing | null | undefined): void
   /** QA probe: the key of the last shirt whose whole drawing has been laid on the body ('' none yet) */
@@ -153,7 +160,7 @@ function canvasTex(w: number, h: number, draw: (g: CanvasRenderingContext2D, w: 
   return t
 }
 /** the ground that belongs to a place (the school, the court): no row of houses is built across it */
-const lotsOf = (level: Level): {x0: number; x1: number; z0: number; z1: number}[] => [...(level.hood?.yard ? [level.hood.yard.lot] : []), ...(level.hood?.court ? [level.hood.court.lot] : []), ...(level.hood?.hall ? [level.hood.hall.lot] : [])]
+const lotsOf = (level: Level): {x0: number; x1: number; z0: number; z1: number}[] => [...(level.hood?.yard ? [level.hood.yard.lot] : []), ...(level.hood?.court ? [level.hood.court.lot] : []), ...(level.hood?.hall ? [level.hood.hall.lot] : []), ...(level.hood?.shops ? [level.hood.shops.club.lot, level.hood.shops.fanlife.lot] : []), ...Object.values(level.hood?.venues ?? {}).map(v => v!.lot)]
 function seeded(seed: number) { let s = (seed >>> 0) % 2147483647 || 1984; return () => (s = (s * 16807) % 2147483647) / 2147483647 }
 
 /* ───────────── the stage ───────────── */
@@ -779,6 +786,12 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   // the school behind its gate (look/school.ts): the yard, the corridor and one classroom, in the street's own scene
   let schoolDress: {update(clock: number): void; cut(how: SchoolCut): void} | null = null
   if (level.hood?.yard) { try { schoolDress = dressSchool({scene, plan: level.hood.yard, skin, lite, night, keep, std, floor: (k, m) => ground(k, m), banned: h => bannedColour(h, skin), rnd: seeded(spec.seed ^ 6045697)}); schoolCut = schoolDress.cut } catch { /* a school that cannot be built leaves the gate a front */ } }
+  // the two shops on the street nearest the ground (look/shop.ts): walked into off the pavement, no screen
+  const shopDress: Partial<Record<ShopId, ShopDress>> = {}
+  if (level.hood?.shops) for (const id of ['club', 'fanlife'] as const) { try { shopDress[id] = dressShop({scene, plan: level.hood.shops[id], skin, lite, night, keep, std, floor: (k, m) => ground(k, m), banned: h => bannedColour(h, skin), sign: id === 'fanlife' ? 'FAN LIFE STORE' : skin.name, rnd: seeded(spec.seed ^ (id === 'club' ? 7120931 : 3318871))}) } catch { /* a shop that cannot be built leaves its lot to the street */ } }
+  // the rest of the neighbourhood (look/venue.ts): every place of the bible's atlas, walked into
+  const venueDress: Partial<Record<VenueId, VenueDress>> = {}
+  for (const [id, vp] of Object.entries(level.hood?.venues ?? {}) as [VenueId, NonNullable<NonNullable<typeof level.hood>['venues']>[VenueId]][]) { if (!vp) continue; try { venueDress[id] = dressVenue({scene, plan: vp, skin, lite, night, keep, std, floor: (k, m) => ground(k, m), banned: h => bannedColour(h, skin), sign: hoodWord(`hood.place.${id}`)}) } catch { /* a place that cannot be built leaves its lot to the street */ } }
   // the court beside the second side street (look/court.ts); a court that cannot be built leaves the old painted rectangle
   if (level.hood?.court) { try { dressCourt({scene, plan: level.hood.court, skin, lite, night, keep, std, floor: (k, m) => ground(k, m), banned: h => bannedColour(h, skin), rnd: seeded(spec.seed ^ 5190337)}) } catch { /* nothing */ } }
   // THE WORKER's places in 3D (look/places.ts): the ground's street front, Tel Aviv's bus canopy, Hapoel's hall
@@ -1630,8 +1643,22 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
       const L = schoolLens(level.hood.yard, sim), wide = cam.aspect < 1 ? 1.22 : 1, k = Math.min(1, dt * 5)
       camPos.lerp(tmp.set(L.x, L.y, L.z), k); camLook.lerp(tmp3.set(L.lx, L.ly, L.lz), k); cam.fov += (L.fov * wide - cam.fov) * Math.min(1, dt * 4)
       cam.position.copy(camPos); cam.lookAt(camLook)
+    } else if (level.hood?.shops && (['club', 'fanlife'] as const).some(id => inShop(level.hood!.shops![id], sim.x, sim.z))) {
+      // a shop: its one follow lens from the street's side, the ceiling off and the front cut down (places/shop.ts)
+      const id = inShop(level.hood.shops.club, sim.x, sim.z) ? 'club' : 'fanlife', plan = level.hood.shops[id]
+      homeRoom = 'in'; homeCorner = -1; cutAway('off'); for (const k of ['club', 'fanlife'] as const) shopDress[k]?.cut(k === id)
+      const L = shopLens(plan, sim, cam.aspect < 1 ? 1.25 : 1), k = Math.min(1, dt * 5)
+      camPos.lerp(tmp.set(L.x, L.y, L.z), k); camLook.lerp(tmp3.set(L.lx, L.ly, L.lz), k); cam.fov += (L.fov - cam.fov) * Math.min(1, dt * 4)
+      cam.position.copy(camPos); cam.lookAt(camLook)
+    } else if (level.hood?.venues && Object.values(level.hood.venues).some(v => v && inVenue(v, sim.x, sim.z))) {
+      // a place of the neighbourhood: its one follow lens from the street's side, the ceiling off (places/venue.ts)
+      const vp = Object.values(level.hood.venues).find(v => v && inVenue(v, sim.x, sim.z))!
+      homeRoom = 'in'; homeCorner = -1; cutAway('off'); for (const [k, dv] of Object.entries(venueDress)) dv?.cut(k === vp.id)
+      const L = venueLens(vp, sim, cam.aspect < 1 ? 1.25 : 1), k = Math.min(1, dt * 5)
+      camPos.lerp(tmp.set(L.x, L.y, L.z), k); camLook.lerp(tmp3.set(L.lx, L.ly, L.lz), k); cam.fov += (L.fov - cam.fov) * Math.min(1, dt * 4)
+      cam.position.copy(camPos); cam.lookAt(camLook)
     } else if (view.cam === 'chase') {
-      homeRoom = null; cutAway('off')
+      homeRoom = null; cutAway('off'); shopDress.club?.cut(false); shopDress.fanlife?.cut(false); for (const dv of Object.values(venueDress)) dv?.cut(false)
       // ONE camera (owner, 7.12.2026 19:51): the same rig in the street and in the flat (places/frame.ts → chaseRig)
       const rig = chaseRig(dusk, child, sp), back = rig.back, high = rig.high, side = rig.side
       const hmIn = level.hood?.home && roomAt(level.hood.home, sim.x, sim.z) ? level.hood.home : null
@@ -2038,7 +2065,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   }
   const programs = () => ((renderer.info as THREE.WebGLInfo & {programs?: {name: string; cacheKey: string}[] | null}).programs ?? []).map(p => `${p.name}|${p.cacheKey.length}`)
   const textures = () => { const out = new Set<string>(); scene.traverse(o => { const mat = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined; if (mat) for (const m of Array.isArray(mat) ? mat : [mat]) { const t: THREE.Texture[] = []; texOf(m, t); for (const x of t) { const im = x.image as {width?: number; height?: number; src?: string} | null; out.add(`${x.uuid.slice(0, 6)} ${o.name || (o.parent?.name ?? '')} ${m.type} ${im?.src ? im.src.split('/').slice(-2).join('/') : `${im?.width ?? 0}x${im?.height ?? 0}`}`) } } }); return [...out] }
-  return {warm: warmUp, programs, textures, render, resize, viewYaw, project, captionAt, setAge, setRoom: d => roomDressing?.set(d), setGone, setClock, cityFocus: id => { horizonFocus = id; horizon?.focus(id) }, cityHorizon: () => horizon?.probe() ?? null, setBoards: (urls, crest) => bills?.show(urls, crest), setStickers: (list, wing) => { faces = list; faceWing = wing ?? null; faceT = 1 }, shirt: () => shirtDrawn, stickerFaces: () => stickerIx.map(i => (pickups[i]!.item.userData.face as string | null | undefined) ?? null), bills: () => bills?.probe() ?? null, street: () => hoodDress ? {shutter: hoodDress.shut, bodies: lifeDress?.bodies() ?? {}} : null, stats, profile, portrait: p => { portraitQA = p; const f = p ? portraitFig(p.who) : null, h = humanOf(f); f?.updateWorldMatrix(true, true); if (!h) return null
+  return {setShops: o => { for (const k of ['club', 'fanlife'] as const) { const u = o[k]; if (u) shopDress[k]?.setShirts(u) } }, warm: warmUp, programs, textures, render, resize, viewYaw, project, captionAt, setAge, setRoom: d => roomDressing?.set(d), setGone, setClock, cityFocus: id => { horizonFocus = id; horizon?.focus(id) }, cityHorizon: () => horizon?.probe() ?? null, setBoards: (urls, crest) => bills?.show(urls, crest), setStickers: (list, wing) => { faces = list; faceWing = wing ?? null; faceT = 1 }, shirt: () => shirtDrawn, stickerFaces: () => stickerIx.map(i => (pickups[i]!.item.userData.face as string | null | undefined) ?? null), bills: () => bills?.probe() ?? null, street: () => hoodDress ? {shutter: hoodDress.shut, bodies: lifeDress?.bodies() ?? {}} : null, stats, profile, portrait: p => { portraitQA = p; const f = p ? portraitFig(p.who) : null, h = humanOf(f); f?.updateWorldMatrix(true, true); if (!h) return null
     // the face in numbers, from the posed, skinned geometry in the world (metres): skull top (Head mesh), eye line and one
     // eyeball (Eyes mesh), hair top, feet; head height = 2 × (skull top − eye line) (the eyes sit half way down a head)
     const wbox = (name: string) => { const o = h.model?.getObjectByName(name); if (!o) return null; const bx = new THREE.Box3(); o.updateWorldMatrix(true, true); o.traverse(n => { const sm = n as THREE.SkinnedMesh; if (!sm.isMesh) return; if (sm.isSkinnedMesh) { sm.computeBoundingBox(); bx.union(sm.boundingBox!.clone().applyMatrix4(sm.matrixWorld)) } else { sm.geometry.computeBoundingBox(); bx.union(sm.geometry.boundingBox!.clone().applyMatrix4(sm.matrixWorld)) } }); return bx.isEmpty() ? null : bx }

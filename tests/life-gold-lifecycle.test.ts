@@ -116,35 +116,60 @@ describe('the real shop door', () => {
   })
 })
 
-import {FANLIFE_FROM, storeOf, storesOpen, tryOn} from '@/lib/life/hood/stores'
+import {REPRO_PRICE, addToBasket, checkout, commit, kindFlag, originalPrice, storeOf, storesOpen} from '@/lib/life/hood/stores'
 import {reduce, initialShell} from '@/lib/life/hood/shell'
-describe('two stores, one engine', () => {
-  const things = {crest: null, cards: [], kits: [1984, 1985, 1986, 1987, 1990, 1991].map(y => ({year: y, season: `${y}`, src: `/k/${y}.svg`}))}
-  const ward = (age: number, bought: number[] = []) => ({born: 1980, age, keeps: ['shirt'], flags: {}, bonds: {}, bought})
-  it('the FAN LIFE store opens only in the present', () => {
-    expect(storesOpen(1980, 10)).toEqual(['club'])
-    expect(storesOpen(1980, FANLIFE_FROM - 1980)).toEqual(['club', 'fanlife'])
-    expect(storesOpen(null, 30)).toEqual(['club'])
+import {SHOP, SHOP_PROP_IDS, inShop, shopPlan, shopSites, shopUse} from '@/lib/life/hood/places/shop'
+import {hoodLevel, HOOD} from '@/lib/life/hood/level'
+describe('two stores, one engine (GOLD §17/§18/§21; owner 13.12)', () => {
+  const things = {crest: null, cards: [], kits: [1975, 1984, 1985, 1986, 1987, 1990, 1991].map(y => ({year: y, season: `${y}`, src: `/k/${y}.svg`}))}
+  const ward = (age: number, bought: number[] = [], flags: Record<string, string | number | boolean> = {}) => ({born: 1980, age, keeps: ['shirt'], flags, bonds: {}, bought})
+  const ctx = (age: number, money: number, w = ward(age)) => ({clubId: 'testclub', things, ward: w, money, week: 1, day: 0, born: 1980, age})
+  it('both stores are open from the first day to the last', () => { expect(storesOpen()).toEqual(['club', 'fanlife']) })
+  it('a collector can buy any season up to the year he has reached, never the future: originals in the club shop, reproductions at FAN LIFE', () => {
+    const club = storeOf('club', ctx(7, 99)), fan = storeOf('fanlife', ctx(7, 99))
+    expect(club.wall.map(i => i.kit.year)).toEqual([1987, 1986, 1985, 1984, 1975])
+    expect(club.wall.every(i => i.kind === 'original')).toBe(true); expect(fan.wall.every(i => i.kind === 'reproduction' && i.price === REPRO_PRICE)).toBe(true)
+    expect(club.wall.find(i => i.kit.year === 1975)!.price).toBe(originalPrice(1975, 1987))
+    expect(originalPrice(1975, 1987)).toBeGreaterThan(originalPrice(1986, 1987))
+    expect(club.heritage.map(k => k.year)).toEqual([1975])
   })
-  it('the wall shows lived seasons only, never the future; the case shows the years before he was born, never for sale', () => {
-    const s = storeOf('club', {clubId: 'testclub', things: {...things, kits: [{year: 1975, season: '1975', src: '/k/75.svg'}, ...things.kits]}, ward: ward(7), money: 0, week: 1, born: 1980, age: 7})
-    expect(s.wall.every(k => k.year <= 1987)).toBe(true)
-    expect(s.heritage.map(k => k.year)).toEqual([1975])
-    expect(s.real).toBeNull()
+  it('the basket pays all or nothing, shows before and after, and records what kind each shirt is', () => {
+    const fan = storeOf('fanlife', ctx(12, 10)), b = addToBasket(addToBasket([], fan, 'fanlife:shirt:1975'), fan, 'fanlife:acc:scarf')
+    const c = checkout(b, fan); expect(c.total).toBe(REPRO_PRICE + 2); expect(c.before).toBe(10); expect(c.after).toBe(10 - c.total); expect(c.ok).toBe(true)
+    const out = commit(b, fan, ward(12))!
+    expect(out.bought).toContain(1975); expect(out.flags[kindFlag(1975)]).toBe('reproduction'); expect(out.flags['owned:acc:fanlife:scarf']).toBe(true); expect(out.money).toBe(10 - c.total)
+    const poor = storeOf('fanlife', ctx(12, 3)); expect(commit(addToBasket([], poor, 'fanlife:shirt:1975'), poor, ward(12))).toBeNull()
   })
-  it('trying on changes nothing; only the window can be bought, with money in hand', () => {
-    const s = storeOf('club', {clubId: 'testclub', things, ward: ward(11), money: 0, week: 2, born: 1980, age: 11})
-    const win = s.wall.find(k => k.state === 'window')
-    if (s.window) { expect(win?.year).toBe(s.window.kit.year); expect(s.window.can).toBe(false) }
-    expect(tryOn(s, s.wall[0]!.year)?.year).toBe(s.wall[0]!.year); expect(tryOn(s, 1999)).toBeNull()
+  it('a reproduction does not own the original: the club shop still sells it; an original is never sold twice', () => {
+    const w = ward(12, [1975], {[kindFlag(1975)]: 'reproduction'})
+    expect(storeOf('club', ctx(12, 50, w)).wall.find(i => i.kit.year === 1975)!.owned).toBe(false)
+    expect(storeOf('fanlife', ctx(12, 50, w)).wall.find(i => i.kit.year === 1975)!.owned).toBe(true)
+    const club = storeOf('club', ctx(12, 50, w)), out = commit(addToBasket([], club, 'club:shirt:1975'), club, w)!
+    expect(out.flags[kindFlag(1975)]).toBe('original')
+    const w2 = ward(12, out.bought, out.flags); const again = storeOf('club', ctx(12, 50, w2)); expect(addToBasket([], again, 'club:shirt:1975')).toEqual([])
   })
-  it('the store is a screen of the street: it opens from the street or a talk and gives the street back', () => {
+  it('the shop is a place in the street: the bible’s five rooms and 28 props each, walked into, every prop a spot', () => {
+    const p = shopPlan('club', 22, -200, 1)
+    expect(p.spots.map(s => s.id).sort()).toEqual(SHOP_PROP_IDS('club').sort())
+    expect(p.spots).toHaveLength(28)
+    expect(inShop(p, p.door.x, p.frontZ + 3)).toBe(true); expect(inShop(p, p.door.x, p.frontZ - 1)).toBe(false)
+    for (const s of p.spots) { const u = shopUse(p, s.x, s.z); expect(u, s.id).not.toBeNull() }
+    expect(p.lot.x1 - p.lot.x0).toBe(SHOP.wide)
+  })
+  it('the level lays both shops on the side street nearest the ground, clear of every other place', () => {
+    const lv = hoodLevel({id: 'testclub', skin: {} as never, cast: {}, given: {}, nights: {}, things: null, born: 1980} as never, 7)
+    const sh = lv.hood!.shops!
+    const others = [lv.hood!.yard?.lot, lv.hood!.court?.lot, lv.hood!.hall?.lot].filter(Boolean) as {x0: number; x1: number; z0: number; z1: number}[]
+    const hit = (a: typeof others[0], b: typeof others[0]) => a.x0 < b.x1 && a.x1 > b.x0 && a.z0 < b.z1 && a.z1 > b.z0
+    for (const s of [sh.club, sh.fanlife]) for (const o of others) expect(hit(s.lot, o)).toBe(false)
+    expect(hit(sh.club.lot, sh.fanlife.lot)).toBe(false)
+    expect(lv.hood!.places.map(p => p.id)).toEqual(expect.arrayContaining(['club-store', 'fanlife-store']))
+    const site = shopSites(lv.crossings, HOOD.sideW, HOOD.walk); expect(site.club.x0).toBeGreaterThan(HOOD.walk)
+  })
+  it('the modal host opens from the street and gives the street back', () => {
     const play = {...initialShell, hasSave: true, name: 'A', screen: 'playing' as const}
     const open = reduce(play, {t: 'open', to: 'store'})
-    expect(open.screen).toBe('store')
-    expect(reduce(open, {t: 'back'}).screen).toBe('playing')
-    expect(reduce(open, {t: 'esc'}).screen).toBe('playing')
-    expect(reduce({...play, screen: 'title'}, {t: 'open', to: 'store'}).screen).toBe('title')
+    expect(open.screen).toBe('store'); expect(reduce(open, {t: 'back'}).screen).toBe('playing'); expect(reduce(open, {t: 'esc'}).screen).toBe('playing')
   })
 })
 
