@@ -100,3 +100,18 @@ describe('durable save', () => {
     expect(readSettings(s).keepAwake).toBe(false)
   })
 })
+
+import {REAL_SHOP_AGE, leaveReady, realShopOf} from '@/lib/life/hood/realShop'
+describe('the real shop door', () => {
+  it('never in childhood or the teens; from eighteen, the club’s own shelf', () => {
+    expect(realShopOf('olympiacos', 9)).toBeNull(); expect(realShopOf('olympiacos', 17)).toBeNull()
+    expect(realShopOf('olympiacos', REAL_SHOP_AGE)).toBe('/shop?club=olympiacos')
+    expect(realShopOf('../evil', 30)).toBeNull()
+  })
+  it('the go button is live only after a real save', () => {
+    expect(leaveReady({href: '/shop', saved: true})).toBe(true)
+    expect(leaveReady({href: '/shop', saved: false})).toBe(false)
+    expect(leaveReady({href: '/shop', saved: null})).toBe(false)
+    expect(leaveReady(null)).toBe(false)
+  })
+})

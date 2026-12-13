@@ -98,7 +98,7 @@ export function Cinematic({lines, w, reduced, onBeat, onDone, ms = 2800}: {lines
   )
 }
 
-export function Pause({w, mark, crest, club, name, thought, onResume, onMap, onBag, onCupboard, onSettings, onHelp, onQuit, cloud, onCloud}: {cloud?: 'off' | 'out' | 'in'; onCloud?: () => void; w: W; mark?: string | null; crest?: string | null; club: string; name: string; /** the one line he leaves with (resume.ts → thoughtOf) */ thought?: string | null; onResume: () => void; onMap: () => void; onBag: () => void; onCupboard?: () => void; onSettings: () => void; onHelp: () => void; onQuit: () => void}) {
+export function Pause({w, mark, crest, club, name, thought, onResume, onMap, onBag, onCupboard, onSettings, onHelp, onQuit, cloud, onCloud, unsaved = false}: {/** the last checkpoint did not reach this device's storage: never say saved (GOLD U34) */ unsaved?: boolean; cloud?: 'off' | 'out' | 'in'; onCloud?: () => void; w: W; mark?: string | null; crest?: string | null; club: string; name: string; /** the one line he leaves with (resume.ts → thoughtOf) */ thought?: string | null; onResume: () => void; onMap: () => void; onBag: () => void; onCupboard?: () => void; onSettings: () => void; onHelp: () => void; onQuit: () => void}) {
   useHoldLane()
   const first = useRef<HTMLButtonElement | null>(null)
   useEffect(() => { first.current?.focus({preventScroll: true}) }, [])
@@ -110,7 +110,7 @@ export function Pause({w, mark, crest, club, name, thought, onResume, onMap, onB
         {items.map(([label, fn, icon, primary], i) => <button key={label} ref={i === 0 ? first : undefined} type="button" className={css.lgBtn} data-primary={!!primary} style={{'--i': i} as React.CSSProperties} onClick={fn}>{label}<Icon n={icon} /></button>)}
       </div>
       {thought && <p className={css.lgThought} data-life="hood-thought"><small>{w('hood.thought.kicker')}</small>{thought}</p>}
-      <p className={css.lgSaved}>{w('hood.pause.saved')}</p>
+      <p className={css.lgSaved} data-life="hood-saved" data-unsaved={unsaved || undefined}>{w(unsaved ? 'hood.pause.unsaved' : 'hood.pause.saved')}</p>
       <CloudLine w={w} cloud={cloud} onCloud={onCloud} />
     </section>
   )
