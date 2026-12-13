@@ -14,7 +14,7 @@ export function PeopleWork({w, view, who, onClose}: {w: W; view: PW; /** a perso
     <section key={k} className={css.lgPwCol} data-on={tab === k} role="tabpanel" id={`lg-pw-${k}`} aria-labelledby={`lg-pw-tab-${k}`} data-life={`hood-pw-${k}`}>
       <h3 className={css.lgKicker}>{w(`hood.pw.${k}`)}</h3>
       {k === 'people' && (view.people.length ? <ul className={css.lgPwList}>{view.people.map(p => <li key={p.who}><b>{who(p.who)}</b><small data-tone={p.trust > 0 ? 'up' : 'down'}>{w(p.trust > 0 ? 'hood.pw.trust.up' : 'hood.pw.trust.down', {n: String(Math.abs(p.trust))})}</small></li>)}</ul> : <p className={css.lgNote}>{w('hood.pw.people.none')}</p>)}
-      {k === 'work' && (view.work.length ? <ul className={css.lgPwList}>{view.work.map(j => <li key={j.id}><b>{w(j.titleKey)}</b><small>{w('hood.pw.work.line', {who: who(j.giver), n: String(j.times)})}</small></li>)}</ul> : <p className={css.lgNote}>{w('hood.pw.work.none')}</p>)}
+      {k === 'work' && (view.work.length ? <ul className={css.lgPwList}>{view.work.map(j => <li key={j.id}><b>{w(j.titleKey)}</b><small>{w(j.times ? 'hood.pw.work.line' : 'hood.pw.work.new', {who: who(j.giver), n: String(j.times)})}</small></li>)}</ul> : <p className={css.lgNote}>{w('hood.pw.work.none')}</p>)}
       {k === 'promises' && (view.promises.length ? <ul className={css.lgPwList}>{view.promises.map(p => <li key={p.id}><b>{w(p.key)}</b><small data-tone={p.state === 'kept' ? 'up' : p.state === 'broken' ? 'down' : 'box'}>{w(`hood.pw.promise.${p.state}`)}</small></li>)}</ul> : <p className={css.lgNote}>{w('hood.pw.promises.none')}</p>)}
     </section>
   )

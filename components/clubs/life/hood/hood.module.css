@@ -1300,3 +1300,4 @@
 .lgPwCols .lgNote, .lgDeskCols .lgNote, .lgOnPaper { color: inherit; opacity: .78; font-size: .9rem; }
 .lgDeskCols .lgRow { background: none; border: 0; border-block-end: 1.5px dotted var(--lg-line); border-radius: 0; box-shadow: none; padding-inline: 2px; }
 .lgDeskCols .lgRow > span { font-size: 1rem; }
+.lgPwCol > h3, .lgDeskCol > h3 { color: inherit; opacity: .7; }
