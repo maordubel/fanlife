@@ -1257,3 +1257,19 @@
   .lgSetTabs button { border-radius: 12px; text-align: start; min-block-size: 52px; }
 }
 @media (prefers-reduced-motion: no-preference) { .lgSetTabs button { transition: background-color .2s, color .2s; } }
+
+/* U11 — People & work: tabs on a phone, three columns on a desktop */
+.lgPwTabs { display: flex; gap: 6px; }
+.lgPwTabs button { flex: 1; min-block-size: 44px; border-radius: 999px; border: 1px solid var(--lg-line); background: transparent; font-family: var(--lg-head); letter-spacing: .05em; text-transform: uppercase; }
+.lgPwTabs button[aria-selected='true'] { background: var(--lg-accent); color: var(--lg-on-accent); border-color: transparent; }
+.lgPwCols { display: grid; gap: 14px; }
+.lgPwCol[data-on='false'] { display: none; }
+.lgPwList { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.lgPwList li { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; min-block-size: 44px; padding-block: 6px; border-block-end: 1.5px dotted var(--lg-line); }
+.lgPwList small { opacity: .85; text-align: end; }
+.lgPwList small[data-tone='down'] { opacity: .65; }
+@media (min-width: 900px) {
+  .lgPwTabs { display: none; }
+  .lgPwCols { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .lgPwCol[data-on='false'] { display: block; }
+}

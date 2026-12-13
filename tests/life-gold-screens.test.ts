@@ -27,3 +27,23 @@ describe('U33 — Settings', () => {
     expect(s).toMatch(/part === 'graphics' && <Seg<HudGlass>/)
   })
 })
+
+describe('U11 — People & work', async () => {
+  const {peopleWorkOf} = await import('@/lib/life/hood/people')
+  const {STORY_WORDS} = await import('@/lib/life/hood/story/words')
+  it('carries the exact labels People / Work / Promises', () => {
+    expect(['people', 'work', 'promises'].map(k => HOOD_WORDS[`hood.pw.${k}`])).toEqual(['People', 'Work', 'Promises'])
+  })
+  it('shows only what the life observed: bonds closest first, promises open → kept → broken, the stage’s standing work', () => {
+    const v = peopleWorkOf({age: 9, bonds: {dad: 3, mate: -1, kiosk: 0, neighbour: 5}, times: {}, flags: {'promise:pay-back': 'broken', 'promise:tell-dad': true, 'promise:meet-again': 'kept', 'other': 1}})
+    expect(v.people.map(p => p.who)).toEqual(['neighbour', 'dad', 'mate'])
+    expect(v.promises.map(p => p.state)).toEqual(['made', 'kept', 'broken'])
+    expect(v.work.length).toBeGreaterThan(0)
+    for (const j of v.work) expect(STORY_WORDS[j.titleKey], j.titleKey).toBeTruthy()
+    for (const p of v.promises) expect(STORY_WORDS[p.key], p.key).toBeTruthy()
+  })
+  it('is tabs on a phone and three columns on a desktop', () => {
+    const c = readFileSync('components/clubs/life/hood/hood.module.css', 'utf8')
+    expect(c).toMatch(/min-width: 900px\) \{\s*\.lgPwTabs \{ display: none; \}\s*\.lgPwCols \{ grid-template-columns: repeat\(3/)
+  })
+})
