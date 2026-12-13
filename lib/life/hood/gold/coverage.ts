@@ -20,3 +20,10 @@ export function coverage(): {played: number; total: number; missing: string[]} {
   const missing = BIBLE_IDS.filter(b => !missionFor(b.id)).map(b => b.id)
   return {played: BIBLE_IDS.length - missing.length, total: BIBLE_IDS.length, missing}
 }
+
+/** the bible's authored vertical-slice sequences (§23, G01–G14) and the missions that play them in the game */
+export const SEQUENCES: Readonly<Record<string, readonly string[]>> = {
+  G01: ['first-noise'], G02: ['open-radio', 'm01-frequency'], G03: ['m04-last-square'], G04: ['f03-window'], G05: ['the-way-in'],
+  G06: ['the-banner'], G07: ['md14-three-rows'], G08: ['md08-goal'], G09: ['md21-first-touch', 'md22-three-passes'], G10: ['no-ticket'],
+  G11: ['found-yeses', 'found-whistle', 'found-morning'], G12: ['r-owner-s1', 'r-owner-s2', 'r-owner-s3', 'r-owner-s4'], G13: ['old-photo', 'papers'], G14: ['last-away', 'famend-door'],
+}

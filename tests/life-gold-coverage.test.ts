@@ -3,7 +3,7 @@
  * bible's binding lines — elective, honest witness, exact custody, an ultras route that rewards nobody for harm.
  */
 import {describe, expect, it} from 'vitest'
-import {BIBLE_IDS, coverage, missionFor} from '@/lib/life/hood/gold/coverage'
+import {BIBLE_IDS, SEQUENCES, coverage, missionFor} from '@/lib/life/hood/gold/coverage'
 import {MODULES, MODULE_BY_SOURCE, UL_RECORD} from '@/lib/life/hood/story/script'
 import {MODULE_WORDS} from '@/lib/life/hood/story/script/words-modules'
 import {STORY_WORDS} from '@/lib/life/hood/story/words'
@@ -33,6 +33,12 @@ describe('GOLD coverage', () => {
     for (let i = 1; i <= 24; i++) { const id = `MD${String(i).padStart(2, '0')}`; expect(MODULE_BY_SOURCE[id], id).toBeTruthy(); expect(missionFor(id)).toBe(MODULE_BY_SOURCE[id]) }
     for (let i = 1; i <= 10; i++) { const id = `UL${String(i).padStart(2, '0')}`; expect(MODULE_BY_SOURCE[id], id).toBeTruthy() }
     expect(MODULES).toHaveLength(34)
+  })
+})
+
+describe('GOLD authored sequences', () => {
+  it('G01–G14 are each played by real missions', () => {
+    for (let i = 1; i <= 14; i++) { const g = `G${String(i).padStart(2, '0')}`; expect(SEQUENCES[g]?.length, g).toBeGreaterThan(0); for (const id of SEQUENCES[g]!) expect(missionById(id), `${g} → ${id}`).toBeTruthy() }
   })
 })
 
