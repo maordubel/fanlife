@@ -101,6 +101,8 @@ export function dressShop(c: ShopCtx): ShopDress {
   { const r = thing('rack'); bx(timber, {x0: r.x0, x1: r.x0 + 0.05, z0: r.z0, z1: r.z1}, y, y + 2.4); bx('#9aa0a6', {x0: r.x0 + 0.3, x1: r.x0 + 0.34, z0: r.z0, z1: r.z1}, y + 1.95, y + 1.98)
     bx('#9aa0a6', {x0: r.x0 + 0.3, x1: r.x0 + 0.34, z0: r.z0, z1: r.z1}, y + 1.0, y + 1.03)
     for (const h of p.hooks) for (const row of [0, 1]) shirtsAt.push({x: r.x0 + 0.34, y: y + (row ? 0.55 : 1.5), z: h.z, face: Math.PI / 2, w: 0.62}) }
+  // more shirts on the back wall over the heritage corner, the way a shop shows its range (GOLD_REF_03/04)
+  for (let k = 0; k < 5; k++) { const x = L.x0 + 0.8 + k * 0.85; bx('#9aa0a6', {x0: x - 0.4, x1: x + 0.4, ...zr(inward(back, -0.06), inward(back, -0.04))}, y + 2.3, y + 2.33); shirtsAt.push({x, y: y + 1.95, z: inward(back, -0.1), face: d > 0 ? Math.PI : 0, w: 0.66}) }
   // the window stands and the display stand: a torso on a pole, a shirt on each
   for (const s of p.stands) { at('#2b2f3a', s.x, s.z, 0.05, 0.05, y, y + 1.05); at('#d9d4ca', s.x, s.z, 0.42, 0.22, y + 1.05, y + 1.65, s.face); shirtsAt.push({x: s.x + Math.sin(s.face) * 0.12, y: y + 1.35, z: s.z + Math.cos(s.face) * 0.12, face: s.face, w: 0.7}) }
   // the centre table: folded stacks in the shop's colours
@@ -148,6 +150,9 @@ export function dressShop(c: ShopCtx): ShopDress {
     im.receiveShadow = true; im.frustumCulled = false; scene.add(im); return im }
   pack(boxes); const ceilM = pack(ceil), frontM = pack(front)
 
+  /* the store's name on the back wall over the counter, big (GOLD_REF_04: FAN LIFE STORE; GOLD_REF_03: the club's name) */
+  { const inner = new THREE.Mesh(keep(new THREE.PlaneGeometry(4.6, 1.15)), keep(new THREE.MeshBasicMaterial({map: keep(signTexture(c.sign, fan ? '#f4f2ee' : club, fan ? '#14161a' : second)), toneMapped: false})))
+    inner.position.set(L.x0 + 7.5, y + 2.65, inward(back, -0.05)); inner.rotation.y = d > 0 ? Math.PI : 0; scene.add(inner) }
   /* the shirts: one plane each, a plain colour until the kit drawings arrive */
   const shirtGeo = keep(new THREE.PlaneGeometry(1, 1)), shirts: THREE.Mesh[] = []
   const plain = keep(new THREE.MeshStandardMaterial({color: club, roughness: 0.8, side: THREE.DoubleSide}))
