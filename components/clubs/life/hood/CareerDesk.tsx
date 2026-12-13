@@ -19,13 +19,13 @@ export function CareerDesk({w, kind, onSettle, onClose}: {w: W; kind: DeskKind; 
   const result = kind === 'founder' ? founderResult(f) : ownerResult(o)
   const col = (k: typeof step, body: React.ReactNode) => <section className={css.lgDeskCol} data-on={step === k} data-life={`hood-desk-${k}`}><h3 className={css.lgKicker}>{w(`hood.desk.${k}`)}</h3>{body}</section>
   return (
-    <LgCard kind="sheet" className="z-[60]" label={w(`hood.desk.${kind}.title`)} kicker={w('hood.desk.kicker')} title={w(`hood.desk.${kind}.title`)} onClose={onClose} closeLabel={w('hood.desk.close')} life="hood-desk"
+    <LgCard kind="sheet" wide className="z-[60]" label={w(`hood.desk.${kind}.title`)} kicker={w('hood.desk.kicker')} title={w(`hood.desk.${kind}.title`)} onClose={onClose} closeLabel={w('hood.desk.close')} life="hood-desk"
       actions={<>
         <CardBtn quiet onClick={() => setStep('review')} life="hood-desk-review">{w('hood.desk.review')}</CardBtn>
         <CardBtn quiet onClick={() => setStep('allocate')} life="hood-desk-allocate">{w('hood.desk.allocate')}</CardBtn>
         <CardBtn primary disabled={!ready} onClick={() => { if (step !== 'confirm') setStep('confirm'); else onSettle(result) }} life="hood-desk-confirm">{w('hood.desk.confirm')}</CardBtn>
       </>}>
-      <p className={css.lgNote}>{w(`hood.desk.${kind}.line`)}</p>
+      <p className={css.lgOnPaper}>{w(`hood.desk.${kind}.line`)}</p>
       <div className={css.lgDeskCols}>
         {col('review', kind === 'founder'
           ? <dl className={css.lgDeskLedger}><div><dt>{w('hood.desk.f.sessions')}</dt><dd>2</dd></div><div><dt>{w('hood.desk.f.consents')}</dt><dd>{f.consents.filter(Boolean).length} / {f.consents.length}</dd></div><div><dt>{w('hood.desk.f.kit')}</dt><dd>{FOUNDER_SHIRTS}</dd></div></dl>

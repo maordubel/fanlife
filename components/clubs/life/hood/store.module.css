@@ -41,3 +41,6 @@
 .printStep { display: inline-flex; align-items: center; gap: 10px; }
 .printStep button { min-block-size: 48px; min-inline-size: 48px; border-radius: 999px; border: 1px solid var(--lg-line); background: transparent; font-size: 1.4rem; }
 .printStep output { min-inline-size: 3ch; text-align: center; font-family: var(--lg-head); font-size: 1.3rem; }
+
+.printField { --lg-line: color-mix(in srgb, var(--lg-ink) 26%, transparent); }
+.printStep button { color: inherit; }

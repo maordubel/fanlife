@@ -206,6 +206,8 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   const [hub, setHub] = useState(false)
   const [peopleOpen, setPeopleOpen] = useState(false)
   const [desk, setDesk] = useState<DeskKind | null>(null)
+  /** a sheet over the game (U11, U13, U38): Escape and back close the sheet only, never the screen under it */
+  const sheetRef = useRef(false); sheetRef.current = peopleOpen || hub || desk !== null
   /** U27 photo mode: the HUD away, Capture or Exit; the last frame he took, to keep */
   const [photoMode, setPhotoMode] = useState(false), [shot, setShot] = useState<string | null>(null)
   /** the shop he is standing in and what is open over it (places/shop.ts, stores.ts, ShopModal) */
@@ -1587,6 +1589,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       const scr = shellRef.current.screen, t = e.target as HTMLElement | null
       if (e.code === 'Escape') {
         e.preventDefault()
+        if (sheetRef.current) return
         if (scr === 'intro') finishIntro(); else if (scr === 'cutscene') go({t: 'cutDone'}); else if (scr === 'dialogue') endTalk(); else if (scr === 'story') { if (entryGoRef.current.on) entryGoRef.current.go(); else nextBeat() } else if (scr === 'film') { if (!cineRef.current) endFilmRef.current(); else if (performance.now() - cineAt.current >= CINE_SKIP_AFTER * 1000) endCineRef.current() } else { if (scr === 'playing') persist(); go({t: 'esc'}) }
         return
       }

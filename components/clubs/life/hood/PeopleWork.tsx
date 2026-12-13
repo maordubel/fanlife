@@ -19,7 +19,7 @@ export function PeopleWork({w, view, who, onClose}: {w: W; view: PW; /** a perso
     </section>
   )
   return (
-    <LgCard kind="sheet" className="z-[60]" label={w('hood.pw.title')} kicker={w('hood.brand')} title={w('hood.pw.title')} onClose={onClose} closeLabel={w('hood.pw.close')} life="hood-people-work">
+    <LgCard kind="sheet" wide className="z-[60]" label={w('hood.pw.title')} kicker={w('hood.brand')} title={w('hood.pw.title')} onClose={onClose} closeLabel={w('hood.pw.close')} life="hood-people-work">
       <div className={css.lgPwTabs} role="tablist" aria-label={w('hood.pw.title')}>
         {TABS.map(k => <button key={k} type="button" role="tab" id={`lg-pw-tab-${k}`} aria-controls={`lg-pw-${k}`} aria-selected={tab === k} className="min-h-tap" onClick={() => setTab(k)}>{w(`hood.pw.${k}`)}</button>)}
       </div>

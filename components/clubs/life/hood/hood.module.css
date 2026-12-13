@@ -1264,6 +1264,7 @@
 .lgPwTabs button[aria-selected='true'] { background: var(--lg-accent); color: var(--lg-on-accent); border-color: transparent; }
 .lgPwCols { display: grid; gap: 14px; }
 .lgPwCol[data-on='false'] { display: none; }
+.lgPwCol > h3 { display: none; }
 .lgPwList { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .lgPwList li { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; min-block-size: 44px; padding-block: 6px; border-block-end: 1.5px dotted var(--lg-line); }
 .lgPwList small { opacity: .85; text-align: end; }
@@ -1272,6 +1273,7 @@
   .lgPwTabs { display: none; }
   .lgPwCols { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
   .lgPwCol[data-on='false'] { display: block; }
+  .lgPwCol > h3 { display: block; }
 }
 
 /* U38 — career desk: stacked cards on a phone (one step at a time), a three-column ledger on a desktop */
@@ -1292,3 +1294,9 @@
   .lgDeskCols { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
   .lgDeskCol[data-on='false'] { display: grid; opacity: .72; }
 }
+
+/* rows and notes set on the card's paper (U11, U38): ink, not cream */
+.lgPwTabs, .lgPwCols, .lgDeskCols { --lg-line: color-mix(in srgb, var(--lg-ink) 26%, transparent); }
+.lgPwCols .lgNote, .lgDeskCols .lgNote, .lgOnPaper { color: inherit; opacity: .78; font-size: .9rem; }
+.lgDeskCols .lgRow { background: none; border: 0; border-block-end: 1.5px dotted var(--lg-line); border-radius: 0; box-shadow: none; padding-inline: 2px; }
+.lgDeskCols .lgRow > span { font-size: 1rem; }
