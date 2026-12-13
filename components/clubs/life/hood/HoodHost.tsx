@@ -51,7 +51,7 @@ import {slateDate, watchForNight, watchWord, type WatchKey} from '@/lib/life/wat
 import {knows, view} from '@/lib/life/hood/spoiler'
 import {ask as askStreet, lastLived, moodFlag, newBrain, type Reaction, type StreetCtx} from '@/lib/life/hood/streetBrain'
 import {loadStep} from '@/lib/life/hood/matchday'
-import {afterLeaving, chapterEnd, due as liveDue, liveCue, liveLine, minuteAt, timeline, type LiveEv, type Timeline, type Way as LiveWay} from '@/lib/life/hood/liveMatch'
+import {afterLeaving, chapterEnd, due as liveDue, liveCue, liveLine, minuteAt, timeline, MATCH_SECONDS, BIG_MATCH_SECONDS, type LiveEv, type Timeline, type Way as LiveWay} from '@/lib/life/hood/liveMatch'
 import {chapter as chapterOf, MATCHDAY, missionById, stageOf as stageOfAge, storyWord} from '@/lib/life/hood/story'
 import {startAt as lifeAt, applyEffect, beatsAfter, carried, closeTalk, complicationTalk, finishStory, focusOf, giversOf, keepOff, newPlay, openingBeat, planKey, stepDone, storyLevel, storyTalk, syncOffers, wantsClose, wantsComplication, type Beat, type StoryPlay} from '@/lib/life/hood/story/play'
 import {castFace, loadFlow, pick, PLATE_HINT, urlOf, type FlowManifest} from '@/lib/life/hood/flowRef'
@@ -658,7 +658,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   const tonight = useCallback(() => { const pl = playRef.current, m = focusOf(pl); return tonightOf({open: m && m.day === 'matchday' ? m.id : null, day: pl.state.day, nights}) }, [nights])
   /** the live match of tonight's night (liveMatch.ts): one timeline an evening, and every way of knowing reads it */
   const liveFor = useCallback((tn: {of: string; night: ArchiveRef}) => { const ps = playRef.current.state, key = `w${ps.week}d${ps.day}:${tn.of}`
-    if (liveM.current?.key !== key) liveM.current = {key, of: tn.of, night: tn.night, tl: timeline(tn.night), t0: null, sent: 0, filmed: false}
+    if (liveM.current?.key !== key) liveM.current = {key, of: tn.of, night: tn.night, tl: timeline(tn.night, {seconds: heistOf(tn.of) ? BIG_MATCH_SECONDS : MATCH_SECONDS}), t0: null, sent: 0, filmed: false}
     return liveM.current }, [])
   /** where the live clock stands: from kick-off at the barrier when he has been, else the evening's own clock */
   const liveSec = (L: NonNullable<typeof liveM.current>, simT: number) => (L.t0 !== null ? simT - L.t0 : eveningSeconds(clockRef.current))

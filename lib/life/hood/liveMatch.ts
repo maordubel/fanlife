@@ -32,6 +32,9 @@ export type Timeline = {events: LiveEv[]; seconds: number; ours: number; theirs:
 /** the whole match on the glass, kick-off to the whistle (seconds of play): the one constant of the clock; 45′ is half of it */
 /** 4.5 minutes: inside the GOLD bible's approved 4–7 minute compressed match (owner, 13.12.2026); it was 200 s */
 export const MATCH_SECONDS = 270
+/** a BIG night (a heist chapter's night, story/heist.ts) is lived longer: 9 minutes, inside the bible's 8–12 minute
+ *  compression for the big match (COVERAGE: "4–7/8–12 minute match compression") */
+export const BIG_MATCH_SECONDS = 540
 
 /** what a row says about the goals, shared with the season's board (MatchLive): both sides' totals and the listed scorers (all of them, or none) */
 export function goalPlan(m: MatchFacts | null | undefined): {ours: number; theirs: number; scorers: {name: string; minute: number | null}[]; /** a clock only when every goal has a minute and none was scored against */ clocked: boolean} {

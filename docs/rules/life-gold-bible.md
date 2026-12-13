@@ -9,6 +9,13 @@ The owner's GOLD production bible (FANLIFE_LIFE_GOLD, 11.12.2026) is LIFE's spec
 - Where the bible and an older LIFE rule disagree, the bible's GOLD rules win, then verified archive facts; proposed numbers in the bible (age 60 endpoint, budgets, prices) stay proposals until the owner confirms.
 
 ## Owner decisions (13.12.2026)
-- The bible's proposed values are adopted as defaults: the life ends at sixty; a compressed match lasts 4–7 minutes (`MATCH_SECONDS` = 270 s, was 200), a big night 8–12 (not built yet); the 70/15/15 pacing is a target. No new clubs: Dinamo and Union Berlin stay out until he decides.
+- The bible's proposed values are adopted as defaults: the life ends at sixty; a compressed match lasts 4–7 minutes (`MATCH_SECONDS` = 270 s, was 200), a big night (a heist chapter's night) 8–12 (`BIG_MATCH_SECONDS` = 540 s); the 70/15/15 pacing is a target. No new clubs: Dinamo and Union Berlin stay out until he decides.
 - The stores inside LIFE (the FAN LIFE store and the club store) are virtual in the game, with a link out to the real shop; no story outcome ever depends on a real purchase, and the game checkpoints before the link leaves. Both are walked into in the street; the FAN LIFE store is open from the first day to the last; any season can be collected (rule life-gold-open-world).
 - One branch, thorough local work, one pull request; merge only at milestones. The first merge is the complete vertical slice (P0, the modules, the stores, the first twenty minutes and the matchday, QA'd in a browser).
+
+## Screens built to the contract (20_SCREENS)
+- U11 People & work (pause → People & work): People / Work / Promises, read off the life (`lib/life/hood/people.ts`); tabs on a phone, three columns on a desktop.
+- U26 Customization: a name (letters, 12) and number (1–99) on an owned FAN LIFE reproduction only; originals are never altered and the club shop does not print (`lib/life/hood/print.ts`, flag `print:<year>`). Preview / Reset / Apply, tap controls only.
+- U33 Settings: Controls / Graphics / Audio / Accessibility / Keep screen awake; stacked tabs on a phone, side tabs on a desktop; his HUD rows sit in the section they belong to.
+- U38 Career desk: the office meeting room's ledger, contract, chairs, whiteboard, phone and folder (and the business ledger) open it while a founder (G11) or owner (G12) chapter is in hand (`lib/life/hood/desk.ts`). Owner ledger 78 = 60 acquisition + 18 reserve (proposed canon); full / partial / decline recorded once as `desk:<kind>`, nothing invented.
+- The shop clerk folds stock on the far side of the entrance table, hands on the stack, never turning to the player (GOLD §21); "Want to see the collar?" only while a shirt is being examined.

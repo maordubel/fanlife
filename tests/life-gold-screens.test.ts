@@ -108,3 +108,16 @@ describe('U38 — Career desk (G11 founder, G12 owner)', async () => {
     expect(D.settleDesk(a, 'owner', 'full')).toEqual(a)
   })
 })
+
+describe('match compression: 4–7 minutes, a big night 8–12', async () => {
+  const L = await import('@/lib/life/hood/liveMatch')
+  it('keeps the two lengths inside the bible bands, and the timeline honours the length it is given', () => {
+    expect(L.MATCH_SECONDS).toBeGreaterThanOrEqual(240); expect(L.MATCH_SECONDS).toBeLessThanOrEqual(420)
+    expect(L.BIG_MATCH_SECONDS).toBeGreaterThanOrEqual(480); expect(L.BIG_MATCH_SECONDS).toBeLessThanOrEqual(720)
+    expect(L.timeline(null, {seconds: L.BIG_MATCH_SECONDS}).seconds).toBe(L.BIG_MATCH_SECONDS)
+    expect(L.minuteAt(L.BIG_MATCH_SECONDS / 2, L.BIG_MATCH_SECONDS)).toBe(45)
+  })
+  it('the host picks the big length for a heist night', () => {
+    expect(src('HoodHost.tsx')).toContain('heistOf(tn.of) ? BIG_MATCH_SECONDS : MATCH_SECONDS')
+  })
+})
