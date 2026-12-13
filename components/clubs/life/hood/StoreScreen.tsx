@@ -12,7 +12,7 @@ import {useHoldLane} from './card/bus'
 
 type W = (k: string, extra?: Record<string, string>) => string
 
-export function StoreScreen({w, store, open, onStore, onBuy, onWear, onReal, onClose}: {w: W; store: Store; open: StoreId[]; onStore: (id: StoreId) => void; onBuy: (year: number) => void; onWear: (year: number) => void; onReal: () => void; onClose: () => void}) {
+export function StoreScreen({w, store, open, onStore, onBuy, onHold, onWear, onReal, onClose}: {w: W; store: Store; open: StoreId[]; onStore: (id: StoreId) => void; onBuy: (year: number) => void; onHold: (year: number) => void; onWear: (year: number) => void; onReal: () => void; onClose: () => void}) {
   useHoldLane()
   const [held, setHeld] = useState<number | null>(null)
   const kit = held !== null ? tryOn(store, held) : null
@@ -26,7 +26,9 @@ export function StoreScreen({w, store, open, onStore, onBuy, onWear, onReal, onC
           <div className={st.window} data-life="hood-store-window">
             <img src={store.window.kit.src} alt="" decoding="async" />
             <div><h2>{w('hood.store.window')}</h2><p>{w('hood.store.window.line', {season: store.window.kit.season})}</p>
-              <button type="button" className={st.btn} disabled={!store.window.can} onClick={() => onBuy(store.window!.kit.year)}>{store.window.can ? w('hood.store.buy', {n: String(store.window.price)}) : w('hood.store.short', {n: String(store.window.price - store.money)})}</button></div>
+              <button type="button" className={st.btn} disabled={!store.window.can} onClick={() => onBuy(store.window!.kit.year)}>{store.window.can ? w('hood.store.buy', {n: String(store.window.price)}) : w('hood.store.short', {n: String(store.window.price - store.money)})}</button>
+              {store.window.hold && <button type="button" className={st.ghostBtn} data-life="hood-store-hold" onClick={() => onHold(store.window!.kit.year)}>{w('hood.store.hold')}</button>}
+              {store.window.until !== undefined && <p data-life="hood-store-held">{w('hood.store.held')}</p>}</div>
           </div>
         )}
         <div className={st.body}>

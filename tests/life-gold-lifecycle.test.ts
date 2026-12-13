@@ -147,3 +147,23 @@ describe('two stores, one engine', () => {
     expect(reduce({...play, screen: 'title'}, {t: 'open', to: 'store'}).screen).toBe('title')
   })
 })
+
+import {kioskWindow, reservation, reserveShirt, storyDay, RESERVE_DAYS} from '@/lib/life/hood/wardrobe'
+describe('G04 · the first shirt: kept behind the counter until a day', () => {
+  const things = {crest: null, cards: [], kits: [1987, 1988, 1989, 1990].map(y => ({year: y, season: `${y}`, src: `/k/${y}.svg`}))}
+  const base = {born: 1980, age: 10, keeps: ['shirt'], flags: {} as Record<string, number>, bonds: {}, bought: [] as number[]}
+  it('short of money: the window shirt can be held three days, one hold at a time, and stays in the window while held', () => {
+    const w0 = kioskWindow(things, base, 0, 4, 1)!
+    const h = reserveShirt(things, base, 0, 4, 1, w0.kit.year)!
+    expect(h['reserve:until']).toBe(storyDay(4, 1) + RESERVE_DAYS)
+    const held = {...base, flags: h}
+    for (const wk of [4, 5]) { const d = wk === 4 ? 3 : 0; if (storyDay(wk, d) <= h['reserve:until']!) expect(kioskWindow(things, held, 0, wk, d)!.kit.year).toBe(w0.kit.year) }
+    expect(reserveShirt(things, held, 0, 4, 2, w0.kit.year)).toBeNull()
+    expect(reservation(held, 6, 0)).toBeNull() // the day has passed: the hold is gone
+  })
+  it('no hold when he can pay, and no hold for a shirt not in the window', () => {
+    const w0 = kioskWindow(things, base, 99, 4, 1)!
+    expect(reserveShirt(things, base, 99, 4, 1, w0.kit.year)).toBeNull()
+    expect(reserveShirt(things, base, 0, 4, 1, 1850)).toBeNull()
+  })
+})
