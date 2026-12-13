@@ -23,6 +23,8 @@ import type {Quality, Stage} from '@/lib/life/rush-render/stage'
 import {drawAtlasMini} from '@/lib/life/hood/map/mini'
 import {Hud, paintActions, pressAct, RING_LEN, type Banner} from './Hud'
 import {HudSettings} from './HudSettings'
+import {CHECKPOINT_MS, lifeOf, onHide, wakeWanted} from '@/lib/life/hood/lifecycle'
+import {makeWake, type WakeNav} from '@/lib/life/hood/wake'
 import {DEFAULT_HUD, denyFor, greetingKey, readHud, scrimNow, scrimPct, TEXT_SCALE, writeHud, type HudPrefs} from '@/lib/life/hood/hud'
 import {measureUnder} from './glassProbe'
 import {wearLivery} from '@/lib/club-livery'
@@ -1497,13 +1499,37 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
     return () => { cancelAnimationFrame(raf); window.removeEventListener('resize', redraw) }
   }, [level, club.skin, handle, sl, setPlay, showNotes, openScript, clockAt])
 
-  /* progress is saved while he plays, and when the page goes away */
+  /* progress is saved while he plays, and when the page goes away (lifecycle.ts, GOLD P0): hidden or closed, the street
+     stops, his keys clear, a checkpoint is written and he comes back to Resume, never to a street that ran on without him */
   useEffect(() => {
-    const id = window.setInterval(() => { if (shellRef.current.screen === 'playing') persist() }, 8000)
-    const hide = () => { if (document.visibilityState === 'hidden' && shellRef.current.screen !== 'title' && shellRef.current.screen !== 'boot' && shellRef.current.screen !== 'name' && shellRef.current.screen !== 'intro') persist(true) }
-    document.addEventListener('visibilitychange', hide)
-    return () => { window.clearInterval(id); document.removeEventListener('visibilitychange', hide) }
-  }, [persist])
+    const id = window.setInterval(() => { if (shellRef.current.screen === 'playing') persist() }, CHECKPOINT_MS)
+    const away = () => {
+      const h = onHide(shellRef.current.screen)
+      keys.current = {}
+      if (h.save) persist(true)
+      if (h.pause) go({t: 'open', to: 'pause'})
+    }
+    const vis = () => { if (document.visibilityState === 'hidden') away() }
+    const blur = () => { keys.current = {} }
+    // a link out of the game (archive, kits, album, trivia) is a checkpoint before he leaves: pagehide alone is not reliable on a phone
+    const out = (e: MouseEvent) => { const a = (e.target as Element | null)?.closest?.('a[href]'); if (a && onHide(shellRef.current.screen).save) persist(true) }
+    document.addEventListener('visibilitychange', vis); window.addEventListener('pagehide', away); window.addEventListener('blur', blur); document.addEventListener('click', out, true)
+    return () => { window.clearInterval(id); document.removeEventListener('visibilitychange', vis); window.removeEventListener('pagehide', away); window.removeEventListener('blur', blur); document.removeEventListener('click', out, true) }
+  }, [persist, go])
+
+  /* the screen stays awake only while he plays, the page is seen and the setting is on (wake.ts) */
+  const wakeRef = useRef<ReturnType<typeof makeWake> | null>(null)
+  useEffect(() => {
+    const nav = typeof navigator !== 'undefined' ? navigator as unknown as WakeNav : null
+    wakeRef.current = makeWake(nav, () => {})
+    return () => { void wakeRef.current?.sync(false) }
+  }, [])
+  useEffect(() => {
+    const sync = () => { void wakeRef.current?.sync(wakeWanted(lifeOf(shellRef.current.screen, {visible: document.visibilityState === 'visible'}), settings.keepAwake)) }
+    sync()
+    document.addEventListener('visibilitychange', sync)
+    return () => document.removeEventListener('visibilitychange', sync)
+  }, [shell.screen, settings.keepAwake])
 
   /* the keyboard */
   useEffect(() => {

@@ -13,6 +13,7 @@ import {HEIST_WORDS} from './heist-words'
 import {TRACK_WORDS} from './track-words'
 import {SCRIPT_WORDS} from './script/words'
 import {LATE_WORDS} from './script/words-late'
+import {MODULE_WORDS} from './script/words-modules'
 import {FOUND_WORDS} from './script/words-found'
 import {PATH_WORDS} from './script/words-paths'
 import {STREET_STORY_WORDS} from '../street-people-words'
@@ -186,7 +187,7 @@ const EN = {
 
 export type StoryKey = keyof typeof EN
 /** childhood's words and the rest of the life's (`arc-words.ts`), one table */
-export const STORY_WORDS: Record<string, string> = {...ENTRY_WORDS, ...ARC_WORDS, ...FEEL_WORDS, ...HEIST_WORDS, ...STREET_STORY_WORDS, ...TRACK_WORDS, ...SCRIPT_WORDS, ...LATE_WORDS, ...FOUND_WORDS, ...PATH_WORDS, ...EN}
+export const STORY_WORDS: Record<string, string> = {...ENTRY_WORDS, ...ARC_WORDS, ...FEEL_WORDS, ...HEIST_WORDS, ...STREET_STORY_WORDS, ...TRACK_WORDS, ...SCRIPT_WORDS, ...LATE_WORDS, ...MODULE_WORDS, ...FOUND_WORDS, ...PATH_WORDS, ...EN}
 
 export function storyWord(key: StoryKey | string, vars: Record<string, string> = {}): string {
   const s = STORY_WORDS[key] ?? key

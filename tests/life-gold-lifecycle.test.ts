@@ -1,0 +1,102 @@
+/**
+ * LIFE · GOLD P0: the lifecycle (hidden → saved and paused, back → Resume), the screen kept awake only while playing with
+ * one sentinel at most, and a save that never claims success it did not have and survives a damaged newest copy.
+ */
+import {describe, expect, it} from 'vitest'
+import {lifeOf, onHide, wakeWanted} from '@/lib/life/hood/lifecycle'
+import {makeWake, type WakeNav, type WakeStatus} from '@/lib/life/hood/wake'
+import {checksum, clearSave, parseSave, prevKey, readSave, readSettings, saveKey, writeSave, type HoodSave, type Store} from '@/lib/life/hood/save'
+
+const mem = (): Store & {m: Map<string, string>} => { const m = new Map<string, string>(); return {m, getItem: k => m.get(k) ?? null, setItem: (k, v) => { m.set(k, v) }, removeItem: k => { m.delete(k) }} }
+const life = (name: string): HoodSave => parseSave(JSON.stringify({v: 1, job: 'idle', name}))!
+
+describe('lifecycle', () => {
+  it('names the state from the screen and the page', () => {
+    expect(lifeOf('playing', {visible: true})).toBe('ACTIVE')
+    expect(lifeOf('pause', {visible: true})).toBe('PAUSED')
+    expect(lifeOf('map', {visible: true})).toBe('OVERLAY')
+    expect(lifeOf('playing', {visible: false})).toBe('HIDDEN')
+    expect(lifeOf('playing', {visible: true, external: true})).toBe('EXTERNAL')
+    expect(lifeOf('playing', {visible: true, lost: true})).toBe('RECOVERY')
+  })
+  it('hidden while playing: save and pause; hidden on a menu: save only; before a life: nothing', () => {
+    expect(onHide('playing')).toEqual({save: true, pause: true})
+    expect(onHide('map')).toEqual({save: true, pause: false})
+    expect(onHide('title')).toEqual({save: false, pause: false})
+  })
+  it('keeps the screen awake only while actively playing with the setting on', () => {
+    expect(wakeWanted('ACTIVE', true)).toBe(true)
+    expect(wakeWanted('ACTIVE', false)).toBe(false)
+    for (const l of ['PAUSED', 'OVERLAY', 'HIDDEN', 'EXTERNAL', 'BOOT', 'RECOVERY'] as const) expect(wakeWanted(l, true)).toBe(false)
+  })
+})
+
+describe('wake lock', () => {
+  const fakeNav = () => {
+    let n = 0
+    const nav: WakeNav & {count: () => number; drop: () => void} = {
+      count: () => n, drop: () => {},
+      wakeLock: {request: async () => {
+        n++; const fns: (() => void)[] = []
+        const s = {released: false, release: async () => { s.released = true; fns.forEach(f => f()) }, addEventListener: (_: 'release', f: () => void) => { fns.push(f) }}
+        nav.drop = () => { s.released = true; fns.forEach(f => f()) }
+        return s
+      }},
+    }
+    return nav
+  }
+  it('one sentinel at most; release on pause; status truthful when the OS drops it', async () => {
+    const nav = fakeNav(), seen: WakeStatus[] = []
+    const w = makeWake(nav, s => seen.push(s))
+    await w.sync(true); await w.sync(true)
+    expect(nav.count()).toBe(1); expect(w.held()).toBe(true)
+    nav.drop(); expect(seen.at(-1)).toBe('released'); expect(w.held()).toBe(false)
+    await w.sync(true); expect(nav.count()).toBe(2)
+    await w.sync(false); expect(w.held()).toBe(false); expect(seen.at(-1)).toBe('off')
+  })
+  it('a browser without the API says unsupported; a refusal says unavailable', async () => {
+    const seen: WakeStatus[] = []
+    await makeWake({}, s => seen.push(s)).sync(true)
+    await makeWake({wakeLock: {request: () => Promise.reject(new Error('low power'))}}, s => seen.push(s)).sync(true)
+    expect(seen).toEqual(['unsupported', 'unavailable'])
+  })
+  it('a request that resolves after the wish changed is released, not kept', async () => {
+    const nav = fakeNav(), w = makeWake(nav, () => {})
+    const p = w.sync(true); await w.sync(false); await p
+    expect(w.held()).toBe(false)
+  })
+})
+
+describe('durable save', () => {
+  it('keeps the last good copy and reads it when the newest is damaged', () => {
+    const st = mem()
+    expect(writeSave(st, 'club', life('One'))).toBe(true)
+    expect(writeSave(st, 'club', life('Two'))).toBe(true)
+    expect(readSave(st, 'club')!.name).toBe('Two')
+    st.m.set(saveKey('club'), st.m.get(saveKey('club'))!.slice(0, 20)) // cut short by a killed tab
+    expect(readSave(st, 'club')!.name).toBe('One')
+    const sealed = JSON.parse(st.m.get(prevKey('club'))!) as {sum: string; body: string}
+    expect(checksum(sealed.body)).toBe(sealed.sum)
+  })
+  it('a tampered body fails its checksum', () => {
+    const st = mem(); writeSave(st, 'club', life('Real'))
+    const o = JSON.parse(st.m.get(saveKey('club'))!) as {sum: string; body: string}
+    st.m.set(saveKey('club'), JSON.stringify({sum: o.sum, body: o.body.replace('Real', 'Fake')}))
+    expect(readSave(st, 'club')).toBeNull()
+  })
+  it('reads a plain save from before the seal', () => {
+    const st = mem(); st.m.set(saveKey('club'), JSON.stringify({v: 1, job: 'idle', name: 'Old'}))
+    expect(readSave(st, 'club')!.name).toBe('Old')
+  })
+  it('never a false "saved": a store that drops the write answers false', () => {
+    const liar: Store = {getItem: () => null, setItem: () => {}, removeItem: () => {}}
+    expect(writeSave(liar, 'club', life('X'))).toBe(false)
+  })
+  it('clear removes both copies; keep-awake defaults on and can be turned off', () => {
+    const st = mem(); writeSave(st, 'club', life('A')); writeSave(st, 'club', life('B'))
+    clearSave(st, 'club'); expect(readSave(st, 'club')).toBeNull()
+    expect(readSettings(mem()).keepAwake).toBe(true)
+    const s = mem(); s.setItem('fanlife.life.hood.settings.v1', JSON.stringify({keepAwake: false}))
+    expect(readSettings(s).keepAwake).toBe(false)
+  })
+})

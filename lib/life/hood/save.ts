@@ -13,10 +13,10 @@ export type StorySave = {state: StoryState; /** the open mission's approach, as 
 export type HoodSave = {v: 1; name: string; job: JobState; step: number; got: boolean[]; x: number; z: number; t: number; waypoint: PlaceId | null; wear: boolean; /** absent in a save from before the story: such a save starts the story at its beginning */ story?: StorySave; /** the street's clock, minutes of the day (absent in a save from before the day turned: it opens on the matchday afternoon) */ clock?: number; /** THE ALBUM's stickers found in the street, by id, in the order found */ cards?: string[]; /** the kit years bought off the kiosk rail (cupboard.ts) */ shirts?: number[]; /** the story day of the last slip filled in (slip.ts) */ slip?: string; /** when this copy was written (ms since 1970): a tie-break between devices (cloud.ts) */ at?: number; /** the cloud revision this copy last agreed with (0: never synced) */ rev?: number; /** the life as it stood before the decision now being played (story/miss.ts): Try again puts it back */ miss?: MissSnap}
 /** the snapshot taken before a decision that can be missed: the mission, and the whole save as it stood (never itself holding a snapshot) */
 export type MissSnap = {mission: string; at: HoodSave}
-export type HoodSettings = {sound: boolean; invert: boolean; quality: 'lite' | 'high' | null; reduced: boolean; /** the score's volume, 0..1 (music.ts): off, low or normal */ music: number}
+export type HoodSettings = {sound: boolean; invert: boolean; quality: 'lite' | 'high' | null; reduced: boolean; /** the score's volume, 0..1 (music.ts): off, low or normal */ music: number; /** keep the screen awake while playing (lifecycle.ts, wake.ts) */ keepAwake: boolean}
 export type Store = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>
 
-export const DEFAULT_SETTINGS: HoodSettings = {sound: true, invert: false, quality: null, reduced: false, music: 0.8}
+export const DEFAULT_SETTINGS: HoodSettings = {sound: true, invert: false, quality: null, reduced: false, music: 0.8, keepAwake: true}
 /** the three music steps the settings offer */
 export const MUSIC_STEPS = {off: 0, low: 0.45, full: 0.8} as const
 export const saveKey = (clubId: string): string => `fanlife.life.hood.v1.${clubId}`
@@ -73,19 +73,47 @@ export function parseSave(raw: string | null): HoodSave | null {
   } catch { return null }
 }
 
+/** the last good copy before the newest (GOLD bible §22: keep the last two good snapshots) */
+export const prevKey = (clubId: string): string => `${saveKey(clubId)}.prev`
+/** a short checksum of a save's body: a copy cut short by a full disk or a killed tab is not taken for a life */
+export function checksum(body: string): string {
+  let h = 2166136261
+  for (let i = 0; i < body.length; i++) { h ^= body.charCodeAt(i); h = Math.imul(h, 16777619) }
+  return (h >>> 0).toString(36)
+}
+const seal = (save: HoodSave): string => { const body = JSON.stringify(save); return JSON.stringify({sum: checksum(body), body}) }
+/** a stored copy: a sealed one is checked; an older plain one (before the seal) is read as it is */
+function unseal(raw: string | null): HoodSave | null {
+  if (!raw) return null
+  try {
+    const o = JSON.parse(raw) as {sum?: unknown; body?: unknown}
+    if (o && typeof o.sum === 'string' && typeof o.body === 'string') return checksum(o.body) === o.sum ? parseSave(o.body) : null
+  } catch { return null }
+  return parseSave(raw)
+}
+
+/** the newest good copy; when it is damaged, the one before it */
 export function readSave(store: Store | null, clubId: string): HoodSave | null {
-  try { return store ? parseSave(store.getItem(saveKey(clubId))) : null } catch { return null }
+  try { return store ? unseal(store.getItem(saveKey(clubId))) ?? unseal(store.getItem(prevKey(clubId))) : null } catch { return null }
 }
+/** true only when the copy was really written: never a false "saved" (the old good copy is kept as the one before) */
 export function writeSave(store: Store | null, clubId: string, save: HoodSave): boolean {
-  try { if (!store) return false; store.setItem(saveKey(clubId), JSON.stringify(save)); return true } catch { return false }
+  try {
+    if (!store) return false
+    const cur = store.getItem(saveKey(clubId))
+    if (cur && unseal(cur)) { try { store.setItem(prevKey(clubId), cur) } catch { /* the newest still goes first */ } }
+    const raw = seal(save)
+    store.setItem(saveKey(clubId), raw)
+    return store.getItem(saveKey(clubId)) === raw
+  } catch { return false }
 }
-export function clearSave(store: Store | null, clubId: string): void { try { store?.removeItem(saveKey(clubId)) } catch { /* nothing to clear */ } }
+export function clearSave(store: Store | null, clubId: string): void { try { store?.removeItem(saveKey(clubId)); store?.removeItem(prevKey(clubId)) } catch { /* nothing to clear */ } }
 
 export function readSettings(store: Store | null): HoodSettings {
   try {
     const o = JSON.parse(store?.getItem(settingsKey) ?? 'null') as Partial<HoodSettings> | null
     if (!o) return {...DEFAULT_SETTINGS}
-    return {sound: o.sound !== false, invert: o.invert === true, quality: o.quality === 'lite' || o.quality === 'high' ? o.quality : null, reduced: o.reduced === true, music: typeof o.music === 'number' && Number.isFinite(o.music) ? Math.max(0, Math.min(1, o.music)) : DEFAULT_SETTINGS.music}
+    return {sound: o.sound !== false, invert: o.invert === true, quality: o.quality === 'lite' || o.quality === 'high' ? o.quality : null, reduced: o.reduced === true, music: typeof o.music === 'number' && Number.isFinite(o.music) ? Math.max(0, Math.min(1, o.music)) : DEFAULT_SETTINGS.music, keepAwake: o.keepAwake !== false}
   } catch { return {...DEFAULT_SETTINGS} }
 }
 export function writeSettings(store: Store | null, s: HoodSettings): void { try { store?.setItem(settingsKey, JSON.stringify(s)) } catch { /* not saved */ } }

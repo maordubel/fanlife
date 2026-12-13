@@ -155,6 +155,7 @@ export function Settings({w, s, quality, onChange, onBack, children}: {w: W; s: 
           </div>
         </div>
         <Switch w={w} label={w('hood.set.reduced')} on={s.reduced} onChange={v => onChange({...s, reduced: v})} />
+        <Switch w={w} label={w('hood.set.awake')} on={s.keepAwake} onChange={v => onChange({...s, keepAwake: v})} />
       </div>
       <p className={css.lgNote}>{w('hood.set.note')}</p>
       {children}
