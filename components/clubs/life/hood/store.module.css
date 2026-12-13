@@ -1,0 +1,42 @@
+/* LIFE · the shop (stores.ts): a real counter-and-wall shop, not a menu. Mobile first; the desktop puts the fitting mirror beside the wall. */
+.shop { display: grid; gap: 14px; padding-block: 8px 24px; padding-inline: 14px; }
+.sign { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; border-block-end: 2px solid var(--lg-line); padding-block-end: 8px; }
+.sign h1 { margin: 0; font-family: var(--lg-head); font-size: clamp(1.9rem, 8vw, 2.6rem); line-height: .95; color: var(--lg-cream); text-transform: uppercase; letter-spacing: .01em; }
+.sign small { color: var(--lg-cream-dim); font-size: .85rem; }
+.purse { font-family: var(--lg-head); color: var(--lg-accent); font-size: 1.15rem; white-space: nowrap; }
+.doors { display: flex; gap: 8px; }
+.doors button { flex: 1; min-block-size: 44px; border-radius: var(--lg-r); border: 1.5px solid var(--lg-line); background: transparent; color: var(--lg-cream); font-family: var(--lg-head); text-transform: uppercase; letter-spacing: .04em; }
+.doors button[aria-pressed='true'] { background: var(--lg-accent); color: var(--lg-on-accent); border-color: var(--lg-accent); }
+.window { display: grid; grid-template-columns: 112px 1fr; gap: 12px; align-items: center; padding: 12px; border-radius: var(--lg-r); background: var(--lg-glass-solid); border: 1.5px solid var(--lg-accent); }
+.window img { inline-size: 112px; block-size: 112px; object-fit: contain; }
+.window h2, .shelf h2 { margin: 0 0 4px; font-family: var(--lg-head); font-size: 1.05rem; text-transform: uppercase; color: var(--lg-cream); letter-spacing: .04em; }
+.window p { margin: 0 0 8px; color: var(--lg-cream-dim); font-size: .9rem; }
+.btn { min-block-size: 44px; padding-inline: 14px; border-radius: var(--lg-r); border: 0; background: var(--lg-accent); color: var(--lg-on-accent); font-family: var(--lg-head); text-transform: uppercase; letter-spacing: .04em; }
+.btn:disabled { opacity: .45; }
+.ghostBtn { composes: btn; background: transparent; color: var(--lg-cream); border: 1.5px solid var(--lg-line); }
+.body { display: grid; gap: 14px; }
+.wall { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.wall li { display: grid; justify-items: center; gap: 2px; padding: 6px 4px 8px; border-radius: var(--lg-r); background: var(--lg-glass); }
+.wall li[data-held='true'] img { opacity: .15; }
+.wall li[data-state='owned'] { outline: 1.5px solid var(--lg-cream-dim); }
+.wall li[data-state='window'] { outline: 2px solid var(--lg-accent); }
+.wall img { inline-size: 100%; aspect-ratio: 1; object-fit: contain; }
+.wall b { font-size: .8rem; color: var(--lg-cream); }
+.wall small { font-size: .7rem; color: var(--lg-cream-dim); text-align: center; }
+.wall button { min-block-size: 44px; inline-size: 100%; border-radius: var(--lg-r); border: 1px solid var(--lg-line); background: transparent; color: var(--lg-cream); font-size: .78rem; }
+.mirror { display: grid; justify-items: center; gap: 8px; padding: 14px; border-radius: var(--lg-r); background: var(--lg-navy-2); border: 1.5px solid var(--lg-line); }
+.mirror img { inline-size: min(220px, 60vw); aspect-ratio: 1; object-fit: contain; }
+.mirror p { margin: 0; color: var(--lg-cream-dim); text-align: center; font-size: .9rem; }
+.case { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.case li { flex: 1 1 88px; display: grid; justify-items: center; padding: 6px; border-radius: var(--lg-r); background: var(--lg-glass); border: 1px dashed var(--lg-line); }
+.case img { inline-size: 72px; block-size: 72px; object-fit: contain; filter: saturate(.75); }
+.case small { font-size: .72rem; color: var(--lg-cream-dim); }
+.counter { display: grid; gap: 8px; padding-block-start: 10px; border-block-start: 2px solid var(--lg-line); }
+.counter p { margin: 0; color: var(--lg-cream-dim); font-size: .85rem; }
+.none { color: var(--lg-cream-dim); margin: 0; }
+@media (min-width: 900px) {
+  .shop { max-inline-size: 1100px; margin-inline: auto; padding-inline: 28px; }
+  .body { grid-template-columns: minmax(0, 1fr) 300px; align-items: start; }
+  .wall { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .mirror { position: sticky; inset-block-start: 12px; grid-row: span 3; }
+}

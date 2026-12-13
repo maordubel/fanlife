@@ -115,3 +115,35 @@ describe('the real shop door', () => {
     expect(leaveReady(null)).toBe(false)
   })
 })
+
+import {FANLIFE_FROM, storeOf, storesOpen, tryOn} from '@/lib/life/hood/stores'
+import {reduce, initialShell} from '@/lib/life/hood/shell'
+describe('two stores, one engine', () => {
+  const things = {crest: null, cards: [], kits: [1984, 1985, 1986, 1987, 1990, 1991].map(y => ({year: y, season: `${y}`, src: `/k/${y}.svg`}))}
+  const ward = (age: number, bought: number[] = []) => ({born: 1980, age, keeps: ['shirt'], flags: {}, bonds: {}, bought})
+  it('the FAN LIFE store opens only in the present', () => {
+    expect(storesOpen(1980, 10)).toEqual(['club'])
+    expect(storesOpen(1980, FANLIFE_FROM - 1980)).toEqual(['club', 'fanlife'])
+    expect(storesOpen(null, 30)).toEqual(['club'])
+  })
+  it('the wall shows lived seasons only, never the future; the case shows the years before he was born, never for sale', () => {
+    const s = storeOf('club', {clubId: 'testclub', things: {...things, kits: [{year: 1975, season: '1975', src: '/k/75.svg'}, ...things.kits]}, ward: ward(7), money: 0, week: 1, born: 1980, age: 7})
+    expect(s.wall.every(k => k.year <= 1987)).toBe(true)
+    expect(s.heritage.map(k => k.year)).toEqual([1975])
+    expect(s.real).toBeNull()
+  })
+  it('trying on changes nothing; only the window can be bought, with money in hand', () => {
+    const s = storeOf('club', {clubId: 'testclub', things, ward: ward(11), money: 0, week: 2, born: 1980, age: 11})
+    const win = s.wall.find(k => k.state === 'window')
+    if (s.window) { expect(win?.year).toBe(s.window.kit.year); expect(s.window.can).toBe(false) }
+    expect(tryOn(s, s.wall[0]!.year)?.year).toBe(s.wall[0]!.year); expect(tryOn(s, 1999)).toBeNull()
+  })
+  it('the store is a screen of the street: it opens from the street or a talk and gives the street back', () => {
+    const play = {...initialShell, hasSave: true, name: 'A', screen: 'playing' as const}
+    const open = reduce(play, {t: 'open', to: 'store'})
+    expect(open.screen).toBe('store')
+    expect(reduce(open, {t: 'back'}).screen).toBe('playing')
+    expect(reduce(open, {t: 'esc'}).screen).toBe('playing')
+    expect(reduce({...play, screen: 'title'}, {t: 'open', to: 'store'}).screen).toBe('title')
+  })
+})
