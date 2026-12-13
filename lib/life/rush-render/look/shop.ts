@@ -168,8 +168,8 @@ export function dressShop(c: ShopCtx): ShopDress {
   const cut = (on: boolean) => { if (on === cutNow) return; cutNow = on; ceilM.visible = !on; signM.visible = !on;
     (on ? low : tall).forEach((m, i) => frontM.setMatrixAt(i, m)); frontM.instanceMatrix.needsUpdate = true }
 
-  /* lit from inside whatever the hour is in the street */
+  /* lit by the stage's one interior light, moved here while he is inside (no light of its own: every light costs every
+     material in the street) */
   const lights: THREE.PointLight[] = []
-  for (const v of [4.5, 10.5]) { const l = new THREE.PointLight(fan ? '#ffd8a8' : '#f4f7ff', c.lite ? 18 : 26, 12, 1.6); l.position.set((L.x0 + L.x1) / 2, top - 0.4, inward(fz, v)); scene.add(l); lights.push(l) }
   return {setShirts, cut, lights}
 }

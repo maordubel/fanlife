@@ -136,7 +136,7 @@ export function dressVenue(c: VenueCtx): VenueDress {
   const tall = front.map(b => b.m.clone()), low = front.map(b => { const pos = new THREE.Vector3(), rot = new THREE.Quaternion(), sc = new THREE.Vector3(); b.m.decompose(pos, rot, sc); const h = Math.min(sc.y, CUT_WALL), y0 = pos.y - sc.y / 2; return new THREE.Matrix4().compose(new THREE.Vector3(pos.x, y0 + h / 2, pos.z), rot, new THREE.Vector3(sc.x, h, sc.z)) })
   let cutNow = false
   const cut = (on: boolean) => { if (on === cutNow) return; cutNow = on; ceilM.visible = !on; (on ? low : tall).forEach((m, i) => frontM.setMatrixAt(i, m)); frontM.instanceMatrix.needsUpdate = true }
+  // lit by the stage's one interior light while he is inside (no light of its own)
   const lights: THREE.PointLight[] = []
-  for (const r of p.rooms) if (!r.open) { const l = new THREE.PointLight(lk.warm ? '#ffe2b8' : '#f2f5ff', c.lite ? 12 : 18, 10, 1.6); l.position.set((r.x0 + r.x1) / 2, top - 0.4, (r.z0 + r.z1) / 2); scene.add(l); lights.push(l) }
   return {cut, lights}
 }

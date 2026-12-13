@@ -788,6 +788,10 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   if (level.hood?.yard) { try { schoolDress = dressSchool({scene, plan: level.hood.yard, skin, lite, night, keep, std, floor: (k, m) => ground(k, m), banned: h => bannedColour(h, skin), rnd: seeded(spec.seed ^ 6045697)}); schoolCut = schoolDress.cut } catch { /* a school that cannot be built leaves the gate a front */ } }
   // the two shops on the street nearest the ground (look/shop.ts): walked into off the pavement, no screen
   const shopDress: Partial<Record<ShopId, ShopDress>> = {}
+  // ONE interior light for every shop and place of the neighbourhood, moved into the one he is in (dark when he is out):
+  // a light per building would cost every material in the street a dozen more lights
+  const roomLight = new THREE.PointLight('#fff1dc', 0, 14, 1.4); roomLight.position.set(0, -50, 0); scene.add(roomLight)
+  const lightRoom = (x: number, z: number, y: number) => { roomLight.position.set(x, y, z); roomLight.intensity = lite ? 20 : 30 }
   if (level.hood?.shops) for (const id of ['club', 'fanlife'] as const) { try { shopDress[id] = dressShop({scene, plan: level.hood.shops[id], skin, lite, night, keep, std, floor: (k, m) => ground(k, m), banned: h => bannedColour(h, skin), sign: id === 'fanlife' ? 'FAN LIFE STORE' : skin.name, rnd: seeded(spec.seed ^ (id === 'club' ? 7120931 : 3318871))}) } catch { /* a shop that cannot be built leaves its lot to the street */ } }
   // the rest of the neighbourhood (look/venue.ts): every place of the bible's atlas, walked into
   const venueDress: Partial<Record<VenueId, VenueDress>> = {}
@@ -1647,6 +1651,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
       // a shop: its one follow lens from the street's side, the ceiling off and the front cut down (places/shop.ts)
       const id = inShop(level.hood.shops.club, sim.x, sim.z) ? 'club' : 'fanlife', plan = level.hood.shops[id]
       homeRoom = 'in'; homeCorner = -1; cutAway('off'); for (const k of ['club', 'fanlife'] as const) shopDress[k]?.cut(k === id)
+      lightRoom(sim.x, sim.z, plan.y + plan.ceiling - 0.4)
       const L = shopLens(plan, sim, cam.aspect < 1 ? 1.25 : 1), k = Math.min(1, dt * 5)
       camPos.lerp(tmp.set(L.x, L.y, L.z), k); camLook.lerp(tmp3.set(L.lx, L.ly, L.lz), k); cam.fov += (L.fov - cam.fov) * Math.min(1, dt * 4)
       cam.position.copy(camPos); cam.lookAt(camLook)
@@ -1654,11 +1659,12 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
       // a place of the neighbourhood: its one follow lens from the street's side, the ceiling off (places/venue.ts)
       const vp = Object.values(level.hood.venues).find(v => v && inVenue(v, sim.x, sim.z))!
       homeRoom = 'in'; homeCorner = -1; cutAway('off'); for (const [k, dv] of Object.entries(venueDress)) dv?.cut(k === vp.id)
+      lightRoom(sim.x, sim.z, vp.y + vp.ceiling - 0.4)
       const L = venueLens(vp, sim, cam.aspect < 1 ? 1.25 : 1), k = Math.min(1, dt * 5)
       camPos.lerp(tmp.set(L.x, L.y, L.z), k); camLook.lerp(tmp3.set(L.lx, L.ly, L.lz), k); cam.fov += (L.fov - cam.fov) * Math.min(1, dt * 4)
       cam.position.copy(camPos); cam.lookAt(camLook)
     } else if (view.cam === 'chase') {
-      homeRoom = null; cutAway('off'); shopDress.club?.cut(false); shopDress.fanlife?.cut(false); for (const dv of Object.values(venueDress)) dv?.cut(false)
+      homeRoom = null; cutAway('off'); shopDress.club?.cut(false); shopDress.fanlife?.cut(false); for (const dv of Object.values(venueDress)) dv?.cut(false); roomLight.intensity = 0
       // ONE camera (owner, 7.12.2026 19:51): the same rig in the street and in the flat (places/frame.ts → chaseRig)
       const rig = chaseRig(dusk, child, sp), back = rig.back, high = rig.high, side = rig.side
       const hmIn = level.hood?.home && roomAt(level.hood.home, sim.x, sim.z) ? level.hood.home : null
