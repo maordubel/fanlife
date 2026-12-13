@@ -74,3 +74,37 @@ describe('U26 — Customization', async () => {
     expect(s).not.toMatch(/type="range"/)
   })
 })
+
+describe('U38 — Career desk (G11 founder, G12 owner)', async () => {
+  const D = await import('@/lib/life/hood/desk')
+  const {MISSIONS} = await import('@/lib/life/hood/story/director')
+  it('carries the exact labels Review / Allocate / Confirm', () => {
+    expect(['review', 'allocate', 'confirm'].map(k => HOOD_WORDS[`hood.desk.${k}`])).toEqual(['Review', 'Allocate', 'Confirm'])
+  })
+  it('opens only for the desk chapters, which exist in the game', () => {
+    const ids = new Set(MISSIONS.map(m => m.id))
+    for (const id of [...D.FOUNDER_MISSIONS, ...D.OWNER_MISSIONS]) expect(ids.has(id), id).toBe(true)
+    const base = {open: null, done: [] as string[], flags: {}}
+    expect(D.deskOf(base)).toBeNull()
+    expect(D.deskOf({...base, open: {id: 'r-owner-s2', approach: 'x'}})).toBe('owner')
+    expect(D.deskOf({...base, open: {id: 'found-yeses', approach: 'x'}})).toBe('founder')
+    expect(D.deskOf({...base, done: ['found-yeses'], flags: {'desk:founder': 'full'}})).toBeNull()
+  })
+  it('owner: 78 units, full only at 60 + 18 with terms and proof; proof only after a commitment', () => {
+    let o = D.ownerBlank(); expect(D.ownerReady(o)).toBe(false)
+    for (let i = 0; i < 10; i++) o = D.stepAcquisition(o, 1)
+    expect(o.acquisition).toBe(60); expect(D.reserveOf(o)).toBe(18)
+    expect(D.ownerResult(o)).toBe('partial')
+    expect(D.ownerResult({...o, terms: true, proof: true})).toBe('full')
+    expect(D.ownerResult({...D.stepAcquisition(o, 1), terms: true, proof: true})).toBe('partial')
+  })
+  it('founder: full only with a day, three consents, separate funds and the kit counted', () => {
+    const f = D.founderBlank(); expect(D.founderReady(f)).toBe(false)
+    expect(D.founderResult({day: 'thu', consents: [true, true, true], separate: true, kitChecked: true})).toBe('full')
+    expect(D.founderResult({day: 'thu', consents: [true, true, true], separate: false, kitChecked: true})).toBe('partial')
+  })
+  it('settles once and decline is recorded as just that', () => {
+    const a = D.settleDesk({}, 'owner', 'declined'); expect(a).toEqual({'desk:owner': 'declined'})
+    expect(D.settleDesk(a, 'owner', 'full')).toEqual(a)
+  })
+})

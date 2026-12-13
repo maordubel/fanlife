@@ -26,6 +26,8 @@ import {HudSettings} from './HudSettings'
 import {PeopleWork} from './PeopleWork'
 import {peopleWorkOf} from '@/lib/life/hood/people'
 import {applyPrint, readPrint} from '@/lib/life/hood/print'
+import {CareerDesk} from './CareerDesk'
+import {deskOf, settleDesk, type DeskKind} from '@/lib/life/hood/desk'
 import {CHECKPOINT_MS, lifeOf, onHide, wakeWanted} from '@/lib/life/hood/lifecycle'
 import {makeWake, type WakeNav} from '@/lib/life/hood/wake'
 import {realShopOf, type Leave} from '@/lib/life/hood/realShop'
@@ -203,6 +205,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   /** U13: the shop hub (Virtual shop / Real shop / Club seller): where the shops are, walked to */
   const [hub, setHub] = useState(false)
   const [peopleOpen, setPeopleOpen] = useState(false)
+  const [desk, setDesk] = useState<DeskKind | null>(null)
   /** U27 photo mode: the HUD away, Capture or Exit; the last frame he took, to keep */
   const [photoMode, setPhotoMode] = useState(false), [shot, setShot] = useState<string | null>(null)
   /** the shop he is standing in and what is open over it (places/shop.ts, stores.ts, ShopModal) */
@@ -1731,6 +1734,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   function operateVenueThing(s: VenueSpot) {
     const o = s.object.toLowerCase(), title = w(`hood.venue.${s.id}`), sub = w(`hood.venue.${s.id}.do`)
     cue('click')
+    if (s.id.startsWith('office.meeting-room.') || s.id === 'business.shop-floor.03') { const k = deskOf(playRef.current.state); if (k) { setDesk(k); return } }
     if (o === 'album') { go({t: 'open', to: club.things?.cards.length ? 'album' : 'bag'}); return }
     if (o === 'calendar') { go({t: 'open', to: 'notebook'}); return }
     if (o === 'photo frame' || o === 'shelf') { go({t: 'open', to: 'cupboard'}); return }
@@ -1978,6 +1982,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
         <CardBtn primary onClick={() => setShot(stageRef.current?.photo() ?? null)} life="hood-photo-capture">{w('hood.photo.capture')}</CardBtn>
         <CardBtn quiet onClick={() => { setPhotoMode(false); setShot(null) }} life="hood-photo-exit">{w('hood.photo.exit')}</CardBtn>
       </div>}
+      {desk && screen === 'playing' && <CareerDesk w={w} kind={desk} onClose={() => setDesk(null)} onSettle={r => { const st = playRef.current.state; setPlay({...playRef.current, state: {...st, flags: settleDesk(st.flags, desk, r)}}); setDesk(null); showBanner('minor', w(`hood.desk.done.${r}`), w(`hood.desk.${desk}.title`)); cue('pickup'); window.setTimeout(persist, 0) }} />}
       {peopleOpen && screen === 'pause' && <PeopleWork w={w} view={peopleWorkOf(play.state)} who={id => names[id as PersonId] ?? hoodWord(`hood.who.${id}`)} onClose={() => setPeopleOpen(false)} />}
       {hub && <LgCard kind="sheet" className="z-[60]" label={w('hood.hub.title')} kicker={w('hood.brand')} title={w('hood.hub.title')} onClose={() => setHub(false)} closeLabel={w('hood.hub.close')} life="hood-hub"
         actions={<>

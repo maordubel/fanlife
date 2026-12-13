@@ -1273,3 +1273,22 @@
   .lgPwCols { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
   .lgPwCol[data-on='false'] { display: block; }
 }
+
+/* U38 — career desk: stacked cards on a phone (one step at a time), a three-column ledger on a desktop */
+.lgDeskCols { display: grid; gap: 14px; }
+.lgDeskCol { display: grid; gap: 8px; align-content: start; }
+.lgDeskCol[data-on='false'] { display: none; }
+.lgDeskLedger { display: grid; gap: 4px; margin: 0; }
+.lgDeskLedger div { display: flex; justify-content: space-between; gap: 10px; min-block-size: 44px; align-items: center; border-block-end: 1.5px dotted var(--lg-line); }
+.lgDeskLedger dd { margin: 0; font-family: var(--lg-head); font-size: 1.2rem; }
+.lgDeskCheck { display: flex; align-items: center; gap: 10px; min-block-size: 48px; padding-inline: 4px; border: 0; background: transparent; text-align: start; }
+.lgDeskCheck i { inline-size: 22px; block-size: 22px; border-radius: 6px; border: 2px solid var(--lg-line); flex: none; }
+.lgDeskCheck[aria-checked='true'] i { background: var(--lg-accent); border-color: var(--lg-accent); }
+.lgDeskStep { display: inline-flex; align-items: center; gap: 10px; }
+.lgDeskStep button { min-block-size: 48px; min-inline-size: 48px; border-radius: 999px; border: 1px solid var(--lg-line); background: transparent; font-size: 1.4rem; }
+.lgDeskStep output { min-inline-size: 3ch; text-align: center; font-family: var(--lg-head); font-size: 1.3rem; }
+.lgDeskDecline { min-block-size: 48px; border: 1px solid var(--lg-line); border-radius: 999px; background: transparent; padding-inline: 16px; justify-self: start; }
+@media (min-width: 900px) {
+  .lgDeskCols { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .lgDeskCol[data-on='false'] { display: grid; opacity: .72; }
+}
