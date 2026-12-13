@@ -9,6 +9,6 @@ The owner's GOLD production bible (FANLIFE_LIFE_GOLD, 11.12.2026) is LIFE's spec
 - Where the bible and an older LIFE rule disagree, the bible's GOLD rules win, then verified archive facts; proposed numbers in the bible (age 60 endpoint, budgets, prices) stay proposals until the owner confirms.
 
 ## Owner decisions (13.12.2026)
-- The bible's proposed values are adopted as defaults: the life ends at sixty; a compressed match lasts 4–7 minutes, a big night 8–12; the 70/15/15 pacing is a target. No new clubs: Dinamo and Union Berlin stay out until he decides.
+- The bible's proposed values are adopted as defaults: the life ends at sixty; a compressed match lasts 4–7 minutes (`MATCH_SECONDS` = 270 s, was 200), a big night 8–12 (not built yet); the 70/15/15 pacing is a target. No new clubs: Dinamo and Union Berlin stay out until he decides.
 - The stores inside LIFE (the FAN LIFE store and the club store) are virtual in the game, with a link out to the real shop; no story outcome ever depends on a real purchase, and the game checkpoints before the link leaves.
 - One branch, thorough local work, one pull request; merge only at milestones. The first merge is the complete vertical slice (P0, the modules, the stores, the first twenty minutes and the matchday, QA'd in a browser).
