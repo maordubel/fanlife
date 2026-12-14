@@ -31,7 +31,8 @@ const CLOCK = `(() => { const rRAF = window.requestAnimationFrame.bind(window), 
 
 const CLUBS = (process.env.CAPTURE_CLUBS || 'olympiacos,hapoel-tel-aviv,celtic,st-pauli,panathinaikos,aek-athens').split(',')
 const HOURS = (process.env.CAPTURE_HOURS || '12:30,17:50,21:30').split(',')
-const SIZES = {wide: {width: 1920, height: 1080}, tall: {width: 1080, height: 1920}}
+const ALL_SIZES = {wide: {width: 1920, height: 1080}, tall: {width: 1080, height: 1920}}
+const SIZES = Object.fromEntries((process.env.CAPTURE_SIZES || 'wide,tall').split(',').map(k => [k, ALL_SIZES[k]]))
 
 let browser
 try {
@@ -54,8 +55,9 @@ try {
   }
   const clear = async page => { for (let k = 0; k < 4; k++) { await page.keyboard.press('Escape').catch(() => {}); await sleep(300) }
     await page.evaluate(() => { for (const b of document.querySelectorAll('button')) if (/^(continue|start|play|got it|close)$/i.test((b.textContent || '').trim())) b.click() }).catch(() => {}); await sleep(800) }
-  const shot = async (page, name) => { await page.screenshot({path: path.join(out, name + '.jpg'), type: 'jpeg', quality: 92, timeout: 180000}).catch(e => note('shot failed', name, e.message.slice(0, 80))); note('shot', name) }
-  const go = async (page, x, z, heading) => { await page.evaluate(([x, z, h]) => { const s = window.__hood.sim; s.x = x; s.z = z; s.vx = 0; s.vz = 0; if (h !== null) s.heading = h }, [x, z, heading ?? null]); await sleep(2500) }
+  const shot = async (page, name) => { await page.evaluate(() => { window.__vt.start(); for (let k = 0; k < 24; k++) window.__vt.step(1000 / 30) }).catch(() => {})
+    await page.screenshot({path: path.join(out, name + '.jpg'), type: 'jpeg', quality: 92, timeout: 180000}).catch(e => note('shot failed', name, e.message.slice(0, 80))); await page.evaluate(() => window.__vt.stop()).catch(() => {}); note('shot', name, new Date().toISOString().slice(11, 19)) }
+  const go = async (page, x, z, heading) => { await page.evaluate(([x, z, h]) => { const s = window.__hood.sim; s.x = x; s.z = z; s.vx = 0; s.vz = 0; if (h !== null) s.heading = h }, [x, z, heading ?? null]); await sleep(300) }
 
   // ── stills ───────────────────────────────────────────────────────────────────────────────────────────────
   for (const size of Object.keys(SIZES)) for (const club of CLUBS) for (const hour of HOURS) {
@@ -88,7 +90,7 @@ try {
   }
 
   // the title screen
-  for (const size of Object.keys(SIZES)) {
+  if (CLUBS[0] === 'olympiacos') for (const size of Object.keys(SIZES)) {
     try { const ctx = await browser.newContext({viewport: SIZES[size]}); await ctx.addCookies(cookies); const p = await ctx.newPage()
       await p.goto(base + '/qa/life-world?club=olympiacos&quality=high&clock=18:40', {waitUntil: 'domcontentloaded'}); await sleep(25000); await shot(p, `${size}-title`); await ctx.close() } catch (e) { note('title failed', e.message.slice(0, 120)) }
   }
@@ -101,7 +103,7 @@ try {
     {name: 'walk-into-shop', club: 'olympiacos', hour: '17:50', keys: ['w'], secs: 5, at: 'shop'},
     {name: 'terrace-night', club: 'st-pauli', hour: '21:30', keys: ['w'], secs: 4, at: 'stand'},
   ]
-  for (const size of Object.keys(SIZES)) for (const c of CLIPS) {
+  for (const size of Object.keys(SIZES)) for (const c of CLIPS.filter(c => CLUBS.includes(c.club))) {
     let s
     try { s = await open(size, `/qa/life-world?club=${c.club}&start=play&quality=high&clock=${c.hour}`) } catch (e) { note('clip open failed', c.name, e.message.slice(0, 120)); continue }
     const {page} = s, dir = path.join(out, `clip-${size}-${c.name}`); mkdirSync(dir, {recursive: true})
@@ -110,7 +112,7 @@ try {
       if (c.at === 'stand') { const w = await page.evaluate(() => window.__hood.level.hood.stand?.walkway ?? null); if (w) await go(page, (w.x0 + w.x1) / 2 - 6, (w.z0 + w.z1) / 2, Math.PI / 2) }
       await page.evaluate(() => window.__vt.start())
       for (const k of c.keys) await page.keyboard.down(k)
-      const n = c.secs * 30
+      const n = Math.min(c.secs, Number(process.env.CAPTURE_CLIP_SECS || 4)) * 30
       for (let f = 0; f < n; f++) {
         await page.evaluate(() => window.__vt.step(1000 / 30))
         await page.screenshot({path: path.join(dir, String(f).padStart(4, '0') + '.jpg'), type: 'jpeg', quality: 90, timeout: 120000})
