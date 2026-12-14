@@ -142,6 +142,9 @@ jobs:
           n=0
           for d in $(gcloud artifacts docker images list "$BASE" --format 'value(version)'); do
             [ "$d" = "$LIVE" ] && continue
-            gcloud artifacts docker images delete "$BASE@$d" --delete-tags --quiet && n=$((n+1))
+            if gcloud artifacts docker images delete "$BASE@$d" --delete-tags --quiet 2>/tmp/ar.err; then n=$((n+1)); else
+              # no right to delete: say it once and stop (a cleanup policy on the repository does the same job)
+              grep -q PERMISSION_DENIED /tmp/ar.err && { echo "::warning title=Artifact Registry::the deploy account may not delete images; set the repository's cleanup policy (keep 2 most recent)"; break; }
+            fi
           done
           echo "::notice title=Artifact Registry::kept $LIVE, deleted $n older image(s)"
