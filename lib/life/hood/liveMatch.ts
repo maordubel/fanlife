@@ -141,3 +141,16 @@ export function chapterEnd(o: {sec: number; seconds: number; sent: number; total
  * or a groan, never a name, a minute or a tally); half-time and the whistle he did not live are not said at all.
  */
 export const afterLeaving = (tl: Timeline, sent: number): LiveEv[] => tl.events.slice(sent).filter(e => e.kind === 'goal' || e.kind === 'against')
+
+/**
+ * What a reload must not lose of tonight's match (audit 14.12, P0): how many events he has already lived, when he
+ * reached the barrier (sim time) and whether the film showed the goal. Kept in the story's flags under the evening's key,
+ * so a reload neither replays a goal nor gives him one he did not live. Garbled or absent: a fresh evening.
+ */
+export const liveFlag = (key: string): string => `live:${key}`
+export const liveKeep = (L: {sent: number; t0: number | null; filmed: boolean}): string => `${L.sent}|${L.t0 === null ? '' : Math.round(L.t0 * 10) / 10}|${L.filmed ? 1 : 0}`
+export function liveKept(v: unknown): {sent: number; t0: number | null; filmed: boolean} {
+  if (typeof v !== 'string') return {sent: 0, t0: null, filmed: false}
+  const [a, b, c] = v.split('|'), sent = Number(a), t0 = b ? Number(b) : NaN
+  return {sent: Number.isInteger(sent) && sent >= 0 && sent < 100 ? sent : 0, t0: Number.isFinite(t0) && t0 >= 0 ? t0 : null, filmed: c === '1'}
+}

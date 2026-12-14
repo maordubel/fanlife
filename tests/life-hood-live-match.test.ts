@@ -131,3 +131,18 @@ describe('LIFE · recorded against staged (audit 14.12, P0 historical truth)', (
     }
   })
 })
+
+import {liveFlag, liveKeep, liveKept} from '@/lib/life/hood/liveMatch'
+describe('LIFE · a reload mid-match (audit 14.12, P0)', () => {
+  it('keeps what was lived and when he reached the barrier; a garbled flag is a fresh evening', () => {
+    const L = {sent: 3, t0: 412.37, filmed: true}
+    expect(liveKept(liveKeep(L))).toEqual({sent: 3, t0: 412.4, filmed: true})
+    expect(liveKept(liveKeep({sent: 0, t0: null, filmed: false}))).toEqual({sent: 0, t0: null, filmed: false})
+    for (const bad of [undefined, 7, 'x|y|z', '-1||0', '1000|5|1']) expect(liveKept(bad).sent).toBe(0)
+    expect(liveFlag('w3d6:final')).toBe('live:w3d6:final')
+  })
+  it('the events still due after a reload are only the ones not yet lived', () => {
+    const t = timeline(night(2, 1)), all = due(t, 0, t.seconds), half = Math.floor(all.length / 2)
+    expect(due(t, half, t.seconds)).toEqual(all.slice(half))
+  })
+})

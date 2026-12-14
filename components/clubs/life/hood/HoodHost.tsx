@@ -55,7 +55,7 @@ import {slateDate, watchForNight, watchWord, type WatchKey} from '@/lib/life/wat
 import {knows, view} from '@/lib/life/hood/spoiler'
 import {ask as askStreet, lastLived, moodFlag, newBrain, type Reaction, type StreetCtx} from '@/lib/life/hood/streetBrain'
 import {loadStep} from '@/lib/life/hood/matchday'
-import {afterLeaving, chapterEnd, due as liveDue, liveCue, liveLine, minuteAt, timeline, MATCH_SECONDS, BIG_MATCH_SECONDS, type LiveEv, type Timeline, type Way as LiveWay} from '@/lib/life/hood/liveMatch'
+import {afterLeaving, chapterEnd, liveFlag, liveKeep, liveKept, due as liveDue, liveCue, liveLine, minuteAt, timeline, MATCH_SECONDS, BIG_MATCH_SECONDS, type LiveEv, type Timeline, type Way as LiveWay} from '@/lib/life/hood/liveMatch'
 import {chapter as chapterOf, MATCHDAY, missionById, stageOf as stageOfAge, storyWord} from '@/lib/life/hood/story'
 import {startAt as lifeAt, applyEffect, beatsAfter, carried, closeTalk, complicationTalk, finishStory, focusOf, giversOf, keepOff, newPlay, openingBeat, planKey, stepDone, storyLevel, storyTalk, syncOffers, wantsClose, wantsComplication, type Beat, type StoryPlay} from '@/lib/life/hood/story/play'
 import {castFace, loadFlow, pick, PLATE_HINT, urlOf, type FlowManifest} from '@/lib/life/hood/flowRef'
@@ -405,7 +405,8 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   const persist = useCallback((now = false) => {
     const run = runRef.current!
     const p = playRef.current
-    const ok = writeSave(storeRef.current, club.id, {...snapshot(run, shellRef.current.name, waypointRef.current, wearRef.current, {state: p.state, plan: p.plan, choice: p.choice}, clockRef.current, cardsRef.current, {shirts: shirtsRef.current, kits: idsOfYears(club.things, shirtsRef.current), slip: slipRef.current, miss: missRef.current}), rev: cloudRev.current})
+    const Lp = liveM.current, lstate = Lp ? {...p.state, flags: {...p.state.flags, [liveFlag(Lp.key)]: liveKeep(Lp)}} : p.state
+    const ok = writeSave(storeRef.current, club.id, {...snapshot(run, shellRef.current.name, waypointRef.current, wearRef.current, {state: lstate, plan: p.plan, choice: p.choice}, clockRef.current, cardsRef.current, {shirts: shirtsRef.current, kits: idsOfYears(club.things, shirtsRef.current), slip: slipRef.current, miss: missRef.current}), rev: cloudRev.current})
     pushCloud(now ? 0 : 8000)
     setUnsaved(!ok)
     if (ok) failSeen.current = false
@@ -681,7 +682,10 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   const tonight = useCallback(() => { const pl = playRef.current, m = focusOf(pl); return tonightOf({open: m && m.day === 'matchday' ? m.id : null, day: pl.state.day, nights}) }, [nights])
   /** the live match of tonight's night (liveMatch.ts): one timeline an evening, and every way of knowing reads it */
   const liveFor = useCallback((tn: {of: string; night: ArchiveRef}) => { const ps = playRef.current.state, key = `w${ps.week}d${ps.day}:${tn.of}`
-    if (liveM.current?.key !== key) liveM.current = {key, of: tn.of, night: tn.night, tl: timeline(tn.night, {seconds: heistOf(tn.of) ? BIG_MATCH_SECONDS : MATCH_SECONDS}), t0: null, sent: 0, filmed: false}
+    // a reload mid-match picks up where it was (audit 14.12: never replay the goals already lived, never jump): what was
+    // said and when he reached the barrier come back from the save
+    if (liveM.current?.key !== key) { const kept = liveKept(ps.flags[liveFlag(key)])
+      liveM.current = {key, of: tn.of, night: tn.night, tl: timeline(tn.night, {seconds: heistOf(tn.of) ? BIG_MATCH_SECONDS : MATCH_SECONDS}), t0: kept.t0, sent: kept.sent, filmed: kept.filmed} }
     return liveM.current }, [])
   /** where the live clock stands: from kick-off at the barrier when he has been, else the evening's own clock */
   const liveSec = (L: NonNullable<typeof liveM.current>, simT: number) => (L.t0 !== null ? simT - L.t0 : eveningSeconds(clockRef.current))
