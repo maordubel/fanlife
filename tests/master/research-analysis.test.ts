@@ -29,7 +29,7 @@ describe('LIFE entry',()=>{
   expect((await lifeEntry('celtic',{evaluation:false,status:'research'})).state).toBe('workshop')
   expect((await lifeEntry('celtic',{evaluation:false,paused:true,status:'live'})).state).toBe('workshop')
   expect((await lifeEntry('celtic',{evaluation:false,status:'live'})).state).toBe('universal')
- })
+ },120_000) // loads a whole club pack three times: on the CI runner this alone passed 5 s
  it('says Coming soon for every club while the LIFE switch is off (owner, 9.11.2026)',async()=>{
   lifeSwitch.open=false
   try{expect((await lifeEntry('celtic',{evaluation:true,status:'live'})).state).toBe('soon')}finally{lifeSwitch.open=true}
