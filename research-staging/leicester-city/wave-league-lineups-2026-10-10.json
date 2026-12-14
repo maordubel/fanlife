@@ -327,9 +327,323 @@
    "publisher": "365Scores",
    "access": "available",
    "checkedAt": "2026-11-22"
+  },
+  {
+   "id": "s365-4746651",
+   "title": "365Scores: Leicester City 2-0 Sheffield Wed, 2026-12-10",
+   "url": "https://webws.365scores.com/web/game/?gameId=4746651",
+   "publisher": "365Scores",
+   "access": "available",
+   "checkedAt": "2026-12-14"
+  },
+  {
+   "id": "ls-lu-1803106",
+   "title": "LiveScore: Leicester City 2-0 Sheffield Wed, 2026-12-10 (line-ups)",
+   "url": "https://prod-cdn-public-api.livescore.com/v1/api/app/lineups/soccer/1803106",
+   "publisher": "LiveScore",
+   "access": "available",
+   "checkedAt": "2026-12-14"
+  },
+  {
+   "id": "s365-4905485",
+   "title": "365Scores: Dover Athletic 0-5 Leicester City, 2026-12-05",
+   "url": "https://webws.365scores.com/web/game/?gameId=4905485",
+   "publisher": "365Scores",
+   "access": "available",
+   "checkedAt": "2026-12-14"
+  },
+  {
+   "id": "ls-lu-1917067",
+   "title": "LiveScore: Dover Athletic 0-5 Leicester City, 2026-12-05 (line-ups)",
+   "url": "https://prod-cdn-public-api.livescore.com/v1/api/app/lineups/soccer/1917067",
+   "publisher": "LiveScore",
+   "access": "available",
+   "checkedAt": "2026-12-14"
+  },
+  {
+   "id": "s365-4746663",
+   "title": "365Scores: Cambridge United 3-0 Leicester City, 2026-12-01",
+   "url": "https://webws.365scores.com/web/game/?gameId=4746663",
+   "publisher": "365Scores",
+   "access": "available",
+   "checkedAt": "2026-12-14"
+  },
+  {
+   "id": "ls-lu-1803078",
+   "title": "LiveScore: Cambridge United 3-0 Leicester City, 2026-12-01 (line-ups)",
+   "url": "https://prod-cdn-public-api.livescore.com/v1/api/app/lineups/soccer/1803078",
+   "publisher": "LiveScore",
+   "access": "available",
+   "checkedAt": "2026-12-14"
+  },
+  {
+   "id": "s365-4746676",
+   "title": "365Scores: Leicester City 1-0 Mansfield, 2026-11-28",
+   "url": "https://webws.365scores.com/web/game/?gameId=4746676",
+   "publisher": "365Scores",
+   "access": "available",
+   "checkedAt": "2026-12-14"
+  },
+  {
+   "id": "ls-lu-1803113",
+   "title": "LiveScore: Leicester City 1-0 Mansfield, 2026-11-28 (line-ups)",
+   "url": "https://prod-cdn-public-api.livescore.com/v1/api/app/lineups/soccer/1803113",
+   "publisher": "LiveScore",
+   "access": "available",
+   "checkedAt": "2026-12-14"
+  },
+  {
+   "id": "s365-4746774",
+   "title": "365Scores: Blackpool 1-1 Leicester City, 2026-11-24",
+   "url": "https://webws.365scores.com/web/game/?gameId=4746774",
+   "publisher": "365Scores",
+   "access": "available",
+   "checkedAt": "2026-12-14"
+  },
+  {
+   "id": "ls-lu-1920610",
+   "title": "LiveScore: Blackpool 1-1 Leicester City, 2026-11-24 (line-ups)",
+   "url": "https://prod-cdn-public-api.livescore.com/v1/api/app/lineups/soccer/1920610",
+   "publisher": "LiveScore",
+   "access": "available",
+   "checkedAt": "2026-12-14"
   }
  ],
  "matches": [
+  {
+   "id": "a-m-2026-12-10-leicester-city-sheffield-wed",
+   "value": {
+    "name": "Leicester City 2-0 Sheffield Wed",
+    "on": "2026-12-10",
+    "competition": "League One",
+    "score": "2-0",
+    "venue": null,
+    "lineup": [
+     "Alex McCarthy",
+     "Warren O'Hora",
+     "Harry Souttar",
+     "Olabade Aluko",
+     "Harry Howell",
+     "Sammy Braybrooke",
+     "John Lundstram",
+     "Will Alves",
+     "Liam Cullen",
+     "Conor Chaplin",
+     "Emil Riis"
+    ],
+    "bench": [
+     "Ilari Kangasniemi",
+     "Caleb Okoli",
+     "Jayden Joseph",
+     "Kamari Doyle",
+     "Louis Page",
+     "David Cornell",
+     "Admir Bristrić"
+    ],
+    "scorers": [
+     "Emil Riis",
+     "Conor Chaplin"
+    ]
+   },
+   "sources": [
+    "s365-4746651",
+    "ls-lu-1803106"
+   ],
+   "researchedAt": "2026-12-14",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "notes": "Two publishers (365Scores, LiveScore) agree on date, clubs, score and the starting eleven (≥10 of 11 surnames); both print the same scorers.",
+   "confidence": 3,
+   "status": "approved",
+   "approvedAt": "2026-12-14",
+   "approvedBy": "automated:cross-source-review-league-lineups-leicester-city"
+  },
+  {
+   "id": "a-m-2026-12-05-dover-athletic-leicester-city",
+   "value": {
+    "name": "Dover Athletic 0-5 Leicester City",
+    "on": "2026-12-05",
+    "competition": "FA Cup - 2nd Round",
+    "score": "0-5",
+    "venue": null,
+    "lineup": [
+     "Alex McCarthy",
+     "Luke Thomas",
+     "Warren O'Hora",
+     "Olabade Aluko",
+     "Liam Cullen",
+     "John Lundstram",
+     "Sammy Braybrooke",
+     "Jayden Joseph",
+     "Harry Howell",
+     "Conor Chaplin",
+     "Emil Riis"
+    ],
+    "bench": [
+     "Caleb Okoli",
+     "Tommy Neale",
+     "Riley Carr",
+     "Tom Watson",
+     "Admir Bristrić",
+     "David Cornell",
+     "Will Alves",
+     "Kamari Doyle",
+     "Louis Page"
+    ],
+    "scorers": []
+   },
+   "sources": [
+    "s365-4905485",
+    "ls-lu-1917067"
+   ],
+   "researchedAt": "2026-12-14",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "notes": "Two publishers (365Scores, LiveScore) agree on date, clubs, score and the starting eleven (≥10 of 11 surnames).",
+   "confidence": 3,
+   "status": "approved",
+   "approvedAt": "2026-12-14",
+   "approvedBy": "automated:cross-source-review-league-lineups-leicester-city"
+  },
+  {
+   "id": "a-m-2026-12-01-cambridge-united-leicester-city",
+   "value": {
+    "name": "Cambridge United 3-0 Leicester City",
+    "on": "2026-12-01",
+    "competition": "League One",
+    "score": "3-0",
+    "venue": null,
+    "lineup": [
+     "Alex McCarthy",
+     "Luke Thomas",
+     "Harry Souttar",
+     "Warren O'Hora",
+     "Will Alves",
+     "Louis Page",
+     "John Lundstram",
+     "Caleb Okoli",
+     "Liam Cullen",
+     "Harry Howell",
+     "Emil Riis"
+    ],
+    "bench": [
+     "Jayden Joseph",
+     "Sammy Braybrooke",
+     "Kamari Doyle",
+     "Tom Watson",
+     "Conor Chaplin",
+     "David Cornell",
+     "Admir Bristrić"
+    ],
+    "scorers": []
+   },
+   "sources": [
+    "s365-4746663",
+    "ls-lu-1803078"
+   ],
+   "researchedAt": "2026-12-14",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "notes": "Two publishers (365Scores, LiveScore) agree on date, clubs, score and the starting eleven (≥10 of 11 surnames).",
+   "confidence": 3,
+   "status": "approved",
+   "approvedAt": "2026-12-14",
+   "approvedBy": "automated:cross-source-review-league-lineups-leicester-city"
+  },
+  {
+   "id": "a-m-2026-11-28-leicester-city-mansfield",
+   "value": {
+    "name": "Leicester City 1-0 Mansfield",
+    "on": "2026-11-28",
+    "competition": "League One",
+    "score": "1-0",
+    "venue": null,
+    "lineup": [
+     "Alex McCarthy",
+     "Warren O'Hora",
+     "Harry Souttar",
+     "Caleb Okoli",
+     "Luke Thomas",
+     "Louis Page",
+     "John Lundstram",
+     "Will Alves",
+     "Sammy Braybrooke",
+     "Emil Riis",
+     "Liam Cullen"
+    ],
+    "bench": [
+     "Jayden Joseph",
+     "Kamari Doyle",
+     "Harry Howell",
+     "Admir Bristrić",
+     "David Cornell",
+     "Tom Watson",
+     "Conor Chaplin"
+    ],
+    "scorers": [
+     "Liam Cullen"
+    ]
+   },
+   "sources": [
+    "s365-4746676",
+    "ls-lu-1803113"
+   ],
+   "researchedAt": "2026-12-14",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "notes": "Two publishers (365Scores, LiveScore) agree on date, clubs, score and the starting eleven (≥10 of 11 surnames); both print the same scorers.",
+   "confidence": 3,
+   "status": "approved",
+   "approvedAt": "2026-12-14",
+   "approvedBy": "automated:cross-source-review-league-lineups-leicester-city"
+  },
+  {
+   "id": "a-m-2026-11-24-blackpool-leicester-city",
+   "value": {
+    "name": "Blackpool 1-1 Leicester City",
+    "on": "2026-11-24",
+    "competition": "League One",
+    "score": "1-1",
+    "venue": null,
+    "lineup": [
+     "Alex McCarthy",
+     "Warren O'Hora",
+     "Harry Souttar",
+     "Caleb Okoli",
+     "Luke Thomas",
+     "Louis Page",
+     "John Lundstram",
+     "Will Alves",
+     "Kamari Doyle",
+     "Sammy Braybrooke",
+     "Emil Riis"
+    ],
+    "bench": [
+     "Jayden Joseph",
+     "Liam Cullen",
+     "Harry Howell",
+     "Conor Chaplin",
+     "David Cornell",
+     "Ilari Kangasniemi",
+     "Tom Watson"
+    ],
+    "scorers": [
+     "Will Alves"
+    ]
+   },
+   "sources": [
+    "s365-4746774",
+    "ls-lu-1920610"
+   ],
+   "researchedAt": "2026-12-14",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "notes": "Two publishers (365Scores, LiveScore) agree on date, clubs, score and the starting eleven (≥10 of 11 surnames); both print the same scorers.",
+   "confidence": 3,
+   "status": "approved",
+   "approvedAt": "2026-12-14",
+   "approvedBy": "automated:cross-source-review-league-lineups-leicester-city"
+  },
   {
    "id": "a-m-2026-11-21-huddersfield-leicester-city",
    "value": {

@@ -1,14 +1,14 @@
 {
- "day": "2026-11-22",
+ "day": "2026-12-14",
  "clubId": "leicester-city",
- "runUrl": "https://github.com/maordubel/fanlife/actions/runs/45018147326",
+ "runUrl": "https://github.com/maordubel/fanlife/actions/runs/49379310371",
  "added": {
-  "matches": 779,
-  "players": 23,
-  "seasons": 17,
-  "kits": 30,
-  "lineups": 51,
-  "scorers": 227
+  "matches": 21,
+  "players": 6,
+  "seasons": 0,
+  "kits": 8,
+  "lineups": 3,
+  "scorers": 1
  },
  "heldDays": [
   "2026-08-08",
@@ -18,7 +18,9 @@
   "2026-10-17",
   "2026-10-24",
   "2026-10-27",
-  "2026-11-21"
+  "2026-11-21",
+  "2026-11-28",
+  "2026-12-10"
  ],
  "steps": [
   {
@@ -39,17 +41,17 @@
   {
    "step": "Historical results, elevens and scorers",
    "state": "ok",
-   "info": "Continued from the historical results checkpoint, up to 90 fixtures"
+   "info": "Continued from the historical results checkpoint, up to 30 fixtures"
   },
   {
    "step": "Historical players",
    "state": "ok",
-   "info": "23 documented senior club stints"
+   "info": "6 documented senior club stints"
   },
   {
    "step": "Season archives, scoresheets and shirt metadata",
    "state": "ok",
-   "info": "11 checked seasons and 478 dated results"
+   "info": "4 checked seasons and 159 dated results"
   },
   {
    "step": "Kit archive",
@@ -57,17 +59,22 @@
    "info": "www.footballkitarchive.com: robots.txt disallows this path"
   },
   {
-   "step": "Open league season datasets",
+   "step": "Prices for newly eligible cards",
    "state": "ok",
-   "info": "654 dated results across 43 competition files; 8 historical files unavailable"
+   "info": "Existing prices preserved"
+  },
+  {
+   "step": "Head-to-head ledger",
+   "state": "ok",
+   "info": "Rebuilt the club fixture ledger"
   }
  ],
- "dataVersion": "70ff972729b83155",
+ "dataVersion": "a6921e57bb753bd1",
  "uncertainties": [],
  "featureInputs": {
-  "players": 23,
-  "matches": 779,
-  "seasons": 17,
-  "kits": 30
+  "players": 29,
+  "matches": 801,
+  "seasons": 34,
+  "kits": 64
  }
 }
