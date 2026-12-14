@@ -39,7 +39,7 @@ import {LeaveCard} from './LeaveCard'
 import {GIVE_TO, canGive, give, type GiveTo} from '@/lib/life/hood/give'
 import {CardBtn, LgCard} from './card/Card'
 import {ShopModal, type ShopMode} from './ShopModal'
-import {addToBasket, commit, itemOf, removeFromBasket, storeOf, type ShirtItem} from '@/lib/life/hood/stores'
+import {addToBasket, commit, kindFlag, itemOf, removeFromBasket, storeOf, type ShirtItem} from '@/lib/life/hood/stores'
 import {inShop, shopUse, type ShopId, type ShopSpot} from '@/lib/life/hood/places/shop'
 import {venueUse, type VenueSpot} from '@/lib/life/hood/places/venue'
 import {fixtureUse} from '@/lib/life/hood/places/fixtures'
@@ -1823,7 +1823,11 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   const [wearK, setWearK] = useState<KitWear | null>(null)
   useEffect(() => { let on = true; if (wornY === null) { setWearK(null); return }
     void loadKitWear(club.things, wornY, {main: club.skin.p, second: club.skin.s}).then(k => { if (on) setWearK(k) }); return () => { on = false } }, [wornY, club.things, club.skin.p, club.skin.s])
-  const wearRefK = useRef<KitWear | null>(null); wearRefK.current = wearK
+  // U26 on his back: the print of the reproduction he wears (print.ts); an original is never printed. The key changes
+  // with the print so the shirt is repainted once when it does
+  const wornPrint = wornY !== null && wardState.flags[kindFlag(wornY)] === 'reproduction' ? readPrint(play.state.flags, wornY) : null
+  const wearPrinted = useMemo(() => !wearK || !wornPrint || (!wornPrint.name && wornPrint.number === null) ? wearK : {...wearK, print: wornPrint, key: `${wearK.key}|p:${wornPrint.name}|${wornPrint.number ?? ''}`}, [wearK, wornPrint?.name, wornPrint?.number]) // eslint-disable-line react-hooks/exhaustive-deps
+  const wearRefK = useRef<KitWear | null>(null); wearRefK.current = wearPrinted
   /* the cupboard: what the life kept, with when and how (cupboard.ts) */
   const keepSources = useMemo<KeepSource[]>(() => [...MISSIONS.flatMap(m => m.aftermath.flatMap(e => 'keep' in e ? [{keep: e.keep, mission: m.id, age: m.age}] : [])), ...STREET_KEEPS.map(k => ({keep: k.keep, mission: k.scene, age: k.from}))], [])
   const stubs = useMemo<Stub[]>(() => play.state.done.flatMap(id => { const n = nights[id], v8 = n ? view(n, 'result') : null, r = v8?.result; return n && v8 && r ? [{mission: id, date: v8.date, result: r, title: v8.title ?? '', watch: !!watchForNight(club.id, n), clipped: !!play.state.flags[clipFlag(id)], ...(wasOf(play.state.flags, id) ? {how: wasOf(play.state.flags, id)!} : {})}] : [] }), [play.state.done, play.state.flags, nights, club.id])

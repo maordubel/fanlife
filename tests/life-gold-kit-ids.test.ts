@@ -80,3 +80,16 @@ describe('LIFE · an empty name never blanks the hero’s', () => {
     expect(feelVars({name: 'Petros', born: null, country: null} as never, {state: {age: 6, flags: {}, done: []}} as never).name).toBe('Petros')
   })
 })
+
+import {paintBackPrint, printInk, SHIRT_W} from '@/lib/life/hood/shirtMap'
+describe('LIFE · the print on his back (U26 on the body)', () => {
+  const ctx = () => { const calls: {t: string; x: number; y: number; ink: unknown; font: string}[] = []; const g = {fillStyle: '' as unknown, font: '', textAlign: 'left' as CanvasTextAlign, textBaseline: 'top' as CanvasTextBaseline, save() {}, restore() {}, setTransform() {}, fillText(t: string, x: number, y: number) { calls.push({t, x, y, ink: g.fillStyle, font: g.font}) }}; return {g, calls} }
+  it('lays the name over the number on the back panel, on both sides of the wrap, in an ink that reads', () => {
+    const {g, calls} = ctx(); paintBackPrint(g, {name: 'PETROS', number: 7}, '#c8102e')
+    expect(calls.map(c => c.t)).toEqual(['PETROS', '7', 'PETROS', '7'])
+    expect(new Set(calls.map(c => c.x))).toEqual(new Set([0, SHIRT_W]))
+    expect(calls[0]!.y).toBeLessThan(calls[1]!.y); expect(calls[0]!.ink).toBe('#fafafa')
+    expect(printInk('#ffffff')).toBe('#141414')
+  })
+  it('a blank print paints nothing', () => { const {g, calls} = ctx(); paintBackPrint(g, {name: '', number: null}, '#000000'); expect(calls).toHaveLength(0) })
+})
