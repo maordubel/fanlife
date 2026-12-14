@@ -61,7 +61,7 @@ export function styleFor(placement:string):ArtStyle{
  return 'scene'
 }
 /** the print files' look: raised when the drawing changes, so Printful fetches new files instead of its cached ones */
-export const ART_V=2
+export const ART_V=3
 /** two colours to dress sleeves and trims with: the most saturated of the picture's tones, and the one furthest from it */
 export function pickColours(px:[number,number,number][]):{a:[number,number,number];b:[number,number,number]}{
  const sat=(c:[number,number,number])=>{const mx=Math.max(...c),mn=Math.min(...c);return mx?((mx-mn)/mx)*(0.25+mx/255):0}
