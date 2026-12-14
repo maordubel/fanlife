@@ -52,7 +52,7 @@ export const ADULT: Mission[] = ([
     converge: go('ground'),
     aftermath: [{keep: 'their-half-ticket'}, {flag: 'story:passed-it-on-again'}],
   },
-  /* 4 — the father's last away trip: today he follows you */
+  /* 4 — Dad in the passenger seat: today he follows you (not the last away day: that is the life's end, LAST, abroad) */
   {
     ...adult, id: 'dads-last-away', age: 36, giver: 'dad', place: 'corner', day: 'matchday', template: 'away-day',
     approaches: [
@@ -181,6 +181,8 @@ export const ADULT: Mission[] = ([
   /* 13 · 5.4 — the way home: the route learned at eight, walked back; at the door, a child with a crooked knot (the gesture, gesture.ts) */
   {
     ...adult, id: 'the-way-home', age: 60, giver: 'mate', place: 'ground', day: 'any',
+    // the epilogue of the trip abroad with Dad (owner, 14.12.2026): never before the last away day is lived
+    needs: {has: ['story:last-away-with-dad']},
     approaches: [
       a('the-old-route', [go('ground'), go('pitch')], [{bond: 'mate', n: 1}]),
       a('slowly', [go('ground'), talk('mate', 'story.s.the-way-home.mate'), go('pitch')], [{bond: 'mate', n: 2}]),

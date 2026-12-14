@@ -78,7 +78,7 @@ import {TOLD_R, TV_DWELL, TV_R, eveningSeconds, fixtureOf, goalDue, goalFlag, is
 import {endsInside} from '@/lib/life/hood/story/job'
 import {afterLines, remembered} from '@/lib/life/hood/story/remember'
 import {heistLines, heistOf, wasOf} from '@/lib/life/hood/story/heist'
-import {endCard, LAST_SHOT} from '@/lib/life/hood/story/ending'
+import {endCard, LAST, LAST_SHOT} from '@/lib/life/hood/story/ending'
 import {EndCard} from './EndCard'
 import {TableCard} from './TableCard'
 import {tableOpenFor, tableView} from '@/lib/life/hood/story/heist'
@@ -201,6 +201,8 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   const [unsaved, setUnsaved] = useState(false)
   /** U34: the save failed (once per run of failures, unless he chose to play on offline); U30: the last session was cut off */
   const [saveFail, setSaveFail] = useState(false), failSeen = useRef(false), offline = useRef(false)
+  /** two lives for one account (audit 14.12, P0-04): the other device's copy has lived further; he chooses, nothing is overwritten quietly */
+  const [cloudFork, setCloudFork] = useState<{save: HoodSave; rev: number} | null>(null)
   const [recover, setRecover] = useState(false)
   /** U28 → U08: the thing he is giving away, and to whom */
   const [giving, setGiving] = useState<{thing: string; to: GiveTo | null} | null>(null)
@@ -391,7 +393,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       if (!s) return
       void syncLife(club.id, cloudRev.current, s, parseSave, 'life').then(r => {
         if (!r) return
-        if (r.changed) { cloudHold.current = true; return }
+        if (r.changed) { cloudHold.current = true; setCloudFork({save: r.save, rev: r.rev}); return }
         cloudRev.current = r.rev
         const cur = readSave(storeRef.current, club.id)
         if (cur && (cur.at ?? 0) === (s.at ?? 0)) writeSave(storeRef.current, club.id, {...cur, rev: r.rev})
@@ -427,7 +429,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
         const before = shellRef.current.screen === 'boot' || shellRef.current.screen === 'title'
         if (pick.use === 'remote' && r.body) {
           if (before) { writeSave(storeRef.current, club.id, {...r.body, rev: r.rev}); cloudRev.current = r.rev; setSavedName(r.body.name); shellRef.current = {...shellRef.current, hasSave: true}; setShell(shellRef.current) }
-          else cloudHold.current = true
+          else { cloudHold.current = true; setCloudFork({save: r.body, rev: r.rev}) }
         } else { cloudRev.current = r.rev; if (local && pick.why !== 'same') pushCloud(1500) }
       } catch { /* the browser's save is the life */ }
     })()
@@ -1006,10 +1008,12 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   const finishIntro = useCallback(() => {
     // the QA stand may start at a later chapter (the director walked on without the street); a life always starts on its title card
     const p = newPlay(lifeAt(club.id, chapterAt))
-    freshRun(p); go({t: 'introDone'}); persist()
+    freshRun(p); go({t: 'introDone'})
     // a new life wakes in his own room (opening.ts); the QA stand's later chapter starts in the street as before
     { const hp = level.hood?.home, r = runRef.current; wokeRef.current = !!hp && !!r && !chapterAt
       if (hp && r && wokeRef.current) { const wk = wakeSpot(hp); r.sim.x = wk.x; r.sim.z = wk.z; r.sim.heading = wk.heading } }
+    // saved only once he stands where he wakes (audit 14.12: a reload after the opening put him back in the street)
+    persist()
     // the cold open: Dad's offer is in his ear the moment the chapter card closes
     feelRef.current = feelStart({club, born: club.born ?? null, name: shellRef.current.name, run: runRef.current!, sl, play: p}).feel
     // the QA stand's later chapter keeps its chapter card; a new life gets WHO YOU ARE (entry.ts): his name, the place, the people, the club
@@ -1980,7 +1984,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
         setPlay({...playRef.current, state: {...st, flags: {...st.flags, [ENDING]: id}}}); cue('pickup'); window.setTimeout(persist, 0)
         // the last life's door answered: the last shot (the cupboard, a second hand), then the end card, and only then the share
         // (the closing card gives the street back first: a film is played from the street, never over a card)
-        if (st.done.includes('the-way-home')) { nextBeat(); window.setTimeout(() => playFilm('last-shot', () => { const s2 = playRef.current.state; setPlay({...playRef.current, state: {...s2, flags: {...s2.flags, [LAST_SHOT]: true}}}); window.setTimeout(persist, 0); setEndOpen(true) }), 60) } }} />}
+        if (st.done.includes(LAST)) { nextBeat(); window.setTimeout(() => playFilm('last-shot', () => { const s2 = playRef.current.state; setPlay({...playRef.current, state: {...s2, flags: {...s2.flags, [LAST_SHOT]: true}}}); window.setTimeout(persist, 0); setEndOpen(true) }), 60) } }} />}
       {tableOn && screen === 'playing' && !play.plan && (v => v ? <TableCard w={w} view={v} onClose={() => setTableOn(false)} onPick={effect => {
         // a way picked at the table opens that prep in the street, as any accepted mission does
         const run = runRef.current!, out = applyEffect(run, sl, playRef.current, effect)
@@ -2026,6 +2030,9 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
         actions={<><CardBtn quiet onClick={() => setSaveFail(false)} life="hood-savefail-stay">{w('hood.savefail.stay')}</CardBtn><CardBtn quiet onClick={() => { offline.current = true; setSaveFail(false) }} life="hood-savefail-offline">{w('hood.savefail.offline')}</CardBtn><CardBtn primary onClick={() => { failSeen.current = false; if (persist(true)) setSaveFail(false) }} life="hood-savefail-retry">{w('hood.savefail.retry')}</CardBtn></>}><p>{w('hood.savefail.sub')}</p></LgCard>}
       {recover && screen === 'title' && <LgCard kind="dialog" className="z-[60]" label={w('hood.recover.title')} kicker={w('hood.brand')} title={w('hood.recover.title')} onClose={() => setRecover(false)} closeLabel={w('hood.recover.resume')} life="hood-recover"
         actions={<><CardBtn quiet onClick={() => { setRecover(false); if (restorePrev(storeRef.current, club.id)) doContinue() }} life="hood-recover-prev">{w('hood.recover.prev')}</CardBtn><CardBtn primary onClick={() => { setRecover(false); doContinue() }} life="hood-recover-resume">{w('hood.recover.resume')}</CardBtn></>}><p>{w('hood.recover.sub')}</p></LgCard>}
+      {cloudFork && <LgCard kind="dialog" className="z-[60]" label={w('hood.fork.title')} kicker={w('hood.brand')} title={w('hood.fork.title')} onClose={() => setCloudFork(null)} closeLabel={w('hood.fork.later')} life="hood-cloud-fork"
+        actions={<><CardBtn quiet onClick={() => { const f = cloudFork; setCloudFork(null); cloudRev.current = f.rev; cloudHold.current = false; persist(true) }} life="hood-fork-here">{w('hood.fork.here')}</CardBtn><CardBtn primary onClick={() => { const f = cloudFork; setCloudFork(null); if (writeSave(storeRef.current, club.id, {...f.save, rev: f.rev})) window.location.reload() }} life="hood-fork-there">{w('hood.fork.there')}</CardBtn></>}>
+        <p>{w('hood.fork.sub', {here: String(play.state.age), there: String(cloudFork.save.story?.state.age ?? '?')})}</p></LgCard>}
       {leave && <LeaveCard w={w} leave={leave} onStay={() => setLeave(null)} />}
       <Indicators w={w} items={inds} stamp={stamp} name={who => namesRef.current[who as PersonId] ?? ((CAST_WHO as readonly string[]).includes(who) ? castName(club.id, who as CastWho, packNamesOf(club), hoodWord) : null) ?? hoodWord(`hood.who.${who}`)} />
       {playAct && screen === 'playing' && !world && <ActCard w={w} act={playAct} seed={(club.id.length * 7919 + play.state.week * 31 + play.state.age) >>> 0} mode={play.plan?.endsWith('/shoot') ? 'shoot' : 'pass'} v={actVariant(play.plan?.split('/')[0], playAct)} level={actLevel(play.state.flags)} reduced={reducedEff} onDone={actDone} />}

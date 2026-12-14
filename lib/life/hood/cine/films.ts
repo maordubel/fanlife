@@ -6,7 +6,8 @@
  * celebrations." Each film follows its scene's beats (the screenplay stays with the owner; the digest of each film's
  * beats is in the comment above it): who is there, what he wears, where he stands, what he sees.
  *
- *  · `open`        OPEN.01 · Shoulders — the hook of every life (before F01): the vendor's scarf, two radios, the stranger's
+ *  · `open`        OPEN.01 · Shoulders — the documentary prologue of every life (owner, 14.12.2026): the very first time, at
+ *                  five, on Dad's shoulders, nothing to play; the game begins when Dad takes him to the first match (F01): the vendor's scarf, two radios, the stranger's
  *                  welcome, the step brushed clean, grass at the child's eye level, the embrace at the goal, lowered at home.
  *  · `first-match` first-noise (6): Dad walks him to the ground; the film takes over at the gate: the turnstile, the climb,
  *                  the breath at the mouth on Dad's shoulders, minutes of match, the goal, the end going up, the lift and
@@ -17,7 +18,7 @@
  *  · `dream-dies`  stand-through-it (17): "we stay to the end": the goal against in front of their end, the silence, the
  *                  end emptying round the two of them.
  *  · `derby`       their-banner (23): the display, the flares where the club's terraces allow them, the goal, the friend.
- *  · `last-away`   dads-last-away (Dad past sixty) after LAST.01–04: at his pace, the pitch hidden by coats until the
+ *  · `last-away`   the life's last chapter (`last-away`, LAST.03–04): he takes Dad to a match abroad: at his pace, the pitch hidden by coats until the
  *                  threshold, "Can you see?", the breath before the first chant, shoulder against shoulder, room made for
  *                  a younger fan. A future night: no score, no ground's name, no competition.
  */
@@ -34,10 +35,10 @@ export const DAD_GAP = 26
 export const RIDE_UNDER = 9
 export const CINE_IDS: readonly CineId[] = ['open', 'first-match', 'first-away', 'cup-final', 'dream-dies', 'derby', 'last-away']
 /** the chapter each film follows; the hook plays at the start of a life (it shows the night of the first match) */
-export const CINE_AFTER: Readonly<Record<CineId, string | null>> = {open: null, 'first-match': 'first-noise', 'first-away': 'first-away', 'cup-final': 'too-dear', 'dream-dies': 'stand-through-it', derby: 'their-banner', 'last-away': 'dads-last-away'}
+export const CINE_AFTER: Readonly<Record<CineId, string | null>> = {open: null, 'first-match': 'first-noise', 'first-away': 'first-away', 'cup-final': 'too-dear', 'dream-dies': 'stand-through-it', derby: 'their-banner', 'last-away': 'last-away'}
 /** the chapter whose archive night a film shows */
-export const CINE_NIGHT: Readonly<Record<CineId, string | null>> = {open: 'first-noise', 'first-match': 'first-noise', 'first-away': 'first-away', 'cup-final': 'too-dear', 'dream-dies': 'stand-through-it', derby: 'their-banner', 'last-away': null}
-export const CINE_AGE: Readonly<Record<CineId, number>> = {open: 6, 'first-match': 6, 'first-away': 14, 'cup-final': 15, 'dream-dies': 17, derby: 23, 'last-away': 36}
+export const CINE_NIGHT: Readonly<Record<CineId, string | null>> = {open: null, 'first-match': 'first-noise', 'first-away': 'first-away', 'cup-final': 'too-dear', 'dream-dies': 'stand-through-it', derby: 'their-banner', 'last-away': null}
+export const CINE_AGE: Readonly<Record<CineId, number>> = {open: 5, 'first-match': 6, 'first-away': 14, 'cup-final': 15, 'dream-dies': 17, derby: 23, 'last-away': 60}
 const WANT: Readonly<Record<CineId, Want>> = {open: 'ours', 'first-match': 'ours', 'first-away': 'ours', 'cup-final': 'ours', 'dream-dies': 'against', derby: 'ours', 'last-away': 'none'}
 const GROUND: Readonly<Record<CineId, GroundKind>> = {open: 'home', 'first-match': 'home', 'first-away': 'away', 'cup-final': 'final', 'dream-dies': 'home', derby: 'home', 'last-away': 'away'}
 /** whose terraces burn flares, from when (the ultras' ends of the Mediterranean and the Balkans); nowhere else, never before */
@@ -334,7 +335,8 @@ export function cineFilm(id: CineId, ctx: CineCtx): CineFilm {
   const shots = id === 'open' ? open(c) : id === 'first-match' ? firstMatch(c) : id === 'first-away' ? firstAway(c) : id === 'cup-final' ? cupFinal(c) : id === 'dream-dies' ? dreamDies(c) : id === 'derby' ? derby(c) : lastAway()
   const si = shots.findIndex(x => x.beat === 'scarf'), scarfT = si < 0 ? null : shots.slice(0, si).reduce((a, x) => a + x.dur, 0) + shots[si]!.dur * SCARF_ON
   const cast = castOf(id, ctx).map(r => (r.id === 'hero' && scarfT !== null ? {...r, scarfAt: scarfT} : r))
-  return {id, after: CINE_AFTER[id], want: WANT[id], climax: c, ground: GROUND[id], age: CINE_AGE[id], cast, shots, card: n.card, flares: flaresAllowed(ctx.club, ctx.year ?? n.year)}
+  // the prologue is a documentary of the very first time (owner, 14.12.2026); a goal on a night the archive cannot date is told as he remembers it, never as a record (audit P0-03)
+  return {id, after: CINE_AFTER[id], want: WANT[id], climax: c, ground: GROUND[id], age: CINE_AGE[id], cast, shots, card: n.card, flares: flaresAllowed(ctx.club, ctx.year ?? n.year), style: id === 'open' ? 'docu' : 'film', remembered: !n.card && WANT[id] !== 'none'}
 }
 export const cineLength = (f: CineFilm): number => f.shots.reduce((s, x) => s + x.dur, 0)
 /** every words key a film can put on the glass */

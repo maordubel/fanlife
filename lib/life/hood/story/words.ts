@@ -50,7 +50,7 @@ const EN = {
   'story.complication': 'Then this happens', 'story.aftermath': 'Afterwards', 'story.kept': 'Into the Box: {thing}', 'story.end-day': 'Call it a day',
   // objectives
   'story.o.talk.dad': 'Talk to Dad', 'story.o.talk.mate': 'Find {mate}', 'story.o.talk.kiosk': 'Ask at {kiosk}’s kiosk', 'story.o.talk.neighbour': 'Knock for {neighbour}',
-  'story.o.reach.home': 'Back to the front door', 'story.o.reach.kiosk': 'To the kiosk corner', 'story.o.reach.corner': 'To the corner', 'story.o.reach.school': 'To the school gate', 'story.o.reach.pitch': 'To the pitch', 'story.o.reach.ground': 'To the ground', 'story.o.reach.barrier': 'In through the tunnel, to the barrier',
+  'story.o.reach.home': 'Back to the front door', 'story.o.reach.kiosk': 'To the kiosk corner', 'story.o.reach.corner': 'To the corner', 'story.o.reach.school': 'To the school gate', 'story.o.reach.pitch': 'To the pitch', 'story.o.reach.ground': 'To the ground', 'story.o.reach.station': 'To the travel hub', 'story.o.reach.barrier': 'In through the tunnel, to the barrier',
   'story.o.collect.battery': 'Pick up the batteries', 'story.o.collect.bag': 'Carry the bags', 'story.o.collect.cloth': 'Fetch the cloth', 'story.o.collect.bottle': 'Collect the empties', 'story.o.collect.ticket': 'Take the tickets', 'story.o.collect.scarf': 'Fetch your scarf',
   'story.o.collect.sticker': 'Get the stickers', 'story.o.collect.tape': 'Get the tape', 'story.o.collect.sandwich': 'Pick up something to eat', 'story.o.collect.paint': 'Get the paint', 'story.o.collect.coin': 'Find a coin', 'story.o.collect.paper': 'Take the papers',
   // what is kept
@@ -92,7 +92,7 @@ const EN = {
   'story.m.the-way-in.a.with-dad': 'Walk the main street with Dad', 'story.m.the-way-in.a.short-cut': 'Take {mate}’s short cut past the pitch', 'story.m.the-way-in.a.old-hand': 'Go early with {neighbour}, who has always gone',
   'story.m.the-way-in.c': 'At the gate the queue closes round you and somebody’s elbow takes half your ticket with it.',
   'story.m.the-way-in.c.wait': 'Hold on and wait your turn', 'story.m.the-way-in.c.squeeze': 'Squeeze through the gap',
-  'story.m.the-way-in.aftermath': 'You come up the steps and the green is brighter than anything on your street. Half a ticket goes in your pocket.',
+  'story.m.the-way-in.aftermath': 'You come up the steps on your own feet, by a way you found. The green is brighter than you remembered. Half a ticket goes in your pocket.',
   'story.s.the-way-in.dad': '“Stay close. If we lose each other: the gate, under the clock.”', 'story.s.the-way-in.mate': '“Round the back of the pitch. Nobody queues that way.”', 'story.s.the-way-in.neighbour': '“We go early. You learn the song before the ground is full, that’s how it’s done.”',
   /* 4a · monday-colours */
   'story.m.monday-colours.title': 'Monday Colours',

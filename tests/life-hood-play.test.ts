@@ -217,3 +217,18 @@ describe('the one who walks with him (companion.ts)', () => {
     expect(glassEsc(glassStart({skill: 'hold', at: 'pitch'}))).toBeNull()
   })
 })
+
+describe('a pace never stalls at the place (audit 14.12, P0-02)', async () => {
+  const {glassStart, glassStep, GLASS} = await import('@/lib/life/hood/playGlass')
+  it('he is at the gate and Dad is lost behind a wall: he waits, Dad catches him up there, and it counts as a partial', () => {
+    const places = [{id: 'ground', x: 0, z: -80, r: 26}]
+    let g = glassStart({skill: 'pace', at: 'ground'}, {from: {x: 0, z: -40}})
+    g = glassStep(g, 0.1, {x: 0, z: -78, sprinting: false, places}).g
+    // Dad is stuck forty metres back and has stopped (the pace's 'lost')
+    g = {...g, p: {...(g as {p: object}).p, away: true, gap: 40}, c: {...(g as {c: object}).c, x: 0, z: -38}} as typeof g
+    let steps = 0
+    for (; steps < 400 && !g.result; steps++) g = glassStep(g, 0.1, {x: 0, z: -78, sprinting: false, places}).g
+    expect(g.result).toBe('part')
+    expect(steps * 0.1).toBeLessThanOrEqual(GLASS.catchUp + 0.5)
+  })
+})

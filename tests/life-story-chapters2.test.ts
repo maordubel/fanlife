@@ -21,7 +21,8 @@ import {extraIds} from '@/lib/life/hood/acts/registry'
 import {SPOT, WALL, CROWD, type Spot} from '@/lib/life/hood/acts/chapters2'
 import type {StoryState} from '@/lib/life/hood/story/types'
 
-const PERSONS = ['dad', 'mate', 'kiosk', 'neighbour'], PLACES = ['home', 'kiosk', 'corner', 'school', 'pitch', 'ground']
+// (the travel hub of the atlas: the last away day abroad with Dad leaves from it, owner 14.12.2026)
+const PERSONS = ['dad', 'mate', 'kiosk', 'neighbour'], PLACES = ['home', 'kiosk', 'corner', 'school', 'pitch', 'ground', 'station']
 const NAMES = /Olympiacos|Petah|AEK|Panathinaikos|Atalanta|Celtic|Pauli|Partizan|Fenerbah|Raja|Zrinjski|Hapoel|Pogi|Kobi|Rachel|Rafi|Ofir|Batya/i
 const NEW_ACTS = ['spot-the-shirt', 'shirt-rescue', 'banner-crew', 'penalty-wall', 'find-my-people'] as const
 

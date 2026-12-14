@@ -86,7 +86,8 @@ export function nextMissions(state: StoryState): Offer[] {
   // (order.ts) the next main chapter waits while a shared chapter of a younger age is in front of him; a small chapter of a stage behind him has closed
   const open = (m: Mission) => m.kind === 'side' && !state.done.includes(m.id) && m.age <= state.age && holds(state, m.needs) && !expired(state, m)
   const held = heldBy(state, ahead(state)[0] ?? null, id => { const m = BY_ID.get(id); return !!m && open(m) })
-  const main = waits(state) === 0 && !held ? ahead(state).map(m => offer(state, m, 'main')) : []
+  // (a main chapter that needs something waits for it: the way home is walked only after the trip abroad with Dad)
+  const main = waits(state) === 0 && !held ? ahead(state).filter(m => holds(state, m.needs)).map(m => offer(state, m, 'main')) : []
   const open0 = MISSIONS.filter(open), core = open0.some(m => isCore(m.id))
   // one chapter at a time: the club's own chapter waits while a shared one is in front of him
   const sides = open0.filter(m => !(core && isLocal(m.id))).map(m => offer(state, m, 'side'))
