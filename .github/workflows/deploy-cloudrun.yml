@@ -110,7 +110,9 @@ jobs:
         run: |
           EXTRA=()
           ENVS="$(cat "$RUNNER_TEMP/envs")"
-          [ -n "$ENVS" ] && EXTRA=(--update-env-vars "$ENVS")
+          # the commit this revision serves (GET /api/version answers it: one SHA for build, CI and the live site)
+          if [ -n "$ENVS" ]; then ENVS="${ENVS}##APP_SHA=${GITHUB_SHA::12}"; else ENVS="APP_SHA=${GITHUB_SHA::12}"; fi
+          EXTRA=(--update-env-vars "$ENVS")
           gcloud run deploy "${{ steps.cfg.outputs.service }}" \
             --project "${{ steps.cfg.outputs.project }}" --region "${{ steps.cfg.outputs.region }}" \
             --image "${{ steps.img.outputs.image }}" --port 8080 --memory 2Gi --cpu 1 \
@@ -118,3 +120,12 @@ jobs:
             --no-invoker-iam-check "${EXTRA[@]}" --quiet
           URL=$(gcloud run services describe "${{ steps.cfg.outputs.service }}" --project "${{ steps.cfg.outputs.project }}" --region "${{ steps.cfg.outputs.region }}" --format 'value(status.url)')
           echo "::notice title=Cloud Run::$URL"
+      - name: Live SHA check
+        if: steps.cfg.outputs.ready == 'true'
+        run: |
+          URL=$(gcloud run services describe "${{ steps.cfg.outputs.service }}" --project "${{ steps.cfg.outputs.project }}" --region "${{ steps.cfg.outputs.region }}" --format 'value(status.url)')
+          WANT="${GITHUB_SHA::12}"
+          for u in "$URL/api/version" "https://fanlife.dubelteam.com/api/version"; do
+            GOT=$(curl -fsS -H 'Cache-Control: no-cache' "$u?t=$(date +%s)" | jq -r .sha 2>/dev/null || true)
+            if [ "$GOT" = "$WANT" ]; then echo "::notice title=Live SHA::$u serves $GOT"; else echo "::warning title=Live SHA::$u serves '${GOT:-nothing}', expected $WANT"; fi
+          done
