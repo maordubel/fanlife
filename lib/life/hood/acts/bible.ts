@@ -36,11 +36,30 @@ const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v))
 const dist = (a: Pt, b: Pt) => Math.hypot(a.x - b.x, a.y - b.y)
 const dot = (g: CanvasRenderingContext2D, x: number, y: number, r: number, c: string) => { g.fillStyle = c; g.beginPath(); g.arc(x, y, Math.max(0.5, r), 0, Math.PI * 2); g.fill() }
 const ring = (g: CanvasRenderingContext2D, x: number, y: number, r: number, c: string, w = 3) => { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.arc(x, y, Math.max(0.5, r), 0, Math.PI * 2); g.stroke() }
+/** the bible's acts are played in portrait, filling a phone like the close-up scenes */
+const PORTRAIT = {w: 720, h: 900} as const
 const words = (id: string, phase: string) => ({goal: `story.act.${id}.goal.${phase}`, hint: `story.act.${id}.hint.${phase}`})
 /** a swipe: where the finger went down, and when (s.t) */
 type Press = {p: Pt; at: number} | null
 const swipeOf = (pr: Press, p: Pt) => (pr ? {dx: p.x - pr.p.x, dy: p.y - pr.p.y, len: dist(p, pr.p)} : null)
 const bar = (g: CanvasRenderingContext2D, W: number, H: number, k: number, ink: Ink) => { g.fillStyle = ink.line; g.fillRect(W * 0.06, H * 0.965, W * 0.88, H * 0.012); g.fillStyle = ink.accent; g.fillRect(W * 0.06, H * 0.965, W * 0.88 * clamp(k), H * 0.012) }
+
+
+/** where each act is played, painted from the card's own tokens: a café or kitchen table, a dust pitch, a night bay, a
+ * stockroom, a touchline, a night road, a bedroom, a stage. Light falls from above, the edges fall into the dark. */
+type Ground = 'table' | 'pitch' | 'bay' | 'stock' | 'line' | 'road' | 'room' | 'stage'
+function backdrop(g: CanvasRenderingContext2D, W: number, H: number, k: Ground, ink: Ink) {
+  g.fillStyle = ink.bg; g.fillRect(0, 0, W, H)
+  const glow = g.createRadialGradient(W * 0.5, H * 0.35, W * 0.05, W * 0.5, H * 0.45, W * 0.95)
+  glow.addColorStop(0, ink.b3); glow.addColorStop(1, ink.bg)
+  g.fillStyle = glow; g.fillRect(0, 0, W, H)
+  g.save(); g.globalAlpha = 0.35; g.strokeStyle = ink.line; g.lineWidth = 2
+  if (k === 'table' || k === 'stock' || k === 'room') for (let y = 0; y < H; y += H * 0.045) { g.beginPath(); g.moveTo(0, y); g.bezierCurveTo(W * 0.3, y + 6, W * 0.7, y - 6, W, y + 3); g.stroke() }
+  if (k === 'pitch') { g.globalAlpha = 0.18; for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? ink.b2 : ink.b3; g.fillRect(0, (H * i) / 8, W, H / 8) } }
+  if (k === 'bay' || k === 'road') { g.globalAlpha = 0.5; g.beginPath(); g.moveTo(0, H * 0.7); g.lineTo(W, H * 0.7); g.stroke(); g.setLineDash([24, 18]); g.beginPath(); g.moveTo(W * 0.5, H * 0.72); g.lineTo(W * 0.5, H); g.stroke(); g.setLineDash([]) }
+  if (k === 'stage' || k === 'line') { const sp = g.createRadialGradient(W * 0.5, 0, 10, W * 0.5, H * 0.4, W * 0.7); sp.addColorStop(0, ink.cream); sp.addColorStop(1, ink.bg); g.globalAlpha = 0.18; g.fillStyle = sp; g.fillRect(0, 0, W, H) }
+  g.restore()
+}
 
 /* ─────────── CHALK GOAL / CUP TABLE · the goal rebuilt on a table, from memory ─────────── */
 export type PieceKind = 'scorer' | 'defender' | 'keeper' | 'ball'
@@ -78,7 +97,7 @@ function placeAt(s: Rebuild, i: number, p: Pt): ActCue[] {
 }
 function rebuildDef(id: 'chalk-goal' | 'cup-table') {
   registerAct<Rebuild>({
-    id, start: o => rebuild(id, o.seed, o.level ?? 0),
+    id, px: PORTRAIT, start: o => rebuild(id, o.seed, o.level ?? 0),
     step: (s, dt) => {
       if (s.done) return []
       s.t += dt; s.pt += dt
@@ -137,7 +156,7 @@ function rebuildDef(id: 'chalk-goal' | 'cup-table') {
     meter: s => (s.phase === 'toast' ? 1 - Math.min(1, Math.abs(s.glass) / 0.42) : s.pieces.filter(q => q.set).length / s.pieces.length),
     draw: (g, W, H, s, ink, _now, fx) => {
       // the table, a chalk goal along the top, the line the argument is about
-      g.fillStyle = ink.b2; g.fillRect(W * 0.04, H * 0.1, W * 0.92, H * 0.74)
+      backdrop(g, W, H, 'table', ink); g.save(); g.globalAlpha = 0.85; g.fillStyle = ink.b2; g.fillRect(W * 0.04, H * 0.1, W * 0.92, H * 0.74); g.restore()
       g.strokeStyle = ink.cream; g.lineWidth = 4; g.strokeRect(W * 0.3, H * 0.12, W * 0.4, H * 0.1)
       g.setLineDash([10, 10]); g.strokeStyle = ink.dim; g.lineWidth = 2; g.beginPath(); g.moveTo(W * 0.06, H * 0.5); g.lineTo(W * 0.94, H * 0.5); g.stroke(); g.setLineDash([])
       const col: Record<PieceKind, string> = {scorer: ink.accent, defender: ink.cream, keeper: ink.dim, ball: ink.cream}
@@ -201,7 +220,7 @@ function trialsSign(s: Trials, d: number): ActCue[] {
   return []
 }
 registerAct<Trials>({
-  id: 'dust-trials',
+  id: 'dust-trials', px: PORTRAIT,
   start: o => {
     const r = seeded(o.seed), lv = o.level ?? 0
     const sides = Array.from({length: TRIALS.cones}, (_, k) => ((k + (r() < 0.5 ? 0 : 1)) % 2 === 0 ? 'L' : 'R') as 'L' | 'R')
@@ -247,7 +266,7 @@ registerAct<Trials>({
   words: s => words('dust-trials', s.phase),
   meter: s => (s.phase === 'cones' ? s.cone / TRIALS.cones : s.phase === 'tackle' ? s.pt / TRIALS.tackleS : s.phase === 'fifty' ? fiftyY(s.pt) : s.ink / TRIALS.signLen),
   draw: (g, W, H, s, ink) => {
-    g.fillStyle = ink.b2; g.fillRect(0, H * 0.08, W, H * 0.84)
+    backdrop(g, W, H, 'pitch', ink)
     if (s.phase === 'cones') {
       // the cones come down the pitch toward the runner; the next one glows in its window
       for (let k = s.cone; k < TRIALS.cones; k++) {
@@ -297,7 +316,7 @@ function runMove(s: Run, to: Pt, dt: number) { const d = dist(to, s.hero), k = M
 function runDef(id: Run['act']) {
   const walk = id === 'concourse-walk'
   registerAct<Run>({
-    id, start: o => runStart(id, o.seed, o.level ?? 0),
+    id, px: PORTRAIT, start: o => runStart(id, o.seed, o.level ?? 0),
     step: (s, dt) => {
       if (s.done) return []
       s.t += dt; s.pt += dt
@@ -364,7 +383,7 @@ function runDef(id: Run['act']) {
     words: s => words(id, s.phase),
     meter: s => (s.phase === 'flow' ? clamp((0.9 - s.hero.y) / (0.9 - RUN.door.y)) : s.phase === 'rival' ? 1 - s.pt / RUN.rivalS : s.fans.filter(f => f.seat !== null).length / 3),
     draw: (g, W, H, s, ink, _now, fx) => {
-      g.fillStyle = ink.b2; g.fillRect(0, H * 0.06, W, H * 0.88)
+      backdrop(g, W, H, walk ? 'road' : 'bay', ink)
       if (s.phase === 'flow') {
         // the bus (or the terrace steps) at the top, the clock in its doors closing
         const k = clamp(1 - s.pt / (walk ? RUN.walkS : RUN.busS))
@@ -420,7 +439,7 @@ function billTo(s: Crates, b: number, pile: Pile): ActCue[] {
 }
 const pileOf = (s: Crates): Pile => PILES.reduce((best, p) => (s.bills.filter(x => x === p).length > s.bills.filter(x => x === best).length ? p : best), 'debt' as Pile)
 registerAct<Crates>({
-  id: 'crate-shift',
+  id: 'crate-shift', px: PORTRAIT,
   start: o => { const r = seeded(o.seed); return {extra: true, act: 'crate-shift', t: 0, done: false, lv: o.level ?? 0, phase: 'stack', pt: 0, kinds: Array.from({length: CRATES.n}, () => (r() < 0.5 ? 'glass' : 'cans')), at: 0, stacked: 0, wrong: 0, dropped: 0, late: 0, bills: Array.from({length: CRATES.bills}, () => null), held: null, billP: null, press: null} },
   step: (s, dt) => {
     if (s.done) return []
@@ -463,7 +482,7 @@ registerAct<Crates>({
   words: s => words('crate-shift', s.phase),
   meter: s => (s.phase === 'stack' ? s.at / s.kinds.length : s.bills.filter(x => x !== null).length / s.bills.length),
   draw: (g, W, H, s, ink, _now, fx) => {
-    g.fillStyle = ink.b2; g.fillRect(0, H * 0.06, W, H * 0.88)
+    backdrop(g, W, H, 'stock', ink)
     if (s.phase === 'stack') {
       g.fillStyle = ink.line; g.fillRect(W * 0.04, H * 0.62, W * 0.28, H * 0.2); g.fillRect(W * 0.68, H * 0.62, W * 0.28, H * 0.2)
       g.fillStyle = ink.cream; g.font = `${Math.round(W * 0.04)}px sans-serif`; g.textAlign = 'center'
@@ -496,7 +515,7 @@ function micCall(s: Mic): ActCue[] {
   return s.called ? ['crowd-roar'] : ['gauge-down']
 }
 registerAct<Mic>({
-  id: 'touchline-mic',
+  id: 'touchline-mic', px: PORTRAIT,
   start: o => {
     const r = seeded(o.seed), amit = 2 + Math.floor(r() * 21), amitAt = 3 + Math.floor(r() * 5)
     // the board shows other numbers in turn; his comes up once
@@ -548,7 +567,7 @@ registerAct<Mic>({
   words: s => words('touchline-mic', s.phase),
   meter: s => (s.phase === 'hold' ? clamp(s.steady / (MIC.holdS * 0.6)) : 1 - (s.t - MIC.holdS) / (MIC.live - MIC.holdS)),
   draw: (g, W, H, s, ink) => {
-    g.fillStyle = ink.b2; g.fillRect(0, H * 0.06, W, H * 0.88)
+    backdrop(g, W, H, 'line', ink)
     if (s.phase === 'hold') {
       ring(g, W * MIC.cue.x, H * MIC.cue.y, W * MIC.cueR, ink.cream, 3)
       dot(g, W * s.mic.x, H * s.mic.y, W * 0.04, dist(s.mic, MIC.cue) <= MIC.cueR ? ink.accent : ink.dim)
@@ -580,7 +599,7 @@ function paceStep(s: Pace, assisted: boolean): ActCue[] {
   s.late++; bark(s, 'behind'); s.gap = clamp(s.gap - PACE.gapStep, -0.3, 0.3); return ['bounce']
 }
 registerAct<Pace>({
-  id: 'dads-pace',
+  id: 'dads-pace', px: PORTRAIT,
   start: o => ({extra: true, act: 'dads-pace', t: 0, done: false, lv: o.level ?? 0, phase: 'walk', pt: 0, period: PACE.period + (seeded(o.seed)() - 0.5) * 0.2, good: 0, early: 0, late: 0, gap: 0, leaned: 0, out: false, called: false, press: null}),
   step: (s, dt) => {
     if (s.done) return []
@@ -616,7 +635,7 @@ registerAct<Pace>({
   words: s => words('dads-pace', s.phase === 'walk' ? (s.gap > 0.12 ? 'ahead' : s.gap < -0.12 ? 'behind' : 'walk') : s.out ? 'dial' : 'call'),
   meter: s => { const steps = s.good + s.early + s.late; return s.phase === 'walk' ? (steps ? s.good / steps : 0) : s.out ? 0.6 : 0.2 },
   draw: (g, W, H, s, ink) => {
-    g.fillStyle = ink.b2; g.fillRect(0, H * 0.06, W, H * 0.88)
+    backdrop(g, W, H, 'road', ink)
     if (s.phase === 'walk') {
       // two walkers on a night road; his foot lands with a ring; the gap between them is the pace you kept
       const land = 1 - clamp(Math.abs(s.pt - footfall(s)) / 0.3)
@@ -646,7 +665,7 @@ function roll(s: Cuffs, k: 0 | 1, len: number): ActCue[] {
   return ['page']
 }
 registerAct<Cuffs>({
-  id: 'cuff-roll',
+  id: 'cuff-roll', px: PORTRAIT,
   start: o => ({extra: true, act: 'cuff-roll', t: 0, done: false, lv: o.level ?? 0, rolls: [0, 0], lens: [], creases: 0, uneven: 0, press: null, side: null}),
   step: (s, dt) => { s.t += dt; if (s.t >= CUFFS.limitS && !s.done) s.done = true; return [] },
   input: (s, i) => {
@@ -664,7 +683,7 @@ registerAct<Cuffs>({
   words: s => words('cuff-roll', s.creases + s.uneven > 0 && s.lens.length && !s.done ? 'even' : 'roll'),
   meter: s => (s.rolls[0] + s.rolls[1]) / (CUFFS.per * 2),
   draw: (g, W, H, s, ink, _now, fx) => {
-    g.fillStyle = ink.b2; g.fillRect(0, H * 0.06, W, H * 0.88)
+    backdrop(g, W, H, 'room', ink)
     // the shirt's body and two long sleeves hanging past the hands
     g.fillStyle = ink.accent; g.fillRect(W * 0.35, H * 0.14, W * 0.3, H * 0.5)
     for (const k of [0, 1] as const) {
@@ -682,7 +701,7 @@ export type KeepKind = 'shirt' | 'scarf' | 'badge'
 export type Give = ExtraState & {act: 'keepsake-give'; lv: number; items: {k: KeepKind; home: Pt; p: Pt}[]; held: number | null; hold: number; gave: KeepKind | null}
 export const GIVE = {hands: {x: 0.5, y: 0.8}, r: 0.13, holdS: 0.9, limitS: 30} as const
 registerAct<Give>({
-  id: 'keepsake-give',
+  id: 'keepsake-give', px: PORTRAIT,
   start: o => ({extra: true, act: 'keepsake-give', t: 0, done: false, lv: o.level ?? 0, items: (['shirt', 'scarf', 'badge'] as KeepKind[]).map((k, i) => { const home = {x: 0.22 + i * 0.28, y: 0.3}; return {k, home, p: {...home}} }), held: null, hold: 0, gave: null}),
   step: (s, dt) => {
     if (s.done) return []
@@ -712,7 +731,7 @@ registerAct<Give>({
   words: s => words('keepsake-give', s.held !== null ? 'hold' : 'pick'),
   meter: s => s.hold / GIVE.holdS,
   draw: (g, W, H, s, ink, _now, fx) => {
-    g.fillStyle = ink.b2; g.fillRect(0, H * 0.06, W, H * 0.88)
+    backdrop(g, W, H, 'room', ink)
     g.fillStyle = ink.line; g.fillRect(W * 0.08, H * 0.38, W * 0.84, H * 0.02)
     ring(g, W * GIVE.hands.x, H * GIVE.hands.y, W * GIVE.r, ink.cream, 3)
     if (s.hold > 0) { g.strokeStyle = ink.accent; g.lineWidth = 6; g.beginPath(); g.arc(W * GIVE.hands.x, H * GIVE.hands.y, W * GIVE.r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * clamp(s.hold / GIVE.holdS)); g.stroke() }
@@ -734,7 +753,7 @@ export type Encore = ExtraState & {act: 'encore-beat'; lv: number; notes: Note[]
 export const ENCORE = {lead: 1.6, win: 0.2, n: 7, limitS: 20, speed: 0.4} as const
 const noteNow = (s: Encore) => s.notes.findIndex(n => n.hit === null && s.t >= n.at - ENCORE.win && s.t <= n.at + ENCORE.win)
 registerAct<Encore>({
-  id: 'encore-beat',
+  id: 'encore-beat', px: PORTRAIT,
   start: o => {
     const r = seeded(o.seed)
     let at = ENCORE.lead
@@ -771,7 +790,7 @@ registerAct<Encore>({
   words: s => words('encore-beat', s.held !== null ? 'hold' : 'press'),
   meter: s => s.notes.filter(n => n.hit === 'good' || n.hit === 'half').length / s.notes.length,
   draw: (g, W, H, s, ink) => {
-    g.fillStyle = ink.b2; g.fillRect(0, H * 0.06, W, H * 0.88)
+    backdrop(g, W, H, 'stage', ink)
     // the notes come up a lane to the line where the count is; a long note is a long bar
     const line = 0.78
     g.fillStyle = ink.cream; g.fillRect(W * 0.2, H * line, W * 0.6, 4)

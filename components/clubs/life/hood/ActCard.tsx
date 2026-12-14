@@ -28,7 +28,7 @@ export const ACT_AGAIN = 2
 
 export function ActCard({w, act, seed, mode, v, level = 0, reduced = false, onDone}: {w: W; act: ActId; seed: number; mode?: 'pass' | 'shoot'; /** a card act's variant (`acts/card-ids.ts`) */ v?: string; /** 0..2: the light curve across this life's repeats (`actLevel`) */ level?: number; /** the game's Reduced motion setting (the system's is read as well) */ reduced?: boolean; onDone: (r: ActResult) => void}) {
   const cv = useRef<HTMLCanvasElement>(null), box = useRef<HTMLDivElement>(null)
-  const scene = sceneOf(act), px = scene ? SCENE_PX : {w: 640, h: 480}
+  const scene = sceneOf(act), px = scene ? SCENE_PX : extraDef(act)?.px ?? {w: 640, h: 480}
   const st = useRef<ActState>(newAct(act, {seed, mode, v, level})), idle = useRef(0), juice = useRef<Juice>(newJuice()), still = useRef(reduced)
   // the intro's demo: a fresh copy of the act playing itself under the ghost hand, on a loop
   const demo = useRef<{s: ActState; strokes: Stroke[] | null; t: number; trail: Pt[]}>(freshDemo(act, mode, v))

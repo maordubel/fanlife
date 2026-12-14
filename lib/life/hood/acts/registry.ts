@@ -27,6 +27,8 @@ export type ActDef<S extends ExtraState = ExtraState> = {
   result(s: S): ActResult
   words(s: S): {goal: string; hint: string}
   meter(s: S): number
+  /** the playfield in pixels (default 640×480); a portrait field fills a phone the way the close-up scenes do */
+  px?: {w: number; h: number}
   /** the act's clock: seconds it runs at most (the last seconds pulse on the card) */
   limit?(s: S): number
   /** clean / scrappy / missed (default: from the grade and how far the meter got) */
