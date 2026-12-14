@@ -1,8 +1,8 @@
 # LIFE QA: every mini-game opened in the real build on a phone and a desktop; shots and a report pushed to branch life-qa-shots/<size>-<part>.
-name: LIFE QA
+name: LIFE acts QA
 on:
   push:
-    branches: [claude/life-qa]
+    branches: [claude/life-acts-qa]
 permissions:
   contents: write
 jobs:
