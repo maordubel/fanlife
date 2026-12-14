@@ -21,14 +21,14 @@ async function slot<T>(fn:()=>Promise<T>):Promise<T>{
  running++;try{return await fn()}finally{running--;waiting.shift()?.()}
 }
 const source=(from:string)=>SOURCES.get(from)??keep(SOURCES,from,fetch(from,{signal:AbortSignal.timeout(45e3)}).then(async r=>{if(!r.ok)throw new Error('source');return Buffer.from(await r.arrayBuffer())}).catch(e=>{SOURCES.delete(from);throw e}),3)
-const hex=(c:[number,number,number])=>'#'+c.map(v=>Math.round(v).toString(16).padStart(2,'0')).join('')
+const hex=(c:[number,number,number])=>`rgb(${c.map(v=>Math.round(v)).join(',')})`
 /** the picture's two dressing colours, from a 12×12 thumbnail */
 async function coloursOf(buf:Buffer){const raw=await sharp(buf,{limitInputPixels:3e8}).rotate().resize(12,12,{fit:'fill'}).removeAlpha().raw().toBuffer()
  const px:[number,number,number][]=[];for(let i=0;i<raw.length;i+=3)px.push([raw[i]!,raw[i+1]!,raw[i+2]!]);return pickColours(px)}
 /** jersey cuff stripes along the hem (the bottom of a Printful sleeve piece): a colour band, a cream pin, a second colour band */
 const cuff=(w:number,h:number,a:string,b:string)=>{const u=h/100,dot=Math.max(10,Math.round(w/85))
- return Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><defs><pattern id="d" width="${dot}" height="${dot}" patternUnits="userSpaceOnUse"><circle cx="${dot/2}" cy="${dot/2}" r="${dot*.19}" fill="#15130F" opacity=".22"/></pattern></defs><rect width="${w}" height="${h-15*u}" fill="url(#d)"/><rect y="${h-15*u}" width="${w}" height="${15*u}" fill="${a}"/><rect y="${h-11*u}" width="${w}" height="${2.2*u}" fill="#F4ECD8"/><rect y="${h-7.4*u}" width="${w}" height="${3.4*u}" fill="${b}"/><rect y="${h-3.2*u}" width="${w}" height="${1.4*u}" fill="#F4ECD8"/></svg>`)}
-const trim=(w:number,h:number,a:string)=>Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><rect width="${w}" height="${h}" fill="${a}"/><rect y="${h*.44}" width="${w}" height="${Math.max(2,h*.12)}" fill="#F4ECD8"/></svg>`)
+ return Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><defs><pattern id="d" width="${dot}" height="${dot}" patternUnits="userSpaceOnUse"><circle cx="${dot/2}" cy="${dot/2}" r="${dot*.19}" fill="rgb(21,19,15)" opacity=".22"/></pattern></defs><rect width="${w}" height="${h-15*u}" fill="url(#d)"/><rect y="${h-15*u}" width="${w}" height="${15*u}" fill="${a}"/><rect y="${h-11*u}" width="${w}" height="${2.2*u}" fill="rgb(244,236,216)"/><rect y="${h-7.4*u}" width="${w}" height="${3.4*u}" fill="${b}"/><rect y="${h-3.2*u}" width="${w}" height="${1.4*u}" fill="rgb(244,236,216)"/></svg>`)}
+const trim=(w:number,h:number,a:string)=>Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><rect width="${w}" height="${h}" fill="${a}"/><rect y="${h*.44}" width="${w}" height="${Math.max(2,h*.12)}" fill="rgb(244,236,216)"/></svg>`)
 async function draw(from:string,reg:{x:number;y:number;w:number;h:number},w:number,h:number,style:ArtStyle):Promise<Buffer>{
  const buf=await source(from)
  return slot(async()=>{
