@@ -641,7 +641,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   const sim0 = {x: 0, z: 0}
   const figOf = (opts: Parameters<typeof makeFigure>[2]) => makeFigure(cloth, kitMap, opts)
   // the hood's people are skinned humans (human/): the nearest few drawn as people, everybody else the cheap figure in the same colours
-  const troupe: Troupe | null = level.hood && o.people !== 'classic' && charNow('boy') && charNow('father') ? createTroupe({streetLight: !!districtOf(spec.skin), max: lite ? 8 : 16, lite, year: () => streetYear()}) : null
+  const troupe: Troupe | null = level.hood && o.people !== 'classic' && charNow('boy') && charNow('father') ? createTroupe({max: lite ? 8 : 16, lite, year: () => streetYear(), streetLight: !!districtOf(spec.skin)}) : null
   if (troupe) scene.add(troupe.shadows)
   // the street's year moves with the boy's age (the same sum as `decadeNow` below); read late, so the hoisted age is ready
   function heroAgeNow(): number { try { return heroAge } catch { return spec.age } }

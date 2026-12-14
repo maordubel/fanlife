@@ -14,7 +14,7 @@ import type {Gesture, Pose} from '../figure'
 import {CAST_LITE, charNow, loadChar, loadLook, STAND_IN, type CastId, type CharAsset, type Layer, type LookRow} from './kit'
 import {reachTwoBone} from './ik'
 import {MOOD_ROWS, speak, U, UNITS} from './face'
-import {CLOTH_LIFT, fibre, lift, shadeSkin} from './skin'
+import {CLOTH_LIFT, fibre, lift, shadeSkin as applySkin} from './skin'
 import {wornIn} from './wornEra'
 import {inLens, lensHidden, lensHide} from '../lens'
 import {mendWrap, shirtUv} from '../../hood/shirtMap'
@@ -138,6 +138,7 @@ export function createTroupe(x: {streetLight?: boolean; max: number; lite: boole
   const mats = new Map<string, THREE.Material>(), own: {dispose(): void}[] = [], all: Human[] = []
   const keep = <T extends {dispose(): void}>(d: T) => { own.push(d); return d }
   let gone = false
+  const shadeSkin = (m: THREE.MeshStandardMaterial) => applySkin(m, x.streetLight)
   const mat = (key: string, src: THREE.Material, edit: (m: THREE.MeshStandardMaterial) => void) => { let m = mats.get(key); if (!m) { m = src.clone(); m.name = src.name; edit(m as THREE.MeshStandardMaterial); mats.set(key, m) } return m }
   // shared small things: the scarf's cloth, a bag, a catch-light, the shadow under the feet
   const geo = {ring: keep(new THREE.TorusGeometry(1, 0.42, 8, 20)), tail: keep(new THREE.BoxGeometry(1, 1, 0.2).translate(0, -0.5, 0)), pack: keep(new THREE.CapsuleGeometry(0.5, 0.5, 5, 12)), strap: keep(new THREE.TorusGeometry(1, 0.11, 5, 14, Math.PI * 1.15)),
@@ -214,7 +215,7 @@ export function createTroupe(x: {streetLight?: boolean; max: number; lite: boole
       else if (nm === 'tint_top') m.material = mat(`${a.id}|top|${o.top}`, src, c => { c.color.set(o.top).lerp(WHITE, 0.12); c.emissive.copy(c.color); lift(c, CLOTH_LIFT) })
       // the collar and cuffs in the scarf's second colour (the club's), or a deeper shade of the top
       else if (nm === 'tint_trim') { const tc = o.trim ?? (o.scarf ? o.scarf.s : '#' + new THREE.Color(o.top).multiplyScalar(0.62).getHexString()); m.material = mat(`${a.id}|trim|${tc}`, src, c => { c.color.set(tc).lerp(WHITE, 0.1); c.emissive.copy(c.color); lift(c, CLOTH_LIFT) }) }
-      else if (nm === 'skin' && tone) m.material = mat(`${a.id}|skin|${o.skin}`, src, c => { c.color.copy(tone); shadeSkin(c, x.streetLight) })
+      else if (nm === 'skin' && tone) m.material = mat(`${a.id}|skin|${o.skin}`, src, c => { c.color.copy(tone); shadeSkin(c) })
       else if (nm.endsWith('_hair') && o.hair) m.material = mat(`${a.id}|hair|${o.hair}`, src, c => { c.color.set(o.hair!).lerp(new THREE.Color('#ffffff'), 0.35) })
       else if (nm.endsWith('_brows') && o.hair) m.material = mat(`${a.id}|brow|${o.hair}`, src, c => { c.color.set(o.hair!).lerp(new THREE.Color('#ffffff'), 0.3) })
       else if (nm.includes('_clothes') && o.pants) m.material = mat(`${a.id}|${nm}|${o.pants}`, src, c => { c.color.set(o.pants!).lerp(new THREE.Color('#ffffff'), 0.45) })
@@ -222,7 +223,7 @@ export function createTroupe(x: {streetLight?: boolean; max: number; lite: boole
       if (x.streetLight) {
         const cloth = nm === 'tint_top' || nm === 'tint_trim' || nm === 'hair' || nm.endsWith('_hair') || nm.includes('_clothes')
         if (m.material === src && (cloth || nm === 'skin')) {
-          m.material = mat('edge|' + src.uuid, src, c => { if (cloth) fibre(c); else shadeSkin(c, true) })
+          m.material = mat('edge|' + src.uuid, src, c => { if (cloth) fibre(c); else shadeSkin(c) })
         } else if (cloth && m.material !== src) fibre(m.material as THREE.MeshStandardMaterial)
       }
       if (x.lite) m.castShadow = false
