@@ -283,9 +283,20 @@ export function dressDusk(x: DuskCtx): Dusk {
           #endif`)
         sh.fragmentShader = 'varying float vWy;\n' + sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
           diffuseColor.rgb *= mix(0.5, 1.0, smoothstep(0.0, 4.5, vWy)) * (0.85 + 0.15 * smoothstep(8.0, 20.0, vWy));
+          ${districtOf(x.clubId) ? `
+          // A narrow occlusion band beneath each projecting slab, even on lite.
+          float belowSlab = mod(4.2 - vWy, 3.1);
+          float shelter = (1.0 - smoothstep(0.0, 0.68, belowSlab)) * smoothstep(3.2, 4.0, vWy);
+          diffuseColor.rgb *= 1.0 - 0.19 * shelter;
+          #ifdef USE_MAP
+            // Offset plaster wear so repeating wall tiles read less uniformly at eye level.
+            vec3 wash = texture2D(map, vMapUv * 0.37 + vec2(0.19, 0.63)).rgb;
+            float patina = dot(wash, vec3(0.30, 0.55, 0.15));
+            diffuseColor.rgb *= mix(0.83, 1.08, patina);
+          #endif` : ''}
           diffuseColor.rgb *= vec3(${tint.r.toFixed(3)}, ${tint.g.toFixed(3)}, ${tint.b.toFixed(3)});`)
       }
-      m.customProgramCacheKey = () => 'dusk-facade-' + TROW.town; m.needsUpdate = true
+      m.customProgramCacheKey = () => 'dusk-facade-' + TROW.town + (districtOf(x.clubId) ? '-weathered' : ''); m.needsUpdate = true
     }
     const B = x.blocks, rows: {s: number; px: number; py: number; pz: number}[] = []
     for (const b of B) { const s = Math.sign(b.x); for (let fl = 1; fl * 3.2 + 1 < b.h; fl++) for (let k = 0; k < Math.floor(b.w / 2.6); k++) rows.push({s, px: s * (walk - 0.04), py: fl * 3.2 + 0.4, pz: b.z + b.w / 2 - 1.3 - k * 2.6}) }

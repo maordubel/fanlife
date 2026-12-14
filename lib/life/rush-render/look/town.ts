@@ -24,6 +24,7 @@ import {decadeOf, ERA_DRESS, type Decade} from '../era'
 import {CLUB_TOWN} from '@/lib/life/flowArtSpec'
 import {townExtras, townRow, type ExtraKind, type TownRow} from './townTable'
 import {streetKit} from '@/lib/life/hood/era'
+import {label, shelfShade} from './wares'
 import {districtOf, relief, profiles} from './relief'
 import {cityOf} from '@/lib/life/hood/city'
 
@@ -469,13 +470,24 @@ export function dressTown(x: TownCtx): Town {
     add(std('#e4e0d6'), 0, 2.48, 0, 2.6, 0.14, 3.2) // the roof overhang
     add(std('#3a3c42', {metalness: 0.4}), 1.2, 2.3, 0, 0.7, 0.05, 3.0) // the front canopy
     const wares = keep(canvasTex(256, 256, c => { c.fillStyle = '#2a2622'; c.fillRect(0, 0, 256, 256); const cols = ['#c86a5a', '#5a86b8', '#e8e4da', '#7aa07a', '#b86a9a', '#d8a06a', '#3a3e48', '#9a5a4a'].map(v => ok(v, '#9a948a'))
-      for (let r = 0; r < 7; r++) for (let k = 0; k < 9; k++) { c.fillStyle = cols[(r * 5 + k * 3) % cols.length]!; c.fillRect(6 + k * 27.5, 8 + r * 35, 23, 30); c.fillStyle = 'rgba(255,255,255,.25)'; c.fillRect(8 + k * 27.5, 12 + r * 35, 15, 3) } }))
+      for (let r = 0; r < 7; r++) for (let k = 0; k < 9; k++) { c.fillStyle = cols[(r * 5 + k * 3) % cols.length]!; c.fillRect(6 + k * 27.5, 8 + r * 35, 23, 30); c.fillStyle = 'rgba(255,255,255,.25)'; c.fillRect(8 + k * 27.5, 12 + r * 35, 15, 3)
+        if (district) label(c, 6 + k * 27.5, 8 + r * 35, 23, 30, r + k)
+      }
+      if (district) for (let r = 0; r < 7; r++) shelfShade(c, 4 + r * 35, 256, 35)
+    }))
     const front = new THREE.Mesh(keep(new THREE.PlaneGeometry(2.2, 1.7)), keep(new THREE.MeshBasicMaterial({map: wares, color: C('#ffe4c4').multiplyScalar(1.0), toneMapped: false}))); front.rotation.y = Math.PI / 2; front.position.set(0.96, 1.35, 0); g.add(front)
     const fridge = new THREE.Mesh(keep(new THREE.PlaneGeometry(0.9, 1.6)), keep(new THREE.MeshBasicMaterial({map: keep(canvasTex(64, 128, c => { c.fillStyle = '#dfeaf2'; c.fillRect(0, 0, 64, 128); for (let r = 0; r < 5; r++) for (let k = 0; k < 6; k++) { c.fillStyle = ['#c84a3a', '#3a6aa8', '#e8e8e0', '#6a9a5a', '#c8783a'][(r + k) % 5]!; c.fillRect(4 + k * 10, 8 + r * 24, 7, 18) } c.fillStyle = 'rgba(255,255,255,.35)'; c.fillRect(0, 0, 8, 128) })), color: C('#ffffff').multiplyScalar(1.1), toneMapped: false})))
     fridge.position.set(0.5, 0.97, 1.75); g.add(fridge)
     add(std('#d8dadc', {roughness: 0.3, metalness: 0.4}), 0.5, 0.95, 1.5, 1.0, 1.7, 0.45)
     // papers pegged along the side
-    const pap = inst(new THREE.PlaneGeometry(0.32, 0.44), keep(new THREE.MeshStandardMaterial({color: '#ffffff', side: THREE.DoubleSide, roughness: 0.9})), 16, g)
+    const print = district ? keep(canvasTex(96, 128, c => {
+      c.fillStyle = '#ede9df'; c.fillRect(0, 0, 96, 128)
+      c.fillStyle = '#252a30'; c.fillRect(5, 6, 86, 13); c.fillRect(5, 23, 52, 48)
+      c.fillStyle = '#898b86'; c.fillRect(9, 27, 44, 28)
+      c.fillStyle = '#363b43'
+      for (let col = 0; col < 3; col++) for (let j = col < 2 ? 13 : 0; j < 25; j++) c.fillRect(6 + col * 29, 24 + j * 4, 24 - (j % 4), 2)
+    })) : null
+    const pap = inst(new THREE.PlaneGeometry(0.32, 0.44), keep(new THREE.MeshStandardMaterial({map: print, color: '#ffffff', side: THREE.DoubleSide, roughness: 0.9})), 16, g)
     for (let k = 0; k < 16; k++) { const side = k < 8 ? 1 : -1, j = k % 8; put(pap, k, -0.6 + j * 0.2, 1.9 - (j % 2) * 0.05, side * 1.22, 0, 1, 1, 1); pap.setColorAt(k, C(['#e8e2d4', '#d8d2c4', '#ece8de', '#c8c2b4'][j % 4]!)) } pap.count = 16
     const sign = new THREE.Mesh(keep(new THREE.PlaneGeometry(2.4, 0.42)), keep(new THREE.MeshBasicMaterial({map: keep(canvasTex(256, 48, c => { c.fillStyle = '#1b1e26'; c.fillRect(0, 0, 256, 48); signMarks(c, 256, 48, '#efe8dc', rnd) })), toneMapped: false}))); sign.rotation.y = Math.PI / 2; sign.position.set(0.97, 2.25, 0); g.add(sign)
     const crates = inst(fb(0.4, 0.3, 0.3, 0, 0.15, 0), std('#6a7280', {roughness: 0.7}), 5, g); for (let k = 0; k < 5; k++) put(crates, k, -0.4 + (k % 2) * 0.1, (Math.floor(k / 2)) * 0.31, -1.55 - (k % 2) * 0.35, rnd() * 0.3); crates.count = 5
