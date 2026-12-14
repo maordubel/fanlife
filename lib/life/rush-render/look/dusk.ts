@@ -15,6 +15,7 @@ import type {VoxelSkin} from '@/lib/life/universal/skin'
 import type {Level} from '@/lib/life/rush/level'
 import {decadeOf, lampTone} from '../era'
 import {dressTown, shopTexture, shutterTexture, signMarks, type Front, type Town} from './town'
+import {coachwork, roadWheel, reflectStreet} from './vehicleFinish'
 import {districtOf} from './relief'
 import {townRow} from './townTable'
 import {balloonColours} from './balloons'
@@ -348,14 +349,18 @@ export function dressDusk(x: DuskCtx): Dusk {
   function fb2(w: number, h: number, d: number, px: number, py: number, pz: number) { return new THREE.BoxGeometry(w, h, d).translate(px, py, pz) }
 
   /* ---- cars: one extruded body, parked along the kerbs and a few rolling slowly ---- */
+  const detailedCars = !!districtOf(x.clubId)
   const carShape = new THREE.Shape(), boxy = kit.car === 'car-boxy'
   // a car of the year: before the mid 90s a three-box saloon, flat bonnet, upright glass and square corners; after, the rounded one
   if (boxy) carShape.moveTo(-2.2, 0.35).lineTo(-2.2, 1.0).lineTo(-1.15, 1.02).lineTo(-0.95, 1.46).lineTo(0.62, 1.46).lineTo(0.92, 1.04).lineTo(2.2, 1.0).lineTo(2.2, 0.35).lineTo(-2.2, 0.35)
   else carShape.moveTo(-2.2, 0.35).lineTo(-2.2, 0.85).quadraticCurveTo(-2.2, 1.0, -2.0, 1.03).lineTo(-1.2, 1.06).lineTo(-0.9, 1.38).quadraticCurveTo(-0.8, 1.5, -0.5, 1.5).lineTo(0.5, 1.5).quadraticCurveTo(0.8, 1.5, 1.0, 1.36).lineTo(1.35, 1.06).lineTo(2.05, 0.96).quadraticCurveTo(2.25, 0.9, 2.25, 0.75).lineTo(2.25, 0.35).lineTo(-2.2, 0.35)
   const bodyG = keep(new THREE.ExtrudeGeometry(carShape, {depth: 1.5, bevelEnabled: true, bevelSize: boxy ? 0.04 : 0.12, bevelThickness: boxy ? 0.04 : 0.12, bevelSegments: 2, curveSegments: 6}).translate(0, 0, -0.75))
-  const glassS = new THREE.Shape(); glassS.moveTo(-0.85, 1.1).lineTo(-0.6, 1.43).lineTo(0.5, 1.43).lineTo(0.92, 1.3).lineTo(1.22, 1.1)
-  const glassG = keep(new THREE.ExtrudeGeometry(glassS, {depth: 1.62, bevelEnabled: false}).translate(0, 0, -0.81))
-  const wheelG = keep(new THREE.CylinderGeometry(0.34, 0.34, 0.24, 14).rotateX(Math.PI / 2))
+  const glassS = new THREE.Shape()
+  if (detailedCars && boxy) glassS.moveTo(-1.05,1.075).lineTo(-.885,1.415).lineTo(.565,1.415).lineTo(.836,1.075)
+  else if (detailedCars) glassS.moveTo(-1.08,1.075).lineTo(-.786,1.397).lineTo(.62,1.445).lineTo(.92,1.33).lineTo(1.205,1.075)
+  else glassS.moveTo(-0.85, 1.1).lineTo(-0.6, 1.43).lineTo(0.5, 1.43).lineTo(0.92, 1.3).lineTo(1.22, 1.1)
+  const glassG = keep(new THREE.ExtrudeGeometry(glassS, {depth: detailedCars ? (boxy ? 1.594 : 1.754) : 1.62, bevelEnabled: false}).translate(0, 0, detailedCars ? (boxy ? -.797 : -.877) : -.81))
+  const wheelG = keep(detailedCars ? roadWheel(lite) : new THREE.CylinderGeometry(0.34, 0.34, 0.24, 14).rotateX(Math.PI / 2))
   const carCols = x.allowed([...lampC.cars, '#7a7f89', '#1d1f24']); scene.userData.duskCars = true; scene.userData.carEra = kit.car
   type Car = {x: number; z: number; dir: -1 | 1; v: number; moving: boolean; col: string; lit: boolean}
   const cars: Car[] = []
@@ -364,8 +369,18 @@ export function dressDusk(x: DuskCtx): Dusk {
     for (let k = 0; k < (lite ? 3 : 5); k++) { const dir: -1 | 1 = k % 2 ? 1 : -1; cars.push({x: dir < 0 ? 2.6 : -2.6, z: -60 - k * 52, dir, v: 4.5 + rnd() * 2, moving: true, col: pick(carCols), lit: true}) } }
   const N = cars.length
   const bodyM = instanced(bodyG, keep(new THREE.MeshStandardMaterial({color: '#ffffff', roughness: 0.28, metalness: 0.55})), N); bodyM.userData.era = boxy ? 'car-boxy' : 'car-round'
-  const glassM = instanced(glassG, keep(new THREE.MeshStandardMaterial({color: '#0b0e18', roughness: 0.08, metalness: 0.9})), N)
-  const wheelM = instanced(wheelG, std('#101114', {roughness: 0.9}), N * 4)
+  const glassM = instanced(glassG, keep(new THREE.MeshStandardMaterial(detailedCars
+    ? {color:'#324858',roughness:.21,metalness:.28}
+    : {color: '#0b0e18', roughness: 0.08, metalness: 0.9})), N)
+  const trimM = detailedCars ? instanced(keep(coachwork(boxy,lite)),std('#ffffff',{vertexColors:true,roughness:.4,metalness:.16}),N) : null
+  if (trimM && !lite) {
+    reflectStreet(trimM.material as THREE.MeshStandardMaterial, true)
+    reflectStreet(glassM.material as THREE.MeshStandardMaterial, false)
+  }
+  const spin = new Float32Array(N), braking = new Uint8Array(N)
+  const axle = new THREE.Matrix4(), rotation = new THREE.Matrix4()
+  const lit = new THREE.Color(1,1,1), dark = new THREE.Color(.045,.045,.045), stop = new THREE.Color(2.4,2.4,2.4)
+  const wheelM = instanced(wheelG, std(detailedCars ? '#ffffff' : '#101114', {roughness: .8, vertexColors: detailedCars}), N * 4)
   const lampG = keep(new THREE.BoxGeometry(0.08, 0.14, 0.34))
   const headM = instanced(lampG, keep(new THREE.MeshBasicMaterial({color: HDR('#fff0e0', 4), toneMapped: false})), N * 2)
   const tailC = '#ff3a2a'
@@ -377,16 +392,30 @@ export function dressDusk(x: DuskCtx): Dusk {
   const toWorld = (c: Car, lx: number, lz: number): [number, number] => c.dir < 0 ? [c.x + lz, c.z - lx] : [c.x - lz, c.z + lx]
   const layout = () => cars.forEach((c, i) => {
     const yaw = c.dir < 0 ? Math.PI / 2 : -Math.PI / 2
-    put(bodyM, i, c.x, 0, c.z, 1, 1, 1, yaw); put(glassM, i, c.x, 0, c.z, 1, 1, 1, yaw); put(blobs, i, c.x, 0.03, c.z, 5.4, 1, 2.7, 0)
-    ;([[1.3, 0.8], [1.3, -0.8], [-1.3, 0.8], [-1.3, -0.8]] as const).forEach(([lx, lz], k) => { const [wx, wz] = toWorld(c, lx, lz); put(wheelM, i * 4 + k, wx, 0.34, wz, 1, 1, 1, yaw) })
-    ;([0.58, -0.58] as const).forEach((lz, k) => { const [hx, hz] = toWorld(c, 2.24, lz); put(headM, i * 2 + k, hx, 0.82, hz, 1, 1, 1, yaw); const [tx, tz] = toWorld(c, -2.22, lz); put(tailM, i * 2 + k, tx, 0.9, tz, 1, 1, 1, yaw)
+    put(bodyM, i, c.x, 0, c.z, 1, 1, 1, yaw); put(glassM, i, c.x, 0, c.z, 1, 1, 1, yaw); put(blobs, i, c.x, 0.03, c.z, 5.4, 1, 2.7, detailedCars ? yaw : 0)
+    if (trimM) put(trimM,i,c.x,0,c.z,1,1,1,yaw)
+    ;([[1.3, 0.8], [1.3, -0.8], [-1.3, 0.8], [-1.3, -0.8]] as const).forEach(([lx, lz], k) => { const [wx, wz] = toWorld(c, lx, lz); put(wheelM, i * 4 + k, wx, 0.34, wz, 1, 1, 1, yaw)
+      if (detailedCars && c.moving) {
+        wheelM.getMatrixAt(i*4+k, axle)
+        wheelM.setMatrixAt(i*4+k, axle.multiply(rotation.makeRotationZ(spin[i]!)))
+      }
+    })
+    ;([0.58, -0.58] as const).forEach((lz, k) => { const [hx, hz] = toWorld(c, detailedCars ? (boxy ? 2.28 : 2.41) : 2.24, lz); put(headM, i * 2 + k, hx, 0.82, hz, 1, 1, 1, yaw); const [tx, tz] = toWorld(c, detailedCars ? (boxy ? -2.28 : -2.36) : -2.22, lz); put(tailM, i * 2 + k, tx, detailedCars ? .845 : .9, tz, 1, 1, 1, yaw)
+      if (detailedCars) { headM.setColorAt(i*2+k,c.lit ? lit : dark); tailM.setColorAt(i*2+k,braking[i] ? stop : c.lit ? lit : dark) }
       const [gx, gz] = toWorld(c, 2.6, lz); headGl.set(c.lit ? [gx, 0.85, gz] : [0, -50, 0], i * 6 + k * 3); tailGl.set(c.lit ? [tx, 0.9, tz] : [0, -50, 0], i * 6 + k * 3) })
   })
   const blobs = instanced(keep(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2)), keep(new THREE.MeshBasicMaterial({map: blobT, transparent: true, depthWrite: false, fog: false})), N)
   { const bays = cars.filter(c => !c.moving), bl = instanced(box, std('#d8d3c8', {roughness: 0.5}), bays.length * 2)
-    bays.forEach((c, i) => { for (const [j, d] of [-1, 1].entries()) put(bl, i * 2 + j, c.x - Math.sign(c.x) * 0.2, 0.012, c.z + d * 2.7, 2.3, 0.01, 0.1) }) }
+    let lines = 0
+    for (const c of bays) for (const d of [-1, 1]) {
+      const z = c.z + d * 2.7
+      if (detailedCars && d > 0 && bays.some(b => b !== c && b.x === c.x && b.z > c.z && b.z - c.z < 7.5)) continue
+      put(bl, lines++, c.x - Math.sign(c.x) * .2, .012, z, 2.3, .01, .1)
+    }
+    bl.count = lines
+  }
   layout()
-  const carDirty = () => { for (const m of [bodyM, glassM, wheelM, headM, tailM, blobs]) m.instanceMatrix.needsUpdate = true; (headPts.geometry.attributes.position as THREE.BufferAttribute).needsUpdate = true; (tailPts.geometry.attributes.position as THREE.BufferAttribute).needsUpdate = true }
+  const carDirty = () => { if (trimM) trimM.instanceMatrix.needsUpdate = true; if(tailM.instanceColor) tailM.instanceColor.needsUpdate = true; for (const m of [bodyM, glassM, wheelM, headM, tailM, blobs]) m.instanceMatrix.needsUpdate = true; (headPts.geometry.attributes.position as THREE.BufferAttribute).needsUpdate = true; (tailPts.geometry.attributes.position as THREE.BufferAttribute).needsUpdate = true }
   if (bodyM.instanceColor) bodyM.instanceColor.needsUpdate = true; carDirty()
 
   /* ---- stalls with lit striped awnings and balloons ---- */
@@ -468,8 +497,9 @@ export function dressDusk(x: DuskCtx): Dusk {
       town?.update(sim, t, dt)
       mat.uniforms.uTime!.value = t; overlays.forEach(o => { (o.material as THREE.ShaderMaterial).uniforms.uTime!.value = t })
       // slow cars brake for whoever stands ahead of them
-      for (const c of cars) { if (!c.moving) continue
+      for (let i = 0; i < cars.length; i++) { const c = cars[i]!; if (!c.moving) continue
         const ahead = (sim.z - c.z) * -c.dir, lat = Math.abs(sim.x - c.x), brake = ahead > 0 && ahead < 14 && lat < 3 ? Math.max(0, (ahead - 5) / 9) : 1
+        if (detailedCars) { spin[i] = (spin[i]! - c.v * brake * dt / .34) % (2 * Math.PI); braking[i] = brake < .98 ? 1 : 0 }
         c.z += c.dir * c.v * brake * dt; if (c.z < goalZ + 40) c.z = -40; if (c.z > -40) c.z = goalZ + 40 }
       layout(); carDirty()
     },

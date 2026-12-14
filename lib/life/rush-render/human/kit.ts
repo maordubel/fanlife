@@ -77,6 +77,60 @@ function loadClips(): Promise<ClipSet> {
 /** skin that is alive at dusk, eyes that are wet, teeth that are not black: once per character, shared by every clone */
 /** the optional pieces inside a body (manifest `accessories`): hidden on load; a person shows the ones he wears (`human.ts`) */
 export const isAccessory = (name: string) => name.startsWith('Acc_') || name === 'Hair2' || name === 'Hair_hat'
+/** The short-trouser friend export has the long-trouser body mask.
+ * Bridge the missing knee/calf only when that mask is actually present.
+ * Bind the patch to the existing bones, without modifying shared clips or textures.
+ */
+function mendFriend(scene: THREE.Object3D) {
+  const body = scene.getObjectByName('Body') as THREE.SkinnedMesh | undefined
+  if (!body?.isSkinnedMesh || scene.getObjectByName('KneeSocks')) return
+  scene.updateMatrixWorld(true)
+  const point = new THREE.Vector3()
+  for (let i = 0; i < body.geometry.attributes.position!.count; i++) {
+    body.getVertexPosition(i, point)
+    if (point.y > .235 && point.y < .32) return
+  }
+  const bones = body.skeleton.bones
+  const p: number[] = [], indices: number[] = [], weights: number[] = [], tris: number[] = [], colours: number[] = []
+  const rings = [
+    // fraction ankle to knee, radius, thigh influence
+    [.21, .033, 0], [.35, .036, 0], [.53, .044, 0], [.68, .046, 0],
+    [.76, .045, 0], [.78, .047, 0], [.80, .047, 0], [.81, .043, 0],
+    [.91, .043, .12], [1, .047, .5], [1.12, .05, .86], [1.36, .053, 1],
+  ] as const
+  const sides = 14
+  for (const side of ['l', 'r']) {
+    const [foot, calf, thigh] = ['foot', 'calf', 'thigh'].map(name => bones.findIndex(b => b.name === name + '_' + side)) as [number, number, number]
+    if (foot < 0 || calf < 0 || thigh < 0) return
+    const ankle = bones[foot]!.getWorldPosition(new THREE.Vector3()), knee = bones[calf]!.getWorldPosition(new THREE.Vector3())
+    const hip = bones[thigh]!.getWorldPosition(new THREE.Vector3())
+    const base = p.length / 3
+    rings.forEach(([h, radius, w], i) => {
+      const centre = h <= 1 ? ankle.clone().lerp(knee, h) : knee.clone().lerp(hip, h - 1)
+      const colour = new THREE.Color(h > .80 ? '#b77856' : h === .78 ? '#423d40' : '#dedbd0')
+      for (let j = 0; j < sides; j++) {
+        const angle = j * Math.PI * 2 / sides
+        p.push(centre.x + Math.cos(angle) * radius, centre.y, centre.z + Math.sin(angle) * radius)
+        indices.push(calf, thigh, 0, 0); weights.push(1 - w, w, 0, 0)
+        colours.push(colour.r, colour.g, colour.b)
+        if (!i) continue
+        const a = base + (i - 1) * sides + j, b = base + (i - 1) * sides + (j + 1) % sides
+        tris.push(a, a + sides, b, b, a + sides, b + sides)
+      }
+    })
+  }
+  const geometry = new THREE.BufferGeometry()
+  geometry.setAttribute('position', new THREE.Float32BufferAttribute(p, 3))
+  geometry.setAttribute('color', new THREE.Float32BufferAttribute(colours, 3))
+  geometry.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(indices, 4))
+  geometry.setAttribute('skinWeight', new THREE.Float32BufferAttribute(weights, 4))
+  geometry.setIndex(tris); geometry.computeVertexNormals()
+  const socks = new THREE.SkinnedMesh(geometry, new THREE.MeshStandardMaterial({vertexColors: true, roughness: .88}))
+  socks.name = 'KneeSocks'
+  socks.bind(new THREE.Skeleton(bones.slice()))
+  scene.add(socks)
+}
+
 function dress(scene: THREE.Object3D): void {
   const seen = new Set<THREE.Material>()
   scene.traverse(o => {
@@ -119,6 +173,7 @@ function loadBody(id: CastId | LookAsset, lod: boolean, look?: LookRow): Promise
     p = Promise.all([loader().loadAsync(ASSET_BASE + `cast/${id}${lod ? '-lod1' : ''}.glb`), loadClips(), manifest()]).then(([g, cs, m]) => {
       const row = m.assets.find(a => a.id === id) ?? (look ? m.assets.find(a => a.id === (look.role === 'father' ? 'father' : look.age < 13 ? 'boy' : look.age < 19 ? 'teen' : look.role === 'mother' ? 'mother' : 'father')) : undefined)
       const hip = row?.hipHeight ?? 0.95, height = row?.height ?? 1.75, k = hip / cs.hip
+      if (!lod && id === 'look-friend') mendFriend(g.scene)
       if (!lod) dress(g.scene)
       const made = new Map<string, THREE.AnimationClip | null>()
       const clip = (name: string, layer: Layer) => {
