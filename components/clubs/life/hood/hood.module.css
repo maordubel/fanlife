@@ -1301,3 +1301,5 @@
 .lgDeskCols .lgRow { background: none; border: 0; border-block-end: 1.5px dotted var(--lg-line); border-radius: 0; box-shadow: none; padding-inline: 2px; }
 .lgDeskCols .lgRow > span { font-size: 1rem; }
 .lgPwCol > h3, .lgDeskCol > h3 { color: inherit; opacity: .7; }
+.lgPwWho { display: grid; gap: 2px; min-inline-size: 0; }
+.lgPwWho em { font-style: normal; font-size: .82rem; opacity: .75; line-height: 1.3; }
