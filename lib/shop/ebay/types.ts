@@ -40,7 +40,8 @@ export type EbaySettings={
 }
 export type ListingStatus='listed'|'error'|'ended'
 /** one shop product on eBay: a single listing, or a group of sizes */
-export type EbayListing={productId:string;sku:string;group:boolean;skus:string[];offerIds:string[];listingId:string|null;price:number;currency:string;status:ListingStatus;error?:string;at:string}
+export type EbayListing={productId:string;sku:string;group:boolean;skus:string[];offerIds:string[];listingId:string|null;price:number;currency:string;status:ListingStatus;error?:string;at:string;
+ /** the photos it went up with: when the product's mock-ups change (sleeves printed, 14.12.2026), the listing is refreshed */images?:string[]}
 /** something the owner holds himself and ships from home */
 export type OwnItem={id:string;title:string;description:string;condition:Condition;price:number;quantity:number;photos:string[];category?:string|null;
  status:'draft'|'listed'|'sold'|'error'|'ended';sku:string;offerId:string|null;listingId:string|null;error?:string;createdAt:string;updatedAt:string}

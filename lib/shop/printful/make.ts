@@ -3,7 +3,7 @@ import {SITE_URL} from '@/lib/brand'
 import {pictureById,titleOf} from '../library'
 import {usdToEur} from '../fx'
 import {NOTE} from '../plan'
-import {FULL_SET,findCatalog,mockupPictures,pfPrice,pfTitle,regionFor,sortSizes} from './plan'
+import {ART_V,FULL_SET,findCatalog,mockupPictures,pfPrice,pfTitle,regionFor,sortSizes} from './plan'
 import {pfClient,readPf,updatePf} from './store'
 import type {Printful} from './api'
 import {hasMockup,type PfArt,type PfProduct} from './types'
@@ -13,12 +13,12 @@ import {hasMockup,type PfArt,type PfProduct} from './types'
  * file for every print area (drawn by /api/shop/pf-art from the picture), the price that keeps the shop's mark-up with free
  * shipping, the product in Printful's API store, and a mock-up job. The mock-ups arrive later (finishMockups, hourly).
  */
-const art=(a:PfArt,p:string,w:number,h:number)=>`${SITE_URL}/api/shop/pf-art?${new URLSearchParams({...('library' in a?{pic:a.library.id}:{src:a.file.url}),p,w:String(w),h:String(h)})}`
+const art=(a:PfArt,p:string,w:number,h:number)=>`${SITE_URL}/api/shop/pf-art?${new URLSearchParams({...('library' in a?{pic:a.library.id}:{src:a.file.url}),p,w:String(w),h:String(h),v:String(ART_V)})}`
 const label=(s:string)=>s.replace(/\s+/g,'')
 async function makeOne(api:Printful,rate:number,markup:number,src:PfArt,design:string,c:{key:string;label:string;id:number;title:string},subject:string):Promise<PfProduct>{
  const now=new Date().toISOString(),id=`pf-${Date.now().toString(36)}${Math.random().toString(36).slice(2,5)}`
  const base:PfProduct={id,syncId:null,catalogId:c.id,catalogTitle:c.title,title:pfTitle(design,c.label),description:`${design}, printed edge to edge on a ${c.label.toLowerCase()} — the whole picture, not a patch. ${NOTE}`,
-  art:src,subject,images:[],sizes:[],priceFrom:0,cost:0,status:'making',visible:true,createdAt:now,updatedAt:now}
+  art:src,subject,images:[],sizes:[],priceFrom:0,cost:0,status:'making',visible:true,artV:ART_V,createdAt:now,updatedAt:now}
  try{
   const [cat,pf]=await Promise.all([api.catalogProduct(c.id),api.printfiles(c.id)])
   const eu=(v:typeof cat.variants[number])=>!v.availability_status?.length||v.availability_status.some(a=>/EU|europe/i.test(a.region)&&a.status==='in_stock')
@@ -44,7 +44,8 @@ async function makeOne(api:Printful,rate:number,markup:number,src:PfArt,design:s
  */
 async function askMockups(api:Printful,catalogId:number,variantId:number,src:PfArt,pf?:Awaited<ReturnType<Printful['printfiles']>>):Promise<string|null>{
  const files=pf??await api.printfiles(catalogId),dims=new Map(files.printfiles.map(f=>[f.printfile_id,f])),vp=files.variant_printfiles.find(x=>x.variant_id===variantId)??files.variant_printfiles[0]
- const show=Object.entries(vp?.placements??{}).filter(([pl])=>/^(front|back|default)$/.test(pl)||/front|back|outside/.test(pl)&&!/label|sleeve|pocket|inside/.test(pl)).map(([pl,fid])=>{const d=dims.get(fid)!;return {placement:pl,image_url:art(src,pl,d.width,d.height),position:{area_width:d.width,area_height:d.height,width:d.width,height:d.height,top:0,left:0}}})
+ // every printed area goes into the mock-up — sleeves, collar and pocket too — so the photo shows the garment as it is printed (14.12.2026)
+ const show=Object.entries(vp?.placements??{}).filter(([pl])=>!!regionFor(pl)&&!/inside/.test(pl)&&dims.has(vp!.placements[pl]!)).map(([pl,fid])=>{const d=dims.get(fid)!;return {placement:pl,image_url:art(src,pl,d.width,d.height),position:{area_width:d.width,area_height:d.height,width:d.width,height:d.height,top:0,left:0}}})
  if(!show.length||!vp)return null
  return (await api.createMockups(catalogId,{variant_ids:[vp.variant_id],format:'jpg',files:show}).catch(()=>null))?.task_key??null
 }
@@ -61,6 +62,29 @@ export async function remock(limit=6):Promise<number>{
   if(t){p.mockTask=t;p.status='making'}else if(n>=3){p.status='error';p.visible=false;p.error='Printful made no mock-up for it — remove it and make it again.'}
   p.updatedAt=new Date().toISOString()}})
  return asked.size
+}
+/**
+ * DRESS THE PRODUCTS AGAIN (14.12.2026: sleeves left plain): every size of a product made here before the newest look gets
+ * new print files for every area (sleeves and trims included), in place — its id, sizes, price and eBay listing stay — and a
+ * fresh mock-up is asked; the old photos stay until the new ones arrive. A few per run (Printful counts calls per minute).
+ */
+export async function upgradeArt(limit=3):Promise<{done:number;failed:string[]}>{
+ const d0=await readPf(),want=d0.products.filter(p=>p.syncId&&!p.imported&&p.status!=='error'&&(p.artV??1)<ART_V).slice(0,limit)
+ if(!want.length)return {done:0,failed:[]}
+ const api=await pfClient(),ok=new Map<string,string|null>(),failed:string[]=[]
+ for(const [i,p] of want.entries()){
+  if(i)await new Promise(r=>setTimeout(r,2000))
+  try{const pf=await api.printfiles(p.catalogId),dims=new Map(pf.printfiles.map(f=>[f.printfile_id,f]))
+   const sp=await api.product(p.syncId!)
+   for(const v of sp.sync_variants){const vp=pf.variant_printfiles.find(x=>x.variant_id===v.variant_id);if(!vp)continue
+    const files=Object.entries(vp.placements).flatMap(([pl,fid])=>{const d=dims.get(fid);return d&&regionFor(pl)?[{type:pl,url:art(p.art,pl,d.width,d.height)}]:[]})
+    if(files.length)await api.updateVariant(v.id,{files})}
+   const mid=p.sizes[Math.floor(p.sizes.length/2)]
+   ok.set(p.id,mid?await askMockups(api,p.catalogId,mid.catalogId,p.art,pf).catch(()=>null):null)
+  }catch(e){failed.push(`${p.title}: ${(e as Error).message}`.slice(0,200))}
+ }
+ await updatePf(d=>{for(const p of d.products){if(!ok.has(p.id))continue;p.artV=ART_V;const t=ok.get(p.id);if(t){p.mockTask=t;p.mockTries=0};p.updatedAt=new Date().toISOString()}})
+ return {done:ok.size,failed}
 }
 export async function makeSet(picId:string,keys:string[],subject='fanlife'):Promise<PfProduct[]>{
  const pic=pictureById(picId);if(!pic)throw new Error('That picture is not in the library.')
