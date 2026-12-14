@@ -41,9 +41,12 @@ function contour(source: string, fabric: boolean) {
   return source.replace('#include <opaque_fragment>', `
     float lifeEdge = 1.0 - saturate(dot(normal, normalize(vViewPosition)));
     float lifeSky = smoothstep(-0.45, 0.65, normal.y);
+    // Retain shadows under the chin and cuffs, with soft sky bounce above.
+    float lifeUp = inverseTransformDirection(normal, viewMatrix).y;
+    outgoingLight *= mix(vec3(0.75, 0.72, 0.71), vec3(1.05, 1.035, 1.02), smoothstep(-0.85, 0.38, lifeUp));
     float lifeLight = min(0.65, dot(outgoingLight, vec3(0.25, 0.60, 0.15)));
     outgoingLight += lifeEdge * lifeEdge * lifeSky * lifeLight *
-      ${fabric ? 'vec3(0.32, 0.46, 0.62)' : 'vec3(0.28, 0.33, 0.39)'};
+      ${fabric ? 'vec3(0.47, 0.59, 0.75)' : 'vec3(0.42, 0.44, 0.48)'};
     #include <opaque_fragment>`)
 }
 

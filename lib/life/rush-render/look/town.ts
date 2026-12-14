@@ -340,15 +340,59 @@ export function dressTown(x: TownCtx): Town {
       else sh.moveTo(-1.9, 0.32).lineTo(-1.9, 0.95).quadraticCurveTo(-1.85, 1.45, -1.2, 1.48).lineTo(0.4, 1.48).quadraticCurveTo(0.8, 1.45, 1.2, 1.0).lineTo(1.9, 0.9).lineTo(1.95, 0.32).lineTo(-1.9, 0.32)
       const body = new THREE.ExtrudeGeometry(sh, {depth: 1.6, bevelEnabled: true, bevelSize: 0.08, bevelThickness: 0.08, bevelSegments: 2}).translate(0, 0, -0.8).rotateY(Math.PI / 2)
       const wheels = [[-0.8, 1.3], [0.8, 1.3], [-0.8, -1.3], [0.8, -1.3]].map(([wx, wz]) => new THREE.CylinderGeometry(0.32, 0.32, 0.22, 12).rotateZ(Math.PI / 2).translate(wx!, 0.32, wz!))
-      carGeo = keep(painted([[body, '#ffffff'], ...wheels.map(w => [w, '#141416'] as [THREE.BufferGeometry, string])]))
+      const trim: [THREE.BufferGeometry, string][] = []
+      if (district) {
+        const glass = '#52697b', rubber = '#202226', alloy = '#c9c7bc'
+        for (const side of [-1, 1]) {
+          for (const z of [-1.3, 1.3]) trim.push([new THREE.CylinderGeometry(.18, .18, .025, 12).rotateZ(Math.PI / 2).translate(side * .915, .32, z), alloy])
+          for (const z of (boxy ? [-.36, .41] : [-.19, .67])) {
+            trim.push([fb(.016, boxy ? .36 : .43, boxy ? .68 : .79, side * .89, boxy ? 1.15 : 1.19, z), glass])
+            trim.push([fb(.025, .04, .15, side * .90, .85, z + .18), alloy])
+          }
+          trim.push([fb(.022, .055, 3.25, side * .89, .62, 0), rubber])
+          const end = boxy ? 2.19 : 1.99
+          trim.push([fb(.34, .15, .035, side * .61, .75, end), ok('#8b493e')])
+          trim.push([fb(.31, .035, .04, side * .61, .71, end), alloy])
+          trim.push([fb(.36, .16, .04, side * .58, .78, boxy ? -2.14 : -2.025), '#e6e5db'])
+        }
+        trim.push([fb(1.7, .115, .12, 0, .45, boxy ? 2.2 : 2), rubber])
+        trim.push([fb(.48, .135, .025, 0, .68, boxy ? 2.2 : 2), alloy])
+        trim.push([fb(1.5, .15, .12, 0, .43, boxy ? -2.14 : -2.02), rubber])
+        trim.push([fb(1.48, .49, .045, 0, 0, 0).rotateX(boxy ? .59 : .74).translate(0, boxy ? 1.19 : 1.22, boxy ? -1 : -.95), glass])
+        trim.push([fb(1.48, .45, .05, 0, 0, 0).rotateX(boxy ? -.59 : -.68).translate(0, boxy ? 1.2 : 1.29, boxy ? 1.05 : 1.83), glass])
+      }
+      carGeo = keep(painted([[body, '#ffffff'], ...trim, ...wheels.map(w => [w, '#141416'] as [THREE.BufferGeometry, string])]))
     }
     const m = new THREE.Mesh(carGeo, std(ok(carPaint[Math.floor(r2() * carPaint.length)]!), {vertexColors: true, roughness: 0.3, metalness: 0.5}))
     return m
   }
   let bikeGeo: THREE.BufferGeometry | null = null
   function bikeMesh(): THREE.Mesh {
-    bikeGeo ??= keep(painted([[new THREE.TorusGeometry(0.32, 0.03, 5, 16).rotateY(Math.PI / 2).translate(0, 0.32, -0.52), '#16171b'], [new THREE.TorusGeometry(0.32, 0.03, 5, 16).rotateY(Math.PI / 2).translate(0, 0.32, 0.52), '#16171b'],
+    if (!bikeGeo) {
+      const frame: [THREE.BufferGeometry, string][] = []
+      const tube = (z0: number, y0: number, z1: number, y1: number, diameter: number, colour: string) => {
+        frame.push([new THREE.BoxGeometry(diameter, diameter, Math.hypot(z1 - z0, y1 - y0))
+          .rotateX(-Math.atan2(y1 - y0, z1 - z0)).translate(0, (y0 + y1) / 2, (z0 + z1) / 2), colour])
+      }
+      if (district) {
+        for (const z of [-0.52, 0.52]) {
+          const n = lite ? 4 : 9
+          for (let j = 0; j < n; j++) {
+            const dz = .30 * Math.cos(j * Math.PI / n), dy = .30 * Math.sin(j * Math.PI / n)
+            tube(z - dz, .32 - dy, z + dz, .32 + dy, .006, '#96938c')
+          }
+          frame.push([new THREE.TorusGeometry(.29, .011, 4, 20).rotateY(Math.PI / 2).translate(0, .32, z), '#adaea9'])
+        }
+        tube(-.52, .32, -.45, 1, .035, '#444a51')
+        tube(-.45, .72, .03, .32, .045, '#47515a')
+        tube(.03, .32, .52, .32, .027, '#333638')
+        tube(.52, .32, .23, .73, .03, '#47515a')
+        tube(.03, .32, .28, .88, .036, '#47515a')
+        frame.push([new THREE.TorusGeometry(.088, .015, 5, 14).rotateY(Math.PI / 2).translate(.028, .32, .03), '#595858'])
+      }
+      bikeGeo = keep(painted([...frame, [new THREE.TorusGeometry(0.32, 0.03, 5, 16).rotateY(Math.PI / 2).translate(0, 0.32, -0.52), '#16171b'], [new THREE.TorusGeometry(0.32, 0.03, 5, 16).rotateY(Math.PI / 2).translate(0, 0.32, 0.52), '#16171b'],
       [fb(0.04, 0.04, 0.85, 0, 0.72, 0), '#5a6068'], [fb(0.04, 0.55, 0.04, 0, 0.5, 0.1).rotateX(0.5), '#5a6068'], [fb(0.12, 0.05, 0.25, 0, 0.88, 0.3), '#1a1a1e'], [fb(0.5, 0.04, 0.04, 0, 1.0, -0.45), '#2a2a30']]))
+    }
     return new THREE.Mesh(bikeGeo, vc({roughness: 0.5, metalness: 0.4}))
   }
   // a seated man: chair, legs, body, head; and the same man holding the morning paper up
@@ -466,17 +510,55 @@ export function dressTown(x: TownCtx): Town {
     const g = new THREE.Group(); g.position.set(kx, 0.17, kz); root.add(g)
     const body = ok('#5c6e66', '#5f646c')
     const box = keep(new THREE.BoxGeometry(1, 1, 1)), add = (m: THREE.Material, px: number, py: number, pz: number, sx: number, sy: number, sz: number) => { const o = new THREE.Mesh(box, m); o.position.set(px, py, pz); o.scale.set(sx, sy, sz); g.add(o); return o }
-    add(std(body, {roughness: 0.6, metalness: 0.2}), 0, 1.2, 0, 1.9, 2.4, 2.4)
+    // Bake panel seams, rain streaks and chipped enamel once, never consuming the street RNG.
+    const enamel = district ? keep(canvasTex(384, 384, c => {
+      const noise = mulberry(137)
+      const wash = c.createLinearGradient(0, 0, 0, 384)
+      wash.addColorStop(0, '#696969'); wash.addColorStop(.24, '#eeeeee'); wash.addColorStop(.84, '#dadada'); wash.addColorStop(1, '#838383')
+      c.fillStyle = wash; c.fillRect(0, 0, 384, 384)
+      for (let j = 0; j < 384; j += 48) {
+        c.fillStyle = '#777'; c.fillRect(j, 0, 2, 384); c.fillStyle = '#eee'; c.fillRect(j + 2, 0, 1, 384)
+      }
+      for (let i = 0; i < 1800; i++) {
+        c.fillStyle = noise() < .5 ? 'rgba(255,255,255,.28)' : 'rgba(40,34,32,.2)'
+        c.fillRect(noise() * 384, 384 * (1 - noise() ** 3), 1 + noise() * 3, 1 + noise() * 5)
+      }
+    })) : null
+    add(std(body, {map: enamel, roughness: 0.6, metalness: 0.2}), 0, 1.2, 0, 1.9, 2.4, 2.4)
     add(std('#e4e0d6'), 0, 2.48, 0, 2.6, 0.14, 3.2) // the roof overhang
     add(std('#3a3c42', {metalness: 0.4}), 1.2, 2.3, 0, 0.7, 0.05, 3.0) // the front canopy
     const wares = keep(canvasTex(256, 256, c => { c.fillStyle = '#2a2622'; c.fillRect(0, 0, 256, 256); const cols = ['#c86a5a', '#5a86b8', '#e8e4da', '#7aa07a', '#b86a9a', '#d8a06a', '#3a3e48', '#9a5a4a'].map(v => ok(v, '#9a948a'))
       for (let r = 0; r < 7; r++) for (let k = 0; k < 9; k++) { c.fillStyle = cols[(r * 5 + k * 3) % cols.length]!; c.fillRect(6 + k * 27.5, 8 + r * 35, 23, 30); c.fillStyle = 'rgba(255,255,255,.25)'; c.fillRect(8 + k * 27.5, 12 + r * 35, 15, 3)
-        if (district) label(c, 6 + k * 27.5, 8 + r * 35, 23, 30, r + k)
+        if (district) label(c, 6 + k * 27.5, 8 + r * 35, 23, 30, r + k, r === 5 || r === 6)
       }
-      if (district) for (let r = 0; r < 7; r++) shelfShade(c, 4 + r * 35, 256, 35)
+      if (district) {
+        for (let r = 0; r < 7; r++) {
+          shelfShade(c, 4 + r * 35, 256, 35)
+          for (let j = 0; j < 3; j++) {
+            c.fillStyle = '#d7cebb'; c.fillRect(22 + j * 84, 36 + r * 35, 14, 5)
+            c.fillStyle = '#3b3634'; c.fillRect(25 + j * 84, 38 + r * 35, 8, 1)
+          }
+        }
+        c.fillStyle = '#2c2926'
+        for (const x of [1, 85, 168, 251]) c.fillRect(x, 0, 4, 256)
+        const shade = c.createLinearGradient(0, 0, 0, 256)
+        shade.addColorStop(0, 'rgba(0,0,0,.68)'); shade.addColorStop(.33, 'rgba(0,0,0,0)'); shade.addColorStop(1, 'rgba(0,0,0,.4)')
+        c.fillStyle = shade; c.fillRect(0, 0, 256, 256)
+      }
     }))
     const front = new THREE.Mesh(keep(new THREE.PlaneGeometry(2.2, 1.7)), keep(new THREE.MeshBasicMaterial({map: wares, color: C('#ffe4c4').multiplyScalar(1.0), toneMapped: false}))); front.rotation.y = Math.PI / 2; front.position.set(0.96, 1.35, 0); g.add(front)
-    const fridge = new THREE.Mesh(keep(new THREE.PlaneGeometry(0.9, 1.6)), keep(new THREE.MeshBasicMaterial({map: keep(canvasTex(64, 128, c => { c.fillStyle = '#dfeaf2'; c.fillRect(0, 0, 64, 128); for (let r = 0; r < 5; r++) for (let k = 0; k < 6; k++) { c.fillStyle = ['#c84a3a', '#3a6aa8', '#e8e8e0', '#6a9a5a', '#c8783a'][(r + k) % 5]!; c.fillRect(4 + k * 10, 8 + r * 24, 7, 18) } c.fillStyle = 'rgba(255,255,255,.35)'; c.fillRect(0, 0, 8, 128) })), color: C('#ffffff').multiplyScalar(1.1), toneMapped: false})))
+    const fridge = new THREE.Mesh(keep(new THREE.PlaneGeometry(0.9, 1.6)), keep(new THREE.MeshBasicMaterial({map: keep(canvasTex(district ? 256 : 64, district ? 512 : 128, c => { if (district) c.scale(4, 4); c.fillStyle = district ? '#7a8084' : '#dfeaf2'; c.fillRect(0, 0, 64, 128); for (let r = 0; r < 5; r++) for (let k = 0; k < 6; k++) { c.fillStyle = ['#c84a3a', '#3a6aa8', '#e8e8e0', '#6a9a5a', '#c8783a'][(r + k) % 5]!; c.fillRect(4 + k * 10, 8 + r * 24, 7, 18)
+        if (district) {
+          c.fillRect(6 + k * 10, 5 + r * 24, 3, 4)
+          label(c, 4 + k * 10, 8 + r * 24, 7, 18, k, true)
+        }
+      }
+      if (district) {
+        for (let r = 0; r < 5; r++) shelfShade(c, 3 + r * 24, 64, 24)
+        c.strokeStyle = '#393e43'; c.lineWidth = 5; c.strokeRect(0, 0, 64, 128)
+        c.fillStyle = '#32383c'; c.fillRect(57, 48, 3, 32)
+      }
+      c.fillStyle = 'rgba(255,255,255,.35)'; c.fillRect(0, 0, 8, 128) })), color: C('#ffffff').multiplyScalar(1.1), toneMapped: false})))
     fridge.position.set(0.5, 0.97, 1.75); g.add(fridge)
     add(std('#d8dadc', {roughness: 0.3, metalness: 0.4}), 0.5, 0.95, 1.5, 1.0, 1.7, 0.45)
     // papers pegged along the side
@@ -489,7 +571,7 @@ export function dressTown(x: TownCtx): Town {
     })) : null
     const pap = inst(new THREE.PlaneGeometry(0.32, 0.44), keep(new THREE.MeshStandardMaterial({map: print, color: '#ffffff', side: THREE.DoubleSide, roughness: 0.9})), 16, g)
     for (let k = 0; k < 16; k++) { const side = k < 8 ? 1 : -1, j = k % 8; put(pap, k, -0.6 + j * 0.2, 1.9 - (j % 2) * 0.05, side * 1.22, 0, 1, 1, 1); pap.setColorAt(k, C(['#e8e2d4', '#d8d2c4', '#ece8de', '#c8c2b4'][j % 4]!)) } pap.count = 16
-    const sign = new THREE.Mesh(keep(new THREE.PlaneGeometry(2.4, 0.42)), keep(new THREE.MeshBasicMaterial({map: keep(canvasTex(256, 48, c => { c.fillStyle = '#1b1e26'; c.fillRect(0, 0, 256, 48); signMarks(c, 256, 48, '#efe8dc', rnd) })), toneMapped: false}))); sign.rotation.y = Math.PI / 2; sign.position.set(0.97, 2.25, 0); g.add(sign)
+    const sign = new THREE.Mesh(keep(new THREE.PlaneGeometry(2.4, 0.42)), keep(new THREE.MeshBasicMaterial({map: keep(canvasTex(256, 48, c => { c.fillStyle = '#1b1e26'; c.fillRect(0, 0, 256, 48); signMarks(c, 256, 48, '#efe8dc', rnd); if (district) { c.fillStyle = '#1b1e26'; c.fillRect(0, 0, 256, 48); c.strokeStyle = '#a4abae'; c.strokeRect(3, 3, 250, 42); c.font = 'bold 29px sans-serif'; c.textAlign = 'center'; c.fillStyle = '#efe8dc'; c.fillText('ΠΕΡΙΠΤΕΡΟ', 128, 35) } })), toneMapped: false}))); sign.rotation.y = Math.PI / 2; sign.position.set(district ? 1.56 : 0.97, 2.25, 0); g.add(sign)
     const crates = inst(fb(0.4, 0.3, 0.3, 0, 0.15, 0), std('#6a7280', {roughness: 0.7}), 5, g); for (let k = 0; k < 5; k++) put(crates, k, -0.4 + (k % 2) * 0.1, (Math.floor(k / 2)) * 0.31, -1.55 - (k % 2) * 0.35, rnd() * 0.3); crates.count = 5
     const gl = new THREE.Mesh(keep(new THREE.PlaneGeometry(6, 6).rotateX(-Math.PI / 2)), keep(new THREE.MeshBasicMaterial({map: glowTex, color: C('#ffc28a').multiplyScalar(0.7), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending}))); gl.position.set(2.2, 0.02, 0); g.add(gl)
   }
