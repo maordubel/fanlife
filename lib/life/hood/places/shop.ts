@@ -34,6 +34,7 @@ export type ShopPlan = {
   /** the shirt wall's hooks, in order along the wall (the renderer hangs a shirt on each) */ hooks: {x: number; z: number; face: number}[]
   /** the two window stands and the display stand by the door */ stands: {x: number; z: number; face: number}[]
   /** where the clerk works: at the new-arrivals table near the entrance, folding stock, on its far side so the way in stays clear (GOLD §21) */ clerk: {x: number; z: number; face: number; work: {x: number; z: number; y: number}}
+  /** the older fan of the heritage corner (GOLD §18, §19 "touches fabric, recognizes verified item"): at the ticket case, a hand on the glass */ elder: {x: number; z: number; face: number; work: {x: number; z: number; y: number}}
   ceiling: number
   y: number
 }
@@ -94,7 +95,7 @@ export function shopPlan(id: ShopId, x0: number, frontZ: number, dir: 1 | -1): S
   const stands = [{...P(1.8, 0.7), face: outward}, {...P(11.2, 0.7), face: outward}, {...P(4.0, 2.6), face: inward}]
   const lot = R(0, W, 0, D)
   const floor: Rect[] = [R(SHOP.wide / 2 - 1.25 - SHOP.door / 2, SHOP.wide / 2 - 1.25 + SHOP.door / 2, -0.8, 0.4), R(0.2, W - 0.2, 0.2, D - 0.2)]
-  return {id, lot, frontZ, door: {...P(5.25, 0), w: SHOP.door}, dir, rooms, floor, things, spots, hooks, stands, clerk: {...P(6.0, E + 4.05), face: outward, work: {...P(6.0, E + 3.25), y: SHOP.y + 0.9}}, ceiling: SHOP.ceiling, y: SHOP.y}
+  return {id, lot, frontZ, door: {...P(5.25, 0), w: SHOP.door}, dir, rooms, floor, things, spots, hooks, stands, clerk: {...P(6.0, E + 4.05), face: outward, work: {...P(6.0, E + 3.25), y: SHOP.y + 0.9}}, elder: (() => { const at = P(3.9, D - 0.95), work = P(3.05, D - 0.65); return {...at, face: Math.atan2(work.x - at.x, work.z - at.z), work: {...work, y: SHOP.y + 1.05}} })(), ceiling: SHOP.ceiling, y: SHOP.y}
 }
 
 const inside = (q: Rect, x: number, z: number) => x >= q.x0 && x <= q.x1 && z >= q.z0 && z <= q.z1

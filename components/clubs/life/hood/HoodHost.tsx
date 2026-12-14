@@ -5,6 +5,7 @@
  * `rush-render/stage.ts` the picture. This file owns the input and wires them; every string comes from `lib/life/hood/words.ts`.
  * Nothing here ends the game: a device that cannot draw the street shows a card, nothing else is a fail state.
  */
+import {idsOfYears, yearsOfSave} from '@/lib/life/hood/kitIds'
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
 import {HOOD, hoodLevel, hoodSpec, type HoodClub} from '@/lib/life/hood/level'
 import {openStep, personNear, startHood, stepHood, type HoodEvent, type HoodRun} from '@/lib/life/hood/run'
@@ -403,7 +404,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   const persist = useCallback((now = false) => {
     const run = runRef.current!
     const p = playRef.current
-    const ok = writeSave(storeRef.current, club.id, {...snapshot(run, shellRef.current.name, waypointRef.current, wearRef.current, {state: p.state, plan: p.plan, choice: p.choice}, clockRef.current, cardsRef.current, {shirts: shirtsRef.current, slip: slipRef.current, miss: missRef.current}), rev: cloudRev.current})
+    const ok = writeSave(storeRef.current, club.id, {...snapshot(run, shellRef.current.name, waypointRef.current, wearRef.current, {state: p.state, plan: p.plan, choice: p.choice}, clockRef.current, cardsRef.current, {shirts: shirtsRef.current, kits: idsOfYears(club.things, shirtsRef.current), slip: slipRef.current, miss: missRef.current}), rev: cloudRev.current})
     pushCloud(now ? 0 : 8000)
     setUnsaved(!ok)
     if (ok) failSeen.current = false
@@ -449,7 +450,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
     const run = runRef.current!
     restore(run, s)
     if (clockAt === undefined && typeof s.clock === 'number') clockRef.current = wrapDay(s.clock)
-    cardsRef.current = s.cards ?? []; setCards(cardsRef.current); shirtsRef.current = s.shirts ?? []; setShirts(shirtsRef.current); slipRef.current = s.slip ?? null
+    cardsRef.current = s.cards ?? []; setCards(cardsRef.current); shirtsRef.current = yearsOfSave(club.things, s); setShirts(shirtsRef.current); slipRef.current = s.slip ?? null
     // a decision saved before it was played comes back with the life (a reload mid-decision: the same promise, the same keep)
     missRef.current = s.miss ?? null
     // the story: a save from before it starts the story at its beginning; an open mission comes back where it stood
@@ -970,7 +971,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
     const run = runRef.current!
     if (s.effect?.startsWith('story:feel:')) { const fe = feelEffect(feelRef.current, {run, sl, play: playRef.current}, s.effect); if (fe.play !== playRef.current) setPlay(fe.play); showNotes(fe.notes) }
     // before a decision that can be missed, the whole life as it stands (story/miss.ts): Try again puts exactly this back
-    const pre = s.effect?.startsWith('story:accept:') ? snapshot(run, shellRef.current.name, waypointRef.current, wearRef.current, {state: playRef.current.state, plan: playRef.current.plan, choice: playRef.current.choice}, clockRef.current, cardsRef.current, {shirts: shirtsRef.current, slip: slipRef.current}) : null
+    const pre = s.effect?.startsWith('story:accept:') ? snapshot(run, shellRef.current.name, waypointRef.current, wearRef.current, {state: playRef.current.state, plan: playRef.current.plan, choice: playRef.current.choice}, clockRef.current, cardsRef.current, {shirts: shirtsRef.current, kits: idsOfYears(club.things, shirtsRef.current), slip: slipRef.current}) : null
     const before = playRef.current, out = applyEffect(run, sl, playRef.current, s.effect)
     if (out.play !== playRef.current) setPlay(out.play)
     const a = out.act

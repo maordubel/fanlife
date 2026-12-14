@@ -7,6 +7,7 @@
  *   U23 the basket (the register, the bag, the receipt, the tray; the terminal opens its real-shop half)
  *   U25 the virtual purchase (balance before and after, the exact items).  U24 lives in `LeaveCard`.
  */
+import {elderKnows} from '@/lib/life/hood/stores'
 import {useState} from 'react'
 import type {AccItem, Item, ShirtItem, Store} from '@/lib/life/hood/stores'
 import {checkout} from '@/lib/life/hood/stores'
@@ -127,7 +128,7 @@ export function ShopModal({w, store, mode, held, wearing, basket, onMode, onAdd,
           <CardBtn primary onClick={onArchive} life="hood-shop-archive">{w('hood.shop.archive')}</CardBtn>
           <CardBtn quiet onClick={onClose} life="hood-shop-close">{w('hood.shop.close')}</CardBtn>
         </>}>
-        {k ? <div className={st.heritage}><img src={k.src} alt="" decoding="async" /><p><b>{k.season}</b> {w('hood.shop.heritage.line')}</p></div> : <p className={st.note}>{w('hood.shop.heritage.none')}</p>}
+        {k ? <div className={st.heritage}><img src={k.src} alt="" decoding="async" /><p><b>{k.season}</b> {w('hood.shop.heritage.line')}</p>{elderKnows(k) && <p className={st.note} data-life="hood-shop-elder"><b>{w('hood.shop.elder.who')}</b> {w('hood.shop.elder.line')}</p>}</div> : <p className={st.note}>{w('hood.shop.heritage.none')}</p>}
       </LgCard>
     )
   }

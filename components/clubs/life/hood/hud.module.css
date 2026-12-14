@@ -272,6 +272,11 @@ button.thing:active, .iconBtn:active, .pause:active { transform: scale(.9); }
   .top { grid-template-columns: minmax(0, 23rem) 1fr auto; }
   .side { grid-column: 3; }
   .job b { font-size: var(--t-md); -webkit-line-clamp: 1; }
+  /* the masthead on one line (ui-critique R4: its foot reached y 134 of a 78px band): the job, then the stub beside it */
+  .mast { grid-column: 1 / 3; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--s-3); padding-block: 0; }
+  .jobRow { min-block-size: 48px; padding-block: 0; }
+  .tick { grid-column: 1 / -1; padding-block: 2px 4px; }
+  .stub { margin: 0; min-block-size: 48px; padding-inline: var(--s-3) 0; border-block-start: 0; border-inline-start: 1.5px dashed var(--rule); background: none; max-inline-size: 22rem; }
   .act[data-id='sprint'] { --size: 70px; }
   .act[data-id='talk'] { --size: 58px; }
   .act[data-id='cam'], .act[data-id='bag'] { --size: 48px; }

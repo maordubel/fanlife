@@ -101,3 +101,10 @@ export function commit(b: Basket, s: Store, ward: WardState): {bought: number[];
   }
   return {bought: [...bought].sort((x, y) => x - y), flags, money: c.after}
 }
+
+/**
+ * The older fan at the heritage case says "I remember that shirt" only of a shirt the archive has verified: a row of the
+ * kit index (it has an id) drawn from an exact reconstruction (GOLD §19: "only if verified memory binding"). Of anything
+ * else he says nothing; no memory is invented for a shirt the archive cannot vouch for.
+ */
+export const elderKnows = (k: KitThing | null | undefined): boolean => !!k?.id && !!k.src
