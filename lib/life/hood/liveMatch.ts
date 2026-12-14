@@ -31,7 +31,7 @@ export type LiveEv = {
   sure: boolean
   /** always false: a goal with no recorded minute is never put on the clock (GOLD 12); kept so a save or a caller that
    *  reads it gets a plain answer */
-  staged: boolean
+  staged?: false
 }
 export type Timeline = {events: LiveEv[]; seconds: number; ours: number; theirs: number; /** one side has every goal: the running score is certain */ certain: boolean; us: 'home' | 'away' | null; /** how much of the night's order is on record: every goal minuted (`recorded`), some (`partial`), or the score alone (`result`); no goals is `recorded` */ order: 'recorded' | 'partial' | 'result'}
 /** the whole match on the glass, kick-off to the whistle (seconds of play): the one constant of the clock; 45′ is half of it */
@@ -73,10 +73,10 @@ export function timeline(night: ArchiveRef | null | undefined, o: {seconds?: num
   const allMinuted = theirs === 0 && names.length === ours && names.every(x => x.minute !== null)
   let us = 0, them = 0
   const events: LiveEv[] = raws.map(r => {
-    if (r.rank === 1) return {kind: 'half' as const, t: r.t!, minute: null, scorer: null, us, them, sure: theirs === 0 && (ours === 0 || allMinuted), staged: false}
-    if (r.rank === 2) return {kind: 'end' as const, t: S, minute: null, scorer: null, us: ours, them: theirs, sure: true, staged: false}
+    if (r.rank === 1) return {kind: 'half' as const, t: r.t!, minute: null, scorer: null, us, them, sure: theirs === 0 && (ours === 0 || allMinuted), staged: false as const}
+    if (r.rank === 2) return {kind: 'end' as const, t: S, minute: null, scorer: null, us: ours, them: theirs, sure: true, staged: false as const}
     if (r.kind === 'goal') us++; else them++
-    return {kind: r.kind, t: r.t!, minute: r.minute, scorer: r.scorer, us, them, sure: certain && allMinuted, staged: false}
+    return {kind: r.kind, t: r.t!, minute: r.minute, scorer: r.scorer, us, them, sure: certain && allMinuted, staged: false as const}
   })
   const lived = events.filter(e => e.kind === 'goal' || e.kind === 'against').length
   return {events, seconds: S, ours, theirs, certain, us: m.us, order: lived === ours + theirs ? 'recorded' : lived === 0 ? 'result' : 'partial'}
