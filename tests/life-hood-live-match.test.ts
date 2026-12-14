@@ -102,3 +102,32 @@ describe('LIFE · the match is lived at the ground: when the chapter may finish'
     for (const e of afterLeaving(tl, 0)) expect(liveLine(e, o('heard'))).not.toMatch(/\d/)
   })
 })
+
+describe('LIFE · recorded against staged (audit 14.12, P0 historical truth)', () => {
+  it('a result alone: every goal staged, the night says so once, the order is "result"', () => {
+    const t = timeline(night(2, 1)), g = goals(t)
+    expect(t.order).toBe('result'); expect(g.every(e => e.staged)).toBe(true)
+    expect(g.filter(e => e.note)).toHaveLength(1)
+    const lines = g.map(e => liveLine(e, o('heard')))
+    expect(lines.filter(l => l.includes(hoodWord('hood.md.staged')))).toHaveLength(1)
+    expect(g.every(e => !e.sure)).toBe(true) // both sides scored: no running score
+  })
+  it('every goal minuted: nothing staged, no note, the order is "recorded"', () => {
+    const t = timeline(night(3, 0, 'home', [{name: 'A', minute: 12}, {name: 'B', minute: 47}, {name: 'C', minute: 90}]))
+    expect(t.order).toBe('recorded'); expect(t.events.some(e => e.staged || e.note)).toBe(false)
+    expect(timeline(night(0, 0)).order).toBe('recorded')
+  })
+  it('ours minuted, theirs not: "partial", only their goals staged', () => {
+    const t = timeline(night(1, 2, 'home', [{name: 'A', minute: 86}])), g = goals(t)
+    expect(t.order).toBe('partial')
+    expect(g.filter(e => e.kind === 'goal').every(e => !e.staged)).toBe(true)
+    expect(g.filter(e => e.kind === 'against').every(e => e.staged)).toBe(true)
+  })
+  it('a goal in stoppage time or extra time keeps its minute and lands before the whistle, in order', () => {
+    for (const sc of [[{name: 'A', minute: 30}, {name: 'B', minute: 93}], [{name: 'A', minute: 95}, {name: 'B', minute: 118}]]) {
+      const t = timeline(night(2, 0, 'home', sc)), g = goals(t), end = t.events[t.events.length - 1]!
+      expect(g.map(e => e.minute)).toEqual(sc.map(x => x.minute)); expect(g.every(e => e.t < end.t)).toBe(true)
+      expect(g[0]!.t).toBeLessThanOrEqual(g[1]!.t); expect(t.order).toBe('recorded')
+    }
+  })
+})

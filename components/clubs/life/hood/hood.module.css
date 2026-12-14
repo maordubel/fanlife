@@ -878,6 +878,7 @@
 
 /* the match's clock on the glass: the minute only, never a score */
 .lgMatchClock { position: absolute; inset-block-start: calc(64px + var(--lg-safe-t, 0px)); inset-inline-end: 12px; padding: 4px 10px; border-radius: 12px; font-family: var(--lg-head); font-size: 1rem; letter-spacing: .05em; font-variant-numeric: tabular-nums; pointer-events: none; }
+.lgMatchClock small { display: block; font-size: .62rem; letter-spacing: .12em; text-transform: uppercase; opacity: .78; border-block-start: 1px dashed currentColor; margin-block-start: 2px; padding-block-start: 2px; }
 @media (min-width: 900px) { .lgMatchClock { inset-block-start: 24px; inset-inline-end: 24px; } }
 
 /* the goal's line: the title of the goal film, large, from the first shot to the last */
