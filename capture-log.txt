@@ -1,0 +1,45 @@
+open failed tall-hapoel-tel-aviv-1750 page.waitForFunction: Timeout 240000ms exceeded.
+clear: the street never showed
+shot failed tall-hapoel-tel-aviv-2130-start page.screenshot: Timeout 180000ms exceeded.
+Call log:
+  - taking page screenshot
+shot tall-hapoel-tel-aviv-2130-start 16:34:29
+shot tall-hapoel-tel-aviv-2130-place-home 16:35:23
+shot tall-hapoel-tel-aviv-2130-place-kiosk 16:37:51
+shot tall-hapoel-tel-aviv-2130-place-corner 16:37:53
+shot tall-hapoel-tel-aviv-2130-place-school 16:37:54
+shot tall-hapoel-tel-aviv-2130-place-pitch 16:37:55
+shot tall-hapoel-tel-aviv-2130-place-ground 16:37:57
+shot tall-hapoel-tel-aviv-2130-place-hall 16:37:58
+shot tall-hapoel-tel-aviv-2130-place-club-store 16:37:59
+shot tall-hapoel-tel-aviv-2130-place-fanlife-store 16:38:00
+shot tall-hapoel-tel-aviv-2130-place-cafe 16:38:02
+shot tall-hapoel-tel-aviv-2130-place-workshop 16:38:03
+shot tall-hapoel-tel-aviv-2130-place-ticket 16:38:04
+shot tall-hapoel-tel-aviv-2130-place-office 16:38:05
+shot tall-hapoel-tel-aviv-2130-place-media 16:38:07
+shot tall-hapoel-tel-aviv-2130-place-station 16:38:08
+shot tall-hapoel-tel-aviv-2130-place-adult_home 16:38:09
+shot tall-hapoel-tel-aviv-2130-place-business 16:38:11
+shot tall-hapoel-tel-aviv-2130-place-training 16:38:12
+shot tall-hapoel-tel-aviv-2130-place-park 16:38:13
+shot tall-hapoel-tel-aviv-2130-shop-club-floor 16:38:14
+shot tall-hapoel-tel-aviv-2130-shop-club-heritage 16:38:16
+shot tall-hapoel-tel-aviv-2130-shop-fanlife-floor 16:38:17
+shot tall-hapoel-tel-aviv-2130-shop-fanlife-heritage 16:38:18
+shot tall-hapoel-tel-aviv-2130-stand 16:38:20
+open failed tall-hapoel-tel-aviv-1230 page.waitForFunction: Timeout 240000ms exceeded.
+clear: the street never showed
+clip failed tall walk-street-noon page.screenshot: Timeout 120000ms exceeded.
+Call log:
+  - taking page screenshot
+  - waiting for fonts to load...
+  - fonts loaded
+
+
+--- server ---
+  ▲ Next.js 14.2.35
+  - Local:        http://localhost:3229
+
+ ✓ Starting...
+ ✓ Ready in 409ms
