@@ -9,6 +9,8 @@
  *  · the order of our goals and theirs is recorded nowhere unless one side did not score. So a RUNNING score is
  *    printed only when one side has all the goals (`certain`); otherwise a goal is announced without a tally and the
  *    score first appears at the whistle. Half-time carries a score only when it is known.
+ *  · GOLD 12 (binding, 11.12.2026): a goal the row gives no minute is NOT lived on the clock (no invented order or
+ *    minute); the night plays on in neutral atmosphere and the whistle reveals the record's score (`order`).
  * The timeline ends exactly on the row's score. Same row, same timeline.
  */
 import type {ArchiveRef, MatchFacts} from '@/lib/life/universal/types'
@@ -27,11 +29,9 @@ export type LiveEv = {
   them: number
   /** the running score may be printed with this event */
   sure: boolean
-  /** STAGED: the archive does not record when this goal came (no minute), so its place on the clock is the game's
-   *  own. Said so in words and on the glass (audit 14.12, P0 historical truth); the score it ends on is the record's. */
+  /** always false: a goal with no recorded minute is never put on the clock (GOLD 12); kept so a save or a caller that
+   *  reads it gets a plain answer */
   staged: boolean
-  /** the first staged goal of the night: the one line that says so in words (the glass says it all match long) */
-  note?: boolean
 }
 export type Timeline = {events: LiveEv[]; seconds: number; ours: number; theirs: number; /** one side has every goal: the running score is certain */ certain: boolean; us: 'home' | 'away' | null; /** how much of the night's order is on record: every goal minuted (`recorded`), some (`partial`), or the score alone (`result`); no goals is `recorded` */ order: 'recorded' | 'partial' | 'result'}
 /** the whole match on the glass, kick-off to the whistle (seconds of play): the one constant of the clock; 45′ is half of it */
@@ -49,8 +49,6 @@ export function goalPlan(m: MatchFacts | null | undefined): {ours: number; their
   return {ours, theirs, scorers, clocked: theirs === 0 && ours > 0 && scorers.length === ours && scorers.every(x => x.minute !== null)}
 }
 
-const fnv = (s: string): number => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) } return h >>> 0 }
-const prng = (seed: number) => () => { seed = (seed + 1831565813) >>> 0; let t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296 }
 /** the clock position of a recorded minute: 45′ is half-time, 90′ is just before the whistle */
 const atMinute = (min: number, S: number): number => { const m = Math.max(0, Math.min(90, min)); return m <= 45 ? S * 0.5 * (m / 45) : S * (0.5 + 0.46 * ((m - 45) / 45)) }
 
@@ -66,25 +64,22 @@ export function timeline(night: ArchiveRef | null | undefined, o: {seconds?: num
   for (let i = 0; i < theirs; i++) raws.push({kind: 'against', t: null, minute: null, scorer: null, rank: 0})
   // the goals with no recorded minute take evenly spaced places; which side takes which is decided by the row's id, so it
   // is the same every time (and, when one side has every goal, there is nothing to decide)
-  const loose = raws.filter(r => r.t === null), rnd = prng(fnv(night.factId))
-  const sides = loose.map(r => r.kind)
-  for (let i = sides.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [sides[i], sides[j]] = [sides[j]!, sides[i]!] }
-  const ourLoose = loose.filter(r => r.kind === 'goal'), theirLoose = loose.filter(r => r.kind === 'against')
-  sides.forEach((k, i) => { const r = (k === 'goal' ? ourLoose : theirLoose).shift()!; r.t = S * (0.1 + 0.8 * ((i + 0.5) / sides.length)) })
-  // (an `ourLoose` entry keeps its own scorer: the list is in order, and the shuffle only chooses places)
+  // GOLD 12 (binding, 11.12.2026): "Unknown historical minutes are never interpolated … with result-only evidence, use
+  // neutral match atmosphere and reveal the final result." A goal the archive gives no minute is not lived on the clock
+  // at all: the crowd plays on, and the whistle tells the score the record holds.
+  for (let i = raws.length - 1; i >= 0; i--) if (raws[i]!.t === null) raws.splice(i, 1)
   raws.push({kind: 'goal', t: S * 0.5, minute: null, scorer: null, rank: 1}, {kind: 'goal', t: S, minute: null, scorer: null, rank: 2})
   raws.sort((a, b) => a.t! - b.t! || a.rank - b.rank)
-  const allMinuted = names.length === ours && names.every(x => x.minute !== null)
+  const allMinuted = theirs === 0 && names.length === ours && names.every(x => x.minute !== null)
   let us = 0, them = 0
   const events: LiveEv[] = raws.map(r => {
     if (r.rank === 1) return {kind: 'half' as const, t: r.t!, minute: null, scorer: null, us, them, sure: theirs === 0 && (ours === 0 || allMinuted), staged: false}
     if (r.rank === 2) return {kind: 'end' as const, t: S, minute: null, scorer: null, us: ours, them: theirs, sure: true, staged: false}
     if (r.kind === 'goal') us++; else them++
-    return {kind: r.kind, t: r.t!, minute: r.minute, scorer: r.scorer, us, them, sure: certain, staged: r.minute === null}
+    return {kind: r.kind, t: r.t!, minute: r.minute, scorer: r.scorer, us, them, sure: certain && allMinuted, staged: false}
   })
-  const first = events.find(e => e.staged); if (first) first.note = true
-  const goals = events.filter(e => e.kind === 'goal' || e.kind === 'against'), minuted = goals.filter(e => !e.staged).length
-  return {events, seconds: S, ours, theirs, certain, us: m.us, order: minuted === goals.length ? 'recorded' : minuted === 0 ? 'result' : 'partial'}
+  const lived = events.filter(e => e.kind === 'goal' || e.kind === 'against').length
+  return {events, seconds: S, ours, theirs, certain, us: m.us, order: lived === ours + theirs ? 'recorded' : lived === 0 ? 'result' : 'partial'}
 }
 
 /** the events that have happened by clock second `t` (inclusive) */
@@ -112,10 +107,9 @@ export function liveLine(e: LiveEv, o: {way: Way; club: string; rival: string; w
   const v = {scorer: e.scorer, minute: ord, club: o.club, opponent: o.rival, us: String(e.us), them: String(e.them), tally: tally ? fill(tally, {us: String(e.us), them: String(e.them), club: o.club, opponent: o.rival}) : null}
   if (e.kind === 'half') return fill(word('hood.md.half'), v)
   if (e.kind === 'end') return fill(word(`hood.md.end.${o.result ?? 'drew'}`), v)
-  const staged = (line: string) => (e.note && o.has('hood.md.staged') ? `${line} ${word('hood.md.staged')}` : line)
-  if (e.kind === 'against') return staged(fill(word(`hood.md.${o.way}.them`), v))
+  if (e.kind === 'against') return fill(word(`hood.md.${o.way}.them`), v)
   const base = `hood.md.${o.way}.us`, key = e.scorer && e.minute !== null && e.sure && o.has(`${base}.full`) ? `${base}.full` : e.scorer ? `${base}.part` : `${base}.anon`
-  return staged(fill(word(key), v))
+  return fill(word(key), v)
 }
 
 /** the minute on the clock of the glass at second `t` of the match: 0 to 90, the minute only, never a score */
