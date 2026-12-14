@@ -1,0 +1,36 @@
+open failed wide-st-pauli-1750 page.waitForFunction: Timeout 240000ms exceeded.
+clear: the street never showed
+shot wide-st-pauli-2130-start 16:21:47
+shot wide-st-pauli-2130-place-home 16:23:34
+shot wide-st-pauli-2130-place-kiosk 16:24:21
+shot wide-st-pauli-2130-place-corner 16:24:55
+shot wide-st-pauli-2130-place-school 16:26:30
+shot wide-st-pauli-2130-place-pitch 16:28:05
+shot wide-st-pauli-2130-place-ground 16:29:19
+shot wide-st-pauli-2130-place-club-store 16:30:37
+shot wide-st-pauli-2130-place-fanlife-store 16:31:38
+shot wide-st-pauli-2130-place-cafe 16:32:47
+shot wide-st-pauli-2130-place-workshop 16:33:40
+shot wide-st-pauli-2130-place-ticket 16:34:41
+shot wide-st-pauli-2130-place-office 16:35:42
+shot wide-st-pauli-2130-place-media 16:37:00
+shot wide-st-pauli-2130-place-station 16:37:45
+shot wide-st-pauli-2130-place-adult_home 16:38:37
+shot wide-st-pauli-2130-place-business 16:39:31
+shot wide-st-pauli-2130-place-training 16:40:36
+shot wide-st-pauli-2130-place-park 16:41:23
+shot wide-st-pauli-2130-shop-club-floor 16:42:20
+shot wide-st-pauli-2130-shop-club-heritage 16:43:12
+shot wide-st-pauli-2130-shop-fanlife-floor 16:44:03
+shot wide-st-pauli-2130-shop-fanlife-heritage 16:44:48
+shot wide-st-pauli-2130-stand 16:45:15
+open failed wide-st-pauli-1230 page.waitForFunction: Timeout 240000ms exceeded.
+clear: the street never showed
+clip wide terrace-night 120 frames
+
+--- server ---
+  ▲ Next.js 14.2.35
+  - Local:        http://localhost:3229
+
+ ✓ Starting...
+ ✓ Ready in 349ms
