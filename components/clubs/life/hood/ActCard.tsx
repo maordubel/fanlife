@@ -10,7 +10,7 @@
  * offers one more go, never a penalty. Colours are the card's own tokens or the scenes' look file, never written here.
  */
 import {useEffect, useRef, useState} from 'react'
-import {HINT_AFTER_S, KICK, COINS, ECHO, RADIO, actDone, actInput, actLeft, actMeter, actResult, actStep, actTap, actTier, actWords, boardNow, drawerWindow, gapOf, lastLeft, newAct, onSill, beatOff, stickerX, DRAWER, type ActCue, type ActResult, type ActState, type Pt} from '@/lib/life/hood/acts/acts'
+import {actBark, HINT_AFTER_S, KICK, COINS, ECHO, RADIO, actDone, actInput, actLeft, actMeter, actResult, actStep, actTap, actTier, actWords, boardNow, drawerWindow, gapOf, lastLeft, newAct, onSill, beatOff, stickerX, DRAWER, type ActCue, type ActResult, type ActState, type Pt} from '@/lib/life/hood/acts/acts'
 import {DEMO, hudOf, statOf, storyLineOf} from '@/lib/life/hood/acts/shell'
 import {demoCursor, demoInputs, demoOf, type Stroke} from '@/lib/life/hood/acts/demos'
 import {SCENE_PX, sceneOf} from '@/lib/life/hood/acts/scenes'
@@ -102,7 +102,7 @@ export function ActCard({w, act, seed, mode, v, level = 0, reduced = false, onDo
   const live = () => flow.phase === 'play' && !actDone(st.current)
   /** one more go: the same act on the next seed of this life (never the same table twice), the juice fresh, straight into the count */
   const again = () => { st.current = newAct(act, {seed: seed + goes + 1, mode, v, level}); juice.current = newJuice(); idle.current = 0; endAt.current = null; setHint(false); setOutcome(null); setGoes(goes + 1); flow.retry() }
-  const s = st.current, words = actWords(s), tier = outcome?.tier ?? null
+  const s = st.current, words = actWords(s), tier = outcome?.tier ?? null, barkKey = flow.phase === 'play' ? actBark(s) : null
   const canAgain = tier !== null && tier !== 'clean' && goes < ACT_AGAIN
   const playfield = (
     <canvas ref={cv} width={px.w} height={px.h} role="img" aria-label={w(`story.act.${act}.scene`)} data-life="act-canvas"
@@ -113,7 +113,7 @@ export function ActCard({w, act, seed, mode, v, level = 0, reduced = false, onDo
   return (
     <div ref={box} className={css.lgAct} data-tier={tier ?? undefined}>
       <ActShell w={w} act={act} flow={flow} hud={hudOf(s)} streak={juice.current.streak} outcome={outcome} canRetry={canAgain} reduced={reduced}
-        aspect={px.w / px.h} playfield={playfield} tapLabel={w(`story.act.${act}.tap`)} hint={hint ? w(words.hint) : null}
+        aspect={px.w / px.h} playfield={playfield} tapLabel={w(`story.act.${act}.tap`)} hint={barkKey ? w(barkKey) : hint ? w(words.hint) : null}
         onTap={() => { if (!live()) return; juiceTouch(juice.current, {x: 0.5, y: 0.5}); feel(actTap(st.current), 'touch', null) }}
         onRetry={again} onContinue={() => onDone(actResult(st.current))} onLeave={() => onDone(actResult(st.current))} />
     </div>

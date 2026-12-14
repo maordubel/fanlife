@@ -138,6 +138,7 @@ import {ActCard} from './ActCard'
 import {ActWorld} from './acts3d/ActWorld'
 import {anchorFor, def3d, isInWorld, toLocal, type ArenaFrame} from '@/lib/life/hood/acts3d'
 import {actAfterSay, actVariant, type ActId} from '@/lib/life/hood/story/script'
+import {wayActNow, wayActVariant} from '@/lib/life/hood/story/way-acts'
 import {actLevel, type ActResult} from '@/lib/life/hood/acts/acts'
 import {missionActEffects} from '@/lib/life/hood/story/script/act-owner'
 import {reactionKey, sprayPalette, type SprayResult} from '@/lib/life/hood/spray'
@@ -930,7 +931,10 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
         persist()
       } else if (e.k === 'step') {
         setObjIx(openStep(run))
-        if (run.job === 'active' && j && e.next > j.from) { setPlay(stepDone(playRef.current)); showBanner('minor', w('hood.banner.step')); cue('objective') }
+        if (run.job === 'active' && j && e.next > j.from) { setPlay(stepDone(playRef.current)); showBanner('minor', w('hood.banner.step')); cue('objective')
+          // the way's own game opens on the step it belongs to (way-acts.ts): the thing fetched is used, the place reached is played
+          { const pl = playRef.current, [mid, ap] = (pl.plan ?? '').split('/'), mm = mid ? missionById(mid) : null, wa = wayActNow(mm, ap, e.next - 1 - j.from)
+            if (wa && mm && mm.approaches.find(x => x.id === ap)?.steps[wa.at]?.do !== 'talk' && !pl.state.flags[`act:${mid}`]) setAct(wa.act) } }
         persist()
       } else if (e.k === 'pickup') {
         // a sticker in the street is a man who wore the shirt in the year this life has reached (THE ALBUM's own stickers)
@@ -968,7 +972,12 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
 
   const endTalk = useCallback(() => {
     setTalk(null); go({t: 'talkEnd'})
-    { const a = actAfterSay(sayRef.current); sayRef.current = null; if (a && playRef.current.plan && !playRef.current.state.flags[`act:${playRef.current.plan.split('/')[0]}`]) setAct(a) }
+    { const say = sayRef.current, a = actAfterSay(say), pl = playRef.current; sayRef.current = null
+      if (pl.plan && !pl.state.flags[`act:${pl.plan.split('/')[0]}`]) {
+        if (a) setAct(a)
+        // a way that is a word with somebody plays its game when the word is said (way-acts.ts)
+        else { const [mid, ap] = pl.plan.split('/'), mm = missionById(mid!), ix = mm?.approaches.find(x => x.id === ap)?.steps.findIndex(st => st.do === 'talk' && st.say === say) ?? -1, wa = ix >= 0 ? wayActNow(mm, ap, ix) : null; if (wa) setAct(wa.act) }
+      } }
     window.setTimeout(persist, 0)
     afterward()
   }, [go, persist, afterward])
@@ -2056,8 +2065,8 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
         <p>{w('hood.fork.sub', {here: String(play.state.age), there: String(cloudFork.save.story?.state.age ?? '?')})}</p></LgCard>}
       {leave && <LeaveCard w={w} leave={leave} onStay={() => setLeave(null)} />}
       <Indicators w={w} items={inds} stamp={stamp} name={who => namesRef.current[who as PersonId] ?? ((CAST_WHO as readonly string[]).includes(who) ? castName(club.id, who as CastWho, packNamesOf(club), hoodWord) : null) ?? hoodWord(`hood.who.${who}`)} />
-      {playAct && screen === 'playing' && !world && <ActCard w={w} act={playAct} seed={(club.id.length * 7919 + play.state.week * 31 + play.state.age) >>> 0} mode={play.plan?.endsWith('/shoot') ? 'shoot' : 'pass'} v={actVariant(play.plan?.split('/')[0], playAct)} level={actLevel(play.state.flags)} reduced={reducedEff} onDone={actDone} />}
-      {playAct && screen === 'playing' && world && <ActWorld key={playAct} w={w} act={playAct} seed={(club.id.length * 7919 + play.state.week * 31 + play.state.age) >>> 0} mode={play.plan?.endsWith('/shoot') ? 'shoot' : 'pass'} v={actVariant(play.plan?.split('/')[0], playAct)} level={actLevel(play.state.flags)} reduced={reducedEff} anchor={world.anchor} from={world.from} frameRef={arenaRef}
+      {playAct && screen === 'playing' && !world && <ActCard w={w} act={playAct} seed={(club.id.length * 7919 + play.state.week * 31 + play.state.age) >>> 0} mode={play.plan?.endsWith('/shoot') ? 'shoot' : 'pass'} v={actVariant(play.plan?.split('/')[0], playAct) ?? wayActVariant(missionById(play.plan?.split('/')[0] ?? ''), play.plan?.split('/')[1], playAct)} level={actLevel(play.state.flags)} reduced={reducedEff} onDone={actDone} />}
+      {playAct && screen === 'playing' && world && <ActWorld key={playAct} w={w} act={playAct} seed={(club.id.length * 7919 + play.state.week * 31 + play.state.age) >>> 0} mode={play.plan?.endsWith('/shoot') ? 'shoot' : 'pass'} v={actVariant(play.plan?.split('/')[0], playAct) ?? wayActVariant(missionById(play.plan?.split('/')[0] ?? ''), play.plan?.split('/')[1], playAct)} level={actLevel(play.state.flags)} reduced={reducedEff} anchor={world.anchor} from={world.from} frameRef={arenaRef}
         onDone={(r, end) => { const sm = runRef.current?.sim; if (end && sm) { sm.x = end.x; sm.z = end.z; sm.vx = 0; sm.vz = 0 } arenaRef.current = null; actDone(r) }} />}
       {screen === 'spray' && <SprayWall w={w} palette={sprayPal} cue={cue} onDone={sprayDone} world={sprayWorld ? {...sprayWorld, frameRef: arenaRef} : null} />}
       {firstLine && <div key={firstLine.id} className={css.lgFirst} role="status" data-life="hood-first"><b>{w('hood.first.label')}</b><span>{w(firstLine.key)}</span><button type="button" className="min-h-tap" onClick={() => setFirstLine(null)}>{w('hood.first.close')}</button></div>}

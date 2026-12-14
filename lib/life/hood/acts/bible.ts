@@ -28,7 +28,7 @@
  * chapter's own (`script:Fnn:*`); a card's replay is filed under the card by `act-owner.ts`.
  */
 import type {ActCue, ActResult, Pt} from './acts'
-import {registerAct, type ExtraState, type Ink} from './registry'
+import {bark, registerAct, type ExtraState, type Ink} from './registry'
 import {squashed} from './juice'
 
 const seeded = (seed: number) => { let r = (seed >>> 0) || 1; return () => { r = (Math.imul(r, 1103515245) + 12345) >>> 0; return (r >>> 8) / 16777216 } }
@@ -67,12 +67,13 @@ function rebuildSettle(s: Rebuild): ActCue[] {
   if (!allSet(s) || s.held !== null) return []
   if (s.shoves < shovesOf(s)) return []
   s.err = rebuildErr(s)
-  if (s.act === 'cup-table') { s.phase = 'toast'; s.pt = 0; return ['reveal'] }
+  if (s.act === 'cup-table') { s.phase = 'toast'; s.pt = 0; bark(s, 'bar'); return ['reveal'] }
   s.done = true; return ['keep']
 }
 function placeAt(s: Rebuild, i: number, p: Pt): ActCue[] {
   const q = s.pieces[i]!
   q.p = {x: clamp(p.x, 0.06, 0.94), y: clamp(p.y, 0.14, 0.8)}; q.set = true
+  bark(s, dist(q.p, q.home) <= REBUILD.ok ? 'spot-on' : dist(q.p, q.home) <= REBUILD.ok * 2.5 ? 'near' : 'nah')
   return ['sticker', ...rebuildSettle(s)]
 }
 function rebuildDef(id: 'chalk-goal' | 'cup-table') {
@@ -86,7 +87,7 @@ function rebuildDef(id: 'chalk-goal' | 'cup-table') {
       // the rival fan leans over and shoves a piece across the line (only a piece you have set down)
       if (s.phase === 'place' && s.shoves < shovesOf(s) && s.pt >= s.nextShove) {
         const set = s.pieces.map((q, i) => ({q, i})).filter(x => x.q.set && x.i !== s.held)
-        if (set.length) { const {q} = set[(s.shoves * 3 + 1) % set.length]!; q.p = {x: clamp(q.p.x + (q.p.x < 0.5 ? REBUILD.shoveBy : -REBUILD.shoveBy), 0.06, 0.94), y: q.p.y}; q.set = false; s.shoves++; s.shovedAt = s.t; ev.push('bounce') }
+        if (set.length) { const {q} = set[(s.shoves * 3 + 1) % set.length]!; q.p = {x: clamp(q.p.x + (q.p.x < 0.5 ? REBUILD.shoveBy : -REBUILD.shoveBy), 0.06, 0.94), y: q.p.y}; q.set = false; s.shoves++; s.shovedAt = s.t; bark(s, 'shove'); ev.push('bounce') }
         s.nextShove = s.pt + REBUILD.shoveEvery
       }
       if (s.phase === 'toast') {
@@ -176,20 +177,22 @@ function trialsCut(s: Trials, side: 'L' | 'R' | null): ActCue[] {
   if (Math.abs(dt) > TRIALS.win - 0.05 * s.lv) return []
   const ok = side === null || side === s.sides[s.cone]
   if (ok) s.cut++; else s.clipped++
+  bark(s, ok ? (s.cut >= 3 && s.clipped === 0 ? 'flying' : 'cut') : 'clip')
   s.cone++
   const ev: ActCue[] = [ok ? 'kick' : 'gauge-down']
   if (s.cone >= TRIALS.cones) ev.push(...trialsNext(s, 'tackle'))
   return ev
 }
 function trialsTackle(s: Trials): ActCue[] {
-  if (trialsLoose(s)) { s.tackled = true; return ['kick', ...trialsNext(s, 'fifty')] }
-  s.fouls++
+  if (trialsLoose(s)) { s.tackled = true; bark(s, 'tackle'); return ['kick', ...trialsNext(s, 'fifty')] }
+  s.fouls++; bark(s, 'foul')
   return s.fouls >= 2 ? ['whistle', ...trialsNext(s, 'fifty')] : ['whistle']
 }
 function trialsFifty(s: Trials): ActCue[] {
   if (s.fifty) return []
   const y = fiftyY(s.pt)
   s.fifty = y >= TRIALS.fiftyWin[0] && y <= TRIALS.fiftyWin[1] ? 'won' : 'lost'
+  bark(s, s.fifty)
   return [s.fifty === 'won' ? 'kick' : 'bounce', ...trialsNext(s, 'sign')]
 }
 function trialsSign(s: Trials, d: number): ActCue[] {
@@ -303,11 +306,11 @@ function runDef(id: Run['act']) {
         for (const c of s.crowd) { c.x += c.v * dt; if (c.x < -0.1) c.x = 1.1; if (c.x > 1.1) c.x = -0.1 }
         if (s.aim) runMove(s, s.aim, dt)
         // a body in the way: a bump puts you back a step (abroad, Dad slows with you)
-        for (const c of s.crowd) if (Math.abs(c.y - s.hero.y) < 0.035 && Math.abs(c.x - s.hero.x) < c.w + 0.02) { s.hero.y = Math.min(0.92, s.hero.y + RUN.bump); s.bumps++; c.x += c.v > 0 ? 0.2 : -0.2; ev.push('bounce') }
-        if (walk) { s.dad = {x: s.dad.x + (s.hero.x - s.dad.x) * Math.min(1, dt * 1.6), y: s.dad.y + (s.hero.y + 0.05 - s.dad.y) * Math.min(1, dt * 1.1)}; if (dist(s.dad, s.hero) > RUN.dadGap) s.apart += dt }
+        for (const c of s.crowd) if (Math.abs(c.y - s.hero.y) < 0.035 && Math.abs(c.x - s.hero.x) < c.w + 0.02) { s.hero.y = Math.min(0.92, s.hero.y + RUN.bump); s.bumps++; bark(s, 'bump'); c.x += c.v > 0 ? 0.2 : -0.2; ev.push('bounce') }
+        if (walk) { s.dad = {x: s.dad.x + (s.hero.x - s.dad.x) * Math.min(1, dt * 1.6), y: s.dad.y + (s.hero.y + 0.05 - s.dad.y) * Math.min(1, dt * 1.1)}; if (dist(s.dad, s.hero) > RUN.dadGap) { if (s.apart === 0 || s.t - (s.bk?.t ?? 0) > 4) bark(s, 'dad'); s.apart += dt } }
         if (atDoor(s)) ev.push(...(walk ? runEnd(s, s.apart < 2.5 ? 'together' : 'apart') : runEnd(s, 'our-bus')))
-        else if (s.pt >= (walk ? RUN.walkS : RUN.busS)) { if (walk) ev.push(...runEnd(s, 'apart')); else { s.phase = 'rival'; s.pt = 0; s.aim = null; ev.push('bus') } }
-      } else if (s.phase === 'rival' && s.pt >= RUN.rivalS) { s.phase = 'cab'; s.pt = 0; ev.push('page') }
+        else if (s.pt >= (walk ? RUN.walkS : RUN.busS)) { if (walk) ev.push(...runEnd(s, 'apart')); else { s.phase = 'rival'; s.pt = 0; s.aim = null; bark(s, 'rival'); ev.push('bus') } }
+      } else if (s.phase === 'rival' && s.pt >= RUN.rivalS) { s.phase = 'cab'; s.pt = 0; bark(s, 'cab'); ev.push('page') }
       else if (s.phase === 'cab' && s.pt >= RUN.cabS) ev.push(...runEnd(s, s.fans.some(f => f.seat !== null) ? 'cab' : 'stranded'))
       if (s.t >= RUN.limitS && !s.done) ev.push(...runEnd(s, walk ? 'apart' : 'stranded'))
       return ev
@@ -332,7 +335,7 @@ function runDef(id: Run['act']) {
         const h = s.held; s.held = null
         if (h.k === 'fan') {
           const f = s.fans[h.i]!, taken = new Set(s.fans.map(q => q.seat)), seat = RUN.seats.findIndex((p, k) => !taken.has(k) && dist(p, i.p) < RUN.near * 1.3)
-          if (seat >= 0) { f.seat = seat; f.p = {...RUN.seats[seat]!}; return ['door', ...cabCheck(s)] }
+          if (seat >= 0) { f.seat = seat; f.p = {...RUN.seats[seat]!}; bark(s, f.kid ? 'kid' : 'in'); return ['door', ...cabCheck(s)] }
           f.p = {...f.home}; return ['bounce']
         }
         if (dist(i.p, RUN.dash) < RUN.near * 1.6) { s.coins.splice(h.i, 1); s.paid++; return ['coins', ...cabCheck(s)] }
@@ -398,13 +401,13 @@ export type Crates = ExtraState & {act: 'crate-shift'; lv: number; phase: 'stack
 export const CRATES = {beat: 1.25, n: 9, fast: 2.6, splitS: 10, bills: 6, piles: {debt: {x: 0.2, y: 0.8}, shirt: {x: 0.5, y: 0.8}, pocket: {x: 0.8, y: 0.8}} as const, limitS: 40} as const
 const PILES: Pile[] = ['debt', 'shirt', 'pocket']
 const crateBeat = (s: Crates) => CRATES.beat - 0.1 * s.lv
-function cratesSplit(s: Crates): ActCue[] { s.phase = 'split'; s.pt = 0; return ['reveal'] }
+function cratesSplit(s: Crates): ActCue[] { s.phase = 'split'; s.pt = 0; bark(s, 'wages'); return ['reveal'] }
 function crateSort(s: Crates, side: 'L' | 'R', speed: number): ActCue[] {
   if (s.phase !== 'stack' || s.at >= s.kinds.length) return []
   const k = s.kinds[s.at]!, want = k === 'glass' ? 'L' : 'R'
   const ev: ActCue[] = []
-  if (k === 'glass' && speed > CRATES.fast) { s.dropped++; ev.push('gauge-down') }
-  else if (side === want) { s.stacked++; ev.push('tick') } else { s.wrong++; ev.push('bounce') }
+  if (k === 'glass' && speed > CRATES.fast) { s.dropped++; bark(s, 'drop'); ev.push('gauge-down') }
+  else if (side === want) { s.stacked++; if (s.stacked % 3 === 0) bark(s, 'rhythm'); ev.push('tick') } else { s.wrong++; bark(s, 'wrong'); ev.push('bounce') }
   s.at++
   if (s.at >= s.kinds.length) ev.push(...cratesSplit(s))
   return ev
@@ -489,6 +492,7 @@ function micCall(s: Mic): ActCue[] {
   if (s.phase !== 'board' || s.called !== null) return []
   s.called = boardShows(s) === s.amit
   s.phase = 'pull'
+  bark(s, s.called ? 'called' : 'wrong')
   return s.called ? ['crowd-roar'] : ['gauge-down']
 }
 registerAct<Mic>({
@@ -511,7 +515,8 @@ registerAct<Mic>({
       s.mic = {x: clamp(s.mic.x + s.v.x * (s.finger ? 0.35 : 1)), y: clamp(s.mic.y + s.v.y * (s.finger ? 0.35 : 1))}
       if (s.finger) s.mic = {x: s.mic.x + (s.finger.x - s.mic.x) * Math.min(1, dt * 6), y: s.mic.y + (s.finger.y - s.mic.y) * Math.min(1, dt * 6)}
       if (dist(s.mic, MIC.cue) <= MIC.cueR) s.steady += dt
-      if (s.t >= MIC.holdS) { s.phase = 'board'; s.finger = null; ev.push('whistle') }
+      if (spike > 1 && s.t - (s.bk?.t ?? -9) > 3) bark(s, 'crowd')
+      if (s.t >= MIC.holdS) { s.phase = 'board'; s.finger = null; bark(s, 'board'); ev.push('whistle') }
     } else if (s.phase === 'board') {
       if (s.armed && boardShows(s) === s.amit) ev.push(...micCall(s))
       else if (boardShows(s) === null) { s.called = false; s.phase = 'pull' }
@@ -570,9 +575,9 @@ function paceStep(s: Pace, assisted: boolean): ActCue[] {
   if (s.phase !== 'walk') return []
   const e = s.pt - footfall(s)
   if (assisted) { s.good++; s.leaned++; s.gap *= 0.6; return ['tick'] }
-  if (Math.abs(e) <= PACE.win - 0.04 * s.lv) { s.good++; s.gap *= 0.6; return ['tick'] }
-  if (e < 0) { s.early++; s.gap = clamp(s.gap + PACE.gapStep, -0.3, 0.3); return ['bounce'] }
-  s.late++; s.gap = clamp(s.gap - PACE.gapStep, -0.3, 0.3); return ['bounce']
+  if (Math.abs(e) <= PACE.win - 0.04 * s.lv) { s.good++; s.gap *= 0.6; if (s.good % 4 === 0) bark(s, 'story'); return ['tick'] }
+  if (e < 0) { s.early++; s.gap = clamp(s.gap + PACE.gapStep, -0.3, 0.3); bark(s, 'ahead'); return ['bounce'] }
+  s.late++; bark(s, 'behind'); s.gap = clamp(s.gap - PACE.gapStep, -0.3, 0.3); return ['bounce']
 }
 registerAct<Pace>({
   id: 'dads-pace',
@@ -633,7 +638,7 @@ export const CUFFS = {per: 3, min: 0.06, max: 0.2, even: 0.08, at: [{x: 0.27, y:
 const cuffAt = (s: Cuffs, k: 0 | 1) => ({x: CUFFS.at[k].x, y: CUFFS.at[k].y - s.rolls[k] * CUFFS.rise})
 function roll(s: Cuffs, k: 0 | 1, len: number): ActCue[] {
   if (s.rolls[k] >= CUFFS.per) return []
-  if (len > CUFFS.max) s.creases++
+  if (len > CUFFS.max) { s.creases++; bark(s, 'crease') } else bark(s, 'neat')
   const prev = s.lens[s.lens.length - 1]
   if (prev !== undefined && Math.abs(prev - len) > CUFFS.even) s.uneven++
   s.lens.push(len); s.rolls[k]++
@@ -689,7 +694,7 @@ registerAct<Give>({
   },
   input: (s, i) => {
     if (s.done) return []
-    if (i.k === 'down') { const k = s.items.findIndex(q => dist(q.p, i.p) < 0.1); s.held = k >= 0 ? k : null; return s.held !== null ? ['page'] : [] }
+    if (i.k === 'down') { const k = s.items.findIndex(q => dist(q.p, i.p) < 0.1); s.held = k >= 0 ? k : null; if (s.held !== null) bark(s, s.items[s.held]!.k); return s.held !== null ? ['page'] : [] }
     if (i.k === 'move' && s.held !== null) { s.items[s.held]!.p = {...i.p}; return [] }
     if (i.k === 'up' && s.held !== null) { const q = s.items[s.held]!; q.p = {...q.home}; s.held = null; s.hold = 0; return ['bounce'] }
     return []
@@ -740,7 +745,7 @@ registerAct<Encore>({
     if (s.done) return []
     s.t += dt
     const ev: ActCue[] = []
-    for (const n of s.notes) if (n.hit === null && n.down === null && s.t > n.at + ENCORE.win) { n.hit = 'miss'; ev.push('gauge-down') }
+    for (const n of s.notes) if (n.hit === null && n.down === null && s.t > n.at + ENCORE.win) { n.hit = 'miss'; bark(s, 'miss'); ev.push('gauge-down') }
     // a note held past its end by more than the window is let go for you, late
     if (s.held !== null) { const n = s.notes[s.held]!; if (s.t > n.at + n.len + ENCORE.win * 2) { n.hit = 'half'; s.held = null } }
     if (s.notes.every(n => n.hit !== null) || s.t >= ENCORE.limitS) { for (const n of s.notes) n.hit ??= 'miss'; s.done = true; ev.push('crowd-roar') }
@@ -749,7 +754,7 @@ registerAct<Encore>({
   input: (s, i) => {
     if (s.done) return []
     if (i.k === 'down') { const k = noteNow(s); if (k < 0) return ['bounce']; s.notes[k]!.down = s.t; s.held = k; return ['clap'] }
-    if (i.k === 'up' && s.held !== null) { const n = s.notes[s.held]!; n.hit = Math.abs(s.t - (n.at + n.len)) <= ENCORE.win + 0.05 ? 'good' : 'half'; s.held = null; return [n.hit === 'good' ? 'tick' : 'bounce'] }
+    if (i.k === 'up' && s.held !== null) { const n = s.notes[s.held]!; n.hit = Math.abs(s.t - (n.at + n.len)) <= ENCORE.win + 0.05 ? 'good' : 'half'; s.held = null; bark(s, n.hit === 'good' ? 'good' : 'loose'); return [n.hit === 'good' ? 'tick' : 'bounce'] }
     return []
   },
   // the tap way: a tap on the count; the band holds the note for you (half marks, it still sounds)

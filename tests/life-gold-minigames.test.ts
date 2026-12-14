@@ -164,3 +164,42 @@ describe('the stages play as written', () => {
     expect(actResult(s).flags['script:F14:gave']).toBe('scarf')
   })
 })
+
+describe('the scene talks back (banter)', () => {
+  it('every line somebody says during a bible act has words', () => {
+    for (const id of BIBLE_ACTS) for (let seed = 1; seed <= 6; seed++) {
+      const s = newAct(id as never, {seed}) as ActState & {bk?: {key: string}}, said = new Set<string>()
+      let r = seed
+      const rnd = () => { r = (Math.imul(r, 1103515245) + 12345) >>> 0; return (r >>> 8) / 16777216 }
+      for (let i = 0; i < 900 && !actDone(s); i++) {
+        actStep(s, 0.05)
+        if (i % 5 === 0) { const a = at(rnd(), rnd()), b = at(rnd(), rnd()); actInput(s, {k: 'down', p: a, t: 0}); actInput(s, {k: 'move', p: b, t: 30}); actInput(s, {k: 'up', p: b, t: 60}) }
+        if (i % 37 === 0) actTap(s)
+        if (s.bk) said.add(s.bk.key)
+      }
+      for (const k of said) expect(HANDS_WORDS[k], k).toBeTruthy()
+    }
+  })
+})
+
+describe('a game in every way (way-acts.ts)', () => {
+  it('every way of every mission plays something: an act on a line, a skill, the wall, or its own game', async () => {
+    const {MISSIONS} = await import('@/lib/life/hood/story/director')
+    const {wayAct, CHAPTER_ACTS} = await import('@/lib/life/hood/story/way-acts')
+    const {actAfterSay} = await import('@/lib/life/hood/story/script')
+    const {CHALLENGES} = await import('@/lib/life/hood/story/challenge/table')
+    const plain: string[] = [], count: Record<string, number> = {}
+    for (const m of MISSIONS) for (const a of m.approaches) {
+      const own = a.steps.some(st => st.do === 'talk' && actAfterSay(st.say)) || CHALLENGES[`${m.id}/${a.id}`]?.kind === 'play' || m.id.endsWith('-wall')
+      const w = wayAct(m, a.id)
+      if (w) { expect(extraDef(w.act) ?? w.act, `${m.id}/${a.id}`).toBeTruthy(); expect(w.at).toBeGreaterThanOrEqual(0); expect(w.at).toBeLessThan(a.steps.length); count[w.act] = (count[w.act] ?? 0) + 1 }
+      if (!own && !w && a.steps.length) plain.push(`${m.id}/${a.id}`)
+    }
+    expect(plain).toEqual([])
+    // the written life's chapters are chosen by hand, every one of them a real act
+    for (const m of MISSIONS.filter(q => q.kind === 'main')) if (!m.id.endsWith('-wall') && m.id !== 'the-way-in') expect(CHAPTER_ACTS[m.id], m.id).toBeTruthy()
+    // variety: no one game is more than a fifth of the ways
+    const total = Object.values(count).reduce((a, b) => a + b, 0)
+    for (const [k, n] of Object.entries(count)) expect(n / total, k).toBeLessThan(0.2)
+  })
+})
