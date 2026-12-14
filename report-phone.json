@@ -1,0 +1,359 @@
+{
+ "club": "hapoel-petah-tikva",
+ "size": "phone",
+ "acts": [
+  {
+   "act": "chalk-goal",
+   "card": false,
+   "played": false,
+   "result": null,
+   "barks": [],
+   "hints": [],
+   "overflow": false,
+   "tapPx": null,
+   "errors": [
+    "shot page.screenshot: Timeout 60000ms exceeded.\nCall log:\n  - taking page screenshot\n"
+   ],
+   "seconds": 158
+  },
+  {
+   "act": "cup-table",
+   "card": true,
+   "played": true,
+   "result": {
+    "stat": null,
+    "story": null,
+    "again": false
+   },
+   "barks": [],
+   "hints": [],
+   "overflow": false,
+   "tapPx": null,
+   "errors": [],
+   "seconds": 860
+  },
+  {
+   "act": "dust-trials",
+   "card": true,
+   "played": true,
+   "result": {
+    "stat": "1% there",
+    "story": "It happened. The story remembers it rough at the edges.",
+    "again": true
+   },
+   "barks": [],
+   "hints": [
+    "“Fine. I’ll give you that one.”",
+    "“Rubbish. Your striker’s in the car park.”",
+    "“The bar’s gone quiet. They’re watching us.”"
+   ],
+   "overflow": false,
+   "tapPx": null,
+   "errors": [],
+   "seconds": 144
+  },
+  {
+   "act": "platform-run",
+   "card": true,
+   "played": true,
+   "result": {
+    "stat": "100% there",
+    "story": "You made our bus. Singing all the way home.",
+    "again": true
+   },
+   "barks": [],
+   "hints": [
+    "“Oi! Watch it, son.”"
+   ],
+   "overflow": false,
+   "tapPx": null,
+   "errors": [],
+   "seconds": 147
+  },
+  {
+   "act": "concourse-walk",
+   "card": true,
+   "played": true,
+   "result": {
+    "stat": "93% there",
+    "story": "You climbed the last steps together.",
+    "again": false
+   },
+   "barks": [],
+   "hints": [
+    "“Sorry, sorry. Big crowd.”"
+   ],
+   "overflow": false,
+   "tapPx": null,
+   "errors": [],
+   "seconds": 103
+  },
+  {
+   "act": "crate-shift",
+   "card": true,
+   "played": true,
+   "result": {
+    "stat": "100% there",
+    "story": "The cab money went back first. You sleep better.",
+    "again": false
+   },
+   "barks": [],
+   "hints": [
+    "“Now you’ve got it. Keep the beat.”",
+    "“Other pallet, chief.”",
+    "“First wages. Don’t spend it all at once.”"
+   ],
+   "overflow": false,
+   "tapPx": null,
+   "errors": [],
+   "seconds": 192
+  },
+  {
+   "act": "touchline-mic",
+   "card": true,
+   "played": true,
+   "result": {
+    "stat": "68% there",
+    "story": "The number went by. The studio called it.",
+    "again": true
+   },
+   "barks": [],
+   "hints": [
+    "“Ignore them. Eyes on my hand.”",
+    "“Board’s up. Find his number.”",
+    "“Wrong man. Wrap it.”"
+   ],
+   "overflow": false,
+   "tapPx": null,
+   "errors": [],
+   "seconds": 207
+  },
+  {
+   "act": "dads-pace",
+   "card": true,
+   "played": true,
+   "result": {
+    "stat": "60% there",
+    "story": "Step for step. He talked the whole way.",
+    "again": true
+   },
+   "barks": [],
+   "hints": [
+    "“Where’s the fire?”",
+    "“Walk with me, not behind me.”"
+   ],
+   "overflow": false,
+   "tapPx": null,
+   "errors": [],
+   "seconds": 225
+  },
+  {
+   "act": "cuff-roll",
+   "card": true,
+   "played": true,
+   "result": {
+    "stat": "100% there",
+    "story": "Neat cuffs. It looks like it was always yours.",
+    "again": false
+   },
+   "barks": [],
+   "hints": [
+    "“Like a page. Good.”"
+   ],
+   "overflow": false,
+   "tapPx": null,
+   "errors": [],
+   "seconds": 124
+  },
+  {
+   "act": "keepsake-give",
+   "card": true,
+   "played": true,
+   "result": {
+    "stat": "104% there",
+    "story": "The shirt is theirs now. You don’t ask for it back.",
+    "again": false
+   },
+   "barks": [],
+   "hints": [
+    "“Your shirt? Are you sure?”"
+   ],
+   "overflow": false,
+   "tapPx": null,
+   "errors": [],
+   "seconds": 83
+  },
+  {
+   "act": "encore-beat",
+   "card": true,
+   "played": true,
+   "result": {
+    "stat": "100% there",
+    "story": "Loose, but loud. Nobody minded.",
+    "again": true
+   },
+   "barks": [],
+   "hints": [],
+   "overflow": false,
+   "tapPx": null,
+   "errors": [],
+   "seconds": 155
+  },
+  {
+   "act": "radio-dial",
+   "card": true,
+   "played": true,
+   "result": {
+    "stat": "Best signal 100%",
+    "story": "Mum held the aerial. You heard it together.",
+    "again": true
+   },
+   "barks": [],
+   "hints": [],
+   "overflow": false,
+   "tapPx": null,
+   "errors": [],
+   "seconds": 372
+  },
+  {
+   "act": "first-touch",
+   "card": true,
+   "played": true,
+   "result": {
+    "stat": "13 passes found",
+    "story": "He scored off your pass. He knows your name.",
+    "again": true
+   },
+   "barks": [],
+   "hints": [
+    "Find the runner",
+    "He’s flying. Lead him more"
+   ],
+   "overflow": false,
+   "tapPx": null,
+   "errors": [],
+   "seconds": 489
+  },
+  {
+   "act": "drawer-pull",
+   "card": true,
+   "played": true,
+   "result": {
+    "stat": "4 pulls",
+    "story": "An old ticket stub was in there.",
+    "again": false
+   },
+   "barks": [],
+   "hints": [],
+   "overflow": false,
+   "tapPx": null,
+   "errors": [],
+   "seconds": 119
+  },
+  {
+   "act": "coin-count",
+   "card": true,
+   "played": true,
+   "result": {
+    "stat": "5 of 6 counted",
+    "story": "Short. Now you know exactly how much.",
+    "again": true
+   },
+   "barks": [],
+   "hints": [],
+   "overflow": false,
+   "tapPx": null,
+   "errors": [],
+   "seconds": 106
+  },
+  {
+   "act": "packet-open",
+   "card": true,
+   "played": true,
+   "result": {
+    "stat": "3 new for the album",
+    "story": "Opened clean. The packet goes in the shoebox too.",
+    "again": true
+   },
+   "barks": [],
+   "hints": [],
+   "overflow": false,
+   "tapPx": null,
+   "errors": [],
+   "seconds": 197
+  },
+  {
+   "act": "terrace-echo",
+   "card": true,
+   "played": true,
+   "result": {
+    "stat": "4 of 4 answered in time",
+    "story": "The end sang it back louder. You were part of it.",
+    "again": true
+   },
+   "barks": [],
+   "hints": [
+    "Listen to the call",
+    "Your turn — answer them",
+    "Louder…"
+   ],
+   "overflow": false,
+   "tapPx": null,
+   "errors": [],
+   "seconds": 552
+  },
+  {
+   "act": "last-bus",
+   "card": true,
+   "played": true,
+   "result": {
+    "stat": "On with 11 s to spare",
+    "story": "You made the last one home.",
+    "again": true
+   },
+   "barks": [],
+   "hints": [
+    "Catch the bus",
+    "Alley open — cut through"
+   ],
+   "overflow": false,
+   "tapPx": null,
+   "errors": [],
+   "seconds": 191
+  },
+  {
+   "act": "spot-the-shirt",
+   "card": true,
+   "played": true,
+   "result": {
+    "stat": "Picked on go 1",
+    "story": "You spotted the real one. The seller nods.",
+    "again": false
+   },
+   "barks": [],
+   "hints": [],
+   "overflow": false,
+   "tapPx": null,
+   "errors": [],
+   "seconds": 136
+  },
+  {
+   "act": "shirt-rescue",
+   "card": true,
+   "played": true,
+   "result": {
+    "stat": "4 of 4 crates at the stall",
+    "story": "The shirts got to the stall whole.",
+    "again": true
+   },
+   "barks": [],
+   "hints": [
+    "Get the crates to the stall"
+   ],
+   "overflow": false,
+   "tapPx": null,
+   "errors": [],
+   "seconds": 282
+  }
+ ]
+}
