@@ -20,6 +20,8 @@ export type HoodPerson = {/** not in the street (no talk, no body); nobody is, s
 export type HoodJob = {id: JobId; giver: PersonId; from: number; steps: number; titleKey: string; offerKey: string; againKey: string; doneKey: string}
 
 export type HoodMeta = {
+  /** the cast book's people, where they stand (castPlace.ts) */
+  cast?: import('./castPlace').CastSpot[]
   places: HoodPlace[]
   people: HoodPerson[]
   jobs: HoodJob[]

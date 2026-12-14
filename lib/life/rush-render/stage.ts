@@ -666,7 +666,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   const tooSmall = (g: THREE.BufferGeometry) => { if (!g.boundingSphere) g.computeBoundingSphere(); return (g.boundingSphere?.radius ?? 1) < 0.0265 }
   const tParts = (tmpl.userData as FigureData).meshes.filter(m => !['glint', 'blob'].includes(m.userData.role as string) && !(troupe && tooSmall(m.geometry)))
   const recolour = new Set(['skin', 'hair', 'pants', 'top', 'beard', 'brow'])
-  type Person = {x: number; z: number; face: number; look: Look; mode: 'walk' | 'stand' | 'steward' | 'rival' | 'target'; idx: number; react: number; turn: number; bubbleAt: number; hy?: number; /** what the street's brain had him do (streetBrain.ts), while `react` runs */ body?: StreetBody; /** he is inside the noticing ring: asked once as he comes in */ near?: boolean; /** hands busy at a point (rush/level Stander.work) */ work?: {x: number; z: number; y: number}}
+  type Person = {x: number; z: number; face: number; look: Look; mode: 'walk' | 'stand' | 'steward' | 'rival' | 'target'; idx: number; react: number; turn: number; bubbleAt: number; hy?: number; /** what the street's brain had him do (streetBrain.ts), while `react` runs */ body?: StreetBody; /** he is inside the noticing ring: asked once as he comes in */ near?: boolean; /** hands busy at a point (rush/level Stander.work) */ work?: {x: number; z: number; y: number; kind?: string}; /** one of the cast book's people: shown only in his years; `meet` grows while the hero is near (he finishes what his hands are on, then looks up) */ cast?: {id: string; from: number; to: number}; meet?: number}
   const people: Person[] = []
   const foldR = {x: 0, y: 0, z: 0}, foldL = {x: 0, y: 0, z: 0}
   level.walkers.forEach((w, i) => people.push({x: w.x, z: w.z0, face: Math.PI, look: w.look, mode: 'walk', idx: i, react: 0, turn: Math.PI, bubbleAt: -9}))
@@ -674,7 +674,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   /** the street's short memory of who has just reacted to him (streetBrain.ts) */
   const brain = newBrain(), noticeSeed = spec.seed
   const yardKid: boolean[] = [], kidSet = new Set(level.hood?.yardKids ?? [])
-  ;[...level.standers.filter(s => !kidSet.has(s)), ...kidSet].forEach((s, i) => { if (s.hidden) return; yardKid[people.length] = kidSet.has(s); people.push({x: s.x, z: s.z, face: s.face, look: s.look, mode: s.role === 'rival' ? 'rival' : 'stand', idx: i, react: 0, turn: s.face, bubbleAt: -9, ...(s.work ? {work: s.work} : {})}) })
+  ;[...level.standers.filter(s => !kidSet.has(s)), ...kidSet].forEach((s, i) => { if (s.hidden) return; yardKid[people.length] = kidSet.has(s); people.push({x: s.x, z: s.z, face: s.face, look: s.look, mode: s.role === 'rival' ? 'rival' : 'stand', idx: i, react: 0, turn: s.face, bubbleAt: -9, ...(s.work ? {work: s.work} : {}), ...(s.cast ? {cast: s.cast, meet: 0} : {})}) })
   const tgt = level.targets[0]
   if (tgt?.kind === 'person' && tgt.look) people.push({x: tgt.x, z: tgt.z, face: Math.PI, look: tgt.look, mode: 'target', idx: 0, react: 0, turn: Math.PI, bubbleAt: -9})
   const N = Math.max(1, people.length)
@@ -1232,6 +1232,8 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
       if (indoors && hm && !roomAt(hm, p.x, p.z) && (p.x - hm.door.x) ** 2 + (p.z - hm.door.z) ** 2 > 36) { const gone = extras[i]; if (gone) gone.visible = false; continue }
       // the yard's children are there while there is a school day's light (school.ts)
       if (!yardIn && yardKid[i]) { const gone = extras[i]; if (gone) gone.visible = false; continue }
+      // the cast book's people are there in their own years only (castBook.ts)
+      if (p.cast && (heroAgeNow() < p.cast.from || heroAgeNow() > p.cast.to)) { const gone = extras[i]; if (gone) gone.visible = false; continue }
       if (p.mode === 'walk') { const w = walkerAt(level.walkers[p.idx]!, sim.t); p.x = w.x; p.z = w.z }
       const dx = p.x - sim.x, dz = p.z - sim.z, d2 = dx * dx + dz * dz
       if (lensTo && p.mode !== 'target') { const u = Math.max(0, Math.min(1, ((p.x - lx0) * lvx + (p.z - lz0) * lvz) / lv2)), ox = p.x - (lx0 + lvx * u), oz = p.z - (lz0 + lvz * u); if (ox * ox + oz * oz < 0.8) { const gone = extras[i]; if (gone) gone.visible = false; continue } }
@@ -1245,7 +1247,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
       else if (d2 > 16) p.near = false
       p.react = Math.max(0, p.react - dt)
       const hoodMode = !!level.hood, bd = p.react > 0 ? p.body : undefined
-      const faceHero = p.work ? false : hoodMode ? p.mode === 'rival' || (p.mode === 'stand' && (bd === 'turn' || bd === 'wave' || bd === 'glare')) : p.mode === 'stand' || p.mode === 'rival' || p.react > 0
+      const lookedUp = !!p.cast && (p.meet ?? 0) > (p.cast.id === 'keren' ? 2.0 : 0.8), faceHero = p.work && !lookedUp ? false : hoodMode ? p.mode === 'rival' || (p.mode === 'stand' && (bd === 'turn' || bd === 'wave' || bd === 'glare')) : p.mode === 'stand' || p.mode === 'rival' || p.react > 0
       const yaw = faceHero && p.mode !== 'target' ? Math.atan2(sim.x - p.x, sim.z - p.z) : p.mode === 'walk' ? Math.PI : p.face
       p.turn += (yaw - p.turn) * Math.min(dt * 4, 1)
       const standing = p.mode !== 'walk', v = standing ? 0 : level.walkers[p.idx]!.v, psc = p.look.size * kidK
@@ -1267,12 +1269,22 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
             // at a goal everybody inside the ground has his arms up and is off the floor
             const up = roarK > 0.25 && !!level.hood?.stand && p.z < level.hood.stand.wallZ
             if (up) xf.position.y += Math.abs(Math.sin(t * 6.4 + i * 1.7)) * 0.14 * roarK
-            if (p.work) {
-              // folding stock: both hands on the table top, drawn apart and brought together with a small lift (GOLD §21)
-              const ph = t * 2.6 + i, spread = 0.16 + 0.12 * (0.5 + 0.5 * Math.sin(ph)), lift = 0.07 * Math.max(0, Math.sin(ph + 1.6)), rx = Math.cos(p.turn), rz = -Math.sin(p.turn)
-              foldR.x = p.work.x + rx * spread; foldR.y = p.work.y + lift; foldR.z = p.work.z + rz * spread
-              foldL.x = p.work.x - rx * spread; foldL.y = p.work.y + lift; foldL.z = p.work.z - rz * spread
-              pose(xf, {speed: 0, mood: 'warm', bend: 0.3, lookDown: 0.55, reach: foldR, reachL: foldL}, t, dt)
+            if (p.cast) { const near = d2 < 6.8; p.meet = near ? (p.meet ?? 0) + dt : Math.max(0, (p.meet ?? 0) - dt * 2) }
+            if (p.work && !lookedUp) {
+              // hands on their own thing (GOLD §19: he looks at the object first, the player second): a motion per person
+              const k = p.work.kind ?? 'fold', ph = t * 2.6 + i, rx = Math.cos(p.turn), rz = -Math.sin(p.turn), fx = Math.sin(p.turn), fz = Math.cos(p.turn), w = p.work
+              const put = (o: {x: number; y: number; z: number}, side: number, up: number, fwd = 0) => { o.x = w.x + rx * side + fx * fwd; o.y = w.y + up; o.z = w.z + rz * side + fz * fwd }
+              let bend = 0.3, lookDown = 0.55, two = true
+              if (k === 'fold') { const sp = 0.16 + 0.12 * (0.5 + 0.5 * Math.sin(ph)), lf = 0.07 * Math.max(0, Math.sin(ph + 1.6)); put(foldR, sp, lf); put(foldL, -sp, lf) }
+              else if (k === 'count') { put(foldR, 0.1, 0.05 * Math.max(0, Math.sin(ph * 2.2))); put(foldL, -0.16, 0); bend = 0.25; lookDown = 0.65 }
+              else if (k === 'write') { put(foldR, 0.08 + 0.05 * Math.sin(ph * 1.7), 0.01, 0.03 * Math.sin(ph * 4)); put(foldL, -0.2, 0); lookDown = 0.6 }
+              else if (k === 'tune') { put(foldR, 0.06 + 0.025 * Math.cos(ph), 0.02 * Math.sin(ph), 0); put(foldL, -0.12, 0.08); bend = 0.18; lookDown = 0.35 }
+              else if (k === 'read') { const sw = 0.015 * Math.sin(ph * 0.5); put(foldR, 0.15, sw, -0.1); put(foldL, -0.15, sw, -0.1); bend = 0; lookDown = 0.45 }
+              else if (k === 'drum') { put(foldR, 0.12, 0.08 * Math.max(0, Math.sin(ph * 2.4))); put(foldL, -0.12, 0.08 * Math.max(0, Math.sin(ph * 2.4 + Math.PI))); bend = 0.2; lookDown = 0.35 }
+              else if (k === 'peel') { put(foldL, -0.02, 0); put(foldR, 0.05 * Math.cos(ph * 1.6), 0.05 * Math.sin(ph * 1.6)); bend = 0.1; lookDown = 0.5 }
+              else if (k === 'phone') { foldR.x = p.x + rx * 0.13 + fx * 0.04; foldR.y = w.y + 0.02 * Math.sin(ph * 0.4); foldR.z = p.z + rz * 0.13 + fz * 0.04; two = false; bend = 0; lookDown = 0.1 }
+              else { put(foldR, 0.09, 0, -0.27); put(foldL, -0.09, 0, -0.27); bend = 0; lookDown = 0 } // camera: at the eye
+              pose(xf, {speed: 0, mood: 'warm', bend, lookDown, reach: foldR, ...(two ? {reachL: foldL} : {})}, t, dt)
             } else pose(xf, {speed: v, mood: up ? 'laugh' : p.mode === 'rival' || bd === 'away' || bd === 'glare' ? 'neutral' : Math.abs(p.hy) > 0.15 ? 'smile' : chat2 ? 'laugh' : 'warm', lookY: up ? 0 : p.hy, gaze: !up && Math.abs(p.hy) > 0.1, speak: chat2 || up ? 1 : 0, gesture: up ? 'lift' : chat2 ? (i % 3 === 0 ? 'open' : i % 3 === 1 ? 'laugh' : null) : p.react > 0.8 && (bd ? bd === 'wave' : i % 3 === 0) ? 'lift' : null}, t, dt)
             if (isSkinned(xf)) continue
           }

@@ -61,7 +61,8 @@ export function ShopModal({w, store, mode, held, wearing, basket, onMode, onAdd,
           <div><dt>{w('hood.shop.tag.price')}</dt><dd>{w('hood.shop.price', {n: String(i.price)})}</dd></div>
           <div><dt>{w('hood.shop.tag.pocket')}</dt><dd>{w('hood.shop.price', {n: String(store.money)})}</dd></div>
         </dl>
-        {i.type === 'shirt' && <p className={st.note} data-life="hood-shop-clerk">{w('hood.shop.clerk.collar')}</p>}
+        {i.type === 'shirt' && store.id === 'club' && <p className={st.note} data-life="hood-shop-clerk">{w('hood.shop.clerk.collar')}</p>}
+        {store.id === 'fanlife' && <p className={st.note} data-life="hood-shop-clerk">{w(store.real ? 'hood.shop.clerk.editions' : 'hood.shop.clerk.game')}</p>}
         {i.owned && <p className={st.note}>{w('hood.shop.owned')}</p>}
         {win?.hold && <p className={st.note}><button type="button" className={st.link + ' min-h-tap'} onClick={() => onHold(win.item.kit.year)} data-life="hood-store-hold">{w('hood.store.hold')}</button></p>}
         {win?.until !== undefined && <p className={st.note} data-life="hood-store-held">{w('hood.store.held')}</p>}

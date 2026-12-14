@@ -28,6 +28,10 @@ import type {VoxelSkin} from '@/lib/life/universal/skin'
 import type {HoodMeta, HoodPerson, PersonId} from './types'
 import {CAST_OF_PERSON, castName, packNamesOf} from './cast'
 import {hoodWord} from './words'
+import {CAST_BOOK, castEntry} from './castBook'
+import {castSpots, type CastAreas} from './castPlace'
+import {HOME} from './places/home'
+import {VENUE} from './places/venue'
 
 /** what the hood needs of a club: its skin and its cast (roles with names where the pack has them) */
 export type HoodClub = {id: string; /** the first leg under a chapter's night, by mission (story/night.ts → storyLegs) */ legs?: Readonly<Record<string, import('@/lib/life/universal/types').ArchiveRef>>; /** the club's own crest, home shirts by season and album stickers (`lib/clubs/life/things.ts`); absent on a stand that does not load them */ things?: import('./things').HoodThings; skin: VoxelSkin; cast: Readonly<Record<string, Pick<CastMember, 'name' | 'role' | 'look'>>>; /** the names the pack gives its people, Mum and Dad included (`LifePack.given`): how the street names the father */ given?: Readonly<Record<string, string>>; /** the archive nights the Fitter dated, by chapter (`storyNights`); absent: every chapter is personal */ nights?: Readonly<Record<string, ArchiveRef>>; /** the club's own city as its pack records it (Tel Aviv pictures only for Tel Aviv) */ town?: string | null; /** the life's birth year (`LIFE_TIMELINE`), when the club has one: the street is dressed for the boy's years */ born?: number | null; /** the country the pack records, for the era's money */ country?: string | null}
@@ -133,7 +137,27 @@ export function hoodLevel(club: HoodClub, seed: number): Level {
   for (const id of VENUES) { const s = vsite[id]; if (s) venues[id] = venuePlan(id, s.x0, s.frontZ, s.dir) }
   for (const vp of Object.values(venues)) for (const pp of vp!.people) standers.push({x: pp.x, z: pp.z, face: pp.face, look: look(r, {kit: r() < 0.4, scarf: r() < 0.3}), role: 'fan'})
 
+  /* the cast book's people (castBook.ts): each in his own place, his hands on his own thing, there in his own years */
+  const vz = (id: VenueId) => venues[id]?.rooms.map(q => ({x0: q.x0, x1: q.x1, z0: q.z0, z1: q.z1})) ?? []
+  const mateAt = at('mate'), pav = (cx: number, cz: number, sd: 1 | -1) => [{x0: sd > 0 ? half + 0.4 : -walk + 0.4, x1: sd > 0 ? walk - 0.4 : -half - 0.4, z0: cz - 7, z1: cz + 7}]
+  const areas: CastAreas = {
+    y: {kitchen: HOME.y, corner: 0.16, kiosk: 0.16, yard: 0.16, court: 0.04, barrier: 0, cafe: VENUE.y, workshop: VENUE.y, ticket: VENUE.y, office: VENUE.y, media: VENUE.y, station: VENUE.y, business: VENUE.y, training: VENUE.y, park: VENUE.y},
+    zone: {kitchen: [flat.rooms.kitchen], corner: pav(mateAt.x, mateAt.z, mateAt.x > 0 ? 1 : -1), kiosk: pav(kiosk.x, kz, kiosk.x > 0 ? 1 : -1), yard: [yard.rooms.class], court: [court.lines], barrier: [plan.walkway],
+      cafe: vz('cafe'), workshop: vz('workshop'), ticket: vz('ticket'), office: vz('office'), media: vz('media'), station: vz('station'), business: vz('business'), training: vz('training'), park: vz('park')},
+    solid: [...flat.things, ...yard.things, ...court.walls, {x0: kiosk.x - 1.3, x1: kiosk.x + 1.3, z0: kz - 1.7, z1: kz + 1.7}, ...Object.values(venues).flatMap(vp => solidThings(vp!))],
+    keepOut: [...people.map(p => ({x: p.x, z: p.z, r: 1.9})), {x: flat.door.x, z: flat.door.z, r: 1.6}, {x: 0, z: (plan.walkway.z0 + plan.walkway.z1) / 2, r: 2.4},
+      ...Object.values(venues).map(vp => ({x: vp!.door.x, z: vp!.frontZ + vp!.dir * 0.9, r: 1.35})), ...Object.values(venues).flatMap(vp => vp!.spots.map(sp => ({x: sp.x, z: sp.z, r: 0.55}))), ...standers.map(s => ({x: s.x, z: s.z, r: 0.75}))],
+  }
+  const castAt = castSpots(CAST_BOOK, areas)
+  for (const cs of castAt) {
+    const c = castEntry(cs.id)!
+    const hex = Object.fromEntries(Object.entries({skin: c.look.skin, hair: c.look.hair, top: c.look.top, pants: c.look.pants}).filter(([, h]) => !(club.skin?.policy && bannedColour(h, club.skin))))
+    standers.push({x: cs.x, z: cs.z, face: cs.face, look: {tone: 0, hair: 0, top: 0, pants: 0, kit: false, cap: !!c.look.cap, scarf: !!c.look.scarf, beard: !!c.look.beard, size: c.look.tall ? 1.06 : 0.98, hex, grey: !!c.look.grey}, role: 'fan',
+      ...(cs.work ? {work: {x: cs.work.x, z: cs.work.z, y: cs.work.y, ...(cs.work.kind !== 'wait' ? {kind: cs.work.kind} : {})}} : {}), cast: {id: c.id, from: c.from, to: c.to}})
+  }
+
   const meta: HoodMeta = {
+    cast: castAt,
     stand: plan, home: flat, yard, court, ...(hall ? {hall} : {}), shops, venues, fixtures: fixtures({home: flat, kiosk: {x: kiosk.x, z: kz}, corner: at('mate'), yard, court, bus: {x: walk - 2, z: c2 + 18}, ...(hall ? {hall} : {}), gateZ, stand: plan}), yardKids,
     people, door, kiosk, school, pitch, year: typeof club.born === 'number' ? club.born + HOOD.age - 2 : null,
     places: [

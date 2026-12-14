@@ -39,6 +39,8 @@ describe('U11 — People & work', async () => {
     expect(v.people.map(p => p.who)).toEqual(['neighbour', 'dad', 'mate'])
     expect(v.promises.map(p => p.state)).toEqual(['made', 'kept', 'broken'])
     expect(v.work.length).toBeGreaterThan(0)
+    const m = peopleWorkOf({age: 30, bonds: {}, times: {}, flags: {'scene:cb-liron': 'try', 'aff:liron': 2, 'trust:liron': 1, 'scene:cb-amit': 'shout', 'aff:amit': -1}})
+    expect(m.met).toEqual([{id: 'liron', aff: 2, trust: 1}, {id: 'amit', aff: -1, trust: 0}])
     for (const j of v.work) expect(STORY_WORDS[j.titleKey], j.titleKey).toBeTruthy()
     for (const p of v.promises) expect(STORY_WORDS[p.key], p.key).toBeTruthy()
   })

@@ -7,11 +7,14 @@
 import {PROMISE_FLAG} from './story/indicators'
 import {standingFor} from './story/stages'
 import type {StoryState} from './story/types'
+import {standing} from './castBook'
 
 export type PersonRow = {who: string; trust: number}
 export type WorkRow = {id: string; giver: string; place: string; times: number; titleKey: string}
 export type PromiseRow = {id: string; state: 'made' | 'kept' | 'broken'; key: string}
-export type PeopleWork = {people: PersonRow[]; work: WorkRow[]; promises: PromiseRow[]}
+/** someone of the cast book he has met (castBook.ts): fondness and trust, two numbers */
+export type MetRow = {id: string; aff: number; trust: number}
+export type PeopleWork = {people: PersonRow[]; met: MetRow[]; work: WorkRow[]; promises: PromiseRow[]}
 
 const ORDER = {made: 0, kept: 1, broken: 2} as const
 
@@ -24,5 +27,6 @@ export function peopleWorkOf(s: Pick<StoryState, 'age' | 'bonds' | 'flags' | 'ti
     if (p) promises.push({id: p[1]!, state: v === 'kept' ? 'kept' : v === 'broken' ? 'broken' : 'made', key: `story.promise.${p[1]}`})
   }
   promises.sort((a, b) => ORDER[a.state] - ORDER[b.state] || a.id.localeCompare(b.id))
-  return {people, work, promises}
+  const met: MetRow[] = Object.keys(s.flags).filter(f => f.startsWith('scene:cb-')).map(f => f.slice(9)).map(id => ({id, ...standing(s.flags, id)})).sort((a, b) => b.aff + b.trust - a.aff - a.trust || a.id.localeCompare(b.id))
+  return {people, met, work, promises}
 }
