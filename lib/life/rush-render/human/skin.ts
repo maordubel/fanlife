@@ -35,9 +35,30 @@ const WRAP_GLSL = `float ndlRaw = dot( geometryNormal, directLight.direction );
 	float wrapNL = saturate( ( ndlRaw + ${SKIN_WRAP.toFixed(3)} ) / ${(1 + SKIN_WRAP).toFixed(3)} );
 	vec3 skinIrr = ( dotNL + max( wrapNL - dotNL, 0.0 ) * uSkinScatter ) * directLight.color;`
 
+// Grazing skylight on upward-facing contours. Modulate by the actual scene
+// lighting so silhouettes disappear into darkness when the key goes out.
+function contour(source: string, fabric: boolean) {
+  return source.replace('#include <opaque_fragment>', `
+    float lifeEdge = 1.0 - saturate(dot(normal, normalize(vViewPosition)));
+    float lifeSky = smoothstep(-0.45, 0.65, normal.y);
+    float lifeLight = min(0.65, dot(outgoingLight, vec3(0.25, 0.60, 0.15)));
+    outgoingLight += lifeEdge * lifeEdge * lifeSky * lifeLight *
+      ${fabric ? 'vec3(0.32, 0.46, 0.62)' : 'vec3(0.28, 0.33, 0.39)'};
+    #include <opaque_fragment>`)
+}
+
+const fibres = new WeakSet<THREE.Material>()
+export function fibre(m: THREE.MeshStandardMaterial) {
+  if (fibres.has(m)) return
+  fibres.add(m)
+  m.onBeforeCompile = sh => { sh.fragmentShader = contour(sh.fragmentShader, true) }
+  m.customProgramCacheKey = () => 'life-fibre-v1'
+  m.needsUpdate = true
+}
+
 const SHADED = new WeakSet<THREE.Material>()
 /** the key-light diffuse of three's physical material, made to wrap and blush at the terminator */
-export function shadeSkin(m: THREE.MeshStandardMaterial): THREE.MeshStandardMaterial {
+export function shadeSkin(m: THREE.MeshStandardMaterial, edge = false): THREE.MeshStandardMaterial {
   // a clone keeps userData but not onBeforeCompile: the mark is the material itself
   if (SHADED.has(m)) return m
   SHADED.add(m); m.userData.skin = true
@@ -52,8 +73,9 @@ export function shadeSkin(m: THREE.MeshStandardMaterial): THREE.MeshStandardMate
       .replace(/float dotNL = saturate\( dot\( geometryNormal, directLight\.direction \) \);\s*vec3 irradiance = dotNL \* directLight\.color;/, WRAP_GLSL)
       .replace(/reflectedLight\.directDiffuse \+= irradiance \* BRDF_Lambert\( material\.diffuseColor \);/, 'reflectedLight.directDiffuse += skinIrr * BRDF_Lambert( material.diffuseColor );')
     sh.fragmentShader = 'uniform vec3 uSkinScatter;\n' + sh.fragmentShader.replace('#include <lights_physical_pars_fragment>', chunk)
+    if (edge) sh.fragmentShader = contour(sh.fragmentShader, false)
   }
-  m.customProgramCacheKey = () => 'life-skin-wrap'
+  m.customProgramCacheKey = () => edge ? 'life-skin-edge' : 'life-skin-wrap'
   m.needsUpdate = true
   return m
 }

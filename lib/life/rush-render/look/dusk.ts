@@ -15,6 +15,7 @@ import type {VoxelSkin} from '@/lib/life/universal/skin'
 import type {Level} from '@/lib/life/rush/level'
 import {decadeOf, lampTone} from '../era'
 import {dressTown, shopTexture, shutterTexture, signMarks, type Front, type Town} from './town'
+import {districtOf} from './relief'
 import {townRow} from './townTable'
 import {balloonColours} from './balloons'
 import {yellowBanned} from '@/lib/brand/yellowBan'
@@ -227,6 +228,7 @@ export function dressDusk(x: DuskCtx): Dusk {
     add(new THREE.LineSegments(wg, keep(new THREE.LineBasicMaterial({color: '#1c1b22'})))) }
 
   /* ---- facades: cornices, pilasters, rooftops, balconies, awnings, lit shop fronts ---- */
+  let fallbackBalconies: THREE.InstancedMesh
   { const B = x.blocks
     const cornice = instanced(box, std('#d9d1c4'), B.length), tank = instanced(keep(new THREE.CylinderGeometry(0.9, 0.9, 1.7, 10)), std('#6d727c'), B.length * 2), acs = instanced(box, std('#8a8f98'), B.length * 3)
     const pil = instanced(box, std('#b9b0a2'), B.length * 2)
@@ -235,8 +237,8 @@ export function dressDusk(x: DuskCtx): Dusk {
     const balG = keep(mergeGeometries([bal, ...rails])!)
     const nBal = B.reduce((a, b) => a + Math.floor(b.h / 3.2) * Math.floor(b.w / 2.6), 0)
     const bals = instanced(balG, std('#2d3038', {roughness: 0.6}), Math.ceil(nBal * 0.4))
-    const shops = instanced(keep(new THREE.PlaneGeometry(1, 1)), keep(new THREE.MeshBasicMaterial({color: '#ffffff', map: keep(shopTexture(rnd)), toneMapped: false})), B.length)
-    const shut = instanced(keep(new THREE.PlaneGeometry(1, 1)), std('#ffffff', {map: keep(shutterTexture(rnd)), roughness: 0.6, metalness: 0.3}), B.length); let hi = 0
+    const shops = instanced(keep(new THREE.PlaneGeometry(1, 1)), keep(new THREE.MeshBasicMaterial({color: '#ffffff', map: keep(shopTexture(rnd, x.clubId)), toneMapped: false})), B.length)
+    const shut = instanced(keep(new THREE.PlaneGeometry(1, 1)), std('#ffffff', {map: keep(shutterTexture(rnd, x.clubId)), roughness: 0.6, metalness: 0.3}), B.length); let hi = 0
     // awning: slats alternating the club's colour and cream, baked as vertex colours
     const slat = (col: string, z0: number) => { const g = new THREE.BoxGeometry(1.7, 0.08, 0.48).translate(0, 0, z0); const c = C(col), n = g.attributes.position!.count, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) a.set([c.r, c.g, c.b], i * 3); g.setAttribute('color', new THREE.BufferAttribute(a, 3)); return g }
     const awnG = (a: string) => keep(mergeGeometries([0, 1, 2, 3, 4, 5].map(k => slat(k % 2 ? '#efe6da' : a, (k - 2.5) * 0.48)))!)
@@ -257,6 +259,7 @@ export function dressDusk(x: DuskCtx): Dusk {
         q.setFromEuler(e.set(0, s > 0 ? Math.PI : 0, s * 0.25 * (s > 0 ? -1 : 1))); void idx
         im.setMatrixAt(idx, m4.compose(p3.set(s * (walk - 0.85), 2.75, zz), q, s3.set(1, 1, 1))) } }
     }
+    fallbackBalconies = bals
     cornice.count = ci; tank.count = ti; acs.count = ai; pil.count = pi; bals.count = bi; shops.count = si; shut.count = hi; awnA.count = a1; awnB.count = a2
     front.push(cornice, tank, acs, pil, bals, shops, shut) }
 
@@ -280,9 +283,20 @@ export function dressDusk(x: DuskCtx): Dusk {
           #endif`)
         sh.fragmentShader = 'varying float vWy;\n' + sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
           diffuseColor.rgb *= mix(0.5, 1.0, smoothstep(0.0, 4.5, vWy)) * (0.85 + 0.15 * smoothstep(8.0, 20.0, vWy));
+          ${districtOf(x.clubId) ? `
+          // A narrow occlusion band beneath each projecting slab, even on lite.
+          float belowSlab = mod(4.2 - vWy, 3.1);
+          float shelter = (1.0 - smoothstep(0.0, 0.68, belowSlab)) * smoothstep(3.2, 4.0, vWy);
+          diffuseColor.rgb *= 1.0 - 0.19 * shelter;
+          #ifdef USE_MAP
+            // Offset plaster wear so repeating wall tiles read less uniformly at eye level.
+            vec3 wash = texture2D(map, vMapUv * 0.37 + vec2(0.19, 0.63)).rgb;
+            float patina = dot(wash, vec3(0.30, 0.55, 0.15));
+            diffuseColor.rgb *= mix(0.83, 1.08, patina);
+          #endif` : ''}
           diffuseColor.rgb *= vec3(${tint.r.toFixed(3)}, ${tint.g.toFixed(3)}, ${tint.b.toFixed(3)});`)
       }
-      m.customProgramCacheKey = () => 'dusk-facade-' + TROW.town; m.needsUpdate = true
+      m.customProgramCacheKey = () => 'dusk-facade-' + TROW.town + (districtOf(x.clubId) ? '-weathered' : ''); m.needsUpdate = true
     }
     const B = x.blocks, rows: {s: number; px: number; py: number; pz: number}[] = []
     for (const b of B) { const s = Math.sign(b.x); for (let fl = 1; fl * 3.2 + 1 < b.h; fl++) for (let k = 0; k < Math.floor(b.w / 2.6); k++) rows.push({s, px: s * (walk - 0.04), py: fl * 3.2 + 0.4, pz: b.z + b.w / 2 - 1.3 - k * 2.6}) }
@@ -436,8 +450,10 @@ export function dressDusk(x: DuskCtx): Dusk {
   /* ---- the town: its own balconies on every front, its pavement, trees, kiosk and cafés, and the life in it (town.ts) ---- */
   let town: Town | null = null
   try {
-    town = dressTown({scene: group, level, town: townId, clubId: x.clubId ?? '', lite, year, keep, rnd, glowTex, banned: x.banned, taken})
+    town = dressTown({scene: group, level, town: townId, row: districtOf(x.clubId) ? TROW : undefined, clubId: x.clubId ?? '', lite, year, keep, rnd, glowTex, banned: x.banned, taken})
     town.fronts(x.blocks.map(b => ({s: Math.sign(b.x), zc: b.z, W: b.w, H: b.h, floors: Math.max(1, Math.floor((b.h - 1) / 3.2))})))
+    // Retire fallback balconies only once the local architecture is built.
+    if (districtOf(x.clubId)) fallbackBalconies.count = 0
   } catch { town = null }
 
   const resize = (w: number, h: number) => refl.getRenderTarget().setSize(Math.max(64, Math.floor(w * mirrorScale)), Math.max(64, Math.floor(h * mirrorScale)))

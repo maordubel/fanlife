@@ -14,7 +14,7 @@ import type {Gesture, Pose} from '../figure'
 import {CAST_LITE, charNow, loadChar, loadLook, STAND_IN, type CastId, type CharAsset, type Layer, type LookRow} from './kit'
 import {reachTwoBone} from './ik'
 import {MOOD_ROWS, speak, U, UNITS} from './face'
-import {CLOTH_LIFT, lift, shadeSkin} from './skin'
+import {CLOTH_LIFT, fibre, lift, shadeSkin as applySkin} from './skin'
 import {wornIn} from './wornEra'
 import {inLens, lensHidden, lensHide} from '../lens'
 import {mendWrap, shirtUv} from '../../hood/shirtMap'
@@ -134,10 +134,11 @@ export function mergeFigure(fig: THREE.Object3D): THREE.Mesh | null {
 }
 
 /** a troupe's people wear only what their street's year has (`wornEra.ts`); `year` is read when a body is dressed */
-export function createTroupe(x: {max: number; lite: boolean; year?: () => number | null}): Troupe {
+export function createTroupe(x: {streetLight?: boolean; max: number; lite: boolean; year?: () => number | null}): Troupe {
   const mats = new Map<string, THREE.Material>(), own: {dispose(): void}[] = [], all: Human[] = []
   const keep = <T extends {dispose(): void}>(d: T) => { own.push(d); return d }
   let gone = false
+  const shadeSkin = (m: THREE.MeshStandardMaterial) => applySkin(m, x.streetLight)
   const mat = (key: string, src: THREE.Material, edit: (m: THREE.MeshStandardMaterial) => void) => { let m = mats.get(key); if (!m) { m = src.clone(); m.name = src.name; edit(m as THREE.MeshStandardMaterial); mats.set(key, m) } return m }
   // shared small things: the scarf's cloth, a bag, a catch-light, the shadow under the feet
   const geo = {ring: keep(new THREE.TorusGeometry(1, 0.42, 8, 20)), tail: keep(new THREE.BoxGeometry(1, 1, 0.2).translate(0, -0.5, 0)), pack: keep(new THREE.CapsuleGeometry(0.5, 0.5, 5, 12)), strap: keep(new THREE.TorusGeometry(1, 0.11, 5, 14, Math.PI * 1.15)),
@@ -149,7 +150,7 @@ export function createTroupe(x: {max: number; lite: boolean; year?: () => number
   let blobMat: THREE.MeshBasicMaterial | null = null
   // the soft shadow under every person (lite draws no shadow maps: without it the street's people float). One instanced
   // draw for the whole troupe, packed each frame (`update`): a skinned body, its stand-in and its far merged tier alike.
-  const blob = () => { if (!blobMat) { const tex = typeof document === 'undefined' ? null : (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); if (!g) return null; const r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(0,0,0,.62)'); r.addColorStop(0.45, 'rgba(0,0,0,.36)'); r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); return keep(new THREE.CanvasTexture(c)) })()
+  const blob = () => { if (!blobMat) { const tex = typeof document === 'undefined' ? null : (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); if (!g) return null; const r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, x.streetLight ? 'rgba(0,0,0,.91)' : 'rgba(0,0,0,.62)'); if (x.streetLight) r.addColorStop(.23, 'rgba(0,0,0,.65)'); r.addColorStop(0.45, 'rgba(0,0,0,.36)'); r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); return keep(new THREE.CanvasTexture(c)) })()
     blobMat = keep(new THREE.MeshBasicMaterial({map: tex, color: tex ? '#ffffff' : '#000000', transparent: true, depthWrite: false, opacity: tex ? 0.7 : 0.25})); blobMat.userData.dayFixed = true } return blobMat }
   const SHADOW_CAP = 96
   const shadows = new THREE.InstancedMesh(geo.blob, blob(), SHADOW_CAP); shadows.name = 'people-shadows'; shadows.count = 0; shadows.frustumCulled = false; shadows.renderOrder = 1; shadows.userData.dayFixed = true
@@ -218,6 +219,13 @@ export function createTroupe(x: {max: number; lite: boolean; year?: () => number
       else if (nm.endsWith('_hair') && o.hair) m.material = mat(`${a.id}|hair|${o.hair}`, src, c => { c.color.set(o.hair!).lerp(new THREE.Color('#ffffff'), 0.35) })
       else if (nm.endsWith('_brows') && o.hair) m.material = mat(`${a.id}|brow|${o.hair}`, src, c => { c.color.set(o.hair!).lerp(new THREE.Color('#ffffff'), 0.3) })
       else if (nm.includes('_clothes') && o.pants) m.material = mat(`${a.id}|${nm}|${o.pants}`, src, c => { c.color.set(o.pants!).lerp(new THREE.Color('#ffffff'), 0.45) })
+      // Never edit shared asset materials. The troupe owns and reuses the clones.
+      if (x.streetLight) {
+        const cloth = nm === 'tint_top' || nm === 'tint_trim' || nm === 'hair' || nm.endsWith('_hair') || nm.includes('_clothes')
+        if (m.material === src && (cloth || nm === 'skin')) {
+          m.material = mat('edge|' + src.uuid, src, c => { if (cloth) fibre(c); else shadeSkin(c) })
+        } else if (cloth && m.material !== src) fibre(m.material as THREE.MeshStandardMaterial)
+      }
       if (x.lite) m.castShadow = false
       if (/Teeth|Tongue/.test(n.name) || /Teeth|Tongue/.test(n.parent?.name ?? '')) h.mouth.push(m)
       if (/^(Brows|Lashes|Eyes|Teeth|Tongue)/.test(n.name) || /Teeth|Tongue/.test(n.parent?.name ?? '')) h.fine.push(m)

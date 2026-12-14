@@ -21,6 +21,7 @@ import type {VoxelSkin} from '@/lib/life/universal/skin'
 import type {Level} from '@/lib/life/rush/level'
 import type {PlacesLook} from '@/lib/life/hood/places/worker'
 import type {HallPlan} from '@/lib/life/hood/places/hall'
+import {label, shelfShade} from './wares'
 import {painted, signMarks} from './town'
 import {streetKit, type StreetKit} from '@/lib/life/hood/era'
 
@@ -40,7 +41,7 @@ const mesh = (g: THREE.BufferGeometry, m: THREE.Material, name: string) => { con
 /** muted wares: the bottles and packets on a kiosk's shelves (no brand, no word; banned hues dropped) */
 const WARES = ['#7a3b34', '#3b4a62', '#d8d2c4', '#5a6b52', '#8a5a3c', '#9aa3ad', '#6a4a5c', '#c9c2b4', '#2f3540', '#a8573e']
 
-export type KioskCtx = {scene: THREE.Object3D; at: {x: number; z: number}; skin: VoxelSkin; look: PlacesLook; night: boolean; keep: Keep; banned: (hex: string) => boolean; rnd: () => number; /** the street's year (lib/life/hood/era.ts) */ year?: number | null}
+export type KioskCtx = {detailed?: boolean; scene: THREE.Object3D; at: {x: number; z: number}; skin: VoxelSkin; look: PlacesLook; night: boolean; keep: Keep; banned: (hex: string) => boolean; rnd: () => number; /** the street's year (lib/life/hood/era.ts) */ year?: number | null}
 
 /** Rafi's kiosk: the booth stands on the west pavement against the home block's row, its hatch to the street (+x) */
 export function dressKiosk(c: KioskCtx): THREE.Group {
@@ -86,10 +87,15 @@ export function dressKiosk(c: KioskCtx): THREE.Group {
         // the top shelves are bottles (slim glass ones before the 90s, fat plastic ones after), the lower packets and cans
         const bw = kit.bottles === 'bottles-glass' ? Math.max(7, w * 0.6) : w * 1.25
         if (r < 2) { x.fillRect(px, y0 + 78 - h, bw, h); x.fillRect(px + bw / 2 - 2, y0 + 78 - h - (kit.bottles === 'bottles-glass' ? 14 : 6), 4, kit.bottles === 'bottles-glass' ? 14 : 6) } else x.fillRect(px, y0 + 78 - h * 0.7, w * 2, h * 0.7)
+        if (c.detailed) {
+          const height = r < 2 ? h : h * .7
+          label(x, px, y0 + 78 - height, r < 2 ? bw : w * 2, height, r + w, r < 2)
+        }
         x.fillStyle = 'rgba(255,255,255,.18)'; x.fillRect(px + 1, y0 + 78 - h * 0.7, 2, h * 0.5); px += (r < 2 ? (kit.bottles === 'bottles-glass' ? Math.max(7, w * 0.6) : w * 1.25) : w * 2) + 2 } }
+    if (c.detailed) for (let r = 0; r < 4; r++) shelfShade(x, 8 + 92 * r, 512, 92)
   }))
   const caseTex = keep(canvasTex(256, 96, x => { x.fillStyle = '#cfc6b4'; x.fillRect(0, 0, 256, 96); x.fillStyle = '#7d7568'; x.fillRect(0, 46, 256, 4)
-    const wares = WARES.filter(h => !c.banned(h)); for (const y of [10, 56]) for (let px = 4; px < 252; px += 14) { x.fillStyle = wares[Math.floor(c.rnd() * wares.length)]!; x.fillRect(px, y, 11, 30) } }))
+    const wares = WARES.filter(h => !c.banned(h)); for (const y of [10, 56]) for (let px = 4; px < 252; px += 14) { x.fillStyle = wares[Math.floor(c.rnd() * wares.length)]!; x.fillRect(px, y, 11, 30); if (c.detailed) label(x, px, y, 11, 30, px) } }))
   // one atlas, one draw for everything lit in the kiosk: the shelves (0..512 × 0..384), the glass case, the sign, the
   // fridge's door and the tube (a white corner)
   const signC = (() => { const cv = document.createElement('canvas'); cv.width = 512; cv.height = 96; const x = cv.getContext('2d')!
