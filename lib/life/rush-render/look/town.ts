@@ -70,7 +70,27 @@ export function shopTexture(rnd: () => number) {
     for (let k = 0; k < 70; k++) { g.fillStyle = `rgba(${80 + rnd() * 120},${60 + rnd() * 80},${50 + rnd() * 60},.55)`; g.fillRect(rnd() * 250, 10 + Math.floor(rnd() * 4) * 22, 4 + rnd() * 8, 12) }
     g.fillStyle = 'rgba(70,46,32,.7)'; g.fillRect(150, 112, 106, 48)
     const man = (x: number, s: number) => { g.fillStyle = 'rgba(28,20,18,.82)'; g.beginPath(); g.arc(x, 72 * s + 40 * (1 - s), 11 * s, 0, Math.PI * 2); g.fill(); g.beginPath(); g.ellipse(x, 120, 21 * s, 40 * s, 0, Math.PI, 0); g.fill(); g.fillRect(x - 21 * s, 118, 42 * s, 50) }
+    // Pendant shades and soft pools of light inside the shop.
+    for (const x of [49, 184]) {
+      const pool = g.createRadialGradient(x, 35, 3, x, 35, 52)
+      pool.addColorStop(0, 'rgba(255,249,210,.94)')
+      pool.addColorStop(1, 'rgba(255,181,99,0)')
+      g.fillStyle = pool; g.fillRect(x - 52, 0, 104, 90)
+      g.fillStyle = '#352932'; g.fillRect(x - 1, 0, 2, 22)
+      g.beginPath(); g.arc(x, 31, 12, Math.PI, 2 * Math.PI); g.fill()
+      g.fillStyle = '#fff6dc'; g.fillRect(x - 10, 31, 20, 3)
+    }
     man(60 + rnd() * 60, 1); if (rnd() < 0.6) man(190 + rnd() * 30, 0.88)
+    // Oblique sky reflections and recessed metal mullions, baked once.
+    g.save()
+    g.transform(1, 0, -0.5, 1, 70, 0)
+    g.fillStyle = 'rgba(200,229,255,.19)'
+    g.fillRect(0, 0, 31, 160); g.fillRect(38, 0, 6, 160); g.fillRect(169, 0, 48, 160)
+    g.restore()
+    for (const x of [34, 145]) {
+      g.fillStyle = '#342f33'; g.fillRect(x, 0, 5, 160)
+      g.fillStyle = '#958678'; g.fillRect(x, 0, 1, 160)
+    }
     g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(0, 0, 256, 6); g.fillRect(0, 0, 6, 160); g.fillRect(250, 0, 6, 160)
   })
 }
@@ -80,6 +100,12 @@ export function shutterTexture(rnd: () => number) {
     for (let y = 0; y < 128; y += 4) { const v = 120 + rnd() * 18; g.fillStyle = `rgb(${v},${v + 2},${v + 6})`; g.fillRect(0, y, 128, 3); g.fillStyle = 'rgb(70,72,78)'; g.fillRect(0, y + 3, 128, 1) }
     const gr = g.createLinearGradient(0, 0, 0, 128); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(30,26,22,.45)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128)
     g.fillStyle = 'rgb(48,50,56)'; g.fillRect(0, 122, 128, 6)
+    for (const x of [2, 120]) {
+      g.fillStyle = 'rgba(19,22,32,.42)'; g.fillRect(x, 0, 6, 128)
+      g.fillStyle = 'rgba(238,236,215,.48)'; g.fillRect(x + 1, 0, 1, 128)
+    }
+    g.fillStyle = '#34363a'; g.fillRect(54, 110, 20, 7)
+    g.fillStyle = '#bdbbb2'; g.fillRect(56, 111, 16, 2)
     // a tag on some: abstract sprayed shapes, never a word
     if (rnd() < 0.6) { g.lineCap = 'round'; for (let k = 0; k < 3; k++) { g.strokeStyle = ['rgba(40,44,60,.8)', 'rgba(230,226,216,.7)', 'rgba(150,60,70,.6)', 'rgba(60,110,140,.6)'][Math.floor(rnd() * 4)]!; g.lineWidth = 3 + rnd() * 5; g.beginPath(); g.moveTo(10 + rnd() * 30, 60 + rnd() * 40); g.bezierCurveTo(30 + rnd() * 60, 20 + rnd() * 80, 60 + rnd() * 50, 30 + rnd() * 80, 90 + rnd() * 30, 50 + rnd() * 50); g.stroke() } }
   })
