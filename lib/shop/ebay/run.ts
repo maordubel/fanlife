@@ -133,8 +133,10 @@ export async function listPf(api:Ebay,d:EbayDoc,p:PfProduct,ctx:{tree:string;nam
   await api.putGroup(key,{title,description:desc,imageUrls:images,aspects:common,variantSKUs:skus,variesBy:{aspectsImageVariesBy:[],specifications:[{name:sizeName,values:p.sizes.map(z=>z.label)}]}})}
  const offerIds:string[]=[];for(const sku of skus)offerIds.push(await upsertOffer(api,offerBody(d,sku,cat,place,price,10,desc,d.settings.policies.fulfillment!)))
  const listingId=group?(await api.publishGroup(key)).listingId:(await api.publish(offerIds[0]!)).listingId
- return {productId:p.id,sku:group?key:skus[0]!,group,skus,offerIds,listingId,price,currency:CURRENCY[d.settings.marketplace],status:'listed',at:new Date().toISOString()}
+ return {productId:p.id,sku:group?key:skus[0]!,group,skus,offerIds,listingId,price,currency:CURRENCY[d.settings.marketplace],status:'listed',at:new Date().toISOString(),images}
 }
+/** a full-print listing is behind its product when the product's photos are no longer the ones it went up with */
+export const staleListing=(l:Pick<EbayListing,'images'>,p:Pick<PfProduct,'images'|'back'>)=>{const now=[...p.images,...(p.back?[p.back]:[])].slice(0,12);return !!now.length&&JSON.stringify(now)!==JSON.stringify(l.images??[])}
 /** PUT THE OWNER'S OWN ITEM ON eBay (from the desk): his photos, his words, his price; he posts it himself */
 export async function listOwnItem(id:string):Promise<OwnItem>{
  const d0=await readEbay(),api=await ebayClient(d0.settings.marketplace);if(!api)throw new Error('eBay is not connected yet.')
@@ -254,22 +256,27 @@ export async function ebayRun(max=4):Promise<EbayDoc['runs'][number]>{
   try{run.orders=await syncOrders(api,d,run.notes)}catch(e){run.notes.push(`Orders: ${(e as Error).message}`);run.ok=false}
   const ready=!!(d.settings.policies.fulfillment&&d.settings.policies.payment&&d.settings.policies.return&&d.settings.maker)
   if(ready){
+   // THE FULL-PRINT LINE FIRST (owner, 14.12.2026: the emphasis is the full-print products): new ones listed, and listings whose
+   // photos changed (the products dressed again, sleeves printed) refreshed in place — a refresh is not a new listing
+   try{const pf=await readPf(),names=clubNames(),tree=(await api.categoryTree()).categoryTreeId,done=new Set(d.listings.filter(l=>l.status!=='error').map(l=>l.productId))
+    const live=pf.products.filter(x=>x.status==='live'&&x.visible&&x.sizes.length&&nameFree(`${x.title} ${x.description}`,names))
+    for(const p of live.filter(x=>!done.has(x.id)).slice(0,Math.max(0,Math.min(max,d.settings.monthlyCap-d.month.made)))){
+     try{const l=await listPf(api,d,p,{tree,names});d.listings=[...d.listings.filter(x=>x.productId!==p.id),l];d.month.made++;run.listed++}
+     catch(e){d.listings=[...d.listings.filter(x=>x.productId!==p.id),{productId:p.id,sku:'',group:false,skus:[],offerIds:[],listingId:null,price:0,currency:CURRENCY[d.settings.marketplace],status:'error',error:String((e as Error).message).slice(0,300),at:new Date().toISOString()}]}}
+    const stale=live.filter(p=>{const l=d.listings.find(x=>x.productId===p.id&&x.status==='listed');return !!l&&staleListing(l,p)}).slice(0,3)
+    for(const p of stale){try{const l=await listPf(api,d,p,{tree,names});d.listings=[...d.listings.filter(x=>x.productId!==p.id),l];run.repriced++}catch(e){run.notes.push(`Refreshing ${p.title}: ${(e as Error).message}`.slice(0,300))}}
+   }catch(e){run.notes.push(`Full-print line: ${(e as Error).message}`)}
    const shop=await readShop(),rate=await usdToEur(),names=clubNames()
    if(!rate||CURRENCY[d.settings.marketplace]!=='EUR')run.notes.push(rate?'Prices are set in euros only: choose a euro marketplace.':'The euro rate could not be read: nothing new is listed this hour (no guessed prices).')
    else{
     const tree=(await api.categoryTree()).categoryTreeId,pa=await printifyClient(),book=new Map((await pa.providerBook()).map(p=>[p.id,{city:p.location?.city??'',country:(p.location?.country??'').length===2?p.location!.country!:''}]))
-    const room=Math.min(max,Math.max(0,d.settings.monthlyCap-d.month.made)),done=new Set(d.listings.filter(l=>l.status!=='error').map(l=>l.productId))
+    const room=Math.max(0,Math.min(max-run.listed,d.settings.monthlyCap-d.month.made)),done=new Set(d.listings.filter(l=>l.status!=='error').map(l=>l.productId))
     for(const p of pickForEbay(shop.products,names,done,room,shop.settings.promoters?.featured)){
      try{const l=await listProduct(api,d,p,{tree,rate,book,names});d.listings=[...d.listings.filter(x=>x.productId!==p.id),l];d.month.made++;run.listed++}
      catch(e){d.listings=[...d.listings.filter(x=>x.productId!==p.id),{productId:p.id,sku:'',group:false,skus:[],offerIds:[],listingId:null,price:0,currency:CURRENCY[d.settings.marketplace],status:'error',error:String((e as Error).message).slice(0,300),at:new Date().toISOString()}]}
     }
    }
-   // the full-print line (Printful) after the Printify picks, in the same monthly allowance
-   try{const pf=await readPf(),names=clubNames(),tree=(await api.categoryTree()).categoryTreeId,done=new Set(d.listings.filter(l=>l.status!=='error').map(l=>l.productId))
-    for(const p of pf.products.filter(x=>x.status==='live'&&x.visible&&x.sizes.length&&!done.has(x.id)&&nameFree(`${x.title} ${x.description}`,names)).slice(0,Math.max(0,Math.min(2,d.settings.monthlyCap-d.month.made)))){
-     try{const l=await listPf(api,d,p,{tree,names});d.listings=[...d.listings.filter(x=>x.productId!==p.id),l];d.month.made++;run.listed++}
-     catch(e){d.listings=[...d.listings.filter(x=>x.productId!==p.id),{productId:p.id,sku:'',group:false,skus:[],offerIds:[],listingId:null,price:0,currency:CURRENCY[d.settings.marketplace],status:'error',error:String((e as Error).message).slice(0,300),at:new Date().toISOString()}]}}
-   }catch(e){run.notes.push(`Full-print line: ${(e as Error).message}`)}
+
   }else run.notes.push('Listing waits for the policies and the business address.')
   await promote(api,d,run.notes)
   d.runs=[...d.runs,run].slice(-30)

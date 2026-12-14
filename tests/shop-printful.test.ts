@@ -1,5 +1,5 @@
 import {describe,expect,it} from 'vitest'
-import {findCatalog,pfPrice,regionFor,sortSizes,pfTitle} from '@/lib/shop/printful/plan'
+import {findCatalog,pfPrice,regionFor,sortSizes,pfTitle,styleFor,pickColours,ART_V} from '@/lib/shop/printful/plan'
 import {toPublicPf} from '@/lib/shop/printful/public'
 import {readSku,pfSku} from '@/lib/shop/ebay/types'
 import type {PfProduct} from '@/lib/shop/printful/types'
@@ -37,5 +37,25 @@ describe('the owner’s own Printful designs',()=>{
   expect(artKey({file:{url:'https://files.cdn.printful.com/files/abc/123456789.png',name:'x'}})).toMatch(/^f-/)
   expect(PF_FILE.test('https://files.cdn.printful.com/files/a/b.png')).toBe(true)
   expect(PF_FILE.test('https://evil.example.com/files.cdn.printful.com/x.png')).toBe(false)
+ })
+})
+
+describe('the sleeves and trims (14.12.2026)',()=>{
+ it('dresses sleeves with cuff stripes, collars as trims, and the body with the scene',()=>{
+  expect(styleFor('sleeve_left')).toBe('sleeve');expect(styleFor('right_sleeve')).toBe('sleeve')
+  expect(styleFor('collar')).toBe('trim');expect(styleFor('front')).toBe('scene');expect(styleFor('label_inside')).toBe('scene')
+  expect(ART_V).toBeGreaterThanOrEqual(2)
+ })
+ it('picks a strong colour and a distinct second one',()=>{
+  const {a,b}=pickColours([[244,236,216],[0,120,60],[20,20,20],[200,30,30]])
+  expect(a).not.toEqual([244,236,216]);expect(Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2])).toBeGreaterThan(60)
+ })
+})
+describe('eBay follows the product',()=>{
+ it('refreshes a full-print listing when its photos changed, not otherwise',async()=>{
+  const {staleListing}=await import('@/lib/shop/ebay/run')
+  expect(staleListing({images:['a']},{images:['a']})).toBe(false)
+  expect(staleListing({images:['a']},{images:['b']})).toBe(true)
+  expect(staleListing({},{images:['a']})).toBe(true)
  })
 })

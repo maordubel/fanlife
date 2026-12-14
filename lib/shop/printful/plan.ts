@@ -48,6 +48,29 @@ export function regionFor(placement:string):{x:number;y:number;w:number;h:number
  if(/sleeve_?right|right_?sleeve/.test(p))return {x:.6,y:.15,w:.4,h:.7}
  return {x:.25,y:.25,w:.5,h:.5}
 }
+/**
+ * HOW EACH AREA IS DRESSED (owner, 14.12.2026: "the sleeves must be printed too — it was not nice work").
+ * scene: the picture's piece, as is. sleeve: the whole scene again as a duotone print — ink to the picture's strongest colour —
+ * under a halftone screen, with retro jersey cuff stripes in the picture's own two colours at the hem. trim: a collar, cuff or waistband in the first colour with one cream pin-stripe.
+ */
+export type ArtStyle='scene'|'sleeve'|'trim'
+export function styleFor(placement:string):ArtStyle{
+ const p=placement.toLowerCase()
+ if(/sleeve/.test(p))return 'sleeve'
+ if(/collar|neck|cuff|waist|rib|trim|binding/.test(p)&&!/label/.test(p))return 'trim'
+ return 'scene'
+}
+/** the print files' look: raised when the drawing changes, so Printful fetches new files instead of its cached ones */
+export const ART_V=2
+/** two colours to dress sleeves and trims with: the most saturated of the picture's tones, and the one furthest from it */
+export function pickColours(px:[number,number,number][]):{a:[number,number,number];b:[number,number,number]}{
+ const sat=(c:[number,number,number])=>{const mx=Math.max(...c),mn=Math.min(...c);return mx?((mx-mn)/mx)*(0.25+mx/255):0}
+ const dist=(x:[number,number,number],y:[number,number,number])=>Math.hypot(x[0]-y[0],x[1]-y[1],x[2]-y[2])
+ const list=px.filter(c=>Math.max(...c)>60)
+ const a=[...(list.length?list:px)].sort((x,y)=>sat(y)-sat(x))[0]??[21,19,15]
+ const b=[...px].sort((x,y)=>dist(y,a)-dist(x,a))[0]??[21,19,15]
+ return {a,b:dist(a,b)<60?[21,19,15]:b}
+}
 /** "Matchday Walk · Football jersey" */
 export const pfTitle=(design:string,label:string)=>`${design} · ${label}`.slice(0,90)
 

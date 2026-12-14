@@ -36,6 +36,8 @@ export function printful(token:string,storeId?:number|null){
   createProduct:(body:unknown)=>call<{id:number}>('Creating the product','/store/products',{method:'POST',body}),
   storeProducts:(offset=0)=>call<{id:number;name:string;thumbnail_url?:string}[]>('Reading the store’s products',`/store/products?limit=100&offset=${offset}`),
   product:(id:number)=>call<SyncProduct>('Reading the product','/store/products/'+id),
+  /** a size's print files and price, changed in place (its id and its orders stay) */
+  updateVariant:(id:number,body:unknown)=>call<object>('Updating the print files','/store/variants/'+id,{method:'PUT',body}),
   removeProduct:(id:number)=>call<object>('Removing the product','/store/products/'+id,{method:'DELETE'}),
   shipping:(body:unknown)=>call<{id:string;rate:string;currency:string;minDeliveryDays?:number;maxDeliveryDays?:number}[]>('Reading shipping rates','/shipping/rates',{method:'POST',body}),
   /** keep a picture in Printful's file library (it fetches the address once): its own permanent address comes back */

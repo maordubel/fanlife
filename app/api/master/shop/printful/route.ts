@@ -3,7 +3,7 @@ import {adminOrCron} from '@/lib/master/admin'
 import {sameOrigin} from '@/lib/master/request'
 import {LIBRARY,thumb} from '@/lib/shop/library'
 import {FULL_SET} from '@/lib/shop/printful/plan'
-import {finishMockups,importFromStore,inspireFrom,makeFrom,makeSet,remock,retryFailed} from '@/lib/shop/printful/make'
+import {finishMockups,importFromStore,inspireFrom,makeFrom,makeSet,remock,retryFailed,upgradeArt} from '@/lib/shop/printful/make'
 import {PF_FILE} from '@/lib/shop/printful/types'
 import {SUBJECT_IDS} from '@/lib/shop/subjects'
 import {pfClient,pfToken,readPf,savePfToken,updatePf} from '@/lib/shop/printful/store'
@@ -24,7 +24,8 @@ export async function POST(r:Request){
  const b=await r.json().catch(()=>({})) as Record<string,unknown>,action=cron?'finish':String(b.action??'')
  try{
   switch(action){
-   case 'finish':{const got=await importFromStore().catch(()=>[]),again=await retryFailed(cron?4:2).catch(()=>({tried:0,made:0})),asked=await remock(cron?8:4).catch(()=>0),n=await finishMockups().catch(()=>0);if(n||got.length||again.made)forgetPublicShop();return json({finished:n,imported:got.length,retried:again,asked,...(cron?{}:await state())})}
+   case 'finish':{const up=await upgradeArt(cron?3:2).catch(()=>({done:0,failed:[] as string[]})),got=await importFromStore().catch(()=>[]),again=await retryFailed(cron?4:2).catch(()=>({tried:0,made:0})),asked=await remock(cron?8:4).catch(()=>0),n=await finishMockups().catch(()=>0);if(n||got.length||again.made)forgetPublicShop();return json({finished:n,imported:got.length,retried:again,asked,upgraded:up,...(cron?{}:await state())})}
+   case 'upgrade':{const up=await upgradeArt(2);await finishMockups().catch(()=>0);forgetPublicShop();return json({upgraded:up,...await state()})}
    case 'retry':{const ids=(Array.isArray(b.ids)?b.ids:[]).filter((k):k is string=>typeof k==='string').slice(0,8);const out=await retryFailed(8,ids.length?ids:undefined);await finishMockups().catch(()=>0);forgetPublicShop();return json({...out,...await state()})}
    case 'inspire':{const keys=(Array.isArray(b.keys)?b.keys:[]).filter((k):k is string=>typeof k==='string').slice(0,12);if(!keys.length)return json({error:'Tick at least one product.'},400)
     const made=await inspireFrom(String(b.id??''),keys);await finishMockups().catch(()=>0);forgetPublicShop();return json({made:made.length,failed:made.filter(p=>p.status==='error').map(p=>`${p.title}: ${p.error}`),...await state()})}
