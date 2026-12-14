@@ -5,6 +5,7 @@
  * `rush-render/stage.ts` the picture. This file owns the input and wires them; every string comes from `lib/life/hood/words.ts`.
  * Nothing here ends the game: a device that cannot draw the street shows a card, nothing else is a fail state.
  */
+import {firstUse, FIRST_USE_MS, type FirstUse} from '@/lib/life/hood/firstUse'
 import {idsOfYears, yearsOfSave} from '@/lib/life/hood/kitIds'
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
 import {HOOD, hoodLevel, hoodSpec, type HoodClub} from '@/lib/life/hood/level'
@@ -286,7 +287,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   const ambRef = useRef<AmbState | null>(null), talkRef = useRef<{script: TalkScript; id: string} | null>(null), typingRef = useRef(false), capEls = useRef<Record<number, HTMLElement | null>>({}), capsRef = useRef<{id: number; spot: string; key: string}[]>([])
   const waypointRef = useRef<PlaceId | null>(null), wayLabelRef = useRef(''), pendingDone = useRef(false), wearRef = useRef(true), /** a new life woke in his room: the first offer waits until he is out beside its giver (opening.ts) */ wokeRef = useRef(false)
   const storeRef = useRef<ReturnType<typeof browserStore>>(null)
-  const timers = useRef<{banner: number; place: number; voice: number; what?: number}>({banner: 0, place: 0, voice: 0}), bannerId = useRef(0)
+  const timers = useRef<{banner: number; place: number; voice: number; what?: number; first?: number}>({banner: 0, place: 0, voice: 0}), bannerId = useRef(0)
   // the feel layer (feel/session.ts): the mission's challenge, his voice, the era; the HUD's clock; the sound when allowed
   const feelRef = useRef<FeelState>(newFeel({born: club.born, country: club.country}))
   const [feelHudV, setFeelHud] = useState<FeelHud | null>(null), [voice, setVoice] = useState<{id: number; text: string} | null>(null)
@@ -467,6 +468,13 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
     setJobState(run.job); setObjIx(openStep(run)); setWaypoint(s.waypoint); waypointRef.current = s.waypoint; setWear(s.wear); wearRef.current = s.wear
   }, [freshRun, sl, setPlay, clockAt])
 
+  /** FIRST TIME HERE (firstUse.ts): one line the first time he meets each kind of moment, over any card */
+  const [firstLine, setFirstLine] = useState<{id: number; key: string} | null>(null)
+  const firstTell = useCallback((k: FirstUse) => {
+    const key = firstUse(storeRef.current, k, hudPrefsRef.current.tips === 'on'); if (!key) return
+    window.clearTimeout(timers.current.first); setFirstLine({id: performance.now(), key})
+    timers.current.first = window.setTimeout(() => setFirstLine(null), FIRST_USE_MS)
+  }, [])
   const showBanner = useCallback((kind: Banner['kind'], title: string, sub?: string, ms?: number) => {
     window.clearTimeout(timers.current.banner)
     bannerBusy.current = performance.now() + (ms ?? (kind === 'major' ? 2600 : 1700))
@@ -1139,6 +1147,10 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
     // the QA stand goes straight to the street: a fresh life there, on its first card
     if (start === 'play') { const p = newPlay(lifeAt(club.id, chapterAt)); freshRun(p); feelRef.current = feelStart({club, born: club.born ?? null, name: shellRef.current.name, run: runRef.current!, sl, play: p}).feel; setBeats([openingBeat(p.state)]); go({t: 'story'}) }
   }, [ready, club, go, start, chapterAt, freshRun, sl])
+  // the moments explained the first time (firstUse.ts): a choice that stays, a shop, a missed moment, the map, the cupboard, the notebook
+  useEffect(() => { if (sceneNow) firstTell('scene') }, [sceneNow, firstTell])
+  useEffect(() => { if (shopNow) firstTell('shop') }, [shopNow?.shop, firstTell]) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { const sc = shell.screen; if (sc === 'missed' || sc === 'map' || sc === 'cupboard' || sc === 'notebook') firstTell(sc === 'missed' ? 'miss' : sc) }, [shell.screen, firstTell])
   useEffect(() => { if (shell.screen !== 'boot') { const t = window.setTimeout(() => setBootGone(true), 900); return () => window.clearTimeout(t) } }, [shell.screen])
   useEffect(() => () => { window.clearTimeout(timers.current.banner); window.clearTimeout(timers.current.place) }, [])
   useEffect(() => { if (probe) { const win = window as unknown as {__hood?: unknown; __hoodShell?: unknown}; win.__hood = runRef.current; win.__hoodShell = {go, amb: () => ambRef.current, street: () => ({ctx: streetNow(), log: brainLog.current, mem: brainRef.current}), game: () => gameRef.current, beat: (b: Beat) => { setBeats([b]); go({t: 'story'}) }, after: (mission: string) => { setBeats([{k: 'aftermath', mission, night: nights[mission] ?? null, delta: {bonds: [], money: 0, rep: 0, kept: []}, approach: ''}]); go({t: 'story'}) }, nights: () => nights, state: () => playRef.current.state, film: (id: FilmId, from?: number) => { if (!isBridge(id)) return playFilm(id, null); const a = playRef.current.state.age; playBridge({id, ages: id === 'age-jump' || id === 'same-scarf' ? {from: from ?? Math.max(6, a - 10), to: a} : undefined}) }, bridges: () => bridgeQ.current, patch: (st: Partial<StoryPlay['state']>) => setPlay({...playRef.current, state: {...playRef.current.state, ...st}}), get screen() { return shellRef.current.screen }, openTalk, /** the stand forces the open way to slip and lands it (MISSED IT is proved on the real path) */ slip: () => { if (feelRef.current.ch) feelRef.current.ch.late = true; pendingDone.current = true; afterward() }, miss: () => missRef.current, get story() { return playRef.current }, get giver() { return focusOf(playRef.current)?.giver ?? null }, nextBeat, get opened() { return lastOpen.current }, get warm() { return warmRep.current }, /** the stand opens an act (ActCard) on the real card */ act: (id: ActId) => setAct(id), /** the stand stages a thing coming in (reveal.ts) */ reveal: (id: RevealId, filmed = false) => playRevealRef.current(id, filmed, null), /** the stand sets the stickers he holds */ cards: (ids: string[]) => { cardsRef.current = ids; setCards(ids) }, /** the playtest bot reads where the picture looks and the arrow's next corner (it never moves him) */ nav: () => ({yaw: stageRef.current?.viewYaw() ?? null, way: wayRef.current, arena: !!arenaRef.current, glass: pgRef.current?.skill ?? null, film: filmRef.current?.id ?? null}), guide: () => guideRef.current} } }, [probe, go, openTalk, nextBeat, playFilm, playBridge, afterward])
@@ -2040,6 +2052,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       {playAct && screen === 'playing' && world && <ActWorld key={playAct} w={w} act={playAct} seed={(club.id.length * 7919 + play.state.week * 31 + play.state.age) >>> 0} mode={play.plan?.endsWith('/shoot') ? 'shoot' : 'pass'} v={actVariant(play.plan?.split('/')[0], playAct)} level={actLevel(play.state.flags)} reduced={reducedEff} anchor={world.anchor} from={world.from} frameRef={arenaRef}
         onDone={(r, end) => { const sm = runRef.current?.sim; if (end && sm) { sm.x = end.x; sm.z = end.z; sm.vx = 0; sm.vz = 0 } arenaRef.current = null; actDone(r) }} />}
       {screen === 'spray' && <SprayWall w={w} palette={sprayPal} cue={cue} onDone={sprayDone} world={sprayWorld ? {...sprayWorld, frameRef: arenaRef} : null} />}
+      {firstLine && <div key={firstLine.id} className={css.lgFirst} role="status" data-life="hood-first"><b>{w('hood.first.label')}</b><span>{w(firstLine.key)}</span><button type="button" className="min-h-tap" onClick={() => setFirstLine(null)}>{w('hood.first.close')}</button></div>}
       {screen === 'missed' && missFail && <MissedCard w={w} fail={missFail} onRetry={missRetry} onCarry={missCarry} />}
       {screen === 'slip' && slipFrozen.current.length > 0 && <Slip w={w} slip={slipFrozen.current} triviaHref={`${clubHref}/play`} onPaid={onSlipPaid} onClose={() => go({t: 'back'})} />}
       {cloudOpen && <CloudCard w={w} onClose={() => setCloudOpen(false)} />}

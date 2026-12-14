@@ -1318,3 +1318,12 @@
 @keyframes lgSlate { 0% { opacity: 0; } 12% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; } }
 .lgFilmMemory { position: absolute; inset-inline-end: clamp(12px, 4vw, 32px); inset-block-start: clamp(56px, 10vh, 96px); margin: 0; padding: 4px 10px; border-radius: 999px;
   border: 1px solid color-mix(in srgb, var(--lg-cream) 45%, transparent); color: var(--lg-cream); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; opacity: .82; pointer-events: none; }
+
+/* FIRST TIME HERE (firstUse.ts): one line over whatever is open, at the top, a tap to put away; never a card */
+.lgFirst { position: fixed; z-index: 72; inset-inline: 12px; inset-block-start: calc(var(--lg-safe-t) + 10px); margin-inline: auto; max-inline-size: 30rem; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; padding-block: 10px; padding-inline: 14px 8px; border-radius: 12px; background: var(--lg-paper); color: var(--lg-ink); box-shadow: 0 14px 30px -14px color-mix(in srgb, var(--life-scene-black) 80%, transparent); animation: lgFirstIn 420ms cubic-bezier(.2, .8, .2, 1) both; }
+.lgFirst b { grid-column: 1; font-family: var(--lg-head); font-weight: 400; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; opacity: .7; }
+.lgFirst span { grid-column: 1; font-size: .95rem; line-height: 1.35; }
+.lgFirst button { grid-column: 2; grid-row: 1 / span 2; min-inline-size: 64px; padding-inline: 12px; border: 1.5px solid var(--lg-ink); border-radius: 999px; background: none; color: inherit; font-family: var(--lg-head); letter-spacing: .04em; cursor: pointer; }
+@keyframes lgFirstIn { from { opacity: 0; transform: translateY(-8px); } }
+@media (prefers-reduced-motion: reduce) { .lgFirst { animation: none; } }
+@media (min-width: 900px) { .lgFirst { inset-inline: auto 24px; inset-block-start: auto; inset-block-end: 24px; } }

@@ -54,3 +54,20 @@ describe('LIFE · the older fan at the heritage case (GOLD §19)', () => {
     }
   })
 })
+
+import {firstUse, seenOf, FIRST_USE, FIRST_USE_WORDS} from '@/lib/life/hood/firstUse'
+describe('LIFE · first time here (audit: contextual help)', () => {
+  const mem = () => { const m = new Map<string, string>(); return {getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => void m.set(k, v)} }
+  it('explains each moment once per device, and never with tips off', () => {
+    const s = mem()
+    expect(firstUse(s, 'shop', false)).toBeNull()
+    expect(firstUse(s, 'shop', true)).toBe('hood.first.shop')
+    expect(firstUse(s, 'shop', true)).toBeNull()
+    expect(seenOf(s).has('shop')).toBe(true)
+  })
+  it('never breaks on a store that refuses, and every moment has its words', () => {
+    const bad = {getItem: () => { throw new Error('x') }, setItem: () => { throw new Error('x') }}
+    expect(firstUse(bad, 'map', true)).toBe('hood.first.map')
+    for (const k of FIRST_USE) expect(FIRST_USE_WORDS[`hood.first.${k}`]).toBeTruthy()
+  })
+})

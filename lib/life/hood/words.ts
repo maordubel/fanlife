@@ -5,6 +5,7 @@
  * person's first name from the club's cast, or the role's own word when the pack has no name. Same shape as
  * `lib/life/rush/words.ts`: a key table and one function, so a second language is a second table.
  */
+import {FIRST_USE_WORDS} from './firstUse'
 import {STREET_PEOPLE_WORDS} from './street-people-words'
 import {castBookWords} from './castBook'
 import {CAST_WORDS} from './cast-words'
@@ -291,7 +292,7 @@ const EN = {
 } as const
 
 export type HoodKey = keyof typeof EN
-export const HOOD_WORDS: Record<string, string> = {...EN, ...STREET_PEOPLE_WORDS, ...castBookWords(), ...CAST_WORDS, ...HUD_WORDS, ...MAP_WORDS, ...REVEAL_WORDS, ...CINE_WORDS, ...GUIDE_WORDS, ...CITY_WORDS, ...VENUE_WORDS}
+export const HOOD_WORDS: Record<string, string> = {...EN, ...STREET_PEOPLE_WORDS, ...castBookWords(), ...CAST_WORDS, ...HUD_WORDS, ...MAP_WORDS, ...REVEAL_WORDS, ...CINE_WORDS, ...GUIDE_WORDS, ...CITY_WORDS, ...VENUE_WORDS, ...FIRST_USE_WORDS}
 
 export function hoodWord(key: HoodKey | string, vars: Record<string, string> = {}): string {
   const s = HOOD_WORDS[key] ?? key
