@@ -114,6 +114,17 @@ export function shutterTexture(rnd: () => number, club?: string) {
       g.fillStyle = '#34363a'; g.fillRect(54, 110, 20, 7)
       g.fillStyle = '#bdbbb2'; g.fillRect(56, 111, 16, 2)
     }
+    if (districtOf(club)) {
+      const grit = mulberry(426)
+      for (let i = 0; i < 38; i++) {
+        const px = grit() * 128
+        g.fillStyle = 'rgba(42,34,32,.14)'
+        g.fillRect(px, 0, 1 + 3 * grit(), 14 + 72 * grit())
+      }
+      for (let y = 0; y < 120; y += 4) {
+        g.fillStyle = 'rgba(235,240,244,.32)'; g.fillRect(7, y, 113, .8)
+      }
+    }
     // Stencilled terrace marks below the shutter's halfway point. No text or crests.
     if (districtOf(club) === 'ath' || club === 'olympiacos') {
       g.save(); g.translate(91, 82); g.rotate(-0.15)
@@ -417,9 +428,33 @@ export function dressTown(x: TownCtx): Town {
       : row.pavement === 'slab'
         ? canvasTex(256, 256, g => { g.fillStyle = '#9d988f'; g.fillRect(0, 0, 256, 256); for (let y = 0; y < 256; y += 32) for (let k = 0; k < 256; k += 32) { const v = 140 + rnd() * 26; g.fillStyle = `rgb(${v},${v - 4},${v - 10})`; g.fillRect(k + 1, y + 1, 30, 30) } for (let i = 0; i < 1800; i++) { g.fillStyle = `rgba(${170 + rnd() * 40},${150 + rnd() * 30},${110 + rnd() * 30},.3)`; g.fillRect(rnd() * 256, rnd() * 256, 2, 2) } })
         : null
+    if (tex && district) {
+      // Recessed joints, aggregate and chipped edges. Preserve the existing marble/slab pattern.
+      const c = (tex.image as HTMLCanvasElement).getContext('2d')!
+      const side = row.pavement === 'marble' ? 64 : 32
+      const rand = mulberry(782)
+      for (let y = 0; y < 256; y += side) for (let x = 0; x < 256; x += side) {
+        c.fillStyle = 'rgba(39,31,25,.52)'
+        c.fillRect(x, y, side, 1); c.fillRect(x, y, 1, side)
+        c.fillStyle = 'rgba(255,255,255,.46)'
+        c.fillRect(x + 1, y + 1, side - 2, 1); c.fillRect(x + 1, y + 1, 1, side - 2)
+        c.fillStyle = 'rgba(56,44,39,.33)'
+        for (let j = 0; j < 7; j++) {
+          c.fillRect(x + rand() * side, y, rand() * 3, 1 + rand() * 2)
+          c.fillRect(x, y + rand() * side, 1 + rand() * 2, rand() * 3)
+        }
+      }
+      const pixels = c.getImageData(0, 0, 256, 256)
+      for (let i = 0; i < pixels.data.length; i += 4) {
+        const grit = (rand() - .56) * 34
+        for (let j = 0; j < 3; j++) pixels.data[i + j] = pixels.data[i + j]! + grit
+      }
+      c.putImageData(pixels, 0, 0); tex.needsUpdate = true
+    }
     if (tex) { tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set((walk - half) / 4, span / 4)
       // (polished marble at 0.32 threw the low sun straight back into the lens: a blank white glare on the paving by a doorway)
       const m = std('#ffffff', {map: tex, roughness: row.pavement === 'marble' ? 0.62 : 0.7, metalness: 0})
+      if (district && !lite) { m.bumpMap = tex; m.bumpScale = .018 }
       for (const s of [-1, 1]) { const p = new THREE.Mesh(keep(new THREE.PlaneGeometry(walk - half - 0.3, span).rotateX(-Math.PI / 2)), m); p.position.set(s * (half + 0.15 + (walk - half - 0.3) / 2), 0.168, zMid); p.receiveShadow = true; root.add(p) } }
     // grime along the kerb: the dark line where the rain and the tyres leave it
     const grime = keep(canvasTex(64, 8, g => { const gr = g.createLinearGradient(0, 0, 64, 0); gr.addColorStop(0, 'rgba(10,10,12,.7)'); gr.addColorStop(1, 'rgba(10,10,12,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 8) }))
@@ -433,6 +468,55 @@ export function dressTown(x: TownCtx): Town {
 
   // trees by the kerb: bitter orange with whitewashed trunks (Athens), ficus and palms (Tel Aviv), the rest keeps the rig's
   const treeZ: {x: number; z: number}[] = []
+  // A cutout spray of leaves follows each existing crown instance. The original
+  // canopy remains opaque inside, reducing overdraw. No animation or scene RNG.
+  function leafEdges(crown: THREE.InstancedMesh, count: number) {
+    if (!district || !count || lite) return
+    const noise = mulberry(3159)
+    const leaves = keep(canvasTex(128, 128, c => {
+      c.clearRect(0, 0, 128, 128)
+      for (let k = 0; k < 72; k++) {
+        const a = noise() * 6.283, r = Math.sqrt(noise()) * 50
+        const x = 64 + r * Math.cos(a), y = 64 + r * Math.sin(a)
+        c.save(); c.translate(x, y); c.rotate(a + noise() - .5)
+        const v = Math.floor(98 + noise() * 150)
+        c.fillStyle = 'rgb(' + v + ',' + v + ',' + v + ')'
+        c.beginPath(); c.moveTo(-10, 0); c.quadraticCurveTo(0, -9, 13, 0)
+        c.quadraticCurveTo(0, 9, -10, 0); c.fill()
+        c.strokeStyle = 'rgba(255,255,255,.32)'; c.beginPath(); c.moveTo(-9, 0); c.lineTo(9, 0); c.stroke()
+        c.restore()
+      }
+    }))
+    const points = crown.geometry.attributes.position!
+    const ficus = row.trees === 'ficus'
+    const size = ficus ? 1.15 : .72
+    const positions: number[] = [], uv: number[] = [], colours: number[] = []
+    const v = new THREE.Vector3()
+    for (let j = 0; j < (ficus ? 440 : 360); j++) {
+      const i = Math.floor(noise() * points.count)
+      const x = points.getX(i), y = points.getY(i), z = points.getZ(i)
+      const hue = C('#2e4a24').lerp(C('#81a154'), THREE.MathUtils.clamp(.37 + y * .24 + noise() * .24, 0, 1))
+      const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(noise() * 2 - 1, noise() * Math.PI, noise() * Math.PI))
+      const width = size * (.66 + noise() * .56)
+      for (const k of [0, 1, 3, 0, 3, 2]) {
+        const a = k % 2, b = k >> 1
+        v.set((a - .5) * width, (b - .5) * width, 0).applyQuaternion(q)
+        positions.push(x + v.x, y + v.y, z + v.z)
+        uv.push(a, b); colours.push(hue.r, hue.g, hue.b)
+      }
+    }
+    // Recess the opaque core behind the leaf tips while keeping the tree silhouette.
+    crown.geometry.scale(.91, .94, .91)
+    const geometry = new THREE.BufferGeometry()
+    geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3))
+    geometry.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2))
+    geometry.setAttribute('color', new THREE.Float32BufferAttribute(colours, 3))
+    geometry.computeVertexNormals()
+    const sprays = inst(geometry, vc({map: leaves, alphaTest: .38, side: THREE.DoubleSide}), count)
+    const matrix = new THREE.Matrix4()
+    for (let i = 0; i < count; i++) { crown.getMatrixAt(i, matrix); sprays.setMatrixAt(i, matrix) }
+    sprays.count = count; sprays.receiveShadow = true; sprays.userData.noMirror = true
+  }
   if (row.trees) {
     for (const s of [-1, 1]) for (let z = zTop - 9 + (s > 0 ? 9 : 0); z > goalZ + 30; z -= row.treeStep) { const px = s * (half + 1.25); if (free(px, z, 1.4)) { treeZ.push({x: px, z}); claim(px, z, 1.6) } }
     const n = treeZ.length
@@ -444,21 +528,41 @@ export function dressTown(x: TownCtx): Town {
     if (row.trees === 'orange') {
       const trunk = inst(painted([[new THREE.CylinderGeometry(0.1, 0.13, 2.2, 7).translate(0, 1.1, 0), '#4a3a2c'], [new THREE.CylinderGeometry(0.135, 0.14, 0.95, 7).translate(0, 0.48, 0), '#ece9e2']]), vc(), n)
       const blobs: THREE.BufferGeometry[] = []
-      ;([[0, 0, 0, 1.15], [0.6, 0.3, 0.2, 0.85], [-0.6, 0.2, -0.3, 0.9], [0.1, 0.75, -0.2, 0.8], [-0.2, 0.4, 0.6, 0.8]] as const).forEach(([bx, by, bz, r]) => { const g = new THREE.IcosahedronGeometry(r, 2).translate(bx, by, bz); const c = g.attributes.position!.count, col = new Float32Array(c * 3); for (let i = 0; i < c; i++) { const tt = THREE.MathUtils.clamp((g.attributes.position!.getY(i) + 1.1) / 2.4, 0, 1), cc = C('#16301a').lerp(C('#3f6a34'), tt * tt); col.set([cc.r, cc.g, cc.b], i * 3) } g.setAttribute('color', new THREE.BufferAttribute(col, 3)); blobs.push(g) })
+      ;([[0, 0, 0, 1.15], [0.6, 0.3, 0.2, 0.85], [-0.6, 0.2, -0.3, 0.9], [0.1, 0.75, -0.2, 0.8], [-0.2, 0.4, 0.6, 0.8]] as const).forEach(([bx, by, bz, r]) => { const g = new THREE.IcosahedronGeometry(r, 2).translate(bx, by, bz); const c = g.attributes.position!.count, col = new Float32Array(c * 3); for (let i = 0; i < c; i++) { const tt = THREE.MathUtils.clamp((g.attributes.position!.getY(i) + 1.1) / 2.4, 0, 1), cc = C('#16301a').lerp(C('#3f6a34'), tt * tt); col.set([cc.r, cc.g, cc.b], i * 3) } if (district) {
+        const pos = g.attributes.position!
+        for (let j = 0; j < c; j++) {
+          const x = pos.getX(j), y = pos.getY(j), z = pos.getZ(j)
+          const wave = Math.sin(17 * x + 7 * y) * Math.cos(11 * z - 8 * y)
+          pos.setXYZ(j, x + .08 * wave, y + .09 * wave, z - .07 * wave)
+          for (let k = 0; k < 3; k++) col[j * 3 + k] = col[j * 3 + k]! * (1.1 + wave * .6)
+        }
+        // Keep the smooth normals of the original crown.
+      }
+      g.setAttribute('color', new THREE.BufferAttribute(col, 3)); blobs.push(g) })
       const crown = inst(mergeGeometries(blobs)!, vc({roughness: 0.55}), n)
       const fruit = inst(new THREE.IcosahedronGeometry(0.075, 0), keep(new THREE.MeshStandardMaterial({color: ok('#e8751a', '#b9a58a'), roughness: 0.5, emissive: C(ok('#a04a10', '#5a5048')), emissiveIntensity: 0.25})), n * 26)
       fruit.userData.noMirror = true; let fk = 0
       treeZ.forEach((t, i) => { const sc = 0.9 + rnd() * 0.3; put(trunk, i, t.x, 0.17, t.z); put(crown, i, t.x, 2.9 * sc + 0.2, t.z, rnd() * 6, sc, sc * 0.95, sc)
         for (let k = 0; k < 26; k++) { const a = rnd() * 6.28, el = (rnd() - 0.35) * 1.3; put(fruit, fk++, t.x + Math.cos(a) * 1.15 * sc, 2.9 * sc + 0.2 + el, t.z + Math.sin(a) * 1.15 * sc) } })
-      trunk.count = crown.count = n; fruit.count = fk; crown.castShadow = !lite
+      trunk.count = crown.count = n; fruit.count = fk; crown.castShadow = !lite; leafEdges(crown, crown.count)
     } else {
       const fic = treeZ.filter((_, i) => i % 3 !== 2), palmsAt = treeZ.filter((_, i) => i % 3 === 2)
       const trunk = inst(painted([[new THREE.CylinderGeometry(0.24, 0.38, 3.2, 9).translate(0, 1.6, 0), '#6e6a62'], [new THREE.CylinderGeometry(0.06, 0.06, 2.6, 5).translate(0.28, 1.3, 0.1), '#5e5a52'], [new THREE.CylinderGeometry(0.05, 0.05, 2.4, 5).translate(-0.25, 1.4, -0.12), '#5e5a52']]), vc(), fic.length)
       const blobs: THREE.BufferGeometry[] = []
-      ;([[0, 0, 0, 2.0], [1.4, -0.2, 0.4, 1.5], [-1.4, -0.1, -0.4, 1.6], [0.3, 0.8, -1.2, 1.4], [-0.4, 0.5, 1.3, 1.4], [0.9, 0.6, 1.0, 1.2]] as const).forEach(([bx, by, bz, r]) => { const g = new THREE.IcosahedronGeometry(r, 2).translate(bx, by, bz); const c = g.attributes.position!.count, col = new Float32Array(c * 3); for (let i = 0; i < c; i++) { const tt = THREE.MathUtils.clamp((g.attributes.position!.getY(i) + 2) / 4, 0, 1), cc = C('#10261a').lerp(C('#33573a'), tt * tt); col.set([cc.r, cc.g, cc.b], i * 3) } g.setAttribute('color', new THREE.BufferAttribute(col, 3)); blobs.push(g) })
+      ;([[0, 0, 0, 2.0], [1.4, -0.2, 0.4, 1.5], [-1.4, -0.1, -0.4, 1.6], [0.3, 0.8, -1.2, 1.4], [-0.4, 0.5, 1.3, 1.4], [0.9, 0.6, 1.0, 1.2]] as const).forEach(([bx, by, bz, r]) => { const g = new THREE.IcosahedronGeometry(r, 2).translate(bx, by, bz); const c = g.attributes.position!.count, col = new Float32Array(c * 3); for (let i = 0; i < c; i++) { const tt = THREE.MathUtils.clamp((g.attributes.position!.getY(i) + 2) / 4, 0, 1), cc = C('#10261a').lerp(C('#33573a'), tt * tt); col.set([cc.r, cc.g, cc.b], i * 3) } if (district) {
+        const pos = g.attributes.position!
+        for (let j = 0; j < c; j++) {
+          const x = pos.getX(j), y = pos.getY(j), z = pos.getZ(j)
+          const wave = Math.sin(17 * x + 7 * y) * Math.cos(11 * z - 8 * y)
+          pos.setXYZ(j, x + .08 * wave, y + .09 * wave, z - .07 * wave)
+          for (let k = 0; k < 3; k++) col[j * 3 + k] = col[j * 3 + k]! * (1.1 + wave * .6)
+        }
+        // Keep the smooth normals of the original crown.
+      }
+      g.setAttribute('color', new THREE.BufferAttribute(col, 3)); blobs.push(g) })
       const crown = inst(mergeGeometries(blobs)!, vc({roughness: 0.6}), fic.length)
       fic.forEach((t, i) => { const sc = 0.95 + rnd() * 0.25; put(trunk, i, t.x, 0.17, t.z, rnd() * 6); put(crown, i, t.x - Math.sign(t.x) * 0.6, 4.6 * sc, t.z, rnd() * 6, sc, sc * 0.75, sc) })
-      trunk.count = crown.count = fic.length; crown.castShadow = !lite
+      trunk.count = crown.count = fic.length; crown.castShadow = !lite; leafEdges(crown, crown.count)
       const pt = inst(new THREE.CylinderGeometry(0.17, 0.26, 8, 7).translate(0, 4, 0), std('#6e5a44'), palmsAt.length), fr = inst(new THREE.ConeGeometry(0.4, 3.4, 4).rotateX(Math.PI / 2).translate(0, 0, 1.7), std('#2f4f30', {flatShading: true}), palmsAt.length * 9)
       let k2 = 0; palmsAt.forEach((t, i) => { put(pt, i, t.x, 0.17, t.z, 0, 1, 1, 1, 0, Math.sign(t.x) * 0.05); for (let k = 0; k < 9; k++) put(fr, k2++, t.x - Math.sign(t.x) * 0.4, 8.1, t.z, k * Math.PI * 2 / 9, 1, 0.25, 1, -0.45 + (k % 2) * 0.25) })
       pt.count = palmsAt.length; fr.count = k2
@@ -560,7 +664,49 @@ export function dressTown(x: TownCtx): Town {
       }
       c.fillStyle = 'rgba(255,255,255,.35)'; c.fillRect(0, 0, 8, 128) })), color: C('#ffffff').multiplyScalar(1.1), toneMapped: false})))
     fridge.position.set(0.5, 0.97, 1.75); g.add(fridge)
-    add(std('#d8dadc', {roughness: 0.3, metalness: 0.4}), 0.5, 0.95, 1.5, 1.0, 1.7, 0.45)
+    const steel = district ? keep(canvasTex(128, 256, c => {
+      const strip = c.createLinearGradient(0, 0, 128, 0)
+      strip.addColorStop(0, '#9d9d9d'); strip.addColorStop(.26, '#efefef'); strip.addColorStop(.94, '#cccccc'); strip.addColorStop(1, '#929292')
+      c.fillStyle = strip; c.fillRect(0, 0, 128, 256)
+      c.strokeStyle = '#828282'; c.lineWidth = 2; c.strokeRect(7, 7, 114, 242)
+      const fade = c.createLinearGradient(0, 0, 0, 256)
+      fade.addColorStop(0, 'rgba(0,0,0,.24)'); fade.addColorStop(.35, 'rgba(0,0,0,0)'); fade.addColorStop(1, 'rgba(0,0,0,.33)')
+      c.fillStyle = fade; c.fillRect(0, 0, 128, 256)
+    })) : null
+    add(std('#d8dadc', {map: steel, roughness: 0.3, metalness: 0.4}), 0.5, 0.95, 1.5, 1.0, 1.7, 0.45)
+    if (district) {
+      const shade = keep(canvasTex(96, 96, c => {
+        const grad = c.createRadialGradient(48, 48, 8, 48, 48, 48)
+        grad.addColorStop(0, 'rgba(19,15,12,.85)'); grad.addColorStop(.64, 'rgba(22,18,16,.47)'); grad.addColorStop(1, 'rgba(20,18,17,0)')
+        c.fillStyle = grad; c.fillRect(0, 0, 96, 96)
+      }))
+      const foot = new THREE.Mesh(keep(new THREE.PlaneGeometry(3.9, 5).rotateX(-Math.PI / 2)), keep(new THREE.MeshBasicMaterial({map: shade, transparent: true, depthWrite: false})))
+      foot.position.set(.03, .007, .24); g.add(foot)
+      // One shared draw for the kiosk's rolled edges, shelf lips, kick plate and fridge door.
+      const fittings: [THREE.BufferGeometry, string][] = []
+      const edge = (w: number, h: number, d: number, x: number, y: number, z: number, paint: string) =>
+        fittings.push([fb(w, h, d, x, y, z), paint])
+      const brass = '#a7a29a', ink = '#292a2b', frame = '#515456'
+      edge(2.65, .054, 3.24, 0, 2.43, 0, ink)
+      edge(2.63, .036, 3.23, 0, 2.54, 0, brass)
+      edge(1.95, .13, 2.44, 0, .07, 0, frame)
+      for (const z of [-1.17, 1.17]) {
+        edge(.09, 2.37, .08, .96, 1.21, z, ink)
+        edge(.04, 2.37, .018, 1.012, 1.21, z, brass)
+        edge(.61, .04, .055, 1.26, 2.06, z, frame)
+        edge(.044, .55, .045, 1.5, 2.29, z, ink)
+      }
+      for (const z of [-.365, .365]) edge(.045, 1.69, .04, .994, 1.35, z, frame)
+      for (let i = 0; i <= 7; i++) edge(.075, .021, 2.22, 1, .52 + i * .232, 0, brass)
+      edge(.18, .06, 2.33, 1.045, .975, 0, frame)
+      edge(.19, .018, 2.34, 1.045, 1.013, 0, '#d6c6af')
+      for (const x of [.03, .97]) edge(.045, 1.61, .064, x, .97, 1.76, frame)
+      for (const y of [.17, 1.79]) edge(.97, .06, .065, .5, y, 1.76, ink)
+      edge(.033, .45, .05, .895, .97, 1.808, brass)
+      for (let j = 0; j < 6; j++) edge(.011, .012, .29, 1.009, .25 + j * .034, 1.5, frame)
+      const details = new THREE.Mesh(keep(painted(fittings)), vc({roughness: .48, metalness: .25}))
+      details.receiveShadow = true; details.castShadow = !lite; g.add(details)
+    }
     // papers pegged along the side
     const print = district ? keep(canvasTex(96, 128, c => {
       c.fillStyle = '#ede9df'; c.fillRect(0, 0, 96, 128)
