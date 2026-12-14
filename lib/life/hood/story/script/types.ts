@@ -16,9 +16,10 @@ import type {QuestId} from '../tracks/types'
 import type {Cond, Effect, StoryStep} from '../types'
 import {CARD_ACTS} from '../../acts/card-ids'
 import {PATH_ACTS} from '../../acts/path-ids'
+import {BIBLE_ACTS} from '../../acts/bible-ids'
 
 /** the activities played as a real act on touch (`lib/life/hood/acts`), each opened by one line of the street */
-export const ACTS = ['radio-dial', 'first-touch', 'drawer-pull', 'coin-count', 'packet-open', 'terrace-echo', 'last-bus', 'spot-the-shirt', 'shirt-rescue', 'banner-crew', 'penalty-wall', 'find-my-people', 'pocket-check', 'three-yeses', ...CARD_ACTS, ...PATH_ACTS] as const
+export const ACTS = ['radio-dial', 'first-touch', 'drawer-pull', 'coin-count', 'packet-open', 'terrace-echo', 'last-bus', 'spot-the-shirt', 'shirt-rescue', 'banner-crew', 'penalty-wall', 'find-my-people', 'pocket-check', 'three-yeses', ...CARD_ACTS, ...PATH_ACTS, ...BIBLE_ACTS] as const
 export type ActId = typeof ACTS[number]
 
 export type ScriptWay = {
