@@ -125,10 +125,22 @@ jobs:
         run: |
           URL=$(gcloud run services describe "${{ steps.cfg.outputs.service }}" --project "${{ steps.cfg.outputs.project }}" --region "${{ steps.cfg.outputs.region }}" --format 'value(status.url)')
           WANT="${GITHUB_SHA::12}"
+          # a mismatch fails the run (audit 14.12: a warning left a wrong deploy green); a few short retries for the
+          # domain's cache and a cold start
+          bad=0
           for u in "$URL/api/version" "https://fanlife.dubelteam.com/api/version"; do
-            GOT=$(curl -fsS -H 'Cache-Control: no-cache' "$u?t=$(date +%s)" | jq -r .sha 2>/dev/null || true)
-            if [ "$GOT" = "$WANT" ]; then echo "::notice title=Live SHA::$u serves $GOT"; else echo "::warning title=Live SHA::$u serves '${GOT:-nothing}', expected $WANT"; fi
+            GOT=""
+            for i in 1 2 3 4 5 6; do
+              GOT=$(curl -fsS --max-time 20 -H 'Cache-Control: no-cache' "$u?t=$(date +%s)" | jq -r .sha 2>/dev/null || true)
+              [ "$GOT" = "$WANT" ] && break; sleep 10
+            done
+            if [ "$GOT" = "$WANT" ]; then echo "::notice title=Live SHA::$u serves $GOT"; else echo "::error title=Live SHA::$u serves '${GOT:-nothing}', expected $WANT"; bad=1; fi
           done
+          # the same build keeps LIFE closed to a guest: its door says Coming soon, the owner's door asks for the key
+          G=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$URL/coming-soon/life")
+          O=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$URL/master/life")
+          if [ "$G" = "200" ] && { [ "$O" = "307" ] || [ "$O" = "302" ] || [ "$O" = "303" ]; }; then echo "::notice title=LIFE door::guest Coming soon $G, owner door asks for the key ($O)"; else echo "::error title=LIFE door::guest $G, owner door $O (expected 200 and a redirect to the key)"; bad=1; fi
+          exit $bad
       # free tier (owner, 14.12.2026: nothing paid while it can be free; he approved deleting old images): Artifact Registry
       # is free up to 0.5 GB and each image is about 1.4 GB, so only the image the live revision runs is kept
       - name: Keep one image
@@ -142,6 +154,9 @@ jobs:
           n=0
           for d in $(gcloud artifacts docker images list "$BASE" --format 'value(version)'); do
             [ "$d" = "$LIVE" ] && continue
-            gcloud artifacts docker images delete "$BASE@$d" --delete-tags --quiet && n=$((n+1))
+            if gcloud artifacts docker images delete "$BASE@$d" --delete-tags --quiet 2>/tmp/ar.err; then n=$((n+1)); else
+              # no right to delete: say it once and stop (a cleanup policy on the repository does the same job)
+              grep -q PERMISSION_DENIED /tmp/ar.err && { echo "::warning title=Artifact Registry::the deploy account may not delete images; set the repository's cleanup policy (keep 2 most recent)"; break; }
+            fi
           done
           echo "::notice title=Artifact Registry::kept $LIVE, deleted $n older image(s)"
