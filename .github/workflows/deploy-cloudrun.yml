@@ -129,3 +129,19 @@ jobs:
             GOT=$(curl -fsS -H 'Cache-Control: no-cache' "$u?t=$(date +%s)" | jq -r .sha 2>/dev/null || true)
             if [ "$GOT" = "$WANT" ]; then echo "::notice title=Live SHA::$u serves $GOT"; else echo "::warning title=Live SHA::$u serves '${GOT:-nothing}', expected $WANT"; fi
           done
+      # free tier (owner, 14.12.2026: nothing paid while it can be free; he approved deleting old images): Artifact Registry
+      # is free up to 0.5 GB and each image is about 1.4 GB, so only the image the live revision runs is kept
+      - name: Keep one image
+        if: steps.cfg.outputs.ready == 'true'
+        continue-on-error: true
+        run: |
+          R="${{ steps.cfg.outputs.region }}"; P="${{ steps.cfg.outputs.project }}"; REPO="${{ steps.cfg.outputs.repository }}"
+          BASE="$R-docker.pkg.dev/$P/$REPO/site"
+          LIVE=$(gcloud artifacts docker images describe "${{ steps.img.outputs.image }}" --format 'value(image_summary.digest)')
+          [ -n "$LIVE" ] || { echo "::warning title=Artifact Registry::live digest not found, nothing deleted"; exit 0; }
+          n=0
+          for d in $(gcloud artifacts docker images list "$BASE" --format 'value(version)'); do
+            [ "$d" = "$LIVE" ] && continue
+            gcloud artifacts docker images delete "$BASE@$d" --delete-tags --quiet && n=$((n+1))
+          done
+          echo "::notice title=Artifact Registry::kept $LIVE, deleted $n older image(s)"
