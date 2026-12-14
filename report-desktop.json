@@ -1,0 +1,317 @@
+{
+ "club": "hapoel-petah-tikva",
+ "size": "desktop",
+ "acts": [
+  {
+   "act": "banner-crew",
+   "card": false,
+   "played": false,
+   "result": null,
+   "barks": [],
+   "hints": [],
+   "overflow": false,
+   "tapPx": null,
+   "errors": [
+    "shot page.screenshot: Timeout 60000ms exceeded.\nCall log:\n  - taking page screenshot\n"
+   ],
+   "seconds": 161
+  },
+  {
+   "act": "penalty-wall",
+   "card": true,
+   "played": true,
+   "result": {
+    "stat": null,
+    "story": null,
+    "again": false
+   },
+   "barks": [],
+   "hints": [],
+   "overflow": false,
+   "tapPx": null,
+   "errors": [
+    "shot page.screenshot: Timeout 60000ms exceeded.\nCall log:\n  - taking page screenshot\n",
+    "shot page.screenshot: Timeout 60000ms exceeded.\nCall log:\n  - taking page screenshot\n"
+   ],
+   "seconds": 795
+  },
+  {
+   "act": "find-my-people",
+   "card": true,
+   "played": true,
+   "result": {
+    "stat": "100% there",
+    "story": "It happened. The story remembers it rough at the edges.",
+    "again": true
+   },
+   "barks": [],
+   "hints": [],
+   "overflow": false,
+   "tapPx": null,
+   "errors": [],
+   "seconds": 120
+  },
+  {
+   "act": "pocket-check",
+   "card": true,
+   "played": true,
+   "result": {
+    "stat": "5 of 5 in the pocket",
+    "story": "You took what they gave you. It goes with you.",
+    "again": false
+   },
+   "barks": [],
+   "hints": [],
+   "overflow": false,
+   "tapPx": null,
+   "errors": [],
+   "seconds": 174
+  },
+  {
+   "act": "three-yeses",
+   "card": true,
+   "played": true,
+   "result": {
+    "stat": "3 of 3 said yes",
+    "story": "Yeses in ink. The hall opens Tuesday.",
+    "again": false
+   },
+   "barks": [],
+   "hints": [],
+   "overflow": false,
+   "tapPx": null,
+   "errors": [],
+   "seconds": 133
+  },
+  {
+   "act": "kit-detective",
+   "card": true,
+   "played": true,
+   "result": {
+    "stat": "0 in the wrong pile",
+    "story": "Honest piles. Nobody is short-changed.",
+    "again": false
+   },
+   "barks": [],
+   "hints": [],
+   "overflow": false,
+   "tapPx": null,
+   "errors": [],
+   "seconds": 172
+  },
+  {
+   "act": "sticker-triangle",
+   "card": true,
+   "played": true,
+   "result": {
+    "stat": "1 fakes caught",
+    "story": "You caught the fake. The swap stays fair.",
+    "again": true
+   },
+   "barks": [],
+   "hints": [],
+   "overflow": false,
+   "tapPx": null,
+   "errors": [],
+   "seconds": 204
+  },
+  {
+   "act": "tile-flick",
+   "card": true,
+   "played": true,
+   "result": {
+    "stat": "6 stopped on the chalk",
+    "story": "Yours stopped nearest. The other boy pays up.",
+    "again": true
+   },
+   "barks": [],
+   "hints": [
+    "Stop it on the lit tile",
+    "Last seconds. Stop it dead"
+   ],
+   "overflow": false,
+   "tapPx": null,
+   "errors": [],
+   "seconds": 663
+  },
+  {
+   "act": "lost-scarf",
+   "card": true,
+   "played": true,
+   "result": {
+    "stat": "50% there",
+    "story": "It happened. The story remembers it rough at the edges.",
+    "again": true
+   },
+   "barks": [],
+   "hints": [],
+   "overflow": false,
+   "tapPx": null,
+   "errors": [],
+   "seconds": 281
+  },
+  {
+   "act": "programme-hunt",
+   "card": true,
+   "played": true,
+   "result": {
+    "stat": "Found in 50 s",
+    "story": "The seam matches. The photo is real.",
+    "again": false
+   },
+   "barks": [],
+   "hints": [],
+   "overflow": false,
+   "tapPx": null,
+   "errors": [],
+   "seconds": 1255
+  },
+  {
+   "act": "phone-call",
+   "card": true,
+   "played": true,
+   "result": {
+    "stat": "Dialled in 4 s",
+    "story": "You got through early. A place is kept for you.",
+    "again": false
+   },
+   "barks": [],
+   "hints": [],
+   "overflow": false,
+   "tapPx": null,
+   "errors": [],
+   "seconds": 161
+  },
+  {
+   "act": "four-journeys",
+   "card": true,
+   "played": true,
+   "result": {
+    "stat": "On with 11 s to spare",
+    "story": "You made it on time.",
+    "again": true
+   },
+   "barks": [],
+   "hints": [
+    "Catch the bus",
+    "Alley open — cut through"
+   ],
+   "overflow": false,
+   "tapPx": null,
+   "errors": [],
+   "seconds": 235
+  },
+  {
+   "act": "late-shift",
+   "card": true,
+   "played": true,
+   "result": {
+    "stat": "100% there",
+    "story": "The story keeps it the way you did it.",
+    "again": false
+   },
+   "barks": [],
+   "hints": [],
+   "overflow": false,
+   "tapPx": null,
+   "errors": [],
+   "seconds": 148
+  },
+  {
+   "act": "one-exposure",
+   "card": true,
+   "played": true,
+   "result": {
+    "stat": "5 of 5 in the frame",
+    "story": "Everyone in, eyes open. The photo goes on the wall.",
+    "again": false
+   },
+   "barks": [],
+   "hints": [],
+   "overflow": false,
+   "tapPx": null,
+   "errors": [],
+   "seconds": 107
+  },
+  {
+   "act": "who-was-there",
+   "card": true,
+   "played": true,
+   "result": {
+    "stat": "100% there",
+    "story": "The story keeps it the way you did it.",
+    "again": false
+   },
+   "barks": [],
+   "hints": [],
+   "overflow": false,
+   "tapPx": null,
+   "errors": [],
+   "seconds": 118
+  },
+  {
+   "act": "ticket-desk",
+   "card": true,
+   "played": true,
+   "result": {
+    "stat": "0 slips",
+    "story": "The book is straight. Every promise in its place.",
+    "again": false
+   },
+   "barks": [],
+   "hints": [],
+   "overflow": false,
+   "tapPx": null,
+   "errors": [],
+   "seconds": 158
+  },
+  {
+   "act": "tifo-mosaic",
+   "card": true,
+   "played": true,
+   "result": {
+    "stat": "100% there",
+    "story": "It happened. The story remembers it rough at the edges.",
+    "again": true
+   },
+   "barks": [],
+   "hints": [],
+   "overflow": false,
+   "tapPx": null,
+   "errors": [],
+   "seconds": 137
+  },
+  {
+   "act": "fanzine-deadline",
+   "card": true,
+   "played": true,
+   "result": {
+    "stat": "7 lines, 7 fit",
+    "story": "It fits, and the source stays in.",
+    "again": false
+   },
+   "barks": [],
+   "hints": [],
+   "overflow": false,
+   "tapPx": null,
+   "errors": [],
+   "seconds": 118
+  },
+  {
+   "act": "four-sightlines",
+   "card": true,
+   "played": true,
+   "result": {
+    "stat": "100% there",
+    "story": "The story keeps it the way you did it.",
+    "again": false
+   },
+   "barks": [],
+   "hints": [],
+   "overflow": false,
+   "tapPx": null,
+   "errors": [],
+   "seconds": 102
+  }
+ ]
+}
