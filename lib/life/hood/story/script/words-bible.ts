@@ -80,4 +80,8 @@ export const BIBLE_ACT_WORDS: Record<string, string> = {
     hint: {press: '“On the four. Not before.”', hold: '“Hold it. Hold it… now.”'},
     bark: {'good': '“Yes! Bang on.”', 'loose': '“Bit late. Keep going.”', 'miss': '“Missed one. Next.”'},
     story: {'in-time': 'In time to the last note. The room sang it back.', loose: 'Loose, but loud. Nobody minded.'}}),
+  // whoever gave the mission says what they make of how it went (a line by tier, three each, by the mission)
+  'story.act.react.clean.0': '{who}: “Not a thing wrong. I’ll remember that.”', 'story.act.react.clean.1': '{who}: “Now that’s how it’s done.”', 'story.act.react.clean.2': '{who}: “Who taught you that? Not me.”',
+  'story.act.react.scrappy.0': '{who}: “Rough, but it’s done.”', 'story.act.react.scrappy.1': '{who}: “We got there. Just about.”', 'story.act.react.scrappy.2': '{who}: “Not pretty. Nobody saw.”',
+  'story.act.react.missed.0': '{who}: “Never mind. Next time.”', 'story.act.react.missed.1': '{who}: “Didn’t happen today. It happens.”', 'story.act.react.missed.2': '{who}: “Leave it. Come on.”',
 }

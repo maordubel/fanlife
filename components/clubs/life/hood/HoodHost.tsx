@@ -1085,9 +1085,13 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
     const pl = playRef.current, id = pl.plan?.split('/')[0] ?? null
     setAct(null)
     // a replayed act writes under the mission that opened it; the scene that owns the act keeps its keys (act-owner.ts)
-    if (id) setPlay({...pl, state: applyEffects(pl.state, missionActEffects(id, r)).state})
+    const m = id ? missionById(id) : null, tier = r.tier ?? (r.grade === 'clean' ? 'clean' : 'scrappy')
+    // how it went matters to the one who asked: a clean one is a step closer to them, and they say what they make of it
+    if (id) setPlay({...pl, state: applyEffects(pl.state, [...missionActEffects(id, r), ...(m && tier === 'clean' ? [{bond: m.giver, n: 1}] : [])]).state})
     cue(r.grade === 'clean' ? 'keep' : 'close'); window.setTimeout(persist, 0)
-  }, [setPlay, cue, persist])
+    if (m) { let h = 0; for (const c of m.id) h = (h * 31 + c.charCodeAt(0)) >>> 0
+      showBanner('minor', w(`story.act.react.${tier}.${h % 3}`, {who: namesRef.current[m.giver] ?? hoodWord(`hood.who.${m.giver}`)})) }
+  }, [setPlay, cue, persist, showBanner, w])
   /** MISSED IT → Try again: the life exactly as it stood before the decision (no film again, no second ticket or keep), and the offer again */
   const missRetry = useCallback(() => {
     const snap = missRef.current, m = snap ? missionById(snap.mission) : null, hint = missFail?.hint ?? null
