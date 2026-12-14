@@ -49,12 +49,26 @@ try {
     const page = await ctx.newPage(); const errs = []; page.on('pageerror', e => errs.push(String(e.message).slice(0, 160)))
     await page.goto(base + url, {waitUntil: 'domcontentloaded', timeout: 180000})
     await page.waitForFunction(() => !!window.__hood && !!window.__hood.level?.hood, null, {timeout: 240000, polling: 1000})
-    await sleep(6000)
+    await sleep(3000)
     await clear(page)
     return {ctx, page, errs}
   }
-  const clear = async page => { for (let k = 0; k < 4; k++) { await page.keyboard.press('Escape').catch(() => {}); await sleep(300) }
-    await page.evaluate(() => { for (const b of document.querySelectorAll('button')) if (/^(continue|start|play|got it|close)$/i.test((b.textContent || '').trim())) b.click() }).catch(() => {}); await sleep(800) }
+  // into the street: wait out the boot, then put away every card over it (the chapter card's own button) until the HUD shows
+  const clear = async page => {
+    for (let k = 0; k < 30; k++) {
+      const st = await page.evaluate(() => {
+        const hud = document.querySelector('[data-life="hood-job"]'), r = hud?.getBoundingClientRect()
+        if (hud && r && r.width > 0 && getComputedStyle(hud).visibility !== 'hidden' && !document.querySelector('[role="dialog"]')) return 'street'
+        const b = [...document.querySelectorAll('button')].find(b => /continue|got it|close|skip|start|play|later/i.test((b.textContent || '') + ' ' + (b.getAttribute('aria-label') || '')) && b.offsetParent)
+        if (b) { b.click(); return 'clicked' }
+        return 'wait'
+      }).catch(() => 'wait')
+      if (st === 'street') return true
+      if (st === 'wait') await page.keyboard.press('Escape').catch(() => {})
+      await sleep(1500)
+    }
+    note('clear: the street never showed'); return false
+  }
   const shot = async (page, name) => { await page.evaluate(() => { window.__vt.start(); for (let k = 0; k < 24; k++) window.__vt.step(1000 / 30) }).catch(() => {})
     await page.screenshot({path: path.join(out, name + '.jpg'), type: 'jpeg', quality: 92, timeout: 180000}).catch(e => note('shot failed', name, e.message.slice(0, 80))); await page.evaluate(() => window.__vt.stop()).catch(() => {}); note('shot', name, new Date().toISOString().slice(11, 19)) }
   const go = async (page, x, z, heading) => { await page.evaluate(([x, z, h]) => { const s = window.__hood.sim; s.x = x; s.z = z; s.vx = 0; s.vz = 0; if (h !== null) s.heading = h }, [x, z, heading ?? null]); await sleep(300) }
