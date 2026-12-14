@@ -71,3 +71,12 @@ describe('LIFE · first time here (audit: contextual help)', () => {
     for (const k of FIRST_USE) expect(FIRST_USE_WORDS[`hood.first.${k}`]).toBeTruthy()
   })
 })
+
+import {feelVars} from '@/lib/life/hood/story/feel/session'
+describe('LIFE · an empty name never blanks the hero’s', () => {
+  it('leaves {name} to the host when the feel layer has none', () => {
+    const v = feelVars({name: '', born: null, country: null} as never, {state: {age: 6, flags: {}, done: []}} as never)
+    expect('name' in v).toBe(false)
+    expect(feelVars({name: 'Petros', born: null, country: null} as never, {state: {age: 6, flags: {}, done: []}} as never).name).toBe('Petros')
+  })
+})
