@@ -1,0 +1,89 @@
+shot tall-panathinaikos-1750-start 16:10:53
+shot tall-panathinaikos-1750-place-home 16:11:59
+shot tall-panathinaikos-1750-place-kiosk 16:12:19
+shot tall-panathinaikos-1750-place-corner 16:13:15
+shot tall-panathinaikos-1750-place-school 16:14:27
+shot tall-panathinaikos-1750-place-pitch 16:15:02
+shot tall-panathinaikos-1750-place-ground 16:15:20
+shot tall-panathinaikos-1750-place-club-store 16:15:42
+shot tall-panathinaikos-1750-place-fanlife-store 16:16:19
+shot tall-panathinaikos-1750-place-cafe 16:17:09
+shot tall-panathinaikos-1750-place-workshop 16:17:55
+shot tall-panathinaikos-1750-place-ticket 16:18:59
+shot tall-panathinaikos-1750-place-office 16:19:50
+shot tall-panathinaikos-1750-place-media 16:20:41
+shot tall-panathinaikos-1750-place-station 16:21:04
+shot tall-panathinaikos-1750-place-adult_home 16:21:12
+shot tall-panathinaikos-1750-place-business 16:21:28
+shot tall-panathinaikos-1750-place-training 16:21:37
+shot tall-panathinaikos-1750-place-park 16:21:46
+shot tall-panathinaikos-1750-shop-club-floor 16:22:04
+shot tall-panathinaikos-1750-shop-club-heritage 16:22:21
+shot tall-panathinaikos-1750-shop-fanlife-floor 16:22:38
+shot tall-panathinaikos-1750-shop-fanlife-heritage 16:22:57
+shot tall-panathinaikos-1750-stand 16:23:10
+shot tall-panathinaikos-1750-meet-rachel 16:24:16
+shot tall-panathinaikos-1750-screen-map 16:25:00
+shot tall-panathinaikos-1750-screen-notebook 16:25:33
+shot tall-panathinaikos-1750-screen-cupboard 16:26:04
+shot tall-panathinaikos-1750-screen-bag 16:28:03
+shot tall-panathinaikos-1750-screen-settings 16:29:20
+shot tall-panathinaikos-2130-start 16:36:20
+shot tall-panathinaikos-2130-place-home 16:36:43
+shot tall-panathinaikos-2130-place-kiosk 16:37:17
+shot tall-panathinaikos-2130-place-corner 16:37:33
+shot tall-panathinaikos-2130-place-school 16:37:48
+shot tall-panathinaikos-2130-place-pitch 16:38:41
+shot tall-panathinaikos-2130-place-ground 16:39:12
+shot tall-panathinaikos-2130-place-club-store 16:40:00
+shot tall-panathinaikos-2130-place-fanlife-store 16:40:17
+shot tall-panathinaikos-2130-place-cafe 16:40:37
+shot tall-panathinaikos-2130-place-workshop 16:40:48
+shot tall-panathinaikos-2130-place-ticket 16:41:08
+shot tall-panathinaikos-2130-place-office 16:41:40
+shot tall-panathinaikos-2130-place-media 16:42:33
+shot tall-panathinaikos-2130-place-station 16:43:10
+shot tall-panathinaikos-2130-place-adult_home 16:43:45
+shot tall-panathinaikos-2130-place-business 16:44:15
+shot tall-panathinaikos-2130-place-training 16:44:27
+shot tall-panathinaikos-2130-place-park 16:44:43
+shot tall-panathinaikos-2130-shop-club-floor 16:45:01
+shot tall-panathinaikos-2130-shop-club-heritage 16:45:14
+shot tall-panathinaikos-2130-shop-fanlife-floor 16:45:25
+shot tall-panathinaikos-2130-shop-fanlife-heritage 16:45:53
+shot tall-panathinaikos-2130-stand 16:46:05
+clear: the street never showed
+shot tall-panathinaikos-1230-start 16:54:57
+shot failed tall-panathinaikos-1230-place-home page.screenshot: Timeout 180000ms exceeded.
+Call log:
+  - taking page screenshot
+shot tall-panathinaikos-1230-place-home 16:57:57
+shot tall-panathinaikos-1230-place-kiosk 16:57:58
+shot tall-panathinaikos-1230-place-corner 16:57:59
+shot tall-panathinaikos-1230-place-school 16:58:00
+shot tall-panathinaikos-1230-place-pitch 16:58:01
+shot tall-panathinaikos-1230-place-ground 16:58:02
+shot tall-panathinaikos-1230-place-club-store 16:58:03
+shot tall-panathinaikos-1230-place-fanlife-store 16:58:04
+shot tall-panathinaikos-1230-place-cafe 16:58:04
+shot tall-panathinaikos-1230-place-workshop 16:58:05
+shot tall-panathinaikos-1230-place-ticket 16:58:06
+shot tall-panathinaikos-1230-place-office 16:58:07
+shot tall-panathinaikos-1230-place-media 16:58:08
+shot tall-panathinaikos-1230-place-station 16:58:09
+shot tall-panathinaikos-1230-place-adult_home 16:58:10
+shot tall-panathinaikos-1230-place-business 16:58:11
+shot tall-panathinaikos-1230-place-training 16:58:12
+shot tall-panathinaikos-1230-place-park 16:58:13
+shot tall-panathinaikos-1230-shop-club-floor 16:58:14
+shot tall-panathinaikos-1230-shop-club-heritage 16:58:15
+shot tall-panathinaikos-1230-shop-fanlife-floor 16:58:16
+shot tall-panathinaikos-1230-shop-fanlife-heritage 16:58:17
+shot tall-panathinaikos-1230-stand 16:58:18
+
+--- server ---
+  ▲ Next.js 14.2.35
+  - Local:        http://localhost:3229
+
+ ✓ Starting...
+ ✓ Ready in 248ms
