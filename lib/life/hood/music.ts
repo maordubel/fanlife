@@ -74,6 +74,9 @@ export function moodOf(o: {id?: string | null; challenge?: string | null; music?
 /** the track for the place and mood, before any ducking */
 export function pick(i: Pick<MusicIn, 'place' | 'town' | 'clock' | 'dayIx' | 'matchday' | 'mood' | 'talking'>): MusicTrack {
   const greek = GREEK.has(i.town), m = wrapDay(i.clock), night = isDark(m)
+  // Rafi's kiosk always has his Greek music on, on every club, talking or not (GOLD 02: every open visit; lowered under
+  // the words, never another track): only a chase running past drowns it
+  if (i.place === 'kiosk' && i.mood !== 'urgent') return 'greek-vibe'
   // words: the vocal bed, low, unless a chase is running (then the chase keeps going under the shouting)
   if (i.talking && i.mood !== 'urgent') return 'vocal-background'
   if (i.mood === 'urgent') return i.matchday || i.place === 'stand' ? 'street-match-point' : i.place === 'street' || i.place === 'away' ? 'cobblestone-pursuit' : 'hustle'
