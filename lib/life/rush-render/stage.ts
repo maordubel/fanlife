@@ -60,6 +60,7 @@ import {dressBoards, type Boards} from './look/boards'
 import {dressEdge} from './look/edge'
 import {dressHorizon, type Horizon} from './look/horizon'
 import {cityOf} from '@/lib/life/hood/city'
+import {districtOf} from './look/relief'
 import {townRow} from './look/townTable'
 import {CLUB_TOWN} from '@/lib/life/flowArtSpec'
 import {townOfClub} from '@/lib/life/hood/bills'
@@ -640,7 +641,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   const sim0 = {x: 0, z: 0}
   const figOf = (opts: Parameters<typeof makeFigure>[2]) => makeFigure(cloth, kitMap, opts)
   // the hood's people are skinned humans (human/): the nearest few drawn as people, everybody else the cheap figure in the same colours
-  const troupe: Troupe | null = level.hood && o.people !== 'classic' && charNow('boy') && charNow('father') ? createTroupe({max: lite ? 8 : 16, lite, year: () => streetYear()}) : null
+  const troupe: Troupe | null = level.hood && o.people !== 'classic' && charNow('boy') && charNow('father') ? createTroupe({streetLight: !!districtOf(spec.skin), max: lite ? 8 : 16, lite, year: () => streetYear()}) : null
   if (troupe) scene.add(troupe.shadows)
   // the street's year moves with the boy's age (the same sum as `decadeNow` below); read late, so the hoisted age is ready
   function heroAgeNow(): number { try { return heroAge } catch { return spec.age } }
@@ -1092,7 +1093,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
 
   /* ───────────── the day, and what a frame may cost ───────────── */
   // the hood's street turns with the clock (look/daylight.ts); a mission's own stage keeps the hour it was built for
-  const day: Daylight | null = duskDress ? createDaylight({scene, renderer, sky: duskDress.sky, hemi, key, lamps: lampLights, fixed: doorLights, gate: gateLight, wet: duskDress.wet, grade: {uNight: grade.uniforms.uNight as {value: number}}, bloom, bakeEnv: duskDress.bakeEnv, dryBelow: lite ? 0.3 : undefined}) : null
+  const day: Daylight | null = duskDress ? createDaylight({streetLight: !!districtOf(spec.skin), scene, renderer, sky: duskDress.sky, hemi, key, lamps: lampLights, fixed: doorLights, gate: gateLight, wet: duskDress.wet, grade: {uNight: grade.uniforms.uNight as {value: number}}, bloom, bakeEnv: duskDress.bakeEnv, dryBelow: lite ? 0.3 : undefined}) : null
   if (level.hood) detail = createDetail(scene, lite)
   let clock = 18 * 60 + 40, scanIn = 0
   // The governor. A phone that cannot hold the frame gets a softer picture before it gets a slower game: the drawing

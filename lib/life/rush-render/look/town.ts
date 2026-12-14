@@ -24,7 +24,7 @@ import {decadeOf, ERA_DRESS, type Decade} from '../era'
 import {CLUB_TOWN} from '@/lib/life/flowArtSpec'
 import {townExtras, townRow, type ExtraKind, type TownRow} from './townTable'
 import {streetKit} from '@/lib/life/hood/era'
-import {relief, profiles} from './relief'
+import {districtOf, relief, profiles} from './relief'
 import {cityOf} from '@/lib/life/hood/city'
 
 export type TownId = 'ath' | 'tlv' | 'other'
@@ -64,49 +64,78 @@ export function signMarks(g: CanvasRenderingContext2D, w: number, h: number, ink
   g.globalAlpha = 1
 }
 /** a shop lit from inside: warm back wall, shelves, a counter and a silhouette or two */
-export function shopTexture(rnd: () => number) {
+export function shopTexture(rnd: () => number, club?: string) {
   return canvasTex(256, 160, g => {
     const gr = g.createLinearGradient(0, 0, 0, 160); gr.addColorStop(0, '#fff1df'); gr.addColorStop(0.7, '#ffcf9c'); gr.addColorStop(1, '#b8875e'); g.fillStyle = gr; g.fillRect(0, 0, 256, 160)
     g.fillStyle = 'rgba(90,60,40,.45)'; for (let y = 28; y < 110; y += 22) g.fillRect(0, y, 256, 4)
     for (let k = 0; k < 70; k++) { g.fillStyle = `rgba(${80 + rnd() * 120},${60 + rnd() * 80},${50 + rnd() * 60},.55)`; g.fillRect(rnd() * 250, 10 + Math.floor(rnd() * 4) * 22, 4 + rnd() * 8, 12) }
     g.fillStyle = 'rgba(70,46,32,.7)'; g.fillRect(150, 112, 106, 48)
     const man = (x: number, s: number) => { g.fillStyle = 'rgba(28,20,18,.82)'; g.beginPath(); g.arc(x, 72 * s + 40 * (1 - s), 11 * s, 0, Math.PI * 2); g.fill(); g.beginPath(); g.ellipse(x, 120, 21 * s, 40 * s, 0, Math.PI, 0); g.fill(); g.fillRect(x - 21 * s, 118, 42 * s, 50) }
-    // Pendant shades and soft pools of light inside the shop.
-    for (const x of [49, 184]) {
-      const pool = g.createRadialGradient(x, 35, 3, x, 35, 52)
-      pool.addColorStop(0, 'rgba(255,249,210,.94)')
-      pool.addColorStop(1, 'rgba(255,181,99,0)')
-      g.fillStyle = pool; g.fillRect(x - 52, 0, 104, 90)
-      g.fillStyle = '#352932'; g.fillRect(x - 1, 0, 2, 22)
-      g.beginPath(); g.arc(x, 31, 12, Math.PI, 2 * Math.PI); g.fill()
-      g.fillStyle = '#fff6dc'; g.fillRect(x - 10, 31, 20, 3)
+    if (districtOf(club)) {
+      // Pendant shades and soft pools of light inside the shop.
+      for (const x of [49, 184]) {
+        const pool = g.createRadialGradient(x, 35, 3, x, 35, 52)
+        pool.addColorStop(0, 'rgba(255,249,210,.94)')
+        pool.addColorStop(1, 'rgba(255,181,99,0)')
+        g.fillStyle = pool; g.fillRect(x - 52, 0, 104, 90)
+        g.fillStyle = '#352932'; g.fillRect(x - 1, 0, 2, 22)
+        g.beginPath(); g.arc(x, 31, 12, Math.PI, 2 * Math.PI); g.fill()
+        g.fillStyle = '#fff6dc'; g.fillRect(x - 10, 31, 20, 3)
+      }
     }
     man(60 + rnd() * 60, 1); if (rnd() < 0.6) man(190 + rnd() * 30, 0.88)
-    // Oblique sky reflections and recessed metal mullions, baked once.
-    g.save()
-    g.transform(1, 0, -0.5, 1, 70, 0)
-    g.fillStyle = 'rgba(200,229,255,.19)'
-    g.fillRect(0, 0, 31, 160); g.fillRect(38, 0, 6, 160); g.fillRect(169, 0, 48, 160)
-    g.restore()
-    for (const x of [34, 145]) {
-      g.fillStyle = '#342f33'; g.fillRect(x, 0, 5, 160)
-      g.fillStyle = '#958678'; g.fillRect(x, 0, 1, 160)
+    if (districtOf(club)) {
+      // Oblique sky reflections and recessed metal mullions, baked once.
+      g.save()
+      g.transform(1, 0, -0.5, 1, 70, 0)
+      g.fillStyle = 'rgba(200,229,255,.19)'
+      g.fillRect(0, 0, 31, 160); g.fillRect(38, 0, 6, 160); g.fillRect(169, 0, 48, 160)
+      g.restore()
+      for (const x of [34, 145]) {
+        g.fillStyle = '#342f33'; g.fillRect(x, 0, 5, 160)
+        g.fillStyle = '#958678'; g.fillRect(x, 0, 1, 160)
+      }
     }
     g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(0, 0, 256, 6); g.fillRect(0, 0, 6, 160); g.fillRect(250, 0, 6, 160)
   })
 }
 /** a roller shutter: ribbed grey metal, the dust darker toward its foot */
-export function shutterTexture(rnd: () => number) {
+export function shutterTexture(rnd: () => number, club?: string) {
   return canvasTex(128, 128, g => {
     for (let y = 0; y < 128; y += 4) { const v = 120 + rnd() * 18; g.fillStyle = `rgb(${v},${v + 2},${v + 6})`; g.fillRect(0, y, 128, 3); g.fillStyle = 'rgb(70,72,78)'; g.fillRect(0, y + 3, 128, 1) }
     const gr = g.createLinearGradient(0, 0, 0, 128); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(30,26,22,.45)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128)
     g.fillStyle = 'rgb(48,50,56)'; g.fillRect(0, 122, 128, 6)
-    for (const x of [2, 120]) {
-      g.fillStyle = 'rgba(19,22,32,.42)'; g.fillRect(x, 0, 6, 128)
-      g.fillStyle = 'rgba(238,236,215,.48)'; g.fillRect(x + 1, 0, 1, 128)
+    if (districtOf(club)) {
+      for (const x of [2, 120]) {
+        g.fillStyle = 'rgba(19,22,32,.42)'; g.fillRect(x, 0, 6, 128)
+        g.fillStyle = 'rgba(238,236,215,.48)'; g.fillRect(x + 1, 0, 1, 128)
+      }
+      g.fillStyle = '#34363a'; g.fillRect(54, 110, 20, 7)
+      g.fillStyle = '#bdbbb2'; g.fillRect(56, 111, 16, 2)
     }
-    g.fillStyle = '#34363a'; g.fillRect(54, 110, 20, 7)
-    g.fillStyle = '#bdbbb2'; g.fillRect(56, 111, 16, 2)
+    // Stencilled terrace marks below the shutter's halfway point. No text or crests.
+    if (districtOf(club) === 'ath' || club === 'olympiacos') {
+      g.save(); g.translate(91, 82); g.rotate(-0.15)
+      g.strokeStyle = 'rgba(30,34,37,.84)'; g.lineWidth = 6; g.lineJoin = 'round'
+      const mark = () => {
+        g.beginPath()
+        if (club === 'aek-athens') {
+          for (const dir of [-1, 1]) for (let i = 0; i < 3; i++) {
+            g.moveTo(0, 3 + i * 4); g.lineTo(dir * (18 - i * 3), -12 + i * 6)
+          }
+        } else if (club === 'panathinaikos') {
+          for (const [x, y] of [[-8, 0], [8, 0], [0, -9]] as const) {
+            g.moveTo(x + 6, y); g.arc(x, y, 6, 0, Math.PI * 2)
+          }
+          g.moveTo(0, 2); g.lineTo(-3, 15)
+        } else {
+          g.moveTo(0, -13); g.lineTo(0, 12); g.moveTo(-9, -6); g.lineTo(9, -6)
+          g.moveTo(-15, 2); g.quadraticCurveTo(0, 22, 15, 2)
+        }
+        g.stroke()
+      }
+      mark(); g.lineWidth = 2; g.strokeStyle = 'rgba(230,229,216,.86)'; mark(); g.restore()
+    }
     // a tag on some: abstract sprayed shapes, never a word
     if (rnd() < 0.6) { g.lineCap = 'round'; for (let k = 0; k < 3; k++) { g.strokeStyle = ['rgba(40,44,60,.8)', 'rgba(230,226,216,.7)', 'rgba(150,60,70,.6)', 'rgba(60,110,140,.6)'][Math.floor(rnd() * 4)]!; g.lineWidth = 3 + rnd() * 5; g.beginPath(); g.moveTo(10 + rnd() * 30, 60 + rnd() * 40); g.bezierCurveTo(30 + rnd() * 60, 20 + rnd() * 80, 60 + rnd() * 50, 30 + rnd() * 80, 90 + rnd() * 30, 50 + rnd() * 50); g.stroke() } }
   })
@@ -120,6 +149,7 @@ const AWN: Record<TownId, [string, string][]> = {
 
 export function dressTown(x: TownCtx): Town {
   const {level, lite, keep, rnd, glowTex} = x
+  const district = districtOf(x.clubId)
   const row = x.row ?? townRow(CLUB_TOWN[x.clubId] ?? (x.town === 'other' ? 'eur' : x.town))
   const root = new THREE.Group(); root.name = 'town'; x.scene.add(root)
   const half = level.half, walk = level.walk, zTop = level.bounds.z1, goalZ = level.goal.z
@@ -145,19 +175,21 @@ export function dressTown(x: TownCtx): Town {
     if (frontGroup) { root.remove(frontGroup); frontGroup.traverse(o => { const m = o as THREE.Mesh; m.geometry?.dispose?.() }) }
     // (the upper floors' kit is nothing in the wet road's mirror at its third of a screen; its lit doors and TVs stay in it)
     const G = new THREE.Group(); G.userData.noMirror = true; frontGroup = G; root.add(G)
-    const sections = list.map(f => relief(row.town, f.W, f.H, f.floors, lite))
-    const trim = inst(fb(1, 1, 1, 0, 0, 0), std('#ffffff'), sections.reduce((n, a) => n + a.length, 0), G)
-    trim.name = 'relief-' + row.town
-    trim.receiveShadow = true
-    let index = 0
-    list.forEach((f, j) => {
-      for (const [out, y, z, depth, h, w, colour] of sections[j]!) {
-        put(trim, index, f.s * (walk - out), (f.lift ?? 0) + y, f.zc + z, 0, depth, h, w)
-        trim.setColorAt(index++, C(ok(colour)))
-      }
-    })
-    trim.count = index
-    const r2 = mulberry(list.length * 7919 + (x.clubId.length << 4))
+    if (district) {
+      const sections = list.map(f => relief(district, f.W, f.H, f.floors, lite))
+      const trim = inst(fb(1, 1, 1, 0, 0, 0), std('#ffffff'), sections.reduce((n, a) => n + a.length, 0), G)
+      trim.name = 'relief-' + district
+      trim.receiveShadow = true
+      let index = 0
+      list.forEach((f, j) => {
+        for (const [out, y, z, depth, h, w, colour] of sections[j]!) {
+          put(trim, index, f.s * (walk - out), (f.lift ?? 0) + y, f.zc + z, 0, depth, h, w)
+          trim.setColorAt(index++, C(ok(colour)))
+        }
+      })
+      trim.count = index
+    }
+    const r2 = mulberry(list.length * 7919 + ((district === 'ath' ? 10 : x.clubId.length) << 4))
     const slabs: [number, number, number, number, number, number, number][] = [] // x y z ry w d (railing kind)
     const awn: {px: number; y: number; z: number; s: number; w: number; k: number}[] = []
     const plants: [number, number, number][] = [], ac: [number, number, number, number][] = [], laundry: [number, number, number, number][] = [], tvs: [number, number, number, number][] = []
@@ -175,7 +207,7 @@ export function dressTown(x: TownCtx): Town {
           slabs.push([fx - s * 0.68, y, f.zc, ry, f.W - 0.5, 1.36, 0])
           for (let b = -f.W / 2 + 1.8; b < f.W / 2 - 1.2; b += 3.4) {
             const z = f.zc + b + 0.5
-            if (r2() < 0.55) awn.push({px: fx, y: y + 2.95, z, s, w: Math.min(3.1, f.W - 2 * Math.abs(z - f.zc) - 0.1), k: Math.floor(r2() * AWN.ath.length)})
+            if (r2() < 0.55) awn.push({px: fx, y: y + 2.95, z, s, w: district ? Math.min(3.1, f.W - 2 * Math.abs(z - f.zc) - 0.1) : 3.1, k: Math.floor(r2() * AWN.ath.length)})
             if (r2() < 0.45) plants.push([fx - s * (1.2 + r2() * 0.1), y + 0.32, z + (r2() - 0.5) * 2])
             if (r2() < 0.22) laundry.push([fx - s * 1.05, y + 1.2, z + (r2() - 0.5) * 1.4, ry])
             if (r2() < 0.3 * acF) ac.push([fx - s * 0.35, y + 0.42, z + 1.1, ry])
@@ -184,9 +216,10 @@ export function dressTown(x: TownCtx): Town {
         } else if (row.balconies === 'bauhaus') {
           // the white Bauhaus balcony: a solid rendered parapet with a rounded end; trisim half down behind it
           if (r2() < 0.7) { const w = Math.min(f.W - 1, 3.8 + r2() * 3), z = f.zc + (r2() < 0.5 ? -1 : 1) * (f.W / 2 - w / 2 - 0.4)
-            if (row.town === 'tlv') {
+            if (district !== 'ptk') {
               const span = Math.min(w, f.W - 1.4)
-              if (span > 1) round.push([fx - s * 0.6, y, Math.max(f.zc - f.W / 2 + span / 2 + 0.65, z), ry, span])
+              if (!district) round.push([fx - s * 0.6, y, z, ry, w])
+              else if (span > 1) round.push([fx - s * 0.6, y, Math.max(f.zc - f.W / 2 + span / 2 + 0.65, z), ry, span])
             } else {
               slabs.push([fx - s * 0.6, y, z, ry, w, 1.2, 1])
             }
@@ -208,8 +241,8 @@ export function dressTown(x: TownCtx): Town {
       if (lift) pilotis(G, f, r2)
     }
     // balcony slabs and railings (one draw each)
-    const slabM = inst(fb(1, 1, 1, 0, 0, 0), std(ok(profiles[row.town].stone), {roughness: 0.75}), slabs.length, G)
-    const railTex = keep(canvasTex(256, 64, g => { g.clearRect(0, 0, 256, 64); g.fillStyle = '#1e2026'; g.fillRect(0, 0, 256, 5); g.fillRect(0, 59, 256, 5); if (row.town === 'ath') {
+    const slabM = inst(fb(1, 1, 1, 0, 0, 0), std(district ? ok(profiles[district].stone) : '#d6d0c4', {roughness: 0.75}), slabs.length, G)
+    const railTex = keep(canvasTex(256, 64, g => { g.clearRect(0, 0, 256, 64); g.fillStyle = '#1e2026'; g.fillRect(0, 0, 256, 5); g.fillRect(0, 59, 256, 5); if (district === 'ath') {
         for (const y of [16, 29, 42]) g.fillRect(0, y, 256, 2)
         for (let i = 0; i < 256; i += 24) g.fillRect(i, 0, 2, 64)
       } else {
@@ -220,12 +253,18 @@ export function dressTown(x: TownCtx): Town {
     slabs.forEach(([px, y, z, ry, w, d], i) => { put(slabM, i, px, y, z, ry, w, 0.17, d); put(railM, i, px - Math.sign(px) * (d / 2 - 0.04), y + 0.55, z, ry, w, 1.0, 1) })
     slabM.count = railM.count = slabs.length; slabM.castShadow = !lite; slabM.receiveShadow = true
     // retractable awnings: striped canvas sloping out from under the slab above, the valance hanging at its edge
-    const awTex = AWN[row.town === 'ath' ? 'ath' : row.balconies === 'bauhaus' ? 'tlv' : 'other'].map(([a, b]) => keep(canvasTex(128, 64, g => { const n = 10; for (let k = 0; k < n; k++) { g.fillStyle = ok(k % 2 ? b : a, '#9a968c'); g.fillRect(k * 128 / n, 0, 128 / n, 64) } g.fillStyle = 'rgba(0,0,0,.16)'; g.fillRect(0, 52, 128, 12) })))
+    const portCanvas: [string, string][] = [['#59717d', '#dddeda'], ['#75838b', '#e4e0d9'], ['#55636d', '#b9c3c4'], ['#798482', '#d2d3cc'], ['#6b777d', '#e4dfd5']]
+    const awTex = (district === 'pir' ? portCanvas : AWN[row.town === 'ath' ? 'ath' : row.balconies === 'bauhaus' ? 'tlv' : 'other']).map(([a, b]) => keep(canvasTex(128, 64, g => { const n = 10; for (let k = 0; k < n; k++) { g.fillStyle = ok(k % 2 ? b : a, '#9a968c'); g.fillRect(k * 128 / n, 0, 128 / n, 64) } g.fillStyle = 'rgba(0,0,0,.16)'; g.fillRect(0, 52, 128, 12) })))
     awTex.forEach((t, k) => {
       const mine = awn.filter(a => a.k === k); if (!mine.length) return
       const sheet = inst(new THREE.PlaneGeometry(1, 1), keep(new THREE.MeshStandardMaterial({map: t, side: THREE.DoubleSide, roughness: 0.9, emissive: C('#3a2416'), emissiveIntensity: 0.25})), mine.length, G)
       const val = inst(new THREE.PlaneGeometry(1, 1), keep(new THREE.MeshStandardMaterial({map: t, side: THREE.DoubleSide, roughness: 0.9})), mine.length, G)
       mine.forEach((a, i) => { const angle = 0.43 + 0.24 * Math.sin(a.z * 1.7 + a.y), out = 1.4 * Math.cos(angle), drop = 1.4 * Math.sin(angle)
+        if (!district) {
+          put(sheet, i, a.px - a.s * 0.675, a.y - 0.42, a.z, -a.s * Math.PI / 2, a.w, 1.4, 1, -Math.PI / 2 + 0.62)
+          put(val, i, a.px - a.s * 1.3, a.y - 0.98, a.z, -a.s * Math.PI / 2, a.w, 0.22, 1)
+          return
+        }
         put(sheet, i, a.px - a.s * (out / 2 + 0.05), a.y - drop / 2, a.z, -a.s * Math.PI / 2, a.w, 1.4, 1, -Math.PI / 2 + angle)
         put(val, i, a.px - a.s * (out + 0.05), a.y - drop - 0.11, a.z, -a.s * Math.PI / 2, a.w, 0.22, 1) })
       sheet.count = val.count = mine.length
@@ -450,7 +489,7 @@ export function dressTown(x: TownCtx): Town {
     const fm = inst(fruit, vc({roughness: 0.6}), 8)
     const fc = ['#c8502e', '#e07a2a', '#7a9a3a', '#b83a3a', '#d8b0a0', '#8a3a5a'].map(c => ok(c, '#b8a890'))
     for (let k = 0; k < 8; k++) { put(fm, k, -(walk - 0.9 - (k % 2) * 0.6), 0.17 + Math.floor(k / 4) * 0.3 * 0, z - 1.6 + (k % 4) * 0.62 + Math.floor(k / 4) * 0.1); fm.setColorAt(k, C(fc[k % fc.length]!)) } fm.count = 8
-    const sh = new THREE.Mesh(keep(new THREE.PlaneGeometry(3.4, 2.2)), keep(new THREE.MeshBasicMaterial({map: keep(shopTexture(rnd)), toneMapped: false, color: C('#ffffff').multiplyScalar(1.1)}))); sh.rotation.y = Math.PI / 2; sh.position.set(-(walk - 0.03), 1.3, z); root.add(sh) }
+    const sh = new THREE.Mesh(keep(new THREE.PlaneGeometry(3.4, 2.2)), keep(new THREE.MeshBasicMaterial({map: keep(shopTexture(rnd, x.clubId)), toneMapped: false, color: C('#ffffff').multiplyScalar(1.1)}))); sh.rotation.y = Math.PI / 2; sh.position.set(-(walk - 0.03), 1.3, z); root.add(sh) }
 
   // overhead cables: Athens strings them across and along the street everywhere; poles' cross-wires elsewhere
   { const pts: number[] = [], n = row.cables

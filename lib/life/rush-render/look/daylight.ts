@@ -18,6 +18,7 @@ type Tracked = {kind: 'glow' | 'lit' | 'emis'; base: THREE.Color; k: number; day
 type LitMaterial = THREE.Material & {color?: THREE.Color; emissive?: THREE.Color; emissiveIntensity?: number; map?: THREE.Texture | null; toneMapped: boolean}
 
 export type DaylightCtx = {
+  streetLight?: boolean
   scene: THREE.Scene; renderer: THREE.WebGLRenderer
   /** the dome's material (look/dusk.ts `skyMaterial`) */
   sky: THREE.ShaderMaterial
@@ -130,7 +131,7 @@ export function createDaylight(x: DaylightCtx): Daylight {
     x.hemi.color.set(light.hemiSky); x.hemi.groundColor.set(light.hemiGround); x.hemi.intensity = light.hemiK
     x.key.color.set(light.sun); x.key.intensity = light.sunK
     // Cool open shade against warm sunlit plaster. Leave moonlight alone.
-    const daylight = 1 - light.night
+    const daylight = x.streetLight ? 1 - light.night : 0
     x.hemi.color.lerp(shade, 0.16 * daylight)
     x.key.color.lerp(amber, 0.13 * daylight)
     x.key.intensity *= 1 + 0.06 * daylight
