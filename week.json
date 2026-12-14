@@ -1,0 +1,317 @@
+{
+  "week": "2026-W52",
+  "monday": "2026-12-21",
+  "built": "2026-12-14T05:41:44.079Z",
+  "shorts": [
+    {
+      "kind": "quiz",
+      "club": "panathinaikos",
+      "prompt": "Turn back the clock: 16 Oct 2016 in the Greek Super League, Panathinaikos 1-2. Who were the opponents?",
+      "options": [
+        "Xanthi",
+        "Lamia",
+        "Aris",
+        "AEL Kalloni"
+      ],
+      "answer": "Xanthi",
+      "explanation": "Panathinaikos 1-2 Xanthi, Greek Super League, 16 Oct 2016.",
+      "source": {
+        "title": "results-2016-2017",
+        "url": "https://www.pao.gr/en/the-matches/results/?seasons=season-2016-2017&leagues=all",
+        "confidence": 2
+      },
+      "qid": "q_c6486587746c2010",
+      "day": "Mon",
+      "hook": "Only real Panathinaikos fans get this one",
+      "clubName": "Panathinaikos",
+      "primary": "#0B7A3B",
+      "on": "#FFFFFF",
+      "secondary": "#FFFFFF",
+      "url": "https://fanlife.dubelteam.com/clubs/panathinaikos/trivia",
+      "gate": "trivia",
+      "title": "Only real Panathinaikos fans get this one #Shorts",
+      "caption": "Only real Panathinaikos fans get this one 👀\nAnswer in the comments before the reveal — then play the full round on FAN LIFE (link in bio).\n\n#FANLIFE #Panathinaikos #PAO #SuperLeagueGreece #FootballQuiz #FootballTrivia #Shorts",
+      "comment": "Answer: Xanthi\nPanathinaikos 1-2 Xanthi, Greek Super League, 16 Oct 2016.\nPlay the full Panathinaikos round: https://fanlife.dubelteam.com/clubs/panathinaikos/trivia",
+      "tags": "#FANLIFE #Panathinaikos #PAO #SuperLeagueGreece #FootballQuiz #FootballTrivia"
+    },
+    {
+      "kind": "whoami",
+      "club": "aek-athens",
+      "prompt": "Who am I?",
+      "clues": [
+        {
+          "label": "Nationality",
+          "value": "Venezuela."
+        },
+        {
+          "label": "In Europe",
+          "value": "In the matchday squad for a UEFA Europa League tie in the 2016/17 season."
+        },
+        {
+          "label": "Born",
+          "value": "Born in December 1986."
+        },
+        {
+          "label": "Height",
+          "value": "Stands 174 cm."
+        },
+        {
+          "label": "Shirt number",
+          "value": "Wore number 9 in the 2016/17 season."
+        }
+      ],
+      "answer": "Ronald Vargas",
+      "explanation": "Ronald Vargas — AEK Athens, 2015–2017.",
+      "source": null,
+      "qid": "aek-athens:uefa2-m-p-dh-db400eb23685",
+      "day": "Tue",
+      "hook": "How many clues do you need? AEK Athens edition",
+      "clubName": "AEK Athens",
+      "primary": "#F3C613",
+      "on": "#151515",
+      "secondary": "#FFFFFF",
+      "url": "https://fanlife.dubelteam.com/clubs/aek-athens/blind-cow",
+      "gate": "blind-cow",
+      "title": "How many clues do you need? AEK Athens edition #Shorts",
+      "caption": "How many clues do you need? AEK Athens edition 👀\nAnswer in the comments before the reveal — then play the full round on FAN LIFE (link in bio).\n\n#FANLIFE #AEK #AEKAthens #SuperLeagueGreece #FootballQuiz #FootballTrivia #FootballNerd #Shorts",
+      "comment": "Answer: Ronald Vargas\nRonald Vargas — AEK Athens, 2015–2017.\nPlay the full AEK Athens round: https://fanlife.dubelteam.com/clubs/aek-athens/blind-cow",
+      "tags": "#FANLIFE #AEK #AEKAthens #SuperLeagueGreece #FootballQuiz #FootballTrivia #FootballNerd"
+    },
+    {
+      "kind": "score",
+      "club": "hapoel-petah-tikva",
+      "prompt": "Remember the scoreline: Hapoel Petah Tikva v Maccabi Petah Tikva, 31 Mar 1987 in the Israel State Cup. How did it finish? (Hapoel Petah Tikva first)",
+      "options": [
+        "1-0",
+        "2-0",
+        "1-1",
+        "0-0"
+      ],
+      "answer": "0-0",
+      "explanation": "Hapoel Petah Tikva 0-0 Maccabi Petah Tikva, Israel State Cup, 31 Mar 1987.",
+      "source": {
+        "title": "Hapoel Petah Tikva Museum — 1986/87",
+        "url": "https://hpt.co.il/seasons/1987",
+        "confidence": 2
+      },
+      "qid": "q_ab07e502ae4367c0",
+      "day": "Wed",
+      "hook": "Guess the score. Hapoel Petah Tikva edition",
+      "clubName": "Hapoel Petah Tikva",
+      "primary": "#1F4E9C",
+      "on": "#FFFFFF",
+      "secondary": "#FFFFFF",
+      "url": "https://fanlife.dubelteam.com/clubs/hapoel-petah-tikva/trivia",
+      "gate": "trivia",
+      "title": "Guess the score. Hapoel Petah Tikva edition #Shorts",
+      "caption": "Guess the score. Hapoel Petah Tikva edition 👀\nAnswer in the comments before the reveal — then play the full round on FAN LIFE (link in bio).\n\n#FANLIFE #HapoelPetahTikva #HPT #IsraeliFootball #GuessTheScore #FootballQuiz #RetroFootball #Shorts",
+      "comment": "Answer: 0-0\nHapoel Petah Tikva 0-0 Maccabi Petah Tikva, Israel State Cup, 31 Mar 1987.\nPlay the full Hapoel Petah Tikva round: https://fanlife.dubelteam.com/clubs/hapoel-petah-tikva/trivia",
+      "tags": "#FANLIFE #HapoelPetahTikva #HPT #IsraeliFootball #GuessTheScore #FootballQuiz #RetroFootball"
+    },
+    {
+      "kind": "order",
+      "club": "olympiacos",
+      "prompt": "Oldest first. Put them in order.",
+      "items": [
+        "PAS Giannina 1–1 Olympiacos",
+        "Olympiakos Piraeus 5-0 Volos NFC",
+        "Levadiakos 1–1 Olympiacos",
+        "SC Freiburg 5–0 Olympiacos"
+      ],
+      "answer": "Levadiakos 1–1 Olympiacos (2018) → Olympiakos Piraeus 5-0 Volos NFC (2019) → PAS Giannina 1–1 Olympiacos (2022) → SC Freiburg 5–0 Olympiacos (2023)",
+      "order": [
+        2,
+        1,
+        0,
+        3
+      ],
+      "years": [
+        "2018",
+        "2019",
+        "2022",
+        "2023"
+      ],
+      "explanation": "",
+      "source": null,
+      "day": "Thu",
+      "hook": "Put these Olympiacos nights in order",
+      "clubName": "Olympiacos",
+      "primary": "#D71920",
+      "on": "#FFFFFF",
+      "secondary": "#FFFFFF",
+      "url": "https://fanlife.dubelteam.com/clubs/olympiacos/timeline",
+      "gate": "timeline",
+      "title": "Put these Olympiacos nights in order #Shorts",
+      "caption": "Put these Olympiacos nights in order 👀\nAnswer in the comments before the reveal — then play the full round on FAN LIFE (link in bio).\n\n#FANLIFE #Olympiacos #Thrylos #SuperLeagueGreece #GuessTheYear #FootballTrivia #FootballHistory #Shorts",
+      "comment": "Answer: Levadiakos 1–1 Olympiacos (2018) → Olympiakos Piraeus 5-0 Volos NFC (2019) → PAS Giannina 1–1 Olympiacos (2022) → SC Freiburg 5–0 Olympiacos (2023)\nPlay the full Olympiacos round: https://fanlife.dubelteam.com/clubs/olympiacos/timeline",
+      "tags": "#FANLIFE #Olympiacos #Thrylos #SuperLeagueGreece #GuessTheYear #FootballTrivia #FootballHistory"
+    },
+    {
+      "kind": "scorer",
+      "club": "hapoel-tel-aviv",
+      "prompt": "Whose name went on the scoresheet for Hapoel Tel Aviv against Maccabi Tel Aviv in the Israeli Premier League on 6 Nov 1999?",
+      "options": [
+        "Sebastian Simurotić",
+        "Ronen Harazi",
+        "Sergey Pogodin",
+        "Nelson Mensah"
+      ],
+      "answer": "Ronen Harazi",
+      "explanation": "Hapoel Tel Aviv 1-1 Maccabi Tel Aviv, Israeli Premier League, 6 Nov 1999. Ronen Harazi scored for Hapoel Tel Aviv.",
+      "source": {
+        "title": "תיעוד כובשים · העותק השמור ב־FANLIFE",
+        "url": "https://raw.githubusercontent.com/maordubel/fanlife/8422603f43ed4617b35afbd8f93c1879e3f648d1/content/manual/match-scorers.json",
+        "confidence": 2
+      },
+      "qid": "q_bf90a3930311a438",
+      "day": "Fri",
+      "hook": "Who scored it? Hapoel Tel Aviv edition",
+      "clubName": "Hapoel Tel Aviv",
+      "primary": "#B02D10",
+      "on": "#FFFFFF",
+      "secondary": "#FFFFFF",
+      "url": "https://fanlife.dubelteam.com/clubs/hapoel-tel-aviv/trivia",
+      "gate": "trivia",
+      "title": "Who scored it? Hapoel Tel Aviv edition #Shorts",
+      "caption": "Who scored it? Hapoel Tel Aviv edition 👀\nAnswer in the comments before the reveal — then play the full round on FAN LIFE (link in bio).\n\n#FANLIFE #HapoelTelAviv #Hapoel #IsraeliFootball #Goals #FootballMemories #FootballQuiz #Shorts",
+      "comment": "Answer: Ronen Harazi\nHapoel Tel Aviv 1-1 Maccabi Tel Aviv, Israeli Premier League, 6 Nov 1999. Ronen Harazi scored for Hapoel Tel Aviv.\nPlay the full Hapoel Tel Aviv round: https://fanlife.dubelteam.com/clubs/hapoel-tel-aviv/trivia",
+      "tags": "#FANLIFE #HapoelTelAviv #Hapoel #IsraeliFootball #Goals #FootballMemories #FootballQuiz"
+    },
+    {
+      "kind": "tf",
+      "club": "zrinjski-mostar",
+      "prompt": "Scoreboard check: Zrinjski Mostar v Breiðablik, 14 Aug 2025 in the UEFA Europa League. It finished 2-1 (Zrinjski Mostar first). True or false?",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": "True",
+      "explanation": "Breiðablik 1-2 Zrinjski Mostar, UEFA Europa League, 14 Aug 2025.",
+      "source": {
+        "title": "UEFA: Breiðablik 1-2 Zrinjski, 2025-08-14",
+        "url": "https://www.uefa.com/uefachampionsleague/match/2045740--",
+        "confidence": 2
+      },
+      "qid": "q_35fa5f13de77d298",
+      "day": "Sat",
+      "hook": "Fact or fake? Zrinjski Mostar edition",
+      "clubName": "Zrinjski Mostar",
+      "primary": "#C92D39",
+      "on": "#FFFFFF",
+      "secondary": "#FFFFFF",
+      "url": "https://fanlife.dubelteam.com/clubs/zrinjski-mostar/trivia",
+      "gate": "trivia",
+      "title": "Fact or fake? Zrinjski Mostar edition #Shorts",
+      "caption": "Fact or fake? Zrinjski Mostar edition 👀\nAnswer in the comments before the reveal — then play the full round on FAN LIFE (link in bio).\n\n#FANLIFE #Zrinjski #HSKZrinjski #ZrinjskiMostar #FootballQuiz #FootballTrivia #Shorts",
+      "comment": "Answer: True\nBreiðablik 1-2 Zrinjski Mostar, UEFA Europa League, 14 Aug 2025.\nPlay the full Zrinjski Mostar round: https://fanlife.dubelteam.com/clubs/zrinjski-mostar/trivia",
+      "tags": "#FANLIFE #Zrinjski #HSKZrinjski #ZrinjskiMostar #FootballQuiz #FootballTrivia"
+    },
+    {
+      "kind": "decade",
+      "club": "st-pauli",
+      "prompt": "Michael Dahms in the FC St. Pauli record: in which decade is he first listed?",
+      "options": [
+        "1980s",
+        "2000s",
+        "1990s",
+        "2010s"
+      ],
+      "answer": "1980s",
+      "explanation": "Michael Dahms's recorded years at FC St. Pauli: 1982–1991.",
+      "source": {
+        "title": "Michael Dahms — Weltfussball",
+        "url": "https://www.weltfussball.de/person/pe45864/michael-dahms/",
+        "confidence": 2
+      },
+      "qid": "q_7ce5fef1131e8977",
+      "day": "Sun",
+      "hook": "FC St. Pauli fans: when did he play for you?",
+      "clubName": "FC St. Pauli",
+      "primary": "#5A3A22",
+      "on": "#FFFFFF",
+      "secondary": "#FFFFFF",
+      "url": "https://fanlife.dubelteam.com/clubs/st-pauli/trivia",
+      "gate": "trivia",
+      "title": "FC St. Pauli fans: when did he play for you? #Shorts",
+      "caption": "FC St. Pauli fans: when did he play for you? 👀\nAnswer in the comments before the reveal — then play the full round on FAN LIFE (link in bio).\n\n#FANLIFE #FCStPauli #StPauli #Bundesliga #GuessTheYear #FootballTrivia #FootballHistory #Shorts",
+      "comment": "Answer: 1980s\nMichael Dahms's recorded years at FC St. Pauli: 1982–1991.\nPlay the full FC St. Pauli round: https://fanlife.dubelteam.com/clubs/st-pauli/trivia",
+      "tags": "#FANLIFE #FCStPauli #StPauli #Bundesliga #GuessTheYear #FootballTrivia #FootballHistory"
+    }
+  ],
+  "film": {
+    "feature": "away-days",
+    "name": "Away Days",
+    "title": "Every away ground your club ever played at, on one map | FAN LIFE Away Days",
+    "path": "/clubs/{club}/away-days",
+    "shots": [
+      {
+        "name": "door"
+      },
+      {
+        "name": "deeper",
+        "click": "Play the road"
+      },
+      {
+        "name": "more",
+        "scroll": 700
+      }
+    ],
+    "beats": [
+      {
+        "shot": "door",
+        "say": "Away Days is a map of every ground your club has played at abroad, built only from verified matches."
+      },
+      {
+        "shot": "deeper",
+        "say": "Tap a ground and you get the night: the date, the score, the competition, and the stadium itself."
+      },
+      {
+        "shot": "more",
+        "say": "Were you there? Stamp it. Your away days become your own map, and you can follow it trip by trip."
+      }
+    ],
+    "hook": "Where did your club take you?",
+    "clubs": [
+      {
+        "id": "hapoel-petah-tikva",
+        "name": "Hapoel Petah Tikva",
+        "primary": "#1F4E9C"
+      },
+      {
+        "id": "olympiacos",
+        "name": "Olympiacos",
+        "primary": "#D71920"
+      },
+      {
+        "id": "hapoel-tel-aviv",
+        "name": "Hapoel Tel Aviv",
+        "primary": "#B02D10"
+      },
+      {
+        "id": "zrinjski-mostar",
+        "name": "Zrinjski Mostar",
+        "primary": "#C92D39"
+      },
+      {
+        "id": "st-pauli",
+        "name": "FC St. Pauli",
+        "primary": "#5A3A22"
+      },
+      {
+        "id": "celtic",
+        "name": "Celtic",
+        "primary": "#0B7A3B"
+      },
+      {
+        "id": "panathinaikos",
+        "name": "Panathinaikos",
+        "primary": "#0B7A3B"
+      },
+      {
+        "id": "aek-athens",
+        "name": "AEK Athens",
+        "primary": "#F3C613"
+      }
+    ]
+  }
+}
