@@ -22,7 +22,7 @@ describe('HPT 1992', () => {
   })
   it('a night followed from home never leaves an entry ticket; a night in the stand does', () => {
     for (const s of PETAH_TIKVA.stations) {
-      const ticket = /ticket|stub/.test(s.keep)
+      const ticket = /ticket|stub/.test(s.keep ?? '')
       if (s.where === 'home') expect(ticket, s.n).toBe(false)
       else expect(ticket, s.n).toBe(true)
     }
