@@ -1,0 +1,30 @@
+# The LIFE trailer's footage: the game itself, built and photographed on GitHub's machine (the owner's trailer, 14.12.2026).
+# Runs on a push to claude/trailer-capture or by hand; uploads the stills and the frame-by-frame clips as an artifact.
+name: Trailer capture
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/trailer-capture]
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      NODE_OPTIONS: --max-old-space-size=9216
+      NEXT_PUBLIC_FAN_LIFE_EVALUATION: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20, cache: npm}
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Capture
+        run: node scripts/qa/trailer-capture.mjs
+        env: {CAPTURE_OUT: /tmp/trailer-capture}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: trailer-capture
+          path: /tmp/trailer-capture/
+          retention-days: 7
