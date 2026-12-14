@@ -1,0 +1,221 @@
+{
+ "club": "hapoel-petah-tikva",
+ "size": "desktop",
+ "acts": [
+  {
+   "act": "chalk-goal",
+   "card": false,
+   "played": false,
+   "result": null,
+   "barks": [],
+   "hints": [],
+   "overflow": false,
+   "tapPx": null,
+   "errors": [
+    "shot page.screenshot: Timeout 60000ms exceeded.\nCall log:\n  - taking page screenshot\n"
+   ],
+   "seconds": 282
+  },
+  {
+   "act": "cup-table",
+   "card": true,
+   "played": true,
+   "result": {
+    "stat": null,
+    "story": null,
+    "again": false
+   },
+   "barks": [],
+   "hints": [],
+   "overflow": false,
+   "tapPx": null,
+   "errors": [
+    "shot page.screenshot: Timeout 60000ms exceeded.\nCall log:\n  - taking page screenshot\n"
+   ],
+   "seconds": 778
+  },
+  {
+   "act": "dust-trials",
+   "card": true,
+   "played": true,
+   "result": {
+    "stat": "46% there",
+    "story": "It happened. The story remembers it rough at the edges.",
+    "again": true
+   },
+   "barks": [],
+   "hints": [
+    "“Fine. I’ll give you that one.”",
+    "“Rubbish. Your striker’s in the car park.”",
+    "“The bar’s gone quiet. They’re watching us.”"
+   ],
+   "overflow": false,
+   "tapPx": null,
+   "errors": [],
+   "seconds": 280
+  },
+  {
+   "act": "platform-run",
+   "card": true,
+   "played": true,
+   "result": {
+    "stat": "97% there",
+    "story": "You made our bus. Singing all the way home.",
+    "again": false
+   },
+   "barks": [],
+   "hints": [
+    "“Oi! Watch it, son.”"
+   ],
+   "overflow": false,
+   "tapPx": null,
+   "errors": [],
+   "seconds": 216
+  },
+  {
+   "act": "concourse-walk",
+   "card": true,
+   "played": true,
+   "result": {
+    "stat": "100% there",
+    "story": "You climbed the last steps together.",
+    "again": false
+   },
+   "barks": [],
+   "hints": [
+    "“Sorry, sorry. Big crowd.”"
+   ],
+   "overflow": false,
+   "tapPx": null,
+   "errors": [],
+   "seconds": 244
+  },
+  {
+   "act": "crate-shift",
+   "card": true,
+   "played": true,
+   "result": {
+    "stat": "100% there",
+    "story": "The cab money went back first. You sleep better.",
+    "again": false
+   },
+   "barks": [],
+   "hints": [
+    "“Now you’ve got it. Keep the beat.”",
+    "“Other pallet, chief.”",
+    "“First wages. Don’t spend it all at once.”"
+   ],
+   "overflow": false,
+   "tapPx": null,
+   "errors": [],
+   "seconds": 360
+  },
+  {
+   "act": "touchline-mic",
+   "card": true,
+   "played": true,
+   "result": {
+    "stat": "67% there",
+    "story": "The number went by. The studio called it.",
+    "again": true
+   },
+   "barks": [],
+   "hints": [
+    "“Ignore them. Eyes on my hand.”",
+    "“Board’s up. Find his number.”",
+    "“Wrong man. Wrap it.”"
+   ],
+   "overflow": false,
+   "tapPx": null,
+   "errors": [],
+   "seconds": 432
+  },
+  {
+   "act": "dads-pace",
+   "card": true,
+   "played": true,
+   "result": {
+    "stat": "60% there",
+    "story": "Step for step. He talked the whole way.",
+    "again": true
+   },
+   "barks": [],
+   "hints": [
+    "“Walk with me, not behind me.”",
+    "“Where’s the fire?”"
+   ],
+   "overflow": false,
+   "tapPx": null,
+   "errors": [],
+   "seconds": 396
+  },
+  {
+   "act": "cuff-roll",
+   "card": true,
+   "played": true,
+   "result": {
+    "stat": "100% there",
+    "story": "Neat cuffs. It looks like it was always yours.",
+    "again": false
+   },
+   "barks": [],
+   "hints": [
+    "“Like a page. Good.”"
+   ],
+   "overflow": false,
+   "tapPx": null,
+   "errors": [],
+   "seconds": 225
+  },
+  {
+   "act": "keepsake-give",
+   "card": true,
+   "played": true,
+   "result": {
+    "stat": "102% there",
+    "story": "The shirt is theirs now. You don’t ask for it back.",
+    "again": false
+   },
+   "barks": [],
+   "hints": [
+    "“Your shirt? Are you sure?”"
+   ],
+   "overflow": false,
+   "tapPx": null,
+   "errors": [],
+   "seconds": 172
+  },
+  {
+   "act": "encore-beat",
+   "card": true,
+   "played": true,
+   "result": {
+    "stat": "100% there",
+    "story": "Loose, but loud. Nobody minded.",
+    "again": true
+   },
+   "barks": [],
+   "hints": [],
+   "overflow": false,
+   "tapPx": null,
+   "errors": [],
+   "seconds": 297
+  },
+  {
+   "act": "radio-dial",
+   "card": true,
+   "played": true,
+   "result": {
+    "stat": "Best signal 100%",
+    "story": "Mum held the aerial. You heard it together.",
+    "again": true
+   },
+   "barks": [],
+   "hints": [],
+   "overflow": false,
+   "tapPx": null,
+   "errors": [],
+   "seconds": 630
+  }
+ ]
+}
