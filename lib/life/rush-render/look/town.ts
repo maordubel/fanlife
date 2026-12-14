@@ -24,6 +24,7 @@ import {decadeOf, ERA_DRESS, type Decade} from '../era'
 import {CLUB_TOWN} from '@/lib/life/flowArtSpec'
 import {townExtras, townRow, type ExtraKind, type TownRow} from './townTable'
 import {streetKit} from '@/lib/life/hood/era'
+import {relief, profiles} from './relief'
 import {cityOf} from '@/lib/life/hood/city'
 
 export type TownId = 'ath' | 'tlv' | 'other'
@@ -144,6 +145,18 @@ export function dressTown(x: TownCtx): Town {
     if (frontGroup) { root.remove(frontGroup); frontGroup.traverse(o => { const m = o as THREE.Mesh; m.geometry?.dispose?.() }) }
     // (the upper floors' kit is nothing in the wet road's mirror at its third of a screen; its lit doors and TVs stay in it)
     const G = new THREE.Group(); G.userData.noMirror = true; frontGroup = G; root.add(G)
+    const sections = list.map(f => relief(row.town, f.W, f.H, f.floors, lite))
+    const trim = inst(fb(1, 1, 1, 0, 0, 0), std('#ffffff'), sections.reduce((n, a) => n + a.length, 0), G)
+    trim.name = 'relief-' + row.town
+    trim.receiveShadow = true
+    let index = 0
+    list.forEach((f, j) => {
+      for (const [out, y, z, depth, h, w, colour] of sections[j]!) {
+        put(trim, index, f.s * (walk - out), (f.lift ?? 0) + y, f.zc + z, 0, depth, h, w)
+        trim.setColorAt(index++, C(ok(colour)))
+      }
+    })
+    trim.count = index
     const r2 = mulberry(list.length * 7919 + (x.clubId.length << 4))
     const slabs: [number, number, number, number, number, number, number][] = [] // x y z ry w d (railing kind)
     const awn: {px: number; y: number; z: number; s: number; w: number; k: number}[] = []
@@ -162,7 +175,7 @@ export function dressTown(x: TownCtx): Town {
           slabs.push([fx - s * 0.68, y, f.zc, ry, f.W - 0.5, 1.36, 0])
           for (let b = -f.W / 2 + 1.8; b < f.W / 2 - 1.2; b += 3.4) {
             const z = f.zc + b + 0.5
-            if (r2() < 0.55) awn.push({px: fx, y: y + 2.95, z, s, w: 3.1, k: Math.floor(r2() * AWN.ath.length)})
+            if (r2() < 0.55) awn.push({px: fx, y: y + 2.95, z, s, w: Math.min(3.1, f.W - 2 * Math.abs(z - f.zc) - 0.1), k: Math.floor(r2() * AWN.ath.length)})
             if (r2() < 0.45) plants.push([fx - s * (1.2 + r2() * 0.1), y + 0.32, z + (r2() - 0.5) * 2])
             if (r2() < 0.22) laundry.push([fx - s * 1.05, y + 1.2, z + (r2() - 0.5) * 1.4, ry])
             if (r2() < 0.3 * acF) ac.push([fx - s * 0.35, y + 0.42, z + 1.1, ry])
@@ -171,7 +184,13 @@ export function dressTown(x: TownCtx): Town {
         } else if (row.balconies === 'bauhaus') {
           // the white Bauhaus balcony: a solid rendered parapet with a rounded end; trisim half down behind it
           if (r2() < 0.7) { const w = Math.min(f.W - 1, 3.8 + r2() * 3), z = f.zc + (r2() < 0.5 ? -1 : 1) * (f.W / 2 - w / 2 - 0.4)
-            round.push([fx - s * 0.6, y, z, ry, w]); if (r2() < 0.7) trisim.push([fx - s * 0.02, y + 1.3, z - 0.2, ry, w * 0.7])
+            if (row.town === 'tlv') {
+              const span = Math.min(w, f.W - 1.4)
+              if (span > 1) round.push([fx - s * 0.6, y, Math.max(f.zc - f.W / 2 + span / 2 + 0.65, z), ry, span])
+            } else {
+              slabs.push([fx - s * 0.6, y, z, ry, w, 1.2, 1])
+            }
+            if (r2() < 0.7) trisim.push([fx - s * 0.02, y + 1.3, z - 0.2, ry, w * 0.7])
             if (r2() < 0.2) laundry.push([fx - s * 0.85, y + 1.5, z, ry]); if (r2() < 0.4) plants.push([fx - s * 1.0, y + 1.1, z + w / 2 - 0.4]) }
           else if (r2() < 0.6) trisim.push([fx - s * 0.02, y + 1.4, f.zc + (r2() - 0.5) * f.W * 0.5, ry, 1.6])
           if (r2() < 0.6 * acF) ac.push([fx - s * 0.32, y + 2.2, f.zc + (r2() - 0.5) * f.W * 0.8, ry])
@@ -189,8 +208,13 @@ export function dressTown(x: TownCtx): Town {
       if (lift) pilotis(G, f, r2)
     }
     // balcony slabs and railings (one draw each)
-    const slabM = inst(fb(1, 1, 1, 0, 0, 0), std('#d6d0c4', {roughness: 0.75}), slabs.length, G)
-    const railTex = keep(canvasTex(256, 64, g => { g.clearRect(0, 0, 256, 64); g.fillStyle = '#1e2026'; g.fillRect(0, 0, 256, 5); g.fillRect(0, 59, 256, 5); for (let i = 0; i < 256; i += 10) g.fillRect(i, 0, 2, 64) }))
+    const slabM = inst(fb(1, 1, 1, 0, 0, 0), std(ok(profiles[row.town].stone), {roughness: 0.75}), slabs.length, G)
+    const railTex = keep(canvasTex(256, 64, g => { g.clearRect(0, 0, 256, 64); g.fillStyle = '#1e2026'; g.fillRect(0, 0, 256, 5); g.fillRect(0, 59, 256, 5); if (row.town === 'ath') {
+        for (const y of [16, 29, 42]) g.fillRect(0, y, 256, 2)
+        for (let i = 0; i < 256; i += 24) g.fillRect(i, 0, 2, 64)
+      } else {
+        for (let i = 0; i < 256; i += 10) g.fillRect(i, 0, 2, 64)
+      } }))
     railTex.wrapS = THREE.RepeatWrapping
     const railM = inst(new THREE.PlaneGeometry(1, 1), keep(new THREE.MeshStandardMaterial({map: railTex, transparent: true, alphaTest: 0.4, side: THREE.DoubleSide, roughness: 0.5, metalness: 0.4})), slabs.length, G)
     slabs.forEach(([px, y, z, ry, w, d], i) => { put(slabM, i, px, y, z, ry, w, 0.17, d); put(railM, i, px - Math.sign(px) * (d / 2 - 0.04), y + 0.55, z, ry, w, 1.0, 1) })
@@ -201,7 +225,9 @@ export function dressTown(x: TownCtx): Town {
       const mine = awn.filter(a => a.k === k); if (!mine.length) return
       const sheet = inst(new THREE.PlaneGeometry(1, 1), keep(new THREE.MeshStandardMaterial({map: t, side: THREE.DoubleSide, roughness: 0.9, emissive: C('#3a2416'), emissiveIntensity: 0.25})), mine.length, G)
       const val = inst(new THREE.PlaneGeometry(1, 1), keep(new THREE.MeshStandardMaterial({map: t, side: THREE.DoubleSide, roughness: 0.9})), mine.length, G)
-      mine.forEach((a, i) => { const out = 1.25; put(sheet, i, a.px - a.s * out / 2 - a.s * 0.05, a.y - 0.42, a.z, -a.s * Math.PI / 2, a.w, 1.4, 1, -Math.PI / 2 + 0.62); put(val, i, a.px - a.s * (out + 0.05), a.y - 0.98, a.z, -a.s * Math.PI / 2, a.w, 0.22, 1) })
+      mine.forEach((a, i) => { const angle = 0.43 + 0.24 * Math.sin(a.z * 1.7 + a.y), out = 1.4 * Math.cos(angle), drop = 1.4 * Math.sin(angle)
+        put(sheet, i, a.px - a.s * (out / 2 + 0.05), a.y - drop / 2, a.z, -a.s * Math.PI / 2, a.w, 1.4, 1, -Math.PI / 2 + angle)
+        put(val, i, a.px - a.s * (out + 0.05), a.y - drop - 0.11, a.z, -a.s * Math.PI / 2, a.w, 0.22, 1) })
       sheet.count = val.count = mine.length
     })
     // plants in pots on the rails (never where green is a rival's)

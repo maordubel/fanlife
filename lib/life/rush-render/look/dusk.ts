@@ -227,6 +227,7 @@ export function dressDusk(x: DuskCtx): Dusk {
     add(new THREE.LineSegments(wg, keep(new THREE.LineBasicMaterial({color: '#1c1b22'})))) }
 
   /* ---- facades: cornices, pilasters, rooftops, balconies, awnings, lit shop fronts ---- */
+  let fallbackBalconies: THREE.InstancedMesh
   { const B = x.blocks
     const cornice = instanced(box, std('#d9d1c4'), B.length), tank = instanced(keep(new THREE.CylinderGeometry(0.9, 0.9, 1.7, 10)), std('#6d727c'), B.length * 2), acs = instanced(box, std('#8a8f98'), B.length * 3)
     const pil = instanced(box, std('#b9b0a2'), B.length * 2)
@@ -257,6 +258,7 @@ export function dressDusk(x: DuskCtx): Dusk {
         q.setFromEuler(e.set(0, s > 0 ? Math.PI : 0, s * 0.25 * (s > 0 ? -1 : 1))); void idx
         im.setMatrixAt(idx, m4.compose(p3.set(s * (walk - 0.85), 2.75, zz), q, s3.set(1, 1, 1))) } }
     }
+    fallbackBalconies = bals
     cornice.count = ci; tank.count = ti; acs.count = ai; pil.count = pi; bals.count = bi; shops.count = si; shut.count = hi; awnA.count = a1; awnB.count = a2
     front.push(cornice, tank, acs, pil, bals, shops, shut) }
 
@@ -436,8 +438,10 @@ export function dressDusk(x: DuskCtx): Dusk {
   /* ---- the town: its own balconies on every front, its pavement, trees, kiosk and cafés, and the life in it (town.ts) ---- */
   let town: Town | null = null
   try {
-    town = dressTown({scene: group, level, town: townId, clubId: x.clubId ?? '', lite, year, keep, rnd, glowTex, banned: x.banned, taken})
+    town = dressTown({scene: group, level, town: townId, row: TROW, clubId: x.clubId ?? '', lite, year, keep, rnd, glowTex, banned: x.banned, taken})
     town.fronts(x.blocks.map(b => ({s: Math.sign(b.x), zc: b.z, W: b.w, H: b.h, floors: Math.max(1, Math.floor((b.h - 1) / 3.2))})))
+    // Retire fallback balconies only once the local architecture is built.
+    fallbackBalconies.count = 0
   } catch { town = null }
 
   const resize = (w: number, h: number) => refl.getRenderTarget().setSize(Math.max(64, Math.floor(w * mirrorScale)), Math.max(64, Math.floor(h * mirrorScale)))
