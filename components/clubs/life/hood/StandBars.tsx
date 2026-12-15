@@ -14,7 +14,7 @@ import css from './stand.module.css'
 
 type W = (k: string, v?: Record<string, string>) => string
 
-export function TerraceBar({w, seed, assist, reduced, paused, onEnd, onCue}: {w: W; seed: number; assist: boolean; reduced: boolean; /** a sheet is up over the street: the drum waits (the bible: a challenge runs only while visible) */ paused: boolean; onEnd: (s: Terrace) => void; onCue?: (k: 'beat' | 'hit' | 'miss' | 'join') => void}) {
+export function TerraceBar({w, seed, assist, reduced, paused, onEnd, onCue, voice}: {w: W; /** how together the end is singing now (0 when he has not joined): the crowd in the picture moves with it */ voice?: {current: number}; seed: number; assist: boolean; reduced: boolean; /** a sheet is up over the street: the drum waits (the bible: a challenge runs only while visible) */ paused: boolean; onEnd: (s: Terrace) => void; onCue?: (k: 'beat' | 'hit' | 'miss' | 'join') => void}) {
   const st = useRef<Terrace>(newTerrace({seed, assist})), [, tick] = useState(0), [flash, setFlash] = useState<'hit' | 'miss' | null>(null)
   const ended = useRef(false), end = useRef(onEnd); end.current = onEnd
   const press = useRef<{x: number} | null>(null)
@@ -23,6 +23,7 @@ export function TerraceBar({w, seed, assist, reduced, paused, onEnd, onCue}: {w:
     const loop = (now: number) => {
       const dt = Math.min(0.05, (now - prev) / 1000); prev = now
       if (!paused) { stepTerrace(st.current, dt); if (st.current.beats !== beats) { beats = st.current.beats; onCue?.('beat') } tick(n => (n + 1) % 1e6) }
+      if (voice) voice.current = st.current.joined && !st.current.done ? unity(st.current) : 0
       if (st.current.done === 'full' && !ended.current) { ended.current = true; end.current(st.current) }
       raf = requestAnimationFrame(loop)
     }
@@ -30,7 +31,7 @@ export function TerraceBar({w, seed, assist, reduced, paused, onEnd, onCue}: {w:
     return () => cancelAnimationFrame(raf)
   }, [paused]) // eslint-disable-line react-hooks/exhaustive-deps
   // he walks off the walkway (the bar goes): a song started is kept as sung, one never started as nothing
-  useEffect(() => { const t = st.current; return () => { if (!ended.current) { ended.current = true; end.current(leaveTerrace(t)) } } }, [])
+  useEffect(() => { const t = st.current; return () => { if (voice) voice.current = 0; if (!ended.current) { ended.current = true; end.current(leaveTerrace(t)) } } }, []) // eslint-disable-line react-hooks/exhaustive-deps
   const join = () => { joinChant(st.current); onCue?.('join'); tick(n => n + 1) }
   const beat = () => { const r = keepBeat(st.current); if (r) { setFlash(r); onCue?.(r); window.setTimeout(() => setFlash(null), 160) } }
   const turn = (d: 1 | -1) => { switchSection(st.current, d); tick(n => n + 1) }
