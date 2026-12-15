@@ -39,6 +39,8 @@ export type CardProps = {
   /** extra hooks for the caller's tests and styles */
   life?: string
   className?: string
+  /** a sheet that needs the room of a desk on a desktop (columns, a ledger): wide there, the same paper on a phone */
+  wide?: boolean
   role?: 'dialog' | 'alertdialog' | 'group' | 'region'
   children?: ReactNode
   style?: CSSProperties
@@ -61,7 +63,7 @@ export function LgCard(p: CardProps) {
     return () => window.removeEventListener('keydown', esc)
   }, [modal]) // eslint-disable-line react-hooks/exhaustive-deps
   return (
-    <section ref={box} className={c.wrap + (p.className ? ' ' + p.className : '')} data-kind={p.kind} data-tone={p.tone ?? 'note'} data-leaving={!!p.leaving} data-plate={!!p.plate}
+    <section ref={box} className={c.wrap + (p.className ? ' ' + p.className : '')} data-kind={p.kind} data-wide={p.wide || undefined} data-tone={p.tone ?? 'note'} data-leaving={!!p.leaving} data-plate={!!p.plate}
       role={p.role ?? (modal ? 'dialog' : 'group')} aria-modal={modal || undefined} aria-label={p.label} data-life={p.life ?? `hood-card-${p.kind}`} style={p.style}>
       {(p.plate || p.film) && <span className={c.plate} aria-hidden="true">
         {p.film ? <video src={p.film} autoPlay muted loop playsInline preload="auto" poster={p.plate ?? undefined} /> : /* eslint-disable-next-line @next/next/no-img-element */ <img src={p.plate!} alt="" decoding="async" />}

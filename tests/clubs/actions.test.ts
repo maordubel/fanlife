@@ -5,6 +5,8 @@ vi.mock('@/lib/master/store',()=>({readState:async()=>({clubs:['olympiacos','zri
 import {placeCard} from '@/app/clubs/[slug]/timeline/actions'
 import {loadClub} from '@/lib/clubs/resolver'
 import {clubTimeline} from '@/lib/clubs/timeline'
+// these tests load whole club packs: on the CI runner they passed 5 s (red on main too, run 48736138894)
+vi.setConfig({testTimeout:120_000})
 describe('shared Timeline server action',()=>{
  it('respects admin pause and disabled gate controls',async()=>{request.host='olympiacos.fanlife.dubelteam.com';const d=(await loadClub('olympiacos'))!.data,c=clubTimeline(d).dealTimelineRun(42).queue[0]!;request.paused=true;expect(await placeCard(d.identity.id,d.version,c.id,42,0,0,0)).toBeNull();request.paused=false;request.enabled=false;expect(await placeCard(d.identity.id,d.version,c.id,42,0,0,0)).toBeNull();request.enabled=true})
  it('grades its dealt card and rejects stale versions and wrong cards',async()=>{request.host='olympiacos.fanlife.dubelteam.com';const d=(await loadClub('olympiacos'))!.data,g=clubTimeline(d),c=g.dealTimelineRun(42,1).queue[0]!,t=g.gradeInsert(42,0,-1,1)!;expect((await placeCard('olympiacos',d.version,c.id,42,0,t.position,1))?.correct).toBe(true);expect(await placeCard('olympiacos','stale',c.id,42,0,0,1)).toBeNull();expect(await placeCard('olympiacos',d.version,'wrong-card',42,0,0,1)).toBeNull()})

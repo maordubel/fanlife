@@ -13,6 +13,7 @@ import {HEIST_WORDS} from './heist-words'
 import {TRACK_WORDS} from './track-words'
 import {SCRIPT_WORDS} from './script/words'
 import {LATE_WORDS} from './script/words-late'
+import {MODULE_WORDS} from './script/words-modules'
 import {FOUND_WORDS} from './script/words-found'
 import {PATH_WORDS} from './script/words-paths'
 import {STREET_STORY_WORDS} from '../street-people-words'
@@ -35,12 +36,12 @@ const EN = {
   'story.num.2': 'Two', 'story.num.3': 'Three', 'story.num.4': 'Four', 'story.num.5': 'Five', 'story.num.6': 'Six',
   // the end card (story/ending.ts): one sentence from what he did at the door, then the question
   'story.end.tie': 'You tied the knot for them, the way it was once tied for you.', 'story.end.hold': 'You held one end while they learned the knot.', 'story.end.give': 'You gave them the scarf, and walked in without it.',
-  'story.end.ask': 'Where were you?', 'story.end.kicker': 'A life in the stands', 'story.end.share': 'Share', 'story.end.save': 'Save the picture', 'story.end.close': 'Close', 'story.end.alt': 'The end card of a life in the stands',
+  'story.end.ask': 'Where were you?', 'story.end.kicker': 'A life in the stands', 'story.end.share': 'Share', 'story.end.save': 'Save the picture', 'story.end.close': 'Return to city', 'story.end.album': 'Open memory album', 'story.end.new': 'New life', 'story.end.alt': 'The end card of a life in the stands',
   'story.end.brand': 'FAN LIFE',
   'story.stage-end.child': 'That was a childhood.', 'story.stage-end.teen': 'That was growing up.', 'story.stage-end.young': 'That was your own time.', 'story.stage-end.adult': 'That was a life.',
   'story.stage-end.line': 'The street is still yours. The next chapter starts when you are ready.', 'story.stage-end.last': 'The Box belongs to somebody else now. The street is still yours.',
   'story.delta.money': 'Money', 'story.delta.wage': 'This week’s wage', 'story.delta.rep': 'The street', 'story.delta.kept': 'Into the Box', 'story.delta.none': 'Nothing changed but the day.',
-  'story.card.continue': 'Continue', 'story.card.go': 'Back to the street',
+  'story.card.continue': 'Continue', 'story.card.remember': 'Remember', 'story.card.remembered': 'Kept in your memories', 'story.card.go': 'Back to the street',
   'story.archive.kicker': 'From the archive', 'story.archive.paper': 'In the paper the next morning', 'story.archive.radio': 'On the radio that night', 'story.archive.source': 'Source: {publisher}', 'story.archive.tonight': 'Tonight, as the archive has it',
   'story.banner.accepted': 'Mission accepted', 'story.banner.week': 'A new week',
   'story.map.next': 'The next mission starts here', 'story.map.side': 'A small job here',
@@ -49,7 +50,7 @@ const EN = {
   'story.complication': 'Then this happens', 'story.aftermath': 'Afterwards', 'story.kept': 'Into the Box: {thing}', 'story.end-day': 'Call it a day',
   // objectives
   'story.o.talk.dad': 'Talk to Dad', 'story.o.talk.mate': 'Find {mate}', 'story.o.talk.kiosk': 'Ask at {kiosk}’s kiosk', 'story.o.talk.neighbour': 'Knock for {neighbour}',
-  'story.o.reach.home': 'Back to the front door', 'story.o.reach.kiosk': 'To the kiosk corner', 'story.o.reach.corner': 'To the corner', 'story.o.reach.school': 'To the school gate', 'story.o.reach.pitch': 'To the pitch', 'story.o.reach.ground': 'To the ground', 'story.o.reach.barrier': 'In through the tunnel, to the barrier',
+  'story.o.reach.home': 'Back to the front door', 'story.o.reach.kiosk': 'To the kiosk corner', 'story.o.reach.corner': 'To the corner', 'story.o.reach.school': 'To the school gate', 'story.o.reach.pitch': 'To the pitch', 'story.o.reach.ground': 'To the ground', 'story.o.reach.station': 'To the travel hub', 'story.o.reach.barrier': 'In through the tunnel, to the barrier',
   'story.o.collect.battery': 'Pick up the batteries', 'story.o.collect.bag': 'Carry the bags', 'story.o.collect.cloth': 'Fetch the cloth', 'story.o.collect.bottle': 'Collect the empties', 'story.o.collect.ticket': 'Take the tickets', 'story.o.collect.scarf': 'Fetch your scarf',
   'story.o.collect.sticker': 'Get the stickers', 'story.o.collect.tape': 'Get the tape', 'story.o.collect.sandwich': 'Pick up something to eat', 'story.o.collect.paint': 'Get the paint', 'story.o.collect.coin': 'Find a coin', 'story.o.collect.paper': 'Take the papers',
   // what is kept
@@ -91,7 +92,7 @@ const EN = {
   'story.m.the-way-in.a.with-dad': 'Walk the main street with Dad', 'story.m.the-way-in.a.short-cut': 'Take {mate}’s short cut past the pitch', 'story.m.the-way-in.a.old-hand': 'Go early with {neighbour}, who has always gone',
   'story.m.the-way-in.c': 'At the gate the queue closes round you and somebody’s elbow takes half your ticket with it.',
   'story.m.the-way-in.c.wait': 'Hold on and wait your turn', 'story.m.the-way-in.c.squeeze': 'Squeeze through the gap',
-  'story.m.the-way-in.aftermath': 'You come up the steps and the green is brighter than anything on your street. Half a ticket goes in your pocket.',
+  'story.m.the-way-in.aftermath': 'You come up the steps on your own feet, by a way you found. The green is brighter than you remembered. Half a ticket goes in your pocket.',
   'story.s.the-way-in.dad': '“Stay close. If we lose each other: the gate, under the clock.”', 'story.s.the-way-in.mate': '“Round the back of the pitch. Nobody queues that way.”', 'story.s.the-way-in.neighbour': '“We go early. You learn the song before the ground is full, that’s how it’s done.”',
   /* 4a · monday-colours */
   'story.m.monday-colours.title': 'Monday Colours',
@@ -186,7 +187,7 @@ const EN = {
 
 export type StoryKey = keyof typeof EN
 /** childhood's words and the rest of the life's (`arc-words.ts`), one table */
-export const STORY_WORDS: Record<string, string> = {...ENTRY_WORDS, ...ARC_WORDS, ...FEEL_WORDS, ...HEIST_WORDS, ...STREET_STORY_WORDS, ...TRACK_WORDS, ...SCRIPT_WORDS, ...LATE_WORDS, ...FOUND_WORDS, ...PATH_WORDS, ...EN}
+export const STORY_WORDS: Record<string, string> = {...ENTRY_WORDS, ...ARC_WORDS, ...FEEL_WORDS, ...HEIST_WORDS, ...STREET_STORY_WORDS, ...TRACK_WORDS, ...SCRIPT_WORDS, ...LATE_WORDS, ...MODULE_WORDS, ...FOUND_WORDS, ...PATH_WORDS, ...EN}
 
 export function storyWord(key: StoryKey | string, vars: Record<string, string> = {}): string {
   const s = STORY_WORDS[key] ?? key

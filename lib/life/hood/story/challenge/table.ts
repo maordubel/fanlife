@@ -139,6 +139,13 @@ export const PLAY_PART: Readonly<Record<string, Effect[]>> = {
   // the shared chapters (script/): his pace on the way up at nine, a step behind
   'f04-round/go': [{flag: 'script:F04:a-step-behind'}],
   'last-away/hand': [{flag: 'script:LAST:went-ahead'}],
+  // the GOLD modules (script/modules.ts): a partial is remembered as it went, never as a loss
+  'md01-turnstile/tuck': [{flag: 'script:MD01:snagged'}], 'md02-green/follow': [{flag: 'script:MD02:waited-at-top'}],
+  'md04-response/answer': [{flag: 'script:MD04:early'}], 'md12-back/seat': [{flag: 'script:MD12:on-the-stairs'}],
+  'md07-flag/lower': [{flag: 'script:MD07:drifted'}], 'md18-way-out/pace': [{flag: 'script:MD18:drifted-ahead'}],
+  'md10-other-end/tempo': [{flag: 'script:MD10:lost-the-beat'}], 'md14-three-rows/match': [{flag: 'script:MD14:last-row-late'}],
+  'md21-first-touch/space': [{flag: 'script:MD21:bobbled'}], 'md22-three-passes/space': [{flag: 'script:MD22:ran-long'}],
+  'md23-defend/track': [{flag: 'script:MD23:half-a-yard'}],
   'the-wall/kick-first': [{flag: 'story:end-of-the-row'}],
   'know-in-time/phone-box': [{flag: 'story:half-heard'}],
   'the-end/paint-night': [{flag: 'story:tifo-crooked'}],

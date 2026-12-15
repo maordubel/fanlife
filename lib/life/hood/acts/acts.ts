@@ -11,11 +11,13 @@
  * Coordinates are 0..1 across the card (x right, y down).
  */
 import type {ActId} from '../story/script/types'
-import {extraDef, isExtra, type ExtraState} from './registry'
+import {BARK_S, extraDef, isExtra, type ExtraState} from './registry'
 import './chapters2'
 import './paths'
 import './cards'
 import './last'
+import './bible'
+import './arcs'
 import type {CardCue} from './cards'
 import type {Tier} from './juice'
 export type {Tier} from './juice'
@@ -380,6 +382,11 @@ function baseResult(s: ActState): ActResult {
   switch (s.act) { case 'radio-dial': return radioResult(s); case 'first-touch': return kickResult(s); case 'drawer-pull': return drawerResult(s); case 'coin-count': return coinsResult(s); case 'packet-open': return packetResult(s); case 'terrace-echo': return echoResult(s); case 'last-bus': return boardResult(s) }
 }
 /** the goal line and the in-scene hint of the moment (`story.act.<act>.goal|hint[.<phase>]`); the hint shows after a stall */
+/** what somebody in the scene is saying now, if anything (a words key) */
+export function actBark(s: ActState): string | null {
+  if (!isExtra(s) || !s.bk) return null
+  return s.t - s.bk.t < BARK_S ? s.bk.key : null
+}
 export function actWords(s: ActState): {goal: string; hint: string} {
   if (isExtra(s)) return extraDef(s.act)!.words(s)
   const k = `story.act.${s.act}`

@@ -1,6 +1,8 @@
 /**
  * LIFE · the hood — THE ENDING (the owner's screenplay, season 5 and "the last shot"; story round 1.12.2026). Pure.
- *   · THE WAY HOME: the last chapter walks back the route learned at eight (`the-way-in`), ground → home;
+ *   · THE LAST AWAY DAY (owner, 14.12.2026): the life began with Dad taking him to the ground on his shoulders and ends
+ *     with him taking Dad to a match abroad (`last-away`, LAST.03–04); THE WAY HOME is the epilogue of that trip: back
+ *     from abroad, the route learned at eight (`the-way-in`) walked back, ground → home, and the door;
  *   · THE END CARD: one sentence from his real choice at the door, the date and the club, and "Where were you?".
  *     A result reaches it only as the archive row of the last night he lived (the spoiler gate's `result`), never otherwise;
  *   · THE SHARE: offered only after the last shot has played; made in the browser, nothing posted by us, nothing personal.

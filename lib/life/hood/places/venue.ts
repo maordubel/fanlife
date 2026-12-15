@@ -1,0 +1,160 @@
+/**
+ * LIFE · the open world — THE REST OF THE NEIGHBOURHOOD (GOLD bible §17 world atlas, §18 rooms and props). Every place
+ * the bible adds to the hood is a building or a square he walks into with his own body, on the side streets:
+ *   cafe · workshop · ticket office · club office · press desk · travel hub · his adult home · his business ·
+ *   the training ground (dressing room and pitch) · the quiet square.
+ * One engine builds them all from the bible's own data (`gold/interiors.json`: each room's footprint, atmosphere,
+ * occupants and props): the room stands behind a front door on the pavement, every prop of the bible stands in it, solid
+ * where it is furniture, and every prop is a SPOT he can use (its bible id kept). Nothing is invented on top: a prop
+ * says what the bible says it is for. The shops have their own plan (`shop.ts`); home, kiosk, corner, school, pitch,
+ * ground and hall were already in the street.
+ * Pure: numbers only. The level lays the floors; `rush-render/look/venue.ts` builds them.
+ */
+import DATA from '../gold/interiors.json'
+import {followLens, type FollowLens, type Offset, type Rect} from './lens'
+
+export type VenueId = 'cafe' | 'workshop' | 'ticket' | 'office' | 'media' | 'station' | 'adult_home' | 'business' | 'training' | 'park'
+export const VENUES: readonly VenueId[] = ['cafe', 'workshop', 'ticket', 'office', 'media', 'station', 'adult_home', 'business', 'training', 'park']
+/** the squares out of doors: no roof, no front wall, a low fence and a gap for a gate */
+const OPEN: ReadonlySet<string> = new Set(['park', 'Training pitch'])
+
+export type BibleRoom = {place: string; room: string; w: number; d: number; atmosphere: string; occupants: string; props: {id: string; object: string; purpose: string}[]}
+export const ROOMS: readonly BibleRoom[] = (DATA as {rooms: BibleRoom[]}).rooms
+export const roomsOf = (place: string): BibleRoom[] => ROOMS.filter(r => r.place === place)
+
+/** how a prop stands in the room: furniture he walks round, a thing on a table, something on a wall, something on the floor */
+export type PropShape = 'table' | 'counter' | 'seat' | 'sofa' | 'tall' | 'bench' | 'wall' | 'small' | 'ball' | 'cones' | 'goal' | 'tree' | 'fountain' | 'path' | 'door' | 'window' | 'clock'
+export function shapeOf(object: string): PropShape {
+  const o = object.toLowerCase()
+  if (/door|turnstile/.test(o)) return 'door'
+  if (/window/.test(o)) return 'window'
+  if (/clock/.test(o)) return 'clock'
+  if (/tree/.test(o)) return 'tree'
+  if (/fountain|water tap/.test(o)) return 'fountain'
+  if (/^path$/.test(o)) return 'path'
+  if (/ball/.test(o)) return 'ball'
+  if (/cone/.test(o)) return 'cones'
+  if (/goal/.test(o)) return 'goal'
+  if (/sofa/.test(o)) return 'sofa'
+  if (/bench/.test(o)) return 'bench'
+  if (/chair|seat|stool/.test(o)) return 'seat'
+  if (/counter|desk|table/.test(o)) return o === 'press desk' ? 'counter' : /counter/.test(o) ? 'counter' : 'table'
+  if (/rack|locker|shelf|stock/.test(o)) return 'tall'
+  if (/board|notice|sign|calendar|frame|photo|map|manifest|timetable|whiteboard|correction|noticeboard|price/.test(o)) return 'wall'
+  return 'small'
+}
+const SOLID: ReadonlySet<PropShape> = new Set(['table', 'counter', 'sofa', 'tall', 'bench', 'tree', 'fountain', 'goal'])
+const HEIGHT: Record<PropShape, number> = {table: 0.76, counter: 1.05, seat: 0.46, sofa: 0.85, tall: 1.9, bench: 0.45, wall: 0, small: 0.2, ball: 0.22, cones: 0.3, goal: 1.2, tree: 4, fountain: 0.9, path: 0, door: 0, window: 0, clock: 0}
+
+export type VenueSpot = {id: string; object: string; purpose: string; room: string; shape: PropShape; x: number; z: number; r: number}
+export type VenueThing = Rect & {id: string; shape: PropShape; h: number; face: number}
+export type VenueRoom = Rect & {name: string; open: boolean; atmosphere: string; occupants: string}
+export type VenuePlan = {
+  id: VenueId
+  lot: Rect
+  frontZ: number; door: {x: number; z: number; w: number}; dir: 1 | -1
+  rooms: VenueRoom[]
+  floor: Rect[]
+  /** every prop as it stands (solid ones are the level's blocks too) */ things: VenueThing[]
+  spots: VenueSpot[]
+  /** where the bible's occupants stand, one each */ people: {x: number; z: number; face: number}[]
+  ceiling: number
+  y: number
+}
+
+export const VENUE = {gap: 1.2, wall: 0.16, ceiling: 3.2, y: 0.16, door: 1.6, margin: 0.7} as const
+
+/**
+ * A venue on a side-street lot: `x0` the near edge of the frontage, `frontZ` the front wall's line, `dir` which way it
+ * runs from the street. Rooms of one place stand one behind the other (a dressing room, then the pitch behind it).
+ */
+export function venuePlan(id: VenueId, x0: number, frontZ: number, dir: 1 | -1): VenuePlan {
+  const list = roomsOf(id), W = Math.max(...list.map(r => r.w)) + 0.4
+  let v = 0
+  const rooms: VenueRoom[] = [], things: VenueThing[] = [], spots: VenueSpot[] = [], people: VenuePlan['people'] = []
+  const P = (u: number, vv: number) => ({x: x0 + u, z: frontZ + dir * vv})
+  const R = (u0: number, u1: number, v0: number, v1: number): Rect => { const a = frontZ + dir * v0, b = frontZ + dir * v1; return {x0: x0 + u0, x1: x0 + u1, z0: Math.min(a, b), z1: Math.max(a, b)} }
+  const inward = dir > 0 ? 0 : Math.PI
+  for (const room of list) {
+    const u0 = (W - room.w) / 2, open = OPEN.has(room.place) || OPEN.has(room.room)
+    const rr: VenueRoom = {...R(u0, u0 + room.w, v, v + room.d), name: room.room, open, atmosphere: room.atmosphere, occupants: room.occupants}
+    rooms.push(rr)
+    // the props round the room: along the back wall, then the two side walls, the front wall's corners; a door at the front
+    const m = VENUE.margin, slots: {u: number; v: number; face: number}[] = []
+    const n = room.props.length, back = Math.ceil(n / 3), side = Math.ceil((n - back) / 2)
+    for (let i = 0; i < back; i++) slots.push({u: u0 + m + ((room.w - 2 * m) * (i + 0.5)) / back, v: v + room.d - m, face: inward + Math.PI})
+    for (let i = 0; i < side; i++) slots.push({u: u0 + m, v: v + 1.2 + ((room.d - 2.2) * (i + 0.5)) / side, face: Math.PI / 2})
+    for (let i = 0; i < n - back - side; i++) slots.push({u: u0 + room.w - m, v: v + 1.2 + ((room.d - 2.2) * (i + 0.5)) / Math.max(1, n - back - side), face: -Math.PI / 2})
+    room.props.forEach((p, i) => {
+      const shape = shapeOf(p.object), s = shape === 'door' ? {u: W / 2, v: v + 0.25, face: inward} : slots[i]!
+      const at = P(s.u, s.v), big = shape === 'table' || shape === 'counter' ? [1.4, 0.8] : shape === 'sofa' ? [1.8, 0.8] : shape === 'tall' ? [1.2, 0.45] : shape === 'bench' ? [1.6, 0.45] : shape === 'tree' || shape === 'fountain' ? [1.0, 1.0] : shape === 'goal' ? [2.0, 0.6] : [0.5, 0.5]
+      // a box along the wall it stands against: long side along the wall
+      const along = Math.abs(Math.sin(s.face)) > 0.5, w = along ? big[1]! : big[0]!, dd = along ? big[0]! : big[1]!
+      things.push({x0: at.x - w / 2, x1: at.x + w / 2, z0: at.z - dd / 2, z1: at.z + dd / 2, id: p.id, shape, h: HEIGHT[shape], face: s.face})
+      // he stands a step in front of it, toward the middle of the room
+      const step = shape === 'door' ? 0 : 0.95, cx = (rr.x0 + rr.x1) / 2, cz = (rr.z0 + rr.z1) / 2, k = Math.hypot(cx - at.x, cz - at.z) || 1
+      spots.push({id: p.id, object: p.object, purpose: p.purpose, room: room.room, shape, x: at.x + ((cx - at.x) / k) * step, z: at.z + ((cz - at.z) / k) * step, r: 1.0})
+    })
+    // the occupants: one person for each name the bible gives the room (at most three), standing off the props
+    const names = room.occupants.split(/,| and /).map(s => s.trim()).filter(Boolean).slice(0, 3)
+    names.forEach((_, i) => { const p = P(u0 + room.w * (0.35 + i * 0.15), v + room.d * 0.55); people.push({...p, face: inward + Math.PI}) })
+    v += room.d + (rooms.length < list.length ? 0.2 : 0)
+  }
+  const D = v
+  const door = {...P(W / 2, 0), w: VENUE.door}
+  const lot = R(0, W, 0, D + 0.3)
+  const floor: Rect[] = [R(W / 2 - VENUE.door / 2 + 0.1, W / 2 + VENUE.door / 2 - 0.1, -0.9, 0.4), ...rooms.map(r => ({x0: r.x0, x1: r.x1, z0: r.z0, z1: r.z1}))]
+  // the doorway between two rooms of one place (the dressing room's door onto the pitch)
+  for (let i = 1; i < rooms.length; i++) { const a = rooms[i - 1]!, edge = dir > 0 ? a.z1 : a.z0; floor.push({x0: x0 + W / 2 - 0.8, x1: x0 + W / 2 + 0.8, z0: edge - 0.4, z1: edge + 0.4}) }
+  return {id, lot, frontZ, door, dir, rooms, floor, things: things.filter(t => t.shape !== 'door'), spots, people, ceiling: VENUE.ceiling, y: VENUE.y}
+}
+
+const inside = (q: Rect, x: number, z: number) => x >= q.x0 && x <= q.x1 && z >= q.z0 && z <= q.z1
+export const solidThings = (p: VenuePlan): VenueThing[] => p.things.filter(t => SOLID.has(t.shape))
+export const inVenue = (p: VenuePlan, x: number, z: number): boolean => inside(p.lot, x, z) && (p.dir > 0 ? z > p.frontZ : z < p.frontZ)
+export const venueRoomAt = (p: VenuePlan, x: number, z: number): VenueRoom | null => (inVenue(p, x, z) ? p.rooms.find(r => inside(r, x, z)) ?? null : null)
+export function venueUse(p: VenuePlan, x: number, z: number): VenueSpot | null {
+  if (!inVenue(p, x, z)) return null
+  let best: VenueSpot | null = null, bd = Infinity
+  for (const s of p.spots) { if (s.shape === 'door') continue; const d = Math.hypot(s.x - x, s.z - z); if (d < s.r && d < bd) { best = s; bd = d } }
+  return best
+}
+export const VENUE_LENS: Offset = {dx: 0.5, dy: 3.0, dz: 4.8, look: 1.25, fov: 62}
+export function venueLens(p: VenuePlan, at: {x: number; z: number}, far = 1): FollowLens {
+  const o = p.dir > 0 ? {...VENUE_LENS, dz: -VENUE_LENS.dz} : VENUE_LENS
+  return followLens({x0: p.lot.x0 + 0.5, x1: p.lot.x1 - 0.5, z0: p.lot.z0 + 0.5, z1: p.lot.z1 - 0.5}, p.y, at, o, far)
+}
+
+/**
+ * Where each place stands: on a side-street row (a crossing, a side, the row on the home side or the ground side),
+ * near the main street first, never across another place's lot. The bible's districts lead the choice: the residential
+ * places on the first street, the match corridor nearer the ground (bible §17 anchors).
+ */
+export type Site = {x0: number; frontZ: number; dir: 1 | -1}
+export function venueSites(crossings: readonly number[], sideW: number, walk: number, side: number, taken: readonly Rect[]): Partial<Record<VenueId, Site>> {
+  const [c1, c2, c3] = crossings as [number, number, number]
+  // preferred street per place: c1 residential, c2 community and travel, c3 the match corridor
+  const want: [VenueId, number, -1 | 1][] = [
+    ['park', c1, 1], ['adult_home', c1, 1], ['business', c1, -1], ['workshop', c2, -1], ['media', c2, -1], ['station', c2, -1],
+    ['cafe', c3, 1], ['ticket', c3, -1], ['office', c3, 1], ['training', c2, 1],
+  ]
+  const out: Partial<Record<VenueId, Site>> = {}, used: Rect[] = [...taken]
+  const hit = (a: Rect, b: Rect) => a.x0 < b.x1 - 0.05 && a.x1 > b.x0 + 0.05 && a.z0 < b.z1 - 0.05 && a.z1 > b.z0 + 0.05
+  for (const [id, cz, xs] of want) {
+    const probe = venuePlan(id, 0, 0, 1), W = probe.lot.x1 - probe.lot.x0, D = probe.lot.z1 - probe.lot.z0
+    let placed: Site | null = null
+    for (const street of [cz, c1, c2, c3]) {
+      for (const sx of [xs, -xs] as const) for (const dir of [1, -1] as const) {
+        const frontZ = street + dir * (sideW + 0.4)
+        for (let x = walk + 11; x + W <= side - 0.5 && !placed; x += 2) {
+          const x0 = sx > 0 ? x : -x - W, lot: Rect = {x0, x1: x0 + W, z0: Math.min(frontZ, frontZ + dir * D), z1: Math.max(frontZ, frontZ + dir * D)}
+          if (!used.some(u => hit(u, lot))) placed = {x0, frontZ, dir}
+        }
+        if (placed) break
+      }
+      if (placed) break
+    }
+    if (placed) { out[id] = placed; const p = venuePlan(id, placed.x0, placed.frontZ, placed.dir); used.push(p.lot) }
+  }
+  return out
+}

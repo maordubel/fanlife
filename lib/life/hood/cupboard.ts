@@ -13,8 +13,17 @@
  * Nothing is invented here: a club with no kit on file has an empty rail, an undated chapter leaves no stub.
  */
 import {FILM_OF_KEEP, type FilmId} from './film'
+import {toTheGround} from './arrival'
+import type {Mission} from './story/types'
 import {SHIRT_PRICE} from './slip'
 import {kitOfYear, yearOf, type HoodThings, type KitThing} from './things'
+
+/**
+ * A ticket stub is kept only for a night he was at (audit 14.12.2026: a European away night heard on the radio at home,
+ * Rotterdam, gave him a stub as if he had been through the turnstile). A night lived by the radio, at the kiosk or on
+ * the corner is in the notebook, never in the stub box.
+ */
+export const stubKept = (m: Pick<Mission, 'id' | 'day' | 'place' | 'converge'> | null | undefined): boolean => !!m && toTheGround(m)
 
 /** the age a boy can first be bought a shirt of his own */
 export const FIRST_SHIRT_AGE = 7

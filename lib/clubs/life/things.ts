@@ -64,7 +64,8 @@ export function squadCards(id: string, stickers: readonly CardThing[], kits: rea
   const idx = archiveIndex(id)
   if (!idx) return []
   const taken = new Set(stickers.map(c => foldName(c.name)))
-  const kitOf = (y: number) => { let best: KitThing | null = null; for (const k of kits) if (k.year <= y && (!best || k.year > best.year)) best = k; return best?.src ?? null }
+  // that season's own shirt, or none: an earlier season's shirt is never put on a later squad's card (audit 14.12, P1-03)
+  const kitOf = (y: number) => kits.find(k => k.year === y)?.src ?? null
   const perSeason = new Map<number, number>()
   for (const c of stickers) for (let y = c.from; y <= c.to; y++) perSeason.set(y, (perSeason.get(y) ?? 0) + 1)
   // a line-up man no record answers is one man per printed name: his span is the seasons that name is printed in

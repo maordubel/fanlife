@@ -143,7 +143,7 @@ export const LATE_WORDS: Record<string, string> = {
     a: {hand: 'Offer him a hand', 'his-pace': 'Wait at his pace', 'the-young-one': 'Let a younger fan see'},
     c: 'An intake of breath, then the first chant.', cc: {lead: 'Lead it', late: 'Join late', listen: 'Listen, shoulder to shoulder'},
     z: 'After, a table, a cup of tea. Who was there?', zz: {names: 'Write both names', 'give-ticket': 'Give him the ticket', pocket: 'Leave it in your pocket'},
-    after: 'The last away day, with Dad. Every road came here.',
+    after: 'An away day abroad, you and Dad. He took you the first time; you took him. Every road came here.',
     s: {hand: '“I was going to ask if you could see.”', pace: '“I’ve had longer to practise this bit.”', young: '“Let the kid in front. We know what it looks like.”', end: '“You remember the first one? I do.”'}}),
 
   /* the slips */

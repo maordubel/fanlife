@@ -310,12 +310,13 @@ export const CHAPTERS_LATE: readonly Chapter[] = [
       {id: 'hold-them', fx: [sf('LAST', 'tickets', 'you'), promise('the-last-away', 'made')]},
       {id: 'he-holds', fx: [sf('LAST', 'tickets', 'dad'), owner('away-tickets', 'dad'), promise('the-last-away', 'made')]}]},
     converge: talk('dad', s('last-knock', 'end')), aftermath: [{keep: 'two-away-tickets'}]},
-  /* LAST.03 + LAST.04 — through the tunnel, and who was there. Every life ends here. */
-  {id: 'last-away', scenes: ['LAST.03', 'LAST.04'], age: 60, giver: ['dad', 'dad'], place: 'ground', day: 'any', after: 'famend-door', mood: 'slow', verbs: ['terrace-echo', 'who-was-there'], fail: 'none',
+  /* LAST.03 + LAST.04 — he takes Dad abroad: the hall where the trip starts, the away ground's tunnel (the film), and who
+     was there. Every life ends here (owner, 14.12.2026: it began on Dad's shoulders, it ends with him taking Dad abroad). */
+  {id: 'last-away', scenes: ['LAST.03', 'LAST.04'], age: 60, giver: ['dad', 'dad'], place: 'station', day: 'any', after: 'famend-door', mood: 'slow', verbs: ['terrace-echo', 'who-was-there'], fail: 'none',
     ways: [
-      {id: 'hand', steps: [talk('dad', s('last-away', 'hand')), go('ground')], fx: [sf('LAST', 'tunnel', 'hand'), {bond: 'dad', n: 2}], challenge: {kind: 'play', skill: 'pace', at: 'ground', who: 'dad', slow: true}},
-      {id: 'his-pace', steps: [go('corner'), talk('dad', s('last-away', 'pace')), go('ground')], fx: [sf('LAST', 'tunnel', 'pace'), {bond: 'dad', n: 1}]},
-      {id: 'the-young-one', steps: [go('ground'), talk('dad', s('last-away', 'young'))], fx: [sf('LAST', 'tunnel', 'gave-the-view'), {rep: 1}]},
+      {id: 'hand', steps: [talk('dad', s('last-away', 'hand')), go('station')], fx: [sf('LAST', 'tunnel', 'hand'), {bond: 'dad', n: 2}], challenge: {kind: 'play', skill: 'pace', at: 'station', who: 'dad', slow: true}},
+      {id: 'his-pace', steps: [go('corner'), talk('dad', s('last-away', 'pace')), go('station')], fx: [sf('LAST', 'tunnel', 'pace'), {bond: 'dad', n: 1}]},
+      {id: 'the-young-one', steps: [go('station'), talk('dad', s('last-away', 'young'))], fx: [sf('LAST', 'tunnel', 'gave-the-view'), {rep: 1}]},
     ],
     turn: [{id: 'lead', fx: [sf('LAST', 'chant', 'led')]}, {id: 'late', fx: [sf('LAST', 'chant', 'late')]}, {id: 'listen', fx: [sf('LAST', 'chant', 'listened'), {bond: 'dad', n: 1}]}],
     close: {who: 'dad', choices: [

@@ -12,25 +12,27 @@ const o = (way: 'radio' | 'seen' | 'heard' | 'tv' | 'work' | 'late') => ({way, c
 
 describe('LIFE · the live match timeline (lib/life/hood/liveMatch.ts)', () => {
   const rows: ArchiveRef[] = [night(2, 1), night(0, 3), night(0, 0), night(1, 1, 'away'), night(3, 0, 'home', [{name: 'A', minute: 12}, {name: 'B', minute: 47}, {name: 'C', minute: 90}]), night(2, 0, 'home', [{name: 'A', minute: null}, {name: 'B', minute: null}]), night(1, 2, 'home', [{name: 'A', minute: 86}])]
-  it('ends exactly on the row\'s score, with every goal staged, 0-0 included', () => {
+  it('ends exactly on the row\'s score; only goals with a recorded minute are lived on the clock (GOLD 12)', () => {
     for (const n of rows) { const t = timeline(n), end = t.events[t.events.length - 1]!, m = n.match!, ours = m.us === 'home' ? m.homeGoals : m.awayGoals, theirs = m.us === 'home' ? m.awayGoals : m.homeGoals
       expect(end.kind).toBe('end'); expect([end.us, end.them]).toEqual([ours, theirs]); expect(end.sure).toBe(true)
-      expect(goals(t).filter(e => e.kind === 'goal')).toHaveLength(ours); expect(goals(t).filter(e => e.kind === 'against')).toHaveLength(theirs)
+      const minuted = (m.detail?.scorers ?? []).length === ours ? (m.detail?.scorers ?? []).filter(x => x.minute !== null).length : 0
+      expect(goals(t).filter(e => e.kind === 'goal')).toHaveLength(minuted); expect(goals(t).filter(e => e.kind === 'against')).toHaveLength(0)
+      expect(goals(t).every(e => e.minute !== null)).toBe(true)
       expect(t.events.filter(e => e.kind === 'half')).toHaveLength(1) }
   })
   it('gives a scorer or a minute only where the row records one, and never to a goal against', () => {
-    expect(goals(timeline(night(2, 1))).every(e => e.scorer === null && e.minute === null)).toBe(true)
-    expect(goals(timeline(night(2, 0, 'home', [{name: 'A', minute: null}, {name: 'B', minute: null}]))).map(e => [e.scorer, e.minute])).toEqual([['A', null], ['B', null]])
+    expect(goals(timeline(night(2, 1)))).toHaveLength(0)
+    expect(goals(timeline(night(2, 0, 'home', [{name: 'A', minute: null}, {name: 'B', minute: null}])))).toHaveLength(0)
     const t = timeline(night(1, 2, 'home', [{name: 'A', minute: 86}])), ours = goals(t).filter(e => e.kind === 'goal'), them = goals(t).filter(e => e.kind === 'against')
-    expect(ours.map(e => [e.scorer, e.minute])).toEqual([['A', 86]]); expect(them.every(e => e.scorer === null && e.minute === null)).toBe(true)
+    expect(ours.map(e => [e.scorer, e.minute])).toEqual([['A', 86]]); expect(them).toHaveLength(0)
     // a scorer list that does not cover every goal of ours is not trusted for any of them
-    expect(goals(timeline(night(2, 0, 'home', [{name: 'A', minute: 5}]))).every(e => e.scorer === null && e.minute === null)).toBe(true)
+    expect(goals(timeline(night(2, 0, 'home', [{name: 'A', minute: 5}])))).toHaveLength(0)
   })
   it('is deterministic, monotone in time and in the recorded minutes, and score only ever goes up by one', () => {
     for (const n of rows) { const a = timeline(n), b = timeline(n); expect(b).toEqual(a)
       let prev = -1, pm = -1, us = 0, them = 0
       for (const e of a.events) { expect(e.t).toBeGreaterThanOrEqual(prev); prev = e.t; if (e.minute !== null) { expect(e.minute).toBeGreaterThanOrEqual(pm); pm = e.minute }
-        if (e.kind === 'goal') us++; if (e.kind === 'against') them++; expect([e.us, e.them]).toEqual([us, them]) } }
+        if (e.kind === 'goal') us++; if (e.kind === 'against') them++; if (e.kind !== 'end') expect([e.us, e.them]).toEqual([us, them]) } }
     expect(timeline(night(2, 2, 'home', undefined, 'a')).events.map(e => e.kind)).toEqual(timeline(night(2, 2, 'home', undefined, 'a')).events.map(e => e.kind))
   })
   it('prints a running score only when one side has every goal; half-time only when known', () => {
@@ -100,5 +102,45 @@ describe('LIFE · the match is lived at the ground: when the chapter may finish'
     for (const e of rest) { const line = liveLine(e, o('heard')); expect(line).not.toMatch(/\d|Alpha|Bravo|Cairo/); expect(line.length).toBeGreaterThan(5) }
     expect(afterLeaving(t2, t2.events.length)).toEqual([])
     for (const e of afterLeaving(tl, 0)) expect(liveLine(e, o('heard'))).not.toMatch(/\d/)
+  })
+})
+
+describe('LIFE · only the recorded is lived (GOLD 12, audit 14.12 P0)', () => {
+  it('a result alone: no goal on the clock, the whistle reveals the record\'s score, the order is "result"', () => {
+    const t = timeline(night(2, 1)), end = t.events[t.events.length - 1]!
+    expect(t.order).toBe('result'); expect(goals(t)).toHaveLength(0)
+    expect([end.us, end.them]).toEqual([2, 1]); expect(t.events.find(e => e.kind === 'half')!.sure).toBe(false)
+  })
+  it('every goal minuted: nothing staged, no note, the order is "recorded"', () => {
+    const t = timeline(night(3, 0, 'home', [{name: 'A', minute: 12}, {name: 'B', minute: 47}, {name: 'C', minute: 90}]))
+    expect(t.order).toBe('recorded'); expect(t.events.some(e => e.staged)).toBe(false)
+    expect(timeline(night(0, 0)).order).toBe('recorded')
+  })
+  it('ours minuted, theirs not: "partial", only their goals staged', () => {
+    const t = timeline(night(1, 2, 'home', [{name: 'A', minute: 86}])), g = goals(t)
+    expect(t.order).toBe('partial')
+    expect(g.map(e => [e.kind, e.minute])).toEqual([['goal', 86]]); expect(g[0]!.sure).toBe(false) // their goals' order unknown
+  })
+  it('a goal in stoppage time or extra time keeps its minute and lands before the whistle, in order', () => {
+    for (const sc of [[{name: 'A', minute: 30}, {name: 'B', minute: 93}], [{name: 'A', minute: 95}, {name: 'B', minute: 118}]]) {
+      const t = timeline(night(2, 0, 'home', sc)), g = goals(t), end = t.events[t.events.length - 1]!
+      expect(g.map(e => e.minute)).toEqual(sc.map(x => x.minute)); expect(g.every(e => e.t < end.t)).toBe(true)
+      expect(g[0]!.t).toBeLessThanOrEqual(g[1]!.t); expect(t.order).toBe('recorded')
+    }
+  })
+})
+
+import {liveFlag, liveKeep, liveKept} from '@/lib/life/hood/liveMatch'
+describe('LIFE · a reload mid-match (audit 14.12, P0)', () => {
+  it('keeps what was lived and when he reached the barrier; a garbled flag is a fresh evening', () => {
+    const L = {sent: 3, t0: 412.37, filmed: true}
+    expect(liveKept(liveKeep(L))).toEqual({sent: 3, t0: 412.4, filmed: true})
+    expect(liveKept(liveKeep({sent: 0, t0: null, filmed: false}))).toEqual({sent: 0, t0: null, filmed: false})
+    for (const bad of [undefined, 7, 'x|y|z', '-1||0', '1000|5|1']) expect(liveKept(bad).sent).toBe(0)
+    expect(liveFlag('w3d6:final')).toBe('live:w3d6:final')
+  })
+  it('the events still due after a reload are only the ones not yet lived', () => {
+    const t = timeline(night(3, 0, 'home', [{name: 'A', minute: 12}, {name: 'B', minute: 47}, {name: 'C', minute: 90}])), all = due(t, 0, t.seconds), half = Math.floor(all.length / 2)
+    expect(due(t, half, t.seconds)).toEqual(all.slice(half))
   })
 })

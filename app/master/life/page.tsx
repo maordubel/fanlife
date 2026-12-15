@@ -21,6 +21,7 @@ export default async function Page(){
   <h1>LIFE is closed to the public. You play here.</h1>
   <p className="spaced">Every LIFE address shows fans <Link href={LIFE_SOON_PATH}>Coming soon</Link>. With your control-room session these links open the game. The lock is in code, not a switch: opening LIFE to fans is a code change.</p>
   <p className="eyebrow">THE NEW LIFE · THE OPEN NEIGHBOURHOOD</p>
+  <p>Choose your club to begin.</p>
   <div className="gates">
    {clubs.map(c=><Link className="gate" key={c.id} href={`/clubs/${c.id}/life`}><div><h3>{c.name} · LIFE</h3><p>{c.city} · club status: {status(c.id)}</p></div><b>↗</b></Link>)}
   </div>

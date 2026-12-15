@@ -90,7 +90,8 @@ const busTalk = (): TalkScript => ({who: 'mate', start: 'b', narration: true, no
 export function feelVars(fs: FeelState, play: StoryPlay): Record<string, string> {
   const age = play.state.age, say = (u: number) => { const m = moneyOf(u, fs.country, yearAt(fs.born, age)); return moneyWord(m.key, m.n) }
   const c = fs.ch?.c, offers = c?.kind === 'spend' ? c.offers : []
-  return {nick: storyWord(nickOf(play.state)), name: fs.name, money: say(1), p0: say((offers[0]?.units ?? 0) + 1), p1: say((offers[1]?.units ?? 0) + 1)}
+  // an empty name never overwrites the hero's own (a stand or a skipped name card printed “! Three stations…”)
+  return {nick: storyWord(nickOf(play.state)), ...(fs.name.trim() ? {name: fs.name} : {}), money: say(1), p0: say((offers[0]?.units ?? 0) + 1), p1: say((offers[1]?.units ?? 0) + 1)}
 }
 
 export function feelStep(fs: FeelState, o: Ctx & {ev?: readonly {k: string}[]; accepted?: string}): {play: StoryPlay; notes: FeelNote[]; talk: TalkScript | null; /** a PLAY way opens now: the host puts its glass up and answers with `playDone` */ ask?: PlayAsk | null} {

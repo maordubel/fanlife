@@ -17,7 +17,7 @@ function Tag({w, k}: {w: W; k: Kept}) {
   return <small className={css.lgCupWhen}>{k.year !== null ? w('hood.cup.when', {age: String(k.age), year: String(k.year)}) : w('hood.cup.when.age', {age: String(k.age)})}</small>
 }
 
-export function Cupboard({w, c, crest, art, links, onBuy, onFilm, onClose, onTab, ward = null, kiosk = null, onWear, onLucky, onRetire, onAgain}: {w: W; /** his shirts: tap one to put it on (`wardrobe.ts`) */ ward?: WardrobeView | null; /** the shirt in the kiosk's window, only when he came from the kiosk counter */ kiosk?: KioskWindow | null; onWear?: (year: number) => void; onLucky?: (year: number | null) => void; onRetire?: (year: number) => void; onAgain?: (year: number) => void; c: Model; crest: string | null; /** a painted picture of a kept thing, where one exists */ art: (id: string) => string | null; links: {album: string; kits: string; archive: string}; onBuy: (year: number) => void; onFilm: (id: FilmId) => void; onClose: () => void; onTab: (to: 'map' | 'bag') => void}) {
+export function Cupboard({w, c, crest, art, links, onBuy, onFilm, onClose, onTab, ward = null, kiosk = null, onWear, onLucky, onRetire, onAgain, realShop = null, onRealShop, canGive, onGive, given = [], memories = []}: {w: W; /** U17 · the aftermaths he chose to remember */ memories?: readonly {id: string; title: string}[]; /** U07 · Given to: what he gave away and to whom (give.ts) */ given?: readonly {thing: string; to: string}[]; /** the real shop's door, from eighteen only (`realShop.ts`) */ realShop?: string | null; onRealShop?: () => void; /** U28: a kept thing he may give away (give.ts) */ canGive?: (id: string) => boolean; onGive?: (id: string) => void; /** his shirts: tap one to put it on (`wardrobe.ts`) */ ward?: WardrobeView | null; /** the shirt in the kiosk's window, only when he came from the kiosk counter */ kiosk?: KioskWindow | null; onWear?: (year: number) => void; onLucky?: (year: number | null) => void; onRetire?: (year: number) => void; onAgain?: (year: number) => void; c: Model; crest: string | null; /** a painted picture of a kept thing, where one exists */ art: (id: string) => string | null; links: {album: string; kits: string; archive: string}; onBuy: (year: number) => void; onFilm: (id: FilmId) => void; onClose: () => void; onTab: (to: 'map' | 'bag') => void}) {
   useHoldLane()
   const things = c.shelf.filter(k => k.id !== 'shirt'), first = c.shelf.find(k => k.id === 'shirt') ?? null
   return (
@@ -64,6 +64,7 @@ export function Cupboard({w, c, crest, art, links, onBuy, onFilm, onClose, onTab
             </ul>
             {ward.owned.length === 0 && <p className={sc.invite}>{w('hood.cup.rail.none')}</p>}
             {kiosk && !kiosk.can && <p className={css.lgCupHint}>{w('hood.cup.slip.hint')}</p>}
+            {realShop && onRealShop && <p className={css.lgCupHint}><button type="button" className={css.lgWardBtn + ' min-h-tap'} data-life="hood-real-shop" onClick={onRealShop}>{w('hood.shop.real')}<Icon n="chevron" /></button></p>}
           </section>
         )}
         <div className={css.lgCupSide}>
@@ -75,15 +76,22 @@ export function Cupboard({w, c, crest, art, links, onBuy, onFilm, onClose, onTab
                   <li key={k.id}>
                     {art(k.id) ? <img src={art(k.id)!} alt="" loading="lazy" decoding="async" /> : <span aria-hidden="true"><Icon n={k.id === 'scarf' ? 'scarf' : 'ticket'} /></span>}
                     <div><b>{w(k.nameKey)}</b>{k.mended && <em className={css.lgCupNote}>{w('hood.cup.mended')}</em>}<Tag w={w} k={k} /><p>{w(k.lineKey)}</p>{k.momentKey && <p className={css.lgCupNote}>{w(k.momentKey)}</p>}
-                      {k.film && <button type="button" className={css.lgCupAgain + ' min-h-tap'} onClick={() => onFilm(k.film!)}><Icon n="chevron" />{w('hood.cup.again')}</button>}</div>
+                      {k.film && <button type="button" className={css.lgCupAgain + ' min-h-tap'} onClick={() => onFilm(k.film!)}><Icon n="chevron" />{w('hood.cup.again')}</button>}
+                      {canGive?.(k.id) && onGive && <button type="button" className={css.lgCupAgain + ' min-h-tap'} data-life="hood-give" onClick={() => onGive(k.id)}>{w('hood.give.btn')}</button>}</div>
                   </li>
                 ))}
               </ul>
             )}
           </section>
+          <section aria-label={w('hood.cup.given')} data-life="hood-given">
+            <h2>{w('hood.cup.given')}</h2>
+            {given.length === 0 ? <p className={css.lgCupNone}>{w('hood.cup.given.none')}</p>
+              : <ul className={css.lgCupShelf}>{given.map(g => <li key={g.thing}><div><b>{w(`story.keep.${g.thing}`)}</b><p>{w('hood.cup.given.to', {who: g.to})}</p></div></li>)}</ul>}
+          </section>
           <section aria-label={w('hood.cup.stubs')}>
             <h2>{w('hood.cup.stubs')}<a className="min-h-tap" href={links.archive}>{w('hood.cup.archive')}<Icon n="chevron" /></a></h2>
-            {c.stubs.length === 0 ? <p className={css.lgCupNone}>{w('hood.cup.stubs.none')}</p> : (
+            {memories.length > 0 && <ul className={css.lgCupShelf} data-life="hood-memories">{memories.map(m => <li key={m.id}><div><b>{m.title}</b><p>{w('hood.cup.memory')}</p></div></li>)}</ul>}
+            {c.stubs.length === 0 && memories.length === 0 ? <p className={css.lgCupNone}>{w('hood.cup.stubs.none')}</p> : c.stubs.length === 0 ? null : (
               <ul className={css.lgCupStubs}>{c.stubs.map(s => <li key={s.mission} data-clip={s.clipped ? 'true' : undefined}><small>{s.date}</small><b>{s.result}</b><span>{s.title}</span>{s.how && <em>{w(`story.heist.stub.${s.how}`)}</em>}{s.clipped && <em>{w('hood.cup.clip')}</em>}</li>)}</ul>
             )}
           </section>

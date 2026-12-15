@@ -12,6 +12,7 @@
  */
 import type {GestureView} from './gesture'
 import {STREET_ECHOES, STREET_SCENES, rareThisWeek} from './streetPeople'
+import {CAST_SCENES, NEIGHBOUR_SCENES} from './castBook'
 
 export type SceneAt = 'room' | 'living' | 'hall' | 'court' | 'barrier' | 'corner' | 'kiosk' | /** the swap wall in the school yard, with a double in his pocket (opened by the swap itself) */ 'wall' | /** beside the radio, the first evening the station comes in (opened by the dial itself) */ 'radio'
 export type SceneEffect = {bond?: ['dad' | 'mate' | 'kiosk' | 'neighbour' | 'child', number]; rep?: number; money?: number; /** something that stays on the shelf (`streetPeople.ts`) */ keep?: string; /** a mark that stays (a mend that shows) */ flag?: [string, string | boolean]}
@@ -63,7 +64,7 @@ export const SCENES: readonly Scene[] = [
 ]
 
 /** the street's people and events (`streetPeople.ts`) are scenes too: after the screenplay's, so none of those moves */
-export const ALL_SCENES: readonly Scene[] = [...SCENES, ...STREET_SCENES]
+export const ALL_SCENES: readonly Scene[] = [...SCENES, ...STREET_SCENES, ...NEIGHBOUR_SCENES]
 export const sceneFlag = (id: string) => `scene:${id}`
 /** the scene that is there for him now, where he stands (the first by age that he has not looked at), or null */
 export function sceneAt(o: {age: number; at: readonly SceneAt[]; flags: Readonly<Record<string, unknown>>; /** a chapter is open: its own steps come first */ busy: boolean; matchday?: boolean; /** the week he is living (a rare event is there in its own weeks only) */ week?: number}): Scene | null {
@@ -71,7 +72,8 @@ export function sceneAt(o: {age: number; at: readonly SceneAt[]; flags: Readonly
   return ALL_SCENES.find(s => o.age >= s.from && o.age <= s.to && o.at.includes(s.at) && (!s.matchday || !!o.matchday) && !o.flags[sceneFlag(s.id)] && (s.needs ?? []).every(f => !!o.flags[f]) && (!s.rare || rareThisWeek(s.id, o.week ?? 0))) ?? null
 }
 export const sceneView = (s: Scene): GestureView => ({id: 'scene', kickerKey: `hood.scene.${s.id}.kicker`, titleKey: `hood.scene.${s.id}.title`, sayKey: `hood.scene.${s.id}.say`, picks: s.picks.map(q => ({id: q.id, key: `hood.scene.${s.id}.${q.id}`, icon: q.icon}))})
-export const sceneById = (id: string): Scene | null => ALL_SCENES.find(s => s.id === id) ?? null
+/** (the cast book's meetings are played from beside the person, never by the place: castBook.ts → castMeet) */
+export const sceneById = (id: string): Scene | null => ALL_SCENES.find(s => s.id === id) ?? CAST_SCENES.find(s => s.id === id) ?? null
 /** every key a scene needs words for */
 export const sceneKeys = (s: Scene): string[] => [`hood.scene.${s.id}.see`, `hood.scene.${s.id}.kicker`, `hood.scene.${s.id}.title`, `hood.scene.${s.id}.say`, ...s.picks.flatMap(q => [`hood.scene.${s.id}.${q.id}`, `hood.scene.${s.id}.${q.id}.after`])]
 

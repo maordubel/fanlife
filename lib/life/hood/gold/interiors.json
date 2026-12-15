@@ -1,0 +1,1405 @@
+{
+"note": "GOLD bible §18 (11.12.2026): 35 rooms and 210 props, verbatim from 18_INTERIORS_PROPS.md; footprints in metres are the bible's proposals. Read by lib/life/hood/places/venue.ts and the shops.",
+"rooms": [
+{
+"place": "home",
+"room": "Kitchen",
+"w": 6.0,
+"d": 4.0,
+"atmosphere": "Morning east window; muted street",
+"occupants": "Dad at table, Mum at counter",
+"props": [
+{
+"id": "home.kitchen.01",
+"object": "radio",
+"purpose": "tune and hold aerial"
+},
+{
+"id": "home.kitchen.02",
+"object": "table",
+"purpose": "spread tickets and coins"
+},
+{
+"id": "home.kitchen.03",
+"object": "Dad chair",
+"purpose": "leave space or sit together"
+},
+{
+"id": "home.kitchen.04",
+"object": "wall clock",
+"purpose": "read known kickoff countdown"
+},
+{
+"id": "home.kitchen.05",
+"object": "calendar",
+"purpose": "mark fixture after heard"
+},
+{
+"id": "home.kitchen.06",
+"object": "fridge",
+"purpose": "read family note"
+},
+{
+"id": "home.kitchen.07",
+"object": "window",
+"purpose": "reposition radio"
+},
+{
+"id": "home.kitchen.08",
+"object": "newspaper",
+"purpose": "unfold known report"
+},
+{
+"id": "home.kitchen.09",
+"object": "cup",
+"purpose": "hand Dad water"
+},
+{
+"id": "home.kitchen.10",
+"object": "coin drawer",
+"purpose": "count own allowance with permission"
+}
+]
+},
+{
+"place": "home",
+"room": "Child bedroom",
+"w": 4.0,
+"d": 3.0,
+"atmosphere": "Warm lamp; period posters",
+"occupants": "Pogi, parent at doorway",
+"props": [
+{
+"id": "home.child-bedroom.01",
+"object": "bed",
+"purpose": "end day with confirmation"
+},
+{
+"id": "home.child-bedroom.02",
+"object": "album",
+"purpose": "slot owned sticker"
+},
+{
+"id": "home.child-bedroom.03",
+"object": "wardrobe",
+"purpose": "equip owned era-valid shirt"
+},
+{
+"id": "home.child-bedroom.04",
+"object": "wall",
+"purpose": "hang chosen scarf"
+},
+{
+"id": "home.child-bedroom.05",
+"object": "desk",
+"purpose": "write diary"
+},
+{
+"id": "home.child-bedroom.06",
+"object": "shoebox",
+"purpose": "store named keepsake"
+},
+{
+"id": "home.child-bedroom.07",
+"object": "mirror",
+"purpose": "inspect outfit"
+},
+{
+"id": "home.child-bedroom.08",
+"object": "window",
+"purpose": "hear friends"
+}
+]
+},
+{
+"place": "home",
+"room": "Living room",
+"w": 5.0,
+"d": 4.0,
+"atmosphere": "TV glow only in era-valid scene",
+"occupants": "Family on sofa",
+"props": [
+{
+"id": "home.living-room.01",
+"object": "TV",
+"purpose": "watch approved broadcast"
+},
+{
+"id": "home.living-room.02",
+"object": "sofa",
+"purpose": "choose seat next to person"
+},
+{
+"id": "home.living-room.03",
+"object": "shelf",
+"purpose": "view inherited keepsake"
+},
+{
+"id": "home.living-room.04",
+"object": "telephone",
+"purpose": "receive known invitation"
+},
+{
+"id": "home.living-room.05",
+"object": "photo frame",
+"purpose": "open memory popup"
+},
+{
+"id": "home.living-room.06",
+"object": "door",
+"purpose": "leave without forced dialogue"
+}
+]
+},
+{
+"place": "home",
+"room": "Entrance",
+"w": 2.0,
+"d": 3.0,
+"atmosphere": "Natural threshold",
+"occupants": "Dad checks pockets",
+"props": [
+{
+"id": "home.entrance.01",
+"object": "coat hook",
+"purpose": "take own coat"
+},
+{
+"id": "home.entrance.02",
+"object": "shoe rack",
+"purpose": "equip boots"
+},
+{
+"id": "home.entrance.03",
+"object": "key bowl",
+"purpose": "retrieve allowed key"
+},
+{
+"id": "home.entrance.04",
+"object": "door",
+"purpose": "enter street"
+},
+{
+"id": "home.entrance.05",
+"object": "ticket envelope",
+"purpose": "inspect assigned ticket"
+}
+]
+},
+{
+"place": "kiosk",
+"room": "Counter",
+"w": 4.0,
+"d": 3.0,
+"atmosphere": "Greek track spatial emitter; daylight",
+"occupants": "Rafi serves queue",
+"props": [
+{
+"id": "kiosk.counter.01",
+"object": "radio",
+"purpose": "listen or request volume"
+},
+{
+"id": "kiosk.counter.02",
+"object": "cash tray",
+"purpose": "count coins"
+},
+{
+"id": "kiosk.counter.03",
+"object": "packet rack",
+"purpose": "select sticker pack"
+},
+{
+"id": "kiosk.counter.04",
+"object": "named paper bag",
+"purpose": "retrieve reserved item"
+},
+{
+"id": "kiosk.counter.05",
+"object": "newspaper rail",
+"purpose": "inspect issue"
+},
+{
+"id": "kiosk.counter.06",
+"object": "stool",
+"purpose": "listen without purchase"
+},
+{
+"id": "kiosk.counter.07",
+"object": "shutter",
+"purpose": "indicates closed"
+}
+]
+},
+{
+"place": "corner",
+"room": "Sticker wall",
+"w": 5.0,
+"d": 4.0,
+"atmosphere": "Daylight; pavement contact audio",
+"occupants": "Amit crouches, Ofir watches",
+"props": [
+{
+"id": "corner.sticker-wall.01",
+"object": "wall",
+"purpose": "collision boundary"
+},
+{
+"id": "corner.sticker-wall.02",
+"object": "chalk line",
+"purpose": "start position"
+},
+{
+"id": "corner.sticker-wall.03",
+"object": "stickers",
+"purpose": "physical flick"
+},
+{
+"id": "corner.sticker-wall.04",
+"object": "album",
+"purpose": "inspect missing square"
+},
+{
+"id": "corner.sticker-wall.05",
+"object": "crate",
+"purpose": "safe surface for album"
+},
+{
+"id": "corner.sticker-wall.06",
+"object": "bicycle",
+"purpose": "decorative navigation obstacle"
+}
+]
+},
+{
+"place": "school",
+"room": "Classroom",
+"w": 7.0,
+"d": 5.0,
+"atmosphere": "Bell, daylight",
+"occupants": "Teacher and classmates",
+"props": [
+{
+"id": "school.classroom.01",
+"object": "desk",
+"purpose": "place notebook"
+},
+{
+"id": "school.classroom.02",
+"object": "board",
+"purpose": "answer actual lesson when relevant"
+},
+{
+"id": "school.classroom.03",
+"object": "clock",
+"purpose": "time to break"
+},
+{
+"id": "school.classroom.04",
+"object": "bag hook",
+"purpose": "collect own bag"
+},
+{
+"id": "school.classroom.05",
+"object": "window",
+"purpose": "glimpse pitch"
+},
+{
+"id": "school.classroom.06",
+"object": "door",
+"purpose": "break or leave with permission"
+}
+]
+},
+{
+"place": "school",
+"room": "Yard",
+"w": 12.0,
+"d": 8.0,
+"atmosphere": "Children and ball impacts",
+"occupants": "Amit, classmates",
+"props": [
+{
+"id": "school.yard.01",
+"object": "goal marks",
+"purpose": "shooting target"
+},
+{
+"id": "school.yard.02",
+"object": "ball",
+"purpose": "pass"
+},
+{
+"id": "school.yard.03",
+"object": "bench",
+"purpose": "watch or rest"
+},
+{
+"id": "school.yard.04",
+"object": "water tap",
+"purpose": "recover"
+},
+{
+"id": "school.yard.05",
+"object": "gate",
+"purpose": "school schedule access"
+}
+]
+},
+{
+"place": "pitch",
+"room": "Court",
+"w": 18.0,
+"d": 12.0,
+"atmosphere": "Outdoor bounce, crowd of friends",
+"occupants": "Coach and players",
+"props": [
+{
+"id": "pitch.court.01",
+"object": "ball",
+"purpose": "dribble/pass/shoot"
+},
+{
+"id": "pitch.court.02",
+"object": "goals",
+"purpose": "score"
+},
+{
+"id": "pitch.court.03",
+"object": "cones",
+"purpose": "timed drill"
+},
+{
+"id": "pitch.court.04",
+"object": "bib rack",
+"purpose": "choose available team"
+},
+{
+"id": "pitch.court.05",
+"object": "bench",
+"purpose": "substitute"
+},
+{
+"id": "pitch.court.06",
+"object": "water bottle",
+"purpose": "rest"
+}
+]
+},
+{
+"place": "bus",
+"room": "Stop",
+"w": 5.0,
+"d": 3.0,
+"atmosphere": "Traffic and arrivals",
+"occupants": "Driver, fans",
+"props": [
+{
+"id": "bus.stop.01",
+"object": "timetable",
+"purpose": "see known departure"
+},
+{
+"id": "bus.stop.02",
+"object": "bench",
+"purpose": "wait or sit beside Dad"
+},
+{
+"id": "bus.stop.03",
+"object": "ticket",
+"purpose": "check fare"
+},
+{
+"id": "bus.stop.04",
+"object": "sign",
+"purpose": "choose route"
+},
+{
+"id": "bus.stop.05",
+"object": "bus door",
+"purpose": "board valid journey"
+}
+]
+},
+{
+"place": "cafe",
+"room": "Common room",
+"w": 7.0,
+"d": 5.0,
+"atmosphere": "Low conversations, era radio/TV",
+"occupants": "Regulars and editor",
+"props": [
+{
+"id": "cafe.common-room.01",
+"object": "table",
+"purpose": "place tickets"
+},
+{
+"id": "cafe.common-room.02",
+"object": "radio",
+"purpose": "listen"
+},
+{
+"id": "cafe.common-room.03",
+"object": "TV",
+"purpose": "replay only after event"
+},
+{
+"id": "cafe.common-room.04",
+"object": "newspaper",
+"purpose": "inspect report"
+},
+{
+"id": "cafe.common-room.05",
+"object": "chair",
+"purpose": "join discussion"
+},
+{
+"id": "cafe.common-room.06",
+"object": "counter",
+"purpose": "optional drink with fictional money"
+}
+]
+},
+{
+"place": "workshop",
+"room": "Craft room",
+"w": 8.0,
+"d": 6.0,
+"atmosphere": "Fabric rustle, work light",
+"occupants": "Crew and mentor",
+"props": [
+{
+"id": "workshop.craft-room.01",
+"object": "cloth",
+"purpose": "stretch flat"
+},
+{
+"id": "workshop.craft-room.02",
+"object": "pattern",
+"purpose": "align approved graphic"
+},
+{
+"id": "workshop.craft-room.03",
+"object": "paint tray",
+"purpose": "apply fictional legal display design"
+},
+{
+"id": "workshop.craft-room.04",
+"object": "clips",
+"purpose": "secure fabric"
+},
+{
+"id": "workshop.craft-room.05",
+"object": "rack",
+"purpose": "dry finished item"
+},
+{
+"id": "workshop.craft-room.06",
+"object": "table",
+"purpose": "fold with partner"
+},
+{
+"id": "workshop.craft-room.07",
+"object": "bin",
+"purpose": "dispose scraps"
+}
+]
+},
+{
+"place": "hall",
+"room": "Community hall",
+"w": 12.0,
+"d": 8.0,
+"atmosphere": "Footsteps and ball echo",
+"occupants": "Efi, volunteers",
+"props": [
+{
+"id": "hall.community-hall.01",
+"object": "key",
+"purpose": "unlock when entrusted"
+},
+{
+"id": "hall.community-hall.02",
+"object": "clipboard",
+"purpose": "register consent"
+},
+{
+"id": "hall.community-hall.03",
+"object": "ledger",
+"purpose": "allocate fictional funds"
+},
+{
+"id": "hall.community-hall.04",
+"object": "ball",
+"purpose": "practice"
+},
+{
+"id": "hall.community-hall.05",
+"object": "shirts",
+"purpose": "distribute numbered inventory"
+},
+{
+"id": "hall.community-hall.06",
+"object": "bench",
+"purpose": "rest"
+},
+{
+"id": "hall.community-hall.07",
+"object": "noticeboard",
+"purpose": "known meeting"
+}
+]
+},
+{
+"place": "training",
+"room": "Dressing room",
+"w": 7.0,
+"d": 5.0,
+"atmosphere": "Coach voice, locker doors",
+"occupants": "Kit steward, players",
+"props": [
+{
+"id": "training.dressing-room.01",
+"object": "locker",
+"purpose": "store own kit"
+},
+{
+"id": "training.dressing-room.02",
+"object": "shirt rack",
+"purpose": "inspect assigned size"
+},
+{
+"id": "training.dressing-room.03",
+"object": "bench",
+"purpose": "prepare"
+},
+{
+"id": "training.dressing-room.04",
+"object": "tactics board",
+"purpose": "inspect drill"
+},
+{
+"id": "training.dressing-room.05",
+"object": "kit basket",
+"purpose": "return borrowed shirt"
+},
+{
+"id": "training.dressing-room.06",
+"object": "door",
+"purpose": "enter pitch when permitted"
+}
+]
+},
+{
+"place": "training",
+"room": "Training pitch",
+"w": 24.0,
+"d": 16.0,
+"atmosphere": "Whistle and ball",
+"occupants": "Coach, players",
+"props": [
+{
+"id": "training.training-pitch.01",
+"object": "cones",
+"purpose": "route drill"
+},
+{
+"id": "training.training-pitch.02",
+"object": "ball",
+"purpose": "first touch"
+},
+{
+"id": "training.training-pitch.03",
+"object": "small goals",
+"purpose": "pass accuracy"
+},
+{
+"id": "training.training-pitch.04",
+"object": "bib",
+"purpose": "team identity"
+},
+{
+"id": "training.training-pitch.05",
+"object": "bench",
+"purpose": "feedback"
+}
+]
+},
+{
+"place": "ticket",
+"room": "Ticket window",
+"w": 4.0,
+"d": 3.0,
+"atmosphere": "Queue chatter",
+"occupants": "Clerk",
+"props": [
+{
+"id": "ticket.ticket-window.01",
+"object": "window",
+"purpose": "present ticket request"
+},
+{
+"id": "ticket.ticket-window.02",
+"object": "price board",
+"purpose": "known fictional cost"
+},
+{
+"id": "ticket.ticket-window.03",
+"object": "tray",
+"purpose": "pay fictional money"
+},
+{
+"id": "ticket.ticket-window.04",
+"object": "ticket",
+"purpose": "inspect seat"
+},
+{
+"id": "ticket.ticket-window.05",
+"object": "queue rail",
+"purpose": "wait or leave"
+}
+]
+},
+{
+"place": "ground",
+"room": "Entrance",
+"w": 10.0,
+"d": 5.0,
+"atmosphere": "Crowd muffled then loud",
+"occupants": "Steward, Dad",
+"props": [
+{
+"id": "ground.entrance.01",
+"object": "ticket",
+"purpose": "validate"
+},
+{
+"id": "ground.entrance.02",
+"object": "turnstile",
+"purpose": "enter"
+},
+{
+"id": "ground.entrance.03",
+"object": "sign",
+"purpose": "locate correct section"
+},
+{
+"id": "ground.entrance.04",
+"object": "barrier",
+"purpose": "route safely"
+},
+{
+"id": "ground.entrance.05",
+"object": "meeting post",
+"purpose": "regroup"
+}
+]
+},
+{
+"place": "concourse",
+"room": "Tunnel and concourse",
+"w": 12.0,
+"d": 7.0,
+"atmosphere": "Reverb, pitch light",
+"occupants": "Vendors, stewards",
+"props": [
+{
+"id": "concourse.tunnel-and-concourse.01",
+"object": "sign",
+"purpose": "find terrace"
+},
+{
+"id": "concourse.tunnel-and-concourse.02",
+"object": "counter",
+"purpose": "optional snack"
+},
+{
+"id": "concourse.tunnel-and-concourse.03",
+"object": "bench",
+"purpose": "wait for companion"
+},
+{
+"id": "concourse.tunnel-and-concourse.04",
+"object": "tunnel",
+"purpose": "reveal pitch"
+},
+{
+"id": "concourse.tunnel-and-concourse.05",
+"object": "exit map",
+"purpose": "accessible route"
+},
+{
+"id": "concourse.tunnel-and-concourse.06",
+"object": "clock",
+"purpose": "live known time"
+}
+]
+},
+{
+"place": "terrace",
+"room": "Stand",
+"w": 24.0,
+"d": 14.0,
+"atmosphere": "Crowd directional audio",
+"occupants": "Dad, Ofir, drummer",
+"props": [
+{
+"id": "terrace.stand.01",
+"object": "step",
+"purpose": "choose safe standing position"
+},
+{
+"id": "terrace.stand.02",
+"object": "rail",
+"purpose": "hold scarf"
+},
+{
+"id": "terrace.stand.03",
+"object": "flag",
+"purpose": "raise or lower"
+},
+{
+"id": "terrace.stand.04",
+"object": "drum",
+"purpose": "rhythm cue"
+},
+{
+"id": "terrace.stand.05",
+"object": "seat",
+"purpose": "rest with Dad"
+},
+{
+"id": "terrace.stand.06",
+"object": "pitch view",
+"purpose": "track real fixture"
+},
+{
+"id": "terrace.stand.07",
+"object": "camera",
+"purpose": "capture permitted memory"
+}
+]
+},
+{
+"place": "office",
+"room": "Meeting room",
+"w": 6.0,
+"d": 5.0,
+"atmosphere": "Quiet, paper movement",
+"occupants": "Board, applicant",
+"props": [
+{
+"id": "office.meeting-room.01",
+"object": "ledger",
+"purpose": "verify balance"
+},
+{
+"id": "office.meeting-room.02",
+"object": "contract",
+"purpose": "inspect terms"
+},
+{
+"id": "office.meeting-room.03",
+"object": "chairs",
+"purpose": "place consent holders"
+},
+{
+"id": "office.meeting-room.04",
+"object": "whiteboard",
+"purpose": "allocate tasks"
+},
+{
+"id": "office.meeting-room.05",
+"object": "phone",
+"purpose": "receive confirmed call"
+},
+{
+"id": "office.meeting-room.06",
+"object": "folder",
+"purpose": "archive evidence"
+}
+]
+},
+{
+"place": "media",
+"room": "Press desk",
+"w": 5.0,
+"d": 4.0,
+"atmosphere": "Typewriter/keyboard era-specific",
+"occupants": "Editor",
+"props": [
+{
+"id": "media.press-desk.01",
+"object": "notes",
+"purpose": "arrange evidence"
+},
+{
+"id": "media.press-desk.02",
+"object": "radio",
+"purpose": "capture known quote"
+},
+{
+"id": "media.press-desk.03",
+"object": "photo",
+"purpose": "attach approved archive"
+},
+{
+"id": "media.press-desk.04",
+"object": "clock",
+"purpose": "deadline"
+},
+{
+"id": "media.press-desk.05",
+"object": "draft",
+"purpose": "edit and publish fictional report"
+},
+{
+"id": "media.press-desk.06",
+"object": "correction card",
+"purpose": "amend error"
+}
+]
+},
+{
+"place": "park",
+"room": "Square",
+"w": 12.0,
+"d": 10.0,
+"atmosphere": "Wind, footsteps",
+"occupants": "Neighbour, family",
+"props": [
+{
+"id": "park.square.01",
+"object": "bench",
+"purpose": "sit together"
+},
+{
+"id": "park.square.02",
+"object": "tree",
+"purpose": "shade and landmark"
+},
+{
+"id": "park.square.03",
+"object": "path",
+"purpose": "choose pace"
+},
+{
+"id": "park.square.04",
+"object": "ball",
+"purpose": "optional child play"
+},
+{
+"id": "park.square.05",
+"object": "fountain",
+"purpose": "ambient only"
+}
+]
+},
+{
+"place": "station",
+"room": "Waiting hall",
+"w": 10.0,
+"d": 6.0,
+"atmosphere": "Departure calls",
+"occupants": "Organiser, fans",
+"props": [
+{
+"id": "station.waiting-hall.01",
+"object": "manifest",
+"purpose": "check own group"
+},
+{
+"id": "station.waiting-hall.02",
+"object": "ticket",
+"purpose": "validate"
+},
+{
+"id": "station.waiting-hall.03",
+"object": "bag",
+"purpose": "pack owned gear"
+},
+{
+"id": "station.waiting-hall.04",
+"object": "seat",
+"purpose": "choose companion"
+},
+{
+"id": "station.waiting-hall.05",
+"object": "board",
+"purpose": "known departure"
+},
+{
+"id": "station.waiting-hall.06",
+"object": "door",
+"purpose": "board confirmed transport"
+}
+]
+},
+{
+"place": "adult_home",
+"room": "Family room",
+"w": 6.0,
+"d": 5.0,
+"atmosphere": "Era-dependent warm lighting",
+"occupants": "Chosen household or alone",
+"props": [
+{
+"id": "adult_home.family-room.01",
+"object": "album",
+"purpose": "share memory"
+},
+{
+"id": "adult_home.family-room.02",
+"object": "sofa",
+"purpose": "sit with actual person"
+},
+{
+"id": "adult_home.family-room.03",
+"object": "phone",
+"purpose": "arrange visit"
+},
+{
+"id": "adult_home.family-room.04",
+"object": "calendar",
+"purpose": "balance commitments"
+},
+{
+"id": "adult_home.family-room.05",
+"object": "table",
+"purpose": "household budget"
+},
+{
+"id": "adult_home.family-room.06",
+"object": "photo frame",
+"purpose": "inspect real memory"
+},
+{
+"id": "adult_home.family-room.07",
+"object": "door",
+"purpose": "leave"
+}
+]
+},
+{
+"place": "business",
+"room": "Shop floor",
+"w": 8.0,
+"d": 6.0,
+"atmosphere": "Customer chatter",
+"occupants": "Customers, partner",
+"props": [
+{
+"id": "business.shop-floor.01",
+"object": "stock rack",
+"purpose": "fulfill order"
+},
+{
+"id": "business.shop-floor.02",
+"object": "counter",
+"purpose": "choose price within fictional economy"
+},
+{
+"id": "business.shop-floor.03",
+"object": "ledger",
+"purpose": "reconcile"
+},
+{
+"id": "business.shop-floor.04",
+"object": "box",
+"purpose": "pack stock"
+},
+{
+"id": "business.shop-floor.05",
+"object": "door",
+"purpose": "open/close shift"
+},
+{
+"id": "business.shop-floor.06",
+"object": "notice",
+"purpose": "communicate schedule"
+}
+]
+},
+{
+"place": "club_store",
+"room": "Entrance and window",
+"w": 5.0,
+"d": 4.0,
+"atmosphere": "Daylight through glass",
+"occupants": "Clerk, browsers",
+"props": [
+{
+"id": "club_store.entrance-and-window.01",
+"object": "window",
+"purpose": "inspect current collection"
+},
+{
+"id": "club_store.entrance-and-window.02",
+"object": "door",
+"purpose": "enter or leave"
+},
+{
+"id": "club_store.entrance-and-window.03",
+"object": "display stand",
+"purpose": "preview one product"
+},
+{
+"id": "club_store.entrance-and-window.04",
+"object": "sign",
+"purpose": "distinguish virtual and real"
+},
+{
+"id": "club_store.entrance-and-window.05",
+"object": "bench",
+"purpose": "wait"
+}
+]
+},
+{
+"place": "club_store",
+"room": "Shirt and accessory floor",
+"w": 9.0,
+"d": 7.0,
+"atmosphere": "Track light, neutral cloth",
+"occupants": "Customers, clerk",
+"props": [
+{
+"id": "club_store.shirt-and-accessory-floor.01",
+"object": "shirt rack",
+"purpose": "select SKU"
+},
+{
+"id": "club_store.shirt-and-accessory-floor.02",
+"object": "hanger",
+"purpose": "lift and rotate"
+},
+{
+"id": "club_store.shirt-and-accessory-floor.03",
+"object": "table",
+"purpose": "unfold fabric"
+},
+{
+"id": "club_store.shirt-and-accessory-floor.04",
+"object": "scarf rail",
+"purpose": "inspect"
+},
+{
+"id": "club_store.shirt-and-accessory-floor.05",
+"object": "cap shelf",
+"purpose": "preview"
+},
+{
+"id": "club_store.shirt-and-accessory-floor.06",
+"object": "mirror",
+"purpose": "compare outfit"
+},
+{
+"id": "club_store.shirt-and-accessory-floor.07",
+"object": "price tag",
+"purpose": "see separate currencies"
+},
+{
+"id": "club_store.shirt-and-accessory-floor.08",
+"object": "heritage case",
+"purpose": "open archive preview"
+}
+]
+},
+{
+"place": "club_store",
+"room": "Fitting room",
+"w": 3.0,
+"d": 3.0,
+"atmosphere": "Soft even light",
+"occupants": "Player only unless invited",
+"props": [
+{
+"id": "club_store.fitting-room.01",
+"object": "mirror",
+"purpose": "compare preview"
+},
+{
+"id": "club_store.fitting-room.02",
+"object": "hook",
+"purpose": "hang preview item"
+},
+{
+"id": "club_store.fitting-room.03",
+"object": "bench",
+"purpose": "place bag"
+},
+{
+"id": "club_store.fitting-room.04",
+"object": "curtain",
+"purpose": "privacy state"
+},
+{
+"id": "club_store.fitting-room.05",
+"object": "return rack",
+"purpose": "cancel preview"
+}
+]
+},
+{
+"place": "club_store",
+"room": "Checkout counter",
+"w": 5.0,
+"d": 3.0,
+"atmosphere": "Quiet transaction feedback",
+"occupants": "Clerk",
+"props": [
+{
+"id": "club_store.checkout-counter.01",
+"object": "register",
+"purpose": "virtual purchase"
+},
+{
+"id": "club_store.checkout-counter.02",
+"object": "bag",
+"purpose": "inspect cart"
+},
+{
+"id": "club_store.checkout-counter.03",
+"object": "terminal",
+"purpose": "contemporary real-checkout entry only"
+},
+{
+"id": "club_store.checkout-counter.04",
+"object": "receipt",
+"purpose": "show confirmed outcome"
+},
+{
+"id": "club_store.checkout-counter.05",
+"object": "return tray",
+"purpose": "cancel unpurchased item"
+}
+]
+},
+{
+"place": "club_store",
+"room": "Heritage corner",
+"w": 5.0,
+"d": 4.0,
+"atmosphere": "Soft exhibit light",
+"occupants": "Older fan",
+"props": [
+{
+"id": "club_store.heritage-corner.01",
+"object": "frame",
+"purpose": "inspect sourced photo"
+},
+{
+"id": "club_store.heritage-corner.02",
+"object": "ticket case",
+"purpose": "read known event"
+},
+{
+"id": "club_store.heritage-corner.03",
+"object": "stadium model",
+"purpose": "rotate"
+},
+{
+"id": "club_store.heritage-corner.04",
+"object": "album",
+"purpose": "view earned memory"
+},
+{
+"id": "club_store.heritage-corner.05",
+"object": "archive label",
+"purpose": "open popup with source"
+}
+]
+},
+{
+"place": "fanlife_store",
+"room": "Entrance and window",
+"w": 5.0,
+"d": 4.0,
+"atmosphere": "Daylight through glass",
+"occupants": "Clerk, browsers",
+"props": [
+{
+"id": "fanlife_store.entrance-and-window.01",
+"object": "window",
+"purpose": "inspect current collection"
+},
+{
+"id": "fanlife_store.entrance-and-window.02",
+"object": "door",
+"purpose": "enter or leave"
+},
+{
+"id": "fanlife_store.entrance-and-window.03",
+"object": "display stand",
+"purpose": "preview one product"
+},
+{
+"id": "fanlife_store.entrance-and-window.04",
+"object": "sign",
+"purpose": "distinguish virtual and real"
+},
+{
+"id": "fanlife_store.entrance-and-window.05",
+"object": "bench",
+"purpose": "wait"
+}
+]
+},
+{
+"place": "fanlife_store",
+"room": "Shirt and accessory floor",
+"w": 9.0,
+"d": 7.0,
+"atmosphere": "Track light, neutral cloth",
+"occupants": "Customers, clerk",
+"props": [
+{
+"id": "fanlife_store.shirt-and-accessory-floor.01",
+"object": "shirt rack",
+"purpose": "select SKU"
+},
+{
+"id": "fanlife_store.shirt-and-accessory-floor.02",
+"object": "hanger",
+"purpose": "lift and rotate"
+},
+{
+"id": "fanlife_store.shirt-and-accessory-floor.03",
+"object": "table",
+"purpose": "unfold fabric"
+},
+{
+"id": "fanlife_store.shirt-and-accessory-floor.04",
+"object": "scarf rail",
+"purpose": "inspect"
+},
+{
+"id": "fanlife_store.shirt-and-accessory-floor.05",
+"object": "cap shelf",
+"purpose": "preview"
+},
+{
+"id": "fanlife_store.shirt-and-accessory-floor.06",
+"object": "mirror",
+"purpose": "compare outfit"
+},
+{
+"id": "fanlife_store.shirt-and-accessory-floor.07",
+"object": "price tag",
+"purpose": "see separate currencies"
+},
+{
+"id": "fanlife_store.shirt-and-accessory-floor.08",
+"object": "heritage case",
+"purpose": "open archive preview"
+}
+]
+},
+{
+"place": "fanlife_store",
+"room": "Fitting room",
+"w": 3.0,
+"d": 3.0,
+"atmosphere": "Soft even light",
+"occupants": "Player only unless invited",
+"props": [
+{
+"id": "fanlife_store.fitting-room.01",
+"object": "mirror",
+"purpose": "compare preview"
+},
+{
+"id": "fanlife_store.fitting-room.02",
+"object": "hook",
+"purpose": "hang preview item"
+},
+{
+"id": "fanlife_store.fitting-room.03",
+"object": "bench",
+"purpose": "place bag"
+},
+{
+"id": "fanlife_store.fitting-room.04",
+"object": "curtain",
+"purpose": "privacy state"
+},
+{
+"id": "fanlife_store.fitting-room.05",
+"object": "return rack",
+"purpose": "cancel preview"
+}
+]
+},
+{
+"place": "fanlife_store",
+"room": "Checkout counter",
+"w": 5.0,
+"d": 3.0,
+"atmosphere": "Quiet transaction feedback",
+"occupants": "Clerk",
+"props": [
+{
+"id": "fanlife_store.checkout-counter.01",
+"object": "register",
+"purpose": "virtual purchase"
+},
+{
+"id": "fanlife_store.checkout-counter.02",
+"object": "bag",
+"purpose": "inspect cart"
+},
+{
+"id": "fanlife_store.checkout-counter.03",
+"object": "terminal",
+"purpose": "contemporary real-checkout entry only"
+},
+{
+"id": "fanlife_store.checkout-counter.04",
+"object": "receipt",
+"purpose": "show confirmed outcome"
+},
+{
+"id": "fanlife_store.checkout-counter.05",
+"object": "return tray",
+"purpose": "cancel unpurchased item"
+}
+]
+},
+{
+"place": "fanlife_store",
+"room": "Heritage corner",
+"w": 5.0,
+"d": 4.0,
+"atmosphere": "Soft exhibit light",
+"occupants": "Older fan",
+"props": [
+{
+"id": "fanlife_store.heritage-corner.01",
+"object": "frame",
+"purpose": "inspect sourced photo"
+},
+{
+"id": "fanlife_store.heritage-corner.02",
+"object": "ticket case",
+"purpose": "read known event"
+},
+{
+"id": "fanlife_store.heritage-corner.03",
+"object": "stadium model",
+"purpose": "rotate"
+},
+{
+"id": "fanlife_store.heritage-corner.04",
+"object": "album",
+"purpose": "view earned memory"
+},
+{
+"id": "fanlife_store.heritage-corner.05",
+"object": "archive label",
+"purpose": "open popup with source"
+}
+]
+}
+]
+}

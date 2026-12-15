@@ -356,6 +356,12 @@ export function walkToTalk(run: HoodRun, who: PersonId): Input {
   return botInput({...run.level, steps: [st]}, {...run.sim, step: 0})
 }
 
+/** a walk he asked for (Enter stand): the bot's own steering toward a point, round what is in the way */
+export function walkTo(run: HoodRun, to: {x: number; z: number}): Input {
+  const st = {kind: 'reach' as const, x: to.x, z: to.z, r: 1.2, key: '', say: null, npc: null, cost: 0, hold: 0, group: 0, joins: false, leaves: false, reveals: false}
+  return botInput({...run.level, steps: [st]}, {...run.sim, step: 0})
+}
+
 /** the story has nothing more written for him (free roam and the week's work go on) */
 export const storyOver = (play: StoryPlay): boolean => isFinished(play.state)
 
