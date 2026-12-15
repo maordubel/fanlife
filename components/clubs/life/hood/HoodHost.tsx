@@ -219,7 +219,9 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   // the kitchen table of a big night (TableCard): open from Dad's line at home, or from the HUD while the night is ahead
   const [tableOn, setTableOn] = useState(false)
   const [settings, setSettings] = useState<HoodSettings>(DEFAULT_SETTINGS)
-  const voicePlayer = useVoice(settings.sound && settings.voices !== false), voiceSay = useRef(voicePlayer.say), voiceStop = useRef(voicePlayer.stop)
+  // the narrator is heard to the end: a film holds its last frame while his line is still being spoken (up to 6 s)
+  const speaking = useRef(false), onSpeaking = useCallback((v: boolean) => { speaking.current = v }, [])
+  const voicePlayer = useVoice(settings.sound && settings.voices !== false, onSpeaking), voiceSay = useRef(voicePlayer.say), voiceStop = useRef(voicePlayer.stop)
   voiceSay.current = voicePlayer.say; voiceStop.current = voicePlayer.stop
   /** leaving for the real shop: the checkpoint first (realShop.ts) */
   const [leave, setLeave] = useState<Leave | null>(null)
@@ -1716,7 +1718,9 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
         const fr = fm.reveal ? revealFrame(fm.reveal.id, fm.reveal.shots, fm.t, fm.world, fm.shot) : filmFrame(fm.id, fm.t, fm.world, fm.shot)
         fm.frame = fr
         if (fr.shot !== fm.shot) { if (fr.mark === 'turn') { turnRef.current?.(); turnRef.current = null } fm.shot = fr.shot; setGlass({shot: fr.shot, caption: fr.caption, insert: fr.insert, inPicture: !!fr.prop && !!shirtRef.current && fr.insert !== 'shirt', prompt: lookPrompt(fm.id, fr.shot)}) }
-        if (fm.t >= (fm.reveal ? revealLength(fm.reveal.shots) : filmLength(fm.id))) { endFilmRef.current(); return }
+        { const len = fm.reveal ? revealLength(fm.reveal.shots) : filmLength(fm.id)
+          if (fm.t >= len && speaking.current && fm.t < len + 6) fm.t = Math.min(fm.t, len + 6)
+          else if (fm.t >= len) { endFilmRef.current(); return } }
       }
       // What is not seen is not drawn. Behind a full panel (pause, map, bag, a story card) the street is a still: it is
       // drawn once and kept, so a menu never runs the phone hot. The title's slow crane is drawn every other frame.
