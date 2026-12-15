@@ -185,6 +185,7 @@ const EN = {
   'hood.shop.kind.original': 'Original of its season', 'hood.shop.kind.reproduction': 'Reproduction', 'hood.shop.kind.virtual': 'Virtual item', 'hood.shop.owned': 'Already in your cupboard.',
   'hood.shop.fitting': 'Fitting room', 'hood.shop.compare': 'Compare', 'hood.shop.equip': 'Equip virtual', 'hood.shop.return': 'Return', 'hood.shop.mirror.now': 'You now', 'hood.shop.mirror.held': 'In your hands', 'hood.shop.mirror.none': 'No shirt yet', 'hood.shop.mirror.take': 'Take something off a hanger',
   'hood.shop.mirror.yours': 'It is yours: wear it out of the shop.', 'hood.shop.mirror.preview': 'A preview only. Nothing changes hands until you pay at the counter.', 'hood.shop.mirror.how': 'Hold a shirt up to the mirror to see it on you.',
+  'hood.set.perf': 'Performance meter', 'hood.perf.fps': 'frames a second', 'hood.perf.ms': ' ms', 'hood.perf.worst': 'worst second', 'hood.perf.long': 'long frames', 'hood.perf.calls': 'draws', 'hood.perf.copy': 'Copy numbers', 'hood.perf.copied': 'Copied',
   'hood.archive.title': 'From the archive', 'hood.archive.kicker': 'Archive preview', 'hood.archive.prev': '‹ Previous', 'hood.archive.next': 'Next ›', 'hood.archive.count': '{i} of {n}',
   'hood.archive.caption': 'Caption', 'hood.archive.era': 'Era', 'hood.archive.source': 'Source', 'hood.archive.rights': 'Rights',
   'hood.archive.how': 'Swipe for the next one. Pinch or double tap to look close. On a keyboard: arrows, + and −.',

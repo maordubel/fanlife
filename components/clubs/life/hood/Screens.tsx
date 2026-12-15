@@ -189,6 +189,7 @@ export function Settings({w, s, quality, onChange, onBack, hud}: {w: W; s: HoodS
           </>}
           {tab === 'awake' && <>
             <Switch w={w} label={w('hood.set.awake')} on={s.keepAwake} onChange={v => onChange({...s, keepAwake: v})} />
+            <Switch w={w} label={w('hood.set.perf')} on={!!s.perf} onChange={v => onChange({...s, perf: v})} />
             <p className={css.lgNote}>{w('hood.set.note.awake')}</p>
           </>}
         </div>

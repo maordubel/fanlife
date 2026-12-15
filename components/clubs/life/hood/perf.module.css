@@ -1,0 +1,5 @@
+/* the performance meter: a small ticket in the top corner, out of the way of the controls */
+.meter { position: fixed; inset-block-start: calc(56px + env(safe-area-inset-top)); inset-inline-end: calc(8px + env(safe-area-inset-right)); display: grid; gap: 2px; padding: 6px 8px; border-radius: 6px; font: 600 .68rem/1.25 ui-monospace, monospace; background: color-mix(in srgb, var(--life-scene-black) 72%, transparent); color: var(--life-scene-awning-cream); pointer-events: auto; max-inline-size: 46vw; }
+.meter b { font-size: 1.1rem; }
+.meter[data-ok='false'] b { color: var(--lg-deny, var(--life-scene-awning-cream)); }
+.meter button { min-block-size: 44px; margin-block-start: 4px; border: 1px solid currentColor; border-radius: 4px; background: transparent; color: inherit; font: inherit; }
