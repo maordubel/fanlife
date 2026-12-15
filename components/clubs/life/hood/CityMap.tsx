@@ -33,7 +33,9 @@ export function CityMap({w, club, year, canTravel, onDistrict, onTravel, onClose
   const [sel, setSel] = useState<string>('ground')
   if (!p) return null
   const o = p.home.at, pts = nodes.map(n => ({n, ...km(o, n.at)}))
-  const span = Math.max(1.2, ...pts.map(q => Math.max(Math.abs(q.x), Math.abs(q.y)))) * 1.18
+  // the frame takes in the shore too, so a city by the sea shows its sea
+  const g0 = km(o, groundAt(p, year).at), shores = p.water.flatMap(wa => wa.kind === 'sea' ? [{x: g0.x + Math.sin(wa.toward * Math.PI / 180) * (wa.shore + 0.5), y: g0.y + Math.cos(wa.toward * Math.PI / 180) * (wa.shore + 0.5)}] : [])
+  const span = Math.max(1.2, ...[...pts, ...shores].map(q => Math.max(Math.abs(q.x), Math.abs(q.y)))) * 1.18
   const V = 100, X = (x: number) => V / 2 + (x / span) * (V / 2), Y = (y: number) => V / 2 - (y / span) * (V / 2)
   const ring = (0.7 / span) * (V / 2), cur = nodes.find(n => n.id === sel) ?? nodes[0]!
   return (

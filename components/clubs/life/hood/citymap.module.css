@@ -1,6 +1,6 @@
 /* LIFE · U32 the city map: an inked civic plan on paper. Phone: the plan over the card and the actions. Desktop: plan and
    side panel. Tokens only, logical properties only. */
-.city { position: absolute; inset: 0; z-index: 62; display: grid; grid-template-rows: auto 1fr; background: var(--lg-navy); color: var(--lg-cream); pointer-events: auto;
+.city { position: absolute; inset: 0; z-index: 75; display: grid; grid-template-rows: auto 1fr; background: var(--lg-navy); color: var(--lg-cream); pointer-events: auto;
   padding: calc(10px + var(--lg-safe-t, 0px)) 12px calc(10px + var(--lg-safe-b, 0px)); }
 .head { display: grid; gap: 2px; padding-block-end: 8px; border-block-end: 1px dashed var(--lg-line); }
 .head h1 { margin: 0; font-family: var(--lg-head); font-weight: 400; font-size: 1.6rem; letter-spacing: .04em; text-transform: uppercase; }
