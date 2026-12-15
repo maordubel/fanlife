@@ -43,6 +43,18 @@ try {
     if (h.stand) out.push({id: 'ground-walkway', x: 0, z: (h.stand.walkway.z0 + h.stand.walkway.z1) / 2})
     return out
   })
+  // the doorway: from the pavement into the flat's hall, a shot every 0.3 s (the zoom-in)
+  { const d = await ev(() => { const h = window.__hood.level.hood.home; return h ? {x: h.wallX + 3, z: h.door.z, ix: h.wallX - 2} : null })
+    if (d) { await ev(q => { const r = window.__hood; r.sim.x = q.x; r.sim.z = q.z }, d); await sleep(3000); await settle()
+      const go = await ev(q => { const n = window.__hoodShell.nav?.(); return n ? n.yaw : null }, d)
+      // walk toward the door (−x) with the key that points there in the lens's frame
+      const yaw = go ?? Math.PI, fx = Math.sin(yaw), fz = Math.cos(yaw), f = -1 * fx, rr = -1 * -fz
+      const key = Math.abs(f) >= Math.abs(rr) ? (f > 0 ? 'KeyW' : 'KeyS') : (rr > 0 ? 'KeyD' : 'KeyA')
+      await page.keyboard.down(key)
+      for (let k = 0; k < 12; k++) { await sleep(300); await page.screenshot({path: path.join(out, `${size}-doorway-${String(k).padStart(2, '0')}.jpg`), type: 'jpeg', quality: 70, timeout: 90000}).catch(() => {}) }
+      await page.keyboard.up(key)
+      rep.doorway = await ev(() => ({x: window.__hood.sim.x, lens: window.__hoodGl?.().lens}))
+    } }
   for (const sp of spaces || []) {
     const row = {id: sp.id, shots: []}
     await ev(p => { const r = window.__hood; r.sim.x = p.x; r.sim.z = p.z }, sp); await sleep(2500); await settle()
