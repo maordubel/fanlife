@@ -59,3 +59,11 @@ describe('eBay follows the product',()=>{
   expect(staleListing({},{images:['a']})).toBe(true)
  })
 })
+describe('eBay account-deletion endpoint',()=>{
+ it('answers the challenge as eBay computes it',async()=>{
+  const {challengeAnswer,EBAY_DELETION_TOKEN,EBAY_DELETION_ENDPOINT}=await import('@/lib/shop/ebay/deletion')
+  const {createHash}=await import('node:crypto')
+  expect(challengeAnswer('abc')).toBe(createHash('sha256').update('abc'+EBAY_DELETION_TOKEN+EBAY_DELETION_ENDPOINT).digest('hex'))
+  expect(EBAY_DELETION_TOKEN.length).toBeGreaterThanOrEqual(32)
+ })
+})
