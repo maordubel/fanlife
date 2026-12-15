@@ -77,6 +77,7 @@ try {
   const aer = await page.$('[data-life="act-ctl-aerial"]'); if (aer) { const b = await aer.boundingBox(); await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2); await page.mouse.down(); for (let k = 0; k < 8; k++) { await sh(() => document.querySelector('[data-life="act-ctl-up"]')?.click()); await sleep(300) } await shot('5-radio-controls'); await page.mouse.up() }
   await closeAct()
   // U35 Last Square
+  note('act-open-before-tile', await page.evaluate(() => !!document.querySelector('[data-life="hood-act"]')))
   await sh(() => window.__hoodShell.act('tile-flick')); await sleep(2500); await sh(() => document.querySelector('[data-life="act-play"]')?.click()); await sleep(3500)
   note('tile-controls', await page.evaluate(() => [...document.querySelectorAll('[data-life^="act-ctl-"]')].map(b => b.textContent)))
   const pw = await page.$('[data-life="act-ctl-power"]'); if (pw) { await sh(() => document.querySelector('[data-life="act-ctl-aim"]')?.click()); const b = await pw.boundingBox(); await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2); await page.mouse.down(); await sleep(500); await shot('6-tile-power'); await page.mouse.up() }
@@ -100,7 +101,8 @@ try {
   await sh(() => document.querySelector('[data-life="hood-city-close"]')?.click()); await sleep(1500); await clear()
   // U16 local pitch: into the centre circle, the press starts the game
   await sh(() => { const r = window.__hood, c = r.level.hood.court; if (c) { r.sim.x = c.centre.x; r.sim.z = c.centre.z } }); await sleep(2500)
-  await page.keyboard.press('e'); await sleep(2500)
+  for (let k = 0; k < 3 && !(await page.$('[data-life="hood-pitch"]')); k++) { await page.keyboard.press('e'); await sleep(800); await sh(() => [...document.querySelectorAll('button')].find(b => /talk|play to two/i.test((b.textContent || '') + (b.getAttribute('aria-label') || '')) && b.offsetParent)?.click()); await sleep(2000) }
+  if (await page.$('[data-life="hood-pitch-pass"]')) { await sh(() => document.querySelector('[data-life="hood-pitch-pass"]')?.click()); await sleep(600) }
   note('pitch', await page.evaluate(() => document.querySelector('[data-life="hood-pitch"]')?.textContent || null))
   await shot('10-pitch')
   note('overflow', await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1))
