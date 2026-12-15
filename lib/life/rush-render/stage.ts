@@ -814,7 +814,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   /** the flat's lamps (by the hour: a lamp at night, low by day) and its window light (by day) */
   let homeLamps: {l: THREE.PointLight; base: number}[] = [], homeWindow: THREE.SpotLight | null = null
   let homeCut: ((on: boolean) => void) | null = null, schoolCut: ((how: SchoolCut) => void) | null = null, cutNow = ''
-  const cutAway = (how: 'off' | 'home' | SchoolCut) => { if (how === cutNow) return; cutNow = how; homeCut?.(how === 'home'); schoolCut?.(how === 'home' || how === 'off' ? 'off' : how) }
+  const cutAway = (how: 'off' | 'home' | SchoolCut) => { homeCut?.(how === 'home'); if (how === cutNow) return; cutNow = how; schoolCut?.(how === 'home' || how === 'off' ? 'off' : how) }
   let roomDressing: ReturnType<typeof dressRoom> | null = null
   if (level.hood?.home) { try { const hd = dressHome({look: placesLook(spec.skin, level.hood.year), scene, plan: level.hood.home, skin, lite, keep, std, floor: (k, m) => ground(k, m), banned: h => bannedColour(h, skin)}); doorScarf = hd.doorScarf; homeCut = hd.cut; homeShow = hd.show; homeLamps = hd.lights.map(l => ({l, base: l.intensity}))
     // the window light (ONE look): the hour's daylight through the back wall's windows, gone after dark
@@ -828,7 +828,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   // ONE interior light for every shop and place of the neighbourhood, moved into the one he is in (dark when he is out):
   // a light per building would cost every material in the street a dozen more lights
   const roomLight = new THREE.PointLight('#fff1dc', 0, 14, 1.4); roomLight.position.set(0, -50, 0); scene.add(roomLight)
-  const lightRoom = (x: number, z: number, y: number) => { roomLight.position.set(x, y, z); roomLight.intensity = lite ? 20 : 30 }
+  const lightRoom = (x: number, z: number, y: number) => { roomLight.position.set(x, y, z); roomLight.intensity += ((lite ? 20 : 30) - roomLight.intensity) * 0.12 } // (eased in over a few frames: a door is not a light switch)
   if (level.hood?.shops) for (const id of ['club', 'fanlife'] as const) { try { shopDress[id] = dressShop({scene, plan: level.hood.shops[id], skin, lite, night, keep, std, floor: (k, m) => ground(k, m), banned: h => bannedColour(h, skin), sign: id === 'fanlife' ? 'FAN LIFE STORE' : skin.name, rnd: seeded(spec.seed ^ (id === 'club' ? 7120931 : 3318871))}) } catch { /* a shop that cannot be built leaves its lot to the street */ } }
   // the rest of the neighbourhood (look/venue.ts): every place of the bible's atlas, walked into
   const venueDress: Partial<Record<VenueId, VenueDress>> = {}
@@ -1705,7 +1705,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
       cutAway(hmIn ? 'home' : schIn ? (schIn === 'class' ? 'class' : 'corridor') : 'off')
       for (const k of ['club', 'fanlife'] as const) shopDress[k]?.cut(k === shopIn)
       for (const [k, dv] of Object.entries(venueDress)) dv?.cut(!!venIn && k === venIn.id)
-      if (shopIn) { const pl = level.hood!.shops![shopIn]; lightRoom(sim.x, sim.z, pl.y + pl.ceiling - 0.4) } else if (venIn) lightRoom(sim.x, sim.z, venIn.y + venIn.ceiling - 0.4); else roomLight.intensity = 0
+      if (shopIn) { const pl = level.hood!.shops![shopIn]; lightRoom(sim.x, sim.z, pl.y + pl.ceiling - 0.4) } else if (venIn) lightRoom(sim.x, sim.z, venIn.y + venIn.ceiling - 0.4); else roomLight.intensity *= 0.85
       const floorY = hero.position.y
       clipTop.constant = hmIn ? hmIn.y + hmIn.ceiling + 0.02 : 1e6
       // behind the way the LENS looks, over his right shoulder: the lens follows his walk lazily and comes round in one
@@ -1789,7 +1789,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     // ONE camera (owner, 6.12.2026: "one consistent camera in every space, no jumpy changes"): a change of lens family
     // (the street's chase, the one lens indoors, a mission's corner) is an eased move from where the lens was, lifted a
     // little over the wall it crosses, never a cut. Films, talks and the first-person eyes keep their own frames.
-    { const fam = view.film || view.ending ? 'film' : view.cam !== 'chase' ? 'eyes' : homeRoom === 'in' ? 'in' : homeRoom !== null ? 'corner' : 'street'
+    { const fam = view.film || view.ending ? 'film' : view.cam !== 'chase' ? 'eyes' : 'street' // (one rig: a door is no change of lens)
       if (fam !== lensFam) { const ease = lensFam !== '' && fam !== 'film' && lensFam !== 'film' && fam !== 'eyes' && lensFam !== 'eyes'
         blendT = ease ? 0 : 1e9; if (ease) { blendPos.copy(prevPos); blendQ.copy(prevQ); blendFov = prevFov } blendDoor = (fam === 'in' && lensFam === 'street') || (fam === 'street' && lensFam === 'in'); lensFam = fam }
       // (the street and the flat hand over in a longer glide with no hop: the hop lifted it into the facade over the door;
