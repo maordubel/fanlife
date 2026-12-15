@@ -54,12 +54,15 @@ function playTalk(s: TalkScript, pick: (n: number, keys: string[]) => number): s
 type Life = {play: StoryPlay; beats: Beat[]; missions: string[]; frames: number}
 
 /** the whole childhood, played through the hood with seeded random choices */
-function liveInTheHood(clubId: string, sl: StoryLevel, run: HoodRun, seed: number, nights: Record<string, ArchiveRef>, cap = 2_000_000): Life {
+async function liveInTheHood(clubId: string, sl: StoryLevel, run: HoodRun, seed: number, nights: Record<string, ArchiveRef>, cap = 2_000_000): Promise<Life> {
   const r = rng(seed)
   let play = newPlay(), frames = 0, target: PersonId | null = null, saidAt = -9, unstick = 0, last = {x: 0, z: 0}
   const beats: Beat[] = [openingBeat(play.state)], missions: string[] = []
   syncOffers(run, sl, play)
+  let yieldAt = 0
   while (!storyOver(play)) {
+    // (hand the event loop back now and then: a whole life is minutes of play, and vitest's worker must still be able to report)
+    if (++yieldAt % 3000 === 0) await new Promise<void>(res => setImmediate(res))
     if (++frames > cap) throw new Error(`seed ${seed}: stuck at ${play.plan ?? 'no plan'} (chapter ${play.state.done.length}, step ${run.sim.step}, target ${target}, at ${run.sim.x.toFixed(1)},${run.sim.z.toFixed(1)}, near ${personNear(run)?.id}, offers ${nextMissions(play.state).map(o => o.mission.id + ':' + o.mission.giver)})`)
     const offers = nextMissions(play.state)
     expect(offers.length).toBeGreaterThan(0)
@@ -109,7 +112,7 @@ describe('the hood plays the story', {timeout: 600_000}, () => {
     const {hood, nights} = await clubOf(id)
     {
       const sl = storyLevel(hoodLevel(hood, seed)), run = startHood(sl.level)
-      const t0 = Date.now(), life = liveInTheHood(id, sl, run, seed * 7919 + [...id].reduce((h, c) => h * 31 + c.charCodeAt(0) | 0, 7), nights)
+      const t0 = Date.now(), life = await liveInTheHood(id, sl, run, seed * 7919 + [...id].reduce((h, c) => h * 31 + c.charCodeAt(0) | 0, 7), nights)
       console.log(`${id} seed ${seed}: ${life.missions.length} missions, ${life.frames} frames, ${Date.now() - t0} ms`)
       expect(life.play.state.keeps).toContain('box')
       expect(life.play.state.done).toEqual(expect.arrayContaining(['first-noise', 'the-box']))
