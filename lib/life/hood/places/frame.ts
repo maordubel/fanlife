@@ -29,7 +29,9 @@ export const safeFor = (aspect: number): Safe => aspect < 1 ? HUD_SAFE.phone : H
 export type Rig = {back: number; high: number; side: number; ahead: number; lookY: number; fov: number}
 export function chaseRig(dusk: boolean, child: boolean, speed = 0): Rig {
   return dusk
-    ? {back: 6.4 + speed * 0.1, high: 3.5, side: 0.9, ahead: 24, lookY: 1.6, fov: 64 + Math.min(speed, 10) * 1.2}
+    // the street's rig (owner, 15.12.2026: "the game should look like GTA"): low and close behind him, a little over his
+    // right shoulder, looking a few metres past him; it widens and drops back as he runs. The same rig in every space.
+    ? {back: 4.3 + speed * 0.12, high: (child ? 1.85 : 2.2) + speed * 0.02, side: 0.55, ahead: 8, lookY: child ? 0.75 : 1.05, fov: 58 + Math.min(speed, 10) * 1.0}
     : {back: 3.1 + speed * 0.1, high: (child ? 1.55 : 1.85) + speed * 0.02, side: 0.75, ahead: 7, lookY: 1.45, fov: 54 + Math.min(speed, 10) * 1.2}
 }
 /** where the rig puts the lens and what it looks at, for him at `at` and the lens's yaw (atan2(x, z) of its direction) */
