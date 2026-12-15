@@ -1729,16 +1729,17 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
               const mt = m.material as THREE.Material; if (Array.isArray(mt) || mt.transparent || !mt.depthWrite || m.userData.role || m.geometry.attributes.aMask || m.geometry.attributes.aTint) return
               for (let p: THREE.Object3D | null = m; p; p = p.parent) if ((p.userData as {human?: unknown}).human || p === hero) return
               list.push(m) }) }
-            const hit = rayCaster.intersectObjects(occluders, false)[0]
+            const kept = (h: THREE.Intersection) => h.point.y <= clipTop.constant // (what the flat's cutaway took away blocks nothing)
+            const hit = rayCaster.intersectObjects(occluders, false).find(kept)
             // a post or a bicycle is not a wall: the lens comes in only for a thing wide enough to hide him (the same line
             // half a metre to the side is blocked too). Thin things near the lens are cut by its near plane instead.
             let wide = false
-            if (hit) { const ox = -rayDir.z * 0.5, oz = rayDir.x * 0.5; wide = [-1, 1].every(sd => { rayFrom.set(chest.x + ox * sd, chest.y, chest.z + oz * sd); rayCaster.set(rayFrom, rayDir); return rayCaster.intersectObjects(occluders!, false).some(h => Math.abs(h.distance - hit.distance) < 1.2) }) }
+            if (hit) { const ox = -rayDir.z * 0.5, oz = rayDir.x * 0.5; wide = [-1, 1].every(sd => { rayFrom.set(chest.x + ox * sd, chest.y, chest.z + oz * sd); rayCaster.set(rayFrom, rayDir); return rayCaster.intersectObjects(occluders!, false).filter(kept).some(h => Math.abs(h.distance - hit.distance) < 1.2) }) }
             rayCaster.near = 0
             pullWant = hit && wide ? Math.max(2.4, hit.distance - 0.4) / len : 1
             // a balcony slab or an awning over the lens: the underside would fill the picture, so the lens comes forward out from under it
             rayFrom.copy(cam.position); rayFrom.x += poleDodge; rayCaster.set(rayFrom, up3); rayCaster.near = 0; rayCaster.far = 2.4
-            under = rayCaster.intersectObjects(occluders, false).length > 0; if (under) pullWant = Math.min(pullWant, 0.5)
+            under = rayCaster.intersectObjects(occluders, false).some(kept); if (under) pullWant = Math.min(pullWant, 0.5)
             rayCaster.far = Infinity } }
         pull += (pullWant - pull) * Math.min(1, dt * (pullWant < pull ? 16 : 2.2))
         if (pull < 0.995) { cam.position.lerpVectors(chest, cam.position, pull); cam.position.y += (1 - pull) * (under ? 0.2 : 1.1) }
