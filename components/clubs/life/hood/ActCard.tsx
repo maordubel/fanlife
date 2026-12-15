@@ -9,6 +9,9 @@
  * heartbeat, a slip gives a small shake (never under reduced motion), sparks fly, a streak counts. Anything but clean
  * offers one more go, never a penalty. Colours are the card's own tokens or the scenes' look file, never written here.
  */
+import {details,tallBoards} from '@/lib/life/hood/acts/touchBoards'
+import {liveCue} from '@/lib/life/hood/acts/touchGuide'
+import {command,handleTouch,type Grip} from '@/lib/life/hood/acts/touchInput'
 import {useEffect, useRef, useState} from 'react'
 import {actBark, HINT_AFTER_S, KICK, COINS, ECHO, RADIO, actDone, actInput, actLeft, actMeter, actResult, actStep, actTap, actTier, actWords, boardNow, drawerWindow, gapOf, lastLeft, newAct, onSill, beatOff, stickerX, DRAWER, type ActCue, type ActResult, type ActState, type Pt} from '@/lib/life/hood/acts/acts'
 import {DEMO, hudOf, statOf, storyLineOf} from '@/lib/life/hood/acts/shell'
@@ -31,14 +34,25 @@ type W = (k: string, extra?: Record<string, string>) => string
 export const ACT_AGAIN = 2
 
 export function ActCard({w, act, seed, mode, v, level = 0, reduced = false, onDone}: {w: W; act: ActId; seed: number; mode?: 'pass' | 'shoot'; /** a card act's variant (`acts/card-ids.ts`) */ v?: string; /** 0..2: the light curve across this life's repeats (`actLevel`) */ level?: number; /** the game's Reduced motion setting (the system's is read as well) */ reduced?: boolean; onDone: (r: ActResult) => void}) {
+  const grip=useRef<Grip>({})
   const cv = useRef<HTMLCanvasElement>(null), box = useRef<HTMLDivElement>(null)
-  const scene = sceneOf(act), px = scene ? SCENE_PX : extraDef(act)?.px ?? {w: 640, h: 480}
-  const st = useRef<ActState>(newAct(act, {seed, mode, v, level})), idle = useRef(0), juice = useRef<Juice>(newJuice()), still = useRef(reduced)
+  const scene = sceneOf(act), px = tallBoards.has(act)?{w:720,h:972}:scene ? SCENE_PX : extraDef(act)?.px ?? {w: 640, h: 760}
+  const fresh = (sd:number) => {
+    const s = newAct(act, {seed:sd,mode,v,level})
+    // Spread the change across the counter, keeping each coin independently reachable.
+    if(s.act==='coin-count' && 'coins' in s) {
+      const cols=Math.ceil(s.coins.length/2)
+      s.coins.forEach((coin,i)=>{coin.p={x:.5+((i%cols)-(cols-1)/2)*Math.min(.26,.75/cols),y:.22+Math.floor(i/cols)*.21}})
+    }
+    return s
+  }
+  const [st] = useState(()=>({current:fresh(seed)})), idle = useRef(0), [juice] = useState(()=>({current:newJuice()})), still = useRef(reduced)
   // the intro's demo: a fresh copy of the act playing itself under the ghost hand, on a loop
-  const demo = useRef<{s: ActState; strokes: Stroke[] | null; t: number; trail: Pt[]}>(freshDemo(act, mode, v))
+  const [demo] = useState(()=>({current:freshDemo(act,mode,v)}))
   const [, setTick] = useState(0), [hint, setHint] = useState(false), [goes, setGoes] = useState(0)
   const [outcome, setOutcome] = useState<ShellOutcome | null>(null)
   const flow = useActFlow({reduced})
+  const paused = useRef(false); paused.current=flow.paused
   const phase = useRef(flow.phase); phase.current = flow.phase
   const endAt = useRef<number | null>(null)
   const feel = (evs: ActCue[], src: 'touch' | 'step', at: Pt | null = null) => { if (evs.length) { idle.current = 0; setHint(false); actSound(evs); juiceCues(juice.current, evs, src, at) } }
@@ -59,6 +73,7 @@ export function ActCard({w, act, seed, mode, v, level = 0, reduced = false, onDo
       if (scene) scene.draw(g, W, H, s, ink, now, fx)
       else draw(g, W, H, s, ink, now, fx)
       g.restore()
+      g.save();details(g,W,H,s,ink);g.restore()
       // Low-contrast texture on the six smaller boards. Never change the hit map.
       g.save()
       if (!scene) {
@@ -82,6 +97,7 @@ export function ActCard({w, act, seed, mode, v, level = 0, reduced = false, onDo
     const loop = (now: number) => {
       const dt = Math.min(0.05, (now - prev) / 1000); prev = now
       const c = cv.current, g = c?.getContext('2d') ?? null, ph = phase.current
+      if (paused.current || document.hidden) {raf=requestAnimationFrame(loop);return}
       if (ph === 'intro') {
         // the demo: the real act, fed the ghost's strokes; it starts again every loop
         const d = demo.current, t0 = d.t; d.t += dt
@@ -90,7 +106,7 @@ export function ActCard({w, act, seed, mode, v, level = 0, reduced = false, onDo
           if (d.strokes) for (const i of demoInputs(d.strokes, t0, d.t)) actInput(d.s, i)
           else if (Math.floor(d.t / 0.7) !== Math.floor(t0 / 0.7)) actTap(d.s)
           actStep(d.s, dt)
-          const cur = d.strokes ? demoCursor(d.strokes, d.t) : {p: {x: 0.5, y: 0.5}, down: (d.t % 0.7) < 0.15}
+          const cur = act==='tifo-mosaic'?null:d.strokes ? demoCursor(d.strokes, d.t) : {p: {x: 0.5, y: 0.5}, down: (d.t % 0.7) < 0.15}
           if (cur?.down) { d.trail.push(cur.p); if (d.trail.length > 14) d.trail.shift() } else d.trail = []
           if (g && c) {
             paint(g, c.width, c.height, d.s, now / 1000, {pop: cur?.down ? 0.6 : 0, at: cur?.p ?? null, reduced: still.current})
@@ -144,6 +160,14 @@ export function ActCard({w, act, seed, mode, v, level = 0, reduced = false, onDo
           g.save(); g.translate(sh.x, sh.y)
           paint(g, c.width, c.height, s, now / 1000, {pop: j.pop, at: j.at, reduced: still.current})
           g.restore()
+          const picked=grip.current.selected
+          if(picked){
+            g.save()
+            g.lineWidth=7;g.strokeStyle=ink.cream;g.shadowColor=ink.bg;g.shadowBlur=6
+            if(act==='fanzine-deadline')g.strokeRect(.05*c.width,(.1+.075*Math.floor((picked.y-.1)/.075))*c.height,.9*c.width,.075*c.height)
+            else {g.beginPath();g.arc(picked.x*c.width,picked.y*c.height,.081*c.width,0,Math.PI*2);g.stroke()}
+            g.restore()
+          }
           drawJuice(g, c.width, c.height, j, ink, {left: actLeft(s), reduced: still.current, now: now / 1000, shell: true})
         }
       }
@@ -156,33 +180,40 @@ export function ActCard({w, act, seed, mode, v, level = 0, reduced = false, onDo
   }, [])
 
   const at = (e: React.PointerEvent): Pt => { const r = cv.current!.getBoundingClientRect(); return {x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height} }
-  const live = () => flow.phase === 'play' && !actDone(st.current)
+  const live = () => !flow.paused && flow.phase === 'play' && !actDone(st.current)
   /** one more go: the same act on the next seed of this life (never the same table twice), the juice fresh, straight into the count */
-  const again = () => { st.current = newAct(act, {seed: seed + goes + 1, mode, v, level}); juice.current = newJuice(); idle.current = 0; endAt.current = null; setHint(false); setOutcome(null); setGoes(goes + 1); flow.retry() }
+  const again = () => { grip.current={}; st.current = fresh(seed + goes + 1); juice.current = newJuice(); idle.current = 0; endAt.current = null; setHint(false); setOutcome(null); setGoes(goes + 1); flow.retry() }
   // the act's own controls on a keyboard (arrows turn the dial, Space holds the aerial or the power)
   useEffect(() => {
     const ctl = controlsOf(act); if (!ctl.length) return
     const find = (k: string) => ctl.find(c => c.keys.includes(k) || c.keys.includes(k.toLowerCase()))
-    const down = (e: KeyboardEvent) => { const c = find(e.key); if (!c || flow.phase !== 'play' || actDone(st.current)) return; e.preventDefault(); if (c.hold && e.repeat) return; feel(actControl(st.current, c.id, true), 'touch', null) }
+    const down = (e: KeyboardEvent) => { const c = find(e.key); if (!c || flow.paused || flow.phase !== 'play' || actDone(st.current)) return; e.preventDefault(); if (c.hold && e.repeat) return; feel(actControl(st.current, c.id, true), 'touch', null) }
     const up = (e: KeyboardEvent) => { const c = find(e.key); if (!c?.hold) return; e.preventDefault(); feel(actControl(st.current, c.id, false), 'touch', null) }
     window.addEventListener('keydown', down); window.addEventListener('keyup', up)
     return () => { window.removeEventListener('keydown', down); window.removeEventListener('keyup', up) }
   }) // eslint-disable-line react-hooks/exhaustive-deps
   const s = st.current, words = actWords(s), tier = outcome?.tier ?? null, barkKey = flow.phase === 'play' ? actBark(s) : null
   const canAgain = tier !== null && tier !== 'clean' && goes < ACT_AGAIN
+  const pointer=(k:'down'|'move'|'up'|'cancel',e:React.PointerEvent<HTMLCanvasElement>)=>{
+    if(!live()||!e.isPrimary||(k==='move'&&!e.buttons))return
+    const p=at(e)
+    if(k==='down'){e.currentTarget.setPointerCapture(e.pointerId);juiceTouch(juice.current,p);idle.current=0;setHint(false)}
+    feel(handleTouch(st.current,grip.current,k,p,e.timeStamp,e.pointerId),'touch',p)
+  }
   const playfield = (
     <canvas ref={cv} width={px.w} height={px.h} role="img" aria-label={w(`story.act.${act}.scene`)} data-life="act-canvas"
-      onPointerDown={e => { if (!live()) return; e.currentTarget.setPointerCapture(e.pointerId); const p = at(e); juiceTouch(juice.current, p); feel(actInput(st.current, {k: 'down', p, t: e.timeStamp}), 'touch', p) }}
-      onPointerMove={e => { if (live() && e.buttons) { const p = at(e); feel(actInput(st.current, {k: 'move', p, t: e.timeStamp}), 'touch', p) } }}
-      onPointerUp={e => { if (!live()) return; const p = at(e); feel(actInput(st.current, {k: 'up', p, t: e.timeStamp}), 'touch', p) }} />
+      onPointerDown={e=>pointer('down',e)}
+      onPointerMove={e=>pointer('move',e)}
+      onPointerUp={e=>pointer('up',e)}
+      onPointerCancel={e=>pointer('cancel',e)} />
   )
   return (
     <div ref={box} className={css.lgAct} data-tier={tier ?? undefined}>
-      <ActShell w={w} act={act} flow={flow} hud={hudOf(s)} streak={juice.current.streak} outcome={outcome} canRetry={canAgain} reduced={reduced}
+      <ActShell w={w} act={act} flow={flow} cue={liveCue(act,s,!!grip.current.selected)} onCommand={n=>{if(live())feel(command(s,n),'touch')}} hud={hudOf(s)} streak={juice.current.streak} outcome={outcome} canRetry={canAgain} reduced={reduced}
         aspect={px.w / px.h} playfield={playfield} tapLabel={w(`story.act.${act}.tap`)} hint={barkKey ? w(barkKey) : hint ? w(words.hint) : null}
-        controls={controlsOf(act).map(c => ({id: c.id, label: w(c.label), hold: c.hold, value: controlValue(st.current, c.id)}))}
+        controls={controlsOf(act).map(c => ({id: c.id, label: act==='radio-dial'?(c.id==='up'?'+ Tune':c.id==='down'?'− Tune':'Hold aerial'):w(c.label), hold: c.hold, value: controlValue(st.current, c.id)}))}
         onControl={(id, on) => { if (!live()) return; feel(actControl(st.current, id, on), 'touch', null) }}
-        onTap={() => { if (!live()) return; juiceTouch(juice.current, {x: 0.5, y: 0.5}); feel(actTap(st.current), 'touch', null) }}
+        onTap={() => { if (!live()) return; if(grip.current.selected){const held=s as unknown as {held?:unknown};if('held' in held)held.held=null;grip.current={}} juiceTouch(juice.current, {x: 0.5, y: 0.5}); feel(actTap(st.current), 'touch', null) }}
         onRetry={again} onContinue={() => onDone(actResult(st.current))} onLeave={() => onDone(actResult(st.current))} />
     </div>
   )
@@ -325,3 +356,4 @@ function draw(g: CanvasRenderingContext2D, W: number, H: number, s: ActState, in
     }
   }
 }
+

@@ -317,3 +317,67 @@
   .shell[data-phase='result'] .result { gap:6px; }
   .shell[data-phase='result'] .stage .field { inline-size:min(100%,calc((100dvh - 430px) * var(--act-aspect))); }
 }
+
+/* Thumb controls and the active playfield. Fit the container, including the browser's insets. */
+.coach,.actions button,.help,.pause button {font:700 1rem/1.2 var(--lg-body);color:var(--lg-cream)}
+.coach{display:grid;align-content:center;position:relative;text-align:center;padding:4px 2px 11px;min-block-size:54px;text-wrap:balance}
+.coach[data-hot=true] strong{background:var(--lg-cream);color:var(--lg-navy);padding:4px 7px;justify-self:center}
+.track {position:absolute;inset:auto 0 0;height:7px;background:var(--lg-navy-3);border-radius:8px;direction:ltr}
+.track span,.track b,.track i{display:block;position:absolute;inset-block:0;background:var(--lg-cream);border-radius:8px}
+.track i{left:0;background:var(--lg-accent)}
+.track b{width:7px;inset-block:-4px;transform:translateX(-50%);background:var(--lg-accent);outline:2px solid var(--lg-navy)}
+.actions{display:grid;gap:7px;direction:ltr}
+.actions button,.playing .ctl,.pause button{font:700 1rem/1.1 var(--lg-body);min-block-size:56px;color:var(--lg-navy);background:var(--lg-cream);border:0;border-radius:10px;padding:4px;touch-action:manipulation;cursor:pointer}
+.actions button:active,.playing .ctl:active,.pause button:active{transform:scale(.97);background:var(--lg-accent);color:var(--lg-on-accent)}
+.playing .ctl::before{background:color-mix(in srgb,var(--livery) 28%,transparent)}
+.playing .row{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;gap:8px}
+.playing .row button{min-block-size:50px;block-size:50px;min-inline-size:0;border:1px solid var(--rule);border-radius:10px;background:var(--lg-navy-2);color:var(--lg-cream);cursor:pointer}
+.playing .row .help{font-size:1.5rem}
+.playing .row .assist{font:700 1rem var(--lg-body);letter-spacing:0;text-transform:none;padding-inline:4px}
+.playing .row .leave{inline-size:100%}
+.shell .panel .playing{gap:8px;inline-size:100%}
+.pause{position:absolute;inset:0;display:grid;place-items:safe center;z-index:20;background:color-mix(in srgb,var(--lg-navy) 83%,transparent);padding:18px;overflow:auto;touch-action:pan-y}
+.pause>div{max-inline-size:400px;padding:22px;border-radius:14px;background:var(--lg-navy);border-block-start:5px solid var(--livery);font:1.05rem/1.4 var(--lg-body);box-shadow:0 16px 72px var(--lg-navy)}
+.pause small{font-size:.77rem;letter-spacing:.13em;color:var(--lg-cream-dim)}
+.pause h2{font:2rem/1.12 var(--lg-head);margin:12px 0}
+.pause p{margin:12px 0}.pause strong{color:var(--lg-cream)}.pause .auto{font-size:.95rem;color:var(--lg-cream-dim)}.pause button{inline-size:100%}
+.shell[data-paused=true] .stage{pointer-events:none}
+@media(max-width:959px){
+ .shell .stage:has(canvas){container-type:size;flex:1 1 0%;min-height:0;justify-content:center;overflow:hidden}
+ .shell .stage:has(canvas) .hud[data-where=top]{flex:none;inline-size:100%;height:56px;padding:4px 14px;align-self:start;margin-block-start:0;background:var(--lg-navy)}
+ .shell[data-phase] .stage .field:has(canvas){inline-size:min(100cqw,calc(100cqh * var(--act-aspect)));block-size:auto;max-block-size:100%;margin-block:auto;flex:none}
+ .shell[data-phase=play] .stage .field:has(canvas){inline-size:min(100cqw,calc((100cqh - 56px)*var(--act-aspect)))}
+ .shell[data-phase=play] .stage:has(canvas){justify-content:flex-start}
+ .shell[data-phase=play] .panel,.shell[data-phase=count] .panel{max-block-size:none;flex:none;padding:7px 12px calc(9px + var(--lg-safe-b,0px))}
+ .shell[data-phase=intro] .panel{padding:14px 16px calc(10px + var(--lg-safe-b,0px));flex:none;max-block-size:54dvh}
+ .shell[data-phase=intro] .panel .intro{display:grid;grid-template-columns:1fr 64px;gap:9px;align-items:center}
+ .intro .title,.intro .goal{grid-column:1/-1}
+ .shell .panel .intro .goal{font:700 clamp(16px,4.7vw,20px)/1.25 var(--lg-body);text-wrap:balance}
+ .shell .intro .play{font-size:1.3rem;min-block-size:56px;letter-spacing:.04em;border-radius:10px;padding:8px}
+ .shell .intro .quiet{min-block-size:50px;padding:0;min-inline-size:unset;font-size:.96rem}
+ .shell .intro .kicker,.shell .intro::after{display:none}
+ .shell .field:has([data-life=act3d-surface]){inline-size:100%;height:auto;max-block-size:none;aspect-ratio:auto;flex:1 1 0%}
+ .shell .playing .sideHead{display:none}
+}
+@media(max-width:959px) and (max-height:680px){
+ .shell .panel .playing{gap:5px}.coach{min-block-size:44px;font-size:1rem;padding:1px 0 8px}
+ .shell .playing .ctl,.actions button{min-block-size:49px}
+ .shell .intro .title{font-size:1.6rem}
+}
+@media(max-width:959px) and (orientation:landscape) and (max-height:540px){
+ .shell{flex-direction:row}
+ .shell .stage{flex:1 1 0;min-inline-size:0;block-size:100%}
+ .shell[data-phase] .panel{inline-size:42%;max-block-size:100%;align-self:center;overflow:auto;touch-action:pan-y;padding:10px 12px}
+ .shell .panel .playing{gap:6px}.shell .panel .intro .goal{font-size:16px}
+ .shell[data-phase=intro] .intro .play{font-size:1rem}
+}
+@media(prefers-reduced-motion:reduce){.shell .playing *{transition:none;animation:none}}
+
+.shell[data-act=phone-call] .actions button {min-block-size:48px;font-size:1.28rem}
+.shell[data-act=phone-call] .actions{gap:6px}
+@media (max-height:765px) and (max-width:959px){.shell[data-act=phone-call] .actions{display:none}}
+@media(max-width:959px){.shell .panel .intro .goal{max-inline-size:none;inline-size:100%}.shell .panel .intro .quiet{min-inline-size:50px}}
+.shell .playing .ctl{letter-spacing:normal;text-transform:none;font-size:1rem}
+.shell .hud .ring b,.shell .hud .pips b{color:var(--lg-cream)}
+.shell .playing button{user-select:none;-webkit-touch-callout:none}
+
