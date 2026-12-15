@@ -176,6 +176,8 @@ import {DOOR_SCARF, MUM_LINE, doorScarfThere, tuneAt, tunePress, tuneStart, tune
 import {nextMissions} from '@/lib/life/hood/story'
 import {LifeSound} from '../sound'
 import css from './hood.module.css'
+import {ArchivePreview} from './ArchivePreview'
+import {kitPictures, openPreview, reopen, ticketOf, TICKET_KEY, type Preview} from '@/lib/life/hood/archivePreview'
 
 export type HoodHostProps = {club: HoodClub; /** the mark of the edition this page is served as (FAN LIFE's roundel; THE WORKER's badge only on Hapoel's own host: rule two-logos) */ mark?: string | null; seed?: number; time?: 'day' | 'night' | 'dusk'; /** the QA stand only: hold the street's clock at this minute of the day (the light does not move) */ clockAt?: number; quality?: Quality; reduced?: boolean; /** `classic` keeps the code-built figures (the skinned people are the default) */ people?: 'human' | 'classic'; /** the QA stand only: exposes the run as `window.__hood` and the shell as `window.__hoodShell` */ probe?: boolean; /** the QA stand only: start the story at this chapter (the director is walked on without the street) */ chapterAt?: string; /** `play`: skip the title and start roaming (the QA stand) */ start?: 'title' | 'play'}
 
@@ -206,6 +208,8 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   const [settings, setSettings] = useState<HoodSettings>(DEFAULT_SETTINGS)
   /** leaving for the real shop: the checkpoint first (realShop.ts) */
   const [leave, setLeave] = useState<Leave | null>(null)
+  // U09: the archive preview over the heritage case (archivePreview.ts)
+  const [archiveP, setArchiveP] = useState<Preview | null>(null)
   /** the last checkpoint failed to reach storage: Pause says so instead of saved */
   const [unsaved, setUnsaved] = useState(false)
   /** U34: the save failed (once per run of failures, unless he chose to play on offline); U30: the last session was cut off */
@@ -548,6 +552,15 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
     const sim = runRef.current.sim, anchor = anchorFor('spray', {x: sim.x, z: sim.z}, {half: HOOD.half, walk: HOOD.walk, gateZ: -HOOD.length, top: 18, crossings: level.crossings, sideW: HOOD.sideW, blocks: level.blocks}), from = toLocal(anchor, {x: sim.x, z: sim.z})
     return {anchor, from: Math.hypot(from.u, from.v) > 14 ? {u: 0, y: 0, v: 0} : {u: from.u, y: 0, v: from.v}}
   }, [shell.screen === 'spray']) // eslint-disable-line react-hooks/exhaustive-deps
+  // back from the full archive: the life was reloaded at its checkpoint; the same picture opens again, once (26 P0)
+  useEffect(() => {
+    if (shell.screen !== 'playing') return
+    let t: unknown = null
+    try { const raw = localStorage.getItem(TICKET_KEY(club.id)); if (!raw) return; localStorage.removeItem(TICKET_KEY(club.id)); t = JSON.parse(raw) } catch { return }
+    const p = reopen(t, club.id, archiveList(), storyYear(), Date.now())
+    if (!p) return
+    openShop('club', {m: 'heritage', i: 0}); setArchiveP(p)
+  }, [shell.screen === 'playing']) // eslint-disable-line react-hooks/exhaustive-deps
   const sayRef = useRef<string | null>(null)
   const openScript = useCallback((script: TalkScript) => { setTalk({script, id: script.start}); go({t: 'talk'}) }, [go])
 
@@ -1837,6 +1850,15 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   const shopCtx = () => { const s = playRef.current.state; return {clubId: club.id, things: club.things, ward: wardRef.current?.state ?? wardState, money: s.money, week: s.week, day: s.day, born: club.born, age: s.age} }
   const closeShop = () => { setShopNow(null); go({t: 'back'}) }
   const openShop = (shop: ShopId, mode: ShopMode) => { setShopNow({shop, mode}); go({t: 'open', to: 'store'}) }
+  const archiveList = () => kitPictures(storeOf('club', shopCtx()).heritage, club.things?.wing?.name ?? club.id)
+  const storyYear = () => (club.born ?? 0) + playRef.current.state.age
+  const openPhoto = (i: number) => setArchiveP(openPreview(archiveList(), storyYear(), 'club:heritage', i))
+  // the full archive from the preview: the checkpoint first, then the return ticket naming this very picture (26 P0)
+  const leaveForArchive = () => {
+    const saved = persist(true)
+    if (saved && archiveP) { try { localStorage.setItem(TICKET_KEY(club.id), JSON.stringify(ticketOf(club.id, archiveP, Date.now()))) } catch { /* no storage: the game is saved, the picture is not kept */ } }
+    setLeave({href: `${clubHref}/history`, saved, kind: 'archive'})
+  }
   function operateShopThing(shop: ShopId, spot: ShopSpot) {
     const store = storeOf(shop, shopCtx()), first = store.window?.item.key ?? store.wall[0]?.key ?? store.accessories[0]?.key ?? null
     cue('click')
@@ -1846,7 +1868,8 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       case 'caps': openShop(shop, {m: 'inspect', key: `${shop}:acc:cap`}); return
       case 'mirror': case 'fit-mirror': case 'hook': case 'fit-bench': openShop(shop, {m: 'fitting'}); return
       case 'return': case 'tray': setHeldKey(null); openShop(shop, {m: 'note', key: 'hood.shop.note.returned'}); return
-      case 'case': case 'frame': case 'tickets': case 'model': case 'album': case 'label': openShop(shop, {m: 'heritage', i: 0}); return
+      case 'frame': openShop(shop, {m: 'heritage', i: 0}); if (shop === 'club') openPhoto(0); return
+      case 'case': case 'tickets': case 'model': case 'album': case 'label': openShop(shop, {m: 'heritage', i: 0}); return
       case 'register': case 'bag': case 'terminal': openShop(shop, {m: 'bag'}); return
       case 'receipt': openShop(shop, {m: 'note', key: 'hood.shop.note.receipt'}); return
       case 'curtain': openShop(shop, {m: 'note', key: 'hood.shop.note.curtain'}); return
@@ -2085,7 +2108,8 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
           onHold={y => wardDo(stt => { const h = reserveShirt(club.things, stt, playRef.current.state.money, playRef.current.state.week, playRef.current.state.day, y); return h ? {...stt.flags, ...h} : stt.flags })}
           onHeld={setHeldKey} onEquip={y => { wardDo(stt => chooseShirt(club.things, stt, y)); setHeldKey(null); closeShop() }}
           onConfirm={() => payShop(sid)} onArchive={() => setLeave({href: `${clubHref}/history`, saved: persist(true), kind: 'archive'})}
-          onReal={() => { const href = realShopOf(club.id, play.state.age); if (href) setLeave({href, saved: persist(true), kind: 'shop'}) }} onClose={closeShop} printOf={y => readPrint(play.state.flags, y)} onPrint={(y, p) => wardDo(stt => applyPrint(stt.flags, y, p))} myName={shell.name} /> })()}
+          onReal={() => { const href = realShopOf(club.id, play.state.age); if (href) setLeave({href, saved: persist(true), kind: 'shop'}) }} onClose={closeShop} printOf={y => readPrint(play.state.flags, y)} onPrint={(y, p) => wardDo(stt => applyPrint(stt.flags, y, p))} myName={shell.name} onPhoto={sid === 'club' ? openPhoto : undefined} /> })()}
+      {screen === 'store' && archiveP && !leave && <ArchivePreview w={w} preview={archiveP} onChange={setArchiveP} onClose={() => setArchiveP(null)} onFull={leaveForArchive} />}
       {photoMode && screen === 'playing' && <div className="z-[60]" data-life="hood-photo" style={{position: 'fixed', insetInline: 0, insetBlockEnd: 'calc(16px + env(safe-area-inset-bottom))', display: 'flex', justifyContent: 'center', gap: 12}}>
         {shot ? <a className="min-h-tap" href={shot} download={`life-${club.id}.jpg`} data-life="hood-photo-save" style={{display: 'grid', placeItems: 'center', minBlockSize: 48, paddingInline: 18, borderRadius: 24, background: 'var(--lg-accent)', color: 'var(--lg-on-accent)', fontWeight: 800}}>{w('hood.photo.save')}</a> : null}
         <CardBtn primary onClick={() => setShot(stageRef.current?.photo() ?? null)} life="hood-photo-capture">{w('hood.photo.capture')}</CardBtn>

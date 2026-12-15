@@ -26,11 +26,13 @@ function Picture({i, turned}: {i: Item; turned: boolean}) {
     : <span className={st.acc} data-acc={i.id} aria-hidden="true" />
 }
 
-export function ShopModal({w, store, mode, held, wearing, basket, onMode, onAdd, onRemove, onHold, onHeld, onEquip, onConfirm, onArchive, onReal, onClose, printOf, onPrint, myName = ''}: {
+export function ShopModal({w, store, mode, held, wearing, basket, onMode, onAdd, onRemove, onHold, onHeld, onEquip, onConfirm, onArchive, onReal, onClose, printOf, onPrint, onPhoto, myName = ''}: {
   /** U26: the print on an owned shirt, and Apply */ printOf?: (year: number) => Print; onPrint?: (year: number, p: Print) => void; /** his name, the first suggestion for a print */ myName?: string
   w: W; store: Store; mode: ShopMode; /** what he has taken off a hanger (a preview: nothing changes hands) */ held: Item | null; /** the season he has on */ wearing: ShirtItem | null
   basket: readonly string[]; onMode: (m: ShopMode) => void; onAdd: (key: string) => void; onRemove: (key: string) => void; onHold: (year: number) => void; onHeld: (key: string | null) => void
   onEquip: (year: number) => void; onConfirm: () => void; onArchive: () => void; onReal: () => void; onClose: () => void
+  /** U09: the heritage picture, looked at close (`ArchivePreview`) */
+  onPhoto?: (i: number) => void
 }) {
   const [turned, setTurned] = useState(false)
   const [draft, setDraft] = useState<Print | null>(null)
@@ -129,7 +131,7 @@ export function ShopModal({w, store, mode, held, wearing, basket, onMode, onAdd,
           <CardBtn primary onClick={onArchive} life="hood-shop-archive">{w('hood.shop.archive')}</CardBtn>
           <CardBtn quiet onClick={onClose} life="hood-shop-close">{w('hood.shop.close')}</CardBtn>
         </>}>
-        {k ? <div className={st.heritage}><img src={k.src} alt="" decoding="async" /><p><b>{k.season}</b> {w('hood.shop.heritage.line')}</p>{elderKnows(k) && <p className={st.note} data-life="hood-shop-elder"><b>{w('hood.shop.elder.who')}</b> {w('hood.shop.elder.line')}</p>}</div> : <p className={st.note}>{w('hood.shop.heritage.none')}</p>}
+        {k ? <div className={st.heritage}><img src={k.src} alt="" decoding="async" /><p><b>{k.season}</b> {w('hood.shop.heritage.line')}</p>{onPhoto && <CardBtn quiet onClick={() => onPhoto(((mode.i % n) + n) % n)} life="hood-shop-photo">{w('hood.shop.use.frame')}</CardBtn>}{elderKnows(k) && <p className={st.note} data-life="hood-shop-elder"><b>{w('hood.shop.elder.who')}</b> {w('hood.shop.elder.line')}</p>}</div> : <p className={st.note}>{w('hood.shop.heritage.none')}</p>}
       </LgCard>
     )
   }
