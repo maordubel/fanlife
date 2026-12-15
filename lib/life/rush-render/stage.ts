@@ -1743,9 +1743,9 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
       // the way a lens finds its place in a corridor; it never turns toward a thing, only away from a wall
       if (hmIn && lens) { if (!flatWallList) flatWallList = flatWalls(hmIn)
         const chestY = hero.position.y + (child ? 0.9 : 1.3), armAt = (yw: number) => { const f2 = Math.sin(yw), z2 = Math.cos(yw); return armInFlat(hmIn, {x: sim.x, y: chestY, z: sim.z}, {x: sim.x - f2 * rig.back, y: chestY, z: sim.z - z2 * rig.back}, flatWallList!).k }
-        if (armAt(lens.yaw) < 0.6) { let best = lens.yaw, bk = armAt(lens.yaw)
-          for (const d of [0.35, -0.35, 0.7, -0.7, 1.05, -1.05, 1.4, -1.4]) { const k2 = armAt(lens.yaw + d); if (k2 > bk + 0.15) { bk = k2; best = lens.yaw + d } if (bk > 0.85) break }
-          if (best !== lens.yaw) lens = {yaw: lens.yaw + Math.atan2(Math.sin(best - lens.yaw), Math.cos(best - lens.yaw)) * Math.min(1, dt * 1.6), at: 0} } }
+        if (armAt(lens.yaw) < 0.7) { let best = lens.yaw, bk = armAt(lens.yaw)
+          for (const d of [0.35, -0.35, 0.7, -0.7, 1.05, -1.05, 1.4, -1.4, 1.75, -1.75, 2.1, -2.1, 2.45, -2.45, Math.PI]) { const k2 = armAt(lens.yaw + d); if (k2 > bk + 0.15) { bk = k2; best = lens.yaw + d } if (bk > 0.85) break }
+          if (best !== lens.yaw) lens = {yaw: lens.yaw + Math.atan2(Math.sin(best - lens.yaw), Math.cos(best - lens.yaw)) * Math.min(1, dt * 2.2), at: 0} } }
       const fx = Math.sin(lens.yaw), fz = Math.cos(lens.yaw)
       const drop = Math.max(0, view.intro) / 2.4
       const target = tmp.set(sim.x - fx * (back + drop * 6) - fz * side + jx, floorY + high + jy + breath + drop * drop * 10, sim.z - fz * (back + drop * 6) + fx * side)
