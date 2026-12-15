@@ -1,0 +1,102 @@
+{
+ "size": "land",
+ "steps": [
+  {
+   "k": "street",
+   "v": true
+  },
+  {
+   "k": "concourse",
+   "v": true
+  },
+  {
+   "k": "concourse-text",
+   "v": "Terrace · up the stepsBefore kick-offUp the steps, out into the noise.LookMeetEnter standDad is not here yet. They know the bench."
+  },
+  {
+   "k": "after-enter-z",
+   "v": {
+    "z": -347.6333710881502,
+    "wz": -345
+   }
+  },
+  {
+   "k": "terrace",
+   "v": true
+  },
+  {
+   "k": "terrace-text",
+   "v": "LeftMiddleRight“That side! They’re losing the beat!”QJoin chantEKeep beatRSwitch section"
+  },
+  {
+   "k": "buttons",
+   "v": [
+    [
+     "hood-terrace-join",
+     114,
+     48,
+     true
+    ],
+    [
+     "hood-terrace-beat",
+     154,
+     48,
+     true
+    ],
+    [
+     "hood-terrace-switch",
+     114,
+     48,
+     true
+    ]
+   ]
+  },
+  {
+   "k": "radio-controls",
+   "v": [
+    "‹ Tune",
+    "Tune ›",
+    "Hold aerial"
+   ]
+  },
+  {
+   "k": "act-open-before-tile",
+   "v": false
+  },
+  {
+   "k": "tile-controls",
+   "v": [
+    "Aim",
+    "Hold and release"
+   ]
+  },
+  {
+   "k": "remember",
+   "v": "Remember"
+  },
+  {
+   "k": "remembered",
+   "v": "Kept in your memories"
+  },
+  {
+   "k": "travel",
+   "v": "TravelOne seat left on the coachJourneyThe coachTicket2 · you have 0WithOfirChoose seatPut him on it, and followGet onBoth wait for the late oneCancelBoard"
+  },
+  {
+   "k": "city",
+   "v": "Tel Aviv-YafoThe real city · 1986Your street (the story’s)ShapiraBloomfieldJaffa Clock TowerSt. Peter's, JaffaThe promenadeShalom TowerJaffa portOld JaffaCharles Clore ParkBloomfieldThe ground, in Jaffa.ShapiraBloomfieldJaffa Clock TowerSt."
+  },
+  {
+   "k": "pitch",
+   "v": null
+  },
+  {
+   "k": "overflow",
+   "v": false
+  },
+  {
+   "k": "errors",
+   "v": []
+  }
+ ]
+}
