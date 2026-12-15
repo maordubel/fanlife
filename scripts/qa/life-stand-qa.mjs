@@ -48,7 +48,8 @@ try {
   await page.evaluate(() => window.__hoodShell.patch({day: 6}))
   await sleep(2000)
   const put = async where => page.evaluate(w => { const r = window.__hood, sp = r.level.hood.stand; r.sim.x = 0; r.sim.z = w === 'tunnel' ? (sp.tunnel.z0 + sp.wallZ) / 2 : sp.walkway.z0 + 2.4 }, where)
-  await put('tunnel'); await sleep(5000); await clear(); await put('tunnel'); await sleep(3000)
+  // the first arrival at the ground plays its film: wait it out, then stand in the tunnel again
+  for (let k = 0; k < 6; k++) { await put('tunnel'); await sleep(4000); await clear(); await sleep(1500); if (await page.$('[data-life="hood-concourse"]')) break }
   const conc = await page.$('[data-life="hood-concourse"]'); note('concourse', !!conc)
   await shot('1-concourse')
   if (conc) {
