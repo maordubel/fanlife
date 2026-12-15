@@ -7,6 +7,44 @@
 import {LOOK} from './look'
 
 export type G = CanvasRenderingContext2D
+
+// The first paint stays synchronous. The next frame picks up the local asset once decoded.
+const plates = new Map<string, HTMLImageElement>()
+export function texture(g: G, path: string, x: number, y: number, w: number, h: number, amount = 1, blend: GlobalCompositeOperation = 'source-over'): boolean {
+  if (typeof Image === 'undefined') return false
+  let image = plates.get(path)
+  if (!image) {
+    image = new Image()
+    image.decoding = 'async'
+    image.src = path
+    plates.set(path, image)
+  }
+  if (!image.complete || !image.naturalWidth || !image.naturalHeight) return false
+  const factor = Math.min(image.naturalWidth / w, image.naturalHeight / h)
+  g.save()
+  g.globalAlpha *= amount
+  g.globalCompositeOperation = blend
+  g.drawImage(image, (image.naturalWidth - w * factor) / 2, (image.naturalHeight - h * factor) / 2, w * factor, h * factor, x, y, w, h)
+  g.restore()
+  return true
+}
+/** Use a single local sheet, with two pixels of bleed inside each frame. */
+export function surface(g: G, slot: number, W: number, H: number): boolean {
+  const path = '/life/art/matchday.webp'
+  if (typeof Image === 'undefined') return false
+  let src = plates.get(path)
+  if (!src) {
+    src = new Image()
+    src.decoding = 'async'
+    src.src = path
+    plates.set(path, src)
+  }
+  if (!src.complete || !src.naturalWidth) return false
+  const w = src.naturalWidth / 2, h = src.naturalHeight / 2
+  g.drawImage(src, (slot % 2) * w + 2, (slot >> 1) * h + 2, w - 4, h - 4, 0, 0, W, H)
+  return true
+}
+
 export const TAU = Math.PI * 2
 /** a colour with an alpha (hex in, rgba out) */
 export function alpha(hex: string, a: number): string {
@@ -56,15 +94,18 @@ export function wood(g: G, x: number, y: number, w: number, h: number, o: {base?
     }
     g.stroke()
   }
+  texture(g, '/life/rush/tex/boards-albedo.webp', x, y, w, h, 0.63, 'overlay')
   // a knot or two
   for (let i = 0; i < 2; i++) { const kx = x + w * hash(seed + i * 7), ky = y + h * hash(seed * 3 + i); g.strokeStyle = alpha(dark, 0.35); for (let r = 3; r < 16; r += 4) { g.beginPath(); g.ellipse(kx, ky, r * 2.2, r, 0, 0, TAU); g.stroke() } }
   g.restore()
 }
 /** a table top seen from above, the lamp's pool on it, darker at the edges */
 export function tabletop(g: G, W: number, H: number, o: {base?: string; lit?: string; lamp?: {x: number; y: number}; seed?: number; cloth?: boolean} = {}): void {
+  if (surface(g, o.cloth ? 3 : 2, W, H)) return
   if (o.cloth) {
     g.fillStyle = o.base ?? LOOK.cloth; g.fillRect(0, 0, W, H)
     g.strokeStyle = alpha(LOOK.white, 0.035); g.lineWidth = 1
+    texture(g, '/life/town/tex/fabric/denim.webp', 0, 0, W, H, 0.65, 'soft-light')
     for (let i = -H; i < W; i += 6) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i + H, H); g.stroke() }
   } else wood(g, 0, 0, W, H, {base: o.base ?? LOOK.table, light: o.lit ?? LOOK.tableLit, seed: o.seed ?? 3})
   const l = o.lamp ?? {x: 0.45, y: 0.35}

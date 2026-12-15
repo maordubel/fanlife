@@ -9,7 +9,7 @@ import type {Exposure} from '../paths'
 import {EXPOSURE, blinking, framed} from '../paths'
 import type {Fx, Ink} from '../registry'
 import {LOOK} from './look'
-import {alpha, disc, grain, hash, lin, mix, noShadow, rad, rr, shade, TAU, vignette, type G} from './paint'
+import {texture, alpha, disc, grain, lin, mix, noShadow, rad, rr, shade, TAU, vignette, type G} from './paint'
 
 export const cameraScene = {
   aspect: 0.8,
@@ -19,12 +19,33 @@ export const cameraScene = {
     g.fillStyle = lin(g, 0, 0, 0, vy, [[0, LOOK.sky], [0.45, mix(LOOK.sky, LOOK.paper, 0.35)], [0.5, LOOK.crowdA], [1, mix(LOOK.crowdA, LOOK.shadow, 0.3)]]); g.fillRect(0, 0, W, vy)
     g.fillStyle = LOOK.chromeDark; g.beginPath(); g.moveTo(0, H * 0.1); g.lineTo(W, H * 0.04); g.lineTo(W, H * 0.12); g.lineTo(0, H * 0.18); g.fill()
     for (let k = 0; k < 6; k++) { g.fillStyle = alpha(LOOK.shadow, 0.25); g.fillRect(0, H * (0.5 + k * 0.06), W, 4 * u) }
-    // far crowd, soft
-    for (let i = 0; i < 60; i++) { const x = hash(i) * W, y = H * (0.2 + hash(i * 3) * 0.22); disc(g, x, y, 9 * u, alpha([LOOK.crowdA, LOOK.crowdB, LOOK.crowdC][i % 3]!, 0.7)); g.fillStyle = alpha(i % 4 ? LOOK.crowdB : ink.accent, 0.6); g.fillRect(x - 10 * u, y + 8 * u, 20 * u, 18 * u) }
+    // Keep the architecture and the figures on the same vintage film stock.
+    texture(g, '/life/art/bloomOldTerrace.webp', 0, 0, W, vy, 0.94, 'luminosity')
     // the group: five people, the last one restless at the edge; one blinks on the beat
     const shut = blinking(s.t) && !s.shot
     s.people.forEach((x, k) => {
       const px = x * W, py = H * 0.4, tall = 1 + 0.08 * Math.sin(k * 2.3)
+      // Printed cast photographs hold the same x-centres the lens checks.
+      const photo = ['/life/art/ofir.webp', '/life/art/keren.webp', '/life/art/amit.webp', '/life/art/efi.webp', '/life/art/pogi.webp'][k % 5]!
+      const ht = 282 * u * tall, wt = ht * [0.342, 0.323, 0.399, 0.333, 0.356][k % 5]!
+      const base = H * 0.71
+      g.save()
+      g.beginPath(); g.ellipse(px, base, wt * 0.59, u * 9, 0, 0, TAU)
+      g.fillStyle = alpha(LOOK.shadow, 0.56); g.fill()
+      g.filter = 'grayscale(1) sepia(0.28) contrast(1.05)'
+      const printed = texture(g, photo, px - wt / 2, base - ht, wt, ht)
+      g.filter = 'none'
+      if (printed) {
+        if (shut && k === 1) {
+          const eye = base - ht * 0.09
+          g.strokeStyle = LOOK.inkDark; g.lineWidth = 3 * u
+          g.beginPath(); g.moveTo(px - 12 * u, eye); g.lineTo(px + 12 * u, eye); g.stroke()
+          g.strokeStyle = ink.accent
+          g.beginPath(); g.arc(px, eye, 31 * u, 0, TAU); g.stroke()
+        }
+        g.restore(); return
+      }
+      g.restore()
       g.fillStyle = [LOOK.denim, LOOK.leather, LOOK.wool, LOOK.crowdC, LOOK.inkBlue][k % 5]!; rr(g, px - 46 * u, py + 26 * u * tall, 92 * u, 200 * u, 40 * u); g.fill()
       g.fillStyle = ink.accent; rr(g, px - 40 * u, py + 26 * u, 80 * u, 22 * u, 10 * u); g.fill(); g.fillRect(px + 10 * u, py + 34 * u, 16 * u, 80 * u)
       g.fillStyle = LOOK.paper; for (let q = 0; q < 3; q++) g.fillRect(px - 30 * u + q * 26 * u, py + 26 * u, 8 * u, 22 * u)

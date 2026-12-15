@@ -137,6 +137,13 @@ registerAct<Counter>({
   words: s => words('late-shift', s.joined > 0 && s.t - SORT.rushAt[s.lv >= 1 ? 1 : 0] < 3 ? 'rush' : undefined),
   meter: s => s.matched / s.slips.length,
   draw: (g, W, H, s, ink, _now, fx) => {
+    // Rails, printed queue and receipt slots.
+    g.fillStyle = ink.line
+    for (let i = 0; i < 7; i++) g.fillRect(0, H * i / 7, W, 2)
+    for (const x of COUNTER.trays) {
+      g.fillStyle = ink.dim; g.fillRect((x - 0.123) * W, (COUNTER.trayY - 0.086) * H, 0.246 * W, 0.217 * H)
+      g.fillStyle = ink.bg; g.fillRect((x - 0.09) * W, (COUNTER.trayY - 0.12) * H, 0.18 * W, 10)
+    }
     COUNTER.trays.forEach((x, k) => { g.fillStyle = ink.b2; g.fillRect((x - 0.12) * W, (COUNTER.trayY - 0.08) * H, 0.24 * W, 0.2 * H); mark(g, k, x * W, (COUNTER.trayY + 0.02) * H, 14, ink.dim) })
     // the queue of slips waiting (it grows when the rush comes in), the active one under his finger
     for (let j = s.at + 1; j < s.slips.length; j++) { g.fillStyle = j >= COUNTER.slips ? ink.accent : ink.b3; g.fillRect(W * 0.05, H * (0.1 + (j - s.at) * 0.07), W * 0.12, H * 0.05) }
@@ -241,6 +248,10 @@ registerAct<Witness>({
   meter: s => s.cards.filter(c => c.placed).length / s.cards.length,
   draw: (g, W, H, s, ink) => {
     g.fillStyle = ink.b2; g.fillRect(0, 0, W, H * 0.72)
+    g.fillStyle = ink.line
+    for (let i = 0; i < 22; i++) {
+      g.fillRect(i * 30 + 4, H * 0.69, 17, 7); g.fillRect(i * 30 + 4, 8, 17, 7)
+    }
     for (const pl of s.places) {
       const taken = s.cards.some(c => c.placed && c.clue === pl.clue)
       g.strokeStyle = taken ? ink.accent : ink.dim; g.lineWidth = 3; g.setLineDash(taken ? [] : [6, 5]); g.strokeRect(pl.p.x * W - 34, pl.p.y * H - 40, 68, 80); g.setLineDash([])
@@ -352,6 +363,12 @@ registerAct<Mosaic>({
     s.now.forEach((v, i) => {
       const c = i % MOSAIC.n, r = Math.floor(i / MOSAIC.n), gust = i === s.gusted ? Math.max(0, 1 - (s.t - s.gustAt) * 2) : 0
       g.fillStyle = v ? ink.accent : ink.cream; g.fillRect((x + c * z) * W + 3, (y + r * z * 1.3) * H + 3, z * W - 6, z * 1.3 * H - 6)
+      g.save()
+      g.translate((x + c * z) * W + 3, (y + r * z * 1.3) * H + 3)
+      g.globalAlpha = 0.2; g.fillStyle = ink.bg
+      g.beginPath(); g.moveTo(0, z * 1.3 * H - 6); g.lineTo(z * W - 6, 0); g.lineTo(z * W - 6, z * 1.3 * H - 6); g.fill()
+      g.fillStyle = ink.cream; g.fillRect(3, 3, z * W - 12, 3)
+      g.restore()
       if (gust > 0) { g.strokeStyle = ink.dim; g.lineWidth = 5; g.globalAlpha = gust; g.strokeRect((x + c * z) * W + 3, (y + r * z * 1.3) * H + 3, z * W - 6, z * 1.3 * H - 6); g.globalAlpha = 1 }
     })
     // the wind on the roof: streaks that thicken before the next gust
@@ -482,11 +499,17 @@ registerAct<Steps>({
     // the pitch lies below the lowest step (the front row): looking down the terrace at it
     g.fillStyle = ink.accent; g.globalAlpha = 0.35; g.fillRect(0, H * 0.86, W, H * 0.14); g.globalAlpha = 1
     for (let r = 0; r < STEPS.rows; r++) { g.fillStyle = ink.b2; g.fillRect(0, (STEPS.y0 + r * STEPS.dy + 0.06) * H, W, H * 0.05) }
+    g.strokeStyle = ink.cream; g.lineWidth = 2
+    g.strokeRect(W * 0.27, H * 0.88, W * 0.46, H * 0.18)
+    g.strokeRect(W * 0.41, H * 0.94, W * 0.18, H * 0.1)
     const bl = new Set(s.h.map((_, i) => i).filter(i => isBlocked(s.h, i)))
     s.h.forEach((v, i) => {
       const p = s.held === i && s.at ? s.at : cell(i), tall = v * 0.05
       g.fillStyle = bl.has(i) ? ink.dim : ink.cream; g.fillRect(p.x * W - 14, (p.y - tall) * H, 28, tall * H)
       dot(g, p.x * W, (p.y - tall) * H - 12, 12, bl.has(i) ? ink.dim : ink.cream)
+      g.fillStyle = bl.has(i) ? ink.bg : ink.accent
+      g.fillRect(p.x * W - 16, (p.y - tall) * H, 32, 5)
+      g.fillRect(p.x * W + 6, (p.y - tall) * H, 5, 15)
     })
     clock(g, W, s.t, STEPS.limitS, ink)
   },
