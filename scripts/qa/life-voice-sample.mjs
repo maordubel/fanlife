@@ -33,13 +33,14 @@ try {
   const ev = (fn, ...a) => page.evaluate(fn, ...a).catch(() => null)
   await page.goto(`${base}/qa/life-world?club=${process.env.QA_CLUB || 'hapoel-tel-aviv'}&start=play&quality=high&clock=07:40&filmrate=${RATE}`, {waitUntil: 'domcontentloaded', timeout: 180000})
   await page.waitForFunction(() => !!window.__hood && !!window.__hoodShell, null, {timeout: 240000, polling: 1000}); await sleep(6000)
-  const settle = async () => { for (let k = 0; k < 40; k++) { await page.keyboard.press('Escape').catch(() => {}); await ev(() => document.querySelector('[data-life="hood-talk"] button[aria-label]')?.click()); const sc = await ev(() => window.__hoodShell.screen); if (sc === 'playing' && !(await ev(() => !!document.querySelector('[role="dialog"], [data-life="hood-talk"]')))) return; await ev(() => { const b = [...document.querySelectorAll('button')].find(b => /continue|got it|skip|carry on|walk on|back to the street|later/i.test(b.textContent || '') && b.offsetParent); if (b) b.click(); else if (window.__hoodShell.screen === 'pause') window.__hoodShell.go({t: 'resume'}); else if (window.__hoodShell.screen === 'film') document.querySelector('[data-life="hood-film"] button')?.click() }); await sleep(1500) } }
+  const settle = async () => { for (let k = 0; k < 40; k++) { const sc = await ev(() => window.__hoodShell.screen); if (sc === 'playing' && !(await ev(() => !!document.querySelector('[role="dialog"]')))) return; await ev(() => { const b = [...document.querySelectorAll('button')].find(b => /continue|got it|skip|carry on|walk on|back to the street|later/i.test(b.textContent || '') && b.offsetParent); if (b) b.click(); else if (window.__hoodShell.screen === 'pause') window.__hoodShell.go({t: 'resume'}); else if (window.__hoodShell.screen === 'film') document.querySelector('[data-life="hood-film"] button')?.click() }); await sleep(1500) } }
   await settle()
   // in his room, by the bed, facing the door: where a morning starts
   await ev(() => { const h = window.__hood.level.hood.home, r = h.rooms.room; window.__hood.sim.x = (r.x0 + r.x1) / 2; window.__hood.sim.z = (r.z0 + r.z1) / 2; window.__hood.sim.heading = Math.PI / 2 })
   await sleep(4000); await settle()
   const tStart = Date.now(); await ev(() => window.__hoodShell.film('new-day'))
-  await sleep(1500)
+  for (let k = 0; k < 40 && !(await ev(() => document.querySelector('[data-life="hood-narr"]')?.getAttribute('data-key'))); k++) await sleep(300)
+  rep.narrAt = (Date.now() - tStart) / 1000
   rep.narr = await ev(() => ({key: document.querySelector('[data-life="hood-narr"]')?.getAttribute('data-key'), text: document.querySelector('[data-life="hood-narr"]')?.textContent}))
   for (let k = 0; k < 80; k++) { if ((await ev(() => window.__hoodShell.screen)) !== 'film') break; await sleep(500) }
   const tEnd = Date.now(); await sleep(1500)
@@ -55,7 +56,7 @@ try {
   const inputs = ['-i', vid], filters = []
   let n = 1
   if (existsSync(music)) { inputs.push('-i', music); filters.push(`[${n}:a]atrim=0:${fast + 0.5},volume=0.16,afade=t=in:d=0.8,afade=t=out:st=${Math.max(0, fast - 1.2)}:d=1.2[m]`); n++ }
-  if (voice && existsSync(voice)) { inputs.push('-i', voice); filters.push(`[${n}:a]adelay=500|500,volume=1.0[v]`); n++ }
+  if (voice && existsSync(voice)) { inputs.push('-i', voice); { const d = Math.round(Math.max(0, (rep.narrAt + 0.4) * RATE) * 1000); filters.push(`[${n}:a]adelay=${d}|${d},volume=1.0[v]`) }; n++ }
   const mixIn = ['[m]', '[v]'].filter(x => filters.some(f => f.endsWith(x)))
   const fin = path.join(out, `sample-${size}.mp4`)
   if (mixIn.length) execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...inputs, '-filter_complex', `${filters.join(';')};${mixIn.join('')}amix=inputs=${mixIn.length}:duration=longest:normalize=0[a]`, '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-shortest', fin])
