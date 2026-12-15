@@ -40,6 +40,7 @@ import {lensYaw, type LensYaw} from '@/lib/life/hood/steer'
 import {roomAt, type RoomId} from '@/lib/life/hood/places/home'
 import {armInFlat, chaseRig, flatWalls, mixRig, roomRig} from '@/lib/life/hood/places/frame'
 import {pitchAt, pitchPlay} from '@/lib/life/hood/pitchPlay'
+import {hallHeight} from '@/lib/life/hood/places/hall'
 import {standHeight} from '@/lib/life/hood/places/stand'
 import {dressHood, type HoodDress, type TalkDir} from './hood'
 import {createArena} from './acts/arena'
@@ -755,6 +756,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     if (!level.hood) return 0
     // inside the ground the rows go down below the street: their height is the plan's own (places/stand.ts)
     if (level.hood.stand) { const h = standHeight(level.hood.stand, x, z); if (h !== null) return h }
+    if (level.hood.hall) { const h = hallHeight(level.hood.hall, x, z); if (h !== null) return h }
     if (!groundMeshes) { const mats = new Set<THREE.Material>(Object.values(grounds).flat()); groundMeshes = []; scene.traverse(o => { const m = o as THREE.Mesh; if (m.isMesh && !(m as THREE.InstancedMesh).isInstancedMesh && !Array.isArray(m.material) && mats.has(m.material)) groundMeshes!.push(m) }) }
     gRay.set(gFrom.set(x, 0.9, z), gDown); gRay.far = 1.2; gHits.length = 0; gRay.intersectObjects(groundMeshes, false, gHits)
     const y = gHits.length ? Math.max(0, gHits[0]!.point.y) : 0

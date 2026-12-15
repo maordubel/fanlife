@@ -31,3 +31,21 @@ describe('the match on the pitch', () => {
     for (let s = 0.1; s < 270; s += 0.1) { const b = pitchAt(p, s).ball, d = Math.hypot(b.x - prev.x, b.z - prev.z); if (d > 8) expect(Math.hypot(b.x - (r.x0 + r.x1) / 2, b.z - (r.z0 + r.z1) / 2), `t ${s.toFixed(1)}`).toBeLessThan(1); prev = b }
   })
 })
+
+import {hallHeight, hallPlan, HALL} from '@/lib/life/hood/places/hall'
+describe('the hall is climbed (owner, 15.12.2026: depth in the hall)', () => {
+  const h = hallPlan(-60, 5, 40)
+  it('an aisle up each stand and a walk along its top row are floor; the seats beside the aisle are solid', () => {
+    for (const s of h.stands) {
+      const mid = s.face === 'z' ? {x: (s.x0 + s.x1) / 2, z: (s.z0 + s.z1) / 2} : {x: (s.x0 + s.x1) / 2, z: (s.z0 + s.z1) / 2}
+      expect(h.floor.some(r => mid.x >= r.x0 && mid.x <= r.x1 && mid.z >= r.z0 && mid.z <= r.z1), s.id).toBe(true)
+      expect(h.things.some(t => mid.x >= t.x0 && mid.x <= t.x1 && mid.z >= t.z0 && mid.z <= t.z1), s.id).toBe(false)
+    }
+  })
+  it('each row is a step up: the top row is the highest, the court is none', () => {
+    const s = h.stands[0]!, x = (s.x0 + s.x1) / 2
+    expect(hallHeight(h, x, s.z1 - 0.1)).toBeCloseTo(HALL.y + HALL.rise)
+    expect(hallHeight(h, x, s.z0 + 0.2)).toBeCloseTo(HALL.y + s.rows * HALL.rise)
+    expect(hallHeight(h, (h.court.x0 + h.court.x1) / 2, (h.court.z0 + h.court.z1) / 2)).toBeNull()
+  })
+})

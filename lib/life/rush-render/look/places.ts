@@ -20,7 +20,7 @@ import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import type {VoxelSkin} from '@/lib/life/universal/skin'
 import type {Level} from '@/lib/life/rush/level'
 import type {PlacesLook} from '@/lib/life/hood/places/worker'
-import type {HallPlan} from '@/lib/life/hood/places/hall'
+import {HALL, type HallPlan} from '@/lib/life/hood/places/hall'
 import {label, shelfShade} from './wares'
 import {painted, signMarks} from './town'
 import {streetKit, type StreetKit} from '@/lib/life/hood/era'
@@ -275,9 +275,13 @@ export function dressPlaces(c: PlacesCtx): Places {
     // the seats: each row a concrete step and a strip of seats on it (two shades, so the rows read)
     for (const s of H.stands) for (let r = 0; r < s.rows; r++) {
       const rh = (r + 1) * 0.42, d = 0.8, t = r * d
-      if (s.face === 'z') { parts.push([bx(s.x0, s.x1, 0, y + rh, s.z1 - t - d, s.z1 - t), '#8d8980'], [bx(s.x0 + 0.2, s.x1 - 0.2, y + rh, y + rh + 0.42, s.z1 - t - d + 0.1, s.z1 - t - d + 0.5), r % 2 ? seat : `#${seatDark}`]) }
-      else { const sgn = s.face === 'x0' ? 1 : -1, ex = s.face === 'x0' ? s.x1 : s.x0
-        parts.push([bx(ex - sgn * (t + d), ex - sgn * t, 0, y + rh, s.z0, s.z1), '#8d8980'], [bx(ex - sgn * (t + d - 0.1), ex - sgn * (t + d - 0.5), y + rh, y + rh + 0.42, s.z0 + 0.2, s.z1 - 0.2), r % 2 ? seat : `#${seatDark}`]) } }
+      // (each row's seats stop either side of the stand's aisle: places/hall.ts → HALL.aisle; the top row is a walk, no seats)
+      const sc = r % 2 ? seat : `#${seatDark}`, top = r === s.rows - 1, A = HALL.aisle
+      if (s.face === 'z') { const a = (s.x0 + s.x1) / 2; parts.push([bx(s.x0, s.x1, 0, y + rh, s.z1 - t - d, s.z1 - t), '#8d8980'])
+        if (!top) for (const [u, v] of [[s.x0 + 0.2, a - A], [a + A, s.x1 - 0.2]] as const) parts.push([bx(u, v, y + rh, y + rh + 0.42, s.z1 - t - d + 0.1, s.z1 - t - d + 0.5), sc]) }
+      else { const sgn = s.face === 'x0' ? 1 : -1, ex = s.face === 'x0' ? s.x1 : s.x0, a = (s.z0 + s.z1) / 2
+        parts.push([bx(ex - sgn * (t + d), ex - sgn * t, 0, y + rh, s.z0, s.z1), '#8d8980'])
+        if (!top) for (const [u, v] of [[s.z0 + 0.2, a - A], [a + A, s.z1 - 0.2]] as const) parts.push([bx(ex - sgn * (t + d - 0.1), ex - sgn * (t + d - 0.5), y + rh, y + rh + 0.42, u, v), sc]) } }
     // the band of painted panels along the foot of the stands (the club's colour, cream, a dark one)
     const panelZ = H.stands[0]!.z1, band = [ok(c.skin.p, '#8a8f99'), '#efe8d8', ok(c.skin.s, '#3b4250')]
     for (let x = ix0 + 6, i = 0; x < ix1 - 6; x += 2.4, i++) parts.push([bx(x, x + 2.3, y, y + 0.9, panelZ, panelZ + 0.06), band[i % 3]!])
