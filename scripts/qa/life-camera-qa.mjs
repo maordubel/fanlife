@@ -59,6 +59,7 @@ try {
     const row = {id: sp.id, shots: []}
     await ev(p => { const r = window.__hood; r.sim.x = p.x; r.sim.z = p.z }, sp); await sleep(2500); await settle()
     for (const k of ['KeyW', 'KeyD', 'KeyS', 'KeyA']) {
+      if (await ev(() => window.__hoodShell.screen === 'pause')) { await ev(() => window.__hoodShell.go({t: 'resume'})); await sleep(800) }
       await page.keyboard.down(k); await sleep(1300); await page.keyboard.up(k); await sleep(1800)
       const m = await ev(() => { const g = window.__hoodGl?.(), r = window.__hood; const L = g?.lens; return L ? {h: +(L.y).toFixed(2), back: +Math.hypot(L.x - r.sim.x, L.z - r.sim.z).toFixed(2), fov: L.fov, screen: window.__hoodShell.screen, pick: [[0, 0.7], [0, 0.4], [0.5, 0.5], [-0.5, 0.5]].map(([a, b]) => (window.__hoodPick?.(a, b) || []).slice(0, 2))} : null })
       row.shots.push({k, m}); await page.screenshot({path: path.join(out, `${size}-${sp.id}-${k}.jpg`), type: 'jpeg', quality: 70, timeout: 90000}).catch(() => {})
