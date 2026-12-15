@@ -1,0 +1,250 @@
+{
+ "club": "hapoel-tel-aviv",
+ "size": "desktop",
+ "minutes": 22,
+ "findings": [],
+ "screens": {
+  "title": 1,
+  "name": 1,
+  "intro": 4,
+  "film": 25,
+  "story": 1,
+  "playing": 27,
+  "pause": 3,
+  "dialogue": 1
+ },
+ "acts": {},
+ "frames": [
+  {
+   "t": 0,
+   "fps": 60,
+   "ms": 16.7,
+   "calls": 2410,
+   "tris": 542296,
+   "screen": "title",
+   "real": 4
+  },
+  {
+   "t": 16,
+   "fps": 60,
+   "ms": 16.7,
+   "calls": 447,
+   "tris": 409632,
+   "screen": "film",
+   "real": 1
+  },
+  {
+   "t": 31,
+   "fps": 60,
+   "ms": 16.7,
+   "calls": 447,
+   "tris": 409632,
+   "screen": "film",
+   "real": 1
+  },
+  {
+   "t": 46,
+   "fps": 60,
+   "ms": 16.7,
+   "calls": 447,
+   "tris": 409632,
+   "screen": "playing",
+   "real": 1
+  },
+  {
+   "t": 67,
+   "fps": 17,
+   "ms": 58.4,
+   "calls": 466,
+   "tris": 410929,
+   "screen": "playing",
+   "real": 11
+  },
+  {
+   "t": 127,
+   "fps": 19,
+   "ms": 54,
+   "calls": 410,
+   "tris": 408637,
+   "screen": "playing",
+   "real": 10
+  },
+  {
+   "t": 170,
+   "fps": 24,
+   "ms": 41.9,
+   "calls": 410,
+   "tris": 408637,
+   "screen": "playing",
+   "real": 10
+  },
+  {
+   "t": 212,
+   "fps": 18,
+   "ms": 55.1,
+   "calls": 368,
+   "tris": 434055,
+   "screen": "playing",
+   "real": 10
+  },
+  {
+   "t": 248,
+   "fps": 19,
+   "ms": 53.6,
+   "calls": 376,
+   "tris": 455084,
+   "screen": "playing",
+   "real": 10
+  },
+  {
+   "t": 283,
+   "fps": 17,
+   "ms": 58.5,
+   "calls": 389,
+   "tris": 452680,
+   "screen": "playing",
+   "real": 10
+  },
+  {
+   "t": 303,
+   "fps": 18,
+   "ms": 56.2,
+   "calls": 372,
+   "tris": 452272,
+   "screen": "playing",
+   "real": 10
+  },
+  {
+   "t": 325,
+   "fps": 19,
+   "ms": 52.6,
+   "calls": 376,
+   "tris": 385830,
+   "screen": "playing",
+   "real": 10
+  },
+  {
+   "t": 347,
+   "fps": 20,
+   "ms": 51,
+   "calls": 390,
+   "tris": 416848,
+   "screen": "playing",
+   "real": 10
+  },
+  {
+   "t": 369,
+   "fps": 20,
+   "ms": 49.7,
+   "calls": 372,
+   "tris": 390580,
+   "screen": "playing",
+   "real": 10
+  },
+  {
+   "t": 607,
+   "fps": 14,
+   "ms": 72.6,
+   "calls": 669,
+   "tris": 475282,
+   "screen": "playing",
+   "real": 11
+  },
+  {
+   "t": 659,
+   "fps": 17,
+   "ms": 58.5,
+   "calls": 562,
+   "tris": 475416,
+   "screen": "playing",
+   "real": 1
+  },
+  {
+   "t": 701,
+   "fps": 20,
+   "ms": 50.6,
+   "calls": 399,
+   "tris": 439430,
+   "screen": "playing",
+   "real": 12
+  },
+  {
+   "t": 746,
+   "fps": 22,
+   "ms": 46.4,
+   "calls": 364,
+   "tris": 435742,
+   "screen": "playing",
+   "real": 12
+  },
+  {
+   "t": 1009,
+   "fps": 12,
+   "ms": 82.8,
+   "calls": 422,
+   "tris": 403778,
+   "screen": "playing",
+   "real": 10
+  },
+  {
+   "t": 1053,
+   "fps": 13,
+   "ms": 77.7,
+   "calls": 511,
+   "tris": 697198,
+   "screen": "film",
+   "real": 8
+  },
+  {
+   "t": 1069,
+   "fps": 11,
+   "ms": 92,
+   "calls": 374,
+   "tris": 417032,
+   "screen": "playing",
+   "real": 1
+  },
+  {
+   "t": 1107,
+   "fps": 7,
+   "ms": 149.6,
+   "calls": 523,
+   "tris": 649020,
+   "screen": "playing",
+   "real": 11
+  },
+  {
+   "t": 1143,
+   "fps": 13,
+   "ms": 74.8,
+   "calls": 1181,
+   "tris": 817085,
+   "screen": "playing",
+   "real": 2
+  }
+ ],
+ "reloads": 3,
+ "ages": [
+  6
+ ],
+ "done": [],
+ "bootS": 130.7,
+ "warm": {
+  "textures": 194,
+  "programs": 377,
+  "ms": 199066,
+  "boot": 201150,
+  "at": 199066
+ },
+ "end": {
+  "screen": "playing",
+  "dlg": 0,
+  "act": false,
+  "x": -7.8588046203947615,
+  "z": 5.767728791394998,
+  "words": "",
+  "age": 6,
+  "done": 0
+ },
+ "logTail": "  ▲ Next.js 14.2.35\n  - Local:        http://localhost:3240\n\n ✓ Starting...\n ✓ Ready in 244ms\n"
+}
