@@ -131,6 +131,9 @@ import {localOf} from '@/lib/life/hood/story/script/clubs'
 import {ARRIVAL_FLAG, arrivalDue} from '@/lib/life/hood/arrival'
 import {Cine} from './Cine'
 import {CINE_AGE, CINE_NIGHT, CINE_SKIP_AFTER, cineFilm, cineFor} from '@/lib/life/hood/cine/films'
+import {CinemaLayer, type CinemaHandle} from './CinemaLayer'
+import {actCut, chapterCut, chapterOf as cinemaChapter, flashCut, FLASH_BACK_AFTER, headCut, lostNight, meetCut, reelAct, reelColdOpen, reelKiosk, reelNight, reelReplay, reelWayHome, roadCut, stageCut, voCut} from '@/lib/life/hood/cinema'
+import {PATHS} from '@/lib/life/hood/story/script/paths'
 import {cineDress, type CineDress} from '@/lib/life/hood/cine/dress'
 import type {CineFilm, CineId} from '@/lib/life/hood/cine/types'
 import {kitWearNow} from '@/lib/life/hood/kitWear'
@@ -357,6 +360,8 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   const capOn = useRef(true), [cap, setCap] = useState<Cap>(null), capRef = useRef<Cap>(null)
   const caption = useCallback((name: string) => { if (!capOn.current) return; const c = capOf(name, performance.now() / 1000, capRef.current); if (c !== capRef.current) { capRef.current = c; setCap(c) } }, [])
   const cue = useCallback((name: string) => { if (soundOn.current) soundRef.current?.play(name); caption(name) }, [caption])
+  /** the cinema layer (rule life-cinema-layer): the game played as the screenplay book's film */
+  const cinemaRef = useRef<CinemaHandle | null>(null), cinemaAct = useRef<string | null>(null), cinemaAfter = useRef<string | null>(null)
   const reducedEff = reduced || settings.reduced || osReduced
   const reducedRef = useRef(reducedEff); reducedRef.current = reducedEff
   const touchRef = useRef(touch); touchRef.current = touch
@@ -614,7 +619,20 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
     openShop('club', {m: 'heritage', i: 0}); setArchiveP(p)
   }, [shell.screen === 'playing']) // eslint-disable-line react-hooks/exhaustive-deps
   const sayRef = useRef<string | null>(null)
-  const openScript = useCallback((script: TalkScript) => { setTalk({script, id: script.start}); go({t: 'talk'}) }, [go])
+  const openScript = useCallback((script: TalkScript) => {
+    setTalk({script, id: script.start}); go({t: 'talk'})
+    // the first time somebody of the street speaks to him in this life: a freeze frame, his name, one line
+    if (!script.narration) { const ps = playRef.current.state, met = new Set(Object.keys(ps.flags).filter(k => k.startsWith('cinema:met:')).map(k => k.slice(11)))
+      const c = meetCut(script.who, met); if (c) { cinemaRef.current?.push(c); setPlay({...playRef.current, state: {...ps, flags: {...ps.flags, [`cinema:met:${script.who}`]: true}}}) } }
+  }, [go, setPlay])
+  /** a mission taken: a spine chapter gets its card (and no banner), the first step on a road gets the road's title */
+  const cinemaAccept = useCallback((mission: string): boolean => {
+    const c = chapterCut(mission)
+    if (c) { cinemaRef.current?.push(c); return true }
+    const ps = playRef.current.state, road = PATHS.find(p => p.stages.includes(mission) && !ps.flags[`cinema:road:${p.code}`])
+    if (road) { cinemaRef.current?.push(roadCut(w(`story.path.${road.code}`))); setPlay({...playRef.current, state: {...ps, flags: {...ps.flags, [`cinema:road:${road.code}`]: true}}}) }
+    return false
+  }, [w, setPlay])
 
   /** the night under a mission, when the Fitter dated it (an archive row, printed as recorded) */
   const nightOf = useCallback((id: string | null | undefined): ArchiveRef | null => (id ? nights[id] ?? null : null), [nights])
@@ -940,10 +958,16 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       showNotes(fa.notes)
       // a quest starts by his own act (notebook.ts): the next giver is not put in front of him, he has heard about him
       feelRef.current.pending = null; lookingRef.current = null; setLooking(null)
-      const cards = () => {
+      const cardsNow = () => {
         if (fa.cards.length) { setBeats(fa.cards); go({t: 'story'}) }
         else { const nx = focusOf(playRef.current); if (nx) showBanner('minor', hoodWord('hood.note.banner'), hoodWord('hood.note.banner.sub', {who: hoodWord(`hood.who.${nx.giver}`)})) }
       }
+      // the cinema layer: a night lived plays its film (the video chat's reel, when it exists), the life's last walk its
+      // way home, and the big night brings the cold open's flashes back, filled in; then the cards
+      const fid0 = fin.mission.id, slot = reelNight(fid0) ?? (fid0 === 'the-way-home' ? reelWayHome(club.id) : null)
+      const cards = () => cinemaRef.current ? cinemaRef.current.reel(slot, () => {
+        if (fid0 === FLASH_BACK_AFTER) { const c = cinemaRef.current; if (c?.hasReel(reelReplay())) c.reel(reelReplay(), cardsNow); else { c?.push(flashCut('replay')); cardsNow() } return }
+        cardsNow() }) : cardsNow()
       // the chapter's film moment comes first (the shirt handed over, the walk to the ground with Dad), then its cards
       const fid = fin.mission.kind === 'main' ? filmAfter(fin.mission.id) : null
       // a chapter the screenplay stages as a film (cine): its street film first, then the night itself; the night is lived in it
@@ -986,7 +1010,9 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       return
     }
     const cm = wantsComplication(run, playRef.current)
-    if (cm) { setPlay({...playRef.current, asked: true}); const c = complicationTalk(cm, playRef.current.state); if (c) openScript(c) }
+    if (cm) { setPlay({...playRef.current, asked: true}); const c = complicationTalk(cm, playRef.current.state); if (c) openScript(c)
+      // the narrator, years later: what happened, in his own voice (under five it is Dad's side of it: no voice)
+      cinemaRef.current?.push(voCut(w(`story.m.${cm.id}.c`), shellRef.current.name || null, {under5: playRef.current.state.age < 5})) }
     // a shared chapter's last word, on its last step (story/play.ts → wantsClose)
     else { const zm = wantsClose(run, playRef.current); if (zm) { setPlay({...playRef.current, closing: true}); const z = closeTalk(zm); if (z) openScript(z) } }
   }, [sl, setPlay, nightOf, club.id, persist, showBanner, w, go, openScript, showNotes, playFilm, playCine, cue])
@@ -1076,8 +1102,8 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
     if (a?.k === 'accepted') {
       if (pre) missRef.current = {mission: a.mission.id, at: pre}
       cue('stamp-new')
-      // one banner, the title only (the night's line would tell the result before he has lived it)
-      showBanner('major', w('story.banner.accepted'), w(`story.m.${a.mission.id}.title`), OPEN.bannerMs)
+      // one banner, the title only (the night's line would tell the result before he has lived it); a spine chapter has its card instead
+      if (!cinemaAccept(a.mission.id)) showBanner('major', w('story.banner.accepted'), w(`story.m.${a.mission.id}.title`), OPEN.bannerMs)
       setJobState(run.job); setObjIx(openStep(run)); dirty = true
       // the loading mark runs until the chapter's first step is live (the sim loop), or the cap
       openAt.current = performance.now(); performance.mark('life:accept'); setOpening(true)
@@ -1088,7 +1114,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
     if (s.effect && /^story:heist:.+:table$/.test(s.effect) && out.play !== before) window.setTimeout(() => setTableOn(true), 0)
     // one save per accept: endTalk saves when the talk ends here; a talk that goes on saves once, deferred
     if (s.node) { setTalk({...talk, id: s.node.id}); if (dirty) window.setTimeout(persist, 0) } else endTalk()
-  }, [talk, endTalk, sl, setPlay, showBanner, w, persist, showNotes, cue])
+  }, [talk, endTalk, sl, setPlay, showBanner, w, persist, showNotes, cue, cinemaAccept])
 
   /** the cards after a mission, one after another; the last one gives the street back */
   const nextBeat = useCallback(() => {
@@ -1127,11 +1153,14 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       r.sim.x = level.start.x; r.sim.z = level.start.z
       // (reduced motion, or nobody to carry him: the film is not played and the life opens at once, once)
       // (the hook is staged in its own picture: cine 'open'; the street film `on-the-shoulders` stays for the QA's film(id))
-      playCine('open', () => { r.sim.x = wake.x; r.sim.z = wake.z; r.sim.heading = wake.h; open() })
+      const shoulders = () => playCine('open', () => { r.sim.x = wake.x; r.sim.z = wake.z; r.sim.heading = wake.h; open(); cinemaRef.current?.push(stageCut('child', w)) })
+      // the cold open (City of God): flashes cut to black on a drum, then the shoulders (the video chat's reel when it exists)
+      const cn = cinemaRef.current
+      if (cn?.hasReel(reelColdOpen())) cn.reel(reelColdOpen(), shoulders); else { cn?.push(flashCut('cold')); shoulders() }
       return
     }
     open()
-  }, [freshRun, go, persist, chapterAt, club, sl, level, playCine, heroDefault, dadName])
+  }, [freshRun, go, persist, chapterAt, club, sl, level, playCine, heroDefault, dadName, w])
   const startNew = useCallback((raw: string) => { go({t: 'name', name: cleanName(raw)}) }, [go])
   /** the entry card is answered: a new life wakes to Dad calling him by name and the first goal, taught by doing; a continued life carries on */
   const entryGo = useCallback(() => {
@@ -1176,6 +1205,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   useEffect(() => { setConcLooked(false) }, [standZone])
   /** an act is over: what it left lands on the life (its flags, the grade, a keep when it makes one); the street goes on */
   const actDone = useCallback((r: ActResult) => {
+    if (cinemaAct.current) { cinemaRef.current?.push(actCut(cinemaAct.current, 'out')); cinemaAct.current = null }
     const pl = playRef.current, id = pl.plan?.split('/')[0] ?? null
     setAct(null)
     // a replayed act writes under the mission that opened it; the scene that owns the act keeps its keys (act-owner.ts)
@@ -1853,6 +1883,30 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
 
   /* the story's cards */
   const beat = screen === 'story' ? beats[0] ?? null : null
+  // the cinema layer: the narrator says the aftermath while its card is up; when it closes, the documentary inset (a spine
+  // chapter or a real night): the person today, one line, in their voice
+  const afterMission = beat?.k === 'aftermath' ? beat.mission : null
+  useEffect(() => {
+    const was = cinemaAfter.current
+    if (afterMission === was) return
+    cinemaAfter.current = afterMission
+    const cn = cinemaRef.current
+    if (!cn) return
+    if (afterMission) { cn.push(voCut(w(`story.m.${afterMission}.aftermath`), shell.name || null, {under5: play.state.age < 5})); return }
+    if (was) { const m = missionById(was); if (m) cn.push(headCut(m, {spine: cinemaChapter(was) !== null, night: reelNight(was) !== null, lost: lostNight(nights[was])}, w)) }
+  }, [afterMission, w, shell.name, play.state.age, nights])
+  // an act of the life begins (a new stage): the kiosk's story closes the last one, then the act's reel and its title
+  const stageNow = stageOfAge(play.state.age), stageWas = useRef<string | null>(null)
+  useEffect(() => {
+    const was = stageWas.current
+    stageWas.current = stageNow
+    if (was === null || was === stageNow || screen === 'boot') return
+    const cn = cinemaRef.current
+    if (!cn) return
+    cn.reel(reelKiosk(was as typeof stageNow), () => cn.reel(reelAct(stageNow), () => cn.push(stageCut(stageNow, w))))
+  }, [stageNow, screen, w])
+  // a mini-game opens: its family's cut (families.ts)
+  useEffect(() => { if (playAct && cinemaAct.current !== playAct) { cinemaAct.current = playAct; cinemaRef.current?.push(actCut(playAct, 'in')) } }, [playAct])
   // a painted Flow plate first, else THE WORKER's universal room or street (Tel Aviv's own streets only for Tel Aviv)
   // the town this club's pictures were painted for, and the people of that part of the world (rule life-flow-art)
   const flowTown = CLUB_TOWN[club.id] ?? null, folk = flowTown ? TOWN_PEOPLE[flowTown] : null
@@ -2148,7 +2202,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
         // a way picked at the table opens that prep in the street, as any accepted mission does
         const run = runRef.current!, out = applyEffect(run, sl, playRef.current, effect)
         if (out.play !== playRef.current) setPlay(out.play)
-        if (out.act?.k === 'accepted') { cue('stamp-new'); showBanner('major', w('story.banner.accepted'), w(`story.m.${out.act.mission.id}.title`), OPEN.bannerMs); setJobState(run.job); setObjIx(openStep(run)); openAt.current = performance.now(); setOpening(true) }
+        if (out.act?.k === 'accepted') { cue('stamp-new'); if (!cinemaAccept(out.act.mission.id)) showBanner('major', w('story.banner.accepted'), w(`story.m.${out.act.mission.id}.title`), OPEN.bannerMs); setJobState(run.job); setObjIx(openStep(run)); openAt.current = performance.now(); setOpening(true) }
         setTableOn(false); window.setTimeout(persist, 0) }} /> : null)(tableView(play.state, aheadOf(play.state), offersOf(play.state)))}
       {endOpen && (c => c ? <EndCard w={w} card={c} rival={rivalAtTheEnd(play.state.flags)} club={club.skin.name} page={club.id === 'hapoel-tel-aviv' ? '/life/share/share-square.png' : null} onClose={() => setEndOpen(false)} onAlbum={() => { setEndOpen(false); go({t: 'open', to: 'cupboard'}) }} onNew={() => { setEndOpen(false); persist(true); setSavedName(shell.name); go({t: 'open', to: 'pause'}); go({t: 'quit'}) }} /> : null)(endCard(play.state, {club: club.skin.name, nights, ending: play.state.flags[ENDING]}))}
       {/* the note (note.ts): before the card of a chapter whose night was a second leg, he holds the note and turns it over */}
@@ -2214,6 +2268,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       {screen === 'missed' && missFail && <MissedCard w={w} fail={missFail} onRetry={missRetry} onCarry={missCarry} />}
       {screen === 'slip' && slipFrozen.current.length > 0 && <Slip w={w} slip={slipFrozen.current} triviaHref={`${clubHref}/play`} onPaid={onSlipPaid} onClose={() => go({t: 'back'})} />}
       {cloudOpen && <CloudCard w={w} onClose={() => setCloudOpen(false)} />}
+      <CinemaLayer ref={cinemaRef} w={w} names={names} face={faceOf} cue={cue} soundOn={() => soundOn.current} duck={on => soundRef.current?.duck(on)} reduced={reducedEff} />
       {!bootGone && <Boot w={w} out={screen !== 'boot'} k={bootK} />}
       {error && <div className={css.lgErr}><section className={css.lgCard} role="alertdialog" aria-label={w('hood.boot.err')}><h2>{w('hood.brand')}</h2><p>{w('hood.err')}</p></section></div>}
     </div>
