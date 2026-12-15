@@ -26,6 +26,7 @@ import type {ActCue, ActResult} from '@/lib/life/hood/acts/acts'
 import type {ActId} from '@/lib/life/hood/story/script/types'
 import {ActShell, useActFlow} from '../acts/ActShell'
 import css from './acts3d.module.css'
+import {actControl, controlValue, controlsOf} from '@/lib/life/hood/acts/controls'
 
 type W = (k: string, extra?: Record<string, string>) => string
 /** seconds he takes to walk to his mark while the lens glides to the act's framing */
@@ -95,6 +96,15 @@ export function ActWorld({w, act, seed, mode, v, level = 0, reduced = false, anc
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
+  // U35 on a keyboard: arrows or A step the aim, Space is held for the power and let go to strike
+  useEffect(() => {
+    const ctl = controlsOf(act); if (!ctl.length) return
+    const find = (k: string) => ctl.find(c => c.keys.includes(k) || c.keys.includes(k.toLowerCase()))
+    const down = (e: KeyboardEvent) => { const c = find(e.key); if (!c || flow.phase !== 'play' || st.current.done) return; e.preventDefault(); if (c.hold && e.repeat) return; feel(actControl(st.current as never, c.id, true), 'touch', null) }
+    const up = (e: KeyboardEvent) => { const c = find(e.key); if (!c?.hold) return; e.preventDefault(); feel(actControl(st.current as never, c.id, false), 'touch', null) }
+    window.addEventListener('keydown', down); window.addEventListener('keyup', up)
+    return () => { window.removeEventListener('keydown', down); window.removeEventListener('keyup', up) }
+  }) // eslint-disable-line react-hooks/exhaustive-deps
   const s = st.current, playing = flow.phase === 'play' && !s.done, {aspect, center} = view.current
   /** a finger on the glass, 0..1 of the whole glass (the 3D picture is the whole glass, whatever covers part of it) */
   const pt = (e: React.PointerEvent) => { const r = wrap.current!.getBoundingClientRect(); return {x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height} }
@@ -126,6 +136,7 @@ export function ActWorld({w, act, seed, mode, v, level = 0, reduced = false, anc
     <div ref={wrap} className={css.wrap} data-life="hood-act3d" data-act={act} data-kind={kind} data-phase={flow.phase} data-done={s.done} data-tier={result?.tier}>
       <ActShell w={sw} act={act} flow={flow} hud={hud3d(s)} streak={streak3d(s)} outcome={outcome} canRetry={goes < WORLD_AGAIN && result?.tier !== 'clean'} reduced={reduced} aspect={aspect}
         playfield={<div className={css.surface} data-life="act3d-surface" onPointerDown={e => touch('down', e)} onPointerMove={e => touch('move', e)} onPointerUp={e => touch('up', e)} onPointerCancel={e => touch('up', e)} />}
+        controls={controlsOf(act).map(c => ({id: c.id, label: sw(c.label), hold: c.hold, value: controlValue(s as never, c.id)}))} onControl={(id, on) => { if (playing) feel(actControl(s as never, id, on), 'touch', null) }}
         tapLabel={w(`story.act3d.tap.${kind}`)} onTap={() => { juiceTouch(juice.current, {x: 0.5, y: 0.5}); feel(d.tap(s), 'touch', null) }}
         onRetry={retry} onContinue={() => onDone(d.result(s), end())} onLeave={() => onDone(d.result(s), end())}
         hint={playing ? w(d.words(s).goal) : null} />

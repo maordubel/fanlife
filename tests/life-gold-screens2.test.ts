@@ -77,3 +77,16 @@ describe('U32 · the city map', () => {
     }
   })
 })
+
+import {kickAim, kickCharge, kickHold, type KickS} from '@/lib/life/hood/acts3d/kick'
+import {newAct3d} from '@/lib/life/hood/acts3d'
+
+describe('U35 · Last Square in the street (the kerb kick): the same two controls', () => {
+  it('Aim steps across; the hold charges and the release strikes', () => {
+    const s = newAct3d('tile-flick' as never, {seed: 3}) as unknown as KickS
+    kickAim(s); expect(s.uAim).toBeCloseTo(0.4)
+    kickHold(s, true); s.t += 0.45; expect(kickCharge(s)).toBeCloseTo(0.5, 1)
+    kickHold(s, false); expect(s.shots).toBe(1); expect(s.ball.rest).toBe(false)
+    expect(actControl(s as never, 'power', true)).toEqual([])
+  })
+})
