@@ -1,0 +1,103 @@
+/**
+ * LIFE · CINEMA — the layer that makes the whole game play like the screenplay book (owner, 15.12.2026: "think as a
+ * gamer who lives a film while he plays"). Every mission of every club passes the same six beats, and each beat has a
+ * device from the five films the book is braided from:
+ *
+ *  · MEET     the first time a person speaks to him: a freeze frame, the name, one line (City of God, Trainspotting)
+ *  · CHAPTER  a chapter of the life's spine is taken: its card, "Chapter n — The story of …" (City of God)
+ *  · ACT      a mini-game opens and closes: the cut of its family (families.ts)
+ *  · TURN     the complication: the narrator's voice, years later (Forrest Gump)
+ *  · KEEP     the aftermath: the narrator says what was kept (Forrest Gump)
+ *  · HEAD     after a chapter or a real night: a documentary inset, the person today, one line (The Last Dance)
+ *  · ROAD     the first step on a road (a route, a career): its title over the street
+ *  · STAGE    a new part of the life: the act's title and the narrator's opening (the book's act openers)
+ *  · FLASH    the cold open's flashes, and their return on the big night (City of God)
+ *
+ * Pure: the host asks, this answers with cuts; it never reads the picture. A cut never takes the controls (it plays over
+ * the game, pointer events pass through) and is skippable; a head is a corner inset he can walk on under.
+ */
+import {LIFE_SPINE} from '../story/stages'
+import type {StageId} from '../story/types'
+import {familyOf, type Family} from './families'
+import {firstPerson, isSpeech} from './firstPerson'
+import {voiceable, voiceId, type VoiceRole} from './voice'
+
+export type HeadWho = 'dad' | 'mum' | 'mate' | 'kiosk' | 'neighbour' | 'elder'
+export type CinemaCut =
+  | {id: string; k: 'meet'; who: HeadWho}
+  | {id: string; k: 'chapter'; n: number; mission: string}
+  | {id: string; k: 'act'; family: Family; dir: 'in' | 'out'}
+  | {id: string; k: 'vo'; text: string; role: VoiceRole; voice: string | null}
+  | {id: string; k: 'head'; who: HeadWho; line: string; text: string; voice: string | null}
+  | {id: string; k: 'road'; road: string}
+  | {id: string; k: 'stage'; stage: StageId; n: number; text: string; voice: string | null}
+  | {id: string; k: 'flash'; set: 'cold' | 'replay'}
+
+/** how long each kind of cut stays (ms); a voiced cut stays at least as long as its voice */
+export const CUT_MS: Readonly<Record<CinemaCut['k'], number>> = {meet: 2600, chapter: 2600, act: 1400, vo: 5200, head: 6500, road: 2600, stage: 5600, flash: 4200}
+
+/** the spine's chapters in order: chapter n is the n-th slot (a fork's four ways share one chapter) */
+const CHAPTER: ReadonlyMap<string, number> = new Map(LIFE_SPINE.flatMap((slot, i) => slot.map(id => [id, i + 1] as const)))
+export const chapterOf = (mission: string): number | null => CHAPTER.get(mission) ?? null
+export const CHAPTERS = LIFE_SPINE.length
+
+let seq = 0
+const cid = (k: string) => `${k}:${Date.now().toString(36)}:${(seq++).toString(36)}`
+const hash = (s: string) => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h }
+
+/** the first time a person of the street speaks to him in this life */
+export const meetCut = (who: string, met: ReadonlySet<string>): CinemaCut | null =>
+  (['dad', 'mum', 'mate', 'kiosk', 'neighbour', 'elder'] as const).includes(who as HeadWho) && !met.has(who) ? {id: cid('meet'), k: 'meet', who: who as HeadWho} : null
+
+/** a spine chapter is taken */
+export const chapterCut = (mission: string): CinemaCut | null => { const n = chapterOf(mission); return n ? {id: cid('chapter'), k: 'chapter', n, mission} : null }
+
+/** an act opens or closes */
+export const actCut = (act: string, dir: 'in' | 'out'): CinemaCut => ({id: cid('act'), k: 'act', family: familyOf(act), dir})
+
+/** the narrator says a story line (the complication or the aftermath), years later; speech by somebody else stays theirs */
+export function voCut(text: string, typedName: string | null, opts: {under5?: boolean} = {}): CinemaCut | null {
+  if (!text || isSpeech(text) || opts.under5) return null
+  const t = firstPerson(text)
+  return {id: cid('vo'), k: 'vo', text: t, role: 'hero', voice: voiceable(t, typedName) ? voiceId('hero', t) : null}
+}
+
+const HEAD_N: Readonly<Record<HeadWho, number>> = {dad: 5, mum: 3, mate: 4, kiosk: 4, neighbour: 4, elder: 2}
+/**
+ * The documentary inset after a spine chapter or a real night: who is filmed (the one who gave it, now and then Mum or
+ * the old man of the end), and what he says. A lost night gets the words of a lost night. `word` turns a key to text.
+ */
+export function headCut(m: {id: string; giver: string}, opts: {spine: boolean; night: boolean; lost: boolean}, word: (k: string) => string): CinemaCut | null {
+  if (!opts.spine && !opts.night) return null
+  const h = hash(m.id)
+  let who: HeadWho = (['dad', 'mate', 'kiosk', 'neighbour'] as const).includes(m.giver as 'dad') ? m.giver as HeadWho : 'dad'
+  if (opts.spine && h % 5 === 0) who = h % 2 ? 'mum' : 'elder'
+  const line = opts.lost ? `cinema.loss.${h % 4}` : `cinema.head.${who}.${(h >>> 3) % HEAD_N[who]}`
+  const text = word(line)
+  return {id: cid('head'), k: 'head', who, line, text, voice: voiceId(who, text)}
+}
+
+/** the first step on a road */
+export const roadCut = (road: string): CinemaCut => ({id: cid('road'), k: 'road', road})
+
+const STAGE_N: Readonly<Record<StageId, number>> = {child: 1, teen: 2, young: 3, adult: 4}
+/** a new part of the life */
+export function stageCut(stage: StageId, word: (k: string) => string): CinemaCut {
+  const text = word(`cinema.stage.${stage}.vo`)
+  return {id: cid('stage'), k: 'stage', stage, n: STAGE_N[stage], text, voice: voiceId('hero', text)}
+}
+
+/** the cold open's flashes (before the first film of a life) and their return (on the big night) */
+export const flashCut = (set: 'cold' | 'replay'): CinemaCut => ({id: cid('flash'), k: 'flash', set})
+/** the chapter whose ending brings the flashes back, filled in */
+export const FLASH_BACK_AFTER = 'nobody-went-home'
+
+/** how long a cut holds, given how long its voice runs (seconds, when known) */
+export const cutMs = (c: CinemaCut, voiceSec: number | null = null): number => Math.max(CUT_MS[c.k], voiceSec ? Math.round(voiceSec * 1000) + 700 : 0)
+
+/** every line the layer can voice for a mission (the build script's list): the turn and the aftermath, narrator first person */
+export function missionVoiceLines(id: string, word: (k: string) => string, typedName: string | null = null): {role: VoiceRole; text: string}[] {
+  const out: {role: VoiceRole; text: string}[] = []
+  for (const k of [`story.m.${id}.c`, `story.m.${id}.aftermath`]) { const t = word(k); if (!t || t === k || isSpeech(t)) continue; const f = firstPerson(t); if (voiceable(f, typedName)) out.push({role: 'hero', text: f}) }
+  return out
+}

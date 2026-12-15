@@ -1,0 +1,96 @@
+/* LIFE · CINEMA — the layer that plays the game as the screenplay book's film (rule life-cinema-layer).
+   Over the game, never in its way: pointer events pass through, except the inset's and the reel's own buttons.
+   Tokens only, logical properties only. Reduced motion: every cut is a held frame (no movement). */
+.cnLayer { position: absolute; inset: 0; pointer-events: none; z-index: 40; overflow: hidden; font-family: var(--lg-head); color: var(--lg-cream); }
+
+/* MEET — a freeze frame: the picture drained and held, a flash, the name slammed in */
+.cnFreeze { position: absolute; inset: 0; -webkit-backdrop-filter: grayscale(1) contrast(1.25) brightness(.92); backdrop-filter: grayscale(1) contrast(1.25) brightness(.92); animation: cnFreeze var(--cn-ms) linear both; }
+.cnFreeze::before { content: ''; position: absolute; inset: 0; background: var(--lg-cream); animation: cnFlash .28s ease-out both; }
+.cnMeet { position: absolute; inset-inline-start: 0; inset-block-end: calc(18vh + var(--lg-safe-b)); max-inline-size: min(92vw, 34rem); padding-block: 10px 12px; padding-inline: 18px 26px; background: var(--lg-accent); color: var(--lg-on-accent); clip-path: polygon(0 0, 100% 0, calc(100% - 18px) 100%, 0 100%); animation: cnSlam .42s cubic-bezier(.2, 1.4, .4, 1) .12s both, cnOut .3s ease-in calc(var(--cn-ms) - .3s) forwards; }
+.cnMeet b { display: block; font-size: clamp(2rem, 8vw, 3.6rem); line-height: .92; text-transform: uppercase; letter-spacing: .01em; }
+.cnMeet span { display: block; margin-block-start: 4px; font-family: var(--lg-body); font-weight: 600; font-size: clamp(.85rem, 3.2vw, 1.05rem); line-height: 1.25; }
+.cnMeet small { display: inline-block; margin-block-start: 6px; font-size: .625rem; letter-spacing: .24em; text-transform: uppercase; opacity: .8; }
+
+/* CHAPTER — letterbox bars close in, the card types on */
+.cnBars::before, .cnBars::after { content: ''; position: absolute; inset-inline: 0; block-size: 12vh; background: var(--life-scene-black); animation: cnBar var(--cn-ms) var(--lg-ease) both; }
+.cnBars::before { inset-block-start: 0; transform-origin: 50% 0; }
+.cnBars::after { inset-block-end: 0; transform-origin: 50% 100%; }
+.cnChapter { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 6px; text-align: center; padding-inline: 20px; animation: cnFadeHold var(--cn-ms) ease both; }
+.cnChapter small { font-size: .75rem; letter-spacing: .32em; text-transform: uppercase; color: var(--lg-cream-dim); }
+.cnChapter i { font-style: normal; font-family: var(--lg-body); font-size: clamp(.9rem, 3vw, 1.1rem); letter-spacing: .08em; color: var(--lg-cream-dim); }
+.cnChapter b { font-size: clamp(2.1rem, 8.5vw, 4.6rem); line-height: .95; text-transform: uppercase; text-wrap: balance; max-inline-size: 18ch; text-shadow: 0 2px 18px var(--life-scene-black); }
+.cnChapter b::after { content: ''; display: block; block-size: 4px; inline-size: 2.2em; margin: 10px auto 0; background: var(--lg-accent); animation: cnRule .6s var(--lg-ease) .5s both; }
+
+/* ACT — the family's cut */
+.cnAct { position: absolute; inset: 0; display: grid; place-content: center; animation: cnFadeHold var(--cn-ms) ease both; }
+.cnAct b { font-size: clamp(3rem, 15vw, 8rem); line-height: .85; text-transform: uppercase; letter-spacing: -.01em; text-shadow: 0 4px 30px var(--life-scene-black); }
+.cnAct[data-family='run'] { background: repeating-conic-gradient(from 0deg at 50% 50%, color-mix(in srgb, var(--lg-cream) 22%, transparent) 0deg 1.2deg, transparent 1.2deg 7deg); -webkit-mask: radial-gradient(circle at 50% 50%, transparent 22%, var(--life-scene-black) 70%); mask: radial-gradient(circle at 50% 50%, transparent 22%, var(--life-scene-black) 70%); }
+.cnAct[data-family='run'] b { transform: skewX(-12deg); animation: cnZoom .5s cubic-bezier(.2, 1.3, .4, 1) both; }
+.cnAct[data-family='find'] { background: radial-gradient(circle at 50% 50%, transparent 18%, color-mix(in srgb, var(--life-scene-black) 70%, transparent) 19%, color-mix(in srgb, var(--life-scene-black) 70%, transparent) 100%); animation: cnIris var(--cn-ms) var(--lg-ease) both; }
+.cnAct[data-family='hands'] { background: radial-gradient(ellipse at 50% 55%, transparent 30%, color-mix(in srgb, var(--life-scene-black) 78%, transparent) 100%); }
+.cnAct[data-family='hands'] b { font-family: var(--lg-body); font-style: italic; font-weight: 600; text-transform: none; font-size: clamp(1.6rem, 6vw, 3rem); }
+.cnAct[data-family='voice'] { background: linear-gradient(to top, color-mix(in srgb, var(--lg-accent) 45%, transparent), transparent 45%); }
+.cnAct[data-family='voice'] b { animation: cnPulse .45s ease-in-out 3; }
+.cnAct[data-family='record'] { border-inline: 22px solid var(--life-scene-black); background: repeating-linear-gradient(to bottom, transparent 0 18px, var(--lg-cream-dim) 18px 26px) 0 0 / 14px 100% no-repeat, repeating-linear-gradient(to bottom, transparent 0 18px, var(--lg-cream-dim) 18px 26px) 100% 0 / 14px 100% no-repeat; }
+.cnAct[data-family='record'] b { font-family: var(--lg-body); font-size: clamp(1.2rem, 4.6vw, 2rem); letter-spacing: .3em; }
+.cnAct[data-family='record'] b::before { content: ''; display: inline-block; inline-size: .55em; block-size: .55em; margin-inline-end: .5em; border-radius: 50%; background: var(--lg-deny); animation: cnBlink .8s steps(2) infinite; }
+
+/* VO — the narrator, lower third, while he speaks */
+.cnVo { position: absolute; inset-inline: 0; inset-block-end: calc(4vh + var(--lg-safe-b)); margin-inline: auto; inline-size: fit-content; max-inline-size: min(100% - 28px, 40rem); padding-block: 8px 10px; padding-inline: 14px; text-align: center; font-family: var(--lg-body); font-style: italic; font-weight: 600; font-size: clamp(1rem, 3.6vw, 1.35rem); line-height: 1.3; text-wrap: balance; color: var(--lg-cream); background: color-mix(in srgb, var(--life-scene-black) 55%, transparent); border-radius: 6px; animation: cnUp .5s var(--lg-ease) both, cnOut .4s ease-in calc(var(--cn-ms) - .4s) forwards; }
+.cnVo small { display: block; font-family: var(--lg-head); font-style: normal; font-size: .5625rem; letter-spacing: .3em; text-transform: uppercase; color: var(--lg-accent); }
+
+/* HEAD — the documentary inset: the person today, a warm lamp, one line */
+.cnHead { pointer-events: auto; position: absolute; inset-inline-end: 12px; inset-block-start: calc(64px + var(--lg-safe-t)); inline-size: min(78vw, 22rem); display: grid; grid-template-columns: 76px 1fr; gap: 10px; padding: 10px; border-radius: 10px; background: radial-gradient(circle at 20% 30%, color-mix(in srgb, var(--lg-accent) 22%, transparent), transparent 60%), color-mix(in srgb, var(--life-scene-black) 82%, transparent); box-shadow: 0 16px 40px color-mix(in srgb, var(--life-scene-black) 60%, transparent); animation: cnSlide .5s var(--lg-ease) both, cnOut .4s ease-in calc(var(--cn-ms) - .4s) forwards; }
+.cnHead img, .cnHead .cnFace { inline-size: 76px; block-size: 96px; object-fit: cover; border-radius: 6px; filter: sepia(.25) saturate(.9) contrast(1.05); }
+.cnHead .cnFace { background: color-mix(in srgb, var(--lg-cream) 14%, transparent); }
+.cnHead small { display: block; font-size: .5625rem; letter-spacing: .24em; text-transform: uppercase; color: var(--lg-accent); }
+.cnHead em { display: block; margin-block: 2px 6px; font-style: normal; font-family: var(--lg-body); font-size: .75rem; color: var(--lg-cream-dim); }
+.cnHead q { display: block; font-family: var(--lg-body); font-size: .95rem; line-height: 1.3; font-weight: 600; }
+.cnHead button { position: absolute; inset-block-start: -10px; inset-inline-end: -6px; min-inline-size: 44px; min-block-size: 44px; border: 0; border-radius: 22px; background: transparent; color: var(--lg-cream-dim); font-size: 1.1rem; }
+
+/* ROAD — a road opens: its title slides in at the top */
+.cnRoad { position: absolute; inset-inline-start: 0; inset-block-start: calc(58px + var(--lg-safe-t)); padding-block: 8px; padding-inline: 16px 22px; background: color-mix(in srgb, var(--life-scene-black) 70%, transparent); border-inline-start: 5px solid var(--lg-accent); animation: cnSlide .5s var(--lg-ease) both, cnOut .35s ease-in calc(var(--cn-ms) - .35s) forwards; }
+.cnRoad small { display: block; font-size: .5625rem; letter-spacing: .3em; text-transform: uppercase; color: var(--lg-cream-dim); }
+.cnRoad b { font-size: clamp(1.2rem, 5vw, 1.8rem); text-transform: uppercase; }
+
+/* STAGE — a new act of the life: its number, its question, the narrator */
+.cnStage { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 8px; padding-inline: 22px; text-align: center; background: linear-gradient(to bottom, color-mix(in srgb, var(--life-scene-black) 85%, transparent), color-mix(in srgb, var(--life-scene-black) 40%, transparent) 50%, color-mix(in srgb, var(--life-scene-black) 85%, transparent)); animation: cnFadeHold var(--cn-ms) ease both; }
+.cnStage small { font-size: .8rem; letter-spacing: .4em; text-transform: uppercase; color: var(--lg-accent); }
+.cnStage b { font-size: clamp(2rem, 8vw, 4.4rem); line-height: .95; text-transform: uppercase; max-inline-size: 16ch; text-wrap: balance; }
+.cnStage p { margin: 6px 0 0; max-inline-size: 34rem; font-family: var(--lg-body); font-style: italic; font-size: clamp(.95rem, 3.4vw, 1.2rem); line-height: 1.35; color: var(--lg-cream-dim); animation: cnUp .8s var(--lg-ease) .9s both; }
+
+/* FLASH — the cold open: words cut to black on the drum */
+.cnFlash { pointer-events: auto; position: absolute; inset: 0; display: grid; place-content: center; padding-inline: 24px; background: var(--life-scene-black); animation: cnFadeHold var(--cn-ms) ease both; }
+.cnFlash span { grid-area: 1 / 1; text-align: center; font-size: clamp(1.6rem, 7vw, 3.6rem); line-height: 1; text-transform: uppercase; opacity: 0; animation: cnBeat .5s steps(1) both; }
+.cnFlash p { grid-area: 1 / 1; align-self: end; margin: 0; padding-block-start: 70vh; font-family: var(--lg-body); font-style: italic; font-size: clamp(1rem, 3.6vw, 1.3rem); color: var(--lg-cream-dim); text-align: center; opacity: 0; animation: cnUp .6s var(--lg-ease) both; }
+
+/* REEL — a transition video from the video chat (reels.ts): letterboxed, skippable after its first second */
+.cnReel { pointer-events: auto; position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; background: var(--life-scene-black); animation: cnFadeHold var(--cn-ms) ease both; }
+.cnReel video { inline-size: 100%; block-size: 100%; object-fit: cover; }
+.cnReel button { position: absolute; inset-block-start: calc(10px + var(--lg-safe-t)); inset-inline-end: 12px; min-block-size: 44px; min-inline-size: 64px; padding-inline: 14px; border-radius: 22px; border: 1px solid var(--lg-line); background: var(--lg-glass); color: var(--lg-cream-dim); letter-spacing: .14em; text-transform: uppercase; font-size: .75rem; }
+
+@keyframes cnFreeze { 0%, 88% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes cnFlash { from { opacity: .85; } to { opacity: 0; } }
+@keyframes cnSlam { from { transform: translateX(-110%); } to { transform: none; } }
+@keyframes cnOut { to { opacity: 0; } }
+@keyframes cnBar { 0% { transform: scaleY(0); } 18%, 82% { transform: scaleY(1); } 100% { transform: scaleY(0); } }
+@keyframes cnFadeHold { 0% { opacity: 0; } 10%, 85% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes cnRule { from { transform: scaleX(0); } to { transform: none; } }
+@keyframes cnZoom { from { transform: skewX(-12deg) scale(2.4); opacity: 0; } to { transform: skewX(-12deg) scale(1); opacity: 1; } }
+@keyframes cnIris { 0% { transform: scale(3); } 30%, 100% { transform: scale(1); } }
+@keyframes cnPulse { 50% { transform: scale(1.08); } }
+@keyframes cnBlink { 50% { opacity: 0; } }
+@keyframes cnUp { from { transform: translateY(14px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes cnSlide { from { transform: translateX(30px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes cnBeat { 0% { opacity: 1; } 100% { opacity: 0; } }
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .cnHead { inset-block-start: calc(12px + var(--lg-safe-t)); inline-size: min(46vw, 22rem); }
+  .cnMeet { inset-block-end: calc(10vh + var(--lg-safe-b)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cnLayer *, .cnLayer *::before, .cnLayer *::after { animation: none !important; }
+  .cnFreeze::before, .cnBars::before, .cnBars::after { display: none; }
+  .cnFlash span { opacity: 0; }
+  .cnFlash span:last-of-type, .cnFlash p { opacity: 1; }
+}
