@@ -1641,10 +1641,24 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
             if (k > bestK + 0.08) { best = a; bestK = k } if (k >= 0.95) break }
           filmTurn = best }
         const q = turn(c.x, c.z, filmTurn), l = turn(c.lx, c.lz, filmTurn), A = armInFlat(hmF, {x: H.x, y: chestY, z: H.z}, {x: q.x, y: c.y, z: q.z}, flatWallList)
-        c = {...c, x: A.x, y: Math.min(hmF.y + hmF.ceiling - 0.2, c.y), z: A.z, lx: l.x, lz: l.z} }
+        // and it looks at HIM: in a room the picture is the boy, not the far side of a street that is not there
+        const close = film.lens === 'close', ly = H.y + (child ? (close ? 1.05 : 0.85) : (close ? 1.5 : 1.25))
+        c = {...c, x: A.x, y: Math.min(hmF.y + hmF.ceiling - 0.2, close ? Math.min(c.y, ly + 0.15) : c.y), z: A.z, lx: H.x + (l.x - H.x) * 0.04, ly, lz: H.z + (l.z - H.z) * 0.04} }
       if (film.cut) { camPos.set(c.x, c.y, c.z); camLook.set(c.lx, c.ly, c.lz); cam.fov = c.fov }
       else { camPos.lerp(tmp.set(c.x, c.y, c.z), Math.min(1, dt * 6)); camLook.lerp(tmp3.set(c.lx, c.ly, c.lz), Math.min(1, dt * 6)); cam.fov += (c.fov - cam.fov) * Math.min(1, dt * 5) }
       cam.position.copy(camPos); cam.lookAt(camLook)
+      // a single piece of his furniture between the lens and him is put away for the shot (as the chase does below)
+      for (const o of seeThrough) o.visible = true
+      seeThrough.length = 0
+      if (hmF) { const hp = homeGroup ??= scene.getObjectByName('home') ?? null
+        if (hp) { chest.set(hero.position.x, hero.position.y + (child ? 0.9 : 1.3), hero.position.z); rayDir.subVectors(chest, cam.position); const len = rayDir.length()
+          if (len > 0.5) { rayCaster.set(cam.position, rayDir.divideScalar(len)); rayCaster.near = 0; rayCaster.far = len - 0.35
+            for (const h of rayCaster.intersectObject(hp, true)) { const o = h.object as THREE.Mesh
+              if (!o.isMesh || o.userData.role === 'cut' || !o.visible || (o as THREE.InstancedMesh).isInstancedMesh) continue
+              if (!o.geometry.boundingBox) o.geometry.computeBoundingBox()
+              const bb = o.geometry.boundingBox!, hgt = (bb.max.y - bb.min.y) * o.scale.y; if (hgt < 0.35 || hgt > 2.6) continue
+              o.visible = false; seeThrough.push(o) }
+            rayCaster.far = Infinity } } }
     } else if (af && arena) {
       // the act's framing: the lens glides there from wherever it was (nothing loads), then holds on the act
       const c = arena.cam(af), k = Math.min(1, dt * c.rate)
