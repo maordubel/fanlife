@@ -34,6 +34,16 @@ export function chaseRig(dusk: boolean, child: boolean, speed = 0): Rig {
     ? {back: 4.3 + speed * 0.12, high: (child ? 1.85 : 2.2) + speed * 0.02, side: 0.55, ahead: 8, lookY: child ? 0.75 : 1.05, fov: 58 + Math.min(speed, 10) * 1.0}
     : {back: 3.1 + speed * 0.1, high: (child ? 1.55 : 1.85) + speed * 0.02, side: 0.75, ahead: 7, lookY: 1.45, fov: 54 + Math.min(speed, 10) * 1.2}
 }
+/** the rig in a room (owner, 15.12.2026: "entering a room from the street zooms in and holds closer to his back: a smaller
+ *  world inside than the big one outside"): close behind him, at a grown man's eye, looking just past him */
+export function roomRig(child: boolean, speed = 0): Rig {
+  return {back: 2.25 + speed * 0.05, high: child ? 1.5 : 1.8, side: 0.2, ahead: 4.5, lookY: child ? 0.7 : 1.0, fov: 56 + Math.min(speed, 6) * 0.6}
+}
+/** between the street's rig and a room's, as he goes through the door (`k` 0 outside .. 1 inside, already eased) */
+export function mixRig(a: Rig, b: Rig, k: number): Rig {
+  const m = (x: number, y: number) => x + (y - x) * k
+  return {back: m(a.back, b.back), high: m(a.high, b.high), side: m(a.side, b.side), ahead: m(a.ahead, b.ahead), lookY: m(a.lookY, b.lookY), fov: m(a.fov, b.fov)}
+}
 /** where the rig puts the lens and what it looks at, for him at `at` and the lens's yaw (atan2(x, z) of its direction) */
 export function rigPose(at: {x: number; z: number}, yaw: number, r: Rig): {x: number; y: number; z: number; lx: number; ly: number; lz: number} {
   const fx = Math.sin(yaw), fz = Math.cos(yaw)

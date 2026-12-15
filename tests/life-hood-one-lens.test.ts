@@ -58,7 +58,7 @@ describe('LIFE · one lens at home and at school', () => {
     const stage = readFileSync('lib/life/rush-render/stage.ts', 'utf8')
     // ONE camera everywhere (owner, 15.12.2026): a mission's lens request no longer changes the picture; every room is the chase rig
     expect(stage).not.toMatch(/view\.hood\?\.lens === 'corner'/)
-    expect(stage).not.toMatch(/armInFlat\(|schoolLens\(/)
+    expect(stage).not.toMatch(/schoolLens\(/)
   })
   it('takes the ceiling off and cuts the walls on the lens side down while it films, and puts them back', () => {
     const scene = new THREE.Scene(), keep = <T,>(x: T) => x
