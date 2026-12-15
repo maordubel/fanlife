@@ -82,6 +82,8 @@ try {
   const url = `${base}/qa/life-world?club=${club}&start=title&quality=lite`
   await page.goto(url, {waitUntil: 'domcontentloaded', timeout: 180000})
   await page.waitForFunction(() => !!window.__hoodShell, null, {timeout: 240000, polling: 1000})
+  const tb = Date.now(); await page.waitForFunction(() => window.__hoodShell?.screen && window.__hoodShell.screen !== 'boot', null, {timeout: 300000, polling: 500}).catch(() => {}); rep.bootS = Math.round((Date.now() - tb) / 100) / 10
+  rep.warm = await ev(() => window.__hoodShell?.warm ?? null)
   T0 = Date.now()
   let sig = '', since = Date.now(), lastGl = 0, lastReload = Date.now(), lastStuckSig = ''
   while (Date.now() - T0 < MIN * 60000) {
@@ -94,7 +96,7 @@ try {
     if (now !== sig) { sig = now; since = Date.now() }
     else if (Date.now() - since > STUCK_S * 1000 && s.screen !== 'playing' && lastStuckSig !== sig) { lastStuckSig = sig; await find('stuck', {screen: s.screen, words: s.words}); await page.keyboard.press('Escape'); since = Date.now() }
     // frames
-    if (Date.now() - lastGl > 15000) { lastGl = Date.now(); const g = await ev(() => window.__hoodGl?.()); if (g) rep.frames.push({t: Math.round((Date.now() - T0) / 1000), fps: g.fps, ms: g.ms, calls: g.calls, tris: g.triangles, screen: s.screen}) }
+    if (Date.now() - lastGl > 15000) { lastGl = Date.now(); const g = await ev(() => window.__hoodGl?.()); if (g) rep.frames.push({t: Math.round((Date.now() - T0) / 1000), fps: g.fps, ms: g.ms, calls: g.calls, tris: g.triangles, screen: s.screen, real: await ev(() => new Promise(res => { let n = 0; const t0 = performance.now(); const f = () => { n++; if (performance.now() - t0 < 1000) requestAnimationFrame(f); else res(n) }; requestAnimationFrame(f) }))}) }
     // a reload now and then (a phone that dropped the tab): he must come back to Continue and to where he was
     if (Date.now() - lastReload > 6 * 60000 && s.screen === 'playing' && !s.dlg && !s.act) {
       lastReload = Date.now(); rep.reloads++
@@ -108,6 +110,7 @@ try {
     if (s.act) { await playAct(); continue }
     if (s.screen === 'title') { await ev(() => [...document.querySelectorAll('button')].find(x => /continue|new life/i.test(x.textContent || ''))?.click()); await sleep(1500); continue }
     if (s.screen === 'name') { const i = await page.$('input'); if (i) { await i.fill('Avi'); await page.keyboard.press('Enter') } else await answer(); await sleep(1500); continue }
+    if (['settings', 'help', 'map', 'bag', 'cupboard', 'album', 'notebook', 'slip'].includes(s.screen) && !s.dlg) { await page.keyboard.press(rnd() < 0.5 ? 'Escape' : 'Escape'); await sleep(900); continue }
     if (s.screen !== 'playing' || s.dlg) {
       // a restless player: sometimes Escape or Back instead of the button
       const r = rnd()
@@ -119,8 +122,12 @@ try {
     // in the street
     const r = rnd()
     if (r < 0.55) {
-      const k = pick(['KeyW', 'KeyW', 'KeyW', 'KeyA', 'KeyD', 'KeyS'])
-      const a = await look(); await holdKey(k, 1500 + rnd() * 2500); const b = await look()
+      // mostly he follows the glass's arrow (the next corner on the way to whoever has the mission), sometimes he wanders
+      const nav = rnd() < 0.8 ? await ev(() => { const n = window.__hoodShell.nav?.(), r = window.__hood; return n && n.way && n.yaw !== null ? {wx: n.way.x - r.sim.x, wz: n.way.z - r.sim.z, yaw: n.yaw} : null }) : null
+      let k = pick(['KeyW', 'KeyW', 'KeyW', 'KeyA', 'KeyD', 'KeyS'])
+      if (nav) { const fx = Math.sin(nav.yaw), fz = Math.cos(nav.yaw), f = nav.wx * fx + nav.wz * fz, rr = -nav.wx * fz + nav.wz * fx
+        k = Math.abs(f) >= Math.abs(rr) ? (f > 0 ? 'KeyW' : 'KeyS') : (rr > 0 ? 'KeyD' : 'KeyA') }
+      const a = await look(); await holdKey(k, 900 + rnd() * 1400); const b = await look()
       if (a && b && a.screen === 'playing' && b.screen === 'playing' && !b.dlg && !b.act && Math.hypot((b.x ?? 0) - (a.x ?? 0), (b.z ?? 0) - (a.z ?? 0)) < 0.05) {
         let moved = false
         for (const d of ['KeyW', 'KeyS', 'KeyA', 'KeyD']) { const c = await look(); await holdKey(d, 1800); const e = await look(); if (!c || !e || e.screen !== 'playing' || e.dlg) { moved = true; break } if (Math.hypot(e.x - c.x, e.z - c.z) > 0.05) { moved = true; break } }
