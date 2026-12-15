@@ -12,7 +12,7 @@ import {readEbay,updateEbay,ebayClient,ebaySecret} from './store'
 import {ebayDescription,ebayPrice,ebayTitle,fillAspects,listingVariants,monthKey,nameFree,pickForEbay,regulatoryOf,type AspectMeta} from './plan'
 import {CURRENCY,ownSku,pfSku,printSku,readSku,type EbayDoc,type EbayListing,type EbayOrder,type OwnItem} from './types'
 import {readPf,pfClient} from '../printful/store'
-import type {PfProduct} from '../printful/types'
+import {lasting,type PfProduct} from '../printful/types'
 
 /**
  * THE eBay CHANNEL'S HOURLY RUN (owner, 7.12.2026: "full automation; my only part is paying for an order and sending it to print").
@@ -69,7 +69,7 @@ export async function setup(api:Ebay,d:EbayDoc):Promise<string[]>{
    ...(s.services.abroad?[{optionType:'INTERNATIONAL',costType:'FLAT_RATE',shippingServices:[{shippingServiceCode:s.services.abroad,freeShipping:true,sortOrder:1,shipToLocations:{regionIncluded:[{regionName:'EUROPE'}]}}]}]:[])]})
  // a service code eBay refuses (15.12.2026: "LSAS-Validierung fehlgeschlagen : DE_DHLPaketInternational") is swapped for the
  // marketplace's documented one, or dropped, so the next policy attempt goes through instead of failing every hour
- const fix=(e:unknown)=>{const m=String((e as Error)?.message??'');for(const k of ['abroad','home'] as const){const code=s.services[k];if(code&&m.includes(code)){const alt=KNOWN_SERVICES[mp]?.[k];s.services[k]=alt&&alt!==code?alt:null;notes.push(`eBay refused ${code}; using ${s.services[k]??'none'}.`)}};throw e}
+ const fix=(e:unknown)=>{const m=String((e as Error)?.message??'');for(const k of ['abroad','home'] as const){const code=s.services[k];if(code&&new RegExp(`\\b${code}\\b`).test(m)){const alt=KNOWN_SERVICES[mp]?.[k];s.services[k]=alt&&alt!==code?alt:null;notes.push(`eBay refused ${code}; using ${s.services[k]??'none'}.`)}};throw e}
  if(s.services.home){
   if(!s.policies.fulfillment){const f=await find('fulfillment','FAN LIFE printed to order');s.policies.fulfillment=f?.fulfillmentPolicyId??(await api.createPolicy('fulfillment',ship('FAN LIFE printed to order',5)).catch(fix)).fulfillmentPolicyId??null}
   if(!s.policies.ownShipping){const f=await find('fulfillment','FAN LIFE from the owner');s.policies.ownShipping=f?.fulfillmentPolicyId??(await api.createPolicy('fulfillment',ship('FAN LIFE from the owner',3)).catch(fix)).fulfillmentPolicyId??null}
@@ -135,7 +135,7 @@ export async function listPf(api:Ebay,d:EbayDoc,p:PfProduct,ctx:{tree:string;nam
  const cat=await categoryOf(api,d,ctx.tree,`pf-${p.catalogId}`,`${p.catalogTitle.replace(/All-Over Print/i,'').trim()} football`)
  const meta=await aspectsFor(api,ctx.tree,cat),place=await pfPlace(api),price=ebayPrice(p.cost,0,d.settings)
  const sizeName=meta.find(m=>/size|größe|grösse|taille|taglia|talla/i.test(m.name)&&!/type|typ/i.test(m.name))?.name??'Size'
- const images=[...p.images,...(p.back?[p.back]:[])].slice(0,12),group=p.sizes.length>1,key=`GF-${p.id}`.slice(0,50),skus=p.sizes.map(z=>pfSku(z.id)),words=`${title} ${p.catalogTitle} ${p.description}`
+ const images=[...p.images,...(p.back?[p.back]:[])].filter(lasting).slice(0,12),group=p.sizes.length>1,key=`GF-${p.id}`.slice(0,50),skus=p.sizes.map(z=>pfSku(z.id)),words=`${title} ${p.catalogTitle} ${p.description}`
  for(const z of p.sizes){const aspects=fillAspects(meta,{brand:'FAN LIFE',size:z.label,colour:'Multicolour',words});if(group)aspects[sizeName]=[z.label]
   await api.putItem(pfSku(z.id),{condition:'NEW',availability:{shipToLocationAvailability:{quantity:10}},product:{title,description:desc.replace(/<[^>]+>/g,' ').slice(0,3900),imageUrls:images,aspects}})}
  if(group){const common=fillAspects(meta.filter(m=>m.name!==sizeName),{brand:'FAN LIFE',colour:'Multicolour',words})
@@ -145,7 +145,7 @@ export async function listPf(api:Ebay,d:EbayDoc,p:PfProduct,ctx:{tree:string;nam
  return {productId:p.id,sku:group?key:skus[0]!,group,skus,offerIds,listingId,price,currency:CURRENCY[d.settings.marketplace],status:'listed',at:new Date().toISOString(),images}
 }
 /** a full-print listing is behind its product when the product's photos are no longer the ones it went up with */
-export const staleListing=(l:Pick<EbayListing,'images'>,p:Pick<PfProduct,'images'|'back'>)=>{const now=[...p.images,...(p.back?[p.back]:[])].slice(0,12);return !!now.length&&JSON.stringify(now)!==JSON.stringify(l.images??[])}
+export const staleListing=(l:Pick<EbayListing,'images'>,p:Pick<PfProduct,'images'|'back'>)=>{const now=[...p.images,...(p.back?[p.back]:[])].filter(lasting).slice(0,12);return !!now.length&&JSON.stringify(now)!==JSON.stringify(l.images??[])}
 /** PUT THE OWNER'S OWN ITEM ON eBay (from the desk): his photos, his words, his price; he posts it himself */
 export async function listOwnItem(id:string):Promise<OwnItem>{
  const d0=await readEbay(),api=await ebayClient(d0.settings.marketplace);if(!api)throw new Error('eBay is not connected yet.')
