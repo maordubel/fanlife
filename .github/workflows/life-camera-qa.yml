@@ -1,0 +1,43 @@
+# LIFE soak (engine round): a restless bot plays the real build for twenty minutes per screen and club; findings and shots go to branch life-cam-shots/<size>-<club>.
+name: LIFE camera QA
+on:
+  push:
+    branches: [claude/life-camera-qa]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  soak:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        size: [phone, desktop]
+        club: [hapoel-tel-aviv]
+    env:
+      NODE_OPTIONS: --max-old-space-size=9216
+      NEXT_PUBLIC_FAN_LIFE_EVALUATION: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22', cache: npm}
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Soak
+        timeout-minutes: 40
+        run: node scripts/qa/life-camera-qa.mjs
+        env:
+          QA_OUT: /tmp/life-cam
+          QA_SIZE: ${{ matrix.size }}
+          QA_CLUB: ${{ matrix.club }}
+          QA_MIN: '22'
+      - name: Push the findings
+        if: always()
+        run: |
+          B="life-cam-shots/${{ matrix.size }}-${{ matrix.club }}"
+          cd /tmp/life-cam && git init -q && git checkout -q -b "$B"
+          git config user.name "life-soak" && git config user.email "actions@github.com"
+          git add -A && git commit -qm "soak ${{ matrix.size }} ${{ matrix.club }}" || exit 0
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" "$B"
