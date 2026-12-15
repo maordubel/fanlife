@@ -78,12 +78,12 @@ try {
   await closeAct()
   // U35 Last Square
   note('act-open-before-tile', await page.evaluate(() => !!document.querySelector('[data-life="hood-act"]')))
-  await sh(() => window.__hoodShell.act('tile-flick')); await sleep(2500); await sh(() => document.querySelector('[data-life="act-play"]')?.click()); await sleep(3500)
+  await sh(() => window.__hoodShell.act('tile-flick')); for (let k = 0; k < 15 && !(await page.$('[data-life="act-play"]')); k++) await sleep(1000); await sh(() => document.querySelector('[data-life="act-play"]')?.click()); await sleep(3500)
   note('tile-controls', await page.evaluate(() => [...document.querySelectorAll('[data-life^="act-ctl-"]')].map(b => b.textContent)))
   const pw = await page.$('[data-life="act-ctl-power"]'); if (pw) { await sh(() => document.querySelector('[data-life="act-ctl-aim"]')?.click()); const b = await pw.boundingBox(); await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2); await page.mouse.down(); await sleep(500); await shot('6-tile-power'); await page.mouse.up() }
   await sleep(1500); await closeAct()
   // U17 aftermath
-  await sh(() => window.__hoodShell.after('the-way-in')); await sleep(2500)
+  await clear(); await sh(() => window.__hoodShell.after('the-way-in')); for (let k = 0; k < 10 && !(await page.$('[data-life="hood-story-remember"]')); k++) await sleep(1000)
   note('remember', await page.evaluate(() => document.querySelector('[data-life="hood-story-remember"]')?.textContent || null))
   await shot('7-aftermath'); await sh(() => document.querySelector('[data-life="hood-story-remember"]')?.click()); await sleep(800)
   note('remembered', await page.evaluate(() => document.querySelector('[data-life="hood-story-remember"]')?.textContent || null))
