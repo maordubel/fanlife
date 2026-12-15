@@ -1693,7 +1693,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
         while (fm.cues.length && fm.cues[0]!.at <= fm.t) cue(fm.cues.shift()!.cue)
         const fr = fm.reveal ? revealFrame(fm.reveal.id, fm.reveal.shots, fm.t, fm.world, fm.shot) : filmFrame(fm.id, fm.t, fm.world, fm.shot)
         fm.frame = fr
-        if (fr.shot !== fm.shot) { if (fr.mark === 'turn') { turnRef.current?.(); turnRef.current = null } fm.shot = fr.shot; setGlass({shot: fr.shot, caption: fr.caption, insert: fr.insert, inPicture: !!fr.prop && !!shirtRef.current && fr.insert !== 'shirt', prompt: lookPrompt(fm.id, fr.shot)}) }
+        if (fr.shot !== fm.shot) { if (fr.mark === 'turn') { turnRef.current?.(); turnRef.current = null } fm.shot = fr.shot; setGlass({fx: fr.fx, shot: fr.shot, caption: fr.caption, insert: fr.insert, inPicture: !!fr.prop && !!shirtRef.current && fr.insert !== 'shirt', prompt: lookPrompt(fm.id, fr.shot)}) }
         { const len = fm.reveal ? revealLength(fm.reveal.shots) : filmLength(fm.id)
           if (fm.t >= len && speaking.current && fm.t < len + 6) fm.t = Math.min(fm.t, len + 6)
           else if (fm.t >= len) { endFilmRef.current(); return } }

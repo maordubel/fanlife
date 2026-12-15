@@ -19,7 +19,7 @@ describe('LIFE · bridges: the transitions of a life (lib/life/hood/film.ts)', (
   it('is short, as THE WORKER\'s cuts were: at most eight seconds, no shot over 2.9, every shot with its lens', () => {
     for (const id of BRIDGE_IDS) { const act = ACT_IDS.includes(id)
       expect(filmLength(id), id).toBeLessThanOrEqual(act ? ACT_MAX : BRIDGE_MAX); expect(filmLength(id), id).toBeGreaterThan(2)
-      const shots = filmShots(id); expect(shots.length, id).toBeGreaterThanOrEqual(2); expect(shots.length, id).toBeLessThanOrEqual(act ? 8 : 4)
+      const shots = filmShots(id); expect(shots.length, id).toBeGreaterThanOrEqual(2); expect(shots.length, id).toBeLessThanOrEqual(act ? 10 : 4)
       for (const s of shots) { expect(s.dur, id).toBeLessThanOrEqual(act ? ACT_SHOT_MAX : BRIDGE_SHOT_MAX); expect(s.dur, id).toBeGreaterThanOrEqual(1); expect(s.lens, id).not.toBeNull() }
       for (const f of frames(id)) expect(f.lens, id).toBeTruthy()
     }
