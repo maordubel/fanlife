@@ -1,0 +1,37 @@
+# LIFE voice: the same narrator line in four Kokoro voices (free, open weights), for the owner to choose
+name: LIFE voice kokoro
+on:
+  push:
+    branches: [claude/life-voice-sample]
+    paths: [.github/workflows/life-voice-kokoro.yml]
+permissions:
+  contents: write
+jobs:
+  kokoro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng ffmpeg
+      - run: pip install -q "kokoro>=0.9" soundfile
+      - name: Render
+        run: |
+          mkdir -p /tmp/k && cd /tmp/k
+          python3 - <<'PY'
+          from kokoro import KPipeline
+          import soundfile as sf, numpy as np
+          line = "The street was already up before me. ... The street was always up before me."
+          for lang, voices in (('b', ['bm_george', 'bm_fable', 'bm_lewis', 'bm_daniel']), ('a', ['am_michael', 'am_onyx'])):
+              p = KPipeline(lang_code=lang)
+              for v in voices:
+                  parts = [a for _, _, a in p(line, voice=v, speed=0.88)]
+                  sf.write(f'{v}.wav', np.concatenate(parts), 24000)
+          PY
+          for f in *.wav; do ffmpeg -loglevel error -y -i $f -af "highpass=f=70,acompressor=threshold=-18dB:ratio=2.5,loudnorm=I=-16:TP=-1.5" -c:a libopus -b:a 64k ${f%.wav}.ogg; rm $f; done
+          ls -la
+      - name: Push
+        run: |
+          cd /tmp/k && git init -q && git checkout -q -b life-voice-shots/kokoro
+          git config user.name life-voice && git config user.email actions@github.com
+          git add -A && git commit -qm kokoro && git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" life-voice-shots/kokoro
