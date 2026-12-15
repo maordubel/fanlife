@@ -74,14 +74,17 @@ export function dressVenue(c: VenueCtx): VenueDress {
         for (const e of [{x0: ins.x0, x1: ins.x1, z0: ins.z0, z1: ins.z0 + 0.08}, {x0: ins.x0, x1: ins.x1, z0: ins.z1 - 0.08, z1: ins.z1}, {x0: ins.x0, x1: ins.x0 + 0.08, z0: ins.z0, z1: ins.z1}, {x0: ins.x1 - 0.08, x1: ins.x1, z0: ins.z0, z1: ins.z1}, {x0: (ins.x0 + ins.x1) / 2 - 0.04, x1: (ins.x0 + ins.x1) / 2 + 0.04, z0: ins.z0, z1: ins.z1}]) bx(lw, e, y + 0.001, y + 0.006) }
       return
     }
+    // ONE camera (owner, 15.12.2026): every wall of the room comes down while he is inside, so the street's own rig looks in from any side
+    into = front
     bx(lk.wall, {x0: r.x0 - T, x1: r.x0, z0: r.z0, z1: r.z1}, y, H); bx(lk.wall, {x0: r.x1, x1: r.x1 + T, z0: r.z0, z1: r.z1}, y, H)
     // the far wall (a doorway in it when another room is behind)
     const behind = p.rooms[i + 1]
     if (behind) for (const [a, b] of [[r.x0, (L.x0 + L.x1) / 2 - 0.8], [(L.x0 + L.x1) / 2 + 0.8, r.x1]] as const) bx(lk.wall, {x0: a, x1: b, ...zr(far, far + d * T)}, y, H)
     else bx(lk.wall, {x0: r.x0 - T, x1: r.x1 + T, ...zr(far, far + d * T)}, y, H)
+    into = boxes
     bx(lk.trim, {x0: r.x0, x1: r.x0 + 0.02, z0: r.z0, z1: r.z1}, y, y + 0.12)
-    into = ceil; bx('#f1ede4', {x0: r.x0, x1: r.x1, z0: r.z0, z1: r.z1}, top, top + 0.08); into = boxes
-    bx('#4a4f58', {x0: r.x0 - 0.3, x1: r.x1 + 0.3, ...zr(near - d * 0.3, far + d * 0.3)}, H, H + 0.2)
+    into = ceil; bx('#f1ede4', {x0: r.x0, x1: r.x1, z0: r.z0, z1: r.z1}, top, top + 0.08)
+    bx('#4a4f58', {x0: r.x0 - 0.3, x1: r.x1 + 0.3, ...zr(near - d * 0.3, far + d * 0.3)}, H, H + 0.2); into = boxes
     if (first) {
       into = front
       for (const [a, b] of [[r.x0 - T, p.door.x - p.door.w / 2], [p.door.x + p.door.w / 2, r.x1 + T]] as const) { bx(lk.wall, {x0: a, x1: b, ...zr(near, near - d * T)}, y, y + 0.9); bx(lk.wall, {x0: a, x1: b, ...zr(near, near - d * T)}, y + 2.4, H) }

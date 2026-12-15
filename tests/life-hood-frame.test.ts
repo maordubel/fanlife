@@ -32,12 +32,11 @@ describe('LIFE · one camera indoors: the street\'s rig with a spring arm (round
     expect(chaseRig(true, false)).toMatchObject({back: 6.4, high: 3.5, side: 0.9, ahead: 24, fov: 64})
     expect(chaseRig(false, true)).toMatchObject({back: 3.1, high: 1.55, side: 0.75, ahead: 7, fov: 54})
     const stage = readFileSync('lib/life/rush-render/stage.ts', 'utf8')
-    expect(stage).toMatch(/const rig = chaseRig\(dusk, child, sp\)/)
+    expect(stage).toMatch(/const rig = chaseRig\(true, child, sp\)/)
     expect(stage).toMatch(/const fov = view\.intro > 0 \? 48 \+ Math\.min\(sp, 10\) \* 1\.2 : rig\.fov/)
-    // the flat is not a lens of its own any more: no dollhouse, no matte, no solver; the school keeps its follow lens
+    // ONE camera everywhere (owner, 15.12.2026): no lens of a room's own, no spring arm, no turn by itself, no clamps
     expect(stage).not.toMatch(/homeFrame|home-matte|ceilingCut|homeLens\(/)
-    expect(stage).toMatch(/armInFlat\(hmIn, chest\.set/)
-    expect(stage).toMatch(/schoolLens\(level\.hood\.yard, sim\)/)
+    expect(stage).not.toMatch(/armInFlat\(|schoolLens\(|shopLens\(|venueLens\(|roomLens\(|schoolCornerLens\(|yardLens\(|courtLens\(|hallLens\(|flatTurn|keepAim\(/)
   })
   it('never stands in a wall or behind one, never above the ceiling, from any spot facing any way', () => {
     for (const at of spots()) for (let a = 0; a < 16; a++) for (const dusk of [true, false]) for (const b of BODIES) {
@@ -67,15 +66,10 @@ describe('LIFE · one camera indoors: the street\'s rig with a spring arm (round
     expect(n).toBeGreaterThan(150)
     expect(held / n).toBeGreaterThan(0.97)
   })
-  it('turns softly toward the step when he walks into a room, and knows what to hold', () => {
+  it('never turns by itself: indoors the picture moves only because he does, and a room comes down (its cut) instead', () => {
     const stage = readFileSync('lib/life/rush-render/stage.ts', 'utf8')
-    expect(stage).toMatch(/if \(rm !== flatRoom\) \{ flatRoom = rm; flatTurn = 1\.8 \}/)
-    expect(stage).toMatch(/lens = \{yaw: lens\.yaw \+ off \* Math\.min\(1, dt \* 2\.2\), at: 0\}/)
-    const bed = homeAims(p).find(a => a.id === 'bed')!, nearBed = {x: p.spots.bed.x, z: p.spots.bed.z}
-    expect(homeFocus(p, nearBed, null)).toMatchObject({x: bed.x, z: bed.z})
-    const dad = {x: p.rooms.room.x1 - 1, z: p.rooms.room.z0 + 1.5}
-    expect(homeFocus(p, nearBed, null, [dad])).toMatchObject({x: dad.x, z: dad.z})
-    expect(homeFocus(p, nearBed, p.spots.table, [dad])).toMatchObject({x: p.spots.table.x, z: p.spots.table.z})
+    expect(stage).not.toMatch(/flatRoom|homeFocus\(/)
+    expect(stage).toMatch(/cutAway\(hmIn \? 'home' : schIn/)
   })
   it('wears the street\'s look: its plaster on the walls, its slabs on the tiled floors, the hour\'s light', () => {
     const home = readFileSync('lib/life/rush-render/look/home.ts', 'utf8'), surf = readFileSync('lib/life/rush-render/surfaces.ts', 'utf8'), stage = readFileSync('lib/life/rush-render/stage.ts', 'utf8')

@@ -50,15 +50,15 @@ describe('LIFE · one lens at home and at school', () => {
         expect(L.z).toBeLessThan(s.facadeZ); expect(L.z).toBeGreaterThanOrEqual(keep.z0); expect(L.y).toBeGreaterThan(s.y + s.ceiling); expect(L.fov).toBe(SCHOOL_LENS.fov)
       } }
   })
-  it('lets only a mission change the lens, and only to the room\'s corner lens', () => {
+  it('lets no mission change the lens: one camera everywhere', () => {
     for (const m of MISSIONS) expect([undefined, 'corner'], m.id).toContain(m.lens)
     const host = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8')
     // the host asks for the mission's lens only while a mission runs (a plan is set)
     expect(host).toMatch(/lens: playRef\.current\.plan \? focusOf\(playRef\.current\)\?\.lens \?\? null : null/)
     const stage = readFileSync('lib/life/rush-render/stage.ts', 'utf8')
-    expect(stage).toMatch(/view\.hood\?\.lens === 'corner'/)
-    // the flat is filmed by the street's own camera (round 4: rule life-interior-frame); the school keeps its follow lens
-    expect(stage).toMatch(/armInFlat\(hmIn, chest\.set/); expect(stage).toMatch(/schoolLens\(level\.hood\.yard, sim\)/)
+    // ONE camera everywhere (owner, 15.12.2026): a mission's lens request no longer changes the picture; every room is the chase rig
+    expect(stage).not.toMatch(/view\.hood\?\.lens === 'corner'/)
+    expect(stage).not.toMatch(/armInFlat\(|schoolLens\(/)
   })
   it('takes the ceiling off and cuts the walls on the lens side down while it films, and puts them back', () => {
     const scene = new THREE.Scene(), keep = <T,>(x: T) => x

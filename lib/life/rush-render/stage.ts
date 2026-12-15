@@ -29,18 +29,16 @@ import {dressCourt} from './look/court'
 import {dressPlaces, type Places} from './look/places'
 import {placesLook} from '@/lib/life/hood/places/worker'
 import {eraGrade} from '@/lib/life/hood/era'
-import {hallLens, inHall} from '@/lib/life/hood/places/hall'
-import {inShop, shopLens, type ShopId} from '@/lib/life/hood/places/shop'
+import {inShop, type ShopId} from '@/lib/life/hood/places/shop'
 import {dressShop, type ShopDress} from './look/shop'
-import {inVenue, venueLens, type VenueId} from '@/lib/life/hood/places/venue'
+import {inVenue, type VenueId} from '@/lib/life/hood/places/venue'
 import {dressVenue, type VenueDress} from './look/venue'
 import {hoodWord} from '@/lib/life/hood/words'
-import {courtLens, inCourt} from '@/lib/life/hood/places/court'
-import {inYard, schoolCornerLens, schoolLens, schoolRoomAt, yardLens, type SchoolRoom} from '@/lib/life/hood/places/school'
+import {schoolRoomAt, type SchoolRoom} from '@/lib/life/hood/places/school'
 import {yardOpen} from '@/lib/life/hood/school'
 import {lensYaw, type LensYaw} from '@/lib/life/hood/steer'
-import {roomAt, roomLens, type RoomId} from '@/lib/life/hood/places/home'
-import {armInFlat, chaseRig, flatWalls, homeFocus, keepAim, yawToward} from '@/lib/life/hood/places/frame'
+import {roomAt, type RoomId} from '@/lib/life/hood/places/home'
+import {chaseRig} from '@/lib/life/hood/places/frame'
 import {standHeight} from '@/lib/life/hood/places/stand'
 import {dressHood, type HoodDress, type TalkDir} from './hood'
 import {createArena} from './acts/arena'
@@ -814,8 +812,6 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     __hoodPlaces: () => placesDress?.probe() ?? null })
   let homeRoom: RoomId | SchoolRoom | 'in' | null = null, homeCorner = -1
   /** the flat (places/frame.ts): the room he was last in (a new room turns the lens softly), the arm's share, its walls */
-  let flatRoom: RoomId | null = null, flatTurn = 0, armK = 1, flatWallList: ReturnType<typeof flatWalls> | null = null
-  const armFull = new THREE.Vector3()
   type Npc = {fig: THREE.Group; step: number; extra: THREE.Group[]; x: number; z: number}
   const npcs: Npc[] = []
   level.steps.forEach((st, i) => {
@@ -1657,47 +1653,23 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
       camPos.lerp(target, Math.min(dt * 5, 1)); cam.position.copy(camPos)
       camLook.lerp(tmp3.set(sim.x * 0.8, 1.2, sim.z - 14), Math.min(dt * 6, 1)); cam.lookAt(camLook)
       const fov = 58 + Math.min(sim.speed, 30) * 0.5; cam.fov += (fov - cam.fov) * Math.min(dt * 3, 1)
-    } else if (level.hood?.home && roomAt(level.hood.home, sim.x, sim.z) && view.hood?.lens === 'corner') {
-      // a mission's own lens: the room's corner, turning to keep him in the picture; a doorway is a cut
-      const room = roomAt(level.hood.home, sim.x, sim.z)!, L = roomLens(level.hood.home, room, sim, room === homeRoom ? homeCorner : null), cut = room !== homeRoom || L.corner !== homeCorner
-      homeRoom = room; homeCorner = L.corner; cutAway('off')
-      if (cut) { camPos.set(L.x, L.y, L.z); camLook.set(sim.x, 1.0, sim.z); cam.fov = L.fov }
-      else { camPos.lerp(tmp.set(L.x, L.y, L.z), Math.min(1, dt * 4)); camLook.lerp(tmp3.set(sim.x, child ? 0.85 : 1.1, sim.z), Math.min(1, dt * 5)); cam.fov += (L.fov - cam.fov) * Math.min(1, dt * 4) }
-      cam.position.copy(camPos); cam.lookAt(camLook)
-    } else if (level.hood?.yard && schoolRoomAt(level.hood.yard, sim.x, sim.z) && view.hood?.lens === 'corner') {
-      const room = schoolRoomAt(level.hood.yard, sim.x, sim.z)!, L = schoolCornerLens(level.hood.yard, room, sim, room === homeRoom ? homeCorner : null), cut = room !== homeRoom || L.corner !== homeCorner
-      homeRoom = room; homeCorner = L.corner; cutAway('off')
-      const rq = level.hood.yard.rooms[room], lookX = sim.x + ((rq.x0 + rq.x1) / 2 - sim.x) * 0.35, lookZ = sim.z + ((rq.z0 + rq.z1) / 2 - sim.z) * 0.35
-      if (cut) { camPos.set(L.x, L.y, L.z); camLook.set(lookX, 1.0, lookZ); cam.fov = L.fov }
-      else { camPos.lerp(tmp.set(L.x, L.y, L.z), Math.min(1, dt * 4)); camLook.lerp(tmp3.set(lookX, child ? 0.85 : 1.1, lookZ), Math.min(1, dt * 5)); cam.fov += (L.fov - cam.fov) * Math.min(1, dt * 4) }
-      cam.position.copy(camPos); cam.lookAt(camLook)
-    } else if (level.hood?.yard && schoolRoomAt(level.hood.yard, sim.x, sim.z)) {
-      // the school: its one follow lens (rule life-one-lens-at-home). The flat is filmed by the street's own camera (below).
-      homeRoom = 'in'; homeCorner = -1; cutAway(schoolRoomAt(level.hood.yard, sim.x, sim.z) === 'class' ? 'class' : 'corridor')
-      const L = schoolLens(level.hood.yard, sim), wide = cam.aspect < 1 ? 1.22 : 1, k = Math.min(1, dt * 5)
-      camPos.lerp(tmp.set(L.x, L.y, L.z), k); camLook.lerp(tmp3.set(L.lx, L.ly, L.lz), k); cam.fov += (L.fov * wide - cam.fov) * Math.min(1, dt * 4)
-      cam.position.copy(camPos); cam.lookAt(camLook)
-    } else if (level.hood?.shops && (['club', 'fanlife'] as const).some(id => inShop(level.hood!.shops![id], sim.x, sim.z))) {
-      // a shop: its one follow lens from the street's side, the ceiling off and the front cut down (places/shop.ts)
-      const id = inShop(level.hood.shops.club, sim.x, sim.z) ? 'club' : 'fanlife', plan = level.hood.shops[id]
-      homeRoom = 'in'; homeCorner = -1; cutAway('off'); for (const k of ['club', 'fanlife'] as const) shopDress[k]?.cut(k === id)
-      lightRoom(sim.x, sim.z, plan.y + plan.ceiling - 0.4)
-      const L = shopLens(plan, sim, cam.aspect < 1 ? 1.25 : 1), k = Math.min(1, dt * 5)
-      camPos.lerp(tmp.set(L.x, L.y, L.z), k); camLook.lerp(tmp3.set(L.lx, L.ly, L.lz), k); cam.fov += (L.fov - cam.fov) * Math.min(1, dt * 4)
-      cam.position.copy(camPos); cam.lookAt(camLook)
-    } else if (level.hood?.venues && Object.values(level.hood.venues).some(v => v && inVenue(v, sim.x, sim.z))) {
-      // a place of the neighbourhood: its one follow lens from the street's side, the ceiling off (places/venue.ts)
-      const vp = Object.values(level.hood.venues).find(v => v && inVenue(v, sim.x, sim.z))!
-      homeRoom = 'in'; homeCorner = -1; cutAway('off'); for (const [k, dv] of Object.entries(venueDress)) dv?.cut(k === vp.id)
-      lightRoom(sim.x, sim.z, vp.y + vp.ceiling - 0.4)
-      const L = venueLens(vp, sim, cam.aspect < 1 ? 1.25 : 1), k = Math.min(1, dt * 5)
-      camPos.lerp(tmp.set(L.x, L.y, L.z), k); camLook.lerp(tmp3.set(L.lx, L.ly, L.lz), k); cam.fov += (L.fov - cam.fov) * Math.min(1, dt * 4)
-      cam.position.copy(camPos); cam.lookAt(camLook)
     } else if (view.cam === 'chase') {
-      homeRoom = null; cutAway('off'); shopDress.club?.cut(false); shopDress.fanlife?.cut(false); for (const dv of Object.values(venueDress)) dv?.cut(false); roomLight.intensity = 0
-      // ONE camera (owner, 7.12.2026 19:51): the same rig in the street and in the flat (places/frame.ts → chaseRig)
-      const rig = chaseRig(dusk, child, sp), back = rig.back, high = rig.high, side = rig.side
+      // ONE camera everywhere he walks (owner, 15.12.2026: "one camera, identical on every screen: the same picture, the same
+      // movement, the same control"): the street's chase rig, the same distance, height, lens and lag in the street, the flat,
+      // the school, the shops, the places and the ground. A room is not filmed by its own lens: its ceiling comes off and its
+      // walls come down (the dressers' cut), and the same rig looks in over them. No corner lenses, no spring arm, no turn by
+      // itself toward a thing, no clamps: the picture moves only because he does.
+      const rig = chaseRig(true, child, sp), back = rig.back, high = rig.high, side = rig.side
       const hmIn = level.hood?.home && roomAt(level.hood.home, sim.x, sim.z) ? level.hood.home : null
+      const schIn = !hmIn && level.hood?.yard ? schoolRoomAt(level.hood.yard, sim.x, sim.z) : null
+      const shopIn = !hmIn && !schIn && level.hood?.shops ? (['club', 'fanlife'] as const).find(id => inShop(level.hood!.shops![id], sim.x, sim.z)) ?? null : null
+      const venIn = !hmIn && !schIn && !shopIn && level.hood?.venues ? Object.values(level.hood.venues).find(v => v && inVenue(v, sim.x, sim.z)) ?? null : null
+      homeRoom = hmIn || schIn || shopIn || venIn ? 'in' : null; homeCorner = -1
+      cutAway(hmIn ? 'home' : schIn ? (schIn === 'class' ? 'class' : 'corridor') : 'off')
+      for (const k of ['club', 'fanlife'] as const) shopDress[k]?.cut(k === shopIn)
+      for (const [k, dv] of Object.entries(venueDress)) dv?.cut(!!venIn && k === venIn.id)
+      if (shopIn) { const pl = level.hood!.shops![shopIn]; lightRoom(sim.x, sim.z, pl.y + pl.ceiling - 0.4) } else if (venIn) lightRoom(sim.x, sim.z, venIn.y + venIn.ceiling - 0.4); else roomLight.intensity = 0
+      const floorY = hero.position.y
       // behind the way the LENS looks, over his right shoulder: the lens follows his walk lazily and comes round in one
       // move when he walks at it (steer.ts); his own turning on the spot never swings the picture. (−fz, fx) is its right hand
       // On the main street the picture is the STREET: the lens looks up it or down it, never square at a facade. A walk
@@ -1719,24 +1691,12 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
       // a game on the court (courtGame.ts): while the ball is in it the picture looks down the court at the goal he shoots at
       { const ct = level.hood?.court
         if (ct && lens && view.hood?.courtBall) { const to = Math.atan2(ct.lines.x1 - sim.x, ct.centre.z - sim.z), off = Math.atan2(Math.sin(to - lens.yaw), Math.cos(to - lens.yaw)); lens = {yaw: lens.yaw + off * Math.min(1, dt * 2.2), at: 0} } }
-      // in the flat: walking into a room, the lens turns softly toward what he is sent to there or can use
-      if (hmIn && lens) { const rm = roomAt(hmIn, sim.x, sim.z)
-        if (rm !== flatRoom) { flatRoom = rm; flatTurn = 1.8 }
-        if (flatTurn > 0) { flatTurn -= dt
-          const st = view.hood?.job === 'active' ? stepTarget(level, sim) : null, tg = homeFocus(hmIn, sim, st, level.hood!.people.filter(q => roomAt(hmIn, q.x, q.z)))
-          if (tg && Math.hypot(tg.x - sim.x, tg.z - sim.z) > 0.8) { const off = Math.atan2(Math.sin(yawToward(sim, tg) - lens.yaw), Math.cos(yawToward(sim, tg) - lens.yaw)); lens = {yaw: lens.yaw + off * Math.min(1, dt * 2.2), at: 0} } } }
-      else flatRoom = null
       const fx = Math.sin(lens.yaw), fz = Math.cos(lens.yaw)
       const drop = Math.max(0, view.intro) / 2.4
-      const target = tmp.set(sim.x - fx * (back + drop * 6) - fz * side + jx, high + jy + breath + drop * drop * 10, sim.z - fz * (back + drop * 6) + fx * side)
-      camPos.lerp(target, Math.min(dt * (dusk ? 3.5 : 5), 1))
+      const target = tmp.set(sim.x - fx * (back + drop * 6) - fz * side + jx, floorY + high + jy + breath + drop * drop * 10, sim.z - fz * (back + drop * 6) + fx * side)
+      camPos.lerp(target, Math.min(dt * 3.5, 1))
       // the lens never goes into a facade: on the main street it stays inside the pavements (a crossing lets it out)
-      const yardNow = level.hood?.yard && inYard(level.hood.yard, sim.x, sim.z) ? level.hood.yard : null
-      if (yardNow) { const q = yardLens(yardNow, camPos.x, camPos.z); camPos.x = q.x; camPos.z = q.z }
-      else if (level.hood?.court && inCourt(level.hood.court, sim.x, sim.z)) { const q = courtLens(level.hood.court, camPos.x, camPos.z); camPos.x = q.x; camPos.z = q.z }
-      else if (level.hood?.hall && inHall(level.hood.hall, sim.x, sim.z)) { const q = hallLens(level.hood.hall, camPos.x, camPos.z); camPos.x = q.x; camPos.z = q.z }
-      else if (hmIn) { /* the flat: the spring arm against its walls, below */ }
-      else if (dusk && !level.crossings.some(c => Math.abs(camPos.z - c) < 8)) camPos.x = THREE.MathUtils.clamp(camPos.x, -(level.walk - 0.8), level.walk - 0.8)
+      if (!homeRoom && dusk && level.hood && Math.abs(sim.x) <= level.walk && !level.crossings.some(c => Math.abs(camPos.z - c) < 8)) camPos.x = THREE.MathUtils.clamp(camPos.x, -(level.walk - 0.8), level.walk - 0.8)
       // a lamp post is never between the lens and the boy: if one stands on that line (they are every 16 m along the
       // kerb, look/dusk.ts), the lens slides round it toward the open road, eased so it is a drift and not a jump
       let want = 0
@@ -1747,15 +1707,9 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
       }
       poleDodge += (Math.max(-2.2, Math.min(2.2, want)) - poleDodge) * Math.min(1, dt * 4)
       cam.position.copy(camPos); cam.position.x += poleDodge
-      // the spring arm indoors: the arm shortens smoothly against the flat's walls and stays under its ceiling
-      if (hmIn) { if (!flatWallList) flatWallList = flatWalls(hmIn); armFull.copy(cam.position)
-        const A = armInFlat(hmIn, chest.set(sim.x, hero.position.y + (child ? 0.9 : 1.3), sim.z), cam.position, flatWallList)
-        armK += (A.k - armK) * Math.min(1, dt * (A.k < armK ? 14 : 2.5))
-        cam.position.set(chest.x + (cam.position.x - chest.x) * armK, Math.min(A.y, chest.y + (cam.position.y - chest.y) * Math.max(armK, 0.6)), chest.z + (cam.position.z - chest.z) * armK) }
-      else armK = 1
       // nothing solid between the lens and him: a stall, a tree, a parked car, a wall. The lens comes in along its own
       // line to just this side of the thing (fast in, slow out) and lifts a little as it comes
-      if (level.hood && !hmIn) {
+      if (level.hood && !homeRoom) {
         chest.set(sim.x, hero.position.y + (child ? 0.9 : 1.3), sim.z)
         occT += dt
         if (occT > 0.07) { occT = 0
@@ -1780,9 +1734,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
         if (pull < 0.995) { cam.position.lerpVectors(chest, cam.position, pull); cam.position.y += (1 - pull) * (under ? 0.2 : 1.1) }
       }
       const ahead = rig.ahead
-      const rigLook = new THREE.Vector3(sim.x + fx * ahead - fz * side * 0.4, rig.lookY, sim.z + fz * ahead + fx * side * 0.4)
-      // (indoors, with the arm in, the lens keeps him where the whole arm would have him on the screen)
-      if (hmIn) { const a = keepAim(cam.position, {x: sim.x, y: hero.position.y + (child ? 0.9 : 1.3), z: sim.z}, armFull, rigLook); rigLook.set(a.x, a.y, a.z) }
+      const rigLook = new THREE.Vector3(sim.x + fx * ahead - fz * side * 0.4, floorY + rig.lookY, sim.z + fz * ahead + fx * side * 0.4)
       camLook.lerp(rigLook, Math.min(dt * 6, 1)); cam.lookAt(camLook)
       const fov = view.intro > 0 ? 48 + Math.min(sp, 10) * 1.2 : rig.fov; cam.fov += (fov - cam.fov) * Math.min(dt * 4, 1)
     } else {
@@ -2082,7 +2034,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     const info = renderer.info as THREE.WebGLInfo & {programs?: unknown[] | null}
     return {textures: uniq.length, programs: info.programs?.length ?? 0, ms: Math.round(performance.now() - t0)}
   }
-  const stats = (): StageStats => ({lateWarm, programs: (renderer.info as THREE.WebGLInfo & {programs?: unknown[] | null}).programs?.length ?? 0, calls: lastCalls, triangles: lastTris, ms: Math.round(govMs * 10) / 10, fps: Math.round(1000 / Math.max(1, govMs)), scale: SCALES[gov]!, mirror: mirrorN, textures: renderer.info.memory.textures, geometries: renderer.info.memory.geometries, dry: !!day?.dry, wet: day ? Math.round(day.light.wet * 100) / 100 : undefined, lens: {x: +cam.position.x.toFixed(2), y: +cam.position.y.toFixed(2), z: +cam.position.z.toFixed(2), near: +cam.near.toFixed(2), fov: +cam.fov.toFixed(1), arm: +armK.toFixed(2)}})
+  const stats = (): StageStats => ({lateWarm, programs: (renderer.info as THREE.WebGLInfo & {programs?: unknown[] | null}).programs?.length ?? 0, calls: lastCalls, triangles: lastTris, ms: Math.round(govMs * 10) / 10, fps: Math.round(1000 / Math.max(1, govMs)), scale: SCALES[gov]!, mirror: mirrorN, textures: renderer.info.memory.textures, geometries: renderer.info.memory.geometries, dry: !!day?.dry, wet: day ? Math.round(day.light.wet * 100) / 100 : undefined, lens: {x: +cam.position.x.toFixed(2), y: +cam.position.y.toFixed(2), z: +cam.position.z.toFixed(2), near: +cam.near.toFixed(2), fov: +cam.fov.toFixed(1), arm: 1}})
   const profile = (byCalls = false) => {
     const rows = new Map<string, {name: string; tris: number; n: number; skinned: boolean}>()
     // only what this camera draws: on its layer and inside its frustum (what costs a call in the main pass)

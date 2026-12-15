@@ -69,13 +69,15 @@ export function dressShop(c: ShopCtx): ShopDress {
   /* the walls: white plaster and the club's band (club), brick and dark timber (FAN LIFE) */
   const wall = fan ? '#8a4b36' : '#efede8', band = fan ? '#2a221d' : club, timber = '#3a2a20'
   const back = inward(fz, 15)
+  // ONE camera (owner, 15.12.2026): the side and back walls come down with the front while he is inside, so the street's own
+  // rig looks in from any side; what hangs high on them, the roof and the ceiling go with the ceiling
+  into = front
   bx(wall, {x0: L.x0, x1: L.x0 + T, ...zr(fz, back)}, y, H); bx(wall, {x0: L.x1 - T, x1: L.x1, ...zr(fz, back)}, y, H); bx(wall, {x0: L.x0, x1: L.x1, ...zr(back, inward(back, T))}, y, H)
-  // the band along the walls at eye height, and the back wall's own colour under the store's name
+  into = ceil
   bx(band, {x0: L.x0 + T, x1: L.x0 + T + 0.02, ...zr(inward(fz, 4), back)}, y + 2.35, y + 3.0)
   bx(fan ? timber : club, {x0: L.x0 + 4, x1: L.x1 - 4, ...zr(inward(back, -0.02), back)}, y + 2.0, y + 3.3)
-  // the roof over all of it, the ceiling under it (off when he is inside: the one lens looks down into the shop)
   bx(fan ? '#3b3f46' : '#cfc9bd', {x0: L.x0 - 0.2, x1: L.x1 + 0.2, ...zr(inward(fz, -0.3), inward(back, 0.2))}, H, H + 0.22)
-  into = ceil; bx(fan ? '#2b2e33' : '#f4f2ee', {x0: L.x0 + T, x1: L.x1 - T, ...zr(inward(fz, 0.1), inward(back, -0.1))}, top, top + 0.08); into = boxes
+  bx(fan ? '#2b2e33' : '#f4f2ee', {x0: L.x0 + T, x1: L.x1 - T, ...zr(inward(fz, 0.1), inward(back, -0.1))}, top, top + 0.08); into = boxes
 
   /* the shop front: glass either side of the door, a plinth, the sign board over it, the awning */
   into = front
