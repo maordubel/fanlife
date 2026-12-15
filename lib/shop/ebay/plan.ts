@@ -97,7 +97,7 @@ export function fillAspects(meta:AspectMeta[],ctx:{brand:string;size?:string|nul
 /** the product-safety block every EU listing carries: the seller's own business is the maker of a print-on-demand product */
 export function regulatoryOf(m:Maker){
  const company={companyName:m.name,addressLine1:m.street,city:m.city,postalCode:m.postalCode,country:m.country,email:m.email}
- return {manufacturer:company,responsiblePersons:[{...company,types:['EUResponsiblePerson']}]}
+ return {manufacturer:company,responsiblePersons:[{...company,types:['EU_RESPONSIBLE_PERSON']}]}
 }
 /** "2026-12": the month the free-listing allowance counts in (Athens) */
 export const monthKey=(d=new Date())=>new Intl.DateTimeFormat('en-CA',{year:'numeric',month:'2-digit',timeZone:'Europe/Athens'}).format(d).slice(0,7)
