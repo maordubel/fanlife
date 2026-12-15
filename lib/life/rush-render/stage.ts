@@ -2011,7 +2011,23 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     const root = new THREE.Group()
     root.children = fresh // a view of the new things for the compiler, never parented: their own parents stay theirs
     warmBusy = true
-    renderer.compileAsync(root, cam, scene).catch(() => { /* drawn on first use instead */ }).finally(() => { root.children = []; shown.forEach(o => o.layers.enable(0)); warmBusy = false })
+    compileSafe(root, cam, scene).finally(() => { root.children = []; shown.forEach(o => o.layers.enable(0)); warmBusy = false })
+  }
+  /** three's compileAsync, without its two traps (engine round, 15.12.2026: the soak caught both): a material whose program
+   *  is gone by the time it is checked threw inside a timer ("reading 'isReady'"), and then the promise never settled, so
+   *  whatever awaited it (the boot's warm) waited for ever. Here a missing program counts as ready and the wait is capped. */
+  const compileSafe = (obj: THREE.Object3D, c: THREE.Camera, target?: THREE.Scene, capMs = 6000): Promise<void> => {
+    let mats: Set<THREE.Material>
+    try { mats = renderer.compile(obj, c, target ?? null) as unknown as Set<THREE.Material> } catch { return Promise.resolve() }
+    const t0 = performance.now()
+    return new Promise(res => {
+      const check = () => {
+        try { for (const m of [...mats]) { const pr = (renderer.properties.get(m) as {currentProgram?: {isReady?: () => boolean}}).currentProgram; if (!pr || !pr.isReady || pr.isReady()) mats.delete(m) } } catch { mats.clear() }
+        if (!mats.size || performance.now() - t0 > capMs) { res(); return }
+        setTimeout(check, 16)
+      }
+      check()
+    })
   }
   const warmUp = async (onProgress?: (k: number) => void): Promise<WarmReport> => {
     const t0 = performance.now(), texs: THREE.Texture[] = []
@@ -2026,7 +2042,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     const states = lamps.length ? [true, false] : [true]
     for (let k = 0; k < states.length; k++) {
       lamps.forEach(l => { l.visible = states[k]! })
-      try { await renderer.compileAsync(scene, cam) } catch { /* the first frame compiles what is left */ }
+      await compileSafe(scene, cam)
       onProgress?.(0.6 + 0.4 * (k + 1) / states.length)
       await nextFrame()
     }
