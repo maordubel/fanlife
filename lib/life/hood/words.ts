@@ -189,7 +189,7 @@ const EN = {
   'hood.set.captions': 'Captions and sound cues', 'hood.pause.captions.on': 'Captions: on', 'hood.pause.captions.off': 'Captions: off',
   'hood.cap.roar': '[The crowd roars]', 'hood.cap.whistle': '[A whistle]', 'hood.cap.swell': '[The crowd swells]', 'hood.cap.static': '[The radio crackles]', 'hood.cap.radio': '[The radio, the commentary]',
   'hood.cap.schoolbell': '[The school bell]', 'hood.cap.door': '[A door]', 'hood.cap.tear': '[Paper tears]', 'hood.cap.horn': '[A ship’s horn, far off]', 'hood.cap.tram': '[A tram bell]', 'hood.cap.bells': '[Church bells]', 'hood.cap.gulls': '[Gulls]', 'hood.cap.crowd': '[A crowd, beyond the wall]',
-  'hood.set.perf': 'Performance meter', 'hood.perf.fps': 'frames a second', 'hood.perf.ms': ' ms', 'hood.perf.worst': 'worst second', 'hood.perf.long': 'long frames', 'hood.perf.calls': 'draws', 'hood.perf.copy': 'Copy numbers', 'hood.perf.copied': 'Copied',
+  'hood.set.perf': 'Performance meter', 'hood.perf.fps': 'frames a second', 'hood.perf.ms': ' ms', 'hood.perf.worst': 'worst second', 'hood.perf.long': 'long frames', 'hood.perf.calls': 'draws', 'hood.perf.copy': 'Copy numbers', 'hood.perf.boot': 'open in', 'hood.perf.copied': 'Copied',
   'hood.archive.title': 'From the archive', 'hood.archive.kicker': 'Archive preview', 'hood.archive.prev': '‹ Previous', 'hood.archive.next': 'Next ›', 'hood.archive.count': '{i} of {n}',
   'hood.archive.caption': 'Caption', 'hood.archive.era': 'Era', 'hood.archive.source': 'Source', 'hood.archive.rights': 'Rights',
   'hood.archive.how': 'Swipe for the next one. Pinch or double tap to look close. On a keyboard: arrows, + and −.',
