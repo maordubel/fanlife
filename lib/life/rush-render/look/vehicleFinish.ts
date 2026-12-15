@@ -48,7 +48,13 @@ export function coachwork(boxy: boolean, lite: boolean) {
     box(nose,.805,sign*.55,.048,.207,.4,ink)
     box(tail,.845,sign*.55,.052,.23,.418,ink)
     if (!lite) {
+      // Ribbed glass, indicator lens and a recessed lower intake.
+      for (let i = 0; i < 6; i++) box(nose+.083,.81,sign*(.425+i*.041),.009,.12,.007,'#bdbbb2')
       box(nose+.086,.82,sign*.678,.013,.124,.025,steel)
+      box(nose+.084,.815,sign*.717,.012,.127,.05,'#c16b44')
+      box(nose+.086,.846,sign*.717,.014,.016,.047,'#e1ac90')
+      box(nose+.058,.482,sign*.52,.012,.063,.22,ink)
+      box(nose+.066,.49,sign*.52,.009,.009,.19,steel)
       box(nose+.085,.858,sign*.54,.013,.012,.245,chrome)
       box(tail-.085,.845,sign*.54,.018,.016,.344,ink)
       box(tail-.086,.81,sign*.424,.018,.036,.072,chrome)
@@ -57,6 +63,13 @@ export function coachwork(boxy: boolean, lite: boolean) {
   }
   box(nose,.8,0,.046,.265,.685,ink)
   for(let j=0;j<4;j++) box(nose+.028,.708+j*.057,0,.018,.014,.63,steel)
+  if (!lite) {
+    // Abstract enamel grille medallion.
+    for (const [radius, offset, paint] of [[.072,.048,chrome],[.055,.055,ink]] as const) {
+      parts.push([new THREE.CylinderGeometry(radius,radius,.012,12).rotateZ(Math.PI / 2).translate(nose+offset,.799,0),paint])
+    }
+    box(nose+.063,.8,0,.01,.015,.076,chrome)
+  }
   for(const x of [nose,tail]) {
     const s = Math.sign(x)
     box(x,.49,0,.105,.15,1.54,rubber)

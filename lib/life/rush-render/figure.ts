@@ -6,6 +6,7 @@
  * `template: true` builds every optional part so the crowd can be drawn by instancing each part of
  * one posed rig (`crowd.ts`), switching a cap or a beard per person by scaling it to nothing.
  */
+import {detail} from './human/finish'
 import {gaitPose} from '@/lib/life/motion/gait'
 import * as THREE from 'three'
 
@@ -172,6 +173,7 @@ export function makeHand(skin: THREE.Material, grip = 0, role = 'skin', out?: TH
 }
 
 export type FigureOptions = {
+  detailed?: boolean
   kit?: boolean; scarf?: boolean; band?: boolean; pack?: boolean; vest?: boolean; cap?: boolean; mustache?: boolean
   longSleeves?: boolean; hairStyle?: 'short' | 'bald' | 'curly' | 'long' | 'bun'; skinTone?: string; hair?: string; top?: string; pants?: string; shoe?: string
   child?: boolean; scale?: number; template?: boolean; roll?: boolean
@@ -212,6 +214,12 @@ export function makeFigure(cloth: Cloth, kitMap: THREE.Texture, o: FigureOptions
     roll: std('#efe9de', {roughness: 0.8}), belt: std('#2b2017', {roughness: 0.55}), buckle: std('#c8c2b4', {metalness: 0.8, roughness: 0.3}),
     sock: std('#e9e6df', {roughness: 0.9}), skirt: bump(std(o.skirt ?? '#2a2a34', {roughness: 0.9}), knit, 0.015), glass: std('#3a3630', {metalness: 0.6, roughness: 0.35}),
     blob: new THREE.MeshBasicMaterial({map: blobTex() ?? undefined, transparent: true, depthWrite: false, opacity: 0.55}),
+  }
+  if (o.detailed && !o.far) {
+    detail(M.skin, false, 'skin')
+    for (const fabric of [M.top, M.kit, M.jacket, M.pants, M.club, M.clubB, M.skirt, M.vest, M.sock]) detail(fabric, true, 'cloth')
+    detail(M.shoe, true, 'leather')
+    detail(M.pack, true, 'leather')
   }
   const meshes: THREE.Mesh[] = []
   const part = (geo: THREE.BufferGeometry, mat: THREE.Material, role: string, parent: THREE.Object3D, x = 0, y = 0, z = 0) => {
