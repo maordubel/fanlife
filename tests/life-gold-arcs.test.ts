@@ -89,3 +89,20 @@ describe('the beats play as written', () => {
     actStep(l as never, l.at[0]! + COMBO.win + 0.1); expect(actResult(l as never).flags['script:ARC:tournament']).toBe('lost')
   })
 })
+
+import {demoInputs, demoOf} from '@/lib/life/hood/acts/demos'
+import {DEMO} from '@/lib/life/hood/acts/shell'
+import {BIBLE_ACTS} from '@/lib/life/hood/acts/bible-ids'
+
+describe('the ghost hand teaches the new acts', () => {
+  it('every bible and arc act has a demo inside the loop, the same each time, and its inputs run', () => {
+    for (const a of [...BIBLE_ACTS, ...ARC_ACTS]) {
+      const d = demoOf(newAct(a as never, {seed: DEMO.seed}))
+      expect(d, a).not.toBeNull(); expect(d!.length, a).toBeGreaterThan(0)
+      for (const k of d!) expect(k.at + k.dur, a).toBeLessThan(DEMO.loopS)
+      expect(JSON.stringify(demoOf(newAct(a as never, {seed: DEMO.seed})))).toBe(JSON.stringify(d))
+      const s = newAct(a as never, {seed: DEMO.seed})
+      for (let t = 0; t < DEMO.loopS; t += 0.05) { for (const i of demoInputs(d!, t, t + 0.05)) actInput(s, i); actStep(s, 0.05) }
+    }
+  })
+})
