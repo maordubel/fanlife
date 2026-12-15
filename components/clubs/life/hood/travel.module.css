@@ -9,7 +9,7 @@
 .facts div { display: grid; gap: 2px; }
 .facts dt { font-size: .65rem; letter-spacing: .14em; text-transform: uppercase; opacity: .7; }
 .facts dd { margin: 0; font-family: var(--lg-head); font-size: .95rem; }
-.facts dd[data-short='true'] { color: var(--lg-accent); }
+.facts dd[data-short='true'] { text-decoration: underline wavy; text-underline-offset: 3px; }
 .label { margin: 0; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; }
 .seats { display: grid; gap: 6px; }
 .seat { display: grid; grid-template-columns: 28px 1fr; align-items: center; gap: 10px; min-block-size: 52px; padding: 6px 10px; text-align: start;
