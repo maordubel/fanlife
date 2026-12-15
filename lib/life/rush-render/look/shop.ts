@@ -151,7 +151,7 @@ export function dressShop(c: ShopCtx): ShopDress {
   const pack = (list: Bx[]) => { const im = new THREE.InstancedMesh(box, mat, Math.max(1, list.length))
     list.forEach((b, i) => { im.setMatrixAt(i, b.m); im.setColorAt(i, b.c) }); im.count = list.length; im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true
     im.receiveShadow = true; im.frustumCulled = false; scene.add(im); return im }
-  pack(boxes); const ceilM = pack(ceil), frontM = pack(front)
+  pack(boxes); const ceilM = pack(ceil), frontM = pack(front); frontM.userData.role = 'cut'; ceilM.userData.role = 'cut'
 
   /* the store's name on the back wall over the counter, big (GOLD_REF_04: FAN LIFE STORE; GOLD_REF_03: the club's name) */
   { const inner = new THREE.Mesh(keep(new THREE.PlaneGeometry(4.6, 1.15)), keep(new THREE.MeshBasicMaterial({map: keep(signTexture(c.sign, fan ? '#f4f2ee' : club, fan ? '#14161a' : second)), toneMapped: false})))

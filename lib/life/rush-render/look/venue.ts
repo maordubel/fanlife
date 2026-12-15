@@ -135,7 +135,7 @@ export function dressVenue(c: VenueCtx): VenueDress {
 
   const mat = keep(std('#ffffff', {roughness: 0.8}))
   const pack = (list: Bx[]) => { const im = new THREE.InstancedMesh(box, mat, Math.max(1, list.length)); list.forEach((b, i) => { im.setMatrixAt(i, b.m); im.setColorAt(i, b.c) }); im.count = list.length; im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; im.receiveShadow = true; im.frustumCulled = false; scene.add(im); return im }
-  pack(boxes); const ceilM = pack(ceil), frontM = pack(front)
+  pack(boxes); const ceilM = pack(ceil), frontM = pack(front); frontM.userData.role = 'cut'; ceilM.userData.role = 'cut'
   const tall = front.map(b => b.m.clone()), low = front.map(b => { const pos = new THREE.Vector3(), rot = new THREE.Quaternion(), sc = new THREE.Vector3(); b.m.decompose(pos, rot, sc); const h = Math.min(sc.y, CUT_WALL), y0 = pos.y - sc.y / 2; return new THREE.Matrix4().compose(new THREE.Vector3(pos.x, y0 + h / 2, pos.z), rot, new THREE.Vector3(sc.x, h, sc.z)) })
   let cutNow = false
   const cut = (on: boolean) => { if (on === cutNow) return; cutNow = on; ceilM.visible = !on; (on ? low : tall).forEach((m, i) => frontM.setMatrixAt(i, m)); frontM.instanceMatrix.needsUpdate = true }
