@@ -33,12 +33,22 @@ try {
   await page.goto(`${base}/qa/life-world?club=${process.env.QA_CLUB || 'hapoel-tel-aviv'}&start=play&quality=lite&clock=19:40&chapter=the-way-in`, {waitUntil: 'domcontentloaded', timeout: 180000})
   await page.waitForFunction(() => !!window.__hood && !!window.__hoodShell, null, {timeout: 240000, polling: 1000})
   await sleep(6000)
-  for (let k = 0; k < 8; k++) { await page.evaluate(() => { const b = [...document.querySelectorAll('button')].find(b => /continue|got it|close|skip|later|carry on/i.test(b.textContent || '') && b.offsetParent); b?.click() }); await page.keyboard.press('Escape').catch(() => {}); await sleep(800) }
+  // into the street: put away every card over it (its own button) until the HUD shows
+  const clear = async () => { for (let k = 0; k < 40; k++) {
+    const st = await page.evaluate(() => {
+      const hud = document.querySelector('[data-life="hood-job"]'), r = hud?.getBoundingClientRect()
+      if (hud && r && r.width > 0 && getComputedStyle(hud).visibility !== 'hidden' && !document.querySelector('[role="dialog"]')) return 'street'
+      const b = [...document.querySelectorAll('button')].find(b => /continue|got it|close|skip|start|play|later|carry on|walk on|back to the street/i.test((b.textContent || '') + ' ' + (b.getAttribute('aria-label') || '')) && b.offsetParent)
+      if (b) { b.click(); return 'clicked' } return 'wait' }).catch(() => 'wait')
+    if (st === 'street') return true
+    if (st === 'wait') await page.keyboard.press('Escape').catch(() => {})
+    await sleep(1500) } return false }
+  note('street', await clear())
   // a matchday evening
   await page.evaluate(() => window.__hoodShell.patch({day: 6}))
   await sleep(2000)
   const put = async where => page.evaluate(w => { const r = window.__hood, sp = r.level.hood.stand; r.sim.x = 0; r.sim.z = w === 'tunnel' ? (sp.tunnel.z0 + sp.wallZ) / 2 : sp.walkway.z0 + 2.4 }, where)
-  await put('tunnel'); await sleep(5000)
+  await put('tunnel'); await sleep(5000); await clear(); await put('tunnel'); await sleep(3000)
   const conc = await page.$('[data-life="hood-concourse"]'); note('concourse', !!conc)
   await shot('1-concourse')
   if (conc) {
@@ -47,7 +57,7 @@ try {
     await page.click('[data-life="hood-concourse-enter"]').catch(e => errs.push('enter ' + e.message.slice(0, 60))); await sleep(9000)
     note('after-enter-z', await page.evaluate(() => ({z: window.__hood.sim.z, wz: window.__hood.level.hood.stand.walkway.z1})))
   }
-  await put('walkway'); await sleep(5000)
+  await put('walkway'); await sleep(5000); await clear(); await put('walkway'); await sleep(3000)
   const ter = await page.$('[data-life="hood-terrace"]'); note('terrace', !!ter)
   await shot('3-terrace')
   if (ter) {
