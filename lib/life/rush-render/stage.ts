@@ -842,7 +842,8 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   if (level.hood && typeof window !== 'undefined') Object.assign(window, {
     __hoodEra: () => { const n: Record<string, number> = {}; scene.traverse(o => { const e = o.userData.era; for (const id of typeof e === 'string' ? [e] : Array.isArray(e) ? e as string[] : []) n[id] = (n[id] ?? 0) + 1 }); return {year: level.hood?.year ?? null, tags: n} },
     __hoodPlaces: () => placesDress?.probe() ?? null })
-  let homeRoom: RoomId | SchoolRoom | 'in' | null = null, homeCorner = -1, inK = 0, armK = 1, flatWallList: ReturnType<typeof flatWalls> | null = null
+  const seeThrough: THREE.Object3D[] = []
+  let homeRoom: RoomId | SchoolRoom | 'in' | null = null, homeCorner = -1, inK = 0, standK = 0, armK = 1, homeGroup: THREE.Object3D | null = null, flatWallList: ReturnType<typeof flatWalls> | null = null
   /** the flat (places/frame.ts): the room he was last in (a new room turns the lens softly), the arm's share, its walls */
   type Npc = {fig: THREE.Group; step: number; extra: THREE.Group[]; x: number; z: number}
   const npcs: Npc[] = []
@@ -1765,6 +1766,19 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
         // (the closer the wall brings it, the higher it rises: over his shoulder, then over his head, as a lens does in a corridor)
         cam.position.set(chest.x + (cam.position.x - chest.x) * armK, Math.min(hmIn.y + hmIn.ceiling - 0.25, cam.position.y + (1 - armK) * 0.9), chest.z + (cam.position.z - chest.z) * armK) }
       else armK = 1
+      // a wardrobe, a coat rack or a door between the lens and him in the flat is put away while it is in the way (the room is
+      // his: the picture never loses him behind his own furniture), and back the moment it is not
+      for (const o of seeThrough) o.visible = true
+      seeThrough.length = 0
+      if (hmIn) { const hp = homeGroup ??= scene.getObjectByName('home') ?? null
+        if (hp) { chest.set(sim.x, hero.position.y + (child ? 0.9 : 1.3), sim.z); rayDir.subVectors(chest, cam.position); const len = rayDir.length()
+          if (len > 0.5) { rayCaster.set(cam.position, rayDir.divideScalar(len)); rayCaster.near = 0; rayCaster.far = len - 0.35
+            for (const h of rayCaster.intersectObject(hp, true)) { const o = h.object as THREE.Mesh
+              if (!o.isMesh || o.userData.role === 'cut' || !o.visible) continue
+              if (!o.geometry.boundingBox) o.geometry.computeBoundingBox()
+              const bb = o.geometry.boundingBox!, hgt = (bb.max.y - bb.min.y) * o.scale.y; if (hgt < 0.35 || hgt > 2.6 || o.position.y < hmIn.y - 0.05 && hgt < 0.4) continue
+              o.visible = false; seeThrough.push(o) }
+            rayCaster.far = Infinity } } }
       // nothing solid between the lens and him: a stall, a tree, a parked car, a wall. The lens comes in along its own
       // line to just this side of the thing (fast in, slow out) and lifts a little as it comes
       if (level.hood) {
@@ -1797,6 +1811,13 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
       }
       const ahead = rig.ahead
       const rigLook = new THREE.Vector3(sim.x + fx * ahead - fz * side * 0.4, floorY + rig.lookY, sim.z + fz * ahead + fx * side * 0.4)
+      // on the walkway at the top of the terrace the picture is the ground: the lens rises a little over the heads in front
+      // and looks down the terrace to the pitch while he faces it (it still follows him; it only lifts its eye)
+      { const sp0 = level.hood?.stand, onW = !!sp0 && sim.x >= sp0.walkway.x0 && sim.x <= sp0.walkway.x1 && sim.z >= sp0.walkway.z0 - 0.5 && sim.z <= sp0.walkway.z1
+        standK += ((onW ? 1 : 0) - standK) * Math.min(1, dt * 2.5)
+        if (standK > 0.01 && sp0) { const toPitch = Math.max(0, -fz) // facing the pitch (−z): how much
+          const e = standK * toPitch, py = sp0.pitch.y + 1.5, far = sim.z - (sp0.walkway.z0 - sp0.pitch.z1) - 12
+          rigLook.lerp(tmp2.set(sim.x + fx * 14, py, far), e * 0.85); cam.position.y += e * 1.3 } }
       // (with the arm well in, the lens looks at him, not past him: his head and shoulders stay in the picture)
       if (hmIn && armK < 0.999) { const kk = THREE.MathUtils.clamp((armK - 0.6) / 0.4, 0, 1), my = hero.position.y + (child ? 1.05 : 1.52) + 0.12; rigLook.set(sim.x + (rigLook.x - sim.x) * kk, my + (rigLook.y - my) * kk, sim.z + (rigLook.z - sim.z) * kk) }
       camLook.lerp(rigLook, Math.min(dt * 6, 1)); cam.lookAt(camLook)
