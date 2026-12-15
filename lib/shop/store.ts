@@ -7,7 +7,9 @@ const area=fileArea('shop'),FILE='shop.json',secret=fileArea('shop-secret'),KEY=
 const clean=(d:Partial<ShopDoc>|null):ShopDoc=>({v:1,settings:{...EMPTY_SHOP.settings,...(d?.settings??{})},products:Array.isArray(d?.products)?d!.products:[],audit:(d?.audit??[]).slice(-80),...(d?.health?{health:d.health}:{}),...(d?.doctor?{doctor:d.doctor}:{})})
 /** A store that refuses is an empty, closed shop — the shop never closes another screen (rule 105). */
 /** Always a fresh read: the desk must see its own save at once (the store's read cache answered a stale copy, 12.11.2026); the public page has its own one-minute memory below. */
-export async function readShop():Promise<ShopDoc>{try{const r=await area.read(FILE,true);return clean(r?JSON.parse(r.text) as Partial<ShopDoc>:null)}catch{return EMPTY_SHOP}}
+export async function readShop():Promise<ShopDoc>{try{return await readShopStrict()}catch{return EMPTY_SHOP}}
+/** the shop as stored, or a thrown error when the store cannot be read (the public page then keeps its last good copy) */
+export async function readShopStrict():Promise<ShopDoc>{const r=await area.read(FILE,true);return clean(r?JSON.parse(r.text) as Partial<ShopDoc>:null)}
 export async function updateShop(by:string,what:string,fn:(d:ShopDoc)=>ShopDoc|void|Promise<ShopDoc|void>):Promise<ShopDoc>{
  kept=null
  return area.update<ShopDoc>(FILE,EMPTY_SHOP,async cur=>{const d=clean(structuredClone(cur)),next=(await fn(d))||d
@@ -20,7 +22,10 @@ let kept:{at:number;value:Public}|null=null
 /** Read at most once a minute per server: every page's menu asks, and the answer changes only when the owner saves. */
 export async function publicShop():Promise<Public>{
  if(kept&&Date.now()-kept.at<60e3)return kept.value
- const d=await readShop(),{usdToEur,eurGuide}=await import('./fx'),rate=d.settings.open?await usdToEur():null
+ // a failed read never shows the shop as closed (15.12.2026: visitors met "opening soon" while it was open): the last good copy
+ // answers and the next visitor tries again; only a server that never read it falls back to the empty shop
+ let d:ShopDoc;try{d=await readShopStrict()}catch{if(kept)return kept.value;d=await readShop()}
+ const {usdToEur,eurGuide}=await import('./fx'),rate=d.settings.open?await usdToEur():null
  // a store-wide sale the owner runs in Printify: shown only while it is on, at the same percentage (the checkout applies it)
  const pr=d.settings.promo,on=!!pr&&pr.percent>0&&(!pr.until||Date.parse(pr.until)>Date.now()),promo=on?pr!:null
  const sales:PublicSale[]=(d.settings.sales??[]).filter(x=>isActive(x)).map(x=>({id:x.id,label:x.label,percent:x.percent,until:x.until,scope:x.scope})),pm=d.settings.promoters,soon=nextSale(d.settings.sales)

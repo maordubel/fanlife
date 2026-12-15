@@ -21,7 +21,8 @@ async function shrink(f:File):Promise<string>{
 
 export function EbayDesk(){
  const api=useAdminApi(),[st,setSt]=useState<St|null>(null)
- const [k,setK]=useState({clientId:'',clientSecret:'',ruName:''}),[mk,setMk]=useState<Maker>({name:'',street:'',city:'',postalCode:'',country:'GR',email:''})
+ // the FAN LIFE Shop keyset's public identifiers (15.12.2026) come filled in: only the Cert ID, a secret, is pasted
+ const [k,setK]=useState({clientId:'MaorHare-FANLIFES-PRD-d76b41e4d-3cd6d975',clientSecret:'',ruName:'Maor_Harel-MaorHare-FANLIF-wroodnbfw'}),[mk,setMk]=useState<Maker>({name:'',street:'',city:'',postalCode:'',country:'GR',email:''})
  const [it,setIt]=useState({title:'',description:'',price:'',quantity:'1',condition:'USED_GOOD'}),[files,setFiles]=useState<File[]>([])
  const [track,setTrack]=useState<Record<string,{carrier:string;number:string}>>({})
  useEffect(()=>{void api.get<St>('shop/ebay').then(x=>{if(x){setSt(x);if(x.doc.settings.maker)setMk(x.doc.settings.maker)}})},[api])
@@ -52,9 +53,10 @@ export function EbayDesk(){
   <h3 className="desk-h">1 · Connect</h3>
   {st.connected?<p className="desk-state" data-tone="good">eBay is connected{st.user?` as ${st.user}`:''}.</p>:<>
    {!st.keys&&<form className="desk-grid" onSubmit={e=>{e.preventDefault();void act({action:'keys',...k},'Keys saved.')}}>
-    <input className="desk-input" placeholder="App ID (Client ID)" aria-label="App ID" value={k.clientId} onChange={e=>setK({...k,clientId:e.target.value})}/>
-    <input className="desk-input" placeholder="Cert ID (Client Secret)" aria-label="Cert ID" type="password" value={k.clientSecret} onChange={e=>setK({...k,clientSecret:e.target.value})}/>
-    <input className="desk-input" placeholder="RuName" aria-label="RuName" value={k.ruName} onChange={e=>setK({...k,ruName:e.target.value})}/>
+    {/* labelled fields the browser's password manager leaves alone (15.12.2026: it filled the e-mail into RuName and a saved password into the Cert ID) */}
+    <label className="desk-fine">App ID (Client ID)<input className="desk-input" name="ebay-app-id" autoComplete="off" data-1p-ignore data-lpignore="true" spellCheck={false} value={k.clientId} onChange={e=>setK({...k,clientId:e.target.value})}/></label>
+    <label className="desk-fine">Cert ID (Client Secret) — paste it from developer.ebay.com → Application Keys → FAN LIFE Shop<input className="desk-input" name="ebay-cert-id" autoComplete="off" data-1p-ignore data-lpignore="true" spellCheck={false} placeholder="PRD-…" value={k.clientSecret} onChange={e=>setK({...k,clientSecret:e.target.value})}/></label>
+    <label className="desk-fine">RuName<input className="desk-input" name="ebay-runame" autoComplete="off" data-1p-ignore data-lpignore="true" spellCheck={false} value={k.ruName} onChange={e=>setK({...k,ruName:e.target.value})}/></label>
     <button className="desk-btn min-h-tap" disabled={api.busy}>Save keys</button></form>}
    {st.keys&&<button className="desk-btn min-h-tap" disabled={api.busy} onClick={async()=>{const out=await act({action:'connect'},'');if(out?.url)window.location.href=out.url}}>Connect the eBay account</button>}
   </>}

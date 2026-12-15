@@ -44,8 +44,14 @@ async function shippingServices(token:string,mp:string):Promise<{home:string|nul
  const std=(x:string)=>/STANDARD/.test(x)&&!/Express|Expres|Overnight|Sperrgut|Freight|Pickup|Abholung|Collect/i.test(tag(x,'ShippingServiceCode')!)
  const home=valid.find(x=>tag(x,'InternationalService')!=='true'&&std(x))??valid.find(x=>tag(x,'InternationalService')!=='true')
  const abroad=valid.find(x=>tag(x,'InternationalService')==='true'&&std(x))??valid.find(x=>tag(x,'InternationalService')==='true')
- return {home:home?tag(home,'ShippingServiceCode'):null,abroad:abroad?tag(abroad,'ShippingServiceCode'):null}
+ if(home)return {home:tag(home,'ShippingServiceCode'),abroad:abroad?tag(abroad,'ShippingServiceCode'):null}
+ // eBay answered with no list (15.12.2026, the first run on the new keyset): the marketplace's standard parcel service, as eBay
+ // documents it, so the channel never waits on this read; the reason it gave is kept in the run's notes
+ const known=KNOWN_SERVICES[mp];if(known)return known
+ throw new Error([...xml.matchAll(/<LongMessage>([^<]*)<\/LongMessage>/g)].map(m=>m[1]).join(' · ').slice(0,300)||`no services in eBay's answer (HTTP ${r.status})`)
 }
+/** each marketplace's standard tracked parcel at home and to the rest of Europe (eBay's ShippingServiceCode values) */
+const KNOWN_SERVICES:Record<string,{home:string;abroad:string}>={EBAY_DE:{home:'DE_DHLPaket',abroad:'DE_DHLPaketInternational'}}
 const ALL={categoryTypes:[{name:'ALL_EXCLUDING_MOTORS_VEHICLES'}]}
 /** SET UP ONCE: the policies by name (found, or made), the shipping services */
 export async function setup(api:Ebay,d:EbayDoc):Promise<string[]>{

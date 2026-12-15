@@ -67,3 +67,11 @@ describe('eBay account-deletion endpoint',()=>{
   expect(EBAY_DELETION_TOKEN.length).toBeGreaterThanOrEqual(32)
  })
 })
+describe('lasting photos (15.12.2026)',()=>{
+ it('treats Printful temporary mock-up addresses as no photo',async()=>{
+  const {lasting,hasMockup}=await import('@/lib/shop/printful/types')
+  const tmp='https://printful-upload.s3-accelerate.amazonaws.com/tmp/abc/all-over-print-front.jpg'
+  expect(lasting(tmp)).toBe(false);expect(lasting('https://pfy-prod-image-storage.s3.us-east-2.amazonaws.com/x.jpg')).toBe(true)
+  expect(hasMockup({images:[tmp]})).toBe(false);expect(hasMockup({images:[tmp,'https://files.cdn.printful.com/m/x.jpg']})).toBe(true)
+ })
+})
