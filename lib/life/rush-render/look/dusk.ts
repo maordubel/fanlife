@@ -16,6 +16,7 @@ import type {Level} from '@/lib/life/rush/level'
 import {decadeOf, lampTone} from '../era'
 import {dressTown, shopTexture, shutterTexture, signMarks, type Front, type Town} from './town'
 import {coachwork, roadWheel, reflectStreet} from './vehicleFinish'
+import {ironwork} from './streetFinish'
 import {districtOf} from './relief'
 import {townRow} from './townTable'
 import {balloonColours} from './balloons'
@@ -174,7 +175,9 @@ export function dressDusk(x: DuskCtx): Dusk {
   { const worn = keep(canvasTex(16, 128, g => { g.fillStyle = '#fff'; g.fillRect(0, 0, 16, 128); for (let i = 0; i < 90; i++) { g.fillStyle = `rgba(0,0,0,${0.4 + rnd() * 0.6})`; g.fillRect(rnd() * 16, rnd() * 128, 2 + rnd() * 6, 2 + rnd() * 10) } }, false))
     const n = Math.floor(span / 4), edge = instanced(box, std('#cfcabd', {roughness: 0.55, alphaMap: worn, transparent: true, depthWrite: false}), n * 2)
     for (let k = 0; k < n; k++) for (const [j, s] of [-1, 1].entries()) put(edge, k * 2 + j, s * (half - 0.45), 0.012, zTop + 30 - k * 4, 0.12, 0.01, 2.4)
-    const mh = instanced(keep(new THREE.CylinderGeometry(0.4, 0.4, 0.02, 18)), std('#2c2e34', {metalness: 0.7, roughness: 0.4}), 14)
+    const mh = instanced(keep(new THREE.CylinderGeometry(0.4, 0.4, 0.02, 18)), std(districtOf(x.clubId) ? '#ffffff' : '#2c2e34', {
+      map: districtOf(x.clubId) ? keep(canvasTex(128, 128, g => ironwork(g, true))) : null, metalness: .7, roughness: .4
+    }), 14)
     for (let k = 0; k < 14; k++) put(mh, k, (rnd() - 0.5) * 8, 0.015, zTop - 8 - k * 24)
     const patch = instanced(box, std('#15161a', {roughness: 0.35}), 16)
     for (let k = 0; k < 16; k++) put(patch, k, (rnd() - 0.5) * 10, 0.01, zTop - 4 - rnd() * (zTop - goalZ), 1.2 + rnd() * 2.4, 0.01, 2 + rnd() * 4) }
