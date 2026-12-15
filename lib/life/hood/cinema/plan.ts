@@ -27,7 +27,7 @@ export type CinemaCut =
   | {id: string; k: 'meet'; who: HeadWho}
   | {id: string; k: 'chapter'; n: number; mission: string}
   | {id: string; k: 'act'; family: Family; dir: 'in' | 'out'}
-  | {id: string; k: 'vo'; text: string; role: VoiceRole; voice: string | null}
+  | {id: string; k: 'vo'; text: string; role: VoiceRole; voice: string | null; quiet?: boolean}
   | {id: string; k: 'head'; who: HeadWho; line: string; text: string; voice: string | null}
   | {id: string; k: 'road'; road: string}
   | {id: string; k: 'stage'; stage: StageId; n: number; text: string; voice: string | null}
@@ -56,10 +56,11 @@ export const chapterCut = (mission: string): CinemaCut | null => { const n = cha
 export const actCut = (act: string, dir: 'in' | 'out'): CinemaCut => ({id: cid('act'), k: 'act', family: familyOf(act), dir})
 
 /** the narrator says a story line (the complication or the aftermath), years later; speech by somebody else stays theirs */
-export function voCut(text: string, typedName: string | null, opts: {under5?: boolean} = {}): CinemaCut | null {
+/** `quiet`: a card already carries the words, so the narrator is heard and not captioned (every phrase appears once) */
+export function voCut(text: string, typedName: string | null, opts: {under5?: boolean; quiet?: boolean} = {}): CinemaCut | null {
   if (!text || isSpeech(text) || opts.under5) return null
   const t = firstPerson(text)
-  return {id: cid('vo'), k: 'vo', text: t, role: 'hero', voice: voiceable(t, typedName) ? voiceId('hero', t) : null}
+  return {id: cid('vo'), k: 'vo', text: t, role: 'hero', voice: voiceable(t, typedName) ? voiceId('hero', t) : null, ...(opts.quiet ? {quiet: true} : {})}
 }
 
 const HEAD_N: Readonly<Record<HeadWho, number>> = {dad: 5, mum: 3, mate: 4, kiosk: 4, neighbour: 4, elder: 2}
