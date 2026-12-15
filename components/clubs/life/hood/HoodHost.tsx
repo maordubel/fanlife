@@ -599,7 +599,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   useEffect(() => {
     if (shell.screen !== 'playing') return
     let t: unknown = null
-    try { const raw = localStorage.getItem(TICKET_KEY(club.id)); if (!raw) return; localStorage.removeItem(TICKET_KEY(club.id)); t = JSON.parse(raw) } catch { return }
+    try { const raw = localStorage.getItem(TICKET_KEY(club.id)); if (!raw) return; t = JSON.parse(raw) } catch { return }
     const p = reopen(t, club.id, archiveList(), storyYear(), Date.now())
     if (!p) return
     openShop('club', {m: 'heritage', i: 0}); setArchiveP(p)
@@ -2164,7 +2164,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
           onHeld={setHeldKey} onEquip={y => { wardDo(stt => chooseShirt(club.things, stt, y)); setHeldKey(null); closeShop() }}
           onConfirm={() => payShop(sid)} onArchive={() => setLeave({href: `${clubHref}/history`, saved: persist(true), kind: 'archive'})}
           onReal={() => { const href = realShopOf(club.id, play.state.age); if (href) setLeave({href, saved: persist(true), kind: 'shop'}) }} onClose={closeShop} printOf={y => readPrint(play.state.flags, y)} onPrint={(y, p) => wardDo(stt => applyPrint(stt.flags, y, p))} myName={shell.name} onPhoto={sid === 'club' ? openPhoto : undefined} /> })()}
-      {screen === 'store' && archiveP && !leave && <ArchivePreview w={w} preview={archiveP} onChange={setArchiveP} onClose={() => setArchiveP(null)} onFull={leaveForArchive} />}
+      {screen === 'store' && archiveP && !leave && <ArchivePreview w={w} preview={archiveP} onChange={setArchiveP} onClose={() => setArchiveP(null)} onFull={leaveForArchive} onShown={() => { try { localStorage.removeItem(TICKET_KEY(club.id)) } catch { /* spent anyway */ } }} />}
       {photoMode && screen === 'playing' && <div className="z-[60]" data-life="hood-photo" style={{position: 'fixed', insetInline: 0, insetBlockEnd: 'calc(16px + env(safe-area-inset-bottom))', display: 'flex', justifyContent: 'center', gap: 12}}>
         {shot ? <a className="min-h-tap" href={shot} download={`life-${club.id}.jpg`} data-life="hood-photo-save" style={{display: 'grid', placeItems: 'center', minBlockSize: 48, paddingInline: 18, borderRadius: 24, background: 'var(--lg-accent)', color: 'var(--lg-on-accent)', fontWeight: 800}}>{w('hood.photo.save')}</a> : null}
         <CardBtn primary onClick={() => setShot(stageRef.current?.photo() ?? null)} life="hood-photo-capture">{w('hood.photo.capture')}</CardBtn>

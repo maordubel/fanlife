@@ -10,33 +10,36 @@ import st from './archive.module.css'
 import {popGuard} from '@/lib/life/hood/keymap'
 import {current, drag, failed, key, pinch, retry, step, swipeEnd, toggleZoom, wheel, type Preview} from '@/lib/life/hood/archivePreview'
 
-export function ArchivePreview({w, preview, onChange, onClose, onFull}: {w: (k: string) => string; preview: Preview; onChange: (p: Preview) => void; onClose: () => void; onFull: () => void}) {
+export function ArchivePreview({w, preview, onChange, onClose, onFull, onShown}: {w: (k: string) => string; preview: Preview; onChange: (p: Preview) => void; onClose: () => void; onFull: () => void; /** the picture is on the glass: the return ticket is spent */ onShown?: (id: string) => void}) {
   const it = current(preview), n = preview.items.length
   const say = (k: string) => (k.startsWith('hood.') ? w(k) : k)
   const pts = useRef(new Map<number, {x: number; y: number}>()), g = useRef<{x: number; y: number; d0: number; z0: number; tap: number; moved: boolean} | null>(null)
-  const box = useRef<HTMLDivElement | null>(null), live = useRef(preview)
+  const box = useRef<HTMLDivElement | null>(null), live = useRef(preview), gone = useRef(false)
   live.current = preview
   const [tries, setTries] = useState(0)
-  // the browser's back closes the preview, not the game
+  // the browser's back closes the preview, not the game (one history step for the preview's whole life: the callbacks are read
+  // through refs, so the host re-rendering never pops and pushes it again)
+  const closeRef = useRef(onClose), changeRef = useRef(onChange)
+  closeRef.current = onClose; changeRef.current = onChange
   useEffect(() => {
-    const mark = {lifeArchive: true}
-    try { history.pushState({...(history.state ?? {}), ...mark}, '') } catch { /* a sandboxed frame: the close button still works */ }
-    const back = () => onClose()
+    try { history.pushState({...(history.state ?? {}), lifeArchive: true}, '') } catch { /* a sandboxed frame: the close button still works */ }
+    const back = () => { gone.current = true; closeRef.current() }
     window.addEventListener('popstate', back)
-    return () => { window.removeEventListener('popstate', back); try { if ((history.state as {lifeArchive?: boolean} | null)?.lifeArchive) { popGuard.skip++; history.back() } } catch { /* nothing to undo */ } }
-  }, [onClose])
+    return () => { window.removeEventListener('popstate', back); if (!gone.current) try { if ((history.state as {lifeArchive?: boolean} | null)?.lifeArchive) { popGuard.skip++; history.back() } } catch { /* nothing to undo */ } }
+  }, [])
+  useEffect(() => { onShown?.(current(preview).id) }, []) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
-    const k = (e: KeyboardEvent) => { const r = key(live.current, e.key); if (r === 'close') { e.preventDefault(); onClose() } else if (r !== live.current) { e.preventDefault(); onChange(r) } }
+    const k = (e: KeyboardEvent) => { const r = key(live.current, e.key); if (r === 'close') { e.preventDefault(); closeRef.current() } else if (r !== live.current) { e.preventDefault(); changeRef.current(r) } }
     window.addEventListener('keydown', k)
     return () => window.removeEventListener('keydown', k)
-  }, [onChange, onClose])
+  }, [])
   useEffect(() => {
     const el = box.current
     if (!el) return
-    const wh = (e: WheelEvent) => { e.preventDefault(); onChange(wheel(live.current, e.deltaY)) }
+    const wh = (e: WheelEvent) => { e.preventDefault(); changeRef.current(wheel(live.current, e.deltaY)) }
     el.addEventListener('wheel', wh, {passive: false})
     return () => el.removeEventListener('wheel', wh)
-  }, [onChange])
+  }, [])
   const size = () => { const r = box.current?.getBoundingClientRect(); return {w: r?.width || 1, h: r?.height || 1} }
   const dist = () => { const [a, b] = [...pts.current.values()]; return a && b ? Math.hypot(a.x - b.x, a.y - b.y) : 0 }
   const down = (e: PE<HTMLDivElement>) => {
