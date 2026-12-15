@@ -1,5 +1,5 @@
 import {describe, expect, it} from 'vitest'
-import {FRONT, frontRows, inStand, rowY, rowZ, standFloor, standHeight, standPlan, walkwayCrowd} from '@/lib/life/hood/places/stand'
+import {FRONT, frontRows, inStand, rowY, rowZ, standFloor, standHeight, standPlan, walkwayCrowd, GANGWAY} from '@/lib/life/hood/places/stand'
 import {rng} from '@/lib/life/rush/level'
 
 const GATE = -330, p = standPlan(GATE)
@@ -10,10 +10,12 @@ describe('LIFE · the stand is part of the street (lib/life/hood/places/stand.ts
     expect(p.tunnel.z0).toBe(p.walkway.z1)                         // and opens onto the walkway
     expect(p.wallZ).toBeLessThan(p.tunnel.z1); expect(p.wallZ).toBeGreaterThan(p.tunnel.z0) // through the wall
     expect(p.gate.w).toBeGreaterThanOrEqual(p.tunnel.x1 - p.tunnel.x0)
-    expect(standFloor(p)).toHaveLength(2)
+    expect(standFloor(p)).toHaveLength(5) // tunnel, walkway, two gangways, the rows
     expect(inStand(p, 0, p.walkway.z0 + 1)).toBe(true)
     expect(inStand(p, 0, p.walkway.z0 + 0.2)).toBe(false)          // he stops short of the barrier, not inside it
-    expect(inStand(p, 0, p.walkway.z0 - 1)).toBe(false)            // the rows are not his to walk on
+    expect(inStand(p, 0, p.walkway.z0 - 0.5)).toBe(false)          // over the barrier, no: only through a gangway
+    expect(inStand(p, GANGWAY.x, p.walkway.z0 - 0.5)).toBe(true)   // the gangway goes down (owner, 15.12.2026: among the fans)
+    expect(inStand(p, 0, p.walkway.z0 - 4.5)).toBe(true)           // and along the rows below
     expect(inStand(p, p.tunnel.x1 + 2, p.wallZ)).toBe(false)       // nor the wall
   })
   it('goes down to a pitch below the street and up again across it', () => {

@@ -1,0 +1,9 @@
+# LIFE · one camera everywhere he walks (15.12.2026)
+
+The owner, 15.12.2026: "you still haven't made one camera, identical on every screen. The camera at home is unbearable; I want one picture, one movement, one control" and "the game should look like GTA".
+
+1. **One rig** (`lib/life/hood/places/frame.ts → chaseRig`): low and close behind him over his right shoulder, looking a few metres past him; it widens and drops back as he runs. The same rig, distance, height, lens and lag in the street, the flat, the school, the shops, the places and the ground, set on the floor he stands on.
+2. **Through a door the lens comes in close** (owner, 15.12.2026 16:39: "entering a room from the street zooms in and holds closer to his back: a smaller world inside than the big one outside"): the same rig eases over 0.8 s to the room rig (`roomRig`: close behind him at eye height) and back out the same way. The flat keeps its walls and ceiling; a short arm keeps the lens inside the room, rising over his shoulder as a wall brings it close and looking at him, not past him, when it is very close.
+3. **No room has a lens of its own.** The school, the shops and the places sink their walls (the dressers' `cut`, eased in a third of a second) and the same rig looks in over them; what lies between the lens and the flat is cut by the near plane.
+4. **The picture moves only because he does.** No corner lenses, no spring arm, no turn by itself toward a thing, no clamps. Only something solid outside the room he is in, standing between the lens and him, brings the lens in (the street's own rule); the cutaway and the room's furniture never do.
+5. Supersedes rule life-interior-frame (the spring arm and the soft turn) and the lens part of life-one-lens-at-home. Locked by `tests/life-hood-frame.test.ts` and `tests/life-hood-one-lens.test.ts`; proved in the browser by `scripts/qa/life-camera-qa.mjs`.

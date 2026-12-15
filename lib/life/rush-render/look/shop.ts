@@ -26,7 +26,7 @@ export type ShopCtx = {
 }
 export type ShopDress = {
   /** the real kit drawings for the hangers, the window stands and the display stand (oldest first) */ setShirts(urls: readonly string[]): void
-  /** he is inside: the ceiling off, the front cut down so the one lens sees in */ cut(on: boolean): void
+  /** he is inside: the ceiling off, the front cut down so the one lens sees in */ cut(on: boolean, instant?: boolean): void
   /** the shirt he has taken off its hanger (a preview): that hanger hangs empty until it goes back (bible §21) */ held(url: string | null): void
   lights: THREE.PointLight[]
 }
@@ -69,13 +69,15 @@ export function dressShop(c: ShopCtx): ShopDress {
   /* the walls: white plaster and the club's band (club), brick and dark timber (FAN LIFE) */
   const wall = fan ? '#8a4b36' : '#efede8', band = fan ? '#2a221d' : club, timber = '#3a2a20'
   const back = inward(fz, 15)
+  // ONE camera (owner, 15.12.2026): the side and back walls come down with the front while he is inside, so the street's own
+  // rig looks in from any side; what hangs high on them, the roof and the ceiling go with the ceiling
+  into = front
   bx(wall, {x0: L.x0, x1: L.x0 + T, ...zr(fz, back)}, y, H); bx(wall, {x0: L.x1 - T, x1: L.x1, ...zr(fz, back)}, y, H); bx(wall, {x0: L.x0, x1: L.x1, ...zr(back, inward(back, T))}, y, H)
-  // the band along the walls at eye height, and the back wall's own colour under the store's name
+  into = ceil
   bx(band, {x0: L.x0 + T, x1: L.x0 + T + 0.02, ...zr(inward(fz, 4), back)}, y + 2.35, y + 3.0)
   bx(fan ? timber : club, {x0: L.x0 + 4, x1: L.x1 - 4, ...zr(inward(back, -0.02), back)}, y + 2.0, y + 3.3)
-  // the roof over all of it, the ceiling under it (off when he is inside: the one lens looks down into the shop)
   bx(fan ? '#3b3f46' : '#cfc9bd', {x0: L.x0 - 0.2, x1: L.x1 + 0.2, ...zr(inward(fz, -0.3), inward(back, 0.2))}, H, H + 0.22)
-  into = ceil; bx(fan ? '#2b2e33' : '#f4f2ee', {x0: L.x0 + T, x1: L.x1 - T, ...zr(inward(fz, 0.1), inward(back, -0.1))}, top, top + 0.08); into = boxes
+  bx(fan ? '#2b2e33' : '#f4f2ee', {x0: L.x0 + T, x1: L.x1 - T, ...zr(inward(fz, 0.1), inward(back, -0.1))}, top, top + 0.08); into = boxes
 
   /* the shop front: glass either side of the door, a plinth, the sign board over it, the awning */
   into = front
@@ -149,7 +151,7 @@ export function dressShop(c: ShopCtx): ShopDress {
   const pack = (list: Bx[]) => { const im = new THREE.InstancedMesh(box, mat, Math.max(1, list.length))
     list.forEach((b, i) => { im.setMatrixAt(i, b.m); im.setColorAt(i, b.c) }); im.count = list.length; im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true
     im.receiveShadow = true; im.frustumCulled = false; scene.add(im); return im }
-  pack(boxes); const ceilM = pack(ceil), frontM = pack(front)
+  pack(boxes); const ceilM = pack(ceil), frontM = pack(front); frontM.userData.role = 'cut'; ceilM.userData.role = 'cut'
 
   /* the store's name on the back wall over the counter, big (GOLD_REF_04: FAN LIFE STORE; GOLD_REF_03: the club's name) */
   { const inner = new THREE.Mesh(keep(new THREE.PlaneGeometry(4.6, 1.15)), keep(new THREE.MeshBasicMaterial({map: keep(signTexture(c.sign, fan ? '#f4f2ee' : club, fan ? '#14161a' : second)), toneMapped: false})))
@@ -169,10 +171,16 @@ export function dressShop(c: ShopCtx): ShopDress {
   }
 
   /* the front cut down and the ceiling off while he is inside */
-  const tall = front.map(b => b.m.clone()), low = front.map(b => { const pos = new THREE.Vector3(), rot = new THREE.Quaternion(), sc = new THREE.Vector3(); b.m.decompose(pos, rot, sc); const h = Math.min(sc.y, CUT_WALL); const y0 = pos.y - sc.y / 2; return new THREE.Matrix4().compose(new THREE.Vector3(pos.x, y0 + h / 2, pos.z), rot, new THREE.Vector3(sc.x, h, sc.z)) })
-  let cutNow = false
-  const cut = (on: boolean) => { if (on === cutNow) return; cutNow = on; ceilM.visible = !on; signM.visible = !on;
-    (on ? low : tall).forEach((m, i) => frontM.setMatrixAt(i, m)); frontM.instanceMatrix.needsUpdate = true }
+  const parts = front.map(b => { const pos = new THREE.Vector3(), rot = new THREE.Quaternion(), sc = new THREE.Vector3(); b.m.decompose(pos, rot, sc); return {pos, rot, sc, y0: pos.y - sc.y / 2, h: Math.min(sc.y, CUT_WALL)} })
+  // the walls sink as he walks in and rise as he walks out (0.35 s, eased), never a pop (owner, 15.12.2026: "improve the way
+  // one enters the other screens"); called every frame, it writes only while it moves
+  let cutK = 0, cutAt = 0
+  const sinkStep = (on: boolean, instant = false) => { const now = performance.now(), dt = cutAt && !instant ? Math.min(0.1, (now - cutAt) / 1000) : 1; cutAt = now
+    const want = on ? 1 : 0; if (cutK === want) return null; cutK = Math.abs(want - cutK) < 0.01 ? want : cutK + Math.sign(want - cutK) * Math.min(Math.abs(want - cutK), dt / 0.35)
+    return cutK * cutK * (3 - 2 * cutK) }
+  const mm = new THREE.Matrix4(), pv = new THREE.Vector3(), sv = new THREE.Vector3()
+  const cut = (on: boolean, instant = false) => { const e = sinkStep(on, instant); if (e === null) return; ceilM.visible = signM.visible = e < 0.5
+    parts.forEach((q, i) => { const h = q.sc.y + (q.h - q.sc.y) * e; frontM.setMatrixAt(i, mm.compose(pv.set(q.pos.x, q.y0 + h / 2, q.pos.z), q.rot, sv.set(q.sc.x, h, q.sc.z))) }); frontM.instanceMatrix.needsUpdate = true }
 
   /* lit by the stage's one interior light, moved here while he is inside (no light of its own: every light costs every
      material in the street) */

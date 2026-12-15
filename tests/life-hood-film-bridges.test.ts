@@ -12,7 +12,7 @@ const VARS = {age: '16', year: '1986', town: 'Tel Aviv', day: 'Saturday', decade
 
 describe('LIFE · bridges: the transitions of a life (lib/life/hood/film.ts)', () => {
   it('makes the eight new transitions, the walk home in three pictures', () => {
-    expect(BRIDGE_IDS).toEqual(['age-jump', 'same-scarf', 'matchday-morning', 'dial-to-floodlight', 'street-to-stand', 'walk-home-won', 'walk-home-lost', 'walk-home-drew', 'morning-after', 'shirt-in-street'])
+    expect(BRIDGE_IDS).toEqual(['age-jump', 'same-scarf', 'matchday-morning', 'dial-to-floodlight', 'street-to-stand', 'walk-home-won', 'walk-home-lost', 'walk-home-drew', 'morning-after', 'shirt-in-street', 'new-day'])
     for (const id of BRIDGE_IDS) { expect(isBridge(id)).toBe(true); expect(MOMENT_FILMS as string[]).not.toContain(id) }
     expect(isBridge('with-dad')).toBe(false)
   })
@@ -99,7 +99,7 @@ describe('LIFE · bridges: the transitions of a life (lib/life/hood/film.ts)', (
   it('knows when each is due, and the walk home is never chosen for a night not lived to the whistle', () => {
     expect(bridgeForAge(7, 8, true)).toBe('age-jump'); expect(bridgeForAge(18, 19, true)).toBe('same-scarf'); expect(bridgeForAge(18, 19, false)).toBe('age-jump')
     expect(bridgeForAge(31, 48, true)).toBe('same-scarf'); expect(bridgeForAge(8, 8, true)).toBeNull()
-    expect(bridgeForDay(5, 6, false)).toBe('matchday-morning'); expect(bridgeForDay(6, 0, true)).toBe('morning-after'); expect(bridgeForDay(6, 0, false)).toBeNull(); expect(bridgeForDay(2, 3, true)).toBeNull(); expect(bridgeForDay(6, 6, true)).toBeNull()
+    expect(bridgeForDay(5, 6, false)).toBe('matchday-morning'); expect(bridgeForDay(6, 0, true)).toBe('morning-after'); expect(bridgeForDay(6, 0, false)).toBe('new-day'); expect(bridgeForDay(2, 3, true)).toBe('new-day'); expect(bridgeForDay(6, 6, true)).toBeNull()
     for (const [ours, theirs] of [[2, 1], [0, 3], [1, 1]] as const) expect(walkHomeOf({lived: false, ours, theirs})).toBeNull()
     expect(walkHomeOf({lived: true, ours: 2, theirs: 1})).toBe('walk-home-won'); expect(walkHomeOf({lived: true, ours: 0, theirs: 1})).toBe('walk-home-lost'); expect(walkHomeOf({lived: true, ours: 0, theirs: 0})).toBe('walk-home-drew')
     expect(decadeOf(1978)).toBe(1970); expect(decadeOf(1983)).toBe(1980)

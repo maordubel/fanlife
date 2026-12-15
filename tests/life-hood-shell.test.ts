@@ -231,6 +231,6 @@ describe('shell · save', {timeout: 60_000}, () => {
   })
   it('settings persist', () => {
     const st = mem(); writeSettings(st, {sound: false, invert: true, quality: 'lite', reduced: true, music: 0.45, keepAwake: false})
-    expect(readSettings(st)).toEqual({sound: false, invert: true, quality: 'lite', reduced: true, music: 0.45, keepAwake: false, perf: false, captions: true, keys: {}})
+    expect(readSettings(st)).toEqual({sound: false, invert: true, quality: 'lite', reduced: true, music: 0.45, keepAwake: false, perf: false, captions: true, keys: {}, voices: true})
   })
 })

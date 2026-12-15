@@ -40,8 +40,16 @@ export function standPlan(gateZ: number): StandPlan {
   }
 }
 
-/** the floor he may walk on inside the ground: the tunnel and the walkway (the level adds them to its areas) */
-export const standFloor = (p: StandPlan): Rect[] => [p.tunnel, {...p.walkway, z0: p.walkway.z0 + 0.55}] // a body's half-width short of the barrier
+/** the two gangways down the terrace (owner, 15.12.2026: "a real feeling of going down among the fans"): gaps in the
+ *  barrier at the ends of the walkway's middle, steps straight down to the front wall; nobody stands in them */
+export const GANGWAY = {x: 9, half: 0.8} as const
+export const gangways = (p: StandPlan): Rect[] => [-1, 1].map(sd => ({x0: sd * GANGWAY.x - GANGWAY.half, x1: sd * GANGWAY.x + GANGWAY.half, z0: p.terrace.z0 - p.terrace.rows * p.terrace.depth + 0.3, z1: p.walkway.z0 + 0.6}))
+/** the rows themselves, below the first: once through a gangway he may step along any row among the people (they make way) */
+export const rowsFloor = (p: StandPlan): Rect => ({x0: p.terrace.x0 + 0.6, x1: p.terrace.x1 - 0.6, z0: p.terrace.z0 - p.terrace.rows * p.terrace.depth + 0.3, z1: p.terrace.z0 - p.terrace.depth})
+/** the floor he may walk on inside the ground: the tunnel, the walkway, the gangways and the rows (the level adds them to its areas) */
+export const standFloor = (p: StandPlan): Rect[] => [p.tunnel, {...p.walkway, z0: p.walkway.z0 + 0.55}, ...gangways(p), rowsFloor(p)] // the walkway: a body's half-width short of the barrier
+/** on the terrace itself, below the walkway: the rows and the gangways */
+export const onTerrace = (p: StandPlan, x: number, z: number) => z < p.walkway.z0 && z > p.terrace.z0 - p.terrace.rows * p.terrace.depth && x > p.terrace.x0 && x < p.terrace.x1
 /** at the barrier: where kick-off is watched from */
 export const atBarrier = (p: StandPlan, x: number, z: number) => z < p.walkway.z0 + 1.6 && z > p.walkway.z0 && x >= p.walkway.x0 && x <= p.walkway.x1
 /** the middle of the pitch: what a picture taken inside the ground looks toward */

@@ -11,7 +11,7 @@
  * archive's own; the night is printed as recorded or not at all. The words are the family's, never a fact.
  */
 /** a BRIDGE: a transition between two states of the life (an age, a morning, a gate, the way home), after THE WORKER's own cuts: short, no fact, skippable */
-export type BridgeId = 'age-jump' | 'same-scarf' | 'matchday-morning' | 'dial-to-floodlight' | 'street-to-stand' | 'walk-home-won' | 'walk-home-lost' | 'walk-home-drew' | 'morning-after' | 'shirt-in-street'
+export type BridgeId = 'age-jump' | 'same-scarf' | 'matchday-morning' | 'dial-to-floodlight' | 'street-to-stand' | 'walk-home-won' | 'walk-home-lost' | 'walk-home-drew' | 'morning-after' | 'shirt-in-street' | 'new-day'
 export type FilmId = 'last-shot' | 'the-scarf' | 'first-shirt' | 'with-dad' | 'same-step' | 'their-first' | 'kick-off' | 'the-goal' | 'cold-open' | 'first-arrival' | 'on-the-shoulders' | BridgeId
 /** how a shot is taken: from the crane, on a dolly, close, long, a picture on the glass, or the SAME frame as an earlier shot (a match cut) */
 export type FilmLens = 'crane' | 'dolly' | 'close' | 'long' | 'plate' | 'match'
@@ -332,6 +332,16 @@ const MATCHDAY_MORNING: Film = {
   ],
 }
 
+/** an ordinary morning (owner, 15.12.2026: "every day opens like a film"): the street waking from a dolly, then him, close,
+ *  and the narrator's line over both (story/narrator.ts); the title says only the morning and his age */
+const NEW_DAY: Film = {
+  kind: 'bridge', with: null, after: null, title: 'hood.bridge.morning',
+  shots: [
+    {dur: 2.4, lens: 'dolly', at: (k, g) => ({scarf: worn(g), cam: cam(add(add(g.H, g.u, -3.2), g.r, mix(-1.8, 1.0, k)), mix(1.9, 1.6, ease(k)), add(g.H, g.u, 10), 2.4, 46), hero: stand(g.H, fwd(g), {mood: 'neutral', lookDown: 0.15}), other: none(g)})},
+    {dur: 2.2, lens: 'close', insert: 'title', at: (k, g) => ({scarf: worn(g), cam: closeCam(g, k), hero: stand(g.H, fwd(g), {mood: k > 0.5 ? 'warm' : 'neutral', lookDown: mix(0.3, -0.05, ease(k))}), other: none(g)})},
+  ],
+}
+
 /** the radio's round dial is the round head of the floodlight over the roofs, and the crane comes down onto the street filling toward the ground */
 const DIAL_TO_FLOODLIGHT: Film = {
   kind: 'bridge', with: null, after: null,
@@ -415,7 +425,7 @@ const SHIRT_IN_STREET: Film = {
         more: [{...m, who: NOTICERS[0], face: face(m, p), pose: {mood: k > 0.25 ? 'surprised' : 'neutral', gesture: k > 0.4 ? 'thumb' : null}}, {...nb, who: NOTICERS[1], face: face(nb, p), pose: {mood: k > 0.55 ? 'smile' : 'neutral', gesture: k > 0.7 ? 'wave' : null}}]} }},
   ],
 }
-const BRIDGES: Readonly<Record<BridgeId, Film>> = {'age-jump': AGE_JUMP, 'same-scarf': SAME_SCARF, 'matchday-morning': MATCHDAY_MORNING, 'dial-to-floodlight': DIAL_TO_FLOODLIGHT, 'street-to-stand': STREET_TO_STAND, 'walk-home-won': WALK_HOME_WON, 'walk-home-lost': WALK_HOME_LOST, 'walk-home-drew': WALK_HOME_DREW, 'morning-after': MORNING_AFTER, 'shirt-in-street': SHIRT_IN_STREET}
+const BRIDGES: Readonly<Record<BridgeId, Film>> = {'age-jump': AGE_JUMP, 'same-scarf': SAME_SCARF, 'matchday-morning': MATCHDAY_MORNING, 'dial-to-floodlight': DIAL_TO_FLOODLIGHT, 'street-to-stand': STREET_TO_STAND, 'walk-home-won': WALK_HOME_WON, 'walk-home-lost': WALK_HOME_LOST, 'walk-home-drew': WALK_HOME_DREW, 'morning-after': MORNING_AFTER, 'shirt-in-street': SHIRT_IN_STREET, 'new-day': NEW_DAY}
 export const BRIDGE_IDS = Object.keys(BRIDGES) as BridgeId[]
 export const isBridge = (id: string): id is BridgeId => id in BRIDGES
 /** the longest a bridge may be, and the longest one shot of it (THE WORKER's clips ran 1.4 to 2.9 s) */
@@ -425,14 +435,14 @@ export const bridgeTitle = (id: BridgeId): string | null => BRIDGES[id].title ??
 /** which bridge an age jump is: the scarf carries him into nineteen and into forty-eight if he still has it, else the crane */
 export const bridgeForAge = (from: number, to: number, hasScarf: boolean): BridgeId | null => to <= from ? null : hasScarf && ((from < 19 && to >= 19) || (from < 48 && to >= 48)) ? 'same-scarf' : 'age-jump'
 /** which bridge a new day is: into a matchday, or out of one when last night's paper is waiting */
-export const bridgeForDay = (prev: number, now: number, paper: boolean): BridgeId | null => now === prev ? null : now === 6 ? 'matchday-morning' : prev === 6 && paper ? 'morning-after' : null
+export const bridgeForDay = (prev: number, now: number, paper: boolean): BridgeId | null => now === prev ? null : now === 6 ? 'matchday-morning' : prev === 6 && paper ? 'morning-after' : 'new-day'
 /** the walk home after a night LIVED TO THE WHISTLE; null until then (the picture of the walk is itself the result) */
 export const walkHomeOf = (o: {lived: boolean; ours: number; theirs: number}): BridgeId | null => !o.lived ? null : o.ours > o.theirs ? 'walk-home-won' : o.ours < o.theirs ? 'walk-home-lost' : 'walk-home-drew'
 /** a bridge asked for and waiting: which, the ages of an age jump, and when it may play */
 export type BridgeAsk = {id: BridgeId; ages?: {from: number; to: number} | undefined; /** only this far from where it was asked */ from?: {x: number; z: number}; far?: number; /** only in the open street (not in the ground, not in his room) */ out?: boolean; /** the last day it may still play on (`dayIndex`); after it, it is dropped unplayed */ until?: number}
 export const dayIndex = (week: number, day: number): number => week * 7 + day
 /** a bridge OF a morning: it plays in his own room in the morning light, or not at all */
-export const isMorningBridge = (id: BridgeId): boolean => id === 'matchday-morning' || id === 'morning-after'
+export const isMorningBridge = (id: BridgeId): boolean => id === 'matchday-morning' || id === 'morning-after' || id === 'new-day'
 /** the bridges still worth playing on this day (the day turning does not by itself drop one: a walk home asked at full time outlives the story's turn of the day) */
 export const bridgesAlive = (q: readonly BridgeAsk[], today: number): BridgeAsk[] => q.filter(b => b.until === undefined || today <= b.until)
 /** where he is and what the street is doing, for the queue */

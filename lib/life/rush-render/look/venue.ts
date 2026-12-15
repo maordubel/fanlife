@@ -19,7 +19,7 @@ export type VenueCtx = {
   banned: (hex: string) => boolean
   /** the words over the door (the place's own name) */ sign: string
 }
-export type VenueDress = {cut(on: boolean): void; lights: THREE.PointLight[]}
+export type VenueDress = {cut(on: boolean, instant?: boolean): void; lights: THREE.PointLight[]}
 
 /** each place's own palette: walls, floor, trim (the club's colour only where a supporter would put it) */
 const LOOK: Record<string, {wall: string; floor: string; trim: string; kind: 'boards' | 'tiles' | 'concrete'; warm: boolean}> = {
@@ -74,14 +74,17 @@ export function dressVenue(c: VenueCtx): VenueDress {
         for (const e of [{x0: ins.x0, x1: ins.x1, z0: ins.z0, z1: ins.z0 + 0.08}, {x0: ins.x0, x1: ins.x1, z0: ins.z1 - 0.08, z1: ins.z1}, {x0: ins.x0, x1: ins.x0 + 0.08, z0: ins.z0, z1: ins.z1}, {x0: ins.x1 - 0.08, x1: ins.x1, z0: ins.z0, z1: ins.z1}, {x0: (ins.x0 + ins.x1) / 2 - 0.04, x1: (ins.x0 + ins.x1) / 2 + 0.04, z0: ins.z0, z1: ins.z1}]) bx(lw, e, y + 0.001, y + 0.006) }
       return
     }
+    // ONE camera (owner, 15.12.2026): every wall of the room comes down while he is inside, so the street's own rig looks in from any side
+    into = front
     bx(lk.wall, {x0: r.x0 - T, x1: r.x0, z0: r.z0, z1: r.z1}, y, H); bx(lk.wall, {x0: r.x1, x1: r.x1 + T, z0: r.z0, z1: r.z1}, y, H)
     // the far wall (a doorway in it when another room is behind)
     const behind = p.rooms[i + 1]
     if (behind) for (const [a, b] of [[r.x0, (L.x0 + L.x1) / 2 - 0.8], [(L.x0 + L.x1) / 2 + 0.8, r.x1]] as const) bx(lk.wall, {x0: a, x1: b, ...zr(far, far + d * T)}, y, H)
     else bx(lk.wall, {x0: r.x0 - T, x1: r.x1 + T, ...zr(far, far + d * T)}, y, H)
+    into = boxes
     bx(lk.trim, {x0: r.x0, x1: r.x0 + 0.02, z0: r.z0, z1: r.z1}, y, y + 0.12)
-    into = ceil; bx('#f1ede4', {x0: r.x0, x1: r.x1, z0: r.z0, z1: r.z1}, top, top + 0.08); into = boxes
-    bx('#4a4f58', {x0: r.x0 - 0.3, x1: r.x1 + 0.3, ...zr(near - d * 0.3, far + d * 0.3)}, H, H + 0.2)
+    into = ceil; bx('#f1ede4', {x0: r.x0, x1: r.x1, z0: r.z0, z1: r.z1}, top, top + 0.08)
+    bx('#4a4f58', {x0: r.x0 - 0.3, x1: r.x1 + 0.3, ...zr(near - d * 0.3, far + d * 0.3)}, H, H + 0.2); into = boxes
     if (first) {
       into = front
       for (const [a, b] of [[r.x0 - T, p.door.x - p.door.w / 2], [p.door.x + p.door.w / 2, r.x1 + T]] as const) { bx(lk.wall, {x0: a, x1: b, ...zr(near, near - d * T)}, y, y + 0.9); bx(lk.wall, {x0: a, x1: b, ...zr(near, near - d * T)}, y + 2.4, H) }
@@ -132,10 +135,17 @@ export function dressVenue(c: VenueCtx): VenueDress {
 
   const mat = keep(std('#ffffff', {roughness: 0.8}))
   const pack = (list: Bx[]) => { const im = new THREE.InstancedMesh(box, mat, Math.max(1, list.length)); list.forEach((b, i) => { im.setMatrixAt(i, b.m); im.setColorAt(i, b.c) }); im.count = list.length; im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; im.receiveShadow = true; im.frustumCulled = false; scene.add(im); return im }
-  pack(boxes); const ceilM = pack(ceil), frontM = pack(front)
-  const tall = front.map(b => b.m.clone()), low = front.map(b => { const pos = new THREE.Vector3(), rot = new THREE.Quaternion(), sc = new THREE.Vector3(); b.m.decompose(pos, rot, sc); const h = Math.min(sc.y, CUT_WALL), y0 = pos.y - sc.y / 2; return new THREE.Matrix4().compose(new THREE.Vector3(pos.x, y0 + h / 2, pos.z), rot, new THREE.Vector3(sc.x, h, sc.z)) })
-  let cutNow = false
-  const cut = (on: boolean) => { if (on === cutNow) return; cutNow = on; ceilM.visible = !on; (on ? low : tall).forEach((m, i) => frontM.setMatrixAt(i, m)); frontM.instanceMatrix.needsUpdate = true }
+  pack(boxes); const ceilM = pack(ceil), frontM = pack(front); frontM.userData.role = 'cut'; ceilM.userData.role = 'cut'
+  const parts = front.map(b => { const pos = new THREE.Vector3(), rot = new THREE.Quaternion(), sc = new THREE.Vector3(); b.m.decompose(pos, rot, sc); return {pos, rot, sc, y0: pos.y - sc.y / 2, h: Math.min(sc.y, CUT_WALL)} })
+  // the walls sink as he walks in and rise as he walks out (0.35 s, eased), never a pop (owner, 15.12.2026: "improve the way
+  // one enters the other screens"); called every frame, it writes only while it moves
+  let cutK = 0, cutAt = 0
+  const sinkStep = (on: boolean, instant = false) => { const now = performance.now(), dt = cutAt && !instant ? Math.min(0.1, (now - cutAt) / 1000) : 1; cutAt = now
+    const want = on ? 1 : 0; if (cutK === want) return null; cutK = Math.abs(want - cutK) < 0.01 ? want : cutK + Math.sign(want - cutK) * Math.min(Math.abs(want - cutK), dt / 0.35)
+    return cutK * cutK * (3 - 2 * cutK) }
+  const mm = new THREE.Matrix4(), pv = new THREE.Vector3(), sv = new THREE.Vector3()
+  const cut = (on: boolean, instant = false) => { const e = sinkStep(on, instant); if (e === null) return; ceilM.visible = e < 0.5
+    parts.forEach((q, i) => { const h = q.sc.y + (q.h - q.sc.y) * e; frontM.setMatrixAt(i, mm.compose(pv.set(q.pos.x, q.y0 + h / 2, q.pos.z), q.rot, sv.set(q.sc.x, h, q.sc.z))) }); frontM.instanceMatrix.needsUpdate = true }
   // lit by the stage's one interior light while he is inside (no light of its own)
   const lights: THREE.PointLight[] = []
   return {cut, lights}
