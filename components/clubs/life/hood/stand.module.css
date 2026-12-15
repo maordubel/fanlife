@@ -102,3 +102,4 @@
 .terrace[data-joined='false'] .crowd { display: none; }
 .terrace[data-joined='false'] .acts > :not([data-life='hood-terrace-join']) { display: none; }
 @media (max-width: 899px) { .terrace .crowd { block-size: 84px; } .terrace { gap: 6px; padding: 8px 8px 10px; } }
+.terrace[data-joined='false'] .acts { grid-template-columns: 1fr; }
