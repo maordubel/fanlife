@@ -1,3 +1,4 @@
+import {CUT_WALL} from '@/lib/life/rush-render/look/home'
 import {readFileSync} from 'node:fs'
 import * as THREE from 'three'
 import {describe, expect, it} from 'vitest'
@@ -22,14 +23,15 @@ function spots(): {room: string; x: number; z: number}[] {
 }
 /** the rig as the stage builds it indoors: the street's pose, then the spring arm and the ceiling */
 function lensAt(at: {x: number; z: number}, yaw: number, dusk: boolean, b: typeof BODIES[number]) {
-  const rig = chaseRig(dusk, b.child), pose = rigPose(at, yaw, rig), chest = {x: at.x, y: p.y + b.chest, z: at.z}
-  const A = armInFlat(p, chest, {x: pose.x, y: pose.y, z: pose.z}, walls), c = {x: A.x, y: A.y, z: A.z}
-  return {c, l: keepAim(c, chest, pose, {x: pose.lx, y: pose.ly, z: pose.lz}), fov: rig.fov, k: A.k}
+  // ONE camera (owner, 15.12.2026): the street's rig as it is, set on the flat's floor; no arm, no aim of its own
+  const rig = chaseRig(dusk, b.child), pose = rigPose(at, yaw, rig)
+  return {c: {x: pose.x, y: pose.y + p.y, z: pose.z}, l: {x: pose.lx, y: pose.ly + p.y, z: pose.lz}, fov: rig.fov, k: 1}
 }
 
 describe('LIFE · one camera indoors: the street\'s rig with a spring arm (round 4)', () => {
   it('is the street\'s rig: the same distances, heights and lens', () => {
-    expect(chaseRig(true, false)).toMatchObject({back: 6.4, high: 3.5, side: 0.9, ahead: 24, fov: 64})
+    expect(chaseRig(true, false)).toMatchObject({back: 4.3, high: 2.2, side: 0.55, ahead: 8, fov: 58})
+    expect(chaseRig(true, true)).toMatchObject({high: 1.85, lookY: 0.75})
     expect(chaseRig(false, true)).toMatchObject({back: 3.1, high: 1.55, side: 0.75, ahead: 7, fov: 54})
     const stage = readFileSync('lib/life/rush-render/stage.ts', 'utf8')
     expect(stage).toMatch(/const rig = chaseRig\(true, child, sp\)/)
@@ -38,18 +40,13 @@ describe('LIFE · one camera indoors: the street\'s rig with a spring arm (round
     expect(stage).not.toMatch(/homeFrame|home-matte|ceilingCut|homeLens\(/)
     expect(stage).not.toMatch(/armInFlat\(|schoolLens\(|shopLens\(|venueLens\(|roomLens\(|schoolCornerLens\(|yardLens\(|courtLens\(|hallLens\(|flatTurn|keepAim\(/)
   })
-  it('never stands in a wall or behind one, never above the ceiling, from any spot facing any way', () => {
-    for (const at of spots()) for (let a = 0; a < 16; a++) for (const dusk of [true, false]) for (const b of BODIES) {
-      const L = lensAt(at, a * Math.PI / 8, dusk, b), why = `${at.room} (${at.x.toFixed(1)}, ${at.z.toFixed(1)}) yaw ${a}`
-      expect(inWall(p, L.c.x, L.c.z, walls), why).toBe(false)
-      expect(L.c.y, why).toBeLessThanOrEqual(ceilingY(p) + 1e-9)
-      // nothing solid between his chest and the lens: the line from one to the other crosses no wall
-      for (let k = 1; k < 20; k++) { const x = at.x + (L.c.x - at.x) * k / 20, z = at.z + (L.c.z - at.z) * k / 20; expect(inWall(p, x, z, walls), `${why}: a wall between`).toBe(false) }
-      expect(L.k).toBeGreaterThan(0); expect(L.k).toBeLessThanOrEqual(1)
+  it('looks over the cut walls from any spot facing any way: the lens stands well above a cut wall', () => {
+    for (const at of spots()) for (let a = 0; a < 16; a++) for (const b of BODIES) {
+      const L = lensAt(at, a * Math.PI / 8, true, b)
+      expect(L.c.y - p.y, `${at.room} yaw ${a}`).toBeGreaterThan(CUT_WALL + 0.7)
     }
   })
   it('holds him in the picture clear of the HUD in every room spot, and the thing he can use in all but a few, once the lens has turned toward it', () => {
-    // (the hood's street is the dusk rig: back 6.4, high 3.5; indoors the arm comes in and the lens keeps him where the street would)
     let n = 0, held = 0
     for (const s of SCREENS) for (const b of BODIES) for (const at of spots()) {
       const tg = homeFocus(p, at, null); if (!tg || Math.hypot(tg.x - at.x, tg.z - at.z) < 0.8) continue
