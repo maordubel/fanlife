@@ -1689,7 +1689,8 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
         if (dad) { c.t += Math.min(real, 0.1); cold = filmFrame('cold-open', c.t, {hero: {x: sim.x, z: sim.z}, who: {x: dad.x, z: dad.z}, toward: {x: level.goal.x, z: level.goal.z}, seenFrom: level.start, tall: window.innerWidth < window.innerHeight * 0.8}, c.shot); c.shot = cold.shot }
       } else if (scr !== 'intro') { coldRef.current.t = 0; coldRef.current.shot = -1 }
       if (fm) {
-        fm.t += Math.min(real, 0.1) * filmRate.current
+        // (a QA film slowed by ?filmrate= counts the real seconds uncapped, so a slow machine films it at exactly that rate)
+        fm.t += (filmRate.current === 1 ? Math.min(real, 0.1) : real) * filmRate.current
         while (fm.cues.length && fm.cues[0]!.at <= fm.t) cue(fm.cues.shift()!.cue)
         const fr = fm.reveal ? revealFrame(fm.reveal.id, fm.reveal.shots, fm.t, fm.world, fm.shot) : filmFrame(fm.id, fm.t, fm.world, fm.shot)
         fm.frame = fr
