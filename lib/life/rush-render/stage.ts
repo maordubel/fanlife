@@ -843,7 +843,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     __hoodEra: () => { const n: Record<string, number> = {}; scene.traverse(o => { const e = o.userData.era; for (const id of typeof e === 'string' ? [e] : Array.isArray(e) ? e as string[] : []) n[id] = (n[id] ?? 0) + 1 }); return {year: level.hood?.year ?? null, tags: n} },
     __hoodPlaces: () => placesDress?.probe() ?? null })
   const seeThrough: THREE.Object3D[] = []
-  let homeRoom: RoomId | SchoolRoom | 'in' | null = null, homeCorner = -1, inK = 0, standK = 0, armK = 1, homeGroup: THREE.Object3D | null = null, flatWallList: ReturnType<typeof flatWalls> | null = null
+  let homeRoom: RoomId | SchoolRoom | 'in' | null = null, homeCorner = -1, inK = 0, standK = 0, armK = 1, nearIn = 0, homeGroup: THREE.Object3D | null = null, flatWallList: ReturnType<typeof flatWalls> | null = null
   /** the flat (places/frame.ts): the room he was last in (a new room turns the lens softly), the arm's share, its walls */
   type Npc = {fig: THREE.Group; step: number; extra: THREE.Group[]; x: number; z: number}
   const npcs: Npc[] = []
@@ -1733,6 +1733,9 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
         if (bl && lens && mv === null && (bl.state === 'offer' || bl.state === 'pass' || bl.state === 'yours') && Math.hypot(bl.homeX - sim.x, bl.z0 - sim.z) < 10) {
           const to = Math.atan2(bl.homeX - sim.x, bl.z0 - sim.z), off = Math.atan2(Math.sin(to - lens.yaw), Math.cos(to - lens.yaw))
           lens = {yaw: lens.yaw + off * Math.min(1, dt * 2.6), at: 0} } }
+      // on the walkway, standing, the picture settles on the match: the lens comes round to face the pitch, slowly
+      { const sw = level.hood?.stand
+        if (sw && lens && sp < 0.7 && sim.x >= sw.walkway.x0 && sim.x <= sw.walkway.x1 && sim.z >= sw.walkway.z0 - 0.5 && sim.z <= sw.walkway.z1) { const off = Math.atan2(Math.sin(Math.PI - lens.yaw), Math.cos(Math.PI - lens.yaw)); lens = {yaw: lens.yaw + off * Math.min(1, dt * 1.2), at: 0} } }
       // a game on the court (courtGame.ts): while the ball is in it the picture looks down the court at the goal he shoots at
       { const ct = level.hood?.court
         if (ct && lens && view.hood?.courtBall) { const to = Math.atan2(ct.lines.x1 - sim.x, ct.centre.z - sim.z), off = Math.atan2(Math.sin(to - lens.yaw), Math.cos(to - lens.yaw)); lens = {yaw: lens.yaw + off * Math.min(1, dt * 2.2), at: 0} } }
@@ -1769,15 +1772,16 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
       // a wardrobe, a coat rack or a door between the lens and him in the flat is put away while it is in the way (the room is
       // his: the picture never loses him behind his own furniture), and back the moment it is not
       for (const o of seeThrough) o.visible = true
-      seeThrough.length = 0
+      seeThrough.length = 0; nearIn = 0
       if (hmIn) { const hp = homeGroup ??= scene.getObjectByName('home') ?? null
         if (hp) { chest.set(sim.x, hero.position.y + (child ? 0.9 : 1.3), sim.z); rayDir.subVectors(chest, cam.position); const len = rayDir.length()
           if (len > 0.5) { rayCaster.set(cam.position, rayDir.divideScalar(len)); rayCaster.near = 0; rayCaster.far = len - 0.35
             for (const h of rayCaster.intersectObject(hp, true)) { const o = h.object as THREE.Mesh
               if (!o.isMesh || o.userData.role === 'cut' || !o.visible) continue
               if (!o.geometry.boundingBox) o.geometry.computeBoundingBox()
-              const bb = o.geometry.boundingBox!, hgt = (bb.max.y - bb.min.y) * o.scale.y; if (hgt < 0.35 || hgt > 2.6 || o.position.y < hmIn.y - 0.05 && hgt < 0.4) continue
-              o.visible = false; seeThrough.push(o) }
+              const bb = o.geometry.boundingBox!, hgt = (bb.max.y - bb.min.y) * o.scale.y; if (hgt < 0.35 || o.position.y < hmIn.y - 0.05 && hgt < 0.4) continue
+              // a single piece is put away; a merged set (the room's furniture in one mesh) is cut by the near plane instead
+              if (hgt <= 2.6 && !(o as THREE.InstancedMesh).isInstancedMesh) { o.visible = false; seeThrough.push(o) } else nearIn = Math.max(nearIn, Math.min(h.distance + 0.9, len - 0.6)) }
             rayCaster.far = Infinity } } }
       // nothing solid between the lens and him: a stall, a tree, a parked car, a wall. The lens comes in along its own
       // line to just this side of the thing (fast in, slow out) and lifts a little as it comes
@@ -1936,7 +1940,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     }
     if (portraitQA) aimPortrait(portraitQA)
     // over his shoulder in the street, whatever stands within arm's reach of the lens (a post, a bike, an awning's edge) is not in the picture
-    { let near = portraitQA ? portraitNear : level.hood && view.film ? view.film.cam.near ?? 0.05 : level.hood && view.cam === 'chase' && !view.hood?.talk && !view.brief ? (homeRoom !== null ? 0.45 : 1.6) : 0.05
+    { let near = portraitQA ? portraitNear : level.hood && view.film ? view.film.cam.near ?? 0.05 : level.hood && view.cam === 'chase' && !view.hood?.talk && !view.brief ? (homeRoom !== null ? Math.max(0.45, nearIn) : 1.6) : 0.05
       // the flat's front wall between the lens and him (the hand-over at the door, a talk on the step): the near plane
       // stands just past the facade, so the lens films through it instead of filming its plaster
       const hmF = level.hood?.home
