@@ -6,6 +6,7 @@
  */
 import type {ActCue, ActState, Radio} from './acts'
 import {tileAim, tileHold, tilePower, type Tile} from './cards'
+import {kickAim, kickCharge, kickHold, type KickS} from '../acts3d/kick'
 
 export type Control = {id: string; label: string; hold?: boolean; keys: readonly string[]}
 export const CONTROLS: Readonly<Record<string, readonly Control[]>> = {
@@ -22,9 +23,11 @@ export const CONTROLS: Readonly<Record<string, readonly Control[]>> = {
 export const controlsOf = (act: string): readonly Control[] => CONTROLS[act] ?? []
 
 /** a control pressed (`on`) or let go */
-export function actControl(s: ActState, id: string, on: boolean): ActCue[] {
+export function actControl(s: ActState | {act: string; kind?: string}, id: string, on: boolean): ActCue[] {
+  // the same controls on the act played in the street (acts3d: the kerb's kick)
+  if ((s as {kind?: string}).kind === 'kick') { const k = s as unknown as KickS; return id === 'aim' ? (on ? kickAim(k) : []) : id === 'power' ? kickHold(k, on) : [] }
   if (s.act === 'radio-dial') {
-    const r = s as Radio
+    const r = s as unknown as Radio
     if (r.done) return []
     if (id === 'aerial') { r.grabbed = on ? 'aerial' : null; if (on) r.aerial = 1; return on ? ['tick'] : [] }
     if (!on) return []
@@ -39,7 +42,8 @@ export function actControl(s: ActState, id: string, on: boolean): ActCue[] {
   return []
 }
 /** what a control shows as it is held: the power so far (0 … 1), or the aim (−0.3 … 0.3), or nothing */
-export function controlValue(s: ActState, id: string): number | null {
+export function controlValue(s: ActState | {act: string; kind?: string}, id: string): number | null {
+  if ((s as {kind?: string}).kind === 'kick') { const k = s as unknown as KickS; return id === 'power' ? kickCharge(k) : id === 'aim' ? (k.uAim ?? 0) / 1.2 : null }
   if (s.act === 'tile-flick') { const t = s as unknown as Tile; return id === 'power' ? tilePower(t) : id === 'aim' ? (t.aim ?? 0) : null }
   return null
 }

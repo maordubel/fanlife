@@ -19,6 +19,8 @@ export type Target = {at: L3; half: number; flat: boolean; lit: boolean; pop: nu
 export type KickS = Act3dState & {kind: 'kick'; variant: KickVariant
   ball: Ball; targets: Target[]; hits: number; shots: number; streak: number; best: number; bent: number
   swipe: {from: {x: number; y: number}; t: number; path: {x: number; y: number}[]} | null; aim: L3 | null; power: number | null
+  /** U35 · the aim set by its button (across, metres) and the power being held (when the hold began) */
+  uAim?: number; charge?: number | null
   kickT: number; keeperU: number; runnerU: number; runnerDir: number; next: () => number; lastHit: number; saved: number}
 
 /** the table's measures, metres and seconds */
@@ -229,6 +231,20 @@ export function kickTap(s: KickS): ActCue[] {
   const aim: L3 = s.variant === 'goal' ? {u: s.keeperU > 0 ? -0.8 : 0.8, y: 0.5, v: KICK3.goalV} : s.variant === 'pass' ? {u: s.runnerU + s.runnerDir * runnerSpeed(s) * 0.55, y: 0.3, v: 7} : lit ? {...lit.at} : {u: 0, y: 1.2, v: KICK3.wallV}
   if (s.variant === 'kerb' && lit) return strike(s, aim, Math.max(0, Math.hypot(aim.u - KICK3.rest.u, aim.v - KICK3.rest.v) - 1) / 9.5, 0)
   return strike(s, aim, 0.62, 0)
+}
+
+/** U35 · Aim: a step across (−1.2 … 1.2 m), round and back */
+export function kickAim(s: KickS): ActCue[] { if (s.done || !s.ball.rest) return []; const a = Math.round(((s.uAim ?? 0) + 0.4) * 10) / 10; s.uAim = a > 1.2 ? -1.2 : a; return ['tick'] }
+/** U35 · the power while it is held: rises and falls (0 … 1) */
+export const kickCharge = (s: Pick<KickS, 'charge' | 't'>): number => (s.charge === null || s.charge === undefined ? 0 : 0.5 - 0.5 * Math.cos(Math.PI * ((s.t - s.charge) / 0.9)))
+/** U35 · Hold and release: the hold charges, the release strikes at the aim with that power */
+export function kickHold(s: KickS, on: boolean): ActCue[] {
+  if (s.done || !s.ball.rest) return []
+  if (on) { s.charge = s.t; return [] }
+  if (s.charge === null || s.charge === undefined) return []
+  const p = kickCharge(s); s.charge = null
+  const lit = s.targets.find(t => t.lit), base: L3 = lit ? {...lit.at} : s.variant === 'goal' ? {u: 0, y: 0.5, v: KICK3.goalV} : s.variant === 'kerb' ? {u: 0, y: KICK3.r, v: KICK3.kerbV} : {u: 0, y: 1.2, v: KICK3.wallV}
+  return strike(s, {...base, u: base.u + (s.uAim ?? 0)}, p, 0)
 }
 
 export const kickStars = (s: KickS): Stars => { const at = KICK3.starsAt[s.variant], n = s.hits - s.lv; return capped(s, (n >= at[2] ? 3 : n >= at[1] ? 2 : n >= at[0] ? 1 : 0) as Stars) }
