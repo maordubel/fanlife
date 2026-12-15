@@ -1,0 +1,404 @@
+{
+ "club": "olympiacos",
+ "size": "phone",
+ "minutes": 22,
+ "findings": [],
+ "screens": {
+  "title": 1,
+  "name": 1,
+  "intro": 4,
+  "film": 19,
+  "story": 1,
+  "playing": 59,
+  "album": 1,
+  "pause": 3,
+  "dialogue": 6
+ },
+ "acts": {},
+ "frames": [
+  {
+   "t": 0,
+   "fps": 60,
+   "ms": 16.7,
+   "calls": 988,
+   "tris": 478943,
+   "screen": "title",
+   "real": 5
+  },
+  {
+   "t": 23,
+   "fps": 60,
+   "ms": 16.7,
+   "calls": 376,
+   "tris": 498387,
+   "screen": "film",
+   "real": 2
+  },
+  {
+   "t": 39,
+   "fps": 60,
+   "ms": 16.7,
+   "calls": 291,
+   "tris": 428653,
+   "screen": "story",
+   "real": 49
+  },
+  {
+   "t": 55,
+   "fps": 17,
+   "ms": 59.4,
+   "calls": 288,
+   "tris": 449027,
+   "screen": "playing",
+   "real": 10
+  },
+  {
+   "t": 78,
+   "fps": 16,
+   "ms": 62.1,
+   "calls": 323,
+   "tris": 445341,
+   "screen": "playing",
+   "real": 12
+  },
+  {
+   "t": 119,
+   "fps": 17,
+   "ms": 57.7,
+   "calls": 295,
+   "tris": 482524,
+   "screen": "playing",
+   "real": 10
+  },
+  {
+   "t": 144,
+   "fps": 18,
+   "ms": 55.2,
+   "calls": 273,
+   "tris": 452778,
+   "screen": "playing",
+   "real": 10
+  },
+  {
+   "t": 167,
+   "fps": 22,
+   "ms": 46,
+   "calls": 273,
+   "tris": 448829,
+   "screen": "playing",
+   "real": 11
+  },
+  {
+   "t": 193,
+   "fps": 23,
+   "ms": 42.9,
+   "calls": 295,
+   "tris": 475763,
+   "screen": "playing",
+   "real": 11
+  },
+  {
+   "t": 211,
+   "fps": 18,
+   "ms": 54.6,
+   "calls": 268,
+   "tris": 417961,
+   "screen": "playing",
+   "real": 10
+  },
+  {
+   "t": 236,
+   "fps": 19,
+   "ms": 53.5,
+   "calls": 256,
+   "tris": 419029,
+   "screen": "playing",
+   "real": 10
+  },
+  {
+   "t": 256,
+   "fps": 13,
+   "ms": 77,
+   "calls": 482,
+   "tris": 469524,
+   "screen": "playing",
+   "real": 10
+  },
+  {
+   "t": 274,
+   "fps": 17,
+   "ms": 58.7,
+   "calls": 431,
+   "tris": 437350,
+   "screen": "playing",
+   "real": 2
+  },
+  {
+   "t": 307,
+   "fps": 13,
+   "ms": 75.4,
+   "calls": 772,
+   "tris": 771008,
+   "screen": "playing",
+   "real": 15
+  },
+  {
+   "t": 322,
+   "fps": 7,
+   "ms": 141.7,
+   "calls": 447,
+   "tris": 598012,
+   "screen": "playing",
+   "real": 10
+  },
+  {
+   "t": 346,
+   "fps": 18,
+   "ms": 56.9,
+   "calls": 762,
+   "tris": 661000,
+   "screen": "playing",
+   "real": 11
+  },
+  {
+   "t": 364,
+   "fps": 16,
+   "ms": 60.8,
+   "calls": 389,
+   "tris": 438206,
+   "screen": "playing",
+   "real": 10
+  },
+  {
+   "t": 510,
+   "fps": 15,
+   "ms": 68.2,
+   "calls": 872,
+   "tris": 797481,
+   "screen": "playing",
+   "real": 9
+  },
+  {
+   "t": 530,
+   "fps": 15,
+   "ms": 68,
+   "calls": 640,
+   "tris": 808115,
+   "screen": "dialogue",
+   "real": 3
+  },
+  {
+   "t": 572,
+   "fps": 6,
+   "ms": 155.1,
+   "calls": 527,
+   "tris": 551846,
+   "screen": "playing",
+   "real": 4
+  },
+  {
+   "t": 589,
+   "fps": 8,
+   "ms": 129,
+   "calls": 836,
+   "tris": 791329,
+   "screen": "playing",
+   "real": 3
+  },
+  {
+   "t": 618,
+   "fps": 13,
+   "ms": 78.7,
+   "calls": 828,
+   "tris": 849375,
+   "screen": "playing",
+   "real": 3
+  },
+  {
+   "t": 644,
+   "fps": 14,
+   "ms": 73.2,
+   "calls": 761,
+   "tris": 837297,
+   "screen": "playing",
+   "real": 3
+  },
+  {
+   "t": 666,
+   "fps": 15,
+   "ms": 67.2,
+   "calls": 749,
+   "tris": 770246,
+   "screen": "playing",
+   "real": 3
+  },
+  {
+   "t": 689,
+   "fps": 12,
+   "ms": 81.3,
+   "calls": 777,
+   "tris": 844315,
+   "screen": "playing",
+   "real": 10
+  },
+  {
+   "t": 704,
+   "fps": 8,
+   "ms": 124.4,
+   "calls": 503,
+   "tris": 550369,
+   "screen": "playing",
+   "real": 6
+  },
+  {
+   "t": 722,
+   "fps": 6,
+   "ms": 153.9,
+   "calls": 498,
+   "tris": 549761,
+   "screen": "playing",
+   "real": 10
+  },
+  {
+   "t": 868,
+   "fps": 15,
+   "ms": 67.8,
+   "calls": 537,
+   "tris": 592230,
+   "screen": "playing",
+   "real": 6
+  },
+  {
+   "t": 888,
+   "fps": 8,
+   "ms": 126.4,
+   "calls": 539,
+   "tris": 593435,
+   "screen": "playing",
+   "real": 10
+  },
+  {
+   "t": 925,
+   "fps": 13,
+   "ms": 77.5,
+   "calls": 531,
+   "tris": 556712,
+   "screen": "playing",
+   "real": 4
+  },
+  {
+   "t": 954,
+   "fps": 14,
+   "ms": 70.6,
+   "calls": 916,
+   "tris": 897799,
+   "screen": "playing",
+   "real": 3
+  },
+  {
+   "t": 984,
+   "fps": 14,
+   "ms": 71.6,
+   "calls": 525,
+   "tris": 551901,
+   "screen": "playing",
+   "real": 4
+  },
+  {
+   "t": 1004,
+   "fps": 15,
+   "ms": 66.3,
+   "calls": 822,
+   "tris": 816214,
+   "screen": "playing",
+   "real": 3
+  },
+  {
+   "t": 1028,
+   "fps": 17,
+   "ms": 58.2,
+   "calls": 492,
+   "tris": 503284,
+   "screen": "playing",
+   "real": 1
+  },
+  {
+   "t": 1045,
+   "fps": 7,
+   "ms": 136.3,
+   "calls": 495,
+   "tris": 507685,
+   "screen": "playing",
+   "real": 2
+  },
+  {
+   "t": 1082,
+   "fps": 13,
+   "ms": 77.7,
+   "calls": 485,
+   "tris": 474473,
+   "screen": "playing",
+   "real": 10
+  },
+  {
+   "t": 1232,
+   "fps": 15,
+   "ms": 67.1,
+   "calls": 884,
+   "tris": 827595,
+   "screen": "playing",
+   "real": 9
+  },
+  {
+   "t": 1250,
+   "fps": 10,
+   "ms": 96.4,
+   "calls": 419,
+   "tris": 538746,
+   "screen": "dialogue",
+   "real": 9
+  },
+  {
+   "t": 1283,
+   "fps": 9,
+   "ms": 107.2,
+   "calls": 299,
+   "tris": 458758,
+   "screen": "playing",
+   "real": 1
+  },
+  {
+   "t": 1314,
+   "fps": 14,
+   "ms": 69.2,
+   "calls": 509,
+   "tris": 789977,
+   "screen": "playing",
+   "real": 10
+  }
+ ],
+ "reloads": 3,
+ "ages": [
+  6
+ ],
+ "done": [],
+ "bootS": 74.7,
+ "warm": {
+  "textures": 204,
+  "programs": 370,
+  "ms": 112074,
+  "boot": 114691,
+  "at": 112074
+ },
+ "end": {
+  "screen": "dialogue",
+  "dlg": 1,
+  "act": false,
+  "x": -8.55817776578345,
+  "z": 6.941132954505103,
+  "words": "DDad“On Saturday, watch Nikos Anastopoulos. Not when he has the ball.▌",
+  "age": 6,
+  "done": 0
+ },
+ "logTail": "  ▲ Next.js 14.2.35\n  - Local:        http://localhost:3240\n\n ✓ Starting...\n ✓ Ready in 298ms\n"
+}
