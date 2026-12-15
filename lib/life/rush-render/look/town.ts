@@ -485,16 +485,60 @@ export function dressTown(x: TownCtx): Town {
     }
     return new THREE.Mesh(bikeGeo, vc({roughness: 0.5, metalness: 0.4}))
   }
+  // Small figures are baked in the street mesh. All pieces share their original draw.
+  const streetFace = (y: number, z: number, style: 'reader' | 'guest' | 'rider' | 'washer'): [THREE.BufferGeometry, string][] => {
+    if (!district) return []
+    const pieces: [THREE.BufferGeometry, string][] = []
+    const rider = style === 'rider', elder = style === 'reader', seated = elder || style === 'guest'
+    const dir = rider ? -1 : 1, skin = seated ? '#c4957a' : '#b8886a'
+    const hair = elder ? '#aea7a0' : rider ? '#392b25' : '#473731'
+    const oval = (x: number, dy: number, dz: number, w: number, h: number, d: number, paint: string) =>
+      pieces.push([new THREE.SphereGeometry(1, 8, 6).scale(w, h, d).translate(x, y + dy, z + dz * dir), paint])
+    oval(0, -.096, 0, .068, .09, .065, skin)
+    oval(0, -.035, .022, .088, .088, .08, skin)
+    oval(0, -.013, .104, .016, .024, .022, skin)
+    oval(0, -.054, .095, .026, .004, .005, '#75473a')
+    oval(0, .057, -.023, .113, .069, .103, hair)
+    oval(0, .01, -.065, .096, .085, .06, hair)
+    for (const sign of [-1, 1]) {
+      oval(sign * .103, -.012, 0, .019, .032, .019, skin)
+      oval(sign * .04, .005, .102, .01, .006, .005, '#352923')
+      oval(sign * .04, .022, .099, .023, .005, .005, hair)
+      if (elder) pieces.push([new THREE.TorusGeometry(.031, .003, 4, 12).translate(sign * .037, y + .002, z + .113), '#4a4948'])
+      if (rider) {
+        oval(sign * .15, -.43, .23, .046, .044, .052, skin)
+        oval(sign * .08, -.99, -.23, .066, .052, .114, '#d7d2c8')
+      } else if (seated) {
+        oval(sign * .207, elder ? -.15 : -.44, elder ? .378 : .405, .047, .045, .059, skin)
+        pieces.push([new THREE.BoxGeometry(.045, .106, .016).rotateZ(-sign * .52).translate(sign * .056, 1.056, .076), '#dad3c4'])
+      } else {
+        oval(sign * .26, sign > 0 ? -.55 : -.8, sign > 0 ? .51 : .05, .053, .061, .055, skin)
+        oval(sign * .10, -1.55, .045, .082, .052, .14, '#393737')
+      }
+    }
+    if (elder) pieces.push([fb(.019, .005, .007, 0, y + .007, z + .113), '#4a4948'])
+    if (style === 'washer') pieces.push([fb(.14, .063, .095, .27, 1, .555), '#bb9c77'])
+    return pieces
+  }
   // a seated man: chair, legs, body, head; and the same man holding the morning paper up
   const seated = (paper: boolean, shirt: string) => painted([
     [fb(0.44, 0.05, 0.44, 0, 0.45, 0), '#3a3430'], [fb(0.44, 0.5, 0.05, 0, 0.72, -0.21), '#3a3430'], ...[[-0.19, -0.19], [0.19, -0.19], [-0.19, 0.19], [0.19, 0.19]].map(([a, b]) => [fb(0.035, 0.45, 0.035, a!, 0.22, b!), '#2a2622'] as [THREE.BufferGeometry, string]),
     [fb(0.34, 0.15, 0.46, 0, 0.53, 0.1), '#2c2f36'], [fb(0.3, 0.46, 0.13, 0, 0.27, 0.32), '#2c2f36'], [fb(0.3, 0.07, 0.24, 0, 0.04, 0.4), '#18181a'],
     [new THREE.CapsuleGeometry(0.19, 0.3, 4, 10).scale(1, 1, 0.7).translate(0, 0.86, -0.04), shirt],
-    [new THREE.SphereGeometry(0.11, 12, 10).translate(0, 1.22, -0.02), '#c4957a'], [new THREE.SphereGeometry(0.115, 12, 8, 0, Math.PI * 2, 0, 1.4).translate(0, 1.24, -0.04), '#8a8682'],
-    ...(paper ? [[fb(0.08, 0.08, 0.34, -0.2, 1.0, 0.18).rotateX(-0.6), shirt], [fb(0.08, 0.08, 0.34, 0.2, 1.0, 0.18).rotateX(-0.6), shirt], [fb(0.62, 0.42, 0.01, 0, 1.12, 0.36).rotateX(-0.15), '#e9e4d6'], [fb(0.6, 0.04, 0.012, 0, 1.2, 0.365).rotateX(-0.15), '#9a968c']] as [THREE.BufferGeometry, string][]
+    ...streetFace(1.22, -.02, paper ? 'reader' : 'guest'),
+    [new THREE.SphereGeometry(0.11, 12, 10).translate(0, 1.22, -0.02), '#c4957a'],
+    ...(!district ? [[new THREE.SphereGeometry(.115, 12, 8, 0, Math.PI * 2, 0, 1.4).translate(0, 1.24, -.04), '#8a8682'] as [THREE.BufferGeometry, string]] : []),
+    ...(district && paper ? [
+      [new THREE.BoxGeometry(.58, .048, .014).rotateX(-.15).translate(0, 1.106, .355), '#4a5056'],
+      [new THREE.BoxGeometry(.235, .138, .014).rotateX(-.15).translate(-.14, 1.012, .369), '#777570'],
+      ...Array.from({length: 9}, (_, j): [THREE.BufferGeometry, string] => [new THREE.BoxGeometry(.24 - j % 3 * .013, .008, .016)
+        .rotateX(-.15).translate(.14, 1.063 - j * .017, .362 + j * .003), '#504e49'])
+    ] as [THREE.BufferGeometry, string][] : []),
+    ...(paper ? [[district ? new THREE.BoxGeometry(.08, .08, .42).rotateX(-.34).translate(-.2, 1, .17) : fb(0.08, 0.08, 0.34, -0.2, 1.0, 0.18).rotateX(-0.6), shirt], [district ? new THREE.BoxGeometry(.08, .08, .42).rotateX(-.34).translate(.2, 1, .17) : fb(0.08, 0.08, 0.34, 0.2, 1.0, 0.18).rotateX(-0.6), shirt], [district ? new THREE.BoxGeometry(.62, .31, .01).rotateX(-.15).translate(0, 1.015, .36) : fb(0.62, 0.42, 0.01, 0, 1.12, 0.36).rotateX(-0.15), '#e9e4d6'], [district ? new THREE.BoxGeometry(.012, .3, .014).rotateX(-.15).translate(0, 1.015, .363) : fb(0.6, 0.04, 0.012, 0, 1.2, 0.365).rotateX(-0.15), '#9a968c']] as [THREE.BufferGeometry, string][]
       : [[fb(0.08, 0.08, 0.36, -0.21, 0.78, 0.2), shirt], [fb(0.08, 0.08, 0.36, 0.21, 0.78, 0.2), shirt]] as [THREE.BufferGeometry, string][]),
   ])
   const standing = () => painted([[fb(0.14, 0.82, 0.16, -0.1, 0.41, 0), '#2c2f36'], [fb(0.14, 0.82, 0.16, 0.1, 0.41, 0), '#2c2f36'], [new THREE.CapsuleGeometry(0.19, 0.38, 4, 10).scale(1, 1, 0.7).translate(0, 1.15, 0), '#d8d4ca'],
+    ...streetFace(1.6, 0, 'washer'),
     [fb(0.09, 0.58, 0.09, -0.26, 1.1, 0.05), '#d8d4ca'], [fb(0.09, 0.09, 0.5, 0.27, 1.05, 0.25), '#d8d4ca'], [new THREE.SphereGeometry(0.11, 12, 10).translate(0, 1.6, 0), '#b8886a']])
 
   /* ───────────── the street: pavement, trees, motorbikes, the kiosk, cafés ───────────── */
@@ -961,6 +1005,7 @@ export function dressTown(x: TownCtx): Town {
     }) }
   // kids on bikes up and down the side streets and the pavement; a man washing his car
   { const kidOnBike = (shirt: string) => painted([[new THREE.TorusGeometry(0.26, 0.03, 5, 14).rotateY(Math.PI / 2).translate(0, 0.26, -0.45), '#18181c'], [new THREE.TorusGeometry(0.26, 0.03, 5, 14).rotateY(Math.PI / 2).translate(0, 0.26, 0.45), '#18181c'], [fb(0.04, 0.04, 0.75, 0, 0.6, 0), '#b8bcc2'],
+      ...streetFace(1.36, -.22, 'rider'),
       [fb(0.12, 0.5, 0.12, -0.08, 0.6, 0.05), '#2c2f36'], [fb(0.12, 0.5, 0.12, 0.08, 0.6, 0.05), '#2c2f36'], [new THREE.CapsuleGeometry(0.14, 0.26, 4, 8).rotateX(0.35).translate(0, 1.05, -0.1), shirt], [new THREE.SphereGeometry(0.1, 10, 8).translate(0, 1.36, -0.22), '#b8886a'],
       [fb(0.07, 0.07, 0.4, -0.15, 1.02, -0.3).rotateX(0.2), shirt], [fb(0.07, 0.07, 0.4, 0.15, 1.02, -0.3).rotateX(0.2), shirt], [fb(0.45, 0.04, 0.04, 0, 0.92, -0.45), '#2a2a30']])
     const kids = [0, 1, 2].slice(0, lite ? 2 : 3).map((k): {lane: 'x' | 'z'; c: number; a: number; b: number; v: number; p: number} => k < 2 && level.crossings[k] !== undefined ? {lane: 'x', c: level.crossings[k]! + (k ? 3 : -3), a: walk + 4, b: level.side - 4, v: 2.6 + k * 0.6, p: rnd() * 40} : {lane: 'z', c: (k % 2 ? 1 : -1) * (half + 2.2), a: goalZ + 60, b: zTop - 20, v: 2.2, p: rnd() * 80})

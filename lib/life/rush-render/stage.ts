@@ -639,7 +639,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   let mirrorPeople: (on: boolean) => void = () => {}
   /** where he stood at the last frame (the mirror's own draw has no sim in hand) */
   const sim0 = {x: 0, z: 0}
-  const figOf = (opts: Parameters<typeof makeFigure>[2]) => makeFigure(cloth, kitMap, opts)
+  const figOf = (opts: Parameters<typeof makeFigure>[2]) => makeFigure(cloth, kitMap, {...opts, detailed: !!districtOf(spec.skin)})
   // the hood's people are skinned humans (human/): the nearest few drawn as people, everybody else the cheap figure in the same colours
   const troupe: Troupe | null = level.hood && o.people !== 'classic' && charNow('boy') && charNow('father') ? createTroupe({max: lite ? 8 : 16, lite, year: () => streetYear(), streetLight: !!districtOf(spec.skin)}) : null
   if (troupe) scene.add(troupe.shadows)
@@ -692,7 +692,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   // the height of the ground under each of them (see `standOn`), read again only when he has walked on
   const pGx = new Float32Array(N).fill(1e9), pGz = new Float32Array(N).fill(1e9), pGy = new Float32Array(N)
   const zero = new THREE.Matrix4().makeScale(0, 0, 0)
-  const duskCrowd = dusk ? dressCrowd({scene, level, skin, lite, rnd, keep, allowed: l => allowed(l, skin), figOf, humans: !!troupe, groundAt: (gx, gz) => groundAt(gx, gz)}) : null
+  const duskCrowd = dusk ? dressCrowd({scene, level, skin, detailed: !!districtOf(spec.skin), lite, rnd, keep, allowed: l => allowed(l, skin), figOf, humans: !!troupe, groundAt: (gx, gz) => groundAt(gx, gz)}) : null
 
 
   /* ───────────── the quest: who waits for you, what lies on the ground, where to go next ───────────── */

@@ -14,7 +14,8 @@ import type {Gesture, Pose} from '../figure'
 import {CAST_LITE, charNow, loadChar, loadLook, STAND_IN, type CastId, type CharAsset, type Layer, type LookRow} from './kit'
 import {reachTwoBone} from './ik'
 import {MOOD_ROWS, speak, U, UNITS} from './face'
-import {CLOTH_LIFT, fibre, lift, shadeSkin as applySkin} from './skin'
+import {detail, surface} from './finish'
+import {CLOTH_LIFT, lift, shadeSkin as applySkin} from './skin'
 import {wornIn} from './wornEra'
 import {inLens, lensHidden, lensHide} from '../lens'
 import {mendWrap, shirtUv} from '../../hood/shirtMap'
@@ -143,10 +144,22 @@ export function createTroupe(x: {streetLight?: boolean; max: number; lite: boole
   // shared small things: the scarf's cloth, a bag, a catch-light, the shadow under the feet
   const geo = {ring: keep(new THREE.TorusGeometry(1, 0.42, 8, 20)), tail: keep(new THREE.BoxGeometry(1, 1, 0.2).translate(0, -0.5, 0)), pack: keep(new THREE.CapsuleGeometry(0.5, 0.5, 5, 12)), strap: keep(new THREE.TorusGeometry(1, 0.11, 5, 14, Math.PI * 1.15)),
     glint: keep(new THREE.SphereGeometry(1, 6, 5)), blob: keep(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2))}
+  // Attach the fringe to the animated scarf tail without adding any draws per person.
+  const woven = x.streetLight && !x.lite ? (() => {
+    const tassels = Array.from({length: 10}, (_, i) =>
+      new THREE.BoxGeometry(.061, .082 + .018 * (i % 3), .096).translate((i - 4.5) * .098, -1.032, 0))
+    const strip = mergeGeometries([geo.tail, ...tassels])
+    tassels.forEach(g => g.dispose())
+    return strip ? keep(strip) : geo.tail
+  })() : geo.tail
   // the catch-light is a highlight, not a lamp: the day's lamps leave it alone (daylight.ts painted it dark glass by day — a black
   // dot in each eye at noon — and a glowing point after dark)
   const glintMat = keep(new THREE.MeshBasicMaterial({color: new THREE.Color('#fff4e2').multiplyScalar(1.0), toneMapped: false, transparent: true, opacity: 0.45, depthWrite: false})); glintMat.userData.dayFixed = true
   const packMat = keep(new THREE.MeshStandardMaterial({color: '#b98a56', roughness: 0.85, emissive: new THREE.Color('#b98a56'), emissiveIntensity: 0.12})), strapMat = keep(new THREE.MeshStandardMaterial({color: '#7a5a3a', roughness: 0.85, emissive: new THREE.Color('#7a5a3a'), emissiveIntensity: 0.1}))
+  if (x.streetLight) {
+    detail(packMat, x.lite, 'leather')
+    detail(strapMat, x.lite, 'leather')
+  }
   let blobMat: THREE.MeshBasicMaterial | null = null
   // the soft shadow under every person (lite draws no shadow maps: without it the street's people float). One instanced
   // draw for the whole troupe, packed each frame (`update`): a skinned body, its stand-in and its far merged tier alike.
@@ -159,7 +172,7 @@ export function createTroupe(x: {streetLight?: boolean; max: number; lite: boole
   const scarfMats = new Map<string, THREE.Material>()
   // a club scarf: the club's colour with bars of its second, a small fixed lift so it keeps its colour at dusk (skin.ts).
   // Never the pure hue: a fully saturated colour goes out of gamut under the film tone map and the grade turns it black.
-  const scarfMat = (c: string) => { let m = scarfMats.get(c); if (!m) { const soft = new THREE.Color(c).lerp(WHITE, 0.12); m = keep(lift(new THREE.MeshStandardMaterial({color: soft, roughness: 0.95, emissive: soft.clone()}), CLOTH_LIFT)); scarfMats.set(c, m) } return m }
+  const scarfMat = (c: string) => { let m = scarfMats.get(c); if (!m) { const soft = new THREE.Color(c).lerp(WHITE, 0.12); m = keep(lift(new THREE.MeshStandardMaterial({color: soft, roughness: 0.95, emissive: soft.clone()}), CLOTH_LIFT)); if (x.streetLight) detail(m as THREE.MeshStandardMaterial, x.lite, 'cloth'); scarfMats.set(c, m) } return m }
 
   // the street's people in one body are told apart: a second hairstyle, a cap or a beanie, glasses, a moustache or a beard
   const seen = new Map<string, number>()
@@ -192,7 +205,9 @@ export function createTroupe(x: {streetLight?: boolean; max: number; lite: boole
     const o = h.o, model = SkeletonUtils.clone(a.scene)
     { const wear = wearOf(h, a), hat = wear.has('Acc_cap_flat') || wear.has('Acc_beanie'), hasHat = !!model.getObjectByName('Hair_hat'), two = wear.has('Hair2') && !hat && !!model.getObjectByName('Hair2')
       model.traverse(n => {
-        if (n.name.startsWith('Acc_')) n.visible = wear.has(n.name)
+        if (x.streetLight && n.name === 'Acc_backpack') n.visible = false // the fitted chest bag below follows the walk
+        else if (x.streetLight && n.name === 'Look_scarf' && o.scarf) n.visible = false
+        else if (n.name.startsWith('Acc_')) n.visible = wear.has(n.name)
         else if (n.name === 'Hair2') n.visible = two
         else if (n.name === 'Hair_hat') n.visible = hat && hasHat
         else if (n.name === 'Hair' && (n as THREE.Mesh).isMesh) n.visible = !two && !(hat && hasHat)
@@ -221,10 +236,10 @@ export function createTroupe(x: {streetLight?: boolean; max: number; lite: boole
       else if (nm.includes('_clothes') && o.pants) m.material = mat(`${a.id}|${nm}|${o.pants}`, src, c => { c.color.set(o.pants!).lerp(new THREE.Color('#ffffff'), 0.45) })
       // Never edit shared asset materials. The troupe owns and reuses the clones.
       if (x.streetLight) {
-        const cloth = nm === 'tint_top' || nm === 'tint_trim' || nm === 'hair' || nm.endsWith('_hair') || nm.includes('_clothes')
-        if (m.material === src && (cloth || nm === 'skin')) {
-          m.material = mat('edge|' + src.uuid, src, c => { if (cloth) fibre(c); else shadeSkin(c) })
-        } else if (cloth && m.material !== src) fibre(m.material as THREE.MeshStandardMaterial)
+        const finish = surface(nm)
+        if (finish && m.material === src) {
+          m.material = mat('edge|' + src.uuid, src, c => detail(c, x.lite, finish))
+        } else if (finish) detail(m.material as THREE.MeshStandardMaterial, x.lite, finish)
       }
       if (x.lite) m.castShadow = false
       if (/Teeth|Tongue/.test(n.name) || /Teeth|Tongue/.test(n.parent?.name ?? '')) h.mouth.push(m)
@@ -247,7 +262,7 @@ export function createTroupe(x: {streetLight?: boolean; max: number; lite: boole
     if (o.scarf) {
       const m = scarfMat(o.scarf.p), ms = scarfMat(o.scarf.s), R = (0.058 + (o.child ? 0.006 : 0)) * hs + 0.012, at = local('spine_03', 'neck_01', new THREE.Vector3())
       const ring = new THREE.Mesh(geo.ring, m); ring.position.set(at.x, at.y + 0.012 * hs, at.z + 0.012 * hs); ring.rotation.x = Math.PI / 2 + 0.34; ring.scale.set(R, R * 1.08, R * 0.9); chest.add(ring); h.scarf.push(ring)
-      for (const sd of [-1, 1]) { const tp = new THREE.Group(); tp.position.set(at.x + sd * 0.034 * hs, at.y - 0.03 * hs, at.z + R + 0.03 * hs); const tl = new THREE.Mesh(geo.tail, m); const len = (0.3 + (sd > 0 ? 0.03 : 0)) * hs; tl.scale.set(0.07 * hs, len, 0.07 * hs); tp.add(tl)
+      for (const sd of [-1, 1]) { const tp = new THREE.Group(); tp.position.set(at.x + sd * 0.034 * hs, at.y - 0.03 * hs, at.z + R + 0.03 * hs); const tl = new THREE.Mesh(woven, m); const len = (0.3 + (sd > 0 ? 0.03 : 0)) * hs; tl.scale.set(0.07 * hs, len, 0.07 * hs); tp.add(tl)
         for (const at2 of [0.42, 0.7, 0.98]) { const bar = new THREE.Mesh(geo.tail, ms); bar.scale.set(0.072 * hs, 0.028 * hs, 0.085 * hs); bar.position.y = -len * at2 + 0.028 * hs; tp.add(bar) } chest.add(tp); h.tails.push(tp); h.scarf.push(tp) }
       h.scarf.forEach(s => s.traverse(n => { n.castShadow = !x.lite }))
     }
