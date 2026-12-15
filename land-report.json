@@ -1,0 +1,169 @@
+{
+ "size": "land",
+ "steps": [
+  {
+   "k": "boot",
+   "v": "street"
+  },
+  {
+   "k": "perf",
+   "v": "4frames a second260.4 ms · p95 950worst second 3 · long frames 10302 draws · 368k · 1x · 179MBCopy numbers"
+  },
+  {
+   "k": "store",
+   "v": "store"
+  },
+  {
+   "k": "heritage-photo-btn",
+   "v": true
+  },
+  {
+   "k": "preview",
+   "v": {
+    "i": 0,
+    "n": 8,
+    "text": "Archive previewFrom the archive‹ Previous1 of 8Next ›CaptionHapoel Tel Aviv · 1975/76Era1975/76SourceFAN LIFE kit archiveRightsDrawn by FAN LIFE from the club’s documented kitsSwipe for the next one. Pinch or double tap to look close. On a keyboard: arrows, + and −.CloseOpen full archive"
+   }
+  },
+  {
+   "k": "overflow",
+   "v": false
+  },
+  {
+   "k": "after-swipe",
+   "v": 1
+  },
+  {
+   "k": "after-dbltap",
+   "v": 2.5
+  },
+  {
+   "k": "after-pan",
+   "v": {
+    "x": 0.09302325581395349,
+    "y": 0.07889667925109795
+   }
+  },
+  {
+   "k": "after-keys",
+   "v": {
+    "i": 2,
+    "z": 1
+   }
+  },
+  {
+   "k": "after-wheel",
+   "v": 1.25
+  },
+  {
+   "k": "after-back",
+   "v": {
+    "archive": false,
+    "screen": "store",
+    "url": "/qa/life-world"
+   }
+  },
+  {
+   "k": "leave",
+   "v": {
+    "card": "LIFE by FANLIFELeave the game for the archive?You’re leaving LIFE to open the full FAN LIFE archive. Your game will be saved and paused. Return to this tab to continue.Stay in gameOpen website",
+    "go": "A",
+    "ticket": [
+     "{\"club\":\"hapoel-tel-aviv\",\"origin\":\"club:heritage\",\"id\":\"kit:hapoel-tel-aviv:hta-fka-90665\",\"at\":1797329923942}"
+    ]
+   }
+  },
+  {
+   "k": "want",
+   "v": "kit:hapoel-tel-aviv:hta-fka-90665"
+  },
+  {
+   "k": "reboot",
+   "v": "archive"
+  },
+  {
+   "k": "reopened",
+   "v": {
+    "id": "kit:hapoel-tel-aviv:hta-fka-90665",
+    "ticketLeft": false
+   }
+  },
+  {
+   "k": "help"
+  },
+  {
+   "k": "help-cards",
+   "v": 0
+  },
+  {
+   "k": "keys",
+   "v": false
+  },
+  {
+   "k": "act-raid-slip",
+   "v": {
+    "open": true,
+    "over": false,
+    "story": "You got through. You will not tell anyone how close it was."
+   }
+  },
+  {
+   "k": "act-drum-tempo",
+   "v": {
+    "open": true,
+    "over": false,
+    "story": null
+   }
+  },
+  {
+   "k": "act-guarantee-sign",
+   "v": {
+    "open": true,
+    "over": false,
+    "story": "Your name is under the stamp. It is real now."
+   }
+  },
+  {
+   "k": "act-crest-kit",
+   "v": {
+    "open": true,
+    "over": false,
+    "story": "The wheel went on the shirt."
+   }
+  },
+  {
+   "k": "act-lost-child",
+   "v": {
+    "open": true,
+    "over": false,
+    "story": "The boy ran the last few steps himself."
+   }
+  },
+  {
+   "k": "act-leaflet-ledger",
+   "v": {
+    "open": true,
+    "over": false,
+    "story": "The ledger is honest. That is why they trust it."
+   }
+  },
+  {
+   "k": "act-combo-two",
+   "v": {
+    "open": true,
+    "over": false,
+    "story": "Three moves, like the yard. The shirt is yours."
+   }
+  },
+  {
+   "k": "act-exhibition",
+   "v": {
+    "open": true,
+    "over": false,
+    "story": "Every case is full. The givers find their names."
+   }
+  }
+ ],
+ "errors": [],
+ "logTail": "  ▲ Next.js 14.2.35\n  - Local:        http://localhost:3234\n\n ✓ Starting...\n ✓ Ready in 310ms\n"
+}
