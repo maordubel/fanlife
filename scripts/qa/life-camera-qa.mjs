@@ -45,7 +45,7 @@ try {
   })
   // the doorway: from the pavement into the flat's hall, a shot every 0.3 s (the zoom-in)
   { const d = await ev(() => { const h = window.__hood.level.hood.home; return h ? {x: h.wallX + 3, z: h.door.z, ix: h.wallX - 2} : null })
-    if (d) { await ev(q => { const r = window.__hood; r.sim.x = q.x; r.sim.z = q.z }, d); await sleep(3000); await settle()
+    if (d) { await settle(); await ev(q => { const r = window.__hood; r.sim.x = q.x; r.sim.z = q.z }, d); await sleep(3000); await settle(); await ev(q => { const r = window.__hood; r.sim.x = q.x; r.sim.z = q.z }, d); await sleep(1500)
       const go = await ev(q => { const n = window.__hoodShell.nav?.(); return n ? n.yaw : null }, d)
       // walk toward the door (−x) with the key that points there in the lens's frame
       const yaw = go ?? Math.PI, fx = Math.sin(yaw), fz = Math.cos(yaw), f = -1 * fx, rr = -1 * -fz
