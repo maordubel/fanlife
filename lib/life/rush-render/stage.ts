@@ -1860,6 +1860,19 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
       if (hmF && !view.film && !portraitQA && Math.abs(sim.z - hmF.door.z) < 8 && (sim.x < hmF.wallX) !== (cam.position.x < hmF.wallX)) { cam.getWorldDirection(viewDir)
         const t = (hmF.wallX - cam.position.x) / (Math.abs(viewDir.x) > 0.05 ? viewDir.x : NaN), toHim = Math.hypot(sim.x - cam.position.x, sim.z - cam.position.z)
         if (t > 0 && t + 0.15 < toHim - 0.5) near = Math.max(near, t + 0.15) }
+      // ONE camera in the flat (owner, 15.12.2026): the lens stands where the street's rig puts it, often outside the home
+      // block; everything between it and the flat (the block's own plaster, its balconies, the next wall) is cut by the near
+      // plane, which stands where its line of sight enters the flat. Nothing in the flat is ever cut, nothing outside is moved.
+      if (hmF && !view.film && !portraitQA && view.cam === 'chase' && roomAt(hmF, sim.x, sim.z)) {
+        const rs = Object.values(hmF.rooms), x0 = Math.min(...rs.map(r => r.x0)) - 0.2, x1 = Math.max(hmF.wallX, ...rs.map(r => r.x1)) + 0.2, z0 = Math.min(...rs.map(r => r.z0)) - 0.2, z1 = Math.max(...rs.map(r => r.z1)) + 0.2
+        const px = cam.position.x, pz = cam.position.z
+        if (px < x0 || px > x1 || pz < z0 || pz > z1) { cam.getWorldDirection(viewDir)
+          // the slab method on the flat's footprint, along the view's ground direction, then back to a distance along the view
+          const g = Math.hypot(viewDir.x, viewDir.z) || 1, dx = viewDir.x / g, dz = viewDir.z / g
+          const tx0 = (x0 - px) / dx, tx1 = (x1 - px) / dx, tz0 = (z0 - pz) / dz, tz1 = (z1 - pz) / dz
+          const tin = Math.max(Math.min(tx0, tx1), Math.min(tz0, tz1)), tout = Math.min(Math.max(tx0, tx1), Math.max(tz0, tz1))
+          if (Number.isFinite(tin) && tin > 0 && tin < tout) near = Math.max(near, tin / g * 0.9) }
+      }
       if (cam.near !== near) cam.near = near }
     cam.updateProjectionMatrix()
     troupe?.update(cam.position, talkDir ? talkFace?.fig ?? null : null, portraitQA ? undefined : {reach: lensReach(cam.near), minRank: view.film ? 2 : 1})
