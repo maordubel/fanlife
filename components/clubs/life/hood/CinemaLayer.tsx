@@ -19,6 +19,8 @@ export type CinemaHandle = {
   hasReel: (slot: ReelSlot | null) => boolean
   /** drop everything (a new life, leaving the game) */
   clear: () => void
+  /** stop the voice at once: the film narrator (useVoice) is about to speak, and one voice speaks at a time */
+  hush: () => void
 }
 type Props = {
   w: (k: string, extra?: Record<string, string>) => string
@@ -29,6 +31,10 @@ type Props = {
   /** sound: a cue by name, and whether sound is on */
   cue: (name: string) => void
   soundOn: () => boolean
+  /** the voices switch in Settings (save.ts `voices`): off, the layer still shows its cuts but speaks nothing */
+  voicesOn: () => boolean
+  /** called when this layer starts a voice, so the other player stops (one voice at a time) */
+  onSpeak?: () => void
   /** the score ducks under the voice */
   duck: (on: boolean) => void
   reduced: boolean
@@ -37,7 +43,7 @@ type Props = {
 type Shown = {cut: CinemaCut; ms: number}
 const MAIN_KINDS = new Set(['meet', 'chapter', 'act', 'road', 'stage', 'flash'])
 
-export const CinemaLayer = forwardRef<CinemaHandle, Props>(function CinemaLayer({w, names, face, cue, soundOn, duck, reduced}, ref) {
+export const CinemaLayer = forwardRef<CinemaHandle, Props>(function CinemaLayer({w, names, face, cue, soundOn, voicesOn, onSpeak, duck, reduced}, ref) {
   const [main, setMain] = useState<Shown | null>(null), [vo, setVo] = useState<Shown | null>(null), [head, setHead] = useState<Shown | null>(null)
   const [reel, setReel] = useState<{slot: ReelSlot; src: string; poster: string; ms: number; canSkip: boolean} | null>(null)
   const q = useRef<CinemaCut[]>([]), busy = useRef(false), timers = useRef<number[]>([])
@@ -57,17 +63,17 @@ export const CinemaLayer = forwardRef<CinemaHandle, Props>(function CinemaLayer(
   const later = (fn: () => void, ms: number) => { const t = window.setTimeout(fn, ms); timers.current.push(t) }
   /** the voice of a line, if it was made: its length in seconds, and it starts playing */
   const speak = useCallback((id: string | null): number | null => {
-    if (!id || !soundOn()) return null
+    if (!id || !soundOn() || !voicesOn()) return null
     const sec = voiceMan.current?.[id]
     if (!sec) return null
     try {
-      audio.current?.pause()
+      audio.current?.pause(); onSpeak?.()
       const a = new Audio(voiceUrl(id, ext.current)); a.volume = 1; audio.current = a
       duck(true); a.addEventListener('ended', () => duck(false), {once: true}); a.addEventListener('error', () => duck(false), {once: true})
       void a.play().catch(() => duck(false))
     } catch { return null }
     return sec
-  }, [duck, soundOn])
+  }, [duck, soundOn, voicesOn, onSpeak])
 
   const next = useCallback(() => {
     const c = q.current.shift()
@@ -113,7 +119,7 @@ export const CinemaLayer = forwardRef<CinemaHandle, Props>(function CinemaLayer(
     later(() => { if (reelThen.current === then) endReel() }, e.ms + 1500)
   }, [duck, endReel, reduced])
 
-  useImperativeHandle(ref, () => ({push, reel: playReel, hasReel, clear: () => { q.current = []; busy.current = false; setMain(null); setVo(null); setHead(null); audio.current?.pause(); duck(false) }}), [push, playReel, hasReel, duck])
+  useImperativeHandle(ref, () => ({push, reel: playReel, hasReel, clear: () => { q.current = []; busy.current = false; setMain(null); setVo(null); setHead(null); audio.current?.pause(); duck(false) }, hush: () => { if (audio.current && !audio.current.paused) { audio.current.pause(); duck(false) } }}), [push, playReel, hasReel, duck])
 
   const style = (ms: number) => ({['--cn-ms' as string]: `${ms}ms`})
   const m = main?.cut
