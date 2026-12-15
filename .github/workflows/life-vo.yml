@@ -1,0 +1,78 @@
+name: LIFE · Voices
+# The cinema layer's voices (rule life-cinema-layer): every narrator and documentary line in scripts/life/vo/lines.json
+# spoken by Kokoro-82M (Apache-2.0, free, local), as public/life/vo/<id>.webm (Opus) + .m4a (AAC) + manifest.json. Only
+# lines with no file yet are made. Eight shards side by side, then one commit back to the branch it ran for, never main.
+# A workflow-token push starts no CI.
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/life-gold-r1]
+    paths:
+      - scripts/life/vo/lines.json
+      - scripts/life/vo/build.py
+      - .github/workflows/life-vo.yml
+permissions:
+  contents: write
+concurrency:
+  group: life-vo-${{ github.ref_name }}
+  cancel-in-progress: false
+jobs:
+  speak:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - name: Refuse main
+        run: '[ "${{ github.ref_name }}" != "main" ] || { echo "the voices job never commits to main"; exit 1; }'
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng > /dev/null
+      - run: pip install --quiet kokoro-onnx==0.6.1 soundfile
+      - name: The model (GitHub release of kokoro-onnx)
+        run: |
+          mkdir -p /tmp/kokoro && cd /tmp/kokoro
+          curl -sSL -o kokoro-v1.0.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
+          curl -sSL -o voices-v1.0.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
+      - run: python scripts/life/vo/build.py /tmp/kokoro --shard=${{ matrix.shard }}/8
+      - name: Keep only this shard's new files
+        run: |
+          mkdir -p /tmp/out
+          git status --porcelain public/life/vo | awk '{print $2}' | xargs -r -I{} cp --parents {} /tmp/out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vo-${{ matrix.shard }}
+          path: /tmp/out
+          if-no-files-found: ignore
+          retention-days: 2
+  commit:
+    needs: speak
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TARGET: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/download-artifact@v4
+        with: {path: /tmp/in, pattern: vo-*}
+      - name: Merge the shards
+        run: |
+          for d in /tmp/in/vo-*; do [ -d "$d/public" ] && cp -r "$d/public/." public/; done
+          python scripts/life/vo/merge.py
+      - name: Commit what changed
+        run: |
+          git add public/life/vo
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -F - <<'MSG'
+          LIFE voices: the cinema layer's lines spoken (Kokoro-82M) into public/life/vo
+
+          Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+          MSG
+          for i in 1 2 3; do git pull -q --rebase origin "$TARGET" && git push -q origin "HEAD:$TARGET" && exit 0; sleep 5; done
+          exit 1
