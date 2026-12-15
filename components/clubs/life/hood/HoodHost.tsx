@@ -1579,7 +1579,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       if ((snd || capOn.current) && fno % 20 === 0) {
         const g = level.goal, sc = soundScene({clock: clockRef.current, toGround: Math.hypot(sim.x - g.x, sim.z - g.z), matchday: playRef.current.state.day === 6, speed: sim.speed, sprinting: sim.sprinting, covered: isFull(scr) || isCrane(scr), talking: scr === 'dialogue'})
         snd?.loop('street', sc.street.name, sc.street.level); snd?.loop('ground', sc.ground?.name ?? null, sc.ground?.level ?? 0)
-        if (crowdRose(crowdWas, sc.ground?.level ?? 0)) caption('crowd'); crowdWas = sc.ground?.level ?? 0
+        if (crowdRose(crowdWas, sc.ground?.level ?? 0) && !(level.hood?.stand && sim.z < level.hood.stand.wallZ)) caption('crowd'); crowdWas = sc.ground?.level ?? 0
         // the city's own air under the street (the sea, the river) and, now and then, a call across it (a horn, a tram, bells)
         const air = cityAir({club: club.id, year: playRef.current.state.age ? (club.born ?? 1978) + playRef.current.state.age : null, clock: clockRef.current, covered: isFull(scr) || isCrane(scr) || scr === 'dialogue'})
         snd?.city(air.bed, air.level)
