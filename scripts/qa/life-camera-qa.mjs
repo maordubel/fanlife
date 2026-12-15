@@ -39,7 +39,7 @@ try {
     if (h.home) for (const [k, r] of Object.entries(h.home.rooms)) out.push({id: `flat-${k}`, ...mid(r)})
     if (h.yard) for (const [k, r] of Object.entries(h.yard.rooms)) out.push({id: `school-${k}`, ...mid(r)})
     if (h.shops) for (const [k, p] of Object.entries(h.shops)) out.push({id: `shop-${k}`, x: p.door.x, z: p.frontZ + p.dir * 5})
-    if (h.venues) for (const [k, v] of Object.entries(h.venues).slice(0, 3)) if (v) out.push({id: `place-${k}`, x: v.door.x, z: v.frontZ + v.dir * 3})
+    if (h.venues) for (const [k, v] of Object.entries(h.venues).slice(0, 1)) if (v) out.push({id: `place-${k}`, x: v.door.x, z: v.frontZ + v.dir * 3})
     if (h.stand) out.push({id: 'ground-walkway', x: 0, z: (h.stand.walkway.z0 + h.stand.walkway.z1) / 2})
     return out
   })
@@ -48,10 +48,10 @@ try {
     await ev(p => { const r = window.__hood; r.sim.x = p.x; r.sim.z = p.z }, sp); await sleep(2500); await settle()
     for (const k of ['KeyW', 'KeyD', 'KeyS', 'KeyA']) {
       await page.keyboard.down(k); await sleep(1300); await page.keyboard.up(k); await sleep(1800)
-      const m = await ev(() => { const g = window.__hoodGl?.(), r = window.__hood; const L = g?.lens; return L ? {h: +(L.y).toFixed(2), back: +Math.hypot(L.x - r.sim.x, L.z - r.sim.z).toFixed(2), fov: L.fov, screen: window.__hoodShell.screen} : null })
+      const m = await ev(() => { const g = window.__hoodGl?.(), r = window.__hood; const L = g?.lens; return L ? {h: +(L.y).toFixed(2), back: +Math.hypot(L.x - r.sim.x, L.z - r.sim.z).toFixed(2), fov: L.fov, screen: window.__hoodShell.screen, pick: [[0, 0.7], [0, 0.4], [0.5, 0.5], [-0.5, 0.5]].map(([a, b]) => (window.__hoodPick?.(a, b) || []).slice(0, 2))} : null })
       row.shots.push({k, m}); await page.screenshot({path: path.join(out, `${size}-${sp.id}-${k}.jpg`), type: 'jpeg', quality: 70, timeout: 90000}).catch(() => {})
     }
-    rep.spaces.push(row); console.log(sp.id, JSON.stringify(row.shots.map(s => s.m)))
+    rep.spaces.push(row); console.log(sp.id, JSON.stringify(row.shots.map(s => s.m)).slice(0, 2000))
   }
 } catch (e) { rep.errors.push('fatal ' + String(e?.message || e).slice(0, 300)) }
 finally { writeFileSync(path.join(out, `${size}-report.json`), JSON.stringify(rep, null, 1)); await browser?.close(); server.kill() }
