@@ -194,6 +194,12 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   renderer.toneMappingExposure = dusk ? DUSK.exposure : night ? 1.0 : 0.92
   renderer.outputColorSpace = THREE.SRGBColorSpace
   renderer.shadowMap.enabled = !lite
+  // ONE camera in the flat (owner, 15.12.2026): the home block's storeys stand over the flat from its ceiling up, and the
+  // street's rig stands higher than that ceiling. While he is in the flat everything above its ceiling is cut away by one
+  // plane (a cutaway, as a house is shown in a game); outside it the plane is far above the town. One plane always, so no
+  // material ever recompiles at the door (a clipping-plane count is part of a program's key).
+  const clipTop = new THREE.Plane(new THREE.Vector3(0, -1, 0), 1e6)
+  renderer.clippingPlanes = [clipTop]
   renderer.shadowMap.type = THREE.PCFSoftShadowMap
   const rnd = seeded(spec.seed ^ 0x51ed)
   const pick = <T,>(a: readonly T[]) => a[Math.floor(rnd() * a.length)]!
@@ -1589,6 +1595,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     if (level.hood) { standers.add(hero); if (escFig) standers.add(escFig); for (const f of standers) if (f.visible) standOn(f, dt) }
     // a film may lift him off the ground (film.ts → `up`: the boy on his father's shoulders): set over the ground, never eased
     { const up = level.hood ? view.film?.hero.up ?? 0 : 0, c = up ? stood.get(hero) : undefined; if (c) hero.position.y = c.y + up }
+    clipTop.constant = 1e6 // (the chase sets the flat's cutaway below; a film, an act or the eyes never cut)
     if (film) {
       const c = film.cam
       if (film.cut) { camPos.set(c.x, c.y, c.z); camLook.set(c.lx, c.ly, c.lz); cam.fov = c.fov }
@@ -1672,6 +1679,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
       for (const [k, dv] of Object.entries(venueDress)) dv?.cut(!!venIn && k === venIn.id)
       if (shopIn) { const pl = level.hood!.shops![shopIn]; lightRoom(sim.x, sim.z, pl.y + pl.ceiling - 0.4) } else if (venIn) lightRoom(sim.x, sim.z, venIn.y + venIn.ceiling - 0.4); else roomLight.intensity = 0
       const floorY = hero.position.y
+      clipTop.constant = hmIn ? hmIn.y + hmIn.ceiling + 0.02 : 1e6
       // behind the way the LENS looks, over his right shoulder: the lens follows his walk lazily and comes round in one
       // move when he walks at it (steer.ts); his own turning on the spot never swings the picture. (−fz, fx) is its right hand
       // On the main street the picture is the STREET: the lens looks up it or down it, never square at a facade. A walk
