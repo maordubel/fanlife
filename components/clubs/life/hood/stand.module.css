@@ -96,3 +96,9 @@
 @media (min-width: 900px) { .pitch { inset-block-end: 24px; inset-inline-end: 24px; inline-size: 19rem; } .pitch .btn kbd { display: inline-block; } }
 @media (max-height: 480px) and (orientation: landscape) { .pitch { inset-block-end: calc(96px + var(--lg-safe-b, 0px)); } }
 .terrace[hidden], .conc[hidden], .pitch[hidden] { display: none; }
+
+/* the terrace gives the picture back until he joins: before that only the line and Join chant, one slim row; on a phone the
+   sections stay low (owner, 15.12.2026: the stand is the experience, the bar must not cover it) */
+.terrace[data-joined='false'] .crowd { display: none; }
+.terrace[data-joined='false'] .acts > :not([data-life='hood-terrace-join']) { display: none; }
+@media (max-width: 899px) { .terrace .crowd { block-size: 84px; } .terrace { gap: 6px; padding: 8px 8px 10px; } }
