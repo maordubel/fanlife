@@ -90,7 +90,7 @@ export const CinemaLayer = forwardRef<CinemaHandle, Props>(function CinemaLayer(
     }
     if (c.k === 'head') {
       const sec = speak(c.voice), ms = cutMs(c, sec)
-      setHead({cut: c, ms}); later(() => setHead(v => (v?.cut.id === c.id ? null : v)), ms); return
+      setVo(null); setHead({cut: c, ms}); later(() => setHead(v => (v?.cut.id === c.id ? null : v)), ms); return
     }
     if (!MAIN_KINDS.has(c.k)) return
     // an act's cut is the moment itself: it never waits behind a title
@@ -141,11 +141,11 @@ export const CinemaLayer = forwardRef<CinemaHandle, Props>(function CinemaLayer(
           <p style={{animationDelay: '3.3s'}}>{w(m.set === 'cold' ? 'cinema.flash.vo' : 'cinema.flash.back')}</p>
         </div>
       )}
-      {vo && vo.cut.k === 'vo' && <p key={vo.cut.id} className={css.cnVo} style={style(vo.ms)} data-life="cinema-vo"><small>{w('cinema.vo')}</small>{vo.cut.text}</p>}
+      {vo && vo.cut.k === 'vo' && !vo.cut.quiet && <p key={vo.cut.id} className={css.cnVo} style={style(vo.ms)} data-life="cinema-vo"><small>{w('cinema.vo')}</small>{vo.cut.text}</p>}
       {head && head.cut.k === 'head' && (() => { const h = head.cut as Extract<CinemaCut, {k: 'head'}>, pic = face(h.who), name = names[h.who] ?? w(`hood.who.${h.who}`)
         return (
           <figure key={h.id} className={css.cnHead} style={style(head.ms)} data-life="cinema-head">
-            {pic ? <img src={pic} alt="" decoding="async" /> : <span className={css.cnFace} aria-hidden="true" />}
+            <HeadFace src={pic} initial={name.slice(0, 1)} />
             <figcaption><small>{w('cinema.today')}</small><em>{w(`cinema.where.${h.who}`, {who: name})}</em><q>{h.text}</q></figcaption>
             <button type="button" aria-label={w('cinema.skip')} onClick={() => { setHead(null); audio.current?.pause(); duck(false) }}><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg></button>
           </figure>
@@ -159,3 +159,10 @@ export const CinemaLayer = forwardRef<CinemaHandle, Props>(function CinemaLayer(
     </div>
   )
 })
+
+/** the person filmed today: their portrait, or a plain frame when there is none or it does not load */
+function HeadFace({src, initial}: {src?: string | null; initial: string}) {
+  const [bad, setBad] = useState(false)
+  if (!src || bad) return <span className={css.cnFace} aria-hidden="true">{initial}</span>
+  return <img src={src} alt="" decoding="async" onError={() => setBad(true)} />
+}

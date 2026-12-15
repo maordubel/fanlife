@@ -118,3 +118,13 @@ describe('LIFE · cinema · the reels (the video chat’s transition films)', ()
     expect(reelSrc('cold-open', {ms: 6000}, true, true)).toBeNull()
   })
 })
+
+describe('LIFE · cinema · every phrase once', () => {
+  it('a narrator over a card is heard, not captioned a second time', () => {
+    const c = voCut('You walk up to the wall.', null, {quiet: true})
+    expect(c?.k === 'vo' && c.quiet).toBe(true)
+    expect(c?.k === 'vo' && c.text).toBe('I walk up to the wall.')
+    const loud = voCut('You walk up to the wall.', null)
+    expect(loud?.k === 'vo' && loud.quiet).toBeFalsy()
+  })
+})
