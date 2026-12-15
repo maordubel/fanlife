@@ -33,9 +33,11 @@ export function ebay(k:Keys,refresh:string,mp:Marketplace){
  const appToken=async()=>{if(app&&app.until>Date.now())return app.v
   const j=await token(k,{grant_type:'client_credentials',scope:SCOPES[0]!},'Reading eBay’s categories');app={v:j.access_token!,until:Date.now()+((j.expires_in??7200)-120)*1e3};return app.v}
  const call=async<T>(what:string,method:string,path:string,body?:unknown,asApp=false):Promise<T>=>{
+  // the token first, outside the network guard: a refused sign-in says so instead of reading as "eBay did not answer" (15.12.2026)
+  const bearer=asApp?await appToken():await access()
   let r:Response
-  try{r=await fetch(API+path,{method,cache:'no-store',signal:AbortSignal.timeout(45000),headers:{Authorization:`Bearer ${asApp?await appToken():await access()}`,'Content-Type':'application/json','Content-Language':LANG[mp],'Accept-Language':LANG[mp],'X-EBAY-C-MARKETPLACE-ID':mp},body:body===undefined?undefined:JSON.stringify(body)})}
-  catch(e){throw new EbayError(0,`${what}: eBay did not answer (${(e as Error).name}).`)}
+  try{r=await fetch(API+path,{method,cache:'no-store',signal:AbortSignal.timeout(45000),headers:{Authorization:`Bearer ${bearer}`,'Content-Type':'application/json','Content-Language':LANG[mp],'Accept-Language':LANG[mp],'X-EBAY-C-MARKETPLACE-ID':mp},body:body===undefined?undefined:JSON.stringify(body)})}
+  catch(e){throw new EbayError(0,`${what}: eBay did not answer (${(e as Error).name}: ${String((e as Error).message).slice(0,160)}).`)}
   const text=await r.text()
   if(!r.ok){let why=text.slice(0,300);try{const j=JSON.parse(text) as {errors?:{errorId?:number;message?:string;longMessage?:string;parameters?:{name:string;value:string}[]}[]};why=(j.errors??[]).map(e=>`${e.longMessage||e.message}${e.errorId?` [${e.errorId}]`:''}${e.parameters?.length?` (${e.parameters.map(x=>`${x.name}: ${x.value}`).join(', ')})`:''}`).filter(Boolean).join(' · ').replace(/&uuml;/g,'ü').replace(/&ouml;/g,'ö').replace(/&auml;/g,'ä').replace(/&szlig;/g,'ß').replace(/&[a-z]+;/g,' ').slice(0,900)||why}catch{/* plain text */}
    throw new EbayError(r.status,r.status===401?`${what}: eBay refused the sign-in. Connect eBay again in Shop → eBay.`:r.status===429?`${what}: eBay asked us to slow down.`:`${what}: ${why} (HTTP ${r.status})`)}
