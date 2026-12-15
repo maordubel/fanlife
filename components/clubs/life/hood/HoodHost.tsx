@@ -97,7 +97,7 @@ import {homeUse, roomAt, type HomeUse} from '@/lib/life/hood/places/home'
 import {inYard, schoolRoomAt, schoolUse, type SchoolUse} from '@/lib/life/hood/places/school'
 import {SWAP_FLAG, deskIsHis, swapKey, swapState, yardOpen} from '@/lib/life/hood/school'
 import {CLIP_PAY, clipFlag, morningAfter} from '@/lib/life/hood/home'
-import {bridgeDue, bridgeForAge, bridgeForDay, bridgeTitle, bridgesAlive, dayIndex, decadeOf, filmAfter, filmCues, filmFrame, filmLength, filmNightOf, filmWith, isBridge, walkHomeOf, type BridgeAsk, type FilmFrame, type FilmId, type FilmWorld} from '@/lib/life/hood/film'
+import {bridgeDue, filmEnds, bridgeForAge, bridgeForDay, bridgeTitle, bridgesAlive, dayIndex, decadeOf, filmAfter, filmCues, filmFrame, filmLength, filmNightOf, filmWith, isBridge, walkHomeOf, type BridgeAsk, type FilmFrame, type FilmId, type FilmWorld} from '@/lib/life/hood/film'
 import {buyShirt, cupboardOf, stubKept, type KeepSource, type Stub} from '@/lib/life/hood/cupboard'
 import {slipKey, slipOf} from '@/lib/life/hood/slip'
 import {MISSIONS} from '@/lib/life/hood/story'
@@ -824,6 +824,9 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   const endFilm = useCallback(() => {
     // (the still card of reduced motion has no film behind it: it is left by the screen it is on)
     if (!filmRef.current && shellRef.current.screen !== 'film') return
+    // a film that hands him back somewhere else (film.ts → ends): his body is where the film left it, facing the same way
+    { const fm = filmRef.current, run = runRef.current, at = fm && !('reveal' in fm && fm.reveal) && run ? filmEnds(fm.id, fm.world) : null
+      if (at && run) { run.sim.x = at.x; run.sim.z = at.z; run.sim.heading = at.face; run.sim.vx = 0; run.sim.vz = 0 } }
     filmRef.current = null; setGlass(null); setFilmStill(false); setFilmTitle(null); setNarr(null); voiceStop.current(); filmEnd.current = runRef.current?.sim.t ?? 0
     // (a bridge skipped before its cut: the body and the bills still turn to the age he is)
     turnRef.current?.(); turnRef.current = null
@@ -875,7 +878,10 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
     if (ages && ages.to > ages.from) { const stage = stageRef.current, set = (a: number) => { stage?.setAge(a); stage?.setBoards(boardsFor(club.things, yr(a), cardsRef.current), club.things?.crest ?? null) }
       set(ages.from); turnRef.current = () => set(ages.to) }
     const lived = (m: string) => ps.done.includes(m), dad = hood.people.find(q => q.id === 'dad')
-    filmRef.current = {id: b.id, t: 0, world: {hero, who: hero, toward: b.id === 'street-to-stand' && st ? pitchCentre(st) : home ? level.start : {x: level.goal.x, z: level.goal.z}, seenFrom: level.start, tall: window.innerWidth < window.innerHeight * 0.8, small: ps.age < 12, kid: lived('their-first'), listening: !dad || lived('the-empty-seat'), still: reducedRef.current, scarf: hasThing(ps, 'scarf') && wearRef.current, door: hood.home?.door}, shot: -1, cues: reducedRef.current ? [] : filmCues(b.id), frame: null}
+    // Act One: Dad stands between him and the door of the flat (a few steps off), calling him out into the street
+    const hd = hood.home?.door, toDoor = hd ? Math.hypot(hd.x - hero.x, hd.z - hero.z) : 0
+    const who = b.id === 'act-child' && hd && toDoor > 0.5 ? {x: hero.x + (hd.x - hero.x) * Math.min(1, 2.8 / toDoor), z: hero.z + (hd.z - hero.z) * Math.min(1, 2.8 / toDoor)} : hero
+    filmRef.current = {id: b.id, t: 0, world: {hero, who, toward: b.id === 'street-to-stand' && st ? pitchCentre(st) : home ? level.start : {x: level.goal.x, z: level.goal.z}, seenFrom: level.start, tall: window.innerWidth < window.innerHeight * 0.8, small: ps.age < 12, kid: lived('their-first'), listening: !dad || lived('the-empty-seat'), still: reducedRef.current, scarf: hasThing(ps, 'scarf') && wearRef.current, door: hood.home?.door}, shot: -1, cues: reducedRef.current ? [] : filmCues(b.id), frame: null}
     afterFilm.current = null
     go({t: 'film'})
   }, [go, level, club])
