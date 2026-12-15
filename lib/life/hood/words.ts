@@ -11,6 +11,7 @@ import {castBookWords} from './castBook'
 import {CAST_WORDS} from './cast-words'
 import {HUD_WORDS} from './hud-words'
 import {GUIDE_WORDS} from './guide-words'
+import {PLAYER_GUIDE_WORDS} from './help/words'
 import {MAP_WORDS} from './map/map-words'
 import {REVEAL_WORDS} from './reveal-words'
 import {CINE_WORDS} from './cine/words'
@@ -293,7 +294,7 @@ const EN = {
   'hood.terrace.say.join': '“Here we go. Follow the drum.”', 'hood.terrace.say.losing': '“That side! They’re losing the beat!”',
   'hood.terrace.say.on-their-own': '“Hands down. Listen to them.”', 'hood.terrace.say.full': '“The whole end. You heard that.”',
   'hood.terrace.led': 'You led the end. They will remember the boy with the beat.', 'hood.terrace.sang': 'You sang with them. The song went on.',
-  'hood.pitch.title': 'The local pitch', 'hood.pitch.pass': 'Pass', 'hood.pitch.shoot': 'Shoot', 'hood.pitch.move': 'Move', 'hood.pitch.move.how': 'stick, or WASD',
+  'hood.pitch.title': 'The local pitch', 'hood.pitch.pass': 'Pass', 'hood.pitch.shoot': 'Shoot', 'hood.pitch.move': 'Move', 'hood.pitch.move.how': 'stick, or WASD', 'hood.pitch.first': 'Use Pass to find a teammate, or Shoot to aim at goal.', 'hood.terrace.first': 'Match the beat shown on screen.',
   'hood.pitch.passed': 'He gives it back. Take your time.',
   // U32 the city map · U37 travel
   'hood.map.city': 'City', 'hood.city.title': 'The city', 'hood.city.kicker': 'The real city · {year}', 'hood.city.district': 'Your street (the story’s)',
@@ -327,7 +328,7 @@ const EN = {
 } as const
 
 export type HoodKey = keyof typeof EN
-export const HOOD_WORDS: Record<string, string> = {...EN, ...STREET_PEOPLE_WORDS, ...castBookWords(), ...CAST_WORDS, ...HUD_WORDS, ...MAP_WORDS, ...REVEAL_WORDS, ...CINE_WORDS, ...GUIDE_WORDS, ...CITY_WORDS, ...VENUE_WORDS, ...FIRST_USE_WORDS}
+export const HOOD_WORDS: Record<string, string> = {...EN, ...STREET_PEOPLE_WORDS, ...castBookWords(), ...CAST_WORDS, ...HUD_WORDS, ...MAP_WORDS, ...REVEAL_WORDS, ...CINE_WORDS, ...GUIDE_WORDS, ...CITY_WORDS, ...VENUE_WORDS, ...FIRST_USE_WORDS, ...PLAYER_GUIDE_WORDS}
 
 export function hoodWord(key: HoodKey | string, vars: Record<string, string> = {}): string {
   const s = HOOD_WORDS[key] ?? key

@@ -58,7 +58,7 @@ export function TerraceBar({w, seed, assist, reduced, paused, onEnd, onCue}: {w:
         ))}
         <span className={css.drum} aria-hidden="true" key={reduced ? 'still' : s.beats} data-still={reduced} />
       </div>
-      <p className={css.caption} aria-live="polite">{line ? w(line) : s.free ? w('hood.terrace.free') : w('hood.terrace.unity', {pct: String(Math.round(unity(s) * 100)), beat: String((s.beats % 4) + 1)})}</p>
+      <p className={css.caption} aria-live="polite">{!s.joined ? w('hood.terrace.first') : line ? w(line) : s.free ? w('hood.terrace.free') : w('hood.terrace.unity', {pct: String(Math.round(unity(s) * 100)), beat: String((s.beats % 4) + 1)})}</p>
       <div className={css.acts}>
         <button type="button" className={css.btn + ' min-h-tap'} data-life="hood-terrace-join" data-on={s.joined} onClick={join}><kbd>{w('hood.terrace.key.join')}</kbd>{w('hood.terrace.join')}</button>
         <button type="button" className={css.btn + ' ' + css.main + ' min-h-tap'} data-life="hood-terrace-beat" disabled={!s.joined || !!s.free || !!s.done} onPointerDown={e => { e.preventDefault(); beat() }} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); beat() } }}><kbd>{w('hood.terrace.key.beat')}</kbd>{w('hood.terrace.beat')}</button>
@@ -96,6 +96,7 @@ export function PitchBar({w, onPass, onShoot, canPass}: {w: W; canPass: boolean;
   return (
     <section className={css.pitch} aria-label={w('hood.pitch.title')} data-life="hood-pitch">
       <p className={css.move} data-life="hood-pitch-move"><span aria-hidden="true" className={css.stick} />{w('hood.pitch.move')}<small>{w('hood.pitch.move.how')}</small></p>
+      <p className={css.caption} data-life="hood-pitch-first">{w('hood.pitch.first')}</p>
       <div className={css.acts} data-two="true">
         <button type="button" className={css.btn + ' min-h-tap'} data-life="hood-pitch-pass" disabled={!canPass} onClick={onPass}><kbd>{w('hood.terrace.key.join')}</kbd>{w('hood.pitch.pass')}</button>
         <button type="button" className={css.btn + ' ' + css.main + ' min-h-tap'} data-life="hood-pitch-shoot" onClick={onShoot}><kbd>{w('hood.terrace.key.beat')}</kbd>{w('hood.pitch.shoot')}</button>

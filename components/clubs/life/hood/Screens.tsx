@@ -45,7 +45,7 @@ export function Title({w, mark, crest, club, clubHref, hasSave, saveName, onCont
         <button type="button" className={css.lgBtn + ' ' + css.lgIn} style={{'--i': 4 + i++} as React.CSSProperties} onClick={onSettings}>{w('hood.title.settings')}<Icon n="chevron" /></button>
         <Link href={clubHref} className={css.lgBtn + ' ' + css.lgIn} data-quiet="true" style={{'--i': 4 + i++, textDecoration: 'none'} as React.CSSProperties}>{w('hood.title.club')}<Icon n="back" /></Link>
       </div>
-      <p className={css.lgFoot}>{hasSave && saveName ? w('hood.title.saved', {name: saveName}) : ''}</p>
+      <p className={css.lgFoot} data-life="hood-title-foot">{hasSave ? [saveName ? w('hood.title.saved', {name: saveName}) : '', w('hood.title.continue.sub')].filter(Boolean).join(' · ') : ''}</p>
       <CloudLine w={w} cloud={cloud} onCloud={onCloud} />
     </section>
   )
@@ -98,7 +98,7 @@ export function Cinematic({lines, w, reduced, onBeat, onDone, ms = 2800}: {lines
   )
 }
 
-export function Pause({w, mark, crest, club, name, thought, captions, onCaptions, onResume, onMap, onBag, onCupboard, onSettings, onHelp, onQuit, cloud, onCloud, unsaved = false, onShops, onPhoto, onPeople}: {/** U10: captions and visual sound cues, one tap */ captions?: boolean; onCaptions?: () => void; /** U11: people & work */ onPeople?: () => void; /** U13: the shops, as places to walk to */ onShops?: () => void; /** U27: photo mode */ onPhoto?: () => void; /** the last checkpoint did not reach this device's storage: never say saved (GOLD U34) */ unsaved?: boolean; cloud?: 'off' | 'out' | 'in'; onCloud?: () => void; w: W; mark?: string | null; crest?: string | null; club: string; name: string; /** the one line he leaves with (resume.ts → thoughtOf) */ thought?: string | null; onResume: () => void; onMap: () => void; onBag: () => void; onCupboard?: () => void; onSettings: () => void; onHelp: () => void; onQuit: () => void}) {
+export function Pause({w, mark, crest, club, name, thought, captions, onCaptions, welcome, onResume, onMap, onBag, onCupboard, onSettings, onHelp, onQuit, cloud, onCloud, unsaved = false, onShops, onPhoto, onPeople}: {/** back from another tab or app (GOLD 27) */ welcome?: boolean; /** U10: captions and visual sound cues, one tap */ captions?: boolean; onCaptions?: () => void; /** U11: people & work */ onPeople?: () => void; /** U13: the shops, as places to walk to */ onShops?: () => void; /** U27: photo mode */ onPhoto?: () => void; /** the last checkpoint did not reach this device's storage: never say saved (GOLD U34) */ unsaved?: boolean; cloud?: 'off' | 'out' | 'in'; onCloud?: () => void; w: W; mark?: string | null; crest?: string | null; club: string; name: string; /** the one line he leaves with (resume.ts → thoughtOf) */ thought?: string | null; onResume: () => void; onMap: () => void; onBag: () => void; onCupboard?: () => void; onSettings: () => void; onHelp: () => void; onQuit: () => void}) {
   useHoldLane()
   const first = useRef<HTMLButtonElement | null>(null)
   useEffect(() => { first.current?.focus({preventScroll: true}) }, [])
@@ -110,6 +110,7 @@ export function Pause({w, mark, crest, club, name, thought, captions, onCaptions
         {items.map(([label, fn, icon, primary], i) => <button key={label} ref={i === 0 ? first : undefined} type="button" className={css.lgBtn} data-primary={!!primary} style={{'--i': i} as React.CSSProperties} onClick={fn}>{label}<Icon n={icon} /></button>)}
       </div>
       {thought && <p className={css.lgThought} data-life="hood-thought"><small>{w('hood.thought.kicker')}</small>{thought}</p>}
+      {welcome && <p className={css.lgSaved} role="status" data-life="hood-welcome">{w('hood.pause.welcome')}</p>}
       <p className={css.lgSaved} data-life="hood-saved" data-unsaved={unsaved || undefined}>{w(unsaved ? 'hood.pause.unsaved' : 'hood.pause.saved')}</p>
       <CloudLine w={w} cloud={cloud} onCloud={onCloud} />
     </section>

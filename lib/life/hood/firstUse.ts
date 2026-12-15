@@ -44,3 +44,8 @@ export const FIRST_USE_WORDS: Record<string, string> = {
   'hood.first.cupboard': 'Tap a shirt to wear it. What you put in the Box is kept, never lost.',
   'hood.first.notebook': 'Everything you have heard about is here. Look for puts the person on the map.',
 }
+
+/** Replay tips (GOLD 27): every first-time line shows again; the life is untouched */
+export function replayTips(store: Pick<Storage, 'removeItem'> | null): void {
+  try { store?.removeItem(firstUseKey) } catch { /* nothing to forget */ }
+}

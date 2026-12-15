@@ -18,5 +18,5 @@ export const GUIDE_WORDS: Record<string, string> = {
   'guide.edge.step': '{m} m',
   'hud.set.tips': 'Tips when you are stuck',
   'hud.set.tips.on': 'On',
-  'hud.set.tips.off': 'Off',
+  'hud.set.tips.off': 'Skip tips',
 }
