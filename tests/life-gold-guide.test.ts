@@ -55,3 +55,11 @@ describe('start, skip and resume — the bible’s own lines', () => {
     expect(mem.get('fanlife.life.hood.save.x')).toBe('LIFE')
   })
 })
+
+describe('save copy (GOLD 27)', () => {
+  it('saved only on confirmation, and the failure says stay and retry', () => {
+    expect(HOOD_WORDS['hood.pause.saved']).toBe('Progress saved')
+    expect(HOOD_WORDS['hood.savefail.title']).toBe('We couldn’t confirm your latest save.')
+    expect(HOOD_WORDS['hood.savefail.sub'].startsWith('Stay here and retry before leaving.')).toBe(true)
+  })
+})
