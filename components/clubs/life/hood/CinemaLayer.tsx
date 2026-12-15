@@ -153,13 +153,13 @@ export const CinemaLayer = forwardRef<CinemaHandle, Props>(function CinemaLayer(
           <figure key={h.id} className={css.cnHead} style={style(head.ms)} data-life="cinema-head">
             <HeadFace src={pic} initial={name.slice(0, 1)} />
             <figcaption><small>{w('cinema.today')}</small><em>{w(`cinema.where.${h.who}`, {who: name})}</em><q>{h.text}</q></figcaption>
-            <button type="button" aria-label={w('cinema.skip')} onClick={() => { setHead(null); audio.current?.pause(); duck(false) }}><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg></button>
+            <button type="button" className="min-h-tap min-w-tap" aria-label={w('cinema.skip')} onClick={() => { setHead(null); audio.current?.pause(); duck(false) }}><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg></button>
           </figure>
         ) })()}
       {reel && (
         <div className={css.cnReel} style={style(reel.ms + 400)} data-life="cinema-reel">
           <video src={reel.src} poster={reel.poster} autoPlay muted={!soundOn()} playsInline onEnded={endReel} onError={endReel} />
-          {reel.canSkip && <button type="button" onClick={endReel}>{w('cinema.skip')}</button>}
+          {reel.canSkip && <button type="button" className="min-h-tap" onClick={endReel}>{w('cinema.skip')}</button>}
         </div>
       )}
     </div>
