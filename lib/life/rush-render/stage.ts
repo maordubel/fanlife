@@ -1729,7 +1729,10 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
               const mt = m.material as THREE.Material; if (Array.isArray(mt) || mt.transparent || !mt.depthWrite || m.userData.role || m.geometry.attributes.aMask || m.geometry.attributes.aTint) return
               for (let p: THREE.Object3D | null = m; p; p = p.parent) if ((p.userData as {human?: unknown}).human || p === hero) return
               list.push(m) }) }
-            const kept = (h: THREE.Intersection) => h.point.y <= clipTop.constant // (what the flat's cutaway took away blocks nothing)
+            // (what the flat's cutaway took away blocks nothing; nor does the furniture of the room he is in: a room is seen
+            // over its cut walls, and a fridge between the lens and him is a fridge in the picture, not a reason to move the lens)
+            const H0 = level.hood, inRoom = (x: number, z: number) => !!homeRoom && !!H0 && ((H0.home && !!roomAt(H0.home, x, z)) || (H0.yard && !!schoolRoomAt(H0.yard, x, z)) || (H0.shops && (['club', 'fanlife'] as const).some(id => inShop(H0.shops![id], x, z))) || (H0.venues && Object.values(H0.venues).some(v => v && inVenue(v, x, z))))
+            const kept = (h: THREE.Intersection) => h.point.y <= clipTop.constant && !inRoom(h.point.x, h.point.z)
             const hit = rayCaster.intersectObjects(occluders, false).find(kept)
             // a post or a bicycle is not a wall: the lens comes in only for a thing wide enough to hide him (the same line
             // half a metre to the side is blocked too). Thin things near the lens are cut by its near plane instead.
