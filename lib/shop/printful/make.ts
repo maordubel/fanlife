@@ -107,12 +107,40 @@ export async function makeFrom(src:PfArt,design:string,keys:string[],subject='fa
 export async function finishMockups():Promise<number>{
  const d0=await readPf();if(!d0.products.some(p=>p.mockTask))return 0
  const api=await pfClient();let n=0
- await updatePf(async d=>{for(const p of d.products.filter(x=>x.mockTask)){
-  const t=await api.mockups(p.mockTask!).catch(()=>null);if(!t||t.status==='pending')continue
-  if(t.status==='completed'&&t.mockups?.length){const m=mockupPictures(t.mockups);p.images=m.images;if(m.back)p.back=m.back}
+ // Printful's mock-up addresses are temporary (printful-upload …/tmp/…, gone within days — 15.12.2026: most shop photos broke),
+ // so each picture is copied to Printify's public image store first; a picture that cannot be kept is not shown at all
+ const keepAll=await keeper()
+ const tasks=new Map<string,Awaited<ReturnType<typeof api.mockups>>>()
+ for(const p of d0.products.filter(x=>x.mockTask)){const t=await api.mockups(p.mockTask!).catch(()=>null);if(t&&t.status!=='pending')tasks.set(p.id,t)}
+ const kept=new Map<string,{images:string[];back?:string}>()
+ for(const [id,t] of tasks)if(t.status==='completed'&&t.mockups?.length){const m=mockupPictures(t.mockups),images=(await Promise.all(m.images.map(keepAll))).filter((x):x is string=>!!x),back=m.back?await keepAll(m.back):null
+  kept.set(id,{images,...(back?{back}:{})})}
+ await updatePf(async d=>{for(const p of d.products.filter(x=>x.mockTask&&tasks.has(x.id))){
+  const m=kept.get(p.id);if(m?.images.length){p.images=m.images;if(m.back)p.back=m.back}
   // live only with a real picture; otherwise the next run asks again (remock)
   p.mockTask=null;p.status=hasMockup(p)?'live':'making';p.updatedAt=new Date().toISOString();n++}})
  return n
+}
+/** a temporary Printful address (mock-ups): it expires, so it is never stored as a shop photo */
+export const isTemporary=(u:string)=>/printful-upload\.s3[^/]*\.amazonaws\.com\/tmp\//i.test(u)
+/** copies a temporary picture to Printify's public image store and answers the permanent address (or null) */
+async function keeper():Promise<(u:string)=>Promise<string|null>>{
+ const pfy=await (await import('@/lib/shop/build')).client().catch(()=>null)
+ return async u=>{if(!isTemporary(u))return u;if(!pfy)return null
+  try{const name=(u.split('/').pop()||'mockup.jpg').replace(/[^A-Za-z0-9._-]+/g,'-').slice(-80);const up=await pfy.uploadUrl(name,u);return /^https:\/\//.test(up.preview_url)?up.preview_url:null}catch{return null}}
+}
+/**
+ * THE BROKEN PHOTOS (15.12.2026): products whose photos are temporary addresses that have already expired are asked for new
+ * mock-ups (kept permanently this time); until they arrive they leave the shelf, so a visitor never meets an empty frame.
+ */
+export async function healPhotos(limit=8):Promise<number>{
+ const d0=await readPf(),sick=d0.products.filter(p=>p.syncId&&!p.imported&&!p.mockTask&&p.sizes.length&&[...p.images,...(p.back?[p.back]:[])].some(isTemporary)).slice(0,limit)
+ if(!sick.length)return 0
+ const api=await pfClient(),asked=new Map<string,string|null>()
+ for(const p of sick){const mid=p.sizes[Math.floor(p.sizes.length/2)];asked.set(p.id,mid?await askMockups(api,p.catalogId,mid.catalogId,p.art,undefined,p.subject).catch(()=>null):null)}
+ await updatePf(d=>{for(const p of d.products){if(!asked.has(p.id))continue;p.images=p.images.filter(u=>!isTemporary(u));if(p.back&&isTemporary(p.back))delete p.back
+  const t=asked.get(p.id);if(t){p.mockTask=t;p.mockTries=0};if(!hasMockup(p))p.status='making';p.updatedAt=new Date().toISOString()}})
+ return sick.length
 }
 /**
  * THE OWNER'S OWN DESIGNS (7.12.2026: "I designed new products in Printful — bring them in, and make more inspired by them").
