@@ -51,7 +51,7 @@ async function shippingServices(token:string,mp:string):Promise<{home:string|nul
  throw new Error([...xml.matchAll(/<LongMessage>([^<]*)<\/LongMessage>/g)].map(m=>m[1]).join(' · ').slice(0,300)||`no services in eBay's answer (HTTP ${r.status})`)
 }
 /** each marketplace's standard tracked parcel at home and to the rest of Europe (eBay's ShippingServiceCode values) */
-const KNOWN_SERVICES:Record<string,{home:string;abroad:string}>={EBAY_DE:{home:'DE_DHLPaket',abroad:'DE_DHLPaketInternational'}}
+const KNOWN_SERVICES:Record<string,{home:string;abroad:string}>={EBAY_DE:{home:'DE_DHLPaket',abroad:'DE_PaketInternational'}}
 const ALL={categoryTypes:[{name:'ALL_EXCLUDING_MOTORS_VEHICLES'}]}
 /** SET UP ONCE: the policies by name (found, or made), the shipping services */
 export async function setup(api:Ebay,d:EbayDoc):Promise<string[]>{
@@ -67,9 +67,12 @@ export async function setup(api:Ebay,d:EbayDoc):Promise<string[]>{
  const ship=(name:string,days:number)=>({name,marketplaceId:mp,...ALL,handlingTime:{value:days,unit:'DAY'},shipToLocations:{regionIncluded:[{regionName:'EUROPE'}]},
   shippingOptions:[{optionType:'DOMESTIC',costType:'FLAT_RATE',shippingServices:[{shippingServiceCode:s.services.home,freeShipping:true,sortOrder:1}]},
    ...(s.services.abroad?[{optionType:'INTERNATIONAL',costType:'FLAT_RATE',shippingServices:[{shippingServiceCode:s.services.abroad,freeShipping:true,sortOrder:1,shipToLocations:{regionIncluded:[{regionName:'EUROPE'}]}}]}]:[])]})
+ // a service code eBay refuses (15.12.2026: "LSAS-Validierung fehlgeschlagen : DE_DHLPaketInternational") is swapped for the
+ // marketplace's documented one, or dropped, so the next policy attempt goes through instead of failing every hour
+ const fix=(e:unknown)=>{const m=String((e as Error)?.message??'');for(const k of ['abroad','home'] as const){const code=s.services[k];if(code&&m.includes(code)){const alt=KNOWN_SERVICES[mp]?.[k];s.services[k]=alt&&alt!==code?alt:null;notes.push(`eBay refused ${code}; using ${s.services[k]??'none'}.`)}};throw e}
  if(s.services.home){
-  if(!s.policies.fulfillment){const f=await find('fulfillment','FAN LIFE printed to order');s.policies.fulfillment=f?.fulfillmentPolicyId??(await api.createPolicy('fulfillment',ship('FAN LIFE printed to order',5))).fulfillmentPolicyId??null}
-  if(!s.policies.ownShipping){const f=await find('fulfillment','FAN LIFE from the owner');s.policies.ownShipping=f?.fulfillmentPolicyId??(await api.createPolicy('fulfillment',ship('FAN LIFE from the owner',3))).fulfillmentPolicyId??null}
+  if(!s.policies.fulfillment){const f=await find('fulfillment','FAN LIFE printed to order');s.policies.fulfillment=f?.fulfillmentPolicyId??(await api.createPolicy('fulfillment',ship('FAN LIFE printed to order',5)).catch(fix)).fulfillmentPolicyId??null}
+  if(!s.policies.ownShipping){const f=await find('fulfillment','FAN LIFE from the owner');s.policies.ownShipping=f?.fulfillmentPolicyId??(await api.createPolicy('fulfillment',ship('FAN LIFE from the owner',3)).catch(fix)).fulfillmentPolicyId??null}
  }else notes.push('eBay named no shipping service for this marketplace yet.')
  if(!s.maker)notes.push('Add the business address in Shop → eBay → Settings: every EU listing must name who answers for the product (GPSR).')
  return notes

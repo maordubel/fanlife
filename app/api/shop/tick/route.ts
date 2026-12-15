@@ -18,10 +18,11 @@ async function run(){
  if(running||Date.now()-last<45*6e4)return no({skipped:true})
  running=true;last=Date.now()
  try{
-  const healed=await healPhotos(8).catch(()=>0)
+  // finished mock-ups first: the slow steps after them can run into the request's time limit (15.12.2026)
+  const first=await finishMockups().catch(()=>0),healed=await healPhotos(8).catch(()=>0)
   const up=await upgradeArt(3).catch(e=>({done:0,failed:[String((e as Error).message)]}))
   const got=await importFromStore().catch(()=>[]),again=await retryFailed(3).catch(()=>({tried:0,made:0})),asked=await remock(6).catch(()=>0),done=await finishMockups().catch(()=>0)
-  if(done||got.length||again.made||up.done||healed)forgetPublicShop()
+  if(first||done||got.length||again.made||up.done||healed)forgetPublicShop()
   const ebay=await ebayRun(4).catch(e=>({ok:false,notes:[String((e as Error).message)]}))
   return no({healed,upgraded:up,imported:got.length,retried:again,asked,finished:done,ebay})
  }finally{running=false}
