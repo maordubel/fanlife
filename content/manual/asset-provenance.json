@@ -8,6 +8,22 @@
   },
   "records": [
     {
+      "key": "art-matchday-mission-sheet",
+      "kind": "backdrop",
+      "origin": "original-artwork",
+      "folder": "public/life/art",
+      "match": [
+        "matchday.webp"
+      ],
+      "sourceUrl": null,
+      "sourceTitle": "FanLife LIFE • Matchday mission textures, created with OpenAI image generation, 15 Dec 2026",
+      "treatment": [
+        "encode-webp"
+      ],
+      "confidence": 2,
+      "noteHe": "ארבעה רקעים למשחקי המשימות. איורים מקוריים שנוצרו באמצעות בינה מלאכותית עבור הרדיו, הטלפון, שולחן העץ ואלבום המדבקות. אינם תצלומי ארכיון."
+    },
+    {
       "key": "art-backdrop-room",
       "kind": "backdrop",
       "origin": "maor-upload",

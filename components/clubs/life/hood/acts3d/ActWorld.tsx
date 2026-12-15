@@ -124,7 +124,8 @@ export function ActWorld({w, act, seed, mode, v, level = 0, reduced = false, anc
   const result = s.done ? d.result(s) : null
   const outcome = result && flow.phase === 'result' ? {tier: result.tier ?? 'missed', stat: stat3d(s), story: story3d(act, result), progress: d.meter(s)} : null
   // the shell's words, with the street's own intro (its kicker, and the act's goal as it is played here)
-  const sw: W = (key, extra) => key === introGoalKey(act) ? w(`story.act3d.do.${act}`) : key === 'story.act.shell.kicker' ? w('story.act3d.ui.kicker') : w(key, extra)
+  const how = s.kind === 'kick' ? 'kick.' + (s as KickS).variant : s.kind
+  const sw: W = (key, extra) => key === 'story.act.' + act + '.how' ? w('story.act3d.how.' + how) : key === introGoalKey(act) ? w(`story.act3d.do.${act}`) : key === 'story.act.shell.kicker' ? w('story.act3d.ui.kicker') : w(key, extra)
 
   // the pins over the street: the swipe's power against the band; the rope's call closing on his hands; the bus's clock; the stack's lean
   const kind = s.kind, power = kind === 'kick' ? (s as KickS).power : null

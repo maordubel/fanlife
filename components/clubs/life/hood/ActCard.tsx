@@ -15,7 +15,10 @@ import {DEMO, hudOf, statOf, storyLineOf} from '@/lib/life/hood/acts/shell'
 import {actControl, controlValue, controlsOf} from '@/lib/life/hood/acts/controls'
 import {demoCursor, demoInputs, demoOf, type Stroke} from '@/lib/life/hood/acts/demos'
 import {SCENE_PX, sceneOf} from '@/lib/life/hood/acts/scenes'
-import {ghostHand} from '@/lib/life/hood/acts/scenes/hand'
+import {alpha, lin, texture} from '@/lib/life/hood/acts/scenes/paint'
+import {LOOK} from '@/lib/life/hood/acts/scenes/look'
+import type {Dial} from '@/lib/life/hood/acts/cards'
+import {sfx} from '@/lib/life/hood/sfx'
 import {ActShell, useActFlow, type ShellOutcome} from './acts/ActShell'
 import {actSound, actStamp} from '@/lib/life/hood/acts/cue'
 import {drawJuice, juiceCues, juiceEnd, juiceStep, juiceTouch, newJuice, shakeAt, squashed, type Juice} from '@/lib/life/hood/acts/juice'
@@ -51,7 +54,31 @@ export function ActCard({w, act, seed, mode, v, level = 0, reduced = false, onDo
     still.current = reduced || (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches)
     const tok = (n: string) => getComputedStyle(box.current!).getPropertyValue(n).trim()
     const ink: Ink = {bg: tok('--lg-navy'), b2: tok('--lg-navy-2'), b3: tok('--lg-navy-3'), cream: tok('--lg-cream'), dim: tok('--lg-cream-dim'), accent: tok('--lg-accent'), line: tok('--lg-line')}
-    const paint = (g: CanvasRenderingContext2D, W: number, H: number, s: ActState, now: number, fx: Fx) => { if (scene) scene.draw(g, W, H, s, ink, now, fx); else draw(g, W, H, s, ink, now, fx) }
+    const paint = (g: CanvasRenderingContext2D, W: number, H: number, s: ActState, now: number, fx: Fx) => {
+      g.save()
+      if (scene) scene.draw(g, W, H, s, ink, now, fx)
+      else draw(g, W, H, s, ink, now, fx)
+      g.restore()
+      // Low-contrast texture on the six smaller boards. Never change the hit map.
+      g.save()
+      if (!scene) {
+        const cloth = act === 'lost-scarf' || act === 'tifo-mosaic'
+        const crowd = act === 'find-my-people' || act === 'four-sightlines'
+        const source = cloth ? '/life/town/tex/fabric/knit.webp' : crowd ? '/life/art/standCrowd.webp' : '/life/rush/tex/boards-albedo.webp'
+        texture(g, source, 0, 0, W, H, crowd ? 0.24 : 0.36, 'soft-light')
+      }
+      g.fillStyle = lin(g, 0, 0, W, H, [[0, alpha(LOOK.glowSoft, 0.14)], [0.34, alpha(LOOK.paper, 0)], [0.78, alpha(LOOK.shadow, 0)], [1, alpha(LOOK.shadow, 0.19)]])
+      g.fillRect(0, 0, W, H)
+      if (!fx.reduced && fx.at && fx.pop > 0) {
+        g.strokeStyle = alpha(LOOK.paper, Math.min(0.7, fx.pop))
+        g.lineWidth = 2.5
+        g.beginPath()
+        g.arc(W * fx.at.x, H * fx.at.y, 15 + Math.max(0, 1 - fx.pop) * 44, 0, 2 * Math.PI)
+        g.stroke()
+      }
+      g.restore()
+    }
+    let notch = -1, lastSound = -500, reception = 0
     const loop = (now: number) => {
       const dt = Math.min(0.05, (now - prev) / 1000); prev = now
       const c = cv.current, g = c?.getContext('2d') ?? null, ph = phase.current
@@ -67,7 +94,21 @@ export function ActCard({w, act, seed, mode, v, level = 0, reduced = false, onDo
           if (cur?.down) { d.trail.push(cur.p); if (d.trail.length > 14) d.trail.shift() } else d.trail = []
           if (g && c) {
             paint(g, c.width, c.height, d.s, now / 1000, {pop: cur?.down ? 0.6 : 0, at: cur?.p ?? null, reduced: still.current})
-            if (cur) ghostHand(g, cur.p.x * c.width, cur.p.y * c.height, c.width / 520, cur.down, d.trail.map(p => ({x: p.x * c.width, y: p.y * c.height})))
+            if (cur) {
+              g.save()
+              const x = cur.p.x * c.width, y = cur.p.y * c.height
+              g.lineCap = 'round'; g.strokeStyle = ink.cream; g.lineWidth = 3
+              g.shadowColor = LOOK.shadow; g.shadowBlur = 5
+              if (!still.current && d.trail.length) {
+                g.beginPath()
+                for (const p of d.trail) g.lineTo(p.x * c.width, p.y * c.height)
+                g.stroke()
+              }
+              g.beginPath(); g.arc(x, y, cur.down ? 17 : 23, 0, Math.PI * 2); g.stroke()
+              g.fillStyle = alpha(LOOK.paper, 0.44); g.beginPath(); g.arc(x, y, 5, 0, Math.PI * 2); g.fill()
+              g.restore()
+            }
+
           }
         }
       } else {
@@ -76,6 +117,21 @@ export function ActCard({w, act, seed, mode, v, level = 0, reduced = false, onDo
           const {frozen, tick} = juiceStep(j, dt, actLeft(s), wasDone)
           // the hit-stop: on the key moment the act's own clock stands still for a heartbeat
           if (!frozen) feel(actStep(s, dt), 'step')
+          if (s.act === 'radio-dial' && 'dial' in s) {
+            const next = Math.floor(s.dial * 46)
+            if (s.signal >= RADIO.clearAt && reception < RADIO.clearAt && now - lastSound > 200) {
+              sfx('crowd-swell'); lastSound = now
+            } else if (s.grabbed === 'dial' && next !== notch && now - lastSound > 145) {
+              sfx('tick'); lastSound = now
+            }
+            reception = s.signal; notch = next
+          } else if (s.act === 'phone-call') {
+            const wheel = (s as Dial).grab
+            const next = Math.floor((wheel?.turned ?? 0) * 3)
+            if (wheel && next !== notch && now - lastSound > 65) { sfx('click'); lastSound = now }
+            notch = next
+          }
+
           if (tick) actSound(['tick'])
           if (actDone(s) && !j.stamp) { const t = actTier(s); juiceEnd(j, t); actStamp(t); endAt.current = now }
           // the end holds a beat on the playfield, then the result comes up
