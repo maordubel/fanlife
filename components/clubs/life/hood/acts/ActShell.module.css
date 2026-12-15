@@ -185,6 +185,17 @@
   .shell[data-phase='play'] .field, .shell[data-phase='count'] .field { inline-size: min(100%, calc((100dvh - 230px - var(--lg-safe-t) - var(--lg-safe-b)) * var(--act-aspect))); }
 }
 
+/* an act's own controls (U35 Last Square, U36 Radio tuning): a thumb's row of real buttons; a held one fills as it charges */
+.ctls { display: grid; grid-template-columns: repeat(var(--n, 3), 1fr); gap: 8px; }
+.ctls[data-n='2'] { --n: 2; }
+.ctls[data-n='3'] { --n: 3; }
+.ctl { position: relative; overflow: hidden; min-block-size: 48px; padding: 0 8px; border: 2px solid var(--rule); border-radius: 14px; background: transparent; color: var(--lg-cream);
+  font-family: var(--lg-head); font-size: .82rem; letter-spacing: .06em; text-transform: uppercase; touch-action: none; user-select: none; }
+.ctl::before { content: ''; position: absolute; inset: 0; inline-size: calc(var(--v, 0) * 100%); background: color-mix(in srgb, var(--lg-accent) 45%, transparent); z-index: -1; }
+.ctl:active:not(:disabled) { transform: scale(.96); }
+.ctl:disabled { opacity: .4; }
+
+
 
 
 /* LIFE • Mission inserts. The plate sits behind the canvas, never in the pointer path. */
@@ -260,4 +271,49 @@
   .shell .stage .field { inline-size: min(100%, calc((100dvh - 85px) * var(--act-aspect))); }
   .shell[data-phase='intro'] .stage .field { inline-size: min(100%, calc(100dvh * var(--act-aspect))); }
   .shell .stage .field:has([data-life=act3d-surface]) { inline-size: 100%; }
+}
+
+
+
+.shell .field canvas { filter: contrast(1.025) saturate(.97); }
+.shell[data-phase='intro'] .panel {
+  --print: var(--lg-navy);
+  color: var(--print);
+  background: repeating-linear-gradient(3deg,transparent 0 3px,color-mix(in srgb,var(--print) 2%,transparent) 3px 4px),var(--lg-cream);
+  box-shadow: -8px 0 28px color-mix(in srgb,var(--lg-navy) 22%,transparent);
+}
+.shell[data-phase='intro'] .panel::before { background:var(--livery); opacity:1; }
+.intro .title,.intro .goal,.intro .quiet,.intro .kicker { color:var(--print); text-shadow:none; }
+.intro .actionCue { color:color-mix(in srgb,var(--print) 78%,var(--lg-cream)); }
+.intro .play { border:0; color:var(--lg-cream); background:var(--lg-navy); box-shadow:none; border-radius:2px; }
+.intro .play svg { color:var(--lg-accent); }
+.intro .play:focus-visible { outline-color:var(--print); }
+.intro .quiet { text-underline-offset:4px; }
+.intro .play:active { transform:scale(.97); }
+.shell .demoTag { font-family: var(--lg-head); letter-spacing:.12em; }
+.panel .moment { display:block; min-block-size:48px; color:var(--lg-cream); background:transparent; border:1px solid var(--rule); font:1rem var(--lg-head); text-transform:uppercase; letter-spacing:.08em; cursor:pointer; padding-inline:16px; }
+.shell[data-phase='result'] .panel { overflow-y:auto; justify-content:safe center; touch-action:pan-y; max-block-size:100dvh; }
+@media(min-width:960px) {
+  .shell .stage:has(canvas) { padding:0; }
+  .shell .stage .field:has(canvas) { inline-size:min(100%,calc(100dvh * var(--act-aspect))); }
+  .shell[data-phase='intro'] .panel { padding-inline:38px; }
+  .intro::after { background:repeating-linear-gradient(90deg, var(--print) 0 1px, transparent 1px 5px, var(--print) 5px 7px, transparent 7px 8px, var(--print) 8px 13px, transparent 13px 15px); }
+  .intro .title { font-size:clamp(2.5rem,8vh,4.25rem); letter-spacing:-.02em; line-height:1.04; }
+  .intro .goal { padding-block-start:17px; border-block-start:1px dashed color-mix(in srgb,var(--print) 50%,transparent); }
+  .intro .kicker { font-family:monospace; font-size:.8rem; font-weight:700; letter-spacing:.17em; }
+  .shell .panel .intro { gap:16px; }
+  .intro .play { margin-block-start:12px; }
+}
+@media(min-width:960px) and (max-height:620px) {
+  .shell .panel .intro { gap:8px; }
+  .intro::after { display:none; }
+  .shell[data-phase='intro'] .panel { padding-block:12px; }
+}
+@media(max-width:959px) {
+  .shell .panel .intro { gap:7px; }
+  .intro .goal { font-size:1.05rem; }
+  .shell .intro .title { font-size:clamp(1.75rem,4.6dvh,2.7rem); }
+  .shell[data-phase='result'] .panel { flex-shrink:0; }
+  .shell[data-phase='result'] .result { gap:6px; }
+  .shell[data-phase='result'] .stage .field { inline-size:min(100%,calc((100dvh - 430px) * var(--act-aspect))); }
 }

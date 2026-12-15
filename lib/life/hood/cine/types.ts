@@ -59,6 +59,8 @@ export type CineFilm = {
   ground: GroundKind; /** his age in this film */ age: number; cast: readonly CastRow[]; shots: readonly Shot[]
   /** the night's card, when the archive has the night (printed as recorded) */ card: {on: string | null; year: number; title: string} | null
   /** flares may burn in the stand (the era and the club allow it) */ flares: boolean
+  /** 'docu': the prologue, graded and slated as a documentary */ style?: 'docu' | 'film'
+  /** no archive row for this night: what is on screen is as he remembers it, and the glass says so */ remembered?: boolean
 }
 /** what a film is built from: the archive night of its chapter (READY or nothing), the club, the year, what he wears */
 export type CineCtx = {night: import('@/lib/life/universal/types').ArchiveRef | null; club: string; /** the year of the night (from his birth year), for the ground and the flares; null: unknown */ year: number | null; /** he has the scarf by now and wears it */ scarf: boolean}

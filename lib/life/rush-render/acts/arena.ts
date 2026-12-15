@@ -236,7 +236,30 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
   let lastAct = '', lastFallen = 0, fallenAt: {u: number; v: number; r: number}[] = [], groundY = 0, parked = true
 
   /* ─── the kinds ─── */
+  const coping = mk(gBox, mKerb, 'acts3d-coping', root)
+  const meshTex = canvas(640, 384, g => {
+    g.strokeStyle = INK.chalk; g.lineWidth = 2.8
+    for (let x = -384; x < 1050; x += 41) {
+      g.beginPath(); g.moveTo(x, 0); g.lineTo(x + 384, 384)
+      g.moveTo(x, 0); g.lineTo(x - 384, 384); g.stroke()
+    }
+    g.lineWidth = 24; g.strokeRect(0, 0, 640, 395)
+  }, keep)
+  const net = mk(gPlane, basic({map: meshTex, opacity: 0.84}), 'acts3d-net', kick)
+  net.rotation.y = Math.PI
+  const lines = canvas(768, 768, g => {
+    g.strokeStyle = INK.chalk; g.lineWidth = 5
+    g.strokeRect(58, 60, 652, 795); g.strokeRect(195, 60, 378, 172)
+    g.beginPath(); g.arc(384, 232, 96, 0, Math.PI); g.stroke()
+    g.beginPath(); g.arc(384, 750, 145, Math.PI, 2 * Math.PI); g.stroke()
+    for (let i = 0; i < 4300; i++) g.clearRect((0.5 + wob(i)) * 768, (0.5 + wob(i+21)) * 768, 5, 3)
+  }, keep)
+  const court = mk(gFlat, basic({map: lines, opacity: 0.36}), 'acts3d-court', kick)
+  court.position.set(0, 0.006, 3.8); court.rotation.y = Math.PI; court.scale.set(10, 1, 10)
+
   const drawWall = (w: {v: number; w: number; h: number} | null) => {
+    coping.visible = !!w
+    if (w) { coping.scale.set(w.w + 0.15, 0.11, 0.45); coping.position.set(0, w.h, w.v + 0.16) }
     wall.visible = !!w
     if (!w) return
     wall.scale.set(w.w, w.h, 0.32); wall.position.set(0, w.h / 2, w.v + 0.16)
@@ -244,6 +267,8 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
   }
   function drawKick(s: KickScene, f: ArenaFrame) {
     drawWall(s.wall)
+    net.visible = !!s.posts
+    if (s.posts) { net.scale.set(Math.abs(s.posts[1]!.u - s.posts[0]!.u), 1.75, 1); net.position.set(0, 0.88, s.posts[0]!.v + 0.89) }
     // the chalk: an outline for every square; the lit ones glow and the one just hit flashes up and out
     let n = 0, lit = 0
     for (const t of s.targets) {
@@ -387,7 +412,8 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
     },
     cam(f) {
       const p = toWorld(f.anchor, f.cam.at), l = toWorld(f.anchor, f.cam.look), y0 = f.scene.k === 'carry' || f.scene.k === 'run' ? groundY : 0
-      return {pos: new THREE.Vector3(p.x, y0 + f.cam.at.y, p.z), look: new THREE.Vector3(l.x, y0 + f.cam.look.y, l.z), fov: f.cam.fov, rate: f.cam.rate}
+      const push = !f.still && f.scene.k === "kick" && !f.scene.aim ? Math.min(1, f.scene.trail.length / 10) * Math.max(0, Math.min(1, f.scene.ball.v / 6)) : 0
+      return {pos: new THREE.Vector3(p.x, y0 + f.cam.at.y, p.z), look: new THREE.Vector3(l.x, y0 + f.cam.look.y, l.z), fov: f.cam.fov - 3.5 * push, rate: f.cam.rate}
     },
     dispose: () => { if (crowdImage) crowdImage.onload = null; pieceTex?.dispose() },
     actors(f) { return {hero: worldActor(f.hero, f), cast: f.cast.map(c => ({...worldActor(c, f), who: c.who}))} },

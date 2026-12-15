@@ -1,0 +1,87 @@
+/**
+ * LIFE · the hood — the words of the GOLD arcs (A–F, `arcs.ts`) and their acts (`acts/arcs.ts`). English, our own short
+ * game words; no year, no score, no club, no real person. `{mate}` and the cast names are the club's own.
+ */
+type Ch = {title: string; offer: string; again: string; done: string; a: Record<string, string>; c: string; cc: Record<string, string>; after: string; s: Record<string, string>}
+const ch = (id: string, w: Ch): Record<string, string> => ({
+  [`story.m.${id}.title`]: w.title, [`story.m.${id}.offer`]: w.offer, [`story.m.${id}.again`]: w.again, [`story.m.${id}.done`]: w.done,
+  ...Object.fromEntries(Object.entries(w.a).map(([k, v]) => [`story.m.${id}.a.${k}`, v])),
+  [`story.m.${id}.c`]: w.c, ...Object.fromEntries(Object.entries(w.cc).map(([k, v]) => [`story.m.${id}.c.${k}`, v])),
+  [`story.m.${id}.aftermath`]: w.after,
+  ...Object.fromEntries(Object.entries(w.s).map(([k, v]) => [`story.s.${id}.${k}`, v])),
+})
+type Aw = {title: string; how: string; tap: string; meter: string; scene: string; do: string; goal: Record<string, string>; hint: Record<string, string>; story: Record<string, string>; bark?: Record<string, string>}
+const act = (id: string, w: Aw): Record<string, string> => ({
+  [`story.act.${id}.title`]: w.title, [`story.act.${id}.how`]: w.how, [`story.act.${id}.tap`]: w.tap, [`story.act.${id}.meter`]: w.meter,
+  [`story.act.${id}.scene`]: w.scene, [`story.act.${id}.do`]: w.do, [`story.act.${id}.goal`]: Object.values(w.goal)[0]!,
+  ...Object.fromEntries(Object.entries(w.goal).map(([k, v]) => [`story.act.${id}.goal.${k}`, v])),
+  ...Object.fromEntries(Object.entries(w.hint).map(([k, v]) => [`story.act.${id}.hint.${k}`, v])),
+  ...Object.fromEntries(Object.entries(w.story).map(([k, v]) => [`story.act.${id}.story.${k}`, v])),
+  ...Object.fromEntries(Object.entries(w.bark ?? {}).map(([k, v]) => [`story.act.${id}.bark.${k}`, v])),
+})
+
+export const ARC_CHAPTER_WORDS: Record<string, string> = {
+  ...ch('arc-a-raid', {title: 'The raid', offer: '“Their flag is in the store under the away end. Tonight. You in?”', again: '“The store. Tonight, or never.”', done: 'Whatever happened tonight, the crew saw what you did.',
+    a: {slip: 'Go with them, past the steward', refuse: 'Say no, and mean it', dad: 'Ask Dad what he thinks'}, c: 'A torch at the end of the corridor. Somebody’s seen something.', cc: {'own-up': 'Tell Dad on the way home', 'say-nothing': 'Say nothing all the way home'},
+    after: 'A night the crew talks about. Some of them, you hope, will forget it.', s: {slip: '“Stay low. When the torch goes, you go.”', refuse: '“Fine. Somebody has to hold the scarves.”', dad: '“You know what I think. You’re asking because you know.”', end: '“Next time, the song. Just the song.”'}}),
+  ...ch('arc-a-drum', {title: 'The drum', offer: '“The drummer wants a second pair of hands. The far row can’t hear him.”', again: '“The drum. Keep them together.”', done: 'The whole end, one song.',
+    a: {drum: 'Take the beat beside the drummer', 'far-row': 'Go and listen from the far row'}, c: 'The far side drifts. The drummer lets the beat drop on purpose.', cc: {drop: 'Let it drop and listen', hold: 'Keep it going'},
+    after: 'The end found its own voice. You were the one holding the time.', s: {drum: '“On my arm. Not before.”', 'far-row': '“From here you can hear who’s late.”', end: '“That’s the end singing. Not us. Them.”'}}),
+  ...ch('arc-b-commentary', {title: 'From the press box', offer: '“Your knee’s done for the trials. But they need a voice in the box. His debut.”', again: '“The box. His debut.”', done: 'He played, and you said his name to everyone listening.',
+    a: {'press-box': 'Take the microphone', stand: 'Watch it from the stand'}, c: 'He’s warming up on the touchline. Your friend, in the kit.', cc: {'his-name': 'Say his whole name when he comes on', 'the-game': 'Call the game, not the friend'},
+    after: 'You were not on the pitch. You were the one who told it.', s: {'press-box': '“Twenty seconds when he comes on. Count them.”', stand: '“Watch him. He’ll look for you.”', end: '“Did you hear the box? That was me.”'}}),
+  ...ch('arc-c-guarantee', {title: 'The guarantee', offer: '“The association wants a name on the guarantee. A person, not a club. Yet.”', again: '“The office. The paper.”', done: 'Your name is on it. Nobody asked if you could pay.',
+    a: {sign: 'Sign it', ask: 'Ask what it means first'}, c: 'The clerk turns the paper round to face you.', cc: {'tell-home': 'Tell them at home tonight', 'keep-it': 'Keep it to yourself'},
+    after: 'A club that does not exist yet has a person behind it.', s: {sign: '“Here. Your full name. The line under the stamp.”', ask: '“It means if it goes wrong, it’s you. It won’t.”', end: '“Now it’s real. Now we need a crest.”'}}),
+  ...ch('arc-c-crest', {title: 'Crest and sixteen shirts', offer: '“Three drawings on the table. One goes on the shirt. Then the shirts.”', again: '“The table. The crest.”', done: 'A crest, and sixteen shirts in a box.',
+    a: {sketches: 'Choose the crest yourself', vote: 'Put it to the others'}, c: 'The local radio is reading out the registration. It wasn’t meant to be out yet.', cc: {website: 'Put it on the website tonight', wall: 'Pin it on the wall first'},
+    after: 'Sixteen shirts. Somebody will wear one of these for the first time.', s: {sketches: '“Hold it up to the shirt. Does it look like us?”', vote: '“Show of hands. The wheel or the star.”', end: '“Training is Tuesday. Bring the box.”'}}),
+  ...ch('arc-d-lost-child', {title: 'The lost child', offer: '“A boy’s lost his dad in the concourse. Two people saw him. They don’t agree.”', again: '“The concourse. The boy.”', done: 'The boy is back with his father.',
+    a: {'ask-vendor': 'Ask the pretzel seller', colleague: 'Ask your colleague with the boy'}, c: 'The father comes through the crowd, the wrong way.', cc: {'his-father': 'Take the boy to him yourself', 'the-desk': 'Send them both to the desk'},
+    after: 'A father, a son, and a shift done. The kiosk after, as always.', s: {'ask-vendor': '“I saw him by the steps. Or the gate. By the steps.”', colleague: '“He keeps saying red. Red what, I don’t know.”'}}),
+  ...ch('arc-e-ledger', {title: 'The ledger', offer: '“The first leaflet’s printed. Hand them out, write down every objection, and get somebody for tomorrow.”', again: '“The corner. The leaflets.”', done: 'Leaflets out, objections written, tomorrow covered.',
+    a: {leaflets: 'Hand them out on the corner', meeting: 'Take them to the meeting'}, c: 'One man says the board will never listen. He wants it written down.', cc: {'every-one': 'Write every objection, word for word', 'the-big-ones': 'Write the big ones'},
+    after: 'Reliable is a word they use about you now. It took a lot of corners.', s: {leaflets: '“Not everybody. The ones who slow down.”', meeting: '“They’ll argue. Let them. Write it.”', end: '“Same time tomorrow?”'}}),
+  ...ch('arc-f-tournament', {title: 'The street tournament', offer: '“Two against two, last round. The prize is an old shirt with a name in it.”', again: '“The cage. Last round.”', done: 'Pass, one-two, shot.',
+    a: {'with-amit': 'Play it with {mate}', 'the-prize': 'Go and look at the prize first'}, c: 'The shirt’s collar has a name sewn inside it.', cc: {share: 'Say it belongs to both of you', keep: 'Keep it'},
+    after: 'A shirt with somebody else’s name inside it, and now yours on the story.', s: {'with-amit': '“Three moves. Pass, give and go, finish. Like the yard.”', 'the-prize': '“Look at the collar. Somebody loved this.”', end: '“Same as when we were eleven.”'}}),
+  ...ch('arc-f-exhibition', {title: 'The exhibition', offer: '“The supporters’ hall wants an exhibition. Your things, and the ones people gave you.”', again: '“The hall. The cases.”', done: 'Every thing in its case. Every giver named.',
+    a: {curate: 'Lay it out yourself', givers: 'Ask the givers first'}, c: 'An old man points at a scarf in the case. “That was mine.”', cc: {'their-names': 'Put the givers’ names on the cards', 'no-names': 'Let the things speak for themselves'},
+    after: 'The cases remember who gave what. One of those shirts will be on a back in a far stand one day.', s: {curate: '“Once it’s in the case, it stays. Think.”', givers: '“Ask them. They’ll tell you the whole story.”', end: '“People will come for this.”'}}),
+}
+
+export const ARC_ACT_WORDS: Record<string, string> = {
+  'story.keep.tournament-shirt': 'The tournament shirt',
+  ...act('raid-slip', {title: 'Past the steward', how: 'Hold to creep while the torch is away. Let go when it swings back. Swipe down to walk out of it.', tap: 'One step, in the dark', meter: 'Down the corridor',
+    scene: 'A dark corridor under the stand; a steward’s torch sweeps it.', do: 'Creep when the torch is away', goal: {wait: 'Wait for the torch to swing', creep: 'Creep. Stop before it comes back'}, hint: {wait: '“Not yet.”', creep: '“Down. Down!”'},
+    story: {slipped: 'You got through. You will not tell anyone how close it was.', caught: 'Caught. The ride home in the back of Dad’s car was very quiet.', refused: 'You walked out of it. Nobody remembers that, except you.'},
+    bark: {caught: '“Oi! You! Stay right there.”', through: '“You’re in. Don’t breathe.”', refused: '“Suit yourself.”'}}),
+  ...act('drum-tempo', {title: 'The drum', how: 'Tap with the drum. Swipe to face the far row that drifts. Hold them all together for four beats.', tap: 'With the drummer', meter: 'Together',
+    scene: 'A drum on the terrace, three sections of the end below it.', do: 'Keep the whole end together', goal: {beat: 'Tap with the drum', listen: 'Hands down. Listen to them'}, hint: {beat: '“On my arm. The far row is late.”', listen: '“Let them have it.”'},
+    story: {unified: 'The whole end sang as one. Your hands knew the time.', loose: 'It came and went. The far row had its own song.'},
+    bark: {far: '“The far row! They’ve lost it!”', unified: '“That’s them. All of them.”'}}),
+  ...act('guarantee-sign', {title: 'The guarantee', how: 'Trace your name along the line. Or swipe down and put the pen down.', tap: 'Sign a little more', meter: 'Signed',
+    scene: 'An office desk; a typed guarantee with a dotted line for a name.', do: 'Sign your name on the line', goal: {pen: 'Take the pen', ink: 'Follow the line to its end'}, hint: {pen: '“Full name. Under the stamp.”', ink: '“Nobody’s asking if you can pay.”'},
+    story: {signed: 'Your name is under the stamp. It is real now.', declined: 'You put the pen down. Someone else signed.'},
+    bark: {signed: '“There. Now it’s real.”', declined: '“Fair enough. It’s a lot.”'}}),
+  ...act('crest-kit', {title: 'Crest and sixteen shirts', how: 'Drag a sketch onto the shirt. Tap to hush the radio. Pick sixteen shirts off the rack.', tap: 'Do the next thing', meter: 'Done',
+    scene: 'A table with three crest sketches and a blank shirt; a radio; a rack of training shirts.', do: 'Crest, radio, sixteen shirts', goal: {crest: 'A sketch onto the shirt', radio: 'The radio! Hush it', rack: 'Sixteen shirts off the rack'}, hint: {crest: '“Does it look like us?”', radio: '“That wasn’t meant to be out yet!”', rack: '“Sixteen. Not seventeen.”'},
+    story: {wheel: 'The wheel went on the shirt.', star: 'The star went on the shirt.', hands: 'The hands went on the shirt.', none: 'No crest yet. The shirts wait.'},
+    bark: {wheel: '“The wheel. Of course the wheel.”', star: '“A star. Bold.”', hands: '“Hands. Everybody’s hands.”', leaked: '“Too late. Everybody knows now.”', hushed: '“Off. Nobody heard. I hope.”', sixteen: '“Sixteen. In the box.”'}}),
+  ...act('lost-child', {title: 'The lost child', how: 'Read both sightings (tap them below). The place they share is where he is. Tap it once.', tap: 'Go where they agree', meter: 'Found',
+    scene: 'A concourse plan with four places and two cards of sightings.', do: 'Where both sightings agree', goal: {compare: 'Where do both sightings agree?'}, hint: {compare: '“One says the steps, one says the gate…”'},
+    story: {reunited: 'The boy ran the last few steps himself.', late: 'You went the wrong way first. They found each other anyway.', colleague: 'Your colleague brought him round. Shift over.'},
+    bark: {vendor: '“By the steps. Or the stall. Definitely the stall.”', friend: '“Red shirt. I’m sure it was red.”', found: '“Dad!”', wrong: '“Not here. Think.”'}}),
+  ...act('leaflet-ledger', {title: 'The ledger', how: 'Tap the ones who slow down to give a leaflet. Swipe each objection: left for answered, right for still open. Tap to confirm tomorrow.', tap: 'The next one', meter: 'Done',
+    scene: 'A street corner with passers-by, then a ledger with two columns.', do: 'Leaflets, ledger, tomorrow', goal: {hand: 'Leaflets to the ones who slow down', log: 'Answered left, open right. Honestly', confirm: 'Confirm tomorrow’s shift'}, hint: {hand: '“Not everybody.”', log: '“If it isn’t answered, it isn’t answered.”', confirm: '“Same time?”'},
+    story: {kept: 'The ledger is honest. That is why they trust it.', smoothed: 'A few objections were marked answered too early. Somebody will notice.'},
+    bark: {objections: '“Now the hard part. Write them down.”', taking: '“They’re taking them!”', 'not-yet': '“That one isn’t answered yet.”', tomorrow: '“Tomorrow, then.”'}}),
+  ...act('combo-two', {title: 'Pass, one-two, shot', how: 'Swipe when each move lights: left to pass, up for the one-two, right to shoot.', tap: 'Play the move', meter: 'Moves',
+    scene: 'A street cage, two on two, the last round.', do: 'Three moves, each in time', goal: {pass: 'Pass: swipe left', 'one-two': 'One-two: swipe up', shot: 'Shoot: swipe right'}, hint: {pass: '“Now!”', 'one-two': '“Give and go!”', shot: '“Hit it!”'},
+    story: {won: 'Three moves, like the yard. The shirt is yours.', lost: 'The move broke. Next year.'},
+    bark: {pass: '“Good ball.”', 'one-two': '“Again!”', goal: '“GOAL!”', broke: '“Lost it.”'}}),
+  ...act('exhibition', {title: 'The exhibition', how: 'Drag each thing into a case. Once in, it stays.', tap: 'Into the next case', meter: 'Placed',
+    scene: 'A hall with five glass cases and the things of a life on a table.', do: 'Every thing in a case', goal: {pick: 'Choose a thing', place: 'Into its case'}, hint: {pick: '“Think first.”', place: '“It stays where you put it.”'},
+    story: {curated: 'Every case is full. The givers find their names.', half: 'Half the cases are full. The rest wait for next year.'},
+    bark: {gifted: '“That was given to you. They’ll come to see it.”', owned: '“Yours. Good.”'}}),
+}

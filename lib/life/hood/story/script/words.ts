@@ -120,10 +120,10 @@ export const SCRIPT_WORDS: Record<string, string> = {
   'story.play.f04-round.go.clean': 'His pace, step for step, all the way up.', 'story.play.f04-round.go.part': 'A step behind him most of the way. His hand came back for you.',
 
   /* the acts (lib/life/hood/acts): one goal, how to do it, a hint from inside the scene, the tap way */
-  'story.act.done': 'Done', 'story.act.carry-on': 'Carry on', 'story.act.leave': 'That’ll do',
-  'story.act.radio-dial.title': 'The radio', 'story.act.radio-dial.goal': 'Find the station and hold it', 'story.act.radio-dial.how': 'Drag the dial along the bottom. Drag up above it to lift the aerial.',
-  'story.act.radio-dial.hint': '“Slowly. Where the snow thins, stop, and lift the aerial.”', 'story.act.radio-dial.hint.mum': '“I’ve got the cable. Now the dial, gently.”', 'story.act.radio-dial.tap': 'Turn a notch', 'story.act.radio-dial.meter': 'Signal', 'story.act.radio-dial.scene': 'A kitchen radio with an aerial and a dial',
-  'story.act.first-touch.title': 'The yard', 'story.act.first-touch.goal.pass': 'Find his run', 'story.act.first-touch.goal.shoot': 'Between the jackets', 'story.act.first-touch.how': 'Flick up from the ball. Faster flick, harder ball.',
+  'story.act.done': 'Done', 'story.act.carry-on': 'Carry on', 'story.act.leave': 'Leave',
+  'story.act.radio-dial.title': 'The radio', 'story.act.radio-dial.goal': 'Find the station and hold it', 'story.act.radio-dial.how': 'Move through the dial until the signal comes through. Drag the dial along the bottom. Drag up above it to lift the aerial.',
+  'story.act.radio-dial.hint': '“Slowly. Where the snow thins, stop, and lift the aerial.”', 'story.act.radio-dial.hint.mum': '“I’ve got the cable. Now the dial, gently.”', 'story.act.radio-dial.tap': 'Tune', 'story.act.radio-dial.meter': 'Signal', 'story.act.radio-dial.scene': 'A kitchen radio with an aerial and a dial',
+  'story.act.first-touch.title': 'The yard', 'story.act.first-touch.goal.pass': 'Find his run', 'story.act.first-touch.goal.shoot': 'Between the jackets', 'story.act.first-touch.how': 'Pass to the marked spot, then get ready for the return. Flick up from the ball. Faster flick, harder ball.',
   'story.act.first-touch.hint.pass': '“Not where he is. Where he’s going.”', 'story.act.first-touch.hint.shoot': '“He looks one way first. Go the other.”', 'story.act.first-touch.tap': 'Kick it there', 'story.act.first-touch.meter': 'Goes', 'story.act.first-touch.scene': 'A concrete yard, two jackets for posts',
   'story.act.drawer-pull.title': 'The drawer', 'story.act.drawer-pull.goal': 'Pull on two', 'story.act.drawer-pull.how': 'Drag down toward you when the light pulses.',
   'story.act.drawer-pull.hint': '“On two. Not one, not three. Two.”', 'story.act.drawer-pull.tap': 'Pull', 'story.act.drawer-pull.meter': 'Giving', 'story.act.drawer-pull.scene': 'A stuck kitchen drawer',

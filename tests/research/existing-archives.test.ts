@@ -1,4 +1,4 @@
-import {describe,it,expect} from 'vitest'
+import {describe,it,expect,vi} from 'vitest'
 import {existsSync,readFileSync,readdirSync} from 'node:fs'
 import {join} from 'node:path'
 import {CORE_CLUB_IDS,loadClub} from '@/lib/clubs/resolver'
@@ -7,6 +7,8 @@ import {dateFitsSeason} from '@/lib/club-research/rules'
 import {packageAdapter} from '@/lib/master/adapters/package'
 import stPauliWave from '@/club-packs/st-pauli/wave-existing-archive-2026-10-09.json'
 import zrinjskiWave from '@/club-packs/zrinjski-mostar/wave-existing-archive-2026-10-09.json'
+// these tests load whole club packs: on the CI runner they passed 5 s (red on main too, run 48736138894)
+vi.setConfig({testTimeout:120_000})
 
 describe('Completion of existing archives',()=>{
  it('keeps the existing eight static clubs, the three opened on 28.10.2026 and the two wired by hand on 23.11.2026, and offers both existing packages in the control room',()=>{

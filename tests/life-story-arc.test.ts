@@ -156,7 +156,7 @@ function offersOf(s: StoryState): {m: Mission; ways: Approach[]; why: string}[] 
   // the order of a life (order.ts): a shared chapter of a younger age holds the next main one; a stage's electives close with it; one chapter at a time
   const can = (m: Mission) => m.kind === 'side' && !s.done.includes(m.id) && m.age <= s.age && holds(s, m.needs) && !expired(s, m)
   const held = heldBy(s, ahead[0] ?? null, id => can(BY_ID.get(id)!))
-  const main = waits === 0 && !held ? ahead.map(m => ({m, ways: openOf(s, m), why: 'main'})) : []
+  const main = waits === 0 && !held ? ahead.filter(m => holds(s, m.needs)).map(m => ({m, ways: openOf(s, m), why: 'main'})) : []
   const open = LIFE_MISSIONS.filter(can), core = open.some(m => isCore(m.id))
   const sides = open.filter(m => !(core && isLocal(m.id))).map(m => ({m, ways: openOf(s, m), why: 'side'}))
     // the screenplay's shared chapters first among the small jobs, then a club's track (director.nextMissions)
@@ -198,6 +198,8 @@ describe('the whole life: always a mission in front of you', () => {
       const a = liveWhole(seed), b = liveWhole(seed)
       expect(b.path, `${id} #${n} is not deterministic`).toEqual(a.path)
       expect(a.state.age).toBe(BY_ID.get('the-way-home')!.age)
+      // the way home is the epilogue of the last away day abroad with Dad (owner, 14.12.2026)
+      expect(a.state.flags['story:last-away-with-dad']).toBe(true)
       expect(a.stageEnds).toEqual(['child', 'teen', 'young', 'adult'])
       expect(a.state.flags['story:life-written']).toBe(true)
       expect(a.state.keeps).toEqual(expect.arrayContaining(['box', 'away-ticket', 'season-card', 'small-shirt', 'empty-shelf']))

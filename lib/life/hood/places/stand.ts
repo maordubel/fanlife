@@ -80,3 +80,9 @@ export function standHeight(p: StandPlan, x: number, z: number): number | null {
   if (z > p.terrace.z0 || z < p.terrace.z0 - p.terrace.rows * p.terrace.depth || x < p.terrace.x0 || x > p.terrace.x1) return null
   return rowY(p, Math.min(p.terrace.rows - 1, Math.floor((p.terrace.z0 - z) / p.terrace.depth)))
 }
+/** in the tunnel under the stand: the concourse (U15) */
+export const inTunnel = (p: StandPlan, x: number, z: number) => x >= p.tunnel.x0 && x <= p.tunnel.x1 && z >= p.tunnel.z0 && z <= p.tunnel.z1 && z < p.wallZ
+/** on the walkway at the top of the terrace: where the crowd is below him (U14) */
+export const onWalkway = (p: StandPlan, x: number, z: number) => x >= p.walkway.x0 && x <= p.walkway.x1 && z >= p.walkway.z0 && z <= p.walkway.z1
+/** where Enter stand walks him to: the middle of the walkway, a step off the barrier */
+export const walkwaySpot = (p: StandPlan) => ({x: 0, z: p.walkway.z0 + 2.4})

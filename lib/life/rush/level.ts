@@ -44,7 +44,7 @@ export type Car = {axis: 'x' | 'z'; lane: number; dir: 1 | -1; v: number; p0: nu
 /** somebody walking the same way, looping between two points */
 export type Walker = {x: number; z0: number; v: number; span: readonly [number, number]; look: Look}
 /** somebody standing: a fan at the gate, a face in the crowd */
-export type Stander = {/** not in the street any more (Dad after the empty seat): neither drawn nor solid */ gone?: boolean; x: number; z: number; face: number; look: Look; role: 'fan' | 'rival'; /** somebody the level draws and names himself (the hood's people): solid in the sim, never one of the crowd's instances */ hidden?: boolean}
+export type Stander = {/** not in the street any more (Dad after the empty seat): neither drawn nor solid */ gone?: boolean; x: number; z: number; face: number; look: Look; role: 'fan' | 'rival'; /** somebody the level draws and names himself (the hood's people): solid in the sim, never one of the crowd's instances */ hidden?: boolean; /** busy with his hands at this point (a table top): bent to it, never turning to the hero (the shop clerk folding stock, GOLD §21) */ work?: {x: number; z: number; y: number; /** what the hands do there (castBook CastMotion); none: folding */ kind?: 'fold' | 'count' | 'tune' | 'write' | 'read' | 'drum' | 'peel' | 'phone' | 'camera'}; /** one of the cast book's people: there only in his years (castBook.ts) */ cast?: {id: string; from: number; to: number}}
 /** a steward (or a rival group's lookout) walking a round and looking where he walks */
 export type Patrol = {
   pts: readonly (readonly [number, number])[]; v: number; range: number; fov: number; role: 'steward' | 'lookout' | 'mum' | 'cat' | 'dad'

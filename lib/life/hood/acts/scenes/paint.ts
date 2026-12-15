@@ -28,6 +28,23 @@ export function texture(g: G, path: string, x: number, y: number, w: number, h: 
   g.restore()
   return true
 }
+/** Use a single local sheet, with two pixels of bleed inside each frame. */
+export function surface(g: G, slot: number, W: number, H: number): boolean {
+  const path = '/life/art/matchday.webp'
+  if (typeof Image === 'undefined') return false
+  let src = plates.get(path)
+  if (!src) {
+    src = new Image()
+    src.decoding = 'async'
+    src.src = path
+    plates.set(path, src)
+  }
+  if (!src.complete || !src.naturalWidth) return false
+  const w = src.naturalWidth / 2, h = src.naturalHeight / 2
+  g.drawImage(src, (slot % 2) * w + 2, (slot >> 1) * h + 2, w - 4, h - 4, 0, 0, W, H)
+  return true
+}
+
 export const TAU = Math.PI * 2
 /** a colour with an alpha (hex in, rgba out) */
 export function alpha(hex: string, a: number): string {
@@ -84,6 +101,7 @@ export function wood(g: G, x: number, y: number, w: number, h: number, o: {base?
 }
 /** a table top seen from above, the lamp's pool on it, darker at the edges */
 export function tabletop(g: G, W: number, H: number, o: {base?: string; lit?: string; lamp?: {x: number; y: number}; seed?: number; cloth?: boolean} = {}): void {
+  if (surface(g, o.cloth ? 3 : 2, W, H)) return
   if (o.cloth) {
     g.fillStyle = o.base ?? LOOK.cloth; g.fillRect(0, 0, W, H)
     g.strokeStyle = alpha(LOOK.white, 0.035); g.lineWidth = 1

@@ -8,12 +8,68 @@ import type {ActState, Radio} from '../acts'
 import {RADIO} from '../acts'
 import type {Fx, Ink} from '../registry'
 import {LOOK} from './look'
-import {texture, alpha, disc, grain, lin, mix, noShadow, rad, room, rr, shade, snow, TAU, vignette, wood, type G} from './paint'
+import {surface, texture, alpha, disc, grain, lin, mix, noShadow, rad, room, rr, shade, snow, TAU, vignette, wood, type G} from './paint'
 
 export const radioScene = {
   aspect: 0.8,
   draw(g: G, W: number, H: number, st: ActState, ink: Ink, now: number, fx: Fx) {
     const s = st as Radio, u = W / 640, frame = Math.floor(now * 24)
+    if (surface(g, 0, W, H)) {
+      const lift = s.mumHolds ? 1 : s.aerial
+      const x = W * 0.79, top = 0.319 * H, tx = W * (0.79 - 0.23 * lift), ty = top - H * (0.04 + 0.24 * lift)
+      g.lineCap = 'round'
+      for (let j = 0; j < 4; j++) {
+        const a = j / 4, b = a + 0.25
+        for (const [width, col] of [[10, LOOK.shadow], [8, LOOK.chrome], [4, LOOK.chromeHi]] as const) {
+          g.lineWidth = (width - j * 1.15) * u
+          g.strokeStyle = col
+          const d = width === 4 ? -1.6 * u : 0
+          g.beginPath(); g.moveTo(x + (tx - x) * a + d, top + (ty - top) * a); g.lineTo(x + (tx - x) * b + d, top + (ty - top) * b); g.stroke()
+        }
+      }
+      disc(g, tx, ty, 8 * u, rad(g, tx - 3 * u, ty - 3 * u, 1, 10 * u, [[0, LOOK.white], [0.4, LOOK.chrome], [1, LOOK.shadow]]))
+      if (lift < 0.57 && !s.mumHolds) {
+        const y = ty - (fx.reduced ? 26 : 25 + Math.sin(now * 5) * 6) * u
+        g.lineWidth = 3 * u; g.strokeStyle = LOOK.paper
+        g.beginPath(); g.moveTo(tx - 9 * u, y + 6 * u); g.lineTo(tx, y - 3 * u); g.lineTo(tx + 9 * u, y + 6 * u); g.stroke()
+      }
+      const nx = Math.min(0.9, Math.max(0.1, s.dial)) * W, fy = H * 0.648
+      const near = Math.max(0, 1 - Math.abs(s.dial - s.station) * 5)
+      const glow = 0.18 + 0.40 * near + s.signal * 0.38
+      g.fillStyle = alpha(LOOK.shadow, 0.9); rr(g, W * 0.098, H * 0.609, W * 0.804, H * 0.078, 6 * u); g.fill()
+      g.fillStyle = rad(g, nx, fy, 4, W * 0.35, [[0, alpha(LOOK.glow, glow)], [1, alpha(LOOK.glowDeep, 0)]])
+      g.fillRect(W * 0.1, H * 0.61, W * 0.8, H * 0.075)
+      g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = 'bold ' + Math.round(15 * u) + 'px monospace'
+      for (let i = 0; i <= 80; i++) {
+        const dx = W * (0.11 + 0.78 * i / 80)
+        g.fillStyle = alpha(LOOK.glowSoft, i % 4 ? 0.65 : 1)
+        g.fillRect(dx, fy - 22 * u, u * (i % 4 ? 1 : 2), (i % 4 ? 6 : 13) * u)
+        if (i % 10 === 0 && i > 0 && i < 80) g.fillText(String(88 + i / 4), dx, fy + 5 * u)
+      }
+      g.fillStyle = LOOK.white; g.shadowColor = LOOK.glow; g.shadowBlur = 9 * u
+      g.fillRect(nx - u * 1.5, fy - u * 28, 3 * u, 54 * u)
+      g.shadowBlur = 0
+      for (let j = 0; j < 32; j++) {
+        g.fillStyle = j / 32 < s.signal ? LOOK.glowSoft : alpha(LOOK.brassHi, 0.26)
+        g.fillRect((0.26 + 0.015 * j) * W, fy + 17 * u, 6 * u, 4 * u)
+      }
+      const angle = 2.6 + s.dial * 5.2
+      disc(g, 0.207 * W + Math.cos(angle) * 18 * u, 0.745 * H + Math.sin(angle) * 18 * u, 3 * u, LOOK.paper)
+      if (!fx.reduced) for (let i = 0; i < 23; i++) {
+        const a = i * 19.7
+        disc(g, W * (0.22 + 0.21 * Math.sin(a + now * 0.09)), ((a + now * 0.008) % 0.316) * H, (1.1 + 0.7 * Math.sin(a)) * u, alpha(LOOK.paper, 0.23))
+      }
+      if (!s.done && (s.held > 0 || s.signal > 0.12)) {
+        const k = Math.min(1, s.held / RADIO.holdS)
+        g.fillStyle = alpha(LOOK.shadow, 0.83); rr(g, W * 0.26, H * 0.89, W * 0.48, H * 0.06, 3 * u); g.fill()
+        g.fillStyle = LOOK.paper; g.font = 'bold ' + Math.round(19 * u) + 'px monospace'
+        g.fillText(s.signal >= RADIO.clearAt ? (k >= 1 ? 'ON AIR' : 'HOLD STEADY') : lift < 0.6 ? 'LIFT AERIAL' : 'FINE TUNE', W / 2, H * 0.919)
+        g.fillStyle = ink.accent; g.fillRect(W * 0.26, H * 0.946, W * 0.48 * k, 4 * u)
+      }
+      vignette(g, W, H, 0.26)
+      return
+    }
+
     // the kitchen: tiles behind, the window's morning on the left, the counter
     room(g, W, H, {base: LOOK.room, lit: LOOK.roomLit, lamp: {x: 0.25, y: 0.25}})
     texture(g, '/life/art/kitchen.webp', 0, 0, W, H * 0.66, 0.85)

@@ -7,6 +7,8 @@ import {clubGoals,goalDeal,goalPool,judgeGoal,cleanTouches} from '@/lib/clubs/go
 import {meetingsBetween,tallyOf} from '@/lib/fixtures/meetings'
 import {playableLineups} from '@/lib/game/lineup'
 import {eligibleGoalRecords} from '@/lib/game/goal'
+// these tests load whole club packs: on the CI runner they passed 5 s (red on main too, run 48736138894)
+vi.setConfig({testTimeout:120_000})
 
 /** Hapoel Tel Aviv is the model club: every gate The Worker plays must open in the hub from the same masters. */
 describe('Hapoel Tel Aviv — Worker parity in the hub',()=>{

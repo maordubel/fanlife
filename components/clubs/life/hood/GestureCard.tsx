@@ -24,7 +24,7 @@ const GLYPH: Record<GestureView['picks'][number]['icon'], string> = {
 
 export function GestureCard({w, view, plate, onPick}: {w: (k: string, v?: Record<string, string>) => string; view: GestureView; plate?: string | null; onPick: (id: string) => void}) {
   return (
-    <LgCard kind="dialog" tone="warm" label={w(view.titleKey)} kicker={w(view.kickerKey)} title={w(view.titleKey)} plate={plate} life="hood-gesture"
+    <LgCard kind="dialog" tone="warm" label={w(view.titleKey)} kicker={w(view.kickerKey, view.sayArgs)} title={w(view.titleKey)} plate={plate} life="hood-gesture"
       actions={view.picks.map((p, i) => (
         <button key={p.id} type="button" className={c.pick + ' min-h-tap'} style={{'--i': i} as React.CSSProperties} data-life={`hood-gesture-${p.id}`} onClick={() => onPick(p.id)}>
           <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d={GLYPH[p.icon]} /></svg>

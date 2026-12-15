@@ -124,6 +124,22 @@ export const packetScene = {
         g.fill(); g.fillRect(-u, -24 * u, u, 14 * u); g.restore()
       }
       g.restore()
+      g.save()
+      rr(g, x0, top, x1 - x0, bot - top, 10 * u); g.clip()
+      g.globalCompositeOperation = 'multiply'
+      texture(g, '/life/art/bloom80Goal.webp', x0, H * 0.33, x1 - x0, H * 0.11, 0.64)
+      g.globalCompositeOperation = 'source-over'
+      g.textAlign = 'center'; g.textBaseline = 'middle'
+      g.font = Math.round(41 * u) + 'px Anton, sans-serif'
+      g.fillStyle = LOOK.inkDark; g.fillText('FAN LIFE', W / 2, H * 0.387, W * 0.4)
+      g.fillStyle = LOOK.white; g.fillText('FAN LIFE', W / 2 - 2 * u, H * 0.387 - 3 * u, W * 0.4)
+      g.font = Math.round(18 * u) + 'px Anton, sans-serif'; g.fillStyle = LOOK.paper
+      g.fillText('FOOTBALL', W * 0.304, H * 0.501); g.fillText('STICKERS', W * 0.696, H * 0.501)
+      const shine = fx.reduced ? x0 : x0 + (s.seam || ((now * 0.32) % 1)) * (x1 - x0)
+      g.fillStyle = lin(g, shine - 60 * u, top, shine + 60 * u, top + 44 * u, [[0, alpha(LOOK.paper, 0)], [0.48, alpha(LOOK.paper, 0.36)], [1, alpha(LOOK.paper, 0)]])
+      g.fillRect(x0, top, x1 - x0, bot - top)
+      g.restore()
+
       // the seam: dots to tear along, the part already open as a ragged dark mouth
       g.strokeStyle = alpha(LOOK.inkDark, 0.7); g.setLineDash([8 * u, 7 * u]); g.lineWidth = 3 * u; g.beginPath(); g.moveTo(x0, seamY); g.lineTo(x1, seamY); g.stroke(); g.setLineDash([])
       const at = x0 + (x1 - x0) * s.seam

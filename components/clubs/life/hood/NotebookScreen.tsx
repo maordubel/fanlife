@@ -8,13 +8,14 @@ import type React from 'react'
 import css from './hood.module.css'
 import {Icon} from './Icons'
 import type {Notebook} from '@/lib/life/hood/notebook'
+import type {PromiseRow} from '@/lib/life/hood/people'
 import {DREAMS, type DreamId, type DreamView} from '@/lib/life/hood/dream'
 import {useHoldLane} from './card/bus'
 import sc from './screens.module.css'
 
 type W = (k: string, v?: Record<string, string>) => string
 
-export function NotebookScreen({w, book, who, place, looking, waypoint, onLook, onWay, onClose, dream, onDream, face, children}: {/** a page under the lists (the entry round: the life so far) */ children?: React.ReactNode; w: W; /** a painted face for a person he heard about (THE WORKER's faces, castFace), where there is one */ face?: (who: string) => string | null; book: Notebook; /** his dream (dream.ts): `can` from thirteen, `view` once he has written one */ dream?: {can: boolean; view: DreamView | null}; onDream?: (id: DreamId | null) => void; who: (id: string) => string; place: (id: string) => string; /** the person he chose to look for */ looking: string | null; waypoint: string | null; onLook: (who: string | null) => void; onWay: (place: string | null) => void; onClose: () => void}) {
+export function NotebookScreen({w, book, promises = [], who, place, looking, waypoint, onLook, onWay, onClose, dream, onDream, face, children}: {/** a page under the lists (the entry round: the life so far) */ children?: React.ReactNode; /** U04 · the promises he has made, open first (people.ts) */ promises?: readonly PromiseRow[]; w: W; /** a painted face for a person he heard about (THE WORKER's faces, castFace), where there is one */ face?: (who: string) => string | null; book: Notebook; /** his dream (dream.ts): `can` from thirteen, `view` once he has written one */ dream?: {can: boolean; view: DreamView | null}; onDream?: (id: DreamId | null) => void; who: (id: string) => string; place: (id: string) => string; /** the person he chose to look for */ looking: string | null; waypoint: string | null; onLook: (who: string | null) => void; onWay: (place: string | null) => void; onClose: () => void}) {
   useHoldLane()
   return (
     <section className={css.lgScreen + ' ' + css.lgNotebook} data-solid="true" aria-label={w('hood.note.title')} data-life="hood-notebook">
@@ -39,6 +40,11 @@ export function NotebookScreen({w, book, who, place, looking, waypoint, onLook, 
         <section className={css.lgNoteList + ' ' + sc.nbList}>
           <p className={sc.hand}>{w('hood.note.promised')}</p>
           {book.promised ? <div className={css.lgNoteRow + ' ' + sc.stuck} data-on="true"><span><b>{book.promised.title}</b><small>{book.promised.step}</small></span></div> : <p className={css.lgNoteNone}>{w('hood.note.promised.none')}</p>}
+        </section>
+        <section className={css.lgNoteList + ' ' + sc.nbList} data-life="hood-note-promises">
+          <p className={sc.hand}>{w('hood.note.promises')}</p>
+          {promises.length === 0 ? <p className={css.lgNoteNone}>{w('hood.note.promises.none')}</p>
+            : promises.map(p => <div key={p.id} className={css.lgNoteRow} data-on={p.state === 'made'}><span><b>{w(p.key)}</b><small>{w(`hood.pw.promise.${p.state}`)}</small></span></div>)}
         </section>
         <section className={css.lgNoteList + ' ' + sc.nbList}>
           <p className={sc.hand}>{w('hood.note.heard')}</p>
