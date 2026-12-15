@@ -130,6 +130,8 @@ export type Stage = {
   stats(): StageStats
   /** the QA stand only: what is in the street, heaviest first (triangles after instancing) */
   profile(byCalls?: boolean): {name: string; tris: number; n: number; skinned: boolean}[]
+  /** the QA stand only: what the lens sees at a point of the screen (−1..1), nearest first: each hit's own name and its parents' */
+  pick(nx: number, ny: number): {path: string; d: number; role: string | null; tris: number}[]
   /** the QA stand only: hold the lens on one person's face or body (`who`: hero, a named id, or `street` = the nearest
    *  street person), `yaw` degrees round from his front, `dist` metres, `at` 'face' | 'body'; null gives the lens back.
    *  Returns what it is looking at (cast id, rank, skinned) or null. */
@@ -2051,6 +2053,14 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
     return {textures: uniq.length, programs: info.programs?.length ?? 0, ms: Math.round(performance.now() - t0)}
   }
   const stats = (): StageStats => ({lateWarm, programs: (renderer.info as THREE.WebGLInfo & {programs?: unknown[] | null}).programs?.length ?? 0, calls: lastCalls, triangles: lastTris, ms: Math.round(govMs * 10) / 10, fps: Math.round(1000 / Math.max(1, govMs)), scale: SCALES[gov]!, mirror: mirrorN, textures: renderer.info.memory.textures, geometries: renderer.info.memory.geometries, dry: !!day?.dry, wet: day ? Math.round(day.light.wet * 100) / 100 : undefined, lens: {x: +cam.position.x.toFixed(2), y: +cam.position.y.toFixed(2), z: +cam.position.z.toFixed(2), near: +cam.near.toFixed(2), fov: +cam.fov.toFixed(1), arm: 1}})
+  const pick = (nx: number, ny: number) => {
+    const rc = new THREE.Raycaster(); rc.setFromCamera(new THREE.Vector2(nx, ny), cam)
+    return rc.intersectObjects(scene.children, true).filter(h => h.object.visible).slice(0, 6).map(h => {
+      const names: string[] = []; for (let p: THREE.Object3D | null = h.object; p && p !== scene; p = p.parent) names.push(p.name || p.type)
+      const g = (h.object as THREE.Mesh).geometry
+      return {path: names.join(' < '), d: +h.distance.toFixed(2), role: (h.object.userData.role as string) ?? null, tris: g?.index ? g.index.count / 3 : (g?.attributes?.position?.count ?? 0) / 3}
+    })
+  }
   const profile = (byCalls = false) => {
     const rows = new Map<string, {name: string; tris: number; n: number; skinned: boolean}>()
     // only what this camera draws: on its layer and inside its frustum (what costs a call in the main pass)
@@ -2069,7 +2079,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   }
   const programs = () => ((renderer.info as THREE.WebGLInfo & {programs?: {name: string; cacheKey: string}[] | null}).programs ?? []).map(p => `${p.name}|${p.cacheKey.length}`)
   const textures = () => { const out = new Set<string>(); scene.traverse(o => { const mat = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined; if (mat) for (const m of Array.isArray(mat) ? mat : [mat]) { const t: THREE.Texture[] = []; texOf(m, t); for (const x of t) { const im = x.image as {width?: number; height?: number; src?: string} | null; out.add(`${x.uuid.slice(0, 6)} ${o.name || (o.parent?.name ?? '')} ${m.type} ${im?.src ? im.src.split('/').slice(-2).join('/') : `${im?.width ?? 0}x${im?.height ?? 0}`}`) } } }); return [...out] }
-  return {photo: () => { try { composer.render(); return o.canvas.toDataURL('image/jpeg', 0.86) } catch { return null } }, setShopHeld: (shop, url) => { for (const k of ['club', 'fanlife'] as const) shopDress[k]?.held(k === shop ? url : null) }, setShops: o => { for (const k of ['club', 'fanlife'] as const) { const u = o[k]; if (u) shopDress[k]?.setShirts(u) } }, warm: warmUp, programs, textures, render, resize, viewYaw, project, captionAt, setAge, setRoom: d => roomDressing?.set(d), setGone, setClock, cityFocus: id => { horizonFocus = id; horizon?.focus(id) }, cityHorizon: () => horizon?.probe() ?? null, setBoards: (urls, crest) => bills?.show(urls, crest), setStickers: (list, wing) => { faces = list; faceWing = wing ?? null; faceT = 1 }, shirt: () => shirtDrawn, stickerFaces: () => stickerIx.map(i => (pickups[i]!.item.userData.face as string | null | undefined) ?? null), bills: () => bills?.probe() ?? null, street: () => hoodDress ? {shutter: hoodDress.shut, bodies: lifeDress?.bodies() ?? {}} : null, stats, profile, portrait: p => { portraitQA = p; const f = p ? portraitFig(p.who) : null, h = humanOf(f); f?.updateWorldMatrix(true, true); if (!h) return null
+  return {pick, photo: () => { try { composer.render(); return o.canvas.toDataURL('image/jpeg', 0.86) } catch { return null } }, setShopHeld: (shop, url) => { for (const k of ['club', 'fanlife'] as const) shopDress[k]?.held(k === shop ? url : null) }, setShops: o => { for (const k of ['club', 'fanlife'] as const) { const u = o[k]; if (u) shopDress[k]?.setShirts(u) } }, warm: warmUp, programs, textures, render, resize, viewYaw, project, captionAt, setAge, setRoom: d => roomDressing?.set(d), setGone, setClock, cityFocus: id => { horizonFocus = id; horizon?.focus(id) }, cityHorizon: () => horizon?.probe() ?? null, setBoards: (urls, crest) => bills?.show(urls, crest), setStickers: (list, wing) => { faces = list; faceWing = wing ?? null; faceT = 1 }, shirt: () => shirtDrawn, stickerFaces: () => stickerIx.map(i => (pickups[i]!.item.userData.face as string | null | undefined) ?? null), bills: () => bills?.probe() ?? null, street: () => hoodDress ? {shutter: hoodDress.shut, bodies: lifeDress?.bodies() ?? {}} : null, stats, profile, portrait: p => { portraitQA = p; const f = p ? portraitFig(p.who) : null, h = humanOf(f); f?.updateWorldMatrix(true, true); if (!h) return null
     // the face in numbers, from the posed, skinned geometry in the world (metres): skull top (Head mesh), eye line and one
     // eyeball (Eyes mesh), hair top, feet; head height = 2 × (skull top − eye line) (the eyes sit half way down a head)
     const wbox = (name: string) => { const o = h.model?.getObjectByName(name); if (!o) return null; const bx = new THREE.Box3(); o.updateWorldMatrix(true, true); o.traverse(n => { const sm = n as THREE.SkinnedMesh; if (!sm.isMesh) return; if (sm.isSkinnedMesh) { sm.computeBoundingBox(); bx.union(sm.boundingBox!.clone().applyMatrix4(sm.matrixWorld)) } else { sm.geometry.computeBoundingBox(); bx.union(sm.geometry.boundingBox!.clone().applyMatrix4(sm.matrixWorld)) } }); return bx.isEmpty() ? null : bx }
