@@ -237,15 +237,23 @@ export type StoryCardView = {
   /** the paper the archive's line is printed on */
   paper?: string | null
   go: string
+  /** U17 · Remember: keep this aftermath among his memories (the cupboard); `done` once kept */
+  remember?: {label: string; done: boolean}
 }
 
 /** a chapter's title card, the aftermath, the end of a stage: the card system's chapter (card/Card.tsx) — the painted
  *  plate (or the street's film) behind under the floodlight, the title huge, the way on in the thumbs' reach */
-export function StoryCard({view, onGo, reduced = false}: {view: StoryCardView; onGo: () => void; reduced?: boolean}) {
+export function StoryCard({view, onGo, onRemember, reduced = false}: {view: StoryCardView; onGo: () => void; onRemember?: () => void; reduced?: boolean}) {
+  // U17 on a keyboard: E keeps the memory
+  useEffect(() => {
+    if (!view.remember || view.remember.done || !onRemember) return
+    const key = (e: KeyboardEvent) => { if (!e.repeat && e.key.toLowerCase() === 'e') { e.preventDefault(); e.stopImmediatePropagation(); onRemember() } }
+    window.addEventListener('keydown', key, true); return () => window.removeEventListener('keydown', key, true)
+  }, [view.remember, onRemember])
   return (
     <LgCard kind="chapter" label={view.title} kicker={view.kicker} title={view.title} plate={view.plate} film={view.film && !reduced ? view.film : null} life="hood-story"
       tone={view.kind === 'aftermath' ? 'warm' : 'note'} key={view.title}
-      actions={<CardBtn primary onClick={onGo}>{view.go}</CardBtn>}>
+      actions={<>{view.remember && onRemember && <CardBtn quiet onClick={onRemember} disabled={view.remember.done} life="hood-story-remember">{view.remember.label}</CardBtn>}<CardBtn primary onClick={onGo}>{view.go}</CardBtn></>}>
       {view.lines.map((l, i) => <p key={i}>{l}</p>)}
       {view.art && <img className={css.lgStoryArt} src={view.art} alt="" decoding="async" />}
       {view.chips.length > 0 && <ul className={css.lgStoryChips}>{view.chips.map((c, i) => <li key={i} data-tone={c.tone}><small>{c.label}</small><b>{c.value}</b></li>)}</ul>}

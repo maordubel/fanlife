@@ -85,3 +85,13 @@
 }
 @media (hover: none) { .btn kbd { display: none; } }
 @media (prefers-reduced-motion: reduce) { .drum, .terrace[data-flash='miss'] .crowd { animation: none; } .heads { transition: none; } }
+
+/* U16 the local pitch: the stick's own word on the left, Pass and Shoot under the right thumb */
+.pitch { position: absolute; inset-inline: auto 8px; inset-block-end: calc(132px + var(--lg-safe-b, 0px)); z-index: 40; display: grid; gap: 6px; inline-size: min(17rem, 62vw); padding: 8px; pointer-events: auto;
+  border: 1px solid var(--lg-line); border-radius: 16px; background: color-mix(in srgb, var(--lg-navy) 86%, transparent); color: var(--lg-cream); }
+.pitch .acts[data-two='true'] { grid-template-columns: 1fr 1.3fr; }
+.move { margin: 0; display: flex; align-items: center; gap: 8px; font-family: var(--lg-head); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; }
+.move small { font-family: var(--lg-body); letter-spacing: 0; text-transform: none; color: var(--lg-cream-dim); }
+.stick { inline-size: 18px; block-size: 18px; border-radius: 50%; border: 2px solid var(--lg-cream-dim); box-shadow: inset 0 0 0 4px var(--lg-navy-3); }
+@media (min-width: 900px) { .pitch { inset-block-end: 24px; inset-inline-end: 24px; inline-size: 19rem; } .pitch .btn kbd { display: inline-block; } }
+@media (max-height: 480px) and (orientation: landscape) { .pitch { inset-block-end: calc(96px + var(--lg-safe-b, 0px)); } }

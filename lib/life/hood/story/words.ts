@@ -41,7 +41,7 @@ const EN = {
   'story.stage-end.child': 'That was a childhood.', 'story.stage-end.teen': 'That was growing up.', 'story.stage-end.young': 'That was your own time.', 'story.stage-end.adult': 'That was a life.',
   'story.stage-end.line': 'The street is still yours. The next chapter starts when you are ready.', 'story.stage-end.last': 'The Box belongs to somebody else now. The street is still yours.',
   'story.delta.money': 'Money', 'story.delta.wage': 'This week’s wage', 'story.delta.rep': 'The street', 'story.delta.kept': 'Into the Box', 'story.delta.none': 'Nothing changed but the day.',
-  'story.card.continue': 'Continue', 'story.card.go': 'Back to the street',
+  'story.card.continue': 'Continue', 'story.card.remember': 'Remember', 'story.card.remembered': 'Kept in your memories', 'story.card.go': 'Back to the street',
   'story.archive.kicker': 'From the archive', 'story.archive.paper': 'In the paper the next morning', 'story.archive.radio': 'On the radio that night', 'story.archive.source': 'Source: {publisher}', 'story.archive.tonight': 'Tonight, as the archive has it',
   'story.banner.accepted': 'Mission accepted', 'story.banner.week': 'A new week',
   'story.map.next': 'The next mission starts here', 'story.map.side': 'A small job here',

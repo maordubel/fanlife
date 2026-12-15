@@ -12,6 +12,7 @@
 import {useEffect, useRef, useState} from 'react'
 import {actBark, HINT_AFTER_S, KICK, COINS, ECHO, RADIO, actDone, actInput, actLeft, actMeter, actResult, actStep, actTap, actTier, actWords, boardNow, drawerWindow, gapOf, lastLeft, newAct, onSill, beatOff, stickerX, DRAWER, type ActCue, type ActResult, type ActState, type Pt} from '@/lib/life/hood/acts/acts'
 import {DEMO, hudOf, statOf, storyLineOf} from '@/lib/life/hood/acts/shell'
+import {actControl, controlValue, controlsOf} from '@/lib/life/hood/acts/controls'
 import {demoCursor, demoInputs, demoOf, type Stroke} from '@/lib/life/hood/acts/demos'
 import {SCENE_PX, sceneOf} from '@/lib/life/hood/acts/scenes'
 import {ghostHand} from '@/lib/life/hood/acts/scenes/hand'
@@ -102,6 +103,15 @@ export function ActCard({w, act, seed, mode, v, level = 0, reduced = false, onDo
   const live = () => flow.phase === 'play' && !actDone(st.current)
   /** one more go: the same act on the next seed of this life (never the same table twice), the juice fresh, straight into the count */
   const again = () => { st.current = newAct(act, {seed: seed + goes + 1, mode, v, level}); juice.current = newJuice(); idle.current = 0; endAt.current = null; setHint(false); setOutcome(null); setGoes(goes + 1); flow.retry() }
+  // the act's own controls on a keyboard (arrows turn the dial, Space holds the aerial or the power)
+  useEffect(() => {
+    const ctl = controlsOf(act); if (!ctl.length) return
+    const find = (k: string) => ctl.find(c => c.keys.includes(k) || c.keys.includes(k.toLowerCase()))
+    const down = (e: KeyboardEvent) => { const c = find(e.key); if (!c || flow.phase !== 'play' || actDone(st.current)) return; e.preventDefault(); if (c.hold && e.repeat) return; feel(actControl(st.current, c.id, true), 'touch', null) }
+    const up = (e: KeyboardEvent) => { const c = find(e.key); if (!c?.hold) return; e.preventDefault(); feel(actControl(st.current, c.id, false), 'touch', null) }
+    window.addEventListener('keydown', down); window.addEventListener('keyup', up)
+    return () => { window.removeEventListener('keydown', down); window.removeEventListener('keyup', up) }
+  }) // eslint-disable-line react-hooks/exhaustive-deps
   const s = st.current, words = actWords(s), tier = outcome?.tier ?? null, barkKey = flow.phase === 'play' ? actBark(s) : null
   const canAgain = tier !== null && tier !== 'clean' && goes < ACT_AGAIN
   const playfield = (
@@ -114,6 +124,8 @@ export function ActCard({w, act, seed, mode, v, level = 0, reduced = false, onDo
     <div ref={box} className={css.lgAct} data-tier={tier ?? undefined}>
       <ActShell w={w} act={act} flow={flow} hud={hudOf(s)} streak={juice.current.streak} outcome={outcome} canRetry={canAgain} reduced={reduced}
         aspect={px.w / px.h} playfield={playfield} tapLabel={w(`story.act.${act}.tap`)} hint={barkKey ? w(barkKey) : hint ? w(words.hint) : null}
+        controls={controlsOf(act).map(c => ({id: c.id, label: w(c.label), hold: c.hold, value: controlValue(st.current, c.id)}))}
+        onControl={(id, on) => { if (!live()) return; feel(actControl(st.current, id, on), 'touch', null) }}
         onTap={() => { if (!live()) return; juiceTouch(juice.current, {x: 0.5, y: 0.5}); feel(actTap(st.current), 'touch', null) }}
         onRetry={again} onContinue={() => onDone(actResult(st.current))} onLeave={() => onDone(actResult(st.current))} />
     </div>

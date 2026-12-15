@@ -47,6 +47,7 @@ export function ShopModal({w, store, mode, held, wearing, basket, onMode, onAdd,
         actions={<>
           <CardBtn quiet onClick={() => setTurned(t => !t)} life="hood-shop-rotate">{w('hood.shop.rotate')}</CardBtn>
           <CardBtn quiet onClick={() => { onHeld(i.key); onMode({m: 'fitting'}) }} life="hood-shop-try">{w('hood.shop.try')}</CardBtn>
+          {store.id === 'club' && <CardBtn quiet onClick={onArchive} life="hood-shop-explore">{w('hood.shop.explore')}</CardBtn>}
           {canPrint(i, store.id) && i.type === 'shirt' && onPrint && <CardBtn quiet onClick={() => { const cur = printOf?.(i.kit.year) ?? BLANK; setDraft(cur.name || cur.number ? cur : {name: cleanName(myName).trim(), number: null}); setShown(cur); onMode({m: 'print', key: i.key}) }} life="hood-shop-print">{w('hood.print.open')}</CardBtn>}
           {!i.owned && <CardBtn primary disabled={inBasket} onClick={() => onAdd(i.key)} life="hood-shop-add">{w(inBasket ? 'hood.shop.in-bag' : 'hood.shop.add', {n: String(i.price)})}</CardBtn>}
           <CardBtn quiet onClick={onClose} life="hood-shop-back">{w('hood.shop.back')}</CardBtn>

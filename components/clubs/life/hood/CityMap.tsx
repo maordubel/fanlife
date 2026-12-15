@@ -1,0 +1,81 @@
+'use client'
+/**
+ * LIFE · the hood — U32 THE CITY MAP (GOLD 20_SCREENS: "sourced landmarks, fictional district boundary"; District /
+ * Travel / Close). The real city round the ground, drawn from its profile (`lib/life/hood/city`): the ground of the
+ * year, the landmarks standing that year (a ruin as a ruin, a tower rising as a scaffold), the water, and the family's
+ * district as a dashed ring, because the street itself is the story's. Every node is a button; its card says what it is
+ * that year. Phone: the map on top, the card and the actions under the thumb. Desktop: the map and a side panel.
+ */
+import {useMemo, useState} from 'react'
+import {cityOf, groundAt, landmarkState, type CityProfile, type LatLon} from '@/lib/life/hood/city'
+import css from './citymap.module.css'
+
+type W = (k: string, v?: Record<string, string>) => string
+type Node = {id: string; kind: 'home' | 'ground' | 'landmark' | 'feature'; at: LatLon; name: string; line: string}
+
+/** metres east and north of `o`, near enough for a city */
+const km = (o: LatLon, p: LatLon) => ({x: (p[1] - o[1]) * 111.32 * Math.cos((o[0] * Math.PI) / 180), y: (p[0] - o[0]) * 110.57})
+
+export function cityNodes(p: CityProfile, year: number, w: W): Node[] {
+  const g = groundAt(p, year)
+  const out: Node[] = [
+    {id: 'home', kind: 'home', at: p.home.at, name: w(`city.place.${p.home.id}`), line: w('hood.city.home')},
+    {id: 'ground', kind: 'ground', at: g.at, name: w(`city.ground.${g.id}`), line: w('hood.city.ground', {district: w(`city.place.${p.district}`)})},
+  ]
+  for (const l of p.landmarks) { const st = landmarkState(l, year); if (st === 'gone') continue; out.push({id: l.id, kind: 'landmark', at: l.at, name: w(`city.lm.${l.id}`), line: w(`city.lm.${l.id}.${st}`)}) }
+  for (const f of p.features) out.push({id: f.id, kind: 'feature', at: f.at, name: w(`city.feat.${f.id}`), line: w(`hood.city.feature.${f.kind}`)})
+  return out
+}
+
+export function CityMap({w, club, year, canTravel, onDistrict, onTravel, onClose}: {w: W; club: string; year: number; /** the away list is up (trip.ts): Travel opens U37 */ canTravel: boolean; onDistrict: () => void; onTravel: () => void; onClose: () => void}) {
+  const p = cityOf(club)
+  const nodes = useMemo(() => (p ? cityNodes(p, year, w) : []), [p, year, w])
+  const [sel, setSel] = useState<string>('ground')
+  if (!p) return null
+  const o = p.home.at, pts = nodes.map(n => ({n, ...km(o, n.at)}))
+  const span = Math.max(1.2, ...pts.map(q => Math.max(Math.abs(q.x), Math.abs(q.y)))) * 1.18
+  const V = 100, X = (x: number) => V / 2 + (x / span) * (V / 2), Y = (y: number) => V / 2 - (y / span) * (V / 2)
+  const ring = (0.7 / span) * (V / 2), cur = nodes.find(n => n.id === sel) ?? nodes[0]!
+  return (
+    <section className={css.city} aria-label={w('hood.city.title')} data-life="hood-city-map">
+      <header className={css.head}><h1>{w(`city.town.${p.city}`)}</h1><small>{w('hood.city.kicker', {year: String(year)})}</small></header>
+      <div className={css.body}>
+        <svg className={css.svg} viewBox={`0 0 ${V} ${V}`} role="group" aria-label={w('hood.city.title')}>
+          <rect x="0" y="0" width={V} height={V} className={css.ground} />
+          {p.water.map(wa => wa.kind === 'sea'
+            ? <path key={wa.id} className={css.sea} d={seaPath(wa.toward, km(o, groundAt(p, year).at), wa.shore, X, Y, V)} />
+            : null)}
+          <circle cx={X(0)} cy={Y(0)} r={ring} className={css.district} />
+          <text x={X(0)} y={Y(0) - ring - 1.5} className={css.districtLabel}>{w('hood.city.district')}</text>
+          {pts.map(({n, x, y}) => (
+            <g key={n.id} className={css.node} data-kind={n.kind} data-on={n.id === sel} role="button" tabIndex={0} aria-label={n.name} aria-pressed={n.id === sel}
+              onClick={() => setSel(n.id)} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSel(n.id) } }}>
+              <circle cx={X(x)} cy={Y(y)} r={n.kind === 'ground' ? 3.4 : n.kind === 'home' ? 2.6 : 2.2} />
+              <text x={X(x)} y={Y(y) + 6.2}>{n.name}</text>
+            </g>
+          ))}
+        </svg>
+        <aside className={css.panel}>
+          <div className={css.card} aria-live="polite"><b>{cur.name}</b><p>{cur.line}</p></div>
+          <ul className={css.list}>{nodes.map(n => <li key={n.id}><button type="button" className="min-h-tap" data-kind={n.kind} aria-pressed={n.id === sel} onClick={() => setSel(n.id)}>{n.name}</button></li>)}</ul>
+          {!canTravel && <p className={css.note}>{w('hood.city.travel.none')}</p>}
+          <div className={css.acts}>
+            <button type="button" className={css.btn + ' min-h-tap'} data-life="hood-city-district" onClick={onDistrict}>{w('hood.city.btn.district')}</button>
+            <button type="button" className={css.btn + ' ' + css.main + ' min-h-tap'} data-life="hood-city-travel" disabled={!canTravel} onClick={onTravel}>{w('hood.city.btn.travel')}</button>
+            <button type="button" className={css.btn + ' min-h-tap'} data-life="hood-city-close" onClick={onClose}>{w('hood.close')}</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+  )
+}
+
+/** the sea as a half-plane past the shore, on the side the profile says the open water lies */
+function seaPath(toward: number, g: {x: number; y: number}, shore: number, X: (x: number) => number, Y: (y: number) => number, V: number): string {
+  const r = (toward * Math.PI) / 180, dx = Math.sin(r), dy = Math.cos(r)
+  const c = {x: g.x + dx * shore, y: g.y + dy * shore}, far = 1e3, px = -dy, py = dx
+  const a = {x: c.x + px * far, y: c.y + py * far}, b = {x: c.x - px * far, y: c.y - py * far}
+  const a2 = {x: a.x + dx * far, y: a.y + dy * far}, b2 = {x: b.x + dx * far, y: b.y + dy * far}
+  const cl = (v: number) => Math.max(-V, Math.min(2 * V, v))
+  return `M${cl(X(a.x))},${cl(Y(a.y))} L${cl(X(a2.x))},${cl(Y(a2.y))} L${cl(X(b2.x))},${cl(Y(b2.y))} L${cl(X(b.x))},${cl(Y(b.y))} Z`
+}

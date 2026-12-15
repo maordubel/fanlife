@@ -184,3 +184,13 @@
 @media (max-width: 959px) {
   .shell[data-phase='play'] .field, .shell[data-phase='count'] .field { inline-size: min(100%, calc((100dvh - 230px - var(--lg-safe-t) - var(--lg-safe-b)) * var(--act-aspect))); }
 }
+
+/* an act's own controls (U35 Last Square, U36 Radio tuning): a thumb's row of real buttons; a held one fills as it charges */
+.ctls { display: grid; grid-template-columns: repeat(var(--n, 3), 1fr); gap: 8px; }
+.ctls[data-n='2'] { --n: 2; }
+.ctls[data-n='3'] { --n: 3; }
+.ctl { position: relative; overflow: hidden; min-block-size: 48px; padding: 0 8px; border: 2px solid var(--rule); border-radius: 14px; background: transparent; color: var(--lg-cream);
+  font-family: var(--lg-head); font-size: .82rem; letter-spacing: .06em; text-transform: uppercase; touch-action: none; user-select: none; }
+.ctl::before { content: ''; position: absolute; inset: 0; inline-size: calc(var(--v, 0) * 100%); background: color-mix(in srgb, var(--lg-accent) 45%, transparent); z-index: -1; }
+.ctl:active:not(:disabled) { transform: scale(.96); }
+.ctl:disabled { opacity: .4; }
