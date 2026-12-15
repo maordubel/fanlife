@@ -1633,7 +1633,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
       let c = film.cam
       // in his flat a film is shot from inside the room, never from behind a wall (owner, 15.12.2026: "a wall that hides
       // everything"): at each cut the shot turns round him to the side with the most room, then the arm comes in to fit
-      const hmF = level.hood?.home && roomAt(level.hood.home, sim.x, sim.z) ? level.hood.home : null
+      const hmF = level.hood?.home && roomAt(level.hood.home, film.hero.x, film.hero.z) ? level.hood.home : null
       if (hmF) { if (!flatWallList) flatWallList = flatWalls(hmF)
         const H = hero.position, chestY = H.y + (child ? 0.9 : 1.3), turn = (x: number, z: number, a: number) => { const dx = x - H.x, dz = z - H.z, cs = Math.cos(a), sn = Math.sin(a); return {x: H.x + dx * cs - dz * sn, z: H.z + dx * sn + dz * cs} }
         if (film.cut) { let best = 0, bestK = -1
