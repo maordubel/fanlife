@@ -51,8 +51,12 @@ try {
   note('boot', await boot())
   await shot('0-street-perf')
   note('perf', await sh(() => document.querySelector('[data-life="hood-perf"]')?.textContent ?? null))
-  // U22 → U09
-  await sh(() => window.__hoodShell.shop('club', {m: 'heritage', i: 0})); await sleep(2500); await shot('1-heritage')
+  // U22 → U09: the street must be quiet (the first arrival's film plays on its own)
+  const settle = async () => { let calm = 0; for (let k = 0; k < 60 && calm < 3; k++) { const sc = await sh(() => window.__hoodShell.screen); if (sc === 'playing') calm++; else { calm = 0; if (sc === 'pause') await sh(() => window.__hoodShell.go({t: 'resume'})); else await sh(() => document.querySelector('[data-life="hood-film"] button, button[data-card-primary]')?.click()) } await sleep(1500) } }
+  await settle()
+  for (let k = 0; k < 4; k++) { await sh(() => window.__hoodShell.shop('club', {m: 'heritage', i: 0})); await sleep(2500); if (await sh(() => window.__hoodShell.screen === 'store')) break; await settle() }
+  note('store', await sh(() => window.__hoodShell.screen))
+  await shot('1-heritage')
   note('heritage-photo-btn', await sh(() => !!document.querySelector('[data-life="hood-shop-photo"]')))
   await sh(() => document.querySelector('[data-life="hood-shop-photo"]')?.click()); await sleep(2000)
   if (!(await sh(() => !!window.__hoodShell.archive))) { await sh(() => window.__hoodShell.photo(0)); await sleep(1500) }
@@ -76,6 +80,7 @@ try {
   if (await sh(() => !!window.__hoodShell.archive)) await page.goBack({timeout: 15000}).catch(e => errs.push('back ' + e.message.slice(0, 60))); await sleep(2500)
   note('after-back', await sh(() => ({archive: !!window.__hoodShell.archive, screen: window.__hoodShell.screen, url: location.pathname})))
   // open again → full archive → leave card and ticket
+  if (!(await sh(() => window.__hoodShell.screen === 'store'))) { await settle(); await sh(() => window.__hoodShell.shop('club', {m: 'heritage', i: 0})); await sleep(2000) }
   await sh(() => window.__hoodShell.photo(1)); await sleep(1500)
   await sh(() => document.querySelector('[data-life="hood-archive-full"]')?.click()); await sleep(2000)
   await shot('4-leave')
@@ -83,11 +88,11 @@ try {
   // back from the archive: reload, the same picture opens again
   const want = await sh(() => window.__hoodShell.archive?.items[window.__hoodShell.archive.i]?.id)
   note('want', want)
-  note('reboot', await boot()); await sleep(3000)
+  note('reboot', await boot()); await settle(); await sleep(2000)
   note('reopened', await sh(() => ({id: window.__hoodShell.archive?.items[window.__hoodShell.archive.i]?.id ?? null, ticketLeft: Object.keys(localStorage).some(k => k.includes('archive-return'))})))
   await shot('5-reopened')
   await sh(() => document.querySelector('[data-life="hood-archive-close"]')?.click()); await sleep(800)
-  await page.keyboard.press('Escape').catch(() => {}); await sleep(1200)
+  await sh(() => window.__hoodShell.go({t: 'back'})); await settle()
   // the arc acts
   for (const id of ['raid-slip', 'drum-tempo', 'guarantee-sign', 'crest-kit', 'lost-child', 'leaflet-ledger', 'combo-two', 'exhibition']) {
     await sh(i => window.__hoodShell.act(i), id); await sleep(2500)
@@ -98,7 +103,7 @@ try {
     await shot(`6-${id}-result`)
     note(`act-${id}`, await sh(() => ({open: !!document.querySelector('[data-life="hood-act"]'), over: document.documentElement.scrollWidth > innerWidth, story: document.querySelector('[data-life="act-story"]')?.textContent ?? null})))
     for (let k = 0; k < 4; k++) { await sh(() => document.querySelector('[data-life="act-continue"], [data-life="act-done"], [data-life="act-skip"]')?.click()); await sleep(900) }
-    await page.keyboard.press('Escape').catch(() => {}); await sleep(800)
+    await settle()
   }
 } catch (e) { errs.push('fatal ' + String(e?.message || e).slice(0, 300)) }
 finally {
