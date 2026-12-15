@@ -7,9 +7,11 @@
 const act = (id: string, w: Record<string, string>): Record<string, string> => Object.fromEntries(Object.entries(w).map(([k, v]) => [`story.act.${id}.${k}`, v]))
 
 import {BIBLE_ACT_WORDS} from './words-bible'
+import {ARC_ACT_WORDS} from './words-arcs'
 
 export const HANDS_WORDS: Record<string, string> = {
   ...BIBLE_ACT_WORDS,
+  ...ARC_ACT_WORDS,
   // the shell
   'story.act.shell.kicker': 'Your hands', 'story.act.shell.watch': 'Watch', 'story.act.shell.play': 'Play', 'story.act.shell.go': 'Go',
   'story.act.shell.retry': 'Retry', 'story.act.shell.secs': '{n} seconds left', 'story.act.shell.count': '{n} of {of}',

@@ -13,7 +13,10 @@ const ch = (id: string, w: Ch): Record<string, string> => ({
   ...(w.miss ? {[`story.miss.${id}`]: w.miss[0], [`story.miss.${id}.hint`]: w.miss[1]} : {}),
 })
 
+import {ARC_CHAPTER_WORDS} from './words-arcs'
+
 export const MODULE_WORDS: Record<string, string> = {
+  ...ARC_CHAPTER_WORDS,
   /* ——— a child's matchday ——— */
   ...ch('md01-turnstile', {title: 'The scarf at the turnstile', offer: 'The gate. A man in a bib holds it half open. Your scarf trails behind you.', again: 'The turnstile. Ticket ready.', done: 'Through the gate, scarf and all.',
     a: {tuck: 'Tuck the scarf in and show your own ticket', wait: 'Wait beside Dad', help: 'Help {mate} find his ticket'},

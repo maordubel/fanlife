@@ -47,8 +47,8 @@ const bar = (g: CanvasRenderingContext2D, W: number, H: number, k: number, ink: 
 
 /** where each act is played, painted from the card's own tokens: a café or kitchen table, a dust pitch, a night bay, a
  * stockroom, a touchline, a night road, a bedroom, a stage. Light falls from above, the edges fall into the dark. */
-type Ground = 'table' | 'pitch' | 'bay' | 'stock' | 'line' | 'road' | 'room' | 'stage'
-function backdrop(g: CanvasRenderingContext2D, W: number, H: number, k: Ground, ink: Ink) {
+export type Ground = 'table' | 'pitch' | 'bay' | 'stock' | 'line' | 'road' | 'room' | 'stage'
+export function backdrop(g: CanvasRenderingContext2D, W: number, H: number, k: Ground, ink: Ink) {
   g.fillStyle = ink.bg; g.fillRect(0, 0, W, H)
   const glow = g.createRadialGradient(W * 0.5, H * 0.35, W * 0.05, W * 0.5, H * 0.45, W * 0.95)
   glow.addColorStop(0, ink.b3); glow.addColorStop(1, ink.bg)
