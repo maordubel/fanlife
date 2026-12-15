@@ -1,0 +1,412 @@
+{
+ "club": "olympiacos",
+ "size": "land",
+ "minutes": 22,
+ "findings": [],
+ "screens": {
+  "title": 1,
+  "name": 1,
+  "intro": 4,
+  "film": 26,
+  "story": 1,
+  "playing": 62,
+  "pause": 4,
+  "dialogue": 2
+ },
+ "acts": {},
+ "frames": [
+  {
+   "t": 0,
+   "fps": 60,
+   "ms": 16.7,
+   "calls": 2378,
+   "tris": 595218,
+   "screen": "title",
+   "real": 3
+  },
+  {
+   "t": 15,
+   "fps": 60,
+   "ms": 16.7,
+   "calls": 556,
+   "tris": 472406,
+   "screen": "film",
+   "real": 2
+  },
+  {
+   "t": 30,
+   "fps": 60,
+   "ms": 16.7,
+   "calls": 556,
+   "tris": 472406,
+   "screen": "film",
+   "real": 1
+  },
+  {
+   "t": 58,
+   "fps": 19,
+   "ms": 52.3,
+   "calls": 427,
+   "tris": 458273,
+   "screen": "playing",
+   "real": 12
+  },
+  {
+   "t": 94,
+   "fps": 21,
+   "ms": 48.3,
+   "calls": 374,
+   "tris": 457371,
+   "screen": "playing",
+   "real": 11
+  },
+  {
+   "t": 120,
+   "fps": 20,
+   "ms": 49.7,
+   "calls": 374,
+   "tris": 457371,
+   "screen": "playing",
+   "real": 10
+  },
+  {
+   "t": 146,
+   "fps": 23,
+   "ms": 43.1,
+   "calls": 375,
+   "tris": 486503,
+   "screen": "playing",
+   "real": 11
+  },
+  {
+   "t": 169,
+   "fps": 19,
+   "ms": 51.7,
+   "calls": 367,
+   "tris": 446467,
+   "screen": "playing",
+   "real": 10
+  },
+  {
+   "t": 190,
+   "fps": 19,
+   "ms": 53.1,
+   "calls": 367,
+   "tris": 446467,
+   "screen": "playing",
+   "real": 10
+  },
+  {
+   "t": 212,
+   "fps": 18,
+   "ms": 55.3,
+   "calls": 260,
+   "tris": 383360,
+   "screen": "playing",
+   "real": 10
+  },
+  {
+   "t": 231,
+   "fps": 19,
+   "ms": 52.5,
+   "calls": 297,
+   "tris": 388117,
+   "screen": "playing",
+   "real": 10
+  },
+  {
+   "t": 254,
+   "fps": 20,
+   "ms": 50.7,
+   "calls": 306,
+   "tris": 425327,
+   "screen": "playing",
+   "real": 10
+  },
+  {
+   "t": 275,
+   "fps": 19,
+   "ms": 51.9,
+   "calls": 433,
+   "tris": 475609,
+   "screen": "dialogue",
+   "real": 6
+  },
+  {
+   "t": 294,
+   "fps": 7,
+   "ms": 144.3,
+   "calls": 1034,
+   "tris": 747524,
+   "screen": "playing",
+   "real": 19
+  },
+  {
+   "t": 321,
+   "fps": 7,
+   "ms": 135.7,
+   "calls": 653,
+   "tris": 504120,
+   "screen": "playing",
+   "real": 1
+  },
+  {
+   "t": 347,
+   "fps": 11,
+   "ms": 91.5,
+   "calls": 958,
+   "tris": 684680,
+   "screen": "playing",
+   "real": 10
+  },
+  {
+   "t": 500,
+   "fps": 13,
+   "ms": 77.1,
+   "calls": 1079,
+   "tris": 853445,
+   "screen": "playing",
+   "real": 6
+  },
+  {
+   "t": 520,
+   "fps": 9,
+   "ms": 113.7,
+   "calls": 1047,
+   "tris": 881953,
+   "screen": "playing",
+   "real": 5
+  },
+  {
+   "t": 550,
+   "fps": 14,
+   "ms": 71.8,
+   "calls": 662,
+   "tris": 613410,
+   "screen": "playing",
+   "real": 2
+  },
+  {
+   "t": 575,
+   "fps": 16,
+   "ms": 62.5,
+   "calls": 635,
+   "tris": 635793,
+   "screen": "playing",
+   "real": 2
+  },
+  {
+   "t": 598,
+   "fps": 16,
+   "ms": 61.4,
+   "calls": 1009,
+   "tris": 845673,
+   "screen": "playing",
+   "real": 3
+  },
+  {
+   "t": 620,
+   "fps": 12,
+   "ms": 80.4,
+   "calls": 629,
+   "tris": 566383,
+   "screen": "playing",
+   "real": 10
+  },
+  {
+   "t": 649,
+   "fps": 12,
+   "ms": 83.3,
+   "calls": 613,
+   "tris": 610754,
+   "screen": "playing",
+   "real": 8
+  },
+  {
+   "t": 668,
+   "fps": 12,
+   "ms": 84.2,
+   "calls": 603,
+   "tris": 574448,
+   "screen": "playing",
+   "real": 10
+  },
+  {
+   "t": 687,
+   "fps": 15,
+   "ms": 68.1,
+   "calls": 614,
+   "tris": 614859,
+   "screen": "playing",
+   "real": 10
+  },
+  {
+   "t": 709,
+   "fps": 18,
+   "ms": 56.1,
+   "calls": 636,
+   "tris": 551635,
+   "screen": "playing",
+   "real": 3
+  },
+  {
+   "t": 854,
+   "fps": 17,
+   "ms": 60.3,
+   "calls": 628,
+   "tris": 581608,
+   "screen": "playing",
+   "real": 1
+  },
+  {
+   "t": 869,
+   "fps": 12,
+   "ms": 85.3,
+   "calls": 1122,
+   "tris": 876047,
+   "screen": "playing",
+   "real": 2
+  },
+  {
+   "t": 902,
+   "fps": 13,
+   "ms": 74.9,
+   "calls": 636,
+   "tris": 564366,
+   "screen": "playing",
+   "real": 2
+  },
+  {
+   "t": 932,
+   "fps": 13,
+   "ms": 74.4,
+   "calls": 660,
+   "tris": 627758,
+   "screen": "playing",
+   "real": 4
+  },
+  {
+   "t": 948,
+   "fps": 11,
+   "ms": 87.5,
+   "calls": 661,
+   "tris": 627780,
+   "screen": "playing",
+   "real": 3
+  },
+  {
+   "t": 963,
+   "fps": 7,
+   "ms": 141.2,
+   "calls": 680,
+   "tris": 647957,
+   "screen": "playing",
+   "real": 1
+  },
+  {
+   "t": 991,
+   "fps": 8,
+   "ms": 132.4,
+   "calls": 660,
+   "tris": 628251,
+   "screen": "playing",
+   "real": 10
+  },
+  {
+   "t": 1014,
+   "fps": 12,
+   "ms": 84.1,
+   "calls": 629,
+   "tris": 580084,
+   "screen": "playing",
+   "real": 10
+  },
+  {
+   "t": 1036,
+   "fps": 17,
+   "ms": 59.7,
+   "calls": 599,
+   "tris": 542998,
+   "screen": "playing",
+   "real": 1
+  },
+  {
+   "t": 1064,
+   "fps": 17,
+   "ms": 59.1,
+   "calls": 626,
+   "tris": 509651,
+   "screen": "playing",
+   "real": 10
+  },
+  {
+   "t": 1089,
+   "fps": 16,
+   "ms": 62.6,
+   "calls": 943,
+   "tris": 720992,
+   "screen": "playing",
+   "real": 12
+  },
+  {
+   "t": 1244,
+   "fps": 13,
+   "ms": 74.5,
+   "calls": 640,
+   "tris": 546448,
+   "screen": "playing",
+   "real": 10
+  },
+  {
+   "t": 1264,
+   "fps": 14,
+   "ms": 70.5,
+   "calls": 634,
+   "tris": 578736,
+   "screen": "playing",
+   "real": 1
+  },
+  {
+   "t": 1293,
+   "fps": 16,
+   "ms": 64.1,
+   "calls": 620,
+   "tris": 596508,
+   "screen": "playing",
+   "real": 2
+  },
+  {
+   "t": 1319,
+   "fps": 11,
+   "ms": 88,
+   "calls": 1007,
+   "tris": 820667,
+   "screen": "playing",
+   "real": 3
+  }
+ ],
+ "reloads": 3,
+ "ages": [
+  6
+ ],
+ "done": [],
+ "bootS": 79.9,
+ "warm": {
+  "textures": 204,
+  "programs": 376,
+  "ms": 115105,
+  "boot": 117795,
+  "at": 115105
+ },
+ "end": {
+  "screen": "playing",
+  "dlg": 0,
+  "act": false,
+  "x": -10.45743877837928,
+  "z": 6.455483386773271,
+  "words": "",
+  "age": 6,
+  "done": 0
+ },
+ "logTail": "  ▲ Next.js 14.2.35\n  - Local:        http://localhost:3240\n\n ✓ Starting...\n ✓ Ready in 360ms\n"
+}
