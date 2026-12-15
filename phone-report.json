@@ -1,0 +1,3003 @@
+{
+ "size": "phone",
+ "club": "hapoel-tel-aviv",
+ "spaces": [
+  {
+   "id": "street",
+   "shots": [
+    {
+     "k": "KeyW",
+     "m": {
+      "h": 1.86,
+      "back": 4.46,
+      "fov": 58.1,
+      "screen": "film",
+      "pick": [
+       [
+        {
+         "path": "Mesh < flow-art",
+         "d": 22.02,
+         "role": null,
+         "tris": 42
+        },
+        {
+         "path": "Mesh < flow-art",
+         "d": 22.15,
+         "role": null,
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "LineSegments < town < Group",
+         "d": 19.69,
+         "role": null,
+         "tris": 237.33333333333334
+        },
+        {
+         "path": "Mesh < Group < town < Group",
+         "d": 19.71,
+         "role": null,
+         "tris": 72
+        }
+       ],
+       [
+        {
+         "path": "Mesh < Group < town < Group",
+         "d": 15.1,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh < flow-art",
+         "d": 17.34,
+         "role": null,
+         "tris": 36
+        }
+       ],
+       [
+        {
+         "path": "Mesh < town < Group",
+         "d": 18.61,
+         "role": null,
+         "tris": 1080
+        },
+        {
+         "path": "Mesh < town < Group",
+         "d": 19.47,
+         "role": null,
+         "tris": 1080
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "k": "KeyD",
+     "m": {
+      "h": 1.2,
+      "back": 1.7,
+      "fov": 30,
+      "screen": "film",
+      "pick": [
+       [
+        {
+         "path": "Points < Group",
+         "d": 16.43,
+         "role": null,
+         "tris": 110
+        },
+        {
+         "path": "Points < Group",
+         "d": 16.45,
+         "role": null,
+         "tris": 110
+        }
+       ],
+       [
+        {
+         "path": "LineSegments < town < Group",
+         "d": 15.52,
+         "role": null,
+         "tris": 237.33333333333334
+        },
+        {
+         "path": "LineSegments < town < Group",
+         "d": 15.6,
+         "role": null,
+         "tris": 237.33333333333334
+        }
+       ],
+       [
+        {
+         "path": "LineSegments < town < Group",
+         "d": 15.79,
+         "role": null,
+         "tris": 237.33333333333334
+        },
+        {
+         "path": "LineSegments < town < Group",
+         "d": 15.92,
+         "role": null,
+         "tris": 237.33333333333334
+        }
+       ],
+       [
+        {
+         "path": "LineSegments < town < Group",
+         "d": 15.45,
+         "role": null,
+         "tris": 237.33333333333334
+        },
+        {
+         "path": "LineSegments < town < Group",
+         "d": 15.52,
+         "role": null,
+         "tris": 237.33333333333334
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "k": "KeyS",
+     "m": {
+      "h": 3.2,
+      "back": 5.03,
+      "fov": 48,
+      "screen": "playing",
+      "pick": [
+       [
+        {
+         "path": "Sprite < dusk-ground < Group",
+         "d": 350.76,
+         "role": null,
+         "tris": 2
+        },
+        {
+         "path": "Sprite < dusk-ground < Group",
+         "d": 355.18,
+         "role": null,
+         "tris": 2
+        }
+       ],
+       [
+        {
+         "path": "LineSegments < town < Group",
+         "d": 43.42,
+         "role": null,
+         "tris": 237.33333333333334
+        },
+        {
+         "path": "LineSegments < town < Group",
+         "d": 43.54,
+         "role": null,
+         "tris": 237.33333333333334
+        }
+       ],
+       [
+        {
+         "path": "LineSegments < Group",
+         "d": 38.17,
+         "role": null,
+         "tris": 93.33333333333333
+        },
+        {
+         "path": "LineSegments < Group",
+         "d": 38.19,
+         "role": null,
+         "tris": 93.33333333333333
+        }
+       ],
+       [
+        {
+         "path": "Points < Group",
+         "d": 24.35,
+         "role": null,
+         "tris": 14
+        },
+        {
+         "path": "LineSegments < Group",
+         "d": 38.45,
+         "role": null,
+         "tris": 93.33333333333333
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "k": "KeyA",
+     "m": {
+      "h": 1.87,
+      "back": 4.34,
+      "fov": 58,
+      "screen": "playing",
+      "pick": [
+       [
+        {
+         "path": "Points < Group",
+         "d": 18.28,
+         "role": null,
+         "tris": 14
+        },
+        {
+         "path": "relief-tlv < Group < town < Group",
+         "d": 30.12,
+         "role": null,
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh < town < Group",
+         "d": 18.45,
+         "role": null,
+         "tris": 1080
+        },
+        {
+         "path": "Mesh < town < Group",
+         "d": 19.27,
+         "role": null,
+         "tris": 1080
+        }
+       ],
+       [
+        {
+         "path": "Mesh < Group",
+         "d": 14.88,
+         "role": null,
+         "tris": 16
+        },
+        {
+         "path": "Mesh < Group",
+         "d": 14.88,
+         "role": null,
+         "tris": 16
+        }
+       ],
+       [
+        {
+         "path": "Mesh < town < Group",
+         "d": 18.56,
+         "role": null,
+         "tris": 1080
+        },
+        {
+         "path": "Mesh < town < Group",
+         "d": 20.26,
+         "role": null,
+         "tris": 1080
+        }
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "flat-hall",
+   "shots": [
+    {
+     "k": "KeyW",
+     "m": {
+      "h": 1.76,
+      "back": 2.05,
+      "fov": 56,
+      "screen": "playing",
+      "pick": [
+       [
+        {
+         "path": "Mesh < home",
+         "d": 6.15,
+         "role": "cut",
+         "tris": 12
+        },
+        {
+         "path": "Mesh < flow-art",
+         "d": 6.72,
+         "role": null,
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh < home",
+         "d": 10.83,
+         "role": "cut",
+         "tris": 12
+        },
+        {
+         "path": "Mesh < flow-art",
+         "d": 1001.58,
+         "role": null,
+         "tris": 128
+        }
+       ],
+       [
+        {
+         "path": "Mesh < home",
+         "d": 10.11,
+         "role": "cut",
+         "tris": 12
+        },
+        {
+         "path": "Mesh < flow-art",
+         "d": 1006.5,
+         "role": null,
+         "tris": 128
+        }
+       ],
+       [
+        {
+         "path": "Mesh < home",
+         "d": 2.63,
+         "role": "cut",
+         "tris": 12
+        },
+        {
+         "path": "Mesh < home",
+         "d": 2.75,
+         "role": "cut",
+         "tris": 12
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "k": "KeyD",
+     "m": {
+      "h": 1.76,
+      "back": 1.99,
+      "fov": 56,
+      "screen": "playing",
+      "pick": [
+       [
+        {
+         "path": "Mesh < home",
+         "d": 6.2,
+         "role": "cut",
+         "tris": 12
+        },
+        {
+         "path": "Mesh < flow-art",
+         "d": 6.78,
+         "role": null,
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh < home",
+         "d": 9.24,
+         "role": "cut",
+         "tris": 12
+        },
+        {
+         "path": "city-horizon < city-horizon",
+         "d": 295.87,
+         "role": null,
+         "tris": 426
+        }
+       ],
+       [
+        {
+         "path": "Mesh < home",
+         "d": 8.94,
+         "role": "cut",
+         "tris": 12
+        },
+        {
+         "path": "Mesh < flow-art",
+         "d": 1005.28,
+         "role": null,
+         "tris": 128
+        }
+       ],
+       [
+        {
+         "path": "Mesh < home",
+         "d": 9.8,
+         "role": "cut",
+         "tris": 12
+        },
+        {
+         "path": "Mesh < flow-art",
+         "d": 1006.21,
+         "role": null,
+         "tris": 128
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "k": "KeyS",
+     "m": {
+      "h": 1.99,
+      "back": 1.39,
+      "fov": 56,
+      "screen": "playing",
+      "pick": [
+       [
+        {
+         "path": "Mesh < home",
+         "d": 9.07,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh < home",
+         "d": 9.09,
+         "role": "cut",
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh < home",
+         "d": 8.22,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh < home",
+         "d": 8.8,
+         "role": null,
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh < home",
+         "d": 9.02,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh < home",
+         "d": 9.09,
+         "role": "cut",
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh < home",
+         "d": 9.32,
+         "role": "cut",
+         "tris": 12
+        },
+        {
+         "path": "Mesh < flow-art",
+         "d": 1003.72,
+         "role": null,
+         "tris": 128
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "k": "KeyA",
+     "m": {
+      "h": 1.51,
+      "back": 1.07,
+      "fov": 56,
+      "screen": "playing",
+      "pick": [
+       [
+        {
+         "path": "Mesh < home",
+         "d": 1.28,
+         "role": "cut",
+         "tris": 12
+        },
+        {
+         "path": "Mesh < home",
+         "d": 2.21,
+         "role": "cut",
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh < home",
+         "d": 1.25,
+         "role": "cut",
+         "tris": 12
+        },
+        {
+         "path": "Mesh < home",
+         "d": 2.16,
+         "role": "cut",
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh < home",
+         "d": 1.63,
+         "role": "cut",
+         "tris": 12
+        },
+        {
+         "path": "Mesh < home",
+         "d": 2.06,
+         "role": "cut",
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh < home",
+         "d": 1.03,
+         "role": "cut",
+         "tris": 12
+        },
+        {
+         "path": "Mesh < home",
+         "d": 2.34,
+         "role": "cut",
+         "tris": 12
+        }
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "flat-living",
+   "shots": [
+    {
+     "k": "KeyW",
+     "m": {
+      "h": 1.73,
+      "back": 2.18,
+      "fov": 56,
+      "screen": "playing",
+      "pick": [
+       [
+        {
+         "path": "Mesh < home",
+         "d": 5.3,
+         "role": "cut",
+         "tris": 12
+        },
+        {
+         "path": "Mesh",
+         "d": 1387.6,
+         "role": null,
+         "tris": 528
+        }
+       ],
+       [
+        {
+         "path": "Mesh < home",
+         "d": 5.14,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh < home",
+         "d": 5.17,
+         "role": "cut",
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh < home",
+         "d": 4.86,
+         "role": "cut",
+         "tris": 12
+        },
+        {
+         "path": "Mesh < flow-art",
+         "d": 1007.51,
+         "role": null,
+         "tris": 128
+        }
+       ],
+       [
+        {
+         "path": "Mesh < home",
+         "d": 5.68,
+         "role": "cut",
+         "tris": 12
+        },
+        {
+         "path": "Mesh < flow-art",
+         "d": 1008.39,
+         "role": null,
+         "tris": 128
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "k": "KeyD",
+     "m": {
+      "h": 1.69,
+      "back": 2.19,
+      "fov": 56,
+      "screen": "playing",
+      "pick": [
+       [
+        {
+         "path": "Mesh < home",
+         "d": 4.35,
+         "role": "cut",
+         "tris": 12
+        },
+        {
+         "path": "Mesh",
+         "d": 1394.87,
+         "role": null,
+         "tris": 528
+        }
+       ],
+       [
+        {
+         "path": "Mesh < home",
+         "d": 4.23,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh < home",
+         "d": 4.25,
+         "role": "cut",
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh < home",
+         "d": 4.15,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh < home",
+         "d": 4.17,
+         "role": "cut",
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh < home",
+         "d": 4.45,
+         "role": "cut",
+         "tris": 12
+        },
+        {
+         "path": "Mesh < flow-art",
+         "d": 1008.53,
+         "role": null,
+         "tris": 128
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "k": "KeyS",
+     "m": {
+      "h": 1.7,
+      "back": 2.14,
+      "fov": 56,
+      "screen": "playing",
+      "pick": [
+       [
+        {
+         "path": "Mesh < home",
+         "d": 4.59,
+         "role": "cut",
+         "tris": 12
+        },
+        {
+         "path": "Mesh",
+         "d": 1388.39,
+         "role": null,
+         "tris": 528
+        }
+       ],
+       [
+        {
+         "path": "Mesh < home",
+         "d": 4.46,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh < home",
+         "d": 4.48,
+         "role": "cut",
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh < home",
+         "d": 4.35,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh < home",
+         "d": 4.42,
+         "role": "cut",
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh < home",
+         "d": 4.67,
+         "role": "cut",
+         "tris": 12
+        },
+        {
+         "path": "Mesh < flow-art",
+         "d": 1007.49,
+         "role": null,
+         "tris": 128
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "k": "KeyA",
+     "m": {
+      "h": 1.7,
+      "back": 2.19,
+      "fov": 56,
+      "screen": "playing",
+      "pick": [
+       [
+        {
+         "path": "Mesh < home",
+         "d": 4.93,
+         "role": "cut",
+         "tris": 12
+        },
+        {
+         "path": "Mesh",
+         "d": 1393.08,
+         "role": null,
+         "tris": 528
+        }
+       ],
+       [
+        {
+         "path": "Mesh < home",
+         "d": 4.82,
+         "role": "cut",
+         "tris": 12
+        },
+        {
+         "path": "Mesh < flow-art",
+         "d": 1002.48,
+         "role": null,
+         "tris": 128
+        }
+       ],
+       [
+        {
+         "path": "Mesh < home",
+         "d": 4.48,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh < home",
+         "d": 4.55,
+         "role": "cut",
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh < home",
+         "d": 5.25,
+         "role": "cut",
+         "tris": 12
+        },
+        {
+         "path": "Mesh < flow-art",
+         "d": 1008.14,
+         "role": null,
+         "tris": 128
+        }
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "flat-kitchen",
+   "shots": [
+    {
+     "k": "KeyW",
+     "m": {
+      "h": 1.72,
+      "back": 2.23,
+      "fov": 56,
+      "screen": "playing",
+      "pick": [
+       [
+        {
+         "path": "Mesh < home",
+         "d": 4.62,
+         "role": "cut",
+         "tris": 12
+        },
+        {
+         "path": "Mesh",
+         "d": 1384.37,
+         "role": null,
+         "tris": 528
+        }
+       ],
+       [
+        {
+         "path": "Mesh < home",
+         "d": 4.51,
+         "role": "cut",
+         "tris": 12
+        },
+        {
+         "path": "Mesh < flow-art",
+         "d": 1002.58,
+         "role": null,
+         "tris": 128
+        }
+       ],
+       [
+        {
+         "path": "Mesh < home",
+         "d": 5.09,
+         "role": "cut",
+         "tris": 12
+        },
+        {
+         "path": "Mesh < flow-art",
+         "d": 1008.62,
+         "role": null,
+         "tris": 128
+        }
+       ],
+       [
+        {
+         "path": "Mesh < home",
+         "d": 3.91,
+         "role": "cut",
+         "tris": 12
+        },
+        {
+         "path": "Mesh < street-edge",
+         "d": 59.13,
+         "role": null,
+         "tris": 2
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "k": "KeyD",
+     "m": {
+      "h": 1.7,
+      "back": 2.19,
+      "fov": 56,
+      "screen": "playing",
+      "pick": [
+       [
+        {
+         "path": "Mesh < home",
+         "d": 4.63,
+         "role": "cut",
+         "tris": 12
+        },
+        {
+         "path": "Mesh",
+         "d": 1383.91,
+         "role": null,
+         "tris": 528
+        }
+       ],
+       [
+        {
+         "path": "Mesh < home",
+         "d": 3.99,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh < home",
+         "d": 4.5,
+         "role": null,
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh < home",
+         "d": 3.85,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh < home",
+         "d": 4.38,
+         "role": "cut",
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh < home",
+         "d": 4.73,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh < home",
+         "d": 4.81,
+         "role": "cut",
+         "tris": 12
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "k": "KeyS",
+     "m": {
+      "h": 1.7,
+      "back": 2.15,
+      "fov": 56,
+      "screen": "playing",
+      "pick": [
+       [
+        {
+         "path": "Mesh < home",
+         "d": 5.38,
+         "role": "cut",
+         "tris": 12
+        },
+        {
+         "path": "Mesh",
+         "d": 1389.59,
+         "role": null,
+         "tris": 528
+        }
+       ],
+       [
+        {
+         "path": "Mesh < home",
+         "d": 4.73,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh < home",
+         "d": 5.23,
+         "role": null,
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh < home",
+         "d": 5.13,
+         "role": "cut",
+         "tris": 12
+        },
+        {
+         "path": "Mesh < flow-art",
+         "d": 1007.89,
+         "role": null,
+         "tris": 128
+        }
+       ],
+       [
+        {
+         "path": "Mesh < home",
+         "d": 5.52,
+         "role": "cut",
+         "tris": 12
+        },
+        {
+         "path": "Mesh < flow-art",
+         "d": 1007.9,
+         "role": null,
+         "tris": 128
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "k": "KeyA",
+     "m": {
+      "h": 1.69,
+      "back": 2.2,
+      "fov": 56,
+      "screen": "playing",
+      "pick": [
+       [
+        {
+         "path": "Mesh < home",
+         "d": 3.35,
+         "role": "cut",
+         "tris": 12
+        },
+        {
+         "path": "Mesh < flow-art",
+         "d": 6.41,
+         "role": null,
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh < home",
+         "d": 3.27,
+         "role": "cut",
+         "tris": 12
+        },
+        {
+         "path": "Mesh < flow-art",
+         "d": 6.26,
+         "role": null,
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh < home",
+         "d": 3.73,
+         "role": "cut",
+         "tris": 12
+        },
+        {
+         "path": "Mesh < street-edge",
+         "d": 61.4,
+         "role": null,
+         "tris": 2
+        }
+       ],
+       [
+        {
+         "path": "Mesh < home",
+         "d": 2.98,
+         "role": "cut",
+         "tris": 12
+        },
+        {
+         "path": "Mesh < flow-art",
+         "d": 5.7,
+         "role": null,
+         "tris": 12
+        }
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "flat-room",
+   "shots": [
+    {
+     "k": "KeyW",
+     "m": {
+      "h": 1.71,
+      "back": 2.21,
+      "fov": 56,
+      "screen": "playing",
+      "pick": [
+       [
+        {
+         "path": "Mesh < home",
+         "d": 3.69,
+         "role": "cut",
+         "tris": 12
+        },
+        {
+         "path": "Mesh < home",
+         "d": 5.89,
+         "role": "cut",
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh < home",
+         "d": 3.61,
+         "role": "cut",
+         "tris": 12
+        },
+        {
+         "path": "Mesh < home",
+         "d": 6.38,
+         "role": null,
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh < home",
+         "d": 4.04,
+         "role": "cut",
+         "tris": 12
+        },
+        {
+         "path": "Mesh < home",
+         "d": 5.72,
+         "role": "cut",
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh < home",
+         "d": 3.33,
+         "role": "cut",
+         "tris": 12
+        },
+        {
+         "path": "Mesh < home",
+         "d": 7.71,
+         "role": "cut",
+         "tris": 12
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "k": "KeyD",
+     "m": {
+      "h": 1.71,
+      "back": 2.17,
+      "fov": 56,
+      "screen": "playing",
+      "pick": [
+       [
+        {
+         "path": "Mesh < home",
+         "d": 4.44,
+         "role": "cut",
+         "tris": 12
+        },
+        {
+         "path": "Mesh",
+         "d": 1391.11,
+         "role": null,
+         "tris": 528
+        }
+       ],
+       [
+        {
+         "path": "Mesh < home",
+         "d": 4.25,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh < home",
+         "d": 4.33,
+         "role": "cut",
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh < home",
+         "d": 4.07,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh < home",
+         "d": 4.09,
+         "role": "cut",
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh < home",
+         "d": 4.73,
+         "role": "cut",
+         "tris": 12
+        },
+        {
+         "path": "Mesh < flow-art",
+         "d": 1008.21,
+         "role": null,
+         "tris": 128
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "k": "KeyS",
+     "m": {
+      "h": 1.71,
+      "back": 2.15,
+      "fov": 56,
+      "screen": "playing",
+      "pick": [
+       [
+        {
+         "path": "Mesh < home",
+         "d": 5.16,
+         "role": "cut",
+         "tris": 12
+        },
+        {
+         "path": "Mesh",
+         "d": 1386.55,
+         "role": null,
+         "tris": 528
+        }
+       ],
+       [
+        {
+         "path": "Mesh < home",
+         "d": 4.99,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh < home",
+         "d": 5.04,
+         "role": "cut",
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh < home",
+         "d": 4.81,
+         "role": "cut",
+         "tris": 12
+        },
+        {
+         "path": "Mesh < flow-art",
+         "d": 1007.68,
+         "role": null,
+         "tris": 128
+        }
+       ],
+       [
+        {
+         "path": "Mesh < home",
+         "d": 5.42,
+         "role": "cut",
+         "tris": 12
+        },
+        {
+         "path": "Mesh < flow-art",
+         "d": 1008.51,
+         "role": null,
+         "tris": 128
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "k": "KeyA",
+     "m": {
+      "h": 1.69,
+      "back": 2.19,
+      "fov": 56,
+      "screen": "playing",
+      "pick": [
+       [
+        {
+         "path": "Mesh < home",
+         "d": 4.64,
+         "role": "cut",
+         "tris": 12
+        },
+        {
+         "path": "Mesh < home",
+         "d": 5.96,
+         "role": "cut",
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh < home",
+         "d": 4.53,
+         "role": "cut",
+         "tris": 12
+        },
+        {
+         "path": "Mesh < home",
+         "d": 5.99,
+         "role": "cut",
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh < home",
+         "d": 5.39,
+         "role": "cut",
+         "tris": 12
+        },
+        {
+         "path": "Mesh < home",
+         "d": 5.53,
+         "role": "cut",
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh < home",
+         "d": 4,
+         "role": "cut",
+         "tris": 12
+        },
+        {
+         "path": "Mesh < home",
+         "d": 6.72,
+         "role": "cut",
+         "tris": 12
+        }
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "school-corridor",
+   "shots": [
+    {
+     "k": "KeyW",
+     "m": {
+      "h": 1.73,
+      "back": 2.01,
+      "fov": 56,
+      "screen": "playing",
+      "pick": [
+       [
+        {
+         "path": "Mesh",
+         "d": 3.4,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh",
+         "d": 3.43,
+         "role": null,
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh",
+         "d": 4.21,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh",
+         "d": 9.61,
+         "role": null,
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh",
+         "d": 4.04,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh",
+         "d": 10.37,
+         "role": null,
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh",
+         "d": 10.69,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh < flow-art",
+         "d": 10.7,
+         "role": null,
+         "tris": 12
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "k": "KeyD",
+     "m": {
+      "h": 1.49,
+      "back": 1.13,
+      "fov": 56,
+      "screen": "playing",
+      "pick": [
+       [
+        {
+         "path": "Mesh",
+         "d": 5.69,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh",
+         "d": 6.36,
+         "role": null,
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh",
+         "d": 5.54,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh",
+         "d": 6.2,
+         "role": null,
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh",
+         "d": 5.5,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh",
+         "d": 6.15,
+         "role": null,
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh",
+         "d": 5.74,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh",
+         "d": 6.41,
+         "role": null,
+         "tris": 12
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "k": "KeyS",
+     "m": {
+      "h": 1.48,
+      "back": 1.1,
+      "fov": 56,
+      "screen": "playing",
+      "pick": [
+       [
+        {
+         "path": "Mesh",
+         "d": 0.46,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh",
+         "d": 7.04,
+         "role": null,
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh",
+         "d": 0.45,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh",
+         "d": 6.86,
+         "role": null,
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh",
+         "d": 0.45,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh",
+         "d": 0.5,
+         "role": null,
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh",
+         "d": 7.02,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh",
+         "d": 7.68,
+         "role": null,
+         "tris": 12
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "k": "KeyA",
+     "m": {
+      "h": 1.72,
+      "back": 2.01,
+      "fov": 56,
+      "screen": "playing",
+      "pick": [
+       [
+        {
+         "path": "Mesh",
+         "d": 5.13,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh < flow-art",
+         "d": 11.68,
+         "role": null,
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh",
+         "d": 5.02,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh < flow-art",
+         "d": 15.87,
+         "role": null,
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh",
+         "d": 7.02,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh",
+         "d": 7.59,
+         "role": null,
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh",
+         "d": 4.8,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh",
+         "d": 10.3,
+         "role": null,
+         "tris": 12
+        }
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "school-class",
+   "shots": [
+    {
+     "k": "KeyW",
+     "m": {
+      "h": 1.67,
+      "back": 2.32,
+      "fov": 56,
+      "screen": "playing",
+      "pick": [
+       [
+        {
+         "path": "Mesh",
+         "d": 7.49,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh < flow-art",
+         "d": 10.04,
+         "role": null,
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh",
+         "d": 6.58,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh",
+         "d": 7.31,
+         "role": null,
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh",
+         "d": 6.28,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh",
+         "d": 6.97,
+         "role": null,
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh",
+         "d": 7.89,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh < flow-art",
+         "d": 10.57,
+         "role": null,
+         "tris": 12
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "k": "KeyD",
+     "m": {
+      "h": 1.68,
+      "back": 2.29,
+      "fov": 56,
+      "screen": "playing",
+      "pick": [
+       [
+        {
+         "path": "Mesh",
+         "d": 5.65,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh",
+         "d": 6.31,
+         "role": null,
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh",
+         "d": 5.47,
+         "role": null,
+         "tris": 2
+        },
+        {
+         "path": "Mesh",
+         "d": 5.47,
+         "role": null,
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh",
+         "d": 5.54,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh",
+         "d": 6.19,
+         "role": null,
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh",
+         "d": 5.63,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh",
+         "d": 6.29,
+         "role": null,
+         "tris": 12
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "k": "KeyS",
+     "m": {
+      "h": 1.69,
+      "back": 2.21,
+      "fov": 56,
+      "screen": "playing",
+      "pick": [
+       [
+        {
+         "path": "Mesh",
+         "d": 7.87,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh < flow-art",
+         "d": 10.13,
+         "role": null,
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh",
+         "d": 6.99,
+         "role": null,
+         "tris": 2
+        },
+        {
+         "path": "Mesh",
+         "d": 6.99,
+         "role": null,
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh",
+         "d": 7.15,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh",
+         "d": 7.8,
+         "role": null,
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh",
+         "d": 7.07,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh",
+         "d": 7.1,
+         "role": null,
+         "tris": 12
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "k": "KeyA",
+     "m": {
+      "h": 1.66,
+      "back": 2.23,
+      "fov": 56,
+      "screen": "playing",
+      "pick": [
+       [
+        {
+         "path": "Mesh",
+         "d": 8.17,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh < flow-art",
+         "d": 10.57,
+         "role": null,
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh",
+         "d": 7.24,
+         "role": null,
+         "tris": 2
+        },
+        {
+         "path": "Mesh",
+         "d": 7.25,
+         "role": null,
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh",
+         "d": 7.08,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh",
+         "d": 7.74,
+         "role": null,
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh",
+         "d": 7.71,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh",
+         "d": 8.43,
+         "role": null,
+         "tris": 12
+        }
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "shop-club",
+   "shots": [
+    {
+     "k": "KeyW",
+     "m": {
+      "h": 1.66,
+      "back": 2.29,
+      "fov": 56,
+      "screen": "playing",
+      "pick": [
+       [
+        {
+         "path": "Mesh < flow-art",
+         "d": 8.45,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh < flow-art",
+         "d": 19.7,
+         "role": null,
+         "tris": 36
+        }
+       ],
+       [
+        {
+         "path": "Mesh",
+         "d": 6.82,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh < Group < town < Group",
+         "d": 14.41,
+         "role": null,
+         "tris": 2
+        }
+       ],
+       [
+        {
+         "path": "Mesh < flow-art",
+         "d": 9.45,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh < flow-art",
+         "d": 18.47,
+         "role": null,
+         "tris": 36
+        }
+       ],
+       [
+        {
+         "path": "Mesh < flow-art",
+         "d": 9.43,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "LineSegments < town < Group",
+         "d": 20.51,
+         "role": null,
+         "tris": 237.33333333333334
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "k": "KeyD",
+     "m": {
+      "h": 1.69,
+      "back": 2.29,
+      "fov": 56,
+      "screen": "playing",
+      "pick": [
+       [
+        {
+         "path": "Mesh < flow-art",
+         "d": 7.48,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh < flow-art",
+         "d": 17.76,
+         "role": null,
+         "tris": 36
+        }
+       ],
+       [
+        {
+         "path": "Mesh",
+         "d": 6,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh < Group < town < Group",
+         "d": 14.46,
+         "role": null,
+         "tris": 2
+        }
+       ],
+       [
+        {
+         "path": "LineSegments < town < Group",
+         "d": 17.45,
+         "role": null,
+         "tris": 237.33333333333334
+        },
+        {
+         "path": "relief-tlv < Group < town < Group",
+         "d": 39.35,
+         "role": null,
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh",
+         "d": 6.14,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh < flow-art",
+         "d": 9.41,
+         "role": null,
+         "tris": 12
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "k": "KeyS",
+     "m": {
+      "h": 1.67,
+      "back": 2.23,
+      "fov": 56,
+      "screen": "playing",
+      "pick": [
+       [
+        {
+         "path": "Mesh",
+         "d": 1393.69,
+         "role": null,
+         "tris": 528
+        }
+       ],
+       [
+        {
+         "path": "LineSegments < town < Group",
+         "d": 18.41,
+         "role": null,
+         "tris": 237.33333333333334
+        },
+        {
+         "path": "LineSegments < town < Group",
+         "d": 18.42,
+         "role": null,
+         "tris": 237.33333333333334
+        }
+       ],
+       [
+        {
+         "path": "LineSegments < town < Group",
+         "d": 18.61,
+         "role": null,
+         "tris": 237.33333333333334
+        },
+        {
+         "path": "LineSegments < town < Group",
+         "d": 18.62,
+         "role": null,
+         "tris": 237.33333333333334
+        }
+       ],
+       [
+        {
+         "path": "Mesh < flow-art",
+         "d": 9.43,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh < flow-art",
+         "d": 18.48,
+         "role": null,
+         "tris": 36
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "k": "KeyA",
+     "m": {
+      "h": 1.67,
+      "back": 2.28,
+      "fov": 56,
+      "screen": "playing",
+      "pick": [
+       [
+        {
+         "path": "Mesh < flow-art",
+         "d": 9.01,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh < flow-art",
+         "d": 20.16,
+         "role": null,
+         "tris": 36
+        }
+       ],
+       [
+        {
+         "path": "Mesh",
+         "d": 7.38,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh < Group < town < Group",
+         "d": 14.61,
+         "role": null,
+         "tris": 2
+        }
+       ],
+       [
+        {
+         "path": "Mesh < flow-art",
+         "d": 9.47,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh < flow-art",
+         "d": 18.95,
+         "role": null,
+         "tris": 36
+        }
+       ],
+       [
+        {
+         "path": "Mesh < flow-art",
+         "d": 9.51,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "LineSegments < town < Group",
+         "d": 20.93,
+         "role": null,
+         "tris": 237.33333333333334
+        }
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "shop-fanlife",
+   "shots": [
+    {
+     "k": "KeyW",
+     "m": {
+      "h": 1.66,
+      "back": 2.29,
+      "fov": 56,
+      "screen": "playing",
+      "pick": [
+       [
+        {
+         "path": "Mesh",
+         "d": 1388.59,
+         "role": null,
+         "tris": 528
+        }
+       ],
+       [
+        {
+         "path": "Mesh",
+         "d": 6.46,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh < flow-art",
+         "d": 1003.46,
+         "role": null,
+         "tris": 128
+        }
+       ],
+       [
+        {
+         "path": "Mesh",
+         "d": 6.17,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh",
+         "d": 12.25,
+         "role": null,
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh",
+         "d": 107.58,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh < flow-art",
+         "d": 1010.13,
+         "role": null,
+         "tris": 128
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "k": "KeyD",
+     "m": {
+      "h": 1.67,
+      "back": 2.27,
+      "fov": 56,
+      "screen": "playing",
+      "pick": [
+       [
+        {
+         "path": "Mesh",
+         "d": 11.41,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh < flow-art",
+         "d": 11.42,
+         "role": null,
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh",
+         "d": 5.45,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh",
+         "d": 11.13,
+         "role": null,
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh",
+         "d": 11.19,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh < flow-art",
+         "d": 11.2,
+         "role": null,
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh",
+         "d": 5.56,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh",
+         "d": 11.37,
+         "role": null,
+         "tris": 12
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "k": "KeyS",
+     "m": {
+      "h": 1.69,
+      "back": 2.23,
+      "fov": 56,
+      "screen": "playing",
+      "pick": [
+       [
+        {
+         "path": "Mesh",
+         "d": 12.7,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh < flow-art",
+         "d": 12.71,
+         "role": null,
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh",
+         "d": 12.4,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh < flow-art",
+         "d": 12.41,
+         "role": null,
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh",
+         "d": 8.15,
+         "role": "cut",
+         "tris": 12
+        },
+        {
+         "path": "Mesh",
+         "d": 12.06,
+         "role": "cut",
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh",
+         "d": 12.51,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh < flow-art",
+         "d": 12.52,
+         "role": null,
+         "tris": 12
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "k": "KeyA",
+     "m": {
+      "h": 1.66,
+      "back": 2.29,
+      "fov": 56,
+      "screen": "playing",
+      "pick": [
+       [
+        {
+         "path": "Mesh",
+         "d": 1387.47,
+         "role": null,
+         "tris": 528
+        }
+       ],
+       [
+        {
+         "path": "Mesh",
+         "d": 7.21,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh < flow-art",
+         "d": 1003.24,
+         "role": null,
+         "tris": 128
+        }
+       ],
+       [
+        {
+         "path": "Mesh",
+         "d": 12.95,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh < flow-art",
+         "d": 12.96,
+         "role": null,
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh",
+         "d": 109.15,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh < flow-art",
+         "d": 1009.66,
+         "role": null,
+         "tris": 128
+        }
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "place-cafe",
+   "shots": [
+    {
+     "k": "KeyW",
+     "m": {
+      "h": 1.66,
+      "back": 2.3,
+      "fov": 56,
+      "screen": "playing",
+      "pick": [
+       [
+        {
+         "path": "Mesh",
+         "d": 6.61,
+         "role": "cut",
+         "tris": 12
+        },
+        {
+         "path": "Mesh",
+         "d": 8,
+         "role": "cut",
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh",
+         "d": 6.45,
+         "role": "cut",
+         "tris": 12
+        },
+        {
+         "path": "Mesh",
+         "d": 17.34,
+         "role": null,
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh",
+         "d": 6.12,
+         "role": "cut",
+         "tris": 12
+        },
+        {
+         "path": "Mesh",
+         "d": 13.36,
+         "role": "cut",
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh",
+         "d": 7.01,
+         "role": "cut",
+         "tris": 12
+        },
+        {
+         "path": "Mesh",
+         "d": 13.41,
+         "role": "cut",
+         "tris": 12
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "k": "KeyD",
+     "m": {
+      "h": 1.68,
+      "back": 2.26,
+      "fov": 56,
+      "screen": "playing",
+      "pick": [
+       [
+        {
+         "path": "Mesh",
+         "d": 5.25,
+         "role": "cut",
+         "tris": 12
+        },
+        {
+         "path": "Mesh",
+         "d": 7.95,
+         "role": "cut",
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh",
+         "d": 5.12,
+         "role": "cut",
+         "tris": 12
+        },
+        {
+         "path": "Mesh",
+         "d": 18.06,
+         "role": "cut",
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh",
+         "d": 5.14,
+         "role": "cut",
+         "tris": 12
+        },
+        {
+         "path": "Mesh",
+         "d": 13.35,
+         "role": "cut",
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh",
+         "d": 5.24,
+         "role": "cut",
+         "tris": 12
+        },
+        {
+         "path": "Mesh",
+         "d": 13.41,
+         "role": "cut",
+         "tris": 12
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "k": "KeyS",
+     "m": {
+      "h": 1.67,
+      "back": 2.21,
+      "fov": 56,
+      "screen": "playing",
+      "pick": [
+       [
+        {
+         "path": "Mesh",
+         "d": 6.19,
+         "role": "cut",
+         "tris": 12
+        },
+        {
+         "path": "Mesh",
+         "d": 7.97,
+         "role": "cut",
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh",
+         "d": 6.04,
+         "role": "cut",
+         "tris": 12
+        },
+        {
+         "path": "Mesh",
+         "d": 18.93,
+         "role": "cut",
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh",
+         "d": 6.12,
+         "role": "cut",
+         "tris": 12
+        },
+        {
+         "path": "Mesh",
+         "d": 13.36,
+         "role": "cut",
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh",
+         "d": 6.12,
+         "role": "cut",
+         "tris": 12
+        },
+        {
+         "path": "Mesh",
+         "d": 13.39,
+         "role": "cut",
+         "tris": 12
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "k": "KeyA",
+     "m": {
+      "h": 1.67,
+      "back": 2.27,
+      "fov": 56,
+      "screen": "playing",
+      "pick": [
+       [
+        {
+         "path": "Mesh",
+         "d": 6.83,
+         "role": "cut",
+         "tris": 12
+        },
+        {
+         "path": "Mesh",
+         "d": 8.01,
+         "role": "cut",
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Mesh",
+         "d": 6.67,
+         "role": "cut",
+         "tris": 12
+        },
+        {
+         "path": "Mesh",
+         "d": 20.27,
+         "role": "cut",
+         "tris": 12
+        }
+       ],
+       [
+        {
+         "path": "Hair < mother < Scene < Group",
+         "d": 1.65,
+         "role": null,
+         "tris": 5352
+        },
+        {
+         "path": "Hair < mother < Scene < Group",
+         "d": 1.66,
+         "role": null,
+         "tris": 5352
+        }
+       ],
+       [
+        {
+         "path": "Mesh",
+         "d": 7.04,
+         "role": "cut",
+         "tris": 12
+        },
+        {
+         "path": "Mesh",
+         "d": 13.5,
+         "role": "cut",
+         "tris": 12
+        }
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "ground-walkway",
+   "shots": [
+    {
+     "k": "KeyW",
+     "m": {
+      "h": 2.46,
+      "back": 3.56,
+      "fov": 56,
+      "screen": "film",
+      "pick": [
+       [
+        {
+         "path": "Mesh < flow-art",
+         "d": 38,
+         "role": null,
+         "tris": 2
+        },
+        {
+         "path": "Mesh < flow-art",
+         "d": 38,
+         "role": null,
+         "tris": 2
+        }
+       ],
+       [
+        {
+         "path": "Mesh < flow-art",
+         "d": 37.71,
+         "role": null,
+         "tris": 2
+        },
+        {
+         "path": "Mesh < flow-art",
+         "d": 37.71,
+         "role": null,
+         "tris": 2
+        }
+       ],
+       [
+        {
+         "path": "Mesh < flow-art",
+         "d": 38.01,
+         "role": null,
+         "tris": 2
+        },
+        {
+         "path": "Mesh < flow-art",
+         "d": 38.01,
+         "role": null,
+         "tris": 2
+        }
+       ],
+       [
+        {
+         "path": "Mesh < flow-art",
+         "d": 37.96,
+         "role": null,
+         "tris": 2
+        },
+        {
+         "path": "Mesh < flow-art",
+         "d": 37.96,
+         "role": null,
+         "tris": 2
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "k": "KeyD",
+     "m": {
+      "h": 2.26,
+      "back": 3.01,
+      "fov": 56,
+      "screen": "film",
+      "pick": [
+       [
+        {
+         "path": "Mesh < flow-art",
+         "d": 37.45,
+         "role": null,
+         "tris": 2
+        },
+        {
+         "path": "Mesh < flow-art",
+         "d": 37.45,
+         "role": null,
+         "tris": 2
+        }
+       ],
+       [
+        {
+         "path": "Mesh < flow-art",
+         "d": 37.15,
+         "role": null,
+         "tris": 2
+        },
+        {
+         "path": "Mesh < flow-art",
+         "d": 37.15,
+         "role": null,
+         "tris": 2
+        }
+       ],
+       [
+        {
+         "path": "Mesh < flow-art",
+         "d": 37.44,
+         "role": null,
+         "tris": 2
+        },
+        {
+         "path": "Mesh < flow-art",
+         "d": 37.44,
+         "role": null,
+         "tris": 2
+        }
+       ],
+       [
+        {
+         "path": "Mesh < flow-art",
+         "d": 37.41,
+         "role": null,
+         "tris": 2
+        },
+        {
+         "path": "Mesh < flow-art",
+         "d": 37.41,
+         "role": null,
+         "tris": 2
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "k": "KeyS",
+     "m": {
+      "h": 1.01,
+      "back": 0.32,
+      "fov": 54,
+      "screen": "film",
+      "pick": [
+       [
+        {
+         "path": "Mesh < flow-art",
+         "d": 34.39,
+         "role": null,
+         "tris": 2
+        },
+        {
+         "path": "Mesh < flow-art",
+         "d": 34.39,
+         "role": null,
+         "tris": 2
+        }
+       ],
+       [
+        {
+         "path": "Mesh",
+         "d": 0.94,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "mother_Clothes_1 < Clothes < mother < Scene < Group",
+         "d": 1.21,
+         "role": null,
+         "tris": 2216
+        }
+       ],
+       [
+        {
+         "path": "Mesh",
+         "d": 0.95,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "mother_Clothes_1 < Clothes < mother < Scene < Group",
+         "d": 1.2,
+         "role": null,
+         "tris": 2216
+        }
+       ],
+       [
+        {
+         "path": "Mesh",
+         "d": 0.95,
+         "role": null,
+         "tris": 12
+        },
+        {
+         "path": "Mesh < flow-art",
+         "d": 34.13,
+         "role": null,
+         "tris": 2
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "k": "KeyA",
+     "m": {
+      "h": 1.11,
+      "back": 0.32,
+      "fov": 54.2,
+      "screen": "film",
+      "pick": [
+       [
+        {
+         "path": "Mesh < flow-art",
+         "d": 34.52,
+         "role": null,
+         "tris": 2
+        },
+        {
+         "path": "Mesh < flow-art",
+         "d": 34.52,
+         "role": null,
+         "tris": 2
+        }
+       ],
+       [
+        {
+         "path": "Mesh < flow-art",
+         "d": 33.89,
+         "role": null,
+         "tris": 2
+        },
+        {
+         "path": "Mesh < flow-art",
+         "d": 33.89,
+         "role": null,
+         "tris": 2
+        }
+       ],
+       [
+        {
+         "path": "Head < mother < Scene < Group",
+         "d": 1.26,
+         "role": null,
+         "tris": 8712
+        },
+        {
+         "path": "Head < mother < Scene < Group",
+         "d": 1.41,
+         "role": null,
+         "tris": 8712
+        }
+       ],
+       [
+        {
+         "path": "Mesh < flow-art",
+         "d": 34.2,
+         "role": null,
+         "tris": 2
+        },
+        {
+         "path": "Mesh < flow-art",
+         "d": 34.2,
+         "role": null,
+         "tris": 2
+        }
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "errors": [],
+ "doorway": {
+  "x": -19.48663698321082,
+  "lens": {
+   "x": -17.28,
+   "y": 1.71,
+   "z": 8.96,
+   "near": 0.45,
+   "fov": 56.6,
+   "arm": 0.98
+  }
+ }
+}
