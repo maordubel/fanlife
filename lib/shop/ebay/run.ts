@@ -51,6 +51,9 @@ async function shippingServices(token:string,mp:string):Promise<{home:string|nul
  throw new Error([...xml.matchAll(/<LongMessage>([^<]*)<\/LongMessage>/g)].map(m=>m[1]).join(' · ').slice(0,300)||`no services in eBay's answer (HTTP ${r.status})`)
 }
 /** each marketplace's standard tracked parcel at home and to the rest of Europe (eBay's ShippingServiceCode values) */
+/** made to order, so no barcode: eBay's documented "Does not apply" (EBAY_DE asked for the EAN field, 15.12.2026) */
+const NO_EAN=['Does not apply']
+/** each marketplace's standard tracked parcel */
 const KNOWN_SERVICES:Record<string,{home:string;abroad:string}>={EBAY_DE:{home:'DE_DHLPaket',abroad:'DE_PaketInternational'}}
 const ALL={categoryTypes:[{name:'ALL_EXCLUDING_MOTORS_VEHICLES'}]}
 /** SET UP ONCE: the policies by name (found, or made), the shipping services */
@@ -118,7 +121,7 @@ export async function listProduct(api:Ebay,d:EbayDoc,p:ShopProduct,ctx:{tree:str
  for(const v of vs){
   const aspects=fillAspects(meta,{brand:'FAN LIFE',size:v.size,colour:v.colour,words})
   if(vs.length>1)aspects[sizeName]=[v.size!]
-  await api.putItem(printSku(p.id,v.id),{condition:'NEW',availability:{shipToLocationAvailability:{quantity:10}},product:{title,description:desc.replace(/<[^>]+>/g,' ').slice(0,3900),imageUrls:images,aspects}})
+  await api.putItem(printSku(p.id,v.id),{condition:'NEW',availability:{shipToLocationAvailability:{quantity:10}},product:{title,description:desc.replace(/<[^>]+>/g,' ').slice(0,3900),imageUrls:images,aspects,ean:NO_EAN}})
  }
  const group=vs.length>1,key=`G-${p.id}`.slice(0,50)
  if(group){const common=fillAspects(meta.filter(m=>m.name!==sizeName),{brand:'FAN LIFE',colour:vs[0]!.colour,words})
@@ -137,7 +140,7 @@ export async function listPf(api:Ebay,d:EbayDoc,p:PfProduct,ctx:{tree:string;nam
  const sizeName=meta.find(m=>/size|größe|grösse|taille|taglia|talla/i.test(m.name)&&!/type|typ/i.test(m.name))?.name??'Size'
  const images=[...p.images,...(p.back?[p.back]:[])].filter(lasting).slice(0,12),group=p.sizes.length>1,key=`GF-${p.id}`.slice(0,50),skus=p.sizes.map(z=>pfSku(z.id)),words=`${title} ${p.catalogTitle} ${p.description}`
  for(const z of p.sizes){const aspects=fillAspects(meta,{brand:'FAN LIFE',size:z.label,colour:'Multicolour',words});if(group)aspects[sizeName]=[z.label]
-  await api.putItem(pfSku(z.id),{condition:'NEW',availability:{shipToLocationAvailability:{quantity:10}},product:{title,description:desc.replace(/<[^>]+>/g,' ').slice(0,3900),imageUrls:images,aspects}})}
+  await api.putItem(pfSku(z.id),{condition:'NEW',availability:{shipToLocationAvailability:{quantity:10}},product:{title,description:desc.replace(/<[^>]+>/g,' ').slice(0,3900),imageUrls:images,aspects,ean:NO_EAN}})}
  if(group){const common=fillAspects(meta.filter(m=>m.name!==sizeName),{brand:'FAN LIFE',colour:'Multicolour',words})
   await api.putGroup(key,{title,description:desc,imageUrls:images,aspects:common,variantSKUs:skus,variesBy:{aspectsImageVariesBy:[],specifications:[{name:sizeName,values:p.sizes.map(z=>z.label)}]}})}
  const offerIds:string[]=[];for(const sku of skus)offerIds.push(await upsertOffer(api,offerBody(d,sku,cat,place,price,10,desc,d.settings.policies.fulfillment!)))
@@ -271,7 +274,7 @@ export async function ebayRun(max=4):Promise<EbayDoc['runs'][number]>{
     const live=pf.products.filter(x=>x.status==='live'&&x.visible&&x.sizes.length&&nameFree(`${x.title} ${x.description}`,names))
     for(const p of live.filter(x=>!done.has(x.id)).slice(0,Math.max(0,Math.min(max,d.settings.monthlyCap-d.month.made)))){
      try{const l=await listPf(api,d,p,{tree,names});d.listings=[...d.listings.filter(x=>x.productId!==p.id),l];d.month.made++;run.listed++}
-     catch(e){d.listings=[...d.listings.filter(x=>x.productId!==p.id),{productId:p.id,sku:'',group:false,skus:[],offerIds:[],listingId:null,price:0,currency:CURRENCY[d.settings.marketplace],status:'error',error:String((e as Error).message).slice(0,300),at:new Date().toISOString()}]}}
+     catch(e){d.listings=[...d.listings.filter(x=>x.productId!==p.id),{productId:p.id,sku:'',group:false,skus:[],offerIds:[],listingId:null,price:0,currency:CURRENCY[d.settings.marketplace],status:'error',error:String((e as Error).message).slice(0,900),at:new Date().toISOString()}]}}
     const stale=live.filter(p=>{const l=d.listings.find(x=>x.productId===p.id&&x.status==='listed');return !!l&&staleListing(l,p)}).slice(0,3)
     for(const p of stale){try{const l=await listPf(api,d,p,{tree,names});d.listings=[...d.listings.filter(x=>x.productId!==p.id),l];run.repriced++}catch(e){run.notes.push(`Refreshing ${p.title}: ${(e as Error).message}`.slice(0,300))}}
    }catch(e){run.notes.push(`Full-print line: ${(e as Error).message}`)}
@@ -282,7 +285,7 @@ export async function ebayRun(max=4):Promise<EbayDoc['runs'][number]>{
     const room=Math.max(0,Math.min(max-run.listed,d.settings.monthlyCap-d.month.made)),done=new Set(d.listings.filter(l=>l.status!=='error').map(l=>l.productId))
     for(const p of pickForEbay(shop.products,names,done,room,shop.settings.promoters?.featured)){
      try{const l=await listProduct(api,d,p,{tree,rate,book,names});d.listings=[...d.listings.filter(x=>x.productId!==p.id),l];d.month.made++;run.listed++}
-     catch(e){d.listings=[...d.listings.filter(x=>x.productId!==p.id),{productId:p.id,sku:'',group:false,skus:[],offerIds:[],listingId:null,price:0,currency:CURRENCY[d.settings.marketplace],status:'error',error:String((e as Error).message).slice(0,300),at:new Date().toISOString()}]}
+     catch(e){d.listings=[...d.listings.filter(x=>x.productId!==p.id),{productId:p.id,sku:'',group:false,skus:[],offerIds:[],listingId:null,price:0,currency:CURRENCY[d.settings.marketplace],status:'error',error:String((e as Error).message).slice(0,900),at:new Date().toISOString()}]}
     }
    }
 
