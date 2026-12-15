@@ -24,7 +24,7 @@ const WOOD: Record<string, string> = {table: '#7a5234', 'kitchen-table': '#8a6a4
 export const CUT_WALL = 0.95
 
 export function dressHome(c: HomeCtx): {lights: THREE.PointLight[]; /** the scarf caught in his door: hidden once he has pulled it free */ doorScarf: THREE.Object3D
-  /** the one lens is filming: the ceiling off, the walls on its side (street and kitchen) cut down, what hangs on them away */ cut(on: boolean): void
+  /** the one lens is filming: the ceiling off, the walls on its side (street and kitchen) cut down, what hangs on them away */ cut(on: boolean, instant?: boolean): void
   /** the flat is drawn (he is in it or near its door) */ show(on: boolean): void} {
   const {plan: p, keep, std} = c
   // the whole flat in one group: the stage draws it only while he is in it or near its door (behind the facade it is never seen)
@@ -211,9 +211,15 @@ vRoughnessMapUv = hwUv;
     strip(wool, y + 0.2, y + 1.12); for (const k of [0.34, 0.62, 0.9]) strip(band, y + k, y + k + 0.08)
     for (let i = 0; i < 5; i++) { const f = new THREE.Mesh(box, wool); f.scale.set(0.02, 0.14, 0.02); f.position.set(at.x - 0.064 + i * 0.032, y + 0.13, at.z); doorScarf.add(f) }
     scene.add(doorScarf) }
-  const cut = (on: boolean) => {
-    for (const w of low) { const h = on ? Math.min(w.h, CUT_WALL) : w.h; w.m.scale.y = h; w.m.position.y = w.y0 + h / 2 }
-    for (const o of away) o.visible = !on
+  // the walls sink as he walks in and rise as he walks out (0.35 s, eased), never a pop (owner, 15.12.2026: "improve the way
+  // one enters the other screens"); called every frame, it writes only while it moves
+  let cutK = 0, cutAt = 0
+  const sinkStep = (on: boolean, instant = false) => { const now = performance.now(), dt = cutAt && !instant ? Math.min(0.1, (now - cutAt) / 1000) : 1; cutAt = now
+    const want = on ? 1 : 0; if (cutK === want) return null; cutK = Math.abs(want - cutK) < 0.01 ? want : cutK + Math.sign(want - cutK) * Math.min(Math.abs(want - cutK), dt / 0.35)
+    return cutK * cutK * (3 - 2 * cutK) }
+  const cut = (on: boolean, instant = false) => { const e = sinkStep(on, instant); if (e === null) return
+    for (const w of low) { const h = w.h + (Math.min(w.h, CUT_WALL) - w.h) * e; w.m.scale.y = h; w.m.position.y = w.y0 + h / 2 }
+    for (const o of away) o.visible = e < 0.5
   }
   let shown = true
   const show = (on: boolean) => { if (on === shown) return; shown = on; scene.visible = on; for (const l of lights) l.visible = on }
