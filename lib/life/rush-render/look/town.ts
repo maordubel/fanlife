@@ -24,6 +24,7 @@ import {decadeOf, ERA_DRESS, type Decade} from '../era'
 import {CLUB_TOWN} from '@/lib/life/flowArtSpec'
 import {townExtras, townRow, type ExtraKind, type TownRow} from './townTable'
 import {streetKit} from '@/lib/life/hood/era'
+import {fittings, hem, matchNight, planter, shirt, towel} from './balconyFinish'
 import {cover, entrance, ironwork, leaf} from './streetFinish'
 import {label, shelfShade} from './wares'
 import {districtOf, relief, profiles} from './relief'
@@ -265,13 +266,29 @@ export function dressTown(x: TownCtx): Town {
     const railM = inst(new THREE.PlaneGeometry(1, 1), keep(new THREE.MeshStandardMaterial({map: railTex, transparent: true, alphaTest: 0.4, side: THREE.DoubleSide, roughness: 0.5, metalness: 0.4})), slabs.length, G)
     slabs.forEach(([px, y, z, ry, w, d], i) => { put(slabM, i, px, y, z, ry, w, 0.17, d); put(railM, i, px - Math.sign(px) * (d / 2 - 0.04), y + 0.55, z, ry, w, 1.0, 1) })
     slabM.count = railM.count = slabs.length; slabM.castShadow = !lite; slabM.receiveShadow = true
+    // Close the sides of each projecting slab. One instance for each return.
+    if (district && slabs.length) {
+      const railEnd = inst(new THREE.PlaneGeometry(1, 1), railM.material as THREE.Material, slabs.length * 2, G)
+      let end = 0
+      for (const [px, y, z, , w, d] of slabs) {
+        for (const sign of [-1, 1]) put(railEnd, end++, px, y + .55, z + sign * (w / 2 - .02), 0, d - .08)
+      }
+      railEnd.count = end
+    }
     // retractable awnings: striped canvas sloping out from under the slab above, the valance hanging at its edge
     const portCanvas: [string, string][] = [['#59717d', '#dddeda'], ['#75838b', '#e4e0d9'], ['#55636d', '#b9c3c4'], ['#798482', '#d2d3cc'], ['#6b777d', '#e4dfd5']]
-    const awTex = (district === 'pir' ? portCanvas : AWN[row.town === 'ath' ? 'ath' : row.balconies === 'bauhaus' ? 'tlv' : 'other']).map(([a, b]) => keep(canvasTex(128, 64, g => { const n = 10; for (let k = 0; k < n; k++) { g.fillStyle = ok(k % 2 ? b : a, '#9a968c'); g.fillRect(k * 128 / n, 0, 128 / n, 64) } g.fillStyle = 'rgba(0,0,0,.16)'; g.fillRect(0, 52, 128, 12) })))
+    const awTex = (district === 'pir' ? portCanvas : AWN[row.town === 'ath' ? 'ath' : row.balconies === 'bauhaus' ? 'tlv' : 'other']).map(([a, b]) => keep(canvasTex(128, 64, g => { const n = 10; for (let k = 0; k < n; k++) { g.fillStyle = ok(k % 2 ? b : a, '#9a968c'); g.fillRect(k * 128 / n, 0, 128 / n, 64) } g.fillStyle = 'rgba(0,0,0,.16)'; g.fillRect(0, 52, 128, 12)
+      if (district) {
+        for (let j = 0; j < 10; j++) {
+          g.fillStyle = 'rgba(32,26,25,.15)'; g.fillRect(j * 12.8, 0, 1, 64)
+          g.fillStyle = 'rgba(255,255,255,.2)'; g.fillRect(j * 12.8 + 1, 0, 1, 64)
+        }
+        g.fillStyle = 'rgba(32,26,25,.24)'; g.fillRect(0, 60, 128, 1)
+      } })))
     awTex.forEach((t, k) => {
       const mine = awn.filter(a => a.k === k); if (!mine.length) return
       const sheet = inst(new THREE.PlaneGeometry(1, 1), keep(new THREE.MeshStandardMaterial({map: t, side: THREE.DoubleSide, roughness: 0.9, emissive: C('#3a2416'), emissiveIntensity: 0.25})), mine.length, G)
-      const val = inst(new THREE.PlaneGeometry(1, 1), keep(new THREE.MeshStandardMaterial({map: t, side: THREE.DoubleSide, roughness: 0.9})), mine.length, G)
+      const val = inst(district === 'ath' && !lite ? hem() : new THREE.PlaneGeometry(1, 1), keep(new THREE.MeshStandardMaterial({map: t, side: THREE.DoubleSide, roughness: 0.9})), mine.length, G)
       mine.forEach((a, i) => { const angle = 0.43 + 0.24 * Math.sin(a.z * 1.7 + a.y), out = 1.4 * Math.cos(angle), drop = 1.4 * Math.sin(angle)
         if (!district) {
           put(sheet, i, a.px - a.s * 0.675, a.y - 0.42, a.z, -a.s * Math.PI / 2, a.w, 1.4, 1, -Math.PI / 2 + 0.62)
@@ -283,10 +300,18 @@ export function dressTown(x: TownCtx): Town {
       sheet.count = val.count = mine.length
     })
     // plants in pots on the rails (never where green is a rival's)
-    { const pg = painted([[new THREE.CylinderGeometry(0.16, 0.12, 0.3, 8).translate(0, 0, 0), '#9a5a3e'], [new THREE.IcosahedronGeometry(0.3, 1).translate(0, 0.32, 0), '#3d5f34'], [new THREE.IcosahedronGeometry(0.2, 1).translate(0.15, 0.5, 0.1), '#4e7040']])
-      const pm = inst(pg, vc(), plants.length, G); plants.forEach(([px, y, z], i) => put(pm, i, px, y, z, r2() * 6, 1, 0.8 + r2() * 0.6, 1)); pm.count = plants.length }
+    { const pg = painted(district ? planter(lite, district === 'pir') : [[new THREE.CylinderGeometry(0.16, 0.12, 0.3, 8).translate(0, 0, 0), '#9a5a3e'], [new THREE.IcosahedronGeometry(0.3, 1).translate(0, 0.32, 0), '#3d5f34'], [new THREE.IcosahedronGeometry(0.2, 1).translate(0.15, 0.5, 0.1), '#4e7040']])
+      const pm = inst(pg, vc(), plants.length, G)
+      plants.forEach(([px, y, z], i) => {
+        const angle = r2() * 6, h = .8 + r2() * .6
+        const base = row.balconies === 'bauhaus' ? y - (district === 'ptk' ? 1.015 : 0) : y - .235
+        const offset = !district ? 0 : row.balconies === 'poly' ? .19 : row.balconies === 'bauhaus' ? (district === 'ptk' ? .06 : -.15) : .15
+        put(pm, i, px - Math.sign(px) * offset, district ? base + .14 * h : y, z, angle, 1, h, 1)
+      })
+      pm.count = plants.length
+    }
     // air-conditioners on brackets
-    const acM = inst(painted([[fb(0.8, 0.52, 0.32, 0, 0, 0), '#d2d3cf'], [new THREE.CylinderGeometry(0.17, 0.17, 0.02, 14).rotateX(Math.PI / 2).translate(0.12, 0, 0.17), '#55585e']]), vc({roughness: 0.55}), ac.length, G)
+    const acM = inst(painted(district ? fittings(lite) : [[fb(0.8, 0.52, 0.32, 0, 0, 0), '#d2d3cf'], [new THREE.CylinderGeometry(0.17, 0.17, 0.02, 14).rotateX(Math.PI / 2).translate(0.12, 0, 0.17), '#55585e']]), vc({roughness: 0.55}), ac.length, G)
     ac.forEach(([px, y, z, ry], i) => put(acM, i, px, y, z, ry)); acM.count = ac.length; if (eraKit.ac) acM.userData.era = eraKit.ac
     // trisim: the slatted roller shutter, at every height between open and shut
     const triTex = keep(canvasTex(64, 128, g => { for (let y = 0; y < 128; y += 5) { g.fillStyle = '#d9d4c8'; g.fillRect(0, y, 64, 4); g.fillStyle = '#8f8a80'; g.fillRect(0, y + 4, 64, 1) } }))
@@ -323,20 +348,50 @@ export function dressTown(x: TownCtx): Town {
     dM.count = dG.count = doors.length
     // laundry on a line, moving in the wind
     const lc = ['#e8e4dc', '#9fb4c8', '#c88a7a', '#d8d0c4', '#8a9a8a', '#ece8e0'].map(c => ok(c, '#d8d2c6'))
-    const lnMat = keep(new THREE.MeshStandardMaterial({color: '#ffffff', side: THREE.DoubleSide, roughness: 0.95}))
+    const lnMat = keep(new THREE.MeshStandardMaterial({color: '#ffffff', side: THREE.DoubleSide, roughness: .95,
+      map: district ? keep(canvasTex(128, 148, shirt)) : null, alphaTest: district ? .44 : 0}))
     const windU = {value: 0}
     lnMat.onBeforeCompile = sh => { sh.uniforms.uWind = windU; sh.vertexShader = 'uniform float uWind;\n' + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
       float ph = instanceMatrix[3].x * .7 + instanceMatrix[3].z * 1.3; float hang = 1. - uv.y;
       transformed.z += (sin(uWind * 2.6 + ph) * .7 + sin(uWind * 5.3 + ph * 2.) * .3) * .14 * hang;
       transformed.x += sin(uWind * 3.1 + ph + position.x * 4.) * .03 * hang;`) }
     lnMat.customProgramCacheKey = () => 'town-laundry'
-    const lnM = inst(new THREE.PlaneGeometry(0.55, 0.75).translate(0, -0.375, 0), lnMat, laundry.length * 3, G); let li = 0
-    for (const [px, y, z, ry] of laundry) for (let k = 0; k < 3; k++) { put(lnM, li, px, y, z - 0.75 + k * 0.7, ry, 0.8 + r2() * 0.5, 0.8 + r2() * 0.5, 1); lnM.setColorAt(li, C(lc[Math.floor(r2() * lc.length)]!)); li++ }
+    const lnM = inst(new THREE.PlaneGeometry(district ? .64 : .55, .75, district && !lite ? 6 : 1, district && !lite ? 4 : 1).translate(0, -0.375, 0), lnMat, laundry.length * 3, G); let li = 0
+    const stripe = district && laundry.length ? keep(lnMat.clone()) : null
+    if (stripe) {
+      stripe.map = keep(canvasTex(128, 148, towel))
+      stripe.onBeforeCompile = lnMat.onBeforeCompile
+      stripe.customProgramCacheKey = lnMat.customProgramCacheKey
+    }
+    const towels = stripe ? inst(lnM.geometry, stripe, laundry.length, G) : null
+    let ti = 0
+    for (const [px, y, z, ry] of laundry) for (let k = 0; k < 3; k++) {
+      const cloth = k === 1 && towels ? towels : lnM
+      const slot = cloth === lnM ? li++ : ti++
+      const w = .8 + r2() * (district ? .24 : .5), h = .8 + r2() * .5
+      put(cloth, slot, px, y, z - (district ? .7 : .75) + k * .7, ry, w, h, 1)
+      cloth.setColorAt(slot, C(lc[Math.floor(r2() * lc.length)]!))
+    }
     lnM.count = li
-    const wire: number[] = []; for (const [px, y, z] of laundry) wire.push(px, y + 0.02, z - 1.2, px, y + 0.02, z + 1.2)
+    if (towels) towels.count = ti
+    if (district && laundry.length) {
+      const pegs = inst(fb(.026, .085, .04, 0, 0, 0), std('#b89b78'), laundry.length * 6, G)
+      let j = 0
+      for (const [px, y, z] of laundry) for (const k of [-1, 0, 1]) for (const s of [-1, 1]) {
+        put(pegs, j++, px, y + .005, z + k * .7 + s * .104)
+      }
+      pegs.count = j
+    }
+    const wire: number[] = []
+    for (const [px, y, z] of laundry) {
+      wire.push(px, y + .02, z - 1.2, px, y + .02, z + 1.2)
+      if (district) for (const end of [-1.2, 1.2]) {
+        wire.push(px, y + .02, z + end, Math.sign(px) * walk, y + .02, z + end)
+      }
+    }
     if (wire.length) { const wg = keep(new THREE.BufferGeometry()); wg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(wire), 3)); G.add(new THREE.LineSegments(wg, keep(new THREE.LineBasicMaterial({color: '#2a2a30'})))) }
     // a match night: TVs flickering blue in a few windows
-    const tvM = inst(new THREE.PlaneGeometry(1.1, 1.3), keep(new THREE.MeshBasicMaterial({color: '#ffffff', toneMapped: false})), tvs.length, G)
+    const tvM = inst(new THREE.PlaneGeometry(1.1, 1.3), keep(new THREE.MeshBasicMaterial({map: district && tvs.length ? keep(canvasTex(192, 224, matchNight)) : null, color: '#ffffff', toneMapped: false})), tvs.length, G)
     tvs.forEach(([px, y, z, ry], i) => put(tvM, i, px, y, z, ry)); tvM.count = tvs.length
     const tvK = tvs.map(() => ({v: 0.6, to: 0.6, at: 0}))
     flick = (t: number) => { windU.value = t; tvK.forEach((k, i) => { if (t > k.at) { k.to = 0.35 + rnd() * 0.9; k.at = t + 0.08 + rnd() * 0.5 } k.v += (k.to - k.v) * 0.35; tvM.setColorAt(i, C('#6f9cff').multiplyScalar(k.v)) }); if (tvM.instanceColor) tvM.instanceColor.needsUpdate = true }

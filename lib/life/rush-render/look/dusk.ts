@@ -17,6 +17,7 @@ import {decadeOf, lampTone} from '../era'
 import {dressTown, shopTexture, shutterTexture, signMarks, type Front, type Town} from './town'
 import {coachwork, roadWheel, reflectStreet} from './vehicleFinish'
 import {ironwork} from './streetFinish'
+import {drapes, louvres} from './balconyFinish'
 import {districtOf} from './relief'
 import {townRow} from './townTable'
 import {balloonColours} from './balloons'
@@ -232,7 +233,7 @@ export function dressDusk(x: DuskCtx): Dusk {
     add(new THREE.LineSegments(wg, keep(new THREE.LineBasicMaterial({color: '#1c1b22'})))) }
 
   /* ---- facades: cornices, pilasters, rooftops, balconies, awnings, lit shop fronts ---- */
-  let fallbackBalconies: THREE.InstancedMesh
+  const fallbackDetails: THREE.InstancedMesh[] = []
   { const B = x.blocks
     const cornice = instanced(box, std('#d9d1c4'), B.length), tank = instanced(keep(new THREE.CylinderGeometry(0.9, 0.9, 1.7, 10)), std('#6d727c'), B.length * 2), acs = instanced(box, std('#8a8f98'), B.length * 3)
     const pil = instanced(box, std('#b9b0a2'), B.length * 2)
@@ -263,7 +264,7 @@ export function dressDusk(x: DuskCtx): Dusk {
         q.setFromEuler(e.set(0, s > 0 ? Math.PI : 0, s * 0.25 * (s > 0 ? -1 : 1))); void idx
         im.setMatrixAt(idx, m4.compose(p3.set(s * (walk - 0.85), 2.75, zz), q, s3.set(1, 1, 1))) } }
     }
-    fallbackBalconies = bals
+    fallbackDetails.push(bals)
     cornice.count = ci; tank.count = ti; acs.count = ai; pil.count = pi; bals.count = bi; shops.count = si; shut.count = hi; awnA.count = a1; awnB.count = a2
     front.push(cornice, tank, acs, pil, bals, shops, shut) }
 
@@ -307,13 +308,27 @@ export function dressDusk(x: DuskCtx): Dusk {
     const fb = (w: number, h: number, d: number, px: number, py: number, pz: number) => new THREE.BoxGeometry(w, h, d).translate(px, py, pz)
     const frameG = keep(mergeGeometries([fb(1.42, 0.09, 0.14, 0, 0.84, 0.06), fb(1.42, 0.09, 0.14, 0, -0.84, 0.06), fb(0.09, 1.7, 0.14, -0.66, 0, 0.06), fb(0.09, 1.7, 0.14, 0.66, 0, 0.06), fb(0.05, 1.6, 0.06, 0, 0, 0.03), fb(1.62, 0.09, 0.3, 0, -0.93, 0.15)])!)
     const frames = instanced(frameG, std(x.allowed([TROW.facade.frames])[0] ?? '#e4ddd0', {roughness: 0.7}), rows.length)
-    const shutG = keep(mergeGeometries([fb(0.5, 1.6, 0.05, -0.98, 0, 0.05), fb(0.5, 1.6, 0.05, 0.98, 0, 0.05)])!), shutters = instanced(shutG, std('#ffffff', {roughness: 0.8}), rows.length)
+    const shutG = keep(mergeGeometries([fb(0.5, 1.6, 0.05, -0.98, 0, 0.05), fb(0.5, 1.6, 0.05, 0.98, 0, 0.05)])!), shutters = instanced(shutG, std('#ffffff', {map: districtOf(x.clubId) ? keep(canvasTex(96, 256, louvres)) : null, roughness: 0.8}), rows.length)
     const acG = keep(new THREE.BoxGeometry(0.8, 0.5, 0.45)), acu = instanced(acG, std('#c9ccd2', {roughness: 0.6}), rows.length)
     const shCols = x.allowed([...TROW.facade.shutters]), shP = shCols.length ? 0.3 : 0; let fi = 0, si = 0, ai = 0
     for (const r of rows) { put(frames, fi++, r.px, r.py, r.pz, 1, 1, 1, -r.s * Math.PI / 2)
       if (rnd() < shP) { put(shutters, si, r.px, r.py, r.pz, 1, 1, 1, -r.s * Math.PI / 2); shutters.setColorAt(si, C(pick(shCols))); si++ }
       if (rnd() < 0.1) put(acu, ai++, r.px - r.s * 0.4, r.py - 1.35, r.pz, 1, 1, 1, -r.s * Math.PI / 2) }
     frames.count = fi; shutters.count = si; acu.count = ai; front.push(frames, shutters, acu)
+    if (districtOf(x.clubId) && rows.length) {
+      const cloth = keep(canvasTex(160, 200, drapes))
+      const curtains = instanced(keep(new THREE.PlaneGeometry(1.23, 1.59)),
+        std('#ffffff', {map: cloth, alphaTest: .5, roughness: 1, emissive: '#35291f', emissiveMap: cloth}), rows.length)
+      let count = 0
+      for (const r of rows) {
+        const phase = Math.sin(r.pz * 7 + r.py * 4 + r.s)
+        if (phase < .22) continue
+        put(curtains, count, r.px - r.s * .047, r.py, r.pz, 1, 1, 1, -r.s * Math.PI / 2)
+        curtains.setColorAt(count++, C(phase > .8 ? '#fbf7f2' : '#c4ccd5'))
+      }
+      curtains.count = count
+      front.push(curtains)
+    }
     // drainpipes and cables between the facades
     const pipes = instanced(keep(new THREE.CylinderGeometry(0.06, 0.06, 1, 8)), std('#6a6a70', {metalness: 0.4}), B.length)
     B.forEach((b, i) => put(pipes, i, Math.sign(b.x) * (walk - 0.12), b.h / 2, b.z - b.w / 2 + 0.95, 1, b.h, 1)); front.push(pipes)
@@ -325,7 +340,8 @@ export function dressDusk(x: DuskCtx): Dusk {
     for (const r of rows) if (r.py > 4 && rnd() < 0.18) { const o = -r.s * 0.95
       if (green && pn < 258 && rnd() < 0.6) { put(pl, pn++, r.px + o, r.py - 0.2, r.pz - 0.4, 1, 1.2, 1); put(pl, pn++, r.px + o, r.py - 0.2, r.pz + 0.4, 1, 1.2, 1) }
       else if (ln2 < 120) { put(ln, ln2, r.px + o, r.py + 0.1, r.pz, 1, 1, 1, -r.s * Math.PI / 2); ln.setColorAt(ln2, C(pick(lc))); ln2++ } }
-    pl.count = pn; ln.count = ln2; front.push(pl, ln) }
+    // Keep the legacy draws for fallback towns only. Consume the same random stream.
+    pl.count = pn; ln.count = ln2; front.push(pl, ln); fallbackDetails.push(pl, ln) }
 
   /* ---- street furniture: bins, benches, scooters, bus stops; bay lines and contact shadows ---- */
   const blobT = keep(canvasTex(64, 64, g => { const r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(0,0,0,.7)'); r.addColorStop(0.6, 'rgba(0,0,0,.35)'); r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64) }, false))
@@ -485,7 +501,7 @@ export function dressDusk(x: DuskCtx): Dusk {
     town = dressTown({scene: group, level, town: townId, row: districtOf(x.clubId) ? TROW : undefined, clubId: x.clubId ?? '', lite, year, keep, rnd, glowTex, banned: x.banned, taken})
     town.fronts(x.blocks.map(b => ({s: Math.sign(b.x), zc: b.z, W: b.w, H: b.h, floors: Math.max(1, Math.floor((b.h - 1) / 3.2))})))
     // Retire fallback balconies only once the local architecture is built.
-    if (districtOf(x.clubId)) fallbackBalconies.count = 0
+    if (districtOf(x.clubId)) for (const mesh of fallbackDetails) mesh.count = 0
   } catch { town = null }
 
   const resize = (w: number, h: number) => refl.getRenderTarget().setSize(Math.max(64, Math.floor(w * mirrorScale)), Math.max(64, Math.floor(h * mirrorScale)))
