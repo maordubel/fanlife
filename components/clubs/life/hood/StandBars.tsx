@@ -86,3 +86,20 @@ export function ConcourseBar({w, view, companion, onMeet, onEnter, looked, onLoo
     </section>
   )
 }
+
+/** U16 · the local pitch (to two, courtGame.ts): Pass (a give-and-go, once a chance), Shoot, and the stick that moves him */
+export function PitchBar({w, onPass, onShoot, canPass}: {w: W; canPass: boolean; onPass: () => void; onShoot: () => void}) {
+  useEffect(() => {
+    const key = (e: KeyboardEvent) => { if (!e.repeat && e.key.toLowerCase() === 'q') { e.preventDefault(); onPass() } }
+    window.addEventListener('keydown', key); return () => window.removeEventListener('keydown', key)
+  }, [onPass])
+  return (
+    <section className={css.pitch} aria-label={w('hood.pitch.title')} data-life="hood-pitch">
+      <p className={css.move} data-life="hood-pitch-move"><span aria-hidden="true" className={css.stick} />{w('hood.pitch.move')}<small>{w('hood.pitch.move.how')}</small></p>
+      <div className={css.acts} data-two="true">
+        <button type="button" className={css.btn + ' min-h-tap'} data-life="hood-pitch-pass" disabled={!canPass} onClick={onPass}><kbd>{w('hood.terrace.key.join')}</kbd>{w('hood.pitch.pass')}</button>
+        <button type="button" className={css.btn + ' ' + css.main + ' min-h-tap'} data-life="hood-pitch-shoot" onClick={onShoot}><kbd>{w('hood.terrace.key.beat')}</kbd>{w('hood.pitch.shoot')}</button>
+      </div>
+    </section>
+  )
+}

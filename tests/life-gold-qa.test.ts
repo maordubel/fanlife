@@ -37,14 +37,7 @@ const SCREENS: Readonly<Record<string, readonly string[]>> = {
   U39: ['Play', 'Pause', 'Skip', 'Close'],
 }
 /** the labels of screens the game does not have yet in the bible's form, each with why (QA 14.12.2026) */
-const OPEN: Readonly<Record<string, string>> = {
-  'U16 Pass': 'the audit asked for “Pass back” on the street pass; the local-pitch sheet is not built',
-  'U17 Remember': 'the aftermath card has Continue only', 'U19 Explore archive': 'the club shop links the archive from the heritage case (U22)',
-  'U32 District': 'one map (U31); no city/world map with travel yet', 'U32 Travel': 'as above',
-  'U35 Aim': 'Last Square plays as the tile-flick act, labelled by the act shell', 'U35 Hold and release': 'as above',
-  'U36 Hold aerial': 'the aerial is dragged on the radio itself; the tap way is “Tune”',
-  'U37 Choose seat': 'travel is told by the chapter, not a seat sheet', 'U37 Board': 'as above',
-}
+const OPEN: Readonly<Record<string, string>> = {}
 
 describe('20_SCREENS · the exact primary labels', () => {
   it('every label of every screen is a word of the game, or is listed as open with its reason', () => {

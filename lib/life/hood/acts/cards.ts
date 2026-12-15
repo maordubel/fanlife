@@ -138,12 +138,24 @@ const pasteStraight = (s: Stk) => Math.abs(s.angle) <= STK.straight * (1 - 0.2 *
 const stkResult = (s: Stk): ActResult => ({grade: s.fooled === 0 && pasteStraight(s) ? 'clean' : 'part', flags: {'script:F06:audit': s.caught, 'script:F08:paste': pasteStraight(s) ? 'straight' : 'crooked'}, keep: null})
 
 /* ─────────── TILE FLICK · M04: flick a double along the paving to stop nearest the wall; too hard bends it ─────────── */
-export type Tile = Core<'tile-flick'> & {card: Pt; vel: number; moving: boolean; rival: number; best: number | null; flicks: number; bent: number; swipe: {p: Pt; t: number} | null}
+export type Tile = Core<'tile-flick'> & {card: Pt; vel: number; moving: boolean; rival: number; best: number | null; flicks: number; bent: number; swipe: {p: Pt; t: number} | null; /** U35 · the aim across the lane (−0.3 … 0.3) and the power being held (when the hold began) */ aim?: number; charge?: number | null}
 export const TILE = {wall: 0.12, startY: 0.88, decel: 1.6, bendV: 0.35, flicks: 3, limitS: 45} as const
 export const tile = (seed: number, lv = 0): Tile => ({extra: true, act: 'tile-flick', v: 'tiles', phase: 'tiles', t: 0, done: false, lv, card: {x: 0.5, y: TILE.startY}, vel: 0, moving: false, rival: (0.04 + seeded(seed)() * 0.08) * (1 - 0.2 * lv), best: null, flicks: 0, bent: 0, swipe: null})
 /** the speed that stops a card `d` short of the wall */
 export const flickFor = (d: number) => Math.sqrt(2 * TILE.decel * Math.max(0, TILE.startY - TILE.wall - d))
 const flick = (s: Tile, v: number): Cue[] => { s.vel = clamp(v, 0.2, 2.5); s.moving = true; return ['click'] }
+/** U35 · Aim: one step across the lane, round and back (−0.3 … 0.3) */
+export function tileAim(s: Tile): Cue[] { if (s.done || s.moving) return []; const a = Math.round(((s.aim ?? 0) + 0.1) * 10) / 10; s.aim = a > 0.3 ? -0.3 : a; return ['tick'] }
+/** U35 · the power while it is held: rises and falls (0 … 1) so the release is the skill */
+export const tilePower = (s: Pick<Tile, 'charge' | 't'>): number => (s.charge === null || s.charge === undefined ? 0 : 0.5 - 0.5 * Math.cos(Math.PI * ((s.t - s.charge) / 0.9)))
+/** U35 · Hold and release: press starts the power, release flicks with it */
+export function tileHold(s: Tile, on: boolean): Cue[] {
+  if (s.done || s.moving) return []
+  if (on) { s.charge = s.t; return [] }
+  if (s.charge === null || s.charge === undefined) return []
+  const p = tilePower(s); s.charge = null
+  return flick(s, 0.2 + p * 2.3)
+}
 function tileInput(s: Tile, i: ActInput): Cue[] {
   if (s.done || s.moving) return []
   if (i.k === 'down') { s.swipe = {p: i.p, t: i.t}; return [] }
@@ -159,9 +171,11 @@ function tileStep(s: Tile, dt: number): Cue[] {
   s.t += dt
   const ev: Cue[] = []
   if (s.moving) {
-    s.card.y -= s.vel * dt; s.vel -= TILE.decel * dt
+    s.card.y -= s.vel * dt; s.card.x += (s.aim ?? 0) * s.vel * dt * 0.5; s.vel -= TILE.decel * dt
     let stopped = false
-    if (s.card.y <= TILE.wall) { if (s.vel > TILE.bendV) { s.bent++; ev.push('bounce') } else { s.best = 0; ev.push('tick') } s.card.y = TILE.wall; stopped = true }
+    // aimed off the lane: it slides off the stones and counts for nothing
+    if (Math.abs(s.card.x - 0.5) > 0.32) { ev.push('bounce'); stopped = true }
+    else if (s.card.y <= TILE.wall) { if (s.vel > TILE.bendV) { s.bent++; ev.push('bounce') } else { s.best = 0; ev.push('tick') } s.card.y = TILE.wall; stopped = true }
     else if (s.vel <= 0) { const d = s.card.y - TILE.wall; s.best = s.best === null ? d : Math.min(s.best, d); ev.push('tick'); stopped = true }
     if (stopped) { s.moving = false; s.vel = 0; s.flicks++; s.card = {x: 0.5, y: TILE.startY}; s.rival *= 0.75; if (s.flicks >= TILE.flicks) { s.done = true; ev.push(won(s) ? 'crowd-roar' : 'gauge-down') } }
   }

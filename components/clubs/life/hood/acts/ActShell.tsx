@@ -9,7 +9,7 @@
  * words and the HUD move into a side panel. Reduced motion: no stamp drop, no pulse, the numbers simply change.
  * The pure half (timings, stars, stat, story line) is `lib/life/hood/acts/shell.ts`; words come in through `w`.
  */
-import {useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode} from 'react'
+import {useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode} from 'react'
 import {COUNT, countBeat, introGoalKey, starsOf, type ShellHud, type ShellPhase} from '@/lib/life/hood/acts/shell'
 import type {Tier} from '@/lib/life/hood/acts/juice'
 import {sfx} from '@/lib/life/hood/sfx'
@@ -43,7 +43,10 @@ export function useActFlow(o: {reduced?: boolean; onGo?: () => void} = {}) {
 
 export type ShellOutcome = {tier: Tier; stat: {key: string; vars: Record<string, string>} | null; story: string; progress: number}
 
-export function ActShell({w, act, flow, hud, streak = 0, outcome, canRetry, reduced = false, aspect, playfield, tapLabel, onTap, onRetry, onContinue, onLeave, hint}: {
+export function ActShell({w, act, flow, hud, streak = 0, outcome, canRetry, reduced = false, aspect, playfield, tapLabel, onTap, onRetry, onContinue, onLeave, hint, controls = [], onControl}: {
+  /** the act's own controls (U35, U36): labels already in words, held or tapped, with a fill when they carry a value */
+  controls?: readonly {id: string; label: string; hold?: boolean; value: number | null}[]
+  onControl?: (id: string, on: boolean) => void
   w: W
   act: string
   flow: ReturnType<typeof useActFlow>
@@ -95,6 +98,10 @@ export function ActShell({w, act, flow, hud, streak = 0, outcome, canRetry, redu
             <div className={css.sideHead}><p className={css.kicker}>{title}</p><p className={css.goalSmall}>{goal}</p></div>
             {phase === 'play' && <Hud w={w} hud={hud} streak={streak} reduced={reduced} where="side" />}
             <p className={css.hint} aria-live="polite" data-life="act-hint">{hint ?? ''}</p>
+            {controls.length > 0 && <div className={css.ctls} data-n={controls.length}>{controls.map(c => (
+              <button key={c.id} type="button" className={css.ctl + ' min-h-tap'} data-life={`act-ctl-${c.id}`} disabled={phase !== 'play'}
+                style={c.value === null ? undefined : {'--v': Math.abs(c.value) <= 1 ? Math.abs(c.value) : 1} as CSSProperties}
+                {...(c.hold ? {onPointerDown: (e: ReactPointerEvent<HTMLButtonElement>) => { e.currentTarget.setPointerCapture(e.pointerId); onControl?.(c.id, true) }, onPointerUp: () => onControl?.(c.id, false), onPointerCancel: () => onControl?.(c.id, false)} : {onClick: () => onControl?.(c.id, true)})}>{c.label}</button>))}</div>}
             <div className={css.row}>
               <button type="button" className={css.assist} data-life="act-tap" disabled={phase !== 'play'} onClick={onTap}><HandIcon /><span>{tapLabel}</span></button>
               <button type="button" className={css.leave} data-life="act-done" onClick={onLeave} aria-label={w('story.act.leave')}><CloseIcon /></button>

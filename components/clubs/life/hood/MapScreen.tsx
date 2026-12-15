@@ -48,7 +48,7 @@ function PlaceArt({id}: {id: string}) {
   )
 }
 
-export function MapScreen({w, run, waypoint, wayLabel, onWaypoint, onClose, onTab, accent, mapKey, reduced, givers = [], clock, year = null, keeps = [], target = null, objective = '', club = null, beat = null}: {w: W; run: HoodRun; waypoint: PlaceId | null; wayLabel: string; onWaypoint: (id: PlaceId | null) => void; onClose: () => void; onTab: () => void; accent: string; mapKey: number; reduced: boolean; givers?: MapGiver[]; aerial?: MapAerial | null; /** the street's own clock (daylight.ts), so the map tells the same hour as the HUD */ clock?: string
+export function MapScreen({w, run, waypoint, wayLabel, onWaypoint, onClose, onTab, onCity, accent, mapKey, reduced, givers = [], clock, year = null, keeps = [], target = null, objective = '', club = null, beat = null}: {w: W; run: HoodRun; waypoint: PlaceId | null; wayLabel: string; onWaypoint: (id: PlaceId | null) => void; onClose: () => void; onTab: () => void; /** U32: the city map */ onCity?: () => void; accent: string; mapKey: number; reduced: boolean; givers?: MapGiver[]; aerial?: MapAerial | null; /** the street's own clock (daylight.ts), so the map tells the same hour as the HUD */ clock?: string
   /** the club, whose real city is drawn round the district (lib/life/hood/city) */ club?: string | null
   /** the city place the story points at now (city/beats.ts) */ beat?: BeatTarget | null
   /** the street's year (the life's age), so the map shows the decade */ year?: number | null; /** the memories he keeps (the Box) */ keeps?: readonly string[]; /** what the HUD arrow points at, and its words */ target?: Target | null; objective?: string}) {
@@ -252,7 +252,7 @@ export function MapScreen({w, run, waypoint, wayLabel, onWaypoint, onClose, onTa
       <header className={css.top}>
         <button type="button" className={'min-h-tap ' + css.iconBtn} aria-label={w('hood.back')} onClick={onClose}><Icon n="back" /></button>
         <div className={css.cartouche}><h1>{w('hood.map.title')}</h1><small>{C ? `${w(`city.town.${C.city}`)} · ${w(eraKey(A.year))}` : w(eraKey(A.year))}</small></div>
-        <div className={css.tabs}><button type="button" className={css.tab} aria-current="true">{w('hood.pause.map')}</button><button type="button" className={css.tab} onClick={onTab}>{w('hood.pause.bag')}</button></div>
+        <div className={css.tabs}><button type="button" className={css.tab} aria-current="true">{w('hood.pause.map')}</button><button type="button" className={css.tab} onClick={onTab}>{w('hood.pause.bag')}</button>{onCity && <button type="button" className={css.tab} data-life="hood-map-city" onClick={onCity}>{w('hood.map.city')}</button>}</div>
       </header>
 
       <div className={css.tools}>

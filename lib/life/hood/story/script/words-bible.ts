@@ -84,4 +84,7 @@ export const BIBLE_ACT_WORDS: Record<string, string> = {
   'story.act.react.clean.0': '{who}: “Not a thing wrong. I’ll remember that.”', 'story.act.react.clean.1': '{who}: “Now that’s how it’s done.”', 'story.act.react.clean.2': '{who}: “Who taught you that? Not me.”',
   'story.act.react.scrappy.0': '{who}: “Rough, but it’s done.”', 'story.act.react.scrappy.1': '{who}: “We got there. Just about.”', 'story.act.react.scrappy.2': '{who}: “Not pretty. Nobody saw.”',
   'story.act.react.missed.0': '{who}: “Never mind. Next time.”', 'story.act.react.missed.1': '{who}: “Didn’t happen today. It happens.”', 'story.act.react.missed.2': '{who}: “Leave it. Come on.”',
+  // U35 Last Square and U36 Radio tuning: the acts' own controls (acts/controls.ts)
+  'story.act.radio-dial.ctl.down': '‹ Tune', 'story.act.radio-dial.ctl.up': 'Tune ›', 'story.act.radio-dial.ctl.aerial': 'Hold aerial',
+  'story.act.tile-flick.ctl.aim': 'Aim', 'story.act.tile-flick.ctl.power': 'Hold and release',
 }
