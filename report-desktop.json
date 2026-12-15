@@ -1,0 +1,204 @@
+{
+ "club": "hapoel-petah-tikva",
+ "size": "desktop",
+ "acts": [
+  {
+   "act": "chalk-goal",
+   "card": false,
+   "played": false,
+   "result": null,
+   "barks": [],
+   "hints": [],
+   "overflow": false,
+   "tapPx": null,
+   "errors": [
+    "shot page.screenshot: Timeout 60000ms exceeded.\nCall log:\n  - taking page screenshot\n"
+   ],
+   "seconds": 209
+  },
+  {
+   "act": "cup-table",
+   "card": true,
+   "played": true,
+   "result": {
+    "stat": null,
+    "story": null,
+    "again": false
+   },
+   "barks": [],
+   "hints": [],
+   "overflow": false,
+   "tapPx": null,
+   "errors": [
+    "shot page.screenshot: Timeout 60000ms exceeded.\nCall log:\n  - taking page screenshot\n"
+   ],
+   "seconds": 2005
+  },
+  {
+   "act": "dust-trials",
+   "card": true,
+   "played": true,
+   "result": {
+    "stat": "105% there",
+    "story": "Your name is on the card. Training is Tuesdays.",
+    "again": false
+   },
+   "barks": [],
+   "hints": [
+    "“Good. Again.”",
+    "“Now you’re flying!”",
+    "“Clean as a whistle.”",
+    "“Yours! Shoulder in, that’s it.”"
+   ],
+   "overflow": false,
+   "tapPx": null,
+   "errors": [],
+   "seconds": 273
+  },
+  {
+   "act": "platform-run",
+   "card": true,
+   "played": true,
+   "result": {
+    "stat": "95% there",
+    "story": "You made our bus. Singing all the way home.",
+    "again": false
+   },
+   "barks": [],
+   "hints": [
+    "“Oi! Watch it, son.”"
+   ],
+   "overflow": false,
+   "tapPx": null,
+   "errors": [],
+   "seconds": 199
+  },
+  {
+   "act": "concourse-walk",
+   "card": true,
+   "played": true,
+   "result": {
+    "stat": "100% there",
+    "story": "You climbed the last steps together.",
+    "again": false
+   },
+   "barks": [],
+   "hints": [],
+   "overflow": false,
+   "tapPx": null,
+   "errors": [],
+   "seconds": 188
+  },
+  {
+   "act": "crate-shift",
+   "card": true,
+   "played": true,
+   "result": {
+    "stat": "100% there",
+    "story": "The cab money went back first. You sleep better.",
+    "again": false
+   },
+   "barks": [],
+   "hints": [
+    "“Now you’ve got it. Keep the beat.”",
+    "“Other pallet, chief.”",
+    "“First wages. Don’t spend it all at once.”"
+   ],
+   "overflow": false,
+   "tapPx": null,
+   "errors": [],
+   "seconds": 375
+  },
+  {
+   "act": "touchline-mic",
+   "card": true,
+   "played": true,
+   "result": {
+    "stat": "69% there",
+    "story": "The number went by. The studio called it.",
+    "again": true
+   },
+   "barks": [],
+   "hints": [
+    "“Ignore them. Eyes on my hand.”",
+    "“Board’s up. Find his number.”",
+    "“Wrong man. Wrap it.”"
+   ],
+   "overflow": false,
+   "tapPx": null,
+   "errors": [],
+   "seconds": 382
+  },
+  {
+   "act": "dads-pace",
+   "card": true,
+   "played": true,
+   "result": {
+    "stat": "60% there",
+    "story": "Step for step. He talked the whole way.",
+    "again": true
+   },
+   "barks": [],
+   "hints": [
+    "“Where’s the fire?”",
+    "“Walk with me, not behind me.”"
+   ],
+   "overflow": false,
+   "tapPx": null,
+   "errors": [],
+   "seconds": 383
+  },
+  {
+   "act": "cuff-roll",
+   "card": true,
+   "played": true,
+   "result": {
+    "stat": "100% there",
+    "story": "Neat cuffs. It looks like it was always yours.",
+    "again": false
+   },
+   "barks": [],
+   "hints": [
+    "“Like a page. Good.”"
+   ],
+   "overflow": false,
+   "tapPx": null,
+   "errors": [],
+   "seconds": 251
+  },
+  {
+   "act": "keepsake-give",
+   "card": true,
+   "played": true,
+   "result": {
+    "stat": "104% there",
+    "story": "The shirt is theirs now. You don’t ask for it back.",
+    "again": false
+   },
+   "barks": [],
+   "hints": [
+    "“Your shirt? Are you sure?”"
+   ],
+   "overflow": false,
+   "tapPx": null,
+   "errors": [],
+   "seconds": 148
+  },
+  {
+   "act": "encore-beat",
+   "card": true,
+   "played": true,
+   "result": {
+    "stat": "86% there",
+    "story": "Loose, but loud. Nobody minded.",
+    "again": true
+   },
+   "barks": [],
+   "hints": [],
+   "overflow": false,
+   "tapPx": null,
+   "errors": [],
+   "seconds": 219
+  }
+ ]
+}
