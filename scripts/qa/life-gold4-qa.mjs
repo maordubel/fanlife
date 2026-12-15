@@ -93,13 +93,23 @@ try {
   await shot('5-reopened')
   await sh(() => document.querySelector('[data-life="hood-archive-close"]')?.click()); await sleep(800)
   await sh(() => window.__hoodShell.go({t: 'back'})); await settle()
+  // Help (27) and Settings (keys, full screen, captions, meter)
+  await sh(() => window.__hoodShell.go({t: 'open', to: 'pause'})); await sleep(1500); await shot('7-pause')
+  await sh(() => window.__hoodShell.go({t: 'open', to: 'help'})); await sleep(1500); await shot('7-help')
+  note('help', await sh(() => document.querySelector('[data-life="hood-help"]')?.textContent?.slice(0, 300)))
+  const inp = await page.$('[data-life="hood-help-search"]'); if (inp) { await inp.fill('radio'); await sleep(800); await shot('7-help-search') }
+  note('help-cards', await sh(() => document.querySelectorAll('[data-life^="hood-help-card-"]').length))
+  await sh(() => window.__hoodShell.go({t: 'back'})); await sleep(800)
+  await sh(() => window.__hoodShell.go({t: 'open', to: 'settings'})); await sleep(1500); await shot('7-settings')
+  note('keys', await sh(() => !!document.querySelector('[data-life="hood-keys"]')))
+  await sh(() => window.__hoodShell.go({t: 'back'})); await sleep(600); await sh(() => window.__hoodShell.go({t: 'resume'})); await settle()
   // the arc acts
   for (const id of ['raid-slip', 'drum-tempo', 'guarantee-sign', 'crest-kit', 'lost-child', 'leaflet-ledger', 'combo-two', 'exhibition']) {
     await sh(i => window.__hoodShell.act(i), id); await sleep(2500)
     await shot(`6-${id}-intro`)
     await sh(() => document.querySelector('[data-life="act-play"]')?.click()); await sleep(2500)
     await shot(`6-${id}-play`)
-    for (let k = 0; k < 80; k++) { const done = await sh(() => { if (document.querySelector('[data-life="act-story"]')) return true; document.querySelector('[data-life="act-tap"]')?.click(); return false }); if (done) break; await sleep(300) }
+    for (let k = 0; k < 160; k++) { const done = await sh(() => { if (document.querySelector('[data-life="act-story"]')) return true; document.querySelector('[data-life="act-tap"]')?.click(); return false }); if (done) break; await sleep(300) }
     await shot(`6-${id}-result`)
     note(`act-${id}`, await sh(() => ({open: !!document.querySelector('[data-life="hood-act"]'), over: document.documentElement.scrollWidth > innerWidth, story: document.querySelector('[data-life="act-story"]')?.textContent ?? null})))
     for (let k = 0; k < 4; k++) { await sh(() => document.querySelector('[data-life="act-continue"], [data-life="act-done"], [data-life="act-skip"]')?.click()); await sleep(900) }
