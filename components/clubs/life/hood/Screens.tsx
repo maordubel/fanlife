@@ -140,7 +140,7 @@ function Switch({label, on, onChange, w}: {label: string; on: boolean; onChange:
 export const SETTINGS_TABS = ['controls', 'graphics', 'audio', 'access', 'awake'] as const
 export type SettingsTab = typeof SETTINGS_TABS[number]
 
-export function Settings({w, s, quality, onChange, onBack, hud}: {w: W; s: HoodSettings; quality: 'lite' | 'high'; onChange: (s: HoodSettings) => void; onBack: () => void; /** his HUD rows for a tab (HudSettings) */ hud?: (part: 'controls' | 'graphics' | 'access') => ReactNode}) {
+export function Settings({w, s, quality, onChange, onBack, hud, keys}: {w: W; /** Controls: his own keys (KeyBindsRow) */ keys?: ReactNode; s: HoodSettings; quality: 'lite' | 'high'; onChange: (s: HoodSettings) => void; onBack: () => void; /** his HUD rows for a tab (HudSettings) */ hud?: (part: 'controls' | 'graphics' | 'access') => ReactNode}) {
   useHoldLane()
   const [tab, setTab] = useState<SettingsTab>('controls')
   const tabsEl = useRef<HTMLDivElement>(null)
@@ -165,6 +165,7 @@ export function Settings({w, s, quality, onChange, onBack, hud}: {w: W; s: HoodS
           {tab === 'controls' && <>
             <Switch w={w} label={w('hood.set.invert')} on={s.invert} onChange={v => onChange({...s, invert: v})} />
             {hud?.('controls')}
+            {keys}
           </>}
           {tab === 'graphics' && <>
             <div className={css.lgRow}><span id="lg-quality">{w('hood.set.quality')}</span>

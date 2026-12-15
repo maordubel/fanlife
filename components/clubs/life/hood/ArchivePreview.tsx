@@ -7,6 +7,7 @@
 import {useEffect, useRef, useState, type PointerEvent as PE} from 'react'
 import {CardBtn, LgCard} from './card/Card'
 import st from './archive.module.css'
+import {popGuard} from '@/lib/life/hood/keymap'
 import {current, drag, failed, key, pinch, retry, step, swipeEnd, toggleZoom, wheel, type Preview} from '@/lib/life/hood/archivePreview'
 
 export function ArchivePreview({w, preview, onChange, onClose, onFull}: {w: (k: string) => string; preview: Preview; onChange: (p: Preview) => void; onClose: () => void; onFull: () => void}) {
@@ -19,10 +20,10 @@ export function ArchivePreview({w, preview, onChange, onClose, onFull}: {w: (k: 
   // the browser's back closes the preview, not the game
   useEffect(() => {
     const mark = {lifeArchive: true}
-    try { history.pushState(mark, '') } catch { /* a sandboxed frame: the close button still works */ }
+    try { history.pushState({...(history.state ?? {}), ...mark}, '') } catch { /* a sandboxed frame: the close button still works */ }
     const back = () => onClose()
     window.addEventListener('popstate', back)
-    return () => { window.removeEventListener('popstate', back); try { if ((history.state as {lifeArchive?: boolean} | null)?.lifeArchive) history.back() } catch { /* nothing to undo */ } }
+    return () => { window.removeEventListener('popstate', back); try { if ((history.state as {lifeArchive?: boolean} | null)?.lifeArchive) { popGuard.skip++; history.back() } } catch { /* nothing to undo */ } }
   }, [onClose])
   useEffect(() => {
     const k = (e: KeyboardEvent) => { const r = key(live.current, e.key); if (r === 'close') { e.preventDefault(); onClose() } else if (r !== live.current) { e.preventDefault(); onChange(r) } }

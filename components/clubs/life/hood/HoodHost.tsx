@@ -180,6 +180,8 @@ import {ArchivePreview} from './ArchivePreview'
 import {PerfMeter} from './PerfMeter'
 import {SoundCap} from './SoundCap'
 import {HelpGuide} from './HelpGuide'
+import {KeyBindsRow} from './KeyBindsRow'
+import {backStep, holdsBack, popGuard, stickOf, translate, type KeyBinds} from '@/lib/life/hood/keymap'
 import {lookPrompt} from '@/lib/life/hood/help/prompts'
 import {capOf, capShowing, crowdRose, type Cap} from '@/lib/life/hood/soundCaption'
 import {kitPictures, openPreview, reopen, ticketOf, TICKET_KEY, type Preview} from '@/lib/life/hood/archivePreview'
@@ -214,8 +216,8 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   /** leaving for the real shop: the checkpoint first (realShop.ts) */
   const [leave, setLeave] = useState<Leave | null>(null)
   // U09: the archive preview over the heritage case (archivePreview.ts)
-  const [archiveP, setArchiveP] = useState<Preview | null>(null), archiveRef = useRef<Preview | null>(null)
-  archiveRef.current = archiveP
+  const [archiveP, setArchiveP] = useState<Preview | null>(null), archiveRef = useRef<Preview | null>(null), leaveRef = useRef<Leave | null>(null), closeShopRef = useRef<() => void>(() => {})
+  archiveRef.current = archiveP; leaveRef.current = leave
   /** the last checkpoint failed to reach storage: Pause says so instead of saved */
   const [unsaved, setUnsaved] = useState(false)
   /** U34: the save failed (once per run of failures, unless he chose to play on offline); U30: the last session was cut off */
@@ -335,7 +337,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   const [looking, setLooking] = useState<string | null>(null), lookingRef = useRef<string | null>(null)
   /** the entry (entry.ts): the card over the street (who you are, previously), the first minutes' one hint, the chapters he has already heard of */
   const shownCard = useRef<string | null>(null), hintRef = useRef<FirstHintId | null>(null)
-  const hintLater = useRef(false), backRef = useRef(false)
+  const hintLater = useRef(false), backRef = useRef(false), bindsRef = useRef<KeyBinds>({}), padRef = useRef({a: false, start: false, on: false})
   const [entry, setEntry] = useState<EntryView | null>(null), [hint, setHint] = useState<{step: FirstHintId; text: string} | null>(null), firstRef = useRef<{t0: number; x: number; z: number; moved: number; talked: boolean} | null>(null), heardRef = useRef<string[] | null>(null)
   const freshRef = useRef<string[]>([]), shirtRef = useRef<string | null>(null)
   const steerRef = useRef<SteerFrame | null>(null), wayRef = useRef<{x: number; z: number} | null>(null)
@@ -350,7 +352,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   const reducedEff = reduced || settings.reduced || osReduced
   const reducedRef = useRef(reducedEff); reducedRef.current = reducedEff
   const touchRef = useRef(touch); touchRef.current = touch
-  soundOn.current = settings.sound; musicVol.current = settings.music; capOn.current = settings.captions !== false
+  soundOn.current = settings.sound; musicVol.current = settings.music; capOn.current = settings.captions !== false; bindsRef.current = settings.keys ?? {}
   useEffect(() => {
     // synthesised cues only (sound.ts); browsers refuse audio nobody asked for, so the first gesture wakes it
     const wake = () => { if (!soundOn.current) return; if (!soundRef.current) soundRef.current = new LifeSound(); soundRef.current.wake() }
@@ -563,6 +565,33 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
     return {anchor, from: Math.hypot(from.u, from.v) > 14 ? {u: 0, y: 0, v: 0} : {u: from.u, y: 0, v: from.v}}
   }, [shell.screen === 'spray']) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (shell.screen === 'playing') backRef.current = false }, [shell.screen])
+  // the picture's context lost (GOLD 22): pause and save at once; three.js rebuilds on restore, the life is the canonical state
+  useEffect(() => {
+    const c = canvasRef.current
+    if (!c) return
+    const lost = (e: Event) => { e.preventDefault(); persist(true); if (shellRef.current.screen === 'playing') go({t: 'open', to: 'pause'}); showBanner('minor', w('hood.gl.lost')) }
+    const back = () => showBanner('minor', w('hood.gl.back'))
+    c.addEventListener('webglcontextlost', lost); c.addEventListener('webglcontextrestored', back)
+    return () => { c.removeEventListener('webglcontextlost', lost); c.removeEventListener('webglcontextrestored', back) }
+  }, [ready, persist, go, showBanner, w])
+  // the browser's back (keymap.ts → backStep): the top panel closes, then the game pauses, then (from the pause) he leaves
+  useEffect(() => {
+    if (!holdsBack(shell.screen)) return
+    try { if (!(history.state as {lifeHood?: boolean} | null)?.lifeHood) history.pushState({...(history.state ?? {}), lifeHood: true}, '') } catch { /* a frame that refuses history: the buttons still work */ }
+  }, [shell.screen])
+  useEffect(() => {
+    const pop = () => {
+      if (popGuard.skip > 0) { popGuard.skip--; return }
+      if (archiveRef.current) return // the archive preview closes itself
+      const step = backStep(shellRef.current.screen, !!leaveRef.current || sheetRef.current)
+      if (step === 'close') { if (leaveRef.current) setLeave(null); else if (sheetRef.current) { setPeopleOpen(false); setHub(false); setDesk(null) } else if (shellRef.current.screen === 'store') closeShopRef.current(); else go({t: 'back'}) }
+      else if (step === 'pause') { persist(true); go({t: 'open', to: 'pause'}) }
+    }
+    window.addEventListener('popstate', pop)
+    const pad = () => { padRef.current.on = true }
+    window.addEventListener('gamepadconnected', pad)
+    return () => { window.removeEventListener('popstate', pop); window.removeEventListener('gamepadconnected', pad) }
+  }, [go, persist])
   // back from the full archive: the life was reloaded at its checkpoint; the same picture opens again, once (26 P0)
   useEffect(() => {
     if (shell.screen !== 'playing') return
@@ -1310,11 +1339,19 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
     window.addEventListener('resize', redraw)
     const pad = (): Input => {
       const k = keys.current
+      // a pad (keymap.ts): the left stick past its deadzone walks, A uses, B runs, Start pauses
+      let gx = 0, gy = 0, gRun = false
+      const gp = padRef.current.on && typeof navigator !== 'undefined' && navigator.getGamepads ? [...navigator.getGamepads()].find(g => !!g) : null
+      if (gp) { const st = stickOf(gp.axes[0] ?? 0, gp.axes[1] ?? 0); gx = st.x; gy = st.y; gRun = !!gp.buttons[1]?.pressed
+        const a = !!gp.buttons[0]?.pressed, start = !!gp.buttons[9]?.pressed
+        if (a && !padRef.current.a) act.current = true
+        if (start && !padRef.current.start && shellRef.current.screen === 'playing') go({t: 'open', to: 'pause'})
+        padRef.current.a = a; padRef.current.start = start }
       // up on the stick is away from the lens (steer.ts): the frame is taken when he pushes and held while he holds
-      const raw = {x: (k.KeyD || k.ArrowRight ? 1 : 0) - (k.KeyA || k.ArrowLeft ? 1 : 0) + stick.current.x, y: (k.KeyS || k.ArrowDown ? 1 : 0) - (k.KeyW || k.ArrowUp ? 1 : 0) + stick.current.y}
+      const raw = {x: (k.KeyD || k.ArrowRight ? 1 : 0) - (k.KeyA || k.ArrowLeft ? 1 : 0) + stick.current.x + gx, y: (k.KeyS || k.ArrowDown ? 1 : 0) - (k.KeyW || k.ArrowUp ? 1 : 0) + stick.current.y + gy}
       steerRef.current = steerFrame(steerRef.current, raw, stageRef.current?.viewYaw() ?? Math.PI)
       const {x, z} = toWorld(raw, steerRef.current.ref)
-      return {x, z, sprint: !!(k.ShiftLeft || k.ShiftRight) || sprintRef.current, act: act.current}
+      return {x, z, sprint: !!(k.ShiftLeft || k.ShiftRight) || sprintRef.current || gRun, act: act.current}
     }
     const frame = (now: number) => {
       raf = requestAnimationFrame(frame)
@@ -1692,8 +1729,10 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
 
   /* the keyboard */
   useEffect(() => {
-    const down = (e: KeyboardEvent) => {
-      const scr = shellRef.current.screen, t = e.target as HTMLElement | null
+    const down = (e0: KeyboardEvent) => {
+      const scr = shellRef.current.screen, t = e0.target as HTMLElement | null
+      // his own keys (keymap.ts): the rest of this handler reads the default codes
+      const e = {code: translate(e0.code, bindsRef.current), repeat: e0.repeat, preventDefault: () => e0.preventDefault()}
       if (e.code === 'Escape') {
         e.preventDefault()
         if (sheetRef.current) { setPeopleOpen(false); setHub(false); setDesk(null); return }
@@ -1716,7 +1755,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
         if (e.code === 'KeyB') go(scr === 'bag' ? {t: 'back'} : {t: 'open', to: 'bag'})
       }
     }
-    const up = (e: KeyboardEvent) => { keys.current[e.code] = false }
+    const up = (e: KeyboardEvent) => { keys.current[translate(e.code, bindsRef.current)] = false; keys.current[e.code] = false }
     const blur = () => { keys.current = {} }
     window.addEventListener('keydown', down); window.addEventListener('keyup', up); window.addEventListener('blur', blur)
     return () => { window.removeEventListener('keydown', down); window.removeEventListener('keyup', up); window.removeEventListener('blur', blur) }
@@ -1861,6 +1900,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   }
   const shopCtx = () => { const s = playRef.current.state; return {clubId: club.id, things: club.things, ward: wardRef.current?.state ?? wardState, money: s.money, week: s.week, day: s.day, born: club.born, age: s.age} }
   const closeShop = () => { setShopNow(null); go({t: 'back'}) }
+  closeShopRef.current = closeShop
   const openShop = (shop: ShopId, mode: ShopMode) => { setShopNow({shop, mode}); go({t: 'open', to: 'store'}) }
   const archiveList = () => kitPictures(storeOf('club', shopCtx()).heritage, club.things?.wing?.name ?? club.id)
   const storyYear = () => (club.born ?? 0) + playRef.current.state.age
@@ -2026,7 +2066,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       {screen === 'dialogue' && talkNode && <Talk portrait={talkNode.who} face={talk!.script.narration ? null : faceOf(talkNode.who)} key={`${talk!.script.who}-${talkNode.id}`} node={talkNode} name={talk!.script.narration ? w('story.complication') : names[talkNode.who] ?? ''} w={w} reduced={reducedEff} onGo={onGo} onChoose={onChoose} onLeave={endTalk} onTyping={v => { typingRef.current = v }} />}
       {screen === 'playing' && caps.length > 0 && <div className={css.lgCaps} role="log" aria-label={w('hood.amb.label')}>{caps.map(c => <p key={c.id} ref={el => { capEls.current[c.id] = el }} className={css.lgCap}>{w(c.key)}</p>)}</div>}
       {screen === 'pause' && <Pause welcome={backRef.current} captions={settings.captions !== false} onCaptions={() => changeSettings({...settings, captions: settings.captions === false})} onPeople={() => setPeopleOpen(true)} onShops={() => setHub(true)} onPhoto={() => { setShot(null); setPhotoMode(true); go({t: 'resume'}) }} unsaved={unsaved} thought={thoughtText(play)} onCupboard={() => go({t: 'open', to: 'cupboard'})} w={w} mark={mark} crest={club.things?.crest ?? null} club={club.skin.name} name={shell.name} onResume={() => go({t: 'resume'})} onMap={() => { setMapKey(k => k + 1); go({t: 'open', to: 'map'}) }} onBag={() => go({t: 'open', to: 'bag'})} onSettings={() => go({t: 'open', to: 'settings'})} onHelp={() => go({t: 'open', to: 'help'})} onQuit={() => { persist(true); setSavedName(shell.name); go({t: 'quit'}) }} cloud={cloud} onCloud={() => setCloudOpen(true)} />}
-      {screen === 'settings' && <Settings w={w} s={settings} quality={qualityEff} onChange={changeSettings} onBack={() => go({t: 'back'})} hud={part => <HudSettings w={w} p={hudPrefs} onReplay={() => { replayTips(storeRef.current as never); hintLater.current = false; if (hudPrefs.tips === 'off') changeHud({...hudPrefs, tips: 'on'}) }} onChange={changeHud} part={part} />} />}
+      {screen === 'settings' && <Settings w={w} s={settings} quality={qualityEff} onChange={changeSettings} onBack={() => go({t: 'back'})} hud={part => <HudSettings w={w} p={hudPrefs} onReplay={() => { replayTips(storeRef.current as never); hintLater.current = false; if (hudPrefs.tips === 'off') changeHud({...hudPrefs, tips: 'on'}) }} onChange={changeHud} part={part} />} keys={<KeyBindsRow w={w} binds={settings.keys ?? {}} onChange={b => changeSettings({...settings, keys: b})} />} />}
       {screen === 'help' && <HelpGuide w={w} onBack={() => go({t: 'back'})} />}
       {screen === 'map' && cityOpen && <CityMap w={w} club={club.id} year={streetYear ?? CITY_TODAY} canTravel={tripNow({age: play.state.age, matchday: play.state.day === 6, busy: !!play.plan, flags: play.state.flags})}
         onDistrict={() => setCityOpen(false)} onClose={() => { setCityOpen(false); go({t: 'back'}) }}
