@@ -45,7 +45,7 @@ export function TerraceBar({w, seed, assist, reduced, paused, onEnd, onCue}: {w:
   }) // eslint-disable-line react-hooks/exhaustive-deps
   const s = st.current, line = terraceSay(s)
   return (
-    <section className={css.terrace} aria-label={w('hood.terrace.title')} data-life="hood-terrace" hidden={paused} data-done={s.done ?? undefined} data-flash={flash ?? undefined}>
+    <section className={css.terrace} aria-label={w('hood.terrace.title')} data-life="hood-terrace" data-joined={s.joined} hidden={paused} data-done={s.done ?? undefined} data-flash={flash ?? undefined}>
       <div className={css.crowd} onPointerDown={e => { press.current = {x: e.clientX} }}
         onPointerUp={e => { const p = press.current; press.current = null; if (p && Math.abs(e.clientX - p.x) > 36) turn(e.clientX > p.x ? 1 : -1) }}>
         {s.sections.map((x, k) => (

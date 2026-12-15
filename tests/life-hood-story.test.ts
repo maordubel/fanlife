@@ -103,9 +103,11 @@ function liveInTheHood(clubId: string, sl: StoryLevel, run: HoodRun, seed: numbe
 }
 
 describe('the hood plays the story', {timeout: 600_000}, () => {
-  for (const id of CORE_CLUB_IDS) it(`${id}: a bot lives the whole life, six to forty-eight, in the street, always with a mission ahead`, async () => {
+  // (one test per club and seed: a whole life is minutes of synchronous play, and a test that long starves the worker's
+  // report channel — CI failed twice on "Timeout calling onTaskUpdate" with every test green)
+  for (const id of CORE_CLUB_IDS) for (const seed of [1, 2]) it(`${id} seed ${seed}: a bot lives the whole life, six to forty-eight, in the street, always with a mission ahead`, async () => {
     const {hood, nights} = await clubOf(id)
-    for (const seed of [1, 2]) {
+    {
       const sl = storyLevel(hoodLevel(hood, seed)), run = startHood(sl.level)
       const t0 = Date.now(), life = liveInTheHood(id, sl, run, seed * 7919 + [...id].reduce((h, c) => h * 31 + c.charCodeAt(0) | 0, 7), nights)
       console.log(`${id} seed ${seed}: ${life.missions.length} missions, ${life.frames} frames, ${Date.now() - t0} ms`)
