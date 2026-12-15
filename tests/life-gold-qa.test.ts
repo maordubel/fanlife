@@ -38,9 +38,6 @@ const SCREENS: Readonly<Record<string, readonly string[]>> = {
 }
 /** the labels of screens the game does not have yet in the bible's form, each with why (QA 14.12.2026) */
 const OPEN: Readonly<Record<string, string>> = {
-  'U14 Join chant': 'the terrace is played by its acts (terrace-echo, encore-beat), not a three-button sheet',
-  'U14 Keep beat': 'as above', 'U14 Switch section': 'no section switch in the stand yet',
-  'U15 Meet': 'the concourse meeting is a talk in the street, not a sheet', 'U15 Enter stand': 'the gate is walked through, not pressed',
   'U16 Pass': 'the audit asked for “Pass back” on the street pass; the local-pitch sheet is not built',
   'U17 Remember': 'the aftermath card has Continue only', 'U19 Explore archive': 'the club shop links the archive from the heritage case (U22)',
   'U32 District': 'one map (U31); no city/world map with travel yet', 'U32 Travel': 'as above',
