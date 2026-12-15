@@ -7,16 +7,17 @@ import type {HoodRun, JobState} from './run'
 import type {PlaceId} from './types'
 import {newLife} from './story/director'
 import {ROUTES, STAGES, type StoryState} from './story/types'
+import {readBinds} from './keymap'
 
 /** the story's own part of a save: the director's state, and where the open mission stands in the street */
 export type StorySave = {state: StoryState; /** the open mission's approach, as `mission/approach` */ plan: string | null; /** the complication's answer, once given */ choice: string | null}
 export type HoodSave = {v: 1; name: string; job: JobState; step: number; got: boolean[]; x: number; z: number; /** which way he faced (absent in older saves: he faces up the street) */ heading?: number; t: number; waypoint: PlaceId | null; wear: boolean; /** absent in a save from before the story: such a save starts the story at its beginning */ story?: StorySave; /** the street's clock, minutes of the day (absent in a save from before the day turned: it opens on the matchday afternoon) */ clock?: number; /** THE ALBUM's stickers found in the street, by id, in the order found */ cards?: string[]; /** the kit years bought off the kiosk rail (cupboard.ts) */ shirts?: number[]; /** the same shirts by their kit-index id (kitIds.ts): the id holds when the archive is re-cut */ kits?: string[]; /** the story day of the last slip filled in (slip.ts) */ slip?: string; /** when this copy was written (ms since 1970): a tie-break between devices (cloud.ts) */ at?: number; /** the cloud revision this copy last agreed with (0: never synced) */ rev?: number; /** the life as it stood before the decision now being played (story/miss.ts): Try again puts it back */ miss?: MissSnap}
 /** the snapshot taken before a decision that can be missed: the mission, and the whole save as it stood (never itself holding a snapshot) */
 export type MissSnap = {mission: string; at: HoodSave}
-export type HoodSettings = {sound: boolean; invert: boolean; quality: 'lite' | 'high' | null; reduced: boolean; /** the score's volume, 0..1 (music.ts): off, low or normal */ music: number; /** keep the screen awake while playing (lifecycle.ts, wake.ts) */ keepAwake: boolean; /** the performance meter over the game (perf.ts) */ perf?: boolean}
+export type HoodSettings = {sound: boolean; invert: boolean; quality: 'lite' | 'high' | null; reduced: boolean; /** the score's volume, 0..1 (music.ts): off, low or normal */ music: number; /** keep the screen awake while playing (lifecycle.ts, wake.ts) */ keepAwake: boolean; /** the performance meter over the game (perf.ts) */ perf?: boolean; /** story sounds as words, sound on or off (soundCaption.ts); absent: on */ captions?: boolean; /** his own keys (keymap.ts) */ keys?: import('./keymap').KeyBinds}
 export type Store = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>
 
-export const DEFAULT_SETTINGS: HoodSettings = {sound: true, invert: false, quality: null, reduced: false, music: 0.8, keepAwake: true}
+export const DEFAULT_SETTINGS: HoodSettings = {sound: true, invert: false, quality: null, reduced: false, music: 0.8, keepAwake: true, captions: true}
 /** the three music steps the settings offer */
 export const MUSIC_STEPS = {off: 0, low: 0.45, full: 0.8} as const
 export const saveKey = (clubId: string): string => `fanlife.life.hood.v1.${clubId}`
@@ -128,7 +129,7 @@ export function readSettings(store: Store | null): HoodSettings {
   try {
     const o = JSON.parse(store?.getItem(settingsKey) ?? 'null') as Partial<HoodSettings> | null
     if (!o) return {...DEFAULT_SETTINGS}
-    return {sound: o.sound !== false, invert: o.invert === true, quality: o.quality === 'lite' || o.quality === 'high' ? o.quality : null, reduced: o.reduced === true, music: typeof o.music === 'number' && Number.isFinite(o.music) ? Math.max(0, Math.min(1, o.music)) : DEFAULT_SETTINGS.music, keepAwake: o.keepAwake !== false, perf: o.perf === true}
+    return {sound: o.sound !== false, invert: o.invert === true, quality: o.quality === 'lite' || o.quality === 'high' ? o.quality : null, reduced: o.reduced === true, music: typeof o.music === 'number' && Number.isFinite(o.music) ? Math.max(0, Math.min(1, o.music)) : DEFAULT_SETTINGS.music, keepAwake: o.keepAwake !== false, perf: o.perf === true, captions: o.captions !== false, keys: readBinds((o as {keys?: unknown}).keys)}
   } catch { return {...DEFAULT_SETTINGS} }
 }
 export function writeSettings(store: Store | null, s: HoodSettings): void { try { store?.setItem(settingsKey, JSON.stringify(s)) } catch { /* not saved */ } }

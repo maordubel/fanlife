@@ -31,15 +31,15 @@ try {
   const page = await ctx.newPage(); page.on('pageerror', e => errs.push(String(e.message).slice(0, 200)))
   const shot = async n => { await page.screenshot({path: path.join(out, `${size}-${n}.jpg`), type: 'jpeg', quality: 80, timeout: 120000}).catch(e => errs.push('shot ' + e.message.slice(0, 60))) }
   const sh = (fn, ...a) => page.evaluate(fn, ...a).catch(e => { errs.push('eval ' + String(e.message).slice(0, 80)); return null })
-  const url = `${base}/qa/life-world?club=${process.env.QA_CLUB || 'hapoel-tel-aviv'}&start=play&quality=lite&clock=16:40&chapter=the-way-in`
+  const url = `${base}/qa/life-world?club=${process.env.QA_CLUB || 'hapoel-tel-aviv'}&start=play&quality=lite&clock=16:40`
   const boot = async () => {
     await page.goto(url, {waitUntil: 'domcontentloaded', timeout: 180000})
     await page.waitForFunction(() => !!window.__hood && !!window.__hoodShell, null, {timeout: 240000, polling: 1000}); await sleep(6000)
-    for (let k = 0; k < 40; k++) {
+    await sleep(4000)
+    for (let k = 0; k < 60; k++) {
       const st = await page.evaluate(() => {
         if (window.__hoodShell.archive) return 'archive'
-        const hud = document.querySelector('[data-life="hood-job"]'), r = hud?.getBoundingClientRect()
-        if (hud && r && r.width > 0 && !document.querySelector('[role="dialog"]')) return 'street'
+        if (window.__hoodShell.screen === 'playing' && !document.querySelector('[role="dialog"]')) return 'street'
         const b = [...document.querySelectorAll('button')].find(b => /continue|got it|skip|start|play|later|carry on|walk on|back to the street/i.test((b.textContent || '') + ' ' + (b.getAttribute('aria-label') || '')) && b.offsetParent)
         if (b) { b.click(); return 'clicked' } return 'wait' }).catch(() => 'wait')
       if (st === 'street' || st === 'archive') return st
@@ -73,7 +73,7 @@ try {
     await page.mouse.move(cx, cy); await page.mouse.wheel(0, -200); await sleep(500); note('after-wheel', await sh(() => window.__hoodShell.archive?.zoom))
   }
   // browser back closes it, the game stays
-  await page.goBack({timeout: 15000}).catch(e => errs.push('back ' + e.message.slice(0, 60))); await sleep(2500)
+  if (await sh(() => !!window.__hoodShell.archive)) await page.goBack({timeout: 15000}).catch(e => errs.push('back ' + e.message.slice(0, 60))); await sleep(2500)
   note('after-back', await sh(() => ({archive: !!window.__hoodShell.archive, screen: window.__hoodShell.screen, url: location.pathname})))
   // open again → full archive → leave card and ticket
   await sh(() => window.__hoodShell.photo(1)); await sleep(1500)

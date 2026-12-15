@@ -3,3 +3,6 @@
 .meter b { font-size: 1.1rem; }
 .meter[data-ok='false'] b { color: var(--lg-deny, var(--life-scene-awning-cream)); }
 .meter button { min-block-size: 44px; margin-block-start: 4px; border: 1px solid currentColor; border-radius: 4px; background: transparent; color: inherit; font: inherit; }
+/* a story sound as words: centred above the controls, never over the joystick */
+.cap { position: fixed; inset-inline: 0; margin-inline: auto; inline-size: max-content; max-inline-size: 80vw; inset-block-end: calc(232px + env(safe-area-inset-bottom)); margin-block: 0; padding: 4px 10px; border-radius: 4px; font: italic 600 .9rem/1.3 var(--font-courier), ui-monospace, monospace; background: color-mix(in srgb, var(--life-scene-black) 68%, transparent); color: var(--life-scene-awning-cream); pointer-events: none; text-align: center; }
+@media (min-width: 900px) { .cap { inset-block-end: calc(110px + env(safe-area-inset-bottom)); } }

@@ -45,7 +45,7 @@ export function Title({w, mark, crest, club, clubHref, hasSave, saveName, onCont
         <button type="button" className={css.lgBtn + ' ' + css.lgIn} style={{'--i': 4 + i++} as React.CSSProperties} onClick={onSettings}>{w('hood.title.settings')}<Icon n="chevron" /></button>
         <Link href={clubHref} className={css.lgBtn + ' ' + css.lgIn} data-quiet="true" style={{'--i': 4 + i++, textDecoration: 'none'} as React.CSSProperties}>{w('hood.title.club')}<Icon n="back" /></Link>
       </div>
-      <p className={css.lgFoot}>{hasSave && saveName ? w('hood.title.saved', {name: saveName}) : ''}</p>
+      <p className={css.lgFoot} data-life="hood-title-foot">{hasSave ? [saveName ? w('hood.title.saved', {name: saveName}) : '', w('hood.title.continue.sub')].filter(Boolean).join(' · ') : ''}</p>
       <CloudLine w={w} cloud={cloud} onCloud={onCloud} />
     </section>
   )
@@ -98,11 +98,11 @@ export function Cinematic({lines, w, reduced, onBeat, onDone, ms = 2800}: {lines
   )
 }
 
-export function Pause({w, mark, crest, club, name, thought, onResume, onMap, onBag, onCupboard, onSettings, onHelp, onQuit, cloud, onCloud, unsaved = false, onShops, onPhoto, onPeople}: {/** U11: people & work */ onPeople?: () => void; /** U13: the shops, as places to walk to */ onShops?: () => void; /** U27: photo mode */ onPhoto?: () => void; /** the last checkpoint did not reach this device's storage: never say saved (GOLD U34) */ unsaved?: boolean; cloud?: 'off' | 'out' | 'in'; onCloud?: () => void; w: W; mark?: string | null; crest?: string | null; club: string; name: string; /** the one line he leaves with (resume.ts → thoughtOf) */ thought?: string | null; onResume: () => void; onMap: () => void; onBag: () => void; onCupboard?: () => void; onSettings: () => void; onHelp: () => void; onQuit: () => void}) {
+export function Pause({w, mark, crest, club, name, thought, captions, onCaptions, welcome, onResume, onMap, onBag, onCupboard, onSettings, onHelp, onQuit, cloud, onCloud, unsaved = false, onShops, onPhoto, onPeople}: {/** back from another tab or app (GOLD 27) */ welcome?: boolean; /** U10: captions and visual sound cues, one tap */ captions?: boolean; onCaptions?: () => void; /** U11: people & work */ onPeople?: () => void; /** U13: the shops, as places to walk to */ onShops?: () => void; /** U27: photo mode */ onPhoto?: () => void; /** the last checkpoint did not reach this device's storage: never say saved (GOLD U34) */ unsaved?: boolean; cloud?: 'off' | 'out' | 'in'; onCloud?: () => void; w: W; mark?: string | null; crest?: string | null; club: string; name: string; /** the one line he leaves with (resume.ts → thoughtOf) */ thought?: string | null; onResume: () => void; onMap: () => void; onBag: () => void; onCupboard?: () => void; onSettings: () => void; onHelp: () => void; onQuit: () => void}) {
   useHoldLane()
   const first = useRef<HTMLButtonElement | null>(null)
   useEffect(() => { first.current?.focus({preventScroll: true}) }, [])
-  const items: [string, () => void, 'chevron' | 'map' | 'bag' | 'back', boolean?][] = [[w('hood.pause.resume'), onResume, 'chevron', true], [w('hood.pause.map'), onMap, 'map'], [w('hood.pause.bag'), onBag, 'bag'], ...(onCupboard ? [[w('hood.pause.cupboard'), onCupboard, 'chevron'] as [string, () => void, 'chevron']] : []), ...(onPeople ? [[w('hood.pause.people'), onPeople, 'chevron'] as [string, () => void, 'chevron']] : []), ...(onShops ? [[w('hood.pause.shops'), onShops, 'chevron'] as [string, () => void, 'chevron']] : []), ...(onPhoto ? [[w('hood.pause.photo'), onPhoto, 'chevron'] as [string, () => void, 'chevron']] : []), [w('hood.pause.settings'), onSettings, 'chevron'], [w('hood.pause.help'), onHelp, 'chevron'], [w('hood.pause.quit'), onQuit, 'back']]
+  const items: [string, () => void, 'chevron' | 'map' | 'bag' | 'back', boolean?][] = [[w('hood.pause.resume'), onResume, 'chevron', true], [w('hood.pause.map'), onMap, 'map'], [w('hood.pause.bag'), onBag, 'bag'], ...(onCupboard ? [[w('hood.pause.cupboard'), onCupboard, 'chevron'] as [string, () => void, 'chevron']] : []), ...(onPeople ? [[w('hood.pause.people'), onPeople, 'chevron'] as [string, () => void, 'chevron']] : []), ...(onShops ? [[w('hood.pause.shops'), onShops, 'chevron'] as [string, () => void, 'chevron']] : []), ...(onPhoto ? [[w('hood.pause.photo'), onPhoto, 'chevron'] as [string, () => void, 'chevron']] : []), ...(onCaptions ? [[w(captions ? 'hood.pause.captions.on' : 'hood.pause.captions.off'), onCaptions, 'chevron'] as [string, () => void, 'chevron']] : []), [w('hood.pause.settings'), onSettings, 'chevron'], [w('hood.pause.help'), onHelp, 'chevron'], [w('hood.pause.quit'), onQuit, 'back']]
   return (
     <section className={css.lgScreen + ' ' + css.lgPause} data-solid="true" aria-label={w('hood.pause.title')} data-life="hood-pause">
       <div className={css.lgPauseHead}><Brand w={w} mark={mark} /><h1 className={css.lgH1}>{w('hood.pause.title')}</h1><p className={css.lgClub} data-crest={!!crest} style={{margin: 0}}>{crest && <img src={crest} alt="" width={34} height={34} decoding="async" />}{[club, name].filter(Boolean).join(' · ')}</p></div>
@@ -110,6 +110,7 @@ export function Pause({w, mark, crest, club, name, thought, onResume, onMap, onB
         {items.map(([label, fn, icon, primary], i) => <button key={label} ref={i === 0 ? first : undefined} type="button" className={css.lgBtn} data-primary={!!primary} style={{'--i': i} as React.CSSProperties} onClick={fn}>{label}<Icon n={icon} /></button>)}
       </div>
       {thought && <p className={css.lgThought} data-life="hood-thought"><small>{w('hood.thought.kicker')}</small>{thought}</p>}
+      {welcome && <p className={css.lgSaved} role="status" data-life="hood-welcome">{w('hood.pause.welcome')}</p>}
       <p className={css.lgSaved} data-life="hood-saved" data-unsaved={unsaved || undefined}>{w(unsaved ? 'hood.pause.unsaved' : 'hood.pause.saved')}</p>
       <CloudLine w={w} cloud={cloud} onCloud={onCloud} />
     </section>
@@ -139,7 +140,7 @@ function Switch({label, on, onChange, w}: {label: string; on: boolean; onChange:
 export const SETTINGS_TABS = ['controls', 'graphics', 'audio', 'access', 'awake'] as const
 export type SettingsTab = typeof SETTINGS_TABS[number]
 
-export function Settings({w, s, quality, onChange, onBack, hud}: {w: W; s: HoodSettings; quality: 'lite' | 'high'; onChange: (s: HoodSettings) => void; onBack: () => void; /** his HUD rows for a tab (HudSettings) */ hud?: (part: 'controls' | 'graphics' | 'access') => ReactNode}) {
+export function Settings({w, s, quality, onChange, onBack, hud, keys}: {w: W; /** Controls: his own keys (KeyBindsRow) */ keys?: ReactNode; s: HoodSettings; quality: 'lite' | 'high'; onChange: (s: HoodSettings) => void; onBack: () => void; /** his HUD rows for a tab (HudSettings) */ hud?: (part: 'controls' | 'graphics' | 'access') => ReactNode}) {
   useHoldLane()
   const [tab, setTab] = useState<SettingsTab>('controls')
   const tabsEl = useRef<HTMLDivElement>(null)
@@ -164,6 +165,7 @@ export function Settings({w, s, quality, onChange, onBack, hud}: {w: W; s: HoodS
           {tab === 'controls' && <>
             <Switch w={w} label={w('hood.set.invert')} on={s.invert} onChange={v => onChange({...s, invert: v})} />
             {hud?.('controls')}
+            {keys}
           </>}
           {tab === 'graphics' && <>
             <div className={css.lgRow}><span id="lg-quality">{w('hood.set.quality')}</span>
@@ -189,6 +191,7 @@ export function Settings({w, s, quality, onChange, onBack, hud}: {w: W; s: HoodS
           </>}
           {tab === 'awake' && <>
             <Switch w={w} label={w('hood.set.awake')} on={s.keepAwake} onChange={v => onChange({...s, keepAwake: v})} />
+            <Switch w={w} label={w('hood.set.captions')} on={s.captions !== false} onChange={v => onChange({...s, captions: v})} />
             <Switch w={w} label={w('hood.set.perf')} on={!!s.perf} onChange={v => onChange({...s, perf: v})} />
             <p className={css.lgNote}>{w('hood.set.note.awake')}</p>
           </>}
