@@ -180,6 +180,8 @@ import {ArchivePreview} from './ArchivePreview'
 import {PerfMeter} from './PerfMeter'
 import {SoundCap} from './SoundCap'
 import {HelpGuide} from './HelpGuide'
+import {useVoice} from '../useVoice'
+import {narrate, type Moment} from '@/lib/life/hood/story/narrator'
 import {KeyBindsRow} from './KeyBindsRow'
 import {FullscreenRow} from './FullscreenRow'
 import {backStep, holdsBack, popGuard, stickOf, translate, type KeyBinds} from '@/lib/life/hood/keymap'
@@ -214,6 +216,8 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   // the kitchen table of a big night (TableCard): open from Dad's line at home, or from the HUD while the night is ahead
   const [tableOn, setTableOn] = useState(false)
   const [settings, setSettings] = useState<HoodSettings>(DEFAULT_SETTINGS)
+  const voicePlayer = useVoice(settings.sound && settings.voices !== false), voiceSay = useRef(voicePlayer.say), voiceStop = useRef(voicePlayer.stop)
+  voiceSay.current = voicePlayer.say; voiceStop.current = voicePlayer.stop
   /** leaving for the real shop: the checkpoint first (realShop.ts) */
   const [leave, setLeave] = useState<Leave | null>(null)
   // U09: the archive preview over the heritage case (archivePreview.ts)
@@ -338,6 +342,9 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   const [looking, setLooking] = useState<string | null>(null), lookingRef = useRef<string | null>(null)
   /** the entry (entry.ts): the card over the street (who you are, previously), the first minutes' one hint, the chapters he has already heard of */
   const shownCard = useRef<string | null>(null), hintRef = useRef<FirstHintId | null>(null)
+  // THE NARRATOR (story/narrator.ts): his line over a film, and the voice that says it (voice.ts)
+  const [narr, setNarr] = useState<{key: string; text: string} | null>(null), narrLast = useRef<string | null>(null), lastDone = useRef<{id: string; day: number} | null>(null)
+  const filmRate = useRef(probe && typeof window !== 'undefined' ? Number(new URLSearchParams(window.location.search).get('filmrate')) || 1 : 1)
   const voiceRef = useRef(0), hintLater = useRef(false), backRef = useRef(false), bindsRef = useRef<KeyBinds>({}), padRef = useRef({a: false, start: false, on: false})
   const [entry, setEntry] = useState<EntryView | null>(null), [hint, setHint] = useState<{step: FirstHintId; text: string} | null>(null), firstRef = useRef<{t0: number; x: number; z: number; moved: number; talked: boolean} | null>(null), heardRef = useRef<string[] | null>(null)
   const freshRef = useRef<string[]>([]), shirtRef = useRef<string | null>(null)
@@ -566,6 +573,8 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
     return {anchor, from: Math.hypot(from.u, from.v) > 14 ? {u: 0, y: 0, v: 0} : {u: from.u, y: 0, v: from.v}}
   }, [shell.screen === 'spray']) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (shell.screen === 'playing') backRef.current = false }, [shell.screen])
+  // (what the narrator may call yesterday: the last chapter lived, and the day it was lived on)
+  useEffect(() => { const d = play.state.done; if (d.length) lastDone.current = {id: d[d.length - 1]!, day: dayIndex(play.state.week, play.state.day)} }, [play.state.done.length]) // eslint-disable-line react-hooks/exhaustive-deps
   // U09 lives over the shop: anything that takes the screen away closes it (no stale preview waiting under a film)
   useEffect(() => { if (shell.screen !== 'store' && archiveRef.current) setArchiveP(null) }, [shell.screen])
   // the picture's context lost (GOLD 22): pause and save at once; three.js rebuilds on restore, the life is the canonical state
@@ -813,7 +822,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   const endFilm = useCallback(() => {
     // (the still card of reduced motion has no film behind it: it is left by the screen it is on)
     if (!filmRef.current && shellRef.current.screen !== 'film') return
-    filmRef.current = null; setGlass(null); setFilmStill(false); setFilmTitle(null); filmEnd.current = runRef.current?.sim.t ?? 0
+    filmRef.current = null; setGlass(null); setFilmStill(false); setFilmTitle(null); setNarr(null); voiceStop.current(); filmEnd.current = runRef.current?.sim.t ?? 0
     // (a bridge skipped before its cut: the body and the bills still turn to the age he is)
     turnRef.current?.(); turnRef.current = null
     go({t: 'filmDone'})
@@ -857,6 +866,9 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
     // the bill on the wall: only when both years are known and the decade really changed
     const y0 = ages ? yr(ages.from) : null, y1 = ages ? yr(ages.to) : null, bill = y0 !== null && y1 !== null && decadeOf(y0) !== decadeOf(y1) ? {from: hoodWord('hood.bridge.bill', {decade: String(decadeOf(y0))}), to: hoodWord('hood.bridge.bill', {decade: String(decadeOf(y1))})} : null
     setFilmTitle({title, bill}); setFilmNight(null); setFilmGoal(null); setFilmStill(false)
+    { const today = dayIndex(ps.week, ps.day), ld = lastDone.current, yest = b.id === 'new-day' && ld && ld.day === today - 1 ? storyWord(`story.m.${ld.id}.title` as never, {}) : null
+      const n = narrate({moment: b.id as Moment, age: ps.age, day: ps.day, week: ps.week, yesterday: yest, last: narrLast.current}); narrLast.current = n.key
+      const text = storyWord(n.key as never, n.vars); setNarr({key: n.key, text}); voiceSay.current('narrator', n.key, text) }
     // an age jump is a match cut: the film opens on the body and the bills he had, and they turn under the marked cut
     if (ages && ages.to > ages.from) { const stage = stageRef.current, set = (a: number) => { stage?.setAge(a); stage?.setBoards(boardsFor(club.things, yr(a), cardsRef.current), club.things?.crest ?? null) }
       set(ages.from); turnRef.current = () => set(ages.to) }
@@ -1669,7 +1681,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
         if (dad) { c.t += Math.min(real, 0.1); cold = filmFrame('cold-open', c.t, {hero: {x: sim.x, z: sim.z}, who: {x: dad.x, z: dad.z}, toward: {x: level.goal.x, z: level.goal.z}, seenFrom: level.start, tall: window.innerWidth < window.innerHeight * 0.8}, c.shot); c.shot = cold.shot }
       } else if (scr !== 'intro') { coldRef.current.t = 0; coldRef.current.shot = -1 }
       if (fm) {
-        fm.t += Math.min(real, 0.1)
+        fm.t += Math.min(real, 0.1) * filmRate.current
         while (fm.cues.length && fm.cues[0]!.at <= fm.t) cue(fm.cues.shift()!.cue)
         const fr = fm.reveal ? revealFrame(fm.reveal.id, fm.reveal.shots, fm.t, fm.world, fm.shot) : filmFrame(fm.id, fm.t, fm.world, fm.shot)
         fm.frame = fr
@@ -2155,7 +2167,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       {matchMin !== null && screen === 'playing' && <div className={css.lgGlass + ' ' + css.lgMatchClock} role="status" data-life="hood-match-clock" data-staged={liveM.current?.tl.order !== 'recorded'}>{w('hood.md.clock', {minute: String(matchMin)})}{liveM.current && liveM.current.tl.order !== 'recorded' && <small title={w('hood.md.clock.staged.label')} aria-label={w('hood.md.clock.staged.label')}>{w('hood.md.clock.staged')}</small>}</div>}
       {screen === 'film' && cine && <Cine w={w} film={cine.film} dress={cine.dress} year={cine.year} heroTop={cine.heroTop} club={club.id} lite={qualityEff === 'lite'} reduced={reducedEff} crest={club.things?.crest ?? null}
         signs={{ground: club.skin.stadium ?? null, end: null}} date={(on, y) => (on ? slateDate(on) : String(y))} sound={{play: cue, loop: (id, n, l) => { if (soundOn.current) soundRef.current?.loop(id, n, l) }}} onDone={endCine} />}
-      {screen === 'film' && glass && <Film w={w} still={filmStill} scarf={{p: club.skin.p, s: club.skin.s}} glass={glass} shirt={(k => k ? {src: k.src, season: k.season} : null)(filmRef.current?.id === 'last-shot' ? nowKit : shirt)} crest={club.things?.crest ?? null} night={filmNight} goal={filmGoal} title={filmTitle?.title ?? null} bill={filmTitle?.bill ?? null} onSkip={endFilm} />}
+      {screen === 'film' && glass && <Film w={w} still={filmStill} scarf={{p: club.skin.p, s: club.skin.s}} glass={glass} shirt={(k => k ? {src: k.src, season: k.season} : null)(filmRef.current?.id === 'last-shot' ? nowKit : shirt)} crest={club.things?.crest ?? null} night={filmNight} goal={filmGoal} title={filmTitle?.title ?? null} bill={filmTitle?.bill ?? null} narr={narr?.text ?? null} narrKey={narr?.key ?? null} onSkip={endFilm} />}
       {screen === 'cupboard' && <Cupboard w={w} c={cup} memories={Object.keys(play.state.flags).filter(k => k.startsWith('memory:') && play.state.flags[k]).map(k => ({id: k.slice(7), title: w(`story.m.${k.slice(7)}.title`)}))} given={Object.entries(play.state.flags).flatMap(([k, v]) => k.startsWith('gift:') && typeof v === 'string' ? [{thing: k.slice(5), to: names[v as PersonId] ?? w(`hood.who.${v}`)}] : [])} crest={club.things?.crest ?? null} art={id => workerProp(`keep:${id}`)} links={{album: '/album', kits: `${clubHref}/kit-archive`, archive: `${clubHref}/history`}} onBuy={onBuy} onFilm={id => playFilm(id, null)} onClose={() => { setAtKiosk(false); go({t: 'back'}) }} onTab={to => { setAtKiosk(false); go({t: 'open', to}) }} ward={ward} kiosk={atKiosk ? kioskWindow(club.things, wardState, play.state.money, play.state.week) : null} onWear={y => wardDo(st => chooseShirt(club.things, st, y))} onLucky={y => wardDo(st => setLucky(club.things, st, y))} onRetire={y => wardDo(st => retireShirt(club.things, st, y))} onAgain={y => wardDo(st => wearAgain(st, y))} realShop={realShopOf(club.id, play.state.age)} onRealShop={() => { const href = realShopOf(club.id, play.state.age); if (href) setLeave({href, saved: persist(true)}) }} canGive={id => canGive(play.state, id)} onGive={id => setGiving({thing: id, to: null})} />}
       {screen === 'store' && shopNow && (() => { const sid = shopNow.shop, store = storeOf(sid, shopCtx()), held = heldKey ? itemOf(store, heldKey) : null, wornK = ward.worn !== null ? store.wall.find(x => x.kit.year === ward.worn) ?? null : null
         return <ShopModal w={w} store={store} mode={shopNow.mode} held={held} wearing={wornK ? {...wornK, owned: true} as ShirtItem : null} basket={baskets[sid]}
