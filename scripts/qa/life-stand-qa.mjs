@@ -68,6 +68,41 @@ try {
     note('terrace-text', await page.evaluate(() => document.querySelector('[data-life="hood-terrace"]')?.textContent))
     note('buttons', await page.evaluate(() => [...document.querySelectorAll('[data-life^="hood-terrace-"]')].map(b => { const r = b.getBoundingClientRect(); return [b.getAttribute('data-life'), Math.round(r.width), Math.round(r.height), r.right <= innerWidth && r.bottom <= innerHeight] })))
   }
+  // ── the last seven screens ──
+  const sh = (fn, ...a) => page.evaluate(fn, ...a).catch(e => errs.push('eval ' + String(e.message).slice(0, 80)))
+  const closeAct = async () => { for (let k = 0; k < 3; k++) { await sh(() => document.querySelector('[data-life="act-continue"], [data-life="act-done"]')?.click()); await sleep(1200) } }
+  // U36 radio
+  await sh(() => window.__hoodShell.act('radio-dial')); await sleep(2500); await sh(() => document.querySelector('[data-life="act-play"]')?.click()); await sleep(3500)
+  note('radio-controls', await page.evaluate(() => [...document.querySelectorAll('[data-life^="act-ctl-"]')].map(b => b.textContent)))
+  const aer = await page.$('[data-life="act-ctl-aerial"]'); if (aer) { const b = await aer.boundingBox(); await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2); await page.mouse.down(); for (let k = 0; k < 8; k++) { await sh(() => document.querySelector('[data-life="act-ctl-up"]')?.click()); await sleep(300) } await shot('5-radio-controls'); await page.mouse.up() }
+  await closeAct()
+  // U35 Last Square
+  await sh(() => window.__hoodShell.act('tile-flick')); await sleep(2500); await sh(() => document.querySelector('[data-life="act-play"]')?.click()); await sleep(3500)
+  note('tile-controls', await page.evaluate(() => [...document.querySelectorAll('[data-life^="act-ctl-"]')].map(b => b.textContent)))
+  const pw = await page.$('[data-life="act-ctl-power"]'); if (pw) { await sh(() => document.querySelector('[data-life="act-ctl-aim"]')?.click()); const b = await pw.boundingBox(); await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2); await page.mouse.down(); await sleep(500); await shot('6-tile-power'); await page.mouse.up() }
+  await sleep(1500); await closeAct()
+  // U17 aftermath
+  await sh(() => window.__hoodShell.after('the-way-in')); await sleep(2500)
+  note('remember', await page.evaluate(() => document.querySelector('[data-life="hood-story-remember"]')?.textContent || null))
+  await shot('7-aftermath'); await sh(() => document.querySelector('[data-life="hood-story-remember"]')?.click()); await sleep(800)
+  note('remembered', await page.evaluate(() => document.querySelector('[data-life="hood-story-remember"]')?.textContent || null))
+  await clear()
+  // U37 travel
+  await sh(() => window.__hoodShell.beat({k: 'gesture', id: 'trip', mission: 'seat:coach'})); await sleep(2500)
+  note('travel', await page.evaluate(() => document.querySelector('[data-life="hood-travel"]')?.textContent?.slice(0, 200) || null))
+  await sh(() => document.querySelector('[data-life="hood-travel-seat-take"]')?.click()); await sleep(500); await shot('8-travel')
+  await sh(() => document.querySelector('[data-life="hood-travel-cancel"]')?.click()); await sleep(1500); await clear()
+  // U32 city map
+  await sh(() => window.__hoodShell.go({t: 'open', to: 'map'})); await sleep(3000)
+  await sh(() => document.querySelector('[data-life="hood-map-city"]')?.click()); await sleep(2500)
+  note('city', await page.evaluate(() => document.querySelector('[data-life="hood-city-map"]')?.textContent?.slice(0, 240) || null))
+  await shot('9-city')
+  await sh(() => document.querySelector('[data-life="hood-city-close"]')?.click()); await sleep(1500); await clear()
+  // U16 local pitch: into the centre circle, the press starts the game
+  await sh(() => { const r = window.__hood, c = r.level.hood.court; if (c) { r.sim.x = c.centre.x; r.sim.z = c.centre.z } }); await sleep(2500)
+  await page.keyboard.press('e'); await sleep(2500)
+  note('pitch', await page.evaluate(() => document.querySelector('[data-life="hood-pitch"]')?.textContent || null))
+  await shot('10-pitch')
   note('overflow', await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1))
   note('errors', errs)
 } catch (e) { note('fatal', String(e.message).slice(0, 300)) } finally {
