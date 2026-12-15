@@ -8,7 +8,7 @@ import type {ActState, Radio} from '../acts'
 import {RADIO} from '../acts'
 import type {Fx, Ink} from '../registry'
 import {LOOK} from './look'
-import {alpha, disc, grain, lin, mix, noShadow, rad, room, rr, shade, snow, TAU, vignette, wood, type G} from './paint'
+import {texture, alpha, disc, grain, lin, mix, noShadow, rad, room, rr, shade, snow, TAU, vignette, wood, type G} from './paint'
 
 export const radioScene = {
   aspect: 0.8,
@@ -16,6 +16,9 @@ export const radioScene = {
     const s = st as Radio, u = W / 640, frame = Math.floor(now * 24)
     // the kitchen: tiles behind, the window's morning on the left, the counter
     room(g, W, H, {base: LOOK.room, lit: LOOK.roomLit, lamp: {x: 0.25, y: 0.25}})
+    texture(g, '/life/art/kitchen.webp', 0, 0, W, H * 0.66, 0.85)
+    g.fillStyle = lin(g, 0, 0, 0, H * 0.52, [[0, alpha(LOOK.room, 0.1)], [1, alpha(LOOK.room, 0.75)]])
+    g.fillRect(0, 0, W, H * 0.52)
     g.strokeStyle = alpha(LOOK.paper, 0.05); g.lineWidth = 2
     for (let y = 0; y < H * 0.5; y += 46 * u) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke() }
     for (let x = 0; x < W; x += 46 * u) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H * 0.5); g.stroke() }
@@ -47,11 +50,23 @@ export const radioScene = {
     shade(g, 40 * u, 26 * u, 0.7); rr(g, bx, by, bw, bh, 34 * u); g.fillStyle = LOOK.woodDark; g.fill(); noShadow(g)
     wood(g, bx, by, bw, bh, {seed: 11, r: 34 * u, base: LOOK.wood, light: LOOK.woodLight})
     g.strokeStyle = alpha(LOOK.woodLight, 0.7); g.lineWidth = 3 * u; rr(g, bx + 4 * u, by + 4 * u, bw - 8 * u, bh - 8 * u, 30 * u); g.stroke()
+    // Brass escutcheons with a countersunk slot, and a light on the wood bevel.
+    for (const x of [bx + 24 * u, bx + bw - 24 * u]) for (const y of [by + 24 * u, by + bh - 24 * u]) {
+      disc(g, x, y, 7 * u, LOOK.woodDark)
+      disc(g, x, y - u, 5 * u, lin(g, x, y - 5 * u, x, y + 5 * u, [[0, LOOK.brassHi], [1, LOOK.brassDark]]))
+      g.fillStyle = LOOK.woodDark
+      g.fillRect(x - 4 * u, y - 2 * u, 8 * u, 1.5 * u)
+    }
     // the speaker cloth with its brass bars, and the snow in it (the hiss you can see)
     const cx = bx + bw * 0.08, cy = by + bh * 0.08, cw = bw * 0.58, ch = bh * 0.38
     rr(g, cx, cy, cw, ch, 16 * u); g.fillStyle = mix(LOOK.fabricShade, LOOK.woodDark, 0.55); g.fill()
     g.save(); rr(g, cx, cy, cw, ch, 16 * u); g.clip()
     for (let y = cy; y < cy + ch; y += 4 * u) { g.fillStyle = alpha(LOOK.shadow, 0.14); g.fillRect(cx, y, cw, 1.5 * u) }
+    texture(g, '/life/town/tex/fabric/knit.webp', cx, cy, cw, ch, 0.69, 'overlay')
+    for (let j = 0; j < 72; j++) {
+      g.fillStyle = alpha(j % 2 ? LOOK.paper : LOOK.shadow, 0.21)
+      g.fillRect(cx + cw * j / 72, cy, 1.8 * u, ch)
+    }
     snow(g, cx, cy, cw, ch, frame, Math.max(0, 0.9 - s.signal) * 0.9)
     // the voice when it clears: rings breathing out of the cloth
     if (s.signal > 0.45) { for (let k = 0; k < 3; k++) { const ph = ((now * 1.3 + k / 3) % 1); g.strokeStyle = alpha(LOOK.glowSoft, (s.signal - 0.45) * 1.6 * (1 - ph)); g.lineWidth = 4 * u; g.beginPath(); g.arc(cx + cw / 2, cy + ch / 2, (20 + ph * 120) * u, 0, TAU); g.stroke() } }
@@ -75,9 +90,14 @@ export const radioScene = {
     g.fillStyle = rad(g, W * s.dial, dy + dh / 2, 4, W * 0.55, [[0, alpha(LOOK.glowSoft, 0.95 * lit)], [0.35, alpha(LOOK.glow, 0.6 * lit)], [1, alpha(LOOK.glowDeep, 0.25)]]); g.fillRect(dx0, dy, dw, dh)
     // the scale: ticks and the numbers of the band (a picture of the era's dial, not words)
     g.strokeStyle = alpha(LOOK.dialFace, 0.85); g.fillStyle = alpha(LOOK.dialFace, 0.85); g.font = `700 ${Math.round(15 * u)}px monospace`; g.textAlign = 'center'; g.textBaseline = 'top'
-    for (let i = 0; i <= 40; i++) { const x = dx0 + (dw * i) / 40, big = i % 5 === 0; g.lineWidth = big ? 3 * u : 1.6 * u; g.beginPath(); g.moveTo(x, dy + 8 * u); g.lineTo(x, dy + (big ? 30 : 20) * u); g.stroke(); if (big && i % 10 === 0) g.fillText(String(88 + i / 2), x, dy + 36 * u) }
+    for (let i = 0; i <= 40; i++) { const x = dx0 + (dw * i) / 40, big = i % 5 === 0; g.lineWidth = big ? 3 * u : 1.6 * u; g.beginPath(); g.moveTo(x, dy + 8 * u); g.lineTo(x, dy + (big ? 30 : 20) * u); g.stroke(); if (big && i % 10 === 0) g.fillText(String(88 + i / 2), Math.min(dx0 + dw - 20 * u, Math.max(dx0 + 16 * u, x)), dy + 36 * u) }
     // a faint warmer patch where the station sits, felt more than seen (closer looks warmer)
     g.restore()
+    // The second row is a signal meter. The needle above remains under the finger.
+    for (let i = 0; i < 32; i++) {
+      g.fillStyle = i / 32 < s.signal ? LOOK.paper : alpha(LOOK.brassHi, 0.25)
+      g.fillRect(dx0 + dw * (0.18 + i * 0.02), dy + dh * 0.76, dw * 0.013, dh * 0.085)
+    }
     // the needle: a red line with a brass cap, squashing under the finger
     const nx = W * s.dial, press = fx.at && fx.at.y > RADIO.dialBand ? fx.pop : 0
     g.save(); g.translate(nx, dy + dh / 2); g.scale(1 + 0.3 * press, 1 - 0.1 * press)

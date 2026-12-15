@@ -66,6 +66,9 @@ export function ActShell({w, act, flow, hud, streak = 0, outcome, canRetry, redu
 }) {
   const {phase} = flow, beat = phase === 'count' ? countBeat(flow.countT) : null
   const title = w(`story.act.${act}.title`), goal = w(introGoalKey(act))
+  const howKey = 'story.act.' + act + '.how'
+  const how = w(howKey)
+  const tip = how && how !== howKey && how !== goal && !how.includes('{') ? how : null
   const stars = outcome ? starsOf(outcome.tier) : 0
   const style = {'--act-aspect': String(aspect)} as CSSProperties
   return (
@@ -86,6 +89,7 @@ export function ActShell({w, act, flow, hud, streak = 0, outcome, canRetry, redu
             <p className={css.kicker}>{w('story.act.shell.kicker')}</p>
             <h1 className={css.title}>{title}</h1>
             <p className={css.goal}>{goal}</p>
+            {tip && <p className={css.actionCue}>{tip}</p>}
             <button type="button" className={'min-h-tap ' + css.play} data-life="act-play" onClick={flow.start} autoFocus><PlayIcon /><span>{w('story.act.shell.play')}</span></button>
             <button type="button" className={'min-h-tap ' + css.quiet} data-life="act-done" onClick={onLeave}>{w('story.act.leave')}</button>
           </div>
@@ -94,7 +98,7 @@ export function ActShell({w, act, flow, hud, streak = 0, outcome, canRetry, redu
           <div className={css.playing}>
             <div className={css.sideHead}><p className={css.kicker}>{title}</p><p className={css.goalSmall}>{goal}</p></div>
             {phase === 'play' && <Hud w={w} hud={hud} streak={streak} reduced={reduced} where="side" />}
-            <p className={css.hint} aria-live="polite" data-life="act-hint">{hint ?? ''}</p>
+            <p className={css.hint} aria-live="polite" data-life="act-hint">{hint || tip || goal}</p>
             <div className={css.row}>
               <button type="button" className={css.assist} data-life="act-tap" disabled={phase !== 'play'} onClick={onTap}><HandIcon /><span>{tapLabel}</span></button>
               <button type="button" className={css.leave} data-life="act-done" onClick={onLeave} aria-label={w('story.act.leave')}><CloseIcon /></button>

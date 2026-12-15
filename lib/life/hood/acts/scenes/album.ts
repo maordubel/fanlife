@@ -14,7 +14,7 @@ import type {Stk} from '../cards'
 import {STK, stkX} from '../cards'
 import type {Fx, Ink} from '../registry'
 import {LOOK} from './look'
-import {alpha, disc, grain, hash, lin, mix, noShadow, rr, shade, tabletop, TAU, verdictMark, vignette, type G} from './paint'
+import {texture, alpha, disc, grain, hash, lin, mix, noShadow, rr, shade, tabletop, TAU, verdictMark, vignette, type G} from './paint'
 
 /** one album sticker, centred at (x, y), `w` wide (5:7). `back`: its printed back (real or fake). */
 export function sticker(g: G, x: number, y: number, w: number, o: {club: string; seed: number; back?: 'real' | 'fake' | 'plain'; dim?: boolean; rot?: number; flip?: number; lift?: number}): void {
@@ -43,14 +43,30 @@ export function sticker(g: G, x: number, y: number, w: number, o: {club: string;
     const wx = ix + 6 * u, wy = iy + 6 * u, ww = iw - 12 * u, wh = ih * 0.6
     g.fillStyle = lin(g, 0, wy, 0, wy + wh, [[0, mix(o.club, LOOK.white, 0.25)], [1, mix(o.club, LOOK.shadow, 0.3)]]); g.fillRect(wx, wy, ww, wh)
     g.save(); g.beginPath(); g.rect(wx, wy, ww, wh); g.clip()
+    // Fictional cast studies, printed in one ink to keep the club palette intact.
+    const portrait = ['/life/art/facePogi32.webp', '/life/art/faceKobi.webp', '/life/art/faceOfir40.webp', '/life/art/faceAmit40.webp'][Math.abs(o.seed) % 4]!
+    if (texture(g, portrait, wx, wy, ww, wh)) {
+      g.globalCompositeOperation = 'color'
+      g.fillStyle = alpha(LOOK.wood, 0.9)
+      g.fillRect(wx, wy, ww, wh)
+      g.globalCompositeOperation = 'source-over'
+      g.fillStyle = alpha(LOOK.inkDark, 0.12)
+      for (let k = 0; k < 48; k++) g.fillRect(wx, wy + k * wh / 48, ww, 0.56 * u)
+    } else {
     const fx = wx + ww / 2, fy = wy + wh * 0.42
     g.strokeStyle = LOOK.inkDark; g.lineWidth = 2 * u
     g.fillStyle = LOOK.paper; g.beginPath(); g.moveTo(fx - ww * 0.62, wy + wh + 4 * u); g.quadraticCurveTo(fx - ww * 0.55, fy + wh * 0.3, fx - ww * 0.16, fy + wh * 0.26); g.lineTo(fx + ww * 0.16, fy + wh * 0.26); g.quadraticCurveTo(fx + ww * 0.55, fy + wh * 0.3, fx + ww * 0.62, wy + wh + 4 * u); g.closePath(); g.fill(); g.stroke()
     g.fillStyle = LOOK.skin; g.beginPath(); g.ellipse(fx, fy, ww * 0.15, wh * 0.21, 0, 0, TAU); g.fill(); g.stroke()
     g.fillStyle = [LOOK.inkDark, LOOK.leather, LOOK.woodDark][o.seed % 3]!; g.beginPath(); g.ellipse(fx, fy - wh * 0.13, ww * 0.16, wh * 0.1, 0, Math.PI, TAU); g.fill()
+    }
     g.restore()
     g.strokeStyle = LOOK.inkDark; g.lineWidth = 2 * u; g.strokeRect(wx, wy, ww, wh)
-    disc(g, wx + ww - 14 * u, wy + 14 * u, 9 * u, LOOK.paper)
+    g.fillStyle = LOOK.paper
+    g.fillRect(wx, wy, 26 * u, 16 * u)
+    g.fillStyle = LOOK.inkDark
+    g.font = 'bold ' + (11 * u) + 'px monospace'
+    g.textAlign = 'center'
+    g.fillText(String(1 + Math.floor(hash(o.seed + 8) * 239)).padStart(3, '0'), wx + 13 * u, wy + 12 * u)
     const py = wy + wh + 6 * u
     g.fillStyle = LOOK.paper; g.fillRect(wx, py, ww, ih * 0.2); g.strokeRect(wx, py, ww, ih * 0.2)
     g.fillStyle = LOOK.inkDark; g.fillRect(wx + ww * 0.15, py + ih * 0.06, ww * 0.7 * (0.6 + 0.4 * hash(o.seed)), ih * 0.08)
@@ -88,7 +104,26 @@ export const packetScene = {
       const sx = x0 + ((now * 0.25) % 1) * (x1 - x0); g.fillStyle = lin(g, sx - 60 * u, 0, sx + 60 * u, 0, [[0, alpha(LOOK.white, 0)], [0.5, alpha(LOOK.white, 0.35)], [1, alpha(LOOK.white, 0)]]); g.fillRect(Math.max(x0, sx - 60 * u), top, 120 * u, bot - top)
       g.fillStyle = club; g.fillRect(x0, H * 0.44, x1 - x0, H * 0.12)
       disc(g, W / 2, H * 0.5, 54 * u, LOOK.paper); disc(g, W / 2, H * 0.5, 42 * u, club); disc(g, W / 2, H * 0.5, 22 * u, LOOK.paper)
-      for (let k = 0; k < 4; k++) sticker(g, W * (0.3 + k * 0.13), H * 0.64, 70 * u, {club, seed: k, back: 'plain', rot: (k - 1.5) * 0.08, dim: true})
+      for (let k = 0; k < 4; k++) sticker(g, W * (0.3 + k * 0.13), H * 0.64, 70 * u, {club, seed: k, rot: (k - 1.5) * 0.08})
+      // Printed foil, knurled edges and a football roundel.
+      g.save()
+      rr(g, x0, top, x1 - x0, bot - top, 10 * u); g.clip()
+      for (let i = 0; i < 90; i++) {
+        const x = x0 + i * (x1 - x0) / 90
+        g.fillStyle = alpha(i % 2 ? LOOK.white : LOOK.shadow, 0.28)
+        g.fillRect(x, top, 2 * u, 14 * u); g.fillRect(x, bot - 14 * u, 2 * u, 14 * u)
+      }
+      g.translate(W / 2, H * 0.5)
+      disc(g, 0, 0, 39 * u, LOOK.paper)
+      g.fillStyle = LOOK.inkDark
+      for (let j = -1; j < 5; j++) {
+        g.save()
+        if (j >= 0) { g.rotate(j * TAU / 5); g.translate(0, -30 * u) }
+        g.beginPath()
+        for (let k = 0; k < 5; k++) g.lineTo(Math.sin(k * TAU / 5) * 12 * u, -Math.cos(k * TAU / 5) * 12 * u)
+        g.fill(); g.fillRect(-u, -24 * u, u, 14 * u); g.restore()
+      }
+      g.restore()
       // the seam: dots to tear along, the part already open as a ragged dark mouth
       g.strokeStyle = alpha(LOOK.inkDark, 0.7); g.setLineDash([8 * u, 7 * u]); g.lineWidth = 3 * u; g.beginPath(); g.moveTo(x0, seamY); g.lineTo(x1, seamY); g.stroke(); g.setLineDash([])
       const at = x0 + (x1 - x0) * s.seam

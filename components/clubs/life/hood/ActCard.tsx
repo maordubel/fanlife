@@ -14,6 +14,8 @@ import {HINT_AFTER_S, KICK, COINS, ECHO, RADIO, actDone, actInput, actLeft, actM
 import {DEMO, hudOf, statOf, storyLineOf} from '@/lib/life/hood/acts/shell'
 import {demoCursor, demoInputs, demoOf, type Stroke} from '@/lib/life/hood/acts/demos'
 import {SCENE_PX, sceneOf} from '@/lib/life/hood/acts/scenes'
+import {alpha, lin, texture} from '@/lib/life/hood/acts/scenes/paint'
+import {LOOK} from '@/lib/life/hood/acts/scenes/look'
 import {ghostHand} from '@/lib/life/hood/acts/scenes/hand'
 import {ActShell, useActFlow, type ShellOutcome} from './acts/ActShell'
 import {actSound, actStamp} from '@/lib/life/hood/acts/cue'
@@ -50,7 +52,30 @@ export function ActCard({w, act, seed, mode, v, level = 0, reduced = false, onDo
     still.current = reduced || (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches)
     const tok = (n: string) => getComputedStyle(box.current!).getPropertyValue(n).trim()
     const ink: Ink = {bg: tok('--lg-navy'), b2: tok('--lg-navy-2'), b3: tok('--lg-navy-3'), cream: tok('--lg-cream'), dim: tok('--lg-cream-dim'), accent: tok('--lg-accent'), line: tok('--lg-line')}
-    const paint = (g: CanvasRenderingContext2D, W: number, H: number, s: ActState, now: number, fx: Fx) => { if (scene) scene.draw(g, W, H, s, ink, now, fx); else draw(g, W, H, s, ink, now, fx) }
+    const paint = (g: CanvasRenderingContext2D, W: number, H: number, s: ActState, now: number, fx: Fx) => {
+      g.save()
+      if (scene) scene.draw(g, W, H, s, ink, now, fx)
+      else draw(g, W, H, s, ink, now, fx)
+      g.restore()
+      // Low-contrast texture on the six smaller boards. Never change the hit map.
+      g.save()
+      if (!scene) {
+        const cloth = act === 'lost-scarf' || act === 'tifo-mosaic'
+        const crowd = act === 'find-my-people' || act === 'four-sightlines'
+        const source = cloth ? '/life/town/tex/fabric/knit.webp' : crowd ? '/life/art/standCrowd.webp' : '/life/rush/tex/boards-albedo.webp'
+        texture(g, source, 0, 0, W, H, crowd ? 0.24 : 0.36, 'soft-light')
+      }
+      g.fillStyle = lin(g, 0, 0, W, H, [[0, alpha(LOOK.glowSoft, 0.14)], [0.34, alpha(LOOK.paper, 0)], [0.78, alpha(LOOK.shadow, 0)], [1, alpha(LOOK.shadow, 0.19)]])
+      g.fillRect(0, 0, W, H)
+      if (!fx.reduced && fx.at && fx.pop > 0) {
+        g.strokeStyle = alpha(LOOK.paper, Math.min(0.7, fx.pop))
+        g.lineWidth = 2.5
+        g.beginPath()
+        g.arc(W * fx.at.x, H * fx.at.y, 15 + Math.max(0, 1 - fx.pop) * 44, 0, 2 * Math.PI)
+        g.stroke()
+      }
+      g.restore()
+    }
     const loop = (now: number) => {
       const dt = Math.min(0.05, (now - prev) / 1000); prev = now
       const c = cv.current, g = c?.getContext('2d') ?? null, ph = phase.current

@@ -8,7 +8,7 @@ import type {ActState, Coins} from '../acts'
 import {COINS, onSill} from '../acts'
 import type {Fx, Ink} from '../registry'
 import {LOOK} from './look'
-import {alpha, beacon, coin, disc, grain, hash, lin, noShadow, rad, rr, shade, TAU, vignette, type G} from './paint'
+import {texture, alpha, beacon, coin, disc, grain, hash, lin, noShadow, rad, rr, shade, TAU, vignette, type G} from './paint'
 
 export const coinsScene = {
   aspect: 0.8,
@@ -38,6 +38,7 @@ export const coinsScene = {
     }
     // the window's frame
     g.fillStyle = LOOK.woodDark; g.fillRect(0, wy, W, 10 * u)
+    texture(g, '/life/town/tex/fabric/jersey.webp', W * 0.15, 0, W * 0.3, wy * 0.9, 0.64, 'overlay')
     // ── the tin: a round biscuit tin, open, its lid half under it ──
     const tx = W * 0.5, ty = H * 0.34, tr = W * 0.42
     disc(g, tx + tr * 0.55, ty + tr * 0.3, tr * 0.8, LOOK.stampRed)
@@ -46,6 +47,11 @@ export const coinsScene = {
     disc(g, tx, ty, tr * 0.96, rad(g, tx - tr * 0.3, ty - tr * 0.4, tr * 0.1, tr, [[0, LOOK.chrome], [1, LOOK.chromeDark]]))
     disc(g, tx, ty, tr * 0.88, rad(g, tx - tr * 0.2, ty - tr * 0.3, tr * 0.1, tr * 0.95, [[0, LOOK.paper], [0.6, LOOK.paperShade], [1, LOOK.paperDark]]))
     g.strokeStyle = alpha(LOOK.stampRed, 0.35); g.lineWidth = 3 * u; for (let k = 0; k < 4; k++) { g.beginPath(); g.arc(tx, ty, tr * (0.3 + k * 0.15), 0, TAU); g.stroke() }
+    for (let i = 0; i < 120; i++) {
+      g.save(); g.translate(tx, ty); g.rotate(TAU * i / 120)
+      g.fillStyle = alpha(i % 2 ? LOOK.chromeHi : LOOK.chromeDark, 0.54)
+      g.fillRect(-1.3 * u, -tr * 0.96, 2.6 * u, tr * 0.068); g.restore()
+    }
     // ── the sill: granite, lit from the window above; where the coins go glows while one is held ──
     const sy = H * (COINS.sillY - 0.06)
     g.fillStyle = lin(g, 0, sy, 0, H, [[0, LOOK.paperDark], [0.08, LOOK.fabricShade], [1, LOOK.crowdA]]); g.fillRect(0, sy, W, H - sy)

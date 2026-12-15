@@ -53,6 +53,12 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
   const brick = canvas(256, 128, g => {
     g.fillStyle = INK.mortar; g.fillRect(0, 0, 256, 128)
     for (let r = 0; r < 8; r++) for (let k = -1; k < 9; k++) { const i = r * 11 + k; g.fillStyle = [INK.brickA, INK.brickB, INK.brickC][(i * 7 + 3) % 3]!; g.fillRect(k * 32 + (r % 2) * 16 + 1, r * 16 + 1, 30, 14); g.fillStyle = 'rgba(0,0,0,0.12)'; g.fillRect(k * 32 + (r % 2) * 16 + 1, r * 16 + 11, 30, 4) }
+    // Pitted faces and a chipped lit edge, baked once, no extra material.
+    for (let k = 0; k < 2200; k++) {
+      g.globalAlpha = 0.06 + Math.abs(wob(k + 17)) * 0.29
+      g.fillStyle = k % 3 ? INK.mortar : INK.chalk
+      g.fillRect(128 + wob(k) * 256, 64 + wob(k + 71) * 128, k % 6 ? 1 : 3, 1)
+    }
     // old chalk and a scuff of balls (the wall has been played on for years)
     g.globalAlpha = 0.18; g.fillStyle = INK.chalk; for (let i = 0; i < 30; i++) { g.beginPath(); g.arc(128 + wob(i) * 220, 70 + wob(i + 50) * 90, 3 + Math.abs(wob(i + 9)) * 6, 0, Math.PI * 2); g.fill() }
   }, keep, true)
@@ -71,12 +77,34 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
     g.fillStyle = INK.ball; g.fillRect(0, 0, 256, 128); g.fillStyle = INK.ballInk
     for (let r = 0; r < 3; r++) for (let k = 0; k < 6; k++) { const x = k * 43 + (r % 2) * 21, y = 20 + r * 44; g.beginPath(); for (let a = 0; a < 5; a++) { const an = (a / 5) * Math.PI * 2; g[a ? 'lineTo' : 'moveTo'](x + Math.cos(an) * 11, y + Math.sin(an) * 11) } g.closePath(); g.fill() }
   }, keep)
-  const crateTex = canvas(128, 128, g => { g.fillStyle = INK.wood; g.fillRect(0, 0, 128, 128); g.fillStyle = INK.woodDark; for (let i = 0; i < 4; i++) g.fillRect(0, i * 32 + 28, 128, 4); g.fillRect(0, 0, 8, 128); g.fillRect(120, 0, 8, 128); g.fillStyle = cA; g.fillRect(40, 40, 48, 20) }, keep)
+  const crateTex = canvas(128, 128, g => { g.fillStyle = INK.wood; g.fillRect(0, 0, 128, 128); g.fillStyle = INK.woodDark; for (let i = 0; i < 4; i++) g.fillRect(0, i * 32 + 28, 128, 4); g.fillRect(0, 0, 8, 128); g.fillRect(120, 0, 8, 128); g.fillStyle = cA; g.fillRect(40, 40, 48, 20)
+    g.lineWidth = 2; g.strokeStyle = INK.chalk
+    for (const x of [57, 70]) {
+      g.beginPath(); g.moveTo(x, 56); g.lineTo(x, 44); g.moveTo(x - 4, 49); g.lineTo(x, 44); g.lineTo(x + 4, 49); g.stroke()
+    }
+    for (let k = 0; k < 100; k++) {
+      g.globalAlpha = 0.14; g.fillStyle = k % 2 ? INK.woodDark : INK.chalk
+      g.fillRect(64 + wob(k) * 126, 64 + wob(37 + k) * 126, 3 + Math.abs(wob(k)) * 20, 1)
+    }
+    g.globalAlpha = 1
+    for (const x of [4, 124]) for (let y = 16; y < 128; y += 32) {
+      g.fillStyle = INK.pole; g.beginPath(); g.arc(x, y, 2, 0, Math.PI * 2); g.fill()
+    }
+  }, keep)
   const arrowTex = canvas(128, 128, g => { g.strokeStyle = INK.chalk; g.lineWidth = 12; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); g.moveTo(64, 116); g.lineTo(64, 20); g.moveTo(28, 56); g.lineTo(64, 18); g.lineTo(100, 56); g.stroke() }, keep)
   const ringTex = canvas(128, 128, g => { g.strokeStyle = INK.chalk; g.lineWidth = 14; g.beginPath(); g.arc(64, 64, 50, 0, Math.PI * 2); g.stroke(); g.globalAlpha = 0.35; g.lineWidth = 26; g.beginPath(); g.arc(64, 64, 50, 0, Math.PI * 2); g.stroke() }, keep)
   const busTex = canvas(512, 128, g => {
     g.fillStyle = INK.bus; g.fillRect(0, 0, 512, 128); g.fillStyle = INK.busDark
     for (let k = 0; k < 8; k++) g.fillRect(24 + k * 60, 18, 48, 44)
+    for (let k = 0; k < 8; k++) {
+      const x = 24 + k * 60
+      g.fillStyle = INK.pole; g.globalAlpha = 0.36
+      g.beginPath(); g.moveTo(x + 2, 20); g.lineTo(x + 31, 20); g.lineTo(x + 12, 60); g.lineTo(x + 2, 60); g.fill()
+      g.globalAlpha = 1; g.fillStyle = INK.bus; g.fillRect(x, 32, 48, 2)
+      if (k === 3 || k === 6) { g.fillStyle = INK.busDark; g.fillRect(x, 62, 2, 64); g.fillRect(x + 46, 62, 2, 64) }
+    }
+    g.fillStyle = INK.wheel
+    for (let i = 0; i < 13; i++) g.fillRect(20 + i * 5, 95, 3, 19)
     g.fillStyle = INK.chalk; g.globalAlpha = 0.85; g.fillRect(0, 78, 512, 8); g.globalAlpha = 1
   }, keep)
   const bannerTex = canvas(512, 128, g => {
@@ -84,6 +112,12 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
     g.fillStyle = cA; g.fillRect(0, 0, 512, 128); g.fillStyle = cB; g.fillRect(0, 64, 512, 64)
     g.fillStyle = INK.chalk; g.beginPath(); g.moveTo(196, 14); g.lineTo(256, 64); g.lineTo(316, 14); g.lineTo(296, 14); g.lineTo(256, 46); g.lineTo(216, 14); g.closePath(); g.fill()
     g.beginPath(); g.moveTo(196, 114); g.lineTo(256, 64); g.lineTo(316, 114); g.lineTo(296, 114); g.lineTo(256, 82); g.lineTo(216, 114); g.closePath(); g.fill()
+    for (let x = 0; x < 512; x++) {
+      g.globalAlpha = 0.14 * Math.abs(Math.sin(x * 0.105))
+      g.fillStyle = Math.cos(x * 0.097) < 0 ? INK.wheel : INK.glow
+      g.fillRect(x, 0, 1, 128)
+    }
+    g.globalAlpha = 1
     g.fillStyle = INK.chalk; g.fillRect(0, 0, 512, 6); g.fillRect(0, 122, 512, 6)
   }, keep)
 
@@ -134,6 +168,57 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
   const ropes = new THREE.LineSegments(gRope, mRope); ropes.frustumCulled = false; ropeG.add(ropes)
   // the chant: the marks rolling in, his ring, the lane they roll along
   const chantG = new THREE.Group(); root.add(chantG)
+  // A single batched terrace behind the live front row. Never touches their rhythm lane.
+  const standTex = canvas(1024, 320, g => {
+    g.fillStyle = INK.busDark; g.fillRect(0, 0, 1024, 320)
+    for (let r = 0; r < 8; r++) for (let i = 0; i < 41; i++) {
+      const j = r * 41 + i, x = i * 26 + wob(j) * 10, y = r * 33 + 45 + wob(j + 20) * 12
+      g.fillStyle = [cA, INK.jacketA, cB, cA, INK.busDark][j % 5]!
+      g.beginPath(); g.ellipse(x, y + 13, 14, 21, 0, 0, Math.PI * 2); g.fill()
+      g.fillStyle = j % 3 ? INK.wood : INK.woodDark
+      g.beginPath(); g.arc(x, y - 10, 8, 0, Math.PI * 2); g.fill()
+      g.fillStyle = INK.wheel; g.fillRect(x - 8, y - 18, 16, 6)
+      if (j % 5 === 1) {
+        g.strokeStyle = INK.wood; g.lineWidth = 4
+        g.beginPath(); g.moveTo(x - 11, y + 6); g.lineTo(x - 18, y - 24)
+        g.moveTo(x + 11, y + 6); g.lineTo(x + 18, y - 24); g.stroke()
+        g.fillStyle = cA; g.fillRect(x - 22, y - 29, 44, 8)
+        g.fillStyle = cB; for (const dx of [-17, -12, 10, 15]) g.fillRect(x + dx, y - 29, 3, 8)
+      }
+    }
+    g.fillStyle = INK.busDark; g.fillRect(0, 282, 1024, 38)
+    g.fillStyle = cA; g.fillRect(0, 285, 1024, 18)
+    g.fillStyle = cB; g.fillRect(0, 303, 1024, 6)
+  }, keep)
+  const stand = mk(gPlane, basic({map: standTex}), 'acts3d-end', chantG)
+  stand.rotation.y = Math.PI; stand.scale.set(28, 7.6, 1); stand.position.set(0, 3.79, 9.5)
+  // Reuse the game's terrace art. Print it in club inks once when the image arrives.
+  // Leave the procedural rows in place on first paint or when the asset is unavailable.
+  const crowdImage = typeof Image === 'undefined' ? null : new Image()
+  if (crowdImage) {
+    crowdImage.onload = () => {
+      const g = (standTex.image as HTMLCanvasElement).getContext('2d')
+      if (!g) return
+      g.save()
+      g.fillStyle = INK.busDark; g.fillRect(0, 0, 1024, 282)
+      g.filter = 'grayscale(1) contrast(1.16)'
+      for (let k = 0; k < 2; k++) {
+        const h = crowdImage.naturalHeight
+        g.drawImage(crowdImage, 0, h * 0.225, crowdImage.naturalWidth, h * 0.4, k ? -85 : 0, k * 131 - 22, 1112, 184)
+      }
+      g.filter = 'none'
+      g.globalCompositeOperation = 'soft-light'; g.fillStyle = cA; g.fillRect(0, 0, 1024, 285)
+      g.globalCompositeOperation = 'source-over'
+      // The scarves hang from the rail, behind the cast and the timing rings.
+      for (let x = 0; x < 1024; x += 125) {
+        g.fillStyle = cA; g.fillRect(x, 266, 117, 41)
+        g.fillStyle = cB; g.fillRect(x, 276, 117, 7)
+        for (let k = 0; k < 8; k++) g.fillRect(x + 4 + k * 15, 290, 6, 9)
+      }
+      g.restore(); standTex.needsUpdate = true
+    }
+    crowdImage.src = '/life/art/standCrowd.webp'
+  }
   const marks = inst(gFlat, mRing, 10, 'acts3d-marks', chantG, true), ring = mk(gFlat, mRing, 'acts3d-ring', chantG), lane = mk(gFlat, mBlob, 'acts3d-lane', chantG)
   // the wall: the spray game's own canvas laid on the bricks (its texture follows the paint), and the can's mist
   const sprayG = new THREE.Group(); root.add(sprayG)
@@ -166,7 +251,7 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
       place(outline, n++, p, [size, size, 1], rot)
       if (t.lit || t.pop > 0) { const k = t.lit ? 1 + 0.06 * Math.sin(f.t * 8) : 1 + t.pop * 0.6; place(fill, lit++, t.flat ? {...p, y: 0.02} : {...p, v: p.v - 0.01}, [size * k, size * k, 1], rot) }
     }
-    done(outline, n); done(fill, lit); (mFill as THREE.MeshBasicMaterial).opacity = 0.45 + 0.2 * Math.sin(f.t * 6)
+    done(outline, n); done(fill, lit); (mFill as THREE.MeshBasicMaterial).opacity = 0.52 + (f.still ? 0 : 0.18 * Math.sin(f.t * 6))
     // the ball: rolling as it goes, its shadow under it (smaller and fainter as it rises)
     at(ball, s.ball); ball.rotation.set(s.roll, s.spin * f.t * 6, 0)
     shadow.position.set(-s.ball.u, 0.012, s.ball.v); const h = Math.max(0, s.ball.y - 0.11); shadow.scale.setScalar(0.42 + h * 0.25); (mBlob as THREE.MeshBasicMaterial).opacity = Math.max(0.15, 0.85 - h * 0.25)
@@ -234,8 +319,10 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
     let n = 0
     for (const m of s.markers) { if (n >= 10) break; const big = m.hit === 'in' ? 1.25 : 0.7; place(marks, n++, {...m.at, y: 0.025}, [big, 1, big], [0, 0, 0], m.mine ? (m.hit === 'out' ? INK.dust : accent) : INK.chalk) }
     done(marks, n)
+    const light = 0.68 + 0.28 * s.roar + (f.still ? 0 : 0.07 * Math.cos(f.t * 6))
+    ;(stand.material as THREE.MeshBasicMaterial).color.setScalar(light)
     const near = s.markers.some(m => m.mine && !m.hit && Math.abs(m.at.v - s.ring.v) < 0.35)
-    ring.position.set(-s.ring.u, 0.03, s.ring.v); ring.scale.setScalar(near ? 1.35 : 1.1 + 0.05 * Math.sin(f.t * 6))
+    ring.position.set(-s.ring.u, 0.03, s.ring.v); ring.scale.setScalar(near ? 1.35 : 1.1 + (f.still ? 0 : 0.05 * Math.sin(f.t * 6)))
     lane.position.set(0, 0.012, (s.ring.v + 5.2) / 2); lane.scale.set(1.2, 1, 5.4)
   }
   function drawSpray(s: SprayScene) {
@@ -262,7 +349,7 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
       }
     }
     // the trail of a ball in flight: the same points, fainter
-    if (f.scene.k === 'kick') f.scene.trail.forEach((p, i, all) => { if (n >= FXN) return; const k = (i + 1) / all.length * 0.5; fxPos[n * 3] = -p.u; fxPos[n * 3 + 1] = p.y; fxPos[n * 3 + 2] = p.v; fxCol[n * 3] = fxCol[n * 3 + 1] = fxCol[n * 3 + 2] = k; n++ })
+    if (f.scene.k === 'kick') f.scene.trail.forEach((p, i, all) => { if (n >= FXN) return; const k = f.still ? 0 : ((i + 1) / all.length) ** 2 * 0.85; fxPos[n * 3] = -p.u; fxPos[n * 3 + 1] = p.y; fxPos[n * 3 + 2] = p.v; fxCol[n * 3] = fxCol[n * 3 + 1] = fxCol[n * 3 + 2] = k; n++ })
     gFx.setDrawRange(0, n); (gFx.attributes.position as THREE.BufferAttribute).needsUpdate = true; (gFx.attributes.color as THREE.BufferAttribute).needsUpdate = true
   }
 
@@ -302,7 +389,7 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
       const p = toWorld(f.anchor, f.cam.at), l = toWorld(f.anchor, f.cam.look), y0 = f.scene.k === 'carry' || f.scene.k === 'run' ? groundY : 0
       return {pos: new THREE.Vector3(p.x, y0 + f.cam.at.y, p.z), look: new THREE.Vector3(l.x, y0 + f.cam.look.y, l.z), fov: f.cam.fov, rate: f.cam.rate}
     },
-    dispose: () => { pieceTex?.dispose() },
+    dispose: () => { if (crowdImage) crowdImage.onload = null; pieceTex?.dispose() },
     actors(f) { return {hero: worldActor(f.hero, f), cast: f.cast.map(c => ({...worldActor(c, f), who: c.who}))} },
   }
 }

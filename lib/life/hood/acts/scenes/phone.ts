@@ -71,6 +71,12 @@ export const phoneScene = {
     g.fillStyle = rad(g, -R * 0.4, -R * 0.5, R * 0.1, R * 1.3, [[0, alpha(LOOK.chromeHi, 0.92)], [0.6, alpha(LOOK.chrome, 0.88)], [1, alpha(LOOK.chromeDark, 0.95)]])
     shade(g, 16 * u, 8 * u, 0.45); g.fill('evenodd'); noShadow(g)
     for (let k = 0; k < 10; k++) { const h = holeAt(k), hx = h.x * W - c.x, hy = h.y * H - c.y; g.strokeStyle = alpha(LOOK.shadow, 0.45); g.lineWidth = 3 * u; g.beginPath(); g.arc(hx, hy, R * 0.17, Math.PI * 0.9, Math.PI * 1.9); g.stroke() }
+    // Radial machining on the rotating finger plate.
+    g.lineWidth = 0.9 * u
+    for (let k = 0; k < 18; k++) {
+      g.strokeStyle = alpha(k % 2 ? LOOK.chromeHi : LOOK.chromeDark, 0.32)
+      g.beginPath(); g.arc(0, 0, R * (0.46 + k / 60), 0, TAU); g.stroke()
+    }
     // the hub with the club's own little crest-colour disc
     disc(g, 0, 0, R * 0.42, LOOK.paper); g.strokeStyle = LOOK.chromeDark; g.lineWidth = 3 * u; g.beginPath(); g.arc(0, 0, R * 0.42, 0, TAU); g.stroke()
     disc(g, 0, 0, R * 0.16, ink.accent)
