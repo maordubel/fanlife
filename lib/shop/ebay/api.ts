@@ -37,7 +37,7 @@ export function ebay(k:Keys,refresh:string,mp:Marketplace){
   try{r=await fetch(API+path,{method,cache:'no-store',signal:AbortSignal.timeout(45000),headers:{Authorization:`Bearer ${asApp?await appToken():await access()}`,'Content-Type':'application/json','Content-Language':LANG[mp],'Accept-Language':LANG[mp],'X-EBAY-C-MARKETPLACE-ID':mp},body:body===undefined?undefined:JSON.stringify(body)})}
   catch(e){throw new EbayError(0,`${what}: eBay did not answer (${(e as Error).name}).`)}
   const text=await r.text()
-  if(!r.ok){let why=text.slice(0,300);try{const j=JSON.parse(text) as {errors?:{message?:string;longMessage?:string;parameters?:{name:string;value:string}[]}[]};why=(j.errors??[]).map(e=>e.longMessage||e.message).filter(Boolean).join(' · ').slice(0,400)||why}catch{/* plain text */}
+  if(!r.ok){let why=text.slice(0,300);try{const j=JSON.parse(text) as {errors?:{errorId?:number;message?:string;longMessage?:string;parameters?:{name:string;value:string}[]}[]};why=(j.errors??[]).map(e=>`${e.longMessage||e.message}${e.errorId?` [${e.errorId}]`:''}${e.parameters?.length?` (${e.parameters.map(x=>`${x.name}: ${x.value}`).join(', ')})`:''}`).filter(Boolean).join(' · ').slice(0,600)||why}catch{/* plain text */}
    throw new EbayError(r.status,r.status===401?`${what}: eBay refused the sign-in. Connect eBay again in Shop → eBay.`:r.status===429?`${what}: eBay asked us to slow down.`:`${what}: ${why} (HTTP ${r.status})`)}
   return (text?JSON.parse(text):{}) as T
  }
