@@ -217,13 +217,8 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   /** leaving for the real shop: the checkpoint first (realShop.ts) */
   const [leave, setLeave] = useState<Leave | null>(null)
   // U09: the archive preview over the heritage case (archivePreview.ts)
-<<<<<<< HEAD
-  const [archiveP, setArchiveP] = useState<Preview | null>(null), archiveRef = useRef<Preview | null>(null)
-  archiveRef.current = archiveP
-=======
   const [archiveP, setArchiveP] = useState<Preview | null>(null), archiveRef = useRef<Preview | null>(null), leaveRef = useRef<Leave | null>(null), closeShopRef = useRef<() => void>(() => {})
   archiveRef.current = archiveP; leaveRef.current = leave
->>>>>>> claude/life-gold-r1
   /** the last checkpoint failed to reach storage: Pause says so instead of saved */
   const [unsaved, setUnsaved] = useState(false)
   /** U34: the save failed (once per run of failures, unless he chose to play on offline); U30: the last session was cut off */
