@@ -1709,7 +1709,7 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
       cam.position.copy(camPos); cam.position.x += poleDodge
       // nothing solid between the lens and him: a stall, a tree, a parked car, a wall. The lens comes in along its own
       // line to just this side of the thing (fast in, slow out) and lifts a little as it comes
-      if (level.hood && !homeRoom) {
+      if (level.hood) {
         chest.set(sim.x, hero.position.y + (child ? 0.9 : 1.3), sim.z)
         occT += dt
         if (occT > 0.07) { occT = 0

@@ -35,8 +35,8 @@ export function dressHome(c: HomeCtx): {lights: THREE.PointLight[]; /** the scar
   const R = p.rooms, y = p.y, top = y + p.ceiling, T = 0.14
   // the walls the lens looks over, and what hangs on them
   const low: {m: THREE.Mesh; y0: number; h: number}[] = [], away: THREE.Object3D[] = []
-  const cutWall = (m: THREE.Mesh) => { low.push({m, y0: m.position.y - m.scale.y / 2, h: m.scale.y}); return m }
-  const hang = <T extends THREE.Object3D>(m: T) => { away.push(m); return m }
+  const cutWall = (m: THREE.Mesh) => { low.push({m, y0: m.position.y - m.scale.y / 2, h: m.scale.y}); m.userData.role = 'cut'; return m }
+  const hang = <T extends THREE.Object3D>(m: T) => { away.push(m); m.userData.role = 'cut'; return m }
   const look = c.look ?? placesLook('', null), era = look.flat.era
   // the floors THE WORKER's flats stand on (`bedroom`, `living`, `kitchen`): polished terrazzo through the rooms and a
   // patterned cement tile in the kitchen round the Mediterranean, tiles in the Maghreb, boards in the north
@@ -73,14 +73,14 @@ vRoughnessMapUv = hwUv;
 #endif`) }
       w.customProgramCacheKey = () => 'home-plaster'; w.needsUpdate = true } }, () => { /* the tint alone */ }) }
   const all: Rect = {x0: R.living.x0, x1: R.hall.x1, z0: R.room.z0, z1: R.kitchen.z1}
-  put(plaster, {x0: all.x0 - T, x1: all.x0, z0: all.z0 - T, z1: all.z1 + T}, y, top)                       // the back wall
-  put(plaster, {x0: all.x0, x1: R.living.x1, z0: all.z0 - T, z1: all.z0}, y, top)                          // his room's far wall
+  cutWall(put(plaster, {x0: all.x0 - T, x1: all.x0, z0: all.z0 - T, z1: all.z1 + T}, y, top))  // the back wall
+  cutWall(put(plaster, {x0: all.x0, x1: R.living.x1, z0: all.z0 - T, z1: all.z0}, y, top))  // his room's far wall
   cutWall(put(cool, {x0: all.x0, x1: R.living.x1, z0: all.z1, z1: all.z1 + T}, y, top))                              // the kitchen's far wall
   // the wall on the hall's side of the three rooms, open where the hall comes in
   cutWall(put(plaster, {x0: R.living.x1, x1: R.living.x1 + T, z0: all.z0, z1: R.hall.z0}, y, top))
   cutWall(put(plaster, {x0: R.living.x1, x1: R.living.x1 + T, z0: R.hall.z1, z1: all.z1}, y, top))
   // the hall's two walls, and the facade's inner face either side of the door
-  put(paper, {x0: R.hall.x0, x1: R.hall.x1, z0: R.hall.z0 - T, z1: R.hall.z0}, y, top)
+  cutWall(put(paper, {x0: R.hall.x0, x1: R.hall.x1, z0: R.hall.z0 - T, z1: R.hall.z0}, y, top))
   cutWall(put(paper, {x0: R.hall.x0, x1: R.hall.x1, z0: R.hall.z1, z1: R.hall.z1 + T}, y, top))
   cutWall(put(paper, {x0: p.wallX - T, x1: p.wallX, z0: R.hall.z0, z1: p.door.z - 0.6}, y, top))
   cutWall(put(paper, {x0: p.wallX - T, x1: p.wallX, z0: p.door.z + 0.6, z1: R.hall.z1}, y, top))
