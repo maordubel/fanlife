@@ -194,7 +194,7 @@ describe('a life', () => {
 /* a level with only what the adapter reads */
 const hood: HoodMeta = {
   people: (['dad', 'mate', 'kiosk', 'neighbour'] as const).map((id, i) => ({id, name: null, role: id, x: i * 3, z: -i * 20, r: 2.2, look: {} as never})),
-  places: (['home', 'kiosk', 'corner', 'school', 'pitch', 'ground', 'station'] as const).map((id, i) => ({id, key: `hood.place.${id}`, x: -i * 5, z: -i * 50, r: 10})),
+  places: (['home', 'kiosk', 'corner', 'school', 'pitch', 'ground', 'station', 'flat_cheap', 'flat_average', 'flat_luxury'] as const).map((id, i) => ({id, key: `hood.place.${id}`, x: -i * 5, z: -i * 50, r: 10})),
   jobs: [], door: {x: 0, z: 0}, kiosk: {x: 0, z: 0}, school: {x: 0, z: 0}, pitch: {x: 0, z: 0, w: 1, d: 1},
 }
 const level = {steps: [{}, {}, {}], hood} as unknown as Level

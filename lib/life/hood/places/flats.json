@@ -1,0 +1,209 @@
+{
+ "rooms": [
+  {
+   "place": "flat_cheap",
+   "room": "The room",
+   "w": 4.8,
+   "d": 4.4,
+   "atmosphere": "Thin walls, the floodlights through the window",
+   "occupants": "Alone, the mates drop in",
+   "props": [
+    {
+     "id": "flat_cheap.the-room.01",
+     "object": "sofa bed",
+     "purpose": "sleep where he sits"
+    },
+    {
+     "id": "flat_cheap.the-room.02",
+     "object": "kettle",
+     "purpose": "make tea for whoever knocks"
+    },
+    {
+     "id": "flat_cheap.the-room.03",
+     "object": "poster",
+     "purpose": "look at the season on the wall"
+    },
+    {
+     "id": "flat_cheap.the-room.04",
+     "object": "radio",
+     "purpose": "hear the ground two minutes away"
+    },
+    {
+     "id": "flat_cheap.the-room.05",
+     "object": "window",
+     "purpose": "watch the floodlights come on"
+    },
+    {
+     "id": "flat_cheap.the-room.06",
+     "object": "rent book",
+     "purpose": "count what is owed this week"
+    },
+    {
+     "id": "flat_cheap.the-room.07",
+     "object": "door",
+     "purpose": "leave"
+    }
+   ]
+  },
+  {
+   "place": "flat_average",
+   "room": "Living room",
+   "w": 5.4,
+   "d": 4.6,
+   "atmosphere": "A window on the square, the bus outside",
+   "occupants": "Alone or with a mate",
+   "props": [
+    {
+     "id": "flat_average.living-room.01",
+     "object": "sofa",
+     "purpose": "sit with someone"
+    },
+    {
+     "id": "flat_average.living-room.02",
+     "object": "table",
+     "purpose": "the week's budget"
+    },
+    {
+     "id": "flat_average.living-room.03",
+     "object": "radio",
+     "purpose": "the match on a Saturday"
+    },
+    {
+     "id": "flat_average.living-room.04",
+     "object": "calendar",
+     "purpose": "Sunday lunch at home"
+    },
+    {
+     "id": "flat_average.living-room.05",
+     "object": "window",
+     "purpose": "see the bus to the ground"
+    },
+    {
+     "id": "flat_average.living-room.06",
+     "object": "door",
+     "purpose": "leave"
+    }
+   ]
+  },
+  {
+   "place": "flat_average",
+   "room": "Bedroom",
+   "w": 4.2,
+   "d": 3.8,
+   "atmosphere": "Quiet at night",
+   "occupants": "Alone",
+   "props": [
+    {
+     "id": "flat_average.bedroom.01",
+     "object": "double bed",
+     "purpose": "sleep"
+    },
+    {
+     "id": "flat_average.bedroom.02",
+     "object": "wardrobe",
+     "purpose": "the shirts of every season"
+    },
+    {
+     "id": "flat_average.bedroom.03",
+     "object": "photo frame",
+     "purpose": "Dad and him at the ground"
+    }
+   ]
+  },
+  {
+   "place": "flat_luxury",
+   "room": "Living room",
+   "w": 7.0,
+   "d": 5.2,
+   "atmosphere": "Quiet, a view of the floodlights",
+   "occupants": "Alone or the people he chooses",
+   "props": [
+    {
+     "id": "flat_luxury.living-room.01",
+     "object": "sofa",
+     "purpose": "sit with the people he chooses"
+    },
+    {
+     "id": "flat_luxury.living-room.02",
+     "object": "table",
+     "purpose": "the rent that bites"
+    },
+    {
+     "id": "flat_luxury.living-room.03",
+     "object": "screen",
+     "purpose": "the match, alone"
+    },
+    {
+     "id": "flat_luxury.living-room.04",
+     "object": "window",
+     "purpose": "the balcony and the glow on a night match"
+    },
+    {
+     "id": "flat_luxury.living-room.05",
+     "object": "lamp",
+     "purpose": "light the room"
+    },
+    {
+     "id": "flat_luxury.living-room.06",
+     "object": "photo frame",
+     "purpose": "the old corner, framed"
+    },
+    {
+     "id": "flat_luxury.living-room.07",
+     "object": "door",
+     "purpose": "leave"
+    }
+   ]
+  },
+  {
+   "place": "flat_luxury",
+   "room": "Kitchen",
+   "w": 4.6,
+   "d": 3.8,
+   "atmosphere": "Clean and new",
+   "occupants": "Alone",
+   "props": [
+    {
+     "id": "flat_luxury.kitchen.01",
+     "object": "counter",
+     "purpose": "cook for a guest"
+    },
+    {
+     "id": "flat_luxury.kitchen.02",
+     "object": "kettle",
+     "purpose": "make tea"
+    },
+    {
+     "id": "flat_luxury.kitchen.03",
+     "object": "table",
+     "purpose": "the bills"
+    }
+   ]
+  },
+  {
+   "place": "flat_luxury",
+   "room": "Bedroom",
+   "w": 4.8,
+   "d": 4.2,
+   "atmosphere": "Silent",
+   "occupants": "Alone",
+   "props": [
+    {
+     "id": "flat_luxury.bedroom.01",
+     "object": "double bed",
+     "purpose": "sleep"
+    },
+    {
+     "id": "flat_luxury.bedroom.02",
+     "object": "wardrobe",
+     "purpose": "the shirts he bought as a collector"
+    },
+    {
+     "id": "flat_luxury.bedroom.03",
+     "object": "clock",
+     "purpose": "count the hours to kick-off"
+    }
+   ]
+  }
+ ]
+}

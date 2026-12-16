@@ -15,6 +15,7 @@
  * leaves before the next chapter (`mustMove`).
  */
 import type {Approach, Cond, Effect, Mission, StoryState, StoryStep} from './types'
+import {pathsOf} from './script/paths'
 
 const talk = (who: Extract<StoryStep, {do: 'talk'}>['who'], say: string): StoryStep => ({do: 'talk', who, say})
 const go = (at: Extract<StoryStep, {do: 'reach'}>['at']): StoryStep => ({do: 'reach', at})
@@ -81,20 +82,20 @@ const into = (k: FlatKind): Effect[] => [{flag: FLAT, v: k}, ...FLATS.map(f => (
 export const FLAT_MISSIONS: readonly Mission[] = [
   side({id: 'move-out', age: MOVE_FROM, giver: 'dad', place: 'home', needs: {not: [OWN_HOME]},
     approaches: [
-      a('the-room-by-the-ground', [go('ground'), talk('kiosk', s('move-out', 'room'))], into('cheap')),
-      a('the-flat-by-the-square', [go('corner'), talk('neighbour', s('move-out', 'square'))], into('average'), {money: DEPOSIT.average + RENT.average}),
-      a('the-flat-across-town', [go('station'), talk('mate', s('move-out', 'across'))], into('luxury'), {money: DEPOSIT.luxury + RENT.luxury}),
+      a('the-room-by-the-ground', [go('flat_cheap'), talk('kiosk', s('move-out', 'room'))], into('cheap')),
+      a('the-flat-by-the-square', [go('flat_average'), talk('neighbour', s('move-out', 'square'))], into('average'), {money: DEPOSIT.average + RENT.average}),
+      a('the-flat-across-town', [go('flat_luxury'), talk('mate', s('move-out', 'across'))], into('luxury'), {money: DEPOSIT.luxury + RENT.luxury}),
     ],
     complication: {choices: [{id: 'take-the-radio', effects: [{flag: 'flat:took', v: 'radio'}, {bond: 'dad', n: -1}]}, {id: 'leave-the-room-as-it-is', effects: [{flag: 'flat:took', v: 'nothing'}, {bond: 'dad', n: 1}]}, {id: 'take-the-poster', effects: [{flag: 'flat:took', v: 'poster'}]}]},
     aftermath: [{keep: 'own-key'}]}),
-  side({id: 'move-up-square', age: MOVE_FROM + 1, giver: 'neighbour', place: 'corner', needs: {has: [flatFlag('cheap')], not: [BEHIND], money: DEPOSIT.average + RENT.average},
-    approaches: [a('take-it', [go('corner'), talk('neighbour', s('move-up-square', 'take'))], into('average')), a('take-it-with-a-mate', [talk('mate', s('move-up-square', 'mate')), go('corner')], [...into('average'), {money: 2}, {bond: 'mate', n: 1}])],
+  side({id: 'move-up-square', age: MOVE_FROM + 1, giver: 'neighbour', place: 'flat_average', needs: {has: [flatFlag('cheap')], not: [BEHIND], money: DEPOSIT.average + RENT.average},
+    approaches: [a('take-it', [go('flat_average'), talk('neighbour', s('move-up-square', 'take'))], into('average')), a('take-it-with-a-mate', [talk('mate', s('move-up-square', 'mate')), go('flat_average')], [...into('average'), {money: 2}, {bond: 'mate', n: 1}])],
     aftermath: []}),
-  side({id: 'move-up-across', age: MOVE_FROM + 2, giver: 'mate', place: 'station', needs: {any: [flatFlag('cheap'), flatFlag('average')], not: [BEHIND], money: DEPOSIT.luxury + RENT.luxury},
-    approaches: [a('the-view', [go('station'), talk('mate', s('move-up-across', 'view'))], into('luxury')), a('the-quiet', [talk('neighbour', s('move-up-across', 'quiet')), go('station')], into('luxury'))],
+  side({id: 'move-up-across', age: MOVE_FROM + 2, giver: 'mate', place: 'flat_luxury', needs: {any: [flatFlag('cheap'), flatFlag('average')], not: [BEHIND], money: DEPOSIT.luxury + RENT.luxury},
+    approaches: [a('the-view', [go('flat_luxury'), talk('mate', s('move-up-across', 'view'))], into('luxury')), a('the-quiet', [talk('neighbour', s('move-up-across', 'quiet')), go('flat_luxury')], into('luxury'))],
     aftermath: []}),
   side({id: 'move-down', age: MOVE_FROM, giver: 'kiosk', place: 'kiosk', needs: {has: [BEHIND], not: [flatFlag('cheap')]},
-    approaches: [a('the-room-again', [talk('kiosk', s('move-down', 'room')), go('ground')], into('cheap')), a('the-mates-sofa', [talk('mate', s('move-down', 'sofa')), go('corner')], [...into('cheap'), {bond: 'mate', n: 1}])],
+    approaches: [a('the-room-again', [talk('kiosk', s('move-down', 'room')), go('flat_cheap')], into('cheap')), a('the-mates-sofa', [talk('mate', s('move-down', 'sofa')), go('corner')], [...into('cheap'), {bond: 'mate', n: 1}])],
     complication: {choices: [{id: 'tell-dad', effects: [{bond: 'dad', n: 1}]}, {id: 'tell-nobody', effects: [{flag: 'flat:kept-quiet'}]}]},
     aftermath: [{flag: 'flat:came-down'}]}),
 ]
@@ -107,6 +108,34 @@ export function weekRent(st: StoryState): StoryState {
   if (st.money >= rent) return {...st, money: st.money - rent, flags: {...st.flags, [BEHIND]: false}}
   return {...st, money: 0, flags: {...st.flags, [BEHIND]: true}}
 }
+/* ───────────── the week's money (owner, 16.12.2026: "economy, work, wages, like real life") ───────────── */
+/**
+ * A boy's money is his own doing (the papers, the crates, the kiosk shift: the standing work and the chapters). From
+ * nineteen he has a job and a WAGE comes every week whether or not he does the extra shift; a trade he has made his own
+ * pays more (a career entered +1, trusted +2, held +3: `script/paths.ts`). Out of it go, every week, his place on the
+ * terrace (a man pays his own way in), and once he has left home the rent and the bills, and his own car once he has
+ * one (insurance and petrol; Dad's costs him nothing). What is left is his: the deposit for a better flat, a car, the
+ * collector's shirts in the two shops (`stores.ts`), the chapters that cost.
+ * Balance (16.12.2026): at home a young man saves 3 a week; the room by the ground leaves 1; the flat by the square
+ * breaks even; the flat across town costs 2 more than a plain wage and is kept only by a man who has made a trade his.
+ */
+export const WAGE = {young: 4, adult: 5} as const, TICKET_WEEK = 1, BILLS_WEEK = 1, OWN_CAR_WEEK = 1
+export const LEDGER = {wage: 'ledger:wage', rent: 'ledger:rent', car: 'ledger:car', out: 'ledger:out'} as const
+export function wageOf(st: Pick<StoryState, 'age' | 'done'>): number {
+  if (st.age < 19) return 0
+  const base = st.age >= 31 ? WAGE.adult : WAGE.young
+  const best = pathsOf(st).filter(p => p.kind === 'career').reduce((n, p) => Math.max(n, p.rank === 'held' ? 3 : p.rank === 'trusted' ? 2 : 1), 0)
+  return base + best
+}
+/** the week turns: the wage comes in; the terrace, the bills, the rent and the car go out (a wage week pays its own rent) */
+export function weekLedger(st: StoryState): StoryState {
+  const wage = wageOf(st), car = st.flags[CAR] === 'own' ? OWN_CAR_WEEK : 0, own = !!st.flags[FLAT]
+  const living = (st.age >= 19 ? TICKET_WEEK : 0) + (own ? BILLS_WEEK : 0)
+  const paid = weekRent({...st, money: Math.max(0, st.money + wage - living)})
+  const k = st.flags[FLAT] as FlatKind | undefined, rent = k && k in RENT ? RENT[k] : 0
+  return {...paid, money: Math.max(0, paid.money - car), flags: {...paid.flags, [LEDGER.wage]: wage, [LEDGER.rent]: rent, [LEDGER.car]: car, [LEDGER.out]: living}}
+}
+
 /** at 25 a life still in his parents' flat leaves before the next chapter */
 export const mustMove = (st: Pick<StoryState, 'age' | 'flags'>): boolean => st.age >= MOVE_BY && !st.flags[OWN_HOME]
 

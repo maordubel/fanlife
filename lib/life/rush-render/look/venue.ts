@@ -33,6 +33,10 @@ const LOOK: Record<string, {wall: string; floor: string; trim: string; kind: 'bo
   business: {wall: '#e4e0d8', floor: '#9a948a', trim: '#2b2f3a', kind: 'tiles', warm: false},
   training: {wall: '#d6d2c8', floor: '#8d8b85', trim: '#2b2f3a', kind: 'concrete', warm: false},
   park: {wall: '#8f8a80', floor: '#a49e92', trim: '#4a4f58', kind: 'concrete', warm: false},
+  // the three flats (rule life-grown-up): worn and close, plain and kept, new and quiet
+  flat_cheap: {wall: '#d8cfbd', floor: '#6f5a46', trim: '#3a2f27', kind: 'boards', warm: true},
+  flat_average: {wall: '#e6e0d2', floor: '#8a6c4e', trim: '#4a4038', kind: 'boards', warm: true},
+  flat_luxury: {wall: '#f1eee8', floor: '#b9b2a6', trim: '#2b2f3a', kind: 'tiles', warm: false},
 }
 
 function signTexture(text: string, bg: string, fg: string): THREE.CanvasTexture {

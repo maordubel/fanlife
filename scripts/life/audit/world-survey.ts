@@ -14,7 +14,8 @@ import {writeFileSync} from 'node:fs'
 
 const G = 0.5, BODY = 0.35
 type T = {id: string; x: number; z: number}
-export function survey(level: Level) {
+export type Target = T
+export function survey(level: Level, extra: readonly T[] = []) {
   const b0 = level.bounds, b = {x0: Math.min(b0.x0, ...level.areas.map(a => a.x0)) - 1, x1: Math.max(b0.x1, ...level.areas.map(a => a.x1)) + 1, z0: Math.min(b0.z0, ...level.areas.map(a => a.z0)) - 1, z1: Math.max(b0.z1, ...level.areas.map(a => a.z1)) + 1}, nx = Math.ceil((b.x1 - b.x0) / G) + 1, nz = Math.ceil((b.z1 - b.z0) / G) + 1
   const ix = (x: number) => Math.round((x - b.x0) / G), iz = (z: number) => Math.round((z - b.z0) / G)
   const free = new Uint8Array(nx * nz)
@@ -43,9 +44,13 @@ export function survey(level: Level) {
     {id: 'door:home', x: hood.door.x, z: hood.door.z},
     ...level.pickups.map((p, k) => ({id: `pickup:${k}`, x: p.x, z: p.z})),
     ...(hood.cast ?? []).map(c => ({id: `cast:${c.id}`, x: c.x, z: c.z})),
+    ...Object.values(hood.venues ?? {}).flatMap(v => v!.spots.filter(sp => sp.shape !== 'door').map(sp => ({id: `spot:${sp.id}`, x: sp.x, z: sp.z}))),
+    ...extra,
   ]
   const miss: string[] = [], narrow: string[] = []
-  for (const t of targets) { const c = nearestFree(t.x, t.z, t.id.startsWith('person') || t.id.startsWith('cast') ? 2.6 : 3); if (c < 0 || !reach[c]) miss.push(t.id); else if (neck[c]! < 0.45) narrow.push(`${t.id}(${(neck[c]! * 2 + BODY * 2).toFixed(1)}m)`) }
+  // (how near he must come: a person is talked to at 2.2 m; a thing on the ground is picked up at about 1.1 m; a spot used at 1 m)
+  const reachOf = (id: string) => id.startsWith('person') || id.startsWith('cast') ? 2.6 : id.startsWith('pickup') || id.startsWith('sticker') || id.startsWith('spot') ? 1.1 : 3
+  for (const t of targets) { const c = nearestFree(t.x, t.z, reachOf(t.id)); if (c < 0 || !reach[c]) miss.push(t.id); else if (neck[c]! < 0.45) narrow.push(`${t.id}(${(neck[c]! * 2 + BODY * 2).toFixed(1)}m)`) }
   let islands = 0; for (let c = 0; c < free.length; c++) if (free[c] && !reach[c]) islands++
   // emptiness: 10 m cells of walkable street with nothing in 10 m
   const things = [...targets, ...level.blocks.map(k => ({id: 'b', x: (k.x0 + k.x1) / 2, z: (k.z0 + k.z1) / 2})), ...level.standers.map(s => ({id: 's', x: s.x, z: s.z}))]

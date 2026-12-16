@@ -167,7 +167,7 @@ describe('shell · district map', {timeout: 60_000}, () => {
     // (the streets, not the floors of the places he walks into: the flat's rooms and the school are not roads)
     expect(m.streets.length).toBe(l.areas.length - (l.hood!.home?.floor.length ?? 0) - (l.hood!.yard?.floor.length ?? 0) - (l.hood!.court ? 1 : 0) - (l.hood!.hall?.floor.length ?? 0) - (l.hood!.shops ? l.hood!.shops.club.floor.length + l.hood!.shops.fanlife.floor.length : 0) - Object.values(l.hood!.venues ?? {}).reduce((n, v) => n + v!.floor.length, 0))
     // Hapoel's street has its hall (THE WORKER's Ussishkin, rule life-places-are-the-workers)
-    expect(m.places.map(p => p.id).sort()).toEqual(['adult_home', 'business', 'cafe', 'club-store', 'corner', 'fanlife-store', 'ground', 'hall', 'home', 'kiosk', 'media', 'office', 'park', 'pitch', 'school', 'station', 'ticket', 'training', 'workshop'])
+    expect(m.places.map(p => p.id).sort()).toEqual(['adult_home', 'business', 'cafe', 'club-store', 'corner', 'fanlife-store', 'flat_average', 'flat_cheap', 'flat_luxury', 'ground', 'hall', 'home', 'kiosk', 'media', 'office', 'park', 'pitch', 'school', 'station', 'ticket', 'training', 'workshop'])
     for (const p of m.places) { expect(p.x).toBeGreaterThanOrEqual(m.bounds.x); expect(p.x).toBeLessThanOrEqual(m.bounds.x + m.bounds.w); expect(p.y).toBeGreaterThanOrEqual(m.bounds.y); expect(p.y).toBeLessThanOrEqual(m.bounds.y + m.bounds.h); expect(hoodWord(p.key)).not.toBe(p.key); expect(hoodWord(p.descKey), p.descKey).not.toBe(p.descKey) }
     expect(m.blocks.length).toBeGreaterThan(8)
     expect(JSON.stringify(districtModel(l))).toBe(JSON.stringify(m))
