@@ -481,9 +481,9 @@ const ACT_CHILD: Film = {
     AC_STREET,
     freezeOn(AC_STREET, 0.55, 1.0, 'hood.film.name.me'),
     {dur: 3.0, lens: 'crane', fx: {grade: 'super8', chapter: 'hood.bridge.act.child'}, at: (k, g) => { const D = acOut(g), U = acUp(g), e = ease(k)
-      return {cam: cam(add(D, U, mix(-3.5, -9, e)), mix(2.2, 17, e), add(D, U, mix(6, 60, e)), mix(1.2, 6, e), mix(50, 44, e)), hero: stand(D, face({x: 0, z: 0}, U), {mood: 'proud', lookDown: -0.35}), other: none(g)} }},
+      return {cam: {...cam(add(D, U, mix(-3.5, -9, e)), mix(2.2, 17, e), add(D, U, mix(6, 60, e)), mix(1.2, 6, e), mix(50, 44, e)), near: mix(0.3, 3.2, e)}, hero: stand(D, face({x: 0, z: 0}, U), {mood: 'proud', lookDown: -0.35}), other: none(g)} }},
     {dur: 2.6, lens: 'crane', at: (k, g) => { const D = acOut(g), U = acUp(g), e = ease(k)
-      return {cam: cam(add(D, U, mix(-9, -4.3, e)), mix(17, g.kid || g.small ? 1.85 : 2.2, e), add(D, U, mix(60, 8, e)), mix(6, g.small ? 0.75 : 1.05, e), mix(44, 58, e)), hero: stand(D, face({x: 0, z: 0}, U), {mood: 'smile', lookDown: -0.2}), other: none(g)} }},
+      return {cam: {...cam(add(D, U, mix(-9, -4.3, e)), mix(17, g.kid || g.small ? 1.85 : 2.2, e), add(D, U, mix(60, 8, e)), mix(6, g.small ? 0.75 : 1.05, e), mix(44, 58, e)), near: mix(3.2, 1.2, e)}, hero: stand(D, face({x: 0, z: 0}, U), {mood: 'smile', lookDown: -0.2}), other: none(g)} }},
   ],
 }
 
