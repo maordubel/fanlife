@@ -1,15 +1,22 @@
 'use client'
 /** LIFE · the game — a film moment on the glass: the frame closed, one short line, the insert (the club's real shirt, or the night as recorded), and a way out. The picture itself is the street (`View.film`). */
-import type {FilmInsert} from '@/lib/life/hood/film'
+import type {FilmFx, FilmInsert} from '@/lib/life/hood/film'
 import css from './hood.module.css'
 
 type W = (k: string, extra?: Record<string, string>) => string
-export type FilmGlass = {shot: number; caption: string | null; insert: FilmInsert; /** GOLD 27: the one thing to look at, when the film hands him the look ("Look toward the stand.") */ prompt?: string | null; /** the thing is in the picture itself (the shirt held up): the glass says only its season, not a second picture of it */ inPicture?: boolean}
+export type FilmGlass = {/** how the shot is cut and graded (film.ts → FilmFx) */ fx?: FilmFx | null; shot: number; caption: string | null; insert: FilmInsert; /** GOLD 27: the one thing to look at, when the film hands him the look ("Look toward the stand.") */ prompt?: string | null; /** the thing is in the picture itself (the shirt held up): the glass says only its season, not a second picture of it */ inPicture?: boolean}
 
 export function Film({w, glass, shirt, scarf = null, still = false, crest, night, goal, title = null, bill = null, narr = null, narrKey = null, onSkip}: {w: W; /** the narrator's line over the whole film (story/narrator.ts), already in words */ narr?: string | null; narrKey?: string | null; /** a bridge's title, already in words: a year, an age, the town, never a result */ title?: string | null; /** the bill on the wall, a decade on (both already in words) */ bill?: {from: string; to: string} | null; /** the club's two colours for the scarf's strip (through the colour policy) */ scarf?: {p: string; s: string} | null; /** reduced motion: the moment is one still card with a way on */ still?: boolean; /** the goal's own line, the title of the goal film (said whole, never cut) */ goal?: string | null; glass: FilmGlass; /** the season's home shirt from the kit archive */ shirt: {src: string; season: string} | null; crest: string | null; /** the night as the archive records it */ night: {date: string; line: string} | null; onSkip: () => void}) {
   return (
     <div className={css.lgFilm} data-life="hood-film" data-shot={glass.shot}>
+      {/* THE CUT: the grade over the picture, a burnt frame at the cut, the whip, the freeze and its stamped name, the chapter card */}
+      {glass.fx?.grade && <div className={css.lgGrade} data-grade={glass.fx.grade} aria-hidden="true"><i /></div>}
+      {glass.fx?.freeze && <div key={`z${glass.shot}`} className={css.lgFreeze} data-life="hood-film-freeze" aria-hidden="true" />}
+      {glass.fx?.flash && <div key={`x${glass.shot}`} className={css.lgFlash} aria-hidden="true" />}
+      {glass.fx?.whip && <div key={`w${glass.shot}`} className={css.lgWhip} data-dir={glass.fx.whip} aria-hidden="true" />}
       <div className={css.lgBars} data-on="true" data-film="true" aria-hidden="true"><i /><i /></div>
+      {glass.fx?.freeze && <p key={`zn${glass.shot}`} className={css.lgStamp} data-life="hood-film-name" aria-live="polite">{w(glass.fx.freeze)}</p>}
+      {glass.fx?.chapter && <p key={`ch${glass.shot}`} className={css.lgChapter} data-life="hood-film-chapter" aria-live="polite">{w(glass.fx.chapter).split(' · ').map((l, i) => <span key={i} data-n={i}>{l}</span>)}</p>}
       {glass.insert === 'shirt' && shirt && (
         <div key={`s${glass.shot}`} className={css.lgFilmShirt} data-line={glass.inPicture ? 'true' : undefined} data-still={still ? 'true' : undefined}>
           {!glass.inPicture && <span className={css.lgFilmGlow} aria-hidden="true" />}

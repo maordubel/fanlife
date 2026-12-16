@@ -1333,3 +1333,31 @@
 .lgNarr { position: absolute; inset-inline: 0; inset-block-end: calc(11vh + 64px + var(--lg-safe-b)); margin: 0 auto; inline-size: fit-content; max-inline-size: min(100% - 32px, 38rem); padding: 8px 14px; border-radius: 4px; background: color-mix(in srgb, var(--life-scene-black) 62%, transparent); color: var(--lg-cream); font-family: var(--font-courier), ui-monospace, monospace; font-style: italic; font-weight: 600; font-size: clamp(1.02rem, 4vw, 1.25rem); line-height: 1.45; text-align: center; text-shadow: 0 2px 10px color-mix(in srgb, var(--life-scene-black) 85%, transparent); animation: lgNarrIn 1.2s var(--lg-ease) both; }
 @keyframes lgNarrIn { from { opacity: 0; letter-spacing: .02em; } to { opacity: 1; letter-spacing: 0; } }
 @media (prefers-reduced-motion: reduce) { .lgNarr { animation: none; } }
+
+/* THE CUT (film.ts → FilmFx; owner 15.12.2026: edited like Trainspotting, City of God, Forrest Gump, The Last Dance).
+   The grade lies over the street's own picture (backdrop-filter), so every change to the game's look is in the films too. */
+.lgGrade { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+.lgGrade[data-grade='super8'] { backdrop-filter: sepia(.32) saturate(1.18) contrast(1.06) brightness(1.04); background: radial-gradient(ellipse at center, transparent 52%, color-mix(in srgb, var(--life-scene-black) 55%, transparent) 100%); }
+.lgGrade[data-grade='archive'] { backdrop-filter: grayscale(.55) contrast(1.28) brightness(.96); background: radial-gradient(ellipse at center, transparent 48%, color-mix(in srgb, var(--life-scene-black) 65%, transparent) 100%); }
+.lgGrade[data-grade='raw'] { backdrop-filter: saturate(1.12) contrast(1.12); }
+/* the grain: a moving dither of tiny dots, never still */
+.lgGrade i { position: absolute; inset: -20%; opacity: .16; background-image: radial-gradient(color-mix(in srgb, var(--lg-cream) 70%, transparent) .6px, transparent .8px), radial-gradient(color-mix(in srgb, var(--life-scene-black) 80%, transparent) .6px, transparent .8px); background-size: 3px 3px, 4px 4px; background-position: 0 0, 1px 2px; animation: lgGrain .24s steps(3) infinite; mix-blend-mode: overlay; }
+.lgGrade[data-grade='super8'] i { opacity: .24; animation-duration: .16s; }
+@keyframes lgGrain { 0% { transform: translate(0, 0); } 33% { transform: translate(-1.5%, 1%); } 66% { transform: translate(1%, -1.5%); } 100% { transform: translate(0, 0); } }
+/* a burnt frame at the cut (a splice), then gone */
+.lgFlash { position: absolute; inset: 0; pointer-events: none; z-index: 3; background: var(--lg-cream); animation: lgFlashOut .22s steps(2, jump-end) both; }
+@keyframes lgFlashOut { from { opacity: .92; } to { opacity: 0; } }
+/* the whip: the picture comes in smeared from a side */
+.lgWhip { position: absolute; inset: 0; pointer-events: none; z-index: 1; backdrop-filter: blur(14px); animation: lgWhipOut .28s var(--lg-ease) both; }
+@keyframes lgWhipOut { from { opacity: 1; } to { opacity: 0; } }
+/* the freeze: the frame stops hard (desaturated, crushed), the name is stamped in (Trainspotting) */
+.lgFreeze { position: absolute; inset: 0; pointer-events: none; z-index: 1; backdrop-filter: grayscale(.7) contrast(1.35) brightness(1.02); animation: lgFreezeIn .12s steps(1) both; }
+@keyframes lgFreezeIn { from { backdrop-filter: none; } }
+.lgStamp { position: absolute; z-index: 4; inset-inline-start: 6vw; inset-block-end: calc(11vh + 24px); margin: 0; color: var(--lg-cream); font-family: var(--mag-display); font-size: clamp(2.6rem, 13vw, 6.5rem); line-height: .9; letter-spacing: .01em; text-transform: uppercase; text-shadow: 0 3px 0 color-mix(in srgb, var(--life-scene-black) 70%, transparent); animation: lgStampIn .18s cubic-bezier(.2, 1.6, .4, 1) both; }
+@keyframes lgStampIn { from { transform: scale(1.35); opacity: 0; } to { transform: none; opacity: 1; } }
+/* the chapter card (City of God): two lines, the act and its question, over the moving picture */
+.lgChapter { position: absolute; z-index: 4; inset-inline: 6vw; inset-block-start: calc(11vh + 18px); margin: 0; display: flex; flex-direction: column; gap: 6px; color: var(--lg-cream); text-transform: uppercase; text-shadow: 0 2px 14px color-mix(in srgb, var(--life-scene-black) 80%, transparent); }
+.lgChapter span[data-n='0'] { font-family: var(--mag-condensed); font-size: clamp(.95rem, 4vw, 1.3rem); letter-spacing: .32em; animation: lgChapIn .5s var(--lg-ease) both; }
+.lgChapter span[data-n='1'] { font-family: var(--mag-display); font-size: clamp(2rem, 10vw, 4.6rem); line-height: .95; animation: lgChapIn .6s .25s var(--lg-ease) both; }
+@keyframes lgChapIn { from { opacity: 0; transform: translateY(10px); letter-spacing: .5em; } }
+@media (prefers-reduced-motion: reduce) { .lgGrade i, .lgFlash, .lgWhip, .lgStamp, .lgChapter span { animation: none; } .lgFlash, .lgWhip { display: none; } }
