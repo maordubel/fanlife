@@ -1,5 +1,5 @@
 /**
- * LIFE · the open world — THE HALL (Hapoel Tel Aviv only: Ussishkin, catalogue class `hapoel-only`). After THE WORKER's
+ * LIFE · the open world — THE HALL (shared Ussishkin geometry, club-local graphics). After THE WORKER's
  * `ussExt` / `ussExtDusk` (a long, worn concrete-and-plaster hall under a green gabled roof with a clerestory, steel
  * doors in its long side, trees on the pavement) and `ussHall` / `ussMain` / `ussHigh` (inside: a parquet court, red
  * seats raked up three sides, red steel trusses under the roof, a band of painted panels along the court's edge).
@@ -13,38 +13,58 @@ export type HallPlan = {
   /** the front wall's line (on the side street) and the doors in it */ frontZ: number; door: {x: number; z: number; w: number}
   /** where he may walk: the doorway and the hall's floor in front of the stands */ floor: Rect[]
   /** the court's lines */ court: Rect
-  /** the raked seats: the far side and the two ends (solid) */ stands: (Rect & {id: string; rows: number; face: 'z' | 'x0' | 'x1'})[]
+  /** the raked seats: both sidelines (door splits the near bank) and one baseline (solid) */ stands: (Rect & {id: string; rows: number; face: 'z' | 'near' | 'x0'})[]
   /** eaves and ridge heights */ eaves: number; ridge: number
   /** what he cannot walk through */ things: (Rect & {id: string; h: number})[]
 }
 
-export const HALL = {wide: 30, deep: 26, eaves: 9.5, ridge: 13, door: 3.2, row: 0.8, rise: 0.42, aisle: 0.75, y: 0.16} as const
+export const HALL = {wide: 36, deep: 28.4, eaves: 9.5, ridge: 13, door: 3.2, row: 0.68, rise: 0.42, aisle: 0.75, y: 0.16} as const
 
 /** `crossing` is the third side street's centre line, `sideW` its half width; the lot lies east, beyond its far pavement */
 export function hallPlan(crossing: number, sideW: number, side: number): HallPlan {
   const x0 = Math.min(side - HALL.wide - 2, 24), x1 = x0 + HALL.wide, frontZ = crossing - sideW - 0.4, z1 = frontZ, z0 = frontZ - HALL.deep
   const lot: Rect = {x0, x1, z0, z1: z1 + 0.4}
   const door = {x: (x0 + x1) / 2, z: frontZ, w: HALL.door}
-  const rowsFar = 8, rowsEnd = 5, farD = rowsFar * HALL.row, endD = rowsEnd * HALL.row
+  // Court in metres, centred one metre east of the roof centre to allow for the end stand.
+  const cx = door.x + 1, cz = (z0 + z1) / 2
+  const court = {x0: cx - 14, x1: cx + 14, z0: cz - 7.5, z1: cz + 7.5}
+  const a = x0 + 0.3, b = x1 - 0.3, far = z0 + 0.3 + 7 * HALL.row, near = z1 - 0.3 - 7 * HALL.row
+  const west = a + 5 * HALL.row
   const stands: HallPlan['stands'] = [
-    {id: 'far', x0: x0 + 0.3, x1: x1 - 0.3, z0: z0 + 0.3, z1: z0 + 0.3 + farD, rows: rowsFar, face: 'z'},
-    {id: 'end-w', x0: x0 + 0.3, x1: x0 + 0.3 + endD, z0: z0 + 0.3 + farD, z1: z1 - 2.6, rows: rowsEnd, face: 'x0'},
-    {id: 'end-e', x0: x1 - 0.3 - endD, x1: x1 - 0.3, z0: z0 + 0.3 + farD, z1: z1 - 2.6, rows: rowsEnd, face: 'x1'},
+    {id: 'far', x0: a, x1: b, z0: z0 + 0.3, z1: far, rows: 7, face: 'z'},
+    {id: 'end-w', x0: a, x1: west, z0: far, z1: near, rows: 5, face: 'x0'},
+    {id: 'near-w', x0: a, x1: door.x - door.w / 2, z0: near, z1: z1 - 0.3, rows: 7, face: 'near'},
+    {id: 'near-e', x0: door.x + door.w / 2, x1: b, z0: near, z1: z1 - 0.3, rows: 7, face: 'near'},
   ]
-  const inner: Rect = {x0: x0 + 0.3 + endD + 0.2, x1: x1 - 0.3 - endD - 0.2, z0: z0 + 0.3 + farD + 0.2, z1: z1 - 0.3}
-  const court: Rect = {x0: inner.x0 + 1.2, x1: inner.x1 - 1.2, z0: inner.z0 + 1.0, z1: inner.z1 - 1.6}
-  // the stands are climbed (owner, 15.12.2026: "depth in the hall too"): an aisle up the middle of each, and the top row
-  // of each as a walk along the back of the seats; the seats themselves stay solid
-  const aisles: Rect[] = stands.map(s => s.face === 'z' ? {x0: (s.x0 + s.x1) / 2 - HALL.aisle, x1: (s.x0 + s.x1) / 2 + HALL.aisle, z0: s.z0 + 0.2, z1: s.z1 + 0.3} : {x0: s.x0 - 0.3 * (s.face === 'x1' ? 1 : 0) + (s.face === 'x0' ? 0.2 : 0), x1: s.x1 + (s.face === 'x0' ? 0.3 : -0.2), z0: (s.z0 + s.z1) / 2 - HALL.aisle, z1: (s.z0 + s.z1) / 2 + HALL.aisle})
-  const tops: Rect[] = stands.map(s => s.face === 'z' ? {x0: s.x0 + 0.3, x1: s.x1 - 0.3, z0: s.z0 + 0.15, z1: s.z0 + 0.15 + HALL.row - 0.1} : s.face === 'x0' ? {x0: s.x0 + 0.15, x1: s.x0 + 0.15 + HALL.row - 0.1, z0: s.z0 + 0.3, z1: s.z1 - 0.3} : {x0: s.x1 - 0.15 - HALL.row + 0.1, x1: s.x1 - 0.15, z0: s.z0 + 0.3, z1: s.z1 - 0.3})
-  const floor: Rect[] = [{x0: door.x - door.w / 2 + 0.2, x1: door.x + door.w / 2 - 0.2, z0: frontZ - 0.6, z1: frontZ + 0.8}, inner, ...aisles, ...tops]
-  // what stays solid: each stand's seats either side of its aisle, below its top row
-  const things = stands.flatMap(s => {
-    const id = `stand-${s.id}`, h = s.rows * HALL.rise
-    if (s.face === 'z') { const a = (s.x0 + s.x1) / 2, z0s = s.z0 + 0.15 + HALL.row; return [{x0: s.x0, x1: a - HALL.aisle, z0: z0s, z1: s.z1, id, h}, {x0: a + HALL.aisle, x1: s.x1, z0: z0s, z1: s.z1, id, h}] }
-    const a = (s.z0 + s.z1) / 2, x0s = s.face === 'x0' ? s.x0 + 0.15 + HALL.row : s.x0, x1s = s.face === 'x0' ? s.x1 : s.x1 - 0.15 - HALL.row
-    return [{x0: x0s, x1: x1s, z0: s.z0, z1: a - HALL.aisle, id, h}, {x0: x0s, x1: x1s, z0: a + HALL.aisle, z1: s.z1, id, h}]
-  })
+  const floor: Rect[] = [
+    {x0: door.x - door.w / 2 + 0.2, x1: door.x + door.w / 2 - 0.2, z0: near - 0.4, z1: frontZ + 0.8},
+    {x0: west, x1: b, z0: far, z1: near},
+  ]
+  const things: HallPlan['things'] = []
+  for (const stand of stands) {
+    const {x0: l, x1: r, z0: f, z1: n, face, rows, id} = stand
+    const u = face === 'x0' ? (f + n) / 2 : (l + r) / 2
+    const seat = (rect: Rect) => things.push({...rect, id: 'stand-' + id, h: rows * HALL.rise})
+    if (face === 'x0') {
+      floor.push({x0: l, x1: r + 0.3, z0: u - HALL.aisle, z1: u + HALL.aisle},
+        {x0: l, x1: l + HALL.row, z0: f, z1: n})
+      seat({x0: l + HALL.row, x1: r, z0: f, z1: u - HALL.aisle})
+      seat({x0: l + HALL.row, x1: r, z0: u + HALL.aisle, z1: n})
+    } else {
+      const back = face === 'z' ? f : n - HALL.row
+      floor.push({x0: u - HALL.aisle, x1: u + HALL.aisle, z0: f - 0.3, z1: n + 0.3},
+        {x0: l, x1: r, z0: back, z1: back + HALL.row})
+      const extent = {z0: face === 'z' ? f + HALL.row : f, z1: face === 'z' ? n : n - HALL.row}
+      seat({...extent, x0: l, x1: u - HALL.aisle})
+      seat({...extent, x0: u + HALL.aisle, x1: r})
+    }
+  }
+  // Solid backstops and substitute benches, keeping the main aisle clear.
+  for (const side of [-1, 1]) {
+    const post = cx + 15.48, bench = door.x + side * 5.25
+    if (side > 0) things.push({id: 'basket-' + side, x0: post - .34, x1: post + .34, z0: cz - .78, z1: cz + .78, h: 2.1})
+    things.push({id: 'bench-' + side, x0: bench - 3, x1: bench + 3, z0: cz - 8.95, z1: cz - 8.29, h: .95})
+  }
   return {lot, frontZ, door, floor, court, stands, eaves: HALL.eaves, ridge: HALL.ridge, things}
 }
 

@@ -17,7 +17,6 @@ import {hallPlan} from './places/hall'
 import {shopPlan, shopSites} from './places/shop'
 import {VENUES, solidThings, venuePlan, venueSites, type VenueId, type VenuePlan} from './places/venue'
 import {fixtures} from './places/fixtures'
-import {placesLook} from './places/worker'
 import {frontRows, standFloor, standPlan, walkwayCrowd} from './places/stand'
 import {look, rng, type Car, type Level, type Look, type Pickup, type Stander, type Step, type Walker} from '@/lib/life/rush/level'
 import {knownLook} from '@/lib/life/rush/call'
@@ -114,8 +113,8 @@ export function hoodLevel(club: HoodClub, seed: number): Level {
   for (const w of frontRows(plan, r)) standers.push({x: w.x, z: w.z, face: w.face, look: look(r, {kit: r() < 0.9, scarf: r() < 0.6}), role: 'fan'})
 
   const flat = homePlan(door, walk)
-  // Hapoel Tel Aviv's own hall on the third side street (THE WORKER's Ussishkin, class hapoel-only): nobody else's street has it
-  const hall = placesLook(club.id, null).hall ? hallPlan(crossings[2]!, sideW, side) : null
+  // Every club shares the architecture. Only Tel Aviv can resolve the historic plates.
+  const hall = hallPlan(crossings[2]!, sideW, side)
 
   /* the school behind its gate: the children in the yard at break (their own stream: nobody else on the street moves) */
   const yard = schoolPlan(school), yr = rng(seed ^ 6045697), yardFrom = standers.length
