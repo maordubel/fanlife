@@ -1,0 +1,40 @@
+# LIFE voice: render the narrator's lines with Piper (free, open source) and record a sample transition film with them.
+name: LIFE voice sample
+on:
+  push:
+    branches: [claude/life-act-sample]
+permissions:
+  contents: write
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    strategy:
+      fail-fast: false
+      matrix:
+        size: [phone]
+    env:
+      NODE_OPTIONS: --max-old-space-size=9216
+      NEXT_PUBLIC_FAN_LIFE_EVALUATION: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22', cache: npm}
+      - run: npm ci --no-audit --no-fund
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Sample film
+        timeout-minutes: 170
+        run: node scripts/qa/life-act-sample.mjs
+        env:
+          QA_OUT: /tmp/life-act
+          QA_SIZE: ${{ matrix.size }}
+      - name: Push the sample
+        if: always()
+        run: |
+          B="life-act-shots/${{ matrix.size }}"
+          mkdir -p /tmp/life-act && cd /tmp/life-act && git init -q && git checkout -q -b "$B"
+          git config user.name "life-voice" && git config user.email "actions@github.com"
+          git add -A && git commit -qm "voice sample ${{ matrix.size }}" || exit 0
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" "$B"
