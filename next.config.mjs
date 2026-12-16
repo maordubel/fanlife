@@ -18,6 +18,9 @@ const nextConfig = {
     ]
   },
   reactStrictMode: true,
+  // every build's files carry its own id (?dpl=<sha>): a browser that once kept an error for a file (Cloudflare's
+  // browser TTL put max-age=14400 on Cloud Run's 429, 16.12.2026) asks for the next build's files afresh, never the kept error
+  ...(process.env.GITHUB_SHA ? { deploymentId: process.env.GITHUB_SHA.slice(0, 12) } : {}),
   // our own host (deploy/space) runs the standalone server; Vercel builds as before
   ...(process.env.NEXT_OUTPUT === 'standalone' ? { output: 'standalone' } : {}),
   experimental: {
