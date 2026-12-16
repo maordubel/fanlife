@@ -46,7 +46,7 @@ function RoundDialog({round:r,shelf,name,crest,reduced,back,colour,...journal}:J
     return ()=>{document.removeEventListener('keydown',block,true);d.close()}
   },[])
   return <dialog ref={ref} dir="ltr" data-life="club-break" className={css.game} aria-label={title[r.kind]} onCancel={e=>{e.preventDefault();back()}} onClick={e=>e.stopPropagation()} onKeyDown={e=>e.stopPropagation()}>
-    <section className={css.inner} data-motion={!reduced} data-club={shelf.club} data-mode={r.kind} style={{'--club':colour??'#ac3232'} as React.CSSProperties}>
+    <section className={css.inner} data-motion={!reduced} data-club={shelf.club} data-mode={r.kind} style={{'--club':colour??'var(--life-scene-brand-default)'} as React.CSSProperties}>
       <header className={css.top}>{crest&&<img src={crest} alt=""/>}<div><small>{name}</small><h2>{title[r.kind]}</h2></div>
         <button type="button" aria-label="Return to LIFE" onClick={back}>×</button></header>
       {r.kind==='rumble'?<Cafe club={shelf.club} {...journal}/>:
@@ -147,18 +147,18 @@ function Field({steps,watch,at,reduced,busy,onTap,wrong,hint}:{steps:Touch[];wat
   const points=timeline.pts.slice(0,reached)
   return <div className={css.board}>
     <svg viewBox="0 -30 300 380" preserveAspectRatio="none" aria-hidden="true">
-      <defs><pattern id="life-net" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5V0H5" stroke="#fef8e5" strokeWidth="1.3" fill="none"/></pattern></defs>
-      <path d="M114 12L119 -12H181L186 12Z" stroke="#fff9ed" strokeWidth="3" fill="url(#life-net)"/>
-      <g fill="none" stroke="#fffbe0" strokeOpacity=".76" strokeWidth="2">
+      <defs><pattern id="life-net" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5V0H5" stroke="var(--life-scene-cream)" strokeWidth="1.3" fill="none"/></pattern></defs>
+      <path d="M114 12L119 -12H181L186 12Z" stroke="var(--life-scene-cream)" strokeWidth="3" fill="url(#life-net)"/>
+      <g fill="none" stroke="var(--life-scene-cream)" strokeOpacity=".76" strokeWidth="2">
         <path d="M13 340V12H288V340M63 12V111H238V12M110 12V49H191V12M110 111Q150 160 191 111M13 28Q29 28 29 12M272 12Q272 28 288 28M76 340Q150 236 225 340M13 340H288"/>
-        <circle cx="150" cy="82" r="2" fill="#fff"/><circle cx="150" cy="340" r="3" fill="#fff"/>
+        <circle cx="150" cy="82" r="2" fill="var(--life-scene-white)"/><circle cx="150" cy="340" r="3" fill="var(--life-scene-white)"/>
       </g>
     </svg>
     <div className={css.grid}>{ZONES.map(z=><button type="button" data-zone={z} key={z} data-bad={z===wrong} data-hint={z===hint} aria-label={'Zone '+z} disabled={busy||watch} onClick={()=>onTap(z)}>{z}</button>)}</div>
     <svg viewBox="0 -30 300 380" preserveAspectRatio="none" aria-hidden="true">
-      {timeline.segs.slice(0,watch?reached:Math.max(0,at-1)).map(s=><path key={s.i} d={curvePath(s.a,s.b,s.action)} stroke="#fffbe8" strokeWidth="3" strokeDasharray="5 4" fill="none"/>)}
-      {points.map((p,i)=><g key={i} transform={'translate('+p.x+' '+p.y+')'}><circle r="13" cy="3" fill="#081915" opacity=".6"/><circle r="13" fill={steps[i]?.rival?'#262933':'#fff4db'} stroke="#151a20" strokeWidth="2"/><text y="5" textAnchor="middle" fill={steps[i]?.rival?'white':'#18212d'} fontSize="15" fontWeight="900">{i+1}</text></g>)}
-      {watch&&<g transform={'translate('+frame.ball.x+' '+frame.ball.y+')'}><ellipse rx="7" ry="3" cy="4" fill="#051c15" opacity=".5"/><g transform={'translate(0 '+(-frame.lift)+')'}><circle r="7" fill="white" stroke="#18212d"/><path fill="#141820" d="M0 -4L4 -1L2 3H-2L-4 -1Z"/></g></g>}
+      {timeline.segs.slice(0,watch?reached:Math.max(0,at-1)).map(s=><path key={s.i} d={curvePath(s.a,s.b,s.action)} stroke="var(--life-scene-cream)" strokeWidth="3" strokeDasharray="5 4" fill="none"/>)}
+      {points.map((p,i)=><g key={i} transform={'translate('+p.x+' '+p.y+')'}><circle r="13" cy="3" fill="var(--life-scene-map-glass)" opacity=".6"/><circle r="13" fill={steps[i]?.rival?'var(--life-scene-stadium-bowl)':'var(--life-scene-cream)'} stroke="var(--life-scene-map-wall)" strokeWidth="2"/><text y="5" textAnchor="middle" fill={steps[i]?.rival?'white':'var(--life-scene-map-metal)'} fontSize="15" fontWeight="900">{i+1}</text></g>)}
+      {watch&&<g transform={'translate('+frame.ball.x+' '+frame.ball.y+')'}><ellipse rx="7" ry="3" cy="4" fill="var(--life-scene-mini-map)" opacity=".5"/><g transform={'translate(0 '+(-frame.lift)+')'}><circle r="7" fill="white" stroke="var(--life-scene-map-metal)"/><path fill="var(--life-scene-map-wall)" d="M0 -4L4 -1L2 3H-2L-4 -1Z"/></g></g>}
     </svg>
   </div>
 }
