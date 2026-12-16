@@ -248,11 +248,11 @@ export type StoryCardView = {
 
 /** a chapter's title card, the aftermath, the end of a stage: the card system's chapter (card/Card.tsx) — the painted
  *  plate (or the street's film) behind under the floodlight, the title huge, the way on in the thumbs' reach */
-export function StoryCard({view, onGo, onRemember, reduced = false}: {view: StoryCardView; onGo: () => void; onRemember?: () => void; reduced?: boolean}) {
+export function StoryCard({view, onGo, onRemember, reduced = false, extra}: {extra?: import('react').ReactNode; view: StoryCardView; onGo: () => void; onRemember?: () => void; reduced?: boolean}) {
   // U17 on a keyboard: E keeps the memory
   useEffect(() => {
     if (!view.remember || view.remember.done || !onRemember) return
-    const key = (e: KeyboardEvent) => { if (!e.repeat && e.key.toLowerCase() === 'e') { e.preventDefault(); e.stopImmediatePropagation(); onRemember() } }
+    const key = (e: KeyboardEvent) => { if (!document.querySelector('dialog[data-life="club-break"][open]') && !e.repeat && e.key.toLowerCase() === 'e') { e.preventDefault(); e.stopImmediatePropagation(); onRemember() } }
     window.addEventListener('keydown', key, true); return () => window.removeEventListener('keydown', key, true)
   }, [view.remember, onRemember])
   return (
@@ -260,6 +260,7 @@ export function StoryCard({view, onGo, onRemember, reduced = false}: {view: Stor
       tone={view.kind === 'aftermath' ? 'warm' : 'note'} key={view.title}
       actions={<>{view.remember && onRemember && <CardBtn quiet onClick={onRemember} disabled={view.remember.done} life="hood-story-remember">{view.remember.label}</CardBtn>}<CardBtn primary onClick={onGo}>{view.go}</CardBtn></>}>
       {view.lines.map((l, i) => <p key={i}>{l}</p>)}
+      {extra}
       {view.art && <img className={css.lgStoryArt} src={view.art} alt="" decoding="async" />}
       {view.chips.length > 0 && <ul className={css.lgStoryChips}>{view.chips.map((c, i) => <li key={i} data-tone={c.tone}><small>{c.label}</small><b>{c.value}</b></li>)}</ul>}
       {view.archive && (

@@ -17,7 +17,7 @@ function Tag({w, k}: {w: W; k: Kept}) {
   return <small className={css.lgCupWhen}>{k.year !== null ? w('hood.cup.when', {age: String(k.age), year: String(k.year)}) : w('hood.cup.when.age', {age: String(k.age)})}</small>
 }
 
-export function Cupboard({w, c, crest, art, links, onBuy, onFilm, onClose, onTab, ward = null, kiosk = null, onWear, onLucky, onRetire, onAgain, realShop = null, onRealShop, canGive, onGive, given = [], memories = []}: {w: W; /** U17 · the aftermaths he chose to remember */ memories?: readonly {id: string; title: string}[]; /** U07 · Given to: what he gave away and to whom (give.ts) */ given?: readonly {thing: string; to: string}[]; /** the real shop's door, from eighteen only (`realShop.ts`) */ realShop?: string | null; onRealShop?: () => void; /** U28: a kept thing he may give away (give.ts) */ canGive?: (id: string) => boolean; onGive?: (id: string) => void; /** his shirts: tap one to put it on (`wardrobe.ts`) */ ward?: WardrobeView | null; /** the shirt in the kiosk's window, only when he came from the kiosk counter */ kiosk?: KioskWindow | null; onWear?: (year: number) => void; onLucky?: (year: number | null) => void; onRetire?: (year: number) => void; onAgain?: (year: number) => void; c: Model; crest: string | null; /** a painted picture of a kept thing, where one exists */ art: (id: string) => string | null; links: {album: string; kits: string; archive: string}; onBuy: (year: number) => void; onFilm: (id: FilmId) => void; onClose: () => void; onTab: (to: 'map' | 'bag') => void}) {
+export function Cupboard({rounds, w, c, crest, art, links, onBuy, onFilm, onClose, onTab, ward = null, kiosk = null, onWear, onLucky, onRetire, onAgain, realShop = null, onRealShop, canGive, onGive, given = [], memories = []}: {rounds?: import('react').ReactNode; w: W; /** U17 · the aftermaths he chose to remember */ memories?: readonly {id: string; title: string}[]; /** U07 · Given to: what he gave away and to whom (give.ts) */ given?: readonly {thing: string; to: string}[]; /** the real shop's door, from eighteen only (`realShop.ts`) */ realShop?: string | null; onRealShop?: () => void; /** U28: a kept thing he may give away (give.ts) */ canGive?: (id: string) => boolean; onGive?: (id: string) => void; /** his shirts: tap one to put it on (`wardrobe.ts`) */ ward?: WardrobeView | null; /** the shirt in the kiosk's window, only when he came from the kiosk counter */ kiosk?: KioskWindow | null; onWear?: (year: number) => void; onLucky?: (year: number | null) => void; onRetire?: (year: number) => void; onAgain?: (year: number) => void; c: Model; crest: string | null; /** a painted picture of a kept thing, where one exists */ art: (id: string) => string | null; links: {album: string; kits: string; archive: string}; onBuy: (year: number) => void; onFilm: (id: FilmId) => void; onClose: () => void; onTab: (to: 'map' | 'bag') => void}) {
   useHoldLane()
   const things = c.shelf.filter(k => k.id !== 'shirt'), first = c.shelf.find(k => k.id === 'shirt') ?? null
   return (
@@ -32,6 +32,7 @@ export function Cupboard({w, c, crest, art, links, onBuy, onFilm, onClose, onTab
         <p className={css.lgCupPride}>{crest && <img src={crest} alt="" decoding="async" />}<b>{String(c.total)}</b><span>{w('hood.cup.pride')}</span><em>{w('hood.cup.money', {n: String(c.money)})}</em></p>
       </header>
       <div className={css.lgCupBody}>
+        {rounds}
         {c.dads && (
           <section className={css.lgWard} aria-label={w('hood.cup.dads')} data-life="hood-dads-rail">
             <h2>{w('hood.cup.dads')}{c.dads.gaveOne && <small>{w('hood.cup.dads.gave')}</small>}</h2>
@@ -106,3 +107,4 @@ export function Cupboard({w, c, crest, art, links, onBuy, onFilm, onClose, onTab
     </section>
   )
 }
+
