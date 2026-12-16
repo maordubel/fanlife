@@ -1,0 +1,19 @@
+{
+ "LEN": 28.700000000000003,
+ "SHOTS": [
+  3,
+  4.5,
+  3.2,
+  1.4,
+  2.2,
+  3.6,
+  1.2,
+  6,
+  3.6
+ ],
+ "settled": true,
+ "film": "film",
+ "narr": "story.narr.act-child.2",
+ "frames": 689,
+ "screenAfter": "playing"
+}
