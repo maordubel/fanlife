@@ -29,13 +29,11 @@ jobs:
         run: node scripts/qa/life-act-sample.mjs
         env:
           QA_OUT: /tmp/life-act
-          START: '510'
-          SKIP_GLASS: '1'
           QA_SIZE: ${{ matrix.size }}
       - name: Push the sample
         if: always()
         run: |
-          B="life-act-shots/${{ matrix.size }}-rest"
+          B="life-act-shots/${{ matrix.size }}"
           mkdir -p /tmp/life-act && cd /tmp/life-act && git init -q && git checkout -q -b "$B"
           git config user.name "life-voice" && git config user.email "actions@github.com"
           git add -A && git commit -qm "voice sample ${{ matrix.size }}" || exit 0
