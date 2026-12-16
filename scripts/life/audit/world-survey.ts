@@ -39,7 +39,7 @@ export function survey(level: Level) {
     ...hood.places.map(p => ({id: `place:${p.id}`, x: p.x, z: p.z})),
     ...hood.people.map(p => ({id: `person:${p.id}`, x: p.x, z: p.z})),
     ...Object.values(hood.venues ?? {}).flatMap(v => [{id: `door:${v!.id}`, x: v!.door.x, z: v!.frontZ + v!.dir * 0.8}, ...v!.rooms.map((r, k) => ({id: `room:${v!.id}:${k}`, x: (r.x0 + r.x1) / 2, z: (r.z0 + r.z1) / 2}))]),
-    ...[hood.shops.club, hood.shops.fanlife].map(s => ({id: `door:shop-${s.id}`, x: s.door.x, z: s.frontZ - s.dir * 0.8})),
+    ...(hood.shops ? [hood.shops.club, hood.shops.fanlife] : []).map(s => ({id: `door:shop-${s.id}`, x: s.door.x, z: s.frontZ - s.dir * 0.8})),
     {id: 'door:home', x: hood.door.x, z: hood.door.z},
     ...level.pickups.map((p, k) => ({id: `pickup:${k}`, x: p.x, z: p.z})),
     ...(hood.cast ?? []).map(c => ({id: `cast:${c.id}`, x: c.x, z: c.z})),
