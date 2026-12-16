@@ -20,6 +20,11 @@ export type HallPlan = {
 
 export const HALL = {wide: 36, deep: 28.4, eaves: 9.5, ridge: 13, door: 3.2, row: 0.68, rise: 0.53, aisle: 0.75, y: 0.16} as const
 
+/** S1, S2 and the shallow baseline have different pitches. Shared by walking, seat and camera placement. */
+export function hallRise(face: HallPlan['stands'][number]['face']) {
+  return face === 'x0' ? .31 : face === 'near' ? .45 : HALL.rise
+}
+
 /** `crossing` is the third side street's centre line, `sideW` its half width; the lot lies east, beyond its far pavement */
 export function hallPlan(crossing: number, sideW: number, side: number): HallPlan {
   const x0 = Math.min(side - HALL.wide - 2, 24), x1 = x0 + HALL.wide, frontZ = crossing - sideW - 0.4, z1 = frontZ, z0 = frontZ - HALL.deep
@@ -44,7 +49,7 @@ export function hallPlan(crossing: number, sideW: number, side: number): HallPla
   for (const stand of stands) {
     const {x0: l, x1: r, z0: f, z1: n, face, rows, id} = stand
     const u = face === 'x0' ? (f + n) / 2 : (l + r) / 2
-    const seat = (rect: Rect) => things.push({...rect, id: 'stand-' + id, h: rows * HALL.rise})
+    const seat = (rect: Rect) => things.push({...rect, id: 'stand-' + id, h: rows * hallRise(face)})
     if (face === 'x0') {
       floor.push({x0: l, x1: r + 0.3, z0: u - HALL.aisle, z1: u + HALL.aisle},
         {x0: l, x1: l + HALL.row, z0: f, z1: n})
@@ -78,9 +83,9 @@ export function hallLens(h: HallPlan, x: number, z: number): {x: number; z: numb
 export function hallHeight(p: HallPlan, x: number, z: number): number | null {
   for (const s of p.stands) {
     if (x < s.x0 || x > s.x1 || z < s.z0 || z > s.z1) continue
-    const t = s.face === 'z' ? s.z1 - z : s.face === 'x0' ? s.x1 - x : x - s.x0
+    const t = s.face === 'z' ? s.z1 - z : s.face === 'x0' ? s.x1 - x : z - s.z0
     const r = Math.max(0, Math.min(s.rows - 1, Math.floor(t / HALL.row)))
-    return HALL.y + (r + 1) * HALL.rise
+    return HALL.y + (r + 1) * hallRise(s.face)
   }
   return null
 }

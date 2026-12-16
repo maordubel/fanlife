@@ -189,4 +189,3 @@ export function hoodLevel(club: HoodClub, seed: number): Level {
     trips: [], pace: 0.9, searches: [], creaks: [], house: null, hood: meta,
   }
 }
-

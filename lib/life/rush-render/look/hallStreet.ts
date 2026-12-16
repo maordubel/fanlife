@@ -35,11 +35,11 @@ export function renderWall(seed:number, poster?:{ink:string; initials:string}) {
       const x=rand()*768
       c.fillStyle='#443c3122';c.fillRect(x,512-rand()**4*67,rand()*10,74)
     }
-    if(poster)for(let k=0;k<23;k++){
-      const x=rand()*700,y=272+rand()*129
-      c.save();c.translate(x,y);c.rotate(rand()*.18-.09)
+    if(poster)for(let k=0;k<41;k++){
+      const x=rand()*700,y=255+rand()*161
+      c.save();c.translate(x,y);c.rotate(rand()*.28-.14);const scale=.48+rand()**3*1.35;c.scale(scale,scale)
       c.fillStyle=k%3?'#e4d8bd':'#a59a80';c.fillRect(0,0,43,59)
-      c.fillStyle=k%3?poster.ink:'#453e3b';c.globalAlpha=.68;c.fillRect(3,3,37,29)
+      c.fillStyle=k%5? '#413731':poster.ink;c.globalAlpha=.53;c.fillRect(3,3,37,29)
       c.fillStyle='#f0e2c3';c.font='900 14px Arial';c.fillText(poster.initials,5,21,32)
       c.fillStyle='#453c33';for(let j=0;j<6;j++)c.fillRect(4,36+j*3,rand()*14+19,1.3)
       for(let j=0;j<26;j++){c.fillStyle='#b8a993';c.fillRect(rand()*43,rand()*59,rand()*8,rand()*5)}
@@ -53,7 +53,7 @@ export function renderWall(seed:number, poster?:{ink:string; initials:string}) {
 
 /** Street shell is always present. Even on a football matchday the portal is actually open. */
 export function hallStreet(root:T.Group, h:HallPlan, solid:Part[], lights:Part[], keep:Keep,
-  ink:string, initials:string, metal:string, foliage:string, night:boolean, lite:boolean) {
+  ink:string, initials:string, metal:string, foliage:string, night:boolean, lite:boolean, original:boolean) {
   const origin=h.door, half=(h.lot.x1-h.lot.x0)/2, depth=h.frontZ-h.lot.z0
   const trim='#393e3b', edge='#777268', dark='#262925', glass=night?'#625844':'#414540'
   function block(x:number,y:number,z:number,w:number,b:number,d:number,col:string,rx=0,lit=false) {
@@ -96,9 +96,9 @@ export function hallStreet(root:T.Group, h:HallPlan, solid:Part[], lights:Part[]
     bar([s*(half+.13),.18,-.045],[s*(half+.13),9.62,-.045],.105,edge)
     for(let j=0;j<2;j++) {
       const px=s*(2.43+j*1.62)
-      block(px,1.74,.083,1.6,3.44,.14,dark)
+      block(px,1.74,.083,1.6,3.44,.14,ink)
       for(const [y,b] of [[.62,.93],[2,1.45],[3.16,.52]] as const)
-        block(px,y,.17,1.48,b,.042,glass)
+        block(px,y,.17,1.48,b,.042,ink)
       block(px,1.19,.25,1.47,.125,.11,edge)
       block(px-.6*s,1.45,.266,.045,.36,.065,edge)
       block(px-.65*s,2.1,.20,.036,1.29,.032,'#727669')
@@ -106,7 +106,7 @@ export function hallStreet(root:T.Group, h:HallPlan, solid:Part[], lights:Part[]
     block(s*4.86,1.76,.18,.24,3.52,.38,trim)
     block(s*1.63,1.75,.12,.105,3.5,.36,edge)
     block(s*1.72,1.75,.75,.095,3.35,1.55,dark)
-    block(s*1.72,1.8,.78,.128,2.9,1.36,glass)
+    block(s*1.72,1.8,.78,.128,2.9,1.36,ink)
     bar([s*5.09,0,.26],[s*5.09,8.48,.26],.077,edge)
     for(const y of [.48,2.68,5.71,7.94])block(s*5.09,y,.2,.207,.068,.25,trim)
     for(const j of [2.28,3.98,5.68]){
@@ -122,11 +122,63 @@ export function hallStreet(root:T.Group, h:HallPlan, solid:Part[], lights:Part[]
   }
   block(0,9.64,.045,36.5,.15,.43,trim)
   block(0,5.97,.29,10.02,4.97,.47,'#908579')
-  sheet(0,5.97,.534,10,4.96,0,flat)
+  block(0,8.48,.41,10.12,.13,.48,edge)
+  // Match the intact envelope. Reuse club ink and initials instead of borrowing a sponsor campaign.
+  const print=(width:number,height:number,paint:(ctx:CanvasRenderingContext2D)=>void)=>{
+    const map=keep(new T.CanvasTexture(cloth(width,height,paint)))
+    map.colorSpace=T.SRGBColorSpace;map.anisotropy=4
+    return keep(new T.MeshStandardMaterial({map,roughness:.88,emissiveMap:map,emissive:night?'#888888':'#161616'}))
+  }
+  const hoarding=print(1024,432,c=>{
+    c.fillStyle='#efe2c4';c.fillRect(0,0,1024,432)
+    c.fillStyle=ink;c.fillRect(10,10,1004,412)
+    c.save();c.translate(745,233);c.rotate(-.43)
+    c.fillStyle='#bd7445';c.beginPath();c.arc(0,0,292,0,Math.PI*2);c.fill()
+    c.strokeStyle='#30251f';c.lineWidth=12;c.beginPath();c.arc(0,0,288,0,Math.PI*2);c.stroke()
+    for(const j of [-1,1]){c.beginPath();c.moveTo(185*j,-223);c.quadraticCurveTo(-65*j,0,185*j,223);c.stroke()}
+    c.fillStyle='#30251f';c.fillRect(-288,-6,576,12);c.fillRect(-6,-288,12,576);c.restore()
+    c.fillStyle='#191a1aea';c.fillRect(10,319,1004,103)
+    c.font='italic 900 228px Arial';c.fillStyle='#fff4dc';c.fillText(initials,43,265,430)
+    c.font='bold 53px Arial';c.fillText('B A S K E T B A L L',51,389)
+    for(let i=0;i<432;i+=3){c.fillStyle='#17120e18';c.fillRect(0,i,1024,1)}
+  })
+  sheet(0,6.52,.535,9.96,3.88,0,hoarding)
+  const lintel=print(1024,100,c=>{
+    c.fillStyle='#26395b';c.fillRect(0,0,1024,100)
+    c.fillStyle='#e2e3dd';c.font='italic bold 68px Arial';c.textAlign='center'
+    c.fillText(original?"That's the way I like it!":initials,512,73,968)
+  })
+  sheet(0,4.065,.548,9.93,.84,0,lintel)
+  for(const s of [-1,1]){
+    block(s*(half+.08),5.31,-depth/2,.27,.54,depth,'#dcd7c6')
+    for(let j=0;j<3;j++){
+      const z=-8.6-j*7.7
+      block(s*(half+.063),1.69,z,.1,3.32,2.68,ink)
+      block(s*(half+.14),1.68,z,.063,3.36,.055,trim)
+      block(s*(half+.14),1.36,z,.08,.065,2.59,edge)
+    }
+    sheet(s*(half+.19),3.49,-3.85,5.76,2.36,s*Math.PI/2,hoarding)
+  }
   block(0,3.55,.62,10.38,.21,1.59,edge)
   block(0,3.42,.65,10.15,.048,1.48,dark)
   for(const x of [-3,0,3])block(x,3.37,.87,1.35,.052,.164,night?'#ffe9bd':'#d7cdb5',0,true)
   // Drainpipes, bicycle and its spoked wheels, set against the wall clear of the doorway.
+  // A shallow rain canopy and glazing bars at the flank.
+  for(const sign of [-1,1]){
+    for(let i=0;i<19;i++)block(sign*(half+.111),7.68,-.755-i*1.49,.07,1.19,.051,edge)
+    solid.push([new T.BoxGeometry(1.34,.073,depth).rotateZ(-sign*.51).translate(origin.x+sign*(half+.58),6.72,origin.z-depth/2),metal])
+    for(let j=0;j<depth;j+=lite?.52:.25)
+      solid.push([new T.BoxGeometry(1.34,.035,.043).rotateZ(-sign*.51).translate(origin.x+sign*(half+.58),6.767,origin.z-j),edge])
+    for(const offset of [2.4,4.1]){
+      const x=sign*offset
+      block(x,2.71,.204,1.44,.038,.045,'#6b6961')
+      block(x,1.9,.213,.03,1.34,.038,'#615e51')
+    }
+    block(sign*5.82,2.3,.085,.72,.92,.109,trim)
+    block(sign*5.82,2.3,.15,.65,.84,.026,'#baae93')
+    for(let j=0;j<7;j++)block(sign*5.82,2.59-j*.091,.17,j%3===0?.34:.51,j? .023:.084,.017,dark)
+    block(sign*5.82,2.83,.21,.845,.112,.44,trim)
+  }
   const X=7.21
   for(const x of [X-.596,X+.596]){
     solid.push([new T.TorusGeometry(.367,.032,5,28).translate(origin.x+x,.55,origin.z+.41),dark])
@@ -141,12 +193,20 @@ export function hallStreet(root:T.Group, h:HallPlan, solid:Part[], lights:Part[]
   for(const x of [-12.9,12.6]){
     bar([x,0,1.44],[x+.29,4.95,1.38],.185,'#55493b')
     bar([x,0,1.44],[x+.064,1.02,1.43],.2,'#dcd0b9')
-    for(let i=0;i<(lite?7:22);i++){
-      const a=i*2.4,r=i%4*.72,y=4.2+(i*7%11)*.27,dx=Math.sin(a)*r
-      const tx=origin.x+x+dx,tz=origin.z+1.6+Math.cos(a)*r*.58
-      if(i%3===0)bar([x+.1,2.1,1.4],[x+dx,y,tz-origin.z],.086,'#504134')
-      const leaf=new T.Color(foliage).multiplyScalar(.29+.085*(y-4)+.065*(i%4))
-      solid.push([new T.IcosahedronGeometry(1.19+.23*(i%3),lite?0:1).translate(tx,y,tz),'#'+leaf.getHexString()])
+    for(let i=0;i<(lite?18:51);i++){
+      const a=i*2.4,r=(i%7)*.352,y=3.76+(i*7%13)*.26,dx=Math.sin(a)*r
+      const tx=origin.x+x+dx,tz=origin.z+1.85+Math.cos(a)*r*.39
+      if(i%7===0)bar([x+.1,2.1,1.4],[x+dx,y,tz-origin.z],.086,'#504134')
+      const leaf=new T.Color(foliage).multiplyScalar(.24+.16*(y-4)+.085*(i%5))
+      const crown=new T.IcosahedronGeometry(.66+.109*(i%4),0)
+      const points=crown.attributes.position!
+      for(let j=0;j<points.count;j++){
+        const vx=points.getX(j),vy=points.getY(j),vz=points.getZ(j)
+        const w=1+.22*Math.sin(13*vx+7*vz+i)
+        points.setXYZ(j,vx*w,vy*w,vz*w*.81)
+      }
+      crown.computeVertexNormals()
+      solid.push([crown.translate(tx,y,tz),'#'+leaf.getHexString()])
     }
   }
 }

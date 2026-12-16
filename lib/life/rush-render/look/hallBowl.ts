@@ -1,5 +1,5 @@
 import * as T from 'three'
-import {HALL, type HallPlan} from '../../hood/places/hall'
+import {HALL, hallRise, type HallPlan} from '../../hood/places/hall'
 import {hallMood, type HallFrame, type HallShot} from '../../hood/places/hallStory'
 import {banner, cloth, printFloor, type HallKit} from './hallPrint'
 import {renderWall} from './hallStreet'
@@ -36,7 +36,7 @@ function varnish(m:T.MeshBasicMaterial,dim:boolean) {
       float spark = exp(-dot(gap,gap)*1.5)*step(abs(lamps.x),15.)*step(abs(lamps.y),10.);
       float fresnel = pow(1.-abs(ray.y),2.);
       outgoingLight *= .94+.12*grain+.045*scratch;
-      outgoingLight += vec3(.87,.9,.98)*(.75+wobble)*(.56*gleam*hallDay*(.27+fresnel)+.38*spark+.085*fresnel);
+      outgoingLight += vec3(.87,.9,.98)*(.55+wobble)*(.56*gleam*hallDay*(.27+fresnel)+.38*spark+.068*fresnel);
       #include <opaque_fragment>
     `)
   }
@@ -53,7 +53,8 @@ function shellSeat() {
 export function hallCamera(cam: T.PerspectiveCamera, plan: HallPlan, shot: HallShot, turn = 0, tilt = 0) {
   const portrait = cam.aspect < 0.88
   const shots: Record<HallShot, [V,V,number]> = {
-    bank: [[-12.6,5.08,11.08],[2.5,2.4,-1.7],58],
+    // Sixth tread of S2. Camera height relative to the seat's own step, not the court.
+    bank: [[2.6,6*hallRise('near')+1.2,9.14+5.5*HALL.row],[-6.1,2.14,-.2],48],
     baseline: [[-14.68,1.52,5.75],[-4.8,2.3,-1.7],63],
     door: [[-1,1.33,12.47],[-1,1.88,-1],63],
     chairs: [[-5.7,1.48,5.64],[-10,1.42,8.52],62],
@@ -64,7 +65,7 @@ export function hallCamera(cam: T.PerspectiveCamera, plan: HallPlan, shot: HallS
   const [a,b,fov] = shots[shot]
   const at = (p: V) => new T.Vector3(plan.door.x+1+p[0],HALL.y+p[1],(plan.court.z0+plan.court.z1)/2+p[2])
   cam.position.copy(at(a)); cam.lookAt(at(b))
-  cam.rotateY(turn - (portrait && shot==='bank'?.085:0)); cam.rotateX(tilt)
+  cam.rotateY(turn - (portrait && shot==='bank'?-.12:0)); cam.rotateX(tilt)
   cam.fov = portrait ? fov+21 : fov; cam.near = 0.05; cam.updateProjectionMatrix()
 }
 
@@ -105,7 +106,7 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
   }
   // Old parquet, brushed advertising paint and the local identity, with a monogram until approved art loads.
   box(-1,-.09,0,35.6,.15,27.8,'#3a3532')
-  const floor = printFloor(kit,era,lite,rnd), map=texture(floor)
+  const floor = printFloor(kit,era,lite,rnd,packed), map=texture(floor)
   panel(varnish(material({map,color:dim ? '#606680':packed?'#f8e6d9':'#efdfd6'}),!!dim),[0,.008,0],32,20,0,-pi/2)
   let alive=true
   if (kit.crest && ((kit.crest.startsWith('/') && !kit.crest.startsWith('//')) || kit.crest.startsWith('data:image/'))) {
@@ -125,7 +126,7 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
   const tin=material({map:texture(cloth(512,256,c=>{
     for(let i=0;i<512;i+=5){
       const v=Math.floor(55+rnd()*14)
-      c.fillStyle='rgb('+v+','+(v+2)+','+(v+3)+')';c.fillRect(i,0,5,256)
+      c.fillStyle='rgb('+v+','+(v+9)+','+(v+4)+')';c.fillRect(i,0,5,256)
       c.fillStyle='#ffffff25';c.fillRect(i,0,1,256);c.fillStyle='#00000060';c.fillRect(i+4,0,1,256)
     }
     const sh=c.createLinearGradient(0,0,0,256)
@@ -152,7 +153,7 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
       }
       if(!end && s>0)panel(lining,surface(3.82,0,0),3.22,.84,angle)
       for(let j=-1;j<=1;j++){
-        panel(tin,surface(6.78,0,j*length/3),length/3+.004,5.08,angle)
+        panel(tin,surface(end?7.70:6.78,0,j*length/3),length/3+.004,end?6.92:5.08,angle)
         panel(glazing,surface(7.46,.052,j*length/3),length/3,.89,angle)
       }
       for(const y of [4.23,6.99,7.92])box(...surface(y,.062,0),length,.088,.094,'#494744',0,angle)
@@ -170,8 +171,7 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
     box(wall,1.37,0,.1,2.74,4.45,bright)
     box(wall-s*.02,.35,0,.17,.7,4.45,metal)
     box(wall-s*.1,2.81,0,.12,.13,15.2,'#b2a497')
-    for(const j of [-1,1])barLadder(wall-s*.18,6.04+j*.216)
-    function barLadder(x:number,z:number){box(x,1.12,z,.051,2.24,.043,steel)}
+    for(const j of [-1,1])box(wall-s*.18,1.12,6.04+j*.216,.051,2.24,.043,steel)
     for(let j=1;j<=7;j++)box(wall-s*.18,.29*j,6.04,.042,.037,.43,steel)
   }
   for(const s of [-1,1])box(-1+s*1.65,1.74,13.7,.12,3.48,.29,steel)
@@ -201,8 +201,8 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
     }
     for(const z of [-9,-3,3,9]) {
       const y=roofY(z)-1.9
-      rod([x,y,z],[x,y+1,z],.05,metal)
       if(dim && (i%2!==0 || Math.abs(z)===3))continue
+      rod([x,y,z],[x,y+1,z],.05,metal)
       box(x,y,z,1.58,.12,.43,metal)
       for(const row of [-1,1])box(x,y-.088,z+.092*row,1.49,.048,.077,'#ffffff')
       if(!lite){ const flare=new T.Sprite(glow);flare.position.set(x,y-.145,z);flare.scale.set(3.9,1.9,1);group.add(flare) }
@@ -236,9 +236,23 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
   }))})
   box(16.05,5.75,-4.58,.31,1.72,3.98,metal)
   panel(board,[15.88,5.75,-4.58],3.87,1.57,-pi/2)
+  // Suspended four-sided clock above the floor, read from either bank.
+  for(const s of [-1,1]){
+    rod([s*1.52,6.78,0],[s*1.52,10.64,0],.044,metal)
+    panel(board,[0,5.97,1.998*s],3.87,1.57,s>0?0:pi)
+    panel(board,[1.998*s,5.97,0],3.87,1.57,s*pi/2)
+  }
+  box(0,5.97,0,3.98,1.69,3.98,metal)
+  // End-wall paint, the shallow bank's repeating boards and the overhead hanging cloth.
+  panel(place,[16.21,1.58,0],4.22,1.62,-pi/2)
+  for(const s of [-1,1]){
+    panel(mono,[16.22,3.57,s*3.46],3.03,1.07,-pi/2)
+    if(packed)panel(name,[s*5.82,5.91,-13.43],5.05,.93)
+  }
   const shade=['#201b1a','#57382e','#341d18','#171719']
   const skin=['#db936b','#ac6747','#f2b88e','#8f5942','#683f34']
   for (const bank of plan.stands) {
+    const rise=hallRise(bank.face)
     const end=bank.face==='x0', dir=bank.face==='near'?-1:1
     const half=(end?bank.z1-bank.z0:bank.x1-bank.x0)/2
     const center=end?(bank.z0+bank.z1)/2-cz:(bank.x0+bank.x1)/2-cx
@@ -248,7 +262,7 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
     const plank=(u:number,y:number,d:number,w:number,h:number,l:number,c:T.ColorRepresentation)=>
       box(...pos(u,y,d),w,h,l,c,0,axis)
     for (let r=0;r<bank.rows;r++) {
-      const d=(r+.5)*HALL.row, y=(r+1)*HALL.rise
+      const d=(r+.5)*HALL.row, y=(r+1)*rise
       plank(0,y/2,d,half*2,y-.006,HALL.row,'#4b423d')
       plank(0,y-.045,d,half*2+.016,.09,HALL.row+.025,'#a39888')
       for (const side of [-1,1]) {
@@ -258,15 +272,21 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
         for(let slot=1;slot<half-.28;slot+=.51) {
           const u=side*slot
           if (era>=1998) {
-            const seat=mix(end ? (r>1||u<0?'#ded2ba':'#353237') : rnd()<.4?'#302e30':ink,.37+rnd()*.48)
+            // Pale reverse bank with dark rectangular blocks. The opposite baseline has low, mostly solid rows.
+            const colour=end ? ink : dir<0 ? (r>=1 && r<=3 && slot<5.7 && side<0?'#2b2c31':'#e2dac7')
+              : (Math.floor(slot/.51)+r*2)%5<2 ? '#242e3b' : ink
+            const seat=mix(colour,.49+rnd()*.44)
             plank(u,y+.19,d,.438,.08,.4,seat)
             add(lite||packed?'box':'seat',pos(u,y+.365,d+.205),[.441,.367,.067],seat,new T.Quaternion().setFromEuler(new T.Euler(-.15,axis,0,'YXZ')))
             if(!lite && !packed) plank(u,y+.503,d+.18,.245,.016,.026,'#a19387')
             if(!lite) plank(u,y+.09,d,.29,.17,.29,'#282124')
           } else plank(u,y+.05,d,.5,.085,.38,'#766253')
-          if(!packed || rnd() < (lite?.27:.077)) continue
+          const seated=dir<0 || end
+          if(!packed || rnd() < (end?.76:lite?.27:.077)) continue
+          // Keep the seat and its sightline clear, including the view down to the near sideline.
+          if(dir<0 && r>=4 && Math.abs(center-u-2.6)<1.7)continue
           parts=groups[1+(Math.floor((u+20)/2)+r)%3]!
-          const tall=.84+rnd()*.23, y0=y+(r===0?-.09:0)
+          const tall=.84+rnd()*.23, y0=y+(seated?-.36:r===0?-.09:0)
           const light=.61+rnd()*.47
           const face=mix(skin[Math.floor(rnd()*skin.length)]!,light)
           const shirt=mix(rnd()<.64?ink:rnd()<.58?paper:'#30292c',light)
@@ -277,8 +297,8 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
           if (!lite) add('head',pos(u,shoulder-.044,d+lean-.12),[.452,.23,.327],shirt)
           add('head',pos(u,shoulder+.23,d+lean-.16),[.251,.32,.27],face)
           add('head',pos(u,shoulder+.32,d+lean-.144),[.264,.205,.28],shade[Math.floor(rnd()*shade.length)]!)
-          const card = era>1993 && rnd() < (end?.33:.43) && r>0
-          const up = card || rnd()>.58
+          const card = !seated && era>1993 && rnd() < (end?.33:.43) && r>0
+          const up = card || (!seated && rnd()>.58)
           const high = shoulder+.6+rnd()*.12
           for(const j of [-1,1]) {
             const hand=pos(u+j*(up?.22:.16),up?high:shoulder-.36,d-.3)
@@ -295,10 +315,10 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
     const depth=bank.rows*HALL.row
     for (const sign of [-1,1]) {
       const rail=sign*(half-.07)
-      const top=HALL.rise*bank.rows
+      const top=rise*bank.rows
       for(const lift of [.09,.82])rod(pos(rail,.43+lift,0),pos(rail,top+lift,depth-.39),.057,steel,true)
       for(let j=0;j<bank.rows;j++){
-        const d=(j+.28)*HALL.row, y=(j+1)*HALL.rise
+        const d=(j+.28)*HALL.row, y=(j+1)*rise
         plank(rail,y+.39,d,.058,1.04,.057,steel)
         if(!end)plank(sign*.77,y+.016,d,.09,.04,.47,bright)
       }
@@ -316,8 +336,12 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
         else plank(mid,.54,-.166,w-.075,.78,.045,j%3===0?bright:j%3===1?'#d8cfc0':metal)
       }
     }
+    if(end)for(const s of [-1,1]){
+      const w=(half-.86)/2
+      for(let j=0;j<2;j++) panel(j?name:mono,pos(s*(.86+w*(j+.5)),1.0,-.224),w-.06,1.68,axis)
+    }
     const n=end?2:half>12?3:2
-    if(packed && !end)for(let i=0;i<n;i++) panel(i%2===0?name:place,pos((i+.5-n/2)*(2*half-.8)/n,bank.rows*HALL.rise+2.46,depth-.67),(2*half-.8)/n-.24,1.05,axis)
+    if(packed && !end)for(let i=0;i<n;i++) panel(i%2===0?name:place,pos((i+.5-n/2)*(2*half-.8)/n,bank.rows*rise+2.46,depth-.67),(2*half-.8)/n-.24,1.05,axis)
   }
 
   // Bunting tied up with cord above the fans. Dip each string between its tie points.
@@ -348,7 +372,7 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
     panel(glass,[x,3.475,0],1.8,1.05,-s*pi/2)
     for(const [w,h,bottom] of [[1.8,1.05,2.95],[.59,.45,3.04]] as const) {
       for (const d of [-1,1]) {
-        box(x,bottom+h/2,d*w/2,.055,h,.049,bone)
+        box(x,bottom+h/2,d*w/2,.055,h,.049,bright)
         box(x,bottom+h*(d+1)/2,0,.055,.049,w,bone)
       }
     }
@@ -368,16 +392,16 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
     const x=-1+5.25*s
     box(x,.41,-8.58,5.75,.12,.43,steel)
     for(let j=-5;j<=5;j++) {
-      box(x+j*.5,.71,-8.81,.47,.51,.072,ink,-.125)
-      box(x+j*.5,.49,-8.53,.47,.083,.46,bright)
+      box(x+j*.5,.71,-8.81,.47,.51,.072,bone,-.125)
+      box(x+j*.5,.49,-8.53,.47,.083,.46,bone)
       if(j%2===0) box(x+j*.5,.21,-8.58,.075,.42,.26,metal)
     }
     for (const j of [-3,-1,1,3]) {
-      rod([x+j,0,-8.955],[x+j,2.22,-8.955],.049,bone)
-      rod([x+j,2.22,-8.955],[x+j,2.01,-7.76],.049,bone)
+      rod([x+j,0,-8.955],[x+j,2.22,-8.955],.049,bright)
+      rod([x+j,2.22,-8.955],[x+j,2.01,-7.76],.049,bright)
     }
     panel(glass,[x,2.116,-8.347],6,1.22,0,-1.397)
-    box(x,2.01,-7.76,6.1,.062,.047,bone)
+    box(x,2.01,-7.76,6.1,.062,.047,bright)
   }
   if (frame.shot==='chairs'||frame.shot==='shirts'||frame.shot==='desk') {
     for(let i=0;i<6;i++) for(let j=0;j<(i%3===0?1:5);j++) {
@@ -427,12 +451,39 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
       rod([4.61,.91,8.39],[4.77,.91,8.25],.022,metal)
     }
   }
+  // Stage a free throw only in the seated cut, never in the walkable lane.
+  const practice=packed && frame.shot==='bank'
+  if(practice){
+    const players=[[-8.2,0],[-10.9,3.35],[-11.2,-3.22],[-7.05,-4.21],[-4.67,3.72],
+      [-9.72,3.26],[-10.01,-3.23],[-3.72,-2.16],[-1.27,1.79],[2.67,-3.4]] as const
+    players.forEach(([x,z],i)=>{
+      const jersey=i<5?ink:paper, trim=i<5?paper:metal
+      const tone=skin[(i*3+1)%skin.length]!, tall=.95+(i%4)*.03
+      const at=(u:number,y:number,d:number):V=>[x+d,y*tall,z+u]
+      add('bell',at(0,1.29,0),[.48,.65*tall,.33],jersey)
+      add('head',at(0,1.53,0),[.5,.22,.33],jersey)
+      add('head',at(0,1.79,0),[.26,.33,.27],tone)
+      add('head',at(0,1.90,.013),[.27,.17,.265],shade[i%shade.length]!)
+      for(const j of [-1,1]){
+        const ankle=at(j*.19,.11,j*.15),knee=at(j*.15,.54,-.1+j*.08)
+        rod(at(j*.1,1.06,0),knee,.17,tone)
+        rod(knee,ankle,.136,tone)
+        rod(at(j*.11,1.04,0),at(j*.143,.727,-.066+j*.046),.245,jersey,true)
+        rod(at(j*.19,.23,j*.12),ankle,.147,bone)
+        box(...at(j*.19,.076,j*.15-.051),.29,.125,.146,trim)
+        const elbow=at(j*.292,i?1.26:1.75,i?j*.159:-.249)
+        rod(at(j*.18,1.57,0),elbow,.133,tone)
+        rod(elbow,i?at(j*.29,1.03,-.21+j*.14):at(j*.13,2.19,-.468),.104,tone)
+      }
+      box(x+.162,1.35*tall,z,.018,.193,.054,trim)
+    })
+  }
   const geo = {
     seat:shellSeat,box:()=>new T.BoxGeometry(), head:()=>new T.IcosahedronGeometry(.5,0),
     pipe:()=>new T.CylinderGeometry(.5,.5,1,10), bell:()=>new T.CylinderGeometry(.315,.5,1,9),
     rim:()=>new T.TorusGeometry(.23,.015,6,36).rotateX(pi/2),
   }
-  const mat=material({vertexColors:true,color:dim?'#707891':packed?'#ffffff':'#cdc4b9'})
+  const mat=material({vertexColors:true,color:dim?'#626c80':packed?'#ffffff':'#cdc4b9'})
   const sway = groups.map(() => new T.Group())
   group.add(...sway)
   const shapes: Partial<Record<Shape,T.BufferGeometry>> = {}
@@ -480,11 +531,22 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
     }
     const u=t%1,h=bounce?4.905*u*(1-u):0
     ball.position.set(frame.shot==='door'?-.75:-11.65,.14+h,frame.shot==='door'?8.98:3.72)
+    if(practice){
+      const clock=t%3.25, v=Math.min(1,clock/1.26)
+      const x=-8.66-3.765*v
+      if(clock<1.26)ball.position.set(x,2.14+.91*v+7.78*v*(1-v),0)
+      else if(clock<1.73){
+        const dt=clock-1.26
+        ball.position.set(x,Math.max(.14,3.05-5.45*dt-4.905*dt*dt),0)
+      } else {
+        const f=(clock-1.73)/1.52
+        ball.position.set(x+3.765*f,.14+2*f+1.4*Math.abs(Math.sin(2*pi*f))*(1-f),0)
+      }
+    }
     ball.rotation.z=t*1.5
     shadow.position.set(ball.position.x,.021,ball.position.z)
-    shadow.material.opacity=.95-h*.48
+    shadow.material.opacity=practice?.53/(1+ball.position.y):.95-h*.48
   }
   animate(0)
   return {group,animate,dispose(){alive=false;group.removeFromParent();for(const obj of owned)obj.dispose();owned.clear()}}
 }
-

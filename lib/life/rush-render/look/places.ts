@@ -238,7 +238,7 @@ export function dressPlaces(c: PlacesCtx): Places {
     // the walls: the front, open at the doors; the back; the gables
     solid.push([bx(x0, D.x - D.w / 2, 0, E, zf - T, zf), wall], [bx(D.x + D.w / 2, x1, 0, E, zf - T, zf), wall], [bx(D.x - D.w / 2, D.x + D.w / 2, 3.6, E, zf - T, zf), wall], [bx(x0, x1, 0, E, z0, z0 + T), wall])
     solid.push([bx(x0, x0 + T, 0, E, z0, zf), wall], [bx(x1 - T, x1, 0, E, z0, zf), wall])
-    hallStreet(root, H, solid, lights, keep, ok(c.skin.p,'#413e39'), c.skin.initials, roof, ok('#566540','#666860'), c.night, c.lite)
+    hallStreet(root, H, solid, lights, keep, ok(c.skin.p,'#413e39'), c.skin.initials, roof, ok('#566540','#666860'), c.night, c.lite, look.hall === 'ussishkin')
     // the gable ends: a triangle in each end wall up to the ridge
     const gable = (x: number) => { const s = new THREE.Shape(); s.moveTo(-halfD, 0); s.lineTo(halfD, 0); s.lineTo(0, R - E); s.closePath()
       return new THREE.ExtrudeGeometry(s, {depth: T, bevelEnabled: false}).rotateY(Math.PI / 2).translate(x, E, zc) }

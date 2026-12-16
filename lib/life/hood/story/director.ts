@@ -10,6 +10,7 @@
  * It never reads a club: the club arrives later, as a cast, a skin and (through `night.ts`) an archive night.
  */
 import {isMonday, nightEffects} from './heist'
+import {MOVE_OUT, mustMove, weekRent} from './grownup'
 import {LIFE_MISSIONS, LIFE_SPINE, routeOf, standingFor} from './stages'
 import {CORE, expired, heldBy, isCore, isLocal} from './order'
 import {MATCHDAY, STAGES, type Approach, type Cond, type Effect, type Mission, type Offer, type StageId, type StoryEvent, type StoryState} from './types'
@@ -87,7 +88,10 @@ export function nextMissions(state: StoryState): Offer[] {
   const open = (m: Mission) => m.kind === 'side' && !state.done.includes(m.id) && m.age <= state.age && holds(state, m.needs) && !expired(state, m)
   const held = heldBy(state, ahead(state)[0] ?? null, id => { const m = BY_ID.get(id); return !!m && open(m) })
   // (a main chapter that needs something waits for it: the way home is walked only after the trip abroad with Dad)
-  const main = waits(state) === 0 && !held ? ahead(state).filter(m => holds(state, m.needs)).map(m => offer(state, m, 'main')) : []
+  // (at 25 a life still in his parents' flat leaves before the next chapter: grownup.ts)
+  const main: Offer[] = waits(state) === 0 && !held && !mustMove(state) ? ahead(state).filter(m => holds(state, m.needs)).map(m => offer(state, m, 'main')) : []
+  // (at 25 the move out IS the chapter in front of him: it is offered as the main one, and the next waits behind it)
+  if (mustMove(state)) { const mv = BY_ID.get(MOVE_OUT); if (mv) main.push(offer(state, mv, 'main')) }
   const open0 = MISSIONS.filter(open), core = open0.some(m => isCore(m.id))
   // one chapter at a time: the club's own chapter waits while a shared one is in front of him
   const sides = open0.filter(m => !(core && isLocal(m.id))).map(m => offer(state, m, 'side'))
@@ -98,7 +102,7 @@ export function nextMissions(state: StoryState): Offer[] {
   // the screenplay's shared chapters, then the club's own track, come first among the small jobs: its station is the story of that club (tracks/), never under the fold of a menu
   const track = (o: Offer) => o.mission.shared ? 0 : (o.mission.needs?.has ?? []).some(f => f.startsWith('track:')) ? 1 : 2
   const monday = sides.filter(o => isMonday(o.mission)), rest = sides.filter(o => !isMonday(o.mission)).map((o, i) => ({o, i})).sort((a, b) => track(a.o) - track(b.o) || a.i - b.i).map(x => x.o)
-  return [...monday, ...main, ...rest, ...standing].filter(o => o.approaches.length > 0)
+  return [...monday, ...main, ...rest.filter(o => !main.some(x => x.mission.id === o.mission.id)), ...standing].filter(o => o.approaches.length > 0)
 }
 
 /** he said yes to a person and picked a way: the mission is open, nothing else is offered until it ends */
@@ -158,7 +162,8 @@ const tomorrow = (s: StoryState, events: StoryEvent[]): StoryState => {
     return {...s, day: s.day + 1}
   }
   events.push({k: 'week', week: s.week + 1})
-  return {...s, day: 0, week: s.week + 1}
+  // the rent of his own flat leaves his money with the week (grownup.ts)
+  return weekRent({...s, day: 0, week: s.week + 1})
 }
 
 /** the day ends with no job done (the front door): the week still walks to matchday */

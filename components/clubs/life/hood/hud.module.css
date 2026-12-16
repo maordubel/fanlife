@@ -123,6 +123,8 @@ button.job:active { transform: scale(.98); }
 .thing[data-heart] svg { color: var(--lg-accent); }
 .thing b { font-weight: 700; }
 .thing small { font-size: var(--t-xs); color: var(--ink-dim); }
+/* a chip that is a button keeps its small look and gets a 44px finger: the touch area reaches past the drawing (audit, 16.12.2026) */
+button.thing::before { content: ''; position: absolute; inset-block: -9px; inset-inline: -6px; }
 /* a thing that opens something is a real target: 48px with its hit area, 26px to the eye */
 button.thing { cursor: pointer; transition: transform var(--m-fast) var(--e-out), color var(--m-base); }
 button.thing::after { content: ''; position: absolute; inset: -11px -8px; }

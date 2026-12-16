@@ -34,6 +34,10 @@ export const CHAPTER_ACTS: Readonly<Record<string, ActId | Readonly<Record<strin
   'the-empty-seat': 'keepsake-give', 'dads-cupboard': 'drawer-pull', 'the-bucket': 'coin-count', 'nobody-went-home': 'encore-beat',
   'no-reserved-place': 'find-my-people', 'handed-on': 'keepsake-give', 'the-key': 'three-yeses', 'who-holds-the-tickets': 'ticket-desk',
   'the-way-home': 'dads-pace',
+  // growing up (grownup.ts): until the car is driven on the street's own roads (lib/life/hood/drive), each lesson plays a route
+  'drive-car-park': 'four-journeys', 'drive-the-street': 'four-journeys', 'drive-the-lights': 'platform-run', 'drive-the-theory': 'ticket-desk',
+  'drive-the-test': 'four-journeys', 'drive-the-retest': 'four-journeys', 'drive-own-car': 'coin-count',
+  'move-out': 'pocket-check', 'move-up-square': 'drawer-pull', 'move-up-across': 'drawer-pull', 'move-down': 'coin-count',
 }
 /** a chapter's act that is a card act plays this variant of it */
 const CHAPTER_VARIANT: Readonly<Record<string, string>> = {'the-calendar': 'tasks'}

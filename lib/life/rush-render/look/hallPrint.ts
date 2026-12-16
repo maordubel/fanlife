@@ -8,7 +8,7 @@ export function cloth(w: number, h: number, paint: (c: CanvasRenderingContext2D)
   return canvas
 }
 
-export function printFloor(kit: HallKit, year: number, lite: boolean, rnd: () => number) {
+export function printFloor(kit: HallKit, year: number, lite: boolean, rnd: () => number, match = false) {
   const scale = lite ? 32 : 64
   const canvas = cloth(32 * scale, 20 * scale, c => {
     c.scale(scale, scale); c.translate(16, 10)
@@ -33,7 +33,7 @@ export function printFloor(kit: HallKit, year: number, lite: boolean, rnd: () =>
       c.save(); c.scale(dir, 1)
       const width = year < 2010 ? 3 : 2.45
       const end = year < 2010 ? 1.8 : 2.45
-      c.beginPath(); c.moveTo(14, -width); c.lineTo(8.2, -end); c.lineTo(8.2, end); c.lineTo(14, width); c.closePath(); c.save(); c.globalAlpha = .29; c.fill(); c.restore(); c.stroke()
+      c.beginPath(); c.moveTo(14, -width); c.lineTo(8.2, -end); c.lineTo(8.2, end); c.lineTo(14, width); c.closePath(); c.save(); c.globalAlpha = match ? .82 : .29; c.fill(); c.restore(); c.stroke()
       c.beginPath(); c.arc(8.2, 0, 1.8, Math.PI/2, Math.PI*1.5); c.stroke()
       c.setLineDash([0.24,0.18]); c.beginPath(); c.arc(8.2, 0, 1.8, -Math.PI/2, Math.PI/2); c.stroke(); c.setLineDash([])
       for (let j = 0; j < 5; j++) for (const side of [-1,1]) {

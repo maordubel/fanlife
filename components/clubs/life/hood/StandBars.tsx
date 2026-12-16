@@ -14,7 +14,7 @@ import css from './stand.module.css'
 
 type W = (k: string, v?: Record<string, string>) => string
 
-export function TerraceBar({w, seed, assist, reduced, paused, onEnd, onCue, voice}: {w: W; /** how together the end is singing now (0 when he has not joined): the crowd in the picture moves with it */ voice?: {current: number}; seed: number; assist: boolean; reduced: boolean; /** a sheet is up over the street: the drum waits (the bible: a challenge runs only while visible) */ paused: boolean; onEnd: (s: Terrace) => void; onCue?: (k: 'beat' | 'hit' | 'miss' | 'join') => void}) {
+export function TerraceBar({w, seed, assist, reduced, paused, onEnd, onCue, voice, onPulse}: {onPulse?: (section: number, level: number) => void; w: W; /** how together the end is singing now (0 when he has not joined): the crowd in the picture moves with it */ voice?: {current: number}; seed: number; assist: boolean; reduced: boolean; /** a sheet is up over the street: the drum waits (the bible: a challenge runs only while visible) */ paused: boolean; onEnd: (s: Terrace) => void; onCue?: (k: 'beat' | 'hit' | 'miss' | 'join') => void}) {
   const st = useRef<Terrace>(newTerrace({seed, assist})), [, tick] = useState(0), [flash, setFlash] = useState<'hit' | 'miss' | null>(null)
   const ended = useRef(false), end = useRef(onEnd); end.current = onEnd
   const press = useRef<{x: number} | null>(null)
@@ -32,8 +32,8 @@ export function TerraceBar({w, seed, assist, reduced, paused, onEnd, onCue, voic
   }, [paused]) // eslint-disable-line react-hooks/exhaustive-deps
   // he walks off the walkway (the bar goes): a song started is kept as sung, one never started as nothing
   useEffect(() => { const t = st.current; return () => { if (voice) voice.current = 0; if (!ended.current) { ended.current = true; end.current(leaveTerrace(t)) } } }, []) // eslint-disable-line react-hooks/exhaustive-deps
-  const join = () => { joinChant(st.current); onCue?.('join'); tick(n => n + 1) }
-  const beat = () => { const r = keepBeat(st.current); if (r) { setFlash(r); onCue?.(r); window.setTimeout(() => setFlash(null), 160) } }
+  const join = () => { joinChant(st.current); onPulse?.(st.current.target, .75); onCue?.('join'); tick(n => n + 1) }
+  const beat = () => { const r = keepBeat(st.current); if (r) { if (r === 'hit') onPulse?.(st.current.target, 1); setFlash(r); onCue?.(r); window.setTimeout(() => setFlash(null), 160) } }
   const turn = (d: 1 | -1) => { switchSection(st.current, d); tick(n => n + 1) }
   useEffect(() => {
     const key = (e: KeyboardEvent) => {

@@ -7,18 +7,20 @@
  * Colours: shirts in the club's own two colours and cream through the colour policy; a rival's colour never appears,
  * and a club that bans green plays on the grey the engine already gives such a club. No words of ours on any cloth.
  */
+import {terraceSeason, type Support} from './terraceSeason'
 import * as THREE from 'three'
 import type {VoxelSkin} from '@/lib/life/universal/skin'
 import {FRONT, GANGWAY, farY, farZ, rowY, rowZ, type StandPlan} from '@/lib/life/hood/places/stand'
 
 export type StandCtx = {
+  calendar?: () => number | null; support?: () => Support; reduced?: boolean
   scene: THREE.Scene; plan: StandPlan; skin: VoxelSkin; lite: boolean; night: boolean; rnd: () => number
   keep: <T extends {dispose(): void}>(x: T) => T
   std: (c: THREE.ColorRepresentation, o?: THREE.MeshStandardMaterialParameters) => THREE.MeshStandardMaterial
   /** registers a material as floor people stand on */ floor: (m: THREE.MeshStandardMaterial) => THREE.MeshStandardMaterial
   banned: (hex: string) => boolean
 }
-export type StandDress = {/** the crowd breathes: called every frame; `roar` 0..1 is a goal going in; `eyeZ` where the lens stands; `hero` where he walks (they make way) */ update(t: number, roar?: number, eyeZ?: number, hero?: {x: number; y: number; z: number}): void; people: number}
+export type StandDress = {dispose?: () => void; /** the crowd breathes: called every frame; `roar` 0..1 is a goal going in; `eyeZ` where the lens stands; `hero` where he walks (they make way) */ update(t: number, roar?: number, eyeZ?: number, hero?: {x: number; y: number; z: number}): void; people: number}
 /** how far out in the street the lens may be and still see into the ground (the gate, the tunnel): past it the ground's
  *  own front hides every one of its people, and they were drawn all the same (73k triangles, twice with the mirror) */
 export const STAND_SEEN = 30
@@ -47,7 +49,7 @@ export function dressStand(c: StandCtx): StandDress {
   const legs = new THREE.InstancedMesh(box, steel, Math.ceil(ww / 2.4) + 1); let li = 0
   for (let x = -ww / 2; x <= ww / 2 && li < legs.count; x += 2.4) { m4.makeScale(0.07, 1.08, 0.07).setPosition(x, 0.54, p.railZ); legs.setMatrixAt(li++, m4) }
   legs.count = li; scene.add(legs)
-  for (const sx of [-1, 1]) put(dark, 0.4, 6, 60, sx * (ww / 2 + 0.2), -1, p.walkway.z0 - 18)
+  if (!c.calendar) for (const sx of [-1, 1]) put(dark, 0.4, 6, 60, sx * (ww / 2 + 0.2), -1, p.walkway.z0 - 18)
 
   /* the terrace: treads going down to the pitch */
   const t = p.terrace, tw = t.x1 - t.x0
@@ -67,7 +69,7 @@ export function dressStand(c: StandCtx): StandDress {
   const stripes = new THREE.InstancedMesh(box, keep(std(grass2, {roughness: 0.96})), 8)
   for (let i = 0; i < 8; i++) { m4.makeScale(gl / 16, 0.02, gw).setPosition(g.x0 + gl / 16 * (i * 2 + 0.5), g.y + 0.012, cz); stripes.setMatrixAt(i, m4) }
   scene.add(stripes)
-  const white = keep(std('#ece8dd', {roughness: 0.6})), lines: [number, number, number, number][] = [
+  const white = keep(std('#ece8dd', {roughness: 0.6, emissive: c.calendar ? '#a7b3a5' : '#000000'})), lines: [number, number, number, number][] = [
     [cx, g.z0, gl, 0.14], [cx, g.z1, gl, 0.14], [g.x0, cz, 0.14, gw], [g.x1, cz, 0.14, gw], [cx, cz, 0.14, gw],
     [g.x0 + 16.5, cz, 0.14, 40.3], [g.x1 - 16.5, cz, 0.14, 40.3], [g.x0 + 8.25, cz - 20.15, 16.5, 0.14], [g.x0 + 8.25, cz + 20.15, 16.5, 0.14], [g.x1 - 8.25, cz - 20.15, 16.5, 0.14], [g.x1 - 8.25, cz + 20.15, 16.5, 0.14],
   ]
@@ -85,11 +87,19 @@ export function dressStand(c: StandCtx): StandDress {
   /* the far stand: steps going up and away, a roof over the back rows */
   const f = p.far, fw = f.x1 - f.x0, fsteps = new THREE.InstancedMesh(box, dark, f.rows)
   for (let i = 0; i < f.rows; i++) { const y = farY(p, i), h = y - g.y + 0.6; m4.makeScale(fw, h, f.depth).setPosition(cx, y - h / 2, farZ(p, i)); fsteps.setMatrixAt(i, m4) }
-  scene.add(fsteps)
+  if (!c.calendar) scene.add(fsteps)
   const roofY = farY(p, f.rows) + 5.5
-  put(keep(std('#2b2f3a', {roughness: 0.8})), fw + 6, 0.5, f.rows * 0.7, cx, roofY, f.z0 - f.rows * 0.65, false)
-  put(dark, fw + 6, roofY - g.y, 1, cx, (roofY + g.y) / 2, f.z0 - f.rows - 0.5, false)
+  if (!c.calendar) put(keep(std('#2b2f3a', {roughness: 0.8})), fw + 6, 0.5, f.rows * 0.7, cx, roofY, f.z0 - f.rows * 0.65, false)
+  if (!c.calendar) put(dark, fw + 6, roofY - g.y, 1, cx, (roofY + g.y) / 2, f.z0 - f.rows - 0.5, false)
 
+  if (c.calendar) {
+    const season = terraceSeason(c)
+    const calendar = c.calendar
+    return {people: 0, dispose: season.dispose, update(t, roar, eyeZ, hero) {
+      const yr = calendar()
+      season.update(t, yr ?? 1988, roar ?? 0, eyeZ === undefined || eyeZ < p.wallZ + STAND_SEEN, c.support?.(), eyeZ === undefined || eyeZ < p.wallZ, hero)
+    }}
+  }
   /* the people: three boxes each, instanced by block */
   type Spot = {x: number; y: number; z: number; face: 1 | -1}
   const spots: Spot[] = []
