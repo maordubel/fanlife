@@ -8,6 +8,7 @@
  * walked from six to forty-eight with the director's semantics never runs out of missions, for every core club.
  */
 import {expired, heldBy, isCore, isLocal} from '@/lib/life/hood/story/order'
+import {MOVE_OUT, mustMove} from '@/lib/life/hood/story/grownup'
 import {describe, expect, it} from 'vitest'
 import {CORE_CLUB_IDS} from '@/lib/clubs/resolver'
 import {rng} from '@/lib/life/rush/level'
@@ -156,14 +157,16 @@ function offersOf(s: StoryState): {m: Mission; ways: Approach[]; why: string}[] 
   // the order of a life (order.ts): a shared chapter of a younger age holds the next main one; a stage's electives close with it; one chapter at a time
   const can = (m: Mission) => m.kind === 'side' && !s.done.includes(m.id) && m.age <= s.age && holds(s, m.needs) && !expired(s, m)
   const held = heldBy(s, ahead[0] ?? null, id => can(BY_ID.get(id)!))
-  const main = waits === 0 && !held ? ahead.filter(m => holds(s, m.needs)).map(m => ({m, ways: openOf(s, m), why: 'main'})) : []
+  // growing up (grownup.ts): at 25 a life still at home moves out before the next chapter; the move is the chapter
+  const main = waits === 0 && !held && !mustMove(s) ? ahead.filter(m => holds(s, m.needs)).map(m => ({m, ways: openOf(s, m), why: 'main'})) : []
+  if (mustMove(s)) main.push({m: BY_ID.get(MOVE_OUT)!, ways: openOf(s, BY_ID.get(MOVE_OUT)!), why: 'main'})
   const open = LIFE_MISSIONS.filter(can), core = open.some(m => isCore(m.id))
   const sides = open.filter(m => !(core && isLocal(m.id))).map(m => ({m, ways: openOf(s, m), why: 'side'}))
     // the screenplay's shared chapters first among the small jobs, then a club's track (director.nextMissions)
     .map((x, i) => ({x, i, k: x.m.shared ? 0 : (x.m.needs?.has ?? []).some(f => f.startsWith('track:')) ? 1 : 2})).sort((p, q) => p.k - q.k || p.i - q.i).map(y => y.x)
   // the week's work, the one done least often first (feel pass, 24.11.2026)
   const standing = main.length ? [] : rotate(standingFor(s.age), s).map(m => ({m, ways: openOf(s, m), why: 'standing'}))
-  return [...main, ...sides, ...standing].filter(o => o.ways.length > 0)
+  return [...main, ...sides.filter(x => !main.some(y => y.m.id === x.m.id)), ...standing].filter(o => o.ways.length > 0)
 }
 const STREET_SKILLS = {'home:mum:neighbours': true, 'chant:best': 2, 'display:clean': 1, 'frames:kept': 1}
 function liveWhole(seed: number, cap = 4000): Walk {

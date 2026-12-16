@@ -52,7 +52,7 @@ export const ARCS: readonly Chapter[] = [
     turn: [c('every-one', sf('ARC-E', 'wrote-every-one'), {rep: 1}), c('the-big-ones', sf('ARC-E', 'big-ones'))],
     close: null, converge: talk('mate', s('arc-e-ledger', 'end')), aftermath: [sf('ARC-E', 'reliable')],
     acts: {[s('arc-e-ledger', 'leaflets')]: 'leaflet-ledger', [s('arc-e-ledger', 'meeting')]: 'leaflet-ledger'}},
-  {id: 'arc-f-tournament', scenes: ['ARC-F.1'], age: 30, giver: ['amit', 'mate'], place: 'pitch', day: 'any', after: 'f18-diary', mood: 'fast', verbs: ['first-touch'], fail: 'none',
+  {id: 'arc-f-tournament', scenes: ['ARC-F.1'], /* 31, not 30: the diary that opens it is lived at 30 and the life moves on at once; at 30 the young stage had closed on it (audit, 16.12.2026) */ age: 31, giver: ['amit', 'mate'], place: 'pitch', day: 'any', after: 'f18-diary', mood: 'fast', verbs: ['first-touch'], fail: 'none',
     ways: [w('with-amit', [talk('mate', s('arc-f-tournament', 'with-amit'))], [sf('ARC-F', 'with-amit')]), w('the-prize', [go('pitch'), talk('mate', s('arc-f-tournament', 'the-prize'))], [sf('ARC-F', 'for-the-prize')])],
     turn: [c('share', sf('ARC-F', 'shared-prize'), {bond: 'mate', n: 1}), c('keep', sf('ARC-F', 'kept-prize'))],
     close: null, converge: talk('mate', s('arc-f-tournament', 'end')), aftermath: [sf('ARC-F', 'played')],
