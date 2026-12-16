@@ -28,10 +28,12 @@ describe('club memories',()=>{
     expect(kinds('f29-open-page',54)).toEqual(['legends'])
     expect(kinds('cupboard',54)).toContain('legends')
   })
-  it('does not consume the only forward as a midfielder or let a player take two places',()=>{
+  it('does not consume a required forward as a midfielder or let a player take two places',()=>{
     const flex:Man={...men[9]!,roles:['MF','FW']}
     const pool=[flex,...men.filter((_,i)=>i!==9)]
-    expect(fillTeam(pool)?.[9]?.id).toBe(flex.id)
+    const team=fillTeam(pool)!
+    expect(team.slice(9).map(m=>m.id).sort()).toEqual([men[10]!.id,flex.id].sort())
+    expect(new Set(team.map(m=>m.id)).size).toBe(11)
     expect(fillTeam(pool.slice(1))).toBeNull()
     expect(fillTeam(pool,[men[0],men[1],men[1]])).toBeNull()
   })
