@@ -47,7 +47,7 @@ try {
   for (const t of [0.1, 8, 15, 21, 26]) { await ev(t => window.__hoodFrame(t), t) }
   // the glass of every shot, shot once from the page with the picture hidden
   let t0 = 0
-  for (let i = 0; i < SHOTS.length; i++) {
+  for (let i = 0; i < SHOTS.length && !process.env.SKIP_GLASS; i++) {
     const mid = t0 + Math.min(SHOTS[i] * 0.7, SHOTS[i] - 0.05)
     await ev(t => window.__hoodFrame(t), mid); await sleep(1500)
     await ev(() => { const s = document.createElement('style'); s.id = '__glass'; s.textContent = 'canvas{visibility:hidden!important} html,body,body *{background-color:transparent!important}'; document.head.appendChild(s) })
@@ -58,11 +58,11 @@ try {
   rep.narr = await ev(() => document.querySelector('[data-life="hood-narr"]')?.getAttribute('data-key') ?? null)
   // the picture, 24 frames a second, each read in the frame it is drawn
   const N = Math.round(LEN * FPS); const T = Date.now()
-  for (let i = 0; i < N; i++) {
+  for (let i = Number(process.env.START || 0); i < N; i++) {
     const url = await ev(t => window.__hoodFrame(t), i / FPS)
     if (url) writeFileSync(path.join(fr, `a${String(i).padStart(4, '0')}.jpg`), Buffer.from(url.split(',')[1], 'base64'))
     else rep.missing = (rep.missing ?? 0) + 1
-    if (i % 48 === 0) console.log('frame', i, '/', N, Math.round((Date.now() - T) / 1000), 's')
+    if (i % 48 === 0) { console.log('frame', i, '/', N, Math.round((Date.now() - T) / 1000), 's'); writeFileSync(path.join(out, 'act.json'), JSON.stringify({...rep, upto: i}, null, 1)) }
   }
   rep.frames = N
   // after the film: the street he is handed, a few real frames
