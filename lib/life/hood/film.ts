@@ -23,7 +23,7 @@ export type FilmInsert = 'shirt' | 'scarf' | 'night' | /** a bridge's glass: the
 export type FilmFrame = {/** how this shot is cut and graded (null: plain) */ fx?: FilmFx | null; id: FilmId; shot: number; /** the first frame of a shot: a cut, nothing eases across it */ cut: boolean; k: number; cam: FilmCam; hero: FilmActor; cast: (FilmActor & {who: string})[]; caption: string | null; insert: FilmInsert; done: boolean; /** the film's child has the scarf on in this frame (absent: on) */ kidScarf?: boolean; /** the scarf is round his neck in this frame (absent: as the life has it) */ scarf?: boolean; /** a thing held up in the picture (the season's real shirt): where it is, which way it faces, how wide */ prop: FilmProp | null; /** how the shot is taken (bridges) */ lens?: FilmLens; /** the body and the bills turn to the new age as this shot opens (the host does it under the cut) */ mark?: 'turn'; /** the hour the street is lit by in this shot (minutes), when the shot is of another hour than now */ clock?: number}
 export type FilmProp = {kind: 'shirt'; x: number; y: number; z: number; face: number; w: number}
 /** where the film is played: he stands at `hero`, the other person at `who`, the ground lies toward `toward` */
-export type FilmWorld = {hero: {x: number; z: number}; who: {x: number; z: number}; toward: {x: number; z: number}; /** where the other person is looked at from when he himself is behind a wall (the cold open of a life that wakes in his room: Dad is seen from the street) */ seenFrom?: {x: number; z: number}; /** a phone held upright: two people do not fit side by side, so the two-shots are taken over a shoulder or from further back */ tall?: boolean; /** he is a child (under twelve): `kick-off` is seen from his height */ small?: boolean; /** he brings a child of his own now (after `their-first`): the child is at his other side */ kid?: boolean; /** Dad listens at home now (after `the-empty-seat`: the steps have beaten him): he is not cast at the ground */ listening?: boolean; /** reduced motion: every shot is one held frame (a cut, no move) */ still?: boolean; /** he has the scarf and wears it: only then may a bridge show it on him */ scarf?: boolean; /** the door of his home (the scarf was caught in it once) */ door?: {x: number; z: number}}
+export type FilmWorld = {/** a place in the picture the film needs (Act One: Dad's radio) */ at?: {x: number; z: number}; hero: {x: number; z: number}; who: {x: number; z: number}; toward: {x: number; z: number}; /** where the other person is looked at from when he himself is behind a wall (the cold open of a life that wakes in his room: Dad is seen from the street) */ seenFrom?: {x: number; z: number}; /** a phone held upright: two people do not fit side by side, so the two-shots are taken over a shoulder or from further back */ tall?: boolean; /** he is a child (under twelve): `kick-off` is seen from his height */ small?: boolean; /** he brings a child of his own now (after `their-first`): the child is at his other side */ kid?: boolean; /** Dad listens at home now (after `the-empty-seat`: the steps have beaten him): he is not cast at the ground */ listening?: boolean; /** reduced motion: every shot is one held frame (a cut, no move) */ still?: boolean; /** he has the scarf and wears it: only then may a bridge show it on him */ scarf?: boolean; /** the door of his home (the scarf was caught in it once) */ door?: {x: number; z: number}}
 
 /**
  * THE CUT (owner, 15.12.2026: "a lot of editing, after Trainspotting, City of God, Forrest Gump, The Last Dance"): how a
@@ -34,10 +34,10 @@ export type FilmWorld = {hero: {x: number; z: number}; who: {x: number; z: numbe
  * - freeze: the picture stops on a face and a NAME is stamped over it (Trainspotting)
  * - chapter: a City of God chapter card over the picture
  */
-export type FilmFx = {grade?: 'super8' | 'archive' | 'raw'; time?: 'ramp' | 'slam' | 'drift'; flash?: boolean; whip?: 'left' | 'right'; freeze?: string; chapter?: string}
+export type FilmFx = {/** the narrator's line that starts on this shot (story/narrator-words.ts) */ say?: string; grade?: 'super8' | 'archive' | 'raw'; time?: 'ramp' | 'slam' | 'drift'; flash?: boolean; whip?: 'left' | 'right'; freeze?: string; chapter?: string}
 type Shot = {fx?: FilmFx; dur: number; lens?: FilmLens; mark?: 'turn'; clock?: number; caption?: string; /** the line when it depends on who he is tonight (a child, a father, a man alone) */ captionBy?: (w: Geo) => string; insert?: FilmInsert; /** a sound the host plays as the shot opens */ cue?: string; at(k: number, w: Geo): {scarf?: boolean | undefined; kidScarf?: boolean; prop?: FilmProp | null; cam: FilmCam; hero: FilmActor; other: FilmActor; /** anybody else the picture needs (`FILM_KID`: the child he brings, a body the street does not keep) */ more?: (FilmActor & {who: string})[]}}
 type V = {x: number; z: number}
-type Geo = {/** where the ground lies (the film's `toward`) */ T?: V; H: V; K: V; /** unit toward the other person from where he is looked at (`seenFrom`, else from him) */ v: V; /** unit from him to the other person */ d: V; /** unit toward the ground */ u: V; /** the right hand of `u` */ r: V; /** along the pavement: square to `d`, on the ground's side */ a: V; tall: boolean; /** he is still a child: the picture is taken from where a child sees */ small: boolean; kid: boolean; listening: boolean; scarf: boolean; door: V | null; /** unit out of his door into the street */ out: V}
+type Geo = {/** the film's spot (FilmWorld.at) */ A?: V; /** where the ground lies (the film's `toward`) */ T?: V; H: V; K: V; /** unit toward the other person from where he is looked at (`seenFrom`, else from him) */ v: V; /** unit from him to the other person */ d: V; /** unit toward the ground */ u: V; /** the right hand of `u` */ r: V; /** along the pavement: square to `d`, on the ground's side */ a: V; tall: boolean; /** he is still a child: the picture is taken from where a child sees */ small: boolean; kid: boolean; listening: boolean; scarf: boolean; door: V | null; /** unit out of his door into the street */ out: V}
 type Film = {/** 'bridge': a transition, not a moment of its own */ kind?: 'bridge'; /** the words of its title insert */ title?: string; with: string | null; /** the mission whose last step it follows; null for the picture under the cold open */ after: string | null; shots: Shot[]; /** where his body stands when the film hands him back (the last shot's lens is the street's own rig there): the film becomes the game without a cut */ ends?: (g: Geo) => {x: number; z: number; face: number}}
 
 const ease = (k: number) => k * k * (3 - 2 * k)
@@ -444,46 +444,57 @@ export function timed(t: FilmFx['time'], k: number): number {
   return k
 }
 /** a FREEZE on the frame a shot reaches at `at`: the picture stops, the name is stamped (Trainspotting) */
-const freezeOn = (shot: Shot, at: number, hold: number, name: string): Shot => ({dur: hold, lens: shot.lens ?? 'close', fx: {...shot.fx, time: undefined, freeze: name, flash: false, whip: undefined}, at: (_k, g) => { const f = shot.at(timed(shot.fx?.time, at), g); return {...f, hero: {...f.hero, pose: {...f.hero.pose, speed: 0}}, other: {...f.other, pose: {...f.other.pose, speed: 0}}} }})
+const freezeOn = (shot: Shot, at: number, hold: number, name: string): Shot => ({dur: hold, lens: shot.lens ?? 'close', fx: {...shot.fx, time: undefined, freeze: name, flash: false, whip: undefined, say: undefined, chapter: undefined}, at: (_k, g) => { const f = shot.at(timed(shot.fx?.time, at), g); return {...f, hero: {...f.hero, pose: {...f.hero.pose, speed: 0}}, other: {...f.other, pose: {...f.other.pose, speed: 0}}} }})
 /**
- * ACT ONE (owner, 15.12.2026: "the player must be IN the film, live in it; the transitions are the key to that"). Not a
- * reel of somebody else's pictures: his own room, his own father, his own street, and the film does not end, it becomes
- * the game. Cut after Trainspotting (the freezes, the names), City of God (the snap, the chapter card), Forrest Gump (the
- * dial that becomes the floodlights; the narrator's plain warmth). Beat sheet (17 s):
- *   0.0  DIAL      black; the dial glows; the radio's crowd, far — the sound comes first             super8, drift
- *   1.4  LIGHT     low along him in bed, his eyes open on the narrator's first words                  super8
- *   4.0  DOORWAY   over his shoulder: Dad in the doorway, calling him with his head                    super8, flash in
- *   5.6  FREEZE    on Dad: DAD stamped                                                                  freeze
- *   6.8  RUN       low behind him, slow, then the snap down the hall                                    raw, ramp, whip
- *   8.2  STREET    he bursts out of the door into the morning, from across the road                     raw, flash, slam
- *  10.4  FREEZE    on him: ME. SIX.                                                                     freeze
- *  11.4  CRANE     up past him, over the roofs, to the floodlights (the round of the dial)               super8, chapter
- *  14.4  HAND-OFF  down behind his back into the street's own lens: the stick is his, no cut            the game's own look
+ * ACT ONE (owner, 15–16.12.2026: "the player must be IN the film"; "it flickers, it jumps, it does not tell a story: make
+ * it good, then excellent"). A story in five movements, each shot long enough to be lived, every cut motivated, the move
+ * of one shot finished in the next. His own flat, his own father, his own street; the film does not end, it becomes the
+ * game. Trainspotting gives the freezes and the names, City of God the chapter card, Forrest Gump the narrator and the
+ * radio (the object that starts a life), The Last Dance nothing yet (that is the nights). Beat sheet, 27 s:
+ *
+ *   0.0  THE RADIO   Dad's radio on the shelf in the half dark, the dial warm; the lens creeps in.   super8   N1 starts
+ *                    (sound: the radio's crowd, far and thin)
+ *   3.0  WAKING      his room, low along him: he hears it, lifts his head, the smile                    super8
+ *   7.5  THE DOOR    over his shoulder: Dad in the doorway, he tilts his head: come on              super8
+ *  10.7  FREEZE      DAD.                                                                            freeze
+ *  12.1  THE RUN     he goes past the lens, the lens turns after him toward the door (no whip)       raw
+ *  14.3  THE STREET  across the road: the door, he comes out, stops, looks up the street             raw
+ *  17.9  FREEZE      ME. SIX.                                                                        freeze
+ *  19.1  THE WORLD   behind him the crane rises slowly over the roofs and the bunting, up the street super8   N2 starts
+ *                    to the end of the world: ACT ONE / WHO GAVE IT TO YOU                                     chapter
+ *  24.1  HIS         down behind his back into the street's own lens: the stick is his, no cut       the game's look
  */
-const AC_DOOR: Shot = {dur: 1.6, lens: 'long', cue: 'click', fx: {grade: 'super8', flash: true}, at: (k, g) => ({cam: {...cam(add(add(g.H, g.d, mix(-1.15, -0.95, ease(k))), g.r, 0.38), 1.0, g.K, mix(1.55, 1.45, k), g.tall ? 44 : 36), near: 0.2},
-  hero: stand(g.H, face(g.H, g.K), {mood: 'smile', lookDown: -0.4}), other: stand(g.K, face(g.K, g.H), {mood: 'smile', gesture: 'wave', lookDown: 0.3})})}
 const acOut = (g: Geo, n = 2.6) => (g.door ? add(g.door, g.out, -n) : g.H)
 /** up the street from the pavement outside his door (not from his room) */
 const acUp = (g: Geo) => unit(acOut(g), g.T ?? add(acOut(g), g.u, 10), g.u)
-const AC_STREET: Shot = {dur: 2.2, lens: 'long', cue: 'crowd', fx: {grade: 'raw', flash: true, time: 'slam'}, at: (k, g) => { const D = acOut(g, mix(0.4, 2.6, ease(k))), f = face(g.door ?? g.H, D)
-  const U = acUp(g); return {cam: cam(add(add(D, g.out, -6.5), U, mix(-1.5, 1.0, k)), 1.4, D, 1.0, g.tall ? 50 : 40), hero: stand(D, f, {speed: k < 0.85 ? 2 : 0, mood: 'laugh', joy: 1}), other: none(g)} }}
+const AC_DOOR: Shot = {dur: 3.2, lens: 'long', cue: 'click', fx: {grade: 'super8'}, at: (k, g) => ({cam: {...cam(add(add(g.H, g.d, mix(-1.25, -0.95, ease(k))), g.r, 0.38), mix(1.0, 1.05, k), g.K, mix(1.55, 1.48, ease(k)), g.tall ? 44 : 36), near: 0.2},
+  hero: stand(g.H, face(g.H, g.K), {mood: 'smile', lookDown: -0.4}), other: stand(g.K, face(g.K, g.H), {mood: k < 0.4 ? 'warm' : 'smile', gesture: k > 0.35 ? 'wave' : null, lookDown: 0.3})})}
+const AC_STREET: Shot = {dur: 3.6, lens: 'long', cue: 'crowd', fx: {grade: 'raw'}, at: (k, g) => { const e = ease(Math.min(1, k * 1.5)), D = acOut(g, mix(0.2, 2.6, e)), U = acUp(g), f = k < 0.62 ? face(g.door ?? g.H, D) : face({x: 0, z: 0}, U)
+  return {cam: cam(add(add(acOut(g), g.out, -7), U, mix(-0.8, 0.4, ease(k))), 1.35, add(acOut(g), U, mix(0, 1.2, ease(k))), 1.05, g.tall ? 46 : 38), hero: stand(D, f, {speed: k < 0.6 ? 1.6 : 0, mood: k < 0.6 ? 'laugh' : 'surprised', lookDown: k < 0.6 ? 0 : -0.35, joy: 1}), other: none(g)} }}
 const ACT_CHILD: Film = {
   kind: 'bridge', with: 'dad', after: null,
   ends: g => ({...acOut(g), face: face({x: 0, z: 0}, acUp(g))}),
   shots: [
-    {dur: 1.4, lens: 'plate', insert: 'dial', cue: 'radio', fx: {grade: 'super8', time: 'drift'}, at: (_k, g) => ({cam: {...cam(add(g.H, g.r, 1.25), 0.75, g.H, 0.7, 30), near: 0.2}, hero: stand(g.H, face(g.H, g.K), {mood: 'neutral', lookDown: 0.5}), other: none(g)})},
-    {dur: 2.6, lens: 'match', fx: {grade: 'super8'}, at: (k, g) => ({cam: {...cam(add(add(g.H, g.r, mix(1.45, 1.1, ease(k))), g.d, mix(-0.5, 0.15, ease(k))), mix(0.55, 0.85, ease(k)), add(g.H, g.d, 0.2), mix(0.75, 0.95, ease(k)), g.tall ? 38 : 32), near: 0.2},
-      hero: stand(g.H, face(g.H, g.K), {mood: k < 0.55 ? 'neutral' : 'smile', lookDown: mix(0.35, -0.2, ease(k))}), other: stand(g.K, face(g.K, g.H), {mood: 'warm'})})},
+    // THE RADIO: Dad's radio, the dial warm in the half dark; the lens creeps in on it
+    {dur: 3.0, lens: 'close', cue: 'radio', fx: {grade: 'super8', say: 'story.narr.act-child.1'}, at: (k, g) => { const R = g.A ?? g.H, toR = unit(g.H, R, g.u), e = ease(k)
+      return {cam: {...cam(add(add(R, toR, mix(-1.6, -1.05, e)), {x: -toR.z, z: toR.x}, 0.35), mix(1.05, 0.98, e), R, 0.9, 34), near: 0.15}, hero: stand(g.H, face(g.H, g.K), {mood: 'neutral', lookDown: 0.5}), other: none(g)} }},
+    // WAKING: low along him; he hears it, lifts his head, the smile comes
+    {dur: 4.5, lens: 'match', fx: {grade: 'super8'}, at: (k, g) => { const e = ease(k)
+      return {cam: {...cam(add(add(g.H, g.r, mix(1.5, 1.15, e)), g.d, mix(-0.55, 0.1, e)), mix(0.6, 0.85, e), add(g.H, g.d, 0.2), mix(0.8, 0.98, e), g.tall ? 38 : 32), near: 0.2},
+        hero: stand(g.H, face(g.H, g.K), {mood: k < 0.45 ? 'neutral' : 'smile', lookDown: mix(0.45, -0.25, ease(Math.min(1, k * 1.3)))}), other: stand(g.K, face(g.K, g.H), {mood: 'warm'})} }},
     AC_DOOR,
-    freezeOn(AC_DOOR, 0.7, 1.2, 'hood.film.name.dad'),
-    {dur: 1.4, lens: 'dolly', cue: 'swell', fx: {grade: 'raw', time: 'ramp', whip: 'right'}, at: (k, g) => { const p = add(g.H, g.d, mix(0, Math.min(2.4, Math.hypot(g.K.x - g.H.x, g.K.z - g.H.z) - 0.4), ease(k)))
-      return {cam: {...cam(add(p, g.d, mix(-1.2, -2.0, k)), 0.7, add(p, g.d, 6), 0.95, mix(50, 60, k)), near: 0.2}, hero: stand(p, face(g.H, g.K), {speed: 2.2, mood: 'laugh', joy: 1}), other: stand(g.K, face(g.K, g.H), {mood: 'laugh'})} }},
+    freezeOn(AC_DOOR, 0.92, 1.4, 'hood.film.name.dad'),
+    // THE RUN: past the lens; the lens turns after him toward the door (a pan, not a whip)
+    {dur: 2.2, lens: 'dolly', cue: 'swell', fx: {grade: 'raw'}, at: (k, g) => { const run = Math.min(2.6, Math.hypot(g.K.x - g.H.x, g.K.z - g.H.z) + 0.6), p = add(g.H, g.d, mix(-0.2, run, ease(k))), c = add(add(g.H, g.d, 0.5), g.r, 1.3)
+      return {cam: {...cam(c, 0.85, add(p, g.d, mix(0.2, 1.4, k)), 0.95, g.tall ? 52 : 44), near: 0.2}, hero: stand(p, face(g.H, g.K), {speed: 2.1, mood: 'laugh', joy: 1}), other: stand(add(g.K, g.r, -0.7), face(g.K, g.H), {mood: 'laugh'})} }},
     AC_STREET,
-    freezeOn(AC_STREET, 0.55, 1.0, 'hood.film.name.me'),
-    {dur: 3.0, lens: 'crane', fx: {grade: 'super8', chapter: 'hood.bridge.act.child'}, at: (k, g) => { const D = acOut(g), U = acUp(g), e = ease(k)
-      return {cam: {...cam(add(D, U, mix(-3.5, -9, e)), mix(2.2, 17, e), add(D, U, mix(6, 60, e)), mix(1.2, 6, e), mix(50, 44, e)), near: mix(0.3, 3.2, e)}, hero: stand(D, face({x: 0, z: 0}, U), {mood: 'proud', lookDown: -0.35}), other: none(g)} }},
-    {dur: 2.6, lens: 'crane', at: (k, g) => { const D = acOut(g), U = acUp(g), e = ease(k)
-      return {cam: {...cam(add(D, U, mix(-9, -4.3, e)), mix(17, g.kid || g.small ? 1.85 : 2.2, e), add(D, U, mix(60, 8, e)), mix(6, g.small ? 0.75 : 1.05, e), mix(44, 58, e)), near: mix(3.2, 1.2, e)}, hero: stand(D, face({x: 0, z: 0}, U), {mood: 'smile', lookDown: -0.2}), other: none(g)} }},
+    freezeOn(AC_STREET, 0.9, 1.2, 'hood.film.name.me'),
+    // THE WORLD: the crane rises slowly behind him over the roofs, up the street; the chapter card
+    {dur: 5.0, lens: 'crane', fx: {grade: 'super8', chapter: 'hood.bridge.act.child', say: 'story.narr.act-child.2'}, at: (k, g) => { const D = acOut(g), U = acUp(g), e = ease(k)
+      return {cam: {...cam(add(D, U, mix(-2.2, -9, e)), mix(1.5, 16, e), add(D, U, mix(4, 60, e)), mix(1.3, 5, e), mix(46, 44, e)), near: mix(0.3, 3.2, e)}, hero: stand(D, face({x: 0, z: 0}, U), {mood: 'proud', lookDown: -0.35}), other: none(g)} }},
+    // HIS: down behind his back into the street's own lens
+    {dur: 3.0, lens: 'crane', at: (k, g) => { const D = acOut(g), U = acUp(g), e = ease(k)
+      return {cam: {...cam(add(D, U, mix(-9, -4.3, e)), mix(16, g.kid || g.small ? 1.85 : 2.2, e), add(D, U, mix(60, 8, e)), mix(5, g.small ? 0.75 : 1.05, e), mix(44, 58, e)), near: mix(3.2, 1.2, e)}, hero: stand(D, face({x: 0, z: 0}, U), {mood: 'smile', lookDown: -0.2}), other: none(g)} }},
   ],
 }
 
@@ -493,7 +504,7 @@ export const isBridge = (id: string): id is BridgeId => id in BRIDGES
 /** the longest a bridge may be, and the longest one shot of it (THE WORKER's clips ran 1.4 to 2.9 s) */
 export const BRIDGE_MAX = 8, BRIDGE_SHOT_MAX = 2.9
 /** an ACT opener is the one long transition (owner, 15.12.2026: the player lives the film): up to 18 s, the film hands him the stick in its last shot */
-export const ACT_IDS: readonly BridgeId[] = ['act-child'], ACT_MAX = 18, ACT_SHOT_MAX = 3.4
+export const ACT_IDS: readonly BridgeId[] = ['act-child'], ACT_MAX = 30, ACT_SHOT_MAX = 5
 /** the words of a bridge's title insert (filled with age, year, town or nothing: never with a result) */
 export const bridgeTitle = (id: BridgeId): string | null => BRIDGES[id].title ?? null
 /** which bridge an age jump is: the scarf carries him into nineteen and into forty-eight if he still has it, else the crane */
@@ -568,7 +579,7 @@ export const filmCues = (id: FilmId): {at: number; cue: string}[] => { let t = 0
 function geoOf(w: FilmWorld): Geo {
   const u = unit(w.hero, w.toward, {x: 0, z: -1}), d = unit(w.hero, w.who, u)
   const p0 = {x: -d.z, z: d.x}, a = p0.x * u.x + p0.z * u.z >= 0 ? p0 : {x: -p0.x, z: -p0.z}
-  return {T: w.toward, H: w.hero, K: w.who, v: w.seenFrom ? unit(w.seenFrom, w.who, d) : d, d, u, r: {x: -u.z, z: u.x}, a, tall: !!w.tall, small: !!w.small, kid: !!w.kid, listening: !!w.listening, scarf: !!w.scarf, door: w.door ?? null, out: w.door ? unit(w.door, w.seenFrom ?? w.hero, u) : u}
+  return {A: w.at, T: w.toward, H: w.hero, K: w.who, v: w.seenFrom ? unit(w.seenFrom, w.who, d) : d, d, u, r: {x: -u.z, z: u.x}, a, tall: !!w.tall, small: !!w.small, kid: !!w.kid, listening: !!w.listening, scarf: !!w.scarf, door: w.door ?? null, out: w.door ? unit(w.door, w.seenFrom ?? w.hero, u) : u}
 }
 export function filmFrame(id: FilmId, t: number, w: FilmWorld, prevShot = -1): FilmFrame {
   const film = FILMS[id], total = filmLength(id), tt = Math.max(0, Math.min(t, total - 1e-4))

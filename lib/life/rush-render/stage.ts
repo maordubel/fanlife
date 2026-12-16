@@ -1161,6 +1161,8 @@ export function createStage(o: {canvas: HTMLCanvasElement; level: Level; spec: M
   const govern = (ms: number) => {
     // a stall (a tab coming back, a shader compiling) is not the device's speed
     if (ms > 250 || ms <= 0) return
+    // (a QA film is drawn at one scale, the mirror every frame: a recording never shimmers between frames)
+    if ((globalThis as {__lifePin?: boolean}).__lifePin) { if (gov !== 0) { gov = 0; applyScale() } if (mirrorN !== 1) duskDress?.mirrorEvery(mirrorN = 1); return }
     govMs += (ms - govMs) * 0.06; frames++
     if (frames < 45 || --govHold > 0) return
     if (govMs > 24 && gov < SCALES.length - 1) { gov++; applyScale(); govHold = 50; if (gov >= 2 && mirrorN < 3) duskDress?.mirrorEvery(++mirrorN) }
