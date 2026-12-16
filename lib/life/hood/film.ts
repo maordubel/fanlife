@@ -464,20 +464,23 @@ const freezeOn = (shot: Shot, at: number, hold: number, name: string): Shot => (
  *                    to the end of the world: ACT ONE / WHO GAVE IT TO YOU                                     chapter
  *  24.1  HIS         down behind his back into the street's own lens: the stick is his, no cut       the game's look
  */
+/** a lens that sees him through whatever stands between (a lamp post, a street tree): nothing nearer than just short of him is drawn */
+const clearTo = (c: FilmCam, p: V, y = 1, margin = 1.4): FilmCam => ({...c, near: Math.max(0.3, Math.hypot(c.x - p.x, c.y - y, c.z - p.z) - margin)})
 const acOut = (g: Geo, n = 2.6) => (g.door ? add(g.door, g.out, -n) : g.H)
 /** up the street from the pavement outside his door (not from his room) */
 const acUp = (g: Geo) => unit(acOut(g), g.T ?? add(acOut(g), g.u, 10), g.u)
 const AC_DOOR: Shot = {dur: 3.2, lens: 'long', cue: 'click', fx: {grade: 'super8'}, at: (k, g) => ({cam: {...cam(add(add(g.H, g.d, mix(-1.25, -0.95, ease(k))), g.r, 0.38), mix(1.0, 1.05, k), g.K, mix(1.55, 1.48, ease(k)), g.tall ? 44 : 36), near: 0.2},
   hero: stand(g.H, face(g.H, g.K), {mood: 'smile', lookDown: -0.4}), other: stand(g.K, face(g.K, g.H), {mood: k < 0.4 ? 'warm' : 'smile', gesture: k > 0.35 ? 'wave' : null, lookDown: 0.3})})}
 const AC_STREET: Shot = {dur: 3.6, lens: 'long', cue: 'crowd', fx: {grade: 'raw'}, at: (k, g) => { const e = ease(Math.min(1, k * 1.5)), D = acOut(g, mix(0.2, 2.6, e)), U = acUp(g), f = k < 0.62 ? face(g.door ?? g.H, D) : face({x: 0, z: 0}, U)
-  return {cam: cam(add(add(acOut(g), g.out, -7), U, mix(-0.8, 0.4, ease(k))), 1.35, add(acOut(g), U, mix(0, 1.2, ease(k))), 1.05, g.tall ? 46 : 38), hero: stand(D, f, {speed: k < 0.6 ? 1.6 : 0, mood: k < 0.6 ? 'laugh' : 'surprised', lookDown: k < 0.6 ? 0 : -0.35, joy: 1}), other: none(g)} }}
+  return {cam: clearTo(cam(add(add(acOut(g), g.out, -6), U, mix(-1.2, 0.2, ease(k))), 1.3, add(acOut(g), U, mix(0, 1.0, ease(k))), 1.0, g.tall ? 44 : 36), D), hero: stand(D, f, {speed: k < 0.6 ? 1.6 : 0, mood: k < 0.6 ? 'laugh' : 'surprised', lookDown: k < 0.6 ? 0 : -0.35, joy: 1}), other: none(g)} }}
 const ACT_CHILD: Film = {
   kind: 'bridge', with: 'dad', after: null,
   ends: g => ({...acOut(g), face: face({x: 0, z: 0}, acUp(g))}),
   shots: [
     // THE RADIO: Dad's radio, the dial warm in the half dark; the lens creeps in on it
     {dur: 3.0, lens: 'close', cue: 'radio', fx: {grade: 'super8', say: 'story.narr.act-child.1'}, at: (k, g) => { const R = g.A ?? g.H, toR = unit(g.H, R, g.u), e = ease(k)
-      return {cam: {...cam(add(add(R, toR, mix(-1.6, -1.05, e)), {x: -toR.z, z: toR.x}, 0.35), mix(1.05, 0.98, e), R, 0.9, 34), near: 0.15}, hero: stand(g.H, face(g.H, g.K), {mood: 'neutral', lookDown: 0.5}), other: none(g)} }},
+      const side = {x: -toR.z, z: toR.x}, dad = add(add(R, toR, -0.55), side, -0.35)
+      return {cam: {...cam(add(add(R, toR, mix(-2.2, -1.6, e)), side, 0.55), mix(1.25, 1.12, e), add(R, side, -0.15), mix(1.0, 0.95, e), 38), near: 0.15}, hero: stand(g.H, face(g.H, g.K), {mood: 'neutral', lookDown: 0.5}), other: stand(dad, face(dad, R), {mood: 'warm', lookDown: 0.35, reach: 'chest', bend: 0.15})} }},
     // WAKING: low along him; he hears it, lifts his head, the smile comes
     {dur: 4.5, lens: 'match', fx: {grade: 'super8'}, at: (k, g) => { const e = ease(k)
       return {cam: {...cam(add(add(g.H, g.r, mix(1.5, 1.15, e)), g.d, mix(-0.55, 0.1, e)), mix(0.6, 0.85, e), add(g.H, g.d, 0.2), mix(0.8, 0.98, e), g.tall ? 38 : 32), near: 0.2},
@@ -491,10 +494,10 @@ const ACT_CHILD: Film = {
     freezeOn(AC_STREET, 0.9, 1.2, 'hood.film.name.me'),
     // THE WORLD: the crane rises slowly behind him over the roofs, up the street; the chapter card
     {dur: 5.0, lens: 'crane', fx: {grade: 'super8', chapter: 'hood.bridge.act.child', say: 'story.narr.act-child.2'}, at: (k, g) => { const D = acOut(g), U = acUp(g), e = ease(k)
-      return {cam: {...cam(add(D, U, mix(-2.2, -9, e)), mix(1.5, 16, e), add(D, U, mix(4, 60, e)), mix(1.3, 5, e), mix(46, 44, e)), near: mix(0.3, 3.2, e)}, hero: stand(D, face({x: 0, z: 0}, U), {mood: 'proud', lookDown: -0.35}), other: none(g)} }},
+      return {cam: clearTo(cam(add(D, U, mix(-2.2, -9, e)), mix(1.5, 16, e), add(D, U, mix(4, 60, e)), mix(1.3, 5, e), mix(46, 44, e)), D), hero: stand(D, face({x: 0, z: 0}, U), {mood: 'proud', lookDown: -0.35}), other: none(g)} }},
     // HIS: down behind his back into the street's own lens
     {dur: 3.0, lens: 'crane', at: (k, g) => { const D = acOut(g), U = acUp(g), e = ease(k)
-      return {cam: {...cam(add(D, U, mix(-9, -4.3, e)), mix(16, g.kid || g.small ? 1.85 : 2.2, e), add(D, U, mix(60, 8, e)), mix(5, g.small ? 0.75 : 1.05, e), mix(44, 58, e)), near: mix(3.2, 1.2, e)}, hero: stand(D, face({x: 0, z: 0}, U), {mood: 'smile', lookDown: -0.2}), other: none(g)} }},
+      return {cam: clearTo(cam(add(D, U, mix(-9, -4.3, e)), mix(16, g.kid || g.small ? 1.85 : 2.2, e), add(D, U, mix(60, 8, e)), mix(5, g.small ? 0.75 : 1.05, e), mix(44, 58, e)), D), hero: stand(D, face({x: 0, z: 0}, U), {mood: 'smile', lookDown: -0.2}), other: none(g)} }},
   ],
 }
 
