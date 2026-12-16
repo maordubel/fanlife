@@ -20,6 +20,7 @@ import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import type {VoxelSkin} from '@/lib/life/universal/skin'
 import type {Level} from '@/lib/life/rush/level'
 import type {PlacesLook} from '@/lib/life/hood/places/worker'
+import {hallStreet} from './hallStreet'
 import {buildHall} from './hallBowl'
 import type {HallFrame} from '../../hood/places/hallStory'
 import type {HallPlan} from '@/lib/life/hood/places/hall'
@@ -233,15 +234,11 @@ export function dressPlaces(c: PlacesCtx): Places {
   if (H) {
     hallAt = H
     const {x0, x1} = H.lot, z0 = H.lot.z0, zf = H.frontZ, E = H.eaves, R = H.ridge, T = 0.3, D = H.door
-    const wall = '#bdb4a3', wallDark = '#a39a89', roof = ok('#4f6b55', '#5d6266'), door = ok('#4a5a52', '#4a4f56'), zc = (z0 + zf) / 2, halfD = (zf - z0) / 2
+    const wall = '#bdb4a3', roof = ok('#3c4941', '#434447'), zc = (z0 + zf) / 2, halfD = (zf - z0) / 2
     // the walls: the front, open at the doors; the back; the gables
     solid.push([bx(x0, D.x - D.w / 2, 0, E, zf - T, zf), wall], [bx(D.x + D.w / 2, x1, 0, E, zf - T, zf), wall], [bx(D.x - D.w / 2, D.x + D.w / 2, 3.6, E, zf - T, zf), wall], [bx(x0, x1, 0, E, z0, z0 + T), wall])
     solid.push([bx(x0, x0 + T, 0, E, z0, zf), wall], [bx(x1 - T, x1, 0, E, z0, zf), wall])
-    // the plinth and the weathering: darker at the foot, patches of old paint (faded colour, no words)
-    solid.push([bx(x0 - 0.05, D.x - D.w / 2, 0, 1.0, zf, zf + 0.06), wallDark], [bx(D.x + D.w / 2, x1 + 0.05, 0, 1.0, zf, zf + 0.06), wallDark])
-    for (let i = 0; i < 7; i++) { const px = x0 + 2 + c.rnd() * (x1 - x0 - 6), w = 1.5 + c.rnd() * 3, py = 1.4 + c.rnd() * 4
-      if (Math.abs(px + w / 2 - D.x) < D.w) continue
-      solid.push([bx(px, px + w, py, py + 0.8 + c.rnd() * 1.6, zf, zf + 0.025), [ok(c.skin.p, '#8a8f99'), '#d9d2c2', '#9aa0a6', '#8b7f72'][i % 4]!]) }
+    hallStreet(root, H, solid, lights, keep, ok(c.skin.p,'#413e39'), c.skin.initials, roof, ok('#566540','#666860'), c.night, c.lite)
     // the gable ends: a triangle in each end wall up to the ridge
     const gable = (x: number) => { const s = new THREE.Shape(); s.moveTo(-halfD, 0); s.lineTo(halfD, 0); s.lineTo(0, R - E); s.closePath()
       return new THREE.ExtrudeGeometry(s, {depth: T, bevelEnabled: false}).rotateY(Math.PI / 2).translate(x, E, zc) }
@@ -254,15 +251,6 @@ export function dressPlaces(c: PlacesCtx): Places {
       lights.push([bx(x0 + 0.5, x1 - 0.5, E + lowRise + 0.15, E + lowRise + 0.85, zc + s * (4.5 + 0.13), zc + s * (4.5 + 0.14)), c.night ? '#e8dcc8' : '#8fa1ad'])
       const upRun = 4.5, upRise = R - (E + lowRise + 1.0), upLen = Math.hypot(upRun, upRise)
       solid.push([tilted(x1 - x0 + 1, 0.22, upLen + 0.5, s * Math.atan2(upRise, upRun), (x0 + x1) / 2, E + lowRise + 1.0 + upRise / 2 + 0.1, zc + s * upRun / 2), roof]) }
-    // the windows under the eaves of the front, the big steel doors (the middle pair folded back), a step
-    for (let x = x0 + 1.5; x < x1 - 1.5; x += 2.2) lights.push([bx(x, x + 1.6, E - 1.6, E - 0.6, zf + 0.01, zf + 0.03), c.night ? '#e8dcc8' : '#6f7e88'])
-    for (const dx of [-8.5, 8.5]) solid.push([bx(D.x + dx - 1.6, D.x + dx + 1.6, 0, 3.4, zf, zf + 0.08), door])
-    for (const s of [-1, 1]) solid.push([bx(D.x + s * (D.w / 2) - 0.08 * (s + 1), D.x + s * (D.w / 2) + 0.08 * (1 - s), 0, 3.4, zf, zf + 1.6), door])
-    solid.push([bx(D.x - D.w / 2 - 0.3, D.x + D.w / 2 + 0.3, 3.4, 3.6, zf, zf + 0.6), '#8f8a80'])
-    // two trees on its pavement
-    for (const dx of [-11, 11]) { const tx = D.x + dx, tz = zf + 1.6; solid.push([new THREE.CylinderGeometry(0.16, 0.24, 3.4, 6).translate(tx, 1.7, tz), '#5a4636'], [new THREE.CylinderGeometry(0.25, 0.25, 1.0, 6).translate(tx, 0.5, tz), '#e9e4da'])
-      for (const [ox, oy, oz, r] of [[0, 4.2, 0, 1.8], [1, 3.6, 0.5, 1.2], [-0.9, 3.7, -0.4, 1.3]] as const) solid.push([new THREE.IcosahedronGeometry(r, 0).translate(tx + ox, oy, tz + oz), ok('#4c6b3c', '#5d6266')]) }
-
     inside = new THREE.Group(); inside.name = 'hall-inside'; inside.visible = false; root.add(inside)
   }
   let bowl: ReturnType<typeof buildHall> | undefined, previous = ''
@@ -276,7 +264,7 @@ export function dressPlaces(c: PlacesCtx): Places {
       if (!inside || !hallAt) return
       inside.visible = !!frame?.shot || (x > hallAt.lot.x0 - 14 && x < hallAt.lot.x1 + 14 && z > hallAt.lot.z0 - 6 && z < hallAt.frontZ + 16)
       if (!inside.visible) return
-      const now: HallFrame = frame ? {...frame, shot: frame.shot ?? frame.scene} : {year: hood?.year ?? 1990}
+      const now: HallFrame = frame ? {...frame, shot: frame.shot ?? frame.scene, night: c.night} : {year: hood?.year ?? 1990, night: c.night}
       const key = now.year + '/' + (now.shot ?? '') + '/' + (now.crest ?? '')
       if (key !== previous) {
         const {p, s, name, initials} = c.skin

@@ -2,18 +2,58 @@ import * as T from 'three'
 import {HALL, type HallPlan} from '../../hood/places/hall'
 import {hallMood, type HallFrame, type HallShot} from '../../hood/places/hallStory'
 import {banner, cloth, printFloor, type HallKit} from './hallPrint'
+import {renderWall} from './hallStreet'
 
 type V = [number, number, number]
 type Resource = {dispose(): void}
-type Shape = 'box' | 'head' | 'pipe' | 'bell' | 'rim'
+type Shape = 'box' | 'head' | 'pipe' | 'bell' | 'rim' | 'seat'
 const pi = Math.PI
 const Y = new T.Vector3(0,1,0)
 
+/** Analytic reflections from the glazing and light strips. No second camera, scene render or framebuffer. */
+function varnish(m:T.MeshBasicMaterial,dim:boolean) {
+  m.onBeforeCompile=shader=>{
+    shader.uniforms.hallDay={value:dim ? 0 : 1}
+    shader.vertexShader='varying vec3 vCourt;\n'+shader.vertexShader.replace('#include <begin_vertex>',
+      '#include <begin_vertex>\n vCourt=(modelMatrix*vec4(position,1.)).xyz;')
+    shader.fragmentShader='varying vec3 vCourt; uniform float hallDay;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
+      vec2 p = vec2((vMapUv.x-.5)*32.+1.,(.5-vMapUv.y)*20.);
+      vec3 ray = normalize(vCourt-cameraPosition);
+      vec2 d = ray.xz;
+      float grain = texture2D(map,fract(vMapUv*vec2(2.4,3.8))).g;
+      float scratch = fract(52.982 * fract(dot(floor(p*vec2(38.,64.)),vec2(.06711,.005837))));
+      float wobble = (grain-.16)*.85+(scratch-.5)*.24;
+      vec2 wall = (vec2(17.64,13.7)-sign(d)*p)/max(abs(d),vec2(.001));
+      float dist = min(wall.x,wall.y);
+      vec2 hit = p+dist*d;
+      float h = -ray.y*dist + wobble*2.;
+      float along = wall.x<wall.y ? hit.y : hit.x;
+      float bars = .52+.48*smoothstep(.02,.14,abs(fract(along*.82)-.5));
+      float gleam = exp(-1.6*pow(abs(h-7.45),2.))*bars;
+      vec2 lamps = p+d*(8.1/max(.02,-ray.y));
+      vec2 gap = mod(lamps+vec2(2.325,0.),vec2(4.65,6.))-vec2(2.325,3.);
+      gap += vec2(wobble,wobble*2.);
+      float spark = exp(-dot(gap,gap)*1.5)*step(abs(lamps.x),15.)*step(abs(lamps.y),10.);
+      float fresnel = pow(1.-abs(ray.y),2.);
+      outgoingLight *= .94+.12*grain+.045*scratch;
+      outgoingLight += vec3(.87,.9,.98)*(.75+wobble)*(.56*gleam*hallDay*(.27+fresnel)+.38*spark+.085*fresnel);
+      #include <opaque_fragment>
+    `)
+  }
+  return m
+}
+
+function shellSeat() {
+  const shape=new T.Shape()
+  shape.moveTo(-.5,-.5);shape.lineTo(-.46,.25);shape.quadraticCurveTo(-.46,.5,-.23,.5)
+  shape.lineTo(.23,.5);shape.quadraticCurveTo(.46,.5,.46,.25);shape.lineTo(.5,-.5);shape.closePath()
+  return new T.ExtrudeGeometry(shape,{depth:.67,steps:1,curveSegments:2,bevelEnabled:true,bevelThickness:.14,bevelSize:.034,bevelSegments:1}).translate(0,0,-.335)
+}
 /** Local coordinates in metres, origin at the centre circle, facing the long bank. */
 export function hallCamera(cam: T.PerspectiveCamera, plan: HallPlan, shot: HallShot, turn = 0, tilt = 0) {
   const portrait = cam.aspect < 0.88
   const shots: Record<HallShot, [V,V,number]> = {
-    bank: [[-12.6,4.4,11.08],[2.5,2.4,-1.7],58],
+    bank: [[-12.6,5.08,11.08],[2.5,2.4,-1.7],58],
     baseline: [[-14.68,1.52,5.75],[-4.8,2.3,-1.7],63],
     door: [[-1,1.33,12.47],[-1,1.88,-1],63],
     chairs: [[-5.7,1.48,5.64],[-10,1.42,8.52],62],
@@ -33,9 +73,10 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
   const group = new T.Group(), owned = new Set<Resource>()
   const keep = <A extends Resource>(r:A) => { owned.add(r); return r }
   const {era,packed,memory} = hallMood(frame,original)
+  const dim=memory || (frame.night && !packed) || frame.shot==='chairs'
   const {ink,paper} = kit, metal = '#292a31', bone = '#ebe5d7'
   const mix = (colour: string, f: number) => new T.Color(colour).multiplyScalar(f)
-  const steel = mix(ink,.29), bright = mix(ink,.64)
+  const steel = mix(ink,.3).lerp(new T.Color('#403c3a'),.31), bright = mix(ink,.56)
   const cx = plan.door.x+1, cz = (plan.court.z0+plan.court.z1)/2
   group.position.set(cx,HALL.y,cz)
   let seed = 120780
@@ -65,7 +106,7 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
   // Old parquet, brushed advertising paint and the local identity, with a monogram until approved art loads.
   box(-1,-.09,0,35.6,.15,27.8,'#3a3532')
   const floor = printFloor(kit,era,lite,rnd), map=texture(floor)
-  panel(material({map,color:packed ? '#ffffff':memory?'#b0a8a0':'#edddca'}),[0,.008,0],32,20,0,-pi/2)
+  panel(varnish(material({map,color:dim ? '#606680':packed?'#f8e6d9':'#efdfd6'}),!!dim),[0,.008,0],32,20,0,-pi/2)
   let alive=true
   if (kit.crest && ((kit.crest.startsWith('/') && !kit.crest.startsWith('//')) || kit.crest.startsWith('data:image/'))) {
     const crest=new Image()
@@ -79,46 +120,75 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
     }
     crest.src=kit.crest
   }
-  // Shadowed plaster lining, ribbed side walls, paired steel doors at the street end.
-  const plaster='#564f49'
-  box(-1,4.5,-13.84,35.5,9,.09,plaster)
-  for(const s of [-1,1]) {
-    const x=-1+s*17.64
-    box(x,4.6,0,.1,9.3,27.8,plaster)
-    box(x-s*.08,1.27,0,.1,2.55,27.8,steel)
-    box(x-s*.1,2.64,0,.1,.11,27.8,bone)
-    for (let z=-12;z<=12;z+=3) box(x-s*.14,5.48,z,.18,5.6,.18,'#494342')
-    for (const z of [-5.7,5.7]) {
-      box(x-s*.21,1.28,z,.12,2.55,2.6,metal)
-      for (const j of [-1,1]) {
-        box(x-s*.29,1.24,z+j*.625,.07,2.38,1.19,'#515453')
-        box(x-s*.35,1.1,z+j*.625,.06,.065,1,'#b1aa94')
+  // Worn concrete under the strip of clerestory glass, with the original asymmetric service doors.
+  const lining=material({map:texture(renderWall(122)),color:dim?'#484f61':'#eee7e2'})
+  const tin=material({map:texture(cloth(512,256,c=>{
+    for(let i=0;i<512;i+=5){
+      const v=Math.floor(55+rnd()*14)
+      c.fillStyle='rgb('+v+','+(v+2)+','+(v+3)+')';c.fillRect(i,0,5,256)
+      c.fillStyle='#ffffff25';c.fillRect(i,0,1,256);c.fillStyle='#00000060';c.fillRect(i+4,0,1,256)
+    }
+    const sh=c.createLinearGradient(0,0,0,256)
+    sh.addColorStop(0,'#00000094');sh.addColorStop(.31,'#eef5ff1c');sh.addColorStop(1,'#18131156')
+    c.fillStyle=sh;c.fillRect(0,0,512,256)
+  })),color:dim?'#576074':'#ffffff'})
+  const glazing=material({map:texture(cloth(768,96,c=>{
+    const g=c.createLinearGradient(0,0,0,96)
+    g.addColorStop(0,'#73706d');g.addColorStop(.54,'#e1ded9');g.addColorStop(1,'#fffdfa')
+    c.fillStyle=g;c.fillRect(0,0,768,96)
+    for(let j=0;j<12;j++) {
+      c.fillStyle='rgba(15,13,16,'+rnd()*.32+')';c.fillRect(j*64,0,64,96)
+      c.fillStyle='#2e3031';c.fillRect(j*64,0,3,96)
+    }
+  })),color:dim?'#1e2131':packed?'#bbb7ac':'#ffffff'})
+  for(const s of [-1,1]){
+    for(const end of [true,false]){
+      const angle=end?-s*pi/2:s<0?0:pi
+      const surface=(y:number,offset:number,u:number):V=>end?[-1+s*(17.59-offset),y,u]:[u-1,y,s*(13.76-offset)]
+      const length=end?27.7:35.54
+      for(const sign of [-1,1]) {
+        const open=!end && s>0 ? 1.61:0
+        panel(lining,surface(2.12,0,sign*(length/4+open/2)),length/2-open,4.24,angle)
       }
-      box(x-s*.29,2.87,z,.18,.22,.85,'#d7e5d5')
+      if(!end && s>0)panel(lining,surface(3.82,0,0),3.22,.84,angle)
+      for(let j=-1;j<=1;j++){
+        panel(tin,surface(6.78,0,j*length/3),length/3+.004,5.08,angle)
+        panel(glazing,surface(7.46,.052,j*length/3),length/3,.89,angle)
+      }
+      for(const y of [4.23,6.99,7.92])box(...surface(y,.062,0),length,.088,.094,'#494744',0,angle)
     }
-    box(-1+s*9.67,4.55,13.84,16.05,9.15,.09,plaster)
-    box(-1+s*1.63,1.63,13.85,.13,3.26,.28,metal)
-    for(let i=0;i<18;i++) {
-      const px=-17.8+i*1.98
-      box(px,7.36,s*13.72,1.95,1.17,.08,'#242329')
-      for(let j=0;j<4;j++) box(px+(j-1.5)*.47,7.36,s*13.61,.425,.99,.06,mix('#b1c8cc',memory?.14:.3+rnd()*.44))
+    for (const z of [-12,-7.2,-2.4,2.4,7.2,12])box(-1+s*17.39,4.58,z,.245,9.12,.25,steel)
+    for (const z of [-4.3,4.46]) {
+      const x=-1+s*17.46
+      box(x,1.35,z,.12,2.71,2.24,metal)
+      for (const j of [-1,1]) {
+        box(x-s*.075,1.33,z+j*.54,.07,2.62,1.06,'#ddd6ca')
+        box(x-s*.122,1.14,z+j*.146,.065,.052,.21,metal)
+      }
     }
+    const wall=-1+s*17.42
+    box(wall,1.37,0,.1,2.74,4.45,bright)
+    box(wall-s*.02,.35,0,.17,.7,4.45,metal)
+    box(wall-s*.1,2.81,0,.12,.13,15.2,'#b2a497')
+    for(const j of [-1,1])barLadder(wall-s*.18,6.04+j*.216)
+    function barLadder(x:number,z:number){box(x,1.12,z,.051,2.24,.043,steel)}
+    for(let j=1;j<=7;j++)box(wall-s*.18,.29*j,6.04,.042,.037,.43,steel)
   }
-  box(-1,5,13.85,3.2,3.55,.18,plaster)
+  for(const s of [-1,1])box(-1+s*1.65,1.74,13.7,.12,3.48,.29,steel)
   // Low white corrugated underside and dark lateral I-beams. The roof pitches away from the crown.
   const roofY=(z:number)=>10.9-Math.abs(z)*.123
-  for(const s of [-1,1]) box(-1,roofY(7),s*7,35.68,.125,14.25,memory?'#625d57':'#bab5ae',s*.122)
+  for(const s of [-1,1]) box(-1,roofY(7),s*7,35.68,.125,14.25,dim?'#515257':'#b2a69b',s*.122)
   for(let i=-54;i<=54;i++) {
     const z=i*.256
     box(-1,roofY(z)-.083,z,35.45,.052,.044,'#8b8580')
-    if(i%4===0) box(-1,roofY(z)-.16,z,35.5,.16,.098,steel)
+    if(i%5===0) box(-1,roofY(z)-.16,z,35.5,.16,.098,steel)
   }
   const halo=texture(cloth(128,128,c=>{
     const g=c.createRadialGradient(64,64,0,64,64,64)
     g.addColorStop(0,'#fffadaec');g.addColorStop(.15,'#ffecbb5e');g.addColorStop(.5,'#ffdfaa14');g.addColorStop(1,'#fff5ce00')
     c.fillStyle=g;c.fillRect(0,0,128,128)
   }))
-  const glow=keep(new T.SpriteMaterial({map:halo,blending:T.AdditiveBlending,transparent:true,opacity:.8,depthWrite:false,fog:false}))
+  const glow=keep(new T.SpriteMaterial({map:halo,blending:T.AdditiveBlending,transparent:true,opacity:dim?.42:.66,depthWrite:false,fog:false}))
   for(let i=-3;i<=3;i++) {
     const x=-1+i*4.65
     for(const s of [-1,1]) {
@@ -130,11 +200,12 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
       for(let k=0;k<12;k++) box(x,roofY(k)-.6,s*k,.245,.69,.068,bright,s*.122)
     }
     for(const z of [-9,-3,3,9]) {
-      const y=roofY(z)-1.88
+      const y=roofY(z)-1.9
       rod([x,y,z],[x,y+1,z],.05,metal)
-      add('bell',[x,y,z],[.76,.36,.76],'#d2cabb')
-      add('pipe',[x,y-.19,z],[.72,.05,.72],'#ffffee')
-      if (!lite && (!memory || i%2===0)) { const flare=new T.Sprite(glow);flare.position.set(x,y-.24,z);flare.scale.setScalar(3.35);group.add(flare) }
+      if(dim && (i%2!==0 || Math.abs(z)===3))continue
+      box(x,y,z,1.58,.12,.43,metal)
+      for(const row of [-1,1])box(x,y-.088,z+.092*row,1.49,.048,.077,'#ffffff')
+      if(!lite){ const flare=new T.Sprite(glow);flare.position.set(x,y-.145,z);flare.scale.set(3.9,1.9,1);group.add(flare) }
     }
   }
   for(const x of [-12,10]) for(const s of [-1,1]) {
@@ -163,22 +234,8 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
     c.font='bold 63px monospace';c.fillText(era<2000?'20:00':'10:00',384,166)
     for (const x of [128,640]) for(let i=-2;i<=2;i++){c.beginPath();c.arc(x+i*29,271,6,0,pi*2);c.fill()}
   }))})
-  const drape=material({map:texture(cloth(160,512,c=>{
-    c.fillStyle=ink;c.fillRect(0,0,160,512);c.fillStyle=paper
-    for(const x of [6,146]) c.fillRect(x,0,8,512)
-    c.textAlign='center';c.font='900 94px Arial'
-    const letters=kit.initials.slice(0,5)
-    for(let i=0;i<letters.length;i++)c.fillText(letters[i]!,80,281+(i-(letters.length-1)/2)*91)
-    const fold=c.createLinearGradient(0,0,160,0)
-    for(let j=0;j<=10;j++)fold.addColorStop(j*.1,j%2?'#ffebc419':'#27192059')
-    c.fillStyle=fold;c.fillRect(0,0,160,512)
-  }))})
-  box(16.12,6.42,0,.49,2.52,6.12,metal)
-  panel(board,[15.855,6.42,0],6.03,2.4,-pi/2)
-  for(const z of [-7.46,-4.5,4.5,7.46]){
-    panel(drape,[16.04,5.75,z],1.68,5.45,-pi/2)
-    box(16.04,8.48,z,.12,.08,1.97,bone)
-  }
+  box(16.05,5.75,-4.58,.31,1.72,3.98,metal)
+  panel(board,[15.88,5.75,-4.58],3.87,1.57,-pi/2)
   const shade=['#201b1a','#57382e','#341d18','#171719']
   const skin=['#db936b','#ac6747','#f2b88e','#8f5942','#683f34']
   for (const bank of plan.stands) {
@@ -192,7 +249,7 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
       box(...pos(u,y,d),w,h,l,c,0,axis)
     for (let r=0;r<bank.rows;r++) {
       const d=(r+.5)*HALL.row, y=(r+1)*HALL.rise
-      plank(0,y/2,d,half*2,y-.006,HALL.row,'#514c49')
+      plank(0,y/2,d,half*2,y-.006,HALL.row,'#4b423d')
       plank(0,y-.045,d,half*2+.016,.09,HALL.row+.025,'#a39888')
       for (const side of [-1,1]) {
         plank(side*(half+.82)/2,y+.012,d,half-.83,.024,.52,'#302b2c')
@@ -201,10 +258,10 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
         for(let slot=1;slot<half-.28;slot+=.51) {
           const u=side*slot
           if (era>=1998) {
-            const seat=mix(r===2?paper:ink,.48+rnd()*.42)
+            const seat=mix(end ? (r>1||u<0?'#ded2ba':'#353237') : rnd()<.4?'#302e30':ink,.37+rnd()*.48)
             plank(u,y+.19,d,.438,.08,.4,seat)
-            box(...pos(u,y+.36,d+.2),.44,.38,.068,seat,dir*-.12,axis)
-            if(!lite && !packed) plank(u,y+.49,d+.157,.146,.039,.025,steel)
+            add(lite||packed?'box':'seat',pos(u,y+.365,d+.205),[.441,.367,.067],seat,new T.Quaternion().setFromEuler(new T.Euler(-.15,axis,0,'YXZ')))
+            if(!lite && !packed) plank(u,y+.503,d+.18,.245,.016,.026,'#a19387')
             if(!lite) plank(u,y+.09,d,.29,.17,.29,'#282124')
           } else plank(u,y+.05,d,.5,.085,.38,'#766253')
           if(!packed || rnd() < (lite?.27:.077)) continue
@@ -236,17 +293,31 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
       }
     }
     const depth=bank.rows*HALL.row
+    for (const sign of [-1,1]) {
+      const rail=sign*(half-.07)
+      const top=HALL.rise*bank.rows
+      for(const lift of [.09,.82])rod(pos(rail,.43+lift,0),pos(rail,top+lift,depth-.39),.057,steel,true)
+      for(let j=0;j<bank.rows;j++){
+        const d=(j+.28)*HALL.row, y=(j+1)*HALL.rise
+        plank(rail,y+.39,d,.058,1.04,.057,steel)
+        if(!end)plank(sign*.77,y+.016,d,.09,.04,.47,bright)
+      }
+    }
     for(const s of [-1,1]) {
       const du=(half+.83)/2
       plank(s*du,.55,-.075,half-.86,.91,.08,steel)
-      plank(s*du,1.04,-.085,half-.84,.07,.111,'#9b938a')
-      for(let u=.86;u<half;u+=2.2) plank(s*u,.55,-.13,.061,1,.054,metal)
+      for(const lift of [1,1.26,1.49])plank(s*du,lift,-.085,half-.84,.047,.061,bright)
+      for(let u=.86;u<half;u+=2.2) plank(s*u,.83,-.13,.056,1.36,.047,steel)
       const n=Math.ceil((half-.9)/5)
       const w=(half-.92)/n
-      for(let j=0;j<n;j++) panel(j%2===0?name:mono,pos((.92+w*(j+.5))*s,.56,-.164),w-.04,.67,axis)
+      for(let j=0;j<n;j++){
+        const mid=(.92+w*(j+.5))*s
+        if(packed && j%2===0)panel(s>0?name:mono,pos(mid,.56,-.164),w-.04,.67,axis)
+        else plank(mid,.54,-.166,w-.075,.78,.045,j%3===0?bright:j%3===1?'#d8cfc0':metal)
+      }
     }
     const n=end?2:half>12?3:2
-    for(let i=0;i<n;i++) panel(i%2===0?name:place,pos((i+.5-n/2)*(2*half-.8)/n,bank.rows*.42+2.72,depth-.67),(2*half-.8)/n-.24,1.17,axis)
+    if(packed && !end)for(let i=0;i<n;i++) panel(i%2===0?name:place,pos((i+.5-n/2)*(2*half-.8)/n,bank.rows*HALL.rise+2.46,depth-.67),(2*half-.8)/n-.24,1.05,axis)
   }
 
   // Bunting tied up with cord above the fans. Dip each string between its tie points.
@@ -267,14 +338,13 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
   }))})
   for (const s of [-1,1]) {
     const x=12.8*s, rim=12.425*s
-    const pole=s<0?-14.85:15.48
+    const pole=s<0?-14.85:16.05
     for(const z of [-.54,.54]) {
-      rod([pole,s<0?6.6:1.3,z],[x,3.54,z],.103,metal,true)
-      rod([pole,3.82,z],[x,3.82,z],.087,bone,true)
-      rod([pole,s<0?9.66:0,z],[pole,3.85,z],.136,metal,true)
+      rod([pole,s<0?6.6:4.54,z],[x,3.54,z],.086,steel,true)
+      rod([pole,3.07,z],[x,3.07,z],.083,steel,true)
+      rod([pole,s<0?9.66:3.06,z],[pole,4.54,z],.095,metal,true)
+      if(s>0)rod([pole,3.06,z],[16.4,3.21,2.4],.092,steel,true)
     }
-    if(s>0) box(pole,1.05,0,.68,2.1,1.55,bright)
-    if(s>0) box(pole,2.16,0,.67,.08,1.55,bone)
     panel(glass,[x,3.475,0],1.8,1.05,-s*pi/2)
     for(const [w,h,bottom] of [[1.8,1.05,2.95],[.59,.45,3.04]] as const) {
       for (const d of [-1,1]) {
@@ -358,11 +428,11 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
     }
   }
   const geo = {
-    box:()=>new T.BoxGeometry(), head:()=>new T.IcosahedronGeometry(.5,0),
+    seat:shellSeat,box:()=>new T.BoxGeometry(), head:()=>new T.IcosahedronGeometry(.5,0),
     pipe:()=>new T.CylinderGeometry(.5,.5,1,10), bell:()=>new T.CylinderGeometry(.315,.5,1,9),
     rim:()=>new T.TorusGeometry(.23,.015,6,36).rotateX(pi/2),
   }
-  const mat=material({vertexColors:true,color:memory?'#b8b2ab':packed?'#ffffff':'#cdc4b9'})
+  const mat=material({vertexColors:true,color:dim?'#707891':packed?'#ffffff':'#cdc4b9'})
   const sway = groups.map(() => new T.Group())
   group.add(...sway)
   const shapes: Partial<Record<Shape,T.BufferGeometry>> = {}
@@ -390,7 +460,7 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
   }
   const contact=material({map:halo,color:'#130909',transparent:true,opacity:.83,depthWrite:false})
   for(const x of [-6.25,4.25]) panel(contact,[x,.034,-8.51],9,2,0,-pi/2)
-  panel(contact,[15.48,.034,0],3.24,4.28,0,-pi/2)
+
   if (frame.shot==='chairs'||frame.shot==='shirts'||frame.shot==='desk') {
     for(let i=0;i<6;i++)panel(contact,[-7.65-i*.65,.024,8.24],1.55,1.62,0,-pi/2)
     panel(contact,[5.1,.024,8.35],6,2.4,0,-pi/2)
@@ -417,3 +487,4 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
   animate(0)
   return {group,animate,dispose(){alive=false;group.removeFromParent();for(const obj of owned)obj.dispose();owned.clear()}}
 }
+

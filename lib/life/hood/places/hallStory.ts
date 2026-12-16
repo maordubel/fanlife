@@ -1,6 +1,6 @@
 /** The same room, before tip-off, after the crowd has gone, and remembered from the street. */
 export type HallShot = 'door' | 'baseline' | 'bank' | 'chairs' | 'desk' | 'shirts' | 'memory'
-export type HallFrame = {year: number; shot?: HallShot; scene?: HallShot; crest?: string | null}
+export type HallFrame = {year: number; night?: boolean; shot?: HallShot; scene?: HallShot; crest?: string | null}
 export function hallShot(line: string | null, outside: boolean): HallShot | undefined {
   const match = line?.match(/^story\.[ms]\.([^.]+)\.(.+)$/)
   if (!match) return

@@ -18,7 +18,7 @@ export type HallPlan = {
   /** what he cannot walk through */ things: (Rect & {id: string; h: number})[]
 }
 
-export const HALL = {wide: 36, deep: 28.4, eaves: 9.5, ridge: 13, door: 3.2, row: 0.68, rise: 0.42, aisle: 0.75, y: 0.16} as const
+export const HALL = {wide: 36, deep: 28.4, eaves: 9.5, ridge: 13, door: 3.2, row: 0.68, rise: 0.53, aisle: 0.75, y: 0.16} as const
 
 /** `crossing` is the third side street's centre line, `sideW` its half width; the lot lies east, beyond its far pavement */
 export function hallPlan(crossing: number, sideW: number, side: number): HallPlan {
@@ -59,10 +59,9 @@ export function hallPlan(crossing: number, sideW: number, side: number): HallPla
       seat({...extent, x0: u + HALL.aisle, x1: r})
     }
   }
-  // Solid backstops and substitute benches, keeping the main aisle clear.
+  // Wall-hung baskets and solid substitute benches, keeping the main aisle clear.
   for (const side of [-1, 1]) {
-    const post = cx + 15.48, bench = door.x + side * 5.25
-    if (side > 0) things.push({id: 'basket-' + side, x0: post - .34, x1: post + .34, z0: cz - .78, z1: cz + .78, h: 2.1})
+    const bench = door.x + side * 5.25
     things.push({id: 'bench-' + side, x0: bench - 3, x1: bench + 3, z0: cz - 8.95, z1: cz - 8.29, h: .95})
   }
   return {lot, frontZ, door, floor, court, stands, eaves: HALL.eaves, ridge: HALL.ridge, things}

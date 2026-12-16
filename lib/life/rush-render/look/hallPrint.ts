@@ -13,13 +13,13 @@ export function printFloor(kit: HallKit, year: number, lite: boolean, rnd: () =>
   const canvas = cloth(32 * scale, 20 * scale, c => {
     c.scale(scale, scale); c.translate(16, 10)
     c.fillStyle = '#724936'; c.fillRect(-16, -10, 32, 20)
-    const col = (a: number) => 'rgb(' + [199+a,132+a,77+a].join(',') + ')'
-    for (let z = -10; z < 10; z += 0.145) {
+    const col = (a: number) => 'rgb(' + [168+a,103+a,66+a].join(',') + ')'
+    for (let z = -10; z < 10; z += 0.119) {
       for (let x = -17 - rnd(); x < 16;) {
         const w = 0.8 + rnd() * 1.8, a = Math.round(rnd() * 38 - 18)
-        c.fillStyle = col(a); c.fillRect(x, z, w - 0.009, 0.14)
+        c.fillStyle = col(a); c.fillRect(x, z, w - 0.009, 0.114)
         for (let i = 0; i < 6; i++) {
-          c.fillStyle = col(a + Math.round(32*rnd()-16)); c.fillRect(x + rnd()*0.22, z + rnd()*0.13, w * 0.7, 0.014)
+          c.fillStyle = col(a + Math.round(32*rnd()-16)); c.fillRect(x + rnd()*0.22, z + rnd()*0.11, w * 0.7, 0.014)
         }
         x += w
       }
@@ -28,12 +28,12 @@ export function printFloor(kit: HallKit, year: number, lite: boolean, rnd: () =>
       c.beginPath(); c.arc(x, y, r, 0, Math.PI*2); if (fill) c.fill(); c.stroke()
     }
     c.lineWidth = 0.068; c.strokeStyle = '#fff6db'; c.fillStyle = kit.ink
-    c.globalAlpha = 0.94
+    c.globalAlpha = 0.79
     for (const dir of [-1, 1]) {
       c.save(); c.scale(dir, 1)
       const width = year < 2010 ? 3 : 2.45
       const end = year < 2010 ? 1.8 : 2.45
-      c.beginPath(); c.moveTo(14, -width); c.lineTo(8.2, -end); c.lineTo(8.2, end); c.lineTo(14, width); c.closePath(); c.fill(); c.stroke()
+      c.beginPath(); c.moveTo(14, -width); c.lineTo(8.2, -end); c.lineTo(8.2, end); c.lineTo(14, width); c.closePath(); c.save(); c.globalAlpha = .29; c.fill(); c.restore(); c.stroke()
       c.beginPath(); c.arc(8.2, 0, 1.8, Math.PI/2, Math.PI*1.5); c.stroke()
       c.setLineDash([0.24,0.18]); c.beginPath(); c.arc(8.2, 0, 1.8, -Math.PI/2, Math.PI/2); c.stroke(); c.setLineDash([])
       for (let j = 0; j < 5; j++) for (const side of [-1,1]) {
@@ -53,8 +53,8 @@ export function printFloor(kit: HallKit, year: number, lite: boolean, rnd: () =>
     c.fillText(kit.initials,0,0.04,2.52)
     for (const sign of [-1,1]) {
       c.save(); if (sign < 0) c.rotate(Math.PI)
-      c.fillStyle = kit.ink; c.fillRect(-14,7.63,28,1.35)
-      c.fillStyle = kit.paper; c.font = '900 0.85px Arial'; c.fillText(kit.name.toUpperCase().split('').join(' '),0,8.29,17)
+      c.fillStyle = kit.ink; c.fillRect(-14,7.61,28,.085)
+      c.fillStyle = kit.paper; c.font = '900 0.53px Arial'; c.fillText(kit.name.toUpperCase().split('').join(' '),0,8.19,10)
       c.restore()
     }
     c.globalAlpha = 1
@@ -65,7 +65,7 @@ export function printFloor(kit: HallKit, year: number, lite: boolean, rnd: () =>
     }
     // Broad pools of light, dark perimeter and broken lines of specular reflection.
     const shade = c.createRadialGradient(0,0,2,0,0,17)
-    shade.addColorStop(0,'#ffe7b030'); shade.addColorStop(.7,'#6a271413'); shade.addColorStop(1,'#29140ec9')
+    shade.addColorStop(0,'#ffdeb620'); shade.addColorStop(.7,'#6a271413'); shade.addColorStop(1,'#29140ec9')
     c.fillStyle=shade; c.fillRect(-16,-10,32,20)
     for (const side of [-1,1]) {
       const g = c.createLinearGradient(0,5*side,0,9.3*side)
@@ -77,17 +77,10 @@ export function printFloor(kit: HallKit, year: number, lite: boolean, rnd: () =>
       g.addColorStop(0,'#2b1013aa');g.addColorStop(1,'#29130c00')
       c.fillStyle=g;c.fillRect(x-4,-4,8,8)
     }
-    c.globalCompositeOperation = 'screen'
-    for (let i=-3;i<=3;i++) {
-      const x = i * 4.65 - 1
-      const g=c.createLinearGradient(x-1,0,x+1,0)
-      g.addColorStop(0,'#fff6db00');g.addColorStop(.5,'#fff5cf48');g.addColorStop(1,'#fff6db00')
-      c.fillStyle=g;c.fillRect(x-1,-7.43,2,14.86)
-      for (let j=0;j<320;j++) {
-        const d=rnd()*16-8, w=rnd()**3*1.6+.12
-        c.fillStyle='rgba(255,244,218,'+(.055+.27*(1-w/2)*Math.pow(Math.cos(d*0.56),8))+')'
-        c.fillRect(x-w*.5 + (rnd()-.5)*.48,d,w,.028)
-      }
+    for(let j=0;j<1750;j++) {
+      const x=rnd()*29-14.5, z=rnd()*15-7.5
+      c.lineWidth=.019; c.strokeStyle=j%2?'#24171926':'#ffeeeb21'
+      c.beginPath();c.arc(x,z,.1+rnd()*.23,rnd()*Math.PI*2,rnd()*Math.PI*2*.63);c.stroke()
     }
   })
   return canvas
