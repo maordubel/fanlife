@@ -150,7 +150,7 @@ export function ActShell({w, act, flow, hud, cue, onCommand, band, streak = 0, o
           </div>
         )}
       </div>
-      {flow.paused&&<div className={css.pause} role="dialog" aria-modal="true" aria-label="How to play" data-life="act-paused">
+      {flow.paused&&<div className={css.pause + ' z-[80]'} role="dialog" aria-modal="true" aria-label="How to play" data-life="act-paused">
         <div><small>PAUSED &nbsp; / &nbsp; HOW TO PLAY</small><h2>{title}</h2>
           <strong>{cue.line}</strong>
           <p>{act==='first-touch'&&cue.line.includes('runner')?'Flick into the space ahead of the moving runner. Lead your pass so you reach the same spot together.':details}</p>

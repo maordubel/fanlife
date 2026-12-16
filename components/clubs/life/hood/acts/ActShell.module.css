@@ -336,7 +336,7 @@
 .playing .row .assist{font:700 1rem var(--lg-body);letter-spacing:0;text-transform:none;padding-inline:4px}
 .playing .row .leave{inline-size:100%}
 .shell .panel .playing{gap:8px;inline-size:100%}
-.pause{position:absolute;inset:0;display:grid;place-items:safe center;z-index:20;background:color-mix(in srgb,var(--lg-navy) 83%,transparent);padding:18px;overflow:auto;touch-action:pan-y}
+.pause{position:absolute;inset:0;display:grid;place-items:safe center;z-index:80;background:color-mix(in srgb,var(--lg-navy) 83%,transparent);padding:18px;overflow:auto;touch-action:pan-y}
 .pause>div{max-inline-size:400px;padding:22px;border-radius:14px;background:var(--lg-navy);border-block-start:5px solid var(--livery);font:1.05rem/1.4 var(--lg-body);box-shadow:0 16px 72px var(--lg-navy)}
 .pause small{font-size:.77rem;letter-spacing:.13em;color:var(--lg-cream-dim)}
 .pause h2{font:2rem/1.12 var(--lg-head);margin:12px 0}
