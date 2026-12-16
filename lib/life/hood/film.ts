@@ -480,7 +480,7 @@ const ACT_CHILD: Film = {
     // THE RADIO: Dad's radio, the dial warm in the half dark; the lens creeps in on it
     {dur: 3.0, lens: 'close', cue: 'radio', fx: {grade: 'super8', say: 'story.narr.act-child.1'}, at: (k, g) => { const R = g.A ?? g.H, toR = unit(g.H, R, g.u), e = ease(k)
       const side = {x: -toR.z, z: toR.x}
-      return {cam: {...cam(add(add(R, toR, mix(1.5, 1.05, e)), side, 0.3), mix(1.15, 1.02, e), add(R, toR, -0.2), mix(0.95, 0.9, e), 34), near: 0.15}, hero: stand(g.H, face(g.H, R), {mood: 'neutral', lookDown: 0.2}), other: stand(g.K, face(g.K, g.H), {mood: 'warm'})} }},
+      return {cam: {...cam(add(add(R, toR, mix(1.5, 1.05, e)), side, 0.3), mix(1.15, 1.02, e), add(R, toR, -0.2), mix(0.95, 0.9, e), 34), near: 0.15}, hero: stand(g.H, face(g.H, R), {mood: 'neutral', lookDown: 0.2}), other: stand(g.door ?? add(g.K, g.d, 4), face(g.K, g.H), {mood: 'warm'})} }},
     // WAKING: low along him; he hears it, lifts his head, the smile comes
     {dur: 4.5, lens: 'match', fx: {grade: 'super8'}, at: (k, g) => { const e = ease(k)
       return {cam: {...cam(add(add(g.H, g.r, mix(1.5, 1.15, e)), g.d, mix(-0.55, 0.1, e)), mix(0.6, 0.85, e), add(g.H, g.d, 0.2), mix(0.8, 0.98, e), g.tall ? 38 : 32), near: 0.2},
@@ -488,8 +488,8 @@ const ACT_CHILD: Film = {
     AC_DOOR,
     freezeOn(AC_DOOR, 0.92, 1.4, 'hood.film.name.dad'),
     // THE RUN: past the lens; the lens turns after him toward the door (a pan, not a whip)
-    {dur: 2.2, lens: 'dolly', cue: 'swell', fx: {grade: 'raw'}, at: (k, g) => { const run = Math.min(2.6, Math.hypot(g.K.x - g.H.x, g.K.z - g.H.z) + 0.6), p = add(g.H, g.d, mix(-0.2, run, ease(k))), c = add(add(p, g.d, -2.3), g.r, 0.55)
-      return {cam: {...cam(c, 1.05, add(p, g.d, 3), 0.95, g.tall ? 50 : 42), near: 0.2}, hero: stand(p, face(g.H, g.K), {speed: 2.1, mood: 'laugh', joy: 1}), other: stand(add(g.K, g.r, -0.7), face(g.K, g.H), {mood: 'laugh'})} }},
+    {dur: 2.2, lens: 'dolly', cue: 'swell', fx: {grade: 'raw'}, at: (k, g) => { const run = Math.min(2.2, Math.hypot(g.K.x - g.H.x, g.K.z - g.H.z) - 0.2), p = add(g.H, g.d, mix(-0.2, run, ease(k))), c = add(add(p, g.d, -2.3), g.r, 0.55)
+      return {cam: {...cam(c, 1.05, add(p, g.d, 3), 0.95, g.tall ? 50 : 42), near: 0.2}, hero: stand(p, face(g.H, g.K), {speed: 2.1, mood: 'laugh', joy: 1}), other: stand(add(g.K, g.r, -1.4), face(add(g.K, g.r, -1.4), g.H), {mood: 'laugh'})} }},
     AC_STREET,
     freezeOn(AC_STREET, 0.9, 1.2, 'hood.film.name.me'),
     // THE WORLD: the crane rises slowly behind him over the roofs, up the street; the chapter card
