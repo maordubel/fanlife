@@ -6,7 +6,7 @@
    "w": 4.8,
    "d": 4.4,
    "atmosphere": "Thin walls, the floodlights through the window",
-   "occupants": "Alone, the mates drop in",
+   "occupants": "",
    "props": [
     {
      "id": "flat_cheap.the-room.01",
@@ -51,7 +51,7 @@
    "w": 5.4,
    "d": 4.6,
    "atmosphere": "A window on the square, the bus outside",
-   "occupants": "Alone or with a mate",
+   "occupants": "",
    "props": [
     {
      "id": "flat_average.living-room.01",
@@ -91,7 +91,7 @@
    "w": 4.2,
    "d": 3.8,
    "atmosphere": "Quiet at night",
-   "occupants": "Alone",
+   "occupants": "",
    "props": [
     {
      "id": "flat_average.bedroom.01",
@@ -116,7 +116,7 @@
    "w": 7.0,
    "d": 5.2,
    "atmosphere": "Quiet, a view of the floodlights",
-   "occupants": "Alone or the people he chooses",
+   "occupants": "",
    "props": [
     {
      "id": "flat_luxury.living-room.01",
@@ -161,7 +161,7 @@
    "w": 4.6,
    "d": 3.8,
    "atmosphere": "Clean and new",
-   "occupants": "Alone",
+   "occupants": "",
    "props": [
     {
      "id": "flat_luxury.kitchen.01",
@@ -186,7 +186,7 @@
    "w": 4.8,
    "d": 4.2,
    "atmosphere": "Silent",
-   "occupants": "Alone",
+   "occupants": "",
    "props": [
     {
      "id": "flat_luxury.bedroom.01",
