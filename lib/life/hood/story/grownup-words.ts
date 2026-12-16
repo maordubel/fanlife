@@ -10,7 +10,7 @@ const ch = (id: string, w: Ch): Record<string, string> => ({
 
 export const GROWN_WORDS: Record<string, string> = {
   ...ch('drive-car-park', {title: 'Sunday, the empty car park', offer: '“The car park behind the ground is empty on a Sunday. Get in.”', again: '“Keys are on the hook.”', done: '“You stalled four times. I stalled eleven.”',
-    a: {'his-keys': 'Take his keys', 'the-manual': 'Read the manual first'}, c: 'The car jumps and dies. Dad’s coffee is on his knees.', cc: {laugh: 'Laugh, and start again slowly', 'again-faster': 'Start again, faster'},
+    a: {'his-keys': 'Take his keys', 'the-manual': 'Read the manual first'}, c: 'The car jumps and stalls. Dad’s coffee is on his knees.', cc: {laugh: 'Laugh, and start again slowly', 'again-faster': 'Start again, faster'},
     after: 'Mirror, signal, the clutch like a promise. The car park is yours on Sundays now.', s: {keys: '“Seat first. Then mirrors. Then you breathe.”', end: '“Same time next Sunday. Bring the cushion.”'}}),
   ...ch('drive-the-street', {title: 'Our street, from the driver’s seat', offer: '“Today the street. Our street. Slowly.”', again: '“The car is outside.”', done: '“You saw the kiosk from the road. Different, isn’t it?”',
     a: {'the-mirror': 'Mirror at every parked car', 'the-long-way': 'The long way round the corner'}, c: 'The bus pulls out of its stop right in front of you.', cc: {'wait-for-the-bus': 'Wait for the bus', 'go-round-it': 'Go round it'},
