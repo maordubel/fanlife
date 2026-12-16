@@ -1,7 +1,8 @@
 import {readFileSync} from 'node:fs'
 import {describe, expect, it} from 'vitest'
 import {HOOD_PLACES, WORKER_PLACES, mayUse, placesLook} from '@/lib/life/hood/places/worker'
-import {hallLens, inHall} from '@/lib/life/hood/places/hall'
+import {hallMood, hallShot, hallVisit} from '@/lib/life/hood/places/hallStory'
+import {hallHeight, hallLens, HALL, inHall} from '@/lib/life/hood/places/hall'
 import {hoodLevel} from '@/lib/life/hood/level'
 import {inArea} from '@/lib/life/rush/level'
 import {CLUB_TOWN} from '@/lib/life/flowArtSpec'
@@ -41,9 +42,8 @@ describe('LIFE · THE WORKER\'s places in the 3D hood (lib/life/hood/places/work
     expect(a.flat.floor).toBe('terrazzo'); expect(g.flat.floor).toBe('boards')
     expect(a.kiosk.freezer).toBe('round'); expect(b.kiosk.fridge).toBe(true)
   })
-  it('the hall stands only in Hapoel\'s street, on its own lot, and he can walk in through its doors', () => {
-    expect(level('olympiacos').hood!.hall).toBeUndefined(); expect(level('olympiacos').hood!.places.some(p => p.id === 'hall')).toBe(false)
-    const L = level('hapoel-tel-aviv'), h = L.hood!.hall!
+  it.each([...CORE_CLUB_IDS])('%s has the common hall and a clear route to centre court', id => {
+    const L = level(id), h = L.hood!.hall!
     expect(L.hood!.places.some(p => p.id === 'hall')).toBe(true)
     const apart = (a: {x0: number; x1: number; z0: number; z1: number}, b: typeof a) => a.x1 < b.x0 || b.x1 < a.x0 || a.z1 < b.z0 || b.z1 < a.z0
     expect(apart(h.lot, L.hood!.yard!.lot)).toBe(true); expect(apart(h.lot, L.hood!.court!.lot)).toBe(true)
@@ -53,7 +53,34 @@ describe('LIFE · THE WORKER\'s places in the 3D hood (lib/life/hood/places/work
     for (let k = 0; k <= 20; k++) { const z = h.frontZ + 4 - (h.frontZ + 4 - cz) * (k / 20), x = h.door.x
       expect(inArea(L, x, z), `step ${k}`).toBe(true); expect(L.blocks.some(b => x > b.x0 && x < b.x1 && z > b.z0 && z < b.z1), `step ${k}`).toBe(false) }
     expect(inHall(h, h.door.x, cz)).toBe(true)
+    expect(h.court.x1 - h.court.x0).toBeCloseTo(28)
+    expect(h.court.z1 - h.court.z0).toBeCloseTo(15)
+    for (const bank of h.stands) {
+      const x = (bank.x0 + bank.x1) / 2, z = (bank.z0 + bank.z1) / 2
+      expect(inArea(L, x, z)).toBe(true)
+      expect(hallHeight(h, x, z)).toBeGreaterThan(HALL.y)
+      if (bank.face === 'near') {
+        const first = hallHeight(h, x, bank.z0 + HALL.row / 2)!
+        expect(hallHeight(h, x, bank.z0 + 1.5 * HALL.row)).toBeGreaterThan(first)
+      }
+      expect(L.blocks.some(b => x > b.x0 && x < b.x1 && z > b.z0 && z < b.z1)).toBe(false)
+    }
     const q = hallLens(h, h.door.x, h.frontZ + 9); expect(q.z).toBeLessThan(h.frontZ)
+  })
+  it('keeps the hall tied to the scene and the old building to its era', () => {
+    expect(hallVisit('hall-the-door')).toBe('door')
+    expect(hallVisit('hall-on-air')).toBeUndefined()
+    expect(hallVisit('hall-small-to-sew')).toBeUndefined()
+    expect(hallShot('story.s.hall-the-door.end', false)).toBe('baseline')
+    expect(hallShot('story.m.hall-the-door.aftermath', true)).toBe('door')
+    expect(hallShot('story.s.hall-last-hands.row', false)).toBe('chairs')
+    expect(hallShot('story.m.hall-on-air.c', false)).toBeUndefined()
+    expect(hallShot('story.m.hall-small-to-sew.offer', false)).toBeUndefined()
+    expect(hallShot('story.m.hall-sixteen.c', false)).toBe('shirts')
+    expect(hallShot('story.m.found-whistle.aftermath', false)).toBe('bank')
+    expect(hallShot('story.m.bus.c', false)).toBeUndefined()
+    expect(hallMood({year: 2026}, true).packed).toBe(false)
+    expect(hallMood({year: 2026}, false).packed).toBe(true)
   })
   it('the bus at the stop is solid and stands on the road, never on the pavement or a crossing', () => {
     const L = level('celtic'), b = L.blocks.find(x => x.kind === 'bus')!

@@ -8,6 +8,7 @@
 import type {Level, Pickup, Step} from '@/lib/life/rush/level'
 import type {HoodJob} from '../types'
 import {stepsOf} from './director'
+import {hallVisit} from '../places/hallStory'
 import {filmAfter} from '../film'
 import type {Mission, StoryStep} from './types'
 
@@ -66,6 +67,11 @@ export function toHoodJob(level: Level, m: Mission, approachId: string): StoryJo
       const p = hood.people.find(x => x.id === s.who)
       if (!p) throw new Error(`STORY_PERSON: ${s.who}`)
       steps.push({...BASE, kind: 'talk', x: p.x, z: p.z, r: p.r, key: objectiveKey(s), say: s.say} as Step)
+      return
+    }
+    if (s.do === 'reach' && s.at === 'school' && hood.hall && hallVisit(m.id)) {
+      const door = hood.hall.door
+      steps.push({...BASE, kind: 'reach', x: door.x, z: door.z + .8, r: 2, key: 'hood.place.hall', say: null} as Step)
       return
     }
     const place = hood.places.find(x => x.id === s.at)
