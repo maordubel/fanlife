@@ -11,7 +11,7 @@ import {tmpdir} from 'node:os'
 import path from 'node:path'
 
 const port = '3250', base = `http://127.0.0.1:${port}`, KEY = 'qa-owner-key-0123456789abc', FPS = 24
-const SHOTS = (process.env.SHOTS || '3.0,4.5,3.2,1.4,2.2,3.6,1.2,5.0,3.0').split(',').map(Number), LEN = SHOTS.reduce((a, b) => a + b, 0)
+const SHOTS = (process.env.SHOTS || '3.0,4.5,3.2,1.4,2.2,3.6,1.2,6.0,3.6').split(',').map(Number), LEN = SHOTS.reduce((a, b) => a + b, 0)
 const out = process.env.QA_OUT || '/tmp/life-act', fr = path.join(out, 'f'); mkdirSync(fr, {recursive: true})
 const VP = {width: 405, height: 720}
 const data = mkdtempSync(path.join(tmpdir(), 'fanlife-a-'))
