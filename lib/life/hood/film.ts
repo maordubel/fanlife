@@ -37,7 +37,7 @@ export type FilmWorld = {hero: {x: number; z: number}; who: {x: number; z: numbe
 export type FilmFx = {grade?: 'super8' | 'archive' | 'raw'; time?: 'ramp' | 'slam' | 'drift'; flash?: boolean; whip?: 'left' | 'right'; freeze?: string; chapter?: string}
 type Shot = {fx?: FilmFx; dur: number; lens?: FilmLens; mark?: 'turn'; clock?: number; caption?: string; /** the line when it depends on who he is tonight (a child, a father, a man alone) */ captionBy?: (w: Geo) => string; insert?: FilmInsert; /** a sound the host plays as the shot opens */ cue?: string; at(k: number, w: Geo): {scarf?: boolean | undefined; kidScarf?: boolean; prop?: FilmProp | null; cam: FilmCam; hero: FilmActor; other: FilmActor; /** anybody else the picture needs (`FILM_KID`: the child he brings, a body the street does not keep) */ more?: (FilmActor & {who: string})[]}}
 type V = {x: number; z: number}
-type Geo = {H: V; K: V; /** unit toward the other person from where he is looked at (`seenFrom`, else from him) */ v: V; /** unit from him to the other person */ d: V; /** unit toward the ground */ u: V; /** the right hand of `u` */ r: V; /** along the pavement: square to `d`, on the ground's side */ a: V; tall: boolean; /** he is still a child: the picture is taken from where a child sees */ small: boolean; kid: boolean; listening: boolean; scarf: boolean; door: V | null; /** unit out of his door into the street */ out: V}
+type Geo = {/** where the ground lies (the film's `toward`) */ T?: V; H: V; K: V; /** unit toward the other person from where he is looked at (`seenFrom`, else from him) */ v: V; /** unit from him to the other person */ d: V; /** unit toward the ground */ u: V; /** the right hand of `u` */ r: V; /** along the pavement: square to `d`, on the ground's side */ a: V; tall: boolean; /** he is still a child: the picture is taken from where a child sees */ small: boolean; kid: boolean; listening: boolean; scarf: boolean; door: V | null; /** unit out of his door into the street */ out: V}
 type Film = {/** 'bridge': a transition, not a moment of its own */ kind?: 'bridge'; /** the words of its title insert */ title?: string; with: string | null; /** the mission whose last step it follows; null for the picture under the cold open */ after: string | null; shots: Shot[]; /** where his body stands when the film hands him back (the last shot's lens is the street's own rig there): the film becomes the game without a cut */ ends?: (g: Geo) => {x: number; z: number; face: number}}
 
 const ease = (k: number) => k * k * (3 - 2 * k)
@@ -463,11 +463,13 @@ const freezeOn = (shot: Shot, at: number, hold: number, name: string): Shot => (
 const AC_DOOR: Shot = {dur: 1.6, lens: 'long', cue: 'click', fx: {grade: 'super8', flash: true}, at: (k, g) => ({cam: {...cam(add(add(g.H, g.d, mix(-1.15, -0.95, ease(k))), g.r, 0.38), 1.0, g.K, mix(1.55, 1.45, k), g.tall ? 44 : 36), near: 0.2},
   hero: stand(g.H, face(g.H, g.K), {mood: 'smile', lookDown: -0.4}), other: stand(g.K, face(g.K, g.H), {mood: 'smile', gesture: 'wave', lookDown: 0.3})})}
 const acOut = (g: Geo, n = 2.6) => (g.door ? add(g.door, g.out, -n) : g.H)
+/** up the street from the pavement outside his door (not from his room) */
+const acUp = (g: Geo) => unit(acOut(g), g.T ?? add(acOut(g), g.u, 10), g.u)
 const AC_STREET: Shot = {dur: 2.2, lens: 'long', cue: 'crowd', fx: {grade: 'raw', flash: true, time: 'slam'}, at: (k, g) => { const D = acOut(g, mix(0.4, 2.6, ease(k))), f = face(g.door ?? g.H, D)
-  return {cam: cam(add(add(D, g.out, -6.5), g.r, mix(-1.5, 1.0, k)), 1.4, D, 1.0, g.tall ? 50 : 40), hero: stand(D, f, {speed: k < 0.85 ? 2 : 0, mood: 'laugh', joy: 1}), other: none(g)} }}
+  const U = acUp(g); return {cam: cam(add(add(D, g.out, -6.5), U, mix(-1.5, 1.0, k)), 1.4, D, 1.0, g.tall ? 50 : 40), hero: stand(D, f, {speed: k < 0.85 ? 2 : 0, mood: 'laugh', joy: 1}), other: none(g)} }}
 const ACT_CHILD: Film = {
   kind: 'bridge', with: 'dad', after: null,
-  ends: g => ({...acOut(g), face: fwd(g)}),
+  ends: g => ({...acOut(g), face: face({x: 0, z: 0}, acUp(g))}),
   shots: [
     {dur: 1.4, lens: 'plate', insert: 'dial', cue: 'radio', fx: {grade: 'super8', time: 'drift'}, at: (_k, g) => ({cam: {...cam(add(g.H, g.r, 1.25), 0.75, g.H, 0.7, 30), near: 0.2}, hero: stand(g.H, face(g.H, g.K), {mood: 'neutral', lookDown: 0.5}), other: none(g)})},
     {dur: 2.6, lens: 'match', fx: {grade: 'super8'}, at: (k, g) => ({cam: {...cam(add(add(g.H, g.r, mix(1.45, 1.1, ease(k))), g.d, mix(-0.5, 0.15, ease(k))), mix(0.55, 0.85, ease(k)), add(g.H, g.d, 0.2), mix(0.75, 0.95, ease(k)), g.tall ? 38 : 32), near: 0.2},
@@ -478,10 +480,10 @@ const ACT_CHILD: Film = {
       return {cam: {...cam(add(p, g.d, mix(-1.2, -2.0, k)), 0.7, add(p, g.d, 6), 0.95, mix(50, 60, k)), near: 0.2}, hero: stand(p, face(g.H, g.K), {speed: 2.2, mood: 'laugh', joy: 1}), other: stand(g.K, face(g.K, g.H), {mood: 'laugh'})} }},
     AC_STREET,
     freezeOn(AC_STREET, 0.55, 1.0, 'hood.film.name.me'),
-    {dur: 3.0, lens: 'crane', fx: {grade: 'super8', chapter: 'hood.bridge.act.child'}, at: (k, g) => { const D = acOut(g), e = ease(k)
-      return {cam: cam(add(D, g.u, mix(-3.5, -9, e)), mix(2.2, 17, e), add(D, g.u, mix(6, 60, e)), mix(1.2, 6, e), mix(50, 44, e)), hero: stand(D, fwd(g), {mood: 'proud', lookDown: -0.35}), other: none(g)} }},
-    {dur: 2.6, lens: 'crane', at: (k, g) => { const D = acOut(g), e = ease(k)
-      return {cam: cam(add(D, g.u, mix(-9, -4.3, e)), mix(17, g.kid || g.small ? 1.85 : 2.2, e), add(D, g.u, mix(60, 8, e)), mix(6, g.small ? 0.75 : 1.05, e), mix(44, 58, e)), hero: stand(D, fwd(g), {mood: 'smile', lookDown: -0.2}), other: none(g)} }},
+    {dur: 3.0, lens: 'crane', fx: {grade: 'super8', chapter: 'hood.bridge.act.child'}, at: (k, g) => { const D = acOut(g), U = acUp(g), e = ease(k)
+      return {cam: cam(add(D, U, mix(-3.5, -9, e)), mix(2.2, 17, e), add(D, U, mix(6, 60, e)), mix(1.2, 6, e), mix(50, 44, e)), hero: stand(D, face({x: 0, z: 0}, U), {mood: 'proud', lookDown: -0.35}), other: none(g)} }},
+    {dur: 2.6, lens: 'crane', at: (k, g) => { const D = acOut(g), U = acUp(g), e = ease(k)
+      return {cam: cam(add(D, U, mix(-9, -4.3, e)), mix(17, g.kid || g.small ? 1.85 : 2.2, e), add(D, U, mix(60, 8, e)), mix(6, g.small ? 0.75 : 1.05, e), mix(44, 58, e)), hero: stand(D, face({x: 0, z: 0}, U), {mood: 'smile', lookDown: -0.2}), other: none(g)} }},
   ],
 }
 
@@ -566,7 +568,7 @@ export const filmCues = (id: FilmId): {at: number; cue: string}[] => { let t = 0
 function geoOf(w: FilmWorld): Geo {
   const u = unit(w.hero, w.toward, {x: 0, z: -1}), d = unit(w.hero, w.who, u)
   const p0 = {x: -d.z, z: d.x}, a = p0.x * u.x + p0.z * u.z >= 0 ? p0 : {x: -p0.x, z: -p0.z}
-  return {H: w.hero, K: w.who, v: w.seenFrom ? unit(w.seenFrom, w.who, d) : d, d, u, r: {x: -u.z, z: u.x}, a, tall: !!w.tall, small: !!w.small, kid: !!w.kid, listening: !!w.listening, scarf: !!w.scarf, door: w.door ?? null, out: w.door ? unit(w.door, w.seenFrom ?? w.hero, u) : u}
+  return {T: w.toward, H: w.hero, K: w.who, v: w.seenFrom ? unit(w.seenFrom, w.who, d) : d, d, u, r: {x: -u.z, z: u.x}, a, tall: !!w.tall, small: !!w.small, kid: !!w.kid, listening: !!w.listening, scarf: !!w.scarf, door: w.door ?? null, out: w.door ? unit(w.door, w.seenFrom ?? w.hero, u) : u}
 }
 export function filmFrame(id: FilmId, t: number, w: FilmWorld, prevShot = -1): FilmFrame {
   const film = FILMS[id], total = filmLength(id), tt = Math.max(0, Math.min(t, total - 1e-4))

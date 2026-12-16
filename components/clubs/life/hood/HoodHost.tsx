@@ -899,7 +899,11 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
     // Act One: Dad stands between him and the door of the flat (a few steps off), calling him out into the street
     const hd = hood.home?.door, toDoor = hd ? Math.hypot(hd.x - hero.x, hd.z - hero.z) : 0
     const who = b.id === 'act-child' && hd && toDoor > 0.5 ? {x: hero.x + (hd.x - hero.x) * Math.min(1, 2.8 / toDoor), z: hero.z + (hd.z - hero.z) * Math.min(1, 2.8 / toDoor)} : hero
-    filmRef.current = {id: b.id, t: 0, world: {hero, who, toward: b.id === 'street-to-stand' && st ? pitchCentre(st) : home ? level.start : {x: level.goal.x, z: level.goal.z}, seenFrom: level.start, tall: window.innerWidth < window.innerHeight * 0.8, small: ps.age < 12, kid: lived('their-first'), listening: !dad || lived('the-empty-seat'), still: reducedRef.current, scarf: hasThing(ps, 'scarf') && wearRef.current, door: hood.home?.door}, shot: -1, cues: reducedRef.current ? [] : filmCues(b.id), frame: null}
+    // Act One leaves the flat by its own door onto the pavement, and looks up the street (not across the facade)
+    const hm = hood.home, inside = hm ? {x: (hm.rooms.room.x0 + hm.rooms.room.x1) / 2, z: (hm.rooms.room.z0 + hm.rooms.room.z1) / 2} : null
+    const act = b.id === 'act-child' && hm && inside, side = act ? Math.sign(hm.door.x - inside.x) || 1 : 0
+    const actToward = act ? {x: hm.door.x + side * 2.6, z: hm.door.z + (Math.sign(level.goal.z - hm.door.z) || -1) * 40} : null
+    filmRef.current = {id: b.id, t: 0, world: {hero, who, toward: actToward ?? (b.id === 'street-to-stand' && st ? pitchCentre(st) : home ? level.start : {x: level.goal.x, z: level.goal.z}), seenFrom: act ? inside : level.start, tall: window.innerWidth < window.innerHeight * 0.8, small: ps.age < 12, kid: lived('their-first'), listening: !dad || lived('the-empty-seat'), still: reducedRef.current, scarf: hasThing(ps, 'scarf') && wearRef.current, door: hood.home?.door}, shot: -1, cues: reducedRef.current ? [] : filmCues(b.id), frame: null}
     afterFilm.current = null
     go({t: 'film'})
   }, [go, level, club])
