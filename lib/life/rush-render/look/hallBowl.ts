@@ -54,7 +54,7 @@ export function hallCamera(cam: T.PerspectiveCamera, plan: HallPlan, shot: HallS
   const portrait = cam.aspect < 0.88
   const shots: Record<HallShot, [V,V,number]> = {
     // Sixth tread of S2. Camera height relative to the seat's own step, not the court.
-    bank: [[2.6,6*hallRise('near')+1.2,9.14+5.5*HALL.row],[-6.1,2.14,-.2],48],
+    bank: [[1.5,6*hallRise('near')+1.2,9.14+5.5*HALL.row],[-7.49,1.15,-.2],48.1],
     baseline: [[-14.68,1.52,5.75],[-4.8,2.3,-1.7],63],
     door: [[-1,1.33,12.47],[-1,1.88,-1],63],
     chairs: [[-5.7,1.48,5.64],[-10,1.42,8.52],62],
@@ -238,11 +238,11 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
   panel(board,[15.88,5.75,-4.58],3.87,1.57,-pi/2)
   // Suspended four-sided clock above the floor, read from either bank.
   for(const s of [-1,1]){
-    rod([s*1.52,6.78,0],[s*1.52,10.64,0],.044,metal)
-    panel(board,[0,5.97,1.998*s],3.87,1.57,s>0?0:pi)
-    panel(board,[1.998*s,5.97,0],3.87,1.57,s*pi/2)
+    rod([-1.85+s*1.52,6.94,-4.5],[-1.85+s*1.52,10.31,-4.5],.044,metal)
+    panel(board,[-1.85,6.11,-4.5+1.998*s],3.87,1.57,s>0?0:pi)
+    panel(board,[-1.85+1.998*s,6.11,-4.5],3.87,1.57,s*pi/2)
   }
-  box(0,5.97,0,3.98,1.69,3.98,metal)
+  box(-1.85,6.11,-4.5,3.98,1.69,3.98,metal)
   // End-wall paint, the shallow bank's repeating boards and the overhead hanging cloth.
   panel(place,[16.21,1.58,0],4.22,1.62,-pi/2)
   for(const s of [-1,1]){
@@ -284,7 +284,7 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
           const seated=dir<0 || end
           if(!packed || rnd() < (end?.76:lite?.27:.077)) continue
           // Keep the seat and its sightline clear, including the view down to the near sideline.
-          if(dir<0 && r>=4 && Math.abs(center-u-2.6)<1.7)continue
+          if(dir<0 && r>=4 && Math.abs(center-u-1.5)<1.7)continue
           parts=groups[1+(Math.floor((u+20)/2)+r)%3]!
           const tall=.84+rnd()*.23, y0=y+(seated?-.36:r===0?-.09:0)
           const light=.61+rnd()*.47
@@ -355,6 +355,12 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
   }
 
   const glass=material({color:'#c7e4ea',transparent:true,opacity:.175,depthWrite:false,side:T.DoubleSide})
+  // Low divided screens track the break in the near bank, leaving the central doorway unobstructed.
+  for(const s of [-1,1]){
+    panel(glass,[-1+s*9.5,1.19,8.925],15.54,.99,pi)
+    for(let i=0;i<10;i++)box(-1+s*(1.73+i*1.725),1.19,8.92,.044,1.04,.05,steel)
+    box(-1+s*9.5,1.71,8.92,15.58,.052,.054,steel)
+  }
   const clock=material({map:texture(cloth(256,192,c=>{
     c.fillStyle='#100e0e'; c.fillRect(0,0,256,192)
     c.font='bold 165px monospace';c.textAlign='center';c.shadowColor='#ea572c';c.shadowBlur=14
@@ -453,9 +459,9 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
   }
   // Stage a free throw only in the seated cut, never in the walkable lane.
   const practice=packed && frame.shot==='bank'
-  if(practice){
-    const players=[[-8.2,0],[-10.9,3.35],[-11.2,-3.22],[-7.05,-4.21],[-4.67,3.72],
+  const players=[[-8.2,0],[-10.9,3.35],[-11.2,-3.22],[-7.05,-4.21],[-4.67,3.72],
       [-9.72,3.26],[-10.01,-3.23],[-3.72,-2.16],[-1.27,1.79],[2.67,-3.4]] as const
+  if(practice){
     players.forEach(([x,z],i)=>{
       const jersey=i<5?ink:paper, trim=i<5?paper:metal
       const tone=skin[(i*3+1)%skin.length]!, tall=.95+(i%4)*.03
@@ -510,6 +516,11 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
     panels.computeBoundingSphere(); group.add(panels)
   }
   const contact=material({map:halo,color:'#130909',transparent:true,opacity:.83,depthWrite:false})
+  if(practice){
+    const shadows=keep(new T.InstancedMesh(plane,contact,players.length))
+    players.forEach(([x,z],i)=>shadows.setMatrixAt(i,new T.Matrix4().makeRotationX(-pi/2).scale(new T.Vector3(1.37,1.02,1)).setPosition(x,.035,z)))
+    group.add(shadows)
+  }
   for(const x of [-6.25,4.25]) panel(contact,[x,.034,-8.51],9,2,0,-pi/2)
 
   if (frame.shot==='chairs'||frame.shot==='shirts'||frame.shot==='desk') {
