@@ -20,7 +20,7 @@ export type KickS = Act3dState & {kind: 'kick'; variant: KickVariant
   ball: Ball; targets: Target[]; hits: number; shots: number; streak: number; best: number; bent: number
   swipe: {from: {x: number; y: number}; t: number; path: {x: number; y: number}[]} | null; aim: L3 | null; power: number | null
   /** U35 · the aim set by its button (across, metres) and the power being held (when the hold began) */
-  uAim?: number; charge?: number | null
+  pickedAim?: L3; uAim?: number; charge?: number | null
   kickT: number; keeperU: number; runnerU: number; runnerDir: number; next: () => number; lastHit: number; saved: number}
 
 /** the table's measures, metres and seconds */
@@ -82,6 +82,7 @@ export const powerError = (power: number): number => (power < KICK3.sweet[0] ? -
 export function strike(s: KickS, aim: L3, power: number, bend: number): ActCue[] {
   if (s.done || !s.ball.rest) return []
   const b = s.ball, p0 = {...b.p}
+  s.pickedAim=undefined
   s.shots++; s.kickT = s.t; s.power = power; b.rest = false; b.live = true; b.since = 0; b.hitWall = false; b.trail = []
   b.spin = clamp(bend, -1, 1)
   if (s.variant === 'kerb') {
@@ -200,7 +201,9 @@ export function kickStep(s: KickS, dt: number): ActCue[] {
     if (s.variant === 'pass' && !b.hitWall && b.p.v > 8.5) { b.hitWall = true; missed(s, ev) }
     // it comes back to him: stopped, or gone, or rolling about too long
     const still = Math.hypot(b.vel.u, b.vel.v, b.vel.y) < 0.08 && b.p.y <= KICK3.r + 0.01
-    if (!b.live || b.since > KICK3.backS || (still && b.since > 0.6)) { if (!b.hitWall) missed(s, ev); s.ball = restBall() }
+    // On a tile the stop event scores the shot. At 60 Hz the return threshold can precede it by a frame.
+    const scoredStop = s.variant !== 'kerb' || b.hitWall
+    if (!b.live || b.since > KICK3.backS || (still && scoredStop && b.since > 0.6)) { if (!b.hitWall) missed(s, ev); s.ball = restBall() }
   }
   if (s.t >= s.limit) { s.done = true; ev.push(kickStars(s) >= 2 ? 'crowd-roar' : 'objective') }
   return ev
@@ -236,14 +239,34 @@ export function kickTap(s: KickS): ActCue[] {
 /** U35 · Aim: a step across (−1.2 … 1.2 m), round and back */
 export function kickAim(s: KickS): ActCue[] { if (s.done || !s.ball.rest) return []; const a = Math.round(((s.uAim ?? 0) + 0.4) * 10) / 10; s.uAim = a > 1.2 ? -1.2 : a; return ['tick'] }
 /** U35 · the power while it is held: rises and falls (0 … 1) */
-export const kickCharge = (s: Pick<KickS, 'charge' | 't'>): number => (s.charge === null || s.charge === undefined ? 0 : 0.5 - 0.5 * Math.cos(Math.PI * ((s.t - s.charge) / 0.9)))
+export function powerBand(s:KickS):[number,number]{
+  if(s.variant!=='kerb')return [KICK3.sweet[0],KICK3.sweet[1]]
+  const target=s.pickedAim??s.targets.find(t=>t.lit)?.at
+  if(!target)return [.4,.82]
+  const ideal=(Math.hypot(target.u+(s.uAim??0)-s.ball.p.u,target.v-s.ball.p.v)-1)/9.5
+  return [clamp(ideal-.042),clamp(ideal+.042)]
+}
+export function kickCharge(s: Pick<KickS,'charge'|'t'> & Partial<KickS>): number {
+  if(s.charge==null)return 0
+  const elapsed=s.t-s.charge
+  if(s.pickedAim && s.ball && s.variant==='kerb'){
+    // A precise tap earns a slower sweep through the playable range, in both directions.
+    const [lo,hi]=powerBand(s as KickS)
+    const cycle=elapsed%2.6, t=Math.min(cycle,2.6-cycle)
+    const lead=lo*1.04
+    if(t<lead)return t/1.04
+    if(t<lead+.26)return lo+(hi-lo)*(t-lead)/.26
+    return hi+(1-hi)*(t-lead-.26)/(1.04-lead)
+  }
+  return .5-.5*Math.cos(Math.PI*elapsed/.9)
+}
 /** U35 · Hold and release: the hold charges, the release strikes at the aim with that power */
 export function kickHold(s: KickS, on: boolean): ActCue[] {
   if (s.done || !s.ball.rest) return []
   if (on) { s.charge = s.t; return [] }
   if (s.charge === null || s.charge === undefined) return []
   const p = kickCharge(s); s.charge = null
-  const lit = s.targets.find(t => t.lit), base: L3 = lit ? {...lit.at} : s.variant === 'goal' ? {u: 0, y: 0.5, v: KICK3.goalV} : s.variant === 'kerb' ? {u: 0, y: KICK3.r, v: KICK3.kerbV} : {u: 0, y: 1.2, v: KICK3.wallV}
+  const lit = s.targets.find(t => t.lit), base: L3 = s.pickedAim ?? (s.variant==='pass'?{u:s.runnerU,y:.3,v:7}:lit ? {...lit.at} : s.variant === 'goal' ? {u: 0, y: 0.5, v: KICK3.goalV} : s.variant === 'kerb' ? {u: 0, y: KICK3.r, v: KICK3.kerbV} : {u: 0, y: 1.2, v: KICK3.wallV})
   return strike(s, {...base, u: base.u + (s.uAim ?? 0)}, p, 0)
 }
 
@@ -296,3 +319,5 @@ export const KICK_DEF: Act3dDef<KickS> = {
   },
 }
 export const kickFx = fxAlive
+
+

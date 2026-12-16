@@ -267,7 +267,7 @@ export const holeAt = (k: number): Pt => { const a = DIAL.start - k * DIAL.step;
 export const needTurn = (k: number) => (k + 1) * DIAL.step + 0.6
 const angOf = (p: Pt) => Math.atan2(p.y - DIAL.c.y, (p.x - DIAL.c.x) * DIAL.aspect)
 export const dial = (seed: number, lv = 0): Dial => { const r = seeded(seed); return {extra: true, act: 'phone-call', v: 'dial', phase: 'dial', t: 0, done: false, lv, number: Array.from({length: 4 + (lv >= 2 ? 1 : 0)}, () => Math.floor(r() * 10)), dialed: [], grab: null, wrong: 0, call: null} }
-function dialDigit(s: Dial, d: number): Cue[] {
+export function dialDigit(s: Dial, d: number): Cue[] {
   if (d !== s.number[s.dialed.length]) { s.wrong++; s.dialed = []; return ['bounce'] }
   s.dialed.push(d)
   if (s.dialed.length === s.number.length) { s.call = s.t <= DIAL.early ? 'early' : 'late'; s.done = true; return ['phone', 'objective'] }
@@ -301,3 +301,5 @@ reg<Tile>('tile-flick', {limit: () => TILE.limitS, tier: s => (s.best !== null ?
 reg<Scarf>('lost-scarf', {limit: () => SCARF.limitS, tier: s => (s.mine !== null && s.kid === 'tied' ? 'scrappy' : 'missed'), start: () => scarf(), step: scarfStep, input: scarfInput, tap: scarfTap, result: scarfResult, meter: s => (s.phase === 'kid' ? 0.5 : 0) + 0.5 * clamp(Math.abs(s.ang) / SCARF.loop)})
 reg<Hunt>('programme-hunt', {limit: () => HUNT.limitS, tier: s => (s.phase !== 'seam' ? 'scrappy' : 'missed'), start: o => hunt(o.seed, o.level ?? 0), step: huntStep, input: huntInput, tap: huntTap, result: huntResult, meter: s => (s.phase === 'pick' ? 0.5 : (s.phase === 'knot' ? 0.5 : 0) + 0.5 * clamp(s.dwell / HUNT.dwellS))})
 reg<Dial>('phone-call', {limit: () => DIAL.deadline, tier: s => (s.call === 'late' ? 'scrappy' : 'missed'), start: o => dial(o.seed, o.level ?? 0), step: dialStep, input: dialInput, tap: dialTap, result: dialResult, meter: s => s.dialed.length / s.number.length})
+
+
