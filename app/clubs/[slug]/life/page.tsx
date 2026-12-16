@@ -9,6 +9,8 @@ import {storyLegs, storyNights} from '@/lib/life/hood/story/night'
 import {trackBorn} from '@/lib/life/hood/story/tracks'
 import {trackNights} from '@/lib/clubs/life/tracks'
 import {localNights} from '@/lib/clubs/life/local-nights'
+import {gateAccess} from '@/lib/clubs/access'
+import {shelfFor} from '@/lib/clubs/life/clubRounds'
 import {lifeThings} from '@/lib/clubs/life/things'
 import {markFor} from '@/lib/brand/logos'
 import {clubLife} from '@/lib/clubs/life/pack'
@@ -55,8 +57,9 @@ export default async function Page({params, searchParams}: {params: {slug: strin
   return (
     <ClubSurface theme={club.data.theme} clubId={id} locale="en" tabbar={false}>
       <main id="main">
-        <HoodDoor mark={markFor(headers().get('host'), 192)} club={{id, things: lifeThings(club.data), skin: pack.skin, cast: pack.cast, given: pack.given, nights: hoodNights, legs: storyLegs(rushView(club.data), hoodNights), town: club.data.identity.city, born, country: club.data.identity.country}} quality={searchParams.quality === 'high' ? 'high' : searchParams.quality === 'lite' ? 'lite' : undefined} />
+        <HoodDoor mark={markFor(headers().get('host'), 192)} club={{id, things: {...lifeThings(club.data), shelf:shelfFor(club.data,n=>gateAccess(control,n,preview).allowed)}, skin: pack.skin, cast: pack.cast, given: pack.given, nights: hoodNights, legs: storyLegs(rushView(club.data), hoodNights), town: club.data.identity.city, born, country: club.data.identity.country}} quality={searchParams.quality === 'high' ? 'high' : searchParams.quality === 'lite' ? 'lite' : undefined} />
       </main>
     </ClubSurface>
   )
 }
+
