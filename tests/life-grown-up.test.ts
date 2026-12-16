@@ -3,7 +3,7 @@ import {describe, expect, it} from 'vitest'
 import {hoodLevel} from '@/lib/life/hood/level'
 import {roadsOf, laneAt, lampAt, CYCLE_S, stepCar, parkedAt, startDrive, judge, verdict, carOfYear, sideOf} from '@/lib/life/hood/drive'
 import {accept, newLife, nextMissions, resolve, missionById} from '@/lib/life/hood/story/director'
-import {mustMove, weekRent, RENT, LICENCE, OWN_HOME, BEHIND, GROWN_MISSIONS} from '@/lib/life/hood/story/grownup'
+import {mustMove, weekRent, weekLedger, wageOf, RENT, LICENCE, OWN_HOME, BEHIND, GROWN_MISSIONS, OWN_CAR_WEEK, TICKET_WEEK, BILLS_WEEK, WAGE} from '@/lib/life/hood/story/grownup'
 import {storyWord} from '@/lib/life/hood/story/words'
 import type {StoryState} from '@/lib/life/hood/story/types'
 
@@ -92,9 +92,10 @@ describe('LIFE · leaving home: three flats, the rent, up and down', () => {
     expect(rich.approaches).toHaveLength(3)
   })
   it('rent leaves with the week; a week he cannot pay puts him behind, and the room by the ground is offered', () => {
-    let s = play(at(22, {}, 14), 'move-out', 'the-flat-across-town', 'leave-the-room-as-it-is')
-    expect(s.flags.flat).toBe('luxury'); expect(s.money).toBe(0); expect(s.flags[BEHIND]).toBe(false)
-    s = weekRent(s); expect(s.flags[BEHIND]).toBe(true)
+    // he moves in at the end of a week: the deposit goes, then the wage comes and the terrace, the bills and the rent go
+    let s = play(at(22, {}, 18), 'move-out', 'the-flat-across-town', 'leave-the-room-as-it-is')
+    expect(s.flags.flat).toBe('luxury'); expect(s.money).toBe(18 - 10 + WAGE.young - TICKET_WEEK - BILLS_WEEK - RENT.luxury); expect(s.flags[BEHIND]).toBe(false)
+    s = weekRent({...s, money: 1}); expect(s.flags[BEHIND]).toBe(true)
     expect(nextMissions(s).some(o => o.mission.id === 'move-down')).toBe(true)
     s = play(s, 'move-down', 'the-room-again', 'tell-dad')
     expect(s.flags.flat).toBe('cheap'); expect(s.flags['flat:luxury']).toBe(false)
@@ -105,7 +106,7 @@ describe('LIFE · leaving home: three flats, the rent, up and down', () => {
     const paid = {...s, flags: {...s.flags, [BEHIND]: false}}
     expect(nextMissions({...paid, money: 6}).some(o => o.mission.id === 'move-up-square')).toBe(true)
     expect(nextMissions({...paid, money: 2}).some(o => o.mission.id === 'move-up-square')).toBe(false)
-    expect(nextMissions({...s, money: 6}).some(o => o.mission.id === 'move-up-square')).toBe(false)
+    expect(nextMissions({...s, money: 6, flags: {...s.flags, [BEHIND]: true}}).some(o => o.mission.id === 'move-up-square')).toBe(false)
   })
   it('at 25 a life still at home leaves before the next chapter', () => {
     expect(mustMove(at(25))).toBe(true); expect(mustMove(at(25, {[OWN_HOME]: true}))).toBe(false)
@@ -119,5 +120,47 @@ describe('LIFE · leaving home: three flats, the rent, up and down', () => {
       for (const c of m.complication?.choices ?? []) expect(storyWord(`story.m.${m.id}.c.${c.id}` as never)).not.toBe(`story.m.${m.id}.c.${c.id}`)
       expect(missionById(m.id)).toBeTruthy()
     }
+  })
+})
+
+import {homeCar, pedalsOf, wheelAt, stepOut, mayDrive} from '@/lib/life/hood/drive'
+describe('LIFE · the family car in the street', () => {
+  const roads = roadsOf(level, 'olympiacos')
+  it('waits at its bay by the door, parked with the traffic', () => {
+    const c = homeCar(roads)!
+    expect(Math.abs(c.z - level.hood!.door.z)).toBeLessThan(4)
+    expect(laneAt(roads, c.x, c.z, c.heading).wrongWay).toBe(false)
+  })
+  it('he looks at it before the licence, drives it after, gets out only when it has stopped, onto the pavement', () => {
+    const c = homeCar(roads)!
+    expect(wheelAt({driving: false, car: c, x: c.x + 1, z: c.z, flags: {}})).toBe('look')
+    const lic = {'drive:licence': true, car: 'dad'}
+    expect(mayDrive(lic)).toBe(true)
+    expect(wheelAt({driving: false, car: c, x: c.x + 1, z: c.z, flags: lic})).toBe('drive')
+    expect(wheelAt({driving: false, car: c, x: c.x + 8, z: c.z, flags: lic})).toBe(null)
+    expect(wheelAt({driving: true, car: {...c, v: 6}, x: c.x, z: c.z, flags: lic})).toBe('moving')
+    expect(wheelAt({driving: true, car: c, x: c.x, z: c.z, flags: lic})).toBe('out')
+    const at = stepOut(c); expect(Math.abs(at.x)).toBeGreaterThan(Math.abs(c.x))
+  })
+  it('up is the pedal, down the brake, and stopped it reverses', () => {
+    expect(pedalsOf({x: 0, y: -1}, 0).throttle).toBe(1)
+    expect(pedalsOf({x: 0, y: 1}, 5).brake).toBe(1)
+    expect(pedalsOf({x: 0, y: 1}, 0).throttle).toBe(-1)
+  })
+})
+
+describe('LIFE · the week’s money: a wage from nineteen, the rent and his own car out', () => {
+  it('a boy earns only what he does; a man is paid every week, more when he has made a trade his own', () => {
+    expect(wageOf(at(15))).toBe(0); expect(wageOf(at(19))).toBe(WAGE.young); expect(wageOf(at(31))).toBe(WAGE.adult)
+  })
+  it('the week pays its own rent first, then his car', () => {
+    const s = weekLedger(at(24, {flat: 'average', 'flat:average': true, car: 'own'}, 1))
+    expect(s.money).toBe(1 + WAGE.young - TICKET_WEEK - BILLS_WEEK - RENT.average - OWN_CAR_WEEK); expect(s.flags['ledger:wage']).toBe(WAGE.young); expect(s.flags['ledger:rent']).toBe(2); expect(s.flags['ledger:car']).toBe(1)
+  })
+  it('at home he saves; the cheap room leaves a little; the square breaks even; across town needs a trade of his own', () => {
+    expect(weekLedger(at(22, {}, 0)).money).toBe(3)
+    expect(weekLedger(at(22, {flat: 'cheap'}, 0)).money).toBe(1)
+    expect(weekLedger(at(22, {flat: 'average'}, 0))).toMatchObject({money: 0, flags: {[BEHIND]: false}})
+    expect(weekLedger(at(22, {flat: 'luxury'}, 0)).flags[BEHIND]).toBe(true)
   })
 })

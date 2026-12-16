@@ -11,16 +11,22 @@
  * Pure: numbers only. The level lays the floors; `rush-render/look/venue.ts` builds them.
  */
 import DATA from '../gold/interiors.json'
+import FLATS from './flats.json'
 import {followLens, type FollowLens, type Offset, type Rect} from './lens'
 
-export type VenueId = 'cafe' | 'workshop' | 'ticket' | 'office' | 'media' | 'station' | 'adult_home' | 'business' | 'training' | 'park'
-export const VENUES: readonly VenueId[] = ['cafe', 'workshop', 'ticket', 'office', 'media', 'station', 'adult_home', 'business', 'training', 'park']
+export type VenueId = 'cafe' | 'workshop' | 'ticket' | 'office' | 'media' | 'station' | 'adult_home' | 'business' | 'training' | 'park' | /** the three flats he can leave home for (story/grownup.ts; rule life-grown-up) */ 'flat_cheap' | 'flat_average' | 'flat_luxury'
+export const VENUES: readonly VenueId[] = ['cafe', 'workshop', 'ticket', 'office', 'media', 'station', 'adult_home', 'business', 'training', 'park', 'flat_cheap', 'flat_average', 'flat_luxury']
+/** the three flats (rule life-grown-up), and the flat kind each stands for */
+export const FLAT_VENUES = {cheap: 'flat_cheap', average: 'flat_average', luxury: 'flat_luxury'} as const satisfies Record<string, VenueId>
 /** the squares out of doors: no roof, no front wall, a low fence and a gap for a gate */
 const OPEN: ReadonlySet<string> = new Set(['park', 'Training pitch'])
 
 export type BibleRoom = {place: string; room: string; w: number; d: number; atmosphere: string; occupants: string; props: {id: string; object: string; purpose: string}[]}
 export const ROOMS: readonly BibleRoom[] = (DATA as {rooms: BibleRoom[]}).rooms
-export const roomsOf = (place: string): BibleRoom[] => ROOMS.filter(r => r.place === place)
+/** the flats are not the bible's: our own rooms in the same shape (places/flats.json) */
+export const FLAT_ROOMS: readonly BibleRoom[] = (FLATS as {rooms: BibleRoom[]}).rooms
+export const ALL_ROOMS: readonly BibleRoom[] = [...ROOMS, ...FLAT_ROOMS]
+export const roomsOf = (place: string): BibleRoom[] => ALL_ROOMS.filter(r => r.place === place)
 
 /** how a prop stands in the room: furniture he walks round, a thing on a table, something on a wall, something on the floor */
 export type PropShape = 'table' | 'counter' | 'seat' | 'sofa' | 'tall' | 'bench' | 'wall' | 'small' | 'ball' | 'cones' | 'goal' | 'tree' | 'fountain' | 'path' | 'door' | 'window' | 'clock'
@@ -35,11 +41,11 @@ export function shapeOf(object: string): PropShape {
   if (/ball/.test(o)) return 'ball'
   if (/cone/.test(o)) return 'cones'
   if (/goal/.test(o)) return 'goal'
-  if (/sofa/.test(o)) return 'sofa'
+  if (/sofa|double bed/.test(o)) return 'sofa'
   if (/bench/.test(o)) return 'bench'
   if (/chair|seat|stool/.test(o)) return 'seat'
   if (/counter|desk|table/.test(o)) return o === 'press desk' ? 'counter' : /counter/.test(o) ? 'counter' : 'table'
-  if (/rack|locker|shelf|stock/.test(o)) return 'tall'
+  if (/rack|locker|shelf|stock|wardrobe/.test(o)) return 'tall'
   if (/board|notice|sign|calendar|frame|photo|map|manifest|timetable|whiteboard|correction|noticeboard|price/.test(o)) return 'wall'
   return 'small'
 }
@@ -82,7 +88,13 @@ export function venuePlan(id: VenueId, x0: number, frontZ: number, dir: 1 | -1):
     // the props round the room: along the back wall, then the two side walls, the front wall's corners; a door at the front
     const m = VENUE.margin, slots: {u: number; v: number; face: number}[] = []
     const n = room.props.length, back = Math.ceil(n / 3), side = Math.ceil((n - back) / 2)
-    for (let i = 0; i < back; i++) slots.push({u: u0 + m + ((room.w - 2 * m) * (i + 0.5)) / back, v: v + room.d - m, face: inward + Math.PI})
+    // (a room with another behind it keeps the middle of its back wall clear: that is the doorway through: survey, 16.12.2026)
+    const through = rooms.length < list.length, gap = 2.2
+    for (let i = 0; i < back; i++) {
+      if (!through) { slots.push({u: u0 + m + ((room.w - 2 * m) * (i + 0.5)) / back, v: v + room.d - m, face: inward + Math.PI}); continue }
+      const half = (room.w - 2 * m - gap) / 2, k = (i + 0.5) / back, left = k < 0.5, kk = left ? k * 2 : (k - 0.5) * 2
+      slots.push({u: u0 + m + (left ? 0 : half + gap) + half * kk, v: v + room.d - m, face: inward + Math.PI})
+    }
     for (let i = 0; i < side; i++) slots.push({u: u0 + m, v: v + 1.2 + ((room.d - 2.2) * (i + 0.5)) / side, face: Math.PI / 2})
     for (let i = 0; i < n - back - side; i++) slots.push({u: u0 + room.w - m, v: v + 1.2 + ((room.d - 2.2) * (i + 0.5)) / Math.max(1, n - back - side), face: -Math.PI / 2})
     room.props.forEach((p, i) => {
@@ -137,6 +149,8 @@ export function venueSites(crossings: readonly number[], sideW: number, walk: nu
   const want: [VenueId, number, -1 | 1][] = [
     ['park', c1, 1], ['adult_home', c1, 1], ['business', c1, -1], ['workshop', c2, -1], ['media', c2, -1], ['station', c2, -1],
     ['cafe', c3, 1], ['ticket', c3, -1], ['office', c3, 1], ['training', c2, 1],
+    // the flats: the room by the ground on the match corridor, the flat by the square on the first street, the one across town far out
+    ['flat_cheap', c3, -1], ['flat_average', c1, -1], ['flat_luxury', c2, 1],
   ]
   const out: Partial<Record<VenueId, Site>> = {}, used: Rect[] = [...taken]
   const hit = (a: Rect, b: Rect) => a.x0 < b.x1 - 0.05 && a.x1 > b.x0 + 0.05 && a.z0 < b.z1 - 0.05 && a.z1 > b.z0 + 0.05

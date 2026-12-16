@@ -10,7 +10,7 @@
  * It never reads a club: the club arrives later, as a cast, a skin and (through `night.ts`) an archive night.
  */
 import {isMonday, nightEffects} from './heist'
-import {MOVE_OUT, mustMove, weekRent} from './grownup'
+import {MOVE_OUT, mustMove, weekLedger} from './grownup'
 import {LIFE_MISSIONS, LIFE_SPINE, routeOf, standingFor} from './stages'
 import {CORE, expired, heldBy, isCore, isLocal} from './order'
 import {MATCHDAY, STAGES, type Approach, type Cond, type Effect, type Mission, type Offer, type StageId, type StoryEvent, type StoryState} from './types'
@@ -162,8 +162,8 @@ const tomorrow = (s: StoryState, events: StoryEvent[]): StoryState => {
     return {...s, day: s.day + 1}
   }
   events.push({k: 'week', week: s.week + 1})
-  // the rent of his own flat leaves his money with the week (grownup.ts)
-  return weekRent({...s, day: 0, week: s.week + 1})
+  // the week's money (grownup.ts): the wage from nineteen in, the rent of his own flat and his own car out
+  return weekLedger({...s, day: 0, week: s.week + 1})
 }
 
 /** the day ends with no job done (the front door): the week still walks to matchday */

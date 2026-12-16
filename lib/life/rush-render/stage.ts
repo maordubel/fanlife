@@ -109,6 +109,8 @@ export type Stage = {
   setGone(ids: readonly string[]): void
   /** the hood's clock, in minutes of the day: the light, the lamps and the windows follow it (look/daylight.ts) */
   setClock(minutes: number): void
+  /** the family car (hood only, rule life-grown-up): where it stands or drives, its paint, and whether he is at the wheel (then he is not drawn walking) */
+  setFamilyCar?(c: {x: number; z: number; heading: number; colour: string} | null, driving: boolean): void
   /** the city place the story points at now: its silhouette on the horizon is lit (look/horizon.ts) */
   cityFocus?(id: string | null): void
   /** QA: the city's horizon (what stands at which bearing) */
@@ -644,7 +646,9 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
   const carCols = allowed(['#ece8de', '#2c3a55', '#7a7f89', '#1d1f24', '#9a3a2c', '#3f5f4c'], skin)
   const policeA = bannedColour('#ff2b2b', skin) ? '#f4f4f4' : '#ff2b2b', policeB = bannedColour('#2b6bff', skin) ? '#f4f4f4' : '#2b6bff'
   const heroCar = level.place === 'road'
-  const nCars = level.cars.length + (heroCar ? 1 : 0)
+  // (the hood keeps one more: the family car, parked by the door or driven by him: setFamilyCar)
+  const famIx = level.cars.length + (heroCar ? 1 : 0), nCars = famIx + (level.hood ? 1 : 0)
+  let famCar: {x: number; z: number; heading: number; colour: string} | null = null, famDriving = false, famPaint = ''
   if (nCars) {
     const bodyG = keep(new THREE.CapsuleGeometry(0.55, 3.3, 4, 12).rotateZ(Math.PI / 2)), cabG = keep(new THREE.CapsuleGeometry(0.45, 1.5, 4, 12).rotateZ(Math.PI / 2)), wheelG = keep(new THREE.CylinderGeometry(0.34, 0.34, 0.22, 14).rotateX(Math.PI / 2))
     cars = {
@@ -1356,6 +1360,11 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
     if (cars) {
       level.cars.forEach((c, i) => { const p = carAt(c, sim.t); placeCar(i, p.x, p.z, c.axis === 'x' ? (c.dir === 1 ? 0 : Math.PI) : Math.PI / 2, c.police, t) })
       if (heroCar) placeCar(level.cars.length, sim.x, sim.z, Math.PI / 2 + (sim.heading - Math.PI) * -1, false, t)
+      if (level.hood) {
+        // a car with no place yet is parked far beyond the town (one car's triangles are nothing)
+        if (famCar) { placeCar(famIx, famCar.x, famCar.z, Math.PI / 2 + (famCar.heading - Math.PI) * -1, false, t); if (famPaint !== famCar.colour) { famPaint = famCar.colour; cars.body.setColorAt(famIx, C(famCar.colour)) } }
+        else placeCar(famIx, 0, 1e5, 0, false, t)
+      }
       for (const m of Object.values(cars)) { m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true }
     }
 
@@ -1744,7 +1753,8 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
       homeRoom = hmIn || schIn || shopIn || venIn ? 'in' : null; homeCorner = -1
       // through a door the lens comes in close behind him (a zoom-in over 0.8 s) and goes back out the same way
       inK += ((homeRoom ? 1 : 0) - inK) * Math.min(1, dt * 3.2); if (Math.abs(inK - (homeRoom ? 1 : 0)) < 0.002) inK = homeRoom ? 1 : 0
-      const rig = mixRig(chaseRig(true, child, sp), roomRig(child, sp), inK * inK * (3 - 2 * inK)), back = rig.back, high = rig.high
+      // (at the wheel of the family car the same rig stands further back and higher: the car and the road ahead are the picture)
+      const rig0 = mixRig(chaseRig(true, child, sp), roomRig(child, sp), inK * inK * (3 - 2 * inK)), rig = famDriving ? {...rig0, back: rig0.back * 2.3, high: rig0.high * 1.7} : rig0, back = rig.back, high = rig.high
       // (over the shoulder by as much as the screen is wide: on an upright phone the offset is narrower, so he is never at its edge)
       const side = rig.side * Math.min(1, cam.aspect)
       // the flat keeps its walls and its ceiling: he is IN a room (the lens is close enough to stay inside it, a short
@@ -2004,6 +2014,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
     if (shot && level.hood?.hall && placesDress) hallCamera(cam, level.hood.hall, shot)
     else cam.updateProjectionMatrix()
     troupe?.update(cam.position, talkDir ? talkFace?.fig ?? null : null, portraitQA ? undefined : {reach: lensReach(cam.near), minRank: view.film ? 2 : 1})
+    if (famDriving) { hero.visible = false; hands.visible = false }
     speedFx += (((sim.sprinting || (heroCar && sim.speed > 20)) ? 1 : sp > 4 ? 0.35 : 0) * (reduced ? 0 : 1) - speedFx) * Math.min(dt * 4, 1)
     heart += ((tired && !view.ending ? 1 : 0) - heart) * Math.min(dt * 3, 1)
     flash = Math.max(0, flash - dt * 2.4)
@@ -2221,7 +2232,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
   }
   const programs = () => ((renderer.info as THREE.WebGLInfo & {programs?: {name: string; cacheKey: string}[] | null}).programs ?? []).map(p => `${p.name}|${p.cacheKey.length}`)
   const textures = () => { const out = new Set<string>(); scene.traverse(o => { const mat = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined; if (mat) for (const m of Array.isArray(mat) ? mat : [mat]) { const t: THREE.Texture[] = []; texOf(m, t); for (const x of t) { const im = x.image as {width?: number; height?: number; src?: string} | null; out.add(`${x.uuid.slice(0, 6)} ${o.name || (o.parent?.name ?? '')} ${m.type} ${im?.src ? im.src.split('/').slice(-2).join('/') : `${im?.width ?? 0}x${im?.height ?? 0}`}`) } } }); return [...out] }
-  return {pick: pickAt, photo: () => { try { composer.render(); return o.canvas.toDataURL('image/jpeg', 0.86) } catch { return null } }, setShopHeld: (shop, url) => { for (const k of ['club', 'fanlife'] as const) shopDress[k]?.held(k === shop ? url : null) }, setShops: o => { for (const k of ['club', 'fanlife'] as const) { const u = o[k]; if (u) shopDress[k]?.setShirts(u) } }, warm: warmUp, programs, textures, render, resize, viewYaw, project, captionAt, setAge, setRoom: d => roomDressing?.set(d), setGone, setClock, cityFocus: id => { horizonFocus = id; horizon?.focus(id) }, cityHorizon: () => horizon?.probe() ?? null, setBoards: (urls, crest) => bills?.show(urls, crest), setStickers: (list, wing) => { faces = list; faceWing = wing ?? null; faceT = 1 }, shirt: () => shirtDrawn, stickerFaces: () => stickerIx.map(i => (pickups[i]!.item.userData.face as string | null | undefined) ?? null), bills: () => bills?.probe() ?? null, street: () => hoodDress ? {shutter: hoodDress.shut, bodies: lifeDress?.bodies() ?? {}} : null, stats, profile, portrait: p => { portraitQA = p; const f = p ? portraitFig(p.who) : null, h = humanOf(f); f?.updateWorldMatrix(true, true); if (!h) return null
+  return {pick: pickAt, photo: () => { try { composer.render(); return o.canvas.toDataURL('image/jpeg', 0.86) } catch { return null } }, setShopHeld: (shop, url) => { for (const k of ['club', 'fanlife'] as const) shopDress[k]?.held(k === shop ? url : null) }, setShops: o => { for (const k of ['club', 'fanlife'] as const) { const u = o[k]; if (u) shopDress[k]?.setShirts(u) } }, warm: warmUp, programs, textures, render, resize, viewYaw, project, captionAt, setAge, setRoom: d => roomDressing?.set(d), setGone, setClock, setFamilyCar: (c, driving) => { famCar = c; famDriving = !!c && driving }, cityFocus: id => { horizonFocus = id; horizon?.focus(id) }, cityHorizon: () => horizon?.probe() ?? null, setBoards: (urls, crest) => bills?.show(urls, crest), setStickers: (list, wing) => { faces = list; faceWing = wing ?? null; faceT = 1 }, shirt: () => shirtDrawn, stickerFaces: () => stickerIx.map(i => (pickups[i]!.item.userData.face as string | null | undefined) ?? null), bills: () => bills?.probe() ?? null, street: () => hoodDress ? {shutter: hoodDress.shut, bodies: lifeDress?.bodies() ?? {}} : null, stats, profile, portrait: p => { portraitQA = p; const f = p ? portraitFig(p.who) : null, h = humanOf(f); f?.updateWorldMatrix(true, true); if (!h) return null
     // the face in numbers, from the posed, skinned geometry in the world (metres): skull top (Head mesh), eye line and one
     // eyeball (Eyes mesh), hair top, feet; head height = 2 × (skull top − eye line) (the eyes sit half way down a head)
     const wbox = (name: string) => { const o = h.model?.getObjectByName(name); if (!o) return null; const bx = new THREE.Box3(); o.updateWorldMatrix(true, true); o.traverse(n => { const sm = n as THREE.SkinnedMesh; if (!sm.isMesh) return; if (sm.isSkinnedMesh) { sm.computeBoundingBox(); bx.union(sm.boundingBox!.clone().applyMatrix4(sm.matrixWorld)) } else { sm.geometry.computeBoundingBox(); bx.union(sm.geometry.boundingBox!.clone().applyMatrix4(sm.matrixWorld)) } }); return bx.isEmpty() ? null : bx }

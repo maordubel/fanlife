@@ -5,7 +5,7 @@
  */
 import {describe, expect, it} from 'vitest'
 import {hoodLevel} from '@/lib/life/hood/level'
-import {ROOMS, VENUES, inVenue, shapeOf, venueUse} from '@/lib/life/hood/places/venue'
+import {ALL_ROOMS, ROOMS, VENUES, inVenue, shapeOf, venueUse} from '@/lib/life/hood/places/venue'
 import {SHOP_PROP_IDS} from '@/lib/life/hood/places/shop'
 import {VENUE_WORDS} from '@/lib/life/hood/venue-words'
 import {hoodWord} from '@/lib/life/hood/words'
@@ -39,7 +39,7 @@ describe('the open world', () => {
     for (const p of Object.values(h.venues!)) {
       const inDoor = {x: p!.door.x, z: p!.frontZ + p!.dir * 1.2}
       expect(inVenue(p!, inDoor.x, inDoor.z), p!.id).toBe(true)
-      const ids = ROOMS.filter(r => r.place === p!.id).flatMap(r => r.props.map(x => x.id))
+      const ids = ALL_ROOMS.filter(r => r.place === p!.id).flatMap(r => r.props.map(x => x.id))
       expect(p!.spots.map(s => s.id).sort(), p!.id).toEqual(ids.sort())
       for (const s of p!.spots) if (s.shape !== 'door') expect(venueUse(p!, s.x, s.z)?.id, s.id).toBe(s.id)
       for (const s of p!.spots) expect(p!.floor.some(f => s.x >= f.x0 && s.x <= f.x1 && s.z >= f.z0 && s.z <= f.z1), `${s.id} on the floor`).toBe(true)
