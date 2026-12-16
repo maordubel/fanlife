@@ -31,12 +31,16 @@ export const stageAtAge = (age: number): StageId => STAGES[stageIx(age)]!.id
 export function isElective(m: Pick<Mission, 'id' | 'kind' | 'prep' | 'needs'>): boolean {
   if (m.kind !== 'side' || isCore(m.id) || m.prep) return false
   if ((m.needs?.has ?? []).some(f => f.startsWith('track:'))) return false
-  return !/^(found-|famend|last-)/.test(m.id)
+  // (growing up is never closed by a stage: the licence and the move out wait for him: grownup.ts)
+  return !/^(found-|famend|last-|drive-|move-)/.test(m.id)
 }
 
 /** rule 2: an elective whose stage is behind him */
 export const expired = (state: Pick<StoryState, 'age'>, m: Pick<Mission, 'id' | 'kind' | 'prep' | 'needs' | 'age'>): boolean =>
-  isElective(m) && stageIx(state.age) > stageIx(m.age)
+  isElective(m) && stageIx(state.age) > stageIx(m.age) + grace(m.id)
+/** a biography's beat stays open one stage longer: the lean that opens it can land on the very chapter that ends its
+ *  stage (F10 and F11 lean to the away life at 18 and 19), and a lean with no way left to follow it is a hole (audit, 16.12.2026) */
+const grace = (id: string): number => (id.startsWith('bio-') ? 1 : 0)
 
 /**
  * Rule 1: the shared chapter the next main chapter waits for, or null. `available` says whether a mission could be

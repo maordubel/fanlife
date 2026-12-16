@@ -3,7 +3,7 @@ import type {Track} from './types'
 import {get, go} from './types'
 import {both, t} from './kit'
 
-export const OLYMPIACOS: Track = {club: 'olympiacos', key: 'oly', born: 1978, stations: [
+export const OLYMPIACOS: Track = {club: 'olympiacos', key: 'oly', born: 1977, stations: [
   {n: 'fold', year: 1983, giver: ['kobi', 'dad'], place: 'ground', where: 'stand', day: 'matchday', verbs: ['programme-hunt', 'ticket-desk'], keep: 'folded-ticket', fail: 'none',
     ways: [{id: 'with-dad', steps: [t('dad'), go('ground')]}, {id: 'kiosk', steps: [get('kiosk', 'ticket'), go('ground')]}], choices: ['book', 'coat', 'give']},
   {n: 'dont-throw', year: 2024, giver: ['ofir', 'mate'], place: 'ground', where: 'stand', day: 'matchday', verbs: ['lost-scarf', 'who-was-there'], keep: 'cracked-ticket', fail: 'none',
