@@ -76,6 +76,7 @@ import {ask as askStreet, glance, newBrain, shutterHalf, type Body as StreetBody
 import {inLens, lensHidden, lensHide, lensReach} from './lens'
 import {noMirrorList} from './look/detail'
 import {stickerFace} from './look/stickerFace'
+import {createLightKeeper} from './lightKeeper'
 import {disposeFigure, HAIR, kitTexture, makeFigure, lookAt, makeHand, PANTS, pose, seedFigure, turnTo, SKIN_TONES, TOPS, type Cloth, type FigureData, type Gesture, type Mood} from './figure'
 
 export type Quality = 'high' | 'lite'
@@ -193,6 +194,9 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
   const dprMax = Math.min(window.devicePixelRatio || 1, lite ? 1.25 : 1.75)
   renderer.setPixelRatio(dprMax)
   renderer.info.autoReset = false
+  // a shader's log is read only when something is wrong in development: in play, reading it waits for the compile to finish
+  // (getProgramInfoLog was a quarter of the walk's CPU, 16.12.2026)
+  renderer.debug.checkShaderErrors = process.env.NODE_ENV !== 'production'
   renderer.toneMapping = THREE.ACESFilmicToneMapping
   // a home mission keeps its own hour (a grounded boy goes out at night whatever the day's clock says)
   // the hood at dusk: lit like night (lamps, windows) under a graded sky and haze (look/dusk.ts)
@@ -234,6 +238,8 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
   }))
 
   const scene = new THREE.Scene()
+  // the number of lights never changes while he walks (lightKeeper.ts): a hidden lamp is a dark lamp, never a recompile
+  const lightKeeper = createLightKeeper(scene)
   const cam = new THREE.PerspectiveCamera(56, 1, 0.05, 1600)
   scene.add(cam)
 
@@ -2148,6 +2154,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
   /** content that arrived since the last look (a look, a Flow face, a board): uploaded and compiled while hidden, then shown */
   const warmNew = () => {
     if (warmBusy || !warmOn) return
+    lightKeeper.adopt()
     const fresh: THREE.Object3D[] = [], texs: THREE.Texture[] = []
     scene.traverse(o => {
       const mat = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined
@@ -2187,6 +2194,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
   const warmUp = async (onProgress?: (k: number) => void): Promise<WarmReport> => {
     const t0 = performance.now(), texs: THREE.Texture[] = []
     warmOn = true
+    lightKeeper.adopt()
     scene.updateMatrixWorld(true)
     scene.traverse(o => { const mat = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined; if (mat) for (const m of Array.isArray(mat) ? mat : [mat]) { warmed.add(m); texOf(m, texs) } })
     const uniq = [...new Set(texs)]
