@@ -1,16 +1,18 @@
 import type {CastId, LookRow} from './kit'
 
-type Part = [body:CastId, top:string, trim:string, wear:string[]]
+// hair: the colour the child had (owner: the grown-up must visibly be the boy; Ofir, Efi, Amit and Keren keep their dark hair)
+type Part = [body:CastId, top:string, trim:string, wear:string[], hair?:string]
 // Reuse animation rigs, never the source character's appearance or asset cache entry.
 export const parts:Record<string,Part> = {
-  'ofir-teen':['teen','#a2232d','#ebe4dc',[]],
-  'ofir-adult':['father','#343e4c','#687587',[]],
-  'amit-teen':['teen','#273650','#9b3336',[]],
-  'amit-adult':['father','#667e95','#d4d7d0',['Acc_glasses_square','Hair2']],
-  'efi-teen':['teen','#86212c','#392a2e',[]],
-  'efi-adult':['father_heavy','#6e3238','#383638',['Hair2']],
-  'keren-teen':['mother','#733d43','#ede7da',['Hair2']],
-  'keren-adult':['mother','#434e56','#c3c5be',['Hair2']],
+  'ofir-teen':['teen','#a2232d','#ebe4dc',[],'#2b1f18'],
+  'ofir-adult':['father','#343e4c','#687587',[],'#2b1f18'],
+  'amit-teen':['teen','#273650','#9b3336',[],'#3a2a20'],
+  'amit-adult':['father','#667e95','#d4d7d0',['Acc_glasses_square','Hair2'],'#3a2a20'],
+  'efi-teen':['teen','#86212c','#392a2e',[],'#1f1814'],
+  // the heavy body's skin was another man's: Efi grows into the father's body, made broad by fitCast
+  'efi-adult':['father','#6e3238','#383638',['Hair2'],'#1f1814'],
+  'keren-teen':['mother','#733d43','#ede7da',['Hair2'],'#3b2a22'],
+  'keren-adult':['mother','#434e56','#c3c5be',['Hair2'],'#3b2a22'],
   barry:['grandfather','#92413d','#e4ded2',[]],
   ilan:['grandfather','#615d56','#b2a99d',['Acc_glasses_round','Hair2']],
   yonatan:['teen','#485258','#b9ac92',[]]

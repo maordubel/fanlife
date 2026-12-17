@@ -264,6 +264,8 @@ export function createTroupe(x: {streetLight?: boolean; max: number; lite: boole
           const base = m.material as THREE.MeshStandardMaterial
           m.material = mat('portrait|' + a.id + '|' + era + '|' + base.uuid, base, c => {
             c.vertexColors = true
+            // a grown-up of the story keeps the hair colour he had as a child (storyLook.ts parts[4])
+            if (a.look && finish === 'hair') tailor(a.id, c, x.year?.())
             if(mature && finish==='hair' && !nm.endsWith('_brows') && !nm.endsWith('_lashes')){
               c.color.lerp(new THREE.Color('#a3998f'),a.id==='look-hta-kobi'?.52:.22)
             }

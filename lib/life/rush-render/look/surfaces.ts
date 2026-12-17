@@ -41,18 +41,18 @@ function paint(kind: SurfaceKind): Field {
     const i = y * N + x
     switch (kind) {
       case 'wood': case 'veneer': { // long grain along x, rings bending with a slow warp; veneer is finer and flatter
-        const warp = n1(L(x, 4), L(y, 8)) * (kind === 'wood' ? 5 : 2.5)
-        const ring = Math.sin((L(y, kind === 'wood' ? 22 : 36) + warp) * Math.PI * 2) * 0.5 + 0.5
-        const fibre = n2(L(x, 64), L(y, 128)) * 0.35
-        const t = Math.pow(ring, 2.2) * 0.65 + fibre
-        set(i, 200 - t * 70, 160 - t * 66, 118 - t * 58, 0.5 + (ring - 0.5) * 0.35 - fibre * 0.4, 0.42 + t * 0.3); break }
+        const warp = n1(L(x, 2), L(y, 8)) * (kind === 'wood' ? 1.6 : 0.9)
+        const ring = Math.sin((L(y, kind === 'wood' ? 34 : 52) + warp) * Math.PI * 2) * 0.5 + 0.5
+        const fibre = n2(L(x, 96), L(y, 160)) * 0.4
+        const t = Math.pow(ring, 3) * (kind === 'wood' ? 0.38 : 0.26) + fibre * 0.6 + n1(L(x, 3), L(y, 2)) * 0.12
+        set(i, 255 - t * 110, 252 - t * 112, 248 - t * 116, 0.5 + (ring - 0.5) * 0.35 - fibre * 0.4, 0.42 + t * 0.3); break }
       case 'parquet': { // herringbone-ish blocks: strips 32 px across, each with its own grain and tone
         const bx = Math.floor(x / 64), by = Math.floor(y / 16), alt = (bx + by) % 2
         const u = alt ? y : x, v = alt ? x : y, tone = n1(bx * 3.1, by * 1.7) * 0.25
         const ring = Math.sin((L(v, 40) + n1(L(u, 6), L(v, 12)) * 3) * Math.PI * 2) * 0.5 + 0.5
         const seam = (x % 64 === 0 || y % 16 === 0) ? 1 : 0
         const t = ring * 0.4 + tone
-        set(i, 196 - t * 70 - seam * 60, 150 - t * 62 - seam * 52, 104 - t * 50 - seam * 40, seam ? 0.1 : 0.55 + ring * 0.1, seam ? 0.9 : 0.36 + t * 0.2); break }
+        set(i, 250 - t * 100 - seam * 110, 246 - t * 100 - seam * 110, 240 - t * 100 - seam * 110, seam ? 0.1 : 0.55 + ring * 0.1, seam ? 0.9 : 0.36 + t * 0.2); break }
       case 'formica': { // the laminate of the kitchen worktop: a fine fleck over a flat ground, near-satin
         const f = n2(L(x, 96), L(y, 96)), sp = f > 0.82 ? 1 : f < 0.12 ? -1 : 0
         set(i, 228 + sp * 20, 224 + sp * 20, 214 + sp * 22, 0.5, 0.34 + Math.abs(sp) * 0.1); break }
@@ -63,7 +63,7 @@ function paint(kind: SurfaceKind): Field {
         set(i, 196 + t * 60, 196 + t * 60, 196 + t * 60, 0.5 + t * 0.6, kind === 'velour' ? 0.98 : 0.95); break }
       case 'denim': { // a right-hand twill: the diagonal of the warp, white weft showing through
         const d = Math.sin(L(x + y, 96) * Math.PI * 2) * 0.5 + 0.5, slub = n2(L(x, 8), L(y, 64)) * 0.25
-        set(i, 150 + d * 40 + slub * 40, 160 + d * 40 + slub * 40, 190 + d * 40 + slub * 30, 0.5 + d * 0.3, 0.9); break }
+        set(i, 190 + d * 50 + slub * 15, 190 + d * 50 + slub * 15, 190 + d * 50 + slub * 15, 0.5 + d * 0.3, 0.9); break }
       case 'tile-square': case 'tile-brick': { // the kitchen's 15 cm white square, or the brick-laid tile of the 2000s
         const cw = kind === 'tile-square' ? 64 : 128, ch = 64, row = Math.floor(y / ch), ox = kind === 'tile-brick' && row % 2 ? cw / 2 : 0
         const gx = (x + ox) % cw, gy = y % ch, grout = gx < 3 || gy < 3
@@ -97,6 +97,23 @@ function canvasOf(data: Uint8ClampedArray): HTMLCanvasElement {
 function texOf(data: Uint8ClampedArray, srgb: boolean): THREE.CanvasTexture {
   const t = new THREE.CanvasTexture(canvasOf(data)); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4
   t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; return t
+}
+
+/**
+ * The room's reflections (addendum §6: environment maps by default, no planar mirror): a small painted panorama of a lit
+ * room — a warm lamp overhead, a window's band of daylight, the darker floor — that three turns into its pre-filtered
+ * map once (an equirectangular `envMap` on a standard material is PMREM-filtered by the renderer). Varnish, tile, enamel
+ * and chrome then catch a highlight that belongs to a room, not to the street's sky. Shared by every interior surface.
+ */
+let ENV: THREE.Texture | null = null
+export function roomEnv(): THREE.Texture | null {
+  if (ENV || typeof document === 'undefined') return ENV
+  try { const cv = document.createElement('canvas'); cv.width = 256; cv.height = 128; const g = cv.getContext('2d')!
+    const v = g.createLinearGradient(0, 0, 0, 128); v.addColorStop(0, '#f4ead8'); v.addColorStop(0.45, '#b8ae9e'); v.addColorStop(0.55, '#7c7266'); v.addColorStop(1, '#3e3832'); g.fillStyle = v; g.fillRect(0, 0, 256, 128)
+    const lamp = g.createRadialGradient(128, 8, 2, 128, 8, 40); lamp.addColorStop(0, '#fff6e2'); lamp.addColorStop(1, 'rgba(255,240,215,0)'); g.fillStyle = lamp; g.fillRect(60, 0, 136, 50)
+    g.fillStyle = '#e8f0f6'; g.fillRect(20, 44, 46, 26); g.fillStyle = '#dfe8ee'; g.fillRect(150, 46, 30, 22)
+    const t = new THREE.CanvasTexture(cv); t.mapping = THREE.EquirectangularReflectionMapping; t.colorSpace = THREE.SRGBColorSpace; ENV = t } catch { ENV = null }
+  return ENV
 }
 
 /** the maps of a surface (made once, shared). `lite`: the colour map alone (the phone's path skips the normal pass). */
@@ -135,6 +152,7 @@ export function surfaceMaterial(std: (c: THREE.ColorRepresentation, o?: THREE.Me
   const own = (t: THREE.Texture | undefined) => { if (!t) return null; const c = t.clone(); c.repeat.set(rep[0], rep[1]); c.needsUpdate = true; return c }
   m.map = own(maps.map); m.roughnessMap = own(maps.roughnessMap)
   m.addEventListener('dispose', () => { m.map?.dispose(); m.roughnessMap?.dispose(); m.normalMap?.dispose() })
+  const env = roomEnv(); if (env) { m.envMap = env; m.envMapIntensity = kind === 'formica' || kind.startsWith('tile') || kind === 'zellige' || kind === 'oil-paint' ? 0.55 : 0.35 }
   if (maps.normalMap) { m.normalMap = own(maps.normalMap); m.normalScale.set(o.scale ?? 0.6, o.scale ?? 0.6) }
   // the maps carry the roughness; without them (lite) the material keeps a sensible flat value
   if (!maps.roughnessMap && o.roughness === undefined) m.roughness = kind === 'formica' || kind.startsWith('tile') || kind === 'zellige' ? 0.3 : kind === 'oil-paint' ? 0.4 : 0.75

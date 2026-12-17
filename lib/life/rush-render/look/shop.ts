@@ -10,6 +10,7 @@
  * the shirts are planes that take the real kit drawings when the host hands them over (`setShirts`).
  */
 import * as THREE from 'three'
+import {surfaceMaterial} from './surfaces'
 import {CUT_WALL} from './home'
 import type {VoxelSkin} from '@/lib/life/universal/skin'
 import type {Rect} from '@/lib/life/hood/places/lens'
@@ -62,7 +63,7 @@ export function dressShop(c: ShopCtx): ShopDress {
   const slab = (mat: THREE.Material, r: Rect, y0: number, y1: number) => { const m = new THREE.Mesh(box, mat); m.scale.set(r.x1 - r.x0, y1 - y0, r.z1 - r.z0); m.position.set((r.x0 + r.x1) / 2, (y0 + y1) / 2, (r.z0 + r.z1) / 2); m.receiveShadow = true; scene.add(m); return m }
 
   /* the floor: polished stone in the club shop, a dark concrete with the white lines of a pitch in FAN LIFE's (GOLD_REF_05) */
-  const floorM = keep(c.floor(fan ? 'concrete' : 'tiles', std(fan ? '#6f6c68' : '#d8d4cc', {roughness: fan ? 0.7 : 0.35})))
+  const floorM = keep(c.floor(fan ? 'concrete' : 'tiles', fan ? std('#6f6c68', {roughness: 0.7}) : surfaceMaterial(std, 'tile-square', '#e2ded6', {lite: c.lite, repeat: [10, 10], scale: 0.5})))
   slab(floorM, {x0: L.x0, x1: L.x1, ...zr(fz, inward(fz, 15))}, 0, y)
   if (fan) { const cx = (L.x0 + L.x1) / 2, mid = inward(fz, 7.5); const ring = new THREE.Mesh(keep(new THREE.RingGeometry(2.4, 2.5, 40).rotateX(-Math.PI / 2)), keep(new THREE.MeshBasicMaterial({color: '#e8e4da'}))); ring.position.set(cx, y + 0.004, mid); scene.add(ring); at('#e8e4da', cx, mid, L.x1 - L.x0 - 0.6, 0.08, y + 0.002, y + 0.006) }
 

@@ -55,7 +55,7 @@ export function dressHome(c: HomeCtx): {lights: THREE.PointLight[]; /** the scar
     if (kind === 'terrazzo') { g.fillStyle = '#9d978c'; g.fillRect(0, 0, 256, 256); for (let i = 0; i < 3200; i++) { const v = 80 + Math.floor(r() * 95); g.fillStyle = `rgb(${v},${v - 5},${v - 12})`; g.fillRect(r() * 256, r() * 256, 1 + r() * 2.5, 1 + r() * 2.5) } }
     else { g.fillStyle = '#c9c5b8'; g.fillRect(0, 0, 256, 256); g.fillStyle = '#9a978e'; for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++) { const cx = i * 64 + 32, cy = j * 64 + 32; g.beginPath(); g.moveTo(cx, cy - 18); g.lineTo(cx + 18, cy); g.lineTo(cx, cy + 18); g.lineTo(cx - 18, cy); g.fill(); g.fillRect(i * 64, j * 64, 6, 6) } g.strokeStyle = 'rgba(60,58,54,.4)'; for (let k = 0; k <= 4; k++) { g.beginPath(); g.moveTo(k * 64, 0); g.lineTo(k * 64, 256); g.moveTo(0, k * 64); g.lineTo(256, k * 64); g.stroke() } }
     const t = keep(new THREE.CanvasTexture(cv)); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep, rep); t.anisotropy = 4; return t }
-  const boards = keep(c.floor(look.flat.floor === 'boards' ? 'boards' : 'tiles', look.flat.floor === 'boards' ? std('#8a6444', {roughness: 0.62}) : std('#ffffff', {map: floorTex('terrazzo', 4), roughness: 0.28, metalness: 0.05})))
+  const boards = keep(c.floor(look.flat.floor === 'boards' ? 'boards' : 'tiles', look.flat.floor === 'boards' ? surfaceMaterial(std, 'parquet', '#c49a6c', {lite: c.lite, repeat: [5, 5], scale: 0.5}) : std('#ffffff', {map: floorTex('terrazzo', 4), roughness: 0.28, metalness: 0.05})))
   const tiles = keep(c.floor('tiles', look.flat.floor === 'boards' ? std('#c9c5b8', {roughness: 0.4}) : std('#ffffff', {map: floorTex('cement', 3), roughness: 0.45})))
   for (const id of ['hall', 'living', 'room'] as const) put(look.flat.floor === 'tiles' ? tiles : boards, R[id], y - 0.06, y)
   put(tiles, R.kitchen, y - 0.06, y)
@@ -249,9 +249,10 @@ vRoughnessMapUv = hwUv;
 
   /* by decade, after THE WORKER's rooms: the kitchen's oil-painted dado, the shelf of things over his bed and the
      pictures round it (more in the 90s), a standing fan until the 2010s, a computer on his desk from the 2000s */
-  { const dado = keep(std(c.banned('#7f97a6') ? '#8e9a96' : '#7f97a6', {roughness: 0.55}))
-    put(dado, {x0: all.x0, x1: all.x0 + 0.012, z0: K.z0, z1: K.z1}, y, y + 1.3)
-    hang(put(dado, {x0: all.x0, x1: R.living.x1, z0: all.z1 - 0.012, z1: all.z1}, y, y + 1.3))
+  { const dh = kit.walls.dado ? Math.max(0.9, kit.walls.dadoH) : 0
+    if (kit.walls.dado && dh) { const dado = keep(surfaceMaterial(std, 'oil-paint', kit.walls.dado, {lite: c.lite, repeat: [5, 1], scale: 0.3}))
+      cutWall(put(dado, {x0: all.x0, x1: all.x0 + 0.012, z0: K.z0, z1: K.z1}, y, y + dh))
+      hang(put(dado, {x0: all.x0, x1: R.living.x1, z0: all.z1 - 0.012, z1: all.z1}, y, y + dh)) }
     // the shelf over the bed, and the things on it: a trophy, a ball, a box, a radio
     const bd = bd0(); put(wood('#5e3f29'), {x0: bd.x0 + 0.2, x1: bd.x1 - 0.1, z0: B.z0, z1: B.z0 + 0.18}, y + 1.62, y + 1.66)
     for (const [i, hex] of ['#efe8d8', club, '#3b4250', '#6b4a3c', second].entries()) put(keep(std(hex, {roughness: 0.7})), {x0: bd.x0 + 0.3 + i * 0.34, x1: bd.x0 + 0.46 + i * 0.34, z0: B.z0 + 0.03, z1: B.z0 + 0.15}, y + 1.66, y + 1.78 + (i % 2) * 0.08)

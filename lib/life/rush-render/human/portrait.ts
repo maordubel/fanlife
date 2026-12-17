@@ -125,8 +125,9 @@ export function portrait(model: THREE.Object3D, id: string, cache: Map<THREE.Buf
         b = (shade - ageShade - .71 * blush - .16 * lip) * (1 - .57 * stubble)
         if(buzz){
           const line=1.96-.19*ramp(u,1,1.9)-1.48*ramp(u,1.89,2.52)-2.38*ramp(-z,.57,3.8)
-          const hair=ramp(y,line-.06,line+.07)*(.79+.065*Math.sin(91*x+114*y+z*48))
-          r*=1-hair;g*=1-hair*.96;b*=1-hair*.88
+          // the boy's near-black crop (hta-ofir), not a lighter brown: the grown man must read as the boy
+          const hair=ramp(y,line-.06,line+.07)*(.9+.06*Math.sin(91*x+114*y+z*48))
+          r*=1-hair;g*=1-hair*.97;b*=1-hair*.95
         }
       } else if(m.name==='Acc_cap_flat'){
         dy=rafi?.42*ramp(y,.45,2.1):0
@@ -200,10 +201,12 @@ const wardrobe: Record<string, Record<string,string>> = {
   'look-hta-amit': {tint_top:'#253851',tint_inner:'#a6232a'},
   'look-hta-efi': {tint_top:'#902631'}
 }
-const track: Record<string,string>={tint_top:'#192e50',tint_trim:'#ae2733',tint_inner:'#efece0'}
+// Kobi's 1990s tracksuit (owner): the jacket blue with its red bands, and the jeans gone too: the bottoms in the same blue
+const track: Record<string,string>={tint_top:'#192e50',tint_trim:'#ae2733',tint_inner:'#efece0','look-hta-kobi_clothes_0':'#2a3c66'}
 export function tailor(id:string,m:THREE.MeshStandardMaterial,year?:number|null){
   const role=parts[id.replace(/^look-hta-/,'')]
   if(role && (m.name==='tint_top'||m.name==='tint_trim'))m.color.set(role[m.name==='tint_top'?1:2])
+  if(role?.[4] && /^(hair|.*_(hair2?|brows))$/.test(m.name))m.color.set(role[4])
   const clothes=id==='look-hta-kobi' && year!=null && year>=1990 ? track : wardrobe[id]
   const colour=clothes?.[m.name]
   if(colour)m.color.set(colour)

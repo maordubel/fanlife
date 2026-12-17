@@ -6,6 +6,7 @@
  * a gap for a gate, grass or stone underfoot, the pitch its white lines. Plain boxes are ONE instanced mesh.
  */
 import * as THREE from 'three'
+import {surfaceMaterial} from './surfaces'
 import {CUT_WALL} from './home'
 import type {VoxelSkin} from '@/lib/life/universal/skin'
 import type {Rect} from '@/lib/life/hood/places/lens'
@@ -63,7 +64,7 @@ export function dressVenue(c: VenueCtx): VenueDress {
   const box = keep(new THREE.BoxGeometry(1, 1, 1))
 
   /* the floors, room by room: grass with lines on the pitch, stone in the square, the place's own floor indoors */
-  const grass = keep(c.floor('concrete', std('#4f7a3c', {roughness: 0.95}))), stone = keep(c.floor('concrete', std('#a49e92', {roughness: 0.9}))), inner = keep(c.floor(lk.kind, std(lk.floor, {roughness: lk.kind === 'boards' ? 0.6 : 0.5})))
+  const grass = keep(c.floor('concrete', std('#4f7a3c', {roughness: 0.95}))), stone = keep(c.floor('concrete', std('#a49e92', {roughness: 0.9}))), inner = keep(c.floor(lk.kind, surfaceMaterial(std, lk.kind === 'boards' ? 'parquet' : 'tile-square', lk.floor, {lite: c.lite, repeat: [6, 6], scale: 0.5})))
   for (const r of p.rooms) { const m = new THREE.Mesh(box, r.open ? (p.id === 'park' ? stone : grass) : inner); m.scale.set(r.x1 - r.x0, y, r.z1 - r.z0); m.position.set((r.x0 + r.x1) / 2, y / 2, (r.z0 + r.z1) / 2); m.receiveShadow = true; scene.add(m) }
   const doorstep = new THREE.Mesh(box, stone); doorstep.scale.set(p.door.w + 0.6, y, 1.2); doorstep.position.set(p.door.x, y / 2, fz - d * 0.4); scene.add(doorstep)
 

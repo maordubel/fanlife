@@ -12,6 +12,9 @@ export function surface(name: string): Finish | null {
   return null
 }
 
+/** the trousers of a look (`<look>_clothes_0`, `<look>_clothes`): the bottom half MakeHuman dressed, worn as denim */
+export const denim = (name: string) => /_clothes(_0)?$/.test(name)
+
 const finished = new WeakSet<THREE.Material>()
 // A troupe owns these clones. Reuse the same program for every face, haircut and outfit of a given kind.
 export function detail(m: THREE.MeshStandardMaterial, lite = false, finish = surface(m.name)) {
@@ -67,13 +70,19 @@ export function detail(m: THREE.MeshStandardMaterial, lite = false, finish = sur
     // Anchor the threads to the original UVs so the pattern follows animation.
     // Filter away the weave before a thread projects to less than two pixels.
     if (finish === 'cloth' && !lite) {
+      // the denim of the trousers (the indigo texels of the atlas alone) takes a right-hand twill, the warp diagonal;
+      // tops keep the plain weave
+      const twill = denim(m.name)
       shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
         #ifdef USE_MAP
           vec2 loom = vMapUv * vec2(256.0, 328.0);
           vec2 stepSize = fwidth(loom);
           float detailFade = 1.0 - smoothstep(.18, .49, max(stepSize.x, stepSize.y));
-          float yarn = sin(6.28318 * loom.x) * cos(6.28318 * loom.y);
-          diffuseColor.rgb *= 1.0 + .095 * yarn * detailFade;
+          ${twill ? `float yarn = sin(6.28318 * (loom.x + loom.y) * 1.4);
+          float slub = fract(sin(floor(loom.y * .5) * 12.9898) * 43758.5453);
+          float indigo = smoothstep(.03, .14, diffuseColor.b - diffuseColor.r);
+          diffuseColor.rgb *= 1.0 + (.11 * yarn + .05 * (slub - .5)) * detailFade * indigo;` : `float yarn = sin(6.28318 * loom.x) * cos(6.28318 * loom.y);
+          diffuseColor.rgb *= 1.0 + .095 * yarn * detailFade;`}
         #endif`)
     }
     if (finish === 'leather') {
@@ -85,14 +94,20 @@ export function detail(m: THREE.MeshStandardMaterial, lite = false, finish = sur
     if (finish === 'hair') {
       if (groom) shader.fragmentShader = shader.fragmentShader.replace('#include <normal_fragment_begin>',
         THREE.ShaderChunk.normal_fragment_begin.replace('normal *= faceDirection;', ''))
+      // strands: every card carries lighter and darker hairs across its width, so a head is not one flat colour (a phone
+      // keeps the flat colour: no extra texture read, just a hash)
       shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
-        diffuseColor.rgb += vec3(.017,.011,.008) * (1.0 - smoothstep(.0,.11,diffuseColor.g));`)
+        diffuseColor.rgb += vec3(.017,.011,.008) * (1.0 - smoothstep(.0,.11,diffuseColor.g));
+        ${groom && !lite ? `#ifdef USE_MAP
+          float lock = fract(sin(floor(vMapUv.x * 380.0) * 12.9898 + floor(vMapUv.y * 6.0) * 4.1414) * 43758.5453);
+          diffuseColor.rgb *= .86 + .28 * lock;
+        #endif` : ''}`)
       shader.fragmentShader = shader.fragmentShader.replace('#include <opaque_fragment>', `
         float sheenBand = pow(max(0.0, 1.0 - abs(lifeUp - .52)), 5.0);
         outgoingLight += sheenBand * (outgoingLight * .17 + vec3(.044, .036, .029) * lifeLight);
         #include <opaque_fragment>`)
     }
   }
-  m.customProgramCacheKey = () => 'life-detail-' + finish + (groom ? '-groom' : '') + (lite ? '-lite' : '')
+  m.customProgramCacheKey = () => 'life-detail-' + finish + (groom ? '-groom' : '') + (finish === 'cloth' && denim(m.name) ? '-denim' : '') + (lite ? '-lite' : '')
   m.needsUpdate = true
 }

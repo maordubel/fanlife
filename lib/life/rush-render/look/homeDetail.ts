@@ -12,7 +12,7 @@
 import * as THREE from 'three'
 import type {HomePlan, Rect} from '@/lib/life/hood/places/home'
 import type {InteriorKit} from '@/lib/life/hood/places/interior'
-import {surfaceMaterial} from './surfaces'
+import {roomEnv, surfaceMaterial} from './surfaces'
 
 export type InteriorCtx = {
   scene: THREE.Group; plan: HomePlan; kit: InteriorKit; lite: boolean
@@ -31,7 +31,8 @@ export function dressInterior(c: InteriorCtx): InteriorBuilt {
   const {plan: p, kit, std, keep, put, hang, cutWall, all, lite} = c
   const pieces: string[] = []
   const y = p.y, R = p.rooms, L = R.living, K = R.kitchen, H = R.hall, B = R.room
-  const mat = (hex: string, o: THREE.MeshStandardMaterialParameters = {}) => keep(std(hex, {roughness: 0.6, ...o}))
+  const env = roomEnv()
+  const mat = (hex: string, o: THREE.MeshStandardMaterialParameters = {}) => keep(std(hex, {roughness: 0.6, ...(env ? {envMap: env, envMapIntensity: 0.4} : {}), ...o}))
   const dark = mat('#26221f', {roughness: 0.55}), black = mat('#151517', {roughness: 0.35}), chrome = mat('#c9ccd0', {roughness: 0.25, metalness: 0.8})
   const cream = mat('#e9e2d2', {roughness: 0.7}), beige = mat('#d8cdb6', {roughness: 0.45}), white = mat('#eeefec', {roughness: 0.35})
   const turned = (g: THREE.BufferGeometry, m: THREE.Material, x: number, yy: number, z: number, rx = 0, rz = 0) => { const o = new THREE.Mesh(keep(g), m); o.position.set(x, yy, z); o.rotation.set(rx, 0, rz); c.scene.add(o); return o }
@@ -83,7 +84,16 @@ export function dressInterior(c: InteriorCtx): InteriorBuilt {
     const tm = keep(surfaceMaterial(std, kind, tint, {lite, repeat: [8, 2], scale: 0.7}))
     hang(put(tm, {x0: all.x0 + 0.001, x1: all.x0 + 0.014, z0: K.z0 + 0.2, z1: K.z1 - 0.2}, y + 0.9, y + 1.5))
     if (tile === 'band') hang(put(mat('#355a74', {roughness: 0.2}), {x0: all.x0 + 0.014, x1: all.x0 + 0.018, z0: K.z0 + 0.2, z1: K.z1 - 0.2}, y + 1.3, y + 1.36))
-    pieces.push(`tiles-${tile}`) }
+    pieces.push(`tiles-${tile}`)
+    // the sink in the worktop by the stove: a steel basin, a swan-neck tap, the drying rack beside it
+    const st = p.things.find(b => b.id === 'stove')
+    if (st) { const sz = st.z1 - 0.75, top = y + st.h
+      put(mat('#a9aeb3', {roughness: 0.2, metalness: 0.85}), {x0: st.x0 + 0.1, x1: st.x1 - 0.1, z0: sz, z1: sz + 0.48}, top - 0.005, top + 0.004)
+      put(mat('#5c6166', {roughness: 0.3, metalness: 0.7}), {x0: st.x0 + 0.16, x1: st.x1 - 0.16, z0: sz + 0.05, z1: sz + 0.43}, top + 0.004, top + 0.006)
+      put(chrome, {x0: st.x0 + 0.04, x1: st.x0 + 0.07, z0: sz + 0.22, z1: sz + 0.26}, top, top + 0.3)
+      put(chrome, {x0: st.x0 + 0.04, x1: st.x0 + 0.24, z0: sz + 0.22, z1: sz + 0.26}, top + 0.27, top + 0.3)
+      if (!lite) for (let k = 0; k < 4; k++) put(cream, {x0: st.x0 + 0.2 + k * 0.05, x1: st.x0 + 0.21 + k * 0.05, z0: sz - 0.32, z1: sz - 0.08}, top, top + 0.2)
+      pieces.push('sink') } }
 
   /* the radio of the decade on the sideboard, beside the family's albums */
   if (sb) {
