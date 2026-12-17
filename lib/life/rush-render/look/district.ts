@@ -14,6 +14,8 @@ export type DistrictCtx = {
   keep: <T extends {dispose(): void}>(x: T) => T
   roadMat: THREE.MeshStandardMaterial; paveMat: THREE.MeshStandardMaterial; facadeTex: THREE.Texture
   plaster: readonly string[]; rnd: () => number; banned: (hex: string) => boolean
+  /** the street's year (the ground's look by era, the tram) and its town (which trees line the kerb) */
+  year: number | null; town: 'tlv' | 'ath' | 'other'
 }
 
 /** a ribbon along a polyline, `w` wide, laid flat at height `y`; uv in metres of world (so overlapping ribbons agree) */
@@ -170,5 +172,153 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
     poles.count = heads.count = lamps.length; poles.frustumCulled = heads.frustumCulled = false; G.add(poles, heads)
   }
 
+  dressCharacter(x, G, d)
   return {group: G, lamps, dispose() { x.scene.remove(G) }}
+}
+
+
+/* ───────────── the city's own character (the owner's references from THE WORKER: the promenade, Jerusalem Boulevard,
+   Jaffa's clock, Bloomfield's undercroft and its new face) ───────────── */
+
+const M4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), E3 = new THREE.Euler(), P3 = new THREE.Vector3(), S3 = new THREE.Vector3()
+type Put = {x: number; y: number; z: number; ry?: number; rx?: number; rz?: number; sx?: number; sy?: number; sz?: number}
+function batch(G: THREE.Group, keep: DistrictCtx['keep'], g: THREE.BufferGeometry, m: THREE.Material, list: Put[], shadow = false, name = '') {
+  if (!list.length) return
+  const im = new THREE.InstancedMesh(keep(g), m, list.length)
+  list.forEach((p, i) => { Q.setFromEuler(E3.set(p.rx ?? 0, p.ry ?? 0, p.rz ?? 0, 'YXZ')); im.setMatrixAt(i, M4.compose(P3.set(p.x, p.y, p.z), Q, S3.set(p.sx ?? 1, p.sy ?? 1, p.sz ?? 1))) })
+  im.castShadow = shadow; im.receiveShadow = true; im.frustumCulled = false; im.name = name; G.add(im)
+}
+/** points every `step` metres along a polyline, `off` to the left of travel, with the way it heads */
+function every(p: V[], step: number, off: number, start = step / 2): {x: number; z: number; ry: number; nx: number; nz: number}[] {
+  const out: {x: number; z: number; ry: number; nx: number; nz: number}[] = []; let carry = start
+  for (let i = 0; i + 1 < p.length; i++) {
+    const a = p[i]!, b = p[i + 1]!, L = Math.hypot(b.x - a.x, b.z - a.z); if (L < 0.01) continue
+    const dx = (b.x - a.x) / L, dz = (b.z - a.z) / L, nx = dz, nz = -dx
+    for (let t = carry; t < L; t += step) out.push({x: a.x + dx * t + nx * off, z: a.z + dz * t + nz * off, ry: Math.atan2(dx, dz), nx, nz})
+    carry = ((carry - L) % step + step) % step
+  }
+  return out
+}
+
+function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District) {
+  const {keep, rnd, lite} = x
+  const std = (c: string, o: THREE.MeshStandardMaterialParameters = {}) => keep(new THREE.MeshStandardMaterial({color: x.banned(c) ? '#8a8f99' : c, roughness: 0.8, ...o}))
+  const glow = (c: string, k: number) => keep(new THREE.MeshBasicMaterial({color: new THREE.Color(c).multiplyScalar(k), toneMapped: false}))
+  const coast = (d.coast ?? []).flat()
+  const seaward = (q: V, n: {nx: number; nz: number}) => { if (!coast.length) return 1; const a = {x: q.x + n.nx * 6, z: q.z + n.nz * 6}, b = {x: q.x - n.nx * 6, z: q.z - n.nz * 6}; const da = Math.min(...coast.map(c => Math.hypot(c.x - a.x, c.z - a.z))), db = Math.min(...coast.map(c => Math.hypot(c.x - b.x, c.z - b.z))); return da < db ? 1 : -1 }
+  const palms: Put[] = [], fronds: Put[] = [], globes: Put[] = [], gPoles: Put[] = [], gBars: Put[] = [], ledges: Put[] = [], benches: Put[] = [], steps: Put[] = []
+  const trunks: Put[] = [], crowns: Put[] = [], white: Put[] = [], orange: Put[] = [], rails: Put[] = [], greenPoles: Put[] = []
+  const palm = (px: number, pz: number, h = 7.5) => { const lean = (rnd() - 0.5) * 0.12; palms.push({x: px, y: h / 2, z: pz, rz: lean, sy: h / 7.5}); for (let k = 0; k < 8; k++) fronds.push({x: px - lean * h, y: h, z: pz, rx: -0.5 + (k % 2) * 0.25, ry: k * Math.PI / 4 + rnd() * 0.3, sy: 0.25}) }
+  const proms = d.streets.filter(s => s.kind === 'promenade')
+  // the promenade's warm stone, over the city's grey slabs
+  {
+    const pos: number[] = [], uv: number[] = [], idx: number[] = []
+    for (const s of proms) ribbon(s.p, s.road + s.walk * 2, 0.028, pos, uv, idx)
+    if (pos.length) { const m = new THREE.Mesh(keep(geo(pos, uv, idx)), keep(new THREE.MeshStandardMaterial({color: '#cdb796', map: x.paveMat.map ?? null, roughness: 0.85, polygonOffset: true, polygonOffsetFactor: -1}))); m.receiveShadow = true; m.name = 'district-promenade'; G.add(m) }
+  }
+  for (const s of proms) {
+    const half = s.road / 2 + s.walk - 0.7
+    for (const sd of [1, -1]) for (const q of every(s.p, 11, sd * half)) {
+      const sea = seaward(q, q) === sd
+      if (sea) {
+        // the sea side: the low wall to sit on, a gap with steps down to the sand every so often, the double-globe lamps
+        if (rnd() < 0.82) ledges.push({x: q.x + q.nx * sd * 0.5, y: 0.3, z: q.z + q.nz * sd * 0.5, ry: q.ry, sx: 0.7, sy: 0.6, sz: 11.2})
+        else for (let k = 0; k < 3; k++) steps.push({x: q.x + q.nx * sd * (0.9 + k * 0.6), y: 0.12 - k * 0.12, z: q.z + q.nz * sd * (0.9 + k * 0.6), ry: q.ry, sx: 0.6, sy: 0.24, sz: 6})
+        if (Math.round(q.x * 7 + q.z * 3) % 2 === 0) { gPoles.push({x: q.x, y: 2.4, z: q.z}); gBars.push({x: q.x, y: 4.5, z: q.z, ry: q.ry + Math.PI / 2}); for (const o of [-0.55, 0.55]) globes.push({x: q.x + Math.sin(q.ry + Math.PI / 2) * o, y: 4.75, z: q.z + Math.cos(q.ry + Math.PI / 2) * o}) }
+        else benches.push({x: q.x - q.nx * sd * 0.9, y: 0.45, z: q.z - q.nz * sd * 0.9, ry: q.ry})
+      } else palm(q.x, q.z, 7 + rnd() * 2.5)
+    }
+  }
+  // the lifeguard huts on the sand
+  const huts: Put[] = [], legs: Put[] = []
+  for (const g of d.green) if (g.kind === 'beach' && g.p.length > 3) {
+    const xs = g.p.map(q => q.x), zs = g.p.map(q => q.z), cx = (Math.min(...xs) + Math.max(...xs)) / 2, cz = (Math.min(...zs) + Math.max(...zs)) / 2
+    huts.push({x: cx, y: 3.6, z: cz, sx: 3, sy: 2.4, sz: 3}); for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) legs.push({x: cx + a! * 1.3, y: 1.2, z: cz + b! * 1.3, sx: 0.14, sy: 2.4, sz: 0.14})
+  }
+  // trees by the kerb: a boulevard's double row and its median, the town's own tree on every other street
+  for (const s of d.streets) {
+    if (s.kind === 'promenade' || s.road <= 0) continue
+    const boul = s.kind === 'boulevard', step = boul ? 9 : 15, off = s.road / 2 + 0.9
+    for (const sd of [1, -1]) for (const q of every(s.p, step, sd * off, sd > 0 ? step / 2 : step)) {
+      if (!boul && rnd() < 0.35) continue
+      if (x.town === 'ath') { white.push({x: q.x, y: 0.5, z: q.z, sx: 1, sy: 1, sz: 1}); orange.push({x: q.x, y: 3, z: q.z, sx: 1.1, sy: 1, sz: 1.1}) }
+      else if (x.town === 'tlv' && !boul && rnd() < 0.2) palm(q.x, q.z, 8 + rnd() * 3)
+      else { const k = boul ? 1.25 : 0.9 + rnd() * 0.4; trunks.push({x: q.x, y: 1.6 * k, z: q.z, sy: k}); crowns.push({x: q.x, y: 4.2 * k, z: q.z, sx: 2.6 * k, sy: 1.8 * k, sz: 2.6 * k}) }
+      if (boul && x.town === 'tlv') greenPoles.push({x: q.x - q.nx * sd * 0.6, y: 3.2, z: q.z - q.nz * sd * 0.6})
+    }
+    // Jaffa's Jerusalem Boulevard: the tram's rails down the middle of each roadway (the Red Line runs there from 2023)
+    if (boul && /jerusalem|ירושלים/i.test(s.name ?? '') && (x.year ?? 0) >= 2023) for (const o of [-0.72, 0.72]) for (const q of every(s.p, 4, o, 2)) rails.push({x: q.x, y: 0.045, z: q.z, ry: q.ry, sx: 0.08, sy: 0.02, sz: 4.05})
+  }
+  const box = new THREE.BoxGeometry(1, 1, 1)
+  batch(G, keep, new THREE.CylinderGeometry(0.16, 0.26, 7.5, 7), std('#6e5a44'), palms, !lite, 'district-palm')
+  batch(G, keep, new THREE.ConeGeometry(0.45, 3.4, 4).rotateX(Math.PI / 2).translate(0, 0, 1.7), std('#2f5a35', {flatShading: true}), fronds, !lite)
+  batch(G, keep, new THREE.CylinderGeometry(0.07, 0.11, 4.8, 8), std('#2b2e33', {metalness: 0.4, roughness: 0.5}), gPoles, false, 'district-globe-lamp')
+  batch(G, keep, box.clone().scale(1.25, 0.06, 0.06), std('#2b2e33', {metalness: 0.4, roughness: 0.5}), gBars)
+  batch(G, keep, new THREE.SphereGeometry(0.26, 12, 10), glow('#fff1dc', x.night ? 2.6 : 1.05), globes)
+  batch(G, keep, box.clone(), std('#d9cbb3', {roughness: 0.9}), ledges, false, 'district-sea-wall')
+  batch(G, keep, box.clone(), std('#cbb99c', {roughness: 0.9}), steps)
+  batch(G, keep, box.clone().scale(0.55, 0.12, 1.9), std('#7a5a3e'), benches, false, 'district-bench')
+  batch(G, keep, box.clone(), std('#e9e4d8'), huts, !lite, 'district-lifeguard')
+  batch(G, keep, box.clone(), std('#8a6a4a'), legs)
+  batch(G, keep, new THREE.CylinderGeometry(0.18, 0.28, 3.2, 7), std('#5e4a3a'), trunks, !lite, 'district-tree')
+  batch(G, keep, new THREE.IcosahedronGeometry(1, 1), std('#3f5a36', {flatShading: true}), crowns, !lite)
+  batch(G, keep, new THREE.CylinderGeometry(0.12, 0.16, 1, 7), std('#eeeae2'), white)
+  batch(G, keep, new THREE.CylinderGeometry(0.1, 0.13, 6, 7).translate(0, 0, 0), std('#5b4a3c'), orange.map(o => ({...o, y: 1.5, sx: 1, sy: 0.5, sz: 1})))
+  batch(G, keep, new THREE.IcosahedronGeometry(1.5, 1), std('#41603a', {flatShading: true}), orange, !lite, 'district-orange')
+  batch(G, keep, box.clone(), std('#4b4d52', {metalness: 0.7, roughness: 0.35}), rails, false, 'district-tram')
+  batch(G, keep, new THREE.CylinderGeometry(0.06, 0.09, 6.4, 8), std('#2f5a3c'), greenPoles)
+
+  /* the landmarks standing in the walk: Jaffa's clock tower */
+  for (const m of d.marks ?? []) if (m.glyph === 'clock') {
+    const stone = std('#d8c6a2', {roughness: 0.9}), T = new THREE.Group(); T.position.set(m.at.x, 0, m.at.z); T.name = 'district-' + m.id
+    const add = (g: THREE.BufferGeometry, mat: THREE.Material, y: number, s = 1) => { const o = new THREE.Mesh(keep(g), mat); o.position.y = y; o.scale.setScalar(s); o.castShadow = !lite; o.receiveShadow = true; T.add(o); return o }
+    add(new THREE.BoxGeometry(5.2, 6, 5.2), stone, 3); add(new THREE.BoxGeometry(4.2, 10, 4.2), stone, 11); add(new THREE.BoxGeometry(3.6, 5, 3.6), stone, 18.5)
+    add(new THREE.BoxGeometry(4.6, 0.5, 4.6), stone, 16); add(new THREE.ConeGeometry(2.4, 3.2, 4).rotateY(Math.PI / 4), std('#b9a888'), 22.6)
+    for (let k = 0; k < 4; k++) { const f = add(new THREE.CircleGeometry(1.1, 24), glow('#f6f0e2', x.night ? 1.6 : 0.9), 18.8); f.rotation.y = k * Math.PI / 2; f.position.x = Math.sin(k * Math.PI / 2) * 1.81; f.position.z = Math.cos(k * Math.PI / 2) * 1.81 }
+    G.add(T)
+  }
+
+  /* the ground from outside, by its era (Bloomfield: the old undercroft and red barriers; the white face from 2019) */
+  const gs = d.groundShape
+  if (gs && gs.length > 3) {
+    const ring = gs[0]!.x === gs[gs.length - 1]!.x && gs[0]!.z === gs[gs.length - 1]!.z ? gs.slice(0, -1) : gs
+    const ccw = areaOf(ring) > 0, closed = [...ring, ring[0]!]
+    const out = (_q: {nx: number; nz: number}) => (ccw ? -1 : 1)
+    const newFace = d.club === 'hapoel-tel-aviv' && (x.year ?? 0) >= 2019
+    if (newFace) {
+      // the white skin pierced with light, on its pillars, the truss over the roof
+      const pos: number[] = [], uv: number[] = [], idx: number[] = []
+      let run = 0
+      for (let i = 0; i + 1 < closed.length; i++) { const a = closed[i]!, b = closed[i + 1]!, L = Math.hypot(b.x - a.x, b.z - a.z), k = pos.length / 3; pos.push(a.x, 4, a.z, b.x, 4, b.z, b.x, 19, b.z, a.x, 19, a.z); uv.push(run / 6, 0, (run + L) / 6, 0, (run + L) / 6, 2.5, run / 6, 2.5); idx.push(k, k + 2, k + 1, k, k + 3, k + 2); run += L }
+      const skin = new THREE.Mesh(keep(geo(pos, uv, idx)), keep(new THREE.MeshStandardMaterial({color: '#f1efea', roughness: 0.6, side: THREE.DoubleSide, emissive: new THREE.Color('#fff4e0'), emissiveIntensity: x.night ? 0.35 : 0})))
+      skin.name = 'district-ground-skin'; skin.castShadow = !lite; G.add(skin)
+      const cols: Put[] = []; for (const q of every(closed, 7, 0)) cols.push({x: q.x, y: 2, z: q.z, sx: 0.5, sy: 4, sz: 0.5}); batch(G, keep, box.clone(), std('#e9e6df'), cols)
+    } else {
+      // the raking pillars of the stand over the pavement, the underside of the terrace, the red crowd barriers
+      const pil: Put[] = [], bar: Put[] = []
+      for (const q of every(closed, 6.5, 0)) {
+        const o = out(q), lean = 0.32
+        pil.push({x: q.x + q.nx * o * 2.2, y: 5.2, z: q.z + q.nz * o * 2.2, ry: q.ry, rz: lean * o, sx: 0.9, sy: 10.6, sz: 0.9})
+        bar.push({x: q.x + q.nx * o * 5.2, y: 0.55, z: q.z + q.nz * o * 5.2, ry: q.ry, sx: 0.05, sy: 1.05, sz: 6.2})
+      }
+      batch(G, keep, box.clone(), std('#a9a397', {roughness: 0.95}), pil, !lite, 'district-ground-pillars')
+      batch(G, keep, box.clone(), std('#b0302a', {metalness: 0.3, roughness: 0.5}), bar, false, 'district-ground-barriers')
+      // the terrace's underside overhead: one sloping slab a side
+      const pos: number[] = [], uv: number[] = [], idx: number[] = []
+      for (let i = 0; i + 1 < closed.length; i++) {
+        const a = closed[i]!, b = closed[i + 1]!, L = Math.hypot(b.x - a.x, b.z - a.z); if (L < 1) continue
+        const nx = (b.z - a.z) / L * out({nx: 0, nz: 0}), nz = -(b.x - a.x) / L * out({nx: 0, nz: 0}), k = pos.length / 3
+        pos.push(a.x - nx * 6, 16, a.z - nz * 6, b.x - nx * 6, 16, b.z - nz * 6, b.x + nx * 4.5, 9.5, b.z + nz * 4.5, a.x + nx * 4.5, 9.5, a.z + nz * 4.5)
+        uv.push(0, 0, L / 6, 0, L / 6, 2, 0, 2); idx.push(k, k + 1, k + 2, k, k + 2, k + 3)
+      }
+      const slab = new THREE.Mesh(keep(geo(pos, uv, idx)), keep(new THREE.MeshStandardMaterial({color: '#8f897d', roughness: 0.95, side: THREE.DoubleSide})))
+      slab.name = 'district-ground-underside'; slab.castShadow = !lite; slab.receiveShadow = true; G.add(slab)
+    }
+    // the four lattice floodlight masts at the corners
+    const xs = ring.map(q => q.x), zs = ring.map(q => q.z), x0 = Math.min(...xs), x1 = Math.max(...xs), z0 = Math.min(...zs), z1 = Math.max(...zs)
+    const masts: Put[] = [], heads: Put[] = []
+    for (const [mx, mz] of [[x0 - 8, z0 - 8], [x1 + 8, z0 - 8], [x0 - 8, z1 + 8], [x1 + 8, z1 + 8]] as const) { masts.push({x: mx, y: 22, z: mz, sx: 0.9, sy: 44, sz: 0.9}); heads.push({x: mx, y: 44.5, z: mz, ry: Math.atan2((x0 + x1) / 2 - mx, (z0 + z1) / 2 - mz), sx: 4.2, sy: 2.6, sz: 0.5}) }
+    batch(G, keep, new THREE.CylinderGeometry(0.35, 0.7, 1, 6), std('#c9c6bf', {metalness: 0.5, roughness: 0.5}), masts, !lite, 'district-ground-masts')
+    batch(G, keep, box.clone(), glow('#f4f6ff', x.night ? 2.4 : 0.9), heads)
+  }
 }

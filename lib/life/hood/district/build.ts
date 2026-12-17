@@ -22,7 +22,9 @@ export type OsmExtract = {club: string; name: string; origin: [number, number]; 
 
 type V = {x: number; z: number}
 export type StreetClass = 'primary' | 'secondary' | 'tertiary' | 'residential' | 'living' | 'pedestrian'
-export type DStreet = {id: number; name: string | null; cls: StreetClass; /** carriageway width, metres */ road: number; /** pavement each side */ walk: number; oneway: boolean; p: V[]}
+/** the street's character, from its real name: the seafront promenade, a planted boulevard, or an ordinary street */
+export type StreetKind = 'promenade' | 'boulevard' | 'street'
+export type DStreet = {id: number; name: string | null; cls: StreetClass; kind: StreetKind; /** carriageway width, metres */ road: number; /** pavement each side */ walk: number; oneway: boolean; p: V[]}
 export type DBuilding = {id: number; p: V[]; h: number; levels: number; kind: 'flat' | 'shop' | 'civic' | 'industrial'}
 export type DGreen = {id: number; kind: 'park' | 'pitch' | 'playground' | 'trees' | 'beach'; name: string | null; p: V[]}
 export type RoomId = 'home' | 'kiosk' | 'corner' | 'school' | 'pitch' | 'ground' | 'cafe' | 'club-store' | 'fanlife-store' | 'ticket' | 'station' | 'workshop' | 'park' | 'training' | 'office' | 'media' | 'business' | 'bus' | 'adult-home' | 'flat-cheap' | 'flat-average' | 'flat-luxury'
@@ -43,6 +45,10 @@ export type District = {
   route: V[]
   /** the mapped coastlines (the sea lies to the right of each) */
   coast?: V[][]
+  /** the profile's landmarks standing inside the district */
+  marks?: {id: string; glyph: string; height: number; at: V}[]
+  /** the ground's real outline (its stadium), for its outside walls */
+  groundShape?: V[] | null
 }
 
 const CLASS: Record<string, StreetClass> = {primary: 'primary', primary_link: 'primary', trunk: 'primary', secondary: 'secondary', secondary_link: 'secondary', tertiary: 'tertiary', tertiary_link: 'tertiary', residential: 'residential', unclassified: 'residential', living_street: 'living', pedestrian: 'pedestrian'}
@@ -61,6 +67,7 @@ export function inPoly(p: V[], q: V): boolean {
   for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const a = p[i]!, b = p[j]!; if ((a.z > q.z) !== (b.z > q.z) && q.x < (b.x - a.x) * (q.z - a.z) / (b.z - a.z) + a.x) o = !o }
   return o
 }
+const areaOf = (p: V[]) => { let a = 0; for (let i = 0, j = p.length - 1; i < p.length; j = i++) a += (p[j]!.x + p[i]!.x) * (p[j]!.z - p[i]!.z); return a / 2 }
 const dist = (a: V, b: V) => Math.hypot(a.x - b.x, a.z - b.z)
 const centroid = (p: V[]): V => { let x = 0, z = 0; for (const q of p) { x += q.x; z += q.z } return {x: x / p.length, z: z / p.length} }
 
@@ -119,7 +126,7 @@ const kindOf = (t: OsmTags): DBuilding['kind'] => {
 }
 
 /** `route`: the way the walk really goes (owner's choice), home first and the ground last; the district is the land either side of it. Absent, the straight line. */
-export type DistrictInput = {osm: OsmExtract; home: V; ground: V; route?: V[]}
+export type DistrictInput = {osm: OsmExtract; home: V; ground: V; route?: V[]; /** the city profile's landmarks (OSM metres) that may stand inside the district */ marks?: {id: string; glyph: string; height: number; at: V}[]}
 
 /** home and ground in the OSM extract's metres (x east, z south) from their latitude and longitude */
 export function toLocal(osm: OsmExtract, lat: number, lon: number): V {
@@ -127,7 +134,7 @@ export function toLocal(osm: OsmExtract, lat: number, lon: number): V {
   return {x: (lon - lon0) * kx, z: (lat0 - lat) * kz}
 }
 
-export function buildDistrict({osm, home, ground, route: way}: DistrictInput): District {
+export function buildDistrict({osm, home, ground, route: way, marks: marksIn}: DistrictInput): District {
   // turn so home→ground runs toward −z, home at the origin
   const ang = Math.atan2(ground.x - home.x, -(ground.z - home.z)) // bearing of the walk in the OSM frame (0 = −z)
   const c = Math.cos(ang), s = Math.sin(ang)
@@ -148,7 +155,9 @@ export function buildDistrict({osm, home, ground, route: way}: DistrictInput): D
     const cls = prom ? 'pedestrian' : CLASS[w.t.highway ?? '']; if (!cls) continue
     if (w.t.area === 'yes') continue
     const p = w.p.map(T)
-    for (const run of clipLine(p, q => inB(q))) streets.push({id: w.id, name: w.t['name:en'] ?? w.t.name ?? null, cls, road: Number(w.t.width) > 3 && cls !== 'pedestrian' ? Math.min(28, Number(w.t.width)) : ROAD[cls], walk: WALK[cls], oneway: w.t.oneway === 'yes', p: simplify(run, 0.6)})
+    const nm = `${w.t.name ?? ''} ${w.t['name:en'] ?? ''}`
+    const kind: StreetKind = prom || /promenade|esplanade|טיילת|herbert samuel|הרברט סמואל/i.test(nm) ? 'promenade' : /^(sderot|שדרות)|boulevard|blvd|λεωφόρος/i.test(nm.trim()) || /sderot|שדרות/i.test(nm) ? 'boulevard' : 'street'
+    for (const run of clipLine(p, q => inB(q))) streets.push({id: w.id, name: w.t['name:en'] ?? w.t.name ?? null, cls, kind, road: Number(w.t.width) > 3 && cls !== 'pedestrian' ? Math.min(28, Number(w.t.width)) : ROAD[cls], walk: WALK[cls], oneway: w.t.oneway === 'yes', p: simplify(run, 0.6)})
   }
 
   const buildings: DBuilding[] = []
@@ -246,6 +255,13 @@ export function buildDistrict({osm, home, ground, route: way}: DistrictInput): D
   rooms.push({id: 'home', basis: 'profile', osm: null, name: null, at: H, ...doorOf(H, st => st.cls === 'residential' || st.cls === 'living' || st.cls === 'tertiary'), dist: 0})
   const gq = pick(isGround, G, 220); put('ground', gq, G)
   const gAt = rooms[rooms.length - 1]!.at
+  // the ground's own outline (its mapped stadium or pitch), and its gate on the side that faces home: the terrace and
+  // the pitch of the stand's plan lie behind the gate, toward −z, inside the real ground
+  const gPoly = osm.ways.filter(w => (w.t.leisure === 'stadium' || w.t.leisure === 'pitch' || /stadium/.test(w.t.building ?? '')) && w.p.length > 4).map(w => w.p.map(T)).filter(p => inPoly(p, gAt)).sort((a, b) => Math.abs(areaOf(b)) - Math.abs(areaOf(a)))[0] ?? null
+  if (gPoly) {
+    const near = gPoly.reduce((b, q) => q.z > b.z ? q : b, gPoly[0]!), front = {x: gAt.x, z: near.z + 2}
+    Object.assign(rooms[rooms.length - 1]!, {...doorOf(front), face: {x: 0, z: -1}})
+  }
   put('kiosk', pick(t => t.shop === 'kiosk' || t.shop === 'convenience' || t.shop === 'newsagent', H, 450), along(0.12, 12))
   put('cafe', pick(t => t.amenity === 'cafe', along(0.35), 400), along(0.35, -14))
   put('school', pick(t => t.amenity === 'school' && !/λύκειο|high/i.test(t.name ?? ''), H, 900) ?? pick(t => t.amenity === 'school', H, 900), along(0.25, 60))
@@ -276,5 +292,7 @@ export function buildDistrict({osm, home, ground, route: way}: DistrictInput): D
   const sig = signals.reduce<V | null>((b, q) => !b || dist(q, along(0.3)) < dist(b, along(0.3)) ? q : b, null)
   if (sig && dist(sig, along(0.3)) < 220) Object.assign(corner, {at: sig, ...doorOf(sig), basis: 'osm' as const, dist: Math.round(dist(sig, H))})
 
-  return {coast, route: routeT, club: osm.club, name: osm.name, licence: osm.licence, fetched: osm.fetched, turn: Math.round(ang * 180 / Math.PI * 10) / 10, origin: {x: home.x, z: home.z}, bounds, streets, buildings, green, signals, rooms}
+  // the landmarks that stand in the walk itself (Jaffa's clock tower on the way to the ground): built where they stand
+  const marks = (marksIn ?? []).map(m => ({id: m.id, glyph: m.glyph, height: m.height, at: T([m.at.x, m.at.z])})).filter(m => inB(m.at, 60))
+  return {groundShape: gPoly ? simplify(gPoly, 0.8) : null, marks, coast, route: routeT, club: osm.club, name: osm.name, licence: osm.licence, fetched: osm.fetched, turn: Math.round(ang * 180 / Math.PI * 10) / 10, origin: {x: home.x, z: home.z}, bounds, streets, buildings, green, signals, rooms}
 }

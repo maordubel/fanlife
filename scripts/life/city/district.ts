@@ -16,10 +16,10 @@ for (const club of ['hapoel-tel-aviv', 'panathinaikos']) {
   const city = cityOf(club)!
   const g = city.grounds[city.grounds.length - 1]!
   const route = ROUTES[club]?.map(([la, lo]) => toLocal(osm, la, lo))
-  const d = buildDistrict({osm, home: toLocal(osm, city.home.at[0], city.home.at[1]), ground: toLocal(osm, g.at[0], g.at[1]), route})
+  const d = buildDistrict({osm, home: toLocal(osm, city.home.at[0], city.home.at[1]), ground: toLocal(osm, g.at[0], g.at[1]), route, marks: city.landmarks.map(m => ({id: m.id, glyph: m.glyph, height: m.height, at: toLocal(osm, m.at[0], m.at[1])}))})
   mkdirSync('public/life/city', {recursive: true})
   const json = JSON.stringify(d)
   writeFileSync(`public/life/city/${club}.json`, json)
-  console.log(club, 'streets', d.streets.length, 'buildings', d.buildings.length, 'green', d.green.length, 'kb', Math.round(json.length / 1024))
+  console.log(club, 'marks', d.marks?.map(m => m.id), 'kinds', d.streets.reduce((a, s) => ({...a, [s.kind]: (a[s.kind as keyof typeof a] ?? 0) + 1}), {} as Record<string, number>), 'streets', d.streets.length, 'buildings', d.buildings.length, 'green', d.green.length, 'kb', Math.round(json.length / 1024))
   for (const r of d.rooms) console.log('  ', r.id.padEnd(14), r.basis.padEnd(7), String(r.dist).padStart(5) + 'm', (r.name ?? '').slice(0, 40).padEnd(40), r.street ?? '')
 }
