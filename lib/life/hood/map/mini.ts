@@ -42,6 +42,23 @@ export function drawAtlasMini(ctx: CanvasRenderingContext2D, size: number, level
   const R = MINI_SPAN * 0.75, vis = (x0: number, x1: number, z0: number, z1: number) => x1 > at.x - R && x0 < at.x + R && z1 > at.z - R * 1.4 && z0 < at.z + R * 1.4
   const quad = (pts: (readonly [number, number])[], fill: string, line = 0.8) => { ctx.beginPath(); pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.closePath(); ctx.fillStyle = fill; ctx.fill(); if (line) { ctx.lineWidth = line; ctx.strokeStyle = P.ink; ctx.stroke() } }
   const rect = (q: {x0: number; x1: number; z0: number; z1: number}, fill: string, line = 0.8, h = 0) => quad([X(q.x0, q.z0, h), X(q.x1, q.z0, h), X(q.x1, q.z1, h), X(q.x0, q.z1, h)], fill, line)
+  const district = level.hood?.city?.district
+  if (district) {
+    // Reuse the same centre lines and pavement widths as the 3D street.
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round'
+    for (const pavement of [true, false]) for (const s of district.streets) {
+      if (!pavement && !s.road) continue
+      let open = false
+      for (let i = 1; i < s.p.length; i++) {
+        const a = s.p[i - 1]!, b = s.p[i]!
+        if (!vis(Math.min(a.x, b.x), Math.max(a.x, b.x), Math.min(a.z, b.z), Math.max(a.z, b.z))) continue
+        if (!open) { ctx.beginPath(); open = true }
+        ctx.moveTo(...X(a.x, a.z)); ctx.lineTo(...X(b.x, b.z))
+      }
+      if (open) { ctx.strokeStyle = pavement ? P.pave : P.road; ctx.lineWidth = Math.max(1, (s.road + (pavement ? 2 * s.walk : 0)) * k); ctx.stroke() }
+    }
+    for (const q of level.hood!.city!.lots) if (vis(q.x0, q.x1, q.z0, q.z1)) rect(q, P.flat)
+  } else {
   for (const g of A.green) if (vis(g.x0, g.x1, g.z0, g.z1)) rect(g, P.meadow, 0)
   for (const q of A.walks) if (vis(q.x0, q.x1, q.z0, q.z1)) rect(q, P.pave, 0)
   for (const q of A.roads) if (vis(q.x0, q.x1, q.z0, q.z1)) rect(q, P.road, 0.9)
@@ -54,10 +71,11 @@ export function drawAtlasMini(ctx: CanvasRenderingContext2D, size: number, level
     rect(b, b.roof === 'tile' ? (b.tone % 2 ? P.tileDark : P.tile) : b.roof === 'flat' ? P.flat : P.slate, 0.7, b.h) }})
   for (const t of A.trees) if (vis(t.x, t.x, t.z, t.z)) items.push({z: t.z, draw: () => { const [x, y] = X(t.x, t.z, 1.1 + t.r * 0.7); ctx.beginPath(); ctx.arc(x, y, t.r * k, 0, Math.PI * 2); ctx.fillStyle = t.v === 1 ? P.treeDark : P.tree; ctx.fill(); ctx.lineWidth = 0.6; ctx.strokeStyle = P.ink; ctx.stroke() }})
   items.sort((p, q) => p.z - q.z); for (const it of items) it.draw()
+  }
   // the way to the next thing
   if (m.route && m.route.length > 1) {
     ctx.beginPath(); m.route.forEach((p, i) => { const [x, y] = X(p.x, p.z); if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y) })
-    ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.lineWidth = 5; ctx.strokeStyle = P.cream; ctx.stroke(); ctx.setLineDash([5, 4]); ctx.lineWidth = 3; ctx.strokeStyle = m.accent; ctx.stroke(); ctx.setLineDash([])
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.lineWidth = 5; ctx.strokeStyle = P.cream; ctx.stroke(); ctx.setLineDash([5, 4]); ctx.lineWidth = 3; ctx.strokeStyle = mark; ctx.stroke(); ctx.setLineDash([])
   }
   // the places, as small signposts
   const rMax = size / 2 - 8
@@ -67,9 +85,15 @@ export function drawAtlasMini(ctx: CanvasRenderingContext2D, size: number, level
   for (const g of m.givers ?? []) { let [x, y] = X(g.x, g.z, 2.2); const dx = x - size / 2, dy = y - size / 2, d = Math.hypot(dx, dy)
     if (d > rMax) { if (!g.main) continue; x = size / 2 + dx / d * rMax; y = size / 2 + dy / d * rMax }
     ctx.beginPath(); ctx.arc(x, y, g.main ? 5 : 3.6, 0, Math.PI * 2); ctx.fillStyle = g.main ? mark : P.paper; ctx.fill(); ctx.lineWidth = 1.4; ctx.strokeStyle = P.ink; ctx.stroke() }
+  if (district && m.route?.length) {
+    const end = m.route[m.route.length - 1]!, [x, y] = X(end.x, end.z)
+    const dx = x - size / 2, dy = y - size / 2, f = Math.min(1, rMax / Math.max(1, Math.hypot(dx, dy)))
+    ctx.save(); ctx.translate(size / 2 + dx * f, size / 2 + dy * f); ctx.rotate(Math.PI / 4)
+    ctx.fillStyle = mark; ctx.fillRect(-5, -5, 10, 10); ctx.strokeStyle = P.cream; ctx.lineWidth = 2; ctx.strokeRect(-5, -5, 10, 10); ctx.restore()
+  }
   // him: a disc and the way he faces
   const [hx, hy] = X(at.x, at.z), a = Math.atan2(Math.sin(m.heading), -Math.cos(m.heading) * 0.82)
-  ctx.save(); ctx.translate(hx, hy); ctx.rotate(a); ctx.beginPath(); ctx.moveTo(0, -11); ctx.lineTo(5.5, -3); ctx.lineTo(-5.5, -3); ctx.closePath(); ctx.fillStyle = mark; ctx.fill(); ctx.lineWidth = 1.2; ctx.strokeStyle = P.ink; ctx.stroke(); ctx.restore()
+  ctx.save(); ctx.translate(hx, hy); ctx.rotate(a); ctx.beginPath(); ctx.moveTo(0, district ? -16 : -11); ctx.lineTo(5.5, -3); ctx.lineTo(-5.5, -3); ctx.closePath(); ctx.fillStyle = mark; ctx.fill(); ctx.lineWidth = 1.2; ctx.strokeStyle = P.ink; ctx.stroke(); ctx.restore()
   ctx.beginPath(); ctx.arc(hx, hy, 5, 0, Math.PI * 2); ctx.fillStyle = P.paper; ctx.fill(); ctx.lineWidth = 2.4; ctx.strokeStyle = mark; ctx.stroke()
   ctx.restore()
   // the rim: an inked ring
