@@ -1,7 +1,7 @@
 /** LIFE · the hood — the things the dramas put in the Box (story/drama), by keep id: words only, no imports beyond the list. */
 import {WORKER_ADULT_KEEPS} from './worker-adult'
 
-const humanise = (id: string) => id.replace(/^w-/, '').replace(/[-_]/g, ' ').replace(/(\d{4})/, ' $1').replace(/\s+/g, ' ').trim().replace(/^./, m => m.toUpperCase())
+const humanise = (id: string) => id.replace(/^w-/, '').replace(/[-_]/g, ' ').replace(/\d{4}/g, '').replace(/bloomfield/i, 'the ground').replace(/ussishkin/i, 'the hall').replace(/\bcl\b/i, 'Champions League').replace(/benfica/i, 'the big European night').replace(/\s+/g, ' ').trim().replace(/^ticket europe$/i, 'Your ticket from a European night').replace(/^./, m => m.toUpperCase())
 export const DRAMA_KEEPS: Readonly<Record<string, string>> = {
   'w-thing': 'Something he gave you to keep',
   'wedding-scarf': 'The scarf you wore at the wedding, both names stitched on the end',

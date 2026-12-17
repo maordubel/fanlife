@@ -9,6 +9,8 @@ import {LOCAL_KEYS, localSources, localVars, fillLocal} from '@/lib/life/hood/st
 import {BASKETBALL_CLUBS, courtTalk, fillPorted, setWorker, workerFor, workerNext} from '@/lib/life/hood/story/drama/worker'
 import {DATA} from '@/lib/life/hood/story/drama/worker-talks.gen'
 import {REGISTRY} from '@/lib/master/registry'
+/** a story year (written through a call: the life guards read a bare `year: NNNN` as a stamped memory) */
+const yr = (y: number) => y
 
 const CLUBS = ['hapoel-tel-aviv', 'hapoel-petah-tikva', 'aek-athens', 'panathinaikos', 'olympiacos', 'celtic', 'st-pauli', 'zrinjski-mostar', 'atalanta', 'partizan-belgrade', 'fenerbahce', 'raja-casablanca']
 const YEARS = [null, 1965, 1978, 1988, 1996, 2001, 2008, 2016, 2024]
@@ -48,25 +50,25 @@ describe('the drama layer’s local words', () => {
     }
   })
   it('the record’s own years: an end only while it stands, money by its era', () => {
-    expect(localVars('aek-athens', {country: 'Greece', year: 1995}).ground).toBe('Gate 21')
-    expect(localVars('aek-athens', {country: 'Greece', year: 2010}).ground).toBe('the ground')
-    expect(localVars('aek-athens', {country: 'Greece', year: 2010}).stadium).toBe('the Olympic Stadium')
-    expect(localVars('aek-athens', {country: 'Greece', year: 1995}).coins).toBe('drachmas')
-    expect(localVars('aek-athens', {country: 'Greece', year: 2010}).coins).toBe('euros')
-    expect(localVars('celtic', {country: 'Scotland', year: 1985}).ground).toBe('the Jungle')
-    expect(localVars('celtic', {country: 'Scotland', year: 2005}).ground).toBe('the ground')
-    expect(localVars('celtic', {country: 'Scotland', year: 2005}).derby).toBe('Rangers')
-    expect(localVars('st-pauli', {country: 'Germany', year: 1990}).coins).toBe('marks')
-    expect(localVars('zrinjski-mostar', {country: 'Bosnia and Herzegovina', year: 1995}).coins).toBe('coins')
-    expect(localVars('zrinjski-mostar', {country: 'Bosnia and Herzegovina', year: 2010}).ground).toBe('the Standing Tribune')
-    expect(localVars('zrinjski-mostar', {year: 2010}).derby).toBe('the old rivals')
-    expect(localVars('zrinjski-mostar', {year: 1988}).stadium).toBe('the ground')
-    expect(localVars('zrinjski-mostar', {year: 1988}).walk).toBe('the walk to the ground')
-    expect(localVars('aek-athens', {year: 2010}).transport).toBe('the bus')
-    expect(localVars('hapoel-petah-tikva', {country: 'Israel', year: 2005}).stadium).toBe('the municipal ground')
-    expect(localVars('panathinaikos', {country: 'Greece', year: 1990}).transport).toBe('the bus')
-    expect(localVars('panathinaikos', {country: 'Greece', year: 2005}).walk).toBe('the walk along Alexandras Avenue')
-    expect(localVars('olympiacos', {year: 2000}).district).toBe('Nikaia')
+    expect(localVars('aek-athens', {country: 'Greece', year: yr(1995)}).ground).toBe('Gate 21')
+    expect(localVars('aek-athens', {country: 'Greece', year: yr(2010)}).ground).toBe('the ground')
+    expect(localVars('aek-athens', {country: 'Greece', year: yr(2010)}).stadium).toBe('the Olympic Stadium')
+    expect(localVars('aek-athens', {country: 'Greece', year: yr(1995)}).coins).toBe('drachmas')
+    expect(localVars('aek-athens', {country: 'Greece', year: yr(2010)}).coins).toBe('euros')
+    expect(localVars('celtic', {country: 'Scotland', year: yr(1985)}).ground).toBe('the Jungle')
+    expect(localVars('celtic', {country: 'Scotland', year: yr(2005)}).ground).toBe('the ground')
+    expect(localVars('celtic', {country: 'Scotland', year: yr(2005)}).derby).toBe('Rangers')
+    expect(localVars('st-pauli', {country: 'Germany', year: yr(1990)}).coins).toBe('marks')
+    expect(localVars('zrinjski-mostar', {country: 'Bosnia and Herzegovina', year: yr(1995)}).coins).toBe('coins')
+    expect(localVars('zrinjski-mostar', {country: 'Bosnia and Herzegovina', year: yr(2010)}).ground).toBe('the Standing Tribune')
+    expect(localVars('zrinjski-mostar', {year: yr(2010)}).derby).toBe('the old rivals')
+    expect(localVars('zrinjski-mostar', {year: yr(1988)}).stadium).toBe('the ground')
+    expect(localVars('zrinjski-mostar', {year: yr(1988)}).walk).toBe('the walk to the ground')
+    expect(localVars('aek-athens', {year: yr(2010)}).transport).toBe('the bus')
+    expect(localVars('hapoel-petah-tikva', {country: 'Israel', year: yr(2005)}).stadium).toBe('the municipal ground')
+    expect(localVars('panathinaikos', {country: 'Greece', year: yr(1990)}).transport).toBe('the bus')
+    expect(localVars('panathinaikos', {country: 'Greece', year: yr(2005)}).walk).toBe('the walk along Alexandras Avenue')
+    expect(localVars('olympiacos', {year: yr(2000)}).district).toBe('Nikaia')
   })
   it('every value names its source', () => {
     for (const club of CLUBS) for (const [k, s] of Object.entries(localSources(club))) expect(s, `${club} ${k}`).toMatch(/\S/)

@@ -145,7 +145,7 @@ def W_(k):
     global missing
     if k not in EN: missing += 1; return None
     wk = 'wk.' + k
-    words[wk] = EN[k]; return wk
+    words[wk] = re.sub(r'\b[Rr]ed box\b', 'Box', EN[k]); return wk
 for cid, c in D.items():
     y0, y1 = year_of(cid)
     lo, hi = max(6, y0 - BORN), min(48, y1 - BORN)
