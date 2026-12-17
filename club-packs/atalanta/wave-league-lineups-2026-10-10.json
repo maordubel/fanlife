@@ -447,9 +447,286 @@
    "publisher": "365Scores",
    "access": "available",
    "checkedAt": "2026-11-15"
+  },
+  {
+   "id": "s365-4732600",
+   "title": "365Scores: Atalanta 3-0 Genoa, 2026-12-14",
+   "url": "https://webws.365scores.com/web/game/?gameId=4732600",
+   "publisher": "365Scores",
+   "access": "available",
+   "checkedAt": "2026-12-17"
+  },
+  {
+   "id": "ls-lu-1785445",
+   "title": "LiveScore: Atalanta 3-0 Genoa, 2026-12-14 (line-ups)",
+   "url": "https://prod-cdn-public-api.livescore.com/v1/api/app/lineups/soccer/1785445",
+   "publisher": "LiveScore",
+   "access": "available",
+   "checkedAt": "2026-12-17"
+  },
+  {
+   "id": "s365-4732605",
+   "title": "365Scores: Lazio 2-2 Atalanta, 2026-12-06",
+   "url": "https://webws.365scores.com/web/game/?gameId=4732605",
+   "publisher": "365Scores",
+   "access": "available",
+   "checkedAt": "2026-12-17"
+  },
+  {
+   "id": "ls-lu-1785457",
+   "title": "LiveScore: Lazio 2-2 Atalanta, 2026-12-06 (line-ups)",
+   "url": "https://prod-cdn-public-api.livescore.com/v1/api/app/lineups/soccer/1785457",
+   "publisher": "LiveScore",
+   "access": "available",
+   "checkedAt": "2026-12-17"
+  },
+  {
+   "id": "s365-4732616",
+   "title": "365Scores: Lecce 1-2 Atalanta, 2026-11-30",
+   "url": "https://webws.365scores.com/web/game/?gameId=4732616",
+   "publisher": "365Scores",
+   "access": "available",
+   "checkedAt": "2026-12-17"
+  },
+  {
+   "id": "ls-lu-1785423",
+   "title": "LiveScore: Lecce 1-2 Atalanta, 2026-11-30 (line-ups)",
+   "url": "https://prod-cdn-public-api.livescore.com/v1/api/app/lineups/soccer/1785423",
+   "publisher": "LiveScore",
+   "access": "available",
+   "checkedAt": "2026-12-17"
+  },
+  {
+   "id": "s365-4732630",
+   "title": "365Scores: Atalanta 4-4 Inter Milan, 2026-11-22",
+   "url": "https://webws.365scores.com/web/game/?gameId=4732630",
+   "publisher": "365Scores",
+   "access": "available",
+   "checkedAt": "2026-12-17"
+  },
+  {
+   "id": "ls-lu-1785416",
+   "title": "LiveScore: Atalanta 4-4 Inter Milan, 2026-11-22 (line-ups)",
+   "url": "https://prod-cdn-public-api.livescore.com/v1/api/app/lineups/soccer/1785416",
+   "publisher": "LiveScore",
+   "access": "available",
+   "checkedAt": "2026-12-17"
   }
  ],
  "matches": [
+  {
+   "id": "a-m-2026-12-14-atalanta-genoa",
+   "value": {
+    "name": "Atalanta 3-0 Genoa",
+    "on": "2026-12-14",
+    "competition": "Serie A",
+    "score": "3-0",
+    "venue": null,
+    "lineup": [
+     "Nicola Zalewski",
+     "Marco Sportiello",
+     "Davide Zappacosta",
+     "Giorgio Scalvini",
+     "Thomas Kristensen",
+     "Raoul Bellanova",
+     "Mario Pasalic",
+     "Franck Kessié",
+     "Charles de Ketelaere",
+     "Eljif Elmas",
+     "Nikola Krstovic"
+    ],
+    "bench": [
+     "Sead Kolasinac",
+     "Éderson",
+     "Lazar Samardzic",
+     "Jonathan Rowe",
+     "Gianluca Scamacca",
+     "Piotr Pardel",
+     "Thomas Pompei",
+     "Odilon Kossounou",
+     "Relja Obrić",
+     "Lorenzo Bernasconi",
+     "Kamaldeen Sulemana"
+    ],
+    "scorers": [
+     "Eljif Elmas",
+     "Nikola Krstovic",
+     "Gianluca Scamacca"
+    ]
+   },
+   "sources": [
+    "s365-4732600",
+    "ls-lu-1785445"
+   ],
+   "researchedAt": "2026-12-17",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "notes": "Two publishers (365Scores, LiveScore) agree on date, clubs, score and the starting eleven (≥10 of 11 surnames); both print the same scorers.",
+   "confidence": 3,
+   "status": "approved",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:cross-source-review-league-lineups-atalanta"
+  },
+  {
+   "id": "a-m-2026-12-06-lazio-atalanta",
+   "value": {
+    "name": "Lazio 2-2 Atalanta",
+    "on": "2026-12-06",
+    "competition": "Serie A",
+    "score": "2-2",
+    "venue": null,
+    "lineup": [
+     "Marco Sportiello",
+     "Davide Zappacosta",
+     "Giorgio Scalvini",
+     "Thomas Kristensen",
+     "Raoul Bellanova",
+     "Mario Pasalic",
+     "Franck Kessié",
+     "Nicola Zalewski",
+     "Charles de Ketelaere",
+     "Eljif Elmas",
+     "Nikola Krstovic"
+    ],
+    "bench": [
+     "Gianluca Gaetano",
+     "Éderson",
+     "Jonathan Rowe",
+     "Kamaldeen Sulemana",
+     "Piotr Pardel",
+     "Mattia Sonzogni",
+     "Sead Kolasinac",
+     "Odilon Kossounou",
+     "Relja Obrić",
+     "Lorenzo Bernasconi",
+     "Lazar Samardzic",
+     "Gianluca Scamacca"
+    ],
+    "scorers": [
+     "Franck Kessié",
+     "Nikola Krstovic"
+    ]
+   },
+   "sources": [
+    "s365-4732605",
+    "ls-lu-1785457"
+   ],
+   "researchedAt": "2026-12-17",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "notes": "Two publishers (365Scores, LiveScore) agree on date, clubs, score and the starting eleven (≥10 of 11 surnames); both print the same scorers.",
+   "confidence": 3,
+   "status": "approved",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:cross-source-review-league-lineups-atalanta"
+  },
+  {
+   "id": "a-m-2026-11-30-lecce-atalanta",
+   "value": {
+    "name": "Lecce 1-2 Atalanta",
+    "on": "2026-11-30",
+    "competition": "Serie A",
+    "score": "1-2",
+    "venue": null,
+    "lineup": [
+     "Marco Sportiello",
+     "Davide Zappacosta",
+     "Giorgio Scalvini",
+     "Thomas Kristensen",
+     "Raoul Bellanova",
+     "Mario Pasalic",
+     "Franck Kessié",
+     "Nicola Zalewski",
+     "Charles de Ketelaere",
+     "Eljif Elmas",
+     "Nikola Krstovic"
+    ],
+    "bench": [
+     "Sead Kolasinac",
+     "Gianluca Gaetano",
+     "Éderson",
+     "Jonathan Rowe",
+     "Piotr Pardel",
+     "Mattia Sonzogni",
+     "Relja Obrić",
+     "Lorenzo Bernasconi",
+     "Lazar Samardzic",
+     "Kamaldeen Sulemana",
+     "Gianluca Scamacca"
+    ],
+    "scorers": [
+     "Eljif Elmas",
+     "Nikola Krstovic"
+    ]
+   },
+   "sources": [
+    "s365-4732616",
+    "ls-lu-1785423"
+   ],
+   "researchedAt": "2026-12-17",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "notes": "Two publishers (365Scores, LiveScore) agree on date, clubs, score and the starting eleven (≥10 of 11 surnames); both print the same scorers.",
+   "confidence": 3,
+   "status": "approved",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:cross-source-review-league-lineups-atalanta"
+  },
+  {
+   "id": "a-m-2026-11-22-atalanta-inter-milan",
+   "value": {
+    "name": "Atalanta 4-4 Inter Milan",
+    "on": "2026-11-22",
+    "competition": "Serie A",
+    "score": "4-4",
+    "venue": null,
+    "lineup": [
+     "Marco Sportiello",
+     "Davide Zappacosta",
+     "Sead Kolasinac",
+     "Giorgio Scalvini",
+     "Raoul Bellanova",
+     "Éderson",
+     "Franck Kessié",
+     "Nicola Zalewski",
+     "Charles de Ketelaere",
+     "Eljif Elmas",
+     "Nikola Krstovic"
+    ],
+    "bench": [
+     "Mario Pasalic",
+     "Lorenzo Bernasconi",
+     "Jonathan Rowe",
+     "Giacomo Raspadori",
+     "Gianluca Scamacca",
+     "Gianluca Gaetano",
+     "Mattia Sonzogni",
+     "Relja Obrić",
+     "Thomas Kristensen",
+     "Javison Idele",
+     "Lazar Samardzic",
+     "Kamaldeen Sulemana"
+    ],
+    "scorers": [
+     "Eljif Elmas",
+     "Charles de Ketelaere",
+     "Charles de Ketelaere",
+     "Franck Kessié"
+    ]
+   },
+   "sources": [
+    "s365-4732630",
+    "ls-lu-1785416"
+   ],
+   "researchedAt": "2026-12-17",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "notes": "Two publishers (365Scores, LiveScore) agree on date, clubs, score and the starting eleven (≥10 of 11 surnames); both print the same scorers.",
+   "confidence": 3,
+   "status": "approved",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:cross-source-review-league-lineups-atalanta"
+  },
   {
    "id": "a-m-2026-11-08-monza-atalanta",
    "value": {

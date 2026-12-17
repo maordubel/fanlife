@@ -13,7 +13,7 @@
 import {homePlan} from './places/home'
 import {schoolPlan, yardChildren} from './places/school'
 import {courtPlan} from './places/court'
-import {hallPlan} from './places/hall'
+import {HALL, hallPlan} from './places/hall'
 import {shopPlan, shopSites} from './places/shop'
 import {VENUES, solidThings, venuePlan, venueSites, type VenueId, type VenuePlan} from './places/venue'
 import {fixtures} from './places/fixtures'
@@ -133,7 +133,8 @@ export function hoodLevel(club: HoodClub, seed: number): Level {
   /* the rest of the bible's neighbourhood (places/venue.ts): the cafe, the workshop, the ticket office, the club office, the
      press desk, the travel hub, his adult home, his business, the training ground and the quiet square, each on a side
      street, walked into; the bible's occupants in each */
-  const vsite = venueSites(crossings, sideW, walk, side, [yard.lot, court.lot, ...(hall ? [hall.lot] : []), shops.club.lot, shops.fanlife.lot])
+  // (the hall keeps the side-street frontage it had before it turned its gable to the street: the places stand where they stood)
+  const vsite = venueSites(crossings, sideW, walk, side, [yard.lot, court.lot, ...(hall ? [hall.lot, {x0: hall.lot.x0, x1: hall.lot.x0 + HALL.wide, z0: hall.frontZ - HALL.deep, z1: hall.lot.z1}] : []), shops.club.lot, shops.fanlife.lot])
   const venues: Partial<Record<VenueId, VenuePlan>> = {}
   for (const id of VENUES) { const s = vsite[id]; if (s) venues[id] = venuePlan(id, s.x0, s.frontZ, s.dir) }
   for (const vp of Object.values(venues)) for (const pp of vp!.people) standers.push({x: pp.x, z: pp.z, face: pp.face, look: look(r, {kit: r() < 0.4, scarf: r() < 0.3}), role: 'fan'})

@@ -12,8 +12,9 @@ export function printFloor(kit: HallKit, year: number, lite: boolean, rnd: () =>
   const scale = lite ? 32 : 64
   const canvas = cloth(32 * scale, 20 * scale, c => {
     c.scale(scale, scale); c.translate(16, 10)
-    c.fillStyle = '#724936'; c.fillRect(-16, -10, 32, 20)
-    const col = (a: number) => 'rgb(' + [168+a,103+a,66+a].join(',') + ')'
+    // the honey-orange varnished maple of the 2003-05 footage (B 00:00, C 04:00), not a dark brown
+    c.fillStyle = '#8a5a38'; c.fillRect(-16, -10, 32, 20)
+    const col = (a: number) => 'rgb(' + [192+a,124+a,72+a].join(',') + ')'
     for (let z = -10; z < 10; z += 0.119) {
       for (let x = -17 - rnd(); x < 16;) {
         const w = 0.8 + rnd() * 1.8, a = Math.round(rnd() * 38 - 18)

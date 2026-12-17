@@ -37,10 +37,11 @@ export function soundScene(o: {clock: number; /** how far he is from the ground'
  * gulls by day. `sound.ts` synthesises them (no recording is fetched for them); `every` is the seconds between calls.
  */
 export type CityAir = {bed: 'sea' | 'river' | null; level: number; calls: ('horn' | 'tram' | 'bells' | 'gulls')[]; every: number}
-export function cityAir(o: {club: string | null | undefined; year: number | null | undefined; clock: number; covered: boolean}): CityAir {
+export function cityAir(o: {club: string | null | undefined; year: number | null | undefined; clock: number; covered: boolean; /** metres to the shore in the real district: the wash grows from far to near */ toSea?: number | null}): CityAir {
   const p = cityOf(o.club)
   if (!p) return {bed: null, level: 0, calls: [], every: 0}
   const m = wrapDay(o.clock), day = m >= H(7) && m <= H(20), awake = m >= H(6) || m < H(0, 30)
   const calls = callsAt(p, o.year).filter(k => (k === 'bells' || k === 'gulls' ? day : k === 'tram' ? awake : true))
-  return {bed: p.sound.bed, level: (p.sound.bed === 'sea' ? 0.16 : 0.1) * (o.covered ? 0.35 : 1), calls, every: o.covered ? 0 : 38}
+  const sea = p.sound.bed === 'sea' ? (o.toSea != null ? 0.04 + 0.3 * Math.max(0, Math.min(1, 1 - o.toSea / 420)) : 0.16) : 0.1
+  return {bed: p.sound.bed, level: sea * (o.covered ? 0.35 : 1), calls, every: o.covered ? 0 : 38}
 }
