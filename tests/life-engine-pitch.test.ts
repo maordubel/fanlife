@@ -32,7 +32,7 @@ describe('the match on the pitch', () => {
   })
 })
 
-import {hallHeight, hallPlan, HALL} from '@/lib/life/hood/places/hall'
+import {bowlToWorld, hallHeight, hallPlan, HALL} from '@/lib/life/hood/places/hall'
 describe('the hall is climbed (owner, 15.12.2026: depth in the hall)', () => {
   const h = hallPlan(-60, 5, 40)
   it('an aisle up each stand and a walk along its top row are floor; the seats beside the aisle are solid', () => {
@@ -43,9 +43,18 @@ describe('the hall is climbed (owner, 15.12.2026: depth in the hall)', () => {
     }
   })
   it('each row is a step up: the top row is the highest, the court is none', () => {
-    const s = h.stands[0]!, x = (s.x0 + s.x1) / 2
-    expect(hallHeight(h, x, s.z1 - 0.1)).toBeCloseTo(HALL.y + HALL.rise)
-    expect(hallHeight(h, x, s.z0 + 0.2)).toBeCloseTo(HALL.y + s.rows * HALL.rise)
+    const s = h.bowl.stands[0]!, u = (s.u0 + s.u1) / 2, front = bowlToWorld(h, u, s.v1 - 0.1), top = bowlToWorld(h, u, s.v0 + 0.2)
+    expect(hallHeight(h, front.x, front.z)).toBeCloseTo(HALL.y + HALL.rise)
+    expect(hallHeight(h, top.x, top.z)).toBeCloseTo(HALL.y + s.rows * HALL.rise)
     expect(hallHeight(h, (h.court.x0 + h.court.x1) / 2, (h.court.z0 + h.court.z1) / 2)).toBeNull()
+  })
+  it('the street door opens into the corridor under the basket stand, which reaches both long banks and the court (owner, 17.12.2026)', () => {
+    const walk = (u: number, v: number) => { const p = bowlToWorld(h, u, v); return h.floor.some(r => p.x >= r.x0 && p.x <= r.x1 && p.z >= r.z0 && p.z <= r.z1) && !h.things.some(t => p.x > t.x0 && p.x < t.x1 && p.z > t.z0 && p.z < t.z1) }
+    const co = h.bowl.corridor, cu = (co.u0 + co.u1) / 2
+    expect(Math.abs(h.door.z - h.frontZ)).toBeLessThan(0.01)
+    for (let v = co.v0 + 0.2; v < co.v1 - 0.2; v += 0.5) if (!(v > h.bowl.kiosk.v0 - 0.1 && v < h.bowl.kiosk.v1 + 0.1) && !(v > h.bowl.toilets.v0 - 0.1 && v < h.bowl.toilets.v1 + 0.1)) expect(walk(cu, v), `corridor v ${v.toFixed(1)}`).toBe(true)
+    expect(walk(co.u0 + 0.1, (h.bowl.kiosk.v0 + h.bowl.kiosk.v1) / 2)).toBe(false)
+    expect(walk(-16, 0)).toBe(true)
+    expect(walk(0, 0)).toBe(true)
   })
 })

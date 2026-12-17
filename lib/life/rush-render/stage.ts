@@ -1502,8 +1502,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
     // Pause on S2's rear landing for the supporter view. Movement gives control straight back.
     const hallPlan = level.hood?.hall
     const atSeat = hallPlan && room && !room.scene && !room.shot && !film && !af && !talkDir && !view.intro && !view.brief &&
-      sim.speed < .05 && Math.abs(sim.x - hallPlan.door.x - 2.5) < .78 &&
-      sim.z > hallPlan.frontZ - .98 && sim.z < hallPlan.frontZ - .29
+      sim.speed < .05 && Math.hypot(sim.x - hallPlan.seat.x, sim.z - hallPlan.seat.z) < .78
     seatWait = atSeat ? seatWait + dt : 0
     const shot = film || af ? undefined : room?.shot ?? (seatWait > .85 ? 'bank' : undefined)
     placesDress?.update(sim.x, sim.z, room && shot !== room.shot ? {...room, shot} : room, reduced ? 0 : t)
