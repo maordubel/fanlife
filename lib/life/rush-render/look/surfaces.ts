@@ -44,7 +44,7 @@ function paint(kind: SurfaceKind): Field {
         const warp = n1(L(x, 2), L(y, 8)) * (kind === 'wood' ? 1.6 : 0.9)
         const ring = Math.sin((L(y, kind === 'wood' ? 34 : 52) + warp) * Math.PI * 2) * 0.5 + 0.5
         const fibre = n2(L(x, 96), L(y, 160)) * 0.4
-        const t = Math.pow(ring, 3) * (kind === 'wood' ? 0.38 : 0.26) + fibre * 0.6 + n1(L(x, 3), L(y, 2)) * 0.12
+        const t = Math.pow(ring, 3) * (kind === 'wood' ? 0.34 : 0.13) + fibre * 0.6 + n1(L(x, 3), L(y, 2)) * 0.12
         set(i, 255 - t * 110, 252 - t * 112, 248 - t * 116, 0.5 + (ring - 0.5) * 0.35 - fibre * 0.4, 0.42 + t * 0.3); break }
       case 'parquet': { // herringbone-ish blocks: strips 32 px across, each with its own grain and tone
         const bx = Math.floor(x / 64), by = Math.floor(y / 16), alt = (bx + by) % 2
