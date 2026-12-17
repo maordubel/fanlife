@@ -11,7 +11,7 @@ export const ARCS_YOUNG: readonly Drama[] = [
   /* RACHEL — Mum: curfew, trust, home obligations */
   d('rachel-curfew', 'rachel', 13, 16, 'Ten o’clock', [...bible('rachel', 'pressure'), 'the-worker:lib/life/content/chapter1991.ts#curfew'], [
     ['n', 'The kitchen clock says ten to ten. She is drying the same plate for the third time.'],
-    ['rachel', 'The match finishes at nine. The walk is forty minutes. So tell me where the other forty went.', 'close'],
+    ['rachel', 'The match finishes at nine. Home from {stadium} is forty minutes. So tell me where the other forty went.', 'close'],
     ['hero', 'We waited for the players.'],
     ['rachel', 'In the rain. For the players. Who drove off.'],
   ], [
@@ -31,11 +31,11 @@ export const ARCS_YOUNG: readonly Drama[] = [
 
   /* AMIT — the friend who reads */
   d('amit-wrong-number', 'amit', 11, 14, 'The wrong number', bible('amit', 'pressure'), [
-    ['amit', 'They’ve printed the attendance wrong. Again. Off by a zero.'],
+    ['amit', 'They’ve printed the attendance wrong in {paper}. Again. Off by a zero.'],
     ['n', 'Behind him, the older boys are passing the same paper round and laughing at something else.'],
     ['amit', 'If nobody writes to them, in ten years that’s what happened.', 'close'],
   ], [
-    c('letter', 'Write the letter to the paper with him', [['n', 'A letter, his handwriting, your signature under his. He posts it like it’s a bomb.'], ['amit', 'They won’t print it. But they’ll know.']], 'Your name on a letter to the paper, next to his.', 'He tells you whether they printed it (they didn’t).', {aff: 2, trust: 1, act: 'programme-hunt', after: ['You found the right figure in last week’s programme. He circled it in red.', 'You found a figure. Not the right one, but close.', 'Nothing in the programmes. He said that was a finding too.']}),
+    c('letter', 'Write the letter to {paper} with him', [['n', 'A letter, his handwriting, your signature under his. He posts it like it’s a bomb.'], ['amit', 'They won’t print it. But they’ll know.']], 'Your name on a letter to {paper}, next to his.', 'He tells you whether they printed it (they didn’t).', {aff: 2, trust: 1, act: 'programme-hunt', after: ['You found the right figure in last week’s programme. He circled it in red.', 'You found a figure. Not the right one, but close.', 'Nothing in the programmes. He said that was a finding too.']}),
     c('laugh', 'Go and laugh with the older boys', [['n', 'The older boys make room. Amit folds the paper and puts it under his arm.']], 'You went with the older boys. He folded the paper.', 'He folds the paper as you come up.', {aff: -1, trust: -1, fx: [{rep: 1}]}),
     c('both', 'Bring the older boys over to see the zero', [['n', 'They look. One of them says “oh”. For a minute Amit is the one who knows things.']], 'For a minute he was the one who knew. You did that.', 'He shows you the next mistake before anyone else.', {aff: 2, trust: 2}),
   ]),
@@ -121,6 +121,7 @@ export const ARCS_YOUNG: readonly Drama[] = [
 
   /* THE VENDOR */
   d('vendor-tray', 'vendor', 12, 14, 'Between two rows', bible('vendor', 'pressure'), [
+    ['n', 'Half time. Everybody between the rows wants {bite} and a cup.'],
     ['vendor', 'Half time is ninety seconds of my week. Hold the tray. Count the change. Don’t watch the game.', 'close'],
   ], [
     c('count', 'Hold the tray and count the change', [['n', 'Ninety seconds. Twenty cups. Not one coin wrong.']], 'You didn’t watch one minute of half time. Not one coin wrong.', 'He keeps the last cup back for you.', {aff: 2, trust: 2, fx: [{money: 1}], act: 'coin-count', after: ['Exact. He tipped you a coin and a cup.', 'One coin wrong. He paid it himself and said nothing.', 'You gave a man too much. He came back with it. That happens too.']}),
@@ -139,7 +140,7 @@ export const ARCS_YOUNG: readonly Drama[] = [
   /* LIRON — the radio man (THE WORKER: the radio in two hands, l1-whistle) */
   d('liron-static', 'liron', 10, 15, 'Listen for what’s wrong', [...bible('liron', 'pressure'), 'the-worker:lib/life/content/chapter1998laces.ts#l1-whistle'], [
     ['n', 'A radio with its back off on the workbench, valves glowing.'],
-    ['liron', 'This one belongs to a man who listens to every match in his shop. It died Thursday. Saturday’s the derby. Hold this.', 'close'],
+    ['liron', 'This one belongs to a man who listens to every match in his shop. It died Thursday. Saturday we play {derby}. Hold this.', 'close'],
   ], [
     c('fix', 'Hold the probe where he points, and listen', [['liron', 'There. Hear the crackle under the hum? That’s the fault. Not the voice. Never the voice.']], 'You fixed a radio for a man you’ll never meet.', 'He hands you the screwdriver as you come in.', {aff: 2, trust: 2, act: 'radio-dial', after: ['Clean on the first sweep. He let you put the back on.', 'Static, then clear. He finished the last turn himself.', 'A crackle you couldn’t chase. He found it, and showed you where.']}),
     c('guess', 'Say you think it’s the valve', [['liron', 'Think, or know?'], ['n', 'He goes back to listening. It wasn’t the valve.']], 'A guess dressed as a fact. He noticed.', 'He keeps his ear to the set when you come in.', {aff: -1, trust: -1}),

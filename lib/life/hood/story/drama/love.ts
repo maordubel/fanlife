@@ -35,8 +35,8 @@ export const LOVE: readonly Drama[] = [
       'You asked at the kitchen table. They said yes.', 'There is a photo of the two of you on the fridge, in scarves.', {fx: [{flag: L, v: 'married'}, {bond: 'partner', n: 3}, {bond: 'dad', n: 1}, {money: -6}, {keep: 'wedding-scarf'}]}),
     c('together', 'Move in together. No wedding, no fuss', [['partner', 'No fuss suits us.'], ['n', 'Two coats on one hook. One of them always smells of the ground.']],
       'One flat, two names on the bell, no wedding.', 'Two names on the bell.', {fx: [{flag: L, v: 'together'}, {bond: 'partner', n: 2}]}),
-    c('end', 'Say the truth: it isn’t this', [['partner', 'Thank you for saying it. It hurts less than waiting.'], ['n', 'You walk to the ground alone, early. You stand where you always stood.']],
-      'You ended it honestly. The step at the ground was still yours.', 'You keep the stories to yourself now.', {fx: [{flag: L, v: 'single'}, {flag: 'love:with', v: false}, {bond: 'partner', n: -2}]}),
+    c('end', 'Say the truth: it isn’t this', [['partner', 'Thank you for saying it. It hurts less than waiting.'], ['n', 'You walk up to {ground} alone, early. You stand where you always stood.']],
+      'You ended it honestly. The step at {ground} was still yours.', 'You keep the stories to yourself now.', {fx: [{flag: L, v: 'single'}, {flag: 'love:with', v: false}, {bond: 'partner', n: -2}]}),
   ], {needs: {has: ['love:with']}}),
   d('love-single', 'home', 27, 45, 'A table for one', origin('single'), [
     ['n', 'Your mate’s wedding invitation is on the fridge. “Plus one?” written by hand, underlined twice.'],
@@ -48,7 +48,7 @@ export const LOVE: readonly Drama[] = [
       'You asked the one from the bus. They said yes before you finished.', 'Somebody saves you the seat on the bus now.', {fx: [{flag: L, v: 'partner'}, {flag: 'love:with', v: true}, {bond: 'partner', n: 2}]}),
   ], {needs: {has: ['love:status'], not: ['love:with']}}),
   d('love-child', 'home', 28, 38, 'A small shirt in a shop window', origin('child'), [
-    ['n', 'A shop window: a shirt so small it looks like a joke. Your other half stops in front of it.'],
+    ['n', 'A shop window: a {colour} shirt so small it looks like a joke. Your other half stops in front of it.'],
     ['partner', 'Should we? Not the shirt. You know what I mean.', 'close'],
   ], [
     c('yes', '“Yes.” And buy the shirt', [['partner', 'You were going to buy it anyway.'], ['n', 'You were.']],
@@ -64,13 +64,13 @@ export const LOVE: readonly Drama[] = [
   ], [
     c('take', 'Take it. Money first, the club by radio', [['dad', 'I’ll ring you with the score. Every week.'], ['n', 'He does. Every week, for years.']],
       'You took the big job. Dad rang with every score.', 'Dad rings with the score.', {fx: [{flag: M, v: 'big-job'}, {money: 30}, {bond: 'dad', n: -1}, {flag: 'story:far-job', v: true}]}),
-    c('own', 'Borrow, and open something of your own here', [['dad', 'Here. Near the ground. Good. I’ll be your first customer.']],
-      'You borrowed and opened something of your own, near the ground.', 'Your own door, your own keys.', {fx: [{flag: M, v: 'own-business'}, {money: -8}, {flag: 'path:open:JOB18', v: true}, {bond: 'dad', n: 2}]}),
+    c('own', 'Borrow, and open something of your own here', [['dad', 'Here. In {district}, near the ground. Good. I’ll be your first customer.']],
+      'You borrowed and opened something of your own, in {district}.', 'Your own door, your own keys.', {fx: [{flag: M, v: 'own-business'}, {money: -8}, {flag: 'path:open:JOB18', v: true}, {bond: 'dad', n: 2}]}),
     c('stay', 'Stay. The job you have, the Saturdays you have', [['dad', 'Money comes and goes. That step doesn’t.']],
       'You stayed with the job and the Saturdays you had.', 'Same job, same step.', {fx: [{flag: M, v: 'stayed'}, {bond: 'dad', n: 1}, {rep: 1}]}),
   ]),
   d('money-broke', 'mate', 22, 30, 'Rent day', origin('poor'), [
-    ['n', 'Rent day. Your wallet holds the away ticket and not much else.'],
+    ['n', 'Rent day. Your wallet holds the away ticket and a few {coins}.'],
     ['mate', 'I can lend you some. Or you sell something. Or you miss the trip. Pick.', 'close'],
   ], [
     c('borrow', 'Borrow from your mate, and write it down', [['mate', 'Written down. Pay me in the next round.']],

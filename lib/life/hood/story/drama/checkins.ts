@@ -9,7 +9,8 @@
  * not looking. Pacing rules (R05, R11): never during a conversation or an open plan, at most one a day, only while the
  * person is in his life (the cast book's window), and a check-in is read once.
  *
- * Words are English and carry no club, no date and no real person; `{name}` is the hero's name.
+ * Words are English and carry no club, no date and no real person; the club's own street comes in through the local
+ * placeholders (`{ground}`, `{walk}`, `{colour}` …, filled per club and year by local.ts).
  */
 import type {Effect} from '../types'
 /** the same flags as index.ts (kept local: index.ts imports these words) */
@@ -24,7 +25,7 @@ const ci = (id: string, who: string, after: string, choice: string | readonly st
 
 export const CHECK_INS: readonly CheckIn[] = [
   // BARRY: the man at the gate who remembers who was waiting
-  ci('bar-dad', 'barry', 'gx-bar-01', 'dad', 'Saw your dad on the steps today. Same place. He looked over at the gate twice. I think he was looking for you.'),
+  ci('bar-dad', 'barry', 'gx-bar-01', 'dad', 'Saw your dad on the steps at {ground} today. Same place. He looked over at the gate twice. I think he was looking for you.'),
   ci('bar-nobody', 'barry', 'gx-bar-01', 'nobody', '“Nobody,” you said. Next time somebody is. I’ll be on the gate.', {fx: [{flag: 'promise:barry-gate', v: 'made'}]}),
   ci('bar-scarf', 'barry', 'gx-bar-01', 'scarf', 'That knot on your scarf. Tell your dad they don’t tie it like that any more. Tell him I said so.'),
   ci('bar-alone', 'barry', 'gx-bar-02', 'alone', 'You came on your own again. Good. Stand where I can see you, that’s all I ask.'),
@@ -50,7 +51,7 @@ export const CHECK_INS: readonly CheckIn[] = [
   ci('ami-letter', 'amit', 'amit-wrong-number', 'letter', 'THEY PRINTED IT. Page eleven, bottom left. Our names. Your dad’s going to frame it, I bet you.', {fx: [{keep: 'friends-first-page'}]}),
   ci('ami-laugh', 'amit', 'amit-wrong-number', 'laugh', 'You went and laughed with them. Fine. I still wrote the letter. Nobody printed it. Fine.'),
   ci('ami-page', 'amit', 'amit-arts-page', 'keep', 'You kept the page? Nobody keeps my pages. I’m going to write one worth keeping now. About football.'),
-  ci('ami-byline', 'amit', 'amit-arts-page', 'football', 'You asked when I’d write about football. Saturday’s paper. My name. Your team. Read it before the match.', {wait: 12, fond: 1}),
+  ci('ami-byline', 'amit', 'amit-arts-page', 'football', 'You asked when I’d write about football. Saturday, in {paper}. My name. Your team. Read it before the match.', {wait: 12, fond: 1}),
   // EFI: the promise and the chair
   ci('efi-promise', 'efi', 'efi-promise', 'promise', '“Whatever happens, I’m there.” I wrote it on the inside of my scarf. Don’t make me cross it out.', {fx: [{flag: 'promise:efi-there', v: 'made'}]}),
   ci('efi-maybe', 'efi', 'efi-promise', 'maybe', '“If I can.” I know what that means. It means you’re honest. Come if you can.'),
@@ -88,7 +89,7 @@ export const CHECK_INS: readonly CheckIn[] = [
   ci('aze-banter', 'fan-azoulay', 'azoulay-plate', 'banter', 'Breakfast. You owe me. Or I owe you. Come on Sunday and we’ll argue about who.'),
   ci('yev-help', 'yevgeny', 'yevgeny-boots', 'help', 'First month done. You stood there the whole time and said nothing. That was the help.'),
   ci('yon-play', 'yonatan', 'yonatan-recording', 'play', 'Your terrible bass is on the final mix. I left it in. It’s the best thing on it.'),
-  ci('mel-wish', 'melanie', 'melanie-plans', 'wish', 'Arrived. New city, no team yet. I walked past a ground today and thought of you shouting.'),
+  ci('mel-wish', 'melanie', 'melanie-plans', 'wish', 'Arrived. New city, no team yet, nobody in {colour}. I walked past a ground today and thought of you shouting.'),
   ci('dor-frame', 'dor', 'dor-leaflet', 'frame', 'Wrong date and all, it’s on our wall. People ask about it. I tell them the whole story.'),
   ci('may-take', 'crowd-maya', 'maya-thanks', ['take', 'ticket'], 'He talks about that match every day. Every day. I didn’t know he could still be that loud.'),
   ci('tam-read', 'tamar', 'tamar-finished', 'read', 'You read all forty pages in one night. I know because you texted at three. I’m writing the next forty.'),
