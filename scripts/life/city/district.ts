@@ -11,12 +11,14 @@ const ROUTES: Record<string, [number, number][]> = {
   // owner, 17.12.2026: "the home between Ussishkin and Bloomfield, around Bograshov – Shalom Aleichem; the walk on the promenade, not Kibbutz Galuyot"
   'hapoel-tel-aviv': [[32.0779, 34.7706], [32.0798, 34.7673], [32.0740, 34.7651], [32.0683, 34.7630], [32.0629, 34.7616], [32.0592, 34.7600], [32.0581, 34.7578], [32.0560, 34.7553], [32.0549, 34.7566], [32.0538, 34.7592], [32.0525, 34.7614]],
 }
+/** how close the city is drawn (1 = real scale): Tel Aviv's three kilometres of seafront walked in about half */
+const SQUEEZE: Record<string, number> = {'hapoel-tel-aviv': 0.55, 'panathinaikos': 1}
 for (const club of ['hapoel-tel-aviv', 'panathinaikos']) {
   const osm = JSON.parse(readFileSync(`content/life/city/${club}.osm.json`, 'utf8')) as OsmExtract
   const city = cityOf(club)!
   const g = city.grounds[city.grounds.length - 1]!
   const route = ROUTES[club]?.map(([la, lo]) => toLocal(osm, la, lo))
-  const d = buildDistrict({osm, home: toLocal(osm, city.home.at[0], city.home.at[1]), ground: toLocal(osm, g.at[0], g.at[1]), route, marks: city.landmarks.map(m => ({id: m.id, glyph: m.glyph, height: m.height, at: toLocal(osm, m.at[0], m.at[1])}))})
+  const d = buildDistrict({osm, home: toLocal(osm, city.home.at[0], city.home.at[1]), ground: toLocal(osm, g.at[0], g.at[1]), route, squeeze: SQUEEZE[club] ?? 1, marks: city.landmarks.map(m => ({id: m.id, glyph: m.glyph, height: m.height, at: toLocal(osm, m.at[0], m.at[1])}))})
   mkdirSync('public/life/city', {recursive: true})
   const json = JSON.stringify(d)
   writeFileSync(`public/life/city/${club}.json`, json)

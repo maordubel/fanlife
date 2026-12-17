@@ -25,7 +25,7 @@ export type StreetClass = 'primary' | 'secondary' | 'tertiary' | 'residential' |
 /** the street's character, from its real name: the seafront promenade, a planted boulevard, or an ordinary street */
 export type StreetKind = 'promenade' | 'boulevard' | 'street'
 export type DStreet = {id: number; name: string | null; cls: StreetClass; kind: StreetKind; /** carriageway width, metres */ road: number; /** pavement each side */ walk: number; oneway: boolean; p: V[]}
-export type DBuilding = {id: number; p: V[]; h: number; levels: number; kind: 'flat' | 'shop' | 'civic' | 'industrial'}
+export type DBuilding = {id: number; p: V[]; h: number; levels: number; kind: 'flat' | 'shop' | 'civic' | 'industrial' | 'fill'}
 export type DGreen = {id: number; kind: 'park' | 'pitch' | 'playground' | 'trees' | 'beach'; name: string | null; p: V[]}
 export type RoomId = 'home' | 'kiosk' | 'corner' | 'school' | 'pitch' | 'ground' | 'cafe' | 'club-store' | 'fanlife-store' | 'ticket' | 'station' | 'workshop' | 'park' | 'training' | 'office' | 'media' | 'business' | 'bus' | 'adult-home' | 'flat-cheap' | 'flat-average' | 'flat-luxury'
 export type DRoom = {id: RoomId; basis: 'osm' | 'design' | 'profile'; osm: number | null; name: string | null
@@ -126,7 +126,7 @@ const kindOf = (t: OsmTags): DBuilding['kind'] => {
 }
 
 /** `route`: the way the walk really goes (owner's choice), home first and the ground last; the district is the land either side of it. Absent, the straight line. */
-export type DistrictInput = {osm: OsmExtract; home: V; ground: V; route?: V[]; /** the city profile's landmarks (OSM metres) that may stand inside the district */ marks?: {id: string; glyph: string; height: number; at: V}[]}
+export type DistrictInput = {osm: OsmExtract; home: V; ground: V; route?: V[]; /** the city drawn closer together (owner, 17.12.2026: "shrink each city sensibly … the right walk, the right surroundings"): distances times this, street widths and storeys kept */ squeeze?: number; /** the city profile's landmarks (OSM metres) that may stand inside the district */ marks?: {id: string; glyph: string; height: number; at: V}[]}
 
 /** home and ground in the OSM extract's metres (x east, z south) from their latitude and longitude */
 export function toLocal(osm: OsmExtract, lat: number, lon: number): V {
@@ -134,12 +134,12 @@ export function toLocal(osm: OsmExtract, lat: number, lon: number): V {
   return {x: (lon - lon0) * kx, z: (lat0 - lat) * kz}
 }
 
-export function buildDistrict({osm, home, ground, route: way, marks: marksIn}: DistrictInput): District {
+export function buildDistrict({osm, home, ground, route: way, marks: marksIn, squeeze = 1}: DistrictInput): District {
   // turn so home→ground runs toward −z, home at the origin
   const ang = Math.atan2(ground.x - home.x, -(ground.z - home.z)) // bearing of the walk in the OSM frame (0 = −z)
   const c = Math.cos(ang), s = Math.sin(ang)
-  const T = ([x, z]: [number, number]): V => { const dx = x - home.x, dz = z - home.z; return {x: Math.round((dx * c + dz * s) * 10) / 10, z: Math.round((-dx * s + dz * c) * 10) / 10} }
-  const L = dist(home, ground)
+  const T = ([x, z]: [number, number]): V => { const dx = (x - home.x) * squeeze, dz = (z - home.z) * squeeze; return {x: Math.round((dx * c + dz * s) * 10) / 10, z: Math.round((-dx * s + dz * c) * 10) / 10} }
+  const L = dist(home, ground) * squeeze
   // the walk's line in the game's frame: the owner's route, or straight from home to the ground
   const routeT = (way && way.length >= 2 ? way : [home, ground]).map(q => T([q.x, q.z]))
   const curved = routeT.length > 2, SIDE = curved ? DISTRICT_ROUTE_SIDE : DISTRICT_SIDE
@@ -163,10 +163,25 @@ export function buildDistrict({osm, home, ground, route: way, marks: marksIn}: D
   const buildings: DBuilding[] = []
   for (const w of osm.ways) {
     if (!w.t.building || w.p.length < 4) continue
-    const p = simplify(w.p.map(T), 0.5); if (p.length < 4) continue
+    let p = simplify(w.p.map(T), 0.5); if (p.length < 4) continue
     if (!inB(centroid(p))) continue
+    // squeezed, a building keeps more of its size than the distances between: the blocks stay full
+    if (squeeze < 1) { const ctr = centroid(p), k = Math.min(1, Math.sqrt(squeeze) * 1.12) / squeeze; p = p.map(q => ({x: ctr.x + (q.x - ctr.x) * k * squeeze, z: ctr.z + (q.z - ctr.z) * k * squeeze})) }
     const levels = levelsOf(w.t, osm.club)
     buildings.push({id: w.id, p, levels, h: Math.round(levels * 3.1 * 10) / 10, kind: kindOf(w.t)})
+  }
+
+  // squeezed, a block keeps its street's real width: a building that now reaches into the street is drawn smaller about
+  // its middle until it stands back behind the pavement, or left out
+  if (squeeze < 1) {
+    const reach = (q: V) => { let worst = Infinity; for (const st of streets) { const r = st.road / 2 + st.walk + 0.3; if (Math.abs(st.p[0]!.x - q.x) > 400 && Math.abs(st.p[st.p.length - 1]!.x - q.x) > 400) continue; const n = nearestOn(st.p, q); worst = Math.min(worst, n.d - r) } return worst }
+    for (let i = buildings.length - 1; i >= 0; i--) {
+      const b = buildings[i]!, ctr = centroid(b.p)
+      let p = b.p, ok = false
+      for (let k = 0; k < 5 && !ok; k++) { ok = p.every(q => reach(q) >= 0); if (!ok) p = p.map(q => ({x: ctr.x + (q.x - ctr.x) * 0.8, z: ctr.z + (q.z - ctr.z) * 0.8})) }
+      const w = Math.max(...p.map(q => q.x)) - Math.min(...p.map(q => q.x)), dd = Math.max(...p.map(q => q.z)) - Math.min(...p.map(q => q.z))
+      if (!ok || Math.min(w, dd) < 3.5) buildings.splice(i, 1); else b.p = p.map(q => ({x: Math.round(q.x * 10) / 10, z: Math.round(q.z * 10) / 10}))
+    }
   }
 
   const green: DGreen[] = []
@@ -176,6 +191,32 @@ export function buildDistrict({osm, home, ground, route: way, marks: marksIn}: D
     const p = simplify(w.p.map(T), 0.6); if (!inB(centroid(p))) continue
     green.push({id: w.id, kind: k, name: w.t['name:en'] ?? w.t.name ?? null, p})
   }
+  // the street walls: where the map has no building along a pavement (unmapped, or lost to the squeeze), a block of the
+  // district's usual height stands in, so a street reads as a street from end to end (basis: design, kind 'fill')
+  {
+    const occupied = (q: V) => buildings.some(b => Math.abs(b.p[0]!.x - q.x) < 80 && Math.abs(b.p[0]!.z - q.z) < 80 && inPoly(b.p, q))
+    const clear = (q: V) => { for (const st of streets) { if (st.p.every(a => Math.abs(a.x - q.x) > 300 || Math.abs(a.z - q.z) > 300)) continue; if (nearestOn(st.p, q).d < st.road / 2 + st.walk + 0.4) return false } return true }
+    let fid = -1
+    const lv = levelsOf({}, osm.club)
+    for (const st of streets) {
+      if (st.kind === 'promenade' || st.cls === 'pedestrian' && st.kind !== 'street') continue
+      const back = st.road / 2 + st.walk + 0.6
+      for (let i = 0; i + 1 < st.p.length; i++) {
+        const a = st.p[i]!, b = st.p[i + 1]!, L = dist(a, b); if (L < 12) continue
+        const dx = (b.x - a.x) / L, dz = (b.z - a.z) / L, nx = dz, nz = -dx
+        for (const sd of [1, -1]) for (let t = 6; t + 6 < L; t += 11) {
+          const fx = a.x + dx * t + nx * sd * back, fz = a.z + dz * t + nz * sd * back, deep = 11, wide = 10.5
+          const corners: V[] = [{x: fx - dx * wide / 2, z: fz - dz * wide / 2}, {x: fx + dx * wide / 2, z: fz + dz * wide / 2}, {x: fx + dx * wide / 2 + nx * sd * deep, z: fz + dz * wide / 2 + nz * sd * deep}, {x: fx - dx * wide / 2 + nx * sd * deep, z: fz - dz * wide / 2 + nz * sd * deep}]
+          const mid = {x: fx + nx * sd * deep / 2, z: fz + nz * sd * deep / 2}
+          if (!inB(mid) || occupied(mid) || corners.some(occupied) || !corners.every(clear) || green.some(g => inPoly(g.p, mid))) continue
+          const extra = Math.floor(((fx * 13.7 + fz * 7.3) % 3 + 3) % 3) - 1
+          buildings.push({id: fid--, p: corners.map(q => ({x: Math.round(q.x * 10) / 10, z: Math.round(q.z * 10) / 10})), levels: Math.max(2, lv + extra), h: Math.round(Math.max(2, lv + extra) * 3.1 * 10) / 10, kind: 'fill'})
+        }
+      }
+    }
+  }
+
+
 
   // the shore: each mapped coastline (land on its left, the sea on its right), drawn as the sea
   // the mapped pieces are joined end to start into one shore; the longest run is the sea's edge (breakwaters and islets
