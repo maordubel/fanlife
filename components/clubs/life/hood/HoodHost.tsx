@@ -1171,6 +1171,9 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
     // a new life wakes in his own room (opening.ts); the QA stand's later chapter starts in the street as before
     { const hp = level.hood?.home, r = runRef.current; wokeRef.current = !!hp && !!r && !chapterAt
       if (hp && r && wokeRef.current) { const wk = wakeSpot(hp); r.sim.x = wk.x; r.sim.z = wk.z; r.sim.heading = wk.heading } }
+    // ACT ONE (owner, 17.12.2026: "wire it, I will give notes while I play"): a new life opens as the film of his first
+    // morning, in his own flat and his own street, and hands him the stick on the pavement outside his door (film.ts)
+    if (wokeRef.current && !reducedRef.current) window.setTimeout(() => { if (shellRef.current.screen === 'playing' && !filmRef.current) playBridgeRef.current({id: 'act-child'}) }, 900)
     // saved only once he stands where he wakes (audit 14.12: a reload after the opening put him back in the street)
     persist()
     // the cold open: Dad's offer is in his ear the moment the chapter card closes
