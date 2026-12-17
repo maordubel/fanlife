@@ -12,6 +12,8 @@
  *     the time card when the life moves on a year or more.
  * Nothing is done for him: every step is still his own walk or his own talk.
  */
+import {hoodWay} from '../way'
+import {wayTo, type Way} from '../steer'
 import type {Level, PickupKind} from '@/lib/life/rush/level'
 import {botInput, type Input} from '@/lib/life/rush/sim'
 import type {ArchiveRef} from '@/lib/life/universal/types'
@@ -28,6 +30,9 @@ import {heistAhead, heistBeat, heistOf, isMonday, NEEDS, tableOpenFor, tableWho,
 import type {Mission, Offer, StoryEvent, StoryState} from './types'
 import {trackOfMission, withTrack} from './tracks'
 import {cardOf} from './script/cards'
+
+/** the way-finder of a level, built once (`way.ts`) */
+const WAYS = new WeakMap<object, Way>()
 
 export const planKey = (mission: string, approach: string): string => `${mission}/${approach}`
 
@@ -352,6 +357,9 @@ export function giversOf(play: StoryPlay): {main: PersonId | null; side: PersonI
  */
 export function walkToTalk(run: HoodRun, who: PersonId): Input {
   const p = run.level.hood!.people.find(q => q.id === who)!
+  // out of a room first, the way the arrow shows a player (way.ts): a place's far corner is not a way to the kiosk
+  const way = WAYS.get(run.level) ?? (WAYS.set(run.level, hoodWay(run.level)), WAYS.get(run.level)!), next = wayTo(way, run.sim, p)
+  if (Math.hypot(next.x - p.x, next.z - p.z) > 0.5) return walkTo(run, next)
   const st = {kind: 'talk' as const, x: p.x, z: p.z, r: p.r, key: '', say: null, npc: null, cost: 0, hold: 0, group: 0, joins: false, leaves: false, reveals: false}
   return botInput({...run.level, steps: [st]}, {...run.sim, step: 0})
 }

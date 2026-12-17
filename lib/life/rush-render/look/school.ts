@@ -6,6 +6,7 @@
  * draw calls. No words of ours on anything.
  */
 import * as THREE from 'three'
+import {surfaceMaterial} from './surfaces'
 import {CUT_WALL} from './home'
 import type {VoxelSkin} from '@/lib/life/universal/skin'
 import type {Rect} from '@/lib/life/hood/places/lens'
@@ -45,7 +46,7 @@ export function dressSchool(c: SchoolCtx): {lights: THREE.PointLight[]; /** the 
   const slab = (mat: THREE.Material, r: Rect, y0: number, y1: number) => { const m = new THREE.Mesh(box, mat); m.scale.set(r.x1 - r.x0, y1 - y0, r.z1 - r.z0); m.position.set((r.x0 + r.x1) / 2, (y0 + y1) / 2, (r.z0 + r.z1) / 2); m.receiveShadow = true; scene.add(m); return m }
 
   /* the floors (real meshes: people stand on them) */
-  const concrete = keep(c.floor('concrete', std('#8d8b85', {roughness: 0.93}))), tiles = keep(c.floor('tiles', std('#b9b4a6', {roughness: 0.45}))), boards = keep(c.floor('boards', std('#8f6c48', {roughness: 0.6})))
+  const concrete = keep(c.floor('concrete', std('#8d8b85', {roughness: 0.93}))), tiles = keep(c.floor('tiles', surfaceMaterial(std, 'linoleum', '#c4c0b2', {lite: c.lite, repeat: [6, 6], scale: 0.3}))), boards = keep(c.floor('boards', surfaceMaterial(std, 'parquet', '#b48b5e', {lite: c.lite, repeat: [7, 7], scale: 0.5})))
   slab(concrete, {x0: L.x0, x1: L.x1, z0: fz, z1: p.gate.z + 0.5}, 0, y)
   slab(tiles, {x0: K.x0 - T, x1: K.x1 + T, z0: K.z0 - 0.3, z1: fz + 0.1}, y - 0.05, y + 0.004)
   slab(boards, {x0: C.x0, x1: C.x1, z0: C.z0, z1: C.z1 + 0.1}, y - 0.05, y + 0.006)

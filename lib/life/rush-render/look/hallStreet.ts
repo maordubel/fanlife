@@ -84,11 +84,11 @@ export function hallStreet(root:T.Group, h:HallPlan, solid:Part[], lights:Part[]
     sheet(s*(4.9+len/2),2.87,.018,len,5.74,0,post)
     for(const j of [0,1])sheet(s*(half+.014),2.87,-depth*(.25+.5*j),depth/2,5.74,s*Math.PI/2,j?flat:post)
     for(const [y,b] of [[6.38,1.42],[8.95,1.33]] as const) {
-      block(0,y,s<0?-.3-depth:.064,36.16,b,.13,metal)
+      block(0,y,s<0?-.3-depth:.064,2*half+.16,b,.13,metal)
       block(s*(half+.064),y,-depth/2,.13,b,depth,metal)
     }
     block(s*half,7.67,-depth/2,.095,1.27,depth,trim)
-    for(let i=0;i<19;i++)block(s*(half+.069),7.68,-.755-i*1.49,.045,1.08,1.398,i%3===0?'#666964':glass)
+    for(let i=0;i<Math.floor(depth/1.49);i++)block(s*(half+.069),7.68,-.755-i*1.49,.045,1.08,1.398,i%3===0?'#666964':glass)
     for(let i=0;i<depth;i+=lite?.43:.235)block(s*(half+.142),8.97,-i,.045,1.28,.034,trim)
     block(s*(half+.28),5.87,-depth/2,.94,.085,depth,metal,0)
     block(s*(half+.33),6.48,-depth/2,.075,1.27,depth,metal)
@@ -114,13 +114,13 @@ export function hallStreet(root:T.Group, h:HallPlan, solid:Part[], lights:Part[]
       bar([j*s,.86,1.82],[j*s,.955,1.82],.063,'#baae93')
     }
   }
-  block(0,7.67,.061,36,1.26,.105,trim)
-  for(let i=0;i<24;i++)block(-17.25+i*1.5,7.68,.136,1.408,1.068,.046,i%4===0?'#666865':glass)
-  for(let x=-17.96;x<=18;x+=lite?.42:.204) {
+  block(0,7.67,.061,2*half,1.26,.105,trim)
+  for(let i=0;i<Math.floor(2*half/1.5);i++)block(-half+.75+i*1.5,7.68,.136,1.408,1.068,.046,i%4===0?'#666865':glass)
+  for(let x=-half;x<=half;x+=lite?.42:.204) {
     block(x,8.96,.144,.045,1.29,.048,trim)
     if(Math.abs(x)>5)block(x,6.37,.144,.045,1.33,.048,trim)
   }
-  block(0,9.64,.045,36.5,.15,.43,trim)
+  block(0,9.64,.045,2*half+.5,.15,.43,trim)
   block(0,5.97,.29,10.02,4.97,.47,'#908579')
   block(0,8.48,.41,10.12,.13,.48,edge)
   // Match the intact envelope. Reuse club ink and initials instead of borrowing a sponsor campaign.
