@@ -69,6 +69,9 @@ const T: Record<Band, Tpl> = {
   },
 }
 
+/** the four meetings' words, as written (the master script prints them: scripts/life/master) */
+export const PLAYER_MEETS: Readonly<Record<string, Tpl>> = T
+
 /** the meeting the club's record has for him here, today (at most one a day, a man at most twice), or null */
 export function playerMeet(o: {club: string; cards: readonly CardThing[]; born: number | null; place: MeetPlace; /** the years of the shirts he owns (the club's kit collection) */ shirts?: readonly number[]; state: {age: number; week?: number; day?: number | string; flags: Readonly<Record<string, unknown>>}; /** stickers he has pasted */ have: readonly string[]}):
   {drama: Drama & {openFx: Effect[]}; words: Record<string, string>; keepWords: Record<string, string>} | null {
