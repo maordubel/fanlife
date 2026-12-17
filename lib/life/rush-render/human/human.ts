@@ -14,6 +14,7 @@ import type {Gesture, Pose} from '../figure'
 import {CAST_LITE, charNow, loadChar, loadLook, STAND_IN, type CastId, type CharAsset, type Layer, type LookRow} from './kit'
 import {reachTwoBone} from './ik'
 import {MOOD_ROWS, speak, U, UNITS} from './face'
+import {castWear} from './castWear'
 import {makeAccessories} from './accessories'
 import {portrait, tailor} from './portrait'
 import {detail, surface} from './finish'
@@ -31,11 +32,13 @@ export type HumanOptions = {
   /** 0 the player, 1 somebody with a name, 2 the street, 3 a face in the crowd */
   rank?: number
   /** what a named person is known to wear; the street's people are varied by the troupe instead (no twins) */
-  wear?: {cap?: boolean; beard?: boolean; glasses?: boolean}
+  wear?: {cap?: boolean; beard?: boolean; glasses?: boolean; /** square frames instead of round */ square?: boolean; moustache?: boolean; /** the body's second haircut */ hair2?: boolean}
   /** the season's real shirt on the body (lib/life/hood/kitWear.ts): its strip on the second UV set, and the collar's colour */
   kitTex?: THREE.Texture | null; kitKey?: string; trim?: string
   /** pieces this person never wears, whatever a look or the street hands him (the canon's: Rafi wears no cap, Ofir no glasses) */
   drop?: readonly string[]
+  /** a cast-book person on a generic body: his id, so the body takes his own face (castWear.ts) */
+  face?: string
 }
 type Act = {a: THREE.AnimationAction; w: number; want: number; once: boolean; manual: boolean; dur: number; on: boolean}
 type Live = {sp: number; ph: number; yaw: number; yr: number; hy: number; hx: number; sx: number; sy: number; sac: number; blink: number; seed: number; fresh: boolean
@@ -202,8 +205,10 @@ export function createTroupe(x: {streetLight?: boolean; max: number; lite: boole
     if (a.look) { for (const w of a.look.wear) if (w !== 'Acc_backpack' || o.pack) out.add(w); return out }
     if ((o.rank ?? 2) <= 1) {
       if (o.wear?.cap) out.add('Acc_cap_flat')
-      if (o.wear?.glasses) out.add('Acc_glasses_round')
+      if (o.wear?.glasses) out.add(o.wear.square ? 'Acc_glasses_square' : 'Acc_glasses_round')
       if (o.wear?.beard && adult) out.add('Acc_beard')
+      else if (o.wear?.moustache && adult) out.add('Acc_moustache')
+      if (o.wear?.hair2 && adult) out.add('Hair2')
       return out
     }
     const k = seen.get(a.id) ?? 0; seen.set(a.id, k + 1)
@@ -224,7 +229,9 @@ export function createTroupe(x: {streetLight?: boolean; max: number; lite: boole
       geometryCache=characterShapes.get(a.id) ?? new Map()
       characterShapes.set(a.id,geometryCache)
     }
-    h.identity = x.streetLight || a.look ? portrait(model,a.id,geometryCache,mature) : undefined
+    const own = o.face && !a.look ? 'cast:' + o.face : null
+    if (own) { geometryCache = characterShapes.get(own) ?? new Map(); characterShapes.set(own, geometryCache) }
+    h.identity = x.streetLight || a.look || own ? portrait(model, own ?? a.id, geometryCache, mature) : undefined
     { const wear = wearOf(h, a), hat = wear.has('Acc_cap_flat') || wear.has('Acc_beanie'), hasHat = !!model.getObjectByName('Hair_hat'), two = wear.has('Hair2') && !hat && !!model.getObjectByName('Hair2')
       model.traverse(n => {
         if (x.streetLight && n.name === 'Acc_backpack') n.visible = false // the fitted chest bag below follows the walk
@@ -275,7 +282,9 @@ export function createTroupe(x: {streetLight?: boolean; max: number; lite: boole
         } else if (finish === 'eye' && !m.geometry.hasAttribute('irisPlane')) {
           // A fallback mesh without eye markers keeps its original map.
         } else if (finish && m.material === src) {
-          m.material = mat('edge|' + a.id + '|' + src.uuid + (a.id === 'look-hta-kobi' ? '|' + (x.year?.() ?? 0) : ''), src, c => {
+          const iris = finish === 'eye' && own ? castWear(o.face!)?.eyes : undefined
+          m.material = mat('edge|' + a.id + '|' + src.uuid + (a.id === 'look-hta-kobi' ? '|' + (x.year?.() ?? 0) : '') + (iris ? '|' + iris : ''), src, c => {
+            if (iris) c.color.set(iris)  // a cast-book person's own eyes (castWear.ts)
             detail(c, x.lite, finish)
             if (a.look) tailor(a.id, c, x.year?.())
           })
@@ -582,6 +591,9 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
       if (i === U.browInnerUp) v += .07 * ease
       if (i === U.browOuterUpRight) v += .06 * ease
     }
+    // a cast-book person's own face at rest: how he looks when nobody is talking to him (castWear.ts MIEN)
+    const own = h.identity?.rest?.[UNITS[i]!]
+    if (own) v += own * (ease || 0.35)
     if (i === U.eyeBlinkLeft || i === U.eyeBlinkRight) v = Math.max(v, shut)
     else if (i === U.jawOpen) v += open
     else if (i === U.eyeLookDownLeft || i === U.eyeLookDownRight) v = Math.max(0, ey) * 1.6

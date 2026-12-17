@@ -55,6 +55,7 @@ import {dressDusk, DUSK, type Block, type Dusk} from './look/dusk'
 import {createDaylight, type Daylight} from './look/daylight'
 import {createDetail, type Detail} from './look/detail'
 import {storyLook} from './human/storyLook'
+import {castWear} from './human/castWear'
 import {lookIndex, type LookRow} from './human/kit'
 import {lookFor, ROLE_OF} from '@/lib/life/hood/looks'
 import {DECADES as ERA_DECADES, decadeOf as decadeOfYear} from './era'
@@ -780,15 +781,16 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
     if (!c || Math.abs(c.x - o.position.x) + Math.abs(c.z - o.position.z) > 0.1) { c = {x: o.position.x, z: o.position.z, y: groundAt(o.position.x, o.position.z)}; stood.set(o, c) }
     o.position.y = first || snap ? c.y : o.position.y + (c.y - o.position.y) * Math.min(1, dt * 12)
   }
-  const lookFig = (L: Look, o: Parameters<typeof makeFigure>[2] & {drop?: readonly string[]} = {}) => { const f = lookFig0(L, o); standers.add(f); return f }
-  const lookFig0 = (L: Look, o: Parameters<typeof makeFigure>[2] & {drop?: readonly string[]} = {}) => {
+  type FigOpts = Parameters<typeof makeFigure>[2] & {drop?: readonly string[]; /** a cast-book person: his own face (castWear.ts) */ face?: string; glasses?: boolean; own?: {square?: boolean; moustache?: boolean; hair2?: boolean}}
+  const lookFig = (L: Look, o: FigOpts = {}) => { const f = lookFig0(L, o); standers.add(f); return f }
+  const lookFig0 = (L: Look, o: FigOpts = {}) => {
     const h = L.tone * 7 + L.hair * 3 + L.top * 5 + L.pants * 11
     const female = o.female ?? (!L.beard && !L.hex && h % 3 === 0)
     const classic = () => classicFig(L, o, h, female)
     if (!troupe) return classic()
     const cast = (o.cast as CastId | undefined) ?? castFor({child: o.child, female, grey: L.grey && !o.child, heavy: h % 5 === 2, pick: h})
     return troupe.make(cast, {top: L.kit ? skin.p : o.top ?? L.hex?.top ?? tops[L.top % tops.length]!, skin: o.skinTone ?? L.hex?.skin ?? SKIN_TONES[L.tone % SKIN_TONES.length], hair: L.grey && !o.child ? undefined : L.hex?.hair ?? (o.rank === 1 ? undefined : HAIR[L.hair % HAIR.length]),
-      pants: L.hex?.pants ?? PANTS[L.pants % PANTS.length], height: (o.scale ?? L.size * 0.94 * kidK) * 1.87, child: o.child, scarf: (o.scarf ?? L.scarf) ? scarfOf : null, pack: o.pack, noBlob: o.noBlob, rank: o.rank ?? 2, drop: o.drop, wear: {cap: (L.cap || !!o.cap) && !female, beard: L.beard && !female, glasses: (o.rank ?? 2) >= 2 && h % 6 === 0}}, o.rank === 3 ? nobody : classic)
+      pants: L.hex?.pants ?? PANTS[L.pants % PANTS.length], height: (o.scale ?? L.size * 0.94 * kidK) * 1.87, child: o.child, scarf: (o.scarf ?? L.scarf) ? scarfOf : null, pack: o.pack, noBlob: o.noBlob, rank: o.rank ?? 2, drop: o.drop, face: o.face, wear: {cap: (L.cap || !!o.cap) && !female, beard: L.beard && !female, glasses: o.glasses ?? ((o.rank ?? 2) >= 2 && h % 6 === 0), ...o.own}}, o.rank === 3 ? nobody : classic)
   }
   const classicFig = (L: Look, o: Parameters<typeof makeFigure>[2], h: number, female: boolean) => {
     return figOf({kit: L.kit, scarf: L.scarf, cap: L.cap && !female, mustache: L.beard, hair: hairOf(L), skinTone: L.hex?.skin ?? SKIN_TONES[L.tone % SKIN_TONES.length], top: L.hex?.top ?? tops[L.top % tops.length], pants: L.hex?.pants ?? PANTS[L.pants % PANTS.length], longSleeves: !L.kit, scale: L.size * 0.94 * kidK,
@@ -1324,7 +1326,12 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
       if (troupe) {
         let xf = extras[i]
         // a small one is a child in a child's body (the school yard, the school gate): never a short grown man
-        if (d2 < 110 && !xf) { xf = extras[i] = lookFig(p.look, {rank: 3, child: p.look.size < 0.86 || undefined, pack: false}); scene.add(xf) }
+        // a person of the cast book stands in his own body, face, height and clothes (castWear.ts); the colours through the club's policy
+        if (d2 < 110 && !xf) { const cw = p.cast ? castWear(p.cast.id) : null
+          xf = extras[i] = cw ? lookFig({...p.look, cap: cw.cap ?? p.look.cap, beard: cw.beard ?? p.look.beard, scarf: cw.scarf ?? p.look.scarf, grey: false,
+              hex: {...p.look.hex, ...Object.fromEntries(Object.entries({hair: cw.hair, top: cw.top, pants: cw.pants}).filter(([, hx]) => hx && !bannedColour(hx, skin)))}},
+            {rank: 1, cast: cw.body, own: {square: cw.specs === 'square', moustache: cw.moustache, hair2: cw.hair2}, female: /^(mother|grandmother|girl)/.test(cw.body), scale: cw.height / 1.87, face: p.cast!.id, glasses: !!cw.glasses, pack: false})
+            : lookFig(p.look, {rank: 3, child: p.look.size < 0.86 || undefined, pack: false}); scene.add(xf) }
         if (xf) {
           if(p.cast && d2 < 110 && lookRows.length && spec.skin==='hapoel-tel-aviv'){
             const actor=storyLook(p.cast.id,heroAgeNow(),spec.skin,lookRows)
