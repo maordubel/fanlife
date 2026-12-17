@@ -37,6 +37,7 @@ import {addHoodWords} from '@/lib/life/hood/words'
 import {addStoryWords} from '@/lib/life/hood/story/words'
 import {playerMeet, playerFace, type MeetPlace} from '@/lib/life/hood/story/drama/players'
 import {checkInDue} from '@/lib/life/hood/story/drama/checkins'
+import {LIFE_DECISIONS} from '@/lib/life/hood/story/drama/love'
 import type {CastSpot} from '@/lib/life/hood/castPlace'
 import {CareerDesk} from './CareerDesk'
 import {deskOf, settleDesk, type DeskKind} from '@/lib/life/hood/desk'
@@ -419,13 +420,16 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   hallBeat.current = hallAfter?.k === 'aftermath' ? 'story.m.' + hallAfter.mission + '.aftermath' : null
   const yearRef = useRef(streetYear); yearRef.current = streetYear
   const terraceCue = useRef({time: -100, section: 1, level: 0})
+  const kidsWay = play.state.flags['love:kids']
   const names = useMemo(() => {
     const out: Record<string, string> = {}
     for (const p of level.hood!.people) out[p.id] = p.name ?? hoodWord(`hood.who.${p.id}` as HoodKey)
     // the neighbour slot is Ilan until 1999 and Batya from 2000 (the owner's directors' book; cast.ts → castWhoAt)
     if (castWhoAt('neighbour', streetYear) === 'ilan') out.neighbour = castName(club.id, 'ilan', packNamesOf(club), hoodWord) ?? out.neighbour!
+    // the little one of the grown chapters is his own child, his godchild, or his mate's (story/drama/love.ts → love:kids)
+    if ('child' in out) { const k = kidsWay; if (k === 'godchild') out.child = hoodWord('hood.who.godchild' as HoodKey); else if (k === 'none') out.child = hoodWord('hood.who.mates-little-one' as HoodKey) }
     return out
-  }, [level, streetYear, club])
+  }, [level, streetYear, club, kidsWay])
   const namesRef = useRef(names); namesRef.current = names
   /** THE WORKER's people (rule life-cast-is-the-workers): the boy's name THE WORKER gives him on its club, and the father's name as the street says it */
   const heroDefault = useMemo(() => castName(club.id, 'hero', null, hoodWord) ?? hoodWord('hood.name.default'), [club.id])
@@ -612,9 +616,12 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   const storyFor = useCallback((who: string, /** the ground and the hall keep their talk on a matchday too (THE WORKER's gate, its stand) */ duringPlan = false): {worker: {conv: string; branch: number}} | {drama: string} | null => {
     if (playRef.current.plan && !duringPlan) return null
     const st = playRef.current.state, wk = workerOn ? workerFor({who, club: club.id, state: st}) : null
-    if (wk) return {worker: wk}
     const dr = dramaFor({who, club: club.id, state: st})
-    return dr ? {drama: dr.id} : null
+    // a life decision (love, money: story/drama/love.ts) comes first; otherwise THE WORKER's talk and the authored drama
+    // take the days in turn, so neither starves the other on a club that has both
+    if (dr && LIFE_DECISIONS.has(dr.id)) return {drama: dr.id}
+    if (wk && dr) return st.day % 2 ? {worker: wk} : {drama: dr.id}
+    return wk ? {worker: wk} : dr ? {drama: dr.id} : null
   }, [workerOn, club.id])
   const playStory = useCallback((f: NonNullable<ReturnType<typeof storyFor>>) => { if ('worker' in f) openWorker(f.worker); else openDrama(f.drama) }, [openWorker, openDrama])
   const openTalk = useCallback((who: PersonId, key: string) => {

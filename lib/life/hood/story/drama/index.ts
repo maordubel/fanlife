@@ -22,6 +22,7 @@ import type {DChoice, DLine, Drama} from './types'
 import {RESTORE} from './restore'
 import {ARCS_YOUNG} from './arcs-young'
 import {ARCS_GROWN} from './arcs-grown'
+import {LOVE} from './love'
 import {WORKER_ADULT} from './worker-adult'
 import {DRAMA_KEEPS} from './keeps'
 import {WORKER_NOTE_WORDS} from './worker'
@@ -31,7 +32,7 @@ export type {Drama, DChoice, DLine} from './types'
 /** a drama that belongs to one club's canon (THE WORKER's adult screenplay) */
 type Clubbed = Drama & {club?: string}
 
-export const DRAMAS: readonly Clubbed[] = [...RESTORE, ...ARCS_YOUNG, ...ARCS_GROWN, ...(WORKER_ADULT as readonly Clubbed[])]
+export const DRAMAS: readonly Clubbed[] = [...RESTORE, ...ARCS_YOUNG, ...ARCS_GROWN, ...LOVE, ...(WORKER_ADULT as readonly Clubbed[])]
 const STREET: readonly string[] = ['dad', 'mate', 'kiosk', 'neighbour']
 export const isStreet = (who: string): who is PersonId => STREET.includes(who)
 

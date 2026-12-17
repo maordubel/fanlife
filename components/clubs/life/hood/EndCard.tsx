@@ -102,8 +102,9 @@ export function EndCard({w, card, club, page, onClose, rival = null, onAlbum, on
         <div className={css.lgEndText}>
           <p className={css.lgKicker}>{w('story.end.kicker')}</p>
           <h1 className={css.lgH1}>{ask}</h1>
-          <p className={css.lgEndBecame}>{w(card.becameKey)}</p>
+          <p className={css.lgEndBecame}>{[card.roleKey ? w(card.roleKey) : w(card.becameKey), card.identityKey ? w(card.identityKey) : null].filter(Boolean).join(' · ')}</p>
           <p className={css.lgEndLine}>{w(card.becameLineKey)}</p>
+          <p className={css.lgEndLine}>{w(card.wealthKey)} {w(card.loveKey)} {w(card.kidsKey)}</p>
           <p className={css.lgEndLine}>{w(card.companyKey)}</p>
           <p className={css.lgEndLine}>{line}</p>
           {rival && <p>{w(rival)}</p>}

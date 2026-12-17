@@ -4650,6 +4650,293 @@
    ]
   },
   {
+   "id": "love-first",
+   "sourceRef": [
+    "GOLD-EXTRA:love-money",
+    "owner-2026-12-17:first-love"
+   ],
+   "clubId": "every-club",
+   "age": [
+    19,
+    24
+   ],
+   "truthMode": "fictional",
+   "castIds": [
+    "home",
+    "partner"
+   ],
+   "placeId": "where the person stands",
+   "prerequisites": [],
+   "night": null,
+   "choices": [
+    {
+     "id": "room",
+     "act": null,
+     "bridge": null,
+     "keeps": [],
+     "next": null
+    },
+    {
+     "id": "bring",
+     "act": "find-my-people",
+     "bridge": null,
+     "keeps": [],
+     "next": null
+    },
+    {
+     "id": "match",
+     "act": null,
+     "bridge": null,
+     "keeps": [],
+     "next": null
+    }
+   ],
+   "fallback": "walk away: nothing is lost; the person greets with a gesture",
+   "callbackIds": [],
+   "qaCases": [
+    "tests/life-drama.test.ts"
+   ]
+  },
+  {
+   "id": "love-ask",
+   "sourceRef": [
+    "GOLD-EXTRA:love-money",
+    "owner-2026-12-17:marry"
+   ],
+   "clubId": "every-club",
+   "age": [
+    26,
+    34
+   ],
+   "truthMode": "fictional",
+   "castIds": [
+    "home",
+    "partner"
+   ],
+   "placeId": "where the person stands",
+   "prerequisites": [
+    "love:with"
+   ],
+   "night": null,
+   "choices": [
+    {
+     "id": "marry",
+     "act": null,
+     "bridge": null,
+     "keeps": [
+      "wedding-scarf"
+     ],
+     "next": null
+    },
+    {
+     "id": "together",
+     "act": null,
+     "bridge": null,
+     "keeps": [],
+     "next": null
+    },
+    {
+     "id": "end",
+     "act": null,
+     "bridge": null,
+     "keeps": [],
+     "next": null
+    }
+   ],
+   "fallback": "walk away: nothing is lost; the person greets with a gesture",
+   "callbackIds": [],
+   "qaCases": [
+    "tests/life-drama.test.ts"
+   ]
+  },
+  {
+   "id": "love-single",
+   "sourceRef": [
+    "GOLD-EXTRA:love-money",
+    "owner-2026-12-17:single"
+   ],
+   "clubId": "every-club",
+   "age": [
+    27,
+    45
+   ],
+   "truthMode": "fictional",
+   "castIds": [
+    "home",
+    "mate"
+   ],
+   "placeId": "where the person stands",
+   "prerequisites": [
+    "love:status"
+   ],
+   "night": null,
+   "choices": [
+    {
+     "id": "own",
+     "act": null,
+     "bridge": null,
+     "keeps": [],
+     "next": null
+    },
+    {
+     "id": "ask",
+     "act": null,
+     "bridge": null,
+     "keeps": [],
+     "next": null
+    }
+   ],
+   "fallback": "walk away: nothing is lost; the person greets with a gesture",
+   "callbackIds": [],
+   "qaCases": [
+    "tests/life-drama.test.ts"
+   ]
+  },
+  {
+   "id": "love-child",
+   "sourceRef": [
+    "GOLD-EXTRA:love-money",
+    "owner-2026-12-17:child"
+   ],
+   "clubId": "every-club",
+   "age": [
+    28,
+    38
+   ],
+   "truthMode": "fictional",
+   "castIds": [
+    "home",
+    "partner"
+   ],
+   "placeId": "where the person stands",
+   "prerequisites": [
+    "love:with"
+   ],
+   "night": null,
+   "choices": [
+    {
+     "id": "yes",
+     "act": null,
+     "bridge": null,
+     "keeps": [],
+     "next": null
+    },
+    {
+     "id": "god",
+     "act": null,
+     "bridge": null,
+     "keeps": [],
+     "next": null
+    },
+    {
+     "id": "none",
+     "act": null,
+     "bridge": null,
+     "keeps": [],
+     "next": null
+    }
+   ],
+   "fallback": "walk away: nothing is lost; the person greets with a gesture",
+   "callbackIds": [],
+   "qaCases": [
+    "tests/life-drama.test.ts"
+   ]
+  },
+  {
+   "id": "money-offer",
+   "sourceRef": [
+    "GOLD-EXTRA:love-money",
+    "owner-2026-12-17:money"
+   ],
+   "clubId": "every-club",
+   "age": [
+    29,
+    42
+   ],
+   "truthMode": "fictional",
+   "castIds": [
+    "dad"
+   ],
+   "placeId": "where the person stands",
+   "prerequisites": [],
+   "night": null,
+   "choices": [
+    {
+     "id": "take",
+     "act": null,
+     "bridge": null,
+     "keeps": [],
+     "next": null
+    },
+    {
+     "id": "own",
+     "act": null,
+     "bridge": null,
+     "keeps": [],
+     "next": null
+    },
+    {
+     "id": "stay",
+     "act": null,
+     "bridge": null,
+     "keeps": [],
+     "next": null
+    }
+   ],
+   "fallback": "walk away: nothing is lost; the person greets with a gesture",
+   "callbackIds": [],
+   "qaCases": [
+    "tests/life-drama.test.ts"
+   ]
+  },
+  {
+   "id": "money-broke",
+   "sourceRef": [
+    "GOLD-EXTRA:love-money",
+    "owner-2026-12-17:poor"
+   ],
+   "clubId": "every-club",
+   "age": [
+    22,
+    30
+   ],
+   "truthMode": "fictional",
+   "castIds": [
+    "mate"
+   ],
+   "placeId": "where the person stands",
+   "prerequisites": [],
+   "night": null,
+   "choices": [
+    {
+     "id": "borrow",
+     "act": null,
+     "bridge": null,
+     "keeps": [],
+     "next": null
+    },
+    {
+     "id": "sell",
+     "act": null,
+     "bridge": null,
+     "keeps": [],
+     "next": null
+    },
+    {
+     "id": "miss",
+     "act": null,
+     "bridge": null,
+     "keeps": [],
+     "next": null
+    }
+   ],
+   "fallback": "walk away: nothing is lost; the person greets with a gesture",
+   "callbackIds": [],
+   "qaCases": [
+    "tests/life-drama.test.ts"
+   ]
+  },
+  {
    "id": "w-b00",
    "sourceRef": [
     "the-worker:lib/life/content/screenplay/scenes.json#B00",

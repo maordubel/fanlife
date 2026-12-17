@@ -87,3 +87,28 @@ describe('LIFE × THE ALBUM', () => {
     expect(w.pages[0]!.slots[0]!.best).toBe('silver')
   })
 })
+
+describe('love, money and the life he holds (17.12.2026)', () => {
+  it('single, together, married; his own child, a godchild, none; rich to broke: all reachable, all with words', async () => {
+    const {LOVE} = await import('@/lib/life/hood/story/drama/love')
+    const {wealthOf, loveOf, kidsOf, WEALTH, LOVE_END} = await import('@/lib/life/hood/story/ending')
+    const set = (fx: readonly {flag?: string; v?: unknown}[]) => Object.fromEntries(fx.filter(e => e.flag).map(e => [e.flag!, e.v ?? true]))
+    const all = LOVE.flatMap(d => d.choices.map(c => set((c.fx ?? []) as {flag?: string; v?: unknown}[])))
+    expect(new Set(all.map(f => f['love:status']).filter(Boolean))).toEqual(new Set(['partner', 'single', 'married', 'together']))
+    expect(new Set(all.map(f => f['love:kids']).filter(Boolean))).toEqual(new Set(['own', 'godchild', 'none']))
+    const L = (flags: Record<string, unknown>) => ({flags, keeps: [], bonds: {}} as Pick<StoryState, 'flags' | 'keeps' | 'bonds'>)
+    expect(loveOf(L({}))).toBe('single'); expect(loveOf(L({'love:status': 'married'}))).toBe('married'); expect(loveOf(L({'love:with': true}))).toBe('together')
+    expect(kidsOf(L({'story:parent': true}))).toBe('own'); expect(kidsOf(L({'story:parent': true, 'love:kids': 'godchild'}))).toBe('godchild'); expect(kidsOf(L({}))).toBe('none')
+    expect(wealthOf({...L({}), money: 50})).toBe('rich'); expect(wealthOf({...L({'flat:behind': true}), money: 3})).toBe('broke')
+    expect(wealthOf({...L({}), money: 20})).toBe('comfortable'); expect(wealthOf({...L({}), money: 6})).toBe('getting-by')
+    for (const w of WEALTH) expect(STORY_WORDS[`story.end.wealth.${w}`]).toBeTruthy()
+    for (const l of LOVE_END) expect(STORY_WORDS[`story.end.love.${l}`]).toBeTruthy()
+    for (const k of ['own', 'godchild', 'none']) expect(STORY_WORDS[`story.end.kids.${k}`]).toBeTruthy()
+  })
+  it('the end card names the career he holds today (police officer, owner, lower-league footballer …)', async () => {
+    const {PATHS} = await import('@/lib/life/hood/story/script/paths')
+    const job07 = PATHS.find(p => p.code === 'JOB07')!
+    const c = endCard({done: [...job07.stages, LAST], flags: {}, keeps: [], bonds: {}}, {club: 'C', nights: {}, ending: 'tie'})!
+    expect(c.roleKey).toBe('story.path.JOB07'); expect(STORY_WORDS[c.roleKey!]).toBe('Police officer')
+  })
+})
