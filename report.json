@@ -1,0 +1,382 @@
+{
+ "panathinaikos": {
+  "errors": [],
+  "shots": [
+   "/tmp/life-city/panathinaikos-1-home.jpg",
+   "/tmp/life-city/panathinaikos-2-kiosk.jpg",
+   "/tmp/life-city/panathinaikos-3-corner.jpg",
+   "/tmp/life-city/panathinaikos-4-cafe.jpg",
+   "/tmp/life-city/panathinaikos-5-bus.jpg",
+   "/tmp/life-city/panathinaikos-6-pitch.jpg",
+   "/tmp/life-city/panathinaikos-7-school.jpg",
+   "/tmp/life-city/panathinaikos-8-park.jpg",
+   "/tmp/life-city/panathinaikos-9-club-store.jpg",
+   "/tmp/life-city/panathinaikos-10-ground.jpg"
+  ],
+  "settled": true,
+  "info": {
+   "city": true,
+   "paths": 350,
+   "cars": 143,
+   "start": {
+    "x": 10.100000000000001,
+    "z": -10.8
+   },
+   "goal": {
+    "x": 0,
+    "z": -511.5,
+    "r": 3.5
+   }
+  },
+  "gl": {
+   "lateWarm": 183,
+   "programs": 188,
+   "calls": 808,
+   "triangles": 3472421,
+   "ms": 56.2,
+   "fps": 18,
+   "scale": 1,
+   "mirror": 1,
+   "textures": 342,
+   "geometries": 765,
+   "dry": false,
+   "wet": 0.08,
+   "lens": {
+    "x": 9.92,
+    "y": 1.86,
+    "z": -7.15,
+    "near": 1.6,
+    "fov": 56.5,
+    "arm": 1
+   },
+   "clock": "12:30"
+  },
+  "profile": [
+   {
+    "name": "Scene/district/district-town-fronts/Mesh BufferGeometry 244t x1655",
+    "tris": 403820,
+    "n": 1,
+    "skinned": false
+   },
+   {
+    "name": "Scene/district/district-town-fronts/Mesh PlaneGeometry 80t x399",
+    "tris": 164400,
+    "n": 5,
+    "skinned": false
+   },
+   {
+    "name": "Scene/district/Mesh BoxGeometry 12t x812",
+    "tris": 120588,
+    "n": 12,
+    "skinned": false
+   },
+   {
+    "name": "Scene/Mesh CapsuleGeometry 408t x144",
+    "tris": 117504,
+    "n": 2,
+    "skinned": false
+   },
+   {
+    "name": "Scene/district/Mesh CylinderGeometry 32t x465",
+    "tris": 117280,
+    "n": 2,
+    "skinned": false
+   },
+   {
+    "name": "Scene/district/district-town-fronts/Mesh PlaneGeometry 48t x1608",
+    "tris": 115776,
+    "n": 2,
+    "skinned": false
+   },
+   {
+    "name": "Scene/district/district-orange-leaves BufferGeometry 92t x1218",
+    "tris": 112056,
+    "n": 1,
+    "skinned": false
+   },
+   {
+    "name": "Scene/district/district-orange IcosahedronGeometry 80t x1218",
+    "tris": 97440,
+    "n": 1,
+    "skinned": false
+   },
+   {
+    "name": "Scene/district/district-balcony BoxGeometry 12t x6331",
+    "tris": 75972,
+    "n": 1,
+    "skinned": false
+   },
+   {
+    "name": "Scene/district/district-town-fronts/Mesh BoxGeometry 12t x1057",
+    "tris": 70572,
+    "n": 2,
+    "skinned": false
+   },
+   {
+    "name": "Scene/district/Mesh CylinderGeometry 28t x1218",
+    "tris": 68208,
+    "n": 2,
+    "skinned": false
+   },
+   {
+    "name": "Scene/district/Mesh SphereGeometry 140t x465",
+    "tris": 65100,
+    "n": 1,
+    "skinned": false
+   }
+  ],
+  "home": {
+   "x": 14.822899764157295,
+   "z": -12.618230567731635
+  },
+  "kiosk": {
+   "x": -55.43597765270952,
+   "z": 33.510440353665814
+  },
+  "corner": {
+   "x": 5.627286856604994,
+   "z": -266.7168152274556
+  },
+  "cafe": {
+   "x": -40.42514057284345,
+   "z": -205.391677093535
+  },
+  "bus": {
+   "x": -40.125140572843456,
+   "z": -206.79167709353501
+  },
+  "pitch": {
+   "x": 94.85179640265908,
+   "z": -335.19947531956774
+  },
+  "school": {
+   "x": -66.52528855926752,
+   "z": -586.6910875028536
+  },
+  "park": {
+   "x": -145.69457908760089,
+   "z": -62.5375207917205
+  },
+  "club-store": {
+   "x": -51.76711969592722,
+   "z": -524.6773643937029
+  },
+  "ground": {
+   "x": 3.25,
+   "z": -513
+  },
+  "glBefore": {
+   "lateWarm": 240,
+   "programs": 232,
+   "calls": 1463,
+   "triangles": 1987041,
+   "ms": 164.7,
+   "fps": 6,
+   "scale": 1,
+   "mirror": 1,
+   "textures": 446,
+   "geometries": 1802,
+   "dry": false,
+   "wet": 0.08,
+   "lens": {
+    "x": -8.46,
+    "y": 2.03,
+    "z": 9.9,
+    "near": 0.05,
+    "fov": 40,
+    "arm": 1
+   },
+   "clock": "12:30"
+  }
+ },
+ "hapoel-tel-aviv": {
+  "errors": [],
+  "shots": [
+   "/tmp/life-city/hapoel-tel-aviv-1-home.jpg",
+   "/tmp/life-city/hapoel-tel-aviv-2-kiosk.jpg",
+   "/tmp/life-city/hapoel-tel-aviv-3-corner.jpg",
+   "/tmp/life-city/hapoel-tel-aviv-4-cafe.jpg",
+   "/tmp/life-city/hapoel-tel-aviv-5-bus.jpg",
+   "/tmp/life-city/hapoel-tel-aviv-6-pitch.jpg",
+   "/tmp/life-city/hapoel-tel-aviv-7-school.jpg",
+   "/tmp/life-city/hapoel-tel-aviv-8-park.jpg",
+   "/tmp/life-city/hapoel-tel-aviv-9-club-store.jpg",
+   "/tmp/life-city/hapoel-tel-aviv-10-ground.jpg"
+  ],
+  "settled": true,
+  "info": {
+   "city": true,
+   "paths": 1726,
+   "cars": 330,
+   "start": {
+    "x": 31.8,
+    "z": 2.7
+   },
+   "goal": {
+    "x": 0,
+    "z": -1602,
+    "r": 3.5
+   }
+  },
+  "gl": {
+   "lateWarm": 179,
+   "programs": 178,
+   "calls": 818,
+   "triangles": 3711196,
+   "ms": 30.7,
+   "fps": 33,
+   "scale": 1,
+   "mirror": 1,
+   "textures": 285,
+   "geometries": 1588,
+   "dry": false,
+   "wet": 0.08,
+   "lens": {
+    "x": 32.81,
+    "y": 3.52,
+    "z": 7.91,
+    "near": 1.6,
+    "fov": 58,
+    "arm": 1
+   },
+   "clock": "12:30"
+  },
+  "profile": [
+   {
+    "name": "Scene/Mesh CapsuleGeometry 408t x331",
+    "tris": 270096,
+    "n": 2,
+    "skinned": false
+   },
+   {
+    "name": "Scene/district/district-tree-leaves BufferGeometry 92t x1861",
+    "tris": 171212,
+    "n": 1,
+    "skinned": false
+   },
+   {
+    "name": "Scene/district/Mesh IcosahedronGeometry 80t x1861",
+    "tris": 148880,
+    "n": 1,
+    "skinned": false
+   },
+   {
+    "name": "Scene/district/Mesh SphereGeometry 140t x980",
+    "tris": 137200,
+    "n": 1,
+    "skinned": false
+   },
+   {
+    "name": "Scene/district/Mesh CylinderGeometry 32t x980",
+    "tris": 133760,
+    "n": 2,
+    "skinned": false
+   },
+   {
+    "name": "Scene/district/district-town-fronts/Mesh BufferGeometry 396t x311",
+    "tris": 123156,
+    "n": 1,
+    "skinned": false
+   },
+   {
+    "name": "Scene/district/district-town-fronts/Mesh BufferGeometry 244t x496",
+    "tris": 121024,
+    "n": 1,
+    "skinned": false
+   },
+   {
+    "name": "Scene/district/district-town-fronts/Mesh CylinderGeometry 72t x1249",
+    "tris": 89928,
+    "n": 1,
+    "skinned": false
+   },
+   {
+    "name": "Scene/Mesh CylinderGeometry 56t x1324",
+    "tris": 74144,
+    "n": 1,
+    "skinned": false
+   },
+   {
+    "name": "Scene/district/district-parapet BoxGeometry 12t x6079",
+    "tris": 72948,
+    "n": 1,
+    "skinned": false
+   },
+   {
+    "name": "Scene/district/Mesh BoxGeometry 12t x679",
+    "tris": 69720,
+    "n": 16,
+    "skinned": false
+   },
+   {
+    "name": "Scene/district/district-buildings BufferGeometry 63579t",
+    "tris": 63579,
+    "n": 1,
+    "skinned": false
+   }
+  ],
+  "home": {
+   "x": 91.68895031332863,
+   "z": 3.4368286099541736
+  },
+  "kiosk": {
+   "x": 13.239342519178862,
+   "z": 1.8473646628401372
+  },
+  "corner": {
+   "x": 283.0542505906891,
+   "z": -403.7995813632582
+  },
+  "cafe": {
+   "x": 289.4000132023603,
+   "z": -387.9081247539735
+  },
+  "bus": {
+   "x": 261.30143791370983,
+   "z": -830.7847791304122
+  },
+  "pitch": {
+   "x": 91.73508375584848,
+   "z": -448.69634780808
+  },
+  "school": {
+   "x": 74.41104968667136,
+   "z": 78.46317139004583
+  },
+  "park": {
+   "x": 187.29956475165125,
+   "z": -731.4533518242305
+  },
+  "club-store": {
+   "x": 43.772411829056104,
+   "z": -1262.441764634382
+  },
+  "ground": {
+   "x": 55.56011699038285,
+   "z": -1603.3139656381666
+  },
+  "glBefore": {
+   "lateWarm": 428,
+   "programs": 235,
+   "calls": 1676,
+   "triangles": 1781180,
+   "ms": 160.2,
+   "fps": 6,
+   "scale": 1,
+   "mirror": 1,
+   "textures": 440,
+   "geometries": 1918,
+   "dry": false,
+   "wet": 0.08,
+   "lens": {
+    "x": -8.45,
+    "y": 1.99,
+    "z": 9.92,
+    "near": 0.05,
+    "fov": 40,
+    "arm": 1
+   },
+   "clock": "12:30"
+  }
+ }
+}
