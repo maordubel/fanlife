@@ -549,7 +549,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
     const cityTex = (t: THREE.Texture) => { const c = keep(t.clone()); c.wrapS = c.wrapT = THREE.RepeatWrapping; c.repeat.set(1, 1); c.needsUpdate = true; return c }
     districtDress = dressDistrict({scene, district: level.hood.city.district, lots: level.hood.city.lots, night, lite, keep, rnd: seeded(spec.seed ^ 0xc17),
       roadMat: keep(ground('asphalt', new THREE.MeshStandardMaterial({map: cityTex(asphalt), roughness: wet ? 0.16 : 0.4, metalness: wet ? 0.5 : 0.2, polygonOffset: true, polygonOffsetFactor: -2}))),
-      paveMat: keep(ground('slabs', new THREE.MeshStandardMaterial({map: cityTex(tile), roughness: wet ? 0.3 : 0.8}))), facadeTex: noiseTex('#ffffff', 22, [1, 1]), plaster, banned: h => bannedColour(h, skin), year: level.hood.year ?? null, town: CLUB_TOWN[spec.skin] === 'tlv' ? 'tlv' : CLUB_TOWN[spec.skin] === 'ath' ? 'ath' : 'other'})
+      paveMat: keep(ground('slabs', new THREE.MeshStandardMaterial({map: cityTex(tile), roughness: wet ? 0.3 : 0.8}))), facadeTex: noiseTex('#ffffff', 22, [1, 1]), plaster, banned: h => bannedColour(h, skin), year: level.hood.year ?? null, town: CLUB_TOWN[spec.skin] === 'tlv' ? 'tlv' : CLUB_TOWN[spec.skin] === 'ath' ? 'ath' : 'other', glowTex})
     addGround(level.goal.z - 51, level.goal.z - 7)
   } else if (level.place === 'street') {
     addRoad(level.half, level.walk)

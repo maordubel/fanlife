@@ -42,7 +42,7 @@ try {
       await sleep(1200) } return false }
     r.settled = await settle()
     r.info = await ev(() => { const h = window.__hood; return {city: !!h.level.hood?.city, paths: h.level.paths?.length ?? 0, cars: h.level.cars.length, start: h.level.start, goal: h.level.goal} })
-    await sleep(6000); r.gl = await ev(() => window.__hoodGl?.() ?? null)
+    await sleep(6000); r.gl = await ev(() => window.__hoodGl?.() ?? null); r.profile = await ev(() => { try { return (window.__hoodProfile?.() ?? []).slice(0, 12) } catch { return null } })
     const rooms = await ev(() => window.__hood.level.hood.city.district.rooms.map(q => ({id: q.id, door: q.door, face: q.face})))
     const want = ['home', 'kiosk', 'corner', 'cafe', 'bus', 'pitch', 'school', 'park', 'club-store', 'ground']
     let n = 0

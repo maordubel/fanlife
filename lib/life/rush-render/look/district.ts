@@ -7,7 +7,7 @@
 import * as THREE from 'three'
 import type {District, DBuilding} from '@/lib/life/hood/district/build'
 import type {Rect} from '@/lib/life/rush/level'
-import {shopTexture} from './town'
+import {dressTown, shopTexture, type Front as TownFront} from './town'
 import {DUSK} from './dusk'
 import {facadeMetres, flowFits, flowPieces, flowSize, flowUrl, loadFlowManifest, type FlowPiece} from './flowArt'
 import {yellowBanned} from '@/lib/brand/yellowBan'
@@ -22,6 +22,8 @@ export type DistrictCtx = {
   cityTex?: (name: string, metres: number, unit: number) => THREE.Texture
   /** the street's year (the ground's look by era, the tram) and its town (which trees line the kerb) */
   year: number | null; town: 'tlv' | 'ath' | 'other'
+  /** the stage's soft glow sprite (the town's lamps and signs use it) */
+  glowTex?: THREE.Texture
 }
 
 /** a ribbon along a polyline, `w` wide, laid flat at height `y`; uv in metres of world (so overlapping ribbons agree) */
@@ -180,7 +182,10 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
     mk(keep(new THREE.MeshStandardMaterial({color: x.night ? '#2a2f3c' : '#5d6b7d', roughness: 0.2, metalness: 0.5})), wins.filter(w => !w.lit))
   }
 
-  dressFronts(x, G, walls, roofs, d)
+  // the walls nearest the walk wear the town's own fronts (town.ts: its balconies, awnings, shutters, doors, laundry,
+  // plants and units, built for the made-up street), carried onto the real walls; the rest the light ones below
+  const towned = dressTownFronts(x, G, walls, d)
+  dressFronts(x, G, walls.slice(towned), roofs, d)
   void dressPictures(x, G, picWalls, d)
 
   /* lamps along the pavements, every 26 m, on the kerb side */
@@ -206,7 +211,7 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   dressCharacter(x, G, d)
   const bus = dressBus(x, G, d)
   dressKerbs(x, G, d)
-  return {group: G, lamps, update: (t, ride) => bus?.(t, ride ?? null), dispose() { x.scene.remove(G) }}
+  return {group: G, lamps, update: (t, ride) => { bus?.(t, ride ?? null); townUpdate?.({x: 0, z: 0}, t, 1 / 60) }, dispose() { x.scene.remove(G) }}
 }
 
 
@@ -572,9 +577,55 @@ function dressKerbs(x: DistrictCtx, G: THREE.Group, d: District) {
   const box = new THREE.BoxGeometry(1, 1, 1)
   bodies.forEach((list, i) => batch(G, keep, box.clone(), std(paints[i]!, {metalness: 0.35}), list, !lite, 'district-parked'))
   batch(G, keep, box.clone(), std('#2a3038', {roughness: 0.1, metalness: 0.6}), cabins)
-  batch(G, keep, new THREE.CylinderGeometry(1, 1, 1, 12), std('#141518'), wheels)
+  batch(G, keep, new THREE.CylinderGeometry(1, 1, 1, 8), std('#141518'), wheels)
   batch(G, keep, new THREE.CylinderGeometry(0.5, 0.45, 1, 10), std(x.town === 'ath' ? '#5f7a5a' : '#6b6f75'), bins, false, 'district-bin')
   batch(G, keep, box.clone(), std(x.town === 'ath' ? '#a8453a' : '#3a5a7a', {metalness: 0.3}), scoot, false, 'district-scooter')
   batch(G, keep, box.clone(), std(x.town === 'ath' ? '#7d8a6e' : '#c9bfa8'), kiosks, !lite, 'district-kiosk')
   batch(G, keep, box.clone(), std('#3d4249'), kroof)
+}
+
+
+/* ───────────── the town's own fronts on the real walls: town.ts builds them on a made-up straight row (every wall laid
+   end to end on one side), and each piece is then carried to its real wall by that wall's own placement ───────────── */
+let townUpdate: ((sim: {x: number; z: number}, t: number, dt: number) => void) | null = null
+function dressTownFronts(x: DistrictCtx, G: THREE.Group, walls: Wall[], d: District): number {
+  if (!x.glowTex || x.town === 'other' || !walls.length) return 0
+  const route = d.route ?? []
+  if (route.length > 1) { const dr = (w: Wall) => { const m = {x: (w.a.x + w.e.x) / 2, z: (w.a.z + w.e.z) / 2}; let b = Infinity; for (const r of route) b = Math.min(b, Math.abs(r.x - m.x) + Math.abs(r.z - m.z)); return b }; const k = new Map(walls.map(w => [w, dr(w)])); walls.sort((a, b) => k.get(a)! - k.get(b)!) }
+  const N = Math.min(walls.length, x.lite ? 160 : 360), WALK = 8
+  const fake = {half: 4, walk: WALK, bounds: {x0: -40, x1: 40, z0: -2, z1: 0}, goal: {x: 0, z: -1, r: 1}, crossings: [], side: 0, start: {x: 0, z: 0}, areas: [], blocks: []} as unknown as import('@/lib/life/rush/level').Level
+  const holder = new THREE.Group()
+  let town: ReturnType<typeof dressTown>
+  try { town = dressTown({scene: holder, level: fake, town: x.town, clubId: d.club, lite: x.lite, year: x.year, keep: x.keep, rnd: x.rnd, glowTex: x.glowTex, banned: x.banned, taken: []}) } catch { return 0 }
+  const list: TownFront[] = [], slots: {z0: number; z1: number; M: THREE.Matrix4}[] = []
+  let z = -10
+  const up = new THREE.Vector3(0, 1, 0)
+  for (const w of walls.slice(0, N)) {
+    const zc = z - w.L / 2
+    list.push({s: 1, zc, W: w.L, H: w.h, floors: w.storeys})
+    // the wall's placement: local x = WALK is the wall, −x is out toward the street, z runs along it
+    const n = new THREE.Vector3(w.nx, 0, w.nz), t = new THREE.Vector3((w.e.x - w.a.x) / w.L, 0, (w.e.z - w.a.z) / w.L)
+    if (w.nx * t.z - w.nz * t.x > 0) t.negate()
+    const R = new THREE.Matrix4().makeBasis(n.clone().negate(), up, t)
+    const M = new THREE.Matrix4().makeTranslation((w.a.x + w.e.x) / 2, 0, (w.a.z + w.e.z) / 2).multiply(R).multiply(new THREE.Matrix4().makeTranslation(-WALK, 0, -zc))
+    slots.push({z0: zc - w.L / 2 - 2.9, z1: zc + w.L / 2 + 2.9, M})
+    z -= w.L + 6
+  }
+  try { town.fronts(list) } catch { return 0 }
+  const root = holder.getObjectByName('town'); if (!root || !root.children.length) return 0
+  const fg = root.children[root.children.length - 1]!
+  const slotAt = (lz: number) => { let lo = 0, hi = slots.length - 1; while (lo <= hi) { const mid = (lo + hi) >> 1, s = slots[mid]!; if (lz > s.z1) hi = mid - 1; else if (lz < s.z0) lo = mid + 1; else return s } return null }
+  const m4 = new THREE.Matrix4(), p3 = new THREE.Vector3()
+  fg.traverse(o => {
+    const im = o as THREE.InstancedMesh
+    if (im.isInstancedMesh) {
+      for (let i = 0; i < im.count; i++) { im.getMatrixAt(i, m4); p3.setFromMatrixPosition(m4); const s = slotAt(p3.z); if (!s) { m4.makeScale(0, 0, 0); im.setMatrixAt(i, m4); continue } im.setMatrixAt(i, m4.premultiply(s.M)) }
+      im.instanceMatrix.needsUpdate = true; im.frustumCulled = false; return
+    }
+    const ls = o as THREE.LineSegments
+    if (ls.isLineSegments) { const a = ls.geometry.attributes.position as THREE.BufferAttribute; for (let i = 0; i < a.count; i++) { p3.fromBufferAttribute(a, i); const s = slotAt(p3.z); if (s) { p3.applyMatrix4(s.M); a.setXYZ(i, p3.x, p3.y, p3.z) } } a.needsUpdate = true; ls.frustumCulled = false }
+  })
+  root.remove(fg); G.add(fg); fg.name = 'district-town-fronts'
+  townUpdate = (sim, t, dt) => { try { town.update(sim, t, dt) } catch { /* the laundry keeps still */ } }
+  return N
 }
