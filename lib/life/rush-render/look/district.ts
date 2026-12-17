@@ -603,6 +603,20 @@ function dressSmiles(x: DistrictCtx, G: THREE.Group, d: District): (t: number) =
   } else if (tlv) {
     const crates: Put[][] = [[], []]
     for (const k of kBody) for (let j = 0; j < 4; j++) { const s2 = Math.sin(k.ry ?? 0), c2 = Math.cos(k.ry ?? 0), ox = -(1.5 + (j % 2) * 0.45), oy = 0.15 + Math.floor(j / 2) * 0.3; crates[j % 2]!.push({x: k.x + c2 * ox * 1.1, y: oy, z: k.z - s2 * ox * 1.1, ry: k.ry, sx: 0.42, sy: 0.28, sz: 0.32}) }
+    // bicycles leaning on the lamp posts and railings (the city rides); from 2018 the rental scooters dropped anywhere
+    const frames: Put[] = [], wheelsB: Put[] = [], scoots: Put[] = []
+    for (const st of d.streets) { if (st.road <= 0) continue; for (const sd of [1, -1]) for (const q of every(st.p, 31, sd * (st.road / 2 + 0.5), 9 + r() * 20)) { if (!near(q, 70) || r() < 0.45) continue
+      if ((x.year ?? 0) >= 2018 && r() < 0.4) { scoots.push({x: q.x, y: 0.5, z: q.z, ry: q.ry + 0.6 + r(), rz: 0.18, sx: 0.12, sy: 1, sz: 0.9}); continue }
+      const ry = q.ry + (r() - 0.5) * 0.3; frames.push({x: q.x, y: 0.62, z: q.z, ry, rz: 0.12, sx: 0.04, sy: 0.5, sz: 0.95})
+      for (const o of [-0.52, 0.52]) wheelsB.push({x: q.x + Math.sin(ry) * o, y: 0.36, z: q.z + Math.cos(ry) * o, ry: ry + Math.PI / 2, sx: 0.34, sy: 0.34, sz: 0.34}) } }
+    batch(G, keep, box.clone(), std(old ? '#7a2f2a' : '#2b2d31', {metalness: 0.5}), frames, false, 'district-bicycles')
+    batch(G, keep, new THREE.TorusGeometry(1, 0.08, 4, 14), std('#1b1c1e'), wheelsB)
+    batch(G, keep, box.clone(), std('#2f7a5a', {metalness: 0.3}), scoots, false, 'district-rental-scooters')
+    // the promenade's white totem with the sea's wave on it, where the walk comes onto the promenade (THE WORKER: promenade)
+    const band = d.streets.find(st => st.kind === 'promenade' && st.road === 0)
+    if (band && band.p.length > 1) { const a = band.p[0]!, b = band.p[1]!, ry = Math.atan2(b.x - a.x, b.z - a.z), nx = Math.cos(ry), nz = -Math.sin(ry), o = band.walk - 1
+      const wave = canvas(64, 192, g => { g.fillStyle = '#f2efe8'; g.fillRect(0, 0, 64, 192); g.fillStyle = '#2f6fa0'; g.beginPath(); g.arc(32, 140, 16, 3.14, 6.28); g.fill(); g.strokeStyle = '#2f6fa0'; g.lineWidth = 3; for (let k = 0; k < 3; k++) { g.beginPath(); g.moveTo(10, 160 + k * 7); g.bezierCurveTo(22, 154 + k * 7, 42, 166 + k * 7, 54, 160 + k * 7); g.stroke() } g.fillStyle = 'rgba(60,60,60,.5)'; for (let k = 0; k < 6; k++) g.fillRect(14, 22 + k * 12, 36 - (k % 3) * 6, 4) }, keep)
+      batch(G, keep, box.clone(), keep(new THREE.MeshStandardMaterial({map: wave, roughness: 0.6})), [{x: a.x + nx * o, y: 1.7, z: a.z + nz * o, ry, sx: 0.7, sy: 3.4, sz: 0.25}], !lite, 'district-promenade-totem') }
     batch(G, keep, box.clone(), std('#2f5f9a', {roughness: 0.5}), crates[0]!, false, 'district-crates')
     batch(G, keep, box.clone(), std('#b8342a', {roughness: 0.5}), crates[1]!)
   }
@@ -684,7 +698,8 @@ function dressSkyline(x: DistrictCtx, G: THREE.Group, d: District) {
         break
       case 'tower': default: { // one tall slab (Shalom Meir Tower, Athens Tower): its window bands lit at night
         const w = m.height > 120 ? 34 : 26
-        add(new THREE.BoxGeometry(w, m.height, w * 0.8), mat('#b8b3a6', D), m.height / 2)
+        // lit a little from within its haze, so its shaded face reads as far away, not as a dark slab
+        add(new THREE.BoxGeometry(w, m.height, w * 0.8), mat('#c9c4b8', D, {emissive: new THREE.Color('#c9c4b8').lerp(haze, 0.5), emissiveIntensity: 0.45}), m.height / 2)
         if (x.night) add(new THREE.BoxGeometry(w + 0.4, m.height * 0.92, w * 0.8 + 0.4), x.keep(new THREE.MeshBasicMaterial({color: '#ffdcae', fog: false, transparent: true, opacity: 0.18})), m.height / 2)
       }
     }
