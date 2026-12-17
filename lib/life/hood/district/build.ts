@@ -25,7 +25,8 @@ export type StreetClass = 'primary' | 'secondary' | 'tertiary' | 'residential' |
 /** the street's character, from its real name: the seafront promenade, a planted boulevard, or an ordinary street */
 export type StreetKind = 'promenade' | 'boulevard' | 'street'
 export type DStreet = {id: number; name: string | null; cls: StreetClass; kind: StreetKind; /** carriageway width, metres */ road: number; /** pavement each side */ walk: number; oneway: boolean; p: V[]}
-export type DBuilding = {id: number; p: V[]; h: number; levels: number; kind: 'flat' | 'shop' | 'civic' | 'industrial' | 'fill'}
+/** where a building comes from: OpenStreetMap, Overture's ML footprints, or a stand-in in a street wall; and how its height was found */
+export type DBuilding = {id: number; p: V[]; h: number; levels: number; kind: 'flat' | 'shop' | 'civic' | 'industrial' | 'fill'; src?: 'osm' | 'ml' | 'fill'; hm?: 'source' | 'floors' | 'fallback'}
 export type DGreen = {id: number; kind: 'park' | 'pitch' | 'playground' | 'trees' | 'beach'; name: string | null; p: V[]}
 export type RoomId = 'home' | 'kiosk' | 'corner' | 'school' | 'pitch' | 'ground' | 'cafe' | 'club-store' | 'fanlife-store' | 'ticket' | 'station' | 'workshop' | 'park' | 'training' | 'office' | 'media' | 'business' | 'bus' | 'adult-home' | 'flat-cheap' | 'flat-average' | 'flat-luxury' | 'hall'
 export type DRoom = {id: RoomId; basis: 'osm' | 'design' | 'profile'; osm: number | null; name: string | null
@@ -126,7 +127,7 @@ const kindOf = (t: OsmTags): DBuilding['kind'] => {
 }
 
 /** `route`: the way the walk really goes (owner's choice), home first and the ground last; the district is the land either side of it. Absent, the straight line. */
-export type DistrictInput = {osm: OsmExtract; home: V; ground: V; route?: V[]; /** the city drawn closer together (owner, 17.12.2026: "shrink each city sensibly … the right walk, the right surroundings"): distances times this, street widths and storeys kept */ squeeze?: number; /** the city profile's landmarks (OSM metres) that may stand inside the district */ marks?: {id: string; glyph: string; height: number; at: V}[]}
+export type DistrictInput = {osm: OsmExtract; home: V; ground: V; route?: V[]; /** Overture's ML footprints of buildings the map lacks (OSM metres) */ ml?: {p: [number, number][]; h: number | null; f: number | null}[]; /** the city drawn closer together (owner, 17.12.2026: "shrink each city sensibly … the right walk, the right surroundings"): distances times this, street widths and storeys kept */ squeeze?: number; /** the city profile's landmarks (OSM metres) that may stand inside the district */ marks?: {id: string; glyph: string; height: number; at: V}[]}
 
 /** home and ground in the OSM extract's metres (x east, z south) from their latitude and longitude */
 export function toLocal(osm: OsmExtract, lat: number, lon: number): V {
@@ -134,7 +135,7 @@ export function toLocal(osm: OsmExtract, lat: number, lon: number): V {
   return {x: (lon - lon0) * kx, z: (lat0 - lat) * kz}
 }
 
-export function buildDistrict({osm, home, ground, route: way, marks: marksIn, squeeze = 1}: DistrictInput): District {
+export function buildDistrict({osm, home, ground, route: way, marks: marksIn, squeeze = 1, ml}: DistrictInput): District {
   // turn so home→ground runs toward −z, home at the origin
   const ang = Math.atan2(ground.x - home.x, -(ground.z - home.z)) // bearing of the walk in the OSM frame (0 = −z)
   const c = Math.cos(ang), s = Math.sin(ang)
@@ -167,8 +168,18 @@ export function buildDistrict({osm, home, ground, route: way, marks: marksIn, sq
     if (!inB(centroid(p))) continue
     // squeezed, a building keeps more of its size than the distances between: the blocks stay full
     if (squeeze < 1) { const ctr = centroid(p), k = Math.min(1, Math.sqrt(squeeze) * 1.12) / squeeze; p = p.map(q => ({x: ctr.x + (q.x - ctr.x) * k * squeeze, z: ctr.z + (q.z - ctr.z) * k * squeeze})) }
-    const levels = levelsOf(w.t, osm.club)
-    buildings.push({id: w.id, p, levels, h: Math.round(levels * 3.1 * 10) / 10, kind: kindOf(w.t)})
+    const levels = levelsOf(w.t, osm.club), hm: DBuilding['hm'] = Number(w.t.height) > 0 ? 'source' : Number(w.t['building:levels']) > 0 ? 'floors' : 'fallback'
+    buildings.push({id: w.id, p, levels, h: Math.round(levels * 3.1 * 10) / 10, kind: kindOf(w.t), src: 'osm', hm})
+  }
+
+  // the buildings the map lacks, from Overture's ML footprints: only where no mapped building already stands
+  for (const [i, b] of (ml ?? []).entries()) {
+    let p = simplify(b.p.map(T), 0.5); if (p.length < 4) continue
+    const ctr = centroid(p); if (!inB(ctr)) continue
+    if (buildings.some(o => Math.abs(o.p[0]!.x - ctr.x) < 90 && Math.abs(o.p[0]!.z - ctr.z) < 90 && (inPoly(o.p, ctr) || p.some(q => inPoly(o.p, q))))) continue
+    if (squeeze < 1) { const k = Math.min(1, Math.sqrt(squeeze) * 1.12) / squeeze; p = p.map(q => ({x: ctr.x + (q.x - ctr.x) * k * squeeze, z: ctr.z + (q.z - ctr.z) * k * squeeze})) }
+    const levels = b.h && b.h > 0 ? Math.max(1, Math.round(b.h / 3.1)) : b.f && b.f > 0 ? Math.round(b.f) : levelsOf({}, osm.club)
+    buildings.push({id: -100000 - i, p, levels, h: Math.round(levels * 3.1 * 10) / 10, kind: 'flat', src: 'ml', hm: b.h ? 'source' : b.f ? 'floors' : 'fallback'})
   }
 
   // squeezed, a block keeps its street's real width: a building that now reaches into the street is drawn smaller about
@@ -210,13 +221,34 @@ export function buildDistrict({osm, home, ground, route: way, marks: marksIn, sq
           const mid = {x: fx + nx * sd * deep / 2, z: fz + nz * sd * deep / 2}
           if (!inB(mid) || occupied(mid) || corners.some(occupied) || !corners.every(clear) || green.some(g => inPoly(g.p, mid))) continue
           const extra = Math.floor(((fx * 13.7 + fz * 7.3) % 3 + 3) % 3) - 1
-          buildings.push({id: fid--, p: corners.map(q => ({x: Math.round(q.x * 10) / 10, z: Math.round(q.z * 10) / 10})), levels: Math.max(2, lv + extra), h: Math.round(Math.max(2, lv + extra) * 3.1 * 10) / 10, kind: 'fill'})
+          buildings.push({id: fid--, p: corners.map(q => ({x: Math.round(q.x * 10) / 10, z: Math.round(q.z * 10) / 10})), levels: Math.max(2, lv + extra), h: Math.round(Math.max(2, lv + extra) * 3.1 * 10) / 10, kind: 'fill', src: 'fill', hm: 'fallback'})
         }
       }
     }
   }
 
 
+
+  // a building whose height the map does not give stands to its quarter's own measure (still marked 'fallback'): Tel
+  // Aviv's seafront hotels and towers along the promenade, three or four storeys in the White City's blocks, two or three
+  // in Jaffa; Athens' polykatoikia six storeys, a floor or two more on the avenues. Deterministic per building.
+  {
+    const proms = streets.filter(st => st.kind === 'promenade'), avenues = streets.filter(st => st.cls === 'primary' || st.cls === 'secondary')
+    const hash = (q: V) => { const v = Math.sin(q.x * 12.9898 + q.z * 78.233) * 43758.5453; return v - Math.floor(v) }
+    const near = (list: DStreet[], q: V, r: number) => list.some(st => st.p.some(a => Math.abs(a.x - q.x) < r + 60 && Math.abs(a.z - q.z) < r + 60) && nearestOn(st.p, q).d < r)
+    for (const b of buildings) {
+      if (b.hm !== 'fallback' && b.src !== 'fill') continue
+      const c = centroid(b.p), u = hash(c)
+      let lv = b.levels
+      if (osm.club === 'hapoel-tel-aviv') {
+        const jaffa = c.z < L * -0.82
+        lv = near(proms, c, 70 * Math.max(squeeze, 0.6)) ? 6 + Math.floor(u * 9) : jaffa ? 2 + Math.floor(u * 2) : near(avenues, c, 18) ? 4 + Math.floor(u * 3) : 3 + Math.floor(u * 2)
+      } else if (osm.club === 'panathinaikos' || osm.club === 'aek-athens' || osm.club === 'olympiacos') {
+        lv = near(avenues, c, 20) ? 7 + Math.floor(u * 2) : 5 + Math.floor(u * 3)
+      }
+      b.levels = lv; b.h = Math.round(lv * 3.1 * 10) / 10
+    }
+  }
 
   // the shore: each mapped coastline (land on its left, the sea on its right), drawn as the sea
   // the mapped pieces are joined end to start into one shore; the longest run is the sea's edge (breakwaters and islets

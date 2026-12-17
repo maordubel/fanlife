@@ -14,6 +14,8 @@ export type DistrictCtx = {
   keep: <T extends {dispose(): void}>(x: T) => T
   roadMat: THREE.MeshStandardMaterial; paveMat: THREE.MeshStandardMaterial; facadeTex: THREE.Texture
   plaster: readonly string[]; rnd: () => number; banned: (hex: string) => boolean
+  /** the city's own surface textures, set by dressDistrict for the parts drawn after it */
+  cityTex?: (name: string, metres: number, unit: number) => THREE.Texture
   /** the street's year (the ground's look by era, the tram) and its town (which trees line the kerb) */
   year: number | null; town: 'tlv' | 'ath' | 'other'
 }
@@ -55,6 +57,12 @@ export type DistrictDress = {group: THREE.Group; lamps: V[]; dispose(): void}
 export function dressDistrict(x: DistrictCtx): DistrictDress {
   const {district: d, keep} = x
   const G = new THREE.Group(); G.name = 'district'; x.scene.add(G)
+  // the city's own surfaces (Poly Haven, CC0; scripts/life/city/textures.py): `metres` is how much ground one tile covers
+  const loader = new THREE.TextureLoader()
+  const tex = (name: string, metres: number, unit: number) => { const t = keep(loader.load(`/life/city/tex/${name}.webp`)); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.repeat.set(unit / metres, unit / metres); return t }
+  x.roadMat.map = tex('asphalt', 7, 8); x.roadMat.color.set('#ffffff'); x.roadMat.needsUpdate = true
+  x.paveMat.map = tex(x.town === 'ath' ? 'sidewalk-ath' : 'sidewalk-tlv', x.town === 'ath' ? 2.4 : 1.6, 8); x.paveMat.color.set('#ffffff'); x.paveMat.needsUpdate = true
+  x.facadeTex = tex(x.town === 'ath' ? 'plaster-b' : 'plaster-a', 3.5, 4)
   const C = (h: string) => new THREE.Color(x.banned(h) ? '#d8d0c2' : h)
 
   /* the ground: pavement under everything walkable, the roads over it */
@@ -181,6 +189,7 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
     poles.count = heads.count = lamps.length; poles.frustumCulled = heads.frustumCulled = false; G.add(poles, heads)
   }
 
+  x.cityTex = tex
   dressCharacter(x, G, d)
   return {group: G, lamps, dispose() { x.scene.remove(G) }}
 }
@@ -223,7 +232,13 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District) {
   {
     const pos: number[] = [], uv: number[] = [], idx: number[] = []
     for (const s of proms) ribbon(s.p, s.road + s.walk * 2, 0.028, pos, uv, idx)
-    if (pos.length) { const m = new THREE.Mesh(keep(geo(pos, uv, idx)), keep(new THREE.MeshStandardMaterial({color: '#cdb796', map: x.paveMat.map ?? null, roughness: 0.85, polygonOffset: true, polygonOffsetFactor: -1}))); m.receiveShadow = true; m.name = 'district-promenade'; G.add(m) }
+    if (pos.length) { const m = new THREE.Mesh(keep(geo(pos, uv, idx)), keep(new THREE.MeshStandardMaterial({color: '#ffffff', map: x.cityTex?.('promenade', 2.2, 8) ?? null, roughness: 0.85, polygonOffset: true, polygonOffsetFactor: -1}))); m.receiveShadow = true; m.name = 'district-promenade'; G.add(m) }
+  }
+  // the old lanes (Jaffa's and every pedestrian street that is not the promenade): stone cobbles, or Athens' slabs
+  {
+    const pos: number[] = [], uv: number[] = [], idx: number[] = []
+    for (const s of d.streets) if (s.cls === 'pedestrian' && s.kind === 'street') ribbon(s.p, s.road + s.walk * 2, 0.027, pos, uv, idx)
+    if (pos.length) { const m = new THREE.Mesh(keep(geo(pos, uv, idx)), keep(new THREE.MeshStandardMaterial({color: '#ffffff', map: x.cityTex?.(x.town === 'ath' ? 'sidewalk-ath' : 'cobble', x.town === 'ath' ? 2.4 : 3, 8) ?? null, roughness: 0.9, polygonOffset: true, polygonOffsetFactor: -1}))); m.receiveShadow = true; m.name = 'district-lanes'; G.add(m) }
   }
   for (const s of proms) {
     const half = s.road / 2 + s.walk - 0.7
@@ -310,7 +325,7 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District) {
         pil.push({x: q.x + q.nx * o * 2.2, y: 5.2, z: q.z + q.nz * o * 2.2, ry: q.ry, rz: lean * o, sx: 0.9, sy: 10.6, sz: 0.9})
         bar.push({x: q.x + q.nx * o * 5.2, y: 0.55, z: q.z + q.nz * o * 5.2, ry: q.ry, sx: 0.05, sy: 1.05, sz: 6.2})
       }
-      batch(G, keep, box.clone(), std('#a9a397', {roughness: 0.95}), pil, !lite, 'district-ground-pillars')
+      batch(G, keep, box.clone(), std('#c8c2b6', {roughness: 0.95, map: x.cityTex?.('concrete', 2, 1) ?? null}), pil, !lite, 'district-ground-pillars')
       batch(G, keep, box.clone(), std('#b0302a', {metalness: 0.3, roughness: 0.5}), bar, false, 'district-ground-barriers')
       // the terrace's underside overhead: one sloping slab a side
       const pos: number[] = [], uv: number[] = [], idx: number[] = []
@@ -320,7 +335,7 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District) {
         pos.push(a.x - nx * 6, 16, a.z - nz * 6, b.x - nx * 6, 16, b.z - nz * 6, b.x + nx * 4.5, 9.5, b.z + nz * 4.5, a.x + nx * 4.5, 9.5, a.z + nz * 4.5)
         uv.push(0, 0, L / 6, 0, L / 6, 2, 0, 2); idx.push(k, k + 1, k + 2, k, k + 2, k + 3)
       }
-      const slab = new THREE.Mesh(keep(geo(pos, uv, idx)), keep(new THREE.MeshStandardMaterial({color: '#8f897d', roughness: 0.95, side: THREE.DoubleSide})))
+      const slab = new THREE.Mesh(keep(geo(pos, uv, idx)), keep(new THREE.MeshStandardMaterial({color: '#a9a397', map: x.cityTex?.('concrete', 4, 6) ?? null, roughness: 0.95, side: THREE.DoubleSide})))
       slab.name = 'district-ground-underside'; slab.castShadow = !lite; slab.receiveShadow = true; G.add(slab)
     }
     // the four lattice floodlight masts at the corners
@@ -383,7 +398,7 @@ function dressFronts(x: DistrictCtx, G: THREE.Group, walls: Wall[], roofs: {c: V
   const box = new THREE.BoxGeometry(1, 1, 1)
   batch(G, keep, box.clone(), std('#1e242c', {roughness: 0.15, metalness: 0.6}), shops, false, 'district-shopfront')
   batch(G, keep, box.clone(), keep(new THREE.MeshBasicMaterial({color: new THREE.Color('#ffd2a0').multiplyScalar(x.night ? 1.25 : 0.75), toneMapped: false})), shopLit)
-  batch(G, keep, box.clone(), std('#8b8e93', {metalness: 0.5, roughness: 0.6}), shutters)
+  batch(G, keep, box.clone(), keep(new THREE.MeshStandardMaterial({color: x.banned('#8b8e93') ? '#8a8f99' : '#9a9da2', map: x.cityTex?.('shutter', 1.5, 1) ?? null, metalness: 0.4, roughness: 0.6})), shutters)
   awn.forEach((list, i) => batch(G, keep, box.clone(), std((AWNINGS[x.town] ?? AWNINGS.other!)[i]!, {roughness: 0.9}), list, !lite, 'district-awning'))
   batch(G, keep, box.clone(), std('#d8d2c6'), slabs, !lite, 'district-balcony')
   batch(G, keep, box.clone(), std('#2d3138', {metalness: 0.5, roughness: 0.4, transparent: true, opacity: 0.85}), rails)

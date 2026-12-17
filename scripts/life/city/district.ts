@@ -2,7 +2,7 @@
  * LIFE · the city — write each prototype club's playable district (lib/life/hood/district/build.ts) from its
  * OpenStreetMap extract to public/life/city/<club>.json. Run: node --import tsx scripts/life/city/district.ts
  */
-import {readFileSync, writeFileSync, mkdirSync} from 'node:fs'
+import {existsSync, readFileSync, writeFileSync, mkdirSync} from 'node:fs'
 import {buildDistrict, toLocal, type OsmExtract} from '@/lib/life/hood/district/build'
 import {cityOf} from '@/lib/life/hood/city'
 
@@ -17,11 +17,12 @@ for (const club of ['hapoel-tel-aviv', 'panathinaikos']) {
   const osm = JSON.parse(readFileSync(`content/life/city/${club}.osm.json`, 'utf8')) as OsmExtract
   const city = cityOf(club)!
   const g = city.grounds[city.grounds.length - 1]!
+  const mlPath = `content/life/city/${club}.ml.json`, ml = existsSync(mlPath) ? (JSON.parse(readFileSync(mlPath, 'utf8')) as {buildings: {p: [number, number][]; h: number | null; f: number | null}[]}).buildings : []
   const route = ROUTES[club]?.map(([la, lo]) => toLocal(osm, la, lo))
-  const d = buildDistrict({osm, home: toLocal(osm, city.home.at[0], city.home.at[1]), ground: toLocal(osm, g.at[0], g.at[1]), route, squeeze: SQUEEZE[club] ?? 1, marks: city.landmarks.map(m => ({id: m.id, glyph: m.glyph, height: m.height, at: toLocal(osm, m.at[0], m.at[1])}))})
+  const d = buildDistrict({osm, home: toLocal(osm, city.home.at[0], city.home.at[1]), ground: toLocal(osm, g.at[0], g.at[1]), route, ml, squeeze: SQUEEZE[club] ?? 1, marks: city.landmarks.map(m => ({id: m.id, glyph: m.glyph, height: m.height, at: toLocal(osm, m.at[0], m.at[1])}))})
   mkdirSync('public/life/city', {recursive: true})
   const json = JSON.stringify(d)
   writeFileSync(`public/life/city/${club}.json`, json)
-  console.log(club, 'marks', d.marks?.map(m => m.id), 'kinds', d.streets.reduce((a, s) => ({...a, [s.kind]: (a[s.kind as keyof typeof a] ?? 0) + 1}), {} as Record<string, number>), 'streets', d.streets.length, 'buildings', d.buildings.length, 'green', d.green.length, 'kb', Math.round(json.length / 1024))
+  console.log(club, 'marks', d.marks?.map(m => m.id), 'kinds', d.streets.reduce((a, s) => ({...a, [s.kind]: (a[s.kind as keyof typeof a] ?? 0) + 1}), {} as Record<string, number>), 'src', d.buildings.reduce((a, b) => ({...a, [b.src ?? '?']: (a[b.src ?? '?'] ?? 0) + 1}), {} as Record<string, number>), 'height', d.buildings.reduce((a, b) => ({...a, [b.hm ?? '?']: (a[b.hm ?? '?'] ?? 0) + 1}), {} as Record<string, number>), 'streets', d.streets.length, 'buildings', d.buildings.length, 'green', d.green.length, 'kb', Math.round(json.length / 1024))
   for (const r of d.rooms) console.log('  ', r.id.padEnd(14), r.basis.padEnd(7), String(r.dist).padStart(5) + 'm', (r.name ?? '').slice(0, 40).padEnd(40), r.street ?? '')
 }
