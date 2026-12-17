@@ -27,7 +27,7 @@ export type StreetKind = 'promenade' | 'boulevard' | 'street'
 export type DStreet = {id: number; name: string | null; cls: StreetClass; kind: StreetKind; /** carriageway width, metres */ road: number; /** pavement each side */ walk: number; oneway: boolean; p: V[]}
 export type DBuilding = {id: number; p: V[]; h: number; levels: number; kind: 'flat' | 'shop' | 'civic' | 'industrial' | 'fill'}
 export type DGreen = {id: number; kind: 'park' | 'pitch' | 'playground' | 'trees' | 'beach'; name: string | null; p: V[]}
-export type RoomId = 'home' | 'kiosk' | 'corner' | 'school' | 'pitch' | 'ground' | 'cafe' | 'club-store' | 'fanlife-store' | 'ticket' | 'station' | 'workshop' | 'park' | 'training' | 'office' | 'media' | 'business' | 'bus' | 'adult-home' | 'flat-cheap' | 'flat-average' | 'flat-luxury'
+export type RoomId = 'home' | 'kiosk' | 'corner' | 'school' | 'pitch' | 'ground' | 'cafe' | 'club-store' | 'fanlife-store' | 'ticket' | 'station' | 'workshop' | 'park' | 'training' | 'office' | 'media' | 'business' | 'bus' | 'adult-home' | 'flat-cheap' | 'flat-average' | 'flat-luxury' | 'hall'
 export type DRoom = {id: RoomId; basis: 'osm' | 'design' | 'profile'; osm: number | null; name: string | null
   /** the place itself (a shop's point, a school's middle) */ at: V
   /** where its door meets the street: on the pavement edge of the nearest street */ door: V
@@ -283,6 +283,8 @@ export function buildDistrict({osm, home, ground, route: way, marks: marksIn, sq
     for (const b of buildings) {
       if (usedB.has(b.id) || b.kind === 'civic') continue
       const c = centroid(b.p); if (green.some(g => inPoly(g.p, c))) continue
+      // a stand-in never shares its corner with another room: each room's plan needs its own lot
+      if (rooms.some(r => dist(r.at, c) < 34)) continue
       const d = dist(c, near); if (d < bd) { bd = d; best = b }
     }
     if (!best) return near
@@ -321,6 +323,8 @@ export function buildDistrict({osm, home, ground, route: way, marks: marksIn, sq
   put('training', pickOff(t => t.leisure === 'pitch' && !isGround(t), {x: gAt.x, z: gAt.z - 60}, 450), {x: gAt.x + 80, z: gAt.z - 60})
   put('office', pick(t => t.amenity === 'ticket' || /office/.test(t.building ?? ''), gAt, 300), {x: gAt.x - 50, z: gAt.z + 60})
   put('media', null, {x: gAt.x + 50, z: gAt.z + 70})
+  // the club's hall (its house and its plates): no mapped place, a real building a street back from the ground
+  put('hall', null, {x: gAt.x - 90, z: gAt.z + 140})
   // the homes of his grown-up years: a flat of his own a few streets from his parents', and the three he can move to
   // (cheap, average, the good one); none is a mapped place, so each takes a real block of flats on a real street
   put('adult-home', null, along(0.15, -60))

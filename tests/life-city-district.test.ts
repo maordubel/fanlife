@@ -44,6 +44,9 @@ describe('the hood on the real district (round 1)', async () => {
     // the walk to the ground is the real length
     expect(l.length).toBeGreaterThan(id === 'hapoel-tel-aviv' ? 900 : 450)
     expect(l.cars.length).toBeGreaterThan(20)
+    // every room has its own lot: no two plans overlap
+    const H = l.hood!, lots = [H.yard!.lot, H.court!.lot, ...(H.hall ? [H.hall.lot] : []), H.shops!.club.lot, H.shops!.fanlife.lot, ...Object.values(H.venues!).map(v => v!.lot)]
+    for (let i = 0; i < lots.length; i++) for (let j = i + 1; j < lots.length; j++) { const a = lots[i]!, b = lots[j]!; expect(a.x0 < b.x1 && a.x1 > b.x0 && a.z0 < b.z1 && a.z1 > b.z0).toBe(false) }
     for (const p of l.hood!.people) expect(Math.hypot(p.x - l.start.x, p.z - l.start.z)).toBeLessThan(1500)
   })
 })

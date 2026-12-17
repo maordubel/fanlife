@@ -71,7 +71,7 @@ export function cityLevel(base: Level, raw: District, seed: number): Level {
   add('pitch', hood.court ? centre(hood.court.lot) : hood.pitch, doorOf('pitch'))
   add('club-store', hood.shops?.club.door, doorOf('club-store'))
   add('fanlife-store', hood.shops?.fanlife.door, doorOf('fanlife-store'))
-  if (hood.hall) add('hall', hood.hall.door, doorOf('office'))
+  if (hood.hall) add('hall', hood.hall.door, doorOf('hall'))
   for (const [id, vp] of Object.entries(hood.venues ?? {})) {
     const real: RoomId | null = id === 'park' ? 'park' : id === 'cafe' ? 'cafe' : id === 'workshop' ? 'workshop' : id === 'ticket' ? 'ticket' : id === 'office' ? 'office' : id === 'media' ? 'media' : id === 'station' ? 'station' : id === 'business' ? 'business' : id === 'training' ? 'training' : id === 'adult_home' ? 'adult-home' : id === 'flat_cheap' ? 'flat-cheap' : id === 'flat_average' ? 'flat-average' : id === 'flat_luxury' ? 'flat-luxury' : null
     if (vp && real) add(id, vp.door, doorOf(real))
