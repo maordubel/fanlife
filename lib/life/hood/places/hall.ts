@@ -20,6 +20,11 @@ export type HallPlan = {
 
 export const HALL = {wide: 36, deep: 28.4, eaves: 9.5, ridge: 13, door: 3.2, row: 0.68, rise: 0.53, aisle: 0.75, y: 0.16} as const
 
+// Estimated rake from the archive panorama. Preserve the existing court clearance.
+export function treadDepth(face: HallPlan['stands'][number]['face']) {
+  return face === 'z' ? 7 * HALL.row / 9 : HALL.row
+}
+
 /** S1, S2 and the shallow baseline have different pitches. Shared by walking, seat and camera placement. */
 export function hallRise(face: HallPlan['stands'][number]['face']) {
   return face === 'x0' ? .31 : face === 'near' ? .45 : HALL.rise
@@ -36,7 +41,7 @@ export function hallPlan(crossing: number, sideW: number, side: number): HallPla
   const a = x0 + 0.3, b = x1 - 0.3, far = z0 + 0.3 + 7 * HALL.row, near = z1 - 0.3 - 7 * HALL.row
   const west = a + 5 * HALL.row
   const stands: HallPlan['stands'] = [
-    {id: 'far', x0: a, x1: b, z0: z0 + 0.3, z1: far, rows: 7, face: 'z'},
+    {id: 'far', x0: a, x1: b, z0: z0 + 0.3, z1: far, rows: 9, face: 'z'},
     {id: 'end-w', x0: a, x1: west, z0: far, z1: near, rows: 5, face: 'x0'},
     {id: 'near-w', x0: a, x1: door.x - door.w / 2, z0: near, z1: z1 - 0.3, rows: 7, face: 'near'},
     {id: 'near-e', x0: door.x + door.w / 2, x1: b, z0: near, z1: z1 - 0.3, rows: 7, face: 'near'},
@@ -56,10 +61,11 @@ export function hallPlan(crossing: number, sideW: number, side: number): HallPla
       seat({x0: l + HALL.row, x1: r, z0: f, z1: u - HALL.aisle})
       seat({x0: l + HALL.row, x1: r, z0: u + HALL.aisle, z1: n})
     } else {
-      const back = face === 'z' ? f : n - HALL.row
+      const tread = treadDepth(face)
+      const back = face === 'z' ? f : n - tread
       floor.push({x0: u - HALL.aisle, x1: u + HALL.aisle, z0: f - 0.3, z1: n + 0.3},
-        {x0: l, x1: r, z0: back, z1: back + HALL.row})
-      const extent = {z0: face === 'z' ? f + HALL.row : f, z1: face === 'z' ? n : n - HALL.row}
+        {x0: l, x1: r, z0: back, z1: back + tread})
+      const extent = {z0: face === 'z' ? f + tread : f, z1: face === 'z' ? n : n - tread}
       seat({...extent, x0: l, x1: u - HALL.aisle})
       seat({...extent, x0: u + HALL.aisle, x1: r})
     }
@@ -84,7 +90,7 @@ export function hallHeight(p: HallPlan, x: number, z: number): number | null {
   for (const s of p.stands) {
     if (x < s.x0 || x > s.x1 || z < s.z0 || z > s.z1) continue
     const t = s.face === 'z' ? s.z1 - z : s.face === 'x0' ? s.x1 - x : z - s.z0
-    const r = Math.max(0, Math.min(s.rows - 1, Math.floor(t / HALL.row)))
+    const r = Math.max(0, Math.min(s.rows - 1, Math.floor(t / treadDepth(s.face))))
     return HALL.y + (r + 1) * hallRise(s.face)
   }
   return null
