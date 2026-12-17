@@ -149,6 +149,43 @@ vRoughnessMapUv = hwUv;
   /* the small things that make it somebody's home (owner, 29.11.2026: the details are what make a story whole) */
   const club = c.banned(c.skin.p) ? '#8a8f99' : c.skin.p, second = c.banned(c.skin.s) ? '#f3efe6' : c.skin.s, cream = keep(std('#efe8d8', {roughness: 0.9})), darkM = keep(std('#2a2622', {roughness: 0.7}))
   const H = R.hall, L = R.living, K = R.kitchen, B = R.room
+  // A pair of framed, dog-eared ticket stubs in the entrance.
+  const ticketInk=keep(std(club,{roughness:.89}))
+  for(const z of [H.z0+.45,H.z0+.85]){
+    const x=H.x1-.025
+    hang(put(darkM,{x0:x-.04,x1:x,z0:z-.16,z1:z+.16},y+1.39,y+1.66))
+    hang(put(cream,{x0:x-.05,x1:x-.04,z0:z-.13,z1:z+.13},y+1.42,y+1.63))
+    hang(put(ticketInk,{x0:x-.055,x1:x-.05,z0:z-.12,z1:z+.12},y+1.55,y+1.61))
+  }
+  // Soft furnishings and everyday objects stay inside the existing furniture bounds.
+  const fabric = keep(std('#917564', {roughness:.98}))
+  const binding = keep(std(club, {roughness:.86}))
+  for (const b of p.things) {
+    if (b.id === 'sofa') {
+      const pitch = (b.z1-b.z0-.32)/3
+      for(let i=0;i<3;i++){
+        const z0=b.z0+.17+i*pitch, z1=z0+pitch-.02
+        put(fabric,{x0:b.x0+.24,x1:b.x1-.01,z0,z1},y+.44,y+.505)
+        put(fabric,{x0:b.x0+.23,x1:b.x0+.37,z0,z1},y+.51,y+.83).rotation.z=.12
+      }
+      put(binding,{x0:b.x0+.4,x1:b.x1-.05,z0:b.z0+.19,z1:b.z0+.47},y+.506,y+.55)
+    }
+    if(b.id==='desk'){
+      const x=b.x0+.09,z=b.z1-.29,h=y+b.h
+      put(binding,{x0:x,x1:x+.31,z0:z,z1:z+.22},h,h+.035)
+      put(cream,{x0:x+.006,x1:x+.305,z0:z+.01,z1:z+.21},h+.035,h+.041)
+      put(darkM,{x0:x+.05,x1:x+.22,z0:z+.06,z1:z+.072},h+.041,h+.054).rotation.y=.24
+    }
+    if(b.id==='counter'){
+      const x=b.x0+.21,z=b.z0+.24,h=y+b.h
+      put(wood('#967455'),{x0:x-.16,x1:x+.55,z0:z-.16,z1:z+.16},h,h+.023)
+      for(let i=0;i<3;i++){
+        const jar=new THREE.Mesh(keep(new THREE.CylinderGeometry(.076,.081,.21-i*.032,12)),cream)
+        jar.position.set(x+i*.19,h+.128-i*.016,z);scene.add(jar)
+        put(darkM,{x0:x+i*.19-.08,x1:x+i*.19+.08,z0:z-.08,z1:z+.08},h+.233-i*.032,h+.253-i*.032)
+      }
+    }
+  }
   // the hall: a row of hooks with his scarf and Dad's coat, two pairs of shoes on a mat, the meter box by the door
   put(wood('#5e3f29'), {x0: H.x0 + 0.5, x1: H.x0 + 1.9, z0: H.z0, z1: H.z0 + 0.04}, y + 1.55, y + 1.62)
   put(keep(std(club, {roughness: 0.9})), {x0: H.x0 + 0.62, x1: H.x0 + 0.8, z0: H.z0 + 0.03, z1: H.z0 + 0.09}, y + 0.75, y + 1.6)
@@ -158,7 +195,27 @@ vRoughnessMapUv = hwUv;
   for (const [i, sx] of [0, 0.3, 0.52].entries()) put(i === 2 ? darkM : wood('#4a3a2c'), {x0: H.x1 - 1.0 + sx, x1: H.x1 - 0.78 + sx - (i === 2 ? 0.06 : 0), z0: H.z1 - 0.42, z1: H.z1 - 0.14}, y + 0.015, y + (i === 2 ? 0.09 : 0.11))
   hang(put(keep(std('#d8d4cb', {roughness: 0.6})), {x0: H.x1 - 0.5, x1: H.x1 - 0.14, z0: H.z1 - 0.06, z1: H.z1}, y + 1.5, y + 1.9))
   // the living room: a rug under the table, the clock, the framed team picture in the club's colours (no faces), a glass by the radio, curtains
-  put(keep(std('#7c3b34', {roughness: 0.98})), {x0: tb0().x0 - 0.5, x1: tb0().x1 + 0.5, z0: tb0().z0 - 0.7, z1: tb0().z1 + 0.7}, y, y + 0.012)
+  const weave=document.createElement('canvas')
+  weave.width=384; weave.height=512
+  const loom=weave.getContext('2d')!
+  loom.fillStyle='#753b38'; loom.fillRect(0,0,384,512)
+  for(const inset of [8,14,32,36]){
+    loom.strokeStyle=inset===14?'#362f31':'#d0ac83'
+    loom.lineWidth=inset===14?8:2
+    loom.strokeRect(inset,inset,384-inset*2,512-inset*2)
+  }
+  for(let i=0;i<3;i++)for(let j=0;j<4;j++){
+    loom.save();loom.translate(92+i*100,100+j*104);loom.rotate(Math.PI/4)
+    for(const size of [62,50,32,14]){
+      loom.fillStyle=size===62||size===32?'#bfa07a':'#45383b'
+      loom.fillRect(-size/2,-size/2,size,size)
+    }
+    loom.restore()
+  }
+  loom.fillStyle='#180d1026'
+  for(let row=0;row<512;row+=3)loom.fillRect(0,row,384,1)
+  const rugMap=keep(new THREE.CanvasTexture(weave));rugMap.colorSpace=THREE.SRGBColorSpace
+  put(keep(std('#ffffff', {roughness: 0.98,map:rugMap})), {x0: tb0().x0 - 0.5, x1: tb0().x1 + 0.5, z0: tb0().z0 - 0.7, z1: tb0().z1 + 0.7}, y, y + 0.012)
   { const zc = (L.z0 + L.z1) / 2 + 2.0; put(cream, {x0: L.x0, x1: L.x0 + 0.03, z0: zc - 0.16, z1: zc + 0.16}, y + 1.85, y + 2.17); put(darkM, {x0: L.x0 + 0.03, x1: L.x0 + 0.04, z0: zc - 0.01, z1: zc + 0.01}, y + 2.0, y + 2.12); put(darkM, {x0: L.x0 + 0.03, x1: L.x0 + 0.04, z0: zc, z1: zc + 0.08}, y + 2.0, y + 2.02) }
   { const x = L.x1 - 1.6; hang(put(wood('#3a2c22'), {x0: x - 0.42, x1: x + 0.42, z0: L.z0 + 0.1, z1: L.z0 + 0.13}, y + 1.35, y + 1.95)); hang(put(keep(std(club, {roughness: 0.85})), {x0: x - 0.36, x1: x + 0.36, z0: L.z0 + 0.13, z1: L.z0 + 0.14}, y + 1.41, y + 1.89)); hang(put(cream, {x0: x - 0.3, x1: x + 0.3, z0: L.z0 + 0.14, z1: L.z0 + 0.145}, y + 1.5, y + 1.7)) }
   // the kitchen: two cups and the bread on the table, the kettle on the stove, the calendar by the back door, a tea towel

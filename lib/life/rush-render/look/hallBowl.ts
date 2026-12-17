@@ -1,16 +1,16 @@
 import * as T from 'three'
-import {HALL, hallRise, type HallPlan} from '../../hood/places/hall'
+import {HALL, hallRise, treadDepth, type HallPlan} from '../../hood/places/hall'
 import {hallMood, type HallFrame, type HallShot} from '../../hood/places/hallStory'
 import {banner, cloth, printFloor, type HallKit} from './hallPrint'
 import {renderWall} from './hallStreet'
 
 type V = [number, number, number]
 type Resource = {dispose(): void}
-type Shape = 'box' | 'head' | 'pipe' | 'bell' | 'rim' | 'seat'
+type Shape = 'box' | 'head' | 'pipe' | 'bell' | 'reflector' | 'lens' | 'rim' | 'seat'
 const pi = Math.PI
 const Y = new T.Vector3(0,1,0)
 
-/** Analytic reflections from the glazing and light strips. No second camera, scene render or framebuffer. */
+/** Analytic reflections from the glazing and round pendant lights. No second camera, scene render or framebuffer. */
 function varnish(m:T.MeshBasicMaterial,dim:boolean) {
   m.onBeforeCompile=shader=>{
     shader.uniforms.hallDay={value:dim ? 0 : 1}
@@ -77,7 +77,8 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
   const dim=memory || (frame.night && !packed) || frame.shot==='chairs'
   const {ink,paper} = kit, metal = '#292a31', bone = '#ebe5d7'
   const mix = (colour: string, f: number) => new T.Color(colour).multiplyScalar(f)
-  const steel = mix(ink,.3).lerp(new T.Color('#403c3a'),.31), bright = mix(ink,.56)
+  const historic = original && era >= 1998 && era <= 2006
+  const steel = historic ? new T.Color(dim ? "#62232b" : "#ac252f") : mix(ink,.3).lerp(new T.Color('#403c3a'),.31), bright = mix(ink,.56)
   const cx = plan.door.x+1, cz = (plan.court.z0+plan.court.z1)/2
   group.position.set(cx,HALL.y,cz)
   let seed = 120780
@@ -126,7 +127,7 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
   const tin=material({map:texture(cloth(512,256,c=>{
     for(let i=0;i<512;i+=5){
       const v=Math.floor(55+rnd()*14)
-      c.fillStyle='rgb('+v+','+(v+9)+','+(v+4)+')';c.fillRect(i,0,5,256)
+      c.fillStyle='rgb('+v+','+(v+(historic?32:9))+','+(v+(historic?19:4))+')';c.fillRect(i,0,5,256)
       c.fillStyle='#ffffff25';c.fillRect(i,0,1,256);c.fillStyle='#00000060';c.fillRect(i+4,0,1,256)
     }
     const sh=c.createLinearGradient(0,0,0,256)
@@ -139,6 +140,11 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
     c.fillStyle=g;c.fillRect(0,0,768,96)
     for(let j=0;j<12;j++) {
       c.fillStyle='rgba(15,13,16,'+rnd()*.32+')';c.fillRect(j*64,0,64,96)
+      if(historic){
+        c.fillStyle='#effaff65';c.fillRect(j*64+3,4,60,55)
+        c.fillStyle='#333836';c.fillRect(j*64,59,64,4)
+        c.fillStyle='#ffffffaa';c.fillRect(j*64+4,63,2,31)
+      }
       c.fillStyle='#2e3031';c.fillRect(j*64,0,3,96)
     }
   })),color:dim?'#1e2131':packed?'#bbb7ac':'#ffffff'})
@@ -201,11 +207,17 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
     }
     for(const z of [-9,-3,3,9]) {
       const y=roofY(z)-1.9
-      if(dim && (i%2!==0 || Math.abs(z)===3))continue
-      rod([x,y,z],[x,y+1,z],.05,metal)
-      box(x,y,z,1.58,.12,.43,metal)
-      for(const row of [-1,1])box(x,y-.088,z+.092*row,1.49,.048,.077,'#ffffff')
-      if(!lite){ const flare=new T.Sprite(glow);flare.position.set(x,y-.145,z);flare.scale.set(3.9,1.9,1);group.add(flare) }
+      const lit=!dim || (i%2===0 && Math.abs(z)>3)
+      rod([x,y+.32,z],[x,y+1,z],.035,metal)
+      add('pipe',[x,y+.32,z],[.18,.23,.18],metal)
+      add('reflector',[x,y+.09,z],[.76,.31,.76],'#928d82')
+      add('lens',[x,y-.08,z],[.79,.055,.79],'#514f4a')
+      add('lens',[x,y-.124,z],[.695,.055,.695],lit?'#fffef3':'#777774')
+      if(lit && !lite){
+        const flare=new T.Sprite(glow)
+        flare.position.set(x,y-.17,z);flare.scale.set(1.86,1.86,1);group.add(flare)
+      }
+
     }
   }
   for(const x of [-12,10]) for(const s of [-1,1]) {
@@ -247,12 +259,24 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
   panel(place,[16.21,1.58,0],4.22,1.62,-pi/2)
   for(const s of [-1,1]){
     panel(mono,[16.22,3.57,s*3.46],3.03,1.07,-pi/2)
-    if(packed)panel(name,[s*5.82,5.91,-13.43],5.05,.93)
+    if(historic){
+      for(const x of [-10.3,8.3]) {
+        rod([x-2,6.65,s*13.23],[x+2,6.65,s*13.23],.038,metal)
+        panel(name,[x,6.04,s*13.22],3.84,1.14,s<0?0:pi)
+      }
+      for(const j of [0,1,2]){
+        const z=s*(7.95+j*.46)
+        box(16.19,5.29,z,.036,2.38,.47,j===1?paper:ink)
+        box(16.16,5.29,z+.18,.026,2.38,.036,j===1?'#c6c2b9':steel)
+      }
+      rod([16.18,6.51,s*7.61],[16.18,6.51,s*9.23],.048,metal)
+    }
+    if(packed && !historic)panel(name,[s*5.82,5.91,-13.43],5.05,.93)
   }
   const shade=['#201b1a','#57382e','#341d18','#171719']
   const skin=['#db936b','#ac6747','#f2b88e','#8f5942','#683f34']
   for (const bank of plan.stands) {
-    const rise=hallRise(bank.face)
+    const rise=hallRise(bank.face), tread=treadDepth(bank.face)
     const end=bank.face==='x0', dir=bank.face==='near'?-1:1
     const half=(end?bank.z1-bank.z0:bank.x1-bank.x0)/2
     const center=end?(bank.z0+bank.z1)/2-cz:(bank.x0+bank.x1)/2-cx
@@ -262,18 +286,29 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
     const plank=(u:number,y:number,d:number,w:number,h:number,l:number,c:T.ColorRepresentation)=>
       box(...pos(u,y,d),w,h,l,c,0,axis)
     for (let r=0;r<bank.rows;r++) {
-      const d=(r+.5)*HALL.row, y=(r+1)*rise
-      plank(0,y/2,d,half*2,y-.006,HALL.row,'#4b423d')
-      plank(0,y-.045,d,half*2+.016,.09,HALL.row+.025,'#a39888')
+      const d=(r+.5)*tread, y=(r+1)*rise
+      plank(0,y/2,d,half*2,y-.006,tread,'#4b423d')
+      plank(0,y-.045,d,half*2+.016,.09,tread+.025,'#a39888')
       for (const side of [-1,1]) {
         plank(side*(half+.82)/2,y+.012,d,half-.83,.024,.52,'#302b2c')
+        if(historic && !lite){
+          plank(side*(half-.04),y+.034,d,.08,.07,tread,steel)
+          plank(side*(half-.04),y-rise/2,d-tread/2,.08,rise,.055,steel)
+        }
+        if(!end && r>0){
+          // A dark runner through the centre of each bank, with pale nosings.
+          plank(side*.32,y+.013,d,.635,.024,tread-.008,'#332f30')
+          plank(side*.32,y+.028,d-tread/2+.033,.635,.012,.05,'#b3a998')
+        }
         plank(side*.68,y+.015,d,.08,.04,.64,'#ddd4bd')
         if (r===bank.rows-1) continue
-        for(let slot=1;slot<half-.28;slot+=.51) {
+        for(let slot=1;slot<half-(historic && !end ? .3+Math.max(0,r-2)*.24 : .28);slot+=.51) {
           const u=side*slot
           if (era>=1998) {
             // Pale reverse bank with dark rectangular blocks. The opposite baseline has low, mostly solid rows.
-            const colour=end ? ink : dir<0 ? (r>=1 && r<=3 && slot<5.7 && side<0?'#2b2c31':'#e2dac7')
+            const colour=historic && !end && dir>0
+              ? (Math.floor((slot-.95)/1.53)+Math.floor(r/2))%2===0 ? '#b92532' : '#244d91'
+              : end ? ink : dir<0 ? (r>=1 && r<=4 && slot>1.45 && slot<5.7 && (side<0 || r===1 || r===4)?'#2b2c31':'#e2dac7')
               : (Math.floor(slot/.51)+r*2)%5<2 ? '#242e3b' : ink
             const seat=mix(colour,.49+rnd()*.44)
             plank(u,y+.19,d,.438,.08,.4,seat)
@@ -312,13 +347,13 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
         }
       }
     }
-    const depth=bank.rows*HALL.row
+    const depth=bank.rows*tread
     for (const sign of [-1,1]) {
       const rail=sign*(half-.07)
       const top=rise*bank.rows
       for(const lift of [.09,.82])rod(pos(rail,.43+lift,0),pos(rail,top+lift,depth-.39),.057,steel,true)
       for(let j=0;j<bank.rows;j++){
-        const d=(j+.28)*HALL.row, y=(j+1)*rise
+        const d=(j+.28)*tread, y=(j+1)*rise
         plank(rail,y+.39,d,.058,1.04,.057,steel)
         if(!end)plank(sign*.77,y+.016,d,.09,.04,.47,bright)
       }
@@ -332,16 +367,16 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
       const w=(half-.92)/n
       for(let j=0;j<n;j++){
         const mid=(.92+w*(j+.5))*s
-        if(packed && j%2===0)panel(s>0?name:mono,pos(mid,.56,-.164),w-.04,.67,axis)
+        if((historic && end) || (packed && j%2===0))panel(s>0?name:mono,pos(mid,.56,-.164),w-.04,.67,axis)
         else plank(mid,.54,-.166,w-.075,.78,.045,j%3===0?bright:j%3===1?'#d8cfc0':metal)
       }
     }
-    if(end)for(const s of [-1,1]){
+    if(end && !historic)for(const s of [-1,1]){
       const w=(half-.86)/2
       for(let j=0;j<2;j++) panel(j?name:mono,pos(s*(.86+w*(j+.5)),1.0,-.224),w-.06,1.68,axis)
     }
     const n=end?2:half>12?3:2
-    if(packed && !end)for(let i=0;i<n;i++) panel(i%2===0?name:place,pos((i+.5-n/2)*(2*half-.8)/n,bank.rows*rise+2.46,depth-.67),(2*half-.8)/n-.24,1.05,axis)
+    if(packed && !end && !historic)for(let i=0;i<n;i++) panel(i%2===0?name:place,pos((i+.5-n/2)*(2*half-.8)/n,bank.rows*rise+2.46,depth-.67),(2*half-.8)/n-.24,1.05,axis)
   }
 
   // Bunting tied up with cord above the fans. Dip each string between its tie points.
@@ -485,6 +520,8 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
     })
   }
   const geo = {
+    reflector:()=>new T.CylinderGeometry(.16,.5,1,24),
+    lens:()=>new T.CylinderGeometry(.5,.485,1,24),
     seat:shellSeat,box:()=>new T.BoxGeometry(), head:()=>new T.IcosahedronGeometry(.5,0),
     pipe:()=>new T.CylinderGeometry(.5,.5,1,10), bell:()=>new T.CylinderGeometry(.315,.5,1,9),
     rim:()=>new T.TorusGeometry(.23,.015,6,36).rotateX(pi/2),

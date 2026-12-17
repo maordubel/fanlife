@@ -443,6 +443,23 @@ export function dressTown(x: TownCtx): Town {
         trim.push([fb(1.48, .49, .045, 0, 0, 0).rotateX(boxy ? .59 : .74).translate(0, boxy ? 1.19 : 1.22, boxy ? -1 : -.95), glass])
         trim.push([fb(1.48, .45, .05, 0, 0, 0).rotateX(boxy ? -.59 : -.68).translate(0, boxy ? 1.2 : 1.29, boxy ? 1.05 : 1.83), glass])
       }
+      // Body trim is baked into the shared mesh, including on streets without a district pack.
+      const nose=boxy?-2.145:-2.045
+      for(const side of [-1,1]){
+        trim.push([fb(.14,.06,.085,side*.94,1.016,-.87),'#272930'],
+          [fb(.135,.126,.19,side*1.03,1.057,-.87),'#33353a'],
+          [fb(.103,.087,.015,side*1.03,1.057,-.767),'#c4d2d3'])
+        if(!lite){
+          trim.push([fb(.016,.44,.015,side*.891,.716,.045),'#464548'])
+          for(const z of [-1.3,1.3]){
+            trim.push([new THREE.CylinderGeometry(.085,.085,.027,10).rotateZ(Math.PI/2).translate(side*.94,.32,z),'#484c50'])
+          }
+        }
+      }
+      trim.push([fb(.73,.204,.059,0,.745,nose),'#1c2026'],
+        [fb(1.66,.102,.127,0,.445,nose),'#2c2d31'],
+        [fb(.47,.129,.034,0,.506,nose-.068),'#e2dfd5'])
+      for(const y of [.686,.741,.796])trim.push([fb(.69,.013,.012,0,y,nose-.033),'#b2b1ad'])
       carGeo = keep(painted([[body, '#ffffff'], ...trim, ...wheels.map(w => [w, '#141416'] as [THREE.BufferGeometry, string])]))
     }
     const m = new THREE.Mesh(carGeo, std(ok(carPaint[Math.floor(r2() * carPaint.length)]!), {vertexColors: true, roughness: 0.3, metalness: 0.5}))
@@ -705,8 +722,24 @@ export function dressTown(x: TownCtx): Town {
   { const per = row.motos, spots: {x: number; z: number; r: number}[] = []
     for (const s of [-1, 1]) for (let z = zTop - 6; z > goalZ + 30; z -= 2.2) if (rnd() < per * 0.5) { const px = s * (half + 0.95); if (free(px, z, 0.5)) { spots.push({x: px, z, r: s * (Math.PI / 2 + 0.35)}); claim(px, z, 0.45) } }
     const old = decade === '70s' || decade === '80s' || decade === '90s'
-    const moto = painted([[new THREE.TorusGeometry(0.27, 0.07, 6, 14).rotateY(Math.PI / 2).translate(0, 0.27, -0.6), '#141416'], [new THREE.TorusGeometry(0.27, 0.07, 6, 14).rotateY(Math.PI / 2).translate(0, 0.27, 0.6), '#141416'],
-      [fb(0.34, old ? 0.42 : 0.32, 0.95, 0, 0.55, 0.15), '#ffffff'], [fb(0.36, old ? 0.8 : 0.6, 0.1, 0, old ? 0.72 : 0.68, -0.48).rotateX(-0.18), '#ffffff'], [fb(0.28, 0.1, 0.62, 0, 0.86, 0.25), '#1a1a1c'], [fb(0.62, 0.04, 0.04, 0, 1.15, -0.55), '#2a2b30'], [fb(0.12, 0.12, 0.08, 0, 1.0, -0.6), '#d8d6d0']])
+    const fittings: [THREE.BufferGeometry,string][]=[]
+    for(const z of [-.6,.6]){
+      fittings.push([new THREE.CylinderGeometry(.115,.115,.18,12).rotateZ(Math.PI/2).translate(0,.34,z),'#686a69'],
+        [new THREE.TorusGeometry(.193,.022,5,16).rotateY(Math.PI/2).translate(0,.34,z),'#c8c6bc'])
+      for(let j=0;j<(lite?2:4);j++)fittings.push([new THREE.BoxGeometry(.035,.024,.39).rotateX(j*Math.PI/4).translate(0,.34,z),'#aaa9a1'])
+    }
+    for(const s of [-1,1]){
+      fittings.push([new THREE.BoxGeometry(.041,.81,.043).rotateX(.10).translate(s*.104,.736,-.56),'#b8b6b0'],
+        [fb(.024,.218,.024,s*.235,1.25,-.55),'#38393b'],
+        [fb(.144,.088,.048,s*.235,1.37,-.55),'#b4bbbe'],
+        [fb(.114,.064,.067,s*.28,1.15,-.55),'#191a1c'])
+    }
+    fittings.push([fb(.44,.055,.55,0,.33,-.19),'#27282a'],
+      [fb(.206,.091,.09,0,.744,.643),ok('#9f342c')],
+      [fb(.17,.117,.026,0,.622,.676),'#d9d4c7'],
+      [new THREE.CylinderGeometry(.057,.066,.58,10).rotateX(Math.PI/2).translate(.199,.31,.49),'#56585b'])
+    const moto = painted([...fittings, [new THREE.TorusGeometry(0.27, 0.07, 6, 14).rotateY(Math.PI / 2).translate(0, 0.34, -0.6), '#141416'], [new THREE.TorusGeometry(0.27, 0.07, 6, 14).rotateY(Math.PI / 2).translate(0, 0.34, 0.6), '#141416'],
+      [fb(0.34, old ? 0.42 : 0.32, 0.95, 0, 0.55, 0.15), '#ffffff'], [new THREE.BoxGeometry(.36,old?.8:.6,.1).rotateX(.1).translate(0,old?.72:.76,-.48), '#ffffff'], [fb(0.28, 0.1, 0.62, 0, 0.86, 0.25), '#1a1a1c'], [fb(0.62, 0.04, 0.04, 0, 1.15, -0.55), '#2a2b30'], [fb(0.12, 0.12, 0.08, 0, 1.0, -0.6), '#d8d6d0']])
     const mm = inst(moto, vc({roughness: 0.32, metalness: 0.35}), spots.length); mm.userData.era = old ? 'moped-two-stroke' : 'scooter-moped'
     const cols = (old ? ['#9c3a2e', '#e8e2d4', '#4a7a5a', '#3a5e88', '#8a8f99'] : ['#d8dadc', '#25282e', '#8a8f99', '#6c2a2a', '#3a4a5e']).map(c => ok(c))
     spots.forEach((p, i) => { put(mm, i, p.x, 0.17, p.z, p.r + (rnd() - 0.5) * 0.25, 1, 1, 1, 0, 0.08 * Math.sign(p.x)); mm.setColorAt(i, C(cols[Math.floor(rnd() * cols.length)]!)) }); mm.count = spots.length; mm.castShadow = !lite
