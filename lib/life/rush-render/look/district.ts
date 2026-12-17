@@ -79,15 +79,34 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   x.facadeTex = tex(x.town === 'ath' ? 'plaster-b' : 'plaster-a', 3.5, 4)
   const C = (h: string) => new THREE.Color(x.banned(h) ? '#d8d0c2' : h)
 
+  const tileKey = (p: V) => Math.floor(p.x / 192) + ':' + Math.floor(p.z / 192)
+  const addTile = (geometry: THREE.BufferGeometry, material: THREE.Material, name: string) => {
+    geometry.computeBoundingBox()
+    geometry.computeBoundingSphere()
+    const mesh = new THREE.Mesh(keep(geometry), material)
+    mesh.receiveShadow = true
+    mesh.name = name
+    G.add(mesh)
+    return mesh
+  }
+
   /* the ground: pavement under everything walkable, the roads over it */
   {
-    const pp: number[] = [], pu: number[] = [], pi: number[] = [], rp: number[] = [], ru: number[] = [], ri: number[] = []
+    // Never cut a ribbon at a tile edge. Its joins and UVs depend on the full polyline.
+    const roads = new Map<string, {pp: number[]; pu: number[]; pi: number[]; rp: number[]; ru: number[]; ri: number[]}>()
     for (const s of d.streets) {
+      const centre = s.p[Math.floor(s.p.length / 2)]
+      if (!centre) continue
+      const key = tileKey(centre)
+      if (!roads.has(key)) roads.set(key, {pp: [], pu: [], pi: [], rp: [], ru: [], ri: []})
+      const {pp, pu, pi, rp, ru, ri} = roads.get(key)!
       ribbon(s.p, s.road + s.walk * 2, 0.02, pp, pu, pi)
       if (s.road > 0) ribbon(s.p, s.road, 0.03, rp, ru, ri)
     }
-    const pave = new THREE.Mesh(keep(geo(pp, pu, pi)), x.paveMat); pave.receiveShadow = true; pave.name = 'district-pavement'; G.add(pave)
-    const road = new THREE.Mesh(keep(geo(rp, ru, ri)), x.roadMat); road.receiveShadow = true; road.name = 'district-road'; G.add(road)
+    for (const {pp, pu, pi, rp, ru, ri} of Array.from(roads.values())) {
+      if (pi.length) addTile(geo(pp, pu, pi), x.paveMat, 'district-pavement')
+      if (ri.length) addTile(geo(rp, ru, ri), x.roadMat, 'district-road')
+    }
     // the yard between streets: worn earth and paving, under the blocks
     const b = d.bounds, yard = new THREE.Mesh(keep(new THREE.PlaneGeometry(b.x1 - b.x0 + 400, b.z1 - b.z0 + 400).rotateX(-Math.PI / 2)), keep(new THREE.MeshStandardMaterial({color: '#b3aca0', map: tex(x.town === 'ath' ? 'sidewalk-ath' : x.town === 'tlv' ? 'worker:panoBloomWalk1--tile' : 'sidewalk-tlv', x.town === 'ath' ? 3 : 2, 1), roughness: 1})))
     { const m = yard.material as THREE.MeshStandardMaterial; const t = x.town === 'ath' ? 3 : x.town === 'tlv' ? 3.2 : 2; m.map?.repeat.set((b.x1 - b.x0 + 400) / t, (b.z1 - b.z0 + 400) / t) }
@@ -130,12 +149,43 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   const wins: {x: number; y: number; z: number; ry: number; lit: boolean; warm: boolean}[] = []
   const walls: Wall[] = [], roofs: {c: V; h: number; r: number}[] = [], picWalls: PicWall[] = []
   {
-    const pos: number[] = [], uv: number[] = [], col: number[] = [], idx: number[] = []
-    const streetAt = (q: V) => d.streets.find(s => s.p.some((a, i) => { const b = s.p[i + 1]; if (!b) return false; if (Math.abs(a.x - q.x) > 200 && Math.abs(b.x - q.x) > 200) return false; const dx = b.x - a.x, dz = b.z - a.z, L2 = dx * dx + dz * dz || 1, t = Math.max(0, Math.min(1, ((q.x - a.x) * dx + (q.z - a.z) * dz) / L2)); return Math.hypot(a.x + dx * t - q.x, a.z + dz * t - q.z) < s.road / 2 + s.walk + 9 })) ?? null
+    const blocks = new Map<string, {pos: number[]; uv: number[]; col: number[]; idx: number[]}>()
+    // Index padded segment bounds once. Preserve street order at intersections.
+    type Segment = {a: V; b: V; street: District['streets'][number]; radius: number}
+    const cells = new Map<string, Segment[]>()
+    const cell = (v: number) => Math.floor(v / 48)
+    for (const street of d.streets) {
+      const radius = street.road / 2 + street.walk + 9
+      for (let i = 1; i < street.p.length; i++) {
+        const a = street.p[i - 1]!, b = street.p[i]!, segment = {a, b, street, radius}
+        for (let u = cell(Math.min(a.x, b.x) - radius); u <= cell(Math.max(a.x, b.x) + radius); u++) {
+          for (let v = cell(Math.min(a.z, b.z) - radius); v <= cell(Math.max(a.z, b.z) + radius); v++) {
+            const key = u + ':' + v, bucket = cells.get(key)
+            if (bucket) bucket.push(segment)
+            else cells.set(key, [segment])
+          }
+        }
+      }
+    }
+    const streetAt = (q: V) => {
+      const bucket = cells.get(cell(q.x) + ':' + cell(q.z))
+      if (!bucket) return null
+      for (const {a, b, street, radius} of bucket) {
+        if (Math.abs(a.x - q.x) > 200 && Math.abs(b.x - q.x) > 200) continue
+        const dx = b.x - a.x, dz = b.z - a.z, L2 = dx * dx + dz * dz || 1
+        const t = Math.max(0, Math.min(1, ((q.x - a.x) * dx + (q.z - a.z) * dz) / L2))
+        if (Math.hypot(a.x + dx * t - q.x, a.z + dz * t - q.z) < radius) return street
+      }
+      return null
+    }
     const draw = (b: DBuilding) => {
       let p = open(b.p); if (p.length < 3) return
       if (areaOf(p) < 0) p = [...p].reverse()
       const c = x.lots.some(l => p.some(q => q.x > l.x0 - 1 && q.x < l.x1 + 1 && q.z > l.z0 - 1 && q.z < l.z1 + 1)); if (c) return
+      // Keep the original iteration and random stream, including the window budget.
+      const key = tileKey(p[0]!)
+      if (!blocks.has(key)) blocks.set(key, {pos: [], uv: [], col: [], idx: []})
+      const {pos, uv, col, idx} = blocks.get(key)!
       const tint = C(x.plaster[Math.floor(x.rnd() * x.plaster.length)]!), plinth = tint.clone().multiplyScalar(0.62), h = Math.max(3.4, b.h + (x.rnd() - 0.5) * 1.2)
       const civic = b.kind === 'civic' ? 0.92 : 1
       // walls: each edge as a plinth band and the wall above it
@@ -178,12 +228,17 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
     const rt = d.route ?? [], far = (b: DBuilding) => rt.length > 1 ? segDist(rt, b.p[0]!) : 0
     const order = rt.length ? [...d.buildings].map(b => [b, far(b)] as const).sort((a, b) => a[1] - b[1]).map(e => e[0]) : d.buildings
     for (const b of order) draw(b)
-    const m = new THREE.Mesh(keep(geo(pos, uv, idx, col)), keep(new THREE.MeshStandardMaterial({map: x.facadeTex, vertexColors: true, roughness: 0.95, side: THREE.DoubleSide})))
-    m.castShadow = !x.lite; m.receiveShadow = true; m.name = 'district-buildings'; m.userData.dayWall = true; G.add(m)
+    const material = keep(new THREE.MeshStandardMaterial({map: x.facadeTex, vertexColors: true, roughness: 0.95, side: THREE.DoubleSide}))
+    for (const {pos, uv, col, idx} of Array.from(blocks.values())) {
+      if (!idx.length) continue
+      const m = addTile(geo(pos, uv, idx, col), material, 'district-buildings')
+      m.castShadow = !x.lite
+      m.userData.dayWall = true
+    }
   }
   {
     const g = keep(new THREE.PlaneGeometry(1.15, 1.55)), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), one = new THREE.Vector3(1, 1, 1), at = new THREE.Vector3()
-    const mk = (mat: THREE.Material, list: typeof wins) => { const im = new THREE.InstancedMesh(g, mat, Math.max(1, list.length)); list.forEach((w, i) => { q.setFromAxisAngle(up, w.ry); im.setMatrixAt(i, m4.compose(at.set(w.x, w.y, w.z), q, one)) }); im.count = list.length; im.frustumCulled = false; G.add(im); return im }
+    const mk = (mat: THREE.Material, list: typeof wins) => { const cells = new Map<string, typeof wins>(); for (const w of list) { const k = Math.floor(w.x / 96) + ':' + Math.floor(w.z / 96); const cell = cells.get(k); if (cell) cell.push(w); else cells.set(k, [w]) } for (const cell of cells.values()) { const im = keep(new THREE.InstancedMesh(g, mat, cell.length)); cell.forEach((w, i) => { q.setFromAxisAngle(up, w.ry); im.setMatrixAt(i, m4.compose(at.set(w.x, w.y, w.z), q, one)) }); im.computeBoundingSphere(); G.add(im) } }
     mk(keep(new THREE.MeshBasicMaterial({color: new THREE.Color('#ffb27a').multiplyScalar(x.night ? 1.6 : 0.9), toneMapped: false})), wins.filter(w => w.lit && w.warm))
     mk(keep(new THREE.MeshBasicMaterial({color: new THREE.Color('#9ec2ff').multiplyScalar(x.night ? 1.3 : 0.8), toneMapped: false})), wins.filter(w => w.lit && !w.warm))
     mk(keep(new THREE.MeshStandardMaterial({color: x.night ? '#2a2f3c' : '#5d6b7d', roughness: 0.2, metalness: 0.5})), wins.filter(w => !w.lit))
@@ -211,7 +266,7 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
     const heads = new THREE.InstancedMesh(keep(new THREE.SphereGeometry(0.22, 10, 8)), keep(new THREE.MeshBasicMaterial({color: new THREE.Color('#ffd9b8').multiplyScalar(x.night ? 3.2 : 1), toneMapped: false})), Math.max(1, lamps.length))
     const m4 = new THREE.Matrix4()
     lamps.forEach((l, i) => { poles.setMatrixAt(i, m4.makeTranslation(l.x, 3.25, l.z)); heads.setMatrixAt(i, m4.makeTranslation(l.x, 6.55, l.z)) })
-    poles.count = heads.count = lamps.length; poles.frustumCulled = heads.frustumCulled = false; G.add(poles, heads)
+    poles.count = heads.count = lamps.length; poles.computeBoundingSphere(); heads.computeBoundingSphere(); G.add(poles, heads)
   }
 
   dressMarkings(x, G, d)
@@ -232,9 +287,19 @@ const M4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), E3 = new THREE.Euler
 type Put = {x: number; y: number; z: number; ry?: number; rx?: number; rz?: number; sx?: number; sy?: number; sz?: number}
 function batch(G: THREE.Group, keep: DistrictCtx['keep'], g: THREE.BufferGeometry, m: THREE.Material, list: Put[], shadow = false, name = '') {
   if (!list.length) return
-  const im = new THREE.InstancedMesh(keep(g), m, list.length)
-  list.forEach((p, i) => { Q.setFromEuler(E3.set(p.rx ?? 0, p.ry ?? 0, p.rz ?? 0, 'YXZ')); im.setMatrixAt(i, M4.compose(P3.set(p.x, p.y, p.z), Q, S3.set(p.sx ?? 1, p.sy ?? 1, p.sz ?? 1))) })
-  im.castShadow = shadow; im.receiveShadow = true; im.frustumCulled = false; im.name = name; G.add(im)
+  keep(g)
+  const cells = new Map<string, Put[]>()
+  for (const p of list) {
+    const key = Math.floor(p.x / 96) + ':' + Math.floor(p.z / 96)
+    const cell = cells.get(key)
+    if (cell) cell.push(p); else cells.set(key, [p])
+  }
+  for (const cell of cells.values()) {
+    const im = keep(new THREE.InstancedMesh(g, m, cell.length))
+    cell.forEach((p, i) => { Q.setFromEuler(E3.set(p.rx ?? 0, p.ry ?? 0, p.rz ?? 0, 'YXZ')); im.setMatrixAt(i, M4.compose(P3.set(p.x, p.y, p.z), Q, S3.set(p.sx ?? 1, p.sy ?? 1, p.sz ?? 1))) })
+    im.computeBoundingSphere()
+    im.castShadow = shadow; im.receiveShadow = true; im.frustumCulled = true; im.name = name; G.add(im)
+  }
 }
 /** points every `step` metres along a polyline, `off` to the left of travel, with the way it heads */
 function every(p: V[], step: number, off: number, start = step / 2): {x: number; z: number; ry: number; nx: number; nz: number}[] {
@@ -877,7 +942,7 @@ async function dressPictures(x: DistrictCtx, G: THREE.Group, walls: PicWall[], d
   for (const [i, g] of byPic) {
     const geom = new THREE.BufferGeometry()
     geom.setAttribute('position', new THREE.Float32BufferAttribute(g.pos, 3)); geom.setAttribute('uv', new THREE.Float32BufferAttribute(g.uv, 2)); geom.setIndex(g.idx); geom.computeVertexNormals()
-    const mesh = new THREE.Mesh(x.keep(geom), srcs[i]!.m); mesh.receiveShadow = true; mesh.frustumCulled = false; mesh.name = 'district-facade-' + srcs[i]!.p.stem; G.add(mesh)
+    const mesh = new THREE.Mesh(x.keep(geom), srcs[i]!.m); mesh.receiveShadow = true; mesh.frustumCulled = true; mesh.name = 'district-facade-' + srcs[i]!.p.stem; G.add(mesh)
   }
 }
 
@@ -963,10 +1028,10 @@ function dressTownFronts(x: DistrictCtx, G: THREE.Group, walls: Wall[], d: Distr
       // packed, not hidden: an instance scaled to nothing still costs all its triangles
       let n = 0; const col = new THREE.Color()
       for (let i = 0; i < im.count; i++) { im.getMatrixAt(i, m4); p3.setFromMatrixPosition(m4); const s = slotAt(p3.z); if (!s) continue; im.setMatrixAt(n, m4.premultiply(s.M)); if (im.instanceColor) { im.getColorAt(i, col); im.setColorAt(n, col) } n++ }
-      im.count = n; im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; im.frustumCulled = false; return
+      im.count = n; im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; im.computeBoundingSphere(); im.frustumCulled = true; return
     }
     const ls = o as THREE.LineSegments
-    if (ls.isLineSegments) { const a = ls.geometry.attributes.position as THREE.BufferAttribute; for (let i = 0; i < a.count; i++) { p3.fromBufferAttribute(a, i); const s = slotAt(p3.z); if (s) { p3.applyMatrix4(s.M); a.setXYZ(i, p3.x, p3.y, p3.z) } } a.needsUpdate = true; ls.frustumCulled = false }
+    if (ls.isLineSegments) { const a = ls.geometry.attributes.position as THREE.BufferAttribute; for (let i = 0; i < a.count; i++) { p3.fromBufferAttribute(a, i); const s = slotAt(p3.z); if (s) { p3.applyMatrix4(s.M); a.setXYZ(i, p3.x, p3.y, p3.z) } } a.needsUpdate = true; ls.geometry.computeBoundingSphere(); ls.frustumCulled = true }
   })
   root.remove(fg); G.add(fg); fg.name = 'district-town-fronts'
   townUpdate = (sim, t, dt) => { try { town.update(sim, t, dt) } catch { /* the laundry keeps still */ } }

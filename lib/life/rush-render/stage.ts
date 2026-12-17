@@ -194,10 +194,11 @@ let addGen = 0
 
 export function createStage(o: {terraceCalendar?: () => number | null; terraceCue?: () => {time:number;section:number;level:number}; canvas: HTMLCanvasElement; level: Level; spec: MissionSpec; skin: VoxelSkin; quality: Quality; reduced: boolean; gateLabel: string; /** the hood's people: skinned humans when the kit is loaded (the default), or the code-built figures */ people?: 'human' | 'classic'}): Stage {
   const {canvas, level, spec, skin, quality, reduced} = o
+  const realCity = level.place === 'street' && !!level.hood?.city?.district
   const lite = quality === 'lite'
-  const renderer = new THREE.WebGLRenderer({canvas, antialias: !lite, powerPreference: 'high-performance'})
+  const renderer = new THREE.WebGLRenderer({canvas, antialias: !lite && !realCity, powerPreference: 'high-performance'})
   // the sharpest the picture is ever drawn; the governor below draws it softer when frames run long (and back again)
-  const dprMax = Math.min(window.devicePixelRatio || 1, lite ? 1.25 : 1.75)
+  const dprMax = Math.min(window.devicePixelRatio || 1, realCity ? (lite ? 1 : 1.25) : lite ? 1.25 : 1.75)
   renderer.setPixelRatio(dprMax)
   renderer.info.autoReset = false
   // a shader's log is read only when something is wrong in development: in play, reading it waits for the compile to finish
@@ -270,7 +271,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
   const hemi = dusk ? new THREE.HemisphereLight('#86a2d8', '#4a3a3e', 0.62) : new THREE.HemisphereLight(night ? '#5a6ea8' : '#cfe0f5', night ? '#14100f' : '#5a4a3a', night ? 0.34 : 0.62)
   scene.add(hemi)
   const key = new THREE.DirectionalLight(dusk ? '#ffbe94' : night ? '#dce8ff' : '#ffdcb0', dusk ? 1.6 : night ? 0.8 : 2.9)
-  key.castShadow = !lite; key.shadow.mapSize.set(1536, 1536)
+  key.castShadow = !lite; key.shadow.mapSize.setScalar(realCity ? 1024 : 1536)
   Object.assign(key.shadow.camera, {left: -18, right: 18, top: 18, bottom: -18, near: 1, far: 140})
   key.shadow.bias = -0.0004; key.shadow.normalBias = 0.025; key.shadow.radius = 3
   scene.add(key, key.target)
@@ -1141,7 +1142,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
   // every quality gets the grade (one full-screen pass, which is what a phone can afford); bloom and MSAA only on high.
   // The grade runs in linear light before the output pass tone-maps: a filmic S round middle grey, cool shadows and warm
   // highlights (split tone), a touch more saturation, a vignette, grain — the GTA look, not a filter on top of it.
-  const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, {type: THREE.HalfFloatType, samples: lite ? 0 : 4}))
+  const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, {type: THREE.HalfFloatType, samples: lite || realCity ? 0 : 4}))
   composer.addPass(new RenderPass(scene, cam))
   const bloomBase = dusk ? 0.32 : night ? 0.55 : 0.22
   const bloom = lite ? null : new UnrealBloomPass(new THREE.Vector2(256, 256), bloomBase, dusk ? 0.5 : 0.6, dusk ? 1.05 : night ? 0.9 : 1.1)
@@ -1192,17 +1193,45 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
   // The governor. A phone that cannot hold the frame gets a softer picture before it gets a slower game: the drawing
   // scale steps down (and the wet road's mirror is redrawn less often), and steps back up when there is room again.
   // Measured on real frames (a moving average of the time between them), never guessed from the device's name.
+  // Static detail batches live directly under the district in world coordinates.
+  // Leave the bus, moving props, skyline and building shells in their own systems.
+  const cityDetails: {mesh: THREE.InstancedMesh; x: number; z: number; range: number}[] = []
+  if (districtDress) for (const mesh of districtDress.group.children) {
+    if (!(mesh instanceof THREE.InstancedMesh) || !mesh.boundingSphere || !mesh.visible) continue
+    if (mesh.name && !/^district-(parked|bin|balcony|awning|shopfront|parapet|bicycles|rental-scooters|crates|road-dashes|zebra|tree|tree-leaves|orange|orange-leaves|bench|fallen-oranges)$/.test(mesh.name)) continue
+    const {center, radius} = mesh.boundingSphere
+    if (radius > 115 || !Number.isFinite(radius)) continue
+    cityDetails.push({mesh, x: center.x, z: center.z, range: radius + (lite ? 115 : 180)})
+  }
+  const updateCityDetails = () => {
+    for (let i = 0; i < cityDetails.length; i++) {
+      const item = cityDetails[i]!, dx = cam.position.x - item.x, dz = cam.position.z - item.z
+      const range = item.range + (item.mesh.visible ? 24 : 0)
+      item.mesh.visible = dx * dx + dz * dz <= range * range
+    }
+  }
   const SCALES = lite ? [1, 0.85, 0.72, 0.6, 0.5] : [1, 0.88, 0.76, 0.66, 0.56]
-  let gov = 0, govMs = 16.7, govHold = 0, mirrorN = lite ? 2 : 1, viewW = 1, viewH = 1, frames = 0, lastCalls = 0, lastTris = 0
+  let slowCityFrames = 0, gov = 0, govMs = 16.7, govHold = 0, mirrorN = lite ? 2 : 1, viewW = 1, viewH = 1, frames = 0, lastCalls = 0, lastTris = 0
   duskDress?.mirrorEvery(mirrorN)
   const applyScale = () => { renderer.setPixelRatio(dprMax * SCALES[gov]!); renderer.setSize(viewW, viewH, false); composer.setPixelRatio(dprMax * SCALES[gov]!); composer.setSize(viewW, viewH) }
   const govern = (ms: number) => {
     // a stall (a tab coming back, a shader compiling) is not the device's speed
-    if (ms > 250 || ms <= 0) return
+    // Three consecutive very slow frames are sustained overload. Previously the
+    // governor discarded every sample below 4 FPS and never recovered.
+    if (ms <= 0 || (realCity && document.hidden)) { slowCityFrames = 0; return }
+    if (ms > 250) {
+      if (!realCity || ++slowCityFrames < 3) return
+      ms = 250
+    } else slowCityFrames = 0
     // (a QA film is drawn at one scale, the mirror every frame: a recording never shimmers between frames)
     if ((globalThis as {__lifePin?: boolean}).__lifePin) { if (gov !== 0) { gov = 0; applyScale() } if (mirrorN !== 1) duskDress?.mirrorEvery(mirrorN = 1); return }
     govMs += (ms - govMs) * 0.06; frames++
-    if (frames < 45 || --govHold > 0) return
+    if (realCity && govMs > 55 && frames >= 3 && gov < SCALES.length - 1) {
+      gov = Math.min(gov + 2, SCALES.length - 1)
+      applyScale(); govHold = 25; govMs = 24
+      return
+    }
+    if (frames < (realCity ? 12 : 45) || --govHold > 0) return
     if (govMs > 24 && gov < SCALES.length - 1) { gov++; applyScale(); govHold = 50; if (gov >= 2 && mirrorN < 3) duskDress?.mirrorEvery(++mirrorN) }
     else if (govMs > 21 && mirrorN < 2) { duskDress?.mirrorEvery(++mirrorN); govHold = 50 }
     else if (govMs < 13.5 && gov > 0) { gov--; applyScale(); govHold = 160 }
@@ -1267,7 +1296,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
     const slow = beat && !reduced && talkT > 0.9 && talkT < 3.1 ? 0.5 : 1
     const dt = dtReal * slow
     renderer.info.reset()
-    if (dtReal > 0 && !view.brief) govern(dtReal * 1000)
+    if (dtReal > 0 && (realCity || !view.brief)) govern(dtReal * 1000)
     schoolDress?.update(clock)
     // the way: three marks on the ground in front of him, pointing where to walk now
     { const wy = view.hood?.way, show = !!wy && !view.film && !view.arena && !view.hood?.talk && !view.ending && Math.hypot(wy.x - sim.x, wy.z - sim.z) > 3.2
@@ -2066,6 +2095,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
     grade.uniforms.uSpeed!.value = view.ending ? 0 : speedFx; grade.uniforms.uHeart!.value = reduced ? 0 : heart; grade.uniforms.uFlash!.value = flash * 0.5; grade.uniforms.uTime!.value = t; grade.uniforms.uClose!.value = Math.max(closeK, view.ending ? 1 : 0)
     // something arrived this frame (a look, a passer-by, a board): built off the camera before it is ever drawn
     if (warmOn && !warmBusy && addGen !== seenGen && --warmGap <= 0) { seenGen = addGen; warmGap = 3; warmNew() }
+    if (realCity) updateCityDetails()
     composer.render()
     lastCalls = renderer.info.render.calls; lastTris = renderer.info.render.triangles
   }
