@@ -41,7 +41,8 @@ import {roomAt, type RoomId} from '@/lib/life/hood/places/home'
 import {armInFlat, chaseRig, flatWalls, mixRig, roomRig} from '@/lib/life/hood/places/frame'
 import {pitchAt, pitchPlay} from '@/lib/life/hood/pitchPlay'
 import {hallCamera} from './look/hallBowl'
-import {hallHeight} from '@/lib/life/hood/places/hall'
+import {hallHeight, inHall} from '@/lib/life/hood/places/hall'
+import {dressThresholds, type Doorway, type Thresholds} from './look/thresholds'
 import {standHeight} from '@/lib/life/hood/places/stand'
 import {dressHood, type HoodDress, type TalkDir} from './hood'
 import {createArena} from './acts/arena'
@@ -850,6 +851,14 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
   for (const [id, vp] of Object.entries(level.hood?.venues ?? {}) as [VenueId, NonNullable<NonNullable<typeof level.hood>['venues']>[VenueId]][]) { if (!vp) continue; try { venueDress[id] = dressVenue({scene, plan: vp, skin, lite, night, keep, std, floor: (k, m) => ground(k, m), banned: h => bannedColour(h, skin), sign: hoodWord(`hood.place.${id}`)}) } catch { /* a place that cannot be built leaves its lot to the street */ } }
   // the court beside the second side street (look/court.ts); a court that cannot be built leaves the old painted rectangle
   if (level.hood?.court) { try { dressCourt({scene, plan: level.hood.court, skin, lite, night, keep, std, floor: (k, m) => ground(k, m), banned: h => bannedColour(h, skin), rnd: seeded(spec.seed ^ 5190337)}) } catch { /* nothing */ } }
+  // every doorway's door, mat, lamp and the way-out spill (look/thresholds.ts; owner, 17.12.2026: coming in, going out, finding the way)
+  let thresholds: Thresholds | null = null
+  try { const hd = level.hood, doors: Doorway[] = []
+    if (hd?.home) doors.push({id: 'home', x: hd.home.wallX, z: hd.home.door.z, w: 1.2, kind: 'wood', out: {x: 1, z: 0}, y: hd.home.y})
+    if (hd?.shops) for (const id of ['club', 'fanlife'] as const) { const sp = hd.shops[id]; doors.push({id: 'shop-' + id, x: sp.door.x, z: sp.door.z, w: sp.door.w, kind: 'glass', out: {x: 0, z: -sp.dir}, y: sp.y}) }
+    for (const [id, vp] of Object.entries(hd?.venues ?? {})) if (vp && !vp.rooms[0]?.open) doors.push({id: 'venue-' + id, x: vp.door.x, z: vp.door.z, w: vp.door.w, kind: 'painted', out: {x: 0, z: -vp.dir}, y: vp.y})
+    if (hd?.hall) doors.push({id: 'hall', x: hd.hall.door.x, z: hd.hall.frontZ, w: hd.hall.door.w, kind: 'steel', out: {x: 0, z: 1}, y: 0.16})
+    thresholds = dressThresholds({scene, doors, lite, keep, std}) } catch { /* a street without its doors still walks */ }
   // THE WORKER's places in 3D (look/places.ts): the ground's street front, Tel Aviv's bus canopy, the club hall
   let placesDress: Places | null = null, seatWait = 0
   if (level.hood) { try { placesDress = dressPlaces({scene, level, skin, look: placesLook(spec.skin, level.hood.year), lite, night, keep, banned: h => bannedColour(h, skin), rnd: seeded(spec.seed ^ 7368787), floor: m => ground('boards', m)}) } catch { placesDress = null } }
@@ -1775,6 +1784,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
       cutAway(schIn ? (schIn === 'class' ? 'class' : 'corridor') : 'off')
       for (const k of ['club', 'fanlife'] as const) shopDress[k]?.cut(k === shopIn)
       for (const [k, dv] of Object.entries(venueDress)) dv?.cut(!!venIn && k === venIn.id)
+      thresholds?.update(sim.x, sim.z, hmIn ? 'home' : shopIn ? 'shop-' + shopIn : venIn ? 'venue-' + venIn.id : level.hood?.hall && inHall(level.hood.hall, sim.x, sim.z) ? 'hall' : null, day ? day.light.lit : night ? 1 : 0.2, dt)
       if (shopIn) { const pl = level.hood!.shops![shopIn]; lightRoom(sim.x, sim.z, pl.y + pl.ceiling - 0.4) } else if (venIn) lightRoom(sim.x, sim.z, venIn.y + venIn.ceiling - 0.4); else roomLight.intensity *= 0.85
       const floorY = hero.position.y
       clipTop.constant = 1e6

@@ -53,15 +53,16 @@ describe('LIFE · THE WORKER\'s places in the 3D hood (lib/life/hood/places/work
     for (let k = 0; k <= 20; k++) { const z = h.frontZ + 4 - (h.frontZ + 4 - cz) * (k / 20), x = h.door.x
       expect(inArea(L, x, z), `step ${k}`).toBe(true); expect(L.blocks.some(b => x > b.x0 && x < b.x1 && z > b.z0 && z < b.z1), `step ${k}`).toBe(false) }
     expect(inHall(h, h.door.x, cz)).toBe(true)
-    expect(h.court.x1 - h.court.x0).toBeCloseTo(28)
-    expect(h.court.z1 - h.court.z0).toBeCloseTo(15)
+    // the court runs back from the gable (owner, 17.12.2026: the way in is under the basket's stand)
+    expect(h.court.z1 - h.court.z0).toBeCloseTo(28)
+    expect(h.court.x1 - h.court.x0).toBeCloseTo(15)
     for (const bank of h.stands) {
       const x = (bank.x0 + bank.x1) / 2, z = (bank.z0 + bank.z1) / 2
       expect(inArea(L, x, z)).toBe(true)
       expect(hallHeight(h, x, z)).toBeGreaterThan(HALL.y)
-      if (bank.face === 'near') {
-        const first = hallHeight(h, x, bank.z0 + HALL.row / 2)!
-        expect(hallHeight(h, x, bank.z0 + 1.5 * HALL.row)).toBeGreaterThan(first)
+      if (bank.face === 'near') { // S2 rises away from the court, toward +x in the street's frame
+        const first = hallHeight(h, bank.x0 + HALL.row / 2, z)!
+        expect(hallHeight(h, bank.x0 + 1.5 * HALL.row, z)).toBeGreaterThan(first)
       }
       expect(L.blocks.some(b => x > b.x0 && x < b.x1 && z > b.z0 && z < b.z1)).toBe(false)
     }
