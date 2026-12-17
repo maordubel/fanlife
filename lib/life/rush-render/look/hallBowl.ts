@@ -3,6 +3,7 @@ import {bowlToWorld, HALL, hallCentre, hallRise, treadDepth, type HallPlan} from
 import {hallMood, type HallFrame, type HallShot} from '../../hood/places/hallStory'
 import {banner, cloth, printFloor, type HallKit} from './hallPrint'
 import {renderWall} from './hallStreet'
+import {placeProp} from './props'
 
 type V = [number, number, number]
 type Resource = {dispose(): void}
@@ -301,9 +302,12 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
     box(k.u0 + .05, 1.7, kv, .08, 1.2, kw, '#3a3a3e'); box(k.u0 + .1, 1.7, kv - kw * .2, .02, .5, .5, '#e6eef0')
     const menu = material({map: texture(cloth(256, 128, c => { c.fillStyle = '#20232b'; c.fillRect(0, 0, 256, 128)
       c.fillStyle = '#d7a35c'; c.beginPath(); c.ellipse(64, 50, 36, 16, 0, Math.PI, 0); c.fill(); c.fillStyle = '#7a3b1e'; c.fillRect(28, 56, 72, 10); c.fillStyle = '#4f8a3c'; c.fillRect(30, 52, 68, 4); c.fillStyle = '#d7a35c'; c.fillRect(30, 68, 68, 12)
-      c.fillStyle = '#e0a42a'; c.fillRect(160, 30, 42, 60); c.fillStyle = '#f6f2e6'; c.fillRect(160, 24, 42, 12); c.strokeStyle = '#f6f2e6'; c.lineWidth = 4; c.strokeRect(160, 24, 42, 66) }))})
+      c.fillStyle = '#b8682a'; c.fillRect(160, 30, 42, 60); c.fillStyle = '#f6f2e6'; c.fillRect(160, 24, 42, 12); c.strokeStyle = '#f6f2e6'; c.lineWidth = 4; c.strokeRect(160, 24, 42, 66) }))})
     panel(menu, [k.u0 + .14, 2.45, kv], kw * .9, kw * .45, pi / 2)
-    for (const dv of [-.45, .45]) { box(k.u1 + .45, .38, kv + dv, .3, .04, .3, '#7a2a2a'); box(k.u1 + .45, .19, kv + dv, .04, .38, .04, metal) }
+    // two steel stools at the hatch, the drink crates stacked behind it, the chalked board out in the corridor (CC0 pieces, props.ts)
+    for (const dv of [-.45, .45]) placeProp(group, 'stool', {x: k.u1 + .45, y: 0, z: kv + dv, turn: dv * 2, h: .62})
+    for (const [dy, dv] of [[0, -.3], [.26, -.28], [0, .32]] as const) placeProp(group, 'crate', {x: k.u0 + .35, y: dy, z: kv + dv, face: 'x+', h: .25, tint: '#8a2f2f', tintK: .55})
+    placeProp(group, 'a-board', {x: k.u1 + 1.3, y: 0, z: kv + kw * .55, face: 'x+', turn: .5, h: 1.1})
     const wu = (wc.u0 + wc.u1) / 2, wv = (wc.v0 + wc.v1) / 2
     box(wu, 1.3, wv, wc.u1 - wc.u0, 2.6, wc.v1 - wc.v0, '#cfd6d4'); box(wc.u1 + .01, 1.05, wv, .03, 2.1, .9, '#4a6a7a')
     const sign = material({map: texture(cloth(128, 64, c => { c.fillStyle = '#f2f2ee'; c.fillRect(0, 0, 128, 64); c.fillStyle = '#2b3a4a'

@@ -19,6 +19,7 @@ import * as THREE from 'three'
 import type {HomePlan, Rect} from '@/lib/life/hood/places/home'
 import type {InteriorKit} from '@/lib/life/hood/places/interior'
 import {roomEnv, surfaceMaterial} from './surfaces'
+import {placeProp} from './props'
 
 export type StoryCtx = {
   scene: THREE.Group; plan: HomePlan; kit: InteriorKit; lite: boolean; age: number
@@ -42,6 +43,8 @@ export function dressStory(c: StoryCtx): {lights: THREE.PointLight[]; pieces: st
   const mat = (hex: string, o: THREE.MeshStandardMaterialParameters = {}) => keep(std(hex, {roughness: 0.7, ...(env ? {envMap: env, envMapIntensity: 0.3} : {}), ...o}))
   const add = (g: THREE.BufferGeometry, m: THREE.Material, x: number, yy: number, z: number, ry = 0) => { const o = new THREE.Mesh(keep(g), m); o.position.set(x, yy, z); o.rotation.y = ry; o.castShadow = !lite; c.scene.add(o); return o }
   const thing = (id: string) => p.things.find(b => b.id === id)
+  /** the real piece (CC0, `props.ts`) takes over from what was drawn since `m` */
+  const mark = () => c.scene.children.length, since = (m: number) => c.scene.children.slice(m)
   const free = (x: number, z: number, r = 0.55) => !Object.values(p.spots).some(s => Math.hypot(s.x - x, s.z - z) < r)
   const dark = mat('#2a2622'), chrome = mat('#c4c8cc', {roughness: 0.25, metalness: 0.8}), cream = mat('#ece5d4', {roughness: 0.8})
   const lights: THREE.PointLight[] = []
@@ -66,7 +69,8 @@ export function dressStory(c: StoryCtx): {lights: THREE.PointLight[]; pieces: st
   if (tv && sofa) { // Dad's armchair, turned to the television, and its little table
     const ax = L.x1 - 1.7, az = tv.z1 + 0.3
     if (free(ax, az)) {
-      const cloth = keep(surfaceMaterial(std, year < 1995 ? 'velour' : 'weave', year < 1990 ? '#7b4a34' : year < 2005 ? '#5f5546' : '#4c5a62', {lite, repeat: [2, 2], scale: 0.4}))
+      const chairHex = year < 1990 ? '#7b4a34' : year < 2005 ? '#5f5546' : '#4c5a62'
+      const cloth = keep(surfaceMaterial(std, year < 1995 ? 'velour' : 'weave', chairHex, {lite, repeat: [2, 2], scale: 0.4}))
       const g = new THREE.Group(); g.position.set(ax, y, az); g.rotation.y = -Math.PI * 0.62; c.scene.add(g)
       const box = (w: number, h: number, d: number, x: number, yy: number, z: number, m: THREE.Material = cloth) => { const o = new THREE.Mesh(keep(new THREE.BoxGeometry(w, h, d)), m); o.position.set(x, yy, z); o.castShadow = !lite; g.add(o) }
       box(0.74, 0.22, 0.72, 0, 0.3, 0); box(0.62, 0.12, 0.6, 0, 0.46, 0.04); box(0.74, 0.78, 0.16, 0, 0.7, -0.3); for (const sx of [-1, 1]) { box(0.12, 0.4, 0.72, sx * 0.37, 0.43, 0); box(0.1, 0.36, 0.26, sx * 0.34, 0.92, -0.18) }  // the wings of a grandfather's chair
@@ -74,6 +78,8 @@ export function dressStory(c: StoryCtx): {lights: THREE.PointLight[]; pieces: st
       const fringe = painted(keep, 64, 16, gg => { gg.fillStyle = '#3e2a20'; gg.fillRect(0, 0, 64, 16); gg.fillStyle = '#6a4632'; for (let i = 0; i < 64; i += 3) gg.fillRect(i, 3, 1.5, 13) }, true)
       if (fringe) { fringe.repeat.set(6, 1); const fm = mat('#ffffff', {map: fringe, roughness: 1}); box(0.76, 0.16, 0.74, 0, 0.1, 0, fm) }
       for (const [lx, lz] of [[-0.3, -0.3], [0.3, -0.3], [-0.3, 0.3], [0.3, 0.3]] as const) box(0.05, 0.2, 0.05, lx, 0.1, lz, dark)
+      // the real chair: a carved frame, its seat in the same cloth colour (the drawn one stands until it comes)
+      placeProp(c.scene, 'armchair', {x: ax, y, z: az, turn: -Math.PI * 0.62, w: 0.8, d: 0.76, h: 1.04, tint: chairHex, tintK: 0.85, shadow: !lite, replaces: [g]}, keep)
       // the side table: the paper folded at the sports page, and the ashtray until smoking left the living room
       const tx = ax + 0.15, tz = az - 0.65
       add(new THREE.CylinderGeometry(0.22, 0.22, 0.03, 16), mat('#5a3a24', {roughness: 0.45}), tx, y + 0.55, tz)
@@ -104,10 +110,12 @@ export function dressStory(c: StoryCtx): {lights: THREE.PointLight[]; pieces: st
       pieces.push('lace-runner') }
     // the low coffee table before the sofa: a slatted shelf under it, the paper and a glass on top
     { const cx0 = sofa.x1 + 0.3, cx1 = cx0 + 0.55, cz0 = sofa.z0 + 0.55, cz1 = sofa.z1 - 0.55, wd = mat('#5a3a26', {roughness: 0.55})
-      if (free((cx0 + cx1) / 2, (cz0 + cz1) / 2, 0.6)) {
+      if (free((cx0 + cx1) / 2, (cz0 + cz1) / 2, 0.6)) { const m0 = mark()
         put(wd, {x0: cx0, x1: cx1, z0: cz0, z1: cz1}, y + 0.38, y + 0.42)
         for (const [lx, lz] of [[cx0, cz0], [cx1 - 0.05, cz0], [cx0, cz1 - 0.05], [cx1 - 0.05, cz1 - 0.05]] as const) put(wd, {x0: lx, x1: lx + 0.05, z0: lz, z1: lz + 0.05}, y, y + 0.38)
         for (let k = 0; k < 5; k++) put(wd, {x0: cx0 + 0.04, x1: cx1 - 0.04, z0: cz0 + 0.05 + k * (cz1 - cz0 - 0.1) / 5, z1: cz0 + 0.1 + k * (cz1 - cz0 - 0.1) / 5}, y + 0.12, y + 0.14)
+        // the worn wooden table until the 2000s, then the round marble-topped one
+        placeProp(c.scene, year < 2003 ? 'coffee-table' : 'coffee-table-round', {x: (cx0 + cx1) / 2, y, z: (cz0 + cz1) / 2, face: 'x+', w: cz1 - cz0, d: cx1 - cx0, h: 0.42, shadow: !lite, replaces: since(m0)}, keep)
         put(cream, {x0: cx0 + 0.1, x1: cx0 + 0.42, z0: cz0 + 0.15, z1: cz0 + 0.5}, y + 0.42, y + 0.428)
         add(new THREE.CylinderGeometry(0.035, 0.03, 0.1, 10), mat('#b9c6c8', {roughness: 0.05, transparent: true, opacity: 0.55}), cx0 + 0.4, y + 0.47, cz1 - 0.2)
         pieces.push('coffee-table') } }
@@ -178,8 +186,11 @@ export function dressStory(c: StoryCtx): {lights: THREE.PointLight[]; pieces: st
       pieces.push('rug', 'scarf-on-bed') }
     if (bd) { // the night table by the bed with its lamp, and the chest of drawers with a drawer left open (THE WORKER's bedroom)
       const wd = mat('#5b3b26', {roughness: 0.6}), nx0 = bd.x1 + 0.06, nz0 = bd.z0 + 0.02
-      if (free(nx0 + 0.2, nz0 + 0.2, 0.42)) { put(wd, {x0: nx0, x1: nx0 + 0.42, z0: nz0, z1: nz0 + 0.4}, y, y + 0.55)
+      if (free(nx0 + 0.2, nz0 + 0.2, 0.42)) { const m0 = mark(); put(wd, {x0: nx0, x1: nx0 + 0.42, z0: nz0, z1: nz0 + 0.4}, y, y + 0.55)
         put(mat('#2f2018'), {x0: nx0 + 0.04, x1: nx0 + 0.38, z0: nz0 + 0.4, z1: nz0 + 0.405}, y + 0.38, y + 0.385)
+        placeProp(c.scene, 'nightstand', {x: nx0 + 0.21, y, z: nz0 + 0.2, face: 'z+', w: 0.42, d: 0.4, h: 0.55, tint: '#6b4a32', tintK: 0.35, replaces: since(m0)}, keep)
+        // the photograph by his bed: the family at the ground, in a frame that stands
+        placeProp(c.scene, 'photo-stand', {x: nx0 + 0.08, y: y + 0.55, z: nz0 + 0.12, face: 'z+', turn: 0.35, h: 0.22}, keep)
         add(new THREE.CylinderGeometry(0.05, 0.07, 0.02, 12), dark, nx0 + 0.2, y + 0.56, nz0 + 0.18)
         add(new THREE.CylinderGeometry(0.01, 0.01, 0.28, 6), chrome, nx0 + 0.2, y + 0.7, nz0 + 0.18)
         add(new THREE.ConeGeometry(0.08, 0.1, 14, 1, true), mat('#9aa0a2', {metalness: 0.5, roughness: 0.4, side: THREE.DoubleSide}), nx0 + 0.24, y + 0.86, nz0 + 0.18)
@@ -200,7 +211,7 @@ export function dressStory(c: StoryCtx): {lights: THREE.PointLight[]; pieces: st
     } else if (age < 19) { // the boots by the door, the kit bag, the cassette player on the floor
       put(dark, {x0: B.x1 - 0.5, x1: B.x1 - 0.22, z0: B.z0 + 0.2, z1: B.z0 + 0.3}, y, y + 0.1); put(dark, {x0: B.x1 - 0.5, x1: B.x1 - 0.22, z0: B.z0 + 0.34, z1: B.z0 + 0.44}, y, y + 0.1)
       if (free(fx, fz)) { const bag = add(new THREE.CylinderGeometry(0.16, 0.16, 0.6, 12), mat(club, {roughness: 0.8}), fx, y + 0.16, fz); bag.rotation.z = Math.PI / 2
-        if (year < 2005) put(mat('#2c2d30', {roughness: 0.4}), {x0: fx - 0.9, x1: fx - 0.55, z0: fz - 0.08, z1: fz + 0.08}, y, y + 0.18)
+        if (year < 2003) placeProp(c.scene, 'walkman', {x: fx - 0.7, y, z: fz, face: 'z+', turn: -0.4, h: 0.13}, keep)  // his cassette player, headphones wound round it
         pieces.push('boots', 'kit-bag') }
     } else if (dk) { // a young man's desk: a lamp and a stack of books
       add(new THREE.CylinderGeometry(0.07, 0.09, 0.02, 12), dark, dk.x0 + 0.15, y + dk.h + 0.01, dk.z1 - 0.15)

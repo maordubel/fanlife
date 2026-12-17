@@ -8,6 +8,7 @@
 import * as THREE from 'three'
 import {surfaceMaterial} from './surfaces'
 import {CUT_WALL} from './home'
+import {placeProp, type Face, type PropId, type PropPlace} from './props'
 import type {VoxelSkin} from '@/lib/life/universal/skin'
 import type {Rect} from '@/lib/life/hood/places/lens'
 import type {VenuePlan, VenueThing} from '@/lib/life/hood/places/venue'
@@ -56,7 +57,7 @@ export function dressVenue(c: VenueCtx): VenueDress {
   const y = p.y, T = 0.16, top = y + p.ceiling, H = top + 1.4, d = p.dir, L = p.lot, fz = p.frontZ
   const zr = (a: number, b: number) => ({z0: Math.min(a, b), z1: Math.max(a, b)})
 
-  type Bx = {m: THREE.Matrix4; c: THREE.Color}
+  type Bx = {m: THREE.Matrix4; c: THREE.Color; gone?: boolean}
   const boxes: Bx[] = [], ceil: Bx[] = [], front: Bx[] = [], q = new THREE.Quaternion(), upV = new THREE.Vector3(0, 1, 0)
   let into = boxes
   const bx = (hex: string, r: Rect, y0: number, y1: number, yaw = 0) => { into.push({m: new THREE.Matrix4().compose(new THREE.Vector3((r.x0 + r.x1) / 2, (y0 + y1) / 2, (r.z0 + r.z1) / 2), q.clone().setFromAxisAngle(upV, yaw), new THREE.Vector3(Math.max(0.01, r.x1 - r.x0), Math.max(0.01, y1 - y0), Math.max(0.01, r.z1 - r.z0))), c: new THREE.Color(hex)}) }
@@ -109,6 +110,12 @@ export function dressVenue(c: VenueCtx): VenueDress {
   sign.position.set(p.door.x, r0.open ? y + 2.1 : y + 2.95, fz - d * 0.2); sign.rotation.y = d > 0 ? Math.PI : 0; scene.add(sign)
   if (r0.open) for (const sd of [-1, 1]) at('#3a3d44', p.door.x + sd * (p.door.w / 2 + 0.05), fz, 0.1, 0.1, y, y + 2.5)
 
+  /* the real furniture (CC0, `props.ts`): the boxes drawn since a mark leave the instanced pack when the piece arrives */
+  let packed: ((list: Bx[]) => void) | null = null
+  const mark = () => boxes.length
+  const swap = (m: number, id: PropId, o: Omit<PropPlace, 'replaces' | 'ready'>, end?: number) => { const drawn = boxes.slice(m, end)
+    placeProp(scene, id, {shadow: !c.lite, ...o, ready: () => { for (const b of drawn) b.gone = true; packed?.(boxes) }}, keep) }
+  const office = p.id === 'office' || p.id === 'ticket' || p.id === 'media' || p.id === 'business' || p.id === 'station'
   /* every prop of the bible where the plan stood it */
   const balls: THREE.Vector3[] = [], hung: THREE.Object3D[] = []
   const prop = (t: VenueThing) => {
@@ -116,23 +123,32 @@ export function dressVenue(c: VenueCtx): VenueDress {
     const cx = (t.x0 + t.x1) / 2, cz = (t.z0 + t.z1) / 2, w = t.x1 - t.x0, dd = t.z1 - t.z0, o = (p.spots.find(sp => sp.id === t.id)?.object ?? t.id).toLowerCase()
     const wood = '#6b4a32', dark = '#2b2f3a', paper = '#efe8d8', metal = '#9aa0a6'
     switch (t.shape) {
-      case 'table': { bx(wood, t, y + 0.7, y + 0.76); bx('#4e3524', {x0: t.x0 + 0.04, x1: t.x1 - 0.04, z0: t.z0 + 0.04, z1: t.z1 - 0.04}, y + 0.64, y + 0.7)  // the apron under the top
+      case 'table': { const m0 = mark(); bx(wood, t, y + 0.7, y + 0.76); bx('#4e3524', {x0: t.x0 + 0.04, x1: t.x1 - 0.04, z0: t.z0 + 0.04, z1: t.z1 - 0.04}, y + 0.64, y + 0.7)  // the apron under the top
         for (const [u, v] of [[0.1, 0.1], [0.9, 0.1], [0.1, 0.9], [0.9, 0.9]] as const) at(dark, t.x0 + w * u, t.z0 + dd * v, 0.05, 0.05, y, y + 0.7)
+        const m1 = mark()
         // what is on it: the café's checked cloth, a glass and the ashtray; an office's papers, a mug and a pen; a sheet anywhere else
         if (lk.warm && p.id === 'cafe') { bx('#e9e0cc', {x0: t.x0 - 0.05, x1: t.x1 + 0.05, z0: t.z0 - 0.05, z1: t.z1 + 0.05}, y + 0.76, y + 0.765); at('#9a3b32', cx, cz, w * 0.5, dd * 0.12, y + 0.765, y + 0.768); at('#9a3b32', cx, cz, w * 0.12, dd * 0.5, y + 0.765, y + 0.768); at('#b9c6c8', cx + w * 0.2, cz - dd * 0.15, 0.07, 0.07, y + 0.77, y + 0.88); at('#7e8a90', cx - w * 0.2, cz + dd * 0.18, 0.11, 0.11, y + 0.77, y + 0.79) }
-        else { at(paper, cx, cz, w * 0.4, dd * 0.35, y + 0.76, y + 0.77, 0.2); at(paper, cx + 0.05, cz + 0.03, w * 0.36, dd * 0.3, y + 0.77, y + 0.775, -0.1); at('#e8e2d6', cx + w * 0.3, cz - dd * 0.25, 0.08, 0.08, y + 0.76, y + 0.86); at(dark, cx - w * 0.05, cz + dd * 0.2, 0.14, 0.012, y + 0.775, y + 0.785, 0.5) } break }
+        else { at(paper, cx, cz, w * 0.4, dd * 0.35, y + 0.76, y + 0.77, 0.2); at(paper, cx + 0.05, cz + 0.03, w * 0.36, dd * 0.3, y + 0.77, y + 0.775, -0.1); at('#e8e2d6', cx + w * 0.3, cz - dd * 0.25, 0.08, 0.08, y + 0.76, y + 0.86); at(dark, cx - w * 0.05, cz + dd * 0.2, 0.14, 0.012, y + 0.775, y + 0.785, 0.5) }
+        // an office's desk is a steel one with drawers; the pens and their pot on it
+        if (office) { const f: Face = w >= dd ? 'z+' : 'x+'; swap(m0, 'office-desk', {x: cx, y, z: cz, face: f, w: Math.max(w, dd), d: Math.min(w, dd), h: 0.77}, m1)
+          placeProp(scene, 'stationery', {x: cx - Math.max(w, dd) * 0.28, y: y + 0.77, z: cz, face: f, h: 0.16}, keep) } break }
       case 'counter': bx(lk.trim, t, y, y + 1.0); bx('#cfc9bd', {x0: t.x0 - 0.04, x1: t.x1 + 0.04, z0: t.z0 - 0.04, z1: t.z1 + 0.04}, y + 1.0, y + 1.05); break
-      case 'seat': at(wood, cx, cz, 0.42, 0.42, y + 0.42, y + 0.46); at(wood, cx, cz + 0.19, 0.42, 0.04, y + 0.46, y + 0.9); at('#5a3e2a', cx, cz + 0.19, 0.36, 0.045, y + 0.66, y + 0.72)
-        for (const [u, v] of [[-0.18, -0.18], [0.18, -0.18], [-0.18, 0.18], [0.18, 0.18]] as const) at(dark, cx + u, cz + v, 0.035, 0.035, y, y + 0.42); break
+      case 'seat': { const m0 = mark(); at(wood, cx, cz, 0.42, 0.42, y + 0.42, y + 0.46); at(wood, cx, cz + 0.19, 0.42, 0.04, y + 0.46, y + 0.9); at('#5a3e2a', cx, cz + 0.19, 0.36, 0.045, y + 0.66, y + 0.72)
+        for (const [u, v] of [[-0.18, -0.18], [0.18, -0.18], [-0.18, 0.18], [0.18, 0.18]] as const) at(dark, cx + u, cz + v, 0.035, 0.035, y, y + 0.42)
+        // the café's painted chairs; the white plastic one of the park, the station and the workshop; wood in the rest
+        const outdoor = p.id === 'park' || p.id === 'station' || p.id === 'workshop' || p.id === 'training'
+        swap(m0, outdoor ? 'monobloc' : 'chair-blue', {x: cx, y, z: cz, face: 'z-', turn: ((cx * 5.1 + cz * 2.3) % 1 - 0.5) * 0.3, h: outdoor ? 0.86 : 0.92, ...(outdoor ? {} : {tint: p.id === 'cafe' ? '#8a6446' : '#5a4636', tintK: 0.7})}); break }
       case 'sofa': if (/bed/.test(o) && !/sofa/.test(o)) { // a double bed: the frame, the mattress, two pillows, the cover turned back
           bx(wood, t, y, y + 0.32); bx(wood, {x0: t.x0, x1: t.x1, z0: t.z1 - 0.06, z1: t.z1}, y, y + 0.95)
           bx('#ece6d8', {x0: t.x0 + 0.04, x1: t.x1 - 0.04, z0: t.z0 + 0.04, z1: t.z1 - 0.06}, y + 0.32, y + 0.5)
           for (const k of [0.27, 0.73]) at('#f6f2ea', t.x0 + w * k, t.z1 - 0.24, w * 0.38, 0.3, y + 0.5, y + 0.62)
           bx(p.id === 'flat_luxury' ? '#5d6460' : p.id === 'flat_cheap' ? '#7a5a4a' : '#6f5a7a', {x0: t.x0 + 0.02, x1: t.x1 - 0.02, z0: t.z0 + 0.02, z1: t.z1 - 0.55}, y + 0.5, y + 0.54); break }
-        { bx(club, t, y + 0.12, y + 0.42); bx(club, {x0: t.x0, x1: t.x1, z0: t.z1 - 0.2, z1: t.z1}, y + 0.42, y + 0.86); for (const sx of [t.x0, t.x1 - 0.14]) bx(club, {x0: sx, x1: sx + 0.14, z0: t.z0, z1: t.z1}, y + 0.42, y + 0.62)
+        { const m0 = mark(); bx(club, t, y + 0.12, y + 0.42); bx(club, {x0: t.x0, x1: t.x1, z0: t.z1 - 0.2, z1: t.z1}, y + 0.42, y + 0.86); for (const sx of [t.x0, t.x1 - 0.14]) bx(club, {x0: sx, x1: sx + 0.14, z0: t.z0, z1: t.z1}, y + 0.42, y + 0.62)
         // seat cushions a shade paler, worn in the middle, and the dark feet under it
         const n = Math.max(2, Math.round(w / 0.62)), cw = (w - 0.32) / n; for (let k = 0; k < n; k++) bx('#' + new THREE.Color(club).lerp(new THREE.Color('#f4efe4'), 0.12 + (k % 2) * 0.04).getHexString(), {x0: t.x0 + 0.16 + k * cw + 0.01, x1: t.x0 + 0.16 + (k + 1) * cw - 0.01, z0: t.z0 + 0.04, z1: t.z1 - 0.2}, y + 0.42, y + 0.5)
-        for (const [u, v] of [[0.05, 0.05], [0.95, 0.05], [0.05, 0.95], [0.95, 0.95]] as const) at(dark, t.x0 + w * u, t.z0 + dd * v, 0.05, 0.05, y, y + 0.12); break }
+        for (const [u, v] of [[0.05, 0.05], [0.95, 0.05], [0.05, 0.95], [0.95, 0.95]] as const) at(dark, t.x0 + w * u, t.z0 + dd * v, 0.05, 0.05, y, y + 0.12)
+        // a buttoned leather sofa, dyed toward the club's colour (its back to the wall at z1, as drawn)
+        swap(m0, 'sofa-leather', {x: cx, y, z: cz, face: 'z-', w, d: dd, h: 0.8, tint: club, tintK: 0.45}); break }
       case 'tall': if (/wardrobe/.test(o)) { bx(wood, t, y, y + 2.0); const mid = cx; bx('#2f2018', {x0: mid - 0.008, x1: mid + 0.008, z0: t.z0 - 0.005, z1: t.z1 + 0.005}, y + 0.06, y + 1.94); for (const sx of [-1, 1]) at('#c4c8cc', mid + sx * 0.07, cz, 0.025, dd + 0.02, y + 0.95, y + 1.12); break }
         else if (/shirt rack/.test(o)) { at(metal, cx, cz, w, 0.03, y + 1.55, y + 1.58); for (const u of [0.02, 0.98]) at(metal, t.x0 + w * u, cz, 0.03, 0.03, y, y + 1.58)
           for (let k = 0; k < 7; k++) at(k % 3 === 2 ? second : club, t.x0 + 0.12 + k * (w - 0.24) / 6, cz, 0.05, 0.42, y + 0.85, y + 1.52); break }
@@ -149,7 +165,9 @@ export function dressVenue(c: VenueCtx): VenueDress {
           // what the shelves hold: files and books in their muddle, a box, a trophy on the top shelf
           for (const hh of [0.53, 1.03]) { let x = t.x0 + 0.05; let k = 0; while (x < t.x1 - 0.1) { const bw = 0.05 + ((k * 7) % 5) * 0.015; bx(['#7c3b34', '#2f3a5a', '#e8e2d6', '#4f6b3c', '#8a6a48'][k % 5]!, {x0: x, x1: x + bw, z0: t.z0 + 0.03, z1: t.z1 - 0.03}, y + hh, y + hh + 0.26 + (k % 3) * 0.04); x += bw + 0.008; k++ } }
           at('#b4b8bc', cx, cz, 0.12, 0.12, y + 1.53, y + 1.78) } break }
-      case 'bench': bx(wood, t, y + 0.4, y + 0.46); bx(dark, {x0: t.x0 + 0.05, x1: t.x0 + 0.1, z0: t.z0, z1: t.z1}, y, y + 0.4); bx(dark, {x0: t.x1 - 0.1, x1: t.x1 - 0.05, z0: t.z0, z1: t.z1}, y, y + 0.4); break
+      case 'bench': { const m0 = mark(), f: Face = w >= dd ? 'z+' : 'x+'
+        bx(wood, t, y + 0.4, y + 0.46); bx(dark, {x0: t.x0 + 0.05, x1: t.x0 + 0.1, z0: t.z0, z1: t.z1}, y, y + 0.4); bx(dark, {x0: t.x1 - 0.1, x1: t.x1 - 0.05, z0: t.z0, z1: t.z1}, y, y + 0.4)
+        swap(m0, 'bench', {x: cx, y, z: cz, face: f, w: Math.max(w, dd), d: Math.min(w, dd) + 0.05, h: 0.62, tint: wood, tintK: 0.4}); break }
       case 'wall': { const yaw = t.face, ox = -Math.sin(yaw) * 0.22, oz = -Math.cos(yaw) * 0.22, X = cx + ox, Z = cz + oz, nx = -Math.sin(yaw) * 0.01, nz = -Math.cos(yaw) * 0.01
         if (/tactics/.test(o)) { at('#2f5a3a', X, Z, 1.1, 0.04, y + 1.1, y + 1.85, yaw); at('#e9e4d8', X + nx, Z + nz, 1.0, 0.03, y + 1.47, y + 1.48, yaw); for (let k = 0; k < 6; k++) at(k < 3 ? club : '#2f3a5a', X + nx * 2 + Math.cos(yaw) * (-0.35 + k * 0.14), Z + nz * 2 - Math.sin(yaw) * (-0.35 + k * 0.14), 0.05, 0.03, y + 1.25 + (k % 2) * 0.35, y + 1.3 + (k % 2) * 0.35, yaw); break }
         if (/photo|frame/.test(o)) { at('#3a2a20', X, Z, 0.5, 0.04, y + 1.35, y + 1.75, yaw); at('#c9b89a', X + nx, Z + nz, 0.42, 0.03, y + 1.39, y + 1.71, yaw); at('#6b5a4a', X + nx * 2, Z + nz * 2, 0.24, 0.02, y + 1.42, y + 1.6, yaw); break }
@@ -166,9 +184,16 @@ export function dressVenue(c: VenueCtx): VenueDress {
           else if (/bib/.test(o)) { for (let k = 0; k < 4; k++) at('#e05a1a', cx + (k % 2) * 0.08, cz + k * 0.03, 0.42, 0.36, y + k * 0.015, y + k * 0.015 + 0.012, k * 0.3) }
           else if (/rail/.test(o)) { for (const u of [-0.5, 0.5]) { at('#b4b8bc', cx + u, cz, 0.06, 0.06, y, y + 0.95); at('#2b2f3a', cx + u, cz, 0.28, 0.28, y, y + 0.03) } at('#7a2a2a', cx, cz, 1.0, 0.03, y + 0.82, y + 0.86) }
           else if (/lamp/.test(o)) { at('#2b2f3a', cx, cz, 0.3, 0.3, y, y + 0.03); at('#b4b8bc', cx, cz, 0.03, 0.03, y, y + 1.45); const sh = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.16, 0.22, 0.26, 16, 1, true)), keep(std('#ece6da', {side: THREE.DoubleSide, emissive: new THREE.Color('#ffcf91'), emissiveIntensity: 0.6}))); sh.position.set(cx, y + 1.5, cz); scene.add(sh) }
-          else { at('#a8865a', cx, cz, 0.5, 0.4, y, y + 0.38); at('#8a6a48', cx, cz, 0.52, 0.02, y + 0.37, y + 0.39) }
+          else { const m0 = mark(); at('#a8865a', cx, cz, 0.5, 0.4, y, y + 0.38); at('#8a6a48', cx, cz, 0.52, 0.02, y + 0.37, y + 0.39)
+            // a crate of the place's stock, or a taped box; a second one stacked on it now and then
+            const kind = /crate/.test(o) ? 'crate' : 'box'; swap(m0, kind, {x: cx, y, z: cz, turn: (cx * 3.7) % 0.6 - 0.3, h: kind === 'crate' ? 0.25 : 0.36, ...(kind === 'crate' ? {tint: '#5a6a72', tintK: 0.6} : {})})
+            if ((Math.round(cx * 10 + cz * 7) & 1) === 0) placeProp(scene, kind, {x: cx + 0.03, y: y + (kind === 'crate' ? 0.25 : 0.36), z: cz - 0.02, turn: 0.4, h: kind === 'crate' ? 0.25 : 0.3, ...(kind === 'crate' ? {tint: '#5a6a72', tintK: 0.6} : {})}, keep) }
           break }
+        const s0 = mark()
         bx(wood, {x0: cx - 0.3, x1: cx + 0.3, z0: cz - 0.25, z1: cz + 0.25}, y, y + 0.76); bx('#4e3524', {x0: cx - 0.28, x1: cx + 0.28, z0: cz - 0.23, z1: cz + 0.23}, y + 0.3, y + 0.33)  // the stand it sits on, a shelf under
+        // the stand is a real piece: a painted night table at home and in the café, a two-shelf side table where people work
+        { const homely = p.id === 'cafe' || p.id === 'adult_home' || p.id.startsWith('flat_')
+          swap(s0, homely ? 'nightstand' : 'side-table', {x: cx, y, z: cz, face: 'z-', w: 0.6, d: 0.5, h: 0.76, tint: homely ? '#6b4a32' : '#8a6446', tintK: homely ? 0.3 : 0.25}) }
         const ty = y + 0.76
         if (/screen/.test(o)) { at('#1c1d20', cx, cz, 0.56, 0.05, ty, ty + 0.36); at('#25384a', cx, cz + 0.03, 0.5, 0.01, ty + 0.03, ty + 0.33); break }
         if (/kettle/.test(o)) { const m = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.08, 0.1, 0.22, 14)), keep(std(p.id === 'flat_luxury' ? '#c4c8cc' : '#e8e2d6', {roughness: 0.3, metalness: p.id === 'flat_luxury' ? 0.8 : 0}))); m.position.set(cx, ty + 0.11, cz); scene.add(m); break }
@@ -217,7 +242,9 @@ export function dressVenue(c: VenueCtx): VenueDress {
 
   const mat = keep(std('#ffffff', {roughness: 0.8}))
   const pack = (list: Bx[]) => { const im = new THREE.InstancedMesh(box, mat, Math.max(1, list.length)); list.forEach((b, i) => { im.setMatrixAt(i, b.m); im.setColorAt(i, b.c) }); im.count = list.length; im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; im.receiveShadow = true; im.frustumCulled = false; scene.add(im); return im }
-  pack(boxes); const ceilM = pack(ceil), frontM = pack(front); frontM.userData.role = 'cut'; ceilM.userData.role = 'cut'
+  const mainM = pack(boxes)
+  packed = list => { let i = 0; for (const b of list) { if (b.gone) continue; mainM.setMatrixAt(i, b.m); mainM.setColorAt(i, b.c); i++ } mainM.count = i; mainM.instanceMatrix.needsUpdate = true; if (mainM.instanceColor) mainM.instanceColor.needsUpdate = true }
+  const ceilM = pack(ceil), frontM = pack(front); frontM.userData.role = 'cut'; ceilM.userData.role = 'cut'
   const parts = front.map(b => { const pos = new THREE.Vector3(), rot = new THREE.Quaternion(), sc = new THREE.Vector3(); b.m.decompose(pos, rot, sc); return {pos, rot, sc, y0: pos.y - sc.y / 2, h: Math.min(sc.y, CUT_WALL)} })
   // the walls sink as he walks in and rise as he walks out (0.35 s, eased), never a pop (owner, 15.12.2026: "improve the way
   // one enters the other screens"); called every frame, it writes only while it moves
