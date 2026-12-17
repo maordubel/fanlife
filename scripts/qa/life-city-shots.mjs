@@ -42,6 +42,7 @@ try {
       await sleep(1200) } return false }
     r.settled = await settle()
     r.info = await ev(() => { const h = window.__hood; return {city: !!h.level.hood?.city, paths: h.level.paths?.length ?? 0, cars: h.level.cars.length, start: h.level.start, goal: h.level.goal} })
+    await sleep(6000); r.gl = await ev(() => window.__hoodGl?.() ?? null)
     const rooms = await ev(() => window.__hood.level.hood.city.district.rooms.map(q => ({id: q.id, door: q.door, face: q.face})))
     const want = ['home', 'kiosk', 'corner', 'cafe', 'bus', 'pitch', 'school', 'park', 'club-store', 'ground']
     let n = 0
@@ -57,6 +58,13 @@ try {
       await page.screenshot({path: f, type: 'jpeg', quality: 82, timeout: 300000}); r.shots.push(f)
       r[id] = await ev(() => ({x: window.__hood.sim.x, z: window.__hood.sim.z}))
     }
+    // before: the same club's made-up street at the same hour, from his front door
+    const bp = await ctx.newPage(); page.close().catch(() => {})
+    await bp.goto(`${base}/qa/life-world?club=${club}&start=play&quality=high&clock=12:30`, {waitUntil: 'domcontentloaded', timeout: 180000})
+    await bp.waitForFunction(() => !!window.__hood && !!window.__hoodShell, null, {timeout: 300000, polling: 1000}).catch(() => {}); await sleep(9000)
+    for (let k = 0; k < 30; k++) { const o = await bp.evaluate(() => ({sc: window.__hoodShell.screen})).catch(() => null); if (o?.sc === 'playing') break; if (o?.sc === 'pause') await bp.evaluate(() => window.__hoodShell.go({t: 'resume'})).catch(() => {}); await bp.evaluate(() => { const b = [...document.querySelectorAll('button')].filter(b => b.offsetParent).find(b => /continue|skip|got it|close|not now/i.test(b.textContent || '')); b?.click() }).catch(() => {}); await sleep(1200) }
+    await sleep(4000); r.glBefore = await bp.evaluate(() => window.__hoodGl?.() ?? null).catch(() => null)
+    await bp.screenshot({path: path.join(out, `${club}-before.jpg`), type: 'jpeg', quality: 82, timeout: 300000})
     await ctx.close()
   }
 } catch (e) { rep.fatal = String(e).slice(0, 500) } finally {
