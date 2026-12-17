@@ -1862,12 +1862,17 @@ export function HoodHost({club, district = null, mark = null, seed = 1, time = '
       if (playing) {
         const fm = playRef.current.plan ? null : focusOf(playRef.current)
         // (lost: no progress for a while, and the way is shown to the one who has something for him: guide.ts)
-        const tg = hudTarget(run, waypointRef.current, fm && (tracksGiver({done: playRef.current.state.done.length, looking: lookingRef.current, giver: fm.giver}) || isLost(guideRef.current)) ? fm.giver : null)
+        const tg = hudTarget(run, waypointRef.current, fm && (level.hood?.city || tracksGiver({done: playRef.current.state.done.length, looking: lookingRef.current, giver: fm.giver}) || isLost(guideRef.current)) ? fm.giver : null)
         // the way there goes round corners and through doors (steer.ts → wayTo); the arrow turns with the PICTURE, not with him
-        const wp = tg ? wayTo(way, sim, tg) : null; wayRef.current = wp
+        const path = level.hood?.city && tg ? routeTo(level, sim, tg) : null
+        // Look along the next few metres. Keep the existing doorway and obstacle
+        // detours; aiming at a faraway destination can lead straight into a wall.
+        const via = path?.find((p, i) => i > 0 && Math.hypot(p.x - sim.x, p.z - sim.z) >= 4)
+        const wp = tg ? wayTo(way, sim, via ?? tg) : null; wayRef.current = wp
+        const metres = path ? Math.round(path.reduce((sum, p, i) => i ? sum + Math.hypot(p.x - path[i - 1]!.x, p.z - path[i - 1]!.z) : sum, 0)) : tg ? metresTo(run, tg) : 0
         if (hud.arrow.current) { hud.arrow.current.style.opacity = wp ? '1' : '0'; if (wp) hud.arrow.current.style.transform = `rotate(${-(Math.atan2(wp.x - sim.x, wp.z - sim.z) - stage.viewYaw())}rad)` }
-        if (hud.dist.current) hud.dist.current.textContent = tg ? (tg.kind === 'waypoint' && wayLabelRef.current ? `${wayLabelRef.current} · ` : '') + `${metresTo(run, tg)} m` : ''
-        if (fm && hud.dist.current && tg?.kind === 'giver') hud.dist.current.textContent = `${namesRef.current[fm.giver] ?? ''} · ${metresTo(run, tg)} m`
+        if (hud.dist.current) hud.dist.current.textContent = tg ? (tg.kind === 'waypoint' && wayLabelRef.current ? `${wayLabelRef.current} · ` : '') + `${metres} m` : ''
+        if (fm && hud.dist.current && tg?.kind === 'giver') hud.dist.current.textContent = `${namesRef.current[fm.giver] ?? ''} · ${metres} m`
         // GUIDANCE: what he is after (the open step, else the person with the next thing), the clock of no progress, the edge glow
         { const gp = fm ? run.level.hood!.people.find(q => q.id === fm.giver) ?? null : null, st0 = run.job === 'active' ? stepTarget(run.level, sim) : null, gt = st0 ?? (gp ? {x: gp.x, z: gp.z} : null)
           const gd = gt ? Math.hypot(gt.x - sim.x, gt.z - sim.z) : null, pl = playRef.current
@@ -1909,8 +1914,8 @@ export function HoodHost({club, district = null, mark = null, seed = 1, time = '
             // the corner map in the district map's own hand (lib/life/hood/map/mini.ts): the givers, the places, the way to the next thing
             const gv = giversOf(playRef.current), ppl = level.hood!.people
             const list = [...(gv.main ? [gv.main] : []).map(id => ({id, main: true})), ...gv.side.map(id => ({id, main: false}))].flatMap(g => { const p = ppl.find(q => q.id === g.id); return p ? [{x: p.x, z: p.z, main: g.main}] : [] })
-            const tg = hudTarget(run, waypointRef.current, gv.main ?? null)
-            drawAtlasMini(c, size, level, sim, {year: yearRef.current, accent: accentRef.current, heading: sim.heading, givers: list, route: tg ? routeTo(level, sim, tg) : null, places: level.hood!.places.map(p => ({x: p.x, z: p.z, job: false}))})
+            const miniTarget = hudTarget(run, waypointRef.current, gv.main ?? null)
+            drawAtlasMini(c, size, level, sim, {year: yearRef.current, accent: accentRef.current, heading: sim.heading, givers: list, route: level.hood?.city ? path : miniTarget ? routeTo(level, sim, miniTarget) : null, places: level.hood!.places.map(p => ({x: p.x, z: p.z, job: false}))})
           }
         }
         if (tick % 6 === 0) {
@@ -2075,7 +2080,7 @@ export function HoodHost({club, district = null, mark = null, seed = 1, time = '
   const cityPoint = (() => { const m = focusOf(play); return cityBeat(club.id, m?.id ?? null, m?.place ?? null) })()
   const cityMark = cityPoint?.landmark ?? null
   useEffect(() => { stageRef.current?.cityFocus?.(cityMark); if (probe && ready) (window as unknown as {__hoodCity?: unknown}).__hoodCity = () => ({horizon: stageRef.current?.cityHorizon?.() ?? null, beat: cityMark}) }, [cityMark, ready, probe])
-  const tracked = tracksGiver({done: play.state.done.length, looking, giver: focus?.giver ?? null})
+  const tracked = (!!level.hood?.city && !play.plan && !!focus) || tracksGiver({done: play.state.done.length, looking, giver: focus?.giver ?? null})
   const book = notebookOf({today: play.state.day === MATCHDAY, offers: play.plan ? [] : nextMissions(play.state), open: play.plan && job ? {title: w(job.titleKey), step: objIx >= 0 ? w(run.level.steps[objIx]?.key ?? job.titleKey) : w(job.titleKey)} : null, flags: play.state.flags, places: level.hood!.places.map(q => q.id)})
   // the album: a page to a season of his life, the page of the season he is living on the glass (album.ts)
   const album = useMemo(() => albumPages(club.things, club.born, play.state.age, cards), [club.things, club.born, play.state.age, cards])
