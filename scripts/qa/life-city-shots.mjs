@@ -32,18 +32,26 @@ try {
     const ev = (fn, ...a) => page.evaluate(fn, ...a).catch(e => { r.errors.push('eval ' + String(e).slice(0, 200)); return null })
     await page.goto(`${base}/qa/life-world?club=${club}&start=play&quality=high&clock=12:30&city=1`, {waitUntil: 'domcontentloaded', timeout: 180000})
     await page.waitForFunction(() => !!window.__hood && !!window.__hoodShell, null, {timeout: 300000, polling: 1000}); await sleep(8000)
-    for (let k = 0; k < 10; k++) { await ev(() => { const b = [...document.querySelectorAll('button')].filter(b => b.offsetParent).find(b => /not now|continue|got it|skip|carry on|walk on|back to the street|later|close/i.test(b.textContent || '')); b?.click() }); await sleep(900) }
+    // past the title cards, films and talks to free play (as the act sampler does): Escape only while not playing
+    const settle = async () => { for (let k = 0; k < 40; k++) {
+      const o = await ev(() => ({sc: window.__hoodShell.screen, talk: !!document.querySelector('[data-life="hood-talk"]'), dlg: !!document.querySelector('[role="dialog"]')}))
+      if (o && o.sc === 'playing' && !o.talk && !o.dlg) return true
+      await ev(() => { const b = [...document.querySelectorAll('button')].filter(b => b.offsetParent).find(b => /not now|continue|got it|skip|carry on|walk on|back to the street|later|close|resume/i.test(b.textContent || '')); b?.click() })
+      if (o && o.sc !== 'playing') await page.keyboard.press('Escape').catch(() => {})
+      await sleep(1200) } return false }
+    r.settled = await settle()
     r.info = await ev(() => { const h = window.__hood; return {city: !!h.level.hood?.city, paths: h.level.paths?.length ?? 0, cars: h.level.cars.length, start: h.level.start, goal: h.level.goal} })
     const rooms = await ev(() => window.__hood.level.hood.city.district.rooms.map(q => ({id: q.id, door: q.door, face: q.face})))
     const want = ['home', 'kiosk', 'corner', 'cafe', 'bus', 'pitch', 'school', 'park', 'club-store', 'ground']
     let n = 0
+    await settle()
     await page.screenshot({path: path.join(out, `${club}-${n++}-start.jpg`), type: 'jpeg', quality: 82, timeout: 300000})
     for (const id of want) {
       const q = (rooms || []).find(x => x.id === id); if (!q) continue
       // stand on the pavement a few metres out from the door, facing along the street
       // along the street, the way that leads on toward the ground (−z)
       await ev(q => { const s = window.__hood.sim; s.x = q.door.x - q.face.x * 3; s.z = q.door.z - q.face.z * 3; s.vx = 0; s.vz = 0; let ax = q.face.z, az = -q.face.x; if (az > 0) { ax = -ax; az = -az } s.heading = Math.atan2(ax, az); if (window.__hoodShell?.screen === 'paused') window.__hoodShell.resume?.() }, q)
-      await sleep(7000)
+      await sleep(5000); await settle(); await sleep(2500)
       const f = path.join(out, `${club}-${n++}-${id}.jpg`)
       await page.screenshot({path: f, type: 'jpeg', quality: 82, timeout: 300000}); r.shots.push(f)
       r[id] = await ev(() => ({x: window.__hood.sim.x, z: window.__hood.sim.z}))
