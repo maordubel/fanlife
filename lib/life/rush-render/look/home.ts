@@ -57,7 +57,7 @@ export function dressHome(c: HomeCtx): {lights: THREE.PointLight[]; /** the scar
     if (kind === 'terrazzo') { g.fillStyle = '#9d978c'; g.fillRect(0, 0, 256, 256); for (let i = 0; i < 3200; i++) { const v = 80 + Math.floor(r() * 95); g.fillStyle = `rgb(${v},${v - 5},${v - 12})`; g.fillRect(r() * 256, r() * 256, 1 + r() * 2.5, 1 + r() * 2.5) } }
     else { g.fillStyle = '#c9c5b8'; g.fillRect(0, 0, 256, 256); g.fillStyle = '#9a978e'; for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++) { const cx = i * 64 + 32, cy = j * 64 + 32; g.beginPath(); g.moveTo(cx, cy - 18); g.lineTo(cx + 18, cy); g.lineTo(cx, cy + 18); g.lineTo(cx - 18, cy); g.fill(); g.fillRect(i * 64, j * 64, 6, 6) } g.strokeStyle = 'rgba(60,58,54,.4)'; for (let k = 0; k <= 4; k++) { g.beginPath(); g.moveTo(k * 64, 0); g.lineTo(k * 64, 256); g.moveTo(0, k * 64); g.lineTo(256, k * 64); g.stroke() } }
     const t = keep(new THREE.CanvasTexture(cv)); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep, rep); t.anisotropy = 4; return t }
-  const boards = keep(c.floor(look.flat.floor === 'boards' ? 'boards' : 'tiles', look.flat.floor === 'boards' ? surfaceMaterial(std, 'parquet', '#c49a6c', {lite: c.lite, repeat: [5, 5], scale: 0.5}) : std('#ffffff', {map: floorTex('terrazzo', 4), roughness: 0.28, metalness: 0.05})))
+  const boards = keep(c.floor(look.flat.floor === 'boards' ? 'boards' : 'tiles', look.flat.floor === 'boards' ? surfaceMaterial(std, 'parquet', '#c49a6c', {lite: c.lite, repeat: [5, 5], scale: 0.5}) : std('#e9e4da', {map: floorTex('terrazzo', 4), roughness: 0.5, metalness: 0.02})))
   const tiles = keep(c.floor('tiles', look.flat.floor === 'boards' ? std('#c9c5b8', {roughness: 0.4}) : std('#ffffff', {map: floorTex('cement', 3), roughness: 0.45})))
   for (const id of ['hall', 'living', 'room'] as const) put(look.flat.floor === 'tiles' ? tiles : boards, R[id], y - 0.06, y)
   put(tiles, R.kitchen, y - 0.06, y)
@@ -82,7 +82,23 @@ vNormalMapUv = hwUv;
 #endif
 #ifdef USE_ROUGHNESSMAP
 vRoughnessMapUv = hwUv;
-#endif`) }
+#endif
+hwW = hwPos.xyz;`).replace('void main() {', 'varying vec3 hwW;\nvoid main() {')
+        // the years on the walls (THE WORKER's rooms: plaster gone grey and patchy): a grimy band where feet and chairs
+        // scuff it, soot under the ceiling, and damp blooms here and there; all in world space, so every wall ages alike
+        sh.fragmentShader = sh.fragmentShader.replace('void main() {', `varying vec3 hwW;
+float hwHash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float hwNoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(hwHash(i), hwHash(i + vec2(1, 0)), f.x), mix(hwHash(i + vec2(0, 1)), hwHash(i + vec2(1, 1)), f.x), f.y); }
+void main() {`).replace('#include <map_fragment>', `#include <map_fragment>
+  { float h = hwW.y - ${p.y.toFixed(3)}; vec2 q = vec2(hwW.x + hwW.z, hwW.y);
+    float blot = hwNoise(q * 1.3) * .6 + hwNoise(q * 4.1) * .4;
+    float scuff = (1.0 - smoothstep(.05, .55, h)) * (.55 + .45 * hwNoise(q * 6.0));
+    float soot = smoothstep(${(p.ceiling - 0.7).toFixed(2)}, ${p.ceiling.toFixed(2)}, h) * .5;
+    float damp = smoothstep(.62, .82, blot) * .55;
+    float flake = step(.9, hwNoise(q * 11.0)) * step(.55, blot) * .18;
+    diffuseColor.rgb *= 1.0 - .27 * scuff - .16 * soot - .22 * damp - flake;
+    diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(.97, .95, .9), damp); }`) }
       w.customProgramCacheKey = () => 'home-plaster'; w.needsUpdate = true } }, () => { /* the tint alone */ }) }
   const all: Rect = {x0: R.living.x0, x1: R.hall.x1, z0: R.room.z0, z1: R.kitchen.z1}
   cutWall(put(plaster, {x0: all.x0 - T, x1: all.x0, z0: all.z0 - T, z1: all.z1 + T}, y, top))  // the back wall
@@ -281,8 +297,8 @@ vRoughnessMapUv = hwUv;
   const story = dressStory({scene, plan: p, kit, std, keep, lite: c.lite, put, age: c.age ?? 10, club, second})
 
   const lights: THREE.PointLight[] = [...story.lights]
-  for (const id of ['living', 'kitchen', 'room'] as const) { const q = R[id], l = new THREE.PointLight('#ffe2bd', id === 'living' ? 26 : 16, 11, 1.7); l.position.set((q.x0 + q.x1) / 2, top - 0.5, (q.z0 + q.z1) / 2); scene.add(l); lights.push(l) }
-  const hl = new THREE.PointLight('#ffe2bd', 8, 6, 1.7); hl.position.set((R.hall.x0 + R.hall.x1) / 2, top - 0.5, p.door.z); scene.add(hl); lights.push(hl)
+  for (const id of ['living', 'kitchen', 'room'] as const) { const q = R[id], l = new THREE.PointLight('#ffd3a0', id === 'living' ? 24 : 15, 11, 1.7); l.position.set((q.x0 + q.x1) / 2, top - 0.5, (q.z0 + q.z1) / 2); scene.add(l); lights.push(l) }
+  const hl = new THREE.PointLight('#ffd3a0', 8, 6, 1.7); hl.position.set((R.hall.x0 + R.hall.x1) / 2, top - 0.5, p.door.z); scene.add(hl); lights.push(hl)
   // the scarf's end caught in the door of his room (places/home.ts → doorScarfAt): a length of the club's wool hanging
   // from the jamb at a child's eye, its fringe on the boards. The first thing in the first picture.
   const doorScarf = new THREE.Group(); { const at = doorScarfAt(p), wool = keep(std(club, {roughness: 1})), band = keep(std(second, {roughness: 1}))

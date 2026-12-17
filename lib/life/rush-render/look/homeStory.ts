@@ -69,7 +69,10 @@ export function dressStory(c: StoryCtx): {lights: THREE.PointLight[]; pieces: st
       const cloth = keep(surfaceMaterial(std, year < 1995 ? 'velour' : 'weave', year < 1990 ? '#7b4a34' : year < 2005 ? '#5f5546' : '#4c5a62', {lite, repeat: [2, 2], scale: 0.4}))
       const g = new THREE.Group(); g.position.set(ax, y, az); g.rotation.y = -Math.PI * 0.62; c.scene.add(g)
       const box = (w: number, h: number, d: number, x: number, yy: number, z: number, m: THREE.Material = cloth) => { const o = new THREE.Mesh(keep(new THREE.BoxGeometry(w, h, d)), m); o.position.set(x, yy, z); o.castShadow = !lite; g.add(o) }
-      box(0.74, 0.22, 0.72, 0, 0.3, 0); box(0.62, 0.12, 0.6, 0, 0.46, 0.04); box(0.74, 0.62, 0.16, 0, 0.62, -0.3); for (const sx of [-1, 1]) box(0.12, 0.4, 0.72, sx * 0.37, 0.43, 0)
+      box(0.74, 0.22, 0.72, 0, 0.3, 0); box(0.62, 0.12, 0.6, 0, 0.46, 0.04); box(0.74, 0.78, 0.16, 0, 0.7, -0.3); for (const sx of [-1, 1]) { box(0.12, 0.4, 0.72, sx * 0.37, 0.43, 0); box(0.1, 0.36, 0.26, sx * 0.34, 0.92, -0.18) }  // the wings of a grandfather's chair
+      // the fringed skirt round its foot (THE WORKER's living room)
+      const fringe = painted(keep, 64, 16, gg => { gg.fillStyle = '#3e2a20'; gg.fillRect(0, 0, 64, 16); gg.fillStyle = '#6a4632'; for (let i = 0; i < 64; i += 3) gg.fillRect(i, 3, 1.5, 13) }, true)
+      if (fringe) { fringe.repeat.set(6, 1); const fm = mat('#ffffff', {map: fringe, roughness: 1}); box(0.76, 0.16, 0.74, 0, 0.1, 0, fm) }
       for (const [lx, lz] of [[-0.3, -0.3], [0.3, -0.3], [-0.3, 0.3], [0.3, 0.3]] as const) box(0.05, 0.2, 0.05, lx, 0.1, lz, dark)
       // the side table: the paper folded at the sports page, and the ashtray until smoking left the living room
       const tx = ax + 0.15, tz = az - 0.65
@@ -89,10 +92,25 @@ export function dressStory(c: StoryCtx): {lights: THREE.PointLight[]; pieces: st
       for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++) { const x = i * 32, yy = j * 32
         for (let r = 0; r < 4; r++) { g.fillStyle = cols[(i * 3 + j * 5 + r) % cols.length]!; g.fillRect(x + r * 4, yy + r * 4, 32 - r * 8, 32 - r * 8) }
         g.strokeStyle = '#2b2622'; g.lineWidth = 1.5; g.strokeRect(x + 0.5, yy + 0.5, 31, 31) } }, true)
-    if (granny) { granny.repeat.set(2, 2); const bm = mat('#ffffff', {map: granny, roughness: 1})
-      put(bm, {x0: sofa.x0 + 0.24, x1: sofa.x1 - 0.02, z0: sofa.z1 - 0.62, z1: sofa.z1 - 0.15}, y + 0.505, y + 0.53)
-      put(bm, {x0: sofa.x0 + 0.02, x1: sofa.x0 + 0.26, z0: sofa.z1 - 0.62, z1: sofa.z1 - 0.15}, y + 0.86, y + 0.88)
+    if (granny) { granny.repeat.set(1.5, 1); const bm = mat('#ffffff', {map: granny, roughness: 1})
+      put(bm, {x0: sofa.x0 + 0.3, x1: sofa.x1 - 0.06, z0: sofa.z1 - 0.5, z1: sofa.z1 - 0.18}, y + 0.505, y + 0.56)  // folded on the seat by the arm
       pieces.push('crochet-blanket') }
+    // the lace runner over the sofa's back, hanging down its face (THE WORKER's living room: the throw on the couch)
+    const lace = painted(keep, 128, 128, gg => { gg.fillStyle = '#efe6d2'; gg.fillRect(0, 0, 128, 128); gg.globalCompositeOperation = 'destination-out'
+      for (let j = 0; j < 8; j++) for (let i = 0; i < 8; i++) { gg.beginPath(); gg.arc(i * 16 + 8, j * 16 + 8, (i + j) % 2 ? 4.5 : 2.5, 0, 6.3); gg.fill() } }, true)
+    if (lace) { lace.repeat.set(4, 1.2); const lm = mat('#ffffff', {map: lace, alphaTest: 0.4, side: THREE.DoubleSide, roughness: 1})
+      put(lm, {x0: sofa.x0 - 0.01, x1: sofa.x0 + 0.26, z0: sofa.z0 + 0.25, z1: sofa.z1 - 0.25}, y + 0.86, y + 0.875)
+      put(lm, {x0: sofa.x0 + 0.245, x1: sofa.x0 + 0.255, z0: sofa.z0 + 0.25, z1: sofa.z1 - 0.25}, y + 0.58, y + 0.87)
+      pieces.push('lace-runner') }
+    // the low coffee table before the sofa: a slatted shelf under it, the paper and a glass on top
+    { const cx0 = sofa.x1 + 0.3, cx1 = cx0 + 0.55, cz0 = sofa.z0 + 0.55, cz1 = sofa.z1 - 0.55, wd = mat('#5a3a26', {roughness: 0.55})
+      if (free((cx0 + cx1) / 2, (cz0 + cz1) / 2, 0.6)) {
+        put(wd, {x0: cx0, x1: cx1, z0: cz0, z1: cz1}, y + 0.38, y + 0.42)
+        for (const [lx, lz] of [[cx0, cz0], [cx1 - 0.05, cz0], [cx0, cz1 - 0.05], [cx1 - 0.05, cz1 - 0.05]] as const) put(wd, {x0: lx, x1: lx + 0.05, z0: lz, z1: lz + 0.05}, y, y + 0.38)
+        for (let k = 0; k < 5; k++) put(wd, {x0: cx0 + 0.04, x1: cx1 - 0.04, z0: cz0 + 0.05 + k * (cz1 - cz0 - 0.1) / 5, z1: cz0 + 0.1 + k * (cz1 - cz0 - 0.1) / 5}, y + 0.12, y + 0.14)
+        put(cream, {x0: cx0 + 0.1, x1: cx0 + 0.42, z0: cz0 + 0.15, z1: cz0 + 0.5}, y + 0.42, y + 0.428)
+        add(new THREE.CylinderGeometry(0.035, 0.03, 0.1, 10), mat('#b9c6c8', {roughness: 0.05, transparent: true, opacity: 0.55}), cx0 + 0.4, y + 0.47, cz1 - 0.2)
+        pieces.push('coffee-table') } }
   }
   if (table) { // a bowl of oranges on the table
     const bx = table.x0 + 0.95, bz = table.z1 - 0.3
@@ -119,6 +137,20 @@ export function dressStory(c: StoryCtx): {lights: THREE.PointLight[]; pieces: st
       cloth(club, rx - 0.09, rz - 0.3, rz + 0.1, 0.42); cloth(second, rx - 0.085, rz - 0.3, rz + 0.1, 0.06)
       cloth('#e9e4d8', rx + 0.09, rz - 0.1, rz + 0.35, 0.5); cloth(club, rx, rz + 0.18, rz + 0.26, 0.2); cloth(club, rx, rz + 0.3, rz + 0.38, 0.2)
       pieces.push('drying-rack') }
+    // the checked oilcloth on the kitchen table, hanging over its edges (THE WORKER's kitchen)
+    const kt = thing('kitchen-table')
+    const check = painted(keep, 64, 64, gg => { gg.fillStyle = '#efe7d6'; gg.fillRect(0, 0, 64, 64); gg.fillStyle = 'rgba(122,58,46,.55)'; for (let i = 0; i < 8; i += 2) { gg.fillRect(i * 8, 0, 8, 64); gg.fillRect(0, i * 8, 64, 8) } }, true)
+    if (kt && check) { check.repeat.set(3, 3); const cm = mat('#ffffff', {map: check, roughness: 0.6}), o = 0.12, top = y + kt.h
+      put(cm, {x0: kt.x0 - o, x1: kt.x1 + o, z0: kt.z0 - o, z1: kt.z1 + o}, top + 0.002, top + 0.01)
+      put(cm, {x0: kt.x0 - o, x1: kt.x0 - o + 0.006, z0: kt.z0 - o, z1: kt.z1 + o}, top - 0.2, top + 0.01); put(cm, {x0: kt.x1 + o - 0.006, x1: kt.x1 + o, z0: kt.z0 - o, z1: kt.z1 + o}, top - 0.2, top + 0.01)
+      put(cm, {x0: kt.x0 - o, x1: kt.x1 + o, z0: kt.z0 - o, z1: kt.z0 - o + 0.006}, top - 0.2, top + 0.01); put(cm, {x0: kt.x0 - o, x1: kt.x1 + o, z0: kt.z1 + o - 0.006, z1: kt.z1 + o}, top - 0.2, top + 0.01)
+      pieces.push('oilcloth') }
+    // the plate rack by the sink, its plates on edge, and the kettle's tin teapot beside it
+    const st = thing('stove')
+    if (st) { const rz = st.z1 - 1.35, top = y + st.h, wire = mat('#c9ccce', {roughness: 0.3, metalness: 0.7}), plate = mat('#f1ede4', {roughness: 0.25})
+      put(wire, {x0: st.x0 + 0.08, x1: st.x0 + 0.4, z0: rz, z1: rz + 0.42}, top, top + 0.015)
+      for (let k = 0; k < 6; k++) { const d = add(new THREE.CylinderGeometry(0.11, 0.11, 0.012, 18), plate, st.x0 + 0.24, top + 0.12, rz + 0.05 + k * 0.065); d.rotation.x = Math.PI / 2 }
+      pieces.push('plate-rack') }
     // the drawings on the fridge door, held by magnets: a stadium, a sun, a family of four
     const fr = thing('fridge')
     if (fr) { const draw = painted(keep, 256, 128, g => { g.fillStyle = '#f4f0e6'; g.fillRect(0, 0, 256, 128)
@@ -144,6 +176,21 @@ export function dressStory(c: StoryCtx): {lights: THREE.PointLight[]; pieces: st
       put(mat(second, {roughness: 1}), {x0: bd.x0 + 0.62, x1: bd.x1 - 0.32, z0: bd.z1 + 0.17, z1: bd.z1 + 0.63}, y + 0.01, y + 0.013)
       put(mat(club, {roughness: 1}), {x0: bd.x1 - 0.42, x1: bd.x1 - 0.22, z0: bd.z0 + 0.02, z1: bd.z1 + 0.12}, y + 0.5, y + 0.52)
       pieces.push('rug', 'scarf-on-bed') }
+    if (bd) { // the night table by the bed with its lamp, and the chest of drawers with a drawer left open (THE WORKER's bedroom)
+      const wd = mat('#5b3b26', {roughness: 0.6}), nx0 = bd.x1 + 0.06, nz0 = bd.z0 + 0.02
+      if (free(nx0 + 0.2, nz0 + 0.2, 0.42)) { put(wd, {x0: nx0, x1: nx0 + 0.42, z0: nz0, z1: nz0 + 0.4}, y, y + 0.55)
+        put(mat('#2f2018'), {x0: nx0 + 0.04, x1: nx0 + 0.38, z0: nz0 + 0.4, z1: nz0 + 0.405}, y + 0.38, y + 0.385)
+        add(new THREE.CylinderGeometry(0.05, 0.07, 0.02, 12), dark, nx0 + 0.2, y + 0.56, nz0 + 0.18)
+        add(new THREE.CylinderGeometry(0.01, 0.01, 0.28, 6), chrome, nx0 + 0.2, y + 0.7, nz0 + 0.18)
+        add(new THREE.ConeGeometry(0.08, 0.1, 14, 1, true), mat('#9aa0a2', {metalness: 0.5, roughness: 0.4, side: THREE.DoubleSide}), nx0 + 0.24, y + 0.86, nz0 + 0.18)
+        pieces.push('night-table') }
+      const dx0 = B.x0 + 1.0, dz1 = B.z1 - 0.02
+      if (free(dx0 + 0.4, dz1 - 0.25, 0.5)) { put(wd, {x0: dx0, x1: dx0 + 0.8, z0: dz1 - 0.45, z1: dz1}, y + 0.06, y + 0.95)
+        for (let k = 0; k < 3; k++) put(mat('#4a2f1f', {roughness: 0.6}), {x0: dx0 + 0.04, x1: dx0 + 0.76, z0: dz1 - 0.46, z1: dz1 - 0.45}, y + 0.12 + k * 0.28, y + 0.36 + k * 0.28)
+        put(wd, {x0: dx0 + 0.04, x1: dx0 + 0.76, z0: dz1 - 0.72, z1: dz1 - 0.45}, y + 0.12, y + 0.34)  // the bottom drawer pulled out
+        put(mat(club, {roughness: 1}), {x0: dx0 + 0.08, x1: dx0 + 0.5, z0: dz1 - 0.7, z1: dz1 - 0.5}, y + 0.34, y + 0.37)  // a shirt in it
+        put(mat('#2c2d30', {roughness: 0.4}), {x0: dx0 + 0.1, x1: dx0 + 0.42, z0: dz1 - 0.36, z1: dz1 - 0.12}, y + 0.95, y + 1.1)  // the radio on it
+        pieces.push('chest-of-drawers') } }
     const fx = B.x1 - 0.55, fz = B.z1 - 0.55
     if (age < 13) { // the toy box and the table-football board on the floor
       if (free(fx, fz)) { put(mat('#7a5a3c', {roughness: 0.6}), {x0: fx - 0.3, x1: fx + 0.3, z0: fz - 0.2, z1: fz + 0.2}, y, y + 0.36)
