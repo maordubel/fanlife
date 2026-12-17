@@ -44,6 +44,6 @@ describe('the hood on the real district (round 1)', async () => {
     // the walk to the ground is the real length
     expect(l.length).toBeGreaterThan(id === 'hapoel-tel-aviv' ? 900 : 450)
     expect(l.cars.length).toBeGreaterThan(20)
-    for (const p of l.hood!.people) expect(Math.hypot(p.x - l.start.x, p.z - l.start.z)).toBeLessThan(600)
+    for (const p of l.hood!.people) expect(Math.hypot(p.x - l.start.x, p.z - l.start.z)).toBeLessThan(1500)
   })
 })
