@@ -10,6 +10,7 @@ import {DRIVE_WORDS} from './drive/words'
 import {FIRST_USE_WORDS} from './firstUse'
 import {STREET_PEOPLE_WORDS} from './street-people-words'
 import {castBookWords} from './castBook'
+import {dramaWords} from './story/drama'
 import {CAST_WORDS} from './cast-words'
 import {HUD_WORDS} from './hud-words'
 import {GUIDE_WORDS} from './guide-words'
@@ -330,7 +331,7 @@ const EN = {
 } as const
 
 export type HoodKey = keyof typeof EN
-export const HOOD_WORDS: Record<string, string> = {...EN, ...STREET_PEOPLE_WORDS, ...castBookWords(), ...CAST_WORDS, ...HUD_WORDS, ...MAP_WORDS, ...REVEAL_WORDS, ...CINE_WORDS, ...CINEMA_WORDS, ...DRIVE_WORDS, ...GUIDE_WORDS, ...CITY_WORDS, ...VENUE_WORDS, ...FIRST_USE_WORDS, ...PLAYER_GUIDE_WORDS}
+export const HOOD_WORDS: Record<string, string> = {...EN, ...STREET_PEOPLE_WORDS, ...castBookWords(), ...dramaWords(), ...CAST_WORDS, ...HUD_WORDS, ...MAP_WORDS, ...REVEAL_WORDS, ...CINE_WORDS, ...CINEMA_WORDS, ...DRIVE_WORDS, ...GUIDE_WORDS, ...CITY_WORDS, ...VENUE_WORDS, ...FIRST_USE_WORDS, ...PLAYER_GUIDE_WORDS}
 
 export function hoodWord(key: HoodKey | string, vars: Record<string, string> = {}): string {
   const s = HOOD_WORDS[key] ?? key

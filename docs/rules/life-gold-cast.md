@@ -7,6 +7,6 @@ Source: GOLD `02_CHARACTER_BIBLE.md` (57 dossiers), `19_CAST_DIRECTION.md`, and 
 - He looks at what his hands are on first and at you second (Keren finishes her own line first). The meeting is played once; every later visit is a gesture that remembers what you chose (bible: "a first line reacts to a prop or known event; repeated visits use gestures").
 - Relationship is two numbers, never one: fondness (`aff:<id>`) and trust (`trust:<id>`). People & work lists everyone met with both.
 - Names: THE WORKER's on Hapoel Tel Aviv; the directors' book's local name on each of its clubs; elsewhere the role's word. Lines never name another cast member, so a local name never clashes.
-- Documented real people (Michel, Omer Hermesh, Shachor, Shalom Tikva, Shavit Elimelech, Shaul Eisenberg, Eli Tabib, Ofer Yannay) get no body, no meeting and no invented line: public record only.
+- Documented real people (Michel, Omer Hermesh, Shachor, Shalom Tikva, Shavit Elimelech, Shaul Eisenberg, Eli Tabib, Ofer Yannay) get no body, no meeting and no invented line: public record only. Superseded in part 17.12.2026 (rule life-restoration-cast): Michel's public transport role is back as the role `organiser`, and the one meeting is now followed by the person's dramas.
 - Ilan's and Batya's own beats are home scenes (`ilan-broadcast` before 2000, `batya-pot` around 2019).
 - The FAN LIFE clerk explains the two editions ("That one is a physical product") only where the real shop is open (18+); under 18 it is "This one lives in your game".
