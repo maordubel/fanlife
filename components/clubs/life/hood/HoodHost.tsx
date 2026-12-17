@@ -419,7 +419,7 @@ export function HoodHost({club, district = null, mark = null, seed = 1, time = '
     setSfxSink(name => { if (soundOn.current) soundRef.current?.play(name) })
     return () => { setSfxSink(null); window.removeEventListener('pointerdown', wake); window.removeEventListener('keydown', wake); soundRef.current?.close(); soundRef.current = null }
   }, [])
-  const qualityEff: Quality = settings.quality ?? quality ?? (coarse ? 'lite' : 'high')
+  const qualityEff: Quality = settings.quality ?? quality ?? (coarse || district ? 'lite' : 'high')
   // the street's small lives: one state per street and picture quality (the picture draws the same spots)
   const amb = useMemo(() => hoodAmbient(level, qualityEff === 'lite'), [level, qualityEff])
   ambRef.current = amb; talkRef.current = talk
@@ -1500,9 +1500,14 @@ export function HoodHost({club, district = null, mark = null, seed = 1, time = '
     // behind them); a kit that cannot be had leaves the code-built figures, and nothing waits on a file for ever
     setBootK(0.05)
     const humans = people === 'classic' ? Promise.resolve(false) : import('@/lib/life/rush-render/human/kit').then(k => k.preloadHumans(qualityEff === 'lite')).catch(() => false).then(ok => { if (alive) setBootK(k => Math.max(k, 0.35)); return ok })
-    Promise.all([import('@/lib/life/rush-render/stage').then(m => { if (alive) setBootK(k => Math.max(k, 0.2)); return m }), humans]).then(([{createStage}, ok]) => {
+    Promise.all([import('@/lib/life/rush-render/stage').then(m => { if (alive) setBootK(k => Math.max(k, 0.2)); return m }), humans]).then(async ([{createStage}, ok]) => {
       if (!alive) return
       setBootK(0.4)
+      // Let the browser paint the loading status before synchronous scene assembly.
+      if (level.hood?.city && !document.hidden) {
+        await new Promise<void>(resolve => requestAnimationFrame(() => setTimeout(resolve, 0)))
+        if (!alive) return
+      }
       try { const mk = (q: Quality) => createStage({terraceCalendar: () => yearRef.current ?? level.hood?.year ?? 1990, terraceCue: () => terraceCue.current, canvas, level, spec, skin: club.skin, quality: q, reduced: reducedEff, gateLabel: club.skin.strings.gate ?? club.skin.strings.ground ?? '', people: ok ? 'human' : 'classic'}); let st: Stage; try { st = mk(qualityEff) } catch (e) { if (qualityEff === 'lite') throw e; st = mk('lite') /* a device that cannot draw the full street draws the light one, never the error card */ } stageRef.current = st; st.resize(canvas.clientWidth || window.innerWidth, canvas.clientHeight || window.innerHeight); setBootK(0.55)
         // every texture uploaded and every program built behind the boot card, so nothing compiles while he walks
         const t0 = performance.now()
@@ -1605,6 +1610,9 @@ export function HoodHost({club, district = null, mark = null, seed = 1, time = '
       const stage = stageRef.current, run = runRef.current!
       if (!stage) return
       const {sim} = run, scr = shellRef.current.screen
+      // The boot cover is opaque. A render here would synchronously upload the
+      // very textures that warm() is deliberately spreading over multiple frames.
+      if (scr === 'boot' && level.hood?.city) return
       const playing = scr === 'playing'
       // The physics stick is live on every pointer event. Paint its latest
       // position only once per frame, even on high-rate touchscreens.
