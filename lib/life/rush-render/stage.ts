@@ -51,7 +51,7 @@ import type {AmbState} from '@/lib/life/hood/ambient'
 import {dressFlat} from './flat'
 import {dressSurface, loadScn, loadSurface, SCN, type SurfaceName} from './surfaces'
 import {loadProps, propCopy} from './props'
-import {dressDusk, DUSK, type Block, type Dusk} from './look/dusk'
+import {dressDusk, dressSky, DUSK, type Block, type Dusk} from './look/dusk'
 import {createDaylight, type Daylight} from './look/daylight'
 import {createDetail, type Detail} from './look/detail'
 import {lookIndex, type LookRow} from './human/kit'
@@ -649,10 +649,11 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
   let frontsGen = 0 // bumped when the Flow fronts (and the town's balcony slabs with them) are laid again: the camera's cached occluders go stale
   let bills: Boards | null = null, billFronts: {s: number; zc: number; W: number; lift?: number}[] | null = null
   const feedBills = (l: readonly {s: number; zc: number; W: number; lift?: number}[]) => { billFronts = l.map(f => ({s: f.s, zc: f.zc, W: f.W, lift: f.lift})); bills?.fronts(billFronts) }
+  if (dusk && level.place === 'street' && level.hood?.city) duskDress = dressSky({scene, renderer, lite, keep})
   if (dusk && level.place === 'street' && !level.hood?.city) { try { duskDress = dressDusk({scene, renderer, level, skin, lite, skyline, keep, rnd, glowTex, allowed: l => allowed(l, skin), banned: h => bannedColour(h, skin), sign: (a, b, c, w, h) => signTex(a, b, c, w, h), blocks: duskBlocks, facadeMats: duskFacades, clubId: spec.skin, onMirror: on => { detail?.mirror(on); mirrorPeople(on) }}) } catch { duskDress = null } }
   // the town's own pictures (rule life-flow-art): facades, the ground's plate, the skyline band; lazy and failing soft
   let flowDress: FlowDress | null = null
-  if (duskDress && level.hood) { const dd = duskDress; try { flowDress = dressFlow({lots: lotsOf(level), hollow: level.hood.home ? {z0: level.hood.home.rooms.room.z0 - 0.3, z1: level.hood.home.rooms.kitchen.z1 + 0.3, top: level.hood.home.y + level.hood.home.ceiling + 0.12} : undefined, scene, renderer, level, clubId: spec.skin, skinTown: skin.town, lite, keep, rnd: seeded(spec.seed ^ 0xf10a), banned: h => bannedColour(h, skin), replaces: () => [...mainFronts, ...dd.front], wallMat: duskFacades[0] ?? null, bowl, ground: dd.ground, blocks: duskBlocks, onFronts: l => { dd.onFronts(l); feedBills(l); frontsGen++ }}) } catch { flowDress = null } }
+  if (duskDress && level.hood && !level.hood.city) { const dd = duskDress; try { flowDress = dressFlow({lots: lotsOf(level), hollow: level.hood.home ? {z0: level.hood.home.rooms.room.z0 - 0.3, z1: level.hood.home.rooms.kitchen.z1 + 0.3, top: level.hood.home.y + level.hood.home.ceiling + 0.12} : undefined, scene, renderer, level, clubId: spec.skin, skinTown: skin.town, lite, keep, rnd: seeded(spec.seed ^ 0xf10a), banned: h => bannedColour(h, skin), replaces: () => [...mainFronts, ...dd.front], wallMat: duskFacades[0] ?? null, bowl, ground: dd.ground, blocks: duskBlocks, onFronts: l => { dd.onFronts(l); feedBills(l); frontsGen++ }}) } catch { flowDress = null } }
 
   /* ───────────── cars ───────────── */
   type CarParts = {body: THREE.InstancedMesh; cab: THREE.InstancedMesh; wheel: THREE.InstancedMesh; head: THREE.InstancedMesh; tail: THREE.InstancedMesh; bar: THREE.InstancedMesh}
@@ -2135,7 +2136,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
   const setClock = (minutes: number) => { clock = minutes }
   const setGone = (ids: readonly string[]) => { for (const [id, f] of named) f.visible = !ids.includes(id) }
   // the bill frames on the lamp posts of the open street (look/boards.ts)
-  if (level.hood && duskDress) {
+  if (level.hood && duskDress && !level.hood.city) {
     bills = dressBoards({scene, level, lite, banned: h => bannedColour(h, skin), town: townOfClub(spec.skin, skin.town), year: billYear()})
     // the end of the main street closes behind a building: no void past the last block (look/edge.ts)
     // a club with a real city keeps its real landmarks (look/horizon.ts), not the town's stock silhouette at the street's ends
