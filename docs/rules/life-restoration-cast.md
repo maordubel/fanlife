@@ -31,3 +31,6 @@ A player who signs for the hero (scarf, his sticker, a photo) leaves `signed:<cl
 
 ## 15. The scene manifest is generated
 `node --import tsx scripts/life/restore/manifest.ts` writes `docs/life/gold-extra/scene-manifest.json` and `source-to-runtime.md` from the code that plays (research manual §2, §4, §9). Run it after any change to dramas, check-ins or the cast book.
+
+## 16. A fan's knowledge, to the man's face
+Each club card carries its documented seasons from the connected archive index (`runs`: year, label, goals, starts in recorded matches). At a meeting the teenager can tell the man his best season *played by that year* (never a later one: no future, no spoiler), and the old fan can ask him about it. A boy who owns the shirt of the man's years (the kit collection) can hold it out to be signed: a Box keep, and the album's signed sticker. Numbers are the index's, never typed by hand.

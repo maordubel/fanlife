@@ -594,7 +594,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   /** a chance meeting with one of the club's own players, here, today (story/drama/players.ts) */
   const meetHere = useCallback((place: string): boolean => {
     if (!['ground', 'corner', 'kiosk', 'pitch', 'hall'].includes(place) || !club.things?.cards.length) return false
-    const m = playerMeet({club: club.id, cards: club.things.cards, born: club.born ?? null, place: place as MeetPlace, state: playRef.current.state, have: cardsRef.current})
+    const m = playerMeet({club: club.id, cards: club.things.cards, born: club.born ?? null, place: place as MeetPlace, state: playRef.current.state, have: cardsRef.current, shirts: shirtsRef.current})
     if (!m) return false
     addHoodWords(m.words); addStoryWords(m.keepWords); openBuilt(m.drama); return true
   }, [club, openBuilt])
