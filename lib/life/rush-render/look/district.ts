@@ -131,7 +131,34 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   const walls: Wall[] = [], roofs: {c: V; h: number; r: number}[] = [], picWalls: PicWall[] = []
   {
     const pos: number[] = [], uv: number[] = [], col: number[] = [], idx: number[] = []
-    const streetAt = (q: V) => d.streets.find(s => s.p.some((a, i) => { const b = s.p[i + 1]; if (!b) return false; if (Math.abs(a.x - q.x) > 200 && Math.abs(b.x - q.x) > 200) return false; const dx = b.x - a.x, dz = b.z - a.z, L2 = dx * dx + dz * dz || 1, t = Math.max(0, Math.min(1, ((q.x - a.x) * dx + (q.z - a.z) * dz) / L2)); return Math.hypot(a.x + dx * t - q.x, a.z + dz * t - q.z) < s.road / 2 + s.walk + 9 })) ?? null
+    // Index padded segment bounds once. Preserve street order at intersections.
+    type Segment = {a: V; b: V; street: District['streets'][number]; radius: number}
+    const cells = new Map<string, Segment[]>()
+    const cell = (v: number) => Math.floor(v / 48)
+    for (const street of d.streets) {
+      const radius = street.road / 2 + street.walk + 9
+      for (let i = 1; i < street.p.length; i++) {
+        const a = street.p[i - 1]!, b = street.p[i]!, segment = {a, b, street, radius}
+        for (let u = cell(Math.min(a.x, b.x) - radius); u <= cell(Math.max(a.x, b.x) + radius); u++) {
+          for (let v = cell(Math.min(a.z, b.z) - radius); v <= cell(Math.max(a.z, b.z) + radius); v++) {
+            const key = u + ':' + v, bucket = cells.get(key)
+            if (bucket) bucket.push(segment)
+            else cells.set(key, [segment])
+          }
+        }
+      }
+    }
+    const streetAt = (q: V) => {
+      const bucket = cells.get(cell(q.x) + ':' + cell(q.z))
+      if (!bucket) return null
+      for (const {a, b, street, radius} of bucket) {
+        if (Math.abs(a.x - q.x) > 200 && Math.abs(b.x - q.x) > 200) continue
+        const dx = b.x - a.x, dz = b.z - a.z, L2 = dx * dx + dz * dz || 1
+        const t = Math.max(0, Math.min(1, ((q.x - a.x) * dx + (q.z - a.z) * dz) / L2))
+        if (Math.hypot(a.x + dx * t - q.x, a.z + dz * t - q.z) < radius) return street
+      }
+      return null
+    }
     const draw = (b: DBuilding) => {
       let p = open(b.p); if (p.length < 3) return
       if (areaOf(p) < 0) p = [...p].reverse()
