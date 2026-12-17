@@ -1363,3 +1363,20 @@
 .lgChapter span[data-n='1'] { font-family: var(--mag-display); font-size: clamp(2rem, 10vw, 4.6rem); line-height: .95; animation: lgChapIn .6s .25s var(--lg-ease) both; }
 @keyframes lgChapIn { from { opacity: 0; transform: translateY(10px); letter-spacing: .5em; } }
 @media (prefers-reduced-motion: reduce) { .lgGrade i, .lgFlash, .lgWhip, .lgStamp, .lgChapter span { animation: none; } .lgFlash, .lgWhip { display: none; } }
+
+/* Keep walking subtitles above the actor. Film subtitles keep their own composition. */
+.lgRoot[data-screen='playing'] .lgNarr {
+  inset-block-start: calc(var(--lg-safe-t) + clamp(132px, 22vh, 185px));
+  inset-block-end: auto;
+  max-inline-size: min(88%, 34rem);
+  text-align: center;
+  pointer-events: none;
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .lgRoot[data-screen='playing'] .lgNarr {
+    inset-block-start: auto;
+    inset-block-end: calc(var(--lg-safe-b) + 10px);
+    max-inline-size: 42%;
+    font-size: .9rem;
+  }
+}
