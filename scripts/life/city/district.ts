@@ -18,8 +18,11 @@ for (const club of ['hapoel-tel-aviv', 'panathinaikos']) {
   const city = cityOf(club)!
   const g = city.grounds[city.grounds.length - 1]!
   const mlPath = `content/life/city/${club}.ml.json`, ml = existsSync(mlPath) ? (JSON.parse(readFileSync(mlPath, 'utf8')) as {buildings: {p: [number, number][]; h: number | null; f: number | null}[]}).buildings : []
+  // the city's own register where it has one (scripts/life/city/tlv-gis.mjs): surveyed footprints, heights, years, trees
+  const gisPath = `content/life/city/${club}.tlv.json`, gisRaw = existsSync(gisPath) ? JSON.parse(readFileSync(gisPath, 'utf8')) as {buildings: {id: number; floors: number | null; h: number | null; year: number | null; p: [number, number][]}[]; trees: [number, number, number][]} : null
+  const gis = gisRaw ? {buildings: gisRaw.buildings.map(b => ({...b, p: b.p.map(([lo, la]) => toLocal(osm, la, lo))})), trees: gisRaw.trees.map(([lo, la, r]) => ({...toLocal(osm, la, lo), r}))} : undefined
   const route = ROUTES[club]?.map(([la, lo]) => toLocal(osm, la, lo))
-  const d = buildDistrict({osm, home: toLocal(osm, city.home.at[0], city.home.at[1]), ground: toLocal(osm, g.at[0], g.at[1]), route, ml, squeeze: SQUEEZE[club] ?? 1, marks: city.landmarks.map(m => ({id: m.id, glyph: m.glyph, height: m.height, at: toLocal(osm, m.at[0], m.at[1])}))})
+  const d = buildDistrict({osm, home: toLocal(osm, city.home.at[0], city.home.at[1]), ground: toLocal(osm, g.at[0], g.at[1]), route, ml, gis, squeeze: SQUEEZE[club] ?? 1, marks: city.landmarks.map(m => ({id: m.id, glyph: m.glyph, height: m.height, at: toLocal(osm, m.at[0], m.at[1])}))})
   mkdirSync('public/life/city', {recursive: true})
   const json = JSON.stringify(d)
   writeFileSync(`public/life/city/${club}.json`, json)

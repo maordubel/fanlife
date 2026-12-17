@@ -62,6 +62,8 @@ const open = (p: V[]) => (p.length > 3 && p[0]!.x === p[p.length - 1]!.x && p[0]
 export type DistrictDress = {group: THREE.Group; lamps: V[]; /** the bus on its line (sim seconds); `ride` holds it where he rides it */ update(t: number, ride?: {u: number; back: boolean} | null): void; dispose(): void}
 
 export function dressDistrict(x: DistrictCtx): DistrictDress {
+  // a tower the city's register dates after the story's year is not on the skyline yet (Tel Aviv-Yafo layer 513, `y`)
+  if (x.year != null) x = {...x, district: {...x.district, buildings: x.district.buildings.filter(b => !b.y || b.y <= x.year! || b.levels < 7)}}
   const {district: d, keep} = x
   const G = new THREE.Group(); G.name = 'district'; x.scene.add(G)
   // the city's own surfaces (Poly Haven, CC0; scripts/life/city/textures.py): `metres` is how much ground one tile covers
@@ -288,7 +290,8 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District) {
   for (const s of d.streets) {
     if (s.kind === 'promenade' || s.road <= 0) continue
     const boul = s.kind === 'boulevard', step = boul ? 9 : 15, off = s.road / 2 + 0.9
-    for (const sd of [1, -1]) for (const q of every(s.p, step, sd * off, sd > 0 ? step / 2 : step)) {
+    const surveyed = !!d.trees?.length && x.town === 'tlv'
+    for (const sd of surveyed ? [] : [1, -1]) for (const q of every(s.p, step, sd * off, sd > 0 ? step / 2 : step)) {
       if (!boul && rnd() < 0.35) continue
       if (x.town === 'ath') { white.push({x: q.x, y: 0.5, z: q.z, sx: 1, sy: 1, sz: 1}); orange.push({x: q.x, y: 3, z: q.z, sx: 1.1, sy: 1, sz: 1.1}) }
       else if (x.town === 'tlv' && !boul && rnd() < 0.2) palm(q.x, q.z, 8 + rnd() * 3)
@@ -297,6 +300,12 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District) {
     }
     // Jaffa's Jerusalem Boulevard: the tram's rails down the middle of each roadway (the Red Line runs there from 2023)
     if (boul && /jerusalem|ירושלים/i.test(s.name ?? '') && (x.year ?? 0) >= 2023) for (const o of [-0.72, 0.72]) for (const q of every(s.p, 4, o, 2)) rails.push({x: q.x, y: 0.045, z: q.z, ry: q.ry, sx: 0.08, sy: 0.02, sz: 4.05})
+  }
+  // the surveyed crowns where they stand (Tel Aviv-Yafo canopy 2024): ficus on the streets, a palm now and then
+  if (d.trees?.length && x.town === 'tlv') for (const t of d.trees) {
+    const u = Math.abs(Math.sin(t.x * 12.99 + t.z * 78.23)) % 1
+    if (t.r < 2.4 && u < 0.3) { palm(t.x, t.z, 8 + u * 10); continue }
+    const k = Math.max(0.7, Math.min(1.7, t.r / 3.2)); trunks.push({x: t.x, y: 2 * k, z: t.z, sy: 1.25 * k}); crowns.push({x: t.x, y: 5.2 * k, z: t.z, ry: u * 6.28, sx: t.r * 0.85, sy: t.r * 0.6, sz: t.r * 0.85})
   }
   const box = new THREE.BoxGeometry(1, 1, 1)
   batch(G, keep, new THREE.CylinderGeometry(0.16, 0.26, 7.5, 7), std('#6e5a44'), palms, !lite, 'district-palm')
