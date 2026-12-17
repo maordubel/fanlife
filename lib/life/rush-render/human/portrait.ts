@@ -1,6 +1,7 @@
 import * as THREE from 'three'
 import {parts} from './storyLook'
 import {fitCast} from './fitCast'
+import {castWear, MIEN} from './castWear'
 
 // Related looks share a profile across decades. Dimensions are fractions of half the eye spacing.
 type Profile = [jaw: number, cheek: number, nose: number, brow: number, smile: number, cut: number, warmth: number, beard: number]
@@ -38,6 +39,8 @@ const profiles: Record<string, Profile> = {
   grandmother: [-.06, .03, .09, .15, .18, 1, 0, 0]
 }
 function profile(id: string) {
+  // a person of the cast book on a generic body: his own face (castWear.ts)
+  if (id.startsWith('cast:')) return castWear(id.slice(5))?.face
   const name = id.replace(/^look-/, '').replace(/-teen$/,'').replace(/-(00|10|20|90)s$/, '')
   return profiles[name.startsWith('hero-') ? 'hero' : name.startsWith('hta-pogi-') ? 'hta-pogi' : name]
 }
@@ -49,6 +52,9 @@ export function portrait(model: THREE.Object3D, id: string, cache: Map<THREE.Buf
   if (!spec || !left || !right) return
   fitCast(model,id,cache)
   const [baseJaw, cheek, nose, brow, baseSmile, cut, warmth, baseBeard] = spec
+  // a cast-book face's own features and resting expression (castWear.ts); the canon's looks have none
+  const cw = id.startsWith('cast:') ? castWear(id.slice(5)) : null
+  const [wide, chinL, eyeO, mouthW, lipsF, slant] = cw?.shape ?? [0, 0, 0, 0, 0, 0]
   const buzz=id.startsWith('look-hta-ofir-')
   const adult=id==='look-hta-pogi-adult', young=id==='look-hta-pogi-18'
   const batya=id==='look-hta-neighbour', kobi=id==='look-hta-kobi', rafi=id==='look-hta-kiosk'
@@ -103,9 +109,21 @@ export function portrait(model: THREE.Object3D, id: string, cache: Map<THREE.Buf
         const chin = bell((y + 2.67) / 1.02) * front
         const cheeks = bell((u - 1.52) / .72) * bell((y + .97) / .69) * front
         const ridge = bell(x / .52) * bell((y + 1.08) / .68) * front
-        dx = x * (jaw * chin * .57 + cheek * cheeks * .47 + nose * ridge)
-        dz = jaw * chin * .68 + cheek * cheeks * .45 + nose * ridge
+        const amp = cw ? 1.4 : 1  // the cast book's faces pushed further apart than the canon's (owner: "differentiate them")
+        dx = x * amp * (jaw * chin * .57 + cheek * cheeks * .47 + nose * ridge)
+        dz = amp * (jaw * chin * .68 + cheek * cheeks * .45 + nose * ridge)
         const socket = bell((u - 1) / .71) * bell((y - .08) / .46) * front
+        if (cw) {
+          // width through the cheekbones and jaw, the chin's length, the eye's opening, the mouth's width, the lips' fullness
+          dx += x * wide * .085 * bell((y + 1.3) / 1.7) * ramp(z, -2.6, -.2)
+          dy -= chinL * .34 * bell((y + 2.8) / .75) * front
+          const lidZone = bell((u - 1) / .55) * front
+          dy += (y - .08) * eyeO * .22 * lidZone * bell((y - .08) / .38)
+          dx += (x - Math.sign(x)) * eyeO * .09 * lidZone * bell((y - .08) / .38)
+          const mouthZone = bell(x / 1.25) * bell((y + 2.02) / .4) * front
+          dx += x * mouthW * .16 * mouthZone
+          dz += lipsF * .2 * bell(x / .85) * bell((y + 2.02) / .3) * front
+        }
         const temple = ramp(u, 1.62, 2.94) * .18
         const hairline = ramp(y, 1.52, 3.8) * .29
         const lower = ramp(-y, 2.9, 4.65) * .34
@@ -132,7 +150,7 @@ export function portrait(model: THREE.Object3D, id: string, cache: Map<THREE.Buf
       } else if(m.name==='Acc_cap_flat'){
         dy=rafi?.42*ramp(y,.45,2.1):0
       } else if (m.name === 'Brows') {
-        dy = -.065 + brow * (.52 + .72 * bell((u - 1.32) / .46)) + x * .027
+        dy = -.065 + brow * (.52 + .72 * bell((u - 1.32) / .46)) + x * .027 - slant * .16 * (1.45 - Math.min(u, 2.4))
         dz = .018
       } else if (m.name === 'Acc_moustache') {
         dy = (y + 1.88) * -.23 + .046 * bell(x / .55)
@@ -189,7 +207,7 @@ export function portrait(model: THREE.Object3D, id: string, cache: Map<THREE.Buf
     if (m.name.startsWith('Hair')) geo.setAttribute('normal', new THREE.BufferAttribute(normals, 3))
     cache.set(src, geo); m.geometry = geo
   })
-  return {smile, brow}
+  return {smile: cw ? Math.max(0, baseSmile * .4) : smile, brow, rest: cw ? MIEN[cw.mien] : undefined}
 }
 
 // The Worker reference portraits. Only canonical civilian garments get overrides.

@@ -29,10 +29,14 @@ export type CharAsset = {
   /** a body of the nine, or a dressed look's asset (`look-…`) */
   id: CastId | LookAsset; /** a dressed look: what it wears by default, and whose it is */ look?: LookRow; scene: THREE.Object3D; height: number; hip: number; k: number; bytes: number
   clip(name: string, layer: Layer): THREE.AnimationClip | null
+  /** a captured gait's stride for this body (metres per loop) and its loop's length, once that gait has arrived */
+  gait(name: string): {len: number; dur: number} | null
   /** one stride of the captured walk and run, in this body's metres */
   stride: {walk: number; run: number; walkT: number; runT: number}
 }
-type ClipSet = {clips: Map<string, THREE.AnimationClip>; hip: number; stride: {walk: number; run: number}; bytes: number}
+type ClipSet = {clips: Map<string, THREE.AnimationClip>; hip: number; stride: {walk: number; run: number}; bytes: number
+  /** the stride of every captured gait, walk and run included (metres per loop at the clips' hip height, and seconds) */
+  gaits: Map<string, {len: number; dur: number}>}
 /**
  * A LOOK (docs/life/ASSETS-PIPELINE.md, `scripts/life/assets/looks.json`): a face, hair and the clothes of a decade on the
  * same skeleton, so every clip plays. `canon` looks are THE WORKER's own people and dress only that club; `universal`
@@ -71,8 +75,22 @@ function loadClips(): Promise<ClipSet> {
     const clips = new Map(g.animations.map(a => [a.name, a] as const))
     const hip = m.assets.find(a => a.id === 'clips')?.hipHeight ?? 0.95
     const walk = clips.get('walk'), run = clips.get('run')
-    return {clips, hip, bytes: m.assets.find(a => a.id === 'clips')?.bytes ?? 0, stride: {walk: walk ? strideOf(g.scene, walk) : 1.4, run: run ? strideOf(g.scene, run) : 2.6}}
+    const cs: ClipSet = {clips, hip, bytes: m.assets.find(a => a.id === 'clips')?.bytes ?? 0, stride: {walk: walk ? strideOf(g.scene, walk) : 1.4, run: run ? strideOf(g.scene, run) : 2.6}, gaits: new Map()}
+    if (walk) cs.gaits.set('walk', {len: cs.stride.walk, dur: walk.duration}); if (run) cs.gaits.set('run', {len: cs.stride.run, dur: run.duration})
+    void loadUal(cs)
+    return cs
   }))
+}
+
+/** the Universal Animation Library's walks, jog and everyday actions (Quaternius, CC0), retargeted onto LIFE's skeleton
+ *  (`scripts/life/assets/ual-retarget.mjs`): never waited for. They join the clip set when they arrive, and a body that
+ *  asked for one walks LIFE's own stride until then. */
+export const UAL_GAITS = ['ual_walk', 'ual_walk_formal', 'ual_jog'] as const
+function loadUal(cs: ClipSet): Promise<void> {
+  if (typeof window === 'undefined') return Promise.resolve()
+  return loader().loadAsync(ASSET_BASE + 'clips/ual.glb').then(g => {
+    for (const a of g.animations) { cs.clips.set(a.name, a); if ((UAL_GAITS as readonly string[]).includes(a.name)) cs.gaits.set(a.name, {len: strideOf(g.scene, a), dur: a.duration}) }
+  }).catch(() => { /* a body walks its own stride */ })
 }
 
 /** skin that is alive at dusk, eyes that are wet, teeth that are not black: once per character, shared by every clone */
@@ -190,10 +208,12 @@ function loadBody(id: CastId | LookAsset, lod: boolean, look?: LookRow): Promise
             .map(t => { if (t.name !== 'pelvis.position') return t; const c = t.clone(); for (let i = 0; i < c.values.length; i++) c.values[i]! *= k; return c })
           out = new THREE.AnimationClip(key, src.duration, tracks)
         }
-        made.set(key, out)
+        // a clip that has not arrived yet is asked for again next time (the library's clips join after the body)
+        if (out) made.set(key, out)
         return out
       }
       const a: CharAsset = {id, ...(look ? {look} : {}), scene: g.scene, height, hip, k, bytes: look?.bytes ?? row?.bytes ?? 0, clip,
+        gait: (name: string) => { const s = cs.gaits.get(name); return s ? {len: s.len * k, dur: s.dur} : null },
         stride: {walk: cs.stride.walk * k, run: cs.stride.run * k, walkT: cs.clips.get('walk')?.duration ?? 1.1, runT: cs.clips.get('run')?.duration ?? 0.74}}
       if (!lod) READY.set(id, a)
       return a
