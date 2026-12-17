@@ -45,6 +45,8 @@ const geo = (pos: number[], uv: number[], idx: number[], col?: number[]) => {
   g.setIndex(idx); g.computeVertexNormals(); return g
 }
 
+type Wall = {a: V; e: V; L: number; nx: number; nz: number; h: number; main: boolean; storeys: number}
+const inside = (p: V[], q: V) => { let o = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const a = p[i]!, b = p[j]!; if ((a.z > q.z) !== (b.z > q.z) && q.x < (b.x - a.x) * (q.z - a.z) / (b.z - a.z) + a.x) o = !o } return o }
 const areaOf = (p: V[]) => { let a = 0; for (let i = 0, j = p.length - 1; i < p.length; j = i++) a += (p[j]!.x + p[i]!.x) * (p[j]!.z - p[i]!.z); return a / 2 }
 const open = (p: V[]) => (p.length > 3 && p[0]!.x === p[p.length - 1]!.x && p[0]!.z === p[p.length - 1]!.z ? p.slice(0, -1) : p)
 
@@ -103,9 +105,10 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
 
   /* the buildings: each footprint raised to its storeys, its plaster, a darker plinth, its windows on the street side */
   const wins: {x: number; y: number; z: number; ry: number; lit: boolean; warm: boolean}[] = []
+  const walls: Wall[] = [], roofs: {c: V; h: number; r: number}[] = []
   {
     const pos: number[] = [], uv: number[] = [], col: number[] = [], idx: number[] = []
-    const nearStreet = (q: V) => d.streets.some(s => s.p.some((a, i) => { const b = s.p[i + 1]; if (!b) return false; const dx = b.x - a.x, dz = b.z - a.z, L2 = dx * dx + dz * dz || 1, t = Math.max(0, Math.min(1, ((q.x - a.x) * dx + (q.z - a.z) * dz) / L2)); return Math.hypot(a.x + dx * t - q.x, a.z + dz * t - q.z) < s.road / 2 + s.walk + 9 }))
+    const streetAt = (q: V) => d.streets.find(s => s.p.some((a, i) => { const b = s.p[i + 1]; if (!b) return false; if (Math.abs(a.x - q.x) > 200 && Math.abs(b.x - q.x) > 200) return false; const dx = b.x - a.x, dz = b.z - a.z, L2 = dx * dx + dz * dz || 1, t = Math.max(0, Math.min(1, ((q.x - a.x) * dx + (q.z - a.z) * dz) / L2)); return Math.hypot(a.x + dx * t - q.x, a.z + dz * t - q.z) < s.road / 2 + s.walk + 9 })) ?? null
     const draw = (b: DBuilding) => {
       let p = open(b.p); if (p.length < 3) return
       if (areaOf(p) < 0) p = [...p].reverse()
@@ -125,8 +128,11 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
           idx.push(k, k + 2, k + 1, k, k + 3, k + 2)
         }
         // windows on a wall that faces a street, one row a storey
-        const mid = {x: (a.x + e.x) / 2, z: (a.z + e.z) / 2}, nx = (e.z - a.z) / L, nz = -(e.x - a.x) / L
-        if (L > 3.2 && wins.length < (x.lite ? 9000 : 16000) && nearStreet({x: mid.x + nx * 3, z: mid.z + nz * 3})) {
+        const mid = {x: (a.x + e.x) / 2, z: (a.z + e.z) / 2}, flip = inside(p, {x: mid.x + (e.z - a.z) / L * 0.4, z: mid.z - (e.x - a.x) / L * 0.4}) ? -1 : 1
+        const nx = (e.z - a.z) / L * flip, nz = -(e.x - a.x) / L * flip
+        const st = L > 3.2 ? streetAt({x: mid.x + nx * 3, z: mid.z + nz * 3}) : null
+        if (st && b.kind !== 'civic') walls.push({a, e, L, nx, nz, h, main: st.cls === 'primary' || st.cls === 'secondary' || st.cls === 'tertiary' || st.kind !== 'street', storeys: Math.max(1, Math.floor((h - 1.2) / 3.1))})
+        if (st && wins.length < (x.lite ? 9000 : 16000)) {
           const ry = Math.atan2(nx, nz), n = Math.floor((L - 1) / 2.7)
           for (let fl = 1; fl * 3.1 + 1.2 < h; fl++) for (let k = 0; k < n; k++) {
             const t = (k + 0.5) / n, px = a.x + (e.x - a.x) * t + nx * 0.05, pz = a.z + (e.z - a.z) * t + nz * 0.05
@@ -135,7 +141,8 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
         }
         run += L
       }
-      // the roof
+      // the roof (and what stands on it)
+      { const xs = p.map(q => q.x), zs = p.map(q => q.z); roofs.push({c: {x: (Math.min(...xs) + Math.max(...xs)) / 2, z: (Math.min(...zs) + Math.max(...zs)) / 2}, h, r: Math.min(Math.max(...xs) - Math.min(...xs), Math.max(...zs) - Math.min(...zs)) / 2}) }
       const tri = THREE.ShapeUtils.triangulateShape(p.map(q => new THREE.Vector2(q.x, q.z)), [])
       const k = pos.length / 3, roof = tint.clone().multiplyScalar(0.78)
       for (const q of p) { pos.push(q.x, h, q.z); uv.push(q.x / 4, q.z / 4); col.push(roof.r, roof.g, roof.b) }
@@ -152,6 +159,8 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
     mk(keep(new THREE.MeshBasicMaterial({color: new THREE.Color('#9ec2ff').multiplyScalar(x.night ? 1.3 : 0.8), toneMapped: false})), wins.filter(w => w.lit && !w.warm))
     mk(keep(new THREE.MeshStandardMaterial({color: x.night ? '#2a2f3c' : '#5d6b7d', roughness: 0.2, metalness: 0.5})), wins.filter(w => !w.lit))
   }
+
+  dressFronts(x, G, walls, roofs)
 
   /* lamps along the pavements, every 26 m, on the kerb side */
   const lamps: V[] = []
@@ -321,4 +330,65 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District) {
     batch(G, keep, new THREE.CylinderGeometry(0.35, 0.7, 1, 6), std('#c9c6bf', {metalness: 0.5, roughness: 0.5}), masts, !lite, 'district-ground-masts')
     batch(G, keep, box.clone(), glow('#f4f6ff', x.night ? 2.4 : 0.9), heads)
   }
+}
+
+
+/* ───────────── the fronts on the real walls: shops on the main streets, the town's balconies, what stands on the roofs ───────────── */
+const AWNINGS: Record<string, string[]> = {ath: ['#5d7f9c', '#6f8a6a', '#9a6b55', '#8a8f99', '#b8afa0'], tlv: ['#b9a88e', '#7f8f96', '#a3553f', '#5f7f6a'], other: ['#6e7680', '#8a7f70']}
+function dressFronts(x: DistrictCtx, G: THREE.Group, walls: Wall[], roofs: {c: V; h: number; r: number}[]) {
+  const {keep, rnd, lite} = x
+  const std = (c: string, o: THREE.MeshStandardMaterialParameters = {}) => keep(new THREE.MeshStandardMaterial({color: x.banned(c) ? '#8a8f99' : c, roughness: 0.8, ...o}))
+  const shops: Put[] = [], shopLit: Put[] = [], shutters: Put[] = [], slabs: Put[] = [], rails: Put[] = [], parapets: Put[] = [], acs: Put[] = [], tanks: Put[] = [], panels: Put[] = []
+  const awn: Put[][] = (AWNINGS[x.town] ?? AWNINGS.other!).map(() => [])
+  const cap = lite ? 2500 : 5000
+  const at = (w: Wall, t: number, out: number) => ({x: w.a.x + (w.e.x - w.a.x) * t + w.nx * out, z: w.a.z + (w.e.z - w.a.z) * t + w.nz * out})
+  for (const w of walls) {
+    if (slabs.length + parapets.length > cap) break
+    const ry = Math.atan2(w.nx, w.nz)
+    // the ground floor: a row of shop fronts on the main streets, glass and shutters and an awning over each
+    if (w.main && w.L > 4) {
+      const n = Math.max(1, Math.floor(w.L / 4.6))
+      for (let k = 0; k < n; k++) {
+        const t = (k + 0.5) / n, q = at(w, t, 0.06), bw = w.L / n - 0.7
+        if (rnd() < 0.82) (rnd() < (x.night ? 0.7 : 0.35) ? shopLit : shops).push({x: q.x, y: 1.45, z: q.z, ry, sx: bw, sy: 2.5, sz: 0.08})
+        else shutters.push({x: q.x, y: 1.45, z: q.z, ry, sx: bw, sy: 2.5, sz: 0.1})
+        if (rnd() < 0.6) { const a = at(w, t, 0.75), list = awn[Math.floor(rnd() * awn.length)]!; list.push({x: a.x, y: 3.05, z: a.z, ry, rx: 0.32, sx: bw, sy: 0.06, sz: 1.5}) }
+      }
+    }
+    // the floors above: Athens' polykatoikia balcony across the whole front; Tel Aviv's rendered balconies, a bay or two
+    for (let f = 1; f < w.storeys; f++) {
+      const y = f * 3.1 + 0.1
+      if (x.town === 'ath') {
+        const q = at(w, 0.5, 0.65); slabs.push({x: q.x, y, z: q.z, ry, sx: w.L - 0.4, sy: 0.14, sz: 1.3})
+        const r = at(w, 0.5, 1.27); rails.push({x: r.x, y: y + 0.55, z: r.z, ry, sx: w.L - 0.5, sy: 0.95, sz: 0.04})
+        if (rnd() < 0.5) { const t = 0.2 + rnd() * 0.6, a = at(w, t, 0.95), list = awn[Math.floor(rnd() * awn.length)]!; list.push({x: a.x, y: y + 2.75, z: a.z, ry, rx: 0.35, sx: Math.min(3.2, w.L * 0.4), sy: 0.05, sz: 1.5}) }
+        if (rnd() < 0.3) { const a = at(w, 0.15 + rnd() * 0.7, 0.35); acs.push({x: a.x, y: y + 0.42, z: a.z, ry, sx: 0.8, sy: 0.55, sz: 0.35}) }
+      } else if (w.L > 5) {
+        const bays = w.L > 11 ? 2 : 1
+        for (let k = 0; k < bays; k++) if (rnd() < 0.75) { const t = bays === 1 ? 0.5 : 0.27 + k * 0.46, q = at(w, t, 0.55); parapets.push({x: q.x, y: y + 0.55, z: q.z, ry, sx: Math.min(4, w.L / bays - 1), sy: 1.1, sz: 1.1}) }
+        if (rnd() < 0.35) { const a = at(w, 0.1 + rnd() * 0.8, 0.3); acs.push({x: a.x, y: y + 1.6, z: a.z, ry, sx: 0.8, sy: 0.55, sz: 0.35}) }
+      }
+    }
+  }
+  // the roofs: Tel Aviv's solar water heaters, Athens' tanks and units
+  for (const r of roofs) {
+    if (r.r < 3 || rnd() < 0.3) continue
+    const n = 1 + Math.floor(rnd() * (r.r > 7 ? 3 : 1.6))
+    for (let k = 0; k < n; k++) {
+      const px = r.c.x + (rnd() - 0.5) * r.r, pz = r.c.z + (rnd() - 0.5) * r.r, ry = rnd() < 0.5 ? 0 : Math.PI / 2
+      if (x.town === 'tlv') { tanks.push({x: px, y: r.h + 1.1, z: pz, ry, rz: Math.PI / 2, sx: 0.55, sy: 1.6, sz: 0.55}); panels.push({x: px + 0.9, y: r.h + 0.7, z: pz, ry, rx: -0.75, sx: 1.6, sy: 0.06, sz: 1.2}) }
+      else tanks.push({x: px, y: r.h + 0.6, z: pz, ry, sx: 0.7, sy: 1.2, sz: 0.7})
+    }
+  }
+  const box = new THREE.BoxGeometry(1, 1, 1)
+  batch(G, keep, box.clone(), std('#1e242c', {roughness: 0.15, metalness: 0.6}), shops, false, 'district-shopfront')
+  batch(G, keep, box.clone(), keep(new THREE.MeshBasicMaterial({color: new THREE.Color('#ffd2a0').multiplyScalar(x.night ? 1.25 : 0.75), toneMapped: false})), shopLit)
+  batch(G, keep, box.clone(), std('#8b8e93', {metalness: 0.5, roughness: 0.6}), shutters)
+  awn.forEach((list, i) => batch(G, keep, box.clone(), std((AWNINGS[x.town] ?? AWNINGS.other!)[i]!, {roughness: 0.9}), list, !lite, 'district-awning'))
+  batch(G, keep, box.clone(), std('#d8d2c6'), slabs, !lite, 'district-balcony')
+  batch(G, keep, box.clone(), std('#2d3138', {metalness: 0.5, roughness: 0.4, transparent: true, opacity: 0.85}), rails)
+  batch(G, keep, box.clone(), std('#eee8dc'), parapets, !lite, 'district-parapet')
+  batch(G, keep, box.clone(), std('#c9c6bf'), acs)
+  batch(G, keep, new THREE.CylinderGeometry(1, 1, 1, 10), std(x.town === 'tlv' ? '#d9d6cf' : '#e6e2da', {metalness: 0.3, roughness: 0.5}), tanks)
+  batch(G, keep, box.clone(), std('#2b3a55', {metalness: 0.4, roughness: 0.3}), panels)
 }
