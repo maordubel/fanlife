@@ -25,7 +25,7 @@ describe('THE WORKER on every club', () => {
   it('the words of a portable talk carry nothing of Hapoel once filled', () => {
     for (const [conv, t] of Object.entries(DATA.talks)) {
       if (!t.port) continue
-      for (const k of Object.keys(DATA.words).filter(w => w.startsWith(`wk.${conv}.`))) {
+      for (const k of Object.keys(DATA.words).filter(w => w.startsWith(`wk.${conv}|`))) {
         const v = ported[k] ? fillPorted(ported[k]!, w => names[w] ?? '', 'aek-athens') : DATA.words[k]!
         expect(v, k).not.toMatch(HTA_ONLY)
       }

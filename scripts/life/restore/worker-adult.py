@@ -51,7 +51,7 @@ for s in S:
       k,v=e['key'],e['value']
       if k=='קשרים':
         for who,ax in v.items():
-          w=REL.get(who,who); bd=ax.get('bond',0); tr=ax.get('trust',0)
+          w=REL.get(who,who); w={'oli':'uli','target':giver}.get(w,w); bd=ax.get('bond',0); tr=ax.get('trust',0)
           if w==giver: aff+=1 if bd>0 else (-1 if bd<0 else 0); trust+=1 if tr>0 else (-1 if tr<0 else 0)
           elif w in STREET or w=='child' or w=='partner': 
             if bd: fx.append({'bond':w,'n':1 if bd>0 else -1})

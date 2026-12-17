@@ -20,10 +20,10 @@ const HTA = 'hapoel-tel-aviv'
 /** THE WORKER's club's own words (the same list tests/life-drama-clubs.test.ts holds) */
 const HTA_ONLY = /\b(Hapoel|Bloomfield|Ussishkin|Basa|Jaffa|Tel Aviv|Maccabi|shekel|Hebrew|IDF|Yad Eliyahu|Menora)\b/gi
 /** gaps in the game's own words that the master found and prints honestly (THE WORKER's data names a speaker or a keep with no words) */
-const KNOWN_GAPS = new Set(['story.keep.w-thing', 'dr.who.oli', 'dr.who.target'])
+const KNOWN_GAPS = new Set<string>([])
 /** a portable conversation of THE WORKER whose line still names its club on every club (the porting missed it): printed as the
  *  game prints it, held here so a new one fails; fix it in THE WORKER's English adaptation (scripts/life/restore/worker-talks.py) */
-const KNOWN_LEAKS: readonly string[] = ['wk.t-task-banner|b0|l0']
+const KNOWN_LEAKS: readonly string[] = []
 
 const filesOf = (club: string): string[] => readdirSync(DIR).filter(f => f === `${club}.md` || f.startsWith(`${club}-part-`) || f.startsWith(`${club}-worker`))
 const textOf = (club: string): string => filesOf(club).sort().map(f => readFileSync(path.join(DIR, f), 'utf8')).join('\n')
