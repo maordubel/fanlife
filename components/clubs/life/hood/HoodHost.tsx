@@ -36,6 +36,7 @@ import {registerBuilt} from '@/lib/life/hood/story/drama'
 import {addHoodWords} from '@/lib/life/hood/words'
 import {addStoryWords} from '@/lib/life/hood/story/words'
 import {playerMeet, playerFace, type MeetPlace} from '@/lib/life/hood/story/drama/players'
+import {greatAt, greatRowsOf, greatWatch} from '@/lib/life/hood/story/drama/great'
 import {checkInDue} from '@/lib/life/hood/story/drama/checkins'
 import {LIFE_DECISIONS} from '@/lib/life/hood/story/drama/love'
 import type {CastSpot} from '@/lib/life/hood/castPlace'
@@ -602,6 +603,13 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
     if (!m) return false
     addHoodWords(m.words); addStoryWords(m.keepWords); openBuilt(m.drama); return true
   }, [club, openBuilt])
+  /** THE GREAT NIGHTS (story/drama/great.ts): the build-up and the night of one of the club's great archive nights, the
+   *  morning after, and years later "where were you that night?"; one a day, only the archive's own rows (things.great) */
+  const greatHere = useCallback((place: string): boolean => {
+    const g = greatAt({rows: greatRowsOf(club.things?.great), born: club.born ?? null, place, state: playRef.current.state})
+    if (!g) return false
+    addHoodWords(g.words); addStoryWords(g.storyWords); openBuilt(g.drama); return true
+  }, [club, openBuilt])
   /** a person of his life reaches him between scenes, remembering what he really chose (story/drama/checkins.ts): one a day */
   const checkInHere = useCallback((): boolean => {
     const pl = playRef.current, st = pl.state
@@ -652,6 +660,12 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   }, [go, nights, club.things, club.born, slipToday, dadName, storyFor, playStory])
   /** the act a step's line opened (ActCard), and the line said last */
   const [playAct, setAct] = useState<ActId | null>(null)
+  // THE GREAT NIGHTS: once the night's drama and its act are over, the presence made honest by the act and the archive
+  // night's own link (story/drama/great.ts → greatWatch); an act still to come (dramaActRef) waits for it
+  useEffect(() => { if (playAct || talk || shell.screen !== 'playing' || dramaActRef.current) return
+    const g = greatWatch(greatRowsOf(club.things?.great), playRef.current.state.flags); if (!g) return
+    setPlay({...playRef.current, state: applyEffects(playRef.current.state, g.fx).state}); addStoryWords(g.storyWords); window.setTimeout(persist, 0)
+    if (g.night) { setBeats([{k: 'watch', mission: g.mission, night: g.night}]); go({t: 'story'}) } }, [playAct, talk, shell.screen]) // eslint-disable-line react-hooks/exhaustive-deps
   const [standZone, setStandZone] = useState<'walkway' | 'tunnel' | null>(null), [concLooked, setConcLooked] = useState(false), [cityOpen, setCityOpen] = useState(false)
   const walkInRef = useRef<{x: number; z: number} | null>(null)
   /** a physical act is played in the street (acts3d): where, and the frame the stage draws it from (null: the street's own camera) */
@@ -1184,12 +1198,12 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
             if (f) window.setTimeout(() => { if (shellRef.current.screen === 'playing' && (live || !playRef.current.plan)) playStory(f) }, 500)
             else if (signedNewRef.current) { const n = signedNewRef.current; signedNewRef.current = null
               showBanner('major', hoodWord('dr.signed'), n.map(id => club.things?.cards.find(c => c.id === id)?.name ?? '').filter(Boolean).join(' · '), 3200) }
-            else if (!playRef.current.plan || live) window.setTimeout(() => { if (shellRef.current.screen === 'playing' && !(!playRef.current.plan && checkInHere())) meetHere(e.id!) }, 700) }
+            else if (!playRef.current.plan || live) window.setTimeout(() => { if (shellRef.current.screen === 'playing' && !(!playRef.current.plan && (checkInHere() || greatHere(e.id!)))) meetHere(e.id!) }, 700) }
         } else setPlace(null)
       }
     }
     if (evs.length) afterward()
-  }, [openTalk, storyFor, playStory, meetHere, checkInHere, persist, showBanner, w, setPlay, afterward, cue, club.things, club.born, playFilm, go])
+  }, [openTalk, storyFor, playStory, meetHere, checkInHere, greatHere, persist, showBanner, w, setPlay, afterward, cue, club.things, club.born, playFilm, go])
 
   const endTalk = useCallback(() => {
     setTalk(null); go({t: 'talkEnd'})
