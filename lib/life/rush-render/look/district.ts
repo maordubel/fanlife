@@ -7,6 +7,7 @@
 import * as THREE from 'three'
 import type {District, DBuilding} from '@/lib/life/hood/district/build'
 import type {Rect} from '@/lib/life/rush/level'
+import {shopTexture} from './town'
 
 type V = {x: number; z: number}
 export type DistrictCtx = {
@@ -157,7 +158,10 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
       for (const q of p) { pos.push(q.x, h, q.z); uv.push(q.x / 4, q.z / 4); col.push(roof.r, roof.g, roof.b) }
       for (const t of tri) idx.push(k + t[0]!, k + t[1]!, k + t[2]!)
     }
-    for (const b of d.buildings) draw(b)
+    // nearest the way first: windows (capped) go where he walks
+    const rt = d.route ?? [], far = (b: DBuilding) => { const q = b.p[0]!; let m = Infinity; for (const r of rt) m = Math.min(m, Math.abs(r.x - q.x) + Math.abs(r.z - q.z)); return m }
+    const order = rt.length ? [...d.buildings].map(b => [b, far(b)] as const).sort((a, b) => a[1] - b[1]).map(e => e[0]) : d.buildings
+    for (const b of order) draw(b)
     const m = new THREE.Mesh(keep(geo(pos, uv, idx, col)), keep(new THREE.MeshStandardMaterial({map: x.facadeTex, vertexColors: true, roughness: 0.95, side: THREE.DoubleSide})))
     m.castShadow = !x.lite; m.receiveShadow = true; m.name = 'district-buildings'; m.userData.dayWall = true; G.add(m)
   }
@@ -169,7 +173,7 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
     mk(keep(new THREE.MeshStandardMaterial({color: x.night ? '#2a2f3c' : '#5d6b7d', roughness: 0.2, metalness: 0.5})), wins.filter(w => !w.lit))
   }
 
-  dressFronts(x, G, walls, roofs)
+  dressFronts(x, G, walls, roofs, d)
 
   /* lamps along the pavements, every 26 m, on the kerb side */
   const lamps: V[] = []
@@ -352,12 +356,15 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District) {
 
 /* ───────────── the fronts on the real walls: shops on the main streets, the town's balconies, what stands on the roofs ───────────── */
 const AWNINGS: Record<string, string[]> = {ath: ['#5d7f9c', '#6f8a6a', '#9a6b55', '#8a8f99', '#b8afa0'], tlv: ['#b9a88e', '#7f8f96', '#a3553f', '#5f7f6a'], other: ['#6e7680', '#8a7f70']}
-function dressFronts(x: DistrictCtx, G: THREE.Group, walls: Wall[], roofs: {c: V; h: number; r: number}[]) {
+function dressFronts(x: DistrictCtx, G: THREE.Group, walls: Wall[], roofs: {c: V; h: number; r: number}[], d: District) {
   const {keep, rnd, lite} = x
   const std = (c: string, o: THREE.MeshStandardMaterialParameters = {}) => keep(new THREE.MeshStandardMaterial({color: x.banned(c) ? '#8a8f99' : c, roughness: 0.8, ...o}))
   const shops: Put[] = [], shopLit: Put[] = [], shutters: Put[] = [], slabs: Put[] = [], rails: Put[] = [], parapets: Put[] = [], acs: Put[] = [], tanks: Put[] = [], panels: Put[] = []
   const awn: Put[][] = (AWNINGS[x.town] ?? AWNINGS.other!).map(() => [])
-  const cap = lite ? 2500 : 5000
+  const cap = lite ? 4000 : 9000
+  // the detail goes where he walks first: the walls nearest the way home to the ground
+  const route = d.route ?? []
+  if (route.length > 1) { const dr = (w: Wall) => { const m = {x: (w.a.x + w.e.x) / 2, z: (w.a.z + w.e.z) / 2}; let best = Infinity; for (let i = 0; i + 1 < route.length; i++) { const a = route[i]!, b = route[i + 1]!, dx = b.x - a.x, dz = b.z - a.z, L2 = dx * dx + dz * dz || 1, t = Math.max(0, Math.min(1, ((m.x - a.x) * dx + (m.z - a.z) * dz) / L2)); best = Math.min(best, Math.hypot(a.x + dx * t - m.x, a.z + dz * t - m.z)) } return best }; const k = new Map(walls.map(w => [w, dr(w)])); walls.sort((a, b) => k.get(a)! - k.get(b)!) }
   const at = (w: Wall, t: number, out: number) => ({x: w.a.x + (w.e.x - w.a.x) * t + w.nx * out, z: w.a.z + (w.e.z - w.a.z) * t + w.nz * out})
   for (const w of walls) {
     if (slabs.length + parapets.length > cap) break
@@ -399,7 +406,7 @@ function dressFronts(x: DistrictCtx, G: THREE.Group, walls: Wall[], roofs: {c: V
   }
   const box = new THREE.BoxGeometry(1, 1, 1)
   batch(G, keep, box.clone(), std('#1e242c', {roughness: 0.15, metalness: 0.6}), shops, false, 'district-shopfront')
-  batch(G, keep, box.clone(), keep(new THREE.MeshBasicMaterial({color: new THREE.Color('#ffd2a0').multiplyScalar(x.night ? 1.25 : 0.75), toneMapped: false})), shopLit)
+  batch(G, keep, box.clone(), keep(new THREE.MeshBasicMaterial({map: keep(shopTexture(rnd, d.club)), color: new THREE.Color('#ffffff').multiplyScalar(x.night ? 1.15 : 0.8), toneMapped: false})), shopLit)
   batch(G, keep, box.clone(), keep(new THREE.MeshStandardMaterial({color: x.banned('#8b8e93') ? '#8a8f99' : '#9a9da2', map: x.cityTex?.('shutter', 1.5, 1) ?? null, metalness: 0.4, roughness: 0.6})), shutters)
   awn.forEach((list, i) => batch(G, keep, box.clone(), std((AWNINGS[x.town] ?? AWNINGS.other!)[i]!, {roughness: 0.9}), list, !lite, 'district-awning'))
   batch(G, keep, box.clone(), std('#d8d2c6'), slabs, !lite, 'district-balcony')
