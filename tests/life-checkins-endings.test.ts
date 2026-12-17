@@ -8,6 +8,7 @@ import {DRAMAS, dramaWords} from '@/lib/life/hood/story/drama'
 import {castEntry} from '@/lib/life/hood/castBook'
 import {BECAME, COMPANY, becameOf, companyOf, endCard, LAST} from '@/lib/life/hood/story/ending'
 import {STORY_WORDS} from '@/lib/life/hood/story/words'
+import type {StoryState} from '@/lib/life/hood/story/types'
 import {playerMeet} from '@/lib/life/hood/story/drama/players'
 import {wingView, type CatalogRow} from '@/lib/album/view'
 
@@ -44,7 +45,7 @@ describe('check-ins', () => {
 })
 
 describe('endings: who he became × who came × the door', () => {
-  const base = {flags: {} as Record<string, unknown>, keeps: [] as string[], bonds: {} as Record<string, number>}
+  const base: Pick<StoryState, 'flags' | 'keeps' | 'bonds'> = {flags: {}, keeps: [], bonds: {}}
   it('every life reads to one of nine lives and four companies, each with words', () => {
     for (const b of BECAME) { expect(STORY_WORDS[`story.end.became.${b}`]).toBeTruthy(); expect(STORY_WORDS[`story.end.became.${b}.line`]).toBeTruthy() }
     for (const c of COMPANY) expect(STORY_WORDS[`story.end.company.${c}`]).toBeTruthy()
@@ -56,9 +57,9 @@ describe('endings: who he became × who came × the door', () => {
     expect(becameOf({...base, flags: {'story:lean': 'far', 'story:came-home': true}})).toBe('returned')
     expect(becameOf({...base, flags: {'story:lean': 'ultras', 'dr:gx-mic-03': 'names'}})).toBe('organiser')
     expect(becameOf({...base, flags: {'dr:gx-sok-04': 'frame'}})).toBe('keeper')
-    expect(companyOf({...base, flags: {'story:parent': true}, bonds: {child: 3}})).toBe('dad-child')
-    expect(companyOf({...base, flags: {'story:parent': true, 'story:mate': 'back'}, bonds: {child: 3}})).toBe('all')
-    expect(companyOf({...base, flags: {'story:parent': true}, bonds: {child: 1}})).toBe('dad')
+    expect(companyOf({...base, flags: {'story:parent': true}, bonds: {child: 3} as StoryState['bonds']})).toBe('dad-child')
+    expect(companyOf({...base, flags: {'story:parent': true, 'story:mate': 'back'}, bonds: {child: 3} as StoryState['bonds']})).toBe('all')
+    expect(companyOf({...base, flags: {'story:parent': true}, bonds: {child: 1} as StoryState['bonds']})).toBe('dad')
   })
   it('the end card carries the three lines', () => {
     const c = endCard({done: [LAST], flags: {'story:lean': 'away', 'story:mate': 'back'}, keeps: [], bonds: {}}, {club: 'C', nights: {}, ending: 'give'})!
@@ -75,8 +76,8 @@ describe('LIFE × THE ALBUM', () => {
       if (!m) continue
       seen++
       const signs = m.drama.choices.filter(c => ['scarf', 'sticker', 'photo'].includes(c.id))
-      for (const c of signs) expect(c.fx.some(e => 'flag' in e && e.flag === `signed:${m.drama.id.split('-')[1]}`) || m.drama.title === 'B Man').toBe(true)
-      if (m.drama.title === 'B Man') for (const c of m.drama.choices) expect(c.fx.some(e => 'flag' in e && String(e.flag).startsWith('signed:'))).toBe(false)
+      for (const c of signs) expect((c.fx ?? []).some(e => 'flag' in e && e.flag === `signed:${m.drama.id.split('-')[1]}`) || m.drama.title === 'B Man').toBe(true)
+      if (m.drama.title === 'B Man') for (const c of m.drama.choices) expect((c.fx ?? []).some(e => 'flag' in e && String(e.flag).startsWith('signed:'))).toBe(false)
     }
     expect(seen).toBeGreaterThan(0)
   })
