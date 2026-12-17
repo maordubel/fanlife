@@ -1,0 +1,229 @@
+/**
+ * LIFE · the hood — THE DISTRICT (owner, 17.12.2026: "how do we make our map a whole city … not one long street with side
+ * streets, but a city, a neighbourhood, a real map that recalls the city we play in; every room in its right place; as
+ * faithful to the source as we can").
+ *
+ * Built from the club's OpenStreetMap extract (`content/life/city/<club>.osm.json`, © OpenStreetMap contributors, ODbL):
+ * the real streets, buildings, green and the real places a life visits, in the game's frame: metres, turned so that the
+ * walk from home to the ground runs toward −z (the way the old street ran, so the camera, the horizon and the city
+ * frame keep their meaning), home at the origin. Real scale: nothing is squeezed. Pure: the script
+ * `scripts/life/city/district.ts` writes the result to `public/life/city/<club>.json` for the game to load.
+ *
+ * Where a room stands: each is the REAL place of its kind nearest the spot the story needs (the nearest kiosk to home,
+ * the nearest school, the pitch, the café on the way, the stadium itself). `basis` says how it was chosen: `osm` = a
+ * mapped place of that kind (its id kept), `design` = no such place mapped, so a building on the right street stands
+ * in for it. Nothing is invented about a real place: a name is shown only when the map carries one.
+ */
+
+export type OsmTags = Record<string, string>
+export type OsmWay = {id: number; t: OsmTags; p: [number, number][]}
+export type OsmNode = {id: number; t: OsmTags; p: [number, number]}
+export type OsmExtract = {club: string; name: string; origin: [number, number]; licence: string; fetched: string; ways: OsmWay[]; nodes: OsmNode[]}
+
+type V = {x: number; z: number}
+export type StreetClass = 'primary' | 'secondary' | 'tertiary' | 'residential' | 'living' | 'pedestrian'
+export type DStreet = {id: number; name: string | null; cls: StreetClass; /** carriageway width, metres */ road: number; /** pavement each side */ walk: number; oneway: boolean; p: V[]}
+export type DBuilding = {id: number; p: V[]; h: number; levels: number; kind: 'flat' | 'shop' | 'civic' | 'industrial'}
+export type DGreen = {id: number; kind: 'park' | 'pitch' | 'playground' | 'trees'; name: string | null; p: V[]}
+export type RoomId = 'home' | 'kiosk' | 'corner' | 'school' | 'pitch' | 'ground' | 'cafe' | 'club-store' | 'fanlife-store' | 'ticket' | 'station' | 'workshop' | 'park' | 'training' | 'office' | 'media' | 'business' | 'bus'
+export type DRoom = {id: RoomId; basis: 'osm' | 'design' | 'profile'; osm: number | null; name: string | null
+  /** the place itself (a shop's point, a school's middle) */ at: V
+  /** where its door meets the street: on the pavement edge of the nearest street */ door: V
+  /** the way the door faces (unit, toward the street) */ face: V
+  street: string | null; dist: number}
+export type District = {
+  club: string; name: string; licence: string; fetched: string
+  /** how the OSM frame was turned: degrees from east-x to the game's x (the walk home→ground runs toward −z) */ turn: number
+  origin: V
+  bounds: {x0: number; x1: number; z0: number; z1: number}
+  streets: DStreet[]; buildings: DBuilding[]; green: DGreen[]
+  /** street crossings with traffic lights (real `traffic_signals`) */ signals: V[]
+  rooms: DRoom[]
+}
+
+const CLASS: Record<string, StreetClass> = {primary: 'primary', primary_link: 'primary', trunk: 'primary', secondary: 'secondary', secondary_link: 'secondary', tertiary: 'tertiary', tertiary_link: 'tertiary', residential: 'residential', unclassified: 'residential', living_street: 'living', pedestrian: 'pedestrian'}
+const ROAD: Record<StreetClass, number> = {primary: 16, secondary: 12, tertiary: 9.5, residential: 7, living: 5, pedestrian: 0}
+const WALK: Record<StreetClass, number> = {primary: 3.5, secondary: 3, tertiary: 2.6, residential: 2.2, living: 2.4, pedestrian: 5}
+
+/** the district's walkable window: this far either side of the home–ground line, and past each end */
+export const DISTRICT_SIDE = 420
+export const DISTRICT_PAST = 160
+
+/** inside a polygon (even-odd) */
+export function inPoly(p: V[], q: V): boolean {
+  let o = false
+  for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const a = p[i]!, b = p[j]!; if ((a.z > q.z) !== (b.z > q.z) && q.x < (b.x - a.x) * (q.z - a.z) / (b.z - a.z) + a.x) o = !o }
+  return o
+}
+const dist = (a: V, b: V) => Math.hypot(a.x - b.x, a.z - b.z)
+const centroid = (p: V[]): V => { let x = 0, z = 0; for (const q of p) { x += q.x; z += q.z } return {x: x / p.length, z: z / p.length} }
+
+/** the nearest point on a polyline, with its segment's direction */
+export function nearestOn(p: V[], q: V): {at: V; d: number; dir: V} {
+  let best = {at: p[0]!, d: Infinity, dir: {x: 1, z: 0}}
+  for (let i = 0; i + 1 < p.length; i++) {
+    const a = p[i]!, b = p[i + 1]!, dx = b.x - a.x, dz = b.z - a.z, L2 = dx * dx + dz * dz || 1
+    const t = Math.max(0, Math.min(1, ((q.x - a.x) * dx + (q.z - a.z) * dz) / L2)), at = {x: a.x + dx * t, z: a.z + dz * t}, d = dist(at, q)
+    if (d < best.d) { const L = Math.sqrt(L2); best = {at, d, dir: {x: dx / L, z: dz / L}} }
+  }
+  return best
+}
+
+/** Ramer–Douglas–Peucker on a closed or open polyline */
+function simplify(p: V[], eps: number): V[] {
+  if (p.length < 4) return p
+  const keep = new Uint8Array(p.length); keep[0] = keep[p.length - 1] = 1
+  const st: [number, number][] = [[0, p.length - 1]]
+  while (st.length) {
+    const [i, j] = st.pop()!; let md = 0, mi = -1
+    for (let k = i + 1; k < j; k++) { const d = nearestOn([p[i]!, p[j]!], p[k]!).d; if (d > md) { md = d; mi = k } }
+    if (md > eps && mi > 0) { keep[mi] = 1; st.push([i, mi], [mi, j]) }
+  }
+  return p.filter((_, k) => keep[k])
+}
+
+/** clip a polyline to a box, keeping each run inside as its own piece */
+function clipLine(p: V[], b: District['bounds']): V[][] {
+  const inside = (q: V) => q.x >= b.x0 && q.x <= b.x1 && q.z >= b.z0 && q.z <= b.z1
+  const out: V[][] = []; let cur: V[] = []
+  for (let i = 0; i < p.length; i++) {
+    const q = p[i]!
+    if (inside(q)) cur.push(q)
+    else {
+      if (cur.length && i > 0) cur.push(q) // keep the step that leaves, so the street runs to the edge
+      if (cur.length > 1) out.push(cur)
+      cur = i + 1 < p.length && inside(p[i + 1]!) ? [q] : []
+    }
+  }
+  if (cur.length > 1) out.push(cur)
+  return out
+}
+
+const levelsOf = (t: OsmTags, city: string): number => {
+  const l = Number(t['building:levels']); if (l > 0 && l < 60) return Math.round(l)
+  const h = Number(String(t.height ?? '').replace(/[^\d.]/g, '')); if (h > 0) return Math.max(1, Math.round(h / 3.1))
+  // unmapped heights: the district's usual block (Athens' polykatoikia runs six storeys; Tel Aviv's south, three or four)
+  return city === 'panathinaikos' ? 6 : 3
+}
+const kindOf = (t: OsmTags): DBuilding['kind'] => {
+  const b = t.building ?? ''
+  if (/school|church|public|civic|hospital|government|university|kindergarten|mosque|synagogue/.test(b) || t.amenity) return 'civic'
+  if (/industrial|warehouse|garage|service|hangar/.test(b)) return 'industrial'
+  if (/retail|commercial|shop|supermarket|office/.test(b) || t.shop) return 'shop'
+  return 'flat'
+}
+
+export type DistrictInput = {osm: OsmExtract; home: V; ground: V}
+
+/** home and ground in the OSM extract's metres (x east, z south) from their latitude and longitude */
+export function toLocal(osm: OsmExtract, lat: number, lon: number): V {
+  const [lat0, lon0] = osm.origin, kx = 111320 * Math.cos(lat0 * Math.PI / 180), kz = 110540
+  return {x: (lon - lon0) * kx, z: (lat0 - lat) * kz}
+}
+
+export function buildDistrict({osm, home, ground}: DistrictInput): District {
+  // turn so home→ground runs toward −z, home at the origin
+  const ang = Math.atan2(ground.x - home.x, -(ground.z - home.z)) // bearing of the walk in the OSM frame (0 = −z)
+  const c = Math.cos(ang), s = Math.sin(ang)
+  const T = ([x, z]: [number, number]): V => { const dx = x - home.x, dz = z - home.z; return {x: Math.round((dx * c + dz * s) * 10) / 10, z: Math.round((-dx * s + dz * c) * 10) / 10} }
+  const L = dist(home, ground)
+  const bounds = {x0: -DISTRICT_SIDE, x1: DISTRICT_SIDE, z0: -L - DISTRICT_PAST, z1: DISTRICT_PAST}
+  const inB = (q: V, pad = 0) => q.x >= bounds.x0 - pad && q.x <= bounds.x1 + pad && q.z >= bounds.z0 - pad && q.z <= bounds.z1 + pad
+
+  const streets: DStreet[] = []
+  for (const w of osm.ways) {
+    const cls = CLASS[w.t.highway ?? '']; if (!cls) continue
+    if (w.t.area === 'yes') continue
+    const p = w.p.map(T)
+    for (const run of clipLine(p, bounds)) streets.push({id: w.id, name: w.t['name:en'] ?? w.t.name ?? null, cls, road: Number(w.t.width) > 3 && cls !== 'pedestrian' ? Math.min(28, Number(w.t.width)) : ROAD[cls], walk: WALK[cls], oneway: w.t.oneway === 'yes', p: simplify(run, 0.6)})
+  }
+
+  const buildings: DBuilding[] = []
+  for (const w of osm.ways) {
+    if (!w.t.building || w.p.length < 4) continue
+    const p = simplify(w.p.map(T), 0.5); if (p.length < 4) continue
+    if (!inB(centroid(p))) continue
+    const levels = levelsOf(w.t, osm.club)
+    buildings.push({id: w.id, p, levels, h: Math.round(levels * 3.1 * 10) / 10, kind: kindOf(w.t)})
+  }
+
+  const green: DGreen[] = []
+  for (const w of osm.ways) {
+    const k = w.t.leisure === 'pitch' || w.t.leisure === 'stadium' ? 'pitch' : w.t.leisure === 'playground' ? 'playground' : w.t.leisure === 'park' || w.t.leisure === 'garden' || w.t.landuse === 'grass' || w.t.landuse === 'recreation_ground' ? 'park' : w.t.natural === 'wood' || w.t.natural === 'scrub' ? 'trees' : null
+    if (!k || w.p.length < 4) continue
+    const p = simplify(w.p.map(T), 0.6); if (!inB(centroid(p))) continue
+    green.push({id: w.id, kind: k, name: w.t['name:en'] ?? w.t.name ?? null, p})
+  }
+
+  const signals = osm.nodes.filter(n => n.t.highway === 'traffic_signals').map(n => T(n.p)).filter(q => inB(q))
+
+  /* the rooms, each at the real place of its kind nearest where the story wants it */
+  const H: V = {x: 0, z: 0}, G: V = T([ground.x, ground.z])
+  const mainStreets = streets.filter(st => st.cls !== 'pedestrian')
+  const doorOf = (at: V, prefer?: (st: DStreet) => boolean): Pick<DRoom, 'door' | 'face' | 'street'> => {
+    let best: {st: DStreet; n: ReturnType<typeof nearestOn>} | null = null
+    for (const st of mainStreets) { if (prefer && !prefer(st)) continue; const n = nearestOn(st.p, at); if (!best || n.d < best.n.d) best = {st, n} }
+    if (!best) return {door: at, face: {x: 0, z: 1}, street: null}
+    const {st, n} = best, off = st.road / 2 + st.walk - 0.4
+    // the side of the street the place stands on
+    const nx = -n.dir.z, nz = n.dir.x, sd = (at.x - n.at.x) * nx + (at.z - n.at.z) * nz >= 0 ? 1 : -1
+    return {door: {x: Math.round((n.at.x + nx * off * sd) * 10) / 10, z: Math.round((n.at.z + nz * off * sd) * 10) / 10}, face: {x: -nx * sd, z: -nz * sd}, street: st.name}
+  }
+  const pts: {id: number; t: OsmTags; at: V}[] = [
+    ...osm.nodes.map(n => ({id: n.id, t: n.t, at: T(n.p)})),
+    ...osm.ways.filter(w => w.t.amenity || w.t.leisure || w.t.shop).map(w => ({id: w.id, t: w.t, at: centroid(w.p.map(T))})),
+  ].filter(q => inB(q.at, -8))
+  const taken = new Set<number>()
+  const pick = (test: (t: OsmTags) => boolean, near: V, max = Infinity): {id: number; t: OsmTags; at: V} | null => {
+    let best: {id: number; t: OsmTags; at: V} | null = null, bd = max
+    for (const q of pts) { if (taken.has(q.id) || !test(q.t)) continue; const d = dist(q.at, near); if (d < bd) { bd = d; best = q } }
+    if (best) taken.add(best.id)
+    return best
+  }
+  const along = (f: number, side = 0): V => ({x: G.x * f + side, z: G.z * f})
+  const rooms: DRoom[] = []
+  // a stand-in (no such place mapped) takes the nearest real building to the spot: never in a park, a pitch or the ground
+  const usedB = new Set<number>()
+  const standIn = (near: V): V => {
+    let best: DBuilding | null = null, bd = Infinity
+    for (const b of buildings) {
+      if (usedB.has(b.id) || b.kind === 'civic') continue
+      const c = centroid(b.p); if (green.some(g => inPoly(g.p, c))) continue
+      const d = dist(c, near); if (d < bd) { bd = d; best = b }
+    }
+    if (!best) return near
+    usedB.add(best.id); return centroid(best.p)
+  }
+  const put = (id: RoomId, q: {id: number; t: OsmTags; at: V} | null, fallback: V, prefer?: (st: DStreet) => boolean) => {
+    const at = q ? q.at : standIn(fallback)
+    rooms.push({id, basis: q ? 'osm' : 'design', osm: q?.id ?? null, name: q ? (q.t['name:en'] ?? q.t.name ?? null) : null, at, ...doorOf(at, prefer), dist: Math.round(dist(at, H))})
+  }
+  const isGround = (t: OsmTags) => t.leisure === 'stadium' || (t.leisure === 'pitch' && /stadium|bloomfield|nikolaidis|leoforos|νικολαΐδης/i.test(t.name ?? '' + (t['name:en'] ?? '')))
+  rooms.push({id: 'home', basis: 'profile', osm: null, name: null, at: H, ...doorOf(H, st => st.cls === 'residential' || st.cls === 'living' || st.cls === 'tertiary'), dist: 0})
+  const gq = pick(isGround, G, 220); put('ground', gq, G)
+  const gAt = rooms[rooms.length - 1]!.at
+  put('kiosk', pick(t => t.shop === 'kiosk' || t.shop === 'convenience' || t.shop === 'newsagent', H, 450), along(0.12, 12))
+  put('cafe', pick(t => t.amenity === 'cafe', along(0.35), 400), along(0.35, -14))
+  put('school', pick(t => t.amenity === 'school' && !/λύκειο|high/i.test(t.name ?? ''), H, 900) ?? pick(t => t.amenity === 'school', H, 900), along(0.25, 60))
+  put('pitch', pick(t => (t.leisure === 'pitch' || t.leisure === 'playground') && !isGround(t), along(0.2), 600), along(0.2, -70))
+  put('park', pick(t => t.leisure === 'park' && !!t.name, along(0.5), 700) ?? pick(t => t.leisure === 'park', along(0.5), 700), along(0.5, 80))
+  put('bus', pick(t => t.highway === 'bus_stop', along(0.45), 300), along(0.45, 10))
+  put('station', pick(t => t.amenity === 'bus_station' || t.railway === 'station' || t.railway === 'subway_entrance' || t.railway === 'tram_stop', along(0.6), 900) ?? pick(t => t.highway === 'bus_stop', along(0.7), 400), along(0.7, 20))
+  put('workshop', pick(t => /car_repair|tyres|motorcycle|bicycle|hardware|doityourself/.test(t.shop ?? ''), along(0.4), 700), along(0.4, 40))
+  put('business', pick(t => /supermarket|bakery|butcher|greengrocer|convenience/.test(t.shop ?? ''), along(0.55), 500), along(0.55, -30))
+  put('corner', null, along(0.3))
+  put('ticket', null, {x: gAt.x + 14, z: gAt.z + 40}, st => st.cls !== 'residential')
+  put('club-store', pick(t => /clothes|sports|gift/.test(t.shop ?? ''), {x: gAt.x, z: gAt.z + 120}, 300), {x: gAt.x + 30, z: gAt.z + 110}, st => st.cls !== 'residential')
+  put('fanlife-store', pick(t => /clothes|sports|gift|books|music|variety_store/.test(t.shop ?? ''), {x: gAt.x, z: gAt.z + 160}, 320), {x: gAt.x - 30, z: gAt.z + 150}, st => st.cls !== 'residential')
+  const groundPoly = green.find(g => g.kind === 'pitch' && inPoly(g.p, gAt))?.p
+  const pickOff = (test: (t: OsmTags) => boolean, near: V, max: number) => { const q = pick(t => test(t), near, max); if (q && groundPoly && inPoly(groundPoly, q.at)) { return pick(test, near, max) } return q }
+  put('training', pickOff(t => t.leisure === 'pitch' && !isGround(t), {x: gAt.x, z: gAt.z - 60}, 450), {x: gAt.x + 80, z: gAt.z - 60})
+  put('office', pick(t => t.amenity === 'ticket' || /office/.test(t.building ?? ''), gAt, 300), {x: gAt.x - 50, z: gAt.z + 60})
+  put('media', null, {x: gAt.x + 50, z: gAt.z + 70})
+  // the corner where the mate waits: the real crossing nearest a third of the way (a traffic light if there is one)
+  const corner = rooms.find(r => r.id === 'corner')!
+  const sig = signals.reduce<V | null>((b, q) => !b || dist(q, along(0.3)) < dist(b, along(0.3)) ? q : b, null)
+  if (sig && dist(sig, along(0.3)) < 220) Object.assign(corner, {at: sig, ...doorOf(sig), basis: 'osm' as const, dist: Math.round(dist(sig, H))})
+
+  return {club: osm.club, name: osm.name, licence: osm.licence, fetched: osm.fetched, turn: Math.round(ang * 180 / Math.PI * 10) / 10, origin: {x: home.x, z: home.z}, bounds, streets, buildings, green, signals, rooms}
+}
