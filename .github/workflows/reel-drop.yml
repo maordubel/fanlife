@@ -7,5 +7,7 @@ jobs:
     env: {GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}"}
     steps:
       - run: |
-          for n in 1 2 3 4 5 6; do curl -sfL -o aekcar-$n.png https://raw.githubusercontent.com/maordubel/fanlife/yt-up/ultras-ep1/aekcar-$n.png; done
-          gh release upload social-pictures aekcar-*.png --clobber -R maordubel/fanlife
+          for f in e3a_kickoff e3b_stone e3c_arkan_el e3d_sentra_el e4a_18days e4b_coup e4c_united_el e4d_18_el; do
+            curl -sfL -o reel-ultras-$f.mp4 https://raw.githubusercontent.com/maordubel/fanlife/yt-up/ultras-ep1/$f.mp4
+          done
+          gh release upload social-reels reel-ultras-e*.mp4 --clobber -R maordubel/fanlife
