@@ -1,0 +1,19 @@
+/* The install button, its iOS sheet and the second-visit banner. Colours come from the surface they sit on. */
+.mag { --pwa-ink: var(--mag-ink); --pwa-paper: var(--mag-paper); --pwa-accent: var(--mag-vermilion); --pwa-font: var(--mag-condensed); }
+.life { --pwa-ink: var(--lg-ink); --pwa-paper: var(--lg-cream); --pwa-accent: var(--lg-accent); --pwa-font: var(--lg-head); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-block-size: 44px; padding-inline: 18px; border: 2px solid var(--pwa-ink, currentColor); background: var(--pwa-ink, transparent); color: var(--pwa-paper, inherit); font: 700 15px/1 var(--pwa-font, inherit); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
+.quiet { min-block-size: 44px; padding-inline: 12px; border: 0; background: none; color: inherit; font: 600 13px/1 var(--pwa-font, inherit); text-transform: uppercase; letter-spacing: .06em; opacity: .7; cursor: pointer; }
+.banner { position: fixed; inset-inline: 10px; inset-block-end: calc(66px + env(safe-area-inset-bottom)); z-index: 55; display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: var(--pwa-paper); color: var(--pwa-ink); border: 2px solid var(--pwa-ink); box-shadow: 4px 4px 0 var(--pwa-ink); animation: pwaUp .4s cubic-bezier(.2,.8,.2,1) both; }
+.banner img { flex: none; }
+.banner p { flex: 1; min-inline-size: 0; margin: 0; display: grid; gap: 2px; font: 13px/1.25 var(--pwa-font, inherit); }
+.banner b { font-size: 15px; text-transform: uppercase; letter-spacing: .04em; }
+@media (min-width: 900px) { .banner { inset-inline: auto 24px; inset-block-end: 24px; max-inline-size: 460px; } }
+.scrim { position: fixed; inset: 0; z-index: 70; display: flex; align-items: flex-end; justify-content: center; background: color-mix(in srgb, var(--pwa-ink) 55%, transparent); }
+.sheet { inline-size: min(100%, 440px); padding: 22px 20px calc(20px + env(safe-area-inset-bottom)); background: var(--pwa-paper); color: var(--pwa-ink); border-block-start: 4px solid var(--pwa-accent); display: grid; gap: 16px; animation: pwaUp .35s cubic-bezier(.2,.8,.2,1) both; }
+@media (min-width: 900px) { .scrim { align-items: center; } .sheet { border: 2px solid var(--pwa-ink); } }
+.title { margin: 0; font: 700 20px/1.1 var(--pwa-font, inherit); text-transform: uppercase; letter-spacing: .03em; }
+.steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; counter-reset: s; }
+.steps li { display: flex; align-items: center; gap: 12px; font: 16px/1.3 var(--pwa-font, inherit); }
+.steps svg { flex: none; inline-size: 34px; block-size: 34px; padding: 6px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; border: 2px solid currentColor; border-radius: 8px; }
+@keyframes pwaUp { from { transform: translateY(24px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .banner, .sheet { animation: none; } }

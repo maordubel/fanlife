@@ -24,10 +24,19 @@ export default function manifest(): MetadataRoute.Manifest {
   if (clubFromHost(headers().get('host')) !== DEFAULT_CLUB) {
     return {
       name: 'FAN LIFE', short_name: 'FAN LIFE', description: 'Football. Forever. Every club, a world.', lang: 'en', dir: 'ltr',
-      start_url: '/', display: 'standalone', background_color: BRAND.sheet, theme_color: BRAND.ink,
+      id: '/', start_url: '/', scope: '/', display: 'standalone', background_color: BRAND.sheet, theme_color: BRAND.ink,
+      categories: ['sports', 'games', 'entertainment'],
       icons: [
-        { src: '/brand/fanlife/logo-192.png', sizes: '192x192', type: 'image/png' },
-        { src: '/brand/fanlife/logo-512.png', sizes: '512x512', type: 'image/png' },
+        { src: '/brand/fanlife/logo-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+        { src: '/brand/fanlife/logo-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+        // the roundel inside the 80% safe circle on the sheet (scripts/brand/pwa-icons.py), so a launcher may crop it
+        { src: '/brand/fanlife/app-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+      ],
+      // long-press on the icon: straight to the three doors supporters use most (17.12.2026)
+      shortcuts: [
+        { name: 'Clubs', url: '/clubs', icons: [{ src: '/brand/fanlife/logo-96.png', sizes: '96x96', type: 'image/png' }] },
+        { name: 'Our games', url: '/our-games', icons: [{ src: '/brand/fanlife/logo-96.png', sizes: '96x96', type: 'image/png' }] },
+        { name: 'Market', url: '/market', icons: [{ src: '/brand/fanlife/logo-96.png', sizes: '96x96', type: 'image/png' }] },
       ],
     }
   }

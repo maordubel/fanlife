@@ -785,5 +785,13 @@
   "kitMakerEras": "מי ייצר את החולצות",
   "kitSponsorEras": "על החזה",
   "kitNoMatch": "אין חולצה שמתאימה לסינון.",
-  "kitClearFilters": "הצגת כל החולצות"
+  "kitClearFilters": "הצגת כל החולצות",
+  "installApp": "התקנת האפליקציה",
+  "installIosTitle": "הוספה למסך הבית",
+  "installIosShare": "לוחצים על שיתוף בסרגל הדפדפן",
+  "installIosAdd": "בוחרים ״הוספה למסך הבית״",
+  "installClose": "הבנתי",
+  "installBannerTitle": "FAN LIFE בטלפון שלך",
+  "installBannerBody": "לחיצה אחת ממסך הבית, מסך מלא, בלי חנות אפליקציות.",
+  "installLater": "לא עכשיו"
 }

@@ -27,7 +27,7 @@ export function Brand({w, mark}: {w: W; mark?: string | null}) {
   return <span className={css.lgBrandMark} data-mark={!!mark}>{mark && <img src={mark} alt="" width={26} height={26} decoding="async" />}{w(mark ? 'hood.brand.game' : 'hood.brand')}</span>
 }
 
-export function Title({w, mark, crest, club, clubHref, hasSave, saveName, onContinue, onNew, onSettings, cloud, onCloud}: {w: W; mark?: string | null; crest?: string | null; club: string; clubHref: string; hasSave: boolean; saveName: string; onContinue: () => void; onNew: () => void; onSettings: () => void; /** the account (cloud.ts): off in a build without one, out = offer sign-in, in = saved to it */ cloud?: 'off' | 'out' | 'in'; onCloud?: () => void}) {
+export function Title({w, mark, crest, club, clubHref, hasSave, saveName, onContinue, onNew, onSettings, cloud, onCloud, install}: {w: W; mark?: string | null; crest?: string | null; club: string; clubHref: string; hasSave: boolean; saveName: string; onContinue: () => void; onNew: () => void; onSettings: () => void; /** the account (cloud.ts): off in a build without one, out = offer sign-in, in = saved to it */ cloud?: 'off' | 'out' | 'in'; onCloud?: () => void; /** install LIFE as its own app (components/pwa), shown only where the browser can */ install?: React.ReactNode}) {
   const first = useRef<HTMLButtonElement | null>(null)
   useEffect(() => { first.current?.focus({preventScroll: true }) }, [])
   let i = 0
@@ -43,6 +43,7 @@ export function Title({w, mark, crest, club, clubHref, hasSave, saveName, onCont
         {hasSave && <button ref={first} type="button" className={css.lgBtn + ' ' + css.lgIn} data-primary="true" style={{'--i': 4 + i++} as React.CSSProperties} onClick={onContinue}>{w('hood.title.continue')}<Icon n="chevron" /></button>}
         <button ref={hasSave ? undefined : first} type="button" className={css.lgBtn + ' ' + css.lgIn} data-primary={!hasSave} style={{'--i': 4 + i++} as React.CSSProperties} onClick={onNew}>{w('hood.title.new')}<Icon n="chevron" /></button>
         <button type="button" className={css.lgBtn + ' ' + css.lgIn} style={{'--i': 4 + i++} as React.CSSProperties} onClick={onSettings}>{w('hood.title.settings')}<Icon n="chevron" /></button>
+        {install}
         <Link href={clubHref} className={css.lgBtn + ' ' + css.lgIn} data-quiet="true" style={{'--i': 4 + i++, textDecoration: 'none'} as React.CSSProperties}>{w('hood.title.club')}<Icon n="back" /></Link>
       </div>
       <p className={css.lgFoot} data-life="hood-title-foot">{hasSave ? [saveName ? w('hood.title.saved', {name: saveName}) : '', w('hood.title.continue.sub')].filter(Boolean).join(' · ') : ''}</p>

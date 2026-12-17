@@ -53,6 +53,8 @@ const nextConfig = {
       { source: '/kit-archive', destination: '/kit-archive/index.html' },
       { source: '/kit-archive/:club', destination: '/kit-archive/:club/index.html' },
       { source: '/aek-kit-archive', destination: '/aek-kit-archive/index.html' },
+      // LIFE as its own installed app (17.12.2026): /life/<club> is the game inside the app's scope (/life). Files under /life/ match first.
+      { source: '/life/:club([a-z0-9-]+)', destination: '/clubs/:club/life' },
     ]
   },
   poweredByHeader: false,
