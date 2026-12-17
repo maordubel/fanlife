@@ -71,6 +71,8 @@ export function inPoly(p: V[], q: V): boolean {
   return o
 }
 const areaOf = (p: V[]) => { let a = 0; for (let i = 0, j = p.length - 1; i < p.length; j = i++) a += (p[j]!.x + p[i]!.x) * (p[j]!.z - p[i]!.z); return a / 2 }
+/** the seafront walk's width beside its road, metres (Tel Aviv's runs about 20, squeezed) */
+const PROMENADE_WIDTH = 14
 const dist = (a: V, b: V) => Math.hypot(a.x - b.x, a.z - b.z)
 const centroid = (p: V[]): V => { let x = 0, z = 0; for (const q of p) { x += q.x; z += q.z } return {x: x / p.length, z: z / p.length} }
 
@@ -272,6 +274,29 @@ export function buildDistrict({osm, home, ground, route: way, marks: marksIn, sq
   const lenOf = (p: V[]) => p.reduce((a, q, i) => i ? a + dist(q, p[i - 1]!) : 0, 0)
   const shore = chains.sort((a, b) => lenOf(b) - lenOf(a))[0]
   const coast: V[][] = shore && lenOf(shore) > 300 && shore.some(q => inB(q, 400)) ? [simplify(shore, 1)] : []
+
+  // Tel Aviv's promenade is the wide stone walk on the sea side of Herbert Samuel; where the map gives only the road, the
+  // walk is laid beside it, seaward, and nothing stands on it (THE WORKER's promenade plates: palms, globes, the sea wall)
+  if (coast.length) {
+    const shoreP = coast[0]!, toShore = (q: V) => { let m = Infinity; for (const c of shoreP) { const d = dist(c, q); if (d < m) m = d } return m }
+    const feet = streets.filter(st => st.kind === 'promenade' && st.road === 0)
+    const bands: V[][] = []
+    for (const st of streets.filter(st => st.kind === 'promenade' && st.road > 0)) {
+      let band: V[] = []
+      const flush = () => { if (band.length > 1 && !feet.some(f => f.p.some(q => dist(q, band[Math.floor(band.length / 2)]!) < PROMENADE_WIDTH))) bands.push(band); band = [] }
+      for (let i = 0; i < st.p.length; i++) {
+        const a = st.p[Math.max(0, i - 1)]!, b = st.p[Math.min(st.p.length - 1, i + 1)]!, L = dist(a, b) || 1, nx = -(b.z - a.z) / L, nz = (b.x - a.x) / L, q = st.p[i]!
+        const off = st.road / 2 + st.walk + PROMENADE_WIDTH / 2, l = {x: q.x + nx * off, z: q.z + nz * off}, r = {x: q.x - nx * off, z: q.z - nz * off}
+        const sea = toShore(l) < toShore(r) ? l : r
+        if (toShore(sea) > 180) { flush(); continue }
+        band.push({x: Math.round(sea.x * 10) / 10, z: Math.round(sea.z * 10) / 10})
+      }
+      flush()
+    }
+    bands.forEach((p, i) => streets.push({id: -(i + 1), name: null, cls: 'pedestrian', kind: 'promenade', road: 0, walk: PROMENADE_WIDTH / 2, oneway: false, p}))
+    const onBand = (q: V) => bands.some(p => nearestOn(p, q).d < PROMENADE_WIDTH / 2 + 3)
+    for (let i = buildings.length - 1; i >= 0; i--) if (onBand(centroid(buildings[i]!.p)) || buildings[i]!.p.some(onBand)) buildings.splice(i, 1)
+  }
 
   const signals = osm.nodes.filter(n => n.t.highway === 'traffic_signals').map(n => T(n.p)).filter(q => inB(q))
 
