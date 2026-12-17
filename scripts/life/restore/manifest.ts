@@ -8,14 +8,33 @@ import {writeFileSync} from 'node:fs'
 import {DRAMAS} from '@/lib/life/hood/story/drama'
 import {CHECK_INS} from '@/lib/life/hood/story/drama/checkins'
 import {DATA} from '@/lib/life/hood/story/drama/worker-talks.gen'
-import {CAST_BOOK} from '@/lib/life/hood/castBook'
+import {CAST_BOOK, castEntry} from '@/lib/life/hood/castBook'
+import {hoodWord} from '@/lib/life/hood/words'
+import {stageOf} from '@/lib/life/hood/story/director'
+import {direct} from '@/lib/life/hood/story/direction'
+import {FARES, type Drama} from '@/lib/life/hood/story/drama'
 import {BECAME, COMPANY} from '@/lib/life/hood/story/ending'
 
 const truth = (o: readonly string[], club?: string) => club && o.some(x => x.startsWith('the-worker:')) ? 'documented' : o.some(x => x.startsWith('the-worker:') || /^GX-/.test(x)) ? 'adapted' : 'fictional'
+/** the director's block of a drama (research manual §3), named by roles: the manifest is every club's */
+const STREET_AT: Record<string, string> = {dad: 'home', mate: 'corner', kiosk: 'kiosk', neighbour: 'home', home: 'home'}
+const AT: Record<string, string> = {kitchen: 'home', yard: 'pitch', court: 'pitch', barrier: 'ground'}
+const fares = (t: string) => t.replace(/\{(fare2?)\}/g, (_, k: string) => FARES[k] ?? k)
+function directionOf(d: Drama) {
+  const c = castEntry(d.who), place = d.who.startsWith('at:') ? d.who.slice(3) : c ? AT[c.at] ?? c.at : STREET_AT[d.who] ?? 'home'
+  const role = (w: string) => w === 'n' ? null : w === 'hero' ? 'He' : castEntry(w) ? castEntry(w)!.role : hoodWord(`hood.who.${w}`)
+  const pn = hoodWord(`hood.place.${place}`)
+  return direct({kind: d.id.startsWith('love-') ? 'decision' : 'drama', stage: stageOf(d.from), age: d.from, place, placeName: pn === `hood.place.${place}` ? place : pn, day: d.night ? 'matchday' : 'any',
+    lineMoods: [...d.lines, ...d.choices.flatMap(x => x.lines)].map(l => l.mood ?? 'neutral'), giver: d.who === 'home' ? null : role(d.who), want: c?.want ?? null, hands: c?.hands ?? null,
+    hook: d.lines[0] ? fares(d.lines[0].text) : null, turn: d.lines.length ? fares(d.lines[d.lines.length - 1]!.text) : null, lines: d.lines.length, close: d.lines.some(l => l.close),
+    choices: d.choices.map(x => ({label: fares(x.label), reply: x.lines[0] ? fares(x.lines[0].text) : null, speaker: x.lines[0] ? role(x.lines[0].who) : null})),
+    changes: [...new Set(d.choices.map(x => fares(x.note)).filter(Boolean))], next: [...new Set(d.choices.flatMap(x => [x.act ? `the act ${x.act}` : null, x.bridge ? `the film ${x.bridge}` : null]).filter(Boolean))].join(' or ') || null})
+}
 const beats = DRAMAS.map(d => ({
   id: d.id, sourceRef: d.origin, clubId: d.club ?? 'every-club', age: [d.from, d.to], truthMode: truth(d.origin, d.club), castIds: [d.who, ...new Set(d.lines.map(l => l.who).filter(w => w !== d.who && w !== 'n'))],
   placeId: d.who.startsWith('at:') ? d.who.slice(3) : 'where the person stands', prerequisites: [...(d.needs?.has ?? []), ...(d.needs?.any ? [`any(${d.needs.any.join(',')})`] : [])],
   night: d.night ?? null, choices: d.choices.map(c => ({id: c.id, act: c.act ?? null, bridge: c.bridge ?? null, keeps: (c.fx ?? []).flatMap(e => 'keep' in e ? [e.keep as string] : []), next: c.next ?? null})),
+  direction: directionOf(d),
   fallback: 'walk away: nothing is lost; the person greets with a gesture', callbackIds: CHECK_INS.filter(c => c.after === d.id).map(c => c.id),
   qaCases: ['tests/life-drama.test.ts', ...(d.id.startsWith('w-') ? ['tests/life-drama-worker.test.ts'] : [])],
 }))
