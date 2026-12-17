@@ -32,9 +32,10 @@ describe('the conversations', () => {
       expect(t.from).toBeLessThanOrEqual(t.to)
     }
   })
-  it('play on THE WORKER’s club only', () => {
+  it('another club plays only the portable conversations', () => {
     const s = {...newLife(), age: 8}
-    expect(workerFor({who: 'dad', club: 'olympiacos', state: s})).toBeNull()
+    const o = workerFor({who: 'dad', club: 'olympiacos', state: s})
+    expect(o === null || DATA.talks[o.conv]!.port === true).toBe(true)
     expect(workerFor({who: 'dad', club: 'hapoel-tel-aviv', state: s})).not.toBeNull()
   })
   it('THE WORKER’s condition reads the hood’s life', () => {

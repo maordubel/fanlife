@@ -194,6 +194,9 @@ export type StoryKey = keyof typeof EN
 const DRAMA_KEEP_WORDS: Record<string, string> = Object.fromEntries(Object.entries(DRAMA_KEEPS).map(([k, v]) => [`story.keep.${k}`, v]))
 export const STORY_WORDS: Record<string, string> = {...DRAMA_KEEP_WORDS, ...NARRATOR_WORDS, ...ENTRY_WORDS, ...ARC_WORDS, ...FEEL_WORDS, ...HEIST_WORDS, ...STREET_STORY_WORDS, ...TRACK_WORDS, ...SCRIPT_WORDS, ...LATE_WORDS, ...MODULE_WORDS, ...FOUND_WORDS, ...PATH_WORDS, ...GROWN_WORDS, ...EN}
 
+/** words that arrive while playing (a player's signed things: story/drama/players.ts) */
+export const addStoryWords = (w: Record<string, string>): void => { Object.assign(STORY_WORDS, w) }
+
 export function storyWord(key: StoryKey | string, vars: Record<string, string> = {}): string {
   const s = STORY_WORDS[key] ?? key
   return s.replace(/\{(\w+)\}/g, (_, k: string) => vars[k] ?? `{${k}}`)

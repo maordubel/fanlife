@@ -18,15 +18,22 @@ type WEffect = Effect | {rel: string; axis: 'aff' | 'trust' | 'cool'; n: number}
 type WCond = Record<string, unknown>
 export type WChoice = {id: string; key: string; when?: WCond; note?: string; fx?: WEffect[]; toasts?: string[]; next?: string; act?: ActId; pres?: Presence}
 export type WBranch = {when?: WCond; lines?: [string, string][]; fx?: WEffect[]; toasts?: string[]; next?: string; act?: ActId; pres?: Presence; choices?: WChoice[]}
-export type WTalk = {giver: string; from: number; to: number; src: string; b: WBranch[]}
-export type WorkerData = {talks: Record<string, WTalk>; words: Record<string, string>}
+export type WTalk = {giver: string; from: number; to: number; src: string; b: WBranch[]; /** nothing in it is THE WORKER's club's alone: every club plays it, with its own people and colours */ port?: true}
+export type WorkerData = {talks: Record<string, WTalk>; words: Record<string, string>; /** the every-club version of a line, where it names somebody: `{hero}`, `{dad}`, `{colour}` … */ ported?: Record<string, string>}
+/** the colour a club's people say when THE WORKER's people say “red” */
+export const CLUB_COLOUR: Readonly<Record<string, string>> = {'hapoel-tel-aviv': 'red', 'hapoel-petah-tikva': 'blue', 'aek-athens': 'yellow', panathinaikos: 'green', olympiacos: 'red', celtic: 'green', 'st-pauli': 'brown',
+  'partizan-belgrade': 'black-and-white', fenerbahce: 'yellow-and-navy', 'raja-casablanca': 'green', 'zrinjski-mostar': 'red', atalanta: 'black-and-blue'}
+/** a ported line with the club's own names in it; an unknown name stays the role's own word */
+export function fillPorted(t: string, nameOf: (who: string) => string, club: string): string {
+  const col = CLUB_COLOUR[club] ?? 'club'
+  return t.replace(/\{(\w+)\}/g, (m, k: string) => k === 'colour' ? col : k === 'Colour' ? col.charAt(0).toUpperCase() + col.slice(1) : nameOf(k) || m)
+}
 
 let DATA: WorkerData | null = null
 /** THE WORKER's conversations, once (its club only); the words join the hood's table */
-export async function loadWorker(addWords: (w: Record<string, string>) => void): Promise<WorkerData> {
-  if (DATA) return DATA
-  const m = await import('./worker-talks.gen')
-  DATA = m.DATA; addWords(DATA.words)
+export async function loadWorker(addWords: (w: Record<string, string>) => void, club: string = WORKER_CLUB, nameOf: (who: string) => string = () => ''): Promise<WorkerData> {
+  if (!DATA) DATA = (await import('./worker-talks.gen')).DATA
+  addWords(club === WORKER_CLUB ? DATA.words : Object.fromEntries(Object.entries(DATA.words).map(([k, v]) => [k, DATA!.ported?.[k] ? fillPorted(DATA!.ported[k]!, nameOf, club) : v])))
   return DATA
 }
 /** (tests and the QA stand set the data directly) */
@@ -75,10 +82,10 @@ export function branchNow(t: WTalk, conv: string, s: S): number | null {
 const today = (s: S) => `${s.week ?? 0}:${s.day ?? ''}`
 /** THE WORKER's conversation this person (or this place: `at:<place>`) has for him now; one a day each */
 export function workerFor(o: {who: string; club: string; state: S; any?: boolean}): {conv: string; branch: number} | null {
-  if (!DATA || o.club !== WORKER_CLUB) return null
+  if (!DATA) return null
   if (!o.any && o.state.flags[workerDayFlag(o.who)] === today(o.state)) return null
   for (const [conv, t] of Object.entries(DATA.talks)) {
-    if (t.giver !== o.who || o.state.age < t.from || o.state.age > t.to) continue
+    if (t.giver !== o.who || o.state.age < t.from || o.state.age > t.to || (o.club !== WORKER_CLUB && !t.port)) continue
     const b = branchNow(t, conv, o.state)
     if (b !== null) return {conv, branch: b}
   }
@@ -119,13 +126,13 @@ export function workerDrama(conv: string, branch: number, s: S): (Drama & {openF
   const mark = [...played(s, conv), branch].join(',')
   const openFx: Effect[] = [...own(b.fx, s), {flag: playedFlag(conv), v: mark}, ...(s.week !== undefined ? [{flag: workerDayFlag(t.giver), v: today(s)}] : [])]
   if (b.pres) openFx.push({flag: `pres:${id}`, v: b.pres})
-  return {id, origin: [`the-worker:lib/life/content/${t.src}.ts#${conv}`], who: t.giver, from: t.from, to: t.to, club: WORKER_CLUB, title: '', titleKey: `wk.${conv}|name`, lines, choices,
+  return {id, origin: [`the-worker:lib/life/content/${t.src}.ts#${conv}`], who: t.giver, from: t.from, to: t.to, title: '', titleKey: `wk.${conv}|name`, lines, choices,
     openFx, ...(b.next && DATA!.talks[b.next] ? {openNext: b.next} : {}), ...(b.act ? {openAct: b.act} : {})}
 }
 /** the conversation a `goto` leads to, as it stands now (its first branch that holds and is not lived) */
-export function workerNext(conv: string, s: S): {conv: string; branch: number} | null {
+export function workerNext(conv: string, s: S, club: string = WORKER_CLUB): {conv: string; branch: number} | null {
   const t = DATA?.talks[conv]
-  if (!t) return null
+  if (!t || (club !== WORKER_CLUB && !t.port)) return null
   const b = branchNow(t, conv, s)
   return b === null ? null : {conv, branch: b}
 }
