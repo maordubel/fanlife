@@ -183,10 +183,11 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
   for(const s of [-1,1])box(-1+s*1.65,1.74,13.7,.12,3.48,.29,steel)
   // Low white corrugated underside and dark lateral I-beams. The roof pitches away from the crown.
   const roofY=(z:number)=>10.9-Math.abs(z)*.123
-  for(const s of [-1,1]) box(-1,roofY(7),s*7,35.68,.125,14.25,dim?'#515257':'#b2a69b',s*.122)
+  // the roof's underside reads pale in every interior shot (A 00:45, 03:27-03:57): light panels, darker purlins
+  for(const s of [-1,1]) box(-1,roofY(7),s*7,35.68,.125,14.25,dim?'#55565b':historic?'#d8d3ca':'#b2a69b',s*.122)
   for(let i=-54;i<=54;i++) {
     const z=i*.256
-    box(-1,roofY(z)-.083,z,35.45,.052,.044,'#8b8580')
+    box(-1,roofY(z)-.083,z,35.45,.052,.044,historic?'#a29c94':'#8b8580')
     if(i%5===0) box(-1,roofY(z)-.16,z,35.5,.16,.098,steel)
   }
   const halo=texture(cloth(128,128,c=>{
@@ -273,6 +274,18 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
     }
     if(packed && !historic)panel(name,[s*5.82,5.91,-13.43],5.05,.93)
   }
+  // E1 (A 03:37-03:41): the big red panel beside the basket and the blue panels beyond it, the white lower wall's
+  // joints, and the two national flags hung high on the green wall; E2 (A 03:55): blue boards along the shallow rows'
+  // front. Panels in the footage carried sponsors; here they are the same planes and colours with no brand on them.
+  if(historic){
+    box(16.19,1.42,3.75,.04,1.86,3.5,'#c0222c'); box(16.17,1.42,3.75,.03,.86,2.3,'#f3efe6')
+    box(16.16,1.42,3.75,.03,.6,1.9,'#c0222c')
+    for(const z of [6.1,7.35]) box(16.19,1.42,z,.04,1.86,1.15,'#2f6db0')
+    for(let y=.6;y<2.7;y+=.6) box(16.205,y,-2,.02,.025,9,'#cfc8bc')
+    for(const z of [-9.5,10.5]){ rod([16.1,7.9,z-.7],[16.1,7.9,z+.7],.03,metal)
+      box(16.12,7.25,z,.02,1.25,1.3,'#f6f6f4'); for(const dy of [-.45,.45]) box(16.11,7.25+dy,z,.02,.13,1.3,'#1d4fa0') }
+    for(let k=-5;k<=5;k++){ const z=k*2.3; box(-15.3,.55,z,.05,.62,2.18,k%2?'#2f6db0':'#f3efe6'); box(-15.29,.55,z,.04,.16,2.18,k%2?'#f3efe6':'#2f6db0') }
+  }
   const shade=['#201b1a','#57382e','#341d18','#171719']
   const skin=['#db936b','#ac6747','#f2b88e','#8f5942','#683f34']
   for (const bank of plan.stands) {
@@ -306,8 +319,9 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
           const u=side*slot
           if (era>=1998) {
             // Pale reverse bank with dark rectangular blocks. The opposite baseline has low, mostly solid rows.
+            // S1 (A 03:45-03:51): a red field with the blue running through it in diagonals, about one seat in three
             const colour=historic && !end && dir>0
-              ? (Math.floor((slot-.95)/1.53)+Math.floor(r/2))%2===0 ? '#b92532' : '#244d91'
+              ? ((Math.round(slot/.51)*(side>0?1:-1)+r)%6+6)%6<2 ? '#244d91' : '#b92532'
               : end ? ink : dir<0 ? (r>=1 && r<=4 && slot>1.45 && slot<5.7 && (side<0 || r===1 || r===4)?'#2b2c31':'#e2dac7')
               : (Math.floor(slot/.51)+r*2)%5<2 ? '#242e3b' : ink
             const seat=mix(colour,.49+rnd()*.44)
