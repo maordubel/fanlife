@@ -61,7 +61,7 @@ export function MapScreen({w, run, waypoint, wayLabel, onWaypoint, onClose, onTa
   const district = level.hood?.city?.district
   const A = useMemo(() => {
     const a = atlas(level, year, club)
-    return district ? {...a, city: null, landmarks: [], bounds: level.bounds, page: level.bounds} : a
+    return district ? {...a, districtTown: a.city?.city, city: null, landmarks: [], bounds: level.bounds, page: level.bounds} : {...a, districtTown: undefined}
   }, [level, year, club, district])
   const streets = useMemo(() => {
     if (!district) return null
@@ -288,7 +288,7 @@ export function MapScreen({w, run, waypoint, wayLabel, onWaypoint, onClose, onTa
       {/* the masthead: back, the title in its cartouche with the decade under it, the tabs */}
       <header className={css.top}>
         <button type="button" className={'min-h-tap ' + css.iconBtn} aria-label={w('hood.back')} onClick={onClose}><Icon n="back" /></button>
-        <div className={css.cartouche}><h1>{district ? (club === 'hapoel-tel-aviv' ? 'Tel Aviv–Yafo' : club === 'panathinaikos' ? 'Athens' : district.name) : w('hood.map.title')}</h1><small>{C ? `${w(`city.town.${C.city}`)} · ${w(eraKey(A.year))}` : w(eraKey(A.year))}</small></div>
+        <div className={css.cartouche}><h1>{A.districtTown ? w(`city.town.${A.districtTown}`) : w('hood.map.title')}</h1><small>{C ? `${w(`city.town.${C.city}`)} · ${w(eraKey(A.year))}` : w(eraKey(A.year))}</small></div>
         <div className={css.tabs}><button type="button" className={css.tab} aria-current="true">{w('hood.pause.map')}</button><button type="button" className={css.tab} onClick={onTab}>{w('hood.pause.bag')}</button>{onCity && <button type="button" className={css.tab} data-life="hood-map-city" onClick={onCity}>{w('hood.map.city')}</button>}</div>
       </header>
 
