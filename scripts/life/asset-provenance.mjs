@@ -95,6 +95,8 @@ const SHIPPED = [
   // 25.9.2026 — AWAY DAYS stadium photographs (§29). Every file also has a row in
   // content/manual/away-media.json with its licence, credit, capture year and yellow count.
   'public/away',
+  // 17.12.2026 — LIFE's real districts: the OpenStreetMap/Overture district data and its CC0 surfaces (Poly Haven)
+  'public/life/city',
 ]
 
 const KIND = new Set([

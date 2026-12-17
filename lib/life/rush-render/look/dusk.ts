@@ -67,6 +67,21 @@ function canvasTex(w: number, h: number, draw: (g: CanvasRenderingContext2D) => 
   return t
 }
 
+/** The real district's sky (lib/life/hood/district): the dome and the light it gives, the day's clock turning it
+ *  (look/daylight.ts), with none of the made-up street's own furniture: the district draws its own (look/district.ts). */
+export function dressSky(x: {scene: THREE.Scene; renderer: THREE.WebGLRenderer; lite: boolean; keep: <T extends {dispose(): void}>(t: T) => T}): Dusk {
+  const {scene, renderer, lite, keep} = x
+  const skyM = keep(skyMaterial()), skyG = keep(new THREE.SphereGeometry(1400, lite ? 24 : 40, lite ? 12 : 20))
+  const dome = new THREE.Mesh(skyG, skyM); dome.frustumCulled = false; dome.renderOrder = -100; scene.add(dome)
+  const envScene = new THREE.Scene(); envScene.add(new THREE.Mesh(skyG, skyM))
+  let envRt: THREE.WebGLRenderTarget | null = null
+  keep({dispose: () => { envRt?.dispose(); envRt = null }})
+  const bakeEnv = () => { try { const pm = new THREE.PMREMGenerator(renderer), rt = pm.fromScene(envScene, 0.03), old = envRt; scene.environment = rt.texture; envRt = rt; pm.dispose(); old?.dispose() } catch { /* the lamps still light it */ } }
+  bakeEnv(); scene.environmentIntensity = 0.7
+  return {sky: skyM, wet: [], bakeEnv, front: [], ground: new THREE.Group(), resize() {}, mirrorEvery() {}, mirrorHold() {}, onFronts() {}, blockers: () => [],
+    update(_sim, _t, _dt, cam) { dome.position.copy(cam) }}
+}
+
 const SKY_STOPS: [number, string][] = [[0, '#f0a878'], [0.045, '#d9929a'], [0.15, '#8d86ad'], [0.34, '#456aa6'], [0.62, '#1f3a7c'], [1, '#0c1a4c']]
 export function skyMaterial() {
   return new THREE.ShaderMaterial({side: THREE.BackSide, depthWrite: false, fog: false,
