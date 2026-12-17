@@ -25,7 +25,7 @@ export function shifted<T>(o: T, dx: number, dz: number): T {
 /** the district moved so that the ground's door stands on x = 0 (the bowl, the terrace and the camera's ground stand there) */
 export function centred(d: District): District {
   const g = d.rooms.find(r => r.id === 'ground')!, dx = -g.door.x
-  return {...shifted({streets: d.streets, buildings: d.buildings, green: d.green, signals: d.signals, rooms: d.rooms, bounds: d.bounds, route: d.route ?? [], coast: d.coast ?? [], marks: d.marks ?? [], groundShape: d.groundShape ?? null} as Pick<District, 'streets' | 'buildings' | 'green' | 'signals' | 'rooms' | 'bounds' | 'route' | 'coast' | 'marks' | 'groundShape'>, dx, 0), club: d.club, name: d.name, licence: d.licence, fetched: d.fetched, turn: d.turn, origin: d.origin}
+  return {...shifted({streets: d.streets, buildings: d.buildings, green: d.green, signals: d.signals, rooms: d.rooms, bounds: d.bounds, route: d.route ?? [], coast: d.coast ?? [], marks: d.marks ?? [], groundShape: d.groundShape ?? null, bus: d.bus ?? null} as Pick<District, 'streets' | 'buildings' | 'green' | 'signals' | 'rooms' | 'bounds' | 'route' | 'coast' | 'marks' | 'groundShape' | 'bus'>, dx, 0), club: d.club, name: d.name, licence: d.licence, fetched: d.fetched, turn: d.turn, origin: d.origin}
 }
 
 const isRect = (a: unknown): a is Rect => !!a && typeof a === 'object' && 'x0' in a && 'x1' in a && 'z0' in a && 'z1' in a

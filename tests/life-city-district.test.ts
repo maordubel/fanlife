@@ -13,6 +13,10 @@ describe('LIFE city district (real map, 17.12.2026)', () => {
     expect(existsSync(`public/life/city/${club}.json`)).toBe(true)
     const d = JSON.parse(readFileSync(`public/life/city/${club}.json`, 'utf8')) as District
     expect(d.licence).toMatch(/OpenStreetMap/)
+    // the bus runs real roads between real stops
+    expect(d.bus?.line.length ?? 0).toBeGreaterThan(5)
+    expect(d.bus!.stops.length).toBeGreaterThanOrEqual(2)
+    if (club === 'hapoel-tel-aviv') expect(d.bus!.stops.filter(s => s.name).length).toBeGreaterThanOrEqual(3)
     const ids = new Set(d.rooms.map(r => r.id))
     for (const id of ['home', 'ground', 'kiosk', 'school', 'pitch', 'cafe', 'club-store', 'fanlife-store']) expect(ids.has(id as never)).toBe(true)
     const ground = d.rooms.find(r => r.id === 'ground')!

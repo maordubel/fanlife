@@ -50,6 +50,8 @@ export type District = {
   marks?: {id: string; glyph: string; height: number; at: V}[]
   /** the ground's real outline (its stadium), for its outside walls */
   groundShape?: V[] | null
+  /** the bus: its way along real roads from home's quarter to the ground, and its real stops on it (owner, 17.12.2026: public transport, a short ride in the game) */
+  bus?: {line: V[]; stops: {name: string | null; osm: number | null; at: V; d: number}[]} | null
 }
 
 const CLASS: Record<string, StreetClass> = {primary: 'primary', primary_link: 'primary', trunk: 'primary', secondary: 'secondary', secondary_link: 'secondary', tertiary: 'tertiary', tertiary_link: 'tertiary', residential: 'residential', unclassified: 'residential', living_street: 'living', pedestrian: 'pedestrian'}
@@ -371,5 +373,41 @@ export function buildDistrict({osm, home, ground, route: way, marks: marksIn, sq
 
   // the landmarks that stand in the walk itself (Jaffa's clock tower on the way to the ground): built where they stand
   const marks = (marksIn ?? []).map(m => ({id: m.id, glyph: m.glyph, height: m.height, at: T([m.at.x, m.at.z])})).filter(m => inB(m.at, 60))
-  return {groundShape: gPoly ? simplify(gPoly, 0.8) : null, marks, coast, route: routeT, club: osm.club, name: osm.name, licence: osm.licence, fetched: osm.fetched, turn: Math.round(ang * 180 / Math.PI * 10) / 10, origin: {x: home.x, z: home.z}, bounds, streets, buildings, green, signals, rooms}
+  /* the bus line: the shortest way by road from the stop nearest home to the stop nearest the ground (Dijkstra over the
+     real streets, junctions where two streets meet), and the real stops along it */
+  const bus = (() => {
+    const key = (q: V) => `${Math.round(q.x * 2)},${Math.round(q.z * 2)}`
+    const pts = new Map<string, V>(), adj = new Map<string, {to: string; w: number}[]>()
+    const link = (a: V, b: V) => { const ka = key(a), kb = key(b); if (ka === kb) return; pts.set(ka, a); pts.set(kb, b); const w = dist(a, b); (adj.get(ka) ?? adj.set(ka, []).get(ka)!).push({to: kb, w}); (adj.get(kb) ?? adj.set(kb, []).get(kb)!).push({to: ka, w}) }
+    const roads = streets.filter(st => st.road >= 7)
+    for (const st of roads) for (let i = 0; i + 1 < st.p.length; i++) link(st.p[i]!, st.p[i + 1]!)
+    // junctions: an end or a bend of one street lying on another street joins the two there
+    const all = [...pts.values()]
+    for (const st of roads) for (let i = 0; i + 1 < st.p.length; i++) { const a = st.p[i]!, b = st.p[i + 1]!; for (const q of all) { if (Math.abs(q.x - a.x) > dist(a, b) + 3 && Math.abs(q.x - b.x) > dist(a, b) + 3) continue; const n = nearestOn([a, b], q); if (n.d < 2.5 && dist(n.at, a) > 1 && dist(n.at, b) > 1) { link(a, q); link(q, b) } } }
+    const nearestNode = (q: V) => { let best: string | null = null, bd = Infinity; for (const [k, v] of pts) { const dd = dist(v, q); if (dd < bd) { bd = dd; best = k } } return best }
+    const from = nearestNode(along(0.02)), to = nearestNode({x: G.x, z: G.z + 60}); if (!from || !to) return null
+    const D = new Map<string, number>([[from, 0]]), prev = new Map<string, string>(), done = new Set<string>()
+    while (true) {
+      let u: string | null = null, ud = Infinity
+      for (const [k, v] of D) if (!done.has(k) && v < ud) { ud = v; u = k }
+      if (!u || u === to) break
+      done.add(u)
+      for (const e of adj.get(u) ?? []) { const nd = ud + e.w; if (nd < (D.get(e.to) ?? Infinity)) { D.set(e.to, nd); prev.set(e.to, u) } }
+    }
+    if (!D.has(to)) return null
+    const line: V[] = []; for (let k: string | undefined = to; k; k = prev.get(k)) line.unshift(pts.get(k)!)
+    const cum = line.map((_, i) => i ? 0 : 0); for (let i = 1; i < line.length; i++) cum[i] = cum[i - 1]! + dist(line[i - 1]!, line[i]!)
+    const total = cum[cum.length - 1] ?? 0; if (total < 150) return null
+    // the real stops on the way: named bus stops within 25 m of the line, at least 180 m apart, the first and last kept
+    const onLine = (q: V) => { let bd = Infinity, bu = 0; for (let i = 0; i + 1 < line.length; i++) { const n = nearestOn([line[i]!, line[i + 1]!], q); if (n.d < bd) { bd = n.d; bu = cum[i]! + dist(line[i]!, n.at) } } return {d: bd, u: bu} }
+    const cands = osm.nodes.filter(n => n.t.highway === 'bus_stop').map(n => ({n, at: T(n.p)})).map(c => ({...c, ...onLine(c.at)})).filter(c => c.d < 25).sort((a, b) => a.u - b.u)
+    const stops: {name: string | null; osm: number | null; at: V; d: number}[] = []
+    for (const c of cands) if (!stops.length || c.u - stops[stops.length - 1]!.d > 180) stops.push({name: c.n.t['name:en'] ?? c.n.t.name ?? null, osm: c.n.id, at: c.at, d: Math.round(c.u)})
+    const at = (u: number): V => { let i = 1; while (i < line.length - 1 && cum[i]! < u) i++; const a = line[i - 1]!, b = line[i]!, k = (u - cum[i - 1]!) / ((cum[i]! - cum[i - 1]!) || 1); return {x: a.x + (b.x - a.x) * k, z: a.z + (b.z - a.z) * k} }
+    if (!stops.length || stops[0]!.d > 120) stops.unshift({name: null, osm: null, at: at(15), d: 15})
+    if (total - stops[stops.length - 1]!.d > 120) stops.push({name: null, osm: null, at: at(total - 15), d: Math.round(total - 15)})
+    return {line: simplify(line, 0.8), stops}
+  })()
+
+  return {bus, groundShape: gPoly ? simplify(gPoly, 0.8) : null, marks, coast, route: routeT, club: osm.club, name: osm.name, licence: osm.licence, fetched: osm.fetched, turn: Math.round(ang * 180 / Math.PI * 10) / 10, origin: {x: home.x, z: home.z}, bounds, streets, buildings, green, signals, rooms}
 }

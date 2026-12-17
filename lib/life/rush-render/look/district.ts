@@ -52,7 +52,7 @@ const inside = (p: V[], q: V) => { let o = false; for (let i = 0, j = p.length -
 const areaOf = (p: V[]) => { let a = 0; for (let i = 0, j = p.length - 1; i < p.length; j = i++) a += (p[j]!.x + p[i]!.x) * (p[j]!.z - p[i]!.z); return a / 2 }
 const open = (p: V[]) => (p.length > 3 && p[0]!.x === p[p.length - 1]!.x && p[0]!.z === p[p.length - 1]!.z ? p.slice(0, -1) : p)
 
-export type DistrictDress = {group: THREE.Group; lamps: V[]; dispose(): void}
+export type DistrictDress = {group: THREE.Group; lamps: V[]; /** the bus on its line (sim seconds) */ update(t: number): void; dispose(): void}
 
 export function dressDistrict(x: DistrictCtx): DistrictDress {
   const {district: d, keep} = x
@@ -191,7 +191,8 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
 
   x.cityTex = tex
   dressCharacter(x, G, d)
-  return {group: G, lamps, dispose() { x.scene.remove(G) }}
+  const bus = dressBus(x, G, d)
+  return {group: G, lamps, update: t => bus?.(t), dispose() { x.scene.remove(G) }}
 }
 
 
@@ -406,4 +407,55 @@ function dressFronts(x: DistrictCtx, G: THREE.Group, walls: Wall[], roofs: {c: V
   batch(G, keep, box.clone(), std('#c9c6bf'), acs)
   batch(G, keep, new THREE.CylinderGeometry(1, 1, 1, 10), std(x.town === 'tlv' ? '#d9d6cf' : '#e6e2da', {metalness: 0.3, roughness: 0.5}), tanks)
   batch(G, keep, box.clone(), std('#2b3a55', {metalness: 0.4, roughness: 0.3}), panels)
+}
+
+
+/* ───────────── the bus: shelters at the real stops, and the bus itself running the line, stopping at each ───────────── */
+function dressBus(x: DistrictCtx, G: THREE.Group, d: District): ((t: number) => void) | null {
+  const b = d.bus; if (!b || b.line.length < 2) return null
+  const {keep, lite} = x
+  const line = b.line, cum = [0]; for (let i = 1; i < line.length; i++) cum.push(cum[i - 1]! + Math.hypot(line[i]!.x - line[i - 1]!.x, line[i]!.z - line[i - 1]!.z))
+  const total = cum[cum.length - 1]!
+  const at = (u: number) => { const v = Math.max(0, Math.min(total, u)); let i = 1; while (i < line.length - 1 && cum[i]! < v) i++; const a = line[i - 1]!, c = line[i]!, k = (v - cum[i - 1]!) / ((cum[i]! - cum[i - 1]!) || 1); return {x: a.x + (c.x - a.x) * k, z: a.z + (c.z - a.z) * k, ry: Math.atan2(c.x - a.x, c.z - a.z)} }
+  const std = (c: string, o: THREE.MeshStandardMaterialParameters = {}) => keep(new THREE.MeshStandardMaterial({color: x.banned(c) ? '#8a8f99' : c, roughness: 0.7, ...o}))
+  // the shelters: on the kerb to the right of the way, a roof, a glass back, two posts, a bench and the stop's pole
+  const roofs: Put[] = [], backs: Put[] = [], posts: Put[] = [], seats: Put[] = [], poles: Put[] = [], signs: Put[] = []
+  for (const st of b.stops) {
+    const p = at(st.d), nx = Math.cos(p.ry), nz = -Math.sin(p.ry), o = 6.5, cx = p.x + nx * o, cz = p.z + nz * o
+    roofs.push({x: cx, y: 2.55, z: cz, ry: p.ry, sx: 1.6, sy: 0.12, sz: 3.6})
+    backs.push({x: cx + nx * 0.75, y: 1.3, z: cz + nz * 0.75, ry: p.ry, sx: 0.05, sy: 2.1, sz: 3.4})
+    for (const s of [-1.6, 1.6]) posts.push({x: cx + nx * 0.75 + Math.sin(p.ry) * s, y: 1.27, z: cz + nz * 0.75 + Math.cos(p.ry) * s, sx: 0.08, sy: 2.55, sz: 0.08})
+    seats.push({x: cx + nx * 0.45, y: 0.46, z: cz + nz * 0.45, ry: p.ry, sx: 0.45, sy: 0.08, sz: 2.6})
+    poles.push({x: cx - nx * 0.9 + Math.sin(p.ry) * 2.4, y: 1.4, z: cz - nz * 0.9 + Math.cos(p.ry) * 2.4, sx: 0.07, sy: 2.8, sz: 0.07})
+    signs.push({x: cx - nx * 0.9 + Math.sin(p.ry) * 2.4, y: 2.75, z: cz - nz * 0.9 + Math.cos(p.ry) * 2.4, ry: p.ry, sx: 0.05, sy: 0.55, sz: 0.55})
+  }
+  const box = new THREE.BoxGeometry(1, 1, 1)
+  batch(G, keep, box.clone(), std('#3d4249', {metalness: 0.5}), roofs, !lite, 'district-bus-shelter')
+  batch(G, keep, box.clone(), std('#9fb3c0', {transparent: true, opacity: 0.35, roughness: 0.1}), backs)
+  batch(G, keep, box.clone(), std('#3d4249', {metalness: 0.5}), posts)
+  batch(G, keep, box.clone(), std('#6b6f75', {metalness: 0.4}), seats)
+  batch(G, keep, box.clone(), std('#2b2e33'), poles)
+  batch(G, keep, box.clone(), std('#e8e3d6'), signs)
+  // the bus: cream, a stripe in the town's colour, lit windows; it runs the line out and back and waits at each stop
+  const stripe = x.town === 'tlv' ? '#a8453a' : x.town === 'ath' ? '#3a6ea8' : '#5d6b7d'
+  const bus = new THREE.Group(); bus.name = 'district-bus'
+  const part = (g: THREE.BufferGeometry, m: THREE.Material, px: number, py: number, pz: number) => { const o = new THREE.Mesh(keep(g), m); o.position.set(px, py, pz); o.castShadow = !lite; bus.add(o); return o }
+  part(new THREE.BoxGeometry(2.5, 2.6, 11.5), std('#ece6d8'), 0, 1.65, 0)
+  part(new THREE.BoxGeometry(2.52, 0.35, 11.52), std(stripe), 0, 1.05, 0)
+  part(new THREE.BoxGeometry(2.54, 0.85, 10.2), keep(new THREE.MeshStandardMaterial({color: '#28323c', roughness: 0.1, metalness: 0.6, emissive: new THREE.Color('#ffd9a8'), emissiveIntensity: x.night ? 0.5 : 0})), 0, 2.2, 0.3)
+  for (const [wx, wz] of [[-1.05, -3.8], [1.05, -3.8], [-1.05, 3.6], [1.05, 3.6]] as const) part(new THREE.CylinderGeometry(0.5, 0.5, 0.35, 14).rotateZ(Math.PI / 2), std('#17181b'), wx, 0.5, wz)
+  G.add(bus)
+  const stopsU = b.stops.map(s => s.d), V = 8.5, WAIT = 7
+  // one round trip as a timetable: drive between stops, wait at each
+  const legs: {u0: number; u1: number; t0: number; t1: number}[] = []
+  let t = 0
+  const seq = [...stopsU, ...[...stopsU].reverse().slice(1)]
+  for (let i = 0; i + 1 < seq.length; i++) { const u0 = seq[i]!, u1 = seq[i + 1]!; legs.push({u0, u1: u0, t0: t, t1: t + WAIT}); t += WAIT; const dur = Math.abs(u1 - u0) / V; legs.push({u0, u1, t0: t, t1: t + dur}); t += dur }
+  const period = t
+  return (now: number) => {
+    const tt = ((now % period) + period) % period, l = legs.find(g => tt >= g.t0 && tt < g.t1) ?? legs[0]!
+    const k = (tt - l.t0) / ((l.t1 - l.t0) || 1), e = k * k * (3 - 2 * k), u = l.u0 + (l.u1 - l.u0) * e
+    const back = l.u1 < l.u0, p = at(u), side = back ? -1 : 1, nx = Math.cos(p.ry), nz = -Math.sin(p.ry)
+    bus.position.set(p.x + nx * 2.2 * side, 0, p.z + nz * 2.2 * side); bus.rotation.y = p.ry + (back ? Math.PI : 0)
+  }
 }
