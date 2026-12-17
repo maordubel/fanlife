@@ -8,6 +8,9 @@ import * as THREE from 'three'
 import type {District, DBuilding} from '@/lib/life/hood/district/build'
 import type {Rect} from '@/lib/life/rush/level'
 import {shopTexture} from './town'
+import {DUSK} from './dusk'
+import {facadeMetres, flowFits, flowPieces, flowSize, flowUrl, loadFlowManifest, type FlowPiece} from './flowArt'
+import {yellowBanned} from '@/lib/brand/yellowBan'
 
 type V = {x: number; z: number}
 export type DistrictCtx = {
@@ -48,6 +51,7 @@ const geo = (pos: number[], uv: number[], idx: number[], col?: number[]) => {
   g.setIndex(idx); g.computeVertexNormals(); return g
 }
 
+type PicWall = {a: V; e: V; L: number; nx: number; nz: number; h: number}
 type Wall = {a: V; e: V; L: number; nx: number; nz: number; h: number; main: boolean; storeys: number}
 const inside = (p: V[], q: V) => { let o = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const a = p[i]!, b = p[j]!; if ((a.z > q.z) !== (b.z > q.z) && q.x < (b.x - a.x) * (q.z - a.z) / (b.z - a.z) + a.x) o = !o } return o }
 const areaOf = (p: V[]) => { let a = 0; for (let i = 0, j = p.length - 1; i < p.length; j = i++) a += (p[j]!.x + p[i]!.x) * (p[j]!.z - p[i]!.z); return a / 2 }
@@ -115,7 +119,7 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
 
   /* the buildings: each footprint raised to its storeys, its plaster, a darker plinth, its windows on the street side */
   const wins: {x: number; y: number; z: number; ry: number; lit: boolean; warm: boolean}[] = []
-  const walls: Wall[] = [], roofs: {c: V; h: number; r: number}[] = []
+  const walls: Wall[] = [], roofs: {c: V; h: number; r: number}[] = [], picWalls: PicWall[] = []
   {
     const pos: number[] = [], uv: number[] = [], col: number[] = [], idx: number[] = []
     const streetAt = (q: V) => d.streets.find(s => s.p.some((a, i) => { const b = s.p[i + 1]; if (!b) return false; if (Math.abs(a.x - q.x) > 200 && Math.abs(b.x - q.x) > 200) return false; const dx = b.x - a.x, dz = b.z - a.z, L2 = dx * dx + dz * dz || 1, t = Math.max(0, Math.min(1, ((q.x - a.x) * dx + (q.z - a.z) * dz) / L2)); return Math.hypot(a.x + dx * t - q.x, a.z + dz * t - q.z) < s.road / 2 + s.walk + 9 })) ?? null
@@ -141,8 +145,11 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
         const mid = {x: (a.x + e.x) / 2, z: (a.z + e.z) / 2}, flip = inside(p, {x: mid.x + (e.z - a.z) / L * 0.4, z: mid.z - (e.x - a.x) / L * 0.4}) ? -1 : 1
         const nx = (e.z - a.z) / L * flip, nz = -(e.x - a.x) / L * flip
         const st = L > 3.2 ? streetAt({x: mid.x + nx * 3, z: mid.z + nz * 3}) : null
-        if (st && b.kind !== 'civic') walls.push({a, e, L, nx, nz, h, main: st.cls === 'primary' || st.cls === 'secondary' || st.cls === 'tertiary' || st.kind !== 'street', storeys: Math.max(1, Math.floor((h - 1.2) / 3.1))})
-        if (st && wins.length < (x.lite ? 9000 : 16000)) {
+        // the nearest street walls wear the town's own facade pictures (rule life-flow-art), laid when they load
+        const pic = !!st && b.kind !== 'civic' && L >= 5 && h >= 6 && picWalls.length < (x.lite ? 220 : 480)
+        if (pic) picWalls.push({a, e, L, nx, nz, h})
+        if (st && b.kind !== 'civic' && !pic) walls.push({a, e, L, nx, nz, h, main: st.cls === 'primary' || st.cls === 'secondary' || st.cls === 'tertiary' || st.kind !== 'street', storeys: Math.max(1, Math.floor((h - 1.2) / 3.1))})
+        if (st && !pic && wins.length < (x.lite ? 9000 : 16000)) {
           const ry = Math.atan2(nx, nz), n = Math.floor((L - 1) / 2.7)
           for (let fl = 1; fl * 3.1 + 1.2 < h; fl++) for (let k = 0; k < n; k++) {
             const t = (k + 0.5) / n, px = a.x + (e.x - a.x) * t + nx * 0.05, pz = a.z + (e.z - a.z) * t + nz * 0.05
@@ -174,6 +181,7 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   }
 
   dressFronts(x, G, walls, roofs, d)
+  void dressPictures(x, G, picWalls, d)
 
   /* lamps along the pavements, every 26 m, on the kerb side */
   const lamps: V[] = []
@@ -197,6 +205,7 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   x.cityTex = tex
   dressCharacter(x, G, d)
   const bus = dressBus(x, G, d)
+  dressKerbs(x, G, d)
   return {group: G, lamps, update: (t, ride) => bus?.(t, ride ?? null), dispose() { x.scene.remove(G) }}
 }
 
@@ -468,4 +477,104 @@ function dressBus(x: DistrictCtx, G: THREE.Group, d: District): ((t: number, rid
     const back = ride ? ride.back : l.u1 < l.u0, p = at(u), side = back ? -1 : 1, nx = Math.cos(p.ry), nz = -Math.sin(p.ry)
     bus.position.set(p.x + nx * 2.2 * side, 0, p.z + nz * 2.2 * side); bus.rotation.y = p.ry + (back ? Math.PI : 0)
   }
+}
+
+
+/* ───────────── the town's own facade pictures on the real walls (rule life-flow-art: the owner's FLOW pictures of Tel
+   Aviv's and Athens' buildings, the same ones the made-up street wore), laid once they load; failing soft ───────────── */
+const FAMILY_HEX = {red: '#c8102e', yellow: '#f2c500', green: '#1f8a3b', blue: '#1f4fbf'} as const
+async function dressPictures(x: DistrictCtx, G: THREE.Group, walls: PicWall[], d: District): Promise<void> {
+  if (!walls.length) return
+  const man = await loadFlowManifest(); if (!man) return
+  const noYellow = yellowBanned(d.club) || x.banned(FAMILY_HEX.yellow)
+  const role = (p: FlowPiece) => { const k = p.key ?? ''; return /^\d+$/.test(k) || /^(corner|pilotis)/.test(k) }
+  const pieces = flowPieces(man, {kind: 'facade', club: d.club}).filter(p => role(p) && flowFits(p, f => f === 'yellow' ? noYellow : x.banned(FAMILY_HEX[f])))
+  if (!pieces.length) return
+  const loader = new THREE.TextureLoader()
+  const load = (url: string, srgb: boolean) => loader.loadAsync(url).then(t => { t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.anisotropy = 4; return x.keep(t) }).catch(() => null)
+  const want = x.lite ? [512, 1024] : [1024, 512]
+  const srcs = (await Promise.all(pieces.map(async p => {
+    const size = flowSize(p, want); if (!size) return null
+    const [map, emi] = await Promise.all([load(flowUrl(p.stem, size), true), p.files['e-512'] ? load(flowUrl(p.stem, 'e-512'), true) : null])
+    if (!map) return null
+    const m = x.keep(new THREE.MeshStandardMaterial({map, roughness: 1, metalness: 0, color: new THREE.Color('#ececec'), emissive: new THREE.Color(emi ? DUSK.cream : '#000000'), emissiveMap: emi, emissiveIntensity: emi ? (x.night ? 2.6 : 0.6) : 0, polygonOffset: true, polygonOffsetFactor: -2}))
+    // damp and darker toward the pavement, as on the made-up street (flowStreet.ts)
+    m.onBeforeCompile = sh => {
+      sh.vertexShader = 'varying float vFy;\n' + sh.vertexShader.replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\n vFy = (modelMatrix * vec4(transformed, 1.0)).y;')
+      sh.fragmentShader = 'varying float vFy;\n' + sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n diffuseColor.rgb *= mix(0.72, 1.0, smoothstep(0.0, 3.5, vFy)) * mix(1.0, 0.93, smoothstep(10.0, 24.0, vFy));')
+    }
+    m.customProgramCacheKey = () => 'district-facade'
+    m.userData.dayWall = true
+    return {p, m, H: facadeMetres(p)}
+  }))).filter((v): v is {p: FlowPiece; m: THREE.MeshStandardMaterial; H: number} => !!v)
+  if (!srcs.length) return
+  // each wall: the picture whose storeys best fit the building, the next one along never the same; a long wall in two
+  const byPic = new Map<number, {pos: number[]; uv: number[]; idx: number[]}>()
+  let last = -1
+  for (const w of walls) {
+    const n = Math.max(1, Math.round(w.L / Math.min(18, Math.max(7, w.h * 0.9))))
+    for (let k = 0; k < n; k++) {
+      const fit = srcs.map((s, i) => [i, Math.abs(s.H - w.h) + (i === last ? 6 : 0) + ((k * 7 + Math.round(w.a.x)) % 3)] as const).sort((a, b) => a[1] - b[1])
+      const i = fit[0]![0]; last = i
+      const S = srcs[i]!, seg = w.L / n, t0 = k / n, t1 = (k + 1) / n, Hq = Math.min(w.h, S.H * 1.08)
+      const ax = w.a.x + (w.e.x - w.a.x) * t0 + w.nx * 0.07, az = w.a.z + (w.e.z - w.a.z) * t0 + w.nz * 0.07, bx = w.a.x + (w.e.x - w.a.x) * t1 + w.nx * 0.07, bz = w.a.z + (w.e.z - w.a.z) * t1 + w.nz * 0.07
+      // the crop: as wide as the wall is for the picture's own scale, centred, mirrored on every other wall
+      const f = Math.min(1, seg / S.H), u0 = 0.5 - f / 2, u1 = 0.5 + f / 2, v1 = Math.min(1, Hq / S.H), flip = (k + Math.round(w.a.z)) % 2 === 0
+      const g = byPic.get(i) ?? (byPic.set(i, {pos: [], uv: [], idx: []}).get(i)!), base = g.pos.length / 3
+      // facing out: the viewer's left is `a` when the wall's outward normal points at him
+      // wound to face out whichever way the footprint runs (its outward normal from the build)
+      const out = (w.e.z - w.a.z) * w.nx - (w.e.x - w.a.x) * w.nz >= 0
+      if (out) g.pos.push(bx, 0, bz, ax, 0, az, ax, Hq, az, bx, Hq, bz); else g.pos.push(ax, 0, az, bx, 0, bz, bx, Hq, bz, ax, Hq, az)
+      const [ul, ur] = flip ? [u1, u0] : [u0, u1]
+      g.uv.push(ul, 0, ur, 0, ur, v1, ul, v1)
+      g.idx.push(base, base + 1, base + 2, base, base + 2, base + 3)
+    }
+  }
+  for (const [i, g] of byPic) {
+    const geom = new THREE.BufferGeometry()
+    geom.setAttribute('position', new THREE.Float32BufferAttribute(g.pos, 3)); geom.setAttribute('uv', new THREE.Float32BufferAttribute(g.uv, 2)); geom.setIndex(g.idx); geom.computeVertexNormals()
+    const mesh = new THREE.Mesh(x.keep(geom), srcs[i]!.m); mesh.receiveShadow = true; mesh.frustumCulled = false; mesh.name = 'district-facade-' + srcs[i]!.p.stem; G.add(mesh)
+  }
+}
+
+
+/* ───────────── the kerbs lived on: cars parked nose to tail on the residential streets, scooters and bins by the walls,
+   kiosks on the corners (Athens' periptero, Tel Aviv's) ───────────── */
+function dressKerbs(x: DistrictCtx, G: THREE.Group, d: District) {
+  const {keep, rnd, lite} = x
+  const std = (c: string, o: THREE.MeshStandardMaterialParameters = {}) => keep(new THREE.MeshStandardMaterial({color: x.banned(c) ? '#8a8f99' : c, roughness: 0.55, ...o}))
+  const old = (x.year ?? 2000) < 1995
+  const paints = (old ? ['#e8e2d2', '#8a2f26', '#2f4a6a', '#c9b48a', '#4d5a3c', '#a9a59b', '#5a4636'] : ['#d9d9d6', '#2a2c30', '#8a8f99', '#3a4a6a', '#9a2c2c', '#e8e6e0'])
+  const bodies: Put[][] = paints.map(() => []), cabins: Put[] = [], wheels: Put[] = [], bins: Put[] = [], scoot: Put[] = [], kiosks: Put[] = [], kroof: Put[] = []
+  const cap = lite ? 350 : 800
+  let n = 0
+  for (const s of d.streets) {
+    if (s.road < 6.5 || s.kind === 'promenade' || s.cls === 'primary') continue
+    // parked where the traffic leaves room: a one-way street, or a road wide enough for both
+    const park = s.oneway || s.road >= 12
+    for (const sd of park ? [1, -1] : []) for (const q of every(s.p, 6.2, sd * (s.road / 2 - 1.0), 3 + rnd() * 3)) {
+      if (n >= cap) break
+      if (rnd() < 0.42) continue
+      const ci = Math.floor(rnd() * paints.length), len = old ? 4.1 : 4.4
+      bodies[ci]!.push({x: q.x, y: 0.62, z: q.z, ry: q.ry, sx: 1.72, sy: 0.62, sz: len})
+      cabins.push({x: q.x - Math.sin(q.ry) * 0.15, y: 1.22, z: q.z - Math.cos(q.ry) * 0.15, ry: q.ry, sx: 1.55, sy: 0.55, sz: len * 0.52})
+      for (const [wx, wz] of [[-0.82, -1.35], [0.82, -1.35], [-0.82, 1.35], [0.82, 1.35]] as const) wheels.push({x: q.x + Math.cos(q.ry) * wx + Math.sin(q.ry) * wz, y: 0.32, z: q.z - Math.sin(q.ry) * wx + Math.cos(q.ry) * wz, ry: q.ry, rz: Math.PI / 2, sx: 0.32, sy: 0.22, sz: 0.32})
+      n++
+    }
+    // by the walls: a bin every so often, a scooter or two
+    for (const sd of [1, -1]) for (const q of every(s.p, 23, sd * (s.road / 2 + s.walk - 0.5), 7 + rnd() * 9)) {
+      if (rnd() < 0.5) bins.push({x: q.x, y: 0.5, z: q.z, ry: q.ry, sx: 0.6, sy: 1, sz: 0.6})
+      else if (rnd() < 0.6) scoot.push({x: q.x, y: 0.55, z: q.z, ry: q.ry + 0.3, sx: 0.45, sy: 0.75, sz: 1.5})
+    }
+  }
+  // a kiosk at the corner nearest each crossing with lights (the periptero is Athens' own)
+  for (const sg of d.signals.slice(0, lite ? 10 : 24)) { if (rnd() < 0.5) continue; const ox = (rnd() < 0.5 ? -1 : 1) * 6, oz = (rnd() < 0.5 ? -1 : 1) * 6; kiosks.push({x: sg.x + ox, y: 1.25, z: sg.z + oz, sx: 1.8, sy: 2.5, sz: 1.5}); kroof.push({x: sg.x + ox, y: 2.6, z: sg.z + oz, sx: 2.6, sy: 0.12, sz: 2.2}) }
+  const box = new THREE.BoxGeometry(1, 1, 1)
+  bodies.forEach((list, i) => batch(G, keep, box.clone(), std(paints[i]!, {metalness: 0.35}), list, !lite, 'district-parked'))
+  batch(G, keep, box.clone(), std('#2a3038', {roughness: 0.1, metalness: 0.6}), cabins)
+  batch(G, keep, new THREE.CylinderGeometry(1, 1, 1, 12), std('#141518'), wheels)
+  batch(G, keep, new THREE.CylinderGeometry(0.5, 0.45, 1, 10), std(x.town === 'ath' ? '#5f7a5a' : '#6b6f75'), bins, false, 'district-bin')
+  batch(G, keep, box.clone(), std(x.town === 'ath' ? '#a8453a' : '#3a5a7a', {metalness: 0.3}), scoot, false, 'district-scooter')
+  batch(G, keep, box.clone(), std(x.town === 'ath' ? '#7d8a6e' : '#c9bfa8'), kiosks, !lite, 'district-kiosk')
+  batch(G, keep, box.clone(), std('#3d4249'), kroof)
 }
