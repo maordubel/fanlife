@@ -1,0 +1,736 @@
+{
+ "note": "CC0 room props from Poly Haven, rebuilt by scripts/life/props/build.mjs",
+ "pieces": [
+  {
+   "id": "armchair",
+   "source": "https://polyhaven.com/a/ArmChair_01",
+   "licence": "CC0-1.0",
+   "licenceUrl": "https://polyhaven.com/license",
+   "authors": [
+    "Kirill Sannikov"
+   ],
+   "originalFile": "ArmChair_01_1k.gltf",
+   "originalSha256": "91e39d5b35f36c8074b7b6432f6fd77f5f1a257c4d6af3924c0b263eb674286b",
+   "originalTriangles": 5626,
+   "triangles": 1800,
+   "texture": 512,
+   "bytes": 102700,
+   "deyellowedTexels": 109,
+   "use": "Dad's chair in the living room, its fabric in the family's cloth"
+  },
+  {
+   "id": "sofa",
+   "source": "https://polyhaven.com/a/Sofa_01",
+   "licence": "CC0-1.0",
+   "licenceUrl": "https://polyhaven.com/license",
+   "authors": [
+    "Kirill Sannikov"
+   ],
+   "originalFile": "Sofa_01_1k.gltf",
+   "originalSha256": "dc9d331a24fc8994606ae5a283826cb28feb3166782f59d006d0f10cc92cc830",
+   "originalTriangles": 4101,
+   "triangles": 1800,
+   "texture": 512,
+   "bytes": 74596,
+   "deyellowedTexels": 0,
+   "use": "the living-room sofa, its fabric in the decade's velour or weave"
+  },
+  {
+   "id": "sofa-leather",
+   "source": "https://polyhaven.com/a/sofa_02",
+   "licence": "CC0-1.0",
+   "licenceUrl": "https://polyhaven.com/license",
+   "authors": [
+    "Kirill Sannikov"
+   ],
+   "originalFile": "sofa_02_1k.gltf",
+   "originalSha256": "5df114209f9b956ccd4831eaeef469a81339ab371d0056eb6d5d29eee08eb431",
+   "originalTriangles": 2728,
+   "triangles": 1800,
+   "texture": 512,
+   "bytes": 73932,
+   "deyellowedTexels": 0,
+   "use": "the club office and the press room"
+  },
+  {
+   "id": "coffee-table",
+   "source": "https://polyhaven.com/a/WoodenTable_01",
+   "licence": "CC0-1.0",
+   "licenceUrl": "https://polyhaven.com/license",
+   "authors": [
+    "Ethan Place"
+   ],
+   "originalFile": "WoodenTable_01_1k.gltf",
+   "originalSha256": "413804e054055c397b4cfbd0916027097d2a20853b165b533007a46d131e1d17",
+   "originalTriangles": 952,
+   "triangles": 952,
+   "texture": 256,
+   "bytes": 29988,
+   "deyellowedTexels": 7174,
+   "use": "the low table in front of the sofa, 1975-2002"
+  },
+  {
+   "id": "coffee-table-round",
+   "source": "https://polyhaven.com/a/coffee_table_round_01",
+   "licence": "CC0-1.0",
+   "licenceUrl": "https://polyhaven.com/license",
+   "authors": [
+    "Ulan Cabanilla"
+   ],
+   "originalFile": "coffee_table_round_01_1k.gltf",
+   "originalSha256": "58fe785584f8999f760e590b04ce74f83962d42c9440ab9415910f63a31165dc",
+   "originalTriangles": 4044,
+   "triangles": 1800,
+   "texture": 512,
+   "bytes": 71928,
+   "deyellowedTexels": 0,
+   "use": "the low table from 2003 on"
+  },
+  {
+   "id": "vitrine",
+   "source": "https://polyhaven.com/a/vintage_cabinet_01",
+   "licence": "CC0-1.0",
+   "licenceUrl": "https://polyhaven.com/license",
+   "authors": [
+    "Rico Cilliers"
+   ],
+   "originalFile": "vintage_cabinet_01_1k.gltf",
+   "originalSha256": "ce66c642cb13ba11bf7cde72bb58ad465dce1909dbef8a22dd55b28d857c1848",
+   "originalTriangles": 61096,
+   "triangles": 2200,
+   "texture": 512,
+   "bytes": 168152,
+   "deyellowedTexels": 1339,
+   "use": "the glass cabinet of the good plates (grandmother's flat, the family's living room)"
+  },
+  {
+   "id": "dresser",
+   "source": "https://polyhaven.com/a/painted_wooden_cabinet",
+   "licence": "CC0-1.0",
+   "licenceUrl": "https://polyhaven.com/license",
+   "authors": [
+    "Kirill Sannikov"
+   ],
+   "originalFile": "painted_wooden_cabinet_1k.gltf",
+   "originalSha256": "ce04543cdb10e05fe9c2cc08e9c118b16c1c717a07bcbfac9b99859465c8d1ed",
+   "originalTriangles": 2227,
+   "triangles": 1800,
+   "texture": 512,
+   "bytes": 95700,
+   "deyellowedTexels": 637,
+   "use": "the sideboard the radio stands on, painted in the house's wood"
+  },
+  {
+   "id": "bookshelf",
+   "source": "https://polyhaven.com/a/wooden_bookshelf_worn",
+   "licence": "CC0-1.0",
+   "licenceUrl": "https://polyhaven.com/license",
+   "authors": [
+    "Ulan Cabanilla"
+   ],
+   "originalFile": "wooden_bookshelf_worn_1k.gltf",
+   "originalSha256": "a1c5b3f1e71ae0b5eb73047e8097bceaa5f17e5d2d0d7ae1b8053d5ec0878fc6",
+   "originalTriangles": 10106,
+   "triangles": 1800,
+   "texture": 512,
+   "bytes": 126304,
+   "deyellowedTexels": 1,
+   "use": "stock shelves behind kiosks and in back rooms"
+  },
+  {
+   "id": "tv-wood",
+   "source": "https://polyhaven.com/a/Television_01",
+   "licence": "CC0-1.0",
+   "licenceUrl": "https://polyhaven.com/license",
+   "authors": [
+    "Gabriel Radić"
+   ],
+   "originalFile": "Television_01_1k.gltf",
+   "originalSha256": "ef4376366ea956519c1a1d06146a8e8cc2bb0fcbd5c6b9f919a54ce31d05d530",
+   "originalTriangles": 1918,
+   "triangles": 700,
+   "texture": 256,
+   "bytes": 27564,
+   "deyellowedTexels": 0,
+   "use": "the wooden CRT, 1975-1992"
+  },
+  {
+   "id": "tv-crt",
+   "source": "https://polyhaven.com/a/television_02",
+   "licence": "CC0-1.0",
+   "licenceUrl": "https://polyhaven.com/license",
+   "authors": [
+    "Benny Weimer"
+   ],
+   "originalFile": "television_02_1k.gltf",
+   "originalSha256": "8e7d7cb6bbdb5713b7d4ed21ece7c0f9c41912359c2c0f5065b7e77f5bf4cdcf",
+   "originalTriangles": 2310,
+   "triangles": 700,
+   "texture": 256,
+   "bytes": 25608,
+   "deyellowedTexels": 0,
+   "use": "the grey CRT, 1990-2008"
+  },
+  {
+   "id": "clock",
+   "source": "https://polyhaven.com/a/wall_clock",
+   "licence": "CC0-1.0",
+   "licenceUrl": "https://polyhaven.com/license",
+   "authors": [
+    "PierreB3D"
+   ],
+   "originalFile": "wall_clock_1k.gltf",
+   "originalSha256": "4e67385443e808bc709c054c1de5be1e83d4bf07eb0893884c301fec0bae8bc6",
+   "originalTriangles": 3658,
+   "triangles": 700,
+   "texture": 256,
+   "bytes": 38288,
+   "deyellowedTexels": 0,
+   "use": "the kitchen clock, the school clock, the office clock"
+  },
+  {
+   "id": "frame",
+   "source": "https://polyhaven.com/a/hanging_picture_frame_01",
+   "licence": "CC0-1.0",
+   "licenceUrl": "https://polyhaven.com/license",
+   "authors": [
+    "James Ray Cock"
+   ],
+   "originalFile": "hanging_picture_frame_01_1k.gltf",
+   "originalSha256": "00aaeab14751485287443b4c5cc2ee5673136510595daa6a2948519c116ad47b",
+   "originalTriangles": 2586,
+   "triangles": 700,
+   "texture": 256,
+   "bytes": 25808,
+   "deyellowedTexels": 273,
+   "use": "a hanging frame; the family photograph is painted onto its glass in code"
+  },
+  {
+   "id": "plant",
+   "source": "https://polyhaven.com/a/potted_plant_04",
+   "licence": "CC0-1.0",
+   "licenceUrl": "https://polyhaven.com/license",
+   "authors": [
+    "James Ray Cock"
+   ],
+   "originalFile": "potted_plant_04_1k.gltf",
+   "originalSha256": "b3a3bc3e97da75844999c4da07b7104b6c023f729a7c045979929b9504184339",
+   "originalTriangles": 6097,
+   "triangles": 3047,
+   "texture": 512,
+   "bytes": 159484,
+   "deyellowedTexels": 27175,
+   "use": "a potted plant on sills and shelves"
+  },
+  {
+   "id": "side-table",
+   "source": "https://polyhaven.com/a/side_table_01",
+   "licence": "CC0-1.0",
+   "licenceUrl": "https://polyhaven.com/license",
+   "authors": [
+    "James Ray Cock"
+   ],
+   "originalFile": "side_table_01_1k.gltf",
+   "originalSha256": "a441125a4f660a23a31601aedd9aa379c6febf2b35171c08814187b5ec5a3309",
+   "originalTriangles": 2756,
+   "triangles": 700,
+   "texture": 256,
+   "bytes": 29848,
+   "deyellowedTexels": 1108,
+   "use": "the small table beside Dad's chair"
+  },
+  {
+   "id": "pillows",
+   "source": "https://polyhaven.com/a/throw_pillows_01",
+   "licence": "CC0-1.0",
+   "licenceUrl": "https://polyhaven.com/license",
+   "authors": [
+    "Serhii Khromov"
+   ],
+   "originalFile": "throw_pillows_01_1k.gltf",
+   "originalSha256": "dd3f985a4446c82035028392ae905b9d996b8be10316a4572a870561a57f76fa",
+   "originalTriangles": 6362,
+   "triangles": 700,
+   "texture": 256,
+   "bytes": 44228,
+   "deyellowedTexels": 339,
+   "use": "cushions on the sofa from 2000 on"
+  },
+  {
+   "id": "vase",
+   "source": "https://polyhaven.com/a/ceramic_vase_01",
+   "licence": "CC0-1.0",
+   "licenceUrl": "https://polyhaven.com/license",
+   "authors": [
+    "James Ray Cock"
+   ],
+   "originalFile": "ceramic_vase_01_1k.gltf",
+   "originalSha256": "4e2c69eb5bbccf86e9fbf92af438464669d804c1f0eae041ee28651a5b57d91e",
+   "originalTriangles": 2548,
+   "triangles": 700,
+   "texture": 256,
+   "bytes": 40472,
+   "deyellowedTexels": 0,
+   "use": "a vase on the sideboard"
+  },
+  {
+   "id": "chair-white",
+   "source": "https://polyhaven.com/a/painted_wooden_chair_01",
+   "licence": "CC0-1.0",
+   "licenceUrl": "https://polyhaven.com/license",
+   "authors": [
+    "Kuutti Siitonen"
+   ],
+   "originalFile": "painted_wooden_chair_01_1k.gltf",
+   "originalSha256": "34f55ebe1851b89c045dc62d4461c848de3b93c0668e752a2b5f6cbed2d91a5e",
+   "originalTriangles": 724,
+   "triangles": 700,
+   "texture": 256,
+   "bytes": 31688,
+   "deyellowedTexels": 378,
+   "use": "kitchen chairs"
+  },
+  {
+   "id": "chair-blue",
+   "source": "https://polyhaven.com/a/painted_wooden_chair_02",
+   "licence": "CC0-1.0",
+   "licenceUrl": "https://polyhaven.com/license",
+   "authors": [
+    "Kirill Sannikov"
+   ],
+   "originalFile": "painted_wooden_chair_02_1k.gltf",
+   "originalSha256": "e69f4558d236e0fcc9d31a85ab75117e75d224d21e04836aa438821ccf1fd2c1",
+   "originalTriangles": 1246,
+   "triangles": 700,
+   "texture": 256,
+   "bytes": 27832,
+   "deyellowedTexels": 44,
+   "use": "living-room and café chairs, painted"
+  },
+  {
+   "id": "pot",
+   "source": "https://polyhaven.com/a/pot_enamel_01",
+   "licence": "CC0-1.0",
+   "licenceUrl": "https://polyhaven.com/license",
+   "authors": [
+    "Kuutti Siitonen"
+   ],
+   "originalFile": "pot_enamel_01_1k.gltf",
+   "originalSha256": "ca60a8399463429cf23e04784334cbe344886e5c8747860ad9ad44c044e03dde",
+   "originalTriangles": 11416,
+   "triangles": 700,
+   "texture": 256,
+   "bytes": 25252,
+   "deyellowedTexels": 1,
+   "use": "the enamel pot on the stove"
+  },
+  {
+   "id": "jug",
+   "source": "https://polyhaven.com/a/jug_01",
+   "licence": "CC0-1.0",
+   "licenceUrl": "https://polyhaven.com/license",
+   "authors": [
+    "Kuutti Siitonen"
+   ],
+   "originalFile": "jug_01_1k.gltf",
+   "originalSha256": "87dc40eb3e45b0185699f18cf5988b81fe5b1a01f0cf76c1daa93774878d7e44",
+   "originalTriangles": 5770,
+   "triangles": 700,
+   "texture": 256,
+   "bytes": 19596,
+   "deyellowedTexels": 2008,
+   "use": "the flowered jug on the kitchen table"
+  },
+  {
+   "id": "kettle",
+   "source": "https://polyhaven.com/a/vintage_electric_kettle",
+   "licence": "CC0-1.0",
+   "licenceUrl": "https://polyhaven.com/license",
+   "authors": [
+    "SV Garip"
+   ],
+   "originalFile": "vintage_electric_kettle_1k.gltf",
+   "originalSha256": "c03d2ef0e9f46eb06a1ccef6ff78d7baf83e76808e31d7016505e3ee0a416859",
+   "originalTriangles": 14838,
+   "triangles": 1800,
+   "texture": 256,
+   "bytes": 53560,
+   "deyellowedTexels": 260,
+   "use": "the kettle on the stove"
+  },
+  {
+   "id": "clay-pot",
+   "source": "https://polyhaven.com/a/planter_pot_clay",
+   "licence": "CC0-1.0",
+   "licenceUrl": "https://polyhaven.com/license",
+   "authors": [
+    "Amal Kumar"
+   ],
+   "originalFile": "planter_pot_clay_1k.gltf",
+   "originalSha256": "f2989068dcff9737c9f3d49d435b70e36d553822ac87134daac055ae9706af1e",
+   "originalTriangles": 3080,
+   "triangles": 700,
+   "texture": 256,
+   "bytes": 19904,
+   "deyellowedTexels": 932,
+   "use": "the basil pot on the kitchen sill"
+  },
+  {
+   "id": "ball",
+   "source": "https://polyhaven.com/a/football",
+   "licence": "CC0-1.0",
+   "licenceUrl": "https://polyhaven.com/license",
+   "authors": [
+    "Amal Kumar"
+   ],
+   "originalFile": "football_1k.gltf",
+   "originalSha256": "85d0bcd1135c479891e91c287cb571d321dde82b355b79180ea11a00b60f1dfa",
+   "originalTriangles": 4296,
+   "triangles": 700,
+   "texture": 256,
+   "bytes": 40928,
+   "deyellowedTexels": 17235,
+   "use": "the old leather balls in his toy box"
+  },
+  {
+   "id": "nightstand",
+   "source": "https://polyhaven.com/a/painted_wooden_nightstand",
+   "licence": "CC0-1.0",
+   "licenceUrl": "https://polyhaven.com/license",
+   "authors": [
+    "Kirill Sannikov"
+   ],
+   "originalFile": "painted_wooden_nightstand_1k.gltf",
+   "originalSha256": "fbdc51ee41f2ee2dc7c455cd6f8321ff14e80c7a7d1e7736b194ca0b3e48b304",
+   "originalTriangles": 470,
+   "triangles": 470,
+   "texture": 256,
+   "bytes": 25664,
+   "deyellowedTexels": 679,
+   "use": "the night table by his bed"
+  },
+  {
+   "id": "walkman",
+   "source": "https://polyhaven.com/a/portable_cassette_player",
+   "licence": "CC0-1.0",
+   "licenceUrl": "https://polyhaven.com/license",
+   "authors": [
+    "Mateusz Sadek"
+   ],
+   "originalFile": "portable_cassette_player_1k.gltf",
+   "originalSha256": "7ef3e7b815429601a462fef9cca46639bfc90c0768bc61e0f7a6814ed27ef1e5",
+   "originalTriangles": 13307,
+   "triangles": 700,
+   "texture": 256,
+   "bytes": 81396,
+   "deyellowedTexels": 294,
+   "use": "the teenager's cassette player, 1984-2002"
+  },
+  {
+   "id": "a-board",
+   "source": "https://polyhaven.com/a/standing_chalkboard_01",
+   "licence": "CC0-1.0",
+   "licenceUrl": "https://polyhaven.com/license",
+   "authors": [
+    "ParzivalCG"
+   ],
+   "originalFile": "standing_chalkboard_01_1k.gltf",
+   "originalSha256": "95e3a825067d6a96adf1e732ff088485bc8edc1f87e79f707c97a44702be0574",
+   "originalTriangles": 2372,
+   "triangles": 770,
+   "texture": 256,
+   "bytes": 33492,
+   "deyellowedTexels": 185,
+   "use": "the menu board outside kiosks and the hall's kiosk"
+  },
+  {
+   "id": "steel-shelves",
+   "source": "https://polyhaven.com/a/steel_frame_shelves_01",
+   "licence": "CC0-1.0",
+   "licenceUrl": "https://polyhaven.com/license",
+   "authors": [
+    "James Ray Cock"
+   ],
+   "originalFile": "steel_frame_shelves_01_1k.gltf",
+   "originalSha256": "4eff8994825d654e337f8dc425e959ed6add7f4773188c87ba64402d9edd9842",
+   "originalTriangles": 4348,
+   "triangles": 1800,
+   "texture": 256,
+   "bytes": 40208,
+   "deyellowedTexels": 119,
+   "use": "stock racks in shops, kiosks and stores"
+  },
+  {
+   "id": "crate",
+   "source": "https://polyhaven.com/a/plastic_crate_02",
+   "licence": "CC0-1.0",
+   "licenceUrl": "https://polyhaven.com/license",
+   "authors": [
+    "Fabi_G"
+   ],
+   "originalFile": "plastic_crate_02_1k.gltf",
+   "originalSha256": "531f7ba7d4b501759b04fb704db1948bcaab34d8342e71e3f5877d9f0340dba7",
+   "originalTriangles": 5840,
+   "triangles": 1300,
+   "texture": 256,
+   "bytes": 37456,
+   "deyellowedTexels": 0,
+   "use": "drink crates by kiosks and in stores; grey in the file, the room tints it"
+  },
+  {
+   "id": "box",
+   "source": "https://polyhaven.com/a/cardboard_box_01",
+   "licence": "CC0-1.0",
+   "licenceUrl": "https://polyhaven.com/license",
+   "authors": [
+    "Rahul Chaudhary"
+   ],
+   "originalFile": "cardboard_box_01_1k.gltf",
+   "originalSha256": "6038bcc5bba5a08a5f6643a265977e37e3d14553e62981e144c33a89f10b78e1",
+   "originalTriangles": 16952,
+   "triangles": 700,
+   "texture": 256,
+   "bytes": 19024,
+   "deyellowedTexels": 0,
+   "use": "stock boxes"
+  },
+  {
+   "id": "stationery",
+   "source": "https://polyhaven.com/a/stationery_supplies",
+   "licence": "CC0-1.0",
+   "licenceUrl": "https://polyhaven.com/license",
+   "authors": [
+    "Mateusz Sadek"
+   ],
+   "originalFile": "stationery_supplies_1k.gltf",
+   "originalSha256": "9f5ef7799af1193e5d794cc02eb6add2d2eb7e80bc1974930fae76b3cd7ce9a9",
+   "originalTriangles": 4412,
+   "triangles": 986,
+   "texture": 256,
+   "bytes": 46768,
+   "deyellowedTexels": 8642,
+   "use": "pens and a pot on desks"
+  },
+  {
+   "id": "pub-table",
+   "source": "https://polyhaven.com/a/round_wooden_table_02",
+   "licence": "CC0-1.0",
+   "licenceUrl": "https://polyhaven.com/license",
+   "authors": [
+    "Ulan Cabanilla"
+   ],
+   "originalFile": "round_wooden_table_02_1k.gltf",
+   "originalSha256": "df65c35148280a06efcc06bfa75432bb13f29318e869597fc94f364ce2b55974",
+   "originalTriangles": 4254,
+   "triangles": 1800,
+   "texture": 512,
+   "bytes": 87148,
+   "deyellowedTexels": 339,
+   "use": "standing tables in cafés and pubs"
+  },
+  {
+   "id": "monobloc",
+   "source": "https://polyhaven.com/a/plastic_monobloc_chair_01",
+   "licence": "CC0-1.0",
+   "licenceUrl": "https://polyhaven.com/license",
+   "authors": [
+    "Kuutti Siitonen"
+   ],
+   "originalFile": "plastic_monobloc_chair_01_1k.gltf",
+   "originalSha256": "899bf148139ab8d1718c25ec06112a652631f9476b5aaeeacb9eb1da9b7f1d3a",
+   "originalTriangles": 3356,
+   "triangles": 766,
+   "texture": 256,
+   "bytes": 39728,
+   "deyellowedTexels": 0,
+   "use": "the white plastic chair of every kiosk, café and balcony"
+  },
+  {
+   "id": "bench",
+   "source": "https://polyhaven.com/a/painted_wooden_bench",
+   "licence": "CC0-1.0",
+   "licenceUrl": "https://polyhaven.com/license",
+   "authors": [
+    "Kirill Sannikov"
+   ],
+   "originalFile": "painted_wooden_bench_1k.gltf",
+   "originalSha256": "2289ab82f3fe3045bf18f7b9541743d2c65b9f071cb34bbe424d2bc998f3e507",
+   "originalTriangles": 630,
+   "triangles": 630,
+   "texture": 256,
+   "bytes": 21116,
+   "deyellowedTexels": 0,
+   "use": "changing-room and hall benches"
+  },
+  {
+   "id": "stool",
+   "source": "https://polyhaven.com/a/metal_stool_02",
+   "licence": "CC0-1.0",
+   "licenceUrl": "https://polyhaven.com/license",
+   "authors": [
+    "Ulan Cabanilla"
+   ],
+   "originalFile": "metal_stool_02_1k.gltf",
+   "originalSha256": "de8d603993443294b8a0aed48ea631ac38f2b15872491ea929551f72be726fcb",
+   "originalTriangles": 6532,
+   "triangles": 718,
+   "texture": 256,
+   "bytes": 34360,
+   "deyellowedTexels": 2002,
+   "use": "kiosk and workshop stools"
+  },
+  {
+   "id": "wall-shelf",
+   "source": "https://polyhaven.com/a/painted_wooden_shelves",
+   "licence": "CC0-1.0",
+   "licenceUrl": "https://polyhaven.com/license",
+   "authors": [
+    "Kirill Sannikov"
+   ],
+   "originalFile": "painted_wooden_shelves_1k.gltf",
+   "originalSha256": "f4d9ffc04ad1e9ce3155522ac962c336bf1fa74b4a27b8a5fd4c8bdb81c2e8f6",
+   "originalTriangles": 524,
+   "triangles": 524,
+   "texture": 256,
+   "bytes": 20648,
+   "deyellowedTexels": 7,
+   "use": "the small spice shelf in the kitchen"
+  },
+  {
+   "id": "basket",
+   "source": "https://polyhaven.com/a/wicker_basket_02",
+   "licence": "CC0-1.0",
+   "licenceUrl": "https://polyhaven.com/license",
+   "authors": [
+    "Kuutti Siitonen"
+   ],
+   "originalFile": "wicker_basket_02_1k.gltf",
+   "originalSha256": "78c7a3bdd7025eb092b3ac744e9d83e9a75fbb242696b5dce87ec215af617768",
+   "originalTriangles": 17850,
+   "triangles": 1202,
+   "texture": 256,
+   "bytes": 41100,
+   "deyellowedTexels": 6,
+   "use": "the bread basket"
+  },
+  {
+   "id": "photo-stand",
+   "source": "https://polyhaven.com/a/standing_picture_frame_01",
+   "licence": "CC0-1.0",
+   "licenceUrl": "https://polyhaven.com/license",
+   "authors": [
+    "James Ray Cock"
+   ],
+   "originalFile": "standing_picture_frame_01_1k.gltf",
+   "originalSha256": "cd8a0326db53a48c918940c9a7ad016236d825a6b487e5d312fcac33897074bc",
+   "originalTriangles": 1634,
+   "triangles": 702,
+   "texture": 256,
+   "bytes": 27612,
+   "deyellowedTexels": 1016,
+   "use": "a standing photograph on a night table or desk"
+  },
+  {
+   "id": "kitchen-table",
+   "source": "https://polyhaven.com/a/painted_wooden_table",
+   "licence": "CC0-1.0",
+   "licenceUrl": "https://polyhaven.com/license",
+   "authors": [
+    "Kirill Sannikov"
+   ],
+   "originalFile": "painted_wooden_table_1k.gltf",
+   "originalSha256": "7e1ba86ae2c570e3464c42556e4e6cc09186a99127b86eaf54e7dbecb2fbafc3",
+   "originalTriangles": 600,
+   "triangles": 600,
+   "texture": 256,
+   "bytes": 19160,
+   "deyellowedTexels": 0,
+   "use": "the kitchen table, painted in the kitchen's colour"
+  },
+  {
+   "id": "low-table",
+   "source": "https://polyhaven.com/a/small_wooden_table_01",
+   "licence": "CC0-1.0",
+   "licenceUrl": "https://polyhaven.com/license",
+   "authors": [
+    "Ulan Cabanilla"
+   ],
+   "originalFile": "small_wooden_table_01_1k.gltf",
+   "originalSha256": "2a33fb09785a9553c3cd4d0c5f8b874bb0fb9f26c8ef2613b65607524411f352",
+   "originalTriangles": 3410,
+   "triangles": 1300,
+   "texture": 256,
+   "bytes": 26228,
+   "deyellowedTexels": 1216,
+   "use": "a low table in his room"
+  },
+  {
+   "id": "office-desk",
+   "source": "https://polyhaven.com/a/metal_office_desk",
+   "licence": "CC0-1.0",
+   "licenceUrl": "https://polyhaven.com/license",
+   "authors": [
+    "Ulan Cabanilla"
+   ],
+   "originalFile": "metal_office_desk_1k.gltf",
+   "originalSha256": "f07032a5ee89aacceebf10fd9fa192c22775ae81861cfb0bdb1594497179373c",
+   "originalTriangles": 6898,
+   "triangles": 1300,
+   "texture": 256,
+   "bytes": 51216,
+   "deyellowedTexels": 0,
+   "use": "club, ticket and newspaper office desks"
+  },
+  {
+   "id": "day-bed",
+   "source": "https://polyhaven.com/a/vintage_day_bed",
+   "licence": "CC0-1.0",
+   "licenceUrl": "https://polyhaven.com/license",
+   "authors": [
+    "Aron Łyczek"
+   ],
+   "originalFile": "vintage_day_bed_1k.gltf",
+   "originalSha256": "fb255992b6e651de9709b17c083a14b405e99cbc26774b31bf252e38cf9287fb",
+   "originalTriangles": 2715,
+   "triangles": 1300,
+   "texture": 256,
+   "bytes": 39808,
+   "deyellowedTexels": 12180,
+   "use": "grandmother's day bed"
+  },
+  {
+   "id": "school-desk",
+   "source": "https://polyhaven.com/a/SchoolDesk_01",
+   "licence": "CC0-1.0",
+   "licenceUrl": "https://polyhaven.com/license",
+   "authors": [
+    "Ethan Place"
+   ],
+   "originalFile": "SchoolDesk_01_1k.gltf",
+   "originalSha256": "9d840b58a9e66ce9dc3d8d5396fb97cf954b12dc27adaf41b8cc78ae1a6404eb",
+   "originalTriangles": 4162,
+   "triangles": 1300,
+   "texture": 256,
+   "bytes": 30536,
+   "deyellowedTexels": 208,
+   "use": "the classroom desks"
+  },
+  {
+   "id": "school-chair",
+   "source": "https://polyhaven.com/a/SchoolChair_01",
+   "licence": "CC0-1.0",
+   "licenceUrl": "https://polyhaven.com/license",
+   "authors": [
+    "Ethan Place"
+   ],
+   "originalFile": "SchoolChair_01_1k.gltf",
+   "originalSha256": "1db6aca4bf379c2d568b2068492dcfcda15d764c0c3d98a970055af25b46281e",
+   "originalTriangles": 5072,
+   "triangles": 1300,
+   "texture": 256,
+   "bytes": 27448,
+   "deyellowedTexels": 0,
+   "use": "the classroom chairs"
+  }
+ ]
+}
