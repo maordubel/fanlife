@@ -14,7 +14,7 @@ export const CITY_WORDS: Record<string, string> = {
   'city.town.hamburg': 'Hamburg', 'city.town.belgrade': 'Belgrade', 'city.town.petah-tikva': 'Petah Tikva', 'city.town.haifa': 'Haifa', 'city.town.bergamo': 'Bergamo',
   'city.town.casablanca': 'Casablanca', 'city.town.cairo': 'Cairo', 'city.town.istanbul': 'Istanbul',
   // the districts: the ground's, and the one the family's street is drawn in
-  'city.place.jaffa': 'Jaffa', 'city.place.shapira': 'Shapira', 'city.place.neo-faliro': 'Neo Faliro', 'city.place.nikaia': 'Nikaia',
+  'city.place.jaffa': 'Jaffa', 'city.place.shapira': 'Shapira', 'city.place.bograshov': 'Bograshov', 'city.place.neo-faliro': 'Neo Faliro', 'city.place.nikaia': 'Nikaia',
   'city.place.ampelokipoi': 'Ampelokipoi', 'city.place.nea-filadelfeia': 'Nea Filadelfeia', 'city.place.nea-filadelfeia-north': 'Nea Filadelfeia',
   'city.place.bijeli-brijeg': 'Bijeli Brijeg', 'city.place.cim': 'Cim', 'city.place.parkhead': 'Parkhead', 'city.place.parkhead-cross': 'Parkhead Cross',
   'city.place.st-pauli': 'St. Pauli', 'city.place.karolinenviertel': 'Karolinenviertel', 'city.place.savski-venac': 'Savski Venac', 'city.place.banjica': 'Banjica',

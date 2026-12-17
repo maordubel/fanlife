@@ -27,6 +27,7 @@ import {dressRoom} from './look/room'
 import {dressSchool, type SchoolCut} from './look/school'
 import {dressCourt} from './look/court'
 import {dressPlaces, type Places} from './look/places'
+import {dressDistrict, type DistrictDress} from './look/district'
 import {placesLook} from '@/lib/life/hood/places/worker'
 import {eraGrade} from '@/lib/life/hood/era'
 import {inShop, type ShopId} from '@/lib/life/hood/places/shop'
@@ -51,7 +52,7 @@ import type {AmbState} from '@/lib/life/hood/ambient'
 import {dressFlat} from './flat'
 import {dressSurface, loadScn, loadSurface, SCN, type SurfaceName} from './surfaces'
 import {loadProps, propCopy} from './props'
-import {dressDusk, DUSK, type Block, type Dusk} from './look/dusk'
+import {dressDusk, dressSky, DUSK, type Block, type Dusk} from './look/dusk'
 import {createDaylight, type Daylight} from './look/daylight'
 import {createDetail, type Detail} from './look/detail'
 import {storyLook} from './human/storyLook'
@@ -115,6 +116,8 @@ export type Stage = {
   setClock(minutes: number): void
   /** the family car (hood only, rule life-grown-up): where it stands or drives, its paint, and whether he is at the wheel (then he is not drawn walking) */
   setFamilyCar?(c: {x: number; z: number; heading: number; colour: string} | null, driving: boolean): void
+  /** the city's bus while he rides it (look/district.ts): where it is on its line; null when he is off it */
+  setBusRide?(r: {u: number; back: boolean} | null): void
   /** the city place the story points at now: its silhouette on the horizon is lit (look/horizon.ts) */
   cityFocus?(id: string | null): void
   /** QA: the city's horizon (what stands at which bearing) */
@@ -244,12 +247,14 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
   // the number of lights never changes while he walks (lightKeeper.ts): a hidden lamp is a dark lamp, never a recompile
   const lightKeeper = createLightKeeper(scene)
   const cam = new THREE.PerspectiveCamera(56, 1, 0.05, 1600)
+  // the real district is seen down its avenues: a lighter haze than the made-up street's, so blocks fade by distance
+  const CITY_FOG = 0.0026
   scene.add(cam)
 
   /* sky, light, weather */
   // a deeper sky and a warm haze band at the horizon: the air has depth (GTA's afternoons are smog-gold, its nights ink)
   const skyTop = night ? '#02040a' : '#2f63a6', skyMid = night ? '#0f1730' : '#9fbbd4', glowC = night ? '#3a1f2e' : '#f0cfa0'
-  scene.fog = new THREE.FogExp2(dusk ? DUSK.fog : night ? '#0a0d19' : '#b5c3cc', dusk ? DUSK.fogDensity : level.place === 'road' ? 0.0035 : level.place === 'flat' ? 0.004 : 0.0075)
+  scene.fog = new THREE.FogExp2(dusk ? DUSK.fog : night ? '#0a0d19' : '#b5c3cc', dusk ? DUSK.fogDensity : level.place === 'road' ? 0.0035 : level.place === 'flat' ? 0.004 : level.hood?.city ? CITY_FOG : 0.0075)
   const skyMat = keep(new THREE.ShaderMaterial({side: THREE.BackSide, depthWrite: false, fog: false,
     uniforms: {uTop: {value: C(skyTop)}, uMid: {value: C(skyMid)}, uGlow: {value: C(glowC)}},
     vertexShader: 'varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }',
@@ -330,6 +335,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
     }
   }
 
+  let districtDress: DistrictDress | null = null, busRide: {u: number; back: boolean} | null = null
   const duskBlocks: Block[] = [], duskFacades: THREE.MeshStandardMaterial[] = [], mainFronts: THREE.Object3D[] = []
   const addBuildings = (walk: number, from: number, to: number, gaps: number[]) => {
     const blocks: {x: number; z: number; w: number; h: number; c: string}[] = [], wins: {x: number; y: number; z: number; lit: boolean; warm: boolean; side: number}[] = []
@@ -543,7 +549,14 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
 
   const crossLanes: THREE.Mesh[] = []
   let skyline = false
-  if (level.place === 'street') {
+  if (level.place === 'street' && level.hood?.city) {
+    // the real district (look/district.ts): its streets, blocks, green and lamps; the ground's bowl at its gate
+    const cityTex = (t: THREE.Texture) => { const c = keep(t.clone()); c.wrapS = c.wrapT = THREE.RepeatWrapping; c.repeat.set(1, 1); c.needsUpdate = true; return c }
+    districtDress = dressDistrict({scene, district: level.hood.city.district, lots: level.hood.city.lots, night, lite, keep, rnd: seeded(spec.seed ^ 0xc17),
+      roadMat: keep(ground('asphalt', new THREE.MeshStandardMaterial({map: cityTex(asphalt), roughness: wet ? 0.16 : 0.4, metalness: wet ? 0.5 : 0.2, polygonOffset: true, polygonOffsetFactor: -2}))),
+      paveMat: keep(ground('slabs', new THREE.MeshStandardMaterial({map: cityTex(tile), roughness: wet ? 0.3 : 0.8}))), facadeTex: noiseTex('#ffffff', 22, [1, 1]), plaster, banned: h => bannedColour(h, skin), year: level.hood.year ?? null, town: CLUB_TOWN[spec.skin] === 'tlv' ? 'tlv' : CLUB_TOWN[spec.skin] === 'ath' ? 'ath' : 'other', glowTex})
+    addGround(level.goal.z - 51, level.goal.z - 7)
+  } else if (level.place === 'street') {
     addRoad(level.half, level.walk)
     for (const z of level.crossings) {
       const cr = new THREE.Mesh(keep(new THREE.PlaneGeometry(240, 8.2)), keep(ground('asphalt', new THREE.MeshStandardMaterial({map: asphalt, roughness: wet ? 0.16 : 0.4, metalness: wet ? 0.5 : 0.2})))); cr.rotation.x = -Math.PI / 2; cr.position.set(0, 0.004, z); cr.receiveShadow = true; scene.add(cr); crossLanes.push(cr)
@@ -644,10 +657,11 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
   let frontsGen = 0 // bumped when the Flow fronts (and the town's balcony slabs with them) are laid again: the camera's cached occluders go stale
   let bills: Boards | null = null, billFronts: {s: number; zc: number; W: number; lift?: number}[] | null = null
   const feedBills = (l: readonly {s: number; zc: number; W: number; lift?: number}[]) => { billFronts = l.map(f => ({s: f.s, zc: f.zc, W: f.W, lift: f.lift})); bills?.fronts(billFronts) }
-  if (dusk && level.place === 'street') { try { duskDress = dressDusk({scene, renderer, level, skin, lite, skyline, keep, rnd, glowTex, allowed: l => allowed(l, skin), banned: h => bannedColour(h, skin), sign: (a, b, c, w, h) => signTex(a, b, c, w, h), blocks: duskBlocks, facadeMats: duskFacades, clubId: spec.skin, onMirror: on => { detail?.mirror(on); mirrorPeople(on) }}) } catch { duskDress = null } }
+  if (dusk && level.place === 'street' && level.hood?.city) duskDress = dressSky({scene, renderer, lite, keep})
+  if (dusk && level.place === 'street' && !level.hood?.city) { try { duskDress = dressDusk({scene, renderer, level, skin, lite, skyline, keep, rnd, glowTex, allowed: l => allowed(l, skin), banned: h => bannedColour(h, skin), sign: (a, b, c, w, h) => signTex(a, b, c, w, h), blocks: duskBlocks, facadeMats: duskFacades, clubId: spec.skin, onMirror: on => { detail?.mirror(on); mirrorPeople(on) }}) } catch { duskDress = null } }
   // the town's own pictures (rule life-flow-art): facades, the ground's plate, the skyline band; lazy and failing soft
   let flowDress: FlowDress | null = null
-  if (duskDress && level.hood) { const dd = duskDress; try { flowDress = dressFlow({lots: lotsOf(level), hollow: level.hood.home ? {z0: level.hood.home.rooms.room.z0 - 0.3, z1: level.hood.home.rooms.kitchen.z1 + 0.3, top: level.hood.home.y + level.hood.home.ceiling + 0.12} : undefined, scene, renderer, level, clubId: spec.skin, skinTown: skin.town, lite, keep, rnd: seeded(spec.seed ^ 0xf10a), banned: h => bannedColour(h, skin), replaces: () => [...mainFronts, ...dd.front], wallMat: duskFacades[0] ?? null, bowl, ground: dd.ground, blocks: duskBlocks, onFronts: l => { dd.onFronts(l); feedBills(l); frontsGen++ }}) } catch { flowDress = null } }
+  if (duskDress && level.hood && !level.hood.city) { const dd = duskDress; try { flowDress = dressFlow({lots: lotsOf(level), hollow: level.hood.home ? {z0: level.hood.home.rooms.room.z0 - 0.3, z1: level.hood.home.rooms.kitchen.z1 + 0.3, top: level.hood.home.y + level.hood.home.ceiling + 0.12} : undefined, scene, renderer, level, clubId: spec.skin, skinTown: skin.town, lite, keep, rnd: seeded(spec.seed ^ 0xf10a), banned: h => bannedColour(h, skin), replaces: () => [...mainFronts, ...dd.front], wallMat: duskFacades[0] ?? null, bowl, ground: dd.ground, blocks: duskBlocks, onFronts: l => { dd.onFronts(l); feedBills(l); frontsGen++ }}) } catch { flowDress = null } }
 
   /* ───────────── cars ───────────── */
   type CarParts = {body: THREE.InstancedMesh; cab: THREE.InstancedMesh; wheel: THREE.InstancedMesh; head: THREE.InstancedMesh; tail: THREE.InstancedMesh; bar: THREE.InstancedMesh}
@@ -1526,6 +1540,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
     // the morning after a loss he lived the kiosk's shutter is half down (streetBrain.ts, from the host's `street:mood`)
     if (hoodDress) { const sc = view.hood?.street; hoodDress.shutter(!!sc && shutterHalf(sc)) }
     duskDress?.update(sim, t, dt, cam.position)
+    districtDress?.update(sim.t, busRide)
     flowDress?.update(cam.position)
     if (troupe) crowdExtras.forEach(f => { f.visible = false })
     duskCrowd?.update(sim, t, dt, troupe ? (i, px, pz, yaw, v, sc, col) => {
@@ -1783,7 +1798,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
       // through a door the lens comes in close behind him (a zoom-in over 0.8 s) and goes back out the same way
       inK += ((homeRoom ? 1 : 0) - inK) * Math.min(1, dt * 3.2); if (Math.abs(inK - (homeRoom ? 1 : 0)) < 0.002) inK = homeRoom ? 1 : 0
       // (at the wheel of the family car the same rig stands further back and higher: the car and the road ahead are the picture)
-      const rig0 = mixRig(chaseRig(true, child, sp), roomRig(child, sp), inK * inK * (3 - 2 * inK)), rig = famDriving ? {...rig0, back: rig0.back * 2.3, high: rig0.high * 1.7} : rig0, back = rig.back, high = rig.high
+      const rig0 = mixRig(chaseRig(true, child, sp), roomRig(child, sp), inK * inK * (3 - 2 * inK)), rig = famDriving || busRide ? {...rig0, back: rig0.back * (busRide ? 3.2 : 2.3), high: rig0.high * (busRide ? 2.2 : 1.7)} : rig0, back = rig.back, high = rig.high
       // (over the shoulder by as much as the screen is wide: on an upright phone the offset is narrower, so he is never at its edge)
       const side = rig.side * Math.min(1, cam.aspect)
       // the flat keeps its walls and its ceiling: he is IN a room (the lens is close enough to stay inside it, a short
@@ -2044,7 +2059,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
     if (shot && level.hood?.hall && placesDress) hallCamera(cam, level.hood.hall, shot)
     else cam.updateProjectionMatrix()
     troupe?.update(cam.position, talkDir ? talkFace?.fig ?? null : null, portraitQA ? undefined : {reach: lensReach(cam.near), minRank: view.film ? 2 : 1})
-    if (famDriving) { hero.visible = false; hands.visible = false }
+    if (famDriving || busRide) { hero.visible = false; hands.visible = false }
     speedFx += (((sim.sprinting || (heroCar && sim.speed > 20)) ? 1 : sp > 4 ? 0.35 : 0) * (reduced ? 0 : 1) - speedFx) * Math.min(dt * 4, 1)
     heart += ((tired && !view.ending ? 1 : 0) - heart) * Math.min(dt * 3, 1)
     flash = Math.max(0, flash - dt * 2.4)
@@ -2167,7 +2182,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
   const setClock = (minutes: number) => { clock = minutes }
   const setGone = (ids: readonly string[]) => { for (const [id, f] of named) f.visible = !ids.includes(id) }
   // the bill frames on the lamp posts of the open street (look/boards.ts)
-  if (level.hood && duskDress) {
+  if (level.hood && duskDress && !level.hood.city) {
     bills = dressBoards({scene, level, lite, banned: h => bannedColour(h, skin), town: townOfClub(spec.skin, skin.town), year: billYear()})
     // the end of the main street closes behind a building: no void past the last block (look/edge.ts)
     // a club with a real city keeps its real landmarks (look/horizon.ts), not the town's stock silhouette at the street's ends
@@ -2175,6 +2190,8 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
     makeHorizon()
     bills.blockers(duskDress.blockers()); bills.fronts(billFronts ?? duskBlocks.map(b => ({s: Math.sign(b.x), zc: b.z, W: b.w})))
   }
+  // the real district has its own walls (look/district.ts): its horizon is the real city's, as on the made-up street
+  if (level.hood?.city) makeHorizon()
   /* ───────────── warming: nothing is uploaded or compiled while he walks ───────────── */
   // a material three has not built a program for yet, and the textures it reads (maps and shader uniforms)
   const warmed = new WeakSet<THREE.Material>(), uploaded = new WeakSet<THREE.Texture>()
@@ -2282,7 +2299,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
   }
   const programs = () => ((renderer.info as THREE.WebGLInfo & {programs?: {name: string; cacheKey: string}[] | null}).programs ?? []).map(p => `${p.name}|${p.cacheKey.length}`)
   const textures = () => { const out = new Set<string>(); scene.traverse(o => { const mat = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined; if (mat) for (const m of Array.isArray(mat) ? mat : [mat]) { const t: THREE.Texture[] = []; texOf(m, t); for (const x of t) { const im = x.image as {width?: number; height?: number; src?: string} | null; out.add(`${x.uuid.slice(0, 6)} ${o.name || (o.parent?.name ?? '')} ${m.type} ${im?.src ? im.src.split('/').slice(-2).join('/') : `${im?.width ?? 0}x${im?.height ?? 0}`}`) } } }); return [...out] }
-  return {pick: pickAt, photo: () => { try { composer.render(); return o.canvas.toDataURL('image/jpeg', 0.86) } catch { return null } }, setShopHeld: (shop, url) => { for (const k of ['club', 'fanlife'] as const) shopDress[k]?.held(k === shop ? url : null) }, setShops: o => { for (const k of ['club', 'fanlife'] as const) { const u = o[k]; if (u) shopDress[k]?.setShirts(u) } }, warm: warmUp, programs, textures, render, resize, viewYaw, project, captionAt, setAge, setRoom: d => roomDressing?.set(d), setGone, setClock, setFamilyCar: (c, driving) => { famCar = c; famDriving = !!c && driving }, cityFocus: id => { horizonFocus = id; horizon?.focus(id) }, cityHorizon: () => horizon?.probe() ?? null, setBoards: (urls, crest) => bills?.show(urls, crest), setStickers: (list, wing) => { faces = list; faceWing = wing ?? null; faceT = 1 }, shirt: () => shirtDrawn, stickerFaces: () => stickerIx.map(i => (pickups[i]!.item.userData.face as string | null | undefined) ?? null), bills: () => bills?.probe() ?? null, street: () => hoodDress ? {shutter: hoodDress.shut, bodies: lifeDress?.bodies() ?? {}} : null, stats, profile, portrait: p => { portraitQA = p; const f = p ? portraitFig(p.who) : null, h = humanOf(f); f?.updateWorldMatrix(true, true); if (!h) return null
+  return {pick: pickAt, photo: () => { try { composer.render(); return o.canvas.toDataURL('image/jpeg', 0.86) } catch { return null } }, setShopHeld: (shop, url) => { for (const k of ['club', 'fanlife'] as const) shopDress[k]?.held(k === shop ? url : null) }, setShops: o => { for (const k of ['club', 'fanlife'] as const) { const u = o[k]; if (u) shopDress[k]?.setShirts(u) } }, warm: warmUp, programs, textures, render, resize, viewYaw, project, captionAt, setAge, setRoom: d => roomDressing?.set(d), setGone, setClock, setFamilyCar: (c, driving) => { famCar = c; famDriving = !!c && driving }, setBusRide: r => { busRide = r }, cityFocus: id => { horizonFocus = id; horizon?.focus(id) }, cityHorizon: () => horizon?.probe() ?? null, setBoards: (urls, crest) => bills?.show(urls, crest), setStickers: (list, wing) => { faces = list; faceWing = wing ?? null; faceT = 1 }, shirt: () => shirtDrawn, stickerFaces: () => stickerIx.map(i => (pickups[i]!.item.userData.face as string | null | undefined) ?? null), bills: () => bills?.probe() ?? null, street: () => hoodDress ? {shutter: hoodDress.shut, bodies: lifeDress?.bodies() ?? {}} : null, stats, profile, portrait: p => { portraitQA = p; const f = p ? portraitFig(p.who) : null, h = humanOf(f); f?.updateWorldMatrix(true, true); if (!h) return null
     // the face in numbers, from the posed, skinned geometry in the world (metres): skull top (Head mesh), eye line and one
     // eyeball (Eyes mesh), hair top, feet; head height = 2 × (skull top − eye line) (the eyes sit half way down a head)
     const wbox = (name: string) => { const o = h.model?.getObjectByName(name); if (!o) return null; const bx = new THREE.Box3(); o.updateWorldMatrix(true, true); o.traverse(n => { const sm = n as THREE.SkinnedMesh; if (!sm.isMesh) return; if (sm.isSkinnedMesh) { sm.computeBoundingBox(); bx.union(sm.boundingBox!.clone().applyMatrix4(sm.matrixWorld)) } else { sm.geometry.computeBoundingBox(); bx.union(sm.geometry.boundingBox!.clone().applyMatrix4(sm.matrixWorld)) } }); return bx.isEmpty() ? null : bx }
