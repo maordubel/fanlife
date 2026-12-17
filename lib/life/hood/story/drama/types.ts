@@ -18,12 +18,16 @@ import type {TalkMood} from '../../talk'
 
 /** who says a line: a cast book id, the hero himself, or nobody (the picture tells it) */
 export type Speaker = string | 'hero' | 'n'
-export type DLine = {who: Speaker; text: string; mood?: TalkMood; /** the camera goes in on the faces */ close?: true}
+export type DLine = {who: Speaker; text: string; mood?: TalkMood; /** the camera goes in on the faces */ close?: true; /** a words key of its own (THE WORKER's conversations carry theirs) */ key?: string}
 /** how he lived the night this choice belongs to (rule: never a night he did not live) */
 export type Presence = 'inside' | 'late' | 'radio' | 'home' | 'outside'
 export type DChoice = {
   id: string
   label: string
+  /** words keys of their own (THE WORKER's conversations): the label, and the line that says what stayed */
+  key?: string; noteKey?: string
+  /** THE WORKER's `goto`: the conversation that follows this choice */
+  next?: string
   /** what has to hold for this choice (money he must hold, a flag earned earlier); when it fails, `short` is offered in its place */
   needs?: Cond
   /** the same intention when he cannot: a different line, a different outcome (no money is never the same as paying) */
@@ -65,6 +69,7 @@ export type Drama = {
   /** the chapter whose archive night this drama belongs to: its recorded link is offered after (the watch card) */
   night?: string
   title: string
+  titleKey?: string
   lines: DLine[]
   choices: DChoice[]
 }

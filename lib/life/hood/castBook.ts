@@ -32,7 +32,10 @@ export type CastEntry = {
   name: string | null
   role: string
   sex: 'm' | 'f'
-  kind: 'fiction' | 'role'
+  /** `real`: a real person of THE WORKER's club (owner, 17.12.2026: real people and past players are welcome), there on that club only */
+  kind: 'fiction' | 'role' | 'real'
+  /** the one club he stands on (a real person of its own story) */
+  club?: string
   /** his age minus the hero's */
   off: number
   /** the hero's ages he is there (the register's windows, Pogi born 1978) */
@@ -125,6 +128,18 @@ export const CAST_BOOK: readonly CastEntry[] = [
     picks: [k('let-him', 'give', 'Let the boy finish the bar', 'He gets it on the third go. He nods to the floor.', 'He has put the boy beside you.', 2, 2),
       k('take', 'dial', 'Take the bar yourself', 'Clean, fast. The boy steps back.', 'He hands you the sticks without a smile.', 0, 1),
       k('clap', 'hold', 'Clap the boy along, fast', 'The boy freezes. He stops drumming.', 'He keeps the skin tight, eyes on his hands.', -1, -1)]},
+  {id: 'shachor', name: 'Shachor', role: 'the big man with the hall keys', sex: 'm', kind: 'real', club: 'hapoel-tel-aviv', off: 24, from: 12, to: 41, at: 'workshop', motion: 'fold', look: L(S3, BK, RU, BK, {tall: true}),
+    want: 'The hall open on time, the cloth up, and the work done by whoever turned up.', hands: 'A bundle of hall keys on one finger, a folded cloth the size of a living room under his arm.', warms: 'Hands that carried something unglamorous.', cools: 'Anyone who stands in the doorway.',
+    see: 'Shachor, keys on one finger', title: 'I remember hands', say: 'A big man in a red tracksuit. “You. Yes, you. Are you carrying, or are you standing in my doorway?”',
+    picks: [k('carry', 'hold', 'Take the other end of the cloth', 'Half an hour of folding. He doesn’t thank you. He remembers your hands.', 'He tosses you the cloth’s corner without looking.', 2, 2),
+      k('door', 'rail', 'Step out of the doorway', '“Better.” He walks past with the cloth.', 'He nods at the doorway: you know now.', 0, 1),
+      k('ask', 'dial', 'Ask what the cloth is for', '“For Saturday. Questions after. Carry now.”', 'He holds up a finger: questions after.', 1, 0)]},
+  {id: 'omer-hermesh', name: 'Omer', role: 'the one with the record under his arm', sex: 'm', kind: 'real', club: 'hapoel-tel-aviv', off: 3, from: 19, to: 48, at: 'media', motion: 'read', look: L(S1, BK, BK, DN),
+    want: 'If you’re going to do something, do it with good music.', hands: 'A record under his arm, always, as if it were a ticket.', warms: 'Someone who listens to the B-side.', cools: 'Noise mistaken for music.',
+    see: 'Omer, a record under his arm', title: 'With good music', say: 'He holds up the record. “If we’re doing something, it’s with good music. Which side first?”',
+    picks: [k('b-side', 'dial', 'The B-side', 'He grins. The B-side is the one he loves.', 'He turns the record to the B-side as you come in.', 2, 2),
+      k('a-side', 'paper', 'The A-side', '“Safe.” He plays it anyway, loud.', 'He plays the A-side, teasing you.', 1, 0),
+      k('quiet', 'hold', 'Ask him to play what he’d play alone', 'Something nobody knows. He watches you listen.', 'He saves a record for you.', 2, 1)]},
   {id: 'organiser', name: 'Michel', role: 'the man with the bus list', sex: 'm', kind: 'fiction', off: 22, from: 12, to: 22, at: 'station', motion: 'write', look: L(S3, BK, NV, KH, {beard: true}),
     want: 'Every seat a name, every name a seat, and the bus away on the minute.', hands: 'Counts heads twice and writes once, in ink.', warms: 'Somebody who says “I can’t” before half past six, not after.', cools: '“Everybody’s probably coming.”',
     see: 'The organiser, a biro behind his ear', title: 'Names, not “friends”', say: 'He doesn’t look up from the notebook. “If you’re on my list, you’re on my list. If you’re not, say so. Don’t make me guess.”',
@@ -326,7 +341,7 @@ export const CAST_BOOK: readonly CastEntry[] = [
 ]
 
 /** the register's documented real people: no body, no meeting, no invented line; public record only, via the archive */
-export const DOCUMENTED: readonly string[] = ['michel', 'omer-hermesh', 'shachor', 'shalom-tikva', 'shavit-elimelech', 'shaul-eisenberg', 'eli-tabib', 'ofer-yannay']
+export const DOCUMENTED: readonly string[] = ['michel', 'shalom-tikva', 'shavit-elimelech', 'shaul-eisenberg', 'eli-tabib', 'ofer-yannay']
 /** in the street already, by cast.ts (their beats are missions, talks and the two home scenes below) */
 export const IN_STREET: readonly string[] = ['pogi', 'kobi', 'ofir', 'shopkeeper', 'neighbour', 'batya']
 /** the source register, all 57 (02_CHARACTER_BIBLE.md "Canonical cast register") */
@@ -369,6 +384,7 @@ export function afterPick(flags: Readonly<Record<string, string | number | boole
 export function castBookName(club: string, c: CastEntry, word: (k: string) => string): string | null {
   if (!c.name) return null
   if (club === 'hapoel-tel-aviv') return c.name
+  if (c.kind === 'real') return null
   const key = `hood.cast.club.${club}.${c.id}`, v = word(key)
   return v && v !== key ? v : null
 }

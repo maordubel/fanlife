@@ -23,6 +23,7 @@ import {ARCS_YOUNG} from './arcs-young'
 import {ARCS_GROWN} from './arcs-grown'
 import {WORKER_ADULT} from './worker-adult'
 import {DRAMA_KEEPS} from './keeps'
+import {WORKER_NOTE_WORDS} from './worker'
 export {DRAMA_KEEPS} from './keeps'
 
 export type {Drama, DChoice, DLine} from './types'
@@ -37,7 +38,10 @@ export const dramaFlag = (id: string) => `dr:${id}`
 export const dramaWeekFlag = (who: string) => `dr-week:${who}`
 export const affFlag = (who: string) => `aff:${who}`, trustFlag = (who: string) => `trust:${who}`
 export const memFlag = (who: string, ev: string) => `mem:${who}:${ev}`
-export const dramaById = (id: string): Clubbed | null => DRAMAS.find(d => d.id === id) ?? null
+/** dramas built while playing (THE WORKER's conversations, worker.ts), by id, so a choice finds its drama again */
+const BUILT = new Map<string, Clubbed>()
+export const registerBuilt = (d: Clubbed): void => { BUILT.set(d.id, d) }
+export const dramaById = (id: string): Clubbed | null => DRAMAS.find(d => d.id === id) ?? BUILT.get(id) ?? null
 /** the fares the dramas quote, in the game's own coins (the same scale as the away trip's) */
 export const FARES: Readonly<Record<string, string>> = {fare: '2', fare2: '4'}
 
@@ -79,19 +83,19 @@ export function dramaScript(d: Drama, s: S): TalkScript {
   const opts = openChoices(d, s)
   d.lines.forEach((l, i) => {
     const last = i === d.lines.length - 1
-    nodes[`n${i}`] = node(`n${i}`, giver, l, lineKey(d.id, i), last ? null : `n${i + 1}`,
-      last ? opts.map(({c, short}) => ({key: choiceKey(d.id, c.id, short), to: (short ? c.short!.lines : c.lines).length ? `r.${c.id}.0` : null, effect: `${DRAMA_EFFECT}${d.id}:${c.id}${short ? '!short' : ''}` as const})) : undefined)
+    nodes[`n${i}`] = node(`n${i}`, giver, l, l.key ?? lineKey(d.id, i), last ? null : `n${i + 1}`,
+      last ? opts.map(({c, short}) => ({key: (!short && c.key) || choiceKey(d.id, c.id, short), to: (short ? c.short!.lines : c.lines).length ? `r.${c.id}.0` : null, effect: `${DRAMA_EFFECT}${d.id}:${c.id}${short ? '!short' : ''}` as const})) : undefined)
   })
   for (const {c, short} of opts) {
     const ls = short ? c.short!.lines : c.lines
-    ls.forEach((l, i) => { nodes[`r.${c.id}.${i}`] = node(`r.${c.id}.${i}`, giver, l, replyKey(d.id, c.id, i, short), i < ls.length - 1 ? `r.${c.id}.${i + 1}` : null) })
+    ls.forEach((l, i) => { nodes[`r.${c.id}.${i}`] = node(`r.${c.id}.${i}`, giver, l, l.key ?? replyKey(d.id, c.id, i, short), i < ls.length - 1 ? `r.${c.id}.${i + 1}` : null) })
   }
   // a street person's drama is filmed on him; anybody else's is told on the glass (no two-shot of the wrong body)
   return {who: giver, start: 'n0', nodes, narration: !isStreet(d.who)}
 }
 
 /* ─────────── what a choice leaves ─────────── */
-export type DramaOutcome = {fx: Effect[]; act: ActId | null; bridge: BridgeId | null; noteKey: string; night: string | null; drama: string; choice: string}
+export type DramaOutcome = {fx: Effect[]; act: ActId | null; bridge: BridgeId | null; noteKey: string; night: string | null; drama: string; choice: string; /** THE WORKER's conversation that follows */ next?: string}
 export function parseDramaEffect(e: string): {id: string; choice: string; short: boolean} | null {
   if (!e.startsWith(DRAMA_EFFECT)) return null
   const [id, rest] = e.slice(DRAMA_EFFECT.length).split(':')
@@ -121,7 +125,7 @@ export function dramaChoose(d: Clubbed, choiceId: string, short: boolean, s: S &
   // how he lived the night: kept as it was, never upgraded (rule: no fabricated attendance)
   const pres = sh ? sh.presence : c.presence
   if (pres) fx.push({flag: `pres:${d.id}`, v: pres})
-  return {fx, act: sh ? null : c.act ?? null, bridge: sh ? null : c.bridge ?? null, noteKey: `${choiceKey(d.id, c.id, !!sh)}.note`, night: d.night ?? null, drama: d.id, choice: c.id}
+  return {fx, act: sh ? null : c.act ?? null, bridge: sh ? null : c.bridge ?? null, noteKey: (!sh && c.noteKey) || `${choiceKey(d.id, c.id, !!sh)}.note`, night: d.night ?? null, drama: d.id, choice: c.id, ...(!sh && c.next ? {next: c.next} : {})}
 }
 /** an act inside a drama has finished: what its tier leaves, and the line that says it */
 export function dramaActDone(d: Drama, choiceId: string, tier: 'clean' | 'scrappy' | 'missed', s: S): {fx: Effect[]; key: string | null} {
@@ -144,7 +148,7 @@ export function dramaStay(who: string, flags: Readonly<Record<string, unknown>>)
 
 /* ─────────── words ─────────── */
 export function dramaWords(): Record<string, string> {
-  const out: Record<string, string> = {'dr.who.n': '', 'dr.who.interviewer': 'The interviewer', 'dr.who.all': 'Everyone', 'dr.who.shachor': 'Shachor', 'dr.who.ilan': 'Ilan',
+  const out: Record<string, string> = {...WORKER_NOTE_WORDS, 'dr.who.n': '', 'dr.who.interviewer': 'The interviewer', 'dr.who.all': 'Everyone', 'dr.who.shachor': 'Shachor', 'dr.who.ilan': 'Ilan',
     'dr.see': '{name} · {title}', 'dr.see.street': '{name} wants a word', 'dr.after': 'What stayed'}
   for (const d of DRAMAS) {
     out[`dr.${d.id}.title`] = d.title

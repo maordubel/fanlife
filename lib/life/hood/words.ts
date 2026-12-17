@@ -333,6 +333,9 @@ const EN = {
 export type HoodKey = keyof typeof EN
 export const HOOD_WORDS: Record<string, string> = {...EN, ...STREET_PEOPLE_WORDS, ...castBookWords(), ...dramaWords(), ...CAST_WORDS, ...HUD_WORDS, ...MAP_WORDS, ...REVEAL_WORDS, ...CINE_WORDS, ...CINEMA_WORDS, ...DRIVE_WORDS, ...GUIDE_WORDS, ...CITY_WORDS, ...VENUE_WORDS, ...FIRST_USE_WORDS, ...PLAYER_GUIDE_WORDS}
 
+/** words that arrive later (THE WORKER's conversations, loaded on its club only: story/drama/worker.ts) */
+export const addHoodWords = (w: Record<string, string>): void => { Object.assign(HOOD_WORDS, w) }
+
 export function hoodWord(key: HoodKey | string, vars: Record<string, string> = {}): string {
   const s = HOOD_WORDS[key] ?? key
   return s.replace(/\{(\w+)\}/g, (_, k: string) => vars[k] ?? `{${k}}`)
