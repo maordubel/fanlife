@@ -1841,11 +1841,13 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
       // turn, and keep the silhouette near the centre in portrait orientation.
       const followCity = realCity && !famDriving && !busRide
       const pace = Math.min(7, sp)
-      const outside = followCity ? {back: (child ? 3.65 : 4.15) + pace * 0.10, high: (child ? 2.22 : 2.55) + pace * 0.025,
-        side: 0.30, ahead: 3.0, lookY: child ? 0.72 : 0.92, fov: 55 + pace * 0.75} : chaseRig(true, child, sp)
-      const insideRig = followCity ? {back: 2.65 + pace * 0.04, high: child ? 1.68 : 1.96,
-        side: 0.13, ahead: 1.35, lookY: child ? 0.70 : 0.92, fov: 58 + pace * 0.45} : roomRig(child, sp)
-      const rig0 = mixRig(outside, insideRig, inK * inK * (3 - 2 * inK)), rig = famDriving || busRide ? {...rig0, back: rig0.back * (busRide ? 3.2 : 2.3), high: rig0.high * (busRide ? 2.2 : 1.7)} : rig0, back = rig.back, high = rig.high
+      const outside = {back: (child ? 3.65 : 4.15) + pace * 0.10, high: (child ? 2.22 : 2.55) + pace * 0.025,
+        side: 0.30, ahead: 3.0, lookY: child ? 0.72 : 0.92, fov: 55 + pace * 0.75}
+      const insideRig = {back: 2.65 + pace * 0.04, high: child ? 1.68 : 1.96,
+        side: 0.13, ahead: 1.35, lookY: child ? 0.70 : 0.92, fov: 58 + pace * 0.45}
+      const roomMix = inK * inK * (3 - 2 * inK)
+      const rig0 = followCity ? mixRig(outside, insideRig, roomMix) : mixRig(chaseRig(true, child, sp), roomRig(child, sp), roomMix)
+      const rig = famDriving || busRide ? {...rig0, back: rig0.back * (busRide ? 3.2 : 2.3), high: rig0.high * (busRide ? 2.2 : 1.7)} : rig0, back = rig.back, high = rig.high
       // (over the shoulder by as much as the screen is wide: on an upright phone the offset is narrower, so he is never at its edge)
       const side = rig.side * Math.min(1, cam.aspect)
       // the flat keeps its walls and its ceiling: he is IN a room (the lens is close enough to stay inside it, a short
