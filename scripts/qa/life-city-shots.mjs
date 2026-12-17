@@ -1,0 +1,55 @@
+/**
+ * LIFE · the city district (round 1): screenshots of the hood on each prototype club's real streets, for the owner's
+ * review. The hero is set down at the real rooms' doors one after another. Output: $QA_OUT/<club>-<n>-<room>.jpg + report.json.
+ */
+import {chromium} from 'playwright'
+import {spawn} from 'node:child_process'
+import {mkdirSync, mkdtempSync, writeFileSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import path from 'node:path'
+
+const port = '3251', base = `http://127.0.0.1:${port}`, KEY = 'qa-owner-key-0123456789abc'
+const out = process.env.QA_OUT || '/tmp/life-city'; mkdirSync(out, {recursive: true})
+const data = mkdtempSync(path.join(tmpdir(), 'fanlife-c-'))
+const server = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'start', '-p', port], {env: {...process.env, FAN_LIFE_ADMIN_KEY: KEY, FAN_LIFE_DATA_DIR: data}, stdio: ['ignore', 'pipe', 'pipe']})
+const sleep = ms => new Promise(r => setTimeout(r, ms))
+const rep = {}
+let browser
+try {
+  for (let n = 0; n < 240; n++) { try { if ((await fetch(base)).status < 500) break } catch {} await sleep(500) }
+  browser = await chromium.launch({args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']})
+  const login = await browser.newContext(); const lp = await login.newPage()
+  await lp.goto(base + '/master/login', {waitUntil: 'load'}); await lp.fill('#owner-key', KEY)
+  await Promise.all([lp.waitForURL(u => !String(u).includes('/login'), {timeout: 120000}), lp.click('button[type=submit]')])
+  const cookies = await login.cookies(); await login.close()
+  for (const club of (process.env.QA_CLUBS || 'panathinaikos,hapoel-tel-aviv').split(',')) {
+    const r = rep[club] = {errors: [], shots: []}
+    const ctx = await browser.newContext({viewport: {width: 960, height: 600}, deviceScaleFactor: 1})
+    await ctx.addCookies(cookies)
+    await ctx.addInitScript(() => { try { localStorage.setItem('fanlife.life.hood.settings.v1', JSON.stringify({sound: false, quality: 'high', voices: false, captions: false})) } catch {} })
+    const page = await ctx.newPage()
+    page.on('pageerror', e => r.errors.push(String(e).slice(0, 300)))
+    const ev = (fn, ...a) => page.evaluate(fn, ...a).catch(e => { r.errors.push('eval ' + String(e).slice(0, 200)); return null })
+    await page.goto(`${base}/qa/life-world?club=${club}&start=play&quality=high&clock=12:30&city=1`, {waitUntil: 'domcontentloaded', timeout: 180000})
+    await page.waitForFunction(() => !!window.__hood && !!window.__hoodShell, null, {timeout: 300000, polling: 1000}); await sleep(8000)
+    for (let k = 0; k < 10; k++) { await page.keyboard.press('Escape').catch(() => {}); await ev(() => { const b = [...document.querySelectorAll('button')].filter(b => b.offsetParent).find(b => /not now|continue|got it|skip|carry on|walk on|back to the street|later|close/i.test(b.textContent || '')); b?.click() }); await sleep(900) }
+    r.info = await ev(() => { const h = window.__hood; return {city: !!h.level.hood?.city, paths: h.level.paths?.length ?? 0, cars: h.level.cars.length, start: h.level.start, goal: h.level.goal} })
+    const rooms = await ev(() => window.__hood.level.hood.city.district.rooms.map(q => ({id: q.id, door: q.door, face: q.face})))
+    const want = ['home', 'kiosk', 'corner', 'cafe', 'bus', 'pitch', 'school', 'park', 'club-store', 'ground']
+    let n = 0
+    await page.screenshot({path: path.join(out, `${club}-${n++}-start.jpg`), type: 'jpeg', quality: 82, timeout: 300000})
+    for (const id of want) {
+      const q = (rooms || []).find(x => x.id === id); if (!q) continue
+      // stand on the pavement a few metres out from the door, facing along the street
+      await ev(q => { const s = window.__hood.sim; s.x = q.door.x - q.face.x * 3; s.z = q.door.z - q.face.z * 3; s.vx = 0; s.vz = 0 }, q)
+      await sleep(7000)
+      const f = path.join(out, `${club}-${n++}-${id}.jpg`)
+      await page.screenshot({path: f, type: 'jpeg', quality: 82, timeout: 300000}); r.shots.push(f)
+      r[id] = await ev(() => ({x: window.__hood.sim.x, z: window.__hood.sim.z}))
+    }
+    await ctx.close()
+  }
+} catch (e) { rep.fatal = String(e).slice(0, 500) } finally {
+  writeFileSync(path.join(out, 'report.json'), JSON.stringify(rep, null, 1))
+  await browser?.close(); server.kill('SIGTERM')
+}

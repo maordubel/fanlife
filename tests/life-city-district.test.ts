@@ -25,3 +25,25 @@ describe('LIFE city district (real map, 17.12.2026)', () => {
     }
   })
 })
+
+describe('the hood on the real district (round 1)', async () => {
+  const {hoodLevel} = await import('@/lib/life/hood/level')
+  const {cityLevel} = await import('@/lib/life/hood/district/level')
+  const {inArea} = await import('@/lib/life/rush/level')
+  for (const id of CLUBS) it(`${id}: start, goal, rooms and people stand where he can walk`, () => {
+    const d = JSON.parse(readFileSync(`public/life/city/${id}.json`, 'utf8')) as District
+    const base = hoodLevel({id, skin: {} as never, cast: {}, given: {}, nights: {}, things: null, born: 1980} as never, 1)
+    const l = cityLevel(base, d, 1)
+    expect(l.paths!.length).toBeGreaterThan(200)
+    expect(l.crossings).toEqual([])
+    expect(inArea(l, l.start.x, l.start.z)).toBe(true)
+    expect(inArea(l, l.goal.x, l.goal.z)).toBe(true)
+    // every room's door is walkable from the street
+    const doors = [l.hood!.home!.door, ...Object.values(l.hood!.venues ?? {}).map(v => v!.door), l.hood!.shops!.club.door, l.hood!.shops!.fanlife.door]
+    for (const p of doors) expect(inArea(l, p.x, p.z), JSON.stringify(p)).toBe(true)
+    // the walk to the ground is the real length
+    expect(l.length).toBeGreaterThan(id === 'hapoel-tel-aviv' ? 900 : 450)
+    expect(l.cars.length).toBeGreaterThan(20)
+    for (const p of l.hood!.people) expect(Math.hypot(p.x - l.start.x, p.z - l.start.z)).toBeLessThan(600)
+  })
+})

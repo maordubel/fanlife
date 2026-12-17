@@ -16,6 +16,7 @@ import {markFor} from '@/lib/brand/logos'
 import {clubLife} from '@/lib/clubs/life/pack'
 import {isOwner} from '@/lib/features-server'
 import {LIFE_SOON_PATH} from '@/lib/life/lock/paths'
+import {readDistrict} from '@/lib/life/hood/district/load'
 import {uiLocale} from '@/lib/clubs/locale'
 import {loadClub, resolveClubId} from '@/lib/clubs/resolver'
 import {evaluationMode} from '@/lib/master/mode'
@@ -32,7 +33,7 @@ export const metadata: Metadata = {title: en.metaTitle, robots: {index: false, f
  * director, the day that turns and the club's own archive nights. The room engine it replaced was removed on 1.12.2026
  * (owner: "from today only the new 3D version"). Preview opens it for every club; the real site for a published club.
  */
-export default async function Page({params, searchParams}: {params: {slug: string}; searchParams: {lang?: string; clock?: string; quality?: string}}) {
+export default async function Page({params, searchParams}: {params: {slug: string}; searchParams: {lang?: string; clock?: string; quality?: string; city?: string}}) {
   const preview = evaluationMode()
   // LIFE is closed to the public (owner, 24.11.2026): only the owner's session enters (the middleware already shows everyone else Coming soon)
   if (!(await lifeOpen())) redirect(LIFE_SOON_PATH)
@@ -54,11 +55,13 @@ export default async function Page({params, searchParams}: {params: {slug: strin
   // the Fitter's nights, and the nights the club's track stations stand on (lib/clubs/life/tracks.ts)
   const lifeNights = storyNights(rushView(club.data), born, undefined, life?.chapterNights)
   // and the nights the club's own screenplay scenes stand on (lib/clubs/life/local-nights.ts)
+  // the real district (round 1, owner review): `?city=1` stands the hood on the club's real streets where it has them
+  const district = searchParams.city === '1' ? await readDistrict(id) : null
   const hoodNights = {...lifeNights, ...localNights(rushView(club.data), born, lifeNights), ...trackNights(id)}
   return (
     <ClubSurface theme={club.data.theme} clubId={id} locale="en" tabbar={false}>
       <main id="main">
-        <HoodDoor mark={markFor(headers().get('host'), 192)} club={{id, things: {...lifeThings(club.data), shelf:shelfFor(club.data,n=>gateAccess(control,n,preview).allowed)}, skin: pack.skin, cast: pack.cast, given: pack.given, nights: hoodNights, legs: storyLegs(rushView(club.data), hoodNights), town: club.data.identity.city, born, country: club.data.identity.country}} quality={searchParams.quality === 'high' ? 'high' : searchParams.quality === 'lite' ? 'lite' : undefined} />
+        <HoodDoor district={district} mark={markFor(headers().get('host'), 192)} club={{id, things: {...lifeThings(club.data), shelf:shelfFor(club.data,n=>gateAccess(control,n,preview).allowed)}, skin: pack.skin, cast: pack.cast, given: pack.given, nights: hoodNights, legs: storyLegs(rushView(club.data), hoodNights), town: club.data.identity.city, born, country: club.data.identity.country}} quality={searchParams.quality === 'high' ? 'high' : searchParams.quality === 'lite' ? 'lite' : undefined} />
       </main>
     </ClubSurface>
   )

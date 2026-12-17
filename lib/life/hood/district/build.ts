@@ -25,7 +25,7 @@ export type StreetClass = 'primary' | 'secondary' | 'tertiary' | 'residential' |
 export type DStreet = {id: number; name: string | null; cls: StreetClass; /** carriageway width, metres */ road: number; /** pavement each side */ walk: number; oneway: boolean; p: V[]}
 export type DBuilding = {id: number; p: V[]; h: number; levels: number; kind: 'flat' | 'shop' | 'civic' | 'industrial'}
 export type DGreen = {id: number; kind: 'park' | 'pitch' | 'playground' | 'trees'; name: string | null; p: V[]}
-export type RoomId = 'home' | 'kiosk' | 'corner' | 'school' | 'pitch' | 'ground' | 'cafe' | 'club-store' | 'fanlife-store' | 'ticket' | 'station' | 'workshop' | 'park' | 'training' | 'office' | 'media' | 'business' | 'bus'
+export type RoomId = 'home' | 'kiosk' | 'corner' | 'school' | 'pitch' | 'ground' | 'cafe' | 'club-store' | 'fanlife-store' | 'ticket' | 'station' | 'workshop' | 'park' | 'training' | 'office' | 'media' | 'business' | 'bus' | 'adult-home' | 'flat-cheap' | 'flat-average' | 'flat-luxury'
 export type DRoom = {id: RoomId; basis: 'osm' | 'design' | 'profile'; osm: number | null; name: string | null
   /** the place itself (a shop's point, a school's middle) */ at: V
   /** where its door meets the street: on the pavement edge of the nearest street */ door: V
@@ -220,6 +220,13 @@ export function buildDistrict({osm, home, ground}: DistrictInput): District {
   put('training', pickOff(t => t.leisure === 'pitch' && !isGround(t), {x: gAt.x, z: gAt.z - 60}, 450), {x: gAt.x + 80, z: gAt.z - 60})
   put('office', pick(t => t.amenity === 'ticket' || /office/.test(t.building ?? ''), gAt, 300), {x: gAt.x - 50, z: gAt.z + 60})
   put('media', null, {x: gAt.x + 50, z: gAt.z + 70})
+  // the homes of his grown-up years: a flat of his own a few streets from his parents', and the three he can move to
+  // (cheap, average, the good one); none is a mapped place, so each takes a real block of flats on a real street
+  put('adult-home', null, along(0.15, -60))
+  put('flat-cheap', null, along(0.45, 90))
+  put('flat-average', null, along(0.25, -110))
+  const tall = buildings.filter(b => b.kind === 'flat' && !usedB.has(b.id)).sort((a, b) => b.levels - a.levels)[0]
+  put('flat-luxury', null, tall ? centroid(tall.p) : along(0.6, 120))
   // the corner where the mate waits: the real crossing nearest a third of the way (a traffic light if there is one)
   const corner = rooms.find(r => r.id === 'corner')!
   const sig = signals.reduce<V | null>((b, q) => !b || dist(q, along(0.3)) < dist(b, along(0.3)) ? q : b, null)
