@@ -183,7 +183,7 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   }
   {
     const g = keep(new THREE.PlaneGeometry(1.15, 1.55)), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), one = new THREE.Vector3(1, 1, 1), at = new THREE.Vector3()
-    const mk = (mat: THREE.Material, list: typeof wins) => { const im = new THREE.InstancedMesh(g, mat, Math.max(1, list.length)); list.forEach((w, i) => { q.setFromAxisAngle(up, w.ry); im.setMatrixAt(i, m4.compose(at.set(w.x, w.y, w.z), q, one)) }); im.count = list.length; im.frustumCulled = false; G.add(im); return im }
+    const mk = (mat: THREE.Material, list: typeof wins) => { const cells = new Map<string, typeof wins>(); for (const w of list) { const k = Math.floor(w.x / 96) + ':' + Math.floor(w.z / 96); const cell = cells.get(k); if (cell) cell.push(w); else cells.set(k, [w]) } for (const cell of cells.values()) { const im = keep(new THREE.InstancedMesh(g, mat, cell.length)); cell.forEach((w, i) => { q.setFromAxisAngle(up, w.ry); im.setMatrixAt(i, m4.compose(at.set(w.x, w.y, w.z), q, one)) }); im.computeBoundingSphere(); G.add(im) } }
     mk(keep(new THREE.MeshBasicMaterial({color: new THREE.Color('#ffb27a').multiplyScalar(x.night ? 1.6 : 0.9), toneMapped: false})), wins.filter(w => w.lit && w.warm))
     mk(keep(new THREE.MeshBasicMaterial({color: new THREE.Color('#9ec2ff').multiplyScalar(x.night ? 1.3 : 0.8), toneMapped: false})), wins.filter(w => w.lit && !w.warm))
     mk(keep(new THREE.MeshStandardMaterial({color: x.night ? '#2a2f3c' : '#5d6b7d', roughness: 0.2, metalness: 0.5})), wins.filter(w => !w.lit))
@@ -211,7 +211,7 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
     const heads = new THREE.InstancedMesh(keep(new THREE.SphereGeometry(0.22, 10, 8)), keep(new THREE.MeshBasicMaterial({color: new THREE.Color('#ffd9b8').multiplyScalar(x.night ? 3.2 : 1), toneMapped: false})), Math.max(1, lamps.length))
     const m4 = new THREE.Matrix4()
     lamps.forEach((l, i) => { poles.setMatrixAt(i, m4.makeTranslation(l.x, 3.25, l.z)); heads.setMatrixAt(i, m4.makeTranslation(l.x, 6.55, l.z)) })
-    poles.count = heads.count = lamps.length; poles.frustumCulled = heads.frustumCulled = false; G.add(poles, heads)
+    poles.count = heads.count = lamps.length; poles.computeBoundingSphere(); heads.computeBoundingSphere(); G.add(poles, heads)
   }
 
   dressMarkings(x, G, d)
@@ -232,9 +232,19 @@ const M4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), E3 = new THREE.Euler
 type Put = {x: number; y: number; z: number; ry?: number; rx?: number; rz?: number; sx?: number; sy?: number; sz?: number}
 function batch(G: THREE.Group, keep: DistrictCtx['keep'], g: THREE.BufferGeometry, m: THREE.Material, list: Put[], shadow = false, name = '') {
   if (!list.length) return
-  const im = new THREE.InstancedMesh(keep(g), m, list.length)
-  list.forEach((p, i) => { Q.setFromEuler(E3.set(p.rx ?? 0, p.ry ?? 0, p.rz ?? 0, 'YXZ')); im.setMatrixAt(i, M4.compose(P3.set(p.x, p.y, p.z), Q, S3.set(p.sx ?? 1, p.sy ?? 1, p.sz ?? 1))) })
-  im.castShadow = shadow; im.receiveShadow = true; im.frustumCulled = false; im.name = name; G.add(im)
+  keep(g)
+  const cells = new Map<string, Put[]>()
+  for (const p of list) {
+    const key = Math.floor(p.x / 96) + ':' + Math.floor(p.z / 96)
+    const cell = cells.get(key)
+    if (cell) cell.push(p); else cells.set(key, [p])
+  }
+  for (const cell of cells.values()) {
+    const im = keep(new THREE.InstancedMesh(g, m, cell.length))
+    cell.forEach((p, i) => { Q.setFromEuler(E3.set(p.rx ?? 0, p.ry ?? 0, p.rz ?? 0, 'YXZ')); im.setMatrixAt(i, M4.compose(P3.set(p.x, p.y, p.z), Q, S3.set(p.sx ?? 1, p.sy ?? 1, p.sz ?? 1))) })
+    im.computeBoundingSphere()
+    im.castShadow = shadow; im.receiveShadow = true; im.frustumCulled = true; im.name = name; G.add(im)
+  }
 }
 /** points every `step` metres along a polyline, `off` to the left of travel, with the way it heads */
 function every(p: V[], step: number, off: number, start = step / 2): {x: number; z: number; ry: number; nx: number; nz: number}[] {
@@ -877,7 +887,7 @@ async function dressPictures(x: DistrictCtx, G: THREE.Group, walls: PicWall[], d
   for (const [i, g] of byPic) {
     const geom = new THREE.BufferGeometry()
     geom.setAttribute('position', new THREE.Float32BufferAttribute(g.pos, 3)); geom.setAttribute('uv', new THREE.Float32BufferAttribute(g.uv, 2)); geom.setIndex(g.idx); geom.computeVertexNormals()
-    const mesh = new THREE.Mesh(x.keep(geom), srcs[i]!.m); mesh.receiveShadow = true; mesh.frustumCulled = false; mesh.name = 'district-facade-' + srcs[i]!.p.stem; G.add(mesh)
+    const mesh = new THREE.Mesh(x.keep(geom), srcs[i]!.m); mesh.receiveShadow = true; mesh.frustumCulled = true; mesh.name = 'district-facade-' + srcs[i]!.p.stem; G.add(mesh)
   }
 }
 
@@ -963,10 +973,10 @@ function dressTownFronts(x: DistrictCtx, G: THREE.Group, walls: Wall[], d: Distr
       // packed, not hidden: an instance scaled to nothing still costs all its triangles
       let n = 0; const col = new THREE.Color()
       for (let i = 0; i < im.count; i++) { im.getMatrixAt(i, m4); p3.setFromMatrixPosition(m4); const s = slotAt(p3.z); if (!s) continue; im.setMatrixAt(n, m4.premultiply(s.M)); if (im.instanceColor) { im.getColorAt(i, col); im.setColorAt(n, col) } n++ }
-      im.count = n; im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; im.frustumCulled = false; return
+      im.count = n; im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; im.computeBoundingSphere(); im.frustumCulled = true; return
     }
     const ls = o as THREE.LineSegments
-    if (ls.isLineSegments) { const a = ls.geometry.attributes.position as THREE.BufferAttribute; for (let i = 0; i < a.count; i++) { p3.fromBufferAttribute(a, i); const s = slotAt(p3.z); if (s) { p3.applyMatrix4(s.M); a.setXYZ(i, p3.x, p3.y, p3.z) } } a.needsUpdate = true; ls.frustumCulled = false }
+    if (ls.isLineSegments) { const a = ls.geometry.attributes.position as THREE.BufferAttribute; for (let i = 0; i < a.count; i++) { p3.fromBufferAttribute(a, i); const s = slotAt(p3.z); if (s) { p3.applyMatrix4(s.M); a.setXYZ(i, p3.x, p3.y, p3.z) } } a.needsUpdate = true; ls.geometry.computeBoundingSphere(); ls.frustumCulled = true }
   })
   root.remove(fg); G.add(fg); fg.name = 'district-town-fronts'
   townUpdate = (sim, t, dt) => { try { town.update(sim, t, dt) } catch { /* the laundry keeps still */ } }
