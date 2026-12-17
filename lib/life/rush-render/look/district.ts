@@ -67,19 +67,32 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
     yard.position.set((b.x0 + b.x1) / 2, 0, (b.z0 + b.z1) / 2); yard.receiveShadow = true; G.add(yard)
   }
 
+  /* the sea past the shore: the mapped coastline pushed out to the horizon, seaward (its right) */
+  for (const c of d.coast ?? []) {
+    if (c.length < 2) continue
+    let nx = 0, nz = 0; for (let i = 1; i < c.length; i++) { nx += -(c[i]!.z - c[i - 1]!.z); nz += c[i]!.x - c[i - 1]!.x }
+    const L = Math.hypot(nx, nz) || 1, ox = nx / L * 3000, oz = nz / L * 3000
+    const ring = [...c, ...[...c].reverse().map(q => ({x: q.x + ox, z: q.z + oz}))]
+    const tri = THREE.ShapeUtils.triangulateShape(ring.map(q => new THREE.Vector2(q.x, q.z)), []), pos: number[] = [], idx: number[] = []
+    for (const q of ring) pos.push(q.x, -0.05, q.z)
+    for (const t of tri) idx.push(t[0]!, t[2]!, t[1]!)
+    const sea = new THREE.Mesh(keep(geo(pos, ring.flatMap(q => [q.x / 40, q.z / 40]), idx)), keep(new THREE.MeshStandardMaterial({color: '#2f5f7a', roughness: 0.18, metalness: 0.35, polygonOffset: true, polygonOffsetFactor: -3})))
+    sea.name = 'district-sea'; sea.receiveShadow = true; G.add(sea)
+  }
+
   /* green: parks, playgrounds and pitches (the ground's own pitch is the bowl's, drawn by the stand) */
   {
     const byKind: Record<string, {pos: number[]; idx: number[]}> = {}
     for (const g of d.green) {
       const p = open(g.p); if (p.length < 3) continue
       if (x.lots.some(l => p.every(q => q.x > l.x0 - 6 && q.x < l.x1 + 6 && q.z > l.z0 - 6 && q.z < l.z1 + 6))) continue
-      const k = g.kind === 'pitch' ? 'pitch' : g.kind === 'playground' ? 'playground' : 'park', a = (byKind[k] ??= {pos: [], idx: []})
+      const k = g.kind === 'pitch' ? 'pitch' : g.kind === 'playground' ? 'playground' : g.kind === 'beach' ? 'beach' : 'park', a = (byKind[k] ??= {pos: [], idx: []})
       const tri = THREE.ShapeUtils.triangulateShape(p.map(q => new THREE.Vector2(q.x, q.z)), [])
       const base = a.pos.length / 3, y = k === 'pitch' ? 0.035 : 0.025
       for (const q of p) a.pos.push(q.x, y, q.z)
       for (const t of tri) a.idx.push(base + t[0]!, base + t[2]!, base + t[1]!)
     }
-    const col: Record<string, string> = {park: '#5d6f47', pitch: '#4c6e3e', playground: '#8a7a64'}
+    const col: Record<string, string> = {park: '#5d6f47', pitch: '#4c6e3e', playground: '#8a7a64', beach: '#d9c9a0'}
     for (const [k, a] of Object.entries(byKind)) {
       const m = new THREE.Mesh(keep(geo(a.pos, a.pos.map((v, i) => (i % 3 === 0 ? v : v) / 6).filter((_, i) => i % 3 !== 1), a.idx)), keep(new THREE.MeshStandardMaterial({color: x.banned(col[k]!) ? '#6a6b60' : col[k], roughness: 1, polygonOffset: true, polygonOffsetFactor: -1})))
       m.receiveShadow = true; m.name = 'district-' + k; G.add(m)

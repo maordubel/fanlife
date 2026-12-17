@@ -24,7 +24,7 @@ type V = {x: number; z: number}
 export type StreetClass = 'primary' | 'secondary' | 'tertiary' | 'residential' | 'living' | 'pedestrian'
 export type DStreet = {id: number; name: string | null; cls: StreetClass; /** carriageway width, metres */ road: number; /** pavement each side */ walk: number; oneway: boolean; p: V[]}
 export type DBuilding = {id: number; p: V[]; h: number; levels: number; kind: 'flat' | 'shop' | 'civic' | 'industrial'}
-export type DGreen = {id: number; kind: 'park' | 'pitch' | 'playground' | 'trees'; name: string | null; p: V[]}
+export type DGreen = {id: number; kind: 'park' | 'pitch' | 'playground' | 'trees' | 'beach'; name: string | null; p: V[]}
 export type RoomId = 'home' | 'kiosk' | 'corner' | 'school' | 'pitch' | 'ground' | 'cafe' | 'club-store' | 'fanlife-store' | 'ticket' | 'station' | 'workshop' | 'park' | 'training' | 'office' | 'media' | 'business' | 'bus' | 'adult-home' | 'flat-cheap' | 'flat-average' | 'flat-luxury'
 export type DRoom = {id: RoomId; basis: 'osm' | 'design' | 'profile'; osm: number | null; name: string | null
   /** the place itself (a shop's point, a school's middle) */ at: V
@@ -39,6 +39,10 @@ export type District = {
   streets: DStreet[]; buildings: DBuilding[]; green: DGreen[]
   /** street crossings with traffic lights (real `traffic_signals`) */ signals: V[]
   rooms: DRoom[]
+  /** the way the walk goes, in the game's frame */
+  route: V[]
+  /** the mapped coastlines (the sea lies to the right of each) */
+  coast?: V[][]
 }
 
 const CLASS: Record<string, StreetClass> = {primary: 'primary', primary_link: 'primary', trunk: 'primary', secondary: 'secondary', secondary_link: 'secondary', tertiary: 'tertiary', tertiary_link: 'tertiary', residential: 'residential', unclassified: 'residential', living_street: 'living', pedestrian: 'pedestrian'}
@@ -48,6 +52,8 @@ const WALK: Record<StreetClass, number> = {primary: 3.5, secondary: 3, tertiary:
 /** the district's walkable window: this far either side of the home–ground line, and past each end */
 export const DISTRICT_SIDE = 420
 export const DISTRICT_PAST = 160
+/** the land kept either side of an owner's route */
+export const DISTRICT_ROUTE_SIDE = 240
 
 /** inside a polygon (even-odd) */
 export function inPoly(p: V[], q: V): boolean {
@@ -83,8 +89,7 @@ function simplify(p: V[], eps: number): V[] {
 }
 
 /** clip a polyline to a box, keeping each run inside as its own piece */
-function clipLine(p: V[], b: District['bounds']): V[][] {
-  const inside = (q: V) => q.x >= b.x0 && q.x <= b.x1 && q.z >= b.z0 && q.z <= b.z1
+function clipLine(p: V[], inside: (q: V) => boolean): V[][] {
   const out: V[][] = []; let cur: V[] = []
   for (let i = 0; i < p.length; i++) {
     const q = p[i]!
@@ -113,7 +118,8 @@ const kindOf = (t: OsmTags): DBuilding['kind'] => {
   return 'flat'
 }
 
-export type DistrictInput = {osm: OsmExtract; home: V; ground: V}
+/** `route`: the way the walk really goes (owner's choice), home first and the ground last; the district is the land either side of it. Absent, the straight line. */
+export type DistrictInput = {osm: OsmExtract; home: V; ground: V; route?: V[]}
 
 /** home and ground in the OSM extract's metres (x east, z south) from their latitude and longitude */
 export function toLocal(osm: OsmExtract, lat: number, lon: number): V {
@@ -121,21 +127,28 @@ export function toLocal(osm: OsmExtract, lat: number, lon: number): V {
   return {x: (lon - lon0) * kx, z: (lat0 - lat) * kz}
 }
 
-export function buildDistrict({osm, home, ground}: DistrictInput): District {
+export function buildDistrict({osm, home, ground, route: way}: DistrictInput): District {
   // turn so home→ground runs toward −z, home at the origin
   const ang = Math.atan2(ground.x - home.x, -(ground.z - home.z)) // bearing of the walk in the OSM frame (0 = −z)
   const c = Math.cos(ang), s = Math.sin(ang)
   const T = ([x, z]: [number, number]): V => { const dx = x - home.x, dz = z - home.z; return {x: Math.round((dx * c + dz * s) * 10) / 10, z: Math.round((-dx * s + dz * c) * 10) / 10} }
   const L = dist(home, ground)
-  const bounds = {x0: -DISTRICT_SIDE, x1: DISTRICT_SIDE, z0: -L - DISTRICT_PAST, z1: DISTRICT_PAST}
-  const inB = (q: V, pad = 0) => q.x >= bounds.x0 - pad && q.x <= bounds.x1 + pad && q.z >= bounds.z0 - pad && q.z <= bounds.z1 + pad
+  // the walk's line in the game's frame: the owner's route, or straight from home to the ground
+  const routeT = (way && way.length >= 2 ? way : [home, ground]).map(q => T([q.x, q.z]))
+  const curved = routeT.length > 2, SIDE = curved ? DISTRICT_ROUTE_SIDE : DISTRICT_SIDE
+  const bounds = curved
+    ? {x0: Math.min(...routeT.map(q => q.x)) - SIDE, x1: Math.max(...routeT.map(q => q.x)) + SIDE, z0: Math.min(...routeT.map(q => q.z)) - SIDE, z1: Math.max(...routeT.map(q => q.z)) + SIDE}
+    : {x0: -DISTRICT_SIDE, x1: DISTRICT_SIDE, z0: -L - DISTRICT_PAST, z1: DISTRICT_PAST}
+  const inB = (q: V, pad = 0) => curved ? nearestOn(routeT, q).d <= SIDE + pad : q.x >= bounds.x0 - pad && q.x <= bounds.x1 + pad && q.z >= bounds.z0 - pad && q.z <= bounds.z1 + pad
 
   const streets: DStreet[] = []
   for (const w of osm.ways) {
-    const cls = CLASS[w.t.highway ?? '']; if (!cls) continue
+    // a promenade mapped as a footway is still the city's promenade: walked like a pedestrian street
+    const prom = /promenade|esplanade|טיילת|παραλιακ/i.test((w.t.name ?? '') + ' ' + (w.t['name:en'] ?? '')) && /footway|path|cycleway/.test(w.t.highway ?? '')
+    const cls = prom ? 'pedestrian' : CLASS[w.t.highway ?? '']; if (!cls) continue
     if (w.t.area === 'yes') continue
     const p = w.p.map(T)
-    for (const run of clipLine(p, bounds)) streets.push({id: w.id, name: w.t['name:en'] ?? w.t.name ?? null, cls, road: Number(w.t.width) > 3 && cls !== 'pedestrian' ? Math.min(28, Number(w.t.width)) : ROAD[cls], walk: WALK[cls], oneway: w.t.oneway === 'yes', p: simplify(run, 0.6)})
+    for (const run of clipLine(p, q => inB(q))) streets.push({id: w.id, name: w.t['name:en'] ?? w.t.name ?? null, cls, road: Number(w.t.width) > 3 && cls !== 'pedestrian' ? Math.min(28, Number(w.t.width)) : ROAD[cls], walk: WALK[cls], oneway: w.t.oneway === 'yes', p: simplify(run, 0.6)})
   }
 
   const buildings: DBuilding[] = []
@@ -149,11 +162,32 @@ export function buildDistrict({osm, home, ground}: DistrictInput): District {
 
   const green: DGreen[] = []
   for (const w of osm.ways) {
-    const k = w.t.leisure === 'pitch' || w.t.leisure === 'stadium' ? 'pitch' : w.t.leisure === 'playground' ? 'playground' : w.t.leisure === 'park' || w.t.leisure === 'garden' || w.t.landuse === 'grass' || w.t.landuse === 'recreation_ground' ? 'park' : w.t.natural === 'wood' || w.t.natural === 'scrub' ? 'trees' : null
+    const k = w.t.natural === 'beach' ? 'beach' : w.t.leisure === 'pitch' || w.t.leisure === 'stadium' ? 'pitch' : w.t.leisure === 'playground' ? 'playground' : w.t.leisure === 'park' || w.t.leisure === 'garden' || w.t.landuse === 'grass' || w.t.landuse === 'recreation_ground' ? 'park' : w.t.natural === 'wood' || w.t.natural === 'scrub' ? 'trees' : null
     if (!k || w.p.length < 4) continue
     const p = simplify(w.p.map(T), 0.6); if (!inB(centroid(p))) continue
     green.push({id: w.id, kind: k, name: w.t['name:en'] ?? w.t.name ?? null, p})
   }
+
+  // the shore: each mapped coastline (land on its left, the sea on its right), drawn as the sea
+  // the mapped pieces are joined end to start into one shore; the longest run is the sea's edge (breakwaters and islets
+  // drawn on their own would throw the sea across the land)
+  const pieces = osm.ways.filter(w => w.t.natural === 'coastline').map(w => w.p.map(T))
+  const chains: V[][] = []
+  while (pieces.length) {
+    let c = pieces.shift()!, grew = true
+    while (grew) {
+      grew = false
+      for (let i = 0; i < pieces.length; i++) {
+        const q = pieces[i]!
+        if (dist(c[c.length - 1]!, q[0]!) < 0.6) { c = [...c, ...q.slice(1)]; pieces.splice(i, 1); grew = true; break }
+        if (dist(q[q.length - 1]!, c[0]!) < 0.6) { c = [...q, ...c.slice(1)]; pieces.splice(i, 1); grew = true; break }
+      }
+    }
+    chains.push(c)
+  }
+  const lenOf = (p: V[]) => p.reduce((a, q, i) => i ? a + dist(q, p[i - 1]!) : 0, 0)
+  const shore = chains.sort((a, b) => lenOf(b) - lenOf(a))[0]
+  const coast: V[][] = shore && lenOf(shore) > 300 && shore.some(q => inB(q, 400)) ? [simplify(shore, 1)] : []
 
   const signals = osm.nodes.filter(n => n.t.highway === 'traffic_signals').map(n => T(n.p)).filter(q => inB(q))
 
@@ -180,7 +214,17 @@ export function buildDistrict({osm, home, ground}: DistrictInput): District {
     if (best) taken.add(best.id)
     return best
   }
-  const along = (f: number, side = 0): V => ({x: G.x * f + side, z: G.z * f})
+  // a point a share of the way along the walk, `side` metres off it (+ to the left of the way, the inland side on a sea walk)
+  const routeLen = routeT.reduce((a, q, i) => i ? a + dist(q, routeT[i - 1]!) : 0, 0)
+  const along = (f: number, side = 0): V => {
+    let u = f * routeLen
+    for (let i = 1; i < routeT.length; i++) {
+      const a = routeT[i - 1]!, b = routeT[i]!, l = dist(a, b)
+      if (u <= l || i === routeT.length - 1) { const k = Math.min(1, u / (l || 1)), dx = (b.x - a.x) / (l || 1), dz = (b.z - a.z) / (l || 1); return {x: a.x + (b.x - a.x) * k + dz * side, z: a.z + (b.z - a.z) * k - dx * side} }
+      u -= l
+    }
+    return G
+  }
   const rooms: DRoom[] = []
   // a stand-in (no such place mapped) takes the nearest real building to the spot: never in a park, a pitch or the ground
   const usedB = new Set<number>()
@@ -214,7 +258,7 @@ export function buildDistrict({osm, home, ground}: DistrictInput): District {
   put('corner', null, along(0.3))
   put('ticket', null, {x: gAt.x + 14, z: gAt.z + 40}, st => st.cls !== 'residential')
   put('club-store', pick(t => /clothes|sports|gift/.test(t.shop ?? ''), {x: gAt.x, z: gAt.z + 120}, 300), {x: gAt.x + 30, z: gAt.z + 110}, st => st.cls !== 'residential')
-  put('fanlife-store', pick(t => /clothes|sports|gift|books|music|variety_store/.test(t.shop ?? ''), {x: gAt.x, z: gAt.z + 160}, 320), {x: gAt.x - 30, z: gAt.z + 150}, st => st.cls !== 'residential')
+  put('fanlife-store', pick(t => /clothes|sports|gift/.test(t.shop ?? ''), {x: gAt.x, z: gAt.z + 160}, 320), {x: gAt.x - 30, z: gAt.z + 150}, st => st.cls !== 'residential')
   const groundPoly = green.find(g => g.kind === 'pitch' && inPoly(g.p, gAt))?.p
   const pickOff = (test: (t: OsmTags) => boolean, near: V, max: number) => { const q = pick(t => test(t), near, max); if (q && groundPoly && inPoly(groundPoly, q.at)) { return pick(test, near, max) } return q }
   put('training', pickOff(t => t.leisure === 'pitch' && !isGround(t), {x: gAt.x, z: gAt.z - 60}, 450), {x: gAt.x + 80, z: gAt.z - 60})
@@ -232,5 +276,5 @@ export function buildDistrict({osm, home, ground}: DistrictInput): District {
   const sig = signals.reduce<V | null>((b, q) => !b || dist(q, along(0.3)) < dist(b, along(0.3)) ? q : b, null)
   if (sig && dist(sig, along(0.3)) < 220) Object.assign(corner, {at: sig, ...doorOf(sig), basis: 'osm' as const, dist: Math.round(dist(sig, H))})
 
-  return {club: osm.club, name: osm.name, licence: osm.licence, fetched: osm.fetched, turn: Math.round(ang * 180 / Math.PI * 10) / 10, origin: {x: home.x, z: home.z}, bounds, streets, buildings, green, signals, rooms}
+  return {coast, route: routeT, club: osm.club, name: osm.name, licence: osm.licence, fetched: osm.fetched, turn: Math.round(ang * 180 / Math.PI * 10) / 10, origin: {x: home.x, z: home.z}, bounds, streets, buildings, green, signals, rooms}
 }

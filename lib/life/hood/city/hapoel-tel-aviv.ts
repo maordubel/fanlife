@@ -4,8 +4,9 @@ import {osm, pack, wiki} from './src'
 
 export const HAPOEL_TEL_AVIV: CityProfile = {
   club: 'hapoel-tel-aviv', city: 'tel-aviv', district: 'jaffa',
-  // Shapira: the old working quarter of south Tel Aviv by the central bus station; from it the ground lies west, toward the sea
-  home: {id: 'shapira', at: [32.0512, 34.7735], basis: 'design', confidence: 2, sources: [wiki('Shapira_(Tel_Aviv)'), osm]},
+  // owner, 17.12.2026: home is between Ussishkin and Bloomfield, in the blocks between Bograshov and Shalom Aleichem; from
+  // it the walk goes down to the sea and south along the promenade to Jaffa and the ground
+  home: {id: 'bograshov', at: [32.0779, 34.7706], basis: 'design', confidence: 2, sources: [wiki('Bograshov_Street'), osm]},
   grounds: [
     {id: 'basa', to: 1961, at: [32.0525, 34.7614], axis: null, shape: 'box', stands: [], confidence: 3, sources: [wiki('Bloomfield_Stadium')]},
     {id: 'bloomfield', from: 1962, at: [32.0525, 34.7614], axis: null, shape: 'box', confidence: 3, sources: [wiki('Bloomfield_Stadium'), pack('hapoel-tel-aviv')],

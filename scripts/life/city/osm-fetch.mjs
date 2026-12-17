@@ -5,7 +5,7 @@
 import {writeFileSync, mkdirSync} from 'node:fs'
 
 const DISTRICTS = {
-  'hapoel-tel-aviv': {name: 'Shapira to Bloomfield, Tel Aviv-Yafo', s: 32.0440, w: 34.7520, n: 32.0620, e: 34.7830},
+  'hapoel-tel-aviv': {name: 'Bograshov to Bloomfield along the promenade, Tel Aviv-Yafo', s: 32.0470, w: 34.7480, n: 32.0830, e: 34.7800},
   'panathinaikos': {name: 'Ampelokipoi to Leoforos, Athens', s: 37.9810, w: 23.7470, n: 37.9940, e: 23.7690},
 }
 const MIRRORS = ['https://maps.mail.ru/osm/tools/overpass/api/interpreter', 'https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter']
