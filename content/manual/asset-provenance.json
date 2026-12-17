@@ -2576,6 +2576,27 @@
         "*.m4a",
         "manifest.json"
       ]
+    },
+    {
+      "key": "life-room-props",
+      "kind": "prop",
+      "origin": "free-licence",
+      "folder": "public/life/props",
+      "sourceUrl": "https://polyhaven.com/license",
+      "sourceTitle": "Poly Haven — 43 מודלים ברישיון CC0, כל אחד מדף הפריט שלו ב־polyhaven.com/a/<שם>; הרשימה, היוצרים וה־SHA-256 של הקובץ המקורי ב־public/life/props/manifest.json. נבנה ב־scripts/life/props/build.mjs, 17.12.2026",
+      "treatment": [
+        "simplify-mesh",
+        "resize",
+        "encode-webp",
+        "meshopt",
+        "de-yellow"
+      ],
+      "confidence": 2,
+      "noteHe": "הרהיטים האמיתיים של החדרים: ספה, כורסה, שולחנות, כיסאות, טלוויזיות, קומקום, ארגזים ועוד. כל פריט פושט עד תקציב משולשים, טקסטורות הוקטנו ל־256/512, מפות נורמל הוסרו בפריטים הקטנים, וכל צהוב הוסט לחום (חוק 8). הארגז והקופסה נצבעו מחדש כולם. המשחק אף פעם לא מחכה להם: הרהיט המצויר עומד עד שהאמיתי מגיע.",
+      "match": [
+        "*.glb",
+        "manifest.json"
+      ]
     }
   ]
 }
