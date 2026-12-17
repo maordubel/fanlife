@@ -240,6 +240,10 @@ export function HoodHost({club, district = null, mark = null, seed = 1, time = '
   const runRef = useRef<HoodRun | null>(null)
   if (!runRef.current || runRef.current.level !== level) runRef.current = startHood(level)
   const canvasRef = useRef<HTMLCanvasElement | null>(null), stageRef = useRef<Stage | null>(null)
+  // A quick tap can begin and end between fixed simulation steps. Consume its
+  // leading edge exactly once, without extending held movement on release.
+  const pendingMove = useRef(new Set<string>())
+  const stickPaint = useRef(false)
   const keys = useRef<Record<string, boolean>>({}), act = useRef(false), stick = useRef({id: -1, ox: 0, oy: 0, x: 0, y: 0})
   const camRef = useRef<'chase' | 'eyes'>('chase'), sprintRef = useRef(false)
   const hud = {arrow: useRef<HTMLElement | null>(null), dist: useRef<HTMLElement | null>(null), map: useRef<HTMLCanvasElement | null>(null), ring: useRef<SVGCircleElement | null>(null), clock: useRef<HTMLElement | null>(null), acts: useRef<HTMLDivElement | null>(null)}
@@ -470,7 +474,7 @@ export function HoodHost({club, district = null, mark = null, seed = 1, time = '
     const to = next.screen, was = shellRef.current.screen
     if (soundOn.current && to !== was) soundRef.current?.play(to === 'pause' || to === 'map' || to === 'bag' || to === 'settings' || to === 'help' ? 'open' : to === 'story' ? 'page' : to === 'dialogue' ? 'click' : to === 'playing' && (was === 'pause' || was === 'map' || was === 'bag') ? 'close' : to === 'jobdone' ? 'reveal' : '')
     shellRef.current = next
-    if (next.screen !== 'playing') { stick.current = {id: -1, ox: 0, oy: 0, x: 0, y: 0}; act.current = false; pgHold.current = false; keys.current = {}; sprintRef.current = false; setSprintOn(false); setStickAt(null) }
+    if (next.screen !== 'playing') { stick.current = {id: -1, ox: 0, oy: 0, x: 0, y: 0}; act.current = false; pgHold.current = false; keys.current = {}; pendingMove.current.clear(); stickPaint.current = false; sprintRef.current = false; setSprintOn(false); setStickAt(null) }
     setShell(next)
   }, [])
   /** the cloud copy, pushed behind the browser's (never waited for); a refused push keeps the life that has lived further */
@@ -1587,7 +1591,9 @@ export function HoodHost({club, district = null, mark = null, seed = 1, time = '
         if (start && !padRef.current.start && shellRef.current.screen === 'playing') go({t: 'open', to: 'pause'})
         padRef.current.a = a; padRef.current.start = start }
       // up on the stick is away from the lens (steer.ts): the frame is taken when he pushes and held while he holds
-      const raw = {x: (k.KeyD || k.ArrowRight ? 1 : 0) - (k.KeyA || k.ArrowLeft ? 1 : 0) + stick.current.x + gx, y: (k.KeyS || k.ArrowDown ? 1 : 0) - (k.KeyW || k.ArrowUp ? 1 : 0) + stick.current.y + gy}
+      const edge = pendingMove.current
+      const raw = {x: (k.KeyD || edge.has('KeyD') || k.ArrowRight || edge.has('ArrowRight') ? 1 : 0) - (k.KeyA || edge.has('KeyA') || k.ArrowLeft || edge.has('ArrowLeft') ? 1 : 0) + stick.current.x + gx, y: (k.KeyS || edge.has('KeyS') || k.ArrowDown || edge.has('ArrowDown') ? 1 : 0) - (k.KeyW || edge.has('KeyW') || k.ArrowUp || edge.has('ArrowUp') ? 1 : 0) + stick.current.y + gy}
+      edge.clear()
       rawRef.current = raw
       steerRef.current = steerFrame(steerRef.current, raw, stageRef.current?.viewYaw() ?? Math.PI)
       const {x, z} = toWorld(raw, steerRef.current.ref)
@@ -1600,6 +1606,13 @@ export function HoodHost({club, district = null, mark = null, seed = 1, time = '
       if (!stage) return
       const {sim} = run, scr = shellRef.current.screen
       const playing = scr === 'playing'
+      // The physics stick is live on every pointer event. Paint its latest
+      // position only once per frame, even on high-rate touchscreens.
+      if (stickPaint.current) {
+        stickPaint.current = false
+        const {id, x, y} = stick.current
+        if (id !== -1) setStickAt(s => s ? {...s, dx: x * 52, dy: y * 52} : s)
+      }
       // the day turns only while he is in the street: a menu, a card or a conversation never costs him the light
       if (playing && clockAt === undefined) clockRef.current = clockAfter(clockRef.current, real)
       // (a bridge's shot of another hour: last night, in `morning-after`)
@@ -1943,7 +1956,7 @@ export function HoodHost({club, district = null, mark = null, seed = 1, time = '
         shot: hallShot(lineInHall, playRef.current.state.flags['script:HALL.01:hall'] === 'door')}
       // (the street steps at 60 Hz and the screen draws at its own rate: the picture is drawn between the last two steps, so a
       // walk never judders on a 50, 90 or 120 Hz screen or when a step is skipped — owner, 16.12.2026: "smooth, smooth, smooth")
-      const pv = prevSim.current, k = Math.max(0, Math.min(1, acc / STEP))
+      const pv = prevSim.current, k = playing && real >= STEP * 2 ? 1 : Math.max(0, Math.min(1, acc / STEP))
       const shown = pv && Math.hypot(sim.x - pv.x, sim.z - pv.z) < 2 ? {...sim, x: pv.x + (sim.x - pv.x) * k, z: pv.z + (sim.z - pv.z) * k, heading: pv.heading + Math.atan2(Math.sin(sim.heading - pv.heading), Math.cos(sim.heading - pv.heading)) * k, t: pv.t + (sim.t - pv.t) * k} : sim
       stage.render(shown, {hall, cam: (playing || scr === 'dialogue') && !fm ? camRef.current : 'chase', ending: false, endT: 0, outcome: null, intro: 0, brief: isCrane(scr), film: fm?.frame ?? cold, arena: arenaRef.current, hood: {lens: playRef.current.plan ? focusOf(playRef.current)?.lens ?? null : null, chant: voiceRef.current, match: (() => { const Lm = liveM.current; return Lm && Lm.t0 !== null ? {tl: Lm.tl, sec: sim.t - Lm.t0} : null })(), courtBall: gameRef.current && level.hood?.court ? gameBall(gameRef.current, performance.now() / 1000, level.hood.court, sim) : threshRef.current && threshRef.current !== 'due' ? thresholdBall(threshRef.current, performance.now() / 1000) : null, doorScarf: doorScarfThere(playRef.current.state), shirt: hasThing(playRef.current.state, 'shirt'), kit: shirtRef.current, wear: wearRefK.current, way: playing ? wayRef.current : null, giver: (() => { if (!playing || playRef.current.plan) return null; const f = focusOf(playRef.current), q = f ? level.hood?.people.find(x => x.id === f.giver) : null; return q ? {x: q.x, z: q.z} : null })(), job: run.job, scarf: hasThing(playRef.current.state, 'scarf') && wearRef.current, street: playing ? streetNow() : null, amb: playing || scr === 'dialogue' ? a : null,
         talk: tn && feel && !tk!.script.narration ? {who: tn.who, key: `${tk!.script.who}:${tn.id}:${tn.line}`, mood: feel.mood, gesture: feel.gesture ?? null, you: feel.you, shot: feel.shot, beat: feel.beat ?? null, speak: typingRef.current ? 1 : 0} : null}}, live ? (isCrane(scr) && scr !== 'cutscene' && scr !== 'intro' ? Math.min(0.25, real * 2) : real) : 0)
@@ -1967,12 +1980,12 @@ export function HoodHost({club, district = null, mark = null, seed = 1, time = '
     const id = window.setInterval(() => { if (shellRef.current.screen === 'playing') persist() }, CHECKPOINT_MS)
     const away = () => {
       const h = onHide(shellRef.current.screen)
-      keys.current = {}
+      keys.current = {}; pendingMove.current.clear(); stickPaint.current = false
       if (h.save) persist(true)
       if (h.pause) { backRef.current = true; go({t: 'open', to: 'pause'}) }
     }
     const vis = () => { if (document.visibilityState === 'hidden') away() }
-    const blur = () => { keys.current = {} }
+    const blur = () => { keys.current = {}; pendingMove.current.clear(); stickPaint.current = false }
     // a link out of the game (archive, kits, album, trivia) is a checkpoint before he leaves: pagehide alone is not reliable on a phone
     const out = (e: MouseEvent) => { const a = (e.target as Element | null)?.closest?.('a[href]'); if (a && onHide(shellRef.current.screen).save) persist(true) }
     document.addEventListener('visibilitychange', vis); window.addEventListener('pagehide', away); window.addEventListener('blur', blur); document.addEventListener('click', out, true)
@@ -2010,6 +2023,7 @@ export function HoodHost({club, district = null, mark = null, seed = 1, time = '
       }
       if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return
       if (scr === 'playing') {
+        if (!e.repeat && /^(Key[WASD]|Arrow(Up|Down|Left|Right))$/.test(e.code)) pendingMove.current.add(e.code)
         keys.current[e.code] = true
         if (e.code === 'KeyV') setCam(c => c === 'chase' ? 'eyes' : 'chase')
         if (e.code === 'KeyE' || e.code === 'Space') { if (!e.repeat) { act.current = true; if (e.code === 'KeyE') pressAct(hud.acts.current, 'talk', {touch: false, reduced: reducedRef.current}) } e.preventDefault() }
@@ -2025,7 +2039,7 @@ export function HoodHost({club, district = null, mark = null, seed = 1, time = '
       }
     }
     const up = (e: KeyboardEvent) => { keys.current[translate(e.code, bindsRef.current)] = false; keys.current[e.code] = false }
-    const blur = () => { keys.current = {} }
+    const blur = () => { keys.current = {}; pendingMove.current.clear(); stickPaint.current = false }
     window.addEventListener('keydown', down); window.addEventListener('keyup', up); window.addEventListener('blur', blur)
     return () => { window.removeEventListener('keydown', down); window.removeEventListener('keyup', up); window.removeEventListener('blur', blur) }
   }, [go, finishIntro, endTalk, persist, nextBeat])
@@ -2037,7 +2051,7 @@ export function HoodHost({club, district = null, mark = null, seed = 1, time = '
     const d = Math.hypot(dx, dy), m = 52
     if (d > m) { dx *= m / d; dy *= m / d }
     stick.current.x = dx / m; stick.current.y = dy / m
-    setStickAt(s => s ? {...s, dx, dy} : s)
+    stickPaint.current = true
   }
   const onStickUp = (e: React.PointerEvent<HTMLDivElement>) => { if (e.pointerId !== stick.current.id) return; stick.current = {id: -1, ox: 0, oy: 0, x: 0, y: 0}; setStickAt(null) }
 
