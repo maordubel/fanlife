@@ -2576,6 +2576,39 @@
         "*.m4a",
         "manifest.json"
       ]
+    },
+    {
+      "key": "city-district-osm",
+      "kind": "document",
+      "origin": "free-licence",
+      "folder": "public/life/city",
+      "match": [
+        "*.json"
+      ],
+      "sourceUrl": "https://www.openstreetmap.org/copyright",
+      "sourceTitle": "OpenStreetMap contributors (ODbL 1.0) · Overture Maps Foundation / Microsoft ML Buildings (ODbL 1.0)",
+      "treatment": [
+        "none"
+      ],
+      "confidence": 2,
+      "noteHe": "המחוזות האמיתיים של LIFE (תל אביב, אתונה): רחובות, בניינים, ירוק וחוף מתוך OpenStreetMap, ועקבות בניינים חסרים מ־Overture. נבנה ב־scripts/life/city/district.ts. רישיון ODbL: נדרש קרדיט בעמוד המקורות."
+    },
+    {
+      "key": "city-textures-polyhaven",
+      "kind": "backdrop",
+      "origin": "free-licence",
+      "folder": "public/life/city",
+      "match": [
+        "tex/*.webp"
+      ],
+      "sourceUrl": "https://polyhaven.com/license",
+      "sourceTitle": "Poly Haven textures (CC0)",
+      "treatment": [
+        "resize",
+        "encode-webp"
+      ],
+      "confidence": 2,
+      "noteHe": "משטחי העיר: אספלט, מדרכות, טיילת, אבני ריצוף ביפו, טיח ובטון. CC0 מ־Poly Haven, הוקטנו ל־512 ב־scripts/life/city/textures.py."
     }
   ]
 }
