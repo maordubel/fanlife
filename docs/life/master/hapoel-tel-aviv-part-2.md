@@ -15,7 +15,7 @@
 - **Establishing shot:** Wide on Home (on Shalom Aleichem), the gold hour, 18:10, 2019. Slate: on Shalom Aleichem · the gold hour · 18:10 · 2019.
 - **Blocking:** Dad at Home; he comes in from the street side; nobody walks him there.
 - **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Dad and him, a two-shot at the hook. Close: on the turning point (“I wanted to check you know.”). Hold on Dad after each choice: the reply is the payoff, the face before the words.
-- **Important prop:** Bloomfield 2019 memory
+- **Important prop:** The ground memory
 - **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.06, the road holding the light.
 - **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
@@ -47,7 +47,7 @@
   > **Pogi:** “What do you remember?”
   > **Keren:** “That we waited for you here far too long.”
   - **What stays:** “They will remember it · Something for the Box.”
-  - **Effects:** keeps “Bloomfield 2019 memory” in the Box · Keren: fondness 1, trust 0
+  - **Effects:** keeps “The ground memory” in the Box · Keren: fondness 1, trust 0
 
 - **Stay home and ask Kobi to tell me when he’s back** `3`
   > **Dad:** “You’ll let me tell it without interrupting?”
@@ -1473,7 +1473,7 @@
 - **Establishing shot:** Wide on The workshop (on Yaavets), midday, 14:00, 2022. Slate: on Yaavets · midday · 14:00 · 2022.
 - **Blocking:** Efi at The workshop: Checks the work before he hands over a key; he comes in from the street side; nobody walks him there.
 - **Camera plan:** Wide: The workshop (on Yaavets) at 14:00. Medium: Efi and him, a two-shot at the hook. Close: on the turning point (“Good. Progress.”). Hold on Efi after each choice: the reply is the payoff, the face before the words.
-- **Important prop:** Basket 2022 memory
+- **Important prop:** Basket memory
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
 - **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
@@ -1504,7 +1504,7 @@
   > **Pogi:** “You’re timing me?”
   > **Efi:** “I know you.”
   - **What stays:** “Something for the Box.”
-  - **Effects:** the life remembers `w:basket2022` = invited_memory · keeps “Basket 2022 memory” in the Box
+  - **Effects:** the life remembers `w:basket2022` = invited_memory · keeps “Basket memory” in the Box
 
 - **Go out to eat and talk tomorrow** `3`
   > **Efi:** “Same place?”
@@ -1893,7 +1893,7 @@
 - **Establishing shot:** Wide on The corner (on Geula), midday, 14:00, 2023. Slate: on Geula · midday · 14:00 · 2023.
 - **Blocking:** Ofir at The corner; he comes in from the street side; nobody walks him there.
 - **Camera plan:** Wide: The corner (on Geula) at 14:00. Medium: Ofir and him, a two-shot at the hook. Close: on the turning point (“This night is real without inventing an ending for it.”). Hold on Ofir after each choice: the reply is the payoff, the face before the words.
-- **Important prop:** Derby 2023 score memory
+- **Important prop:** Derby score memory
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
 - **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 4 lines, on the last one; leaving is always open.
@@ -1916,7 +1916,7 @@
   > **Amit:** “This night.” Good.”
   > **Pogi:** “Even you can’t correct that.”
   - **What stays:** “Something for the Box.”
-  - **Effects:** keeps “Derby 2023 score memory” in the Box
+  - **Effects:** keeps “Derby score memory” in the Box
   - **Mini-game:** “One exposure” (`one-exposure`) — Frame them all, then press. How: Drag the frame to hold everyone. Press between blinks.
 
 - **Share the joy with someone who didn’t come** `2`
@@ -2368,7 +2368,7 @@
 - **Establishing shot:** Wide on The workshop (on Yaavets), midday, 14:00, 2025. Slate: on Yaavets · midday · 14:00 · 2025.
 - **Blocking:** Efi at The workshop: Checks the work before he hands over a key; he comes in from the street side; nobody walks him there.
 - **Camera plan:** Wide: The workshop (on Yaavets) at 14:00. Medium: Efi and him, a two-shot at the hook. Close: on the turning point (“Of course you have.”). Hold on Efi after each choice: the reply is the payoff, the face before the words.
-- **Important prop:** Eurocup 2025 photo · Eurocup 2025 trip
+- **Important prop:** Eurocup photo · Eurocup trip
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
 - **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
@@ -2392,7 +2392,7 @@
   > **Yosef:** “Not all of us were there for every moment.”
   > **Pogi:** “But here’s who’s here now.”
   - **What stays:** “They will remember it · Something for the Box.”
-  - **Effects:** keeps “Eurocup 2025 photo” in the Box · fondness +1 · he lived the night: home
+  - **Effects:** keeps “Eurocup photo” in the Box · fondness +1 · he lived the night: home
   - **Mini-game:** “One exposure” (`one-exposure`) — Frame them all, then press. How: Drag the frame to hold everyone. Press between blinks.
 
 - **Go on the trip when there’s a budget and agreement** `2`
@@ -2400,7 +2400,7 @@
   > **Pogi:** “Me. And there’s a written plan.”
   > **Roma:** “You really have grown up.”
   - **What stays:** “Something for the Box · You were there.”
-  - **Effects:** keeps “Eurocup 2025 trip” in the Box · he lived the night: inside
+  - **Effects:** keeps “Eurocup trip” in the Box · he lived the night: inside
 
 - **Be happy through a short call and carry on with my life** `3`
   > **Efi:** “I wanted you to know.”
@@ -3240,7 +3240,7 @@
 - **Establishing shot:** Wide on Home (on Shalom Aleichem), the gold hour, 18:10, 2026. Slate: on Shalom Aleichem · the gold hour · 18:10 · 2026.
 - **Blocking:** Dad at Home; he comes in from the street side; nobody walks him there.
 - **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Dad and him, a two-shot at the hook. Close: on the turning point (“Don’t start being Amit.”). Hold on Dad after each choice: the reply is the payoff, the face before the words.
-- **Important prop:** Finale 2026 memory · Finale 2026 actual party photo · Finale 2026 memory
+- **Important prop:** Finale memory · Finale actual party photo · Finale memory
 - **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.06, the road holding the light.
 - **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
@@ -3265,7 +3265,7 @@
   > **Pogi:** “That’s why I brought it.”
   > **Dad:** “Then keep it. You’ve still got someone to tell.”
   - **What stays:** “They will remember it · Something for the Box.”
-  - **Effects:** the life remembers `w:finale_gesture` = old_object · keeps “Finale 2026 memory” in the Box · fondness +1
+  - **Effects:** the life remembers `w:finale_gesture` = old_object · keeps “Finale memory” in the Box · fondness +1
   - **Mini-game:** “One thing to give” (`keepsake-give`) — Choose one thing to give. How: Drag one thing into their hands and hold it there until it’s theirs.
 
 - **Photograph whoever came with me** `2`
@@ -3273,14 +3273,14 @@
   > **Pogi:** “That’s the point.”
   > **Dad:** “You and all your pictures.”
   - **What stays:** “Something for the Box.”
-  - **Effects:** the life remembers `w:finale_gesture` = photo · keeps “Finale 2026 actual party photo” in the Box
+  - **Effects:** the life remembers `w:finale_gesture` = photo · keeps “Finale actual party photo” in the Box
 
 - **Put the phone down and be with him** `3`
   > **Dad:** “Are you all right?”
   > **Pogi:** “Yes. I wanted to be here with you.”
   > **Dad:** “Then be.”
   - **What stays:** “They will remember it · Something for the Box.”
-  - **Effects:** the life remembers `w:finale_gesture` = present · keeps “Finale 2026 memory” in the Box · fondness +1
+  - **Effects:** the life remembers `w:finale_gesture` = present · keeps “Finale memory” in the Box · fondness +1
 
 ### Age 48 (2026) · Who you go back with `w-f04`
 
@@ -7588,42 +7588,42 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.keep.venue-lanyard`: “The venue lanyard”
 - `story.keep.w-abroad-first-home-photo`: “Abroad first home photo”
 - `story.keep.w-armchair-mug-memory`: “Armchair mug memory”
-- `story.keep.w-basket2012-photo`: “Basket 2012 photo”
-- `story.keep.w-basket2012-received-photo`: “Basket 2012 received photo”
-- `story.keep.w-basket2022-memory`: “Basket 2022 memory”
-- `story.keep.w-benfica2010-photo`: “Benfica 2010 photo”
-- `story.keep.w-bloomfield2019-memory`: “Bloomfield 2019 memory”
+- `story.keep.w-basket2012-photo`: “Basket photo”
+- `story.keep.w-basket2012-received-photo`: “Basket received photo”
+- `story.keep.w-basket2022-memory`: “Basket memory”
+- `story.keep.w-benfica2010-photo`: “The big European night photo”
+- `story.keep.w-bloomfield2019-memory`: “The ground memory”
 - `story.keep.w-child-first-match-memory`: “Child first match memory”
-- `story.keep.w-cl2010-first-memory`: “Cl 2010 first memory”
-- `story.keep.w-cup2010-ticket`: “Cup 2010 ticket”
-- `story.keep.w-cups2011-2012-memory`: “Cups 2011 2012 memory”
-- `story.keep.w-derby2023-score-memory`: “Derby 2023 score memory”
-- `story.keep.w-double2010-personal-page`: “Double 2010 personal page”
+- `story.keep.w-cl2010-first-memory`: “Champions League first memory”
+- `story.keep.w-cup2010-ticket`: “Cup ticket”
+- `story.keep.w-cups2011-2012-memory`: “Cups memory”
+- `story.keep.w-derby2023-score-memory`: “Derby score memory”
+- `story.keep.w-double2010-personal-page`: “Double personal page”
 - `story.keep.w-earned-interview-clip`: “Earned interview clip”
 - `story.keep.w-earned-team-profile`: “Earned team profile”
-- `story.keep.w-eurocup2025-photo`: “Eurocup 2025 photo”
-- `story.keep.w-eurocup2025-trip`: “Eurocup 2025 trip”
-- `story.keep.w-europe2002-diary`: “Europe 2002 diary”
-- `story.keep.w-europe2010-page`: “Europe 2010 page”
-- `story.keep.w-finale2026-actual-party-photo`: “Finale 2026 actual party photo”
-- `story.keep.w-finale2026-memory`: “Finale 2026 memory”
+- `story.keep.w-eurocup2025-photo`: “Eurocup photo”
+- `story.keep.w-eurocup2025-trip`: “Eurocup trip”
+- `story.keep.w-europe2002-diary`: “Europe diary”
+- `story.keep.w-europe2010-page`: “Europe page”
+- `story.keep.w-finale2026-actual-party-photo`: “Finale actual party photo”
+- `story.keep.w-finale2026-memory`: “Finale memory”
 - `story.keep.w-first-verified-article`: “First verified article”
 - `story.keep.w-founding-group-photo`: “Founding group photo”
-- `story.keep.w-group-photo-2010`: “Group photo 2010”
-- `story.keep.w-guest-note-2002`: “Guest note 2002”
-- `story.keep.w-memory-first-call-2010`: “Memory first call 2010”
+- `story.keep.w-group-photo-2010`: “Group photo”
+- `story.keep.w-guest-note-2002`: “Guest note”
+- `story.keep.w-memory-first-call-2010`: “Memory first call”
 - `story.keep.w-new-hall-first-memory`: “New hall first memory”
 - `story.keep.w-ordinary-evening-memory`: “Ordinary evening memory”
-- `story.keep.w-qualifier2010-ticket`: “Qualifier 2010 ticket”
+- `story.keep.w-qualifier2010-ticket`: “Qualifier ticket”
 - `story.keep.w-received-friends-photo`: “Received friends photo”
 - `story.keep.w-rehearsal-note`: “Rehearsal note”
-- `story.keep.w-table2017-personal-copy`: “Table 2017 personal copy”
+- `story.keep.w-table2017-personal-copy`: “Table personal copy”
 - `story.keep.w-team-actual-roster-photo`: “Team actual roster photo”
 - `story.keep.w-thing`: “Something he gave you to keep”
-- `story.keep.w-ticket-europe2001`: “Ticket europe 2001”
-- `story.keep.w-ussishkin-door-photo`: “Ussishkin door photo”
-- `story.keep.w-ussishkin-loss-photo`: “Ussishkin loss photo”
-- `story.keep.w-ussishkin2004-photo`: “Ussishkin 2004 photo”
+- `story.keep.w-ticket-europe2001`: “Your ticket from a European night”
+- `story.keep.w-ussishkin-door-photo`: “The hall door photo”
+- `story.keep.w-ussishkin-loss-photo`: “The hall loss photo”
+- `story.keep.w-ussishkin2004-photo`: “The hall photo”
 - `story.keep.warmup-note`: “What you saw in the warm-up”
 - `story.keep.wedding-scarf`: “The scarf you wore at the wedding, both names stitched on the end”
 - `story.keep.what-if-ledger`: “The what-if ledger”

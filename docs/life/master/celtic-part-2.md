@@ -9883,7 +9883,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 *Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
 
 - **Branch 1** — when: always
-  > *The red box on the shelf. You took it down, and the lid creaked the way it's creaked since you were eight.*
+  > *The Box on the shelf. You took it down, and the lid creaked the way it's creaked since you were eight.*
   - On opening: the life remembers `wk:open:redbox`
 
 #### `b-close` · age 22–23 (2000)
@@ -10018,8 +10018,8 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > *You've already opened it today.*
 
 - **Branch 2** — when: always
-  > *The red box on the shelf. The lid hasn't shut properly for a few years now.*
-  - **Go up to your room and open the red box.** `box` → reputation +1 · the life remembers `wk:d:pick1:box` · then `d-box`
+  > *The Box on the shelf. The lid hasn't shut properly for a few years now.*
+  - **Go up to your room and open the Box.** `box` → reputation +1 · the life remembers `wk:d:pick1:box` · then `d-box`
   - **Not now.** `later`
 
 #### `d-home-afternoon` · age 22–23 (2000)
@@ -10762,7 +10762,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 *Direction: wide on Home at 18:10 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
 
 - **Branch 1** — when: always
-  > *The red box, on the chest of drawers by the telly. It flew with you, in your hand luggage, because a suitcase you can lose.*
+  > *The Box, on the chest of drawers by the telly. It flew with you, in your hand luggage, because a suitcase you can lose.*
   - **Open it** `open` → the life remembers `wk:open:redbox`
   - **Leave it** `shut`
 
@@ -11504,7 +11504,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 *Direction: wide on Home at 18:10 (sunset), medium on Maureen for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
 
 - **Branch 1** — when: always
-  > *The suitcase on the bed, open. The red box is already in the hand luggage — a suitcase you can lose. There's one corner left.*
+  > *The suitcase on the bed, open. The Box is already in the hand luggage — a suitcase you can lose. There's one corner left.*
   > **Maureen:** “One. Not three. I know you.”
   - **(The scarf. Yes, in August.)** `scarf` → the life remembers `wk:life:abroad:corner` = scarf · Dad: fondness +1
     > *Dad, from the living room: “Told you.” — “You didn't tell me anything, you asked.” — “Same thing in this house.”*
@@ -13366,7 +13366,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
 *Direction: wide on Home at 18:10 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
 
 - **Branch 1** — when: always
-  > *The red box, on the shelf between the books. It moved house with you, and the hinge still creaks.*
+  > *The Box, on the shelf between the books. It moved house with you, and the hinge still creaks.*
   - **Take it down and open it** `open` → the life remembers `wk:open:redbox`
   - **Leave it on the shelf** `shut`
 
