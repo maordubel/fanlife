@@ -34,10 +34,11 @@ try {
     await page.waitForFunction(() => !!window.__hood && !!window.__hoodShell, null, {timeout: 300000, polling: 1000}); await sleep(8000)
     // past the title cards, films and talks to free play (as the act sampler does): Escape only while not playing
     const settle = async () => { for (let k = 0; k < 40; k++) {
-      const o = await ev(() => ({sc: window.__hoodShell.screen, talk: !!document.querySelector('[data-life="hood-talk"]'), dlg: !!document.querySelector('[role="dialog"]')}))
+      const o = await ev(() => ({sc: window.__hoodShell.screen ?? window.__hoodShell.game?.()?.screen, talk: !!document.querySelector('[data-life="hood-talk"]'), dlg: !!document.querySelector('[role="dialog"]')}))
       if (o && o.sc === 'playing' && !o.talk && !o.dlg) return true
       await ev(() => { const b = [...document.querySelectorAll('button')].filter(b => b.offsetParent).find(b => /not now|continue|got it|skip|carry on|walk on|back to the street|later|close|resume/i.test(b.textContent || '')); b?.click() })
-      if (o && o.sc !== 'playing') await page.keyboard.press('Escape').catch(() => {})
+      if (o && o.sc === 'pause') await ev(() => window.__hoodShell.go({t: 'resume'}))
+      else if (o && o.sc !== 'playing' && k % 3 === 2) await page.keyboard.press('Escape').catch(() => {})
       await sleep(1200) } return false }
     r.settled = await settle()
     r.info = await ev(() => { const h = window.__hood; return {city: !!h.level.hood?.city, paths: h.level.paths?.length ?? 0, cars: h.level.cars.length, start: h.level.start, goal: h.level.goal} })
