@@ -27,7 +27,36 @@ export const LAST = 'the-way-home'
 export const LAST_SHOT = 'ending:shot'
 
 export type EndChoice = 'tie' | 'hold' | 'give'
-export type EndCard = {lineKey: string; club: string; /** the last night he lived, as the archive records it (null: no dated night) */ night: {date: string; result: string | null} | null; askKey: string; share: boolean}
+/**
+ * WHO HE BECAME × WHO CAME × WHAT HE DID AT THE DOOR (owner, 17.12.2026: 12+ endings; always Dad abroad at the end, his own
+ * child there depending on the route). Nine lives he can have lived, four companies on the last away day, three answers at
+ * the door: 108 end cards, each read from what he really did (story flags, the people's dramas, the Box), never chosen
+ * from a menu at the end.
+ */
+export const BECAME = ['organiser', 'keeper', 'ultra', 'traveller', 'member', 'exile', 'returned', 'family', 'there'] as const
+export type Became = typeof BECAME[number]
+export const COMPANY = ['dad', 'dad-child', 'dad-mate', 'all'] as const
+export type Company = typeof COMPANY[number]
+type Lived = Pick<StoryState, 'flags' | 'keeps' | 'bonds'>
+const chose = (f: Lived['flags'], id: string, ...c: string[]) => typeof f[`dr:${id}`] === 'string' && c.includes(String(f[`dr:${id}`]))
+export function becameOf(s: Lived): Became {
+  const f = s.flags, keep = (k: string) => s.keeps.includes(k)
+  if (chose(f, 'gx-mic-03', 'names') || chose(f, 'asaf-looking', 'lead') || chose(f, 'yosef-eight', 'names', 'kit') || (keep('first-list') && chose(f, 'uli-list', 'list'))) return 'organiser'
+  if (chose(f, 'gx-sok-03', 'write') || chose(f, 'gx-sok-04', 'frame', 'names') || (keep('tin-of-stubs') && chose(f, 'gx-sok-02', 'lists'))) return 'keeper'
+  const lean = f['story:lean']
+  if (lean === 'far') return f['story:came-home'] ? 'returned' : 'exile'
+  if (lean === 'ultras') return 'ultra'
+  if (lean === 'away') return 'traveller'
+  if (lean === 'member') return 'member'
+  if (lean === 'family') return 'family'
+  return 'there'
+}
+export function companyOf(s: Lived): Company {
+  const child = !!s.flags['story:parent'] && (s.bonds.child ?? 0) >= 2, mate = s.flags['story:mate'] === 'back'
+  return child && mate ? 'all' : child ? 'dad-child' : mate ? 'dad-mate' : 'dad'
+}
+
+export type EndCard = {lineKey: string; becameKey: string; becameLineKey: string; companyKey: string; club: string; /** the last night he lived, as the archive records it (null: no dated night) */ night: {date: string; result: string | null} | null; askKey: string; share: boolean}
 
 /** the last dated night he lived: its date, and its result as the archive row records it */
 export function lastLived(done: readonly string[], nights: Readonly<Record<string, ArchiveRef>>): {date: string; result: string | null} | null {
@@ -36,9 +65,11 @@ export function lastLived(done: readonly string[], nights: Readonly<Record<strin
 }
 
 /** the end card: null until the last chapter is lived and he has answered at the door */
-export function endCard(s: Pick<StoryState, 'done' | 'flags'>, o: {club: string; nights: Readonly<Record<string, ArchiveRef>>; ending: unknown}): EndCard | null {
+export function endCard(s: Pick<StoryState, 'done' | 'flags'> & Partial<Pick<StoryState, 'keeps' | 'bonds'>>, o: {club: string; nights: Readonly<Record<string, ArchiveRef>>; ending: unknown}): EndCard | null {
   if (!s.done.includes(LAST)) return null
   const g = o.ending
   if (g !== 'tie' && g !== 'hold' && g !== 'give') return null
-  return {lineKey: `story.end.${g}`, club: o.club, night: lastLived(s.done, o.nights), askKey: 'story.end.ask', share: !!s.flags[LAST_SHOT]}
+  const lived: Lived = {flags: s.flags, keeps: s.keeps ?? [], bonds: s.bonds ?? {}}
+  const b = becameOf(lived), c = companyOf(lived)
+  return {lineKey: `story.end.${g}`, becameKey: `story.end.became.${b}`, becameLineKey: `story.end.became.${b}.line`, companyKey: `story.end.company.${c}`, club: o.club, night: lastLived(s.done, o.nights), askKey: 'story.end.ask', share: !!s.flags[LAST_SHOT]}
 }

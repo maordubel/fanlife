@@ -16,7 +16,8 @@
     "manager_title": "Won: a title in Legends Manager — an ace inside",
     "trivia_perfect": "Won: trivia with no mistake",
     "rumble_streak5": "Won: five Royal Rumble wins in a row",
-    "market_listing": "A gift for your listing on the market"
+    "market_listing": "A gift for your listing on the market",
+    "life_signed": "Signed for you in LIFE"
   },
   "filter": {
     "label": "Show on the page",
@@ -91,5 +92,10 @@
     "recent": "Your swaps",
     "swapped": "You gave {gave} and pulled {got}",
     "tab": "Swap bag"
+  },
+  "signed": {
+    "label": "signed for you in LIFE",
+    "tag": "Signed",
+    "how": "He signed it when you met him in LIFE."
   }
 }

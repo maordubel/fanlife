@@ -12,6 +12,7 @@
  * are never crowded out. THE WORKER's adult screenplay (`worker-adult.ts`) is THE WORKER's own canon and plays on its
  * club only; the restored scenes and the arcs are written for every club.
  */
+import {checkInWords} from './checkins'
 import type {StoryState, Effect, Cond} from '../types'
 import type {TalkChoice, TalkNode, TalkScript} from '../../talk'
 import type {PersonId} from '../../types'
@@ -110,7 +111,7 @@ export function dramaChoose(d: Clubbed, choiceId: string, short: boolean, s: S &
   const aff = sh ? sh.aff ?? 0 : c.aff ?? 0, trust = sh ? sh.trust ?? 0 : c.trust ?? 0
   const fx: Effect[] = [...((sh ? sh.fx : c.fx) ?? [])]
   fx.push({flag: dramaFlag(d.id), v: sh ? `${c.id}!short` : c.id})
-  if (s.week !== undefined) fx.push({flag: dramaWeekFlag(d.who), v: s.week})
+  if (s.week !== undefined) fx.push({flag: dramaWeekFlag(d.who), v: s.week}, {flag: `drw:${d.id}`, v: s.week})
   // fondness and trust: a street person's bond; anybody else's two numbers (castBook's `aff:` / `trust:`)
   if (isStreet(d.who)) { if (aff) fx.push({bond: d.who, n: aff}) }
   else if (d.who !== 'home') {
@@ -148,8 +149,8 @@ export function dramaStay(who: string, flags: Readonly<Record<string, unknown>>)
 
 /* ─────────── words ─────────── */
 export function dramaWords(): Record<string, string> {
-  const out: Record<string, string> = {...WORKER_NOTE_WORDS, 'dr.who.n': '', 'dr.who.interviewer': 'The interviewer', 'dr.who.all': 'Everyone', 'dr.who.shachor': 'Shachor', 'dr.who.ilan': 'Ilan',
-    'dr.see': '{name} · {title}', 'dr.see.street': '{name} wants a word', 'dr.after': 'What stayed'}
+  const out: Record<string, string> = {...WORKER_NOTE_WORDS, ...checkInWords(), 'dr.who.n': '', 'dr.who.interviewer': 'The interviewer', 'dr.who.all': 'Everyone', 'dr.who.shachor': 'Shachor', 'dr.who.ilan': 'Ilan',
+    'dr.see': '{name} · {title}', 'dr.see.street': '{name} wants a word', 'dr.after': 'What stayed', 'dr.signed': 'Signed. It’s in your album now.'}
   for (const d of DRAMAS) {
     out[`dr.${d.id}.title`] = d.title
     d.lines.forEach((l, i) => { out[lineKey(d.id, i)] = l.text })

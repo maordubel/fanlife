@@ -16,6 +16,9 @@ import type {DChoice, DLine, Drama} from './types'
 export type MeetPlace = 'ground' | 'corner' | 'kiosk' | 'pitch' | 'hall'
 type Band = 'kid' | 'teen' | 'grown' | 'old'
 const metFlag = (id: string) => `met:${id}`
+/** he signed something for the hero: when the man has THE ALBUM's own sticker (`club:slot`), the fan's real album gets it, signed (worker_life_signed_claim) */
+export const signedFlag = (id: string) => `signed:${id}`
+export const albumSticker = (id: string) => /^[a-z0-9-]+:\d+$/.test(id)
 export const MEET_DAY = 'pl-day'
 const hash = (s: string) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0; return h }
 
@@ -86,6 +89,7 @@ export function playerMeet(o: {club: string; cards: readonly CardThing[]; born: 
   const choices: DChoice[] = T[b].choices.filter(([cid]) => cid !== 'sticker' || o.have.includes(card.id)).map(([cid, label, said, note]) => {
     words[k(`c.${cid}`)] = label; words[k(`c.${cid}.note`)] = fill(note)
     const fx: Effect[] = []
+    if ((cid === 'scarf' || cid === 'sticker' || cid === 'photo') && albumSticker(card.id)) fx.push({flag: signedFlag(card.id)})
     if (cid === 'scarf' || cid === 'sticker' || cid === 'photo') { const keep = `w-${cid}-${card.code || card.id}`.toLowerCase().replace(/[^a-z0-9-]+/g, '-'); fx.push({keep}); keepWords[`story.keep.${keep}`] = cid === 'photo' ? `A photo with ${card.name}` : cid === 'sticker' ? `${card.name}’s sticker, signed on the back` : `Your scarf, signed by ${card.name}` }
     if (cid === 'dad') fx.push({bond: 'dad', n: 2})
     if (cid === 'respect' || cid === 'quiet' || cid === 'leave') fx.push({rep: 1})

@@ -19,3 +19,15 @@ Every conversation of THE WORKER that is not its club's alone (no place, name, y
 
 ## 11. Chance meetings with the club's players
 `story/drama/players.ts`: at the ground, the corner, the kiosk, the pitch or the hall, one day in three, the hero may meet a man from the club's own album cards, only in the years he wore the shirt (or, past 28, an old player from twelve years before). Child, teen, grown and old meetings; each leaves something real (a signed scarf, his signed sticker, a photo, a handshake for Dad). One meeting a day, a man at most twice. No private life, no invented fact.
+
+## 12. LIFE × THE ALBUM: signed stickers (17.12.2026)
+A player who signs for the hero (scarf, his sticker, a photo) leaves `signed:<club:slot>` when THE ALBUM has his sticker. After the cloud save, LIFE calls `worker_life_signed_claim(club)`: the database reads the fan's own saved life (never the browser's word), gives one silver copy of that sticker per man for ever, three a week, ledger `worker_album_award` reason `life_signed`. The album draws his signature on it (`components/album/Signed.tsx`, `worker_album_signed`). Additive migration `20261217120000_worker_life_signed.sql`.
+
+## 13. Check-ins remember the real choice (research R04, R07, R08)
+`story/drama/checkins.ts`: between scenes a person of his life reaches him (a note or a shout for a boy, a text for a teenager, a call for a man) with a line that answers what he really chose in a drama, after a wait, at a fondness, while the person is in his life. Never during a conversation or an open plan; one a day; read once. Some move the person's own life on (a shop, a byline, a tour, a thousand stubs).
+
+## 14. Endings: who he became × who came × the door
+`story/ending.ts`: nine lives (organiser, keeper, ultra, traveller, member, exile, returned, family, there) read from his dramas and his road, four companies on the last away day (Dad; Dad and his child; Dad and his oldest mate; all), three answers at the door: 108 end cards. Always Dad abroad at the end.
+
+## 15. The scene manifest is generated
+`node --import tsx scripts/life/restore/manifest.ts` writes `docs/life/gold-extra/scene-manifest.json` and `source-to-runtime.md` from the code that plays (research manual §2, §4, §9). Run it after any change to dramas, check-ins or the cast book.

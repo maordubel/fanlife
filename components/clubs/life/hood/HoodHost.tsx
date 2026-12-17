@@ -19,7 +19,7 @@ import {AIM, THREE_FLAG, ballAim, ballYours, hoodAmbient, stepAmbient, type AmbS
 import {bagOf} from '@/lib/life/hood/bag'
 import {hudTarget, metresTo, ringProgress, routeTo} from '@/lib/life/hood/district'
 import {browserStore, DEFAULT_SETTINGS, markOpen, parseSave, readSave, readSettings, restore, snapshot, restorePrev, wasCutOff, writeSave, writeSettings, type HoodSave, type HoodSettings} from '@/lib/life/hood/save'
-import {choose as chooseLife, pullLife, syncLife} from '@/lib/life/hood/cloud'
+import {choose as chooseLife, claimSigned, pullLife, syncLife} from '@/lib/life/hood/cloud'
 import {CloudCard} from './CloudCard'
 import type {Quality, Stage} from '@/lib/life/rush-render/stage'
 import {drawAtlasMini} from '@/lib/life/hood/map/mini'
@@ -36,6 +36,7 @@ import {registerBuilt} from '@/lib/life/hood/story/drama'
 import {addHoodWords} from '@/lib/life/hood/words'
 import {addStoryWords} from '@/lib/life/hood/story/words'
 import {playerMeet, playerFace, type MeetPlace} from '@/lib/life/hood/story/drama/players'
+import {checkInDue} from '@/lib/life/hood/story/drama/checkins'
 import type {CastSpot} from '@/lib/life/hood/castPlace'
 import {CareerDesk} from './CareerDesk'
 import {deskOf, settleDesk, type DeskKind} from '@/lib/life/hood/desk'
@@ -285,6 +286,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   const [waypoint, setWaypoint] = useState<PlaceId | null>(null), [wear, setWear] = useState(true), [mapKey, setMapKey] = useState(0)
   const [savedName, setSavedName] = useState(''), [coach, setCoach] = useState(true)
   // the account (cloud.ts): 'off' in a build without one; the cloud's revision this browser agrees with; held when the cloud has a life that has lived further than this one
+  const claimedRef = useRef(new Set<string>()), signedNewRef = useRef<string[] | null>(null)
   const [cloud, setCloud] = useState<'off' | 'out' | 'in'>('off'), [cloudOpen, setCloudOpen] = useState(false), cloudRef = useRef<'off' | 'out' | 'in'>('off'), cloudRev = useRef(0), cloudHold = useRef(false), cloudT = useRef(0)
   // the story: the director's state and the open plan (a ref for the loop, a state for the screen), the cards waiting to be shown
   const playRef = useRef<StoryPlay>(newPlay()), [play, setPlayState] = useState<StoryPlay>(playRef.current)
@@ -462,6 +464,9 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
         cloudRev.current = r.rev
         const cur = readSave(storeRef.current, club.id)
         if (cur && (cur.at ?? 0) === (s.at ?? 0)) writeSave(storeRef.current, club.id, {...cur, rev: r.rev})
+        // LIFE × THE ALBUM: a man who signed for him in this life is now in the fan's real album, signed (the database reads the save just pushed)
+        const signed = Object.keys(s.story?.state.flags ?? {}).filter(k => k.startsWith('signed:') && !claimedRef.current.has(k))
+        if (signed.length) { for (const k of signed) claimedRef.current.add(k); void claimSigned(club.id).then(n => { if (n.length) signedNewRef.current = n }) }
       })
     }, delay)
   }, [club.id])
@@ -593,6 +598,16 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
     if (!m) return false
     addHoodWords(m.words); addStoryWords(m.keepWords); openBuilt(m.drama); return true
   }, [club, openBuilt])
+  /** a person of his life reaches him between scenes, remembering what he really chose (story/drama/checkins.ts): one a day */
+  const checkInHere = useCallback((): boolean => {
+    const pl = playRef.current, st = pl.state
+    const due = checkInDue(st, (who, age) => { const c = castEntry(who); return !c || (age >= c.from && age <= c.to) })
+    if (!due) return false
+    const c = castEntry(due.ci.who), name = c ? castBookName(club.id, c, hoodWord) ?? hoodWord(`hood.cb.${due.ci.who}.role`) : hoodWord(`dr.who.${due.ci.who}`)
+    setPlay({...pl, state: applyEffects(st, due.fx).state}); window.setTimeout(persist, 0)
+    showBanner('major', `${name} · ${hoodWord(`ci.how.${due.how}`)}`, `“${hoodWord(`ci.${due.ci.id}`)}”`, 5200)
+    return true
+  }, [club.id, persist, setPlay, showBanner])
   /** what a person (or a place, `at:<place>`) has for him now: THE WORKER's own conversation first on its club, then the hood's dramas */
   const storyFor = useCallback((who: string, /** the ground and the hall keep their talk on a matchday too (THE WORKER's gate, its stand) */ duringPlan = false): {worker: {conv: string; branch: number}} | {drama: string} | null => {
     if (playRef.current.plan && !duringPlan) return null
@@ -1160,12 +1175,14 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
           // home, and somebody there has something to say that only home holds (the partner, the little one: story/drama)
           { const live = e.id === 'ground' || e.id === 'hall', f = e.id === 'home' ? storyFor('home') ?? storyFor('at:home') : WORKER_PLACES.includes(e.id) ? storyFor(`at:${e.id}`, live) : null
             if (f) window.setTimeout(() => { if (shellRef.current.screen === 'playing' && (live || !playRef.current.plan)) playStory(f) }, 500)
-            else if (!playRef.current.plan || live) window.setTimeout(() => { if (shellRef.current.screen === 'playing') meetHere(e.id!) }, 700) }
+            else if (signedNewRef.current) { const n = signedNewRef.current; signedNewRef.current = null
+              showBanner('major', hoodWord('dr.signed'), n.map(id => club.things?.cards.find(c => c.id === id)?.name ?? '').filter(Boolean).join(' · '), 3200) }
+            else if (!playRef.current.plan || live) window.setTimeout(() => { if (shellRef.current.screen === 'playing' && !(!playRef.current.plan && checkInHere())) meetHere(e.id!) }, 700) }
         } else setPlace(null)
       }
     }
     if (evs.length) afterward()
-  }, [openTalk, storyFor, playStory, meetHere, persist, showBanner, w, setPlay, afterward, cue, club.things, club.born, playFilm, go])
+  }, [openTalk, storyFor, playStory, meetHere, checkInHere, persist, showBanner, w, setPlay, afterward, cue, club.things, club.born, playFilm, go])
 
   const endTalk = useCallback(() => {
     setTalk(null); go({t: 'talkEnd'})

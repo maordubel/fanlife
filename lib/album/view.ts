@@ -7,12 +7,12 @@ export type CatalogRow=[id:string,club:string,slot:number,page:number,person:str
 export type CopyRow=[id:string,copies:number,stuck:boolean,best:Variant,crossed?:boolean]
 export type Waiting={id:string;kind:'daily'|'starter'|'bonus'|'pick'|'trade'|'swap'|'coupon'|'reward';stickers:string[];variants:Variant[];fresh:boolean[];why?:AwardReason|null}
 /** what an achievement on FAN LIFE pays for (supabase/migrations/20261201090000 → worker_album_award_rule) */
-export type AwardReason='page_complete'|'club_complete'|'manager_title'|'trivia_perfect'|'rumble_streak5'|'market_listing'
+export type AwardReason='page_complete'|'club_complete'|'manager_title'|'trivia_perfect'|'rumble_streak5'|'market_listing'|'life_signed'
 export type Book={wing:string;cover:{name?:string};picks:number;weekDays:number;claimedToday:boolean|null;envelopes:number;since:string}
 export type Me={ok:boolean;today:string;book:Book|null;copies?:CopyRow[];waiting?:Waiting[]}
 export type Pressed={file:string;status:'photo'|'silhouette';frame?:'club'|'archive'|null;source?:{author?:string;license?:string;page?:string;licenseUrl?:string;file?:string;via?:string;image?:string}|null;traits?:unknown;portrait?:'painted'|'card'|null;rev?:string}
 export type WingInfo={id:string;name:string;primary:string;on:string;initials:string;code:string;crest:string|null}
-export type Slot={id:string;slot:number;page:number;person:string;name:string;era:string;have:boolean;stuck:boolean;copies:number;best:Variant;image:string|null;credit:Pressed['source'];archive:boolean;painted?:boolean;card?:boolean;fm?:boolean;code:string;kit:string|null;ace?:boolean;/** this man's ace (a gold card of the same man): when won, it takes his place in his own frame */aceCard?:Slot;/** the fan's own black-marker X over a man he cannot stand */crossed?:boolean}
+export type Slot={id:string;slot:number;page:number;person:string;name:string;era:string;have:boolean;stuck:boolean;copies:number;best:Variant;image:string|null;credit:Pressed['source'];archive:boolean;painted?:boolean;card?:boolean;fm?:boolean;code:string;kit:string|null;ace?:boolean;/** this man's ace (a gold card of the same man): when won, it takes his place in his own frame */aceCard?:Slot;/** the fan's own black-marker X over a man he cannot stand */crossed?:boolean;/** signed for him when his hero met the man in LIFE (worker_life_signed_claim) */signed?:boolean}
 export type Page={no:number;era:string;slots:Slot[];done:number;/** the page's stickers, aces not counted */size:number}
 export type Wing={info:WingInfo;pages:Page[];have:number;stuck:number;total:number;spares:number;aces:Slot[]}
 /** an ace (01.12.2026): a legend of the club on a card of his own — never drawn, picked, traded or swapped; only won.

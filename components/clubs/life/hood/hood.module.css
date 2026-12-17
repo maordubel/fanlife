@@ -1003,6 +1003,7 @@
 .lgEndBody { display: grid; gap: 18px; max-inline-size: 560px; margin-inline: auto; }
 .lgEndText { display: grid; gap: 10px; }
 .lgEndLine { margin: 0; font-size: 1.125rem; line-height: 1.4; }
+.lgEndBecame { margin: 0; font-size: .8125rem; letter-spacing: .12em; text-transform: uppercase; color: var(--lg-cream-dim); }
 .lgEndNight { margin: 0; font-size: .875rem; color: var(--lg-cream-dim); }
 .lgEndActs { display: flex; flex-wrap: wrap; gap: 8px; }
 .lgEndBtn { min-block-size: 44px; padding-inline: 18px; border-radius: 999px; border: 1px solid var(--lg-line); background: transparent; color: var(--lg-cream); font-weight: 600; }
