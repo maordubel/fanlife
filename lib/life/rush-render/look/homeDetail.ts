@@ -95,6 +95,28 @@ export function dressInterior(c: InteriorCtx): InteriorBuilt {
       if (!lite) for (let k = 0; k < 4; k++) put(cream, {x0: st.x0 + 0.2 + k * 0.05, x1: st.x0 + 0.21 + k * 0.05, z0: sz - 0.32, z1: sz - 0.08}, top, top + 0.2)
       pieces.push('sink') } }
 
+  /* contact: a soft shadow on the floor under every piece of furniture, and the skirting where the floor meets the wall
+     (terrazzo skirting round the Mediterranean, a painted board in the north) — what makes a box stand on a floor */
+  if (typeof document !== 'undefined') {
+    const cv = document.createElement('canvas'); cv.width = cv.height = 64; const g = cv.getContext('2d')
+    if (g) { const gr = g.createRadialGradient(32, 32, 4, 32, 32, 32); gr.addColorStop(0, 'rgba(0,0,0,0.55)'); gr.addColorStop(0.6, 'rgba(0,0,0,0.3)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64)
+      const tex = keep(new THREE.CanvasTexture(cv)), shade = keep(new THREE.MeshBasicMaterial({map: tex, transparent: true, depthWrite: false, color: '#20160e'}))
+      const plane = keep(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2))
+      for (const b of p.things) { if (b.id.startsWith('wall') || b.id === 'counter') continue
+        const o = new THREE.Mesh(plane, shade); o.scale.set(b.x1 - b.x0 + 0.35, 1, b.z1 - b.z0 + 0.35); o.position.set((b.x0 + b.x1) / 2, y + 0.004, (b.z0 + b.z1) / 2); o.renderOrder = 1; c.scene.add(o) }
+      pieces.push('contact-shadows') }
+  }
+  { const skirt = kit.town && (kit.window === 'trisim' || kit.window === 'louvre') ? keep(surfaceMaterial(std, 'tile-square', '#a39b8c', {lite, repeat: [20, 1], scale: 0.3})) : mat('#efe9dc', {roughness: 0.5})
+    const e = 0.018, hgt = 0.09
+    const runs: Rect[] = [
+      {x0: all.x0, x1: all.x0 + e, z0: all.z0, z1: all.z1},
+      {x0: all.x0, x1: L.x1, z0: all.z0, z1: all.z0 + e}, {x0: all.x0, x1: L.x1, z0: all.z1 - e, z1: all.z1},
+      {x0: L.x1 - e, x1: L.x1, z0: all.z0, z1: H.z0}, {x0: L.x1 - e, x1: L.x1, z0: H.z1, z1: all.z1},
+      {x0: H.x0, x1: H.x1, z0: H.z0, z1: H.z0 + e}, {x0: H.x0, x1: H.x1, z0: H.z1 - e, z1: H.z1},
+    ]
+    for (const r of runs) put(skirt, r, y, y + hgt)
+    pieces.push('skirting') }
+
   /* the radio of the decade on the sideboard, beside the family's albums */
   if (sb) {
     const top = y + sb.h, x0 = sb.x0 + 0.06, zc = sb.z0 + 0.62, fx = (w: number) => ({x0, x1: x0 + w})

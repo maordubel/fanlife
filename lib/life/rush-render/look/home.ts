@@ -11,6 +11,7 @@ import {placesLook, type PlacesLook} from '@/lib/life/hood/places/worker'
 import {interiorKit} from '@/lib/life/hood/places/interior'
 import {FURNITURE, surfaceMaterial} from './surfaces'
 import {dressInterior} from './homeDetail'
+import {dressStory} from './homeStory'
 
 export type HomeCtx = {
   scene: THREE.Scene; plan: HomePlan; skin: VoxelSkin; lite: boolean
@@ -20,6 +21,7 @@ export type HomeCtx = {
   banned: (hex: string) => boolean
   /** the flat by decade and by town, after THE WORKER's rooms (`lib/life/hood/places/worker.ts`) */ look?: PlacesLook
   /** the street's year: what the flat holds (`places/interior.ts`) */ year?: number | null
+  /** the hero's age: what his room holds (`homeStory.ts`) */ age?: number
 }
 
 const WOOD: Record<string, string> = {table: '#7a5234', 'kitchen-table': '#8a6a48', sideboard: '#5e3f29', desk: '#7a5a3c', cupboard: '#4f3626', counter: '#b9b2a4', stove: '#d8d4cb', sofa: '#6d5a52', bed: '#c9c2b4'}
@@ -46,7 +48,7 @@ export function dressHome(c: HomeCtx): {lights: THREE.PointLight[]; /** the scar
   // the family's furniture in its own wood, cloth and laminate (surfaces painted in code, shared by every room)
   const surf = new Map<string, THREE.MeshStandardMaterial>()
   const furn = (id: string, hex: string) => { const kind = FURNITURE[id]; if (!kind) return keep(std(hex, {roughness: 0.6})); const key = id + hex
-    if (!surf.has(key)) surf.set(key, keep(surfaceMaterial(std, kind === 'formica' && kit.kitchen.top === 'stone' ? 'veneer' : kind, kind === 'formica' ? (kit.kitchen.top === 'stone' ? '#b8ada0' : '#eef0ea') : hex, {lite: c.lite, repeat: kind === 'formica' ? [2, 2] : [1, 1], scale: 0.5})))
+    if (!surf.has(key)) surf.set(key, keep(surfaceMaterial(std, kind === 'formica' && kit.kitchen.top === 'stone' ? 'veneer' : kind, kind === 'formica' ? (kit.kitchen.top === 'stone' ? '#b8ada0' : kit.year < 1990 ? '#bcd3c8' : '#e3ddcc') : hex, {lite: c.lite, repeat: kind === 'formica' ? [2, 2] : [1, 1], scale: 0.5})))
     return surf.get(key)! }
   // the floors THE WORKER's flats stand on (`bedroom`, `living`, `kitchen`): polished terrazzo through the rooms and a
   // patterned cement tile in the kitchen round the Mediterranean, tiles in the Maghreb, boards in the north
@@ -275,8 +277,10 @@ vRoughnessMapUv = hwUv;
   // the decade and the town in the rooms: windows and shutters, the dado and the kitchen's tiles, the radio, the phone,
   // the lamp, the heater, the album and the tapes (`homeDetail.ts`)
   dressInterior({scene, plan: p, kit, std, keep, lite: c.lite, put, hang, cutWall, all})
+  // and the family who lives in them: Dad's chair, Mum's blanket, the boy's things by his age (`homeStory.ts`)
+  const story = dressStory({scene, plan: p, kit, std, keep, lite: c.lite, put, age: c.age ?? 10, club, second})
 
-  const lights: THREE.PointLight[] = []
+  const lights: THREE.PointLight[] = [...story.lights]
   for (const id of ['living', 'kitchen', 'room'] as const) { const q = R[id], l = new THREE.PointLight('#ffe2bd', id === 'living' ? 26 : 16, 11, 1.7); l.position.set((q.x0 + q.x1) / 2, top - 0.5, (q.z0 + q.z1) / 2); scene.add(l); lights.push(l) }
   const hl = new THREE.PointLight('#ffe2bd', 8, 6, 1.7); hl.position.set((R.hall.x0 + R.hall.x1) / 2, top - 0.5, p.door.z); scene.add(hl); lights.push(hl)
   // the scarf's end caught in the door of his room (places/home.ts → doorScarfAt): a length of the club's wool hanging
