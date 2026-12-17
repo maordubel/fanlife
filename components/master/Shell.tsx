@@ -17,6 +17,7 @@ import {isOwner} from '@/lib/features-server'
 import en from '@/messages/clubs/en.json'
 import he from '@/messages/clubs/he.json'
 import {FolioDoor} from '@/components/wayfinding/FolioDoor'
+import {InstallBanner,InstallButton,type InstallLabels} from '@/components/pwa/Install'
 
 /**
  * The magazine's cover furniture: sticky masthead bar, the STOP PRESS strip, the credit footer
@@ -27,6 +28,8 @@ import {FolioDoor} from '@/components/wayfinding/FolioDoor'
 export function Shell({children,club,theme,locale='en',stop}:{children:ReactNode;club?:Club;theme?:ClubTheme;locale?:UiLocale;stop?:ReactNode}) {
  const copy=locale==='he'?he:en
  const identity=theme||(club?clubTheme(club):undefined)
+ // install this app: FAN LIFE on the hub, the club's own app on a club page (each page links its own manifest)
+ const install:InstallLabels={install:copy.installApp,iosTitle:copy.installIosTitle,iosShare:copy.installIosShare,iosAdd:copy.installIosAdd,close:copy.installClose,bannerTitle:club?copy.installApp:copy.installBannerTitle,bannerBody:copy.installBannerBody,later:copy.installLater}
  return <div className={`fl mag${identity?' club-theme':''}`} data-club={club?.id} data-pattern={identity?.pattern} data-rival-no={identity?rivalBans(identity).join(' ')||undefined:undefined} dir={localeDirection(locale)} lang={locale} style={identity?themeStyle(identity,locale):{'--club':MASTER_PRIMARY} as CSSProperties}>
   <div className="mag-top"><div className="mag-top-in">
    <Link href="/" className="mag-logo" aria-label="FAN LIFE"><img className="mag-seal-logo" src={identity?'/brand/fanlife/logo-mono.webp':'/brand/fanlife/logo-96.webp'} alt="" width={40} height={40}/>Fan <b>Life</b></Link>
@@ -42,8 +45,10 @@ export function Shell({children,club,theme,locale='en',stop}:{children:ReactNode
    <div className="mag-barcode" aria-hidden="true"/>
    <div className="mag-mono"><Link className="mag-credit" href="/credits">{copy.credits}</Link><br/><Link className="mag-credit" href="/master/admin">{copy.administration}</Link></div>
    <nav className="mag-mono mag-foot-legal" aria-label="FAN LIFE"><Link className="mag-credit" href="/about">About</Link> · <Link className="mag-credit" href="/privacy">Privacy</Link> · <Link className="mag-credit" href="/terms">Terms</Link> · <Link className="mag-credit" href="/contact">Contact</Link> · <a className="mag-credit" href="https://www.dubelteam.com/games.html">More games ↗</a></nav>
+   <InstallButton app="fanlife" tone="mag" labels={install}/>
    <a className="mag-credit" href="https://DubelTeam.com" target="_blank" rel="noopener noreferrer" aria-label={copy.creditAria}>{copy.credit} ↗</a>
   </div></footer>
+  <InstallBanner app="fanlife" tone="mag" labels={install}/>
   <Suspense fallback={<TabBar locale={locale} shop={shopLastKnown()}/>}><ShellTabBar locale={locale}/></Suspense>
  </div>
 }

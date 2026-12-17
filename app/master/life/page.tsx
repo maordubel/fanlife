@@ -23,7 +23,7 @@ export default async function Page(){
   <p className="eyebrow">THE NEW LIFE · THE OPEN NEIGHBOURHOOD</p>
   <p>Choose your club to begin.</p>
   <div className="gates">
-   {clubs.map(c=><Link className="gate" key={c.id} href={`/clubs/${c.id}/life`}><div><h3>{c.name} · LIFE</h3><p>{c.city} · club status: {status(c.id)}</p></div><b>↗</b></Link>)}
+   {clubs.map(c=><Link className="gate" key={c.id} href={`/life/${c.id}`}><div><h3>{c.name} · LIFE</h3><p>{c.city} · club status: {status(c.id)}</p></div><b>↗</b></Link>)}
   </div>
   <p className="eyebrow spaced">THE LIGHT · ONE STREET, SIX HOURS (OLYMPIACOS)</p>
   <div className="gates">

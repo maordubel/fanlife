@@ -24,7 +24,8 @@ import {readState} from '@/lib/master/store'
 import en from '@/messages/life-universal/en.json'
 
 export const dynamic = 'force-dynamic'
-export const metadata: Metadata = {title: en.metaTitle, robots: {index: false, follow: false}}
+// LIFE's own app (17.12.2026): this page links LIFE's manifest, not the club's, so "Install" here installs LIFE
+export const metadata: Metadata = {title: en.metaTitle, robots: {index: false, follow: false}, manifest: '/life/manifest.webmanifest', icons: {apple: '/brand/life/app-180.png'}, appleWebApp: {capable: true, title: 'LIFE', statusBarStyle: 'black-translucent'}}
 
 /**
  * LIFE for any club: the open neighbourhood (`components/clubs/life/hood`), one engine for every club, with the story's
