@@ -3,6 +3,7 @@
  * Map space is world space with the ground at the top (−z is up), so a drawing needs no flip: x → x, z → y.
  */
 import type {Level} from '@/lib/life/rush/level'
+import {hoodWay} from './way'
 import {stepTarget} from '@/lib/life/rush/sim'
 import {openStep, type HoodRun} from './run'
 import type {PlaceId, PersonId} from './types'
@@ -113,6 +114,118 @@ export function ringProgress(run: HoodRun): number {
  * place's cross street, then along that street to the place. It is a drawing only; nothing walks it for him.
  */
 export function routeTo(level: Level, from: {x: number; z: number}, to: {x: number; z: number}): {x: number; z: number}[] {
+  if (level.hood?.city) return mappedRoute(level, from, to)
   const pts = [{x: from.x, z: from.z}, {x: 0, z: from.z}, {x: 0, z: to.z}, {x: to.x, z: to.z}]
   return pts.filter((p, i) => i === 0 || Math.hypot(p.x - pts[i - 1]!.x, p.z - pts[i - 1]!.z) > 0.5)
+}
+
+type Point = {x: number; z: number}
+type Street = {p: Point[]; road: number; walk: number}
+const distance = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.z - b.z)
+
+// Keep the street graph in level coordinates. Sample long edges so that both
+// endpoints can attach mid-block, including at a junction on another polyline.
+function streetGraph(streets: readonly Street[]) {
+  const nodes: Point[] = [], edges: number[][] = [], radii: number[] = []
+  const buckets = new Map<string, number[]>()
+  function link(a: number, b: number) {
+    if (a === b || edges[a]!.includes(b)) return
+    edges[a]!.push(b); edges[b]!.push(a)
+  }
+  function add(p: Point, radius: number) {
+    const x = Math.floor(p.x / 6), z = Math.floor(p.z / 6), id = nodes.length
+    const neighbours: number[] = []
+    for (let u = x - 1; u <= x + 1; u++) for (let v = z - 1; v <= z + 1; v++) {
+      const near = buckets.get(u + ':' + v)
+      if (near) for (const j of near) {
+        const d = distance(p, nodes[j]!)
+        if (d < 0.05) return j
+        if (d <= Math.min(5, radius + radii[j]! - 0.25)) neighbours.push(j)
+      }
+    }
+    nodes.push(p); edges.push([]); radii.push(radius)
+    for (const j of neighbours) link(id, j)
+    const key = x + ':' + z, list = buckets.get(key)
+    if (list) list.push(id); else buckets.set(key, [id])
+    return id
+  }
+  for (const s of streets) {
+    const r = s.road / 2 + s.walk
+    if (s.p.length < 2) continue
+    let prev = add(s.p[0]!, r)
+    for (let i = 1; i < s.p.length; i++) {
+      const a = s.p[i - 1]!, b = s.p[i]!, n = Math.max(1, Math.ceil(distance(a, b) / 5))
+      for (let j = 1; j <= n; j++) {
+        const next = add({x: a.x + (b.x - a.x) * j / n, z: a.z + (b.z - a.z) * j / n}, r)
+        link(prev, next); prev = next
+      }
+    }
+  }
+  const cost = new Float64Array(nodes.length), next = new Int32Array(nodes.length)
+  let goal = -1
+  function nearest(q: Point, reachable: boolean) {
+    let best = -1, score = Infinity
+    const x = Math.floor(q.x / 6), z = Math.floor(q.z / 6)
+    for (let u = x - 3; u <= x + 3; u++) for (let v = z - 3; v <= z + 3; v++) {
+      const ids = buckets.get(u + ':' + v)
+      if (!ids) continue
+      for (const i of ids) {
+        const d = distance(q, nodes[i]!)
+        if (d < score && (!reachable || Number.isFinite(cost[i]))) { score = d; best = i }
+      }
+    }
+    return best
+  }
+  // Reverse shortest paths are reused until the destination changes.
+  function solve(end: number) {
+    cost.fill(Infinity); next.fill(-1); cost[end] = 0; goal = end
+    const queue = [end], queued = new Uint8Array(nodes.length)
+    for (let k = 0; k < queue.length; k++) {
+      const i = queue[k]!; queued[i] = 0
+      for (const j of edges[i]!) {
+        const d = cost[i]! + distance(nodes[i]!, nodes[j]!)
+        if (d >= cost[j]! - 0.0001) continue
+        cost[j] = d; next[j] = i
+        if (!queued[j]) { queue.push(j); queued[j] = 1 }
+      }
+    }
+  }
+  return (a: Point, b: Point) => {
+    const end = nearest(b, false)
+    if (end < 0) return []
+    if (goal !== end) solve(end)
+    let i = nearest(a, true)
+    if (i < 0) return []
+    const path: Point[] = []
+    while (i >= 0) { path.push(nodes[i]!); i = next[i]! }
+    return path
+  }
+}
+const navigation = new WeakMap<Level, {walk: ReturnType<typeof streetGraph>; doors: ReturnType<typeof hoodWay>['rooms']; last?: {a: Point; b: Point; points: Point[]}}>()
+function mappedRoute(level: Level, from: Point, to: Point): Point[] {
+  let nav = navigation.get(level)
+  if (!nav) {
+    nav = {walk: streetGraph(level.hood!.city!.district.streets), doors: hoodWay(level).rooms}
+    navigation.set(level, nav)
+  }
+  const last = nav.last
+  if (last && distance(last.a, from) < 0.8 && distance(last.b, to) < 0.25) return last.points
+  const a = {x: from.x, z: from.z}, b = {x: to.x, z: to.z}
+  const out: Point[] = [a], into: Point[] = [b]
+  let shared = false
+  for (const r of nav.doors) {
+    const start = r.inside(a.x, a.z), end = r.inside(b.x, b.z)
+    if (start && end) { shared = true; break }
+    if (start || end) {
+      const side = start ? out : into
+      if (r.in && distance(side[side.length - 1]!, r.door) > 1.6) side.push(r.in)
+      side.push(r.door)
+      if (r.out) side.push(r.out)
+    }
+  }
+  const x = out[out.length - 1]!, z = into[into.length - 1]!
+  const middle = !shared && distance(x, z) > 8 ? nav.walk(x, z) : []
+  const points = [...out, ...middle, ...into.reverse()]
+  nav.last = {a, b, points}
+  return points
 }
