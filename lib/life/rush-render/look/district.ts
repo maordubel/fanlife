@@ -75,7 +75,8 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
     const pave = new THREE.Mesh(keep(geo(pp, pu, pi)), x.paveMat); pave.receiveShadow = true; pave.name = 'district-pavement'; G.add(pave)
     const road = new THREE.Mesh(keep(geo(rp, ru, ri)), x.roadMat); road.receiveShadow = true; road.name = 'district-road'; G.add(road)
     // the yard between streets: worn earth and paving, under the blocks
-    const b = d.bounds, yard = new THREE.Mesh(keep(new THREE.PlaneGeometry(b.x1 - b.x0 + 400, b.z1 - b.z0 + 400).rotateX(-Math.PI / 2)), keep(new THREE.MeshStandardMaterial({color: '#6d675e', roughness: 1})))
+    const b = d.bounds, yard = new THREE.Mesh(keep(new THREE.PlaneGeometry(b.x1 - b.x0 + 400, b.z1 - b.z0 + 400).rotateX(-Math.PI / 2)), keep(new THREE.MeshStandardMaterial({color: '#b3aca0', map: tex(x.town === 'ath' ? 'sidewalk-ath' : 'sidewalk-tlv', x.town === 'ath' ? 3 : 2, 1), roughness: 1})))
+    { const m = yard.material as THREE.MeshStandardMaterial; m.map?.repeat.set((b.x1 - b.x0 + 400) / (x.town === 'ath' ? 3 : 2), (b.z1 - b.z0 + 400) / (x.town === 'ath' ? 3 : 2)) }
     yard.position.set((b.x0 + b.x1) / 2, 0, (b.z0 + b.z1) / 2); yard.receiveShadow = true; G.add(yard)
   }
 

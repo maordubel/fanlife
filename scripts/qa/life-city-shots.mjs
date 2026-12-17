@@ -51,7 +51,7 @@ try {
       const q = (rooms || []).find(x => x.id === id); if (!q) continue
       // stand on the pavement a few metres out from the door, facing along the street
       // along the street, the way that leads on toward the ground (−z)
-      await ev(q => { const s = window.__hood.sim; s.x = q.door.x - q.face.x * 3; s.z = q.door.z - q.face.z * 3; s.vx = 0; s.vz = 0; let ax = q.face.z, az = -q.face.x; if (az > 0) { ax = -ax; az = -az } s.heading = Math.atan2(ax, az); if (window.__hoodShell?.screen === 'paused') window.__hoodShell.resume?.() }, q)
+      await ev(q => { const s = window.__hood.sim; s.x = q.door.x + q.face.x * 2.5; s.z = q.door.z + q.face.z * 2.5; s.vx = 0; s.vz = 0; let ax = q.face.z, az = -q.face.x; if (az > 0) { ax = -ax; az = -az } s.heading = Math.atan2(ax, az); if (window.__hoodShell?.screen === 'paused') window.__hoodShell.resume?.() }, q)
       await sleep(5000); await settle(); await sleep(2500)
       const f = path.join(out, `${club}-${n++}-${id}.jpg`)
       await page.screenshot({path: f, type: 'jpeg', quality: 82, timeout: 300000}); r.shots.push(f)
