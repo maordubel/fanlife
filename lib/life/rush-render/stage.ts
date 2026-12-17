@@ -1148,11 +1148,11 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
   const bloom = lite ? null : new UnrealBloomPass(new THREE.Vector2(256, 256), bloomBase, dusk ? 0.5 : 0.6, dusk ? 1.05 : night ? 0.9 : 1.1)
   if (bloom) composer.addPass(bloom)
   const grade = new ShaderPass({
-    uniforms: {tDiffuse: {value: null}, uTime: {value: 0}, uSpeed: {value: 0}, uHeart: {value: 0}, uFlash: {value: 0}, uTint: {value: C(skin.p)}, uAspect: {value: 1}, uNight: {value: dusk ? 0.55 : night ? 1 : 0}, uClose: {value: 0}, uWarm: {value: 0}, uFocus: {value: 0},
+    uniforms: {uCity: {value: realCity ? 1 : 0}, tDiffuse: {value: null}, uTime: {value: 0}, uSpeed: {value: 0}, uHeart: {value: 0}, uFlash: {value: 0}, uTint: {value: C(skin.p)}, uAspect: {value: 1}, uNight: {value: dusk ? 0.55 : night ? 1 : 0}, uClose: {value: 0}, uWarm: {value: 0}, uFocus: {value: 0},
       // the grade of the street's years, measured off THE WORKER's plates of the same places (lib/life/hood/era.ts → eraGrade)
       uEraWarm: {value: level.hood ? eraGrade(level.hood.year).warm : 1}, uEraSat: {value: level.hood ? eraGrade(level.hood.year).sat : 1}, uEraLift: {value: level.hood ? eraGrade(level.hood.year).lift : 0}, uEraCon: {value: level.hood ? eraGrade(level.hood.year).con : 1}},
     vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
-    fragmentShader: `uniform sampler2D tDiffuse; uniform float uTime,uSpeed,uFlash,uAspect,uHeart,uNight,uClose,uWarm,uFocus,uEraWarm,uEraSat,uEraLift,uEraCon; uniform vec3 uTint; varying vec2 vUv;
+    fragmentShader: `uniform sampler2D tDiffuse; uniform float uCity,uTime,uSpeed,uFlash,uAspect,uHeart,uNight,uClose,uWarm,uFocus,uEraWarm,uEraSat,uEraLift,uEraCon; uniform vec3 uTint; varying vec2 vUv;
       float h(float n){ return fract(sin(n)*43758.5453); }
       void main(){ vec2 p=vUv-.5; p.x*=uAspect; float r=length(p); vec2 dir=normalize(vUv-.5+1e-5);
         // a lens: a hair of colour fringing at the edge always, more at speed
@@ -1167,19 +1167,19 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
         // split tone: the shadows go cool, the lights go warm (at night the shadows go ink-blue and the lights stay sodium)
         float l=dot(c,vec3(.2126,.7152,.0722));
         vec3 sh=mix(vec3(.86,.94,1.14),vec3(.78,.86,1.22),uNight), hi=mix(vec3(1.08,1.0,.9),vec3(1.1,.98,.84),uNight);
-        c*=mix(sh,hi,smoothstep(.03,.7,l));
+        c*=mix(mix(sh,hi,smoothstep(.03,.7,l)),vec3(1.),.62*uCity);
         // warmth: the lights go to amber and bloom a little into what is beside them
         c*=mix(vec3(1.),vec3(1.12,1.0,.84),uWarm*.7); c+=vec3(1.,.7,.4)*pow(max(l-.22,0.),1.4)*.3*uWarm;
         // saturation up, then a filmic S round middle grey: blacks that are black, whites that keep their colour
         l=dot(c,vec3(.2126,.7152,.0722)); c=max(mix(vec3(l),c,1.02*uEraSat),0.); c*=vec3(uEraWarm,1.,1./uEraWarm); c+=uEraLift*.18; // a saturated light pushed past zero would be NaN under pow: a black hole
-        c=pow(c/.18,vec3(1.1*uEraCon))*.18;
+        c=pow(c/.18,vec3(mix(1.1,1.015,uCity)*uEraCon))*.18;
         // speed: streaks at the rim; tired: a heartbeat that darkens the edge in the club's colour
         float a=atan(p.y,p.x); float n=h(floor(a*70.)+floor(uTime*14.)); c+=smoothstep(.93,1.,n)*smoothstep(.42,1.05,r)*uSpeed*.22*vec3(.9,.95,1.);
         float beat=pow(max(0.,sin(uTime*7.5)),6.)*uHeart;
         // the vignette: a real lens falls off at the corners; a close-up tightens it
-        c*=mix(1.,smoothstep(1.12-uClose*.2,.3-beat*.15,r),.7+uHeart*.18+uClose*.1); c=mix(c,c*uTint*1.5,beat*.25*smoothstep(.3,.9,r));
+        c*=mix(1.,1.-smoothstep(.3-beat*.15,1.12-uClose*.2,r),mix(.7,.29,uCity)+uHeart*.18+uClose*.1); c=mix(c,c*uTint*1.5,beat*.25*smoothstep(.3,.9,r));
         // grain, finer in the light
-        c+=(h(dot(vUv,vec2(12.9898,78.233))+fract(uTime*7.))-.5)*mix(.035,.012,smoothstep(.0,.6,l));
+        c+=(h(dot(vUv,vec2(12.9898,78.233))+fract(uTime*7.))-.5)*mix(.035,.012,smoothstep(.0,.6,l))*(1.-.75*uCity);
         c+=uFlash*vec3(.85,.9,1.); gl_FragColor=vec4(c,1.); }`,
   })
   composer.addPass(grade)
@@ -1702,7 +1702,17 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
     if (dusk) key.position.set(sim.x - 10, 16, sim.z + 24)
     if (day) key.position.set(sim.x + day.sun.x, day.sun.y, sim.z + day.sun.z)
     if (day) { const k = Math.min(1, day.light.lit); rim.intensity = 2 + 4 * k; fill.intensity = 1 + 2 * k }
-    rim.position.set(sim.x + 1.4, 2.2, sim.z - 1.2); fill.position.set(sim.x - 1.2, 1.8, sim.z + 1.6)
+    if (realCity) {
+      // Soft bounce and rim follow the actor's floor, including steps and raised rooms.
+      const evening = day ? Math.min(1, day.light.lit) : night ? 1 : 0
+      rim.color.set('#ffdfbf'); fill.color.set('#e5edff')
+      rim.intensity = 2.5 + 1.8 * evening
+      fill.intensity = (indoors ? 3.8 : 2.8) + evening
+      rim.position.set(sim.x + 1.4, hero.position.y + 2.35, sim.z - 1.2)
+      fill.position.set(sim.x - 1.2, hero.position.y + 2.15, sim.z + 1.6)
+    } else {
+      rim.position.set(sim.x + 1.4, 2.2, sim.z - 1.2); fill.position.set(sim.x - 1.2, 1.8, sim.z + 1.6)
+    }
     if (lampLights.length) { const near = lampZ.filter(z => z < sim.z + 30).slice(0, lampLights.length / 2 + 1); lampLights.forEach((l, k) => { const z = near[Math.floor(k / 2)] ?? -9999; l.position.set((k % 2 ? 1 : -1) * (level.half - 0.2), 6, z) }) }
     towers.forEach((h, i) => h.scale.setScalar(70 + Math.sin(t * 0.7 + i) * 3))
     if (rain) { const a = rain.geometry.attributes.position as THREE.BufferAttribute; for (let i = 0; i < a.count; i++) { let y = a.getY(i) - dt * (spec.weather === 'cold' ? 2 : 14); if (y < 0) y += 20; a.setY(i, y) } a.needsUpdate = true; rain.position.set(sim.x, 0, sim.z) }
@@ -1827,7 +1837,17 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
       // through a door the lens comes in close behind him (a zoom-in over 0.8 s) and goes back out the same way
       inK += ((homeRoom ? 1 : 0) - inK) * Math.min(1, dt * 3.2); if (Math.abs(inK - (homeRoom ? 1 : 0)) < 0.002) inK = homeRoom ? 1 : 0
       // (at the wheel of the family car the same rig stands further back and higher: the car and the road ahead are the picture)
-      const rig0 = mixRig(chaseRig(true, child, sp), roomRig(child, sp), inK * inK * (3 - 2 * inK)), rig = famDriving || busRide ? {...rig0, back: rig0.back * (busRide ? 3.2 : 2.3), high: rig0.high * (busRide ? 2.2 : 1.7)} : rig0, back = rig.back, high = rig.high
+      // Real streets have arbitrary bearings. Frame the feet as well as the next
+      // turn, and keep the silhouette near the centre in portrait orientation.
+      const followCity = realCity && !famDriving && !busRide
+      const pace = Math.min(7, sp)
+      const outside = {back: (child ? 3.65 : 4.15) + pace * 0.10, high: (child ? 2.22 : 2.55) + pace * 0.025,
+        side: 0.30, ahead: 3.0, lookY: child ? 0.72 : 0.92, fov: 55 + pace * 0.75}
+      const insideRig = {back: 2.65 + pace * 0.04, high: child ? 1.68 : 1.96,
+        side: 0.13, ahead: 1.35, lookY: child ? 0.70 : 0.92, fov: 58 + pace * 0.45}
+      const roomMix = inK * inK * (3 - 2 * inK)
+      const rig0 = followCity ? mixRig(outside, insideRig, roomMix) : mixRig(chaseRig(true, child, sp), roomRig(child, sp), roomMix)
+      const rig = famDriving || busRide ? {...rig0, back: rig0.back * (busRide ? 3.2 : 2.3), high: rig0.high * (busRide ? 2.2 : 1.7)} : rig0, back = rig.back, high = rig.high
       // (over the shoulder by as much as the screen is wide: on an upright phone the offset is narrower, so he is never at its edge)
       const side = rig.side * Math.min(1, cam.aspect)
       // the flat keeps its walls and its ceiling: he is IN a room (the lens is close enough to stay inside it, a short
@@ -1844,7 +1864,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
       // On the main street the picture is the STREET: the lens looks up it or down it, never square at a facade. A walk
       // across the road is a walk across the picture; only a walk along the street (within sixty degrees) turns the lens.
       let mv: number | null = sp > 0.7 ? heading : null
-      if (mv !== null && level.hood && Math.abs(sim.x) <= level.walk && !level.crossings.some(c => Math.abs(sim.z - c) < 8) && !(level.hood.stand && sim.z < level.hood.stand.wallZ)) {
+      if (!realCity && mv !== null && level.hood && Math.abs(sim.x) <= level.walk && !level.crossings.some(c => Math.abs(sim.z - c) < 8) && !(level.hood.stand && sim.z < level.hood.stand.wallZ)) {
         const up = Math.abs(Math.atan2(Math.sin(mv - Math.PI), Math.cos(mv - Math.PI))), down = Math.abs(Math.atan2(Math.sin(mv), Math.cos(mv)))
         mv = up < 1.05 ? Math.PI : down < 1.05 ? 0 : null
         // (a lens left looking at a wall, coming out of a side street, turns up the street as soon as he stands in it)
@@ -1873,13 +1893,13 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
       const fx = Math.sin(lens.yaw), fz = Math.cos(lens.yaw)
       const drop = Math.max(0, view.intro) / 2.4
       const target = tmp.set(sim.x - fx * (back + drop * 6) - fz * side + jx, floorY + high + jy + breath + drop * drop * 10, sim.z - fz * (back + drop * 6) + fx * side)
-      camPos.lerp(target, Math.min(dt * 3.5, 1))
+      camPos.lerp(target, followCity ? 1 - Math.exp(-7 * dt) : Math.min(dt * 3.5, 1))
       // the lens never goes into a facade: on the main street it stays inside the pavements (a crossing lets it out)
-      if (!homeRoom && dusk && level.hood && Math.abs(sim.x) <= level.walk && !level.crossings.some(c => Math.abs(camPos.z - c) < 8)) camPos.x = THREE.MathUtils.clamp(camPos.x, -(level.walk - 0.8), level.walk - 0.8)
+      if (!realCity && !homeRoom && dusk && level.hood && Math.abs(sim.x) <= level.walk && !level.crossings.some(c => Math.abs(camPos.z - c) < 8)) camPos.x = THREE.MathUtils.clamp(camPos.x, -(level.walk - 0.8), level.walk - 0.8)
       // a lamp post is never between the lens and the boy: if one stands on that line (they are every 16 m along the
       // kerb, look/dusk.ts), the lens slides round it toward the open road, eased so it is a drift and not a jump
       let want = 0
-      if (dusk && level.hood) for (const sd of [-1, 1]) {
+      if (!realCity && dusk && level.hood) for (const sd of [-1, 1]) {
         const px = sd * (level.half + 1.2), base = level.bounds.z1 + 4 + (sd > 0 ? 8 : 0), pz = base - Math.round((base - (camPos.z + sim.z) / 2) / 16) * 16
         const vx = sim.x - camPos.x, vz = sim.z - camPos.z, v2 = vx * vx + vz * vz || 1, u = ((px - camPos.x) * vx + (pz - camPos.z) * vz) / v2
         if (u > 0.04 && u < 0.97) { const ox = px - (camPos.x + vx * u), oz = pz - (camPos.z + vz * u), d = Math.hypot(ox, oz); if (d < 0.55) want = (ox >= 0 ? -1 : 1) * (0.65 - d) / Math.max(0.25, 1 - u) }
@@ -1937,7 +1957,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
         pull += (pullWant - pull) * Math.min(1, dt * (pullWant < pull ? 16 : 2.2))
         if (pull < 0.995) { cam.position.lerpVectors(chest, cam.position, pull); cam.position.y += (1 - pull) * (under ? 0.2 : 1.1) }
       }
-      const ahead = rig.ahead
+      const ahead = followCity ? rig.ahead * Math.min(1, pull) : rig.ahead
       const rigLook = new THREE.Vector3(sim.x + fx * ahead - fz * side * 0.4, floorY + rig.lookY, sim.z + fz * ahead + fx * side * 0.4)
       // on the walkway at the top of the terrace the picture is the ground: the lens rises a little over the heads in front
       // and looks down the terrace to the pitch while he faces it (it still follows him; it only lifts its eye)
@@ -1948,7 +1968,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
           rigLook.lerp(tmp2.set(sim.x + fx * 14, py, far), e * 0.85); cam.position.y += e * 1.3 } }
       // (with the arm well in, the lens looks at him, not past him: his head and shoulders stay in the picture)
       if (hmIn && armK < 0.999) { const kk = THREE.MathUtils.clamp((armK - 0.6) / 0.4, 0, 1), my = hero.position.y + (child ? 1.05 : 1.52) + 0.12; rigLook.set(sim.x + (rigLook.x - sim.x) * kk, my + (rigLook.y - my) * kk, sim.z + (rigLook.z - sim.z) * kk) }
-      camLook.lerp(rigLook, Math.min(dt * 6, 1)); cam.lookAt(camLook)
+      camLook.lerp(rigLook, followCity ? 1 - Math.exp(-11 * dt) : Math.min(dt * 6, 1)); cam.lookAt(camLook)
       const fov = view.intro > 0 ? 48 + Math.min(sp, 10) * 1.2 : rig.fov; cam.fov += (fov - cam.fov) * Math.min(dt * 4, 1)
     } else {
       const hb = reduced ? 0 : Math.sin(t * (6 + sp * 1.2)) * 0.055 * Math.min(sp / 6, 1.4)
@@ -2059,7 +2079,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
       const hd = level.hood.door, homeK = Math.max(0, 1 - Math.hypot(sim.x - hd.x, sim.z - hd.z) / 26)
       beatK += ((beat && talkT > 0.8 && talkT < 5 ? 1 : 0) - beatK) * Math.min(1, dtReal * 1.6)
       warm += (Math.max(homeK * 0.32, talkK * 0.4, beatK) - warm) * Math.min(1, dtReal * 3)
-      grade.uniforms.uWarm!.value = warm; grade.uniforms.uFocus!.value = Math.max(talkK * 0.75, beatK)
+      grade.uniforms.uWarm!.value = warm; grade.uniforms.uFocus!.value = realCity && !view.film && !view.hood?.talk ? 0 : Math.max(talkK * 0.75, beatK)
       if (bloom) bloom.strength = (day?.bloomBase ?? bloomBase) + beatK * 0.4 + talkK * 0.08
     }
     if (portraitQA) aimPortrait(portraitQA)
