@@ -52,7 +52,7 @@ const inside = (p: V[], q: V) => { let o = false; for (let i = 0, j = p.length -
 const areaOf = (p: V[]) => { let a = 0; for (let i = 0, j = p.length - 1; i < p.length; j = i++) a += (p[j]!.x + p[i]!.x) * (p[j]!.z - p[i]!.z); return a / 2 }
 const open = (p: V[]) => (p.length > 3 && p[0]!.x === p[p.length - 1]!.x && p[0]!.z === p[p.length - 1]!.z ? p.slice(0, -1) : p)
 
-export type DistrictDress = {group: THREE.Group; lamps: V[]; /** the bus on its line (sim seconds) */ update(t: number): void; dispose(): void}
+export type DistrictDress = {group: THREE.Group; lamps: V[]; /** the bus on its line (sim seconds); `ride` holds it where he rides it */ update(t: number, ride?: {u: number; back: boolean} | null): void; dispose(): void}
 
 export function dressDistrict(x: DistrictCtx): DistrictDress {
   const {district: d, keep} = x
@@ -192,7 +192,7 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   x.cityTex = tex
   dressCharacter(x, G, d)
   const bus = dressBus(x, G, d)
-  return {group: G, lamps, update: t => bus?.(t), dispose() { x.scene.remove(G) }}
+  return {group: G, lamps, update: (t, ride) => bus?.(t, ride ?? null), dispose() { x.scene.remove(G) }}
 }
 
 
@@ -411,7 +411,7 @@ function dressFronts(x: DistrictCtx, G: THREE.Group, walls: Wall[], roofs: {c: V
 
 
 /* ───────────── the bus: shelters at the real stops, and the bus itself running the line, stopping at each ───────────── */
-function dressBus(x: DistrictCtx, G: THREE.Group, d: District): ((t: number) => void) | null {
+function dressBus(x: DistrictCtx, G: THREE.Group, d: District): ((t: number, ride: {u: number; back: boolean} | null) => void) | null {
   const b = d.bus; if (!b || b.line.length < 2) return null
   const {keep, lite} = x
   const line = b.line, cum = [0]; for (let i = 1; i < line.length; i++) cum.push(cum[i - 1]! + Math.hypot(line[i]!.x - line[i - 1]!.x, line[i]!.z - line[i - 1]!.z))
@@ -452,10 +452,12 @@ function dressBus(x: DistrictCtx, G: THREE.Group, d: District): ((t: number) => 
   const seq = [...stopsU, ...[...stopsU].reverse().slice(1)]
   for (let i = 0; i + 1 < seq.length; i++) { const u0 = seq[i]!, u1 = seq[i + 1]!; legs.push({u0, u1: u0, t0: t, t1: t + WAIT}); t += WAIT; const dur = Math.abs(u1 - u0) / V; legs.push({u0, u1, t0: t, t1: t + dur}); t += dur }
   const period = t
-  return (now: number) => {
+  return (now: number, ride) => {
     const tt = ((now % period) + period) % period, l = legs.find(g => tt >= g.t0 && tt < g.t1) ?? legs[0]!
-    const k = (tt - l.t0) / ((l.t1 - l.t0) || 1), e = k * k * (3 - 2 * k), u = l.u0 + (l.u1 - l.u0) * e
-    const back = l.u1 < l.u0, p = at(u), side = back ? -1 : 1, nx = Math.cos(p.ry), nz = -Math.sin(p.ry)
+    const k = (tt - l.t0) / ((l.t1 - l.t0) || 1), e = k * k * (3 - 2 * k)
+    // while he rides, the bus is his: wherever the ride has it
+    const u = ride ? ride.u : l.u0 + (l.u1 - l.u0) * e
+    const back = ride ? ride.back : l.u1 < l.u0, p = at(u), side = back ? -1 : 1, nx = Math.cos(p.ry), nz = -Math.sin(p.ry)
     bus.position.set(p.x + nx * 2.2 * side, 0, p.z + nz * 2.2 * side); bus.rotation.y = p.ry + (back ? Math.PI : 0)
   }
 }

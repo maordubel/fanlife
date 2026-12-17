@@ -54,3 +54,17 @@ describe('the hood on the real district (round 1)', async () => {
     for (const p of l.hood!.people) expect(Math.hypot(p.x - l.start.x, p.z - l.start.z)).toBeLessThan(1500)
   })
 })
+
+describe('the bus (owner: public transport, a short ride)', async () => {
+  const {cumOf, beside, stopNear, rideFrom, BUS} = await import('@/lib/life/hood/district/bus')
+  it('stands at a shelter, rides to the next stop toward the ground, and back from the last', () => {
+    const d = JSON.parse(readFileSync('public/life/city/hapoel-tel-aviv.json', 'utf8')) as District
+    const b = d.bus!, cum = cumOf(b.line)
+    const s0 = beside(b.line, cum, b.stops[0]!.d, BUS.shelter)
+    expect(stopNear(b, cum, s0.x, s0.z)).toBe(0)
+    expect(stopNear(b, cum, s0.x + 30, s0.z + 30)).toBe(null)
+    expect(rideFrom(b, 0).to).toBe(1)
+    expect(rideFrom(b, b.stops.length - 1).to).toBe(b.stops.length - 2)
+    const r = rideFrom(b, 1); expect(r.dur).toBeGreaterThanOrEqual(BUS.minRide); expect(r.dur).toBeLessThanOrEqual(BUS.maxRide)
+  })
+})
