@@ -284,7 +284,8 @@ export function stepSim(level: Level, s: Sim, input0: Input, dt = STEP): Sim {
   for (const c of level.cars) {
     const p = carAt(c, s.t)
     const hx = level.place === 'road' ? 1.0 : 0.45, hz = level.place === 'road' ? 2.3 : 0.45
-    const reachX = (c.axis === 'x' ? c.len : c.wid) / 2 + hx, reachZ = (c.axis === 'x' ? c.wid : c.len) / 2 + hz
+    // a car on a real street (the district) turns with the road: its reach is the same every way
+    const reachX = c.path ? c.len / 2 + hx : (c.axis === 'x' ? c.len : c.wid) / 2 + hx, reachZ = c.path ? c.len / 2 + hz : (c.axis === 'x' ? c.wid : c.len) / 2 + hz
     if (s.stagger <= 0 && Math.abs(p.x - s.x) < reachX && Math.abs(p.z - s.z) < reachZ) {
       if (level.place === 'road') {
         // you ran into the back of him: you drop behind at his pace. He ran into you: you are shunted ahead at his.

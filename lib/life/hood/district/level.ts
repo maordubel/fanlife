@@ -1,0 +1,146 @@
+/**
+ * LIFE · the hood — THE CITY LEVEL: the hood's own level (every room, person, job and line of `hoodLevel`) moved onto
+ * the real district (`build.ts`). Each room keeps its own plan and is carried, whole, to the door of its real place;
+ * the made-up main street and side streets go, and the real streets take their place as walkable `paths`, with cars
+ * driving their roads and people walking their pavements. Round 1 of `docs/fanlife/life-city-district.md`: the rooms
+ * keep the plan's own turn (a later round turns them to their street). Pure.
+ */
+import {lane, type Capsule, type Car, type Level, type Rect, type Walker} from '@/lib/life/rush/level'
+import {look, rng} from '@/lib/life/rush/level'
+import type {District, DRoom, RoomId} from './build'
+
+type V = {x: number; z: number}
+const X_KEYS = new Set(['x', 'x0', 'x1', 'wallX'])
+const Z_KEYS = new Set(['z', 'z0', 'z1', 'frontZ', 'wallZ', 'railZ', 'facadeZ', 'gateZ'])
+
+/** a deep copy of a plan, moved by (dx, dz): every x-like and z-like number in it, nested or in lists */
+export function shifted<T>(o: T, dx: number, dz: number): T {
+  if (Array.isArray(o)) return o.map(v => shifted(v, dx, dz)) as T
+  if (!o || typeof o !== 'object') return o
+  const out: Record<string, unknown> = {}
+  for (const [k, v] of Object.entries(o as Record<string, unknown>)) out[k] = typeof v === 'number' ? (X_KEYS.has(k) ? v + dx : Z_KEYS.has(k) ? v + dz : v) : shifted(v, dx, dz)
+  return out as T
+}
+
+/** the district moved so that the ground's door stands on x = 0 (the bowl, the terrace and the camera's ground stand there) */
+export function centred(d: District): District {
+  const g = d.rooms.find(r => r.id === 'ground')!, dx = -g.door.x
+  return {...shifted({streets: d.streets, buildings: d.buildings, green: d.green, signals: d.signals, rooms: d.rooms, bounds: d.bounds, route: d.route ?? [], coast: d.coast ?? [], marks: d.marks ?? [], skyline: d.skyline ?? [], trees: d.trees ?? [], groundShape: d.groundShape ?? null, bus: d.bus ?? null} as Pick<District, 'streets' | 'buildings' | 'green' | 'signals' | 'rooms' | 'bounds' | 'route' | 'coast' | 'marks' | 'skyline' | 'trees' | 'groundShape' | 'bus'>, dx, 0), club: d.club, name: d.name, licence: d.licence, fetched: d.fetched, turn: d.turn, origin: d.origin}
+}
+
+const isRect = (a: unknown): a is Rect => !!a && typeof a === 'object' && 'x0' in a && 'x1' in a && 'z0' in a && 'z1' in a
+const centre = (r: Rect): V => ({x: (r.x0 + r.x1) / 2, z: (r.z0 + r.z1) / 2})
+const overlaps = (a: Rect, b: Rect, pad = 0) => a.x0 - pad < b.x1 && a.x1 + pad > b.x0 && a.z0 - pad < b.z1 && a.z1 + pad > b.z0
+
+/** the street pieces he may walk: kerb to kerb and both pavements */
+export function districtPaths(d: District): Capsule[] {
+  const out: Capsule[] = []
+  for (const s of d.streets) {
+    const r = s.road / 2 + s.walk
+    for (let i = 0; i + 1 < s.p.length; i++) out.push({ax: s.p[i]!.x, az: s.p[i]!.z, bx: s.p[i + 1]!.x, bz: s.p[i + 1]!.z, r})
+  }
+  return out
+}
+
+/** a street's line moved sideways by `off` (+ = to the right of travel) */
+function offsetLine(p: V[], off: number): [number, number][] {
+  return p.map((q, i) => {
+    const a = p[Math.max(0, i - 1)]!, b = p[Math.min(p.length - 1, i + 1)]!, dx = b.x - a.x, dz = b.z - a.z, L = Math.hypot(dx, dz) || 1
+    return [Math.round((q.x - dz / L * off) * 100) / 100, Math.round((q.z + dx / L * off) * 100) / 100] as [number, number]
+  })
+}
+const lengthOf = (p: V[]) => p.reduce((s, q, i) => i ? s + Math.hypot(q.x - p[i - 1]!.x, q.z - p[i - 1]!.z) : 0, 0)
+
+export type CityRooms = {lots: Rect[]}
+
+/** the hood level, on the real district */
+export function cityLevel(base: Level, raw: District, seed: number): Level {
+  const hood = base.hood; if (!hood) return base
+  const d = centred(raw)
+  const R = (id: RoomId): DRoom | undefined => d.rooms.find(r => r.id === id)
+  const doorOf = (id: RoomId): V | null => { const r = R(id); return r ? r.door : null }
+
+  /* where each room's plan stands in the made-up street, and where its real place is */
+  type Move = {from: V; to: V}
+  const moves: Record<string, Move> = {}
+  const add = (k: string, from: V | undefined | null, to: V | null) => { if (from && to) moves[k] = {from, to} }
+  add('home', hood.home?.door ?? hood.door, doorOf('home'))
+  add('kiosk', hood.kiosk, doorOf('kiosk'))
+  const mate = hood.people.find(p => p.id === 'mate'); add('corner', mate, doorOf('corner'))
+  add('school', hood.yard?.door ?? hood.school, doorOf('school'))
+  add('pitch', hood.court ? centre(hood.court.lot) : hood.pitch, doorOf('pitch'))
+  add('club-store', hood.shops?.club.door, doorOf('club-store'))
+  add('fanlife-store', hood.shops?.fanlife.door, doorOf('fanlife-store'))
+  if (hood.hall) add('hall', hood.hall.door, doorOf('hall'))
+  for (const [id, vp] of Object.entries(hood.venues ?? {})) {
+    const real: RoomId | null = id === 'park' ? 'park' : id === 'cafe' ? 'cafe' : id === 'workshop' ? 'workshop' : id === 'ticket' ? 'ticket' : id === 'office' ? 'office' : id === 'media' ? 'media' : id === 'station' ? 'station' : id === 'business' ? 'business' : id === 'training' ? 'training' : id === 'adult_home' ? 'adult-home' : id === 'flat_cheap' ? 'flat-cheap' : id === 'flat_average' ? 'flat-average' : id === 'flat_luxury' ? 'flat-luxury' : null
+    if (vp && real) add(id, vp.door, doorOf(real))
+  }
+  const gateZ0 = hood.stand ? hood.stand.wallZ + 4 : base.goal.z
+  add('ground', {x: 0, z: gateZ0}, doorOf('ground'))
+  const off = (k: string): V => { const m = moves[k]; return m ? {x: m.to.x - m.from.x, z: m.to.z - m.from.z} : {x: 0, z: 0} }
+  const nearestMove = (p: V): string => { let best = 'home', bd = Infinity; for (const [k, m] of Object.entries(moves)) { const dd = Math.hypot(m.from.x - p.x, m.from.z - p.z); if (dd < bd) { bd = dd; best = k } } return best }
+  const byNearest = <T extends object>(o: T, at: V): T => { const v = off(nearestMove(at)); return shifted(o, v.x, v.z) }
+
+  /* the rooms, each moved whole */
+  const H = {...hood}
+  if (H.home) H.home = shifted(H.home, off('home').x, off('home').z)
+  if (H.yard) H.yard = shifted(H.yard, off('school').x, off('school').z)
+  if (H.court) H.court = shifted(H.court, off('pitch').x, off('pitch').z)
+  if (H.hall) H.hall = shifted(H.hall, off('hall').x, off('hall').z)
+  if (H.stand) H.stand = shifted(H.stand, off('ground').x, off('ground').z)
+  if (H.shops) H.shops = {club: shifted(H.shops.club, off('club-store').x, off('club-store').z), fanlife: shifted(H.shops.fanlife, off('fanlife-store').x, off('fanlife-store').z)}
+  if (H.venues) H.venues = Object.fromEntries(Object.entries(H.venues).map(([id, vp]) => [id, vp ? shifted(vp, off(id).x, off(id).z) : vp]))
+  H.door = shifted(H.door, off('home').x, off('home').z)
+  H.kiosk = shifted(H.kiosk, off('kiosk').x, off('kiosk').z)
+  H.school = shifted(H.school, off('school').x, off('school').z)
+  H.pitch = shifted(H.pitch, off('pitch').x, off('pitch').z)
+  const personRoom: Record<string, string> = {dad: 'home', neighbour: 'home', kiosk: 'kiosk', mate: 'corner'}
+  H.people = H.people.map(p => shifted(p, off(personRoom[p.id] ?? 'home').x, off(personRoom[p.id] ?? 'home').z))
+  H.places = H.places.map(pl => byNearest(pl, pl))
+  if (H.cast) H.cast = H.cast.map(c => byNearest(c, c))
+  if (H.fixtures) H.fixtures = H.fixtures.map(f => byNearest(f, (f as unknown as {x: number; z: number})))
+  if (H.yardKids) H.yardKids = H.yardKids.map(k => shifted(k, off('school').x, off('school').z))
+
+  /* the lots the rooms stand on: the real buildings there give way */
+  const lots: Rect[] = [H.home ? {x0: Math.min(...Object.values(H.home.rooms).map(r => r.x0)) - 1, x1: Math.max(...Object.values(H.home.rooms).map(r => r.x1)) + 1, z0: Math.min(...Object.values(H.home.rooms).map(r => r.z0)) - 1, z1: Math.max(...Object.values(H.home.rooms).map(r => r.z1)) + 1} : null,
+    H.yard?.lot, H.court?.lot, H.hall?.lot, H.shops?.club.lot, H.shops?.fanlife.lot, ...Object.values(H.venues ?? {}).map(v => v?.lot),
+    H.stand ? {x0: Math.min(H.stand.pitch.x0, H.stand.far.x0) - 12, x1: Math.max(H.stand.pitch.x1) + 12, z0: H.stand.far.z0 - H.stand.far.rows * H.stand.far.depth - 6, z1: H.stand.wallZ + 2} : null].filter((r): r is Rect => !!r)
+
+  /* the level's own lists: the made-up streets go, the rest moves with its room */
+  const sideW = 7, streetArea = (a: Rect) => (a.z1 - a.z0) > 150 || ((a.x1 - a.x0) > 60 && (a.z1 - a.z0) <= sideW * 2 + 0.5)
+  const areas = base.areas.filter(a => !streetArea(a)).map(a => byNearest(a, centre(a)))
+  const near = (p: V, r = 26) => Object.values(moves).some(m => Math.hypot(m.from.x - p.x, m.from.z - p.z) < r)
+  const standers = base.standers.filter(s => s.cast || s.work || near(s, 30) || (hood.stand && s.z < hood.stand.wallZ + 12)).map(s => byNearest(s, s))
+  const steps = base.steps.map(s => byNearest(s, s)), pickups = base.pickups.map(p => byNearest(p, p))
+  const blocks = base.blocks.filter(b => b.kind !== 'bus').map(b => byNearest(b, centre(b)))
+
+  /* the real streets: walked, driven, lived on */
+  const paths = districtPaths(d)
+  // the short way from each moved room's door onto its real pavement (the plan keeps its own turn in round 1)
+  for (const m of Object.values(moves)) paths.push({ax: m.to.x, az: m.to.z, bx: m.to.x, bz: m.to.z, r: 2.2})
+  // the forecourt from the ground's pavement to its gate
+  const gm = moves.ground; if (gm) paths.push({ax: gm.to.x, az: gm.to.z, bx: gm.to.x, bz: gm.to.z - 6, r: 3})
+  const r = rng(seed ^ 0x51c17), cars: Car[] = [], walkers: Walker[] = []
+  for (const s of d.streets) {
+    const L = lengthOf(s.p)
+    if (s.road > 0 && L > 45) {
+      const n = Math.max(1, Math.round(L / (s.cls === 'primary' ? 70 : s.cls === 'secondary' ? 95 : 150)))
+      for (const dir of s.oneway ? [1] : [1, -1]) {
+        const pts = dir > 0 ? s.p : [...s.p].reverse(), ln = lane(offsetLine(pts, s.oneway ? 0 : s.road / 4))
+        for (let k = 0; k < n; k++) cars.push({path: ln, axis: 'z', lane: 0, dir: 1, v: (s.cls === 'residential' || s.cls === 'living' ? 4.5 : 7) + r() * 3.5, p0: (k + r() * 0.6) * (ln.cum[ln.cum.length - 1]! / n), span: [0, 0], len: 4.4, wid: 1.9, police: false, colour: Math.floor(r() * 8)})
+      }
+    }
+    if (L > 30) {
+      const n = Math.min(6, Math.round(L / 55) + (s.cls === 'pedestrian' ? 2 : 0))
+      for (let k = 0; k < n; k++) { const sd = r() < 0.5 ? -1 : 1, ln = lane(offsetLine(s.p, sd * (s.road / 2 + s.walk / 2))); walkers.push({path: ln, x: 0, z0: r() * ln.cum[ln.cum.length - 1]! * 2, v: 1.1 + r() * 0.6, span: [0, 0], look: look(r, {kit: r() < 0.25, scarf: r() < 0.15})}) }
+    }
+  }
+  const all = [...paths.map(c => ({x: c.ax, z: c.az})), ...lots.map(centre)]
+  const bounds = {x0: Math.min(d.bounds.x0, ...all.map(p => p.x)) - 20, x1: Math.max(d.bounds.x1, ...all.map(p => p.x)) + 20, z0: Math.min(d.bounds.z0, ...lots.map(l => l.z0)) - 10, z1: Math.max(d.bounds.z1, ...all.map(p => p.z)) + 10}
+  // he steps out of his own front door onto his real street; the walk ends at the ground's gate
+  const hm = moves.home, start = hm ? {x: hm.to.x, z: hm.to.z} : base.start, goal = gm ? {...base.goal, x: gm.to.x, z: gm.to.z - 1} : base.goal
+
+  return {...base, start, goal, bounds, areas, paths, cars, walkers, standers, steps, pickups, blocks, crossings: [], side: 0, surges: [],
+    length: Math.hypot(goal.x - start.x, goal.z - start.z), hood: {...H, city: {district: d, lots}}}
+}
