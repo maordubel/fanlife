@@ -24,17 +24,19 @@ export function detail(m: THREE.MeshStandardMaterial, lite = false, finish = sur
       shader.vertexShader = 'attribute vec2 irisPlane; varying vec2 vIris;\n' +
         shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvIris = irisPlane;')
       shader.fragmentShader = 'varying vec2 vIris;\n' + shader.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
-        float radius = length(vIris);
+        vec2 irisPos = vIris - vec2(0.,.016);
+        float radius = length(irisPos);
+        float spokes = sin(atan(irisPos.y,irisPos.x+.00001)*31.0+radius*28.0);
         float iris = 1.0 - smoothstep(.18,.22,radius);
         float pupil = 1.0 - smoothstep(.064,.092,radius);
         float limbus = smoothstep(.143,.19,radius);
         vec3 pigment = clamp(diffuseColor.rgb * .63 + vec3(.103,.061,.038), vec3(.03), vec3(.29,.215,.16));
-        pigment *= (1.0 - .64 * limbus) * (.96 - vIris.y * 1.9);
-        vec3 sclera = mix(diffuseColor.rgb,vec3(.69,.645,.59),.78);
+        pigment *= (1.0 - .64 * limbus) * (1.01 - vIris.y * 1.55 + .073*spokes);
+        vec3 sclera = mix(diffuseColor.rgb,vec3(.56,.525,.49),.72);
         diffuseColor.rgb = mix(sclera, mix(pigment,vec3(.009,.006,.005),pupil),iris);
         diffuseColor.rgb *= 1.0 - .44 * smoothstep(.018,.19,vIris.y);
       `).replace('#include <opaque_fragment>', `
-        float catchlight = 1.0 - smoothstep(.016,.043,length(vIris - vec2(.084,.082)));
+        float catchlight = 1.0 - smoothstep(.008,.032,length(vIris - vec2(.061,.076)));
         outgoingLight += vec3(.9,.95,1.) * catchlight * min(.9, .8 * length(irradiance));
         #include <opaque_fragment>`)
     }
@@ -46,7 +48,7 @@ export function detail(m: THREE.MeshStandardMaterial, lite = false, finish = sur
   if (finish === 'hair') {
     const fine = /_(brows|lashes|moustache|beard)$/.test(m.name)
     if (!fine || m.alphaTest > 0) {
-      m.alphaTest = fine ? .105 : .42
+      m.alphaTest = fine ? .105 : .34
       m.alphaToCoverage = false
       m.transparent = fine
       if (fine) { m.opacity = .86; m.forceSinglePass = true }
@@ -87,7 +89,7 @@ export function detail(m: THREE.MeshStandardMaterial, lite = false, finish = sur
         diffuseColor.rgb += vec3(.017,.011,.008) * (1.0 - smoothstep(.0,.11,diffuseColor.g));`)
       shader.fragmentShader = shader.fragmentShader.replace('#include <opaque_fragment>', `
         float sheenBand = pow(max(0.0, 1.0 - abs(lifeUp - .52)), 5.0);
-        outgoingLight += sheenBand * (outgoingLight * .25 + vec3(.085, .075, .063) * lifeLight);
+        outgoingLight += sheenBand * (outgoingLight * .17 + vec3(.044, .036, .029) * lifeLight);
         #include <opaque_fragment>`)
     }
   }

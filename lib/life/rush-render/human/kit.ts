@@ -5,6 +5,7 @@
  * Geometry is meshopt-compressed: the decoder is three's own module (wasm inside the script, nothing copied to public/).
  */
 import * as THREE from 'three'
+import {batyaCurls} from './batyaCurls'
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
 import {MeshoptDecoder} from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 import {EYE_LIFT, lift, shadeSkin, TEETH_LIFT} from './skin'
@@ -38,7 +39,7 @@ type ClipSet = {clips: Map<string, THREE.AnimationClip>; hip: number; stride: {w
  * looks are the archetypes for every club. A look keeps its own colours: the club's colour is not painted over it.
  */
 export type LookAsset = `look-${string}`
-export type LookRow = {id: string; asset: LookAsset; family: 'canon' | 'universal'; club: string | null; role: string; age: number; decade: string; bytes: number; wear: string[]; optional: string[]}
+export type LookRow = {rig?: CastId; id: string; asset: LookAsset; family: 'canon' | 'universal'; club: string | null; role: string; age: number; decade: string; bytes: number; wear: string[]; optional: string[]}
 type Manifest = {assets: {id: string; bytes: number; height?: number; hipHeight?: number}[]; looks?: {index?: LookRow[]}}
 
 let LOADER: GLTFLoader | null = null
@@ -81,14 +82,15 @@ export const isAccessory = (name: string) => name.startsWith('Acc_') || name ===
  * Bridge the missing knee/calf only when that mask is actually present.
  * Bind the patch to the existing bones, without modifying shared clips or textures.
  */
-function mendFriend(scene: THREE.Object3D) {
+function mendFriend(scene: THREE.Object3D, skirt=false) {
   const body = scene.getObjectByName('Body') as THREE.SkinnedMesh | undefined
   if (!body?.isSkinnedMesh || scene.getObjectByName('KneeSocks')) return
   scene.updateMatrixWorld(true)
   const point = new THREE.Vector3()
   for (let i = 0; i < body.geometry.attributes.position!.count; i++) {
     body.getVertexPosition(i, point)
-    if (point.y > .235 && point.y < .32) return
+    if (!skirt && point.y > .235 && point.y < .32) return
+    if (skirt && point.y > .37 && point.y < .41) return
   }
   const bones = body.skeleton.bones
   const p: number[] = [], indices: number[] = [], weights: number[] = [], tris: number[] = [], colours: number[] = []
@@ -107,10 +109,10 @@ function mendFriend(scene: THREE.Object3D) {
     const base = p.length / 3
     rings.forEach(([h, radius, w], i) => {
       const centre = h <= 1 ? ankle.clone().lerp(knee, h) : knee.clone().lerp(hip, h - 1)
-      const colour = new THREE.Color(h > .80 ? '#b77856' : h === .78 ? '#423d40' : '#dedbd0')
+      const colour = new THREE.Color(skirt ? '#534544' : h > .80 ? '#b77856' : h === .78 ? '#423d40' : '#dedbd0')
       for (let j = 0; j < sides; j++) {
         const angle = j * Math.PI * 2 / sides
-        p.push(centre.x + Math.cos(angle) * radius, centre.y, centre.z + Math.sin(angle) * radius)
+        p.push(centre.x + Math.cos(angle) * radius * (skirt ? 1.17 : 1), centre.y, centre.z + Math.sin(angle) * radius * (skirt ? 1.17 : 1))
         indices.push(calf, thigh, 0, 0); weights.push(1 - w, w, 0, 0)
         colours.push(colour.r, colour.g, colour.b)
         if (!i) continue
@@ -164,7 +166,7 @@ export function loadLod(id: CastId): Promise<CharAsset> { return loadBody(id, tr
 /** the looks the pipeline built, as the manifest lists them (empty when it lists none) */
 export const lookIndex = (): Promise<LookRow[]> => manifest().then(m => (m.looks?.index ?? []).filter(r => typeof r.asset === 'string' && r.asset.startsWith('look-')), () => [])
 /** a dressed look, fetched when somebody is to wear it (about 1.4 MB each: never part of what the first frame waits for) */
-export function loadLook(row: LookRow): Promise<CharAsset> { return loadBody(row.asset, false, row) }
+export function loadLook(row: LookRow): Promise<CharAsset> { return row.rig ? loadChar(row.rig).then(a=>({...a,id:row.asset,look:row})) : loadBody(row.asset, false, row) }
 
 function loadBody(id: CastId | LookAsset, lod: boolean, look?: LookRow): Promise<CharAsset> {
   const cache = lod ? LODS : CHARS
@@ -174,6 +176,8 @@ function loadBody(id: CastId | LookAsset, lod: boolean, look?: LookRow): Promise
       const row = m.assets.find(a => a.id === id) ?? (look ? m.assets.find(a => a.id === (look.role === 'father' ? 'father' : look.age < 13 ? 'boy' : look.age < 19 ? 'teen' : look.role === 'mother' ? 'mother' : 'father')) : undefined)
       const hip = row?.hipHeight ?? 0.95, height = row?.height ?? 1.75, k = hip / cs.hip
       if (!lod && id === 'look-friend') mendFriend(g.scene)
+      if (!lod && id === 'look-hta-neighbour') batyaCurls(g.scene)
+      if (!lod && (id==='look-hta-neighbour'||id==='look-neighbour')) mendFriend(g.scene,true)
       if (!lod) dress(g.scene)
       const made = new Map<string, THREE.AnimationClip | null>()
       const clip = (name: string, layer: Layer) => {

@@ -1,4 +1,6 @@
 import * as THREE from 'three'
+import {parts} from './storyLook'
+import {fitCast} from './fitCast'
 
 // Related looks share a profile across decades. Dimensions are fractions of half the eye spacing.
 type Profile = [jaw: number, cheek: number, nose: number, brow: number, smile: number, cut: number, warmth: number, beard: number]
@@ -12,6 +14,13 @@ const profiles: Record<string, Profile> = {
   'hta-amit': [-.09, .07, -.06, .13, .28, .66, .32, 0],
   'hta-efi': [.06, -.06, .14, -.04, .045, .77, .05, 0],
   'hta-keren': [-.1, .055, -.12, .16, .15, .84, .28, 0],
+  'hta-ofir-adult':[.136,-.078,.085,.12,.038,1,.05,.47],
+  'hta-amit-adult':[-.09,.025,-.03,.095,.135,.82,.16,.17],
+  'hta-keren-adult':[-.08,.04,-.11,.12,.125,.92,.19,0],
+  'hta-efi-adult':[.1,-.04,.14,-.04,.089,.83,.07,.26],
+  'hta-barry':[-.075,-.12,.13,.19,.115,.85,.08,.19],
+  'hta-ilan':[.108,.048,.07,.043,.04,.68,0,.24],
+  'hta-yonatan':[.04,.078,-.055,.16,.27,.87,.29,0],
   'hta-ofir': [.075, -.05, .085, .12, .12, 1, .18, 0],
   'hta-kiosk': [.09, .06, -.025, .17, .27, .92, .01, .08],
   kiosk: [.045, .1, .13, -.01, .1, .96, .18, .24],
@@ -29,16 +38,23 @@ const profiles: Record<string, Profile> = {
   grandmother: [-.06, .03, .09, .15, .18, 1, 0, 0]
 }
 function profile(id: string) {
-  const name = id.replace(/^look-/, '').replace(/-(00|10|20|90)s$/, '')
+  const name = id.replace(/^look-/, '').replace(/-teen$/,'').replace(/-(00|10|20|90)s$/, '')
   return profiles[name.startsWith('hero-') ? 'hero' : name.startsWith('hta-pogi-') ? 'hta-pogi' : name]
 }
 
 // Apply the offsets in the neutral pose once. Morph deltas, bone weights, gaze and lip sync stay intact.
-export function portrait(model: THREE.Object3D, id: string, cache: Map<THREE.BufferGeometry, THREE.BufferGeometry>) {
+export function portrait(model: THREE.Object3D, id: string, cache: Map<THREE.BufferGeometry, THREE.BufferGeometry>, mature=false) {
   const spec = profile(id)
   const left = model.getObjectByName('eye_l'), right = model.getObjectByName('eye_r')
   if (!spec || !left || !right) return
-  const [jaw, cheek, nose, brow, smile, cut, warmth, beard] = spec
+  fitCast(model,id,cache)
+  const [baseJaw, cheek, nose, brow, baseSmile, cut, warmth, baseBeard] = spec
+  const buzz=id.startsWith('look-hta-ofir-')
+  const adult=id==='look-hta-pogi-adult', young=id==='look-hta-pogi-18'
+  const batya=id==='look-hta-neighbour', kobi=id==='look-hta-kobi', rafi=id==='look-hta-kiosk'
+  const jaw=baseJaw+(adult?.075:young?.035:0)
+  const beard=adult?.49:young?.125:kobi?.21:rafi?.16:baseBeard
+  const smile=batya?.55:id==='look-hta-ofir'?.025:adult?.085:baseSmile
   model.updateMatrixWorld(true)
   const eye = left.getWorldPosition(new THREE.Vector3()), other = right.getWorldPosition(new THREE.Vector3())
   const unit = eye.distanceTo(other) * .5
@@ -49,7 +65,7 @@ export function portrait(model: THREE.Object3D, id: string, cache: Map<THREE.Buf
   const ramp = THREE.MathUtils.smoothstep
   model.traverse(o => {
     const m = o as THREE.SkinnedMesh
-    if (!m.isSkinnedMesh || !/^(Head|Eyes|Hair|Hair2|Hair_hat|Brows|Acc_moustache)$/.test(m.name)) return
+    if (!m.isSkinnedMesh || !/^(Head|Eyes|Hair|Hair2|Hair_hat|Acc_cap_flat|Brows|Acc_moustache)$/.test(m.name)) return
     const src = m.geometry, cached = cache.get(src)
     if (cached) { m.geometry = cached; return }
     const attr = src.attributes.position!
@@ -96,16 +112,31 @@ export function portrait(model: THREE.Object3D, id: string, cache: Map<THREE.Buf
         const shade = 1 - .11 * socket - temple - hairline - lower
         const blush = cheeks * .074 + ridge * .07
         const lip = bell(x / .85) * bell((y + 2.02) / .28) * front
-        const stubble = beard * ramp(-y, 1.6, 2.45) * ramp(z, -2.25, -.1) * (1 - lip)
-        r = (shade + blush * .36) * (1 - stubble)
-        g = (shade - blush - .34 * lip) * (1 - .78 * stubble)
-        b = (shade - .71 * blush - .16 * lip) * (1 - .57 * stubble)
+        const beardLine=1.84-.68*ramp(u,.65,2.1)
+        const whiskers=bell((y+1.69)/.22)*bell(x/.83)
+        const grain=.84+.16*Math.sin(x*114+y*79+z*181)
+        const stubble=Math.min(.74,beard*1.32)*grain*Math.max(ramp(-y,beardLine,beardLine+.59),whiskers)*ramp(z,-2.35,-.32)*(1-lip)
+        const tired=(mature?.21:kobi?.14:rafi||batya?.18:adult?.085:.036)*bell((u-1)/.7)*bell((y+.42)/.18)*front
+        const crease=(batya||rafi?.15:kobi?.07:0)*bell((u-.61+.35*(y+1.32))/.12)*bell((y+1.98)/.64)*front
+        const lines=mature ? (.075*bell((y-.91-.05*x*x)/.048)+.065*bell((y-1.19-.045*x*x)/.055))*front : 0
+        const ageShade=tired+crease+lines
+        r = (shade - ageShade + blush * .36) * (1 - stubble)
+        g = (shade - ageShade - blush - .34 * lip) * (1 - .78 * stubble)
+        b = (shade - ageShade - .71 * blush - .16 * lip) * (1 - .57 * stubble)
+        if(buzz){
+          const line=1.96-.19*ramp(u,1,1.9)-1.48*ramp(u,1.89,2.52)-2.38*ramp(-z,.57,3.8)
+          const hair=ramp(y,line-.06,line+.07)*(.79+.065*Math.sin(91*x+114*y+z*48))
+          r*=1-hair;g*=1-hair*.96;b*=1-hair*.88
+        }
+      } else if(m.name==='Acc_cap_flat'){
+        dy=rafi?.42*ramp(y,.45,2.1):0
       } else if (m.name === 'Brows') {
         dy = -.065 + brow * (.52 + .72 * bell((u - 1.32) / .46)) + x * .027
         dz = .018
       } else if (m.name === 'Acc_moustache') {
         dy = (y + 1.88) * -.23 + .046 * bell(x / .55)
-        dx = x * (cut - 1) * .35
+        dx = x * (kobi ? .18 : rafi ? .11 : (cut - 1) * .35)
+        if(kobi || rafi)dy+=(y+1.85)*.44
         dy -= .12 * ramp(u, .7, 1.3)
         dz = .045
       } else {
@@ -117,17 +148,30 @@ export function portrait(model: THREE.Object3D, id: string, cache: Map<THREE.Buf
           dx += .36 * ends
           dz += .18 * bell(x / 1.5) * ramp(y, 1, 2.4)
         }
-        dx = (cut - 1) * outer * x * .65 + warmth * .34 * crown
-        dz = -.19 * ends + (cut - 1) * ramp(z, 1.2, 2.7) * .64
+        dx += (cut - 1) * outer * x * .65 + warmth * .34 * crown
+        dz += -.19 * ends + (cut - 1) * ramp(z, 1.2, 2.7) * .64
         // Taper the ends at the shoulders and round off the outer hair cards.
         dx -= ends * x * .12
+        const curls=batya?.19:adult||id==='look-hta-efi'?.145:kobi||id==='look-hta-rachel'?.105:.035
+        const wave=Math.sin(x*4.8+1.8*Math.sin(y*3)+z*1.35)
+        if(rafi && m.name==='Hair_hat')dy-=.62*ramp(y,1.05,3.8)
+        const cap=m.name==='Hair_hat'?0:ramp(y,-.8,1.8)
+        dx+=cap*(curls*wave+(batya?.16:adult?-.10:0))*crown
+        dy+=cap*curls*Math.cos(z*5.2+x*3.4)
+        dz+=cap*curls*wave
+        if(batya){dx+=.07*x*cap;dy-=.39*crown;dz+=.09*cap}
         if (y > 1) {
           const h = Math.hypot(x, y - .55, z + 2.65)
           const tame = Math.max(0, h - 4.82) * .40 / h
           dx -= x * tame; dy -= (y - .55) * tame; dz -= (z + 2.65) * tame
         }
         const band = .76 + .52 * ramp(y, -1.6, 3.95) + .08 * Math.sin(x * 13 + y * .64)
-        r = band * (1 + warmth * 1.49); g = band * (1 + warmth * .65); b = band * (1 + warmth * .22)
+        if(batya){r=band*.62;g=band*.41;b=band*.24}
+        else {r = band * (1 + warmth * 1.49); g = band * (1 + warmth * .65); b = band * (1 + warmth * .22)}
+      }
+      if(mature && m.name.startsWith('Hair')){
+        const silver=ramp(u,1.24,2.77)*(.46+.14*Math.sin(22*x+8*y))
+        r+=silver;g+=silver;b+=silver
       }
       pos[i*3] = attr.getX(i) + dx * scale
       pos[i*3+1] = attr.getY(i) + dy * scale
@@ -147,16 +191,20 @@ export function portrait(model: THREE.Object3D, id: string, cache: Map<THREE.Buf
   return {smile, brow}
 }
 
-// Separate the civilian outfits of lookalikes. Kit regions on players and supporters keep their club colours.
-const wardrobe: Record<string, [string, string]> = {
-  'look-hta-rachel': ['#453346', '#594359'],
-  'look-hta-kobi': ['#58443a', '#544136'],
-  'look-hta-neighbour': ['#72615b', '#786463'],
-  'look-hta-kiosk': ['#777374', '#656062']
+// The Worker reference portraits. Only canonical civilian garments get overrides.
+const wardrobe: Record<string, Record<string,string>> = {
+  'look-hta-kobi': {tint_top:'#385779',tint_trim:'#7893aa',tint_inner:'#e7d8c6'},
+  'look-hta-rachel': {tint_top:'#702538',tint_inner:'#f1e4ce',tint_trim:'#572433'},
+  'look-hta-neighbour': {tint_top:'#866491',tint_inner:'#f1e2d4'},
+  'look-hta-kiosk': {tint_top:'#b8c5cb',look_apron:'#e0d4b8',acc_moustache:'#807971'},
+  'look-hta-amit': {tint_top:'#253851',tint_inner:'#a6232a'},
+  'look-hta-efi': {tint_top:'#902631'}
 }
-export function tailor(id: string, m: THREE.MeshStandardMaterial) {
-  const outfit = wardrobe[id]
-  if (outfit && (m.name === 'tint_top' || m.name === 'tint_trim')) {
-    m.color.set(outfit[m.name === 'tint_top' ? 0 : 1])
-  }
+const track: Record<string,string>={tint_top:'#192e50',tint_trim:'#ae2733',tint_inner:'#efece0'}
+export function tailor(id:string,m:THREE.MeshStandardMaterial,year?:number|null){
+  const role=parts[id.replace(/^look-hta-/,'')]
+  if(role && (m.name==='tint_top'||m.name==='tint_trim'))m.color.set(role[m.name==='tint_top'?1:2])
+  const clothes=id==='look-hta-kobi' && year!=null && year>=1990 ? track : wardrobe[id]
+  const colour=clothes?.[m.name]
+  if(colour)m.color.set(colour)
 }

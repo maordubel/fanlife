@@ -1,0 +1,56 @@
+import * as THREE from 'three'
+
+// Shared meshes. Each piece moves with its own joint, including the ring finger.
+export function makeAccessories(keep:<T extends {dispose():void}>(v:T)=>T){
+  const silver=keep(new THREE.MeshStandardMaterial({color:'#dedbd0',metalness:.56,roughness:.27}))
+  const brass=keep(new THREE.MeshStandardMaterial({color:'#c6a579',metalness:.42,roughness:.36}))
+  const leather=keep(new THREE.MeshStandardMaterial({color:'#462f28',roughness:.74}))
+  const yarn=keep(new THREE.MeshStandardMaterial({color:'#982632',roughness:.93}))
+  const circle=keep(new THREE.TorusGeometry(1,.125,7,24))
+  const band=keep(new THREE.CylinderGeometry(1,1,1,18,1,true))
+  const disk=keep(new THREE.CylinderGeometry(1,1,1,20))
+  const loop=keep(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([
+    new THREE.Vector3(-.072,0,-.015),new THREE.Vector3(-.065,-.028,.07),
+    new THREE.Vector3(0,-.12,.148),new THREE.Vector3(.065,-.028,.07),new THREE.Vector3(.072,0,-.015)
+  ]),28,.0029,5,false))
+  return (model:THREE.Object3D,id:string,lite:boolean)=>{
+    const name=id.replace(/^look-hta-/,'')
+    const add=(parent:THREE.Object3D,g:THREE.BufferGeometry,m:THREE.Material,label:string)=>{
+      const piece=new THREE.Mesh(g,m);piece.name=label;parent.add(piece);return piece
+    }
+    const ring=model.getObjectByName('ring_01_l')
+    if(!lite && ring && ['kobi','rachel','kiosk','neighbour','pogi-adult'].includes(name)){
+      const r=add(ring,circle,name==='kobi'?silver:brass,'WeddingBand')
+      r.scale.setScalar(.0107);r.rotation.x=Math.PI/2;r.position.y=.012
+    }
+    const watch=['ofir-adult','kobi','amit-adult','ilan','barry'].includes(name)
+    const wrist=model.getObjectByName('hand_l')
+    if(wrist && (watch||['efi','ofir','yonatan','amit','pogi-15','pogi-18','ofir-teen','efi-adult'].includes(name))){
+      const strap=add(wrist,band,watch?leather:yarn,watch?'WatchStrap':'WovenBand')
+      strap.position.y=-.027
+      const radius=watch?.042:.032
+      strap.scale.set(radius,watch?.022:.012,radius)
+      if(watch){
+        const bezel=add(wrist,disk,silver,'WatchBezel')
+        bezel.scale.set(.019,.007,.019);bezel.position.set(0,-.027,-radius);bezel.rotation.x=Math.PI/2
+        if(!lite){
+          const dial=add(wrist,disk,leather,'WatchDial')
+          dial.scale.set(.015,.002,.015);dial.position.copy(bezel.position);dial.position.z-=.004;dial.rotation.x=Math.PI/2
+        }
+      }
+    }
+    if(['rachel','pogi-adult','keren-adult','neighbour'].includes(name)){
+      const chest=model.getObjectByName('spine_03'),neck=model.getObjectByName('neck_01')
+      if(chest && neck){
+        model.updateMatrixWorld(true)
+        const mount=new THREE.Group()
+        mount.position.copy(chest.worldToLocal(neck.getWorldPosition(new THREE.Vector3())))
+        mount.quaternion.copy(chest.getWorldQuaternion(new THREE.Quaternion())).invert()
+        chest.add(mount)
+        add(mount,loop,name==='pogi-adult'?silver:brass,'FineChain')
+        const charm=add(mount,circle,name==='pogi-adult'?silver:brass,'Pendant')
+        charm.position.set(0,-.129,.149);charm.scale.setScalar(.011)
+      }
+    }
+  }
+}

@@ -53,6 +53,7 @@ import {loadProps, propCopy} from './props'
 import {dressDusk, DUSK, type Block, type Dusk} from './look/dusk'
 import {createDaylight, type Daylight} from './look/daylight'
 import {createDetail, type Detail} from './look/detail'
+import {storyLook} from './human/storyLook'
 import {lookIndex, type LookRow} from './human/kit'
 import {lookFor, ROLE_OF} from '@/lib/life/hood/looks'
 import {DECADES as ERA_DECADES, decadeOf as decadeOfYear} from './era'
@@ -818,7 +819,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
   const shirtProp = new THREE.Mesh(keep(new THREE.PlaneGeometry(1, 1.12)), keep(new THREE.MeshBasicMaterial({transparent: true, side: THREE.DoubleSide, alphaTest: 0.2, toneMapped: false})))
   shirtProp.visible = false; shirtProp.userData.dayFixed = true; shirtProp.renderOrder = 4; scene.add(shirtProp)
   const doorLights: THREE.PointLight[] = []
-  const hoodDress: HoodDress | null = level.hood ? dressHood({detailed: !!districtOf(spec.skin), look: level.hood ? placesLook(spec.skin, level.hood.year) : undefined, lights: doorLights, scene, keep, level, skin, night, lite, banned: h => bannedColour(h, skin), tint, person: (L, id) => { const nb = neighbourBody(streetYear()); const f = lookFig(L, {rank: 1, female: id === 'neighbour' ? nb.female : undefined, cast: id === 'dad' ? 'father' : id === 'kiosk' ? 'father_heavy' : id === 'neighbour' ? nb.cast : id === 'mate' ? 'teen' : undefined, scale: id === 'mate' ? 0.81 : id === 'neighbour' ? nb.height / 1.87 : undefined, drop: id ? NEVER_WORN[id] : undefined}); if (id) named.set(id, f); return f }, sign: (a, b, c, w, h) => signTex(a, b, c, w, h)}) : null
+  const hoodDress: HoodDress | null = level.hood ? dressHood({detailed: !!districtOf(spec.skin), look: level.hood ? placesLook(spec.skin, level.hood.year) : undefined, lights: doorLights, scene, keep, level, skin, night, lite, banned: h => bannedColour(h, skin), tint, person: (L, id) => { const nb = neighbourBody(spec.skin==='hapoel-tel-aviv'?null:streetYear()); const f = lookFig(L, {rank: 1, female: id === 'neighbour' ? nb.female : undefined, cast: id === 'dad' ? 'father' : id === 'kiosk' ? 'father_heavy' : id === 'neighbour' ? nb.cast : id === 'mate' ? 'teen' : undefined, scale: id === 'mate' ? 0.81 : id === 'neighbour' ? nb.height / 1.87 : undefined, drop: id && !(id==='kiosk' && spec.skin==='hapoel-tel-aviv') ? NEVER_WORN[id] : undefined}); if (id) named.set(id, f); return f }, sign: (a, b, c, w, h) => signTex(a, b, c, w, h)}) : null
   // the physical acts' props (acts/arena.ts): built with the street so they are warmed with it
   const arena = level.hood ? createArena({scene, keep, skin, banned: h => bannedColour(h, skin), ground: (x, z) => groundAt(x, z)}) : null
   // the flat behind the front door (look/home.ts): part of the street's own scene
@@ -866,6 +867,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
     const px = st.kind === 'stop' ? level.half + 4.4 : st.x, pz = st.z
     const childOf = st.joins && level.escort?.who === 'child'
     const fig = lookFig(st.npc, {child: childOf, scale: childOf ? 0.74 : undefined, cap: st.npc.cap || level.escort?.who === 'elder' && st.joins}); fig.position.set(px, 0, pz); scene.add(fig)
+    if(st.joins && level.escort?.who==='elder' && troupe)troupe.wear(fig,storyLook('elder',32,spec.skin,[]))
     const extra: THREE.Group[] = []
     for (let k = 1; k < st.group; k++) { const a = (k / st.group) * Math.PI * 2; const f = lookFig(rlook({kit: true})); f.position.set(px + Math.cos(a) * 1.3, 0, pz + Math.sin(a) * 1.3); scene.add(f); extra.push(f) }
     npcs.push({fig, step: i, extra, x: px, z: pz})
@@ -1315,6 +1317,10 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
         // a small one is a child in a child's body (the school yard, the school gate): never a short grown man
         if (d2 < 110 && !xf) { xf = extras[i] = lookFig(p.look, {rank: 3, child: p.look.size < 0.86 || undefined, pack: false}); scene.add(xf) }
         if (xf) {
+          if(p.cast && d2 < 110 && lookRows.length && spec.skin==='hapoel-tel-aviv'){
+            const actor=storyLook(p.cast.id,heroAgeNow(),spec.skin,lookRows)
+            if(actor)troupe.wear(xf,actor)
+          }
           xf.visible = d2 < 120
           if (xf.visible) {
             xf.position.set(p.x, xf.position.y, p.z); xf.rotation.y = p.turn
@@ -2098,8 +2104,24 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
   const decadeNow = () => (level.hood && typeof level.hood.year === 'number' ? decadeOfYear(level.hood.year + (heroAge - 11)) : null)
   // a look of a LATER decade than the street's never dresses anybody (owner, 1.12.2026: nothing out of its decade); the plain body stands in
   const inDecade = <T extends {decade: string}>(row: T | null): T | null => { const d = decadeNow(); return row && d && ERA_DECADES.indexOf(row.decade as never) > ERA_DECADES.indexOf(d) ? null : row }
-  const dressHero = () => { if (troupe && level.hood && shirtOn !== null) { troupe.wear(hero, null); return } if (troupe && level.hood && lookRows.length) troupe.wear(hero, heroAge < 19 ? inDecade(lookFor(lookRows, {role: 'hero', club: spec.skin, decade: decadeNow(), age: heroAge})) : null) }
-  const dressPeople = () => { if (!troupe || !level.hood || !lookRows.length) return; for (const [id, f] of named) { const role = ROLE_OF[id]; if (!role || (lite && id !== 'dad')) continue; if (id === 'neighbour' && !neighbourBody(streetYear()).female) { troupe.wear(f, null); continue } if (id === 'mate' && heroAge < 19) { troupe.wear(f, null); continue } /* (a grown man's look is never worn by a boy his own age) */ const row = inDecade(lookFor(lookRows, {role, club: spec.skin, decade: decadeNow()})); if (row) troupe.wear(f, row) } }
+  const dressHero = () => {
+    if(!troupe || !level.hood || !lookRows.length)return
+    const age=heroAge, club=spec.skin
+    // Keep the head, hair and silhouette while swapping the shirt material.
+    const options=lookRows.filter(r=>inDecade(r) && (age<19 || r.age>=18))
+    troupe.wear(hero,lookFor(options,{role:'hero',club,decade:decadeNow(),age}))
+  }
+  const dressPeople = () => {
+    if(!troupe || !level.hood || !lookRows.length)return
+    for(const [id,f] of named){
+      const role=ROLE_OF[id]
+      if(!role)continue
+      if(id==='neighbour' && !neighbourBody(spec.skin==='hapoel-tel-aviv'?null:streetYear()).female){troupe.wear(f,null);continue}
+      if(id==='neighbour' && spec.skin==='hapoel-tel-aviv'){troupe.wear(f,lookRows.find(r=>r.id==='hta-neighbour')??null);continue}
+      const row=inDecade(lookFor(lookRows,{role,club:spec.skin,decade:decadeNow()}))
+      troupe.wear(f,storyLook(id,heroAge,spec.skin,lookRows) ?? (id==='mate' && heroAge>=13 ? null : row))
+    }
+  }
   if (troupe && level.hood) void lookIndex().then(ix => { if (gone) return; lookRows = ix; dressHero(); dressPeople() })
   function makeHorizon() {
     if (!level.hood || !duskDress) return
@@ -2117,9 +2139,9 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
     { const mf = named.get('mate'); if (mf) troupe.recast(mf, b.cast, {height: b.height * 0.97, child: b.child, pack: false}) }
     child = b.child
     // the years pass for everybody: the boy's own look by his age, the street's people in the next decade's clothes
-    const was = decadeNow(), nbWas = neighbourBody(streetYear()).cast, grew = (heroAge < 19) !== (age < 19); heroAge = age; dressHero()
+    const was = decadeNow(), nbWas = neighbourBody(spec.skin==='hapoel-tel-aviv'?null:streetYear()).cast, grew = (heroAge < 13) !== (age < 13) || (heroAge < 19) !== (age < 19); heroAge = age; dressHero()
     // Ilan becomes Batya at 2000 (and back, if the story goes back): the neighbour's body follows the street's year
-    const nb = neighbourBody(streetYear()), nf = named.get('neighbour'); if (troupe && nf && nb.cast !== nbWas) troupe.recast(nf, nb.cast, {height: nb.height})
+    const nb = neighbourBody(spec.skin==='hapoel-tel-aviv'?null:streetYear()), nf = named.get('neighbour'); if (troupe && nf && nb.cast !== nbWas) troupe.recast(nf, nb.cast, {height: nb.height})
     if (decadeNow() !== was || nb.cast !== nbWas || grew) dressPeople()
     bills?.paper({town: townOfClub(spec.skin, skin.town), year: billYear()})
     makeHorizon()

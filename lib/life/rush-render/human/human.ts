@@ -14,6 +14,7 @@ import type {Gesture, Pose} from '../figure'
 import {CAST_LITE, charNow, loadChar, loadLook, STAND_IN, type CastId, type CharAsset, type Layer, type LookRow} from './kit'
 import {reachTwoBone} from './ik'
 import {MOOD_ROWS, speak, U, UNITS} from './face'
+import {makeAccessories} from './accessories'
 import {portrait, tailor} from './portrait'
 import {detail, surface} from './finish'
 import {CLOTH_LIFT, lift, shadeSkin as applySkin} from './skin'
@@ -141,10 +142,19 @@ export function createTroupe(x: {streetLight?: boolean; max: number; lite: boole
   const mats = new Map<string, THREE.Material>(), own: {dispose(): void}[] = [], all: Human[] = []
   const keep = <T extends {dispose(): void}>(d: T) => { own.push(d); return d }
   const portraits = new Map<THREE.BufferGeometry, THREE.BufferGeometry>()
+  const characterShapes=new Map<string,Map<THREE.BufferGeometry,THREE.BufferGeometry>>()
+  const olderPortraits = new Map<THREE.BufferGeometry, THREE.BufferGeometry>()
+  const period = (id:string) => {
+    const y=x.year?.() ?? 1985
+    if(id==='look-hta-kobi'||id==='look-hta-rachel')return y>=2010 ? 2 : y>=1990 ? 1 : 0
+    return id==='look-hta-pogi-adult' && y>=2020 ? 2 : 0
+  }
+  const dressedAt=new WeakMap<Human,number>()
   let gone = false
   const shadeSkin = (m: THREE.MeshStandardMaterial) => applySkin(m, x.streetLight)
   const mat = (key: string, src: THREE.Material, edit: (m: THREE.MeshStandardMaterial) => void) => { let m = mats.get(key); if (!m) { m = src.clone(); m.name = src.name; edit(m as THREE.MeshStandardMaterial); mats.set(key, m) } return m }
   // shared small things: the scarf's cloth, a bag, a catch-light, the shadow under the feet
+  const accessories=makeAccessories(keep)
   const geo = {ring: keep(new THREE.TorusGeometry(1, 0.42, 8, 20)), tail: keep(new THREE.BoxGeometry(1, 1, 0.2).translate(0, -0.5, 0)), pack: keep(new THREE.CapsuleGeometry(0.5, 0.5, 5, 12)), strap: keep(new THREE.TorusGeometry(1, 0.11, 5, 14, Math.PI * 1.15)),
     glint: keep(new THREE.SphereGeometry(1, 6, 5)), blob: keep(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2))}
   // Attach the fringe to the animated scarf tail without adding any draws per person.
@@ -181,6 +191,7 @@ export function createTroupe(x: {streetLight?: boolean; max: number; lite: boole
   const seen = new Map<string, number>()
   function wearOf(h: Human, a: CharAsset): Set<string> {
     const out = wearAll(h, a), y = x.year?.() ?? null
+    if(a.id==='look-hta-neighbour')out.delete('Acc_glasses_round')
     for (const w of out) if (!wornIn(w, y) || h.o.drop?.includes(w)) out.delete(w)
     return out
   }
@@ -206,7 +217,14 @@ export function createTroupe(x: {streetLight?: boolean; max: number; lite: boole
   function build(h: Human, a: CharAsset): void {
     if (gone || h.dead) return
     const o = h.o, model = SkeletonUtils.clone(a.scene)
-    h.identity = x.streetLight ? portrait(model, a.id, portraits) : undefined
+    const era=period(a.id), mature=era===2
+    dressedAt.set(h,era)
+    let geometryCache=mature ? olderPortraits : portraits
+    if(a.look?.rig){
+      geometryCache=characterShapes.get(a.id) ?? new Map()
+      characterShapes.set(a.id,geometryCache)
+    }
+    h.identity = x.streetLight || a.look ? portrait(model,a.id,geometryCache,mature) : undefined
     { const wear = wearOf(h, a), hat = wear.has('Acc_cap_flat') || wear.has('Acc_beanie'), hasHat = !!model.getObjectByName('Hair_hat'), two = wear.has('Hair2') && !hat && !!model.getObjectByName('Hair2')
       model.traverse(n => {
         if (x.streetLight && n.name === 'Acc_backpack') n.visible = false // the fitted chest bag below follows the walk
@@ -214,7 +232,7 @@ export function createTroupe(x: {streetLight?: boolean; max: number; lite: boole
         else if (n.name.startsWith('Acc_')) n.visible = wear.has(n.name)
         else if (n.name === 'Hair2') n.visible = two
         else if (n.name === 'Hair_hat') n.visible = hat && hasHat
-        else if (n.name === 'Hair' && (n as THREE.Mesh).isMesh) n.visible = !two && !(hat && hasHat)
+        else if (n.name === 'Hair' && (n as THREE.Mesh).isMesh) n.visible = !a.id.startsWith('look-hta-ofir-') && !two && !(hat && hasHat)
       }) }
     h.asset = a; h.model = model
     h.scale = clamp(o.height / a.height, o.child ? 0.62 : 0.9, o.child ? 1.12 : 1.1)
@@ -227,7 +245,7 @@ export function createTroupe(x: {streetLight?: boolean; max: number; lite: boole
       const m = n as THREE.Mesh; if (!m.isMesh) return
       const src = m.material as THREE.MeshStandardMaterial, nm = src.name
       // a look wears its own clothes in its own colours: only a plain body takes the club's top and a borrowed skin and hair
-      if (a.look) { /* as dressed */ }
+      if (a.look && !(o.rank===0 && (nm==='tint_top'||nm==='tint_trim'))) { /* as dressed */ }
       // a shirt holds its colour at dusk by a small fixed lift (skin.ts CLOTH_LIFT), never by glowing (it was 0.4, scaled up by the lamps)
       else if (nm === 'tint_top' && o.kitTex) { const tex = o.kitTex; m.geometry = kitGeometry(m.geometry)
         m.material = mat(`${a.id}|top|kit|${o.kitKey}`, src, c => { c.map = tex; c.emissiveMap = tex; c.color.set('#ffffff'); lift(c, CLOTH_LIFT, '#ffffff'); c.needsUpdate = true }) }
@@ -239,21 +257,25 @@ export function createTroupe(x: {streetLight?: boolean; max: number; lite: boole
       else if (nm.endsWith('_brows') && o.hair) m.material = mat(`${a.id}|brow|${o.hair}`, src, c => { c.color.set(o.hair!).lerp(new THREE.Color('#ffffff'), 0.3) })
       else if (nm.includes('_clothes') && o.pants) m.material = mat(`${a.id}|${nm}|${o.pants}`, src, c => { c.color.set(o.pants!).lerp(new THREE.Color('#ffffff'), 0.45) })
       // Never edit shared asset materials. The troupe owns and reuses the clones.
-      if (x.streetLight) {
+      if (x.streetLight || a.look) {
         const finish = surface(nm)
         const sculpted = h.identity && m.geometry.hasAttribute('color') && (finish === 'skin' || finish === 'hair')
         if (sculpted) {
           const base = m.material as THREE.MeshStandardMaterial
-          m.material = mat('portrait|' + base.uuid, base, c => {
+          m.material = mat('portrait|' + a.id + '|' + era + '|' + base.uuid, base, c => {
             c.vertexColors = true
+            if(mature && finish==='hair' && !nm.endsWith('_brows') && !nm.endsWith('_lashes')){
+              c.color.lerp(new THREE.Color('#a3998f'),a.id==='look-hta-kobi'?.52:.22)
+            }
+            if(a.id==='look-hta-kiosk' && nm==='acc_moustache')c.color.set('#99938b')
             detail(c, x.lite, finish)
           })
         } else if (finish === 'eye' && !m.geometry.hasAttribute('irisPlane')) {
           // A fallback mesh without eye markers keeps its original map.
         } else if (finish && m.material === src) {
-          m.material = mat('edge|' + src.uuid, src, c => {
+          m.material = mat('edge|' + a.id + '|' + src.uuid + (a.id === 'look-hta-kobi' ? '|' + (x.year?.() ?? 0) : ''), src, c => {
             detail(c, x.lite, finish)
-            if (a.look) tailor(a.id, c)
+            if (a.look) tailor(a.id, c, x.year?.())
           })
         } else if (finish) detail(m.material as THREE.MeshStandardMaterial, x.lite, finish)
       }
@@ -263,6 +285,7 @@ export function createTroupe(x: {streetLight?: boolean; max: number; lite: boole
       const dict = m.morphTargetDictionary, inf = m.morphTargetInfluences
       if (dict && inf) UNITS.forEach((u, i) => { const k = dict[u]; if (k !== undefined) h.morph[i]!.push({inf, i: k}) })
     })
+    if(a.look)accessories(model,a.id,x.lite)
     h.root.add(model)
     // the bind pose in the figure's own axes: what a turn "to the left" or "down" means for each bone that is moved by hand
     h.root.updateMatrixWorld(true)
@@ -350,7 +373,7 @@ export function createTroupe(x: {streetLight?: boolean; max: number; lite: boole
     wear(fig, look) {
       const h = humanOf(fig); if (!h || gone || h.dead) return
       if (!look) { if (looks.delete(h)) { const now = charNow(h.cast) ?? charNow(STAND_IN[h.cast]); if (now) { strip(h); build(h, now) } } return }
-      if (looks.get(h)?.asset === look.asset) return
+      if (looks.get(h)?.asset === look.asset && (!h.asset || dressedAt.get(h)===period(look.asset))) return
       looks.set(h, look)
       // never waited for: he stands in his plain body until the look is here, then changes between two frames
       loadLook(look).then(a => { if (!gone && !h.dead && looks.get(h) === look) { strip(h); build(h, a) } }, () => { looks.delete(h) })
@@ -399,6 +422,9 @@ export function createTroupe(x: {streetLight?: boolean; max: number; lite: boole
       gone = true
       for (const h of all) { h.dead = true; h.mixer?.stopAllAction(); if (h.model) h.mixer?.uncacheRoot(h.model); h.model?.traverse(n => { const sk = (n as THREE.SkinnedMesh).skeleton; if (sk) sk.dispose() }); if (h.classic) (h.classic.userData as {materials?: THREE.Material[]}).materials?.forEach(m => m.dispose()) }
       portraits.forEach(g => g.dispose()); portraits.clear()
+      for(const cache of characterShapes.values())cache.forEach(g=>g.dispose())
+      characterShapes.clear()
+      olderPortraits.forEach(g => g.dispose()); olderPortraits.clear()
       shadows.removeFromParent(); shadows.dispose(); mats.forEach(m => m.dispose()); own.forEach(d => d.dispose()); all.length = 0
     },
   }
