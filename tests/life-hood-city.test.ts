@@ -47,7 +47,7 @@ describe('LIFE · the city (lib/life/hood/city): every core club lives in its re
   it('the street runs the real way to the ground of its year, and the ground is the archive\'s for that era', () => {
     const tlv = CITY_PROFILES['hapoel-tel-aviv']!
     expect(groundAt(tlv, 1958).id).toBe('basa'); expect(groundAt(tlv, 1990).id).toBe('bloomfield')
-    expect(between(approach(tlv, 1990), 240, 300)).toBe(true)   // from Shapira the ground lies west
+    expect(between(approach(tlv, 1990), 180, 215)).toBe(true)   // from Bograshov (owner, 17.12.2026) the ground lies south, down the seafront
     const aek = CITY_PROFILES['aek-athens']!
     expect(groundAt(aek, 1995).id).toBe('nikos-goumas'); expect(groundAt(aek, 2010).id).toBe('oaka'); expect(groundAt(aek, 2024).id).toBe('agia-sophia')
     for (const p of Object.values(CITY_PROFILES)) for (const y of YEARS) expect(approach(p, y), p.club).toBeCloseTo(bearingKm(p.home.at, groundAt(p, y).at).bearing, 6)

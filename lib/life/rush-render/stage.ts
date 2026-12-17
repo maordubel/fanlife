@@ -244,12 +244,14 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
   // the number of lights never changes while he walks (lightKeeper.ts): a hidden lamp is a dark lamp, never a recompile
   const lightKeeper = createLightKeeper(scene)
   const cam = new THREE.PerspectiveCamera(56, 1, 0.05, 1600)
+  // the real district is seen down its avenues: a lighter haze than the made-up street's, so blocks fade by distance
+  const CITY_FOG = 0.0026
   scene.add(cam)
 
   /* sky, light, weather */
   // a deeper sky and a warm haze band at the horizon: the air has depth (GTA's afternoons are smog-gold, its nights ink)
   const skyTop = night ? '#02040a' : '#2f63a6', skyMid = night ? '#0f1730' : '#9fbbd4', glowC = night ? '#3a1f2e' : '#f0cfa0'
-  scene.fog = new THREE.FogExp2(dusk ? DUSK.fog : night ? '#0a0d19' : '#b5c3cc', dusk ? DUSK.fogDensity : level.place === 'road' ? 0.0035 : level.place === 'flat' ? 0.004 : 0.0075)
+  scene.fog = new THREE.FogExp2(dusk ? DUSK.fog : night ? '#0a0d19' : '#b5c3cc', dusk ? DUSK.fogDensity : level.place === 'road' ? 0.0035 : level.place === 'flat' ? 0.004 : level.hood?.city ? CITY_FOG : 0.0075)
   const skyMat = keep(new THREE.ShaderMaterial({side: THREE.BackSide, depthWrite: false, fog: false,
     uniforms: {uTop: {value: C(skyTop)}, uMid: {value: C(skyMid)}, uGlow: {value: C(glowC)}},
     vertexShader: 'varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }',

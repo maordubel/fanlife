@@ -52,6 +52,9 @@ export type District = {
   trees?: DTree[]
   /** the profile's landmarks standing inside the district */
   marks?: {id: string; glyph: string; height: number; at: V}[]
+  /** the landmarks beyond it that the walk sees on its horizon (Lycabettus ahead on Alexandras, Shalom Tower over the
+   *  seafront), where they really stand, with the years they stand in */
+  skyline?: {id: string; glyph: string; height: number; at: V; from: number | null; to: number | null}[]
   /** the ground's real outline (its stadium), for its outside walls */
   groundShape?: V[] | null
   /** the bus: its way along real roads from home's quarter to the ground, and its real stops on it (owner, 17.12.2026: public transport, a short ride in the game) */
@@ -137,7 +140,7 @@ const kindOf = (t: OsmTags): DBuilding['kind'] => {
 }
 
 /** `route`: the way the walk really goes (owner's choice), home first and the ground last; the district is the land either side of it. Absent, the straight line. */
-export type DistrictInput = {osm: OsmExtract; home: V; ground: V; route?: V[]; /** Overture's ML footprints of buildings the map lacks (OSM metres) */ ml?: {p: [number, number][]; h: number | null; f: number | null}[]; /** the city drawn closer together (owner, 17.12.2026: "shrink each city sensibly … the right walk, the right surroundings"): distances times this, street widths and storeys kept */ squeeze?: number; /** the city's own register (OSM metres): surveyed footprints with height and year built, and the tree canopy; when given it replaces the map's buildings */ gis?: {buildings: {id: number; floors: number | null; h: number | null; year: number | null; p: V[]}[]; trees: DTree[]}; /** the city profile's landmarks (OSM metres) that may stand inside the district */ marks?: {id: string; glyph: string; height: number; at: V}[]}
+export type DistrictInput = {osm: OsmExtract; home: V; ground: V; route?: V[]; /** Overture's ML footprints of buildings the map lacks (OSM metres) */ ml?: {p: [number, number][]; h: number | null; f: number | null}[]; /** the city drawn closer together (owner, 17.12.2026: "shrink each city sensibly … the right walk, the right surroundings"): distances times this, street widths and storeys kept */ squeeze?: number; /** the city's own register (OSM metres): surveyed footprints with height and year built, and the tree canopy; when given it replaces the map's buildings */ gis?: {buildings: {id: number; floors: number | null; h: number | null; year: number | null; p: V[]}[]; trees: DTree[]}; /** the city profile's landmarks (OSM metres): inside the district they stand in it, beyond it the ones seen on the horizon make its skyline */ marks?: {id: string; glyph: string; height: number; at: V; horizon?: boolean; from?: number | null; to?: number | null}[]}
 
 /** home and ground in the OSM extract's metres (x east, z south) from their latitude and longitude */
 export function toLocal(osm: OsmExtract, lat: number, lon: number): V {
@@ -180,7 +183,8 @@ export function buildDistrict({osm, home, ground, route: way, marks: marksIn, sq
       let p = simplify(g.p.map(q => T([q.x, q.z])), 0.5); if (p.length < 4) continue
       const ctr = centroid(p); if (!inB(ctr)) continue
       p = shrink(p)
-      const h = g.h && g.h > 2 ? g.h : (g.floors ?? 3) * 3.1, levels = g.floors && g.floors > 0 ? g.floors : Math.max(1, Math.round(h / 3.1))
+      // a surveyed height far past its floors (a spire, a mast, a survey slip) is drawn to its floors
+      const h0 = g.h && g.h > 2 ? g.h : (g.floors ?? 3) * 3.1, h = g.floors && g.floors > 0 ? Math.min(h0, Math.max(12, g.floors * 4.4)) : h0, levels = g.floors && g.floors > 0 ? g.floors : Math.max(1, Math.round(h / 3.1))
       const k = osmKind.find(o => Math.abs(o.p[0]!.x - ctr.x) < 120 && Math.abs(o.p[0]!.z - ctr.z) < 120 && inPoly(o.p, centroid(g.p.map(q => T([q.x, q.z])))))?.k ?? 'flat'
       buildings.push({id: g.id, p, levels, h: Math.round(h * 10) / 10, kind: k, src: 'gis', hm: g.h ? 'survey' : 'floors', ...(g.year && g.year > 1800 ? {y: g.year} : {})})
     }
@@ -417,6 +421,7 @@ export function buildDistrict({osm, home, ground, route: way, marks: marksIn, sq
 
   // the landmarks that stand in the walk itself (Jaffa's clock tower on the way to the ground): built where they stand
   const marks = (marksIn ?? []).map(m => ({id: m.id, glyph: m.glyph, height: m.height, at: T([m.at.x, m.at.z])})).filter(m => inB(m.at, 60))
+  const skyline = (marksIn ?? []).filter(m => m.horizon).map(m => ({id: m.id, glyph: m.glyph, height: m.height, at: T([m.at.x, m.at.z]), from: m.from ?? null, to: m.to ?? null})).filter(m => !inB(m.at, 60))
   /* the bus line: the shortest way by road from the stop nearest home to the stop nearest the ground (Dijkstra over the
      real streets, junctions where two streets meet), and the real stops along it */
   const bus = (() => {
@@ -473,5 +478,5 @@ export function buildDistrict({osm, home, ground, route: way, marks: marksIn, sq
   // the ground's own block in the register (the stadium as one footprint) gives way to the ground drawn by its era
   if (gPoly) for (let i = buildings.length - 1; i >= 0; i--) if (buildings[i]!.src === 'gis' && inPoly(gPoly, centroid(buildings[i]!.p))) buildings.splice(i, 1)
 
-  return {...(trees ? {trees} : {}), bus, groundShape: gPoly ? simplify(gPoly, 0.8) : null, marks, coast, route: routeT, club: osm.club, name: osm.name, licence: osm.licence, fetched: osm.fetched, turn: Math.round(ang * 180 / Math.PI * 10) / 10, origin: {x: home.x, z: home.z}, bounds, streets, buildings, green, signals, rooms}
+  return {...(trees ? {trees} : {}), bus, groundShape: gPoly ? simplify(gPoly, 0.8) : null, marks, skyline, coast, route: routeT, club: osm.club, name: osm.name, licence: osm.licence, fetched: osm.fetched, turn: Math.round(ang * 180 / Math.PI * 10) / 10, origin: {x: home.x, z: home.z}, bounds, streets, buildings, green, signals, rooms}
 }

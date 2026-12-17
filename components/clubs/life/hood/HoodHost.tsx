@@ -52,6 +52,7 @@ import {Talk} from './Talk'
 import {Boot, Cinematic, NameEntry, Pause, Settings, StoryCard, Title, type StoryCardView} from './Screens'
 import {MapScreen, type MapGiver} from './MapScreen'
 import {cityBeat} from '@/lib/life/hood/city/beats'
+import {sightAt, sightsOf, type SightId} from '@/lib/life/hood/district/sights'
 import {WatchCard} from '../watch/WatchCard'
 import {slateDate, watchForNight, watchWord, type WatchKey} from '@/lib/life/watch'
 import {knows, view} from '@/lib/life/hood/spoiler'
@@ -211,6 +212,10 @@ export function HoodHost({club, district = null, mark = null, seed = 1, time = '
   const sl = useMemo(() => storyLevel(district ? cityLevel(hoodLevel(club, seed), district, seed) : hoodLevel(club, seed)), [club, seed, district])
   // the city's bus (lib/life/hood/district/bus.ts): the stop he stands at, and the ride he is on
   const busLine = sl.level.hood?.city?.district.bus ?? null, busCum = useMemo(() => busLine ? cumOf(busLine.line) : [], [busLine])
+  // the real district's sights (district/sights.ts): each says its line once, the first time he comes to it; the sea's
+  // wash grows as he nears the shore
+  const cityD = sl.level.hood?.city?.district ?? null, sights = useMemo(() => cityD ? sightsOf(cityD) : [], [cityD]), sightSeen = useRef(new Set<SightId>())
+  const coastPts = useMemo(() => (cityD?.coast ?? []).flat(), [cityD])
   const busRef = useRef<{from: number; to: number; t0: number; dur: number} | null>(null)
   const busStopAt = (x: number, z: number) => busLine ? stopNear(busLine, busCum, x, z) : null
   const level = sl.level
@@ -1679,13 +1684,16 @@ export function HoodHost({club, district = null, mark = null, seed = 1, time = '
         // (the front door: a sound every time he goes through it, in or out)
         if (insideRef.current !== inside) cue('door')
         insideRef.current = inside }
+      if (sights.length && fno % 10 === 5 && scr === 'playing' && !filmRef.current) { const sg = sightAt(sights, sim.x, sim.z, sightSeen.current); if (sg) { sightSeen.current.add(sg.id); window.clearTimeout(timers.current.voice); setVoice({id: ++bannerId.current, text: w(sg.key)}); timers.current.voice = window.setTimeout(() => setVoice(null), OPEN.voiceMs) } }
       const snd = soundOn.current ? soundRef.current : null
       if ((snd || capOn.current) && fno % 20 === 0) {
         const g = level.goal, sc = soundScene({clock: clockRef.current, toGround: Math.hypot(sim.x - g.x, sim.z - g.z), matchday: playRef.current.state.day === 6, speed: sim.speed, sprinting: sim.sprinting, covered: isFull(scr) || isCrane(scr), talking: scr === 'dialogue'})
         snd?.loop('street', sc.street.name, sc.street.level); snd?.loop('ground', sc.ground?.name ?? null, sc.ground?.level ?? 0)
         if (crowdRose(crowdWas, sc.ground?.level ?? 0) && !(level.hood?.stand && sim.z < level.hood.stand.wallZ)) caption('crowd'); crowdWas = sc.ground?.level ?? 0
         // the city's own air under the street (the sea, the river) and, now and then, a call across it (a horn, a tram, bells)
-        const air = cityAir({club: club.id, year: playRef.current.state.age ? (club.born ?? 1978) + playRef.current.state.age : null, clock: clockRef.current, covered: isFull(scr) || isCrane(scr) || scr === 'dialogue'})
+        let toSea: number | null = null
+        if (coastPts.length) { toSea = Infinity; for (let i = 0; i < coastPts.length; i += 2) { const c = coastPts[i]!; const dd = Math.hypot(c.x - sim.x, c.z - sim.z); if (dd < toSea) toSea = dd } }
+        const air = cityAir({club: club.id, year: playRef.current.state.age ? (club.born ?? 1978) + playRef.current.state.age : null, clock: clockRef.current, covered: isFull(scr) || isCrane(scr) || scr === 'dialogue', toSea})
         snd?.city(air.bed, air.level)
         if (air.every && air.calls.length) { cityCallIn -= 20 / 60; if (cityCallIn <= 0) { cityCallIn = air.every * (0.7 + Math.random() * 0.8); const call = air.calls[Math.floor(Math.random() * air.calls.length)]!; snd?.cityCall(call); caption(call) } }
         stepGap = sc.stepEvery

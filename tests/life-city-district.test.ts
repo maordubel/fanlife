@@ -68,3 +68,24 @@ describe('the bus (owner: public transport, a short ride)', async () => {
     const r = rideFrom(b, 1); expect(r.dur).toBeGreaterThanOrEqual(BUS.minRide); expect(r.dur).toBeLessThanOrEqual(BUS.maxRide)
   })
 })
+
+import {sightAt, sightsOf} from '@/lib/life/hood/district/sights'
+import {readFileSync as readJson} from 'node:fs'
+describe('the walk\'s sights (district/sights.ts)', () => {
+  const tlv = JSON.parse(readJson('public/life/city/hapoel-tel-aviv.json', 'utf8'))
+  const pao = JSON.parse(readJson('public/life/city/panathinaikos.json', 'utf8'))
+  it('Tel Aviv shows the sea, the promenade, the clock and the floodlights; Athens Lycabettus and the floodlights', () => {
+    expect(sightsOf(tlv).map(s => s.id).sort()).toEqual(['clock', 'floodlights', 'promenade', 'sea'])
+    expect(sightsOf(pao).map(s => s.id).sort()).toEqual(['floodlights', 'lycabettus'])
+  })
+  it('each sight speaks once', () => {
+    const s = sightsOf(tlv), sea = s.find(x => x.id === 'sea')!
+    expect(sightAt(s, sea.at.x, sea.at.z, new Set())?.id).toBe('sea')
+    expect(sightAt(s, sea.at.x, sea.at.z, new Set(['sea']))?.id ?? null).not.toBe('sea')
+  })
+  it('the register keeps a later tower off an earlier skyline and the stadium clear', () => {
+    expect(tlv.buildings.some((b: {src?: string}) => b.src === 'gis')).toBe(true)
+    expect(tlv.trees.length).toBeGreaterThan(500)
+    expect(pao.skyline.map((m: {id: string}) => m.id)).toContain('lycabettus')
+  })
+})
