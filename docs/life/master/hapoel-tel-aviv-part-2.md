@@ -1,5 +1,385 @@
 # LIFE — THE MASTER SCRIPT · Hapoel Tel Aviv · part 2
 
+### Age 41–43 (2019) · The same name on a new place `w-r02`
+
+*THE WORKER conversation · with Dad · Home · played once; a person offers at most one a week · THE WORKER’s own canon, this club only*
+
+*Source: the-worker:lib/life/content/screenplay/scenes.json#R02, the-worker:docs/life/SCREENPLAY-2000-2026.md#R02*
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). One of THE WORKER’s conversations.
+- **Who wants what:** Dad gives it: “We used to turn here.”
+- **What changes:** They will remember it. · They will remember it · Something for the Box. · They will remember it · You caught it late.
+- **Playable action:** He chooses: Find the way together and let Dad lead part of it / Come with a friend and listen to a different memory / Stay home and ask Kobi to tell me when he’s back
+- **Establishing shot:** Wide on Home (on Shalom Aleichem), the gold hour, 18:10, 2019. Slate: on Shalom Aleichem · the gold hour · 18:10 · 2019.
+- **Blocking:** Dad at Home; he comes in from the street side; nobody walks him there.
+- **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Dad and him, a two-shot at the hook. Close: on the turning point (“I wanted to check you know.”). Hold on Dad after each choice: the reply is the payoff, the face before the words.
+- **Important prop:** Bloomfield 2019 memory
+- **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.06, the road holding the light.
+- **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
+- **Outcome reaction:** Find the way together and let Dad lead part of it → Dad: “Now do you see?” · Come with a friend and listen to a different memory → Keren: “You only remember the games.” · Stay home and ask Kobi to tell me when he’s back → Dad: “You’ll let me tell it without interrupting?”
+- **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
+- **Contract (§4):** hook “We used to turn here.” · need: Dad asks it · collision “I wanted to check you know.” · approaches: 3 answers · play: the conversation · complication: Find the way together and let Dad lead part of it / Come with a friend and listen to a different memory / Stay home and ask Kobi to tell me when he’s back · payoff “Now do you see?” · aftermath: They will remember it. · They will remember it · Something for the Box. · They will remember it · You caught it late.
+
+**The scene, word for word**
+
+> **HOOK (two-ways):** *By tonight one of these will be true: “They will remember it.” Or: “They will remember it · You caught it late.”*
+
+> **Dad:** “We used to turn here.”
+> **Pogi:** “Once.”
+> **Dad:** “I know.”
+> **Pogi:** “Then why did you turn?”
+> **Dad:** “I wanted to check you know.”
+
+**What he can do (3 choices; walking away is always open and loses nothing)**
+
+- **Find the way together and let Dad lead part of it** `1`
+  > **Dad:** “Now do you see?”
+  > **Pogi:** “Yes. Also that you’re making it up.”
+  > **Dad:** “Family trait.”
+  - **What stays:** “They will remember it.”
+  - **Effects:** fondness +1
+
+- **Come with a friend and listen to a different memory** `2`
+  > **Keren:** “You only remember the games.”
+  > **Pogi:** “What do you remember?”
+  > **Keren:** “That we waited for you here far too long.”
+  - **What stays:** “They will remember it · Something for the Box.”
+  - **Effects:** keeps “Bloomfield 2019 memory” in the Box · Keren: fondness 1, trust 0
+
+- **Stay home and ask Kobi to tell me when he’s back** `3`
+  > **Dad:** “You’ll let me tell it without interrupting?”
+  > **Pogi:** “Till the tenth minute.”
+  - **What stays:** “They will remember it · You caught it late.”
+  - **Effects:** fondness +1 · he lived the night: late
+
+---
+
+## Age 42 · 2020
+
+*Time card: the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Everything changed. One thing never did.” · “Age [age] · [year] · [town]”.*
+
+### Age 42 (2020) · The years that were elsewhere `f24-elsewhere`
+
+*Shared chapter · Adult · given by Ofir at Home · any day · 18:10 (sunset)*
+
+**Open when:** after “The place that was not kept”.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); patience. A shared chapter of every life.
+- **Who wants what:** Ofir gives it: “A Saturday without the old plan. What do you do with it?”
+- **What changes:** keeps “Something from the other years” in the Box
+- **Playable action:** He plays “The loupe”: Find the odd seam. Before it: fetch paper at Kiosk corner → reach Home.
+- **Establishing shot:** Wide on Home (on Shalom Aleichem), the gold hour, 18:10, 2020. Slate: on Shalom Aleichem · the gold hour · 18:10 · 2020.
+- **Blocking:** Ofir at Home; he comes in from the street side and moves by his own steps; nobody walks him there.
+- **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Ofir and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“A message: it has already started over there.”). During “The loupe” the camera does not move: precision input.
+- **Important prop:** Something from the other years · paper
+- **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.06, the road holding the light.
+- **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** The offer at Ofir (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
+- **Outcome reaction:** Call right now → no line: the aftermath card says it · Ask for another time → no line: the aftermath card says it · Carry on with your day → no line: the aftermath card says it
+- **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
+- **Contract (§4):** hook “A Saturday without the old plan. What do you do with it?” · need: Ofir asks it · collision “A message: it has already started over there.” · approaches: 2 steps in the first way · play: The loupe: Find the odd seam · complication: Call right now / Ask for another time / Carry on with your day · payoff the aftermath card · aftermath: keeps “Something from the other years” in the Box
+
+**The offer**
+
+> **Ofir:** “A Saturday without the old plan. What do you do with it?”
+
+- If he comes back while it is open — Ofir: “Your Saturday. Decide.”
+- When it is done — Ofir: “The other years were years too.”
+
+**How he does it (3 ways; the ones with no condition are always open)**
+
+1. **Start a project of your own** `project`
+   1. Fetch paper at Kiosk corner — objective: “Take the papers”
+      - **Mini-game opens here:** “The loupe” (`programme-hunt`) — Find the odd seam. How: Drag the loupe and rest it on what looks wrong. Then tap the kit that matches. Scene: Old prints and a glass loupe on a table.
+   2. Go to Home (on Shalom Aleichem) — objective: “Back to the front door”
+   - **What this way changes:** the life remembers `script:F24:day` = project · the life remembers `script:F24:made` = begun · leans toward the maker life — opens: “The banner room” (bio-maker), “One letter out” (display-one-letter), “One red wall” (home-red-wall), “The back row sings late” (crowd-sings-late), “Who holds the edge” (r-ter-s1) and 1 more
+
+2. **Start a regular get-together** `meet`
+   1. Go to School (Tel Nordau School on Shalom Aleichem) — objective: “To the school gate”
+      - **Mini-game opens here:** “The real one” (`spot-the-shirt`) — Find the real shirt. How: Drag the loupe over each shirt. Keep your eye on it when he shuffles. Tap the real one. Scene: Three shirts on a rail and a reference card.
+   2. Talk to Batya (Home): Batya: “Same time every week? I’ll bring the chairs.”
+   - **What this way changes:** the life remembers `script:F24:day` = meeting · Batya +1 (bond)
+
+3. **Rest, and do one small thing** `rest`
+   1. Go to Home (on Shalom Aleichem) — objective: “Back to the front door”
+      - **Mini-game opens here:** “The call” (`phone-call`) — Ring before the coat goes on. How: Put a finger in the hole and turn it round to the stop. Scene: A wall phone with a dial beside a calendar.
+   - **What this way changes:** the life remembers `script:F24:day` = rest
+
+**The turn (told as it happens, after his first step)**
+
+> “A message: it has already started over there.”
+
+- **Call right now** `now` → the life remembers `script:F24:call` = now · Ofir +2 (bond)
+- **Ask for another time** `later` → the life remembers `script:F24:call` = later · promise “call back”: made
+- **Carry on with your day** `own` → the life remembers `script:F24:call` = own
+
+**The last word (on the last step, asked by Ofir)**
+
+> “On a bench, there is something to tell. Who hears it?”
+
+- **Tell the old crowd** `old` → the life remembers `script:F24:told` = old · promise “call back”: kept (when promise “call back”: made)
+- **Keep it for the new place** `new` → the life remembers `script:F24:told` = new · The little one +1 (bond)
+- **Leave it unfinished** `unfinished` → the life remembers `script:F24:told` = open
+
+**The one last step every way ends on:** Talk to Ofir (The corner): Ofir: “Tell me properly. From the start.”
+
+**Aftermath**
+
+> Something from the other years, made there or kept safe.
+
+- **What is true afterwards, whatever he chose:** keeps “Something from the other years” in the Box
+
+**Every other line of this scene (variants the life chooses by what it remembers)**
+
+- `story.m.f24-elsewhere.offer.held`: “You kept his place empty. A Saturday without the old plan. What do you do with it?”
+- `story.m.f24-elsewhere.offer.passed-on`: “The child still stands in his place, every week. A Saturday of your own: what now?”
+
+### Age 42 (2020) · The Bucket `the-bucket`
+
+*Chapter · Adult · given by Ofir at Kiosk corner · any day · 10:20 (morning)*
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). A chapter of the spine.
+- **Who wants what:** Ofir gives it: “The club’s in trouble. Proper trouble. We’re holding buckets at the gate on matchday. Ev…”
+- **What changes:** the life remembers `story:held-the-bucket` · keeps “A sticker off the bucket” in the Box
+- **Playable action:** He plays “The window”: Coins in a row against the card. Before it: fetch tin at Kiosk corner → reach The ground.
+- **Establishing shot:** Wide on Kiosk corner (SoGood on Luria), morning, 10:20, 2020. Slate: SoGood on Luria · morning · 10:20 · 2020.
+- **Blocking:** Ofir at Kiosk corner; he comes in from the street side and moves by his own steps; nobody walks him there.
+- **Camera plan:** Wide: Kiosk corner (SoGood on Luria) at 10:20. Medium: Ofir and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“Someone in the queue asks, fairly, where the money actually goes.”). During “The window” the camera does not move: precision input.
+- **Important prop:** A sticker off the bucket · tin · paint · cloth
+- **Lighting:** morning (10:20): the sun 50° up in the south-east; nothing lit yet: daylight only; exposure 1.12.
+- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** The offer at Ofir (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
+- **Outcome reaction:** Count it in front of everyone → no line: the aftermath card says it · Say you trust the people running it → no line: the aftermath card says it
+- **Handoff back to gameplay:** Control returns in the street at Kiosk corner; the next person with something for him is marked.
+- **Contract (§4):** hook “The club’s in trouble. Proper trouble. We’re holding buckets at the gate on matchday. Ev…” · need: Ofir asks it · collision “Someone in the queue asks, fairly, where the money actually goes.” · approaches: 2 steps in the first way · play: The window: Coins in a row against the card · complication: Count it in front of everyone / Say you trust the people running it · payoff the aftermath card · aftermath: the life remembers `story:held-the-bucket` · keeps “A sticker off the bucket” in the Box
+
+**The offer**
+
+> **Ofir:** “The club’s in trouble. Proper trouble. We’re holding buckets at the gate on matchday. Every coin, every hand.”
+
+- If he comes back while it is open — Ofir: “Buckets. The gate. Bring people.”
+- When it is done — Ofir: “Whatever the papers say next week, the buckets were full.”
+
+**How he does it (4 ways; the ones with no condition are always open)**
+
+1. **Hold a bucket at the gate** `the-bucket`
+   1. Fetch 2 × tin at Kiosk corner — objective: “Pick up the collection tin”
+      - **Mini-game opens here:** “The window” (`coin-count`) — Coins in a row against the card. How: Drag each coin down onto the sill. A washer is not money. Scene: Coins on a window sill under a price card.
+   2. Go to The ground (Bloomfield Stadium on Sheerit Israel) — objective: “To the ground”
+   - **What this way changes:** reputation +2
+
+2. **Speak at the meeting** `the-meeting`
+   1. Go to School (Tel Nordau School on Shalom Aleichem) — objective: “To the school gate”
+      - **Mini-game opens here:** “The window” (`coin-count`) — Coins in a row against the card. How: Drag each coin down onto the sill. A washer is not money. Scene: Coins on a window sill under a price card.
+   2. Talk to Batya (Home): Batya: “Short, kind, true. Same as always.”
+   - **What this way changes:** Batya +1 (bond)
+
+3. **Paint a banner that says we are still here** `the-banner`
+   1. Fetch paint at Home — objective: “Get the paint”
+      - **Mini-game opens here:** “The window” (`coin-count`) — Coins in a row against the card. How: Drag each coin down onto the sill. A washer is not money. Scene: Coins on a window sill under a price card.
+   2. Fetch cloth at Home — objective: “Fetch the cloth”
+   3. Go to The pitch (on HaRav Kook) — objective: “To the pitch”
+   - **What this way changes:** Ofir +1 (bond)
+
+4. **Keep the books, every coin written down** `the-books` — open when: the life remembers `story:route:member`
+   1. Talk to Rafi (Kiosk corner): Rafi: “Every coin in, every coin out. Write it where anyone can read it.”
+      - **Mini-game opens here:** “The window” (`coin-count`) — Coins in a row against the card. How: Drag each coin down onto the sill. A washer is not money. Scene: Coins on a window sill under a price card.
+   - **What this way changes:** reputation +2 · the life remembers `story:kept-the-books`
+
+**The turn (told as it happens, after his first step)**
+
+> “Someone in the queue asks, fairly, where the money actually goes.”
+
+- **Count it in front of everyone** `count-it-in-public` → reputation +2
+- **Say you trust the people running it** `trust-them` → Ofir +1 (bond)
+
+**The one last step every way ends on:** Talk to Ofir (The corner): Ofir: “We didn’t save anything on our own. We held the buckets. That’s ours.”
+
+**Aftermath**
+
+> A sticker off the bucket, peeled carefully, for the Box.
+
+- **What is true afterwards, whatever he chose:** the life remembers `story:held-the-bucket` · keeps “A sticker off the bucket” in the Box
+
+### Age 42 (2020) · Someone else’s money `civic-their-money`
+
+*Road scene · Adult · given by Batya at School · any day · 07:35 (morning)*
+
+**Open when:** after “The last line of the leaflet”; not after “The Way Home”.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); patience. A step on a road of his own.
+- **Who wants what:** Batya gives it: “Three cards. Money for two.”
+- **What changes:** the road “Club owner, in pencil” is open — opens: “The number not on a shirt” (r-owner-s1)
+- **Playable action:** He plays “Sort it out”: Sort every card by the rule. Before it: reach School → talk to Batya.
+- **Establishing shot:** Wide on School (Tel Nordau School on Shalom Aleichem), morning, 07:35, 2020. Slate: Tel Nordau School on Shalom Aleichem · morning · 07:35 · 2020.
+- **Blocking:** Batya at School; he comes in from the street side and moves by his own steps; nobody walks him there.
+- **Camera plan:** Wide: School (Tel Nordau School on Shalom Aleichem) at 07:35. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“Travel, kit, cover. Only two.”). During “Sort it out” the camera does not move: precision input.
+- **Important prop:** none in his hands: the faces carry it
+- **Lighting:** morning (07:35): the sun 27° up in the south; nothing lit yet: daylight only; exposure 1.09.
+- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** The offer at Batya (the ways to do it are picked there); the turn after his first step, told as narration (4 answers); then the one last step.
+- **Outcome reaction:** Fund travel and cover → no line: the aftermath card says it · Fund kit and travel → no line: the aftermath card says it · Fund cover and kit → no line: the aftermath card says it · Decline the role → no line: the aftermath card says it
+- **Handoff back to gameplay:** Control returns in the street at School; the next person with something for him is marked.
+- **Contract (§4):** hook “Three cards. Money for two.” · need: Batya asks it · collision “Travel, kit, cover. Only two.” · approaches: 2 steps in the first way · play: Sort it out: Sort every card by the rule · complication: Fund travel and cover / Fund kit and travel / Fund cover and kit / Decline the role · payoff the aftermath card · aftermath: the road “Club owner, in pencil” is open — opens: “The number not on a shirt” (r-owner-s1)
+
+**The offer**
+
+> **Batya:** “Three cards. Money for two.”
+
+- If he comes back while it is open — Batya: “The hall. The budget.”
+- When it is done — Batya: “The fans’ money stays the fans’.”
+
+**How he does it (2 ways; the ones with no condition are always open)**
+
+1. **Lay the three cards out** `three-cards`
+   1. Go to School (Tel Nordau School on Shalom Aleichem) — objective: “To the school gate”
+   2. Talk to Batya (Home): Batya: “Two of three. No reserve to hide behind.”
+      - **Mini-game on this line:** “Sort it out” (`ticket-desk`) — Sort every card by the rule. How: Swipe each card left or right by the rule on top.
+   - **What this way changes:** nothing material
+
+2. **Ask the one left out** `ask-the-lead`
+   1. Talk to Ofir (The corner): Ofir: “Ask me. I’m right here.”
+   2. Go to School (Tel Nordau School on Shalom Aleichem) — objective: “To the school gate”
+      - **Mini-game opens here:** “The real one” (`spot-the-shirt`) — Find the real shirt. How: Drag the loupe over each shirt. Keep your eye on it when he shuffles. Tap the real one. Scene: Three shirts on a rail and a reference card.
+   - **What this way changes:** nothing material
+
+**The turn (told as it happens, after his first step)**
+
+> “Travel, kit, cover. Only two.”
+
+- **Fund travel and cover** `travel-cover` → the life remembers `script:CIVIC.02:budget` = travel-cover
+- **Fund kit and travel** `kit-travel` → the life remembers `script:CIVIC.02:budget` = kit-travel · -2 coins
+- **Fund cover and kit** `cover-kit` → the life remembers `script:CIVIC.02:budget` = cover-kit · the life remembers `script:CIVIC.02:breach` — opens: “The song with your name in it” (life-the-song)
+- **Decline the role** `decline` → the life remembers `script:CIVIC.02:budget` = declined · the road “Community organiser” is open — opens: “The last line of the leaflet” (civic-leaflet), “A promise with hands” (organiser-shift), “Somebody has to open” (r-comm-s1)
+
+**The one last step every way ends on:** Talk to Batya (Home): Batya: “Sign it. Then explain it.”
+
+**Aftermath**
+
+> Whatever was cut, it was cut in the open.
+
+- **What is true afterwards, whatever he chose:** the road “Club owner, in pencil” is open — opens: “The number not on a shirt” (r-owner-s1)
+
+### Age 42 (2020) · What you did in the meantime `r-dist-s2`
+
+*Road scene · Adult · given by Batya at Kiosk corner · any day · 10:20 (morning)*
+
+**Open when:** after “Not this Saturday”; not after “The Way Home”.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); patience. A step on a road of his own.
+- **Who wants what:** Batya gives it: “So what did you do instead?”
+- **What changes:** nothing material: what he chose is remembered
+- **Playable action:** He plays “Who was there”: Put every name in its place. Before it: reach Kiosk corner → talk to Batya.
+- **Establishing shot:** Wide on Kiosk corner (SoGood on Luria), morning, 10:20, 2020. Slate: SoGood on Luria · morning · 10:20 · 2020.
+- **Blocking:** Batya at Kiosk corner; he comes in from the street side and moves by his own steps; nobody walks him there.
+- **Camera plan:** Wide: Kiosk corner (SoGood on Luria) at 10:20. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“There’s a whole answer, and it isn’t football.”). During “Who was there” the camera does not move: precision input.
+- **Important prop:** tin
+- **Lighting:** morning (10:20): the sun 50° up in the south-east; nothing lit yet: daylight only; exposure 1.12.
+- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** The offer at Batya (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
+- **Outcome reaction:** Finish something you started → no line: the aftermath card says it · Be with people, no goal → no line: the aftermath card says it · Open an old collection → no line: the aftermath card says it
+- **Handoff back to gameplay:** Control returns in the street at Kiosk corner; the next person with something for him is marked.
+- **Contract (§4):** hook “So what did you do instead?” · need: Batya asks it · collision “There’s a whole answer, and it isn’t football.” · approaches: 2 steps in the first way · play: Who was there: Put every name in its place · complication: Finish something you started / Be with people, no goal / Open an old collection · payoff the aftermath card · aftermath: remembered by the life
+
+**The offer**
+
+> **Batya:** “So what did you do instead?”
+
+- If he comes back while it is open — Batya: “The street.”
+- When it is done — Batya: “A life outside the ground.”
+
+**How he does it (2 ways; the ones with no condition are always open)**
+
+1. **Help with the crates** `the-crates`
+   1. Go to Kiosk corner (SoGood on Luria) — objective: “To the kiosk corner”
+   2. Talk to Batya (Home): Batya: “Tell me. I’m curious.”
+      - **Mini-game on this line:** “Who was there” (`who-was-there`) — Put every name in its place. How: Look at the marks while they show. Then drag each name to its place from memory.
+   - **What this way changes:** nothing material
+
+2. **Open an old box** `the-old-box`
+   1. Fetch tin at Home — objective: “Pick up the collection tin”
+      - **Mini-game opens here:** “The window” (`coin-count`) — Coins in a row against the card. How: Drag each coin down onto the sill. A washer is not money. Scene: Coins on a window sill under a price card.
+   2. Go to Kiosk corner (SoGood on Luria) — objective: “To the kiosk corner”
+   - **What this way changes:** nothing material
+
+**The turn (told as it happens, after his first step)**
+
+> “There’s a whole answer, and it isn’t football.”
+
+- **Finish something you started** `finish` → the life remembers `script:R-DIST:meantime` = finished-thing · reputation +2
+- **Be with people, no goal** `people` → the life remembers `script:R-DIST:meantime` = with-people · Batya +3 (bond) · reputation +1
+- **Open an old collection** `box` → the life remembers `script:R-DIST:meantime` = old-box · reputation +2
+
+**The one last step every way ends on:** Talk to Batya (Home): Batya: “Sounds like a good season. A different one.”
+
+**Aftermath**
+
+> The time away filled up with something.
+
+- **What is true afterwards, whatever he chose:** nothing material
+
+### Age 42–45 (2020) · Where each thing came from `noam-where-from`
+
+*Conversation · with Noam (the song collector) · The press desk · played once; a person offers at most one a week*
+
+*Source: GOLD-02:crowd-noam, GX-ARC:pressure, the-worker:lib/life/content/screenplay/scenes.json#R03*
+
+**Open when:** after meeting Noam.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). A conversation that leaves something behind.
+- **Who wants what:** Noam: The word that differs between two versions of a chant.
+- **What changes:** Every song with where it came from. · Your version had a word nobody had written down. · It matters to whoever wrote it.
+- **Playable action:** He chooses: Write the source under every song / Sing him the version you know / “It doesn’t matter which came first.”
+- **Establishing shot:** Wide on The press desk (on Etzion Gever), midday, 14:00, 2020. Slate: on Etzion Gever · midday · 14:00 · 2020.
+- **Blocking:** Noam at The press desk: Gets stuck on which version came first; he comes in from the street side; nobody walks him there.
+- **Camera plan:** Wide: The press desk (on Etzion Gever) at 14:00. Medium: Noam and him, a two-shot at the hook. Close: on the turning point (“Write where each thing came from too. So we don’t rewrite it again.”), and on every line the script marks close. Hold on Noam after each choice: the reply is the payoff, the face before the words.
+- **Important prop:** none in his hands: the faces carry it
+- **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
+- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** 3 choices after 1 line, on the last one; leaving is always open.
+- **Outcome reaction:** Write the source under every song → Noam: “Exactly.” · Sing him the version you know → “One word different. He gasps.” · “It doesn’t matter which came first.” → Noam: “It matters to whoever wrote it.”
+- **Handoff back to gameplay:** the mini-game “The loupe”. Then control returns in the street at The press desk.
+- **Contract (§4):** hook “Write where each thing came from too. So we don’t rewrite it again.” · need: Noam wants: The word that differs between two versions of a chant. · collision “Write where each thing came from too. So we don’t rewrite it again.” · approaches: 3 answers · play: the conversation · complication: Write the source under every song / Sing him the version you know / “It doesn’t matter which came first.” · payoff “Exactly.” · aftermath: Every song with where it came from. · Your version had a word nobody had written down. · It matters to whoever wrote it.
+
+**The scene, word for word**
+
+> **HOOK (stakes):** *Not every answer here is free.*
+
+> **Noam:** *(close)* “Write where each thing came from too. So we don’t rewrite it again.”
+
+**Cliffhanger after it:** Next time: “The bridge between versions”.
+
+**What he can do (3 choices; walking away is always open and loses nothing)**
+
+- **Write the source under every song** `source`
+  > **Noam:** “Exactly.”
+  - **What stays:** “Every song with where it came from.” · later he is greeted: “He shows you a new source he found.”
+  - **Effects:** fondness +2 · trust +2
+  - **Mini-game:** “The loupe” (`programme-hunt`) — Find the odd seam. How: Drag the loupe and rest it on what looks wrong. Then tap the kit that matches.
+
+- **Sing him the version you know** `sing`
+  > *One word different. He gasps.*
+  - **What stays:** “Your version had a word nobody had written down.” · later he is greeted: “He asks you to sing it again, every time.”
+  - **Effects:** fondness +2 · trust +1
+
+- **“It doesn’t matter which came first.”** `skip`
+  > **Noam:** “It matters to whoever wrote it.”
+  - **What stays:** “It matters to whoever wrote it.” · later he is greeted: “He looks at you over his glasses.”
+  - **Effects:** fondness -1
+
 ### Age 42–45 (2020) · One thing `maya-one-thing`
 
 *Conversation · with Maya (the one who knows who needs help) · Travel hub · played once; a person offers at most one a week*
@@ -27,9 +407,13 @@
 
 **The scene, word for word**
 
+> **HOOK (two-ways):** *By tonight one of these will be true: “You stayed with someone who didn’t want to be alone. No picture.” Or: “Not now. Nothing to explain.”*
+
 > **Maya:** “We’re coordinating help. I can tell you what’s missing, if that suits you.”
 > **Pogi:** “Tell me one thing.”
 > **Maya:** *(close)* “Being with someone who doesn’t want to be alone.”
+
+**Cliffhanger after it:** Next time: “Who asked for you”.
 
 **What he can do (3 choices; walking away is always open and loses nothing)**
 
@@ -76,7 +460,11 @@
 
 **The scene, word for word**
 
+> **HOOK (two-ways):** *By tonight one of these will be true: “Written: who decides what.” Or: “No team yet. Better to know.”*
+
 > **Michal:** *(close)* “Do you want me on the team, or just my name on the slide? And who decides when you’re away? Write it down. Before I say yes.”
+
+**Cliffhanger after it:** Next time: “On Monday you still have to open”.
 
 **What he can do (3 choices; walking away is always open and loses nothing)**
 
@@ -123,7 +511,11 @@
 
 **The scene, word for word**
 
+> **HOOK (two-ways):** *This ends one of two ways. “He handled it. You kept your evening.” Or “You did his part. He asked what he’s for.”*
+
 > **Adam:** *(close)* “I’ll handle my part today. Your signature stays at the time we set. Unless you’d rather I guess for you.”
+
+**Cliffhanger after it:** Next time: “You still check”.
 
 **What he can do (3 choices; walking away is always open and loses nothing)**
 
@@ -167,6 +559,8 @@
 - **Contract (§4):** hook “Can you hear me?” · need: Dad asks it · collision “You say that, but all I can see is the ceiling.” · approaches: 3 answers · play: the conversation · complication: Set up the call and let Dad choose what we talk about / Sort a collection and send a photo to a friend, with consent / Finish a personal goal outside football · payoff “Look at the booklet.” · aftermath: They will remember it. · Your choice. It stays with this life.
 
 **The scene, word for word**
+
+> **HOOK (two-ways):** *This ends one of two ways. “They will remember it.” Or “Your choice. It stays with this life.”*
 
 > **Dad:** “Can you hear me?”
 > **Pogi:** “Yes.”
@@ -330,7 +724,7 @@
 
 ## Age 43 · 2021
 
-*Time card: the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Age [age] · [year] · [town]”.*
+*Time card: the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Everything changed. One thing never did.” · “Age [age] · [year] · [town]”.*
 
 ### Age 43 (2021) · He invited you to eat `r-dist-s3`
 
@@ -417,6 +811,8 @@
 
 **The scene, word for word**
 
+> **HOOK (stakes):** *Not every answer here is free.*
+
 > **Pogi:** “Do you want to talk?”
 > **Ofir:** “Not now.”
 > **Pogi:** “Food?”
@@ -447,7 +843,7 @@
 
 ## Age 44 · 2022
 
-*Time card: the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Age [age] · [year] · [town]”.*
+*Time card: the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Everything changed. One thing never did.” · “Age [age] · [year] · [town]”.*
 
 ### Age 44 (2022) · An ordinary Saturday `f25-ordinary`
 
@@ -1087,6 +1483,8 @@
 
 **The scene, word for word**
 
+> **HOOK (two-ways):** *This ends one of two ways. “Your choice. It stays with this life.” Or “They will remember it.”*
+
 > **Efi:** “They don’t need to know what happened in ’93 for it to hurt them.”
 > **Pogi:** “I know.”
 > **Efi:** “You’d already opened your mouth.”
@@ -1118,7 +1516,7 @@
 
 ## Age 45 · 2023
 
-*Time card: the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Age [age] · [year] · [town]”.*
+*Time card: the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Everything changed. One thing never did.” · “Age [age] · [year] · [town]”.*
 
 ### Age 45 (2023) · The Shutters `the-shutters`
 
@@ -1254,6 +1652,8 @@
 
 **The scene, word for word**
 
+> **HOOK (two-ways):** *This ends one of two ways. “The old version, recorded on the bus.” Or “You didn’t sing. Everyone else did.”*
+
 > **Noam:** *(close)* “I want to record the bridge between the two versions. On the next trip. Will you sing the old one?”
 
 **What he can do (3 choices; walking away is always open and loses nothing)**
@@ -1300,6 +1700,8 @@
 - **Contract (§4):** hook “The man you sat with. He asked for you by name. He wants to come to a game. He hasn’t bee…” · need: Maya wants: To learn not to offer help out loud before the person in front of her. · collision “The man you sat with. He asked for you by name. He wants to come to a game. He hasn’t bee…” · approaches: 3 answers · play: the conversation · complication: Take him to the next game / Listen with him at his flat / Get him a ticket and a lift · payoff “He stands the whole ninety minutes. He says he’d forgotten the noise.” · aftermath: You took him back to a game after thirty years. · A game on his radio, with him. · A ticket and a lift. He went.
 
 **The scene, word for word**
+
+> **HOOK (callback):** *Maya will remember what you do next. For years.*
 
 > **Maya:** *(close)* “The man you sat with. He asked for you by name. He wants to come to a game. He hasn’t been in thirty years.”
 
@@ -1352,6 +1754,8 @@
 
 **The scene, word for word**
 
+> **HOOK (two-ways):** *This ends one of two ways. “A reserve kept. Fewer promises.” Or “You pulled out. Not a disgrace.”*
+
 > **Michal:** *(close)* “And on Monday, what do you pay with? Money you have and money that looks like you have aren’t the same conversation.”
 
 **What he can do (3 choices; walking away is always open and loses nothing)**
@@ -1399,6 +1803,8 @@
 
 **The scene, word for word**
 
+> **HOOK (two-ways):** *This ends one of two ways. “Solved, not answered. Your first goal.” Or “Not trust: leaving. He said so.”*
+
 > **Adam:** *(close)* “We deliver. You’re still responsible for checking. Three goals. Which three?”
 
 **What he can do (3 choices; walking away is always open and loses nothing)**
@@ -1443,6 +1849,8 @@
 - **Contract (§4):** hook “We used to warm up on the way.” · need: Ofir asks it · collision “Neither are you, but that never stopped you.” · approaches: 3 answers · play: the conversation · complication: Play a fixed time and let others lead / Coach or film, and leave a place in the line-up / Come only to the get-together after · payoff “You’re really coming off as a sub?” · aftermath: Your choice. It stays with this life. · They will remember it.
 
 **The scene, word for word**
+
+> **HOOK (two-ways):** *This ends one of two ways. “Your choice. It stays with this life.” Or “Your choice. It stays with this life.”*
 
 > **Ofir:** “We used to warm up on the way.”
 > **Amit:** “The way used to not be the only warm-up.”
@@ -1495,6 +1903,8 @@
 
 **The scene, word for word**
 
+> **HOOK (two-ways):** *By tonight one of these will be true: “Something for the Box.” Or: “Your choice. It stays with this life.”*
+
 > **Ofir:** “Now I’m photographing the scoreboard.”
 > **Amit:** “Photograph it. Just don’t write “champions”.”
 > **Pogi:** “At least let him hold the number.”
@@ -1545,6 +1955,8 @@
 - **Contract (§4):** hook “Do you want us to grow?” · need: Yosef wants: To hear whether the crew carries on when he stops. · collision “Well, at least we’ve found the problem.” · approaches: 3 answers · play: the conversation · complication: Ask what voice the members still have / Back the growth and demand one concrete commitment / Say I want to stay a fan without being in management · payoff “That’s a question you can check in the document.” · aftermath: Your choice. It stays with this life.
 
 **The scene, word for word**
+
+> **HOOK (two-ways):** *This ends one of two ways. “Your choice. It stays with this life.” Or “Your choice. It stays with this life.”*
 
 > **Yosef:** “Do you want us to grow?”
 > **Pogi:** “Yes.”
@@ -1598,6 +2010,8 @@
 
 **The scene, word for word**
 
+> **HOOK (two-ways):** *By tonight one of these will be true: “Your choice. It stays with this life.” Or: “Your choice. It stays with this life.”*
+
 > **Maya:** “We’re coordinating help. I can tell you what’s missing, if that suits you.”
 > **Pogi:** “Tell me one thing.”
 > **Maya:** “Being with someone who doesn’t want to be alone.”
@@ -1628,7 +2042,7 @@
 
 ## Age 46 · 2024
 
-*Time card: the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Age [age] · [year] · [town]”.*
+*Time card: the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Everything changed. One thing never did.” · “Age [age] · [year] · [town]”.*
 
 ### Age 46 (2024) · You can come for one evening `f26-one-evening`
 
@@ -1797,6 +2211,8 @@
 
 **The scene, word for word**
 
+> **HOOK (two-ways):** *This ends one of two ways. “Your choice. It stays with this life.” Or “Your choice. It stays with this life.”*
+
 > **Pogi:** “Again.”
 > **Dad:** “Yes.”
 > **Pogi:** “Do you remember what you said to me then?”
@@ -1847,6 +2263,8 @@
 - **Contract (§4):** hook “I read what you wrote and I didn’t understand what you meant.” · need: Lina wants: For people to tell their story in the language they feel at home in. · collision “Let’s talk slowly.” · approaches: 3 answers · play: the conversation · complication: Explain my position and ask what she heard / Set a boundary and stop the conversation for now / Keep the friendship around another, agreed subject · payoff “I still don’t agree with all of it.” · aftermath: They will remember it. · Your choice. It stays with this life.
 
 **The scene, word for word**
+
+> **HOOK (two-ways):** *This ends one of two ways. “They will remember it.” Or “They will remember it.”*
 
 > **Lina:** “I read what you wrote and I didn’t understand what you meant.”
 > **Pogi:** “Then ask me, not everyone commenting there.”
@@ -1899,6 +2317,8 @@
 
 **The scene, word for word**
 
+> **HOOK (two-ways):** *This ends one of two ways. “Your choice. It stays with this life.” Or “Your choice. It stays with this life.”*
+
 > **Asaf:** “Look at them.”
 > **Pogi:** “What?”
 > **Asaf:** “They’re waiting for you to explain what we do.”
@@ -1931,7 +2351,7 @@
 
 ## Age 47 · 2025
 
-*Time card: the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Age [age] · [year] · [town]”.*
+*Time card: the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Everything changed. One thing never did.” · “Age [age] · [year] · [town]”.*
 
 ### Age 47–48 (2025) · From the small hall to Europe `w-z06`
 
@@ -1957,6 +2377,8 @@
 - **Contract (§4):** hook “Remember the binder?” · need: Efi wants: The second the hall empties and you hear only soles. · collision “Of course you have.” · approaches: 3 answers · play: the conversation · complication: Watch with the people from the road and keep a photo together / Go on the trip when there’s a budget and agreement / Be happy through a short call and carry on with my life · payoff “Not all of us were there for every moment.” · aftermath: They will remember it · Something for the Box. · Something for the Box · You were there. · They will remember it · You caught it late.
 
 **The scene, word for word**
+
+> **HOOK (two-ways):** *By tonight one of these will be true: “They will remember it · Something for the Box.” Or: “They will remember it · You caught it late.”*
 
 > **Efi:** “Remember the binder?”
 > **Pogi:** “Don’t start with a binder now.”
@@ -2011,6 +2433,8 @@
 
 **The scene, word for word**
 
+> **HOOK (two-ways):** *This ends one of two ways. “Your choice. It stays with this life.” Or “Your choice. It stays with this life.”*
+
 > **Dad:** “We’re back in the league.”
 > **Pogi:** “And you’re already looking at next year.”
 > **Dad:** “What are you looking at?”
@@ -2064,6 +2488,8 @@
 - **Contract (§4):** hook “There’s a plan. Now, what’s paid for?” · need: Amit wants: For someone to ask him for the arts page, just once. · collision “Then take responsibility. That’s more than a ticket.” · approaches: 4 answers · play: the conversation · complication: Pay my share of a modest trip we agreed / Pay for the trip for both of us from money I can spare / Pay for three when the kid chose to come / Make a savings and work plan before confirming a trip · payoff “My part’s settled. Yours?” · aftermath: Your choice. It stays with this life.
 
 **The scene, word for word**
+
+> **HOOK (two-ways):** *By tonight one of these will be true: “Your choice. It stays with this life.” Or: “Your choice. It stays with this life.”*
 
 > **Amit:** “There’s a plan. Now, what’s paid for?”
 > **Pogi:** “I thought I’d manage to save.”
@@ -2123,6 +2549,8 @@
 
 **The scene, word for word**
 
+> **HOOK (two-ways):** *This ends one of two ways. “Your choice. It stays with this life.” Or “Your choice. It stays with this life.”*
+
 > **Dad:** “Do you even know who against?”
 > **Pogi:** “I checked your name on the ticket three times.”
 > **Dad:** “That doesn’t answer it.”
@@ -2168,6 +2596,8 @@
 
 **The scene, word for word**
 
+> **HOOK (two-ways):** *This ends one of two ways. “Your choice. It stays with this life.” Or “Your choice. It stays with this life.”*
+
 > **Pogi:** “Dad, let’s meet for a game.”
 > **Dad:** “You’re coming home?”
 > **Pogi:** “This time you and I meet in Europe.”
@@ -2212,6 +2642,8 @@
 - **Contract (§4):** hook “This time it really is a sum, not a score.” · need: Amit wants: For someone to ask him for the arts page, just once. · collision “Good. Now we can start.” · approaches: 3 answers · play: the conversation · complication: Approve a fictional branch and check the terms / Stay in the documented history and choose influence without control / Walk away from the deal and carry on with the life I built · payoff “We check before we commit.” · aftermath: Your choice. It stays with this life.
 
 **The scene, word for word**
+
+> **HOOK (two-ways):** *By tonight one of these will be true: “Your choice. It stays with this life.” Or: “Your choice. It stays with this life.”*
 
 > **Amit:** “This time it really is a sum, not a score.”
 > **Pogi:** “I can see.”
@@ -2264,6 +2696,8 @@
 
 **The scene, word for word**
 
+> **HOOK (two-ways):** *This ends one of two ways. “Your choice. It stays with this life.” Or “Your choice. It stays with this life.”*
+
 > **Michal:** “Do you want me on the team, or just my name on the slides?”
 > **Pogi:** “On the team.”
 > **Adam:** “Then who decides when you’re out of the country?”
@@ -2314,6 +2748,8 @@
 - **Contract (§4):** hook “A hundred is the price.” · need: Amit wants: For someone to ask him for the arts page, just once. · collision “Now it’s the same conversation.” · approaches: 3 answers · play: the conversation · complication: Go ahead with committed funding and full cover / Bring in a partner and accept I may not have control / Pull out because the reserve isn’t enough · payoff “This money is available, and the reserve stays for running it.” · aftermath: Your choice. It stays with this life. · A day to keep.
 
 **The scene, word for word**
+
+> **HOOK (two-ways):** *By tonight one of these will be true: “Your choice. It stays with this life.” Or: “A day to keep.”*
 
 > **Amit:** “A hundred is the price.”
 > **Pogi:** “And there’s a hundred.”
@@ -2366,6 +2802,8 @@
 
 **The scene, word for word**
 
+> **HOOK (two-ways):** *This ends one of two ways. “A day to keep.” Or “Your choice. It stays with this life.”*
+
 > **Your other half:** “You said this evening was ours.”
 > **Pogi:** “And I need to close the deal.”
 > **Your other half:** “You need to, or nobody else got your permission?”
@@ -2417,6 +2855,8 @@
 
 **The scene, word for word**
 
+> **HOOK (two-ways):** *By tonight one of these will be true: “Your choice. It stays with this life.” Or: “Your choice. It stays with this life.”*
+
 > **Adam:** “Fans’ service, operations or development?”
 > **Pogi:** “All of it.”
 > **Michal:** “There’s twenty after commitments.”
@@ -2447,7 +2887,7 @@
 
 ## Age 48 · 2026
 
-*Time card: the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Age [age] · [year] · [town]”; when he wears the scarf, the film “same-scarf” ([year] · the same colours): 3 shots (close, match, long); on screen: “[year] · the same colours”.*
+*Time card: the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Everything changed. One thing never did.” · “Age [age] · [year] · [town]”; when he wears the scarf, the film “same-scarf” ([year] · the same colours): 3 shots (close, match, long); on screen: “Same colours. A different man inside them.” · “[year] · the same colours”.*
 
 ### Age 48 (2026) · Who is waiting for whom `f27-favour`
 
@@ -2698,6 +3138,8 @@
 
 **The scene, word for word**
 
+> **HOOK (two-ways):** *This ends one of two ways. “Your choice. It stays with this life.” Or “Your choice. It stays with this life.”*
+
 > **Dad:** “How many tickets?”
 > **Pogi:** “For us. And if someone else joins, only after we’ve asked him.”
 > **Dad:** “Good. We don’t decide for people.”
@@ -2752,6 +3194,8 @@
 
 **The scene, word for word**
 
+> **HOOK (two-ways):** *By tonight one of these will be true: “They will remember it.” Or: “They will remember it.”*
+
 > **Dad:** “I’ve got the tickets.”
 > **Pogi:** “I’ve got a copy too.”
 > **Dad:** “You don’t trust me?”
@@ -2805,6 +3249,8 @@
 - **Contract (§4):** hook “So where are we going?” · need: Dad asks it · collision “Don’t start being Amit.” · approaches: 3 answers · play: the conversation · complication: Give Dad the keepsake I chose from the box / Photograph whoever came with me / Put the phone down and be with him · payoff “You remember this?” · aftermath: They will remember it · Something for the Box. · Something for the Box.
 
 **The scene, word for word**
+
+> **HOOK (two-ways):** *This ends one of two ways. “They will remember it · Something for the Box.” Or “They will remember it · Something for the Box.”*
 
 > **Dad:** “So where are we going?”
 > **Pogi:** “Today you follow me.”
@@ -2861,6 +3307,8 @@
 
 **The scene, word for word**
 
+> **HOOK (two-ways):** *By tonight one of these will be true: “A day to keep.” Or: “A day to keep.”*
+
 > **Dad:** “So, what do you say?”
 > **Pogi:** “About the game?”
 > **Dad:** “About everything.”
@@ -2894,7 +3342,7 @@
 
 ## Age 50
 
-*Time card: the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Age [age] · [year] · [town]”.*
+*Time card: the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Everything changed. One thing never did.” · “Age [age] · [year] · [town]”.*
 
 ### Age 50 · Someone else’s first time `f28-their-first`
 
@@ -3121,7 +3569,7 @@
 
 ## Age 54
 
-*Time card: the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Age [age] · [year] · [town]”.*
+*Time card: the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Everything changed. One thing never did.” · “Age [age] · [year] · [town]”.*
 
 ### Age 54 · The page left open `f29-open-page`
 
@@ -3201,7 +3649,7 @@
 
 ## Age 56
 
-*Time card: the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Age [age] · [year] · [town]”.*
+*Time card: the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Everything changed. One thing never did.” · “Age [age] · [year] · [town]”.*
 
 ### Age 56 · Who Holds the Tickets `who-holds-the-tickets`
 
@@ -3270,7 +3718,7 @@
 
 ## Age 58
 
-*Time card: the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Age [age] · [year] · [town]”.*
+*Time card: the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Everything changed. One thing never did.” · “Age [age] · [year] · [town]”.*
 
 ### Age 58 · Who holds the tickets `f30-tickets`
 
@@ -3429,7 +3877,7 @@
 
 ## Age 60
 
-*Time card: the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Age [age] · [year] · [town]”.*
+*Time card: the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Everything changed. One thing never did.” · “Age [age] · [year] · [town]”.*
 
 ### Age 60 · The evening we chose `f31-chosen`
 
@@ -3887,6 +4335,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### The build-up · the derby · age 6 · night
 
+> **HOOK (countdown):** *The street has been counting all week. Three. Two…*
 > *All week the street talks about one thing: the derby against Maccabi Tel Aviv.*
 > **Dad:** Shoes on. I’ve waited years to take you to one like this.
 > *10 March 1984. The kind of night people talk about for years.*
@@ -3918,6 +4367,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### The morning after · the derby · age 6 · morning
 
+> **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
 > *The morning after. The back page is pegged up on the kiosk: “Hapoel Tel Aviv 1-0 Maccabi Tel Aviv”.*
 > **Rafi:** Moshe Sinai! Did you see Moshe Sinai? I’ll be saying that name till I die.
 
@@ -3936,6 +4386,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### Where were you that night? · age 16 · memory
 
+> **HOOK (die-hard):** *Years later the score is easy. The question is where you were.*
 > *Years later, somebody brings it up, the way people do: 10 March 1984, “Hapoel Tel Aviv 1-0 Maccabi Tel Aviv”.*
 > **Ofir:** Where were you that night?
 
@@ -3959,6 +4410,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### The build-up · the title · age 8 · night
 
+> **HOOK (countdown):** *The street has been counting all week. Three. Two…*
 > *All week the street talks about one thing: the title against Maccabi Haifa.*
 > **Dad:** Shoes on. I’ve waited years to take you to one like this.
 > *24 May 1986. The kind of night people talk about for years.*
@@ -3990,6 +4442,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### The morning after · the title · age 8 · morning
 
+> **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
 > *The morning after. The back page is pegged up on the kiosk: “minute 86”.*
 > **Rafi:** גילי לנדאו! Did you see גילי לנדאו? I’ll be saying that name till I die.
 
@@ -4008,6 +4461,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### Where were you that night? · age 18 · memory
 
+> **HOOK (die-hard):** *Years later the score is easy. The question is where you were.*
 > *Years later, somebody brings it up, the way people do: 24 May 1986, “minute 86”.*
 > **Ofir:** Where were you that night?
 
@@ -4032,6 +4486,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### The build-up · the derby · age 9 · night
 
+> **HOOK (countdown):** *Days to go: five. Four. Three. Nobody sleeps properly any more…*
 > *All week the street talks about one thing: the derby against Maccabi Tel Aviv.*
 > **Dad:** Shoes on. I’ve waited years to take you to one like this.
 > *31 October 1987. The kind of night people talk about for years.*
@@ -4063,6 +4518,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### The morning after · the derby · age 9 · morning
 
+> **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
 > *The morning after. The back page is pegged up on the kiosk: “Maccabi Tel Aviv 1-2 Hapoel Tel Aviv”.*
 > **Rafi:** Benny Rovin and Miki Ben Shaterit! I’ll be saying those names till I die.
 
@@ -4081,6 +4537,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### Where were you that night? · age 19 · memory
 
+> **HOOK (die-hard):** *Years later the score is easy. The question is where you were.*
 > *Years later, somebody brings it up, the way people do: 31 October 1987, “Maccabi Tel Aviv 1-2 Hapoel Tel Aviv”.*
 > **Ofir:** Where were you that night?
 
@@ -4105,6 +4562,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### The build-up · a night of goals · age 10 · night
 
+> **HOOK (countdown):** *Seven days to go. Six. Five. Four. Three…*
 > *All week the street talks about one thing: a night of goals against Hapoel Beit She'an.*
 > **Dad:** Shoes on. I’ve waited years to take you to one like this.
 > *12 April 1988. The kind of night people talk about for years.*
@@ -4136,6 +4594,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### The morning after · a night of goals · age 10 · morning
 
+> **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
 > *The morning after. The back page is pegged up on the kiosk: “Hapoel Tel Aviv 6-1 Hapoel Beit She'an”.*
 > **Rafi:** Miki Ben Shaterit, Moshe Sinai, Yaakov Ekhoiz, Eli Khn and Ilan Shukron! I’ll be saying those names till I die.
 
@@ -4154,6 +4613,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### Where were you that night? · age 20 · memory
 
+> **HOOK (die-hard):** *Years later the score is easy. The question is where you were.*
 > *Years later, somebody brings it up, the way people do: 12 April 1988, “Hapoel Tel Aviv 6-1 Hapoel Beit She'an”.*
 > **Ofir:** Where were you that night?
 
@@ -4178,6 +4638,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### The build-up · the derby · age 11 · night
 
+> **HOOK (countdown):** *Days to go: five. Four. Three. Nobody sleeps properly any more…*
 > *All week the street talks about one thing: the derby against Maccabi Tel Aviv.*
 > **Dad:** Shoes on. I’ve waited years to take you to one like this.
 > *29 April 1989. The kind of night people talk about for years.*
@@ -4209,6 +4670,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### The morning after · the derby · age 11 · morning
 
+> **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
 > *The morning after. The back page is pegged up on the kiosk: “Hapoel Tel Aviv 3-2 Maccabi Tel Aviv”.*
 > **Rafi:** Moshe Sinai and David Sharevit! I’ll be saying those names till I die.
 
@@ -4227,6 +4689,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### Where were you that night? · age 21 · memory
 
+> **HOOK (die-hard):** *Years later the score is easy. The question is where you were.*
 > *Years later, somebody brings it up, the way people do: 29 April 1989, “Hapoel Tel Aviv 3-2 Maccabi Tel Aviv”.*
 > **Ofir:** Where were you that night?
 
@@ -4251,6 +4714,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### The build-up · the derby · age 12 · night
 
+> **HOOK (countdown):** *Days to go: five. Four. Three. Nobody sleeps properly any more…*
 > *All week the street talks about one thing: the derby against Maccabi Tel Aviv.*
 > **Dad:** Shoes on. I’ve waited years to take you to one like this.
 > *29 December 1990. The kind of night people talk about for years.*
@@ -4282,6 +4746,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### The morning after · the derby · age 12 · morning
 
+> **HOOK (paper):** *One night, a whole back page. Somewhere in it, a line that is yours.*
 > *The morning after. The back page is pegged up on the kiosk: “Maccabi Tel Aviv 0-1 Hapoel Tel Aviv”.*
 > **Rafi:** Yuval Pilus! Did you see Yuval Pilus? I’ll be saying that name till I die.
 
@@ -4300,6 +4765,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### Where were you that night? · age 22 · memory
 
+> **HOOK (die-hard):** *Everybody remembers that night. Far fewer remember where they stood.*
 > *Years later, somebody brings it up, the way people do: 29 December 1990, “Maccabi Tel Aviv 0-1 Hapoel Tel Aviv”.*
 > **Ofir:** Where were you that night?
 
@@ -4324,6 +4790,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### The build-up · the derby · age 16 · night
 
+> **HOOK (countdown):** *Seven days to go. Six. Five. Four. Three…*
 > *All week the street talks about one thing: the derby against Maccabi Tel Aviv.*
 > **Ofir:** The crew meets at six. Flags, drums, the lot. You in?
 > *15 October 1994. The kind of night people talk about for years.*
@@ -4356,6 +4823,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### The morning after · the derby · age 16 · morning
 
+> **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
 > *The morning after. The back page is pegged up on the kiosk: “Maccabi Tel Aviv 2-4 Hapoel Tel Aviv”.*
 > **Rafi:** Sagiv Eliaho, Kazimierz Moskal and Alon Ofir! I’ll be saying those names till I die.
 
@@ -4374,6 +4842,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### Where were you that night? · age 26 · memory
 
+> **HOOK (die-hard):** *Years later the score is easy. The question is where you were.*
 > *Years later, somebody brings it up, the way people do: 15 October 1994, “Maccabi Tel Aviv 2-4 Hapoel Tel Aviv”.*
 > **Ofir:** Where were you that night?
 
@@ -4398,6 +4867,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### The build-up · the derby · age 18 · night
 
+> **HOOK (countdown):** *Seven days to go. Six. Five. Four. Three…*
 > *All week the street talks about one thing: the derby against Maccabi Tel Aviv.*
 > **Ofir:** The crew meets at six. Flags, drums, the lot. You in?
 > *12 November 1996. The kind of night people talk about for years.*
@@ -4430,6 +4900,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### The morning after · the derby · age 18 · morning
 
+> **HOOK (paper):** *One night, a whole back page. Somewhere in it, a line that is yours.*
 > *The morning after. The back page is pegged up on the kiosk: “Maccabi Tel Aviv 1-3 Hapoel Tel Aviv”.*
 > **Rafi:** Yossi Madar, Alon Hazan and Sagiv Eliaho! I’ll be saying those names till I die.
 
@@ -4448,6 +4919,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### Where were you that night? · age 28 · memory
 
+> **HOOK (die-hard):** *Everybody remembers that night. Far fewer remember where they stood.*
 > *Years later, somebody brings it up, the way people do: 12 November 1996, “Maccabi Tel Aviv 1-3 Hapoel Tel Aviv”.*
 > **Ofir:** Where were you that night?
 
@@ -4472,6 +4944,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### The build-up · the derby · age 19 · night
 
+> **HOOK (countdown):** *The street has been counting all week. Three. Two…*
 > *All week the street talks about one thing: the derby against Maccabi Tel Aviv.*
 > **Ofir:** The crew meets at six. Flags, drums, the lot. You in?
 > *1 November 1997. The kind of night people talk about for years.*
@@ -4504,6 +4977,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### The morning after · the derby · age 19 · morning
 
+> **HOOK (paper):** *One night, a whole back page. Somewhere in it, a line that is yours.*
 > *The morning after. The back page is pegged up on the kiosk: “Hapoel Tel Aviv 1-0 Maccabi Tel Aviv”.*
 > **Rafi:** Georgi Daraselia! Did you see Georgi Daraselia? I’ll be saying that name till I die.
 
@@ -4522,6 +4996,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### Where were you that night? · age 29 · memory
 
+> **HOOK (die-hard):** *Everybody remembers that night. Far fewer remember where they stood.*
 > *Years later, somebody brings it up, the way people do: 1 November 1997, “Hapoel Tel Aviv 1-0 Maccabi Tel Aviv”.*
 > **Ofir:** Where were you that night?
 
@@ -4546,6 +5021,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### The build-up · a European night · age 20 · night
 
+> **HOOK (countdown):** *Days to go: five. Four. Three. Nobody sleeps properly any more…*
 > *All week the street talks about one thing: a European night against Strømsgodset.*
 > **Ofir:** The crew meets at six. Flags, drums, the lot. You in?
 > *11 August 1998. The kind of night people talk about for years.*
@@ -4578,6 +5054,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### The morning after · a European night · age 20 · morning
 
+> **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
 > *The morning after. The back page is pegged up on the kiosk: “Hapoel Tel Aviv 1-0 Strømsgodset”.*
 > **Rafi:** Asi Tubi! Did you see Asi Tubi? I’ll be saying that name till I die.
 
@@ -4596,6 +5073,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### Where were you that night? · age 30 · memory
 
+> **HOOK (die-hard):** *Years later the score is easy. The question is where you were.*
 > *Years later, somebody brings it up, the way people do: 11 August 1998, “Hapoel Tel Aviv 1-0 Strømsgodset”.*
 > **Ofir:** Where were you that night?
 
@@ -4620,6 +5098,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### The build-up · a European night · age 21 · night
 
+> **HOOK (countdown):** *Days to go: five. Four. Three. Nobody sleeps properly any more…*
 > *All week the street talks about one thing: a European night against Yerevan.*
 > **Ofir:** The crew meets at six. Flags, drums, the lot. You in?
 > *26 August 1999. The kind of night people talk about for years.*
@@ -4652,6 +5131,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### The morning after · a European night · age 21 · morning
 
+> **HOOK (paper):** *One night, a whole back page. Somewhere in it, a line that is yours.*
 > *The morning after. The back page is pegged up on the kiosk: “Hapoel Tel Aviv 2-1 Yerevan”.*
 > **Rafi:** István Pisont and Ygal Antebi! I’ll be saying those names till I die.
 
@@ -4670,6 +5150,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### Where were you that night? · age 31 · memory
 
+> **HOOK (die-hard):** *Everybody remembers that night. Far fewer remember where they stood.*
 > *Years later, somebody brings it up, the way people do: 26 August 1999, “Hapoel Tel Aviv 2-1 Yerevan”.*
 > **Ofir:** Where were you that night?
 
@@ -4694,6 +5175,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### The build-up · the derby · age 22 · night
 
+> **HOOK (countdown):** *Days to go: five. Four. Three. Nobody sleeps properly any more…*
 > *All week the street talks about one thing: the derby against Maccabi Tel Aviv.*
 > **Ofir:** The crew meets at six. Flags, drums, the lot. You in?
 > *6 November 2000. The kind of night people talk about for years.*
@@ -4726,6 +5208,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### The morning after · the derby · age 22 · morning
 
+> **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
 > *The morning after. The back page is pegged up on the kiosk: “Maccabi Tel Aviv 0-1 Hapoel Tel Aviv”.*
 > **Rafi:** Milan Osterc! Did you see Milan Osterc? I’ll be saying that name till I die.
 
@@ -4744,6 +5227,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### Where were you that night? · age 32 · memory
 
+> **HOOK (die-hard):** *Years later the score is easy. The question is where you were.*
 > *Years later, somebody brings it up, the way people do: 6 November 2000, “Maccabi Tel Aviv 0-1 Hapoel Tel Aviv”.*
 > **Ofir:** Where were you that night?
 
@@ -4768,6 +5252,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### The build-up · a European night · age 23 · night
 
+> **HOOK (countdown):** *The street has been counting all week. Three. Two…*
 > *All week the street talks about one thing: a European night against Lokomotiv Moscow.*
 > **Ofir:** The crew meets at six. Flags, drums, the lot. You in?
 > *4 December 2001. The kind of night people talk about for years.*
@@ -4800,6 +5285,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### The morning after · a European night · age 23 · morning
 
+> **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
 > *The morning after. The back page is pegged up on the kiosk: “Lokomotiv Moscow 0-1 Hapoel Tel Aviv”.*
 > **Rafi:** Milan Osterc! Did you see Milan Osterc? I’ll be saying that name till I die.
 
@@ -4818,6 +5304,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### Where were you that night? · age 33 · memory
 
+> **HOOK (die-hard):** *Years later the score is easy. The question is where you were.*
 > *Years later, somebody brings it up, the way people do: 4 December 2001, “Lokomotiv Moscow 0-1 Hapoel Tel Aviv”.*
 > **Ofir:** Where were you that night?
 
@@ -4842,6 +5329,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### The build-up · a European night · age 24 · night
 
+> **HOOK (countdown):** *Seven days to go. Six. Five. Four. Three…*
 > *All week the street talks about one thing: a European night against Karnten.*
 > **Ofir:** The crew meets at six. Flags, drums, the lot. You in?
 > *19 September 2002. The kind of night people talk about for years.*
@@ -4874,6 +5362,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### The morning after · a European night · age 24 · morning
 
+> **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
 > *The morning after. The back page is pegged up on the kiosk: “Karnten 0-4 Hapoel Tel Aviv”.*
 > **Rafi:** Gábor Halmai, Welton, Shimon Gershon and Kfir Udi! I’ll be saying those names till I die.
 
@@ -4892,6 +5381,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### Where were you that night? · age 34 · memory
 
+> **HOOK (die-hard):** *Years later the score is easy. The question is where you were.*
 > *Years later, somebody brings it up, the way people do: 19 September 2002, “Karnten 0-4 Hapoel Tel Aviv”.*
 > **Ofir:** Where were you that night?
 
@@ -4916,6 +5406,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### The build-up · a European night · age 25 · night
 
+> **HOOK (countdown):** *The street has been counting all week. Three. Two…*
 > *All week the street talks about one thing: a European night against Banants Yerevan.*
 > **Ofir:** The crew meets at six. Flags, drums, the lot. You in?
 > *28 August 2003. The kind of night people talk about for years.*
@@ -4948,6 +5439,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### The morning after · a European night · age 25 · morning
 
+> **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
 > *The morning after. The back page is pegged up on the kiosk: “Banants Yerevan 1-2 Hapoel Tel Aviv”.*
 > **Rafi:** Rubén Solchaga and Kfir Edri! I’ll be saying those names till I die.
 
@@ -4966,6 +5458,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### Where were you that night? · age 35 · memory
 
+> **HOOK (die-hard):** *Years later the score is easy. The question is where you were.*
 > *Years later, somebody brings it up, the way people do: 28 August 2003, “Banants Yerevan 1-2 Hapoel Tel Aviv”.*
 > **Ofir:** Where were you that night?
 
@@ -4990,6 +5483,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### The build-up · a night of goals · age 26 · night
 
+> **HOOK (countdown):** *Days to go: five. Four. Three. Nobody sleeps properly any more…*
 > *All week the street talks about one thing: a night of goals against Beitar Kiryat Gat.*
 > *Nobody to ring. It doesn’t matter. A night like this, you go anyway.*
 > *10 March 2004. The kind of night people talk about for years.*
@@ -5022,6 +5516,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### The morning after · a night of goals · age 26 · morning
 
+> **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
 > *The morning after. The back page is pegged up on the kiosk: “Beitar Kiryat Gat 0-5 Hapoel Tel Aviv”.*
 > **Rafi:** Ibezito Ogbonna, Kfir Edri and Avi Knafo! I’ll be saying those names till I die.
 
@@ -5040,6 +5535,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### Where were you that night? · age 36 · memory
 
+> **HOOK (die-hard):** *Years later the score is easy. The question is where you were.*
 > *Years later, somebody brings it up, the way people do: 10 March 2004, “Beitar Kiryat Gat 0-5 Hapoel Tel Aviv”.*
 > **Ofir:** Where were you that night?
 
@@ -5064,6 +5560,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### The build-up · the derby · age 27 · night
 
+> **HOOK (countdown):** *Seven days to go. Six. Five. Four. Three…*
 > *All week the street talks about one thing: the derby against Maccabi Tel Aviv.*
 > **Ofir:** The crew meets at six. Flags, drums, the lot. You in?
 > *11 December 2005. The kind of night people talk about for years.*
@@ -5096,6 +5593,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### The morning after · the derby · age 27 · morning
 
+> **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
 > *The morning after. The back page is pegged up on the kiosk: “Hapoel Tel Aviv 2-0 Maccabi Tel Aviv”.*
 > **Rafi:** Walid Badir and Ibezito Ogbonna! I’ll be saying those names till I die.
 
@@ -5114,6 +5612,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### Where were you that night? · age 37 · memory
 
+> **HOOK (die-hard):** *Years later the score is easy. The question is where you were.*
 > *Years later, somebody brings it up, the way people do: 11 December 2005, “Hapoel Tel Aviv 2-0 Maccabi Tel Aviv”.*
 > **Ofir:** Where were you that night?
 
@@ -5138,6 +5637,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### The build-up · a European night · age 28 · night
 
+> **HOOK (countdown):** *The street has been counting all week. Three. Two…*
 > *All week the street talks about one thing: a European night against Paris Saint-Germain.*
 > **Ofir:** The crew meets at six. Flags, drums, the lot. You in?
 > *23 November 2006. The kind of night people talk about for years.*
@@ -5170,6 +5670,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### The morning after · a European night · age 28 · morning
 
+> **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
 > *The morning after. The back page is pegged up on the kiosk: “Paris Saint-Germain 2-4 Hapoel Tel Aviv”.*
 > **Rafi:** Salim Toama, Walid Badir and Elyaniv Barda! I’ll be saying those names till I die.
 
@@ -5188,6 +5689,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### Where were you that night? · age 38 · memory
 
+> **HOOK (die-hard):** *Years later the score is easy. The question is where you were.*
 > *Years later, somebody brings it up, the way people do: 23 November 2006, “Paris Saint-Germain 2-4 Hapoel Tel Aviv”.*
 > **Ofir:** Where were you that night?
 
@@ -5212,6 +5714,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### The build-up · a European night · age 29 · night
 
+> **HOOK (countdown):** *The street has been counting all week. Three. Two…*
 > *All week the street talks about one thing: a European night against Getafe.*
 > **Ofir:** The crew meets at six. Flags, drums, the lot. You in?
 > *29 November 2007. The kind of night people talk about for years.*
@@ -5244,6 +5747,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### The morning after · a European night · age 29 · morning
 
+> **HOOK (paper):** *One night, a whole back page. Somewhere in it, a line that is yours.*
 > *The morning after. The back page is pegged up on the kiosk: “Getafe 1-2 Hapoel Tel Aviv”.*
 > **Rafi:** Walid Badir and Barukh Dego! I’ll be saying those names till I die.
 
@@ -5262,6 +5766,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### Where were you that night? · age 39 · memory
 
+> **HOOK (die-hard):** *Everybody remembers that night. Far fewer remember where they stood.*
 > *Years later, somebody brings it up, the way people do: 29 November 2007, “Getafe 1-2 Hapoel Tel Aviv”.*
 > **Ofir:** Where were you that night?
 
@@ -5286,6 +5791,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### The build-up · a European night · age 30 · night
 
+> **HOOK (countdown):** *Seven days to go. Six. Five. Four. Three…*
 > *All week the street talks about one thing: a European night against Vojvodina Novi Sad.*
 > **Ofir:** The crew meets at six. Flags, drums, the lot. You in?
 > *28 August 2008. The kind of night people talk about for years.*
@@ -5318,6 +5824,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### The morning after · a European night · age 30 · morning
 
+> **HOOK (paper):** *One night, a whole back page. Somewhere in it, a line that is yours.*
 > *The morning after. The back page is pegged up on the kiosk: “Hapoel Tel Aviv 3-0 Vojvodina Novi Sad”.*
 > **Rafi:** Samuel Yeboah, Gil Vermouth and Shay Abutbul! I’ll be saying those names till I die.
 
@@ -5336,6 +5843,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### Where were you that night? · age 40 · memory
 
+> **HOOK (die-hard):** *Everybody remembers that night. Far fewer remember where they stood.*
 > *Years later, somebody brings it up, the way people do: 28 August 2008, “Hapoel Tel Aviv 3-0 Vojvodina Novi Sad”.*
 > **Ofir:** Where were you that night?
 
@@ -5360,6 +5868,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### The build-up · a European night · age 31 · night
 
+> **HOOK (countdown):** *Days to go: five. Four. Three. Nobody sleeps properly any more…*
 > *All week the street talks about one thing: a European night against Hamburger SV.*
 > **Ofir:** The crew meets at six. Flags, drums, the lot. You in?
 > *17 December 2009. The kind of night people talk about for years.*
@@ -5392,6 +5901,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### The morning after · a European night · age 31 · morning
 
+> **HOOK (paper):** *One night, a whole back page. Somewhere in it, a line that is yours.*
 > *The morning after. The back page is pegged up on the kiosk: “Hapoel Tel Aviv 1-0 Hamburger SV”.*
 > **Rafi:** Samuel Yeboah! Did you see Samuel Yeboah? I’ll be saying that name till I die.
 
@@ -5410,6 +5920,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### Where were you that night? · age 41 · memory
 
+> **HOOK (die-hard):** *Everybody remembers that night. Far fewer remember where they stood.*
 > *Years later, somebody brings it up, the way people do: 17 December 2009, “Hapoel Tel Aviv 1-0 Hamburger SV”.*
 > **Ofir:** Where were you that night?
 
@@ -5434,6 +5945,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### The build-up · a European night · age 32 · night
 
+> **HOOK (countdown):** *The street has been counting all week. Three. Two…*
 > *All week the street talks about one thing: a European night against Benfica.*
 > **Ofir:** The crew meets at six. Flags, drums, the lot. You in?
 > *24 November 2010. The kind of night people talk about for years.*
@@ -5466,6 +5978,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### The morning after · a European night · age 32 · morning
 
+> **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
 > *The morning after. The back page is pegged up on the kiosk: “The Champions League win over Benfica”.*
 > **Rafi:** Eran Zahavi and Douglas da Silva! I’ll be saying those names till I die.
 
@@ -5484,6 +5997,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### Where were you that night? · age 42 · memory
 
+> **HOOK (die-hard):** *Years later the score is easy. The question is where you were.*
 > *Years later, somebody brings it up, the way people do: 24 November 2010, “The Champions League win over Benfica”.*
 > **Ofir:** Where were you that night?
 
@@ -5508,6 +6022,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### The build-up · a European night · age 33 · night
 
+> **HOOK (countdown):** *Seven days to go. Six. Five. Four. Three…*
 > *All week the street talks about one thing: a European night against Legia Warsaw.*
 > **Ofir:** The crew meets at six. Flags, drums, the lot. You in?
 > *15 December 2011. The kind of night people talk about for years.*
@@ -5540,6 +6055,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### The morning after · a European night · age 33 · morning
 
+> **HOOK (paper):** *One night, a whole back page. Somewhere in it, a line that is yours.*
 > *The morning after. The back page is pegged up on the kiosk: “Hapoel Tel Aviv 2-0 Legia Warsaw”.*
 > **Rafi:** Salim Toama and Avihai Yadin! I’ll be saying those names till I die.
 
@@ -5558,6 +6074,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### Where were you that night? · age 43 · memory
 
+> **HOOK (die-hard):** *Everybody remembers that night. Far fewer remember where they stood.*
 > *Years later, somebody brings it up, the way people do: 15 December 2011, “Hapoel Tel Aviv 2-0 Legia Warsaw”.*
 > **Ofir:** Where were you that night?
 
@@ -5582,6 +6099,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### The build-up · a European night · age 34 · night
 
+> **HOOK (countdown):** *Days to go: five. Four. Three. Nobody sleeps properly any more…*
 > *All week the street talks about one thing: a European night against Académica de Coimbra.*
 > **Ofir:** The crew meets at six. Flags, drums, the lot. You in?
 > *6 December 2012. The kind of night people talk about for years.*
@@ -5614,6 +6132,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### The morning after · a European night · age 34 · morning
 
+> **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
 > *The morning after. The back page is pegged up on the kiosk: “Hapoel Tel Aviv 2-0 Académica de Coimbra”.*
 > **Rafi:** Victor Merey and Hanan Maman! I’ll be saying those names till I die.
 
@@ -5632,6 +6151,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### Where were you that night? · age 44 · memory
 
+> **HOOK (die-hard):** *Years later the score is easy. The question is where you were.*
 > *Years later, somebody brings it up, the way people do: 6 December 2012, “Hapoel Tel Aviv 2-0 Académica de Coimbra”.*
 > **Ofir:** Where were you that night?
 
@@ -5656,6 +6176,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### The build-up · a European night · age 35 · night
 
+> **HOOK (countdown):** *Seven days to go. Six. Five. Four. Three…*
 > *All week the street talks about one thing: a European night against Beroe Stara Zagora.*
 > **Ofir:** The crew meets at six. Flags, drums, the lot. You in?
 > *18 July 2013. The kind of night people talk about for years.*
@@ -5688,6 +6209,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### The morning after · a European night · age 35 · morning
 
+> **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
 > *The morning after. The back page is pegged up on the kiosk: “Beroe Stara Zagora 1-4 Hapoel Tel Aviv”.*
 > **Rafi:** Omer Damari, Lucas Sasha and Itay Shechter! I’ll be saying those names till I die.
 
@@ -5706,6 +6228,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### Where were you that night? · age 45 · memory
 
+> **HOOK (die-hard):** *Years later the score is easy. The question is where you were.*
 > *Years later, somebody brings it up, the way people do: 18 July 2013, “Beroe Stara Zagora 1-4 Hapoel Tel Aviv”.*
 > **Ofir:** Where were you that night?
 
@@ -5730,6 +6253,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### The build-up · a European night · age 36 · night
 
+> **HOOK (countdown):** *Days to go: five. Four. Three. Nobody sleeps properly any more…*
 > *All week the street talks about one thing: a European night against Astana.*
 > *Nobody to ring. It doesn’t matter. A night like this, you go anyway.*
 > *24 July 2014. The kind of night people talk about for years.*
@@ -5762,6 +6286,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### The morning after · a European night · age 36 · morning
 
+> **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
 > *The morning after. The back page is pegged up on the kiosk: “Hapoel Tel Aviv 1-0 Astana”.*
 > **Rafi:** Lucas Sasha! Did you see Lucas Sasha? I’ll be saying that name till I die.
 
@@ -5780,6 +6305,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### Where were you that night? · age 46 · memory
 
+> **HOOK (die-hard):** *Years later the score is easy. The question is where you were.*
 > *Years later, somebody brings it up, the way people do: 24 July 2014, “Hapoel Tel Aviv 1-0 Astana”.*
 > **Ofir:** Where were you that night?
 
@@ -5804,6 +6330,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### The build-up · a night of goals · age 41 · night
 
+> **HOOK (countdown):** *Seven days to go. Six. Five. Four. Three…*
 > *All week the street talks about one thing: a night of goals against Maccabi Petah Tikva.*
 > *Nobody to ring. It doesn’t matter. A night like this, you go anyway.*
 > *3 March 2019. The kind of night people talk about for years.*
@@ -5836,6 +6363,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### The morning after · a night of goals · age 41 · morning
 
+> **HOOK (paper):** *One night, a whole back page. Somewhere in it, a line that is yours.*
 > *The morning after. The back page is pegged up on the kiosk: “Hapoel Tel Aviv 6-0 Maccabi Petah Tikva”.*
 > **Rafi:** Cláudemir Pereira, Roei Zikri, Ramzi Safuri, Caio Alves, Ahmed Abed and Shahar Hirsh! I’ll be saying those names till I die.
 
@@ -5854,6 +6382,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### Where were you that night? · age 51 · memory
 
+> **HOOK (die-hard):** *Everybody remembers that night. Far fewer remember where they stood.*
 > *Years later, somebody brings it up, the way people do: 3 March 2019, “Hapoel Tel Aviv 6-0 Maccabi Petah Tikva”.*
 > **Ofir:** Where were you that night?
 
@@ -5878,6 +6407,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### The build-up · the final · age 48 · night
 
+> **HOOK (countdown):** *Days to go: five. Four. Three. Nobody sleeps properly any more…*
 > *All week the street talks about one thing: the final against Maccabi Tel Aviv.*
 > *Nobody to ring. It doesn’t matter. A night like this, you go anyway.*
 > *29 October 2026. The kind of night people talk about for years.*
@@ -5910,6 +6440,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### The morning after · the final · age 48 · morning
 
+> **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
 > *The morning after. The back page is pegged up on the kiosk: “Maccabi Tel Aviv 2–3 Hapoel Tel Aviv”.*
 > **Rafi:** What a night. Nobody on this street slept.
 
@@ -5928,6 +6459,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 
 #### Where were you that night? · age 58 · memory
 
+> **HOOK (die-hard):** *Years later the score is easy. The question is where you were.*
 > *Years later, somebody brings it up, the way people do: 29 October 2026, “Maccabi Tel Aviv 2–3 Hapoel Tel Aviv”.*
 > **Ofir:** Where were you that night?
 

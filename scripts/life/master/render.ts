@@ -40,6 +40,7 @@ import {clockLabel, dayPart, missionStart} from '@/lib/life/hood/daylight'
 import {cityOf, groundAt, bearingKm, landmarkState} from '@/lib/life/hood/city'
 import {watchForNight, watchUrl, type WatchAnswer} from '@/lib/life/watch'
 import {addStoryWords} from '@/lib/life/hood/story/words'
+import {entryHook, exitHook} from '@/lib/life/hood/story/drama/hooks'
 import {dayOf, greatRowsOf, memoryDrama, morningDrama, nightDrama, type Built, type GreatWire} from '@/lib/life/hood/story/drama/great'
 import {direct, directionLines, quote, sceneClock, type SceneFacts, type SceneKind} from '@/lib/life/hood/story/direction'
 import {stageOf} from '@/lib/life/hood/story/director'
@@ -105,6 +106,7 @@ export function renderMaster(ctx: ClubCtx): {files: Record<string, string>; stat
   const missing = new Set<string>(), links = new Set<string>()
   const stats: MasterStats = {club, scenes: 0, missions: 0, dramas: 0, meetings: 0, checkIns: 0, worker: 0, lines: 0, choices: 0, nights: 0, nightsWithLink: 0, nightsWithMatch: 0, missing: [], links: []}
   /** the calendar year at an age, for the city's own air and skyline */
+  const hookTail = new Map<string, string>()
   const realYear = (age: number): number | null => (ctx.born === null ? null : ctx.born + age)
   /** the year printed: none after the release year (a life in the years ahead stays undated) */
   const yearAt = (age: number): number | null => { const y = realYear(age); return y !== null && y <= RELEASE_YEAR ? y : null }
@@ -450,7 +452,11 @@ export function renderMaster(ctx: ClubCtx): {files: Record<string, string>; stat
       changes: [...new Set(d.choices.map(x => w(x.noteKey ?? `${choiceKey(d.id, x.id)}.note`, age)).filter(Boolean))], night: d.night && ctx.nights[d.night] ? {result: ctx.nights[d.night]!.match?.result ?? null} : null,
       next: [...new Set(d.choices.flatMap(x => [x.act ? `the mini-game ${q(actInfo(x.act, age).title)}` : null, x.bridge ? filmLine(x.bridge, age) : null]).filter(Boolean))].join(' or ') || null, club, year})
     out.push('', '**Direction**', '', ...directionLines(dir), '', '**The scene, word for word**', '')
+    { const h = d.id.startsWith('wk-') ? null : entryHook(d, {callback: CHECK_INS.some(c => c.after === d.id)}), x = exitHook(d, DRAMAS)
+      if (h) out.push(`> **HOOK (${h.kind}):** *${h.text.includes('{name}') ? h.text.replace('{name}', speaker(d.who, age) || 'they') : h.text}*`, '')
+      if (x) hookTail.set(d.id, x.text) }
     d.lines.forEach((l, i) => out.push(lineOut(l, l.key ?? lineKey(d.id, i), age)))
+    if (hookTail.has(d.id)) out.push('', `**Cliffhanger after it:** ${hookTail.get(d.id)}`)
     out.push('', `**What he can do (${plural(d.choices.length, 'choice')}; walking away is always open and loses nothing)**`)
     for (const ch of d.choices) {
       stats.choices++
@@ -645,6 +651,7 @@ export function renderMaster(ctx: ClubCtx): {files: Record<string, string>; stat
     addStoryWords(b.storyWords)
     const d = b.drama, wd = (k: string) => b.words[k] ?? ''
     gn.push('', `#### ${wd(`dr.${d.id}.title`)} · age ${age} · ${b.kind}`, '')
+    { const h = entryHook(d); if (h) gn.push(`> **HOOK (${h.kind}):** *${h.text}*`) }
     d.lines.forEach((l, i) => { stats.lines++; const sp = speaker(l.who, age); gn.push(sp ? `> **${sp}:** ${wd(`dr.${d.id}.l${i}`)}` : `> *${wd(`dr.${d.id}.l${i}`)}*`) })
     for (const c of d.choices) {
       stats.choices++; const k = `dr.${d.id}.c.${c.id}`

@@ -1,5 +1,351 @@
 # LIFE — THE MASTER SCRIPT · FC St. Pauli · part 2
 
+#### The waiter · `gig-sweep-allenby-a3-hall` · age 6–7 (1984)
+
+*At The hall · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The hall at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:sweep-allenby`
+  > *You've done that today already. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a3-hall`
+  > *Someone's already doing it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *A broom behind the door, and everything the city's dropped here since yesterday.*
+  - **Job: “Sweep up before they get here?” — up to 1 coin · about 40 min** `do`
+  - **Not now.** `later`
+
+#### The doorman · `gig-sweep-hall-a3-hall` · age 6–7 (1984)
+
+*At The pitch · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The pitch at 15:40 (afternoon), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:sweep-hall`
+  > *You've done that today already. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a3-hall`
+  > *Someone's already doing it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *He gives you a broom taller than you and says: “Top row down. Not the other way.”*
+  - **Job: “Can I clean? After the game.” — up to 1 coin · about 70 min** `do` → The usher: trust +1 · mini-game “The counter”
+  - **Not now.** `later`
+
+#### The Car Park Under the Building · `gig-wash-cars-a3-hall` · age 6–7 (1984)
+
+*At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:wash-cars`
+  > *You've done this one today. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a3-hall`
+  > *Someone's already on it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *A bucket from the balcony, an old sponge, and water that runs out halfway through the second one.*
+  - **Job: wash two cars. Bucket, sponge, cash. — up to 1 coin · about 60 min** `do` · mini-game “The old shirt”
+  - **Not now.** `later`
+
+#### `gutter-coin` · age 6–9 (1984)
+
+*At Home · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *Something shiny between the paving stone and the root of the ficus.*
+  > *A coins. Yours now.*
+  > *You got 1 coin*
+  - On opening: +1 coins · the life remembers `wk:found:coin`
+
+#### Hinnerk from the kiosk · `kiosk-bottles` · age 6–9 (1984)
+
+*With Hinnerk · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Kiosk corner at 10:20 (morning), medium on Hinnerk for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *He counts them with a finger, one-two-three, and takes coins out of a tin box.*
+  > **Hinnerk:** “Tell your mum she's always right.”
+  > *You got 1 coin*
+  - On opening: +1 coins · the life remembers `wk:chore:done`
+
+#### Hinnerk from the kiosk · `kiosk-card` · age 6–9 (1984)
+
+*With Hinnerk · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Kiosk corner at 10:20 (morning), medium on Hinnerk for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *A small paper packet, red, with a ball printed on it. You tear the corner with your teeth.*
+  > **Hinnerk:** “Don't open it on my counter. And bring me your doubles, I'm collecting for my grandson.”
+
+#### `kiosk-counter` · age 6–9 (1984)
+
+*At Home · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *A sticky counter, a tin box of coins, and a fan that doesn't work.*
+
+#### `kiosk-look` · age 6–9 (1984)
+
+*At Home · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *Papers, gum, fizzy drinks. The red sign's faded by the sun.*
+
+#### Hinnerk from the kiosk · `kiosk-man` · age 6–9 (1984)
+
+*With Hinnerk · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Kiosk corner at 10:20 (morning), medium on Hinnerk for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > **Hinnerk:** “Go on, what d'you want. At half three I'm locking up — it's on the telly today, live.”
+  - **I brought bottles.** `bottles` (only when has `bottle`) · then `kiosk-bottles`
+  - **A paper. 1 coin.** `paper` (only when holds at least 1 coins) · then `kiosk-paper`
+  - **A Supergoal packet. 1 coin.** `card` (only when holds at least 1 coins) · then `kiosk-card`
+  - **Just looking.** `nothing`
+
+#### Hinnerk from the kiosk · `kiosk-paper` · age 6–9 (1984)
+
+*With Hinnerk · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Kiosk corner at 10:20 (morning), medium on Hinnerk for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *Friday's paper, folded, sports page facing out.*
+  > *A photo of a player mid-leap, and under it small lines you read too slowly.*
+  > *Paper*
+  - On opening: -1 coins
+
+#### Dad · `kobi-found` · age 6–9 (1984)
+
+*With Dad · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on Dad for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `rachel:knows`
+  > *He finds you before you find him. He's been looking.*
+  > **Dad:** “Mum told me.”
+  > *He doesn't raise his voice. He lowers it, and that's much worse.*
+  > **Dad:** “Look at me. Let me see you're in one piece.”
+  > *Then he hugs you too hard, and doesn't say anything for a long time.*
+  - On opening: the life remembers `wk:found:kobi` · Dad: trust +1 · Dad: fondness +1 · Dad: fondness +1 · Dad remembers: came anyway · keeps “Something he gave you to keep” in the Box
+  - Then: `kobi-shoulders-1986`
+
+- **Branch 2** — when: Dad remembers promised to wait
+  > *He turns round with everyone else and then stops, because something on the step below is out of place.*
+  > **Dad:** “You promised me.”
+  > *You don't answer. There's nothing to answer.*
+  > *He takes you in both hands, lifts you up to his height, and is in no hurry to put you down.*
+  > **Dad:** “I was wrong. Not you.”
+  - On opening: the life remembers `wk:found:kobi` · Dad: fondness +1 · Dad: fondness +1 · Dad: fondness +1 · Dad remembers: broke the promise · keeps “Something he gave you to keep” in the Box
+  - Then: `kobi-shoulders-1986`
+
+- **Branch 3** — when: has `entry:name`
+  > *He already knows. Someone told him ten minutes ago that a kid was asking for him at the gate.*
+  > **Dad:** “They told me there's a kid here asking for me by name.”
+  > *He tries to look angry. He can't, because everyone round him is watching you two.*
+  > **Dad:** “Mum's going to kill us both.”
+  - On opening: the life remembers `wk:found:kobi` · Dad: fondness +1 · Dad: fondness +1 · reputation +1 · keeps “Something he gave you to keep” in the Box
+  - Then: `kobi-shoulders-1986`
+
+- **Branch 4** — when: has `lied:rachel`
+  > *He turns, and for a moment his face doesn't understand what it's seeing.*
+  > **Dad:** “How…”
+  > *Then he remembers to ask the second question, and that's the hard one.*
+  > **Dad:** “What did you tell Mum?”
+  > *You look at your shoes. He doesn't ask again.*
+  - On opening: the life remembers `wk:found:kobi` · Dad: fondness +1 · Dad: trust -1 · Dad: fondness +1 · Dad remembers: came anyway · keeps “Something he gave you to keep” in the Box
+  - Then: `kobi-shoulders-1986`
+
+- **Branch 5** — when: always
+  > *He's standing with his back to you, hands on his head, shouting something at the air.*
+  > *Then he turns round.*
+  > *He doesn't shout at you. He doesn't ask how you got here.*
+  > *He lifts you into the air, and it takes him a second too long to put you back down.*
+  > **Dad:** “I told you another year or two.”
+  > **Dad:** “I was wrong.”
+  - On opening: the life remembers `wk:found:kobi` · Dad: fondness +1 · keeps “Something he gave you to keep” in the Box
+  - Then: `kobi-shoulders-1986`
+
+#### Dad · `kobi-morning` · age 6–9 (1984)
+
+*With Dad · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on Dad for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `asked:ticket` and close to Dad
+  > **Dad:** “You again.”
+  > *He folds the paper in half and turns the radio down, and it takes him too long.*
+  > **Dad:** “Not today. Here, get yourself a fizzy drink at Hinnerk's. And stay home.”
+  > *Dad gave you 1 coin*
+  - On opening: +1 coins · the life remembers `wk:kobi:softened` · Dad: fondness +1
+
+- **Branch 2** — when: has `life:a7:lied` and none of (has `kobi:lie-met`)
+  > **Dad:** “I spoke to Torben's dad.”
+  > *He adds nothing. He turns a page of the paper, and the page is loud.*
+  > **Dad:** “He's working today. But you knew that.”
+  - On opening: the life remembers `wk:kobi:lie-met` · Dad: trust -1 · Dad: fondness +1 · Dad remembers: caught the lie
+
+- **Branch 3** — when: has `life:a7:bargained` and none of (has `kobi:car-met`)
+  > **Dad:** “The car's still dirty, by the way.”
+  > *He says it to the paper. It's almost a smile, and it isn't yet.*
+  > **Dad:** “Not today, Finn. Wash it next week.”
+  - On opening: the life remembers `wk:kobi:car-met` · Dad: fondness +1
+
+- **Branch 4** — when: has `life:a7:promised`
+  > **Dad:** “I said “we'll see”.”
+  > *He doesn't look at you. Last week's “we'll see” ran out this morning, without anyone saying it out loud.*
+  > **Dad:** “Not today, Finn.”
+  - On opening: Dad remembers: maybe ran out
+
+- **Branch 5** — when: has `asked:ticket`
+  > **Dad:** “Last week I said no. Don't start again.”
+  > *He's not angry. He just doesn't budge.*
+
+- **Branch 6** — when: has `life:a7:silent` and none of (has `asked:ticket`; has `kobi:quiet-again`)
+  > **Dad:** “You didn't ask all week.”
+  > *He says it like that surprises him more than any question. The paper stays open on the same page.*
+  - **Ask now: “Take me with you.”** `ask` · then `kobi-refuse`
+  - **Don't ask today either.** `leave` → the life remembers `wk:kobi:quiet-again` · Dad remembers: still did not ask
+
+- **Branch 7** — when: has `knows:match`
+  > **Dad:** “Give me five minutes' peace to read, go on.”
+  - **Take me with you.** `ask` · then `kobi-refuse`
+  - **Let him read** `leave`
+
+- **Branch 8** — when: always
+  > *Dad in the armchair, the paper on his knees, the radio talking quietly behind his head.*
+  > **Dad:** “Dressed? Good. Don't go wandering round here barefoot.”
+  - **You're still not taking me?** `match` · then `kobi-refuse`
+  - **Nothing.** `nothing` → Dad: fondness +1
+
+#### Dad · `kobi-out-late` · age 6–9 (1984)
+
+*With Dad · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on Dad for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always · he lives it: late
+  > *The gate opens and they all come out together, hoarse, talking too loud. You stand to one side and let them pass.*
+  > *He sees you before you see him.*
+  > **Dad:** “What are you doing here.”
+  > *It isn't a question. He doesn't wait for an answer — he takes his hands off his head and leaves them in the air a moment, then takes hold of you.*
+  > **Dad:** “We were champions and you were outside.”
+  > *He says it into your neck, not to you.*
+  - On opening: the life remembers `wk:found:kobi` · Dad: fondness +1 · Dad: fondness +1 · Dad: fondness +1 · Dad remembers: came anyway · keeps “Something he gave you to keep” in the Box · the life remembers `wk:ending:kobi-out-late` = late
+
+#### Dad · `kobi-refuse` · age 6–9 (1984)
+
+*With Dad · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on Dad for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > **Dad:** “You're eight.”
+  > *He stubs the cigarette out in the ashtray and rests the paper on his knee. This is usually where he softens.*
+  > **Dad:** “They push in there. You'd vanish between people's legs in two seconds.”
+  > **Dad:** “Another year or two. Promise me you'll wait.”
+  - **I promise.** `promise` → the life remembers `wk:asked:ticket` · Dad: trust +1 · Dad remembers: promised to wait
+  - **Don't answer.** `silence` → the life remembers `wk:asked:ticket` · Dad: fondness +1 · Dad remembers: would not promise
+
+#### Dad · `kobi-shirt-gift-a4` · age 6–8 (1984)
+
+*With Dad · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on Dad for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `a4:kobi-gifted-shirt`
+  > **Dad:** “Home. It won't crease in the bag, but still.”
+
+- **Branch 2** — when: always
+  > **Hinnerk:** “Thirty. He's got it.”
+  > **Dad:** “I know.”
+  > **Finn:** “What are you doing here?”
+  > **Dad:** “What, I'm not allowed down the street?”
+  > **Dad:** “Give it him.”
+  > **Finn:** “I've got money.”
+  > **Dad:** “I saw.”
+  > **Dad:** “That's yours. I'm buying.”
+  > *Dad pushed the coins back to you. “That's yours.”*
+  - On opening: the life remembers `wk:a4:kobi-gifted-shirt` · the life remembers `wk:life:first-shirt:gift` · the life remembers `proof:gift_received` · Dad remembers: first shirt gift · Dad remembers: npc · Dad: fondness +1 · reputation +1 · reputation +1 · Hinnerk remembers: bought shirt · the life remembers `wk:a4:done`
+  - Then: `a4-promise-home`
+
+#### Dad · `kobi-shoulders-1986` · age 6–9 (1984)
+
+*With Dad · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on Dad for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: `life:a1:scarf` is `held`
+  > *He bends down, and in one move you're up, on his shoulders. His scarf under your hands — the same wool.*
+  > *You hold one end, like back then. He feels it, says nothing, and just tightens his hand on your ankle.*
+  - On opening: Dad: fondness +1 · the life remembers `wk:life:a8:shoulders` = scarf · the life remembers `wk:ending:kobi-shoulders-1986` = home
+
+- **Branch 2** — when: `life:a1:instinct` is `terrace`
+  > *He bends down, and in one move you're up, on his shoulders, above all the heads.*
+  > *You point at the pitch, at the grass already full of people. “Again,” you say.*
+  > **Dad:** “You said that when you were five, too.”
+  - On opening: Dad: fondness +1 · the life remembers `wk:life:a8:shoulders` = again · the life remembers `wk:ending:kobi-shoulders-1986` = home
+
+- **Branch 3** — when: `life:a1:instinct` is `question`
+  > *He bends down, and in one move you're up, on his shoulders.*
+  > *“What happened?” you ask, like back then, when you didn't understand a thing.*
+  > **Dad:** “This time I'll explain it to you. All of it. On the way home.”
+  - On opening: Dad: fondness +1 · the life remembers `wk:life:a8:shoulders` = answered · the life remembers `wk:ending:kobi-shoulders-1986` = home
+
+- **Branch 4** — when: `life:a1:grip` is `caught`
+  > *He bends down, and in one move you're up, on his shoulders. His hand closes on your ankle — in exactly the same place.*
+  > **Dad:** “Hold on tight, Finn.”
+  - On opening: Dad: fondness +1 · the life remembers `wk:life:a8:shoulders` = caught · the life remembers `wk:ending:kobi-shoulders-1986` = home
+
+- **Branch 5** — when: always
+  > *He bends down, and in one move you're up, on his shoulders, like when you were little.*
+  > **Dad:** “Hold on tight, Finn.”
+  - On opening: the life remembers `wk:life:a8:shoulders` = held · the life remembers `wk:ending:kobi-shoulders-1986` = home
+
+#### Lars next door · `neighbour` · age 6–9 (1984)
+
+*With Lars · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on Lars for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: THE WORKER’s own `afterMinute` (its clock or engine: never true in the hood)
+  > **Lars:** “Your dad went down ten minutes ago, shirt hanging out. Running like a kid.”
+  > **Lars:** “There's a match today, and nobody's staying in. See for yourself.”
+  - On opening: the life remembers `wk:knows:match` · reputation +1
+
+- **Branch 2** — when: always
+  > **Lars:** “Tell your mum the water's back.”
+  > **Lars:** “And don't cross the main road on your own. Hear me?”
+
+#### Torben · `ofir-ground` · age 6–9 (1984)
+
+*With Torben · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on Torben for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `entry:granted`
+  > **Torben:** “Get in already, I'm saving you a spot.”
+
+- **Branch 2** — when: always
+  > *Torben's sitting on a railing opposite the entrance like he lives here.*
+  > **Torben:** “My cousin works here. I told him I'm coming with one more.”
+  > **Torben:** “Stay next to me and don't talk.”
+  > *You're in*
+  - On opening: the life remembers `wk:entry:granted` · the life remembers `wk:entry:ofir` · Torben: fondness +1
+
 #### Torben · `ofir-knows` · age 6–9 (1984)
 
 *With Torben · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*

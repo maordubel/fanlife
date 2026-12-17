@@ -1,5 +1,242 @@
 # LIFE — THE MASTER SCRIPT · Fenerbahçe · part 2
 
+## Love, money and the life he holds (index)
+
+These come before any other talk of the person (`LIFE_DECISIONS`); each is written in full in its age above.
+
+- Age 19–24: **Saturdays** `love-first` — Swap the tickets for the evening show. Both, then / Bring them to the match instead / “Saturdays are the match.”
+- Age 26–34: **The question** `love-ask` — Ask them to marry you, there, at the kitchen table / Move in together. No wedding, no fuss / Say the truth: it isn’t this
+- Age 27–45: **A table for one** `love-single` — Go on your own, and dance with his mum / Ask the one from the supporters’ bus
+- Age 28–38: **A small shirt in a shop window** `love-child` — “Yes.” And buy the shirt / “Not ours. But your sister’s little one needs a godparent who knows the songs” / “No. Us is enough.”
+- Age 29–42: **The offer** `money-offer` — Take it. Money first, the club by radio / Borrow, and open something of your own here / Stay. The job you have, the Saturdays you have
+- Age 22–30: **Rent day** `money-broke` — Borrow from your mate, and write it down / Sell the old album / Pay the rent. Miss the trip
+
+## Careers, identities and routes
+
+A path is a side road, never the spine: what opens it is what he chose earlier (`bio:opens:<code>` or `path:open:<code>`); its stages are scenes written in full in their ages above.
+
+- **Lower-league footballer** `JOB01` (career): age 10 “The third run” `train-third-run` → age 11 “Two names” `train-two-names` → age 19 “The last substitution” `train-last-sub`
+- **Academy coach** `JOB02` (career): age 31 “Cones at eye level” `coach-cones` → age 32 “The shy one and the fast one” `coach-rotate` → age 33 “Let them play it” `coach-step-back`
+- **Local scout** `JOB26` (career): age 10 “The third run” `train-third-run` → age 25 “The second look” `scout-bad-day` → age 26 “The honest report” `scout-report`
+- **Touchline reporter** `JOB03` (career): age 24 “No place on the bench” `player-no-bench` → age 24 “Live in three” `player-live` → age 28 “Seven seconds shorter” `press-shorter`
+- **Radio commentator** `JOB04` (career): age 24 “Live in three” `player-live` → age 26 “A clean channel” `radio-clean-channel` → age 27 “The late substitution” `radio-late-sub`
+- **Photographer** `JOB08` (career): age 29 “Who was cropped out?” `press-cropped` → age 30 “The camera lowered” `photo-refusal` → age 31 “The whole family” `photo-reunion`
+- **Club archivist** `JOB09` (career): age 29 “Who was cropped out?” `press-cropped` → age 35 “Who did the work?” `crowd-the-work` → age 45 “The argument on a ticket” `crowd-the-ticket`
+- **Fanzine editor** `JOB17` (career): age 28 “Seven seconds shorter” `press-shorter` → age 29 “The letter that disagrees” `fanzine-letter` → age 30 “The final proof” `fanzine-proof`
+- **Documentary maker** `JOB27` (career): age 29 “Who was cropped out?” `press-cropped` → age 31 “Rebuild the cut” `doc-rebuild` → age 32 “The screening” `doc-screening`
+- **Live sound engineer** `JOB11` (career): age 18 “Two minutes to the encore” `home-encore` → age 19 “Two bars without a drum” `home-two-bars` → age 25 “The back row sings late” `crowd-sings-late`
+- **Working musician** `JOB24` (career): age 18 “Two minutes to the encore” `home-encore` → age 19 “Two bars without a drum” `home-two-bars` → age 21 “The paid set” `musician-paid-set`
+- **Kit attendant** `JOB05` (career): age 10 “The practice shirt” `kit-practice-shirt` → age 20 “The dry top” `kit-dry-top` → age 21 “Close the bag” `kit-close-the-bag`
+- **Stadium steward** `JOB06` (career): age 16 “The seat that moved” `home-the-seat` → age 23 “A place to stand” `steward-spots` → age 24 “The meeting point” `steward-escort`
+- **Police officer** `JOB07` (career): age 26 “Duty or derby?” `badge-duty` → age 26 “The yellow lid” `badge-yellow-lid` → age 26 “After the shift” `badge-after-shift`
+- **Matchday travel coordinator** `JOB12` (career): age 19 “Four people and one taxi” `loyal-taxi` → age 19 “The passenger who counted everyone” `away-the-list` → age 28 “The last rider home” `travel-last-rider`
+- **Supporter liaison** `JOB15` (career): age 27 “The other end of the table” `away-other-table` → age 30 “Explain the change” `liaison-explain` → age 31 “See it yourself” `liaison-verify`
+- **Event operations** `JOB22` (career): age 27 “Names before badges” `intl-names` → age 28 “The familiar scarf” `intl-scarf` → age 29 “The line in two languages” `intl-two-languages`
+- **Printmaker and shirt designer** `JOB10` (career): age 12 “One red wall” `home-red-wall` → age 24 “Bold or fine” `print-line` → age 25 “Before the cutoff” `print-cutoff`
+- **Kiosk keeper** `JOB13` (career): age 9 “The bag with a name” `kit-bag` → age 26 “Two reservations” `kiosk-reserved` → age 27 “Lock up” `kiosk-till`
+- **Community organiser** `JOB14` (career): age 16 “Last pair of hands” `hall-last-hands` → age 27 “The last line of the leaflet” `civic-leaflet` → age 29 “A promise with hands” `organiser-shift`
+- **Exhibition curator** `JOB16` (career): age 22 “Would you put it in the window?” `draw-the-window` → age 33 “The empty hanger” `curator-hanger` → age 34 “Opening night” `curator-opening`
+- **Club board director** `JOB19` (career): age 27 “The last line of the leaflet” `civic-leaflet` → age 42 “Someone else’s money” `civic-their-money` → age 33 “One vote you cannot cast” `bus-one-vote`
+- **Business owner** `JOB18` (career): age 22 “The minimum order” `bus-minimum-order` → age 23 “The Saturday contract” `bus-saturday` → age 25 “The separate envelope” `bus-envelope` → age 27 “The offer with a hole in it” `bus-the-offer`
+- **Player agent** `JOB23` (career): age 30 “Rank the offers” `agent-rank` → age 31 “What the big number covers” `agent-big-number` → age 32 “The last chair in the room” `agent-last-chair`
+- **Club sponsor** `JOB25` (career): age 27 “The offer with a hole in it” `bus-the-offer` → age 36 “The patch” `sponsor-patch` → age 37 “Second instalment” `sponsor-second`
+- **Club owner, in pencil** `JOB20` (career): age 27 “The offer with a hole in it” `bus-the-offer` → age 33 “One vote you cannot cast” `bus-one-vote` → age 35 “The name below the line” `bus-below-the-line`
+- **Founding chair** `JOB21` (career): age 36 “Guarantor” `hall-guarantor` → age 36 “You’re on air” `hall-on-air` → age 37 “Small enough to sew” `hall-small-to-sew` → age 38 “Sixteen” `hall-sixteen`
+- **Regular supporter** `T01` (identity): age 22 “The usual spot” `r-reg-s1` → age 23 “The game nobody remembers” `r-reg-s2` → age 25 “Somebody who knows you” `r-reg-s4`
+- **Family-stand regular** `T02` (identity): age 16 “The seat that moved” `home-the-seat` → age 38 “The quiet supporter” `return-quiet` → age 25 “Somebody who knows you” `r-reg-s4`
+- **Taking a step back** `T03` (identity): age 24 “An entire sentence” `home-a-sentence` → age 41 “Not this Saturday” `r-dist-s1` → age 43 “He invited you to eat” `r-dist-s3`
+- **Returned supporter** `T04` (identity): age 37 “The empty corner” `return-empty-corner` → age 38 “The quiet supporter” `return-quiet` → age 44 “The place didn’t wait. The people maybe did.” `r-dist-s4`
+- **Mentor** `T18` (identity): age 30 “One pair of small boots” `home-small-boots` → age 33 “Two homes, one date” `street-two-homes` → age 33 “Let them play it” `coach-step-back`
+- **A shared home** `T20` (identity): age 24 “An entire sentence” `home-a-sentence` → age 27 “Two keys” `home-two-keys` → age 29 “Before dinner, two witnesses” `street-two-witnesses`
+- **Family first** `T23` (identity): age 30 “One pair of small boots” `home-small-boots` → age 33 “Two homes, one date” `street-two-homes` → age 34 “The second lid” `home-second-lid`
+- **Matchday diarist** `T05` (identity): age 11 “The name on the back” `street-the-name` → age 12 “Where were you?” `night-four-ways` → age 29 “Who was cropped out?” `press-cropped`
+- **Sticker trader** `T06` (identity): age 9 “The bag with a name” `kit-bag` → age 9 “Two albums” `kit-albums` → age 14 “Jackets cup” `draw-jackets-cup`
+- **Shirt collector** `T07` (identity): age 10 “The practice shirt” `kit-practice-shirt` → age 10 “Wear it out?” `kit-wear-it` → age 22 “Would you put it in the window?” `draw-the-window`
+- **Keeper of the collection** `T08` (identity): age 14 “Jackets cup” `draw-jackets-cup` → age 22 “Would you put it in the window?” `draw-the-window` → age 34 “Opening night” `curator-opening`
+- **Historian of the songs** `T17` (identity): age 19 “Two bars without a drum” `home-two-bars` → age 25 “The back row sings late” `crowd-sings-late` → age 29 “Somebody else is singing” `r-create-s4`
+- **Away-day regular** `T09` (identity): age 19 “Four people and one taxi” `loyal-taxi` → age 19 “The passenger who counted everyone” `away-the-list` → age 44 “Different exits” `away-exits`
+- **Away host** `T10` (identity): age 27 “The other end of the table” `away-other-table` → age 29 “Somewhere to sleep” `away-somewhere` → age 32 “This time they wait at yours” `r-abroad-s4`
+- **Terrace artist** `T11` (identity): age 12 “One red wall” `home-red-wall` → age 14 “One letter out” `display-one-letter` → age 27 “The mistake that stayed” `r-ter-s2`
+- **Drum and chant caller** `T12` (identity): age 19 “Two bars without a drum” `home-two-bars` → age 25 “The back row sings late” `crowd-sings-late` → age 29 “Everyone is looking” `r-ter-s3`
+- **With the crew** `T13` (identity): age 16 “The wrong end of town” `display-wrong-end` → age 17 “Whose idea?” `display-whose-idea` → age 17 “The lift home” `display-lift-home`
+- **Section deputy** `T14` (identity): age 14 “One letter out” `display-one-letter` → age 15 “The second half” `display-second-half` → age 25 “The back row sings late” `crowd-sings-late`
+- **Stand leader** `T15` (identity): age 15 “The second half” `display-second-half` → age 25 “The back row sings late” `crowd-sings-late` → age 30 “He started without you” `r-ter-s4`
+- **Keeper of the keys** `T16` (identity): age 9 “After the wall, right” `hall-the-door` → age 16 “Last pair of hands” `hall-last-hands` → age 27 “The last line of the leaflet” `civic-leaflet`
+- **Trusted witness** `T19` (identity): age 29 “Who was cropped out?” `press-cropped` → age 27 “The last line of the leaflet” `civic-leaflet` → age 35 “Who did the work?” `crowd-the-work`
+- **Out of favour with a section** `T22` (identity): age 28 “Seven seconds shorter” `press-shorter` → age 42 “Someone else’s money” `civic-their-money` → age 32 “The song with your name in it” `life-the-song`
+- **The bridge between two stands** `T26` (identity): age 17 “The lift home” `display-lift-home` → age 27 “The other end of the table” `away-other-table` → age 32 “The song with your name in it” `life-the-song`
+- **Lives abroad** `T21` (identity): age 26 “One more socket adaptor” `life-adaptor` → age 29 “What goes in the case” `r-abroad-s1` → age 30 “A different hour” `r-abroad-s2`
+- **A narrowed life** `T24` (identity): age 28 “The return shift” `home-return-shift` → age 35 “Three empty chairs” `life-three-chairs` → age 36 “The ordinary Tuesday” `life-tuesday`
+- **Rebuilding** `T25` (identity): age 35 “Three empty chairs” `life-three-chairs` → age 36 “The ordinary Tuesday” `life-tuesday` → age 33 “Two homes, one date” `street-two-homes`
+- **A fan without a role** `R-REG` (route): age 22 “The usual spot” `r-reg-s1` → age 23 “The game nobody remembers” `r-reg-s2` → age 24 “Asked again” `r-reg-s3` → age 25 “Somebody who knows you” `r-reg-s4`
+- **The terrace** `R-TER` (route): age 26 “Who holds the edge” `r-ter-s1` → age 27 “The mistake that stayed” `r-ter-s2` → age 28 “Their storeroom” `r-ter-s5` → age 29 “Everyone is looking” `r-ter-s3` → age 30 “He started without you” `r-ter-s4`
+- **The road** `R-WAY` (route): age 26 “How many of you” `r-way-s1` → age 27 “The name not on the list” `r-way-s2` → age 28 “The stop you didn’t plan” `r-way-s3` → age 29 “This time you can sit” `r-way-s4`
+- **The maker** `R-CREATE` (route): age 26 “Only a sketch” `r-create-s1` → age 27 “It’s theirs now” `r-create-s2` → age 28 “Before it begins” `r-create-s3` → age 29 “Somebody else is singing” `r-create-s4`
+- **The storyteller** `R-STORY` (route): age 27 “Write it how it was” `r-story-s1` → age 28 “The detail he remembers” `r-story-s2` → age 29 “Outside the picture” `r-story-s3` → age 30 “He tells you” `r-story-s4`
+- **The community** `R-COMM` (route): age 26 “Somebody has to open” `r-comm-s1` → age 27 “Suddenly there’s no room” `r-comm-s2` → age 28 “What we collected for” `r-comm-s3` → age 29 “The door is already open” `r-comm-s4`
+- **Across the water** `R-ABROAD` (route): age 29 “What goes in the case” `r-abroad-s1` → age 30 “A different hour” `r-abroad-s2` → age 31 “Two days at home” `r-abroad-s3` → age 32 “This time they wait at yours” `r-abroad-s4`
+- **Distance and return** `R-DIST` (route): age 41 “Not this Saturday” `r-dist-s1` → age 42 “What you did in the meantime” `r-dist-s2` → age 43 “He invited you to eat” `r-dist-s3` → age 44 “The place didn’t wait. The people maybe did.” `r-dist-s4`
+- **Ownership, in pencil** `R-OWNER` (route): age 28 “The number not on a shirt” `r-owner-s1` → age 29 “Who works with you” `r-owner-s2` → age 30 “On Monday we open” `r-owner-s3` → age 31 “The collection isn’t the club” `r-owner-s4`
+- **A change of direction** `TURN` (route): age 22 “From crew to duty” `turn-to-duty` → age 34 “From crew to the boardroom” `turn-boardroom`
+- **Who comes home with you** `LIFE` (route): age 26 “One more socket adaptor” `life-adaptor` → age 32 “The song with your name in it” `life-the-song` → age 35 “Three empty chairs” `life-three-chairs` → age 36 “The ordinary Tuesday” `life-tuesday`
+
+## The endings matrix
+
+The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end cards (`lib/life/hood/story/ending.ts`: becameOf, companyOf). Always Dad abroad at the end.
+
+**Who he became**
+
+- `organiser` **The one with the list** — “Fourteen seats, the names, the way back. Nobody was left at a station on your watch.”
+- `keeper` **The one who wrote it down** — “What really happened is in a box because of you. Somebody will open it in fifty years.”
+- `ultra` **The voice of the end** — “The drum, the banner poles, the song on the bus. The terrace sounded like you.”
+- `traveller` **The away-day man** — “Every motorway services between here and anywhere knows your face.”
+- `member` **The one who voted** — “Meetings, ballots, the boring part. The club is still the fans’ because of evenings like yours.”
+- `exile` **The one who left** — “A radio in another country, at the wrong hour, every week. You never stopped listening.”
+- `returned` **The one who came home** — “You went far, and you came back to the same step. It had waited.”
+- `family` **The one who passed it on** — “A small shirt, a first match, a knot tied the old way. It goes on.”
+- `there` **The one who was there** — “No title, no list, no banner. Just there, week after week. That is most of it.”
+
+**Who came**
+
+- `dad` “You took your father abroad, the two of you, the way he once took you.”
+- `dad-child` “You took your father abroad, and your child walked between you.”
+  - with a godchild: “You took your father abroad, and your godchild walked between you.”
+- `dad-mate` “You took your father abroad, and your oldest mate came, like before.”
+- `all` “Your father, your child, your oldest mate. Three generations and a friend through one tunnel.”
+  - with a godchild: “Your father, your godchild, your oldest mate. Three generations and a friend through one tunnel.”
+
+**The door**
+
+- `tie` “You tied the knot for them, the way it was once tied for you.”
+- `hold` “You held one end while they learned the knot.”
+- `give` “You gave them the scarf, and walked in without it.”
+
+**Money, love, children on the card**
+
+- money `rich`: “Money was never the problem in the end. You paid for the trip, and Dad pretended not to see.”
+- money `comfortable`: “Enough. Enough for the trip, the tickets and a round for everyone after.”
+- money `getting-by`: “You saved for this trip for a year, coin by coin, like the bus fare once.”
+- money `broke`: “You had almost nothing, and spent it on this. Dad knew. He let you.”
+- love `married`: “At home somebody who married you, scarf and all, is waiting for the score.”
+- love `together`: “At home your other half is waiting for the score, two coats on one hook.”
+- love `single`: “Nobody waits at home but the radio. That was your choice, and it was a good life.”
+- children `own`: “Your own child will tell this trip to theirs.”
+- children `godchild`: “Your godchild has every song by heart, because of you.”
+- children `none`: “No child of your own. The club got all of it.”
+
+- The question: “Where were you?”
+
+| Became | Company | Door | Card |
+|---|---|---|---|
+| organiser | dad | tie | The one with the list · You took your father abroad, the two of you, the way he once took you. · You tied the knot for them, the way it was once tied for you. |
+| organiser | dad | hold | The one with the list · You took your father abroad, the two of you, the way he once took you. · You held one end while they learned the knot. |
+| organiser | dad | give | The one with the list · You took your father abroad, the two of you, the way he once took you. · You gave them the scarf, and walked in without it. |
+| organiser | dad-child | tie | The one with the list · You took your father abroad, and your child walked between you. · You tied the knot for them, the way it was once tied for you. |
+| organiser | dad-child | hold | The one with the list · You took your father abroad, and your child walked between you. · You held one end while they learned the knot. |
+| organiser | dad-child | give | The one with the list · You took your father abroad, and your child walked between you. · You gave them the scarf, and walked in without it. |
+| organiser | dad-mate | tie | The one with the list · You took your father abroad, and your oldest mate came, like before. · You tied the knot for them, the way it was once tied for you. |
+| organiser | dad-mate | hold | The one with the list · You took your father abroad, and your oldest mate came, like before. · You held one end while they learned the knot. |
+| organiser | dad-mate | give | The one with the list · You took your father abroad, and your oldest mate came, like before. · You gave them the scarf, and walked in without it. |
+| organiser | all | tie | The one with the list · Your father, your child, your oldest mate. Three generations and a friend through one tunnel. · You tied the knot for them, the way it was once tied for you. |
+| organiser | all | hold | The one with the list · Your father, your child, your oldest mate. Three generations and a friend through one tunnel. · You held one end while they learned the knot. |
+| organiser | all | give | The one with the list · Your father, your child, your oldest mate. Three generations and a friend through one tunnel. · You gave them the scarf, and walked in without it. |
+| keeper | dad | tie | The one who wrote it down · You took your father abroad, the two of you, the way he once took you. · You tied the knot for them, the way it was once tied for you. |
+| keeper | dad | hold | The one who wrote it down · You took your father abroad, the two of you, the way he once took you. · You held one end while they learned the knot. |
+| keeper | dad | give | The one who wrote it down · You took your father abroad, the two of you, the way he once took you. · You gave them the scarf, and walked in without it. |
+| keeper | dad-child | tie | The one who wrote it down · You took your father abroad, and your child walked between you. · You tied the knot for them, the way it was once tied for you. |
+| keeper | dad-child | hold | The one who wrote it down · You took your father abroad, and your child walked between you. · You held one end while they learned the knot. |
+| keeper | dad-child | give | The one who wrote it down · You took your father abroad, and your child walked between you. · You gave them the scarf, and walked in without it. |
+| keeper | dad-mate | tie | The one who wrote it down · You took your father abroad, and your oldest mate came, like before. · You tied the knot for them, the way it was once tied for you. |
+| keeper | dad-mate | hold | The one who wrote it down · You took your father abroad, and your oldest mate came, like before. · You held one end while they learned the knot. |
+| keeper | dad-mate | give | The one who wrote it down · You took your father abroad, and your oldest mate came, like before. · You gave them the scarf, and walked in without it. |
+| keeper | all | tie | The one who wrote it down · Your father, your child, your oldest mate. Three generations and a friend through one tunnel. · You tied the knot for them, the way it was once tied for you. |
+| keeper | all | hold | The one who wrote it down · Your father, your child, your oldest mate. Three generations and a friend through one tunnel. · You held one end while they learned the knot. |
+| keeper | all | give | The one who wrote it down · Your father, your child, your oldest mate. Three generations and a friend through one tunnel. · You gave them the scarf, and walked in without it. |
+| ultra | dad | tie | The voice of the end · You took your father abroad, the two of you, the way he once took you. · You tied the knot for them, the way it was once tied for you. |
+| ultra | dad | hold | The voice of the end · You took your father abroad, the two of you, the way he once took you. · You held one end while they learned the knot. |
+| ultra | dad | give | The voice of the end · You took your father abroad, the two of you, the way he once took you. · You gave them the scarf, and walked in without it. |
+| ultra | dad-child | tie | The voice of the end · You took your father abroad, and your child walked between you. · You tied the knot for them, the way it was once tied for you. |
+| ultra | dad-child | hold | The voice of the end · You took your father abroad, and your child walked between you. · You held one end while they learned the knot. |
+| ultra | dad-child | give | The voice of the end · You took your father abroad, and your child walked between you. · You gave them the scarf, and walked in without it. |
+| ultra | dad-mate | tie | The voice of the end · You took your father abroad, and your oldest mate came, like before. · You tied the knot for them, the way it was once tied for you. |
+| ultra | dad-mate | hold | The voice of the end · You took your father abroad, and your oldest mate came, like before. · You held one end while they learned the knot. |
+| ultra | dad-mate | give | The voice of the end · You took your father abroad, and your oldest mate came, like before. · You gave them the scarf, and walked in without it. |
+| ultra | all | tie | The voice of the end · Your father, your child, your oldest mate. Three generations and a friend through one tunnel. · You tied the knot for them, the way it was once tied for you. |
+| ultra | all | hold | The voice of the end · Your father, your child, your oldest mate. Three generations and a friend through one tunnel. · You held one end while they learned the knot. |
+| ultra | all | give | The voice of the end · Your father, your child, your oldest mate. Three generations and a friend through one tunnel. · You gave them the scarf, and walked in without it. |
+| traveller | dad | tie | The away-day man · You took your father abroad, the two of you, the way he once took you. · You tied the knot for them, the way it was once tied for you. |
+| traveller | dad | hold | The away-day man · You took your father abroad, the two of you, the way he once took you. · You held one end while they learned the knot. |
+| traveller | dad | give | The away-day man · You took your father abroad, the two of you, the way he once took you. · You gave them the scarf, and walked in without it. |
+| traveller | dad-child | tie | The away-day man · You took your father abroad, and your child walked between you. · You tied the knot for them, the way it was once tied for you. |
+| traveller | dad-child | hold | The away-day man · You took your father abroad, and your child walked between you. · You held one end while they learned the knot. |
+| traveller | dad-child | give | The away-day man · You took your father abroad, and your child walked between you. · You gave them the scarf, and walked in without it. |
+| traveller | dad-mate | tie | The away-day man · You took your father abroad, and your oldest mate came, like before. · You tied the knot for them, the way it was once tied for you. |
+| traveller | dad-mate | hold | The away-day man · You took your father abroad, and your oldest mate came, like before. · You held one end while they learned the knot. |
+| traveller | dad-mate | give | The away-day man · You took your father abroad, and your oldest mate came, like before. · You gave them the scarf, and walked in without it. |
+| traveller | all | tie | The away-day man · Your father, your child, your oldest mate. Three generations and a friend through one tunnel. · You tied the knot for them, the way it was once tied for you. |
+| traveller | all | hold | The away-day man · Your father, your child, your oldest mate. Three generations and a friend through one tunnel. · You held one end while they learned the knot. |
+| traveller | all | give | The away-day man · Your father, your child, your oldest mate. Three generations and a friend through one tunnel. · You gave them the scarf, and walked in without it. |
+| member | dad | tie | The one who voted · You took your father abroad, the two of you, the way he once took you. · You tied the knot for them, the way it was once tied for you. |
+| member | dad | hold | The one who voted · You took your father abroad, the two of you, the way he once took you. · You held one end while they learned the knot. |
+| member | dad | give | The one who voted · You took your father abroad, the two of you, the way he once took you. · You gave them the scarf, and walked in without it. |
+| member | dad-child | tie | The one who voted · You took your father abroad, and your child walked between you. · You tied the knot for them, the way it was once tied for you. |
+| member | dad-child | hold | The one who voted · You took your father abroad, and your child walked between you. · You held one end while they learned the knot. |
+| member | dad-child | give | The one who voted · You took your father abroad, and your child walked between you. · You gave them the scarf, and walked in without it. |
+| member | dad-mate | tie | The one who voted · You took your father abroad, and your oldest mate came, like before. · You tied the knot for them, the way it was once tied for you. |
+| member | dad-mate | hold | The one who voted · You took your father abroad, and your oldest mate came, like before. · You held one end while they learned the knot. |
+| member | dad-mate | give | The one who voted · You took your father abroad, and your oldest mate came, like before. · You gave them the scarf, and walked in without it. |
+| member | all | tie | The one who voted · Your father, your child, your oldest mate. Three generations and a friend through one tunnel. · You tied the knot for them, the way it was once tied for you. |
+| member | all | hold | The one who voted · Your father, your child, your oldest mate. Three generations and a friend through one tunnel. · You held one end while they learned the knot. |
+| member | all | give | The one who voted · Your father, your child, your oldest mate. Three generations and a friend through one tunnel. · You gave them the scarf, and walked in without it. |
+| exile | dad | tie | The one who left · You took your father abroad, the two of you, the way he once took you. · You tied the knot for them, the way it was once tied for you. |
+| exile | dad | hold | The one who left · You took your father abroad, the two of you, the way he once took you. · You held one end while they learned the knot. |
+| exile | dad | give | The one who left · You took your father abroad, the two of you, the way he once took you. · You gave them the scarf, and walked in without it. |
+| exile | dad-child | tie | The one who left · You took your father abroad, and your child walked between you. · You tied the knot for them, the way it was once tied for you. |
+| exile | dad-child | hold | The one who left · You took your father abroad, and your child walked between you. · You held one end while they learned the knot. |
+| exile | dad-child | give | The one who left · You took your father abroad, and your child walked between you. · You gave them the scarf, and walked in without it. |
+| exile | dad-mate | tie | The one who left · You took your father abroad, and your oldest mate came, like before. · You tied the knot for them, the way it was once tied for you. |
+| exile | dad-mate | hold | The one who left · You took your father abroad, and your oldest mate came, like before. · You held one end while they learned the knot. |
+| exile | dad-mate | give | The one who left · You took your father abroad, and your oldest mate came, like before. · You gave them the scarf, and walked in without it. |
+| exile | all | tie | The one who left · Your father, your child, your oldest mate. Three generations and a friend through one tunnel. · You tied the knot for them, the way it was once tied for you. |
+| exile | all | hold | The one who left · Your father, your child, your oldest mate. Three generations and a friend through one tunnel. · You held one end while they learned the knot. |
+| exile | all | give | The one who left · Your father, your child, your oldest mate. Three generations and a friend through one tunnel. · You gave them the scarf, and walked in without it. |
+| returned | dad | tie | The one who came home · You took your father abroad, the two of you, the way he once took you. · You tied the knot for them, the way it was once tied for you. |
+| returned | dad | hold | The one who came home · You took your father abroad, the two of you, the way he once took you. · You held one end while they learned the knot. |
+| returned | dad | give | The one who came home · You took your father abroad, the two of you, the way he once took you. · You gave them the scarf, and walked in without it. |
+| returned | dad-child | tie | The one who came home · You took your father abroad, and your child walked between you. · You tied the knot for them, the way it was once tied for you. |
+| returned | dad-child | hold | The one who came home · You took your father abroad, and your child walked between you. · You held one end while they learned the knot. |
+| returned | dad-child | give | The one who came home · You took your father abroad, and your child walked between you. · You gave them the scarf, and walked in without it. |
+| returned | dad-mate | tie | The one who came home · You took your father abroad, and your oldest mate came, like before. · You tied the knot for them, the way it was once tied for you. |
+| returned | dad-mate | hold | The one who came home · You took your father abroad, and your oldest mate came, like before. · You held one end while they learned the knot. |
+| returned | dad-mate | give | The one who came home · You took your father abroad, and your oldest mate came, like before. · You gave them the scarf, and walked in without it. |
+| returned | all | tie | The one who came home · Your father, your child, your oldest mate. Three generations and a friend through one tunnel. · You tied the knot for them, the way it was once tied for you. |
+| returned | all | hold | The one who came home · Your father, your child, your oldest mate. Three generations and a friend through one tunnel. · You held one end while they learned the knot. |
+| returned | all | give | The one who came home · Your father, your child, your oldest mate. Three generations and a friend through one tunnel. · You gave them the scarf, and walked in without it. |
+| family | dad | tie | The one who passed it on · You took your father abroad, the two of you, the way he once took you. · You tied the knot for them, the way it was once tied for you. |
+| family | dad | hold | The one who passed it on · You took your father abroad, the two of you, the way he once took you. · You held one end while they learned the knot. |
+| family | dad | give | The one who passed it on · You took your father abroad, the two of you, the way he once took you. · You gave them the scarf, and walked in without it. |
+| family | dad-child | tie | The one who passed it on · You took your father abroad, and your child walked between you. · You tied the knot for them, the way it was once tied for you. |
+| family | dad-child | hold | The one who passed it on · You took your father abroad, and your child walked between you. · You held one end while they learned the knot. |
+| family | dad-child | give | The one who passed it on · You took your father abroad, and your child walked between you. · You gave them the scarf, and walked in without it. |
+| family | dad-mate | tie | The one who passed it on · You took your father abroad, and your oldest mate came, like before. · You tied the knot for them, the way it was once tied for you. |
+| family | dad-mate | hold | The one who passed it on · You took your father abroad, and your oldest mate came, like before. · You held one end while they learned the knot. |
+| family | dad-mate | give | The one who passed it on · You took your father abroad, and your oldest mate came, like before. · You gave them the scarf, and walked in without it. |
+| family | all | tie | The one who passed it on · Your father, your child, your oldest mate. Three generations and a friend through one tunnel. · You tied the knot for them, the way it was once tied for you. |
+| family | all | hold | The one who passed it on · Your father, your child, your oldest mate. Three generations and a friend through one tunnel. · You held one end while they learned the knot. |
+| family | all | give | The one who passed it on · Your father, your child, your oldest mate. Three generations and a friend through one tunnel. · You gave them the scarf, and walked in without it. |
+| there | dad | tie | The one who was there · You took your father abroad, the two of you, the way he once took you. · You tied the knot for them, the way it was once tied for you. |
+| there | dad | hold | The one who was there · You took your father abroad, the two of you, the way he once took you. · You held one end while they learned the knot. |
+| there | dad | give | The one who was there · You took your father abroad, the two of you, the way he once took you. · You gave them the scarf, and walked in without it. |
+| there | dad-child | tie | The one who was there · You took your father abroad, and your child walked between you. · You tied the knot for them, the way it was once tied for you. |
+| there | dad-child | hold | The one who was there · You took your father abroad, and your child walked between you. · You held one end while they learned the knot. |
+| there | dad-child | give | The one who was there · You took your father abroad, and your child walked between you. · You gave them the scarf, and walked in without it. |
+| there | dad-mate | tie | The one who was there · You took your father abroad, and your oldest mate came, like before. · You tied the knot for them, the way it was once tied for you. |
+| there | dad-mate | hold | The one who was there · You took your father abroad, and your oldest mate came, like before. · You held one end while they learned the knot. |
+| there | dad-mate | give | The one who was there · You took your father abroad, and your oldest mate came, like before. · You gave them the scarf, and walked in without it. |
+| there | all | tie | The one who was there · Your father, your child, your oldest mate. Three generations and a friend through one tunnel. · You tied the knot for them, the way it was once tied for you. |
+| there | all | hold | The one who was there · Your father, your child, your oldest mate. Three generations and a friend through one tunnel. · You held one end while they learned the knot. |
+| there | all | give | The one who was there · Your father, your child, your oldest mate. Three generations and a friend through one tunnel. · You gave them the scarf, and walked in without it. |
+
 ## THE WORKER’s conversations (the ones that are not its club’s alone, with this club’s people)
 
 823 conversations, 1763 branches. Each is THERE with its person or at its place, in its years; the first branch whose condition holds plays, once. Lines with a name are filled with this club’s own people (`fillPorted`); THE WORKER’s “red” is this club’s “yellow-and-navy”.

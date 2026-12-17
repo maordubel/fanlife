@@ -1,5 +1,419 @@
 # LIFE — THE MASTER SCRIPT · Hapoel Petah Tikva · part 2
 
+#### The fan shop · `fan-shop-2026-finale` · age 6–9 (1990)
+
+*At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The club shop at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > **The vendor:** “Look properly. What's not here, isn't anywhere.”
+
+#### The fan shop · `fan-shop-a3-hall` · age 6–7 (1990)
+
+*At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The club shop at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > **The vendor:** “Look properly. What's not here, isn't anywhere.”
+  > **The vendor:** “And hang on — I've got an order here I can't get round to. You know your shirts?”
+  - **Look at the rail** `rail`
+  - **Hear about the order** `order` · then `gig-order-shop-a3-hall`
+
+#### The Big Kids in the Alley · `gig-alley-coin-a3-hall` · age 6–7 (1990)
+
+*At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:alley-coin`
+  > *You've done this one today. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a3-hall`
+  > *Someone's already on it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *Two kids bigger than you, a half-coins coin on a thumbnail. “Heads or tails. One coins to get in, five if you call it.”*
+  - **Bet: one coins to get in. · about 10 min** `do` → the life remembers `wk:work:paid:a3-hall`
+  - **Not now.** `later`
+
+#### The Teacher · `gig-board-classroom-a3-hall` · age 6–7 (1990)
+
+*At School · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on School at 07:35 (morning), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:board-classroom`
+  > *You've done this one today. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a3-hall`
+  > *Someone's already on it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *The classroom's empty, the dust off the cloth rises through a line of light, and the teacher writes something in a notebook.*
+  - **Job: wipe the board, straighten chairs, clean the cloths. — up to 1 coin · about 15 min** `do` → The teacher: trust +1 · mini-game “Chalk on the table”
+  - **Not now.** `later`
+
+#### After the Whistle · `gig-bottles-ground-a3-hall` · age 6–7 (1990)
+
+*At The ground · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The ground at 17:30 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:bottles-ground`
+  > *You've done this one today. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a3-hall`
+  > *Someone's already on it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *The crowd pours out, and the pavement under the fence is full of bottles. One bag, four bottles a trip, and the cleaners are already on their way.*
+  - **Job: collect bottles before the cleaners do — up to 1 coin · about 30 min** `do` · mini-game “The window”
+  - **Not now.** `later`
+
+#### The bin on the corner · `gig-bottles-round-a2-alley` · age 6–7 (1990)
+
+*At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:bottles-round`
+  > *You've done that today already. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a2-alley`
+  > *Someone's already doing it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *Four empties behind the bin, one rolling. You know that sound.*
+  - **Job: go round the bins. Bottles. — up to 1 coin · about 25 min** `do` · mini-game “The window”
+  - **Not now.** `later`
+
+#### The bin on the corner · `gig-bottles-round-a3-hall` · age 6–7 (1990)
+
+*At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:bottles-round`
+  > *You've done that today already. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a3-hall`
+  > *Someone's already doing it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *Four empties behind the bin, one rolling. You know that sound.*
+  - **Job: go round the bins. Bottles. — up to 1 coin · about 25 min** `do` · mini-game “The window”
+  - **Not now.** `later`
+
+#### The Chairs at the End · `gig-chairs-end-a3-hall` · age 6–7 (1990)
+
+*At The hall · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The hall at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:chairs-end`
+  > *You've done this one today. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a3-hall`
+  > *Someone's already on it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *A stack of red plastic chairs, half of them broken, and everyone who carries two carries less.*
+  - **Job: chairs first, then the water, the banner last. — up to 1 coin · about 35 min** `do-right` → the life remembers `wk:chore:order` = right · mini-game “The first shift”
+  - **Job: water first. Players before people. — up to 1 coin · about 35 min** `do-water` → the life remembers `wk:chore:order` = water · mini-game “The first shift”
+  - **Job: banner first. Let them see it from the entrance. — up to 1 coin · about 35 min** `do-banner` → the life remembers `wk:chore:order` = banner · mini-game “The first shift”
+  - **Not now.** `later`
+
+#### The man on the corner · `gig-crates-allenby-a3-hall` · age 6–7 (1990)
+
+*At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:crates-allenby`
+  > *You've done that today already. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a3-hall`
+  > *Someone's already doing it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *Two full wooden crates on the pavement, a red bottle crate under them, and he wants to shut in a quarter of an hour.*
+  - **Job: “Take them in? I'm strong.” — up to 1 coin · about 45 min** `do` · mini-game “The first shift”
+  - **Not now.** `later`
+
+#### Shlomo · `gig-crates-kiosk-a3-hall` · age 6–7 (1990)
+
+*With Shlomo · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Kiosk corner at 10:20 (morning), medium on Shlomo for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:crates-kiosk`
+  > *You've done that today already. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a3-hall`
+  > *Someone's already doing it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *Shlomo points with his chin at eight crates by the wall. “Over there. One at a time, not two.”*
+  - **Job: “Got anything to sort? To carry?” — up to 1 coin · about 50 min** `do` → Shlomo: trust +1 · mini-game “The first shift”
+  - **Not now.** `later`
+
+#### Shlomo · `gig-errands-rafi-a3-hall` · age 6–7 (1990)
+
+*With Shlomo · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Kiosk corner at 10:20 (morning), medium on Shlomo for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:errands-rafi`
+  > *You've done that today already. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a3-hall`
+  > *Someone's already doing it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *Five orders on one slip: milk for the third floor, cigarettes for the second, and at the top — what she asks for every day.*
+  - **Job: “I know all the buildings. Give it here.” — up to 1 coin · about 45 min** `do` → Shlomo: trust +1 · mini-game “The route”
+  - **Not now.** `later`
+
+#### Mum · `gig-kitchen-help-a3-hall` · age 6–7 (1990)
+
+*With Dalia · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on Dalia for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:kitchen-help`
+  > *You've done this one today. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a3-hall`
+  > *Someone's already on it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *She doesn't ask twice. She just slides the bowl your way and waits.*
+  - **Job: peel, wash, tidy. It's not a wage — it's a thank-you. — up to 1 coin · about 25 min** `do` → Dalia: trust +1 · mini-game “Rolled cuffs”
+  - **Not now.** `later`
+
+#### The Lads in the Yard · `gig-lineup-yard-a3-hall` · age 6–7 (1990)
+
+*At School · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on School at 07:35 (morning), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:lineup-yard`
+  > *You've done this one today. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a3-hall`
+  > *Someone's already on it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *A kid from your class leans on the fence, the paper folded under his arm: “Bet you can't remember who started?”*
+  - **Bet: take the bet — up to 1 coin · about 15 min** `do`
+  - **Not now.** `later`
+
+#### The Man at the Fan Shop · `gig-order-shop-1990` · age 6–9 (1990)
+
+*At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The club shop at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:order-shop`
+  > *You've done this one today. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:1990`
+  > *Someone's already on it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *The shopkeeper waves a note from the shop door: “A customer wants a shirt from one season, exactly as it was. You know this stuff better than me.”*
+  - **Job: take the order — up to 1 coin · about 45 min** `do`
+  - **Not now.** `later`
+
+#### The Man at the Fan Shop · `gig-order-shop-1991` · age 6–9 (1990)
+
+*At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The club shop at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:order-shop`
+  > *You've done this one today. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:1991`
+  > *Someone's already on it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *The shopkeeper waves a note from the shop door: “A customer wants a shirt from one season, exactly as it was. You know this stuff better than me.”*
+  - **Job: take the order — up to 1 coin · about 45 min** `do`
+  - **Not now.** `later`
+
+#### The Man at the Fan Shop · `gig-order-shop-1993-cup` · age 6–9 (1990)
+
+*At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The club shop at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:order-shop`
+  > *You've done this one today. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:1993-cup`
+  > *Someone's already on it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *The shopkeeper waves a note from the shop door: “A customer wants a shirt from one season, exactly as it was. You know this stuff better than me.”*
+  - **Job: take the order — up to 1 coin · about 45 min** `do`
+  - **Not now.** `later`
+
+#### The Man at the Fan Shop · `gig-order-shop-1993-galil` · age 6–9 (1990)
+
+*At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The club shop at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:order-shop`
+  > *You've done this one today. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:1993-galil`
+  > *Someone's already on it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *The shopkeeper waves a note from the shop door: “A customer wants a shirt from one season, exactly as it was. You know this stuff better than me.”*
+  - **Job: take the order — up to 1 coin · about 45 min** `do`
+  - **Not now.** `later`
+
+#### The Man at the Fan Shop · `gig-order-shop-1995-sinai` · age 6–9 (1990)
+
+*At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The club shop at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:order-shop`
+  > *You've done this one today. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:1995-sinai`
+  > *Someone's already on it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *The shopkeeper waves a note from the shop door: “A customer wants a shirt from one season, exactly as it was. You know this stuff better than me.”*
+  - **Job: take the order — up to 1 coin · about 45 min** `do`
+  - **Not now.** `later`
+
+#### The Man at the Fan Shop · `gig-order-shop-1996-army` · age 6–9 (1990)
+
+*At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The club shop at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:order-shop`
+  > *You've done this one today. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:1996-army`
+  > *Someone's already on it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *The shopkeeper waves a note from the shop door: “A customer wants a shirt from one season, exactly as it was. You know this stuff better than me.”*
+  - **Job: take the order — up to 1 coin · about 45 min** `do`
+  - **Not now.** `later`
+
+#### The Man at the Fan Shop · `gig-order-shop-1997-basket` · age 6–9 (1990)
+
+*At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The club shop at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:order-shop`
+  > *You've done this one today. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:1997-basket`
+  > *Someone's already on it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *The shopkeeper waves a note from the shop door: “A customer wants a shirt from one season, exactly as it was. You know this stuff better than me.”*
+  - **Job: take the order — up to 1 coin · about 45 min** `do`
+  - **Not now.** `later`
+
+#### The Man at the Fan Shop · `gig-order-shop-1998-laces` · age 6–9 (1990)
+
+*At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The club shop at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:order-shop`
+  > *You've done this one today. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:1998-laces`
+  > *Someone's already on it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *The shopkeeper waves a note from the shop door: “A customer wants a shirt from one season, exactly as it was. You know this stuff better than me.”*
+  - **Job: take the order — up to 1 coin · about 45 min** `do`
+  - **Not now.** `later`
+
+#### The Man at the Fan Shop · `gig-order-shop-1999-basket` · age 6–9 (1990)
+
+*At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The club shop at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:order-shop`
+  > *You've done this one today. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:1999-basket`
+  > *Someone's already on it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *The shopkeeper waves a note from the shop door: “A customer wants a shirt from one season, exactly as it was. You know this stuff better than me.”*
+  - **Job: take the order — up to 1 coin · about 45 min** `do`
+  - **Not now.** `later`
+
+#### The Man at the Fan Shop · `gig-order-shop-1999-cup` · age 6–9 (1990)
+
+*At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The club shop at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:order-shop`
+  > *You've done this one today. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:1999-cup`
+  > *Someone's already on it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *The shopkeeper waves a note from the shop door: “A customer wants a shirt from one season, exactly as it was. You know this stuff better than me.”*
+  - **Job: take the order — up to 1 coin · about 45 min** `do`
+  - **Not now.** `later`
+
+#### The Man at the Fan Shop · `gig-order-shop-2000-double` · age 6–9 (1990)
+
+*At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The club shop at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:order-shop`
+  > *You've done this one today. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:2000-double`
+  > *Someone's already on it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *The shopkeeper waves a note from the shop door: “A customer wants a shirt from one season, exactly as it was. You know this stuff better than me.”*
+  - **Job: take the order — up to 2 coins · about 45 min** `do`
+  - **Not now.** `later`
+
+#### The Man at the Fan Shop · `gig-order-shop-2000-title` · age 6–9 (1990)
+
+*At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The club shop at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:order-shop`
+  > *You've done this one today. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:2000-title`
+  > *Someone's already on it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *The shopkeeper waves a note from the shop door: “A customer wants a shirt from one season, exactly as it was. You know this stuff better than me.”*
+  - **Job: take the order — up to 2 coins · about 45 min** `do`
+  - **Not now.** `later`
+
 #### The Man at the Fan Shop · `gig-order-shop-a3-hall` · age 6–9 (1990)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*

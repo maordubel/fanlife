@@ -1,7 +1,350 @@
 # LIFE — THE MASTER SCRIPT · Partizan Belgrade · part 2
 
+### 28 August 2014 · europe · Neftchi 1-2 Partizan
+
+- **Source:** UEFA · Neftchi 1-2 Partizan · 2014-08-28 (UEFA, https://www.uefa.com/uefaeuropaleague/match/2015166--)
+- **YouTube:** no recorded link.
+
+#### The build-up · a European night · age 54 · night
+
+> **HOOK (countdown):** *Seven days to go. Six. Five. Four. Three…*
+> *All week the street talks about one thing: a European night against Neftchi.*
+> *Nobody to ring. It doesn’t matter. A night like this, you go anyway.*
+> *28 August 2014. The kind of night people talk about for years.*
+
+- **Pay in, and take one photo of the night** — mini-game: `one-exposure` (needs 3 coins)
+  - Your door. Then the corner, scarves already out. Then the kiosk, the paper under your arm. Then the gate, the steps, the stand.
+  - One frame left on the roll. You wait for the moment.
+  - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
+  - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
+  - what stays: “In for a European night.” · the life remembers `gn-watch` = partizan-belgrade-e-uefa-2015166 · the life remembers `gn-day:partizan-belgrade-e-uefa-2015166` = 1:1 · the life remembers `gn-age:partizan-belgrade-e-uefa-2015166` = 54 · the life remembers `gn-with:partizan-belgrade-e-uefa-2015166` = alone · the life remembers `gn-in:partizan-belgrade-e-uefa-2015166` = one-exposure · -3 coins · keeps “Your ticket stub: Neftchi 1-2 Partizan” in the Box
+
+- **Run for the last bus** — mini-game: `last-bus` (needs 1 coins)
+  - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
+  - The last bus, standing room only, scarves out of every window.
+  - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
+  - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = partizan-belgrade-e-uefa-2015166 · the life remembers `gn-day:partizan-belgrade-e-uefa-2015166` = 1:1 · the life remembers `gn-age:partizan-belgrade-e-uefa-2015166` = 54 · the life remembers `gn-with:partizan-belgrade-e-uefa-2015166` = alone · -1 coins
+
+- **Stay in with the radio** — mini-game: `radio-dial`
+  - Your kitchen. The radio, the dial, the door left open to the street.
+  - The dial between two stations until the voice comes clear.
+  - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
+  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = partizan-belgrade-e-uefa-2015166 · the life remembers `gn-day:partizan-belgrade-e-uefa-2015166` = 1:1 · the life remembers `gn-age:partizan-belgrade-e-uefa-2015166` = 54 · the life remembers `gn-with:partizan-belgrade-e-uefa-2015166` = alone
+
+- **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
+  - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
+  - A hundred others without tickets, reading the game off the roar.
+  - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
+  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = partizan-belgrade-e-uefa-2015166 · the life remembers `gn-day:partizan-belgrade-e-uefa-2015166` = 1:1 · the life remembers `gn-age:partizan-belgrade-e-uefa-2015166` = 54 · the life remembers `gn-with:partizan-belgrade-e-uefa-2015166` = alone
+
+#### The morning after · a European night · age 54 · morning
+
+> **HOOK (paper):** *One night, a whole back page. Somewhere in it, a line that is yours.*
+> *The morning after. The back page is pegged up on the kiosk: “Neftchi 1-2 Partizan”.*
+> **Dragan:** Petar Škuletić! Did you see Petar Škuletić? I’ll be saying that name till I die.
+
+- **Buy the paper and keep the back page** (needs 1 coins)
+  - You fold it so the score is on the outside.
+  - if he cannot: **Read it over somebody’s shoulder** — You read it twice over a stranger’s shoulder. He lets you. (You read the paper over a stranger’s shoulder.)
+  - what stays: “The back page is yours: “Neftchi 1-2 Partizan”.” · -1 coins · keeps “The back page: “Neftchi 1-2 Partizan”” in the Box
+
+- **Sing “Petar Škuletić” down the street**
+  - The street joins in by the second line.
+  - what stays: “You sang Petar Škuletić down the street. The street sang back.” · reputation +1
+
+- **Tell them where you were**
+  - You tell it from home: the street knew before you did.
+  - what stays: “You told it as it was.” · Dragan +1 (bond)
+
+#### Where were you that night? · age 64 · memory
+
+> **HOOK (die-hard):** *Everybody remembers that night. Far fewer remember where they stood.*
+> *Years later, somebody brings it up, the way people do: 28 August 2014, “Neftchi 1-2 Partizan”.*
+> **Marko:** Where were you that night?
+
+- **Tell it as it was**
+  - **Luka:** Inside. I was inside. I can still tell you where I stood.
+  - what stays: “You told it as it was.” · reputation +1
+
+- **Name everyone who was with you** — mini-game: `who-was-there`
+  - Nobody, you came alone. Then everybody around you.
+  - after the game: clean “Every name, in order. Nobody left out.” · scrappy “You missed one. You remember him on the way home.” · missed “The names blur. The night doesn’t.”
+  - what stays: “You named everybody who was with you that night.” · nothing material
+
+- **“Around.” Leave it at that**
+  - Some nights you keep for yourself.
+  - what stays: “You kept that night to yourself.” · nothing material
+
+### 26 November 2015 · europe · AZ Alkmaar 1-2 Partizan
+
+- **Source:** UEFA · AZ Alkmaar 1-2 Partizan · 2015-11-26 (UEFA, https://www.uefa.com/uefaeuropaleague/match/2017041--)
+- **YouTube:** no recorded link.
+
+#### The build-up · a European night · age 55 · night
+
+> **HOOK (countdown):** *Seven days to go. Six. Five. Four. Three…*
+> *All week the street talks about one thing: a European night against AZ Alkmaar.*
+> *Nobody to ring. It doesn’t matter. A night like this, you go anyway.*
+> *26 November 2015. The kind of night people talk about for years.*
+
+- **Pay in, and take one photo of the night** — mini-game: `one-exposure` (needs 3 coins)
+  - Your door. Then the corner, scarves already out. Then the kiosk, the paper under your arm. Then the gate, the steps, the stand.
+  - One frame left on the roll. You wait for the moment.
+  - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
+  - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
+  - what stays: “In for a European night.” · the life remembers `gn-watch` = partizan-belgrade-e-uefa-2017041 · the life remembers `gn-day:partizan-belgrade-e-uefa-2017041` = 1:1 · the life remembers `gn-age:partizan-belgrade-e-uefa-2017041` = 55 · the life remembers `gn-with:partizan-belgrade-e-uefa-2017041` = alone · the life remembers `gn-in:partizan-belgrade-e-uefa-2017041` = one-exposure · -3 coins · keeps “Your ticket stub: AZ Alkmaar 1-2 Partizan” in the Box
+
+- **Run for the last bus** — mini-game: `last-bus` (needs 1 coins)
+  - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
+  - The last bus, standing room only, scarves out of every window.
+  - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
+  - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = partizan-belgrade-e-uefa-2017041 · the life remembers `gn-day:partizan-belgrade-e-uefa-2017041` = 1:1 · the life remembers `gn-age:partizan-belgrade-e-uefa-2017041` = 55 · the life remembers `gn-with:partizan-belgrade-e-uefa-2017041` = alone · -1 coins
+
+- **Stay in with the radio** — mini-game: `radio-dial`
+  - Your kitchen. The radio, the dial, the door left open to the street.
+  - The dial between two stations until the voice comes clear.
+  - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
+  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = partizan-belgrade-e-uefa-2017041 · the life remembers `gn-day:partizan-belgrade-e-uefa-2017041` = 1:1 · the life remembers `gn-age:partizan-belgrade-e-uefa-2017041` = 55 · the life remembers `gn-with:partizan-belgrade-e-uefa-2017041` = alone
+
+- **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
+  - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
+  - A hundred others without tickets, reading the game off the roar.
+  - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
+  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = partizan-belgrade-e-uefa-2017041 · the life remembers `gn-day:partizan-belgrade-e-uefa-2017041` = 1:1 · the life remembers `gn-age:partizan-belgrade-e-uefa-2017041` = 55 · the life remembers `gn-with:partizan-belgrade-e-uefa-2017041` = alone
+
+#### The morning after · a European night · age 55 · morning
+
+> **HOOK (paper):** *One night, a whole back page. Somewhere in it, a line that is yours.*
+> *The morning after. The back page is pegged up on the kiosk: “AZ Alkmaar 1-2 Partizan”.*
+> **Dragan:** Abubakar Oumaru and Andrija Živković! I’ll be saying those names till I die.
+
+- **Buy the paper and keep the back page** (needs 1 coins)
+  - You fold it so the score is on the outside.
+  - if he cannot: **Read it over somebody’s shoulder** — You read it twice over a stranger’s shoulder. He lets you. (You read the paper over a stranger’s shoulder.)
+  - what stays: “The back page is yours: “AZ Alkmaar 1-2 Partizan”.” · -1 coins · keeps “The back page: “AZ Alkmaar 1-2 Partizan”” in the Box
+
+- **Sing “Abubakar Oumaru” down the street**
+  - The street joins in by the second line.
+  - what stays: “You sang Abubakar Oumaru down the street. The street sang back.” · reputation +1
+
+- **Tell them where you were**
+  - You tell it from home: the street knew before you did.
+  - what stays: “You told it as it was.” · Dragan +1 (bond)
+
+#### Where were you that night? · age 65 · memory
+
+> **HOOK (die-hard):** *Everybody remembers that night. Far fewer remember where they stood.*
+> *Years later, somebody brings it up, the way people do: 26 November 2015, “AZ Alkmaar 1-2 Partizan”.*
+> **Marko:** Where were you that night?
+
+- **Tell it as it was**
+  - **Luka:** Inside. I was inside. I can still tell you where I stood.
+  - what stays: “You told it as it was.” · reputation +1
+
+- **Name everyone who was with you** — mini-game: `who-was-there`
+  - Nobody, you came alone. Then everybody around you.
+  - after the game: clean “Every name, in order. Nobody left out.” · scrappy “You missed one. You remember him on the way home.” · missed “The names blur. The night doesn’t.”
+  - what stays: “You named everybody who was with you that night.” · nothing material
+
+- **“Around.” Leave it at that**
+  - Some nights you keep for yourself.
+  - what stays: “You kept that night to yourself.” · nothing material
+
+### 17 September 2016 · derby · Partizan 1-0 Crvena zvezda
+
+- **Source:** Partizanopedia · 2016/17 (Partizanopedia, https://partizanopedia.rs/1617.html)
+- **YouTube:** no recorded link.
+
+#### The build-up · the derby · age 56 · night
+
+> **HOOK (countdown):** *The street has been counting all week. Three. Two…*
+> *All week the street talks about one thing: the derby against Crvena zvezda.*
+> *Nobody to ring. It doesn’t matter. A night like this, you go anyway.*
+> *17 September 2016. The kind of night people talk about for years.*
+
+- **Pay in, and take one photo of the night** — mini-game: `one-exposure` (needs 3 coins)
+  - Your door. Then the corner, scarves already out. Then the kiosk, the paper under your arm. Then the gate, the steps, the stand.
+  - One frame left on the roll. You wait for the moment.
+  - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
+  - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
+  - what stays: “In for the derby.” · the life remembers `gn-watch` = partizan-belgrade-m-pp-13a-hsvey4 · the life remembers `gn-day:partizan-belgrade-m-pp-13a-hsvey4` = 1:1 · the life remembers `gn-age:partizan-belgrade-m-pp-13a-hsvey4` = 56 · the life remembers `gn-with:partizan-belgrade-m-pp-13a-hsvey4` = alone · the life remembers `gn-in:partizan-belgrade-m-pp-13a-hsvey4` = one-exposure · -3 coins · keeps “Your ticket stub: Partizan 1-0 Crvena zvezda” in the Box
+
+- **Run for the last bus** — mini-game: `last-bus` (needs 1 coins)
+  - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
+  - The last bus, standing room only, scarves out of every window.
+  - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
+  - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = partizan-belgrade-m-pp-13a-hsvey4 · the life remembers `gn-day:partizan-belgrade-m-pp-13a-hsvey4` = 1:1 · the life remembers `gn-age:partizan-belgrade-m-pp-13a-hsvey4` = 56 · the life remembers `gn-with:partizan-belgrade-m-pp-13a-hsvey4` = alone · -1 coins
+
+- **Stay in with the radio** — mini-game: `radio-dial`
+  - Your kitchen. The radio, the dial, the door left open to the street.
+  - The dial between two stations until the voice comes clear.
+  - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
+  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = partizan-belgrade-m-pp-13a-hsvey4 · the life remembers `gn-day:partizan-belgrade-m-pp-13a-hsvey4` = 1:1 · the life remembers `gn-age:partizan-belgrade-m-pp-13a-hsvey4` = 56 · the life remembers `gn-with:partizan-belgrade-m-pp-13a-hsvey4` = alone
+
+- **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
+  - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
+  - A hundred others without tickets, reading the game off the roar.
+  - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
+  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = partizan-belgrade-m-pp-13a-hsvey4 · the life remembers `gn-day:partizan-belgrade-m-pp-13a-hsvey4` = 1:1 · the life remembers `gn-age:partizan-belgrade-m-pp-13a-hsvey4` = 56 · the life remembers `gn-with:partizan-belgrade-m-pp-13a-hsvey4` = alone
+
+#### The morning after · the derby · age 56 · morning
+
+> **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
+> *The morning after. The back page is pegged up on the kiosk: “Partizan 1-0 Crvena zvezda”.*
+> **Dragan:** Read the eleven out with me: Kljajić, Vulićević, Balažic, Milenković, Miletić, Everton, Jevtović, Leonardo, Mihajlović, Božinov and Đurđević. Every one of them.
+
+- **Buy the paper and keep the back page** (needs 1 coins)
+  - You fold it so the score is on the outside.
+  - if he cannot: **Read it over somebody’s shoulder** — You read it twice over a stranger’s shoulder. He lets you. (You read the paper over a stranger’s shoulder.)
+  - what stays: “The back page is yours: “Partizan 1-0 Crvena zvezda”.” · -1 coins · keeps “The back page: “Partizan 1-0 Crvena zvezda”” in the Box
+
+- **Sing the eleven, name by name**
+  - The street joins in by the second line.
+  - what stays: “You sang it down the street. The street sang back.” · reputation +1
+
+- **Tell them where you were**
+  - You tell it from home: the street knew before you did.
+  - what stays: “You told it as it was.” · Dragan +1 (bond)
+
+#### Where were you that night? · age 66 · memory
+
+> **HOOK (die-hard):** *Years later the score is easy. The question is where you were.*
+> *Years later, somebody brings it up, the way people do: 17 September 2016, “Partizan 1-0 Crvena zvezda”.*
+> **Marko:** Where were you that night?
+
+- **Tell it as it was**
+  - **Luka:** Inside. I was inside. I can still tell you where I stood.
+  - what stays: “You told it as it was.” · reputation +1
+
+- **Name everyone who was with you** — mini-game: `who-was-there`
+  - Nobody, you came alone. Then everybody around you.
+  - after the game: clean “Every name, in order. Nobody left out.” · scrappy “You missed one. You remember him on the way home.” · missed “The names blur. The night doesn’t.”
+  - what stays: “You named everybody who was with you that night.” · nothing material
+
+- **“Around.” Leave it at that**
+  - Some nights you keep for yourself.
+  - what stays: “You kept that night to yourself.” · nothing material
+
+### 23 November 2017 · europe · Partizan 2-1 Young Boys
+
+- **Source:** UEFA · Partizan 2-1 Young Boys · 2017-11-23 (UEFA, https://www.uefa.com/uefaeuropaleague/match/2022113--)
+- **YouTube:** no recorded link.
+
+#### The build-up · a European night · age 57 · night
+
+> **HOOK (countdown):** *Days to go: five. Four. Three. Nobody sleeps properly any more…*
+> *All week the street talks about one thing: a European night against Young Boys.*
+> *Nobody to ring. It doesn’t matter. A night like this, you go anyway.*
+> *23 November 2017. The kind of night people talk about for years.*
+
+- **Pay in, and take one photo of the night** — mini-game: `one-exposure` (needs 3 coins)
+  - Your door. Then the corner, scarves already out. Then the kiosk, the paper under your arm. Then the gate, the steps, the stand.
+  - One frame left on the roll. You wait for the moment.
+  - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
+  - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
+  - what stays: “In for a European night.” · the life remembers `gn-watch` = partizan-belgrade-e-uefa-2022113 · the life remembers `gn-day:partizan-belgrade-e-uefa-2022113` = 1:1 · the life remembers `gn-age:partizan-belgrade-e-uefa-2022113` = 57 · the life remembers `gn-with:partizan-belgrade-e-uefa-2022113` = alone · the life remembers `gn-in:partizan-belgrade-e-uefa-2022113` = one-exposure · -3 coins · keeps “Your ticket stub: Partizan 2-1 Young Boys” in the Box
+
+- **Run for the last bus** — mini-game: `last-bus` (needs 1 coins)
+  - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
+  - The last bus, standing room only, scarves out of every window.
+  - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
+  - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = partizan-belgrade-e-uefa-2022113 · the life remembers `gn-day:partizan-belgrade-e-uefa-2022113` = 1:1 · the life remembers `gn-age:partizan-belgrade-e-uefa-2022113` = 57 · the life remembers `gn-with:partizan-belgrade-e-uefa-2022113` = alone · -1 coins
+
+- **Stay in with the radio** — mini-game: `radio-dial`
+  - Your kitchen. The radio, the dial, the door left open to the street.
+  - The dial between two stations until the voice comes clear.
+  - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
+  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = partizan-belgrade-e-uefa-2022113 · the life remembers `gn-day:partizan-belgrade-e-uefa-2022113` = 1:1 · the life remembers `gn-age:partizan-belgrade-e-uefa-2022113` = 57 · the life remembers `gn-with:partizan-belgrade-e-uefa-2022113` = alone
+
+- **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
+  - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
+  - A hundred others without tickets, reading the game off the roar.
+  - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
+  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = partizan-belgrade-e-uefa-2022113 · the life remembers `gn-day:partizan-belgrade-e-uefa-2022113` = 1:1 · the life remembers `gn-age:partizan-belgrade-e-uefa-2022113` = 57 · the life remembers `gn-with:partizan-belgrade-e-uefa-2022113` = alone
+
+#### The morning after · a European night · age 57 · morning
+
+> **HOOK (paper):** *One night, a whole back page. Somewhere in it, a line that is yours.*
+> *The morning after. The back page is pegged up on the kiosk: “Partizan 2-1 Young Boys”.*
+> **Dragan:** Leandre Tawamba and Ognjen Ožegović! I’ll be saying those names till I die.
+
+- **Buy the paper and keep the back page** (needs 1 coins)
+  - You fold it so the score is on the outside.
+  - if he cannot: **Read it over somebody’s shoulder** — You read it twice over a stranger’s shoulder. He lets you. (You read the paper over a stranger’s shoulder.)
+  - what stays: “The back page is yours: “Partizan 2-1 Young Boys”.” · -1 coins · keeps “The back page: “Partizan 2-1 Young Boys”” in the Box
+
+- **Sing “Leandre Tawamba” down the street**
+  - The street joins in by the second line.
+  - what stays: “You sang Leandre Tawamba down the street. The street sang back.” · reputation +1
+
+- **Tell them where you were**
+  - You tell it from home: the street knew before you did.
+  - what stays: “You told it as it was.” · Dragan +1 (bond)
+
+#### Where were you that night? · age 67 · memory
+
+> **HOOK (die-hard):** *Everybody remembers that night. Far fewer remember where they stood.*
+> *Years later, somebody brings it up, the way people do: 23 November 2017, “Partizan 2-1 Young Boys”.*
+> **Marko:** Where were you that night?
+
+- **Tell it as it was**
+  - **Luka:** Inside. I was inside. I can still tell you where I stood.
+  - what stays: “You told it as it was.” · reputation +1
+
+- **Name everyone who was with you** — mini-game: `who-was-there`
+  - Nobody, you came alone. Then everybody around you.
+  - after the game: clean “Every name, in order. Nobody left out.” · scrappy “You missed one. You remember him on the way home.” · missed “The names blur. The night doesn’t.”
+  - what stays: “You named everybody who was with you that night.” · nothing material
+
+- **“Around.” Leave it at that**
+  - Some nights you keep for yourself.
+  - what stays: “You kept that night to yourself.” · nothing material
+
+### 16 August 2018 · europe · Partizan 3-2 Nordsjælland
+
+- **Source:** UEFA · Partizan 3-2 Nordsjælland · 2018-08-16 (UEFA, https://www.uefa.com/uefaeuropaleague/match/2025372--)
+- **YouTube:** no recorded link.
+
+#### The build-up · a European night · age 58 · night
+
+> **HOOK (countdown):** *Seven days to go. Six. Five. Four. Three…*
+> *All week the street talks about one thing: a European night against Nordsjælland.*
+> *Nobody to ring. It doesn’t matter. A night like this, you go anyway.*
+> *16 August 2018. The kind of night people talk about for years.*
+
+- **Pay in, and take one photo of the night** — mini-game: `one-exposure` (needs 3 coins)
+  - Your door. Then the corner, scarves already out. Then the kiosk, the paper under your arm. Then the gate, the steps, the stand.
+  - One frame left on the roll. You wait for the moment.
+  - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
+  - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
+  - what stays: “In for a European night.” · the life remembers `gn-watch` = partizan-belgrade-e-uefa-2025372 · the life remembers `gn-day:partizan-belgrade-e-uefa-2025372` = 1:1 · the life remembers `gn-age:partizan-belgrade-e-uefa-2025372` = 58 · the life remembers `gn-with:partizan-belgrade-e-uefa-2025372` = alone · the life remembers `gn-in:partizan-belgrade-e-uefa-2025372` = one-exposure · -3 coins · keeps “Your ticket stub: Partizan 3-2 Nordsjælland” in the Box
+
+- **Run for the last bus** — mini-game: `last-bus` (needs 1 coins)
+  - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
+  - The last bus, standing room only, scarves out of every window.
+  - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
+  - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = partizan-belgrade-e-uefa-2025372 · the life remembers `gn-day:partizan-belgrade-e-uefa-2025372` = 1:1 · the life remembers `gn-age:partizan-belgrade-e-uefa-2025372` = 58 · the life remembers `gn-with:partizan-belgrade-e-uefa-2025372` = alone · -1 coins
+
+- **Stay in with the radio** — mini-game: `radio-dial`
+  - Your kitchen. The radio, the dial, the door left open to the street.
+  - The dial between two stations until the voice comes clear.
+  - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
+  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = partizan-belgrade-e-uefa-2025372 · the life remembers `gn-day:partizan-belgrade-e-uefa-2025372` = 1:1 · the life remembers `gn-age:partizan-belgrade-e-uefa-2025372` = 58 · the life remembers `gn-with:partizan-belgrade-e-uefa-2025372` = alone
+
+- **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
+  - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
+  - A hundred others without tickets, reading the game off the roar.
+  - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
+  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = partizan-belgrade-e-uefa-2025372 · the life remembers `gn-day:partizan-belgrade-e-uefa-2025372` = 1:1 · the life remembers `gn-age:partizan-belgrade-e-uefa-2025372` = 58 · the life remembers `gn-with:partizan-belgrade-e-uefa-2025372` = alone
+
 #### The morning after · a European night · age 58 · morning
 
+> **HOOK (paper):** *One night, a whole back page. Somewhere in it, a line that is yours.*
 > *The morning after. The back page is pegged up on the kiosk: “Partizan 3-2 Nordsjælland”.*
 > **Dragan:** Nemanja Miletić, Marko Janković and Svetozar Marković! I’ll be saying those names till I die.
 
@@ -20,6 +363,7 @@
 
 #### Where were you that night? · age 68 · memory
 
+> **HOOK (die-hard):** *Everybody remembers that night. Far fewer remember where they stood.*
 > *Years later, somebody brings it up, the way people do: 16 August 2018, “Partizan 3-2 Nordsjælland”.*
 > **Marko:** Where were you that night?
 
@@ -43,6 +387,7 @@
 
 #### The build-up · a European night · age 59 · night
 
+> **HOOK (countdown):** *Seven days to go. Six. Five. Four. Three…*
 > *All week the street talks about one thing: a European night against Astana.*
 > *Nobody to ring. It doesn’t matter. A night like this, you go anyway.*
 > *12 December 2019. The kind of night people talk about for years.*
@@ -75,6 +420,7 @@
 
 #### The morning after · a European night · age 59 · morning
 
+> **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
 > *The morning after. The back page is pegged up on the kiosk: “Partizan 4-1 Astana”.*
 > **Dragan:** Umar Sadiq, Seydouba Soumah and Takuma Asano! I’ll be saying those names till I die.
 
@@ -93,6 +439,7 @@
 
 #### Where were you that night? · age 69 · memory
 
+> **HOOK (die-hard):** *Years later the score is easy. The question is where you were.*
 > *Years later, somebody brings it up, the way people do: 12 December 2019, “Partizan 4-1 Astana”.*
 > **Marko:** Where were you that night?
 
@@ -116,6 +463,7 @@
 
 #### The build-up · a European night · age 60 · night
 
+> **HOOK (countdown):** *Days to go: five. Four. Three. Nobody sleeps properly any more…*
 > *All week the street talks about one thing: a European night against FCSG.*
 > *Nobody to ring. It doesn’t matter. A night like this, you go anyway.*
 > *17 September 2020. The kind of night people talk about for years.*
@@ -148,6 +496,7 @@
 
 #### The morning after · a European night · age 60 · morning
 
+> **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
 > *The morning after. The back page is pegged up on the kiosk: “FCSG 0-1 Partizan”.*
 > **Dragan:** Bibras Natcho! Did you see Bibras Natcho? I’ll be saying that name till I die.
 
@@ -166,6 +515,7 @@
 
 #### Where were you that night? · age 70 · memory
 
+> **HOOK (die-hard):** *Years later the score is easy. The question is where you were.*
 > *Years later, somebody brings it up, the way people do: 17 September 2020, “FCSG 0-1 Partizan”.*
 > **Marko:** Where were you that night?
 
@@ -189,6 +539,7 @@
 
 #### The build-up · a European night · age 61 · night
 
+> **HOOK (countdown):** *Seven days to go. Six. Five. Four. Three…*
 > *All week the street talks about one thing: a European night against Flora Tallinn.*
 > *Nobody to ring. It doesn’t matter. A night like this, you go anyway.*
 > *30 September 2021. The kind of night people talk about for years.*
@@ -221,6 +572,7 @@
 
 #### The morning after · a European night · age 61 · morning
 
+> **HOOK (paper):** *One night, a whole back page. Somewhere in it, a line that is yours.*
 > *The morning after. The back page is pegged up on the kiosk: “Partizan 2-0 Flora Tallinn”.*
 > **Dragan:** Lazar Marković! Did you see Lazar Marković? I’ll be saying that name till I die.
 
@@ -239,6 +591,7 @@
 
 #### Where were you that night? · age 71 · memory
 
+> **HOOK (die-hard):** *Everybody remembers that night. Far fewer remember where they stood.*
 > *Years later, somebody brings it up, the way people do: 30 September 2021, “Partizan 2-0 Flora Tallinn”.*
 > **Marko:** Where were you that night?
 
@@ -262,6 +615,7 @@
 
 #### The build-up · a European night · age 62 · night
 
+> **HOOK (countdown):** *The street has been counting all week. Three. Two…*
 > *All week the street talks about one thing: a European night against Köln.*
 > *Nobody to ring. It doesn’t matter. A night like this, you go anyway.*
 > *13 October 2022. The kind of night people talk about for years.*
@@ -294,6 +648,7 @@
 
 #### The morning after · a European night · age 62 · morning
 
+> **HOOK (paper):** *One night, a whole back page. Somewhere in it, a line that is yours.*
 > *The morning after. The back page is pegged up on the kiosk: “Partizan 2-0 Köln”.*
 > **Dragan:** Fousseni Diabate and Ricardo Gomes! I’ll be saying those names till I die.
 
@@ -312,6 +667,7 @@
 
 #### Where were you that night? · age 72 · memory
 
+> **HOOK (die-hard):** *Everybody remembers that night. Far fewer remember where they stood.*
 > *Years later, somebody brings it up, the way people do: 13 October 2022, “Partizan 2-0 Köln”.*
 > **Marko:** Where were you that night?
 
@@ -335,6 +691,7 @@
 
 #### The build-up · a European night · age 63 · night
 
+> **HOOK (countdown):** *The street has been counting all week. Three. Two…*
 > *All week the street talks about one thing: a European night against Sabah.*
 > *Nobody to ring. It doesn’t matter. A night like this, you go anyway.*
 > *17 August 2023. The kind of night people talk about for years.*
@@ -367,6 +724,7 @@
 
 #### The morning after · a European night · age 63 · morning
 
+> **HOOK (paper):** *One night, a whole back page. Somewhere in it, a line that is yours.*
 > *The morning after. The back page is pegged up on the kiosk: “Partizan 2-0 Sabah”.*
 > **Dragan:** Matheus Saldanha and Bibras Natcho! I’ll be saying those names till I die.
 
@@ -385,6 +743,7 @@
 
 #### Where were you that night? · age 73 · memory
 
+> **HOOK (die-hard):** *Everybody remembers that night. Far fewer remember where they stood.*
 > *Years later, somebody brings it up, the way people do: 17 August 2023, “Partizan 2-0 Sabah”.*
 > **Marko:** Where were you that night?
 
@@ -408,6 +767,7 @@
 
 #### The build-up · a European night · age 65 · night
 
+> **HOOK (countdown):** *Days to go: five. Four. Three. Nobody sleeps properly any more…*
 > *All week the street talks about one thing: a European night against Hibernian.*
 > *Nobody to ring. It doesn’t matter. A night like this, you go anyway.*
 > *14 August 2025. The kind of night people talk about for years.*
@@ -440,6 +800,7 @@
 
 #### The morning after · a European night · age 65 · morning
 
+> **HOOK (paper):** *One night, a whole back page. Somewhere in it, a line that is yours.*
 > *The morning after. The back page is pegged up on the kiosk: “Hibernian 2-3 Partizan”.*
 > **Dragan:** Milan Vukotić, Jovan Milošević and Andrej Kostić! I’ll be saying those names till I die.
 
@@ -458,6 +819,7 @@
 
 #### Where were you that night? · age 75 · memory
 
+> **HOOK (die-hard):** *Everybody remembers that night. Far fewer remember where they stood.*
 > *Years later, somebody brings it up, the way people do: 14 August 2025, “Hibernian 2-3 Partizan”.*
 > **Marko:** Where were you that night?
 
@@ -481,6 +843,7 @@
 
 #### The build-up · a European night · age 66 · night
 
+> **HOOK (countdown):** *The street has been counting all week. Three. Two…*
 > *All week the street talks about one thing: a European night against Getafe.*
 > *Nobody to ring. It doesn’t matter. A night like this, you go anyway.*
 > *27 August 2026. The kind of night people talk about for years.*
@@ -513,6 +876,7 @@
 
 #### The morning after · a European night · age 66 · morning
 
+> **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
 > *The morning after. The back page is pegged up on the kiosk: “Partizan 2-1 Getafe”.*
 > **Dragan:** Jeh and Erik Kojzek! I’ll be saying those names till I die.
 
@@ -531,6 +895,7 @@
 
 #### Where were you that night? · age 76 · memory
 
+> **HOOK (die-hard):** *Years later the score is easy. The question is where you were.*
 > *Years later, somebody brings it up, the way people do: 27 August 2026, “Partizan 2-1 Getafe”.*
 > **Marko:** Where were you that night?
 
