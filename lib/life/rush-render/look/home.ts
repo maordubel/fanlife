@@ -195,9 +195,11 @@ vRoughnessMapUv = hwUv;
   for (const [i, sx] of [0, 0.3, 0.52].entries()) put(i === 2 ? darkM : wood('#4a3a2c'), {x0: H.x1 - 1.0 + sx, x1: H.x1 - 0.78 + sx - (i === 2 ? 0.06 : 0), z0: H.z1 - 0.42, z1: H.z1 - 0.14}, y + 0.015, y + (i === 2 ? 0.09 : 0.11))
   hang(put(keep(std('#d8d4cb', {roughness: 0.6})), {x0: H.x1 - 0.5, x1: H.x1 - 0.14, z0: H.z1 - 0.06, z1: H.z1}, y + 1.5, y + 1.9))
   // the living room: a rug under the table, the clock, the framed team picture in the club's colours (no faces), a glass by the radio, curtains
+  const rugMap=typeof document==='undefined' ? null : (()=>{
   const weave=document.createElement('canvas')
   weave.width=384; weave.height=512
-  const loom=weave.getContext('2d')!
+  const loom=weave.getContext('2d')
+  if(!loom)return null
   loom.fillStyle='#753b38'; loom.fillRect(0,0,384,512)
   for(const inset of [8,14,32,36]){
     loom.strokeStyle=inset===14?'#362f31':'#d0ac83'
@@ -214,8 +216,10 @@ vRoughnessMapUv = hwUv;
   }
   loom.fillStyle='#180d1026'
   for(let row=0;row<512;row+=3)loom.fillRect(0,row,384,1)
-  const rugMap=keep(new THREE.CanvasTexture(weave));rugMap.colorSpace=THREE.SRGBColorSpace
-  put(keep(std('#ffffff', {roughness: 0.98,map:rugMap})), {x0: tb0().x0 - 0.5, x1: tb0().x1 + 0.5, z0: tb0().z0 - 0.7, z1: tb0().z1 + 0.7}, y, y + 0.012)
+  const map=keep(new THREE.CanvasTexture(weave));map.colorSpace=THREE.SRGBColorSpace
+  return map
+  })()
+  put(keep(std(rugMap?'#ffffff':'#753b38', {roughness: 0.98,...(rugMap?{map:rugMap}:{})})), {x0: tb0().x0 - 0.5, x1: tb0().x1 + 0.5, z0: tb0().z0 - 0.7, z1: tb0().z1 + 0.7}, y, y + 0.012)
   { const zc = (L.z0 + L.z1) / 2 + 2.0; put(cream, {x0: L.x0, x1: L.x0 + 0.03, z0: zc - 0.16, z1: zc + 0.16}, y + 1.85, y + 2.17); put(darkM, {x0: L.x0 + 0.03, x1: L.x0 + 0.04, z0: zc - 0.01, z1: zc + 0.01}, y + 2.0, y + 2.12); put(darkM, {x0: L.x0 + 0.03, x1: L.x0 + 0.04, z0: zc, z1: zc + 0.08}, y + 2.0, y + 2.02) }
   { const x = L.x1 - 1.6; hang(put(wood('#3a2c22'), {x0: x - 0.42, x1: x + 0.42, z0: L.z0 + 0.1, z1: L.z0 + 0.13}, y + 1.35, y + 1.95)); hang(put(keep(std(club, {roughness: 0.85})), {x0: x - 0.36, x1: x + 0.36, z0: L.z0 + 0.13, z1: L.z0 + 0.14}, y + 1.41, y + 1.89)); hang(put(cream, {x0: x - 0.3, x1: x + 0.3, z0: L.z0 + 0.14, z1: L.z0 + 0.145}, y + 1.5, y + 1.7)) }
   // the kitchen: two cups and the bread on the table, the kettle on the stove, the calendar by the back door, a tea towel
