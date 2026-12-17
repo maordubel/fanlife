@@ -5940,8 +5940,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 ### 24 November 2010 · europe · The Champions League win over Benfica
 
 - **Source:** Sky Sports match report (Sky Sports match report, https://www.skysports.com/football/hap-tel-aviv-vs-benfica/report/227534)
-- **YouTube (the match):** no recorded link of this match.
-- **Our film about the club (not about this night):** https://www.youtube.com/watch?v=ckPwO6Xr8sI — “Five Days in May: Hapoel Tel Aviv’s Double” (recorded in `scripts/football-stories/channel/shorts-2026-11-02.json`)
+- **YouTube (the match):** https://www.youtube.com/watch?v=m1MPzk4M1xE — “Hapoel Tel Aviv 3-0 Benfica” (verified; recorded in `docs/life/highlights/hunt-2026-12-17-audited.md`)
 
 #### The build-up · a European night · age 32 · night
 

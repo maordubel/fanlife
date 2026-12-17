@@ -1,5 +1,16 @@
 # LIFE — THE MASTER SCRIPT · Raja Casablanca · part 2
 
+#### `cb-friend-shirt-seen` · age 8–13 (2015)
+
+*At The corner · source THE WORKER `dialogueMissions` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *Youssef turns up in the shirt. Says nothing about it, which means it works.*
+  > *Someone asks him where he bought it. He points at you without turning round.*
+  - On opening: the life remembers `proof:creation_proof` · the life remembers `wk:own:cb:shirt:ofir:heard` · Youssef: fondness +1
+
 #### Bilal · `efi-a3-meet` · age 8 (2015)
 
 *With Bilal · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*

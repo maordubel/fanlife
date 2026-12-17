@@ -1,5 +1,22 @@
 # LIFE — THE MASTER SCRIPT · FC St. Pauli · part 2
 
+#### The neighbour from the third floor · `gig-shopping-neighbour-a2-alley` · age 6–7 (1984)
+
+*At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:shopping-neighbour`
+  > *You've done that today already. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a2-alley`
+  > *Someone's already doing it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *Two cloth bags, one with a watermelon. She didn't say thanks at first, she said “hold it from underneath”.*
+  - **Job: “Need a hand? That's heavy.” — up to 1 coin · about 20 min** `do` · mini-game “The route”
+  - **Not now.** `later`
+
 #### The waiter · `gig-sweep-allenby-a3-hall` · age 6–7 (1984)
 
 *At The hall · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*

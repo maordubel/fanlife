@@ -425,8 +425,7 @@
 ### 4 May 2022 · title · Olympiacos won 2-1 at PAOK to clinch the league title
 
 - **Source:** Olympiakos clinch Greek title at PAOK (The42, https://www.the42.ie/article.php?id=5755190)
-- **YouTube (the match):** no recorded link of this match.
-- **Our film about the club (not about this night):** https://www.youtube.com/watch?v=-ozy76t1ByM — “Three Goals Down at Home. Then They Won the Whole Thing.” (recorded in `scripts/football-stories/channel/olympiacos-2023-24/youtube.json`)
+- **YouTube (the match):** https://www.youtube.com/watch?v=FZiSk6NiMpM — “Olympiacos won 2-1 at PAOK to clinch the league title” (verified; recorded in `docs/life/highlights/hunt-2026-12-17-audited.md`)
 
 #### The build-up · the title · age 45 · night
 
@@ -656,8 +655,7 @@
 ### 13 April 2025 · title · Olympiacos beat AEK Athens 1-0 at home to clinch the league title
 
 - **Source:** 2024-25 Super League Greece (Wikipedia, https://en.wikipedia.org/wiki/2024%E2%80%9325_Super_League_Greece)
-- **YouTube (the match):** no recorded link of this match.
-- **Our film about the club (not about this night):** https://www.youtube.com/watch?v=-ozy76t1ByM — “Three Goals Down at Home. Then They Won the Whole Thing.” (recorded in `scripts/football-stories/channel/olympiacos-2023-24/youtube.json`)
+- **YouTube (the match):** https://www.youtube.com/watch?v=5vopZWftp-I — “Olympiacos beat AEK Athens 1-0 at home to clinch the league title” (verified; recorded in `docs/life/highlights/hunt-2026-12-17-audited.md`)
 
 #### The build-up · the title · age 48 · night
 
