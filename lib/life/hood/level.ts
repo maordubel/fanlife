@@ -150,7 +150,8 @@ export function hoodLevel(club: HoodClub, seed: number): Level {
     keepOut: [...people.map(p => ({x: p.x, z: p.z, r: 1.9})), {x: flat.door.x, z: flat.door.z, r: 1.6}, {x: 0, z: (plan.walkway.z0 + plan.walkway.z1) / 2, r: 2.4},
       ...Object.values(venues).map(vp => ({x: vp!.door.x, z: vp!.frontZ + vp!.dir * 0.9, r: 1.35})), ...Object.values(venues).flatMap(vp => vp!.spots.map(sp => ({x: sp.x, z: sp.z, r: 0.55}))), ...standers.map(s => ({x: s.x, z: s.z, r: 0.75}))],
   }
-  const castAt = castSpots(CAST_BOOK, areas)
+  // a real person of a club's own story stands on that club only (castBook `club`)
+  const castAt = castSpots(CAST_BOOK.filter(c => !c.club || c.club === club.id), areas)
   for (const cs of castAt) {
     const c = castEntry(cs.id)!
     const hex = Object.fromEntries(Object.entries({skin: c.look.skin, hair: c.look.hair, top: c.look.top, pants: c.look.pants}).filter(([, h]) => !(club.skin?.policy && bannedColour(h, club.skin))))

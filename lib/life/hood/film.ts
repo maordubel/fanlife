@@ -502,6 +502,12 @@ const ACT_CHILD: Film = {
 }
 
 const BRIDGES: Readonly<Record<BridgeId, Film>> = {'age-jump': AGE_JUMP, 'same-scarf': SAME_SCARF, 'matchday-morning': MATCHDAY_MORNING, 'dial-to-floodlight': DIAL_TO_FLOODLIGHT, 'street-to-stand': STREET_TO_STAND, 'walk-home-won': WALK_HOME_WON, 'walk-home-lost': WALK_HOME_LOST, 'walk-home-drew': WALK_HOME_DREW, 'morning-after': MORNING_AFTER, 'shirt-in-street': SHIRT_IN_STREET, 'new-day': NEW_DAY, 'act-child': ACT_CHILD}
+/**
+ * The HOOK on every transition (owner, 17.12.2026: the studio's hook laws on the films between scenes): the last shot of
+ * a bridge that carries no line of its own ends on an open loop toward the scene it leads into (`film.hook.<bridge>`).
+ * Never a result, a name or a promise the next scene does not keep.
+ */
+for (const [id, f] of Object.entries(BRIDGES)) { const last = f.shots[f.shots.length - 1]; if (last && !last.caption && !last.captionBy) last.caption = `film.hook.${id}` }
 export const BRIDGE_IDS = Object.keys(BRIDGES) as BridgeId[]
 export const isBridge = (id: string): id is BridgeId => id in BRIDGES
 /** the longest a bridge may be, and the longest one shot of it (THE WORKER's clips ran 1.4 to 2.9 s) */

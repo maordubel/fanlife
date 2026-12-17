@@ -10,6 +10,7 @@ import {DRIVE_WORDS} from './drive/words'
 import {FIRST_USE_WORDS} from './firstUse'
 import {STREET_PEOPLE_WORDS} from './street-people-words'
 import {castBookWords} from './castBook'
+import {dramaWords} from './story/drama'
 import {CAST_WORDS} from './cast-words'
 import {HUD_WORDS} from './hud-words'
 import {GUIDE_WORDS} from './guide-words'
@@ -42,7 +43,7 @@ const EN = {
   'hood.hud.near': 'Talk to {name}', 'hood.hud.done': 'Done', 'hood.hud.go': 'Walk on',
   'hood.pause.title': 'Paused', 'hood.pause.resume': 'Resume', 'hood.pause.restart': 'Back to the front door',
   'hood.err': 'This device cannot draw the street.',
-  'hood.who.dad': 'Dad', 'hood.who.mate': 'Your mate', 'hood.who.kiosk': 'The kiosk', 'hood.who.neighbour': 'The neighbour', 'hood.who.amit': 'Amit', 'hood.who.efi': 'Efi', 'hood.who.holder': 'The boy at the bus stop', 'hood.who.child': 'The little one', 'hood.who.partner': 'Your other half', 'hood.who.mum': 'Mum', 'hood.who.elder': 'The old hand', 'hood.who.keren': 'Keren', 'hood.who.yonatan': 'Yonatan',
+  'hood.who.dad': 'Dad', 'hood.who.mate': 'Your mate', 'hood.who.kiosk': 'The kiosk', 'hood.who.neighbour': 'The neighbour', 'hood.who.amit': 'Amit', 'hood.who.efi': 'Efi', 'hood.who.holder': 'The boy at the bus stop', 'hood.who.child': 'The little one', 'hood.who.godchild': 'Your godchild', 'hood.who.mates-little-one': 'Your mate’s little one', 'hood.who.partner': 'Your other half', 'hood.who.mum': 'Mum', 'hood.who.elder': 'The old hand', 'hood.who.keren': 'Keren', 'hood.who.yonatan': 'Yonatan',
   'hood.place.home': 'Home', 'hood.place.club-store': 'The club shop', 'hood.venue.use': 'Use: {what}', 'hood.venue.close': 'Close', 'hood.place.cafe': 'The supporters’ café', 'hood.place.workshop': 'The workshop', 'hood.place.ticket': 'Ticket office', 'hood.place.office': 'The club office', 'hood.place.media': 'The press desk', 'hood.place.station': 'Travel hub', 'hood.place.adult_home': 'Your own place', 'hood.place.business': 'The shop floor', 'hood.place.training': 'Training ground', 'hood.place.park': 'The quiet square', 'hood.place.flat_cheap': 'The room by the ground', 'hood.place.flat_average': 'The flat by the square', 'hood.place.flat_luxury': 'The flat across town', 'hood.place.fanlife-store': 'FAN LIFE store', 'hood.place.kiosk': 'Kiosk corner', 'hood.place.corner': 'The corner', 'hood.place.school': 'School', 'hood.place.pitch': 'The pitch', 'hood.place.ground': 'The ground', 'hood.place.hall': 'The hall', 'hood.place.street': 'Main street',
   'hood.job.before-kickoff': 'Before kick-off',
   'hood.obj.batteries': 'Two batteries from {kiosk}', 'hood.obj.scarf': 'Dad’s scarf from {mate}', 'hood.obj.dad': 'Back to Dad',
@@ -65,6 +66,12 @@ const EN = {
   'hood.bridge.age': 'Age {age} · {year} · {town}', 'hood.bridge.age.year': 'Age {age} · {year}', 'hood.bridge.age.bare': 'Age {age}', 'hood.bridge.bill': '{decade}s', 'hood.bridge.scarf': '{year} · the same colours', 'hood.bridge.scarf.bare': 'The same colours',
   'hood.bridge.matchday': 'Matchday', 'hood.bridge.morning': 'Morning · age {age}', 'hood.bridge.act.child': 'Act One · Who gave it to you', 'hood.film.name.dad': 'Dad.', 'hood.film.name.me': 'Me. Six.', 'hood.bridge.floodlight': 'The lights are on over the roofs.', 'hood.bridge.stand': 'Through the dark. Then the green.', 'hood.bridge.after': 'The morning after · the paper is on the table',
   'hood.bridge.home.won': 'The whole street sang it home.', 'hood.bridge.home.lost': 'Nobody said much on the way back.', 'hood.bridge.home.drew': '“We’ll see them again.”', 'hood.bridge.shirt': 'The street saw it before he said a word.',
+  'film.hook.age-jump': 'Everything changed. One thing never did.', 'film.hook.same-scarf': 'Same colours. A different man inside them.',
+  'film.hook.matchday-morning': 'Hours to go. Nobody in this house is calm.', 'film.hook.dial-to-floodlight': 'First you hear it. Then you see it.',
+  'film.hook.street-to-stand': 'A few hundred steps to the place you were made for.', 'film.hook.walk-home-won': 'Tonight the whole street walks taller. Tomorrow it wants more.',
+  'film.hook.walk-home-lost': 'The longest walk home. And next week you go back anyway.', 'film.hook.walk-home-drew': 'Not a win, not a loss. Still a story somebody will tell.',
+  'film.hook.morning-after': 'The paper is out. Your name isn’t in it. Your night is.', 'film.hook.shirt-in-street': 'Somebody on this street is wearing your year.',
+  'film.hook.new-day': 'A new day. Somebody out there is already waiting for you.', 'film.hook.act-child': 'Small hands. The same story, starting again.',
   'film.the-scarf.1': 'Once round. Then the knot.', 'film.the-scarf.2': 'Now everybody can see whose you are.',
   'film.the-goal.1': 'It’s in.', 'film.the-goal.small': 'You never saw it. You were in the air.', 'film.the-goal.kid': 'You lift them the way you were lifted.', 'film.the-goal.man': 'Strangers’ arms. Then his.', 'film.the-goal.radio': 'You turn to tell him. He is at home, by the radio.', 'film.the-goal.4': 'You will always know where you were.',
   'hood.stand.roar': 'A roar from inside the ground', 'hood.stand.roar.sub': 'It went in without you.',
@@ -330,7 +337,10 @@ const EN = {
 } as const
 
 export type HoodKey = keyof typeof EN
-export const HOOD_WORDS: Record<string, string> = {...EN, ...STREET_PEOPLE_WORDS, ...castBookWords(), ...CAST_WORDS, ...HUD_WORDS, ...MAP_WORDS, ...REVEAL_WORDS, ...CINE_WORDS, ...CINEMA_WORDS, ...DRIVE_WORDS, ...GUIDE_WORDS, ...CITY_WORDS, ...VENUE_WORDS, ...FIRST_USE_WORDS, ...PLAYER_GUIDE_WORDS}
+export const HOOD_WORDS: Record<string, string> = {...EN, ...STREET_PEOPLE_WORDS, ...castBookWords(), ...dramaWords(), ...CAST_WORDS, ...HUD_WORDS, ...MAP_WORDS, ...REVEAL_WORDS, ...CINE_WORDS, ...CINEMA_WORDS, ...DRIVE_WORDS, ...GUIDE_WORDS, ...CITY_WORDS, ...VENUE_WORDS, ...FIRST_USE_WORDS, ...PLAYER_GUIDE_WORDS}
+
+/** words that arrive later (THE WORKER's conversations, loaded on its club only: story/drama/worker.ts) */
+export const addHoodWords = (w: Record<string, string>): void => { Object.assign(HOOD_WORDS, w) }
 
 export function hoodWord(key: HoodKey | string, vars: Record<string, string> = {}): string {
   const s = HOOD_WORDS[key] ?? key

@@ -86,3 +86,17 @@ export async function syncLife(club: string, base: number, local: HoodSave, pars
   const again = await pushLife(club, r.rev, local, parse, device)
   return again.ok ? {save: local, rev: again.rev, changed: false} : null
 }
+
+/**
+ * LIFE × THE ALBUM: the stickers of the men who signed for him in this life go into the fan's real album, signed. The
+ * database reads the fan's own cloud save, never this call's word (worker_life_signed_claim). Answers the new sticker ids.
+ */
+export async function claimSigned(club: string): Promise<string[]> {
+  const c = await db()
+  if (!c) return []
+  try {
+    const {data, error} = await c.rpc('worker_life_signed_claim', {p_club: club})
+    const n = (data as {new?: unknown} | null)?.new
+    return !error && Array.isArray(n) ? n.filter((x): x is string => typeof x === 'string') : []
+  } catch { return [] }
+}

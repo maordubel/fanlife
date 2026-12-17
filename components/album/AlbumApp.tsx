@@ -11,6 +11,7 @@ import {RetroFront} from './ritual/RetroFront'
 import {Swaps,type SwapActions} from './Swaps'
 import {AceFace,holders} from './Aces'
 import {CrossOut,MarkerTool} from './CrossOut'
+import {Signed} from './Signed'
 import {Race} from './Race'
 import copy from '@/messages/en.album.json'
 import nextPlan from '@/content/manual/album-next.json'
@@ -31,7 +32,7 @@ export type AlbumActions=SwapActions&{redeem:(code:string)=>Promise<R<{packets:n
  opened:(id:string)=>Promise<R<unknown>>;stick:(id:string)=>Promise<R<unknown>>;pick:(id:string)=>Promise<R<unknown>>
  trade:(give:string[],want:string)=>Promise<R<unknown>>;refresh:()=>Promise<R<Me>>;signIn:()=>void;cross:(id:string,on:boolean)=>Promise<R<unknown>>
 }
-export type AlbumProps={wings:WingInfo[];catalog:CatalogRow[];eras:Record<string,string>;kits:Record<string,string>;pressed:Record<string,Pressed>;me:Me|null;signedIn:boolean;profiles:boolean;actions:AlbumActions;error?:string|null;aces?:AceRow[];standing?:Standing|null;hall?:Hall|null}
+export type AlbumProps={wings:WingInfo[];catalog:CatalogRow[];eras:Record<string,string>;kits:Record<string,string>;pressed:Record<string,Pressed>;me:Me|null;signedIn:boolean;profiles:boolean;actions:AlbumActions;error?:string|null;aces?:AceRow[];standing?:Standing|null;hall?:Hall|null;/** stickers signed for him in LIFE (worker_album_signed) */signed?:string[]}
 /** what a stick answered (worker_album_stick, 01.12.2026): a page or a whole club made, each with its award */
 type Made={page?:number;club:string;whole?:boolean;award?:{envelope?:string}}[]
 const madeNote=(d:unknown):string|null=>{const m=(d as {made?:Made}|null)?.made??[];return m.some(x=>x.whole&&x.award?.envelope)?copy.made.club:m.some(x=>x.award?.envelope)?copy.made.page:null}
@@ -67,14 +68,14 @@ function SlotView({s,w,i,act}:{s:Slot;w:WingInfo;i:number;act:{stick:(s:Slot)=>v
  return <li className="alb-slot" data-state={s.stuck?'stuck':s.have?'held':'empty'} data-dim={act.filter&&!lit(s,act.filter)||undefined}>
   <div className="alb-frame">
    <span className="alb-frame-no" aria-hidden="true">{String(s.slot).padStart(2,'0')}</span>
-   {s.stuck?<button type="button" className="alb-stuck" style={{['--tilt' as string]:`${TILT[i%TILT.length]}deg`}} onClick={()=>act.open(s)} aria-label={s.crossed?`${s.name}, ${s.code} — ${copy.cross.label}`:`${s.name}, ${s.code}`}><span className="alb-xwrap"><StickerFace s={s} w={w} variant={s.best}/>{s.crossed&&<CrossOut draw={act.justCrossed===s.id}/>}</span></button>
+   {s.stuck?<button type="button" className="alb-stuck" style={{['--tilt' as string]:`${TILT[i%TILT.length]}deg`}} onClick={()=>act.open(s)} aria-label={`${s.name}, ${s.code}${s.signed?` — ${copy.signed.label}`:''}${s.crossed?` — ${copy.cross.label}`:''}`}><span className="alb-xwrap"><StickerFace s={s} w={w} variant={s.best}/>{s.signed&&<Signed name={s.name}/>}{s.crossed&&<CrossOut draw={act.justCrossed===s.id}/>}</span></button>
     :s.have?<button type="button" className="alb-peel min-h-tap" disabled={act.busy} onClick={()=>act.stick(s)} aria-label={`Stick ${s.name} in`}>
       {/* eslint-disable-next-line @next/next/no-img-element -- the held sticker peeks out of its backing */}
       {s.image&&<img className="alb-peel-ghost" src={s.image} alt="" loading="lazy" decoding="async"/>}
       <span className="alb-peel-cta"><span>Stick it</span><small>in your hand</small></span></button>
     :<span className="alb-empty" aria-hidden="true"><span className="alb-empty-rays"/><svg viewBox="0 0 84 96"><ellipse cx="42" cy="34" rx="20" ry="25"/><path d="M4 96C8 70 24 62 42 62s34 8 38 34Z"/></svg><span className="alb-empty-tag">Missing</span></span>}
   </div>
-  <p className="alb-cap"><span className="tabular-nums">{s.code}</span> <b dir="auto">{s.name}</b>{s.copies>1&&<em className="alb-spares">+{s.copies-1}</em>}</p>
+  <p className="alb-cap"><span className="tabular-nums">{s.code}</span> <b dir="auto">{s.name}</b>{s.signed&&<span className="alb-signed-tag" title={copy.signed.how}>{copy.signed.tag}</span>}{s.copies>1&&<em className="alb-spares">+{s.copies-1}</em>}</p>
   {!s.have&&(act.pick||act.trade)&&<p className="alb-slot-act">{act.pick&&<button type="button" className="alb-link min-h-tap" disabled={act.busy} onClick={()=>act.pick!(s)}>Use a pick</button>}{act.trade&&<button type="button" className="alb-link min-h-tap" disabled={act.busy} onClick={()=>act.trade!(s)}>Trade 5 spares</button>}</p>}
  </li>
 }
@@ -88,7 +89,7 @@ function PageView({p,w,act,side}:{p:Wing['pages'][number];w:WingInfo;act:Paramet
  </section>
 }
 
-export function AlbumApp({wings,catalog,eras,kits,pressed,me:initial,signedIn,profiles,actions,error:initialError=null,aces=[],standing=null,hall=null}:AlbumProps){
+export function AlbumApp({wings,catalog,eras,kits,pressed,me:initial,signedIn,profiles,actions,error:initialError=null,aces=[],standing=null,hall=null,signed=[]}:AlbumProps){
  const [filter,setFilter]=useState<Filter>('all'),[justCrossed,setJustCrossed]=useState<string|null>(null),[undo,setUndo]=useState<string|null>(null)
  useEffect(()=>{if(!undo)return;const t=setTimeout(()=>setUndo(null),7000);return()=>clearTimeout(t)},[undo])
  const [me,setMe]=useState<Me|null>(initial),[err,setErr]=useState<string|null>(initialError),[note,setNote]=useState<string|null>(null),[busy,setBusy]=useState(false)
@@ -109,7 +110,7 @@ export function AlbumApp({wings,catalog,eras,kits,pressed,me:initial,signedIn,pr
  const [step,setStep]=useState(1)
  useEffect(()=>{const m=window.matchMedia('(min-width: 64rem)'),f=()=>setStep(m.matches?2:1);f();m.addEventListener('change',f);return()=>m.removeEventListener('change',f)},[])
  const byId=useMemo(()=>new Map(wings.map(w=>[w.id,w])),[wings])
- const views=useMemo(()=>wings.map(w=>wingView(w,catalog,me?.copies??[],pressed,eras,kits,aces)),[wings,catalog,me,pressed,eras,kits,aces])
+ const views=useMemo(()=>{const sig=new Set(signed);return wings.map(w=>{const v=wingView(w,catalog,me?.copies??[],pressed,eras,kits,aces);for(const p of v.pages)for(const x of p.slots)if(sig.has(x.id)&&!x.aceCard)x.signed=true;return v})},[wings,catalog,me,pressed,eras,kits,aces,signed])
  const allSlots=useMemo(()=>new Map([...views.flatMap(v=>v.pages.flatMap(p=>p.slots)),...views.flatMap(v=>v.aces)].map(s=>[s.id,s])),[views])
  const wing=views.find(v=>v.info.id===(viewWing??me?.book?.wing))??views[0]
  const pageOf=(id:string)=>views.flatMap(v=>v.pages).find(p=>p.slots.some(x=>x.id===id))

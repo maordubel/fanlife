@@ -18,8 +18,9 @@ describe('the register', () => {
     const book = new Set(CAST_BOOK.map(c => c.id))
     for (const id of REGISTER) expect([book.has(id), IN_STREET.includes(id), DOCUMENTED.includes(id)].filter(Boolean).length, id).toBe(1)
   })
-  it('never gives a documented real person a body, a meeting or a line', () => {
-    for (const id of DOCUMENTED) { expect(CAST_BOOK.some(c => c.id === id)).toBe(false); expect(hoodWord(`hood.scene.${castSceneId(id)}.say`)).toBe(`hood.scene.${castSceneId(id)}.say`) }
+  it('a real person of THE WORKER’s story (owner, 17.12.2026: real people welcome) stands on THE WORKER’s club only', () => {
+    for (const c of CAST_BOOK.filter(x => x.kind === 'real')) { expect(c.club).toBe('hapoel-tel-aviv'); expect(castBookName('olympiacos', c, k => CAST_WORDS[k] ?? k)).toBeNull() }
+    for (const id of DOCUMENTED) expect(CAST_BOOK.some(c => c.id === id)).toBe(false)
   })
 })
 
@@ -59,7 +60,7 @@ describe('every person of the book', () => {
 describe('in the world', () => {
   for (const seed of [1, 7, 42]) it(`seed ${seed}: every person of the book stands in his own place, clear of things, doors and anyone of his years`, () => {
     const l = lv(seed), h = l.hood!, spots = h.cast ?? []
-    expect(spots.map(s => s.id).sort()).toEqual(CAST_BOOK.map(c => c.id).sort())
+    expect(spots.map(s => s.id).sort()).toEqual(CAST_BOOK.filter(c => !c.club).map(c => c.id).sort())
     const solid = [...Object.values(h.venues ?? {}).flatMap(v => v!.things.filter(t => ['table', 'counter', 'sofa', 'tall', 'bench', 'tree', 'fountain', 'goal'].includes(t.shape)))]
     for (const s of spots) {
       for (const t of solid) expect(s.x > t.x0 - 0.25 && s.x < t.x1 + 0.25 && s.z > t.z0 - 0.25 && s.z < t.z1 + 0.25, `${s.id} in ${t.id}`).toBe(false)
