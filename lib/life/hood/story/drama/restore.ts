@@ -21,7 +21,7 @@ export const RESTORE: readonly Drama[] = [
   {id: 'gx-bar-01', origin: ['GX-BAR-01', 'the-worker:lib/life/content/dialogue.ts#route-veteran', 'the-worker:lib/life/content/dialogue.ts#gate-veteran', 'the-worker:lib/life/content/dialogue.ts#gate-veteran-in'],
     who: 'barry', from: 8, to: 9, first: true, night: 'the-way-in', title: 'The gate',
     lines: [
-      {who: 'n', text: 'Late afternoon. Coats at the height of your eyes, the turnstiles clacking, a roar from inside that rises and falls like the sea.'},
+      {who: 'n', text: 'Late afternoon outside {stadium}. Coats at the height of your eyes, the turnstiles clacking, a roar from inside that rises and falls like the sea.'},
       {who: 'n', text: 'A man by the fence has been watching you for a while. He puts his cigarette out under his sole.'},
       {who: 'barry', text: 'Kid. Do you know where you’re going?', close: true, mood: 'neutral'},
       {who: 'n', text: 'He doesn’t ask like a grown-up about to send you home. He asks like somebody checking.'},
@@ -93,8 +93,8 @@ export const RESTORE: readonly Drama[] = [
     ],
     choices: [
       {id: 'pay', label: 'Count it out and get on ({fare})', needs: {money: 2}, aff: 1, trust: 2, presence: 'inside', fx: [{money: -2}, {flag: 'bus:cup', v: 'seat'}],
-        short: {label: 'Count your pocket: it isn’t enough', lines: [{who: 'n', text: 'You count it without taking your hand out of your pocket. It isn’t enough, and a second count won’t change it.'}, {who: 'organiser', text: 'Then you hear it from the street, like half the town. No shame in the radio.'}, {who: 'n', text: 'There is a little.'}], aff: 0, trust: 1, note: 'No seat this time. He wrote your name on the waiting line anyway.', stay: 'He taps the waiting line in his notebook: your name is still there.'},
-        lines: [{who: 'n', text: 'Coins on his notebook. He counts them faster than you did, and writes your name.'}, {who: 'organiser', text: 'In. Sit by the window on this side — you see the whole town from it.', mood: 'smile'}],
+        short: {label: 'Count your pocket: it isn’t enough', lines: [{who: 'n', text: 'You count it without taking your hand out of your pocket. It isn’t enough, and a second count won’t change it.'}, {who: 'organiser', text: 'Then you hear it from the street, like half of {city}. No shame in the radio.'}, {who: 'n', text: 'There is a little.'}], aff: 0, trust: 1, note: 'No seat this time. He wrote your name on the waiting line anyway.', stay: 'He taps the waiting line in his notebook: your name is still there.'},
+        lines: [{who: 'n', text: 'Your {coins} on his notebook. He counts them faster than you did, and writes your name.'}, {who: 'organiser', text: 'In. Sit by the window on this side — you see the whole of {city} from it.', mood: 'smile'}],
         act: 'coin-count', actAfter: {clean: 'Exact, in order. He nodded once: the first passenger who didn’t make him wait.', scrappy: 'One coin short, then found in the lining. He waited his minute.', missed: 'You dropped half of it in the gutter. He held the door anyway, just.'},
         bridge: 'matchday-morning', note: 'Your first seat on the bus. Your name in his notebook.', stay: 'He opens the notebook at your line when you come.'},
       {id: 'radio', label: '“I’ll listen at home.”', aff: 0, trust: 1, presence: 'radio', fx: [{flag: 'bus:cup', v: 'radio'}],
@@ -154,7 +154,7 @@ export const RESTORE: readonly Drama[] = [
         act: 'who-was-there', actAfter: {clean: 'All four aboard at twenty past. The late one came at nineteen past, to everybody’s amazement.', scrappy: 'Three at twenty past, one at twenty-nine. He let the minute go.', missed: 'One name never came. You went in his place in the count — and paid it.'},
         bridge: 'street-to-stand', note: 'Your list held. He will remember who brings the people they say they will.', stay: 'He hands you the notebook before he hands it to anyone else.'},
       {id: 'ride', label: 'Just take a seat, no list', needs: {money: 2}, aff: 0, trust: 0, presence: 'inside', fx: [{money: -2}],
-        short: {label: '“I’ll make my own way.”', lines: [{who: 'organiser', text: 'Two changes and a walk. See you in there — or I won’t, and that’s fine too.'}], aff: 0, trust: 0, presence: 'late', note: 'Your own way, two changes, in at the anthem.', stay: 'He nods: the one who makes his own way.'},
+        short: {label: '“I’ll make my own way.”', lines: [{who: 'organiser', text: 'Take {transport}, then {walk}. See you in there — or I won’t, and that’s fine too.'}], aff: 0, trust: 0, presence: 'late', note: 'Your own way: {transport}, then {walk}, in at the anthem.', stay: 'He nods: the one who makes his own way.'},
         lines: [{who: 'organiser', text: 'Seat. Fine. Back row, it’s the one that rattles.'}],
         note: 'A ride, not a role. That’s allowed too.', stay: 'He nods at the rattling back row: yours.'},
       {id: 'mate', label: 'Go with your mate on the ordinary bus, like before', aff: 0, trust: 1, presence: 'late', fx: [{bond: 'mate', n: 2}],
@@ -166,7 +166,7 @@ export const RESTORE: readonly Drama[] = [
   {id: 'gx-sok-01', origin: ['GX-SOK-01', 'the-worker:lib/life/content/chapter1993galil.ts#after-soko'],
     who: 'soko', from: 14, to: 17, first: true, after: ['too-dear'], title: 'What did you actually see?',
     lines: [
-      {who: 'n', text: 'The ground drains. In the corner, on a step, a man with glasses and an exercise book. While everyone talks, he writes.'},
+      {who: 'n', text: 'The crowd drains out of {stadium}. In the corner, on a step, a man with glasses and an exercise book. While everyone talks, he writes.'},
       {who: 'soko', text: 'Do you remember who touched it last, in the first game? No? Nobody does. In a year everyone will say it was somebody else.'},
       {who: 'soko', text: 'So I write. So that somebody knows what actually happened. What did you actually see?', close: true},
     ],

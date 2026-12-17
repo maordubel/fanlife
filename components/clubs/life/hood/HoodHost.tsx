@@ -29,6 +29,7 @@ import {PeopleWork} from './PeopleWork'
 import {peopleWorkOf} from '@/lib/life/hood/people'
 import {applyPrint, readPrint} from '@/lib/life/hood/print'
 import {afterPick, castBookName, castEntry, castHere, castMeet} from '@/lib/life/hood/castBook'
+import {localVars} from '@/lib/life/hood/story/drama/local'
 import {FARES, dramaActDone, dramaById, dramaChoose, dramaFor, dramaScript, dramaStay, parseDramaEffect, type DramaOutcome} from '@/lib/life/hood/story/drama'
 import {dramaFace} from '@/lib/life/hood/story/drama/faces'
 import {WORKER_PLACES, loadWorker, workerDrama, workerFor, workerNext} from '@/lib/life/hood/story/drama/worker'
@@ -420,6 +421,9 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   const hallAfter = beats[0]
   hallBeat.current = hallAfter?.k === 'aftermath' ? 'story.m.' + hallAfter.mission + '.aftermath' : null
   const yearRef = useRef(streetYear); yearRef.current = streetYear
+  // the drama layer's local words (story/drama/local.ts): the club's end, district, walk, money, rival … in his year
+  const local = useMemo(() => ({...FARES, ...localVars(club.id, {country: club.country, year: streetYear})}), [club.id, club.country, streetYear])
+  const localRef = useRef(local); localRef.current = local
   const terraceCue = useRef({time: -100, section: 1, level: 0})
   const kidsWay = play.state.flags['love:kids']
   const names = useMemo(() => {
@@ -443,7 +447,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
   }, [level, shell.name, heroDefault, names])
   // a line made for this talk alone (the street's own words about the club's record): printed as prepared
   const saidRef = useRef<Record<string, string>>({}), talksRef = useRef<Record<string, number>>({})
-  const w = useCallback((k: string, extra: Record<string, string> = {}) => k === 'hood.name.default' ? heroDefault : k.startsWith('say:') ? saidRef.current[k] ?? '' : k.startsWith('story.') || k.startsWith('feel.') || k.startsWith('era.') ? storyWord(k, {...storyVars, ...feelVars(feelRef.current, playRef.current), ...extra}) : k.startsWith('watch.') ? watchWord(k as WatchKey, extra) : hoodWord(k, {...vars, ...extra}), [vars, storyVars, heroDefault])
+  const w = useCallback((k: string, extra: Record<string, string> = {}) => k === 'hood.name.default' ? heroDefault : k.startsWith('say:') ? saidRef.current[k] ?? '' : k.startsWith('story.') || k.startsWith('feel.') || k.startsWith('era.') ? storyWord(k, {...storyVars, ...feelVars(feelRef.current, playRef.current), ...extra}) : k.startsWith('watch.') ? watchWord(k as WatchKey, extra) : hoodWord(k, {...vars, ...(k.startsWith('dr.') || k.startsWith('ci.') ? local : {}), ...extra}), [vars, storyVars, heroDefault, local])
 
   /* the flow */
   const go = useCallback((e: ShellEvent) => {
@@ -617,7 +621,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
     if (!due) return false
     const c = castEntry(due.ci.who), name = c ? castBookName(club.id, c, hoodWord) ?? hoodWord(`hood.cb.${due.ci.who}.role`) : hoodWord(`dr.who.${due.ci.who}`)
     setPlay({...pl, state: applyEffects(st, due.fx).state}); window.setTimeout(persist, 0)
-    showBanner('major', `${name} · ${hoodWord(`ci.how.${due.how}`)}`, `“${hoodWord(`ci.${due.ci.id}`)}”`, 5200)
+    showBanner('major', `${name} · ${hoodWord(`ci.how.${due.how}`)}`, `“${hoodWord(`ci.${due.ci.id}`, localRef.current)}”`, 5200)
     return true
   }, [club.id, persist, setPlay, showBanner])
   /** what a person (or a place, `at:<place>`) has for him now: THE WORKER's own conversation first on its club, then the hood's dramas */
@@ -800,7 +804,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
       if (f) { cue('click'); playStory(f); return }
       const m = castMeet(c, st.flags)
       if (m.kind === 'scene') { sceneRef.current = m.scene; setBeats([{k: 'gesture', id: 'scene', mission: m.scene}]); go({t: 'story'}) }
-      else { cue('click'); showBanner('minor', castNameOf(c.id), hoodWord(dramaStay(c.id, st.flags) ?? m.key, FARES)) }
+      else { cue('click'); showBanner('minor', castNameOf(c.id), hoodWord(dramaStay(c.id, st.flags) ?? m.key, localRef.current)) }
       return }
     // the school (places/school.ts): his desk, the wall where the stickers change hands, the bell by the door
     if (u === 'desk') { if (deskIsHis(st.age)) go({t: 'open', to: club.things?.cards.length ? 'album' : 'bag'}); else showBanner('major', hoodWord('hood.school.desk.old'), hoodWord('hood.school.desk.old.sub')); return }
@@ -1211,7 +1215,7 @@ export function HoodHost({club, mark = null, seed = 1, time = 'dusk', clockAt, q
     { const dr = dramaRef.current; dramaRef.current = null
       const o = dr?.out
       if (o) {
-        if (o.noteKey) showBanner('minor', w('dr.after'), w(o.noteKey, FARES))
+        if (o.noteKey) showBanner('minor', w('dr.after'), w(o.noteKey))
         const nx = o.next ? workerNext(o.next, playRef.current.state, club.id) : null
         if (nx) window.setTimeout(() => { if (shellRef.current.screen === 'playing') openWorker(nx) }, 650)
         else if (o.act) { dramaActRef.current = {id: o.drama, choice: o.choice}; window.setTimeout(() => setAct(o.act), 700) }

@@ -29,6 +29,28 @@ export function fillPorted(t: string, nameOf: (who: string) => string, club: str
   return t.replace(/\{(\w+)\}/g, (m, k: string) => k === 'colour' ? col : k === 'Colour' ? col.charAt(0).toUpperCase() + col.slice(1) : nameOf(k) || m)
 }
 
+/**
+ * The clubs whose LIFE may play THE WORKER's hall talks (its basketball hall, and every talk that speaks of basketball):
+ * research manual §8 ("football and basketball where documented"; Panathinaikos "own basketball anchors", Olympiacos "own
+ * football and basketball stories"), world.json (Panathinaikos: the indoor hall beside the ground, The Indian's Tomb), and
+ * the owner's list (17.12.2026: AEK, Partizan and Fenerbahçe too). Everywhere else the hall keeps quiet: no club is given
+ * a basketball past its record does not show (Zrinjski's pack disables a basketball route outright).
+ */
+export const BASKETBALL_CLUBS: ReadonlySet<string> = new Set([WORKER_CLUB, 'olympiacos', 'panathinaikos', 'aek-athens', 'partizan-belgrade', 'fenerbahce'])
+const COURT = /basket|\bhoops?\b|euroleague|\bdunk/i
+let COURTS: Set<string> | null = null
+/** a talk of THE WORKER's hall: given at the hall, or speaking of basketball in any of its words */
+export function courtTalk(conv: string): boolean {
+  if (!DATA) return false
+  if (!COURTS) {
+    COURTS = new Set(Object.entries(DATA.talks).filter(([, t]) => t.giver === 'at:hall').map(([c]) => c))
+    for (const src of [DATA.words, DATA.ported ?? {}]) for (const [k, v] of Object.entries(src)) if (COURT.test(v)) COURTS.add(k.slice(3).split('|')[0]!)
+  }
+  return COURTS.has(conv)
+}
+/** may this club play this talk: THE WORKER's club all of it; another club the ported ones, the hall's only with basketball */
+const playsOn = (conv: string, t: WTalk, club: string): boolean => club === WORKER_CLUB || (!!t.port && (BASKETBALL_CLUBS.has(club) || !courtTalk(conv)))
+
 let DATA: WorkerData | null = null
 /** THE WORKER's conversations, once (its club only); the words join the hood's table */
 export async function loadWorker(addWords: (w: Record<string, string>) => void, club: string = WORKER_CLUB, nameOf: (who: string) => string = () => ''): Promise<WorkerData> {
@@ -37,7 +59,7 @@ export async function loadWorker(addWords: (w: Record<string, string>) => void, 
   return DATA
 }
 /** (tests and the QA stand set the data directly) */
-export const setWorker = (d: WorkerData | null): void => { DATA = d }
+export const setWorker = (d: WorkerData | null): void => { DATA = d; COURTS = null }
 export const workerReady = (): boolean => !!DATA
 
 type S = Pick<StoryState, 'flags' | 'money' | 'keeps' | 'bonds' | 'age'> & {week?: number; day?: number | string}
@@ -85,7 +107,7 @@ export function workerFor(o: {who: string; club: string; state: S; any?: boolean
   if (!DATA) return null
   if (!o.any && o.state.flags[workerDayFlag(o.who)] === today(o.state)) return null
   for (const [conv, t] of Object.entries(DATA.talks)) {
-    if (t.giver !== o.who || o.state.age < t.from || o.state.age > t.to || (o.club !== WORKER_CLUB && !t.port)) continue
+    if (t.giver !== o.who || o.state.age < t.from || o.state.age > t.to || !playsOn(conv, t, o.club)) continue
     const b = branchNow(t, conv, o.state)
     if (b !== null) return {conv, branch: b}
   }
@@ -132,7 +154,7 @@ export function workerDrama(conv: string, branch: number, s: S): (Drama & {openF
 /** the conversation a `goto` leads to, as it stands now (its first branch that holds and is not lived) */
 export function workerNext(conv: string, s: S, club: string = WORKER_CLUB): {conv: string; branch: number} | null {
   const t = DATA?.talks[conv]
-  if (!t || (club !== WORKER_CLUB && !t.port)) return null
+  if (!t || !playsOn(conv, t, club)) return null
   const b = branchNow(t, conv, s)
   return b === null ? null : {conv, branch: b}
 }

@@ -174,7 +174,7 @@ export const ARCS_GROWN: readonly Drama[] = [
     c('no', 'Say now that you can’t', [['roma', 'Good that you said before they reached the doorstep.']], 'An early no. Better than a late yes.', 'He nods: early no.', {aff: 1, trust: 1}),
   ], {needs: {has: ['scene:cb-roma']}}),
   d('roma-two-things', 'roma', 32, 48, 'Two things can be true', [...bible('roma', 'payoff'), W('C03'), W('Q05')], [
-    ['n', 'A city abroad, a long way from the ground. The night is over.'],
+    ['n', 'A city abroad, a long way from {stadium}. The night is over.'],
     ['roma', 'We lost, didn’t we.', 'close'],
   ], [
     c('glad', '“I’m still glad I came.”', [['roma', 'Two things can be true.']], 'Lost, and glad you came. Both true.', 'He says “two things” when he sees you.', {aff: 2, trust: 2, needs: {has: ['dr:roma-one-not-three']}}),
@@ -184,7 +184,7 @@ export const ARCS_GROWN: readonly Drama[] = [
 
   /* AZOULAY — the rival fan who feeds you */
   d('azoulay-plate', 'fan-azoulay', 22, 30, 'A plate after a derby', bible('fan-azoulay', 'pressure'), [
-    ['n', 'The other lot’s café, the morning after a derby. He’s behind the counter. He saw your scarf.'],
+    ['n', 'The other lot’s café, the morning after the derby with {derby}. He’s behind the counter. He saw your scarf.'],
     ['fan-azoulay', 'Sit. You lost or you won, you still eat. Eat.', 'warm'],
   ], [
     c('eat', 'Sit and eat', [['n', 'He talks about his team the whole time. You talk about yours. Neither listens. The food is very good.']], 'Breakfast with the enemy. Very good.', 'He puts a plate down before you order.', {aff: 2, trust: 1, act: 'cup-table'}),
@@ -237,7 +237,7 @@ export const ARCS_GROWN: readonly Drama[] = [
     ['yonatan', 'Ten minutes without football?'], ['hero', 'You start.'], ['yonatan', 'I’ve got a song ready.', 'close'],
   ], [
     c('listen', 'Listen to the whole song', [['n', 'It isn’t about football. It is about his father. It is very good.']], 'You listened to his song. It was about his father.', 'He plays you the next one first.', {aff: 2, trust: 2, act: 'encore-beat'}),
-    c('joke', '“We said no football. Is it about the derby?”', [['yonatan', 'You’ll never know now.'], ['n', 'He plays it anyway.']], 'You joked; he played it anyway.', 'He hums the first bar at you.', {aff: 1, trust: 1}),
+    c('joke', '“We said no football. Is it about {derby}?”', [['yonatan', 'You’ll never know now.'], ['n', 'He plays it anyway.']], 'You joked; he played it anyway.', 'He hums the first bar at you.', {aff: 1, trust: 1}),
     c('derby', 'Talk about the derby instead', [['yonatan', 'Of course.']], 'Back to the derby. He put the guitar down.', 'He talks only football with you.', {aff: -1, trust: -1}),
   ], {needs: {has: ['scene:cb-yonatan']}}),
   d('yonatan-recording', 'yonatan', 40, 48, 'Something I made', [...bible('yonatan', 'payoff'), W('A03'), W('K02')], [
