@@ -8,6 +8,9 @@ import * as THREE from 'three'
 import type {VoxelSkin} from '@/lib/life/universal/skin'
 import {doorScarfAt, type HomePlan, type Rect} from '@/lib/life/hood/places/home'
 import {placesLook, type PlacesLook} from '@/lib/life/hood/places/worker'
+import {interiorKit} from '@/lib/life/hood/places/interior'
+import {FURNITURE, surfaceMaterial} from './surfaces'
+import {dressInterior} from './homeDetail'
 
 export type HomeCtx = {
   scene: THREE.Scene; plan: HomePlan; skin: VoxelSkin; lite: boolean
@@ -16,6 +19,7 @@ export type HomeCtx = {
   /** registers a material as floor people stand on */ floor: (kind: 'boards' | 'tiles', m: THREE.MeshStandardMaterial) => THREE.MeshStandardMaterial
   banned: (hex: string) => boolean
   /** the flat by decade and by town, after THE WORKER's rooms (`lib/life/hood/places/worker.ts`) */ look?: PlacesLook
+  /** the street's year: what the flat holds (`places/interior.ts`) */ year?: number | null
 }
 
 const WOOD: Record<string, string> = {table: '#7a5234', 'kitchen-table': '#8a6a48', sideboard: '#5e3f29', desk: '#7a5a3c', cupboard: '#4f3626', counter: '#b9b2a4', stove: '#d8d4cb', sofa: '#6d5a52', bed: '#c9c2b4'}
@@ -38,6 +42,12 @@ export function dressHome(c: HomeCtx): {lights: THREE.PointLight[]; /** the scar
   const cutWall = (m: THREE.Mesh) => { low.push({m, y0: m.position.y - m.scale.y / 2, h: m.scale.y}); m.userData.role = 'cut'; return m }
   const hang = <T extends THREE.Object3D>(m: T) => { away.push(m); m.userData.role = 'cut'; return m }
   const look = c.look ?? placesLook('', null), era = look.flat.era
+  const kit = interiorKit(look.club, c.year ?? ({'80s': 1986, '90s': 1995, '00s': 2005, '10s': 2015} as const)[era])
+  // the family's furniture in its own wood, cloth and laminate (surfaces painted in code, shared by every room)
+  const surf = new Map<string, THREE.MeshStandardMaterial>()
+  const furn = (id: string, hex: string) => { const kind = FURNITURE[id]; if (!kind) return keep(std(hex, {roughness: 0.6})); const key = id + hex
+    if (!surf.has(key)) surf.set(key, keep(surfaceMaterial(std, kind === 'formica' && kit.kitchen.top === 'stone' ? 'veneer' : kind, kind === 'formica' ? (kit.kitchen.top === 'stone' ? '#b8ada0' : '#eef0ea') : hex, {lite: c.lite, repeat: kind === 'formica' ? [2, 2] : [1, 1], scale: 0.5})))
+    return surf.get(key)! }
   // the floors THE WORKER's flats stand on (`bedroom`, `living`, `kitchen`): polished terrazzo through the rooms and a
   // patterned cement tile in the kitchen round the Mediterranean, tiles in the Maghreb, boards in the north
   const floorTex = (kind: 'terrazzo' | 'cement', rep: number) => { const cv = document.createElement('canvas'); cv.width = cv.height = 256; const g = cv.getContext('2d')!
@@ -53,7 +63,7 @@ export function dressHome(c: HomeCtx): {lights: THREE.PointLight[]; /** the scar
 
   /* the walls, each a thin slab just outside the room it closes */
   // THE WORKER's rooms: grey-beige plaster gone dull with years (`bedroom`, `living`), not a warm cream
-  const plaster = keep(std('#cdc6b8', {roughness: 0.92})), cool = keep(std('#c8cfc8', {roughness: 0.9})), paper = keep(std('#c2b8a7', {roughness: 0.95}))
+  const plaster = keep(std(kit.walls.plaster, {roughness: 0.92})), cool = keep(std('#c8cfc8', {roughness: 0.9})), paper = keep(std('#c2b8a7', {roughness: 0.95}))
   // ONE look (owner, 7.12.2026 19:51): the flat's walls wear the street's own plaster (Scenario PATINA plaster, the set the
   // street's flanks wear, look/flank.ts), laid in world space so a metre of wall is a metre of plaster on every wall
   if (typeof document !== 'undefined') { const L = new THREE.TextureLoader(), PL = '/life/town/tex/scn/plaster', tex = (k: string, srgb: boolean) => L.loadAsync(`${PL}/${k}-512.webp`).then(t => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.anisotropy = 4; return keep(t) })
@@ -95,7 +105,7 @@ vRoughnessMapUv = hwUv;
     put(mat, back === 'x0' ? {...b, x1: b.x0 + 0.04} : back === 'x1' ? {...b, x0: b.x1 - 0.04} : back === 'z0' ? {...b, z1: b.z0 + 0.04} : {...b, z0: b.z1 - 0.04}, y + 0.48, y + 0.9) }
   const darkM0 = keep(std('#2a2622', {roughness: 0.7}))
   for (const b of p.things) {
-    const m = wood(WOOD[b.id] ?? '#7a5a3c')
+    const m = furn(b.id, b.id === 'bed' || b.id === 'table' ? kit.wood : (WOOD[b.id] ?? kit.wood))
     if (b.id === 'tv') { // the set of the decade: a cabinet set, a CRT on a stand, a bigger CRT, a flat screen
       const tv = look.flat.tv, top = y + b.h, cx = (b.x0 + b.x1) / 2, zb = b.z0 + 0.05
       put(m, b, y, top).castShadow = true
@@ -124,11 +134,11 @@ vRoughnessMapUv = hwUv;
       const sm = look.flat.spread === 'check' ? std('#ffffff', {roughness: 0.95, map: (() => { const cv = document.createElement('canvas'); cv.width = cv.height = 64; const g = cv.getContext('2d')!; g.fillStyle = '#e9e2d2'; g.fillRect(0, 0, 64, 64); g.globalAlpha = 0.75; g.fillStyle = spread; for (let i = 0; i < 4; i++) { g.fillRect(i * 16, 0, 8, 64); g.fillRect(0, i * 16, 64, 8) } const t = keep(new THREE.CanvasTexture(cv)); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3, 2); return t })()}) : std(spread, {roughness: 0.9})
       put(keep(sm), {x0: b.x0 + 0.7, x1: b.x1 - 0.04, z0: b.z0 + 0.04, z1: b.z1 - 0.04}, y + 0.48, y + 0.5)
     } else if (b.id === 'sofa') {
-      const cloth = keep(std('#6d5a52', {roughness: 0.95}))
+      const cloth = keep(surfaceMaterial(std, kit.year < 1995 ? 'velour' : 'weave', kit.sofa, {lite: c.lite, repeat: [3, 3], scale: 0.4}))
       put(cloth, {...b, x0: b.x0 + 0.22}, y + 0.12, y + 0.44); put(cloth, {...b, x1: b.x0 + 0.24}, y + 0.12, y + 0.86)
       put(cloth, {...b, z1: b.z0 + 0.16}, y + 0.12, y + 0.62); put(cloth, {...b, z0: b.z1 - 0.16}, y + 0.12, y + 0.62); legs(b, 0.12, m, 0.06)
     } else if (b.id === 'counter') {
-      put(keep(std('#e3ddcf', {roughness: 0.85})), {...b, z0: b.z0 + 0.04, z1: b.z1 - 0.04}, y, y + b.h - 0.04); put(keep(std('#6a5a4a', {roughness: 0.5})), b, y + b.h - 0.04, y + b.h)
+      put(keep(std('#e3ddcf', {roughness: 0.85})), {...b, z0: b.z0 + 0.04, z1: b.z1 - 0.04}, y, y + b.h - 0.04); put(furn('kitchen-table', '#eef0ea'), b, y + b.h - 0.04, y + b.h)
     } else if (b.id === 'stove') {
       put(keep(std('#e8e4da', {roughness: 0.5})), b, y, y + b.h - 0.03); put(keep(std('#2c2c2e', {roughness: 0.4})), b, y + b.h - 0.03, y + b.h)
       put(keep(std('#cdd3cb', {roughness: 0.8})), {x0: b.x0, x1: b.x0 + 0.35, z0: b.z0, z1: b.z1}, y + 1.5, y + 2.1)
@@ -141,7 +151,6 @@ vRoughnessMapUv = hwUv;
   }
   // the radio on the sideboard, the paper on the table, the pennant over his bed (the one thing here in the club's colour)
   const sb = p.things.find(b => b.id === 'sideboard')!, tb = p.things.find(b => b.id === 'table')!, bd = p.things.find(b => b.id === 'bed')!
-  put(keep(std('#3a2f28', {roughness: 0.5})), {x0: sb.x0 + 0.08, x1: sb.x0 + 0.4, z0: sb.z0 + 0.4, z1: sb.z0 + 0.95}, y + sb.h, y + sb.h + 0.3)
   put(keep(std('#ece6d6', {roughness: 0.95})), {x0: tb.x0 + 0.3, x1: tb.x0 + 0.85, z0: tb.z0 + 0.25, z1: tb.z0 + 0.65}, y + tb.h, y + tb.h + 0.015)
   const penn = c.banned(c.skin.p) ? '#f3efe6' : c.skin.p
   put(keep(std(penn, {roughness: 0.8})), {x0: bd.x0 + 0.5, x1: bd.x0 + 1.4, z0: bd.z0 - 0.02, z1: bd.z0 + 0.02}, y + 1.5, y + 1.95)
@@ -261,6 +270,10 @@ vRoughnessMapUv = hwUv;
   /* a window in the back wall of each room, lit from outside by day and from inside by night */
   const glass = keep(std('#eef3f7', {emissive: new THREE.Color('#dfe9f2'), emissiveIntensity: 0.9, roughness: 0.3}))
   for (const id of ['living', 'kitchen', 'room'] as const) { const q = R[id], zc = (q.z0 + q.z1) / 2; put(glass, {x0: q.x0 - 0.02, x1: q.x0 + 0.02, z0: zc - 0.7, z1: zc + 0.7}, y + 1.0, y + 2.1) }
+
+  // the decade and the town in the rooms: windows and shutters, the dado and the kitchen's tiles, the radio, the phone,
+  // the lamp, the heater, the album and the tapes (`homeDetail.ts`)
+  dressInterior({scene, plan: p, kit, std, keep, lite: c.lite, put, hang, cutWall, all})
 
   const lights: THREE.PointLight[] = []
   for (const id of ['living', 'kitchen', 'room'] as const) { const q = R[id], l = new THREE.PointLight('#ffe2bd', id === 'living' ? 26 : 16, 11, 1.7); l.position.set((q.x0 + q.x1) / 2, top - 0.5, (q.z0 + q.z1) / 2); scene.add(l); lights.push(l) }
