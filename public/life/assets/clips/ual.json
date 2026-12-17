@@ -1,0 +1,123 @@
+{
+ "source": "https://quaternius.itch.io/universal-animation-library",
+ "pack": "Universal Animation Library [Standard] v3.0 (16.6.2026)",
+ "licence": "CC0-1.0",
+ "file": "UAL1_Standard.glb",
+ "sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+ "fps": 20,
+ "bytes": 423160,
+ "clips": [
+  {
+   "name": "ual_crouch",
+   "source": "Crouch_Idle_Loop",
+   "seconds": 2.933,
+   "frames": 60,
+   "loop": true,
+   "speed": 0
+  },
+  {
+   "name": "ual_dance",
+   "source": "Dance_Loop",
+   "seconds": 1,
+   "frames": 21,
+   "loop": true,
+   "speed": 0
+  },
+  {
+   "name": "ual_fix_kneel",
+   "source": "Fixing_Kneeling",
+   "seconds": 5.2,
+   "frames": 105,
+   "loop": false,
+   "speed": 0
+  },
+  {
+   "name": "ual_idle",
+   "source": "Idle_Loop",
+   "seconds": 2.5,
+   "frames": 51,
+   "loop": true,
+   "speed": 0
+  },
+  {
+   "name": "ual_idle_talk",
+   "source": "Idle_Talking_Loop",
+   "seconds": 2.933,
+   "frames": 60,
+   "loop": true,
+   "speed": 0
+  },
+  {
+   "name": "ual_interact",
+   "source": "Interact",
+   "seconds": 2,
+   "frames": 41,
+   "loop": false,
+   "speed": 0
+  },
+  {
+   "name": "ual_jog",
+   "source": "Jog_Fwd_Loop",
+   "seconds": 0.933,
+   "frames": 20,
+   "loop": true,
+   "speed": 5.62
+  },
+  {
+   "name": "ual_pickup",
+   "source": "PickUp_Table",
+   "seconds": 0.833,
+   "frames": 18,
+   "loop": false,
+   "speed": 0
+  },
+  {
+   "name": "ual_push",
+   "source": "Push_Loop",
+   "seconds": 2.667,
+   "frames": 54,
+   "loop": true,
+   "speed": 0.315
+  },
+  {
+   "name": "ual_sit_idle",
+   "source": "Sitting_Idle_Loop",
+   "seconds": 1.667,
+   "frames": 34,
+   "loop": true,
+   "speed": 0
+  },
+  {
+   "name": "ual_sit_talk",
+   "source": "Sitting_Talking_Loop",
+   "seconds": 2.933,
+   "frames": 60,
+   "loop": true,
+   "speed": 0
+  },
+  {
+   "name": "ual_sprint",
+   "source": "Sprint_Loop",
+   "seconds": 0.667,
+   "frames": 14,
+   "loop": true,
+   "speed": 8.655
+  },
+  {
+   "name": "ual_walk_formal",
+   "source": "Walk_Formal_Loop",
+   "seconds": 1.333,
+   "frames": 28,
+   "loop": true,
+   "speed": 1.023
+  },
+  {
+   "name": "ual_walk",
+   "source": "Walk_Loop",
+   "seconds": 1.333,
+   "frames": 28,
+   "loop": true,
+   "speed": 1.023
+  }
+ ]
+}

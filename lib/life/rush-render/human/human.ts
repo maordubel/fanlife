@@ -14,7 +14,8 @@ import type {Gesture, Pose} from '../figure'
 import {CAST_LITE, charNow, loadChar, loadLook, STAND_IN, type CastId, type CharAsset, type Layer, type LookRow} from './kit'
 import {reachTwoBone} from './ik'
 import {MOOD_ROWS, speak, U, UNITS} from './face'
-import {castWear} from './castWear'
+import {castWear, type Mien} from './castWear'
+import {motionFor, type Motion} from './motion'
 import {makeAccessories} from './accessories'
 import {portrait, tailor} from './portrait'
 import {detail, surface} from './finish'
@@ -45,6 +46,8 @@ type Live = {sp: number; ph: number; yaw: number; yr: number; hy: number; hx: nu
   bend: number; ikR: number; ikL: number; gName: string; gT: number; face: Float32Array; kick: number}
 export type Human = {
   identity?: ReturnType<typeof portrait>
+  /** how he carries himself: his walk, his idle, chest, chin, lean, the swing of his hips (motion.ts) */
+  motion?: Motion
   root: THREE.Group; o: HumanOptions; cast: CastId; asset: CharAsset | null; model: THREE.Object3D | null; classic: THREE.Group | null; fallback: () => THREE.Group
   mixer: THREE.AnimationMixer | null; acts: Map<string, Act>; b: Record<string, THREE.Object3D>; qb: Record<string, THREE.Quaternion>; qi: Record<string, THREE.Quaternion>
   mem: {b: THREE.Object3D; base: THREE.Quaternion; last: THREE.Quaternion}[]; morph: {inf: number[]; i: number}[][]; mouth: THREE.Object3D[]; tails: THREE.Object3D[]; /** the stand-in's far tier, one merged mesh (`mergeFigure`) */ merged?: THREE.Mesh | null; /** what reads only up close (brows, lashes, eyes, mouth, catch-lights): off the camera's layer past FINE metres */ fine: THREE.Object3D[]; far: boolean; pack: THREE.Object3D | null; scarf: THREE.Object3D[]; blob: THREE.Object3D | null
@@ -232,6 +235,10 @@ export function createTroupe(x: {streetLight?: boolean; max: number; lite: boole
     const own = o.face && !a.look ? 'cast:' + o.face : null
     if (own) { geometryCache = characterShapes.get(own) ?? new Map(); characterShapes.set(own, geometryCache) }
     h.identity = x.streetLight || a.look || own ? portrait(model, own ?? a.id, geometryCache, mature) : undefined
+    // his body language: a cast person's from his temperament, the family's from the script, the street's varied (never the player's)
+    { const rank = o.rank ?? 2, street: Mien[] = ['warm', 'kind', 'dry', 'tired', 'eager', 'sly', 'busy', 'dreamy', 'proud', 'shy']
+      const mien = o.face ? castWear(o.face)?.mien : rank >= 2 ? street[Math.floor(h.s.seed * 7.3) % street.length] : undefined
+      h.motion = rank === 0 ? undefined : motionFor({mien, body: h.cast, look: a.look ? a.id : undefined}) }
     { const wear = wearOf(h, a), hat = wear.has('Acc_cap_flat') || wear.has('Acc_beanie'), hasHat = !!model.getObjectByName('Hair_hat'), two = wear.has('Hair2') && !hat && !!model.getObjectByName('Hair2')
       model.traverse(n => {
         if (x.streetLight && n.name === 'Acc_backpack') n.visible = false // the fitted chest bag below follows the walk
@@ -446,12 +453,14 @@ function act(h: Human, name: string, layer: Layer): Act | null {
   let A = h.acts.get(key)
   if (A === undefined) {
     const clip = h.asset!.clip(name, layer); if (!clip || !h.mixer) return null
-    const a = h.mixer.clipAction(clip), once = ONCE.has(name), manual = name === 'walk' || name === 'run' || name === 'carry'
+    const a = h.mixer.clipAction(clip), once = ONCE.has(name), manual = name === 'walk' || name === 'run' || name === 'carry' || GAIT_CLIPS.has(name)
     if (once) { a.setLoop(THREE.LoopOnce, 1); a.clampWhenFinished = true }
     A = {a, w: 0, want: 0, once, manual, dur: clip.duration, on: false}; h.acts.set(key, A)
   }
   return A
 }
+/** captured gaits played by the ground covered, not the clock */
+const GAIT_CLIPS = new Set(['ual_walk', 'ual_walk_formal', 'ual_jog'])
 const want = (h: Human, name: string, layer: Layer, w: number) => { const A = act(h, name, layer); if (A && w > A.want) A.want = w }
 /** a turn in the figure's own axes (x down/forward, y to his left, z a tilt) laid on a bone after the clips */
 function turn(h: Human, bone: string, x: number, y: number, z: number): void {
@@ -478,9 +487,13 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
   // the body's own turning: a head leads a turn
   { let d = h.root.rotation.y - S.yaw; d = Math.atan2(Math.sin(d), Math.cos(d)); S.yaw = h.root.rotation.y; S.yr += ((live ? clamp(d / dt, -6, 6) : 0) - S.yr) * ez(8) }
   /* the legs: idle ↔ walk ↔ run by the pace, the stride played by the ground covered */
-  const nat = a.stride.walk * sc / a.stride.walkT, natR = a.stride.run * sc / a.stride.runT
+  // his own walk and run where they have arrived (motion.ts), LIFE's captured stride otherwise
+  const M = h.motion, gw = M && M.walk !== 'walk' ? a.gait(M.walk) : null, gr = M && M.run !== 'run' ? a.gait(M.run) : null
+  const walkName = gw ? M!.walk : 'walk', runName = gr ? M!.run : 'run', strideK = M?.stride ?? 1
+  const wLen = (gw?.len ?? a.stride.walk) * strideK, wDur = gw?.dur ?? a.stride.walkT, rLen = (gr?.len ?? a.stride.run) * strideK, rDur = gr?.dur ?? a.stride.runT
+  const nat = wLen * sc / wDur, natR = rLen * sc / rDur
   const moving = smooth(0.08, 0.5, sp / nat), run = smooth(nat * 1.25, Math.max(nat * 1.9, natR * 0.8), sp)
-  const len = (a.stride.walk + (a.stride.run - a.stride.walk) * run) * sc, natNow = nat + (natR - nat) * run
+  const len = (wLen + (rLen - wLen) * run) * sc, natNow = nat + (natR - nat) * run
   if (live) S.ph = (S.ph + dt * sp / (len * clamp(sp / natNow, 0.7, 1.3))) % 1
   const sit = st.sit || st.ride, kneel = Math.max(st.kneel ?? 0, st.knees ? 1 : 0, (st.crouch ?? 0) * 0.6)
   const still = 1 - moving
@@ -490,7 +503,8 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
   for (const A of h.acts.values()) A.want = 0
   // a child riding on somebody's shoulders holds on and waves (the pair's own clip), not a chair's sit
   if (st.ride && a.clip('child_on_shoulders_rider', 'full')) want(h, 'child_on_shoulders_rider', 'full', 1)
-  else if (sit) want(h, 'sit', 'full', 1)
+  // seated and talking: the library's seated talk, hands and all, once he is down (the stand-to-sit clip brings him down)
+  else if (sit) { const sitTalk = (st.talk || (st.speak ?? 0) > 0.2) && !!a.clip('ual_sit_talk', 'full'); want(h, sitTalk ? 'ual_sit_talk' : 'sit', 'full', 1) }
   else if (kneel > 0) want(h, 'crouch_to_child', 'full', kneel)
   // a kick at the ball: the captured kick, once each time it starts (the hand-turned thigh is the code-built figure's)
   const kickClip = gest === 'kick' && !!a.clip('kick_ball', 'full')
@@ -505,11 +519,14 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
   else if (st.carry) { upName = 'carry'; up = 1 }
   else if (st.ticket) { upName = 'talk_2'; up = 0.8 }
   else if (gest && CLIP[gest]) { upName = CLIP[gest]![0]; up = CLIP[gest]![1] }
+  // a person who talks talks with his hands too, when nothing else has them (the library's talking idle)
+  else if ((st.talk || (st.speak ?? 0) > 0.2) && still > 0.5 && a.clip('ual_idle_talk', 'up')) { upName = 'ual_idle_talk'; up = 0.7 }
   if (sit && upName === 'cheer') full = 0.35
   const lo = kickClip && !sit ? 0 : 1 - (sit ? 1 : kneel), bodyUp = (1 - full) * (1 - up)
   const pw = hasPair ? moving : 0
-  want(h, 'idle', 'lo', lo * (1 - moving)); want(h, 'walk', 'lo', lo * moving * (1 - run) * (1 - pw)); want(h, 'run', 'lo', lo * moving * run * (1 - pw))
-  want(h, 'idle', 'up', bodyUp * (1 - moving)); want(h, 'walk', 'up', bodyUp * moving * (1 - run) * (1 - pw)); want(h, 'run', 'up', bodyUp * moving * run * (1 - pw))
+  const idleName = M && M.idle !== 'idle' && a.clip(M.idle, 'lo') ? M.idle : 'idle'
+  want(h, idleName, 'lo', lo * (1 - moving)); want(h, walkName, 'lo', lo * moving * (1 - run) * (1 - pw)); want(h, runName, 'lo', lo * moving * run * (1 - pw))
+  want(h, idleName, 'up', bodyUp * (1 - moving)); want(h, walkName, 'up', bodyUp * moving * (1 - run) * (1 - pw)); want(h, runName, 'up', bodyUp * moving * run * (1 - pw))
   if (hasPair) want(h, pairWalk!, 'full', pw)
   if (upName) want(h, upName, ARMS.has(upName) ? 'arms' : 'up', up * (1 - full) + (sit || kneel ? up * full : 0))
   const hand = gest ? HANDSHAPE[gest] : undefined
@@ -534,14 +551,16 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
   const lean = (st.lean ?? 0) + S.bend * 0.5 + (st.stumble ? -0.25 : 0)
   if (S.gName !== (gest ?? '')) { S.gName = gest ?? ''; S.gT = 0 } else S.gT += dt
   const laugh = gest === 'laugh' || st.mood === 'laugh' ? 1 : 0, shake = laugh * Math.sin(t * 13 + S.seed)
-  turn(h, 'spine_01', lean * 0.5, 0, 0)
-  turn(h, 'spine_02', lean * 0.5 - laugh * 0.03, 0, 0)
+  // his carriage over every clip: the lean into his walk, the chest he holds, the swing of his hips with each step
+  const carry = M ? M.lean * (0.6 + 0.4 * moving) : 0, chest = M?.chest ?? 0, hips = M ? Math.sin(S.ph * Math.PI * 2) * M.swagger * moving : 0
+  turn(h, 'spine_01', lean * 0.5 + carry * 0.5, hips, 0)
+  turn(h, 'spine_02', lean * 0.5 - laugh * 0.03 + carry * 0.5 - chest * 0.5, -hips * 0.6, 0)
   const wantY = clamp(st.lookY ?? 0, -1.25, 1.25), wantX = clamp(st.lookDown ?? 0, -0.6, 0.7)
   S.hy += (wantY - S.hy) * ez(5.5); S.hx += (wantX - S.hx) * ez(5)
   const micro = (st.gaze ? 0.3 : 1) * still
   const nod = gest === 'nod' ? Math.sin(S.gT * 7.5) * 0.16 * Math.exp(-S.gT * 0.8) + 0.02 : 0
   const headY = S.hy + clamp(S.yr * 0.2, -0.45, 0.45) + (Math.sin(t * 0.31 + S.seed) * 0.06 + Math.sin(t * 0.83 + S.seed) * 0.025) * micro
-  const headX = S.hx - S.bend * 0.3 + nod - laugh * 0.1 + shake * 0.02 + (st.mood === 'proud' ? -0.07 : 0) + Math.sin(t * 0.43 + S.seed * 2) * 0.025 * micro
+  const headX = S.hx - S.bend * 0.3 - (M ? M.chin + M.lean * 0.6 : 0) + nod - laugh * 0.1 + shake * 0.02 + (st.mood === 'proud' ? -0.07 : 0) + Math.sin(t * 0.43 + S.seed * 2) * 0.025 * micro
   const tilt = (st.mood === 'warm' || st.mood === 'smile' ? 0.05 : 0) * Math.sin(S.seed) + Math.sin(t * 0.27 + S.seed) * 0.02 * micro
   turn(h, 'spine_03', breath + shake * 0.012, headY * 0.14, 0)
   turn(h, 'neck_01', headX * 0.4, headY * 0.36, tilt * 0.5)
