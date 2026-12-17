@@ -60,7 +60,7 @@ describe('the master script', () => {
     // THE WORKER's club stays on its club: elsewhere only the club's own archive rows and album may name those words (ids in
     // code spans, a conversation's or a flag's, are identifiers of the code, not words of the script)
     if (t.club !== HTA) {
-      const own = text.split('\n').filter(l => /^- \*\*(Date|As recorded|Source|The first leg|YouTube|More of the same night|Our film)\b/.test(l) || l.startsWith('**Who he may meet') || l.startsWith('**The night it belongs to')).join('\n')
+      const own = text.split('\n').filter(l => /^- \*\*(Date|As recorded|Source|The first leg|YouTube|More of the same night|Our film)\b/.test(l) || l.startsWith('**Who he may meet') || l.startsWith('**The night it belongs to') || /^### \d+ \w+ \d{4} · (title|final|europe|derby|rout) · /.test(l)).join('\n')
       const leaks = KNOWN_LEAKS.map(k => DATA.words[k]!)
       for (const m of noTicks(text.split('\n').filter(l => !own.includes(l) && !leaks.some(x => l.includes(x))).join('\n')).matchAll(HTA_ONLY)) {
         const ok = own.toLowerCase().includes(m[0].toLowerCase()) || (t.club === 'hapoel-petah-tikva' && /^Hapoel$/i.test(m[0]))

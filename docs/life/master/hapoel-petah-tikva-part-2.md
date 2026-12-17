@@ -1,5 +1,2545 @@
 # LIFE — THE MASTER SCRIPT · Hapoel Petah Tikva · part 2
 
+#### The Man at the Fan Shop · `gig-order-shop-a3-hall` · age 6–9 (1990)
+
+*At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The club shop at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:order-shop`
+  > *You've done this one today. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a3-hall`
+  > *Someone's already on it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *The shopkeeper waves a note from the shop door: “A customer wants a shirt from one season, exactly as it was. You know this stuff better than me.”*
+  - **Job: take the order — up to 1 coin · about 45 min** `do`
+  - **Not now.** `later`
+
+#### The news stand · `gig-papers-round-a3-hall` · age 6–7 (1990)
+
+*At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:papers-round`
+  > *You've done that today already. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a3-hall`
+  > *Someone's already doing it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *A bundle tied with string, three floors with no lift, and one dog you already know how to step over.*
+  - **Job: “Can I deliver? I know all the buildings.” — up to 1 coin · about 45 min** `do`
+  - **Not now.** `later`
+
+#### The Big Kids on the Pitch · `gig-penalty-contest-a2-alley` · age 6–7 (1990)
+
+*At The pitch · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The pitch at 15:40 (afternoon), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:penalty-contest`
+  > *You've done this one today. There's more tomorrow.*
+
+- **Branch 2** — when: always
+  > *They stand two wooden poles a goal apart, and one of the big kids goes in net. “Five kicks. Show us what you've got.”*
+  - **Five kicks. No money — for the name.** `do`
+  - **Not now.** `later`
+
+#### The Big Kids on the Pitch · `gig-penalty-contest-a3-hall` · age 6–7 (1990)
+
+*At The pitch · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The pitch at 15:40 (afternoon), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:penalty-contest`
+  > *You've done this one today. There's more tomorrow.*
+
+- **Branch 2** — when: always
+  > *They stand two wooden poles a goal apart, and one of the big kids goes in net. “Five kicks. Show us what you've got.”*
+  - **Five kicks. No money — for the name.** `do`
+  - **Not now.** `later`
+
+#### The Lads on the Pitch · `gig-rumble-pitch-a3-hall` · age 6–7 (1990)
+
+*At The pitch · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The pitch at 15:40 (afternoon), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:rumble-pitch`
+  > *You've done this one today. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a3-hall`
+  > *Someone's already on it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *On the asphalt by the crossbar, someone waves a deck of player cards: “Royal Rumble. Five against five, from the cards. Losers buy the ice lollies.”*
+  - **Bet: take the bet — up to 1 coin · about 30 min** `do`
+  - **Not now.** `later`
+
+#### The Stall on the Way · `gig-seeds-route-a3-hall` · age 6–7 (1990)
+
+*At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:seeds-route`
+  > *You've done this one today. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a3-hall`
+  > *Someone's already on it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *A crate on a stool, brown paper bags, and a whole street walking one way. “Stand here and shout. I'll be back.”*
+  - **Job: sell seeds to people walking to the match. — up to 1 coin · about 30 min** `do` · mini-game “The window”
+  - **Not now.** `later`
+
+#### The Box of Scarves · `gig-sell-scarves-a3-hall` · age 6–7 (1990)
+
+*At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:sell-scarves`
+  > *You've done this one today. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a3-hall`
+  > *Someone's already on it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *A cardboard box, scarves folded in three rows, and one flag on a stick. They come in waves.*
+  - **Job: stand with the box before they go in. — up to 1 coin · about 40 min** `do` · mini-game “The window”
+  - **Not now.** `later`
+
+#### The neighbour from the third floor · `gig-shopping-neighbour-a2-alley` · age 6–7 (1990)
+
+*At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:shopping-neighbour`
+  > *You've done that today already. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a2-alley`
+  > *Someone's already doing it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *Two cloth bags, one with a watermelon. She didn't say thanks at first, she said “hold it from underneath”.*
+  - **Job: “Need a hand? That's heavy.” — up to 1 coin · about 20 min** `do` · mini-game “The route”
+  - **Not now.** `later`
+
+#### The waiter · `gig-sweep-allenby-a3-hall` · age 6–7 (1990)
+
+*At The hall · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The hall at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:sweep-allenby`
+  > *You've done that today already. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a3-hall`
+  > *Someone's already doing it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *A broom behind the door, and everything the city's dropped here since yesterday.*
+  - **Job: “Sweep up before they get here?” — up to 1 coin · about 40 min** `do`
+  - **Not now.** `later`
+
+#### The doorman · `gig-sweep-hall-a3-hall` · age 6–7 (1990)
+
+*At The pitch · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The pitch at 15:40 (afternoon), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:sweep-hall`
+  > *You've done that today already. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a3-hall`
+  > *Someone's already doing it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *He gives you a broom taller than you and says: “Top row down. Not the other way.”*
+  - **Job: “Can I clean? After the game.” — up to 1 coin · about 70 min** `do` → The usher: trust +1 · mini-game “The counter”
+  - **Not now.** `later`
+
+#### The Car Park Under the Building · `gig-wash-cars-a3-hall` · age 6–7 (1990)
+
+*At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:wash-cars`
+  > *You've done this one today. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a3-hall`
+  > *Someone's already on it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *A bucket from the balcony, an old sponge, and water that runs out halfway through the second one.*
+  - **Job: wash two cars. Bucket, sponge, cash. — up to 1 coin · about 60 min** `do` · mini-game “The old shirt”
+  - **Not now.** `later`
+
+#### `gutter-coin` · age 6–9 (1990)
+
+*At Home · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *Something shiny between the paving stone and the root of the ficus.*
+  > *A coins. Yours now.*
+  > *You got 1 coin*
+  - On opening: +1 coins · the life remembers `wk:found:coin`
+
+#### Shlomo from the kiosk · `kiosk-bottles` · age 6–9 (1990)
+
+*With Shlomo · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Kiosk corner at 10:20 (morning), medium on Shlomo for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *He counts them with a finger, one-two-three, and takes coins out of a tin box.*
+  > **Shlomo:** “Tell your mum she's always right.”
+  > *You got 1 coin*
+  - On opening: +1 coins · the life remembers `wk:chore:done`
+
+#### Shlomo from the kiosk · `kiosk-card` · age 6–9 (1990)
+
+*With Shlomo · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Kiosk corner at 10:20 (morning), medium on Shlomo for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *A small paper packet, red, with a ball printed on it. You tear the corner with your teeth.*
+  > **Shlomo:** “Don't open it on my counter. And bring me your doubles, I'm collecting for my grandson.”
+
+#### `kiosk-counter` · age 6–9 (1990)
+
+*At Home · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *A sticky counter, a tin box of coins, and a fan that doesn't work.*
+
+#### `kiosk-look` · age 6–9 (1990)
+
+*At Home · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *Papers, gum, fizzy drinks. The red sign's faded by the sun.*
+
+#### Shlomo from the kiosk · `kiosk-man` · age 6–9 (1990)
+
+*With Shlomo · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Kiosk corner at 10:20 (morning), medium on Shlomo for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > **Shlomo:** “Go on, what d'you want. At half three I'm locking up — it's on the telly today, live.”
+  - **I brought bottles.** `bottles` (only when has `bottle`) · then `kiosk-bottles`
+  - **A paper. 1 coin.** `paper` (only when holds at least 1 coins) · then `kiosk-paper`
+  - **A Supergoal packet. 1 coin.** `card` (only when holds at least 1 coins) · then `kiosk-card`
+  - **Just looking.** `nothing`
+
+#### Shlomo from the kiosk · `kiosk-paper` · age 6–9 (1990)
+
+*With Shlomo · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Kiosk corner at 10:20 (morning), medium on Shlomo for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *Friday's paper, folded, sports page facing out.*
+  > *A photo of a player mid-leap, and under it small lines you read too slowly.*
+  > *Paper*
+  - On opening: -1 coins
+
+#### Dad · `kobi-found` · age 6–9 (1990)
+
+*With Dad · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on Dad for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `rachel:knows`
+  > *He finds you before you find him. He's been looking.*
+  > **Dad:** “Mum told me.”
+  > *He doesn't raise his voice. He lowers it, and that's much worse.*
+  > **Dad:** “Look at me. Let me see you're in one piece.”
+  > *Then he hugs you too hard, and doesn't say anything for a long time.*
+  - On opening: the life remembers `wk:found:kobi` · Dad: trust +1 · Dad: fondness +1 · Dad: fondness +1 · Dad remembers: came anyway · keeps “Something he gave you to keep” in the Box
+  - Then: `kobi-shoulders-1986`
+
+- **Branch 2** — when: Dad remembers promised to wait
+  > *He turns round with everyone else and then stops, because something on the step below is out of place.*
+  > **Dad:** “You promised me.”
+  > *You don't answer. There's nothing to answer.*
+  > *He takes you in both hands, lifts you up to his height, and is in no hurry to put you down.*
+  > **Dad:** “I was wrong. Not you.”
+  - On opening: the life remembers `wk:found:kobi` · Dad: fondness +1 · Dad: fondness +1 · Dad: fondness +1 · Dad remembers: broke the promise · keeps “Something he gave you to keep” in the Box
+  - Then: `kobi-shoulders-1986`
+
+- **Branch 3** — when: has `entry:name`
+  > *He already knows. Someone told him ten minutes ago that a kid was asking for him at the gate.*
+  > **Dad:** “They told me there's a kid here asking for me by name.”
+  > *He tries to look angry. He can't, because everyone round him is watching you two.*
+  > **Dad:** “Mum's going to kill us both.”
+  - On opening: the life remembers `wk:found:kobi` · Dad: fondness +1 · Dad: fondness +1 · reputation +1 · keeps “Something he gave you to keep” in the Box
+  - Then: `kobi-shoulders-1986`
+
+- **Branch 4** — when: has `lied:rachel`
+  > *He turns, and for a moment his face doesn't understand what it's seeing.*
+  > **Dad:** “How…”
+  > *Then he remembers to ask the second question, and that's the hard one.*
+  > **Dad:** “What did you tell Mum?”
+  > *You look at your shoes. He doesn't ask again.*
+  - On opening: the life remembers `wk:found:kobi` · Dad: fondness +1 · Dad: trust -1 · Dad: fondness +1 · Dad remembers: came anyway · keeps “Something he gave you to keep” in the Box
+  - Then: `kobi-shoulders-1986`
+
+- **Branch 5** — when: always
+  > *He's standing with his back to you, hands on his head, shouting something at the air.*
+  > *Then he turns round.*
+  > *He doesn't shout at you. He doesn't ask how you got here.*
+  > *He lifts you into the air, and it takes him a second too long to put you back down.*
+  > **Dad:** “I told you another year or two.”
+  > **Dad:** “I was wrong.”
+  - On opening: the life remembers `wk:found:kobi` · Dad: fondness +1 · keeps “Something he gave you to keep” in the Box
+  - Then: `kobi-shoulders-1986`
+
+#### Dad · `kobi-morning` · age 6–9 (1990)
+
+*With Dad · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on Dad for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `asked:ticket` and close to Dad
+  > **Dad:** “You again.”
+  > *He folds the paper in half and turns the radio down, and it takes him too long.*
+  > **Dad:** “Not today. Here, get yourself a fizzy drink at Shlomo's. And stay home.”
+  > *Dad gave you 1 coin*
+  - On opening: +1 coins · the life remembers `wk:kobi:softened` · Dad: fondness +1
+
+- **Branch 2** — when: has `life:a7:lied` and none of (has `kobi:lie-met`)
+  > **Dad:** “I spoke to Eran's dad.”
+  > *He adds nothing. He turns a page of the paper, and the page is loud.*
+  > **Dad:** “He's working today. But you knew that.”
+  - On opening: the life remembers `wk:kobi:lie-met` · Dad: trust -1 · Dad: fondness +1 · Dad remembers: caught the lie
+
+- **Branch 3** — when: has `life:a7:bargained` and none of (has `kobi:car-met`)
+  > **Dad:** “The car's still dirty, by the way.”
+  > *He says it to the paper. It's almost a smile, and it isn't yet.*
+  > **Dad:** “Not today, Noam. Wash it next week.”
+  - On opening: the life remembers `wk:kobi:car-met` · Dad: fondness +1
+
+- **Branch 4** — when: has `life:a7:promised`
+  > **Dad:** “I said “we'll see”.”
+  > *He doesn't look at you. Last week's “we'll see” ran out this morning, without anyone saying it out loud.*
+  > **Dad:** “Not today, Noam.”
+  - On opening: Dad remembers: maybe ran out
+
+- **Branch 5** — when: has `asked:ticket`
+  > **Dad:** “Last week I said no. Don't start again.”
+  > *He's not angry. He just doesn't budge.*
+
+- **Branch 6** — when: has `life:a7:silent` and none of (has `asked:ticket`; has `kobi:quiet-again`)
+  > **Dad:** “You didn't ask all week.”
+  > *He says it like that surprises him more than any question. The paper stays open on the same page.*
+  - **Ask now: “Take me with you.”** `ask` · then `kobi-refuse`
+  - **Don't ask today either.** `leave` → the life remembers `wk:kobi:quiet-again` · Dad remembers: still did not ask
+
+- **Branch 7** — when: has `knows:match`
+  > **Dad:** “Give me five minutes' peace to read, go on.”
+  - **Take me with you.** `ask` · then `kobi-refuse`
+  - **Let him read** `leave`
+
+- **Branch 8** — when: always
+  > *Dad in the armchair, the paper on his knees, the radio talking quietly behind his head.*
+  > **Dad:** “Dressed? Good. Don't go wandering round here barefoot.”
+  - **You're still not taking me?** `match` · then `kobi-refuse`
+  - **Nothing.** `nothing` → Dad: fondness +1
+
+#### Dad · `kobi-out-late` · age 6–9 (1990)
+
+*With Dad · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on Dad for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always · he lives it: late
+  > *The gate opens and they all come out together, hoarse, talking too loud. You stand to one side and let them pass.*
+  > *He sees you before you see him.*
+  > **Dad:** “What are you doing here.”
+  > *It isn't a question. He doesn't wait for an answer — he takes his hands off his head and leaves them in the air a moment, then takes hold of you.*
+  > **Dad:** “We were champions and you were outside.”
+  > *He says it into your neck, not to you.*
+  - On opening: the life remembers `wk:found:kobi` · Dad: fondness +1 · Dad: fondness +1 · Dad: fondness +1 · Dad remembers: came anyway · keeps “Something he gave you to keep” in the Box · the life remembers `wk:ending:kobi-out-late` = late
+
+#### Dad · `kobi-refuse` · age 6–9 (1990)
+
+*With Dad · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on Dad for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > **Dad:** “You're eight.”
+  > *He stubs the cigarette out in the ashtray and rests the paper on his knee. This is usually where he softens.*
+  > **Dad:** “They push in there. You'd vanish between people's legs in two seconds.”
+  > **Dad:** “Another year or two. Promise me you'll wait.”
+  - **I promise.** `promise` → the life remembers `wk:asked:ticket` · Dad: trust +1 · Dad remembers: promised to wait
+  - **Don't answer.** `silence` → the life remembers `wk:asked:ticket` · Dad: fondness +1 · Dad remembers: would not promise
+
+#### Dad · `kobi-shirt-gift-a4` · age 6–8 (1990)
+
+*With Dad · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on Dad for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `a4:kobi-gifted-shirt`
+  > **Dad:** “Home. It won't crease in the bag, but still.”
+
+- **Branch 2** — when: always
+  > **Shlomo:** “Thirty. He's got it.”
+  > **Dad:** “I know.”
+  > **Noam:** “What are you doing here?”
+  > **Dad:** “What, I'm not allowed down the street?”
+  > **Dad:** “Give it him.”
+  > **Noam:** “I've got money.”
+  > **Dad:** “I saw.”
+  > **Dad:** “That's yours. I'm buying.”
+  > *Dad pushed the coins back to you. “That's yours.”*
+  - On opening: the life remembers `wk:a4:kobi-gifted-shirt` · the life remembers `wk:life:first-shirt:gift` · the life remembers `proof:gift_received` · Dad remembers: first shirt gift · Dad remembers: npc · Dad: fondness +1 · reputation +1 · reputation +1 · Shlomo remembers: bought shirt · the life remembers `wk:a4:done`
+  - Then: `a4-promise-home`
+
+#### Dad · `kobi-shoulders-1986` · age 6–9 (1990)
+
+*With Dad · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on Dad for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: `life:a1:scarf` is `held`
+  > *He bends down, and in one move you're up, on his shoulders. His scarf under your hands — the same wool.*
+  > *You hold one end, like back then. He feels it, says nothing, and just tightens his hand on your ankle.*
+  - On opening: Dad: fondness +1 · the life remembers `wk:life:a8:shoulders` = scarf · the life remembers `wk:ending:kobi-shoulders-1986` = home
+
+- **Branch 2** — when: `life:a1:instinct` is `terrace`
+  > *He bends down, and in one move you're up, on his shoulders, above all the heads.*
+  > *You point at the pitch, at the grass already full of people. “Again,” you say.*
+  > **Dad:** “You said that when you were five, too.”
+  - On opening: Dad: fondness +1 · the life remembers `wk:life:a8:shoulders` = again · the life remembers `wk:ending:kobi-shoulders-1986` = home
+
+- **Branch 3** — when: `life:a1:instinct` is `question`
+  > *He bends down, and in one move you're up, on his shoulders.*
+  > *“What happened?” you ask, like back then, when you didn't understand a thing.*
+  > **Dad:** “This time I'll explain it to you. All of it. On the way home.”
+  - On opening: Dad: fondness +1 · the life remembers `wk:life:a8:shoulders` = answered · the life remembers `wk:ending:kobi-shoulders-1986` = home
+
+- **Branch 4** — when: `life:a1:grip` is `caught`
+  > *He bends down, and in one move you're up, on his shoulders. His hand closes on your ankle — in exactly the same place.*
+  > **Dad:** “Hold on tight, Noam.”
+  - On opening: Dad: fondness +1 · the life remembers `wk:life:a8:shoulders` = caught · the life remembers `wk:ending:kobi-shoulders-1986` = home
+
+- **Branch 5** — when: always
+  > *He bends down, and in one move you're up, on his shoulders, like when you were little.*
+  > **Dad:** “Hold on tight, Noam.”
+  - On opening: the life remembers `wk:life:a8:shoulders` = held · the life remembers `wk:ending:kobi-shoulders-1986` = home
+
+#### Tamar next door · `neighbour` · age 6–9 (1990)
+
+*With Yoav · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on Yoav for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: THE WORKER’s own `afterMinute` (its clock or engine: never true in the hood)
+  > **Yoav:** “Your dad went down ten minutes ago, shirt hanging out. Running like a kid.”
+  > **Yoav:** “There's a match today, and nobody's staying in. See for yourself.”
+  - On opening: the life remembers `wk:knows:match` · reputation +1
+
+- **Branch 2** — when: always
+  > **Yoav:** “Tell your mum the water's back.”
+  > **Yoav:** “And don't cross the main road on your own. Hear me?”
+
+#### Eran · `ofir-ground` · age 6–9 (1990)
+
+*With Eran · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on Eran for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `entry:granted`
+  > **Eran:** “Get in already, I'm saving you a spot.”
+
+- **Branch 2** — when: always
+  > *Eran's sitting on a railing opposite the entrance like he lives here.*
+  > **Eran:** “My cousin works here. I told him I'm coming with one more.”
+  > **Eran:** “Stay next to me and don't talk.”
+  > *You're in*
+  - On opening: the life remembers `wk:entry:granted` · the life remembers `wk:entry:ofir` · Eran: fondness +1
+
+#### Eran · `ofir-knows` · age 6–9 (1990)
+
+*With Eran · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on Eran for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > **Eran:** “Course there is. The whole street's going.”
+  > **Eran:** “Your dad taking you?”
+  > *You don't answer. He doesn't ask again.*
+  > **Eran:** “So we'll sort it.”
+  - On opening: Eran: fondness +1 · the life remembers `wk:ofir:knows`
+
+#### Eran · `ofir-matchday` · age 6–9 (1990)
+
+*With Eran · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on Eran for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *Eran's standing in the middle of the pavement, facing east, as if he's been waiting for you.*
+  > **Eran:** “They're already going. If you leave now you'll get there before they shut.”
+  > **Eran:** “I'll catch you up there. Follow the people and don't stop halfway.”
+  - On opening: the life remembers `wk:route:known` · the life remembers `wk:knows:match` · Eran: fondness +1
+
+#### Eran · `ofir-pitch` · age 6–9 (1990)
+
+*With Eran · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on Eran for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > **Eran:** “Three-a-side, behind the building. Ido's already there.”
+  > **Eran:** “Go in through the alley. You first, I'll come after you.”
+  - On opening: Eran: fondness +1 · the life remembers `wk:knows:pitch`
+
+#### `pitch-ball` · age 6–9 (1990)
+
+*At Home · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `played:football`
+  > *The ball's lying by the stone. Tired, like you.*
+
+- **Branch 2** — when: always
+  > *A battered plastic ball. Good enough for three-a-side.*
+  - **Play** `play` · mini-game “The yard”
+  - **Leave it** `no`
+
+#### `poster-cup` · age 6–21 (1990)
+
+*At Home · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *By the bed, at eye level when you're lying down: the cup holders. Eleven red shirts in one row.*
+  > *At the bottom it says “Souvenir poster”, as if someone thought you could forget.*
+
+#### Dalia · `rachel-a2` · age 6–7 (1990)
+
+*With Dalia · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on Dalia for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `a2:bread`
+  > **Dalia:** “Thanks. Put it on the counter. Now go, before I find you something else to do.”
+
+- **Branch 2** — when: always
+  > **Dalia:** “Bread. Shlomo's. On the tab. And don't run in the road.”
+  - **“Okay.”** `ok` → the life remembers `wk:a2:errand` · Dalia: fondness +1
+  - **“I'm going down to the pitch first. The bread'll be here before five.”** `five` → the life remembers `wk:a2:errand` · the life remembers `wk:a2:agreed` · the life remembers `proof:promise_renegotiated` · Dalia: trust +1
+    > *“Before five,” she repeated after you. That's how she closes things.*
+  - **“After the match, okay?”** `after` → the life remembers `wk:a2:errand` · the life remembers `wk:a2:after` · Dalia: fondness +1
+    > *“After the match there's no bread.” She said it to your back.*
+
+#### Dalia · `rachel-chore` · age 6–9 (1990)
+
+*With Dalia · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on Dalia for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > **Dalia:** “The crate by the door. Three bottles, to the kiosk, and whatever he gives you is yours.”
+  > **Dalia:** “And no running with glass in your hand.”
+  - On opening: the life remembers `wk:chore:bottles` · Dalia: fondness +1
+
+#### Dalia · `rachel-doorway` · age 6–9 (1990)
+
+*With Dalia · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on Dalia for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *She doesn't say no. She doesn't say yes either.*
+  > **Dalia:** “You know where Gate Seven is?”
+  > *You nod, and that's half true.*
+  > **Dalia:** “If anything happens — you stand in one place and don't move till he finds you. Hear me?”
+  - On opening: the life remembers `wk:knows:gate7` · Dalia: fondness +1
+
+#### `rafi-a4-counter` · age 6–8 (1990)
+
+*Reached only from another conversation (its `goto`) · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: continues the scene before it, same place, same light; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *The coins go up on the counter one by one.*
+  > *Shlomo sorts them into piles.*
+  > *Before he gets to thirty — a voice behind you.*
+  - On opening: the life remembers `proof:first_shirt_bought`
+
+#### `route-banner` · age 6–9 (1990)
+
+*At Home · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *A bedsheet tied to the fence. Red, dirty, and someone's sewn crooked white letters on it.*
+
+#### Fan · `route-fan` · age 6–9 (1990)
+
+*At The ground · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The ground at 17:30 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > **A fan:** “Where you running to, little one? There's time yet.”
+  > *He laughs and moves you off the road with one hand.*
+
+#### `route-shelter` · age 6–9 (1990)
+
+*At Home · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: THE WORKER’s own `afterMinute` (its clock or engine: never true in the hood)
+  > *The bus stop's empty. The bench is warm from the sun and covered in sunflower-seed shells.*
+  > *Nobody's waiting here today. Everyone's walking already, and that's quicker.*
+
+- **Branch 2** — when: always
+  > *A bus stop with a tin roof and three benches. Someone carved something there and someone else rubbed out half of it.*
+
+#### `route-shortcut` · age 6–9 (1990)
+
+*At Home · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `used:shortcut`
+  > *The gap between the houses. You already know where it comes out.*
+
+- **Branch 2** — when: THE WORKER’s own `personalityAbove` (its clock or engine: never true in the hood)
+  > *A gap between two houses, exactly as wide as a kid. From the other side you hear the same noise, only closer.*
+  > *You go in, turn your shoulders sideways, and come out three buildings ahead of everyone.*
+  > *Shortcut. You saved a few minutes.*
+  - On opening: the life remembers `wk:used:shortcut` · the life remembers `wk:knows:route`
+
+- **Branch 3** — when: always
+  > *A narrow gap between two houses, full of crates. Maybe it leads somewhere, maybe not.*
+  > *You don't know the other side well enough to go in alone.*
+
+#### `sideboard-drawer` · age 6–9 (1990)
+
+*At Home · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `book:8081`
+  > *The drawer opens with a creak you already know. The booklet's in its place, between the receipts and the old keys.*
+  - **Leaf through it again.** `read`
+  - **Shut it.** `shut`
+
+- **Branch 2** — when: always
+  > *The sideboard drawer under the telly. Mum doesn't touch it, and Dad opens it twice a decade.*
+  > *Inside: receipts, the key to a door that doesn't exist any more, and under all of it a thin booklet with a dog-eared corner.*
+  - **Take out the booklet.** `open`
+    > *An old sticker fell out from between the pages.*
+  - **Shut the drawer.** `leave`
+
+#### Steward · `steward` · age 6–9 (1990)
+
+*With The usher · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Ticket office at 14:00 (midday), medium on The usher for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `entry:granted`
+  > **The usher:** “Come on, in you go. Don't stand in the gateway.”
+
+- **Branch 2** — when: always
+  > **The usher:** “Kid. You don't go in alone. Find whoever brought you and come back with them.”
+  > *He's not cruel and he's not soft. He's been standing here since morning.*
+
+#### `street-pole` · age 6–9 (1990)
+
+*At Home · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `knows:match`
+  > *The lamppost. A red sticker someone stuck too high for a kid, and under it layers of torn notices.*
+  > *You know what it says by heart, and you read it anyway.*
+  - On opening: reputation +1
+
+- **Branch 2** — when: always
+  > *A lamppost covered in stickers. One of them's red, and torn right where it says when.*
+  > *Someone tore it on purpose, or the rain did. There's no way to know.*
+
+#### Fan · `terrace-fan` · age 6–9 (1990)
+
+*At The ground · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The ground at 17:30 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `match:over`
+  > **A fan:** “Remember this day, kid. Hear me? Remember it.”
+
+- **Branch 2** — when: always
+  > **A fan:** “Get up on the step, kid. From down there all you see is backs.”
+
+#### `terrace-rail` · age 6–9 (1990)
+
+*At Home · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *The railing's cold and shaking a bit. Not from the wind.*
+
+#### `tin-a4-out` · age 6–8 (1990)
+
+*Reached only from another conversation (its `goto`) · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: continues the scene before it, same place, same light; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *The coins are in your pocket, and the pocket jingles with every step. It's not a shirt yet. It's a start.*
+  - On opening: the life remembers `wk:a4:tin`
+
+#### Steward · `usher-a3` · age 6–7 (1990)
+
+*With The usher · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Ticket office at 14:00 (midday), medium on The usher for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `a3:named`
+  > **The usher:** “Noam. Go on, inside. Stay by Ido, and don't sit under the hole in the roof.”
+
+- **Branch 2** — when: always
+  > **The usher:** “Ido. And who's this with you?”
+  - **“Noam.”** `name` → the life remembers `wk:a3:named` · the life remembers `wk:entry:granted` · reputation +1 · The usher remembers: said my name
+    > *“Noam.” He said it out loud. Like it was a thing people say.*
+  - **Say nothing and look at the floor.** `quiet` → the life remembers `wk:entry:granted`
+    > *“Shy. Fine. Ido, he with you?” Ido said yes.*
+
+#### Steward · `usher-a3-hall` · age 6–7 (1990)
+
+*With The usher · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Ticket office at 14:00 (midday), medium on The usher for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `a3:door-held`
+  > **The usher:** “Doorkeeper. Go and sit by Ido, you've earned it.”
+
+- **Branch 2** — when: has `a3:tipoff`
+  > **The usher:** “Sitting down now. Don't stand in my aisle.”
+
+- **Branch 3** — when: always
+  > **The usher:** “You're Ido's, aren't you? Want a job? When they come up from below — hold the door open for me. Just don't talk to them.”
+  - **Hold the door.** `hold` → the life remembers `wk:a3:door-held` · the life remembers `wk:life:a3:usher` = door · The usher remembers: held the door
+    > *Twelve pairs of shoulders pass over your head, a smell of liniment and rubber. The last one pats you on the head without looking.*
+  - **“Just watching.”** `no`
+
+#### `wall-writing` · age 6–9 (1990)
+
+*At Home · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *On the wall, in red, in big handwriting: something written at night that nobody's scrubbed off.*
+  > *You can't read fast yet, and this one you know by heart.*
+  - On opening: reputation +1
+
+#### `window` · age 6–9 (1990)
+
+*At Home · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: THE WORKER’s own `afterMinute` (its clock or engine: never true in the hood)
+  > *Out the window: the street, and people walking east. One of them has a transistor pressed to his ear.*
+  > *Nobody's going home. Everyone's going the same way.*
+
+- **Branch 2** — when: always
+  > *Saturday noon. A cat on a fence, one car, and washing on every balcony.*
+  > *You know this street by its sounds, even with your eyes shut.*
+
+#### `a5-kickoff` · age 7–8 (1991)
+
+*At Home · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `a5:kobi-left`
+  > *Whistle. The whole fence surges forward a centimetre, and you with it. There's nobody near you that you know, and the iron's cold.*
+  - **Shout “Red” with everyone.** `shout` → the life remembers `wk:a5:closed` · the life remembers `wk:a5:shouted` · then `a5-close`
+  - **Hold the railing with both hands.** `hold` → the life remembers `wk:a5:closed` · then `a5-close`
+
+- **Branch 2** — when: always
+  > *Whistle. The whole fence surges forward a centimetre, and you with it. Dad's hand on the railing, next to yours.*
+  - **Shout “Red” with everyone.** `shout` → the life remembers `wk:a5:closed` · the life remembers `wk:a5:shouted` · then `a5-close`
+  - **Hold the railing with both hands.** `hold` → the life remembers `wk:a5:closed` · then `a5-close`
+
+#### `a5-turnstile` · age 7–8 (1991)
+
+*At Home · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `a5:kobi-left`
+  > *The turnstile's taller than you. You push it on your own, both hands, and it only moves when someone behind you leans on it. It clanks.*
+
+- **Branch 2** — when: always
+  > *The turnstile's taller than you. Dad puts a hand on your shoulder and pushes with you, once. It clanks, and you're on the other side.*
+  - On opening: Dad: fondness +1
+
+#### Old supporter · `barry-a5` · age 7–8 (1991)
+
+*With The old fan · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The ground at 17:30 (sunset), medium on The old fan for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > **The old fan:** “Seven, are you? Your dad stood right here at exactly that height. Ask him if he remembers the name of the man who sold him sunflower seeds.”
+
+#### `bottles-a4` · age 7–8 (1991)
+
+*At Home · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `a4:bottles-all`
+  > *The alley's clean. You picked up the lot, and nobody's drunk anything since.*
+
+- **Branch 2** — when: always
+  > *Five deposit bottles by the bin. Somebody couldn't be bothered going to Shlomo.*
+  - **Collect them.** `collect` · mini-game “The window”
+
+#### The Big Kids in the Alley · `gig-alley-coin-a4-shirt` · age 7–8 (1991)
+
+*At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:alley-coin`
+  > *You've done this one today. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a4-shirt`
+  > *Someone's already on it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *Two kids bigger than you, a half-coins coin on a thumbnail. “Heads or tails. One coins to get in, five if you call it.”*
+  - **Bet: one coins to get in. · about 10 min** `do` → the life remembers `wk:work:paid:a4-shirt`
+  - **Not now.** `later`
+
+#### The Big Kids in the Alley · `gig-alley-coin-a5-first` · age 7–8 (1991)
+
+*At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:alley-coin`
+  > *You've done this one today. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a5-first`
+  > *Someone's already on it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *Two kids bigger than you, a half-coins coin on a thumbnail. “Heads or tails. One coins to get in, five if you call it.”*
+  - **Bet: one coins to get in. · about 10 min** `do` → the life remembers `wk:work:paid:a5-first`
+  - **Not now.** `later`
+
+#### The bin on the corner · `gig-bottles-round-a4-shirt` · age 7–8 (1991)
+
+*At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:bottles-round`
+  > *You've done that today already. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a4-shirt`
+  > *Someone's already doing it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *Four empties behind the bin, one rolling. You know that sound.*
+  - **Job: go round the bins. Bottles. — up to 1 coin · about 25 min** `do` · mini-game “The window”
+  - **Not now.** `later`
+
+#### The bin on the corner · `gig-bottles-round-a5-first` · age 7–8 (1991)
+
+*At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:bottles-round`
+  > *You've done that today already. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a5-first`
+  > *Someone's already doing it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *Four empties behind the bin, one rolling. You know that sound.*
+  - **Job: go round the bins. Bottles. — up to 1 coin · about 25 min** `do` · mini-game “The window”
+  - **Not now.** `later`
+
+#### The man on the corner · `gig-crates-allenby-a4-shirt` · age 7–8 (1991)
+
+*At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:crates-allenby`
+  > *You've done that today already. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a4-shirt`
+  > *Someone's already doing it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *Two full wooden crates on the pavement, a red bottle crate under them, and he wants to shut in a quarter of an hour.*
+  - **Job: “Take them in? I'm strong.” — up to 1 coin · about 45 min** `do` · mini-game “The first shift”
+  - **Not now.** `later`
+
+#### The man on the corner · `gig-crates-allenby-a5-first` · age 7–8 (1991)
+
+*At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:crates-allenby`
+  > *You've done that today already. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a5-first`
+  > *Someone's already doing it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *Two full wooden crates on the pavement, a red bottle crate under them, and he wants to shut in a quarter of an hour.*
+  - **Job: “Take them in? I'm strong.” — up to 1 coin · about 45 min** `do` · mini-game “The first shift”
+  - **Not now.** `later`
+
+#### Shlomo · `gig-crates-kiosk-a5-first` · age 7–8 (1991)
+
+*With Shlomo · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Kiosk corner at 10:20 (morning), medium on Shlomo for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:crates-kiosk`
+  > *You've done that today already. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a5-first`
+  > *Someone's already doing it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *Shlomo points with his chin at eight crates by the wall. “Over there. One at a time, not two.”*
+  - **Job: “Got anything to sort? To carry?” — up to 1 coin · about 50 min** `do` → Shlomo: trust +1 · mini-game “The first shift”
+  - **Not now.** `later`
+
+#### Shlomo · `gig-errands-rafi-a4-shirt` · age 7–8 (1991)
+
+*With Shlomo · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Kiosk corner at 10:20 (morning), medium on Shlomo for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:errands-rafi`
+  > *You've done that today already. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a4-shirt`
+  > *Someone's already doing it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *Five orders on one slip: milk for the third floor, cigarettes for the second, and at the top — what she asks for every day.*
+  - **Job: “I know all the buildings. Give it here.” — up to 1 coin · about 45 min** `do` → Shlomo: trust +1 · mini-game “The route”
+  - **Not now.** `later`
+
+#### Shlomo · `gig-errands-rafi-a5-first` · age 7–8 (1991)
+
+*With Shlomo · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Kiosk corner at 10:20 (morning), medium on Shlomo for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:errands-rafi`
+  > *You've done that today already. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a5-first`
+  > *Someone's already doing it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *Five orders on one slip: milk for the third floor, cigarettes for the second, and at the top — what she asks for every day.*
+  - **Job: “I know all the buildings. Give it here.” — up to 1 coin · about 45 min** `do` → Shlomo: trust +1 · mini-game “The route”
+  - **Not now.** `later`
+
+#### The news stand · `gig-papers-round-a4-shirt` · age 7–8 (1991)
+
+*At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:papers-round`
+  > *You've done that today already. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a4-shirt`
+  > *Someone's already doing it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *A bundle tied with string, three floors with no lift, and one dog you already know how to step over.*
+  - **Job: “Can I deliver? I know all the buildings.” — up to 1 coin · about 45 min** `do` · mini-game “The loupe”
+  - **Not now.** `later`
+
+#### The news stand · `gig-papers-round-a5-first` · age 7–8 (1991)
+
+*At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:papers-round`
+  > *You've done that today already. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a5-first`
+  > *Someone's already doing it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *A bundle tied with string, three floors with no lift, and one dog you already know how to step over.*
+  - **Job: “Can I deliver? I know all the buildings.” — up to 1 coin · about 45 min** `do` · mini-game “The loupe”
+  - **Not now.** `later`
+
+#### The Big Kids on the Pitch · `gig-penalty-contest-a4-shirt` · age 7–8 (1991)
+
+*At The pitch · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The pitch at 15:40 (afternoon), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:penalty-contest`
+  > *You've done this one today. There's more tomorrow.*
+
+- **Branch 2** — when: always
+  > *They stand two wooden poles a goal apart, and one of the big kids goes in net. “Five kicks. Show us what you've got.”*
+  - **Five kicks. No money — for the name.** `do`
+  - **Not now.** `later`
+
+#### The Big Kids on the Pitch · `gig-penalty-contest-a5-first` · age 7–8 (1991)
+
+*At The pitch · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The pitch at 15:40 (afternoon), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:penalty-contest`
+  > *You've done this one today. There's more tomorrow.*
+
+- **Branch 2** — when: always
+  > *They stand two wooden poles a goal apart, and one of the big kids goes in net. “Five kicks. Show us what you've got.”*
+  - **Five kicks. No money — for the name.** `do`
+  - **Not now.** `later`
+
+#### The Stall on the Way · `gig-seeds-route-a5-first` · age 7–8 (1991)
+
+*At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:seeds-route`
+  > *You've done this one today. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a5-first`
+  > *Someone's already on it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *A crate on a stool, brown paper bags, and a whole street walking one way. “Stand here and shout. I'll be back.”*
+  - **Job: sell seeds to people walking to the match. — up to 1 coin · about 30 min** `do` · mini-game “The window”
+  - **Not now.** `later`
+
+#### The neighbour from the third floor · `gig-shopping-neighbour-a4-shirt` · age 7–8 (1991)
+
+*At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:shopping-neighbour`
+  > *You've done that today already. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a4-shirt`
+  > *Someone's already doing it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *Two cloth bags, one with a watermelon. She didn't say thanks at first, she said “hold it from underneath”.*
+  - **Job: “Need a hand? That's heavy.” — up to 1 coin · about 20 min** `do` · mini-game “The route”
+  - **Not now.** `later`
+
+#### The neighbour from the third floor · `gig-shopping-neighbour-a5-first` · age 7–8 (1991)
+
+*At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:shopping-neighbour`
+  > *You've done that today already. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a5-first`
+  > *Someone's already doing it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *Two cloth bags, one with a watermelon. She didn't say thanks at first, she said “hold it from underneath”.*
+  - **Job: “Need a hand? That's heavy.” — up to 1 coin · about 20 min** `do` · mini-game “The route”
+  - **Not now.** `later`
+
+#### Dad · `kobi-a4` · age 7–8 (1991)
+
+*With Dad · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on Dad for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `a4:kobi`
+  > **Dad:** “We talked about this. Before seven, he said?”
+
+- **Branch 2** — when: always
+  > **Dad:** “Still on about that shirt?”
+  - **“I'm buying it.”** `buying` → the life remembers `wk:a4:kobi` · the life remembers `wk:a4:kobi-knows` · Dad: fondness +1
+    > *He nodded. From him, that's a compliment.*
+  - **“I've nearly got it.”** `almost` → the life remembers `wk:a4:kobi` · the life remembers `wk:a4:kobi-knows` · Dad: fondness +1
+    > *“Nearly's a lot,” he said, and went back to the paper.*
+  - **“Forget it.”** `leave` → the life remembers `wk:a4:kobi` · the life remembers `wk:a4:kobi-knows`
+    > *He forgot it. But he'd seen the empty tin on the bed.*
+
+#### Dad · `kobi-a5` · age 7–8 (1991)
+
+*With Dad · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on Dad for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `a5:kobi-left`
+  > *The car's not here. The oil stain on the tarmac is still wet.*
+
+- **Branch 2** — when: has `a5:fathers`
+  > **Dad:** “That's mine.”
+  > *He didn't tell you to take it off. He rolled your sleeve up a third time, without looking at you, and opened the door.*
+  - On opening: Dad: fondness +1 · Dad remembers: wore my shirt
+
+- **Branch 3** — when: has `a5:plain`
+  > **Dad:** “Fine. Next year.”
+  > *He said it too short, like someone who'd already worked out what it costs and didn't want you to see him working it out.*
+  - On opening: Dad: trust +1
+
+- **Branch 4** — when: `life:a5:shirt` is `stained`
+  > **Dad:** “What's that on the crest?”
+  > *He licks his thumb and rubs the stain, once. It doesn't come off. He smiles on the side of his mouth Mum can't see.*
+  > **Dad:** “Tell your mum it's from the match. It's not a lie, it's just early.”
+  - On opening: Dad: fondness +1 · Dad remembers: saw the shirt
+
+- **Branch 5** — when: `life:a5:shirt` is `lent`
+  > **Dad:** “Why's it wet down the back?”
+  > *You explain about Eran. He doesn't ask any more. He winds the car window down, “so it dries on the way”.*
+  - On opening: Dad: fondness +1 · Dad remembers: saw the shirt
+
+- **Branch 6** — when: has `a5:dressed`
+  > *He looked at the shirt. A second too long. Then he opened the door.*
+  - On opening: Dad: fondness +1 · Dad remembers: saw the shirt
+
+- **Branch 7** — when: always
+  > **Dad:** “You're coming like that? Go and get dressed. I said a quarter of an hour, and a quarter of an hour is a quarter of an hour.”
+
+#### Dad · `kobi-a5-gate` · age 7–8 (1991)
+
+*With Dad · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on Dad for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: `life:a1:scarf` is `held` and none of (has `a5:scarf-again`)
+  > **Dad:** “Stand next to me, don't move. If you lose me — here, by this railing. Not at another gate.”
+  > *His scarf hangs right in front of your eyes. The same scratchy wool. Without thinking you grab an end, like on his shoulders back then.*
+  > **Dad:** “Still remember, eh?”
+  - On opening: the life remembers `wk:a5:scarf-again` · Dad: fondness +1
+
+- **Branch 2** — when: always
+  > **Dad:** “Stand next to me, don't move. If you lose me — here, by this railing. Not at another gate.”
+  - On opening: Dad: fondness +1
+
+#### Eran · `ofir-a5` · age 7–8 (1991)
+
+*With Eran · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on Eran for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `a5:street-done`
+  > **Eran:** “Go on, your dad's beeping. Shout for me too.”
+
+- **Branch 2** — when: has `own:shirt85`
+  > **Eran:** “Whoa. Yours? Really yours?”
+  > **Gadi:** “It's two sizes too big for him.”
+  > **Eran:** “Shh. Noam — let me try it on. Just a minute.”
+  - **“No. It's mine.”** `keep` → the life remembers `wk:a5:street-done` · the life remembers `wk:life:a5:shirt` = kept · Eran: fondness +1
+    > *Eran shrugged. “Tight-arse.” Then, quieter: “Nice.”*
+  - **“Just a minute.”** `lend` → the life remembers `wk:a5:street-done` · the life remembers `wk:life:a5:shirt` = lent · Eran: fondness +1 · Eran: trust +1 · Eran remembers: wore your shirt
+    > *Eran ran a whole lap round the bin in it, arms in the air, shouting names. He gave it back sweaty down the back and said “thanks” like a grown-up.*
+  - **Have one kick with them. In the shirt.** `ball` → the life remembers `wk:a5:street-done` · the life remembers `wk:life:a5:shirt` = stained · Eran: fondness +1
+    > *One kick, one fall — and a smear of dust on your belly, right on the crest. You shook it. It stayed.*
+
+- **Branch 3** — when: has `a5:fathers`
+  > **Gadi:** “That's your dad's? It comes down to your knees.”
+  > **Eran:** “Shh. That's the best one on the street. Noam, don't roll it up any more. Like that.”
+  - On opening: the life remembers `wk:a5:street-done` · Eran: fondness +1
+
+- **Branch 4** — when: always
+  > **Eran:** “You're going like that? No red?”
+  > *He takes a red wool string with a pompom off his neck, a little kid's scarf, and holds it out.*
+  - **Take it.** `take` → the life remembers `wk:a5:street-done` · the life remembers `wk:life:a5:shirt` = ofir-scarf · Eran: fondness +1 · Eran remembers: lent me red
+    > *“Give it back after.” He didn't mean for you to give it back.*
+  - **“No need.”** `no` → the life remembers `wk:a5:street-done`
+
+#### Dalia · `rachel-a4` · age 7–8 (1991)
+
+*With Dalia · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on Dalia for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `a4:gave`
+  > **Dalia:** “I'll pay you back. Every coins. You hear me?”
+
+- **Branch 2** — when: has `a4:tin` and `life:a2:home` is `truth`
+  > **Dalia:** “I won't lie to you, same as you didn't lie to me about the bread. There's not much in the purse this week.”
+  > *She isn't asking. She's just saying, and closing the purse slowly.*
+  - **Hold on to your pocket and say nothing.** `keep` → the life remembers `wk:a4:kept`
+    > *She closed the purse without a sound. The coins in your pocket are heavier than they were.*
+  - **Count half out on the table. Six.** `half` (only when holds at least 1 coins) → the life remembers `wk:a4:half` · the life remembers `wk:a4:kept` · -1 coins · Dalia: fondness +1 · Dalia: trust +1 · Dalia remembers: gave half
+    > *Six coins, one by one. She didn't count them. Now the shirt's six away, and Shlomo shuts at seven.*
+  - **“Whatever's left after the shirt — it's yours.”** `promise` → the life remembers `wk:a4:kept` · the life remembers `wk:a4:promised-mother` · Dalia: trust +1
+    > *“We'll see,” she said, and smiled with one side of her mouth. That's the smile she keeps for kids' promises.*
+  - **Put the lot on the table.** `give` → the life remembers `wk:a4:gave` · -1 coins · Dalia: fondness +1 · Dalia remembers: gave the tin · the life remembers `wk:ending:rachel-a4` = gave
+
+- **Branch 3** — when: has `a4:tin`
+  > *Mum by her purse. The purse is open, and there isn't much in it. She didn't ask. She just looked at your pocket and then at the floor.*
+  - **Hold on to your pocket and say nothing.** `keep` → the life remembers `wk:a4:kept`
+    > *She closed the purse without a sound. The coins in your pocket are heavier than they were.*
+  - **Count half out on the table. Six.** `half` (only when holds at least 1 coins) → the life remembers `wk:a4:half` · the life remembers `wk:a4:kept` · -1 coins · Dalia: fondness +1 · Dalia: trust +1 · Dalia remembers: gave half
+    > *Six coins, one by one. She didn't count them. Now the shirt's six away, and Shlomo shuts at seven.*
+  - **“Whatever's left after the shirt — it's yours.”** `promise` → the life remembers `wk:a4:kept` · the life remembers `wk:a4:promised-mother` · Dalia: trust +1
+    > *“We'll see,” she said, and smiled with one side of her mouth. That's the smile she keeps for kids' promises.*
+  - **Put the lot on the table.** `give` → the life remembers `wk:a4:gave` · -1 coins · Dalia: fondness +1 · Dalia remembers: gave the tin · the life remembers `wk:ending:rachel-a4` = gave
+
+- **Branch 4** — when: always
+  > **Dalia:** “The shirt? Lovely. Just so you know — four washes and it's pink, and I'm not buying you another.”
+
+#### `shirt-a5` · age 7–8 (1991)
+
+*At Home · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `a5:dressed`
+  > *You're in the shirt. The sleeves come down to your elbows. That's fine, you'll grow.*
+
+- **Branch 2** — when: none of (has `own:shirt85`)
+  > *On the chair: Dad's red shirt, three sizes too big for you, and next to it an ordinary shirt of yours.*
+  > *You never bought the shirt from the summer. You know exactly how much you were short.*
+  - **Put yours on and go down.** `plain` → the life remembers `wk:a5:dressed` · the life remembers `wk:a5:plain` · the life remembers `wk:knows:match`
+    > *No crest over the heart. Just you.*
+  - **Put Dad's on.** `fathers` → the life remembers `wk:a5:dressed` · the life remembers `wk:a5:fathers` · the life remembers `wk:knows:match` · Dad: fondness +1 · reputation +1
+    > *The shoulders hang down to your elbows. You rolled it up twice and went out.*
+
+- **Branch 3** — when: always
+  > *The shirt. Red, white V, crest over the heart. You bought it in the summer and still haven't worn it to a game.*
+  - **Put it on.** `wear` → the life remembers `wk:a5:dressed` · the life remembers `wk:knows:match`
+    > *The label itches at your neck. Doesn't matter.*
+  - **Put it on fast. Inside out. Don't notice.** `inside-out` → the life remembers `wk:a5:dressed` · the life remembers `wk:a5:inside-out` · the life remembers `wk:knows:match`
+    > *The seams are on the outside. You'll find out at the gate.*
+
+#### `tin-a4` · age 7–8 (1991)
+
+*At Home · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `own:shirt85`
+  > *The tin's empty. The shirt's on the chair.*
+
+- **Branch 2** — when: has `a4:tin`
+  > *The tin's empty. It's all in your pocket now, and every step jingles.*
+
+- **Branch 3** — when: always
+  > *The tin. Shake it out onto the blanket — 1 coin in coins. Thirty is still a long way off.*
+  - **Empty the lot into your pocket.** `take` → the life remembers `wk:a4:tin` · then `tin-a4-out`
+  - **Leave it. Not yet.** `leave`
+
+#### `a7-armrest` · age 8–9 (1992)
+
+*At Home · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: `life:a6:after` is `stayed`
+  > *You sit on the armrest, like on the night of the rain. He moves his elbow without looking, to make room for you.*
+  - On opening: Dad: fondness +1
+  - Then: `kobi-a7`
+
+- **Branch 2** — when: `life:a6:after` is `away`
+  > *You sit on the armrest. He raises an eyebrow — not used to you coming to sit by him.*
+  - Then: `kobi-a7`
+
+- **Branch 3** — when: always
+  > *You sit on the armrest of the armchair, by his elbow.*
+  - Then: `kobi-a7`
+
+#### `a7-gap` · age 8–9 (1992)
+
+*At Home · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *The fence, the third post, and under it a gap of dried mud — exactly as wide as an eight-year-old. Nobody looks at a kid looking at a fence.*
+  > *You don't go through. You just lie on your belly a moment and look under: steps, iron, and the quiet of a week before.*
+  > *Now you know where. And at home you still haven't asked.*
+  - On opening: the life remembers `wk:life:a7:scouted`
+
+#### `act-fan-shirt-after` · age 8–13 (1992)
+
+*At The corner · source THE WORKER `dialogueMissions` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: all of (has `own:output:pugi:fan-shirt`; not `own:wear:fan-shirt`; any of (`act:fan-shirt:tier` is `high`; `act:fan-shirt:tier` is `mid`))
+  > *The paint's dry. From a distance it looks like a shop shirt. Close up it looks better.*
+  - **Put it on now** `wear` → the life remembers `wk:own:wear:fan-shirt`
+    > *Your shirt. On you.*
+  - **Leave it on the chair** `chair`
+
+- **Branch 2** — when: `act:fan-shirt:tier` is `away`
+  > *Half a shirt. The marker's on the table with no cap. Mum will see.*
+
+- **Branch 3** — when: `act:fan-shirt:tier` is `high`
+  > *The paint's dry. From a distance it looks like a shop shirt. Close up it looks better.*
+  > *Dad passes the door, stops, says nothing. And carries on. That's more than he says about the shop.*
+
+- **Branch 4** — when: `act:fan-shirt:tier` is `mid`
+  > *The letters run a bit to the right. It looks like your handwriting. Which is the whole point, really.*
+
+- **Branch 5** — when: always
+  > *It looks like a stain with intent. Mum: “Lovely. Wash it yourself.” — and that's not a no.*
+
+#### Eran · `act-friend-shirt-after` · age 8–13 (1992)
+
+*With Eran · source THE WORKER `dialogueMissions` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on Eran for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: `act:friend-shirt:tier` is `away`
+  > **Eran:** “Half? I'm not wearing half. Finish it or give it me back white.”
+
+- **Branch 2** — when: `act:friend-shirt:tier` is `high`
+  > **Eran:** “Mate. Mate! That's better than yours.”
+  > *He folds it with the care of someone who's never folded anything.*
+
+- **Branch 3** — when: `act:friend-shirt:tier` is `mid`
+  > **Eran:** “All right. From a distance, all right. I stand far from everyone anyway.”
+
+- **Branch 4** — when: always
+  > **Eran:** “Mate, you've hung it upside down. Never mind — I'll wear it upside down.”
+
+#### Ido · `act-hall-confetti-after` · age 8–13 (1992)
+
+*With Ido · source THE WORKER `dialogueMissions` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The workshop at 14:00 (midday), medium on Ido for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: `act:hall-confetti:tier` is `away`
+  > **Ido:** “Half a bag. Half a bag's snow too, if you throw it right.”
+
+- **Branch 2** — when: `act:hall-confetti:tier` is `high`
+  > **Ido:** “That? That's snow. Tonight you won't see the floor.”
+  > *He ties the bag twice, like something that mustn't open before its time.*
+
+- **Branch 3** — when: `act:hall-confetti:tier` is `mid`
+  > **Ido:** “Big pieces, but it'll come down. What matters is it comes down.”
+
+- **Branch 4** — when: always
+  > **Ido:** “Mate, those aren't flakes, those are pages. Never mind. From up there it all looks the same.”
+
+#### Dad · `act-lounge-xi` · age 8–23 (1992)
+
+*With Dad · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on Dad for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `act:lounge-xi:done`
+  > **Dad:** “We've already built one today. Tomorrow you'll build it again, and find you've changed half.”
+
+- **Branch 2** — when: always
+  > *Dad folds the paper into quarters and clears a space on the table.*
+  > **Dad:** “Go on. The best there ever were. Eleven. And I'll tell you who you forgot.”
+  - **Build a line-up with Dad** `build`
+  - **Later.** `later`
+
+#### Eran · `act-wall-stencil-after` · age 8–13 (1992)
+
+*With Eran · source THE WORKER `dialogueMissions` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on Eran for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: `act:wall-stencil:tier` is `away`
+  > **Eran:** “Half a letter. Now it looks like someone else's mistake. Good, actually.”
+
+- **Branch 2** — when: `act:wall-stencil:tier` is `high`
+  > **Eran:** “Shhh. Stand back a sec and look at it like you don't know it.”
+  > *Someone walks past, slows, reads, carries on. That's all a stencil needs.*
+
+- **Branch 3** — when: `act:wall-stencil:tier` is `mid`
+  > **Eran:** “There's overspray round it. From a distance it looks like a shadow. Close up — like someone in a hurry.”
+
+- **Branch 4** — when: always
+  > **Eran:** “Mate, it looks like the wall sneezed. Come on before the kiosk comes out to look.”
+
+#### Gadi · `amit-a7` · age 8–9 (1992)
+
+*With Gadi · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on Gadi for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `a7:knows`
+  > **Gadi:** “Next Saturday. Everything hangs on it. Keep the paper, you'll see I was right.”
+
+- **Branch 2** — when: always
+  > **Gadi:** “You don't know? Next Saturday. Everything hangs on this game. And it says here they're showing it live on telly — first time they've done that for a league game.”
+  > *He showed you a headline. You didn't get all the words. You got the size of the letters.*
+  > *He tore out the page and gave it you. “Keep it. Don't fold it in the middle.”*
+  - On opening: the life remembers `wk:a7:knows` · the life remembers `wk:a7:amit-met` · Gadi: fondness +1
+
+#### Gadi · `amit-kiosk` · age 8–9 (1992)
+
+*With Gadi · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on Gadi for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `knows:gate7`
+  > **Gadi:** “I've told you everything already. Go on, get going.”
+
+- **Branch 2** — when: holds at least 1 coins
+  > *Gadi's standing by the counter counting coins in his palm. Again.*
+  > **Gadi:** “I'm twenty short. I'm always twenty short.”
+  - **Here, I've got it.** `pay` → -1 coins · Gadi: fondness +1 · Gadi remembers: paid for the paper
+    > *He doesn't say thanks. He'll remember.*
+  - **Say nothing.** `watch`
+
+- **Branch 3** — when: always
+  > *Gadi's counting coins by the counter, and Shlomo waits with the patience of someone who's seen this before.*
+  > **Gadi:** “The paper costs more than yesterday. I swear to you.”
+
+#### Gadi · `amit-street` · age 8–9 (1992)
+
+*With Gadi · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on Gadi for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: `life:a7:plan` is `amit` and none of (has `knows:gate7`)
+  > **Gadi:** “Deal's a deal. Look.”
+  > *He opens the paper at the right page, the one he tore out for you on Saturday, and points at a number.*
+  > **Gadi:** “Gate Seven. Everyone from the estate's there. Not six, not eight.”
+  - On opening: the life remembers `wk:knows:gate7` · Gadi: trust +1 · Gadi remembers: kept the plan
+
+- **Branch 2** — when: has `knows:gate7`
+  > **Gadi:** “What, you forgot? Gate Seven. Go.”
+
+- **Branch 3** — when: Gadi remembers paid for the paper
+  > *He sees you from a distance and folds the paper so the right page is on top.*
+  > **Gadi:** “Because you helped me out — listen carefully.”
+  > **Gadi:** “Today's not just any match. If we win — that's it, done today. A draw's no good to us.”
+  > **Gadi:** “And the gate where everyone from the estate stands is Seven. Not six, not eight.”
+  > *You tore out the sports page. He gave it to you.*
+
+- **Branch 4** — when: holds at least 1 coins
+  > *Gadi's sitting on the kerb with a paper open on his knees, covering half of it with his hand.*
+  > **Gadi:** “What, you want to know? It's mine, I bought it.”
+  - **A coins, and I read with you.** `buy` → -1 coins
+  - **Just tell me what it says.** `ask` → Gadi: fondness +1
+  - **Forget it.** `go`
+
+- **Branch 5** — when: always
+  > *Gadi's sitting on the kerb with a paper open on his knees.*
+  > **Gadi:** “You read fast? Because I'm not handing it to you.”
+  - **Look over his shoulder.** `read`
+  - **Later.** `go`
+
+#### Tamar · `batya-ticket-1986` · age 8–9 (1992)
+
+*With Yoav · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on Yoav for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > **Yoav:** “I saw you from the third-floor window, wandering round here like a stray cat.”
+  > *She doesn't wait for an answer. She's already at the window, purse clamped under her arm.*
+  > **Yoav:** “One child, please. And don't tell your mother it was me. Dad knows what it is, let him tell you.”
+  > *A ticket. Someone bought it for you*
+  - On opening: the life remembers `wk:entry:granted` · the life remembers `wk:entry:ticket` · the life remembers `wk:entry:batya` · reputation +1
+
+#### Eran · `bf-ofir-street` · age 8–12 (1992)
+
+*With Eran · source THE WORKER `dialogueBloomfield` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on Eran for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `city:ofir`
+  > **Eran:** “Go on, then. I'll wait here.”
+
+- **Branch 2** — when: always
+  > *He's standing in the middle of the road looking up, at the pylon.*
+  > **Eran:** “Ever counted how many lamps are on it?”
+  > *You haven't.*
+  > **Eran:** “Me neither. I get a different number every time.”
+  > *He lowers his head and sees the bag in your hand.*
+  > **Eran:** “That for the steward? Then get a move on. When he opens, he opens, and doesn't ask who was first.”
+  - On opening: the life remembers `wk:city:ofir`
+
+#### The seed seller · `bf-vendor-seeds` · age 8–12 (1992)
+
+*At The corner · source THE WORKER `dialogueBloomfield` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `city:steward`
+  > **The seed seller:** “You gave it to him? Good. He'd never ask himself, that's his thing.”
+  > *He wipes his hands on a towel and doesn't look at you. That's how he says thanks.*
+
+- **Branch 2** — when: has `city:vendor`
+  > **The seed seller:** “Still here? He's at the end, by the post. You can't miss him.”
+
+- **Branch 3** — when: always
+  > *A smell of roasted seeds, and a little steam rising from the cart.*
+  > **The seed seller:** “On your own? Early.”
+  > *He doesn't wait for you to answer.*
+  > **The seed seller:** “Listen, do me a favour. The steward at the end's been standing there since six in the morning and hasn't eaten a thing, and I can't leave the cart.”
+  > **The seed seller:** “Take the bag. Forty metres, by the floodlight pylon. He's in a blue striped shirt.”
+  > *The bag's warm on the bottom.*
+  - On opening: the life remembers `wk:city:vendor`
+
+#### `cb-banner-seen` · age 8–13 (1992)
+
+*At The corner · source THE WORKER `dialogueMissions` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *Above the stand, between two pillars, a banner. You know the letters from the inside — from the side nobody sees.*
+  > *Someone behind you, in a voice you don't recognise: “That's ours.”*
+  - On opening: the life remembers `wk:own:cb:banner:heard`
+
+#### `cb-friend-shirt-seen` · age 8–13 (1992)
+
+*At The corner · source THE WORKER `dialogueMissions` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *Eran turns up in the shirt. Says nothing about it, which means it works.*
+  > *Someone asks him where he bought it. He points at you without turning round.*
+  - On opening: the life remembers `proof:creation_proof` · the life remembers `wk:own:cb:shirt:ofir:heard` · Eran: fondness +1
+
+#### Ido · `efi-a3-meet` · age 8 (1992)
+
+*With Ido · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The workshop at 14:00 (midday), medium on Ido for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > **Ido:** “You're Noam, right? From the alley. I'm Ido.”
+  > **Ido:** “There's another game, you know. Not this one. Indoors, on wood.”
+  - **“You live round here?”** `talk` → the life remembers `wk:life:efi:met` · the life remembers `wk:knows:hall` · the life remembers `wk:life:knows:hall` · Ido: fondness +1 · Ido remembers: asked about the hall
+    > *“Here, close by. And I'm off now to a place you don't know. Past the wall, turn right. Coming?”*
+  - **“What's that ball?”** `ball` → the life remembers `wk:life:efi:met` · the life remembers `wk:knows:hall` · the life remembers `wk:life:knows:hall` · Ido: fondness +1 · Ido remembers: asked about the hall
+    > *“Basketball. You play it indoors, and the floor answers you.” He lets you bounce it once. “Come on, I'll show you where.”*
+  - **Follow him, no questions.** `follow` → the life remembers `wk:life:efi:met` · the life remembers `wk:knows:hall` · the life remembers `wk:life:knows:hall` · Ido: fondness +1 · Ido remembers: asked about the hall
+    > *He didn't wait for an answer. He started walking towards the wall, and you went after him.*
+  - **“Not now.”** `not-now` → the life remembers `wk:life:efi:deferred` · Ido: fondness +1
+    > *He shrugged and kept bouncing towards the wall. “Fine. It's not going anywhere, the game.”*
+  - **“Basketball's for girls.”** `girls` → the life remembers `wk:life:efi:deferred` · Ido: cooler · Ido remembers: said that in
+    > *He didn't answer. He went to the wall with the orange ball and carried on alone.*
+
+#### `fence-look` · age 8–16 (1992)
+
+*At Home · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *Through the fence you can see a strip of grass and the edge of a stand.*
+  > *The noise from inside doesn't sound like people. It sounds like weather.*
+
+#### `gap-1986` · age 8–9 (1992)
+
+*With The usher · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Ticket office at 14:00 (midday), medium on The usher for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `life:a7:scouted`
+  > *The third post. The gap under the fence, exactly where it was a week ago.*
+  > *You're on your belly, half your body inside — and a big hand grabs your collar.*
+  > **The usher:** “Where d'you think you're going? You don't go in alone. Not from underneath either.”
+  > *He drags you back into the light, along the fence, mud on your shirt — straight to the old man with the cigarette.*
+  - On opening: the life remembers `wk:entry:caught`
+  - Then: `gate-veteran`
+
+- **Branch 2** — when: always
+  > *A narrow gap under the fence, full of dried mud. Exactly as wide as a kid.*
+  > *You're on your belly, half your body inside — and a big hand grabs your collar.*
+  > **The usher:** “Where d'you think you're going? You don't go in alone. Not from underneath either.”
+  > *He drags you back into the light, along the fence, mud on your shirt — straight to the old man with the cigarette.*
+  - On opening: the life remembers `wk:entry:caught`
+  - Then: `gate-veteran`
+
+#### Dad with a kid · `gate-family` · age 8–9 (1992)
+
+*At The ground · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The ground at 17:30 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `entry:granted`
+  > **A father with his kid:** “Come on, move it, it's starting.”
+
+- **Branch 2** — when: has `ticket-stub`
+  > *A dad and his son, about your age, queuing for the turnstile. He sees the ticket in your hand.*
+  > **A father with his kid:** “On your own with a ticket? Go on, come in next to us, so they don't shove you.”
+  > *You're in*
+  - On opening: the life remembers `wk:entry:granted` · the life remembers `wk:entry:ticket`
+
+- **Branch 3** — when: THE WORKER’s own `personalityAbove` (its clock or engine: never true in the hood)
+  > *You stand next to his son, holding the hem of your shirt, as if you're waiting for someone.*
+  > *The dad counts heads like every dad does, gets to three instead of two, and stops.*
+  > **A father with his kid:** “And who do you belong to?”
+  - **My dad's inside. At Gate Seven.** `truth` → the life remembers `wk:entry:granted` · the life remembers `wk:entry:family` · reputation +1
+    > *He puts a hand on your shoulder and takes you through with them.*
+  - **Don't answer.** `silent`
+    > *He pulls his son forward and you're left behind.*
+
+- **Branch 4** — when: always
+  > *A dad and son queuing for the turnstile. The dad's holding two tickets and looking straight ahead.*
+  > *You can't get a word out, and the queue moves.*
+
+#### `gate-seven` · age 8–16 (1992)
+
+*At Home · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *Gate Seven. Dad stands there every Saturday, same spot, with Yaakov.*
+  > *From here it looks a lot smaller than you imagined.*
+
+#### `gate-turnstile` · age 8–16 (1992)
+
+*At Home · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *An iron turnstile, taller than you. Everyone who goes in pushes it once and it clanks.*
+  > *Kids go through with a grown-up, under his arm. A steward watches and says nothing.*
+
+#### The Big Kids in the Alley · `gig-alley-coin-1986` · age 8–9 (1992)
+
+*At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:alley-coin`
+  > *You've done this one today. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:1986`
+  > *Someone's already on it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *Two kids bigger than you, a half-coins coin on a thumbnail. “Heads or tails. One coins to get in, five if you call it.”*
+  - **Bet: one coins to get in. · about 10 min** `do` → the life remembers `wk:work:paid:1986`
+  - **Not now.** `later`
+
+#### The Big Kids in the Alley · `gig-alley-coin-a6-radio` · age 8–9 (1992)
+
+*At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:alley-coin`
+  > *You've done this one today. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a6-radio`
+  > *Someone's already on it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *Two kids bigger than you, a half-coins coin on a thumbnail. “Heads or tails. One coins to get in, five if you call it.”*
+  - **Bet: one coins to get in. · about 10 min** `do` → the life remembers `wk:work:paid:a6-radio`
+  - **Not now.** `later`
+
+#### The Big Kids in the Alley · `gig-alley-coin-a7-week` · age 8–9 (1992)
+
+*At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:alley-coin`
+  > *You've done this one today. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a7-week`
+  > *Someone's already on it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *Two kids bigger than you, a half-coins coin on a thumbnail. “Heads or tails. One coins to get in, five if you call it.”*
+  - **Bet: one coins to get in. · about 10 min** `do` → the life remembers `wk:work:paid:a7-week`
+  - **Not now.** `later`
+
+#### The bin on the corner · `gig-bottles-round-1986` · age 8–9 (1992)
+
+*At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:bottles-round`
+  > *You've done that today already. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:1986`
+  > *Someone's already doing it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *Four empties behind the bin, one rolling. You know that sound.*
+  - **Job: go round the bins. Bottles. — up to 1 coin · about 25 min** `do` · mini-game “The window”
+  - **Not now.** `later`
+
+#### The bin on the corner · `gig-bottles-round-a6-radio` · age 8–9 (1992)
+
+*At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:bottles-round`
+  > *You've done that today already. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a6-radio`
+  > *Someone's already doing it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *Four empties behind the bin, one rolling. You know that sound.*
+  - **Job: go round the bins. Bottles. — up to 1 coin · about 25 min** `do` · mini-game “The window”
+  - **Not now.** `later`
+
+#### The bin on the corner · `gig-bottles-round-a7-week` · age 8–9 (1992)
+
+*At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:bottles-round`
+  > *You've done that today already. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a7-week`
+  > *Someone's already doing it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *Four empties behind the bin, one rolling. You know that sound.*
+  - **Job: go round the bins. Bottles. — up to 1 coin · about 25 min** `do` · mini-game “The window”
+  - **Not now.** `later`
+
+#### The man on the corner · `gig-crates-allenby-1986` · age 8–9 (1992)
+
+*At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:crates-allenby`
+  > *You've done that today already. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:1986`
+  > *Someone's already doing it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *Two full wooden crates on the pavement, a red bottle crate under them, and he wants to shut in a quarter of an hour.*
+  - **Job: “Take them in? I'm strong.” — up to 1 coin · about 45 min** `do` · mini-game “The first shift”
+  - **Not now.** `later`
+
+#### The man on the corner · `gig-crates-allenby-a6-radio` · age 8–9 (1992)
+
+*At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:crates-allenby`
+  > *You've done that today already. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a6-radio`
+  > *Someone's already doing it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *Two full wooden crates on the pavement, a red bottle crate under them, and he wants to shut in a quarter of an hour.*
+  - **Job: “Take them in? I'm strong.” — up to 1 coin · about 45 min** `do` · mini-game “The first shift”
+  - **Not now.** `later`
+
+#### The man on the corner · `gig-crates-allenby-a7-week` · age 8–9 (1992)
+
+*At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:crates-allenby`
+  > *You've done that today already. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a7-week`
+  > *Someone's already doing it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *Two full wooden crates on the pavement, a red bottle crate under them, and he wants to shut in a quarter of an hour.*
+  - **Job: “Take them in? I'm strong.” — up to 1 coin · about 45 min** `do` · mini-game “The first shift”
+  - **Not now.** `later`
+
+#### Shlomo · `gig-crates-kiosk-1986` · age 8–9 (1992)
+
+*With Shlomo · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Kiosk corner at 10:20 (morning), medium on Shlomo for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:crates-kiosk`
+  > *You've done that today already. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:1986`
+  > *Someone's already doing it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *Shlomo points with his chin at eight crates by the wall. “Over there. One at a time, not two.”*
+  - **Job: “Got anything to sort? To carry?” — up to 1 coin · about 50 min** `do` → Shlomo: trust +1 · mini-game “The first shift”
+  - **Not now.** `later`
+
+#### Shlomo · `gig-crates-kiosk-a6-radio` · age 8–9 (1992)
+
+*With Shlomo · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Kiosk corner at 10:20 (morning), medium on Shlomo for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:crates-kiosk`
+  > *You've done that today already. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a6-radio`
+  > *Someone's already doing it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *Shlomo points with his chin at eight crates by the wall. “Over there. One at a time, not two.”*
+  - **Job: “Got anything to sort? To carry?” — up to 1 coin · about 50 min** `do` → Shlomo: trust +1 · mini-game “The first shift”
+  - **Not now.** `later`
+
+#### Shlomo · `gig-crates-kiosk-a7-week` · age 8–9 (1992)
+
+*With Shlomo · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Kiosk corner at 10:20 (morning), medium on Shlomo for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:crates-kiosk`
+  > *You've done that today already. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a7-week`
+  > *Someone's already doing it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *Shlomo points with his chin at eight crates by the wall. “Over there. One at a time, not two.”*
+  - **Job: “Got anything to sort? To carry?” — up to 1 coin · about 50 min** `do` → Shlomo: trust +1 · mini-game “The first shift”
+  - **Not now.** `later`
+
+#### Shlomo · `gig-errands-rafi-1986` · age 8–9 (1992)
+
+*With Shlomo · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Kiosk corner at 10:20 (morning), medium on Shlomo for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:errands-rafi`
+  > *You've done that today already. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:1986`
+  > *Someone's already doing it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *Five orders on one slip: milk for the third floor, cigarettes for the second, and at the top — what she asks for every day.*
+  - **Job: “I know all the buildings. Give it here.” — up to 1 coin · about 45 min** `do` → Shlomo: trust +1 · mini-game “The route”
+  - **Not now.** `later`
+
+#### Shlomo · `gig-errands-rafi-a6-radio` · age 8–9 (1992)
+
+*With Shlomo · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Kiosk corner at 10:20 (morning), medium on Shlomo for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:errands-rafi`
+  > *You've done that today already. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a6-radio`
+  > *Someone's already doing it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *Five orders on one slip: milk for the third floor, cigarettes for the second, and at the top — what she asks for every day.*
+  - **Job: “I know all the buildings. Give it here.” — up to 1 coin · about 45 min** `do` → Shlomo: trust +1 · mini-game “The route”
+  - **Not now.** `later`
+
+#### Shlomo · `gig-errands-rafi-a7-week` · age 8–9 (1992)
+
+*With Shlomo · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Kiosk corner at 10:20 (morning), medium on Shlomo for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:errands-rafi`
+  > *You've done that today already. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a7-week`
+  > *Someone's already doing it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *Five orders on one slip: milk for the third floor, cigarettes for the second, and at the top — what she asks for every day.*
+  - **Job: “I know all the buildings. Give it here.” — up to 1 coin · about 45 min** `do` → Shlomo: trust +1 · mini-game “The route”
+  - **Not now.** `later`
+
+#### The news stand · `gig-papers-round-1986` · age 8–9 (1992)
+
+*At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:papers-round`
+  > *You've done that today already. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:1986`
+  > *Someone's already doing it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *A bundle tied with string, three floors with no lift, and one dog you already know how to step over.*
+  - **Job: “Can I deliver? I know all the buildings.” — up to 1 coin · about 45 min** `do` · mini-game “The loupe”
+  - **Not now.** `later`
+
+#### The news stand · `gig-papers-round-a6-radio` · age 8–9 (1992)
+
+*At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:papers-round`
+  > *You've done that today already. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a6-radio`
+  > *Someone's already doing it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *A bundle tied with string, three floors with no lift, and one dog you already know how to step over.*
+  - **Job: “Can I deliver? I know all the buildings.” — up to 1 coin · about 45 min** `do` · mini-game “The loupe”
+  - **Not now.** `later`
+
+#### The news stand · `gig-papers-round-a7-week` · age 8–9 (1992)
+
+*At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:papers-round`
+  > *You've done that today already. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a7-week`
+  > *Someone's already doing it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *A bundle tied with string, three floors with no lift, and one dog you already know how to step over.*
+  - **Job: “Can I deliver? I know all the buildings.” — up to 1 coin · about 45 min** `do` · mini-game “The loupe”
+  - **Not now.** `later`
+
+#### The Big Kids on the Pitch · `gig-penalty-contest-1986` · age 8–9 (1992)
+
+*At The pitch · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The pitch at 15:40 (afternoon), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:penalty-contest`
+  > *You've done this one today. There's more tomorrow.*
+
+- **Branch 2** — when: always
+  > *They stand two wooden poles a goal apart, and one of the big kids goes in net. “Five kicks. Show us what you've got.”*
+  - **Five kicks. No money — for the name.** `do`
+  - **Not now.** `later`
+
+#### The Big Kids on the Pitch · `gig-penalty-contest-a6-radio` · age 8–9 (1992)
+
+*At The pitch · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The pitch at 15:40 (afternoon), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:penalty-contest`
+  > *You've done this one today. There's more tomorrow.*
+
+- **Branch 2** — when: always
+  > *They stand two wooden poles a goal apart, and one of the big kids goes in net. “Five kicks. Show us what you've got.”*
+  - **Five kicks. No money — for the name.** `do`
+  - **Not now.** `later`
+
+#### The Big Kids on the Pitch · `gig-penalty-contest-a7-week` · age 8–9 (1992)
+
+*At The pitch · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The pitch at 15:40 (afternoon), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:penalty-contest`
+  > *You've done this one today. There's more tomorrow.*
+
+- **Branch 2** — when: always
+  > *They stand two wooden poles a goal apart, and one of the big kids goes in net. “Five kicks. Show us what you've got.”*
+  - **Five kicks. No money — for the name.** `do`
+  - **Not now.** `later`
+
+#### The Stall on the Way · `gig-seeds-route-1986` · age 8–9 (1992)
+
+*At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:seeds-route`
+  > *You've done this one today. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:1986`
+  > *Someone's already on it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *A crate on a stool, brown paper bags, and a whole street walking one way. “Stand here and shout. I'll be back.”*
+  - **Job: sell seeds to people walking to the match. — up to 1 coin · about 30 min** `do` · mini-game “The window”
+  - **Not now.** `later`
+
+#### The Stall on the Way · `gig-seeds-route-a6-radio` · age 8–9 (1992)
+
+*At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:seeds-route`
+  > *You've done this one today. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a6-radio`
+  > *Someone's already on it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *A crate on a stool, brown paper bags, and a whole street walking one way. “Stand here and shout. I'll be back.”*
+  - **Job: sell seeds to people walking to the match. — up to 1 coin · about 30 min** `do` · mini-game “The window”
+  - **Not now.** `later`
+
+#### The Stall on the Way · `gig-seeds-route-a7-week` · age 8–9 (1992)
+
+*At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:seeds-route`
+  > *You've done this one today. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a7-week`
+  > *Someone's already on it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *A crate on a stool, brown paper bags, and a whole street walking one way. “Stand here and shout. I'll be back.”*
+  - **Job: sell seeds to people walking to the match. — up to 1 coin · about 30 min** `do` · mini-game “The window”
+  - **Not now.** `later`
+
+#### The neighbour from the third floor · `gig-shopping-neighbour-1986` · age 8–9 (1992)
+
+*At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:shopping-neighbour`
+  > *You've done that today already. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:1986`
+  > *Someone's already doing it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *Two cloth bags, one with a watermelon. She didn't say thanks at first, she said “hold it from underneath”.*
+  - **Job: “Need a hand? That's heavy.” — up to 1 coin · about 20 min** `do` · mini-game “The route”
+  - **Not now.** `later`
+
+#### The neighbour from the third floor · `gig-shopping-neighbour-a6-radio` · age 8–9 (1992)
+
+*At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:shopping-neighbour`
+  > *You've done that today already. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a6-radio`
+  > *Someone's already doing it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *Two cloth bags, one with a watermelon. She didn't say thanks at first, she said “hold it from underneath”.*
+  - **Job: “Need a hand? That's heavy.” — up to 1 coin · about 20 min** `do` · mini-game “The route”
+  - **Not now.** `later`
+
+#### The neighbour from the third floor · `gig-shopping-neighbour-a7-week` · age 8–9 (1992)
+
+*At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:shopping-neighbour`
+  > *You've done that today already. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a7-week`
+  > *Someone's already doing it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *Two cloth bags, one with a watermelon. She didn't say thanks at first, she said “hold it from underneath”.*
+  - **Job: “Need a hand? That's heavy.” — up to 1 coin · about 20 min** `do` · mini-game “The route”
+  - **Not now.** `later`
+
+#### Michal · `keren-street` · age 8–9 (1992)
+
+*With Michal · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The supporters’ café at 14:00 (midday), medium on Michal for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: close to Michal
+  > **Michal:** “If you're going — go now, before your mum sees you.”
+
+- **Branch 2** — when: always
+  > *Michal's sitting on the step with a red scarf on her knees, pulling at a thread that's come loose.*
+  > **Michal:** “It's my brother's. He left it on the bed, and he'll die without it.”
+  > *She looks at you like someone who already knows where you're going.*
+  - **What's it like there? On the terrace.** `ask` → Michal: fondness +1 · reputation +1 · then `keren-terrace`
+  - **I can take it to him.** `scarf` (only when has `knows:match`) → Michal: fondness +1 · Michal remembers: took the scarf
+    > *A red scarf, folded in four, inside your shirt.*
+  - **Keep going.** `nothing`
+
+#### Michal · `keren-terrace` · age 8–9 (1992)
+
+*With Michal · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The supporters’ café at 14:00 (midday), medium on Michal for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > **Michal:** “Loud. And nobody sits, even when there's a seat.”
+  > **Michal:** “And if we score, everyone screams what a goal, and you can't see a thing because they're jumping on you.”
+  > *She says it like it's a downside. You hear it differently.*
+  - On opening: reputation +1
+
+#### Dad · `kobi-a7` · age 8–9 (1992)
+
+*With Dad · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on Dad for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `a7:refused`
+  > **Dad:** “I said. Not this week. Don't ask me again.”
+
+- **Branch 2** — when: has `a7:via-rachel`
+  > **Dad:** “Your mum says you've got a question.”
+  > *He folds the paper in half. That doesn't happen much.*
+  - **“Take me, Dad.”** `ask` → the life remembers `wk:a7:refused` · the life remembers `wk:life:a7:promised` · the life remembers `wk:life:a7:via-rachel` · Dalia: fondness +1 · Dad: fondness +1 · Dad remembers: asked through rachel
+    > *He looked towards the kitchen, then at you. “We'll see.” In the kitchen something shut too hard.*
+  - **“Nothing. Forget it.”** `quiet` → the life remembers `wk:a7:refused` · the life remembers `wk:life:a7:silent` · Dalia: trust -1 · Dad remembers: did not ask · the life remembers `wk:ending:kobi-a7` = silent
+
+- **Branch 3** — when: has `a7:heard-radio`
+  > **Dad:** “And don't tell me you don't know what it is.”
+  > *He goes back to the paper. The page doesn't move.*
+  - **“Take me.”** `ask` → the life remembers `wk:a7:refused` · the life remembers `wk:life:a7:refused` · Dad: fondness +1 · Dad remembers: said no
+    > *“Not this week. It's no game for kids.”*
+  - **“Eran's going.”** `hint` → the life remembers `wk:a7:refused` · the life remembers `wk:life:a7:promised` · Dad: fondness +1
+    > *“We'll see.” He went back to the paper.*
+  - **“I'll wash your car. Every Saturday, for a month.”** `car` → the life remembers `wk:a7:refused` · the life remembers `wk:life:a7:refused` · the life remembers `wk:life:a7:bargained` · Dad: fondness +1 · Dad remembers: offered the car
+    > *“This isn't the market, Noam.” He almost smiled. “Not this week. But the car — you'll wash it.”*
+  - **“Eran's dad's taking us. He said.”** `lie` → the life remembers `wk:a7:refused` · the life remembers `wk:life:a7:lied`
+    > *“Eran's dad?” He looked up from the paper. “I'll have a word with him.”*
+  - **Don't ask.** `quiet` → the life remembers `wk:a7:refused` · the life remembers `wk:life:a7:silent` · Dad remembers: did not ask · the life remembers `wk:ending:kobi-a7` = silent
+
+- **Branch 4** — when: has `a7:knows`
+  > **Dad:** “What, Gadi's already told you. Yes. Next Saturday, and don't tell me you don't know what it is.”
+  - **“Take me.”** `ask` → the life remembers `wk:a7:refused` · the life remembers `wk:life:a7:refused` · Dad: fondness +1 · Dad remembers: said no
+    > *“Not this week. It's no game for kids.”*
+  - **“Eran's going.”** `hint` → the life remembers `wk:a7:refused` · the life remembers `wk:life:a7:promised` · Dad: fondness +1
+    > *“We'll see.” He went back to the paper.*
+  - **“I'll wash your car. Every Saturday, for a month.”** `car` → the life remembers `wk:a7:refused` · the life remembers `wk:life:a7:refused` · the life remembers `wk:life:a7:bargained` · Dad: fondness +1 · Dad remembers: offered the car
+    > *“This isn't the market, Noam.” He almost smiled. “Not this week. But the car — you'll wash it.”*
+  - **“Eran's dad's taking us. He said.”** `lie` → the life remembers `wk:a7:refused` · the life remembers `wk:life:a7:lied`
+    > *“Eran's dad?” He looked up from the paper. “I'll have a word with him.”*
+  - **Don't ask.** `quiet` → the life remembers `wk:a7:refused` · the life remembers `wk:life:a7:silent` · Dad remembers: did not ask · the life remembers `wk:ending:kobi-a7` = silent
+
+- **Branch 5** — when: always
+  > *On the radio behind Dad's head they're talking about next Saturday, in a news voice. He turns it down — but not fast enough.*
+  > **Dad:** “You heard? So you heard. Next Saturday.”
+  - On opening: the life remembers `wk:a7:knows` · the life remembers `wk:a7:heard-radio`
+  - Then: `kobi-a7`
+
+#### `look-class-board` · age 8–13 (1992)
+
+*At The ground · source THE WORKER `dialoguePanoramas` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The ground at 17:30 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *Chalk on a green board. She's writing something that'll be in the test, and you're writing something else.*
+
+#### `look-class-notebook` · age 8–13 (1992)
+
+*At The ground · source THE WORKER `dialoguePanoramas` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The ground at 17:30 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *A maths exercise book, and on the page there's no maths — there's a line-up with arrows. A note folded in four has landed on it.*
+
+#### `look-class-windows` · age 8–13 (1992)
+
+*At The ground · source THE WORKER `dialoguePanoramas` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The ground at 17:30 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *The light comes in in stripes. Outside someone's bouncing a ball on tarmac, and you can hear every bounce from here.*
+
+#### `look-derby-cream` · age 8–13 (1992)
+
+*At The ground · source THE WORKER `dialoguePanoramas` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The ground at 17:30 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *It's full opposite too, and they're not singing — they're waiting. The air between the two stands is smoke, seeds and hot dogs.*
+
+#### `look-derby-stand` · age 8–13 (1992)
+
+*At The ground · source THE WORKER `dialoguePanoramas` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The ground at 17:30 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *The red wall moves. Not people — a wall. When it breathes, the roof breathes with it.*
+
+#### `look-gate-road` · age 8–13 (1992)
+
+*At The ground · source THE WORKER `dialoguePanoramas` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The ground at 17:30 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *The road you came by. More people arriving. Nobody's going the other way.*
+
+#### `look-gate-tickets` · age 8–13 (1992)
+
+*At The ground · source THE WORKER `dialoguePanoramas` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The ground at 17:30 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *Someone's hand holds two tickets up above the heads, as if that answers a question.*
+
+#### `look-kitchen-chair` · age 8–13 (1992)
+
+*At The ground · source THE WORKER `dialoguePanoramas` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The ground at 17:30 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *Dad's chair, pushed back. He's got up for a moment, and the pencil's lying on the table, on our line.*
+
+#### `look-kitchen-window` · age 8–13 (1992)
+
+*At The ground · source THE WORKER `dialoguePanoramas` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The ground at 17:30 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *The shutter's half open. Up from the street comes someone else's radio, talking about exactly the same thing.*
+
+#### `look-morning-bag` · age 8–13 (1992)
+
+*At The ground · source THE WORKER `dialoguePanoramas` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The ground at 17:30 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *The bag's shut now, and the zip's caught on something soft. You don't open it to check.*
+
+#### `look-morning-shutter` · age 8–13 (1992)
+
+*At The ground · source THE WORKER `dialoguePanoramas` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The ground at 17:30 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *Seven in the morning, white light through the slats. Sunday looks exactly like Sunday.*
+
+#### `look-morning-wall` · age 8–13 (1992)
+
+*At The ground · source THE WORKER `dialoguePanoramas` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The ground at 17:30 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *The wall by the door is full of tickets. Yesterday you added another one, and you don't remember when you found the time.*
+
+#### `look-reveal-lights` · age 8–13 (1992)
+
+*At The ground · source THE WORKER `dialoguePanoramas` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The ground at 17:30 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *Four pylons taller than your building, and all of them off. This day will be over before it gets dark.*
+
+#### `look-reveal-pitch` · age 8–13 (1992)
+
+*At The ground · source THE WORKER `dialoguePanoramas` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The ground at 17:30 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *Green. Greener than the telly at home knows how to show.*
+  > *The grass is cut short, and nobody's stepped on it yet. Down there is where it'll happen.*
+  - On opening: the life remembers `wk:looked:pitch`
+
+#### `look-reveal-terrace` · age 8–13 (1992)
+
+*At The ground · source THE WORKER `dialoguePanoramas` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The ground at 17:30 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *Red and white till you can't count. Someone over there's shouting your name — no, someone else's.*
+  > *Dad's in there somewhere, among those backs. Or not.*
+  - On opening: the life remembers `wk:looked:terrace`
+
+#### `look-reveal-tunnel` · age 8–13 (1992)
+
+*At The ground · source THE WORKER `dialoguePanoramas` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The ground at 17:30 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *The darkness you came out of. It's cold in there, smells of wet concrete, and you've no intention of going back.*
+
+#### `look-terrace-pitch` · age 8–13 (1992)
+
+*At The ground · source THE WORKER `dialoguePanoramas` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The ground at 17:30 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *Between the backs you can see a strip of grass, and in it, sometimes, a ball.*
+
+#### `look-terrace-radio` · age 8–13 (1992)
+
+*At The ground · source THE WORKER `dialoguePanoramas` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The ground at 17:30 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *Someone's pressing a transistor to his ear. Whatever he hears, everyone round him knows half a second later.*
+
+#### `look-terrace-scarves` · age 8–13 (1992)
+
+*At The ground · source THE WORKER `dialoguePanoramas` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The ground at 17:30 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *Scarves above the heads like washing on a line. It's hot, and nobody takes them off.*
+
+#### `look-uss-cream` · age 8–13 (1992)
+
+*At The ground · source THE WORKER `dialoguePanoramas` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The ground at 17:30 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *The stand opposite is lighter, and in the middle of it a block of dark seats someone replaced once. On match days it's full too.*
+
+#### `m00-hold` · age 8–13 (1992)
+
+*At The ground · source THE WORKER `dialogueMatch` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The ground at 17:30 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *Your hands don't know what to do with themselves.*
+  - **Hold on to whoever's next to you.** `hold` → the life remembers `wk:m00:held`
+  - **Watch the referee's arm. Where's the clock.** `clock` → the life remembers `wk:m00:clock`
+  - **Sing. Give your mouth something to do.** `sing` → the life remembers `wk:m00:sang`
+
+#### `m00-stand` · age 8–13 (1992)
+
+*At The ground · source THE WORKER `dialogueMatch` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The ground at 17:30 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *There's no room to move, and you're not at belt height any more. Who's next to you?*
+  - **Whoever turned up. That's enough.** `someone` → the life remembers `wk:m00:someone`
+  - **The fence. Nobody.** `fence` → the life remembers `wk:m00:fence`
+
+#### `m86-breath` · age 8–13 (1992)
+
+*At The ground · source THE WORKER `dialogueMatch` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The ground at 17:30 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *The whole row breathes in and doesn't breathe out. What do you do?*
+  - **Breathe. Slowly.** `breathe` → the life remembers `wk:m86:breathed`
+  - **Shout with everyone.** `shout` → the life remembers `wk:m86:shouted`
+  - **Grab the hand of whoever's next to you.** `hand` → the life remembers `wk:m86:held`
+
+#### `m86-stand` · age 8–13 (1992)
+
+*At The ground · source THE WORKER `dialogueMatch` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The ground at 17:30 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *The whole stand's on its feet, and you're at the height of their belts. Where are you?*
+  - **On the fence. From there you can see grass.** `fence` → the life remembers `wk:m86:fence`
+  - **On the step, among the grown-ups.** `step` → the life remembers `wk:m86:step`
+  - **Look for Dad.** `look` → the life remembers `wk:m86:looked`
+
+#### `m98-listen` · age 8–13 (1992)
+
+*At The ground · source THE WORKER `dialogueMatch` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The ground at 17:30 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *“What's happening there?” — the whole row asks the transistor, and nobody gets the same answer.*
+  - **Ask too. Maybe it knows.** `ask` → the life remembers `wk:m98:asked`
+  - **Start a song. Make them stop asking.** `sing` → the life remembers `wk:m98:sang`
+  - **Keep quiet. Watch the pitch.** `quiet` → the life remembers `wk:m98:quiet`
+
+#### `m98-where` · age 8–13 (1992)
+
+*At The ground · source THE WORKER `dialogueMatch` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The ground at 17:30 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *Behind you the transistor, in front of you the grass. What now?*
+  - **On the grass. There's a match here.** `pitch` → the life remembers `wk:m98:pitch`
+  - **On the transistor. That's where it's coming from.** `radio` → the life remembers `wk:m98:radio`
+  - **Make room for him, so he can hear better.** `room` → the life remembers `wk:m98:room`
+
+#### `m99-behind` · age 8–13 (1992)
+
+*At The ground · source THE WORKER `dialogueMatch` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The ground at 17:30 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *Behind you someone's swearing non-stop. Next to you someone's silent and not moving. And you?*
+  - **Push forward, to the fence.** `push` → the life remembers `wk:m99:forward`
+  - **Stay put. Breathe.** `stay` → the life remembers `wk:m99:stayed`
+  - **A hand on the silent one's shoulder.** `shoulder` → the life remembers `wk:m99:shoulder`
+
+#### `m99-scarf` · age 8–13 (1992)
+
+*At The ground · source THE WORKER `dialogueMatch` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The ground at 17:30 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *The scarves go up row after row, from the bottom to the top, till you can't see people.*
+  - **Hold yours up too.** `scarf` → the life remembers `wk:m99:scarf`
+  - **Join the song.** `song` → the life remembers `wk:m99:song`
+  - **Look at the other end instead.** `watch` → the life remembers `wk:m99:watched`
+
+#### Eran · `ofir-a7` · age 8–9 (1992)
+
+*With Eran · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on Eran for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > **Eran:** “Next Saturday I'm going. No matter what, even if I have to climb the fence. You?”
+  - **“Me too.”** `me-too` → the life remembers `wk:a7:knows` · the life remembers `wk:a7:said-yes` · Eran: fondness +1 · then `ofir-a7-gap`
+    > *“Come on then.” He shook your hand like the big lads do.*
+  - **“Depends on my dad.”** `dad` → the life remembers `wk:a7:knows`
+    > *“Depends on Dad.” He said it in your voice and didn't laugh.*
+
+#### Dalia · `rachel-a7` · age 8–9 (1992)
+
+*With Dalia · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on Dalia for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `a7:refused`
+  > **Dalia:** “He's right. There'll be too many people there, and you're the smallest of all of them.”
+  > *That was worse than his “no”.*
+
+- **Branch 2** — when: has `a7:via-rachel`
+  > **Dalia:** “I told him you've got a question. The question — you ask it.”
+
+- **Branch 3** — when: has `a7:knows`
+  > **Dalia:** “Next Saturday? Don't start with me. That's between you and your dad.”
+  - **“You tell him. Please.”** `via` → the life remembers `wk:a7:via-rachel` · Dalia: fondness +1 · Dalia: fondness +1
+    > *She sighed, wiped her hands on the tea towel, and went into the lounge. You heard your name, and the word “question”.*
+  - **“Fine.”** `no`
+
+- **Branch 4** — when: always
+  > **Dalia:** “Next Saturday? Don't start with me. That's between you and your dad.”
+
+#### `radio-a6` · age 8–9 (1992)
+
+*At Home · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `a6:radio-dead`
+  > *Dead. Shake it — nothing. The batteries are warm and they smell.*
+
+- **Branch 2** — when: has `own:shirt85` and all of (has `a6:on`) and `life:a5:shirt` is `stained` and none of (has `a6:shirt`)
+  > *You're holding the transistor in both hands. You put the shirt on for it, at home. The stain from the alley is still on the crest — Mum tried twice and said it's part of the fabric now.*
+  - On opening: the life remembers `wk:a6:shirt`
+
+- **Branch 3** — when: has `own:shirt85` and all of (has `a6:on`) and none of (has `a6:shirt`)
+  > *You're holding the transistor in both hands. You put the shirt on for it, at home, and there's nobody here to see.*
+  - On opening: the life remembers `wk:a6:shirt`
+
+- **Branch 4** — when: has `a6:on`
+  > *The commentator shouts before anything happens, and it gets you every time. You're holding the transistor in both hands.*
+
+- **Branch 5** — when: always
+  > *The transistor. The aerial's bent, someone's taped it up, and when it rains you have to point it at the window.*
+  - **Turn it on and stay by it.** `on` → the life remembers `wk:a6:on` · mini-game “The platform”
+  - **Take it to the window and look for signal.** `window` → the life remembers `wk:a6:on` · the life remembers `wk:a6:window` · mini-game “The platform”
+    > *By the window there's a bit less crackle. A bit.*
+
+#### `route-conflict-of-interest` · age 8–12 (1992)
+
+*At The corner · source THE WORKER `routes` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *You write about the club. From today you're also a partner in it. Those two things can't sit quietly next to each other.*
+  > *Nobody's asked you yet. Better you say it before they do.*
+  - **Stop covering the club** `stop_covering`
+  - **Move to a labelled personal column, no coverage** `personal_column`
+  - **Carry on, and write who you are at the top of every column** `disclose_and_pay`
+    > *Some readers stayed. Some stopped believing you, and that stays on the record.*
+
+#### `route-offer-CREATOR-apex` · age 8–12 (1992)
+
+*At The corner · source THE WORKER `routes` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: not `own:route:CREATOR:apex`
+  > *Someone says it without ceremony: what you're already doing has a name, and you could be called a recognised creator.*
+  > *It's not a title you're given. It's something people say about you, or don't.*
+  > *Work in use inside the world; an exhibition or a solo show*
+  - **Take it** `accept`
+  - **Not now** `decline`
+
+- **Branch 2** — when: always
+  > *You've already settled that.*
+
 #### `route-offer-CREATOR-entry` · age 8–12 (1992)
 
 *At The corner · source THE WORKER `routes` · plays on every club · one a day per person and place; each branch once, the first that holds*
@@ -6805,19 +9345,6 @@
   - **(Hold the piece — there's not enough to go on.)** `hold` → the life remembers `wk:j:fix` · the life remembers `wk:life:desk:held` · the life remembers `wk:life:desk:j2` = held · the life remembers `wk:ending:j2-scoop` = held
     > *Gadi: “It won't run today.” — “Better it doesn't run like this.”*
 
-#### `t-task-banner` · age 23–24 (2007)
-
-*At The corner · source THE WORKER `chapterCareer` · plays on every club · one a day per person and place; each branch once, the first that holds*
-
-*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
-
-- **Branch 1** — when: always
-  > *The cloth on the floor. “HAPOEL” is already there, and three letters at the end are still missing. One tin of red paint, two brushes, and a sheet of cardboard.*
-  - **(Cut a stencil, lay it down, and paint letter by letter.)** `stencil` → the life remembers `wk:t:task:banner` · the life remembers `wk:t:banner` = stencil
-    > *Three letters, straight as print. The paint's still wet when you lift it.*
-  - **(Freehand, fast — so it's dry by five.)** `brush` → the life remembers `wk:t:task:banner` · the life remembers `wk:t:banner` = brush
-    > *The last letter's a bit crooked. From a distance, from the stand opposite, nobody'll see.*
-
 #### `t-task-flags` · age 23–24 (2007)
 
 *At The corner · source THE WORKER `chapterCareer` · plays on every club · one a day per person and place; each branch once, the first that holds*
@@ -9969,6 +12496,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.keep.two-zeros-card`: “A card with two zeros”
 - `story.keep.vendors-tray`: “The vendor’s old tray”
 - `story.keep.venue-lanyard`: “The venue lanyard”
+- `story.keep.w-thing`: “Something he gave you to keep”
 - `story.keep.warmup-note`: “What you saw in the warm-up”
 - `story.keep.wedding-scarf`: “The scarf you wore at the wedding, both names stitched on the end”
 - `story.keep.what-if-ledger`: “The what-if ledger”
@@ -10358,7 +12886,3 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.track.st-pauli.link`: “One holds the stencil, one photographs from below to show what the child at the back can see.”
 - `story.track.title`: “The club’s own story”
 - `story.track.zrinjski-mostar.link`: “At half-time one asks for his coat, the other has already written it off. Nobody promises a miracle.”
-
-## Keys the game prints with no words written
-
-- `story.keep.w-thing`

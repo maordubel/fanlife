@@ -39,6 +39,8 @@ import {goalsOf, ourGoals} from '@/lib/life/hood/matchday'
 import {clockLabel, dayPart, missionStart} from '@/lib/life/hood/daylight'
 import {cityOf, groundAt, bearingKm, landmarkState} from '@/lib/life/hood/city'
 import {watchForNight, watchUrl, type WatchAnswer} from '@/lib/life/watch'
+import {addStoryWords} from '@/lib/life/hood/story/words'
+import {dayOf, greatRowsOf, memoryDrama, morningDrama, nightDrama, type Built, type GreatWire} from '@/lib/life/hood/story/drama/great'
 import {direct, directionLines, quote, sceneClock, type SceneFacts, type SceneKind} from '@/lib/life/hood/story/direction'
 import {stageOf} from '@/lib/life/hood/story/director'
 
@@ -58,6 +60,8 @@ export type ClubCtx = {
   district: DistrictLite | null; districtFrom: string | null
   /** the sight lines of the district's walk (`hood.sight.*`), read from the same source as the district */
   sightWords: Readonly<Record<string, string>>
+  /** the club's great nights as the LIFE page sends them (things.great) */
+  great?: readonly GreatWire[]
 }
 export type MasterStats = {club: string; scenes: number; missions: number; dramas: number; meetings: number; checkIns: number; worker: number; lines: number; choices: number; nights: number; nightsWithLink: number; nightsWithMatch: number; missing: string[]; links: string[]}
 
@@ -634,12 +638,44 @@ export function renderMaster(ctx: ClubCtx): {files: Record<string, string>; stat
     `- **The district:** ${ctx.district ? `${ctx.district.name} (real map, ${ctx.district.licence}; from ${ctx.districtFrom})` : 'not built yet (the hood’s street on the city’s real bearing)'}`,
     '', '**Who is who on this club**', '', '| Role | Name |', '|---|---|', ...cast.map(([a, b]) => `| ${a} | ${b} |`), '',
     '**How to read a scene:** heading (age, year, title, id) · how it is offered (who, where, the hour) · when it opens · the director’s block (research manual §3, §4) · the offer, word for word · every way, step by step (who to talk to and what is said, what to fetch where, where to go; the mini-game and where it opens; the challenge) · the turn and its answers · the last word · the moment · the last step · the aftermath and what each choice changes · a match night’s row, its arrival step by step and its link.', '']
+  // THE GREAT NIGHTS (story/drama/great.ts): every titled, final, European, derby or record night the archive documents in
+  // the years of this life, each played as the build-up and the night, the morning after and, ten years on, the memory
+  const gn: string[] = ['', '## The great nights', '', 'One a year at most, the most important, from age six. Only dated, sourced rows the archive marks as won; the date and the result exactly as recorded. Presence is kept as lived and never raised. Each choice opens its mini-game, then the watch card of that night.']
+  const builtOut = (b: Built, age: number) => {
+    addStoryWords(b.storyWords)
+    const d = b.drama, wd = (k: string) => b.words[k] ?? ''
+    gn.push('', `#### ${wd(`dr.${d.id}.title`)} · age ${age} · ${b.kind}`, '')
+    d.lines.forEach((l, i) => { stats.lines++; const sp = speaker(l.who, age); gn.push(sp ? `> **${sp}:** ${wd(`dr.${d.id}.l${i}`)}` : `> *${wd(`dr.${d.id}.l${i}`)}*`) })
+    for (const c of d.choices) {
+      stats.choices++; const k = `dr.${d.id}.c.${c.id}`
+      gn.push('', `- **${wd(k)}**${c.act ? ` — mini-game: ${code(c.act)}` : ''}${c.needs?.money ? ` (needs ${c.needs.money} coins)` : ''}`)
+      c.lines.forEach((l, i) => { const sp = speaker(l.who, age); gn.push(`  - ${sp ? `**${sp}:** ` : ''}${wd(`${k}.l${i}`)}`) })
+      if (c.actAfter) gn.push(`  - after the game: clean ${q(c.actAfter.clean)} · scrappy ${q(c.actAfter.scrappy)} · missed ${q(c.actAfter.missed)}`)
+      if (c.short) gn.push(`  - if he cannot: **${c.short.label}** — ${c.short.lines.map(l => l.text).join(' ')} (${c.short.note})`)
+      gn.push(`  - what stays: ${q(wd(`${k}.note`))} · ${fxList(c.fx, age)}`)
+    }
+  }
+  for (const r of greatRowsOf(ctx.great ?? [])) {
+    const y = r.night.on ? Number(r.night.on.slice(0, 4)) : r.night.year, age = ctx.born === null ? null : y - ctx.born
+    if (age === null || age < 6) continue
+    stats.nights++
+    const ans = watchForNight(club, r.night)
+    if (ans && (ans.highlights || ans.ourFilm)) stats.nightsWithLink++
+    if (ans?.highlights) stats.nightsWithMatch++
+    gn.push('', `### ${dayOf(r.night.on!)} · ${r.kind} · ${r.night.title}`, '', `- **Source:** ${r.night.sources.map(x => `${x.title} (${x.publisher}${x.url ? `, ${x.url}` : ''})`).join('; ') || 'the club archive'}`, ...watchLines(ans))
+    const st = {age, week: 1, day: 1, money: 10, flags: {}, bonds: {}}
+    builtOut(nightDrama(r, st, 'home'), age)
+    builtOut(morningDrama(r, {...st, week: 2}, 'kiosk'), age)
+    const nd = nightDrama(r, st, 'home').drama.id
+    const mem = memoryDrama(r, {...st, age: age + 10, flags: {[`pres:${nd}`]: 'inside'}}, 'ground')
+    if (mem) builtOut(mem, age + 10)
+  }
   const sections = {life: body, nb, pl, dec, roads, end, wk, other}
   stats.missing = [...missing].sort()
   stats.links = [...links].sort()
   const counts = [`**Counts:** ${stats.scenes} scenes (${stats.missions} missions, ${stats.dramas} conversations, ${stats.meetings} first meetings, ${stats.worker} THE WORKER conversations, ${NEIGHBOUR_SCENES.length} home scenes, ${Object.keys(PLAYER_MEETS).length} player-meeting templates), ${stats.lines} lines, ${stats.choices} choices, ${stats.checkIns} check-ins, ${stats.nights} dated match nights (${stats.nightsWithMatch} with a recorded film of the match itself, ${stats.nightsWithLink} with any recorded film, our film about the club included).${missing.size ? ` ${missing.size} words keys have no words in the game (listed at the end).` : ''}`, '']
   const tail = missing.size ? ['', '## Keys the game prints with no words written', '', ...[...missing].sort().map(k => `- \`${k}\``)] : []
-  const main = [...head, ...counts, ...sections.life, ...sections.nb, ...sections.pl, ...sections.dec, ...sections.roads, ...sections.end, ...(isWorker ? ['', '## THE WORKER’s conversations', '', `The whole graph is in [hapoel-tel-aviv-worker.md](hapoel-tel-aviv-worker.md).`] : sections.wk), ...sections.other, ...tail].join('\n') + '\n'
+  const main = [...head, ...counts, ...sections.life, ...gn, ...sections.nb, ...sections.pl, ...sections.dec, ...sections.roads, ...sections.end, ...(isWorker ? ['', '## THE WORKER’s conversations', '', `The whole graph is in [hapoel-tel-aviv-worker.md](hapoel-tel-aviv-worker.md).`] : sections.wk), ...sections.other, ...tail].join('\n') + '\n'
   const files: Record<string, string> = {}
   Object.assign(files, split(club, main))
   if (isWorker) Object.assign(files, split(`${club}-worker`, [`# LIFE — THE MASTER SCRIPT · ${ctx.name} · THE WORKER’s conversation graph`, '', 'Generated by `scripts/life/master/build.ts`. Every line of THE WORKER’s 1983–2026 conversations as they play in the hood on this club (`lib/life/hood/story/drama/worker.ts`).', ...sections.wk].join('\n') + '\n'))

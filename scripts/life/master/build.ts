@@ -57,6 +57,7 @@ export async function contextOf(club: string): Promise<import('./render').ClubCt
   return {
     id: club, name: data.identity.name, town: data.identity.city ?? null, country: data.identity.country ?? null, born,
     pack: {cast: pack.cast, given: pack.given}, nights, legs: storyLegs(view, nights),
+    great: lifeThings(data, born).great ?? [],
     cards: lifeThings(data).cards.map(c => ({id: c.id, name: c.name, from: c.from, to: c.to})).sort((a, b) => a.from - b.from || a.name.localeCompare(b.name)),
     district: (d?.json ?? null) as never, districtFrom: d?.from ?? null, sightWords: d?.sights ?? {},
   }
