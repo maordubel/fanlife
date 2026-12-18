@@ -2594,6 +2594,22 @@
       "noteHe": "המחוזות האמיתיים של LIFE (תל אביב, אתונה): רחובות, בניינים, ירוק וחוף מתוך OpenStreetMap, ועקבות בניינים חסרים מ־Overture. נבנה ב־scripts/life/city/district.ts. רישיון ODbL: נדרש קרדיט בעמוד המקורות."
     },
     {
+      "key": "city-athens-height-estimates",
+      "kind": "document",
+      "origin": "free-licence",
+      "folder": "public/life/city",
+      "match": [
+        "tex/height-data.json"
+      ],
+      "sourceUrl": "https://docs.eubucco.com/v0.2/license/",
+      "sourceTitle": "EUBUCCO v0.2 EL30 · © OpenStreetMap contributors · ODbL 1.0",
+      "treatment": [
+        "none"
+      ],
+      "confidence": 2,
+      "noteHe": "אומדני גובה מאטיקה לאחר התאמת טביעות מבנים. מקור, טווח וחפיפה בכל שורה, הורדה וקרדיט בעמוד הקרדיטים."
+    },
+    {
       "key": "city-textures-polyhaven",
       "kind": "backdrop",
       "origin": "free-licence",
