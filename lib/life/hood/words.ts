@@ -310,6 +310,7 @@ const EN = {
   'hood.city.home': 'The family’s district. The street itself is the story’s; the district is real.', 'hood.city.ground': 'The ground, in {district}.',
   'hood.city.feature.port': 'The port.', 'hood.city.feature.hill': 'A hill over the town.', 'hood.city.feature.park': 'A park.',
   'hood.city.btn.district': 'District', 'hood.city.btn.travel': 'Travel', 'hood.city.travel.none': 'No away list on the corner today. Travel opens when one is up.',
+  'hood.ride.walk': 'On foot', 'hood.ride.bike': 'Bicycle', 'hood.ride.scooter': 'E-scooter', 'hood.ride.hud': 'Ride: {mode}. Tap to change',
   'hood.travel.title': 'Travel', 'hood.travel.journey': 'Journey', 'hood.travel.ticket': 'Ticket', 'hood.travel.with': 'With',
   'hood.travel.way.coach': 'The coach', 'hood.travel.way.train': 'The train', 'hood.travel.way.lift': 'A lift', 'hood.travel.fare': '{fare} · you have {money}',
   'hood.travel.choose': 'Choose seat', 'hood.travel.board': 'Board', 'hood.travel.cancel': 'Cancel',

@@ -6,7 +6,7 @@
  * Nothing here ends the game: a device that cannot draw the street shows a card, nothing else is a fail state.
  */
 import {leaveCompany,walkTogether,type Company} from '@/lib/life/hood/district/company'
-import {clue, deadline, fare, type Ride} from '@/lib/life/hood/journey'
+import {clue, deadline, fare, rides, type Ride} from '@/lib/life/hood/journey'
 import {firstUse, FIRST_USE_MS, replayTips, type FirstUse} from '@/lib/life/hood/firstUse'
 import {idsOfYears, yearsOfSave} from '@/lib/life/hood/kitIds'
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
@@ -2440,7 +2440,7 @@ export function HoodHost({club, district = null, mark = null, seed = 1, time = '
       {slate && screen === 'playing' && <p className={css.lgSlate} key={slate.id} role="status" data-life="hood-slate"><b>{slate.place}</b><span>{slate.when}</span><i>{w('hood.true')}</i></p>}
       <div style={{display: 'contents', visibility: photoMode ? 'hidden' : undefined}} data-life="hood-hud-wrap">
       <Hud
-        opening={openingShows({since: openAt.current, now: openAt.current === null ? 0 : performance.now(), live: false, screen})} w={w} refs={hud} hidden={screen !== 'playing' || !!world} touch={touch} cam={cam} sprintOn={sprintOn} ghost={coach && ghost && !pgView} onCoachOk={() => setCoach(false)}
+        opening={openingShows({since: openAt.current, now: openAt.current === null ? 0 : performance.now(), live: false, screen})} w={w} refs={hud} hidden={screen !== 'playing' || !!world} touch={touch} cam={cam} sprintOn={sprintOn} ride={discoverCity && !insideRef.current ? {mode: rideMode.current, onNext: () => { const all = rides(streetYear), i = all.indexOf(rideMode.current); rideMode.current = all[(i + 1) % all.length]!; refreshRide(n => n + 1) }} : undefined} ghost={coach && ghost && !pgView} onCoachOk={() => setCoach(false)}
         kicker={kicker} objective={objective} free={!active} hasTarget={!!hudTarget(run, waypoint, tracked ? focus!.giver : null)} onNotebook={whatNowTap}
         place={placeName} banner={banner} near={hudNear} cash={play.state.money} stickAt={stickAt}
         onMap={() => go({t: 'open', to: 'map'})} onPause={() => { persist(); go({t: 'open', to: 'pause'}) }} onBag={() => go({t: 'open', to: 'bag'})} onCam={() => setCam(c => c === 'chase' ? 'eyes' : 'chase')}

@@ -107,6 +107,11 @@ try {
     const hud = await ev(() => { const j = document.querySelector('[data-life="hood-job"] b'), wy = document.querySelector('[data-life="hood-job"] bdi')?.parentElement; if (!j || !wy) return null; const a = j.getBoundingClientRect(), b = wy.getBoundingClientRect(); const ov = Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top)); return {overlap: Math.round(ov), job: [a.left, a.right], way: [b.left, b.right]} })
     check(club, 'the job line and its way do not overlap', hud && hud.overlap === 0, hud)
 
+    // 7b · the child can take his bicycle from the HUD, one tap
+    const ride = await ev(() => { const b = document.querySelector('[data-life="hood-ride"]'); if (!b) return null; const m0 = b.getAttribute('data-mode'); b.click(); return new Promise(r => setTimeout(() => r({m0, m1: document.querySelector('[data-life="hood-ride"]')?.getAttribute('data-mode')}), 400)) })
+    check(club, 'takes the bicycle from the HUD', ride && ride.m0 !== ride.m1, ride)
+    await ev(() => { const b = document.querySelector('[data-life="hood-ride"]'); while (b && b.getAttribute('data-mode') !== 'walk') b.click() })
+
     // 8 · a conversation: the name plate is inside the screen, no raw control words
     await ev(() => { const H = window.__hood, p = H.level.hood.people.find(p => p.id === 'kiosk') ?? H.level.hood.people[0]; window.__qa.put(p.x, p.z + 1.2, Math.PI) })
     await sleep(1500); await page.keyboard.press('KeyE'); await sleep(3000)

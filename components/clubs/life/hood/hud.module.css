@@ -152,6 +152,8 @@ button.thing[data-whole='true'], button.thing[data-whole='true'] svg { color: va
 /* ───── the thumb arc (bottom) ───── */
 .thumbs { position: absolute; inset-block-end: var(--pad-b); inset-inline-end: var(--pad-e); display: grid; justify-items: end; gap: var(--tap-gap); pointer-events: none; transition: transform var(--m-slow) var(--e-out), opacity var(--m-slow) var(--e-out); }
 .thumbs > * { pointer-events: auto; }
+.ride { inline-size: auto; padding-inline: 12px; border-radius: 999px; gap: 6px; grid-auto-flow: column; font: inherit; font-size: 0.8rem; font-weight: 700; color: inherit; }
+.ride[data-mode="walk"] span { opacity: 0.8; }
 .hud[data-hidden='true'] .thumbs { transform: translateY(24px); opacity: 0; }
 .acts { display: flex; align-items: flex-end; gap: var(--s-3); }
 .act {

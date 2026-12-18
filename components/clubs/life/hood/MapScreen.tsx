@@ -216,7 +216,7 @@ export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClo
         <p>{address?.street && <b dir="auto">{address.street} · </b>}{hidden(spot) ? 'Visit to reveal' : w(spot.descKey)}</p>
         {travel && spot.place && <div style={{display:'flex',gap:4,flexWrap:'wrap'}}>
           <select aria-label="Travel mode" style={{minHeight:44,color:'var(--life-map-ink)',background:'var(--life-map-paper)'}} value={travel.mode} onChange={e=>travel.change(e.target.value as Ride)}>
-            {rides(year).map(m=><option key={m} value={m}>{m==='bike'?'Bicycle':m==='walk'?'Walk':'E-scooter'}</option>)}
+            {rides(year).map(m=><option key={m} value={m}>{w(`hood.ride.${m}`)}</option>)}
           </select>
           {price !== null && <button type="button" className={css.btn} disabled={price>travel.cash} onClick={()=>travel.taxi(spot.place!)}>Taxi · {price} / {travel.cash}</button>}
           {dist>=45 && hidden(spot) && <button type="button" className={css.btn} onClick={()=>travel.race(spot.place!)}>Beat {deadline(dist)}s · Optional</button>}
