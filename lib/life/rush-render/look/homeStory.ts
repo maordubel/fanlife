@@ -121,15 +121,17 @@ export function dressStory(c: StoryCtx): {lights: THREE.PointLight[]; pieces: st
         pieces.push('coffee-table') } }
   }
   if (table) { // a bowl of oranges on the table
-    const bx = table.x0 + 0.95, bz = table.z1 - 0.3
+    const bx = table.x0 + 0.95, bz = table.z1 - 0.3, b0 = mark()
     add(new THREE.SphereGeometry(0.16, 16, 8, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), mat('#d9d2c2', {roughness: 0.3, side: THREE.DoubleSide}), bx, y + table.h + 0.12, bz)
+    placeProp(c.scene, 'bowl-wood', {x: bx, y: y + table.h, z: bz, w: 0.34, h: 0.1, replaces: since(b0)}, keep)
     const orange = mat('#d46a1e', {roughness: 0.55})
     for (const [dx, dy, dz] of [[0, 0.05, 0], [0.07, 0.04, 0.05], [-0.07, 0.04, 0.04], [0.02, 0.04, -0.08], [-0.02, 0.11, 0.01]] as const) add(new THREE.SphereGeometry(0.045, 10, 8), orange, bx + dx, y + table.h + dy, bz + dz)
     pieces.push('fruit-bowl') }
   // plants in the two light corners: a big leafy one by the window, a trailing one on the sideboard's end
   { const leaf = mat('#3f6b34', {roughness: 0.8, flatShading: true}), pot = mat('#9c5a3c', {roughness: 0.85})
-    const plant = (x: number, z: number, s: number) => { add(new THREE.CylinderGeometry(0.16 * s, 0.12 * s, 0.3 * s, 12), pot, x, y + 0.15 * s, z)
-      for (let k = 0; k < 7; k++) { const a = k * 2.4, r = 0.12 * s, o = add(new THREE.SphereGeometry(0.15 * s, 6, 4), leaf, x + Math.cos(a) * r, y + (0.45 + (k % 3) * 0.14) * s, z + Math.sin(a) * r); o.scale.set(1, 0.45, 1.6); o.rotation.set(0.4, a, 0.3) } }
+    const plant = (x: number, z: number, s: number) => { const p0 = mark(); add(new THREE.CylinderGeometry(0.16 * s, 0.12 * s, 0.3 * s, 12), pot, x, y + 0.15 * s, z)
+      for (let k = 0; k < 7; k++) { const a = k * 2.4, r = 0.12 * s, o = add(new THREE.SphereGeometry(0.15 * s, 6, 4), leaf, x + Math.cos(a) * r, y + (0.45 + (k % 3) * 0.14) * s, z + Math.sin(a) * r); o.scale.set(1, 0.45, 1.6); o.rotation.set(0.4, a, 0.3) }
+      placeProp(c.scene, s > 1 ? 'potted-plant-2' : 'plant', {x, y, z, turn: x * 3.1, h: s > 1 ? 1.05 : 0.6, shadow: !lite, replaces: since(p0)}, keep) }
     const zc = (L.z0 + L.z1) / 2
     if (free(L.x0 + 0.35, zc + 1.05)) plant(L.x0 + 0.35, zc + 1.05, 1.5)
     if (free(B.x0 + 0.3, B.z1 - 0.35)) plant(B.x0 + 0.3, B.z1 - 0.35, 0.9)
@@ -192,6 +194,7 @@ export function dressStory(c: StoryCtx): {lights: THREE.PointLight[]; pieces: st
         // the photograph by his bed: the family at the ground, in a frame that stands
         placeProp(c.scene, 'photo-stand', {x: nx0 + 0.08, y: y + 0.55, z: nz0 + 0.12, face: 'z+', turn: 0.35, h: 0.22}, keep)
         add(new THREE.CylinderGeometry(0.05, 0.07, 0.02, 12), dark, nx0 + 0.2, y + 0.56, nz0 + 0.18)
+        placeProp(c.scene, 'alarm-clock', {x: nx0 + 0.34, y: y + 0.55, z: nz0 + 0.3, face: 'z+', turn: -0.4, h: 0.11}, keep)
         add(new THREE.CylinderGeometry(0.01, 0.01, 0.28, 6), chrome, nx0 + 0.2, y + 0.7, nz0 + 0.18)
         add(new THREE.ConeGeometry(0.08, 0.1, 14, 1, true), mat('#9aa0a2', {metalness: 0.5, roughness: 0.4, side: THREE.DoubleSide}), nx0 + 0.24, y + 0.86, nz0 + 0.18)
         pieces.push('night-table') }
@@ -200,7 +203,9 @@ export function dressStory(c: StoryCtx): {lights: THREE.PointLight[]; pieces: st
         for (let k = 0; k < 3; k++) put(mat('#4a2f1f', {roughness: 0.6}), {x0: dx0 + 0.04, x1: dx0 + 0.76, z0: dz1 - 0.46, z1: dz1 - 0.45}, y + 0.12 + k * 0.28, y + 0.36 + k * 0.28)
         put(wd, {x0: dx0 + 0.04, x1: dx0 + 0.76, z0: dz1 - 0.72, z1: dz1 - 0.45}, y + 0.12, y + 0.34)  // the bottom drawer pulled out
         put(mat(club, {roughness: 1}), {x0: dx0 + 0.08, x1: dx0 + 0.5, z0: dz1 - 0.7, z1: dz1 - 0.5}, y + 0.34, y + 0.37)  // a shirt in it
-        put(mat('#2c2d30', {roughness: 0.4}), {x0: dx0 + 0.1, x1: dx0 + 0.42, z0: dz1 - 0.36, z1: dz1 - 0.12}, y + 0.95, y + 1.1)  // the radio on it
+        { const r0 = mark(); put(mat('#2c2d30', {roughness: 0.4}), {x0: dx0 + 0.1, x1: dx0 + 0.42, z0: dz1 - 0.36, z1: dz1 - 0.12}, y + 0.95, y + 1.1)  // the radio on it
+          // (the cassette player of the 80s and 90s, the boombox of a teenager of the late 80s and 90s)
+          if (year >= 1978 && year < 2001) placeProp(c.scene, age >= 13 && year >= 1985 ? 'boombox' : 'cassette-player', {x: dx0 + 0.3, y: y + 0.95, z: dz1 - 0.24, face: 'z-', turn: 0.2, w: age >= 13 && year >= 1985 ? 0.5 : 0.3, shadow: !lite, replaces: since(r0)}, keep) }
         pieces.push('chest-of-drawers') } }
     const fx = B.x1 - 0.55, fz = B.z1 - 0.55
     if (age < 13) { // the toy box and the table-football board on the floor
@@ -214,8 +219,11 @@ export function dressStory(c: StoryCtx): {lights: THREE.PointLight[]; pieces: st
         if (year < 2003) placeProp(c.scene, 'walkman', {x: fx - 0.7, y, z: fz, face: 'z+', turn: -0.4, h: 0.13}, keep)  // his cassette player, headphones wound round it
         pieces.push('boots', 'kit-bag') }
     } else if (dk) { // a young man's desk: a lamp and a stack of books
+      const l0 = mark()
       add(new THREE.CylinderGeometry(0.07, 0.09, 0.02, 12), dark, dk.x0 + 0.15, y + dk.h + 0.01, dk.z1 - 0.15)
       add(new THREE.ConeGeometry(0.09, 0.12, 12, 1, true), mat('#3a4a3c', {side: THREE.DoubleSide, emissive: new THREE.Color('#ffd7a0'), emissiveIntensity: 0.3}), dk.x0 + 0.2, y + dk.h + 0.36, dk.z1 - 0.15)
+      placeProp(c.scene, 'desk-lamp', {x: dk.x0 + 0.17, y: y + dk.h, z: dk.z1 - 0.15, face: 'x+', h: 0.45, replaces: since(l0)}, keep)
+      placeProp(c.scene, 'binder', {x: dk.x0 + 0.42, y: y + dk.h + 0.16, z: dk.z0 + 0.24, face: 'x+', turn: 0.15, h: 0.04, w: 0.28}, keep)
       for (let k = 0; k < 4; k++) put(mat(['#7c3b34', '#2f3a5a', '#e8e2d6', '#4f6b3c'][k]!), {x0: dk.x0 + 0.3, x1: dk.x0 + 0.5, z0: dk.z0 + 0.1, z1: dk.z0 + 0.38}, y + dk.h + k * 0.04, y + dk.h + k * 0.04 + 0.035)
       pieces.push('desk-lamp', 'books') }
   }

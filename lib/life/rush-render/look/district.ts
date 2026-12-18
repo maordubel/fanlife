@@ -11,6 +11,7 @@ import {dressTown, shopTexture, type Front as TownFront} from './town'
 import {DUSK} from './dusk'
 import {facadeMetres, flowFits, flowPieces, flowSize, flowUrl, loadFlowManifest, type FlowPiece} from './flowArt'
 import {yellowBanned} from '@/lib/brand/yellowBan'
+import {instanceProp, type PropId} from './props'
 
 type V = {x: number; z: number}
 export type DistrictCtx = {
@@ -285,8 +286,9 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
 
 const M4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), E3 = new THREE.Euler(), P3 = new THREE.Vector3(), S3 = new THREE.Vector3()
 type Put = {x: number; y: number; z: number; ry?: number; rx?: number; rz?: number; sx?: number; sy?: number; sz?: number}
-function batch(G: THREE.Group, keep: DistrictCtx['keep'], g: THREE.BufferGeometry, m: THREE.Material, list: Put[], shadow = false, name = '') {
-  if (!list.length) return
+function batch(G: THREE.Group, keep: DistrictCtx['keep'], g: THREE.BufferGeometry, m: THREE.Material, list: Put[], shadow = false, name = ''): THREE.InstancedMesh[] {
+  const made: THREE.InstancedMesh[] = []
+  if (!list.length) return made
   keep(g)
   const cells = new Map<string, Put[]>()
   for (const p of list) {
@@ -298,8 +300,15 @@ function batch(G: THREE.Group, keep: DistrictCtx['keep'], g: THREE.BufferGeometr
     const im = keep(new THREE.InstancedMesh(g, m, cell.length))
     cell.forEach((p, i) => { Q.setFromEuler(E3.set(p.rx ?? 0, p.ry ?? 0, p.rz ?? 0, 'YXZ')); im.setMatrixAt(i, M4.compose(P3.set(p.x, p.y, p.z), Q, S3.set(p.sx ?? 1, p.sy ?? 1, p.sz ?? 1))) })
     im.computeBoundingSphere()
-    im.castShadow = shadow; im.receiveShadow = true; im.frustumCulled = true; im.name = name; G.add(im)
+    im.castShadow = shadow; im.receiveShadow = true; im.frustumCulled = true; im.name = name; G.add(im); made.push(im)
   }
+  return made
+}
+/** the real piece (CC0, props.ts) over the nearest `cap` of a batch's boxes: the boxes stand until it arrives, and the
+ *  rest of the street keeps its boxes (a piece costs its triangles per instance; the near ones are the ones seen) */
+function realPieces(G: THREE.Group, keep: DistrictCtx['keep'], id: PropId, boxes: THREE.InstancedMesh[], list: Put[], name: string, o: {tint?: string; tintK?: number; shadow?: boolean} = {}) {
+  if (!list.length) return
+  instanceProp(G, id, list, {name, ...o, ready: () => { for (const b of boxes) b.removeFromParent() }}, keep)
 }
 /** points every `step` metres along a polyline, `off` to the left of travel, with the way it heads */
 function every(p: V[], step: number, off: number, start = step / 2): {x: number; z: number; ry: number; nx: number; nz: number}[] {
@@ -775,9 +784,11 @@ function dressSkyline(x: DistrictCtx, G: THREE.Group, d: District) {
 /* ───────────── the fronts on the real walls: shops on the main streets, the town's balconies, what stands on the roofs ───────────── */
 const AWNINGS: Record<string, string[]> = {ath: ['#5d7f9c', '#6f8a6a', '#9a6b55', '#8a8f99', '#b8afa0'], tlv: ['#b9a88e', '#7f8f96', '#a3553f', '#5f7f6a'], other: ['#6e7680', '#8a7f70']}
 function dressFronts(x: DistrictCtx, G: THREE.Group, walls: Wall[], roofs: {c: V; h: number; r: number}[], d: District) {
+  const r2 = sideStream(0x51a7 + walls.length)
   const {keep, rnd, lite} = x
   const std = (c: string, o: THREE.MeshStandardMaterialParameters = {}) => keep(new THREE.MeshStandardMaterial({color: x.banned(c) ? '#8a8f99' : c, roughness: 0.8, ...o}))
   const shops: Put[] = [], shopLit: Put[] = [], shutters: Put[] = [], slabs: Put[] = [], rails: Put[] = [], parapets: Put[] = [], acs: Put[] = [], tanks: Put[] = [], panels: Put[] = []
+  const planters: Put[] = [], stools: Put[] = []
   const awn: Put[][] = (AWNINGS[x.town] ?? AWNINGS.other!).map(() => [])
   const cap = lite ? 4000 : 9000
   // the detail goes where he walks first: the walls nearest the way home to the ground
@@ -795,6 +806,8 @@ function dressFronts(x: DistrictCtx, G: THREE.Group, walls: Wall[], roofs: {c: V
         if (rnd() < 0.82) (rnd() < (x.night ? 0.7 : 0.35) ? shopLit : shops).push({x: q.x, y: 1.45, z: q.z, ry, sx: bw, sy: 2.5, sz: 0.08})
         else shutters.push({x: q.x, y: 1.45, z: q.z, ry, sx: bw, sy: 2.5, sz: 0.1})
         if (rnd() < 0.6) { const a = at(w, t, 0.75), list = awn[Math.floor(rnd() * awn.length)]!; list.push({x: a.x, y: 3.05, z: a.z, ry, rx: 0.32, sx: bw, sy: 0.06, sz: 1.5}) }
+        if (planters.length < (lite ? 24 : 60) && bw > 2.2 && r2() < 0.3) { const a = at(w, t + (r2() < 0.5 ? -1 : 1) * Math.min(0.42, (bw / 2 - 0.4) / w.L), 0.45); planters.push({x: a.x, y: 0.3, z: a.z, ry, sx: 0.9, sy: 0.6, sz: 0.4}) }
+        if (stools.length < (lite ? 16 : 40) && r2() < 0.12) { const a = at(w, t, 0.7); stools.push({x: a.x, y: 0.25, z: a.z, ry: ry + (r2() - 0.5) * 0.8, sx: 0.4, sy: 0.5, sz: 0.4}) }
       }
     }
     // the floors above: Athens' polykatoikia balcony across the whole front; Tel Aviv's rendered balconies, a bay or two
@@ -830,7 +843,13 @@ function dressFronts(x: DistrictCtx, G: THREE.Group, walls: Wall[], roofs: {c: V
   batch(G, keep, box.clone(), std('#d8d2c6'), slabs, !lite, 'district-balcony')
   batch(G, keep, box.clone(), std('#2d3138', {metalness: 0.5, roughness: 0.4, transparent: true, opacity: 0.85}), rails)
   batch(G, keep, box.clone(), std('#eee8dc'), parapets, !lite, 'district-parapet')
-  batch(G, keep, box.clone(), std('#c9c6bf'), acs)
+  // the air-conditioners: the nearest ones (walls sorted by the way home) are the real unit, the rest stay boxes
+  const acCap = lite ? 60 : 160, acNear = acs.slice(0, acCap)
+  realPieces(G, keep, 'aircon', batch(G, keep, box.clone(), std('#c9c6bf'), acNear), acNear, 'district-aircon')
+  batch(G, keep, box.clone(), std('#c9c6bf'), acs.slice(acCap))
+  // a planter or a crate of the day's fruit at the door of some shops on the way, and the shop's stool
+  realPieces(G, keep, 'planter-2', [], planters, 'district-planter')
+  realPieces(G, keep, 'folding-stool', [], stools, 'district-stool')
   batch(G, keep, new THREE.CylinderGeometry(1, 1, 1, 10), std(x.town === 'tlv' ? '#d9d6cf' : '#e6e2da', {metalness: 0.3, roughness: 0.5}), tanks)
   batch(G, keep, box.clone(), std('#2b3a55', {metalness: 0.4, roughness: 0.3}), panels)
 }
@@ -949,15 +968,21 @@ async function dressPictures(x: DistrictCtx, G: THREE.Group, walls: PicWall[], d
 
 /* ───────────── the kerbs lived on: cars parked nose to tail on the residential streets, scooters and bins by the walls,
    kiosks on the corners (Athens' periptero, Tel Aviv's) ───────────── */
+/** a stream of its own for the pieces added later (props.ts), so the district's own draws stay where they were */
+function sideStream(seed: number) { let a = (seed >>> 0) || 1; return () => (a = (a * 16807) % 2147483647) / 2147483647 }
 function dressKerbs(x: DistrictCtx, G: THREE.Group, d: District) {
+  const r2 = sideStream(0x7e1b + d.streets.length)
   const {keep, rnd, lite} = x
   const std = (c: string, o: THREE.MeshStandardMaterialParameters = {}) => keep(new THREE.MeshStandardMaterial({color: x.banned(c) ? '#8a8f99' : c, roughness: 0.55, ...o}))
   const old = (x.year ?? 2000) < 1995
   const paints = (old ? ['#e8e2d2', '#8a2f26', '#2f4a6a', '#c9b48a', '#4d5a3c', '#a9a59b', '#5a4636'] : ['#d9d9d6', '#2a2c30', '#8a8f99', '#3a4a6a', '#9a2c2c', '#e8e6e0'])
   const bodies: Put[][] = paints.map(() => []), cabins: Put[] = [], wheels: Put[] = [], bins: Put[] = [], scoot: Put[] = [], kiosks: Put[] = [], kroof: Put[] = []
+  const bags: Put[] = [], cabinets: Put[] = [], manholes: Put[] = []
   const cap = lite ? 350 : 800
   let n = 0
   for (const s of d.streets) {
+    // the manholes down the middle of the road
+    if (manholes.length < (lite ? 30 : 80)) for (const q of every(s.p, 37, 0, 11 + r2() * 20)) if (r2() < 0.5) manholes.push({x: q.x, y: 0.025, z: q.z, ry: q.ry, sx: 0.8, sy: 0.05, sz: 0.8})
     if (s.road < 6.5 || s.kind === 'promenade' || s.cls === 'primary') continue
     // parked where the traffic leaves room: a one-way street, or a road wide enough for both
     const park = s.oneway || s.road >= 12
@@ -972,8 +997,12 @@ function dressKerbs(x: DistrictCtx, G: THREE.Group, d: District) {
     }
     // by the walls: a bin every so often, a scooter or two
     for (const sd of [1, -1]) for (const q of every(s.p, 23, sd * (s.road / 2 + s.walk - 0.5), 7 + rnd() * 9)) {
-      if (rnd() < 0.5) bins.push({x: q.x, y: 0.5, z: q.z, ry: q.ry, sx: 0.6, sy: 1, sz: 0.6})
+      if (rnd() < 0.5) { bins.push({x: q.x, y: 0.5, z: q.z, ry: q.ry, sx: 0.6, sy: 1, sz: 0.6})
+        // the night's bags left by the bin
+        if (bags.length < (lite ? 40 : 100) && r2() < 0.45) bags.push({x: q.x + Math.sin(q.ry) * 0.7, y: 0.22, z: q.z + Math.cos(q.ry) * 0.7, ry: r2() * 6.3, sx: 0.5, sy: 0.45, sz: 0.5}) }
       else if (rnd() < 0.6) scoot.push({x: q.x, y: 0.55, z: q.z, ry: q.ry + 0.3, sx: 0.45, sy: 0.75, sz: 1.5})
+      // the electricity company's cabinet against the wall, a few metres on
+      if (cabinets.length < (lite ? 20 : 50) && r2() < 0.14) cabinets.push({x: q.x + Math.sin(q.ry) * 3.2, y: 0.6, z: q.z + Math.cos(q.ry) * 3.2, ry: q.ry + Math.PI / 2 * (sd > 0 ? 1 : -1), sx: 0.7, sy: 1.2, sz: 0.35})
     }
   }
   // a kiosk at the corner nearest each crossing with lights (the periptero is Athens' own)
@@ -982,7 +1011,12 @@ function dressKerbs(x: DistrictCtx, G: THREE.Group, d: District) {
   bodies.forEach((list, i) => batch(G, keep, box.clone(), std(paints[i]!, {metalness: 0.35}), list, !lite, 'district-parked'))
   batch(G, keep, box.clone(), std('#2a3038', {roughness: 0.1, metalness: 0.6}), cabins)
   batch(G, keep, new THREE.CylinderGeometry(1, 1, 1, 8), std('#141518'), wheels)
-  batch(G, keep, new THREE.CylinderGeometry(0.5, 0.45, 1, 10), std(x.town === 'ath' ? '#5f7a5a' : '#6b6f75'), bins, false, 'district-bin')
+  { const near = bins.slice(0, lite ? 50 : 120), binMat = std(x.town === 'ath' ? '#5f7a5a' : '#6b6f75')
+    realPieces(G, keep, 'trash-can', batch(G, keep, new THREE.CylinderGeometry(0.5, 0.45, 1, 10), binMat, near, false, 'district-bin'), near, 'district-bin', {tint: x.town === 'ath' ? '#5f7a5a' : undefined, tintK: 0.5})
+    batch(G, keep, new THREE.CylinderGeometry(0.5, 0.45, 1, 10), binMat, bins.slice(near.length), false, 'district-bin') }
+  realPieces(G, keep, 'trash-bag', [], bags, 'district-trash-bag')
+  realPieces(G, keep, 'utility-box', [], cabinets, 'district-cabinet')
+  realPieces(G, keep, 'manhole', [], manholes, 'district-manhole')
   batch(G, keep, box.clone(), std(x.town === 'ath' ? '#a8453a' : '#3a5a7a', {metalness: 0.3}), scoot, false, 'district-scooter')
   batch(G, keep, box.clone(), std(x.town === 'ath' ? '#7d8a6e' : '#c9bfa8'), kiosks, !lite, 'district-kiosk')
   batch(G, keep, box.clone(), std('#3d4249'), kroof)

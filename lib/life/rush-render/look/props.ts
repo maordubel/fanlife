@@ -3,7 +3,8 @@ import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
 import {MeshoptDecoder} from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 
 /**
- * The rooms' real furniture: CC0 pieces from Poly Haven, rebuilt for a phone by `scripts/life/props/build.mjs`
+ * The rooms' and the streets' real things: CC0 pieces from Poly Haven, rebuilt for a phone by `scripts/life/props/build.mjs`
+ * (the list is `scripts/life/props/pieces.json`, in its order; each piece's use is written there)
  * (`public/life/props/manifest.json` holds each piece's page, authors, original hash and triangle count).
  *
  * A room never waits for them. It draws its own furniture in code as it always has; when a piece arrives
@@ -13,10 +14,20 @@ import {MeshoptDecoder} from 'three/examples/jsm/libs/meshopt_decoder.module.js'
  *
  * Every model faces +z in its file. `face` turns it to the room: the side a person sits or stands on.
  */
-export const PROPS = ['armchair', 'sofa', 'sofa-leather', 'coffee-table', 'coffee-table-round', 'vitrine', 'dresser', 'bookshelf', 'tv-wood', 'tv-crt',
-  'clock', 'frame', 'plant', 'side-table', 'pillows', 'vase', 'chair-white', 'chair-blue', 'pot', 'jug', 'kettle', 'clay-pot', 'ball', 'nightstand',
-  'walkman', 'a-board', 'steel-shelves', 'crate', 'box', 'stationery', 'pub-table', 'monobloc', 'bench', 'stool', 'wall-shelf', 'basket',
-  'photo-stand', 'kitchen-table', 'low-table', 'office-desk', 'day-bed', 'school-desk', 'school-chair'] as const
+export const PROPS = [
+  'armchair', 'sofa', 'sofa-leather', 'coffee-table', 'coffee-table-round', 'vitrine', 'dresser', 'bookshelf', 'tv-wood', 'tv-crt', 'clock', 'frame',
+  'plant', 'side-table', 'pillows', 'vase', 'chair-white', 'chair-blue', 'pot', 'jug', 'kettle', 'clay-pot', 'ball', 'nightstand', 'walkman',
+  'a-board', 'steel-shelves', 'crate', 'box', 'stationery', 'pub-table', 'monobloc', 'bench', 'stool', 'wall-shelf', 'basket', 'photo-stand',
+  'kitchen-table', 'low-table', 'office-desk', 'day-bed', 'school-desk', 'school-chair', 'ceiling-fan', 'microwave', 'stove', 'boombox',
+  'cassette-player', 'gamepad', 'laptop', 'desk-lamp', 'alarm-clock', 'mirror', 'frame-fancy', 'frame-hanging', 'frame-standing', 'vase-ceramic',
+  'vase-tall', 'potted-plant-2', 'planter', 'planter-2', 'basket-wicker', 'tea-set', 'bowl-wood', 'cutting-board', 'lemon', 'dining-table',
+  'dining-chair', 'wooden-chair', 'round-table', 'tall-side-table', 'ottoman', 'rocking-chair', 'sofa-3', 'lounge-chair', 'modern-armchair',
+  'modern-coffee-table', 'nightstand-classic', 'drawers', 'cabinet-painted', 'shelf-plain', 'display-shelves', 'bed', 'ceiling-lamp', 'suitcase',
+  'postcards', 'binder', 'notepads', 'clipboard', 'stapler', 'dartboard', 'wall-clock-phone', 'spectacles', 'broom', 'dustpan', 'cleaner',
+  'trash-bag', 'watering-can', 'cash-register', 'crate-wood', 'crate-wood-2', 'food-cans', 'long-life-food', 'bottles', 'metal-jug', 'metal-stool',
+  'wooden-stool', 'folding-stool', 'picnic-table', 'wet-floor', 'fire-alarm', 'extinguisher', 'security-camera', 'fluorescent', 'projector-screen',
+  'hanging-lamp', 'caged-lamp', 'trash-can', 'aircon', 'utility-box', 'utility-box-2', 'street-lamp', 'street-lamp-2', 'manhole', 'shutter-door',
+  'shutter-window', 'barrier', 'tyre', 'covered-car', 'gas-bottle', 'cement-bag', 'ladder', 'toolbox', 'security-light', 'hydrant'] as const
 export type PropId = (typeof PROPS)[number]
 export type Face = 'x+' | 'x-' | 'z+' | 'z-'
 
@@ -100,4 +111,42 @@ export function placeProp(parent: THREE.Object3D, id: PropId, o: PropPlace, keep
 /** the pieces a room stands, by name, so a room can be asked what it holds (tests, the QA sheet) */
 export function propsIn(root: THREE.Object3D): PropId[] {
   const out: PropId[] = []; root.traverse(o => { if (o.name.startsWith('prop:')) out.push(o.name.slice(5) as PropId) }); return out
+}
+
+/** one placement of a street piece: the box it fills (centre and size, as the district's batches put their boxes) */
+export type PropPut = {x: number; y: number; z: number; ry?: number; sx?: number; sy?: number; sz?: number}
+
+/**
+ * A street piece stood many times in one draw per part (the district's air-conditioners, bins, cabinets): every
+ * placement fills its box as `placeProp` fills a footprint, its floor on the box's floor. Returns at once; the parts
+ * join `parent` when the piece arrives and `ready` then takes the drawn stand-ins away. Nothing arrives, nothing changes.
+ * Instances are cut by area (`cell` metres) so a long street is culled a block at a time.
+ */
+export function instanceProp(parent: THREE.Object3D, id: PropId, puts: readonly PropPut[], o: {name?: string; shadow?: boolean; cell?: number; tint?: string; tintK?: number; ready?: () => void} = {}, keep?: <T extends {dispose(): void}>(x: T) => T): void {
+  if (!puts.length) return
+  void loadProp(id).then(src => {
+    if (!src || !parent) return
+    const size = src.userData.size as THREE.Vector3
+    src.updateMatrixWorld(true)
+    // every part of the piece in the pivot's frame (its floor at 0, centred), one geometry each
+    const parts: {g: THREE.BufferGeometry; m: THREE.Material}[] = []
+    src.traverse(x => { const m = x as THREE.Mesh; if (!m.isMesh) return
+      const g = m.geometry.clone().applyMatrix4(m.matrixWorld); keep?.(g)
+      const mats = ([] as THREE.Material[]).concat(m.material)
+      const tint = o.tint ? new THREE.Color(o.tint) : null
+      const paint = (mat: THREE.Material) => { if (!tint) return mat; const c = mat.clone() as THREE.MeshStandardMaterial; c.color.lerp(tint, o.tintK ?? 0.6); keep?.(c); return c }
+      // (a part drawn by groups takes its first material: street pieces are one material each after the build)
+      parts.push({g, m: paint(mats[0]!)}) })
+    const cell = o.cell ?? 96, cells = new Map<string, PropPut[]>()
+    for (const p of puts) { const k = Math.floor(p.x / cell) + ':' + Math.floor(p.z / cell); const c = cells.get(k); if (c) c.push(p); else cells.set(k, [p]) }
+    const M = new THREE.Matrix4(), Qn = new THREE.Quaternion(), P = new THREE.Vector3(), S = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0)
+    for (const list of cells.values()) for (const part of parts) {
+      const im = new THREE.InstancedMesh(part.g, part.m, list.length); keep?.(im as unknown as {dispose(): void})
+      list.forEach((p, i) => { const [sx, sy, sz] = fitScale(size, {w: p.sx, h: p.sy, d: p.sz})
+        im.setMatrixAt(i, M.compose(P.set(p.x, p.y - (p.sy ?? size.y * sy) / 2, p.z), Qn.setFromAxisAngle(up, p.ry ?? 0), S.set(sx, sy, sz))) })
+      im.computeBoundingSphere(); im.castShadow = o.shadow ?? false; im.receiveShadow = true; im.name = o.name ?? 'prop:' + id
+      parent.add(im)
+    }
+    o.ready?.()
+  })
 }
