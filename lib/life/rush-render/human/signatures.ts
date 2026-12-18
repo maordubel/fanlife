@@ -52,6 +52,14 @@ export const signatures: Record<string, Signature> = {
   veteran:['mouthSmileRight',.13,'check',.13,.94],
   coach:['browOuterUpLeft',.16,'piping',.33,.58],
   'ilan-broadcast':['mouthDimpleRight',.15,'stripe',.12,.75],
+  hero:['mouthDimpleRight',.1,'plain',.1,.84],
+  father:['browInnerUp',.11,'check',.19,.8],
+  mother:['cheekSquintLeft',.12,'rib',.12,.93],
+  friend:['mouthSmileLeft',.14,'panel',.14,.86],
+  rival:['browDownRight',.12,'piping',.2,.69],
+  wild:['mouthSmileRight',.17,'stripe',.19,.75],
+  'ath-kiosk':['cheekSquintLeft',.13,'stripe',.13,.91],
+  'ath-neighbour':['browOuterUpRight',.1,'rib',.11,.86],
   kobi:['mouthDimpleLeft',.12,'plain',.12,.82],
   rachel:['browInnerUp',.12,'rib',.14,.93],
   kiosk:['cheekSquintRight',.16,'check',.16,.86],
@@ -93,4 +101,28 @@ export function dressTop(m:THREE.MeshStandardMaterial,g:THREE.BufferGeometry,s:S
       diffuseColor.rgb *= 1.-lifeCut.w*shade;`)
   }
   m.customProgramCacheKey=()=>key+'-life-cut-v1'
+}
+
+// Worn indigo is strongest at bends. The mesh's original atlas selects denim;
+// skin, shoes, black trousers and Kobi's tracksuit keep their original finish.
+export function wornDenim(m: THREE.MeshStandardMaterial,g: THREE.BufferGeometry) {
+  if(!g.boundingBox)g.computeBoundingBox()
+  const b=g.boundingBox
+  if(!b || b.max.y-b.min.y<.001)return
+  const range=new THREE.Vector2(b.min.y,1/(b.max.y-b.min.y))
+  const base=m.onBeforeCompile,key=m.customProgramCacheKey()
+  m.onBeforeCompile=(shader,renderer)=>{
+    base.call(m,shader,renderer)
+    shader.uniforms.jeanRange={value:range}
+    shader.vertexShader='uniform vec2 jeanRange; varying float jeanHeight;\n'+shader.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+      jeanHeight=(position.y-jeanRange.x)*jeanRange.y;`)
+    shader.fragmentShader='varying float jeanHeight;\n'+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+      float indigoMask=smoothstep(.018,.105,diffuseColor.b-diffuseColor.r);
+      float bend=1.-smoothstep(.0,.155,abs(jeanHeight-.43));
+      float hemWear=1.-smoothstep(.01,.08,abs(jeanHeight-.06));
+      float foldFade=1.-smoothstep(.004,.024,fwidth(jeanHeight));
+      float creasing=sin(jeanHeight*210.)*foldFade*(bend+hemWear);
+      diffuseColor.rgb+=indigoMask*(vec3(.023,.026,.03)*bend+vec3(.011)*hemWear+diffuseColor.rgb*.08*creasing);`)
+  }
+  m.customProgramCacheKey=()=>key+'-life-worn-v1'
 }

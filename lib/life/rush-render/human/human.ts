@@ -16,7 +16,8 @@ import {reachTwoBone} from './ik'
 import {MOOD_ROWS, speak, U, UNITS} from './face'
 import {castWear, type Mien} from './castWear'
 import {motionFor, type Motion} from './motion'
-import {signatures, signatureName, dressTop} from './signatures'
+import {leadKey, leads} from './leads'
+import {signatures, signatureName, dressTop, wornDenim} from './signatures'
 import {makeAccessories} from './accessories'
 import {portrait, tailor} from './portrait'
 import {detail, surface} from './finish'
@@ -40,6 +41,7 @@ export type HumanOptions = {
   /** pieces this person never wears, whatever a look or the street hands him (the canon's: Rafi wears no cap, Ofir no glasses) */
   drop?: readonly string[]
   /** a cast-book person on a generic body: his id, so the body takes his own face (castWear.ts) */
+  leadFallback?: string
   face?: string
 }
 type Act = {a: THREE.AnimationAction; w: number; want: number; once: boolean; manual: boolean; dur: number; on: boolean}
@@ -240,19 +242,22 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
     const era=period(a.id), mature=era===2
     dressedAt.set(h,era)
     let geometryCache=mature ? olderPortraits : portraits
-    if(a.look?.rig){
-      geometryCache=characterShapes.get(a.id) ?? new Map()
-      characterShapes.set(a.id,geometryCache)
+    const fallback=x.streetLight && !a.look ? o.leadFallback : undefined
+    const portraitId=fallback ?? a.id
+    const lead=x.streetLight ? leads[leadKey(portraitId)] : undefined
+    if(a.look?.rig || fallback){
+      geometryCache=characterShapes.get(portraitId) ?? new Map()
+      characterShapes.set(portraitId,geometryCache)
     }
     const own = o.face && !a.look ? 'cast:' + o.face : null
-    const who = x.streetLight ? (a.look ? signatureName(a.id) : o.face) : undefined
+    const who = x.streetLight ? (lead ? leadKey(portraitId) : a.look ? signatureName(a.id) : o.face) : undefined
     const signature = who ? signatures[who] : undefined
     h.tell = signature ? [UNITS.indexOf(signature[0]),signature[1]] : undefined
     if (own) { geometryCache = characterShapes.get(own) ?? new Map(); characterShapes.set(own, geometryCache) }
-    h.identity = x.streetLight || a.look || own ? portrait(model, own ?? a.id, geometryCache, mature) : undefined
+    h.identity = x.streetLight || a.look || own ? portrait(model, own ?? portraitId, geometryCache, mature, !!x.streetLight) : undefined
     // his body language: a cast person's from his temperament, the family's from the script, the street's varied (never the player's)
     { const rank = o.rank ?? 2, street: Mien[] = ['warm', 'kind', 'dry', 'tired', 'eager', 'sly', 'busy', 'dreamy', 'proud', 'shy']
-      const mien = who && castWear(who) ? castWear(who)?.mien : o.face ? castWear(o.face)?.mien : rank >= 2 ? street[Math.floor(h.s.seed * 7.3) % street.length] : undefined
+      const mien = lead ? lead.mien : who && castWear(who) ? castWear(who)?.mien : o.face ? castWear(o.face)?.mien : rank >= 2 ? street[Math.floor(h.s.seed * 7.3) % street.length] : undefined
       h.cadence = x.expressive && mien ? delivery[mien] : undefined
       h.motion = rank === 0 ? undefined : motionFor({mien, body: h.cast, look: a.look ? a.id : undefined}) }
     { const wear = wearOf(h, a), hat = wear.has('Acc_cap_flat') || wear.has('Acc_beanie'), hasHat = !!model.getObjectByName('Hair_hat'), two = wear.has('Hair2') && !hat && !!model.getObjectByName('Hair2')
@@ -292,10 +297,14 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
         const sculpted = h.identity && m.geometry.hasAttribute('color') && (finish === 'skin' || finish === 'hair')
         if (sculpted) {
           const base = m.material as THREE.MeshStandardMaterial
-          m.material = mat('portrait|' + a.id + '|' + era + '|' + base.uuid, base, c => {
+          m.material = mat('portrait|' + portraitId + '|' + era + '|' + base.uuid, base, c => {
             c.vertexColors = true
             // a grown-up of the story keeps the hair colour he had as a child (storyLook.ts parts[4])
             if (a.look && finish === 'hair') tailor(a.id, c, x.year?.())
+            if(lead && finish==='hair' && /^(hair|.*_hair2?)$/.test(nm)){
+              if(who==='barry') c.color.set('#98958f')
+              if(who==='pogi') c.color.lerp(new THREE.Color('#633921'),.32)
+            }
             if(mature && finish==='hair' && !nm.endsWith('_brows') && !nm.endsWith('_lashes')){
               c.color.lerp(new THREE.Color('#a3998f'),a.id==='look-hta-kobi'?.52:.22)
             }
@@ -305,13 +314,21 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
         } else if (finish === 'eye' && !m.geometry.hasAttribute('irisPlane')) {
           // A fallback mesh without eye markers keeps its original map.
         } else if (finish && m.material === src) {
-          const iris = finish === 'eye' && (who || own) ? castWear(who ?? o.face!)?.eyes : undefined
+          const iris = finish === 'eye' ? (who ? castWear(who)?.eyes : undefined) ?? lead?.iris : undefined
           m.material = mat('edge|' + a.id + '|' + src.uuid + (a.id === 'look-hta-kobi' ? '|' + (x.year?.() ?? 0) : '') + (iris ? '|' + iris : ''), src, c => {
             if (iris) c.color.set(iris)  // a cast-book person's own eyes (castWear.ts)
             detail(c, x.lite, finish)
             if (a.look) tailor(a.id, c, x.year?.())
           })
         } else if (finish) detail(m.material as THREE.MeshStandardMaterial, x.lite, finish)
+      }
+      if (lead && !x.lite && /_clothes(_0)?$/.test(nm) &&
+          (o.rank===0 || (who==='kobi' && era===0))) {
+        const base=m.material as THREE.MeshStandardMaterial
+        m.material=mat('indigo|'+base.uuid+'|'+m.geometry.uuid,base,c=>{
+          detail(c,false,'cloth')
+          wornDenim(c,m.geometry)
+        })
       }
       // Only civilian tops. The original wearer, colour policy and decade still choose the palette.
       if (signature && nm === 'tint_top' && !o.kitTex && o.rank !== 0) {
@@ -328,7 +345,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
       if (dict && inf) UNITS.forEach((u, i) => { const k = dict[u]; if (k !== undefined) h.morph[i]!.push({inf, i: k}) })
     })
     if(a.look)accessories(model,a.id,x.lite)
-    else if(who && signature)accessories(model,who,x.lite)
+    else if(who && signature && o.rank!==0)accessories(model,who,x.lite)
     h.root.add(model)
     // the bind pose in the figure's own axes: what a turn "to the left" or "down" means for each bone that is moved by hand
     h.root.updateMatrixWorld(true)
@@ -402,7 +419,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
     recast(fig, cast, patch) {
       const h = humanOf(fig); if (!h || gone || h.dead) return
       const o = {...h.o, ...patch}
-      if (h.cast === cast && Math.abs(o.height - h.o.height) < 0.005 && !!o.child === !!h.o.child && !!o.pack === !!h.o.pack && o.top === h.o.top && o.kitKey === h.o.kitKey) return
+      if (h.cast === cast && Math.abs(o.height - h.o.height) < 0.005 && !!o.child === !!h.o.child && !!o.pack === !!h.o.pack && o.top === h.o.top && o.trim === h.o.trim && o.leadFallback === h.o.leadFallback && o.kitKey === h.o.kitKey) return
       h.o = o; h.cast = cast
       strip(h)
       const u = h.root.userData as {child: boolean; tall: number}

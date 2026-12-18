@@ -829,7 +829,11 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
   const named = new Map<string, THREE.Group>()
   let filmKid: THREE.Group | null = null
   // the shirt: plain until it is his; the season's real shirt held up in a film (a plane with the kit's own picture)
-  const PLAIN_TOP = '#7b8088'
+  const PLAIN_TOP = pilotCity ? '#ede5d7' : '#7b8088'
+  const leadFallback = (age:number) => pilotCity
+    ? cityClub==='hapoel-tel-aviv' ? 'look-hta-pogi-'+(age<9?'8':age<13?'12':age<18?'15':age<19?'18':'adult')
+      : 'look-hero-'+(age<9?'6':age<13?'12':age<19?'15':'adult')
+    : undefined
   let shirtOn: boolean | null = null, kitSrc: string | null = null, wornKey = ''
   const kitTexes = new Map<string, THREE.Texture>()
   let shirtGone = false, shirtDrawn = ''
@@ -1027,7 +1031,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
   let child = spec.age < 13
   const heroOpts = {kit: true, scarf: true, band: !child && level.verb === 'run', pack: level.verb === 'run' || level.verb === 'find', roll: level.verb === 'carry', pants: '#2f3e5e', denim: true, eyes: 1, hair: HAIR[1], skinTone: SKIN_TONES[1], child, scale: child ? 0.78 : 0.94, noBlob: level.place === 'flat'}
   const body0 = level.hood ? heroBody(spec.age) : {cast: child ? 'boy' as const : spec.age < 19 ? 'teen' as const : 'father' as const, height: child ? 1.42 : 1.76, child}
-  const hero = troupe ? troupe.make(body0.cast, {top: skin.p, height: body0.height, child, scarf: scarfOf, pack: 'pack' in body0 ? body0.pack : true, rank: 0}, () => figOf(heroOpts)) : figOf(heroOpts)
+  const hero = troupe ? troupe.make(body0.cast, {leadFallback:leadFallback(spec.age), top: skin.p, height: body0.height, child, scarf: scarfOf, pack: 'pack' in body0 ? body0.pack : true, rank: 0}, () => figOf(heroOpts)) : figOf(heroOpts)
   let bicycle: THREE.Group | undefined, scooter: THREE.Group | undefined
   let heroCast = body0.cast
   if (!heroCar) scene.add(hero)
@@ -1625,7 +1629,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
       if (courtBall) { courtBall.visible = !!cb; if (cb) { courtBall.position.set(cb.x, cb.y - 0.06, cb.z); courtBall.rotation.x += 0.2 } } }
     { const want = view.hood?.shirt !== false && !(film?.id === 'first-shirt' && film.shot < 2)
       const kw = want ? view.hood?.wear ?? null : null, kk = kw?.key ?? ''
-      if (troupe && level.hood && (want !== shirtOn || kk !== wornKey)) { shirtOn = want; wornKey = kk; const tex = kw ? kitTexOf(kw) : null; troupe.recast(hero, heroCast, {top: want ? (kw ? kw.main : skin.p) : PLAIN_TOP, kitTex: tex, kitKey: tex ? kk : '', trim: kw && tex ? kw.collar : undefined}); dressHero() }
+      if (troupe && level.hood && (want !== shirtOn || kk !== wornKey)) { shirtOn = want; wornKey = kk; const tex = kw ? kitTexOf(kw) : null; troupe.recast(hero, heroCast, {top: want ? (kw ? kw.main : skin.p) : PLAIN_TOP, kitTex: tex, kitKey: tex ? kk : '', trim: kw && tex ? kw.collar : pilotCity && !want ? skin.p : undefined}); dressHero() }
       const pr = film?.prop ?? null, src = view.hood?.kit ?? null
       // (the kit is an SVG with no size of its own: it is drawn onto a canvas first, a picture a texture can always take)
       if (src && src !== kitSrc) { kitSrc = src; const im = new Image(); im.decoding = 'async'
@@ -2264,7 +2268,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
     if (!troupe || !level.hood) return
     const b = heroBody(age)
     heroCast = b.cast
-    troupe.recast(hero, b.cast, {height: b.height, child: b.child, pack: b.pack})
+    troupe.recast(hero, b.cast, {leadFallback:leadFallback(age), height: b.height, child: b.child, pack: b.pack})
     // his mate is his own age (reveal.ts audit: a teen beside a boy of six, a teen beside a man of forty): the same body as his, a little shorter
     { const mf = named.get('mate'); if (mf) troupe.recast(mf, b.cast, {height: b.height * 0.97, child: b.child, pack: false}) }
     child = b.child
