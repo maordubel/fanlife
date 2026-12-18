@@ -13,20 +13,6 @@ import {facadeMetres, flowFits, flowPieces, flowSize, flowUrl, loadFlowManifest,
 import {yellowBanned} from '@/lib/brand/yellowBan'
 
 type V = {x: number; z: number}
-// A building edge can cut through a yard even if every vertex is outside it.
-export function crossesLot(poly:V[], lot:Rect) {
-  const x=(lot.x0+lot.x1)/2,z=(lot.z0+lot.z1)/2
-  const rx=(lot.x1-lot.x0)/2,rz=(lot.z1-lot.z0)/2
-  let inside=false
-  for(let i=0,j=poly.length-1;i<poly.length;j=i++){
-    const a=poly[j]!,b=poly[i]!,dx=b.x-a.x,dz=b.z-a.z
-    if((a.z>z)!==(b.z>z) && x<a.x+(z-a.z)*dx/dz) inside=!inside
-    if(Math.max(a.x,b.x)<=lot.x0 || Math.min(a.x,b.x)>=lot.x1 ||
-       Math.max(a.z,b.z)<=lot.z0 || Math.min(a.z,b.z)>=lot.z1) continue
-    if(Math.abs((x-a.x)*dz-(z-a.z)*dx)<=rx*Math.abs(dz)+rz*Math.abs(dx)) return true
-  }
-  return inside
-}
 export type DistrictCtx = {
   scene: THREE.Scene; district: District; lots: readonly Rect[]; night: boolean; lite: boolean
   keep: <T extends {dispose(): void}>(x: T) => T
@@ -195,7 +181,7 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
     const draw = (b: DBuilding) => {
       let p = open(b.p); if (p.length < 3) return
       if (areaOf(p) < 0) p = [...p].reverse()
-      const c = x.lots.some(l => p.some(q => q.x > l.x0 - 1 && q.x < l.x1 + 1 && q.z > l.z0 - 1 && q.z < l.z1 + 1) || ((d.club==='hapoel-tel-aviv'||d.club==='panathinaikos') && crossesLot(p,l))); if (c) return
+      const c = x.lots.some(l => p.some(q => q.x > l.x0 - 1 && q.x < l.x1 + 1 && q.z > l.z0 - 1 && q.z < l.z1 + 1)); if (c) return
       // Keep the original iteration and random stream, including the window budget.
       const key = tileKey(p[0]!)
       if (!blocks.has(key)) blocks.set(key, {pos: [], uv: [], col: [], idx: []})

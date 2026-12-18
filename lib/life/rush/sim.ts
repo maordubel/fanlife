@@ -11,6 +11,7 @@
  * singing, somebody walking with you who stops if you leave him behind, a bin that turns a steward's head.
  */
 import {carAt, cluesShown, FAVOUR_BONUS, inArea, patrolAt, routeMetres, SURGE_DAMP, viaPoint, walkerAt, type FavourKind, type Level, type PickupKind, type SearchKind} from './level'
+import {behindFront} from '../hood/district/footprints'
 import {flatSight} from './flat'
 import {MAX_EVIDENCE, type MissionOutcome, type MissionResult, type MissionScore, type MissionSpec} from './spec'
 
@@ -200,13 +201,19 @@ function advance(level: Level, s: Sim) {
   s.events.push({k: 'step', i, next: s.step < level.steps.length ? s.step : -1})
 }
 
+function openGround(level:Level,x:number,z:number){
+  if(!inArea(level,x,z)) return false
+  const d=level.hood?.city?.district
+  return !d || !behindFront(d,x,z)
+}
+
 /** move a body by (dx, dz) inside the walkable world: along a wall when the way is shut */
 function moveIn(level: Level, b: {x: number; z: number; vx?: number; vz?: number}, dx: number, dz: number) {
   const nx = clamp(b.x + dx, level.bounds.x0, level.bounds.x1), nz = clamp(b.z + dz, level.bounds.z0, level.bounds.z1)
   // already outside (a push put him there): any move is allowed, so he can never be walled in
-  if (inArea(level, nx, nz) || !inArea(level, b.x, b.z)) { b.x = nx; b.z = nz; return }
-  if (inArea(level, nx, b.z)) { b.x = nx; if (b.vz !== undefined) b.vz = 0; return }
-  if (inArea(level, b.x, nz)) { b.z = nz; if (b.vx !== undefined) b.vx = 0; return }
+  if (openGround(level, nx, nz) || !openGround(level, b.x, b.z)) { b.x = nx; b.z = nz; return }
+  if (openGround(level, nx, b.z)) { b.x = nx; if (b.vz !== undefined) b.vz = 0; return }
+  if (openGround(level, b.x, nz)) { b.z = nz; if (b.vx !== undefined) b.vx = 0; return }
   if (b.vx !== undefined) b.vx = 0
   if (b.vz !== undefined) b.vz = 0
 }

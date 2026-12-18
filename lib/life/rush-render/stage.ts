@@ -2115,6 +2115,10 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
           const tin = Math.max(Math.min(tx0, tx1), Math.min(tz0, tz1)), tout = Math.min(Math.max(tx0, tx1), Math.max(tz0, tz1))
           if (Number.isFinite(tin) && tin > 0 && tin < tout) near = Math.max(near, tin / g * 0.9) }
       }
+      // In an alley the chase arm can be shorter than the normal 1.6 m near plane.
+      if (pilotCity && !homeRoom && !view.film && !portraitQA && view.cam==='chase' && pull<.995) {
+        near=Math.min(near,Math.max(.06,Math.hypot(cam.position.x-sim.x,cam.position.z-sim.z)*.32))
+      }
       if (cam.near !== near) cam.near = near }
     if (shot && level.hood?.hall && placesDress) hallCamera(cam, level.hood.hall, shot)
     else cam.updateProjectionMatrix()

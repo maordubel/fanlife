@@ -5,6 +5,7 @@
  * driving their roads and people walking their pavements. Round 1 of `docs/fanlife/life-city-district.md`: the rooms
  * keep the plan's own turn (a later round turns them to their street). Pure.
  */
+import {prepareFronts} from './footprints'
 import {lane, type Capsule, type Car, type Level, type Rect, type Walker} from '@/lib/life/rush/level'
 import {look, rng} from '@/lib/life/rush/level'
 import type {District, DRoom, RoomId} from './build'
@@ -108,6 +109,7 @@ export function cityLevel(base: Level, raw: District, seed: number): Level {
     H.yard?.lot, H.court?.lot, H.hall?.lot, H.shops?.club.lot, H.shops?.fanlife.lot, ...Object.values(H.venues ?? {}).map(v => v?.lot),
     H.stand ? {x0: Math.min(H.stand.pitch.x0, H.stand.far.x0) - 12, x1: Math.max(H.stand.pitch.x1) + 12, z0: H.stand.far.z0 - H.stand.far.rows * H.stand.far.depth - 6, z1: H.stand.wallZ + 2} : null].filter((r): r is Rect => !!r)
 
+  if(pilot) prepareFronts(d,lots)
   /* the level's own lists: the made-up streets go, the rest moves with its room */
   const sideW = 7, streetArea = (a: Rect) => (a.z1 - a.z0) > 150 || ((a.x1 - a.x0) > 60 && (a.z1 - a.z0) <= sideW * 2 + 0.5)
   const areas = base.areas.filter(a => !streetArea(a)).map(a => byNearest(a, centre(a)))
@@ -122,7 +124,7 @@ export function cityLevel(base: Level, raw: District, seed: number): Level {
   for (const m of Object.values(moves)) paths.push({ax: m.to.x, az: m.to.z, bx: m.to.x, bz: m.to.z, r: 2.2})
   // Join each door to the actual pavement instead of leaving an isolated walkable disc.
   if (pilot) for (const room of d.rooms) {
-    const {door,face}=room
+    const door=room.door,face=raw.rooms.find(q=>q.id===room.id)!.face
     const length=Math.hypot(face.x,face.z)
     if (length>0) paths.push({ax:door.x,az:door.z,bx:door.x+face.x*3/length,bz:door.z+face.z*3/length,r:1.55})
   }
