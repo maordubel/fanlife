@@ -21,14 +21,19 @@ describe('LIFE thumb stick', () => {
 })
 
 describe('LIFE opening: the doorstep', () => {
-  it('stands him on the pavement facing his father, a short walk away', () => {
-    const s = stepSpot({door: {x: 20, z: 0}, giver: {x: 0, z: 0}, open: (x, z) => ({x, z})})
-    expect(Math.hypot(s.x, s.z)).toBeCloseTo(STEP_GAP, 5)
-    // facing the giver: the heading points from him to his father
-    expect(Math.sin(s.heading)).toBeCloseTo(-1, 5)
+  it('stands him in the street facing his father, a short walk away, never in the flat', () => {
+    const inside = (x: number, z: number) => x > 10
+    const s = stepSpot({door: {x: 10, z: 0}, giver: {x: 0, z: 0}, ok: () => true, inside})
+    const d = Math.hypot(s.x, s.z)
+    expect(d).toBeGreaterThanOrEqual(STEP_GAP - 1); expect(d).toBeLessThanOrEqual(STEP_GAP + 1)
+    expect(inside(s.x, s.z)).toBe(false)
+    // facing the giver
+    expect(Math.sin(s.heading) * -s.x + Math.cos(s.heading) * -s.z).toBeGreaterThan(d * 0.99)
   })
-  it('keeps the spot on walkable ground', () => {
-    const s = stepSpot({door: {x: 0, z: 10}, giver: {x: 0, z: 0}, open: () => ({x: 1, z: 5})})
-    expect(s).toMatchObject({x: 1, z: 5})
+  it('picks ground that is open, with room behind him for the camera', () => {
+    // only a corridor along +z is walkable
+    const ok = (x: number, z: number) => Math.abs(x) < 1 && z > -1
+    const s = stepSpot({door: {x: 5, z: 0}, giver: {x: 0, z: 0}, ok})
+    expect(Math.abs(s.x)).toBeLessThan(1); expect(s.z).toBeGreaterThan(4)
   })
 })
