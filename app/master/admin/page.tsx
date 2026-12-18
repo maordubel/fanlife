@@ -79,7 +79,7 @@ async function OverviewBadge({overview}:{overview:Overview}){
 async function DeskContent({section,view,club,owner,searchParams,overview,scopedState}:{
  section:Section;view:string|null;club:string|null;owner:boolean;searchParams:Params;overview:Overview|null;scopedState?:Awaited<ReturnType<typeof readState>>
 }){
- if(section==='more')return <MoreMenu owner={owner}/>
+ if(section==='more')return <><a className="min-h-tap block p-4" href="/master/admin/director">LIFE · Director console</a><MoreMenu owner={owner}/></>
  if(section==='players')return <PlayersDesk/>
  if(section==='research')return <ResearchDesk/>
  if(section==='studio')return <StoriesDesk view={deskTab(view)}/>

@@ -1,3 +1,6 @@
+import {requireAdmin} from '@/lib/master/admin'
+import {startAt} from '@/lib/life/hood/story/play'
+import {nextMissions} from '@/lib/life/hood/story/director'
 import type {Metadata} from 'next'
 import {headers} from 'next/headers'
 import {notFound, redirect} from 'next/navigation'
@@ -33,7 +36,9 @@ export const metadata: Metadata = {title: en.metaTitle, robots: {index: false, f
  * director, the day that turns and the club's own archive nights. The room engine it replaced was removed on 1.12.2026
  * (owner: "from today only the new 3D version"). Preview opens it for every club; the real site for a published club.
  */
-export default async function Page({params, searchParams}: {params: {slug: string}; searchParams: {lang?: string; clock?: string; quality?: string; city?: string}}) {
+export default async function Page({params, searchParams}: {params: {slug: string}; searchParams: {lang?: string; clock?: string; quality?: string; city?: string; take?: string}}) {
+  const take=searchParams.take
+  if(take!==undefined) requireAdmin('/master/admin/director')
   const preview = evaluationMode()
   // LIFE is closed to the public (owner, 24.11.2026): only the owner's session enters (the middleware already shows everyone else Coming soon)
   if (!(await lifeOpen())) redirect(LIFE_SOON_PATH)
@@ -57,11 +62,17 @@ export default async function Page({params, searchParams}: {params: {slug: strin
   // and the nights the club's own screenplay scenes stand on (lib/clubs/life/local-nights.ts)
   // the real district (round 1, owner review): `?city=1` stands the hood on the club's real streets where it has them
   const district = searchParams.city === '1' ? await readDistrict(id) : null
+  if(take!==undefined){
+    if(!district || !['hapoel-tel-aviv','panathinaikos'].includes(id) || typeof take!=='string'|| !take || take.length>150) notFound()
+    let available=false
+    try { available=nextMissions(startAt(id,take)).some(o=>o.mission.id===take && o.approaches.length>0) } catch { available=false }
+    if(!available)return <main><h1>Checkpoint unavailable</h1><p>{take} requires a different route or a later decision. No save changed.</p><a href="/master/admin/director">Return to director</a></main>
+  }
   const hoodNights = {...lifeNights, ...localNights(rushView(club.data), born, lifeNights), ...trackNights(id)}
   return (
     <ClubSurface theme={club.data.theme} clubId={id} locale="en" tabbar={false}>
       <main id="main">
-        <HoodDoor district={district} mark={markFor(headers().get('host'), 192)} club={{id, things: {...lifeThings(club.data), shelf:shelfFor(club.data,n=>gateAccess(control,n,preview).allowed)}, skin: pack.skin, cast: pack.cast, given: pack.given, nights: hoodNights, legs: storyLegs(rushView(club.data), hoodNights), town: club.data.identity.city, born, country: club.data.identity.country}} quality={searchParams.quality === 'high' ? 'high' : searchParams.quality === 'lite' ? 'lite' : undefined} />
+        <HoodDoor key={take??'normal'} rehearsal={take} district={district} mark={markFor(headers().get('host'), 192)} club={{id, things: {...lifeThings(club.data), shelf:shelfFor(club.data,n=>gateAccess(control,n,preview).allowed)}, skin: pack.skin, cast: pack.cast, given: pack.given, nights: hoodNights, legs: storyLegs(rushView(club.data), hoodNights), town: club.data.identity.city, born, country: club.data.identity.country}} quality={searchParams.quality === 'high' ? 'high' : searchParams.quality === 'lite' ? 'lite' : undefined} />
       </main>
     </ClubSurface>
   )

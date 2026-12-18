@@ -174,6 +174,31 @@ try {
  }
  await page.setViewportSize({width:1280,height:900})
  await page.context().addCookies([{name:ADMIN_COOKIE,value:issueToken(ADMIN_KEY),url:base}])
+ for(const slug of ['hapoel-tel-aviv','panathinaikos']){
+   const city=await page.context().newPage()
+   try{
+     await city.goto(base+'/clubs/'+slug+'/life?city=1&take=open-radio&quality=lite')
+     await city.locator('[data-life="hood"][data-screen="story"],[data-life="hood"][data-screen="playing"]').first().waitFor({timeout:45000})
+     for(const width of [1280,390]){
+       await city.setViewportSize({width,height:844})
+       await city.waitForTimeout(1000)
+       const frames=await city.evaluate(async()=>{
+         const samples=[]
+         let last=performance.now()
+         for(let n=0;n<24;n++){
+           await new Promise(resolve=>requestAnimationFrame(resolve))
+           const now=performance.now();samples.push(now-last);last=now
+         }
+         return samples.sort((a,b)=>a-b)
+       })
+       console.log('LIFE_FRAME',slug,width,await city.locator('[data-life="hood"]').first().getAttribute('data-screen'),frames[12],frames[22])
+       await city.screenshot({path:'/tmp/fanlife-m1-browser/life-'+slug+'-'+width+'.png'})
+     }
+   }catch(err){
+     console.log('LIFE_CAPTURE_UNAVAILABLE',slug,new URL(city.url()).pathname,String(err).slice(0,120))
+     await city.screenshot({path:'/tmp/fanlife-m1-browser/life-'+slug+'-issue.png'}).catch(()=>{})
+   }finally{await city.close()}
+ }
  await page.goto(`${base}/master/core?club=olympiacos`)
  await page.getByRole('heading',{name:'Evidence and review'}).waitFor()
  assert((await page.locator('main').innerText()).toLowerCase().includes(String('automated:cross-source-review-m1').toLowerCase()))
