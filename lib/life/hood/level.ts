@@ -156,7 +156,7 @@ export function hoodLevel(club: HoodClub, seed: number): Level {
     const c = castEntry(cs.id)!
     const hex = Object.fromEntries(Object.entries({skin: c.look.skin, hair: c.look.hair, top: c.look.top, pants: c.look.pants}).filter(([, h]) => !(club.skin?.policy && bannedColour(h, club.skin))))
     standers.push({x: cs.x, z: cs.z, face: cs.face, look: {tone: 0, hair: 0, top: 0, pants: 0, kit: false, cap: !!c.look.cap, scarf: !!c.look.scarf, beard: !!c.look.beard, size: c.look.tall ? 1.06 : 0.98, hex, grey: !!c.look.grey}, role: 'fan',
-      ...(cs.work ? {work: {x: cs.work.x, z: cs.work.z, y: cs.work.y, ...(cs.work.kind !== 'wait' ? {kind: cs.work.kind} : {})}} : {}), cast: {id: c.id, from: c.from, to: c.to}})
+      ...(cs.work ? {work: {x: cs.work.x, z: cs.work.z, y: cs.work.y, ...(cs.work.kind !== 'wait' ? {kind: cs.work.kind} : {})}} : {}), cast: {id: c.id, from: c.from, to: c.to, off: c.off}})
   }
 
   const meta: HoodMeta = {
