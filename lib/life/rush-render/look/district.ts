@@ -7,7 +7,7 @@
 import * as THREE from 'three'
 import type {District, DBuilding} from '@/lib/life/hood/district/build'
 import type {Rect} from '@/lib/life/rush/level'
-import {frontage, atEntrance} from './frontage'
+import {frontage, atEntrance, leoforos} from './frontage'
 import {reflectStreet} from './vehicleFinish'
 import {painted, dressTown, shopTexture, type Front as TownFront} from './town'
 import {DUSK} from './dusk'
@@ -322,6 +322,8 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District) {
   const coast = (d.coast ?? []).flat()
   const seaward = (q: V, n: {nx: number; nz: number}) => { if (!coast.length) return 1; const a = {x: q.x + n.nx * 6, z: q.z + n.nz * 6}, b = {x: q.x - n.nx * 6, z: q.z - n.nz * 6}; const da = Math.min(...coast.map(c => Math.hypot(c.x - a.x, c.z - a.z))), db = Math.min(...coast.map(c => Math.hypot(c.x - b.x, c.z - b.z))); return da < db ? 1 : -1 }
   const palms: Put[] = [], fronds: Put[] = [], globes: Put[] = [], gPoles: Put[] = [], gBars: Put[] = [], ledges: Put[] = [], benches: Put[] = [], steps: Put[] = []
+  const gateDoor=d.rooms.find(r=>r.id==='ground')?.door
+  const onApproach=(q:V,r:number)=>!!gateDoor && Math.abs(q.x-gateDoor.x)<r+3.4 && q.z>gateDoor.z-9 && q.z<gateDoor.z+19
   const trunks: Put[] = [], crowns: Put[] = [], white: Put[] = [], orange: Put[] = [], rails: Put[] = [], greenPoles: Put[] = []
   const palm = (px: number, pz: number, h = 7.5) => { const lean = (rnd() - 0.5) * 0.12; palms.push({x: px, y: h / 2, z: pz, rz: lean, sy: h / 7.5}); for (let k = 0; k < 8; k++) fronds.push({x: px - lean * h, y: h, z: pz, rx: -0.5 + (k % 2) * 0.25, ry: k * Math.PI / 4 + rnd() * 0.3, sy: 0.25}) }
   const proms = d.streets.filter(s => s.kind === 'promenade')
@@ -364,7 +366,7 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District) {
     const boul = s.kind === 'boulevard', step = boul ? 9 : 15, off = s.road / 2 + 0.9
     const surveyed = !!d.trees?.length && x.town === 'tlv'
     for (const sd of surveyed ? [] : [1, -1]) for (const q of every(s.p, step, sd * off, sd > 0 ? step / 2 : step)) {
-      if (!boul && rnd() < 0.35) continue
+      if ((!boul && rnd() < 0.35) || onApproach(q,2)) continue
       if (x.town === 'ath') { white.push({x: q.x, y: 0.5, z: q.z, sx: 1, sy: 1, sz: 1}); orange.push({x: q.x, y: 3, z: q.z, sx: 1.1, sy: 1, sz: 1.1}) }
       else if (x.town === 'tlv' && !boul && rnd() < 0.2) palm(q.x, q.z, 8 + rnd() * 3)
       else { const k = boul ? 1.2 : 0.85 + rnd() * 0.35; trunks.push({x: q.x, y: 2 * k, z: q.z, sy: 1.25 * k}); crowns.push({x: q.x, y: 5.4 * k, z: q.z, ry: rnd() * 6.28, sx: 2.5 * k, sy: 1.6 * k, sz: 2.5 * k}) }
@@ -375,6 +377,7 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District) {
   }
   // the surveyed crowns where they stand (Tel Aviv-Yafo canopy 2024): ficus on the streets, a palm now and then
   if (d.trees?.length && x.town === 'tlv') for (const t of d.trees) {
+    if(onApproach(t,t.r))continue
     const u = Math.abs(Math.sin(t.x * 12.99 + t.z * 78.23)) % 1
     if (t.r < 2.4 && u < 0.3) { palm(t.x, t.z, 8 + u * 10); continue }
     const k = Math.max(0.7, Math.min(1.7, t.r / 3.2)); trunks.push({x: t.x, y: 2 * k, z: t.z, sy: 1.25 * k}); crowns.push({x: t.x, y: 5.2 * k, z: t.z, ry: u * 6.28, sx: t.r * 0.85, sy: t.r * 0.6, sz: t.r * 0.85})
@@ -406,7 +409,21 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District) {
     const add = (g: THREE.BufferGeometry, mat: THREE.Material, y: number, s = 1) => { const o = new THREE.Mesh(keep(g), mat); o.position.y = y; o.scale.setScalar(s); o.castShadow = !lite; o.receiveShadow = true; T.add(o); return o }
     add(new THREE.BoxGeometry(5.2, 6, 5.2), stone, 3); add(new THREE.BoxGeometry(4.2, 10, 4.2), stone, 11); add(new THREE.BoxGeometry(3.6, 5, 3.6), stone, 18.5)
     add(new THREE.BoxGeometry(4.6, 0.5, 4.6), stone, 16); add(new THREE.ConeGeometry(2.4, 3.2, 4).rotateY(Math.PI / 4), std('#b9a888'), 22.6)
-    for (let k = 0; k < 4; k++) { const f = add(new THREE.CircleGeometry(1.1, 24), glow('#f6f0e2', x.night ? 1.6 : 0.9), 18.8); f.rotation.y = k * Math.PI / 2; f.position.x = Math.sin(k * Math.PI / 2) * 1.81; f.position.z = Math.cos(k * Math.PI / 2) * 1.81 }
+    const dial=canvas(256,256,g=>{
+      g.translate(128,128);g.fillStyle='#efe6cc';g.fillRect(-128,-128,256,256)
+      g.strokeStyle='#352e28';g.lineWidth=8;g.beginPath();g.arc(0,0,121,0,Math.PI*2);g.stroke()
+      for(let j=0;j<60;j++){
+        g.fillStyle='#342d27';g.fillRect(-1.5,-113,3,j%5===0?17:6);g.rotate(Math.PI/30)
+      }
+      for(const [ang,len] of [[-1.04,65],[1.05,87]] as const){
+        g.save();g.rotate(ang);g.fillRect(-4,-len,8,len+10);g.restore()
+      }
+    },keep)
+    const dialMat=keep(new THREE.MeshBasicMaterial({map:dial,toneMapped:false}))
+    add(new THREE.BoxGeometry(4.15,.22,4.15),stone,20.94)
+    add(new THREE.BoxGeometry(4.7,.32,4.7),stone,6.12)
+    add(new THREE.CylinderGeometry(.025,.11,.86,8),std('#61584c'),24.62)
+    for (let k = 0; k < 4; k++) { const f = add(new THREE.CircleGeometry(1.1, 32), dialMat, 18.8); f.rotation.y = k * Math.PI / 2; f.position.x = Math.sin(k * Math.PI / 2) * 1.81; f.position.z = Math.cos(k * Math.PI / 2) * 1.81 }
     G.add(T)
   }
 
@@ -418,7 +435,8 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District) {
     const envelope = new THREE.Group()
     envelope.name='district-stadium-exterior'
     G.add(envelope)
-    const ring = gs[0]!.x === gs[gs.length - 1]!.x && gs[0]!.z === gs[gs.length - 1]!.z ? gs.slice(0, -1) : gs
+    const mapped = gs[0]!.x === gs[gs.length - 1]!.x && gs[0]!.z === gs[gs.length - 1]!.z ? gs.slice(0, -1) : gs
+    const ring = d.club==='panathinaikos' ? leoforos(mapped,d.streets) : mapped
     const ccw = areaOf(ring) > 0, closed = [...ring, ring[0]!]
     const out = (_q: {nx: number; nz: number}) => (ccw ? -1 : 1)
     const newFace = d.club === 'hapoel-tel-aviv' && (x.year ?? 0) >= 2019
@@ -477,9 +495,10 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District) {
       const pil: Put[] = [], bar: Put[] = []
       for (const q of every(closed, 6.5, 0)) {
         if (atEntrance(q,door,3)) continue
-        const o = out(q), lean = 0.32
+        const o = out(q), lean = d.club==='panathinaikos' ? .13 : .32
         pil.push({x: q.x + q.nx * o * 2.2, y: 5.2, z: q.z + q.nz * o * 2.2, ry: q.ry, rz: lean * o, sx: 0.9, sy: 10.6, sz: 0.9})
         // the crowd barriers: tube frames, a top and a foot rail with uprights (panoBloomWalk2)
+        if (d.club==='panathinaikos') continue // no Bloomfield crowd pens on Alexandras
         const bx = q.x + q.nx * o * 5.2, bz = q.z + q.nz * o * 5.2
         if (atEntrance({x:bx,z:bz},door,3.2)) continue
         for (const y of [1.08, 0.22]) bar.push({x: bx, y, z: bz, ry: q.ry, sx: 0.05, sy: 0.05, sz: 6})
@@ -495,6 +514,24 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District) {
         facade(wp,wu,wi,0,11,4)
         const wall = new THREE.Mesh(keep(geo(wp, wu, wi)), keep(new THREE.MeshStandardMaterial({color: '#e2ddd2', map: x.cityTex?.('concrete', 1, 1) ?? null, roughness: 0.95, side: THREE.DoubleSide})))
         wall.name = 'district-ground-wall'; wall.receiveShadow = true; envelope.add(wall)
+        // Projecting shelter and exposed concrete outriggers on the two long elevations.
+        const beams:Put[]=[],edges:Put[]=[]
+        for(let i=1;i<closed.length;i++){
+          const a=closed[i-1]!,b=closed[i]!,len=Math.hypot(b.x-a.x,b.z-a.z)
+          if(len<65)continue
+          const ry=Math.atan2(b.x-a.x,b.z-a.z),sign=ccw?-1:1
+          const at=(u:number,t:number)=>({x:a.x+(b.x-a.x)*t+Math.cos(ry)*u*sign,z:a.z+(b.z-a.z)*t-Math.sin(ry)*u*sign,ry})
+          const span=Math.min(75,len*.72)
+          beams.push({...at(-5,.5),y:14.5,sx:12,sy:.26,sz:span,rz:-sign*.11})
+          edges.push({...at(1,.5),y:13.88,sx:.22,sy:.7,sz:span})
+          for(let k=-5;k<=5;k++){
+            const t=.5+k*span/(10*len)
+            beams.push({...at(.5,t),y:12.32,sx:.23,sy:3.3,sz:.26},
+              {...at(-4.9,t),y:14.1,sx:11.5,sy:.36,sz:.18,rz:-sign*.11})
+          }
+        }
+        batch(envelope,keep,box.clone(),std('#c9c7bc'),beams,!lite,'leoforos-roof')
+        batch(envelope,keep,box.clone(),std('#28553c'),edges,false,'leoforos-fascia')
         const gates: Put[] = [], shut: Put[] = [], rail: Put[] = []; let n = 0
         for (const q of every(closed, 7.5, 0)) {
           const gate = n++ % 3 === 0, o = out(q)

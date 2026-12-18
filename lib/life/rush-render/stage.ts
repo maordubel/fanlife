@@ -23,6 +23,7 @@ import {patrolLook, stepTarget, type Sim} from '@/lib/life/rush/sim'
 import type {MissionSpec} from '@/lib/life/rush/spec'
 import {bannedColour} from './colour'
 import {dressCity} from './city'
+import {mountGate} from './look/gateExterior'
 import {dressStand} from './look/stand'
 import {dressHome} from './look/home'
 import {dressRoom} from './look/room'
@@ -453,12 +454,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
       if (night) { const halo = new THREE.Sprite(keep(new THREE.SpriteMaterial({map: glowTex, color: C('#dfe9ff').multiplyScalar(1.4), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false}))); halo.scale.set(70, 70, 1); halo.position.set(x, 84, zz); stad.add(halo); towers.push(halo) }
     }
     if (inside) {
-      // the gate is a way in: the wall in two halves and a lintel, the frame as two posts and a beam, and the ground behind it
-      const wm = keep(std('#3c3f48')), fm = keep(std(skin.t)), gw = inside.gate.w, gh = inside.gate.h
-      for (const sx of [-1, 1]) { const h = new THREE.Mesh(box, wm); h.scale.set((46 - gw) / 2, 10, 2); h.position.set(sx * (gw / 2 + (46 - gw) / 4), 5, wallZ); h.receiveShadow = true; scene.add(h)
-        const post = new THREE.Mesh(box, fm); post.scale.set(1.3, 7, 2.4); post.position.set(sx * (gw / 2 + 0.65), 3.5, wallZ + 0.1); scene.add(post) }
-      const lintel = new THREE.Mesh(box, wm); lintel.scale.set(gw, 10 - gh, 2); lintel.position.set(0, gh + (10 - gh) / 2, wallZ); scene.add(lintel)
-      const beam = new THREE.Mesh(box, fm); beam.scale.set(gw + 2.6, 1.6, 2.4); beam.position.set(0, gh + 0.8, wallZ + 0.1); scene.add(beam)
+      mountGate(scene,inside,wallZ,box,keep,std,skin.t,pilotCity && !AWAY_GROUNDS.includes(spec.template) ? cityClub : undefined)
       standDress = dressStand({pilotClub: pilotCity ? cityClub : undefined, calendar: o.terraceCalendar?.() != null ? o.terraceCalendar : pilotCity ? () => level.hood?.year ?? 1988 : undefined, support: o.terraceCue, reduced, scene, plan: inside, skin, lite, night, rnd: standRnd, keep, std, floor: standFloor, banned: h => bannedColour(h, skin)})
       // the match on the pitch (pitchPlay.ts): twenty-two shapes in two colours and a ball, played from the night's timeline
       { const ours = bannedColour(skin.p, skin) ? '#8a8f99' : skin.p, lum = (h: string) => { const c = C(h); return c.r * 0.3 + c.g * 0.59 + c.b * 0.11 }
