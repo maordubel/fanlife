@@ -1,4 +1,5 @@
 'use client'
+import {streetIndex} from '@/lib/life/hood/district/streetIndex'
 import {StreetSignal} from './StreetSignal'
 import {nearby as signalAt} from '@/lib/life/hood/district/secrets'
 /**
@@ -243,6 +244,7 @@ export function HoodHost({club, rehearsal, district = null, mark = null, seed = 
   const busRef = useRef<{from: number; to: number; t0: number; dur: number} | null>(null)
   const busStopAt = (x: number, z: number) => busLine ? stopNear(busLine, busCum, x, z) : null
   const level = sl.level
+  const streets=useMemo(()=>discoverCity?streetIndex(level):null,[discoverCity,level])
   // the roads of this street (drive/): lanes by the town's traffic side; the family car waits at its bay by the door
   const roads = useMemo(() => roadsOf(level, club.id), [level, club.id]), roadsNow = () => roads
   // the street is always built as the dusk street: the day turns on it (look/daylight.ts), so `time` only names the hour it opens at
@@ -1651,6 +1653,7 @@ export function HoodHost({club, rehearsal, district = null, mark = null, seed = 
       const {x, z} = toWorld(raw, steerRef.current.ref)
       return {x, z, sprint: !!(k.ShiftLeft || k.ShiftRight) || sprintRef.current || gRun, act: act.current}
     }
+    let slowTalk=0,lastShot='',stillUntil=0,probeAgain=0
     const frame = (now: number) => {
       raf = requestAnimationFrame(frame)
       const real = Math.min((now - last) / 1000, 0.25); last = now
@@ -2048,6 +2051,18 @@ export function HoodHost({club, rehearsal, district = null, mark = null, seed = 
       // walk never judders on a 50, 90 or 120 Hz screen or when a step is skipped — owner, 16.12.2026: "smooth, smooth, smooth")
       const pv = prevSim.current, k = playing && real >= STEP * 2 ? 1 : Math.max(0, Math.min(1, acc / STEP))
       const shown = pv && Math.hypot(sim.x - pv.x, sim.z - pv.z) < 2 ? {...sim, x: pv.x + (sim.x - pv.x) * k, z: pv.z + (sim.z - pv.z) * k, heading: pv.heading + Math.atan2(Math.sin(sim.heading - pv.heading), Math.cos(sim.heading - pv.heading)) * k, t: pv.t + (sim.t - pv.t) * k} : sim
+      // Only a persistently overloaded dialogue may hold its background shot.
+      // Keep input and story clocks live. Repaint on a cut or resize.
+      if(discoverCity && scr==='dialogue' && tn && !fm){
+        const shot=tn.id+'|'+tn.line+'|'+typingRef.current+'|'+window.innerWidth+'x'+window.innerHeight
+        if(shot!==lastShot){lastShot=shot;stillUntil=0}
+        else if(now<stillUntil)return
+        if(now>=probeAgain){
+          slowTalk=real>.12?slowTalk+1:0
+          if(slowTalk>=3){slowTalk=0;probeAgain=now+12000}
+        }
+        if(now<probeAgain)stillUntil=now+2200
+      }else{lastShot='';slowTalk=0;probeAgain=0}
       stage.render(shown, {hall, cam: (playing || scr === 'dialogue') && !fm ? camRef.current : 'chase', ending: false, endT: 0, outcome: null, intro: 0, brief: isCrane(scr), film: fm?.frame ?? cold, arena: arenaRef.current, hood: {relations: discoverCity ? playRef.current.state.flags : undefined, lens: playRef.current.plan ? focusOf(playRef.current)?.lens ?? null : null, chant: voiceRef.current, match: (() => { const Lm = liveM.current; return Lm && Lm.t0 !== null ? {tl: Lm.tl, sec: sim.t - Lm.t0} : null })(), courtBall: gameRef.current && level.hood?.court ? gameBall(gameRef.current, performance.now() / 1000, level.hood.court, sim) : threshRef.current && threshRef.current !== 'due' ? thresholdBall(threshRef.current, performance.now() / 1000) : null, doorScarf: doorScarfThere(playRef.current.state), shirt: hasThing(playRef.current.state, 'shirt'), kit: shirtRef.current, wear: wearRefK.current, way: playing ? wayRef.current : null, giver: (() => { if (!playing || playRef.current.plan) return null; const f = focusOf(playRef.current), q = f ? level.hood?.people.find(x => x.id === f.giver) : null; return q ? {x: q.x, z: q.z} : null })(), job: run.job, scarf: hasThing(playRef.current.state, 'scarf') && wearRef.current, street: playing ? streetNow() : null, amb: playing || scr === 'dialogue' ? a : null,
         talk: tn && feel && !tk!.script.narration ? {who: tn.who, key: `${tk!.script.who}:${tn.id}:${tn.line}`, mood: feel.mood, gesture: feel.gesture ?? null, you: feel.you, shot: feel.shot, beat: feel.beat ?? null, speak: typingRef.current ? 1 : 0} : null}}, live ? (isCrane(scr) && scr !== 'cutscene' && scr !== 'intro' ? Math.min(0.25, real * 2) : real) : 0)
       // the glass's eye: what is under the corners, read in the frame it was drawn (glassProbe.ts), about twice a second
@@ -2058,7 +2073,24 @@ export function HoodHost({club, rehearsal, district = null, mark = null, seed = 
       // street voices: soft captions beside whoever spoke (DOM, placed from the picture)
       const list = playing && a ? a.captions : [], sig = list.map(c => c.id).join(',')
       if (sig !== capSig) { capSig = sig; capsRef.current = list.map(c => ({id: c.id, spot: c.spot, key: c.key})); setCaps(capsRef.current) }
+      if(!discoverCity){
       for (const c of capsRef.current) { const el = capEls.current[c.id], at = el ? stage.captionAt(c.spot) : null; if (el) { el.style.opacity = at?.visible && at.y > 90 ? '1' : '0'; if (at) el.style.transform = `translate(${Math.round(Math.max(84, Math.min((canvasRef.current?.clientWidth ?? 390) - 84, at.x)))}px, ${Math.round(Math.max(120, at.y))}px) translate(-50%, -100%)` } }
+      }else if(capsRef.current.length){
+        const width=canvasRef.current?.clientWidth??390,height=canvasRef.current?.clientHeight??720
+        const occupied:{x:number;y:number;w:number;h:number}[]=[]
+        for(const c of capsRef.current){
+          const el=capEls.current[c.id]
+          if(!el)continue
+          const at=stage.captionAt(c.spot)
+          if(!at?.visible||at.y<90){el.style.opacity='0';continue}
+          const w=el.offsetWidth,h=el.offsetHeight
+          const x=Math.round(Math.max(10,Math.min(width-w-10,at.x-w/2)))
+          let y=Math.round(Math.min(height-122,at.y)-h)
+          for(const prior of occupied)if(x<prior.x+prior.w+6&&x+w+6>prior.x&&y<prior.y+prior.h+8&&y+h+8>prior.y)y=prior.y-h-10
+          if(y<90||occupied.some(p=>x<p.x+p.w&&x+w>p.x&&y<p.y+p.h&&y+h>p.y)){el.style.opacity='0';continue}
+          occupied.push({x,y,w,h});el.style.opacity='1';el.style.transform='translate('+x+'px,'+y+'px)'
+        }
+      }
     }
     raf = requestAnimationFrame(frame)
     return () => { cancelAnimationFrame(raf); window.removeEventListener('resize', redraw) }
@@ -2280,12 +2312,12 @@ export function HoodHost({club, rehearsal, district = null, mark = null, seed = 
   }
   /** the bible's props in the places that were already there (places/fixtures.ts): offered after the place's own uses */
   function fixtureAt(x: number, z: number): boolean {
-    const s = fixtureUse(level.hood?.fixtures ?? [], x, z); venueSpotRef.current = s; return !!s
+    const s = fixtureUse(streets?.fixtures(x,z)??level.hood?.fixtures ?? [], x, z); venueSpotRef.current = s; return !!s
   }
   function castSpotAt(x: number, z: number): boolean {
     const age = playRef.current.state.age
     let best: CastSpot | null = null, bd = 1.8
-    for (const cs of level.hood?.cast ?? []) { const c = castEntry(cs.id); if (!c || !castHere(c, age)) continue; const d = Math.hypot(cs.x - x, cs.z - z); if (d < bd) { bd = d; best = cs } }
+    for (const cs of streets?.cast(x,z)??level.hood?.cast ?? []) { const c = castEntry(cs.id); if (!c || !castHere(c, age)) continue; const d = Math.hypot(cs.x - x, cs.z - z); if (d < bd) { bd = d; best = cs } }
     castSpotRef.current = best; return !!best
   }
   /** his name on this club, or his role */
@@ -2445,20 +2477,20 @@ export function HoodHost({club, rehearsal, district = null, mark = null, seed = 
   const giverMarks: MapGiver[] = (() => { const g = giversOf(play), ppl = level.hood!.people; return [...(g.main ? [{id: g.main, kind: 'main' as const}] : []), ...g.side.map(id => ({id, kind: 'side' as const}))].flatMap(x => { const p = ppl.find(q => q.id === x.id); return p ? [{id: x.id, x: p.x, z: p.z, kind: x.kind, label: `${names[x.id] ?? ''} · ${w(x.kind === 'main' ? 'story.map.next' : 'story.map.side')}`, letter: x.kind === 'main' ? '!' : '·'}] : [] }) })()
 
   return (
-    <div className={css.lgRoot} style={{'--lg-brand': brand, '--lg-accent': accent, '--lg-on-accent': onAccent, ...livery, '--hud-scale': String(TEXT_SCALE[hudPrefs.text])} as React.CSSProperties} role="application" aria-label={w('hood.brand')} data-life="hood" data-screen={screen} data-job={jobState} data-reduced={reducedEff}>
+    <div className={css.lgRoot} style={{'--lg-brand': brand, '--lg-accent': accent, '--lg-on-accent': onAccent, ...livery, '--hud-scale': String(TEXT_SCALE[hudPrefs.text])} as React.CSSProperties} role="application" aria-label={w('hood.brand')} data-life="hood" data-district={discoverCity} data-screen={screen} data-job={jobState} data-reduced={reducedEff}>
       {discoverCity && screen==='playing' && jobState!=='active' && !play.plan && matchMin===null && !race.current && !busRef.current && !carRef.current?.driving && !pgRef.current && !feelRef.current.ch &&
         <StreetSignal key={club.id} club={club.id} canvas={()=>canvasRef.current} cue={cue} locate={()=>{
           const r=runRef.current
-          return !r||r.job==='active'||race.current||busRef.current||carRef.current?.driving||liveM.current||pgRef.current||feelRef.current.ch||rideMode.current!=='walk'?null:signalAt(r.level.hood?.fixtures??[],r.sim.x,r.sim.z)
+          return !r||r.job==='active'||race.current||busRef.current||carRef.current?.driving||liveM.current||pgRef.current||feelRef.current.ch||rideMode.current!=='walk'?null:signalAt(streets?.fixtures(r.sim.x,r.sim.z)??[],r.sim.x,r.sim.z)
         }}/>}
-      {rehearsal && <details style={{position:'absolute',top:'12%',right:6,zIndex:9999,background:'var(--lg-glass-solid)',color:'var(--lg-paper)',padding:8,maxWidth:'85%'}}>
+      {rehearsal && (screen==='playing'||screen==='pause') && <details style={{position:'absolute',top:'12%',right:6,zIndex:9999,background:'var(--lg-glass-solid)',color:'var(--lg-paper)',padding:8,maxWidth:'85%'}}>
         <summary>QA · {rehearsal}</summary>
         <p>{streetYear} · {place} · {Math.round(run.sim.x)}, {Math.round(run.sim.z)}</p>
         <button className="min-h-tap px-2" disabled={screen!=='playing'||!!beat||!!liveM.current} onClick={()=>{if(persist(true)){takeRef.current=readSave(storeRef.current,club.id);setCanRestore(!!takeRef.current)}}}>Snapshot</button>
         <button className="min-h-tap px-2" disabled={!canRestore||screen!=='playing'||!!beat||!!liveM.current} onClick={()=>{if(takeRef.current)loadSave(takeRef.current)}}>Restore</button>
         <button className="min-h-tap px-2" onClick={()=>window.location.reload()}>Restart</button>
         <button className="min-h-tap px-2" onClick={()=>{
-          const report={club:club.id,take:rehearsal,year:streetYear,x:run.sim.x,z:run.sim.z,screen,plan:play.plan,day:play.state.day,week:play.state.week,viewport:[innerWidth,innerHeight],stats:stageRef.current?.stats()}
+          const report={district:streets?.audit(),club:club.id,take:rehearsal,year:streetYear,x:run.sim.x,z:run.sim.z,screen,plan:play.plan,day:play.state.day,week:play.state.week,viewport:[innerWidth,innerHeight],stats:stageRef.current?.stats()}
           const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(report)],{type:'application/json'}));a.download='life-take.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
         }}>Export report</button>
         <a className="block min-h-tap" href="/master/admin/director">Director</a>

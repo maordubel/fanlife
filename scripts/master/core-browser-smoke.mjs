@@ -178,9 +178,9 @@ try {
    const city=await page.context().newPage()
    try{
      await city.goto(base+'/clubs/'+slug+'/life?city=1&take=open-radio&quality=lite')
-     await city.locator('[data-life="hood"][data-screen="story"],[data-life="hood"][data-screen="playing"]').first().waitFor({timeout:45000})
-     for(const width of [1280,390]){
-       await city.setViewportSize({width,height:844})
+     await city.locator('[data-life="hood"][data-screen="dialogue"],[data-life="hood"][data-screen="story"],[data-life="hood"][data-screen="playing"]').first().waitFor({timeout:45000})
+     for(const [width,height] of [[1280,844],[390,844],[844,390]]){
+       await city.setViewportSize({width,height})
        await city.waitForTimeout(1000)
        const frames=await city.evaluate(async()=>{
          const samples=[]
@@ -192,6 +192,25 @@ try {
          return samples.sort((a,b)=>a-b)
        })
        console.log('LIFE_FRAME',slug,width,await city.locator('[data-life="hood"]').first().getAttribute('data-screen'),frames[12],frames[22])
+       const audit=await city.evaluate(async()=>{
+         await document.fonts.ready
+         const root=document.querySelector('[data-life="hood"]')
+         const nodes=[...root.querySelectorAll('button,[role="button"],p,[role="dialog"]')]
+         const issues=[],controls=[]
+         for(const el of nodes){
+           const a=el.getBoundingClientRect(),style=getComputedStyle(el)
+           if(!a.width||!a.height||style.visibility==='hidden'||a.bottom<0||a.top>innerHeight)continue
+           const ref=el.dataset.life||el.className.toString().slice(0,55)
+           if(el.scrollWidth>el.clientWidth+2&&style.overflowX!=='auto')issues.push(['overflow',ref])
+           if(a.left< -2||a.right>innerWidth+2)issues.push(['bounds',ref])
+           if(el.tagName!=='BUTTON'||el.disabled)continue
+           if(a.height<44||a.width<44)issues.push(['small',ref])
+           for(const b of controls)if(Math.min(a.right,b.right)-Math.max(a.left,b.left)>3&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>3)issues.push(['overlap',ref])
+           controls.push(a)
+         }
+         return {screen:root.dataset.screen,controls:controls.length,issues:issues.slice(0,12)}
+       })
+       console.log('LIFE_LAYOUT',slug,width,JSON.stringify(audit))
        await city.screenshot({path:'/tmp/fanlife-m1-browser/life-'+slug+'-'+width+'.png'})
      }
    }catch(err){

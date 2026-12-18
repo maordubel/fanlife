@@ -1,3 +1,4 @@
+import {proximity} from '../lib/life/hood/district/streetIndex'
 import {describe,it,expect} from 'vitest'
 import {nearby,secret,sites} from '../lib/life/hood/district/secrets'
 import {startAt} from '../lib/life/hood/story/play'
@@ -20,4 +21,12 @@ describe('city rehearsal and signals',()=>{
     expect(nearby(props,20,1)).toBe(sites[2])
     expect(secret(sites[2],'OLDSCHOOL','elsewhere')).toBeNull()
   })
+})
+
+it('keeps stable order on negative cell boundaries and omits distant props',()=>{
+  const points=[{x:-8.1,z:-.2},{x:0,z:30},{x:-7.9,z:0}]
+  const near=proximity(points,()=>1.8)
+  expect(near(-8,0)).toEqual([points[0],points[2]])
+  expect(near(-9,-1)).toEqual([points[0],points[2]])
+  expect(near(10,80)).toEqual([])
 })
