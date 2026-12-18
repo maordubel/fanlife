@@ -1268,7 +1268,7 @@ export function HoodHost({club, rehearsal, owner = false, district = null, mark 
             if (wallDue({place: e.id, open, flags: pl.state.flags}) && shellRef.current.screen === 'playing') go({t: 'spray'}) }
           if (waypointRef.current === e.id) { setWaypoint(null); waypointRef.current = null; if (!discoverCity) showBanner('minor', w('hood.hud.arrived', {place: w(`hood.place.${e.id}`)})) }
           // home, and somebody there has something to say that only home holds (the partner, the little one: story/drama)
-          { const live = e.id === 'ground' || e.id === 'hall', f = e.id === 'home' ? storyFor('home') ?? storyFor('at:home') : WORKER_PLACES.includes(e.id) ? storyFor(`at:${e.id}`, live) : null
+          { const live = e.id === 'ground' || e.id === 'hall', f = wokeRef.current ? null /* the first minutes: nothing stands between him and Dad's offer */ : e.id === 'home' ? storyFor('home') ?? storyFor('at:home') : WORKER_PLACES.includes(e.id) ? storyFor(`at:${e.id}`, live) : null
             if (f) window.setTimeout(() => { if (shellRef.current.screen === 'playing' && (live || !playRef.current.plan)) playStory(f) }, 500)
             else if (signedNewRef.current) { const n = signedNewRef.current; signedNewRef.current = null
               showBanner('major', hoodWord('dr.signed'), n.map(id => club.things?.cards.find(c => c.id === id)?.name ?? '').filter(Boolean).join(' · '), 3200) }
@@ -1865,7 +1865,8 @@ export function HoodHost({club, rehearsal, owner = false, district = null, mark 
         else if (open && !here) level.standers.push(...kids) }
       // the first minutes (entry.ts): one hint at a time, from what he has done; gone once he has talked to whoever has the first goal
       if (fno % 6 === 0 && firstRef.current) { const f = firstRef.current, hp0 = level.hood?.home
-        if (scr === 'dialogue') f.talked = true
+        // (only the first offer's talk counts: a line on the way is not "he has talked")
+        if (scr === 'dialogue' && !wokeRef.current) f.talked = true
         f.moved = Math.max(f.moved, Math.hypot(sim.x - f.x, sim.z - f.z))
         const g = focusOf(playRef.current)?.giver ?? null, gp = g ? level.hood?.people.find(q => q.id === g) : null
         const h = firstHint({moved: f.moved, inFlat: !!hp0 && roomAt(hp0, sim.x, sim.z) !== null, toGiver: gp ? Math.hypot(gp.x - sim.x, gp.z - sim.z) : null, talked: f.talked, touch: touchRef.current, t: (performance.now() - f.t0) / 1000})
