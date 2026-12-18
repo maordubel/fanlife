@@ -796,7 +796,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
     // inside the ground the rows go down below the street: their height is the plan's own (places/stand.ts)
     if (level.hood.stand) { const h = standHeight(level.hood.stand, x, z); if (h !== null) return h }
     if (level.hood.hall) { const h = hallHeight(level.hood.hall, x, z); if (h !== null) return h }
-    if (!groundMeshes) { const mats = new Set<THREE.Material>(Object.values(grounds).flat()); groundMeshes = []; scene.traverse(o => { const m = o as THREE.Mesh; if (m.isMesh && !(m as THREE.InstancedMesh).isInstancedMesh && !Array.isArray(m.material) && mats.has(m.material)) groundMeshes!.push(m) }) }
+    if (!groundMeshes) { const mats = new Set<THREE.Material>(Object.values(grounds).flat()); groundMeshes = []; scene.traverse(o => { const m = o as THREE.Mesh; if (m.isMesh && !(m as THREE.InstancedMesh).isInstancedMesh && !Array.isArray(m.material) && mats.has(m.material)) { m.updateWorldMatrix(true, false); groundMeshes!.push(m) } }) }
     gRay.set(gFrom.set(x, 0.9, z), gDown); gRay.far = 1.2; gHits.length = 0; gRay.intersectObjects(groundMeshes, false, gHits)
     const y = gHits.length ? Math.max(0, gHits[0]!.point.y) : 0
     return y > 0.05 ? y + 0.01 : y
@@ -868,7 +868,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
   /** a room that could not be built keeps the game running, but is never silent (audit 18.12: "only a floor"): stats().failed and one console warning */
   const failed: {room: string; error: string}[] = []
   const builtFail = (room: string, e: unknown) => { const error = String((e as Error)?.message ?? e).slice(0, 200); failed.push({room, error}); console.warn('[LIFE] room not built:', room, error) }
-  if (level.hood?.yard) { try { schoolDress = dressSchool({scene, plan: level.hood.yard, skin, lite, night, keep, std, floor: (k, m) => ground(k, m), banned: h => bannedColour(h, skin), rnd: seeded(spec.seed ^ 6045697)}); schoolCut = schoolDress.cut } catch (e) { builtFail('school', e) /* a school that cannot be built leaves the gate a front */ } }
+  if (level.hood?.yard) { try { schoolDress = dressSchool({pilotCity, scene, plan: level.hood.yard, skin, lite, night, keep, std, floor: (k, m) => ground(k, m), banned: h => bannedColour(h, skin), rnd: seeded(spec.seed ^ 6045697)}); schoolCut = schoolDress.cut } catch (e) { builtFail('school', e) /* a school that cannot be built leaves the gate a front */ } }
   // the two shops on the street nearest the ground (look/shop.ts): walked into off the pavement, no screen
   const shopDress: Partial<Record<ShopId, ShopDress>> = {}
   // ONE interior light for every shop and place of the neighbourhood, moved into the one he is in (dark when he is out):
@@ -892,6 +892,8 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
   // THE WORKER's places in 3D (look/places.ts): the ground's street front, Tel Aviv's bus canopy, the club hall
   let placesDress: Places | null = null, seatWait = 0
   if (level.hood) { try { placesDress = dressPlaces({scene, level, skin, look: placesLook(spec.skin, level.hood.year), lite, night, keep, banned: h => bannedColour(h, skin), rnd: seeded(spec.seed ^ 7368787), floor: m => ground('boards', m)}) } catch { placesDress = null } }
+  // An arena query can precede indoor construction. Collect the completed floors on next use.
+  groundMeshes = null
   // QA probes (no effect on play): every era tag in the built scene with its count, and how the places were built
   if (level.hood && typeof window !== 'undefined') Object.assign(window, {
     __hoodEra: () => { const n: Record<string, number> = {}; scene.traverse(o => { const e = o.userData.era; for (const id of typeof e === 'string' ? [e] : Array.isArray(e) ? e as string[] : []) n[id] = (n[id] ?? 0) + 1 }); return {year: level.hood?.year ?? null, tags: n} },
