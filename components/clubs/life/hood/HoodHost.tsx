@@ -21,7 +21,7 @@ import {openStep, personNear, startHood, stepHood, type HoodEvent, type HoodRun}
 import {HOOD_WORDS, hoodWord, type HoodKey} from '@/lib/life/hood/words'
 import {IDLE, STEP, openGround, stepTarget, streetYawAt, type Input} from '@/lib/life/rush/sim'
 import type {PersonId, PlaceId} from '@/lib/life/hood/types'
-import {accentFor, brandAccent, cleanName, initialShell, isCrane, isFull, reduce, type Shell, type ShellEvent} from '@/lib/life/hood/shell'
+import {accentFor, brandAccent, hotFor, cleanName, initialShell, isCrane, isFull, reduce, type Shell, type ShellEvent} from '@/lib/life/hood/shell'
 import {advance, choose, feelOf, nodeOf, talkScript, type TalkChoice, type TalkScript} from '@/lib/life/hood/talk'
 import {AIM, THREE_FLAG, ballAim, ballYours, hoodAmbient, stepAmbient, type AmbState} from '@/lib/life/hood/ambient'
 import {bagOf} from '@/lib/life/hood/bag'
@@ -444,6 +444,7 @@ export function HoodHost({club, rehearsal, owner = false, district = null, mark 
   // (the brain's memory is stamped on the ambient clock: a new clock, a new memory)
   useEffect(() => { brainRef.current = newBrain() }, [amb])
   const {accent, on: onAccent} = useMemo(() => accentFor(club.skin, club.id), [club.skin, club.id])
+  const {hot, on: onHot} = useMemo(() => hotFor(club.skin, club.id), [club.skin, club.id])
   // the HUD wears the club: the accent (already through the colour policy), the second colour for the scarf stripe, the deny colour
   const livery = useMemo(() => ({...wearLivery({primary: accent, on: onAccent}), '--lg-accent-2': accentFor({...club.skin, p: club.skin.s, s: club.skin.p}, club.id).accent, '--lg-deny': denyFor(club.skin) === 'red' ? 'var(--life-scene-awning-red)' : 'var(--lg-cream)'}), [accent, onAccent, club.skin, club.id])
   const brand = useMemo(() => brandAccent(club.skin, club.id), [club.skin, club.id])
@@ -2493,7 +2494,7 @@ export function HoodHost({club, rehearsal, owner = false, district = null, mark 
   const giverMarks: MapGiver[] = (() => { const g = giversOf(play), ppl = level.hood!.people; return [...(g.main ? [{id: g.main, kind: 'main' as const}] : []), ...g.side.map(id => ({id, kind: 'side' as const}))].flatMap(x => { const p = ppl.find(q => q.id === x.id); return p ? [{id: x.id, x: p.x, z: p.z, kind: x.kind, label: `${names[x.id] ?? ''} · ${w(x.kind === 'main' ? 'story.map.next' : 'story.map.side')}`, letter: x.kind === 'main' ? '!' : '·'}] : [] }) })()
 
   return (
-    <div className={css.lgRoot} style={{'--lg-brand': brand, '--lg-accent': accent, '--lg-on-accent': onAccent, ...livery, '--hud-scale': String(TEXT_SCALE[hudPrefs.text])} as React.CSSProperties} role="application" aria-label={w('hood.brand')} data-life="hood" data-district={discoverCity} data-screen={screen} data-job={jobState} data-reduced={reducedEff}>
+    <div className={css.lgRoot} style={{'--lg-brand': brand, '--lg-accent': accent, '--lg-on-accent': onAccent, '--lg-hot': hot, '--lg-on-hot': onHot, ...livery, '--hud-scale': String(TEXT_SCALE[hudPrefs.text])} as React.CSSProperties} role="application" aria-label={w('hood.brand')} data-life="hood" data-district={discoverCity} data-screen={screen} data-job={jobState} data-reduced={reducedEff}>
       {discoverCity && screen==='playing' && jobState!=='active' && !play.plan && matchMin===null && !race.current && !busRef.current && !carRef.current?.driving && !pgRef.current && !feelRef.current.ch &&
         <StreetSignal key={club.id} club={club.id} year={streetYear} w={w} canvas={()=>canvasRef.current} cue={cue} locate={()=>{
           const r=runRef.current

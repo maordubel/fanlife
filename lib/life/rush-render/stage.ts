@@ -2063,7 +2063,8 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
             talkPos.copy(talkWant); talkLook.copy(talkAim)
           } else {
           let hit = false
-          pick: for (const k of [1, 0.8, 0.62]) for (const sg of [pref, -pref]) { at(sg, k); if (free(talkWant.x, talkWant.z)) { hit = true; break pick } }
+          // (an upright phone films the two side by side, in profile: over a shoulder, the boy's back fills a narrow frame and hides the face that speaks)
+          if (!(cam.aspect < 0.8 && shot !== 'close')) pick: for (const k of [1, 0.8, 0.62]) for (const sg of [pref, -pref]) { at(sg, k); if (free(talkWant.x, talkWant.z)) { hit = true; break pick } }
           let sideOn = false
           if (!hit) {
             // no room behind either of them (he stands between the speaker and a wall): from the side, the street's side first

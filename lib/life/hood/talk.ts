@@ -112,3 +112,6 @@ export function choose(s: TalkScript, id: string, i: number): TalkStep {
 }
 /** every words key a script prints (for the test that none is missing) */
 export const scriptKeys = (s: TalkScript): string[] => Object.values(s.nodes).flatMap(n => [n.line, ...(n.choices ?? []).map(c => c.key)])
+
+/** the ways out of a conversation ("Something else?", "Not now.", "Leave it for now."): drawn small, side by side, never as an answer */
+export const MINOR_CHOICE = /(^|\.)(talk\.later|talk\.other|talk\.drop|later|not-now|notnow|other)$/

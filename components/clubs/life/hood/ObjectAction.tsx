@@ -1,6 +1,7 @@
 'use client'
 import {useRef} from 'react'
-import type {TalkChoice} from '@/lib/life/hood/talk'
+import {MINOR_CHOICE, type TalkChoice} from '@/lib/life/hood/talk'
+import {Icon} from './Icons'
 import css from './objectAction.module.css'
 
 function Prop({name}:{name:string}){
@@ -26,9 +27,11 @@ export function ObjectAction({action,choices,label,pick}:{action:{object:string;
     root.current?.querySelectorAll('[data-over]').forEach(n=>n.removeAttribute('data-over'))
     root.current?.style.removeProperty('--move')
   }
+  // a game's answers (owner, 18.12.2026): the first glows with the thing in it, the second is paper, the ways out sit small at the foot
+  const others=choices.flatMap((c,i)=>action.indices.includes(i)?[]:[i]), minor=others.filter(i=>MINOR_CHOICE.test(choices[i]!.key)), rest=others.filter(i=>!minor.includes(i))
   return <div ref={root} className={css.scene}>
     <div className={css.targets}>
-      {action.indices.map(i=><button type="button" key={i} className="min-h-tap" data-intent={i} onClick={()=>pick(i)}>{label(choices[i]!.key)}</button>)}
+      {action.indices.map((i,k)=><button type="button" key={i} className="min-h-tap" data-intent={i} data-role={k===0?'lead':'major'} onClick={()=>pick(i)}>{k===0&&<span className={css.prop}><Prop name={action.object}/></span>}<b>{label(choices[i]!.key)}</b><Icon n="chevron"/></button>)}
     </div>
     <div className={css.grip} aria-hidden="true" onPointerDown={e=>{
       if(!e.isPrimary||e.button!==0||drag.current)return
@@ -46,7 +49,8 @@ export function ObjectAction({action,choices,label,pick}:{action:{object:string;
       const i=hit(e.clientX,e.clientY)
       clear()
       if(Math.hypot(e.clientX-a.x,e.clientY-a.y)>16&&action.indices.includes(i))pick(i)
-    }}><span><Prop name={action.object}/></span>Drag the {action.object.toLowerCase()} or tap an action</div>
-    {choices.map((c,i)=>action.indices.includes(i)?null:<button type="button" key={i} className={`min-h-tap ${css.other}`} onClick={()=>pick(i)}>{label(c.key)}</button>)}
+    }}><span><Prop name={action.object}/></span>{label('hood.talk.drag')}</div>
+    {rest.map(i=><button type="button" key={i} className={`min-h-tap ${css.other}`} data-role="major" onClick={()=>pick(i)}><b>{label(choices[i]!.key)}</b><Icon n="chevron"/></button>)}
+    {minor.length>0&&<div className={css.row}>{minor.map(i=><button type="button" key={i} className={`min-h-tap ${css.other}`} data-role="minor" onClick={()=>pick(i)}><Icon n={/other|more|else/.test(choices[i]!.key)?'talk':'back'}/><b>{label(choices[i]!.key)}</b></button>)}</div>}
   </div>
 }

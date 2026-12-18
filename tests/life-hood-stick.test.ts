@@ -37,3 +37,13 @@ describe('LIFE opening: the doorstep', () => {
     expect(Math.abs(s.x)).toBeLessThan(1); expect(s.z).toBeGreaterThan(4)
   })
 })
+
+import {hotFor} from '@/lib/life/hood/shell'
+describe('LIFE game buttons: the hot colour', () => {
+  it('is the club colour with readable text (bold label: 3:1), never a banned one', () => {
+    const red = hotFor({p: '#d8232a', s: '#ffffff', rivals: [], policy: []} as never, 'hapoel-tel-aviv')
+    expect(red.hot.toLowerCase()).toBe('#d8232a')
+    const yellow = hotFor({p: '#ffd400', s: '#d8232a', rivals: [], policy: []} as never, 'hapoel-tel-aviv')
+    expect(yellow.hot.toLowerCase()).not.toBe('#ffd400')
+  })
+})

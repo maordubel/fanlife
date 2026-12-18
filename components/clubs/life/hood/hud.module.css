@@ -351,3 +351,5 @@ button.thing:active, .iconBtn:active, .pause:active { transform: scale(.9); }
   .act[data-id='sprint'] { --size: 86px; }
   .act[data-id='talk'] { --size: 72px; }
 }
+/* somebody in reach: Talk glows in the club's own colour (shell.ts → hotFor) */
+.act[data-id='talk'][data-state='ready'] { background: var(--lg-hot, var(--lg-accent)); color: var(--lg-on-hot, var(--lg-on-accent)); }

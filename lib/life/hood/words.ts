@@ -238,7 +238,7 @@ const EN = {
   'hood.banner.job': 'Job accepted', 'hood.banner.step': 'Step done', 'hood.banner.done': 'Job done', 'hood.banner.battery': 'Battery picked up',
   'hood.card.kicker': 'Job done', 'hood.card.line': 'Dad has his radio and his scarf. The street is yours until it is time.', 'hood.card.steps': 'Steps', 'hood.card.cash': 'Cash earned', 'hood.card.go': 'Back to the street', 'hood.card.map': 'District map',
   // talk
-  'hood.talk.accept': 'I’ll get them.', 'hood.talk.later': 'Later.', 'hood.talk.leave': 'Leave', 'hood.talk.tap': 'Tap to go on', 'hood.talk.choose': 'Choose',
+  'hood.talk.accept': 'I’ll get them.', 'hood.talk.later': 'Later.', 'hood.talk.leave': 'Leave', 'hood.talk.drag': 'Drag it onto an answer, or just tap', 'hood.talk.tap': 'Tap to go on', 'hood.talk.choose': 'Choose',
   'hood.say.dad.accepted': '“Good lad. Batteries from the kiosk, my scarf from {mate}. Then straight back.”',
   'hood.say.dad.later': '“No hurry. I’ll be here on the step.”',
   'hood.say.mate.q1': 'Seen anyone heading for the ground?', 'hood.say.mate.a1': '“Half the street already. Go on, you’ll hear them.”', 'hood.say.mate.q2': 'Nothing. See you.',
