@@ -39,7 +39,10 @@ try {
       await sleep(1200) } return false }
     check(club, 'reaches free play', await settle(), {})
     const rooms = await page.evaluate(() => window.__hood.level.hood.city.district.rooms)
-    check(club,'district loaded',rooms.length >= 10,{count:rooms.length})
+    const expected=['home','ground','school','pitch','kiosk','cafe','club-store','fanlife-store','hall']
+    const ids=new Set(rooms.map(r=>r.id))
+    const missing=expected.filter(id=>!ids.has(id))
+    check(club,'district loaded',rooms.length>=23 && ids.size===rooms.length && !missing.length,{count:rooms.length,missing})
     for (const [width,height] of [[390,844],[1366,768]]) {
       await page.setViewportSize({width,height})
       for (const {id,door,face} of rooms) {
@@ -49,7 +52,7 @@ try {
           const rect = id==='home' ? plan.home?.rooms.room :
             id==='school' ? plan.yard?.lot : id==='pitch' ? plan.court?.lot :
             id==='club-store' ? plan.shops?.club.lot : id==='fanlife-store' ? plan.shops?.fanlife.lot :
-            plan.venues?.[id]?.lot
+            plan.venues?.[id.replaceAll('-','_')]?.lot
           const center = rect && Number.isFinite(rect.x0+rect.x1+rect.z0+rect.z1)
           const x = center ? (rect.x0+rect.x1)/2 : door.x-face.x*1.6
           const z = center ? (rect.z0+rect.z1)/2 : door.z-face.z*1.6

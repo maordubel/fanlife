@@ -27,19 +27,30 @@ export async function inspect(file){
 
 export async function review(out,baseline){
   const report=read(join(out,'report.json')),prior=baseline?read(baseline):null
-  const hard=[],warn=[],shots=[],metrics=[]
+  const hard=[],warn=[],shots=[],metrics=[],summary={}
+  const quantile=(values,p)=>{
+    const sorted=values.filter(Number.isFinite).sort((a,b)=>a-b)
+    return sorted.length?sorted[Math.ceil(p*sorted.length)-1]:null
+  }
   if(prior)for(const k of ['size','night','lite','year','gl'])if(prior[k]!==report[k])throw Error('Different baseline setting: '+k)
   for(const [club,c] of Object.entries(report.clubs)){
     if(!clubs.includes(club))throw Error('Unexpected district')
     if(!c.views.length)hard.push(club+' has no matching views')
     if(c.errors.length)hard.push(club+' browser errors: '+c.errors.length)
-    const seen=new Set()
+    const q=(key,p)=>quantile(c.views.map(v=>v[key]),p)
+    summary[club]={views:c.views.length,submitMsP50:q('submitMs',.5),submitMsP95:q('submitMs',.95),
+      callsP95:q('calls',.95),trianglesP95:q('triangles',.95)}
+    const seen=new Set(), files=new Set()
     for(const v of c.views){
-      if(!/^[a-z0-9_-]+\.jpg$/i.test(v.file)||seen.has(v.view))throw Error('Invalid or duplicate view '+v.view)
-      seen.add(v.view)
+      if(!/^[a-z0-9_-]+\.jpg$/i.test(v.file)||seen.has(v.view)||files.has(v.file))throw Error('Invalid or duplicate view '+v.view)
+      seen.add(v.view);files.add(v.file)
       const name=club+' / '+v.view,file=join(out,club,v.file),m=await inspect(file)
-      const old=prior?.clubs[club]?.views.find(p=>p.view===v.view)
-      if(prior&&!old)warn.push(name+' has no baseline')
+      if(v.doorDistance!=null && v.doorDistance<1)hard.push(name+' insufficient approach clearance')
+      const previous=prior?.clubs[club]?.views.find(p=>p.view===v.view)
+      const moved=previous && JSON.stringify(previous.camera)!==JSON.stringify(v.camera)
+      const old=moved?undefined:previous
+      if(moved)warn.push(name+' camera changed, cost comparison skipped')
+      else if(prior&&!old)warn.push(name+' has no baseline')
       const delta=old?{calls:v.calls-old.calls,triangles:v.triangles-old.triangles}:null
       if(old&&(v.calls>old.calls*1.1||v.triangles>old.triangles*1.1))warn.push(name+' geometry cost rose over 10%')
       if(m.contrast<.025||!(v.calls>0&&v.triangles>0))hard.push(name+' blank or empty render')
@@ -55,8 +66,10 @@ export async function review(out,baseline){
   const [W,H]=report.size.split('x').map(Number)
   const sheet=contactSheetHtml({target:'LIFE · '+report.year+(report.night?' night':' day')+' · '+(report.commit??'local'),W,H,softwareGL:true,hard,warn,shots,refMetrics:[],motion:[],toDataUrl:f=>'data:image/jpeg;base64,'+readFileSync(f).toString('base64')})
   writeFileSync(join(out,'review.html'),sheet.replace('aspect-ratio:16/9;object-fit:cover','aspect-ratio:'+W+'/'+H+';object-fit:contain').replace('<head>','<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">').replace('minmax(360px','minmax(min(100%,360px)'))
-  const result={commit:report.commit,baseline:prior?.commit??null,hard,warn,metrics}
+  const result={summary,measurement:"Per-view CPU submission in software GL, not device frame time",commit:report.commit,baseline:prior?.commit??null,hard,warn,metrics}
   save(join(out,'review.json'),result)
+  console.table(summary)
+  for(const line of [...hard,...warn])console.log(line)
   console.log('City review',shots.length,'images',hard.length,'errors',warn.length,'warnings')
   return result
 }

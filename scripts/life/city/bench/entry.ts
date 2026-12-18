@@ -8,11 +8,11 @@ import * as THREE from 'three'
 import type {District} from '@/lib/life/hood/district/build'
 import type {Rect} from '@/lib/life/rush/level'
 import {centred} from '@/lib/life/hood/district/level'
-import {prepareFronts} from '@/lib/life/hood/district/footprints'
+import {behindFront, prepareFronts} from '@/lib/life/hood/district/footprints'
 import {dressDistrict} from '@/lib/life/rush-render/look/district'
 import {bannedColour} from '@/lib/life/rush-render/colour'
 
-type View = {name: string; x: number; y: number; z: number; tx: number; ty: number; tz: number}
+type View = {doorDistance?: number; name: string; x: number; y: number; z: number; tx: number; ty: number; tz: number}
 type Opts = {club: string; town: 'tlv' | 'ath' | 'other'; year: number; night: boolean; lite: boolean; w: number; h: number; policy: {hue: [number, number]; minSaturation: number; minValue: number}[]; rivals: string[]}
 
 declare global { interface Window { __bench: {run(o: Opts): Promise<unknown>; shot(i: number): Promise<{view: string; stats: unknown}>; done?: boolean} } }
@@ -34,7 +34,20 @@ function views(d: District): View[] {
   }
   const route = d.route ?? []
   for (let i = 0; i + 1 < route.length; i += Math.max(1, Math.floor(route.length / 6))) at(`route-${i}`, route[i]!, route[Math.min(route.length - 1, i + 4)]!)
-  for (const r of d.rooms) at(`door-${r.id}`, {x: r.door.x + r.face.x * 9, z: r.door.z + r.face.z * 9}, r.door)
+  for (const r of d.rooms) {
+    // The old fixed 15 m offset could put a camera inside the opposite block.
+    // Sweep from the entrance out, never through an intervening facade.
+    const {door,face}=r
+    let distance=0
+    for(let i=1;i<=40;i++){
+      const t=i/5
+      if(behindFront(d,door.x+face.x*t,door.z+face.z*t))break
+      distance=t
+    }
+    const back=Math.max(0,distance-.55)
+    out.push({name:'door-'+r.id,doorDistance:back,x:door.x+face.x*back,z:door.z+face.z*back,
+      y:eye+Math.min(2.2,back*.16),tx:door.x,ty:eye,tz:door.z})
+  }
   const b = d.bounds, cx = (b.x0 + b.x1) / 2, cz = (b.z0 + b.z1) / 2
   out.push({name: 'over', x: cx, y: 260, z: b.z1 + 120, tx: cx, ty: 0, tz: cz})
   return out
@@ -78,6 +91,6 @@ window.__bench = {
     renderer.info.reset()
     const t1 = performance.now(); for (let k = 0; k < 5; k++) renderer.render(scene, camera); const avg = (performance.now() - t1) / 5
     const r = renderer.info.render
-    return {view: v.name, stats: {calls: Math.round(r.calls / 5), triangles: Math.round(r.triangles / 5), programs: renderer.info.programs?.length ?? 0, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures, firstMs: Math.round(first), submitMs: Math.round(avg * 10) / 10}}
+    return {view: v.name, stats: {camera:[v.x,v.y,v.z,v.tx,v.ty,v.tz],doorDistance:v.doorDistance,calls: Math.round(r.calls / 5), triangles: Math.round(r.triangles / 5), programs: renderer.info.programs?.length ?? 0, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures, firstMs: Math.round(first), submitMs: Math.round(avg * 10) / 10}}
   },
 }
