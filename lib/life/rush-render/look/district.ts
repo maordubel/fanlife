@@ -4,7 +4,7 @@
  * the street's own materials (the stage's asphalt and slabs, its plaster, its facade grain and its windows): the look
  * is the engine's, only the layout is the city's. Lamps along every pavement. Buildings on a room's lot give way.
  */
-import {localStreet} from './localStreet'
+import {localStreet, shopSites} from './localStreet'
 import * as THREE from 'three'
 import type {District, DBuilding} from '@/lib/life/hood/district/build'
 import type {Rect} from '@/lib/life/rush/level'
@@ -248,7 +248,8 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   // the walls nearest the walk wear the town's own fronts (town.ts: its balconies, awnings, shutters, doors, laundry,
   // plants and units, built for the made-up street), carried onto the real walls; the rest the light ones below
   const towned = dressTownFronts(x, G, walls, d)
-  dressFronts(x, G, walls.slice(towned), roofs, d)
+  const shopLabels: Label[] = []
+  dressFronts(x, G, walls.slice(towned), roofs, d, shopLabels)
   void dressPictures(x, G, picWalls, d)
 
   /* lamps along the pavements, every 26 m, on the kerb side */
@@ -276,7 +277,7 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
     poles.count = heads.count = lamps.length; poles.computeBoundingSphere(); heads.computeBoundingSphere(); G.add(poles, heads)
   }
 
-  if (pilot) streetPlates(x, G, d, labels)
+  if (pilot) streetPlates(x, G, d, labels, shopLabels)
   dressMarkings(x, G, d)
   x.cityTex = tex
   dressSkyline(x, G, d)
@@ -297,8 +298,9 @@ function batch(G: THREE.Group, keep: DistrictCtx['keep'], g: THREE.BufferGeometr
   if (!list.length) return
   keep(g)
   const cells = new Map<string, Put[]>()
+  const span = name==='district-zebra' || name==='district-road-dashes' ? 144 : 96
   for (const p of list) {
-    const key = Math.floor(p.x / 96) + ':' + Math.floor(p.z / 96)
+    const key = Math.floor(p.x / span) + ':' + Math.floor(p.z / span)
     const cell = cells.get(key)
     if (cell) cell.push(p); else cells.set(key, [p])
   }
@@ -551,10 +553,10 @@ function leafy(x: DistrictCtx, G: THREE.Group, list: Put[], r: number, hue: [str
 
 /* ───────────── the paint on the road: the centre dashes of a two-way street, lane dashes on the wide ones, zebra
    crossings at the lights (where he crosses), all near the walk ───────────── */
-type Label = V & {dx:number; dz:number; text:string; boulevard:boolean}
+type Label = V & {dx:number; dz:number; text:string; boulevard:boolean; shop?:boolean}
 
 // One dynamic atlas and one draw for both faces of all blades. Existing poles only.
-function streetPlates(x: DistrictCtx, G: THREE.Group, d: District, labels: Label[]) {
+function streetPlates(x: DistrictCtx, G: THREE.Group, d: District, labels: Label[], shops: Label[]) {
   const chosen: Label[] = []
   const route = d.route ?? []
   const priority = (q: Label) => {
@@ -564,10 +566,11 @@ function streetPlates(x: DistrictCtx, G: THREE.Group, d: District, labels: Label
   }
   const ranked = labels.map(q => ({q, score: priority(q)})).sort((a,b) => a.score-b.score)
   for (const {q,score} of ranked) {
-    if (chosen.length >= (x.lite ? 32 : 64) || score > 110) break
+    if (chosen.length >= (x.lite ? 32 : 64)-shops.length || score > 110) break
     if (chosen.some(r => Math.hypot(q.x-r.x,q.z-r.z) < (r.text===q.text ? 110 : 22))) continue
     chosen.push(q)
   }
+  chosen.push(...shops.slice(0,x.lite?8:16))
   if (!chosen.length || typeof document==='undefined') return
   const canvas = document.createElement('canvas')
   canvas.width = 1024
@@ -582,6 +585,10 @@ function streetPlates(x: DistrictCtx, G: THREE.Group, d: District, labels: Label
   c.textBaseline='middle'
   chosen.forEach((q,i) => {
     const u=i%4*256, v=Math.floor(i/4)*64
+    if(q.shop) {
+      c.fillStyle='#653a32'
+      c.fillRect(u,v,256,64)
+    }
     c.direction=x.town==='tlv'?'rtl':'ltr'
     c.strokeStyle='#e6eceb'
     c.lineWidth=2
@@ -590,11 +597,11 @@ function streetPlates(x: DistrictCtx, G: THREE.Group, d: District, labels: Label
     c.font='bold 34px Arial, sans-serif'
     c.fillText(q.text,u+128,v+33,228)
     // Two readable faces, no mirrored text from the other approach.
-    for (const side of [-1,1]) {
+    for (const side of (q.shop ? [1] : [-1,1])) {
       const base=pos.length/3
       for (const [a,b] of [[-1,0],[1,0],[1,1],[-1,1]] as const) {
-        const lateral=a*side*0.86
-        pos.push(q.x+q.dz*lateral+side*q.dx*0.115,2.52+b*0.43,q.z-q.dx*lateral+side*q.dz*0.115)
+        const lateral=a*side*(q.shop ? 1.08 : .86)
+        pos.push(q.x+q.dz*lateral+side*q.dx*0.115,(q.shop?2.16:2.52)+b*0.43,q.z-q.dx*lateral+side*q.dz*0.115)
         uv.push((u+(a<0?2:254))/1024,1-(v+(b?2:62))/canvas.height)
       }
       idx.push(base,base+1,base+2,base,base+2,base+3)
@@ -891,7 +898,10 @@ function dressSkyline(x: DistrictCtx, G: THREE.Group, d: District) {
 
 /* ───────────── the fronts on the real walls: shops on the main streets, the town's balconies, what stands on the roofs ───────────── */
 const AWNINGS: Record<string, string[]> = {ath: ['#5d7f9c', '#6f8a6a', '#9a6b55', '#8a8f99', '#b8afa0'], tlv: ['#b9a88e', '#7f8f96', '#a3553f', '#5f7f6a'], other: ['#6e7680', '#8a7f70']}
-function dressFronts(x: DistrictCtx, G: THREE.Group, walls: Wall[], roofs: {c: V; h: number; r: number}[], d: District) {
+function dressFronts(x: DistrictCtx, G: THREE.Group, walls: Wall[], roofs: {c: V; h: number; r: number}[], d: District, labels: Label[]) {
+  // Current OSM points are relative to the first route point so centring the district preserves the match.
+  const origin=d.route?.[0]
+  const sites=origin && (x.year??0)>=2020 ? (shopSites[d.club]??[]).map(([dx,dz,text])=>({x:origin.x+dx,z:origin.z+dz,text})) : []
   const {keep, rnd, lite} = x
   const std = (c: string, o: THREE.MeshStandardMaterialParameters = {}) => keep(new THREE.MeshStandardMaterial({color: x.banned(c) ? '#8a8f99' : c, roughness: 0.8, ...o}))
   const shops: Put[] = [], shopLit: Put[] = [], shutters: Put[] = [], slabs: Put[] = [], rails: Put[] = [], parapets: Put[] = [], acs: Put[] = [], tanks: Put[] = [], panels: Put[] = []
@@ -911,6 +921,11 @@ function dressFronts(x: DistrictCtx, G: THREE.Group, walls: Wall[], roofs: {c: V
         const t = (k + 0.5) / n, q = at(w, t, 0.06), bw = w.L / n - 0.7
         if (rnd() < 0.82) (rnd() < (x.night ? 0.7 : 0.35) ? shopLit : shops).push({x: q.x, y: 1.45, z: q.z, ry, sx: bw, sy: 2.5, sz: 0.08})
         else shutters.push({x: q.x, y: 1.45, z: q.z, ry, sx: bw, sy: 2.5, sz: 0.1})
+        if (sites.length && labels.length<(lite?8:16) && bw>=2.4 && !labels.some(l=>Math.hypot(l.x-q.x,l.z-q.z)<6)) {
+          let best=-1, distance=8
+          sites.forEach((v,i)=>{const dd=Math.hypot(v.x-q.x,v.z-q.z); if(dd<distance){distance=dd;best=i}})
+          if(best>=0) labels.push({...q,dx:w.nx,dz:w.nz,text:sites.splice(best,1)[0]!.text,boulevard:false,shop:true})
+        }
         if (rnd() < 0.6) { const a = at(w, t, 0.75), list = awn[Math.floor(rnd() * awn.length)]!; list.push({x: a.x, y: 3.05, z: a.z, ry, rx: 0.32, sx: bw, sy: 0.06, sz: 1.5}) }
       }
     }
