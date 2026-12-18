@@ -148,6 +148,8 @@ export type Stage = {
   /** the QA stand only: what is in the street, heaviest first (triangles after instancing) */
   profile(byCalls?: boolean): {name: string; tris: number; n: number; skinned: boolean}[]
   /** the QA stand only: what the lens sees at a point of the screen (−1..1), nearest first: each hit's own name and its parents' */
+  /** the match the ground watches this frame (null away from a live match): the ball's nearness to a goal, a goal's age, the phase */
+  crowd(): {danger: number; since: number | null; phase: string} | null
   pick(nx: number, ny: number): {path: string; d: number; role: string | null; col?: string | null; at?: number[]; ud?: string; tris: number}[]
   /** the QA stand only: hold the lens on one person's face or body (`who`: hero, a named id, or `street` = the nearest
    *  street person), `yaw` degrees round from his front, `dist` metres, `at` 'face' | 'body'; null gives the lens back.
@@ -810,7 +812,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
   const lookFig = (L: Look, o: FigOpts = {}) => { const f = lookFig0(L, o); standers.add(f); return f }
   const lookFig0 = (L: Look, o: FigOpts = {}) => {
     const h = L.tone * 7 + L.hair * 3 + L.top * 5 + L.pants * 11
-    const female = o.female ?? (!L.beard && !L.hex && h % 3 === 0)
+    const female = o.female ?? (o.cast ? /^(mother|grandmother|girl)/.test(o.cast) : !L.beard && !L.hex && h % 3 === 0)
     const classic = () => classicFig(L, o, h, female)
     if (!troupe) return classic()
     const cast = (o.cast as CastId | undefined) ?? castFor({child: o.child, female, grey: L.grey && !o.child, heavy: h % 5 === 2, pick: h})
@@ -847,7 +849,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
   const shirtProp = new THREE.Mesh(keep(new THREE.PlaneGeometry(1, 1.12)), keep(new THREE.MeshBasicMaterial({transparent: true, side: THREE.DoubleSide, alphaTest: 0.2, toneMapped: false})))
   shirtProp.visible = false; shirtProp.userData.dayFixed = true; shirtProp.renderOrder = 4; scene.add(shirtProp)
   const doorLights: THREE.PointLight[] = []
-  const hoodDress: HoodDress | null = level.hood ? dressHood({detailed: !!districtOf(spec.skin), look: level.hood ? placesLook(spec.skin, level.hood.year) : undefined, lights: doorLights, scene, keep, level, skin, night, lite, banned: h => bannedColour(h, skin), tint, person: (L, id) => { const nb = neighbourBody(spec.skin==='hapoel-tel-aviv'?null:streetYear()); const f = lookFig(L, {rank: 1, female: id === 'neighbour' ? nb.female : undefined, cast: id === 'dad' ? 'father' : id === 'kiosk' ? 'father_heavy' : id === 'neighbour' ? nb.cast : id === 'mate' ? 'teen' : undefined, scale: id === 'mate' ? 0.81 : id === 'neighbour' ? nb.height / 1.87 : undefined, drop: id ? NEVER_WORN[id] : undefined}); if (id) named.set(id, f); return f }, sign: (a, b, c, w, h) => signTex(a, b, c, w, h)}) : null
+  const hoodDress: HoodDress | null = level.hood ? dressHood({detailed: !!districtOf(spec.skin), look: level.hood ? placesLook(spec.skin, level.hood.year) : undefined, lights: doorLights, scene, keep, level, skin, night, lite, banned: h => bannedColour(h, skin), tint, person: (L, id) => { const nb = neighbourBody(streetYear()); const f = lookFig(L, {rank: 1, female: id === 'neighbour' ? nb.female : undefined, cast: id === 'dad' ? 'father' : id === 'kiosk' ? 'father_heavy' : id === 'neighbour' ? nb.cast : id === 'mate' ? 'teen' : undefined, scale: id === 'mate' ? 0.81 : id === 'neighbour' ? nb.height / 1.87 : undefined, drop: id ? NEVER_WORN[id] : undefined}); if (id) named.set(id, f); return f }, sign: (a, b, c, w, h) => signTex(a, b, c, w, h)}) : null
   // the physical acts' props (acts/arena.ts): built with the street so they are warmed with it
   const arena = level.hood ? createArena({scene, keep, skin, banned: h => bannedColour(h, skin), ground: (x, z) => groundAt(x, z)}) : null
   // the flat behind the front door (look/home.ts): part of the street's own scene
@@ -1335,6 +1337,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
     // a goal: the whole ground goes up while the goal's film is past its first shot, and comes down after it
     { // the crowd lives the match it watches: in the air at our goal (and at the goal's film), a breath held near a goal
       const pf = pitchMen?.(view.hood?.match, t) ?? null
+      crowdNow = pf ? {danger: pf.danger, since: pf.since, phase: pf.phase} : null
       const ourGoal = !!pf && pf.since !== null && pf.since < 4 && pf.phase === 'celebrate' && (view.hood?.match?.tl.events.filter(e => e.kind === 'goal' || e.kind === 'against').reverse().find(e => e.t <= (view.hood!.match!.sec))?.kind === 'goal')
       // (and the end bounces with the song he leads: the more together it is, the more of it is up on the beat)
       const up = (view.film?.id === 'the-goal' && view.film.shot >= 1) || ourGoal ? 1 : Math.max(pf ? pf.danger * 0.25 : 0, (view.hood?.chant ?? 0) * 0.5)
@@ -1573,7 +1576,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
         escFig.position.set(e.x, escFig.position.y, e.z)
         if (e.speed > 0.2) escFig.rotation.y = e.heading
         else escFig.rotation.y = Math.atan2(sim.x - e.x, sim.z - e.z)
-        pose(escFig, view.ending ? {speed: 0, celebrate: view.outcome !== 'slip', joy: 1} : {speed: e.speed, wave: e.lost, joy: e.lost ? 0 : 0.6, talk: e.lost, panting: level.escort?.who === 'elder' && e.speed > 2.5}, t, dt)
+        pose(escFig, view.ending ? {speed: 0, celebrate: view.outcome !== 'slip', joy: 1} : roarK > 0.75 && standDress && e.speed < 0.6 ? {speed: 0, celebrate: true, joy: 1} : {speed: e.speed, wave: e.lost, joy: e.lost ? 0 : 0.6, talk: e.lost, panting: level.escort?.who === 'elder' && e.speed > 2.5}, t, dt)
       }
     }
     if (marchers.length) {
@@ -1700,7 +1703,9 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
           let gy = 0
           if (gd < 99) { const r0 = Math.atan2(gx - sim.x, gz - sim.z) - hero.rotation.y, r1 = Math.atan2(Math.sin(r0), Math.cos(r0)); if (Math.abs(r1) < 2) gy = Math.max(-1, Math.min(1, r1)) }
           const kicked = !!ambNow && ambNow.t - ambNow.kickAt < 0.5
-          pose(hero, {speed: sim.ride ? 0 : sim.stagger > 0 ? 1 : sp, effort: sim.sprinting ? 0.7 : tired ? 0.7 : 0, panting: tired, stumble: sim.stagger > 0.5, lean: sim.ride === 'bike' ? 0.19 : sim.sprinting ? 0.1 : 0, lookY: gy, gaze: gy !== 0, lookDown: gy !== 0 && child && gd < 7 ? -0.18 : 0, mood: gy !== 0 ? 'smile' : 'warm', gesture: kicked ? 'kick' : null}, t, dt)
+          // our goal at the ground: the whole end goes up and he goes up with it, the scarf over his head (matchday audit 18.12.2026)
+          if (roarK > 0.75 && sp < 0.6 && standDress && !sim.ride) pose(hero, {speed: 0, celebrate: true, scarfUp: scarfOn, joy: 1}, t, dt)
+          else pose(hero, {speed: sim.ride ? 0 : sim.stagger > 0 ? 1 : sp, effort: sim.sprinting ? 0.7 : tired ? 0.7 : 0, panting: tired, stumble: sim.stagger > 0.5, lean: sim.ride === 'bike' ? 0.19 : sim.sprinting ? 0.1 : 0, lookY: gy, gaze: gy !== 0, lookDown: gy !== 0 && child && gd < 7 ? -0.18 : 0, mood: gy !== 0 ? 'smile' : 'warm', gesture: kicked ? 'kick' : null}, t, dt)
         }
       }
       else pose(hero, {speed: sim.stagger > 0 ? 1 : sp, effort: sim.sprinting ? 0.9 : tired ? 0.7 : Math.min(sp / 9, 0.5), panting: tired, stumble: sim.stagger > 0.5, lean: sim.sprinting ? 0.1 : 0, carry: carrying, crouch: level.place === 'yard' && !sim.sprinting ? 0.55 : 0}, t, dt)
@@ -2267,7 +2272,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
     for(const [id,f] of named){
       const role=ROLE_OF[id]
       if(!role)continue
-      if(id==='neighbour' && !neighbourBody(spec.skin==='hapoel-tel-aviv'?null:streetYear()).female){troupe.wear(f,null);continue}
+      if(id==='neighbour' && !neighbourBody(streetYear()).female){troupe.wear(f,null);continue}
       if(id==='neighbour' && spec.skin==='hapoel-tel-aviv'){troupe.wear(f,lookRows.find(r=>r.id==='hta-neighbour')??null);continue}
       const row=inDecade(lookFor(lookRows, {role, club: spec.skin, decade: decadeNow()}))
       troupe.wear(f,storyLook(id,heroAge,spec.skin,lookRows) ?? (id==='mate' && heroAge>=13 ? null : row))
@@ -2281,18 +2286,22 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
     horizon?.dispose(); horizonDecade = d
     try { horizon = dressHorizon({scene, level, clubId: spec.skin, year: y, keep, banned: h => bannedColour(h, skin)}); horizon?.focus(horizonFocus); horizon?.update(clock) } catch { horizon = null }
   }
+  /** the mate's own denim, once he is too old for the club's colours of a boy */
+  const MATE_TOP = '#3d4c66'
   const setAge = (age: number) => {
     if (!troupe || !level.hood) return
     const b = heroBody(age)
     heroCast = b.cast
     troupe.recast(hero, b.cast, {height: b.height, child: b.child, pack: b.pack})
     // his mate is his own age (reveal.ts audit: a teen beside a boy of six, a teen beside a man of forty): the same body as his, a little shorter
-    { const mf = named.get('mate'); if (mf) troupe.recast(mf, b.cast, {height: b.height * 0.97, child: b.child, pack: false}) }
+    // (from thirteen they share a body, so they are told apart by build and by what he wears: a head taller, in his own denim, never the boy's shirt —
+    //  character audit 18.12.2026: at thirteen he was the hero's twin but for the shirt's colour)
+    { const mf = named.get('mate'), top = bannedColour(MATE_TOP, skin) ? '#4a4f5a' : MATE_TOP; if (mf) troupe.recast(mf, b.cast, b.child ? {height: b.height * 0.97, child: b.child, pack: false} : {height: b.height * 1.05, child: false, pack: false, top}) }
     child = b.child
     // the years pass for everybody: the boy's own look by his age, the street's people in the next decade's clothes
-    const was = decadeNow(), nbWas = neighbourBody(spec.skin==='hapoel-tel-aviv'?null:streetYear()).cast, grew = (heroAge < 13) !== (age < 13) || (heroAge < 19) !== (age < 19); heroAge = age; dressHero()
+    const was = decadeNow(), nbWas = neighbourBody(streetYear()).cast, grew = (heroAge < 13) !== (age < 13) || (heroAge < 19) !== (age < 19); heroAge = age; dressHero()
     // Ilan becomes Batya at 2000 (and back, if the story goes back): the neighbour's body follows the street's year
-    const nb = neighbourBody(spec.skin==='hapoel-tel-aviv'?null:streetYear()), nf = named.get('neighbour'); if (troupe && nf && nb.cast !== nbWas) troupe.recast(nf, nb.cast, {height: nb.height})
+    const nb = neighbourBody(streetYear()), nf = named.get('neighbour'); if (troupe && nf && nb.cast !== nbWas) troupe.recast(nf, nb.cast, {height: nb.height})
     if (decadeNow() !== was || nb.cast !== nbWas || grew) dressPeople()
     bills?.paper({town: townOfClub(spec.skin, skin.town), year: billYear()})
     makeHorizon()
@@ -2391,6 +2400,8 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
     return {textures: uniq.length, programs: info.programs?.length ?? 0, ms: Math.round(performance.now() - t0)}
   }
   const stats = (): StageStats => ({failed: failed.slice(), lateWarm, programs: (renderer.info as THREE.WebGLInfo & {programs?: unknown[] | null}).programs?.length ?? 0, calls: lastCalls, triangles: lastTris, ms: Math.round(govMs * 10) / 10, fps: Math.round(1000 / Math.max(1, govMs)), scale: SCALES[gov]!, mirror: mirrorN, textures: renderer.info.memory.textures, geometries: renderer.info.memory.geometries, dry: !!day?.dry, wet: day ? Math.round(day.light.wet * 100) / 100 : undefined, lens: {x: +cam.position.x.toFixed(2), y: +cam.position.y.toFixed(2), z: +cam.position.z.toFixed(2), near: +cam.near.toFixed(2), fov: +cam.fov.toFixed(1), arm: +armK.toFixed(2)}})
+  /** the match the ground watches, this frame: how near a goal the ball is, for the stand's sound (HoodHost) */
+  let crowdNow: {danger: number; since: number | null; phase: string} | null = null
   const pickAt = (nx: number, ny: number) => {
     const rc = new THREE.Raycaster(); rc.setFromCamera(new THREE.Vector2(nx, ny), cam)
     return rc.intersectObjects(scene.children, true).filter(h => h.object.visible).slice(0, 6).map(h => {
@@ -2418,7 +2429,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
   }
   const programs = () => ((renderer.info as THREE.WebGLInfo & {programs?: {name: string; cacheKey: string}[] | null}).programs ?? []).map(p => `${p.name}|${p.cacheKey.length}`)
   const textures = () => { const out = new Set<string>(); scene.traverse(o => { const mat = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined; if (mat) for (const m of Array.isArray(mat) ? mat : [mat]) { const t: THREE.Texture[] = []; texOf(m, t); for (const x of t) { const im = x.image as {width?: number; height?: number; src?: string} | null; out.add(`${x.uuid.slice(0, 6)} ${o.name || (o.parent?.name ?? '')} ${m.type} ${im?.src ? im.src.split('/').slice(-2).join('/') : `${im?.width ?? 0}x${im?.height ?? 0}`}`) } } }); return [...out] }
-  return {pick: pickAt, photo: () => { try { composer.render(); return o.canvas.toDataURL('image/jpeg', 0.86) } catch { return null } }, setShopHeld: (shop, url) => { for (const k of ['club', 'fanlife'] as const) shopDress[k]?.held(k === shop ? url : null) }, setShops: o => { for (const k of ['club', 'fanlife'] as const) { const u = o[k]; if (u) shopDress[k]?.setShirts(u) } }, warm: warmUp, programs, textures, render, resize, viewYaw, project, captionAt, setAge, setRoom: d => roomDressing?.set(d), setGone, setClock, setFamilyCar: (c, driving) => { famCar = c; famDriving = !!c && driving }, setBusRide: r => { busRide = r }, cityFocus: id => { horizonFocus = id; horizon?.focus(id) }, cityHorizon: () => horizon?.probe() ?? null, setBoards: (urls, crest) => bills?.show(urls, crest), setStickers: (list, wing) => { faces = list; faceWing = wing ?? null; faceT = 1 }, shirt: () => shirtDrawn, stickerFaces: () => stickerIx.map(i => (pickups[i]!.item.userData.face as string | null | undefined) ?? null), bills: () => bills?.probe() ?? null, street: () => hoodDress ? {shutter: hoodDress.shut, bodies: lifeDress?.bodies() ?? {}} : null, stats, profile, portrait: p => { portraitQA = p; const f = p ? portraitFig(p.who) : null, h = humanOf(f); f?.updateWorldMatrix(true, true); if (!h) return null
+  return {crowd: () => crowdNow, pick: pickAt, photo: () => { try { composer.render(); return o.canvas.toDataURL('image/jpeg', 0.86) } catch { return null } }, setShopHeld: (shop, url) => { for (const k of ['club', 'fanlife'] as const) shopDress[k]?.held(k === shop ? url : null) }, setShops: o => { for (const k of ['club', 'fanlife'] as const) { const u = o[k]; if (u) shopDress[k]?.setShirts(u) } }, warm: warmUp, programs, textures, render, resize, viewYaw, project, captionAt, setAge, setRoom: d => roomDressing?.set(d), setGone, setClock, setFamilyCar: (c, driving) => { famCar = c; famDriving = !!c && driving }, setBusRide: r => { busRide = r }, cityFocus: id => { horizonFocus = id; horizon?.focus(id) }, cityHorizon: () => horizon?.probe() ?? null, setBoards: (urls, crest) => bills?.show(urls, crest), setStickers: (list, wing) => { faces = list; faceWing = wing ?? null; faceT = 1 }, shirt: () => shirtDrawn, stickerFaces: () => stickerIx.map(i => (pickups[i]!.item.userData.face as string | null | undefined) ?? null), bills: () => bills?.probe() ?? null, street: () => hoodDress ? {shutter: hoodDress.shut, bodies: lifeDress?.bodies() ?? {}} : null, stats, profile, portrait: p => { portraitQA = p; const f = p ? portraitFig(p.who) : null, h = humanOf(f); f?.updateWorldMatrix(true, true); if (!h) return null
     // the face in numbers, from the posed, skinned geometry in the world (metres): skull top (Head mesh), eye line and one
     // eyeball (Eyes mesh), hair top, feet; head height = 2 × (skull top − eye line) (the eyes sit half way down a head)
     const wbox = (name: string) => { const o = h.model?.getObjectByName(name); if (!o) return null; const bx = new THREE.Box3(); o.updateWorldMatrix(true, true); o.traverse(n => { const sm = n as THREE.SkinnedMesh; if (!sm.isMesh) return; if (sm.isSkinnedMesh) { sm.computeBoundingBox(); bx.union(sm.boundingBox!.clone().applyMatrix4(sm.matrixWorld)) } else { sm.geometry.computeBoundingBox(); bx.union(sm.geometry.boundingBox!.clone().applyMatrix4(sm.matrixWorld)) } }); return bx.isEmpty() ? null : bx }

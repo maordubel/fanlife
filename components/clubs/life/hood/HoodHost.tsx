@@ -226,6 +226,8 @@ const INTRO_Z = [8, -48, -108, -270]
 /** LIFE's own install words (lib/life/hood/words.ts), for the title screen's Install button. */
 const lifeInstall = (w: (k: string) => string): InstallLabels => ({install: w('hood.install'), iosTitle: w('hood.install.ios.title'), iosShare: w('hood.install.ios.share'), iosAdd: w('hood.install.ios.add'), close: w('hood.install.close'), bannerTitle: w('hood.install.banner.title'), bannerBody: w('hood.install.banner.body'), later: w('hood.install.later')})
 
+// one alias map for the name plate, the face and the lips: Ofir is the mate, never the hero's child
+const SPEAKER_ALIAS: Readonly<Record<string, string>> = {kobi: 'dad', ofir: 'mate', pogi: 'hero', shopkeeper: 'kiosk'}
 export function HoodHost({club, rehearsal, owner = false, district = null, mark = null, seed = 1, time = 'dusk', clockAt, quality, reduced = false, probe, start = 'title', people = 'human', chapterAt}: HoodHostProps) {
   if(rehearsal){chapterAt=rehearsal;start='play'}
   const takeRef=useRef<HoodSave|null>(null)
@@ -378,6 +380,8 @@ export function HoodHost({club, rehearsal, owner = false, district = null, mark 
   const [feelHudV, setFeelHud] = useState<FeelHud | null>(null), [voice, setVoice] = useState<{id: number; text: string} | null>(null)
   /** GUIDANCE (guide.ts): the clock of no progress, the edge glow, the what-now line and what each guide event does */
   const guideRef = useRef<Guide>(newGuide()), edgeRef = useRef<HTMLDivElement | null>(null), guideEv = useRef<(e: GuideEv) => void>(() => {}), [whatOn, setWhatOn] = useState<{id: number; text: string; way: boolean} | null>(null), objRef = useRef<string | null>(null)
+  /** the stand's breath at the live match: rising (an attack on), its peak, when it last rose */
+  const crowdBeat = useRef({up: false, peak: 0, at: -1e9})
   const soundRef = useRef<LifeSound | null>(null), soundOn = useRef(true), voicesOnRef = useRef(true), /** the place the street last named (run events), for the score */ atPlaceRef = useRef<string | null>(null), musicVol = useRef(0.8)
   // THE ALBUM's stickers found in the street (things.ts): kept with the life, shown in the kit bag
   // the cupboard's rail (kit years bought), the last slip's day, and the film that is playing (film.ts)
@@ -456,7 +460,8 @@ export function HoodHost({club, rehearsal, owner = false, district = null, mark 
     const r = runRef.current
     return r ? hudTarget(r, waypointRef.current, focusOf(playRef.current)?.giver ?? null) ?? undefined : undefined
   }
-  const streetYear = yearOf(club.born, play.state.age)
+  // the same street year the stage builds by (stage.ts streetYear), so the name, the face and the body agree on who lives next door
+  const streetYear = typeof level.hood?.year === 'number' ? level.hood.year + play.state.age - 11 : yearOf(club.born, play.state.age)
   /** the street's year for the corner map, read by the frame loop */
   const hallBeat = useRef<string | null>(null)
   const hallAfter = beats[0]
@@ -1929,7 +1934,7 @@ export function HoodHost({club, rehearsal, owner = false, district = null, mark 
       const snd = soundOn.current ? soundRef.current : null
       if ((snd || capOn.current) && fno % 20 === 0) {
         const g = level.goal, sc = soundScene({clock: clockRef.current, toGround: Math.hypot(sim.x - g.x, sim.z - g.z), matchday: playRef.current.state.day === 6, speed: sim.speed, sprinting: sim.sprinting, covered: isFull(scr) || isCrane(scr), talking: scr === 'dialogue'})
-        snd?.loop('street', sc.street.name, sc.street.level); snd?.loop('ground', sc.ground?.name ?? null, sc.ground?.level ?? 0)
+        snd?.loop('street', sc.street.name, sc.street.level); snd?.loop('ground', sc.ground?.name ?? null, sc.ground?.level ?? 0); snd?.loop('stand', sc.stand?.name ?? null, sc.stand?.level ?? 0)
         if (crowdRose(crowdWas, sc.ground?.level ?? 0) && !(level.hood?.stand && sim.z < level.hood.stand.wallZ)) caption('crowd'); crowdWas = sc.ground?.level ?? 0
         // the city's own air under the street (the sea, the river) and, now and then, a call across it (a horn, a tram, bells)
         let toSea: number | null = null
@@ -2082,7 +2087,13 @@ export function HoodHost({club, rehearsal, owner = false, district = null, mark 
         if(now<probeAgain)stillUntil=now+2200
       }else{lastShot='';slowTalk=0;probeAgain=0}
       stage.render(shown, {hall, cam: (playing || scr === 'dialogue') && !fm ? camRef.current : 'chase', ending: false, endT: 0, outcome: null, intro: 0, brief: isCrane(scr), film: fm?.frame ?? cold, arena: arenaRef.current, hood: {relations: discoverCity ? playRef.current.state.flags : undefined, lens: playRef.current.plan ? focusOf(playRef.current)?.lens ?? null : null, chant: voiceRef.current, match: (() => { const Lm = liveM.current; return Lm && Lm.t0 !== null ? {tl: Lm.tl, sec: sim.t - Lm.t0} : null })(), courtBall: gameRef.current && level.hood?.court ? gameBall(gameRef.current, performance.now() / 1000, level.hood.court, sim) : threshRef.current && threshRef.current !== 'due' ? thresholdBall(threshRef.current, performance.now() / 1000) : null, doorScarf: doorScarfThere(playRef.current.state), shirt: hasThing(playRef.current.state, 'shirt'), kit: shirtRef.current, wear: wearRefK.current, way: playing ? wayRef.current : null, giver: (() => { if (!playing || playRef.current.plan) return null; const f = focusOf(playRef.current), q = f ? level.hood?.people.find(x => x.id === f.giver) : null; return q ? {x: q.x, z: q.z} : null })(), job: run.job, scarf: hasThing(playRef.current.state, 'scarf') && wearRef.current, street: playing ? streetNow() : null, amb: playing || scr === 'dialogue' ? a : null,
-        talk: tn && feel && !tk!.script.narration ? {who: tn.who, key: `${tk!.script.who}:${tn.id}:${tn.line}`, mood: feel.mood, gesture: feel.gesture ?? null, you: feel.you, shot: feel.shot, beat: feel.beat ?? null, speak: typingRef.current ? 1 : 0} : null}}, live ? (isCrane(scr) && scr !== 'cutscene' && scr !== 'intro' ? Math.min(0.25, real * 2) : real) : 0)
+        talk: tn && feel && !tk!.script.narration ? {who: tn.who, key: `${tk!.script.who}:${tn.id}:${tn.line}`, mood: feel.mood, gesture: feel.gesture ?? null, you: feel.you, shot: feel.shot, beat: feel.beat ?? null, speak: typingRef.current && (!tn.speaker || (SPEAKER_ALIAS[tn.speaker] ?? tn.speaker) === tn.who) ? 1 : 0} : null}}, live ? (isCrane(scr) && scr !== 'cutscene' && scr !== 'intro' ? Math.min(0.25, real * 2) : real) : 0)
+      // the stand breathes with the ball: up as an attack nears a goal, a gasp when it comes to nothing (a goal has its own roar)
+      { const cr = stage.crowd(), m = crowdBeat.current
+        if (cr && cr.phase === 'play') {
+          if (!m.up && cr.danger > 0.72 && now - m.at > 9000) { m.up = true; m.at = now; m.peak = cr.danger; cue('build') }
+          else if (m.up) { m.peak = Math.max(m.peak, cr.danger); if (cr.danger < 0.28) { m.up = false; if (m.peak > 0.9) cue('miss') } }
+        } else if (cr && cr.phase !== 'play') m.up = false }
       // the glass's eye: what is under the corners, read in the frame it was drawn (glassProbe.ts), about twice a second
       // (reading the picture back stalls the GPU's pipeline: once in two seconds, one glass corner at a time, and the
       // brightest of the last three readings stands — it was three readbacks every fifth of a second, a stutter in the walk)
@@ -2303,6 +2314,8 @@ export function HoodHost({club, rehearsal, owner = false, district = null, mark 
     const a = play.state.age, as = who === 'dad' ? 'father' : who === 'mate' ? (a >= 19 ? 'man' : a >= 13 ? 'teen' : 'mate') : who === 'kiosk' ? 'kiosk' : who === 'neighbour' ? 'neighbour' : who === 'mum' ? 'mother' : who
     // THE WORKER's club: THE WORKER's own plate of this person at this age; every other club: its town's painted face, else a universal one
     const own = who in CAST_OF_PERSON || who === 'mum' ? castPlate(club.id, who === 'mum' ? 'mum' : castWhoAt(who as keyof typeof CAST_OF_PERSON, yearOf(club.born, a)), a, yearOf(club.born, a)) : null
+    // the universal neighbour plate is a woman's face: never put it on Ilan (no plate beats the wrong person)
+    if (!own && who === 'neighbour' && castWhoAt('neighbour', streetYear) === 'ilan') return castFace(flow, folk, as)
     return own ?? castFace(flow, folk, as) ?? workerFace(who)
   }
   // the first shirt is the one the club wore the season he was seven (the kit archive's own studio-cut SVG)
@@ -2340,9 +2353,9 @@ export function HoodHost({club, rehearsal, owner = false, district = null, mark 
   /** his name on this club, or his role */
   /** a drama's speaker (story/drama): the hero, a person of the street, one of the cast book, or a role with no body */
   /** THE WORKER's own names for the family roles (Kobi is Dad, Ofir the little one, Pogi the hero) speak as the club's people */
-  function speakerName(sp: string): string { sp = ({kobi: 'dad', ofir: 'child', pogi: 'hero', shopkeeper: 'kiosk'} as Record<string, string>)[sp] ?? sp; return sp === 'n' ? '' : sp === 'hero' ? (shell.name || heroDefault) : sp in names ? names[sp]! : castEntry(sp) ? castNameOf(sp) : sp === 'child' || sp === 'partner' ? w(`hood.who.${sp}`) : w(`dr.who.${sp}`) }
+  function speakerName(sp: string): string { sp = SPEAKER_ALIAS[sp] ?? sp; return sp === 'n' ? '' : sp === 'hero' ? (shell.name || heroDefault) : sp in names ? names[sp]! : castEntry(sp) ? castNameOf(sp) : sp === 'child' || sp === 'partner' ? w(`hood.who.${sp}`) : w(`dr.who.${sp}`) }
   speakerRef.current = speakerName
-  function speakerFace(sp: string): string | null { return sp === 'n' ? null : sp in names ? faceOf(sp) : sp.startsWith('player:') ? playerFace(club.things?.cards ?? [], sp) : dramaFace(club.id, sp, play.state.age) }
+  function speakerFace(sp: string): string | null { sp = SPEAKER_ALIAS[sp] ?? sp; return sp === 'n' ? null : sp in names ? faceOf(sp) : sp.startsWith('player:') ? playerFace(club.things?.cards ?? [], sp) : dramaFace(club.id, sp, play.state.age) }
   function wd(k: string, extra: Record<string, string> = {}): string { return w(k, {...FARES, ...extra}) }
   function castNameOf(id: string): string { const c = castEntry(id); return c ? castBookName(club.id, c, hoodWord) ?? hoodWord(`hood.cb.${id}.role`) : id }
   function venueSpotAt(x: number, z: number): boolean {

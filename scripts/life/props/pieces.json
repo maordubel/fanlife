@@ -123,7 +123,7 @@
   "source": "painted_wooden_chair_02",
   "tris": 700,
   "px": 256,
-  "use": "living-room and caf\u00e9 chairs, painted"
+  "use": "living-room and café chairs, painted"
  },
  {
   "id": "pot",
@@ -222,14 +222,14 @@
   "source": "round_wooden_table_02",
   "tris": 1800,
   "px": 512,
-  "use": "standing tables in caf\u00e9s and pubs"
+  "use": "standing tables in cafés and pubs"
  },
  {
   "id": "monobloc",
   "source": "plastic_monobloc_chair_01",
   "tris": 766,
   "px": 256,
-  "use": "the white plastic chair of every kiosk, caf\u00e9 and balcony"
+  "use": "the white plastic chair of every kiosk, café and balcony"
  },
  {
   "id": "bench",
@@ -307,5 +307,649 @@
   "tris": 1300,
   "px": 256,
   "use": "the classroom chairs"
+ },
+ {
+  "id": "ceiling-fan",
+  "source": "ceiling_fan",
+  "tris": 900,
+  "px": 256,
+  "use": "the ceiling fan over the living room and the kiosk, every summer of every decade"
+ },
+ {
+  "id": "microwave",
+  "source": "vintage_microwave",
+  "tris": 500,
+  "px": 256,
+  "use": "the kitchen's microwave, from 1990"
+ },
+ {
+  "id": "stove",
+  "source": "electric_stove",
+  "tris": 900,
+  "px": 256,
+  "use": "the kitchen stove"
+ },
+ {
+  "id": "boombox",
+  "source": "boombox",
+  "tris": 700,
+  "px": 256,
+  "use": "the teenager's boombox, 1985-2000"
+ },
+ {
+  "id": "cassette-player",
+  "source": "cassette_player",
+  "tris": 500,
+  "px": 256,
+  "use": "the cassette player by the bed, 1978-1998"
+ },
+ {
+  "id": "gamepad",
+  "source": "gamepad",
+  "tris": 400,
+  "px": 256,
+  "use": "the pad on the sofa beside the console"
+ },
+ {
+  "id": "laptop",
+  "source": "classic_laptop",
+  "tris": 600,
+  "px": 256,
+  "use": "the laptop on the desk, from 2003"
+ },
+ {
+  "id": "desk-lamp",
+  "source": "desk_lamp_arm_01",
+  "tris": 700,
+  "px": 256,
+  "use": "the lamp on his homework desk"
+ },
+ {
+  "id": "alarm-clock",
+  "source": "alarm_clock_01",
+  "tris": 500,
+  "px": 256,
+  "use": "the alarm clock on the nightstand"
+ },
+ {
+  "id": "mirror",
+  "source": "ornate_mirror_01",
+  "tris": 600,
+  "px": 256,
+  "use": "the hall mirror at Grandmother's"
+ },
+ {
+  "id": "frame-fancy",
+  "source": "fancy_picture_frame_01",
+  "tris": 300,
+  "px": 256,
+  "use": "a picture on the wall: the wedding, the old team"
+ },
+ {
+  "id": "frame-hanging",
+  "source": "hanging_picture_frame_02",
+  "tris": 400,
+  "px": 256,
+  "use": "a picture on the wall of a room or the club bar"
+ },
+ {
+  "id": "frame-standing",
+  "source": "standing_picture_frame_02",
+  "tris": 400,
+  "px": 256,
+  "use": "the framed photo on a shelf"
+ },
+ {
+  "id": "vase-ceramic",
+  "source": "ceramic_vase_02",
+  "tris": 400,
+  "px": 256,
+  "use": "the vase on the sideboard"
+ },
+ {
+  "id": "vase-tall",
+  "source": "ceramic_vase_03",
+  "tris": 400,
+  "px": 256,
+  "use": "a tall vase in the hall"
+ },
+ {
+  "id": "potted-plant-2",
+  "source": "potted_plant_02",
+  "tris": 1500,
+  "px": 512,
+  "use": "a plant by the window, by the shop counter"
+ },
+ {
+  "id": "planter",
+  "source": "planter_box_01",
+  "tris": 900,
+  "px": 256,
+  "use": "the planter box on the balcony rail"
+ },
+ {
+  "id": "planter-2",
+  "source": "planter_box_02",
+  "tris": 900,
+  "px": 256,
+  "use": "planters at shop doors and on the balconies"
+ },
+ {
+  "id": "basket-wicker",
+  "source": "wicker_basket_01",
+  "tris": 800,
+  "px": 256,
+  "use": "the laundry basket, the basket of fruit"
+ },
+ {
+  "id": "tea-set",
+  "source": "tea_set_01",
+  "tris": 1200,
+  "px": 256,
+  "use": "the tea set for guests on the low table"
+ },
+ {
+  "id": "bowl-wood",
+  "source": "wooden_bowl_02",
+  "tris": 400,
+  "px": 256,
+  "use": "the fruit bowl on the kitchen table"
+ },
+ {
+  "id": "cutting-board",
+  "source": "wooden_cutting_board",
+  "tris": 200,
+  "px": 256,
+  "use": "the cutting board by the sink"
+ },
+ {
+  "id": "lemon",
+  "source": "lemon",
+  "tris": 200,
+  "px": 256,
+  "use": "lemons in the bowl"
+ },
+ {
+  "id": "dining-table",
+  "source": "dining_table",
+  "tris": 500,
+  "px": 512,
+  "use": "the family's dining table"
+ },
+ {
+  "id": "dining-chair",
+  "source": "dining_chair_02",
+  "tris": 900,
+  "px": 512,
+  "use": "the chairs round the dining table"
+ },
+ {
+  "id": "wooden-chair",
+  "source": "WoodenChair_01",
+  "tris": 900,
+  "px": 512,
+  "use": "the plain chair at Grandmother's, in the office"
+ },
+ {
+  "id": "round-table",
+  "source": "round_wooden_table_01",
+  "tris": 800,
+  "px": 512,
+  "use": "the café's round table, the balcony table"
+ },
+ {
+  "id": "tall-side-table",
+  "source": "side_table_tall_01",
+  "tris": 500,
+  "px": 256,
+  "use": "the telephone table in the hall"
+ },
+ {
+  "id": "ottoman",
+  "source": "Ottoman_01",
+  "tris": 600,
+  "px": 256,
+  "use": "the footstool by Dad's chair"
+ },
+ {
+  "id": "rocking-chair",
+  "source": "Rockingchair_01",
+  "tris": 1200,
+  "px": 512,
+  "use": "Grandfather's rocking chair on the balcony"
+ },
+ {
+  "id": "sofa-3",
+  "source": "sofa_03",
+  "tris": 1500,
+  "px": 512,
+  "use": "the living-room sofa of the 2000s"
+ },
+ {
+  "id": "lounge-chair",
+  "source": "mid_century_lounge_chair",
+  "tris": 1200,
+  "px": 512,
+  "use": "the club lounge, the coach's corner"
+ },
+ {
+  "id": "modern-armchair",
+  "source": "modern_arm_chair_01",
+  "tris": 1200,
+  "px": 512,
+  "use": "the waiting area at the club, a living room after 2005"
+ },
+ {
+  "id": "modern-coffee-table",
+  "source": "modern_coffee_table_01",
+  "tris": 600,
+  "px": 256,
+  "use": "the low table of a newer flat"
+ },
+ {
+  "id": "nightstand-classic",
+  "source": "ClassicNightstand_01",
+  "tris": 600,
+  "px": 256,
+  "use": "the parents' bedside table"
+ },
+ {
+  "id": "drawers",
+  "source": "vintage_wooden_drawer_01",
+  "tris": 700,
+  "px": 256,
+  "use": "the chest of drawers in his room"
+ },
+ {
+  "id": "cabinet-painted",
+  "source": "painted_wooden_cabinet_02",
+  "tris": 500,
+  "px": 256,
+  "use": "a kitchen cupboard"
+ },
+ {
+  "id": "shelf-plain",
+  "source": "Shelf_01",
+  "tris": 180,
+  "px": 256,
+  "use": "a plain wall shelf"
+ },
+ {
+  "id": "display-shelves",
+  "source": "wooden_display_shelves_01",
+  "tris": 800,
+  "px": 512,
+  "use": "the club shop's shelves, the kiosk's wall"
+ },
+ {
+  "id": "bed",
+  "source": "old_bed_frame",
+  "tris": 1800,
+  "px": 512,
+  "use": "his bed, his parents' bed"
+ },
+ {
+  "id": "ceiling-lamp",
+  "source": "modern_ceiling_lamp_01",
+  "tris": 500,
+  "px": 256,
+  "use": "the ceiling light of a newer room"
+ },
+ {
+  "id": "suitcase",
+  "source": "vintage_suitcase",
+  "tris": 700,
+  "px": 256,
+  "use": "the suitcase on top of the wardrobe, the away-day bag"
+ },
+ {
+  "id": "postcards",
+  "source": "postcard_set_01",
+  "tris": 300,
+  "px": 256,
+  "use": "postcards on the shelf, the away-day cards"
+ },
+ {
+  "id": "binder",
+  "source": "binder_notebook",
+  "tris": 600,
+  "px": 256,
+  "use": "the school binder on his desk"
+ },
+ {
+  "id": "notepads",
+  "source": "office_notepads",
+  "tris": 200,
+  "px": 256,
+  "use": "notepads on the office desk"
+ },
+ {
+  "id": "clipboard",
+  "source": "clipboard",
+  "tris": 400,
+  "px": 256,
+  "use": "the coach's clipboard"
+ },
+ {
+  "id": "stapler",
+  "source": "vintage_stapler",
+  "tris": 400,
+  "px": 256,
+  "use": "on the office desk"
+ },
+ {
+  "id": "dartboard",
+  "source": "dartboard",
+  "tris": 500,
+  "px": 256,
+  "use": "the dartboard in the club bar"
+ },
+ {
+  "id": "wall-clock-phone",
+  "source": "vintage_telephone_wall_clock",
+  "tris": 800,
+  "px": 256,
+  "use": "the clock on the kiosk wall"
+ },
+ {
+  "id": "spectacles",
+  "source": "round_spectacles",
+  "tris": 400,
+  "px": 256,
+  "use": "Grandfather's glasses on the newspaper"
+ },
+ {
+  "id": "broom",
+  "source": "plastic_broom",
+  "tris": 500,
+  "px": 256,
+  "use": "the broom in the kitchen corner, at the kiosk door"
+ },
+ {
+  "id": "dustpan",
+  "source": "dustpan",
+  "tris": 300,
+  "px": 256,
+  "use": "with the broom"
+ },
+ {
+  "id": "cleaner",
+  "source": "all_purpose_cleaner",
+  "tris": 300,
+  "px": 256,
+  "use": "on the kitchen counter, under the sink"
+ },
+ {
+  "id": "trash-bag",
+  "source": "trashbag",
+  "tris": 400,
+  "px": 256,
+  "use": "bags by the bins on the street"
+ },
+ {
+  "id": "watering-can",
+  "source": "watering_can_metal_01",
+  "tris": 700,
+  "px": 256,
+  "use": "on the balcony by the planters"
+ },
+ {
+  "id": "cash-register",
+  "source": "CashRegister_01",
+  "tris": 1200,
+  "px": 256,
+  "use": "the kiosk's till, the club shop's till"
+ },
+ {
+  "id": "crate-wood",
+  "source": "wooden_crate_01",
+  "tris": 500,
+  "px": 256,
+  "use": "fruit crates at the grocer and the kiosk"
+ },
+ {
+  "id": "crate-wood-2",
+  "source": "wooden_crate_02",
+  "tris": 500,
+  "px": 256,
+  "use": "crates in the back room"
+ },
+ {
+  "id": "food-cans",
+  "source": "russian_food_cans_01",
+  "tris": 300,
+  "px": 256,
+  "use": "tins on the kiosk's shelves"
+ },
+ {
+  "id": "long-life-food",
+  "source": "long_life_food",
+  "tris": 400,
+  "px": 256,
+  "use": "packets on the grocer's shelves"
+ },
+ {
+  "id": "bottles",
+  "source": "wine_bottles_01",
+  "tris": 1200,
+  "px": 256,
+  "use": "bottles behind the bar"
+ },
+ {
+  "id": "metal-jug",
+  "source": "metal_jug",
+  "tris": 500,
+  "px": 256,
+  "use": "the jug on the café counter"
+ },
+ {
+  "id": "metal-stool",
+  "source": "metal_stool_01",
+  "tris": 600,
+  "px": 256,
+  "use": "a stool at the kiosk, in the garage"
+ },
+ {
+  "id": "wooden-stool",
+  "source": "wooden_stool_01",
+  "tris": 700,
+  "px": 256,
+  "use": "the stool in the kitchen"
+ },
+ {
+  "id": "folding-stool",
+  "source": "folding_wooden_stool",
+  "tris": 600,
+  "px": 256,
+  "use": "the old men's stools by the kiosk, for backgammon on the pavement"
+ },
+ {
+  "id": "picnic-table",
+  "source": "wooden_picnic_table",
+  "tris": 900,
+  "px": 512,
+  "use": "the table in the yard, at the training ground"
+ },
+ {
+  "id": "wet-floor",
+  "source": "WetFloorSign_01",
+  "tris": 228,
+  "px": 256,
+  "use": "the sign in the club's corridor, the school's hall"
+ },
+ {
+  "id": "fire-alarm",
+  "source": "fire_alarm",
+  "tris": 400,
+  "px": 256,
+  "use": "on the corridor wall at school and at the club"
+ },
+ {
+  "id": "extinguisher",
+  "source": "korean_fire_extinguisher_01",
+  "tris": 700,
+  "px": 256,
+  "use": "the extinguisher in the corridor"
+ },
+ {
+  "id": "security-camera",
+  "source": "security_camera_01",
+  "tris": 800,
+  "px": 256,
+  "use": "over the club's door, at the stadium, after 2000"
+ },
+ {
+  "id": "fluorescent",
+  "source": "mounted_fluorescent_lights",
+  "tris": 700,
+  "px": 256,
+  "use": "the lights of the classroom, the changing room"
+ },
+ {
+  "id": "projector-screen",
+  "source": "projector_screen",
+  "tris": 500,
+  "px": 256,
+  "use": "the classroom screen, the club's video room"
+ },
+ {
+  "id": "hanging-lamp",
+  "source": "hanging_industrial_lamp",
+  "tris": 600,
+  "px": 256,
+  "use": "the lamp over the kiosk's counter, over the garage bench"
+ },
+ {
+  "id": "caged-lamp",
+  "source": "caged_hanging_light",
+  "tris": 800,
+  "px": 256,
+  "use": "the lamp in the stairwell and the back room"
+ },
+ {
+  "id": "trash-can",
+  "source": "metal_trash_can",
+  "tris": 800,
+  "px": 256,
+  "use": "the bin on the pavement"
+ },
+ {
+  "id": "aircon",
+  "source": "exterior_aircon_unit",
+  "tris": 900,
+  "px": 256,
+  "use": "the air-conditioner boxes on the facades and balconies"
+ },
+ {
+  "id": "utility-box",
+  "source": "utility_box_01",
+  "tris": 500,
+  "px": 256,
+  "use": "the electricity cabinet on the pavement"
+ },
+ {
+  "id": "utility-box-2",
+  "source": "utility_box_02",
+  "tris": 600,
+  "px": 256,
+  "use": "the junction box on a wall"
+ },
+ {
+  "id": "street-lamp",
+  "source": "street_lamp_01",
+  "tris": 1200,
+  "px": 256,
+  "use": "the lamp post of an old street"
+ },
+ {
+  "id": "street-lamp-2",
+  "source": "street_lamp_02",
+  "tris": 1000,
+  "px": 256,
+  "use": "the lamp post of a newer street"
+ },
+ {
+  "id": "manhole",
+  "source": "water_manhole_cover",
+  "tris": 300,
+  "px": 256,
+  "use": "the manhole cover in the road"
+ },
+ {
+  "id": "shutter-door",
+  "source": "rollershutter_door",
+  "tris": 1104,
+  "px": 256,
+  "use": "a shop's roller shutter, closed at night"
+ },
+ {
+  "id": "shutter-window",
+  "source": "rollershutter_window_01",
+  "tris": 1104,
+  "px": 256,
+  "use": "a window's roller shutter"
+ },
+ {
+  "id": "barrier",
+  "source": "concrete_road_barrier_02",
+  "tris": 1200,
+  "px": 256,
+  "use": "the barrier at the stadium gate on a match day"
+ },
+ {
+  "id": "tyre",
+  "source": "old_tyre",
+  "tris": 600,
+  "px": 256,
+  "use": "an old tyre in the yard"
+ },
+ {
+  "id": "covered-car",
+  "source": "covered_car",
+  "tris": 1500,
+  "px": 512,
+  "use": "the car under its cover in the street"
+ },
+ {
+  "id": "gas-bottle",
+  "source": "propane_tank",
+  "tris": 600,
+  "px": 256,
+  "use": "the gas bottle on the balcony"
+ },
+ {
+  "id": "cement-bag",
+  "source": "cement_bag",
+  "tris": 300,
+  "px": 256,
+  "use": "building work on the street"
+ },
+ {
+  "id": "ladder",
+  "source": "wooden_ladder",
+  "tris": 700,
+  "px": 256,
+  "use": "the painter's ladder, the shop's back room"
+ },
+ {
+  "id": "toolbox",
+  "source": "metal_toolbox",
+  "tris": 800,
+  "px": 256,
+  "use": "Dad's toolbox"
+ },
+ {
+  "id": "security-light",
+  "source": "security_light",
+  "tris": 400,
+  "px": 256,
+  "use": "the light over the yard and the stadium gate"
+ },
+ {
+  "id": "hydrant",
+  "source": "fire_hydrant",
+  "tris": 900,
+  "px": 256,
+  "use": "the hydrant on the pavement"
  }
 ]

@@ -9,7 +9,7 @@ Rule: `docs/rules/import-first.md`. One row per thing checked. Status: **in use*
 | Phaser 3.90 | mini-games | MIT | |
 | glTF Transform + meshopt | `scripts/life/props/build.mjs`, `scripts/life/assets/ual-retarget.mjs` | MIT | offline GLB pipeline |
 | Quaternius Universal Animation Library v3.0 | `public/life/.../clips/ual.glb` | CC0 | retargeted offline (PR #819) |
-| Poly Haven models and textures | rooms (43 pieces, #817), city surfaces (#816) | CC0 | provenance rows per file |
+| Poly Haven models and textures | rooms and streets: 135 pieces (43 in #817, 92 more on 18.12.2026: kitchen, living room, his room, kiosk and club counters, offices, the district's air-conditioners, bins, bags, cabinets, manholes, planters, stools), city surfaces (#816) | CC0 | `scripts/life/props/fetch.mjs` + `build.mjs`; provenance row per file in `public/life/props/manifest.json`; street pieces instanced (`instanceProp`) |
 | MakeHuman / MPFB2 pipeline | GitHub Actions cast build | tool GPL, output CC0 | offline only |
 | Kokoro-82M voices | `life-voice.yml`, `public/life/vo` | Apache-2.0 | rendered in CI |
 | OpenStreetMap (Overpass extract) | LIFE districts | ODbL | credited on `/credits` (City maps shelf, read from each district file) |
@@ -31,7 +31,6 @@ Rule: `docs/rules/import-first.md`. One row per thing checked. Status: **in use*
 | Overture `overturemaps-py` (offline) | heights/floors where populated | Athens heights | CLI MIT, data ODbL |
 | streets-gl modules (copied, with notice) | straight-skeleton roofs, road markings | flat roofs | MIT, unmaintained: copy, do not depend |
 | OSM2World (offline) | landmark base meshes (Jaffa clock tower, old Bloomfield block) | landmark silhouettes | MIT at current version (verify) |
-| Kenney / Quaternius interior packs | background furniture | sparse venues | CC0 per pack |
 | Freesound (CC0 filter only) | room tone, doors, footsteps per floor | room sound | CC0 per item |
 
 ## Candidates (verify before adopting)
@@ -42,6 +41,10 @@ three-mesh-bvh (MIT, only if raycasts measure costly) · recast-navigation-js (M
 |---|---|
 | athensgis.gr layers | refuses requests from outside its site (referer check); redistribution terms unverified |
 | Handoff ZIP GLBs (17.12) | box prototypes; rooms already richer |
+| Kenney packs (kenney.nl, GitHub mirrors) | 18.12.2026: kenney.nl refuses automated downloads (403); mirrors re-host without a pinned licence file. Poly Haven covered the same street and room list in CC0 with a live API |
+| Quaternius packs | 18.12.2026: downloads go through third-party hosts with no API; the same pieces came from Poly Haven |
+| KhronosGroup glTF-Sample-Assets, three.js example models | test and demo models, licences mixed per model (many CC-BY), no period street or home pieces |
+| Poly Haven heavy pieces (games console, round bar chair, worn football, plastic crate, big potted plant, filing drawers, camcorder, 8 mm projector, hand truck, café set) | their UV seams keep them above 3,200 triangles after simplification; lighter pieces stand in |
 | MakeHuman Hair 02/03, Pants 02/03, Shirts 02/03 | CC-BY |
 | Google Maps / Street View / 3D Tiles, Cesium ion | proprietary / paid |
 | Unity, Unreal, React Three Fiber, Babylon | engine migration ruled out |

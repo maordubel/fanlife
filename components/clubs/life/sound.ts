@@ -147,6 +147,9 @@ export class LifeSound {
       case 'car': return this.sample('car-pass', 0.3, jit)
       case 'year': return this.sample('year-turn', 0.5)
       case 'swell': return this.sample('crowd-swell', 0.45)
+      // the owner's own ground: the breath going up as the ball nears a goal, and the gasp when it goes wide
+      case 'build': return this.sample('crowd-real-build', 0.42, jit)
+      case 'miss': return this.sample('crowd-real-miss', 0.5, jit)
       case 'schoolbell': return this.sample('bell-school', 0.4)
       // the cues the story's indicators call (lib/life/hood/sfx.ts)
       case 'sticker': return this.sample('stamp', 0.45, 1.35 * jit)

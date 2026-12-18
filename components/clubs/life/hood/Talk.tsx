@@ -35,14 +35,15 @@ export function Talk({auto=false, portrait, face, node, name, w, reduced, onGo, 
   const action=auto?actionFor(choices):null
   const st = useRef({done, choices: choices.length, onGo, onChoose, finish})
   st.current = {done, choices: choices.length, onGo, onChoose, finish}
-  // Keep the entire cast and every decision. Let uninterrupted speech play like subtitles.
+  // Keep the entire cast and every decision. Let uninterrupted speech play like subtitles, in every town (owner,
+  // 18.12.2026: "not a game full of boring speech bubbles"): a line with no choice reads and moves on by itself; a tap only hurries it
   useEffect(() => {
-    if (!auto || !done || reduced || choices.length) return
+    if (!done || reduced || choices.length) return
     const id = window.setTimeout(() => {
       if (!document.hidden && st.current.done && !st.current.choices) st.current.onGo()
     }, Math.max(1650, line.length * 52))
     return () => window.clearTimeout(id)
-  }, [auto, node, line, done, reduced, choices.length])
+  }, [node, line, done, reduced, choices.length])
   const tap = useCallback(() => { const s = st.current; if (!s.done) s.finish(); else if (!s.choices) s.onGo() }, [])
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
