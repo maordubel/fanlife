@@ -41,6 +41,13 @@ describe('LIFE · one camera indoors: the street\'s rig with a spring arm (round
     expect(stage).not.toMatch(/homeFrame|home-matte|ceilingCut|homeLens\(/)
     expect(stage).not.toMatch(/schoolLens\(|shopLens\(|venueLens\(|roomLens\(|schoolCornerLens\(|yardLens\(|courtLens\(|hallLens\(|flatTurn/)
     expect(stage).toMatch(/mixRig\(chaseRig\(true, child, sp\), roomRig\(child, sp\)/)
+    // the city's lens at a person's height (owner, 18.12.2026: "the angle comes from too high"): a grown man's rig looks
+    // along the street, no more than 7 degrees down, from under 2.1 m
+    const m = stage.match(/const outside = \{back: \(child \? [\d.]+ : ([\d.]+)\)[^,]*, high: \(child \? [\d.]+ : ([\d.]+)\)[^}]*ahead: ([\d.]+), lookY: child \? [\d.]+ : ([\d.]+)/)
+    expect(m).not.toBeNull()
+    const [back, high, ahead, lookY] = m!.slice(1).map(Number)
+    expect(high).toBeLessThan(2.1)
+    expect(Math.atan2(high - lookY, back + ahead) * 180 / Math.PI).toBeLessThan(7)
   })
   it('in a room the lens is close behind him, never in a wall or behind one, never above the ceiling, from any spot facing any way', () => {
     for (const at of spots()) for (let a = 0; a < 16; a++) for (const b of BODIES) {

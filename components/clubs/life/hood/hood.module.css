@@ -1465,3 +1465,24 @@
 .lgTalk[class] .lgChoice:active { transform: scale(.97, .92); transition-duration: 60ms; }
 @media (hover: hover) and (pointer: fine) { .lgTalk[class] .lgChoice[data-role='lead']:hover { filter: brightness(1.08); transform: translateY(-2px); } .lgTalk[class] .lgChoice[data-role='major']:hover { background: var(--lg-ink); color: var(--lg-paper); } }
 @media (prefers-reduced-motion: reduce) { .lgTalk[class] .lgTalkBox, .lgTalk[class] .lgChoice, .lgChoiceRow { animation: none; } }
+
+/* round A (owner's inspiration, 18.12.2026): the menus speak the same game language as the talk.
+   The way on glows in the club's own hot colour and breathes; on the pause, the rest are paper tiles two by two in the thumb's reach. */
+.lgPauseList .lgBtn[data-primary='true'], .lgMenu .lgBtn[data-primary='true'] {
+  background: var(--lg-hot, var(--lg-accent)); color: var(--lg-on-hot, var(--lg-on-accent));
+}
+.lgPauseList .lgBtn[data-primary='true'] { animation: lgSlideIn .45s var(--lg-ease) both, lgHotBreathe 2.4s ease-in-out .6s infinite alternate; }
+.lgPauseList .lgBtn[data-primary='true']:hover, .lgMenu .lgBtn[data-primary='true']:hover { color: var(--lg-on-hot, var(--lg-on-accent)); }
+@keyframes lgHotBreathe { from { filter: drop-shadow(0 10px 18px color-mix(in srgb, var(--lg-hot, var(--lg-accent)) 30%, transparent)); } to { filter: drop-shadow(0 14px 30px color-mix(in srgb, var(--lg-hot, var(--lg-accent)) 60%, transparent)); } }
+@media (max-width: 720px) {
+  .lgPauseList { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .lgPauseList .lgBtn[data-primary='true'] { grid-column: 1 / -1; margin-block-end: 2px; }
+  .lgPauseList .lgBtn:not([data-primary='true']) {
+    min-block-size: 56px; padding-inline: 14px; border-radius: 12px; justify-content: space-between; font-size: 1.0625rem; line-height: 1.05;
+    background: var(--lg-paper); color: var(--lg-ink); box-shadow: 0 8px 18px -12px color-mix(in srgb, var(--life-scene-black) 80%, transparent);
+  }
+  .lgPauseList .lgBtn:not([data-primary='true'])::after { display: none; }
+  .lgPauseList .lgBtn:not([data-primary='true']):hover { color: var(--lg-ink); transform: none; }
+  .lgPauseList .lgBtn:last-child:not([data-primary='true']) { grid-column: 1 / -1; min-block-size: 48px; background: color-mix(in srgb, var(--lg-navy) 70%, transparent); color: var(--lg-cream-dim); font-size: .9375rem; justify-content: center; gap: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .lgPauseList .lgBtn[data-primary='true'] { animation: none; } }

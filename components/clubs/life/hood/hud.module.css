@@ -109,6 +109,12 @@ button.job:active { transform: scale(.98); }
 .way { max-inline-size: min(44%, 13rem); overflow: hidden; }
 .way bdi { display: block; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; }
 .job { min-inline-size: 0; overflow: hidden; }
+/* on a phone the way gets its own line under the job, full width, so "Dad · 124 m" is never crushed into a column (A, 18.12.2026) */
+@media (max-width: 560px) {
+  .jobRow { grid-template-columns: auto minmax(0, 1fr); row-gap: 2px; }
+  .way { grid-column: 2; justify-self: start; max-inline-size: 100%; }
+  .way:has(bdi:empty) { display: none; }
+}
 .way i { inline-size: 13px; block-size: 13px; display: inline-block; opacity: 0; transition: opacity var(--m-base); }
 .way i svg { inline-size: 100%; block-size: 100%; display: block; fill: var(--lg-accent); }
 .tick { display: grid; gap: 1px; padding-block: 4px 6px; border-block-start: 1px solid var(--rule); font-size: var(--t-xs); color: var(--ink-dim); font-variant-numeric: tabular-nums; }

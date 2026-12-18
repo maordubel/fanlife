@@ -1856,8 +1856,11 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
       // turn, and keep the silhouette near the centre in portrait orientation.
       const followCity = realCity && !famDriving && !busRide
       const pace = Math.min(7, sp)
-      const outside = {back: (child ? 3.65 : 4.15) + pace * 0.10, high: (child ? 2.22 : 2.55) + pace * 0.025,
-        side: 0.30, ahead: 3.0, lookY: child ? 0.72 : 0.92, fov: 55 + pace * 0.75}
+      // (owner, 18.12.2026: "the angle comes from too high". The lens now stands at a man's shoulder, not over his head,
+      // and looks along the street rather than down at the paving: about 5 degrees down instead of 13, so the facades,
+      // the balconies and the sky are in the picture and the city reads at a person's height, like a street game)
+      const outside = {back: (child ? 3.5 : 4.0) + pace * 0.10, high: (child ? 1.6 : 1.95) + pace * 0.02,
+        side: 0.34, ahead: 6.0, lookY: child ? 0.95 : 1.15, fov: 58 + pace * 0.75}
       const insideRig = {back: 2.65 + pace * 0.04, high: child ? 1.68 : 1.96,
         side: 0.13, ahead: 1.35, lookY: child ? 0.70 : 0.92, fov: 58 + pace * 0.45}
       const roomMix = inK * inK * (3 - 2 * inK)
