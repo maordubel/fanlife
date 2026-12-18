@@ -1465,3 +1465,145 @@
 .lgTalk[class] .lgChoice:active { transform: scale(.97, .92); transition-duration: 60ms; }
 @media (hover: hover) and (pointer: fine) { .lgTalk[class] .lgChoice[data-role='lead']:hover { filter: brightness(1.08); transform: translateY(-2px); } .lgTalk[class] .lgChoice[data-role='major']:hover { background: var(--lg-ink); color: var(--lg-paper); } }
 @media (prefers-reduced-motion: reduce) { .lgTalk[class] .lgTalkBox, .lgTalk[class] .lgChoice, .lgChoiceRow { animation: none; } }
+
+/* round A (owner's inspiration, 18.12.2026): the menus speak the same game language as the talk.
+   The way on glows in the club's own hot colour and breathes; on the pause, the rest are paper tiles two by two in the thumb's reach. */
+.lgPauseList .lgBtn[data-primary='true'], .lgMenu .lgBtn[data-primary='true'] {
+  background: var(--lg-hot, var(--lg-accent)); color: var(--lg-on-hot, var(--lg-on-accent));
+}
+.lgPauseList .lgBtn[data-primary='true'] { animation: lgSlideIn .45s var(--lg-ease) both, lgHotBreathe 2.4s ease-in-out .6s infinite alternate; }
+.lgPauseList .lgBtn[data-primary='true']:hover, .lgMenu .lgBtn[data-primary='true']:hover { color: var(--lg-on-hot, var(--lg-on-accent)); }
+@keyframes lgHotBreathe { from { filter: drop-shadow(0 10px 18px color-mix(in srgb, var(--lg-hot, var(--lg-accent)) 30%, transparent)); } to { filter: drop-shadow(0 14px 30px color-mix(in srgb, var(--lg-hot, var(--lg-accent)) 60%, transparent)); } }
+@media (max-width: 720px) {
+  .lgPauseList { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .lgPauseList .lgBtn[data-primary='true'] { grid-column: 1 / -1; margin-block-end: 2px; }
+  .lgPauseList .lgBtn:not([data-primary='true']) {
+    min-block-size: 56px; padding-inline: 14px; border-radius: 12px; justify-content: space-between; font-size: 1.0625rem; line-height: 1.05;
+    background: var(--lg-paper); color: var(--lg-ink); box-shadow: 0 8px 18px -12px color-mix(in srgb, var(--life-scene-black) 80%, transparent);
+  }
+  .lgPauseList .lgBtn:not([data-primary='true'])::after { display: none; }
+  .lgPauseList .lgBtn:not([data-primary='true']):hover { color: var(--lg-ink); transform: none; }
+  .lgPauseList .lgBtn:last-child:not([data-primary='true']) { grid-column: 1 / -1; min-block-size: 48px; background: color-mix(in srgb, var(--lg-navy) 70%, transparent); color: var(--lg-cream-dim); font-size: .9375rem; justify-content: center; gap: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .lgPauseList .lgBtn[data-primary='true'] { animation: none; } }
+
+/* round A+ (owner, 18.12.2026: "the two buttons equal in standing, so the player is not told which is right"):
+   the real answers are twin paper cards with the club's colour in their rim and badge alike; two sit side by side,
+   tall, text centred; the press stamps the chosen one in the hot colour and squashes it like a game button */
+.lgChoicePicks { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.lgChoicePicks[data-n='2'] { grid-template-columns: 1fr 1fr; }
+.lgTalk[class] .lgChoice[data-role='pick'] {
+  position: relative; background: linear-gradient(180deg, var(--lg-paper), color-mix(in srgb, var(--lg-paper) 86%, var(--lg-ink)));
+  color: var(--lg-ink); border: 2px solid color-mix(in srgb, var(--lg-hot, var(--lg-accent)) 55%, var(--lg-paper));
+  box-shadow: 0 10px 18px -10px color-mix(in srgb, var(--life-scene-black) 90%, transparent), inset 0 -4px 0 color-mix(in srgb, var(--lg-ink) 14%, transparent);
+  transition: transform 110ms cubic-bezier(.2, .8, .2, 1), background 120ms, color 120ms, box-shadow 160ms;
+}
+.lgTalk[class] .lgChoice[data-role='pick'] > i { background: var(--lg-hot, var(--lg-accent)); color: var(--lg-on-hot, var(--lg-on-accent)); border: 0; }
+.lgChoicePicks[data-n='2'] .lgChoice[data-role='pick'] { min-block-size: 96px; flex-direction: column; justify-content: center; text-align: center; gap: 6px; padding: 12px 10px 14px; line-height: 1.15; }
+.lgChoicePicks[data-n='2'] .lgChoice[data-role='pick'] > b { display: none; }
+.lgChoicePicks[data-n='2'] .lgChoice[data-role='pick'] > span { flex: none; text-wrap: balance; }
+.lgChoicePicks[data-n='2'] > .lgChoice:nth-child(2) { animation-delay: 60ms; }
+.lgTalk[class] .lgChoice[data-role='pick']:active {
+  background: var(--lg-hot, var(--lg-accent)); color: var(--lg-on-hot, var(--lg-on-accent)); transform: scale(.96, .9);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--lg-hot, var(--lg-accent)) 28%, transparent), 0 0 30px color-mix(in srgb, var(--lg-hot, var(--lg-accent)) 60%, transparent);
+}
+.lgTalk[class] .lgChoice[data-role='pick']:active > i { background: var(--lg-on-hot, var(--lg-on-accent)); color: var(--lg-hot, var(--lg-accent)); }
+.lgTalk[class] .lgChoice[data-role='pick']:focus-visible { outline: 3px solid var(--lg-cream); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .lgTalk[class] .lgChoice[data-role='pick']:hover { transform: translateY(-3px); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lg-hot, var(--lg-accent)) 30%, transparent), 0 16px 24px -12px color-mix(in srgb, var(--life-scene-black) 90%, transparent); } }
+
+/* the card he found (owner, 18.12.2026: "the pop-up that jumps when a SuperGoal card is collected"): a jackpot, not a
+   notice. A sunburst in the club's hot colour turns behind the card, the card flips in bigger and lands with a bounce,
+   the label is a torn ribbon */
+.lgFound { overflow: visible; padding-inline: 12px 18px; border: 2px solid color-mix(in srgb, var(--lg-hot, var(--lg-accent)) 60%, transparent); box-shadow: 0 0 30px color-mix(in srgb, var(--lg-hot, var(--lg-accent)) 40%, transparent), 0 18px 34px -16px color-mix(in srgb, var(--life-scene-black) 90%, transparent); animation: lgFoundIn .5s cubic-bezier(.2, 1.5, .4, 1) both, lgFoundOut .5s var(--lg-ease) 3.8s both; }
+.lgFoundCard { position: relative; inline-size: 74px; overflow: visible; animation: lgFoundFlip .7s cubic-bezier(.2, 1.5, .4, 1) both; }
+.lgFoundCard::before { content: ''; position: absolute; inset: -34px; z-index: -1; border-radius: 50%; background: repeating-conic-gradient(color-mix(in srgb, var(--lg-hot, var(--lg-accent)) 55%, transparent) 0 10deg, transparent 10deg 22deg); -webkit-mask: radial-gradient(circle, var(--life-scene-black) 30%, transparent 70%); mask: radial-gradient(circle, var(--life-scene-black) 30%, transparent 70%); animation: lgBurst 6s linear infinite; }
+.lgFoundText small { justify-self: start; padding: 3px 10px 2px; background: var(--lg-hot, var(--lg-accent)); color: var(--lg-on-hot, var(--lg-on-accent)); clip-path: polygon(0 0, 100% 6%, 96% 100%, 3% 92%); transform: rotate(-2deg); }
+.lgFoundText b { font-family: var(--lg-head); font-size: 1.25rem; letter-spacing: .02em; }
+@keyframes lgBurst { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .lgFoundCard::before { animation: none; } }
+
+/* LIFE's own brush kit (owner, 18.12.2026 sheets: "smart, branded, in the game's mood"). Pictures carry no words: every
+   label stays live text (translatable), dressed in the brush. public/life/ui: life-logo.webp, brush-red.png, life-arrow.png */
+.lgBrush { inline-size: min(46vw, 200px); block-size: auto; display: block; margin-block: 2px -6px; transform: rotate(-2deg); filter: drop-shadow(0 8px 18px color-mix(in srgb, var(--life-scene-black) 60%, transparent)); animation: lgPop .5s cubic-bezier(.2, 1.4, .4, 1) both; }
+@media (min-width: 900px) { .lgBrush { inline-size: 240px; } }
+/* the speaker's name, painted: a stroke of LIFE's red brush behind it, the name in cream over it */
+/* (the speaker's name keeps its torn tag: the clearest read of a name; the brush dresses PAUSED, the banners and the way out) */
+
+/* the pause in LIFE's kit (owner, 18.12.2026 pause boards): PAUSED painted over a stroke of the brush; RESUME a glowing
+   bar in the club's hot colour with a play mark; every other way a paper tile with its mark in a terrace-black block;
+   SAVE & LEAVE a quiet link at the foot. Strong italic heads, readable at arm's length on a phone */
+.lgPausedTitle { position: relative; isolation: isolate; justify-self: start; padding-inline: 4px 18px; font-style: italic; text-shadow: 0 4px 0 color-mix(in srgb, var(--life-scene-black) 55%, transparent); }
+.lgPausedTitle::before { content: ''; position: absolute; inset: 52% -14px -8% -10px; z-index: -1; background: var(--lg-hot, var(--lg-accent)); -webkit-mask: url('/life/ui/brush-red.png') center / 100% 100% no-repeat; mask: url('/life/ui/brush-red.png') center / 100% 100% no-repeat; transform: rotate(-3deg); }
+.lgPause .lgPauseList { grid-template-columns: 1fr 1fr; gap: 9px; }
+.lgPause .lgPauseList .lgTile {
+  grid-column: auto; min-block-size: 56px; margin: 0; padding: 0 12px 0 0; gap: 10px; justify-content: flex-start; overflow: hidden;
+  border: 2px solid color-mix(in srgb, var(--life-scene-black) 80%, transparent); border-radius: 10px;
+  background: linear-gradient(180deg, var(--lg-paper), color-mix(in srgb, var(--lg-paper) 88%, var(--lg-ink)));
+  color: var(--lg-ink); font-family: var(--lg-head); font-style: italic; font-size: 1.0625rem; line-height: 1.05; letter-spacing: .02em; text-transform: uppercase; text-align: start;
+  box-shadow: 0 8px 16px -10px color-mix(in srgb, var(--life-scene-black) 90%, transparent), inset 0 -3px 0 color-mix(in srgb, var(--lg-ink) 14%, transparent);
+  -webkit-mask: none; mask: none; filter: none; animation: lgSlideIn .4s var(--lg-ease) both; animation-delay: calc(var(--i, 0) * 40ms);
+}
+.lgPause .lgPauseList .lgTile::after { display: none; }
+.lgPause .lgPauseList .lgTile > i { flex: none; align-self: stretch; inline-size: 48px; display: grid; place-items: center; background: color-mix(in srgb, var(--life-scene-black) 88%, var(--lg-navy)); color: var(--lg-cream); clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%); }
+.lgPause .lgPauseList .lgTile > i svg { inline-size: 24px; block-size: 24px; opacity: 1; order: 0; }
+.lgPause .lgPauseList .lgTile > span { flex: 1; min-inline-size: 0; overflow-wrap: anywhere; }
+.lgPause .lgPauseList .lgTile:hover { color: var(--lg-ink); transform: translateY(-2px); background: linear-gradient(180deg, var(--lg-paper), var(--lg-paper)); }
+.lgPause .lgPauseList .lgTile:active { transform: scale(.96, .9); background: var(--lg-hot, var(--lg-accent)); color: var(--lg-on-hot, var(--lg-on-accent)); }
+.lgPause .lgPauseList .lgTile[data-primary='true'] {
+  grid-column: 1 / -1; min-block-size: 66px; padding-inline: 18px; gap: 14px; border-color: color-mix(in srgb, var(--lg-hot, var(--lg-accent)) 60%, var(--lg-cream));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--lg-hot, var(--lg-accent)) 86%, var(--lg-cream)), var(--lg-hot, var(--lg-accent)) 55%, color-mix(in srgb, var(--lg-hot, var(--lg-accent)) 80%, var(--life-scene-black)));
+  color: var(--lg-on-hot, var(--lg-on-accent)); font-size: 1.75rem;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--lg-hot, var(--lg-accent)) 22%, transparent), 0 0 26px color-mix(in srgb, var(--lg-hot, var(--lg-accent)) 50%, transparent);
+  animation: lgSlideIn .4s var(--lg-ease) both, lgHotBreathe 2.4s ease-in-out .6s infinite alternate;
+}
+.lgPause .lgPauseList .lgTile[data-primary='true'] > i { inline-size: auto; background: none; clip-path: none; color: inherit; }
+.lgPause .lgPauseList .lgTile[data-primary='true'] > i svg { inline-size: 28px; block-size: 28px; }
+.lgPause .lgPauseList .lgTile[data-primary='true'] > b { display: grid; opacity: .85; }
+.lgPause .lgPauseList .lgTile[data-out='true'] { grid-column: 1 / -1; justify-self: center; min-block-size: 48px; padding: 0 18px; border: 0; background: none; box-shadow: none; color: var(--lg-cream); font-size: 1.125rem; }
+.lgPause .lgPauseList .lgTile[data-out='true'] > i { inline-size: auto; background: none; clip-path: none; color: var(--lg-hot, var(--lg-accent)); }
+.lgPause .lgPauseList .lgTile[data-out='true']::after { content: ''; display: block; position: absolute; inset: auto 10px 6px 10px; block-size: 4px; background: var(--lg-hot, var(--lg-accent)); -webkit-mask: url('/life/ui/brush-red.png') center / 100% 100% no-repeat; mask: url('/life/ui/brush-red.png') center / 100% 100% no-repeat; }
+.lgPause .lgPauseList .lgTile[data-out='true']:hover, .lgPause .lgPauseList .lgTile[data-out='true']:active { background: none; color: var(--lg-cream); }
+@media (min-width: 900px) { .lgPause .lgPauseList { max-inline-size: 34rem; } }
+@media (prefers-reduced-motion: reduce) { .lgPause .lgPauseList .lgTile { animation: none; } }
+
+/* the plain buttons of every screen (settings, help, cards, sheets) in LIFE's kit: terrace black with a cream rim,
+   a strong italic head, a printed edge under it; the way on in the club's hot colour; pressed in like a real button */
+.lgBtn:not(.lgTile):not(.lgMenu > .lgBtn) { font-style: italic; letter-spacing: .03em; border-radius: 10px; border: 2px solid color-mix(in srgb, var(--lg-cream) 70%, transparent); background-color: color-mix(in srgb, var(--life-scene-black) 72%, var(--lg-navy)); box-shadow: 0 4px 0 color-mix(in srgb, var(--life-scene-black) 80%, transparent), 0 12px 20px -12px color-mix(in srgb, var(--life-scene-black) 90%, transparent); }
+.lgBtn:not(.lgTile):not(.lgMenu > .lgBtn)[data-primary='true'] { background: linear-gradient(180deg, color-mix(in srgb, var(--lg-hot, var(--lg-accent)) 86%, var(--lg-cream)), var(--lg-hot, var(--lg-accent)) 60%); color: var(--lg-on-hot, var(--lg-on-accent)); border-color: color-mix(in srgb, var(--lg-hot, var(--lg-accent)) 60%, var(--lg-cream)); }
+.lgBtn:not(.lgTile):not(.lgMenu > .lgBtn)[data-quiet='true'] { background: transparent; box-shadow: none; border-color: transparent; }
+.lgBtn:not(.lgTile):not(.lgMenu > .lgBtn):not([disabled]):active { transform: translateY(3px) scale(1.02, .94); box-shadow: 0 1px 0 color-mix(in srgb, var(--life-scene-black) 80%, transparent); }
+
+/* ───── THE TALK, v3 (owner, 18.12.2026: "not readable, too small, not sexy, not near the mockups. Raise it.") ─────
+   The mockup's grammar: a big painted NAME on a torn strip, a tilted photo with tape, a big bold quote on paper, and two
+   fat answer cards. Equal standing kept the owner's other way: two TEAMS, not a right and a wrong. A in the club's hot
+   colour, B in terrace black with a cream rim: the same size, the same weight, the same glow. */
+.lgTalk[class][data-life] { gap: 12px; inset-inline: 10px; background: none; isolation: isolate; }
+.lgTalk[class][data-life]::before { content: ''; position: absolute; inset: -38vh -10px calc(-14px - var(--lg-safe-b)) -10px; z-index: -1; pointer-events: none; background: linear-gradient(to top, color-mix(in srgb, var(--life-scene-black) 82%, transparent), transparent); }
+.lgTalk[class][data-life] .lgTalkBox { padding: 34px 20px 20px; border-radius: 6px 22px 22px 22px; background: linear-gradient(172deg, var(--lg-paper) 0%, color-mix(in srgb, var(--lg-paper) 90%, var(--lg-ink)) 100%); box-shadow: 0 0 0 3px color-mix(in srgb, var(--life-scene-black) 70%, transparent), 0 22px 40px -16px color-mix(in srgb, var(--life-scene-black) 95%, transparent); }
+.lgTalk[class][data-life] .lgTalkBox .lgTalkText { font-family: var(--lg-head); font-style: italic; font-weight: 400; font-size: clamp(1.375rem, 5.8vw, 1.75rem); line-height: 1.12; letter-spacing: .005em; color: var(--lg-ink); min-block-size: 2.3em; text-wrap: pretty; }
+/* the name: big, painted, on a torn strip of the club's colour, riding the paper's top edge */
+.lgTalk[class][data-life] .lgTalkBox .lgPlate { inset-block-start: -26px; padding: 6px 22px 4px 16px; font-size: clamp(2rem, 9vw, 2.5rem); line-height: .95; font-style: italic; letter-spacing: .01em; transform: rotate(-4deg); text-shadow: 0 3px 0 color-mix(in srgb, var(--life-scene-black) 40%, transparent); filter: drop-shadow(0 6px 10px color-mix(in srgb, var(--life-scene-black) 60%, transparent)); }
+/* the face: a print, tilted, a strip of tape on its corner */
+.lgTalk[class][data-life] .lgTalkBox[data-face='true'] .lgPortrait2 { inline-size: 104px; block-size: 124px; border-radius: 4px; border: 5px solid var(--lg-paper); transform: rotate(-5deg); box-shadow: 0 0 0 2px color-mix(in srgb, var(--life-scene-black) 70%, transparent), 0 14px 24px -10px color-mix(in srgb, var(--life-scene-black) 95%, transparent); inset-block-end: calc(100% - 30px); overflow: visible; }
+.lgTalk[class][data-life] .lgTalkBox[data-face='true'] .lgPortrait2::before { content: ''; position: absolute; z-index: 2; inset-block-start: -10px; inset-inline-end: -14px; inline-size: 44px; block-size: 16px; background: color-mix(in srgb, var(--lg-paper) 70%, transparent); transform: rotate(38deg); box-shadow: 0 1px 2px color-mix(in srgb, var(--life-scene-black) 30%, transparent); }
+.lgTalk[class][data-life] .lgTalkBox[data-face='true'] .lgPortrait2::after { display: none; }
+.lgTalk[class][data-life] .lgTalkBox[data-face='true'] .lgPlate { inset-inline-start: 118px; }
+@media (max-width: 359px) { .lgTalk[class][data-life] .lgTalkBox[data-face='true'] .lgPortrait2 { inline-size: 86px; block-size: 104px; } .lgTalk[class][data-life] .lgTalkBox[data-face='true'] .lgPlate { inset-inline-start: 98px; } }
+@media (min-width: 900px) { .lgTalk[class][data-life] .lgTalkBox[data-face='true'] .lgPortrait2 { inline-size: 188px; block-size: 236px; inset-block-end: 0; } .lgTalk[class][data-life] .lgTalkBox[data-face='true'] .lgPlate { inset-inline-start: 18px; } }
+.lgTalk[class][data-life] .lgLeave { inline-size: 48px; block-size: 48px; inset-block-start: -26px; background: color-mix(in srgb, var(--life-scene-black) 88%, var(--lg-navy)); color: var(--lg-cream); box-shadow: inset 0 0 0 2.5px var(--lg-cream); }
+/* the answers: two fat cards, two teams */
+.lgTalk[class][data-life] .lgChoicePicks { gap: 10px; }
+.lgTalk[class][data-life] .lgChoice[data-role='pick'] { min-block-size: 64px; border-radius: 14px; padding: 10px 16px 10px 12px; gap: 12px; font-family: var(--lg-head); font-style: italic; font-size: clamp(1.25rem, 5.4vw, 1.5rem); line-height: 1.05; letter-spacing: .01em; text-transform: none; border: 2.5px solid var(--lg-cream);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--lg-hot, var(--lg-accent)) 80%, var(--lg-cream)) 0%, var(--lg-hot, var(--lg-accent)) 45%, color-mix(in srgb, var(--lg-hot, var(--lg-accent)) 78%, var(--life-scene-black)) 100%);
+  color: var(--lg-on-hot, var(--lg-on-accent)); text-shadow: 0 2px 0 color-mix(in srgb, var(--life-scene-black) 35%, transparent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--life-scene-black) 80%, transparent), 0 0 22px color-mix(in srgb, var(--lg-hot, var(--lg-accent)) 45%, transparent), 0 6px 0 color-mix(in srgb, var(--lg-hot, var(--lg-accent)) 45%, var(--life-scene-black)); }
+.lgTalk[class][data-life] .lgChoicePicks > .lgChoice[data-role='pick']:nth-child(even) {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--life-scene-black) 70%, var(--lg-navy)), color-mix(in srgb, var(--life-scene-black) 92%, var(--lg-navy)));
+  color: var(--lg-cream); box-shadow: 0 0 0 2px color-mix(in srgb, var(--life-scene-black) 80%, transparent), 0 0 22px color-mix(in srgb, var(--lg-cream) 28%, transparent), 0 6px 0 var(--life-scene-black); }
+.lgTalk[class][data-life] .lgChoice[data-role='pick'] > i { inline-size: 38px; block-size: 38px; flex: none; display: grid; place-items: center; border-radius: 50%; font-style: normal; font-size: 1.25rem; background: var(--lg-cream); color: var(--lg-hot, var(--lg-accent)); box-shadow: 0 2px 0 color-mix(in srgb, var(--life-scene-black) 45%, transparent); }
+.lgTalk[class][data-life] .lgChoicePicks > .lgChoice[data-role='pick']:nth-child(even) > i { color: var(--life-scene-black); }
+.lgTalk[class][data-life] .lgChoicePicks[data-n='2'] .lgChoice[data-role='pick'] { min-block-size: 124px; padding: 14px 10px 16px; gap: 8px; }
+.lgTalk[class][data-life] .lgChoice[data-role='pick']:active { transform: translateY(5px) scale(.97, .93); box-shadow: 0 0 0 2px color-mix(in srgb, var(--life-scene-black) 80%, transparent), 0 0 34px color-mix(in srgb, var(--lg-hot, var(--lg-accent)) 70%, transparent), 0 1px 0 var(--life-scene-black); filter: brightness(1.12); }
+.lgTalk[class][data-life] .lgChoicePicks > .lgChoice[data-role='pick']:nth-child(even):active { background: linear-gradient(180deg, color-mix(in srgb, var(--life-scene-black) 50%, var(--lg-navy)), color-mix(in srgb, var(--life-scene-black) 80%, var(--lg-navy))); }
+/* the ways out: dark, small but readable, side by side */
+.lgTalk[class][data-life] .lgChoice[data-role='minor'] { min-block-size: 52px; font-family: var(--lg-head); font-style: italic; font-size: 1.125rem; letter-spacing: .02em; border-radius: 12px; background: color-mix(in srgb, var(--life-scene-black) 80%, var(--lg-navy)); border: 2px solid color-mix(in srgb, var(--lg-cream) 45%, transparent); color: var(--lg-cream); }

@@ -18,7 +18,7 @@
 - **Blocking:** Dad at Home; he comes in from the street side and moves by his own steps; nobody walks him there.
 - **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Dad and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“He holds up one shirt. “I wore this to the shop every Saturday. Next…”). During “The drawer” the camera does not move: precision input.
 - **Important prop:** His rail, under his name · cloth · ticket · scarf
-- **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.06, the road holding the light.
+- **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
 - **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Dad (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
 - **Outcome reaction:** Keep all of it → no line: the aftermath card says it · That one goes next door → no line: the aftermath card says it
@@ -142,7 +142,7 @@
 - **Blocking:** Dad at Home; he comes in from the street side; nobody walks him there.
 - **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Dad and him, a two-shot at the hook. Close: on the turning point (“I wanted to check you know.”). Hold on Dad after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** The ground memory
-- **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.06, the road holding the light.
+- **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
 - **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
 - **Outcome reaction:** Find the way together and let Dad lead part of it → Dad: “Now do you see?” · Come with a friend and listen to a different memory → Keren: “You only remember the games.” · Stay home and ask Kobi to tell me when he’s back → Dad: “You’ll let me tell it without interrupting?”
@@ -203,7 +203,7 @@
 - **Blocking:** Ofir at Home; he comes in from the street side and moves by his own steps; nobody walks him there.
 - **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Ofir and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“A message: it has already started over there.”). During “The loupe” the camera does not move: precision input.
 - **Important prop:** Something from the other years · paper
-- **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.06, the road holding the light.
+- **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
 - **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Ofir (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Call right now → no line: the aftermath card says it · Ask for another time → no line: the aftermath card says it · Carry on with your day → no line: the aftermath card says it
@@ -350,7 +350,7 @@
 - **Blocking:** Batya at School; he comes in from the street side and moves by his own steps; nobody walks him there.
 - **Camera plan:** Wide: School (Tel Nordau School on Shalom Aleichem) at 07:35. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“Travel, kit, cover. Only two.”). During “Sort it out” the camera does not move: precision input.
 - **Important prop:** none in his hands: the faces carry it
-- **Lighting:** morning (07:35): the sun 27° up in the south; nothing lit yet: daylight only; exposure 1.09.
+- **Lighting:** morning (07:35): the sun 27° up in the south; nothing lit yet: daylight only; exposure 1.10.
 - **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Batya (the ways to do it are picked there); the turn after his first step, told as narration (4 answers); then the one last step.
 - **Outcome reaction:** Fund travel and cover → no line: the aftermath card says it · Fund kit and travel → no line: the aftermath card says it · Fund cover and kit → no line: the aftermath card says it · Decline the role → no line: the aftermath card says it
@@ -677,7 +677,7 @@
 - **Blocking:** Dad at Home; he comes in from the street side; nobody walks him there.
 - **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Dad and him, a two-shot at the hook. Close: on the turning point (“You say that, but all I can see is the ceiling.”). Hold on Dad after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
-- **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.06, the road holding the light.
+- **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
 - **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
 - **Outcome reaction:** Set up the call and let Dad choose what we talk about → Dad: “Look at the booklet.” · Sort a collection and send a photo to a friend, with consent → Noam: “Write where each thing came from too.” · Finish a personal goal outside football → Keren: “What were you working on?”
@@ -868,7 +868,7 @@
 - **Blocking:** Ofir at Home; he comes in from the street side and moves by his own steps; nobody walks him there.
 - **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Ofir and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“The match is on after dessert.”). During “The drawer” the camera does not move: precision input.
 - **Important prop:** sandwich
-- **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.06, the road holding the light.
+- **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
 - **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Ofir (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Dinner only → no line: the aftermath card says it · Stay for the match too → no line: the aftermath card says it · Decline, keep in touch → no line: the aftermath card says it
@@ -1059,7 +1059,7 @@
 - **Blocking:** Batya at The ground; he comes in from the street side and moves by his own steps; nobody walks him there.
 - **Camera plan:** Wide: The ground (Bloomfield Stadium on Sheerit Israel) at 16:50, the street walking toward the ground. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“At the whistle nobody leaves. In the noise you lose the little one fo…”). During “The encore” the camera does not move: precision input.
 - **Important prop:** A blade of grass in a programme · phonecard
-- **Lighting:** afternoon (16:50): the sun 22° up in the north-west; nothing lit yet: daylight only; exposure 1.11.
+- **Lighting:** afternoon (16:50): the sun 22° up in the north-west; nothing lit yet: daylight only; exposure 1.12.
 - **Sound:** the street’s air (amb-street-day, 22%); the crowd bed full at the gate (30%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Batya (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
 - **Outcome reaction:** Find them and lift them up → no line: the aftermath card says it · Find them, then find the old crew → no line: the aftermath card says it
@@ -1131,7 +1131,7 @@
 - **Blocking:** Batya at Home; he comes in from the street side and moves by his own steps; nobody walks him there.
 - **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point. During “The loupe” the camera does not move: precision input.
 - **Important prop:** paper · bag
-- **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.06, the road holding the light.
+- **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
 - **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Batya (the ways to do it are picked there); the turn after his first step, told as narration (none written); then the one last step.
 - **Outcome reaction:** the aftermath card says what stayed
@@ -1193,7 +1193,7 @@
 - **Blocking:** Batya at Home; he comes in from the street side and moves by his own steps; nobody walks him there.
 - **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point. During “One thing to give” the camera does not move: precision input.
 - **Important prop:** none in his hands: the faces carry it
-- **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.06, the road holding the light.
+- **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
 - **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Batya (the ways to do it are picked there); the turn after his first step, told as narration (none written); then the one last step.
 - **Outcome reaction:** the aftermath card says what stayed
@@ -1244,7 +1244,7 @@
 - **Blocking:** Batya at Home; he comes in from the street side and moves by his own steps; nobody walks him there.
 - **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point. During “The old shirt” the camera does not move: precision input.
 - **Important prop:** cloth · paint · paper · scissors · battery
-- **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.06, the road holding the light.
+- **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
 - **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Batya (the ways to do it are picked there); the turn after his first step, told as narration (none written); then the one last step.
 - **Outcome reaction:** the aftermath card says what stayed
@@ -1424,7 +1424,7 @@
 - **Blocking:** Ofir at The ground; he comes in from the street side and moves by his own steps; nobody walks him there.
 - **Camera plan:** Wide: The ground (Bloomfield Stadium on Sheerit Israel) at 17:30. Medium: Ofir and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“Nobody stands there now.”). During “The encore” the camera does not move: precision input.
 - **Important prop:** none in his hands: the faces carry it
-- **Lighting:** the gold hour (17:30): the sun 11° up in the north; the first lamps and windows coming on; exposure 1.07.
+- **Lighting:** the gold hour (17:30): the sun 11° up in the north; the first lamps and windows coming on; exposure 1.10.
 - **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Ofir (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
 - **Outcome reaction:** Stop a moment → no line: the aftermath card says it · Walk on quietly → no line: the aftermath card says it
@@ -1483,7 +1483,7 @@
 - **Blocking:** Batya at The ground; he comes in from the street side and moves by his own steps; nobody walks him there.
 - **Camera plan:** Wide: The ground (Bloomfield Stadium on Sheerit Israel) at 17:30. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“A steward knows your face.”). During “The terrace” the camera does not move: precision input.
 - **Important prop:** What stayed
-- **Lighting:** the gold hour (17:30): the sun 11° up in the north; the first lamps and windows coming on; exposure 1.07.
+- **Lighting:** the gold hour (17:30): the sun 11° up in the north; the first lamps and windows coming on; exposure 1.10.
 - **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Batya (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Be a plain supporter → no line: the aftermath card says it · Take a new role, if asked → no line: the aftermath card says it · Stay at a distance → no line: the aftermath card says it
@@ -1708,7 +1708,7 @@
 - **Blocking:** Batya at The ground; he comes in from the street side and moves by his own steps; nobody walks him there.
 - **Camera plan:** Wide: The ground (Bloomfield Stadium on Sheerit Israel) at 17:30. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“Your drawing and the record don’t agree.”). During “Make it fit” the camera does not move: precision input.
 - **Important prop:** Two captions · paper
-- **Lighting:** the gold hour (17:30): the sun 11° up in the north; the first lamps and windows coming on; exposure 1.07.
+- **Lighting:** the gold hour (17:30): the sun 11° up in the north; the first lamps and windows coming on; exposure 1.10.
 - **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Batya (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
 - **Outcome reaction:** Compare the sources → no line: the aftermath card says it · Keep both views → no line: the aftermath card says it
@@ -2186,7 +2186,7 @@
 - **Blocking:** Ofir at The ground; he comes in from the street side and moves by his own steps; nobody walks him there.
 - **Camera plan:** Wide: The ground (Bloomfield Stadium on Sheerit Israel) at 16:50, the street walking toward the ground. Medium: Ofir and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“At the gate, someone is already doing your old job. It is the boy who…”). During “The banner” the camera does not move: precision input.
 - **Important prop:** The card for one evening
-- **Lighting:** afternoon (16:50): the sun 22° up in the north-west; nothing lit yet: daylight only; exposure 1.11.
+- **Lighting:** afternoon (16:50): the sun 22° up in the north-west; nothing lit yet: daylight only; exposure 1.12.
 - **Sound:** the street’s air (amb-street-day, 22%); the crowd bed full at the gate (30%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Ofir (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Be in the crowd → no line: the aftermath card says it · Offer a small hand → no line: the aftermath card says it · Say you’d like to take it up again → no line: the aftermath card says it
@@ -2328,7 +2328,7 @@
 - **Blocking:** Dad at Home; he comes in from the street side; nobody walks him there.
 - **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Dad and him, a two-shot at the hook. Close: on the turning point (“Now I understand how hard it is not to find a sentence straight away.”). Hold on Dad after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
-- **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.06, the road holding the light.
+- **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
 - **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
 - **Outcome reaction:** Carry on with football at a pace that suits me → Dad: “Then we go when it suits.” · Focus on the basketball for now → Efi: “You don’t have to explain why.” · Make room for both of them a little less → Dad: “I’ll ring even when there’s no result.”
@@ -2550,7 +2550,7 @@
 - **Blocking:** Dad at Home; he comes in from the street side; nobody walks him there.
 - **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Dad and him, a two-shot at the hook. Close: on the turning point (“Why, did that go up too?”). Hold on Dad after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
-- **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.06, the road holding the light.
+- **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
 - **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
 - **Outcome reaction:** Suggest we see the team together abroad → Dad: “Are you serious?” · If I live abroad, invite Dad to meet in Europe → Dad: “So I come to you?” · Open the plan in a calm talk, without a money promise → Dad: “We don’t have to settle everything now.”
@@ -2666,7 +2666,7 @@
 - **Blocking:** Dad at Home; he comes in from the street side; nobody walks him there.
 - **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Dad and him, a two-shot at the hook. Close: on the turning point (“Fine. I liked that answer.”). Hold on Dad after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
-- **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.06, the road holding the light.
+- **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
 - **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 2 choices after 5 lines, on the last one; leaving is always open.
 - **Outcome reaction:** I want this evening with you → Dad: “Then we go at our own pace.” · I need to plan the trip first, not just promise → Dad: “Check. I’m here.”
@@ -2713,7 +2713,7 @@
 - **Blocking:** Dad at Home; he comes in from the street side; nobody walks him there.
 - **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Dad and him, a two-shot at the hook. Close: on the turning point (“And for one new day.”). Hold on Dad after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
-- **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.06, the road holding the light.
+- **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
 - **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 2 choices after 5 lines, on the last one; leaving is always open.
 - **Outcome reaction:** Invite him and plan it together → Dad: “You’re waiting for me?” · If things are tense, open with a talk to make it right first → Dad: “A ticket doesn’t fix the talk we didn’t have.”
@@ -3110,7 +3110,7 @@
 - **Blocking:** Batya at Home; he comes in from the street side and moves by his own steps; nobody walks him there.
 - **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“They hold up the scarf. “Was this yours first?””). During “One thing to give” the camera does not move: precision input.
 - **Important prop:** An empty space on the shelf · scarf
-- **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.06, the road holding the light.
+- **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
 - **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Batya (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
 - **Outcome reaction:** Tell them, and give it → no line: the aftermath card says it · Say it can wait until they ask again → no line: the aftermath card says it
@@ -3184,7 +3184,7 @@
 - **Blocking:** Dad at The ground; he comes in from the street side and moves by his own steps; nobody walks him there.
 - **Camera plan:** Wide: The ground (Bloomfield Stadium on Sheerit Israel) at 17:30. Medium: Dad and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“At the crossing he stops for breath.”). During “His pace” the camera does not move: precision input.
 - **Important prop:** The walk home at his pace
-- **Lighting:** the gold hour (17:30): the sun 11° up in the north; the first lamps and windows coming on; exposure 1.07.
+- **Lighting:** the gold hour (17:30): the sun 11° up in the north; the first lamps and windows coming on; exposure 1.10.
 - **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Dad (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Sit on the bench a while → no line: the aftermath card says it · Ask him about the old days → no line: the aftermath card says it · Call for a ride → no line: the aftermath card says it
@@ -3255,7 +3255,7 @@
 - **Blocking:** Dad at Home; he comes in from the street side; nobody walks him there.
 - **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Dad and him, a two-shot at the hook. Close: on the turning point (“Then show me the plan.”). Hold on Dad after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
-- **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.06, the road holding the light.
+- **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
 - **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
 - **Outcome reaction:** Plan a trip for Dad and me → Dad: “It doesn’t need to be the most expensive.” · Ask the kid and accept his choice → The little one: “I want to come. Can there be something that isn’t a game too?” · Arrange to meet in Europe from two homes → Dad: “Where will you wait for me?”
@@ -3311,7 +3311,7 @@
 - **Blocking:** Dad at Home; he comes in from the street side; nobody walks him there.
 - **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Dad and him, a two-shot at the hook. Close: on the turning point (“Fine. Annoying answer, but a good one.”). Hold on Dad after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
-- **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.06, the road holding the light.
+- **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
 - **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
 - **Outcome reaction:** Walk together and let him choose where we stop → Dad: “We’ll sit here a moment.” · Let the kid lead a short stretch, with agreement → The little one: “Are you coming?” · Meeting from abroad, wait for Kobi at the spot we agreed → Dad: “I thought you’d stand there with a sign.”
@@ -3367,7 +3367,7 @@
 - **Blocking:** Dad at Home; he comes in from the street side; nobody walks him there.
 - **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Dad and him, a two-shot at the hook. Close: on the turning point (“Don’t start being Amit.”). Hold on Dad after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** Finale memory · Finale actual party photo · Finale memory
-- **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.06, the road holding the light.
+- **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
 - **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
 - **Outcome reaction:** Give Dad the keepsake I chose from the box → Dad: “You remember this?” · Photograph whoever came with me → Dad: “Wait, I wasn’t looking yet.” · Put the phone down and be with him → Dad: “Are you all right?”
@@ -3424,7 +3424,7 @@
 - **Blocking:** Dad at Home; he comes in from the street side; nobody walks him there.
 - **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Dad and him, a two-shot at the hook. Close: on the turning point (“Then let’s eat meanwhile.”). Hold on Dad after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
-- **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.06, the road holding the light.
+- **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
 - **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
 - **Outcome reaction:** Dad and me — carry on into the evening together → Pogi: “Once, you led me.” · Three generations — let the kid choose the way back → The little one: “Come on, I found a place.” · For old times’ sake — I don’t have to go back to being who I was → Dad: “Did you enjoy it?”
@@ -3486,7 +3486,7 @@
 - **Blocking:** Batya at Home; he comes in from the street side and moves by his own steps; nobody walks him there.
 - **Camera plan:** Wide: Home (on Shalom Aleichem) at 16:50, the street walking toward the ground. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“At the ground, he wants to go his own way.”). During “The crowd” the camera does not move: precision input.
 - **Important prop:** scarf · sticker
-- **Lighting:** afternoon (16:50): the sun 22° up in the north-west; nothing lit yet: daylight only; exposure 1.11.
+- **Lighting:** afternoon (16:50): the sun 22° up in the north-west; nothing lit yet: daylight only; exposure 1.12.
 - **Sound:** the street’s air (amb-street-day, 22%); the crowd far off, growing with every step toward the ground (1% here); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Batya (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Go where he wants → no line: the aftermath card says it · Ask for a bit more time → no line: the aftermath card says it · Part a while, with a plan he can use → no line: the aftermath card says it
@@ -3628,7 +3628,7 @@
 - **Blocking:** Ofir at The ground; he comes in from the street side and moves by his own steps; nobody walks him there.
 - **Camera plan:** Wide: The ground (Bloomfield Stadium on Sheerit Israel) at 16:50, the street walking toward the ground. Medium: Ofir and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“In your pocket, something you have kept for years.”). During “One exposure” the camera does not move: precision input.
 - **Important prop:** shoes
-- **Lighting:** afternoon (16:50): the sun 22° up in the north-west; nothing lit yet: daylight only; exposure 1.11.
+- **Lighting:** afternoon (16:50): the sun 22° up in the north-west; nothing lit yet: daylight only; exposure 1.12.
 - **Sound:** the street’s air (amb-street-day, 22%); the crowd bed full at the gate (30%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Ofir (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Put it in their hands → no line: the aftermath card says it · Keep it → no line: the aftermath card says it · Promise the next one together → no line: the aftermath card says it
@@ -3713,7 +3713,7 @@
 - **Blocking:** Ofir at Home; he comes in from the street side and moves by his own steps; nobody walks him there.
 - **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Ofir and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“Who held this before you?”). During “The old shirt” the camera does not move: precision input.
 - **Important prop:** The page left open
-- **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.06, the road holding the light.
+- **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
 - **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Ofir (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Tell who gave it → no line: the aftermath card says it · Tell what it cost → no line: the aftermath card says it · Admit you don’t remember it all → no line: the aftermath card says it
@@ -3791,7 +3791,7 @@
 - **Blocking:** Ofir at The corner; he comes in from the street side and moves by his own steps; nobody walks him there.
 - **Camera plan:** Wide: The corner (on Geula) at 16:50, the street walking toward the ground. Medium: Ofir and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“At the turnstiles they stop. They have never been in.”). During “Sort it out” the camera does not move: precision input.
 - **Important prop:** A spare ticket, never used · ticket
-- **Lighting:** afternoon (16:50): the sun 22° up in the north-west; nothing lit yet: daylight only; exposure 1.11.
+- **Lighting:** afternoon (16:50): the sun 22° up in the north-west; nothing lit yet: daylight only; exposure 1.12.
 - **Sound:** the street’s air (amb-street-day, 22%); the crowd far off, growing with every step toward the ground (1% here); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Ofir (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
 - **Outcome reaction:** Take them through your gate → no line: the aftermath card says it · Go in their way → no line: the aftermath card says it
@@ -3862,7 +3862,7 @@
 - **Blocking:** Ofir at Home; he comes in from the street side and moves by his own steps; nobody walks him there.
 - **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Ofir and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“The way there, at a pace everyone can manage.”). During “The real one” the camera does not move: precision input.
 - **Important prop:** The plan
-- **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.06, the road holding the light.
+- **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
 - **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Ofir (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** The direct way, if it suits all → no line: the aftermath card says it · Pay for the easier way → no line: the aftermath card says it · Let someone else lead a part → no line: the aftermath card says it
@@ -3936,7 +3936,7 @@
 - **Blocking:** Dad at Home; he comes in from the street side and moves by his own steps; nobody walks him there.
 - **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Dad and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“The tunnel. Floodlights ahead. He breathes in.”). During “Sort it out” the camera does not move: precision input.
 - **Important prop:** Two tickets, side by side
-- **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.06, the road holding the light.
+- **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
 - **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Dad (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Step out at his pace → no line: the aftermath card says it · Go first and wave him on → no line: the aftermath card says it · Let your host lead the way → no line: the aftermath card says it
@@ -4021,7 +4021,7 @@
 - **Blocking:** Ofir at The ground; he comes in from the street side and moves by his own steps; nobody walks him there.
 - **Camera plan:** Wide: The ground (Bloomfield Stadium on Sheerit Israel) at 16:50, the street walking toward the ground. Medium: Ofir and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“While it is happening.”). During “The terrace” the camera does not move: precision input.
 - **Important prop:** The evening we chose · ticket
-- **Lighting:** afternoon (16:50): the sun 22° up in the north-west; nothing lit yet: daylight only; exposure 1.11.
+- **Lighting:** afternoon (16:50): the sun 22° up in the north-west; nothing lit yet: daylight only; exposure 1.12.
 - **Sound:** the street’s air (amb-street-day, 22%); the crowd bed full at the gate (30%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Ofir (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Stay inside it, with them → no line: the aftermath card says it · Capture one thing → no line: the aftermath card says it · Step away if you need to → no line: the aftermath card says it
@@ -4101,7 +4101,7 @@
 - **Blocking:** Ofir at The ground; he comes in from the street side and moves by his own steps; nobody walks him there.
 - **Camera plan:** Wide: The ground (Bloomfield Stadium on Sheerit Israel) at 17:30. Medium: Ofir and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“At home, the things on the shelf. What stays with whom?”). During “The terrace” the camera does not move: precision input.
 - **Important prop:** The road home
-- **Lighting:** the gold hour (17:30): the sun 11° up in the north; the first lamps and windows coming on; exposure 1.07.
+- **Lighting:** the gold hour (17:30): the sun 11° up in the north; the first lamps and windows coming on; exposure 1.10.
 - **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Ofir (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Keep it, no need to pass it all on → no line: the aftermath card says it · Offer it to someone who wants it → no line: the aftermath card says it · Tell it, or not, without an object → no line: the aftermath card says it
@@ -4176,7 +4176,7 @@
 - **Blocking:** Dad at Home; he comes in from the street side and moves by his own steps; nobody walks him there.
 - **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Dad and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“Saturday is somebody’s job too. Who covers yours?”). During “The call” the camera does not move: precision input.
 - **Important prop:** Two away tickets
-- **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.06, the road holding the light.
+- **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
 - **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Dad (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Ask someone to cover for you → no line: the aftermath card says it · Take the day, and pay for it → no line: the aftermath card says it · Nothing to cover. Pack a sandwich → no line: the aftermath card says it
@@ -4326,7 +4326,7 @@
 - **Blocking:** Ofir at The ground; he comes in from the street side and moves by his own steps; nobody walks him there.
 - **Camera plan:** Wide: The ground (Bloomfield Stadium on Sheerit Israel) at 17:30. Medium: Ofir and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“The corner where you first waited. Somebody is waiting there now.”). During “His pace” the camera does not move: precision input.
 - **Important prop:** none in his hands: the faces carry it
-- **Lighting:** the gold hour (17:30): the sun 11° up in the north; the first lamps and windows coming on; exposure 1.07.
+- **Lighting:** the gold hour (17:30): the sun 11° up in the north; the first lamps and windows coming on; exposure 1.10.
 - **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Ofir (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
 - **Outcome reaction:** Stop a minute → no line: the aftermath card says it · Nod, and walk on → no line: the aftermath card says it
@@ -4391,7 +4391,7 @@
 - **Blocking:** Dad at Home; he comes in from the street side and moves by his own steps; nobody walks him there.
 - **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Dad and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“At the door, somebody is waiting to see you off.”). During “The door” the camera does not move: precision input.
 - **Important prop:** none in his hands: the faces carry it
-- **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.06, the road holding the light.
+- **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
 - **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Dad (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Take what they hand you → no line: the aftermath card says it · Leave it with them → no line: the aftermath card says it · Just a word, and go → no line: the aftermath card says it

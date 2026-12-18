@@ -17,6 +17,7 @@ Rule: `docs/rules/import-first.md`. One row per thing checked. Status: **in use*
 | Microsoft ML footprints via Overture | city | ODbL | heights fallback by quarter |
 | Khronos glTF Validator (`gltf-validator`) | `npm run life:glb-check`, test `life-glb-valid` | Apache-2.0 | all 130 LIFE GLBs in ~3 s; 12 known errors listed in `content/manual/glb-known-issues.json` |
 | esbuild + Playwright Chromium (SwiftShader) | `scripts/life/city/bench.mjs` | MIT / Apache-2.0 | already in devDependencies; city bench in ~1 min |
+| Owner's LIFE brand kit (brush wordmark, red brush stroke, stacked LIFE arrow) | `public/life/ui/` (pause mark, speaker's name and banners as masks, destination arrow over the target) | the owner's own art | cut from his sheets 18.12.2026; pictures carry no words, every label stays live text |
 
 ## Next (highest value first)
 | What | Use | Gap it closes | Licence |

@@ -234,7 +234,7 @@ const EN = {
   'hood.bag.bag': 'Canvas bag', 'hood.bag.bag.d': 'Holds what you pick up on the street.',
   'hood.bag.batteries': 'Batteries', 'hood.bag.batteries.d': 'For Dad’s radio. Take them back to him.',
   'hood.bag.dads': 'Dad’s scarf', 'hood.bag.dads.d': 'Kept warm by your mate. Take it back to Dad.',
-  'hood.hud.objective': 'Step {n} of {m}', 'hood.hud.waypoint': 'Waypoint', 'hood.hud.cash': 'Cash', 'hood.hud.time': 'Time', 'hood.hud.you': 'You are at', 'hood.hud.bag': 'Kit bag', 'hood.hud.talk.to': 'Talk to {name}', 'hood.hud.arrived': 'Arrived: {place}', 'hood.hud.hold': 'Hold to sprint',
+  'hood.hud.objective': 'Step {n} of {m}', 'hood.hud.waypoint': 'Waypoint', 'hood.hud.cash': 'Cash', 'hood.hud.time': 'Time', 'hood.hud.mission': 'Main mission', 'hood.hud.you': 'You are at', 'hood.hud.bag': 'Kit bag', 'hood.hud.talk.to': 'Talk to {name}', 'hood.hud.arrived': 'Arrived: {place}', 'hood.hud.hold': 'Hold to sprint',
   'hood.banner.job': 'Job accepted', 'hood.banner.step': 'Step done', 'hood.banner.done': 'Job done', 'hood.banner.battery': 'Battery picked up',
   'hood.card.kicker': 'Job done', 'hood.card.line': 'Dad has his radio and his scarf. The street is yours until it is time.', 'hood.card.steps': 'Steps', 'hood.card.cash': 'Cash earned', 'hood.card.go': 'Back to the street', 'hood.card.map': 'District map',
   // talk

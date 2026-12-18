@@ -106,6 +106,12 @@ try {
     // 7 · the HUD: the job line and its way chip never overlap
     const hud = await ev(() => { const j = document.querySelector('[data-life="hood-job"] b'), wy = document.querySelector('[data-life="hood-job"] bdi')?.parentElement; if (!j || !wy) return null; const a = j.getBoundingClientRect(), b = wy.getBoundingClientRect(); const ov = Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top)); return {overlap: Math.round(ov), job: [a.left, a.right], way: [b.left, b.right]} })
     check(club, 'the job line and its way do not overlap', hud && hud.overlap === 0, hud)
+    const wayW = await ev(() => { const wy = document.querySelector('[data-life="hood-job"] bdi'); if (!wy || !wy.textContent) return {empty: true}; const r = wy.parentElement.getBoundingClientRect(); return {w: Math.round(r.width), h: Math.round(r.height), text: wy.textContent} })
+    check(club, 'the way chip reads in one line, never crushed', wayW && (wayW.empty || (wayW.w >= 60 && wayW.h <= 40)), wayW)
+    await page.setViewportSize({width: 1366, height: 768}); await sleep(1500)
+    const wayD = await ev(() => { const wy = document.querySelector('[data-life="hood-job"] bdi'); if (!wy || !wy.textContent) return {empty: true}; const r = wy.parentElement.getBoundingClientRect(); return {w: Math.round(r.width), h: Math.round(r.height), text: wy.textContent} })
+    await page.setViewportSize({width: 390, height: 844}); await sleep(1500)
+    check(club, 'the way chip reads in one line at a desk too', wayD && (wayD.empty || (wayD.w >= 60 && wayD.h <= 40)), wayD)
 
     // 7b · the child can take his bicycle from the HUD, one tap
     const ride = await ev(() => { const b = document.querySelector('[data-life="hood-ride"]'); if (!b) return null; const m0 = b.getAttribute('data-mode'); b.click(); return new Promise(r => setTimeout(() => r({m0, m1: document.querySelector('[data-life="hood-ride"]')?.getAttribute('data-mode')}), 400)) })

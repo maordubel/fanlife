@@ -69,13 +69,14 @@ export function Talk({auto=false, portrait, face, node, name, w, reduced, onGo, 
       </div>
       {done && action ? <ObjectAction action={action} choices={choices} label={w} pick={onChoose}/> : done && choices.length > 0 && (
         <div className={css.lgChoices} role="group" aria-label={w('hood.talk.choose')}>
-          {/* a game's answers (owner, 18.12.2026: "more fun, more inviting, like an iPhone game"): the first real answer glows,
-              the next are paper, and the ways out ("Something else?", "Not now.") sit small, side by side, at the foot */}
-          {(() => { let major = 0; const role = choices.map(c => (MINOR_CHOICE.test(c.key) ? 'minor' : major++ === 0 ? 'lead' : 'major'))
+          {/* a game's answers (owner, 18.12.2026): the real answers are EQUAL cards, side by side when there are two, so
+              the dress never tells him which is right; the press lights the one he chose in the club's colour. The ways
+              out ("Something else?", "Not now.") sit small, side by side, at the foot */}
+          {(() => { const role = choices.map(c => (MINOR_CHOICE.test(c.key) ? 'minor' : 'pick'))
             const btn = (i: number) => { const c = choices[i]!, r = role[i]!; return <button key={c.key} type="button" className={css.lgChoice} data-role={r} onClick={() => onChoose(i)}>
               <i aria-hidden="true">{r === 'minor' ? <Icon n={/other|more|else/.test(c.key) ? 'talk' : 'back'} /> : auto ? '›' : LETTERS[i]}</i><span>{w(c.key)}</span>{r !== 'minor' && <b aria-hidden="true"><Icon n="chevron" /></b>}</button> }
-            const minors = role.flatMap((r, i) => (r === 'minor' ? [i] : []))
-            return <>{role.flatMap((r, i) => (r === 'minor' ? [] : [btn(i)]))}{minors.length > 0 && <div className={css.lgChoiceRow}>{minors.map(btn)}</div>}</> })()}
+            const picks = role.flatMap((r, i) => (r === 'pick' ? [i] : [])), minors = role.flatMap((r, i) => (r === 'minor' ? [i] : []))
+            return <>{picks.length > 0 && <div className={css.lgChoicePicks} data-n={picks.length}>{picks.map(btn)}</div>}{minors.length > 0 && <div className={css.lgChoiceRow}>{minors.map(btn)}</div>}</> })()}
         </div>
       )}
     </div>

@@ -6,7 +6,8 @@
  * and pools, string lights and bunting (club colours only, no national flags), stalls, parked and slow cars, trees with
  * volume, balconies and awnings on every facade, a stand silhouette and four floodlight towers over the roofs at the end.
  * Every glow is a Points draw (one call each); `lite` drops the mirror to a third of the screen and trims counts.
- * Warm light is orange-amber (hue under 30 degrees), never yellow.
+ * Warm light is amber with an honest sodium-gold in it where the hour wants it (owner, 18.12.2026: rule life-light-gold):
+ * a lamp, a window, the gold hour. Light only: a club's cloth on Hapoel's street is still never yellow.
  */
 import * as THREE from 'three'
 import {Reflector} from 'three/examples/jsm/objects/Reflector.js'
@@ -493,7 +494,7 @@ export function dressDusk(x: DuskCtx): Dusk {
   /* ---- the ground: stand wings with a lit roof line, and four floodlight towers over the roofs ---- */
   const ground = new THREE.Group(); ground.name = 'dusk-ground'; group.add(ground)
   { const gz = goalZ - 8, add = <T extends THREE.Object3D>(o: T) => { ground.add(o); return o }
-    const facade = keep(canvasTex(512, 96, g => { g.fillStyle = '#1b1a26'; g.fillRect(0, 0, 512, 96); for (let i = 0; i < 520; i++) { g.fillStyle = rnd() < 0.2 ? '#ffd2a0' : '#ffb078'; g.globalAlpha = 0.25 + rnd() * 0.7; g.fillRect(rnd() * 512, 14 + rnd() * 70, 3, 2) } g.globalAlpha = 1 }))
+    const facade = keep(canvasTex(512, 96, g => { g.fillStyle = '#1b1a26'; g.fillRect(0, 0, 512, 96); for (let i = 0; i < 520; i++) { g.fillStyle = rnd() < 0.3 ? '#ffd88a' : '#ffb470'; g.globalAlpha = 0.25 + rnd() * 0.7; g.fillRect(rnd() * 512, 14 + rnd() * 70, 3, 2) } g.globalAlpha = 1 }))
     if (x.skyline) for (const s of [-1, 1]) {
       const m = new THREE.Mesh(box, std('#1b1a26', {roughness: 1})); m.scale.set(112, 26, 14); m.position.set(s * 84, 13, gz - 12); add(m)
       const f = new THREE.Mesh(keep(new THREE.PlaneGeometry(112, 24)), keep(new THREE.MeshBasicMaterial({map: facade, color: HDR('#ffffff', 1.5), toneMapped: false}))); f.position.set(s * 84, 12.5, gz - 4.9); add(f)

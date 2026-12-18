@@ -126,8 +126,8 @@ export function Hud(p: HudProps) {
           <div className={ui.jobRow}>
             <b className={ui.clock} ref={refs.clock} aria-label={w('hood.hud.time')}>17:40</b>
             {p.onNotebook
-              ? <button type="button" className={ui.job + ' min-h-tap'} data-free={p.free} onClick={p.onNotebook} aria-label={w('hood.note.open')} data-life="hood-notebook-door"><b key={p.objective}>{p.objective}</b></button>
-              : <div className={ui.job} data-free={p.free}><b key={p.objective}>{p.objective}</b></div>}
+              ? <button type="button" className={ui.job + ' min-h-tap'} data-free={p.free} onClick={p.onNotebook} aria-label={w('hood.note.open')} data-life="hood-notebook-door">{!p.free && <small className={ui.jobKick} aria-hidden="true">{w('hood.hud.mission')}</small>}<b key={p.objective}>{p.objective}</b></button>
+              : <div className={ui.job} data-free={p.free}>{!p.free && <small className={ui.jobKick} aria-hidden="true">{w('hood.hud.mission')}</small>}<b key={p.objective}>{p.objective}</b></div>}
             <span className={ui.way}><i ref={refs.arrow} aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l8 19-8-5-8 5z" /></svg></i><bdi ref={refs.dist} /></span>
           </div>
           {tick && (
