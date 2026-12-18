@@ -19,7 +19,7 @@
 .mark { position: absolute; inset: 0; z-index: 9998; cursor: crosshair; touch-action: none; }
 .markHint { position: absolute; inset-block-start: 12px; inset-inline: 0; margin-inline: auto; inline-size: max-content; max-inline-size: 90vw;
   background: var(--lg-glass-solid); color: var(--lg-paper); padding: 8px 12px; border-radius: 10px; }
-.pin { position: absolute; inline-size: 28px; block-size: 28px; margin-inline-start: -14px; margin-block-start: -14px; border-radius: 50%; border: 3px solid var(--lg-paper); box-shadow: 0 0 0 2px var(--lg-ink, #000); pointer-events: none; }
+.pin { position: absolute; inline-size: 28px; block-size: 28px; margin-inline-start: -14px; margin-block-start: -14px; border-radius: 50%; border: 3px solid var(--lg-paper); box-shadow: 0 0 0 2px var(--lg-ink); pointer-events: none; }
 .panel { position: absolute; inset-block-end: calc(12px + var(--lg-safe-b, 0px)); inset-inline: 12px; margin-inline: auto; max-inline-size: 30rem; z-index: 9999;
   background: var(--lg-glass-solid); color: var(--lg-paper); padding: 12px; border-radius: 14px; display: grid; gap: 8px; }
 .panel textarea { inline-size: 100%; min-block-size: 88px; font: inherit; }

@@ -15,6 +15,6 @@
 .detail { display: grid; gap: 8px; padding: 12px; border: 1px solid var(--line, currentColor); border-radius: 12px; }
 .shot { position: relative; }
 .shot img { inline-size: 100%; block-size: auto; border-radius: 8px; display: block; }
-.pin { position: absolute; inline-size: 28px; block-size: 28px; margin-inline-start: -14px; margin-block-start: -14px; border-radius: 50%; border: 3px solid var(--paper, #fff); box-shadow: 0 0 0 2px var(--ink, #000); pointer-events: none; }
+.pin { position: absolute; inline-size: 28px; block-size: 28px; margin-inline-start: -14px; margin-block-start: -14px; border-radius: 50%; border: 3px solid Canvas; box-shadow: 0 0 0 2px currentColor; pointer-events: none; }
 .pre { overflow: auto; max-block-size: 20rem; font-size: .8rem; white-space: pre-wrap; overflow-wrap: anywhere; }
 @media (min-width: 900px) { .detail { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); } .detail .shot { grid-row: span 3; } }
