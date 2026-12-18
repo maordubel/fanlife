@@ -20,3 +20,6 @@
 .stubs b { font-family: var(--lg-head); font-size: .9rem; line-height: 1.1; text-transform: uppercase; }
 .stubs span { font-family: var(--lg-head); font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; opacity: .7; }
 .stubs small { font-size: .8rem; line-height: 1.25; }
+
+/* GOLD 27: Show me later, a quiet button inside the hint */
+.later { margin-inline-start: 8px; border: 1px solid currentColor; border-radius: 4px; background: transparent; color: inherit; font: inherit; font-size: .8em; padding-inline: 10px; pointer-events: auto; }

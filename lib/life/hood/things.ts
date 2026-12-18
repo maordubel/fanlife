@@ -10,10 +10,19 @@
  */
 export type KitThing = {id?: string; year: number; season: string; src: string}
 export type CardThing = {id: string; code: string; name: string; from: number; to: number; /** the pressed sticker, when one exists (THE ALBUM's own address for it) */ src: string | null; /** the shirt of his years */ kit: string | null
-  /** THE ALBUM's era line for his page (empty for a man the album has no sticker of) */ era?: string}
+  /** THE ALBUM's era line for his page (empty for a man the album has no sticker of) */ era?: string
+  /** his documented seasons at the club (the connected archive index: [year, label, goals, starts] in recorded matches), for a fan
+   *  to remember to his face; only a season already played by the year of the meeting is ever said (no future, no spoiler) */
+  runs?: [number, string, number, number][]}
+/** his best season played by `year`: most goals, then most starts */
+export function bestBy(c: Pick<CardThing, 'runs'>, year: number): {year: number; label: string; goals: number; starts: number} | null {
+  let b: [number, string, number, number] | null = null
+  for (const r of c.runs ?? []) if (r[0] <= year && (!b || r[2] > b[2] || (r[2] === b[2] && r[3] > b[3]))) b = r
+  return b ? {year: b[0], label: b[1], goals: b[2], starts: b[3]} : null
+}
 /** THE ALBUM's wing of the club: what its sticker face is printed in (name, colours, code), so a street sticker is the album's */
 export type StickerWing = import('@/lib/album/view').WingInfo
-export type HoodThings = {crest: string | null; kits: KitThing[]; cards: CardThing[]; wing?: StickerWing; /** sourced questions of the club's own trivia bank, for the kiosk's slip (`slip.ts`) */ quiz?: import('./slip').QuizThing[]}
+export type HoodThings = {shelf?: import('./clubRounds').Shelf; crest: string | null; kits: KitThing[]; cards: CardThing[]; wing?: StickerWing; /** sourced questions of the club's own trivia bank, for the kiosk's slip (`slip.ts`) */ quiz?: import('./slip').QuizThing[]; /** the club's great nights for the years this life can live (story/drama/great.ts; `lib/clubs/life/great.ts`) */ great?: import('./story/drama/great').GreatWire[]}
 
 export const NO_THINGS: HoodThings = {crest: null, kits: [], cards: []}
 
@@ -49,3 +58,4 @@ export const cardsHeld = (things: HoodThings | null | undefined, have: readonly 
   const by = new Map((things?.cards ?? []).map(c => [c.id, c]))
   return have.flatMap(id => { const c = by.get(id); return c ? [c] : [] })
 }
+

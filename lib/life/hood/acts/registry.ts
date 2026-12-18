@@ -8,7 +8,11 @@
 import type {ActCue, ActInput, ActResult, Pt} from './acts'
 
 /** an act's state: its own fields, plus the brand that tells it from the seven first acts */
-export type ExtraState = {extra: true; act: string; t: number; done: boolean}
+export type ExtraState = {extra: true; act: string; t: number; done: boolean; /** the last thing somebody in the scene said, and when (a bark: `story.act.<id>.bark.<k>`) */ bk?: {key: string; t: number}}
+/** how long a bark stays up */
+export const BARK_S = 2.4
+/** somebody in the scene says something about what just happened (the banter of the bible's RETRY + BANTER stages) */
+export const bark = (s: ExtraState, k: string): void => { s.bk = {key: `story.act.${s.act}.bark.${k}`, t: s.t} }
 /** what the card's juice hands an act's draw: the squash of the touch, where it is, and whether motion is off */
 export type Fx = {pop: number; at: {x: number; y: number} | null; reduced: boolean}
 export type Ink = {bg: string; b2: string; b3: string; cream: string; dim: string; accent: string; line: string}
@@ -23,6 +27,8 @@ export type ActDef<S extends ExtraState = ExtraState> = {
   result(s: S): ActResult
   words(s: S): {goal: string; hint: string}
   meter(s: S): number
+  /** the playfield in pixels (default 640×480); a portrait field fills a phone the way the close-up scenes do */
+  px?: {w: number; h: number}
   /** the act's clock: seconds it runs at most (the last seconds pulse on the card) */
   limit?(s: S): number
   /** clean / scrappy / missed (default: from the grade and how far the meter got) */

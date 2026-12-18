@@ -7,13 +7,15 @@ import {clubGoals,goalDeal,goalPool,judgeGoal,cleanTouches} from '@/lib/clubs/go
 import {meetingsBetween,tallyOf} from '@/lib/fixtures/meetings'
 import {playableLineups} from '@/lib/game/lineup'
 import {eligibleGoalRecords} from '@/lib/game/goal'
+// these tests load whole club packs: on the CI runner they passed 5 s (red on main too, run 48736138894)
+vi.setConfig({testTimeout:120_000})
 
 /** Hapoel Tel Aviv is the model club: every gate The Worker plays must open in the hub from the same masters. */
 describe('Hapoel Tel Aviv — Worker parity in the hub',()=>{
  it('opens all thirteen shared gates READY',async()=>{
   const d=(await loadClub('hapoel-tel-aviv'))!.data
   for(const g of SHARED_GATES)expect(gateAvailability(d,g.key).state,g.key).toBe('READY')
- })
+ },120_000) // loads the whole club pack: the club-loading timeout (CI 5 s was not enough)
  it('deals exactly the native playable line-ups, with the source\'s own decoys first',async()=>{
   const d=(await loadClub('hapoel-tel-aviv'))!.data,ms=lineupMatches(d)
   // the hub deals every line-up The Worker plays, and the verified line-ups the daily research added since (22.11.2026)

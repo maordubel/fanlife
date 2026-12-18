@@ -7,7 +7,7 @@ export const EVALUATION_FILES = ['./scripts/master/local-bootstrap.sql', './supa
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   // FAN LEAGUE became LEGENDS MANAGER (owner, 12.10.2026); its test careers were cleared, so every old link lands at the new door
-  async redirects() { return [{ source: '/all-football/fan-league/:path*', destination: '/all-football/legends', permanent: false }, { source: '/all-football/fan-league', destination: '/all-football/legends', permanent: false }, { source: '/master/stories', destination: '/master/admin?section=studio', permanent: false }, { source: '/sources', destination: '/credits', permanent: true }] },
+  async redirects() { return [{ source: '/all-football/fan-league/:path*', destination: '/all-football/legends', permanent: false }, { source: '/all-football/fan-league', destination: '/all-football/legends', permanent: false }, { source: '/master/stories', destination: '/master/admin?section=studio', permanent: false }, { source: '/master/admin/director', destination: '/master/admin?section=life&view=director', permanent: false }, { source: '/sources', destination: '/credits', permanent: true }] },
   // Static art is large and names are not versioned: a day in the browser, a week stale-while-revalidate (a replaced file shows within a day).
   async headers() {
     const art = [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }]
@@ -18,6 +18,9 @@ const nextConfig = {
     ]
   },
   reactStrictMode: true,
+  // every build's files carry its own id (?dpl=<sha>): a browser that once kept an error for a file (Cloudflare's
+  // browser TTL put max-age=14400 on Cloud Run's 429, 16.12.2026) asks for the next build's files afresh, never the kept error
+  ...(process.env.GITHUB_SHA ? { deploymentId: process.env.GITHUB_SHA.slice(0, 12) } : {}),
   // our own host (deploy/space) runs the standalone server; Vercel builds as before
   ...(process.env.NEXT_OUTPUT === 'standalone' ? { output: 'standalone' } : {}),
   experimental: {
@@ -50,6 +53,8 @@ const nextConfig = {
       { source: '/kit-archive', destination: '/kit-archive/index.html' },
       { source: '/kit-archive/:club', destination: '/kit-archive/:club/index.html' },
       { source: '/aek-kit-archive', destination: '/aek-kit-archive/index.html' },
+      // LIFE as its own installed app (17.12.2026): /life/<club> is the game inside the app's scope (/life). Files under /life/ match first.
+      { source: '/life/:club([a-z0-9-]+)', destination: '/clubs/:club/life' },
     ]
   },
   poweredByHeader: false,

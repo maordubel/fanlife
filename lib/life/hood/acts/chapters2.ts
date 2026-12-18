@@ -273,9 +273,19 @@ registerAct<Crowd>({
   meter: s => clamp(1 - Math.abs(s.who.x - 0.5 - s.view) / (CROWD.width - 1)),
   draw: (g, W, H, s, ink, now) => {
     g.fillStyle = ink.b2; g.fillRect(0, H * 0.15, W, H * 0.8)
+    // The treads scroll with the same view as the supporters.
+    g.fillStyle = ink.line
+    for (let i = 0; i < 9; i++) {
+      const y = H * (0.18 + i * 0.09)
+      g.fillRect(0, y, W, 2)
+      for (let n = -1; n < 9; n++) g.fillRect(n * 90 - ((s.view * W) % 90), y - 9, 64, 4)
+    }
     // the crowd sways, more as the kick-off nears (the rising beat): finding one face gets harder by the second
     const sway = (k: number) => Math.sin(now * (1.5 + (k % 5) * 0.2) + k) * 0.006 * (1 + 2 * Math.min(1, s.t / CROWD.limitS))
-    s.others.forEach((p, k) => { const x = p.x - s.view + sway(k); if (x > -0.05 && x < 1.05) { dot(g, W * x, H * p.y, 9, ink.dim); g.fillStyle = ink.b3; g.fillRect(W * x - 7, H * p.y + 8, 14, 18) } })
+    s.others.forEach((p, k) => { const x = p.x - s.view + sway(k); if (x > -0.05 && x < 1.05) { dot(g, W * x, H * p.y, 9, ink.dim); g.fillStyle = ink.b3; g.fillRect(W * x - 7, H * p.y + 8, 14, 18)
+      g.fillStyle = ink.bg; g.fillRect(W * x - 7, H * p.y - 7, 14, 4)
+      g.fillStyle = ink.cream; g.fillRect(W * x - 5, H * p.y - 1, 2, 2); g.fillRect(W * x + 3, H * p.y - 1, 2, 2)
+      if (k % 3 === 0) { g.fillStyle = ink.line; g.fillRect(W * x - 7, H * p.y + 15, 14, 4) } } })
     // the ones in the colour too: a hat, not his scarf (the detail he is looking for)
     s.decoys.forEach((p, k) => { const x = p.x - s.view + sway(k + 70); if (x > -0.05 && x < 1.05) { dot(g, W * x, H * p.y, 9, ink.dim); dot(g, W * x, H * p.y - 9, 6, ink.accent); g.fillStyle = ink.b3; g.fillRect(W * x - 7, H * p.y + 8, 14, 18) } })
     const x = s.who.x - s.view

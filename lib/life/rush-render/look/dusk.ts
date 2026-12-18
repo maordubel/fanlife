@@ -15,6 +15,10 @@ import type {VoxelSkin} from '@/lib/life/universal/skin'
 import type {Level} from '@/lib/life/rush/level'
 import {decadeOf, lampTone} from '../era'
 import {dressTown, shopTexture, shutterTexture, signMarks, type Front, type Town} from './town'
+import {coachwork, roadWheel, reflectStreet} from './vehicleFinish'
+import {ironwork} from './streetFinish'
+import {drapes, louvres} from './balconyFinish'
+import {districtOf} from './relief'
 import {townRow} from './townTable'
 import {balloonColours} from './balloons'
 import {yellowBanned} from '@/lib/brand/yellowBan'
@@ -61,6 +65,21 @@ function canvasTex(w: number, h: number, draw: (g: CanvasRenderingContext2D) => 
   const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d')!)
   const t = new THREE.CanvasTexture(c); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4
   return t
+}
+
+/** The real district's sky (lib/life/hood/district): the dome and the light it gives, the day's clock turning it
+ *  (look/daylight.ts), with none of the made-up street's own furniture: the district draws its own (look/district.ts). */
+export function dressSky(x: {scene: THREE.Scene; renderer: THREE.WebGLRenderer; lite: boolean; keep: <T extends {dispose(): void}>(t: T) => T}): Dusk {
+  const {scene, renderer, lite, keep} = x
+  const skyM = keep(skyMaterial()), skyG = keep(new THREE.SphereGeometry(1400, lite ? 24 : 40, lite ? 12 : 20))
+  const dome = new THREE.Mesh(skyG, skyM); dome.frustumCulled = false; dome.renderOrder = -100; scene.add(dome)
+  const envScene = new THREE.Scene(); envScene.add(new THREE.Mesh(skyG, skyM))
+  let envRt: THREE.WebGLRenderTarget | null = null
+  keep({dispose: () => { envRt?.dispose(); envRt = null }})
+  const bakeEnv = () => { try { const pm = new THREE.PMREMGenerator(renderer), rt = pm.fromScene(envScene, 0.03), old = envRt; scene.environment = rt.texture; envRt = rt; pm.dispose(); old?.dispose() } catch { /* the lamps still light it */ } }
+  bakeEnv(); scene.environmentIntensity = 0.7
+  return {sky: skyM, wet: [], bakeEnv, front: [], ground: new THREE.Group(), resize() {}, mirrorEvery() {}, mirrorHold() {}, onFronts() {}, blockers: () => [],
+    update(_sim, _t, _dt, cam) { dome.position.copy(cam) }}
 }
 
 const SKY_STOPS: [number, string][] = [[0, '#f0a878'], [0.045, '#d9929a'], [0.15, '#8d86ad'], [0.34, '#456aa6'], [0.62, '#1f3a7c'], [1, '#0c1a4c']]
@@ -172,7 +191,9 @@ export function dressDusk(x: DuskCtx): Dusk {
   { const worn = keep(canvasTex(16, 128, g => { g.fillStyle = '#fff'; g.fillRect(0, 0, 16, 128); for (let i = 0; i < 90; i++) { g.fillStyle = `rgba(0,0,0,${0.4 + rnd() * 0.6})`; g.fillRect(rnd() * 16, rnd() * 128, 2 + rnd() * 6, 2 + rnd() * 10) } }, false))
     const n = Math.floor(span / 4), edge = instanced(box, std('#cfcabd', {roughness: 0.55, alphaMap: worn, transparent: true, depthWrite: false}), n * 2)
     for (let k = 0; k < n; k++) for (const [j, s] of [-1, 1].entries()) put(edge, k * 2 + j, s * (half - 0.45), 0.012, zTop + 30 - k * 4, 0.12, 0.01, 2.4)
-    const mh = instanced(keep(new THREE.CylinderGeometry(0.4, 0.4, 0.02, 18)), std('#2c2e34', {metalness: 0.7, roughness: 0.4}), 14)
+    const mh = instanced(keep(new THREE.CylinderGeometry(0.4, 0.4, 0.02, 18)), std(districtOf(x.clubId) ? '#ffffff' : '#2c2e34', {
+      map: districtOf(x.clubId) ? keep(canvasTex(128, 128, g => ironwork(g, true))) : null, metalness: .7, roughness: .4
+    }), 14)
     for (let k = 0; k < 14; k++) put(mh, k, (rnd() - 0.5) * 8, 0.015, zTop - 8 - k * 24)
     const patch = instanced(box, std('#15161a', {roughness: 0.35}), 16)
     for (let k = 0; k < 16; k++) put(patch, k, (rnd() - 0.5) * 10, 0.01, zTop - 4 - rnd() * (zTop - goalZ), 1.2 + rnd() * 2.4, 0.01, 2 + rnd() * 4) }
@@ -227,6 +248,7 @@ export function dressDusk(x: DuskCtx): Dusk {
     add(new THREE.LineSegments(wg, keep(new THREE.LineBasicMaterial({color: '#1c1b22'})))) }
 
   /* ---- facades: cornices, pilasters, rooftops, balconies, awnings, lit shop fronts ---- */
+  const fallbackDetails: THREE.InstancedMesh[] = []
   { const B = x.blocks
     const cornice = instanced(box, std('#d9d1c4'), B.length), tank = instanced(keep(new THREE.CylinderGeometry(0.9, 0.9, 1.7, 10)), std('#6d727c'), B.length * 2), acs = instanced(box, std('#8a8f98'), B.length * 3)
     const pil = instanced(box, std('#b9b0a2'), B.length * 2)
@@ -235,8 +257,8 @@ export function dressDusk(x: DuskCtx): Dusk {
     const balG = keep(mergeGeometries([bal, ...rails])!)
     const nBal = B.reduce((a, b) => a + Math.floor(b.h / 3.2) * Math.floor(b.w / 2.6), 0)
     const bals = instanced(balG, std('#2d3038', {roughness: 0.6}), Math.ceil(nBal * 0.4))
-    const shops = instanced(keep(new THREE.PlaneGeometry(1, 1)), keep(new THREE.MeshBasicMaterial({color: '#ffffff', map: keep(shopTexture(rnd)), toneMapped: false})), B.length)
-    const shut = instanced(keep(new THREE.PlaneGeometry(1, 1)), std('#ffffff', {map: keep(shutterTexture(rnd)), roughness: 0.6, metalness: 0.3}), B.length); let hi = 0
+    const shops = instanced(keep(new THREE.PlaneGeometry(1, 1)), keep(new THREE.MeshBasicMaterial({color: '#ffffff', map: keep(shopTexture(rnd, x.clubId)), toneMapped: false})), B.length)
+    const shut = instanced(keep(new THREE.PlaneGeometry(1, 1)), std('#ffffff', {map: keep(shutterTexture(rnd, x.clubId)), roughness: 0.6, metalness: 0.3}), B.length); let hi = 0
     // awning: slats alternating the club's colour and cream, baked as vertex colours
     const slat = (col: string, z0: number) => { const g = new THREE.BoxGeometry(1.7, 0.08, 0.48).translate(0, 0, z0); const c = C(col), n = g.attributes.position!.count, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) a.set([c.r, c.g, c.b], i * 3); g.setAttribute('color', new THREE.BufferAttribute(a, 3)); return g }
     const awnG = (a: string) => keep(mergeGeometries([0, 1, 2, 3, 4, 5].map(k => slat(k % 2 ? '#efe6da' : a, (k - 2.5) * 0.48)))!)
@@ -257,6 +279,7 @@ export function dressDusk(x: DuskCtx): Dusk {
         q.setFromEuler(e.set(0, s > 0 ? Math.PI : 0, s * 0.25 * (s > 0 ? -1 : 1))); void idx
         im.setMatrixAt(idx, m4.compose(p3.set(s * (walk - 0.85), 2.75, zz), q, s3.set(1, 1, 1))) } }
     }
+    fallbackDetails.push(bals)
     cornice.count = ci; tank.count = ti; acs.count = ai; pil.count = pi; bals.count = bi; shops.count = si; shut.count = hi; awnA.count = a1; awnB.count = a2
     front.push(cornice, tank, acs, pil, bals, shops, shut) }
 
@@ -280,22 +303,47 @@ export function dressDusk(x: DuskCtx): Dusk {
           #endif`)
         sh.fragmentShader = 'varying float vWy;\n' + sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
           diffuseColor.rgb *= mix(0.5, 1.0, smoothstep(0.0, 4.5, vWy)) * (0.85 + 0.15 * smoothstep(8.0, 20.0, vWy));
+          ${districtOf(x.clubId) ? `
+          // A narrow occlusion band beneath each projecting slab, even on lite.
+          float belowSlab = mod(4.2 - vWy, 3.1);
+          float shelter = (1.0 - smoothstep(0.0, 0.68, belowSlab)) * smoothstep(3.2, 4.0, vWy);
+          diffuseColor.rgb *= 1.0 - 0.19 * shelter;
+          #ifdef USE_MAP
+            // Offset plaster wear so repeating wall tiles read less uniformly at eye level.
+            vec3 wash = texture2D(map, vMapUv * 0.37 + vec2(0.19, 0.63)).rgb;
+            float patina = dot(wash, vec3(0.30, 0.55, 0.15));
+            diffuseColor.rgb *= mix(0.83, 1.08, patina);
+          #endif` : ''}
           diffuseColor.rgb *= vec3(${tint.r.toFixed(3)}, ${tint.g.toFixed(3)}, ${tint.b.toFixed(3)});`)
       }
-      m.customProgramCacheKey = () => 'dusk-facade-' + TROW.town; m.needsUpdate = true
+      m.customProgramCacheKey = () => 'dusk-facade-' + TROW.town + (districtOf(x.clubId) ? '-weathered' : ''); m.needsUpdate = true
     }
     const B = x.blocks, rows: {s: number; px: number; py: number; pz: number}[] = []
     for (const b of B) { const s = Math.sign(b.x); for (let fl = 1; fl * 3.2 + 1 < b.h; fl++) for (let k = 0; k < Math.floor(b.w / 2.6); k++) rows.push({s, px: s * (walk - 0.04), py: fl * 3.2 + 0.4, pz: b.z + b.w / 2 - 1.3 - k * 2.6}) }
     const fb = (w: number, h: number, d: number, px: number, py: number, pz: number) => new THREE.BoxGeometry(w, h, d).translate(px, py, pz)
     const frameG = keep(mergeGeometries([fb(1.42, 0.09, 0.14, 0, 0.84, 0.06), fb(1.42, 0.09, 0.14, 0, -0.84, 0.06), fb(0.09, 1.7, 0.14, -0.66, 0, 0.06), fb(0.09, 1.7, 0.14, 0.66, 0, 0.06), fb(0.05, 1.6, 0.06, 0, 0, 0.03), fb(1.62, 0.09, 0.3, 0, -0.93, 0.15)])!)
     const frames = instanced(frameG, std(x.allowed([TROW.facade.frames])[0] ?? '#e4ddd0', {roughness: 0.7}), rows.length)
-    const shutG = keep(mergeGeometries([fb(0.5, 1.6, 0.05, -0.98, 0, 0.05), fb(0.5, 1.6, 0.05, 0.98, 0, 0.05)])!), shutters = instanced(shutG, std('#ffffff', {roughness: 0.8}), rows.length)
+    const shutG = keep(mergeGeometries([fb(0.5, 1.6, 0.05, -0.98, 0, 0.05), fb(0.5, 1.6, 0.05, 0.98, 0, 0.05)])!), shutters = instanced(shutG, std('#ffffff', {map: districtOf(x.clubId) ? keep(canvasTex(96, 256, louvres)) : null, roughness: 0.8}), rows.length)
     const acG = keep(new THREE.BoxGeometry(0.8, 0.5, 0.45)), acu = instanced(acG, std('#c9ccd2', {roughness: 0.6}), rows.length)
     const shCols = x.allowed([...TROW.facade.shutters]), shP = shCols.length ? 0.3 : 0; let fi = 0, si = 0, ai = 0
     for (const r of rows) { put(frames, fi++, r.px, r.py, r.pz, 1, 1, 1, -r.s * Math.PI / 2)
       if (rnd() < shP) { put(shutters, si, r.px, r.py, r.pz, 1, 1, 1, -r.s * Math.PI / 2); shutters.setColorAt(si, C(pick(shCols))); si++ }
       if (rnd() < 0.1) put(acu, ai++, r.px - r.s * 0.4, r.py - 1.35, r.pz, 1, 1, 1, -r.s * Math.PI / 2) }
     frames.count = fi; shutters.count = si; acu.count = ai; front.push(frames, shutters, acu)
+    if (districtOf(x.clubId) && rows.length) {
+      const cloth = keep(canvasTex(160, 200, drapes))
+      const curtains = instanced(keep(new THREE.PlaneGeometry(1.23, 1.59)),
+        std('#ffffff', {map: cloth, alphaTest: .5, roughness: 1, emissive: '#35291f', emissiveMap: cloth}), rows.length)
+      let count = 0
+      for (const r of rows) {
+        const phase = Math.sin(r.pz * 7 + r.py * 4 + r.s)
+        if (phase < .22) continue
+        put(curtains, count, r.px - r.s * .047, r.py, r.pz, 1, 1, 1, -r.s * Math.PI / 2)
+        curtains.setColorAt(count++, C(phase > .8 ? '#fbf7f2' : '#c4ccd5'))
+      }
+      curtains.count = count
+      front.push(curtains)
+    }
     // drainpipes and cables between the facades
     const pipes = instanced(keep(new THREE.CylinderGeometry(0.06, 0.06, 1, 8)), std('#6a6a70', {metalness: 0.4}), B.length)
     B.forEach((b, i) => put(pipes, i, Math.sign(b.x) * (walk - 0.12), b.h / 2, b.z - b.w / 2 + 0.95, 1, b.h, 1)); front.push(pipes)
@@ -307,7 +355,8 @@ export function dressDusk(x: DuskCtx): Dusk {
     for (const r of rows) if (r.py > 4 && rnd() < 0.18) { const o = -r.s * 0.95
       if (green && pn < 258 && rnd() < 0.6) { put(pl, pn++, r.px + o, r.py - 0.2, r.pz - 0.4, 1, 1.2, 1); put(pl, pn++, r.px + o, r.py - 0.2, r.pz + 0.4, 1, 1.2, 1) }
       else if (ln2 < 120) { put(ln, ln2, r.px + o, r.py + 0.1, r.pz, 1, 1, 1, -r.s * Math.PI / 2); ln.setColorAt(ln2, C(pick(lc))); ln2++ } }
-    pl.count = pn; ln.count = ln2; front.push(pl, ln) }
+    // Keep the legacy draws for fallback towns only. Consume the same random stream.
+    pl.count = pn; ln.count = ln2; front.push(pl, ln); fallbackDetails.push(pl, ln) }
 
   /* ---- street furniture: bins, benches, scooters, bus stops; bay lines and contact shadows ---- */
   const blobT = keep(canvasTex(64, 64, g => { const r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(0,0,0,.7)'); r.addColorStop(0.6, 'rgba(0,0,0,.35)'); r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64) }, false))
@@ -334,14 +383,18 @@ export function dressDusk(x: DuskCtx): Dusk {
   function fb2(w: number, h: number, d: number, px: number, py: number, pz: number) { return new THREE.BoxGeometry(w, h, d).translate(px, py, pz) }
 
   /* ---- cars: one extruded body, parked along the kerbs and a few rolling slowly ---- */
+  const detailedCars = !!districtOf(x.clubId)
   const carShape = new THREE.Shape(), boxy = kit.car === 'car-boxy'
   // a car of the year: before the mid 90s a three-box saloon, flat bonnet, upright glass and square corners; after, the rounded one
   if (boxy) carShape.moveTo(-2.2, 0.35).lineTo(-2.2, 1.0).lineTo(-1.15, 1.02).lineTo(-0.95, 1.46).lineTo(0.62, 1.46).lineTo(0.92, 1.04).lineTo(2.2, 1.0).lineTo(2.2, 0.35).lineTo(-2.2, 0.35)
   else carShape.moveTo(-2.2, 0.35).lineTo(-2.2, 0.85).quadraticCurveTo(-2.2, 1.0, -2.0, 1.03).lineTo(-1.2, 1.06).lineTo(-0.9, 1.38).quadraticCurveTo(-0.8, 1.5, -0.5, 1.5).lineTo(0.5, 1.5).quadraticCurveTo(0.8, 1.5, 1.0, 1.36).lineTo(1.35, 1.06).lineTo(2.05, 0.96).quadraticCurveTo(2.25, 0.9, 2.25, 0.75).lineTo(2.25, 0.35).lineTo(-2.2, 0.35)
   const bodyG = keep(new THREE.ExtrudeGeometry(carShape, {depth: 1.5, bevelEnabled: true, bevelSize: boxy ? 0.04 : 0.12, bevelThickness: boxy ? 0.04 : 0.12, bevelSegments: 2, curveSegments: 6}).translate(0, 0, -0.75))
-  const glassS = new THREE.Shape(); glassS.moveTo(-0.85, 1.1).lineTo(-0.6, 1.43).lineTo(0.5, 1.43).lineTo(0.92, 1.3).lineTo(1.22, 1.1)
-  const glassG = keep(new THREE.ExtrudeGeometry(glassS, {depth: 1.62, bevelEnabled: false}).translate(0, 0, -0.81))
-  const wheelG = keep(new THREE.CylinderGeometry(0.34, 0.34, 0.24, 14).rotateX(Math.PI / 2))
+  const glassS = new THREE.Shape()
+  if (detailedCars && boxy) glassS.moveTo(-1.05,1.075).lineTo(-.885,1.415).lineTo(.565,1.415).lineTo(.836,1.075)
+  else if (detailedCars) glassS.moveTo(-1.08,1.075).lineTo(-.786,1.397).lineTo(.62,1.445).lineTo(.92,1.33).lineTo(1.205,1.075)
+  else glassS.moveTo(-0.85, 1.1).lineTo(-0.6, 1.43).lineTo(0.5, 1.43).lineTo(0.92, 1.3).lineTo(1.22, 1.1)
+  const glassG = keep(new THREE.ExtrudeGeometry(glassS, {depth: detailedCars ? (boxy ? 1.594 : 1.754) : 1.62, bevelEnabled: false}).translate(0, 0, detailedCars ? (boxy ? -.797 : -.877) : -.81))
+  const wheelG = keep(detailedCars ? roadWheel(lite) : new THREE.CylinderGeometry(0.34, 0.34, 0.24, 14).rotateX(Math.PI / 2))
   const carCols = x.allowed([...lampC.cars, '#7a7f89', '#1d1f24']); scene.userData.duskCars = true; scene.userData.carEra = kit.car
   type Car = {x: number; z: number; dir: -1 | 1; v: number; moving: boolean; col: string; lit: boolean}
   const cars: Car[] = []
@@ -350,8 +403,18 @@ export function dressDusk(x: DuskCtx): Dusk {
     for (let k = 0; k < (lite ? 3 : 5); k++) { const dir: -1 | 1 = k % 2 ? 1 : -1; cars.push({x: dir < 0 ? 2.6 : -2.6, z: -60 - k * 52, dir, v: 4.5 + rnd() * 2, moving: true, col: pick(carCols), lit: true}) } }
   const N = cars.length
   const bodyM = instanced(bodyG, keep(new THREE.MeshStandardMaterial({color: '#ffffff', roughness: 0.28, metalness: 0.55})), N); bodyM.userData.era = boxy ? 'car-boxy' : 'car-round'
-  const glassM = instanced(glassG, keep(new THREE.MeshStandardMaterial({color: '#0b0e18', roughness: 0.08, metalness: 0.9})), N)
-  const wheelM = instanced(wheelG, std('#101114', {roughness: 0.9}), N * 4)
+  const glassM = instanced(glassG, keep(new THREE.MeshStandardMaterial(detailedCars
+    ? {color:'#324858',roughness:.21,metalness:.28}
+    : {color: '#0b0e18', roughness: 0.08, metalness: 0.9})), N)
+  const trimM = detailedCars ? instanced(keep(coachwork(boxy,lite)),std('#ffffff',{vertexColors:true,roughness:.4,metalness:.16}),N) : null
+  if (trimM && !lite) {
+    reflectStreet(trimM.material as THREE.MeshStandardMaterial, true)
+    reflectStreet(glassM.material as THREE.MeshStandardMaterial, false)
+  }
+  const spin = new Float32Array(N), braking = new Uint8Array(N)
+  const axle = new THREE.Matrix4(), rotation = new THREE.Matrix4()
+  const lit = new THREE.Color(1,1,1), dark = new THREE.Color(.045,.045,.045), stop = new THREE.Color(2.4,2.4,2.4)
+  const wheelM = instanced(wheelG, std(detailedCars ? '#ffffff' : '#101114', {roughness: .8, vertexColors: detailedCars}), N * 4)
   const lampG = keep(new THREE.BoxGeometry(0.08, 0.14, 0.34))
   const headM = instanced(lampG, keep(new THREE.MeshBasicMaterial({color: HDR('#fff0e0', 4), toneMapped: false})), N * 2)
   const tailC = '#ff3a2a'
@@ -363,16 +426,30 @@ export function dressDusk(x: DuskCtx): Dusk {
   const toWorld = (c: Car, lx: number, lz: number): [number, number] => c.dir < 0 ? [c.x + lz, c.z - lx] : [c.x - lz, c.z + lx]
   const layout = () => cars.forEach((c, i) => {
     const yaw = c.dir < 0 ? Math.PI / 2 : -Math.PI / 2
-    put(bodyM, i, c.x, 0, c.z, 1, 1, 1, yaw); put(glassM, i, c.x, 0, c.z, 1, 1, 1, yaw); put(blobs, i, c.x, 0.03, c.z, 5.4, 1, 2.7, 0)
-    ;([[1.3, 0.8], [1.3, -0.8], [-1.3, 0.8], [-1.3, -0.8]] as const).forEach(([lx, lz], k) => { const [wx, wz] = toWorld(c, lx, lz); put(wheelM, i * 4 + k, wx, 0.34, wz, 1, 1, 1, yaw) })
-    ;([0.58, -0.58] as const).forEach((lz, k) => { const [hx, hz] = toWorld(c, 2.24, lz); put(headM, i * 2 + k, hx, 0.82, hz, 1, 1, 1, yaw); const [tx, tz] = toWorld(c, -2.22, lz); put(tailM, i * 2 + k, tx, 0.9, tz, 1, 1, 1, yaw)
+    put(bodyM, i, c.x, 0, c.z, 1, 1, 1, yaw); put(glassM, i, c.x, 0, c.z, 1, 1, 1, yaw); put(blobs, i, c.x, 0.03, c.z, 5.4, 1, 2.7, detailedCars ? yaw : 0)
+    if (trimM) put(trimM,i,c.x,0,c.z,1,1,1,yaw)
+    ;([[1.3, 0.8], [1.3, -0.8], [-1.3, 0.8], [-1.3, -0.8]] as const).forEach(([lx, lz], k) => { const [wx, wz] = toWorld(c, lx, lz); put(wheelM, i * 4 + k, wx, 0.34, wz, 1, 1, 1, yaw)
+      if (detailedCars && c.moving) {
+        wheelM.getMatrixAt(i*4+k, axle)
+        wheelM.setMatrixAt(i*4+k, axle.multiply(rotation.makeRotationZ(spin[i]!)))
+      }
+    })
+    ;([0.58, -0.58] as const).forEach((lz, k) => { const [hx, hz] = toWorld(c, detailedCars ? (boxy ? 2.28 : 2.41) : 2.24, lz); put(headM, i * 2 + k, hx, 0.82, hz, 1, 1, 1, yaw); const [tx, tz] = toWorld(c, detailedCars ? (boxy ? -2.28 : -2.36) : -2.22, lz); put(tailM, i * 2 + k, tx, detailedCars ? .845 : .9, tz, 1, 1, 1, yaw)
+      if (detailedCars) { headM.setColorAt(i*2+k,c.lit ? lit : dark); tailM.setColorAt(i*2+k,braking[i] ? stop : c.lit ? lit : dark) }
       const [gx, gz] = toWorld(c, 2.6, lz); headGl.set(c.lit ? [gx, 0.85, gz] : [0, -50, 0], i * 6 + k * 3); tailGl.set(c.lit ? [tx, 0.9, tz] : [0, -50, 0], i * 6 + k * 3) })
   })
   const blobs = instanced(keep(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2)), keep(new THREE.MeshBasicMaterial({map: blobT, transparent: true, depthWrite: false, fog: false})), N)
   { const bays = cars.filter(c => !c.moving), bl = instanced(box, std('#d8d3c8', {roughness: 0.5}), bays.length * 2)
-    bays.forEach((c, i) => { for (const [j, d] of [-1, 1].entries()) put(bl, i * 2 + j, c.x - Math.sign(c.x) * 0.2, 0.012, c.z + d * 2.7, 2.3, 0.01, 0.1) }) }
+    let lines = 0
+    for (const c of bays) for (const d of [-1, 1]) {
+      const z = c.z + d * 2.7
+      if (detailedCars && d > 0 && bays.some(b => b !== c && b.x === c.x && b.z > c.z && b.z - c.z < 7.5)) continue
+      put(bl, lines++, c.x - Math.sign(c.x) * .2, .012, z, 2.3, .01, .1)
+    }
+    bl.count = lines
+  }
   layout()
-  const carDirty = () => { for (const m of [bodyM, glassM, wheelM, headM, tailM, blobs]) m.instanceMatrix.needsUpdate = true; (headPts.geometry.attributes.position as THREE.BufferAttribute).needsUpdate = true; (tailPts.geometry.attributes.position as THREE.BufferAttribute).needsUpdate = true }
+  const carDirty = () => { if (trimM) trimM.instanceMatrix.needsUpdate = true; if(tailM.instanceColor) tailM.instanceColor.needsUpdate = true; for (const m of [bodyM, glassM, wheelM, headM, tailM, blobs]) m.instanceMatrix.needsUpdate = true; (headPts.geometry.attributes.position as THREE.BufferAttribute).needsUpdate = true; (tailPts.geometry.attributes.position as THREE.BufferAttribute).needsUpdate = true }
   if (bodyM.instanceColor) bodyM.instanceColor.needsUpdate = true; carDirty()
 
   /* ---- stalls with lit striped awnings and balloons ---- */
@@ -436,8 +513,10 @@ export function dressDusk(x: DuskCtx): Dusk {
   /* ---- the town: its own balconies on every front, its pavement, trees, kiosk and cafés, and the life in it (town.ts) ---- */
   let town: Town | null = null
   try {
-    town = dressTown({scene: group, level, town: townId, clubId: x.clubId ?? '', lite, year, keep, rnd, glowTex, banned: x.banned, taken})
+    town = dressTown({scene: group, level, town: townId, row: districtOf(x.clubId) ? TROW : undefined, clubId: x.clubId ?? '', lite, year, keep, rnd, glowTex, banned: x.banned, taken})
     town.fronts(x.blocks.map(b => ({s: Math.sign(b.x), zc: b.z, W: b.w, H: b.h, floors: Math.max(1, Math.floor((b.h - 1) / 3.2))})))
+    // Retire fallback balconies only once the local architecture is built.
+    if (districtOf(x.clubId)) for (const mesh of fallbackDetails) mesh.count = 0
   } catch { town = null }
 
   const resize = (w: number, h: number) => refl.getRenderTarget().setSize(Math.max(64, Math.floor(w * mirrorScale)), Math.max(64, Math.floor(h * mirrorScale)))
@@ -452,8 +531,9 @@ export function dressDusk(x: DuskCtx): Dusk {
       town?.update(sim, t, dt)
       mat.uniforms.uTime!.value = t; overlays.forEach(o => { (o.material as THREE.ShaderMaterial).uniforms.uTime!.value = t })
       // slow cars brake for whoever stands ahead of them
-      for (const c of cars) { if (!c.moving) continue
+      for (let i = 0; i < cars.length; i++) { const c = cars[i]!; if (!c.moving) continue
         const ahead = (sim.z - c.z) * -c.dir, lat = Math.abs(sim.x - c.x), brake = ahead > 0 && ahead < 14 && lat < 3 ? Math.max(0, (ahead - 5) / 9) : 1
+        if (detailedCars) { spin[i] = (spin[i]! - c.v * brake * dt / .34) % (2 * Math.PI); braking[i] = brake < .98 ? 1 : 0 }
         c.z += c.dir * c.v * brake * dt; if (c.z < goalZ + 40) c.z = -40; if (c.z > -40) c.z = goalZ + 40 }
       layout(); carDirty()
     },

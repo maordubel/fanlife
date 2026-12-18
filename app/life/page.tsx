@@ -7,5 +7,5 @@ import {DEFAULT_CLUB} from '@/lib/master/registry'
  * on the main host it opens the house club's. The address stays closed to the public: `/clubs/<id>/life` is a LIFE path.
  */
 export default function Page(): never {
-  redirect(`/clubs/${DEFAULT_CLUB}/life`)
+  redirect(`/life/${DEFAULT_CLUB}`)
 }

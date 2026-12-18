@@ -1,0 +1,33 @@
+# LIFE · the city district: screenshots of the hood on the real streets (Tel Aviv, Athens) for the owner's review.
+name: LIFE city shots
+on:
+  push:
+    branches: [claude/life-city-walk]
+permissions:
+  contents: write
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      NODE_OPTIONS: --max-old-space-size=9216
+      NEXT_PUBLIC_FAN_LIFE_EVALUATION: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22', cache: npm}
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Shots
+        timeout-minutes: 60
+        run: node scripts/qa/life-city-shots.mjs
+        env: {QA_OUT: /tmp/life-city}
+      - name: Push the shots
+        if: always()
+        run: |
+          B="life-city-shots"
+          mkdir -p /tmp/life-city && cd /tmp/life-city && git init -q && git checkout -q -b "$B"
+          git config user.name "life-city" && git config user.email "actions@github.com"
+          git add -A && git commit -qm "city shots ${{ github.sha }}" || exit 0
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" "$B"

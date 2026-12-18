@@ -70,6 +70,8 @@ export async function call<T=Record<string,unknown>>(name:string,args?:Record<st
  }catch{return {ok:false,error:'The album is not answering right now. Nothing was lost — try again in a moment.'}}
 }
 export const readMe=()=>call<Me>('worker_album_me')
+/** the stickers signed for this fan in LIFE (worker_album_signed): the album draws the man's signature on them */
+export const readSigned=()=>call<string[]>('worker_album_signed')
 
 /**
  * One album (owner, 18.11.2026): the clubs open to the public ARE the album. The database draws packets only from the

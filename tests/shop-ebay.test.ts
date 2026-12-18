@@ -73,7 +73,7 @@ describe('SKUs and the law',()=>{
  })
  it('names the business as maker and EU responsible person',()=>{
   const r=regulatoryOf({name:'Dubel Team',street:'1 Street',city:'Athens',postalCode:'10000',country:'GR',email:'a@b.c'})
-  expect(r.manufacturer.companyName).toBe('Dubel Team');expect(r.responsiblePersons[0]!.types).toEqual(['EUResponsiblePerson'])
+  expect(r.manufacturer.companyName).toBe('Dubel Team');expect(r.responsiblePersons[0]!.types).toEqual(['EU_RESPONSIBLE_PERSON'])
  })
  it('counts the month in Athens time',()=>{expect(monthKey(new Date('2026-11-30T23:30:00Z'))).toBe('2026-12')})
 })

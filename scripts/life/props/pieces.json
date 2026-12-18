@@ -1,0 +1,311 @@
+[
+ {
+  "id": "armchair",
+  "source": "ArmChair_01",
+  "tris": 1800,
+  "px": 512,
+  "use": "Dad's chair in the living room, its fabric in the family's cloth"
+ },
+ {
+  "id": "sofa",
+  "source": "Sofa_01",
+  "tris": 1800,
+  "px": 512,
+  "use": "the living-room sofa, its fabric in the decade's velour or weave"
+ },
+ {
+  "id": "sofa-leather",
+  "source": "sofa_02",
+  "tris": 1800,
+  "px": 512,
+  "use": "the club office and the press room"
+ },
+ {
+  "id": "coffee-table",
+  "source": "WoodenTable_01",
+  "tris": 1300,
+  "px": 256,
+  "use": "the low table in front of the sofa, 1975-2002"
+ },
+ {
+  "id": "coffee-table-round",
+  "source": "coffee_table_round_01",
+  "tris": 1800,
+  "px": 512,
+  "use": "the low table from 2003 on"
+ },
+ {
+  "id": "vitrine",
+  "source": "vintage_cabinet_01",
+  "tris": 2200,
+  "px": 512,
+  "use": "the glass cabinet of the good plates (grandmother's flat, the family's living room)"
+ },
+ {
+  "id": "dresser",
+  "source": "painted_wooden_cabinet",
+  "tris": 1800,
+  "px": 512,
+  "use": "the sideboard the radio stands on, painted in the house's wood"
+ },
+ {
+  "id": "bookshelf",
+  "source": "wooden_bookshelf_worn",
+  "tris": 1800,
+  "px": 512,
+  "use": "stock shelves behind kiosks and in back rooms"
+ },
+ {
+  "id": "tv-wood",
+  "source": "Television_01",
+  "tris": 700,
+  "px": 256,
+  "use": "the wooden CRT, 1975-1992"
+ },
+ {
+  "id": "tv-crt",
+  "source": "television_02",
+  "tris": 700,
+  "px": 256,
+  "use": "the grey CRT, 1990-2008"
+ },
+ {
+  "id": "clock",
+  "source": "wall_clock",
+  "tris": 700,
+  "px": 256,
+  "use": "the kitchen clock, the school clock, the office clock"
+ },
+ {
+  "id": "frame",
+  "source": "hanging_picture_frame_01",
+  "tris": 700,
+  "px": 256,
+  "use": "a hanging frame; the family photograph is painted onto its glass in code"
+ },
+ {
+  "id": "plant",
+  "source": "potted_plant_04",
+  "tris": 3047,
+  "px": 512,
+  "use": "a potted plant on sills and shelves"
+ },
+ {
+  "id": "side-table",
+  "source": "side_table_01",
+  "tris": 700,
+  "px": 256,
+  "use": "the small table beside Dad's chair"
+ },
+ {
+  "id": "pillows",
+  "source": "throw_pillows_01",
+  "tris": 700,
+  "px": 256,
+  "use": "cushions on the sofa from 2000 on"
+ },
+ {
+  "id": "vase",
+  "source": "ceramic_vase_01",
+  "tris": 700,
+  "px": 256,
+  "use": "a vase on the sideboard"
+ },
+ {
+  "id": "chair-white",
+  "source": "painted_wooden_chair_01",
+  "tris": 700,
+  "px": 256,
+  "use": "kitchen chairs"
+ },
+ {
+  "id": "chair-blue",
+  "source": "painted_wooden_chair_02",
+  "tris": 700,
+  "px": 256,
+  "use": "living-room and caf\u00e9 chairs, painted"
+ },
+ {
+  "id": "pot",
+  "source": "pot_enamel_01",
+  "tris": 700,
+  "px": 256,
+  "use": "the enamel pot on the stove"
+ },
+ {
+  "id": "jug",
+  "source": "jug_01",
+  "tris": 700,
+  "px": 256,
+  "use": "the flowered jug on the kitchen table"
+ },
+ {
+  "id": "kettle",
+  "source": "vintage_electric_kettle",
+  "tris": 1800,
+  "px": 256,
+  "use": "the kettle on the stove"
+ },
+ {
+  "id": "clay-pot",
+  "source": "planter_pot_clay",
+  "tris": 700,
+  "px": 256,
+  "use": "the basil pot on the kitchen sill"
+ },
+ {
+  "id": "ball",
+  "source": "football",
+  "tris": 700,
+  "px": 256,
+  "use": "the old leather balls in his toy box"
+ },
+ {
+  "id": "nightstand",
+  "source": "painted_wooden_nightstand",
+  "tris": 470,
+  "px": 256,
+  "use": "the night table by his bed"
+ },
+ {
+  "id": "walkman",
+  "source": "portable_cassette_player",
+  "tris": 700,
+  "px": 256,
+  "use": "the teenager's cassette player, 1984-2002"
+ },
+ {
+  "id": "a-board",
+  "source": "standing_chalkboard_01",
+  "tris": 770,
+  "px": 256,
+  "use": "the menu board outside kiosks and the hall's kiosk"
+ },
+ {
+  "id": "steel-shelves",
+  "source": "steel_frame_shelves_01",
+  "tris": 1800,
+  "px": 256,
+  "use": "stock racks in shops, kiosks and stores"
+ },
+ {
+  "id": "crate",
+  "source": "plastic_crate_02",
+  "tris": 1300,
+  "px": 256,
+  "use": "drink crates by kiosks and in stores; grey in the file, the room tints it",
+  "recolour": {
+   "hue": 0,
+   "sat": 0
+  }
+ },
+ {
+  "id": "box",
+  "source": "cardboard_box_01",
+  "tris": 700,
+  "px": 256,
+  "use": "stock boxes",
+  "recolour": {
+   "hue": 27,
+   "sat": 0.32
+  }
+ },
+ {
+  "id": "stationery",
+  "source": "stationery_supplies",
+  "tris": 986,
+  "px": 256,
+  "use": "pens and a pot on desks"
+ },
+ {
+  "id": "pub-table",
+  "source": "round_wooden_table_02",
+  "tris": 1800,
+  "px": 512,
+  "use": "standing tables in caf\u00e9s and pubs"
+ },
+ {
+  "id": "monobloc",
+  "source": "plastic_monobloc_chair_01",
+  "tris": 766,
+  "px": 256,
+  "use": "the white plastic chair of every kiosk, caf\u00e9 and balcony"
+ },
+ {
+  "id": "bench",
+  "source": "painted_wooden_bench",
+  "tris": 630,
+  "px": 256,
+  "use": "changing-room and hall benches"
+ },
+ {
+  "id": "stool",
+  "source": "metal_stool_02",
+  "tris": 718,
+  "px": 256,
+  "use": "kiosk and workshop stools"
+ },
+ {
+  "id": "wall-shelf",
+  "source": "painted_wooden_shelves",
+  "tris": 524,
+  "px": 256,
+  "use": "the small spice shelf in the kitchen"
+ },
+ {
+  "id": "basket",
+  "source": "wicker_basket_02",
+  "tris": 1202,
+  "px": 256,
+  "use": "the bread basket"
+ },
+ {
+  "id": "photo-stand",
+  "source": "standing_picture_frame_01",
+  "tris": 702,
+  "px": 256,
+  "use": "a standing photograph on a night table or desk"
+ },
+ {
+  "id": "kitchen-table",
+  "source": "painted_wooden_table",
+  "tris": 600,
+  "px": 256,
+  "use": "the kitchen table, painted in the kitchen's colour"
+ },
+ {
+  "id": "low-table",
+  "source": "small_wooden_table_01",
+  "tris": 1300,
+  "px": 256,
+  "use": "a low table in his room"
+ },
+ {
+  "id": "office-desk",
+  "source": "metal_office_desk",
+  "tris": 1300,
+  "px": 256,
+  "use": "club, ticket and newspaper office desks"
+ },
+ {
+  "id": "day-bed",
+  "source": "vintage_day_bed",
+  "tris": 1300,
+  "px": 256,
+  "use": "grandmother's day bed"
+ },
+ {
+  "id": "school-desk",
+  "source": "SchoolDesk_01",
+  "tris": 1300,
+  "px": 256,
+  "use": "the classroom desks"
+ },
+ {
+  "id": "school-chair",
+  "source": "SchoolChair_01",
+  "tris": 1300,
+  "px": 256,
+  "use": "the classroom chairs"
+ }
+]

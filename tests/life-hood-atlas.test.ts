@@ -33,8 +33,8 @@ describe('LIFE · the illustrated district map (round 4)', () => {
       for (const lot of [h.yard!.lot, h.court!.lot, h.hall!.lot]) expect(overlap(b, lot), 'a house on a place\'s lot').toBe(false)
     }
     expect(a.buildings.some(b => b.kind === 'school')).toBe(true)
-    expect(a.buildings.some(b => b.kind === 'hall')).toBe(true)                      // Hapoel's hall, on Hapoel's street only
-    expect(atlas(other, 1990).buildings.some(b => b.kind === 'hall')).toBe(false)
+    expect(a.buildings.some(b => b.kind === 'hall')).toBe(true)                      // Club-local identity, common footprint
+    expect(atlas(other, 1990).buildings.filter(b => b.kind === 'hall')).toHaveLength(1)
     expect(a.buildings.filter(b => b.kind === 'house').length).toBeGreaterThan(80)   // a town, not a diagram
   })
   it('draws the decade: the shelters, the phone box, the roofs and the cars of the street\'s year', () => {

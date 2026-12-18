@@ -27,7 +27,11 @@ describe('LIFE · cine — the screenplay\'s big nights staged in the engine', (
   })
 
   it('follows its chapter, at the age the chapter is lived: the boy is six at the first match, Dad is his father\'s age', () => {
-    for (const id of CINE_IDS) {
+    // the prologue is the documentary of the very first time, at five, before the first chapter (owner, 14.12.2026)
+    expect(CINE_AFTER.open).toBeNull(); expect(CINE_NIGHT.open).toBeNull(); expect(CINE_AGE.open).toBe(5); expect(cineFilm('open', ctx(null)).style).toBe('docu')
+    // the last away day follows the life's last chapter abroad
+    expect(CINE_AFTER['last-away']).toBe('last-away')
+    for (const id of CINE_IDS.filter(x => x !== 'open')) {
       const m = CINE_AFTER[id] ?? CINE_NIGHT[id]!
       expect(missionById(m), m).not.toBeNull()
       expect(CINE_AGE[id], id).toBe(missionById(m)!.age)

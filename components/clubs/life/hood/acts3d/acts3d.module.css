@@ -44,3 +44,11 @@
 .sprayWorld > div:not(.spraySurface), .sprayWorld > label { position: relative; z-index: 1; padding: 10px 12px; border-radius: 14px; background: var(--lg-glass-solid, var(--lg-navy)); }
 .spraySurface { flex: 1 1 auto; min-block-size: 38vh; position: relative; touch-action: none; cursor: crosshair; }
 @media (min-width: 900px) { .spraySurface { grid-column: 1; grid-row: 2 / span 3; min-block-size: 62vh; } }
+
+
+.wrap .pins{z-index:81}
+.reticle{position:absolute;transform:translate(-50%,-50%);inline-size:52px;block-size:52px;border-radius:50%;border:3px dashed var(--lg-cream);filter:drop-shadow(0 1px 3px var(--lg-navy))}
+.reticle[data-set=true]{border-style:solid;box-shadow:0 0 0 3px var(--lg-accent)}
+.reticle::after{content:'';position:absolute;inset:calc(50% - 4px);border-radius:50%;background:var(--lg-cream)}
+@media(max-width:959px){.wrap .pins .goalLive{font-size:1rem;inset-block-start:calc(var(--lg-safe-t,0px) + 72px)}}
+

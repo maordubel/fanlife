@@ -66,6 +66,12 @@ export function RumbleGame({club,version,locale,seed,wardrobe,playerCount,againH
   window.setTimeout(()=>setPhase('reveal'),reduced?700:1250)
  }
 
+ // A LIFE cafe round is the ordinary Gate 9 match in a same-origin frame.
+ useEffect(()=>{
+  if(phase!=='result'||!script||window.parent===window)return
+  const ticket=window.name.startsWith('life-cafe-')?window.name.slice(10):null
+  if(ticket)window.parent.postMessage({type:'life:full-time',ticket,club,us:script.final.us,them:script.final.them},location.origin)
+ },[phase,script,club])
  if(phase==='result'&&script)return <div ref={root}><RecordRun club={club} gate="royal-rumble" run={`royal-rumble:${version}:${seed}:${chosen.map(c=>c?.id).join(',')}`} score={script.final.us}/><RumbleFullTime script={script} copy={copy} wardrobe={wardrobe} againHref={againHref} recent={recent} club={club} seed={seed} vs={vs} duel={duel}/><RumbleChallenge club={club} seed={seed} picks={chosen.map(c=>c!.id)} locale={locale}/></div>
  if((phase==='reveal'||phase==='match')&&script)return <div ref={root} className={s.game} data-phase="show">
   {phase==='reveal'?<RumbleReveal script={script} step={step} onStep={setStep} onDone={()=>setPhase('match')} wardrobe={wardrobe} copy={copy} reduced={reduced}/>

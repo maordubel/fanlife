@@ -28,8 +28,8 @@ describe('the human kit', () => {
     const have = glb('clips/clips.glb').animations!.map(a => a.name)
     for (const c of ['idle', 'walk', 'run', 'carry', 'talk_1', 'talk_2', 'talk_3', 'wave', 'cheer', 'sit', 'crouch_to_child', 'hand_on_shoulder', 'hug']) expect(have).toContain(c)
   })
-  it('a phone downloads five bodies and the clips: under 7 MB', () => {
-    const bytes = CAST_LITE.reduce((s, c) => s + statSync(`public/life/assets/cast/${c}.glb`).size, 0) + statSync('public/life/assets/clips/clips.glb').size
+  it('a phone downloads five bodies and the clips (the library\'s walks and actions included): under 7 MB', () => {
+    const bytes = CAST_LITE.reduce((s, c) => s + statSync(`public/life/assets/cast/${c}.glb`).size, 0) + statSync('public/life/assets/clips/clips.glb').size + statSync('public/life/assets/clips/ual.glb').size
     expect(bytes).toBeLessThan(7 * 1024 * 1024)
     for (const c of CAST) expect(CAST_LITE).toContain(STAND_IN[c])
   })

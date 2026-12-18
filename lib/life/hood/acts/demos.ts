@@ -11,6 +11,7 @@ import {DIAL, holeAt, holeIndex, needTurn, pileX, stkX, STK, KIT} from './cards'
 import {POCKET, NEEDED, jobX, YES} from './last'
 import {SPOT} from './chapters2'
 import {COLUMN} from './paths'
+import {goldDemo} from './demos-gold'
 
 /** one touch: down at the first point at `at` seconds, through the points over `dur`, up at the last */
 export type Stroke = {at: number; dur: number; pts: Pt[]}
@@ -87,6 +88,6 @@ export function demoOf(s: ActState): Stroke[] | null {
       const src = x.source as number, line = src === 0 ? 1 : 0, y = COLUMN.top + line * COLUMN.h + COLUMN.h / 2
       return [{at: 0.4, dur: 0.6, pts: [P(0.25, y), P(0.8, y)]}]
     }
-    default: return null
+    default: return goldDemo(s as unknown as {act: string} & Record<string, unknown>)
   }
 }

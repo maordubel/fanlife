@@ -16,5 +16,8 @@ export default defineConfig({
     environment: 'node',
     env: { NEXT_PUBLIC_FAN_LIFE_EVALUATION: 'false' },
     include: ['tests/**/*.test.ts'],
+    // many tests load a whole club pack (hundreds of JSON files): on a busy CI runner that alone passes the default 5 s.
+    // One honest limit for all of them instead of a timeout pasted onto each test as it goes red (14.12.2026: four in one run)
+    testTimeout: 60_000,
   },
 })

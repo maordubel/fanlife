@@ -367,6 +367,17 @@ export function dressFlat(c: Ctx): {update(sim: Sim, t: number, dt: number, endi
     g.fillStyle = rugC; g.fillRect(0, 0, w, h)
     g.fillStyle = rugS; g.fillRect(10, 10, w - 20, 6); g.fillRect(10, h - 16, w - 20, 6); g.fillRect(10, 10, 6, h - 20); g.fillRect(w - 16, 10, 6, h - 20)
     for (let i = 0; i < 5; i++) { const cx = 40 + i * 44, cy = h / 2; g.beginPath(); g.moveTo(cx, cy - 26); g.lineTo(cx + 18, cy); g.lineTo(cx, cy + 26); g.lineTo(cx - 18, cy); g.closePath(); g.fill(); g.fillStyle = rugC; g.beginPath(); g.moveTo(cx, cy - 12); g.lineTo(cx + 8, cy); g.lineTo(cx, cy + 12); g.lineTo(cx - 8, cy); g.closePath(); g.fill(); g.fillStyle = rugS }
+    for(const side of [-1,1]){
+      const cy=h/2+side*(level.house?.tv?51:56)
+      for(let x=36;x<w-30;x+=23){
+        g.save();g.translate(x,cy);g.rotate(Math.PI/4)
+        g.fillStyle=rugS;g.fillRect(-5,-5,10,10)
+        g.fillStyle=rugC;g.fillRect(-3,-3,6,6);g.restore()
+      }
+    }
+    g.fillStyle='#110d1526'
+    for(let i=0;i<h;i+=3)g.fillRect(0,i,w,1)
+    g.fillStyle=rugS
     for (let x = 24; x < w - 24; x += 12) { g.fillRect(x, 28, 6, 4); g.fillRect(x, h - 32, 6, 4) }
     for (let k = 0; k < 3000; k++) { g.fillStyle = `rgba(0,0,0,${seeded() * 0.1})`; g.fillRect(seeded() * w, seeded() * h, 2, 1) }
     // the fringe
@@ -492,6 +503,23 @@ export function dressFlat(c: Ctx): {update(sim: Sim, t: number, dt: number, endi
         // a box, a bowl, the shoe rack: a lid that tips back
         part.position.set(0, q.kind === 'toybox' ? 0.42 : 0.3, -0.2)
         add(box, q.kind === 'toybox' ? std(skin.p, {roughness: 0.7}) : oWood, 0, 0, -0.18, 0.5, 0.03, 0.36)
+    }
+    if(q.kind==='wardrobe'){
+      // Cloth binding and label travel with the lid.
+      for(const x of [-.17,.17])add(box,cloth,x,.016,-.17,.028,.006,.355)
+      add(box,oWoodIn,0,.017,-.12,.19,.007,.096)
+    }
+    if(q.kind==='coat'){
+      for(const y of [-.19,-.32,-.45,-.58])add(box,oWoodIn,0,y,.084,.025,.025,.012)
+    }
+    // Detail follows the moving part, so opening the drawer never leaves the contents behind.
+    if (q.kind==='drawer'||q.kind==='desk'||q.kind==='sideboard'||q.kind==='table'){
+      add(box,cloth,-.07,-.044,-.19,.25,.03,.17).rotation.y=.08
+      add(box,oWoodIn,-.07,-.026,-.19,.226,.007,.145).rotation.y=.08
+      add(box,oWood,.13,-.045,-.18,.025,.023,.24).rotation.y=-.18
+    }
+    if(q.kind==='bed'||q.kind==='armchair'||q.kind==='cushion'){
+      for(const z of [-.175,.175])add(box,oWoodIn,0,.051,z,q.kind==='bed'?.68:.46,.005,.014)
     }
     // shut, nothing of it shows apart from what the furniture already draws; it appears as it opens
     part.visible = false

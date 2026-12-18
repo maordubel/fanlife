@@ -52,7 +52,7 @@ export const ADULT: Mission[] = ([
     converge: go('ground'),
     aftermath: [{keep: 'their-half-ticket'}, {flag: 'story:passed-it-on-again'}],
   },
-  /* 4 — the father's last away trip: today he follows you */
+  /* 4 — Dad in the passenger seat: today he follows you (not the last away day: that is the life's end, LAST, abroad) */
   {
     ...adult, id: 'dads-last-away', age: 36, giver: 'dad', place: 'corner', day: 'matchday', template: 'away-day',
     approaches: [
@@ -181,6 +181,8 @@ export const ADULT: Mission[] = ([
   /* 13 · 5.4 — the way home: the route learned at eight, walked back; at the door, a child with a crooked knot (the gesture, gesture.ts) */
   {
     ...adult, id: 'the-way-home', age: 60, giver: 'mate', place: 'ground', day: 'any',
+    // the epilogue of the trip abroad with Dad (owner, 14.12.2026): never before the last away day is lived
+    needs: {has: ['story:last-away-with-dad']},
     approaches: [
       a('the-old-route', [go('ground'), go('pitch')], [{bond: 'mate', n: 1}]),
       a('slowly', [go('ground'), talk('mate', 'story.s.the-way-home.mate'), go('pitch')], [{bond: 'mate', n: 2}]),
@@ -203,5 +205,5 @@ const standing = {stage: 'adult', kind: 'standing', template: null, episode: nul
 export const ADULT_STANDING: Mission[] = [
   {...standing, id: 'school-run', giver: 'neighbour', place: 'school', approaches: [a('walk', [go('school')], [{bond: 'child', n: 1}]), a('the-long-way', [go('pitch'), go('school')], [{bond: 'child', n: 1}, {rep: 1}])], converge: talk('neighbour', 'story.s.school-run.neighbour'), aftermath: []},
   {...standing, id: 'pitch-with-them', giver: 'neighbour', place: 'pitch', approaches: [a('in-goal', [go('pitch')], [{bond: 'child', n: 1}]), a('with-grandad', [talk('dad', 'story.s.pitch-with-them.dad'), go('pitch')], [{bond: 'dad', n: 1}]), a('the-long-ball', [go('corner'), go('pitch')], [{rep: 1}])], converge: talk('neighbour', 'story.s.pitch-with-them.after'), aftermath: []},
-  {...standing, id: 'the-shop', giver: 'kiosk', place: 'kiosk', approaches: [a('the-list', [get('kiosk', 'bag', 2)], [{money: 3}]), a('for-next-door', [get('kiosk', 'bag'), talk('neighbour', 'story.s.the-shop.neighbour')], [{money: 2}, {bond: 'neighbour', n: 1}])], converge: talk('kiosk', 'story.s.the-shop.kiosk'), aftermath: []},
+  {...standing, id: 'the-shop', giver: 'kiosk', place: 'kiosk', approaches: [a('the-list', [get('kiosk', 'bag', 2)], [{money: 2}]), a('for-next-door', [get('kiosk', 'bag'), talk('neighbour', 'story.s.the-shop.neighbour')], [{money: 1}, {bond: 'neighbour', n: 1}])], converge: talk('kiosk', 'story.s.the-shop.kiosk'), aftermath: []},
 ]

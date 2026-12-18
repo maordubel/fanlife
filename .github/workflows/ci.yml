@@ -45,14 +45,10 @@ jobs:
       - name: Earlier engine tests
         run: cd scripts/football-stories/engine && python -m unittest discover -p 'test_*.py'
 
-  doctor:
+  validate:
     runs-on: ubuntu-latest
-    # The full test matrix, isolated LIFE simulator and browser sweeps can exceed an hour.
-    timeout-minutes: 90
+    timeout-minutes: 30
     env:
-      # The full type-check filled a 6 GB heap on 30.11.2026 (run 46497944295). The cause was 93 MB of data JSON typed
-      # to the last literal; scripts/typecheck.mjs now reads JSON over 300 kB as data (3.5 GB, 80 s for the whole tree).
-      # The heap stays generous for the tests and the build.
       NODE_OPTIONS: --max-old-space-size=9216
     steps:
       - uses: actions/checkout@v4
@@ -91,9 +87,34 @@ jobs:
       - name: Club identity and color policy
         run: npm run master:identity
 
-      - name: Tests
-        run: npm test -- --maxWorkers=2 --minWorkers=1
+  tests:
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    env:
+      NODE_OPTIONS: --max-old-space-size=9216
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22', cache: npm}
+      - run: npm ci --prefer-offline --no-audit --no-fund
+      - run: npm test -- --shard=${{ matrix.shard }}/4 --maxWorkers=2 --minWorkers=1
 
+  browser:
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      NODE_OPTIONS: --max-old-space-size=9216
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22', cache: npm}
+      - run: npm ci --prefer-offline --no-audit --no-fund
       - name: Local database
         run: npm run master:local-db
 
@@ -124,3 +145,14 @@ jobs:
             /tmp/fanlife-m1-browser/
             /tmp/fanlife-m1-browser-server.log
             /tmp/fanlife-route-sweep/
+
+  # Keep the existing required status and reject skipped, failed or cancelled suites.
+  doctor:
+    if: always()
+    needs: [validate, tests, browser, stories]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require every suite
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: echo "$RESULTS" | jq -e 'all(.[]; .result == "success")'

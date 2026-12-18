@@ -18,6 +18,8 @@ type Tracked = {kind: 'glow' | 'lit' | 'emis'; base: THREE.Color; k: number; day
 type LitMaterial = THREE.Material & {color?: THREE.Color; emissive?: THREE.Color; emissiveIntensity?: number; map?: THREE.Texture | null; toneMapped: boolean}
 
 export type DaylightCtx = {
+  streetLight?: boolean
+  pilotCity?: boolean
   scene: THREE.Scene; renderer: THREE.WebGLRenderer
   /** the dome's material (look/dusk.ts `skyMaterial`) */
   sky: THREE.ShaderMaterial
@@ -58,6 +60,7 @@ const dir = (az: number, el: number, out: THREE.Vector3) => out.set(Math.sin(rad
 export function createDaylight(x: DaylightCtx): Daylight {
   const seen = new WeakMap<THREE.Material, Tracked>(), list: {m: LitMaterial; t: Tracked}[] = []
   const plates: {m: THREE.ShaderMaterial; grade: THREE.Vector3 | null; mix: number | null}[] = [], plateSeen = new WeakSet<THREE.Material>()
+  const bounce = new THREE.Color('#a5988d')
   const lampBase = x.lamps.map(l => l.intensity), gateBase = x.gate?.intensity ?? 0, fixedBase = (x.fixed ?? []).map(l => l.intensity)
   const wetBase = x.wet.map(m => ({base: Number(m.uniforms.uBase?.value ?? 0), pud: Number(m.uniforms.uPud?.value ?? 0)}))
   const sun = new THREE.Vector3(), tmp = new THREE.Color(), fogC = new THREE.Color()
@@ -112,6 +115,7 @@ export function createDaylight(x: DaylightCtx): Daylight {
     if (p.mix !== null) p.m.uniforms.uMix!.value = p.mix + (0.9 - p.mix) * 0.62 * day
   }
 
+  const shade = new THREE.Color('#729dc2'), amber = new THREE.Color('#ffb07a')
   function set(minutes: number) {
     // a quarter of a game minute is finer than the eye: skip the frames in between
     const q = Math.round(minutes * 4) / 4
@@ -128,8 +132,20 @@ export function createDaylight(x: DaylightCtx): Daylight {
     if (fog) { fog.color.copy(fogC); fog.density = light.fogDensity }
     x.hemi.color.set(light.hemiSky); x.hemi.groundColor.set(light.hemiGround); x.hemi.intensity = light.hemiK
     x.key.color.set(light.sun); x.key.intensity = light.sunK
+    // Cool open shade against warm sunlit plaster. Leave moonlight alone.
+    const daylight = x.streetLight ? 1 - light.night : 0
+    x.hemi.color.lerp(shade, 0.16 * daylight)
+    x.key.color.lerp(amber, 0.13 * daylight)
+    x.key.intensity *= 1 + 0.06 * daylight
     dir(light.sunAz, light.sunEl, sun).multiplyScalar(32)
     x.renderer.toneMappingExposure = light.exposure
+    if (x.pilotCity) {
+      // Soft skylight in narrow streets. Preserve the direction of the sun and the night cycle.
+      x.hemi.intensity += .26 + .14 * light.night
+      x.hemi.groundColor.lerp(bounce,.34)
+      x.key.intensity *= 1 - .16 * daylight
+      x.renderer.toneMappingExposure *= 1 + .06 * light.night
+    }
     x.scene.environmentIntensity = light.env
     x.grade.uNight.value = light.night
     bloomBase = light.bloom

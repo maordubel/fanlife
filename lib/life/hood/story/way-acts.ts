@@ -1,0 +1,107 @@
+/**
+ * LIFE · the hood — A GAME IN EVERY WAY (owner, 14.12.2026: "a mission with a fun mini-game inside it, not plain running
+ * errands; content, depth and story"). Before this, 875 ways of the written life and the club tracks were steps alone:
+ * fetch a thing, reach a place, talk. Now every such way has its act. The thing he fetches is what he does something
+ * with (the batteries go in the radio and he tunes it, the paint goes on the banner, the phonecard rings the number),
+ * and the place he reaches is where the moment is played (the pitch is a kick, the ground is a terrace, the school is the
+ * chalk board). The act opens right after the step that brings him to it, so the walk leads somewhere.
+ *
+ * The 48 chapters of the written life are chosen by hand, one game that is the chapter's own moment; the club tracks and
+ * small jobs by what the way holds. A way that already plays (an act on one of its lines, a skill in the street, the
+ * wall) keeps what it has. One act a mission, as before (`act:<mission>`). Pure and data only.
+ */
+import type {Mission, StoryStep} from './types'
+import type {ActId} from './script/types'
+import {CHALLENGES} from './challenge/table'
+import {actAfterSay} from './script'
+
+export type WayAct = {act: ActId; /** the index in the way's steps after which it opens */ at: number; v?: string}
+
+/** the chapters of the written life: the game that is that chapter's moment (a way's own entry beats the chapter's) */
+export const CHAPTER_ACTS: Readonly<Record<string, ActId | Readonly<Record<string, ActId>>>> = {
+  'first-noise': 'terrace-echo', 'six-short': 'crate-shift', 'monday-colours': 'lost-scarf', 'the-window': 'shirt-rescue',
+  'missing-square': {swap: 'sticker-triangle', packets: 'packet-open', 'play-for-it': 'tile-flick'},
+  'her-seat': 'four-sightlines', 'lead-the-way': 'platform-run', 'the-banner': 'banner-crew',
+  'no-ticket': {fence: 'four-sightlines', 'ask-dad': 'phone-call', radio: 'radio-dial'},
+  'the-box': 'drawer-pull', 'know-in-time': {'kiosk-radio': 'radio-dial', 'phone-box': 'phone-call', 'next-door': 'radio-dial', 'the-dial': 'radio-dial'},
+  'first-away': {'pack-the-bag': 'pocket-check', 'the-crew': 'find-my-people', 'dads-blessing': 'dads-pace', 'start-the-song': 'terrace-echo'},
+  'dads-hero': 'chalk-goal', 'too-dear': 'coin-count', 'the-end': 'tifo-mosaic', 'the-road': 'four-journeys', 'the-room': 'fanzine-deadline',
+  'the-same-step': 'find-my-people', 'stand-through-it': 'terrace-echo', 'the-only-bus': 'platform-run', 'the-steps': 'lost-scarf',
+  'own-seat': 'ticket-desk', 'away-abroad': 'concourse-walk', 'the-drift': 'phone-call', 'their-banner': 'spot-the-shirt',
+  'the-coach': 'three-yeses', 'the-vote': 'who-was-there', 'the-far-job': 'keepsake-give', 'the-promise': 'phone-call',
+  'the-calendar': 'kit-detective', 'the-new-gate': 'concourse-walk', 'the-news': 'radio-dial', 'arms-up': 'cuff-roll',
+  'the-armchair': 'programme-hunt', 'their-first': 'four-sightlines', 'dads-last-away': 'dads-pace', 'their-saturday': 'radio-dial',
+  'the-empty-seat': 'keepsake-give', 'dads-cupboard': 'drawer-pull', 'the-bucket': 'coin-count', 'nobody-went-home': 'encore-beat',
+  'no-reserved-place': 'find-my-people', 'handed-on': 'keepsake-give', 'the-key': 'three-yeses', 'who-holds-the-tickets': 'ticket-desk',
+  'the-way-home': 'dads-pace',
+  // growing up (grownup.ts): until the car is driven on the street's own roads (lib/life/hood/drive), each lesson plays a route
+  'drive-car-park': 'four-journeys', 'drive-the-street': 'four-journeys', 'drive-the-lights': 'platform-run', 'drive-the-theory': 'ticket-desk',
+  'drive-the-test': 'four-journeys', 'drive-the-retest': 'four-journeys', 'drive-own-car': 'coin-count',
+  'move-out': 'pocket-check', 'move-up-square': 'drawer-pull', 'move-up-across': 'drawer-pull', 'move-down': 'coin-count',
+}
+/** a chapter's act that is a card act plays this variant of it */
+const CHAPTER_VARIANT: Readonly<Record<string, string>> = {'the-calendar': 'tasks'}
+
+/** what a thing he fetches is for: the games it can open, the first that fits */
+const BY_ITEM: Readonly<Record<string, readonly ActId[]>> = {
+  battery: ['radio-dial'], bag: ['pocket-check'], cloth: ['shirt-rescue'], bottle: ['crate-shift'], ticket: ['ticket-desk'],
+  scarf: ['lost-scarf'], sticker: ['packet-open', 'sticker-triangle'], tape: ['tifo-mosaic'], sandwich: ['three-yeses', 'pocket-check'],
+  paint: ['banner-crew', 'print-room'], coin: ['coin-count'], money: ['coin-count'], paper: ['fanzine-deadline', 'print-room', 'programme-hunt'],
+  scissors: ['programme-hunt'], phonecard: ['phone-call'], tin: ['coin-count'], glue: ['sticker-triangle'], shoes: ['lost-scarf'], roll: ['tifo-mosaic'],
+}
+/** what a place is for, when he goes there with nothing in his hands */
+const BY_PLACE: Readonly<Record<string, readonly ActId[]>> = {
+  pitch: ['first-touch', 'penalty-wall', 'dust-trials'], school: ['chalk-goal', 'spot-the-shirt', 'sticker-triangle'],
+  ground: ['terrace-echo', 'find-my-people', 'four-sightlines', 'encore-beat'], corner: ['four-journeys', 'banner-crew', 'platform-run'],
+  home: ['drawer-pull', 'radio-dial', 'phone-call'], kiosk: ['coin-count', 'spot-the-shirt', 'kit-detective'],
+}
+/** a way that is a word with somebody: what that person does with him */
+const BY_WHO: Readonly<Record<string, readonly ActId[]>> = {
+  dad: ['radio-dial', 'dads-pace', 'chalk-goal'], mate: ['first-touch', 'penalty-wall', 'terrace-echo'], kiosk: ['coin-count', 'spot-the-shirt'],
+  neighbour: ['keepsake-give', 'drawer-pull'], elder: ['programme-hunt', 'who-was-there'],
+}
+
+/** a fixed pick from a list by the mission's name (the same life always plays the same game; neighbours differ) */
+const pickOf = <T>(list: readonly T[], key: string): T => { let h = 0; for (const c of key) h = (Math.imul(h, 31) + c.charCodeAt(0)) >>> 0; return list[h % list.length]! }
+
+/** a way that already plays: an act on one of its lines, a skill in the street, or the wall */
+function alreadyPlays(m: Pick<Mission, 'id'>, approach: {id: string; steps: readonly StoryStep[]}): boolean {
+  if (m.id.endsWith('-wall')) return true
+  if (CHALLENGES[`${m.id}/${approach.id}`]?.kind === 'play') return true
+  return approach.steps.some(s => s.do === 'talk' && !!actAfterSay(s.say))
+}
+
+/** the game a way plays, and after which of its steps it opens (null: the way plays already, or has no steps) */
+export function wayAct(m: Pick<Mission, 'id' | 'approaches' | 'giver'>, approachId: string): WayAct | null {
+  const a = m.approaches.find(x => x.id === approachId)
+  if (!a || !a.steps.length || alreadyPlays(m, a)) return null
+  const steps = a.steps
+  // the step the game belongs to: the first thing fetched, else the first place reached, else the first word
+  const ci = steps.findIndex(s => s.do === 'collect'), ri = steps.findIndex(s => s.do === 'reach'), ti = steps.findIndex(s => s.do === 'talk')
+  const at = ci >= 0 ? ci : ri >= 0 ? ri : ti
+  const step = steps[at]!
+  const own = CHAPTER_ACTS[m.id]
+  if (own) {
+    const act = typeof own === 'string' ? own : own[approachId] ?? Object.values(own)[0]!
+    const v = CHAPTER_VARIANT[m.id]
+    return {act, at, ...(v ? {v} : {})}
+  }
+  const key = `${m.id}/${approachId}`
+  const list = step.do === 'collect' ? BY_ITEM[step.item] : step.do === 'reach' ? BY_PLACE[step.at] : BY_WHO[step.who] ?? BY_WHO[m.giver]
+  if (!list?.length) return null
+  return {act: pickOf(list, key), at}
+}
+
+/** the game that opens now: the way's game, when the step just done is the one it belongs to */
+export function wayActNow(m: Pick<Mission, 'id' | 'approaches' | 'giver'> | null, approachId: string | undefined, doneIx: number): WayAct | null {
+  if (!m || !approachId) return null
+  const w = wayAct(m, approachId)
+  return w && w.at === doneIx ? w : null
+}
+
+/** the variant the way's game plays in (a card act opened by a chapter of the written life) */
+export function wayActVariant(m: Pick<Mission, 'id' | 'approaches' | 'giver'> | null, approachId: string | undefined, act: ActId): string | undefined {
+  if (!m || !approachId) return undefined
+  const w = wayAct(m, approachId)
+  return w?.act === act ? w.v : undefined
+}

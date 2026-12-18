@@ -17,7 +17,8 @@ describe('LIFE music director', () => {
   })
   it('places have their own score', () => {
     expect(go({place: 'home'}).track).toBe('daybyday')
-    expect(go({place: 'kiosk'}).track).toBe('third-table')
+    // Rafi's Greek music, on every club and in every mood but a chase (GOLD 02)
+    expect(go({place: 'kiosk'}).track).toBe('greek-vibe'); expect(go({place: 'kiosk', town: 'glasgow'} as never).track).toBe('greek-vibe'); expect(go({place: 'kiosk', talking: true}).track).toBe('greek-vibe')
     expect(go({place: 'stand'}).track).toBe('street-match-point')
     expect(go({place: 'away', town: 'ath'}).track).toBe('way-to-syntagma')
   })
@@ -26,7 +27,7 @@ describe('LIFE music director', () => {
     expect(go({mood: 'urgent', matchday: true}).track).toBe('street-match-point')
     expect(go({mood: 'urgent', place: 'home'}).track).toBe('hustle')
     expect(go({mood: 'slow', place: 'home'}).track).toBe('daybyday')
-    expect(go({mood: 'slow', place: 'kiosk'}).track).toBe('third-table')
+    expect(go({mood: 'slow', place: 'kiosk'}).track).toBe('greek-vibe')
     expect(moodOf({challenge: 'timed'})).toBe('urgent')
     expect(moodOf({challenge: 'sneak'})).toBe('urgent')
     // the empty seat: the first match the steps beat Dad, he listens at home (rule life-dad-lives): a slow chapter

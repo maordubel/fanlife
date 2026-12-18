@@ -12,6 +12,8 @@
  *     the time card when the life moves on a year or more.
  * Nothing is done for him: every step is still his own walk or his own talk.
  */
+import {hoodWay} from '../way'
+import {wayTo, type Way} from '../steer'
 import type {Level, PickupKind} from '@/lib/life/rush/level'
 import {botInput, type Input} from '@/lib/life/rush/sim'
 import type {ArchiveRef} from '@/lib/life/universal/types'
@@ -19,6 +21,8 @@ import {acceptJob, offerJobs, type HoodRun} from '../run'
 import type {TalkChoice, TalkNode, TalkScript} from '../talk'
 import type {HoodJob, PersonId} from '../types'
 import {accept as acceptMission, SKIP, ahead, applyEffects, endDay, isFinished, missionById, MISSIONS, nextChapter, newLife, nextMissions, resolve, stageOf, walkAway, waits} from './director'
+import {cityStory} from '../district/direction'
+import {routeTo} from '../district'
 import {toHoodJob, walkableNear, type StoryJobPlan} from './job'
 import {MOMENTS, momentFlag} from './moments'
 import {layFinds} from './challenge/run'
@@ -28,6 +32,9 @@ import {heistAhead, heistBeat, heistOf, isMonday, NEEDS, tableOpenFor, tableWho,
 import type {Mission, Offer, StoryEvent, StoryState} from './types'
 import {trackOfMission, withTrack} from './tracks'
 import {cardOf} from './script/cards'
+
+/** the way-finder of a level, built once (`way.ts`) */
+const WAYS = new WeakMap<object, Way>()
 
 export const planKey = (mission: string, approach: string): string => `${mission}/${approach}`
 
@@ -76,6 +83,21 @@ export function stickerSpots(base: Level): {x: number; z: number}[] {
   const h = base.hood!, home = h.places.find(p => p.id === 'home') ?? {x: 0, z: base.start.z}, kerb = base.half + 2.2
   const out: {x: number; z: number}[] = []
   const along = (p: {x: number; z: number}, f: number, side: number) => {
+    if(cityStory(h.city?.district.club)){
+      const line=routeTo(base,home,p)
+      const length=(i:number)=>Math.hypot(line[i]!.x-line[i-1]!.x,line[i]!.z-line[i-1]!.z)
+      let total=0
+      for(let i=1;i<line.length;i++) total+=length(i)
+      let remaining=total*f
+      for(let i=1;i<line.length;i++){
+        const d=length(i)
+        if(d>0&&remaining<=d){
+          const a=line[i-1]!,b=line[i]!,dx=(b.x-a.x)/d,dz=(b.z-a.z)/d
+          return {x:a.x+dx*remaining+side*dz*1.6,z:a.z+dz*remaining-side*dx*1.6}
+        }
+        remaining-=d
+      }
+    }
     const sideStreet = Math.abs(p.x) > kerb + 3, main = Math.abs(p.z - home.z), cross = sideStreet ? Math.abs(p.x) - kerb : 0, d = (main + cross) * f, dir = Math.sign(p.z - home.z) || -1
     return d <= main ? {x: side * kerb, z: home.z + dir * d} : {x: side * (kerb + d - main), z: p.z}
   }
@@ -352,7 +374,16 @@ export function giversOf(play: StoryPlay): {main: PersonId | null; side: PersonI
  */
 export function walkToTalk(run: HoodRun, who: PersonId): Input {
   const p = run.level.hood!.people.find(q => q.id === who)!
+  // out of a room first, the way the arrow shows a player (way.ts): a place's far corner is not a way to the kiosk
+  const way = WAYS.get(run.level) ?? (WAYS.set(run.level, hoodWay(run.level)), WAYS.get(run.level)!), next = wayTo(way, run.sim, p)
+  if (Math.hypot(next.x - p.x, next.z - p.z) > 0.5) return walkTo(run, next)
   const st = {kind: 'talk' as const, x: p.x, z: p.z, r: p.r, key: '', say: null, npc: null, cost: 0, hold: 0, group: 0, joins: false, leaves: false, reveals: false}
+  return botInput({...run.level, steps: [st]}, {...run.sim, step: 0})
+}
+
+/** a walk he asked for (Enter stand): the bot's own steering toward a point, round what is in the way */
+export function walkTo(run: HoodRun, to: {x: number; z: number}): Input {
+  const st = {kind: 'reach' as const, x: to.x, z: to.z, r: 1.2, key: '', say: null, npc: null, cost: 0, hold: 0, group: 0, joins: false, leaves: false, reveals: false}
   return botInput({...run.level, steps: [st]}, {...run.sim, step: 0})
 }
 

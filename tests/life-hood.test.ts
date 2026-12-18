@@ -45,7 +45,8 @@ describe('the hood · the place', {timeout: 60_000}, () => {
   it('has the home block, a main street, 3 side streets, a kiosk corner, a school gate, a pitch and the ground gate', async () => {
     const l = hoodLevel(await clubOf('olympiacos'), 1), h = l.hood!
     expect(l.crossings.length).toBeGreaterThanOrEqual(2)
-    expect(h.places.map(p => p.id).sort()).toEqual(['corner', 'ground', 'home', 'kiosk', 'pitch', 'school'])
+    // the GOLD atlas: the two shops and the ten other places walked into (rule life-gold-open-world)
+    expect(h.places.map(p => p.id).sort()).toEqual(['adult_home', 'business', 'cafe', 'club-store', 'corner', 'fanlife-store', 'flat_average', 'flat_cheap', 'flat_luxury', 'ground', 'hall', 'home', 'kiosk', 'media', 'office', 'park', 'pitch', 'school', 'station', 'ticket', 'training', 'workshop'])
     expect(l.bounds.x1 - l.bounds.x0).toBeGreaterThan(100)
     expect(l.bounds.z1 - l.bounds.z0).toBeGreaterThan(300)
     expect(l.cars.length).toBeGreaterThan(0)

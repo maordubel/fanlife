@@ -1,0 +1,13 @@
+.scene { display:grid; gap:6px; padding:10px; border-radius:14px; background:var(--lg-glass-solid); color:var(--lg-paper) }
+.targets {display:flex; gap:6px}
+.scene button {min-height:48px; border-radius:9px; font:inherit; font-weight:650; padding:6px; border:1px solid var(--lg-line); color:inherit}
+.targets button {background:var(--lg-paper); color:var(--lg-ink); flex:1; overflow-wrap:anywhere}
+.targets button[data-over],.targets button:focus-visible {outline:3px solid var(--lg-accent); outline-offset:-4px}
+.grip {display:flex;align-items:center;justify-content:center;gap:12px;min-height:54px;font-size:13px;touch-action:none;user-select:none;cursor:grab}
+.grip span {pointer-events:none;position:relative;transform:var(--move,none);z-index:1;display:grid;place-items:center;background:var(--lg-paper);color:var(--lg-ink);border-radius:8px}
+.other {background:transparent}
+@media(max-height:500px){.grip{display:none}.scene{padding:5px}}
+
+.scene,.targets,.scene button {min-inline-size:0;overflow-wrap:anywhere}
+.scene button {font-size:1rem;line-height:1.3}
+@media(max-width:480px){.targets{display:grid;grid-template-columns:minmax(0,1fr)}}

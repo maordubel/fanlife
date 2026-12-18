@@ -1,0 +1,38 @@
+/* LIFE · U32 the city map: an inked civic plan on paper. Phone: the plan over the card and the actions. Desktop: plan and
+   side panel. Tokens only, logical properties only. */
+.city { position: absolute; inset: 0; z-index: 75; display: grid; grid-template-rows: auto 1fr; background: var(--lg-navy); color: var(--lg-cream); pointer-events: auto;
+  padding: calc(10px + var(--lg-safe-t, 0px)) 12px calc(10px + var(--lg-safe-b, 0px)); }
+.head { display: grid; gap: 2px; padding-block-end: 8px; border-block-end: 1px dashed var(--lg-line); }
+.head h1 { margin: 0; font-family: var(--lg-head); font-weight: 400; font-size: 1.6rem; letter-spacing: .04em; text-transform: uppercase; }
+.head small { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--lg-cream-dim); }
+.body { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 10px; min-block-size: 0; padding-block-start: 10px; }
+.svg { inline-size: 100%; block-size: 100%; max-block-size: 52vh; border-radius: 14px; background: var(--lg-paper, var(--lg-cream)); }
+.ground { fill: var(--lg-cream); }
+.sea { fill: color-mix(in srgb, var(--lg-navy-3) 55%, var(--lg-cream)); }
+.district { fill: color-mix(in srgb, var(--lg-accent) 10%, transparent); stroke: var(--lg-accent); stroke-width: .5; stroke-dasharray: 1.6 1.2; }
+.districtLabel { font-size: 2.6px; text-anchor: middle; fill: var(--lg-accent); letter-spacing: .08em; text-transform: uppercase; font-family: var(--lg-head); }
+.node { cursor: pointer; outline: none; }
+.node circle { fill: var(--lg-navy); stroke: var(--lg-cream); stroke-width: .6; }
+.node[data-kind='ground'] circle { fill: var(--lg-accent); }
+.node[data-kind='home'] circle { fill: var(--lg-cream); stroke: var(--lg-accent); stroke-width: .9; }
+.node text { font-size: 2.6px; text-anchor: middle; fill: var(--lg-navy); font-family: var(--lg-body); paint-order: stroke; stroke: var(--lg-cream); stroke-width: .7; }
+.node[data-on='true'] circle, .node:focus-visible circle { stroke: var(--lg-accent); stroke-width: 1.2; }
+.panel { display: grid; gap: 8px; align-content: start; }
+.card { padding: 10px 12px; border: 1px solid var(--lg-line); border-radius: 12px; background: var(--lg-navy-2); }
+.card b { font-family: var(--lg-head); font-weight: 400; font-size: 1.05rem; letter-spacing: .03em; text-transform: uppercase; }
+.card p { margin: 4px 0 0; font-size: .85rem; line-height: 1.35; color: var(--lg-cream-dim); }
+.list { display: none; margin: 0; padding: 0; list-style: none; }
+.list button { inline-size: 100%; min-block-size: 44px; text-align: start; padding: 0 10px; border: 0; border-block-end: 1px solid var(--lg-line); background: none; color: var(--lg-cream); font: inherit; }
+.list button[aria-pressed='true'] { color: var(--lg-accent); }
+.note { margin: 0; font-size: .8rem; color: var(--lg-cream-dim); }
+.acts { display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: 6px; }
+.btn { min-block-size: 48px; border: 1px solid var(--lg-line); border-radius: 14px; background: var(--lg-navy-2); color: var(--lg-cream); font-family: var(--lg-head); font-size: .82rem; letter-spacing: .06em; text-transform: uppercase; }
+.btn:disabled { opacity: .45; }
+.main { background: var(--lg-accent); border-color: var(--lg-accent); color: var(--lg-on-accent); }
+@media (max-height: 480px) and (orientation: landscape) { .body { grid-template-rows: none; grid-template-columns: minmax(0, 1fr) 18rem; } .svg { max-block-size: none; } }
+@media (min-width: 900px) {
+  .city { padding: 28px 40px; }
+  .body { grid-template-rows: none; grid-template-columns: minmax(0, 1fr) 22rem; gap: 24px; }
+  .svg { max-block-size: none; }
+  .list { display: grid; max-block-size: 40vh; overflow: auto; }
+}

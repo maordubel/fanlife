@@ -79,6 +79,8 @@ const SHIPPED = [
   'public/life/sfx',
   // 6.12.2026 — the owner's own score (life-music.yml)
   'public/life/music',
+  // 17.12.2026 — the rooms' CC0 furniture from Poly Haven (scripts/life/props/build.mjs, manifest.json per piece)
+  'public/life/props',
   // 7.9.2026 — תבניות השיתוף, שני קבצים שמאור צייר לפי הבריף
   'public/life/share',
   // 16.9.2026 — ארכיון החולצות. The only folder in this list that is NOT part of THE
@@ -93,6 +95,8 @@ const SHIPPED = [
   // 25.9.2026 — AWAY DAYS stadium photographs (§29). Every file also has a row in
   // content/manual/away-media.json with its licence, credit, capture year and yellow count.
   'public/away',
+  // 17.12.2026 — LIFE's real districts: the OpenStreetMap/Overture district data and its CC0 surfaces (Poly Haven)
+  'public/life/city',
 ]
 
 const KIND = new Set([
@@ -126,6 +130,8 @@ const TREATMENT = new Set([
   // 21.9.2026 — מנוע החולצות. `shading-map` הוא בגד מצולם שהפך למפה אפורה (קפלים/אור) שעליה
   // המנוע מדפיס את הצבעים של המפרט — פעולה פיזית על קובץ, ולכן טוקן ולא משפט.
   'shading-map',
+  // 17.12.2026 — the rooms' CC0 furniture: a mesh reduced to its triangle budget, and packed with meshopt
+  'simplify-mesh', 'meshopt',
 ])
 
 /** `*` only, and it never crosses a `/` — these folders are flat, and a cleverer glob would hide a nested file */

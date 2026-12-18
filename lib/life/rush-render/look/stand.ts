@@ -7,18 +7,20 @@
  * Colours: shirts in the club's own two colours and cream through the colour policy; a rival's colour never appears,
  * and a club that bans green plays on the grey the engine already gives such a club. No words of ours on any cloth.
  */
+import {terraceSeason, type Support} from './terraceSeason'
 import * as THREE from 'three'
 import type {VoxelSkin} from '@/lib/life/universal/skin'
-import {FRONT, farY, farZ, rowY, rowZ, type StandPlan} from '@/lib/life/hood/places/stand'
+import {FRONT, GANGWAY, farY, farZ, rowY, rowZ, type StandPlan} from '@/lib/life/hood/places/stand'
 
 export type StandCtx = {
+  calendar?: () => number | null; support?: () => Support; reduced?: boolean
   scene: THREE.Scene; plan: StandPlan; skin: VoxelSkin; lite: boolean; night: boolean; rnd: () => number
   keep: <T extends {dispose(): void}>(x: T) => T
   std: (c: THREE.ColorRepresentation, o?: THREE.MeshStandardMaterialParameters) => THREE.MeshStandardMaterial
   /** registers a material as floor people stand on */ floor: (m: THREE.MeshStandardMaterial) => THREE.MeshStandardMaterial
   banned: (hex: string) => boolean
 }
-export type StandDress = {/** the crowd breathes: called every frame; `roar` 0..1 is a goal going in; `eyeZ` where the lens stands */ update(t: number, roar?: number, eyeZ?: number): void; people: number}
+export type StandDress = {dispose?: () => void; /** the crowd breathes: called every frame; `roar` 0..1 is a goal going in; `eyeZ` where the lens stands; `hero` where he walks (they make way) */ update(t: number, roar?: number, eyeZ?: number, hero?: {x: number; y: number; z: number}): void; people: number}
 /** how far out in the street the lens may be and still see into the ground (the gate, the tunnel): past it the ground's
  *  own front hides every one of its people, and they were drawn all the same (73k triangles, twice with the mirror) */
 export const STAND_SEEN = 30
@@ -42,11 +44,12 @@ export function dressStand(c: StandCtx): StandDress {
   /* the walkway and its barrier */
   const ww = p.walkway.x1 - p.walkway.x0 + 16
   put(keep(c.floor(std('#807c73', {roughness: 0.9}))), ww, 0.1, p.walkway.z1 - p.walkway.z0 + 0.3, 0, -0.05, (p.walkway.z0 + p.walkway.z1) / 2)
-  put(steel, ww, 0.08, 0.08, 0, 1.08, p.railZ); put(steel, ww, 0.06, 0.06, 0, 0.6, p.railZ)
+  // the barrier, open at the two gangways (places/stand.ts → GANGWAY): three lengths of rail
+  for (const [a, b] of [[-ww / 2, -GANGWAY.x - GANGWAY.half], [-GANGWAY.x + GANGWAY.half, GANGWAY.x - GANGWAY.half], [GANGWAY.x + GANGWAY.half, ww / 2]] as const) { const L = b - a, mx = (a + b) / 2; put(steel, L, 0.08, 0.08, mx, 1.08, p.railZ); put(steel, L, 0.06, 0.06, mx, 0.6, p.railZ) }
   const legs = new THREE.InstancedMesh(box, steel, Math.ceil(ww / 2.4) + 1); let li = 0
   for (let x = -ww / 2; x <= ww / 2 && li < legs.count; x += 2.4) { m4.makeScale(0.07, 1.08, 0.07).setPosition(x, 0.54, p.railZ); legs.setMatrixAt(li++, m4) }
   legs.count = li; scene.add(legs)
-  for (const sx of [-1, 1]) put(dark, 0.4, 6, 60, sx * (ww / 2 + 0.2), -1, p.walkway.z0 - 18)
+  if (!c.calendar) for (const sx of [-1, 1]) put(dark, 0.4, 6, 60, sx * (ww / 2 + 0.2), -1, p.walkway.z0 - 18)
 
   /* the terrace: treads going down to the pitch */
   const t = p.terrace, tw = t.x1 - t.x0
@@ -66,7 +69,7 @@ export function dressStand(c: StandCtx): StandDress {
   const stripes = new THREE.InstancedMesh(box, keep(std(grass2, {roughness: 0.96})), 8)
   for (let i = 0; i < 8; i++) { m4.makeScale(gl / 16, 0.02, gw).setPosition(g.x0 + gl / 16 * (i * 2 + 0.5), g.y + 0.012, cz); stripes.setMatrixAt(i, m4) }
   scene.add(stripes)
-  const white = keep(std('#ece8dd', {roughness: 0.6})), lines: [number, number, number, number][] = [
+  const white = keep(std('#ece8dd', {roughness: 0.6, emissive: c.calendar ? '#a7b3a5' : '#000000'})), lines: [number, number, number, number][] = [
     [cx, g.z0, gl, 0.14], [cx, g.z1, gl, 0.14], [g.x0, cz, 0.14, gw], [g.x1, cz, 0.14, gw], [cx, cz, 0.14, gw],
     [g.x0 + 16.5, cz, 0.14, 40.3], [g.x1 - 16.5, cz, 0.14, 40.3], [g.x0 + 8.25, cz - 20.15, 16.5, 0.14], [g.x0 + 8.25, cz + 20.15, 16.5, 0.14], [g.x1 - 8.25, cz - 20.15, 16.5, 0.14], [g.x1 - 8.25, cz + 20.15, 16.5, 0.14],
   ]
@@ -84,16 +87,24 @@ export function dressStand(c: StandCtx): StandDress {
   /* the far stand: steps going up and away, a roof over the back rows */
   const f = p.far, fw = f.x1 - f.x0, fsteps = new THREE.InstancedMesh(box, dark, f.rows)
   for (let i = 0; i < f.rows; i++) { const y = farY(p, i), h = y - g.y + 0.6; m4.makeScale(fw, h, f.depth).setPosition(cx, y - h / 2, farZ(p, i)); fsteps.setMatrixAt(i, m4) }
-  scene.add(fsteps)
+  if (!c.calendar) scene.add(fsteps)
   const roofY = farY(p, f.rows) + 5.5
-  put(keep(std('#2b2f3a', {roughness: 0.8})), fw + 6, 0.5, f.rows * 0.7, cx, roofY, f.z0 - f.rows * 0.65, false)
-  put(dark, fw + 6, roofY - g.y, 1, cx, (roofY + g.y) / 2, f.z0 - f.rows - 0.5, false)
+  if (!c.calendar) put(keep(std('#2b2f3a', {roughness: 0.8})), fw + 6, 0.5, f.rows * 0.7, cx, roofY, f.z0 - f.rows * 0.65, false)
+  if (!c.calendar) put(dark, fw + 6, roofY - g.y, 1, cx, (roofY + g.y) / 2, f.z0 - f.rows - 0.5, false)
 
+  if (c.calendar) {
+    const season = terraceSeason(c)
+    const calendar = c.calendar
+    return {people: 0, dispose: season.dispose, update(t, roar, eyeZ, hero) {
+      const yr = calendar()
+      season.update(t, yr ?? 1988, roar ?? 0, eyeZ === undefined || eyeZ < p.wallZ + STAND_SEEN, c.support?.(), eyeZ === undefined || eyeZ < p.wallZ, hero)
+    }}
+  }
   /* the people: three boxes each, instanced by block */
   type Spot = {x: number; y: number; z: number; face: 1 | -1}
   const spots: Spot[] = []
   const every = lite ? 2 : 1
-  for (let i = 0; i < t.rows; i += 1) for (let x = t.x0 + 0.4; x < t.x1 - 0.3; x += 0.62 * every) { if (c.rnd() < 0.2 || (i < FRONT.rows && Math.abs(x) < FRONT.half + 0.3)) continue; spots.push({x: x + (c.rnd() - 0.5) * 0.2, y: rowY(p, i), z: rowZ(p, i) + (c.rnd() - 0.5) * 0.3, face: -1}) }
+  for (let i = 0; i < t.rows; i += 1) for (let x = t.x0 + 0.4; x < t.x1 - 0.3; x += 0.62 * every) { if (c.rnd() < 0.2 || (i < FRONT.rows && Math.abs(x) < FRONT.half + 0.3) || Math.abs(Math.abs(x) - GANGWAY.x) < GANGWAY.half + 0.35) continue; spots.push({x: x + (c.rnd() - 0.5) * 0.2, y: rowY(p, i), z: rowZ(p, i) + (c.rnd() - 0.5) * 0.3, face: -1}) }
   const near = spots.length
   for (let i = 0; i < f.rows; i += every) for (let x = f.x0 + 0.5; x < f.x1 - 0.4; x += 0.7 * every) { if (c.rnd() < 0.12) continue; spots.push({x: x + (c.rnd() - 0.5) * 0.2, y: farY(p, i), z: farZ(p, i), face: 1}) }
   const n = spots.length
@@ -108,12 +119,15 @@ export function dressStand(c: StandCtx): StandDress {
     m4.makeScale(0.23, 0.25, 0.24).setPosition(s.x, s.y + 1.58 * h, s.z); head.setMatrixAt(i, m4); head.setColorAt(i, col.set(s.face < 0 ? HAIR[Math.floor(c.rnd() * HAIR.length) % HAIR.length]! : SKIN[i % SKIN.length]!)) })
   // the crowd is alive in the shader: everybody sways a little in his own time, and at a goal everybody is in the air
   // in his own time (a phase from where he stands, so a man's trunk, legs and head go up together)
-  const live = {uT: {value: 0}, uRoar: {value: 0}}
-  for (const m of [body, leg, head]) { m.frustumCulled = false; m.userData.noMirror = true
+  const live = {uT: {value: 0}, uRoar: {value: 0}, uHero: {value: new THREE.Vector3(0, -999, 0)}}
+  for (const m of [body, leg, head]) { m.frustumCulled = false; m.userData.noMirror = true; m.userData.role = 'crowd' // (the lens never pulls in for the crowd: it looks over them)
     const mat = m.material as THREE.MeshStandardMaterial
-    mat.onBeforeCompile = sh => { sh.uniforms.uT = live.uT; sh.uniforms.uRoar = live.uRoar
-      sh.vertexShader = 'uniform float uT;\nuniform float uRoar;\n' + sh.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
+    mat.onBeforeCompile = sh => { sh.uniforms.uT = live.uT; sh.uniforms.uRoar = live.uRoar; sh.uniforms.uHero = live.uHero
+      sh.vertexShader = 'uniform float uT;\nuniform float uRoar;\nuniform vec3 uHero;\n' + sh.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
 #ifdef USE_INSTANCING
+  // he walks the rows: whoever he comes up against steps aside and turns a little (a hand's room round him)
+  vec2 lgD = instanceMatrix[3].xz - uHero.xz; float lgL = length(lgD);
+  if (lgL < 0.95 && abs(instanceMatrix[3].y - uHero.y) < 2.2) { vec2 lgP = lgD / max(lgL, 0.001) * (0.95 - lgL); mvPosition.xyz += (viewMatrix * vec4(lgP.x, 0.0, lgP.y, 0.0)).xyz; gl_Position = projectionMatrix * mvPosition; }
   float lgPh = instanceMatrix[3].x * 1.7 + instanceMatrix[3].z * 2.3;
   float lgUp = sin(uT * 1.3 + lgPh) * 0.012 + uRoar * abs(sin(uT * 6.4 + lgPh)) * 0.2;
   mvPosition.xyz += (viewMatrix * vec4(0.0, lgUp, 0.0, 0.0)).xyz;
@@ -123,7 +137,7 @@ export function dressStand(c: StandCtx): StandDress {
     scene.add(m) }
   void near
   let seen = true
-  return {people: n, update(t: number, roar = 0, eyeZ?: number) { live.uT.value = t; live.uRoar.value = roar
+  return {people: n, update(t: number, roar = 0, eyeZ?: number, hero?: {x: number; y: number; z: number}) { live.uT.value = t; live.uRoar.value = roar; if (hero) live.uHero.value.set(hero.x, hero.y, hero.z)
     // layers, never `visible`: off the camera's layer while the ground's front stands between the lens and them
     const now = eyeZ === undefined || eyeZ < p.wallZ + STAND_SEEN
     if (now !== seen) { seen = now; for (const m of [body, leg, head]) m.layers.mask = now ? 1 : 2 } }}

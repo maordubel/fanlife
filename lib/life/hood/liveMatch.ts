@@ -9,6 +9,8 @@
  *  · the order of our goals and theirs is recorded nowhere unless one side did not score. So a RUNNING score is
  *    printed only when one side has all the goals (`certain`); otherwise a goal is announced without a tally and the
  *    score first appears at the whistle. Half-time carries a score only when it is known.
+ *  · GOLD 12 (binding, 11.12.2026): a goal the row gives no minute is NOT lived on the clock (no invented order or
+ *    minute); the night plays on in neutral atmosphere and the whistle reveals the record's score (`order`).
  * The timeline ends exactly on the row's score. Same row, same timeline.
  */
 import type {ArchiveRef, MatchFacts} from '@/lib/life/universal/types'
@@ -27,10 +29,17 @@ export type LiveEv = {
   them: number
   /** the running score may be printed with this event */
   sure: boolean
+  /** always false: a goal with no recorded minute is never put on the clock (GOLD 12); kept so a save or a caller that
+   *  reads it gets a plain answer */
+  staged?: false
 }
-export type Timeline = {events: LiveEv[]; seconds: number; ours: number; theirs: number; /** one side has every goal: the running score is certain */ certain: boolean; us: 'home' | 'away' | null}
+export type Timeline = {events: LiveEv[]; seconds: number; ours: number; theirs: number; /** one side has every goal: the running score is certain */ certain: boolean; us: 'home' | 'away' | null; /** how much of the night's order is on record: every goal minuted (`recorded`), some (`partial`), or the score alone (`result`); no goals is `recorded` */ order: 'recorded' | 'partial' | 'result'}
 /** the whole match on the glass, kick-off to the whistle (seconds of play): the one constant of the clock; 45′ is half of it */
-export const MATCH_SECONDS = 200
+/** 4.5 minutes: inside the GOLD bible's approved 4–7 minute compressed match (owner, 13.12.2026); it was 200 s */
+export const MATCH_SECONDS = 270
+/** a BIG night (a heist chapter's night, story/heist.ts) is lived longer: 9 minutes, inside the bible's 8–12 minute
+ *  compression for the big match (COVERAGE: "4–7/8–12 minute match compression") */
+export const BIG_MATCH_SECONDS = 540
 
 /** what a row says about the goals, shared with the season's board (MatchLive): both sides' totals and the listed scorers (all of them, or none) */
 export function goalPlan(m: MatchFacts | null | undefined): {ours: number; theirs: number; scorers: {name: string; minute: number | null}[]; /** a clock only when every goal has a minute and none was scored against */ clocked: boolean} {
@@ -40,14 +49,12 @@ export function goalPlan(m: MatchFacts | null | undefined): {ours: number; their
   return {ours, theirs, scorers, clocked: theirs === 0 && ours > 0 && scorers.length === ours && scorers.every(x => x.minute !== null)}
 }
 
-const fnv = (s: string): number => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) } return h >>> 0 }
-const prng = (seed: number) => () => { seed = (seed + 1831565813) >>> 0; let t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296 }
 /** the clock position of a recorded minute: 45′ is half-time, 90′ is just before the whistle */
 const atMinute = (min: number, S: number): number => { const m = Math.max(0, Math.min(90, min)); return m <= 45 ? S * 0.5 * (m / 45) : S * (0.5 + 0.46 * ((m - 45) / 45)) }
 
 export function timeline(night: ArchiveRef | null | undefined, o: {seconds?: number} = {}): Timeline {
   const S = o.seconds ?? MATCH_SECONDS, m = night?.match
-  if (!night || !m) return {events: [], seconds: S, ours: 0, theirs: 0, certain: false, us: null}
+  if (!night || !m) return {events: [], seconds: S, ours: 0, theirs: 0, certain: false, us: null, order: 'result'}
   const {ours, theirs, scorers} = goalPlan(m), certain = ours === 0 || theirs === 0
   type Raw = {kind: 'goal' | 'against'; t: number | null; minute: number | null; scorer: string | null; rank: number}
   const names = scorers.length === ours ? (scorers.every(x => x.minute !== null) ? [...scorers].sort((a, b) => a.minute! - b.minute!) : scorers) : []
@@ -57,23 +64,22 @@ export function timeline(night: ArchiveRef | null | undefined, o: {seconds?: num
   for (let i = 0; i < theirs; i++) raws.push({kind: 'against', t: null, minute: null, scorer: null, rank: 0})
   // the goals with no recorded minute take evenly spaced places; which side takes which is decided by the row's id, so it
   // is the same every time (and, when one side has every goal, there is nothing to decide)
-  const loose = raws.filter(r => r.t === null), rnd = prng(fnv(night.factId))
-  const sides = loose.map(r => r.kind)
-  for (let i = sides.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [sides[i], sides[j]] = [sides[j]!, sides[i]!] }
-  const ourLoose = loose.filter(r => r.kind === 'goal'), theirLoose = loose.filter(r => r.kind === 'against')
-  sides.forEach((k, i) => { const r = (k === 'goal' ? ourLoose : theirLoose).shift()!; r.t = S * (0.1 + 0.8 * ((i + 0.5) / sides.length)) })
-  // (an `ourLoose` entry keeps its own scorer: the list is in order, and the shuffle only chooses places)
+  // GOLD 12 (binding, 11.12.2026): "Unknown historical minutes are never interpolated … with result-only evidence, use
+  // neutral match atmosphere and reveal the final result." A goal the archive gives no minute is not lived on the clock
+  // at all: the crowd plays on, and the whistle tells the score the record holds.
+  for (let i = raws.length - 1; i >= 0; i--) if (raws[i]!.t === null) raws.splice(i, 1)
   raws.push({kind: 'goal', t: S * 0.5, minute: null, scorer: null, rank: 1}, {kind: 'goal', t: S, minute: null, scorer: null, rank: 2})
   raws.sort((a, b) => a.t! - b.t! || a.rank - b.rank)
-  const allMinuted = names.length === ours && names.every(x => x.minute !== null)
+  const allMinuted = theirs === 0 && names.length === ours && names.every(x => x.minute !== null)
   let us = 0, them = 0
   const events: LiveEv[] = raws.map(r => {
-    if (r.rank === 1) return {kind: 'half' as const, t: r.t!, minute: null, scorer: null, us, them, sure: theirs === 0 && (ours === 0 || allMinuted)}
-    if (r.rank === 2) return {kind: 'end' as const, t: S, minute: null, scorer: null, us: ours, them: theirs, sure: true}
+    if (r.rank === 1) return {kind: 'half' as const, t: r.t!, minute: null, scorer: null, us, them, sure: theirs === 0 && (ours === 0 || allMinuted), staged: false as const}
+    if (r.rank === 2) return {kind: 'end' as const, t: S, minute: null, scorer: null, us: ours, them: theirs, sure: true, staged: false as const}
     if (r.kind === 'goal') us++; else them++
-    return {kind: r.kind, t: r.t!, minute: r.minute, scorer: r.scorer, us, them, sure: certain}
+    return {kind: r.kind, t: r.t!, minute: r.minute, scorer: r.scorer, us, them, sure: certain && allMinuted, staged: false as const}
   })
-  return {events, seconds: S, ours, theirs, certain, us: m.us}
+  const lived = events.filter(e => e.kind === 'goal' || e.kind === 'against').length
+  return {events, seconds: S, ours, theirs, certain, us: m.us, order: lived === ours + theirs ? 'recorded' : lived === 0 ? 'result' : 'partial'}
 }
 
 /** the events that have happened by clock second `t` (inclusive) */
@@ -129,3 +135,16 @@ export function chapterEnd(o: {sec: number; seconds: number; sent: number; total
  * or a groan, never a name, a minute or a tally); half-time and the whistle he did not live are not said at all.
  */
 export const afterLeaving = (tl: Timeline, sent: number): LiveEv[] => tl.events.slice(sent).filter(e => e.kind === 'goal' || e.kind === 'against')
+
+/**
+ * What a reload must not lose of tonight's match (audit 14.12, P0): how many events he has already lived, when he
+ * reached the barrier (sim time) and whether the film showed the goal. Kept in the story's flags under the evening's key,
+ * so a reload neither replays a goal nor gives him one he did not live. Garbled or absent: a fresh evening.
+ */
+export const liveFlag = (key: string): string => `live:${key}`
+export const liveKeep = (L: {sent: number; t0: number | null; filmed: boolean}): string => `${L.sent}|${L.t0 === null ? '' : Math.round(L.t0 * 10) / 10}|${L.filmed ? 1 : 0}`
+export function liveKept(v: unknown): {sent: number; t0: number | null; filmed: boolean} {
+  if (typeof v !== 'string') return {sent: 0, t0: null, filmed: false}
+  const [a, b, c] = v.split('|'), sent = Number(a), t0 = b ? Number(b) : NaN
+  return {sent: Number.isInteger(sent) && sent >= 0 && sent < 100 ? sent : 0, t0: Number.isFinite(t0) && t0 >= 0 ? t0 : null, filmed: c === '1'}
+}

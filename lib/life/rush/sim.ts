@@ -11,12 +11,13 @@
  * singing, somebody walking with you who stops if you leave him behind, a bin that turns a steward's head.
  */
 import {carAt, cluesShown, FAVOUR_BONUS, inArea, patrolAt, routeMetres, SURGE_DAMP, viaPoint, walkerAt, type FavourKind, type Level, type PickupKind, type SearchKind} from './level'
+import {behindFront, inGreen, treeAt} from '../hood/district/footprints'
 import {flatSight} from './flat'
 import {MAX_EVIDENCE, type MissionOutcome, type MissionResult, type MissionScore, type MissionSpec} from './spec'
 
 export const STEP = 1 / 60
 
-export type Input = {x: number; z: number; sprint: boolean; act: boolean}
+export type Input = {ride?: 'bike' | 'scooter'; x: number; z: number; sprint: boolean; act: boolean}
 export const IDLE: Input = {x: 0, z: 0, sprint: false, act: false}
 
 export type SimEvent =
@@ -53,6 +54,7 @@ export type Throw = {x0: number; z0: number; x: number; z: number; t0: number; t
 export type EscortState = {x: number; z: number; heading: number; speed: number; lost: boolean}
 
 export type Sim = {
+  ride?: Input['ride']
   t: number
   /** game seconds left on the clock the player sees */
   clock: number
@@ -147,6 +149,8 @@ function charge(s: Sim, n: number) { if (s.assist) return; s.clock -= n; s.lost 
 /** how long somebody looks where a bin was banged, and how far the bang carries */
 const NOISE = {seconds: 3.5, reach: 22, arm: 1.8, again: 4} as const
 
+const rescues = new WeakMap<Sim, {t: number; to: {x: number; z: number} | null}>()
+
 function knock(s: Sim, level: Level, by: Knock, away: {x: number; z: number}) {
   s.stagger = by === 'police' ? 2.4 : by === 'shove' || by === 'mum' || by === 'dad' ? 0.5 : by === 'trip' || by === 'cat' ? 0.7 : 0.9
   s.hits++
@@ -199,13 +203,57 @@ function advance(level: Level, s: Sim) {
   s.events.push({k: 'step', i, next: s.step < level.steps.length ? s.step : -1})
 }
 
+/** where a body may stand: the floor and the street (and, in a real district, a park or the beach), never inside a
+ *  building's footprint or a tree's trunk (owner, 18.12.2026: "you can walk through a garden, not through a tree") */
+export function openGround(level:Level,x:number,z:number){
+  const d=level.hood?.city?.district
+  if(!d) return inArea(level,x,z)
+  if(behindFront(d,x,z) || treeAt(d,x,z)) return false
+  return inArea(level,x,z) || (inGreen(d,x,z) && !(level.blocks ?? []).some(b => x > b.x0 - 0.3 && x < b.x1 + 0.3 && z > b.z0 - 0.3 && z < b.z1 + 0.3))
+}
+
+/** the way the street he stands on runs (yaw, +v along it), or null off every street */
+export function streetYawAt(level: Level, x: number, z: number): number | null {
+  let best: number | null = null, bd = 64
+  for (const c of level.paths ?? []) {
+    const dx = c.bx - c.ax, dz = c.bz - c.az, L2 = dx * dx + dz * dz; if (L2 < 1) continue
+    const t = Math.max(0, Math.min(1, ((x - c.ax) * dx + (z - c.az) * dz) / L2)), d = (c.ax + dx * t - x) ** 2 + (c.az + dz * t - z) ** 2
+    if (d < bd) { bd = d; best = Math.atan2(dx, dz) }
+  }
+  return best
+}
+
+/** the nearest place he may stand, searched in rings (only used once he is somewhere he may not be) */
+export function nearestOpen(level: Level, x: number, z: number, reach = 30): {x: number; z: number} | null {
+  if (openGround(level, x, z)) return {x, z}
+  for (let r = 0.5; r <= reach; r += r < 4 ? 0.5 : 1.5) {
+    const n = Math.max(12, Math.round(r * 6))
+    for (let k = 0; k < n; k++) { const t = k / n * Math.PI * 2, px = x + Math.cos(t) * r, pz = z + Math.sin(t) * r; if (openGround(level, px, pz)) return {x: px, z: pz} }
+  }
+  // far out (the void beyond the district): the closest point of any street he may walk
+  let best: {x: number; z: number} | null = null, bd = Infinity
+  for (const c of level.paths ?? []) {
+    const dx = c.bx - c.ax, dz = c.bz - c.az, L2 = dx * dx + dz * dz || 1, t = Math.max(0, Math.min(1, ((x - c.ax) * dx + (z - c.az) * dz) / L2))
+    const px = c.ax + dx * t, pz = c.az + dz * t, d = (px - x) ** 2 + (pz - z) ** 2
+    if (d < bd && openGround(level, px, pz)) { bd = d; best = {x: px, z: pz} }
+  }
+  return best
+}
+
 /** move a body by (dx, dz) inside the walkable world: along a wall when the way is shut */
 function moveIn(level: Level, b: {x: number; z: number; vx?: number; vz?: number}, dx: number, dz: number) {
   const nx = clamp(b.x + dx, level.bounds.x0, level.bounds.x1), nz = clamp(b.z + dz, level.bounds.z0, level.bounds.z1)
-  // already outside (a push put him there): any move is allowed, so he can never be walled in
-  if (inArea(level, nx, nz) || !inArea(level, b.x, b.z)) { b.x = nx; b.z = nz; return }
-  if (inArea(level, nx, b.z)) { b.x = nx; if (b.vz !== undefined) b.vz = 0; return }
-  if (inArea(level, b.x, nz)) { b.z = nz; if (b.vx !== undefined) b.vx = 0; return }
+  if (openGround(level, nx, nz)) { b.x = nx; b.z = nz; return }
+  // outside (a push, a ride or a door put him there): only a move that brings him back toward the world, never one
+  // that takes him further into a building, a trunk or the void beyond the district (owner, 18.12.2026)
+  if (!openGround(level, b.x, b.z)) {
+    const home = nearestOpen(level, b.x, b.z)
+    if (!home || Math.hypot(home.x - nx, home.z - nz) <= Math.hypot(home.x - b.x, home.z - b.z)) { b.x = nx; b.z = nz }
+    else { b.x += Math.sign(home.x - b.x) * Math.min(Math.abs(home.x - b.x), 0.08); b.z += Math.sign(home.z - b.z) * Math.min(Math.abs(home.z - b.z), 0.08) }
+    return
+  }
+  if (openGround(level, nx, b.z)) { b.x = nx; if (b.vz !== undefined) b.vz = 0; return }
+  if (openGround(level, b.x, nz)) { b.z = nz; if (b.vx !== undefined) b.vx = 0; return }
   if (b.vx !== undefined) b.vx = 0
   if (b.vz !== undefined) b.vz = 0
 }
@@ -235,6 +283,7 @@ export const SEARCH_REACH = 1.15
 
 /** One step of the mission. Mutates and returns `s`; `s.events` holds what happened in this step only. */
 export function stepSim(level: Level, s: Sim, input0: Input, dt = STEP): Sim {
+  s.ride = input0.ride
   let input = input0
   s.events = []
   if (s.ended) return s
@@ -257,19 +306,19 @@ export function stepSim(level: Level, s: Sim, input0: Input, dt = STEP): Sim {
     s.vx += (ix * 7 - s.vx) * Math.min(dt * 4, 1)
     s.heading = Math.PI + Math.atan2(s.vx, s.speed + 0.01) * 0.6
   } else {
-    s.sprinting = input.sprint && s.stamina > 0.05 && moving && s.stagger <= 0
+    s.sprinting = !input.ride && input.sprint && s.stamina > 0.05 && moving && s.stagger <= 0
     // the open neighbourhood is not a race: a boy can run the length of his street and back. The legs last about a quarter
     // of a minute, come back in two seconds, and going out of breath never makes him slower than his walk. Starting and
     // stopping are quick, so a tap of the stick is a step and letting go is standing still (no sliding to a halt).
     const free = !!level.hood
     const drain = free ? 0.07 : level.verb === 'carry' && s.holding ? 0.42 : 0.3
     s.stamina = clamp(s.stamina + (s.sprinting ? -drain : free ? 0.5 : 0.16) * dt, 0, 1)
-    const top = (s.sprinting ? sprint : !free && s.stamina < 0.25 ? tired : walk) * (s.stagger > 0 ? 0.35 : 1)
+    const top = (free && input.ride ? sprint * (input.ride === 'bike' ? 1.32 : 1.55) : s.sprinting ? sprint : !free && s.stamina < 0.25 ? tired : walk) * (s.stagger > 0 ? 0.35 : 1)
     // the grip is how fast he gets up to pace (wet ground is slower), never the pace itself
     // (owner, 6.12.2026: "smooth, instant movement"): in the hood he gets up to pace faster than before and stops faster
     // still, the way a thumb lifting off the glass means stand (a quarter of a second each way, measured in the legs test)
     const held = ix * ix + iz * iz > 0.01, stopping = !held || ix * s.vx + iz * s.vz < 0
-    const quick = (free ? (stopping ? 16 : 12) : 7) * level.grip
+    const quick = (free && input.ride ? (stopping ? 13 : 6) : free ? (stopping ? 16 : 12) : 7) * level.grip
     s.vx += (ix * top - s.vx) * Math.min(dt * quick, 1)
     s.vz += (iz * top - s.vz) * Math.min(dt * quick, 1)
     s.speed = Math.hypot(s.vx, s.vz)
@@ -279,12 +328,26 @@ export function stepSim(level: Level, s: Sim, input0: Input, dt = STEP): Sim {
   }
   s.stagger = Math.max(0, s.stagger - dt)
   moveIn(level, s, s.vx * dt, s.vz * dt)
+  // never stranded: if he stands where nobody may stand (inside a footprint, a trunk, the void), he is eased back
+  if (level.hood?.city) {
+    const r = rescues.get(s) ?? {t: -1, to: null as {x: number; z: number} | null}
+    if (s.t - r.t > 0.3) { r.t = s.t; r.to = openGround(level, s.x, s.z) ? null : nearestOpen(level, s.x, s.z, 60); rescues.set(s, r) }
+    if (r.to) { const dx = r.to.x - s.x, dz = r.to.z - s.z, d = Math.hypot(dx, dz); if (d < 0.05) r.to = null; else if (d > 10) { s.x = r.to.x; s.z = r.to.z; s.vx = 0; s.vz = 0; r.to = null } else { const k = Math.min(1, dt * 4 + 0.4 / Math.max(d, 0.4)); s.x += dx * k; s.z += dz * k } }
+  }
 
   // traffic: across a crossing, or in your lane
   for (const c of level.cars) {
+    // a city car stands for him (and for whoever is in front of it), it never drives through a body (owner, 18.12.2026)
+    if (c.path && level.hood?.city) {
+      const now = carAt(c, s.t), ahead = carAt({...c, held: (c.held ?? 0) - 0.25}, s.t)
+      const fx = ahead.x - now.x, fz = ahead.z - now.z, fl = Math.hypot(fx, fz) || 1, rx = s.x - now.x, rz = s.z - now.z
+      const along = (rx * fx + rz * fz) / fl, side = Math.abs(rx * fz - rz * fx) / fl
+      if (along > -0.5 && along < c.len / 2 + 5 && side < c.wid / 2 + 0.9) c.held = (c.held ?? 0) + dt
+    }
     const p = carAt(c, s.t)
     const hx = level.place === 'road' ? 1.0 : 0.45, hz = level.place === 'road' ? 2.3 : 0.45
-    const reachX = (c.axis === 'x' ? c.len : c.wid) / 2 + hx, reachZ = (c.axis === 'x' ? c.wid : c.len) / 2 + hz
+    // a car on a real street (the district) turns with the road: its reach is the same every way
+    const reachX = c.path ? c.len / 2 + hx : (c.axis === 'x' ? c.len : c.wid) / 2 + hx, reachZ = c.path ? c.len / 2 + hz : (c.axis === 'x' ? c.wid : c.len) / 2 + hz
     if (s.stagger <= 0 && Math.abs(p.x - s.x) < reachX && Math.abs(p.z - s.z) < reachZ) {
       if (level.place === 'road') {
         // you ran into the back of him: you drop behind at his pace. He ran into you: you are shunted ahead at his.
@@ -378,7 +441,8 @@ export function stepSim(level: Level, s: Sim, input0: Input, dt = STEP): Sim {
   // things on the ground: walk over them
   // (the open neighbourhood: nothing lying about is his until a job asks for it — a step has to be open)
   if (level.place !== 'road') level.pickups.forEach((p, i) => {
-    if (level.hood && !level.steps[s.step]) return
+    // a sticker on the pavement is always his to pick up (owner, 18.12.2026: "cards that cannot be collected"); a job's things wait for its step
+    if (level.hood && !level.steps[s.step] && p.kind !== 'sticker') return
     if (s.got[i] || p.inside !== undefined || Math.hypot(p.x - s.x, p.z - s.z) > 1.1) return
     if (p.kind === 'roll' && level.verb === 'carry') { s.carried++; s.holding = true }
     take(s, i, p.kind, p.step === null)
