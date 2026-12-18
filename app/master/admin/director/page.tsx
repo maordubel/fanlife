@@ -1,3 +1,4 @@
+import {Shell} from '@/components/master/Shell'
 import {requireAdmin} from '@/lib/master/admin'
 import {LIFE_MISSIONS} from '@/lib/life/hood/story/stages'
 import {trackBorn} from '@/lib/life/hood/story/tracks'
@@ -13,7 +14,7 @@ export default function Director({searchParams:q}:{searchParams:{club?:string;q?
     const data=(JSON.stringify(m)+' '+(born+m.age)).toLowerCase()
     return (!q.kind||m.kind===q.kind)&&terms.every(t=>data.includes(t))
   })
-  return <main className="mx-auto max-w-3xl p-4">
+  return <Shell><main id="main" className="section mx-auto max-w-3xl p-4">
     <a href="/master/admin">Back to desk</a><h1>LIFE · Mission jump</h1>
     <p>Default route rehearsal. Each take opens in a separate tab with an in-memory save. Close it to return. Unavailable paths stop before launch.</p>
     <form className="flex flex-wrap gap-2">
@@ -30,5 +31,5 @@ export default function Director({searchParams:q}:{searchParams:{club?:string;q?
       {m.approaches.map(a=><p key={a.id}>{a.id} · {a.steps.map(s=>s.do).join(' → ')} → {m.converge.do} {JSON.stringify(a.needs??{})}</p>)}
       <a target="_blank" rel="noopener noreferrer" className="block min-h-tap py-3 underline" href={'/clubs/'+club+'/life?city=1&take='+encodeURIComponent(m.id)}>Rehearse in city ↗</a>
     </details>)}
-  </main>
+  </main></Shell>
 }

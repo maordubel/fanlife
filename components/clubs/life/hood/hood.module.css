@@ -1408,8 +1408,8 @@
 .lgTalk[data-city='true'] .lgTapHint {grid-column:1/-1;min-block-size:0;white-space:normal}
 .lgTalk[data-city='true'] .lgTalkBox .lgTalkText {font:500 clamp(1rem,2.2vw,1.25rem)/1.42 var(--lg-body)}
 .lgTalk[data-city='true'] .lgChoices {margin:0;grid-template-columns:minmax(0,1fr)}
-.lgTalk[data-city='true'] button {min-height:48px;white-space:normal;overflow-wrap:anywhere}
-.lgTalk[data-city='true'] .lgChoice span {min-width:0}
+.lgTalk[data-city='true'] button {min-block-size:48px;white-space:normal;overflow-wrap:anywhere}
+.lgTalk[data-city='true'] .lgChoice span {min-inline-size:0}
 .lgRoot[data-district='true'] .lgCap {max-inline-size:min(13.5rem,80vw);overflow-wrap:anywhere;white-space:normal}
 @media (max-height:500px){
   .lgTalk[data-city='true'] {max-block-size:calc(100dvh - var(--lg-safe-t) - var(--lg-safe-b) - 20px)}
