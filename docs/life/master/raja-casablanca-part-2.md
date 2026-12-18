@@ -1,5 +1,173 @@
 # LIFE — THE MASTER SCRIPT · Raja Casablanca · part 2
 
+#### Dad · `act-lounge-xi` · age 8–23 (2015)
+
+*With Dad · source THE WORKER `dialogueActivities` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on Dad for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `act:lounge-xi:done`
+  > **Dad:** “We've already built one today. Tomorrow you'll build it again, and find you've changed half.”
+
+- **Branch 2** — when: always
+  > *Dad folds the paper into quarters and clears a space on the table.*
+  > **Dad:** “Go on. The best there ever were. Eleven. And I'll tell you who you forgot.”
+  - **Build a line-up with Dad** `build`
+  - **Later.** `later`
+
+#### Youssef · `act-wall-stencil-after` · age 8–13 (2015)
+
+*With Youssef · source THE WORKER `dialogueMissions` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on Youssef for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: `act:wall-stencil:tier` is `away`
+  > **Youssef:** “Half a letter. Now it looks like someone else's mistake. Good, actually.”
+
+- **Branch 2** — when: `act:wall-stencil:tier` is `high`
+  > **Youssef:** “Shhh. Stand back a sec and look at it like you don't know it.”
+  > *Someone walks past, slows, reads, carries on. That's all a stencil needs.*
+
+- **Branch 3** — when: `act:wall-stencil:tier` is `mid`
+  > **Youssef:** “There's overspray round it. From a distance it looks like a shadow. Close up — like someone in a hurry.”
+
+- **Branch 4** — when: always
+  > **Youssef:** “Mate, it looks like the wall sneezed. Come on before the kiosk comes out to look.”
+
+#### Karim · `amit-a7` · age 8–9 (2015)
+
+*With Karim · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on Karim for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `a7:knows`
+  > **Karim:** “Next Saturday. Everything hangs on it. Keep the paper, you'll see I was right.”
+
+- **Branch 2** — when: always
+  > **Karim:** “You don't know? Next Saturday. Everything hangs on this game. And it says here they're showing it live on telly — first time they've done that for a league game.”
+  > *He showed you a headline. You didn't get all the words. You got the size of the letters.*
+  > *He tore out the page and gave it you. “Keep it. Don't fold it in the middle.”*
+  - On opening: the life remembers `wk:a7:knows` · the life remembers `wk:a7:amit-met` · Karim: fondness +1
+
+#### Karim · `amit-kiosk` · age 8–9 (2015)
+
+*With Karim · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on Karim for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `knows:gate7`
+  > **Karim:** “I've told you everything already. Go on, get going.”
+
+- **Branch 2** — when: holds at least 1 coins
+  > *Karim's standing by the counter counting coins in his palm. Again.*
+  > **Karim:** “I'm twenty short. I'm always twenty short.”
+  - **Here, I've got it.** `pay` → -1 coins · Karim: fondness +1 · Karim remembers: paid for the paper
+    > *He doesn't say thanks. He'll remember.*
+  - **Say nothing.** `watch`
+
+- **Branch 3** — when: always
+  > *Karim's counting coins by the counter, and Driss waits with the patience of someone who's seen this before.*
+  > **Karim:** “The paper costs more than yesterday. I swear to you.”
+
+#### Karim · `amit-street` · age 8–9 (2015)
+
+*With Karim · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on Karim for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: `life:a7:plan` is `amit` and none of (has `knows:gate7`)
+  > **Karim:** “Deal's a deal. Look.”
+  > *He opens the paper at the right page, the one he tore out for you on Saturday, and points at a number.*
+  > **Karim:** “Gate Seven. Everyone from the estate's there. Not six, not eight.”
+  - On opening: the life remembers `wk:knows:gate7` · Karim: trust +1 · Karim remembers: kept the plan
+
+- **Branch 2** — when: has `knows:gate7`
+  > **Karim:** “What, you forgot? Gate Seven. Go.”
+
+- **Branch 3** — when: Karim remembers paid for the paper
+  > *He sees you from a distance and folds the paper so the right page is on top.*
+  > **Karim:** “Because you helped me out — listen carefully.”
+  > **Karim:** “Today's not just any match. If we win — that's it, done today. A draw's no good to us.”
+  > **Karim:** “And the gate where everyone from the estate stands is Seven. Not six, not eight.”
+  > *You tore out the sports page. He gave it to you.*
+
+- **Branch 4** — when: holds at least 1 coins
+  > *Karim's sitting on the kerb with a paper open on his knees, covering half of it with his hand.*
+  > **Karim:** “What, you want to know? It's mine, I bought it.”
+  - **A coins, and I read with you.** `buy` → -1 coins
+  - **Just tell me what it says.** `ask` → Karim: fondness +1
+  - **Forget it.** `go`
+
+- **Branch 5** — when: always
+  > *Karim's sitting on the kerb with a paper open on his knees.*
+  > **Karim:** “You read fast? Because I'm not handing it to you.”
+  - **Look over his shoulder.** `read`
+  - **Later.** `go`
+
+#### Nadia · `batya-ticket-1986` · age 8–9 (2015)
+
+*With Nadia · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on Nadia for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > **Nadia:** “I saw you from the third-floor window, wandering round here like a stray cat.”
+  > *She doesn't wait for an answer. She's already at the window, purse clamped under her arm.*
+  > **Nadia:** “One child, please. And don't tell your mother it was me. Dad knows what it is, let him tell you.”
+  > *A ticket. Someone bought it for you*
+  - On opening: the life remembers `wk:entry:granted` · the life remembers `wk:entry:ticket` · the life remembers `wk:entry:batya` · reputation +1
+
+#### Youssef · `bf-ofir-street` · age 8–12 (2015)
+
+*With Youssef · source THE WORKER `dialogueBloomfield` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on Youssef for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `city:ofir`
+  > **Youssef:** “Go on, then. I'll wait here.”
+
+- **Branch 2** — when: always
+  > *He's standing in the middle of the road looking up, at the pylon.*
+  > **Youssef:** “Ever counted how many lamps are on it?”
+  > *You haven't.*
+  > **Youssef:** “Me neither. I get a different number every time.”
+  > *He lowers his head and sees the bag in your hand.*
+  > **Youssef:** “That for the steward? Then get a move on. When he opens, he opens, and doesn't ask who was first.”
+  - On opening: the life remembers `wk:city:ofir`
+
+#### The seed seller · `bf-vendor-seeds` · age 8–12 (2015)
+
+*At The corner · source THE WORKER `dialogueBloomfield` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `city:steward`
+  > **The seed seller:** “You gave it to him? Good. He'd never ask himself, that's his thing.”
+  > *He wipes his hands on a towel and doesn't look at you. That's how he says thanks.*
+
+- **Branch 2** — when: has `city:vendor`
+  > **The seed seller:** “Still here? He's at the end, by the post. You can't miss him.”
+
+- **Branch 3** — when: always
+  > *A smell of roasted seeds, and a little steam rising from the cart.*
+  > **The seed seller:** “On your own? Early.”
+  > *He doesn't wait for you to answer.*
+  > **The seed seller:** “Listen, do me a favour. The steward at the end's been standing there since six in the morning and hasn't eaten a thing, and I can't leave the cart.”
+  > **The seed seller:** “Take the bag. Forty metres, by the floodlight pylon. He's in a blue striped shirt.”
+  > *The bag's warm on the bottom.*
+  - On opening: the life remembers `wk:city:vendor`
+
+#### `cb-banner-seen` · age 8–13 (2015)
+
+*At The corner · source THE WORKER `dialogueMissions` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *Above the stand, between two pillars, a banner. You know the letters from the inside — from the side nobody sees.*
+  > *Someone behind you, in a voice you don't recognise: “That's ours.”*
+  - On opening: the life remembers `wk:own:cb:banner:heard`
+
 #### `cb-friend-shirt-seen` · age 8–13 (2015)
 
 *At The corner · source THE WORKER `dialogueMissions` · plays on every club · one a day per person and place; each branch once, the first that holds*
@@ -10882,6 +11050,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.keep.rolled-cuffs`: “The family shirt, cuffs rolled twice”
 - `story.keep.rota-sheet`: “The rota”
 - `story.keep.rough-cassette`: “A rough cassette of twenty seconds”
+- `story.keep.same-step-stub`: “One more stub from the same step”
 - `story.keep.scarf`: “The first scarf”
 - `story.keep.scarf-thread`: “A thread of the scarf”
 - `story.keep.scout-notebook`: “The scout’s notebook”
@@ -10941,6 +11110,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.keep.thing-from-there`: “A thing from there”
 - `story.keep.thing-you-made`: “The thing you made”
 - `story.keep.third-drawing`: “The third drawing”
+- `story.keep.three-seats`: “Three stubs from one row”
 - `story.keep.three-yeses-in-ink`: “Three yeses, in ink”
 - `story.keep.ticket`: “Half a ticket”
 - `story.keep.tifo-sheet`: “One sheet of the choreography”

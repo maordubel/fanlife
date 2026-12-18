@@ -42,7 +42,7 @@ describe('the whole life: shape', () => {
   })
 
   it.each(LATER.map(s => [s.id, s]))('%s: eight to twelve chapters, each a valid mission by the director\'s rules', (_id, stage) => {
-    expect(stage.missions.length).toBeGreaterThanOrEqual(8); expect(stage.missions.length).toBeLessThanOrEqual(stage.id === 'adult' ? 14 : 12) // season 5 (owner's screenplay, 1.12.2026) runs the last stage past forty-eight
+    expect(stage.missions.length).toBeGreaterThanOrEqual(8); expect(stage.missions.length - stage.spine.reduce((n, slot) => n + slot.length - 1, 0), 'chapters a life plays (a fork is one chapter, owner 18.12.2026)').toBeLessThanOrEqual(stage.id === 'adult' ? 14 : 12) // season 5 (owner's screenplay, 1.12.2026) runs the last stage past forty-eight
     expect(stage.spine.flat().sort()).toEqual(stage.missions.map(m => m.id).sort())
     for (const m of stage.missions) {
       expect(m.kind, m.id).toBe('main'); expect(m.stage, m.id).toBe(stage.id)

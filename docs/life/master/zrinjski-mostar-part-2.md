@@ -1,5 +1,203 @@
 # LIFE — THE MASTER SCRIPT · Zrinjski Mostar · part 2
 
+#### `alley-a2` · age 6–7 (2000)
+
+*With Marko · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on Marko for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `a2:played`
+  > *You played. Your knee's scraped and your legs still remember.*
+
+- **Branch 2** — when: has `a2:full`
+  > **Marko:** “Full. Two-a-side and one in goal. Stand on the side, count, loser goes off.”
+  > **Josip:** “Counting's a job too. The question is who gives it to you.”
+  - On opening: the life remembers `wk:a2:late` · Marko: fondness +1 · Josip: fondness +1 · the life remembers `wk:ending:alley-a2` = late
+
+- **Branch 3** — when: has `a2:bread` and none of (has `a2:bread-home`)
+  > **Marko:** “Luka, you're with Matej. What's that in your hand — bread? Chuck it somewhere, we're starting.”
+  > *The bread's still warm through the paper. The wall's low, and the ball's already bouncing off it.*
+  - **Put the bread on the wall, and get in.** `wall` → the life remembers `wk:a2:bread-wall` · the life remembers `wk:a2:played` · Marko: fondness +1 · Marko remembers: first team · mini-game “The yard”
+  - **“Josip, hold it for me?”** `amit` → the life remembers `wk:a2:bread-amit` · Josip: fondness +1 · Josip remembers: held the bread · the life remembers `wk:a2:played` · Marko: fondness +1 · Marko remembers: first team · mini-game “The yard”
+    > *Josip holds it in both hands, like a keeper. “I'll count. You play.”*
+  - **Run it home first. “Two minutes!”** `home-first` → the life remembers `wk:a2:bread-home`
+    > *“Two minutes!” you shouted, and ran. Behind you Marko's already counting who's in.*
+
+- **Branch 4** — when: always
+  > **Marko:** “Luka, you're with Matej. You're at the back. No hands, and don't run away from the ball.”
+  - **Get in.** `play` → the life remembers `wk:a2:played` · Marko: fondness +1 · Marko remembers: first team · mini-game “The yard”
+  - **Stand and watch first.** `watch`
+    > *“Stand. But stand well away from the goal.”*
+
+#### `alley-look` · age 6–9 (2000)
+
+*At Home · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *The alley between the buildings. Behind it a ball smacks a wall, and someone shouts that it was out.*
+
+#### `bed` · age 6–9 (2000)
+
+*At Home · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `match:over` and not `found:kobi`
+  > *The bed. Car horns outside, far off, and Dad's not back yet.*
+  > *The blanket's cold on the wall side. You could wait up for him. You could also sleep.*
+  - **Sleep** `sleep` → the life remembers `wk:ending:bed` = missed
+  - **Wait up for him** `wait`
+
+- **Branch 2** — when: always
+  > *Your bed. The blanket's still warm from the night, and the pillow smells of washing powder.*
+
+#### `bottles` · age 6–9 (2000)
+
+*At Home · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `chore:bottles` and has no `bottle` and not `chore:done`
+  > *A wooden crate, three glass bottles inside. Heavier than they look.*
+  > *Three bottles*
+
+- **Branch 2** — when: always
+  > *An empty crate by the door.*
+
+#### `coffee-table` · age 6–9 (2000)
+
+*At Home · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *A low table: a full ashtray, an upturned coffee cup, and a half-open packet of cigarettes.*
+  > *Mum cleans the whole flat. This table she doesn't touch.*
+
+#### `desk` · age 6–9 (2000)
+
+*At Home · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: not `has:key`
+  > *In the drawer: a pencil, a dried-out rubber band, and a key on a shoelace.*
+  > *Mum ties it round your neck when you go out alone, and tucks it under your shirt.*
+  > *House key*
+  - On opening: the life remembers `wk:has:key`
+
+- **Branch 2** — when: always
+  > *An open drawer, a broken pencil, and a bit of sand blown in from the window.*
+
+#### Matej · `efi-a3-arch` · age 6–7 (2000)
+
+*At The hall · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The hall at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `a3:arch`
+  > **Matej:** “Through the arch. Follow me.”
+
+- **Branch 2** — when: always
+  > **Matej:** “Not straight on, here. Through the arch, under the building — and you hear it before you see it.”
+  > *Inside the arch it's cool and dark, and at the far end, light. And from there, like distant rain: a ball on a wooden floor.*
+  - On opening: the life remembers `wk:a3:arch` · Matej: fondness +1
+
+#### Matej · `efi-a3-hall` · age 6–7 (2000)
+
+*At The hall · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The hall at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: any of (has `life:seen:ussishkin`; all of (has `saw:parquet`; has `saw:stand`))
+  > **Matej:** “Well? Told you.”
+  - **“Let's go.”** `go` · then `a3-leaving`
+  - **“A bit longer.”** `stay` → Matej: fondness +1
+    > *“Fine. I'm here.” He goes back to watching the warm-up.*
+
+- **Branch 2** — when: has `saw:parquet`
+  > **Matej:** “The floor, yeah. Now look up — at the stand. That's where the ones who come every week stand.”
+
+- **Branch 3** — when: always
+  > **Matej:** “Don't stand in the doorway. Come in. Look at the floor first, everyone looks at the floor first.”
+  > *He said it like someone showing you his house, not like someone who'd brought you somewhere.*
+  - On opening: the life remembers `wk:a3:shown`
+
+#### `family-photo` · age 6–9 (2000)
+
+*At Home · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *A black-and-white photo: young Dad with no moustache, Yaakov next to him, and someone else you don't know.*
+  > *Behind them a fence, and above the fence something big that didn't fit in the picture.*
+
+#### The fan shop · `fan-shop-2000-bridge` · age 6–9 (2000)
+
+*At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The club shop at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > **The vendor:** “Look properly. What's not here, isn't anywhere.”
+
+#### The fan shop · `fan-shop-2000-team` · age 6–9 (2000)
+
+*At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The club shop at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > **The vendor:** “Look properly. What's not here, isn't anywhere.”
+
+#### The fan shop · `fan-shop-2002-desk` · age 6–9 (2000)
+
+*At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The club shop at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > **The vendor:** “Look properly. What's not here, isn't anywhere.”
+
+#### The fan shop · `fan-shop-2006-desk` · age 6–9 (2000)
+
+*At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The club shop at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > **The vendor:** “Look properly. What's not here, isn't anywhere.”
+
+#### The fan shop · `fan-shop-2007-key` · age 6–9 (2000)
+
+*At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The club shop at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > **The vendor:** “Look properly. What's not here, isn't anywhere.”
+
+#### The fan shop · `fan-shop-2007-registered` · age 6–9 (2000)
+
+*At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The club shop at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > **The vendor:** “Look properly. What's not here, isn't anywhere.”
+
+#### The fan shop · `fan-shop-2007-table` · age 6–9 (2000)
+
+*At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The club shop at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > **The vendor:** “Look properly. What's not here, isn't anywhere.”
+
 #### The fan shop · `fan-shop-2009-up` · age 6–9 (2000)
 
 *At The club shop · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
@@ -13035,6 +13233,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.keep.rolled-cuffs`: “The family shirt, cuffs rolled twice”
 - `story.keep.rota-sheet`: “The rota”
 - `story.keep.rough-cassette`: “A rough cassette of twenty seconds”
+- `story.keep.same-step-stub`: “One more stub from the same step”
 - `story.keep.scarf`: “The first scarf”
 - `story.keep.scarf-thread`: “A thread of the scarf”
 - `story.keep.scout-notebook`: “The scout’s notebook”
@@ -13094,6 +13293,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.keep.thing-from-there`: “A thing from there”
 - `story.keep.thing-you-made`: “The thing you made”
 - `story.keep.third-drawing`: “The third drawing”
+- `story.keep.three-seats`: “Three stubs from one row”
 - `story.keep.three-yeses-in-ink`: “Three yeses, in ink”
 - `story.keep.ticket`: “Half a ticket”
 - `story.keep.tifo-sheet`: “One sheet of the choreography”
