@@ -1,0 +1,96 @@
+import * as THREE from 'three'
+import type {Unit} from './face'
+
+// The same small tell survives a change of clothes or age. Keep it below authored acting.
+type Cut = 'piping' | 'rib' | 'panel' | 'check' | 'stripe' | 'plain'
+type Signature = readonly [Unit, number, Cut, number, number]
+export const signatures: Record<string, Signature> = {
+  amit:['mouthPressRight',.13,'check',.16,.83],
+  efi:['browDownRight',.12,'piping',.28,.68],
+  keren:['mouthDimpleLeft',.17,'rib',.12,.91],
+  teacher:['browOuterUpRight',.16,'rib',.19,.94],
+  usher:['mouthPressLeft',.12,'panel',.22,.72],
+  vendor:['cheekSquintRight',.14,'stripe',.24,.84],
+  yosef:['browDownRight',.16,'plain',.17,.73],
+  barry:['mouthSmileLeft',.15,'check',.22,.92],
+  liron:['browOuterUpLeft',.18,'plain',.11,.63],
+  'crowd-aliza':['mouthDimpleRight',.13,'rib',.17,.89],
+  melamed:['cheekSquintLeft',.12,'stripe',.21,.93],
+  shachor:['mouthDimpleRight',.17,'plain',.24,.86],
+  'omer-hermesh':['browOuterUpRight',.11,'panel',.16,.82],
+  organiser:['browDownLeft',.1,'piping',.32,.56],
+  soko:['eyeSquintLeft',.19,'check',.25,.78],
+  freddy:['mouthPressRight',.14,'stripe',.13,.66],
+  'crowd-dudu':['mouthSmileRight',.17,'panel',.21,.81],
+  'crowd-limor':['mouthDimpleLeft',.15,'stripe',.18,.74],
+  yaron:['mouthPressLeft',.16,'panel',.14,.86],
+  asaf:['eyeSquintRight',.19,'piping',.2,.53],
+  uli:['mouthSmileLeft',.11,'check',.27,.85],
+  yonatan:['mouthDimpleRight',.18,'piping',.19,.65],
+  melanie:['browOuterUpRight',.15,'rib',.15,.82],
+  dor:['mouthSmileRight',.12,'panel',.25,.96],
+  'crowd-erez':['eyeSquintRight',.14,'check',.18,.96],
+  'crowd-inbal':['browInnerUp',.11,'panel',.32,.7],
+  'crowd-lior':['mouthPressRight',.16,'rib',.1,.92],
+  'crowd-shani':['eyeSquintRight',.15,'panel',.19,.88],
+  'crowd-noam':['mouthSmileLeft',.14,'stripe',.25,.84],
+  'crowd-maya':['cheekSquintLeft',.16,'rib',.14,.95],
+  metuki:['browInnerUp',.14,'plain',.1,.87],
+  roma:['browOuterUpLeft',.14,'panel',.23,.62],
+  lina:['mouthSmileRight',.13,'piping',.23,.72],
+  nico:['cheekSquintLeft',.13,'panel',.17,.91],
+  tamar:['mouthSmileLeft',.1,'rib',.22,.98],
+  alex:['browDownLeft',.13,'plain',.18,.95],
+  michal:['browOuterUpRight',.17,'stripe',.11,.69],
+  adam:['mouthPressRight',.14,'plain',.09,.64],
+  'fan-azoulay':['mouthDimpleLeft',.14,'check',.28,.84],
+  'fan-erez-haifa':['eyeSquintLeft',.13,'stripe',.16,.91],
+  'shlomi-tattoo':['mouthPressLeft',.18,'plain',.23,.79],
+  yevgeny:['browDownLeft',.14,'piping',.26,.59],
+  'neta-katamin':['eyeSquintRight',.12,'stripe',.26,.87],
+  'gur-katamin':['mouthSmileRight',.14,'rib',.13,.85],
+  veteran:['mouthSmileRight',.13,'check',.13,.94],
+  coach:['browOuterUpLeft',.16,'piping',.33,.58],
+  'ilan-broadcast':['mouthDimpleRight',.15,'stripe',.12,.75],
+  kobi:['mouthDimpleLeft',.12,'plain',.12,.82],
+  rachel:['browInnerUp',.12,'rib',.14,.93],
+  kiosk:['cheekSquintRight',.16,'check',.16,.86],
+  neighbour:['browOuterUpLeft',.13,'plain',.12,.91],
+  pogi:['mouthSmileRight',.16,'panel',.18,.83],
+  ofir:['browOuterUpRight',.13,'piping',.17,.72],
+  ilan:['mouthPressLeft',.11,'stripe',.14,.78],
+}
+export function signatureName(id:string) {
+  return id.replace(/^look-hta-/,'').replace(/-(adult|teen|15|18|90s|00s|10s|20s)$/,'')
+}
+
+// One program for all cuts, measured in the garment's bind pose so the weave follows the bones.
+export function dressTop(m:THREE.MeshStandardMaterial,g:THREE.BufferGeometry,s:Signature,lite:boolean) {
+  const [, ,cut,strength,roughness]=s
+  m.roughness=roughness
+  if(lite)return
+  if(!g.boundingBox)g.computeBoundingBox()
+  const b=g.boundingBox
+  if(!b || b.max.y-b.min.y<1e-5)return
+  const size=1/(b.max.y-b.min.y)
+  const pattern=new THREE.Vector4(b.min.y,size,['plain','rib','panel','check','stripe','piping'].indexOf(cut),strength)
+  const base=m.onBeforeCompile,key=m.customProgramCacheKey()
+  m.onBeforeCompile=(shader,renderer)=>{
+    base.call(m,shader,renderer)
+    shader.uniforms.lifeCut={value:pattern}
+    shader.vertexShader='uniform vec4 lifeCut; varying vec2 lifeSeam;\n'+shader.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+      lifeSeam=vec2(position.x,position.y-lifeCut.x)*lifeCut.y;`)
+    shader.fragmentShader='uniform vec4 lifeCut; varying vec2 lifeSeam;\n'+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+      vec2 thread=lifeSeam*vec2(12.,10.);
+      vec2 aa=fwidth(thread);
+      vec2 weave=(1.-smoothstep(vec2(.12),vec2(.48),aa))*(.5+.5*cos(thread*6.283185));
+      float hem=1.-smoothstep(.012,.036,abs(lifeSeam.y-.065));
+      float band=1.-smoothstep(.09,.11,abs(lifeSeam.y-.66));
+      float stitch=1.-smoothstep(.006,.017+min(.04,aa.y*.05),abs(abs(lifeSeam.y-.67)-.032));
+      float cutType=lifeCut.z;
+      float shade=cutType<.5?hem:cutType<1.5?weave.x*.6+hem*.4:cutType<2.5?band:
+        cutType<3.5?(weave.x+weave.y)*.5:cutType<4.5?weave.x:stitch;
+      diffuseColor.rgb *= 1.-lifeCut.w*shade;`)
+  }
+  m.customProgramCacheKey=()=>key+'-life-cut-v1'
+}

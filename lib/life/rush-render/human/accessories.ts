@@ -23,10 +23,10 @@ export function makeAccessories(keep:<T extends {dispose():void}>(v:T)=>T){
       const r=add(ring,circle,name==='kobi'?silver:brass,'WeddingBand')
       r.scale.setScalar(.0107);r.rotation.x=Math.PI/2;r.position.y=.012
     }
-    const watch=['ofir-adult','kobi','amit-adult','ilan','barry'].includes(name)
+    const watch=['ofir-adult','kobi','amit-adult','ilan','barry','coach','teacher','organiser','alex','michal','ilan-broadcast','adam','uli','freddy','veteran','usher'].includes(name)
     const wrist=model.getObjectByName('hand_l')
-    if(wrist && (watch||['efi','ofir','yonatan','amit','pogi-15','pogi-18','ofir-teen','efi-adult'].includes(name))){
-      const strap=add(wrist,band,watch?leather:yarn,watch?'WatchStrap':'WovenBand')
+    if(wrist && (watch||['efi','ofir','yonatan','amit','pogi-15','pogi-18','ofir-teen','efi-adult','soko','dor','gur-katamin','neta-katamin','crowd-noam','crowd-shani'].includes(name))){
+      const strap=add(wrist,band,watch?leather:id.startsWith('look-hta-')?yarn:leather,watch?'WatchStrap':'WovenBand')
       strap.position.y=-.027
       const radius=watch?.042:.032
       strap.scale.set(radius,watch?.022:.012,radius)
@@ -39,7 +39,7 @@ export function makeAccessories(keep:<T extends {dispose():void}>(v:T)=>T){
         }
       }
     }
-    if(['rachel','pogi-adult','keren-adult','neighbour'].includes(name)){
+    if(['rachel','pogi-adult','keren-adult','neighbour','yosef','keren','melanie','crowd-limor'].includes(name)){
       const chest=model.getObjectByName('spine_03'),neck=model.getObjectByName('neck_01')
       if(chest && neck){
         model.updateMatrixWorld(true)
@@ -47,8 +47,8 @@ export function makeAccessories(keep:<T extends {dispose():void}>(v:T)=>T){
         mount.position.copy(chest.worldToLocal(neck.getWorldPosition(new THREE.Vector3())))
         mount.quaternion.copy(chest.getWorldQuaternion(new THREE.Quaternion())).invert()
         chest.add(mount)
-        add(mount,loop,name==='pogi-adult'?silver:brass,'FineChain')
-        const charm=add(mount,circle,name==='pogi-adult'?silver:brass,'Pendant')
+        add(mount,loop,(name==='pogi-adult'||name==='yosef')?silver:brass,'FineChain')
+        const charm=add(mount,circle,(name==='pogi-adult'||name==='yosef')?silver:brass,'Pendant')
         charm.position.set(0,-.129,.149);charm.scale.setScalar(.011)
       }
     }

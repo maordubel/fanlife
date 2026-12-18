@@ -16,6 +16,7 @@ import {reachTwoBone} from './ik'
 import {MOOD_ROWS, speak, U, UNITS} from './face'
 import {castWear, type Mien} from './castWear'
 import {motionFor, type Motion} from './motion'
+import {signatures, signatureName, dressTop} from './signatures'
 import {makeAccessories} from './accessories'
 import {portrait, tailor} from './portrait'
 import {detail, surface} from './finish'
@@ -54,6 +55,7 @@ const delivery: Record<Mien,Cadence> = {
   dreamy:[.22,.81,.085,.044],
 }
 export type Human = {
+  tell?: readonly [number,number]
   cadence?: Cadence
   identity?: ReturnType<typeof portrait>
   /** how he carries himself: his walk, his idle, chest, chin, lean, the swing of his hips (motion.ts) */
@@ -243,11 +245,14 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
       characterShapes.set(a.id,geometryCache)
     }
     const own = o.face && !a.look ? 'cast:' + o.face : null
+    const who = x.streetLight ? (a.look ? signatureName(a.id) : o.face) : undefined
+    const signature = who ? signatures[who] : undefined
+    h.tell = signature ? [UNITS.indexOf(signature[0]),signature[1]] : undefined
     if (own) { geometryCache = characterShapes.get(own) ?? new Map(); characterShapes.set(own, geometryCache) }
     h.identity = x.streetLight || a.look || own ? portrait(model, own ?? a.id, geometryCache, mature) : undefined
     // his body language: a cast person's from his temperament, the family's from the script, the street's varied (never the player's)
     { const rank = o.rank ?? 2, street: Mien[] = ['warm', 'kind', 'dry', 'tired', 'eager', 'sly', 'busy', 'dreamy', 'proud', 'shy']
-      const mien = o.face ? castWear(o.face)?.mien : rank >= 2 ? street[Math.floor(h.s.seed * 7.3) % street.length] : undefined
+      const mien = who && castWear(who) ? castWear(who)?.mien : o.face ? castWear(o.face)?.mien : rank >= 2 ? street[Math.floor(h.s.seed * 7.3) % street.length] : undefined
       h.cadence = x.expressive && mien ? delivery[mien] : undefined
       h.motion = rank === 0 ? undefined : motionFor({mien, body: h.cast, look: a.look ? a.id : undefined}) }
     { const wear = wearOf(h, a), hat = wear.has('Acc_cap_flat') || wear.has('Acc_beanie'), hasHat = !!model.getObjectByName('Hair_hat'), two = wear.has('Hair2') && !hat && !!model.getObjectByName('Hair2')
@@ -300,13 +305,21 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
         } else if (finish === 'eye' && !m.geometry.hasAttribute('irisPlane')) {
           // A fallback mesh without eye markers keeps its original map.
         } else if (finish && m.material === src) {
-          const iris = finish === 'eye' && own ? castWear(o.face!)?.eyes : undefined
+          const iris = finish === 'eye' && (who || own) ? castWear(who ?? o.face!)?.eyes : undefined
           m.material = mat('edge|' + a.id + '|' + src.uuid + (a.id === 'look-hta-kobi' ? '|' + (x.year?.() ?? 0) : '') + (iris ? '|' + iris : ''), src, c => {
             if (iris) c.color.set(iris)  // a cast-book person's own eyes (castWear.ts)
             detail(c, x.lite, finish)
             if (a.look) tailor(a.id, c, x.year?.())
           })
         } else if (finish) detail(m.material as THREE.MeshStandardMaterial, x.lite, finish)
+      }
+      // Only civilian tops. The original wearer, colour policy and decade still choose the palette.
+      if (signature && nm === 'tint_top' && !o.kitTex && o.rank !== 0) {
+        const base = m.material as THREE.MeshStandardMaterial
+        m.material = mat('cut|' + who + '|' + base.uuid + '|' + m.geometry.uuid, base, c => {
+          detail(c, x.lite, 'cloth')
+          dressTop(c, m.geometry, signature, x.lite)
+        })
       }
       if (x.lite) m.castShadow = false
       if (/Teeth|Tongue/.test(n.name) || /Teeth|Tongue/.test(n.parent?.name ?? '')) h.mouth.push(m)
@@ -315,6 +328,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
       if (dict && inf) UNITS.forEach((u, i) => { const k = dict[u]; if (k !== undefined) h.morph[i]!.push({inf, i: k}) })
     })
     if(a.look)accessories(model,a.id,x.lite)
+    else if(who && signature)accessories(model,who,x.lite)
     h.root.add(model)
     // the bind pose in the figure's own axes: what a turn "to the left" or "down" means for each bone that is moved by hand
     h.root.updateMatrixWorld(true)
@@ -627,6 +641,7 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
     }
     // a cast-book person's own face at rest: how he looks when nobody is talking to him (castWear.ts MIEN)
     const own = h.identity?.rest?.[UNITS[i]!]
+    if (h.tell && i === h.tell[0] && !gest) v += h.tell[1] * ease
     if (own) v += own * (ease || 0.35)
     if (i === U.browInnerUp && rhythm) v += accent * rhythm[2]
     if (i === U.eyeBlinkLeft || i === U.eyeBlinkRight) v = Math.max(v, shut)
