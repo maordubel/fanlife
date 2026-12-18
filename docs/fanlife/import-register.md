@@ -45,3 +45,11 @@ three-mesh-bvh (MIT, only if raycasts measure costly) · recast-navigation-js (M
 | Google Maps / Street View / 3D Tiles, Cesium ion | proprietary / paid |
 | Unity, Unreal, React Three Fiber, Babylon | engine migration ruled out |
 | Scenario paid plan | not free |
+
+## Graphics QA (offline, 18 December)
+
+| Source | Licence | Use |
+|---|---|---|
+| https://github.com/StarKnightt/world-taste/tree/20558fc1f227caa3ddb34cec960007b826e139f7 | MIT | in use, vendor/world-check-report.mjs, licence alongside |
+| https://github.com/EL4CTEO/blender-skills/tree/164b01d081a3a45920402b527c0dddb4b02a3b14 | MIT | in use, blender/ QA helpers, licence alongside |
+| https://github.com/mikedh/trimesh/tree/b185452cfbb1059bb17349df0f5f41c30d44d582 | MIT | optional geometry.py, pending execution |
