@@ -1,0 +1,114 @@
+{
+ "at": "2026-12-18T14:32:24.683Z",
+ "sha": null,
+ "lives": 500,
+ "missions": 468,
+ "dramas": 211,
+ "targets": {
+  "paths": 401,
+  "endings": 13
+ },
+ "clubs": [
+  {
+   "club": "hapoel-tel-aviv",
+   "lives": 500,
+   "finished": 500,
+   "paths": 500,
+   "endings": 16,
+   "endCards": 44,
+   "became": {
+    "returned": 24,
+    "keeper": 76,
+    "ultra": 62,
+    "member": 67,
+    "organiser": 167,
+    "exile": 37,
+    "traveller": 67
+   },
+   "company": {
+    "dad-child": 321,
+    "all": 177,
+    "dad-mate": 1,
+    "dad": 1
+   },
+   "missing": {
+    "became": [
+     "family",
+     "there"
+    ],
+    "company": []
+   },
+   "stuck": [],
+   "repro": {
+    "returned|dad-child": 1,
+    "keeper|all": 2,
+    "ultra|dad-child": 3,
+    "ultra|all": 4,
+    "member|dad-child": 5,
+    "organiser|all": 7,
+    "exile|dad-child": 9,
+    "traveller|dad-child": 11,
+    "organiser|dad-child": 12,
+    "traveller|all": 20,
+    "keeper|dad-child": 22,
+    "exile|all": 36,
+    "member|all": 83,
+    "returned|all": 187,
+    "keeper|dad-mate": 242,
+    "keeper|dad": 346
+   }
+  },
+  {
+   "club": "panathinaikos",
+   "lives": 500,
+   "finished": 500,
+   "paths": 500,
+   "endings": 19,
+   "endCards": 48,
+   "became": {
+    "ultra": 64,
+    "organiser": 171,
+    "returned": 20,
+    "traveller": 62,
+    "keeper": 64,
+    "member": 63,
+    "exile": 56
+   },
+   "company": {
+    "dad-child": 325,
+    "all": 167,
+    "dad-mate": 3,
+    "dad": 5
+   },
+   "missing": {
+    "became": [
+     "family",
+     "there"
+    ],
+    "company": []
+   },
+   "stuck": [],
+   "repro": {
+    "ultra|dad-child": 1,
+    "organiser|all": 2,
+    "returned|dad-child": 3,
+    "traveller|dad-child": 4,
+    "keeper|dad-child": 5,
+    "organiser|dad-child": 8,
+    "traveller|all": 9,
+    "member|dad-child": 10,
+    "member|all": 12,
+    "ultra|all": 14,
+    "exile|dad-child": 15,
+    "keeper|all": 16,
+    "exile|all": 17,
+    "keeper|dad-mate": 91,
+    "returned|all": 103,
+    "organiser|dad": 227,
+    "traveller|dad-mate": 228,
+    "exile|dad": 291,
+    "returned|dad": 393
+   }
+  }
+ ]
+}

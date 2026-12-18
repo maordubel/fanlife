@@ -368,6 +368,7 @@ export function HoodHost({club, rehearsal, owner = false, district = null, mark 
   }
   const ambRef = useRef<AmbState | null>(null), talkRef = useRef<{script: TalkScript; id: string} | null>(null), typingRef = useRef(false), capEls = useRef<Record<number, HTMLElement | null>>({}), capsRef = useRef<{id: number; spot: string; key: string}[]>([])
   const waypointRef = useRef<PlaceId | null>(null), wayLabelRef = useRef(''), pendingDone = useRef(false), wearRef = useRef(true), /** a new life woke in his room: the first offer waits until he is out beside its giver (opening.ts) */ wokeRef = useRef(false)
+  const actOneRef = useRef(false)
   const storeRef = useRef<ReturnType<typeof browserStore>>(null)
   const timers = useRef<{banner: number; place: number; voice: number; what?: number; first?: number}>({banner: 0, place: 0, voice: 0}), bannerId = useRef(0)
   // the feel layer (feel/session.ts): the mission's challenge, his voice, the era; the HUD's clock; the sound when allowed
@@ -1053,7 +1054,7 @@ export function HoodHost({club, rehearsal, owner = false, district = null, mark 
    * of a match is on its glass, only a year, an age, the town.
    */
   const playBridge = useCallback((b: BridgeAsk) => {
-    const run = runRef.current, hood = level.hood; if (!run || !hood || filmRef.current) return
+    const run = runRef.current, hood = level.hood; if (!run || !hood || filmRef.current || cineRef.current) return /* one film at a time */
     const ps = playRef.current.state, st = hood.stand, hero = {x: run.sim.x, z: run.sim.z}, home = b.id.startsWith('walk-home')
     const yr = (a: number) => yearOf(club.born, a), ages = b.ages ?? null, y = yr(ps.age), tk = bridgeTitle(b.id)
     const vars = {age: String(ps.age), year: y === null ? '' : String(y), town: club.town ?? ''}
@@ -1365,7 +1366,8 @@ export function HoodHost({club, rehearsal, owner = false, district = null, mark 
       if (hp && r && wokeRef.current) { const wk = wakeSpot(hp); r.sim.x = wk.x; r.sim.z = wk.z; r.sim.heading = wk.heading } }
     // ACT ONE (owner, 17.12.2026: "wire it, I will give notes while I play"): a new life opens as the film of his first
     // morning, in his own flat and his own street, and hands him the stick on the pavement outside his door (film.ts)
-    if (wokeRef.current && !reducedRef.current) window.setTimeout(() => { if (shellRef.current.screen === 'playing' && !filmRef.current) playBridgeRef.current({id: 'act-child'}) }, 900)
+    // (one film at a time, owner 18.12.2026 "no double film": Act One waits for the shoulders and WHO YOU ARE; entryGo plays it)
+    actOneRef.current = wokeRef.current && !reducedRef.current
     // saved only once he stands where he wakes (audit 14.12: a reload after the opening put him back in the street)
     persist()
     // the cold open: Dad's offer is in his ear the moment the chapter card closes
@@ -1396,8 +1398,13 @@ export function HoodHost({club, rehearsal, owner = false, district = null, mark 
   const entryGo = useCallback(() => {
     const was = entry; setEntry(null); go({t: 'storyDone'})
     if (was?.kind !== 'who' || !runRef.current) return
-    const sim = runRef.current.sim; firstRef.current = {t0: performance.now(), x: sim.x, z: sim.z, moved: 0, talked: false}; setCoach(false)
-    window.setTimeout(() => { cue('click'); showBanner('major', w('story.entry.call', {name: shellRef.current.name || heroDefault}), w('story.entry.call.sub')) }, FIRST.call * 1000)
+    // he gets the stick, then Dad calls him by name (the first-control clock starts only when he really has it)
+    const control = () => { const r = runRef.current; if (!r) return
+      const sim = r.sim; firstRef.current = {t0: performance.now(), x: sim.x, z: sim.z, moved: 0, talked: false}; setCoach(false)
+      window.setTimeout(() => { cue('click'); showBanner('major', w('story.entry.call', {name: shellRef.current.name || heroDefault}), w('story.entry.call.sub')) }, FIRST.call * 1000) }
+    // ACT ONE, his first morning, follows WHO YOU ARE and never runs beside another film
+    if (actOneRef.current && !filmRef.current && !cineRef.current) { actOneRef.current = false; playBridgeRef.current({id: 'act-child'}); if (filmRef.current) { afterFilm.current = control; return } }
+    actOneRef.current = false; control()
   }, [entry, go, showBanner, w, heroDefault, cue])
   const entryGoRef = useRef({on: false, go: entryGo}); entryGoRef.current = {on: !!entry, go: entryGo}
   /** the one line he leaves with and comes back to (resume.ts → thoughtOf), in words */
