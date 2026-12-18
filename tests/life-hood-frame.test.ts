@@ -45,7 +45,7 @@ describe('LIFE · one camera indoors: the street\'s rig with a spring arm (round
     // along the street
     const m = stage.match(/const outside = \{back: \(child \? [\d.]+ : ([\d.]+)\)[^,]*, high: \(child \? [\d.]+ : ([\d.]+)\)[^}]*ahead: ([\d.]+), lookY: child \? [\d.]+ : ([\d.]+)/)
     expect(m).not.toBeNull()
-    const [back, high, ahead, lookY] = m!.slice(1).map(Number)
+    const [back, high, ahead, lookY] = m!.slice(1).map(Number) as [number, number, number, number]
     // and then to the owner's own frame: a little above the head, three metres back, 6 to 11 degrees down
     expect(high).toBeLessThan(2.4)
     const pitch = Math.atan2(high - lookY, back + ahead) * 180 / Math.PI

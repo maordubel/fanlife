@@ -148,7 +148,7 @@ export type Stage = {
   /** the QA stand only: what is in the street, heaviest first (triangles after instancing) */
   profile(byCalls?: boolean): {name: string; tris: number; n: number; skinned: boolean}[]
   /** the QA stand only: what the lens sees at a point of the screen (−1..1), nearest first: each hit's own name and its parents' */
-  pick(nx: number, ny: number): {path: string; d: number; role: string | null; tris: number}[]
+  pick(nx: number, ny: number): {path: string; d: number; role: string | null; col?: string | null; at?: number[]; ud?: string; tris: number}[]
   /** the QA stand only: hold the lens on one person's face or body (`who`: hero, a named id, or `street` = the nearest
    *  street person), `yaw` degrees round from his front, `dist` metres, `at` 'face' | 'body'; null gives the lens back.
    *  Returns what it is looking at (cast id, rank, skinned) or null. */
@@ -927,7 +927,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
   mark.scale.set(ARROW_W, ARROW_H, 1); mark.renderOrder = 5; scene.add(mark)
   const badgeTex = keep(canvasTex(128, 128, (g, w) => { const r = w / 2
     g.fillStyle = 'rgba(0,0,0,.35)'; g.beginPath(); g.arc(r, r + 4, r - 8, 0, Math.PI * 2); g.fill()
-    g.fillStyle = '#' + tint.getHexString(); g.beginPath(); g.arc(r, r, r - 10, 0, Math.PI * 2); g.fill()
+    g.fillStyle = bannedColour(skin.p, skin) ? '#1d2230' : skin.p; g.beginPath(); g.arc(r, r, r - 10, 0, Math.PI * 2); g.fill()
     g.lineWidth = 8; g.strokeStyle = '#f4ead8'; g.stroke()
     g.fillStyle = '#f4ead8'; g.beginPath(); g.roundRect(r - 9, 26, 18, 50, 9); g.fill(); g.beginPath(); g.arc(r, 94, 10, 0, Math.PI * 2); g.fill() }))
   badgeTex.colorSpace = THREE.SRGBColorSpace
@@ -1500,7 +1500,11 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
       const bob = Math.abs(Math.sin(t * 2.8)), squash = 1 + (1 - bob) * 0.06
       mark.position.set(bx, (level.place === 'flat' ? 1.95 : 2.3) + ARROW_H / 2 + bob * 0.16, target.z); mark.scale.set(ARROW_W * squash, ARROW_H / squash, 1)
     }
-    mark.visible = beacon.visible && !!target && !view.ending
+    // (close by, the column of light would stand round the lens and wash half the picture in the club's colour, and the
+    // arrow would hang out of the frame over his head: within a few steps the place itself is the mark)
+    if (target) { const bx = curStep?.kind === 'stop' ? curStep.x + 0.4 : target.x
+      if (Math.hypot(cam.position.x - bx, cam.position.z - target.z) < 3.2) beacon.visible = false
+      mark.visible = beacon.visible && !view.ending && Math.hypot(sim.x - bx, sim.z - target.z) > 3 } else mark.visible = false
     const talkNpc = curStep?.kind === 'talk' ? npcs.find(n => n.step === sim.step) : null
     tag.visible = !!talkNpc && !view.ending
     if (talkNpc) { tag.position.set(talkNpc.x, (talkNpc.fig.scale.y || 1) * 2.3 + Math.sin(t * 3) * 0.08, talkNpc.z) }
@@ -2392,7 +2396,8 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
     return rc.intersectObjects(scene.children, true).filter(h => h.object.visible).slice(0, 6).map(h => {
       const names: string[] = []; for (let p: THREE.Object3D | null = h.object; p && p !== scene; p = p.parent) names.push(p.name || p.type)
       const g = (h.object as THREE.Mesh).geometry
-      return {path: names.join(' < '), d: +h.distance.toFixed(2), role: (h.object.userData.role as string) ?? null, tris: g?.index ? g.index.count / 3 : (g?.attributes?.position?.count ?? 0) / 3}
+      const mc = ((h.object as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined)?.color, o = h.object
+      return {path: names.join(' < '), d: +h.distance.toFixed(2), role: (h.object.userData.role as string) ?? null, col: mc?.getHexString?.() ?? null, at: [o.position.x, o.position.y, o.position.z, o.scale.x, o.scale.y, o.scale.z].map(v => +v.toFixed(2)), ud: Object.keys(o.userData).join(','), tris: g?.index ? g.index.count / 3 : (g?.attributes?.position?.count ?? 0) / 3}
     })
   }
   const profile = (byCalls = false) => {
