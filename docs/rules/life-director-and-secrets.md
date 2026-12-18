@@ -9,10 +9,10 @@ Source: bible §4 (`docs/life/master-bible/…`). Two systems that share present
 4. Lists come from the canonical script (`LIFE_MISSIONS`, the director), never a second hand-kept list.
 5. Later in the same system: Express/Fast/Full and Director's Cut, World Inspector, Time Machine, Path Selector, one-click bug capture (build SHA, club, mission, coordinates, era, frame timing, note; no secrets).
 
-## Street secrets (public, need the owner's yes before merge)
+## Street secrets (public; the owner approved the first catalogue on 18.12.2026)
 1. Cosmetic, session-only, time-limited and reversible: no money, relationship, mission progress, ending or competitive advantage. Codes are secrets, not security.
 2. Placed on real props by stable id, era-correct (rotary phone in the 80s, smartphone later), reachable, no map marker. Mobile gets buttons at the hotspot; desktop may also type in free roam (never inside a text field or menu).
-3. A global **Stop effects** lives in Pause, without listing codes. Effects reset on mission entry, club change, save load and leaving; never stack; never hide a quest person; free roam only.
+3. Opening Pause, the map, a mission, a talk or any panel stops every effect (the secret is mounted only in free roam and its unmount restores the picture); a **Stop effects** button stays on screen while one plays. Effects reset on mission entry, club change, save load and leaving; never stack; never hide a quest person.
 4. Words go through the copy system (no user-facing strings in components); tokens and logical CSS properties; no colour a club bans; no yellow on Hapoel.
-5. The catalogue (code, anchor id, effect, duration, evidence) is kept private in the repo docs, never in public help.
+5. The catalogue (`SECRET_CATALOGUE` in `lib/life/hood/district/secrets.ts`: code, site, era, effect, duration) is shown to the owner on the admin's LIFE desk (Secrets), never in public help.
 6. A public Fast Life mode waits until the owner has tested the admin version.

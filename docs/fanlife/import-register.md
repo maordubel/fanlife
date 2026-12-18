@@ -12,9 +12,10 @@ Rule: `docs/rules/import-first.md`. One row per thing checked. Status: **in use*
 | Poly Haven models and textures | rooms (43 pieces, #817), city surfaces (#816) | CC0 | provenance rows per file |
 | MakeHuman / MPFB2 pipeline | GitHub Actions cast build | tool GPL, output CC0 | offline only |
 | Kokoro-82M voices | `life-voice.yml`, `public/life/vo` | Apache-2.0 | rendered in CI |
-| OpenStreetMap (Overpass extract) | LIFE districts | ODbL | credit owed on the credits page |
+| OpenStreetMap (Overpass extract) | LIFE districts | ODbL | credited on `/credits` (City maps shelf, read from each district file) |
 | Tel Aviv-Yafo GIS layers 513 / 574 | `scripts/life/city/tlv-gis.mjs` | municipal terms: verify redistribution | method after krasun/isometricworld (MIT) |
 | Microsoft ML footprints via Overture | city | ODbL | heights fallback by quarter |
+| Khronos glTF Validator (`gltf-validator`) | `npm run life:glb-check`, test `life-glb-valid` | Apache-2.0 | all 130 LIFE GLBs in ~3 s; 12 known errors listed in `content/manual/glb-known-issues.json` |
 | esbuild + Playwright Chromium (SwiftShader) | `scripts/life/city/bench.mjs` | MIT / Apache-2.0 | already in devDependencies; city bench in ~1 min |
 
 ## Next (highest value first)
@@ -31,7 +32,6 @@ Rule: `docs/rules/import-first.md`. One row per thing checked. Status: **in use*
 | OSM2World (offline) | landmark base meshes (Jaffa clock tower, old Bloomfield block) | landmark silhouettes | MIT at current version (verify) |
 | Kenney / Quaternius interior packs | background furniture | sparse venues | CC0 per pack |
 | Freesound (CC0 filter only) | room tone, doors, footsteps per floor | room sound | CC0 per item |
-| glTF Validator | validate GLBs in CI | broken imports | Apache-2.0 |
 
 ## Candidates (verify before adopting)
 three-mesh-bvh (MIT, only if raycasts measure costly) · recast-navigation-js (MIT, offline navmesh) · Yuka (MIT, NPC steering) · TalkingHead (MIT, borrow gaze/blink ideas only) · Basis Universal / KTX2 (Apache-2.0) · Troika text (MIT, only if canvas text fails) · pmndrs/postprocessing (zlib, only if r169 passes are not enough) · MediaPipe (Apache-2.0, offline capture with consent) · Mesh2Motion (per repo) · BlenderGIS (GPL tool, offline only) · OSMnx (MIT, offline) · Proj4js (MIT) · Earcut (ISC).

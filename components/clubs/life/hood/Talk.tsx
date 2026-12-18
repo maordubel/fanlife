@@ -59,7 +59,7 @@ export function Talk({auto=false, portrait, face, node, name, w, reduced, onGo, 
     return () => window.removeEventListener('keydown', key, true)
   }, [])
   return (
-    <div className={css.lgTalk + ' z-[60]'} style={auto?{maxHeight:'90dvh',overflowY:'auto'}:undefined} role="dialog" aria-label={name} data-life="hood-talk" data-face={!!face}>
+    <div className={css.lgTalk + ' z-[60]'} data-city={auto} key={node.id} role="dialog" aria-label={name} data-life="hood-talk" data-face={!!face}>
       <div className={css.lgTalkBox} onClick={tap} data-face={!!face}>
         <span className={css.lgPortrait2} data-who={portrait} data-face={!!face} aria-hidden="true"><i />{face ? <img src={face} alt="" decoding="async" /> : <b>{name.charAt(0)}</b>}</span>
         <span className={css.lgPlate}>{name}</span>

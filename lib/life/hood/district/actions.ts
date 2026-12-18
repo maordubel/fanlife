@@ -1,6 +1,11 @@
 import type {TalkChoice} from '../talk'
 const objects:Record<string,string>={
-  'open-radio':'Radio','open-wall':'Ball','f02-colour':'Scarf','f06-envelope':'Packet'
+  'open-radio':'Radio','open-wall':'Ball','f02-colour':'Scarf','f06-envelope':'Packet',
+  'first-noise':'Radio','radio-aerial':'Radio','radio-check':'Radio',
+  'lost-ball':'Ball','kickabout':'Ball','five-a-side':'Ball','midweek-game':'Ball',
+  'monday-colours':'Scarf','no-ticket':'Ticket','who-holds-the-tickets':'Ticket',
+  'the-coupon':'Coupon','the-news':'Paper','papers':'Paper','the-vote':'Ballot',
+  'the-calendar':'Calendar','shirt-swap':'Shirt','the-key':'Key','the-only-bus':'Ticket'
 }
 // Never construct an effect or hide an unavailable alternative.
 export function actionFor(options:readonly TalkChoice[]){

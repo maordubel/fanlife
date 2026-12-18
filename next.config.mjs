@@ -7,7 +7,7 @@ export const EVALUATION_FILES = ['./scripts/master/local-bootstrap.sql', './supa
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   // FAN LEAGUE became LEGENDS MANAGER (owner, 12.10.2026); its test careers were cleared, so every old link lands at the new door
-  async redirects() { return [{ source: '/all-football/fan-league/:path*', destination: '/all-football/legends', permanent: false }, { source: '/all-football/fan-league', destination: '/all-football/legends', permanent: false }, { source: '/master/stories', destination: '/master/admin?section=studio', permanent: false }, { source: '/sources', destination: '/credits', permanent: true }] },
+  async redirects() { return [{ source: '/all-football/fan-league/:path*', destination: '/all-football/legends', permanent: false }, { source: '/all-football/fan-league', destination: '/all-football/legends', permanent: false }, { source: '/master/stories', destination: '/master/admin?section=studio', permanent: false }, { source: '/master/admin/director', destination: '/master/admin?section=life&view=director', permanent: false }, { source: '/sources', destination: '/credits', permanent: true }] },
   // Static art is large and names are not versioned: a day in the browser, a week stale-while-revalidate (a replaced file shows within a day).
   async headers() {
     const art = [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }]

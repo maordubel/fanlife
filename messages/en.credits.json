@@ -51,6 +51,9 @@
   "facesPainted": "Every other face is a painted portrait drawn for FAN LIFE, and is not a likeness.",
   "facesCount": "{n} cards",
 
+  "mapsTitle": "City maps",
+  "mapsDesc": "The real streets and buildings under LIFE’s city districts, with the licence each map source asks for.",
+  "mapsUsed": "Used for: {d}",
   "shirtsTitle": "Shirt photographs",
   "shirtsDesc": "The photographed shirts in the clubs' kit archives, by the archive or shop that published each photograph.",
   "shirtsCount": "{n} photographs",
