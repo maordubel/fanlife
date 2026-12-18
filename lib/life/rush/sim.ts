@@ -16,7 +16,7 @@ import {MAX_EVIDENCE, type MissionOutcome, type MissionResult, type MissionScore
 
 export const STEP = 1 / 60
 
-export type Input = {x: number; z: number; sprint: boolean; act: boolean}
+export type Input = {ride?: 'bike' | 'scooter'; x: number; z: number; sprint: boolean; act: boolean}
 export const IDLE: Input = {x: 0, z: 0, sprint: false, act: false}
 
 export type SimEvent =
@@ -53,6 +53,7 @@ export type Throw = {x0: number; z0: number; x: number; z: number; t0: number; t
 export type EscortState = {x: number; z: number; heading: number; speed: number; lost: boolean}
 
 export type Sim = {
+  ride?: Input['ride']
   t: number
   /** game seconds left on the clock the player sees */
   clock: number
@@ -235,6 +236,7 @@ export const SEARCH_REACH = 1.15
 
 /** One step of the mission. Mutates and returns `s`; `s.events` holds what happened in this step only. */
 export function stepSim(level: Level, s: Sim, input0: Input, dt = STEP): Sim {
+  s.ride = input0.ride
   let input = input0
   s.events = []
   if (s.ended) return s
@@ -257,19 +259,19 @@ export function stepSim(level: Level, s: Sim, input0: Input, dt = STEP): Sim {
     s.vx += (ix * 7 - s.vx) * Math.min(dt * 4, 1)
     s.heading = Math.PI + Math.atan2(s.vx, s.speed + 0.01) * 0.6
   } else {
-    s.sprinting = input.sprint && s.stamina > 0.05 && moving && s.stagger <= 0
+    s.sprinting = !input.ride && input.sprint && s.stamina > 0.05 && moving && s.stagger <= 0
     // the open neighbourhood is not a race: a boy can run the length of his street and back. The legs last about a quarter
     // of a minute, come back in two seconds, and going out of breath never makes him slower than his walk. Starting and
     // stopping are quick, so a tap of the stick is a step and letting go is standing still (no sliding to a halt).
     const free = !!level.hood
     const drain = free ? 0.07 : level.verb === 'carry' && s.holding ? 0.42 : 0.3
     s.stamina = clamp(s.stamina + (s.sprinting ? -drain : free ? 0.5 : 0.16) * dt, 0, 1)
-    const top = (s.sprinting ? sprint : !free && s.stamina < 0.25 ? tired : walk) * (s.stagger > 0 ? 0.35 : 1)
+    const top = (free && input.ride ? sprint * (input.ride === 'bike' ? 1.32 : 1.55) : s.sprinting ? sprint : !free && s.stamina < 0.25 ? tired : walk) * (s.stagger > 0 ? 0.35 : 1)
     // the grip is how fast he gets up to pace (wet ground is slower), never the pace itself
     // (owner, 6.12.2026: "smooth, instant movement"): in the hood he gets up to pace faster than before and stops faster
     // still, the way a thumb lifting off the glass means stand (a quarter of a second each way, measured in the legs test)
     const held = ix * ix + iz * iz > 0.01, stopping = !held || ix * s.vx + iz * s.vz < 0
-    const quick = (free ? (stopping ? 16 : 12) : 7) * level.grip
+    const quick = (free && input.ride ? (stopping ? 13 : 6) : free ? (stopping ? 16 : 12) : 7) * level.grip
     s.vx += (ix * top - s.vx) * Math.min(dt * quick, 1)
     s.vz += (iz * top - s.vz) * Math.min(dt * quick, 1)
     s.speed = Math.hypot(s.vx, s.vz)

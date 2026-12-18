@@ -132,7 +132,7 @@ export function cityLevel(base: Level, raw: District, seed: number): Level {
       }
     }
     if (L > 30) {
-      const n = Math.min(6, Math.round(L / 55) + (s.cls === 'pedestrian' ? 2 : 0))
+      const n = Math.min(7, Math.round(L / 55) + (s.cls === 'pedestrian' ? 3 : 0))
       for (let k = 0; k < n; k++) { const sd = r() < 0.5 ? -1 : 1, ln = lane(offsetLine(s.p, sd * (s.road / 2 + s.walk / 2))); walkers.push({path: ln, x: 0, z0: r() * ln.cum[ln.cum.length - 1]! * 2, v: 1.1 + r() * 0.6, span: [0, 0], look: look(r, {kit: r() < 0.25, scarf: r() < 0.15})}) }
     }
   }
