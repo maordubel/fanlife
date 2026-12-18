@@ -12,6 +12,7 @@
     "typecheck": "node scripts/typecheck.mjs",
     "test": "vitest run",
     "repo:hygiene": "node scripts/check-repo-hygiene.mjs",
+    "life:city-bench": "node scripts/life/city/bench.mjs",
     "assets:provenance": "node scripts/life/asset-provenance.mjs",
     "db:types": "supabase gen types typescript --linked > types/database.ts",
     "ingest": "tsx scripts/ingest/cli.ts",

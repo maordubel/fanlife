@@ -104,6 +104,7 @@ Adding a rule: write `docs/rules/<next number>.md` and add one line here under i
 - [139](139.md) · One life for every club: born 1978 unless the archive says it cannot be, and a stopgap is called a stopgap (3.11.2026)
 - [life-master-bible](life-master-bible.md) · The LIFE Master Research & Production Bible governs LIFE work: story lock first, P0 responsiveness/parity/navigation/save, show → let me do → consequence, verbs not menus, discovery is never progression, evidence named by device before "done" (18.12.2026)
 - [life-director-and-secrets](life-director-and-secrets.md) · Director Mode is the owner's (server-checked admin, mission jump from canonical checkpoints, QA saves that write nothing); street secrets are cosmetic, reversible, era-correct, Stop effects in Pause, owner's yes before merge (18.12.2026)
+- [life-city-bench](life-city-bench.md) · Every city-look change runs the city bench first (`npm run life:city-bench`, about a minute, shots and draw calls per view on branch `life-city-bench/<branch>`); its SwiftShader numbers compare commits, never stand for a phone (18.12.2026)
 
 ## Kits, shirts and crests
 

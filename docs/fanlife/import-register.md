@@ -15,6 +15,7 @@ Rule: `docs/rules/import-first.md`. One row per thing checked. Status: **in use*
 | OpenStreetMap (Overpass extract) | LIFE districts | ODbL | credit owed on the credits page |
 | Tel Aviv-Yafo GIS layers 513 / 574 | `scripts/life/city/tlv-gis.mjs` | municipal terms: verify redistribution | method after krasun/isometricworld (MIT) |
 | Microsoft ML footprints via Overture | city | ODbL | heights fallback by quarter |
+| esbuild + Playwright Chromium (SwiftShader) | `scripts/life/city/bench.mjs` | MIT / Apache-2.0 | already in devDependencies; city bench in ~1 min |
 
 ## Next (highest value first)
 | What | Use | Gap it closes | Licence |
