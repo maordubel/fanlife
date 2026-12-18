@@ -17,8 +17,9 @@ import {chromium} from 'playwright'
 import {createServer} from 'node:http'
 import {mkdirSync, readFileSync, writeFileSync, existsSync} from 'node:fs'
 import path from 'node:path'
+import {fileURLToPath} from 'node:url'
 
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../../..')
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..')
 const out = process.env.BENCH_OUT || '/tmp/life-city-bench'
 const clubs = (process.env.BENCH_CLUBS || 'hapoel-tel-aviv,panathinaikos').split(',')
 const [w, h] = (process.env.BENCH_SIZE || '960x600').split('x').map(Number)
@@ -80,3 +81,10 @@ report.seconds = Math.round((Date.now() - t0) / 1000)
 writeFileSync(path.join(out, 'report.json'), JSON.stringify(report, null, 2))
 console.log(`done in ${report.seconds} s → ${out}`)
 if (Object.values(report.clubs).some(c => c.errors.length)) process.exitCode = 1
+
+// Review the existing frames without another scene build.
+if (clubs.every(c => ['hapoel-tel-aviv','panathinaikos'].includes(c))) {
+  const {review} = await import('../assets/review.mjs')
+  const result = await review(out, process.env.BENCH_BASELINE)
+  if (result.hard.length) process.exitCode = 1
+}
