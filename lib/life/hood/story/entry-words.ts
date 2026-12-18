@@ -12,7 +12,7 @@ export const ENTRY_WORDS: Record<string, string> = {
   'story.entry.who.go': 'Wake up',
   // the first goal, one hint at a time
   'story.entry.call': '“{name}! Come here a second.”', 'story.entry.call.sub': 'Dad, from the front step',
-  'story.entry.hint.walk.touch': 'Move a little, then look around. Left thumb walks, the right side looks.', 'story.entry.hint.walk.keys': 'Move a little, then look around. WASD walks, the mouse looks.',
+  'story.entry.hint.walk.touch': 'Push the circle. Walk to Dad.', 'story.entry.hint.walk.keys': 'WASD to walk. Go to Dad.',
   'story.entry.hint.out': 'Dad is out on the front step. Through the door.', 'story.entry.hint.go': 'Follow the arrow to Dad',
   'story.entry.hint.talk.touch': 'Tap Talk', 'story.entry.hint.talk.keys': 'Press E to talk',
   'story.entry.hint.done': 'That’s it. The street is yours.',

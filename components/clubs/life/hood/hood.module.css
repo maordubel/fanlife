@@ -1415,3 +1415,22 @@
   .lgTalk[data-city='true'] {max-block-size:calc(100dvh - var(--lg-safe-t) - var(--lg-safe-b) - 20px)}
   .lgTalk[data-city='true'] .lgTalkBox .lgPortrait2 {inline-size:48px;block-size:50px}
 }
+
+/* ───────── the phone round (owner, 18.12.2026: "the phone experience is critical"): one stick always there, thumbs that land ───────── */
+.lgStickGhost, .lgStick { inline-size: 128px; block-size: 128px; }
+.lgStick { margin-block-start: -64px; margin-inline-start: -64px; border-color: color-mix(in srgb, var(--lg-cream) 55%, transparent); }
+.lgStickGhost i, .lgStick i { inset: 36px; }
+.lgStickGhost { inset-block-end: calc(30px + var(--lg-safe-b)); inset-inline-start: 26px; opacity: .55; transition: opacity .3s; }
+/* teaching itself: the ring breathes and a thumb pushes the knob up and back until he has walked */
+.lgStickGhost[data-learn='true'] { opacity: 1; animation: lgStickBreathe 1.6s var(--lg-ease) infinite; }
+.lgStickGhost[data-learn='true'] i { animation: lgStickPush 1.6s var(--lg-ease) infinite; }
+.lgStickGhost b { display: none; }
+.lgStickGhost[data-learn='true'] b { display: block; position: absolute; inset-inline-start: 50%; inset-block-start: 50%; inline-size: 26px; block-size: 26px; margin: -13px; border-radius: 50%; border: 3px solid var(--lg-accent); animation: lgStickPush 1.6s var(--lg-ease) infinite; }
+@keyframes lgStickPush { 0%, 15% { transform: translateY(0) } 55%, 70% { transform: translateY(-34px) } 100% { transform: translateY(0) } }
+@keyframes lgStickBreathe { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--lg-accent) 45%, transparent) } 50% { box-shadow: 0 0 0 14px color-mix(in srgb, var(--lg-accent) 0%, transparent) } }
+@media (max-width: 359px) {
+  .lgStickGhost, .lgStick { inline-size: 112px; block-size: 112px; }
+  .lgStick { margin-block-start: -56px; margin-inline-start: -56px; }
+  .lgStickGhost i, .lgStick i { inset: 32px; }
+}
+@media (prefers-reduced-motion: reduce) { .lgStickGhost[data-learn='true'], .lgStickGhost[data-learn='true'] i, .lgStickGhost[data-learn='true'] b { animation: none; } }
