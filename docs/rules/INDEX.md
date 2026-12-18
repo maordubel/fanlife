@@ -105,6 +105,10 @@ Adding a rule: write `docs/rules/<next number>.md` and add one line here under i
 - [life-master-bible](life-master-bible.md) · The LIFE Master Research & Production Bible governs LIFE work: story lock first, P0 responsiveness/parity/navigation/save, show → let me do → consequence, verbs not menus, discovery is never progression, evidence named by device before "done" (18.12.2026)
 - [life-director-and-secrets](life-director-and-secrets.md) · Director Mode is the owner's (server-checked admin, mission jump from canonical checkpoints, QA saves that write nothing); street secrets are cosmetic, reversible, era-correct, Stop effects in Pause, owner's yes before merge (18.12.2026)
 - [life-city-bench](life-city-bench.md) · Every city-look change runs the city bench first (`npm run life:city-bench`, about a minute, shots and draw calls per view on branch `life-city-bench/<branch>`); its SwiftShader numbers compare commits, never stand for a phone (18.12.2026)
+- [life-admin-desk](life-admin-desk.md) · LIFE is run from one admin desk (play, mission jump, reports, city maps, secrets); the owner's Report button saves the picture, his marked spot and the story's moment for Claude to read at every round's start (18.12.2026)
+- [life-city-method](life-city-method.md) · The Tel Aviv/Athens city method is how every club will be played; other clubs' maps are made after both pilots are final (18.12.2026)
+- [life-hpt-abroad-dream](life-hpt-abroad-dream.md) · Hapoel Petah Tikva: roma-two-things stays a dream talk; radio semi-final, cup, then Feyenoord with the boy at home (18.12.2026)
+- [life-basketball-clubs](life-basketball-clubs.md) · AEK, Partizan and Fenerbahçe each get a basketball road from verified nights, after the truth round (18.12.2026)
 
 ## Kits, shirts and crests
 

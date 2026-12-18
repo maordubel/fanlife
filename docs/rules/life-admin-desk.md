@@ -1,0 +1,8 @@
+# LIFE · the admin's LIFE desk and the owner's Report (18.12.2026)
+
+Owner, 18.12.2026, in meaning: merge the street secrets; add a Report button so that wherever he marks something he does not like, Claude can read it; fit it smartly into the admin and upgrade the whole of LIFE's management to the new version, thoroughly.
+
+1. **One desk.** `/master/admin?section=life` (`components/master/life/LifeDesk.tsx`) is where LIFE is run while it is closed: Overview, Play (every club: the real city for the pilots, the street for the rest), Mission jump (the canonical script, rule life-director-and-secrets), Reports, City maps (district facts and the bench, rule life-city-bench), Secrets (the private catalogue). `/master/admin/director` lands there. New LIFE admin tools are a tab here, never a second page.
+2. **Report.** In the game, the owner's session (and every rehearsal) has a Report button: it freezes the picture, he taps the spot (or skips), writes a line, and it is saved with the club, the year, the screen, the mission, the place, his position, the device and the stage's numbers (`LifeReport.tsx` → `POST /api/master/life/reports`, owner session and same origin only). It changes nothing in the game or the save.
+3. **Where it lives.** Durable store `worker_fanlife_files` under `life-reports/` (`index.json` + `r/<id>.json`, picture ≤ 960 px JPEG); the newest 120 are kept, older ones become tombstones (rule 26). Claude reads them at the start of every LIFE round: `select name, body from worker_fanlife_files where name like 'life-reports/%'`, fixes the cause (rule measure-before-you-fix) and marks them done in the desk.
+4. Never shown to fans; no personal data beyond the owner's own device string.

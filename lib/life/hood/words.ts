@@ -336,8 +336,21 @@ const EN = {
   'hood.echo.the-mend': 'The mend', 'hood.echo.the-mend.sub': 'A stranger at the kiosk points at the stitching. “That season. I was there.”',
 } as const
 
+/** street secrets (rule life-director-and-secrets) and the owner's Report button (owner sessions only) */
+const SIGNAL_WORDS: Record<string, string> = {
+  'hood.signal.open.radio': 'Tune in', 'hood.signal.open.phone': 'Dial', 'hood.signal.open.video': 'Inspect the tape',
+  'hood.signal.tune': 'Find the full ninety · {fm} FM', 'hood.signal.listen': 'Listen', 'hood.signal.entry': 'Secret',
+  'hood.signal.hint.radio': 'Dedication', 'hood.signal.hint.other': 'Leave a message', 'hood.signal.none': 'No signal.',
+  'hood.signal.try': 'Try', 'hood.signal.close': 'Close', 'hood.signal.stop': 'Stop effects',
+  'hood.signal.wrongnumber': 'This is not the ticket office.', 'hood.signal.oldschool': 'Please rewind before returning.',
+  'hood.signal.fifthcoffee': 'One more and you’re the manager.', 'hood.signal.timeflies': 'Already dusk?',
+  'hood.signal.ultras': 'The neighbours have filed a complaint.',
+  'hood.report.open': 'Report', 'hood.report.mark': 'Tap the spot you do not like (or skip)', 'hood.report.skip': 'No spot',
+  'hood.report.note': 'What is wrong here?', 'hood.report.send': 'Send report', 'hood.report.cancel': 'Cancel',
+  'hood.report.sending': 'Sending…', 'hood.report.sent': 'Report saved. Claude will read it.', 'hood.report.failed': 'Not saved. Try again.',
+}
 export type HoodKey = keyof typeof EN
-export const HOOD_WORDS: Record<string, string> = {...EN, ...STREET_PEOPLE_WORDS, ...castBookWords(), ...dramaWords(), ...CAST_WORDS, ...HUD_WORDS, ...MAP_WORDS, ...REVEAL_WORDS, ...CINE_WORDS, ...CINEMA_WORDS, ...DRIVE_WORDS, ...GUIDE_WORDS, ...CITY_WORDS, ...VENUE_WORDS, ...FIRST_USE_WORDS, ...PLAYER_GUIDE_WORDS}
+export const HOOD_WORDS: Record<string, string> = {...EN, ...STREET_PEOPLE_WORDS, ...castBookWords(), ...dramaWords(), ...CAST_WORDS, ...HUD_WORDS, ...MAP_WORDS, ...REVEAL_WORDS, ...CINE_WORDS, ...CINEMA_WORDS, ...DRIVE_WORDS, ...GUIDE_WORDS, ...CITY_WORDS, ...VENUE_WORDS, ...FIRST_USE_WORDS, ...PLAYER_GUIDE_WORDS, ...SIGNAL_WORDS}
 
 /** words that arrive later (THE WORKER's conversations, loaded on its club only: story/drama/worker.ts) */
 export const addHoodWords = (w: Record<string, string>): void => { Object.assign(HOOD_WORDS, w) }

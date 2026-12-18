@@ -9,6 +9,8 @@ export const SECTIONS=[
  {key:'research',label:'Research',hint:'New clubs, one yes at a time'},
  {key:'players',label:'Players',hint:'Positions, prices, duplicates'},
  {key:'games',label:'Games',hint:'Every gate, every club'},
+ // 18.12.2026: the owner's LIFE desk — play, rehearse, reports, city maps, secrets (rule life-admin-desk)
+ {key:'life',label:'LIFE',hint:'Play, rehearse, reports, maps'},
  {key:'studio',label:'Studio',hint:'Football Stories films'},
  {key:'shop',label:'Shop',hint:'Printify products, what is on sale'},
  {key:'market',label:'Market',hint:'Shirts, offers, reports'},
