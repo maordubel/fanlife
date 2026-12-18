@@ -1,0 +1,47 @@
+# Import register — ready-made tools, assets and data
+
+Rule: `docs/rules/import-first.md`. One row per thing checked. Status: **in use** · **next** (approved candidate, licence-checked shortlist) · **candidate** (not yet verified) · **rejected** (with reason). Update this file in the same PR that adopts or rejects something. Candidate rows come from the LIFE master bible (`docs/life/master-bible/…`) unless noted; their licences are to be verified at the pinned version before use.
+
+## In use (18.12.2026)
+| What | Where | Licence | Notes |
+|---|---|---|---|
+| three r169 + `three/examples/jsm` | runtime | MIT | SkeletonUtils (human, kit, crowd), MeshoptDecoder (props) |
+| Phaser 3.90 | mini-games | MIT | |
+| glTF Transform + meshopt | `scripts/life/props/build.mjs`, `scripts/life/assets/ual-retarget.mjs` | MIT | offline GLB pipeline |
+| Quaternius Universal Animation Library v3.0 | `public/life/.../clips/ual.glb` | CC0 | retargeted offline (PR #819) |
+| Poly Haven models and textures | rooms (43 pieces, #817), city surfaces (#816) | CC0 | provenance rows per file |
+| MakeHuman / MPFB2 pipeline | GitHub Actions cast build | tool GPL, output CC0 | offline only |
+| Kokoro-82M voices | `life-voice.yml`, `public/life/vo` | Apache-2.0 | rendered in CI |
+| OpenStreetMap (Overpass extract) | LIFE districts | ODbL | credit owed on the credits page |
+| Tel Aviv-Yafo GIS layers 513 / 574 | `scripts/life/city/tlv-gis.mjs` | municipal terms: verify redistribution | method after krasun/isometricworld (MIT) |
+| Microsoft ML footprints via Overture | city | ODbL | heights fallback by quarter |
+| esbuild + Playwright Chromium (SwiftShader) | `scripts/life/city/bench.mjs` | MIT / Apache-2.0 | already in devDependencies; city bench in ~1 min |
+
+## Next (highest value first)
+| What | Use | Gap it closes | Licence |
+|---|---|---|---|
+| three r169 `CCDIKSolver` | foot IK on stairs and slopes, hand on cup/door/rail | open since #819 | MIT, already installed |
+| Rhubarb Lip Sync (offline) | visemes from the Kokoro lines into JSON | lip sync | MIT (verify release) |
+| three r169 `LUTPass` + CC0/MIT `.cube` LUTs | era grading 80s/90s/00s | era look, one pass | MIT |
+| three r169 `DecalGeometry` | grime, stickers, period signs | rooms and street wear | MIT |
+| ambientCG materials | plaster, terrazzo, asphalt, Formica, fabric | rooms and pavements | CC0 |
+| Copernicus GLO-30 DEM (OpenTopography) | Athens terrain | Athens is flat today | Copernicus terms, free |
+| Overture `overturemaps-py` (offline) | heights/floors where populated | Athens heights | CLI MIT, data ODbL |
+| streets-gl modules (copied, with notice) | straight-skeleton roofs, road markings | flat roofs | MIT, unmaintained: copy, do not depend |
+| OSM2World (offline) | landmark base meshes (Jaffa clock tower, old Bloomfield block) | landmark silhouettes | MIT at current version (verify) |
+| Kenney / Quaternius interior packs | background furniture | sparse venues | CC0 per pack |
+| Freesound (CC0 filter only) | room tone, doors, footsteps per floor | room sound | CC0 per item |
+| glTF Validator | validate GLBs in CI | broken imports | Apache-2.0 |
+
+## Candidates (verify before adopting)
+three-mesh-bvh (MIT, only if raycasts measure costly) · recast-navigation-js (MIT, offline navmesh) · Yuka (MIT, NPC steering) · TalkingHead (MIT, borrow gaze/blink ideas only) · Basis Universal / KTX2 (Apache-2.0) · Troika text (MIT, only if canvas text fails) · pmndrs/postprocessing (zlib, only if r169 passes are not enough) · MediaPipe (Apache-2.0, offline capture with consent) · Mesh2Motion (per repo) · BlenderGIS (GPL tool, offline only) · OSMnx (MIT, offline) · Proj4js (MIT) · Earcut (ISC).
+
+## Rejected
+| What | Why |
+|---|---|
+| athensgis.gr layers | refuses requests from outside its site (referer check); redistribution terms unverified |
+| Handoff ZIP GLBs (17.12) | box prototypes; rooms already richer |
+| MakeHuman Hair 02/03, Pants 02/03, Shirts 02/03 | CC-BY |
+| Google Maps / Street View / 3D Tiles, Cesium ion | proprietary / paid |
+| Unity, Unreal, React Three Fiber, Babylon | engine migration ruled out |
+| Scenario paid plan | not free |
