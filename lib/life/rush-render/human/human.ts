@@ -44,7 +44,17 @@ export type HumanOptions = {
 type Act = {a: THREE.AnimationAction; w: number; want: number; once: boolean; manual: boolean; dur: number; on: boolean}
 type Live = {sp: number; ph: number; yaw: number; yr: number; hy: number; hx: number; sx: number; sy: number; sac: number; blink: number; seed: number; fresh: boolean
   bend: number; ikR: number; ikL: number; gName: string; gT: number; face: Float32Array; kick: number}
+// Seconds per blink, speech accents per second, brow lift, head cant.
+type Cadence = readonly [number, number, number, number]
+const delivery: Record<Mien,Cadence> = {
+  warm:[.18,1.14,.12,.038], stern:[.15,.84,.035,-.016], wry:[.16,1.03,.095,-.046],
+  tired:[.23,.71,.05,.024], eager:[.13,1.53,.145,.042], dry:[.17,.92,.04,-.015],
+  menace:[.19,.76,.024,-.028], shy:[.2,1.29,.078,.025], sly:[.15,1.1,.11,-.04],
+  proud:[.16,.94,.068,.018], kind:[.19,1.01,.115,.034], busy:[.14,1.42,.09,-.02],
+  dreamy:[.22,.81,.085,.044],
+}
 export type Human = {
+  cadence?: Cadence
   identity?: ReturnType<typeof portrait>
   /** how he carries himself: his walk, his idle, chest, chin, lean, the swing of his hips (motion.ts) */
   motion?: Motion
@@ -144,7 +154,7 @@ export function mergeFigure(fig: THREE.Object3D): THREE.Mesh | null {
 }
 
 /** a troupe's people wear only what their street's year has (`wornEra.ts`); `year` is read when a body is dressed */
-export function createTroupe(x: {streetLight?: boolean; max: number; lite: boolean; year?: () => number | null}): Troupe {
+export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; max: number; lite: boolean; year?: () => number | null}): Troupe {
   const mats = new Map<string, THREE.Material>(), own: {dispose(): void}[] = [], all: Human[] = []
   const keep = <T extends {dispose(): void}>(d: T) => { own.push(d); return d }
   const portraits = new Map<THREE.BufferGeometry, THREE.BufferGeometry>()
@@ -238,6 +248,7 @@ export function createTroupe(x: {streetLight?: boolean; max: number; lite: boole
     // his body language: a cast person's from his temperament, the family's from the script, the street's varied (never the player's)
     { const rank = o.rank ?? 2, street: Mien[] = ['warm', 'kind', 'dry', 'tired', 'eager', 'sly', 'busy', 'dreamy', 'proud', 'shy']
       const mien = o.face ? castWear(o.face)?.mien : rank >= 2 ? street[Math.floor(h.s.seed * 7.3) % street.length] : undefined
+      h.cadence = x.expressive && mien ? delivery[mien] : undefined
       h.motion = rank === 0 ? undefined : motionFor({mien, body: h.cast, look: a.look ? a.id : undefined}) }
     { const wear = wearOf(h, a), hat = wear.has('Acc_cap_flat') || wear.has('Acc_beanie'), hasHat = !!model.getObjectByName('Hair_hat'), two = wear.has('Hair2') && !hat && !!model.getObjectByName('Hair2')
       model.traverse(n => {
@@ -561,7 +572,10 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
   const nod = gest === 'nod' ? Math.sin(S.gT * 7.5) * 0.16 * Math.exp(-S.gT * 0.8) + 0.02 : 0
   const headY = S.hy + clamp(S.yr * 0.2, -0.45, 0.45) + (Math.sin(t * 0.31 + S.seed) * 0.06 + Math.sin(t * 0.83 + S.seed) * 0.025) * micro
   const headX = S.hx - S.bend * 0.3 - (M ? M.chin + M.lean * 0.6 : 0) + nod - laugh * 0.1 + shake * 0.02 + (st.mood === 'proud' ? -0.07 : 0) + Math.sin(t * 0.43 + S.seed * 2) * 0.025 * micro
-  const tilt = (st.mood === 'warm' || st.mood === 'smile' ? 0.05 : 0) * Math.sin(S.seed) + Math.sin(t * 0.27 + S.seed) * 0.02 * micro
+  const rhythm = h.cadence
+  const accent = rhythm && !gest ? Math.pow(Math.max(0, Math.sin(t * rhythm[1] * 6.283 + S.seed)), 4)
+    * clamp(st.speak ?? (st.talk ? 1 : 0), 0, 1) * still : 0
+  const tilt = accent * (rhythm?.[3] ?? 0) + (st.mood === 'warm' || st.mood === 'smile' ? 0.05 : 0) * Math.sin(S.seed) + Math.sin(t * 0.27 + S.seed) * 0.02 * micro
   turn(h, 'spine_03', breath + shake * 0.012, headY * 0.14, 0)
   turn(h, 'neck_01', headX * 0.4, headY * 0.36, tilt * 0.5)
   turn(h, 'head', headX * 0.6, headY * 0.5, tilt)
@@ -592,7 +606,8 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
   const F = S.face, row = MOOD_ROWS[st.mood ?? ((st.joy ?? 0) > 0.75 ? 'smile' : (st.joy ?? 0) > 0.3 ? 'warm' : 'neutral')], fr = ez(6)
   S.blink -= dt
   if (S.blink < 0) S.blink = Math.random() < 0.18 ? 0.36 : 2.2 + Math.random() * 3.8
-  const shut = S.blink < 0.17 ? Math.sin((S.blink / 0.17) * Math.PI) : 0
+  const blinkSpan = rhythm?.[0] ?? .17
+  const shut = S.blink < blinkSpan ? Math.sin((S.blink / blinkSpan) * Math.PI) : 0
   for (let i = 0; i < F.length; i++) F[i] = F[i]! + (row[i]! - F[i]!) * fr
   const sk = st.speak ?? (st.talk ? 1 : 0)
   // A hint of asymmetry at rest, fading completely when a directed expression takes over.
@@ -613,6 +628,7 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
     // a cast-book person's own face at rest: how he looks when nobody is talking to him (castWear.ts MIEN)
     const own = h.identity?.rest?.[UNITS[i]!]
     if (own) v += own * (ease || 0.35)
+    if (i === U.browInnerUp && rhythm) v += accent * rhythm[2]
     if (i === U.eyeBlinkLeft || i === U.eyeBlinkRight) v = Math.max(v, shut)
     else if (i === U.jawOpen) v += open
     else if (i === U.eyeLookDownLeft || i === U.eyeLookDownRight) v = Math.max(0, ey) * 1.6
@@ -629,7 +645,14 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
 
   /* what hangs on him comes after him */
   const k = clamp(sp / 6, 0, 1.2)
-  for (let i = 0; i < h.tails.length; i++) { const tp = h.tails[i]!; tp.rotation.x = -0.2 + k * 0.7 + Math.sin(S.ph * Math.PI * 4 + i) * 0.14 * moving + Math.sin(t * 1.7 + i + S.seed) * 0.035 - lean * 0.6; tp.rotation.z = (i ? 1 : -1) * (0.06 + k * 0.16) + clamp(S.yr * 0.06, -0.3, 0.3) }
+  for (let i = 0; i < h.tails.length; i++) {
+    const tp = h.tails[i]!
+    const drag = rhythm && live ? 1 - Math.exp(-dt * (i ? 12 : 16)) : 1
+    const pitchTarget = -0.2 + k * 0.7 + Math.sin(S.ph * Math.PI * 4 + i) * 0.14 * moving + Math.sin(t * 1.7 + i + S.seed) * 0.035 - lean * 0.6
+    const swayTarget = (i ? 1 : -1) * (0.06 + k * 0.16) + clamp(S.yr * 0.06, -0.3, 0.3)
+    tp.rotation.x += (pitchTarget - tp.rotation.x) * drag
+    tp.rotation.z += (swayTarget - tp.rotation.z) * drag
+  }
   if (h.pack) { const bob = Math.sin(S.ph * Math.PI * 4 - 0.6) * moving; h.pack.position.y = -0.13 * (a.height / 1.78) + bob * 0.012; h.pack.rotation.z = -clamp(S.yr * 0.03, -0.1, 0.1); h.pack.rotation.x = 0.06 + bob * 0.02 }
   S.fresh = false
 }

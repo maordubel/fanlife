@@ -7,7 +7,8 @@
 import * as THREE from 'three'
 import type {District, DBuilding} from '@/lib/life/hood/district/build'
 import type {Rect} from '@/lib/life/rush/level'
-import {dressTown, shopTexture, type Front as TownFront} from './town'
+import {reflectStreet} from './vehicleFinish'
+import {painted, dressTown, shopTexture, type Front as TownFront} from './town'
 import {DUSK} from './dusk'
 import {facadeMetres, flowFits, flowPieces, flowSize, flowUrl, loadFlowManifest, type FlowPiece} from './flowArt'
 import {yellowBanned} from '@/lib/brand/yellowBan'
@@ -979,8 +980,40 @@ function dressKerbs(x: DistrictCtx, G: THREE.Group, d: District) {
   // a kiosk at the corner nearest each crossing with lights (the periptero is Athens' own)
   for (const sg of [] as V[]) { if (rnd() < 0.5) continue; const ox = (rnd() < 0.5 ? -1 : 1) * 6, oz = (rnd() < 0.5 ? -1 : 1) * 6; kiosks.push({x: sg.x + ox, y: 1.25, z: sg.z + oz, sx: 1.8, sy: 2.5, sz: 1.5}); kroof.push({x: sg.x + ox, y: 2.6, z: sg.z + oz, sx: 2.6, sy: 0.12, sz: 2.2}) }
   const box = new THREE.BoxGeometry(1, 1, 1)
-  bodies.forEach((list, i) => batch(G, keep, box.clone(), std(paints[i]!, {metalness: 0.35}), list, !lite, 'district-parked'))
-  batch(G, keep, box.clone(), std('#2a3038', {roughness: 0.1, metalness: 0.6}), cabins)
+  const pilot = d.club === 'hapoel-tel-aviv' || d.club === 'panathinaikos'
+  bodies.forEach((list, i) => {
+    if (!list.length) return
+    const hue = paints[i]!
+    if (!pilot || lite) {
+      batch(G, keep, box.clone(), std(hue, {metalness: 0.35}), list, !lite, 'district-parked')
+      return
+    }
+    // Normalised to the body instance. Roof follows the cabin's 15 cm offset.
+    const enamel = x.banned(hue) ? '#8a8f99' : hue
+    const pieces: [THREE.BufferGeometry, string][] = [[box.clone(), enamel],
+      [new THREE.BoxGeometry(.8,.055,old ? .39 : .32).translate(0,1.42,-.038),enamel]]
+    for (const end of [-1,1]) {
+      const face = (w:number,h:number,u:number,v:number) =>
+        new THREE.PlaneGeometry(w,h).rotateY(end > 0 ? 0 : Math.PI).translate(u,v,end*.503)
+      pieces.push([face(.97,.14,0,-.28),old ? '#c1c3bc' : '#303238'],
+        [face(.27,.18,0,.01),'#e1ded1'])
+      for (const side of [-1,1]) pieces.push([face(.19,.22,side*.355,.2),
+        end > 0 ? '#ede9d9' : x.banned('#922f29') ? '#7b6662' : '#922f29'])
+    }
+    batch(G, keep, painted(pieces), std('#ffffff',{vertexColors:true,metalness:.28,roughness:.43}),list,true,'district-parked')
+  })
+  const cabin = box.clone()
+  const glass = std(pilot ? '#354b61' : '#2a3038', {roughness: 0.1, metalness: 0.6})
+  if (pilot) {
+    const v = cabin.getAttribute('position')
+    for (let i=0;i<v.count;i++) if (v.getY(i)>0) {
+      v.setX(i,v.getX(i)*.88)
+      v.setZ(i,v.getZ(i)*(old ? .73 : .59))
+    }
+    cabin.computeVertexNormals()
+    if (!lite) reflectStreet(glass,false)
+  }
+  batch(G, keep, cabin, glass, cabins)
   batch(G, keep, new THREE.CylinderGeometry(1, 1, 1, 8), std('#141518'), wheels)
   batch(G, keep, new THREE.CylinderGeometry(0.5, 0.45, 1, 10), std(x.town === 'ath' ? '#5f7a5a' : '#6b6f75'), bins, false, 'district-bin')
   batch(G, keep, box.clone(), std(x.town === 'ath' ? '#a8453a' : '#3a5a7a', {metalness: 0.3}), scoot, false, 'district-scooter')
