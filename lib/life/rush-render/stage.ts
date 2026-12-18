@@ -441,7 +441,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
     const stad = new THREE.Group(); stad.position.set(0, 0, inside ? z - 22 : z)
     // a city with its landmark painted at the end of the road keeps only the gate: the bowl and its floodlights
     // would stand exactly where the Acropolis, the towers or the bridge are
-    if (!skyline) scene.add(stad)
+    if (!skyline && !(pilotCity && level.hood?.city?.district.groundShape?.length)) scene.add(stad)
     const shell = new THREE.Mesh(keep(new THREE.CylinderGeometry(78, 84, 26, 48, 1, true)), keep(std('#2b2f3a', {side: THREE.DoubleSide}))); shell.position.y = 13; stad.add(shell)
     const ring = new THREE.Mesh(keep(new THREE.TorusGeometry(80, 1.2, 6, 64)), keep(new THREE.MeshBasicMaterial({color: C(skin.p).multiplyScalar(1.6), toneMapped: false}))); ring.rotation.x = Math.PI / 2; ring.position.y = 26.5; stad.add(ring)
     // the bowl alone (shell and ring), so a ground's picture can take its place (look/flowStreet.ts)
@@ -566,7 +566,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
     districtDress = dressDistrict({scene, district: level.hood.city.district, lots: level.hood.city.lots, night, lite, keep, rnd: seeded(spec.seed ^ 0xc17),
       roadMat: keep(ground('asphalt', new THREE.MeshStandardMaterial({map: cityTex(asphalt), roughness: wet ? 0.16 : 0.4, metalness: wet ? 0.5 : 0.2, polygonOffset: true, polygonOffsetFactor: -2}))),
       paveMat: keep(ground('slabs', new THREE.MeshStandardMaterial({map: cityTex(tile), roughness: wet ? 0.3 : 0.8}))), facadeTex: noiseTex('#ffffff', 22, [1, 1]), plaster, banned: h => bannedColour(h, skin), year: level.hood.year ?? null, town: CLUB_TOWN[spec.skin] === 'tlv' ? 'tlv' : CLUB_TOWN[spec.skin] === 'ath' ? 'ath' : 'other', glowTex})
-    addGround(level.goal.z - 51, level.goal.z - 7)
+    addGround(level.goal.z - 51, pilotCity && level.hood.stand ? level.hood.stand.wallZ : level.goal.z - 7)
   } else if (level.place === 'street') {
     addRoad(level.half, level.walk)
     for (const z of level.crossings) {
@@ -1217,6 +1217,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
     if (radius > 115 || !Number.isFinite(radius)) continue
     cityDetails.push({mesh, x: center.x, z: center.z, range: radius + (lite ? 115 : 180)})
   }
+  const outerStand = pilotCity ? districtDress?.group.getObjectByName('district-stadium-exterior') : undefined
   const updateCityDetails = () => {
     for (let i = 0; i < cityDetails.length; i++) {
       const item = cityDetails[i]!, dx = cam.position.x - item.x, dz = cam.position.z - item.z
@@ -1584,6 +1585,14 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
     // the morning after a loss he lived the kiosk's shutter is half down (streetBrain.ts, from the host's `street:mood`)
     if (hoodDress) { const sc = view.hood?.street; hoodDress.shutter(!!sc && shutterHalf(sc)) }
     duskDress?.update(sim, t, dt, cam.position)
+    // The local street envelope and the playable bowl occupy different footprints.
+    // Switch behind the tunnel lintel, never on a walk past the side of the stadium.
+    if (outerStand && level.hood?.stand) {
+      const st = level.hood.stand
+      const inStand = sim.z <= st.wallZ && sim.z >= st.terrace.z0 - st.terrace.rows * st.terrace.depth - 1 &&
+        Math.abs(sim.x) <= (sim.z > st.walkway.z1 ? st.gate.w / 2 + .3 : st.terrace.x1)
+      outerStand.visible = !(inStand && cam.position.z < st.wallZ - 1)
+    }
     districtDress?.update(sim.t, busRide)
     flowDress?.update(cam.position)
     if (troupe) crowdExtras.forEach(f => { f.visible = false })
