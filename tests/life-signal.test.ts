@@ -12,6 +12,7 @@ describe('city rehearsal and signals',()=>{
       expect(startAt(club,id)).toEqual(initial)
       expect(secret(sites[0],club==='panathinaikos'?'GATE5':'GATE13',club)).toBeNull()
       expect(secret(sites[0],' ultras ',club)?.seconds).toBe(4)
+      expect(secret(sites[0],club==='panathinaikos'?'GATE13':'GATE5',club)?.line).toBe('hood.signal.ultras')
       expect(secret(sites[1],'ULTRAS',club)).toBeNull()
     })
   }
@@ -20,6 +21,10 @@ describe('city rehearsal and signals',()=>{
     expect(nearby(props,0,1)).toBeNull()
     expect(nearby(props,20,1)).toBe(sites[2])
     expect(secret(sites[2],'OLDSCHOOL','elsewhere')).toBeNull()
+    // the video recorder stands only 1980–2006
+    expect(secret(sites[2],'OLDSCHOOL','hapoel-tel-aviv',1975)).toBeNull()
+    expect(secret(sites[2],'OLDSCHOOL','hapoel-tel-aviv',1995)?.seconds).toBe(25)
+    expect(nearby(props,20,1,2015)).toBeNull()
   })
 })
 
@@ -29,4 +34,11 @@ it('keeps stable order on negative cell boundaries and omits distant props',()=>
   expect(near(-8,0)).toEqual([points[0],points[2]])
   expect(near(-9,-1)).toEqual([points[0],points[2]])
   expect(near(10,80)).toEqual([])
+})
+
+it('every secret line is a copy key with English words',async()=>{
+  const {SECRET_CATALOGUE}=await import('../lib/life/hood/district/secrets')
+  const {hoodWord}=await import('../lib/life/hood/words')
+  for(const r of SECRET_CATALOGUE){expect(r.fx.line.startsWith('hood.signal.')).toBe(true);expect(hoodWord(r.fx.line)).not.toBe(r.fx.line)}
+  for(const k of ['radio','phone','video'])expect(hoodWord('hood.signal.open.'+k)).not.toBe('hood.signal.open.'+k)
 })

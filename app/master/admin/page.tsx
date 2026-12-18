@@ -31,6 +31,7 @@ import {deskNow} from '@/lib/master/crm/now'
 import {featuresOf} from '@/lib/features'
 import {ConnectedDesk} from '@/components/master/desk/ConnectedDesk'
 import {StoriesDesk} from '../stories/desk'
+import {LifeDesk} from '@/components/master/life/LifeDesk'
 import {deskTab} from '@/lib/stories/banners'
 import {ShopDesk} from '@/components/master/desk/ShopDesk'
 import {readShop,printifyToken} from '@/lib/shop/store'
@@ -41,13 +42,13 @@ import '../../research-desk.css'
 import '../../insight.css'
 export const dynamic='force-dynamic'
 
-const SECTION_KEYS=['overview','campaigns','clubs','research','players','games','studio','shop','market','community','audience','data','operations','advertising','settings','more'] as const
+const SECTION_KEYS=['overview','campaigns','clubs','research','players','games','life','studio','shop','market','community','audience','data','operations','advertising','settings','more'] as const
 /** Old bookmarks keep working (rule 99 §2): `?tab=` and `?section=data&view=players` land where they always did. */
 const LEGACY:Record<string,{section:Section;view?:string}>={overview:{section:'overview'},club:{section:'clubs',view:'evidence'},data:{section:'data'},display:{section:'settings'},updates:{section:'operations'},activity:{section:'operations'}}
 /** sections the Admin component draws (the rest are the desk's own panels) */
 const ADMIN_SECTIONS=new Set<Section>(['overview','clubs','data','audience','operations','settings'])
 
-type Params={section?:string;tab?:string;club?:string;view?:string;days?:string;gate?:string;pc?:string;lab?:string;range?:string;from?:string;to?:string;country?:string;device?:string;source?:string;path?:string}
+type Params={q?:string;kind?:string;section?:string;tab?:string;club?:string;view?:string;days?:string;gate?:string;pc?:string;lab?:string;range?:string;from?:string;to?:string;country?:string;device?:string;source?:string;path?:string}
 type Overview=Promise<Awaited<ReturnType<typeof deskNow>>>
 
 export default async function Page({searchParams}:{searchParams:Params}){
@@ -79,7 +80,8 @@ async function OverviewBadge({overview}:{overview:Overview}){
 async function DeskContent({section,view,club,owner,searchParams,overview,scopedState}:{
  section:Section;view:string|null;club:string|null;owner:boolean;searchParams:Params;overview:Overview|null;scopedState?:Awaited<ReturnType<typeof readState>>
 }){
- if(section==='more')return <><a className="min-h-tap block p-4" href="/master/admin/director">LIFE · Director console</a><MoreMenu owner={owner}/></>
+ if(section==='more')return <MoreMenu owner={owner}/>
+ if(section==='life')return <LifeDesk view={view} q={{club:searchParams.club,q:searchParams.q,kind:searchParams.kind}}/>
  if(section==='players')return <PlayersDesk/>
  if(section==='research')return <ResearchDesk/>
  if(section==='studio')return <StoriesDesk view={deskTab(view)}/>

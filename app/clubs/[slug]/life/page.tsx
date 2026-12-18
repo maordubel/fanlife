@@ -1,4 +1,4 @@
-import {requireAdmin} from '@/lib/master/admin'
+import {requireAdmin,adminSession} from '@/lib/master/admin'
 import {startAt} from '@/lib/life/hood/story/play'
 import {nextMissions} from '@/lib/life/hood/story/director'
 import type {Metadata} from 'next'
@@ -72,7 +72,7 @@ export default async function Page({params, searchParams}: {params: {slug: strin
   return (
     <ClubSurface theme={club.data.theme} clubId={id} locale="en" tabbar={false}>
       <main id="main">
-        <HoodDoor key={take??'normal'} rehearsal={take} district={district} mark={markFor(headers().get('host'), 192)} club={{id, things: {...lifeThings(club.data), shelf:shelfFor(club.data,n=>gateAccess(control,n,preview).allowed)}, skin: pack.skin, cast: pack.cast, given: pack.given, nights: hoodNights, legs: storyLegs(rushView(club.data), hoodNights), town: club.data.identity.city, born, country: club.data.identity.country}} quality={searchParams.quality === 'high' ? 'high' : searchParams.quality === 'lite' ? 'lite' : undefined} />
+        <HoodDoor key={take??'normal'} rehearsal={take} owner={!!adminSession()} district={district} mark={markFor(headers().get('host'), 192)} club={{id, things: {...lifeThings(club.data), shelf:shelfFor(club.data,n=>gateAccess(control,n,preview).allowed)}, skin: pack.skin, cast: pack.cast, given: pack.given, nights: hoodNights, legs: storyLegs(rushView(club.data), hoodNights), town: club.data.identity.city, born, country: club.data.identity.country}} quality={searchParams.quality === 'high' ? 'high' : searchParams.quality === 'lite' ? 'lite' : undefined} />
       </main>
     </ClubSurface>
   )
