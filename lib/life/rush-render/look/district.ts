@@ -4,6 +4,7 @@
  * the street's own materials (the stage's asphalt and slabs, its plaster, its facade grain and its windows): the look
  * is the engine's, only the layout is the city's. Lamps along every pavement. Buildings on a room's lot give way.
  */
+import {slopes, localHeights} from './cityRelief'
 import {localStreet, shopSites} from './localStreet'
 import * as THREE from 'three'
 import type {District, DBuilding} from '@/lib/life/hood/district/build'
@@ -65,10 +66,19 @@ const open = (p: V[]) => (p.length > 3 && p[0]!.x === p[p.length - 1]!.x && p[0]
 export type DistrictDress = {group: THREE.Group; lamps: V[]; /** the bus on its line (sim seconds); `ride` holds it where he rides it */ update(t: number, ride?: {u: number; back: boolean} | null): void; dispose(): void}
 
 export function dressDistrict(x: DistrictCtx): DistrictDress {
+  const heights=localHeights[x.district.club]
+  if (heights) {
+    // Render-only overlay. Authoritative survey, storey and direct heights win.
+    const buildings=x.district.buildings.map(b=>{
+      const h=b.hm==='fallback' ? heights[b.id] : undefined
+      return h===undefined ? b : {...b,h,levels:Math.max(1,Math.round(h/3.1))}
+    })
+    x={...x,district:{...x.district,buildings}}
+  }
   // a tower the city's register dates after the story's year is not on the skyline yet (Tel Aviv-Yafo layer 513, `y`)
   if (x.year != null) x = {...x, district: {...x.district, buildings: x.district.buildings.filter(b => !b.y || b.y <= x.year! || b.h < 21)}}
   const {district: d, keep} = x
-  const G = new THREE.Group(); G.name = 'district'; x.scene.add(G)
+  const G = new THREE.Group(); G.name = 'district'; G.userData.pilotSurfaces = d.club==='hapoel-tel-aviv'||d.club==='panathinaikos'; x.scene.add(G)
   // the city's own surfaces (Poly Haven, CC0; scripts/life/city/textures.py): `metres` is how much ground one tile covers
   const loader = new THREE.TextureLoader()
   // THE WORKER's own ground plates (`public/life/art/*--tile.webp`, catalogue class `tlv`: Tel Aviv only, rule life-worker-art)
@@ -77,7 +87,9 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   const tex = (name: string, metres: number, unit: number) => { const t = keep(name.startsWith('worker:') ? plate(`/life/art/${name.slice(7)}.webp`) : loader.load(`/life/city/tex/${name}.webp`)); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.repeat.set(unit / metres, unit / metres); return t }
   x.roadMat.map = tex('asphalt', 7, 8); x.roadMat.color.set('#ffffff'); x.roadMat.needsUpdate = true
   x.paveMat.map = tex(x.town === 'ath' ? 'sidewalk-ath' : x.town === 'tlv' ? 'worker:panoBloomWalk3--tile' : 'sidewalk-tlv', x.town === 'ath' ? 2.4 : x.town === 'tlv' ? 2.6 : 1.6, 8); x.paveMat.color.set('#ffffff'); x.paveMat.needsUpdate = true
-  x.facadeTex = tex(x.town === 'ath' ? 'plaster-b' : 'plaster-a', 3.5, 4)
+  x.facadeTex = G.userData.pilotSurfaces && x.year!=null && x.year<2000
+    ? tex('weathered', 2, 4)
+    : tex(x.town === 'ath' ? 'plaster-b' : 'plaster-a', 3.5, 4)
   const C = (h: string) => new THREE.Color(x.banned(h) ? '#d8d0c2' : h)
 
   const tileKey = (p: V) => Math.floor(p.x / 192) + ':' + Math.floor(p.z / 192)
@@ -187,7 +199,8 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
       const key = tileKey(p[0]!)
       if (!blocks.has(key)) blocks.set(key, {pos: [], uv: [], col: [], idx: []})
       const {pos, uv, col, idx} = blocks.get(key)!
-      const tint = C(x.plaster[Math.floor(x.rnd() * x.plaster.length)]!), plinth = tint.clone().multiplyScalar(0.62), h = Math.max(3.4, b.h + (x.rnd() - 0.5) * 1.2)
+      const tint = C(x.plaster[Math.floor(x.rnd() * x.plaster.length)]!), plinth = tint.clone().multiplyScalar(0.62), jitter = (x.rnd() - 0.5) * 1.2
+      const h = G.userData.pilotSurfaces && b.hm ? b.h : Math.max(3.4, b.h + jitter)
       const civic = b.kind === 'civic' ? 0.92 : 1
       // walls: each edge as a plinth band and the wall above it
       let run = 0
@@ -280,6 +293,8 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   if (pilot) streetPlates(x, G, d, labels, shopLabels)
   dressMarkings(x, G, d)
   x.cityTex = tex
+  const profile=slopes[d.club]
+  if (profile) dressRelief(x,G,profile)
   dressSkyline(x, G, d)
   dressCharacter(x, G, d, lamps)
   const bus = dressBus(x, G, d)
@@ -846,6 +861,39 @@ const SKY_REACH = 1400
 const MARK_REACH = 260
 type DStreetT = District['streets'][number]
 const HAZE: Record<string, string> = {tlv: '#c9d6df', ath: '#c4cfd8', other: '#c8d0d8'}
+
+// Slopes are sampled every degree in game coordinates. Keep the distant land at infinity
+// relative to the moving camera. No collision meshes or room floors use these DSM heights.
+function dressRelief(x: DistrictCtx, group: THREE.Group, slopes: readonly number[]) {
+  const pos:number[]=[], colors:number[]=[], indices:number[]=[]
+  const radius=SKY_REACH+60
+  const bottom=new THREE.Color(x.night?'#1a2636':'#b7c8d1')
+  const crest=new THREE.Color(x.night?'#202d42':x.town==='ath'?'#879aa8':'#a0adb1')
+  for(let i=0;i<=360;i++){
+    const a=i*Math.PI/180, px=Math.sin(a)*radius, pz=Math.cos(a)*radius
+    const rise=radius*slopes[i%360]!/10000
+    pos.push(px,-35,pz,px,rise,pz)
+    colors.push(bottom.r,bottom.g,bottom.b,crest.r,crest.g,crest.b)
+    const k=2*i
+    if(i<360) indices.push(k,k+1,k+2,k+2,k+1,k+3)
+  }
+  const geometry=x.keep(new THREE.BufferGeometry())
+  geometry.setAttribute('position',new THREE.Float32BufferAttribute(pos,3))
+  geometry.setAttribute('color',new THREE.Float32BufferAttribute(colors,3))
+  geometry.setIndex(indices)
+  const ridge=new THREE.Mesh(geometry,x.keep(new THREE.MeshBasicMaterial({
+    vertexColors:true,side:THREE.DoubleSide,fog:false,depthWrite:false
+  })))
+  ridge.name='district-copernicus-relief'
+  ridge.frustumCulled=false
+  ridge.renderOrder=-5
+  ridge.onBeforeRender=(_renderer,_scene,camera)=>{
+    ridge.position.setFromMatrixPosition(camera.matrixWorld)
+    ridge.updateMatrixWorld(true)
+  }
+  group.add(ridge)
+}
+
 function dressSkyline(x: DistrictCtx, G: THREE.Group, d: District) {
   const sky = (d.skyline ?? []).filter(m => x.year == null || ((m.from == null || m.from <= x.year) && (m.to == null || m.to >= x.year)))
   if (!sky.length) return
@@ -853,6 +901,7 @@ function dressSkyline(x: DistrictCtx, G: THREE.Group, d: District) {
   const mat = (c: string, dist: number, o: THREE.MeshStandardMaterialParameters = {}) => { const k = Math.min(0.78, dist / 5200 + 0.1), col = new THREE.Color(c).lerp(haze, k); return x.keep(new THREE.MeshStandardMaterial({color: col, roughness: 1, fog: false, ...o})) }
   let seed = 11; const r = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647 }
   for (const m of sky) {
+    if (m.glyph==='mountain' && slopes[d.club]) continue
     // nearer than the camera's reach: pulled in along its bearing, scaled so it keeps its size in the eye
     const dx = m.at.x - ctr.x, dz = m.at.z - ctr.z, D = Math.hypot(dx, dz) || 1, R = Math.min(D, SKY_REACH), k = R / D
     const T = new THREE.Group(); T.position.set(ctr.x + dx * k, 0, ctr.z + dz * k); T.scale.setScalar(k); T.name = 'district-skyline-' + m.id

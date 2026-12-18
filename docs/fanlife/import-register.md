@@ -49,7 +49,8 @@ three-mesh-bvh (MIT, only if raycasts measure costly) · recast-navigation-js (M
 ## Additional city sources, 18 December
 | Source | Licence | State |
 |---|---|---|
-| https://polyhaven.com/a/terrazzo_tiles | CC0, Amal Kumar | optional textures.py --extra, pending binary check and placement |
-| https://polyhaven.com/a/old_mosaic_floor | CC0, Amal Kumar | optional threshold material, pending |
-| https://polyhaven.com/a/plastered_wall | CC0, Amal Kumar | optional neutral wall material, pending |
-| https://docs.eubucco.com/v0.2/data-format/schema/ | ODbL with source exceptions | Attiki EL30 candidate only. Match footprints spatially before game scaling, exclude restricted sources, preserve existing height and storey tags. Review uncertainty and redistribution before adopting. |
+| https://polyhaven.com/a/terrazzo_tiles | CC0, Amal Kumar | in use, terrazzo floor |
+| https://polyhaven.com/a/old_mosaic_floor | CC0, Amal Kumar | in use, kitchen and tiled rooms |
+| https://polyhaven.com/a/plastered_wall | CC0, Amal Kumar | in use, pre-2000 street plaster |
+| https://docs.eubucco.com/v0.2/data-format/schema/ | ODbL with source exceptions | in use, spatially matched estimated heights only, OSM geometry, attribution and data download on /credits |
+| https://registry.opendata.aws/copernicus-dem/ | WorldDEM-30, owner approved with notice | in use, 360° skyline in both pilots, /credits |
