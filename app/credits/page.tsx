@@ -6,7 +6,7 @@ import { CONTACT_EMAIL } from '@/components/master/DocShell'
 import { CreditsSearch } from '@/components/credits/CreditsSearch'
 import css from '@/components/credits/credits.module.css'
 import { creditsIndex, type CommunityShelf, type CreditEntry, type CreditGroup } from '@/lib/credits'
-import { albumFaces, clubShelves, shirtPublishers, type AlbumFaces, type ClubShelf, type ShirtPublisher } from '@/lib/credits/extra'
+import { albumFaces, clubShelves, mapSources, shirtPublishers, type AlbumFaces, type ClubShelf, type MapSource, type ShirtPublisher } from '@/lib/credits/extra'
 import { SITE_URL } from '@/lib/brand'
 import copy from '@/messages/en.credits.json'
 
@@ -53,6 +53,7 @@ export default async function CreditsPage() {
   const { groups, totals, community } = creditsIndex()
   const faces = albumFaces()
   const shirts = shirtPublishers()
+  const maps = mapSources()
   const clubs = await clubShelves()
   const clubSources = clubs.reduce((n, club) => n + club.count, 0)
   const images = faces.commons.length + faces.cards.count + faces.fm.count + shirts.reduce((n, row) => n + row.count, 0)
@@ -63,6 +64,7 @@ export default async function CreditsPage() {
     ...(faces.commons.length ? [{ href: '#free-licences', label: copy.commonsTitle }] : []),
     { href: '#album-faces', label: copy.facesTitle },
     ...(shirts.length ? [{ href: '#shirt-photographs', label: copy.shirtsTitle }] : []),
+    ...(maps.length ? [{ href: '#city-maps', label: copy.mapsTitle }] : []),
     ...(clubs.length ? [{ href: '#club-archives', label: copy.clubsTitle }] : []),
     ...(groups.length ? [{ href: '#the-worker', label: copy.workerTitle }] : []),
   ]
@@ -132,6 +134,7 @@ export default async function CreditsPage() {
             {faces.commons.length > 0 && <CommonsShelf faces={faces} />}
             <FacesShelf faces={faces} />
             {shirts.length > 0 && <ShirtsShelf rows={shirts} />}
+            {maps.length > 0 && <MapsShelf rows={maps} />}
             {clubs.length > 0 && <ClubCabinet clubs={clubs} />}
             {groups.length > 0 && (
               <header id="the-worker" className={`${css.shelf} ${css.shelfHead} ${css.wide}`}>
@@ -275,6 +278,27 @@ function FacesShelf({ faces }: { faces: AlbumFaces }) {
         </details>
       )}
       <p className={css.shelfNote}>{copy.facesPainted}</p>
+    </section>
+  )
+}
+
+function MapsShelf({ rows }: { rows: MapSource[] }) {
+  return (
+    <section id="city-maps" className={css.shelf} aria-labelledby="city-maps-h" data-credit-section="" data-credits-group="maps">
+      <header className={css.shelfHead}>
+        <h2 id="city-maps-h">{copy.mapsTitle}</h2>
+        <p>{copy.mapsDesc}</p>
+      </header>
+      <ul className={css.rows}>
+        {rows.map((row) => (
+          <li key={row.title} className={css.row} data-credit-q={q(row.title, row.licence, 'map city LIFE')} data-credit-entry="">
+            <span className={css.rowTop}>
+              <span className={css.rowTitle}>{row.url ? <a href={row.url} {...ext}>{row.licence}</a> : row.licence}</span>
+            </span>
+            <span className={css.rowMeta}>{copy.mapsUsed.replace('{d}', row.districts.join(', '))}{row.fetched ? ` · ${row.fetched}` : ''}</span>
+          </li>
+        ))}
+      </ul>
     </section>
   )
 }

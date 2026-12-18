@@ -173,3 +173,27 @@ export async function clubShelves(): Promise<ClubShelf[]> {
     return { id: club.identity.id, name: club.identity.name, count: club.sources.length, publishers }
   })
 }
+
+/** One map source of LIFE's real districts (rule life-city-method): read from each `public/life/city/<club>.json`. */
+export type MapSource = { title: string; url: string | null; licence: string; districts: string[]; fetched: string | null }
+
+const MAP_URL: Record<string, string> = { OpenStreetMap: 'https://www.openstreetmap.org/copyright' }
+
+/** The map data under LIFE's city districts, as each district file records its licence (ODbL: © OpenStreetMap contributors). */
+export function mapSources(root: string = process.cwd()): MapSource[] {
+  const dir = join(root, 'public', 'life', 'city')
+  let names: string[] = []
+  try { names = readdirSync(dir).filter((n) => n.endsWith('.json')) } catch { return [] }
+  const acc = new Map<string, MapSource>()
+  for (const name of names) {
+    const d = readJson<{ name?: string; licence?: string; fetched?: string }>(root, `public/life/city/${name}`)
+    const licence = text(d.licence)
+    if (!licence) continue
+    const title = /openstreetmap/i.test(licence) ? 'OpenStreetMap' : licence
+    const row = acc.get(title) ?? { title, url: MAP_URL[title] ?? null, licence, districts: [], fetched: null }
+    row.districts.push(text(d.name) ?? name.replace(/\.json$/, ''))
+    if (d.fetched && (!row.fetched || d.fetched > row.fetched)) row.fetched = d.fetched
+    acc.set(title, row)
+  }
+  return [...acc.values()].sort((a, b) => byCodePoint(a.title, b.title))
+}
