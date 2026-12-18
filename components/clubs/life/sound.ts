@@ -154,6 +154,8 @@ export class LifeSound {
       case 'ticket-tear': return this.sample('envelope-tear', 0.45, 1.15 * jit)
       // after our goal, inside: the end finds its song (the owner's own terrace recording: Hapoel's song, Hapoel's ground only)
       case 'sing': return this.sample('chant-derby', 0.34)
+      // elsewhere, the ground after a goal: the owner's recording of the end still buzzing
+      case 'after': return this.sample('crowd-real-after', 0.4)
       case 'turnstile': return this.sample('clang', 0.32, 0.62 * jit)
       case 'schoolbell': return this.sample('bell-school', 0.4)
       // the cues the story's indicators call (lib/life/hood/sfx.ts)
