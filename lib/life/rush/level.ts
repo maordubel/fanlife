@@ -41,7 +41,7 @@ export type Look = {tone: number; hair: number; top: number; pants: number; kit:
 
 /** a car on a fixed line: across a crossing (`x`) or along the road (`z`) */
 /** a car; on a real street (the city district) it drives `path` (its lane's points) and `axis`/`lane` are unused */
-export type Car = {path?: Lane; axis: 'x' | 'z'; lane: number; dir: 1 | -1; v: number; p0: number; span: readonly [number, number]; len: number; wid: number; police: boolean; colour: number}
+export type Car = {path?: Lane; axis: 'x' | 'z'; lane: number; dir: 1 | -1; v: number; p0: number; span: readonly [number, number]; len: number; wid: number; police: boolean; colour: number; /** city cars: seconds spent standing for somebody in front (sim.ts) */ held?: number}
 /** somebody walking the same way, looping between two points */
 export type Walker = {/** the city district: the pavement he walks, out and back */ path?: Lane; x: number; z0: number; v: number; span: readonly [number, number]; look: Look}
 /** somebody standing: a fan at the gate, a face in the crowd */
@@ -240,7 +240,8 @@ export const SURGE_DAMP = 0.94
 const wrap = (v: number, a: number, b: number) => { const w = b - a; return a + ((((v - a) % w) + w) % w) }
 
 export function carAt(c: Car, t: number): {x: number; z: number} {
-  if (c.path) { const total = c.path.cum[c.path.cum.length - 1]!; return laneAt(c.path, wrap(c.p0 + c.v * t, 0, total)) }
+  // `held`: seconds the car has waited for somebody in front of it (sim.ts): it stands, it never drives through a body
+  if (c.path) { const total = c.path.cum[c.path.cum.length - 1]!; return laneAt(c.path, wrap(c.p0 + c.v * (t - (c.held ?? 0)), 0, total)) }
   const p = c.axis === 'x' ? wrap(c.p0 + c.dir * c.v * t, c.span[0], c.span[1]) : c.p0 - c.v * t
   return c.axis === 'x' ? {x: p, z: c.lane} : {x: c.lane, z: p}
 }

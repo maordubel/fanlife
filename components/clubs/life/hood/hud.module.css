@@ -105,6 +105,10 @@ button.job:active { transform: scale(.98); }
 .job[data-free='true'] b { font-size: var(--t-md); line-height: 1.1; }
 .way { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px 3px 6px; border-radius: var(--r-chip); background: color-mix(in srgb, var(--lg-cream) 10%, transparent); font-family: var(--lg-head); font-size: var(--t-sm); letter-spacing: .04em; color: var(--ink); font-variant-numeric: tabular-nums; min-block-size: 24px; white-space: nowrap; }
 .way:has(bdi:empty) { visibility: hidden; }
+/* a long way label ("the radio behind a stack of papers · 120 m") never runs over the job (owner's screenshot 18.12.2026) */
+.way { max-inline-size: min(44%, 13rem); overflow: hidden; }
+.way bdi { display: block; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; }
+.job { min-inline-size: 0; overflow: hidden; }
 .way i { inline-size: 13px; block-size: 13px; display: inline-block; opacity: 0; transition: opacity var(--m-base); }
 .way i svg { inline-size: 100%; block-size: 100%; display: block; fill: var(--lg-accent); }
 .tick { display: grid; gap: 1px; padding-block: 4px 6px; border-block-start: 1px solid var(--rule); font-size: var(--t-xs); color: var(--ink-dim); font-variant-numeric: tabular-nums; }
@@ -148,6 +152,8 @@ button.thing[data-whole='true'], button.thing[data-whole='true'] svg { color: va
 /* ───── the thumb arc (bottom) ───── */
 .thumbs { position: absolute; inset-block-end: var(--pad-b); inset-inline-end: var(--pad-e); display: grid; justify-items: end; gap: var(--tap-gap); pointer-events: none; transition: transform var(--m-slow) var(--e-out), opacity var(--m-slow) var(--e-out); }
 .thumbs > * { pointer-events: auto; }
+.ride { inline-size: auto; padding-inline: 12px; border-radius: 999px; gap: 6px; grid-auto-flow: column; font: inherit; font-size: 0.8rem; font-weight: 700; color: inherit; }
+.ride[data-mode="walk"] span { opacity: 0.8; }
 .hud[data-hidden='true'] .thumbs { transform: translateY(24px); opacity: 0; }
 .acts { display: flex; align-items: flex-end; gap: var(--s-3); }
 .act {

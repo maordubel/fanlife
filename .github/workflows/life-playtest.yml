@@ -1,0 +1,43 @@
+# LIFE · the playtest: plays the real city game in Chromium and checks what the owner reported broken (walls, trees, the
+# void, stickers, cars, mini-games, the HUD, a conversation). Runs on any branch touching the hood, and by hand.
+# Shots + report.json: branch `life-playtest/<branch>` + artifact.
+name: LIFE playtest
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore: [main, 'life-playtest/**', 'life-city-bench/**']
+    paths:
+      - 'lib/life/**'
+      - 'components/clubs/life/**'
+      - 'scripts/qa/life-playtest.mjs'
+permissions:
+  contents: write
+concurrency: {group: 'life-playtest-${{ github.ref }}', cancel-in-progress: true}
+jobs:
+  play:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env:
+      NODE_OPTIONS: --max-old-space-size=9216
+      NEXT_PUBLIC_FAN_LIFE_EVALUATION: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22', cache: npm}
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Play
+        run: npm run life:playtest
+        env: {QA_OUT: /tmp/life-playtest}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: life-playtest, path: /tmp/life-playtest, retention-days: 14}
+      - name: Push the shots
+        if: always()
+        run: |
+          B="life-playtest/${GITHUB_REF_NAME}"
+          mkdir -p /tmp/life-playtest && cd /tmp/life-playtest && git init -q && git checkout -q -b "$B"
+          git config user.name "life-playtest" && git config user.email "actions@github.com"
+          git add -A && git commit -qm "playtest ${GITHUB_SHA}" || exit 0
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" "$B"

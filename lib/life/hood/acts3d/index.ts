@@ -91,6 +91,25 @@ export function anchorFor(kind: Kind, at: {x: number; z: number}, st: StreetShap
   return {x, z, yaw: side > 0 ? Math.PI / 2 : -Math.PI / 2}
 }
 
+/**
+ * The real district (owner's screenshot 18.12.2026: "the mini-games don't work" — the yard opened on an empty dark
+ * picture): the straight street's numbers above put the act hundreds of metres from him, in the void. In a district the
+ * act is staged where he stands, turned to the way with the most open ground in front (the street he is on, first).
+ * `open` is the sim's own ground test (a footprint, a trunk or the void is never open).
+ */
+export function anchorInCity(kind: Kind, at: {x: number; z: number}, open: (x: number, z: number) => boolean, streetYaw: number | null): Anchor {
+  const need = Math.min(NEED[kind], 24), dirs: number[] = []
+  const base = streetYaw ?? 0
+  for (let k = 0; k < 16; k++) dirs.push(base + (k % 2 ? -1 : 1) * Math.ceil(k / 2) * Math.PI / 8)
+  let best = {yaw: base, score: -1}
+  for (const yaw of dirs) {
+    let score = 0
+    for (let v = 1; v <= need; v += 1) for (const u of [-2, 0, 2]) { const x = at.x + Math.sin(yaw) * v - Math.cos(yaw) * u, z = at.z + Math.cos(yaw) * v + Math.sin(yaw) * u; if (open(x, z)) score++ }
+    if (score > best.score) best = {yaw, score}
+  }
+  return {x: at.x, z: at.z, yaw: best.yaw}
+}
+
 /** a local point in the world (the renderer and the host use the same turn: +v along the yaw, +u to the glass's right) */
 export const toWorld = (a: Anchor, p: {u: number; v: number}): {x: number; z: number} => ({x: a.x + Math.sin(a.yaw) * p.v - Math.cos(a.yaw) * p.u, z: a.z + Math.cos(a.yaw) * p.v + Math.sin(a.yaw) * p.u})
 /** a world point in the act's frame */
