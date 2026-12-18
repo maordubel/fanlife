@@ -12242,8 +12242,8 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.entry.hint.out`: “Dad is out on the front step. Through the door.”
 - `story.entry.hint.talk.keys`: “Press E to talk”
 - `story.entry.hint.talk.touch`: “Tap Talk”
-- `story.entry.hint.walk.keys`: “Move a little, then look around. WASD walks, the mouse looks.”
-- `story.entry.hint.walk.touch`: “Move a little, then look around. Left thumb walks, the right side looks.”
+- `story.entry.hint.walk.keys`: “WASD to walk. Go to Dad.”
+- `story.entry.hint.walk.touch`: “Push the circle. Walk to Dad.”
 - `story.entry.how.dad`: “Dad”
 - `story.entry.how.mate`: “Your mate”
 - `story.entry.how.mum`: “Mum”
