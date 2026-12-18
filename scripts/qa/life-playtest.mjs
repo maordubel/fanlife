@@ -31,7 +31,7 @@ try {
     await ctx.addCookies(cookies)
     await ctx.addInitScript(() => { try { localStorage.setItem('fanlife.life.hood.settings.v1', JSON.stringify({sound: false, quality: 'lite', voices: false, captions: true})) } catch {} })
     const page = await ctx.newPage(), errors = []
-    page.on('pageerror', e => errors.push(String(e).slice(0, 300)))
+    page.on('pageerror', e => errors.push((e.stack || String(e)).slice(0, 700)))
     const ev = (fn, ...a) => page.evaluate(fn, ...a).catch(e => { errors.push('eval ' + String(e).slice(0, 200)); return null })
     const shot = name => page.screenshot({path: path.join(out, `${club}-${name}.jpg`), type: 'jpeg', quality: 78, timeout: 300000}).catch(() => {})
     await page.goto(`${base}/qa/life-world?club=${club}&start=play&quality=lite&city=1&filmrate=0`, {waitUntil: 'domcontentloaded', timeout: 300000})
@@ -54,7 +54,7 @@ try {
         put: (x, z, heading) => { const s = H.sim; s.x = x; s.z = z; s.vx = 0; s.vz = 0; if (heading !== undefined) s.heading = heading },
       }
     })
-    const walk = async (ms) => { await page.keyboard.down('KeyW'); await sleep(ms); await page.keyboard.up('KeyW'); await sleep(600) }
+    const walk = async (ms) => { await ev(sec => { const s = window.__hood.sim; window.__hoodShell.step(sec, {x: Math.sin(s.heading), z: Math.cos(s.heading)}) }, ms / 1000); await sleep(300) }
 
     // 1 · walls: from the pavement in front of a building, walk straight at it
     const wall = await ev(() => {
@@ -67,7 +67,7 @@ try {
 
     // 2 · the void: put him far outside the district and let go
     await ev(() => { const b = window.__hood.level.bounds; window.__qa.put(b.x1 - 2, b.z1 - 2) })
-    await page.keyboard.down('KeyS'); await sleep(2500); await page.keyboard.up('KeyS'); await sleep(4000)
+    await ev(() => window.__hoodShell.step(6))
     const v = await ev(() => ({x: window.__hood.sim.x, z: window.__hood.sim.z, off: window.__qa.nearestPath(window.__hood.sim.x, window.__hood.sim.z)}))
     check(club, 'is brought back from the void', v && v.off < 1.5, v)
 
@@ -76,7 +76,7 @@ try {
     if (tree) { await walk(2500); const p = await ev(t => ({d: Math.hypot(window.__hood.sim.x - t.x, window.__hood.sim.z - t.z)}), tree); check(club, 'cannot walk through a tree', p && p.d > 0.3, {tree, ...p}) }
 
     // 4 · a sticker on the pavement is collected by walking over it
-    const st = await ev(() => { const H = window.__hood, i = H.level.pickups.findIndex((p, k) => p.kind === 'sticker' && !H.sim.got[k]); if (i < 0) return null; const p = H.level.pickups[i]; window.__qa.put(p.x, p.z + 2.5, Math.PI); return {i, x: p.x, z: p.z} })
+    const st = await ev(() => { const H = window.__hood, i = H.level.pickups.findIndex((p, k) => p.kind === 'sticker' && !H.sim.got[k]); if (i < 0) return null; const p = H.level.pickups[i]; window.__qa.put(p.x, p.z + 2.5, Math.PI); return {i, x: p.x, z: p.z, step: p.step, inside: p.inside} })
     if (st) { await walk(1800); await sleep(1500); await settle(); const got = await ev(i => window.__hood.sim.got[i], st.i); check(club, 'collects a sticker', got, st); await shot('4-sticker') }
     else check(club, 'collects a sticker', false, {reason: 'no sticker in the level'})
 
@@ -84,11 +84,11 @@ try {
     const car = await ev(() => { const H = window.__hood, c = H.level.cars.find(c => c.path); if (!c) return null; return {i: H.level.cars.indexOf(c)} })
     if (car) {
       const r = await ev(async i => { const H = window.__hood, c = H.level.cars[i], t = H.sim.t
-        const lp = c.path, total = lp.cum[lp.cum.length - 1], u = ((c.p0 + c.v * (t + 3 - (c.held || 0))) % total + total) % total
+        const lp = c.path, total = lp.cum[lp.cum.length - 1], u = ((c.p0 + c.v * (t + 1.5 - (c.held || 0))) % total + total) % total
         let k = 1; while (k < lp.cum.length - 1 && lp.cum[k] < u) k++
         const a = lp.pts[k - 1], b = lp.pts[k], f = (u - lp.cum[k - 1]) / ((lp.cum[k] - lp.cum[k - 1]) || 1)
-        window.__qa.put(a.x + (b.x - a.x) * f, a.z + (b.z - a.z) * f); return {held0: c.held || 0, hits0: H.sim.hits} }, car.i)
-      await sleep(7000)
+        window.__qa.put(a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f); return {held0: c.held || 0, hits0: H.sim.hits} }, car.i)
+      await ev(() => window.__hoodShell.step(4))
       const r2 = await ev(i => ({held: window.__hood.level.cars[i].held || 0, hits: window.__hood.sim.hits}), car.i)
       check(club, 'a car stops for him', r && r2 && r2.held > r.held0 && r2.hits === r.hits0, {r, r2})
       await shot('5-car')
