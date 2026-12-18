@@ -57,6 +57,7 @@ export type CityRooms = {lots: Rect[]}
 export function cityLevel(base: Level, raw: District, seed: number): Level {
   const hood = base.hood; if (!hood) return base
   const d = centred(raw)
+  const pilot = d.club==='hapoel-tel-aviv' || d.club==='panathinaikos'
   const R = (id: RoomId): DRoom | undefined => d.rooms.find(r => r.id === id)
   const doorOf = (id: RoomId): V | null => { const r = R(id); return r ? r.door : null }
 
@@ -119,6 +120,12 @@ export function cityLevel(base: Level, raw: District, seed: number): Level {
   const paths = districtPaths(d)
   // the short way from each moved room's door onto its real pavement (the plan keeps its own turn in round 1)
   for (const m of Object.values(moves)) paths.push({ax: m.to.x, az: m.to.z, bx: m.to.x, bz: m.to.z, r: 2.2})
+  // Join each door to the actual pavement instead of leaving an isolated walkable disc.
+  if (pilot) for (const room of d.rooms) {
+    const {door,face}=room
+    const length=Math.hypot(face.x,face.z)
+    if (length>0) paths.push({ax:door.x,az:door.z,bx:door.x+face.x*3/length,bz:door.z+face.z*3/length,r:1.55})
+  }
   // the forecourt from the ground's pavement to its gate
   const gm = moves.ground; if (gm) paths.push({ax: gm.to.x, az: gm.to.z, bx: gm.to.x, bz: gm.to.z - 6, r: 3})
   const r = rng(seed ^ 0x51c17), cars: Car[] = [], walkers: Walker[] = []
@@ -132,7 +139,7 @@ export function cityLevel(base: Level, raw: District, seed: number): Level {
       }
     }
     if (L > 30) {
-      const n = Math.min(7, Math.round(L / 55) + (s.cls === 'pedestrian' ? 3 : 0))
+      const n = Math.min(pilot ? 7 : 6, Math.round(L / 55) + (s.cls === 'pedestrian' ? (pilot ? 3 : 2) : 0))
       for (let k = 0; k < n; k++) { const sd = r() < 0.5 ? -1 : 1, ln = lane(offsetLine(s.p, sd * (s.road / 2 + s.walk / 2))); walkers.push({path: ln, x: 0, z0: r() * ln.cum[ln.cum.length - 1]! * 2, v: 1.1 + r() * 0.6, span: [0, 0], look: look(r, {kit: r() < 0.25, scarf: r() < 0.15})}) }
     }
   }

@@ -196,6 +196,8 @@ let addGen = 0
 export function createStage(o: {terraceCalendar?: () => number | null; terraceCue?: () => {time:number;section:number;level:number}; canvas: HTMLCanvasElement; level: Level; spec: MissionSpec; skin: VoxelSkin; quality: Quality; reduced: boolean; gateLabel: string; /** the hood's people: skinned humans when the kit is loaded (the default), or the code-built figures */ people?: 'human' | 'classic'}): Stage {
   const {canvas, level, spec, skin, quality, reduced} = o
   const realCity = level.place === 'street' && !!level.hood?.city?.district
+  const cityClub = level.hood?.city?.district.club
+  const pilotCity = realCity && (cityClub==='hapoel-tel-aviv' || cityClub==='panathinaikos')
   const lite = quality === 'lite'
   const renderer = new THREE.WebGLRenderer({canvas, antialias: !lite && !realCity, powerPreference: 'high-performance'})
   // the sharpest the picture is ever drawn; the governor below draws it softer when frames run long (and back again)
@@ -270,8 +272,13 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
   }
   // less fill, more key: shadows that go somewhere, a sun with a colour, a sky that is blue from above and warm from the ground
   const hemi = dusk ? new THREE.HemisphereLight('#86a2d8', '#4a3a3e', 0.62) : new THREE.HemisphereLight(night ? '#5a6ea8' : '#cfe0f5', night ? '#14100f' : '#5a4a3a', night ? 0.34 : 0.62)
+  if(pilotCity) {
+    hemi.intensity += night ? .34 : .26
+    hemi.groundColor.set(night ? '#554e56' : '#927d70')
+  }
   scene.add(hemi)
   const key = new THREE.DirectionalLight(dusk ? '#ffbe94' : night ? '#dce8ff' : '#ffdcb0', dusk ? 1.6 : night ? 0.8 : 2.9)
+  if (pilotCity) key.intensity *= .88
   key.castShadow = !lite; key.shadow.mapSize.setScalar(realCity ? 1024 : 1536)
   Object.assign(key.shadow.camera, {left: -18, right: 18, top: 18, bottom: -18, near: 1, far: 140})
   key.shadow.bias = -0.0004; key.shadow.normalBias = 0.025; key.shadow.radius = 3
@@ -1189,7 +1196,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
 
   /* ───────────── the day, and what a frame may cost ───────────── */
   // the hood's street turns with the clock (look/daylight.ts); a mission's own stage keeps the hour it was built for
-  const day: Daylight | null = duskDress ? createDaylight({streetLight: !!districtOf(spec.skin), scene, renderer, sky: duskDress.sky, hemi, key, lamps: lampLights, fixed: doorLights, gate: gateLight, wet: duskDress.wet, grade: {uNight: grade.uniforms.uNight as {value: number}}, bloom, bakeEnv: duskDress.bakeEnv, dryBelow: lite ? 0.3 : undefined}) : null
+  const day: Daylight | null = duskDress ? createDaylight({pilotCity, streetLight: !!districtOf(spec.skin), scene, renderer, sky: duskDress.sky, hemi, key, lamps: lampLights, fixed: doorLights, gate: gateLight, wet: duskDress.wet, grade: {uNight: grade.uniforms.uNight as {value: number}}, bloom, bakeEnv: duskDress.bakeEnv, dryBelow: lite ? 0.3 : undefined}) : null
   if (level.hood) detail = createDetail(scene, lite)
   let clock = 18 * 60 + 40, scanIn = 0
   // The governor. A phone that cannot hold the frame gets a softer picture before it gets a slower game: the drawing
@@ -1944,20 +1951,22 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
             // (what the flat's cutaway took away blocks nothing; nor does the furniture of the room he is in: a room is seen
             // over its cut walls, and a fridge between the lens and him is a fridge in the picture, not a reason to move the lens)
             const H0 = level.hood, inRoom = (x: number, z: number) => !!homeRoom && !!H0 && ((H0.home && !!roomAt(H0.home, x, z)) || (H0.yard && !!schoolRoomAt(H0.yard, x, z)) || (H0.shops && (['club', 'fanlife'] as const).some(id => inShop(H0.shops![id], x, z))) || (H0.venues && Object.values(H0.venues).some(v => v && inVenue(v, x, z))))
-            const kept = (h: THREE.Intersection) => h.point.y <= clipTop.constant && !inRoom(h.point.x, h.point.z)
+            const kept = (h: THREE.Intersection) => (!pilotCity || (h.object.visible && h.object.parent !== bicycle && h.object.parent !== scooter)) && h.point.y <= clipTop.constant && !inRoom(h.point.x, h.point.z)
             const hit = rayCaster.intersectObjects(occluders, false).find(kept)
             // a post or a bicycle is not a wall: the lens comes in only for a thing wide enough to hide him (the same line
             // half a metre to the side is blocked too). Thin things near the lens are cut by its near plane instead.
             let wide = false
-            if (hit) { const ox = -rayDir.z * 0.5, oz = rayDir.x * 0.5; wide = [-1, 1].every(sd => { rayFrom.set(chest.x + ox * sd, chest.y, chest.z + oz * sd); rayCaster.set(rayFrom, rayDir); return rayCaster.intersectObjects(occluders!, false).filter(kept).some(h => Math.abs(h.distance - hit.distance) < 1.2) }) }
+            if (pilotCity && hit && (hit.object.name === 'district-buildings' || hit.object.userData.dayWall)) wide=true
+            else if (hit) { const ox = -rayDir.z * 0.5, oz = rayDir.x * 0.5; wide = [-1, 1].every(sd => { rayFrom.set(chest.x + ox * sd, chest.y, chest.z + oz * sd); rayCaster.set(rayFrom, rayDir); return rayCaster.intersectObjects(occluders!, false).filter(kept).some(h => Math.abs(h.distance - hit.distance) < 1.2) }) }
             rayCaster.near = 0
-            pullWant = hit && wide ? Math.max(2.4, hit.distance - 0.4) / len : 1
+            pullWant = hit && wide ? Math.max(pilotCity ? .48 : 2.4, hit.distance - 0.4) / len : 1
+            if (pilotCity && hit && wide) pull = Math.min(pull,pullWant)
             // a balcony slab or an awning over the lens: the underside would fill the picture, so the lens comes forward out from under it
             rayFrom.copy(cam.position); rayFrom.x += poleDodge; rayCaster.set(rayFrom, up3); rayCaster.near = 0; rayCaster.far = 2.4
             under = rayCaster.intersectObjects(occluders, false).some(kept); if (under) pullWant = Math.min(pullWant, 0.5)
             rayCaster.far = Infinity } }
         pull += (pullWant - pull) * Math.min(1, dt * (pullWant < pull ? 16 : 2.2))
-        if (pull < 0.995) { cam.position.lerpVectors(chest, cam.position, pull); cam.position.y += (1 - pull) * (under ? 0.2 : 1.1) }
+        if (pull < 0.995) { cam.position.lerpVectors(chest, cam.position, pull); cam.position.y += (1 - pull) * (under ? 0.2 : pilotCity ? .5 : 1.1) }
       }
       const ahead = followCity ? rig.ahead * Math.min(1, pull) : rig.ahead
       const rigLook = new THREE.Vector3(sim.x + fx * ahead - fz * side * 0.4, floorY + rig.lookY, sim.z + fz * ahead + fx * side * 0.4)

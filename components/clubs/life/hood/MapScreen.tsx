@@ -321,7 +321,7 @@ export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClo
           <h2 className={css.panelH}>{w('hood.map.places')}</h2>
           <ul className={css.list}>
             {spots.filter(p => p.kind === 'place').map(p => <li key={p.id}><button type="button" className={'min-h-tap ' + css.row} aria-pressed={sel === p.id} data-way={!!p.place && waypoint === p.place} onClick={() => focus(p.id)}>
-              <span className={css.rowPin} style={sel === p.id ? {background: mark} : undefined>{hidden(p) ? '?' : w(`hood.pin.${p.id}`)}</span>
+              <span className={css.rowPin} style={sel === p.id ? {background: mark} : undefined}>{hidden(p) ? '?' : w(`hood.pin.${p.id}`)}</span>
               <span className={css.rowName}>{hidden(p) ? clue(p.id) : w(p.key)}{p.job && <i className={css.rowJob} style={{background: mark}}>{w('hood.map.job')}</i>}{p.keeps.length > 0 && <i className={css.rowKeep}>{p.keeps.length === 1 ? w('hood.map.keeps.one') : w('hood.map.keeps.n', {n: String(p.keeps.length)})}</i>}</span>
               <span className={css.rowDist}>{w('hood.map.scale', {m: String(Math.round(Math.hypot(p.x - run.sim.x, p.z - run.sim.z)))})}</span>
             </button></li>)}

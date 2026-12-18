@@ -22,7 +22,7 @@ function useTyped(text: string, instant: boolean): {shown: string; done: boolean
   return {shown: text.slice(0, n), done: n >= text.length, finish: () => setN(text.length)}
 }
 
-export function Talk({portrait, face, node, name, w, reduced, onGo, onChoose, onLeave, onTyping}: {portrait: string; /** a painted face for a generic person (THE WORKER's universal portraits) */ face?: string | null; node: TalkNode; name: string; w: W; reduced: boolean; onGo: () => void; onChoose: (i: number) => void; onLeave: () => void; /** the words are being typed (the speaker's lips move in the picture) */ onTyping?: (typing: boolean) => void}) {
+export function Talk({auto=false, portrait, face, node, name, w, reduced, onGo, onChoose, onLeave, onTyping}: {auto?: boolean; portrait: string; /** a painted face for a generic person (THE WORKER's universal portraits) */ face?: string | null; node: TalkNode; name: string; w: W; reduced: boolean; onGo: () => void; onChoose: (i: number) => void; onLeave: () => void; /** the words are being typed (the speaker's lips move in the picture) */ onTyping?: (typing: boolean) => void}) {
   useHoldLane()
   const line = w(node.line)
   const {shown, done, finish} = useTyped(line, reduced)
@@ -33,12 +33,12 @@ export function Talk({portrait, face, node, name, w, reduced, onGo, onChoose, on
   st.current = {done, choices: choices.length, onGo, onChoose, finish}
   // Keep the entire cast and every decision. Let uninterrupted speech play like subtitles.
   useEffect(() => {
-    if (!done || reduced || choices.length) return
+    if (!auto || !done || reduced || choices.length) return
     const id = window.setTimeout(() => {
       if (!document.hidden && st.current.done && !st.current.choices) st.current.onGo()
     }, Math.max(1650, line.length * 52))
     return () => window.clearTimeout(id)
-  }, [node, line, done, reduced, choices.length])
+  }, [auto, node, line, done, reduced, choices.length])
   const tap = useCallback(() => { const s = st.current; if (!s.done) s.finish(); else if (!s.choices) s.onGo() }, [])
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
