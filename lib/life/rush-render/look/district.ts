@@ -4,6 +4,7 @@
  * the street's own materials (the stage's asphalt and slabs, its plaster, its facade grain and its windows): the look
  * is the engine's, only the layout is the city's. Lamps along every pavement. Buildings on a room's lot give way.
  */
+import {localStreet} from './localStreet'
 import * as THREE from 'three'
 import type {District, DBuilding} from '@/lib/life/hood/district/build'
 import type {Rect} from '@/lib/life/rush/level'
@@ -251,28 +252,35 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   void dressPictures(x, G, picWalls, d)
 
   /* lamps along the pavements, every 26 m, on the kerb side */
-  const lamps: V[] = []
+  const lamps: V[] = [], labels: Label[] = []
+  const pilot = d.club==='hapoel-tel-aviv' || d.club==='panathinaikos'
   for (const s of d.streets) {
     if (s.road <= 0) continue
     let carry = 0
     for (let i = 0; i + 1 < s.p.length; i++) {
       const a = s.p[i]!, b = s.p[i + 1]!, L = Math.hypot(b.x - a.x, b.z - a.z), nx = -(b.z - a.z) / (L || 1), nz = (b.x - a.x) / (L || 1)
-      for (let t = 26 - carry; t < L; t += 26) { const sd = lamps.length % 2 ? 1 : -1, off = s.road / 2 + 0.6; lamps.push({x: a.x + (b.x - a.x) * t / L + nx * off * sd, z: a.z + (b.z - a.z) * t / L + nz * off * sd}) }
+      for (let t = 26 - carry; t < L; t += 26) { const sd = lamps.length % 2 ? 1 : -1, off = s.road / 2 + 0.6; lamps.push({x: a.x + (b.x - a.x) * t / L + nx * off * sd, z: a.z + (b.z - a.z) * t / L + nz * off * sd})
+        if (pilot && L>0 && s.walk>=1.4) {
+          const text = localStreet[s.id] ?? s.name
+          if (text && /[א-תΑ-ω]/.test(text)) labels.push({...lamps[lamps.length-1]!, dx:(b.x-a.x)/L, dz:(b.z-a.z)/L, text, boulevard:s.kind==='boulevard'})
+        }
+      }
       carry = (carry + L) % 26
     }
   }
   {
     const poles = new THREE.InstancedMesh(keep(new THREE.CylinderGeometry(0.07, 0.1, 6.5, 8)), keep(new THREE.MeshStandardMaterial({color: '#22252c', roughness: 0.6})), Math.max(1, lamps.length))
-    const heads = new THREE.InstancedMesh(keep(new THREE.SphereGeometry(0.22, 10, 8)), keep(new THREE.MeshBasicMaterial({color: new THREE.Color('#ffd9b8').multiplyScalar(x.night ? 3.2 : 1), toneMapped: false})), Math.max(1, lamps.length))
+    const heads = new THREE.InstancedMesh(keep(new THREE.SphereGeometry(0.22, 10, 8)), keep(new THREE.MeshBasicMaterial({color: new THREE.Color(pilot ? '#e2e8f4' : '#ffd9b8').multiplyScalar(x.night ? (pilot ? 1.35 : 3.2) : 1), toneMapped: false})), Math.max(1, lamps.length))
     const m4 = new THREE.Matrix4()
     lamps.forEach((l, i) => { poles.setMatrixAt(i, m4.makeTranslation(l.x, 3.25, l.z)); heads.setMatrixAt(i, m4.makeTranslation(l.x, 6.55, l.z)) })
     poles.count = heads.count = lamps.length; poles.computeBoundingSphere(); heads.computeBoundingSphere(); G.add(poles, heads)
   }
 
+  if (pilot) streetPlates(x, G, d, labels)
   dressMarkings(x, G, d)
   x.cityTex = tex
   dressSkyline(x, G, d)
-  dressCharacter(x, G, d)
+  dressCharacter(x, G, d, lamps)
   const bus = dressBus(x, G, d)
   dressKerbs(x, G, d)
   const smiles = dressSmiles(x, G, d)
@@ -313,7 +321,7 @@ function every(p: V[], step: number, off: number, start = step / 2): {x: number;
   return out
 }
 
-function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District) {
+function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[]) {
   const {keep, rnd, lite} = x
   const std = (c: string, o: THREE.MeshStandardMaterialParameters = {}) => keep(new THREE.MeshStandardMaterial({color: x.banned(c) ? '#8a8f99' : c, roughness: 0.8, ...o}))
   const glow = (c: string, k: number) => keep(new THREE.MeshBasicMaterial({color: new THREE.Color(c).multiplyScalar(k), toneMapped: false}))
@@ -385,6 +393,29 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District) {
   batch(G, keep, new THREE.SphereGeometry(0.26, 12, 10), glow('#fff1dc', x.night ? 2.6 : 1.05), globes)
   batch(G, keep, box.clone(), std('#d9cbb3', {roughness: 0.9}), ledges, false, 'district-sea-wall')
   batch(G, keep, box.clone(), std('#cbb99c', {roughness: 0.9}), steps)
+  // Keep the walking line free. These kerb seats are set dressing, not surveyed furniture.
+  if (d.club==='hapoel-tel-aviv') {
+    for (const s of d.streets) {
+      if (!/jerusalem|ירושלים/i.test(s.name ?? '') || s.road<=0 || s.walk<1.8) continue
+      for (const side of [-1,1]) for (const q of every(s.p,38,side*(s.road/2+.63),side>0?14:23)) {
+        const close = (p: V, r:number) => (p.x-q.x)**2+(p.z-q.z)**2 < r*r
+        if (d.rooms.some(r=>close(r.door,6)) || d.signals.some(p=>close(p,6)) ||
+            benches.some(p=>close(p,12)) || lamps.some(p=>close(p,1.45)) ||
+            (d.trees??[]).some(p=>close(p,1.5)) ||
+            x.lots.some(r=>q.x>r.x0-1 && q.x<r.x1+1 && q.z>r.z0-1 && q.z<r.z1+1) ||
+            d.streets.some(t=>t!==s && t.road>0 && segDist(t.p,q)<t.road/2+1.1)) continue
+        benches.push({x:q.x,y:.45,z:q.z,ry:q.ry})
+      }
+    }
+  }
+  // Existing promenade seats had no supports. Reuse the same box and material.
+  if (d.club==='hapoel-tel-aviv' || d.club==='panathinaikos') {
+    const seats=benches.length
+    for(let i=0;i<seats;i++) {
+      const p=benches[i]!, ry=p.ry??0
+      for(const offset of [-.65,.65]) benches.push({x:p.x+Math.sin(ry)*offset,y:.195,z:p.z+Math.cos(ry)*offset,ry,sx:.78,sy:3.25,sz:.065})
+    }
+  }
   batch(G, keep, box.clone().scale(0.55, 0.12, 1.9), std('#7a5a3e'), benches, false, 'district-bench')
   batch(G, keep, box.clone(), std('#e9e4d8'), huts, !lite, 'district-lifeguard')
   batch(G, keep, box.clone(), std('#8a6a4a'), legs)
@@ -520,6 +551,63 @@ function leafy(x: DistrictCtx, G: THREE.Group, list: Put[], r: number, hue: [str
 
 /* ───────────── the paint on the road: the centre dashes of a two-way street, lane dashes on the wide ones, zebra
    crossings at the lights (where he crosses), all near the walk ───────────── */
+type Label = V & {dx:number; dz:number; text:string; boulevard:boolean}
+
+// One dynamic atlas and one draw for both faces of all blades. Existing poles only.
+function streetPlates(x: DistrictCtx, G: THREE.Group, d: District, labels: Label[]) {
+  const chosen: Label[] = []
+  const route = d.route ?? []
+  const priority = (q: Label) => {
+    const walk = segDist(route, q)
+    const door = d.rooms.reduce((n,r) => Math.min(n,Math.hypot(q.x-r.door.x,q.z-r.door.z)), Infinity)
+    return Math.min(walk,door) - (q.boulevard ? 18 : 0)
+  }
+  const ranked = labels.map(q => ({q, score: priority(q)})).sort((a,b) => a.score-b.score)
+  for (const {q,score} of ranked) {
+    if (chosen.length >= (x.lite ? 32 : 64) || score > 110) break
+    if (chosen.some(r => Math.hypot(q.x-r.x,q.z-r.z) < (r.text===q.text ? 110 : 22))) continue
+    chosen.push(q)
+  }
+  if (!chosen.length || typeof document==='undefined') return
+  const canvas = document.createElement('canvas')
+  canvas.width = 1024
+  canvas.height = x.lite ? 512 : 1024
+  const c = canvas.getContext('2d')
+  if (!c) return
+  const pos:number[] = [], uv:number[] = [], idx:number[] = []
+  const blue = x.town==='ath' ? '#183862' : '#194a59'
+  c.fillStyle=blue
+  c.fillRect(0,0,canvas.width,canvas.height)
+  c.textAlign='center'
+  c.textBaseline='middle'
+  chosen.forEach((q,i) => {
+    const u=i%4*256, v=Math.floor(i/4)*64
+    c.direction=x.town==='tlv'?'rtl':'ltr'
+    c.strokeStyle='#e6eceb'
+    c.lineWidth=2
+    c.strokeRect(u+5,v+5,246,54)
+    c.fillStyle='#ffffff'
+    c.font='bold 34px Arial, sans-serif'
+    c.fillText(q.text,u+128,v+33,228)
+    // Two readable faces, no mirrored text from the other approach.
+    for (const side of [-1,1]) {
+      const base=pos.length/3
+      for (const [a,b] of [[-1,0],[1,0],[1,1],[-1,1]] as const) {
+        const lateral=a*side*0.86
+        pos.push(q.x+q.dz*lateral+side*q.dx*0.115,2.52+b*0.43,q.z-q.dx*lateral+side*q.dz*0.115)
+        uv.push((u+(a<0?2:254))/1024,1-(v+(b?2:62))/canvas.height)
+      }
+      idx.push(base,base+1,base+2,base,base+2,base+3)
+    }
+  })
+  const map=x.keep(new THREE.CanvasTexture(canvas))
+  map.colorSpace=THREE.SRGBColorSpace
+  map.anisotropy=2
+  const mesh=new THREE.Mesh(x.keep(geo(pos,uv,idx)),x.keep(new THREE.MeshBasicMaterial({map,toneMapped:false})))
+  mesh.name='district-street-plates'
+  G.add(mesh)
+}
+
 function dressMarkings(x: DistrictCtx, G: THREE.Group, d: District) {
   const route = d.route ?? [], near = (q: V) => route.length < 2 || segDist(route, q) < MARK_REACH
   const dash: Put[] = [], zebra: Put[] = []
@@ -528,14 +616,43 @@ function dressMarkings(x: DistrictCtx, G: THREE.Group, d: District) {
     const lanes = s.road >= 12 ? (s.oneway ? [-s.road / 6, s.road / 6] : [0, -s.road / 4, s.road / 4]) : s.oneway ? [] : [0]
     for (const o of lanes) for (const q of every(s.p, 6, o, 1.5)) if (near(q)) dash.push({x: q.x, y: 0.036, z: q.z, ry: q.ry, sx: o === 0 && !s.oneway && s.road >= 12 ? 0.22 : 0.14, sy: 0.01, sz: o === 0 && !s.oneway && s.road >= 12 ? 6 : 3})
   }
+  const crossings: (V & {ry:number; width:number})[] = []
+  const pilot = d.club==='hapoel-tel-aviv' || d.club==='panathinaikos'
   for (const sg of d.signals ?? []) {
     if (!near(sg)) continue
     let best: {s: DStreetT; d: number; i: number} | null = null
     for (const s of d.streets) { if (s.road < 6 || s.cls === 'pedestrian') continue; for (let i = 0; i + 1 < s.p.length; i++) { const a = s.p[i]!, b = s.p[i + 1]!; const dd = segDist([a, b], sg); if (!best || dd < best.d) best = {s, d: dd, i} } }
     if (!best || best.d > 8) continue
     const a = best.s.p[best.i]!, b = best.s.p[best.i + 1]!, L = Math.hypot(b.x - a.x, b.z - a.z) || 1, dx = (b.x - a.x) / L, dz = (b.z - a.z) / L, ry = Math.atan2(dx, dz)
+    // A signal can be on the pavement. Project to the carriageway and keep the whole stripe on this segment.
+    if (pilot) {
+      if (L < 3.2) continue
+      const t = (sg.x-a.x)*dx + (sg.z-a.z)*dz
+      const at = Math.max(1.55,Math.min(L-1.55,t+(t<L/2?4:-4)))
+      const cx=a.x+dx*at, cz=a.z+dz*at
+      if (crossings.some(q=>Math.hypot(q.x-cx,q.z-cz)<4 && Math.abs(Math.cos(q.ry-ry))>.92)) continue
+      const width=best.s.road/2
+      crossings.push({x:cx,z:cz,ry,width})
+      const n=Math.floor((width-.25)/.9)
+      for(let k=-n;k<=n;k++) zebra.push({x:cx+dz*k*.9,y:.037,z:cz-dx*k*.9,ry,sx:.5,sy:.01,sz:3})
+      continue
+    }
     // the stripes run along the road, laid across it
     for (let k = -Math.floor(best.s.road / 2 / 0.9); k <= Math.floor(best.s.road / 2 / 0.9); k++) zebra.push({x: sg.x + dz * k * 0.9 + dx * 4, y: 0.037, z: sg.z - dx * k * 0.9 + dz * 4, ry, sx: 0.5, sy: 0.01, sz: 3})
+  }
+  // Remove lane paint under the crossing, packing the surviving instances.
+  if (crossings.length) {
+    let count=0
+    for (const p of dash) {
+      if (crossings.some(q=>{
+        const dx=p.x-q.x, dz=p.z-q.z
+        if(Math.abs(dx)>16 || Math.abs(dz)>16) return false
+        const sn=Math.sin(q.ry), cs=Math.cos(q.ry)
+        return Math.abs(dx*sn+dz*cs)<1.55+(p.sz??3)/2 && Math.abs(dx*cs-dz*sn)<q.width
+      })) continue
+      dash[count++]=p
+    }
+    dash.length=count
   }
   const paint = x.keep(new THREE.MeshStandardMaterial({color: '#e9e6dc', roughness: 0.7, polygonOffset: true, polygonOffsetFactor: -4}))
   batch(G, x.keep, new THREE.BoxGeometry(1, 1, 1), paint, dash, false, 'district-road-dashes')

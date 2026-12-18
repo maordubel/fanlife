@@ -12,7 +12,7 @@ Rule: `docs/rules/import-first.md`. One row per thing checked. Status: **in use*
 | Poly Haven models and textures | rooms (43 pieces, #817), city surfaces (#816) | CC0 | provenance rows per file |
 | MakeHuman / MPFB2 pipeline | GitHub Actions cast build | tool GPL, output CC0 | offline only |
 | Kokoro-82M voices | `life-voice.yml`, `public/life/vo` | Apache-2.0 | rendered in CI |
-| OpenStreetMap (Overpass extract) | LIFE districts | ODbL | credited on `/credits` (City maps shelf, read from each district file) |
+| OpenStreetMap (Overpass extract) | LIFE districts and localStreet.ts way names from both checked-in OSM extracts | ODbL | credited on `/credits` (City maps shelf, read from each district file) |
 | Tel Aviv-Yafo GIS layers 513 / 574 | `scripts/life/city/tlv-gis.mjs` | municipal terms: verify redistribution | method after krasun/isometricworld (MIT) |
 | Microsoft ML footprints via Overture | city | ODbL | heights fallback by quarter |
 | Khronos glTF Validator (`gltf-validator`) | `npm run life:glb-check`, test `life-glb-valid` | Apache-2.0 | all 130 LIFE GLBs in ~3 s; 12 known errors listed in `content/manual/glb-known-issues.json` |
