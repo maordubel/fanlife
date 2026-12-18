@@ -332,7 +332,7 @@ export function stepSim(level: Level, s: Sim, input0: Input, dt = STEP): Sim {
   if (level.hood?.city) {
     const r = rescues.get(s) ?? {t: -1, to: null as {x: number; z: number} | null}
     if (s.t - r.t > 0.3) { r.t = s.t; r.to = openGround(level, s.x, s.z) ? null : nearestOpen(level, s.x, s.z, 60); rescues.set(s, r) }
-    if (r.to) { const dx = r.to.x - s.x, dz = r.to.z - s.z, d = Math.hypot(dx, dz); if (d < 0.05) r.to = null; else { const k = Math.min(1, dt * 4 + 0.4 / Math.max(d, 0.4)); s.x += dx * k; s.z += dz * k } }
+    if (r.to) { const dx = r.to.x - s.x, dz = r.to.z - s.z, d = Math.hypot(dx, dz); if (d < 0.05) r.to = null; else if (d > 10) { s.x = r.to.x; s.z = r.to.z; s.vx = 0; s.vz = 0; r.to = null } else { const k = Math.min(1, dt * 4 + 0.4 / Math.max(d, 0.4)); s.x += dx * k; s.z += dz * k } }
   }
 
   // traffic: across a crossing, or in your lane
