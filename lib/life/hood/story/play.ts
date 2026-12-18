@@ -21,6 +21,8 @@ import {acceptJob, offerJobs, type HoodRun} from '../run'
 import type {TalkChoice, TalkNode, TalkScript} from '../talk'
 import type {HoodJob, PersonId} from '../types'
 import {accept as acceptMission, SKIP, ahead, applyEffects, endDay, isFinished, missionById, MISSIONS, nextChapter, newLife, nextMissions, resolve, stageOf, walkAway, waits} from './director'
+import {cityStory} from '../district/direction'
+import {routeTo} from '../district'
 import {toHoodJob, walkableNear, type StoryJobPlan} from './job'
 import {MOMENTS, momentFlag} from './moments'
 import {layFinds} from './challenge/run'
@@ -81,6 +83,21 @@ export function stickerSpots(base: Level): {x: number; z: number}[] {
   const h = base.hood!, home = h.places.find(p => p.id === 'home') ?? {x: 0, z: base.start.z}, kerb = base.half + 2.2
   const out: {x: number; z: number}[] = []
   const along = (p: {x: number; z: number}, f: number, side: number) => {
+    if(cityStory(h.city?.district.club)){
+      const line=routeTo(base,home,p)
+      const length=(i:number)=>Math.hypot(line[i]!.x-line[i-1]!.x,line[i]!.z-line[i-1]!.z)
+      let total=0
+      for(let i=1;i<line.length;i++) total+=length(i)
+      let remaining=total*f
+      for(let i=1;i<line.length;i++){
+        const d=length(i)
+        if(d>0&&remaining<=d){
+          const a=line[i-1]!,b=line[i]!,dx=(b.x-a.x)/d,dz=(b.z-a.z)/d
+          return {x:a.x+dx*remaining+side*dz*1.6,z:a.z+dz*remaining-side*dx*1.6}
+        }
+        remaining-=d
+      }
+    }
     const sideStreet = Math.abs(p.x) > kerb + 3, main = Math.abs(p.z - home.z), cross = sideStreet ? Math.abs(p.x) - kerb : 0, d = (main + cross) * f, dir = Math.sign(p.z - home.z) || -1
     return d <= main ? {x: side * kerb, z: home.z + dir * d} : {x: side * (kerb + d - main), z: p.z}
   }

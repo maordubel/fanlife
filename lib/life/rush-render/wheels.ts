@@ -1,11 +1,11 @@
 import * as THREE from 'three'
 
 // Built on first use and owned by the stage traversal at disposal.
-export function wheels(scooter: boolean) {
+export function wheels(scooter: boolean, frame: THREE.ColorRepresentation) {
   const root = new THREE.Group()
-  const rubber = new THREE.MeshStandardMaterial({color:0x202126})
-  const steel = new THREE.MeshStandardMaterial({color:0xb8c3c6,metalness:.55,roughness:.36})
-  const paint = new THREE.MeshStandardMaterial({color:0x245d65})
+  const rubber = new THREE.MeshStandardMaterial({color:'black'})
+  const steel = new THREE.MeshStandardMaterial({color:'silver',metalness:.55,roughness:.36})
+  const paint = new THREE.MeshStandardMaterial({color:frame})
   const r = scooter ? .115 : .34, axle = scooter ? .46 : .57
   const rim = new THREE.TorusGeometry(r-.026,.026,6,24)
   const tube = new THREE.CylinderGeometry(1,1,1,7)

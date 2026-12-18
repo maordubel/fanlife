@@ -9,6 +9,7 @@
  * pennants from the club's own skin. The skin is the same object the voxel town is painted from.
  */
 import * as THREE from 'three'
+import {attention} from '../hood/district/direction'
 import {wheels} from './wheels'
 import {EffectComposer} from 'three/examples/jsm/postprocessing/EffectComposer.js'
 import {RenderPass} from 'three/examples/jsm/postprocessing/RenderPass.js'
@@ -87,6 +88,7 @@ import {disposeFigure, HAIR, kitTexture, makeFigure, lookAt, makeHand, PANTS, po
 export type Quality = 'high' | 'lite'
 export type View = {hall?: import('../hood/places/hallStory').HallFrame; cam: 'chase' | 'eyes'; ending: boolean; endT: number; outcome: 'good' | 'ok' | 'slip' | null; intro: number; /** the briefing: the place seen from a slow crane before the run */ brief?: boolean; /** a film moment (`lib/life/hood/film.ts`): the camera and the people do what the frame says, nothing else moves them */ film?: import('../hood/film').FilmFrame | null; /** a physical act played in the street (`lib/life/hood/acts3d`): its lens, his body and its props */ arena?: import('../hood/acts3d/types').ArenaFrame | null; /** the hood: how the job stands (the marker over whoever gives or takes it) */ hood?: {job: 'idle' | 'active' | 'done';
   /** the running mission asked for the room's own corner lens indoors (`Mission.lens`); otherwise one lens per place */
+  relations?: Readonly<Record<string,unknown>>
   lens?: 'corner' | null
   /** a conversation the player started: who speaks, the line's feeling (`talk.ts` → `feelOf`), and whether the words are still being typed */
   talk?: {who: string; key: string; mood?: Mood; gesture?: Gesture | null; you?: Mood; shot?: 'two' | 'close'; beat?: 'scarf' | null; speak: number} | null
@@ -1365,7 +1367,8 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
       else if (d2 > 16) p.near = false
       p.react = Math.max(0, p.react - dt)
       const hoodMode = !!level.hood, bd = p.react > 0 ? p.body : undefined
-      const lookedUp = !!p.cast && (p.meet ?? 0) > (p.cast.id === 'keren' ? 2.0 : 0.8), faceHero = p.work && !lookedUp ? false : hoodMode ? p.mode === 'rival' || (p.mode === 'stand' && (bd === 'turn' || bd === 'wave' || bd === 'glare')) : p.mode === 'stand' || p.mode === 'rival' || p.react > 0
+      const response = p.cast && view.hood?.relations ? attention(p.cast.id,view.hood.relations,p.work?.kind) : null
+      const lookedUp = !!p.cast && (p.meet ?? 0) > (response ?? (p.cast.id === 'keren' ? 2.0 : 0.8)), faceHero = response!==null && lookedUp && d2<9 ? true : p.work && !lookedUp ? false : hoodMode ? p.mode === 'rival' || (p.mode === 'stand' && (bd === 'turn' || bd === 'wave' || bd === 'glare')) : p.mode === 'stand' || p.mode === 'rival' || p.react > 0
       const yaw = faceHero && p.mode !== 'target' ? Math.atan2(sim.x - p.x, sim.z - p.z) : p.mode === 'walk' ? Math.PI : p.face
       p.turn += (yaw - p.turn) * Math.min(dt * 4, 1)
       const standing = p.mode !== 'walk', v = standing ? 0 : level.walkers[p.idx]!.v, psc = p.look.size * kidK
@@ -1398,7 +1401,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
             const inSong = !!o.terraceCalendar && !reduced && cue && performance.now()/1000 - cue.time < .8 && (p.x < -2 ? 0 : p.x > 2 ? 2 : 1) === cue.section
             const up = (roarK > 0.25 || !!inSong) && !!level.hood?.stand && p.z < level.hood.stand.wallZ
             if (up) xf.position.y += Math.abs(Math.sin(t * 6.4 + i * 1.7)) * 0.14 * roarK
-            if (p.cast) { const near = d2 < 6.8; p.meet = near ? (p.meet ?? 0) + dt : Math.max(0, (p.meet ?? 0) - dt * 2) }
+            if (p.cast) { const near = d2 < 6.8; p.meet = response!==null && !near ? THREE.MathUtils.damp(p.meet??0,0,6,dt) : near ? (p.meet ?? 0) + dt : Math.max(0, (p.meet ?? 0) - dt * 2) }
             if (p.work && !lookedUp) {
               // hands on their own thing (GOLD §19: he looks at the object first, the player second): a motion per person
               const k = p.work.kind ?? 'fold', ph = t * 2.6 + i, rx = Math.cos(p.turn), rz = -Math.sin(p.turn), fx = Math.sin(p.turn), fz = Math.cos(p.turn), w = p.work
@@ -2126,7 +2129,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
     if (bicycle) bicycle.visible=false
     if (scooter) scooter.visible=false
     if (sim.ride && hero.visible && !famDriving && !busRide && !view.film && !view.arena && !talkDir && !view.ending) {
-      const vehicle = sim.ride==='bike' ? (bicycle ??= wheels(false)) : (scooter ??= wheels(true))
+      const vehicle = sim.ride==='bike' ? (bicycle ??= wheels(false, skin.p)) : (scooter ??= wheels(true, skin.p))
       if (!vehicle.parent) scene.add(vehicle)
       vehicle.visible=true
       vehicle.position.copy(hero.position)

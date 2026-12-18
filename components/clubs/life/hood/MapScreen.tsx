@@ -219,7 +219,7 @@ export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClo
             {rides(year).map(m=><option key={m} value={m}>{m==='bike'?'Bicycle':m==='walk'?'Walk':'E-scooter'}</option>)}
           </select>
           {price !== null && <button type="button" className={css.btn} disabled={price>travel.cash} onClick={()=>travel.taxi(spot.place!)}>Taxi · {price} / {travel.cash}</button>}
-          {dist>=45 && hidden(spot) && <button type="button" className={css.btn} onClick={()=>travel.race(spot.place!)}>Beat {deadline(dist)}s · +1 rep</button>}
+          {dist>=45 && hidden(spot) && <button type="button" className={css.btn} onClick={()=>travel.race(spot.place!)}>Beat {deadline(dist)}s · Optional</button>}
         </div>}
         {!hidden(spot) && spot.id === 'ground' && C && C.ground.stands.length > 0 && <p>{w('city.map.stands')}: {C.ground.stands.filter(st => !st.years || ((st.years.from ?? -1e9) <= A.year && (st.years.to ?? 1e9) >= A.year)).map(st => w(`city.stand.${st.id}`)).join(', ')}</p>}
         {spot.kind === 'city' && beat?.landmark && spot.id === `city:${beat.landmark}` && <p><b>{w('city.map.beat')}</b> · {w(beat.line)}</p>}

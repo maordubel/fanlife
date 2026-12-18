@@ -1,0 +1,43 @@
+import {carry,carryHome,carryTo,companionStart,companionStep,type Carrier,type Companion} from '../companion'
+import type {HoodRun} from '../run'
+import type {Step} from '../../rush/level'
+import {streetObject} from './direction'
+
+// Only approaches where the scene already sends both children to the same activity.
+// No inferred friendship, new choice or mission completion.
+const together=new Set(['open-wall/pass','open-wall/shoot','f05-after/exact','f05-after/topic','f08-table/sit','f08-table/game'])
+type Binding={step:Step;x:number;z:number}
+export type Company={run:HoodRun;plan:string;actor:Carrier;trail:Companion;bindings:Binding[]}
+export function leaveCompany(c:Company|null){
+  if(!c) return
+  carryHome(c.actor)
+  for(const {step,x,z} of c.bindings){step.x=x;step.z=z}
+}
+export function walkTogether(c:Company|null,run:HoodRun,plan:string|null,dt:number):Company|null{
+  const {level,sim}=run,hood=level.hood!
+  if(c && (c.run!==run || c.plan!==plan || run.job!=='active')){
+    leaveCompany(c); c=null
+  }
+  if(!plan||run.job!=='active'||!together.has(plan)) return null
+  if(!c){
+    const j=hood.jobs[0],actor=carry('mate',hood.people,level.standers)
+    if(!j||!actor||j.id!==plan.split('/')[0])return null
+    const bindings=level.steps.slice(j.from,j.from+j.steps).filter(s=>s.kind==='talk'&&s.key==='story.o.talk.mate')
+      .map(step=>({step,x:step.x,z:step.z}))
+    if(!bindings.length) return null
+    c={run,plan,actor,trail:companionStart(actor.home),bindings}
+  }
+  const gap=Math.hypot(c.trail.x-sim.x,c.trail.z-sim.z)
+  if(gap>24){
+    // On resume or arrival after transport, approach from behind, off the player's feet.
+    const point=streetObject(level,sim.x-2*Math.sin(sim.heading),sim.z-2*Math.cos(sim.heading))
+    if(point&&Math.hypot(point.x-sim.x,point.z-sim.z)>1) c.trail=companionStart(point)
+  }
+  // Existing trail solver. A friend keeps up even while the player is sprinting.
+  c.trail.vWalk=Math.max(c.trail.vWalk,Math.min(11,sim.speed*1.14),4)
+  c.trail=companionStep(c.trail,dt,sim,'dad')
+  const {x,z}=c.trail
+  carryTo(c.actor,x,z)
+  for(const {step} of c.bindings){step.x=x;step.z=z}
+  return c
+}

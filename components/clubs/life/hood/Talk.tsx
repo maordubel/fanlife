@@ -1,6 +1,8 @@
 'use client'
 /** LIFE · the game — a conversation: name plate, typed-on text low on the picture, tap to go on, A / B choices, always leavable. */
 import {useCallback, useEffect, useRef, useState} from 'react'
+import {actionFor} from '@/lib/life/hood/district/actions'
+import {ObjectAction} from './ObjectAction'
 import {OPEN} from '@/lib/life/hood/accept'
 import type {TalkNode} from '@/lib/life/hood/talk'
 import {Icon} from './Icons'
@@ -29,16 +31,18 @@ export function Talk({auto=false, portrait, face, node, name, w, reduced, onGo, 
   const typing = useRef(onTyping); typing.current = onTyping
   useEffect(() => { typing.current?.(!done); return () => typing.current?.(false) }, [done])
   const choices = node.choices ?? []
+  const action=auto?actionFor(choices):null
   const st = useRef({done, choices: choices.length, onGo, onChoose, finish})
   st.current = {done, choices: choices.length, onGo, onChoose, finish}
+  const [manual,setManual]=useState(false)
   // Keep the entire cast and every decision. Let uninterrupted speech play like subtitles.
   useEffect(() => {
-    if (!auto || !done || reduced || choices.length) return
+    if (manual || !auto || !done || reduced || choices.length) return
     const id = window.setTimeout(() => {
       if (!document.hidden && st.current.done && !st.current.choices) st.current.onGo()
     }, Math.max(1650, line.length * 52))
     return () => window.clearTimeout(id)
-  }, [auto, node, line, done, reduced, choices.length])
+  }, [manual, auto, node, line, done, reduced, choices.length])
   const tap = useCallback(() => { const s = st.current; if (!s.done) s.finish(); else if (!s.choices) s.onGo() }, [])
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
@@ -55,17 +59,18 @@ export function Talk({auto=false, portrait, face, node, name, w, reduced, onGo, 
     return () => window.removeEventListener('keydown', key, true)
   }, [])
   return (
-    <div className={css.lgTalk + ' z-[60]'} role="dialog" aria-label={name} data-life="hood-talk" data-face={!!face}>
+    <div className={css.lgTalk + ' z-[60]'} style={auto?{maxHeight:'90dvh',overflowY:'auto'}:undefined} role="dialog" aria-label={name} data-life="hood-talk" data-face={!!face}>
       <div className={css.lgTalkBox} onClick={tap} data-face={!!face}>
         <span className={css.lgPortrait2} data-who={portrait} data-face={!!face} aria-hidden="true"><i />{face ? <img src={face} alt="" decoding="async" /> : <b>{name.charAt(0)}</b>}</span>
         <span className={css.lgPlate}>{name}</span>
         <button type="button" className={css.lgIconBtn + ' min-h-tap ' + css.lgLeave} aria-label={w('hood.talk.leave')} onClick={e => { e.stopPropagation(); onLeave() }}><Icon n="close" /></button>
         <p className={css.lgTalkText} aria-live="polite" aria-label={line}><span aria-hidden="true">{shown}</span>{!done && <span className={css.lgCaret} aria-hidden="true">▌</span>}</p>
+        {auto && !choices.length && !reduced && <button type="button" className="min-h-tap" aria-pressed={manual} onClick={e=>{e.stopPropagation();setManual(v=>!v)}}>{manual?'Auto advance':'Hold line'}</button>}
         {done && !choices.length && <p className={css.lgTapHint}>{w('hood.talk.tap')}</p>}
       </div>
-      {done && choices.length > 0 && (
+      {done && action ? <ObjectAction action={action} choices={choices} label={w} pick={onChoose}/> : done && choices.length > 0 && (
         <div className={css.lgChoices} role="group" aria-label={w('hood.talk.choose')}>
-          {choices.map((c, i) => <button key={c.key} type="button" className={css.lgChoice} onClick={() => onChoose(i)}><i aria-hidden="true">{LETTERS[i]}</i><span>{w(c.key)}</span></button>)}
+          {choices.map((c, i) => <button key={c.key} type="button" className={css.lgChoice} onClick={() => onChoose(i)}><i aria-hidden="true">{auto?'›':LETTERS[i]}</i><span>{w(c.key)}</span></button>)}
         </div>
       )}
     </div>
