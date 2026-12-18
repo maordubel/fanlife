@@ -110,7 +110,7 @@ try {
     // 7b · the child can take his bicycle from the HUD, one tap
     const ride = await ev(() => { const b = document.querySelector('[data-life="hood-ride"]'); if (!b) return null; const m0 = b.getAttribute('data-mode'); b.click(); return new Promise(r => setTimeout(() => r({m0, m1: document.querySelector('[data-life="hood-ride"]')?.getAttribute('data-mode')}), 400)) })
     check(club, 'takes the bicycle from the HUD', ride && ride.m0 !== ride.m1, ride)
-    await ev(() => { const b = document.querySelector('[data-life="hood-ride"]'); while (b && b.getAttribute('data-mode') !== 'walk') b.click() })
+    for (let k = 0; k < 3; k++) { const m = await ev(() => document.querySelector('[data-life="hood-ride"]')?.getAttribute('data-mode')); if (!m || m === 'walk') break; await ev(() => document.querySelector('[data-life="hood-ride"]')?.click()); await sleep(400) }
 
     // 8 · a conversation: the name plate is inside the screen, no raw control words
     await ev(() => { const H = window.__hood, p = H.level.hood.people.find(p => p.id === 'kiosk') ?? H.level.hood.people[0]; window.__qa.put(p.x, p.z + 1.2, Math.PI) })
