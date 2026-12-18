@@ -2470,7 +2470,7 @@ export function HoodHost({club, district = null, mark = null, seed = 1, time = '
       {screen === 'map' && cityOpen && <CityMap w={w} club={club.id} year={streetYear ?? CITY_TODAY} canTravel={tripNow({age: play.state.age, matchday: play.state.day === 6, busy: !!play.plan, flags: play.state.flags})}
         onDistrict={() => setCityOpen(false)} onClose={() => { setCityOpen(false); go({t: 'back'}) }}
         onTravel={() => { setCityOpen(false); go({t: 'back'}); window.setTimeout(() => { setBeats([{k: 'gesture', id: 'trip', mission: 'way'}]); go({t: 'story'}) }, 0) }} />}
-      {screen === 'map' && <MapScreen travel={discoverCity ? {known,mode:rideMode.current,change:m=>{rideMode.current=m;refreshRide(n=>n+1)},
+      {screen === 'map' && <MapScreen club={club.id} beat={cityPoint} year={streetYear} keeps={play.state.keeps} target={hudTarget(run, waypoint, tracked ? focus!.giver : null)} objective={objective} clock={clockLabel(clockRef.current)} w={w} run={run} waypoint={waypoint} wayLabel={wayName} accent={accent} mapKey={mapKey} reduced={reducedEff} givers={giverMarks} aerial={aerial} onWaypoint={id => { setWaypoint(id); waypointRef.current = id; persist() }} onClose={() => go({t: 'back'})} onTab={() => go({t: 'open', to: 'bag'})} onCity={cityOf(club.id) ? () => setCityOpen(true) : undefined} travel={discoverCity ? {known,mode:rideMode.current,change:m=>{rideMode.current=m;refreshRide(n=>n+1)},
         price:id=>cab(id)?.cost??null,cash:play.state.money,
         taxi:id=>{
           const trip=cab(id), pl=playRef.current
@@ -2485,7 +2485,7 @@ export function HoodHost({club, district = null, mark = null, seed = 1, time = '
           const left=deadline(Math.hypot(p.x-run.sim.x,p.z-run.sim.z))
           race.current={id,left,half:left/2,close:false}; waypointRef.current=id; setWaypoint(id)
           go({t:'back'}); cue('objective'); showBanner('minor',clue(id),left+'s · +1 rep')
-        }} : undefined} club={club.id} beat={cityPoint} year={streetYear} keeps={play.state.keeps} target={hudTarget(run, waypoint, tracked ? focus!.giver : null)} objective={objective} clock={clockLabel(clockRef.current)} w={w} run={run} waypoint={waypoint} wayLabel={wayName} accent={accent} mapKey={mapKey} reduced={reducedEff} givers={giverMarks} aerial={aerial} onWaypoint={id => { setWaypoint(id); waypointRef.current = id; persist() }} onClose={() => go({t: 'back'})} onTab={() => go({t: 'open', to: 'bag'})} onCity={cityOf(club.id) ? () => setCityOpen(true) : undefined} />}
+        }} : undefined} />}
       <div ref={aimEl} className={css.lgAim} hidden role="img" aria-label={w(pgView?.skill === 'tune' ? 'hood.tune.label' : pgView?.skill === 'count' ? 'hood.display.label' : chanting ? 'hood.chant.label' : lifting ? 'hood.display.label' : shooting ? 'hood.frame.label' : tuning ? 'hood.tune.label' : 'hood.aim.label')} style={{'--zone': String(AIM.zone)} as React.CSSProperties}><span /><i /></div>
       {pgView && screen === 'playing' && (pgView.skill === 'eye' && pgView.eye
         ? <ShirtEyeCard w={w} eye={{...pgView.eye, kit: {...pgView.eye.kit, src: kitCard(club.things, pgView.eye.kit.year) ?? pgView.eye.kit.src}, options: pgView.eye.options.map(o => ({...o, src: kitCard(club.things, o.year) ?? o.src}))}} label={seasonLabel} onPick={right => { const g = pgRef.current; if (g?.skill === 'eye' && g.eye) pgApply.current(glassPick(g, right ? g.eye.right : (g.eye.right + 1) % g.eye.options.length)) }} />

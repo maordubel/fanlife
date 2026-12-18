@@ -1,3 +1,4 @@
+import {BUS,beside,cumOf} from './bus'
 import type {District} from './build'
 import type {Rect} from '@/lib/life/rush/level'
 type V={x:number;z:number}
@@ -23,6 +24,15 @@ const cell=(v:number)=>Math.floor(v/20)
 export function prepareFronts(d:District,lots:Rect[]) {
   const index:Index=new Map()
   const clear=lots.concat(d.rooms.map(({door:p})=>({x0:p.x-1.6,x1:p.x+1.6,z0:p.z-1.6,z1:p.z+1.6})))
+  // Protect the rendered kerb, not just the OSM stop. The last Bloomfield
+  // shelter otherwise sits in the corner of procedural infill -482.
+  if(d.bus){
+    const bus=d.bus,cum=cumOf(bus.line)
+    for(const stop of bus.stops){
+      const p=beside(bus.line,cum,stop.d,BUS.shelter)
+      clear.push({x0:p.x-1.6,x1:p.x+1.6,z0:p.z-1.6,z1:p.z+1.6})
+    }
+  }
   d.buildings=d.buildings.filter(({p})=>{
     if(p.length<3) return false
     const xs=p.map(q=>q.x),zs=p.map(q=>q.z)
