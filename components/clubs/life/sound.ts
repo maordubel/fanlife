@@ -152,6 +152,8 @@ export class LifeSound {
       case 'miss': return this.sample('crowd-real-miss', 0.5, jit)
       // the gate: the stub torn off, then the turnstile's bar (the metal clang, pitched down and short)
       case 'ticket-tear': return this.sample('envelope-tear', 0.45, 1.15 * jit)
+      // after our goal, inside: the end finds its song (the owner's own terrace recording: Hapoel's song, Hapoel's ground only)
+      case 'sing': return this.sample('chant-derby', 0.34)
       case 'turnstile': return this.sample('clang', 0.32, 0.62 * jit)
       case 'schoolbell': return this.sample('bell-school', 0.4)
       // the cues the story's indicators call (lib/life/hood/sfx.ts)

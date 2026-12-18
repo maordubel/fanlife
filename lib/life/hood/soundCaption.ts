@@ -8,7 +8,7 @@ export const CAPTIONED: Readonly<Record<string, string>> = {
   roar: 'hood.cap.roar', whistle: 'hood.cap.whistle', swell: 'hood.cap.swell', static: 'hood.cap.static', radio: 'hood.cap.radio',
   schoolbell: 'hood.cap.schoolbell', door: 'hood.cap.door', 'envelope-tear': 'hood.cap.tear',
   horn: 'hood.cap.horn', tram: 'hood.cap.tram', bells: 'hood.cap.bells', gulls: 'hood.cap.gulls', crowd: 'hood.cap.crowd',
-  'ticket-tear': 'hood.cap.tear', turnstile: 'hood.cap.turnstile', build: 'hood.cap.build', miss: 'hood.cap.miss',
+  'ticket-tear': 'hood.cap.tear', turnstile: 'hood.cap.turnstile', build: 'hood.cap.build', sing: 'hood.cap.sing', miss: 'hood.cap.miss',
 }
 export const CAP = {showS: 2.6, sameS: 4, crowdOn: 0.12} as const
 export type Cap = {key: string; at: number} | null
