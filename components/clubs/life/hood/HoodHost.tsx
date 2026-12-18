@@ -382,6 +382,8 @@ export function HoodHost({club, rehearsal, owner = false, district = null, mark 
   const guideRef = useRef<Guide>(newGuide()), edgeRef = useRef<HTMLDivElement | null>(null), guideEv = useRef<(e: GuideEv) => void>(() => {}), [whatOn, setWhatOn] = useState<{id: number; text: string; way: boolean} | null>(null), objRef = useRef<string | null>(null)
   /** the stand's breath at the live match: rising (an attack on), its peak, when it last rose */
   const crowdBeat = useRef({up: false, peak: 0, at: -1e9})
+  /** he was inside the ground's wall at the last sound frame (the turnstile sounds once, on the way in) */
+  const gateWas = useRef(false)
   const soundRef = useRef<LifeSound | null>(null), soundOn = useRef(true), voicesOnRef = useRef(true), /** the place the street last named (run events), for the score */ atPlaceRef = useRef<string | null>(null), musicVol = useRef(0.8)
   // THE ALBUM's stickers found in the street (things.ts): kept with the life, shown in the kit bag
   // the cupboard's rail (kit years bought), the last slip's day, and the film that is playing (film.ts)
@@ -1936,6 +1938,10 @@ export function HoodHost({club, rehearsal, owner = false, district = null, mark 
         const g = level.goal, sc = soundScene({clock: clockRef.current, toGround: Math.hypot(sim.x - g.x, sim.z - g.z), matchday: playRef.current.state.day === 6, speed: sim.speed, sprinting: sim.sprinting, covered: isFull(scr) || isCrane(scr), talking: scr === 'dialogue'})
         snd?.loop('street', sc.street.name, sc.street.level); snd?.loop('ground', sc.ground?.name ?? null, sc.ground?.level ?? 0); snd?.loop('stand', sc.stand?.name ?? null, sc.stand?.level ?? 0)
         if (crowdRose(crowdWas, sc.ground?.level ?? 0) && !(level.hood?.stand && sim.z < level.hood.stand.wallZ)) caption('crowd'); crowdWas = sc.ground?.level ?? 0
+        // through the gate on a matchday: the stub torn, the bar's clack, and the ground opens up (matchday audit 18.12.2026: the turnstile was a box)
+        { const inside = !!level.hood?.stand && sim.z < level.hood.stand.wallZ
+          if (inside && !gateWas.current && playRef.current.state.day === 6 && scr === 'playing') { cue('ticket-tear'); window.setTimeout(() => cue('turnstile'), 380) }
+          gateWas.current = inside }
         // the city's own air under the street (the sea, the river) and, now and then, a call across it (a horn, a tram, bells)
         let toSea: number | null = null
         if (coastPts.length) { toSea = Infinity; for (let i = 0; i < coastPts.length; i += 2) { const c = coastPts[i]!; const dd = Math.hypot(c.x - sim.x, c.z - sim.z); if (dd < toSea) toSea = dd } }

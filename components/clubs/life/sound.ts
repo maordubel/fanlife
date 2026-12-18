@@ -150,6 +150,9 @@ export class LifeSound {
       // the owner's own ground: the breath going up as the ball nears a goal, and the gasp when it goes wide
       case 'build': return this.sample('crowd-real-build', 0.42, jit)
       case 'miss': return this.sample('crowd-real-miss', 0.5, jit)
+      // the gate: the stub torn off, then the turnstile's bar (the metal clang, pitched down and short)
+      case 'ticket-tear': return this.sample('envelope-tear', 0.45, 1.15 * jit)
+      case 'turnstile': return this.sample('clang', 0.32, 0.62 * jit)
       case 'schoolbell': return this.sample('bell-school', 0.4)
       // the cues the story's indicators call (lib/life/hood/sfx.ts)
       case 'sticker': return this.sample('stamp', 0.45, 1.35 * jit)
