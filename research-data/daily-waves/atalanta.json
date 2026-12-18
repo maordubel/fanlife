@@ -1786,6 +1786,182 @@
    "publisher": "OpenFootball",
    "checkedAt": "2026-11-22",
    "access": "available"
+  },
+  {
+   "id": "daily-src-da49dfdc0854846c8b0da0f3",
+   "url": "https://webws.365scores.com/web/game/?gameId=4732600",
+   "title": "365Scores: Atalanta 3-0 Genoa, 2026-12-14",
+   "publisher": "365Scores",
+   "checkedAt": "2026-12-17",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-4dfa577ceff924bce68b1189",
+   "url": "https://prod-cdn-public-api.livescore.com/v1/api/app/lineups/soccer/1785445",
+   "title": "LiveScore: Atalanta 3-0 Genoa, 2026-12-14 (line-ups)",
+   "publisher": "LiveScore",
+   "checkedAt": "2026-12-17",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-87048518c95bbb9550e5dc62",
+   "url": "https://webws.365scores.com/web/game/?gameId=4732605",
+   "title": "365Scores: Lazio 2-2 Atalanta, 2026-12-06",
+   "publisher": "365Scores",
+   "checkedAt": "2026-12-17",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-2bb1d8d0d3728911582a8ea0",
+   "url": "https://prod-cdn-public-api.livescore.com/v1/api/app/lineups/soccer/1785457",
+   "title": "LiveScore: Lazio 2-2 Atalanta, 2026-12-06 (line-ups)",
+   "publisher": "LiveScore",
+   "checkedAt": "2026-12-17",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-b545a6567bb157751a68e2c9",
+   "url": "https://webws.365scores.com/web/game/?gameId=4732616",
+   "title": "365Scores: Lecce 1-2 Atalanta, 2026-11-30",
+   "publisher": "365Scores",
+   "checkedAt": "2026-12-17",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-a4dde901245b487312778ec9",
+   "url": "https://prod-cdn-public-api.livescore.com/v1/api/app/lineups/soccer/1785423",
+   "title": "LiveScore: Lecce 1-2 Atalanta, 2026-11-30 (line-ups)",
+   "publisher": "LiveScore",
+   "checkedAt": "2026-12-17",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-ac7a77e506c88d1fdc114abc",
+   "url": "https://www.uefa.com/uefachampionsleague/match/2050392--",
+   "title": "UEFA: Riga 1-6 Atalanta, 2026-12-10",
+   "publisher": "UEFA",
+   "checkedAt": "2026-12-17",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-185246fded239420d8636a5b",
+   "url": "https://www.uefa.com/uefachampionsleague/match/2050369--",
+   "title": "UEFA: Borac 2-3 Atalanta, 2026-11-26",
+   "publisher": "UEFA",
+   "checkedAt": "2026-12-17",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-c953a6cf4b519a368b8d9faa",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1385205013",
+   "title": "Federico Bergonzi",
+   "publisher": "English Wikipedia",
+   "checkedAt": "2026-12-17",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-7c0f1bd31652637eba839aa0",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1391565667",
+   "title": "Etrit Berisha",
+   "publisher": "English Wikipedia",
+   "checkedAt": "2026-12-17",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-80a0436001ffaa3e70c32cdd",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1381692951",
+   "title": "Antonino Bernardini",
+   "publisher": "English Wikipedia",
+   "checkedAt": "2026-12-17",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-e25177cfbbe92e3396028a43",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1383215842",
+   "title": "Gaudenzio Bernasconi",
+   "publisher": "English Wikipedia",
+   "checkedAt": "2026-12-17",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-17f61c0871b0d8097debedcc",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1383281167",
+   "title": "Lorenzo Bernasconi",
+   "publisher": "English Wikipedia",
+   "checkedAt": "2026-12-17",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-49df81a11967c23bff95efa1",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1382600574",
+   "title": "Daniele Berretta",
+   "publisher": "English Wikipedia",
+   "checkedAt": "2026-12-17",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-656c10521e455b744bae63e9",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1382562219",
+   "title": "Ezio Bertuzzo",
+   "publisher": "English Wikipedia",
+   "checkedAt": "2026-12-17",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-e0fb0075047072f19ef234b0",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1384784460",
+   "title": "Davide Bettella",
+   "publisher": "English Wikipedia",
+   "checkedAt": "2026-12-17",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-bffe24d66022905183bcdab3",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1383181532",
+   "title": "Careca Bianchezi",
+   "publisher": "English Wikipedia",
+   "checkedAt": "2026-12-17",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-d66285acc3dfa0e05f9e5a3e",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1384613795",
+   "title": "Paolo Bianco",
+   "publisher": "English Wikipedia",
+   "checkedAt": "2026-12-17",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-6d7e7ad86b920d619b156e44",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1391972871",
+   "title": "2026–27 Atalanta BC season",
+   "publisher": "English Wikipedia",
+   "checkedAt": "2026-12-17",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-240082c93b92912fa985f658",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1388290541",
+   "title": "2012–13 Atalanta BC season",
+   "publisher": "English Wikipedia",
+   "checkedAt": "2026-12-17",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-f7e845871506fbb957262b98",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1388275475",
+   "title": "2011–12 Atalanta BC season",
+   "publisher": "English Wikipedia",
+   "checkedAt": "2026-12-17",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-270de751fac29f54f5cc94e2",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1388491369",
+   "title": "2010–11 Atalanta BC season",
+   "publisher": "English Wikipedia",
+   "checkedAt": "2026-12-17",
+   "access": "available"
   }
  ],
  "archive": [
@@ -10759,6 +10935,2592 @@
    "conflictFree": true,
    "researchedAt": "2026-11-22",
    "approvedAt": "2026-11-22",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-8c4b77cdf47c7d97f1647a50-moment",
+   "value": {
+    "name": "Atalanta 3–0 Genoa",
+    "on": "2026-12-14",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-da49dfdc0854846c8b0da0f3",
+    "daily-src-4dfa577ceff924bce68b1189"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-45e88ef140fc9a4d8cd634f8-moment",
+   "value": {
+    "name": "Lazio 2–2 Atalanta",
+    "on": "2026-12-06",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-87048518c95bbb9550e5dc62",
+    "daily-src-2bb1d8d0d3728911582a8ea0"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-f29004c67a5898426fae3a24-moment",
+   "value": {
+    "name": "Lecce 1–2 Atalanta",
+    "on": "2026-11-30",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-b545a6567bb157751a68e2c9",
+    "daily-src-a4dde901245b487312778ec9"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-dc4dccaab5f986f77a8990a9-moment",
+   "value": {
+    "name": "Riga 1–6 Atalanta",
+    "on": "2026-12-10",
+    "precision": "day",
+    "hint": "UEFA Conference League",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-ac7a77e506c88d1fdc114abc"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-3888c982277fcb69350905d3-moment",
+   "value": {
+    "name": "Borac 2–3 Atalanta",
+    "on": "2026-11-26",
+    "precision": "day",
+    "hint": "UEFA Conference League",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-185246fded239420d8636a5b"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-eec4a97d5ac803416c6d5287-moment",
+   "value": {
+    "name": "Atalanta 0–1 Lazio",
+    "on": "2012-08-26",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-a2bb00ef254ab7d33eb0ded5-moment",
+   "value": {
+    "name": "Cagliari 1–1 Atalanta",
+    "on": "2012-09-02",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-ff771142ca07184214654329-moment",
+   "value": {
+    "name": "Milan 0–1 Atalanta",
+    "on": "2012-09-15",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-e8bf289b386de3e9ecfb8322-moment",
+   "value": {
+    "name": "Atalanta 1–0 Palermo",
+    "on": "2012-09-23",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-e46a4ddbb1e960ce7b0ee732-moment",
+   "value": {
+    "name": "Catania 2–1 Atalanta",
+    "on": "2012-09-26",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-0823582d2d1fc076eb668ed2-moment",
+   "value": {
+    "name": "Atalanta 1–5 Torino",
+    "on": "2012-09-30",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-897c5026f947a793f4840084-moment",
+   "value": {
+    "name": "Roma 2–0 Atalanta",
+    "on": "2012-10-07",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-5301c99189eefadf1ff88152-moment",
+   "value": {
+    "name": "Atalanta 2–1 Siena",
+    "on": "2012-10-21",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-98d05e08b94595e0cbfff541-moment",
+   "value": {
+    "name": "Pescara 0–0 Atalanta",
+    "on": "2012-10-28",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-f0b4aed29ff33d9c3a7e6a45-moment",
+   "value": {
+    "name": "Atalanta 1–0 Napoli",
+    "on": "2012-10-31",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-2308cb409c38f9a4337b5943-moment",
+   "value": {
+    "name": "Sampdoria 1–2 Atalanta",
+    "on": "2012-11-04",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-6bc76ba8eb878dbe847d174e-moment",
+   "value": {
+    "name": "Atalanta 3–2 Internazionale",
+    "on": "2012-11-11",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-df246be2adc14b5d61a85bd9-moment",
+   "value": {
+    "name": "Fiorentina 4–1 Atalanta",
+    "on": "2012-11-18",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-59233fff7bb63a9a72c26df2-moment",
+   "value": {
+    "name": "Atalanta 0–1 Genoa",
+    "on": "2012-11-25",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-83d43eb74eb76d7f9836e964-moment",
+   "value": {
+    "name": "Bologna 2–1 Atalanta",
+    "on": "2012-12-02",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-83133e473ff413da0bb32fd5-moment",
+   "value": {
+    "name": "Atalanta 2–1 Parma",
+    "on": "2012-12-08",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-d4ed038e98b3d1dc71df99fb-moment",
+   "value": {
+    "name": "Juventus 3–0 Atalanta",
+    "on": "2012-12-16",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-17d9071665a053a8dc940ac0-moment",
+   "value": {
+    "name": "Atalanta 1–1 Udinese",
+    "on": "2012-12-22",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-090e319a5d272f5e545fae2a-moment",
+   "value": {
+    "name": "Chievo 1–0 Atalanta",
+    "on": "2013-01-06",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-c987866ed568357a14c90879-moment",
+   "value": {
+    "name": "Lazio 2–0 Atalanta",
+    "on": "2013-01-13",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-1614725fcdfd6d2e6f6f42a0-moment",
+   "value": {
+    "name": "Atalanta 1–1 Cagliari",
+    "on": "2013-01-20",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-68af23c2a182c5fe99a2a14b-moment",
+   "value": {
+    "name": "Atalanta 0–1 Milan",
+    "on": "2013-01-27",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-ec1635186406f53645662ea3-moment",
+   "value": {
+    "name": "Palermo 1–2 Atalanta",
+    "on": "2013-02-03",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-8403ceb0cebe0622c580766b-moment",
+   "value": {
+    "name": "Atalanta 0–0 Catania",
+    "on": "2013-02-10",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-7d96ab69b8cf5e3858809139-moment",
+   "value": {
+    "name": "Torino 2–1 Atalanta",
+    "on": "2013-02-17",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-35a08e118dbd3768513126cc-moment",
+   "value": {
+    "name": "Atalanta 2–3 Roma",
+    "on": "2013-02-24",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-064a972896abde6c8601fb77-moment",
+   "value": {
+    "name": "Siena 0–2 Atalanta",
+    "on": "2013-03-03",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-391daa9dc16788255a0d831e-moment",
+   "value": {
+    "name": "Atalanta 2–1 Pescara",
+    "on": "2013-03-10",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-c5934a70199ffd2ef8d2359c-moment",
+   "value": {
+    "name": "Napoli 3–2 Atalanta",
+    "on": "2013-03-17",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-ca6d11590d19c5878df2851c-moment",
+   "value": {
+    "name": "Atalanta 0–0 Sampdoria",
+    "on": "2013-03-30",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-e359d5feac5fedc9934854ed-moment",
+   "value": {
+    "name": "Internazionale 3–4 Atalanta",
+    "on": "2013-04-07",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-9ef310395a25650bd5cdd0c0-moment",
+   "value": {
+    "name": "Atalanta 0–2 Fiorentina",
+    "on": "2013-04-14",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-c5124c28b2bdefe58670145a-moment",
+   "value": {
+    "name": "Genoa 1–1 Atalanta",
+    "on": "2013-04-21",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-142ebc41fd49557103b21351-moment",
+   "value": {
+    "name": "Atalanta 1–1 Bologna",
+    "on": "2013-04-27",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-c7a5708f7d28b62672e43934-moment",
+   "value": {
+    "name": "Parma 2–0 Atalanta",
+    "on": "2013-05-05",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-bae4af66f65f8630eef53d71-moment",
+   "value": {
+    "name": "Atalanta 0–1 Juventus",
+    "on": "2013-05-08",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-62afcec07fa8824a20472721-moment",
+   "value": {
+    "name": "Udinese 2–1 Atalanta",
+    "on": "2013-05-12",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-942d87b51cea71ec602cbfd8-moment",
+   "value": {
+    "name": "Atalanta 2–2 Chievo",
+    "on": "2013-05-19",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-231133bd726c611342425933-moment",
+   "value": {
+    "name": "Genoa 2–2 Atalanta",
+    "on": "2011-09-11",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-6b93049726dddf4cd0e252a7-moment",
+   "value": {
+    "name": "Atalanta 1–0 Palermo",
+    "on": "2011-09-18",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-14c1aa5ffb5e742b2c66ccc6-moment",
+   "value": {
+    "name": "Lecce 1–2 Atalanta",
+    "on": "2011-09-21",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-f60ac13021b275931bd094f9-moment",
+   "value": {
+    "name": "Atalanta 2–1 Novara",
+    "on": "2011-09-25",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-ef6c6b8e19fa9f864ef9095b-moment",
+   "value": {
+    "name": "Roma 3–1 Atalanta",
+    "on": "2011-10-01",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-67c6290824a394b6a0637479-moment",
+   "value": {
+    "name": "Atalanta 0–0 Udinese",
+    "on": "2011-10-16",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-e3487f189fc83d97fddcf0aa-moment",
+   "value": {
+    "name": "Parma 1–2 Atalanta",
+    "on": "2011-10-23",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-50e65c659e9a14e8d9386792-moment",
+   "value": {
+    "name": "Atalanta 1–1 Internazionale",
+    "on": "2011-10-26",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-ee13788f2ee8081b1ec5acec-moment",
+   "value": {
+    "name": "Bologna 3–1 Atalanta",
+    "on": "2011-10-30",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-a91cba7e734a438e8daba88a-moment",
+   "value": {
+    "name": "Atalanta 1–0 Cagliari",
+    "on": "2011-11-06",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-2eb47c6f0b9a1cfb89954916-moment",
+   "value": {
+    "name": "Siena 2–2 Atalanta",
+    "on": "2011-11-20",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-653be6c4f75581583a198352-moment",
+   "value": {
+    "name": "Atalanta 1–1 Napoli",
+    "on": "2011-11-26",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-6187bd6ae648b3bd316f9b49-moment",
+   "value": {
+    "name": "ChievoVerona 0–0 Atalanta",
+    "on": "2011-12-04",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-476d9850cdd5bced77b43f6e-moment",
+   "value": {
+    "name": "Atalanta 1–1 Catania",
+    "on": "2011-12-11",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-b3568bc6fc6b4bdd36bfb47e-moment",
+   "value": {
+    "name": "Fiorentina 2–2 Atalanta",
+    "on": "2011-12-17",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-e9a8a4bb7120d761bf10b6d1-moment",
+   "value": {
+    "name": "Atalanta 4–1 Cesena",
+    "on": "2012-01-05",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-8729d416c33b77406ee73359-moment",
+   "value": {
+    "name": "Atalanta 0–2 Milan",
+    "on": "2012-01-08",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-e2c45d7bdf85fcfe073961eb-moment",
+   "value": {
+    "name": "Lazio 2–0 Atalanta",
+    "on": "2012-01-15",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-814d1add40747662210f420f-moment",
+   "value": {
+    "name": "Atalanta 0–2 Juventus",
+    "on": "2012-01-21",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-40a5e3e2093227d279271105-moment",
+   "value": {
+    "name": "Cesena 0–1 Atalanta",
+    "on": "2012-01-29",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-20b0585b0c65ca3d11f6b721-moment",
+   "value": {
+    "name": "Atalanta 1–0 Genoa",
+    "on": "2012-02-15",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-d1f2976c30a42ff9124f96fe-moment",
+   "value": {
+    "name": "Palermo 2–1 Atalanta",
+    "on": "2012-02-05",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-22e7260f066a751b37b036d8-moment",
+   "value": {
+    "name": "Atalanta 0–0 Lecce",
+    "on": "2012-02-12",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-d41c10013572dc432a0503ff-moment",
+   "value": {
+    "name": "Novara 0–0 Atalanta",
+    "on": "2012-02-19",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-5f4cbdd75c92bc7bdf1fffb7-moment",
+   "value": {
+    "name": "Atalanta 4–1 Roma",
+    "on": "2012-02-26",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-5bb225620cb305d0de229bcd-moment",
+   "value": {
+    "name": "Udinese 0–0 Atalanta",
+    "on": "2012-03-04",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-d69cd32b9c71a3d70d83c6e7-moment",
+   "value": {
+    "name": "Atalanta 1–1 Parma",
+    "on": "2012-03-11",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-a1bdbac57f46789b8e7be787-moment",
+   "value": {
+    "name": "Internazionale 0–0 Atalanta",
+    "on": "2012-03-18",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-c2719438e8e9f2920a1c7bc7-moment",
+   "value": {
+    "name": "Atalanta 2–0 Bologna",
+    "on": "2012-03-25",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-ef35c5ce7af8e3eb92b2308e-moment",
+   "value": {
+    "name": "Cagliari 2–0 Atalanta",
+    "on": "2012-04-01",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-748c3fd354c83d4cac7ec62a-moment",
+   "value": {
+    "name": "Atalanta 1–2 Siena",
+    "on": "2012-04-07",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-85aebe893fa445e6a25c4bb2-moment",
+   "value": {
+    "name": "Napoli 1–3 Atalanta",
+    "on": "2012-04-11",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-0251276596e91c6217f00ec5-moment",
+   "value": {
+    "name": "Catania 2–0 Atalanta",
+    "on": "2012-04-21",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-ada58781e7b795e3b3bb0e1c-moment",
+   "value": {
+    "name": "Atalanta 1–0 ChievoVerona",
+    "on": "2012-04-24",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-aa6d4356c3b1b54b3f03ae6c-moment",
+   "value": {
+    "name": "Atalanta 2–0 Fiorentina",
+    "on": "2012-04-29",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-386b5d61336bf885bac08df5-moment",
+   "value": {
+    "name": "Milan 2–0 Atalanta",
+    "on": "2012-05-06",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-f316454f452ca26491b468f3-moment",
+   "value": {
+    "name": "Atalanta 0–2 Lazio",
+    "on": "2012-05-13",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-b794174022254c1b49dc90e1-moment",
+   "value": {
+    "name": "Juventus 3–1 Atalanta",
+    "on": "2012-05-17",
+    "precision": "day",
+    "hint": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-3ddd1d277ec4f1b82514042e-moment",
+   "value": {
+    "name": "Atalanta 2–0 Vicenza",
+    "on": "2010-08-20",
+    "precision": "day",
+    "hint": "Serie B",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-230acd7c439c991d27858f88-moment",
+   "value": {
+    "name": "Varese 0–0 Atalanta",
+    "on": "2010-08-28",
+    "precision": "day",
+    "hint": "Serie B",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-2e6e3259dfb40fd8f9b3798f-moment",
+   "value": {
+    "name": "Atalanta 0–0 Frosinone",
+    "on": "2010-09-05",
+    "precision": "day",
+    "hint": "Serie B",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-bb72633ce6c6f6a25fe3f4f1-moment",
+   "value": {
+    "name": "Pescara 0–2 Atalanta",
+    "on": "2010-09-11",
+    "precision": "day",
+    "hint": "Serie B",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-b6977c7c5c7af627cb5337e5-moment",
+   "value": {
+    "name": "Siena 1–0 Atalanta",
+    "on": "2010-09-18",
+    "precision": "day",
+    "hint": "Serie B",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-f2f2079fd85e9a2740608c2a-moment",
+   "value": {
+    "name": "Atalanta 1–1 Reggina",
+    "on": "2010-09-25",
+    "precision": "day",
+    "hint": "Serie B",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-b20a008e8579b6353199efac-moment",
+   "value": {
+    "name": "Sassuolo 0–2 Atalanta",
+    "on": "2010-10-02",
+    "precision": "day",
+    "hint": "Serie B",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-20b2fe4ec6c43101024c9941-moment",
+   "value": {
+    "name": "Atalanta 2–1 Torino",
+    "on": "2010-10-10",
+    "precision": "day",
+    "hint": "Serie B",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-469e4f8728d304a415683abe-moment",
+   "value": {
+    "name": "Novara 2–0 Atalanta",
+    "on": "2010-10-13",
+    "precision": "day",
+    "hint": "Serie B",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-cf5bb36740c99bd213d32429-moment",
+   "value": {
+    "name": "Atalanta 2–1 Ascoli",
+    "on": "2010-10-16",
+    "precision": "day",
+    "hint": "Serie B",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-2bf7dabd43f4b91aed7d3761-moment",
+   "value": {
+    "name": "Piacenza 3–2 Atalanta",
+    "on": "2010-10-23",
+    "precision": "day",
+    "hint": "Serie B",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-0f21980b012756c540a1a926-moment",
+   "value": {
+    "name": "Atalanta 4–1 Padova",
+    "on": "2010-10-30",
+    "precision": "day",
+    "hint": "Serie B",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-75845c93341c4d78f5ae5177-moment",
+   "value": {
+    "name": "Triestina 0–1 Atalanta",
+    "on": "2010-11-05",
+    "precision": "day",
+    "hint": "Serie B",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-382e56fc46d8411cdc289fb1-moment",
+   "value": {
+    "name": "Atalanta 1–0 Modena",
+    "on": "2010-11-09",
+    "precision": "day",
+    "hint": "Serie B",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-98184ac9546ef9f84f1d0b95-moment",
+   "value": {
+    "name": "Empoli 3–0 Atalanta",
+    "on": "2010-11-13",
+    "precision": "day",
+    "hint": "Serie B",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-956da89494331cad3b2e9f91-moment",
+   "value": {
+    "name": "Atalanta 2–0 Crotone",
+    "on": "2010-11-20",
+    "precision": "day",
+    "hint": "Serie B",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-f7da0c3df343ebeb6f0c31ed-moment",
+   "value": {
+    "name": "Atalanta 0–2 Livorno",
+    "on": "2010-11-26",
+    "precision": "day",
+    "hint": "Serie B",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-a02430e75c8e861d659a698d-moment",
+   "value": {
+    "name": "Portogruaro 1–2 Atalanta",
+    "on": "2010-12-04",
+    "precision": "day",
+    "hint": "Serie B",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-b072c0f28fe343dc93b7250a-moment",
+   "value": {
+    "name": "Atalanta 3–1 AlbinoLeffe",
+    "on": "2010-12-11",
+    "precision": "day",
+    "hint": "Serie B",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-8186e3dad8799ec75471fc37-moment",
+   "value": {
+    "name": "Cittadella 0–1 Atalanta",
+    "on": "2010-12-18",
+    "precision": "day",
+    "hint": "Serie B",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-ea8b7090a7a4509ce925b9fb-moment",
+   "value": {
+    "name": "Atalanta 2–0 Grosseto",
+    "on": "2011-01-10",
+    "precision": "day",
+    "hint": "Serie B",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-361f6df7dc40f3735700b1e9-moment",
+   "value": {
+    "name": "Vicenza 1–1 Atalanta",
+    "on": "2011-01-15",
+    "precision": "day",
+    "hint": "Serie B",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-763d7e746b5453f46852a04a-moment",
+   "value": {
+    "name": "Atalanta 0–0 Varese",
+    "on": "2011-01-22",
+    "precision": "day",
+    "hint": "Serie B",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-98fac860f227f641fe5dbbdb-moment",
+   "value": {
+    "name": "Frosinone 0–1 Atalanta",
+    "on": "2011-01-31",
+    "precision": "day",
+    "hint": "Serie B",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-79226a65bdafc66de9987436-moment",
+   "value": {
+    "name": "Atalanta 1–0 Pescara",
+    "on": "2011-02-05",
+    "precision": "day",
+    "hint": "Serie B",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-94887840219975e27e8b2e80-moment",
+   "value": {
+    "name": "Atalanta 0–0 Siena",
+    "on": "2011-02-11",
+    "precision": "day",
+    "hint": "Serie B",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-94ecf16147cb108045a91439-moment",
+   "value": {
+    "name": "Reggina 0–0 Atalanta",
+    "on": "2011-02-19",
+    "precision": "day",
+    "hint": "Serie B",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-b96abe2346359c3920bc4a81-moment",
+   "value": {
+    "name": "Atalanta 1–0 Sassuolo",
+    "on": "2011-02-26",
+    "precision": "day",
+    "hint": "Serie B",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-311d28dfdd57b2bc43ec6fc1-moment",
+   "value": {
+    "name": "Torino 1–2 Atalanta",
+    "on": "2011-03-02",
+    "precision": "day",
+    "hint": "Serie B",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-caedf53cb87c73725e5e4fa2-moment",
+   "value": {
+    "name": "Atalanta 1–1 Novara",
+    "on": "2011-03-07",
+    "precision": "day",
+    "hint": "Serie B",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-7649dd87c15dbc432d44e69b-moment",
+   "value": {
+    "name": "Ascoli 1–1 Atalanta",
+    "on": "2011-03-12",
+    "precision": "day",
+    "hint": "Serie B",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-a64151c9d4716bef90b31b70-moment",
+   "value": {
+    "name": "Atalanta 3–0 Piacenza",
+    "on": "2011-03-19",
+    "precision": "day",
+    "hint": "Serie B",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-0705d1a058c699efb671d340-moment",
+   "value": {
+    "name": "Padova 1–1 Atalanta",
+    "on": "2011-03-26",
+    "precision": "day",
+    "hint": "Serie B",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-50bcdd6a9a6b1c94ddc84f98-moment",
+   "value": {
+    "name": "Atalanta 4–0 Triestina",
+    "on": "2011-04-02",
+    "precision": "day",
+    "hint": "Serie B",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-fc90db0086e0d36e4658635d-moment",
+   "value": {
+    "name": "Modena 1–2 Atalanta",
+    "on": "2011-04-11",
+    "precision": "day",
+    "hint": "Serie B",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-d0f7a5d81f194026ab57bce0-moment",
+   "value": {
+    "name": "Atalanta 1–2 Empoli",
+    "on": "2011-04-16",
+    "precision": "day",
+    "hint": "Serie B",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-0446e3a35350d9ccbf02b34d-moment",
+   "value": {
+    "name": "Crotone 2–2 Atalanta",
+    "on": "2011-04-22",
+    "precision": "day",
+    "hint": "Serie B",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-3ce06125ab1e3ad972c8792b-moment",
+   "value": {
+    "name": "Livorno 2–1 Atalanta",
+    "on": "2011-04-29",
+    "precision": "day",
+    "hint": "Serie B",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-a449a486e7a4a0bfa28095c2-moment",
+   "value": {
+    "name": "Atalanta 4–1 Portogruaro",
+    "on": "2011-05-07",
+    "precision": "day",
+    "hint": "Serie B",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-052e92a713fd6ee424a5753d-moment",
+   "value": {
+    "name": "AlbinoLeffe 2–3 Atalanta",
+    "on": "2011-05-16",
+    "precision": "day",
+    "hint": "Serie B",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-663b5a371f60019cda47c7b6-moment",
+   "value": {
+    "name": "Atalanta 2–2 Cittadella",
+    "on": "2011-05-21",
+    "precision": "day",
+    "hint": "Serie B",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-afcad414b66db83c8e3efe66-moment",
+   "value": {
+    "name": "Grosseto 1–1 Atalanta",
+    "on": "2011-05-29",
+    "precision": "day",
+    "hint": "Serie B",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
    "approvedBy": "automated:daily-research-single-source"
   }
  ],
@@ -25641,6 +28403,3588 @@
    "researchedAt": "2026-11-22",
    "approvedAt": "2026-11-22",
    "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-8c4b77cdf47c7d97f1647a50",
+   "value": {
+    "name": "Atalanta 3–0 Genoa",
+    "on": "2026-12-14",
+    "home": "Atalanta",
+    "away": "Genoa",
+    "score": "3-0",
+    "homeGoals": 3,
+    "awayGoals": 0,
+    "us": "home",
+    "competition": "Serie A",
+    "lineup": [
+     "Nicola Zalewski",
+     "Marco Sportiello",
+     "Davide Zappacosta",
+     "Giorgio Scalvini",
+     "Thomas Kristensen",
+     "Raoul Bellanova",
+     "Mario Pasalic",
+     "Franck Kessié",
+     "Charles de Ketelaere",
+     "Eljif Elmas",
+     "Nikola Krstovic"
+    ],
+    "scorers": [
+     {
+      "name": "Eljif Elmas",
+      "minute": null
+     },
+     {
+      "name": "Nikola Krstovic",
+      "minute": null
+     },
+     {
+      "name": "Gianluca Scamacca",
+      "minute": null
+     }
+    ],
+    "sport": "football",
+    "sensitive": false,
+    "season": "2026/27"
+   },
+   "sources": [
+    "daily-src-da49dfdc0854846c8b0da0f3",
+    "daily-src-4dfa577ceff924bce68b1189",
+    "daily-src-6d7e7ad86b920d619b156e44"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-45e88ef140fc9a4d8cd634f8",
+   "value": {
+    "name": "Lazio 2–2 Atalanta",
+    "on": "2026-12-06",
+    "home": "Lazio",
+    "away": "Atalanta",
+    "score": "2-2",
+    "homeGoals": 2,
+    "awayGoals": 2,
+    "us": "away",
+    "competition": "Serie A",
+    "lineup": [
+     "Marco Sportiello",
+     "Davide Zappacosta",
+     "Giorgio Scalvini",
+     "Thomas Kristensen",
+     "Raoul Bellanova",
+     "Mario Pasalic",
+     "Franck Kessié",
+     "Nicola Zalewski",
+     "Charles de Ketelaere",
+     "Eljif Elmas",
+     "Nikola Krstovic"
+    ],
+    "scorers": [
+     {
+      "name": "Franck Kessié",
+      "minute": null
+     },
+     {
+      "name": "Nikola Krstovic",
+      "minute": null
+     }
+    ],
+    "sport": "football",
+    "sensitive": false,
+    "season": "2026/27"
+   },
+   "sources": [
+    "daily-src-87048518c95bbb9550e5dc62",
+    "daily-src-2bb1d8d0d3728911582a8ea0",
+    "daily-src-6d7e7ad86b920d619b156e44"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-f29004c67a5898426fae3a24",
+   "value": {
+    "name": "Lecce 1–2 Atalanta",
+    "on": "2026-11-30",
+    "home": "Lecce",
+    "away": "Atalanta",
+    "score": "1-2",
+    "homeGoals": 1,
+    "awayGoals": 2,
+    "us": "away",
+    "competition": "Serie A",
+    "lineup": [
+     "Marco Sportiello",
+     "Davide Zappacosta",
+     "Giorgio Scalvini",
+     "Thomas Kristensen",
+     "Raoul Bellanova",
+     "Mario Pasalic",
+     "Franck Kessié",
+     "Nicola Zalewski",
+     "Charles de Ketelaere",
+     "Eljif Elmas",
+     "Nikola Krstovic"
+    ],
+    "scorers": [
+     {
+      "name": "Eljif Elmas",
+      "minute": null
+     },
+     {
+      "name": "Nikola Krstovic",
+      "minute": null
+     }
+    ],
+    "sport": "football",
+    "sensitive": false,
+    "season": "2026/27"
+   },
+   "sources": [
+    "daily-src-b545a6567bb157751a68e2c9",
+    "daily-src-a4dde901245b487312778ec9",
+    "daily-src-6d7e7ad86b920d619b156e44"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-dc4dccaab5f986f77a8990a9",
+   "value": {
+    "name": "Riga 1–6 Atalanta",
+    "on": "2026-12-10",
+    "home": "Riga",
+    "away": "Atalanta",
+    "score": "1-6",
+    "homeGoals": 1,
+    "awayGoals": 6,
+    "us": "away",
+    "competition": "UEFA Conference League",
+    "lineup": [
+     "Marco Sportiello",
+     "Gianluca Scamacca",
+     "Jonathan Rowe",
+     "Éderson",
+     "Charles De Ketelaere",
+     "Sead Kolašinac",
+     "Giorgio Scalvini",
+     "Lorenzo Bernasconi",
+     "Gianluca Gaetano",
+     "Davide Zappacosta",
+     "Eljif Elmas"
+    ],
+    "scorers": [
+     {
+      "name": "Éderson",
+      "minute": 14
+     },
+     {
+      "name": "Jonathan Rowe",
+      "minute": 38
+     },
+     {
+      "name": "Charles De Ketelaere",
+      "minute": 53
+     },
+     {
+      "name": "Jonathan Rowe",
+      "minute": 64
+     },
+     {
+      "name": "Lazar Vujadin Samardžić",
+      "minute": 75
+     },
+     {
+      "name": "Éderson",
+      "minute": 90
+     }
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-ac7a77e506c88d1fdc114abc"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-3888c982277fcb69350905d3",
+   "value": {
+    "name": "Borac 2–3 Atalanta",
+    "on": "2026-11-26",
+    "home": "Borac",
+    "away": "Atalanta",
+    "score": "2-3",
+    "homeGoals": 2,
+    "awayGoals": 3,
+    "us": "away",
+    "competition": "UEFA Conference League",
+    "lineup": [
+     "Marco Sportiello",
+     "Mario Pašalić",
+     "Gianluca Scamacca",
+     "Jonathan Rowe",
+     "Éderson",
+     "Giacomo Raspadori",
+     "Sead Kolašinac",
+     "Giorgio Scalvini",
+     "Lorenzo Bernasconi",
+     "Nicola Zalewski",
+     "Davide Zappacosta"
+    ],
+    "scorers": [
+     {
+      "name": "Nikola Krstović",
+      "minute": 86
+     },
+     {
+      "name": "Sead Kolašinac",
+      "minute": 90
+     },
+     {
+      "name": "Davide Zappacosta",
+      "minute": 90
+     }
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-185246fded239420d8636a5b"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-eec4a97d5ac803416c6d5287",
+   "value": {
+    "name": "Atalanta 0–1 Lazio",
+    "on": "2012-08-26",
+    "home": "Atalanta",
+    "away": "Lazio",
+    "score": "0-1",
+    "homeGoals": 0,
+    "awayGoals": 1,
+    "us": "home",
+    "competition": "Serie A",
+    "season": "2012/13",
+    "venue": "Atleti Azzurri d'Italia",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-a2bb00ef254ab7d33eb0ded5",
+   "value": {
+    "name": "Cagliari 1–1 Atalanta",
+    "on": "2012-09-02",
+    "home": "Cagliari",
+    "away": "Atalanta",
+    "score": "1-1",
+    "homeGoals": 1,
+    "awayGoals": 1,
+    "us": "away",
+    "competition": "Serie A",
+    "season": "2012/13",
+    "venue": "Stadio Is Arenas",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-ff771142ca07184214654329",
+   "value": {
+    "name": "Milan 0–1 Atalanta",
+    "on": "2012-09-15",
+    "home": "Milan",
+    "away": "Atalanta",
+    "score": "0-1",
+    "homeGoals": 0,
+    "awayGoals": 1,
+    "us": "away",
+    "competition": "Serie A",
+    "season": "2012/13",
+    "venue": "San Siro",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-e8bf289b386de3e9ecfb8322",
+   "value": {
+    "name": "Atalanta 1–0 Palermo",
+    "on": "2012-09-23",
+    "home": "Atalanta",
+    "away": "Palermo",
+    "score": "1-0",
+    "homeGoals": 1,
+    "awayGoals": 0,
+    "us": "home",
+    "competition": "Serie A",
+    "season": "2012/13",
+    "venue": "Stadio Atleti Azzurri d'Italia",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-e46a4ddbb1e960ce7b0ee732",
+   "value": {
+    "name": "Catania 2–1 Atalanta",
+    "on": "2012-09-26",
+    "home": "Catania",
+    "away": "Atalanta",
+    "score": "2-1",
+    "homeGoals": 2,
+    "awayGoals": 1,
+    "us": "away",
+    "competition": "Serie A",
+    "season": "2012/13",
+    "venue": "Stadio Angelo Massimino",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-0823582d2d1fc076eb668ed2",
+   "value": {
+    "name": "Atalanta 1–5 Torino",
+    "on": "2012-09-30",
+    "home": "Atalanta",
+    "away": "Torino",
+    "score": "1-5",
+    "homeGoals": 1,
+    "awayGoals": 5,
+    "us": "home",
+    "competition": "Serie A",
+    "season": "2012/13",
+    "venue": "Stadio Atleti Azzurri d'Italia",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-897c5026f947a793f4840084",
+   "value": {
+    "name": "Roma 2–0 Atalanta",
+    "on": "2012-10-07",
+    "home": "Roma",
+    "away": "Atalanta",
+    "score": "2-0",
+    "homeGoals": 2,
+    "awayGoals": 0,
+    "us": "away",
+    "competition": "Serie A",
+    "season": "2012/13",
+    "venue": "Stadio Olimpico",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-5301c99189eefadf1ff88152",
+   "value": {
+    "name": "Atalanta 2–1 Siena",
+    "on": "2012-10-21",
+    "home": "Atalanta",
+    "away": "Siena",
+    "score": "2-1",
+    "homeGoals": 2,
+    "awayGoals": 1,
+    "us": "home",
+    "competition": "Serie A",
+    "season": "2012/13",
+    "venue": "Stadio Atleti Azzurri d'Italia",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-98d05e08b94595e0cbfff541",
+   "value": {
+    "name": "Pescara 0–0 Atalanta",
+    "on": "2012-10-28",
+    "home": "Pescara",
+    "away": "Atalanta",
+    "score": "0-0",
+    "homeGoals": 0,
+    "awayGoals": 0,
+    "us": "away",
+    "competition": "Serie A",
+    "season": "2012/13",
+    "venue": "Stadio Adriatico",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-f0b4aed29ff33d9c3a7e6a45",
+   "value": {
+    "name": "Atalanta 1–0 Napoli",
+    "on": "2012-10-31",
+    "home": "Atalanta",
+    "away": "Napoli",
+    "score": "1-0",
+    "homeGoals": 1,
+    "awayGoals": 0,
+    "us": "home",
+    "competition": "Serie A",
+    "season": "2012/13",
+    "venue": "Stadio Atleti Azzurri d'Italia",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-2308cb409c38f9a4337b5943",
+   "value": {
+    "name": "Sampdoria 1–2 Atalanta",
+    "on": "2012-11-04",
+    "home": "Sampdoria",
+    "away": "Atalanta",
+    "score": "1-2",
+    "homeGoals": 1,
+    "awayGoals": 2,
+    "us": "away",
+    "competition": "Serie A",
+    "season": "2012/13",
+    "venue": "Stadio Luigi Ferraris",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-6bc76ba8eb878dbe847d174e",
+   "value": {
+    "name": "Atalanta 3–2 Internazionale",
+    "on": "2012-11-11",
+    "home": "Atalanta",
+    "away": "Internazionale",
+    "score": "3-2",
+    "homeGoals": 3,
+    "awayGoals": 2,
+    "us": "home",
+    "competition": "Serie A",
+    "season": "2012/13",
+    "venue": "Stadio Atleti Azzurri d'Italia",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-df246be2adc14b5d61a85bd9",
+   "value": {
+    "name": "Fiorentina 4–1 Atalanta",
+    "on": "2012-11-18",
+    "home": "Fiorentina",
+    "away": "Atalanta",
+    "score": "4-1",
+    "homeGoals": 4,
+    "awayGoals": 1,
+    "us": "away",
+    "competition": "Serie A",
+    "season": "2012/13",
+    "venue": "Stadio Artemio Franchi",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-59233fff7bb63a9a72c26df2",
+   "value": {
+    "name": "Atalanta 0–1 Genoa",
+    "on": "2012-11-25",
+    "home": "Atalanta",
+    "away": "Genoa",
+    "score": "0-1",
+    "homeGoals": 0,
+    "awayGoals": 1,
+    "us": "home",
+    "competition": "Serie A",
+    "season": "2012/13",
+    "venue": "Stadio Atleti Azzurri d'Italia",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-83d43eb74eb76d7f9836e964",
+   "value": {
+    "name": "Bologna 2–1 Atalanta",
+    "on": "2012-12-02",
+    "home": "Bologna",
+    "away": "Atalanta",
+    "score": "2-1",
+    "homeGoals": 2,
+    "awayGoals": 1,
+    "us": "away",
+    "competition": "Serie A",
+    "season": "2012/13",
+    "venue": "Stadio Renato Dall'Ara",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-83133e473ff413da0bb32fd5",
+   "value": {
+    "name": "Atalanta 2–1 Parma",
+    "on": "2012-12-08",
+    "home": "Atalanta",
+    "away": "Parma",
+    "score": "2-1",
+    "homeGoals": 2,
+    "awayGoals": 1,
+    "us": "home",
+    "competition": "Serie A",
+    "season": "2012/13",
+    "venue": "Stadio Atleti Azzurri d'Italia",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-d4ed038e98b3d1dc71df99fb",
+   "value": {
+    "name": "Juventus 3–0 Atalanta",
+    "on": "2012-12-16",
+    "home": "Juventus",
+    "away": "Atalanta",
+    "score": "3-0",
+    "homeGoals": 3,
+    "awayGoals": 0,
+    "us": "away",
+    "competition": "Serie A",
+    "season": "2012/13",
+    "venue": "Juventus Stadium",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-17d9071665a053a8dc940ac0",
+   "value": {
+    "name": "Atalanta 1–1 Udinese",
+    "on": "2012-12-22",
+    "home": "Atalanta",
+    "away": "Udinese",
+    "score": "1-1",
+    "homeGoals": 1,
+    "awayGoals": 1,
+    "us": "home",
+    "competition": "Serie A",
+    "season": "2012/13",
+    "venue": "Stadio Atleti Azzurri d'Italia",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-090e319a5d272f5e545fae2a",
+   "value": {
+    "name": "Chievo 1–0 Atalanta",
+    "on": "2013-01-06",
+    "home": "Chievo",
+    "away": "Atalanta",
+    "score": "1-0",
+    "homeGoals": 1,
+    "awayGoals": 0,
+    "us": "away",
+    "competition": "Serie A",
+    "season": "2012/13",
+    "venue": "Stadio Marc'Antonio Bentegodi",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-c987866ed568357a14c90879",
+   "value": {
+    "name": "Lazio 2–0 Atalanta",
+    "on": "2013-01-13",
+    "home": "Lazio",
+    "away": "Atalanta",
+    "score": "2-0",
+    "homeGoals": 2,
+    "awayGoals": 0,
+    "us": "away",
+    "competition": "Serie A",
+    "season": "2012/13",
+    "venue": "Stadio Olimpico",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-1614725fcdfd6d2e6f6f42a0",
+   "value": {
+    "name": "Atalanta 1–1 Cagliari",
+    "on": "2013-01-20",
+    "home": "Atalanta",
+    "away": "Cagliari",
+    "score": "1-1",
+    "homeGoals": 1,
+    "awayGoals": 1,
+    "us": "home",
+    "competition": "Serie A",
+    "season": "2012/13",
+    "venue": "Stadio Atleti Azzurri d'Italia",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-68af23c2a182c5fe99a2a14b",
+   "value": {
+    "name": "Atalanta 0–1 Milan",
+    "on": "2013-01-27",
+    "home": "Atalanta",
+    "away": "Milan",
+    "score": "0-1",
+    "homeGoals": 0,
+    "awayGoals": 1,
+    "us": "home",
+    "competition": "Serie A",
+    "season": "2012/13",
+    "venue": "Stadio Atleti Azzurri d'Italia",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-ec1635186406f53645662ea3",
+   "value": {
+    "name": "Palermo 1–2 Atalanta",
+    "on": "2013-02-03",
+    "home": "Palermo",
+    "away": "Atalanta",
+    "score": "1-2",
+    "homeGoals": 1,
+    "awayGoals": 2,
+    "us": "away",
+    "competition": "Serie A",
+    "season": "2012/13",
+    "venue": "Stadio Renzo Barbera",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-8403ceb0cebe0622c580766b",
+   "value": {
+    "name": "Atalanta 0–0 Catania",
+    "on": "2013-02-10",
+    "home": "Atalanta",
+    "away": "Catania",
+    "score": "0-0",
+    "homeGoals": 0,
+    "awayGoals": 0,
+    "us": "home",
+    "competition": "Serie A",
+    "season": "2012/13",
+    "venue": "Stadio Atleti Azzurri d'Italia",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-7d96ab69b8cf5e3858809139",
+   "value": {
+    "name": "Torino 2–1 Atalanta",
+    "on": "2013-02-17",
+    "home": "Torino",
+    "away": "Atalanta",
+    "score": "2-1",
+    "homeGoals": 2,
+    "awayGoals": 1,
+    "us": "away",
+    "competition": "Serie A",
+    "season": "2012/13",
+    "venue": "Stadio Olimpico di Torino",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-35a08e118dbd3768513126cc",
+   "value": {
+    "name": "Atalanta 2–3 Roma",
+    "on": "2013-02-24",
+    "home": "Atalanta",
+    "away": "Roma",
+    "score": "2-3",
+    "homeGoals": 2,
+    "awayGoals": 3,
+    "us": "home",
+    "competition": "Serie A",
+    "season": "2012/13",
+    "venue": "Stadio Atleti Azzurri d'Italia",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-064a972896abde6c8601fb77",
+   "value": {
+    "name": "Siena 0–2 Atalanta",
+    "on": "2013-03-03",
+    "home": "Siena",
+    "away": "Atalanta",
+    "score": "0-2",
+    "homeGoals": 0,
+    "awayGoals": 2,
+    "us": "away",
+    "competition": "Serie A",
+    "season": "2012/13",
+    "venue": "Stadio Artemio Franchi–Montepaschi Arena",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-391daa9dc16788255a0d831e",
+   "value": {
+    "name": "Atalanta 2–1 Pescara",
+    "on": "2013-03-10",
+    "home": "Atalanta",
+    "away": "Pescara",
+    "score": "2-1",
+    "homeGoals": 2,
+    "awayGoals": 1,
+    "us": "home",
+    "competition": "Serie A",
+    "season": "2012/13",
+    "venue": "Stadio Atleti Azzurri d'Italia",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-c5934a70199ffd2ef8d2359c",
+   "value": {
+    "name": "Napoli 3–2 Atalanta",
+    "on": "2013-03-17",
+    "home": "Napoli",
+    "away": "Atalanta",
+    "score": "3-2",
+    "homeGoals": 3,
+    "awayGoals": 2,
+    "us": "away",
+    "competition": "Serie A",
+    "season": "2012/13",
+    "venue": "Stadio San Paolo",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-ca6d11590d19c5878df2851c",
+   "value": {
+    "name": "Atalanta 0–0 Sampdoria",
+    "on": "2013-03-30",
+    "home": "Atalanta",
+    "away": "Sampdoria",
+    "score": "0-0",
+    "homeGoals": 0,
+    "awayGoals": 0,
+    "us": "home",
+    "competition": "Serie A",
+    "season": "2012/13",
+    "venue": "Stadio Atleti Azzurri d'Italia",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-e359d5feac5fedc9934854ed",
+   "value": {
+    "name": "Internazionale 3–4 Atalanta",
+    "on": "2013-04-07",
+    "home": "Internazionale",
+    "away": "Atalanta",
+    "score": "3-4",
+    "homeGoals": 3,
+    "awayGoals": 4,
+    "us": "away",
+    "competition": "Serie A",
+    "season": "2012/13",
+    "venue": "San Siro",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-9ef310395a25650bd5cdd0c0",
+   "value": {
+    "name": "Atalanta 0–2 Fiorentina",
+    "on": "2013-04-14",
+    "home": "Atalanta",
+    "away": "Fiorentina",
+    "score": "0-2",
+    "homeGoals": 0,
+    "awayGoals": 2,
+    "us": "home",
+    "competition": "Serie A",
+    "season": "2012/13",
+    "venue": "Stadio Atleti Azzurri d'Italia",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-c5124c28b2bdefe58670145a",
+   "value": {
+    "name": "Genoa 1–1 Atalanta",
+    "on": "2013-04-21",
+    "home": "Genoa",
+    "away": "Atalanta",
+    "score": "1-1",
+    "homeGoals": 1,
+    "awayGoals": 1,
+    "us": "away",
+    "competition": "Serie A",
+    "season": "2012/13",
+    "venue": "Stadio Luigi Ferraris",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-142ebc41fd49557103b21351",
+   "value": {
+    "name": "Atalanta 1–1 Bologna",
+    "on": "2013-04-27",
+    "home": "Atalanta",
+    "away": "Bologna",
+    "score": "1-1",
+    "homeGoals": 1,
+    "awayGoals": 1,
+    "us": "home",
+    "competition": "Serie A",
+    "season": "2012/13",
+    "venue": "Stadio Atleti Azzurri d'Italia",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-c7a5708f7d28b62672e43934",
+   "value": {
+    "name": "Parma 2–0 Atalanta",
+    "on": "2013-05-05",
+    "home": "Parma",
+    "away": "Atalanta",
+    "score": "2-0",
+    "homeGoals": 2,
+    "awayGoals": 0,
+    "us": "away",
+    "competition": "Serie A",
+    "season": "2012/13",
+    "venue": "Stadio Ennio Tardini",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-bae4af66f65f8630eef53d71",
+   "value": {
+    "name": "Atalanta 0–1 Juventus",
+    "on": "2013-05-08",
+    "home": "Atalanta",
+    "away": "Juventus",
+    "score": "0-1",
+    "homeGoals": 0,
+    "awayGoals": 1,
+    "us": "home",
+    "competition": "Serie A",
+    "season": "2012/13",
+    "venue": "Stadio Atleti Azzurri d'Italia",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-62afcec07fa8824a20472721",
+   "value": {
+    "name": "Udinese 2–1 Atalanta",
+    "on": "2013-05-12",
+    "home": "Udinese",
+    "away": "Atalanta",
+    "score": "2-1",
+    "homeGoals": 2,
+    "awayGoals": 1,
+    "us": "away",
+    "competition": "Serie A",
+    "season": "2012/13",
+    "venue": "Stadio Fruli",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-942d87b51cea71ec602cbfd8",
+   "value": {
+    "name": "Atalanta 2–2 Chievo",
+    "on": "2013-05-19",
+    "home": "Atalanta",
+    "away": "Chievo",
+    "score": "2-2",
+    "homeGoals": 2,
+    "awayGoals": 2,
+    "us": "home",
+    "competition": "Serie A",
+    "season": "2012/13",
+    "venue": "Stadio Atleti Azzurri d'Italia",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-231133bd726c611342425933",
+   "value": {
+    "name": "Genoa 2–2 Atalanta",
+    "on": "2011-09-11",
+    "home": "Genoa",
+    "away": "Atalanta",
+    "score": "2-2",
+    "homeGoals": 2,
+    "awayGoals": 2,
+    "us": "away",
+    "competition": "Serie A",
+    "season": "2011/12",
+    "venue": "Stadio Luigi Ferraris",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-6b93049726dddf4cd0e252a7",
+   "value": {
+    "name": "Atalanta 1–0 Palermo",
+    "on": "2011-09-18",
+    "home": "Atalanta",
+    "away": "Palermo",
+    "score": "1-0",
+    "homeGoals": 1,
+    "awayGoals": 0,
+    "us": "home",
+    "competition": "Serie A",
+    "season": "2011/12",
+    "venue": "Stadio Atleti Azzurri d'Italia",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-14c1aa5ffb5e742b2c66ccc6",
+   "value": {
+    "name": "Lecce 1–2 Atalanta",
+    "on": "2011-09-21",
+    "home": "Lecce",
+    "away": "Atalanta",
+    "score": "1-2",
+    "homeGoals": 1,
+    "awayGoals": 2,
+    "us": "away",
+    "competition": "Serie A",
+    "season": "2011/12",
+    "venue": "Stadio Via del Mare",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-f60ac13021b275931bd094f9",
+   "value": {
+    "name": "Atalanta 2–1 Novara",
+    "on": "2011-09-25",
+    "home": "Atalanta",
+    "away": "Novara",
+    "score": "2-1",
+    "homeGoals": 2,
+    "awayGoals": 1,
+    "us": "home",
+    "competition": "Serie A",
+    "season": "2011/12",
+    "venue": "Stadio Atleti Azzurri d'Italia",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-ef6c6b8e19fa9f864ef9095b",
+   "value": {
+    "name": "Roma 3–1 Atalanta",
+    "on": "2011-10-01",
+    "home": "Roma",
+    "away": "Atalanta",
+    "score": "3-1",
+    "homeGoals": 3,
+    "awayGoals": 1,
+    "us": "away",
+    "competition": "Serie A",
+    "season": "2011/12",
+    "venue": "Stadio Olimpico",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-67c6290824a394b6a0637479",
+   "value": {
+    "name": "Atalanta 0–0 Udinese",
+    "on": "2011-10-16",
+    "home": "Atalanta",
+    "away": "Udinese",
+    "score": "0-0",
+    "homeGoals": 0,
+    "awayGoals": 0,
+    "us": "home",
+    "competition": "Serie A",
+    "season": "2011/12",
+    "venue": "Stadio Atleti Azzurri d'Italia",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-e3487f189fc83d97fddcf0aa",
+   "value": {
+    "name": "Parma 1–2 Atalanta",
+    "on": "2011-10-23",
+    "home": "Parma",
+    "away": "Atalanta",
+    "score": "1-2",
+    "homeGoals": 1,
+    "awayGoals": 2,
+    "us": "away",
+    "competition": "Serie A",
+    "season": "2011/12",
+    "venue": "Stadio Ennio Tardini",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-50e65c659e9a14e8d9386792",
+   "value": {
+    "name": "Atalanta 1–1 Internazionale",
+    "on": "2011-10-26",
+    "home": "Atalanta",
+    "away": "Internazionale",
+    "score": "1-1",
+    "homeGoals": 1,
+    "awayGoals": 1,
+    "us": "home",
+    "competition": "Serie A",
+    "season": "2011/12",
+    "venue": "Stadio Atleti Azzurri d'Italia",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-ee13788f2ee8081b1ec5acec",
+   "value": {
+    "name": "Bologna 3–1 Atalanta",
+    "on": "2011-10-30",
+    "home": "Bologna",
+    "away": "Atalanta",
+    "score": "3-1",
+    "homeGoals": 3,
+    "awayGoals": 1,
+    "us": "away",
+    "competition": "Serie A",
+    "season": "2011/12",
+    "venue": "Stadio Renato Dall'Ara",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-a91cba7e734a438e8daba88a",
+   "value": {
+    "name": "Atalanta 1–0 Cagliari",
+    "on": "2011-11-06",
+    "home": "Atalanta",
+    "away": "Cagliari",
+    "score": "1-0",
+    "homeGoals": 1,
+    "awayGoals": 0,
+    "us": "home",
+    "competition": "Serie A",
+    "season": "2011/12",
+    "venue": "Stadio Atleti Azzurri d'Italia",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-2eb47c6f0b9a1cfb89954916",
+   "value": {
+    "name": "Siena 2–2 Atalanta",
+    "on": "2011-11-20",
+    "home": "Siena",
+    "away": "Atalanta",
+    "score": "2-2",
+    "homeGoals": 2,
+    "awayGoals": 2,
+    "us": "away",
+    "competition": "Serie A",
+    "season": "2011/12",
+    "venue": "Stadio Artemio Franchi – Montepaschi Arena",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-653be6c4f75581583a198352",
+   "value": {
+    "name": "Atalanta 1–1 Napoli",
+    "on": "2011-11-26",
+    "home": "Atalanta",
+    "away": "Napoli",
+    "score": "1-1",
+    "homeGoals": 1,
+    "awayGoals": 1,
+    "us": "home",
+    "competition": "Serie A",
+    "season": "2011/12",
+    "venue": "Stadio Atleti Azzurri d'Italia",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-6187bd6ae648b3bd316f9b49",
+   "value": {
+    "name": "ChievoVerona 0–0 Atalanta",
+    "on": "2011-12-04",
+    "home": "ChievoVerona",
+    "away": "Atalanta",
+    "score": "0-0",
+    "homeGoals": 0,
+    "awayGoals": 0,
+    "us": "away",
+    "competition": "Serie A",
+    "season": "2011/12",
+    "venue": "Stadio Marc'Antonio Bentegodi",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-476d9850cdd5bced77b43f6e",
+   "value": {
+    "name": "Atalanta 1–1 Catania",
+    "on": "2011-12-11",
+    "home": "Atalanta",
+    "away": "Catania",
+    "score": "1-1",
+    "homeGoals": 1,
+    "awayGoals": 1,
+    "us": "home",
+    "competition": "Serie A",
+    "season": "2011/12",
+    "venue": "Stadio Atleti Azzurri d'Italia",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-b3568bc6fc6b4bdd36bfb47e",
+   "value": {
+    "name": "Fiorentina 2–2 Atalanta",
+    "on": "2011-12-17",
+    "home": "Fiorentina",
+    "away": "Atalanta",
+    "score": "2-2",
+    "homeGoals": 2,
+    "awayGoals": 2,
+    "us": "away",
+    "competition": "Serie A",
+    "season": "2011/12",
+    "venue": "Stadio Artemio Franchi",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-e9a8a4bb7120d761bf10b6d1",
+   "value": {
+    "name": "Atalanta 4–1 Cesena",
+    "on": "2012-01-05",
+    "home": "Atalanta",
+    "away": "Cesena",
+    "score": "4-1",
+    "homeGoals": 4,
+    "awayGoals": 1,
+    "us": "home",
+    "competition": "Serie A",
+    "season": "2011/12",
+    "venue": "Stadio Atleti Azzurri d'Italia",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-8729d416c33b77406ee73359",
+   "value": {
+    "name": "Atalanta 0–2 Milan",
+    "on": "2012-01-08",
+    "home": "Atalanta",
+    "away": "Milan",
+    "score": "0-2",
+    "homeGoals": 0,
+    "awayGoals": 2,
+    "us": "home",
+    "competition": "Serie A",
+    "season": "2011/12",
+    "venue": "Stadio Atleti Azzurri d'Italia",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-e2c45d7bdf85fcfe073961eb",
+   "value": {
+    "name": "Lazio 2–0 Atalanta",
+    "on": "2012-01-15",
+    "home": "Lazio",
+    "away": "Atalanta",
+    "score": "2-0",
+    "homeGoals": 2,
+    "awayGoals": 0,
+    "us": "away",
+    "competition": "Serie A",
+    "season": "2011/12",
+    "venue": "Stadio Olimpico",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-814d1add40747662210f420f",
+   "value": {
+    "name": "Atalanta 0–2 Juventus",
+    "on": "2012-01-21",
+    "home": "Atalanta",
+    "away": "Juventus",
+    "score": "0-2",
+    "homeGoals": 0,
+    "awayGoals": 2,
+    "us": "home",
+    "competition": "Serie A",
+    "season": "2011/12",
+    "venue": "Stadio Atleti Azzurri d'Italia",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-40a5e3e2093227d279271105",
+   "value": {
+    "name": "Cesena 0–1 Atalanta",
+    "on": "2012-01-29",
+    "home": "Cesena",
+    "away": "Atalanta",
+    "score": "0-1",
+    "homeGoals": 0,
+    "awayGoals": 1,
+    "us": "away",
+    "competition": "Serie A",
+    "season": "2011/12",
+    "venue": "Stadio Dino Manuzzi",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-20b0585b0c65ca3d11f6b721",
+   "value": {
+    "name": "Atalanta 1–0 Genoa",
+    "on": "2012-02-15",
+    "home": "Atalanta",
+    "away": "Genoa",
+    "score": "1-0",
+    "homeGoals": 1,
+    "awayGoals": 0,
+    "us": "home",
+    "competition": "Serie A",
+    "season": "2011/12",
+    "venue": "Stadio Atleti Azzurri d'Italia",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-d1f2976c30a42ff9124f96fe",
+   "value": {
+    "name": "Palermo 2–1 Atalanta",
+    "on": "2012-02-05",
+    "home": "Palermo",
+    "away": "Atalanta",
+    "score": "2-1",
+    "homeGoals": 2,
+    "awayGoals": 1,
+    "us": "away",
+    "competition": "Serie A",
+    "season": "2011/12",
+    "venue": "Stadio Renzo Barbera",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-22e7260f066a751b37b036d8",
+   "value": {
+    "name": "Atalanta 0–0 Lecce",
+    "on": "2012-02-12",
+    "home": "Atalanta",
+    "away": "Lecce",
+    "score": "0-0",
+    "homeGoals": 0,
+    "awayGoals": 0,
+    "us": "home",
+    "competition": "Serie A",
+    "season": "2011/12",
+    "venue": "Stadio Atleti Azzurri d'Italia",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-d41c10013572dc432a0503ff",
+   "value": {
+    "name": "Novara 0–0 Atalanta",
+    "on": "2012-02-19",
+    "home": "Novara",
+    "away": "Atalanta",
+    "score": "0-0",
+    "homeGoals": 0,
+    "awayGoals": 0,
+    "us": "away",
+    "competition": "Serie A",
+    "season": "2011/12",
+    "venue": "Stadio Comunale Silvio",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-5f4cbdd75c92bc7bdf1fffb7",
+   "value": {
+    "name": "Atalanta 4–1 Roma",
+    "on": "2012-02-26",
+    "home": "Atalanta",
+    "away": "Roma",
+    "score": "4-1",
+    "homeGoals": 4,
+    "awayGoals": 1,
+    "us": "home",
+    "competition": "Serie A",
+    "season": "2011/12",
+    "venue": "Stadio Atleti Azzurri d'Italia",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-5bb225620cb305d0de229bcd",
+   "value": {
+    "name": "Udinese 0–0 Atalanta",
+    "on": "2012-03-04",
+    "home": "Udinese",
+    "away": "Atalanta",
+    "score": "0-0",
+    "homeGoals": 0,
+    "awayGoals": 0,
+    "us": "away",
+    "competition": "Serie A",
+    "season": "2011/12",
+    "venue": "Stadio Friuli",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-d69cd32b9c71a3d70d83c6e7",
+   "value": {
+    "name": "Atalanta 1–1 Parma",
+    "on": "2012-03-11",
+    "home": "Atalanta",
+    "away": "Parma",
+    "score": "1-1",
+    "homeGoals": 1,
+    "awayGoals": 1,
+    "us": "home",
+    "competition": "Serie A",
+    "season": "2011/12",
+    "venue": "Stadio Atleti Azzurri d'Italia",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-a1bdbac57f46789b8e7be787",
+   "value": {
+    "name": "Internazionale 0–0 Atalanta",
+    "on": "2012-03-18",
+    "home": "Internazionale",
+    "away": "Atalanta",
+    "score": "0-0",
+    "homeGoals": 0,
+    "awayGoals": 0,
+    "us": "away",
+    "competition": "Serie A",
+    "season": "2011/12",
+    "venue": "San Siro",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-c2719438e8e9f2920a1c7bc7",
+   "value": {
+    "name": "Atalanta 2–0 Bologna",
+    "on": "2012-03-25",
+    "home": "Atalanta",
+    "away": "Bologna",
+    "score": "2-0",
+    "homeGoals": 2,
+    "awayGoals": 0,
+    "us": "home",
+    "competition": "Serie A",
+    "season": "2011/12",
+    "venue": "Stadio Atleti Azzurri d'Italia",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-ef35c5ce7af8e3eb92b2308e",
+   "value": {
+    "name": "Cagliari 2–0 Atalanta",
+    "on": "2012-04-01",
+    "home": "Cagliari",
+    "away": "Atalanta",
+    "score": "2-0",
+    "homeGoals": 2,
+    "awayGoals": 0,
+    "us": "away",
+    "competition": "Serie A",
+    "season": "2011/12",
+    "venue": "Stadio Sant'Elia",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-748c3fd354c83d4cac7ec62a",
+   "value": {
+    "name": "Atalanta 1–2 Siena",
+    "on": "2012-04-07",
+    "home": "Atalanta",
+    "away": "Siena",
+    "score": "1-2",
+    "homeGoals": 1,
+    "awayGoals": 2,
+    "us": "home",
+    "competition": "Serie A",
+    "season": "2011/12",
+    "venue": "Stadio Atleti Azzurri d'Italia",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-85aebe893fa445e6a25c4bb2",
+   "value": {
+    "name": "Napoli 1–3 Atalanta",
+    "on": "2012-04-11",
+    "home": "Napoli",
+    "away": "Atalanta",
+    "score": "1-3",
+    "homeGoals": 1,
+    "awayGoals": 3,
+    "us": "away",
+    "competition": "Serie A",
+    "season": "2011/12",
+    "venue": "Stadio San Paolo",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-0251276596e91c6217f00ec5",
+   "value": {
+    "name": "Catania 2–0 Atalanta",
+    "on": "2012-04-21",
+    "home": "Catania",
+    "away": "Atalanta",
+    "score": "2-0",
+    "homeGoals": 2,
+    "awayGoals": 0,
+    "us": "away",
+    "competition": "Serie A",
+    "season": "2011/12",
+    "venue": "Stadio Angelo Massimino",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-ada58781e7b795e3b3bb0e1c",
+   "value": {
+    "name": "Atalanta 1–0 ChievoVerona",
+    "on": "2012-04-24",
+    "home": "Atalanta",
+    "away": "ChievoVerona",
+    "score": "1-0",
+    "homeGoals": 1,
+    "awayGoals": 0,
+    "us": "home",
+    "competition": "Serie A",
+    "season": "2011/12",
+    "venue": "Stadio Atleti Azzurri d'Italia",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-aa6d4356c3b1b54b3f03ae6c",
+   "value": {
+    "name": "Atalanta 2–0 Fiorentina",
+    "on": "2012-04-29",
+    "home": "Atalanta",
+    "away": "Fiorentina",
+    "score": "2-0",
+    "homeGoals": 2,
+    "awayGoals": 0,
+    "us": "home",
+    "competition": "Serie A",
+    "season": "2011/12",
+    "venue": "Stadio Atleti Azzurri d'Italia",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-386b5d61336bf885bac08df5",
+   "value": {
+    "name": "Milan 2–0 Atalanta",
+    "on": "2012-05-06",
+    "home": "Milan",
+    "away": "Atalanta",
+    "score": "2-0",
+    "homeGoals": 2,
+    "awayGoals": 0,
+    "us": "away",
+    "competition": "Serie A",
+    "season": "2011/12",
+    "venue": "San Siro",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-f316454f452ca26491b468f3",
+   "value": {
+    "name": "Atalanta 0–2 Lazio",
+    "on": "2012-05-13",
+    "home": "Atalanta",
+    "away": "Lazio",
+    "score": "0-2",
+    "homeGoals": 0,
+    "awayGoals": 2,
+    "us": "home",
+    "competition": "Serie A",
+    "season": "2011/12",
+    "venue": "Stadio Atleti Azzurri d'Italia",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-b794174022254c1b49dc90e1",
+   "value": {
+    "name": "Juventus 3–1 Atalanta",
+    "on": "2012-05-17",
+    "home": "Juventus",
+    "away": "Atalanta",
+    "score": "3-1",
+    "homeGoals": 3,
+    "awayGoals": 1,
+    "us": "away",
+    "competition": "Serie A",
+    "season": "2011/12",
+    "venue": "Juventus Stadium",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-3ddd1d277ec4f1b82514042e",
+   "value": {
+    "name": "Atalanta 2–0 Vicenza",
+    "on": "2010-08-20",
+    "home": "Atalanta",
+    "away": "Vicenza",
+    "score": "2-0",
+    "homeGoals": 2,
+    "awayGoals": 0,
+    "us": "home",
+    "competition": "Serie B",
+    "season": "2010/11",
+    "venue": "Stadio Atleti Azzurri d'Italia",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-230acd7c439c991d27858f88",
+   "value": {
+    "name": "Varese 0–0 Atalanta",
+    "on": "2010-08-28",
+    "home": "Varese",
+    "away": "Atalanta",
+    "score": "0-0",
+    "homeGoals": 0,
+    "awayGoals": 0,
+    "us": "away",
+    "competition": "Serie B",
+    "season": "2010/11",
+    "venue": "Stadio Franco Ossola",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-2e6e3259dfb40fd8f9b3798f",
+   "value": {
+    "name": "Atalanta 0–0 Frosinone",
+    "on": "2010-09-05",
+    "home": "Atalanta",
+    "away": "Frosinone",
+    "score": "0-0",
+    "homeGoals": 0,
+    "awayGoals": 0,
+    "us": "home",
+    "competition": "Serie B",
+    "season": "2010/11",
+    "venue": "Stadio Atleti Azzurri d'Italia",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-bb72633ce6c6f6a25fe3f4f1",
+   "value": {
+    "name": "Pescara 0–2 Atalanta",
+    "on": "2010-09-11",
+    "home": "Pescara",
+    "away": "Atalanta",
+    "score": "0-2",
+    "homeGoals": 0,
+    "awayGoals": 2,
+    "us": "away",
+    "competition": "Serie B",
+    "season": "2010/11",
+    "venue": "Stadio Adriatico",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-b6977c7c5c7af627cb5337e5",
+   "value": {
+    "name": "Siena 1–0 Atalanta",
+    "on": "2010-09-18",
+    "home": "Siena",
+    "away": "Atalanta",
+    "score": "1-0",
+    "homeGoals": 1,
+    "awayGoals": 0,
+    "us": "away",
+    "competition": "Serie B",
+    "season": "2010/11",
+    "venue": "Stadio Artemio Franchi",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-f2f2079fd85e9a2740608c2a",
+   "value": {
+    "name": "Atalanta 1–1 Reggina",
+    "on": "2010-09-25",
+    "home": "Atalanta",
+    "away": "Reggina",
+    "score": "1-1",
+    "homeGoals": 1,
+    "awayGoals": 1,
+    "us": "home",
+    "competition": "Serie B",
+    "season": "2010/11",
+    "venue": "Stadio Atleti Azzurri d'Italia",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-b20a008e8579b6353199efac",
+   "value": {
+    "name": "Sassuolo 0–2 Atalanta",
+    "on": "2010-10-02",
+    "home": "Sassuolo",
+    "away": "Atalanta",
+    "score": "0-2",
+    "homeGoals": 0,
+    "awayGoals": 2,
+    "us": "away",
+    "competition": "Serie B",
+    "season": "2010/11",
+    "venue": "Stadio Alberto Braglia",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-20b2fe4ec6c43101024c9941",
+   "value": {
+    "name": "Atalanta 2–1 Torino",
+    "on": "2010-10-10",
+    "home": "Atalanta",
+    "away": "Torino",
+    "score": "2-1",
+    "homeGoals": 2,
+    "awayGoals": 1,
+    "us": "home",
+    "competition": "Serie B",
+    "season": "2010/11",
+    "venue": "Stadio Atleti Azzurri d'Italia",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-469e4f8728d304a415683abe",
+   "value": {
+    "name": "Novara 2–0 Atalanta",
+    "on": "2010-10-13",
+    "home": "Novara",
+    "away": "Atalanta",
+    "score": "2-0",
+    "homeGoals": 2,
+    "awayGoals": 0,
+    "us": "away",
+    "competition": "Serie B",
+    "season": "2010/11",
+    "venue": "Stadio Silvio Piola",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-cf5bb36740c99bd213d32429",
+   "value": {
+    "name": "Atalanta 2–1 Ascoli",
+    "on": "2010-10-16",
+    "home": "Atalanta",
+    "away": "Ascoli",
+    "score": "2-1",
+    "homeGoals": 2,
+    "awayGoals": 1,
+    "us": "home",
+    "competition": "Serie B",
+    "season": "2010/11",
+    "venue": "Stadio Atleti Azzurri d'Italia",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-2bf7dabd43f4b91aed7d3761",
+   "value": {
+    "name": "Piacenza 3–2 Atalanta",
+    "on": "2010-10-23",
+    "home": "Piacenza",
+    "away": "Atalanta",
+    "score": "3-2",
+    "homeGoals": 3,
+    "awayGoals": 2,
+    "us": "away",
+    "competition": "Serie B",
+    "season": "2010/11",
+    "venue": "Stadio Leonardo Garilli",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-0f21980b012756c540a1a926",
+   "value": {
+    "name": "Atalanta 4–1 Padova",
+    "on": "2010-10-30",
+    "home": "Atalanta",
+    "away": "Padova",
+    "score": "4-1",
+    "homeGoals": 4,
+    "awayGoals": 1,
+    "us": "home",
+    "competition": "Serie B",
+    "season": "2010/11",
+    "venue": "Stadio Atleti Azzurri d'Italia",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-75845c93341c4d78f5ae5177",
+   "value": {
+    "name": "Triestina 0–1 Atalanta",
+    "on": "2010-11-05",
+    "home": "Triestina",
+    "away": "Atalanta",
+    "score": "0-1",
+    "homeGoals": 0,
+    "awayGoals": 1,
+    "us": "away",
+    "competition": "Serie B",
+    "season": "2010/11",
+    "venue": "Stadio Nereo Rocco",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-382e56fc46d8411cdc289fb1",
+   "value": {
+    "name": "Atalanta 1–0 Modena",
+    "on": "2010-11-09",
+    "home": "Atalanta",
+    "away": "Modena",
+    "score": "1-0",
+    "homeGoals": 1,
+    "awayGoals": 0,
+    "us": "home",
+    "competition": "Serie B",
+    "season": "2010/11",
+    "venue": "Stadio Atleti Azzurri d'Italia",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-98184ac9546ef9f84f1d0b95",
+   "value": {
+    "name": "Empoli 3–0 Atalanta",
+    "on": "2010-11-13",
+    "home": "Empoli",
+    "away": "Atalanta",
+    "score": "3-0",
+    "homeGoals": 3,
+    "awayGoals": 0,
+    "us": "away",
+    "competition": "Serie B",
+    "season": "2010/11",
+    "venue": "Stadio Carlo Castellani",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-956da89494331cad3b2e9f91",
+   "value": {
+    "name": "Atalanta 2–0 Crotone",
+    "on": "2010-11-20",
+    "home": "Atalanta",
+    "away": "Crotone",
+    "score": "2-0",
+    "homeGoals": 2,
+    "awayGoals": 0,
+    "us": "home",
+    "competition": "Serie B",
+    "season": "2010/11",
+    "venue": "Stadio Atleti Azzurri d'Italia",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-f7da0c3df343ebeb6f0c31ed",
+   "value": {
+    "name": "Atalanta 0–2 Livorno",
+    "on": "2010-11-26",
+    "home": "Atalanta",
+    "away": "Livorno",
+    "score": "0-2",
+    "homeGoals": 0,
+    "awayGoals": 2,
+    "us": "home",
+    "competition": "Serie B",
+    "season": "2010/11",
+    "venue": "Stadio Atleti Azzurri d'Italia",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-a02430e75c8e861d659a698d",
+   "value": {
+    "name": "Portogruaro 1–2 Atalanta",
+    "on": "2010-12-04",
+    "home": "Portogruaro",
+    "away": "Atalanta",
+    "score": "1-2",
+    "homeGoals": 1,
+    "awayGoals": 2,
+    "us": "away",
+    "competition": "Serie B",
+    "season": "2010/11",
+    "venue": "Stadio Piergiovanni Mecchia",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-b072c0f28fe343dc93b7250a",
+   "value": {
+    "name": "Atalanta 3–1 AlbinoLeffe",
+    "on": "2010-12-11",
+    "home": "Atalanta",
+    "away": "AlbinoLeffe",
+    "score": "3-1",
+    "homeGoals": 3,
+    "awayGoals": 1,
+    "us": "home",
+    "competition": "Serie B",
+    "season": "2010/11",
+    "venue": "Stadio Atleti Azzurri d'Italia",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-8186e3dad8799ec75471fc37",
+   "value": {
+    "name": "Cittadella 0–1 Atalanta",
+    "on": "2010-12-18",
+    "home": "Cittadella",
+    "away": "Atalanta",
+    "score": "0-1",
+    "homeGoals": 0,
+    "awayGoals": 1,
+    "us": "away",
+    "competition": "Serie B",
+    "season": "2010/11",
+    "venue": "Stadio Pier Cesare Tombolato",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-ea8b7090a7a4509ce925b9fb",
+   "value": {
+    "name": "Atalanta 2–0 Grosseto",
+    "on": "2011-01-10",
+    "home": "Atalanta",
+    "away": "Grosseto",
+    "score": "2-0",
+    "homeGoals": 2,
+    "awayGoals": 0,
+    "us": "home",
+    "competition": "Serie B",
+    "season": "2010/11",
+    "venue": "Stadio Atleti Azzurri d'Italia",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-361f6df7dc40f3735700b1e9",
+   "value": {
+    "name": "Vicenza 1–1 Atalanta",
+    "on": "2011-01-15",
+    "home": "Vicenza",
+    "away": "Atalanta",
+    "score": "1-1",
+    "homeGoals": 1,
+    "awayGoals": 1,
+    "us": "away",
+    "competition": "Serie B",
+    "season": "2010/11",
+    "venue": "Stadio Romeo Menti",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-763d7e746b5453f46852a04a",
+   "value": {
+    "name": "Atalanta 0–0 Varese",
+    "on": "2011-01-22",
+    "home": "Atalanta",
+    "away": "Varese",
+    "score": "0-0",
+    "homeGoals": 0,
+    "awayGoals": 0,
+    "us": "home",
+    "competition": "Serie B",
+    "season": "2010/11",
+    "venue": "Stadio Atleti Azzurri d'Italia",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-98fac860f227f641fe5dbbdb",
+   "value": {
+    "name": "Frosinone 0–1 Atalanta",
+    "on": "2011-01-31",
+    "home": "Frosinone",
+    "away": "Atalanta",
+    "score": "0-1",
+    "homeGoals": 0,
+    "awayGoals": 1,
+    "us": "away",
+    "competition": "Serie B",
+    "season": "2010/11",
+    "venue": "Stadio Matusa",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-79226a65bdafc66de9987436",
+   "value": {
+    "name": "Atalanta 1–0 Pescara",
+    "on": "2011-02-05",
+    "home": "Atalanta",
+    "away": "Pescara",
+    "score": "1-0",
+    "homeGoals": 1,
+    "awayGoals": 0,
+    "us": "home",
+    "competition": "Serie B",
+    "season": "2010/11",
+    "venue": "Stadio Atleti Azzurri d'Italia",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-94887840219975e27e8b2e80",
+   "value": {
+    "name": "Atalanta 0–0 Siena",
+    "on": "2011-02-11",
+    "home": "Atalanta",
+    "away": "Siena",
+    "score": "0-0",
+    "homeGoals": 0,
+    "awayGoals": 0,
+    "us": "home",
+    "competition": "Serie B",
+    "season": "2010/11",
+    "venue": "Stadio Atleti Azzurri d'Italia",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-94ecf16147cb108045a91439",
+   "value": {
+    "name": "Reggina 0–0 Atalanta",
+    "on": "2011-02-19",
+    "home": "Reggina",
+    "away": "Atalanta",
+    "score": "0-0",
+    "homeGoals": 0,
+    "awayGoals": 0,
+    "us": "away",
+    "competition": "Serie B",
+    "season": "2010/11",
+    "venue": "Stadio Oreste Granillo",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-b96abe2346359c3920bc4a81",
+   "value": {
+    "name": "Atalanta 1–0 Sassuolo",
+    "on": "2011-02-26",
+    "home": "Atalanta",
+    "away": "Sassuolo",
+    "score": "1-0",
+    "homeGoals": 1,
+    "awayGoals": 0,
+    "us": "home",
+    "competition": "Serie B",
+    "season": "2010/11",
+    "venue": "Stadio Atleti Azzurri d'Italia",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-311d28dfdd57b2bc43ec6fc1",
+   "value": {
+    "name": "Torino 1–2 Atalanta",
+    "on": "2011-03-02",
+    "home": "Torino",
+    "away": "Atalanta",
+    "score": "1-2",
+    "homeGoals": 1,
+    "awayGoals": 2,
+    "us": "away",
+    "competition": "Serie B",
+    "season": "2010/11",
+    "venue": "Stadio Olimpico di Torino",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-caedf53cb87c73725e5e4fa2",
+   "value": {
+    "name": "Atalanta 1–1 Novara",
+    "on": "2011-03-07",
+    "home": "Atalanta",
+    "away": "Novara",
+    "score": "1-1",
+    "homeGoals": 1,
+    "awayGoals": 1,
+    "us": "home",
+    "competition": "Serie B",
+    "season": "2010/11",
+    "venue": "Stadio Atleti Azzurri d'Italia",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-7649dd87c15dbc432d44e69b",
+   "value": {
+    "name": "Ascoli 1–1 Atalanta",
+    "on": "2011-03-12",
+    "home": "Ascoli",
+    "away": "Atalanta",
+    "score": "1-1",
+    "homeGoals": 1,
+    "awayGoals": 1,
+    "us": "away",
+    "competition": "Serie B",
+    "season": "2010/11",
+    "venue": "Stadio Cino e Lillo Del Duca",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-a64151c9d4716bef90b31b70",
+   "value": {
+    "name": "Atalanta 3–0 Piacenza",
+    "on": "2011-03-19",
+    "home": "Atalanta",
+    "away": "Piacenza",
+    "score": "3-0",
+    "homeGoals": 3,
+    "awayGoals": 0,
+    "us": "home",
+    "competition": "Serie B",
+    "season": "2010/11",
+    "venue": "Stadio Atleti Azzurri d'Italia",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-0705d1a058c699efb671d340",
+   "value": {
+    "name": "Padova 1–1 Atalanta",
+    "on": "2011-03-26",
+    "home": "Padova",
+    "away": "Atalanta",
+    "score": "1-1",
+    "homeGoals": 1,
+    "awayGoals": 1,
+    "us": "away",
+    "competition": "Serie B",
+    "season": "2010/11",
+    "venue": "Stadio Euganeo",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-50bcdd6a9a6b1c94ddc84f98",
+   "value": {
+    "name": "Atalanta 4–0 Triestina",
+    "on": "2011-04-02",
+    "home": "Atalanta",
+    "away": "Triestina",
+    "score": "4-0",
+    "homeGoals": 4,
+    "awayGoals": 0,
+    "us": "home",
+    "competition": "Serie B",
+    "season": "2010/11",
+    "venue": "Stadio Atleti Azzurri d'Italia",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-fc90db0086e0d36e4658635d",
+   "value": {
+    "name": "Modena 1–2 Atalanta",
+    "on": "2011-04-11",
+    "home": "Modena",
+    "away": "Atalanta",
+    "score": "1-2",
+    "homeGoals": 1,
+    "awayGoals": 2,
+    "us": "away",
+    "competition": "Serie B",
+    "season": "2010/11",
+    "venue": "Stadio Alberto Braglia",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-d0f7a5d81f194026ab57bce0",
+   "value": {
+    "name": "Atalanta 1–2 Empoli",
+    "on": "2011-04-16",
+    "home": "Atalanta",
+    "away": "Empoli",
+    "score": "1-2",
+    "homeGoals": 1,
+    "awayGoals": 2,
+    "us": "home",
+    "competition": "Serie B",
+    "season": "2010/11",
+    "venue": "Stadio Atleti Azzurri d'Italia",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-0446e3a35350d9ccbf02b34d",
+   "value": {
+    "name": "Crotone 2–2 Atalanta",
+    "on": "2011-04-22",
+    "home": "Crotone",
+    "away": "Atalanta",
+    "score": "2-2",
+    "homeGoals": 2,
+    "awayGoals": 2,
+    "us": "away",
+    "competition": "Serie B",
+    "season": "2010/11",
+    "venue": "Stadio Ezio Scida",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-3ce06125ab1e3ad972c8792b",
+   "value": {
+    "name": "Livorno 2–1 Atalanta",
+    "on": "2011-04-29",
+    "home": "Livorno",
+    "away": "Atalanta",
+    "score": "2-1",
+    "homeGoals": 2,
+    "awayGoals": 1,
+    "us": "away",
+    "competition": "Serie B",
+    "season": "2010/11",
+    "venue": "Stadio Armando Picchi",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-a449a486e7a4a0bfa28095c2",
+   "value": {
+    "name": "Atalanta 4–1 Portogruaro",
+    "on": "2011-05-07",
+    "home": "Atalanta",
+    "away": "Portogruaro",
+    "score": "4-1",
+    "homeGoals": 4,
+    "awayGoals": 1,
+    "us": "home",
+    "competition": "Serie B",
+    "season": "2010/11",
+    "venue": "Stadio Atleti Azzurri d'Italia",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-052e92a713fd6ee424a5753d",
+   "value": {
+    "name": "AlbinoLeffe 2–3 Atalanta",
+    "on": "2011-05-16",
+    "home": "AlbinoLeffe",
+    "away": "Atalanta",
+    "score": "2-3",
+    "homeGoals": 2,
+    "awayGoals": 3,
+    "us": "away",
+    "competition": "Serie B",
+    "season": "2010/11",
+    "venue": "Stadio Atleti Azzurri d'Italia",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-663b5a371f60019cda47c7b6",
+   "value": {
+    "name": "Atalanta 2–2 Cittadella",
+    "on": "2011-05-21",
+    "home": "Atalanta",
+    "away": "Cittadella",
+    "score": "2-2",
+    "homeGoals": 2,
+    "awayGoals": 2,
+    "us": "home",
+    "competition": "Serie B",
+    "season": "2010/11",
+    "venue": "Stadio Atleti Azzurri d'Italia",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-afcad414b66db83c8e3efe66",
+   "value": {
+    "name": "Grosseto 1–1 Atalanta",
+    "on": "2011-05-29",
+    "home": "Grosseto",
+    "away": "Atalanta",
+    "score": "1-1",
+    "homeGoals": 1,
+    "awayGoals": 1,
+    "us": "away",
+    "competition": "Serie B",
+    "season": "2010/11",
+    "venue": "Stadio Olimpico Carlo Zecchini",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
   }
  ],
  "players": [
@@ -27777,10 +34121,16 @@
     "fromYear": 2026,
     "toYear": 2027,
     "sport": "football",
-    "sensitive": false
+    "sensitive": false,
+    "career": {
+     "apps": 23,
+     "goals": 0,
+     "basis": "English Wikipedia club stint table"
+    }
    },
    "sources": [
-    "daily-src-eab4ffc9731d027bedd9588c"
+    "daily-src-eab4ffc9731d027bedd9588c",
+    "daily-src-17f61c0871b0d8097debedcc"
    ],
    "status": "approved",
    "confidence": 2,
@@ -28491,6 +34841,267 @@
    "researchedAt": "2026-11-22",
    "approvedAt": "2026-11-22",
    "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-63f5148ae92f49abbabd0872",
+   "value": {
+    "name": "Federico Bergonzi",
+    "aliases": [],
+    "positions": [
+     "DF"
+    ],
+    "fromYear": 2020,
+    "toYear": null,
+    "career": {
+     "apps": 0,
+     "goals": 0,
+     "basis": "English Wikipedia club stint table"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-c953a6cf4b519a368b8d9faa"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-0b3244e0b23e42e5b771fd28",
+   "value": {
+    "name": "Etrit Berisha",
+    "aliases": [],
+    "positions": [
+     "GK"
+    ],
+    "fromYear": 2016,
+    "toYear": 2019,
+    "career": {
+     "apps": 75,
+     "goals": 0,
+     "basis": "English Wikipedia club stint table"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-7c0f1bd31652637eba839aa0"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-52a0a1497eb99507bddd2581",
+   "value": {
+    "name": "Antonino Bernardini",
+    "aliases": [],
+    "positions": [
+     "MF"
+    ],
+    "fromYear": 2003,
+    "toYear": 2007,
+    "career": {
+     "apps": 124,
+     "goals": 3,
+     "basis": "English Wikipedia club stint table"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-80a0436001ffaa3e70c32cdd"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-ac549240e924aba08ead9e8c",
+   "value": {
+    "name": "Gaudenzio Bernasconi",
+    "aliases": [],
+    "positions": [
+     "MF"
+    ],
+    "fromYear": 1952,
+    "toYear": 1954,
+    "career": {
+     "apps": 54,
+     "goals": 0,
+     "basis": "English Wikipedia club stint table"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-e25177cfbbe92e3396028a43"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-a126d4382d5e712a11505f69",
+   "value": {
+    "name": "Daniele Berretta",
+    "aliases": [],
+    "positions": [
+     "MF"
+    ],
+    "fromYear": 2000,
+    "toYear": 2003,
+    "career": {
+     "apps": 75,
+     "goals": 5,
+     "basis": "English Wikipedia club stint table"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-49df81a11967c23bff95efa1"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-35da259ad8abdb00c556fe06",
+   "value": {
+    "name": "Ezio Bertuzzo",
+    "aliases": [],
+    "positions": [
+     "FW"
+    ],
+    "fromYear": 1976,
+    "toYear": 1982,
+    "career": {
+     "apps": 131,
+     "goals": 27,
+     "basis": "English Wikipedia club stint table"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-656c10521e455b744bae63e9"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-d8cbef9a4c5063dc672c7fea",
+   "value": {
+    "name": "Davide Bettella",
+    "aliases": [],
+    "positions": [
+     "DF"
+    ],
+    "fromYear": 2018,
+    "toYear": 2022,
+    "career": {
+     "apps": 0,
+     "goals": 0,
+     "basis": "English Wikipedia club stint table"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-e0fb0075047072f19ef234b0"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-747d700bbc1251a89e3e60b1",
+   "value": {
+    "name": "Careca Bianchezi",
+    "aliases": [],
+    "positions": [
+     "FW"
+    ],
+    "fromYear": 1991,
+    "toYear": 1992,
+    "career": {
+     "apps": 29,
+     "goals": 8,
+     "basis": "English Wikipedia club stint table"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-bffe24d66022905183bcdab3"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-e1db0a6b285039212a9ba630",
+   "value": {
+    "name": "Paolo Bianco",
+    "aliases": [],
+    "positions": [
+     "DF"
+    ],
+    "fromYear": 2009,
+    "toYear": 2010,
+    "career": {
+     "apps": 21,
+     "goals": 0,
+     "basis": "English Wikipedia club stint table"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-d66285acc3dfa0e05f9e5a3e"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
   }
  ],
  "seasons": [
@@ -28772,6 +35383,66 @@
    "conflictFree": true,
    "researchedAt": "2026-11-22",
    "approvedAt": "2026-11-22",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-season-1087afda641004a7fe4a95e9",
+   "value": {
+    "name": "2012/13 season",
+    "season": "2012/13",
+    "league": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-240082c93b92912fa985f658"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-season-dbd10842676e1e392b139a89",
+   "value": {
+    "name": "2011/12 season",
+    "season": "2011/12",
+    "league": "Serie A",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-season-d2c9c056d90028e2d147e1b9",
+   "value": {
+    "name": "2010/11 season",
+    "season": "2010/11",
+    "league": "Serie B",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
    "approvedBy": "automated:daily-research-single-source"
   }
  ],
@@ -29992,6 +36663,151 @@
    "conflictFree": true,
    "researchedAt": "2026-11-22",
    "approvedAt": "2026-11-22",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-kit-7cf32f38f707c1f54a43b786",
+   "value": {
+    "name": "Atalanta 2011/12 away kit",
+    "season": "2011/12",
+    "type": "AWAY",
+    "referenceUrl": "https://en.wikipedia.org/w/index.php?oldid=1388275475",
+    "wikiKit": {
+     "pattern": "_Atalanta08a",
+     "body": "ffffff",
+     "left": "0099ff",
+     "right": "0099ff",
+     "shorts": "ffffff",
+     "socks": "ffffff"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-kit-c19e22b4aeed756a5904a6a3",
+   "value": {
+    "name": "Atalanta 2011/12 third kit",
+    "season": "2011/12",
+    "type": "THIRD",
+    "referenceUrl": "https://en.wikipedia.org/w/index.php?oldid=1388275475",
+    "wikiKit": {
+     "pattern": null,
+     "body": "000000",
+     "left": "0079cf",
+     "right": "0079cf",
+     "shorts": "000000",
+     "socks": "0079cf"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-f7e845871506fbb957262b98"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-kit-2b4377aa3fd67195ec771b76",
+   "value": {
+    "name": "Atalanta 2010/11 home kit",
+    "season": "2010/11",
+    "type": "HOME",
+    "referenceUrl": "https://en.wikipedia.org/w/index.php?oldid=1388491369",
+    "wikiKit": {
+     "pattern": "_blackstripes4",
+     "body": "0079cf",
+     "left": "000000",
+     "right": "000000",
+     "shorts": "000000",
+     "socks": "000000"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-kit-ca13b639ea53b06326812fa9",
+   "value": {
+    "name": "Atalanta 2010/11 away kit",
+    "season": "2010/11",
+    "type": "AWAY",
+    "referenceUrl": "https://en.wikipedia.org/w/index.php?oldid=1388491369",
+    "wikiKit": {
+     "pattern": "_blackbluerightsash",
+     "body": "ffffff",
+     "left": "0099ff",
+     "right": "0099ff",
+     "shorts": "ffffff",
+     "socks": "ffffff"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-kit-87d6557b0f6f20ffbd6730a7",
+   "value": {
+    "name": "Atalanta 2010/11 third kit",
+    "season": "2010/11",
+    "type": "THIRD",
+    "referenceUrl": "https://en.wikipedia.org/w/index.php?oldid=1388491369",
+    "wikiKit": {
+     "pattern": "_atalantacm10",
+     "body": "ffffff",
+     "left": "0099ff",
+     "right": "0099ff",
+     "shorts": "000000",
+     "socks": "000000"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-270de751fac29f54f5cc94e2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-17",
+   "approvedAt": "2026-12-17",
    "approvedBy": "automated:daily-research-single-source"
   }
  ]

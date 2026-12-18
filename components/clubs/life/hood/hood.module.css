@@ -878,6 +878,7 @@
 
 /* the match's clock on the glass: the minute only, never a score */
 .lgMatchClock { position: absolute; inset-block-start: calc(64px + var(--lg-safe-t, 0px)); inset-inline-end: 12px; padding: 4px 10px; border-radius: 12px; font-family: var(--lg-head); font-size: 1rem; letter-spacing: .05em; font-variant-numeric: tabular-nums; pointer-events: none; }
+.lgMatchClock small { display: block; font-size: .62rem; letter-spacing: .12em; text-transform: uppercase; opacity: .78; border-block-start: 1px dashed currentColor; margin-block-start: 2px; padding-block-start: 2px; }
 @media (min-width: 900px) { .lgMatchClock { inset-block-start: 24px; inset-inline-end: 24px; } }
 
 /* the goal's line: the title of the goal film, large, from the first shot to the last */
@@ -1002,6 +1003,7 @@
 .lgEndBody { display: grid; gap: 18px; max-inline-size: 560px; margin-inline: auto; }
 .lgEndText { display: grid; gap: 10px; }
 .lgEndLine { margin: 0; font-size: 1.125rem; line-height: 1.4; }
+.lgEndBecame { margin: 0; font-size: .8125rem; letter-spacing: .12em; text-transform: uppercase; color: var(--lg-cream-dim); }
 .lgEndNight { margin: 0; font-size: .875rem; color: var(--lg-cream-dim); }
 .lgEndActs { display: flex; flex-wrap: wrap; gap: 8px; }
 .lgEndBtn { min-block-size: 44px; padding-inline: 18px; border-radius: 999px; border: 1px solid var(--lg-line); background: transparent; color: var(--lg-cream); font-weight: 600; }
@@ -1244,3 +1246,172 @@
 .lgWhat button[data-primary='true'] { background: var(--lg-accent); color: var(--lg-on-accent); border-color: transparent; }
 @media (min-width: 900px) { .lgWhat { inset-inline: 24px auto; inline-size: 380px; inset-block-start: calc(var(--lg-safe-t) + 104px); } }
 @keyframes lgWhatIn { from { opacity: 0; transform: translateY(-6px); } }
+
+/* U33 — Settings: stacked tabs on a phone (a wrapping strip above the section), side tabs on a desktop */
+.lgSetWrap { display: grid; gap: 14px; max-inline-size: 52rem; }
+.lgSetTabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.lgSetTabs button { min-block-size: 44px; padding-inline: 14px; border-radius: 999px; border: 1px solid var(--lg-line); background: color-mix(in srgb, var(--lg-cream) 6%, transparent); font-family: var(--lg-head); font-size: .95rem; letter-spacing: .05em; text-transform: uppercase; }
+.lgSetTabs button[aria-selected='true'] { background: var(--lg-accent); color: var(--lg-on-accent); border-color: transparent; }
+.lgSetTabs button:focus-visible { outline: 2px solid var(--lg-cream); outline-offset: 2px; }
+@media (min-width: 900px) {
+  .lgSetWrap { grid-template-columns: 14rem 1fr; align-items: start; gap: 28px; }
+  .lgSetTabs { flex-direction: column; flex-wrap: nowrap; position: sticky; inset-block-start: 12px; }
+  .lgSetTabs button { border-radius: 12px; text-align: start; min-block-size: 52px; }
+}
+@media (prefers-reduced-motion: no-preference) { .lgSetTabs button { transition: background-color .2s, color .2s; } }
+
+/* U11 — People & work: tabs on a phone, three columns on a desktop */
+.lgPwTabs { display: flex; gap: 6px; }
+.lgPwTabs button { flex: 1; min-block-size: 44px; border-radius: 999px; border: 1px solid var(--lg-line); background: transparent; font-family: var(--lg-head); letter-spacing: .05em; text-transform: uppercase; }
+.lgPwTabs button[aria-selected='true'] { background: var(--lg-accent); color: var(--lg-on-accent); border-color: transparent; }
+.lgPwCols { display: grid; gap: 14px; }
+.lgPwCol[data-on='false'] { display: none; }
+.lgPwCol > h3 { display: none; }
+.lgPwList { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.lgPwList li { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; min-block-size: 44px; padding-block: 6px; border-block-end: 1.5px dotted var(--lg-line); }
+.lgPwList small { opacity: .85; text-align: end; }
+.lgPwList small[data-tone='down'] { opacity: .65; }
+@media (min-width: 900px) {
+  .lgPwTabs { display: none; }
+  .lgPwCols { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .lgPwCol[data-on='false'] { display: block; }
+  .lgPwCol > h3 { display: block; }
+}
+
+/* U38 — career desk: stacked cards on a phone (one step at a time), a three-column ledger on a desktop */
+.lgDeskCols { display: grid; gap: 14px; }
+.lgDeskCol { display: grid; gap: 8px; align-content: start; }
+.lgDeskCol[data-on='false'] { display: none; }
+.lgDeskLedger { display: grid; gap: 4px; margin: 0; }
+.lgDeskLedger div { display: flex; justify-content: space-between; gap: 10px; min-block-size: 44px; align-items: center; border-block-end: 1.5px dotted var(--lg-line); }
+.lgDeskLedger dd { margin: 0; font-family: var(--lg-head); font-size: 1.2rem; }
+.lgDeskCheck { display: flex; align-items: center; gap: 10px; min-block-size: 48px; padding-inline: 4px; border: 0; background: transparent; text-align: start; }
+.lgDeskCheck i { inline-size: 22px; block-size: 22px; border-radius: 6px; border: 2px solid var(--lg-line); flex: none; }
+.lgDeskCheck[aria-checked='true'] i { background: var(--lg-accent); border-color: var(--lg-accent); }
+.lgDeskStep { display: inline-flex; align-items: center; gap: 10px; }
+.lgDeskStep button { min-block-size: 48px; min-inline-size: 48px; border-radius: 999px; border: 1px solid var(--lg-line); background: transparent; font-size: 1.4rem; }
+.lgDeskStep output { min-inline-size: 3ch; text-align: center; font-family: var(--lg-head); font-size: 1.3rem; }
+.lgDeskDecline { min-block-size: 48px; border: 1px solid var(--lg-line); border-radius: 999px; background: transparent; padding-inline: 16px; justify-self: start; }
+@media (min-width: 900px) {
+  .lgDeskCols { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .lgDeskCol[data-on='false'] { display: grid; opacity: .72; }
+}
+
+/* rows and notes set on the card's paper (U11, U38): ink, not cream */
+.lgPwTabs, .lgPwCols, .lgDeskCols { --lg-line: color-mix(in srgb, var(--lg-ink) 26%, transparent); }
+.lgPwCols .lgNote, .lgDeskCols .lgNote, .lgOnPaper { color: inherit; opacity: .78; font-size: .9rem; }
+.lgDeskCols .lgRow { background: none; border: 0; border-block-end: 1.5px dotted var(--lg-line); border-radius: 0; box-shadow: none; padding-inline: 2px; }
+.lgDeskCols .lgRow > span { font-size: 1rem; }
+.lgPwCol > h3, .lgDeskCol > h3 { color: inherit; opacity: .7; }
+.lgPwWho { display: grid; gap: 2px; min-inline-size: 0; }
+.lgPwWho em { font-style: normal; font-size: .82rem; opacity: .75; line-height: 1.3; }
+
+/* the documentary prologue (owner, 14.12.2026): the first time, graded and slated like a film from a family archive */
+.lgCine[data-style='docu'] canvas { filter: sepia(.38) saturate(.72) contrast(1.06) brightness(.96); }
+.lgCine[data-style='docu']::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .16; mix-blend-mode: overlay;
+  background-image: repeating-radial-gradient(circle at 30% 40%, color-mix(in srgb, var(--lg-cream) 60%, transparent) 0 1px, transparent 1px 3px); }
+@media (prefers-reduced-motion: no-preference) { .lgCine[data-style='docu']::after { animation: lgGrain .35s steps(3) infinite; } }
+@keyframes lgGrain { 0% { background-position: 0 0; } 50% { background-position: 7px -5px; } 100% { background-position: -4px 6px; } }
+.lgDocuSlate { position: absolute; inset-inline-start: clamp(16px, 5vw, 48px); inset-block-start: clamp(56px, 12vh, 120px); display: grid; gap: 4px; margin: 0; color: var(--lg-cream);
+  text-shadow: 0 2px 10px color-mix(in srgb, var(--life-scene-black) 70%, transparent); pointer-events: none; }
+.lgDocuSlate b { font-family: var(--lg-head); font-size: clamp(2.4rem, 11vw, 4.6rem); line-height: .9; letter-spacing: .02em; }
+.lgDocuSlate span { font-family: var(--lg-head); font-size: clamp(.9rem, 3.6vw, 1.2rem); letter-spacing: .18em; text-transform: uppercase; opacity: .9; }
+@media (prefers-reduced-motion: no-preference) { .lgDocuSlate { animation: lgSlate 6s ease forwards; } }
+@keyframes lgSlate { 0% { opacity: 0; } 12% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; } }
+.lgFilmMemory { position: absolute; inset-inline-end: clamp(12px, 4vw, 32px); inset-block-start: clamp(56px, 10vh, 96px); margin: 0; padding: 4px 10px; border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--lg-cream) 45%, transparent); color: var(--lg-cream); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; opacity: .82; pointer-events: none; }
+
+/* FIRST TIME HERE (firstUse.ts): one line over whatever is open, at the top, a tap to put away; never a card */
+.lgFirst { position: fixed; z-index: 72; inset-inline: 12px; inset-block-start: calc(var(--lg-safe-t) + 10px); margin-inline: auto; max-inline-size: 30rem; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; padding-block: 10px; padding-inline: 14px 8px; border-radius: 12px; background: var(--lg-paper); color: var(--lg-ink); box-shadow: 0 14px 30px -14px color-mix(in srgb, var(--life-scene-black) 80%, transparent); animation: lgFirstIn 420ms cubic-bezier(.2, .8, .2, 1) both; }
+.lgFirst b { grid-column: 1; font-family: var(--lg-head); font-weight: 400; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; opacity: .7; }
+.lgFirst span { grid-column: 1; font-size: .95rem; line-height: 1.35; }
+.lgFirst button { grid-column: 2; grid-row: 1 / span 2; min-inline-size: 64px; padding-inline: 12px; border: 1.5px solid var(--lg-ink); border-radius: 999px; background: none; color: inherit; font-family: var(--lg-head); letter-spacing: .04em; cursor: pointer; }
+@keyframes lgFirstIn { from { opacity: 0; transform: translateY(-8px); } }
+@media (prefers-reduced-motion: reduce) { .lgFirst { animation: none; } }
+@media (min-width: 900px) { .lgFirst { inset-inline: auto 24px; inset-block-start: auto; inset-block-end: 24px; } }
+
+/* the narrator (story/narrator.ts): his line over the film, low on the picture, a voice and not a caption */
+.lgNarr { position: absolute; inset-inline: 0; inset-block-end: calc(11vh + 64px + var(--lg-safe-b)); margin: 0 auto; inline-size: fit-content; max-inline-size: min(100% - 32px, 38rem); padding: 8px 14px; border-radius: 4px; background: color-mix(in srgb, var(--life-scene-black) 62%, transparent); color: var(--lg-cream); font-family: var(--font-courier), ui-monospace, monospace; font-style: italic; font-weight: 600; font-size: clamp(1.02rem, 4vw, 1.25rem); line-height: 1.45; text-align: center; text-shadow: 0 2px 10px color-mix(in srgb, var(--life-scene-black) 85%, transparent); animation: lgNarrIn 1.2s var(--lg-ease) both; }
+@keyframes lgNarrIn { from { opacity: 0; letter-spacing: .02em; } to { opacity: 1; letter-spacing: 0; } }
+@media (prefers-reduced-motion: reduce) { .lgNarr { animation: none; } }
+
+/* THE CUT (film.ts → FilmFx; owner 15.12.2026: edited like Trainspotting, City of God, Forrest Gump, The Last Dance).
+   The grade lies over the street's own picture (backdrop-filter), so every change to the game's look is in the films too. */
+.lgGrade { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+.lgGrade[data-grade='super8'] { backdrop-filter: sepia(.32) saturate(1.18) contrast(1.06) brightness(1.04); background: radial-gradient(ellipse at center, transparent 52%, color-mix(in srgb, var(--life-scene-black) 55%, transparent) 100%); }
+.lgGrade[data-grade='archive'] { backdrop-filter: grayscale(.55) contrast(1.28) brightness(.96); background: radial-gradient(ellipse at center, transparent 48%, color-mix(in srgb, var(--life-scene-black) 65%, transparent) 100%); }
+.lgGrade[data-grade='raw'] { backdrop-filter: saturate(1.12) contrast(1.12); }
+/* the grain: a moving dither of tiny dots, never still */
+.lgGrade i { position: absolute; inset: -10%; opacity: .07; background-image: radial-gradient(color-mix(in srgb, var(--lg-cream) 70%, transparent) .6px, transparent .8px), radial-gradient(color-mix(in srgb, var(--life-scene-black) 80%, transparent) .6px, transparent .8px); background-size: 3px 3px, 4px 4px; background-position: 0 0, 1px 2px; mix-blend-mode: overlay; animation: lgDrift 9s linear infinite; }
+.lgGrade[data-grade='super8'] i { opacity: .1; }
+/* (a slow drift, never a flicker: owner 16.12.2026 "it flickers") */
+@keyframes lgDrift { from { transform: translate(0, 0); } to { transform: translate(-4%, 3%); } }
+/* a burnt frame at the cut (a splice), then gone */
+.lgFlash { position: absolute; inset: 0; pointer-events: none; z-index: 3; background: var(--lg-cream); animation: lgFlashOut .22s steps(2, jump-end) both; }
+@keyframes lgFlashOut { from { opacity: .92; } to { opacity: 0; } }
+/* the whip: the picture comes in smeared from a side */
+.lgWhip { position: absolute; inset: 0; pointer-events: none; z-index: 1; backdrop-filter: blur(14px); animation: lgWhipOut .28s var(--lg-ease) both; }
+@keyframes lgWhipOut { from { opacity: 1; } to { opacity: 0; } }
+/* the freeze: the frame stops hard (desaturated, crushed), the name is stamped in (Trainspotting) */
+.lgFreeze { position: absolute; inset: 0; pointer-events: none; z-index: 1; backdrop-filter: grayscale(.7) contrast(1.35) brightness(1.02); animation: lgFreezeIn .12s steps(1) both; }
+@keyframes lgFreezeIn { from { backdrop-filter: none; } }
+.lgStamp { position: absolute; z-index: 4; inset-inline-start: 6vw; inset-block-end: calc(11vh + 24px); margin: 0; color: var(--lg-cream); font-family: var(--mag-display); font-size: clamp(2.6rem, 13vw, 6.5rem); line-height: .9; letter-spacing: .01em; text-transform: uppercase; text-shadow: 0 3px 0 color-mix(in srgb, var(--life-scene-black) 70%, transparent); animation: lgStampIn .18s cubic-bezier(.2, 1.6, .4, 1) both; }
+@keyframes lgStampIn { from { transform: scale(1.35); opacity: 0; } to { transform: none; opacity: 1; } }
+/* the chapter card (City of God): two lines, the act and its question, over the moving picture */
+.lgChapter { position: absolute; z-index: 4; inset-inline: 6vw; inset-block-start: calc(11vh + 18px); margin: 0; display: flex; flex-direction: column; gap: 6px; color: var(--lg-cream); text-transform: uppercase; text-shadow: 0 2px 14px color-mix(in srgb, var(--life-scene-black) 80%, transparent); }
+.lgChapter span[data-n='0'] { font-family: var(--mag-condensed); font-size: clamp(.95rem, 4vw, 1.3rem); letter-spacing: .32em; animation: lgChapIn .5s var(--lg-ease) both; }
+.lgChapter span[data-n='1'] { font-family: var(--mag-display); font-size: clamp(2rem, 10vw, 4.6rem); line-height: .95; animation: lgChapIn .6s .25s var(--lg-ease) both; }
+@keyframes lgChapIn { from { opacity: 0; transform: translateY(10px); letter-spacing: .5em; } }
+@media (prefers-reduced-motion: reduce) { .lgGrade i, .lgFlash, .lgWhip, .lgStamp, .lgChapter span { animation: none; } .lgFlash, .lgWhip { display: none; } }
+
+/* Keep walking subtitles above the actor. Film subtitles keep their own composition. */
+.lgRoot[data-screen='playing'] .lgNarr {
+  inset-block-start: calc(var(--lg-safe-t) + clamp(132px, 22vh, 185px));
+  inset-block-end: auto;
+  max-inline-size: min(88%, 34rem);
+  text-align: center;
+  pointer-events: none;
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .lgRoot[data-screen='playing'] .lgNarr {
+    inset-block-start: auto;
+    inset-block-end: calc(var(--lg-safe-b) + 10px);
+    max-inline-size: 42%;
+    font-size: .9rem;
+  }
+}
+
+/* Keep the portrait, name and close control inside the scroll surface. */
+.lgTalk[data-city='true'] {
+  max-block-size:calc(100dvh - var(--lg-safe-t) - var(--lg-safe-b) - 48px);
+  grid-template-columns:minmax(0,1fr);grid-auto-rows:max-content;overflow:auto;
+  overscroll-behavior:contain;touch-action:pan-y;padding:6px;scroll-padding:8px;
+  inset-inline:max(6px,env(safe-area-inset-left)) max(6px,env(safe-area-inset-right));
+  inset-block-end:calc(8px + var(--lg-safe-b));overflow-wrap:anywhere;
+}
+.lgTalk[data-city='true'] .lgTalkBox {
+  display:grid;grid-template-columns:auto minmax(0,1fr) 48px;align-items:center;
+  gap:8px;margin:0;padding:10px 12px 14px;min-inline-size:0;
+}
+.lgTalk[data-city='true'] .lgTalkBox .lgPortrait2 {
+  position:relative;inset:auto;inline-size:clamp(48px,12vw,80px);
+  block-size:clamp(54px,14vw,92px);border-radius:10px;
+}
+.lgTalk[data-city='true'] .lgTalkBox .lgPlate {
+  position:static;justify-self:start;max-inline-size:100%;box-sizing:border-box;
+  padding:6px 8px;white-space:normal;line-height:1.15;letter-spacing:.035em;
+  font-size:clamp(1rem,3vw,1.35rem);
+}
+.lgTalk[data-city='true'] .lgLeave {position:static;inline-size:48px;block-size:48px}
+.lgTalk[data-city='true'] .lgTalkBox .lgTalkText,
+.lgTalk[data-city='true'] .lgTalkBox > button:not(.lgLeave),
+.lgTalk[data-city='true'] .lgTapHint {grid-column:1/-1;min-block-size:0;white-space:normal}
+.lgTalk[data-city='true'] .lgTalkBox .lgTalkText {font:500 clamp(1rem,2.2vw,1.25rem)/1.42 var(--lg-body)}
+.lgTalk[data-city='true'] .lgChoices {margin:0;grid-template-columns:minmax(0,1fr)}
+.lgTalk[data-city='true'] button {min-block-size:48px;white-space:normal;overflow-wrap:anywhere}
+.lgTalk[data-city='true'] .lgChoice span {min-inline-size:0}
+.lgRoot[data-district='true'] .lgCap {max-inline-size:min(13.5rem,80vw);overflow-wrap:anywhere;white-space:normal}
+@media (max-height:500px){
+  .lgTalk[data-city='true'] {max-block-size:calc(100dvh - var(--lg-safe-t) - var(--lg-safe-b) - 20px)}
+  .lgTalk[data-city='true'] .lgTalkBox .lgPortrait2 {inline-size:48px;block-size:50px}
+}

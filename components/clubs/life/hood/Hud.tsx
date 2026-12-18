@@ -25,7 +25,7 @@ export type HudRefs = {arrow: MutableRefObject<HTMLElement | null>; dist: Mutabl
 export const RING_R = 47, RING_LEN = 2 * Math.PI * RING_R
 
 export type HudProps = {
-  w: W; refs: HudRefs; hidden: boolean; touch: boolean; cam: 'chase' | 'eyes'; sprintOn: boolean; ghost: boolean; onCoachOk: () => void
+  w: W; refs: HudRefs; hidden: boolean; touch: boolean; cam: 'chase' | 'eyes'; sprintOn: boolean; /** the child's bicycle (and later the scooter): one tap swaps how he gets about */ ride?: {mode: string; onNext: () => void}; ghost: boolean; onCoachOk: () => void
   kicker: string; objective: string; free: boolean; hasTarget: boolean
   place: string | null; banner: Banner | null; near: string | null; cash: number
   /** the objective is the notebook's door */ onNotebook?: () => void
@@ -165,6 +165,7 @@ export function Hud(p: HudProps) {
       {/* ── the thumb arc ── */}
       <div className={ui.thumbs}>
         {p.near && <div className={ui.glass + ' ' + ui.reach} role="status">{p.touch ? <i aria-hidden="true"><Icon n="talk" /></i> : <kbd>{HOTKEYS.talk}</kbd>}<span>{p.near}</span></div>}
+        {p.ride && <button type="button" className={ui.glass + ' ' + ui.iconBtn + ' ' + ui.ride + ' min-h-tap'} data-life="hood-ride" data-mode={p.ride.mode} aria-pressed={p.ride.mode !== 'walk'} aria-label={w('hood.ride.hud', {mode: w(`hood.ride.${p.ride.mode}`)})} onClick={p.ride.onNext}><Icon n={p.ride.mode === 'walk' ? 'sprint' : 'bike'} /><span aria-hidden="true">{w(`hood.ride.${p.ride.mode}`)}</span></button>}
         <div className={ui.acts + (p.touch ? '' : ' ' + ui.glass)} data-touch={p.touch} role="toolbar" aria-label={w('hud.keys.title')}>
           {acts.map(id => (
             <button key={id} type="button" className={ui.act + ' min-h-tap'} data-act={id} data-id={id} data-state={id === 'cam' && p.cam === 'eyes' ? 'on' : id === 'talk' && !p.near ? 'locked' : id === 'sprint' && p.sprintOn ? 'on' : 'ready'}

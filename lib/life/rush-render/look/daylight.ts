@@ -19,6 +19,7 @@ type LitMaterial = THREE.Material & {color?: THREE.Color; emissive?: THREE.Color
 
 export type DaylightCtx = {
   streetLight?: boolean
+  pilotCity?: boolean
   scene: THREE.Scene; renderer: THREE.WebGLRenderer
   /** the dome's material (look/dusk.ts `skyMaterial`) */
   sky: THREE.ShaderMaterial
@@ -59,6 +60,7 @@ const dir = (az: number, el: number, out: THREE.Vector3) => out.set(Math.sin(rad
 export function createDaylight(x: DaylightCtx): Daylight {
   const seen = new WeakMap<THREE.Material, Tracked>(), list: {m: LitMaterial; t: Tracked}[] = []
   const plates: {m: THREE.ShaderMaterial; grade: THREE.Vector3 | null; mix: number | null}[] = [], plateSeen = new WeakSet<THREE.Material>()
+  const bounce = new THREE.Color('#a5988d')
   const lampBase = x.lamps.map(l => l.intensity), gateBase = x.gate?.intensity ?? 0, fixedBase = (x.fixed ?? []).map(l => l.intensity)
   const wetBase = x.wet.map(m => ({base: Number(m.uniforms.uBase?.value ?? 0), pud: Number(m.uniforms.uPud?.value ?? 0)}))
   const sun = new THREE.Vector3(), tmp = new THREE.Color(), fogC = new THREE.Color()
@@ -137,6 +139,13 @@ export function createDaylight(x: DaylightCtx): Daylight {
     x.key.intensity *= 1 + 0.06 * daylight
     dir(light.sunAz, light.sunEl, sun).multiplyScalar(32)
     x.renderer.toneMappingExposure = light.exposure
+    if (x.pilotCity) {
+      // Soft skylight in narrow streets. Preserve the direction of the sun and the night cycle.
+      x.hemi.intensity += .26 + .14 * light.night
+      x.hemi.groundColor.lerp(bounce,.34)
+      x.key.intensity *= 1 - .16 * daylight
+      x.renderer.toneMappingExposure *= 1 + .06 * light.night
+    }
     x.scene.environmentIntensity = light.env
     x.grade.uNight.value = light.night
     bloomBase = light.bloom

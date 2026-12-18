@@ -27,7 +27,7 @@ export function Brand({w, mark}: {w: W; mark?: string | null}) {
   return <span className={css.lgBrandMark} data-mark={!!mark}>{mark && <img src={mark} alt="" width={26} height={26} decoding="async" />}{w(mark ? 'hood.brand.game' : 'hood.brand')}</span>
 }
 
-export function Title({w, mark, crest, club, clubHref, hasSave, saveName, onContinue, onNew, onSettings, cloud, onCloud}: {w: W; mark?: string | null; crest?: string | null; club: string; clubHref: string; hasSave: boolean; saveName: string; onContinue: () => void; onNew: () => void; onSettings: () => void; /** the account (cloud.ts): off in a build without one, out = offer sign-in, in = saved to it */ cloud?: 'off' | 'out' | 'in'; onCloud?: () => void}) {
+export function Title({w, mark, crest, club, clubHref, hasSave, saveName, onContinue, onNew, onSettings, cloud, onCloud, install}: {w: W; mark?: string | null; crest?: string | null; club: string; clubHref: string; hasSave: boolean; saveName: string; onContinue: () => void; onNew: () => void; onSettings: () => void; /** the account (cloud.ts): off in a build without one, out = offer sign-in, in = saved to it */ cloud?: 'off' | 'out' | 'in'; onCloud?: () => void; /** install LIFE as its own app (components/pwa), shown only where the browser can */ install?: React.ReactNode}) {
   const first = useRef<HTMLButtonElement | null>(null)
   useEffect(() => { first.current?.focus({preventScroll: true }) }, [])
   let i = 0
@@ -43,9 +43,10 @@ export function Title({w, mark, crest, club, clubHref, hasSave, saveName, onCont
         {hasSave && <button ref={first} type="button" className={css.lgBtn + ' ' + css.lgIn} data-primary="true" style={{'--i': 4 + i++} as React.CSSProperties} onClick={onContinue}>{w('hood.title.continue')}<Icon n="chevron" /></button>}
         <button ref={hasSave ? undefined : first} type="button" className={css.lgBtn + ' ' + css.lgIn} data-primary={!hasSave} style={{'--i': 4 + i++} as React.CSSProperties} onClick={onNew}>{w('hood.title.new')}<Icon n="chevron" /></button>
         <button type="button" className={css.lgBtn + ' ' + css.lgIn} style={{'--i': 4 + i++} as React.CSSProperties} onClick={onSettings}>{w('hood.title.settings')}<Icon n="chevron" /></button>
+        {install}
         <Link href={clubHref} className={css.lgBtn + ' ' + css.lgIn} data-quiet="true" style={{'--i': 4 + i++, textDecoration: 'none'} as React.CSSProperties}>{w('hood.title.club')}<Icon n="back" /></Link>
       </div>
-      <p className={css.lgFoot}>{hasSave && saveName ? w('hood.title.saved', {name: saveName}) : ''}</p>
+      <p className={css.lgFoot} data-life="hood-title-foot">{hasSave ? [saveName ? w('hood.title.saved', {name: saveName}) : '', w('hood.title.continue.sub')].filter(Boolean).join(' · ') : ''}</p>
       <CloudLine w={w} cloud={cloud} onCloud={onCloud} />
     </section>
   )
@@ -98,11 +99,11 @@ export function Cinematic({lines, w, reduced, onBeat, onDone, ms = 2800}: {lines
   )
 }
 
-export function Pause({w, mark, crest, club, name, thought, onResume, onMap, onBag, onCupboard, onSettings, onHelp, onQuit, cloud, onCloud}: {cloud?: 'off' | 'out' | 'in'; onCloud?: () => void; w: W; mark?: string | null; crest?: string | null; club: string; name: string; /** the one line he leaves with (resume.ts → thoughtOf) */ thought?: string | null; onResume: () => void; onMap: () => void; onBag: () => void; onCupboard?: () => void; onSettings: () => void; onHelp: () => void; onQuit: () => void}) {
+export function Pause({w, mark, crest, club, name, thought, captions, onCaptions, welcome, onResume, onMap, onBag, onCupboard, onSettings, onHelp, onQuit, cloud, onCloud, unsaved = false, onShops, onPhoto, onPeople}: {/** back from another tab or app (GOLD 27) */ welcome?: boolean; /** U10: captions and visual sound cues, one tap */ captions?: boolean; onCaptions?: () => void; /** U11: people & work */ onPeople?: () => void; /** U13: the shops, as places to walk to */ onShops?: () => void; /** U27: photo mode */ onPhoto?: () => void; /** the last checkpoint did not reach this device's storage: never say saved (GOLD U34) */ unsaved?: boolean; cloud?: 'off' | 'out' | 'in'; onCloud?: () => void; w: W; mark?: string | null; crest?: string | null; club: string; name: string; /** the one line he leaves with (resume.ts → thoughtOf) */ thought?: string | null; onResume: () => void; onMap: () => void; onBag: () => void; onCupboard?: () => void; onSettings: () => void; onHelp: () => void; onQuit: () => void}) {
   useHoldLane()
   const first = useRef<HTMLButtonElement | null>(null)
   useEffect(() => { first.current?.focus({preventScroll: true}) }, [])
-  const items: [string, () => void, 'chevron' | 'map' | 'bag' | 'back', boolean?][] = [[w('hood.pause.resume'), onResume, 'chevron', true], [w('hood.pause.map'), onMap, 'map'], [w('hood.pause.bag'), onBag, 'bag'], ...(onCupboard ? [[w('hood.pause.cupboard'), onCupboard, 'chevron'] as [string, () => void, 'chevron']] : []), [w('hood.pause.settings'), onSettings, 'chevron'], [w('hood.pause.help'), onHelp, 'chevron'], [w('hood.pause.quit'), onQuit, 'back']]
+  const items: [string, () => void, 'chevron' | 'map' | 'bag' | 'back', boolean?][] = [[w('hood.pause.resume'), onResume, 'chevron', true], [w('hood.pause.map'), onMap, 'map'], [w('hood.pause.bag'), onBag, 'bag'], ...(onCupboard ? [[w('hood.pause.cupboard'), onCupboard, 'chevron'] as [string, () => void, 'chevron']] : []), ...(onPeople ? [[w('hood.pause.people'), onPeople, 'chevron'] as [string, () => void, 'chevron']] : []), ...(onShops ? [[w('hood.pause.shops'), onShops, 'chevron'] as [string, () => void, 'chevron']] : []), ...(onPhoto ? [[w('hood.pause.photo'), onPhoto, 'chevron'] as [string, () => void, 'chevron']] : []), ...(onCaptions ? [[w(captions ? 'hood.pause.captions.on' : 'hood.pause.captions.off'), onCaptions, 'chevron'] as [string, () => void, 'chevron']] : []), [w('hood.pause.settings'), onSettings, 'chevron'], [w('hood.pause.help'), onHelp, 'chevron'], [w('hood.pause.quit'), onQuit, 'back']]
   return (
     <section className={css.lgScreen + ' ' + css.lgPause} data-solid="true" aria-label={w('hood.pause.title')} data-life="hood-pause">
       <div className={css.lgPauseHead}><Brand w={w} mark={mark} /><h1 className={css.lgH1}>{w('hood.pause.title')}</h1><p className={css.lgClub} data-crest={!!crest} style={{margin: 0}}>{crest && <img src={crest} alt="" width={34} height={34} decoding="async" />}{[club, name].filter(Boolean).join(' · ')}</p></div>
@@ -110,7 +111,8 @@ export function Pause({w, mark, crest, club, name, thought, onResume, onMap, onB
         {items.map(([label, fn, icon, primary], i) => <button key={label} ref={i === 0 ? first : undefined} type="button" className={css.lgBtn} data-primary={!!primary} style={{'--i': i} as React.CSSProperties} onClick={fn}>{label}<Icon n={icon} /></button>)}
       </div>
       {thought && <p className={css.lgThought} data-life="hood-thought"><small>{w('hood.thought.kicker')}</small>{thought}</p>}
-      <p className={css.lgSaved}>{w('hood.pause.saved')}</p>
+      {welcome && <p className={css.lgSaved} role="status" data-life="hood-welcome">{w('hood.pause.welcome')}</p>}
+      <p className={css.lgSaved} data-life="hood-saved" data-unsaved={unsaved || undefined}>{w(unsaved ? 'hood.pause.unsaved' : 'hood.pause.saved')}</p>
       <CloudLine w={w} cloud={cloud} onCloud={onCloud} />
     </section>
   )
@@ -134,30 +136,69 @@ function Switch({label, on, onChange, w}: {label: string; on: boolean; onChange:
   )
 }
 
-export function Settings({w, s, quality, onChange, onBack, children}: {w: W; s: HoodSettings; quality: 'lite' | 'high'; onChange: (s: HoodSettings) => void; onBack: () => void; /** more rows of his own (HudSettings) */ children?: ReactNode}) {
+/** U33 — Settings: five sections (Controls / Graphics / Audio / Accessibility / Keep screen awake), stacked tabs on a phone,
+ *  side tabs on a desktop; arrows move between tabs, every row is one tap */
+export const SETTINGS_TABS = ['controls', 'graphics', 'audio', 'access', 'awake'] as const
+export type SettingsTab = typeof SETTINGS_TABS[number]
+
+export function Settings({w, s, quality, onChange, onBack, hud, keys}: {w: W; /** Controls: his own keys (KeyBindsRow) */ keys?: ReactNode; s: HoodSettings; quality: 'lite' | 'high'; onChange: (s: HoodSettings) => void; onBack: () => void; /** his HUD rows for a tab (HudSettings) */ hud?: (part: 'controls' | 'graphics' | 'access') => ReactNode}) {
   useHoldLane()
+  const [tab, setTab] = useState<SettingsTab>('controls')
+  const tabsEl = useRef<HTMLDivElement>(null)
+  const onKey = (e: React.KeyboardEvent) => {
+    const i = SETTINGS_TABS.indexOf(tab)
+    const step = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0
+    const to = e.key === 'Home' ? 0 : e.key === 'End' ? SETTINGS_TABS.length - 1 : step ? (i + step + SETTINGS_TABS.length) % SETTINGS_TABS.length : -1
+    if (to < 0) return
+    e.preventDefault()
+    setTab(SETTINGS_TABS[to] ?? tab)
+    tabsEl.current?.querySelectorAll<HTMLButtonElement>('[role="tab"]')[to]?.focus()
+  }
   return (
     <section className={css.lgScreen + ' ' + css.lgPanelPage} data-solid="true" aria-label={w('hood.set.title')} data-life="hood-settings">
       <div className={css.lgBar}><button type="button" className={css.lgIconBtn} aria-label={w('hood.back')} onClick={onBack}><Icon n="back" /></button><span className={css.lgBrandMark}>{w('hood.brand')}</span><span style={{inlineSize: 44}} /></div>
       <h1 className={css.lgH1}>{w('hood.set.title')}</h1>
-      <div className={css.lgRows}>
-        <Switch w={w} label={w('hood.set.sound')} on={s.sound} onChange={v => onChange({...s, sound: v})} />
-        <div className={css.lgRow}><span id="lg-music">{w('hood.set.music')}</span>
-          <div className={css.lgSeg} role="radiogroup" aria-labelledby="lg-music">
-            {(['off', 'low', 'full'] as const).map(k => <button key={k} type="button" role="radio" aria-checked={Math.abs(s.music - MUSIC_STEPS[k]) < 0.05} disabled={!s.sound} onClick={() => onChange({...s, music: MUSIC_STEPS[k]})}>{w(`hood.set.music.${k}`)}</button>)}
-          </div>
+      <div className={css.lgSetWrap}>
+        <div ref={tabsEl} className={css.lgSetTabs} role="tablist" aria-label={w('hood.set.title')} onKeyDown={onKey}>
+          {SETTINGS_TABS.map(k => <button key={k} type="button" role="tab" id={`lg-set-tab-${k}`} aria-controls={`lg-set-${k}`} aria-selected={tab === k} tabIndex={tab === k ? 0 : -1} className="min-h-tap" data-life={`hood-set-tab-${k}`} onClick={() => setTab(k)}>{w(`hood.set.tab.${k}`)}</button>)}
         </div>
-        <Switch w={w} label={w('hood.set.invert')} on={s.invert} onChange={v => onChange({...s, invert: v})} />
-        <div className={css.lgRow}><span id="lg-quality">{w('hood.set.quality')}</span>
-          <div className={css.lgSeg} role="radiogroup" aria-labelledby="lg-quality">
-            <button type="button" role="radio" aria-checked={quality === 'lite'} onClick={() => onChange({...s, quality: 'lite'})}>{w('hood.set.lite')}</button>
-            <button type="button" role="radio" aria-checked={quality === 'high'} onClick={() => onChange({...s, quality: 'high'})}>{w('hood.set.high')}</button>
-          </div>
+        <div className={css.lgRows} role="tabpanel" id={`lg-set-${tab}`} aria-labelledby={`lg-set-tab-${tab}`} data-life={`hood-set-${tab}`}>
+          {tab === 'controls' && <>
+            <Switch w={w} label={w('hood.set.invert')} on={s.invert} onChange={v => onChange({...s, invert: v})} />
+            {hud?.('controls')}
+            {keys}
+          </>}
+          {tab === 'graphics' && <>
+            <div className={css.lgRow}><span id="lg-quality">{w('hood.set.quality')}</span>
+              <div className={css.lgSeg} role="radiogroup" aria-labelledby="lg-quality">
+                <button type="button" role="radio" aria-checked={quality === 'lite'} onClick={() => onChange({...s, quality: 'lite'})}>{w('hood.set.lite')}</button>
+                <button type="button" role="radio" aria-checked={quality === 'high'} onClick={() => onChange({...s, quality: 'high'})}>{w('hood.set.high')}</button>
+              </div>
+            </div>
+            {hud?.('graphics')}
+          </>}
+          {tab === 'audio' && <>
+            <Switch w={w} label={w('hood.set.sound')} on={s.sound} onChange={v => onChange({...s, sound: v})} />
+            <div className={css.lgRow}><span id="lg-music">{w('hood.set.music')}</span>
+              <div className={css.lgSeg} role="radiogroup" aria-labelledby="lg-music">
+                {(['off', 'low', 'full'] as const).map(k => <button key={k} type="button" role="radio" aria-checked={Math.abs(s.music - MUSIC_STEPS[k]) < 0.05} disabled={!s.sound} onClick={() => onChange({...s, music: MUSIC_STEPS[k]})}>{w(`hood.set.music.${k}`)}</button>)}
+              </div>
+            </div>
+          </>}
+          {tab === 'access' && <>
+            <Switch w={w} label={w('hood.set.reduced')} on={s.reduced} onChange={v => onChange({...s, reduced: v})} />
+            {hud?.('access')}
+            <p className={css.lgNote}>{w('hood.set.note.reduced')}</p>
+          </>}
+          {tab === 'awake' && <>
+            <Switch w={w} label={w('hood.set.awake')} on={s.keepAwake} onChange={v => onChange({...s, keepAwake: v})} />
+            <Switch w={w} label={w('hood.set.voices')} on={s.voices !== false} onChange={v => onChange({...s, voices: v})} />
+            <Switch w={w} label={w('hood.set.captions')} on={s.captions !== false} onChange={v => onChange({...s, captions: v})} />
+            <Switch w={w} label={w('hood.set.perf')} on={!!s.perf} onChange={v => onChange({...s, perf: v})} />
+            <p className={css.lgNote}>{w('hood.set.note.awake')}</p>
+          </>}
         </div>
-        <Switch w={w} label={w('hood.set.reduced')} on={s.reduced} onChange={v => onChange({...s, reduced: v})} />
       </div>
-      <p className={css.lgNote}>{w('hood.set.note')}</p>
-      {children}
     </section>
   )
 }
@@ -202,16 +243,25 @@ export type StoryCardView = {
   /** the paper the archive's line is printed on */
   paper?: string | null
   go: string
+  /** U17 · Remember: keep this aftermath among his memories (the cupboard); `done` once kept */
+  remember?: {label: string; done: boolean}
 }
 
 /** a chapter's title card, the aftermath, the end of a stage: the card system's chapter (card/Card.tsx) — the painted
  *  plate (or the street's film) behind under the floodlight, the title huge, the way on in the thumbs' reach */
-export function StoryCard({view, onGo, reduced = false}: {view: StoryCardView; onGo: () => void; reduced?: boolean}) {
+export function StoryCard({view, onGo, onRemember, reduced = false, extra}: {extra?: import('react').ReactNode; view: StoryCardView; onGo: () => void; onRemember?: () => void; reduced?: boolean}) {
+  // U17 on a keyboard: E keeps the memory
+  useEffect(() => {
+    if (!view.remember || view.remember.done || !onRemember) return
+    const key = (e: KeyboardEvent) => { if (!document.querySelector('dialog[data-life="club-break"][open]') && !e.repeat && e.key.toLowerCase() === 'e') { e.preventDefault(); e.stopImmediatePropagation(); onRemember() } }
+    window.addEventListener('keydown', key, true); return () => window.removeEventListener('keydown', key, true)
+  }, [view.remember, onRemember])
   return (
     <LgCard kind="chapter" label={view.title} kicker={view.kicker} title={view.title} plate={view.plate} film={view.film && !reduced ? view.film : null} life="hood-story"
       tone={view.kind === 'aftermath' ? 'warm' : 'note'} key={view.title}
-      actions={<CardBtn primary onClick={onGo}>{view.go}</CardBtn>}>
+      actions={<>{view.remember && onRemember && <CardBtn quiet onClick={onRemember} disabled={view.remember.done} life="hood-story-remember">{view.remember.label}</CardBtn>}<CardBtn primary onClick={onGo}>{view.go}</CardBtn></>}>
       {view.lines.map((l, i) => <p key={i}>{l}</p>)}
+      {extra}
       {view.art && <img className={css.lgStoryArt} src={view.art} alt="" decoding="async" />}
       {view.chips.length > 0 && <ul className={css.lgStoryChips}>{view.chips.map((c, i) => <li key={i} data-tone={c.tone}><small>{c.label}</small><b>{c.value}</b></li>)}</ul>}
       {view.archive && (

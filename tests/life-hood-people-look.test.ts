@@ -83,7 +83,8 @@ describe('the bodies are the canon\'s', () => {
     expect(headScale({height: 1.6}, {frac: 0.125, id: 'grandmother'})).toBeCloseTo(HEAD_FRAC.woman / 0.125 * 1.01, 5)
   })
   it('a named person wears no glasses the street hands out at random (Amit, Ofir, Batya: none in the canon)', () => {
-    expect(read('lib/life/rush-render/stage.ts')).toMatch(/glasses: \(o\.rank \?\? 2\) >= 2 && h % 6 === 0/)
+    // a cast-book person's own glasses (castWear.ts) are his; the random ones are the street's only
+    expect(read('lib/life/rush-render/stage.ts')).toMatch(/glasses: o\.glasses \?\? \(\(o\.rank \?\? 2\) >= 2 && h % 6 === 0\)/)
   })
   it('the neighbour is Ilan (an older man) until 1999 and Batya (a woman, 1.60 m) from 2000; the body follows the year', () => {
     expect(neighbourBody(1986)).toEqual({cast: 'grandfather', female: false, height: 1.72})

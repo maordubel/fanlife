@@ -80,7 +80,7 @@ function readTalk(s: TalkScript, pick: (n: number, keys: string[]) => number): {
 
 /** seconds between two things the player does in the stand (the card on three, the song, the camera) */
 const STAND_SKILL = 25
-export type PlaythroughOpts = {club: HoodClub; nights?: Record<string, ArchiveRef>; seed?: number; seconds?: number; feel?: boolean; born?: number | null; name?: string; pick?: 'first' | 'random'; /** stop as soon as this is true of the story (e.g. childhood done) */ until?: (play: StoryPlay) => boolean; /** a careless player: runs everywhere, ignores watchers and knocks (the slips still end every mission) */ careless?: boolean}
+export type PlaythroughOpts = {club: HoodClub; nights?: Record<string, ArchiveRef>; seed?: number; seconds?: number; feel?: boolean; born?: number | null; name?: string; pick?: 'first' | 'random'; /** a choice whose key holds one of these is taken first (a route through the opening) */ prefer?: string[]; /** stop as soon as this is true of the story (e.g. childhood done) */ until?: (play: StoryPlay) => boolean; /** a careless player: runs everywhere, ignores watchers and knocks (the slips still end every mission) */ careless?: boolean}
 
 export function playthrough(o: PlaythroughOpts): FeelReport {
   const seconds = o.seconds ?? 1800, seed = o.seed ?? 1, nights = o.nights ?? {}, r = rng(seed * 977 + 13)
@@ -103,7 +103,8 @@ export function playthrough(o: PlaythroughOpts): FeelReport {
     beats.push({t: now(), sim, k, what, walked: Math.round(sinceBeat), ...extra}); sinceBeat = 0
   }
   const readLines = (lines: string[]) => { talkLines += lines.length; for (const l of lines) repeats[l] = (repeats[l] ?? 0) + 1 }
-  const pick = (n: number, keys: string[]) => o.pick === 'random' ? Math.floor(r() * (keys.at(-1) === 'story.talk.later' ? n - 1 : n)) : 0
+  const pick = (n: number, keys: string[]) => { const i = o.prefer ? keys.findIndex(k => o.prefer!.some(w => k.includes(w))) : -1; return i >= 0 ? i : pickAny(n, keys) }
+  const pickAny = (n: number, keys: string[]) => o.pick === 'random' ? Math.floor(r() * (keys.at(-1) === 'story.talk.later' ? n - 1 : n)) : 0
 
   /* the front matter: title, name, the opening */
   screen += READ.title; beat('screen', 'title')

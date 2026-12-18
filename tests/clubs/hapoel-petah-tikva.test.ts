@@ -1,9 +1,11 @@
-import {describe,it,expect} from 'vitest'
+import {describe,it,expect,vi} from 'vitest'
 import raw from '@/tests/fixtures/hapoel-petah-tikva-core-m1.json'
 import {compilePack} from '@/lib/clubs/compiler'
 import {eligibleArchive} from '@/lib/clubs/archive'
 import {loadClub,resolveClubId} from '@/lib/clubs/resolver'
 import {REGISTRY} from '@/lib/master/registry'
+// these tests load whole club packs: on the CI runner they passed 5 s (red on main too, run 48736138894)
+vi.setConfig({testTimeout:120_000})
 const registry=REGISTRY.find(c=>c.id==='hapoel-petah-tikva')!
 describe('Hapoel Petah Tikva sourced core',()=>{
  it('keeps year-only honours in the archive and out of date-based games',()=>{

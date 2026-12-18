@@ -9,7 +9,7 @@
  *    glass-door drinks fridge from the 2000s, a crate stack and a newspaper rack. Every club; Athens keeps its periptero.
  *  · `dressPlaces` — the ground's street front (`bloomOldGates`, `approach`; `bloomNewPlaza` from 2019): pilasters,
  *    turnstile bays, ticket windows, two lattice floodlight masts; for Tel Aviv the old main stand's roof over the wall
- *    or the new ground's white perforated wrap and roof truss. Tel Aviv's bus canopy (`busStation`). Hapoel's hall
+ *    or the new ground's white perforated wrap and roof truss. Tel Aviv's bus canopy (`busStation`). The club hall
  *    (`ussExt`, `ussHall`): the worn hall under its green gabled roof and clerestory, and inside, the parquet, the
  *    raked red seats on three sides, the red trusses; the inside is drawn only when he is near its doors.
  * Every part of a place is one merged, vertex-coloured mesh (a draw or two a place); every colour through the club's
@@ -20,6 +20,9 @@ import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import type {VoxelSkin} from '@/lib/life/universal/skin'
 import type {Level} from '@/lib/life/rush/level'
 import type {PlacesLook} from '@/lib/life/hood/places/worker'
+import {hallStreet} from './hallStreet'
+import {buildHall} from './hallBowl'
+import type {HallFrame} from '../../hood/places/hallStory'
 import type {HallPlan} from '@/lib/life/hood/places/hall'
 import {label, shelfShade} from './wares'
 import {painted, signMarks} from './town'
@@ -142,7 +145,7 @@ export type PlacesCtx = {
   keep: Keep; banned: (hex: string) => boolean; rnd: () => number
   /** the floor the hall's people stand on (registered like every floor) */ floor: (m: THREE.MeshStandardMaterial) => THREE.MeshStandardMaterial
 }
-export type Places = {/** the hall's inside is drawn only while he is near it */ update(x: number, z: number): void; /** QA probe */ probe(): {gate: string; masts: number; canopy: boolean; hall: boolean; hallInside: boolean; bus: string | null}}
+export type Places = {/** the hall's inside is drawn only while he is near it */ update(x: number, z: number, frame?: HallFrame, time?: number): void; /** QA probe */ probe(): {gate: string; masts: number; canopy: boolean; hall: boolean; hallInside: boolean; bus: string | null}}
 
 export function dressPlaces(c: PlacesCtx): Places {
   const {level, keep, look} = c, hood = level.hood
@@ -225,21 +228,17 @@ export function dressPlaces(c: PlacesCtx): Places {
     if (look.busStop !== 'canopy') { const px = level.half + 0.6; solid.push([bx(px - 0.05, px + 0.05, 0.16, 2.6, bz - 3.05, bz - 2.95), '#4a4f56'], [bx(px - 0.03, px + 0.03, 2.2, 2.7, bz - 3.3, bz - 2.7), '#e9e4da']) }
   }
 
-  /* ---- Hapoel's hall (Ussishkin): outside always, inside near its doors ---- */
+  /* ---- Shared basketball hall: outside always, inside near its doors ---- */
   let inside: THREE.Group | null = null, hallAt: HallPlan | null = null
   const H = hood?.hall
-  if (H && look.hall === 'ussishkin') {
+  if (H) {
     hallAt = H
-    const {x0, x1} = H.lot, z0 = H.lot.z0, zf = H.frontZ, E = H.eaves, R = H.ridge, y = 0.16, T = 0.3, D = H.door
-    const wall = '#bdb4a3', wallDark = '#a39a89', roof = ok('#4f6b55', '#5d6266'), door = ok('#4a5a52', '#4a4f56'), zc = (z0 + zf) / 2, halfD = (zf - z0) / 2
+    const {x0, x1} = H.lot, z0 = H.lot.z0, zf = H.frontZ, E = H.eaves, R = H.ridge, T = 0.3, D = H.door
+    const wall = '#bdb4a3', roof = ok('#3c4941', '#434447'), zc = (z0 + zf) / 2, halfD = (zf - z0) / 2
     // the walls: the front, open at the doors; the back; the gables
     solid.push([bx(x0, D.x - D.w / 2, 0, E, zf - T, zf), wall], [bx(D.x + D.w / 2, x1, 0, E, zf - T, zf), wall], [bx(D.x - D.w / 2, D.x + D.w / 2, 3.6, E, zf - T, zf), wall], [bx(x0, x1, 0, E, z0, z0 + T), wall])
     solid.push([bx(x0, x0 + T, 0, E, z0, zf), wall], [bx(x1 - T, x1, 0, E, z0, zf), wall])
-    // the plinth and the weathering: darker at the foot, patches of old paint (faded colour, no words)
-    solid.push([bx(x0 - 0.05, x1 + 0.05, 0, 1.0, zf, zf + 0.06), wallDark])
-    for (let i = 0; i < 7; i++) { const px = x0 + 2 + c.rnd() * (x1 - x0 - 6), w = 1.5 + c.rnd() * 3, py = 1.4 + c.rnd() * 4
-      if (Math.abs(px + w / 2 - D.x) < D.w) continue
-      solid.push([bx(px, px + w, py, py + 0.8 + c.rnd() * 1.6, zf, zf + 0.025), [ok(c.skin.p, '#8a8f99'), '#d9d2c2', '#9aa0a6', '#8b7f72'][i % 4]!]) }
+    hallStreet(root, H, solid, lights, keep, ok(c.skin.p,'#413e39'), c.skin.initials, roof, ok('#566540','#666860'), c.night, c.lite, look.hall === 'ussishkin')
     // the gable ends: a triangle in each end wall up to the ridge
     const gable = (x: number) => { const s = new THREE.Shape(); s.moveTo(-halfD, 0); s.lineTo(halfD, 0); s.lineTo(0, R - E); s.closePath()
       return new THREE.ExtrudeGeometry(s, {depth: T, bevelEnabled: false}).rotateY(Math.PI / 2).translate(x, E, zc) }
@@ -252,56 +251,31 @@ export function dressPlaces(c: PlacesCtx): Places {
       lights.push([bx(x0 + 0.5, x1 - 0.5, E + lowRise + 0.15, E + lowRise + 0.85, zc + s * (4.5 + 0.13), zc + s * (4.5 + 0.14)), c.night ? '#e8dcc8' : '#8fa1ad'])
       const upRun = 4.5, upRise = R - (E + lowRise + 1.0), upLen = Math.hypot(upRun, upRise)
       solid.push([tilted(x1 - x0 + 1, 0.22, upLen + 0.5, s * Math.atan2(upRise, upRun), (x0 + x1) / 2, E + lowRise + 1.0 + upRise / 2 + 0.1, zc + s * upRun / 2), roof]) }
-    // the windows under the eaves of the front, the big steel doors (the middle pair folded back), a step
-    for (let x = x0 + 1.5; x < x1 - 1.5; x += 2.2) lights.push([bx(x, x + 1.6, E - 1.6, E - 0.6, zf + 0.01, zf + 0.03), c.night ? '#e8dcc8' : '#6f7e88'])
-    for (const dx of [-8.5, 8.5]) solid.push([bx(D.x + dx - 1.6, D.x + dx + 1.6, 0, 3.4, zf, zf + 0.08), door])
-    for (const s of [-1, 1]) solid.push([bx(D.x + s * (D.w / 2) - 0.08 * (s + 1), D.x + s * (D.w / 2) + 0.08 * (1 - s), 0, 3.4, zf, zf + 1.6), door])
-    solid.push([bx(D.x - D.w / 2 - 0.3, D.x + D.w / 2 + 0.3, 3.4, 3.6, zf, zf + 0.6), '#8f8a80'])
-    // two trees on its pavement
-    for (const dx of [-11, 11]) { const tx = D.x + dx, tz = zf + 1.6; solid.push([new THREE.CylinderGeometry(0.16, 0.24, 3.4, 6).translate(tx, 1.7, tz), '#5a4636'], [new THREE.CylinderGeometry(0.25, 0.25, 1.0, 6).translate(tx, 0.5, tz), '#e9e4da'])
-      for (const [ox, oy, oz, r] of [[0, 4.2, 0, 1.8], [1, 3.6, 0.5, 1.2], [-0.9, 3.7, -0.4, 1.3]] as const) solid.push([new THREE.IcosahedronGeometry(r, 0).translate(tx + ox, oy, tz + oz), ok('#4c6b3c', '#5d6266')]) }
-
-    /* inside: the parquet and its lines, the raked seats, the panels round the court, the trusses, the hoops */
     inside = new THREE.Group(); inside.name = 'hall-inside'; inside.visible = false; root.add(inside)
-    const parts: Part[] = [], seat = ok(c.skin.p, '#8a8f99'), seatDark = new THREE.Color(seat).multiplyScalar(0.72).getHexString()
-    const ix0 = x0 + T, ix1 = x1 - T, iz0 = z0 + T, iz1 = zf - T
-    const parquet = keep(canvasTex(512, 256, x => { for (let r = 0; r < 32; r++) for (let k = 0; k < 6; k++) { const l = 128 + Math.floor(c.rnd() * 30); x.fillStyle = `rgb(${l + 40},${l},${l - 50})`; x.fillRect(k * 86 + (r % 2) * 43, r * 8, 86, 8) }
-      const ct = H.court, sx = 512 / (ix1 - ix0), sz = 256 / (iz1 - iz0), X = (v: number) => (v - ix0) * sx, Z = (v: number) => (v - iz0) * sz
-      x.strokeStyle = '#efe8d8'; x.lineWidth = 3; x.strokeRect(X(ct.x0), Z(ct.z0), (ct.x1 - ct.x0) * sx, (ct.z1 - ct.z0) * sz)
-      const mx = X((ct.x0 + ct.x1) / 2), mz = Z((ct.z0 + ct.z1) / 2); x.beginPath(); x.moveTo(mx, Z(ct.z0)); x.lineTo(mx, Z(ct.z1)); x.stroke(); x.beginPath(); x.ellipse(mx, mz, 1.8 * sx, 1.8 * sz, 0, 0, Math.PI * 2); x.stroke()
-      for (const e of [ct.x0, ct.x1]) { const d = e === ct.x0 ? 1 : -1; x.beginPath(); x.ellipse(X(e), mz, 6.75 * sx, 6.75 * sz, 0, d > 0 ? -Math.PI / 2 : Math.PI / 2, d > 0 ? Math.PI / 2 : Math.PI * 1.5); x.stroke(); x.strokeRect(Math.min(X(e), X(e + d * 5.8)), mz - 2.45 * sz, 5.8 * sx, 4.9 * sz) } }))
-    const floorM = keep(c.floor(new THREE.MeshStandardMaterial({map: parquet, roughness: 0.32, metalness: 0.1})))
-    const fl = new THREE.Mesh(keep(new THREE.PlaneGeometry(ix1 - ix0, iz1 - iz0).rotateX(-Math.PI / 2)), floorM); fl.position.set((ix0 + ix1) / 2, y + 0.005, (iz0 + iz1) / 2); fl.receiveShadow = true; inside.add(fl)
-    // the seats: each row a concrete step and a strip of seats on it (two shades, so the rows read)
-    for (const s of H.stands) for (let r = 0; r < s.rows; r++) {
-      const rh = (r + 1) * 0.42, d = 0.8, t = r * d
-      if (s.face === 'z') { parts.push([bx(s.x0, s.x1, 0, y + rh, s.z1 - t - d, s.z1 - t), '#8d8980'], [bx(s.x0 + 0.2, s.x1 - 0.2, y + rh, y + rh + 0.42, s.z1 - t - d + 0.1, s.z1 - t - d + 0.5), r % 2 ? seat : `#${seatDark}`]) }
-      else { const sgn = s.face === 'x0' ? 1 : -1, ex = s.face === 'x0' ? s.x1 : s.x0
-        parts.push([bx(ex - sgn * (t + d), ex - sgn * t, 0, y + rh, s.z0, s.z1), '#8d8980'], [bx(ex - sgn * (t + d - 0.1), ex - sgn * (t + d - 0.5), y + rh, y + rh + 0.42, s.z0 + 0.2, s.z1 - 0.2), r % 2 ? seat : `#${seatDark}`]) } }
-    // the band of painted panels along the foot of the stands (the club's colour, cream, a dark one)
-    const panelZ = H.stands[0]!.z1, band = [ok(c.skin.p, '#8a8f99'), '#efe8d8', ok(c.skin.s, '#3b4250')]
-    for (let x = ix0 + 6, i = 0; x < ix1 - 6; x += 2.4, i++) parts.push([bx(x, x + 2.3, y, y + 0.9, panelZ, panelZ + 0.06), band[i % 3]!])
-    // the trusses under the roof, the club's colour like THE WORKER's red steel; lamps between them
-    const steel = ok(c.skin.p, '#6b6f78')
-    for (let x = ix0 + 2.5; x < ix1; x += 5) {
-      parts.push([bx(x - 0.12, x + 0.12, E - 0.6, E - 0.35, iz0, iz1), steel])
-      for (const s of [-1, 1]) { const run = halfD, rise = R - E - 0.6, len = Math.hypot(run, rise); parts.push([tilted(0.24, 0.24, len, s * Math.atan2(rise, run), x, E - 0.35 + rise / 2, zc + s * run / 2), steel]) }
-      for (let k = -3; k <= 3; k++) { const zz = zc + k * (halfD / 3.5), hh = (R - E - 0.6) * (1 - Math.abs(k) / 3.5); if (hh > 0.3) parts.push([bx(x - 0.08, x + 0.08, E - 0.35, E - 0.35 + hh, zz - 0.08, zz + 0.08), steel]) }
-      lights.push([bx(x + 2.2, x + 2.8, E - 0.2, E - 0.1, zc - 3, zc + 3), '#eef3f6']) }
-    // the two hoops at the ends of the court
-    for (const e of [H.court.x0, H.court.x1]) { const d = e === H.court.x0 ? 1 : -1, zm = (H.court.z0 + H.court.z1) / 2
-      parts.push([bx(e - d * 1.6, e - d * 1.3, y, y + 3.4, zm - 0.12, zm + 0.12), '#3a3d44'], [bx(e - d * 1.3, e + d * 1.2, y + 3.2, y + 3.32, zm - 0.06, zm + 0.06), '#3a3d44'])
-      parts.push([bx(e + d * 1.15, e + d * 1.22, y + 2.9, y + 3.95, zm - 0.9, zm + 0.9), '#efeeea'], [new THREE.TorusGeometry(0.23, 0.02, 4, 12).rotateX(Math.PI / 2).translate(e + d * 1.45, y + 3.05, zm), ok('#c8582e', '#8a8f99')]) }
-    // the inner face of the walls: a darker dado round the court
-    parts.push([bx(ix0, ix1, y, y + 1.4, iz1 - 0.02, iz1), '#8f8676'])
-    inside.add(mesh(keep(painted(parts)), mat, 'hall-inside'))
   }
+  let bowl: ReturnType<typeof buildHall> | undefined, previous = ''
+  keep({dispose() { bowl?.dispose() }})
 
   if (solid.length) { const m = mesh(keep(painted(solid)), mat, 'worker-places'); m.userData.era = tags; root.add(m) }
   if (lights.length) { const m = mesh(keep(painted(lights)), glow, 'worker-places-glow'); m.userData.era = tags; root.add(m) }
   // the small things go off the camera at a distance with the street's detail pass (look/detail.ts reads userData)
   return {
-    update(x, z) { if (inside && hallAt) inside.visible = x > hallAt.lot.x0 - 14 && x < hallAt.lot.x1 + 14 && z > hallAt.lot.z0 - 6 && z < hallAt.frontZ + 16 },
+    update(x, z, frame, time = 0) {
+      if (!inside || !hallAt) return
+      inside.visible = !!frame?.shot || (x > hallAt.lot.x0 - 14 && x < hallAt.lot.x1 + 14 && z > hallAt.lot.z0 - 6 && z < hallAt.frontZ + 16)
+      if (!inside.visible) return
+      const now: HallFrame = frame ? {...frame, shot: frame.shot ?? frame.scene, night: c.night} : {year: hood?.year ?? 1990, night: c.night}
+      const key = now.year + '/' + (now.shot ?? '') + '/' + (now.crest ?? '')
+      if (key !== previous) {
+        const {p, s, name, initials} = c.skin
+        const dark = new THREE.Color(p).getHSL({h: 0,s: 0,l: 0}).l < .65
+        const ink = ok(dark ? p : s, '#353238')
+        const paper = ok(dark ? s : p, '#fff3de')
+        const next = buildHall(hallAt, {ink, paper, name, initials, crest: now.crest}, now, look.hall === 'ussishkin', c.lite)
+        bowl?.dispose(); bowl = next; previous = key; inside.add(next.group)
+      }
+      bowl?.animate(time)
+    },
     probe: () => ({gate: gateKind, masts, canopy, hall: !!hallAt, hallInside: !!inside?.visible, bus: busId}),
   }
 }

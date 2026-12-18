@@ -9,10 +9,12 @@
  * words and the HUD move into a side panel. Reduced motion: no stamp drop, no pulse, the numbers simply change.
  * The pure half (timings, stars, stat, story line) is `lib/life/hood/acts/shell.ts`; words come in through `w`.
  */
-import {useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode} from 'react'
+import {useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode} from 'react'
 import {COUNT, countBeat, introGoalKey, starsOf, type ShellHud, type ShellPhase} from '@/lib/life/hood/acts/shell'
 import type {Tier} from '@/lib/life/hood/acts/juice'
 import {sfx} from '@/lib/life/hood/sfx'
+import {guide, type Cue} from '@/lib/life/hood/acts/touchGuide'
+import type {ActId} from '@/lib/life/hood/story/script/types'
 import css from './ActShell.module.css'
 
 type W = (k: string, extra?: Record<string, string>) => string
@@ -21,6 +23,7 @@ const buzz = (p: number | number[]) => { try { navigator.vibrate?.(p) } catch { 
 /** the flow of one act: intro → count → play → result, and Retry straight back into the count */
 export function useActFlow(o: {reduced?: boolean; onGo?: () => void} = {}) {
   const [phase, setPhase] = useState<ShellPhase>('intro')
+  const [paused, setPaused] = useState(false)
   const [countT, setCountT] = useState(0)
   const go = useRef(o.onGo); go.current = o.onGo
   useEffect(() => {
@@ -38,14 +41,20 @@ export function useActFlow(o: {reduced?: boolean; onGo?: () => void} = {}) {
   }, [phase])
   const start = useCallback(() => { setCountT(0); setPhase('count') }, [])
   const finish = useCallback(() => setPhase('result'), [])
-  return {phase, countT, start, finish, retry: start}
+  return {phase, paused, setPaused, countT, start, finish, retry: start}
 }
 
 export type ShellOutcome = {tier: Tier; stat: {key: string; vars: Record<string, string>} | null; story: string; progress: number}
 
-export function ActShell({w, act, flow, hud, streak = 0, outcome, canRetry, reduced = false, aspect, playfield, tapLabel, onTap, onRetry, onContinue, onLeave, hint}: {
+export function ActShell({w, act, flow, hud, cue, onCommand, band, streak = 0, outcome, canRetry, reduced = false, aspect, playfield, tapLabel, onTap, onRetry, onContinue, onLeave, hint, controls = [], onControl}: {
+  /** the act's own controls (U35, U36): labels already in words, held or tapped, with a fill when they carry a value */
+  controls?: readonly {id: string; label: string; hold?: boolean; value: number | null}[]
+  onControl?: (id: string, on: boolean, cancelled?: boolean) => void
   w: W
-  act: string
+  act: ActId
+  cue: Cue
+  onCommand: (n:number)=>void
+  band?: [number,number]
   flow: ReturnType<typeof useActFlow>
   hud: ShellHud
   streak?: number
@@ -66,10 +75,18 @@ export function ActShell({w, act, flow, hud, streak = 0, outcome, canRetry, redu
 }) {
   const {phase} = flow, beat = phase === 'count' ? countBeat(flow.countT) : null
   const title = w(`story.act.${act}.title`), goal = w(introGoalKey(act))
+  const [verb,first,details]=guide[act]
+  const helpButton=useRef<HTMLButtonElement>(null)
+  useEffect(()=>{
+    if(!flow.paused)return
+    const key=(e:KeyboardEvent)=>{if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();flow.setPaused(false)}}
+    window.addEventListener('keydown',key,true)
+    return ()=>window.removeEventListener('keydown',key,true)
+  },[flow.paused,flow.setPaused])
   const stars = outcome ? starsOf(outcome.tier) : 0
   const style = {'--act-aspect': String(aspect)} as CSSProperties
   return (
-    <section className={css.shell} style={style} data-life="hood-act" data-act={act} data-phase={phase} data-done={phase === 'result'} data-tier={outcome?.tier} data-reduced={reduced} aria-label={title}>
+    <section className={css.shell} style={style} data-life="hood-act" data-paused={flow.paused} data-act={act} data-phase={phase} data-done={phase === 'result'} data-tier={outcome?.tier} data-reduced={reduced} aria-label={title}>
       <div className={css.stage}>
         {phase === 'play' && <Hud w={w} hud={hud} streak={streak} reduced={reduced} where="top" />}
         <div className={css.field} data-life="act-field">
@@ -85,18 +102,32 @@ export function ActShell({w, act, flow, hud, streak = 0, outcome, canRetry, redu
           <div className={css.intro}>
             <p className={css.kicker}>{w('story.act.shell.kicker')}</p>
             <h1 className={css.title}>{title}</h1>
-            <p className={css.goal}>{goal}</p>
-            <button type="button" className={'min-h-tap ' + css.play} data-life="act-play" onClick={flow.start} autoFocus><PlayIcon /><span>{w('story.act.shell.play')}</span></button>
+            <p className={css.goal}>{act==='first-touch'?cue.line:first}</p>
+            <button type="button" className={'min-h-tap ' + css.play} data-life="act-play" onClick={flow.start} autoFocus><PlayIcon /><span>{w('story.act.shell.play')} · {act==='first-touch'?'Kick':verb}</span></button>
             <button type="button" className={'min-h-tap ' + css.quiet} data-life="act-done" onClick={onLeave}>{w('story.act.leave')}</button>
           </div>
         )}
         {(phase === 'count' || phase === 'play') && (
-          <div className={css.playing}>
+          <div className={css.playing} aria-hidden={flow.paused} ref={el=>{if(el)el.inert=flow.paused}}>
             <div className={css.sideHead}><p className={css.kicker}>{title}</p><p className={css.goalSmall}>{goal}</p></div>
             {phase === 'play' && <Hud w={w} hud={hud} streak={streak} reduced={reduced} where="side" />}
-            <p className={css.hint} aria-live="polite" data-life="act-hint">{hint ?? ''}</p>
+            <div className={css.coach} data-hot={!!cue.hot} data-life="act-hint">
+              <strong>{cue.line}</strong>
+              {cue.value!==undefined&&<div className={css.track} aria-hidden="true">
+                {band?<><span style={{left:band[0]*100+'%',width:(band[1]-band[0])*100+'%'}}/><b style={{left:Math.min(99,Math.max(1,cue.value*100))+'%'}}/></>:<i style={{width:Math.min(100,Math.max(0,cue.value*100))+'%'}}/>}
+              </div>}
+            </div>
+            {cue.actions&&<div className={css.actions} data-life="act-actions" style={{gridTemplateColumns:'repeat('+Math.min(5,cue.actions.length)+', minmax(0,1fr))'}}>
+              {cue.actions.map((a,i)=><button type="button" key={a} data-life={'act-move-'+i} disabled={phase!=='play'||cue.locked} onClick={()=>onCommand(i)}>{a}</button>)}
+            </div>}
+            {controls.length > 0 && <div className={css.ctls} data-n={controls.length}>{controls.map(c => (
+              <button key={c.id} type="button" className={css.ctl + ' min-h-tap'} data-life={`act-ctl-${c.id}`} disabled={phase !== 'play'}
+                style={c.value === null ? undefined : {'--v': Math.abs(c.value) <= 1 ? Math.abs(c.value) : 1} as CSSProperties}
+                {...(c.hold ? {onPointerDown: (e: ReactPointerEvent<HTMLButtonElement>) => { e.currentTarget.setPointerCapture(e.pointerId); onControl?.(c.id, true) }, onPointerUp: () => onControl?.(c.id, false), onPointerCancel: () => onControl?.(c.id, false, true), onContextMenu: (e: React.MouseEvent)=>e.preventDefault()} : {onClick: () => onControl?.(c.id, true)})}>{c.label}</button>))}</div>}
+
             <div className={css.row}>
-              <button type="button" className={css.assist} data-life="act-tap" disabled={phase !== 'play'} onClick={onTap}><HandIcon /><span>{tapLabel}</span></button>
+              <button ref={helpButton} type="button" className={css.help} data-life="act-help" aria-label="Pause and show instructions" onClick={()=>flow.setPaused(true)} disabled={phase!=='play'}>?</button>
+              <button type="button" className={css.assist} data-life="act-tap" title={tapLabel} aria-label={'Assist · '+tapLabel} disabled={phase !== 'play'} onClick={onTap}><HandIcon /><span>Assist</span></button>
               <button type="button" className={css.leave} data-life="act-done" onClick={onLeave} aria-label={w('story.act.leave')}><CloseIcon /></button>
             </div>
           </div>
@@ -114,9 +145,20 @@ export function ActShell({w, act, flow, hud, streak = 0, outcome, canRetry, redu
               {canRetry && <button type="button" className={css.retry} data-life="act-again" onClick={onRetry} autoFocus><RetryIcon /><span>{w('story.act.shell.retry')}</span></button>}
               <button type="button" className={css.cont} data-primary={!canRetry} data-life="act-continue" onClick={onContinue}><span>{w('story.act.carry-on')}</span><ArrowIcon /></button>
             </div>
+            <Moment act={act} title={title} stars={stars} verdict={w(`story.act.tier.${outcome.tier}`)} stat={outcome.stat ? w(outcome.stat.key, outcome.stat.vars) : w('story.act.shell.progress', {n: String(Math.round(outcome.progress * 100))})} />
+
           </div>
         )}
       </div>
+      {flow.paused&&<div className={css.pause + ' z-[80]'} role="dialog" aria-modal="true" aria-label="How to play" data-life="act-paused">
+        <div><small>PAUSED &nbsp; / &nbsp; HOW TO PLAY</small><h2>{title}</h2>
+          <strong>{cue.line}</strong>
+          <p>{act==='first-touch'&&cue.line.includes('runner')?'Flick into the space ahead of the moving runner. Lead your pass so you reach the same spot together.':details}</p>
+          {hint&&hint!==goal&&hint!==cue.line&&<p>{hint}</p>}
+          <p className={css.auto}>Assist · {tapLabel}</p>
+          <button type="button" autoFocus data-life="act-resume" onClick={()=>{flow.setPaused(false);requestAnimationFrame(()=>helpButton.current?.focus())}}>Resume</button>
+        </div>
+      </div>}
     </section>
   )
 }
@@ -147,3 +189,74 @@ const StarIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 
 const RetryIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
 const ArrowIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
 const StoryIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10l4 4v12H5z M15 4v4h4 M8 12h8M8 16h6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" /></svg>
+
+
+/** Print the player's result locally. No account data, upload or automatic sharing. */
+function Moment({act, title, stars, verdict, stat}: {act: string; title: string; stars: number; verdict: string; stat: string}) {
+  const [label, setLabel] = useState('Save story')
+  async function save(button: HTMLButtonElement) {
+    if (label === 'Preparing…') return
+    setLabel('Preparing…')
+    try {
+      const field = button.closest('[data-life="hood-act"]')
+      const frame = field?.querySelector('canvas')
+      const poster = document.createElement('canvas')
+      poster.width = 1080; poster.height = 1920
+      const g = poster.getContext('2d')!
+      const token = (key: string) => getComputedStyle(button).getPropertyValue(key).trim()
+      const paper = token('--lg-cream'), ink = token('--lg-navy'), accent = token('--lg-accent')
+      const face = token('--lg-head') || 'Impact, sans-serif'
+      const photo = document.createElement('canvas')
+      photo.width = 972; photo.height = 1215
+      const p = photo.getContext('2d')!
+      function fill(src: CanvasImageSource, w: number, h: number) {
+        const scale = Math.max(972 / w, 1215 / h)
+        p.drawImage(src, (972 - w * scale) / 2, (1215 - h * scale) / 2, w * scale, h * scale)
+      }
+      if (frame && frame.width && frame.height) {
+        if (frame.width / frame.height > 0.9) {
+          p.save(); p.filter = 'blur(30px) brightness(0.55)'; fill(frame, frame.width, frame.height); p.restore()
+          const height = 972 * frame.height / frame.width
+          p.drawImage(frame, 0, (1215 - height) / 2, 972, height)
+        } else fill(frame, frame.width, frame.height)
+      } else {
+        // A 3D result uses the venue art. Never capture other canvases or the surrounding page.
+        const scene = new Image()
+        scene.src = act === 'terrace-echo' || act === 'banner-crew' ? '/life/art/standCrowd.webp' : act === 'last-bus' || act === 'four-journeys' ? '/life/art/street.webp' : '/life/art/schoolyard.webp'
+        await scene.decode()
+        fill(scene, scene.naturalWidth, scene.naturalHeight)
+      }
+      await document.fonts.ready
+      g.fillStyle = paper; g.fillRect(0, 0, 1080, 1920)
+      g.fillStyle = accent; g.fillRect(54, 100, 54, 12)
+      g.fillStyle = ink; g.font = '58px ' + face; g.fillText('FAN LIFE', 54, 185)
+      g.font = 'bold 25px monospace'; g.textAlign = 'right'; g.fillText('MATCHDAY   /   MEMORIES', 1026, 178)
+      g.drawImage(photo, 54, 220)
+      const grad = g.createLinearGradient(0, 1095, 0, 1435)
+      grad.addColorStop(0, 'transparent'); grad.addColorStop(1, ink)
+      g.fillStyle = grad; g.fillRect(54, 1095, 972, 340)
+      g.fillStyle = paper; g.textAlign = 'left'; g.font = '126px ' + face; g.fillText(title.toUpperCase(), 90, 1382, 890)
+      g.fillStyle = ink; g.font = '79px ' + face; g.fillText(verdict.toUpperCase(), 54, 1563, 644)
+      for (let j = 0; j < 3; j++) {
+        g.beginPath()
+        for (let k = 0; k < 10; k++) {
+          const r = k % 2 ? 19 : 43, t = k * Math.PI / 5
+          g.lineTo(779 + 99 * j + r * Math.sin(t), 1526 - r * Math.cos(t))
+        }
+        g.closePath(); g.strokeStyle = ink; g.lineWidth = 3
+        if (j < stars) { g.fillStyle = accent; g.fill() } else g.stroke()
+      }
+      g.font = 'bold 42px sans-serif'; g.fillStyle = ink; g.fillText(stat, 54, 1650, 955)
+      g.setLineDash([12, 9]); g.lineWidth = 2; g.strokeStyle = ink
+      g.beginPath(); g.moveTo(54, 1712); g.lineTo(1026, 1712); g.stroke()
+      g.font = 'bold 27px monospace'; g.fillText('FANLIFE.DUBELTEAM.COM', 54, 1780)
+      for (let k = 0; k < 48; k++) g.fillRect(704 + k * 6.7, 1743, 1 + (k * 17 % 5), 46)
+      const link = document.createElement('a')
+      link.download = 'FanLife-' + act + '.png'
+      link.href = poster.toDataURL('image/png'); link.click()
+      setLabel('Save again')
+    } catch { setLabel('Try saving again') }
+  }
+  return <button type="button" className={css.moment} data-life="save-story" onClick={e => void save(e.currentTarget)}>{label} ↓</button>
+}
+

@@ -785,5 +785,13 @@
   "kitMakerEras": "Who made the shirts",
   "kitSponsorEras": "On the chest",
   "kitNoMatch": "No shirt matches these filters.",
-  "kitClearFilters": "Show every shirt"
+  "kitClearFilters": "Show every shirt",
+  "installApp": "Install the app",
+  "installIosTitle": "Add it to your Home Screen",
+  "installIosShare": "Tap Share in the browser bar",
+  "installIosAdd": "Choose Add to Home Screen",
+  "installClose": "Got it",
+  "installBannerTitle": "FAN LIFE on your phone",
+  "installBannerBody": "One tap from your Home Screen, full screen, no app store.",
+  "installLater": "Not now"
 }

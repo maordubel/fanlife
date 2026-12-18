@@ -77,7 +77,7 @@ export const CARDS: readonly Card[] = [
       {id: 'cuffs', fx: [sf('F03', 'shirt', 'family'), {bond: 'dad', n: 1}, {keep: 'rolled-cuffs'}]}]},
     converge: talk('kiosk', s('m03-rafis-bank', 'end')),
     aftermath: [sf('F03', 'bank')],
-    acts: {[s('m03-rafis-bank', 'count')]: 'kit-detective'}, vary: {'kit-detective': 'coins'}},
+    acts: {[s('m03-rafis-bank', 'count')]: 'kit-detective', [s('m03-rafis-bank', 'family')]: 'cuff-roll'}, vary: {'kit-detective': 'coins'}},
   /* M04 · S3B / F06 / F08 — the last square: check the back, flick for it, paste it for good */
   {id: 'm04-last-square', code: 'M04', scenes: ['M04', 'F06', 'F08'], of: 'f06-envelope', age: 10, giver: ['mate', 'mate'], place: 'kiosk', day: 'any', mood: 'fast', verbs: ['sticker-triangle'], fail: 'none',
     ways: [
@@ -121,7 +121,7 @@ export const CARDS: readonly Card[] = [
     turn: [{id: 'his-line', fx: [sf('F05', 'line', 'dad'), {bond: 'dad', n: 1}]}, {id: 'my-line', fx: [sf('F05', 'line', 'mine')]}, {id: 'both', fx: [sf('F05', 'line', 'both'), {bond: 'dad', n: 1}]}],
     close: null, converge: talk('dad', s('m07-chalk', 'end')),
     aftermath: [{keep: 'goal-sketch'}],
-    acts: {[s('m07-chalk', 'table')]: 'who-was-there'}},
+    acts: {[s('m07-chalk', 'table')]: 'chalk-goal'}},
   /* M08 · F07 — trials at the dust pitch: beat your friend to it, or sing from behind the fence */
   {id: 'm08-dust-pitch', code: 'M08', scenes: ['M08', 'F07'], of: 'f07-holder', age: 11, giver: ['mate', 'mate'], place: 'pitch', day: 'any', mood: 'slow', verbs: ['first-touch', 'terrace-echo'], fail: 'none',
     ways: [
@@ -132,7 +132,7 @@ export const CARDS: readonly Card[] = [
     turn: [{id: 'sign', fx: [sf('F07', 'roster', 'signed'), lean('yard')]}, {id: 'friend', fx: [sf('F07', 'roster', 'friend'), {bond: 'mate', n: 2}]}, {id: 'fence', fx: [sf('F07', 'roster', 'fence'), lean('crew')]}],
     close: null, converge: talk('mate', s('m08-dust-pitch', 'end')),
     aftermath: [sf('F07', 'trials')],
-    acts: {[s('m08-dust-pitch', 'shoot')]: 'first-touch', [s('m08-dust-pitch', 'fence')]: 'terrace-echo'}},
+    acts: {[s('m08-dust-pitch', 'shoot')]: 'dust-trials', [s('m08-dust-pitch', 'fence')]: 'terrace-echo'}},
   /* M09 · F09 — the wind on the terrace: hold the corner of the cloth, or run for a friend's debut */
   {id: 'm09-wind', code: 'M09', scenes: ['M09', 'F09-S2'], of: 'f09-place', age: 16, giver: ['mate', 'mate'], place: 'ground', day: 'matchday', mood: 'fast', verbs: ['banner-crew', 'terrace-echo'], fail: 'none',
     ways: [
@@ -154,7 +154,7 @@ export const CARDS: readonly Card[] = [
     turn: [{id: 'board', fx: [sf('F10', 'rival-bus'), lean('away')]}, {id: 'refuse', fx: [sf('F10', 'loyal'), {rep: 1}]}, {id: 'fare', fx: [sf('F11', 'fare-covered'), {money: -2}]}],
     close: null, converge: talk('mate', s('m10-rival-bus', 'end')),
     aftermath: [sf('F11', 'cab')],
-    acts: {[s('m10-rival-bus', 'crowd')]: 'four-journeys'}},
+    acts: {[s('m10-rival-bus', 'crowd')]: 'platform-run'}},
   /* M11 · F12 — the portrait after the defeat: straighten it and write on the back, or take it down */
   {id: 'm11-wall', code: 'M11', scenes: ['M11', 'F12-S2'], of: 'f12-face', age: 20, giver: ['mate', 'mate'], place: 'home', day: 'any', mood: 'slow', verbs: ['one-exposure'], fail: 'none',
     ways: [
@@ -176,7 +176,7 @@ export const CARDS: readonly Card[] = [
     turn: [{id: 'repay', fx: [sf('F13', 'first', 'repaid'), promise('pay-back', 'kept', ['promise:pay-back', 'made'])]}, {id: 'shirt', fx: [sf('F13', 'first', 'shirt'), {keep: 'away-shirt-deposit'}]}, {id: 'pocket', fx: [sf('F13', 'first', 'pocket')]}],
     close: null, converge: talk('kiosk', s('m12-paycheck', 'end')),
     aftermath: [{money: 6}, sf('F13', 'first-wage')],
-    acts: {[s('m12-paycheck', 'wages')]: 'kit-detective'}, vary: {'kit-detective': 'wages'}},
+    acts: {[s('m12-paycheck', 'wages')]: 'crate-shift'}},
   /* M13 · F14 — one chair too many: fold the shirts off it, and one goes into the other person's hands */
   {id: 'm13-one-chair', code: 'M13', scenes: ['M13', 'F14'], of: null, needs: {has: GROWN}, age: 24, giver: ['mate', 'mate'], place: 'home', day: 'any', mood: 'slow', verbs: ['kit-detective'], fail: 'none',
     ways: [
@@ -187,7 +187,7 @@ export const CARDS: readonly Card[] = [
     turn: [{id: 'give', fx: [owner('gift-shirt', 'mate'), sf('F14', 'given'), {bond: 'mate', n: 2}]}, {id: 'room', fx: [sf('F14', 'room', 'shared'), {bond: 'mate', n: 1}]}, {id: 'keep', fx: [sf('F14', 'room', 'kept')]}],
     close: null, converge: talk('mate', s('m13-one-chair', 'end')),
     aftermath: [sf('F14', 'room-made')],
-    acts: {[s('m13-one-chair', 'sort')]: 'kit-detective'}, vary: {'kit-detective': 'shirts'}},
+    acts: {[s('m13-one-chair', 'sort')]: 'kit-detective', [s('m13-one-chair', 'back')]: 'keepsake-give'}, vary: {'kit-detective': 'shirts'}},
   /* M14 · F15 — two jobs, one whistle: teach the deputy the tempo, prove the legs, then trust him or stay */
   {id: 'm14-two-jobs', code: 'M14', scenes: ['M14', 'F15'], of: null, needs: {has: GROWN}, age: 25, giver: ['mate', 'mate'], place: 'ground', day: 'matchday', mood: 'fast', verbs: ['penalty-wall', 'terrace-echo'], fail: 'none',
     ways: [
@@ -212,7 +212,7 @@ export const CARDS: readonly Card[] = [
     turn: [{id: 'toast', fx: [sf('F16', 'host'), {bond: 'neighbour', n: 2}, lean('away')]}, {id: 'sign', fx: [sf('F16', 'napkin-signed'), {bond: 'neighbour', n: 1}]}, {id: 'go', fx: [sf('F16', 'left-early')]}],
     close: null, converge: talk('neighbour', s('m15-espresso', 'end')),
     aftermath: [sf('F16', 'espresso')],
-    acts: {[s('m15-espresso', 'cups')]: 'who-was-there'}},
+    acts: {[s('m15-espresso', 'cups')]: 'cup-table'}},
   /* M16 · F17 — twenty seconds live: steady mic, the right number, and give it back in time */
   {id: 'm16-twenty-seconds', code: 'M16', scenes: ['M16', 'F17'], of: null, needs: {has: GROWN}, age: 28, giver: ['neighbour', 'neighbour'], place: 'ground', day: 'matchday', mood: 'slow', verbs: ['print-room', 'fanzine-deadline'], fail: 'none',
     ways: [
@@ -223,7 +223,7 @@ export const CARDS: readonly Card[] = [
     turn: [{id: 'number', fx: [sf('F17', 'press-gate'), {rep: 1}]}, {id: 'tape', fx: [{keep: 'rough-cassette'}, sf('F17', 'tape', 'kept')]}, {id: 'quiet', fx: [sf('F17', 'tape', 'none')]}],
     close: null, converge: talk('neighbour', s('m16-twenty-seconds', 'end')),
     aftermath: [sf('F17', 'on-air')],
-    acts: {[s('m16-twenty-seconds', 'mic')]: 'print-room'}},
+    acts: {[s('m16-twenty-seconds', 'mic')]: 'touchline-mic'}},
   /* M17 · F18 — two circles on the calendar: ring before the coat is on, whichever he chooses */
   {id: 'm17-two-circles', code: 'M17', scenes: ['M17', 'F18'], of: null, needs: {has: GROWN}, age: 30, giver: ['dad', 'dad'], place: 'home', day: 'any', mood: 'slow', verbs: ['late-shift'], fail: 'none',
     ways: [
@@ -282,7 +282,7 @@ export const CARDS: readonly Card[] = [
     turn: [{id: 'the-song', fx: [sf('F26', 'heard', 'encore')]}, {id: 'the-cases', fx: [sf('F26', 'heard', 'packed'), {bond: 'mate', n: 1}]}, {id: 'the-till', fx: [sf('F26', 'heard', 'chairs'), {bond: 'kiosk', n: 1}]}],
     close: null, converge: talk('kiosk', s('m21-alexs-shift', 'end')),
     aftermath: [promise('cup-ticket', 'kept', ['promise:cup-ticket', 'made'])],
-    acts: {[s('m21-alexs-shift', 'cover')]: 'late-shift'}},
+    acts: {[s('m21-alexs-shift', 'cover')]: 'late-shift', [s('m21-alexs-shift', 'gear')]: 'encore-beat'}},
   /* M22 · F27 — the last bus gone, Dad's pace: beside him, not ahead; and maybe the driver he once paid for */
   {id: 'm22-dads-pace', code: 'M22', scenes: ['M22', 'F27'], of: null, needs: {has: GROWN}, age: 48, giver: ['dad', 'dad'], place: 'ground', day: 'any', mood: 'fast', verbs: ['four-journeys', 'last-bus'], fail: 'none',
     ways: [
@@ -293,7 +293,7 @@ export const CARDS: readonly Card[] = [
     turn: [{id: 'bench', fx: [sf('F27', 'rest', 'bench'), {bond: 'dad', n: 1}]}, {id: 'talk', fx: [sf('F27', 'rest', 'talked'), {bond: 'dad', n: 2}]}, {id: 'call', fx: [sf('F27', 'rest', 'called')]}],
     close: null, converge: talk('dad', s('m22-dads-pace', 'end')),
     aftermath: [{keep: 'dads-pace'}],
-    acts: {[s('m22-dads-pace', 'walk')]: 'four-journeys'}},
+    acts: {[s('m22-dads-pace', 'walk')]: 'dads-pace'}},
   /* M23 · F28 / F29 — the child's first match: down to his eye, find the gap; then a thing of yours into his hands */
   {id: 'm23-eye-level', code: 'M23', scenes: ['M23', 'F28', 'F29'], of: null, needs: {has: GROWN}, age: 50, giver: ['mate', 'mate'], place: 'ground', day: 'matchday', mood: 'fast', verbs: ['one-exposure', 'four-sightlines'], fail: 'none',
     ways: [
@@ -317,7 +317,7 @@ export const CARDS: readonly Card[] = [
     close: {who: 'dad', choices: [{id: 'the-nod', fx: [sf('F32', 'end', 'chant'), {bond: 'dad', n: 2}]}, {id: 'keepsake', fx: [sf('F32', 'end', 'keepsake'), owner('last-keepsake', 'dad')]}, {id: 'walk', fx: [sf('F32', 'end', 'walk'), {bond: 'dad', n: 1}]}]},
     converge: talk('dad', s('m24-two-tickets', 'end')),
     aftermath: [{keep: 'europe-tickets'}],
-    acts: {[s('m24-two-tickets', 'window')]: 'ticket-desk'}},
+    acts: {[s('m24-two-tickets', 'window')]: 'ticket-desk', [s('m24-two-tickets', 'host')]: 'concourse-walk'}},
 ]
 
 const stageAt = (age: number): StageId => (STAGES.find(x => age >= x.ages[0] && age <= x.ages[1]) ?? STAGES[STAGES.length - 1]!).id

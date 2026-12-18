@@ -14,6 +14,7 @@ import {HAIR, PANTS, SKIN_TONES, pose, disposeFigure, type FigureData, type Figu
 import {loadLod, type CastId, type CharAsset} from '../human/kit'
 
 export type CrowdCtx = {
+  detailed?: boolean
   scene: THREE.Scene; level: Level; skin: VoxelSkin; lite: boolean; rnd: () => number
   /** the height of the ground at a point (a pavement is a slab above the road): people stand on it */ groundAt?: (x: number, z: number) => number
   keep: <T extends {dispose(): void}>(x: T) => T; allowed: (l: readonly string[]) => string[]
@@ -66,6 +67,14 @@ export type CrowdNear = (i: number, x: number, z: number, yaw: number, v: number
 export function dressCrowd(x: CrowdCtx) {
   const {scene, level, skin, lite, rnd, keep} = x
   const skip = new Set(['glint', 'iris', 'eyeW', 'brow', 'blob', 'mouthOpen', 'mouth', 'belt', 'sock', 'cuff', 'hem', 'scarfB', 'lid', 'ear', 'nose'])
+  // Match the near actors' cool contour and the shade under chins, without fine derivatives at crowd distance.
+  const relight = (source: string) => !x.detailed ? source : source.replace('#include <opaque_fragment>', `
+    float up = inverseTransformDirection(normal, viewMatrix).y;
+    float rim = 1.0 - saturate(dot(normal, normalize(vViewPosition)));
+    outgoingLight *= mix(vec3(.71,.69,.68),vec3(1.055,1.04,1.025),smoothstep(-.8,.4,up));
+    outgoingLight += vec3(.24,.32,.43) * rim * rim * smoothstep(-.4,.65,up)
+      * min(.6, dot(outgoingLight,vec3(.25,.60,.15)));
+    #include <opaque_fragment>`)
   const bake = (f: THREE.Group, skinC: string, hairC: string, pantsC: string) => {
     f.updateMatrixWorld(true)
     const parts: THREE.BufferGeometry[] = []
@@ -85,13 +94,14 @@ export function dressCrowd(x: CrowdCtx) {
     const merged = mergeGeometries(parts, false)!; parts.forEach(g => g.dispose()); return keep(merged)
   }
   const mat = keep(new THREE.MeshStandardMaterial({vertexColors: true, roughness: 0.82}))
-  mat.onBeforeCompile = sh => { sh.vertexShader = 'attribute float aTint;\n' + sh.vertexShader.replace('#include <color_vertex>', `vColor = vec3(1.0);
+  mat.onBeforeCompile = sh => { sh.fragmentShader = relight(sh.fragmentShader); sh.vertexShader = 'attribute float aTint;\n' + sh.vertexShader.replace('#include <color_vertex>', `vColor = vec3(1.0);
     #ifdef USE_COLOR
     vColor *= color;
     #endif
     #ifdef USE_INSTANCING_COLOR
     vColor.xyz = mix(vColor.xyz, vColor.xyz * instanceColor.xyz, aTint);
     #endif`) }
+  mat.customProgramCacheKey = () => x.detailed ? 'life-stands-lit' : 'life-stands'
   // poses: idle, talking, scarf up, two walking frames, cheering; two builds each
   const defs: {o: FigureOptions; p: Parameters<typeof pose>[1]; t: number; walk?: boolean}[] = [
     {o: {hairStyle: 'short'}, p: {speed: 0, joy: 0.6}, t: 0}, {o: {hairStyle: 'curly', scarf: false, longSleeves: true, denim: true}, p: {speed: 0, joy: 0.8, talk: true}, t: 0.7},
@@ -140,12 +150,12 @@ export function dressCrowd(x: CrowdCtx) {
       const got = new Map(list.filter((e): e is readonly [CastId, CharAsset] => !!e))
       const mats = new Map<THREE.Texture, THREE.MeshStandardMaterial>()
       const lodMat = (map: THREE.Texture) => { let m = mats.get(map); if (!m) {
-        m = keep(new THREE.MeshStandardMaterial({map, roughness: 0.85}))
-        m.onBeforeCompile = sh => { sh.vertexShader = 'attribute vec3 aMask;\n' + sh.vertexShader.replace('#include <color_vertex>', `#include <color_vertex>
+        m = keep(new THREE.MeshStandardMaterial({map, roughness: .85, alphaTest: x.detailed ? .4 : 0}))
+        m.onBeforeCompile = sh => { sh.fragmentShader = relight(sh.fragmentShader); sh.vertexShader = 'attribute vec3 aMask;\n' + sh.vertexShader.replace('#include <color_vertex>', `#include <color_vertex>
           #ifdef USE_INSTANCING_COLOR
           vColor = mix(vec3(1.0), instanceColor.xyz, aMask.r) * mix(vec3(1.0), instanceColor.xyz * 0.6, aMask.b);
           #endif`) }
-        m.customProgramCacheKey = () => 'lod-crowd'; mats.set(map, m) } return m }
+        m.customProgramCacheKey = () => x.detailed ? 'lod-crowd-lit' : 'lod-crowd'; mats.set(map, m) } return m }
       for (const it of ims) {
         const P = LOD_POSES[it.v.d]!, body = P.body[it.v.s] ?? P.body[0], a = got.get(body) ?? got.get(P.body[0]); if (!a) continue
         const at = it.v.walk ? it.v.ph / NPH : P.at

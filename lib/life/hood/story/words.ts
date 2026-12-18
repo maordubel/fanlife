@@ -6,6 +6,7 @@
  * has none). A date or a score is never written here: it comes from the archive night, printed as recorded.
  * Same shape as `lib/life/hood/words.ts`: a key table and one function, so a second language is a second table.
  */
+import {DRAMA_KEEPS} from './drama/keeps'
 import {ENTRY_WORDS} from './entry-words'
 import {ARC_WORDS} from './arc-words'
 import {FEEL_WORDS} from './feel/words'
@@ -13,9 +14,12 @@ import {HEIST_WORDS} from './heist-words'
 import {TRACK_WORDS} from './track-words'
 import {SCRIPT_WORDS} from './script/words'
 import {LATE_WORDS} from './script/words-late'
+import {MODULE_WORDS} from './script/words-modules'
 import {FOUND_WORDS} from './script/words-found'
 import {PATH_WORDS} from './script/words-paths'
 import {STREET_STORY_WORDS} from '../street-people-words'
+import {GROWN_WORDS} from './grownup-words'
+import {NARRATOR_WORDS} from './narrator-words'
 
 const EN = {
   // a way that is PLAYED: how it ended, clean and partial (never a failure)
@@ -35,12 +39,39 @@ const EN = {
   'story.num.2': 'Two', 'story.num.3': 'Three', 'story.num.4': 'Four', 'story.num.5': 'Five', 'story.num.6': 'Six',
   // the end card (story/ending.ts): one sentence from what he did at the door, then the question
   'story.end.tie': 'You tied the knot for them, the way it was once tied for you.', 'story.end.hold': 'You held one end while they learned the knot.', 'story.end.give': 'You gave them the scarf, and walked in without it.',
-  'story.end.ask': 'Where were you?', 'story.end.kicker': 'A life in the stands', 'story.end.share': 'Share', 'story.end.save': 'Save the picture', 'story.end.close': 'Close', 'story.end.alt': 'The end card of a life in the stands',
+  'story.end.ask': 'Where were you?', 'story.end.kicker': 'A life in the stands', 'story.end.share': 'Share', 'story.end.save': 'Save the picture', 'story.end.close': 'Return to city', 'story.end.album': 'Open memory album', 'story.end.new': 'New life', 'story.end.alt': 'The end card of a life in the stands',
   'story.end.brand': 'FAN LIFE',
+  // who he became (story/ending.ts → becameOf): the title on the end card, and one line of the life behind it
+  'story.end.became.organiser': 'The one with the list', 'story.end.became.organiser.line': 'Fourteen seats, the names, the way back. Nobody was left at a station on your watch.',
+  'story.end.became.keeper': 'The one who wrote it down', 'story.end.became.keeper.line': 'What really happened is in a box because of you. Somebody will open it in fifty years.',
+  'story.end.became.ultra': 'The voice of the end', 'story.end.became.ultra.line': 'The drum, the banner poles, the song on the bus. The terrace sounded like you.',
+  'story.end.became.traveller': 'The away-day man', 'story.end.became.traveller.line': 'Every motorway services between here and anywhere knows your face.',
+  'story.end.became.member': 'The one who voted', 'story.end.became.member.line': 'Meetings, ballots, the boring part. The club is still the fans’ because of evenings like yours.',
+  'story.end.became.exile': 'The one who left', 'story.end.became.exile.line': 'A radio in another country, at the wrong hour, every week. You never stopped listening.',
+  'story.end.became.returned': 'The one who came home', 'story.end.became.returned.line': 'You went far, and you came back to the same step. It had waited.',
+  'story.end.became.family': 'The one who passed it on', 'story.end.became.family.line': 'A small shirt, a first match, a knot tied the old way. It goes on.',
+  'story.end.became.there': 'The one who was there', 'story.end.became.there.line': 'No title, no list, no banner. Just there, week after week. That is most of it.',
+  // who came on the last away day (always Dad; his child and his old mate depending on the life)
+  'story.end.company.dad': 'You took your father abroad, the two of you, the way he once took you.',
+  'story.end.company.dad-child': 'You took your father abroad, and your child walked between you.',
+  'story.end.company.dad-mate': 'You took your father abroad, and your oldest mate came, like before.',
+  'story.end.company.dad-child.god': 'You took your father abroad, and your godchild walked between you.',
+  'story.end.company.all.god': 'Your father, your godchild, your oldest mate. Three generations and a friend through one tunnel.',
+  'story.end.wealth.rich': 'Money was never the problem in the end. You paid for the trip, and Dad pretended not to see.',
+  'story.end.wealth.comfortable': 'Enough. Enough for the trip, the tickets and a round for everyone after.',
+  'story.end.wealth.getting-by': 'You saved for this trip for a year, coin by coin, like the bus fare once.',
+  'story.end.wealth.broke': 'You had almost nothing, and spent it on this. Dad knew. He let you.',
+  'story.end.love.married': 'At home somebody who married you, scarf and all, is waiting for the score.',
+  'story.end.love.together': 'At home your other half is waiting for the score, two coats on one hook.',
+  'story.end.love.single': 'Nobody waits at home but the radio. That was your choice, and it was a good life.',
+  'story.end.kids.own': 'Your own child will tell this trip to theirs.',
+  'story.end.kids.godchild': 'Your godchild has every song by heart, because of you.',
+  'story.end.kids.none': 'No child of your own. The club got all of it.',
+  'story.end.company.all': 'Your father, your child, your oldest mate. Three generations and a friend through one tunnel.',
   'story.stage-end.child': 'That was a childhood.', 'story.stage-end.teen': 'That was growing up.', 'story.stage-end.young': 'That was your own time.', 'story.stage-end.adult': 'That was a life.',
   'story.stage-end.line': 'The street is still yours. The next chapter starts when you are ready.', 'story.stage-end.last': 'The Box belongs to somebody else now. The street is still yours.',
   'story.delta.money': 'Money', 'story.delta.wage': 'This week’s wage', 'story.delta.rep': 'The street', 'story.delta.kept': 'Into the Box', 'story.delta.none': 'Nothing changed but the day.',
-  'story.card.continue': 'Continue', 'story.card.go': 'Back to the street',
+  'story.card.continue': 'Continue', 'story.card.remember': 'Remember', 'story.card.remembered': 'Kept in your memories', 'story.card.go': 'Back to the street',
   'story.archive.kicker': 'From the archive', 'story.archive.paper': 'In the paper the next morning', 'story.archive.radio': 'On the radio that night', 'story.archive.source': 'Source: {publisher}', 'story.archive.tonight': 'Tonight, as the archive has it',
   'story.banner.accepted': 'Mission accepted', 'story.banner.week': 'A new week',
   'story.map.next': 'The next mission starts here', 'story.map.side': 'A small job here',
@@ -49,7 +80,7 @@ const EN = {
   'story.complication': 'Then this happens', 'story.aftermath': 'Afterwards', 'story.kept': 'Into the Box: {thing}', 'story.end-day': 'Call it a day',
   // objectives
   'story.o.talk.dad': 'Talk to Dad', 'story.o.talk.mate': 'Find {mate}', 'story.o.talk.kiosk': 'Ask at {kiosk}’s kiosk', 'story.o.talk.neighbour': 'Knock for {neighbour}',
-  'story.o.reach.home': 'Back to the front door', 'story.o.reach.kiosk': 'To the kiosk corner', 'story.o.reach.corner': 'To the corner', 'story.o.reach.school': 'To the school gate', 'story.o.reach.pitch': 'To the pitch', 'story.o.reach.ground': 'To the ground', 'story.o.reach.barrier': 'In through the tunnel, to the barrier',
+  'story.o.reach.home': 'Back to the front door', 'story.o.reach.kiosk': 'To the kiosk corner', 'story.o.reach.corner': 'To the corner', 'story.o.reach.school': 'To the school gate', 'story.o.reach.pitch': 'To the pitch', 'story.o.reach.ground': 'To the ground', 'story.o.reach.station': 'To the travel hub', 'story.o.reach.park': 'To the quiet square', 'story.o.reach.flat_cheap': 'To the room by the ground', 'story.o.reach.flat_average': 'To the flat by the square', 'story.o.reach.flat_luxury': 'To the flat across town', 'story.o.reach.barrier': 'In through the tunnel, to the barrier',
   'story.o.collect.battery': 'Pick up the batteries', 'story.o.collect.bag': 'Carry the bags', 'story.o.collect.cloth': 'Fetch the cloth', 'story.o.collect.bottle': 'Collect the empties', 'story.o.collect.ticket': 'Take the tickets', 'story.o.collect.scarf': 'Fetch your scarf',
   'story.o.collect.sticker': 'Get the stickers', 'story.o.collect.tape': 'Get the tape', 'story.o.collect.sandwich': 'Pick up something to eat', 'story.o.collect.paint': 'Get the paint', 'story.o.collect.coin': 'Find a coin', 'story.o.collect.paper': 'Take the papers',
   // what is kept
@@ -91,7 +122,7 @@ const EN = {
   'story.m.the-way-in.a.with-dad': 'Walk the main street with Dad', 'story.m.the-way-in.a.short-cut': 'Take {mate}’s short cut past the pitch', 'story.m.the-way-in.a.old-hand': 'Go early with {neighbour}, who has always gone',
   'story.m.the-way-in.c': 'At the gate the queue closes round you and somebody’s elbow takes half your ticket with it.',
   'story.m.the-way-in.c.wait': 'Hold on and wait your turn', 'story.m.the-way-in.c.squeeze': 'Squeeze through the gap',
-  'story.m.the-way-in.aftermath': 'You come up the steps and the green is brighter than anything on your street. Half a ticket goes in your pocket.',
+  'story.m.the-way-in.aftermath': 'You come up the steps on your own feet, by a way you found. The green is brighter than you remembered. Half a ticket goes in your pocket.',
   'story.s.the-way-in.dad': '“Stay close. If we lose each other: the gate, under the clock.”', 'story.s.the-way-in.mate': '“Round the back of the pitch. Nobody queues that way.”', 'story.s.the-way-in.neighbour': '“We go early. You learn the song before the ground is full, that’s how it’s done.”',
   /* 4a · monday-colours */
   'story.m.monday-colours.title': 'Monday Colours',
@@ -186,7 +217,12 @@ const EN = {
 
 export type StoryKey = keyof typeof EN
 /** childhood's words and the rest of the life's (`arc-words.ts`), one table */
-export const STORY_WORDS: Record<string, string> = {...ENTRY_WORDS, ...ARC_WORDS, ...FEEL_WORDS, ...HEIST_WORDS, ...STREET_STORY_WORDS, ...TRACK_WORDS, ...SCRIPT_WORDS, ...LATE_WORDS, ...FOUND_WORDS, ...PATH_WORDS, ...EN}
+/** the dramas' things in the Box (story/drama): the restoration's keeps and THE WORKER's own */
+const DRAMA_KEEP_WORDS: Record<string, string> = Object.fromEntries(Object.entries(DRAMA_KEEPS).map(([k, v]) => [`story.keep.${k}`, v]))
+export const STORY_WORDS: Record<string, string> = {...DRAMA_KEEP_WORDS, ...NARRATOR_WORDS, ...ENTRY_WORDS, ...ARC_WORDS, ...FEEL_WORDS, ...HEIST_WORDS, ...STREET_STORY_WORDS, ...TRACK_WORDS, ...SCRIPT_WORDS, ...LATE_WORDS, ...MODULE_WORDS, ...FOUND_WORDS, ...PATH_WORDS, ...GROWN_WORDS, ...EN}
+
+/** words that arrive while playing (a player's signed things: story/drama/players.ts) */
+export const addStoryWords = (w: Record<string, string>): void => { Object.assign(STORY_WORDS, w) }
 
 export function storyWord(key: StoryKey | string, vars: Record<string, string> = {}): string {
   const s = STORY_WORDS[key] ?? key

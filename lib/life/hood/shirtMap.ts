@@ -135,3 +135,26 @@ export function paintShirtPlain(g: {fillStyle: string | CanvasGradient | CanvasP
   g.fillStyle = sleeve; g.fillRect(0, 0, W, top)
   for (let y = top; y < H; y += cell) for (let x = 0; x < W; x += cell) { g.fillStyle = colour((x + cell / 2) / W, 1 - (y - top + cell / 2) / (H - top)); g.fillRect(x, y, cell, cell) }
 }
+
+/**
+ * U26 on his body: the name across the shoulders and the number under it, on the back panel (u 1.0 is the middle of his
+ * back, where the map wraps, so the print is laid twice and each half is kept by the canvas edge). Ink is white or
+ * near-black, whichever reads on the shirt's ground: a print is never a club colour of its own. Pure (the context is
+ * handed in).
+ */
+export type BackPrint = {name: string; number: number | null}
+export const printInk = (ground: string): string => {
+  const n = parseInt(ground.replace('#', '').padEnd(6, '0').slice(0, 6), 16), r = (n >> 16 & 255) / 255, g = (n >> 8 & 255) / 255, b = (n & 255) / 255
+  const L = 0.2126 * r + 0.7152 * g + 0.0722 * b
+  return L > 0.55 ? '#141414' : '#fafafa'
+}
+export function paintBackPrint(g: {save(): void; restore(): void; fillStyle: unknown; font: string; textAlign: CanvasTextAlign; textBaseline: CanvasTextBaseline; fillText(t: string, x: number, y: number, maxWidth?: number): void; setTransform(a: number, b: number, c: number, d: number, e: number, f: number): void}, p: BackPrint, ground: string, W = SHIRT_W, H = SHIRT_H): void {
+  if (!p.name && p.number === null) return
+  const top = H * (1 - TORSO_V), torso = H * TORSO_V, ink = printInk(ground)
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = ink; g.textAlign = 'center'; g.textBaseline = 'middle'
+  for (const cx of [0, W]) {
+    if (p.name) { g.font = `700 ${Math.round(torso * 0.085)}px Oswald, Impact, 'Arial Narrow', sans-serif`; g.fillText(p.name, cx, top + torso * 0.16, W * 0.4) }
+    if (p.number !== null) { g.font = `700 ${Math.round(torso * 0.36)}px Oswald, Impact, 'Arial Narrow', sans-serif`; g.fillText(String(p.number), cx, top + torso * 0.46, W * 0.4) }
+  }
+  g.restore()
+}

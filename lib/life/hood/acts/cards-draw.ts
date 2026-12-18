@@ -73,7 +73,20 @@ function scene(g: CanvasRenderingContext2D, W: number, H: number, s: CardActStat
     }
     case 'lost-scarf': {
       box(0.1, 0.1, 0.8, 0.7, ink.b2)
-      ring(SCARF.c, 70, ink.line, 2)
+      // A folded scarf with alternating knit bands, wound around the same touch centre.
+      const cx = X(SCARF.c.x), cy = Y(SCARF.c.y)
+      g.save(); g.translate(cx, cy); g.rotate(-0.15 + s.ang * 0.045)
+      for (let j = 0; j < 2; j++) {
+        const left = -153 + j * 22, top = j ? 0 : -38
+        g.save(); g.rotate(j ? -0.07 : 0.09)
+        g.fillStyle = ink.accent; g.fillRect(left, top, 300, 40)
+        g.fillStyle = ink.cream
+        for (let k = 0; k < 7; k++) g.fillRect(left + 8 + k * 44, top, 13, 40)
+        for (let k = 0; k < 10; k++) g.fillRect(left + 300, top + 4 * k, 12 + k % 3 * 3, 2)
+        g.restore()
+      }
+      g.restore()
+      ring(SCARF.c, 70, ink.cream, 2)
       const sweep = Math.min(1, Math.abs(s.ang) / SCARF.loop) * Math.PI * 2
       g.strokeStyle = ink.accent; g.lineWidth = 10; g.beginPath(); g.arc(X(SCARF.c.x), Y(SCARF.c.y), 70, -Math.PI / 2, -Math.PI / 2 + sweep); g.stroke()
       sq(SCARF.c, () => dot(SCARF.c, 16 + 6 * Math.min(1, Math.abs(s.ang) / SCARF.loop), ink.cream))

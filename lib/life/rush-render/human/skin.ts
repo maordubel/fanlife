@@ -37,13 +37,27 @@ const WRAP_GLSL = `float ndlRaw = dot( geometryNormal, directLight.direction );
 
 // Grazing skylight on upward-facing contours. Modulate by the actual scene
 // lighting so silhouettes disappear into darkness when the key goes out.
-function contour(source: string, fabric: boolean) {
+export function contour(source: string, fabric: boolean) {
   return source.replace('#include <opaque_fragment>', `
     float lifeEdge = 1.0 - saturate(dot(normal, normalize(vViewPosition)));
-    float lifeSky = smoothstep(-0.45, 0.65, normal.y);
+    float lifeSky = smoothstep(-0.45, 0.65, inverseTransformDirection(normal, viewMatrix).y);
+    // Retain shadows under the chin and cuffs, with soft sky bounce above.
+    float lifeUp = inverseTransformDirection(normal, viewMatrix).y;
+    outgoingLight *= mix(vec3(0.75, 0.72, 0.71), vec3(1.05, 1.035, 1.02), smoothstep(-0.85, 0.38, lifeUp));
+    // Signed curvature of the deformed surface. Fade out at silhouette edges and at distance.
+    vec3 lifeDx = dFdx(-vViewPosition), lifeDy = dFdy(-vViewPosition);
+    float lifeBend = dot(dFdx(normal), lifeDx) + dot(dFdy(normal), lifeDy);
+    float lifeArea = dot(lifeDx,lifeDx) + dot(lifeDy,lifeDy);
+    float lifeFold = clamp(lifeBend * 0.009 / max(lifeArea, 0.0000001), -1.0, 1.0);
+    float lifeClose = (1.0 - smoothstep(1.0, 5.5, length(vViewPosition))) * (1.0 - lifeEdge * lifeEdge);
+    outgoingLight *= 1.0 + lifeClose * (min(lifeFold, 0.0) * 0.34 + max(lifeFold, 0.0) * 0.105);
+    ${fabric ? '' : `
+    // Preserve the actor's complexion. Extra warmth only in the curved half-tones.
+    outgoingLight *= mix(vec3(1.0), vec3(1.025, .945, .929), lifeClose * (1.0 - abs(lifeUp)));
+    `}
     float lifeLight = min(0.65, dot(outgoingLight, vec3(0.25, 0.60, 0.15)));
     outgoingLight += lifeEdge * lifeEdge * lifeSky * lifeLight *
-      ${fabric ? 'vec3(0.32, 0.46, 0.62)' : 'vec3(0.28, 0.33, 0.39)'};
+      ${fabric ? 'vec3(0.47, 0.59, 0.75)' : 'vec3(0.42, 0.44, 0.48)'};
     #include <opaque_fragment>`)
 }
 

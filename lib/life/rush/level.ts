@@ -40,11 +40,12 @@ export type Place = 'street' | 'road' | 'yard' | 'crowd' | 'flat'
 export type Look = {tone: number; hair: number; top: number; pants: number; kit: boolean; cap: boolean; scarf: boolean; beard: boolean; size: number; /** a known person's own colours, over the palette */ hex?: KnownLook['hex']; grey?: boolean}
 
 /** a car on a fixed line: across a crossing (`x`) or along the road (`z`) */
-export type Car = {axis: 'x' | 'z'; lane: number; dir: 1 | -1; v: number; p0: number; span: readonly [number, number]; len: number; wid: number; police: boolean; colour: number}
+/** a car; on a real street (the city district) it drives `path` (its lane's points) and `axis`/`lane` are unused */
+export type Car = {path?: Lane; axis: 'x' | 'z'; lane: number; dir: 1 | -1; v: number; p0: number; span: readonly [number, number]; len: number; wid: number; police: boolean; colour: number; /** city cars: seconds spent standing for somebody in front (sim.ts) */ held?: number}
 /** somebody walking the same way, looping between two points */
-export type Walker = {x: number; z0: number; v: number; span: readonly [number, number]; look: Look}
+export type Walker = {/** the city district: the pavement he walks, out and back */ path?: Lane; x: number; z0: number; v: number; span: readonly [number, number]; look: Look}
 /** somebody standing: a fan at the gate, a face in the crowd */
-export type Stander = {/** not in the street any more (Dad after the empty seat): neither drawn nor solid */ gone?: boolean; x: number; z: number; face: number; look: Look; role: 'fan' | 'rival'; /** somebody the level draws and names himself (the hood's people): solid in the sim, never one of the crowd's instances */ hidden?: boolean}
+export type Stander = {/** not in the street any more (Dad after the empty seat): neither drawn nor solid */ gone?: boolean; x: number; z: number; face: number; look: Look; role: 'fan' | 'rival'; /** somebody the level draws and names himself (the hood's people): solid in the sim, never one of the crowd's instances */ hidden?: boolean; /** busy with his hands at this point (a table top): bent to it, never turning to the hero (the shop clerk folding stock, GOLD §21) */ work?: {x: number; z: number; y: number; /** what the hands do there (castBook CastMotion); none: folding */ kind?: 'fold' | 'count' | 'tune' | 'write' | 'read' | 'drum' | 'peel' | 'phone' | 'camera'}; /** one of the cast book's people: there only in his years (castBook.ts) */ cast?: {id: string; from: number; to: number}}
 /** a steward (or a rival group's lookout) walking a round and looking where he walks */
 export type Patrol = {
   pts: readonly (readonly [number, number])[]; v: number; range: number; fov: number; role: 'steward' | 'lookout' | 'mum' | 'cat' | 'dad'
@@ -65,6 +66,44 @@ export type Voice = {at: number; key: string; /** said at this many seconds into
 
 /** a walkable rectangle: the main street, a side street, a lay-by — the world is their union */
 export type Rect = {x0: number; x1: number; z0: number; z1: number}
+/** a piece of a real street he may walk (the city district): the centreline from a to b and its half width, kerb to wall */
+export type Capsule = {ax: number; az: number; bx: number; bz: number; r: number}
+/** a lane followed along a real street: its points and the distance to each */
+export type Lane = {pts: readonly (readonly [number, number])[]; cum: readonly number[]}
+export function lane(pts: readonly (readonly [number, number])[]): Lane {
+  const cum = [0]; for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1]! + Math.hypot(pts[i]![0] - pts[i - 1]![0], pts[i]![1] - pts[i - 1]![1]))
+  return {pts, cum}
+}
+/** the point at distance d along a lane, and the way it heads (radians, 0 = toward −z, as the cars are drawn) */
+export function laneAt(l: Lane, d: number): {x: number; z: number; head: number} {
+  const n = l.pts.length, total = l.cum[n - 1]!
+  if (n < 2 || total <= 0) return {x: l.pts[0]![0], z: l.pts[0]![1], head: 0}
+  const u = Math.max(0, Math.min(total, d)); let i = 1; while (i < n - 1 && l.cum[i]! < u) i++
+  const a = l.pts[i - 1]!, b = l.pts[i]!, seg = l.cum[i]! - l.cum[i - 1]! || 1, k = (u - l.cum[i - 1]!) / seg
+  return {x: a[0] + (b[0] - a[0]) * k, z: a[1] + (b[1] - a[1]) * k, head: Math.atan2(-(b[0] - a[0]), -(b[1] - a[1]))}
+}
+/** a level's walkable street pieces, bucketed in 24 m cells so a step asks only its neighbours */
+const PATH_CELL = 24
+const pathGrids = new WeakMap<readonly Capsule[], Map<number, Capsule[]>>()
+function pathGrid(ps: readonly Capsule[]): Map<number, Capsule[]> {
+  let g = pathGrids.get(ps); if (g) return g
+  g = new Map()
+  for (const c of ps) {
+    const x0 = Math.floor((Math.min(c.ax, c.bx) - c.r) / PATH_CELL), x1 = Math.floor((Math.max(c.ax, c.bx) + c.r) / PATH_CELL)
+    const z0 = Math.floor((Math.min(c.az, c.bz) - c.r) / PATH_CELL), z1 = Math.floor((Math.max(c.az, c.bz) + c.r) / PATH_CELL)
+    for (let i = x0; i <= x1; i++) for (let j = z0; j <= z1; j++) { const k = i * 100_003 + j; const l = g.get(k); if (l) l.push(c); else g.set(k, [c]) }
+  }
+  pathGrids.set(ps, g); return g
+}
+export function onPath(ps: readonly Capsule[], x: number, z: number): boolean {
+  const l = pathGrid(ps).get(Math.floor(x / PATH_CELL) * 100_003 + Math.floor(z / PATH_CELL)); if (!l) return false
+  for (const c of l) {
+    const dx = c.bx - c.ax, dz = c.bz - c.az, L2 = dx * dx + dz * dz || 1, t = Math.max(0, Math.min(1, ((x - c.ax) * dx + (z - c.az) * dz) / L2))
+    const ex = c.ax + dx * t - x, ez = c.az + dz * t - z
+    if (ex * ex + ez * ez <= c.r * c.r) return true
+  }
+  return false
+}
 /**
  * One objective of a mission, in order. `reach` a place · `talk` to somebody (act next to him) ·
  * `collect` every pickup of this step · `stop` the car in a lay-by and wait · `goal` the mission's end.
@@ -156,6 +195,8 @@ export type Level = {
   length: number
   /** where he may walk (the union); empty = `bounds` */
   areas: Rect[]
+  /** the city district's real streets he may walk, beside `areas` (lib/life/hood/district) */
+  paths?: Capsule[]
   steps: Step[]
   pickups: Pickup[]
   rings: Ring[]
@@ -199,11 +240,14 @@ export const SURGE_DAMP = 0.94
 const wrap = (v: number, a: number, b: number) => { const w = b - a; return a + ((((v - a) % w) + w) % w) }
 
 export function carAt(c: Car, t: number): {x: number; z: number} {
+  // `held`: seconds the car has waited for somebody in front of it (sim.ts): it stands, it never drives through a body
+  if (c.path) { const total = c.path.cum[c.path.cum.length - 1]!; return laneAt(c.path, wrap(c.p0 + c.v * (t - (c.held ?? 0)), 0, total)) }
   const p = c.axis === 'x' ? wrap(c.p0 + c.dir * c.v * t, c.span[0], c.span[1]) : c.p0 - c.v * t
   return c.axis === 'x' ? {x: p, z: c.lane} : {x: c.lane, z: p}
 }
 
 export function walkerAt(w: Walker, t: number): {x: number; z: number} {
+  if (w.path) { const total = w.path.cum[w.path.cum.length - 1]!, u = wrap(w.z0 + w.v * t, 0, total * 2); return laneAt(w.path, u > total ? total * 2 - u : u) }
   return {x: w.x, z: wrap(w.z0 - w.v * t, w.span[0], w.span[1])}
 }
 
@@ -437,8 +481,8 @@ function conditions(l: Level, spec: MissionSpec, r: () => number): void {
 
 /** a body's width kept off the furniture */
 export const BLOCK_PAD = 0.3
-export const inArea = (l: Pick<Level, 'areas'> & Partial<Pick<Level, 'blocks'>>, x: number, z: number): boolean =>
-  l.areas.some(a => x >= a.x0 && x <= a.x1 && z >= a.z0 && z <= a.z1) && !(l.blocks ?? []).some(b => x > b.x0 - BLOCK_PAD && x < b.x1 + BLOCK_PAD && z > b.z0 - BLOCK_PAD && z < b.z1 + BLOCK_PAD)
+export const inArea = (l: Pick<Level, 'areas'> & Partial<Pick<Level, 'blocks' | 'paths'>>, x: number, z: number): boolean =>
+  (l.areas.some(a => x >= a.x0 && x <= a.x1 && z >= a.z0 && z <= a.z1) || (!!l.paths && onPath(l.paths, x, z))) && !(l.blocks ?? []).some(b => x > b.x0 - BLOCK_PAD && x < b.x1 + BLOCK_PAD && z > b.z0 - BLOCK_PAD && z < b.z1 + BLOCK_PAD)
 
 /** the side street a point is in (its crossing), or null on the main street */
 export function sideOf(l: Level, x: number, z: number): number | null {

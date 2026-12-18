@@ -103,20 +103,37 @@ export function luckyLine(w: WardrobeView, o: {when: 'turn'} | {when: 'after'; o
   return o.when === 'turn' ? `hood.lucky.turn.${who}` : `hood.lucky.${o.outcome}.${who}`
 }
 
-export type KioskWindow = {kit: KitThing; price: number; can: boolean}
+export type KioskWindow = {kit: KitThing; price: number; can: boolean; /** held for him until this story day */ until?: number}
 /**
  * The shirt in the kiosk's window this week: one season he has lived and does not own (they take turns by the week, so
  * the window changes without a clock to beat). He can buy it with the money he has, at the game's price, never on credit.
  * Null before his first shirt, or when he owns every season he has lived.
  */
-export function kioskWindow(things: HoodThings | null | undefined, s: WardState, money: number, week: number): KioskWindow | null {
+export function kioskWindow(things: HoodThings | null | undefined, s: WardState, money: number, week: number, day?: number): KioskWindow | null {
   if (!s.keeps.includes('shirt')) return null
   const m = wardrobe(things, s).missing; if (!m.length) return null
-  return {kit: m[Math.abs(week) % m.length]!, price: SHIRT_PRICE, can: money >= SHIRT_PRICE}
+  // a shirt held for him at the counter stays in the window until its day (GOLD G04: "I can keep it until Thursday")
+  const r = reservation(s, week, day), held = r ? m.find(k => k.year === r.year) : null
+  return {kit: held ?? m[Math.abs(week) % m.length]!, price: SHIRT_PRICE, can: money >= SHIRT_PRICE, ...(held && r ? {until: r.until} : {})}
+}
+
+/** the shirt held for him at the counter: flags `reserve:year` and `reserve:until` (a story day, week·7 + day); gone once that day has passed */
+export const RESERVE = 'reserve:year', RESERVE_UNTIL = 'reserve:until', RESERVE_DAYS = 3
+export const storyDay = (week: number, day: number): number => week * 7 + day
+export function reservation(s: Pick<WardState, 'flags'>, week: number, day?: number): {year: number; until: number} | null {
+  const y = s.flags[RESERVE], u = s.flags[RESERVE_UNTIL]
+  if (typeof y !== 'number' || typeof u !== 'number') return null
+  return day === undefined || storyDay(week, day) <= u ? {year: y, until: u} : null
+}
+/** hold the window's shirt for a few days when he is short: one hold at a time, never a debt (the flags to set) */
+export function reserveShirt(things: HoodThings | null | undefined, s: WardState, money: number, week: number, day: number, year: number): Record<string, number> | null {
+  const w = kioskWindow(things, s, money, week, day)
+  if (!w || w.kit.year !== year || w.can || reservation(s, week, day)) return null
+  return {[RESERVE]: year, [RESERVE_UNTIL]: storyDay(week, day) + RESERVE_DAYS}
 }
 /** buying the window's season: it joins what he has bought (the wardrobe reads it as `bought`); null when it is not in the window or he is short */
-export function buyAtKiosk(things: HoodThings | null | undefined, s: WardState, money: number, week: number, year: number): {bought: number[]; money: number} | null {
-  const w = kioskWindow(things, s, money, week)
+export function buyAtKiosk(things: HoodThings | null | undefined, s: WardState, money: number, week: number, year: number, day?: number): {bought: number[]; money: number} | null {
+  const w = kioskWindow(things, s, money, week, day)
   if (!w || w.kit.year !== year || !w.can) return null
   return {bought: [...s.bought, year].sort((a, b) => a - b), money: money - w.price}
 }

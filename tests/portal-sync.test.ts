@@ -504,6 +504,7 @@ describe('פרויקט משותף עם DUBID — THE WORKER touches only what it
       '20261201110000_worker_album_page_7.sql', // 1.12.2026: THE ALBUM's page 7 on its date (docs/rules/album-aces-awards.md) — standalone
       '20261201120000_worker_album_bag.sql', // 1.12.2026: THE ALBUM's swap bag; an ace man is ace-only (docs/rules/album-aces-awards.md) — standalone
       '20261206120000_worker_life_save.sql', // 6.12.2026: LIFE's cloud save, one row per player and club (docs/rules/life-score.md) — standalone
+      '20261217120000_worker_life_signed.sql', // 17.12.2026: a player signed for him in LIFE → his sticker, signed, in THE ALBUM (docs/rules/life-restoration-cast.md §12) — standalone
       '20261207100000_worker_marketing_link_comment.sql', // 7.12.2026: plan v6 — the link can go in the first comment (docs/fanlife/marketing-plan-v6.md) — standalone
       '20261009180000_worker_game_origin.sql', // one closet, two apps: game-built shirts (supabase/tests/73-game-origin.sql)
       '20261009210000_worker_market_text_search.sql', // search by words (supabase/tests/70-market-search.sql)
@@ -536,6 +537,7 @@ describe('פרויקט משותף עם DUBID — THE WORKER touches only what it
       '20261117090000_worker_book_orders.sql', // 17.11.2026: Broken Collective's own sales (docs/rules/book-shop-separate.md) — standalone
       '20261122160000_worker_book_orders_fix.sql', // 22.11.2026: book orders retry + owner fix — standalone
       '20261123120000_worker_book_orders_letters.sql', // 23.11.2026: the letter ledger + the 5-minute book tick (docs/rules/book-order-journey.md) — standalone
+      '20261214213000_worker_shop_tick.sql', // 14.12.2026: the shop's hourly heartbeat (eBay channel + full-print line) — standalone
     ]
     for (const name of readdirSync(dir)) {
       if (live.includes(name)) continue

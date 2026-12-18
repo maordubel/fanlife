@@ -24,11 +24,11 @@ export type GlassResult = 'clean' | 'part' | 'skipped'
 export type GlassAsk = {skill: GlassSkill; at: PlaceId; who?: string; slow?: boolean; points?: PlaceId[]; shots?: number; need?: number}
 export type GlassCtx = {/** this week's shirt and three seasons, or null when the club has too few on file */ eye?: ShirtEye | null; bonds?: Readonly<Record<string, number | undefined>>; money?: number; /** a pace: where the one who walks with him sets off from */ from?: {x: number; z: number}}
 /** how his feet count on a pace: walking is their speed, running is leaving them behind */
-export const GLASS = {moving: 0.3, pointNear: 16, arrive: 8, shots: 3, need: 2, gap: 0.45, tuneGiveUp: 4} as const
+export const GLASS = {moving: 0.3, pointNear: 16, arrive: 8, shots: 3, need: 2, gap: 0.45, tuneGiveUp: 4, /** seconds he may wait at the place for the one he lost before they catch him up there (audit 14.12: a lost Dad behind a wall stalled the way in) */ catchUp: 10} as const
 
 type Base = {ask: GlassAsk; /** seconds on the glass */ t: number; /** the last press */ last: number; result: GlassResult | null}
 export type Glass = Base & (
-  | {skill: 'pace'; p: Pace; /** the one who walks with him, in the street */ c: Companion; d0: number | null; dPrev: number; /** the level's crossings on this way */ nCross: number; pointed: PlaceId[]}
+  | {skill: 'pace'; p: Pace; /** the one who walks with him, in the street */ c: Companion; d0: number | null; dPrev: number; /** the level's crossings on this way */ nCross: number; pointed: PlaceId[]; /** seconds he has waited at the place while they were lost */ waited?: number}
   | {skill: 'hold'; h: Hold}
   | {skill: 'aim'; taken: number; made: number}
   | {skill: 'tune'; u: Tune}
@@ -75,6 +75,12 @@ export function glassStep(g0: Glass, dt: number, walk?: GlassWalk): {g: Glass; e
     for (const e of r.ev) if (e.k !== 'arrived') ev.push({k: e.k, n: 'n' in e ? e.n : undefined})
     let n: Glass = {...g, p: r.p, c, dPrev: d, pointed: near ? [...g.pointed, near] : g.pointed}
     if (d < GLASS.arrive && !r.p.away) { const a = paceArrive(r.p); n = end({...n, p: a.p}, paceClean(a.p) ? 'clean' : 'part', ev) }
+    // he is there and they are lost behind him: he waits; after a while they catch him up at the place (never a dead end)
+    else if (d < GLASS.arrive && r.p.away) {
+      const waited = (g.waited ?? 0) + dt
+      if (waited >= GLASS.catchUp) { ev.push({k: 'found'}); const a = paceArrive({...r.p, away: false}); n = end({...n, p: a.p, waited}, 'part', ev) }
+      else n = {...n, waited}
+    }
     return {g: n, ev}
   }
   if (g.skill === 'hold') {

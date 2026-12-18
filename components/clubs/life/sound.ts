@@ -349,7 +349,11 @@ export class LifeSound {
     this.ramp(d, level, fade)
   }
   /** the music's own volume (settings): applied on the bus at once */
-  musicVolume(v: number) { const c = this.ctx; if (this.musicBus && c) this.musicBus.gain.setTargetAtTime(Math.max(0.0001, v), c.currentTime, 0.1) }
+  musicVolume(v: number) { this.musicVol = v; const c = this.ctx; if (this.musicBus && c) this.musicBus.gain.setTargetAtTime(Math.max(0.0001, v * this.duckK), c.currentTime, 0.1) }
+  private musicVol = 1
+  private duckK = 1
+  /** the score steps back under the narrator's voice and a reel, and comes back after (cinema layer) */
+  duck(on: boolean) { this.duckK = on ? 0.32 : 1; const c = this.ctx; if (this.musicBus && c) this.musicBus.gain.setTargetAtTime(Math.max(0.0001, this.musicVol * this.duckK), c.currentTime, on ? 0.15 : 0.6) }
 
   close() { this.decks.forEach(d => { try { d.el.pause(); d.el.removeAttribute('src'); d.el.load() } catch { /* gone */ } }); this.decks = []; this.live = null; this.sfxBus = null; this.musicBus = null; try { void this.ctx?.close() } catch { /* already gone */ } this.ctx = null; this.bedGain = null; this.amb = null; this.loops.clear(); this.loopWant.clear(); this.bufs.clear() }
 }

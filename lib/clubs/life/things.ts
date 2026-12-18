@@ -12,7 +12,9 @@ import {normKey} from '@/lib/clubs/trivia-bank'
 import {terraceQuestion} from '@/lib/trivia/editorial'
 import type {QuizThing} from '@/lib/life/hood/slip'
 import type {CardThing, HoodThings, KitThing, StickerWing} from '@/lib/life/hood/things'
-import {archiveIndex, seasonSquad} from '@/lib/archive-index'
+import {archiveIndex, findRecord, seasonSquad} from '@/lib/archive-index'
+import {greatRows, lifeBorn} from './great'
+import {greatToWire} from '@/lib/life/hood/story/drama/great'
 
 /**
  * What a club already owns that LIFE plays with (owner, 28.11.2026): its crest (`lib/clubs/crest.ts`), its home shirts by
@@ -28,7 +30,8 @@ const CLUBS = albumClubs as unknown as Record<string, {name: string; primary: st
 /** THE ALBUM's wing of the club, exactly as `lib/album/server.ts → openWings` prints it */
 export const lifeWing = (id: string): StickerWing => ({id, name: CLUBS[id]?.name ?? id, primary: CLUBS[id]?.primary ?? '#1b1b1b', on: CLUBS[id]?.on ?? '#FFFFFF', initials: CLUBS[id]?.initials ?? id.slice(0, 2).toUpperCase(), code: CLUBS[id]?.code ?? id.slice(0, 3).toUpperCase(), crest: crestFor(id)})
 
-export function lifeThings(club: ClubData): HoodThings {
+/** `born`: the hero's birth year (the great nights are sent for the years that life can live); the LIFE page's own by default */
+export function lifeThings(club: ClubData, born: number | null = lifeBorn(club.identity.id)): HoodThings {
   const id = club.identity.id
   const byYear = new Map<number, KitThing>()
   for (const {kit: k, id: kitId, assets} of clubKitIndex(club).records) {
@@ -47,7 +50,27 @@ export function lifeThings(club: ClubData): HoodThings {
     return [{id: `${id}:${r.slot}`, code: stickerCode(wing.code, r.slot), name: r.name, from: r.from, to: typeof r.to === 'number' ? r.to : r.from, src, kit: r.kit ?? null, era: r.era ?? ''}]
   })
   const kits = [...byYear.values()].sort((a, b) => a.year - b.year)
-  return {crest: crestFor(id), kits, cards: [...cards, ...squadCards(id, cards, kits)], quiz: lifeQuiz(club), wing}
+  return {crest: crestFor(id), kits, cards: withBest(id, [...cards, ...squadCards(id, cards, kits)]), quiz: lifeQuiz(club), wing, great: greatToWire(greatRows(club, born))}
+}
+
+/**
+ * Each man's documented seasons (owner, 17.12.2026: the adoration of the players and the club's great moments): the
+ * season the connected archive index credits him with most goals, then most starts, in recorded matches. Only what the
+ * index holds; a man it cannot place for certain (two records for one name) gets nothing.
+ */
+export function withBest(id: string, cards: CardThing[]): CardThing[] {
+  const idx = archiveIndex(id)
+  if (!idx) return cards
+  return cards.map(c => {
+    const eid = c.id.includes(':p:') ? `${id}:${c.id.split(':p:')[1]}` : c.id.includes(':n:') ? null : (() => { const f = findRecord(id, c.name); return f.length === 1 ? f[0]! : null })()
+    const k = foldName(c.name)
+    const runs: [number, string, number, number][] = []
+    for (const s of idx.seasons) {
+      const m = eid ? s.men.find(x => x.eid === eid) : s.named.find(x => foldName(x.name) === k)
+      if (m && m.g + m.l > 0) runs.push([s.year, s.label, m.g, m.l])
+    }
+    return runs.length ? {...c, runs} : c
+  })
 }
 
 /** how many men a season's page holds at most: a matchday squad and a few more, so a page is a page and the payload stays light */
@@ -64,7 +87,8 @@ export function squadCards(id: string, stickers: readonly CardThing[], kits: rea
   const idx = archiveIndex(id)
   if (!idx) return []
   const taken = new Set(stickers.map(c => foldName(c.name)))
-  const kitOf = (y: number) => { let best: KitThing | null = null; for (const k of kits) if (k.year <= y && (!best || k.year > best.year)) best = k; return best?.src ?? null }
+  // that season's own shirt, or none: an earlier season's shirt is never put on a later squad's card (audit 14.12, P1-03)
+  const kitOf = (y: number) => kits.find(k => k.year === y)?.src ?? null
   const perSeason = new Map<number, number>()
   for (const c of stickers) for (let y = c.from; y <= c.to; y++) perSeason.set(y, (perSeason.get(y) ?? 0) + 1)
   // a line-up man no record answers is one man per printed name: his span is the seasons that name is printed in

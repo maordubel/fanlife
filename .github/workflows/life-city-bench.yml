@@ -1,0 +1,48 @@
+# LIFE · the city bench: pictures and weight of the real districts in about a minute (no Next build).
+# Runs on any branch that touches the city's code or data, and by hand. Shots: branch `life-city-bench/<branch>` + artifact.
+name: LIFE city bench
+on:
+  workflow_dispatch:
+    inputs:
+      views: {description: 'Views (e.g. route,over); empty = all', required: false, default: ''}
+      night: {description: 'Night (1/0)', required: false, default: '0'}
+      year: {description: 'Story year', required: false, default: '1995'}
+  push:
+    branches-ignore: [main, 'life-city-bench/**']
+    paths:
+      - 'lib/life/hood/district/**'
+      - 'lib/life/rush-render/look/district.ts'
+      - 'lib/life/rush-render/look/town.ts'
+      - 'public/life/city/**'
+      - 'scripts/life/city/**'
+permissions:
+  contents: write
+concurrency: {group: 'life-city-bench-${{ github.ref }}', cancel-in-progress: true}
+jobs:
+  bench:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22', cache: npm}
+      - run: npm ci --no-audit --no-fund --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - name: Bench
+        run: npm run life:city-bench
+        env:
+          BENCH_OUT: /tmp/life-city-bench
+          BENCH_VIEWS: ${{ inputs.views }}
+          BENCH_NIGHT: ${{ inputs.night || '0' }}
+          BENCH_YEAR: ${{ inputs.year || '1995' }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: life-city-bench, path: /tmp/life-city-bench, retention-days: 14}
+      - name: Push the shots
+        if: always()
+        run: |
+          B="life-city-bench/${GITHUB_REF_NAME}"
+          mkdir -p /tmp/life-city-bench && cd /tmp/life-city-bench && git init -q && git checkout -q -b "$B"
+          git config user.name "life-city-bench" && git config user.email "actions@github.com"
+          git add -A && git commit -qm "city bench ${GITHUB_SHA}" || exit 0
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" "$B"

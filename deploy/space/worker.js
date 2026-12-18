@@ -33,6 +33,9 @@ async function forward(request, url, base, env, body) {
   if (isStatic) init.cf = { cacheEverything: true, cacheTtlByStatus: { '200-299': 86400, '300-599': 0 } }
   const res = await fetch(target, init)
   const out = new Response(res.body, res)
+  // an error is never kept by the browser either: Cloudflare's browser TTL would put max-age=14400 on an answer with no
+  // cache-control (Cloud Run's 429 'Rate exceeded.'), and the browser then served that error for four hours (16.12.2026)
+  if (res.status >= 400) out.headers.set('cache-control', 'no-store')
   const loc = out.headers.get('location')
   if (loc && loc.startsWith(base)) out.headers.set('location', loc.replace(base, `https://${url.host}`))
   return out

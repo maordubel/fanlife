@@ -74,7 +74,7 @@ export async function paintEndCard(o: {format: Format; line: string; ask: string
   return await new Promise(r => c.toBlob(b => r(b), 'image/png'))
 }
 
-export function EndCard({w, card, club, page, onClose, rival = null}: {w: W; card: Model; /** the rival who reached the end with him (streetPeople.ts) */ rival?: string | null; club: string; /** THE WORKER's drawn page, on Hapoel's own host only */ page: string | null; onClose: () => void}) {
+export function EndCard({w, card, club, page, onClose, rival = null, onAlbum, onNew}: {w: W; /** U12 · Open memory album (the cupboard's memories) and New life */ onAlbum?: () => void; onNew?: () => void; card: Model; /** the rival who reached the end with him (streetPeople.ts) */ rival?: string | null; club: string; /** THE WORKER's drawn page, on Hapoel's own host only */ page: string | null; onClose: () => void}) {
   useHoldLane()
   const [url, setUrl] = useState<string | null>(null)
   const blobRef = useRef<Blob | null>(null)
@@ -102,6 +102,10 @@ export function EndCard({w, card, club, page, onClose, rival = null}: {w: W; car
         <div className={css.lgEndText}>
           <p className={css.lgKicker}>{w('story.end.kicker')}</p>
           <h1 className={css.lgH1}>{ask}</h1>
+          <p className={css.lgEndBecame}>{[card.roleKey ? w(card.roleKey) : w(card.becameKey), card.identityKey ? w(card.identityKey) : null].filter(Boolean).join(' · ')}</p>
+          <p className={css.lgEndLine}>{w(card.becameLineKey)}</p>
+          <p className={css.lgEndLine}>{w(card.wealthKey)} {w(card.loveKey)} {w(card.kidsKey)}</p>
+          <p className={css.lgEndLine}>{w(card.companyKey)}</p>
           <p className={css.lgEndLine}>{line}</p>
           {rival && <p>{w(rival)}</p>}
           {card.night && <p className={css.lgEndNight}>{[card.night.date, card.night.result, club].filter(Boolean).join(' · ')}</p>}
@@ -110,7 +114,9 @@ export function EndCard({w, card, club, page, onClose, rival = null}: {w: W; car
               <button type="button" className={css.lgEndBtn + ' min-h-tap'} data-main="true" onClick={() => { void share() }} disabled={!url}>{w('story.end.share')}</button>
               <button type="button" className={css.lgEndBtn + ' min-h-tap'} onClick={save} disabled={!url}>{w('story.end.save')}</button>
             </>}
-            <button type="button" className={css.lgEndBtn + ' min-h-tap'} onClick={onClose}>{w('story.end.close')}</button>
+            {onAlbum && <button type="button" className={css.lgEndBtn + ' min-h-tap'} data-life="hood-end-album" onClick={onAlbum}>{w('story.end.album')}</button>}
+            <button type="button" className={css.lgEndBtn + ' min-h-tap'} data-life="hood-end-city" onClick={onClose}>{w('story.end.close')}</button>
+            {onNew && <button type="button" className={css.lgEndBtn + ' min-h-tap'} data-life="hood-end-new" onClick={onNew}>{w('story.end.new')}</button>}
           </div>
         </div>
         {url && <img className={css.lgEndPic} src={url} alt={w('story.end.alt')} />}
