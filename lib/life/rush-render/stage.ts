@@ -740,7 +740,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
   const tooSmall = (g: THREE.BufferGeometry) => { if (!g.boundingSphere) g.computeBoundingSphere(); return (g.boundingSphere?.radius ?? 1) < 0.0265 }
   const tParts = (tmpl.userData as FigureData).meshes.filter(m => !['glint', 'blob'].includes(m.userData.role as string) && !(troupe && tooSmall(m.geometry)))
   const recolour = new Set(['skin', 'hair', 'pants', 'top', 'beard', 'brow'])
-  type Person = {x: number; z: number; face: number; look: Look; mode: 'walk' | 'stand' | 'steward' | 'rival' | 'target'; idx: number; react: number; turn: number; bubbleAt: number; hy?: number; /** what the street's brain had him do (streetBrain.ts), while `react` runs */ body?: StreetBody; /** he is inside the noticing ring: asked once as he comes in */ near?: boolean; /** hands busy at a point (rush/level Stander.work) */ work?: {x: number; z: number; y: number; kind?: string}; /** one of the cast book's people: shown only in his years; `meet` grows while the hero is near (he finishes what his hands are on, then looks up) */ cast?: {id: string; from: number; to: number}; meet?: number}
+  type Person = {x: number; z: number; face: number; look: Look; mode: 'walk' | 'stand' | 'steward' | 'rival' | 'target'; idx: number; react: number; turn: number; bubbleAt: number; hy?: number; /** what the street's brain had him do (streetBrain.ts), while `react` runs */ body?: StreetBody; /** he is inside the noticing ring: asked once as he comes in */ near?: boolean; /** hands busy at a point (rush/level Stander.work) */ work?: {x: number; z: number; y: number; kind?: string}; /** one of the cast book's people: shown only in his years; `meet` grows while the hero is near (he finishes what his hands are on, then looks up) */ cast?: {id: string; from: number; to: number; /** his age minus the hero's (castBook) */ off?: number}; meet?: number}
   const people: Person[] = []
   const foldR = {x: 0, y: 0, z: 0}, foldL = {x: 0, y: 0, z: 0}
   level.walkers.forEach((w, i) => people.push({x: w.x, z: w.z0, face: Math.PI, look: w.look, mode: 'walk', idx: i, react: 0, turn: Math.PI, bubbleAt: -9}))
@@ -1402,7 +1402,9 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
         let xf = extras[i]
         // a small one is a child in a child's body (the school yard, the school gate): never a short grown man
         // a person of the cast book stands in his own body, face, height and clothes (castWear.ts); the colours through the club's policy
-        if (d2 < 110 && !xf) { const cw = p.cast ? castWear(p.cast.id) : null
+        if (d2 < 110 && !xf) { const cw0 = p.cast ? castWear(p.cast.id) : null
+          // a friend of his own age is a child while he is (character audit 18.12.2026: Amit stood 1.76 m beside a boy of eight)
+          const cw = cw0 && p.cast ? youngBody(cw0, heroAgeNow() + (p.cast.off ?? 30)) : cw0
           xf = extras[i] = cw ? lookFig({...p.look, cap: cw.cap ?? p.look.cap, beard: cw.beard ?? p.look.beard, scarf: cw.scarf ?? p.look.scarf, grey: false,
               hex: {...p.look.hex, ...Object.fromEntries(Object.entries({hair: cw.hair, top: cw.top, pants: cw.pants}).filter(([, hx]) => hx && !bannedColour(hx, skin)))}},
             {rank: 1, cast: cw.body, own: {square: cw.specs === 'square', moustache: cw.moustache, hair2: cw.hair2}, female: /^(mother|grandmother|girl)/.test(cw.body), scale: cw.height / 1.87, face: p.cast!.id, glasses: !!cw.glasses, pack: false})
@@ -2285,6 +2287,13 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
     if (horizon && d === horizonDecade) return
     horizon?.dispose(); horizonDecade = d
     try { horizon = dressHorizon({scene, level, clubId: spec.skin, year: y, keep, banned: h => bannedColour(h, skin)}); horizon?.focus(horizonFocus); horizon?.update(clock) } catch { horizon = null }
+  }
+  /** a cast person's body at his age now: a child's under thirteen, a youth's under seventeen, else his own sheet */
+  function youngBody<T extends {body: CastId; height: number}>(cw: T, age: number): T {
+    if (age >= 17) return cw
+    const girl = /^(mother|grandmother|girl)/.test(cw.body), b = heroBody(Math.max(6, age))
+    if (age < 13) return {...cw, body: girl ? 'girl' : 'boy', height: b.height * (girl ? 0.98 : 1)}
+    return {...cw, body: girl ? cw.body : 'teen', height: Math.min(cw.height, girl ? 1.6 : b.height + 0.04)}
   }
   /** the mate's own denim, once he is too old for the club's colours of a boy */
   const MATE_TOP = '#3d4c66'
