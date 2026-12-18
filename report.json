@@ -1,0 +1,265 @@
+{
+ "checks": [
+  {
+   "club": "hapoel-tel-aviv",
+   "name": "reaches free play",
+   "ok": true,
+   "detail": {}
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "name": "cannot walk into a building",
+   "ok": true,
+   "detail": {
+    "wall": {
+     "from": {
+      "x": 113.42,
+      "z": 19.560000000000002
+     },
+     "centre": {
+      "x": 96.42,
+      "z": 19.560000000000002
+     }
+    },
+    "p": {
+     "x": 111.96755891500355,
+     "z": 19.560000000000002,
+     "inside": false
+    }
+   }
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "name": "is brought back from the void",
+   "ok": true,
+   "detail": {
+    "x": 231.28911168432498,
+    "z": 317.5183670510988,
+    "off": -5
+   }
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "name": "cannot walk through a tree",
+   "ok": true,
+   "detail": {
+    "tree": {
+     "x": 224.9,
+     "z": -16.7,
+     "r": 1.6
+    },
+    "d": 0.35850527123545106
+   }
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "name": "collects a sticker",
+   "ok": true,
+   "detail": {
+    "i": 465,
+    "x": 20.60059255507137,
+    "z": -61.40842590542329,
+    "step": null
+   }
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "name": "a car stops for him",
+   "ok": true,
+   "detail": {
+    "r": {
+     "held0": 0,
+     "hits0": 0
+    },
+    "r2": {
+     "held": 3.4999999999999925,
+     "hits": 0
+    }
+   }
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "name": "a mini-game is framed where he stands",
+   "ok": true,
+   "detail": {
+    "act": {
+     "anchor": {
+      "x": 103.26210050701818,
+      "z": -449.195617369696,
+      "yaw": -1.5858327874537579
+     },
+     "sim": {
+      "x": 103.26210050701818,
+      "z": -449.195617369696
+     },
+     "open": null
+    },
+    "near": 0
+   }
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "name": "the job line and its way do not overlap",
+   "ok": true,
+   "detail": {
+    "overlap": 0,
+    "job": [
+     26,
+     64.40625
+    ],
+    "way": [
+     200.828125,
+     238.296875
+    ]
+   }
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "name": "takes the bicycle from the HUD",
+   "ok": true,
+   "detail": {
+    "m0": "walk",
+    "m1": "bike"
+   }
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "name": "a conversation opens by the kiosk, laid out whole",
+   "ok": true,
+   "detail": {
+    "plateTop": 610,
+    "raw": false
+   }
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "name": "no page errors",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "club": "panathinaikos",
+   "name": "reaches free play",
+   "ok": true,
+   "detail": {}
+  },
+  {
+   "club": "panathinaikos",
+   "name": "cannot walk into a building",
+   "ok": true,
+   "detail": {
+    "wall": {
+     "from": {
+      "x": 178.9,
+      "z": 30.419999999999998
+     },
+     "centre": {
+      "x": 173.9,
+      "z": 30.419999999999998
+     }
+    },
+    "p": {
+     "x": 178.8814,
+     "z": 30.419999999999998,
+     "inside": false
+    }
+   }
+  },
+  {
+   "club": "panathinaikos",
+   "name": "is brought back from the void",
+   "ok": true,
+   "detail": {
+    "x": 240.3,
+    "z": 108.3,
+    "off": -5.7
+   }
+  },
+  {
+   "club": "panathinaikos",
+   "name": "collects a sticker",
+   "ok": true,
+   "detail": {
+    "i": 465,
+    "x": -59.26998901585422,
+    "z": -64.32503060812765,
+    "step": null
+   }
+  },
+  {
+   "club": "panathinaikos",
+   "name": "a car stops for him",
+   "ok": true,
+   "detail": {
+    "r": {
+     "held0": 0,
+     "hits0": 0
+    },
+    "r2": {
+     "held": 3.6333333333333253,
+     "hits": 0
+    }
+   }
+  },
+  {
+   "club": "panathinaikos",
+   "name": "a mini-game is framed where he stands",
+   "ok": true,
+   "detail": {
+    "act": {
+     "anchor": {
+      "x": 95.64215568319091,
+      "z": -335.6793703834813,
+      "yaw": -1.0699408555051937
+     },
+     "sim": {
+      "x": 95.64215568319091,
+      "z": -335.6793703834813
+     },
+     "open": null
+    },
+    "near": 0
+   }
+  },
+  {
+   "club": "panathinaikos",
+   "name": "the job line and its way do not overlap",
+   "ok": true,
+   "detail": {
+    "overlap": 0,
+    "job": [
+     26,
+     65.40625
+    ],
+    "way": [
+     199.828125,
+     237.734375
+    ]
+   }
+  },
+  {
+   "club": "panathinaikos",
+   "name": "takes the bicycle from the HUD",
+   "ok": true,
+   "detail": {
+    "m0": "walk",
+    "m1": "bike"
+   }
+  },
+  {
+   "club": "panathinaikos",
+   "name": "a conversation opens by the kiosk, laid out whole",
+   "ok": true,
+   "detail": {
+    "plateTop": 765,
+    "raw": false
+   }
+  },
+  {
+   "club": "panathinaikos",
+   "name": "no page errors",
+   "ok": true,
+   "detail": []
+  }
+ ]
+}
