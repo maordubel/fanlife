@@ -36,7 +36,7 @@ export function LifeReports() {
       </button>
       <button type="button" className="desk-btn min-h-tap" onClick={() => mark(r.id, r.status === 'open' ? 'done' : 'open')}>{r.status === 'open' ? 'Done' : 'Reopen'}</button>
     </li>)}</ul>
-    {open && <div className={css.detail} role="dialog" aria-label={'Report ' + open.id}>
+    {open && <div className={css.detail + ' z-[60]'} role="dialog" aria-label={'Report ' + open.id}>
       <p className="desk-fine"><b>{open.id}</b> · {open.status}</p>
       {open.shotData && <div className={css.shot}><img src={open.shotData} alt="What you saw" />{open.mark && <span className={css.pin} style={{insetInlineStart: `${open.mark.u * 100}%`, insetBlockStart: `${open.mark.v * 100}%`}} />}</div>}
       <p>{open.note}</p>

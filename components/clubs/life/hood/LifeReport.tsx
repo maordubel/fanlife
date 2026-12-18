@@ -36,16 +36,16 @@ export function LifeReport({w, photo, context}: {w: (k: string) => string; photo
     window.setTimeout(() => setMsg(null), 4000)
   }
   return <>
-    {step === 'idle' && <button type="button" className={css.reportBtn} data-life="report" onClick={async () => { setCtx(context()); setShot(await shrink(photo())); setStep('mark') }}>{w('hood.report.open')}</button>}
+    {step === 'idle' && <button type="button" className={css.reportBtn + ' min-h-tap'} data-life="report" onClick={async () => { setCtx(context()); setShot(await shrink(photo())); setStep('mark') }}>{w('hood.report.open')}</button>}
     {step === 'mark' && <div className={css.mark} data-life="report-mark" onPointerDown={e => { const b = e.currentTarget.getBoundingClientRect(); setMark({u: (e.clientX - b.left) / b.width, v: (e.clientY - b.top) / b.height}); setStep('note') }}>
-      <p className={css.markHint}>{w('hood.report.mark')} <button type="button" className={css.btn} onPointerDown={e => { e.stopPropagation(); setMark(null); setStep('note') }}>{w('hood.report.skip')}</button></p>
+      <p className={css.markHint}>{w('hood.report.mark')} <button type="button" className={css.btn + ' min-h-tap'} onPointerDown={e => { e.stopPropagation(); setMark(null); setStep('note') }}>{w('hood.report.skip')}</button></p>
     </div>}
-    {(step === 'note' || step === 'sending') && <div className={css.panel} role="dialog" aria-label={w('hood.report.open')} data-life="report-panel">
+    {(step === 'note' || step === 'sending') && <div className={css.panel + ' z-[9999]'} role="dialog" aria-label={w('hood.report.open')} data-life="report-panel">
       {shot && <div className={css.shotWrap}><img src={shot} alt="" />{mark && <span className={css.pin} style={{insetInlineStart: `${mark.u * 100}%`, insetBlockStart: `${mark.v * 100}%`}} />}</div>}
       <label>{w('hood.report.note')}<textarea value={note} maxLength={2000} onChange={e => setNote(e.target.value)} /></label>
       <div className={css.row}>
-        <button type="button" className={css.btn} disabled={step === 'sending'} onClick={send}>{w('hood.report.send')}</button>
-        <button type="button" className={css.btn} disabled={step === 'sending'} onClick={reset}>{w('hood.report.cancel')}</button>
+        <button type="button" className={css.btn + ' min-h-tap'} disabled={step === 'sending'} onClick={send}>{w('hood.report.send')}</button>
+        <button type="button" className={css.btn + ' min-h-tap'} disabled={step === 'sending'} onClick={reset}>{w('hood.report.cancel')}</button>
       </div>
     </div>}
     {msg && <p className={css.markHint} role="status">{msg}</p>}

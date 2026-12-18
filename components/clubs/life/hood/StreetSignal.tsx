@@ -36,18 +36,18 @@ export function StreetSignal({club,year,locate,canvas,cue,w}:{club:string;year:n
   if(!site&&!playing)return null
   const kind=site?siteKind(site):'radio'
   return <div className={css.signal} data-life="signal">
-    {playing?<><div role="status">{w(playing.line)}</div><button type="button" className={css.btn} onClick={()=>show(null)}>{w('hood.signal.stop')}</button></>:<>
-      <button type="button" className={css.btn} onClick={()=>{miss(false);dialog.current?.showModal()}}>{w('hood.signal.open.'+kind)}</button>
+    {playing?<><div role="status">{w(playing.line)}</div><button type="button" className={css.btn + ' min-h-tap'} onClick={()=>show(null)}>{w('hood.signal.stop')}</button></>:<>
+      <button type="button" className={css.btn + ' min-h-tap'} onClick={()=>{miss(false);dialog.current?.showModal()}}>{w('hood.signal.open.'+kind)}</button>
       <dialog data-life="signal-dialog" ref={dialog} className={css.dialog}>
         <form onSubmit={e=>{e.preventDefault();tryCode(String(new FormData(e.currentTarget).get('entry')??''))}}>
           {kind==='radio'&&<label className={css.row}>{w('hood.signal.tune').replace('{fm}',String(dial))}
             <input className={css.range} type="range" min={88} max={108} value={dial} onChange={e=>tune(Number(e.target.value))}/>
-            <button type="button" className={css.btn} onClick={()=>tryCode(dial===90?'ULTRAS':'')}>{w('hood.signal.listen')}</button></label>}
+            <button type="button" className={css.btn + ' min-h-tap'} onClick={()=>tryCode(dial===90?'ULTRAS':'')}>{w('hood.signal.listen')}</button></label>}
           <input name="entry" aria-label={w('hood.signal.entry')} className={css.input} maxLength={24} autoComplete="off" placeholder={w(kind==='radio'?'hood.signal.hint.radio':'hood.signal.hint.other')}/>
           {wrong&&<p role="status">{w('hood.signal.none')}</p>}
           <div className={css.row}>
-            <button type="submit" className={css.btn}>{w('hood.signal.try')}</button>
-            <button type="button" className={css.btn} onClick={()=>dialog.current?.close()}>{w('hood.signal.close')}</button>
+            <button type="submit" className={css.btn + ' min-h-tap'}>{w('hood.signal.try')}</button>
+            <button type="button" className={css.btn + ' min-h-tap'} onClick={()=>dialog.current?.close()}>{w('hood.signal.close')}</button>
           </div>
         </form>
       </dialog>
