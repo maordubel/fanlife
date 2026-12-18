@@ -52,7 +52,7 @@ export const YOUNG: Mission[] = ([
     converge: talk('mate', 'story.s.the-drift.mate'),
     aftermath: [{bond: 'neighbour', n: 1}],
   },
-  /* 4a–4d — the second fork: what you give your twenties to; all four reach the same night */
+  /* 4a–4f — the second fork: what you give your twenties to; all six reach the same night */
   {
     ...young, id: 'their-banner', age: 23, giver: 'mate', place: 'pitch', day: 'matchday', template: 'derby-banner-raid', fork: 'young-route',
     approaches: [
@@ -96,6 +96,30 @@ export const YOUNG: Mission[] = ([
     complication: {choices: [{id: 'one-last-match', effects: [{rep: 1}]}, {id: 'radio-with-dad', effects: [{bond: 'dad', n: 2}]}]},
     converge: talk('dad', 'story.s.the-far-job.after'),
     aftermath: [{flag: 'story:route:far'}, {flag: 'story:lean', v: 'far'}, {keep: 'one-way-ticket'}],
+  },
+  /* 4e — the family route (owner, 18.12.2026: "a smart, fun way" to the end card THE ONE WHO PASSED IT ON) */
+  {
+    ...young, id: 'sunday-table', age: 23, giver: 'dad', place: 'home', day: 'matchday', template: 'kickoff-run', fork: 'young-route',
+    approaches: [
+      a('three-seats', [get('kiosk', 'tin'), go('ground')], [{bond: 'dad', n: 1}, {money: -2}]),
+      a('dads-pace', [talk('dad', 'story.s.sunday-table.dad'), go('ground')], [{bond: 'dad', n: 2}]),
+      a('the-flask', [get('home', 'bag'), talk('neighbour', 'story.s.sunday-table.neighbour')], [{bond: 'neighbour', n: 1}, {bond: 'dad', n: 1}]),
+    ],
+    complication: {choices: [{id: 'stay-with-them', effects: [{bond: 'dad', n: 2}]}, {id: 'bring-the-crew', effects: [{bond: 'mate', n: 1}, {rep: 1}]}]},
+    converge: talk('dad', 'story.s.sunday-table.after'),
+    aftermath: [{flag: 'story:route:family'}, {flag: 'story:lean', v: 'family'}, {keep: 'three-seats'}],
+  },
+  /* 4f — no route at all: just there (the end card THE ONE WHO WAS THERE) */
+  {
+    ...young, id: 'just-there', age: 23, giver: 'kiosk', place: 'kiosk', day: 'matchday', template: 'where-you-stood', fork: 'young-route',
+    approaches: [
+      a('the-same-step', [go('ground')], [{rep: 1}]),
+      a('paper-and-a-pie', [get('kiosk', 'paper'), go('ground')], [{bond: 'kiosk', n: 1}]),
+      a('walk-in-with-dad', [talk('dad', 'story.s.just-there.dad'), go('ground')], [{bond: 'dad', n: 1}]),
+    ],
+    complication: {choices: [{id: 'no-thank-you', effects: [{rep: 1}]}, {id: 'just-turn-up', effects: [{bond: 'kiosk', n: 1}]}]},
+    converge: talk('kiosk', 'story.s.just-there.after'),
+    aftermath: [{flag: 'story:route:there'}, {flag: 'story:lean', v: 'there'}, {keep: 'same-step-stub'}],
   },
   /* 5 — the night you choose: the club, or the promise */
   {
@@ -148,7 +172,7 @@ export const YOUNG: Mission[] = ([
 ] satisfies Mission[]).map(withRoad) // every big night has its road (heist.ts)
 
 export const YOUNG_SPINE: readonly (readonly string[])[] = [
-  ['own-seat'], ['away-abroad'], ['the-drift'], ['their-banner', 'the-coach', 'the-vote', 'the-far-job'], ['the-promise'], ['the-calendar'], ['the-new-gate'], ['the-news'],
+  ['own-seat'], ['away-abroad'], ['the-drift'], ['their-banner', 'the-coach', 'the-vote', 'the-far-job', 'sunday-table', 'just-there'], ['the-promise'], ['the-calendar'], ['the-new-gate'], ['the-news'],
 ]
 
 const side = {stage: 'young', kind: 'side', template: null, episode: null, complication: null, day: 'any'} as const

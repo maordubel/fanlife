@@ -1,5 +1,131 @@
 # LIFE — THE MASTER SCRIPT · Hapoel Tel Aviv · part 2
 
+## Age 41 · 2019
+
+*Time card: the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Everything changed. One thing never did.” · “Age [age] · [year] · [town]”.*
+
+### Age 41 (2019) · The Cupboard `dads-cupboard`
+
+*Chapter · Adult · given by Dad at Home · any day · 18:10 (sunset)*
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). A chapter of the spine.
+- **Who wants what:** Dad gives it: “My cupboard is too full and the top shelf is too high for me now. Come and take what is…”
+- **What changes:** keeps “His rail, under his name” in the Box
+- **Playable action:** He plays “The drawer”: Pull on two. Before it: reach Home → fetch cloth at Home.
+- **Establishing shot:** Wide on Home (on Shalom Aleichem), the gold hour, 18:10, 2019. Slate: on Shalom Aleichem · the gold hour · 18:10 · 2019.
+- **Blocking:** Dad at Home; he comes in from the street side and moves by his own steps; nobody walks him there.
+- **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Dad and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“He holds up one shirt. “I wore this to the shop every Saturday. Next…”). During “The drawer” the camera does not move: precision input.
+- **Important prop:** His rail, under his name · cloth · ticket · scarf
+- **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.06, the road holding the light.
+- **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** The offer at Dad (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
+- **Outcome reaction:** Keep all of it → no line: the aftermath card says it · That one goes next door → no line: the aftermath card says it
+- **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
+- **Contract (§4):** hook “My cupboard is too full and the top shelf is too high for me now. Come and take what is…” · need: Dad asks it · collision “He holds up one shirt. “I wore this to the shop every Saturday. Next door always liked it…” · approaches: 2 steps in the first way · play: The drawer: Pull on two · complication: Keep all of it / That one goes next door · payoff the aftermath card · aftermath: keeps “His rail, under his name” in the Box
+
+**The offer**
+
+> **Dad:** “My cupboard is too full and the top shelf is too high for me now. Come and take what is yours to take.”
+
+- If he comes back while it is open — Dad: “The cupboard. Whenever you’re ready.”
+- When it is done — Dad: “There. Yours now. I’ll come round and check you hang them properly.”
+
+**How he does it (3 ways; the ones with no condition are always open)**
+
+1. **His shirts first** `his-shirts`
+   1. Go to Home (on Shalom Aleichem) — objective: “Back to the front door”
+   2. Fetch cloth at Home — objective: “Fetch the cloth”
+      - **Mini-game opens here:** “The drawer” (`drawer-pull`) — Pull on two. How: Drag down toward you when the light pulses. Scene: A stuck kitchen drawer.
+   - **What this way changes:** Dad +1 (bond)
+
+2. **The stubs in the drawer** `his-stubs`
+   1. Fetch 2 × ticket at Home — objective: “Take the tickets”
+      - **Mini-game opens here:** “The drawer” (`drawer-pull`) — Pull on two. How: Drag down toward you when the light pulses. Scene: A stuck kitchen drawer.
+   - **What this way changes:** Dad +1 (bond)
+
+3. **The thing from his night** `his-night`
+   1. Talk to Dad (Home): Dad: “Top shelf, at the back. You’ll know what it is.”
+   2. Fetch scarf at Home — objective: “Fetch your scarf”
+      - **Mini-game opens here:** “The drawer” (`drawer-pull`) — Pull on two. How: Drag down toward you when the light pulses. Scene: A stuck kitchen drawer.
+   - **What this way changes:** Dad +1 (bond)
+
+**The turn (told as it happens, after his first step)**
+
+> “He holds up one shirt. “I wore this to the shop every Saturday. Next door always liked it.””
+
+- **Keep all of it** `keep-all` → the life remembers `story:dads-rail` = all
+- **That one goes next door** `one-for-her` → the life remembers `story:dads-rail` = gave-one · Batya +2 (bond)
+
+**The one last step every way ends on:** Talk to Dad (Home): Dad: “Same cupboard, two rails. I like that.”
+
+**Aftermath**
+
+> His rail hangs beside yours now, under his name. He comes round to look at it.
+
+- **What is true afterwards, whatever he chose:** keeps “His rail, under his name” in the Box
+
+### Age 41 (2019) · Not this Saturday `r-dist-s1`
+
+*Road scene · Adult · given by Ofir at The corner · any day · 14:00 (midday)*
+
+**Open when:** not after “The Way Home”; any of: the life remembers `story:mate-drifted` / the road “Distance and return” is open / the road “Distance and return” is open / the road “Taking a step back” is open / the road “Taking a step back” is open / the road “Family first” is open / the road “Family first” is open.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); urgency. A step on a road of his own.
+- **Who wants what:** Ofir gives it: ““You coming Saturday?” “Not this one.””
+- **What changes:** nothing material: what he chose is remembered
+- **Playable action:** He plays “The route”: Reach every stop in time. Before it: reach The corner → talk to Ofir.
+- **Establishing shot:** Wide on The corner (on Geula), midday, 14:00, 2019. Slate: on Geula · midday · 14:00 · 2019.
+- **Blocking:** Ofir at The corner; he comes in from the street side and moves by his own steps; nobody walks him there.
+- **Camera plan:** Wide: The corner (on Geula) at 14:00. Medium: Ofir and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“He waits for the reason.”). During “The route” the camera does not move: precision input.
+- **Important prop:** none in his hands: the faces carry it
+- **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
+- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** The offer at Ofir (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
+- **Outcome reaction:** Slow down → no line: the aftermath card says it · Take a stretch without matches → no line: the aftermath card says it · Don’t decide forever → no line: the aftermath card says it
+- **Handoff back to gameplay:** Control returns in the street at The corner; the next person with something for him is marked.
+- **Contract (§4):** hook ““You coming Saturday?” “Not this one.”” · need: Ofir asks it · collision “He waits for the reason.” · approaches: 2 steps in the first way · play: The route: Reach every stop in time · complication: Slow down / Take a stretch without matches / Don’t decide forever · payoff the aftermath card · aftermath: remembered by the life
+
+**The offer**
+
+> **Ofir:** ““You coming Saturday?” “Not this one.””
+
+- If he comes back while it is open — Ofir: “The stop.”
+- When it is done — Ofir: “Less is a choice, not a punishment.”
+
+**How he does it (2 ways; the ones with no condition are always open)**
+
+1. **Tell him at the stop** `the-stop`
+   1. Go to The corner (on Geula) — objective: “To the corner”
+   2. Talk to Ofir (The corner): Ofir: “Fine. Your seat stays.”
+      - **Mini-game on this line:** “The route” (`four-journeys`) — Reach every stop in time. How: Draw the way through every stop before the clock runs out. A bus across your line cuts it.
+   - **What this way changes:** nothing material
+
+2. **Walk it off first** `a-short-walk`
+   1. Go to The pitch (on HaRav Kook) — objective: “To the pitch”
+      - **Mini-game opens here:** “The yard” (`first-touch`) — Find his run. How: Pass to the marked spot, then get ready for the return. Flick up from the ball. Faster flick, harder ball. Scene: A concrete yard, two jackets for posts.
+   2. Go to The corner (on Geula) — objective: “To the corner”
+   - **What this way changes:** nothing material
+
+**The turn (told as it happens, after his first step)**
+
+> “He waits for the reason.”
+
+- **Slow down** `slow` → the life remembers `script:R-DIST:pace` = slower · Ofir +2 (bond)
+- **Take a stretch without matches** `pause` → the life remembers `script:R-DIST:pace` = pause · reputation +1
+- **Don’t decide forever** `open` → the life remembers `script:R-DIST:pace` = undecided · reputation +2
+
+**The one last step every way ends on:** Talk to Ofir (The corner): Ofir: “We’ll be here.”
+
+**Aftermath**
+
+> You stepped back. Nothing you kept got lost.
+
+- **What is true afterwards, whatever he chose:** nothing material
+
 ### Age 41–43 (2019) · The same name on a new place `w-r02`
 
 *THE WORKER conversation · with Dad · Home · played once; a person offers at most one a week · THE WORKER’s own canon, this club only*
@@ -7504,6 +7630,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.keep.rolled-cuffs`: “The family shirt, cuffs rolled twice”
 - `story.keep.rota-sheet`: “The rota”
 - `story.keep.rough-cassette`: “A rough cassette of twenty seconds”
+- `story.keep.same-step-stub`: “One more stub from the same step”
 - `story.keep.scarf`: “The first scarf”
 - `story.keep.scarf-thread`: “A thread of the scarf”
 - `story.keep.scout-notebook`: “The scout’s notebook”
@@ -7563,6 +7690,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.keep.thing-from-there`: “A thing from there”
 - `story.keep.thing-you-made`: “The thing you made”
 - `story.keep.third-drawing`: “The third drawing”
+- `story.keep.three-seats`: “Three stubs from one row”
 - `story.keep.three-yeses-in-ink`: “Three yeses, in ink”
 - `story.keep.ticket`: “Half a ticket”
 - `story.keep.tifo-sheet`: “One sheet of the choreography”

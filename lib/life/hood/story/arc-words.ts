@@ -31,7 +31,7 @@ const EN = {
   'story.keep.tifo-sheet': 'One sheet of the choreography', 'story.keep.coach-list': 'The coach list, your name in pencil', 'story.keep.member-card': 'A members’ card', 'story.keep.flask-cup': 'The cup off Dad’s flask',
   'story.keep.cold-programme': 'A programme from the coldest night', 'story.keep.late-slip': 'A late slip with the wrong time on it', 'story.keep.second-shirt': 'A second shirt, swapped',
   'story.keep.season-card': 'Your first season card', 'story.keep.foreign-coin': 'A coin from somewhere else', 'story.keep.banner-thread': 'A thread from their banner', 'story.keep.coach-sign': 'The sign from the coach window',
-  'story.keep.ballot-slip': 'A ballot slip', 'story.keep.one-way-ticket': 'A one-way ticket', 'story.keep.two-tickets': 'Two tickets from the same night', 'story.keep.fridge-list': 'The fixture list off the fridge', 'story.keep.first-new-ticket': 'The first ticket at the new gate',
+  'story.keep.ballot-slip': 'A ballot slip', 'story.keep.one-way-ticket': 'A one-way ticket', 'story.keep.three-seats': 'Three stubs from one row', 'story.keep.same-step-stub': 'One more stub from the same step', 'story.keep.two-tickets': 'Two tickets from the same night', 'story.keep.fridge-list': 'The fixture list off the fridge', 'story.keep.first-new-ticket': 'The first ticket at the new gate',
   'story.keep.small-shirt': 'A very small shirt', 'story.keep.their-half-ticket': 'Their half a ticket', 'story.keep.service-receipt': 'A receipt from a roadside stop', 'story.keep.touchline-photo': 'A photo from a touchline',
   'story.keep.seat-number': 'The number off the seat beside you', 'story.keep.bucket-sticker': 'A sticker off the bucket', 'story.keep.blade-of-grass': 'A blade of grass in a programme', 'story.keep.dads-stories': 'Dad’s stories, kept', 'story.keep.kiosk-sign': 'The kiosk’s sign', 'story.keep.empty-shelf': 'An empty space on the shelf',
 
@@ -222,6 +222,24 @@ const EN = {
   'story.m.the-far-job.c.one-last-match': 'One last match', 'story.m.the-far-job.c.radio-with-dad': 'The radio at home with Dad',
   'story.m.the-far-job.aftermath': 'A one-way ticket. You keep the stub. You will want it later.',
   'story.s.the-far-job.dad': '“Go. Of course go. I went further than you, once.”', 'story.s.the-far-job.kiosk': '“I’ll keep the back page for you. Every week. In a pile.”', 'story.s.the-far-job.after': '“You don’t stop supporting. You just do it from further away.”',
+  /* sunday-table · family route */
+  'story.m.sunday-table.title': 'The Sunday Table',
+  'story.m.sunday-table.offer': '“My knees won’t do the steps much longer. Your cousin has never been. Somebody has to bring us all. I think it’s you.”',
+  'story.m.sunday-table.again': '“Three seats. Together. That’s all I want.”', 'story.m.sunday-table.done': '“Three of us in a row. Like it was with my father.”',
+  'story.m.sunday-table.a.three-seats': 'Buy three seats together', 'story.m.sunday-table.a.dads-pace': 'Walk up at Dad’s pace', 'story.m.sunday-table.a.the-flask': 'Fill the old flask with {neighbour}',
+  'story.m.sunday-table.c': '{mate} rings: a seat on the away coach, the same day.',
+  'story.m.sunday-table.c.stay-with-them': 'Stay with the family', 'story.m.sunday-table.c.bring-the-crew': 'Bring the crew to the family’s row',
+  'story.m.sunday-table.aftermath': 'Three ticket stubs, one row. The small one goes in the Box.',
+  'story.s.sunday-table.dad': '“Slowly. The match waits for nobody, but the steps can wait for me.”', 'story.s.sunday-table.neighbour': '“Tea, not coffee. Your father pretends he likes coffee.”', 'story.s.sunday-table.after': '“You did what I did. Now somebody will do it for you.”',
+  /* just-there · no route at all */
+  'story.m.just-there.title': 'Just There',
+  'story.m.just-there.offer': '“They want you on the banner crew, the committee, the coach list. Or you could just come. Same step. Every match.”',
+  'story.m.just-there.again': '“Same step. Kick-off’s at the same time it always is.”', 'story.m.just-there.done': '“You were there. That counts more than people think.”',
+  'story.m.just-there.a.the-same-step': 'Stand on your step', 'story.m.just-there.a.paper-and-a-pie': 'A paper and a pie from {kiosk} on the way', 'story.m.just-there.a.walk-in-with-dad': 'Walk in with Dad',
+  'story.m.just-there.c': 'A man with a clipboard asks if you will take a job on the committee.',
+  'story.m.just-there.c.no-thank-you': 'Say no, kindly', 'story.m.just-there.c.just-turn-up': 'Say you will just keep turning up',
+  'story.m.just-there.aftermath': 'One more stub on the pile. Nobody counts them but you.',
+  'story.s.just-there.dad': '“Nobody remembers who ran things. Everybody remembers who was there.”', 'story.s.just-there.after': '“Same time next week, then.”',
   /* the-promise */
   'story.m.the-promise.title': 'The Promise',
   'story.m.the-promise.offer': '“Two tickets for the big one. One’s yours if you want it. Only you promised to be somewhere else that night, didn’t you?”',

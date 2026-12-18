@@ -28,7 +28,7 @@ export const CHAPTER_ACTS: Readonly<Record<string, ActId | Readonly<Record<strin
   'dads-hero': 'chalk-goal', 'too-dear': 'coin-count', 'the-end': 'tifo-mosaic', 'the-road': 'four-journeys', 'the-room': 'fanzine-deadline',
   'the-same-step': 'find-my-people', 'stand-through-it': 'terrace-echo', 'the-only-bus': 'platform-run', 'the-steps': 'lost-scarf',
   'own-seat': 'ticket-desk', 'away-abroad': 'concourse-walk', 'the-drift': 'phone-call', 'their-banner': 'spot-the-shirt',
-  'the-coach': 'three-yeses', 'the-vote': 'who-was-there', 'the-far-job': 'keepsake-give', 'the-promise': 'phone-call',
+  'the-coach': 'three-yeses', 'the-vote': 'who-was-there', 'the-far-job': 'keepsake-give', 'sunday-table': 'dads-pace', 'just-there': 'terrace-echo', 'the-promise': 'phone-call',
   'the-calendar': 'kit-detective', 'the-new-gate': 'concourse-walk', 'the-news': 'radio-dial', 'arms-up': 'cuff-roll',
   'the-armchair': 'programme-hunt', 'their-first': 'four-sightlines', 'dads-last-away': 'dads-pace', 'their-saturday': 'radio-dial',
   'the-empty-seat': 'keepsake-give', 'dads-cupboard': 'drawer-pull', 'the-bucket': 'coin-count', 'nobody-went-home': 'encore-beat',
