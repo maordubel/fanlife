@@ -34,8 +34,16 @@ export function stopNear(bus: BusLine, cum: number[], x: number, z: number): num
 }
 
 /** where a ride from stop i goes: the next stop toward the ground, or, at the last, back toward home */
-export function rideFrom(bus: BusLine, i: number): {to: number; dur: number} {
-  const to = i < bus.stops.length - 1 ? i + 1 : Math.max(0, i - 1)
+export function rideFrom(bus: BusLine, i: number, target?: V, cum?: number[]): {to: number; dur: number} {
+  let to = i < bus.stops.length - 1 ? i + 1 : Math.max(0, i - 1)
+  if (target && cum) {
+    let best = Infinity
+    bus.stops.forEach((s,j) => {
+      const p = beside(bus.line, cum, s.d, BUS.shelter)
+      const score = Math.hypot(p.x-target.x,p.z-target.z) + 0.06*Math.abs(s.d-bus.stops[i]!.d)
+      if (j !== i && score < best) { best = score; to = j }
+    })
+  }
   const far = Math.abs(bus.stops[to]!.d - bus.stops[i]!.d)
   return {to, dur: Math.max(BUS.minRide, Math.min(BUS.maxRide, far / BUS.speed))}
 }

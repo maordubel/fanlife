@@ -5,6 +5,7 @@
  * beside the place, all read from the level's own `hood` meta. The job's steps are APPENDED to the level's steps
  * (`from` points at the first), so the job already in the level keeps its own indexes.
  */
+import {streetObject} from '../district/direction'
 import type {Level, Pickup, Step} from '@/lib/life/rush/level'
 import type {HoodJob} from '../types'
 import {stepsOf} from './director'
@@ -23,6 +24,8 @@ const BASE = {npc: null, cost: 0, hold: 0, group: 0, joins: false, leaves: false
  * pace clear of anybody standing there. The nearest such point to where it was meant to lie (the level's own rects only).
  */
 export function walkableNear(level: Level, x: number, z: number): {x: number; z: number} {
+  const local=streetObject(level,x,z)
+  if(local) return local
   const m = 0.7
   if (!level.areas?.length) return {x, z}
   const free = (px: number, pz: number) => !(level.blocks ?? []).some(b => px > b.x0 - 0.5 && px < b.x1 + 0.5 && pz > b.z0 - 0.5 && pz < b.z1 + 0.5) && !(level.hood?.people ?? []).some(q => Math.hypot(q.x - px, q.z - pz) < 1.2)

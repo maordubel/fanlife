@@ -5,6 +5,12 @@
  * driving their roads and people walking their pavements. Round 1 of `docs/fanlife/life-city-district.md`: the rooms
  * keep the plan's own turn (a later round turns them to their street). Pure.
  */
+import {castEntry} from '../castBook'
+import {standFloor} from '../places/stand'
+import {solidThings} from '../places/venue'
+import {BUS,beside,cumOf} from './bus'
+import {roomOf, streetObject} from './direction'
+import {prepareFronts} from './footprints'
 import {lane, type Capsule, type Car, type Level, type Rect, type Walker} from '@/lib/life/rush/level'
 import {look, rng} from '@/lib/life/rush/level'
 import type {District, DRoom, RoomId} from './build'
@@ -57,6 +63,7 @@ export type CityRooms = {lots: Rect[]}
 export function cityLevel(base: Level, raw: District, seed: number): Level {
   const hood = base.hood; if (!hood) return base
   const d = centred(raw)
+  const pilot = d.club==='hapoel-tel-aviv' || d.club==='panathinaikos'
   const R = (id: RoomId): DRoom | undefined => d.rooms.find(r => r.id === id)
   const doorOf = (id: RoomId): V | null => { const r = R(id); return r ? r.door : null }
 
@@ -82,6 +89,21 @@ export function cityLevel(base: Level, raw: District, seed: number): Level {
   const nearestMove = (p: V): string => { let best = 'home', bd = Infinity; for (const [k, m] of Object.entries(moves)) { const dd = Math.hypot(m.from.x - p.x, m.from.z - p.z); if (dd < bd) { bd = dd; best = k } } return best }
   const byNearest = <T extends object>(o: T, at: V): T => { const v = off(nearestMove(at)); return shifted(o, v.x, v.z) }
 
+  // Bind logical targets and rendered bodies to the same source room.
+  const relocate=<T extends V,>(o:T,id?:string):T=>{
+    const key=id && roomOf(id)
+    if(!pilot||!key||!moves[key]) return byNearest(o,o)
+    const v=off(key)
+    return shifted(o,v.x,v.z)
+  }
+  if(pilot && d.bus?.stops.length){
+    const bus=d.bus,cum=cumOf(bus.line),marker=doorOf('bus')
+    const stop=bus.stops.map(s=>beside(bus.line,cum,s.d,BUS.shelter)).sort((a,b)=>marker?
+      Math.hypot(a.x-marker.x,a.z-marker.z)-Math.hypot(b.x-marker.x,b.z-marker.z):0)[0]!
+    const old=base.blocks.find(b=>b.kind==='bus')
+    if(old) add('bus',{x:base.walk-2,z:centre(old).z},stop)
+  }
+
   /* the rooms, each moved whole */
   const H = {...hood}
   if (H.home) H.home = shifted(H.home, off('home').x, off('home').z)
@@ -97,9 +119,9 @@ export function cityLevel(base: Level, raw: District, seed: number): Level {
   H.pitch = shifted(H.pitch, off('pitch').x, off('pitch').z)
   const personRoom: Record<string, string> = {dad: 'home', neighbour: 'home', kiosk: 'kiosk', mate: 'corner'}
   H.people = H.people.map(p => shifted(p, off(personRoom[p.id] ?? 'home').x, off(personRoom[p.id] ?? 'home').z))
-  H.places = H.places.map(pl => byNearest(pl, pl))
-  if (H.cast) H.cast = H.cast.map(c => byNearest(c, c))
-  if (H.fixtures) H.fixtures = H.fixtures.map(f => byNearest(f, (f as unknown as {x: number; z: number})))
+  H.places = H.places.map(pl => relocate(pl,pl.id))
+  if (H.cast) H.cast = H.cast.map(c => relocate(c,castEntry(c.id)?.at))
+  if (H.fixtures) H.fixtures = H.fixtures.map(f => relocate(f,f.place))
   if (H.yardKids) H.yardKids = H.yardKids.map(k => shifted(k, off('school').x, off('school').z))
 
   /* the lots the rooms stand on: the real buildings there give way */
@@ -107,18 +129,41 @@ export function cityLevel(base: Level, raw: District, seed: number): Level {
     H.yard?.lot, H.court?.lot, H.hall?.lot, H.shops?.club.lot, H.shops?.fanlife.lot, ...Object.values(H.venues ?? {}).map(v => v?.lot),
     H.stand ? {x0: Math.min(H.stand.pitch.x0, H.stand.far.x0) - 12, x1: Math.max(H.stand.pitch.x1) + 12, z0: H.stand.far.z0 - H.stand.far.rows * H.stand.far.depth - 6, z1: H.stand.wallZ + 2} : null].filter((r): r is Rect => !!r)
 
+  if(pilot) prepareFronts(d,lots)
   /* the level's own lists: the made-up streets go, the rest moves with its room */
   const sideW = 7, streetArea = (a: Rect) => (a.z1 - a.z0) > 150 || ((a.x1 - a.x0) > 60 && (a.z1 - a.z0) <= sideW * 2 + 0.5)
-  const areas = base.areas.filter(a => !streetArea(a)).map(a => byNearest(a, centre(a)))
+  const areas = pilot ? [
+    ...(H.stand?standFloor(H.stand):[]),...(H.home?.floor??[]),...(H.yard?.floor??[]),
+    ...(H.court?[H.court.floor]:[]),...(H.hall?.floor??[]),
+    ...(H.shops?.club.floor??[]),...(H.shops?.fanlife.floor??[]),
+    ...Object.values(H.venues??{}).flatMap(v=>v?.floor??[])
+  ] : base.areas.filter(a => !streetArea(a)).map(a => byNearest(a, centre(a)))
   const near = (p: V, r = 26) => Object.values(moves).some(m => Math.hypot(m.from.x - p.x, m.from.z - p.z) < r)
-  const standers = base.standers.filter(s => s.cast || s.work || near(s, 30) || (hood.stand && s.z < hood.stand.wallZ + 12)).map(s => byNearest(s, s))
+  const standers = base.standers.filter(s => s.cast || s.work || near(s, 30) || (hood.stand && s.z < hood.stand.wallZ + 12)).map(s => relocate(s,s.cast?castEntry(s.cast.id)?.at:hood.yardKids?.includes(s)?'school':undefined))
   const steps = base.steps.map(s => byNearest(s, s)), pickups = base.pickups.map(p => byNearest(p, p))
-  const blocks = base.blocks.filter(b => b.kind !== 'bus').map(b => byNearest(b, centre(b)))
+  const solids=new Map<string,string>()
+  const rectKey=(a:Rect)=>[a.x0,a.x1,a.z0,a.z1].join('/')
+  if(pilot){
+    for(const [id,v] of Object.entries(hood.venues??{})) if(v) for(const b of solidThings(v)) solids.set(rectKey(b),id)
+    for(const [id,s] of Object.entries(hood.shops??{})) for(const b of s.things) solids.set(rectKey(b),id+'-store')
+  }
+  const blocks = base.blocks.filter(b => b.kind !== 'bus').map(b => {
+    const key=solids.get(rectKey(b))??roomOf(b.kind)
+    if(!pilot || !moves[key])return byNearest(b,centre(b))
+    const v=off(key)
+    return shifted(b,v.x,v.z)
+  })
 
   /* the real streets: walked, driven, lived on */
   const paths = districtPaths(d)
   // the short way from each moved room's door onto its real pavement (the plan keeps its own turn in round 1)
   for (const m of Object.values(moves)) paths.push({ax: m.to.x, az: m.to.z, bx: m.to.x, bz: m.to.z, r: 2.2})
+  // Join each door to the actual pavement instead of leaving an isolated walkable disc.
+  if (pilot) for (const room of d.rooms) {
+    const door=room.door,face=raw.rooms.find(q=>q.id===room.id)!.face
+    const length=Math.hypot(face.x,face.z)
+    if (length>0) paths.push({ax:door.x,az:door.z,bx:door.x+face.x*3/length,bz:door.z+face.z*3/length,r:1.55})
+  }
   // the forecourt from the ground's pavement to its gate
   const gm = moves.ground; if (gm) paths.push({ax: gm.to.x, az: gm.to.z, bx: gm.to.x, bz: gm.to.z - 6, r: 3})
   const r = rng(seed ^ 0x51c17), cars: Car[] = [], walkers: Walker[] = []
@@ -132,7 +177,7 @@ export function cityLevel(base: Level, raw: District, seed: number): Level {
       }
     }
     if (L > 30) {
-      const n = Math.min(6, Math.round(L / 55) + (s.cls === 'pedestrian' ? 2 : 0))
+      const n = Math.min(pilot ? 7 : 6, Math.round(L / 55) + (s.cls === 'pedestrian' ? (pilot ? 3 : 2) : 0))
       for (let k = 0; k < n; k++) { const sd = r() < 0.5 ? -1 : 1, ln = lane(offsetLine(s.p, sd * (s.road / 2 + s.walk / 2))); walkers.push({path: ln, x: 0, z0: r() * ln.cum[ln.cum.length - 1]! * 2, v: 1.1 + r() * 0.6, span: [0, 0], look: look(r, {kit: r() < 0.25, scarf: r() < 0.15})}) }
     }
   }
@@ -141,6 +186,14 @@ export function cityLevel(base: Level, raw: District, seed: number): Level {
   // he steps out of his own front door onto his real street; the walk ends at the ground's gate
   const hm = moves.home, start = hm ? {x: hm.to.x, z: hm.to.z} : base.start, goal = gm ? {...base.goal, x: gm.to.x, z: gm.to.z - 1} : base.goal
 
-  return {...base, start, goal, bounds, areas, paths, cars, walkers, standers, steps, pickups, blocks, crossings: [], side: 0, surges: [],
+  const city:Level={...base, start, goal, bounds, areas, paths, cars, walkers, standers, steps, pickups, blocks, crossings: [], side: 0, surges: [],
     length: Math.hypot(goal.x - start.x, goal.z - start.z), hood: {...H, city: {district: d, lots}}}
+  if(pilot){
+    // Leave the prop at its authored location. Travel and mission targets use its accessible side.
+    H.places.forEach(place=>{
+      const landing=streetObject(city,place.x,place.z)??moves[place.id]?.to
+      if(landing){place.x=landing.x;place.z=landing.z}
+    })
+  }
+  return city
 }
