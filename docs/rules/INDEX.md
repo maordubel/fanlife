@@ -102,6 +102,8 @@ Adding a rule: write `docs/rules/<next number>.md` and add one line here under i
 - [135](135.md) · Zoom missions on the archive's big nights (30.10.2026)
 - [137](137.md) · Every club is handed the same newest LIFE; only the archive and the owner's names differ (3.11.2026)
 - [139](139.md) · One life for every club: born 1978 unless the archive says it cannot be, and a stopgap is called a stopgap (3.11.2026)
+- [life-master-bible](life-master-bible.md) · The LIFE Master Research & Production Bible governs LIFE work: story lock first, P0 responsiveness/parity/navigation/save, show → let me do → consequence, verbs not menus, discovery is never progression, evidence named by device before "done" (18.12.2026)
+- [life-director-and-secrets](life-director-and-secrets.md) · Director Mode is the owner's (server-checked admin, mission jump from canonical checkpoints, QA saves that write nothing); street secrets are cosmetic, reversible, era-correct, Stop effects in Pause, owner's yes before merge (18.12.2026)
 
 ## Kits, shirts and crests
 
@@ -233,6 +235,7 @@ Adding a rule: write `docs/rules/<next number>.md` and add one line here under i
 
 ## Platform, delivery, speed and QA
 
+- [import-first](import-first.md) · Look for a ready-made tool before building: what we ship, the import register, the bible's catalogs; CC0 art, permissive code, data by its own terms; offline tools ship only output; one row per thing checked; end every report with the next upgrade (18.12.2026)
 - [4](004.md) · Answers never reach the client
 - [12](012.md) · One file knows MediaWiki:
 - [26](026.md) · A retired file becomes a tombstone, never a deletion
