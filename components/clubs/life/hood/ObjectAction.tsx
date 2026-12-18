@@ -25,7 +25,7 @@ export function ObjectAction({action,choices,label,pick}:{action:{object:string;
   }
   return <div ref={root} className={css.scene}>
     <div className={css.targets}>
-      {action.indices.map(i=><button type="button" key={i} data-intent={i} onClick={()=>pick(i)}>{label(choices[i]!.key)}</button>)}
+      {action.indices.map(i=><button type="button" key={i} className="min-h-tap" data-intent={i} onClick={()=>pick(i)}>{label(choices[i]!.key)}</button>)}
     </div>
     <div className={css.grip} aria-hidden="true" onPointerDown={e=>{
       if(!e.isPrimary||e.button!==0||drag.current)return
@@ -44,6 +44,6 @@ export function ObjectAction({action,choices,label,pick}:{action:{object:string;
       clear()
       if(Math.hypot(e.clientX-a.x,e.clientY-a.y)>16&&action.indices.includes(i))pick(i)
     }}><span><Prop name={action.object}/></span>Drag the {action.object.toLowerCase()} or tap an action</div>
-    {choices.map((c,i)=>action.indices.includes(i)?null:<button type="button" key={i} className={css.other} onClick={()=>pick(i)}>{label(c.key)}</button>)}
+    {choices.map((c,i)=>action.indices.includes(i)?null:<button type="button" key={i} className={`min-h-tap ${css.other}`} onClick={()=>pick(i)}>{label(c.key)}</button>)}
   </div>
 }
