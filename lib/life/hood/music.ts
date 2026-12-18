@@ -14,7 +14,10 @@
 import type {LifeTown} from '@/lib/life/flowArtSpec'
 import {isDark, wrapDay} from './daylight'
 
-export const MUSIC_TRACKS = ['cobblestone-pursuit', 'daysounds', 'third-table', 'way-to-syntagma', 'hustle', 'vocal-background', 'street-match-point', 'greek-vibe', 'daybyday'] as const
+export const MUSIC_TRACKS = ['cobblestone-pursuit', 'daysounds', 'third-table', 'way-to-syntagma', 'hustle', 'vocal-background', 'street-match-point', 'greek-vibe', 'daybyday',
+  // the second album (owner, 18.12.2026: "weave every piece of music we have in wisely, so the script and the play pass
+  // as they should: the film experience, the story experience")
+  'maps-of-copper-and-clay', 'steps-to-the-terrace', 'cobblestones-and-saltwater', 'against-the-concrete-wall'] as const
 export type MusicTrack = typeof MUSIC_TRACKS[number]
 
 /** where he is, as the score hears it */
@@ -22,6 +25,13 @@ export type MusicPlace = 'home' | 'street' | 'kiosk' | 'school' | 'hall' | 'stan
 /** what the mission feels like: slow for family, memory, aftermath and quiet scenes; rhythmic for preparation and match
  *  days; urgent for chases, runs and anything against a clock; talk for a mission that is mostly words */
 export type MusicMood = 'slow' | 'rhythmic' | 'urgent' | 'talk'
+/**
+ * The story's own moments, which outrank place and mood (the edit's payoff before the story's, rule life-beat-writing):
+ * - `map`: the map, the notebook, the album: looking back over the town, its old streets ("Maps of Copper and Clay").
+ * - `drama`: a conversation with a choice in it; also the miss and the wall: life pushes back ("Against the Concrete Wall").
+ * - `payoff`: a mission done, a chapter card, the end of a life: the climb that was worth it ("Steps to the Terrace").
+ */
+export type MusicMoment = 'map' | 'drama' | 'payoff'
 
 /** the music bus at level 1 (linear gain): about -10 dB, which puts -20 LUFS music 18-22 dB under the cues */
 export const MUSIC_BUS = 0.32
@@ -51,6 +61,8 @@ export type MusicIn = {
   crowd: number
   /** a full panel (map, bag, pause) is over the street */
   covered: boolean
+  /** the story's moment, when one is on the screen (outranks place and mood) */
+  moment?: MusicMoment | null
   /** the player's music volume, 0..1 (settings) */
   volume: number
   /** reduced motion / quiet: everything a little softer */
@@ -72,23 +84,32 @@ export function moodOf(o: {id?: string | null; challenge?: string | null; music?
 }
 
 /** the track for the place and mood, before any ducking */
-export function pick(i: Pick<MusicIn, 'place' | 'town' | 'clock' | 'dayIx' | 'matchday' | 'mood' | 'talking'>): MusicTrack {
+export function pick(i: Pick<MusicIn, 'place' | 'town' | 'clock' | 'dayIx' | 'matchday' | 'mood' | 'talking' | 'moment'>): MusicTrack {
   const greek = GREEK.has(i.town), m = wrapDay(i.clock), night = isDark(m)
+  // the story's moments first: a chase still keeps its own beat under a choice
+  if (i.moment === 'payoff') return 'steps-to-the-terrace'
+  if (i.moment === 'map') return 'maps-of-copper-and-clay'
+  if (i.moment === 'drama' && i.mood !== 'urgent') return 'against-the-concrete-wall'
   // Rafi's kiosk always has his Greek music on, on every club, talking or not (GOLD 02: every open visit; lowered under
   // the words, never another track): only a chase running past drowns it
   if (i.place === 'kiosk' && i.mood !== 'urgent') return 'greek-vibe'
   // words: the vocal bed, low, unless a chase is running (then the chase keeps going under the shouting)
   if (i.talking && i.mood !== 'urgent') return 'vocal-background'
-  if (i.mood === 'urgent') return i.matchday || i.place === 'stand' ? 'street-match-point' : i.place === 'street' || i.place === 'away' ? 'cobblestone-pursuit' : 'hustle'
-  if (i.mood === 'rhythmic') return i.place === 'away' ? (greek ? 'way-to-syntagma' : 'hustle') : i.matchday ? 'street-match-point' : 'hustle'
+  // a chase in the streets: the cobbles one day, the cobbles down to the sea the next (two chases never sound the same)
+  if (i.mood === 'urgent') return i.matchday || i.place === 'stand' ? 'street-match-point' : i.place === 'street' || i.place === 'away' ? (i.dayIx % 2 ? 'cobblestones-and-saltwater' : 'cobblestone-pursuit') : 'hustle'
+  // the road to an away ground: Syntagma in a Greek town, the coast road elsewhere; the walk up to the ground on a match day
+  if (i.mood === 'rhythmic') return i.place === 'away' ? (greek ? 'way-to-syntagma' : 'cobblestones-and-saltwater') : i.matchday ? (m < 16 * 60 ? 'steps-to-the-terrace' : 'street-match-point') : 'hustle'
   if (i.mood === 'talk') return i.place === 'kiosk' ? 'third-table' : 'vocal-background'
   if (i.mood === 'slow') return i.place === 'kiosk' || (night && i.place !== 'home') ? 'third-table' : 'daybyday'
   // free roaming
-  if (i.place === 'away') return greek ? 'way-to-syntagma' : 'hustle'
+  if (i.place === 'away') return greek ? 'way-to-syntagma' : 'cobblestones-and-saltwater'
   if (i.place === 'stand' || (i.matchday && m >= 16 * 60 && m <= 21 * 60 + 45)) return 'street-match-point'
+  // match day, before the gates open: the town walks up to the ground
+  if (i.matchday && m >= 11 * 60 && i.place === 'street') return 'steps-to-the-terrace'
+  // a teenager's hall: the concrete wall, every other day (the hustle the rest)
+  if (i.place === 'hall') return i.dayIx % 2 ? 'against-the-concrete-wall' : 'hustle'
   if (i.place === 'home') return 'daybyday'
   if (i.place === 'kiosk') return 'third-table'
-  if (i.place === 'hall') return 'hustle'
   if (night) return 'third-table'
   if (greek && i.place === 'street') return i.dayIx % 2 ? 'greek-vibe' : 'daysounds'
   return i.dayIx % 2 ? 'daybyday' : 'daysounds'
@@ -104,7 +125,8 @@ export function direct(i: MusicIn): MusicOut {
   let k = 1
   if (track === 'vocal-background') k *= 0.55
   else if (i.talking) k *= 0.45
-  if (i.covered) k *= 0.5
+  // the map's own music is the screen's: it is not pushed under the panel like the street's is
+  if (i.covered && i.moment !== 'map' && i.moment !== 'payoff') k *= 0.5
   // never louder than the crowd: in the stand the crowd owns the air
   if (i.crowd > 0) k *= Math.max(0.15, 1 - i.crowd * 1.4)
   if (m0(i.clock)) k *= 0.8
@@ -133,4 +155,12 @@ export function musicPlace(o: {inHome: boolean; inSchool: boolean; inStand: bool
   if (o.inSchool) return 'school'
   if (o.nearKiosk) return 'kiosk'
   return 'street'
+}
+
+/** the story's moment from what is on the screen: the map and its books, a choice, a miss or the wall, a payoff, the end */
+export function musicMoment(screen: string, drama: boolean, ending: boolean): MusicMoment | null {
+  if (ending || screen === 'jobdone' || screen === 'story') return 'payoff'
+  if (screen === 'map' || screen === 'notebook' || screen === 'album') return 'map'
+  if (screen === 'missed' || screen === 'spray' || (screen === 'dialogue' && drama)) return 'drama'
+  return null
 }
