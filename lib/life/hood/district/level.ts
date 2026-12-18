@@ -10,7 +10,8 @@ import {standFloor} from '../places/stand'
 import {solidThings} from '../places/venue'
 import {BUS,beside,cumOf} from './bus'
 import {roomOf, streetObject} from './direction'
-import {prepareFronts} from './footprints'
+import {prepareFronts, prepareNature} from './footprints'
+import {nearestOpen} from '@/lib/life/rush/sim'
 import {lane, type Capsule, type Car, type Level, type Rect, type Walker} from '@/lib/life/rush/level'
 import {look, rng} from '@/lib/life/rush/level'
 import type {District, DRoom, RoomId} from './build'
@@ -129,7 +130,7 @@ export function cityLevel(base: Level, raw: District, seed: number): Level {
     H.yard?.lot, H.court?.lot, H.hall?.lot, H.shops?.club.lot, H.shops?.fanlife.lot, ...Object.values(H.venues ?? {}).map(v => v?.lot),
     H.stand ? {x0: Math.min(H.stand.pitch.x0, H.stand.far.x0) - 12, x1: Math.max(H.stand.pitch.x1) + 12, z0: H.stand.far.z0 - H.stand.far.rows * H.stand.far.depth - 6, z1: H.stand.wallZ + 2} : null].filter((r): r is Rect => !!r)
 
-  if(pilot) prepareFronts(d,lots)
+  if(pilot){ prepareFronts(d,lots); prepareNature(d) }
   /* the level's own lists: the made-up streets go, the rest moves with its room */
   const sideW = 7, streetArea = (a: Rect) => (a.z1 - a.z0) > 150 || ((a.x1 - a.x0) > 60 && (a.z1 - a.z0) <= sideW * 2 + 0.5)
   const areas = pilot ? [
@@ -173,7 +174,9 @@ export function cityLevel(base: Level, raw: District, seed: number): Level {
       const n = Math.max(1, Math.round(L / (s.cls === 'primary' ? 70 : s.cls === 'secondary' ? 95 : 150)))
       for (const dir of s.oneway ? [1] : [1, -1]) {
         const pts = dir > 0 ? s.p : [...s.p].reverse(), ln = lane(offsetLine(pts, s.oneway ? 0 : s.road / 4))
-        for (let k = 0; k < n; k++) cars.push({path: ln, axis: 'z', lane: 0, dir: 1, v: (s.cls === 'residential' || s.cls === 'living' ? 4.5 : 7) + r() * 3.5, p0: (k + r() * 0.6) * (ln.cum[ln.cum.length - 1]! / n), span: [0, 0], len: 4.4, wid: 1.9, police: false, colour: Math.floor(r() * 8)})
+        // one pace for a whole lane: cars in a lane never catch each other up and drive through one another
+        const pace = (s.cls === 'residential' || s.cls === 'living' ? 4.5 : 7) + r() * 3.5
+        for (let k = 0; k < n; k++) cars.push({path: ln, axis: 'z', lane: 0, dir: 1, v: pace, p0: (k + r() * 0.6) * (ln.cum[ln.cum.length - 1]! / n), span: [0, 0], len: 4.4, wid: 1.9, police: false, colour: Math.floor(r() * 8)})
       }
     }
     if (L > 30) {
@@ -188,6 +191,12 @@ export function cityLevel(base: Level, raw: District, seed: number): Level {
 
   const city:Level={...base, start, goal, bounds, areas, paths, cars, walkers, standers, steps, pickups, blocks, crossings: [], side: 0, surges: [],
     length: Math.hypot(goal.x - start.x, goal.z - start.z), hood: {...H, city: {district: d, lots}}}
+  if(pilot){
+    // nobody stands inside a wall, a trunk or the void: a fan at the gate, a neighbour, a sticker (audit 18.12.2026)
+    const land=<T extends V>(o:T):T=>{ const q=nearestOpen(city,o.x,o.z,10); return q && (q.x!==o.x||q.z!==o.z) ? {...o,x:q.x,z:q.z} : o }
+    city.standers=city.standers.map(land); city.pickups=city.pickups.map(land)
+    if(city.hood) city.hood={...city.hood, people: city.hood.people.map(land)}
+  }
   if(pilot){
     // Leave the prop at its authored location. Travel and mission targets use its accessible side.
     H.places.forEach(place=>{

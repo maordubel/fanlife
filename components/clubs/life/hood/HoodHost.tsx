@@ -15,7 +15,7 @@ import {cityLevel} from '@/lib/life/hood/district/level'
 import {BUS, beside, cumOf, rideFrom, stopNear} from '@/lib/life/hood/district/bus'
 import {openStep, personNear, startHood, stepHood, type HoodEvent, type HoodRun} from '@/lib/life/hood/run'
 import {HOOD_WORDS, hoodWord, type HoodKey} from '@/lib/life/hood/words'
-import {IDLE, STEP, stepTarget, type Input} from '@/lib/life/rush/sim'
+import {IDLE, STEP, openGround, stepTarget, streetYawAt, type Input} from '@/lib/life/rush/sim'
 import type {PersonId, PlaceId} from '@/lib/life/hood/types'
 import {accentFor, brandAccent, cleanName, initialShell, isCrane, isFull, reduce, type Shell, type ShellEvent} from '@/lib/life/hood/shell'
 import {advance, choose, feelOf, nodeOf, talkScript, type TalkChoice, type TalkScript} from '@/lib/life/hood/talk'
@@ -165,7 +165,7 @@ import {EntryCard, FirstHint, LifeSoFar, type EntryView} from './EntryCard'
 import {SprayWall} from './SprayWall'
 import {ActCard} from './ActCard'
 import {ActWorld} from './acts3d/ActWorld'
-import {anchorFor, def3d, isInWorld, toLocal, type ArenaFrame} from '@/lib/life/hood/acts3d'
+import {anchorFor, anchorInCity, def3d, isInWorld, toLocal, type ArenaFrame} from '@/lib/life/hood/acts3d'
 import {actAfterSay, actVariant, type ActId} from '@/lib/life/hood/story/script'
 import {wayActNow, wayActVariant} from '@/lib/life/hood/story/way-acts'
 import {actLevel, type ActResult} from '@/lib/life/hood/acts/acts'
@@ -718,14 +718,14 @@ export function HoodHost({club, district = null, mark = null, seed = 1, time = '
   const arenaRef = useRef<ArenaFrame | null>(null)
   const world = useMemo(() => {
     if (!playAct || !isInWorld(playAct) || !runRef.current) return null
-    const sim = runRef.current.sim, anchor = anchorFor(def3d(playAct).kind, {x: sim.x, z: sim.z}, {half: HOOD.half, walk: HOOD.walk, gateZ: -HOOD.length, top: 18, crossings: level.crossings, sideW: HOOD.sideW, blocks: level.blocks}), from = toLocal(anchor, {x: sim.x, z: sim.z})
+    const sim = runRef.current.sim, anchor = level.hood?.city ? anchorInCity(def3d(playAct).kind, {x: sim.x, z: sim.z}, (x, z) => openGround(level, x, z), streetYawAt(level, sim.x, sim.z)) : anchorFor(def3d(playAct).kind, {x: sim.x, z: sim.z}, {half: HOOD.half, walk: HOOD.walk, gateZ: -HOOD.length, top: 18, crossings: level.crossings, sideW: HOOD.sideW, blocks: level.blocks}), from = toLocal(anchor, {x: sim.x, z: sim.z})
     // a mark far from where he stands (a room, the stand) is cut to, not walked to
     return {anchor, from: Math.hypot(from.u, from.v) > 14 ? {u: 0, y: 0, v: 0} : {u: from.u, y: 0, v: from.v}}
   }, [playAct]) // eslint-disable-line react-hooks/exhaustive-deps
   /** the wall (spray.ts) is painted in the street too: on the house front nearest him, the camera over his shoulder */
   const sprayWorld = useMemo(() => {
     if (shell.screen !== 'spray' || !runRef.current) return null
-    const sim = runRef.current.sim, anchor = anchorFor('spray', {x: sim.x, z: sim.z}, {half: HOOD.half, walk: HOOD.walk, gateZ: -HOOD.length, top: 18, crossings: level.crossings, sideW: HOOD.sideW, blocks: level.blocks}), from = toLocal(anchor, {x: sim.x, z: sim.z})
+    const sim = runRef.current.sim, anchor = level.hood?.city ? anchorInCity('spray', {x: sim.x, z: sim.z}, (x, z) => openGround(level, x, z), streetYawAt(level, sim.x, sim.z)) : anchorFor('spray', {x: sim.x, z: sim.z}, {half: HOOD.half, walk: HOOD.walk, gateZ: -HOOD.length, top: 18, crossings: level.crossings, sideW: HOOD.sideW, blocks: level.blocks}), from = toLocal(anchor, {x: sim.x, z: sim.z})
     return {anchor, from: Math.hypot(from.u, from.v) > 14 ? {u: 0, y: 0, v: 0} : {u: from.u, y: 0, v: from.v}}
   }, [shell.screen === 'spray']) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (shell.screen === 'playing') backRef.current = false }, [shell.screen])

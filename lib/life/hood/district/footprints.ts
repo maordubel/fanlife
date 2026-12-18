@@ -67,3 +67,39 @@ export function behindFront(d:District,x:number,z:number){
   }
   return false
 }
+
+/* ───────────── nature: a garden is walked across, a tree is walked round (owner, 18.12.2026) ───────────── */
+type Nature = {trees: Map<number, {x: number; z: number; r: number}[]>; green: Map<number, V[][]>}
+const natures = new WeakMap<District, Nature>()
+/** a trunk is solid: this much of its crown radius, never less than a body's width */
+const TRUNK = (r: number) => Math.max(0.32, Math.min(0.55, r * 0.22))
+const WALKED_GREEN = new Set(['park', 'playground', 'beach'])
+export function prepareNature(d: District) {
+  const trees = new Map<number, {x: number; z: number; r: number}[]>(), green = new Map<number, V[][]>()
+  for (const t of (d as District & {trees?: {x: number; z: number; r: number}[]}).trees ?? []) {
+    const k = cell(t.x) * 65536 + cell(t.z), row = {x: t.x, z: t.z, r: TRUNK(t.r)}
+    const b = trees.get(k); if (b) b.push(row); else trees.set(k, [row])
+  }
+  for (const g of (d.green ?? []) as {kind?: string; p: V[]}[]) {
+    if (!WALKED_GREEN.has(g.kind ?? '') || g.p.length < 3) continue
+    const xs = g.p.map(q => q.x), zs = g.p.map(q => q.z)
+    for (let i = cell(Math.min(...xs)); i <= cell(Math.max(...xs)); i++) for (let j = cell(Math.min(...zs)); j <= cell(Math.max(...zs)); j++) {
+      const k = i * 65536 + j, b = green.get(k); if (b) b.push(g.p); else green.set(k, [g.p])
+    }
+  }
+  natures.set(d, {trees, green})
+}
+/** a trunk stands here (checked in its cell and the cells around it: a trunk on a cell edge still blocks) */
+export function treeAt(d: District, x: number, z: number): boolean {
+  const n = natures.get(d); if (!n) return false
+  for (let i = cell(x - 1); i <= cell(x + 1); i++) for (let j = cell(z - 1); j <= cell(z + 1); j++) {
+    for (const t of n.trees.get(i * 65536 + j) ?? []) { const dx = x - t.x, dz = z - t.z; if (dx * dx + dz * dz < t.r * t.r) return true }
+  }
+  return false
+}
+/** inside a park, a playground or the beach: walkable ground beyond the street */
+export function inGreen(d: District, x: number, z: number): boolean {
+  const b = natures.get(d)?.green.get(cell(x) * 65536 + cell(z)); if (!b) return false
+  for (const p of b) { let inside = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const a = p[j]!, c = p[i]!; if ((a.z > z) !== (c.z > z) && x < a.x + (z - a.z) * (c.x - a.x) / (c.z - a.z)) inside = !inside } if (inside) return true }
+  return false
+}

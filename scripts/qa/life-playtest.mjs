@@ -1,0 +1,124 @@
+/**
+ * LIFE · the playtest (owner's screenshots, 18.12.2026: walls walked through, the walk never ends, cards not collected,
+ * mini-games blank, actions that do nothing). Plays the real game in Chromium against `next start` and checks, per city:
+ *   walls · trees · the void · a sticker · a car · a 3D mini-game · the HUD's job line · a conversation's layout.
+ * Output: $QA_OUT/<club>-<check>.jpg + report.json (pass/fail per check, with numbers). Exit 1 on any failed check.
+ */
+import {chromium} from 'playwright'
+import {spawn} from 'node:child_process'
+import {mkdirSync, mkdtempSync, writeFileSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import path from 'node:path'
+
+const port = '3252', base = `http://127.0.0.1:${port}`, KEY = 'qa-owner-key-0123456789abc'
+const out = process.env.QA_OUT || '/tmp/life-playtest'; mkdirSync(out, {recursive: true})
+const data = mkdtempSync(path.join(tmpdir(), 'fanlife-p-'))
+const server = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'start', '-p', port], {env: {...process.env, FAN_LIFE_ADMIN_KEY: KEY, FAN_LIFE_DATA_DIR: data}, stdio: ['ignore', 'pipe', 'pipe']})
+const sleep = ms => new Promise(r => setTimeout(r, ms))
+const rep = {checks: []}
+let browser, failed = 0
+const check = (club, name, ok, detail) => { rep.checks.push({club, name, ok: !!ok, detail}); if (!ok) failed++; console.log(`${ok ? '✓' : '✗'} ${club} · ${name} ${JSON.stringify(detail).slice(0, 300)}`) }
+
+try {
+  for (let n = 0; n < 240; n++) { try { if ((await fetch(base)).status < 500) break } catch {} await sleep(500) }
+  browser = await chromium.launch({args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']})
+  const login = await browser.newContext(); const lp = await login.newPage()
+  await lp.goto(base + '/master/login', {waitUntil: 'load'}); await lp.fill('#owner-key', KEY)
+  await Promise.all([lp.waitForURL(u => !String(u).includes('/login'), {timeout: 120000}), lp.click('button[type=submit]')])
+  const cookies = await login.cookies(); await login.close()
+  for (const club of (process.env.QA_CLUBS || 'hapoel-tel-aviv,panathinaikos').split(',')) {
+    const ctx = await browser.newContext({viewport: {width: 390, height: 844}, deviceScaleFactor: 1, hasTouch: true})
+    await ctx.addCookies(cookies)
+    await ctx.addInitScript(() => { try { localStorage.setItem('fanlife.life.hood.settings.v1', JSON.stringify({sound: false, quality: 'lite', voices: false, captions: true})) } catch {} })
+    const page = await ctx.newPage(), errors = []
+    page.on('pageerror', e => errors.push(String(e).slice(0, 300)))
+    const ev = (fn, ...a) => page.evaluate(fn, ...a).catch(e => { errors.push('eval ' + String(e).slice(0, 200)); return null })
+    const shot = name => page.screenshot({path: path.join(out, `${club}-${name}.jpg`), type: 'jpeg', quality: 78, timeout: 300000}).catch(() => {})
+    await page.goto(`${base}/qa/life-world?club=${club}&start=play&quality=lite&city=1&filmrate=0`, {waitUntil: 'domcontentloaded', timeout: 300000})
+    await page.waitForFunction(() => !!window.__hood && !!window.__hoodShell, null, {timeout: 600000, polling: 1000})
+    await sleep(6000)
+    const settle = async () => { for (let k = 0; k < 40; k++) {
+      const o = await ev(() => ({sc: window.__hoodShell.screen, talk: !!document.querySelector('[data-life="hood-talk"]'), dlg: !!document.querySelector('[role="dialog"]:not([data-life="report-panel"])')}))
+      if (o && o.sc === 'playing' && !o.talk && !o.dlg) return true
+      await ev(() => { const b = [...document.querySelectorAll('button')].filter(b => b.offsetParent).find(b => /not now|continue|got it|skip|carry on|walk on|back to the street|later|close|resume/i.test(b.textContent || '')); b?.click() })
+      if (o && o.sc === 'pause') await ev(() => window.__hoodShell.go({t: 'resume'}))
+      await sleep(1200) } return false }
+    check(club, 'reaches free play', await settle(), {})
+    await shot('0-start')
+    // helpers in the page: the district's footprints, the sim, a walk by the real keys
+    await ev(() => {
+      const H = window.__hood, d = H.level.hood.city.district
+      window.__qa = {
+        inside: (x, z) => d.buildings.some(b => { const p = b.p; let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const a = p[j], q = p[i]; if ((a.z > z) !== (q.z > z) && x < a.x + (z - a.z) * (q.x - a.x) / (q.z - a.z)) c = !c } return c }),
+        nearestPath: (x, z) => { let bd = 1e9; for (const c of H.level.paths) { const dx = c.bx - c.ax, dz = c.bz - c.az, L = dx * dx + dz * dz || 1, t = Math.max(0, Math.min(1, ((x - c.ax) * dx + (z - c.az) * dz) / L)); bd = Math.min(bd, Math.hypot(c.ax + dx * t - x, c.az + dz * t - z) - c.r) } return bd },
+        put: (x, z, heading) => { const s = H.sim; s.x = x; s.z = z; s.vx = 0; s.vz = 0; if (heading !== undefined) s.heading = heading },
+      }
+    })
+    const walk = async (ms) => { await page.keyboard.down('KeyW'); await sleep(ms); await page.keyboard.up('KeyW'); await sleep(600) }
+
+    // 1 · walls: from the pavement in front of a building, walk straight at it
+    const wall = await ev(() => {
+      const H = window.__hood, d = H.level.hood.city.district, s = H.sim
+      for (const b of d.buildings) { if (b.p.length < 4) continue; const cx = b.p.reduce((a, q) => a + q.x, 0) / b.p.length, cz = b.p.reduce((a, q) => a + q.z, 0) / b.p.length
+        for (let a = 0; a < 16; a++) { const t = a / 16 * Math.PI * 2; for (let r = 4; r < 30; r += 1) { const x = cx + Math.cos(t) * r, z = cz + Math.sin(t) * r; if (!window.__qa.inside(x, z) && window.__qa.nearestPath(x, z) < -0.5 && Math.hypot(x - s.x, z - s.z) < 200) { window.__qa.put(x, z, Math.atan2(cx - x, cz - z)); return {from: {x, z}, centre: {x: cx, z: cz}} } } } }
+      return null })
+    if (wall) { await walk(4000); const p = await ev(() => ({x: window.__hood.sim.x, z: window.__hood.sim.z, inside: window.__qa.inside(window.__hood.sim.x, window.__hood.sim.z)})); check(club, 'cannot walk into a building', p && !p.inside, {wall, p}); await shot('1-wall') }
+    else check(club, 'cannot walk into a building', false, {reason: 'no building beside a street found'})
+
+    // 2 · the void: put him far outside the district and let go
+    await ev(() => { const b = window.__hood.level.bounds; window.__qa.put(b.x1 - 2, b.z1 - 2) })
+    await page.keyboard.down('KeyS'); await sleep(2500); await page.keyboard.up('KeyS'); await sleep(4000)
+    const v = await ev(() => ({x: window.__hood.sim.x, z: window.__hood.sim.z, off: window.__qa.nearestPath(window.__hood.sim.x, window.__hood.sim.z)}))
+    check(club, 'is brought back from the void', v && v.off < 1.5, v)
+
+    // 3 · trees (Tel Aviv has them): walk at a trunk
+    const tree = await ev(() => { const d = window.__hood.level.hood.city.district, t = (d.trees || []).find(t => window.__qa.nearestPath(t.x, t.z) < -1); if (!t) return null; window.__qa.put(t.x, t.z + 3, Math.PI); return t })
+    if (tree) { await walk(2500); const p = await ev(t => ({d: Math.hypot(window.__hood.sim.x - t.x, window.__hood.sim.z - t.z)}), tree); check(club, 'cannot walk through a tree', p && p.d > 0.3, {tree, ...p}) }
+
+    // 4 · a sticker on the pavement is collected by walking over it
+    const st = await ev(() => { const H = window.__hood, i = H.level.pickups.findIndex((p, k) => p.kind === 'sticker' && !H.sim.got[k]); if (i < 0) return null; const p = H.level.pickups[i]; window.__qa.put(p.x, p.z + 2.5, Math.PI); return {i, x: p.x, z: p.z} })
+    if (st) { await walk(1800); await sleep(1500); await settle(); const got = await ev(i => window.__hood.sim.got[i], st.i); check(club, 'collects a sticker', got, st); await shot('4-sticker') }
+    else check(club, 'collects a sticker', false, {reason: 'no sticker in the level'})
+
+    // 5 · a car stops for him instead of driving through him
+    const car = await ev(() => { const H = window.__hood, c = H.level.cars.find(c => c.path); if (!c) return null; return {i: H.level.cars.indexOf(c)} })
+    if (car) {
+      const r = await ev(async i => { const H = window.__hood, c = H.level.cars[i], t = H.sim.t
+        const lp = c.path, total = lp.cum[lp.cum.length - 1], u = ((c.p0 + c.v * (t + 3 - (c.held || 0))) % total + total) % total
+        let k = 1; while (k < lp.cum.length - 1 && lp.cum[k] < u) k++
+        const a = lp.pts[k - 1], b = lp.pts[k], f = (u - lp.cum[k - 1]) / ((lp.cum[k] - lp.cum[k - 1]) || 1)
+        window.__qa.put(a.x + (b.x - a.x) * f, a.z + (b.z - a.z) * f); return {held0: c.held || 0, hits0: H.sim.hits} }, car.i)
+      await sleep(7000)
+      const r2 = await ev(i => ({held: window.__hood.level.cars[i].held || 0, hits: window.__hood.sim.hits}), car.i)
+      check(club, 'a car stops for him', r && r2 && r2.held > r.held0 && r2.hits === r.hits0, {r, r2})
+      await shot('5-car')
+    }
+
+    // 6 · a 3D mini-game opens on a picture with the act in it (not an empty sky)
+    await ev(() => { const H = window.__hood, c = H.level.hood.city.district.rooms.find(r => r.id === 'pitch') ?? H.level.hood.city.district.rooms[0]; window.__qa.put(c.door.x + c.face.x * 3, c.door.z + c.face.z * 3) })
+    await settle(); await ev(() => window.__hoodShell.act('first-touch')); await sleep(9000)
+    const act = await ev(() => { const f = window.__act3d?.frame(); const s = window.__hood.sim; return f ? {anchor: f.anchor, sim: {x: s.x, z: s.z}, open: window.__hood ? null : null} : null })
+    const near = act && act.anchor ? Math.hypot(act.anchor.x - act.sim.x, act.anchor.z - act.sim.z) : null
+    check(club, 'a mini-game is framed where he stands', act && near !== null && near < 6, {act, near})
+    await shot('6-act')
+    await ev(() => { const b = [...document.querySelectorAll('button')].find(b => /leave|close|×/i.test(b.textContent || b.getAttribute('aria-label') || '')); b?.click() }); await sleep(2000); await settle()
+
+    // 7 · the HUD: the job line and its way chip never overlap
+    const hud = await ev(() => { const j = document.querySelector('[data-life="hood-job"] b'), wy = document.querySelector('[data-life="hood-job"] bdi')?.parentElement; if (!j || !wy) return null; const a = j.getBoundingClientRect(), b = wy.getBoundingClientRect(); const ov = Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top)); return {overlap: Math.round(ov), job: [a.left, a.right], way: [b.left, b.right]} })
+    check(club, 'the job line and its way do not overlap', hud && hud.overlap === 0, hud)
+
+    // 8 · a conversation: the name plate is inside the screen, no raw control words
+    await ev(() => { const H = window.__hood, p = H.level.hood.people.find(p => p.id === 'kiosk') ?? H.level.hood.people[0]; window.__qa.put(p.x, p.z + 1.2, Math.PI) })
+    await sleep(1500); await page.keyboard.press('KeyE'); await sleep(3000)
+    const talk = await ev(() => { const t = document.querySelector('[data-life="hood-talk"]'); if (!t) return null; const pl = t.querySelector('[class*="lgPlate"]')?.getBoundingClientRect(); return {plateTop: pl ? Math.round(pl.top) : null, raw: /Hold line|Auto advance/.test(t.textContent || '')} })
+    check(club, 'a conversation opens by the kiosk, laid out whole', talk && talk.plateTop !== null && talk.plateTop >= 0 && !talk.raw, talk)
+    await shot('8-talk')
+    check(club, 'no page errors', errors.length === 0, errors.slice(0, 5))
+    await ctx.close()
+  }
+} catch (e) { rep.fatal = String(e).slice(0, 500); failed++ } finally {
+  writeFileSync(path.join(out, 'report.json'), JSON.stringify(rep, null, 1))
+  await browser?.close(); server.kill('SIGTERM')
+  console.log(`playtest: ${rep.checks.filter(c => c.ok).length}/${rep.checks.length} passed`)
+  process.exitCode = failed ? 1 : 0
+}
