@@ -25,7 +25,7 @@ export type HudRefs = {arrow: MutableRefObject<HTMLElement | null>; dist: Mutabl
 export const RING_R = 47, RING_LEN = 2 * Math.PI * RING_R
 
 export type HudProps = {
-  w: W; refs: HudRefs; hidden: boolean; touch: boolean; cam: 'chase' | 'eyes'; sprintOn: boolean; /** the child's bicycle (and later the scooter): one tap swaps how he gets about */ ride?: {mode: string; onNext: () => void}; ghost: boolean; onCoachOk: () => void
+  w: W; refs: HudRefs; hidden: boolean; touch: boolean; cam: 'chase' | 'eyes'; sprintOn: boolean; /** the child's bicycle (and later the scooter): one tap swaps how he gets about */ ride?: {mode: string; onNext: () => void}; ghost: boolean; onCoachOk: () => void; /** the first steps: the resting stick shows the thumb how (entry.ts → firstHint 'walk') */ learn?: boolean
   kicker: string; objective: string; free: boolean; hasTarget: boolean
   place: string | null; banner: Banner | null; near: string | null; cash: number
   /** the objective is the notebook's door */ onNotebook?: () => void
@@ -189,7 +189,8 @@ export function Hud(p: HudProps) {
 
       {p.touch && (
         <>
-          {p.ghost && <div className={css.lgStickGhost} aria-hidden="true" data-hand={p.hand ?? 'right'}><i /></div>}
+          {/* the stick at rest is always there, where the thumb falls (owner, 18.12.2026); it teaches itself until he has walked */}
+          {!p.stickAt && <div className={css.lgStickGhost} aria-hidden="true" data-hand={p.hand ?? 'right'} data-learn={p.learn ? 'true' : undefined}><i /><b /></div>}
           {p.ghost && <div className={ui.glass + ' ' + ui.coach} role="status"><p>{w('hood.coach')}</p><button type="button" className="min-h-tap" onClick={p.onCoachOk}>{w('hood.coach.ok')}</button></div>}
           <div className={ui.stickZone} onPointerDown={p.stick.down} onPointerMove={p.stick.move} onPointerUp={p.stick.up} onPointerCancel={p.stick.up} />
           {p.stickAt && <div className={css.lgStick} style={{insetBlockStart: p.stickAt.y, insetInlineStart: p.stickAt.x}}><i style={{transform: `translate(${p.stickAt.dx}px, ${p.stickAt.dy}px)`}} /></div>}

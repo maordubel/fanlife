@@ -1,5 +1,5 @@
 import {describe, expect, it} from 'vitest'
-import {direct, left, moodOf, musicPlace, pick, resumeAt, MUSIC_BUS, MUSIC_TRACKS, RESUME_S, type MusicIn} from '@/lib/life/hood/music'
+import {direct, left, moodOf, musicMoment, musicPlace, pick, resumeAt, MUSIC_BUS, MUSIC_TRACKS, RESUME_S, type MusicIn} from '@/lib/life/hood/music'
 import {SFX, sfx, setSfxSink} from '@/lib/life/hood/sfx'
 
 const base: MusicIn = {place: 'street', town: 'tlv', clock: 11 * 60, dayIx: 2, matchday: false, mood: null, talking: false, film: false, crowd: 0, covered: false, volume: 1, quiet: false}
@@ -60,7 +60,28 @@ describe('LIFE music director', () => {
     expect(resumeAt(m, 'daysounds', 100 + RESUME_S + 1)).toBe(0)
     expect(resumeAt(m, 'hustle', 101)).toBe(0)
   })
-  it('every chosen track is one of the nine', () => {
+  it('the second album carries the story: map, drama, payoff, chase and road (owner, 18.12.2026)', () => {
+    expect(go({moment: 'map', covered: true}).track).toBe('maps-of-copper-and-clay')
+    expect(go({moment: 'drama', talking: true}).track).toBe('against-the-concrete-wall')
+    expect(go({moment: 'drama', talking: true, mood: 'urgent'}).track).toBe('cobblestone-pursuit')
+    expect(go({moment: 'payoff', covered: true}).track).toBe('steps-to-the-terrace')
+    expect(go({mood: 'urgent', dayIx: 3}).track).toBe('cobblestones-and-saltwater')
+    expect(go({place: 'away', town: 'tlv'}).track).toBe('cobblestones-and-saltwater')
+    expect(go({matchday: true, clock: 13 * 60}).track).toBe('steps-to-the-terrace')
+    expect(go({place: 'hall', dayIx: 3}).track).toBe('against-the-concrete-wall')
+    // the map's own music is not pushed under its panel
+    expect(go({moment: 'map', covered: true}).level).toBeGreaterThan(go({covered: true}).level)
+    expect(musicMoment('map', false, false)).toBe('map'); expect(musicMoment('notebook', false, false)).toBe('map')
+    expect(musicMoment('dialogue', true, false)).toBe('drama'); expect(musicMoment('dialogue', false, false)).toBeNull()
+    expect(musicMoment('missed', false, false)).toBe('drama'); expect(musicMoment('jobdone', false, false)).toBe('payoff')
+    expect(musicMoment('playing', false, true)).toBe('payoff'); expect(musicMoment('playing', false, false)).toBeNull()
+  })
+  it('every track of the album is played somewhere', () => {
+    const heard = new Set<string>()
+    for (const p of ['home', 'street', 'kiosk', 'school', 'hall', 'stand', 'away'] as const) for (const mood of [null, 'slow', 'rhythmic', 'urgent', 'talk'] as const) for (const moment of [null, 'map', 'drama', 'payoff'] as const) for (const town of ['tlv', 'ath'] as const) for (const d of [2, 3]) for (const c of [3 * 60, 12 * 60, 19 * 60]) for (const talking of [false, true]) for (const matchday of [false, true]) heard.add(pick({...base, place: p, mood, moment, town, dayIx: d, clock: c, talking, matchday}) as string)
+    expect([...heard].sort()).toEqual([...MUSIC_TRACKS].sort())
+  })
+  it('every chosen track is one of the album', () => {
     for (const p of ['home', 'street', 'kiosk', 'school', 'hall', 'stand', 'away'] as const) for (const mood of [null, 'slow', 'rhythmic', 'urgent', 'talk'] as const) for (const c of [3 * 60, 12 * 60, 19 * 60, 23 * 60]) expect(MUSIC_TRACKS).toContain(pick({...base, place: p, mood, clock: c, matchday: c === 19 * 60}))
   })
   it('places as the score hears them', () => {

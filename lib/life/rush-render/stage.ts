@@ -2053,7 +2053,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
               if (dusk && Math.abs(Math.abs(qx) - (level.half + 1.2)) < 0.6) { const off = qx > 0 ? 8 : 0, r = ((level.bounds.z1 + 4 + off - qz) % 16 + 16) % 16; if (r < 0.7 || r > 15.3) return false } }
             return true }
           // two: over the boy's shoulder onto the face that speaks. close: the reverse — past the speaker's shoulder and hands onto the boy's own face
-          const at = (sg: number, k: number) => shot === 'close' ? talkWant.set(talkFace!.x + ax * 0.55 * k + px * sg * 1.45 * k, talkFace!.y - 0.08, talkFace!.z + az * 0.55 * k + pz * sg * 1.45 * k) : talkWant.set(hx - ax * 1.95 * k + px * sg * 0.72, hh + 0.2, hz - az * 1.95 * k + pz * sg * 0.72)
+          const at = (sg: number, k: number) => shot === 'close' ? talkWant.set(talkFace!.x + ax * 0.55 * k + px * sg * 1.45 * k, talkFace!.y - 0.08, talkFace!.z + az * 0.55 * k + pz * sg * 1.45 * k) : talkWant.set(hx - ax * 1.95 * k + px * sg * (cam.aspect < 0.8 ? 1.05 : 0.72), hh + 0.2, hz - az * 1.95 * k + pz * sg * (cam.aspect < 0.8 ? 1.05 : 0.72))
           // the side with room: the street's side first
           const pref = Math.abs(mx + px) < Math.abs(mx - px) ? 1 : -1
           if (farT) {
@@ -2063,7 +2063,8 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
             talkPos.copy(talkWant); talkLook.copy(talkAim)
           } else {
           let hit = false
-          pick: for (const k of [1, 0.8, 0.62]) for (const sg of [pref, -pref]) { at(sg, k); if (free(talkWant.x, talkWant.z)) { hit = true; break pick } }
+          // (an upright phone films the two side by side, in profile: over a shoulder, the boy's back fills a narrow frame and hides the face that speaks)
+          if (!(cam.aspect < 0.8 && shot !== 'close')) pick: for (const k of [1, 0.8, 0.62]) for (const sg of [pref, -pref]) { at(sg, k); if (free(talkWant.x, talkWant.z)) { hit = true; break pick } }
           let sideOn = false
           if (!hit) {
             // no room behind either of them (he stands between the speaker and a wall): from the side, the street's side first
@@ -2126,6 +2127,11 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
         near=Math.min(near,Math.max(.06,Math.hypot(cam.position.x-sim.x,cam.position.z-sim.z)*.32))
       }
       if (cam.near !== near) cam.near = near }
+    // a conversation on an upright phone: the picture rides up so the two faces sit in the top third, clear of the talk
+    // panel that fills the foot of the screen (owner, 18.12.2026: Dad was hidden behind the boy's head and the panel)
+    { const lift = !view.film && cam.aspect < 0.8 ? talkK * 0.22 : 0
+      if (lift > 0.002) cam.setViewOffset(1000 * cam.aspect, 1000, 0, 1000 * lift, 1000 * cam.aspect, 1000)
+      else if (cam.view?.enabled) cam.clearViewOffset() }
     if (shot && level.hood?.hall && placesDress) hallCamera(cam, level.hood.hall, shot)
     else cam.updateProjectionMatrix()
     troupe?.update(cam.position, talkDir ? talkFace?.fig ?? null : null, portraitQA ? undefined : {reach: lensReach(cam.near), minRank: view.film ? 2 : 1})

@@ -337,3 +337,19 @@ button.thing:active, .iconBtn:active, .pause:active { transform: scale(.9); }
 [data-reduced='true'] .act:hover, [data-reduced='true'] .act:active, [data-reduced='true'] .act[data-press='true'] { transform: none !important; }
 [data-reduced='true'] .act[data-flash='true'] { outline: 2px solid var(--lg-accent); outline-offset: 3px; }
 [data-reduced='true'] .act[data-deny='true'] { outline: 2px solid var(--deny); outline-offset: 3px; }
+
+/* the phone round (owner, 18.12.2026): on a thumb the two that matter are bigger and the talk asks to be pressed */
+@media (pointer: coarse) {
+  .act[data-id='sprint'] { --size: 96px; }
+  .act[data-id='sprint'] svg { inline-size: 34px; block-size: 34px; }
+  .act[data-id='talk'] { --size: 80px; }
+  .act[data-id='talk'] svg { inline-size: 30px; block-size: 30px; }
+  .act[data-id='cam'], .act[data-id='bag'] { --size: 56px; }
+  .act[data-id='talk'][data-state='ready'] { box-shadow: 0 0 0 5px color-mix(in srgb, var(--lg-accent) 30%, transparent), 0 0 30px color-mix(in srgb, var(--lg-accent) 55%, transparent); }
+}
+@media (pointer: coarse) and (max-width: 359px) {
+  .act[data-id='sprint'] { --size: 86px; }
+  .act[data-id='talk'] { --size: 72px; }
+}
+/* somebody in reach: Talk glows in the club's own colour (shell.ts → hotFor) */
+.act[data-id='talk'][data-state='ready'] { background: var(--lg-hot, var(--lg-accent)); color: var(--lg-on-hot, var(--lg-on-accent)); }
