@@ -1,7 +1,7 @@
 /** LIFE · the game — the icons, drawn inline (no icon library). All 24×24, stroke or fill from currentColor. */
 import type {ReactNode} from 'react'
 
-export type IconName = 'talk' | 'sprint' | 'pause' | 'bag' | 'map' | 'pin' | 'coin' | 'eye' | 'close' | 'check' | 'chevron' | 'scarf' | 'ticket' | 'pass' | 'battery' | 'back' | 'lock' | 'album' | 'people' | 'heart' | 'bike'
+export type IconName = 'talk' | 'sprint' | 'pause' | 'bag' | 'map' | 'pin' | 'coin' | 'eye' | 'close' | 'check' | 'chevron' | 'scarf' | 'ticket' | 'pass' | 'battery' | 'back' | 'lock' | 'album' | 'people' | 'heart' | 'bike' | 'play' | 'cog' | 'help' | 'photo' | 'captions' | 'cart' | 'trophy' | 'leave'
 
 const S = {fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round'} as const
 const PATH: Record<IconName, ReactNode> = {
@@ -26,6 +26,14 @@ const PATH: Record<IconName, ReactNode> = {
   ticket: <g {...S}><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4V7z" /><path d="M15 7v10" strokeDasharray="2 2.4" /></g>,
   pass: <g {...S}><rect x="5" y="3" width="14" height="18" rx="2.2" /><circle cx="12" cy="10" r="2.6" /><path d="M8.5 16.5h7M10 3v2h4V3" /></g>,
   battery: <g {...S}><rect x="3" y="8" width="16" height="9" rx="2" /><path d="M21 11v3M8 12.5h5M10.5 10v5" /></g>,
+  play: <path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z" />,
+  cog: <g {...S}><circle cx="12" cy="12" r="3" /><path d="M12 2.5v3M12 18.5v3M21.5 12h-3M5.5 12h-3M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1M18.7 18.7l-2.1-2.1M7.4 7.4L5.3 5.3" /><circle cx="12" cy="12" r="6.5" /></g>,
+  help: <g {...S}><circle cx="12" cy="12" r="9" /><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6" /><circle cx="12" cy="17" r=".6" fill="currentColor" /></g>,
+  photo: <g {...S}><path d="M4 8h3l1.6-2.5h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z" /><circle cx="12" cy="13" r="3.4" /></g>,
+  captions: <g {...S}><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M10.5 10.2a2.2 2.2 0 1 0 0 3.6M17 10.2a2.2 2.2 0 1 0 0 3.6" /></g>,
+  cart: <g {...S}><path d="M3 4h2.5l2.2 10.5h10.6L20.5 7H6.4" /><circle cx="9" cy="19" r="1.5" /><circle cx="17" cy="19" r="1.5" /></g>,
+  trophy: <g {...S}><path d="M7 4h10v5a5 5 0 0 1-10 0V4z" /><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 20h8" /></g>,
+  leave: <g {...S}><path d="M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5" /><path d="M14 8l4 4-4 4M18 12H9" /></g>,
 }
 
 export function Icon({n, label}: {n: IconName; label?: string}) {

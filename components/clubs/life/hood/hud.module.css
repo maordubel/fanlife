@@ -106,7 +106,9 @@ button.job:active { transform: scale(.98); }
 .way { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px 3px 6px; border-radius: var(--r-chip); background: color-mix(in srgb, var(--lg-cream) 10%, transparent); font-family: var(--lg-head); font-size: var(--t-sm); letter-spacing: .04em; color: var(--ink); font-variant-numeric: tabular-nums; min-block-size: 24px; white-space: nowrap; }
 .way:has(bdi:empty) { visibility: hidden; }
 /* a long way label ("the radio behind a stack of papers · 120 m") never runs over the job (owner's screenshot 18.12.2026) */
-.way { max-inline-size: min(44%, 13rem); overflow: hidden; }
+/* (a percentage of an auto track resolves against itself and crushed the chip into a column at a desk: a fixed cap) */
+.way { max-inline-size: 13rem; min-inline-size: max-content; overflow: hidden; }
+@media (max-width: 560px) { .way { min-inline-size: 0; } }
 .way bdi { display: block; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; }
 .job { min-inline-size: 0; overflow: hidden; }
 /* on a phone the way gets its own line under the job, full width, so "Dad · 124 m" is never crushed into a column (A, 18.12.2026) */
@@ -359,3 +361,19 @@ button.thing:active, .iconBtn:active, .pause:active { transform: scale(.9); }
 }
 /* somebody in reach: Talk glows in the club's own colour (shell.ts → hotFor) */
 .act[data-id='talk'][data-state='ready'] { background: var(--lg-hot, var(--lg-accent)); color: var(--lg-on-hot, var(--lg-on-accent)); }
+
+/* the way's arrow in LIFE's own mark (owner, 18.12.2026 arrows): red point, cream rim, dark edge, a little larger */
+.way i { inline-size: 16px; block-size: 16px; }
+.way i svg { fill: var(--lg-hot, var(--lg-accent)); stroke: var(--lg-cream); stroke-width: 3; stroke-linejoin: round; paint-order: stroke; filter: drop-shadow(0 0 1px var(--life-scene-black)); overflow: visible; }
+/* the action discs in LIFE's kit (owner, 18.12.2026 sheets): terrace-black discs with a cream rim and cream marks,
+   pressed in like a real button; sprint carries the club's hot colour. The street shows through around them */
+@media (pointer: coarse) {
+  .act { background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--life-scene-black) 70%, var(--lg-navy)), color-mix(in srgb, var(--life-scene-black) 88%, transparent)); color: var(--lg-cream); box-shadow: inset 0 0 0 2.5px color-mix(in srgb, var(--lg-cream) 85%, transparent), inset 0 0 0 5px color-mix(in srgb, var(--life-scene-black) 60%, transparent), 0 10px 20px -10px color-mix(in srgb, var(--life-scene-black) 90%, transparent); }
+  .act[data-id='sprint'] { background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--lg-hot, var(--lg-accent)) 92%, var(--lg-cream)), var(--lg-hot, var(--lg-accent)) 70%); color: var(--lg-on-hot, var(--lg-on-accent)); }
+  .act[data-id='talk'][data-state='ready'] { background: var(--lg-hot, var(--lg-accent)); color: var(--lg-on-hot, var(--lg-on-accent)); }
+  .act:active { transform: scale(.92); box-shadow: inset 0 0 0 2.5px var(--lg-cream), inset 0 4px 10px color-mix(in srgb, var(--life-scene-black) 60%, transparent); }
+}
+
+/* MAIN MISSION over the job (owner's frame, 18.12.2026): a small torn strip in the club's hot colour, italic */
+.jobKick { justify-self: start; margin-block-end: 3px; padding: 2px 9px 1px 7px; font-family: var(--lg-head); font-style: italic; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; line-height: 1.2; background: var(--lg-hot, var(--lg-accent)); color: var(--lg-on-hot, var(--lg-on-accent)); clip-path: polygon(0 8%, 97% 0, 100% 55%, 96% 100%, 2% 92%); transform: rotate(-2deg); }
+.job b { font-style: italic; }

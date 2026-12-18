@@ -917,9 +917,23 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
   beacon.position.y = 13; scene.add(beacon)
   const halo = new THREE.Mesh(keep(new THREE.RingGeometry(1.15, 1.45, 40).rotateX(-Math.PI / 2)), keep(new THREE.MeshBasicMaterial({color: tint.clone().multiplyScalar(1.8), transparent: true, opacity: 0.8, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false})))
   scene.add(halo)
+  // the game marks (owner, 18.12.2026: "LIFE's own branding, GTA-style; two arrows to mark destinations"): over the next
+  // place stands LIFE's own arrow, the word stacked into a red point aimed at it (public/life/ui/life-arrow.png); over
+  // whoever waits to talk, a round "!" badge in the club's colour ringed in cream. Both bob at head height, read from
+  // down the street, never dimmed by the hour
+  const arrowTex = keep(new THREE.TextureLoader().load('/life/ui/life-arrow.png')); arrowTex.colorSpace = THREE.SRGBColorSpace
+  const mark = new THREE.Sprite(keep(new THREE.SpriteMaterial({map: arrowTex, transparent: true, depthWrite: false, toneMapped: false, fog: false})))
+  const ARROW_W = 0.5, ARROW_H = ARROW_W * 393 / 256
+  mark.scale.set(ARROW_W, ARROW_H, 1); mark.renderOrder = 5; scene.add(mark)
+  const badgeTex = keep(canvasTex(128, 128, (g, w) => { const r = w / 2
+    g.fillStyle = 'rgba(0,0,0,.35)'; g.beginPath(); g.arc(r, r + 4, r - 8, 0, Math.PI * 2); g.fill()
+    g.fillStyle = '#' + tint.getHexString(); g.beginPath(); g.arc(r, r, r - 10, 0, Math.PI * 2); g.fill()
+    g.lineWidth = 8; g.strokeStyle = '#f4ead8'; g.stroke()
+    g.fillStyle = '#f4ead8'; g.beginPath(); g.roundRect(r - 9, 26, 18, 50, 9); g.fill(); g.beginPath(); g.arc(r, 94, 10, 0, Math.PI * 2); g.fill() }))
+  badgeTex.colorSpace = THREE.SRGBColorSpace
   // a speech mark over whoever you have to talk to
-  const tag = new THREE.Mesh(keep(new THREE.OctahedronGeometry(0.17, 0)), keep(new THREE.MeshBasicMaterial({color: tint.clone().multiplyScalar(2), toneMapped: false})))
-  scene.add(tag)
+  const tag = new THREE.Sprite(keep(new THREE.SpriteMaterial({map: badgeTex, transparent: true, depthWrite: false, toneMapped: false, fog: false})))
+  tag.scale.set(0.5, 0.5, 1); tag.renderOrder = 5; scene.add(tag)
 
   // things on the ground: each its own small object, turning, with a glow — the ones a step needs carry a thin light
   // (a club with no album wing: a disc in its colours on a card of the sticker's shape)
@@ -965,7 +979,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
   }
   // what the player steers by reads the same at noon as at night: the day never dims a marker (look/daylight.ts)
   const dayFix = (o: THREE.Object3D) => o.traverse(c => { const m = (c as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined; for (const k of Array.isArray(m) ? m : m ? [m] : []) k.userData.dayFixed = true })
-  ;[beacon, halo, tag, ...pickups.map(p => p.g)].forEach(dayFix)
+  ;[beacon, halo, tag, mark, ...pickups.map(p => p.g)].forEach(dayFix)
   // the burst when something is picked up (three in the air at once is plenty)
   const gotSeen = level.pickups.map(() => false)
   const revealT: number[] = level.pickups.map(() => -1)
@@ -1482,10 +1496,16 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
       const pulse = 1 + Math.sin(t * 3.2) * 0.12; halo.scale.set(pulse * (curStep?.kind === 'stop' ? 2.2 : 1), 1, pulse * (curStep?.kind === 'stop' ? 6 : 1))
       ;(beacon.material as THREE.MeshBasicMaterial).opacity = soft ? 0.16 + Math.sin(t * 1.4) * 0.05 : 0.32 + Math.sin(t * 2) * 0.08
       if (soft) { beacon.scale.x = beacon.scale.z = 0.55; halo.scale.multiplyScalar(0.7) } else beacon.scale.x = beacon.scale.z = 1
+      // (its point a hand over the head, bouncing like a game's waypoint: a drop and a little squash at the foot of it)
+      const bob = Math.abs(Math.sin(t * 2.8)), squash = 1 + (1 - bob) * 0.06
+      mark.position.set(bx, (level.place === 'flat' ? 1.95 : 2.3) + ARROW_H / 2 + bob * 0.16, target.z); mark.scale.set(ARROW_W * squash, ARROW_H / squash, 1)
     }
+    mark.visible = beacon.visible && !!target && !view.ending
     const talkNpc = curStep?.kind === 'talk' ? npcs.find(n => n.step === sim.step) : null
     tag.visible = !!talkNpc && !view.ending
-    if (talkNpc) { tag.position.set(talkNpc.x, (talkNpc.fig.scale.y || 1) * 2.15 + Math.sin(t * 3) * 0.08, talkNpc.z); tag.rotation.y = t * 2 }
+    if (talkNpc) { tag.position.set(talkNpc.x, (talkNpc.fig.scale.y || 1) * 2.3 + Math.sin(t * 3) * 0.08, talkNpc.z) }
+    // (the arrow and the badge never stand on one head: where he must talk, the badge says it)
+    if (talkNpc && mark.visible && Math.hypot(mark.position.x - talkNpc.x, mark.position.z - talkNpc.z) < 1.5) mark.visible = false
     // something picked up bursts: a ring and a flash in the club's colour where it was
     pickups.forEach((p, i) => { if (sim.got[i] && !gotSeen[i]) { gotSeen[i] = true; const b = bursts.find(x => x.t > 0.7); if (b) { b.t = 0; b.ring.position.set(p.g.position.x, 0.05, p.g.position.z); b.flash.position.set(p.g.position.x, 0.6, p.g.position.z) } } else if (!sim.got[i]) gotSeen[i] = false })
     bursts.forEach(b => {
@@ -1859,8 +1879,11 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
       // (owner, 18.12.2026: "the angle comes from too high". The lens now stands at a man's shoulder, not over his head,
       // and looks along the street rather than down at the paving: about 5 degrees down instead of 13, so the facades,
       // the balconies and the sky are in the picture and the city reads at a person's height, like a street game)
-      const outside = {back: (child ? 3.5 : 4.0) + pace * 0.10, high: (child ? 1.6 : 1.95) + pace * 0.02,
-        side: 0.34, ahead: 6.0, lookY: child ? 0.95 : 1.15, fov: 58 + pace * 0.75}
+      // Then the owner's own frame (18.12.2026, "this walking angle I like"): the boy in the middle of the picture, seen from
+      // behind and a little above his head, about three metres back, the pavement running away to the horizon a third of
+      // the way down the screen: about 8.5 degrees down, no shoulder offset
+      const outside = {back: (child ? 3.0 : 3.4) + pace * 0.10, high: (child ? 1.95 : 2.25) + pace * 0.02,
+        side: 0.08, ahead: 6.0, lookY: child ? 0.6 : 0.85, fov: 56 + pace * 0.75}
       const insideRig = {back: 2.65 + pace * 0.04, high: child ? 1.68 : 1.96,
         side: 0.13, ahead: 1.35, lookY: child ? 0.70 : 0.92, fov: 58 + pace * 0.45}
       const roomMix = inK * inK * (3 - 2 * inK)
