@@ -1,4 +1,6 @@
 'use client'
+import {StreetSignal} from './StreetSignal'
+import {nearby as signalAt} from '@/lib/life/hood/district/secrets'
 /**
  * LIFE · the hood — the game. A full shell around the open neighbourhood: title, new life, intro cinematic, pause, district map,
  * kit bag, conversations, job card. `lib/life/hood/shell.ts` is the flow, `run.ts` the street's rules, `talk.ts` the conversations,
@@ -1524,7 +1526,7 @@ export function HoodHost({club, rehearsal, district = null, mark = null, seed = 
         const at=r.level.hood?.places.find(a=>a.id===m?.place)
         if(at){r.sim.x=at.x;r.sim.z=at.z}
       }
-      feelRef.current = feelStart({club, born: club.born ?? null, name: shellRef.current.name, run: runRef.current!, sl, play: p}).feel; setBeats([openingBeat(p.state)]); go({t: 'story'}) }
+      feelRef.current = feelStart({club, born: club.born ?? null, name: shellRef.current.name, run: runRef.current!, sl, play: p}).feel; if(!rehearsal){setBeats([openingBeat(p.state)]); go({t: 'story'})} }
   }, [ready, club, go, start, chapterAt, freshRun, sl])
   // the moments explained the first time (firstUse.ts): a choice that stays, a shop, a missed moment, the map, the cupboard, the notebook
   useEffect(() => { if (sceneNow) firstTell('scene') }, [sceneNow, firstTell])
@@ -2099,7 +2101,7 @@ export function HoodHost({club, rehearsal, district = null, mark = null, seed = 
   /* the keyboard */
   useEffect(() => {
     const down = (e0: KeyboardEvent) => {
-      if(document.querySelector('dialog[data-life="club-break"][open]'))return
+      if(document.querySelector('dialog[data-life="club-break"][open],dialog[data-life="signal"][open]'))return
       const scr = shellRef.current.screen, t = e0.target as HTMLElement | null
       // his own keys (keymap.ts): the rest of this handler reads the default codes
       const e = {code: translate(e0.code, bindsRef.current), repeat: e0.repeat, preventDefault: () => e0.preventDefault()}
@@ -2444,6 +2446,11 @@ export function HoodHost({club, rehearsal, district = null, mark = null, seed = 
 
   return (
     <div className={css.lgRoot} style={{'--lg-brand': brand, '--lg-accent': accent, '--lg-on-accent': onAccent, ...livery, '--hud-scale': String(TEXT_SCALE[hudPrefs.text])} as React.CSSProperties} role="application" aria-label={w('hood.brand')} data-life="hood" data-screen={screen} data-job={jobState} data-reduced={reducedEff}>
+      {discoverCity && screen==='playing' && jobState!=='active' && !play.plan && matchMin===null && !race.current && !busRef.current && !carRef.current?.driving && !pgRef.current && !feelRef.current.ch &&
+        <StreetSignal key={club.id} club={club.id} canvas={()=>canvasRef.current} cue={cue} locate={()=>{
+          const r=runRef.current
+          return !r||r.job==='active'||race.current||busRef.current||carRef.current?.driving||liveM.current||pgRef.current||feelRef.current.ch||rideMode.current!=='walk'?null:signalAt(r.level.hood?.fixtures??[],r.sim.x,r.sim.z)
+        }}/>}
       {rehearsal && <details style={{position:'absolute',top:'12%',right:6,zIndex:9999,background:'var(--lg-glass-solid)',color:'var(--lg-paper)',padding:8,maxWidth:'85%'}}>
         <summary>QA · {rehearsal}</summary>
         <p>{streetYear} · {place} · {Math.round(run.sim.x)}, {Math.round(run.sim.z)}</p>
