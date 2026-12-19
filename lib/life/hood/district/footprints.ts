@@ -162,3 +162,37 @@ export function inGreen(d: District, x: number, z: number): boolean {
   for (const p of b) { let inside = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const a = p[j]!, c = p[i]!; if ((a.z > z) !== (c.z > z) && x < a.x + (z - a.z) * (c.x - a.x) / (c.z - a.z)) inside = !inside } if (inside) return true }
   return false
 }
+
+/**
+ * Each street's pavement fitted to the real gap before its buildings (owner, 19.12.2026: "a pavement is a pavement"):
+ * OSM gives a street's pavement a default width, and in Athens' narrow streets that width ran into the houses, so a
+ * fifth of the people walked through walls. Along the street, every 3 m and on both sides, the clear width from the
+ * kerb to the first wall is measured; the pavement becomes the width most of the street has (its 15th percentile),
+ * never under a metre and never wider than the map said. Pure: the picture, the walkers and the player read the same.
+ */
+export function fitWalks<D extends District>(d: D): D {
+  const B = new Map<number, V[][]>()
+  for (const b of d.buildings ?? []) {
+    const xs = b.p.map(q => q.x), zs = b.p.map(q => q.z)
+    for (let i = cell(Math.min(...xs)); i <= cell(Math.max(...xs)); i++) for (let j = cell(Math.min(...zs)); j <= cell(Math.max(...zs)); j++) { const k = i * 65536 + j, r = B.get(k); if (r) r.push(b.p); else B.set(k, [b.p]) }
+  }
+  const inB = (x: number, z: number) => { for (const p of B.get(cell(x) * 65536 + cell(z)) ?? []) { let o = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const a = p[i]!, c = p[j]!; if ((a.z > z) !== (c.z > z) && x < (c.x - a.x) * (z - a.z) / (c.z - a.z) + a.x) o = !o } if (o) return true } return false }
+  const streets = (d.streets ?? []).map(s => {
+    if (!(s.walk > 1)) return s
+    const clear: number[] = []
+    for (let i = 0; i + 1 < s.p.length; i++) {
+      const a = s.p[i]!, b = s.p[i + 1]!, L = Math.hypot(b.x - a.x, b.z - a.z); if (L < 0.5) continue
+      const dx = (b.x - a.x) / L, dz = (b.z - a.z) / L
+      for (let t = 1.5; t < L - 1.5; t += 3) for (const sd of [1, -1]) {
+        let w = 0
+        for (let u = 0.25; u <= s.walk + 0.01; u += 0.25) { const o = (s.road / 2 + u) * sd; if (inB(a.x + dx * t - dz * o, a.z + dz * t + dx * o)) break; w = u }
+        clear.push(w)
+      }
+    }
+    if (clear.length < 4) return s
+    clear.sort((x, y) => x - y)
+    const fit = Math.max(1, Math.min(s.walk, clear[Math.floor(clear.length * 0.15)]!))
+    return fit < s.walk - 0.1 ? {...s, walk: Math.round(fit * 100) / 100} : s
+  })
+  return {...d, streets}
+}
