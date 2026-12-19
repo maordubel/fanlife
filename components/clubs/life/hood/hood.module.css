@@ -1607,3 +1607,33 @@
 .lgTalk[class][data-life] .lgChoicePicks > .lgChoice[data-role='pick']:nth-child(even):active { background: linear-gradient(180deg, color-mix(in srgb, var(--life-scene-black) 50%, var(--lg-navy)), color-mix(in srgb, var(--life-scene-black) 80%, var(--lg-navy))); }
 /* the ways out: dark, small but readable, side by side */
 .lgTalk[class][data-life] .lgChoice[data-role='minor'] { min-block-size: 52px; font-family: var(--lg-head); font-style: italic; font-size: 1.125rem; letter-spacing: .02em; border-radius: 12px; background: color-mix(in srgb, var(--life-scene-black) 80%, var(--lg-navy)); border: 2px solid color-mix(in srgb, var(--lg-cream) 45%, transparent); color: var(--lg-cream); }
+
+/* Keep subtitles legible against open sky and floodlights. */
+.lgRoot .lgCineText {
+  inline-size: fit-content;
+  max-inline-size: min(46ch, calc(100% - 44px));
+  margin-inline: auto;
+  padding: .18em .6em .26em;
+  border-radius: .28em;
+  color: #fffaf0;
+  background: rgba(8, 12, 19, .78);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+.lgRoot .lgCineText:empty { display: none; }
+.lgRoot :is(.lgCineSkip,.lgChoice,.lgBtn,.lgIconBtn):focus-visible {
+  outline: 3px solid #fffaf0;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 7px #101620;
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  .lgRoot .lgCineText { font-size: 1rem; line-height: 1.24; inset-block-end: max(12%, var(--lg-safe-b)); }
+  .lgTalk[class][data-life] .lgChoicePicks[data-n='2'] .lgChoice[data-role='pick'] {
+    min-block-size: 64px; padding-block: 7px; gap: 4px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lgRoot .lgCineText, .lgRoot .lgChoice, .lgRoot .lgBtn { animation: none; transition: none; }
+  .lgTalk[class][data-life] .lgChoice[data-role='pick']:active { transform: none; }
+}
