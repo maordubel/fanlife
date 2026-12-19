@@ -90,7 +90,7 @@ describe('who asks', () => {
         const d = askFor(who, s)
         if (!d) continue
         const script = askScript(d, s)
-        const effects = Object.values(script.nodes).flatMap(n => (n.choices ?? []).map(c => c.effect)).filter((e): e is string => typeof e === 'string')
+        const effects = Object.values(script.nodes).flatMap(n => (n.choices ?? []).map(c => c.effect as unknown)).filter((e): e is string => typeof e === 'string')
         expect(effects.some(e => e.startsWith(`story:accept:${o.mission.id}:`)), d.id).toBe(true)
         found = true; break
       }
