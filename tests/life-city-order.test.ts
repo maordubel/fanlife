@@ -20,6 +20,9 @@ describe('the city in order', async () => {
     it(`${id}: no surveyed trunk is left standing on a road`, () => {
       for (const t of d.trees ?? []) { const k = kerbside(d, t.x, t.z); if (k) expect(onRoad(d, k.x, k.z)).toBeNull() }
     })
+    it(`${id}: no house stands on the carriageway`, () => {
+      for (const b of d.buildings) { const n = b.p.length, c = b.p.reduce((a, q) => ({x: a.x + q.x / n, z: a.z + q.z / n}), {x: 0, z: 0}); expect(onRoad(d, c.x, c.z, -0.5)).toBeNull() }
+    })
     it(`${id}: the street's walkers keep out of the houses`, () => {
       let all = 0, bad = 0
       for (const w of l.walkers) for (let t = 0; t < 120; t += 2) { const p = walkerAt(w, t); all++; if (behindFront(d, p.x, p.z)) bad++ }

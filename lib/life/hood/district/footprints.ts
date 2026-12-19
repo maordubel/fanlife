@@ -194,5 +194,8 @@ export function fitWalks<D extends District>(d: D): D {
     const fit = Math.max(1, Math.min(s.walk, clear[Math.floor(clear.length * 0.15)]!))
     return fit < s.walk - 0.1 ? {...s, walk: Math.round(fit * 100) / 100} : s
   })
-  return {...d, streets}
+  // a footprint whose middle lies on the carriageway (the two maps disagreeing by a street's width) is not built
+  const fitted = {...d, streets}
+  const buildings = (d.buildings ?? []).filter(b => { const n = b.p.length || 1, c = b.p.reduce((a, q) => ({x: a.x + q.x / n, z: a.z + q.z / n}), {x: 0, z: 0}); return !onRoad(fitted, c.x, c.z, -0.5) })
+  return {...fitted, buildings}
 }
