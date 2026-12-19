@@ -49,6 +49,7 @@
  * The groups that say `unknown` are listed in `docs/life/ASSET-PROVENANCE.md`, for the
  * only person who can close them.
  */
+import { createHash } from 'node:crypto'
 import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
 
@@ -81,6 +82,7 @@ const SHIPPED = [
   'public/life/music',
   // 17.12.2026 — the rooms' CC0 furniture from Poly Haven (scripts/life/props/build.mjs, manifest.json per piece)
   'public/life/props',
+  'public/life/fauna',
   // 7.9.2026 — תבניות השיתוף, שני קבצים שמאור צייר לפי הבריף
   'public/life/share',
   // 16.9.2026 — ארכיון החולצות. The only folder in this list that is NOT part of THE
@@ -109,6 +111,7 @@ const ORIGIN = new Set(['maor-upload', 'archive-scan', 'original-artwork', 'proc
 // the photographer credited in sourceTitle; the rights are NOT settled, and the records say so at confidence 1.
 /** every physical thing done to a file between his hard drive and a player's browser */
 const TREATMENT = new Set([
+  'trim-clips',
   'resize', // Controlled resizing recorded by the upstream asset import.
   'none',
   // 16.9.2026 — the kit archive. `cut-out` is a matte lifted off a photographed garment
@@ -229,6 +232,23 @@ for (const record of records) {
 }
 
 // ---- output ------------------------------------------------------------------------
+// The kiosk uses a self-contained two-clip rig. Reject external resources and unreviewed changes.
+{
+  const asset = JSON.parse(readFileSync(join(ROOT, 'public/life/fauna/manifest.json'), 'utf8'))
+  const data = readFileSync(join(ROOT, 'public/life/fauna/kiosk-dog.glb'))
+  if (asset.license !== 'CC0-1.0' || asset.sourceSHA256 !== '4c8d4d9361a3abd4ef08a9a09aeabf1eb5d4cbddfd4ce271aacf64a254f1dbc1' ||
+      asset.sha256 !== createHash('sha256').update(data).digest('hex')) say('kiosk-dog: verify source, licence and GLB digest')
+  if (data.length !== asset.bytes || data.length > 320000 || data.toString('ascii', 0, 4) !== 'glTF' ||
+      data.readUInt32LE(4) !== 2 || data.readUInt32LE(8) !== data.length) say('kiosk-dog: invalid header or size')
+  const end = 20 + data.readUInt32LE(12)
+  const model = JSON.parse(data.toString('utf8', 20, end))
+  if (model.buffers.length !== 1 || model.buffers[0].uri || model.images?.length ||
+      end + 8 + data.readUInt32LE(end) !== data.length ||
+      model.bufferViews.some(v => v.byteOffset + v.byteLength > data.length - end - 8)) say('kiosk-dog: invalid binary layout')
+  const triangles = model.meshes.flatMap(m => m.primitives).reduce((n, p) => n + model.accessors[p.indices].count / 3, 0)
+  if (triangles !== asset.triangles || triangles > 2000 || model.skins.length !== 1 ||
+      model.animations.map(a => a.name).join(',') !== 'AnimalArmature|Idle,AnimalArmature|Idle_2_HeadLow') say('kiosk-dog: unexpected rig or geometry')
+}
 const covered = owner.size
 const shipped = [...counts.values()].reduce((sum, n) => sum + n, 0)
 const unknown = records.filter((record) => record.origin === 'unknown')
