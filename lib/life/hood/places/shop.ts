@@ -67,23 +67,26 @@ export function shopPlan(id: ShopId, x0: number, frontZ: number, dir: 1 | -1): S
     heritage: R(0.2, 5, E + F, D - 0.2), counter: R(5, 10, E + F, D - 0.2), fitting: R(10, W - 0.2, E + F, D - 0.2),
   }
   const T = (tid: string, kind: ShopThing['kind'], u0: number, u1: number, v0: number, v1: number, h: number): ShopThing => ({...R(u0, u1, v0, v1), id: tid, kind, h})
+  // Keep the approach clear on the scarf side. Move the worker and pickup with the island.
+  const island = id === 'fanlife' ? 4.85 : 5.25
   const things: ShopThing[] = [
     // the window: two stands behind the glass either side of the door, a bench inside the glass on the right
     T('stand-l', 'stand', 1.2, 2.4, 0.35, 1.1, 1.7), T('stand-r', 'stand', 10.6, 11.8, 0.35, 1.1, 1.7), T('bench', 'bench', 9.2, 11.6, 2.6, 3.1, 0.45),
     // the display stand by the door: one shirt on its own
     T('display', 'stand', 3.6, 4.4, 2.2, 3.0, 1.6),
     // the floor: the shirt wall along the left, the centre table, the scarf rail, the cap shelf on the right wall, the mirror
-    T('rack', 'rack', 0.2, 0.75, E + 0.4, E + F - 0.4, 2.2), T('table', 'table', 4.6, 7.4, E + 2.2, E + 3.6, 0.85), T('scarves', 'rail', 8.6, 9.0, E + 1.0, E + 4.6, 1.8),
+    T('rack', 'rack', 0.2, 0.75, E + 0.4, E + F - 0.4, 2.2), T('table', 'table', island - 1.4, island + 1.4, E + 2.2, E + 3.6, 0.85), T('scarves', 'rail', 8.6, 9.0, E + 1.0, E + 4.6, 1.8),
     T('caps', 'shelf', W - 0.65, W - 0.2, E + 0.6, E + 3.6, 1.9), T('mirror', 'mirror', W - 0.35, W - 0.2, E + 4.4, E + 5.8, 1.9), T('case', 'case', 2.2, 3.6, E + 4.6, E + 6.2, 1.1),
     // the back: the heritage corner's case and model, the counter, the fitting room's booth (open toward the floor)
     T('ticket-case', 'case', 0.6, 3.2, D - 1.0, D - 0.3, 1.05), T('model', 'plinth', 3.4, 4.6, E + F + 1.2, E + F + 2.4, 0.9),
     T('counter', 'counter', 5.6, 9.4, E + F + 1.3, E + F + 2.1, 1.05),
+    T('fit-seat', 'bench', 12, 12.6, 11.8, 13, .47),
     T('booth-w', 'booth', 10.0, 10.15, E + F + 0.6, D - 0.2, 2.2), T('booth-back', 'booth', 10.0, W - 0.2, D - 0.35, D - 0.2, 2.2),
   ]
   const at: Record<ShopUse, [number, number]> = {
     window: [1.8, 1.6], door: [5.6, 0.5], display: [4.0, 3.5], sign: [7.4, 1.0], bench: [10.4, 2.2],
-    rack: [1.4, E + 2.0], hanger: [1.4, E + 4.6], table: [6.0, E + 1.6], scarves: [8.1, E + 2.8], caps: [W - 1.2, E + 2.0], mirror: [W - 1.0, E + 5.1], price: [1.4, E + 3.3], case: [2.9, E + 4.0],
-    'fit-mirror': [11.5, D - 0.8], hook: [12.4, E + F + 1.4], 'fit-bench': [11.5, E + F + 1.4], curtain: [10.7, E + F + 0.3], return: [12.4, E + F - 0.4],
+    rack: [1.4, E + 2.0], hanger: [1.4, E + 4.6], table: [island, E + 1.6], scarves: [8.1, E + 2.8], caps: [W - 1.2, E + 2.0], mirror: [W - 1.0, E + 5.1], price: [1.4, E + 3.3], case: [2.9, E + 4.0],
+    'fit-mirror': [11.5, D - 0.8], hook: [11.95, E + F + 2.45], 'fit-bench': [11.5, E + F + 1.4], curtain: [10.7, E + F + 0.3], return: [12.4, E + F - 0.4],
     register: [7.5, E + F + 0.8], bag: [6.3, E + F + 0.8], terminal: [8.7, E + F + 0.8], receipt: [7.0, E + F + 0.5], tray: [9.4, E + F + 0.5],
     frame: [1.2, D - 1.6], tickets: [1.9, D - 1.6], model: [4.0, E + F + 0.7], album: [3.0, D - 1.6], label: [2.4, E + F + 1.0],
   }
@@ -95,7 +98,7 @@ export function shopPlan(id: ShopId, x0: number, frontZ: number, dir: 1 | -1): S
   const stands = [{...P(1.8, 0.7), face: outward}, {...P(11.2, 0.7), face: outward}, {...P(4.0, 2.6), face: inward}]
   const lot = R(0, W, 0, D)
   const floor: Rect[] = [R(SHOP.wide / 2 - 1.25 - SHOP.door / 2, SHOP.wide / 2 - 1.25 + SHOP.door / 2, -0.8, 0.4), R(0.2, W - 0.2, 0.2, D - 0.2)]
-  return {id, lot, frontZ, door: {...P(5.25, 0), w: SHOP.door}, dir, rooms, floor, things, spots, hooks, stands, clerk: {...P(6.0, E + 4.05), face: outward, work: {...P(6.0, E + 3.25), y: SHOP.y + 0.9}}, elder: (() => { const at = P(3.9, D - 0.95), work = P(3.05, D - 0.65); return {...at, face: Math.atan2(work.x - at.x, work.z - at.z), work: {...work, y: SHOP.y + 1.05}} })(), ceiling: SHOP.ceiling, y: SHOP.y}
+  return {id, lot, frontZ, door: {...P(5.25, 0), w: SHOP.door}, dir, rooms, floor, things, spots, hooks, stands, clerk: {...P(island, E + 4.05), face: outward, work: {...P(island, E + 3.25), y: SHOP.y + 0.9}}, elder: (() => { const at = P(3.9, D - 0.95), work = P(3.05, D - 0.65); return {...at, face: Math.atan2(work.x - at.x, work.z - at.z), work: {...work, y: SHOP.y + 1.05}} })(), ceiling: SHOP.ceiling, y: SHOP.y}
 }
 
 const inside = (q: Rect, x: number, z: number) => x >= q.x0 && x <= q.x1 && z >= q.z0 && z <= q.z1
