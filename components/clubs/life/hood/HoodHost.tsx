@@ -62,6 +62,7 @@ import {ShopModal, type ShopMode} from './ShopModal'
 import {addToBasket, commit, kindFlag, itemOf, removeFromBasket, storeOf, type ShirtItem} from '@/lib/life/hood/stores'
 import {inShop, shopUse, type ShopId, type ShopSpot} from '@/lib/life/hood/places/shop'
 import {venueUse, type VenueSpot} from '@/lib/life/hood/places/venue'
+import {atTicketOffice, ticketUse} from '@/lib/life/hood/places/ticketOffice'
 import {fixtureUse} from '@/lib/life/hood/places/fixtures'
 import {DEFAULT_HUD, denyFor, greetingKey, readHud, scrimNow, scrimPct, TEXT_SCALE, writeHud, type HudPrefs} from '@/lib/life/hood/hud'
 import {measureUnder} from './glassProbe'
@@ -106,7 +107,7 @@ import {steerFrame, toWorld, wayTo, type SteerFrame, type Way} from '@/lib/life/
 import {TOLD_R, TV_DWELL, TV_R, eveningSeconds, fixtureOf, goalDue, goalFlag, isLate, knewHow, ourGoals, radioTonight, toldBy, tonightOf, tvTonight, workTonight} from '@/lib/life/hood/matchday'
 import {endsInside} from '@/lib/life/hood/story/job'
 import {afterLines, remembered} from '@/lib/life/hood/story/remember'
-import {heistLines, heistOf, wasOf} from '@/lib/life/hood/story/heist'
+import {heistLines, heistOf, TICKET_PRICE, wasOf} from '@/lib/life/hood/story/heist'
 import {endCard, LAST, LAST_SHOT} from '@/lib/life/hood/story/ending'
 import {EndCard} from './EndCard'
 import {TableCard} from './TableCard'
@@ -2382,6 +2383,7 @@ export function HoodHost({club, rehearsal, owner = false, district = null, mark 
     const o = s.object.toLowerCase(), title = w(`hood.venue.${s.id}`), sub = w(`hood.venue.${s.id}.do`)
     cue('click')
     if (s.id.startsWith('office.meeting-room.') || s.id === 'business.shop-floor.03') { const k = deskOf(playRef.current.state); if (k) { setDesk(k); return } }
+    { const tu = ticketUse(s.id); if (tu) { const st = playRef.current.state, out = atTicketOffice(st, tu); if (out.state !== st) { setPlay({...playRef.current, state: out.state}); cue('stamp-new') } showBanner('major', title, w(`hood.ticket.${out.say}`, {price: String(TICKET_PRICE), money: String(st.money)})); return } }
     if (o === 'album') { go({t: 'open', to: club.things?.cards.length ? 'album' : 'bag'}); return }
     if (o === 'calendar') { go({t: 'open', to: 'notebook'}); return }
     if (o === 'photo frame' || o === 'shelf') { go({t: 'open', to: 'cupboard'}); return }

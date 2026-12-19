@@ -35,7 +35,7 @@ Sources: the room sweep of 19.12.2026 (file:line references in the PR), `lib/lif
 | **Hall** (basketball, community) | Street door in the gable, the corridor under the stand | Thresholds | Always built. The story runs on basketball clubs | Bowl, court | — | The other half of the club | Next: the close rig, and a "community night" use for clubs without basketball |
 | **Club shop** | Glass door on the side street nearest the ground | Close rig, shop light, the clerk and the elder | Always open | 5 rooms, 28 spots: this season's wall, the heritage case, scarves and caps, the fitting room | **Print**: name and number on a shirt. Fitting room. Three-day hold | Buy and wear the club's shirts | Live. Next: the owner's reference layout (the window table, the season wall facing the door, the scarves at the till, the case lit last) |
 | **FAN LIFE store** | The mirror lot across the corridor | Close rig | Always open | Every season up to the story year, the FAN LIFE scarf and cap | Print | The collector's way to fill the years he missed | Live. Next: the **Swap Room** at the back (below) and a lit timeline wall of seasons as the first thing seen |
-| **Ticket office** | Painted door off a side street | Close rig | Always built | Counter, window, queue rope | — | **Gap**: it sells nothing (every story ticket comes from home or the kiosk) | Next: the counter sells the next home match (pocket money), the stub goes to the pin wall, and the gate scene greets a ticket-holder |
+| **Ticket office** | Painted door off a side street | Close rig | Always built | Counter, window, queue rope | — | The window sells this week's match at the screenplay's one price (`TICKET_PRICE`), one a week. The first stub goes in the Box. The price board, the seat and the queue rail each answer (`places/ticketOffice.ts`) | **Done in this round.** Next: the gate scene greets a ticket-holder. Story tickets stay at home and the kiosk: the missions are bound to the six core places (`life-story-arc`) |
 | **Supporters' café** | Side-street door | Close rig | Always | Chalkboard line-up, the old men's table | — | Atmosphere | Next: the line-up chalkboard reads the week's real fixture, and a table where match talk happens on matchday mornings |
 | **Workshop** (banners) | Side-street door | Close rig | Always | Paint, cloth | — | Atmosphere | Next: the banner the stand raises (matchday tifo) is painted here |
 | **Club office / press desk / shop floor** | Side-street doors | Close rig | Adult chapters | Meeting room, desks | — | The career desk opens from the office meeting room and the shop floor | Live (adult) |
@@ -64,7 +64,7 @@ Sources: the room sweep of 19.12.2026 (file:line references in the PR), `lib/lif
 ## Order of work
 1. **Shipped in this round:** the first-visit reveal and the door, for every room and every club.
 2. The Swap Room (wear from the real closet; listings and matches as links).
-3. The ticket office sells the next home match, and the stub goes to his wall.
+3. ~~The ticket office sells the week's match~~ (done). The gate greets a ticket-holder.
 4. The move-out home becomes his real home.
 5. The club shop in the owner's reference layout. The FAN LIFE store's season timeline wall.
 6. The café chalkboard, the workshop tifo, the training fence, away days from the hub.
