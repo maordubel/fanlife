@@ -14,6 +14,7 @@ import type {Mission, StoryStep} from './types'
 import type {ActId} from './script/types'
 import {CHALLENGES} from './challenge/table'
 import {actAfterSay} from './script'
+import {actFits, actStage, placeOfAct, placeSet, type ActStage} from '../acts/stage'
 
 export type WayAct = {act: ActId; /** the index in the way's steps after which it opens */ at: number; v?: string}
 
@@ -77,8 +78,17 @@ function alreadyPlays(m: Pick<Mission, 'id'>, approach: {id: string; steps: read
   return approach.steps.some(s => s.do === 'talk' && !!actAfterSay(s.say))
 }
 
-/** the game a way plays, and after which of its steps it opens (null: the way plays already, or has no steps) */
-export function wayAct(m: Pick<Mission, 'id' | 'approaches' | 'giver'>, approachId: string): WayAct | null {
+/** the place a step is played at: where he reached or fetched; a word is said where the mission is */
+const stepPlace = (m: Pick<Mission, 'place'>, s: StoryStep): string => (s.do === 'talk' ? m.place : s.at)
+
+/**
+ * The game a way plays, and after which of its steps it opens (null: the way plays already, or has no steps).
+ * The game is played where it is true (`acts/stage.ts → actFits`, owner 19.12.2026: "the right background, the right
+ * room"): a chapter's own game opens at the first step whose place fits it (four sightlines on the terrace, not at home
+ * where the sandwiches are packed); a way's game is the first of its candidates that fits the step's place. When none
+ * fits, the way keeps what it had (a game is never lost for want of a room).
+ */
+export function wayAct(m: Pick<Mission, 'id' | 'approaches' | 'giver' | 'place'>, approachId: string): WayAct | null {
   const a = m.approaches.find(x => x.id === approachId)
   if (!a || !a.steps.length || alreadyPlays(m, a)) return null
   const steps = a.steps
@@ -87,29 +97,49 @@ export function wayAct(m: Pick<Mission, 'id' | 'approaches' | 'giver'>, approach
   const at = ci >= 0 ? ci : ri >= 0 ? ri : ti
   const step = steps[at]!
   const mini = STORY_MINIS[m.id]
-  if (mini) { const pi = mini.at ? steps.findIndex(s => s.do === 'reach' && s.at === mini.at) : -1; return {act: mini.act, at: pi >= 0 ? pi : at} }
+  // the same order of preference (fetched, reached, said), for the first step whose place the game is true in
+  const order = [...steps.keys()].sort((x, y) => rank(steps[x]!) - rank(steps[y]!) || x - y)
+  const fitOf = (act: ActId, from: number) => (actFits(act, placeSet(stepPlace(m, steps[from]!))) ? from : order.find(i => actFits(act, placeSet(stepPlace(m, steps[i]!)))) ?? from)
+  if (mini) { const pi = mini.at ? steps.findIndex(s => s.do === 'reach' && s.at === mini.at) : -1; return {act: mini.act, at: pi >= 0 ? pi : fitOf(mini.act, at)} }
   const own = CHAPTER_ACTS[m.id]
   if (own) {
     const act = typeof own === 'string' ? own : own[approachId] ?? Object.values(own)[0]!
     const v = CHAPTER_VARIANT[m.id]
-    return {act, at, ...(v ? {v} : {})}
+    return {act, at: fitOf(act, at), ...(v ? {v} : {})}
   }
   const key = `${m.id}/${approachId}`
   const list = step.do === 'collect' ? BY_ITEM[step.item] : step.do === 'reach' ? BY_PLACE[step.at] : BY_WHO[step.who] ?? BY_WHO[m.giver]
   if (!list?.length) return null
-  return {act: pickOf(list, key), at}
+  const fitsAt = (i: number) => list.filter(x => actFits(x, placeSet(stepPlace(m, steps[i]!))))
+  // none of its games is true where the thing is fetched: it opens at the next step where one is (the tape goes on at home)
+  const where = fitsAt(at).length ? at : order.find(i => fitsAt(i).length) ?? at, fits = fitsAt(where)
+  return {act: pickOf(fits.length ? fits : list, key), at: where}
 }
+const rank = (s: StoryStep): number => (s.do === 'collect' ? 0 : s.do === 'reach' ? 1 : 2)
 
 /** the game that opens now: the way's game, when the step just done is the one it belongs to */
-export function wayActNow(m: Pick<Mission, 'id' | 'approaches' | 'giver'> | null, approachId: string | undefined, doneIx: number): WayAct | null {
+export function wayActNow(m: Pick<Mission, 'id' | 'approaches' | 'giver' | 'place'> | null, approachId: string | undefined, doneIx: number): WayAct | null {
   if (!m || !approachId) return null
   const w = wayAct(m, approachId)
   return w && w.at === doneIx ? w : null
 }
 
 /** the variant the way's game plays in (a card act opened by a chapter of the written life) */
-export function wayActVariant(m: Pick<Mission, 'id' | 'approaches' | 'giver'> | null, approachId: string | undefined, act: ActId): string | undefined {
+export function wayActVariant(m: Pick<Mission, 'id' | 'approaches' | 'giver' | 'place'> | null, approachId: string | undefined, act: ActId): string | undefined {
   if (!m || !approachId) return undefined
   const w = wayAct(m, approachId)
   return w?.act === act ? w.v : undefined
+}
+
+/**
+ * Where the act that opens now is played (`acts/stage.ts`): the place of the step it belongs to (the way's own game at
+ * its step, a line's act where that line is said), else the mission's place; then the set, the room and the picture for
+ * this club and year. A drama or the QA stand with no mission plays it in its own room.
+ */
+export function wayStage(m: Pick<Mission, 'id' | 'approaches' | 'giver' | 'place' | 'converge'> | null, approachId: string | undefined, act: string, club: string, year: number | null): ActStage {
+  const w = m && approachId ? wayAct(m, approachId) : null
+  const steps = m?.approaches.find(x => x.id === approachId)?.steps ?? []
+  const said = steps.findIndex(s => s.do === 'talk' && actAfterSay(s.say) === act)
+  const at = w?.act === act ? w.at : said >= 0 ? said : null
+  return actStage({act, place: m ? placeOfAct(m, approachId, at) : null, year, club})
 }
