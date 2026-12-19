@@ -12,7 +12,7 @@ export type Lang = 'en' | 'he' | 'el'
 export const LANGS: readonly Lang[] = ['en', 'he', 'el']
 
 /** the club's own supporters read their own language first; anyone can change it in Settings */
-const CLUB_LANG: Readonly<Record<string, Lang>> = {'hapoel-tel-aviv': 'he', 'hapoel-petah-tikva': 'he', 'maccabi-haifa': 'he', 'aek-athens': 'el', 'olympiacos': 'el'}
+const CLUB_LANG: Readonly<Record<string, Lang>> = {'hapoel-tel-aviv': 'he', 'hapoel-petah-tikva': 'he', 'maccabi-haifa': 'he', 'aek-athens': 'el', 'olympiacos': 'el', 'panathinaikos': 'el'}
 export const clubLang = (club: string): Lang => CLUB_LANG[club] ?? 'en'
 
 let LANG: Lang = 'en'

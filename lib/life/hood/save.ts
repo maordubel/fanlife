@@ -129,7 +129,7 @@ export function readSettings(store: Store | null): HoodSettings {
   try {
     const o = JSON.parse(store?.getItem(settingsKey) ?? 'null') as Partial<HoodSettings> | null
     if (!o) return {...DEFAULT_SETTINGS}
-    return {sound: o.sound !== false, invert: o.invert === true, quality: o.quality === 'lite' || o.quality === 'high' ? o.quality : null, reduced: o.reduced === true, music: typeof o.music === 'number' && Number.isFinite(o.music) ? Math.max(0, Math.min(1, o.music)) : DEFAULT_SETTINGS.music, keepAwake: o.keepAwake !== false, perf: o.perf === true, captions: o.captions !== false, keys: readBinds((o as {keys?: unknown}).keys), voices: o.voices !== false}
+    return {sound: o.sound !== false, invert: o.invert === true, quality: o.quality === 'lite' || o.quality === 'high' ? o.quality : null, reduced: o.reduced === true, music: typeof o.music === 'number' && Number.isFinite(o.music) ? Math.max(0, Math.min(1, o.music)) : DEFAULT_SETTINGS.music, keepAwake: o.keepAwake !== false, perf: o.perf === true, captions: o.captions !== false, keys: readBinds((o as {keys?: unknown}).keys), voices: o.voices !== false, ...((l => l === 'en' || l === 'he' || l === 'el' ? {lang: l as import('./lang').Lang} : {}))((o as {lang?: unknown}).lang)}
   } catch { return {...DEFAULT_SETTINGS} }
 }
 export function writeSettings(store: Store | null, s: HoodSettings): void { try { store?.setItem(settingsKey, JSON.stringify(s)) } catch { /* not saved */ } }
