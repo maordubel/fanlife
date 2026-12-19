@@ -12,6 +12,9 @@ import {POCKET, NEEDED, jobX, YES} from './last'
 import {SPOT} from './chapters2'
 import {COLUMN} from './paths'
 import {goldDemo} from './demos-gold'
+import {STREET, keeperAt, type Street} from './scenes/street-football'
+import {cardAt, RAIL, type Rail} from './scenes/shirt-memory'
+import {FARE, type Fare} from './scenes/bus-fare'
 
 /** one touch: down at the first point at `at` seconds, through the points over `dur`, up at the last */
 export type Stroke = {at: number; dur: number; pts: Pt[]}
@@ -88,6 +91,12 @@ export function demoOf(s: ActState): Stroke[] | null {
       const src = x.source as number, line = src === 0 ? 1 : 0, y = COLUMN.top + line * COLUMN.h + COLUMN.h / 2
       return [{at: 0.4, dur: 0.6, pts: [P(0.25, y), P(0.8, y)]}]
     }
+    // a swipe up into the side Ofir is leaving
+    case 'street-football': { const st = s as unknown as Street, tx = keeperAt(st, 0.75 + STREET.flyS) > 0.5 ? STREET.postL + 0.05 : STREET.postR - 0.05, k = 0.3 / (STREET.ball.y - STREET.line); return [{at: 0.5, dur: 0.25, pts: [P(STREET.ball.x, 0.8), P(STREET.ball.x + (tx - STREET.ball.x) * k, 0.5)]}] }
+    // after the look, the first shirt and its twin
+    case 'shirt-memory': { const c = (s as unknown as Rail).cards, j = c.findIndex((q, k) => k > 0 && q.cut === c[0]!.cut && q.home === c[0]!.home); return [tap(RAIL.lookS + 0.15, cardAt(0)), tap(RAIL.lookS + 0.55, cardAt(j))] }
+    // the big coin from the palm to the tray
+    case 'bus-fare': { const c = [...(s as unknown as Fare).coins].filter(q => !q.washer).sort((a, b) => b.v - a.v)[0]!; return [{at: 0.3, dur: 1.2, pts: [c.p, P((c.p.x + FARE.tray.x) / 2, 0.62), FARE.tray]}] }
     default: return goldDemo(s as unknown as {act: string} & Record<string, unknown>)
   }
 }

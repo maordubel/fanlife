@@ -7,6 +7,9 @@ import {radioSignal, type Radio} from './acts'
 import {powerBand, kickCharge, type KickS} from '../acts3d/kick'
 import {callOff, ROPE, type RopeS} from '../acts3d/rope'
 import {inBeam, type Raid, COMBO} from './arcs'
+import {goalsOf, STREET, type Street} from './scenes/street-football'
+import {RAIL, type Rail} from './scenes/shirt-memory'
+import {doorsLeft, FARE, paidOf, type Fare} from './scenes/bus-fare'
 
 export const guide = {
   'radio-dial': ["Tune","Slide the dial. Hold the aerial when the signal rises.","Drag slowly across the frequency strip. Fine-tune with − and +. Raise the aerial until the crowd sounds clear and keep it steady."],
@@ -57,6 +60,9 @@ export const guide = {
   'leaflet-ledger': ["Hand out","Tap the people who slow down.","Hand out leaflets, then swipe answered objections left and open ones right. Tap to confirm tomorrow."],
   'combo-two': ["Combine","Swipe left, up, then right as each move lights.","Wait for each cue. Swipe left to pass, up for the return, then right to shoot. There is only one chance per move."],
   'exhibition': ["Curate","Tap an item, then an empty display case.","Place each object in an empty case. Drag or use two taps. Once an item is on display, its position is final."],
+  'street-football': ["Shoot","Swipe up from the ball, away from the keeper.","The swipe's direction is where the ball goes. It takes a beat to arrive and the keeper keeps moving, so aim where he is going. Too soft rolls to him; the bins are the posts."],
+  'shirt-memory': ["Match","Look at the rail, then turn two at a time.","Every shirt has one twin: same cut, same colour. A pair stays up, a wrong pair folds back. Tap to turn a shirt."],
+  'bus-fare': ["Pay","Drag coins into the tray. Exact fare only.","The driver gives no change: a coin that takes you over the fare comes back, and so does the washer. Pay before the doors close."],
 } as const satisfies Record<ActId, readonly [string,string,string]>
 
 export type Cue = {line:string; locked?:boolean; hot?:boolean; value?:number; actions?:readonly string[]}
@@ -122,6 +128,9 @@ export function liveCue(id:ActId,state:ActState|Act3dState,selected=false):Cue{
     case 'crest-kit':return cue(p==='radio'?'Tap to silence the radio':p==='rack'?'Pick 16 shirts':selected?'Tap the shirt to place the crest':base)
     case 'leaflet-ledger':return p==='log'?cue('Sort each objection',false,undefined,['← Answered','Open →']):cue(p==='confirm'?'Tap to confirm tomorrow':base)
     case 'combo-two':{const time=(s.at as unknown as number[])[s.k]??0,hot=Math.abs(time-t)<=COMBO.win;return cue((hot?'Now · ':'Ready · ')+(['pass left ←','return ↑','shoot right →'][s.k]??'finish'),hot,1-(time-t)/1.6,['←','↑','→'])}
+    case 'street-football':{const f=state as unknown as Street;if(f.ball)return cue('Watch the ball');const n=f.shots.length;return cue(n>=STREET.balls-1?'Next goal wins · '+goalsOf(f)+' in':'Ball '+(n+1)+' of '+STREET.balls+' · aim where he is going',n>=STREET.balls-1,goalsOf(f)/STREET.need)}
+    case 'shirt-memory':{const r=state as unknown as Rail;return r.t<RAIL.lookS?cue('Remember the rail…',true,1-r.t/RAIL.lookS):cue(r.open.length===1?'Now find its twin':'Turn a shirt',false)}
+    case 'bus-fare':{const b=state as unknown as Fare,left=doorsLeft(b);return cue('Paid '+paidOf(b)+' of '+b.fare+' · doors in '+Math.ceil(left)+' s',left<=FARE.goodS,paidOf(b)/b.fare)}
     default:return cue(selected?'Tap where it belongs':base)
   }
 }
