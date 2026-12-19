@@ -12,6 +12,7 @@
  *     the time card when the life moves on a year or more.
  * Nothing is done for him: every step is still his own walk or his own talk.
  */
+import {commitMatchday} from './matchday-card'
 import {hoodWay} from '../way'
 import {wayTo, type Way} from '../steer'
 import type {Level, PickupKind} from '@/lib/life/rush/level'
@@ -308,7 +309,8 @@ export function finishStory(run: HoodRun, sl: StoryLevel, play: StoryPlay): {pla
   const mission = missionById(id)!
   const out = resolve(play.state, play.choice ?? undefined)
   const choice = mission.complication ? (mission.complication.choices.find(c => c.id === play.choice) ?? mission.complication.choices[0]!).id : null
-  const next = newPlay(out.state)
+  // the matchday card (matchday-card.ts): where he stood, with whom, what he knew; committed once, here, the one story writer
+  const next = newPlay(commitMatchday(out.state, mission, approach))
   syncOffers(run, sl, next)
   // a new week's stickers are out on the pavements when a mission is done (the game and the playthrough harness alike)
   for (const i of sl.free) run.sim.got[i] = false

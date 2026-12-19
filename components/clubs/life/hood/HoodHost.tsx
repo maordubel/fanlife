@@ -146,12 +146,13 @@ import {PlayGlass} from './PlayGlass'
 import {glassBar, glassEsc, glassEventWord, glassHold, glassLeave, glassMeter, glassPick, glassPress, glassSig, glassStart, glassStep, glassView, type Glass, type GlassEvent, type GlassView} from '@/lib/life/hood/playGlass'
 import {PACE, canHand} from '@/lib/life/hood/pace'
 import {carry, carryHome, carryTo, paceFrom, type Carrier} from '@/lib/life/hood/companion'
-import {playDone} from '@/lib/life/hood/story/challenge/run'
+import {playDone, outcomeOf as wayOutcome} from '@/lib/life/hood/story/challenge/run'
 import {EYE_RIGHT, eyeFlag, shirtEye} from '@/lib/life/hood/shirtEye'
 import {seasonLabel} from '@/lib/life/hood/album'
 import {CaptionCard} from './CaptionCard'
 import {captionFlag, captionFor} from '@/lib/life/hood/caption'
-import {carryOn, missCardFor, type Fail} from '@/lib/life/hood/story/miss'
+import {carryOn, missCardFor, witnessOf, type Fail} from '@/lib/life/hood/story/miss'
+import {matchdayCard, matchdayLines} from '@/lib/life/hood/story/matchday-card'
 import {MissedCard} from './MissedCard'
 import {Indicators} from './Indicators'
 import {INDICATOR_MAX, INDICATOR_MS, STAMP_MS, fresh, indicatorsFor, stampFor, type Indicator, type Stamp} from '@/lib/life/hood/story/indicators'
@@ -164,7 +165,7 @@ import {Cine} from './Cine'
 import {CINE_AGE, CINE_NIGHT, CINE_SKIP_AFTER, cineFilm, cineFor} from '@/lib/life/hood/cine/films'
 import {carOwner, carPaint, homeCar, mayDrive, pedalsOf, roadsOf, stepCar, stepOut, wheelAt, kmh, type CarState} from '@/lib/life/hood/drive'
 import {CinemaLayer, type CinemaHandle} from './CinemaLayer'
-import {actCut, chapterCut, chapterOf as cinemaChapter, flashCut, FLASH_BACK_AFTER, headCut, lostNight, meetCut, reelAct, reelColdOpen, reelKiosk, reelNight, reelReplay, reelWayHome, roadCut, stageCut, takeCut, voCut} from '@/lib/life/hood/cinema'
+import {actCut, chapterCut, chapterOf as cinemaChapter, flashCut, FLASH_BACK_AFTER, gateAfter, gateCut, gateOnArrive, headCut, lostNight, meetCut, reelAct, reelColdOpen, reelKiosk, reelNight, reelReplay, reelWayHome, roadCut, stageCut, takeCut, voCut} from '@/lib/life/hood/cinema'
 import {PATHS} from '@/lib/life/hood/story/script/paths'
 import {cineDress, type CineDress} from '@/lib/life/hood/cine/dress'
 import type {CineFilm, CineId} from '@/lib/life/hood/cine/types'
@@ -396,6 +397,8 @@ export function HoodHost({club, rehearsal, owner = false, district = null, mark 
   const timers = useRef<{banner: number; place: number; voice: number; what?: number; first?: number}>({banner: 0, place: 0, voice: 0}), bannerId = useRef(0)
   // the feel layer (feel/session.ts): the mission's challenge, his voice, the era; the HUD's clock; the sound when allowed
   const feelRef = useRef<FeelState>(newFeel({born: club.born, country: club.country}))
+  /** the missions whose threshold beat has played in this sitting (cinema/gate.ts): once per arrival */
+  const gateRef = useRef(new Set<string>())
   const [feelHudV, setFeelHud] = useState<FeelHud | null>(null), [voice, setVoice] = useState<{id: number; text: string} | null>(null)
   /** GUIDANCE (guide.ts): the clock of no progress, the edge glow, the what-now line and what each guide event does */
   const guideRef = useRef<Guide>(newGuide()), edgeRef = useRef<HTMLDivElement | null>(null), guideEv = useRef<(e: GuideEv) => void>(() => {}), [whatOn, setWhatOn] = useState<{id: number; text: string; way: boolean} | null>(null), objRef = useRef<string | null>(null)
@@ -1164,7 +1167,7 @@ export function HoodHost({club, rehearsal, owner = false, district = null, mark 
       const fail = m0 ? missCardFor(m0, {slip: ff0.slip, snapFor: missRef.current?.mission ?? null}) : null
       // the way slipped on a mission that can be missed: the card first; the ending waits for his answer (Carry on), or never comes (Try again)
       const land = (witness: boolean) => {
-      const ff = witness && m0 ? {...ff0, play: {...ff0.play, state: {...ff0.play.state, flags: {...ff0.play.state.flags, ...Object.fromEntries(carryOn(m0).flatMap(e => 'flag' in e ? [[e.flag, e.v ?? true]] : []))}}}} : ff0
+      const ff = witness && m0 ? {...ff0, play: {...ff0.play, state: {...ff0.play.state, flags: {...ff0.play.state.flags, ...Object.fromEntries(carryOn(m0, ff0.play.plan?.split('/')[1] ?? null).flatMap(e => 'flag' in e ? [[e.flag, e.v ?? true]] : []))}}}} : ff0
       missRef.current = null
       showNotes(ff.notes)
       const fin = finishStory(run, sl, ff.play)
@@ -1195,9 +1198,16 @@ export function HoodHost({club, rehearsal, owner = false, district = null, mark 
       // the cinema layer: a night lived plays its film (the video chat's reel, when it exists), the life's last walk its
       // way home, and the big night brings the cold open's flashes back, filled in; then the cards
       const fid0 = fin.mission.id, slot = reelNight(fid0) ?? (fid0 === 'the-way-home' ? reelWayHome(club.id) : null)
-      const cards = () => cinemaRef.current ? cinemaRef.current.reel(slot, () => {
+      const cards0 = () => cinemaRef.current ? cinemaRef.current.reel(slot, () => {
         if (fid0 === FLASH_BACK_AFTER) { const c = cinemaRef.current; if (c?.hasReel(reelReplay())) c.reel(reelReplay(), cardsNow); else { c?.push(flashCut('replay')); cardsNow() } return }
         cardsNow() }) : cardsNow()
+      // Pilot A (cinema/gate.ts): late, the stairs; shut, the wall; then whoever did not walk in holding Dad's hand finds him under the clock
+      const seenAs = witnessOf(fin.play.state.flags, fid0), gates = gateAfter(fid0, {approach: fin.approach, choice: fin.choice, flags: fin.play.state.flags, witness: seenAs}).map(gateCut)
+      const cards = () => (gates.length && cinemaRef.current ? cinemaRef.current.beat(gates, cards0) : cards0())
+      // he was not in on time: no walk in, no match lived at the barrier; the night reaches him as it did (the roar through the wall, the man on the stairs)
+      if (seenAs && gates.length) { const L = night ? liveFor({of: fid0, night}) : null, ev = L ? L.tl.events.slice(L.sent) : []
+        if (L) { L.sent = L.tl.events.length; L.filmed = true }
+        cards(); if (L && ev.length) sayLive(L, ev, seenAs === 'late' ? 'late' : 'heard', 1200); return }
       // the chapter's film moment comes first (the shirt handed over, the walk to the ground with Dad), then its cards
       // (a chapter whose walk in played at the gate has had its film: its night is lived in the stand now, arrival.ts → WALK_IN_AT_GATE)
       const fid = fin.mission.kind === 'main' && !(WALK_IN_AT_GATE.has(fin.mission.id) && fin.play.state.flags[walkInFlag(fin.mission.id)]) ? filmAfter(fin.mission.id) : null
@@ -1307,7 +1317,9 @@ export function HoodHost({club, rehearsal, owner = false, district = null, mark 
           }
           if (race.current?.id === e.id) race.current = null
           // the first time he is at the ground for a night: the road, his father's shoulder, the child's look (arrival.ts)
-          { const pl = playRef.current, om = pl.plan ? missionById(pl.plan.split('/')[0]!) : null, due = arrivalDue({place: e.id as PlaceId, flags: pl.state.flags, open: om})
+          { const pl = playRef.current, om = pl.plan ? missionById(pl.plan.split('/')[0]!) : null, fe = feelRef.current, due = arrivalDue({place: e.id as PlaceId, flags: pl.state.flags, open: om, slipped: !!om && fe.chFor === om.id && !!fe.ch && wayOutcome(fe.ch).slip})
+            // the threshold (Pilot A/C, cinema/gate.ts): the ticket shown and torn, his father's end or his friends' end
+            if (e.id === 'ground' && om && !gateRef.current.has(om.id) && shellRef.current.screen === 'playing') { const gc = gateOnArrive(om.id, {approach: pl.plan!.split('/')[1] ?? null, choice: pl.choice, flags: pl.state.flags, witness: due === null && WALK_IN_AT_GATE.has(om.id) && !pl.state.flags[walkInFlag(om.id)] ? 'late' : null}); if (gc) { gateRef.current.add(om.id); cinemaRef.current?.push(gateCut(gc)) } }
             if (due) { const walk = due === 'walk' && om ? filmAfter(om.id) : null
               setPlay({...pl, state: {...pl.state, flags: {...pl.state.flags, [ARRIVAL_FLAG]: true, ...(walk && om ? {[walkInFlag(om.id)]: true} : {})}}}); window.setTimeout(persist, 0)
               if (shellRef.current.screen === 'playing') { if (walk) playFilm(walk, () => afterward()); else if (due === 'film') playFilm('first-arrival', () => afterward()) } } }
@@ -1523,7 +1535,7 @@ export function HoodHost({club, rehearsal, owner = false, district = null, mark 
   /** MISSED IT → Try again: the life exactly as it stood before the decision (no film again, no second ticket or keep), and the offer again */
   const missRetry = useCallback(() => {
     const snap = missRef.current, m = snap ? missionById(snap.mission) : null, hint = missFail?.hint ?? null
-    setMissFail(null); missLand.current = null
+    setMissFail(null); missLand.current = null; if (snap) gateRef.current.delete(snap.mission)
     if (snap) loadSave(snap.at)
     go({t: 'missedDone'}); window.setTimeout(persist, 0)
     if (hint) showBanner('minor', w(hint))
@@ -2571,7 +2583,7 @@ export function HoodHost({club, rehearsal, owner = false, district = null, mark 
     const sl8 = b.night ? view(b.night, 'result').slate : null
     const archive = b.night && sl8 ? {kicker: w(b.approach === 'radio' || b.approach === 'next-door' ? 'story.archive.radio' : 'story.archive.paper'), date: sl8.date ? slateDate(sl8.date) : null, result: sl8.result, title: sl8.title, titleLocale: sl8.titleLocale, source: sl8.publisher ? w('story.archive.source', {publisher: sl8.publisher}) : null} : null
     const art = d.kept.map(k => (k === 'shirt' ? wornCard : null) ?? workerProp(`keep:${k}`)).find(Boolean) ?? workerDoc(b.mission, club.town)
-    return {kind: 'aftermath', kicker: w('story.aftermath'), title: w(`story.m.${b.mission}.title`), lines: [w(remembered(play.state, `story.m.${b.mission}.aftermath`)), ...afterLines(play.state, b.mission).map(k => w(k)), ...heistLines(play.state, b.mission).map(k => w(k)), ...(knewHow(play.state.flags, b.mission) ? [w(`hood.knew.${knewHow(play.state.flags, b.mission)}`)] : []), ...(noteHow(play.state.flags, b.mission) ? [w(`hood.note2.${noteHow(play.state.flags, b.mission)}`)] : []), ...(momentOf(play.state, b.mission) ? [w(`story.moment.${b.mission}.${momentOf(play.state, b.mission)}.after`)] : []), ...(chips.length ? [] : [w('story.delta.none')])], chips, archive, plate: plateFor(b.mission, 1), art, paper: archive ? WORKER_PAPER : null, go: w('story.card.continue'), remember: {label: w(play.state.flags[`memory:${b.mission}`] ? 'story.card.remembered' : 'story.card.remember'), done: !!play.state.flags[`memory:${b.mission}`]}}
+    return {kind: 'aftermath', kicker: w('story.aftermath'), title: w(`story.m.${b.mission}.title`), lines: [w(remembered(play.state, `story.m.${b.mission}.aftermath`)), ...afterLines(play.state, b.mission).map(k => w(k)), ...heistLines(play.state, b.mission).map(k => w(k)), ...(matchdayCard(play.state.flags, b.mission) ? matchdayLines(play.state.flags, b.mission).map(l => w(l.key, l.who ? {who: names[l.who] ?? w(`hood.who.${l.who}`)} : {})) : knewHow(play.state.flags, b.mission) ? [w(`hood.knew.${knewHow(play.state.flags, b.mission)}`)] : []), ...(noteHow(play.state.flags, b.mission) ? [w(`hood.note2.${noteHow(play.state.flags, b.mission)}`)] : []), ...(momentOf(play.state, b.mission) ? [w(`story.moment.${b.mission}.${momentOf(play.state, b.mission)}.after`)] : []), ...(chips.length ? [] : [w('story.delta.none')])], chips, archive, plate: plateFor(b.mission, 1), art, paper: archive ? WORKER_PAPER : null, go: w('story.card.continue'), remember: {label: w(play.state.flags[`memory:${b.mission}`] ? 'story.card.remembered' : 'story.card.remember'), done: !!play.state.flags[`memory:${b.mission}`]}}
   }
   // THE CUT (cut.ts): a long road to the next step is an edit, offered once a second while it holds; the arrival stays his
   const [cutOk, setCutOk] = useState(false), [cutN, setCutN] = useState(0)

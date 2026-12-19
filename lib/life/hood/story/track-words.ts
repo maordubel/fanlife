@@ -323,8 +323,10 @@ export const TRACK_WORDS: Record<string, string> = {
 
   /* hapoel-tel-aviv: the registry stations */
   'story.m.hta-how-many.title': 'How Many Do We Need?', 'story.m.hta-how-many.offer': '“Two boards. Ours, and the other ground. Help me keep them.”', 'story.m.hta-how-many.again': '“The board.”', 'story.m.hta-how-many.done': '“When do we tell them?”',
-  'story.m.hta-how-many.a.board': 'Get paper and keep the double board', 'story.m.hta-how-many.a.radio': 'Follow the other ground on his radio', 'story.s.hta-how-many.radio': '“Earpiece. Don’t shout what you hear.”', 'story.s.hta-how-many.end': '“Now, or at the whistle?”',
-  'story.m.hta-how-many.c': 'News from the other ground. The stand doesn’t know.', 'story.m.hta-how-many.c.pass-it-now': 'Pass it along now', 'story.m.hta-how-many.c.at-the-whistle': 'Wait for the whistle',
+  'story.m.hta-how-many.a.board': 'Get paper and keep the double board', 'story.m.hta-how-many.a.radio': 'Follow the other ground on another radio', 'story.s.hta-how-many.radio': '“My uncle’s transistor. Other station, other voice. Two rows down.”', 'story.s.hta-how-many.end': '“Now, or at the whistle?”',
+  'story.m.hta-how-many.a.dads-radio': 'Share Dad’s radio, one earpiece each', 'story.s.hta-how-many.dads-radio': '“One earpiece each. Whatever it says, your face says nothing.”',
+  'story.m.hta-how-many.c': 'News from the other ground. The stand doesn’t know.', 'story.m.hta-how-many.c.pass-it-now': 'Pass it along now', 'story.m.hta-how-many.c.at-the-whistle': 'Wait for the whistle', 'story.m.hta-how-many.c.check-it': 'Check it on a second radio',
+  'story.m.hta-how-many.aftermath.checked': 'A double board in pencil. Two radios said the same thing before you said a word.', 'story.m.hta-how-many.aftermath.rumour': 'A double board in pencil, and a whole row that turned round on a stranger’s word.',
   'story.m.hta-how-many.aftermath': 'A double board in pencil.', 'story.keep.double-board': 'The double board',
   'story.miss.hta-how-many': 'They were out and singing before you found your row.', 'story.miss.hta-how-many.hint': '“Paper from the kiosk on the way. Not after.”',
   'story.m.hta-another-home.title': 'There’s Another Home', 'story.m.hta-another-home.offer': '“Here, a broom. The hall needs hands.”', 'story.m.hta-another-home.again': '“The hall.”', 'story.m.hta-another-home.done': '“Come back.”',
@@ -336,6 +338,10 @@ export const TRACK_WORDS: Record<string, string> = {
   'story.m.hta-cup-stall.c': 'The noise from inside.', 'story.m.hta-cup-stall.c.shut-it': 'Shut it', 'story.m.hta-cup-stall.c.trust-him': 'Trust him',
   'story.m.hta-cup-stall.aftermath': 'The one who stayed remembers who left the stall to him.',
   'story.miss.hta-cup-stall': 'A crate went over.', 'story.miss.hta-cup-stall.hint': '“Two bags, never three.”',
+  'story.m.hta-two-gates.title': 'Two Ends', 'story.m.hta-two-gates.offer': '“My end: old men, the same step. Or your mates’ end, the drum. Your call. Today.”', 'story.m.hta-two-gates.again': '“Which end?”', 'story.m.hta-two-gates.done': '“Your end or mine. It’s yours to say now.”',
+  'story.m.hta-two-gates.a.dads-gate': 'In at Dad’s gate', 'story.m.hta-two-gates.a.friends-gate': 'In at your friends’ gate', 'story.s.hta-two-gates.dads-gate': '“Same gate as ever. You know the step.”', 'story.s.hta-two-gates.friends-gate': '“We’re behind the drum. Look for the flag with the hole in it.”', 'story.s.hta-two-gates.end': '“Your end or mine — I heard you either way.”',
+  'story.m.hta-two-gates.c': 'Full time. Two ends of one ground, and both of them are yours to walk to.', 'story.m.hta-two-gates.c.stay-your-end': 'Stay with your end', 'story.m.hta-two-gates.c.cross-at-the-whistle': 'Cross to the other end at the whistle',
+  'story.m.hta-two-gates.aftermath': 'You stood somewhere this season. Somebody noticed where.',
   'story.m.hta-sixteen-years.title': 'Sixteen Years', 'story.m.hta-sixteen-years.offer': '“Penalties. I can’t look. Stand with me.”', 'story.m.hta-sixteen-years.again': '“Stand with me.”', 'story.m.hta-sixteen-years.done': '“Tell me. Or don’t.”',
   'story.m.hta-sixteen-years.a.stand-with-him': 'Stand with him', 'story.m.hta-sixteen-years.a.early': 'Get in early, the ticket in hand', 'story.s.hta-sixteen-years.stand-with-him': '“Eyes shut. Tell me.”', 'story.s.hta-sixteen-years.early': '“Early’s good. The steps fill up.”', 'story.s.hta-sixteen-years.end': 'He opens his eyes.',
   'story.m.hta-sixteen-years.c': 'The last kick.', 'story.m.hta-sixteen-years.c.tell-it': 'Tell him', 'story.m.hta-sixteen-years.c.let-him-hear': 'Let him hear it',

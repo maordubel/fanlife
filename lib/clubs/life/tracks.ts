@@ -103,6 +103,8 @@ export const TRACK_RECORDS: Readonly<Record<string, TrackStationRecord>> = {
   'hta-how-many': {night: null, films: [ctx('TxhaPnb1FgI')]},
   'hta-another-home': {night: null, films: [ctx('UPSXsNoEp8Y')]},
   'hta-cup-stall': {night: null, films: [ctx('I5FHT27dRgY')]},
+  // Pilot C (1996–97, two ends): no recorded film of its own yet; nothing is linked until one is
+  'hta-two-gates': {night: null, films: []},
   'hta-sixteen-years': {night: null, films: [ctx('0z6DE0LL-2g')]},
   'hta-four-days': {night: null, films: [ctx('ckPwO6Xr8sI')]},
   'hta-the-double': {night: null, films: [ctx('RO14bGFcD-Q'), ours('ckPwO6Xr8sI')]},

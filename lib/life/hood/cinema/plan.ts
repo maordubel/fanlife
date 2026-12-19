@@ -21,6 +21,7 @@ import type {StageId} from '../story/types'
 import {familyOf, type Family} from './families'
 import {firstPerson, isSpeech} from './firstPerson'
 import {voiceable, voiceId, type VoiceRole} from './voice'
+import {GATE, type GateCall, type GatePhase} from './gate'
 
 export type HeadWho = 'dad' | 'mum' | 'mate' | 'kiosk' | 'neighbour' | 'elder'
 export type CinemaCut =
@@ -33,9 +34,11 @@ export type CinemaCut =
   | {id: string; k: 'stage'; stage: StageId; n: number; text: string; voice: string | null}
   | {id: string; k: 'flash'; set: 'cold' | 'replay'}
   | {id: string; k: 'take'; mission: string; kicker: string | null}
+  /** a threshold beat with one verb (gate.ts): the ticket shown and torn, the stairs, the wall, the clock, his father's or his friends' end */
+  | {id: string; k: 'gate'; phase: GatePhase; half: boolean; mission: string}
 
 /** how long each kind of cut stays (ms); a voiced cut stays at least as long as its voice */
-export const CUT_MS: Readonly<Record<CinemaCut['k'], number>> = {meet: 2600, chapter: 2600, act: 1400, vo: 5200, head: 6500, road: 2600, stage: 5600, flash: 4200, take: 2300}
+export const CUT_MS: Readonly<Record<CinemaCut['k'], number>> = {meet: 2600, chapter: 2600, act: 1400, vo: 5200, head: 6500, road: 2600, stage: 5600, flash: 4200, take: 2300, gate: GATE.ms}
 
 /** the spine's chapters in order: chapter n is the n-th slot (a fork's four ways share one chapter) */
 const CHAPTER: ReadonlyMap<string, number> = new Map(LIFE_SPINE.flatMap((slot, i) => slot.map(id => [id, i + 1] as const)))
@@ -81,6 +84,9 @@ export function headCut(m: {id: string; giver: string}, opts: {spine: boolean; n
 
 /** any other mission taken (owner, 19.12.2026: "every mission sets off with a smart entry"): its title over the street, and the day's match when it has one (the sides, never the score) */
 export const takeCut = (mission: string, kicker: string | null): CinemaCut => ({id: cid('take'), k: 'take', mission, kicker})
+
+/** a threshold beat (gate.ts): one verb, the steward does it when he does not */
+export const gateCut = (g: GateCall): CinemaCut => ({id: cid('gate'), k: 'gate', phase: g.phase, half: g.half, mission: g.mission})
 
 /** the first step on a road */
 export const roadCut = (road: string): CinemaCut => ({id: cid('road'), k: 'road', road})
