@@ -13,8 +13,13 @@
  * complication (`track:<id>`). There is no television in the stand: a night whose table says `tv: false` never offers it.
  *
  * Nothing leaks: what is saved, paused or shown is only what has reached him by that minute (`knownBy`), never the event
- * itself. No night here carries a score, a scorer or a minute of the archive: the events are "news", and what the news
- * was is the archive's to say on the night's own card, after it is lived (spoiler.ts).
+ * itself.
+ *
+ * WHAT THE NEWS WAS (owner, 19.12.2026: "as many real results as possible"). Our own score is the night's archive row
+ * (lib/clubs/life/tracks.ts), told by the live match at the whistle. The other ground is `other`: its fixture as the
+ * archive files it, what the night's own source says happened there, and its final score only where a source gives one
+ * (`final: null` is said out loud: nobody in the stand ever heard it). A goal with no recorded minute is never placed on
+ * the clock (GOLD 12): it reaches him at the whistle, through his source, after that source's delay.
  */
 export type KnowSource = 'dads-radio' | 'other-radio' | 'spectator' | 'the-stand' | 'tv'
 export type KnowStage = 'happened' | 'reported' | 'known'
@@ -28,10 +33,45 @@ export const SOURCE: Readonly<Record<KnowSource, {delay: number; trusted: boolea
   tv: {delay: 0, trusted: true},
 }
 
+/** one sourced fact of the night: a word key and its values (names, numbers as recorded), and the match minute it happened (null: not recorded) */
+export type NightFact = {id: string; key: string; vars: Readonly<Record<string, string>>; at: number | null}
+/** the other ground, as the archive and the night's own source give it */
+export type OtherGround = {home: string; away: string; /** the final score, only where a source gives it */ final: readonly [number, number] | null; news: readonly NightFact[]; source: string; confidence: 'verified' | 'reported'}
 /** a night decided in two places: which way of the station stands by which source, and whether a set exists at all */
-export type KnowingNight = {sources: Readonly<Record<string, KnowSource>>; tv: boolean; /** the answers that check a word against a second source / pass it on now / hold it to the whistle */ check: string; now: string; whistle: string}
+export type KnowingNight = {sources: Readonly<Record<string, KnowSource>>; tv: boolean; /** the answers that check a word against a second source / pass it on now / hold it to the whistle */ check: string; now: string; whistle: string
+  /** what was at stake, as the source states it */ stakes?: NightFact; /** our goals the source names, where it does not list them all with minutes (the card names them; the clock does not) */ ours?: readonly NightFact[]; other?: OtherGround}
+/** 12 May 1990, the last round of Liga Artzit (Walla Sport, 12.5.2020: https://sports.walla.co.il/item/3356277; the archive
+ * files both fixtures under that article: m_61155c6b7dc0 and m_595dcc4e00c4) */
+const WALLA_1990 = 'https://sports.walla.co.il/item/3356277'
 export const KNOWING: Readonly<Record<string, KnowingNight>> = {
-  'hta-how-many': {sources: {'dads-radio': 'dads-radio', radio: 'other-radio', board: 'spectator'}, tv: false, check: 'check-it', now: 'pass-it-now', whistle: 'at-the-whistle'},
+  'hta-how-many': {sources: {'dads-radio': 'dads-radio', radio: 'other-radio', board: 'spectator'}, tv: false, check: 'check-it', now: 'pass-it-now', whistle: 'at-the-whistle',
+    stakes: {id: 'level', key: 'story.know.stakes.level', vars: {pts: '52', them: 'Maccabi Yavne'}, at: null},
+    ours: [
+      {id: 'jano-15', key: 'story.know.ours.first-header', vars: {name: 'Maurice Jano', minute: '15'}, at: 15},
+      {id: 'shmuel', key: 'story.know.ours.seven-later', vars: {name: 'Rafi Shmuel'}, at: null},
+      {id: 'abukasis', key: 'story.know.ours.sixth-stoppage', vars: {name: 'Yossi Abukasis'}, at: null},
+    ],
+    other: {home: 'Beitar Netanya', away: 'Maccabi Yavne', final: null, source: WALLA_1990, confidence: 'reported',
+      news: [{id: 'yavne-four', key: 'story.know.other.scored', vars: {team: 'Maccabi Yavne', n: '4', ground: 'Beitar Netanya'}, at: null}]},
+  },
+}
+
+/** the whistle, in match minutes: news with no recorded minute is released from here */
+export const WHISTLE = 90
+/**
+ * The other ground, as it reaches him by minute `now` through `source` (the leak guard: nothing he has not heard).
+ * Each line is a fact key with its values; when the night is over and the source gives no final score, the last line says so.
+ */
+export function otherHeard(mission: string, now: number, source: KnowSource, checked = false): {key: string; vars: Readonly<Record<string, string>>; stage: Exclude<KnowStage, 'happened'>}[] {
+  const o = KNOWING[mission]?.other
+  if (!o) return []
+  const at = (f: NightFact) => f.at ?? WHISTLE, out: {key: string; vars: Readonly<Record<string, string>>; stage: Exclude<KnowStage, 'happened'>}[] = []
+  const got = knownBy(now, o.news.map(f => ({id: f.id, at: at(f)})), source, checked)
+  for (const g of got) { const f = o.news.find(x => x.id === g.id)!; out.push({key: f.key, vars: f.vars, stage: g.stage}) }
+  const end = knownBy(now, [{id: 'final', at: WHISTLE}], source, checked)[0]
+  if (end) out.push(o.final ? {key: 'story.know.other.final', vars: {home: o.home, away: o.away, h: String(o.final[0]), a: String(o.final[1])}, stage: end.stage}
+    : {key: 'story.know.other.unknown', vars: {home: o.home, away: o.away}, stage: end.stage})
+  return out
 }
 
 /** when one piece of news happened at `at` reaches him through `source`: reported at, known at (null: not until he checks) */

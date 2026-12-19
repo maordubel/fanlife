@@ -157,12 +157,12 @@ export const CinemaLayer = forwardRef<CinemaHandle, Props>(function CinemaLayer(
       )}
       {m?.k === 'act' && main && <div className={css.cnAct} data-family={m.family} style={style(main.ms)} data-life="cinema-act"><b>{w(`cinema.family.${m.family}.${m.dir}`)}</b></div>}
       {m?.k === 'take' && main && <p className={css.cnTake} style={style(main.ms)} data-life="cinema-take"><small>{m.kicker ?? w('cinema.take')}</small><b>{w(`story.m.${m.mission}.title`)}</b></p>}
-      {m?.k === 'gate' && main && (() => { const gw = gateWords(m.phase, m.half), done = pressed === m.id
+      {m?.k === 'gate' && main && (() => { const gw = gateWords(m.phase, m.half, m.gate), gv = m.gate ? {gate: m.gate} : undefined, done = pressed === m.id
         return (
           <div className={css.cnGate} data-phase={m.phase} data-done={done ? '' : undefined} style={style(main.ms)} data-life="cinema-gate">
-            <small>{w(gw.kicker)}</small>
+            <small>{w(gw.kicker, gv)}</small>
             <div className={css.cnGateThing} aria-hidden="true"><i /><i /></div>
-            <p>{w(done ? gw.done : gw.line)}</p>
+            <p>{w(done ? gw.done : gw.line, gv)}</p>
             {!done && <button type="button" className="min-h-tap" data-verb={GATE_BEATS[m.phase].verb} onClick={() => pressRef.current?.()}>{w(gw.verb)}</button>}
           </div>
         ) })()}

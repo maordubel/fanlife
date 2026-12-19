@@ -29,6 +29,9 @@ export const CINEMA_WORDS: Readonly<Record<string, string>> = {
   'cinema.gate.dad-side.kicker': 'His stand', 'cinema.gate.dad-side.verb': 'Take his step',
   'cinema.gate.dad-side.line': 'The long side, the halfway line. Men who clap and don’t sing.', 'cinema.gate.dad-side.done': 'Same step as ever. He doesn’t say a word. He doesn’t need to.',
   'cinema.gate.friends-side.kicker': 'Behind the goal', 'cinema.gate.friends-side.verb': 'Find them',
+  'cinema.gate.in.kicker.n': 'Gate {gate}', 'cinema.gate.late.kicker.n': 'Gate {gate} · late', 'cinema.gate.shut.kicker.n': 'Gate {gate} · shut',
+  'cinema.gate.clock.kicker.n': 'After · Gate {gate}', 'cinema.gate.clock.line.n': 'Gate {gate}, under the clock, exactly where he said. The crowd pours past you.',
+  'cinema.gate.dad-side.kicker.n': 'Gate {gate} · his stand', 'cinema.gate.friends-side.kicker.n': 'Gate {gate} · behind the goal',
   'cinema.gate.friends-side.line': 'The end behind the goal. You hear the drum before you see it.', 'cinema.gate.friends-side.done': 'A hand drags you into the row. Today you’re one of them.',
   // the act cuts: one word in, one word out
   'cinema.family.run.in': 'Go.', 'cinema.family.run.out': 'Made it.',

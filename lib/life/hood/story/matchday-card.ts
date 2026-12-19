@@ -10,7 +10,7 @@
 import type {PersonId} from '../types'
 import type {Mission, StoryState} from './types'
 import {witnessOf} from './miss'
-import {heardFromKey, knowledgeOf} from './knowing'
+import {heardFromKey, KNOWING, knowledgeOf, otherHeard, WHISTLE} from './knowing'
 
 export type MatchdayWhere = 'inside' | 'late' | 'outside' | 'dad-side' | 'friends-side'
 export type MatchdayCard = {where: MatchdayWhere; with: PersonId | null; knew: string | null}
@@ -51,11 +51,30 @@ export function matchdayCard(flags: Readonly<Record<string, unknown>>, mission: 
   return {where, with: (who || null) as PersonId | null, knew: knew || null}
 }
 
-/** the card's lines on the aftermath card: where and with whom, then how he knew (keys, and the person to name) */
-export function matchdayLines(flags: Readonly<Record<string, unknown>>, mission: string): {key: string; who: PersonId | null}[] {
+export type MatchdayLine = {key: string; who: PersonId | null; vars?: Readonly<Record<string, string>>; /** lines of one group are one sentence on the card (one line where three were written) */ group?: string}
+/**
+ * The card's lines on the aftermath card: where (at which gate, where the club's gates are recorded) and with whom; how he
+ * knew and, on a night decided in two places, what reached him from the other ground (knowing.ts, after the whistle and
+ * through his own source); then the goals the night's source names. The score itself is the night's archive card.
+ */
+export function matchdayLines(flags: Readonly<Record<string, unknown>>, mission: string, gate: string | null = null): MatchdayLine[] {
   const c = matchdayCard(flags, mission)
   if (!c) return []
-  return [{key: `story.md.${c.where}${c.with ? '' : '.alone'}`, who: c.with}, ...(c.knew ? [{key: c.knew, who: null}] : [])]
+  const out: MatchdayLine[] = [{key: `story.md.${c.where}${gate ? '.g' : ''}${c.with ? '' : '.alone'}`, who: c.with, ...(gate ? {vars: {gate}} : {})}]
+  const kn = KNOWING[mission], k = knowledgeOf(flags, mission)
+  if (kn?.stakes) out.push({key: kn.stakes.key, who: null, vars: kn.stakes.vars, group: 'know'})
+  if (c.knew) out.push({key: c.knew, who: null, group: 'know'})
+  // well after the whistle: everything his source carried has reached him (and nothing it did not carry)
+  if (k) for (const o of otherHeard(mission, WHISTLE + 30, k.source, k.passed === 'checked')) out.push({key: o.key, who: null, vars: o.vars, group: 'know'})
+  for (const f of kn?.ours ?? []) out.push({key: f.key, who: null, vars: f.vars, group: 'ours'})
+  return out
+}
+
+/** the card's lines as text: the lines of one group are one sentence, in order */
+export function mdText(lines: readonly MatchdayLine[], say: (l: MatchdayLine) => string): string[] {
+  const out: string[] = [], at = new Map<string, number>()
+  for (const l of lines) { const t = say(l); if (!l.group) { out.push(t); continue } const i = at.get(l.group); if (i === undefined) { at.set(l.group, out.length); out.push(t) } else out[i] += ` ${t}` }
+  return out
 }
 
 export const MATCHDAY_WORDS: Readonly<Record<string, string>> = {
@@ -64,6 +83,17 @@ export const MATCHDAY_WORDS: Readonly<Record<string, string>> = {
   'story.md.outside': 'Outside the wall · with {who}', 'story.md.outside.alone': 'Outside the wall',
   'story.md.dad-side': 'His stand · beside {who}', 'story.md.dad-side.alone': 'His stand',
   'story.md.friends-side': 'Behind the goal · with {who}', 'story.md.friends-side.alone': 'Behind the goal',
+  'story.md.inside.g': 'Inside, through Gate {gate} · with {who}', 'story.md.inside.g.alone': 'Inside, through Gate {gate}',
+  'story.md.late.g': 'Gate {gate}, up the stairs, late · with {who}', 'story.md.late.g.alone': 'Gate {gate}, up the stairs, late',
+  'story.md.outside.g': 'Outside Gate {gate}, against the wall · with {who}', 'story.md.outside.g.alone': 'Outside Gate {gate}, against the wall',
+  'story.md.dad-side.g': 'Gate {gate} · his stand · beside {who}', 'story.md.dad-side.g.alone': 'Gate {gate} · his stand',
+  'story.md.friends-side.g': 'Gate {gate} · behind the goal · with {who}', 'story.md.friends-side.g.alone': 'Gate {gate} · behind the goal',
+  'story.know.stakes.level': 'Level on {pts} points and goal difference with {them}; the tiebreak was theirs.',
+  'story.know.ours.first-header': '{name} heads the first in on {minute}′.', 'story.know.ours.seven-later': 'Seven minutes later, {name}.',
+  'story.know.ours.sixth-stoppage': '{name} makes it six in stoppage time.',
+  'story.know.other.scored': '{team} scored {n} away at {ground}.',
+  'story.know.other.final': 'From the other ground: {home} {h}–{a} {away}.',
+  'story.know.other.unknown': '{home} v {away}: nobody near you had the final score.',
   'story.know.from.dads-radio': 'Heard from Dad’s radio, in your own ear.',
   'story.know.from.other-radio': 'Heard from another radio, two rows down.',
   'story.know.from.spectator': 'Heard from a man on the terrace, who heard it from someone.',
