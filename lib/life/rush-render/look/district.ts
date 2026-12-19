@@ -511,6 +511,7 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
   const onRoad=carriageway(d.streets)
   const gateDoor=d.rooms.find(r=>r.id==='ground')?.door
   const onApproach=(q:V,r:number)=>approach(gateDoor,q,r)
+  const endGate=(d.club==='hapoel-tel-aviv'||d.club==='panathinaikos')?districtGates(d)?.ultras:undefined
   const trunks: Put[] = [], crowns: Put[] = [], white: Put[] = [], orange: Put[] = [], rails: Put[] = [], greenPoles: Put[] = []
   const palm = (px0: number, pz0: number, h = 7.5) => { const at = kerbside(d, px0, pz0); if (!at) return; const px = at.x, pz = at.z; const lean = (rnd() - 0.5) * 0.12; palms.push({x: px, y: h / 2, z: pz, rz: lean, sy: h / 7.5}); for (let k = 0; k < 8; k++) fronds.push({x: px - lean * h, y: h, z: pz, rx: -0.5 + (k % 2) * 0.25, ry: k * Math.PI / 4 + rnd() * 0.3, sy: 0.25}) }
   const proms = d.streets.filter(s => s.kind === 'promenade')
@@ -570,6 +571,7 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
     const at = kerbside(d, t0.x, t0.z); if (!at) continue
     const t = {...t0, x: at.x, z: at.z}
     if (onApproach(t, t.r)) continue
+    if (endGate && Math.hypot(t.x - endGate.x, t.z - endGate.z) < 11 + t.r) continue // the ultras' gate is seen from the street
     const u = Math.abs(Math.sin(t.x * 12.99 + t.z * 78.23)) % 1
     if (t.r < 2.4 && u < 0.3) { palm(t.x, t.z, 8 + u * 10); continue }
     const k = Math.max(0.7, Math.min(1.7, t.r / 3.2)); trunks.push({x: t.x, y: 2 * k, z: t.z, sy: 1.25 * k}); crowns.push({x: t.x, y: 5.2 * k, z: t.z, ry: u * 6.28, sx: t.r * 0.85, sy: t.r * 0.6, sz: t.r * 0.85})
@@ -700,11 +702,11 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
       const gate=new THREE.Group(); gate.name='district-ultras-gate'; gate.position.set(ultras.x,0,ultras.z); gate.rotation.y=ultras.ry
       const ath=d.club==='panathinaikos', iron:Put[]=[], stone:Put[]=[], lit:Put[]=[]
       for(const side of [-1,1]){
-        stone.push({x:side*3.6,y:2.3,z:2.6,sx:.9,sy:4.6,sz:1.1})
+        stone.push({x:side*3.8,y:3.1,z:2.6,sx:1.1,sy:6.2,sz:1.3})
         for(let k=0;k<4;k++)iron.push({x:side*(5.2+k*1.6),y:.6,z:1.2,sx:.05,sy:1.2,sz:.05},{x:side*(5.2+k*1.6),y:1.15,z:1.2,sx:1.6,sy:.05,sz:.05})
       }
-      stone.push({x:0,y:4.85,z:2.6,sx:8.1,sy:.7,sz:1.2},{x:0,y:3.9,z:1.6,sx:6.6,sy:.16,sz:2.2})
-      lit.push({x:0,y:4.85,z:1.98,sx:5.4,sy:.22,sz:.05},{x:0,y:3.78,z:1.2,sx:4.2,sy:.05,sz:.3})
+      stone.push({x:0,y:6.4,z:2.6,sx:8.8,sy:1.2,sz:1.4},{x:0,y:4.2,z:1.4,sx:7,sy:.18,sz:2.6})
+      lit.push({x:0,y:6.4,z:1.88,sx:6.2,sy:.34,sz:.05},{x:0,y:4.08,z:1,sx:5,sy:.05,sz:.34})
       for(let t=-1.5;t<=1.5;t+=1){ iron.push({x:t*1.5,y:.55,z:2.9,sx:.08,sy:1.1,sz:.08}); for(const a of [0,1,2])iron.push({x:t*1.5+.32,y:.62+a*.18,z:2.9,sx:.62,sy:.04,sz:.04,ry:a*.5}) }
       batch(gate,keep,box.clone(),std(newFace?'#ededea':'#b8b5aa',{map:x.cityTex?.('concrete',1,1)??null}),stone,!lite,'district-ultras-gate-stone')
       batch(gate,keep,box.clone(),std(ath?'#20533d':newFace?'#8a8e90':'#92352d',{metalness:.35,roughness:.5}),iron,false,'district-ultras-gate-iron')
@@ -1547,7 +1549,7 @@ function dressKerbs(x: DistrictCtx, G: THREE.Group, d: District) {
   }
   if(clearPath){
     for(const room of d.rooms)protect(room.door,room.id==='ground'?4:1.5)
-    { const u=districtGates(d)?.ultras; if(u)protect(u,6) }
+    { const u=districtGates(d)?.ultras; if(u)protect(u,9) }
     for(const signal of d.signals??[])protect(signal,4)
   }
   const inWay=(q:V,r:number)=>clearPath && buffer.get(Math.floor(q.x/8)+':'+Math.floor(q.z/8))
