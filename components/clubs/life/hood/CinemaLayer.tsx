@@ -41,7 +41,7 @@ type Props = {
 }
 
 type Shown = {cut: CinemaCut; ms: number}
-const MAIN_KINDS = new Set(['meet', 'chapter', 'act', 'road', 'stage', 'flash'])
+const MAIN_KINDS = new Set(['meet', 'chapter', 'act', 'road', 'stage', 'flash', 'take'])
 
 export const CinemaLayer = forwardRef<CinemaHandle, Props>(function CinemaLayer({w, names, face, cue, soundOn, voicesOn, onSpeak, duck, reduced}, ref) {
   const [main, setMain] = useState<Shown | null>(null), [vo, setVo] = useState<Shown | null>(null), [head, setHead] = useState<Shown | null>(null)
@@ -82,7 +82,7 @@ export const CinemaLayer = forwardRef<CinemaHandle, Props>(function CinemaLayer(
     const voiceSec = c.k === 'stage' ? speak(c.voice) : null
     if (c.k === 'act') cue(CUT_CUE[c.family][c.dir])
     if (c.k === 'meet' || c.k === 'flash') cue('flash')
-    if (c.k === 'chapter' || c.k === 'road') cue('page')
+    if (c.k === 'chapter' || c.k === 'road' || c.k === 'take') cue('page')
     const ms = reduced ? Math.max(1800, cutMs(c, voiceSec)) : cutMs(c, voiceSec)
     setMain({cut: c, ms})
     later(next, ms)
@@ -135,6 +135,7 @@ export const CinemaLayer = forwardRef<CinemaHandle, Props>(function CinemaLayer(
         </div>
       )}
       {m?.k === 'act' && main && <div className={css.cnAct} data-family={m.family} style={style(main.ms)} data-life="cinema-act"><b>{w(`cinema.family.${m.family}.${m.dir}`)}</b></div>}
+      {m?.k === 'take' && main && <p className={css.cnTake} style={style(main.ms)} data-life="cinema-take"><small>{m.kicker ?? w('cinema.take')}</small><b>{w(`story.m.${m.mission}.title`)}</b></p>}
       {m?.k === 'road' && main && <p className={css.cnRoad} style={style(main.ms)} data-life="cinema-road"><small>{w('cinema.road')}</small><b>{m.road}</b></p>}
       {m?.k === 'stage' && main && (
         <div className={css.cnBars} style={{...style(main.ms), position: 'absolute', inset: 0}}>

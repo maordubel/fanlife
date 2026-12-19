@@ -49,6 +49,12 @@
 .cnHead button { position: absolute; inset-block-start: -10px; inset-inline-end: -6px; min-inline-size: 44px; min-block-size: 44px; border: 0; border-radius: 22px; background: transparent; color: var(--lg-cream-dim); font-size: 1.1rem; }
 
 /* ROAD — a road opens: its title slides in at the top */
+.cnTake { position: absolute; inset-inline: 0; inset-block-start: 30%; display: grid; justify-items: center; gap: 6px; padding: 14px 20px; text-align: center; pointer-events: none;
+  background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--life-scene-black) 62%, transparent) 25%, color-mix(in srgb, var(--life-scene-black) 62%, transparent) 75%, transparent);
+  animation: cnFadeHold var(--cn-ms) ease both; }
+.cnTake small { font-size: .625rem; letter-spacing: .3em; text-transform: uppercase; color: var(--lg-cream-dim); }
+.cnTake b { font-size: clamp(1.6rem, 6.5vw, 3rem); line-height: 1; text-transform: uppercase; text-wrap: balance; max-inline-size: 20ch; text-shadow: 0 2px 14px var(--life-scene-black); }
+.cnTake b::after { content: ''; display: block; block-size: 3px; inline-size: 1.6em; margin: 8px auto 0; background: var(--lg-accent); animation: cnRule .5s var(--lg-ease) .3s both; }
 .cnRoad { position: absolute; inset-inline-start: 0; inset-block-start: calc(58px + var(--lg-safe-t)); padding-block: 8px; padding-inline: 16px 22px; background: color-mix(in srgb, var(--life-scene-black) 70%, transparent); border-inline-start: 5px solid var(--lg-accent); animation: cnSlide .5s var(--lg-ease) both, cnOut .35s ease-in calc(var(--cn-ms) - .35s) forwards; }
 .cnRoad small { display: block; font-size: .5625rem; letter-spacing: .3em; text-transform: uppercase; color: var(--lg-cream-dim); }
 .cnRoad b { font-size: clamp(1.2rem, 5vw, 1.8rem); text-transform: uppercase; }
