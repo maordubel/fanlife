@@ -51,7 +51,7 @@ export function terraceSeason(c: StandCtx) {
     const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setIndex(ix);g.computeVertexNormals();return g
   }
   const geo:Record<Form,T.BufferGeometry>={
-    block:keep(new T.BoxGeometry()),round:keep(new T.SphereGeometry(.5,8,6)),head:keep(new T.IcosahedronGeometry(.5,0)),
+    block:keep(new T.BoxGeometry()),round:keep(new T.SphereGeometry(.5,8,c.pilotClub?5:6)),head:keep(c.pilotClub ? new T.SphereGeometry(.5,5,3) : new T.IcosahedronGeometry(.5,0)),
     rod:keep(new T.CylinderGeometry(.5,.5,1,6)),torso:keep(new T.CylinderGeometry(.50,.405,1,7)),seat:keep(shell()),
     lamp:keep(new T.BoxGeometry()),glow:keep(new T.PlaneGeometry())
   }
@@ -130,7 +130,12 @@ export function terraceSeason(c: StandCtx) {
     const hair=choice(['#201b18','#42322b','#211f1e','#57453b','#171718'])
     const form=close?'round':'head',hy=y+1.57*tall
     part('torso',x,y+1.12*tall,z,.465,.615*tall,.303,shirt,-.074,0,0,phase,zone)
-    part(form,x,hy,z-.024,.235,.277,.244,hair,0,0,0,phase,zone)
+    if(close && c.pilotClub){
+      // Faces point down the terrace. Keep hair and ears on the same sway phase.
+      part(form,x,hy,z-.04,.227,.268,.231,skinTone,0,0,0,phase,zone)
+      part(form,x,hy+.046,z-.002,.241,.21,.232,hair,0,0,0,phase,zone)
+      if(!lite && Math.abs(x)<4)for(const d of [-1,1])part('head',x+.112*d,hy-.008,z-.028,.043,.074,.052,skinTone,0,0,0,phase,zone)
+    }else part(form,x,hy,z-.024,.235,.277,.244,hair,0,0,0,phase,zone)
     const pants=style===0?choice(['#344255','#453d36','#56453d',soot]):style===1?choice(['#222639','#393539',soot]):soot
     if(close){
       for(const d of [-1,1]){
@@ -138,8 +143,14 @@ export function terraceSeason(c: StandCtx) {
         part('block',x+.103*d,y+.048,z-.056,.128,.09,.247,rand()<.72?soot:ivory,0,0,0,phase,zone)
       }
     }else part('block',x,y+.39,z,.306,.87,.226,soot,0,0,0,phase,zone)
-    if(!close)return
-    part('round',x,y+1.363*tall,z-.018,.486,.198,.321,shirt,0,0,0,phase,zone)
+    if(!close){
+      if(c.pilotClub && !lite){
+        // A single smooth shoulder cap bridges the head and shirt in the back rows.
+        part('head',x,y+1.355*tall,z-.018,.524,.27,.325,shirt,0,0,0,phase,zone)
+      }
+      return
+    }
+    part(c.pilotClub?'head':'round',x,y+1.363*tall,z-.018,.486,.198,.321,shirt,0,0,0,phase,zone)
     part('rod',x,hy-.155,z,.16,.17,.165,skinTone,0,0,0,phase,zone)
     if(rand()<(style===0?.37:style===1?.19:.08)){
       const cap=rand()<.54?ivory:red
@@ -161,6 +172,11 @@ export function terraceSeason(c: StandCtx) {
     if(style===1&&rand()<.28){
       part('block',x,y+1.23*tall,z+.159,.286,.037,.011,ivory,0,0,0,phase,zone)
       part('block',x,y+1.17*tall,z+.159,.286,.017,.011,ivory,0,0,0,phase,zone)
+    }
+    if(c.pilotClub && !lite && scarf && !up){
+      const offset=x+(phase<.96?-.125:.125)
+      part('block',offset,hy-.32,z+.163,.122,.37,.036,red,.08,0,.09,phase,zone)
+      for(const h of [.43,.47])part('block',offset+.015,hy-h,z+.19,.122,.023,.014,ivory,.08,0,.09,phase,zone)
     }
     if(up&&scarf) {
       part('block',x,y+1.85*tall,z-.147,.91,.11,.033,red,0,0,0,phase,zone)
@@ -185,12 +201,25 @@ export function terraceSeason(c: StandCtx) {
       cg.fillStyle='#878582';cg.fillRect(0,y-3,2048,4)
       for(let j=0;j<229;j++){
         const x=j*9+rand()*2, yy=y-4-rand()*3
-        if(j%38<3){cg.fillStyle=mode===4?'#aab0b4':'#928f85';cg.fillRect(x,y-384/nr,10,384/nr-2);continue}
+        if(j%(athens?46:38)<3){cg.fillStyle=mode===4?'#aab0b4':'#928f85';cg.fillRect(x,y-384/nr,10,384/nr-2);continue}
         cg.fillStyle=choice([ivory,red,red,red,shadow,'#423b3a','#655f59','#28292a'])
         cg.fillRect(x,yy-5,6+rand()*2,7+rand()*3)
         cg.fillStyle=rand()<.4?'#c29778':'#21191a';cg.beginPath();cg.arc(x+3,yy-7,2.4,0,2*pi);cg.fill()
         if(rand()<.09){cg.fillStyle=rand()<.5?ivory:red;cg.fillRect(x-5,yy-13,16,2)}
         cg.fillStyle='rgba(8,10,14,'+(rand()*.65)+')';cg.fillRect(x,y-16,9,16)
+      }
+    }
+    if(c.pilotClub){
+      // Painted cloth draped over the rail, with a different rhythm on each bank.
+      for(let j=0;j<(athens?5:6);j++){
+        const w=athens?126:108,x=j*(athens?414:342)+86,y=344
+        cg.fillStyle=shadow;cg.fillRect(x-2,y+2,w+4,30)
+        cg.fillStyle=j%2?ivory:red;cg.fillRect(x,y,w,28)
+        cg.fillStyle=j%2?red:ivory
+        cg.fillRect(x,y+2,w,2);cg.fillRect(x,y+24,w,2)
+        cg.font='bold 17px sans-serif';cg.textAlign='center'
+        cg.fillText(athens?(j%2?'ΠΑΟ':'ΘΥΡΑ 13'):(j%2?'HTA':'שער 5'),x+w/2,y+20)
+        cg.textAlign='start'
       }
     }
     crowdTex.needsUpdate=true
@@ -307,12 +336,68 @@ export function terraceSeason(c: StandCtx) {
 
   const fill=keep(new T.DirectionalLight('#e7efff',1.72));fill.position.set(6,14,-20)
   let epoch=-1
+  const athens=c.pilotClub==='panathinaikos'
+  // One shared print for the two tunnel walls. Keep a legible ink plate even offline.
+  let pending: HTMLImageElement | undefined
+  const print=c.pilotClub ? document.createElement('canvas') : undefined
+  if(print){print.width=512;print.height=256}
+  const ink=print && keep(new T.CanvasTexture(print))
+  if(ink)ink.colorSpace=T.SRGBColorSpace
+  const paper=ink && keep(new T.MeshBasicMaterial({map:ink,toneMapped:false}))
+  function mountPrint(modern:boolean){
+    if(!print || !ink || !paper)return
+    const ctx=print.getContext('2d')
+    if(!ctx)return
+    const paint=(photo?:HTMLImageElement)=>{
+      ctx.fillStyle=ivory;ctx.fillRect(0,0,512,256)
+      ctx.fillStyle=red;ctx.fillRect(8,8,496,240)
+      if(photo){
+        const w=photo.naturalWidth,h=photo.naturalHeight
+        const scale=Math.max(300/w,224/h)
+        ctx.save();ctx.beginPath();ctx.rect(16,16,300,224);ctx.clip()
+        ctx.globalAlpha=.84;ctx.filter='grayscale(1) contrast(1.2)'
+        ctx.drawImage(photo,166-w*scale/2,128-h*scale/2,w*scale,h*scale);ctx.restore()
+      }
+      ctx.fillStyle=ivory;ctx.textAlign='center'
+      ctx.font='italic 900 39px sans-serif';ctx.fillText('LIFE',410,58)
+      ctx.font='900 110px sans-serif';ctx.fillText(athens?'13':'5',410,169)
+      ctx.font='bold 22px sans-serif';ctx.fillText(athens?'ΛΕΩΦΟΡΟΣ':'בלומפילד',410,217,162)
+      ink.needsUpdate=true
+    }
+    paint()
+    if(typeof Image!=='undefined'){
+      const photo=pending=new Image()
+      photo.onload=()=>{if(pending===photo)paint(photo)}
+      photo.src=athens?'/life/flow/life-stadium-panathinaikos-a-fl1-1024.webp':
+        '/life/worker/tlv/'+(modern?'bloomNewSea':'bloomOldGates')+'.webp'
+    }
+    for(const side of [-1,1]){
+      const board=new T.Mesh(pane,paper)
+      board.scale.set(2.06,1.03,1)
+      board.position.set(side*(p.gate.w*.5-.07),2.14,p.tunnel.z0+2.65)
+      board.rotation.y=-side*Math.PI/2;root.add(board)
+    }
+  }
   function dress(mode:number) {
     for(const child of root.children) if(child instanceof T.InstancedMesh) child.dispose()
     for(const m of flags)m.geometry.dispose()
-    root.clear();flags.length=0;seed=591;epoch=mode
-    const modern=mode===4, seats=mode>=2, tilt=modern?.49:.409
-    distant(mode)
+    root.clear();flags.length=0;seed=athens?1319:591;epoch=mode
+    const modern=mode===4 && !athens, seats=mode>=2, tilt=modern?.49:.409
+    distant(athens ? Math.min(mode,3) : mode)
+    mountPrint(modern)
+    if(athens){
+      // Low covered stand with exposed ribs and alternating fascia panels.
+      for(let bay=-8;bay<=8;bay++){
+        const x=bay*4
+        if(!lite){
+          part('block',x,9.94,far-15,.115,.22,14,steel,-.07)
+          part('block',x,9.18,far-8,4,.09,.16,shadow)
+        }
+        part('block',x,9.52,far-8,3.98,.52,.21,bay%2?red:ivory)
+        strut(x-2,9.24,far-8,x,9.77,far-8,.075,steel)
+        strut(x,9.77,far-8,x+2,9.24,far-8,.075,steel)
+      }
+    }
     const top=modern?19:10
     if(modern)part('block',0,floor+.8+top/2,far-top/Math.tan(tilt)/2,90,.63,.61,soot)
     card(90,top/Math.sin(tilt),0,floor+.56+top/2,far-top/Math.tan(tilt)/2,tilt-pi/2,0)
@@ -350,12 +435,14 @@ export function terraceSeason(c: StandCtx) {
         for(let k=0;k<9;k++)for(let j=0;j<5;j++)part('lamp',x-3.27+k*.82,24.49+j*.75,z+.235,.61,.53,.2,'#faf9ee')
         part('glow',x,26,z+.39,25,20,1,ivory)
       }
+      if(!athens){
       // The analog dial stands above the old end.
       part('block',0,11.37,far-12,5.5,3.42,.34,soot)
       part('rod',0,11.4,far-11.78,2.95,.22,2.95,ivory,pi/2)
       for(let k=0;k<12;k++)part('block',1.22*Math.sin(k*pi/6),11.4+1.22*Math.cos(k*pi/6),far-11.56,.105,.23,.04,soot,0,0,-k*pi/6)
       strut(0,11.4,far-11.54,.8,11.94,far-11.54,.105,soot)
       strut(0,11.4,far-11.54,-.58,11.62,far-11.54,.14,soot)
+      }
     }else{
       // Continuous upper tier and modern structural ribs. No opaque wall in front of the upper seats.
       for(let k=-15;k<=15;k++){
@@ -412,7 +499,10 @@ export function terraceSeason(c: StandCtx) {
           if(mode>=3&&!occupied)part('block',x,y+.6,z+.145,.422,.36,.078,seatColour,.16)
         }
         if(!occupied||(i<FRONT.rows&&Math.abs(x)<FRONT.half+.3))continue
-        fans(x+rand()*.045,y,z-(seats?.205:0)+rand()*.075,mode,i<(lite?3:7))
+        // Descending the aisle puts the lower rows at arm's length too.
+        const aisle=!!c.pilotClub && (Math.abs(x)<(lite?1.7:2.6) ||
+          Math.abs(Math.abs(x)-GANGWAY.x)<GANGWAY.half+(lite?.72:1.35))
+        fans(x+rand()*.045,y,z-(seats?.205:0)+rand()*.075,mode,aisle||i<(lite?3:7))
       }
       if(!seats&&i%4===1){
         for(const x of [-16,-8,-3.3,3.3,8,16]){
@@ -433,22 +523,26 @@ export function terraceSeason(c: StandCtx) {
       root.visible=visible
       if(hero)heroPos.value.set(hero.x,hero.y,hero.z)
       if(!visible)return
-      if(groundEra(year)!==epoch)dress(groundEra(year))
+      const era=athens?Math.min(3,groundEra(year)):groundEra(year)
+      const rebuild=era!==epoch
+      if(rebuild)dress(era)
       sky.visible=inside;fill.visible=inside
       const time=c.reduced?0:t
+      const lift=c.pilotClub&&!c.reduced?Math.min(1,Math.max(0,energy)):0
       clock.value=time;roar.value=c.reduced?0:energy
       pulse.value.set(0,0,0)
       if(signal&&!c.reduced&&signal.section>=0&&signal.section<=2)pulse.value.setComponent(signal.section,signal.level*Math.exp(-Math.max(0,performance.now()/1000-signal.time)*2.1))
+      if(c.reduced&&!rebuild)return
       for(const m of flags){
         const {dir,w,base}=m.userData
         const pos=m.geometry.attributes.position!
         for(let j=0;j<pos.count;j++){
           const x=base[3*j]+w*.5,y=base[j*3+1]-w*.305,k=x/w,ph=time*3.4-x*3.8+m.position.x
-          pos.setXYZ(j,dir*x-.38*y/(w*1.7),y-.29*k*k+.18*k*Math.cos(ph*.73),.32*k*Math.sin(ph+y*.44)+.05*k*Math.sin(2.4*ph))
+          pos.setXYZ(j,dir*x-.38*y/(w*1.7),y-(.29-.14*lift)*k*k+(.18+.09*lift)*k*Math.cos(ph*.73),(.32+.14*lift)*k*Math.sin(ph+y*.44)+.05*k*Math.sin(2.4*ph))
         }
         pos.needsUpdate=true;m.geometry.computeVertexNormals()
       }
     },
-    dispose(){for(const m of flags)m.geometry.dispose();for(const child of root.children)if(child instanceof T.InstancedMesh)child.dispose();scene.remove(root)}
+    dispose(){pending=undefined;for(const m of flags)m.geometry.dispose();for(const child of root.children)if(child instanceof T.InstancedMesh)child.dispose();scene.remove(root)}
   }
 }
