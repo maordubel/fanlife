@@ -12,7 +12,8 @@ import {ImprovedNoise} from 'three/examples/jsm/math/ImprovedNoise.js'
 import type {District, DBuilding} from '@/lib/life/hood/district/build'
 import type {Rect} from '@/lib/life/rush/level'
 import {carriageway, approach} from '../../hood/district/carriageway'
-import {frontage, atEntrance, leoforos} from './frontage'
+import {frontage, atEntrance as atDoorGap, leoforos} from './frontage'
+import {districtGates} from '@/lib/life/hood/district/standGates'
 import {reflectStreet} from './vehicleFinish'
 import {painted, dressTown, shopTexture, type Front as TownFront} from './town'
 import {DUSK} from './dusk'
@@ -662,6 +663,10 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
   if (gs && gs.length > 3) {
     const pilot = d.club==='hapoel-tel-aviv' || d.club==='panathinaikos'
     const door = pilot ? d.rooms.find(r=>r.id==='ground')?.door : undefined
+    // the ultras' own gate behind a goal, where it is on the street (rule life-stand-gates): the playable door above is the
+    // family gate on the touchline; this one is cut into the end, and the pillars and barriers stand clear of it as well
+    const ultras = pilot ? districtGates(d)?.ultras : undefined
+    const atEntrance = (q: V, dr: V | undefined, r: number) => atDoorGap(q, dr, r) || (!!ultras && Math.hypot(q.x - ultras.x, q.z - ultras.z) < 6 + r)
     const envelope = new THREE.Group()
     envelope.name='district-stadium-exterior'
     G.add(envelope)
@@ -688,6 +693,23 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
       batch(envelope,keep,box.clone(),std(ath?'#20533d':newFace?'#8a8e90':'#92352d'),fittings,false,'district-gate-metalwork')
       batch(envelope,keep,box.clone(),std(newFace?'#ededea':'#b8b5aa'),concrete,!lite,'district-gate-canopies')
       batch(envelope,keep,box.clone(),glow('#f7ead5',x.night?1.65:.72),lit,false,'district-gate-strips')
+    }
+    if(ultras){
+      // built in the gate's own frame (local +z walks in) and turned to the end it stands at: two piers, the lintel with
+      // its lit band, a canopy over the turnstiles, the bars of four turnstiles, the end's railings either side
+      const gate=new THREE.Group(); gate.name='district-ultras-gate'; gate.position.set(ultras.x,0,ultras.z); gate.rotation.y=ultras.ry
+      const ath=d.club==='panathinaikos', iron:Put[]=[], stone:Put[]=[], lit:Put[]=[]
+      for(const side of [-1,1]){
+        stone.push({x:side*3.6,y:2.3,z:2.6,sx:.9,sy:4.6,sz:1.1})
+        for(let k=0;k<4;k++)iron.push({x:side*(5.2+k*1.6),y:.6,z:1.2,sx:.05,sy:1.2,sz:.05},{x:side*(5.2+k*1.6),y:1.15,z:1.2,sx:1.6,sy:.05,sz:.05})
+      }
+      stone.push({x:0,y:4.85,z:2.6,sx:8.1,sy:.7,sz:1.2},{x:0,y:3.9,z:1.6,sx:6.6,sy:.16,sz:2.2})
+      lit.push({x:0,y:4.85,z:1.98,sx:5.4,sy:.22,sz:.05},{x:0,y:3.78,z:1.2,sx:4.2,sy:.05,sz:.3})
+      for(let t=-1.5;t<=1.5;t+=1){ iron.push({x:t*1.5,y:.55,z:2.9,sx:.08,sy:1.1,sz:.08}); for(const a of [0,1,2])iron.push({x:t*1.5+.32,y:.62+a*.18,z:2.9,sx:.62,sy:.04,sz:.04,ry:a*.5}) }
+      batch(gate,keep,box.clone(),std(newFace?'#ededea':'#b8b5aa',{map:x.cityTex?.('concrete',1,1)??null}),stone,!lite,'district-ultras-gate-stone')
+      batch(gate,keep,box.clone(),std(ath?'#20533d':newFace?'#8a8e90':'#92352d',{metalness:.35,roughness:.5}),iron,false,'district-ultras-gate-iron')
+      batch(gate,keep,box.clone(),glow('#f7ead5',x.night?1.65:.72),lit,false,'district-ultras-gate-strips')
+      envelope.add(gate)
     }
     const facade = (pos:number[],uv:number[],idx:number[],bottom:number,height:number,tile:number)=>{
       for(const {a,b,bottom:y,u,length} of frontage(closed,door,bottom)){
@@ -1525,6 +1547,7 @@ function dressKerbs(x: DistrictCtx, G: THREE.Group, d: District) {
   }
   if(clearPath){
     for(const room of d.rooms)protect(room.door,room.id==='ground'?4:1.5)
+    { const u=districtGates(d)?.ultras; if(u)protect(u,6) }
     for(const signal of d.signals??[])protect(signal,4)
   }
   const inWay=(q:V,r:number)=>clearPath && buffer.get(Math.floor(q.x/8)+':'+Math.floor(q.z/8))

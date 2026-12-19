@@ -62,3 +62,10 @@ export function gateFor(o: {age: number; withDad: boolean; withMates?: boolean})
   if (o.withDad || o.age < 14) return 'family'
   return o.withMates === false ? 'family' : 'ultras'
 }
+
+/** the district's two gates: its ground's real outline and pitch, the family gate taken on the side of the ground's door */
+export function districtGates(d: {groundShape?: readonly V[] | null; green: readonly {kind: string; p: readonly V[]}[]; rooms: readonly {id: string; door: V}[]}): StandGates | null {
+  const shape = d.groundShape, door = d.rooms.find(r => r.id === 'ground')?.door
+  if (!shape || shape.length < 4 || !door) return null
+  return standGates(shape, door, groundPitch(shape, d.green))
+}
