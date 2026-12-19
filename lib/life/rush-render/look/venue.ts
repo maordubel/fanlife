@@ -126,12 +126,20 @@ export function dressVenue(c: VenueCtx): VenueDress {
       case 'table': { const m0 = mark(); bx(wood, t, y + 0.7, y + 0.76); bx('#4e3524', {x0: t.x0 + 0.04, x1: t.x1 - 0.04, z0: t.z0 + 0.04, z1: t.z1 - 0.04}, y + 0.64, y + 0.7)  // the apron under the top
         for (const [u, v] of [[0.1, 0.1], [0.9, 0.1], [0.1, 0.9], [0.9, 0.9]] as const) at(dark, t.x0 + w * u, t.z0 + dd * v, 0.05, 0.05, y, y + 0.7)
         const m1 = mark()
-        // what is on it: the café's checked cloth, a glass and the ashtray; an office's papers, a mug and a pen; a sheet anywhere else
-        if (lk.warm && p.id === 'cafe') { bx('#e9e0cc', {x0: t.x0 - 0.05, x1: t.x1 + 0.05, z0: t.z0 - 0.05, z1: t.z1 + 0.05}, y + 0.76, y + 0.765); at('#9a3b32', cx, cz, w * 0.5, dd * 0.12, y + 0.765, y + 0.768); at('#9a3b32', cx, cz, w * 0.12, dd * 0.5, y + 0.765, y + 0.768); at('#b9c6c8', cx + w * 0.2, cz - dd * 0.15, 0.07, 0.07, y + 0.77, y + 0.88); at('#7e8a90', cx - w * 0.2, cz + dd * 0.18, 0.11, 0.11, y + 0.77, y + 0.79) }
+        // what is on it: the café's checked cloth, a shared tea service; an office's papers, a mug and a pen; a sheet anywhere else
+        if (p.id === 'cafe') {
+          swap(m0,'pub-table',{x:cx,y,z:cz,face:w>=dd?'z+':'x+',w:Math.max(w,dd),d:Math.min(w,dd),h:.76},m1)
+          at('#eee2cc',cx,cz,w+.05,dd+.05,y+.76,y+.772)
+          for (let k=-3;k<=3;k++) {
+            at('#bc7261',cx+w*k/7,cz,w/16,dd,y+.765,y+.776)
+            at('#984739',cx,cz+dd*k/7,w,dd/16,y+.77,y+.781)
+          }
+          if (Math.min(w,dd)>.5) placeProp(scene,'tea-set',{x:cx,z:cz,y:y+.781,w:.36},keep)
+        }
         else { at(paper, cx, cz, w * 0.4, dd * 0.35, y + 0.76, y + 0.77, 0.2); at(paper, cx + 0.05, cz + 0.03, w * 0.36, dd * 0.3, y + 0.77, y + 0.775, -0.1); at('#e8e2d6', cx + w * 0.3, cz - dd * 0.25, 0.08, 0.08, y + 0.76, y + 0.86); at(dark, cx - w * 0.05, cz + dd * 0.2, 0.14, 0.012, y + 0.775, y + 0.785, 0.5) }
         // an office's desk is a steel one with drawers; the pens and their pot on it
         if (office) { const f: Face = w >= dd ? 'z+' : 'x+'; swap(m0, 'office-desk', {x: cx, y, z: cz, face: f, w: Math.max(w, dd), d: Math.min(w, dd), h: 0.77}, m1)
-          placeProp(scene, 'stationery', {x: cx - Math.max(w, dd) * 0.28, y: y + 0.77, z: cz, face: f, h: 0.16}, keep)
+          placeProp(scene, 'stationery', {x: cx - (w >= dd ? w * 0.28 : 0), y: y + 0.77, z: cz - (dd > w ? dd * 0.28 : 0), face: f, h: 0.16}, keep)
           placeProp(scene, 'notepads', {x: cx + (f === 'z+' ? Math.max(w, dd) * 0.22 : 0), y: y + 0.775, z: cz + (f === 'x+' ? Math.max(w, dd) * 0.22 : 0), face: f, turn: 0.3, w: 0.2}, keep)
           placeProp(scene, 'stapler', {x: cx - (f === 'z+' ? Math.max(w, dd) * 0.08 : 0), y: y + 0.77, z: cz - (f === 'x+' ? Math.max(w, dd) * 0.08 : 0), face: f, turn: -0.6, w: 0.15}, keep) }
         // the coach's clipboard on the training ground's table
@@ -229,7 +237,21 @@ export function dressVenue(c: VenueCtx): VenueDress {
       case 'tree': { const tr = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.15, 0.22, 3, 7)), keep(std('#5a4636'))); tr.position.set(cx, y + 1.5, cz); scene.add(tr); const lf = new THREE.Mesh(keep(new THREE.IcosahedronGeometry(1.6, 1)), keep(std('#4c7a3c', {flatShading: true}))); lf.position.set(cx, y + 3.6, cz); scene.add(lf); break }
       case 'fountain': { const f = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.5, 0.55, 0.8, 16)), keep(std('#a49e92'))); f.position.set(cx, y + 0.4, cz); scene.add(f); break }
       case 'path': bx('#cfc9bd', {x0: cx - 0.6, x1: cx + 0.6, z0: Math.min(cz, fz) , z1: Math.max(cz, fz)}, y + 0.001, y + 0.01); break
-      case 'window': { const yaw = t.face, g = new THREE.Mesh(box, glass); g.scale.set(1.2, 1.0, 0.03); g.rotation.y = yaw; g.position.set(cx - Math.sin(yaw) * 0.24, y + 1.6, cz - Math.cos(yaw) * 0.24); scene.add(g); break }
+      case 'window': { const yaw = t.face
+        const ticket = p.id === 'ticket'
+        if (ticket) {
+          // A brass grille with a hand-through and two ticket books on the counter.
+          const pane = (color:string,u:number,out:number,width:number,depth:number,low:number,high:number) =>
+            at(color,cx+Math.cos(yaw)*u-Math.sin(yaw)*out,cz-Math.sin(yaw)*u-Math.cos(yaw)*out,width,depth,y+low,y+high,yaw)
+          pane('#49352b',0,.34,1.34,.32,1.02,1.1)
+          for (let k=-5;k<=5;k++) pane('#846b54',k*.11,.27,.018,.024,Math.abs(k)<2?1.32:1.1,2.1)
+          pane('#846b54',0,.27,.35,.03,1.30,1.33)
+          for (const side of [-1,1]) {
+            pane('#efe1c9',side*.35,.39,.22,.13,1.1,1.145)
+            pane(side<0?club:'#37566b',side*.35,.39,.22,.03,1.145,1.156)
+          }
+        }
+        const g = new THREE.Mesh(box, glass); g.scale.set(1.2, ticket ? .78 : 1, 0.03); g.rotation.y = yaw; g.position.set(cx - Math.sin(yaw) * 0.24, y + (ticket ? 1.71 : 1.6), cz - Math.cos(yaw) * 0.24); scene.add(g); break }
       default: break
     }
   }
@@ -242,7 +264,46 @@ export function dressVenue(c: VenueCtx): VenueDress {
     const runs: Rect[] = [{x0: r.x0, x1: r.x0 + e, z0: r.z0, z1: r.z1}, {x0: r.x1 - e, x1: r.x1, z0: r.z0, z1: r.z1}, {x0: r.x0, x1: r.x1, ...zr(back, back - d * e)}]
     for (const q of runs) { bx(skirt, q, y, y + 0.1); bx(dado, {x0: q.x0 + (q.x0 === r.x0 ? 0.002 : -0.002), x1: q.x1 + (q.x1 === r.x1 ? -0.002 : 0.002), z0: q.z0, z1: q.z1}, y + 0.1, y + 1.1); bx(skirt, q, y + 1.1, y + 1.13) }
     const mx = (r.x0 + r.x1) / 2, mz = (r.z0 + r.z1) / 2, rw = (r.x1 - r.x0) * 0.42, rd = (r.z1 - r.z0) * 0.36
-    if (lk.warm) { bx(p.id === 'flat_luxury' ? '#8d8a84' : '#7a3b34', {x0: mx - rw / 2, x1: mx + rw / 2, z0: mz - rd / 2, z1: mz + rd / 2}, y, y + 0.008); bx('#d0ac83', {x0: mx - rw / 2 + 0.12, x1: mx + rw / 2 - 0.12, z0: mz - rd / 2 + 0.12, z1: mz + rd / 2 - 0.12}, y + 0.008, y + 0.01) }
+    // Floor work stays visible in the cutaway. These join the static instance batch.
+    const inlay = (col:string,u:number,v:number,w:number,depth:number,layer=0,angle=0) =>
+      at(col,mx+u,mz+v*d,w,depth,y+.001+layer*.003,y+.012+layer*.003,angle)
+    const ivory='#e3d3b9', ink='#303b40'
+    if (p.id==='station' || p.id==='ticket' || p.id==='training' || p.id==='business') {
+      const rail=p.id==='station', line=rail?'#436678':p.id==='ticket'?'#683a38':p.id==='training'?club:'#596861'
+      for (const side of [-1,1]) {
+        inlay(line,side*.54,0,.065,rd*1.9)
+        for(let i=-2;i<=2;i++) {
+          if(rail) inlay(ink,side*.42,i*rd*.36,.22,.045)
+          else if(p.id==='ticket') inlay(line,side*.24,i*rd*.36,.24,.055)
+          else inlay(line,side*.14,i*rd*.36,.34,.06,0,side*d*.56)
+        }
+      }
+    } else if (p.id==='workshop') {
+      for(let i=-3;i<=3;i++) {
+        inlay('#756c5e',i*rw/7,0,.018,rd)
+        inlay('#756c5e',0,i*rd/7,rw,.018,1)
+      }
+      for(let i=0;i<5;i++) inlay(i%2?club:ivory,(i-2)*.22,0,.21,.36,2,.14)
+    } else {
+      const base = ({cafe:'#23524e',media:'#344454',office:'#324c42',adult_home:'#803e38',
+        flat_cheap:'#755849',flat_average:'#385971',flat_luxury:'#aaa095'} as Record<string,string>)[p.id] ?? lk.trim
+      inlay(base,0,0,rw,rd)
+      inlay(ivory,0,0,rw-.12,rd-.12,1)
+      inlay(base,0,0,rw-.18,rd-.18,2)
+      if(p.id==='media') {
+        for(let i=-9;i<=9;i++) inlay(ivory,i*rw/23,0,.032,rd*(.12+.48*Math.abs(Math.sin(i*1.24))),3)
+      } else if(p.id==='flat_luxury' || p.id==='office') {
+        for(const side of [-1,1]) inlay(p.id==='office'?club:ink,side*rw*.33,0,.055,rd-.22,3)
+      } else if(p.id==='flat_cheap') {
+        for(let i=-4;i<=4;i++) inlay(i%2?ivory:'#b77056',0,i*rd/12,rw-.22,.05,3)
+      } else {
+        const size=Math.min(rw/7,rd/5)
+        for(let i=-2;i<=2;i++) {
+          inlay(ivory,i*rw*.16,0,size,size,3,Math.PI/4)
+          inlay(i%2?base:'#b56348',i*rw*.16,0,size*.62,size*.62,4,Math.PI/4)
+        }
+      }
+    }
     if (/cafe|office|adult_home|flat_|media|business/.test(p.id)) { const px = r.x1 - 0.45, pz = d > 0 ? r.z1 - 0.45 : r.z0 + 0.45
       if (!p.things.some(t => px > t.x0 - 0.3 && px < t.x1 + 0.3 && pz > t.z0 - 0.3 && pz < t.z1 + 0.3)) {
         const pot = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.17, 0.13, 0.32, 12)), keep(std('#9c5a3c', {roughness: 0.85}))); pot.position.set(px, y + 0.16, pz); scene.add(pot)
