@@ -27,11 +27,12 @@ export function ObjectAction({action,choices,label,pick}:{action:{object:string;
     root.current?.querySelectorAll('[data-over]').forEach(n=>n.removeAttribute('data-over'))
     root.current?.style.removeProperty('--move')
   }
-  // a game's answers (owner, 18.12.2026): the first glows with the thing in it, the second is paper, the ways out sit small at the foot
+  // a game's answers (owner, 18.12.2026): equal cards side by side, so the dress never tells him which is right; the thing he
+  // holds is the one he drags; the ways out sit small at the foot
   const others=choices.flatMap((c,i)=>action.indices.includes(i)?[]:[i]), minor=others.filter(i=>MINOR_CHOICE.test(choices[i]!.key)), rest=others.filter(i=>!minor.includes(i))
   return <div ref={root} className={css.scene}>
-    <div className={css.targets}>
-      {action.indices.map((i,k)=><button type="button" key={i} className="min-h-tap" data-intent={i} data-role={k===0?'lead':'major'} onClick={()=>pick(i)}>{k===0&&<span className={css.prop}><Prop name={action.object}/></span>}<b>{label(choices[i]!.key)}</b><Icon n="chevron"/></button>)}
+    <div className={css.targets} data-n={action.indices.length}>
+      {action.indices.map(i=><button type="button" key={i} className="min-h-tap" data-intent={i} data-role="pick" onClick={()=>pick(i)}><b>{label(choices[i]!.key)}</b><Icon n="chevron"/></button>)}
     </div>
     <div className={css.grip} aria-hidden="true" onPointerDown={e=>{
       if(!e.isPrimary||e.button!==0||drag.current)return

@@ -48,18 +48,21 @@ type Key = {at: number} & DayLight
 
 const H = (h: number, m = 0) => h * 60 + m
 
-/** the approved dusk (look/dusk.ts): every other hour is measured against it */
+/** the approved dusk (look/dusk.ts): every other hour is measured against it. Owner, 18.12.2026: "a more flattering,
+ *  easier to read, more playful light, above all in the evening": every key's fill (hemi) is lifted and its shadows
+ *  opened (a lighter ground bounce), the evening and the night most, with a stronger moon key and a lighter haze, so a
+ *  face, a person and the way on read at a glance while the hour stays the hour (sky, sun and lamps are unchanged) */
 export const DUSK_LIGHT: DayLight = {
   sky: ['#f0a878', '#d9929a', '#8d86ad', '#456aa6', '#1f3a7c', '#0c1a4c'],
-  fog: '#8d93ad', fogDensity: 0.0074, hemiSky: '#86a2d8', hemiGround: '#4a3a3e', hemiK: 0.62,
-  sun: '#ffbe94', sunK: 1.6, sunEl: 32, sunAz: 202, sunGlow: 1, glowAz: 0, glowEl: 1.7, exposure: 1.05,
+  fog: '#8d93ad', fogDensity: 0.0068, hemiSky: '#8eaae0', hemiGround: '#5c4c54', hemiK: 0.86,
+  sun: '#ffbe94', sunK: 1.75, sunEl: 32, sunAz: 202, sunGlow: 1, glowAz: 0, glowEl: 1.7, exposure: 1.12,
   glow: 1, lit: 1, night: 0.55, bloom: 0.32, wet: 1, env: 0.7, stars: 0, plate: 1,
 }
 
 const NIGHT: DayLight = {
   sky: ['#1b2446', '#161d3c', '#101733', '#0a1028', '#060a1c', '#030511'],
-  fog: '#0d1226', fogDensity: 0.0068, hemiSky: '#4a5f9c', hemiGround: '#17131a', hemiK: 0.4,
-  sun: '#9db4e6', sunK: 0.55, sunEl: 48, sunAz: 150, sunGlow: 0, glowAz: 0, glowEl: 2, exposure: 1.08,
+  fog: '#1a2242', fogDensity: 0.0058, hemiSky: '#5e78bc', hemiGround: '#2e2838', hemiK: 0.8,
+  sun: '#a8bcec', sunK: 0.75, sunEl: 48, sunAz: 150, sunGlow: 0, glowAz: 0, glowEl: 2, exposure: 1.2,
   glow: 1.12, lit: 1.08, night: 1, bloom: 0.5, wet: 1.05, env: 0.34, stars: 1, plate: 0.5,
 }
 
@@ -89,8 +92,8 @@ function mix(a: DayLight, b: DayLight, t: number): DayLight {
 
 // sunset: the horizon burns behind the stand, the first lamps come on (the promenade)
 const SUNSET: DayLight = {sky: ['#f7a26a', '#ec9684', '#b990a8', '#6f86be', '#3f5ea6', '#21407e'], fog: '#b9a39e', fogDensity: 0.0066,
-  hemiSky: '#a2b2dc', hemiGround: '#5e4840', hemiK: 0.66, sun: '#ffb47e', sunK: 2.0, sunEl: 9, sunAz: 352, sunGlow: 1.25, glowAz: 0, glowEl: 6,
-  exposure: 1.06, glow: 0.55, lit: 0.6, night: 0.25, bloom: 0.3, wet: 0.6, env: 0.78, stars: 0, plate: 1.15}
+  hemiSky: '#a6b6e0', hemiGround: '#6a5450', hemiK: 0.88, sun: '#ffbc70', sunK: 2.0, sunEl: 9, sunAz: 352, sunGlow: 1.25, glowAz: 0, glowEl: 6,
+  exposure: 1.1, glow: 0.55, lit: 0.6, night: 0.25, bloom: 0.3, wet: 0.6, env: 0.78, stars: 0, plate: 1.15}
 // the sun is gone: for a breath nothing casts a shadow, and in that breath the light changes sides (the sky's afterglow
 // lights the street from behind the walker, as the approved dusk has it) without a shadow seen swinging
 const GONE = mix(SUNSET, DUSK_LIGHT, 0.5)
@@ -100,28 +103,28 @@ const KEYS: readonly Key[] = [
   {at: H(4, 50), ...NIGHT},
   // first light: the lamps are still on under a sky going from ink to rose
   {at: H(6), sky: ['#f2b596', '#d8a2a8', '#9a9cc0', '#6f8fc4', '#4a6fb0', '#2c4a8c'], fog: '#a4a8bc', fogDensity: 0.0082,
-    hemiSky: '#9db3dc', hemiGround: '#544a48', hemiK: 0.6, sun: '#ffc9a6', sunK: 1.2, sunEl: 6, sunAz: 180, sunGlow: 0.9, glowAz: 180, glowEl: 3,
-    exposure: 1.02, glow: 0.7, lit: 0.75, night: 0.4, bloom: 0.3, wet: 0.95, env: 0.62, stars: 0.05, plate: 0.95},
+    hemiSky: '#a2b8e0', hemiGround: '#625654', hemiK: 0.82, sun: '#ffc9a6', sunK: 1.2, sunEl: 6, sunAz: 180, sunGlow: 0.9, glowAz: 180, glowEl: 3,
+    exposure: 1.08, glow: 0.7, lit: 0.75, night: 0.4, bloom: 0.3, wet: 0.95, env: 0.62, stars: 0.05, plate: 0.95},
   // morning: cool, clear, washed (THE WORKER's "cool daylight" street); the sun is behind the walker and the street is front-lit
   {at: H(8), sky: ['#d6e2ec', '#b9d2ea', '#8fb9e6', '#5f98dc', '#3d79c8', '#2a5aa8'], fog: '#c2d0dc', fogDensity: 0.0046,
-    hemiSky: '#cfe2f8', hemiGround: '#8a8072', hemiK: 1.3, sun: '#fff0dc', sunK: 2.5, sunEl: 30, sunAz: 170, sunGlow: 0.35, glowAz: 170, glowEl: 28,
+    hemiSky: '#cfe2f8', hemiGround: '#968c7e', hemiK: 1.45, sun: '#fff0dc', sunK: 2.5, sunEl: 30, sunAz: 170, sunGlow: 0.35, glowAz: 170, glowEl: 28,
     exposure: 1.1, glow: 0, lit: 0, night: 0, bloom: 0.16, wet: 0.2, env: 0.95, stars: 0, plate: 1.5},
   // noon: high sun from the side, short shadows, a pale hot sky
   {at: H(12, 30), sky: ['#dfe8ee', '#c4daec', '#96bfe8', '#5f9ce0', '#3a7ccc', '#275cae'], fog: '#cdd6dc', fogDensity: 0.004,
-    hemiSky: '#d8e8fa', hemiGround: '#948878', hemiK: 1.4, sun: '#fff6e8', sunK: 3.1, sunEl: 68, sunAz: 95, sunGlow: 0.2, glowAz: 95, glowEl: 66,
+    hemiSky: '#d8e8fa', hemiGround: '#9e9282', hemiK: 1.5, sun: '#fff6e8', sunK: 3.1, sunEl: 68, sunAz: 95, sunGlow: 0.2, glowAz: 95, glowEl: 66,
     exposure: 1.14, glow: 0, lit: 0, night: 0, bloom: 0.14, wet: 0.08, env: 1, stars: 0, plate: 1.6},
   // the gold afternoon: a low warm sun ahead, long soft shadows on pale walls (Allenby, 1986)
   {at: H(16, 30), sky: ['#f6dcc0', '#e6d2c4', '#b4c8de', '#74a2d8', '#4a80c6', '#305fa6'], fog: '#d8cdbd', fogDensity: 0.0052,
-    hemiSky: '#c6d6ee', hemiGround: '#967a60', hemiK: 1.3, sun: '#ffd2a0', sunK: 2.9, sunEl: 24, sunAz: 330, sunGlow: 0.8, glowAz: 345, glowEl: 20,
+    hemiSky: '#c6d6ee', hemiGround: '#a2886e', hemiK: 1.45, sun: '#ffd68c', sunK: 2.9, sunEl: 24, sunAz: 330, sunGlow: 0.8, glowAz: 345, glowEl: 20,
     exposure: 1.12, glow: 0, lit: 0.08, night: 0, bloom: 0.22, wet: 0.22, env: 0.9, stars: 0, plate: 1.4},
   {at: H(17, 50), ...SUNSET},
   {at: H(18, 12), ...GONE, sunK: 0.25, sunAz: SUNSET.sunAz, sunEl: 5},
   {at: H(18, 14), ...GONE, sunK: 0.25, sunAz: DUSK_LIGHT.sunAz, sunEl: DUSK_LIGHT.sunEl},
   {at: H(18, 40), ...DUSK_LIGHT},
   // the last blue: the sky still holds, every lamp and window is on
-  {at: H(19, 40), sky: ['#5a5c8c', '#474a7c', '#30386a', '#1d2a5a', '#101c46', '#070e2c'], fog: '#3a4066', fogDensity: 0.0072,
-    hemiSky: '#5e78b8', hemiGround: '#2a2228', hemiK: 0.5, sun: '#b4c2ea', sunK: 0.7, sunEl: 36, sunAz: 170, sunGlow: 0.1, glowAz: 0, glowEl: 1,
-    exposure: 1.07, glow: 1.08, lit: 1.05, night: 0.85, bloom: 0.42, wet: 1.05, env: 0.5, stars: 0.45, plate: 0.7},
+  {at: H(19, 40), sky: ['#5a5c8c', '#474a7c', '#30386a', '#1d2a5a', '#101c46', '#070e2c'], fog: '#3e4670', fogDensity: 0.0064,
+    hemiSky: '#6884c4', hemiGround: '#3a3244', hemiK: 0.8, sun: '#b4c2ea', sunK: 1.0, sunEl: 36, sunAz: 170, sunGlow: 0.1, glowAz: 0, glowEl: 1,
+    exposure: 1.16, glow: 1.08, lit: 1.05, night: 0.85, bloom: 0.42, wet: 1.05, env: 0.5, stars: 0.45, plate: 0.7},
   {at: H(20, 40), ...NIGHT},
   {at: H(24), ...NIGHT},
 ]

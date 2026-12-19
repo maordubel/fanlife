@@ -86,6 +86,7 @@ window.__bench = {
     updateStand=(v,i)=>{
       const inside=v.z<plan.wallZ && Math.abs(v.x)<3 && v.z>plan.pitch.z1
       if(shell)shell.visible=!inside
+      dress.group.visible=!inside || (v.tz>v.z && v.z>plan.walkway.z0)
       stand.update(i*.25,.35,v.z,{x:v.x,y:v.y-1.7,z:v.z})
     }
     const offset=raw.rooms.find(r=>r.id==='ground')!.door.x

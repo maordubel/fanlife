@@ -1,3 +1,4 @@
+import {carriageway, approach} from './carriageway'
 import {BUS,beside,cumOf} from './bus'
 import type {District} from './build'
 import type {Rect} from '@/lib/life/rush/level'
@@ -75,8 +76,12 @@ const natures = new WeakMap<District, Nature>()
 const TRUNK = (r: number) => Math.max(0.32, Math.min(0.55, r * 0.22))
 const WALKED_GREEN = new Set(['park', 'playground', 'beach'])
 export function prepareNature(d: District) {
+  const pilot=d.club==='hapoel-tel-aviv'||d.club==='panathinaikos'
+  const drive=pilot?carriageway(d.streets??[]):undefined
+  const gate=pilot?d.rooms?.find(r=>r.id==='ground')?.door:undefined
   const trees = new Map<number, {x: number; z: number; r: number}[]>(), green = new Map<number, V[][]>()
   for (const t of (d as District & {trees?: {x: number; z: number; r: number}[]}).trees ?? []) {
+    if(drive?.(t) || approach(gate,t,t.r))continue
     const k = cell(t.x) * 65536 + cell(t.z), row = {x: t.x, z: t.z, r: TRUNK(t.r)}
     const b = trees.get(k); if (b) b.push(row); else trees.set(k, [row])
   }

@@ -43,16 +43,9 @@ export function sticker(g: G, x: number, y: number, w: number, o: {club: string;
     const wx = ix + 6 * u, wy = iy + 6 * u, ww = iw - 12 * u, wh = ih * 0.6
     g.fillStyle = lin(g, 0, wy, 0, wy + wh, [[0, mix(o.club, LOOK.white, 0.25)], [1, mix(o.club, LOOK.shadow, 0.3)]]); g.fillRect(wx, wy, ww, wh)
     g.save(); g.beginPath(); g.rect(wx, wy, ww, wh); g.clip()
-    // Fictional cast studies, printed in one ink to keep the club palette intact.
-    const portrait = ['/life/art/facePogi32.webp', '/life/art/faceKobi.webp', '/life/art/faceOfir40.webp', '/life/art/faceAmit40.webp'][Math.abs(o.seed) % 4]!
-    if (texture(g, portrait, wx, wy, ww, wh)) {
-      g.globalCompositeOperation = 'color'
-      g.fillStyle = alpha(LOOK.wood, 0.9)
-      g.fillRect(wx, wy, ww, wh)
-      g.globalCompositeOperation = 'source-over'
-      g.fillStyle = alpha(LOOK.inkDark, 0.12)
-      for (let k = 0; k < 48; k++) g.fillRect(wx, wy + k * wh / 48, ww, 0.56 * u)
-    } else {
+    // a player of the album is a drawn player: never the family's own faces (character audit 18.12.2026: Dad and the
+    // mate printed as footballers on every club's stickers was the same man in two lives)
+    {
     const fx = wx + ww / 2, fy = wy + wh * 0.42
     g.strokeStyle = LOOK.inkDark; g.lineWidth = 2 * u
     g.fillStyle = LOOK.paper; g.beginPath(); g.moveTo(fx - ww * 0.62, wy + wh + 4 * u); g.quadraticCurveTo(fx - ww * 0.55, fy + wh * 0.3, fx - ww * 0.16, fy + wh * 0.26); g.lineTo(fx + ww * 0.16, fy + wh * 0.26); g.quadraticCurveTo(fx + ww * 0.55, fy + wh * 0.3, fx + ww * 0.62, wy + wh + 4 * u); g.closePath(); g.fill(); g.stroke()

@@ -37,10 +37,14 @@ describe('LIFE · the day (lib/life/hood/daylight.ts)', () => {
     expect(lightAt(DAY_MINUTES)).toEqual(lightAt(0))
   })
   // one sky for every street, Hapoel Tel Aviv's included, so it is held to Hapoel's rule (rule yellow-hapoel-only)
-  it('never prints yellow in the sky, the haze or the sun (rule 8, Hapoel Tel Aviv\'s street shares it)', () => {
+  it('never prints yellow in the sky or the haze; the sun may be an honest gold, never a lemon (rule life-light-gold)', () => {
+    const hue = (c: string) => { const n = parseInt(c.slice(1), 16), r = (n >> 16 & 255) / 255, g = (n >> 8 & 255) / 255, b = (n & 255) / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b)
+      if (mx === mn) return 0; const d = mx - mn; return 60 * (mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4) }
     for (let m = 0; m < DAY_MINUTES; m += 5) {
       const l = lightAt(m)
-      for (const c of [...l.sky, l.fog, l.sun, l.hemiSky, l.hemiGround]) { expect(c).toMatch(/^#[0-9a-f]{6}$/); expect(isYellowHex(c), `${clockLabel(m)} ${c}`).toBe(false) }
+      for (const c of [...l.sky, l.fog, l.hemiSky, l.hemiGround]) { expect(c).toMatch(/^#[0-9a-f]{6}$/); expect(isYellowHex(c), `${clockLabel(m)} ${c}`).toBe(false) }
+      expect(l.sun).toMatch(/^#[0-9a-f]{6}$/)
+      if (isYellowHex(l.sun)) expect(hue(l.sun), `${clockLabel(m)} sun ${l.sun}`).toBeLessThanOrEqual(46)
     }
   })
   it('names every hour', () => {

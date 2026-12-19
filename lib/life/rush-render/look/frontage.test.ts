@@ -2,14 +2,16 @@ import {readFileSync} from 'node:fs'
 import {join} from 'node:path'
 import {it,expect} from 'vitest'
 import type {District} from '../../hood/district/build'
-import {frontage,atEntrance} from './frontage'
+import {frontage,atEntrance,leoforos} from './frontage'
 
 for(const club of ['hapoel-tel-aviv','panathinaikos']){
   it(club+' keeps the mapped perimeter but opens the entire tunnel',()=>{
     const district=JSON.parse(readFileSync(join(process.cwd(),'public/life/city',club+'.json'),'utf8')) as District
     const door=district.rooms.find(r=>r.id==='ground')!.door
     const ring=district.groundShape!
-    for(const points of [ring,[...ring].reverse()]){
+    const shell=club==='panathinaikos'?leoforos(ring.slice(0,-1),district.streets):ring.slice(0,-1)
+    const outline=[...shell,shell[0]!]
+    for(const points of [ring,[...ring].reverse(),outline]){
       const bays=frontage(points,door,0)
       const width=bays.filter(b=>b.bottom===5.4).reduce((w,b)=>w+Math.abs(b.b.x-b.a.x),0)
       expect(width).toBeCloseTo(6.5)
