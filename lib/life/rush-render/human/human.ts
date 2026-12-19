@@ -546,7 +546,9 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
   // a child riding on somebody's shoulders holds on and waves (the pair's own clip), not a chair's sit
   if (st.ride && a.clip('child_on_shoulders_rider', 'full')) want(h, 'child_on_shoulders_rider', 'full', 1)
   // seated and talking: the library's seated talk, hands and all, once he is down (the stand-to-sit clip brings him down)
-  else if (sit) { const sitTalk = (st.talk || (st.speak ?? 0) > 0.2) && !!a.clip('ual_sit_talk', 'full'); want(h, sitTalk ? 'ual_sit_talk' : 'sit', 'full', 1) }
+  // (the library's seated talk keeps a standing pelvis: played whole it floats him a chair's height over his seat, so the
+  // legs and hips are always LIFE's own sit and the talk is only the chest, arms and hands over it, below)
+  else if (sit) want(h, 'sit', 'full', 1)
   else if (kneel > 0) want(h, 'crouch_to_child', 'full', kneel)
   // a kick at the ball: the captured kick, once each time it starts (the hand-turned thigh is the code-built figure's)
   const kickClip = gest === 'kick' && !!a.clip('kick_ball', 'full')
@@ -562,6 +564,9 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
   else if (st.ticket) { upName = 'talk_2'; up = 0.8 }
   else if (gest && CLIP[gest]) { upName = CLIP[gest]![0]; up = CLIP[gest]![1] }
   // a person who talks talks with his hands too, when nothing else has them (the library's talking idle)
+  else if (sit && (st.talk || (st.speak ?? 0) > 0.2) && a.clip('ual_sit_talk', 'up')) { upName = 'ual_sit_talk'; up = 0.6 }
+  // seated and quiet: hands come to rest on the thighs (the library's seated idle), never hanging stiff beside the chair
+  else if (sit && !st.ride && a.clip('ual_sit_idle', 'up')) { upName = 'ual_sit_idle'; up = 0.85 }
   else if ((st.talk || (st.speak ?? 0) > 0.2) && still > 0.5 && a.clip('ual_idle_talk', 'up')) { upName = 'ual_idle_talk'; up = 0.7 }
   if (sit && upName === 'cheer') full = 0.35
   const lo = kickClip && !sit ? 0 : 1 - (sit ? 1 : kneel), bodyUp = (1 - full) * (1 - up)

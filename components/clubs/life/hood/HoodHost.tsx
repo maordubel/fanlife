@@ -450,7 +450,9 @@ export function HoodHost({club, rehearsal, owner = false, district = null, mark 
     setSfxSink(name => { if (soundOn.current) soundRef.current?.play(name) })
     return () => { setSfxSink(null); window.removeEventListener('pointerdown', wake); window.removeEventListener('keydown', wake); soundRef.current?.close(); soundRef.current = null }
   }, [])
-  const qualityEff: Quality = settings.quality ?? quality ?? (coarse || district ? 'lite' : 'high')
+  // a device whose GPU could not build the full street drops to the light one for this visit (on a new canvas: never the card)
+  const [gpuDown, setGpuDown] = useState(false)
+  const qualityEff: Quality = gpuDown ? 'lite' : settings.quality ?? quality ?? (coarse || district ? 'lite' : 'high')
   // the street's small lives: one state per street and picture quality (the picture draws the same spots)
   const amb = useMemo(() => hoodAmbient(level, qualityEff === 'lite'), [level, qualityEff])
   ambRef.current = amb; talkRef.current = talk
@@ -762,6 +764,10 @@ export function HoodHost({club, rehearsal, owner = false, district = null, mark 
   useEffect(() => { const d = play.state.done; if (d.length) lastDone.current = {id: d[d.length - 1]!, day: dayIndex(play.state.week, play.state.day)} }, [play.state.done.length]) // eslint-disable-line react-hooks/exhaustive-deps
   // U09 lives over the shop: anything that takes the screen away closes it (no stale preview waiting under a film)
   useEffect(() => { if (shell.screen !== 'store' && archiveRef.current) setArchiveP(null) }, [shell.screen])
+  // every rebuild of the picture gets its own canvas: dispose() force-loses the old context, and a canvas keeps a lost
+  // context for ever (on an iPhone, switching to high quality on the same canvas left only the error card)
+  const canvasGen = useRef(0)
+  const canvasKey = useMemo(() => ++canvasGen.current, [level, spec, club.skin, qualityEff, reducedEff, people, probe]) // eslint-disable-line react-hooks/exhaustive-deps
   // the picture's context lost (GOLD 22): pause and save at once; three.js rebuilds on restore, the life is the canonical state
   useEffect(() => {
     const c = canvasRef.current
@@ -770,7 +776,7 @@ export function HoodHost({club, rehearsal, owner = false, district = null, mark 
     const back = () => showBanner('minor', w('hood.gl.back'))
     c.addEventListener('webglcontextlost', lost); c.addEventListener('webglcontextrestored', back)
     return () => { c.removeEventListener('webglcontextlost', lost); c.removeEventListener('webglcontextrestored', back) }
-  }, [ready, persist, go, showBanner, w])
+  }, [ready, persist, go, showBanner, w, canvasKey])
   // the browser's back (keymap.ts → backStep): the top panel closes, then the game pauses, then (from the pause) he leaves
   useEffect(() => {
     if (!holdsBack(shell.screen)) return
@@ -1599,7 +1605,7 @@ export function HoodHost({club, rehearsal, owner = false, district = null, mark 
         await new Promise<void>(resolve => requestAnimationFrame(() => setTimeout(resolve, 0)))
         if (!alive) return
       }
-      try { const mk = (q: Quality) => createStage({terraceCalendar: () => yearRef.current ?? level.hood?.year ?? 1990, terraceCue: () => terraceCue.current, canvas, level, spec, skin: club.skin, quality: q, reduced: reducedEff, gateLabel: club.skin.strings.gate ?? club.skin.strings.ground ?? '', people: ok ? 'human' : 'classic'}); let st: Stage; try { st = mk(qualityEff) } catch (e) { if (qualityEff === 'lite') throw e; st = mk('lite') /* a device that cannot draw the full street draws the light one, never the error card */ } stageRef.current = st; st.resize(canvas.clientWidth || window.innerWidth, canvas.clientHeight || window.innerHeight); setBootK(0.55)
+      try { const mk = (q: Quality) => createStage({terraceCalendar: () => yearRef.current ?? level.hood?.year ?? 1990, terraceCue: () => terraceCue.current, canvas, level, spec, skin: club.skin, quality: q, reduced: reducedEff, gateLabel: club.skin.strings.gate ?? club.skin.strings.ground ?? '', people: ok ? 'human' : 'classic'}); let st: Stage; try { st = mk(qualityEff) } catch (e) { if (qualityEff === 'lite') throw e; if (probe) console.error('life:stage high', e); try { canvas.getContext('webgl2')?.getExtension('WEBGL_lose_context')?.loseContext() } catch { /* already gone */ } if (alive) setGpuDown(true); return /* the light street is built on a fresh canvas (the key below), never on this one's spent context */ } stageRef.current = st; st.resize(canvas.clientWidth || window.innerWidth, canvas.clientHeight || window.innerHeight); setBootK(0.55)
         // every texture uploaded and every program built behind the boot card, so nothing compiles while he walks
         const t0 = performance.now()
         // (the QA stand's `nowarm=1` keeps the old way, to measure against)
@@ -2581,7 +2587,7 @@ export function HoodHost({club, rehearsal, owner = false, district = null, mark 
         }}>Export report</button>
         <a className="block min-h-tap" href="/master/admin/director">Director</a>
       </details>}
-      <canvas ref={canvasRef} className={css.lgCanvas} data-look={lookV} aria-hidden="true" />
+      <canvas key={canvasKey} ref={canvasRef} className={css.lgCanvas} data-look={lookV} aria-hidden="true" />
       <div className={css.lgVeil} data-v={screen === 'dialogue' ? 'talk' : lookV === 'title' ? 'title' : 'none'} />
       {/* a conversation is a scene: the frame closes to a film's shape while somebody speaks */}
       <div className={css.lgBars} data-on={screen === 'dialogue' || screen === 'cutscene'} aria-hidden="true"><i /><i /></div>

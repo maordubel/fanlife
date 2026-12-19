@@ -1320,8 +1320,10 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
   const portraitFig = (who: string): THREE.Object3D | null => {
     if (who === 'hero') return hero
     const n = named.get(who); if (n) return n
-    if (!troupe || !who.startsWith('street')) return null
-    const k = +(who.split(':')[1] ?? 0), list = troupe.roots().filter(r => { const h = humanOf(r); return !!h && !!h.model && (h.o.rank ?? 2) === 2 && !!r.parent && r.visible && !h.o.child })
+    const kind = who.split(':')[0]
+    if (!troupe || (kind !== 'street' && kind !== 'sit' && kind !== 'near')) return null
+    // street: a grown walker of rank 2; sit: a café or beach sitter; near: whoever is closest
+    const k = +(who.split(':')[1] ?? 0), list = troupe.roots().filter(r => { const h = humanOf(r); return !!h && !!h.model && !!r.parent && r.visible && (kind === 'sit' ? !!r.userData.onPave : kind === 'near' || ((h.o.rank ?? 2) === 2 && !h.o.child)) })
     list.sort((a, b) => a.position.distanceTo(hero.position) - b.position.distanceTo(hero.position))
     return list[k] ?? null
   }
@@ -1465,7 +1467,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
               else if (k === 'phone') { foldR.x = p.x + rx * 0.13 + fx * 0.04; foldR.y = w.y + 0.02 * Math.sin(ph * 0.4); foldR.z = p.z + rz * 0.13 + fz * 0.04; two = false; bend = 0; lookDown = 0.1 }
               else { put(foldR, 0.09, 0, -0.27); put(foldL, -0.09, 0, -0.27); bend = 0; lookDown = 0 } // camera: at the eye
               pose(xf, {speed: 0, mood: 'warm', bend, lookDown, reach: foldR, ...(two ? {reachL: foldL} : {})}, t, dt)
-            } else pose(xf, {speed: v, sit: p.sit, mood: up ? 'laugh' : p.mode === 'rival' || bd === 'away' || bd === 'glare' ? 'neutral' : Math.abs(p.hy) > 0.15 ? 'smile' : chat2 ? 'laugh' : 'warm', lookY: up ? 0 : p.hy, gaze: !up && Math.abs(p.hy) > 0.1, speak: chat2 || up ? 1 : 0, gesture: up ? 'lift' : chat2 ? (i % 3 === 0 ? 'open' : i % 3 === 1 ? 'laugh' : null) : p.react > 0.8 && (bd ? bd === 'wave' : i % 3 === 0) ? 'lift' : null}, t, dt)
+            } else pose(xf, {speed: v, sit: p.sit, mood: up ? 'laugh' : p.mode === 'rival' || bd === 'away' || bd === 'glare' ? 'neutral' : Math.abs(p.hy) > 0.15 ? 'smile' : chat2 ? 'laugh' : 'warm', lookY: up ? 0 : p.hy, gaze: !up && Math.abs(p.hy) > 0.1, speak: p.sit ? (up ? 1 : 0) : chat2 || up ? 1 : 0, gesture: p.sit ? null : up ? 'lift' : chat2 ? (i % 3 === 0 ? 'open' : i % 3 === 1 ? 'laugh' : null) : p.react > 0.8 && (bd ? bd === 'wave' : i % 3 === 0) ? 'lift' : null}, t, dt)
             if (isSkinned(xf)) continue
           }
         }
@@ -2527,6 +2529,6 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
     const mats: Record<string, {e: string; ei: number; c: string; r: number}> = {}
     h.model?.traverse(n => { const mm = (n as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined; if (mm && (n as THREE.Mesh).isMesh && !Array.isArray(mm) && !mats[mm.name]) mats[mm.name] = {e: mm.emissive?.getHexString() ?? '', ei: mm.emissiveIntensity ?? 0, c: mm.color?.getHexString() ?? '', r: mm.roughness} })
     const at = (bn: string) => { const b = h.b[bn]; if (!b) return null; const w = b.getWorldPosition(new THREE.Vector3()); return f!.worldToLocal(w).toArray().map(v => +v.toFixed(4)) }
-    const pts = h.model ? {handR: at('hand_r'), handL: at('hand_l'), head: at('head'), chest: at('spine_03'), idxR: at('index_03_r'), t: performance.now()} : null
+    const pts = h.model ? {handR: at('hand_r'), handL: at('hand_l'), head: at('head'), chest: at('spine_03'), idxR: at('index_03_r'), pelvis: at('pelvis'), pos: f!.getWorldPosition(new THREE.Vector3()).toArray().map(v => +v.toFixed(3)), t: performance.now()} : null
     return {cast: String(h.asset?.id ?? h.cast), rank: h.o.rank ?? 2, skinned: !!h.model && h.skinned, height: h.o.height, scale: h.scale, m, mats, aim: lastAim, pts} }, dispose}
 }

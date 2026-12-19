@@ -4,6 +4,7 @@
  * the street's own materials (the stage's asphalt and slabs, its plaster, its facade grain and its windows): the look
  * is the engine's, only the layout is the city's. Lamps along every pavement. Buildings on a room's lot give way.
  */
+import {bicycleGeometry} from './scooter'
 import {slopes, localHeights} from './cityRelief'
 import {localStreet, shopSites} from './localStreet'
 import * as THREE from 'three'
@@ -1090,13 +1091,12 @@ function dressSmiles(x: DistrictCtx, G: THREE.Group, d: District): (t: number) =
     const crates: Put[][] = [[], []]
     for (const k of kBody) for (let j = 0; j < 4; j++) { const s2 = Math.sin(k.ry ?? 0), c2 = Math.cos(k.ry ?? 0), ox = -(1.5 + (j % 2) * 0.45), oy = 0.15 + Math.floor(j / 2) * 0.3; crates[j % 2]!.push({x: k.x + c2 * ox * 1.1, y: oy, z: k.z - s2 * ox * 1.1, ry: k.ry, sx: 0.42, sy: 0.28, sz: 0.32}) }
     // bicycles leaning on the lamp posts and railings (the city rides); from 2018 the rental scooters dropped anywhere
-    const frames: Put[] = [], wheelsB: Put[] = [], scoots: Put[] = []
+    const frames: Put[] = [], scoots: Put[] = []
     for (const st of d.streets) { if (st.road <= 0) continue; for (const sd of [1, -1]) for (const q of every(st.p, 31, sd * (st.road / 2 + 0.5), 9 + r() * 20)) { if (!near(q, 70) || r() < 0.45) continue
       if ((x.year ?? 0) >= 2018 && r() < 0.4) { scoots.push({x: q.x, y: 0.5, z: q.z, ry: q.ry + 0.6 + r(), rz: 0.18, sx: 0.12, sy: 1, sz: 0.9}); continue }
-      const ry = q.ry + (r() - 0.5) * 0.3; frames.push({x: q.x, y: 0.62, z: q.z, ry, rz: 0.12, sx: 0.04, sy: 0.5, sz: 0.95})
-      for (const o of [-0.52, 0.52]) wheelsB.push({x: q.x + Math.sin(ry) * o, y: 0.36, z: q.z + Math.cos(ry) * o, ry: ry + Math.PI / 2, sx: 0.34, sy: 0.34, sz: 0.34}) } }
-    batch(G, keep, box.clone(), std(old ? '#7a2f2a' : '#2b2d31', {metalness: 0.5}), frames, false, 'district-bicycles')
-    batch(G, keep, new THREE.TorusGeometry(1, 0.08, 4, 14), std('#1b1c1e'), wheelsB)
+      frames.push({x: q.x, y: 0, z: q.z, ry: q.ry + (r() - 0.5) * 0.3, rz: 0.1}) } }
+    // a real bicycle (two thin wheels, tubes, saddle and bars: look/scooter.ts), never a slab between two discs (it read as a wheelchair)
+    batch(G, keep, bicycleGeometry('#1b1c1e', old ? '#7a2f2a' : '#3a4048'), std('#ffffff', {metalness: 0.4, roughness: 0.45, vertexColors: true}), frames, false, 'district-bicycles')
     batch(G, keep, box.clone(), std('#2f7a5a', {metalness: 0.3}), scoots, false, 'district-rental-scooters')
     // the promenade's white totem with the sea's wave on it, where the walk comes onto the promenade (THE WORKER: promenade)
     const band = d.streets.find(st => st.kind === 'promenade' && st.road === 0)
