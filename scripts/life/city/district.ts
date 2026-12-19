@@ -3,7 +3,7 @@
  * OpenStreetMap extract to public/life/city/<club>.json. Run: node --import tsx scripts/life/city/district.ts
  */
 import {existsSync, readFileSync, writeFileSync, mkdirSync} from 'node:fs'
-import {buildDistrict, toLocal, type OsmExtract} from '@/lib/life/hood/district/build'
+import {buildDistrict, DISTRICT_SQUEEZE, toLocal, type OsmExtract} from '@/lib/life/hood/district/build'
 import {cityOf} from '@/lib/life/hood/city'
 
 /** the walk the owner chose, home to the ground (latitude, longitude); absent, the straight line */
@@ -14,8 +14,7 @@ const ROUTES: Record<string, [number, number][]> = {
   'panathinaikos': [[37.9873, 23.76101], [37.9865, 23.76091], [37.9866, 23.76051], [37.98714, 23.75765], [37.98731, 23.75672], [37.98752, 23.75561], [37.98791, 23.75416], [37.98722, 23.75416]],
   'hapoel-tel-aviv': [[32.0779, 34.7706], [32.0798, 34.7673], [32.0740, 34.7651], [32.0683, 34.7630], [32.0629, 34.7616], [32.0592, 34.7600], [32.0581, 34.7578], [32.0560, 34.7553], [32.0549, 34.7566], [32.0538, 34.7592], [32.0525, 34.7614]],
 }
-/** how close the city is drawn (1 = real scale): Tel Aviv's three kilometres of seafront walked in about half */
-const SQUEEZE: Record<string, number> = {'hapoel-tel-aviv': 0.55, 'panathinaikos': 1}
+const SQUEEZE = DISTRICT_SQUEEZE
 for (const club of ['hapoel-tel-aviv', 'panathinaikos']) {
   const osm = JSON.parse(readFileSync(`content/life/city/${club}.osm.json`, 'utf8')) as OsmExtract
   const city = cityOf(club)!
