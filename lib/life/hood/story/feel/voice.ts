@@ -28,7 +28,11 @@ export function heartOf(state: StoryState): number {
 export const CALLBACKS: readonly {mission: string; when: (s: StoryState) => boolean; key: string}[] = [
   {mission: 'the-way-in', when: s => s.flags['story:shirt'] === 'dads-old', key: 'feel.cb.dads-shirt'},
   {mission: 'the-way-in', when: s => s.flags['story:radio'] === 'next-door', key: 'feel.cb.radio-next-door'},
+  // Pilot A remembered: how the first day went (inside, late, outside the wall; lost in the crowd) comes back later
+  {mission: 'her-seat', when: s => s.flags['story:witness:the-way-in'] === 'heard-outside', key: 'feel.cb.heard-outside'},
+  {mission: 'her-seat', when: s => s.flags['story:witness:the-way-in'] === 'late', key: 'feel.cb.came-late'},
   {mission: 'her-seat', when: s => !!s.flags['story:knows-the-song'], key: 'feel.cb.song'},
+  {mission: 'lead-the-way', when: s => !!s.flags['story:lost-in-crowd'], key: 'feel.cb.under-clock'},
   {mission: 'lead-the-way', when: s => !!s.flags['feel:seen'], key: 'feel.cb.seen'},
   {mission: 'no-ticket', when: s => !!s.flags['story:lost-half-ticket'], key: 'feel.cb.half-ticket'},
   {mission: 'no-ticket', when: s => !!s.flags['story:secret-window'], key: 'feel.cb.secret-window'},
