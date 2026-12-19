@@ -27,12 +27,12 @@ export const CHAPTER_ACTS: Readonly<Record<string, ActId | Readonly<Record<strin
   'the-box': 'drawer-pull', 'know-in-time': {'kiosk-radio': 'radio-dial', 'phone-box': 'phone-call', 'next-door': 'radio-dial', 'the-dial': 'radio-dial'},
   'first-away': {'pack-the-bag': 'pocket-check', 'the-crew': 'find-my-people', 'dads-blessing': 'dads-pace', 'start-the-song': 'terrace-echo'},
   'dads-hero': 'chalk-goal', 'too-dear': 'coin-count', 'the-end': 'tifo-mosaic', 'the-road': 'four-journeys', 'the-room': 'fanzine-deadline',
-  'the-same-step': 'find-my-people', 'stand-through-it': 'terrace-echo', 'the-only-bus': 'platform-run', 'the-steps': 'lost-scarf',
+  'the-same-step': 'find-my-people', 'stand-through-it': 'terrace-echo', 'the-only-bus': {board: 'bus-fare', refuse: 'platform-run', 'another-way': 'platform-run'}, 'the-steps': 'lost-scarf',
   'own-seat': 'ticket-desk', 'away-abroad': 'concourse-walk', 'the-drift': 'phone-call', 'their-banner': 'spot-the-shirt',
   'the-coach': 'three-yeses', 'the-vote': 'who-was-there', 'the-far-job': 'keepsake-give', 'sunday-table': 'dads-pace', 'just-there': 'terrace-echo', 'the-promise': 'phone-call',
   'the-calendar': 'kit-detective', 'the-new-gate': 'concourse-walk', 'the-news': 'radio-dial', 'arms-up': 'cuff-roll',
   'the-armchair': 'programme-hunt', 'their-first': 'four-sightlines', 'dads-last-away': 'dads-pace', 'their-saturday': 'radio-dial',
-  'the-empty-seat': 'keepsake-give', 'dads-cupboard': 'drawer-pull', 'the-bucket': 'coin-count', 'nobody-went-home': 'encore-beat',
+  'the-empty-seat': 'keepsake-give', 'dads-cupboard': {'his-shirts': 'shirt-memory', 'his-stubs': 'drawer-pull', 'his-night': 'drawer-pull'}, 'the-bucket': 'coin-count', 'nobody-went-home': 'encore-beat',
   'no-reserved-place': 'find-my-people', 'handed-on': 'keepsake-give', 'the-key': 'three-yeses', 'who-holds-the-tickets': 'ticket-desk',
   'the-way-home': 'dads-pace',
   // growing up (grownup.ts): until the car is driven on the street's own roads (lib/life/hood/drive), each lesson plays its own
@@ -44,6 +44,12 @@ export const CHAPTER_ACTS: Readonly<Record<string, ActId | Readonly<Record<strin
   'the-arts-page': {'read-it': 'fanzine-deadline', 'print-room': 'print-room', 'sign-it': 'programme-hunt'},
   'move-out': 'pocket-check', 'move-up-square': 'drawer-pull', 'move-up-across': 'drawer-pull', 'move-down': 'coin-count',
 }
+/**
+ * the street's own small missions whose moment IS a game (Wave 4, item 12): the ball found, or the one short at the pitch,
+ * is a kick-about with the mate in goal. It opens after the way's own step (the ball found), or, with `at`, when he reaches
+ * that place (the pitch, not the school gate on the way).
+ */
+export const STORY_MINIS: Readonly<Record<string, {act: ActId; at?: string}>> = {'lost-ball': {act: 'street-football'}, kickabout: {act: 'street-football', at: 'pitch'}}
 /** a chapter's act that is a card act plays this variant of it */
 const CHAPTER_VARIANT: Readonly<Record<string, string>> = {'the-calendar': 'tasks'}
 
@@ -92,6 +98,8 @@ function wayActBy(m: Pick<Mission, 'id' | 'approaches' | 'giver'>, approachId: s
   const ci = steps.findIndex(s => s.do === 'collect'), ri = steps.findIndex(s => s.do === 'reach'), ti = steps.findIndex(s => s.do === 'talk')
   const at = ci >= 0 ? ci : ri >= 0 ? ri : ti
   const step = steps[at]!
+  const mini = STORY_MINIS[m.id]
+  if (mini) { const pi = mini.at ? steps.findIndex(s => s.do === 'reach' && s.at === mini.at) : -1; return {act: mini.act, at: pi >= 0 ? pi : at} }
   const own = CHAPTER_ACTS[m.id]
   if (own) {
     const act = typeof own === 'string' ? own : own[approachId] ?? Object.values(own)[0]!

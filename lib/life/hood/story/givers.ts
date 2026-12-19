@@ -45,7 +45,7 @@ export const GIVERS: readonly Giver[] = [
   {id: 'kiosk', kind: 'street', domain: ['kiosk', 'tickets', 'street'], acts: ['coin-count', 'spot-the-shirt', 'kit-detective']},
   {id: 'neighbour', kind: 'street', domain: ['home', 'civic', 'family'], acts: ['keepsake-give', 'drawer-pull']},
   /* home and the street */
-  {id: 'rachel', kind: 'cast', domain: ['family', 'home'], acts: ['cuff-roll', 'radio-dial', 'drawer-pull']},
+  {id: 'rachel', kind: 'cast', domain: ['family', 'home'], acts: ['cuff-roll', 'radio-dial', 'drawer-pull', 'shirt-memory']},
   /* the terrace: ultras of every kind */
   {id: 'asaf', kind: 'cast', domain: ['ultras', 'away'], acts: ['banner-crew', 'tifo-mosaic', 'find-my-people']},
   {id: 'yevgeny', kind: 'cast', domain: ['ultras'], acts: ['terrace-echo', 'drum-tempo', 'tifo-mosaic']},
@@ -70,7 +70,7 @@ export const GIVERS: readonly Giver[] = [
   {id: 'neta-katamin', kind: 'cast', domain: ['music'], acts: ['encore-beat', 'drum-tempo']},
   {id: 'gur-katamin', kind: 'cast', domain: ['music', 'ultras'], acts: ['drum-tempo', 'encore-beat']},
   /* the road: buses, lists, the far side */
-  {id: 'organiser', kind: 'cast', domain: ['away', 'tickets'], acts: ['last-bus', 'platform-run', 'coin-count', 'ticket-desk']},
+  {id: 'organiser', kind: 'cast', domain: ['away', 'tickets'], acts: ['last-bus', 'platform-run', 'bus-fare', 'ticket-desk']},
   {id: 'uli', kind: 'cast', domain: ['away', 'drive'], acts: ['four-journeys', 'platform-run']},
   {id: 'metuki', kind: 'cast', domain: ['away', 'tickets', 'civic'], acts: ['ticket-desk', 'who-was-there', 'leaflet-ledger']},
   {id: 'roma', kind: 'cast', domain: ['away'], acts: ['concourse-walk', 'find-my-people']},
@@ -87,7 +87,7 @@ export const GIVERS: readonly Giver[] = [
   {id: 'dor', kind: 'cast', domain: ['civic', 'press', 'friends'], acts: ['leaflet-ledger', 'keepsake-give']},
   /* school and the pitch */
   {id: 'teacher', kind: 'cast', domain: ['school'], acts: ['chalk-goal', 'spot-the-shirt']},
-  {id: 'coach', kind: 'cast', domain: ['pitch'], acts: ['dust-trials', 'penalty-wall', 'first-touch']},
+  {id: 'coach', kind: 'cast', domain: ['pitch'], acts: ['dust-trials', 'penalty-wall', 'first-touch', 'street-football']},
   /* the grown life: work, friends outside the ground */
   {id: 'adam', kind: 'cast', domain: ['work'], acts: ['late-shift', 'phone-call']},
   {id: 'alex', kind: 'cast', domain: ['work', 'away'], acts: ['phone-call', 'concourse-walk']},

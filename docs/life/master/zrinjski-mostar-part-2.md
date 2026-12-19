@@ -13758,14 +13758,23 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.mem.act.drawer.photo`: “Inside: a creased photo of people shouting.”
 - `story.mem.act.drawer.stub`: “Inside: a ticket stub, soft as cloth.”
 - `story.mem.act.echo.in-time`: “You answered the end in time. Somebody behind you nodded.”
+- `story.mem.act.fare.last-second`: “On as the doors shut, your heart still going.”
+- `story.mem.act.fare.missed`: “The doors shut in your face. He opened them again, and let you know about it.”
+- `story.mem.act.fare.on-time`: “Exact fare, counted in your palm. The driver nodded.”
 - `story.mem.act.gap`: “The gap on the sill was a number, and you knew it.”
 - `story.mem.act.no-gap`: “The coins covered the card exactly. You counted twice to be sure.”
 - `story.mem.act.packet.careful`: “Opened along the seam. The packet is in the album too.”
 - `story.mem.act.packet.torn`: “Torn open in one go. Half the wrapper is still in your pocket.”
 - `story.mem.act.packet.torn-later`: “He looked at your torn packet and smiled. He tears his too.”
+- `story.mem.act.rail.most`: “Most of the rail came back to you. Dad did the rest.”
+- `story.mem.act.rail.some`: “You mixed the shirts up. Dad did not mind; he told you each one.”
+- `story.mem.act.rail.whole`: “Every shirt found its twin. Dad hummed the whole time.”
 - `story.mem.act.station.clear`: “You held the station yourself. Dad never forgets who found it.”
 - `story.mem.act.station.hiss`: “It never came clear. You all listened to the hiss and guessed.”
 - `story.mem.act.station.with-mum`: “Mum held the cable and you found it. Two hands, one station.”
+- `story.mem.act.street.close`: “Next goal wins, he said. It went on until it was dark.”
+- `story.mem.act.street.lost`: “He kept all five out. He still brings it up.”
+- `story.mem.act.street.won`: “Your mate tells it at school: three past him, and the bin moved.”
 - `story.mem.act.timetable.read`: “You read the board right first time. That bench taught you timetables.”
 - `story.mem.act.touch.assist`: “Your pass found his run. He told everyone it was his idea.”
 - `story.mem.act.touch.recovered`: “You lost it, then chased it back. That counted for more.”
