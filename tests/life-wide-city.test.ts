@@ -38,7 +38,7 @@ describe('LIFE full city (Overture, 19.12.2026)', () => {
       expect(w.bounds.x0).toBeLessThan(d.bounds.x0 - 1000); expect(w.bounds.x1).toBeGreaterThan(d.bounds.x1 + 1000)
       expect(w.bounds.z0).toBeLessThan(d.bounds.z0 - 1000); expect(w.bounds.z1).toBeGreaterThan(d.bounds.z1 + 1000)
       // the full city's buildings gather round the district: the nearest are a street away from its last blocks
-      const cells = new Set<string>(), C = raw.cell ?? 10, key = (x: number, z: number) => Math.floor(x / C) + ':' + Math.floor(z / C)
+      const cells = new Set<string>(), C = raw.bcell ?? 5, key = (x: number, z: number) => Math.floor(x / C) + ':' + Math.floor(z / C)
       for (const b of d.buildings) for (const q of b.p) cells.add(key(q.x, q.z))
       let inside = 0, near = 0
       for (const b of w.buildings) {

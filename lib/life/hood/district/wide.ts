@@ -12,7 +12,7 @@ export type WideRaw = {
   /** metres per unit */ q: number
   /** the ground's door in the district's frame: the level moves everything by −door.x */ door: {x: number; z: number}
   /** the area the sources cover, metres, district frame */ bounds: {x0: number; x1: number; z0: number; z1: number}
-  /** the district mask's cell, metres */ cell?: number
+  /** the district masks' cells, metres: street lines (roads), buildings */ cell?: number; bcell?: number
   roadClass: string[]; roadWidth: number[]
   b: string[]; r: string[][]; w: string[]; g: string[]; s: string[]
 }

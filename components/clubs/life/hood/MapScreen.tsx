@@ -26,6 +26,8 @@ import css from './map.module.css'
 type W = (k: string, extra?: Record<string, string>) => string
 type View = {cx: number; cy: number; s: number}
 const MAX_S = 14
+/** the full city's tile, map units (metres across, metres × TILT down) */
+const WIDE_TILE = 400
 
 /** a person to mark on the map: who gives the next mission (filled) or a small job (hollow) */
 export type MapGiver = {id: string; x: number; z: number; kind: 'main' | 'side'; label: string; letter: string}
@@ -87,15 +89,29 @@ export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClo
       }
       return out
     }
-    const byWidth = new Map<number, Float32Array[]>()
-    for (const r of wide.roads) { const l = byWidth.get(r.width); if (l) l.push(r.p); else byWidth.set(r.width, [r.p]) }
-    return <g className={css.wide} pointerEvents="none" strokeLinejoin="round" strokeLinecap="round">
-      <path d={d(wide.green, true)} fill="var(--life-map-meadow)" />
-      <path d={d(wide.sand, true)} fill="var(--life-map-paper-deep)" />
-      <path d={d(wide.water, true)} fill="var(--life-map-sea)" />
-      <g fill="none">{Array.from(byWidth, ([width, list]) => <path key={width} d={d(list, false)} stroke="var(--life-map-far-road)" strokeWidth={width} />)}</g>
-      <path d={d(wide.buildings.map(b => b.p), true)} fill="var(--life-map-far-wall)" />
-    </g>
+    // roads and buildings in square tiles of the map, so a close view draws only the tiles it sees (a long road, wider
+    // than a tile, is always drawn); one path per tile and layer, the strings made once
+    const T = WIDE_TILE, key = (x: number, y: number) => (Math.floor(x / T) + 2048) * 4096 + Math.floor(y / T) + 2048
+    const roads = new Map<number, Map<number, Float32Array[]>>(), blds = new Map<number, Float32Array[]>(), long = new Map<number, Float32Array[]>()
+    const box = (p: Float32Array) => { let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (let i = 0; i < p.length; i += 2) { const x = p[i]!, y = p[i + 1]! * TILT; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y } return {x0, x1, y0, y1} }
+    for (const r of wide.roads) {
+      const b = box(r.p)
+      if (b.x1 - b.x0 > T || b.y1 - b.y0 > T) { const l = long.get(r.width); if (l) l.push(r.p); else long.set(r.width, [r.p]); continue }
+      const k = key((b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2), m = roads.get(k) ?? new Map<number, Float32Array[]>(); roads.set(k, m)
+      const l = m.get(r.width); if (l) l.push(r.p); else m.set(r.width, [r.p])
+    }
+    for (const bl of wide.buildings) { const k = key(bl.p[0]!, bl.p[1]! * TILT), l = blds.get(k); if (l) l.push(bl.p); else blds.set(k, [bl.p]) }
+    const tiles = new Map<number, {roads: [number, string][]; buildings: string}>()
+    for (const k of new Set([...roads.keys(), ...blds.keys()])) tiles.set(k, {roads: Array.from(roads.get(k) ?? [], ([width, list]) => [width, d(list, false)] as [number, string]), buildings: d(blds.get(k) ?? [], true)})
+    return {
+      base: <>
+        <path d={d(wide.green, true)} fill="var(--life-map-meadow)" />
+        <path d={d(wide.sand, true)} fill="var(--life-map-paper-deep)" />
+        <path d={d(wide.water, true)} fill="var(--life-map-sea)" />
+        <g fill="none">{Array.from(long, ([width, list]) => <path key={width} d={d(list, false)} stroke="var(--life-map-far-road)" strokeWidth={width} />)}</g>
+      </>,
+      tiles,
+    }
   }, [wide])
   const streets = useMemo(() => {
     if (!district) return null
@@ -275,7 +291,18 @@ export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClo
       <div ref={box} className={css.view} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={e => { ptrs.current.delete(e.pointerId) }}>
         <svg className={css.svg} width={mapW} height={dim.h} viewBox={`0 0 ${mapW} ${dim.h}`} role="img" aria-label={w('hood.map.aria')}>
           <g transform={tf}>
-            {wideArt}
+            {wideArt && (() => {
+              // the tiles in view (and one round them): the whole city when zoomed out, a few when close
+              const hx = mapW / 2 / view.s, hy = dim.h / 2 / view.s, T = WIDE_TILE
+              const i0 = Math.floor((view.cx - hx) / T) - 1, i1 = Math.floor((view.cx + hx) / T) + 1, j0 = Math.floor((view.cy - hy) / T) - 1, j1 = Math.floor((view.cy + hy) / T) + 1
+              const seen: {k: number; t: {roads: [number, string][]; buildings: string}}[] = []
+              for (const [k, t] of wideArt.tiles) { const i = Math.floor(k / 4096) - 2048, j = (k % 4096) - 2048; if (i >= i0 && i <= i1 && j >= j0 && j <= j1) seen.push({k, t}) }
+              return <g className={css.wide} pointerEvents="none" strokeLinejoin="round" strokeLinecap="round">
+                {wideArt.base}
+                <g fill="none">{seen.flatMap(({k, t}) => t.roads.map(([width, dd]) => <path key={k + ':' + width} d={dd} stroke="var(--life-map-far-road)" strokeWidth={width} />))}</g>
+                {seen.map(({k, t}) => t.buildings && <path key={k} d={t.buildings} fill="var(--life-map-far-wall)" />)}
+              </g>
+            })()}
             {streets ?? <MapWorld a={A} accent={accent} />}
             {route && route.length > 1 && (() => { const pts = route.map(p => { const q = project(p.x, p.z); return `${q.x},${q.y}` }).join(' '); return <g><polyline points={pts} className={css.routeCase} data-light={light} /><polyline points={pts} className={css.route} data-light={light} style={{stroke: light ? accent : mark}} /></g> })()}
           </g>

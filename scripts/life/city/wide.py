@@ -18,7 +18,7 @@ town tlv (lat 32.025–32.150, lon 34.735–34.860) and ath (lat 37.940–38.030
 
 Format: every feature is one string of integers (`venc`: zigzag, 5-bit groups, base64url letters). Coordinates are in
 units of `q` metres; a ring or line is its first point absolute, then deltas; rings are not closed.
-  b: "h x z dx dz ..."        buildings, h in whole metres, nearest the district first
+  b: "h x z dx dz ..."        buildings, h in whole metres, nearest and biggest first
   r: [[ "x z dx dz ..." ], ...] roads, one list per class in `roadClass` (width in `roadWidth`)
   w / g / s: "x z dx dz ..."  water, green (parks, grass, pitches, cemeteries, woods), sand (beaches)
 """
@@ -38,7 +38,9 @@ EPS = 1.5          # Douglas–Peucker, real metres, in the near ring
 NEAR = 1000        # metres (game frame) past the district's bounds: the near ring, drawn in full
 FAR_EPS = 3        # Douglas–Peucker past it
 FAR_AREA = 2       # past it, a building smaller than this many times minArea is left out
-CELL = 10          # the district mask's grid, metres
+CELL = 10          # the district's street-line grid (for roads), metres
+BCELL = 5          # the district's building grid, metres
+SCELL = 4          # the district's carriageway-and-pavement grid, metres
 BUDGET = int(os.environ.get("WIDE_BUDGET", 1_500_000)) # bytes per club
 ROAD_W = {'motorway': 14, 'trunk': 14, 'primary': 12, 'secondary': 10, 'tertiary': 8, 'residential': 6, 'unclassified': 6, 'service': 4, 'living_street': 4, 'pedestrian': 4}
 ROAD_CLASSES = ['motorway', 'trunk', 'primary', 'secondary', 'tertiary', 'residential', 'unclassified', 'service', 'living_street', 'pedestrian', 'other']
@@ -157,23 +159,31 @@ def main():
     town = cfg['town']; s, w, n, e = cfg['bbox']; T = transformer(F[club])
     d = json.load(open(os.path.join(ROOT, f'public/life/city/{club}.json')))
     door = next(r for r in d['rooms'] if r['id'] == 'ground')['door']
-    # the district's own footprint: every 10 m cell its buildings and streets touch, grown by one cell
-    mask = set()
-    def mark(x, z): mask.add((math.floor(x / CELL), math.floor(z / CELL)))
+    # what the district already draws, as three grids: its buildings (5 m cells their outline touches, grown one cell),
+    # its carriageways and pavements (4 m cells within each street's half-width), and its streets' lines (10 m cells,
+    # grown one cell) for the roads. A full-city building goes where it would stand on a district building or street;
+    # a full-city road where it runs along a district street. Everything else the district left empty is filled.
+    def grow(cells):
+      return {(i + di, j + dj) for (i, j) in cells for di in (-1, 0, 1) for dj in (-1, 0, 1)}
+    bm, sm, rm = set(), set(), set()
     for b in d['buildings']:
       xs = [q['x'] for q in b['p']]; zs = [q['z'] for q in b['p']]
-      for i in range(math.floor(min(xs) / CELL), math.floor(max(xs) / CELL) + 1):
-        for j in range(math.floor(min(zs) / CELL), math.floor(max(zs) / CELL) + 1): mask.add((i, j))
+      for i in range(math.floor(min(xs) / BCELL), math.floor(max(xs) / BCELL) + 1):
+        for j in range(math.floor(min(zs) / BCELL), math.floor(max(zs) / BCELL) + 1): bm.add((i, j))
     for st in d['streets']:
-      p = st['p']
+      p = st['p']; half = st.get('road', 0) / 2 + st.get('walk', 0) + 1
       for a, b in zip(p, p[1:]):
-        L = math.hypot(b['x'] - a['x'], b['z'] - a['z']); k = max(1, int(L / 4))
-        for t in range(k + 1): mark(a['x'] + (b['x'] - a['x']) * t / k, a['z'] + (b['z'] - a['z']) * t / k)
-    grown = set()
-    for (i, j) in mask:
-      for di in (-1, 0, 1):
-        for dj in (-1, 0, 1): grown.add((i + di, j + dj))
-    inMask = lambda x, z: (math.floor(x / CELL), math.floor(z / CELL)) in grown
+        L = math.hypot(b['x'] - a['x'], b['z'] - a['z'])
+        if L < 0.01: continue
+        ux, uz = (b['x'] - a['x']) / L, (b['z'] - a['z']) / L; k = max(1, int(L / 2))
+        for t in range(k + 1):
+          x, z = a['x'] + (b['x'] - a['x']) * t / k, a['z'] + (b['z'] - a['z']) * t / k
+          rm.add((math.floor(x / CELL), math.floor(z / CELL)))
+          o = -half
+          while o <= half: sm.add((math.floor((x - uz * o) / SCELL), math.floor((z + ux * o) / SCELL))); o += SCELL / 2
+    bm, rm = grow(bm), grow(rm)
+    onDistrict = lambda x, z: (math.floor(x / BCELL), math.floor(z / BCELL)) in bm or (math.floor(x / SCELL), math.floor(z / SCELL)) in sm
+    inMask = lambda x, z: (math.floor(x / CELL), math.floor(z / CELL)) in rm
 
     env = f'ST_MakeEnvelope({w}, {s}, {e}, {n})'
     def layer(name, cols, where='TRUE', tol=0.00001):
@@ -196,14 +206,15 @@ def main():
         cx, cz = centroid(p[:-1]); nr = near(cx, cz)
         # past the near ring the city is seen from afar: fewer corners, and the sheds and kiosks left out
         if a < cfg['minArea'] * (1 if nr else FAR_AREA): stats['dropSmall'] += 1; continue
-        if inMask(cx, cz): stats['dropMask'] += 1; continue
+        if onDistrict(cx, cz): stats['dropMask'] += 1; continue
         if k < 1: p = [(cx + (x - cx) * k, cz + (z - cz) * k) for x, z in p]
         p = dp(p, (EPS if nr else FAR_EPS) * min(1, sq))
         h = height if height and 2 < height < 400 else floors * 3.2 if floors and 0 < floors < 120 else \
           3.5 if cls in ('roof', 'garage', 'garages', 'shed', 'carport', 'hut') else 7 if cls in ('house', 'detached', 'semidetached_house', 'bungalow') else cfg['h0']
         e2 = enc(p, True)
-        if e2: blds.append((max(B['x0'] - cx, cx - B['x1'], B['z0'] - cz, cz - B['z1'], 0), venc([round(h)] + e2)))
-    # nearest the district first: a budget trim takes from the end, so the city thins only at its far rim
+        if e2: blds.append((math.hypot(max(B['x0'] - cx, cx - B['x1'], 0), max(B['z0'] - cz, cz - B['z1'], 0)) / math.sqrt(a), venc([round(h)] + e2)))
+    # nearest the district and biggest first (distance over the footprint's side): a budget trim takes from the end, so
+    # far out the small buildings go before the big ones and the city thins gradually, never at a hard edge
     blds.sort(key=lambda t: t[0])
     out['b'] = [t[1] for t in blds]
 
@@ -243,12 +254,12 @@ def main():
       'club': club, 'name': d.get('name'),
       'source': f'Overture Maps Foundation, release {RELEASE} (buildings, transportation, base): OpenStreetMap contributors, Microsoft and Google building footprints',
       'licence': 'ODbL 1.0 (OpenStreetMap-derived layers), CDLA-Permissive-2.0 (ML footprints)', 'fetched': FETCHED,
-      'bbox': [s, w, n, e], 'q': Q, 'door': {'x': door['x'], 'z': door['z']}, 'bounds': bounds, 'cell': CELL,
+      'bbox': [s, w, n, e], 'q': Q, 'door': {'x': door['x'], 'z': door['z']}, 'bounds': bounds, 'cell': CELL, 'bcell': BCELL,
       'roadClass': ROAD_CLASSES, 'roadWidth': [ROAD_W.get(c, 3) for c in ROAD_CLASSES], **out,
     }
     js = json.dumps(doc, separators=(',', ':'), ensure_ascii=False)
     if len(js.encode()) > BUDGET:
-      # over budget: the farthest buildings go (the list is nearest first), so the city fades only at its rim
+      # over budget: the end of the list goes (far and small first), so the city fades gradually outward
       extra = len(js.encode()) - BUDGET; cut = 0
       while extra > 0 and doc['b']: extra -= len(doc['b'].pop()) + 3; cut += 1
       js = json.dumps(doc, separators=(',', ':'), ensure_ascii=False); stats['dropBudget'] = cut
