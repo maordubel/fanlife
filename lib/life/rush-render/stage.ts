@@ -129,7 +129,7 @@ export type Stage = {
   /** the family car (hood only, rule life-grown-up): where it stands or drives, its paint, and whether he is at the wheel (then he is not drawn walking) */
   setFamilyCar?(c: {x: number; z: number; heading: number; colour: string} | null, driving: boolean): void
   /** the city's bus while he rides it (look/district.ts): where it is on its line; null when he is off it */
-  setBusRide?(r: {u: number; back: boolean} | null): void
+  setBusRide?(r: {u: number; back: boolean; k?: number} | null): void
   /** the city place the story points at now: its silhouette on the horizon is lit (look/horizon.ts) */
   cityFocus?(id: string | null): void
   /** QA: the city's horizon (what stands at which bearing) */
@@ -358,7 +358,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
     }
   }
 
-  let districtDress: DistrictDress | null = null, busRide: {u: number; back: boolean} | null = null
+  let districtDress: DistrictDress | null = null, busRide: {u: number; back: boolean; k?: number} | null = null
   const duskBlocks: Block[] = [], duskFacades: THREE.MeshStandardMaterial[] = [], mainFronts: THREE.Object3D[] = []
   const addBuildings = (walk: number, from: number, to: number, gaps: number[]) => {
     const blocks: {x: number; z: number; w: number; h: number; c: string}[] = [], wins: {x: number; y: number; z: number; lit: boolean; warm: boolean; side: number}[] = []
@@ -1959,7 +1959,10 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
         side: 0.13, ahead: 1.35, lookY: child ? 0.70 : 0.92, fov: 58 + pace * 0.45}
       const roomMix = inK * inK * (3 - 2 * inK)
       const rig0 = followCity ? mixRig(outside, insideRig, roomMix) : mixRig(chaseRig(true, child, sp), roomRig(child, sp), roomMix)
-      const rig = famDriving || busRide ? {...rig0, back: rig0.back * (busRide ? 3.2 : 2.3), high: rig0.high * (busRide ? 2.2 : 1.7)} : rig0, back = rig.back, high = rig.high
+      // the bus ride under a drone (owner, 19.12.2026): it rises off the stop, hangs high and behind over the line so the
+      // way ahead and the next shelters read, and comes down to the stop he chose (droneK: 0 at the stops, 1 mid-ride)
+      const dk = busRide?.k ?? 0
+      const rig = famDriving || busRide ? {...rig0, back: rig0.back * (busRide ? 3.2 + 2.6 * dk : 2.3), high: rig0.high * (busRide ? 2.2 + 9 * dk : 1.7), ahead: busRide ? rig0.ahead + 14 * dk : rig0.ahead, fov: busRide ? rig0.fov + 6 * dk : rig0.fov} : rig0, back = rig.back, high = rig.high
       // (over the shoulder by as much as the screen is wide: on an upright phone the offset is narrower, so he is never at its edge)
       const side = rig.side * Math.min(1, cam.aspect)
       // the flat keeps its walls and its ceiling: he is IN a room (the lens is close enough to stay inside it, a short

@@ -226,7 +226,7 @@ export function wantsClose(run: HoodRun, play: StoryPlay): Mission | null {
 export const stepDone = (play: StoryPlay): StoryPlay => (play.asked && !play.choice ? {...play, asked: false} : play)
 
 export type StoryAct =
-  | {k: 'accepted'; mission: Mission; approach: string}
+  | {k: 'accepted'; mission: Mission; approach: string; /** the giver's word that opened the way, said as he said yes (run.ts → acceptJob) */ said?: string}
   | {k: 'answered'; choice: string}
   /** the last word of a shared chapter was said */
   | {k: 'closed'; choice: string}
@@ -245,9 +245,9 @@ export function applyEffect(run: HoodRun, sl: StoryLevel, play: StoryPlay, effec
     const state = acceptMission(play.state, a, b)
     const next: StoryPlay = {state, plan: key, choice: null, asked: false}
     for (const i of sl.picks[key] ?? []) run.sim.got[i] = false
-    acceptJob(run, a, plan.job)
+    const said = acceptJob(run, a, plan.job).find(e => e.k === 'say')
     keepOff(run, sl, next)
-    return {play: next, act: {k: 'accepted', mission: m, approach: b}}
+    return {play: next, act: {k: 'accepted', mission: m, approach: b, ...(said && said.k === 'say' ? {said: said.key} : {})}}
   }
   // the moment: remembered, never scored (moments.ts). Only a moment the story knows, and only once.
   if (what === 'moment' && a && b) { const m = MOMENTS.find(x => x.mission === a); if (!m || !(m.ids as readonly string[]).includes(b) || play.state.flags[momentFlag(a)] !== undefined) return {play, act: null}; return {play: {...play, state: {...play.state, flags: {...play.state.flags, [momentFlag(a)]: b}}}, act: null} }
