@@ -89,6 +89,26 @@ export function prepareNature(d: District) {
   }
   natures.set(d, {trees, green})
 }
+/** the street's furniture, solid as a trunk is (owner, 19.12.2026: "no walking through things"): what look/district.ts
+ *  draws at body height (palms, lamps, benches, bins, kiosks, parked cars) as circles, a body's width already added. A
+ *  door stays free: nothing within 2.5 m of a room's door is solid, so every way in stays open. */
+export function addSolids(d: District, list: readonly {x: number; z: number; r: number}[]) {
+  let n = natures.get(d); if (!n) { n = {trees: new Map(), green: new Map()}; natures.set(d, n) }
+  const doors = (d.rooms ?? []).map(r => r.door).filter(Boolean) as V[]
+  for (const t of list) {
+    if (doors.some(q => Math.hypot(q.x - t.x, q.z - t.z) < 2.5 + t.r)) continue
+    const k = cell(t.x) * 65536 + cell(t.z), b = n.trees.get(k), row = {x: t.x, z: t.z, r: t.r}
+    if (b) b.push(row); else n.trees.set(k, [row])
+  }
+}
+/** the solid round thing at this point (a trunk, a pole, a bin), or null: a step into it slides round it (sim.moveIn) */
+export function solidAt(d: District, x: number, z: number): {x: number; z: number; r: number} | null {
+  const n = natures.get(d); if (!n) return null
+  for (let i = cell(x - 1); i <= cell(x + 1); i++) for (let j = cell(z - 1); j <= cell(z + 1); j++) {
+    for (const t of n.trees.get(i * 65536 + j) ?? []) { const dx = x - t.x, dz = z - t.z; if (dx * dx + dz * dz < t.r * t.r) return t }
+  }
+  return null
+}
 /** a trunk stands here (checked in its cell and the cells around it: a trunk on a cell edge still blocks) */
 export function treeAt(d: District, x: number, z: number): boolean {
   const n = natures.get(d); if (!n) return false

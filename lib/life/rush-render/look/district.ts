@@ -12,6 +12,7 @@ import {DUSK} from './dusk'
 import {facadeMetres, flowFits, flowPieces, flowSize, flowUrl, loadFlowManifest, type FlowPiece} from './flowArt'
 import {yellowBanned} from '@/lib/brand/yellowBan'
 import {instanceProp, type PropId} from './props'
+import {addSolids} from '@/lib/life/hood/district/footprints'
 
 type V = {x: number; z: number}
 export type DistrictCtx = {
@@ -65,6 +66,9 @@ const open = (p: V[]) => (p.length > 3 && p[0]!.x === p[p.length - 1]!.x && p[0]
 export type DistrictDress = {group: THREE.Group; lamps: V[]; /** the bus on its line (sim seconds); `ride` holds it where he rides it */ update(t: number, ride?: {u: number; back: boolean} | null): void; dispose(): void}
 
 export function dressDistrict(x: DistrictCtx): DistrictDress {
+  // what is drawn at body height is also solid (footprints.addSolids): collected while the batches are laid, handed to
+  // the sim's own district (the level's, not the year-filtered copy below) at the end
+  const simDistrict = x.district; SOLIDS = []
   // a tower the city's register dates after the story's year is not on the skyline yet (Tel Aviv-Yafo layer 513, `y`)
   if (x.year != null) x = {...x, district: {...x.district, buildings: x.district.buildings.filter(b => !b.y || b.y <= x.year! || b.h < 21)}}
   const {district: d, keep} = x
@@ -277,6 +281,7 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   const bus = dressBus(x, G, d)
   dressKerbs(x, G, d)
   const smiles = dressSmiles(x, G, d)
+  addSolids(simDistrict, [...SOLIDS, ...lamps.map(l => ({x: l.x, z: l.z, r: 0.1 + BODY_R}))]); SOLIDS = null
   return {group: G, lamps, update: (t, ride) => { bus?.(t, ride ?? null); townUpdate?.({x: 0, z: 0}, t, 1 / 60); smiles(t) }, dispose() { x.scene.remove(G) }}
 }
 
@@ -286,10 +291,36 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
 
 const M4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), E3 = new THREE.Euler(), P3 = new THREE.Vector3(), S3 = new THREE.Vector3()
 type Put = {x: number; y: number; z: number; ry?: number; rx?: number; rz?: number; sx?: number; sy?: number; sz?: number}
+/** the batches a body cannot walk through (the rest stand above his head, lie flat, or are gates and barriers he passes) */
+const SOLID = new Set(['district-palm', 'district-globe-lamp', 'district-sea-wall', 'district-bench', 'district-tree', 'district-ground-pillars',
+  'district-ground-pillar-feet', 'district-ground-masts', 'district-kiosk', 'district-poster-pillar', 'district-trolley-poles', 'district-bicycles',
+  'district-rental-scooters', 'district-promenade-totem', 'district-crates', 'district-parked', 'district-bin', 'district-scooter'])
+/** half a body's width: added to every solid so that a shoulder, not the centre of him, meets it */
+const BODY_R = 0.26
+let SOLIDS: {x: number; z: number; r: number}[] | null = null
+const BB = new THREE.Box3()
+/** an instance's footprint as a row of circles along its longer side (a bench, a parked car, a wall to sit on) */
+function solidsOf(g: THREE.BufferGeometry, list: Put[]) {
+  if (!SOLIDS) return
+  if (!g.boundingBox) g.computeBoundingBox()
+  BB.copy(g.boundingBox!)
+  for (const p of list) {
+    const sx = p.sx ?? 1, sy = p.sy ?? 1, sz = p.sz ?? 1
+    if (p.y + BB.min.y * sy > 1.1 || p.y + BB.max.y * sy < 0.25) continue
+    const hx = (BB.max.x - BB.min.x) / 2 * sx, hz = (BB.max.z - BB.min.z) / 2 * sz
+    const cx = (BB.max.x + BB.min.x) / 2 * sx, cz = (BB.max.z + BB.min.z) / 2 * sz, ry = p.ry ?? 0, c = Math.cos(ry), s = Math.sin(ry)
+    const along = hx >= hz ? 'x' : 'z', long = Math.max(hx, hz), r = Math.min(hx, hz), n = Math.max(1, Math.ceil((long - r) / Math.max(0.2, r)) + 1)
+    for (let k = 0; k < n; k++) {
+      const u = n === 1 ? 0 : -(long - r) + 2 * (long - r) * k / (n - 1), lx = cx + (along === 'x' ? u : 0), lz = cz + (along === 'z' ? u : 0)
+      SOLIDS.push({x: p.x + lx * c + lz * s, z: p.z - lx * s + lz * c, r: r + BODY_R})
+    }
+  }
+}
 function batch(G: THREE.Group, keep: DistrictCtx['keep'], g: THREE.BufferGeometry, m: THREE.Material, list: Put[], shadow = false, name = ''): THREE.InstancedMesh[] {
   const made: THREE.InstancedMesh[] = []
   if (!list.length) return made
   keep(g)
+  if (SOLID.has(name)) solidsOf(g, list)
   const cells = new Map<string, Put[]>()
   for (const p of list) {
     const key = Math.floor(p.x / 96) + ':' + Math.floor(p.z / 96)

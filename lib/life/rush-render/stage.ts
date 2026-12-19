@@ -1046,6 +1046,12 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
   const body0 = level.hood ? heroBody(spec.age) : {cast: child ? 'boy' as const : spec.age < 19 ? 'teen' as const : 'father' as const, height: child ? 1.42 : 1.76, child}
   const hero = troupe ? troupe.make(body0.cast, {top: skin.p, height: body0.height, child, scarf: scarfOf, pack: 'pack' in body0 ? body0.pack : true, rank: 0}, () => figOf(heroOpts)) : figOf(heroOpts)
   let bicycle: THREE.Group | undefined, scooter: THREE.Group | undefined
+  // riding (owner, 19.12.2026): the pedals' turn, the lean into a bend, and the height of his hips when he stands (measured
+  // now and then while he walks: the saddle brings them down to it)
+  let crank = 0, lean = 0, lastHeading = 0, hipAt = 0, hipH = 0.92
+  const hipBox = new THREE.Box3()
+  const heroHip = () => hipH
+  const bikeSeat = () => { const k = heroAgeNow() < 13 ? .78 : 1, drop = Math.max(0, hipH - .84 * k); return {crank, barY: 1.0 * k + drop, barZ: .34 * k, barW: .25 * k} }
   let heroCast = body0.cast
   if (!heroCar) scene.add(hero)
   // the near crowd as people: whoever comes within a few steps gets a body of his own (the troupe draws the nearest it can afford)
@@ -1347,7 +1353,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
     if (day) { day.set(clock); if (--scanIn <= 0) { scanIn = 120; day.scan(); detail?.scan(); skipList = null; warmNew() } }
     else if (--scanIn <= 0) { scanIn = 120; warmNew() }
     detail?.update(cam.position)
-    horizon?.update(clock)
+    horizon?.update(clock); horizon?.follow(cam.position.x, cam.position.z)
     if (vt) talkT += dt
     const talkDir: TalkDir | null = vt ? {who: vt.who, mood: vt.mood, gesture: vt.gesture, you: vt.you, shot: vt.shot, beat: vt.beat, speak: vt.speak, tt: talkT} : null
     t += dt
@@ -1709,7 +1715,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
           const kicked = !!ambNow && ambNow.t - ambNow.kickAt < 0.5
           // our goal at the ground: the whole end goes up and he goes up with it, the scarf over his head (matchday audit 18.12.2026)
           if (roarK > 0.75 && sp < 0.6 && standDress && !sim.ride) pose(hero, {speed: 0, celebrate: true, scarfUp: scarfOn, joy: 1}, t, dt)
-          else pose(hero, {speed: sim.ride ? 0 : sim.stagger > 0 ? 1 : sp, effort: sim.sprinting ? 0.7 : tired ? 0.7 : 0, panting: tired, stumble: sim.stagger > 0.5, lean: sim.ride === 'bike' ? 0.19 : sim.sprinting ? 0.1 : 0, lookY: gy, gaze: gy !== 0, lookDown: gy !== 0 && child && gd < 7 ? -0.18 : 0, mood: gy !== 0 ? 'smile' : 'warm', gesture: kicked ? 'kick' : null}, t, dt)
+          else pose(hero, {cycle: sim.ride === 'bike' ? bikeSeat() : null, speed: sim.ride ? 0 : sim.stagger > 0 ? 1 : sp, effort: sim.sprinting ? 0.7 : tired ? 0.7 : 0, panting: tired, stumble: sim.stagger > 0.5, lean: sim.ride === 'bike' ? 0.19 : sim.sprinting ? 0.1 : 0, lookY: gy, gaze: gy !== 0, lookDown: gy !== 0 && child && gd < 7 ? -0.18 : 0, mood: gy !== 0 ? 'smile' : 'warm', gesture: kicked ? 'kick' : null}, t, dt)
         }
       }
       else pose(hero, {speed: sim.stagger > 0 ? 1 : sp, effort: sim.sprinting ? 0.9 : tired ? 0.7 : Math.min(sp / 9, 0.5), panting: tired, stumble: sim.stagger > 0.5, lean: sim.sprinting ? 0.1 : 0, carry: carrying, crouch: level.place === 'yard' && !sim.sprinting ? 0.55 : 0}, t, dt)
@@ -2175,14 +2181,23 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
     else cam.updateProjectionMatrix()
     troupe?.update(cam.position, talkDir ? talkFace?.fig ?? null : null, portraitQA ? undefined : {reach: lensReach(cam.near), minRank: view.film ? 2 : 1})
     if (bicycle) bicycle.visible=false
+    hero.rotation.z = 0
+    // the crank turns with the ground the wheels cover (a town bike's gear: about 5.3 m a turn of the pedals)
+    if (sim.ride === 'bike') crank = (crank + dt * sim.speed / 5.3 * Math.PI * 2) % (Math.PI * 2)
+    { let dh = sim.heading - lastHeading; dh = Math.atan2(Math.sin(dh), Math.cos(dh)); lastHeading = sim.heading
+      const want = sim.ride && dt > 0 ? Math.max(-0.32, Math.min(0.32, -(dh / dt) * sim.speed * 0.06)) : 0; lean += (want - lean) * Math.min(1, dt * 6) }
+    if (!sim.ride && hero.visible && t - hipAt > 3 && sp < 0.2) { hipAt = t; hipBox.setFromObject(hero); const H = hipBox.max.y - hipBox.min.y; if (H > 0.8 && H < 2.3) hipH = H * 0.5 }
     if (scooter) scooter.visible=false
     if (sim.ride && hero.visible && !famDriving && !busRide && !view.film && !view.arena && !talkDir && !view.ending) {
       const vehicle = sim.ride==='bike' ? (bicycle ??= wheels(false, skin.p)) : (scooter ??= wheels(true, skin.p))
       if (!vehicle.parent) scene.add(vehicle)
       vehicle.visible=true
-      vehicle.position.copy(hero.position)
-      vehicle.rotation.y=hero.rotation.y
+      vehicle.position.copy(hero.position); vehicle.position.y = stood.get(hero)?.y ?? 0
+      vehicle.rotation.y=hero.rotation.y; vehicle.rotation.z = 0
       vehicle.scale.setScalar(heroAgeNow() < 13 ? .78 : 1)
+      // sat on the saddle: the hips come down to it (a standing body's hips are higher than a bike's seat), and the bike
+      // leans into a turn the way a rider's weight takes it
+      if (sim.ride === 'bike') { const k = heroAgeNow() < 13 ? .78 : 1; hero.position.y = (stood.get(hero)?.y ?? 0) - Math.max(0, heroHip() - .84 * k); vehicle.rotation.z = lean * .6; hero.rotation.z = lean }
       if(sim.ride==='scooter') hero.position.y=(stood.get(hero)?.y ?? 0)+.15
     }
     if (famDriving || busRide) { hero.visible = false; hands.visible = false }
