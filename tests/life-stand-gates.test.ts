@@ -1,0 +1,34 @@
+/** LIFE · the two gates: family on a long side at halfway, ultras behind a goal, each on the side he comes from (rule life-stand-gates) */
+import {readFileSync} from 'node:fs'
+import {describe, expect, it} from 'vitest'
+import {gateFor, groundPitch, standGates} from '@/lib/life/hood/district/standGates'
+
+const box = [{x: -50, z: -30}, {x: 50, z: -30}, {x: 50, z: 30}, {x: -50, z: 30}]
+
+describe('the two stand gates', () => {
+  it('puts the family gate on the long side and the ultras gate at the end, toward the approach', () => {
+    const g = standGates(box, {x: 80, z: 60})!
+    expect(g.length).toBeCloseTo(100, 0); expect(g.width).toBeCloseTo(60, 0)
+    expect(Math.abs(g.family.x)).toBeLessThan(1); expect(g.family.z).toBeCloseTo(33, 0)
+    expect(g.ultras.x).toBeCloseTo(53, 0); expect(Math.abs(g.ultras.z)).toBeLessThan(1)
+    // he faces the ground walking in
+    expect(Math.cos(g.family.ry)).toBeLessThan(-0.99)
+    expect(Math.sin(g.ultras.ry)).toBeLessThan(-0.99)
+  })
+  it('finds two separate gates on both real grounds', () => {
+    for (const c of ['hapoel-tel-aviv', 'panathinaikos']) {
+      const d = JSON.parse(readFileSync(`public/life/city/${c}.json`, 'utf8')) as {groundShape: {x: number; z: number}[]; route: {x: number; z: number}[]; green: {kind: string; p: {x: number; z: number}[]}[]}
+      const pitch = groundPitch(d.groundShape, d.green)
+      expect(pitch, c).not.toBeNull()
+      const g = standGates(d.groundShape, d.route[d.route.length - 1]!, pitch)!
+      expect(g, c).not.toBeNull()
+      expect(Math.hypot(g.family.x - g.ultras.x, g.family.z - g.ultras.z), c).toBeGreaterThan(30)
+      expect(g.length, c).toBeGreaterThan(g.width)
+    }
+  })
+  it('sends Dad and a child to the family stand, the lads to the end', () => {
+    expect(gateFor({age: 9, withDad: false})).toBe('family')
+    expect(gateFor({age: 30, withDad: true})).toBe('family')
+    expect(gateFor({age: 17, withDad: false})).toBe('ultras')
+  })
+})

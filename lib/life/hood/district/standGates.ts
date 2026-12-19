@@ -1,0 +1,64 @@
+/**
+ * LIFE · THE TWO GATES (owner, 19.12.2026: "each stand has its own entrance, where it really is on the street, not a
+ * tunnel that leads to both"). From the ground's real outline (the district's `groundShape`, OpenStreetMap): the pitch
+ * runs along the outline's long axis, so the family stand's gate is on a long side, at the halfway line, and the ultras'
+ * gate is behind a goal, at an end. Of the two long sides and the two ends, the ones on the side he comes from (the walk
+ * to the ground, or the ground's door) are taken. Pure.
+ */
+export type V = {x: number; z: number}
+export type StandGate = {x: number; z: number; /** the way he faces walking in (atan2(dx, dz), the sim's heading) */ ry: number; /** the half-width of the face along the wall, metres */ span: number}
+export type StandGates = {family: StandGate; ultras: StandGate; /** the ground's middle and its long axis (unit), for the stand inside */ centre: V; axis: V; length: number; width: number}
+
+/** how far out from the wall a gate's threshold stands (the pavement in front of the turnstiles) */
+export const GATE_OUT = 3
+
+const open = (s: readonly V[]): V[] => s.length > 1 && s[0]!.x === s[s.length - 1]!.x && s[0]!.z === s[s.length - 1]!.z ? s.slice(0, -1) : [...s]
+const area = (s: readonly V[]): number => { let a = 0; for (let i = 0; i < s.length; i++) { const p = s[i]!, q = s[(i + 1) % s.length]!; a += p.x * q.z - q.x * p.z } return Math.abs(a) / 2 }
+const inside = (p: V, s: readonly V[]): boolean => { let c = false; for (let i = 0, j = s.length - 1; i < s.length; j = i++) { const a = s[i]!, b = s[j]!; if ((a.z > p.z) !== (b.z > p.z) && p.x < (b.x - a.x) * (p.z - a.z) / ((b.z - a.z) || 1e-9) + a.x) c = !c } return c }
+
+/** the playing field inside the ground: the smallest mapped `pitch` whose middle is inside the outline (the real touchlines) */
+export function groundPitch(shape: readonly V[], green: readonly {kind: string; p: readonly V[]}[]): V[] | null {
+  const ring = open(shape); let best: V[] | null = null, ba = Infinity
+  for (const g of green) { if (g.kind !== 'pitch' || g.p.length < 4) continue
+    const q = open(g.p), c = {x: q.reduce((s, p) => s + p.x, 0) / q.length, z: q.reduce((s, p) => s + p.z, 0) / q.length}, a = area(q)
+    if (inside(c, ring) && a > 2500 && a < ba) { ba = a; best = q } }
+  return best
+}
+
+/** the long axis and middle of a set of points (their principal direction) */
+function axisOf(pts: readonly V[]): {c: V; u: V} {
+  const cx = pts.reduce((s, p) => s + p.x, 0) / pts.length, cz = pts.reduce((s, p) => s + p.z, 0) / pts.length
+  let sxx = 0, szz = 0, sxz = 0
+  for (const p of pts) { const dx = p.x - cx, dz = p.z - cz; sxx += dx * dx; szz += dz * dz; sxz += dx * dz }
+  const th = 0.5 * Math.atan2(2 * sxz, sxx - szz)
+  return {c: {x: cx, z: cz}, u: {x: Math.cos(th), z: Math.sin(th)}}
+}
+
+/** `pitch` (groundPitch) gives the real touchlines; without one the outline's own long axis stands in */
+export function standGates(shape: readonly V[], from: V, pitch?: readonly V[] | null): StandGates | null {
+  const pts = open(shape)
+  if (pts.length < 3) return null
+  const ax = axisOf(pitch && pitch.length >= 4 ? open(pitch) : pts), cx = ax.c.x, cz = ax.c.z, u = ax.u, v = {x: -u.z, z: u.x}
+  let u0 = Infinity, u1 = -Infinity, v0 = Infinity, v1 = -Infinity
+  for (const p of pts) { const a = (p.x - cx) * u.x + (p.z - cz) * u.z, b = (p.x - cx) * v.x + (p.z - cz) * v.z; u0 = Math.min(u0, a); u1 = Math.max(u1, a); v0 = Math.min(v0, b); v1 = Math.max(v1, b) }
+  const mu = (u0 + u1) / 2, mv = (v0 + v1) / 2, centre = {x: cx + u.x * mu + v.x * mv, z: cz + u.z * mu + v.z * mv}
+  const length = u1 - u0, width = v1 - v0
+  // which long side and which end face the way he comes
+  const fu = (from.x - centre.x) * u.x + (from.z - centre.z) * u.z, fv = (from.x - centre.x) * v.x + (from.z - centre.z) * v.z
+  const sideV = fv >= 0 ? 1 : -1, endU = fu >= 0 ? 1 : -1
+  const gate = (n: V, half: number, span: number): StandGate => {
+    const x = centre.x + n.x * (half + GATE_OUT), z = centre.z + n.z * (half + GATE_OUT)
+    return {x, z, ry: Math.atan2(-n.x, -n.z), span}
+  }
+  return {
+    family: gate({x: v.x * sideV, z: v.z * sideV}, width / 2, length / 2),
+    ultras: gate({x: u.x * endU, z: u.z * endU}, length / 2, width / 2),
+    centre, axis: u, length, width,
+  }
+}
+
+/** which gate a night goes through: with Dad, or a child, the family stand; grown and with the lads, the end */
+export function gateFor(o: {age: number; withDad: boolean; withMates?: boolean}): 'family' | 'ultras' {
+  if (o.withDad || o.age < 14) return 'family'
+  return o.withMates === false ? 'family' : 'ultras'
+}
