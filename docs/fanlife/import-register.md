@@ -66,6 +66,7 @@ three-mesh-bvh (MIT, only if raycasts measure costly) · recast-navigation-js (M
 | three `Reflector` | a second scene render per frame: too heavy on phones; puddles keep the cheap wet sheen |
 | Sonniss GameAudioGDC | free licence forbids redistributing the raw files, and the repo is public |
 | OpenGameArt (non-CC0 items) | only items marked CC0 are taken, each URL logged |
+| CC0 footsteps and room tone for LIFE's sfx (OpenGameArt: Fantozzi sand/stone, kdd wood, subway tile; Freesound CC0) | 19.12.2026: `public/life/sfx` holds only the owner's own recordings (`tests/life-audio.test.ts`, every manifest source `maor-*`); steps per floor and room tones wait for his recordings |
 | sweriko/Horde (octahedral impostors) | WebGPU-first; LIFE runs WebGL2 on phones. The stand's instanced crowd already covers hundreds of people |
 | WIKKIwk/DrivePhysicsLab | licence not confirmed from this session; cannon-es RaycastVehicle covers the same need under MIT |
 | Mixamo | Adobe account terms forbid redistributing the files in a public repo; UAL (CC0) and CMU captures stand in |
