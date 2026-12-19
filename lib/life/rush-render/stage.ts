@@ -36,6 +36,7 @@ import {eraGrade} from '@/lib/life/hood/era'
 import {inShop, type ShopId} from '@/lib/life/hood/places/shop'
 import {dressShop, type ShopDress} from './look/shop'
 import {dressPets, type PetsDress} from './look/pets'
+import {dressStreetLife, type StreetLife} from './look/streetLife'
 import {inVenue, type VenueId} from '@/lib/life/hood/places/venue'
 import {dressVenue, type VenueDress} from './look/venue'
 import {hoodWord} from '@/lib/life/hood/words'
@@ -745,6 +746,9 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
   const people: Person[] = []
   const foldR = {x: 0, y: 0, z: 0}, foldL = {x: 0, y: 0, z: 0}
   level.walkers.forEach((w, i) => people.push({x: w.x, z: w.z0, face: Math.PI, look: w.look, mode: 'walk', idx: i, react: 0, turn: Math.PI, bubbleAt: -9}))
+  // some of the walkers walk a dog, some carry their shopping (look/streetLife.ts): the hood's streets only
+  let streetLife: StreetLife | null = null
+  if (level.hood) { try { streetLife = dressStreetLife({scene, level, keep, seed: spec.seed, night: spec.time === 'night', lite}) } catch { streetLife = null } }
   // the yard's children come from the hood's own list: the host takes them off the level's standers after school hours
   /** the street's short memory of who has just reacted to him (streetBrain.ts) */
   const brain = newBrain(), noticeSeed = spec.seed
@@ -2214,6 +2218,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
     // the crank turns with the ground the wheels cover (a town bike's gear: about 5.3 m a turn of the pedals)
     if (sim.ride === 'bike') crank = (crank + dt * sim.speed / 5.3 * Math.PI * 2) % (Math.PI * 2)
     pets?.update({x: sim.x, z: sim.z}, dt, sim.t)
+    streetLife?.update(sim.t, {x: cam.position.x, z: cam.position.z})
     { let dh = sim.heading - lastHeading; dh = Math.atan2(Math.sin(dh), Math.cos(dh)); lastHeading = sim.heading
       const want = sim.ride && dt > 0 ? Math.max(-0.32, Math.min(0.32, -(dh / dt) * sim.speed * 0.06)) : 0; lean += (want - lean) * Math.min(1, dt * 6) }
     if (!sim.ride && hero.visible && t - hipAt > 3 && sp < 0.2) { hipAt = t; hipBox.setFromObject(hero); const H = hipBox.max.y - hipBox.min.y; if (H > 0.8 && H < 2.3) hipH = H * 0.5 }
