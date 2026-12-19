@@ -9,7 +9,7 @@ import type {HomePlan} from '@/lib/life/hood/places/home'
 import {catSpot, DUBEL, TUL, dogStep, newDog, type DogState, type Pet} from '@/lib/life/hood/pets'
 
 type Keep = <T extends {dispose(): void}>(x: T) => T
-export type PetsDress = {update(hero: {x: number; z: number} | null, dt: number, t: number): void; dog(): DogState; group: THREE.Group}
+export type PetsDress = {update(hero: {x: number; z: number; view?: number} | null, dt: number, t: number): void; dog(): DogState; group: THREE.Group}
 
 const mat = (keep: Keep, hex: string, rough = 0.86) => keep(new THREE.MeshStandardMaterial({color: hex, roughness: rough, metalness: 0}))
 

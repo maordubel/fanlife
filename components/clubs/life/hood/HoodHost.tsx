@@ -237,6 +237,7 @@ const SPEAKER_ALIAS: Readonly<Record<string, string>> = {kobi: 'dad', ofir: 'mat
 export function HoodHost({club, rehearsal, owner = false, district = null, mark = null, seed = 1, time = 'dusk', clockAt, quality, reduced = false, probe, start = 'title', people = 'human', chapterAt}: HoodHostProps) {
   if(rehearsal){chapterAt=rehearsal;start='play'}
   const takeRef=useRef<HoodSave|null>(null)
+  const lookPtr = useRef<{id: number; x: number; y: number}>({id: -1, x: 0, y: 0})
   const [canRestore,setCanRestore]=useState(false)
   const discoverCity = process.env.NEXT_PUBLIC_LIFE_DIRECTION !== 'off' && !!district && (club.id==='hapoel-tel-aviv' || club.id==='panathinaikos')
   // the street with every story plan laid in once (story/play.ts): the picture is built once, the story moves through it
@@ -1690,7 +1691,7 @@ export function HoodHost({club, rehearsal, owner = false, district = null, mark 
       const raw = {x: (k.KeyD || edge.has('KeyD') || k.ArrowRight || edge.has('ArrowRight') ? 1 : 0) - (k.KeyA || edge.has('KeyA') || k.ArrowLeft || edge.has('ArrowLeft') ? 1 : 0) + stick.current.x + gx, y: (k.KeyS || edge.has('KeyS') || k.ArrowDown || edge.has('ArrowDown') ? 1 : 0) - (k.KeyW || edge.has('KeyW') || k.ArrowUp || edge.has('ArrowUp') ? 1 : 0) + stick.current.y + gy}
       edge.clear()
       rawRef.current = raw
-      steerRef.current = steerFrame(steerRef.current, raw, stageRef.current?.viewYaw() ?? Math.PI)
+      steerRef.current = steerFrame(lookPtr.current.id !== -1 ? null : steerRef.current, raw, stageRef.current?.viewYaw() ?? Math.PI)
       const {x, z} = toWorld(raw, steerRef.current.ref)
       return {x, z, sprint: !!(k.ShiftLeft || k.ShiftRight) || sprintRef.current || gRun, act: act.current}
     }
@@ -2229,6 +2230,13 @@ export function HoodHost({club, rehearsal, owner = false, district = null, mark 
     stickPaint.current = true
   }
   const onStickUp = (e: React.PointerEvent<HTMLDivElement>) => { if (e.pointerId !== stick.current.id) return; stick.current = {id: -1, ox: 0, oy: 0, x: 0, y: 0}; setStickAt(null) }
+  // the other hand turns the view (owner, 19.12.2026: walk with one thumb, look at a shop window with the other): a drag
+  // across the screen turns the lens round him (a full width is a little more than half a turn) and tips it up or down
+  const onLookDown = (e: React.PointerEvent<HTMLDivElement>) => { if (lookPtr.current.id !== -1) return; lookPtr.current = {id: e.pointerId, x: e.clientX, y: e.clientY}; (e.target as HTMLElement).setPointerCapture?.(e.pointerId) }
+  const onLookMove = (e: React.PointerEvent<HTMLDivElement>) => { const L = lookPtr.current; if (e.pointerId !== L.id) return
+    const dx = e.clientX - L.x, dy = e.clientY - L.y; L.x = e.clientX; L.y = e.clientY
+    stageRef.current?.look(-dx * 3.6 / Math.max(320, window.innerWidth), -dy * 1.4 / Math.max(480, window.innerHeight)) }
+  const onLookUp = (e: React.PointerEvent<HTMLDivElement>) => { if (e.pointerId === lookPtr.current.id) lookPtr.current = {id: -1, x: 0, y: 0} }
 
   /* what the HUD says */
   const run = runRef.current!, job = level.hood!.jobs[0] ?? null
@@ -2589,6 +2597,7 @@ export function HoodHost({club, rehearsal, owner = false, district = null, mark 
         feel={play.plan ? feelHudV : null} voice={voice} heart={heartOf(play.state)}
         album={albumNow ? {season: albumNow.season || w('hood.album.all'), n: albumNow.got, all: albumNow.all, whole: albumNow.whole} : null} onAlbum={() => go({t: 'open', to: 'album'})}
         stick={{down: onStickDown, move: onStickMove, up: onStickUp}}
+        look={{down: onLookDown, move: onLookMove, up: onLookUp}}
         hello={shell.name ? w(greetingKey(clockRef.current), {name: shell.name}) : undefined} people={Object.values(play.state.bonds).filter(n => n > 0).length} hand={hudPrefs.hand} quiet={!!pgView} reduced={reducedEff}
       />
       </div>

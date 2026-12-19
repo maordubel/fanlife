@@ -63,14 +63,19 @@ export const catSpot = (p: HomePlan) => ({x: p.rooms.living.x0 + 0.6, z: p.door.
 export const newDog = (p: HomePlan): DogState => ({...dogBed(p), face: Math.PI / 2, mode: 'lie', alone: 99, ph: 0})
 const inside = (p: HomePlan, x: number, z: number) => Object.values(p.rooms).some(r => x >= r.x0 && x <= r.x1 && z >= r.z0 && z <= r.z1)
 const blocked = (p: HomePlan, x: number, z: number) => p.things.some(t => t.h > 0.3 && x > t.x0 - 0.2 && x < t.x1 + 0.2 && z > t.z0 - 0.2 && z < t.z1 + 0.2)
-/** one step: he gets up when the hero comes in, trots to him, sits at his feet; after half a minute alone he goes back to bed */
-export function dogStep(s: DogState, p: HomePlan, hero: {x: number; z: number} | null, dt: number): DogState {
+/** one step: he gets up when the hero comes in, trots to him, sits at his feet; after half a minute alone he goes back to bed.
+ *  `view` (the lens's yaw): he sits on the lens's side of the hero's feet, a step in front of him, so the picture has him
+ *  (a phone's narrow frame lost a dog sitting at his side). */
+export function dogStep(s: DogState, p: HomePlan, hero: {x: number; z: number; view?: number} | null, dt: number): DogState {
   const here = !!hero && inside(p, hero.x, hero.z)
   const alone = here ? 0 : s.alone + dt
-  const goal = here ? hero! : alone > 30 ? dogBed(p) : null
+  let goal: {x: number; z: number} | null = here ? hero! : alone > 30 ? dogBed(p) : null, stop = here ? 1.1 : 0.05
+  if (here && hero!.view !== undefined) { const fx = hero!.x + Math.sin(hero!.view) * 0.95, fz = hero!.z + Math.cos(hero!.view) * 0.95
+    if (inside(p, fx, fz) && !blocked(p, fx, fz)) { goal = {x: fx, z: fz}; stop = 0.06 } }
   if (!goal) return {...s, alone, mode: s.mode === 'trot' ? 'sit' : s.mode, ph: s.ph + dt * 0.3}
-  const dx = goal.x - s.x, dz = goal.z - s.z, d = Math.hypot(dx, dz), stop = here ? 1.1 : 0.05
-  if (d <= stop + 0.03) return {...s, alone, mode: here ? 'sit' : 'lie', ph: s.ph + dt * 0.3, face: here ? Math.atan2(dx, dz) : s.face}
+  const dx = goal.x - s.x, dz = goal.z - s.z, d = Math.hypot(dx, dz)
+  // sitting, he looks up at the hero
+  if (d <= stop + 0.03) return {...s, alone, mode: here ? 'sit' : 'lie', ph: s.ph + dt * 0.3, face: here ? Math.atan2(hero!.x - s.x, hero!.z - s.z) : s.face}
   const v = Math.min(here ? 2.4 : 1.2, d * 2), step = Math.min(d - stop, v * dt)
   const nx = s.x + (dx / d) * step, nz = s.z + (dz / d) * step
   // furniture: slide along whichever axis is open, else wait a moment (he is a dog; he finds his way round)
