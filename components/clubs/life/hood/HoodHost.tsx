@@ -1604,7 +1604,7 @@ export function HoodHost({club, rehearsal, owner = false, district = null, mark 
   // Dad is not in the street after the empty seat (the first match after him): his figure is not drawn
   // BRIDGES asked for by the story: the chapter card of an age jump (the crane, or the scarf), and the day that turns into
   // a matchday or out of one with the paper waiting. They wait in `bridgeQ` until he is back in the street.
-  useEffect(() => { const b = beats[0]; if (b?.k !== 'chapter' || b.from === null) return
+  useEffect(() => { const b = beats[0]?.k === 'aftermath' && beats[1]?.k === 'chapter' ? beats[1] : beats[0]; if (b?.k !== 'chapter' || b.from === null) return
     const id = bridgeForAge(b.from, b.to, hasThing(playRef.current.state, 'scarf')), key = `age:${b.from}>${b.to}`
     if (id && !bridgeSeen.current.has(key)) { bridgeSeen.current.add(key); bridgeQ.current.push({id, ages: {from: b.from, to: b.to}, out: true}) } }, [beats])
   const dayNow = play.state.day, weekNow = play.state.week
@@ -2509,6 +2509,8 @@ export function HoodHost({club, rehearsal, owner = false, district = null, mark 
     kiosk={mission==='cupboard'&&atKiosk} seed={mission+'-'+cafeDay} reduced={reducedEff} save={saveRound} paid={play.state.flags['club:win']===cafeDay}
     vote={String(play.state.flags['club:vote']??'')} team={String(play.state.flags['club:team']??'')}/>
   const noteNow = beat?.k === 'aftermath' && !noteHow(play.state.flags, beat.mission) ? noteOf(beat.night ?? nights[beat.mission], club.legs?.[beat.mission]) : null
+  // one card after a mission, not two (owner, 18.12.2026: "flowing"): the time card of the chapter ahead rides on the aftermath card's foot
+  const foldBeat = beat?.k === 'aftermath' && !noteNow && beats[1]?.k === 'chapter' ? beats[1] : null, foldNext = foldBeat ? cardOf(foldBeat) : null
   const watchAns = beat?.k === 'watch' ? watchForNight(club.id, beat.night) : null
   const giverMarks: MapGiver[] = (() => { const g = giversOf(play), ppl = level.hood!.people; return [...(g.main ? [{id: g.main, kind: 'main' as const}] : []), ...g.side.map(id => ({id, kind: 'side' as const}))].flatMap(x => { const p = ppl.find(q => q.id === x.id); return p ? [{id: x.id, x: p.x, z: p.z, kind: x.kind, label: `${names[x.id] ?? ''} · ${w(x.kind === 'main' ? 'story.map.next' : 'story.map.side')}`, letter: x.kind === 'main' ? '!' : '·'}] : [] }) })()
 
@@ -2665,7 +2667,7 @@ export function HoodHost({club, rehearsal, owner = false, district = null, mark 
       {/* the note (note.ts): before the card of a chapter whose night was a second leg, he holds the note and turns it over */}
       {beat && beat.k === 'aftermath' && noteNow && <NoteCard w={w} note={noteNow} date={slateDate} onDone={how => { const st = playRef.current.state, who = how === 'written' ? 'dad' : 'mate'
         setPlay({...playRef.current, state: {...st, flags: {...st.flags, [noteFlag(beat.mission)]: how}, bonds: {...st.bonds, [who]: (st.bonds[who] ?? 0) + 1}}}); cue('pickup'); window.setTimeout(persist, 0) }} />}
-      {beat && beat.k !== 'watch' && !(beat.k === 'aftermath' && noteNow) && !(beat.k === 'stage-end' && beat.stage === 'adult' && wayHomeNow(play.state.flags)) && cardOf(beat) && <StoryCard key={`${beat.k}-${beats.length}`} extra={beat.k==='aftermath'?archiveBreak(beat.mission,(beat.night??nights[beat.mission])?.on??null):null} view={cardOf(beat)!} onGo={nextBeat} onRemember={beat.k === 'aftermath' ? () => { const st = playRef.current.state; setPlay({...playRef.current, state: {...st, flags: {...st.flags, [`memory:${beat.mission}`]: true}}}); cue('stamp-new'); window.setTimeout(persist, 0) } : undefined} reduced={reducedEff} />}
+      {beat && beat.k !== 'watch' && !(beat.k === 'aftermath' && noteNow) && !(beat.k === 'stage-end' && beat.stage === 'adult' && wayHomeNow(play.state.flags)) && cardOf(beat) && <StoryCard key={`${beat.k}-${beats.length}`} extra={beat.k==='aftermath'?<>{archiveBreak(beat.mission,(beat.night??nights[beat.mission])?.on??null)}{foldNext && <aside className={css.lgStoryNext} data-life="hood-story-next"><small>{foldNext.kicker}</small><b>{foldNext.title}</b>{foldNext.lines[0] && <p>{foldNext.lines[0]}</p>}</aside>}</>:null} view={cardOf(beat)!} onGo={foldNext ? () => { setBeats(b => b.slice(1)); nextBeat() } : nextBeat} onRemember={beat.k === 'aftermath' ? () => { const st = playRef.current.state; setPlay({...playRef.current, state: {...st, flags: {...st.flags, [`memory:${beat.mission}`]: true}}}); cue('stamp-new'); window.setTimeout(persist, 0) } : undefined} reduced={reducedEff} />}
       {gameOn && screen === 'playing' && !playAct && <PitchBar w={w} canPass={!gameRef.current?.passed} onPass={pitchPass} onShoot={pitchShoot} />}
       {standZone === 'walkway' && <TerraceBar onPulse={(section, level) => { terraceCue.current = {time: performance.now() / 1000, section, level} }} voice={voiceRef} key={liveM.current?.key ?? `w${play.state.week}d${play.state.day}`} w={w} seed={(play.state.week * 31 + play.state.age) >>> 0} assist={reducedEff} reduced={reducedEff} paused={screen !== 'playing' || !!playAct} onEnd={terraceEnd} onCue={k => cue(k === 'miss' ? 'close' : k === 'beat' ? 'click' : 'objective')} />}
       {standZone === 'tunnel' && screen === 'playing' && !playAct && (() => {
