@@ -254,6 +254,12 @@ void main() {`).replace('#include <map_fragment>', `#include <map_fragment>
       const x=b.x0+.09,z=b.z1-.29,h=y+b.h
       put(binding,{x0:x,x1:x+.31,z0:z,z1:z+.22},h,h+.035)
       put(cream,{x0:x+.006,x1:x+.305,z0:z+.01,z1:z+.21},h+.035,h+.041)
+      // A half-filled sticker page. Leave one outline empty.
+      for(let i=0;i<4;i++){
+        const sx=x+.032+i*.065
+        put(i===3?fabric:binding,{x0:sx,x1:sx+.052,z0:z+.115,z1:z+.19},h+.041,h+.045)
+        put(cream,{x0:sx+.005,x1:sx+.047,z0:z+.123,z1:z+(i===3 ? .183 : .135)},h+.045,h+.048)
+      }
       put(darkM,{x0:x+.05,x1:x+.22,z0:z+.06,z1:z+.072},h+.041,h+.054).rotation.y=.24
     }
     if(b.id==='counter'){
