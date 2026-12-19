@@ -6,6 +6,7 @@
  * a gap for a gate, grass or stone underfoot, the pitch its white lines. Plain boxes are ONE instanced mesh.
  */
 import * as THREE from 'three'
+import {roomCut, type CutRoom} from './roomCut'
 import {surfaceMaterial} from './surfaces'
 import {CUT_WALL} from './home'
 import {placeProp, type Face, type PropId, type PropPlace} from './props'
@@ -21,7 +22,7 @@ export type VenueCtx = {
   banned: (hex: string) => boolean
   /** the words over the door (the place's own name) */ sign: string
 }
-export type VenueDress = {cut(on: boolean, instant?: boolean): void; lights: THREE.PointLight[]}
+export type VenueDress = {cut: CutRoom; lights: THREE.PointLight[]}
 
 /** each place's own palette: walls, floor, trim (the club's colour only where a supporter would put it) */
 const LOOK: Record<string, {wall: string; floor: string; trim: string; kind: 'boards' | 'tiles' | 'concrete'; warm: boolean}> = {
@@ -273,6 +274,56 @@ export function dressVenue(c: VenueCtx): VenueDress {
   }
   for (const t of p.things) prop(t)
 
+  // A full-width joinery wall. The service shelf joins the two loose trays at the box office.
+  if(p.id==='cafe'||p.id==='ticket'){
+    const room=p.rooms[0]!, back=d>0?room.z1:room.z0, x=(room.x0+room.x1)*.5
+    const panel=(col:string,u:number,out:number,width:number,depth:number,lo:number,hi:number)=>
+      at(col,x+u,back-d*out,width,depth,y+lo,y+hi)
+    const board=(u:number,h:number,w:number,height:number,lines:string[],bg:string,fg:string)=>{
+      const cv=document.createElement('canvas');cv.width=512;cv.height=256
+      const g=cv.getContext('2d')!
+      g.fillStyle=bg;g.fillRect(0,0,512,256);g.strokeStyle=fg;g.lineWidth=4;g.strokeRect(10,10,492,236)
+      g.textAlign='center';g.fillStyle=fg
+      lines.forEach((s,i)=>{g.font=i?'600 33px Georgia':'900 55px Georgia';g.fillText(s,256,lines.length===1?145:75+i*62,466)})
+      const tex=keep(new THREE.CanvasTexture(cv));tex.colorSpace=THREE.SRGBColorSpace
+      const m=new THREE.Mesh(keep(new THREE.PlaneGeometry(w,height)),keep(std('#ffffff',{map:tex,roughness:.86})))
+      m.position.set(x+u,y+h,back-d*.095);m.rotation.y=d>0?Math.PI:0;scene.add(m)
+      panel('#503c30',u,.043,w+.07,.084,h-height/2-.035,h+height/2+.035)
+    }
+    if(p.id==='ticket'){
+      panel('#423b37',0,.19,2.1,.37,.09,1.04)
+      panel('#807269',0,.365,2.18,.59,1.017,1.098)
+      for(const side of [-1,1]) panel('#4d4946',side*.64,.22,.07,.17,1.1,2.2)
+      panel('#584e49',0,.22,1.36,.17,2.1,2.19)
+      panel('#273641',0,.11,1.25,.04,1.1,2.12)
+      board(0,2.46,1.52,.41,['TICKETS'],'#283942','#efe6cf')
+      board(1.28,1.68,.94,.62,['ADMISSION','FAMILY','TERRACE'],'#314a49','#eee9db')
+    }else{
+      for(let j=0;j<32;j++)panel(j%2?'#704936':'#78523c',(j-15.5)*.216,.026,.209,.042,.11,1.09)
+      panel('#473328',0,.062,6.98,.12,1.09,1.17)
+      board(2,2.16,1.73,.98,['CAFÉ','Coffee   ·   Tea','Lemonade'],'#25423b','#f2e7d2')
+      board(0,2.18,1.86,.41,[c.skin.initials||'MATCH DAY'],club,'#f8f2e3')
+      for(const h of [1.38,1.98]){
+        panel('#50382b',-2,.135,1.94,.27,h,h+.055)
+        for(let i=0;i<8;i++){
+          const u=-2.79+i*.226,col=['#415548','#6a372b','#426063','#99684e'][i%4]!,high=h+.22+(i%3)*.035
+          panel(col,u,.15,.099,.098,h+.055,high)
+          panel(col,u,.15,.046,.048,high,high+.077)
+          panel('#e6d7bd',u,.205,.08,.016,h+.09,h+.167)
+        }
+      }
+      // Saucer and espresso cup by the folded paper, clear of the tea service.
+      const table=p.things.find(t=>t.shape==='table')
+      if(table){
+        const u=table.x1-.27,z=(table.z0+table.z1)*.5
+        for(const [rad,h,base,col] of [[.096,.014,.781,'#eee9df'],[.052,.085,.795,'#faf6e9'],[.042,.006,.88,'#442d22']] as const){
+          const cup=new THREE.Mesh(keep(new THREE.CylinderGeometry(rad,rad*.86,h,14)),keep(std(col,{roughness:.28})))
+          cup.position.set(u,y+base+h/2,z);scene.add(cup)
+        }
+      }
+    }
+  }
+
   /* the room itself (dressing, not props: no spot is added): skirting round the walls, a darker painted dado to the
      shoulder, a rug under the middle of a warm room, a plant in its light corner, the lamp hanging over it */
   for (const r of p.rooms) { if (r.open) continue
@@ -335,16 +386,7 @@ export function dressVenue(c: VenueCtx): VenueDress {
   const mainM = pack(boxes)
   packed = list => { let i = 0; for (const b of list) { if (b.gone) continue; mainM.setMatrixAt(i, b.m); mainM.setColorAt(i, b.c); i++ } mainM.count = i; mainM.instanceMatrix.needsUpdate = true; if (mainM.instanceColor) mainM.instanceColor.needsUpdate = true }
   const ceilM = pack(ceil), frontM = pack(front); frontM.userData.role = 'cut'; ceilM.userData.role = 'cut'
-  const parts = front.map(b => { const pos = new THREE.Vector3(), rot = new THREE.Quaternion(), sc = new THREE.Vector3(); b.m.decompose(pos, rot, sc); return {pos, rot, sc, y0: pos.y - sc.y / 2, h: Math.min(sc.y, CUT_WALL)} })
-  // the walls sink as he walks in and rise as he walks out (0.35 s, eased), never a pop (owner, 15.12.2026: "improve the way
-  // one enters the other screens"); called every frame, it writes only while it moves
-  let cutK = 0, cutAt = 0
-  const sinkStep = (on: boolean, instant = false) => { const now = performance.now(), dt = cutAt && !instant ? Math.min(0.1, (now - cutAt) / 1000) : 1; cutAt = now
-    const want = on ? 1 : 0; if (cutK === want) return null; cutK = Math.abs(want - cutK) < 0.01 ? want : cutK + Math.sign(want - cutK) * Math.min(Math.abs(want - cutK), dt / 0.35)
-    return cutK * cutK * (3 - 2 * cutK) }
-  const mm = new THREE.Matrix4(), pv = new THREE.Vector3(), sv = new THREE.Vector3()
-  const cut = (on: boolean, instant = false) => { const e = sinkStep(on, instant); if (e === null) return; ceilM.visible = e < 0.5; for (const o of hung) o.visible = e < 0.5
-    parts.forEach((q, i) => { const h = q.sc.y + (q.h - q.sc.y) * e; frontM.setMatrixAt(i, mm.compose(pv.set(q.pos.x, q.y0 + h / 2, q.pos.z), q.rot, sv.set(q.sc.x, h, q.sc.z))) }); frontM.instanceMatrix.needsUpdate = true }
+  const cut = roomCut(frontM,[ceilM,...hung],y,CUT_WALL)
   // lit by the stage's one interior light while he is inside (no light of its own)
   const lights: THREE.PointLight[] = []
   return {cut, lights}

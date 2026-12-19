@@ -99,7 +99,7 @@ export function terraceSeason(c: StandCtx) {
   const fg=texture.getContext('2d')!
   fg.fillStyle=red;fg.fillRect(0,0,512,320);fg.fillStyle=ivory
   fg.fillRect(0,47,512,23);fg.fillRect(0,250,512,23)
-  fg.textAlign='center';fg.font='italic 900 142px Arial';fg.fillText(skin.initials,256,209,452)
+  fg.textAlign='center';fg.font='italic 900 142px Arial';fg.fillText(skin.initials || (c.pilotClub==='panathinaikos'?'ΠΑΟ':c.pilotClub==='hapoel-tel-aviv'?'HTA':'LIFE'),256,209,452)
   const cloth=keep(new T.CanvasTexture(texture));cloth.colorSpace=T.SRGBColorSpace
   const flagMat=keep(new T.MeshStandardMaterial({map:cloth,side:T.DoubleSide,roughness:.9,emissive:red,emissiveIntensity:.07}))
   const textiles=[flagMat]
@@ -430,12 +430,23 @@ export function terraceSeason(c: StandCtx) {
       }
       if(mode<2)for(let j=0;j<5;j++)part('block',side*19,floor+1.5+j*.31,near+2.46,27,.016,.018,steel)
     }
-    // Corner sectors link the side banks to the far curve.
-    for(const side of [-1,1])for(let i=0;i<8;i++){
-      const a=(i+.5)*pi/16
-      const radius=run*.5
-      card(radius*.23,length,side*(apron+radius*Math.sin(a)),bottom+rise/2,back-radius*Math.cos(a),rake-pi/2,-side*a)
+    // Continuous corner banks. Interpolate the crowd once across each arc, rather than
+    // drawing the entire opposite crowd again in every narrow sector.
+    const verts:number[]=[],uv:number[]=[],indices:number[]=[]
+    for(const side of [-1,1]) for(const end of [-1,1]){
+      const z=end<0?back:near+2
+      for(let j=0;j<=16;j++){
+        const a=j*pi/32,i=verts.length/3,dx=side*Math.sin(a),dz=end*Math.cos(a)
+        verts.push(side*apron+dx*.02,bottom,z+dz*.02,side*apron+dx*run,rim,z+dz*run)
+        uv.push(j/52,0,j/52,1)
+        if(j)indices.push(i-2,i-1,i,i,i-1,i+1)
+      }
     }
+    bowlGeo.dispose()
+    bowlGeo.setAttribute('position',new T.Float32BufferAttribute(verts,3))
+    bowlGeo.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
+    bowlGeo.setIndex(indices);bowlGeo.computeVertexNormals();bowlGeo.computeBoundingSphere()
+    const corners=new T.Mesh(bowlGeo,bank);corners.userData.noMirror=true;root.add(corners)
     if(!modern)for(let i=-9;i<=9;i++){
       const h=5+rand()*7,z=back-run-9-rand()*6
       part('block',i*6,h/2-1,z,6,h,7,choice(['#625c5c','#514d51','#7c736a']))

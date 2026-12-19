@@ -10,6 +10,7 @@
  * the shirts are planes that take the real kit drawings when the host hands them over (`setShirts`).
  */
 import * as THREE from 'three'
+import {roomCut, type CutRoom} from './roomCut'
 import {surfaceMaterial} from './surfaces'
 import {placeProp} from './props'
 import {CUT_WALL} from './home'
@@ -29,7 +30,7 @@ export type ShopCtx = {
 }
 export type ShopDress = {
   /** the real kit drawings for the hangers, the window stands and the display stand (oldest first) */ setShirts(urls: readonly string[]): void
-  /** he is inside: the ceiling off, the front cut down so the one lens sees in */ cut(on: boolean, instant?: boolean): void
+  /** he is inside: the ceiling off, the front cut down so the one lens sees in */ cut: CutRoom
   /** the shirt he has taken off its hanger (a preview): that hanger hangs empty until it goes back (bible §21) */ held(url: string | null): void
   lights: THREE.PointLight[]
 }
@@ -111,6 +112,8 @@ export function dressShop(c: ShopCtx): ShopDress {
   for (let k = 0; k < 5; k++) { const x = L.x0 + 0.8 + k * 0.85; bx('#9aa0a6', {x0: x - 0.4, x1: x + 0.4, ...zr(inward(back, -0.06), inward(back, -0.04))}, y + 2.3, y + 2.33); shirtsAt.push({x, y: y + 1.95, z: inward(back, -0.1), face: d > 0 ? Math.PI : 0, w: 0.66}) }
   // the window stands and the display stand: a torso on a pole, a shirt on each
   for (const s of p.stands) { at('#2b2f3a', s.x, s.z, 0.05, 0.05, y, y + 1.05); at('#d9d4ca', s.x, s.z, 0.42, 0.22, y + 1.05, y + 1.65, s.face); shirtsAt.push({x: s.x + Math.sin(s.face) * 0.12, y: y + 1.35, z: s.z + Math.cos(s.face) * 0.12, face: s.face, w: 0.7}) }
+  // A return side on the mannequin: the entrance and the street both see a dressed torso.
+  for(const s of p.stands) shirtsAt.push({x:s.x-Math.sin(s.face)*.122,y:y+1.35,z:s.z-Math.cos(s.face)*.122,face:s.face+Math.PI,w:.7})
   // Three low plinths, with a reveal between the stone base and the timber top.
   for(const s of p.stands){
     at('#343339',s.x,s.z,.72,.56,y,y+.11)
@@ -202,7 +205,7 @@ export function dressShop(c: ShopCtx): ShopDress {
   { const b = thing('bench'); bx(timber, b, y + 0.4, y + 0.46); for (const x of [b.x0 + 0.1, b.x1 - 0.15]) bx('#2b2f3a', {x0: x, x1: x + 0.05, z0: b.z0, z1: b.z1}, y, y + 0.4) }
   // FAN LIFE's pennants under the ceiling and the fanzine rack by the door (GOLD_REF_04/05)
   if (fan) {
-    for (let i = 0; i < 9; i++) at(PENNANTS[i % PENNANTS.length]!, L.x0 + 1.2 + i * 1.3, inward(fz, 6 + (i % 2) * 2.5), 0.9, 0.04, top - 1.0, top - 0.2, 0)
+    for (let i = 0; i < 9; i++) { const x=L.x0+1.2+i*1.3,z=inward(fz,6); for(let j=0;j<5;j++)at(PENNANTS[i%PENNANTS.length]!,x,z,.48-.09*j,.024,top-.24-.088*j,top-.15-.088*j); at('#514638',x,z,1.31,.026,top-.16,top-.13) }
     for (let k = 0; k < 4; k++) at(PENNANTS[(k + 2) % PENNANTS.length]!, L.x0 + 0.55, inward(fz, 1.6 + k * 0.32), 0.03, 0.26, y + 0.6 + (k % 2) * 0.4, y + 0.95 + (k % 2) * 0.4)
   }
   // the track lights: rails under the ceiling with heads on them
@@ -223,34 +226,47 @@ export function dressShop(c: ShopCtx): ShopDress {
     sw.position.set((f.x0 + f.x1) / 2, y + 2.5, inward(fz, 11.0)); sw.rotation.y = d > 0 ? Math.PI : 0; scene.add(sw) }
   /* the shirts: one plane each, a plain colour until the kit drawings arrive */
   const shirtGeo = keep(new THREE.PlaneGeometry(1, 1)), shirts: THREE.Mesh[] = []
-  const plain = keep(new THREE.MeshStandardMaterial({color: club, roughness: 0.8, side: THREE.DoubleSide}))
-  for (const s of shirtsAt) { const m = new THREE.Mesh(shirtGeo, plain); m.scale.set(s.w, s.w, 1); m.position.set(s.x, s.y, s.z); m.rotation.y = s.face; scene.add(m); shirts.push(m) }
+  // Give the window a sewn silhouette even offline. The archive art replaces it on load.
+  const blanks = [club,second,fan?'#384d70':club].map((body,i)=>{
+    const cv=document.createElement('canvas');cv.width=256;cv.height=256
+    const g=cv.getContext('2d')!, trim=i===1?club:second
+    g.fillStyle=body;g.beginPath();g.moveTo(98,12);g.lineTo(35,34);g.lineTo(5,104)
+    g.lineTo(48,123);g.lineTo(62,95);g.lineTo(58,241);g.quadraticCurveTo(128,251,198,241)
+    g.lineTo(194,95);g.lineTo(208,123);g.lineTo(251,104);g.lineTo(221,34);g.lineTo(158,12)
+    g.quadraticCurveTo(128,38,98,12);g.fill();g.clip()
+    g.fillStyle=trim
+    if(i===2)for(let k=0;k<4;k++)g.fillRect(73+k*32,0,13,256)
+    g.fillRect(0,231,256,5);g.fillRect(157,65,17,20)
+    g.strokeStyle=trim;g.lineWidth=9;g.beginPath();g.arc(128,10,31,0,Math.PI);g.stroke()
+    for(const side of [-1,1]){
+      g.beginPath();g.moveTo(128+side*72,107);g.lineTo(128+side*122,86);g.stroke()
+    }
+    const shade=g.createLinearGradient(55,0,202,0)
+    for(const t of [0,.28,.7,.95]){shade.addColorStop(t,'rgba(24,16,19,.23)');shade.addColorStop(t+.05,'rgba(24,16,19,0)')}
+    g.fillStyle=shade;g.fillRect(0,0,256,256)
+    const map=keep(new THREE.CanvasTexture(cv));map.colorSpace=THREE.SRGBColorSpace
+    return keep(new THREE.MeshStandardMaterial({map,alphaTest:.32,roughness:.86,side:THREE.DoubleSide}))
+  })
+  for (const s of shirtsAt) { const m = new THREE.Mesh(shirtGeo, blanks[shirts.length%3]!); m.scale.set(s.w, s.w, 1); m.position.set(s.x, s.y, s.z); m.rotation.y = s.face; scene.add(m); shirts.push(m) }
   const loader = new THREE.TextureLoader(), made: THREE.Material[] = [], urlOf: string[] = []
   const setShirts = (urls: readonly string[]) => {
     if (!urls.length) return
     for (const m of made) m.dispose(); made.length = 0
     const byUrl = new Map<string, THREE.MeshStandardMaterial>()
     shirts.forEach((m, i) => { const u = urls[i % urls.length]!; urlOf[i] = u; let mm = byUrl.get(u)
-      if (!mm) { const t = loader.load(u); t.colorSpace = THREE.SRGBColorSpace; mm = new THREE.MeshStandardMaterial({map: t, transparent: true, alphaTest: 0.05, roughness: 0.8, side: THREE.DoubleSide}); byUrl.set(u, mm); made.push(mm) }
+      if (!mm) { const t = keep(loader.load(u,undefined,undefined,()=>{
+        shirts.forEach((shirt,j)=>{if(urlOf[j]===u && shirt.material===mm)shirt.material=blanks[j%3]!})
+      })); t.colorSpace = THREE.SRGBColorSpace; mm = new THREE.MeshStandardMaterial({map: t, transparent: true, alphaTest: 0.05, roughness: 0.8, side: THREE.DoubleSide}); byUrl.set(u, mm); made.push(mm) }
       m.material = mm })
   }
 
   /* the front cut down and the ceiling off while he is inside */
-  const parts = front.map(b => { const pos = new THREE.Vector3(), rot = new THREE.Quaternion(), sc = new THREE.Vector3(); b.m.decompose(pos, rot, sc); return {pos, rot, sc, y0: pos.y - sc.y / 2, h: Math.min(sc.y, CUT_WALL)} })
-  // the walls sink as he walks in and rise as he walks out (0.35 s, eased), never a pop (owner, 15.12.2026: "improve the way
-  // one enters the other screens"); called every frame, it writes only while it moves
-  let cutK = 0, cutAt = 0
-  const sinkStep = (on: boolean, instant = false) => { const now = performance.now(), dt = cutAt && !instant ? Math.min(0.1, (now - cutAt) / 1000) : 1; cutAt = now
-    const want = on ? 1 : 0; if (cutK === want) return null; cutK = Math.abs(want - cutK) < 0.01 ? want : cutK + Math.sign(want - cutK) * Math.min(Math.abs(want - cutK), dt / 0.35)
-    return cutK * cutK * (3 - 2 * cutK) }
-  const mm = new THREE.Matrix4(), pv = new THREE.Vector3(), sv = new THREE.Vector3()
-  const cut = (on: boolean, instant = false) => { const e = sinkStep(on, instant); if (e === null) return; ceilM.visible = signM.visible = e < 0.5
-    parts.forEach((q, i) => { const h = q.sc.y + (q.h - q.sc.y) * e; frontM.setMatrixAt(i, mm.compose(pv.set(q.pos.x, q.y0 + h / 2, q.pos.z), q.rot, sv.set(q.sc.x, h, q.sc.z))) }); frontM.instanceMatrix.needsUpdate = true }
+  const cut = roomCut(frontM,[ceilM,signM],y,CUT_WALL)
 
   /* lit by the stage's one interior light, moved here while he is inside (no light of its own: every light costs every
      material in the street) */
   const lights: THREE.PointLight[] = []
   // the first hanger with that drawing goes empty (the window stands keep theirs: those are the display)
-  const held = (url: string | null) => { let done = false; shirts.forEach((m, i) => { const hide = !!url && !done && urlOf[i] === url && i < shirts.length - p.stands.length; if (hide) done = true; m.visible = !hide }) }
+  const held = (url: string | null) => { let done = false; shirts.forEach((m, i) => { const hide = !!url && !done && urlOf[i] === url && i < shirts.length - 2*p.stands.length; if (hide) done = true; m.visible = !hide }) }
   return {setShirts, cut, held, lights}
 }

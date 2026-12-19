@@ -136,7 +136,7 @@ export function venuePlan(id: VenueId, x0: number, frontZ: number, dir: 1 | -1):
     for (let i = 0; i < n - back - side; i++) slots.push({u: u0 + room.w - m, v: v + 1.2 + ((room.d - 2.2) * (i + 0.5)) / Math.max(1, n - back - side), face: -Math.PI / 2})
     room.props.forEach((p, i) => {
       const shape = shapeOf(p.object), setting = id==='flat_luxury' && room.room==='Living room' && p.object==='table' ? [5.36,2.1,5.36,1.14] as const : settings[id]?.[p.object.toLowerCase()]
-      const s = setting ? {u:u0+setting[0], v:v+setting[1], face:inward+Math.PI} : shape === 'door' ? {u: W / 2, v: v + 0.25, face: inward} : slots[i]!
+      const s = setting ? {u:u0+setting[0], v:v+setting[1], face:shape==='window'||shape==='wall'||shape==='clock' ? inward : inward+Math.PI} : shape === 'door' ? {u: W / 2, v: v + 0.25, face: inward} : slots[i]!
       const at = P(s.u, s.v), big = shape === 'table' || shape === 'counter' ? [1.4, 0.8] : shape === 'sofa' ? [1.8, 0.8] : shape === 'tall' ? [1.2, 0.45] : shape === 'bench' ? [1.6, 0.45] : shape === 'tree' || shape === 'fountain' ? [1.0, 1.0] : shape === 'goal' ? [2.0, 0.6] : [0.5, 0.5]
       // a box along the wall it stands against: long side along the wall
       const along = Math.abs(Math.sin(s.face)) > 0.5, w = along ? big[1]! : big[0]!, dd = along ? big[0]! : big[1]!
