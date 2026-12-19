@@ -39,6 +39,7 @@ import {pathSceneOf} from '@/lib/life/hood/story/script/paths'
 import {ACTS} from '@/lib/life/hood/story/script/types'
 import {challengeFor} from '@/lib/life/hood/story/challenge/table'
 import {wayAct} from '@/lib/life/hood/story/way-acts'
+import {GIVERS, byOf, giverKeys} from '@/lib/life/hood/story/givers'
 import {MOMENTS, momentFlag} from '@/lib/life/hood/story/moments'
 import {DRAMAS, dramaFlag} from '@/lib/life/hood/story/drama'
 import type {Drama} from '@/lib/life/hood/story/drama/types'
@@ -120,6 +121,10 @@ export type Ledger = {
   duplicates: {what: string; ids: string[]}[]
   wants: {who: string; issue: string}[]
   orphanLocals: {id: string; club: string}[]
+  /** a club the owner parked (decision 1, 19.12.2026): its scenes stay written, no track, not a hole */
+  parked: {club: string; reads: string[]; scenes: string[]}[]
+  /** who asks for the missions (givers.ts): asker → missions, and the top four's share */
+  givers: {spread: Record<string, number>; topFour: number; total: number}
 }
 
 /* ───────────── small helpers ───────────── */
@@ -139,7 +144,7 @@ function missionReads(m: Mission): string[] {
 }
 /** a drama's condition reads `keep:<id>` (the Box) and `bond:<who>` (a bond) apart from flags (drama/index.ts) */
 const dramaFlagReads = (d: Drama): string[] => [...condFlags(d.needs), ...d.choices.flatMap(c => [...condFlags(c.needs), ...fxReads(c.fx), ...fxReads(c.short?.fx)])].filter(f => !f.startsWith('keep:') && !f.startsWith('bond:'))
-const dramaSets = (d: Drama): string[] => [dramaFlag(d.id), ...d.choices.flatMap(c => [...fxFlags(c.fx), ...fxFlags(c.short?.fx), ...(c.mem ? [`mem:${d.who}:${c.mem}`] : []), ...(c.presence || c.short?.presence ? [`pres:${d.id}`] : [])])]
+const dramaSets = (d: Drama): string[] => [dramaFlag(d.id), ...d.choices.flatMap(c => [...fxFlags(c.fx), ...fxFlags(c.short?.fx), ...(c.mem ? [`mem:${d.who}:${c.mem}`] : []), ...(c.presence || c.short?.presence ? [`pres:${d.id}`] : []), ...(c.presence === 'inside' || c.short?.presence === 'inside' ? ['pres:inside'] : [])])]
 const dramaKeeps = (d: Drama): string[] => d.choices.flatMap(c => [...fxKeeps(c.fx), ...fxKeeps(c.short?.fx)])
 const sceneSets = (s: {id: string; picks: readonly {fx: {flag?: [string, string | boolean]}}[]}): string[] => [sceneFlag(s.id), ...s.picks.flatMap(p => (p.fx.flag ? [p.fx.flag[0]] : []))]
 
@@ -238,7 +243,10 @@ export function buildLedger(): Ledger {
   const PRECISE = /^(story:done:|story:how:|story:met:|dr:|pres:|mem:|scene:|track:[a-z-]+$|heist:|bio:opens:|path:open:|moment:)/
   const settable = memo(f => staticSets.has(f) || (!PRECISE.test(f) && (inCode(f) || byTemplate(f))))
   const live = (by: string, f: string) => !anyOnly(f, by) || anyLists.filter(l => l.by === by && l.flags.includes(f)).every(l => !l.flags.some(settable))
-  const danglingReads = [...readers].filter(([f]) => !settable(f)).map(([flag, by]) => ({flag, readBy: [...by].filter(b => live(b, flag)).sort()})).filter(d => d.readBy.length).sort((a, b) => a.flag.localeCompare(b.flag))
+  /** the owner parked these clubs' own scenes (OWNER-QUESTIONS 1, 19.12.2026): no track yet, kept, not a hole */
+  const PARKED = new Set(['dinamo-zagreb', 'union-berlin'])
+  const parkedRead = (f: string) => /^track:/.test(f) && PARKED.has(f.slice(6))
+  const danglingReads = [...readers].filter(([f]) => !settable(f) && !parkedRead(f)).map(([flag, by]) => ({flag, readBy: [...by].filter(b => live(b, flag)).sort()})).filter(d => d.readBy.length).sort((a, b) => a.flag.localeCompare(b.flag))
   const dormant = [...readers].filter(([f]) => !settable(f)).filter(([f, by]) => [...by].some(b => !live(b, f))).map(([f]) => f).sort()
   const DANGLING = new Set(danglingReads.map(d => d.flag))
   const deadFlags = [...staticSets].filter(f => !readers.has(f) && !inCode(f) && !byTemplate(f) && !/^(story:how:|story:met:|story:done:|dr:|pres:|scene:)/.test(f)).sort()
@@ -279,7 +287,7 @@ export function buildLedger(): Ledger {
   const scopes = TRACKS.map(t => new Set(clubScope(t.club).MINE.map(m => m.id)))
   const inOneLife = (d: {what: string; ids: string[]}) => [...new Set(scopes.map(sc => d.ids.filter(id => sc.has(id))).filter(x => x.length > 1).map(x => JSON.stringify(x)))].map(x => ({what: d.what, ids: JSON.parse(x) as string[]}))
   const duplicates = [...dupOf('same title', m => words(`story.m.${m.id}.title`)), ...dupOf('same offer', m => words(`story.m.${m.id}.offer`)),
-    ...dupOf('same beat (age, giver, place, act)', m => { const a = actsOf(m).filter(x => !x.startsWith('skill:')); return m.kind === 'standing' || m.prep || !a.length ? undefined : `${m.age} · ${m.giver} · ${m.place} · ${a.sort().join('+')}` })]
+    ...dupOf('same beat (age, giver, place, act)', m => { const a = actsOf(m).filter(x => !x.startsWith('skill:')); return m.kind === 'standing' || m.prep || !a.length ? undefined : `${m.age} · ${byOf(m)} · ${m.place} · ${a.sort().join('+')}` })]
     .flatMap(inOneLife).sort((a, b) => a.what.localeCompare(b.what) || a.ids.join().localeCompare(b.ids.join()))
 
   /* the characters' wants (castBook.ts): one want, said once */
@@ -292,14 +300,22 @@ export function buildLedger(): Ledger {
     else if (/ — and |; | and also |, and for /.test(w)) wants.push({who: c.id, issue: `two wants in one line: “${w}”`})
     else if ((wantCount.get(w) ?? 0) > 1) wants.push({who: c.id, issue: `the same want as another person: “${w}”`})
   }
-  // the four in the street give most of the story and have no line of want on file (castBook.ts holds the cast book's people only)
+  // every one who asks for a mission (givers.ts) has a want, a tic and a voice on file: the street's four in story words, the cast in the cast book
   const givers = new Map<string, number>()
-  for (const m of MISSIONS) givers.set(m.giver, (givers.get(m.giver) ?? 0) + 1)
-  for (const [who, n] of [...givers].sort()) if (!CAST_BOOK.some(c => c.id === who)) wants.push({who, issue: `gives ${n} missions; no want on file (castBook.ts has no entry)`})
+  for (const m of MISSIONS) givers.set(byOf(m), (givers.get(byOf(m)) ?? 0) + 1)
+  for (const [who, n] of [...givers].sort()) {
+    const g = GIVERS.find(x => x.id === who)
+    const k = g ? giverKeys(who) : undefined
+    if (!k) wants.push({who, issue: `gives ${n} missions; not in givers.ts`})
+    else for (const [part, key] of Object.entries(k)) if (!words(key)) wants.push({who, issue: `gives ${n} missions; no ${part} line (${key})`})
+  }
+  const spread = Object.fromEntries([...givers].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])))
+  const total = MISSIONS.length, topFour = [...givers.values()].sort((a, b) => b - a).slice(0, 4).reduce((a, b) => a + b, 0)
 
   /* the club's own scenes written for a club with no track: no life on that club starts with its flag */
   const tracked = new Set(TRACKS.map(t => t.club))
-  const orphanLocals = LOCALS.filter(c => !tracked.has(c.club)).map(c => ({id: c.id, club: c.club}))
+  const orphanLocals = LOCALS.filter(c => !tracked.has(c.club) && !PARKED.has(c.club)).map(c => ({id: c.id, club: c.club}))
+  const parked = [...PARKED].sort().map(club => ({club, reads: [...readers.keys()].filter(f => f === `track:${club}`), scenes: LOCALS.filter(c => c.club === club).map(c => c.id)}))
 
   /* who reads a flag back (later nodes and the engine) */
   const callbacksOf = (m: Mission): string[] => {
@@ -388,7 +404,7 @@ export function buildLedger(): Ledger {
       if (m.kind === 'main') { const ix = spineIx.get(m.id); const nx = ix !== undefined ? SPINE[ix + 1] : undefined; if (nx) for (const id of nx) if (!next.includes(id)) next.unshift(id) }
       const fx = [...m.aftermath, ...(m.complication?.choices ?? []).flatMap(c => c.effects), ...(m.close?.choices ?? []).flatMap(c => c.effects)]
       return {
-        order: i + 1, id: m.id, kind: kindOf(m), stage: m.stage, age: m.age, year, place: m.place, giver: st ? `${st.giver[0]} (${st.giver[1]})` : chapterOf(m.id)?.giver ? `${chapterOf(m.id)!.giver[0]} (${m.giver})` : m.giver, day: m.day,
+        order: i + 1, id: m.id, kind: kindOf(m), stage: m.stage, age: m.age, year, place: m.place, giver: st ? `${st.giver[0]} (${st.giver[1]})` : chapterOf(m.id)?.giver ? `${chapterOf(m.id)!.giver[0]} (${m.giver})` : byOf(m) !== m.giver ? `${byOf(m)} (${m.giver})` : m.giver, day: m.day,
         source: src.file, lines: src.lines,
         question: offer === undefined ? null : one(offer),
         verbs: m.approaches.map(a => { const c = challengeFor(m, a.id), w = wayAct(m, a.id); return `${a.id}${w ? ` [${w.act}]` : ''}${c ? ` (${c.kind}${c.kind === 'play' ? `:${c.skill}` : ''})` : ''}${a.needs ? ' *gated*' : ''}` }),
@@ -410,10 +426,10 @@ export function buildLedger(): Ledger {
     }
     return {club, born: t.born, lang, rows, dramas: DR.length, counts, gaps: gapsOf(rows, counts, lang, [
       ...duplicates.filter(d => d.ids.every(id => ids.has(id))).map(d => ({w: 95, cat: 'duplicate', t: `two beats one life meets twice: ${d.ids.map(x => `\`${x}\``).join(' and ')} (${d.what})`})),
-      ...(street.length ? [{w: 75, cat: 'want', t: `the street's four (${street.map(x => x.who).join(', ')}) give ${street.reduce((n, x) => n + Number(/gives (\d+)/.exec(x.issue)?.[1] ?? 0), 0)} missions with no written want (one want, tic, voice per character: work plan item 10)`}] : []),
+      ...(street.length ? [{w: 75, cat: 'want', t: `${[...new Set(street.map(x => x.who))].join(', ')} ask for missions with a line missing (one want, tic, voice per giver: rule life-story-variety)`}] : []),
     ])}
   })
-  return {clubs, deadFlags, danglingReads, dormant, noHook, missingWords, actsUnregistered, actsWithoutScene, duplicates, wants, orphanLocals}
+  return {clubs, deadFlags, danglingReads, dormant, noHook, missingWords, actsUnregistered, actsWithoutScene, duplicates, wants, orphanLocals, parked, givers: {spread, topFour, total}}
 }
 
 /** the top gaps by what the player meets: a blocked spine chapter first, then blocked club nights, then the rest */
@@ -473,6 +489,8 @@ export function renderLedger(l: Ledger): Record<string, string> {
     `- **Missions with no hook line** (no \`.offer\`): ${l.noHook.length}`, `- **Missions with on-screen lines with no words:** ${l.missingWords.length}`,
     `- **Acts referenced but not registered:** ${l.actsUnregistered.length}${l.actsUnregistered.length ? ` (${l.actsUnregistered.map(a => a.act).join(', ')})` : ''}`,
     `- **Duplicate / overlapping beats:** ${l.duplicates.length}`, `- **Characters with no single clear want:** ${l.wants.length}`,
+    `- **Who asks:** ${Object.keys(l.givers.spread).length} people ask for ${l.givers.total} missions; the top four ask ${l.givers.topFour} (${Math.round(100 * l.givers.topFour / l.givers.total)}%)`,
+    `- **Parked by the owner** (written, no track yet, not a hole): ${l.parked.map(p => `${p.club} (${p.scenes.join(', ')})`).join('; ') || 'none'}`,
   ]
   for (const c of l.clubs) {
     const k = c.counts
@@ -508,5 +526,5 @@ if (process.argv[1] && /ledger\.ts$/.test(process.argv[1])) {
   for (const [f, t] of Object.entries(renderLedger(l))) writeFileSync(path.join(OUT_DIR, f), t)
   if (process.argv.includes('--baseline')) writeFileSync(BASELINE_FILE, `${JSON.stringify(baselineOf(l), null, 1)}\n`)
   for (const c of l.clubs) console.log(`${c.club}: ${c.counts.nodes} nodes, ${c.counts.implemented} implemented, ${c.counts.mapped} mapped, ${c.counts.blocked} blocked, ${c.counts.walked} walked, ${c.counts.miniGames} with a mini-game`)
-  console.log(`dangling ${l.danglingReads.length} · dead ${l.deadFlags.length} · no hook ${l.noHook.length} · missing words ${l.missingWords.length} · acts unregistered ${l.actsUnregistered.length} · duplicates ${l.duplicates.length} · wants ${l.wants.length} · orphan locals ${l.orphanLocals.length}`)
+  console.log(`dangling ${l.danglingReads.length} · dead ${l.deadFlags.length} · no hook ${l.noHook.length} · missing words ${l.missingWords.length} · acts unregistered ${l.actsUnregistered.length} · duplicates ${l.duplicates.length} · wants ${l.wants.length} · orphan locals ${l.orphanLocals.length} · givers ${Object.keys(l.givers.spread).length} (top four ${l.givers.topFour}/${l.givers.total})`)
 }

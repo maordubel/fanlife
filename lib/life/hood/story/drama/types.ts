@@ -72,4 +72,6 @@ export type Drama = {
   titleKey?: string
   lines: DLine[]
   choices: DChoice[]
+  /** an ask (ask.ts): this person offers a mission that is his to ask; the ways are its approaches, `body` the street person who carries it */
+  ask?: {mission: string; body: import('../../types').PersonId; approaches: readonly string[]}
 }
