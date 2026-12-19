@@ -172,6 +172,20 @@ export function dressSchool(c: SchoolCtx): {lights: THREE.PointLight[]; /** the 
     const a = 6 + Math.floor(rnd() * 4), b2 = 7 + Math.floor(rnd() * 3), n1 = 120 + Math.floor(rnd() * 80), n2 = 40 + Math.floor(rnd() * 50)
     g.fillText(`${a} × ${b2} = ${a * b2}`, 26, 46); g.fillText(`${n1} + ${n2} =`, 26, 92); g.fillText(`${a * b2} ÷ ${a} = ${b2}`, 26, 138)
     g.beginPath(); g.moveTo(150, 100); g.lineTo(210, 100); g.stroke()
+    // A child's tournament bracket squeezed into the margin of the maths lesson.
+    g.save()
+    g.globalAlpha=.61
+    g.translate(255,57)
+    g.rotate(-.07)
+    g.beginPath()
+    for(const row of [0,48]){
+      g.moveTo(0,row); g.lineTo(32,row); g.lineTo(32,row+24); g.lineTo(0,row+24)
+      g.moveTo(32,row+12); g.lineTo(61,row+12)
+    }
+    g.moveTo(61,12); g.lineTo(61,60); g.moveTo(61,36); g.lineTo(85,36)
+    g.stroke()
+    g.fillText('?',86,45)
+    g.restore()
     // in the corner, where the teacher has not looked: a team, in the shape every boy knows
     g.globalAlpha = 0.75; g.strokeRect(372, 26, 118, 140); g.beginPath(); g.moveTo(372, 96); g.lineTo(490, 96); g.stroke(); g.beginPath(); g.arc(431, 96, 16, 0, 6.3); g.stroke()
     for (const [fx, fy] of [[431, 154], [392, 132], [418, 136], [444, 136], [470, 132], [392, 106], [418, 110], [444, 110], [470, 106], [416, 76], [446, 76]] as const) { g.beginPath(); g.arc(fx, fy, 4, 0, 6.3); g.fill() }
