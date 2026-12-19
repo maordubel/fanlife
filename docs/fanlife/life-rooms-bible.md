@@ -44,7 +44,10 @@ Sources: the room sweep of 19.12.2026 (file:line references in the PR), `lib/lif
 | **Own flat** (cheap, average or luxury), **own place** | Venue doors | Close rig | Moving out at 21–25 | Props | **Gap**: the room is not his yet | His own home | Next: after moving out he wakes there. His scarf, shirt frame and stubs move with him |
 | **Bus** | Stop and shelter | Ride prompt | Pilot route | — | — | Travel | Live (pilot clubs) |
 
-## The new room: the Swap Room (FAN LIFE store, back room)
+## The new room: the Swap Room (FAN LIFE store, back room) — shipped 19.12.2026
+
+Shipped: the FAN LIFE store's fitting-room curtain opens the Swap Room (`lib/life/hood/swapRoom.ts`, `ShopModal` mode `swap`). This club's seasons from his closet hang on the rail, and he can wear any whose season the story has reached (the wardrobe marks it "Your own, the real one"). Seasons still ahead are shown, not worn. Other clubs are counted on the visitors' rail. Swap status and the number of people who want a shirt show on each one. From 18, "Hang one up for swap" leaves for `/kits/closet` after a real save. Still to come: the neon sign and the curtain dressing in 3D, the game shirt offered to the closet (`haveGame`), and matches pinned to the rail.
+
 
 - **Where:** at the back of the FAN LIFE store, through a curtain with a neon "SWAP" sign. It is open from his first visit, and the reveal line says what it is.
 - **What it is:** his real closet from fanlife.site, hung on rails. These are the shirts he owns and has logged on the site.
@@ -63,7 +66,7 @@ Sources: the room sweep of 19.12.2026 (file:line references in the PR), `lib/lif
 
 ## Order of work
 1. **Shipped in this round:** the first-visit reveal and the door, for every room and every club.
-2. The Swap Room (wear from the real closet; listings and matches as links).
+2. ~~The Swap Room~~ (done: wear from the real closet, link out to swap).
 3. ~~The ticket office sells the week's match~~ (done). The gate greets a ticket-holder.
 4. The move-out home becomes his real home.
 5. The club shop in the owner's reference layout. The FAN LIFE store's season timeline wall.
