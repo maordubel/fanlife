@@ -1373,8 +1373,12 @@ function dressSeats(x: DistrictCtx, G: THREE.Group, seats: StreetSeats) {
   })
   const chairBoxes = batch(G, keep, new THREE.BoxGeometry(1, 1, 1), std(old ? '#6a4a30' : '#ece9e2'), chairs, !x.lite, 'district-seat')
   realPieces(G, keep, chairId, chairBoxes, chairs, 'district-seat', {shadow: !x.lite})
-  const tableBoxes = batch(G, keep, new THREE.CylinderGeometry(0.5, 0.5, 1, 14), std(old ? '#7a5a3c' : '#e6e2da'), tables, !x.lite, 'district-cafe-table')
-  realPieces(G, keep, 'round-table', tableBoxes, tables, 'district-cafe-table', {shadow: !x.lite, ...(old ? {} : {tint: '#e6e2da', tintK: 0.5})})
+  // the bistro table: a round top on one stem and a weighted foot (a unit tall, scaled to the café's 0.74 m), the top wood
+  // before 1990 and white enamel after, the stem dark metal
+  const top = new THREE.CylinderGeometry(0.5, 0.5, 0.05, 20).translate(0, 0.475, 0), foot = new THREE.CylinderGeometry(0.26, 0.3, 0.03, 16).translate(0, -0.485, 0)
+  batch(G, keep, top, std(old ? '#7a5a3c' : '#eeebe4', {roughness: old ? 0.6 : 0.35}), tables, !x.lite, 'district-cafe-table')
+  batch(G, keep, new THREE.CylinderGeometry(0.045, 0.05, 0.95, 8), std('#2b2f36', {metalness: 0.6, roughness: 0.4}), tables, false, 'district-cafe-stem')
+  batch(G, keep, foot, std('#2b2f36', {metalness: 0.6, roughness: 0.4}), tables, false, 'district-cafe-foot')
   batch(G, keep, new THREE.CylinderGeometry(1, 1, 1, 6), std('#d8d4cc', {metalness: 0.4, roughness: 0.4}), poles)
   // canvas in the beach's own colours: faded red, blue and cream, never yellow
   const CANVAS = ['#c8553d', '#3d6fb4', '#efe6d4']

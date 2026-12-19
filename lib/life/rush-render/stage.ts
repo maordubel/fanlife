@@ -812,7 +812,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
   }
   const standOn = (o: THREE.Object3D, dt: number, snap = false) => {
     let c = stood.get(o); const first = !c
-    if (!c || Math.abs(c.x - o.position.x) + Math.abs(c.z - o.position.z) > 0.1) { c = {x: o.position.x, z: o.position.z, y: groundAt(o.position.x, o.position.z)}; stood.set(o, c) }
+    if (!c || Math.abs(c.x - o.position.x) + Math.abs(c.z - o.position.z) > 0.1) { c = {x: o.position.x, z: o.position.z, y: o.userData.onPave ? 0 : groundAt(o.position.x, o.position.z)}; stood.set(o, c) }
     o.position.y = first || snap ? c.y : o.position.y + (c.y - o.position.y) * Math.min(1, dt * 12)
   }
   type FigOpts = Parameters<typeof makeFigure>[2] & {drop?: readonly string[]; /** a cast-book person: his own face (castWear.ts) */ face?: string; glasses?: boolean; own?: {square?: boolean; moustache?: boolean; hair2?: boolean}}
@@ -1434,7 +1434,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
           xf = extras[i] = cw ? lookFig({...p.look, cap: cw.cap ?? p.look.cap, beard: cw.beard ?? p.look.beard, scarf: cw.scarf ?? p.look.scarf, grey: false,
               hex: {...p.look.hex, ...Object.fromEntries(Object.entries({hair: cw.hair, top: cw.top, pants: cw.pants}).filter(([, hx]) => hx && !bannedColour(hx, skin)))}},
             {rank: 1, cast: cw.body, own: {square: cw.specs === 'square', moustache: cw.moustache, hair2: cw.hair2}, female: /^(mother|grandmother|girl)/.test(cw.body), scale: cw.height / 1.87, face: p.cast!.id, glasses: !!cw.glasses, pack: false})
-            : lookFig(p.look, {rank: 3, child: p.look.size < 0.86 || undefined, pack: false}); scene.add(xf) }
+            : lookFig(p.look, {rank: 3, child: p.look.size < 0.86 || undefined, pack: false}); if (p.sit) xf.userData.onPave = true; scene.add(xf) }
         if (xf) {
           if(p.cast && d2 < 110 && lookRows.length && spec.skin==='hapoel-tel-aviv'){
             const actor=storyLook(p.cast.id,heroAgeNow(),spec.skin,lookRows)
@@ -1475,7 +1475,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
       const chat = hoodMode && p.mode === 'stand' && !sing && Math.sin(t * 0.55 + i * 1.3) > 0.45
       pose(tmpl, {speed: v, sit: p.sit, scarfUp: sing || bd === 'sing' || (!hoodMode && p.react > 0.6 && p.mode !== 'rival'), joy: p.mode === 'rival' ? 0 : standing || p.react > 0 ? 1 : 0.2, talk: !hoodMode && p.react > 0, speak: chat ? 1 : undefined, effort: p.mode === 'rival' ? 0.7 : 0,
         gesture: chat ? (i % 3 === 0 ? 'open' : i % 3 === 1 ? 'laugh' : null) : hoodMode && p.react > 0.8 && (bd ? bd === 'wave' : i % 3 === 0) ? 'lift' : null, mood: hoodMode && p.mode !== 'rival' ? (bd === 'away' || bd === 'glare' ? 'neutral' : Math.abs(p.hy) > 0.15 ? 'smile' : chat ? 'laugh' : 'warm') : undefined, lookY: p.hy, gaze: Math.abs(p.hy) > 0.1}, t, 0)
-      if (hoodMode && Math.abs(pGx[i]! - p.x) + Math.abs(pGz[i]! - p.z) > 0.3) { pGx[i] = p.x; pGz[i] = p.z; pGy[i] = groundAt(p.x, p.z) }
+      if (hoodMode && Math.abs(pGx[i]! - p.x) + Math.abs(pGz[i]! - p.z) > 0.3) { pGx[i] = p.x; pGz[i] = p.z; pGy[i] = p.sit ? 0 : groundAt(p.x, p.z) } // (a sitter is on his chair on the pavement, never on a doorstep beside it)
       tmpl.position.set(p.x, hoodMode ? pGy[i]! : p.mode === 'stand' ? Math.abs(Math.sin(t * 3 + i)) * 0.05 : 0, p.z); tmpl.rotation.y = p.turn
       const sc = p.look.size * kidK; tmpl.scale.set(sc, sc, sc)
       tmpl.updateMatrixWorld(true)
