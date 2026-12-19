@@ -36,7 +36,7 @@ export type DistrictCtx = {
  * on the waterline. No texture, no extra draw.
  */
 export function seaMaterial(town: string): THREE.MeshStandardMaterial {
-  const m = new THREE.MeshStandardMaterial({color: town === 'tlv' ? '#3f7f9a' : '#2f5f7a', roughness: 0.14, metalness: 0.2, polygonOffset: true, polygonOffsetFactor: -3})
+  const m = new THREE.MeshStandardMaterial({color: town === 'tlv' ? '#3f7f9a' : '#2f5f7a', roughness: 0.14, metalness: 0.2, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -3})
   const time = {value: 0}; m.userData.time = time
   const shallow = new THREE.Color(town === 'tlv' ? '#5fb3b8' : '#4f9aa8'), deep = new THREE.Color(town === 'tlv' ? '#1f5577' : '#1b4466')
   m.onBeforeCompile = sh => {
@@ -166,13 +166,18 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
     if (c.length < 2) continue
     let nx = 0, nz = 0; for (let i = 1; i < c.length; i++) { nx += -(c[i]!.z - c[i - 1]!.z); nz += c[i]!.x - c[i - 1]!.x }
     const L = Math.hypot(nx, nz) || 1, ox = nx / L * 3000, oz = nz / L * 3000
-    const ring = [...c, ...[...c].reverse().map(q => ({x: q.x + ox, z: q.z + oz}))]
-    const tri = THREE.ShapeUtils.triangulateShape(ring.map(q => new THREE.Vector2(q.x, q.z)), []), pos: number[] = [], idx: number[] = []
-    for (const q of ring) pos.push(q.x, -0.05, q.z)
-    for (const t of tri) idx.push(t[0]!, t[2]!, t[1]!)
-    const g = keep(geo(pos, ring.flatMap(q => [q.x / 40, q.z / 40]), idx))
+    // one strip per stretch of coast, each pushed straight out to sea: a wavy coastline never folds the water back over
+    // the land (one polygon of the whole coast did, and its triangles lay on streets inland: HaKovshim, 19.12.2026)
+    const pos: number[] = [], uv: number[] = [], idx: number[] = [], shore: number[] = []
+    for (let i = 0; i + 1 < c.length; i++) {
+      const a = c[i]!, b = c[i + 1]!, k = pos.length / 3
+      for (const [q, out] of [[a, 0], [b, 0], [{x: b.x + ox, z: b.z + oz}, 1], [{x: a.x + ox, z: a.z + oz}, 1]] as const) { pos.push(q.x, -0.05, q.z); uv.push(q.x / 40, q.z / 40); shore.push(out) }
+      const cross = (b.x - a.x) * oz - (b.z - a.z) * ox
+      if (cross > 0) idx.push(k, k + 2, k + 1, k, k + 3, k + 2); else idx.push(k, k + 1, k + 2, k, k + 2, k + 3)
+    }
+    const g = keep(geo(pos, uv, idx))
     // how far out each vertex lies (0 on the waterline, 1 at the horizon): the shallows, the foam and the deep read from it
-    g.setAttribute('shore', new THREE.Float32BufferAttribute(ring.map((_, i) => i < c.length ? 0 : 1), 1))
+    g.setAttribute('shore', new THREE.Float32BufferAttribute(shore, 1))
     const sea = new THREE.Mesh(g, keep(seaMaterial(x.town)))
     sea.name = 'district-sea'; sea.receiveShadow = true; G.add(sea); seas.push(sea)
   }
