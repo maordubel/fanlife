@@ -14,6 +14,7 @@ import type {Mission, StoryStep} from './types'
 import type {ActId} from './script/types'
 import {CHALLENGES} from './challenge/table'
 import {actAfterSay} from './script'
+import {byOf, giverById} from './givers'
 
 export type WayAct = {act: ActId; /** the index in the way's steps after which it opens */ at: number; v?: string}
 
@@ -34,9 +35,13 @@ export const CHAPTER_ACTS: Readonly<Record<string, ActId | Readonly<Record<strin
   'the-empty-seat': 'keepsake-give', 'dads-cupboard': 'drawer-pull', 'the-bucket': 'coin-count', 'nobody-went-home': 'encore-beat',
   'no-reserved-place': 'find-my-people', 'handed-on': 'keepsake-give', 'the-key': 'three-yeses', 'who-holds-the-tickets': 'ticket-desk',
   'the-way-home': 'dads-pace',
-  // growing up (grownup.ts): until the car is driven on the street's own roads (lib/life/hood/drive), each lesson plays a route
-  'drive-car-park': 'four-journeys', 'drive-the-street': 'four-journeys', 'drive-the-lights': 'platform-run', 'drive-the-theory': 'ticket-desk',
-  'drive-the-test': 'four-journeys', 'drive-the-retest': 'four-journeys', 'drive-own-car': 'coin-count',
+  // growing up (grownup.ts): until the car is driven on the street's own roads (lib/life/hood/drive), each lesson plays its own
+  // game (owner, 19.12.2026, ledger question 6): the cockpit drill in the empty car park, Dad's pace on the street, the lights'
+  // timing, the theory at the desk, the routes of the test, and the four mirrors that failed him, on the retest
+  'drive-car-park': 'pocket-check', 'drive-the-street': 'dads-pace', 'drive-the-lights': 'platform-run', 'drive-the-theory': 'ticket-desk',
+  'drive-the-test': 'four-journeys', 'drive-the-retest': 'four-sightlines', 'drive-own-car': 'coin-count',
+  // GOLD EXTRA: Amit's arts page (teen.ts)
+  'the-arts-page': {'read-it': 'fanzine-deadline', 'print-room': 'print-room', 'sign-it': 'programme-hunt'},
   'move-out': 'pocket-check', 'move-up-square': 'drawer-pull', 'move-up-across': 'drawer-pull', 'move-down': 'coin-count',
 }
 /** a chapter's act that is a card act plays this variant of it */
@@ -71,8 +76,15 @@ function alreadyPlays(m: Pick<Mission, 'id'>, approach: {id: string; steps: read
   return approach.steps.some(s => s.do === 'talk' && !!actAfterSay(s.say))
 }
 
-/** the game a way plays, and after which of its steps it opens (null: the way plays already, or has no steps) */
+/** the game a way plays, and after which of its steps it opens (null: the way plays already, or has no steps). A word with
+ *  the one who asks plays a game of HIS world (owner, 19.12.2026: "every character in the mini-games too": Amit the fanzine,
+ *  the ultras the banner and the drum, Efi the hall; `givers.ts → acts`) */
 export function wayAct(m: Pick<Mission, 'id' | 'approaches' | 'giver'>, approachId: string): WayAct | null {
+  return wayActBy(m, approachId, byOf(m))
+}
+/** the same, as the body that carries it would play it (the asker's map is generated from this: no loop) */
+export const bodyWayAct = (m: Pick<Mission, 'id' | 'approaches' | 'giver'>, approachId: string): WayAct | null => wayActBy(m, approachId, m.giver)
+function wayActBy(m: Pick<Mission, 'id' | 'approaches' | 'giver'>, approachId: string, by: string): WayAct | null {
   const a = m.approaches.find(x => x.id === approachId)
   if (!a || !a.steps.length || alreadyPlays(m, a)) return null
   const steps = a.steps
@@ -87,7 +99,12 @@ export function wayAct(m: Pick<Mission, 'id' | 'approaches' | 'giver'>, approach
     return {act, at, ...(v ? {v} : {})}
   }
   const key = `${m.id}/${approachId}`
-  const list = step.do === 'collect' ? BY_ITEM[step.item] : step.do === 'reach' ? BY_PLACE[step.at] : BY_WHO[step.who] ?? BY_WHO[m.giver]
+  // a cast person who asks plays his own game on the first way that plays (every mission he asks carries one of his
+  // games); on the other ways, a word with the body that carries it is a word with him
+  const g = by !== m.giver ? giverById(by) : null
+  const firstWay = m.approaches.find(x => x.steps.length && !alreadyPlays(m, x))?.id === approachId
+  const asker = g && ((g.kind === 'cast' && firstWay) || (step.do === 'talk' && step.who === m.giver)) ? g.acts : undefined
+  const list = asker?.length ? asker : step.do === 'collect' ? BY_ITEM[step.item] : step.do === 'reach' ? BY_PLACE[step.at] : BY_WHO[step.who] ?? BY_WHO[m.giver]
   if (!list?.length) return null
   return {act: pickOf(list, key), at}
 }

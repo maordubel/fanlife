@@ -1,5 +1,308 @@
 # LIFE — THE MASTER SCRIPT · Raja Casablanca · part 2
 
+#### The Stall on the Way · `gig-seeds-route-a5-first` · age 7–8 (2014)
+
+*At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:seeds-route`
+  > *You've done this one today. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a5-first`
+  > *Someone's already on it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *A crate on a stool, brown paper bags, and a whole street walking one way. “Stand here and shout. I'll be back.”*
+  - **Job: sell seeds to people walking to the match. — up to 1 coin · about 30 min** `do` · mini-game “The window”
+  - **Not now.** `later`
+
+#### The neighbour from the third floor · `gig-shopping-neighbour-a4-shirt` · age 7–8 (2014)
+
+*At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:shopping-neighbour`
+  > *You've done that today already. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a4-shirt`
+  > *Someone's already doing it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *Two cloth bags, one with a watermelon. She didn't say thanks at first, she said “hold it from underneath”.*
+  - **Job: “Need a hand? That's heavy.” — up to 1 coin · about 20 min** `do` · mini-game “The route”
+  - **Not now.** `later`
+
+#### The neighbour from the third floor · `gig-shopping-neighbour-a5-first` · age 7–8 (2014)
+
+*At The corner · source THE WORKER `dialogue` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `gig:shopping-neighbour`
+  > *You've done that today already. There's more tomorrow.*
+
+- **Branch 2** — when: has `work:paid:a5-first`
+  > *Someone's already doing it today. Come back next time.*
+
+- **Branch 3** — when: always
+  > *Two cloth bags, one with a watermelon. She didn't say thanks at first, she said “hold it from underneath”.*
+  - **Job: “Need a hand? That's heavy.” — up to 1 coin · about 20 min** `do` · mini-game “The route”
+  - **Not now.** `later`
+
+#### Dad · `kobi-a4` · age 7–8 (2014)
+
+*With Dad · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on Dad for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `a4:kobi`
+  > **Dad:** “We talked about this. Before seven, he said?”
+
+- **Branch 2** — when: always
+  > **Dad:** “Still on about that shirt?”
+  - **“I'm buying it.”** `buying` → the life remembers `wk:a4:kobi` · the life remembers `wk:a4:kobi-knows` · Dad: fondness +1
+    > *He nodded. From him, that's a compliment.*
+  - **“I've nearly got it.”** `almost` → the life remembers `wk:a4:kobi` · the life remembers `wk:a4:kobi-knows` · Dad: fondness +1
+    > *“Nearly's a lot,” he said, and went back to the paper.*
+  - **“Forget it.”** `leave` → the life remembers `wk:a4:kobi` · the life remembers `wk:a4:kobi-knows`
+    > *He forgot it. But he'd seen the empty tin on the bed.*
+
+#### Dad · `kobi-a5` · age 7–8 (2014)
+
+*With Dad · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on Dad for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `a5:kobi-left`
+  > *The car's not here. The oil stain on the tarmac is still wet.*
+
+- **Branch 2** — when: has `a5:fathers`
+  > **Dad:** “That's mine.”
+  > *He didn't tell you to take it off. He rolled your sleeve up a third time, without looking at you, and opened the door.*
+  - On opening: Dad: fondness +1 · Dad remembers: wore my shirt
+
+- **Branch 3** — when: has `a5:plain`
+  > **Dad:** “Fine. Next year.”
+  > *He said it too short, like someone who'd already worked out what it costs and didn't want you to see him working it out.*
+  - On opening: Dad: trust +1
+
+- **Branch 4** — when: `life:a5:shirt` is `stained`
+  > **Dad:** “What's that on the crest?”
+  > *He licks his thumb and rubs the stain, once. It doesn't come off. He smiles on the side of his mouth Mum can't see.*
+  > **Dad:** “Tell your mum it's from the match. It's not a lie, it's just early.”
+  - On opening: Dad: fondness +1 · Dad remembers: saw the shirt
+
+- **Branch 5** — when: `life:a5:shirt` is `lent`
+  > **Dad:** “Why's it wet down the back?”
+  > *You explain about Youssef. He doesn't ask any more. He winds the car window down, “so it dries on the way”.*
+  - On opening: Dad: fondness +1 · Dad remembers: saw the shirt
+
+- **Branch 6** — when: has `a5:dressed`
+  > *He looked at the shirt. A second too long. Then he opened the door.*
+  - On opening: Dad: fondness +1 · Dad remembers: saw the shirt
+
+- **Branch 7** — when: always
+  > **Dad:** “You're coming like that? Go and get dressed. I said a quarter of an hour, and a quarter of an hour is a quarter of an hour.”
+
+#### Dad · `kobi-a5-gate` · age 7–8 (2014)
+
+*With Dad · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on Dad for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: `life:a1:scarf` is `held` and none of (has `a5:scarf-again`)
+  > **Dad:** “Stand next to me, don't move. If you lose me — here, by this railing. Not at another gate.”
+  > *His scarf hangs right in front of your eyes. The same scratchy wool. Without thinking you grab an end, like on his shoulders back then.*
+  > **Dad:** “Still remember, eh?”
+  - On opening: the life remembers `wk:a5:scarf-again` · Dad: fondness +1
+
+- **Branch 2** — when: always
+  > **Dad:** “Stand next to me, don't move. If you lose me — here, by this railing. Not at another gate.”
+  - On opening: Dad: fondness +1
+
+#### Youssef · `ofir-a5` · age 7–8 (2014)
+
+*With Youssef · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on Youssef for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `a5:street-done`
+  > **Youssef:** “Go on, your dad's beeping. Shout for me too.”
+
+- **Branch 2** — when: has `own:shirt85`
+  > **Youssef:** “Whoa. Yours? Really yours?”
+  > **Karim:** “It's two sizes too big for him.”
+  > **Youssef:** “Shh. Amine — let me try it on. Just a minute.”
+  - **“No. It's mine.”** `keep` → the life remembers `wk:a5:street-done` · the life remembers `wk:life:a5:shirt` = kept · Youssef: fondness +1
+    > *Youssef shrugged. “Tight-arse.” Then, quieter: “Nice.”*
+  - **“Just a minute.”** `lend` → the life remembers `wk:a5:street-done` · the life remembers `wk:life:a5:shirt` = lent · Youssef: fondness +1 · Youssef: trust +1 · Youssef remembers: wore your shirt
+    > *Youssef ran a whole lap round the bin in it, arms in the air, shouting names. He gave it back sweaty down the back and said “thanks” like a grown-up.*
+  - **Have one kick with them. In the shirt.** `ball` → the life remembers `wk:a5:street-done` · the life remembers `wk:life:a5:shirt` = stained · Youssef: fondness +1
+    > *One kick, one fall — and a smear of dust on your belly, right on the crest. You shook it. It stayed.*
+
+- **Branch 3** — when: has `a5:fathers`
+  > **Karim:** “That's your dad's? It comes down to your knees.”
+  > **Youssef:** “Shh. That's the best one on the street. Amine, don't roll it up any more. Like that.”
+  - On opening: the life remembers `wk:a5:street-done` · Youssef: fondness +1
+
+- **Branch 4** — when: always
+  > **Youssef:** “You're going like that? No red?”
+  > *He takes a red wool string with a pompom off his neck, a little kid's scarf, and holds it out.*
+  - **Take it.** `take` → the life remembers `wk:a5:street-done` · the life remembers `wk:life:a5:shirt` = ofir-scarf · Youssef: fondness +1 · Youssef remembers: lent me red
+    > *“Give it back after.” He didn't mean for you to give it back.*
+  - **“No need.”** `no` → the life remembers `wk:a5:street-done`
+
+#### Fatima · `rachel-a4` · age 7–8 (2014)
+
+*With Fatima · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on Fatima for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `a4:gave`
+  > **Fatima:** “I'll pay you back. Every coins. You hear me?”
+
+- **Branch 2** — when: has `a4:tin` and `life:a2:home` is `truth`
+  > **Fatima:** “I won't lie to you, same as you didn't lie to me about the bread. There's not much in the purse this week.”
+  > *She isn't asking. She's just saying, and closing the purse slowly.*
+  - **Hold on to your pocket and say nothing.** `keep` → the life remembers `wk:a4:kept`
+    > *She closed the purse without a sound. The coins in your pocket are heavier than they were.*
+  - **Count half out on the table. Six.** `half` (only when holds at least 1 coins) → the life remembers `wk:a4:half` · the life remembers `wk:a4:kept` · -1 coins · Fatima: fondness +1 · Fatima: trust +1 · Fatima remembers: gave half
+    > *Six coins, one by one. She didn't count them. Now the shirt's six away, and Driss shuts at seven.*
+  - **“Whatever's left after the shirt — it's yours.”** `promise` → the life remembers `wk:a4:kept` · the life remembers `wk:a4:promised-mother` · Fatima: trust +1
+    > *“We'll see,” she said, and smiled with one side of her mouth. That's the smile she keeps for kids' promises.*
+  - **Put the lot on the table.** `give` → the life remembers `wk:a4:gave` · -1 coins · Fatima: fondness +1 · Fatima remembers: gave the tin · the life remembers `wk:ending:rachel-a4` = gave
+
+- **Branch 3** — when: has `a4:tin`
+  > *Mum by her purse. The purse is open, and there isn't much in it. She didn't ask. She just looked at your pocket and then at the floor.*
+  - **Hold on to your pocket and say nothing.** `keep` → the life remembers `wk:a4:kept`
+    > *She closed the purse without a sound. The coins in your pocket are heavier than they were.*
+  - **Count half out on the table. Six.** `half` (only when holds at least 1 coins) → the life remembers `wk:a4:half` · the life remembers `wk:a4:kept` · -1 coins · Fatima: fondness +1 · Fatima: trust +1 · Fatima remembers: gave half
+    > *Six coins, one by one. She didn't count them. Now the shirt's six away, and Driss shuts at seven.*
+  - **“Whatever's left after the shirt — it's yours.”** `promise` → the life remembers `wk:a4:kept` · the life remembers `wk:a4:promised-mother` · Fatima: trust +1
+    > *“We'll see,” she said, and smiled with one side of her mouth. That's the smile she keeps for kids' promises.*
+  - **Put the lot on the table.** `give` → the life remembers `wk:a4:gave` · -1 coins · Fatima: fondness +1 · Fatima remembers: gave the tin · the life remembers `wk:ending:rachel-a4` = gave
+
+- **Branch 4** — when: always
+  > **Fatima:** “The shirt? Lovely. Just so you know — four washes and it's pink, and I'm not buying you another.”
+
+#### `shirt-a5` · age 7–8 (2014)
+
+*At Home · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `a5:dressed`
+  > *You're in the shirt. The sleeves come down to your elbows. That's fine, you'll grow.*
+
+- **Branch 2** — when: none of (has `own:shirt85`)
+  > *On the chair: Dad's red shirt, three sizes too big for you, and next to it an ordinary shirt of yours.*
+  > *You never bought the shirt from the summer. You know exactly how much you were short.*
+  - **Put yours on and go down.** `plain` → the life remembers `wk:a5:dressed` · the life remembers `wk:a5:plain` · the life remembers `wk:knows:match`
+    > *No crest over the heart. Just you.*
+  - **Put Dad's on.** `fathers` → the life remembers `wk:a5:dressed` · the life remembers `wk:a5:fathers` · the life remembers `wk:knows:match` · Dad: fondness +1 · reputation +1
+    > *The shoulders hang down to your elbows. You rolled it up twice and went out.*
+
+- **Branch 3** — when: always
+  > *The shirt. Red, white V, crest over the heart. You bought it in the summer and still haven't worn it to a game.*
+  - **Put it on.** `wear` → the life remembers `wk:a5:dressed` · the life remembers `wk:knows:match`
+    > *The label itches at your neck. Doesn't matter.*
+  - **Put it on fast. Inside out. Don't notice.** `inside-out` → the life remembers `wk:a5:dressed` · the life remembers `wk:a5:inside-out` · the life remembers `wk:knows:match`
+    > *The seams are on the outside. You'll find out at the gate.*
+
+#### `tin-a4` · age 7–8 (2014)
+
+*At Home · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: has `own:shirt85`
+  > *The tin's empty. The shirt's on the chair.*
+
+- **Branch 2** — when: has `a4:tin`
+  > *The tin's empty. It's all in your pocket now, and every step jingles.*
+
+- **Branch 3** — when: always
+  > *The tin. Shake it out onto the blanket — 1 coin in coins. Thirty is still a long way off.*
+  - **Empty the lot into your pocket.** `take` → the life remembers `wk:a4:tin` · then `tin-a4-out`
+  - **Leave it. Not yet.** `leave`
+
+#### `a7-armrest` · age 8–9 (2015)
+
+*At Home · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: `life:a6:after` is `stayed`
+  > *You sit on the armrest, like on the night of the rain. He moves his elbow without looking, to make room for you.*
+  - On opening: Dad: fondness +1
+  - Then: `kobi-a7`
+
+- **Branch 2** — when: `life:a6:after` is `away`
+  > *You sit on the armrest. He raises an eyebrow — not used to you coming to sit by him.*
+  - Then: `kobi-a7`
+
+- **Branch 3** — when: always
+  > *You sit on the armrest of the armchair, by his elbow.*
+  - Then: `kobi-a7`
+
+#### `a7-gap` · age 8–9 (2015)
+
+*At Home · source THE WORKER `chapterStageA` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on Home at 18:10 (sunset), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: always
+  > *The fence, the third post, and under it a gap of dried mud — exactly as wide as an eight-year-old. Nobody looks at a kid looking at a fence.*
+  > *You don't go through. You just lie on your belly a moment and look under: steps, iron, and the quiet of a week before.*
+  > *Now you know where. And at home you still haven't asked.*
+  - On opening: the life remembers `wk:life:a7:scouted`
+
+#### `act-fan-shirt-after` · age 8–13 (2015)
+
+*At The corner · source THE WORKER `dialogueMissions` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on the place for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: all of (has `own:output:pugi:fan-shirt`; not `own:wear:fan-shirt`; any of (`act:fan-shirt:tier` is `high`; `act:fan-shirt:tier` is `mid`))
+  > *The paint's dry. From a distance it looks like a shop shirt. Close up it looks better.*
+  - **Put it on now** `wear` → the life remembers `wk:own:wear:fan-shirt`
+    > *Your shirt. On you.*
+  - **Leave it on the chair** `chair`
+
+- **Branch 2** — when: `act:fan-shirt:tier` is `away`
+  > *Half a shirt. The marker's on the table with no cap. Mum will see.*
+
+- **Branch 3** — when: `act:fan-shirt:tier` is `high`
+  > *The paint's dry. From a distance it looks like a shop shirt. Close up it looks better.*
+  > *Dad passes the door, stops, says nothing. And carries on. That's more than he says about the shop.*
+
+- **Branch 4** — when: `act:fan-shirt:tier` is `mid`
+  > *The letters run a bit to the right. It looks like your handwriting. Which is the whole point, really.*
+
+- **Branch 5** — when: always
+  > *It looks like a stain with intent. Mum: “Lovely. Wash it yourself.” — and that's not a no.*
+
+#### Youssef · `act-friend-shirt-after` · age 8–13 (2015)
+
+*With Youssef · source THE WORKER `dialogueMissions` · plays on every club · one a day per person and place; each branch once, the first that holds*
+
+*Direction: wide on The corner at 14:00 (midday), medium on Youssef for the lines, close on the line before the choice, hold on the listener after it; ambience under the words, no music.*
+
+- **Branch 1** — when: `act:friend-shirt:tier` is `away`
+  > **Youssef:** “Half? I'm not wearing half. Finish it or give it me back white.”
+
+- **Branch 2** — when: `act:friend-shirt:tier` is `high`
+  > **Youssef:** “Mate. Mate! That's better than yours.”
+  > *He folds it with the care of someone who's never folded anything.*
+
+- **Branch 3** — when: `act:friend-shirt:tier` is `mid`
+  > **Youssef:** “All right. From a distance, all right. I stand far from everyone anyway.”
+
+- **Branch 4** — when: always
+  > **Youssef:** “Mate, you've hung it upside down. Never mind — I'll wear it upside down.”
+
 #### Bilal · `act-hall-confetti-after` · age 8–13 (2015)
 
 *With Bilal · source THE WORKER `dialogueMissions` · plays on every club · one a day per person and place; each branch once, the first that holds*
@@ -10830,6 +11133,94 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.entry.who.line`: “Last night you saw it from his shoulders. This morning the ticket is still in your fist.”
 - `story.entry.who.when`: “Age [age] · [year] · Casablanca”
 - `story.entry.who.where`: “Age [age] · Casablanca”
+
+### `story.giver`
+
+- `story.giver.adam.voice`: “Today, not tomorrow. Tomorrow is for excuses.”
+- `story.giver.alex.voice`: “Another city, the same feeling. Ring me when you land.”
+- `story.giver.amit.voice`: “Check it twice. Print it once.”
+- `story.giver.asaf.voice`: “The gate opens at five. We’re there at three.”
+- `story.giver.barry.voice`: “Two steps up, left of the post. Mine since before you were born.”
+- `story.giver.coach.voice`: “Again. Slower. Now faster.”
+- `story.giver.crowd-aliza.voice`: “One ticket each. I know your face.”
+- `story.giver.crowd-dudu.voice`: “Back seat. Somebody has to start the song.”
+- `story.giver.crowd-erez.voice`: “Give me tape and one night, I’ll give you a wall.”
+- `story.giver.crowd-inbal.voice`: “Every coin counts. I count every coin.”
+- `story.giver.crowd-limor.voice`: “Side door. Quietly. Don’t make me sorry.”
+- `story.giver.crowd-lior.voice`: “Two phones, one line. Talk fast.”
+- `story.giver.crowd-maya.voice`: “Somebody always needs a hand. Today it’s yours.”
+- `story.giver.crowd-noam.voice`: “Sing me the old verse. The one they stopped singing.”
+- `story.giver.crowd-shani.voice`: “Don’t look at me. Look at the pitch. Now.”
+- `story.giver.dad.tic`: “He folds the paper open at the fixtures before he says good morning.”
+- `story.giver.dad.voice`: “Same step. Don’t be late: it’s rude to the team.”
+- `story.giver.dad.want`: “One more season on the same step, with you beside him.”
+- `story.giver.dor.voice`: “I kept the first leaflet. I keep everything.”
+- `story.giver.efi.voice`: “Last one out stacks the chairs. Today that’s you.”
+- `story.giver.fan-azoulay.voice`: “Eat. You can hate us on a full stomach.”
+- `story.giver.fan-erez-haifa.voice`: “Nice season. For you.”
+- `story.giver.freddy.voice`: “Remember the base? We said we’d go. So we go.”
+- `story.giver.gur-katamin.voice`: “Count me in. Four. Always four.”
+- `story.giver.keren.voice`: “No score tonight. Just the song.”
+- `story.giver.kiosk.tic`: “He counts the change twice, the second time with his eyes shut.”
+- `story.giver.kiosk.voice`: “Exact money, and the news is free.”
+- `story.giver.kiosk.want`: “To know the street’s news before the paper does.”
+- `story.giver.lina.voice`: “Two cities, one phone call. Leave it to me.”
+- `story.giver.liron.voice`: “Hold the aerial there. Don’t breathe.”
+- `story.giver.mate.tic`: “He bounces a ball off the kerb while he talks.”
+- `story.giver.mate.voice`: “Trust me. I’ve got a plan. Half a plan.”
+- `story.giver.mate.want`: “To be the one who found the way in first.”
+- `story.giver.melamed.voice`: “Feel it in your chest first. Then hit it.”
+- `story.giver.melanie.voice`: “My evening counts too. Ask me what it is.”
+- `story.giver.metuki.voice`: “Not on my list? Then you’re walking.”
+- `story.giver.michal.voice`: “Nothing closes while I’ve got the key.”
+- `story.giver.neighbour.tic`: “Waters the plant on the landing whether it needs it or not.”
+- `story.giver.neighbour.voice`: “I’m not nosy. The walls are thin.”
+- `story.giver.neighbour.want`: “A quiet stairwell on matchday.”
+- `story.giver.neta-katamin.voice`: “The bass is the floor. Everybody else stands on it.”
+- `story.giver.nico.voice`: “On my side of the border, you are my guest.”
+- `story.giver.organiser.voice`: “Name on the list, money in the envelope, seat on the bus.”
+- `story.giver.rachel.voice`: “Eat first. Then go and save the world.”
+- `story.giver.roma.voice`: “My city, my door. You get the good sofa.”
+- `story.giver.shlomi-tattoo.voice`: “See this? Ink never loses.”
+- `story.giver.soko.voice`: “If nobody writes it down, it didn’t happen.”
+- `story.giver.tamar.voice`: “Tell me one thing that isn’t football. Just one.”
+- `story.giver.teacher.voice`: “Homework first. Then the match.”
+- `story.giver.uli.voice`: “I drive, you read the signs, nobody touches the radio.”
+- `story.giver.usher.voice`: “Row, seat, smile. Next.”
+- `story.giver.vendor.voice`: “Hot, cold, cheap. Pick two.”
+- `story.giver.veteran.voice`: “I’ve seen worse. I’ve seen better. I came anyway.”
+- `story.giver.yaron.voice`: “I’ll drive. You bring the sandwiches.”
+- `story.giver.yevgeny.voice`: “Nobody sits. Not for ninety minutes, not for anything.”
+- `story.giver.yonatan.voice`: “Ten minutes. No football. I’ve got a song.”
+- `story.giver.yosef.voice`: “One voice first. Then the whole end.”
+
+### `story.gold`
+
+- `story.gold.flag.alone-first-gate`: “You went through the gate alone at eight. Today you led somebody else to it.”
+- `story.gold.flag.bet-azoulay`: “Azoulay paid the bet: a coffee and a nod, in front of his own lot.”
+- `story.gold.flag.bus-away.gave`: “The one you gave your away seat to, years back, is on this bus too. He has kept the seat beside him empty.”
+- `story.gold.flag.bus-away.owed`: “The big man who made up your fare is on the list. You square it, in ink, before anyone sits down.”
+- `story.gold.flag.bus-cup.seat`: “Your first morning tomorrow. You paid for a seat on the cup bus once: this one’s free. Be at the corner early.”
+- `story.gold.flag.bus-cup.waited`: “Your first morning tomorrow. You waited for the cup bus once and it never came. This one comes. Be at the corner early.”
+- `story.gold.flag.car-spare`: “First day at the new gate. You’ve got my spare key on your ring, so you drive. I don’t want to get lost at my age.”
+- `story.gold.flag.debt-mate`: “Youssef rings when he hears. Not one word about the four you still owe him.”
+- `story.gold.flag.drive-alone`: “You took the bus to your own test. That one in the window has a sign on it: never again.”
+- `story.gold.flag.drive-book`: “You read the whole manual in the car park. The theory is the same book with a pencil. I’ll drill you.”
+- `story.gold.flag.drive-guessed`: “You guessed the signs at the theory. The examiner didn’t. One more lesson, and learn them this time.”
+- `story.gold.flag.drive-lessons`: “Three lessons, and you still check the mirror twice. Good. Eight o’clock. Wear a shirt with a collar.”
+- `story.gold.flag.drive-theory-passed`: “The theory pass is in your pocket, folded in four. The examiner asks for it and you have it.”
+- `story.gold.flag.gate-end.new`: “You buy your own seat at your friends’ end. Barry would have shrugged and come along.”
+- `story.gold.flag.gate-end.old`: “You buy your own seat at Barry’s end, two steps up from where he stood.”
+- `story.gold.flag.helps-organiser`: “Michel keeps you the seat by the door: the helper’s seat.”
+- `story.gold.flag.list-first.gap`: “There is still a gap at the top of Soko’s list, where your name would be. He leaves it.”
+- `story.gold.flag.list-first.written`: “Your name is first on Soko’s list. The others ask you how.”
+- `story.gold.flag.list-minibus`: “The minibus names you kept: Youssef’s is on every trip, in your handwriting.”
+- `story.gold.flag.owe-crew`: “Remember when coins came over the heads for you? You still owe the crew for that ticket. There’s a kid at the coach door now. Short.”
+- `story.gold.flag.owe-group`: “Remember the pot the group passed you? There’s a kid at the coach door now, short. Your turn to pass it.”
+- `story.gold.flag.photo-names`: “Soko’s photo from the trips, the names written on the back: you show the little one which name is yours.”
+- `story.gold.flag.proof-witness`: “Soko still has you down as a witness. In his book, you saw it.”
+- `story.gold.flag.ring-home`: “You ring home from the kiosk phone, as she asked. Mum picks up on the first ring.”
+- `story.gold.flag.scarf-abroad`: “My cupboard is too full and the top shelf is too high for me now. The scarf you gave away over the border isn’t in it. Good. Come and take what is yours.”
 
 ### `story.heist`
 

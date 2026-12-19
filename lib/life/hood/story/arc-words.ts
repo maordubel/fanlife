@@ -38,7 +38,7 @@ const EN = {
 
   /* ---------- THE TEENS ---------- */
   /* the-wall */
-  'story.m.the-wall.title': 'The Wall',
+  'story.m.the-wall.title': 'The Older Lot’s Wall',
   'story.m.the-wall.offer': '“The older lot sit on the wall at the corner after school. They said you could come. They said it like they didn’t care.”',
   'story.m.the-wall.again': '“The wall. Don’t look keen.”', 'story.m.the-wall.done': '“See? They know your name now.”',
   'story.m.the-wall.a.listen': 'Sit on the end and listen', 'story.m.the-wall.a.kick-first': 'Kick a ball about first, then wander over', 'story.m.the-wall.a.sandwiches': 'Turn up with something to share', 'story.m.the-wall.a.the-song': 'Ask {neighbour} for the old verse nobody sings any more',
