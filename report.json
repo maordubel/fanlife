@@ -1,0 +1,1569 @@
+{
+  "commit": "11452999c596305aff857ce5ef776c6848d35a98",
+  "size": "960x600",
+  "night": false,
+  "lite": false,
+  "year": 1995,
+  "gl": "swiftshader",
+  "clubs": {
+    "hapoel-tel-aviv": {
+      "buildMs": 292,
+      "buildings": 1960,
+      "streets": 708,
+      "errors": [],
+      "maxCalls": 3616,
+      "medianCalls": 1252,
+      "maxTriangles": 2679581,
+      "views": [
+        {
+          "file": "00-walk-0.jpg",
+          "calls": 645,
+          "triangles": 692288,
+          "view": "walk-0"
+        },
+        {
+          "file": "01-walk-18.jpg",
+          "calls": 2971,
+          "triangles": 1758397,
+          "view": "walk-18"
+        },
+        {
+          "file": "02-walk-36.jpg",
+          "calls": 2935,
+          "triangles": 1741309,
+          "view": "walk-36"
+        },
+        {
+          "file": "03-walk-54.jpg",
+          "calls": 2907,
+          "triangles": 1704044,
+          "view": "walk-54"
+        },
+        {
+          "file": "04-walk-72.jpg",
+          "calls": 2883,
+          "triangles": 1677880,
+          "view": "walk-72"
+        },
+        {
+          "file": "05-walk-90.jpg",
+          "calls": 2859,
+          "triangles": 1654352,
+          "view": "walk-90"
+        },
+        {
+          "file": "06-walk-108.jpg",
+          "calls": 2833,
+          "triangles": 1630122,
+          "view": "walk-108"
+        },
+        {
+          "file": "07-walk-126.jpg",
+          "calls": 2361,
+          "triangles": 1489652,
+          "view": "walk-126"
+        },
+        {
+          "file": "08-walk-144.jpg",
+          "calls": 707,
+          "triangles": 661217,
+          "view": "walk-144"
+        },
+        {
+          "file": "09-walk-162.jpg",
+          "calls": 302,
+          "triangles": 397051,
+          "view": "walk-162"
+        },
+        {
+          "file": "10-walk-180.jpg",
+          "calls": 248,
+          "triangles": 368649,
+          "view": "walk-180"
+        },
+        {
+          "file": "11-walk-198.jpg",
+          "calls": 207,
+          "triangles": 356315,
+          "view": "walk-198"
+        },
+        {
+          "file": "12-walk-216.jpg",
+          "calls": 173,
+          "triangles": 336805,
+          "view": "walk-216"
+        },
+        {
+          "file": "13-walk-234.jpg",
+          "calls": 2724,
+          "triangles": 1566558,
+          "view": "walk-234"
+        },
+        {
+          "file": "14-walk-252.jpg",
+          "calls": 2755,
+          "triangles": 1572560,
+          "view": "walk-252"
+        },
+        {
+          "file": "15-walk-270.jpg",
+          "calls": 2741,
+          "triangles": 1569390,
+          "view": "walk-270"
+        },
+        {
+          "file": "16-walk-288.jpg",
+          "calls": 2702,
+          "triangles": 1541710,
+          "view": "walk-288"
+        },
+        {
+          "file": "17-walk-306.jpg",
+          "calls": 2684,
+          "triangles": 1537472,
+          "view": "walk-306"
+        },
+        {
+          "file": "18-walk-324.jpg",
+          "calls": 2676,
+          "triangles": 1525740,
+          "view": "walk-324"
+        },
+        {
+          "file": "19-walk-342.jpg",
+          "calls": 2646,
+          "triangles": 1513844,
+          "view": "walk-342"
+        },
+        {
+          "file": "20-walk-360.jpg",
+          "calls": 2614,
+          "triangles": 1495438,
+          "view": "walk-360"
+        },
+        {
+          "file": "21-walk-378.jpg",
+          "calls": 2555,
+          "triangles": 1482092,
+          "view": "walk-378"
+        },
+        {
+          "file": "22-walk-396.jpg",
+          "calls": 2542,
+          "triangles": 1475432,
+          "view": "walk-396"
+        },
+        {
+          "file": "23-walk-414.jpg",
+          "calls": 2522,
+          "triangles": 1467056,
+          "view": "walk-414"
+        },
+        {
+          "file": "24-walk-432.jpg",
+          "calls": 2482,
+          "triangles": 1449160,
+          "view": "walk-432"
+        },
+        {
+          "file": "25-walk-450.jpg",
+          "calls": 2465,
+          "triangles": 1435982,
+          "view": "walk-450"
+        },
+        {
+          "file": "26-walk-468.jpg",
+          "calls": 2437,
+          "triangles": 1423026,
+          "view": "walk-468"
+        },
+        {
+          "file": "27-walk-486.jpg",
+          "calls": 2401,
+          "triangles": 1403541,
+          "view": "walk-486"
+        },
+        {
+          "file": "28-walk-504.jpg",
+          "calls": 2381,
+          "triangles": 1391517,
+          "view": "walk-504"
+        },
+        {
+          "file": "29-walk-522.jpg",
+          "calls": 2354,
+          "triangles": 1368298,
+          "view": "walk-522"
+        },
+        {
+          "file": "30-walk-540.jpg",
+          "calls": 2324,
+          "triangles": 1356484,
+          "view": "walk-540"
+        },
+        {
+          "file": "31-walk-558.jpg",
+          "calls": 2308,
+          "triangles": 1347902,
+          "view": "walk-558"
+        },
+        {
+          "file": "32-walk-576.jpg",
+          "calls": 2276,
+          "triangles": 1318686,
+          "view": "walk-576"
+        },
+        {
+          "file": "33-walk-594.jpg",
+          "calls": 2239,
+          "triangles": 1296888,
+          "view": "walk-594"
+        },
+        {
+          "file": "34-walk-612.jpg",
+          "calls": 2205,
+          "triangles": 1279288,
+          "view": "walk-612"
+        },
+        {
+          "file": "35-walk-630.jpg",
+          "calls": 2184,
+          "triangles": 1274688,
+          "view": "walk-630"
+        },
+        {
+          "file": "36-walk-648.jpg",
+          "calls": 2145,
+          "triangles": 1252944,
+          "view": "walk-648"
+        },
+        {
+          "file": "37-walk-666.jpg",
+          "calls": 2113,
+          "triangles": 1241788,
+          "view": "walk-666"
+        },
+        {
+          "file": "38-walk-684.jpg",
+          "calls": 2074,
+          "triangles": 1229328,
+          "view": "walk-684"
+        },
+        {
+          "file": "39-walk-702.jpg",
+          "calls": 2054,
+          "triangles": 1215292,
+          "view": "walk-702"
+        },
+        {
+          "file": "40-walk-720.jpg",
+          "calls": 2034,
+          "triangles": 1205785,
+          "view": "walk-720"
+        },
+        {
+          "file": "41-walk-738.jpg",
+          "calls": 2020,
+          "triangles": 1195603,
+          "view": "walk-738"
+        },
+        {
+          "file": "42-walk-756.jpg",
+          "calls": 1993,
+          "triangles": 1190511,
+          "view": "walk-756"
+        },
+        {
+          "file": "43-walk-774.jpg",
+          "calls": 1965,
+          "triangles": 1168967,
+          "view": "walk-774"
+        },
+        {
+          "file": "44-walk-792.jpg",
+          "calls": 1948,
+          "triangles": 1162131,
+          "view": "walk-792"
+        },
+        {
+          "file": "45-walk-810.jpg",
+          "calls": 1671,
+          "triangles": 1034075,
+          "view": "walk-810"
+        },
+        {
+          "file": "46-walk-828.jpg",
+          "calls": 1705,
+          "triangles": 1042917,
+          "view": "walk-828"
+        },
+        {
+          "file": "47-walk-846.jpg",
+          "calls": 1871,
+          "triangles": 1120196,
+          "view": "walk-846"
+        },
+        {
+          "file": "48-walk-864.jpg",
+          "calls": 1847,
+          "triangles": 1108058,
+          "view": "walk-864"
+        },
+        {
+          "file": "49-walk-882.jpg",
+          "calls": 1835,
+          "triangles": 1101686,
+          "view": "walk-882"
+        },
+        {
+          "file": "50-walk-900.jpg",
+          "calls": 1808,
+          "triangles": 1093370,
+          "view": "walk-900"
+        },
+        {
+          "file": "51-walk-918.jpg",
+          "calls": 1776,
+          "triangles": 1065886,
+          "view": "walk-918"
+        },
+        {
+          "file": "52-walk-936.jpg",
+          "calls": 1740,
+          "triangles": 1028584,
+          "view": "walk-936"
+        },
+        {
+          "file": "53-walk-954.jpg",
+          "calls": 1707,
+          "triangles": 1002068,
+          "view": "walk-954"
+        },
+        {
+          "file": "54-walk-972.jpg",
+          "calls": 1688,
+          "triangles": 988434,
+          "view": "walk-972"
+        },
+        {
+          "file": "55-walk-990.jpg",
+          "calls": 1681,
+          "triangles": 987100,
+          "view": "walk-990"
+        },
+        {
+          "file": "56-walk-1008.jpg",
+          "calls": 1654,
+          "triangles": 970440,
+          "view": "walk-1008"
+        },
+        {
+          "file": "57-walk-1026.jpg",
+          "calls": 1632,
+          "triangles": 945896,
+          "view": "walk-1026"
+        },
+        {
+          "file": "58-walk-1044.jpg",
+          "calls": 1613,
+          "triangles": 939610,
+          "view": "walk-1044"
+        },
+        {
+          "file": "59-walk-1062.jpg",
+          "calls": 1565,
+          "triangles": 892066,
+          "view": "walk-1062"
+        },
+        {
+          "file": "60-walk-1080.jpg",
+          "calls": 1538,
+          "triangles": 883648,
+          "view": "walk-1080"
+        },
+        {
+          "file": "61-walk-1098.jpg",
+          "calls": 1509,
+          "triangles": 881994,
+          "view": "walk-1098"
+        },
+        {
+          "file": "62-walk-1116.jpg",
+          "calls": 1484,
+          "triangles": 874241,
+          "view": "walk-1116"
+        },
+        {
+          "file": "63-walk-1134.jpg",
+          "calls": 1458,
+          "triangles": 861733,
+          "view": "walk-1134"
+        },
+        {
+          "file": "64-walk-1152.jpg",
+          "calls": 1414,
+          "triangles": 831309,
+          "view": "walk-1152"
+        },
+        {
+          "file": "65-walk-1170.jpg",
+          "calls": 1380,
+          "triangles": 809505,
+          "view": "walk-1170"
+        },
+        {
+          "file": "66-walk-1188.jpg",
+          "calls": 1367,
+          "triangles": 807917,
+          "view": "walk-1188"
+        },
+        {
+          "file": "67-walk-1206.jpg",
+          "calls": 1347,
+          "triangles": 802591,
+          "view": "walk-1206"
+        },
+        {
+          "file": "68-walk-1224.jpg",
+          "calls": 1314,
+          "triangles": 785438,
+          "view": "walk-1224"
+        },
+        {
+          "file": "69-walk-1242.jpg",
+          "calls": 1252,
+          "triangles": 764333,
+          "view": "walk-1242"
+        },
+        {
+          "file": "70-walk-1260.jpg",
+          "calls": 1216,
+          "triangles": 743075,
+          "view": "walk-1260"
+        },
+        {
+          "file": "71-walk-1278.jpg",
+          "calls": 1195,
+          "triangles": 730219,
+          "view": "walk-1278"
+        },
+        {
+          "file": "72-walk-1296.jpg",
+          "calls": 1193,
+          "triangles": 727443,
+          "view": "walk-1296"
+        },
+        {
+          "file": "73-walk-1314.jpg",
+          "calls": 1173,
+          "triangles": 723573,
+          "view": "walk-1314"
+        },
+        {
+          "file": "74-walk-1332.jpg",
+          "calls": 1156,
+          "triangles": 722383,
+          "view": "walk-1332"
+        },
+        {
+          "file": "75-walk-1350.jpg",
+          "calls": 1058,
+          "triangles": 675419,
+          "view": "walk-1350"
+        },
+        {
+          "file": "76-walk-1368.jpg",
+          "calls": 1006,
+          "triangles": 635786,
+          "view": "walk-1368"
+        },
+        {
+          "file": "77-walk-1386.jpg",
+          "calls": 960,
+          "triangles": 598506,
+          "view": "walk-1386"
+        },
+        {
+          "file": "78-walk-1404.jpg",
+          "calls": 890,
+          "triangles": 585692,
+          "view": "walk-1404"
+        },
+        {
+          "file": "79-walk-1422.jpg",
+          "calls": 806,
+          "triangles": 551679,
+          "view": "walk-1422"
+        },
+        {
+          "file": "80-walk-1440.jpg",
+          "calls": 757,
+          "triangles": 537185,
+          "view": "walk-1440"
+        },
+        {
+          "file": "81-walk-1458.jpg",
+          "calls": 713,
+          "triangles": 520287,
+          "view": "walk-1458"
+        },
+        {
+          "file": "82-walk-1476.jpg",
+          "calls": 464,
+          "triangles": 368538,
+          "view": "walk-1476"
+        },
+        {
+          "file": "83-walk-1494.jpg",
+          "calls": 556,
+          "triangles": 423610,
+          "view": "walk-1494"
+        },
+        {
+          "file": "84-walk-1512.jpg",
+          "calls": 661,
+          "triangles": 475816,
+          "view": "walk-1512"
+        },
+        {
+          "file": "85-walk-1530.jpg",
+          "calls": 643,
+          "triangles": 459250,
+          "view": "walk-1530"
+        },
+        {
+          "file": "86-walk-1548.jpg",
+          "calls": 600,
+          "triangles": 459047,
+          "view": "walk-1548"
+        },
+        {
+          "file": "87-walk-1566.jpg",
+          "calls": 558,
+          "triangles": 447601,
+          "view": "walk-1566"
+        },
+        {
+          "file": "88-walk-1584.jpg",
+          "calls": 534,
+          "triangles": 438853,
+          "view": "walk-1584"
+        },
+        {
+          "file": "89-walk-1602.jpg",
+          "calls": 498,
+          "triangles": 423257,
+          "view": "walk-1602"
+        },
+        {
+          "file": "90-walk-1620.jpg",
+          "calls": 369,
+          "triangles": 347755,
+          "view": "walk-1620"
+        },
+        {
+          "file": "91-walk-1638.jpg",
+          "calls": 347,
+          "triangles": 339985,
+          "view": "walk-1638"
+        },
+        {
+          "file": "92-walk-1656.jpg",
+          "calls": 249,
+          "triangles": 307499,
+          "view": "walk-1656"
+        },
+        {
+          "file": "93-walk-1674.jpg",
+          "calls": 233,
+          "triangles": 298255,
+          "view": "walk-1674"
+        },
+        {
+          "file": "94-walk-1692.jpg",
+          "calls": 219,
+          "triangles": 294613,
+          "view": "walk-1692"
+        },
+        {
+          "file": "95-walk-1710.jpg",
+          "calls": 221,
+          "triangles": 293435,
+          "view": "walk-1710"
+        },
+        {
+          "file": "96-walk-1728.jpg",
+          "calls": 292,
+          "triangles": 316213,
+          "view": "walk-1728"
+        },
+        {
+          "file": "97-walk-1746.jpg",
+          "calls": 361,
+          "triangles": 345232,
+          "view": "walk-1746"
+        },
+        {
+          "file": "98-walk-1764.jpg",
+          "calls": 262,
+          "triangles": 310559,
+          "view": "walk-1764"
+        },
+        {
+          "file": "99-walk-1782.jpg",
+          "calls": 393,
+          "triangles": 353153,
+          "view": "walk-1782"
+        },
+        {
+          "file": "100-walk-1800.jpg",
+          "calls": 352,
+          "triangles": 345417,
+          "view": "walk-1800"
+        },
+        {
+          "file": "101-walk-1818.jpg",
+          "calls": 319,
+          "triangles": 334640,
+          "view": "walk-1818"
+        },
+        {
+          "file": "102-walk-1836.jpg",
+          "calls": 289,
+          "triangles": 326824,
+          "view": "walk-1836"
+        },
+        {
+          "file": "103-walk-1854.jpg",
+          "calls": 794,
+          "triangles": 1060383,
+          "view": "walk-1854"
+        },
+        {
+          "file": "104-walk-1872.jpg",
+          "calls": 662,
+          "triangles": 986436,
+          "view": "walk-1872"
+        },
+        {
+          "file": "105-walk-1875.jpg",
+          "calls": 340,
+          "triangles": 833720,
+          "view": "walk-1875"
+        },
+        {
+          "file": "106-walk-1878.jpg",
+          "calls": 272,
+          "triangles": 804949,
+          "view": "walk-1878"
+        },
+        {
+          "file": "107-walk-1881.jpg",
+          "calls": 270,
+          "triangles": 804817,
+          "view": "walk-1881"
+        },
+        {
+          "file": "108-walk-1884.jpg",
+          "calls": 266,
+          "triangles": 804325,
+          "view": "walk-1884"
+        },
+        {
+          "file": "109-walk-1887.jpg",
+          "calls": 260,
+          "triangles": 801177,
+          "view": "walk-1887"
+        },
+        {
+          "file": "110-walk-1890.jpg",
+          "calls": 258,
+          "triangles": 801021,
+          "view": "walk-1890"
+        },
+        {
+          "file": "111-walk-1893.jpg",
+          "calls": 48,
+          "triangles": 487024,
+          "view": "walk-1893"
+        },
+        {
+          "file": "112-walk-1896.jpg",
+          "calls": 48,
+          "triangles": 487024,
+          "view": "walk-1896"
+        },
+        {
+          "file": "113-walk-1899.jpg",
+          "calls": 43,
+          "triangles": 486984,
+          "view": "walk-1899"
+        },
+        {
+          "file": "114-walk-1902.jpg",
+          "calls": 43,
+          "triangles": 486984,
+          "view": "walk-1902"
+        },
+        {
+          "file": "115-walk-1905.jpg",
+          "calls": 39,
+          "triangles": 486936,
+          "view": "walk-1905"
+        },
+        {
+          "file": "116-walk-1908.jpg",
+          "calls": 38,
+          "triangles": 486924,
+          "view": "walk-1908"
+        },
+        {
+          "file": "117-walk-1911.jpg",
+          "calls": 30,
+          "triangles": 486828,
+          "view": "walk-1911"
+        },
+        {
+          "file": "118-walk-1914.jpg",
+          "calls": 25,
+          "triangles": 486524,
+          "view": "walk-1914"
+        },
+        {
+          "file": "119-walk-1917.jpg",
+          "calls": 24,
+          "triangles": 486268,
+          "view": "walk-1917"
+        },
+        {
+          "file": "120-stand.jpg",
+          "calls": 23,
+          "triangles": 486012,
+          "programs": 45,
+          "geometries": 278,
+          "textures": 56,
+          "firstMs": 1,
+          "submitMs": 0.7,
+          "view": "stand"
+        },
+        {
+          "file": "121-door-home.jpg",
+          "calls": 391,
+          "triangles": 513489,
+          "programs": 47,
+          "geometries": 284,
+          "textures": 56,
+          "firstMs": 19,
+          "submitMs": 2.7,
+          "view": "door-home"
+        },
+        {
+          "file": "122-door-kiosk.jpg",
+          "calls": 237,
+          "triangles": 373906,
+          "programs": 47,
+          "geometries": 284,
+          "textures": 56,
+          "firstMs": 3,
+          "submitMs": 1.7,
+          "view": "door-kiosk"
+        },
+        {
+          "file": "123-door-cafe.jpg",
+          "calls": 108,
+          "triangles": 311829,
+          "programs": 47,
+          "geometries": 284,
+          "textures": 56,
+          "firstMs": 4,
+          "submitMs": 2.3,
+          "view": "door-cafe"
+        },
+        {
+          "file": "124-door-school.jpg",
+          "calls": 501,
+          "triangles": 604999,
+          "programs": 47,
+          "geometries": 290,
+          "textures": 56,
+          "firstMs": 8,
+          "submitMs": 4,
+          "view": "door-school"
+        },
+        {
+          "file": "125-door-pitch.jpg",
+          "calls": 1429,
+          "triangles": 1116185,
+          "programs": 47,
+          "geometries": 298,
+          "textures": 56,
+          "firstMs": 9,
+          "submitMs": 6.3,
+          "view": "door-pitch"
+        },
+        {
+          "file": "126-door-park.jpg",
+          "calls": 187,
+          "triangles": 306207,
+          "programs": 47,
+          "geometries": 298,
+          "textures": 56,
+          "firstMs": 3,
+          "submitMs": 3.5,
+          "view": "door-park"
+        },
+        {
+          "file": "127-door-bus.jpg",
+          "calls": 100,
+          "triangles": 305494,
+          "programs": 47,
+          "geometries": 298,
+          "textures": 56,
+          "firstMs": 3,
+          "submitMs": 1.3,
+          "view": "door-bus"
+        },
+        {
+          "file": "128-door-station.jpg",
+          "calls": 2108,
+          "triangles": 1540329,
+          "programs": 47,
+          "geometries": 298,
+          "textures": 56,
+          "firstMs": 9,
+          "submitMs": 7.1,
+          "view": "door-station"
+        },
+        {
+          "file": "129-door-workshop.jpg",
+          "calls": 1536,
+          "triangles": 1174626,
+          "programs": 47,
+          "geometries": 298,
+          "textures": 56,
+          "firstMs": 9,
+          "submitMs": 5.3,
+          "view": "door-workshop"
+        },
+        {
+          "file": "130-door-business.jpg",
+          "calls": 767,
+          "triangles": 740354,
+          "programs": 47,
+          "geometries": 298,
+          "textures": 56,
+          "firstMs": 5,
+          "submitMs": 3.1,
+          "view": "door-business"
+        },
+        {
+          "file": "131-door-corner.jpg",
+          "calls": 1364,
+          "triangles": 1117508,
+          "programs": 47,
+          "geometries": 298,
+          "textures": 56,
+          "firstMs": 7,
+          "submitMs": 4.9,
+          "view": "door-corner"
+        },
+        {
+          "file": "132-door-ticket.jpg",
+          "calls": 511,
+          "triangles": 423231,
+          "programs": 47,
+          "geometries": 298,
+          "textures": 56,
+          "firstMs": 5,
+          "submitMs": 3,
+          "view": "door-ticket"
+        },
+        {
+          "file": "133-door-club-store.jpg",
+          "calls": 342,
+          "triangles": 327064,
+          "programs": 47,
+          "geometries": 298,
+          "textures": 56,
+          "firstMs": 4,
+          "submitMs": 2.6,
+          "view": "door-club-store"
+        },
+        {
+          "file": "134-door-fanlife-store.jpg",
+          "calls": 112,
+          "triangles": 275002,
+          "programs": 54,
+          "geometries": 298,
+          "textures": 56,
+          "firstMs": 164,
+          "submitMs": 1.5,
+          "view": "door-fanlife-store"
+        },
+        {
+          "file": "135-door-training.jpg",
+          "calls": 3494,
+          "triangles": 2679581,
+          "programs": 63,
+          "geometries": 298,
+          "textures": 56,
+          "firstMs": 214,
+          "submitMs": 15.5,
+          "view": "door-training"
+        },
+        {
+          "file": "136-door-office.jpg",
+          "calls": 223,
+          "triangles": 304251,
+          "programs": 63,
+          "geometries": 298,
+          "textures": 56,
+          "firstMs": 5,
+          "submitMs": 2.3,
+          "view": "door-office"
+        },
+        {
+          "file": "137-door-media.jpg",
+          "calls": 689,
+          "triangles": 721496,
+          "programs": 63,
+          "geometries": 298,
+          "textures": 56,
+          "firstMs": 9,
+          "submitMs": 4.3,
+          "view": "door-media"
+        },
+        {
+          "file": "138-door-hall.jpg",
+          "calls": 2471,
+          "triangles": 1685043,
+          "programs": 63,
+          "geometries": 298,
+          "textures": 56,
+          "firstMs": 12,
+          "submitMs": 8.8,
+          "view": "door-hall"
+        },
+        {
+          "file": "139-door-adult-home.jpg",
+          "calls": 758,
+          "triangles": 769434,
+          "programs": 63,
+          "geometries": 298,
+          "textures": 56,
+          "firstMs": 5,
+          "submitMs": 3.1,
+          "view": "door-adult-home"
+        },
+        {
+          "file": "140-door-flat-cheap.jpg",
+          "calls": 192,
+          "triangles": 340874,
+          "programs": 63,
+          "geometries": 298,
+          "textures": 56,
+          "firstMs": 3,
+          "submitMs": 2.1,
+          "view": "door-flat-cheap"
+        },
+        {
+          "file": "141-door-flat-average.jpg",
+          "calls": 1123,
+          "triangles": 979554,
+          "programs": 63,
+          "geometries": 298,
+          "textures": 56,
+          "firstMs": 6,
+          "submitMs": 3.8,
+          "view": "door-flat-average"
+        },
+        {
+          "file": "142-door-flat-luxury.jpg",
+          "calls": 2760,
+          "triangles": 1610331,
+          "programs": 63,
+          "geometries": 298,
+          "textures": 56,
+          "firstMs": 11,
+          "submitMs": 8.9,
+          "view": "door-flat-luxury"
+        },
+        {
+          "file": "143-over.jpg",
+          "calls": 3616,
+          "triangles": 2182880,
+          "programs": 63,
+          "geometries": 298,
+          "textures": 56,
+          "firstMs": 13,
+          "submitMs": 10.8,
+          "view": "over"
+        }
+      ]
+    },
+    "panathinaikos": {
+      "buildMs": 192,
+      "buildings": 770,
+      "streets": 198,
+      "errors": [],
+      "maxCalls": 2888,
+      "medianCalls": 748,
+      "maxTriangles": 1811458,
+      "views": [
+        {
+          "file": "00-walk-0.jpg",
+          "calls": 1985,
+          "triangles": 1326790,
+          "view": "walk-0"
+        },
+        {
+          "file": "01-walk-18.jpg",
+          "calls": 1824,
+          "triangles": 1231092,
+          "view": "walk-18"
+        },
+        {
+          "file": "02-walk-36.jpg",
+          "calls": 1990,
+          "triangles": 1295242,
+          "view": "walk-36"
+        },
+        {
+          "file": "03-walk-54.jpg",
+          "calls": 551,
+          "triangles": 406855,
+          "view": "walk-54"
+        },
+        {
+          "file": "04-walk-72.jpg",
+          "calls": 521,
+          "triangles": 372261,
+          "view": "walk-72"
+        },
+        {
+          "file": "05-walk-90.jpg",
+          "calls": 466,
+          "triangles": 348722,
+          "view": "walk-90"
+        },
+        {
+          "file": "06-walk-108.jpg",
+          "calls": 406,
+          "triangles": 318585,
+          "view": "walk-108"
+        },
+        {
+          "file": "07-walk-126.jpg",
+          "calls": 1939,
+          "triangles": 1234548,
+          "view": "walk-126"
+        },
+        {
+          "file": "08-walk-144.jpg",
+          "calls": 1894,
+          "triangles": 1219551,
+          "view": "walk-144"
+        },
+        {
+          "file": "09-walk-162.jpg",
+          "calls": 1843,
+          "triangles": 1187585,
+          "view": "walk-162"
+        },
+        {
+          "file": "10-walk-180.jpg",
+          "calls": 1807,
+          "triangles": 1170572,
+          "view": "walk-180"
+        },
+        {
+          "file": "11-walk-198.jpg",
+          "calls": 1774,
+          "triangles": 1160602,
+          "view": "walk-198"
+        },
+        {
+          "file": "12-walk-216.jpg",
+          "calls": 1732,
+          "triangles": 1131849,
+          "view": "walk-216"
+        },
+        {
+          "file": "13-walk-234.jpg",
+          "calls": 1708,
+          "triangles": 1120943,
+          "view": "walk-234"
+        },
+        {
+          "file": "14-walk-252.jpg",
+          "calls": 1649,
+          "triangles": 1064097,
+          "view": "walk-252"
+        },
+        {
+          "file": "15-walk-270.jpg",
+          "calls": 1604,
+          "triangles": 1032872,
+          "view": "walk-270"
+        },
+        {
+          "file": "16-walk-288.jpg",
+          "calls": 1564,
+          "triangles": 1006162,
+          "view": "walk-288"
+        },
+        {
+          "file": "17-walk-306.jpg",
+          "calls": 1535,
+          "triangles": 995804,
+          "view": "walk-306"
+        },
+        {
+          "file": "18-walk-324.jpg",
+          "calls": 1460,
+          "triangles": 941954,
+          "view": "walk-324"
+        },
+        {
+          "file": "19-walk-342.jpg",
+          "calls": 1375,
+          "triangles": 883314,
+          "view": "walk-342"
+        },
+        {
+          "file": "20-walk-360.jpg",
+          "calls": 1371,
+          "triangles": 868696,
+          "view": "walk-360"
+        },
+        {
+          "file": "21-walk-378.jpg",
+          "calls": 1302,
+          "triangles": 836771,
+          "view": "walk-378"
+        },
+        {
+          "file": "22-walk-396.jpg",
+          "calls": 1234,
+          "triangles": 792992,
+          "view": "walk-396"
+        },
+        {
+          "file": "23-walk-414.jpg",
+          "calls": 1194,
+          "triangles": 771312,
+          "view": "walk-414"
+        },
+        {
+          "file": "24-walk-432.jpg",
+          "calls": 1137,
+          "triangles": 739154,
+          "view": "walk-432"
+        },
+        {
+          "file": "25-walk-450.jpg",
+          "calls": 1064,
+          "triangles": 697305,
+          "view": "walk-450"
+        },
+        {
+          "file": "26-walk-468.jpg",
+          "calls": 993,
+          "triangles": 666091,
+          "view": "walk-468"
+        },
+        {
+          "file": "27-walk-486.jpg",
+          "calls": 960,
+          "triangles": 632947,
+          "view": "walk-486"
+        },
+        {
+          "file": "28-walk-504.jpg",
+          "calls": 871,
+          "triangles": 554914,
+          "view": "walk-504"
+        },
+        {
+          "file": "29-walk-522.jpg",
+          "calls": 807,
+          "triangles": 531331,
+          "view": "walk-522"
+        },
+        {
+          "file": "30-walk-540.jpg",
+          "calls": 748,
+          "triangles": 509643,
+          "view": "walk-540"
+        },
+        {
+          "file": "31-walk-558.jpg",
+          "calls": 597,
+          "triangles": 909471,
+          "view": "walk-558"
+        },
+        {
+          "file": "32-walk-576.jpg",
+          "calls": 527,
+          "triangles": 856935,
+          "view": "walk-576"
+        },
+        {
+          "file": "33-walk-594.jpg",
+          "calls": 640,
+          "triangles": 916401,
+          "view": "walk-594"
+        },
+        {
+          "file": "34-walk-597.jpg",
+          "calls": 701,
+          "triangles": 949636,
+          "view": "walk-597"
+        },
+        {
+          "file": "35-walk-600.jpg",
+          "calls": 693,
+          "triangles": 948608,
+          "view": "walk-600"
+        },
+        {
+          "file": "36-walk-603.jpg",
+          "calls": 677,
+          "triangles": 943394,
+          "view": "walk-603"
+        },
+        {
+          "file": "37-walk-606.jpg",
+          "calls": 663,
+          "triangles": 906680,
+          "view": "walk-606"
+        },
+        {
+          "file": "38-walk-609.jpg",
+          "calls": 652,
+          "triangles": 899422,
+          "view": "walk-609"
+        },
+        {
+          "file": "39-walk-612.jpg",
+          "calls": 48,
+          "triangles": 488224,
+          "view": "walk-612"
+        },
+        {
+          "file": "40-walk-615.jpg",
+          "calls": 48,
+          "triangles": 488224,
+          "view": "walk-615"
+        },
+        {
+          "file": "41-walk-618.jpg",
+          "calls": 43,
+          "triangles": 488184,
+          "view": "walk-618"
+        },
+        {
+          "file": "42-walk-621.jpg",
+          "calls": 43,
+          "triangles": 488184,
+          "view": "walk-621"
+        },
+        {
+          "file": "43-walk-624.jpg",
+          "calls": 39,
+          "triangles": 488136,
+          "view": "walk-624"
+        },
+        {
+          "file": "44-walk-627.jpg",
+          "calls": 38,
+          "triangles": 488124,
+          "view": "walk-627"
+        },
+        {
+          "file": "45-walk-630.jpg",
+          "calls": 30,
+          "triangles": 488028,
+          "view": "walk-630"
+        },
+        {
+          "file": "46-walk-633.jpg",
+          "calls": 24,
+          "triangles": 487468,
+          "view": "walk-633"
+        },
+        {
+          "file": "47-walk-636.jpg",
+          "calls": 24,
+          "triangles": 487468,
+          "view": "walk-636"
+        },
+        {
+          "file": "48-stand.jpg",
+          "calls": 23,
+          "triangles": 487212,
+          "programs": 44,
+          "geometries": 208,
+          "textures": 55,
+          "firstMs": 1,
+          "submitMs": 0.6,
+          "view": "stand"
+        },
+        {
+          "file": "49-door-home.jpg",
+          "calls": 585,
+          "triangles": 464201,
+          "programs": 46,
+          "geometries": 217,
+          "textures": 55,
+          "firstMs": 21,
+          "submitMs": 4.1,
+          "view": "door-home"
+        },
+        {
+          "file": "50-door-kiosk.jpg",
+          "calls": 2063,
+          "triangles": 1430460,
+          "programs": 46,
+          "geometries": 222,
+          "textures": 55,
+          "firstMs": 14,
+          "submitMs": 8.6,
+          "view": "door-kiosk"
+        },
+        {
+          "file": "51-door-cafe.jpg",
+          "calls": 322,
+          "triangles": 307178,
+          "programs": 46,
+          "geometries": 222,
+          "textures": 55,
+          "firstMs": 4,
+          "submitMs": 3.5,
+          "view": "door-cafe"
+        },
+        {
+          "file": "52-door-school.jpg",
+          "calls": 254,
+          "triangles": 383144,
+          "programs": 57,
+          "geometries": 222,
+          "textures": 55,
+          "firstMs": 232,
+          "submitMs": 1.8,
+          "view": "door-school"
+        },
+        {
+          "file": "53-door-pitch.jpg",
+          "calls": 1416,
+          "triangles": 1036627,
+          "programs": 57,
+          "geometries": 223,
+          "textures": 55,
+          "firstMs": 8,
+          "submitMs": 4.7,
+          "view": "door-pitch"
+        },
+        {
+          "file": "54-door-park.jpg",
+          "calls": 475,
+          "triangles": 370882,
+          "programs": 57,
+          "geometries": 223,
+          "textures": 55,
+          "firstMs": 4,
+          "submitMs": 2.1,
+          "view": "door-park"
+        },
+        {
+          "file": "55-door-bus.jpg",
+          "calls": 319,
+          "triangles": 306218,
+          "programs": 57,
+          "geometries": 223,
+          "textures": 55,
+          "firstMs": 4,
+          "submitMs": 1.8,
+          "view": "door-bus"
+        },
+        {
+          "file": "56-door-station.jpg",
+          "calls": 467,
+          "triangles": 350787,
+          "programs": 57,
+          "geometries": 223,
+          "textures": 55,
+          "firstMs": 4,
+          "submitMs": 2.3,
+          "view": "door-station"
+        },
+        {
+          "file": "57-door-workshop.jpg",
+          "calls": 630,
+          "triangles": 497399,
+          "programs": 57,
+          "geometries": 223,
+          "textures": 55,
+          "firstMs": 7,
+          "submitMs": 4,
+          "view": "door-workshop"
+        },
+        {
+          "file": "58-door-business.jpg",
+          "calls": 1372,
+          "triangles": 905332,
+          "programs": 57,
+          "geometries": 223,
+          "textures": 55,
+          "firstMs": 7,
+          "submitMs": 4.8,
+          "view": "door-business"
+        },
+        {
+          "file": "59-door-corner.jpg",
+          "calls": 549,
+          "triangles": 531234,
+          "programs": 57,
+          "geometries": 223,
+          "textures": 55,
+          "firstMs": 5,
+          "submitMs": 3.4,
+          "view": "door-corner"
+        },
+        {
+          "file": "60-door-ticket.jpg",
+          "calls": 569,
+          "triangles": 839843,
+          "programs": 58,
+          "geometries": 223,
+          "textures": 55,
+          "firstMs": 9,
+          "submitMs": 2.6,
+          "view": "door-ticket"
+        },
+        {
+          "file": "61-door-club-store.jpg",
+          "calls": 660,
+          "triangles": 912971,
+          "programs": 58,
+          "geometries": 223,
+          "textures": 55,
+          "firstMs": 6,
+          "submitMs": 2.9,
+          "view": "door-club-store"
+        },
+        {
+          "file": "62-door-fanlife-store.jpg",
+          "calls": 1053,
+          "triangles": 776477,
+          "programs": 58,
+          "geometries": 223,
+          "textures": 55,
+          "firstMs": 7,
+          "submitMs": 5.3,
+          "view": "door-fanlife-store"
+        },
+        {
+          "file": "63-door-training.jpg",
+          "calls": 284,
+          "triangles": 398863,
+          "programs": 58,
+          "geometries": 223,
+          "textures": 55,
+          "firstMs": 4,
+          "submitMs": 1.8,
+          "view": "door-training"
+        },
+        {
+          "file": "64-door-office.jpg",
+          "calls": 691,
+          "triangles": 911405,
+          "programs": 58,
+          "geometries": 223,
+          "textures": 55,
+          "firstMs": 6,
+          "submitMs": 3.3,
+          "view": "door-office"
+        },
+        {
+          "file": "65-door-media.jpg",
+          "calls": 439,
+          "triangles": 543263,
+          "programs": 61,
+          "geometries": 223,
+          "textures": 55,
+          "firstMs": 65,
+          "submitMs": 2.6,
+          "view": "door-media"
+        },
+        {
+          "file": "66-door-hall.jpg",
+          "calls": 1564,
+          "triangles": 1141838,
+          "programs": 61,
+          "geometries": 223,
+          "textures": 55,
+          "firstMs": 9,
+          "submitMs": 5.6,
+          "view": "door-hall"
+        },
+        {
+          "file": "67-door-adult-home.jpg",
+          "calls": 594,
+          "triangles": 510656,
+          "programs": 61,
+          "geometries": 223,
+          "textures": 55,
+          "firstMs": 6,
+          "submitMs": 3.4,
+          "view": "door-adult-home"
+        },
+        {
+          "file": "68-door-flat-cheap.jpg",
+          "calls": 1103,
+          "triangles": 819256,
+          "programs": 61,
+          "geometries": 223,
+          "textures": 55,
+          "firstMs": 7,
+          "submitMs": 5.7,
+          "view": "door-flat-cheap"
+        },
+        {
+          "file": "69-door-flat-average.jpg",
+          "calls": 759,
+          "triangles": 591675,
+          "programs": 61,
+          "geometries": 223,
+          "textures": 55,
+          "firstMs": 5,
+          "submitMs": 3.3,
+          "view": "door-flat-average"
+        },
+        {
+          "file": "70-door-flat-luxury.jpg",
+          "calls": 1546,
+          "triangles": 1002223,
+          "programs": 61,
+          "geometries": 223,
+          "textures": 55,
+          "firstMs": 7,
+          "submitMs": 5.3,
+          "view": "door-flat-luxury"
+        },
+        {
+          "file": "71-over.jpg",
+          "calls": 2888,
+          "triangles": 1811458,
+          "programs": 61,
+          "geometries": 223,
+          "textures": 55,
+          "firstMs": 14,
+          "submitMs": 8.3,
+          "view": "over"
+        }
+      ]
+    }
+  },
+  "seconds": 508
+}
