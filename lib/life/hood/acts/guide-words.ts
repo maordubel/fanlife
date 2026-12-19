@@ -55,7 +55,7 @@ export const guide = {
   'leaflet-ledger': ["Hand out","Tap the people who slow down.","Hand out leaflets, then swipe answered objections left and open ones right. Tap to confirm tomorrow."],
   'combo-two': ["Combine","Swipe left, up, then right as each move lights.","Wait for each cue. Swipe left to pass, up for the return, then right to shoot. There is only one chance per move."],
   'exhibition': ["Curate","Tap an item, then an empty display case.","Place each object in an empty case. Drag or use two taps. Once an item is on display, its position is final."],
-  'street-football': ["Shoot","Swipe up from the ball, away from the keeper.","The swipe's direction is where the ball goes. It takes a beat to arrive and the keeper keeps moving, so aim where he is going. Too soft rolls to him; the bins are the posts."],
+  'street-football': ["Shoot","Swipe up from the ball, away from the keeper.","The swipe's direction is the ball's path. It takes a beat to arrive and the keeper keeps moving, so aim where he is going. Too soft rolls to him; the bins are the posts."],
   'shirt-memory': ["Match","Look at the rail, then turn two at a time.","Every shirt has one twin: same cut, same colour. A pair stays up, a wrong pair folds back. Tap to turn a shirt."],
   'bus-fare': ["Pay","Drag coins into the tray. Exact fare only.","The driver gives no change: a coin that takes you over the fare comes back, and so does the washer. Pay before the doors close."],
 } as const satisfies Record<ActId, readonly [string,string,string]>
