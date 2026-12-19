@@ -569,7 +569,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
     const cityTex = (t: THREE.Texture) => { const c = keep(t.clone()); c.wrapS = c.wrapT = THREE.RepeatWrapping; c.repeat.set(1, 1); c.needsUpdate = true; return c }
     districtDress = dressDistrict({scene, district: level.hood.city.district, lots: level.hood.city.lots, night, lite, keep, rnd: seeded(spec.seed ^ 0xc17),
       roadMat: keep(ground('asphalt', new THREE.MeshStandardMaterial({map: cityTex(asphalt), roughness: wet ? 0.16 : 0.4, metalness: wet ? 0.5 : 0.2, polygonOffset: true, polygonOffsetFactor: -2}))),
-      paveMat: keep(ground('slabs', new THREE.MeshStandardMaterial({map: cityTex(tile), roughness: wet ? 0.3 : 0.8}))), facadeTex: noiseTex('#ffffff', 22, [1, 1]), plaster, banned: h => bannedColour(h, skin), year: level.hood.year ?? null, town: CLUB_TOWN[spec.skin] === 'tlv' ? 'tlv' : CLUB_TOWN[spec.skin] === 'ath' ? 'ath' : 'other', glowTex})
+      paveMat: keep(ground('slabs', new THREE.MeshStandardMaterial({map: cityTex(tile), roughness: wet ? 0.3 : 0.8}))), facadeTex: noiseTex('#ffffff', 22, [1, 1]), plaster, banned: h => bannedColour(h, skin), year: level.hood.year ?? null, town: CLUB_TOWN[spec.skin] === 'tlv' ? 'tlv' : CLUB_TOWN[spec.skin] === 'ath' ? 'ath' : 'other', glowTex, seats: level.hood.city.seats})
     addGround(level.goal.z - 51, pilotCity && level.hood.stand ? level.hood.stand.wallZ : level.goal.z - 7)
   } else if (level.place === 'street') {
     addRoad(level.half, level.walk)
@@ -742,7 +742,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
   const tooSmall = (g: THREE.BufferGeometry) => { if (!g.boundingSphere) g.computeBoundingSphere(); return (g.boundingSphere?.radius ?? 1) < 0.0265 }
   const tParts = (tmpl.userData as FigureData).meshes.filter(m => !['glint', 'blob'].includes(m.userData.role as string) && !(troupe && tooSmall(m.geometry)))
   const recolour = new Set(['skin', 'hair', 'pants', 'top', 'beard', 'brow'])
-  type Person = {x: number; z: number; face: number; look: Look; mode: 'walk' | 'stand' | 'steward' | 'rival' | 'target'; idx: number; react: number; turn: number; bubbleAt: number; hy?: number; /** what the street's brain had him do (streetBrain.ts), while `react` runs */ body?: StreetBody; /** he is inside the noticing ring: asked once as he comes in */ near?: boolean; /** hands busy at a point (rush/level Stander.work) */ work?: {x: number; z: number; y: number; kind?: string}; /** one of the cast book's people: shown only in his years; `meet` grows while the hero is near (he finishes what his hands are on, then looks up) */ cast?: {id: string; from: number; to: number; /** his age minus the hero's (castBook) */ off?: number}; meet?: number}
+  type Person = {/** seated at a café table or under a beach umbrella (hood/district/streetSeats.ts) */ sit?: boolean; x: number; z: number; face: number; look: Look; mode: 'walk' | 'stand' | 'steward' | 'rival' | 'target'; idx: number; react: number; turn: number; bubbleAt: number; hy?: number; /** what the street's brain had him do (streetBrain.ts), while `react` runs */ body?: StreetBody; /** he is inside the noticing ring: asked once as he comes in */ near?: boolean; /** hands busy at a point (rush/level Stander.work) */ work?: {x: number; z: number; y: number; kind?: string}; /** one of the cast book's people: shown only in his years; `meet` grows while the hero is near (he finishes what his hands are on, then looks up) */ cast?: {id: string; from: number; to: number; /** his age minus the hero's (castBook) */ off?: number}; meet?: number}
   const people: Person[] = []
   const foldR = {x: 0, y: 0, z: 0}, foldL = {x: 0, y: 0, z: 0}
   level.walkers.forEach((w, i) => people.push({x: w.x, z: w.z0, face: Math.PI, look: w.look, mode: 'walk', idx: i, react: 0, turn: Math.PI, bubbleAt: -9}))
@@ -753,7 +753,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
   /** the street's short memory of who has just reacted to him (streetBrain.ts) */
   const brain = newBrain(), noticeSeed = spec.seed
   const yardKid: boolean[] = [], kidSet = new Set(level.hood?.yardKids ?? [])
-  ;[...level.standers.filter(s => !kidSet.has(s)), ...kidSet].forEach((s, i) => { if (s.hidden) return; yardKid[people.length] = kidSet.has(s); people.push({x: s.x, z: s.z, face: s.face, look: s.look, mode: s.role === 'rival' ? 'rival' : 'stand', idx: i, react: 0, turn: s.face, bubbleAt: -9, ...(s.work ? {work: s.work} : {}), ...(s.cast ? {cast: s.cast, meet: 0} : {})}) })
+  ;[...level.standers.filter(s => !kidSet.has(s)), ...kidSet].forEach((s, i) => { if (s.hidden) return; yardKid[people.length] = kidSet.has(s); people.push({x: s.x, z: s.z, face: s.face, look: s.look, mode: s.role === 'rival' ? 'rival' : 'stand', idx: i, react: 0, turn: s.face, bubbleAt: -9, ...(s.work ? {work: s.work} : {}), ...(s.sit ? {sit: true} : {}), ...(s.cast ? {cast: s.cast, meet: 0} : {})}) })
   const tgt = level.targets[0]
   if (tgt?.kind === 'person' && tgt.look) people.push({x: tgt.x, z: tgt.z, face: Math.PI, look: tgt.look, mode: 'target', idx: 0, react: 0, turn: Math.PI, bubbleAt: -9})
   const N = Math.max(1, people.length)
@@ -1409,7 +1409,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
       p.react = Math.max(0, p.react - dt)
       const hoodMode = !!level.hood, bd = p.react > 0 ? p.body : undefined
       const response = p.cast && view.hood?.relations ? attention(p.cast.id,view.hood.relations,p.work?.kind) : null
-      const lookedUp = !!p.cast && (p.meet ?? 0) > (response ?? (p.cast.id === 'keren' ? 2.0 : 0.8)), faceHero = response!==null && lookedUp && d2<9 ? true : p.work && !lookedUp ? false : hoodMode ? p.mode === 'rival' || (p.mode === 'stand' && (bd === 'turn' || bd === 'wave' || bd === 'glare')) : p.mode === 'stand' || p.mode === 'rival' || p.react > 0
+      const lookedUp = !!p.cast && (p.meet ?? 0) > (response ?? (p.cast.id === 'keren' ? 2.0 : 0.8)), faceHero = p.sit ? false : response!==null && lookedUp && d2<9 ? true : p.work && !lookedUp ? false : hoodMode ? p.mode === 'rival' || (p.mode === 'stand' && (bd === 'turn' || bd === 'wave' || bd === 'glare')) : p.mode === 'stand' || p.mode === 'rival' || p.react > 0
       const yaw = faceHero && p.mode !== 'target' ? Math.atan2(sim.x - p.x, sim.z - p.z) : p.mode === 'walk' ? Math.PI : p.face
       p.turn += (yaw - p.turn) * Math.min(dt * 4, 1)
       const standing = p.mode !== 'walk', v = standing ? 0 : level.walkers[p.idx]!.v, psc = p.look.size * kidK
@@ -1460,7 +1460,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
               else if (k === 'phone') { foldR.x = p.x + rx * 0.13 + fx * 0.04; foldR.y = w.y + 0.02 * Math.sin(ph * 0.4); foldR.z = p.z + rz * 0.13 + fz * 0.04; two = false; bend = 0; lookDown = 0.1 }
               else { put(foldR, 0.09, 0, -0.27); put(foldL, -0.09, 0, -0.27); bend = 0; lookDown = 0 } // camera: at the eye
               pose(xf, {speed: 0, mood: 'warm', bend, lookDown, reach: foldR, ...(two ? {reachL: foldL} : {})}, t, dt)
-            } else pose(xf, {speed: v, mood: up ? 'laugh' : p.mode === 'rival' || bd === 'away' || bd === 'glare' ? 'neutral' : Math.abs(p.hy) > 0.15 ? 'smile' : chat2 ? 'laugh' : 'warm', lookY: up ? 0 : p.hy, gaze: !up && Math.abs(p.hy) > 0.1, speak: chat2 || up ? 1 : 0, gesture: up ? 'lift' : chat2 ? (i % 3 === 0 ? 'open' : i % 3 === 1 ? 'laugh' : null) : p.react > 0.8 && (bd ? bd === 'wave' : i % 3 === 0) ? 'lift' : null}, t, dt)
+            } else pose(xf, {speed: v, sit: p.sit, mood: up ? 'laugh' : p.mode === 'rival' || bd === 'away' || bd === 'glare' ? 'neutral' : Math.abs(p.hy) > 0.15 ? 'smile' : chat2 ? 'laugh' : 'warm', lookY: up ? 0 : p.hy, gaze: !up && Math.abs(p.hy) > 0.1, speak: chat2 || up ? 1 : 0, gesture: up ? 'lift' : chat2 ? (i % 3 === 0 ? 'open' : i % 3 === 1 ? 'laugh' : null) : p.react > 0.8 && (bd ? bd === 'wave' : i % 3 === 0) ? 'lift' : null}, t, dt)
             if (isSkinned(xf)) continue
           }
         }
@@ -1468,7 +1468,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
       if (cut) continue
       const sing = p.mode === 'stand' && (hoodMode ? i % 5 === 0 && p.z < level.goal.z + 60 && Math.sin(t * 0.4 + i) > 0.2 : Math.sin(t * 2 + i) > -0.2 && level.place !== 'yard')
       const chat = hoodMode && p.mode === 'stand' && !sing && Math.sin(t * 0.55 + i * 1.3) > 0.45
-      pose(tmpl, {speed: v, scarfUp: sing || bd === 'sing' || (!hoodMode && p.react > 0.6 && p.mode !== 'rival'), joy: p.mode === 'rival' ? 0 : standing || p.react > 0 ? 1 : 0.2, talk: !hoodMode && p.react > 0, speak: chat ? 1 : undefined, effort: p.mode === 'rival' ? 0.7 : 0,
+      pose(tmpl, {speed: v, sit: p.sit, scarfUp: sing || bd === 'sing' || (!hoodMode && p.react > 0.6 && p.mode !== 'rival'), joy: p.mode === 'rival' ? 0 : standing || p.react > 0 ? 1 : 0.2, talk: !hoodMode && p.react > 0, speak: chat ? 1 : undefined, effort: p.mode === 'rival' ? 0.7 : 0,
         gesture: chat ? (i % 3 === 0 ? 'open' : i % 3 === 1 ? 'laugh' : null) : hoodMode && p.react > 0.8 && (bd ? bd === 'wave' : i % 3 === 0) ? 'lift' : null, mood: hoodMode && p.mode !== 'rival' ? (bd === 'away' || bd === 'glare' ? 'neutral' : Math.abs(p.hy) > 0.15 ? 'smile' : chat ? 'laugh' : 'warm') : undefined, lookY: p.hy, gaze: Math.abs(p.hy) > 0.1}, t, 0)
       if (hoodMode && Math.abs(pGx[i]! - p.x) + Math.abs(pGz[i]! - p.z) > 0.3) { pGx[i] = p.x; pGz[i] = p.z; pGy[i] = groundAt(p.x, p.z) }
       tmpl.position.set(p.x, hoodMode ? pGy[i]! : p.mode === 'stand' ? Math.abs(Math.sin(t * 3 + i)) * 0.05 : 0, p.z); tmpl.rotation.y = p.turn

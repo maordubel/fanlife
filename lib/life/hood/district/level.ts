@@ -11,7 +11,8 @@ import {solidThings} from '../places/venue'
 import {BUS,beside,cumOf} from './bus'
 import {roomOf, streetObject} from './direction'
 import {behindFront, fitWalks, prepareFronts, prepareNature} from './footprints'
-import {nearestOpen} from '@/lib/life/rush/sim'
+import {nearestOpen, openGround} from '@/lib/life/rush/sim'
+import {streetSeats} from './streetSeats'
 import {lane, type Capsule, type Car, type Level, type Rect, type Walker} from '@/lib/life/rush/level'
 import {look, rng} from '@/lib/life/rush/level'
 import type {District, DRoom, RoomId} from './build'
@@ -204,6 +205,11 @@ export function cityLevel(base: Level, raw: District, seed: number): Level {
     city.standers=city.standers.map(land); city.pickups=city.pickups.map(land)
     if(city.hood) city.hood={...city.hood, people: city.hood.people.map(land)}
   }
+  // the cafés' terraces and the beach (owner, 19.12.2026): seated people where the sim lets a body stand, the furniture
+  // under them drawn from the same list (look/district.ts)
+  { const seats = streetSeats(d, {seed, open: (x, z) => openGround(city, x, z)}), rs = rng(seed ^ 0x5ea7)
+    for (const t of [...seats.cafes, ...seats.beach]) for (const q of t.seats) city.standers.push({x: q.x, z: q.z, face: q.face, sit: true, role: 'fan', look: look(rs, {kit: rs() < 0.12, scarf: false, cap: t.kind === 'beach' ? rs() < 0.5 : rs() < 0.15})})
+    if (city.hood?.city) city.hood = {...city.hood, city: {...city.hood.city, seats}} }
   if(pilot){
     // Leave the prop at its authored location. Travel and mission targets use its accessible side.
     H.places.forEach(place=>{

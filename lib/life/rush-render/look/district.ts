@@ -19,6 +19,7 @@ import {facadeMetres, flowFits, flowPieces, flowSize, flowUrl, loadFlowManifest,
 import {yellowBanned} from '@/lib/brand/yellowBan'
 import {instanceProp, type PropId} from './props'
 import {addSolids, kerbside, onRoad as roadAt} from '@/lib/life/hood/district/footprints'
+import {seatProp, type StreetSeats} from '@/lib/life/hood/district/streetSeats'
 
 type V = {x: number; z: number}
 export type DistrictCtx = {
@@ -32,6 +33,8 @@ export type DistrictCtx = {
   year: number | null; town: 'tlv' | 'ath' | 'other'
   /** the stage's soft glow sprite (the town's lamps and signs use it) */
   glowTex?: THREE.Texture
+  /** the cafés' terraces and the beach's umbrellas whose sitters the level placed (hood/district/streetSeats.ts) */
+  seats?: StreetSeats
 }
 
 /**
@@ -415,6 +418,7 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   if (profile) dressRelief(x,G,profile)
   dressSkyline(x, G, d)
   dressCharacter(x, G, d, lamps)
+  if (x.seats) dressSeats(x, G, x.seats)
   const bus = dressBus(x, G, d)
   dressKerbs(x, G, d)
   const smiles = dressSmiles(x, G, d)
@@ -1342,6 +1346,40 @@ function dressFronts(x: DistrictCtx, G: THREE.Group, walls: Wall[], roofs: {c: V
   realPieces(G, keep, 'folding-stool', [], stools, 'district-stool')
   batch(G, keep, new THREE.CylinderGeometry(1, 1, 1, 10), std(x.town === 'tlv' ? '#d9d6cf' : '#e6e2da', {metalness: 0.3, roughness: 0.5}), tanks)
   batch(G, keep, box.clone(), std('#2b3a55', {metalness: 0.4, roughness: 0.3}), panels)
+}
+
+
+/* ───────────── the seated city: café tables on the wide pavements, umbrellas on the sand (streetSeats.ts) ─────────────
+   The sitters are the level's (seated standers); here only what they sit at: a chair under each, the café's round
+   table between a pair, the beach's umbrella over them. The decade's chair (wooden before 1990, then the white
+   plastic one); boxes stand in until the real CC0 pieces arrive (props.ts), as everywhere else in the district. */
+function dressSeats(x: DistrictCtx, G: THREE.Group, seats: StreetSeats) {
+  const {keep} = x, std = (c: string, o: THREE.MeshStandardMaterialParameters = {}) => keep(new THREE.MeshStandardMaterial({color: x.banned(c) ? '#8a8f99' : c, roughness: 0.7, ...o}))
+  const chairs: Put[] = [], tables: Put[] = [], poles: Put[] = [], canopies: Put[][] = [[], [], []], towels: Put[] = []
+  const chairId = seatProp(x.year), old = chairId === 'wooden-chair'
+  for (const t of seats.cafes) {
+    for (const q of t.seats) chairs.push({x: q.x, y: 0.43, z: q.z, ry: q.face, sx: 0.46, sy: 0.86, sz: 0.48})
+    // one round table between each pair (or before a lone sitter)
+    const done: {x: number; z: number}[] = []
+    for (const q of t.seats) { const tx = q.x + Math.sin(q.face) * 0.62, tz = q.z + Math.cos(q.face) * 0.62
+      if (done.some(o => Math.hypot(o.x - tx, o.z - tz) < 0.5)) continue; done.push({x: tx, z: tz}); tables.push({x: tx, y: 0.37, z: tz, ry: t.ry, sx: 0.7, sy: 0.74, sz: 0.7}) }
+  }
+  seats.beach.forEach((t, i) => {
+    for (const q of t.seats) { chairs.push({x: q.x, y: 0.43, z: q.z, ry: q.face, sx: 0.46, sy: 0.86, sz: 0.48}); towels.push({x: q.x + Math.sin(q.face) * 0.9, y: 0.012, z: q.z + Math.cos(q.face) * 0.9, ry: q.face + 0.2, sx: 0.8, sy: 0.02, sz: 1.6}) }
+    // the umbrella a little behind the chairs, leaning off the wind
+    const ux = t.x - Math.sin(t.ry) * 0.5, uz = t.z - Math.cos(t.ry) * 0.5
+    poles.push({x: ux, y: 1.1, z: uz, sx: 0.04, sy: 2.2, sz: 0.04, rx: 0.06})
+    canopies[i % 3]!.push({x: ux, y: 2.25, z: uz, ry: i * 0.7, sx: 1.25, sy: 0.4, sz: 1.25})
+  })
+  const chairBoxes = batch(G, keep, new THREE.BoxGeometry(1, 1, 1), std(old ? '#6a4a30' : '#ece9e2'), chairs, !x.lite, 'district-seat')
+  realPieces(G, keep, chairId, chairBoxes, chairs, 'district-seat', {shadow: !x.lite})
+  const tableBoxes = batch(G, keep, new THREE.CylinderGeometry(0.5, 0.5, 1, 14), std(old ? '#7a5a3c' : '#e6e2da'), tables, !x.lite, 'district-cafe-table')
+  realPieces(G, keep, 'round-table', tableBoxes, tables, 'district-cafe-table', {shadow: !x.lite, ...(old ? {} : {tint: '#e6e2da', tintK: 0.5})})
+  batch(G, keep, new THREE.CylinderGeometry(1, 1, 1, 6), std('#d8d4cc', {metalness: 0.4, roughness: 0.4}), poles)
+  // canvas in the beach's own colours: faded red, blue and cream, never yellow
+  const CANVAS = ['#c8553d', '#3d6fb4', '#efe6d4']
+  canopies.forEach((list, k) => batch(G, keep, new THREE.ConeGeometry(1, 1, 12, 1, true), std(CANVAS[k]!, {side: THREE.DoubleSide, roughness: 0.9}), list, !x.lite, 'district-umbrella'))
+  batch(G, keep, new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), std('#e9e1d4', {roughness: 1}), towels, false, 'district-towel')
 }
 
 
