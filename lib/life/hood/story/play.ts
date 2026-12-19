@@ -33,9 +33,13 @@ import {heistAhead, heistBeat, heistOf, isMonday, NEEDS, tableOpenFor, tableWho,
 import type {Mission, Offer, StoryEvent, StoryState} from './types'
 import {trackOfMission, withTrack} from './tracks'
 import {cardOf} from './script/cards'
+import {registerAskSource} from './drama/ask'
 
 /** the way-finder of a level, built once (`way.ts`) */
 const WAYS = new WeakMap<object, Way>()
+
+/** the person a mission belongs to asks it at his own spot (drama/ask.ts): he reads what is in front of him here */
+registerAskSource(nextMissions)
 
 export const planKey = (mission: string, approach: string): string => `${mission}/${approach}`
 

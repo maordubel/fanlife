@@ -6,7 +6,7 @@
 /** the wall (`tracks/wall.ts`): the same act on every club's track, in the same words */
 const WALL_KEYS = ['oly', 'hpt', 'aek', 'pao', 'ata', 'cel', 'stp', 'par', 'fen', 'raj', 'zri', 'hta']
 const wallWords = (id: string): Record<string, string> => ({
-  [`story.m.${id}.title`]: 'The Wall', [`story.m.${id}.offer`]: '“The big one’s this week. There’s a bare wall on the corner on the way up. Coming?”',
+  [`story.m.${id}.title`]: 'Paint the Wall', [`story.m.${id}.offer`]: '“The big one’s this week. There’s a bare wall on the corner on the way up. Coming?”',
   [`story.m.${id}.again`]: '“Cans, then the corner.”', [`story.m.${id}.done`]: '“Now everyone going up sees it.”',
   [`story.m.${id}.a.cans`]: 'Fetch two cans from the kiosk', [`story.m.${id}.a.with-friend`]: 'Go with him, he has the cans',
   [`story.s.${id}.with-friend`]: '“Shake it till it rattles. Close is sharp, far is soft.”', [`story.s.${id}.end`]: '“Leave it. Let it dry. They’ll walk past it tonight.”',
@@ -159,7 +159,7 @@ export const TRACK_WORDS: Record<string, string> = {
   'story.m.ata-other-city.c': 'Half the city is in the same colours.', 'story.m.ata-other-city.c.photo': 'Send him a photo', 'story.m.ata-other-city.c.voice': 'Send him a voice note',
   'story.m.ata-other-city.aftermath': 'Apart, you each got one side. Together they make the panorama.', 'story.keep.panorama': 'A panorama of two halves',
   'story.miss.ata-other-city': 'You found each other at half-time.', 'story.miss.ata-other-city.hint': '“The announcement says the line. Listen for it, not the station.”',
-  'story.m.ata-the-window.title': 'The Window', 'story.m.ata-the-window.offer': '“Empty stadium. I’m watching at mine. Call me.”', 'story.m.ata-the-window.again': '“The whistle. Match them by the whistle.”', 'story.m.ata-the-window.done': '“Tell me the end. I’ve muted mine.”',
+  'story.m.ata-the-window.title': 'The Empty Stadium', 'story.m.ata-the-window.offer': '“Empty stadium. I’m watching at mine. Call me.”', 'story.m.ata-the-window.again': '“The whistle. Match them by the whistle.”', 'story.m.ata-the-window.done': '“Tell me the end. I’ve muted mine.”',
   'story.m.ata-the-window.a.whistle': 'Line up the two broadcasts by the whistle', 'story.m.ata-the-window.a.phone': 'Just stay on the phone', 'story.s.ata-the-window.whistle': '“Yours is ahead. Don’t tell me.”', 'story.s.ata-the-window.phone': '“I’m here. Breathe.”', 'story.s.ata-the-window.end': '“Now, the end. Your voice.”',
   'story.m.ata-the-window.c': 'Your set is seconds ahead of his.', 'story.m.ata-the-window.c.talk': 'Talk', 'story.m.ata-the-window.c.listen': 'Let both of you listen',
   'story.m.ata-the-window.aftermath': 'A spoiler slipped? He mutes his set and asks you to bring him the end.',
@@ -188,7 +188,7 @@ export const TRACK_WORDS: Record<string, string> = {
   'story.m.cel-postcard.c': 'The man next to you is dialling home too.', 'story.m.cel-postcard.c.short': 'Keep it short', 'story.m.cel-postcard.c.whole': 'Say everything',
   'story.m.cel-postcard.aftermath': 'A broken message is answered by a postcard. A whole one comes back later on somebody’s phone.', 'story.keep.postcard': 'A postcard home',
   'story.miss.cel-postcard': 'The kiosk shut. The call went from a stranger’s phone.', 'story.miss.cel-postcard.hint': '“Phonecards at the kiosk. It shuts at the anthem.”',
-  'story.m.cel-way-home.title': 'The Way Home', 'story.m.cel-way-home.offer': '“One seat on the bus is empty. Who saw him last?”', 'story.m.cel-way-home.again': '“Three people. Three answers.”', 'story.m.cel-way-home.done': '“The album ends in her hand.”',
+  'story.m.cel-way-home.title': 'Who Saw Him Last', 'story.m.cel-way-home.offer': '“One seat on the bus is empty. Who saw him last?”', 'story.m.cel-way-home.again': '“Three people. Three answers.”', 'story.m.cel-way-home.done': '“The album ends in her hand.”',
   'story.m.cel-way-home.a.ask-three': 'Ask three people before the bus leaves', 'story.m.cel-way-home.a.address': 'Give the driver the address he left', 'story.s.cel-way-home.ask-three': '“By the fountain. Maybe.”', 'story.s.cel-way-home.address': '“Give it here. I’ll drop him at the door.”', 'story.s.cel-way-home.end': '“Back together, or by post.”',
   'story.m.cel-way-home.c': 'The driver starts the engine.', 'story.m.cel-way-home.c.wait-with-him': 'Wait with him', 'story.m.cel-way-home.c.give-address': 'Give the address and go',
   'story.m.cel-way-home.aftermath': 'Who came back with you puts a postcard in the album. Who came back alone posts it.', 'story.keep.album-postcard': 'A postcard in the album',
