@@ -30,7 +30,7 @@ import {dressRoom} from './look/room'
 import {dressSchool, type SchoolCut} from './look/school'
 import {dressCourt} from './look/court'
 import {dressPlaces, type Places} from './look/places'
-import {dressDistrict, type DistrictDress} from './look/district'
+import {cityGlowTexture, dressDistrict, type DistrictDress} from './look/district'
 import {placesLook} from '@/lib/life/hood/places/worker'
 import {eraGrade} from '@/lib/life/hood/era'
 import {inShop, type ShopId} from '@/lib/life/hood/places/shop'
@@ -235,7 +235,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
   const cloth: Cloth = {primary: skin.p, secondary: skin.s, trim: skin.t, pattern: skin.pattern, inverse: skin.ik}
   const kitMap = keep(kitTexture(cloth))
   const box = keep(new THREE.BoxGeometry(1, 1, 1))
-  const glowTex = keep(canvasTex(128, 128, (g, w) => { const r = g.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.25, 'rgba(255,255,255,.55)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, w, w) }))
+  const glowTex = keep(cityGlowTexture())
   const noiseTex = (base: string, spread: number, rep: [number, number], cracks = false) => keep(canvasTex(256, 256, (g, w, h) => {
     g.fillStyle = base; g.fillRect(0, 0, w, h)
     const im = g.getImageData(0, 0, w, h)
@@ -1175,7 +1175,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
   const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, {type: THREE.HalfFloatType, samples: lite || realCity ? 0 : 4}))
   composer.addPass(new RenderPass(scene, cam))
   const bloomBase = dusk ? 0.32 : night ? 0.55 : 0.22
-  const bloom = lite ? null : new UnrealBloomPass(new THREE.Vector2(256, 256), bloomBase, dusk ? 0.5 : 0.6, dusk ? 1.05 : night ? 0.9 : 1.1)
+  const bloom = lite || pilotCity ? null : new UnrealBloomPass(new THREE.Vector2(256, 256), bloomBase, dusk ? 0.5 : 0.6, dusk ? 1.05 : night ? 0.9 : 1.1)
   if (bloom) composer.addPass(bloom)
   const grade = new ShaderPass({
     uniforms: {uCity: {value: realCity ? 1 : 0}, tDiffuse: {value: null}, uTime: {value: 0}, uSpeed: {value: 0}, uHeart: {value: 0}, uFlash: {value: 0}, uTint: {value: C(skin.p)}, uAspect: {value: 1}, uNight: {value: dusk ? 0.55 : night ? 1 : 0}, uClose: {value: 0}, uWarm: {value: 0}, uFocus: {value: 0},
@@ -1228,7 +1228,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
   const cityDetails: {mesh: THREE.InstancedMesh; x: number; z: number; range: number}[] = []
   if (districtDress) for (const mesh of districtDress.group.children) {
     if (!(mesh instanceof THREE.InstancedMesh) || !mesh.boundingSphere || !mesh.visible) continue
-    if (mesh.name && !/^district-(parked|bin|balcony|awning|shopfront|parapet|bicycles|rental-scooters|crates|road-dashes|zebra|tree|tree-leaves|orange|orange-leaves|bench|fallen-oranges)$/.test(mesh.name)) continue
+    if (mesh.name && !/^district-(parked|hubs|car-contact|bin|balcony|awning|shopfront|parapet|bicycles|rental-scooters|crates|road-dashes|zebra|tree|tree-leaves|orange|orange-leaves|bench|fallen-oranges)$/.test(mesh.name)) continue
     const {center, radius} = mesh.boundingSphere
     if (radius > 115 || !Number.isFinite(radius)) continue
     cityDetails.push({mesh, x: center.x, z: center.z, range: radius + (lite ? 115 : 180)})
@@ -1765,6 +1765,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
     if (realCity) {
       // Soft bounce and rim follow the actor's floor, including steps and raised rooms.
       const evening = day ? Math.min(1, day.light.lit) : night ? 1 : 0
+      districtDress?.setEvening?.(indoors ? 0 : evening)
       rim.color.set('#ffdfbf'); fill.color.set('#e5edff')
       rim.intensity = 2.5 + 1.8 * evening
       fill.intensity = (indoors ? 3.8 : 2.8) + evening
