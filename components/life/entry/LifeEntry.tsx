@@ -6,16 +6,17 @@
  * Words: lib/life/hood/words.ts (`hood.entry.*`, `hood.lore.*`), translated in i18n/<lang>.json. Logical properties only.
  */
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
-import {hoodWord} from '@/lib/life/hood/words'
-import {LANGS, clubLang, langDir, loadLang, setScreenLang, type Lang} from '@/lib/life/hood/lang'
-import {DEFAULT_SETTINGS, MUSIC_STEPS, browserStore, readSave, readSettings, writeSettings, type HoodSettings, type Store} from '@/lib/life/hood/save'
-import {cleanName} from '@/lib/life/hood/shell'
-import {LAST_KEY, putEntry, type EntryClub} from '@/lib/life/entry'
-import {LORE_N, useLore} from '@/components/clubs/life/hood/Screens'
+import {useRouter} from 'next/navigation'
+import {LANGS, clubLang, langDir, type Lang} from '@/lib/life/hood/lang'
+import {ENTRY_MUSIC as MUSIC_STEPS, LAST_KEY, cleanEntryName as cleanName, peekSave, putEntry, readEntrySettings, writeEntrySettings, type EntryClub, type EntrySettings as HoodSettings, type SavePeek as Saved} from '@/lib/life/entry'
+import {entryWord} from '@/lib/life/entry-words'
+import {LORE_N, useLore} from './lore'
 import css from './entry.module.css'
 
-type Saved = {name: string; age: number | null}
-const W = (k: string, v?: Record<string, string>) => hoodWord(k, v)
+type Store = Pick<Storage, 'getItem' | 'setItem'>
+type W = (k: string, v?: Record<string, string>) => string
+const DEFAULT_SETTINGS: HoodSettings = {sound: true, music: MUSIC_STEPS.full, quality: null, reduced: false, captions: true}
+function browserStore(): Store | null { try { const s = window.localStorage; s.getItem('x'); return s } catch { return null } }
 
 export function LifeEntry({clubs}: {clubs: EntryClub[]}) {
   const store = useRef<Store | null>(null)
@@ -23,7 +24,7 @@ export function LifeEntry({clubs}: {clubs: EntryClub[]}) {
   const [settings, setSettings] = useState<HoodSettings>(DEFAULT_SETTINGS)
   const [saves, setSaves] = useState<Record<string, Saved>>({})
   const [name, setName] = useState(''), [named, setNamed] = useState(false)
-  const [gen, setGen] = useState(0)
+  const router = useRouter()
   const [sheet, setSheet] = useState<'settings' | 'over' | null>(null)
   const [going, setGoing] = useState<EntryClub | null>(null)
   const rail = useRef<HTMLDivElement | null>(null)
@@ -34,20 +35,26 @@ export function LifeEntry({clubs}: {clubs: EntryClub[]}) {
   // storage: the settings LIFE already uses, every club's saved life, the club chosen last time
   useEffect(() => {
     const s = browserStore(); store.current = s
-    setSettings(readSettings(s))
+    setSettings(readEntrySettings(s))
     const all: Record<string, Saved> = {}
-    for (const c of clubs) { const v = readSave(s, c.id); if (v) all[c.id] = {name: v.name, age: typeof v.story?.state.age === 'number' ? v.story.state.age : null} }
+    for (const c of clubs) { const v = peekSave(s, c.id); if (v) all[c.id] = v }
     setSaves(all)
     let last = 0; try { const id = s?.getItem(LAST_KEY); const i = clubs.findIndex(c => c.id === id); if (i >= 0) last = i } catch { /* nothing */ }
     setIx(last); window.requestAnimationFrame(() => scrollTo(last, 'auto'))
   }, [clubs]) // eslint-disable-line react-hooks/exhaustive-deps
   // the name: the saved life's, until he types his own
   useEffect(() => { if (!named) setName(saved?.name ?? '') }, [saved, named])
-  // the screen's language: loaded when chosen; the page turns with it
-  useEffect(() => { let live = true; loadLang(lang).then(t => { if (!live) return; setScreenLang(lang, t); setGen(g => g + 1) }).catch(() => undefined); return () => { live = false } }, [lang])
+  // the heavy part comes after the screen is up (owner, 19.12.2026): once it is idle, the chosen club's game is fetched behind it
+  useEffect(() => {
+    if (!club) return
+    const go = () => { try { router.prefetch(`/clubs/${club.id}/life`) } catch { /* it loads on the tap */ } }
+    const ric = (window as {requestIdleCallback?: (f: () => void, o?: {timeout: number}) => number}).requestIdleCallback
+    const id = ric ? ric(go, {timeout: 2500}) : window.setTimeout(go, 1200)
+    return () => { if (ric) (window as {cancelIdleCallback?: (n: number) => void}).cancelIdleCallback?.(id); else window.clearTimeout(id) }
+  }, [club, router])
 
-  const w = useMemo(() => W, [gen]) // eslint-disable-line react-hooks/exhaustive-deps
-  const change = useCallback((s: HoodSettings) => { setSettings(s); writeSettings(store.current, s) }, [])
+  const w: W = useMemo(() => (k, v) => entryWord(lang, k, v), [lang])
+  const change = useCallback((s: HoodSettings) => { setSettings(s); writeEntrySettings(store.current, s) }, [])
 
   function scrollTo(i: number, behavior: ScrollBehavior = 'smooth') {
     const el = rail.current?.children[i] as HTMLElement | undefined
@@ -67,7 +74,7 @@ export function LifeEntry({clubs}: {clubs: EntryClub[]}) {
     if (!club) return
     putEntry({club: club.id, go, name: go === 'new' ? cleanName(name) || undefined : undefined})
     setSheet(null); setGoing(club)
-    window.setTimeout(() => window.location.assign(`/clubs/${club.id}/life`), 900)
+    window.setTimeout(() => router.push(`/clubs/${club.id}/life`), 700)
   }
   const onNew = () => { if (saved) setSheet('over'); else start('new') }
 
@@ -91,10 +98,10 @@ export function LifeEntry({clubs}: {clubs: EntryClub[]}) {
       <section className={css.stage} aria-labelledby="entry-pick">
         <p className={css.kicker}>{w('hood.entry.kicker')}</p>
         <h1 id="entry-pick" className={css.pick}>{w('hood.entry.pick')}</h1>
-        <div className={css.slider}>
-          {clubs.length > 1 && <button type="button" className={css.arrow} data-side="prev" onClick={() => pick(ix - 1)} aria-label={w('hood.entry.prev')}><span aria-hidden="true">‹</span></button>}
+        <div className={css.slider} dir="ltr">
+          {clubs.length > 1 && <button type="button" className={css.arrow} data-side="prev" onClick={() => pick(ix - 1)} aria-label={w('hood.entry.prev')}><Chevron left /></button>}
           <div ref={rail} className={css.rail} onScroll={onScroll} role="radiogroup" aria-label={w('hood.entry.pick')}
-            onKeyDown={e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); pick(ix + ((e.key === 'ArrowRight') === (langDir(lang) === 'ltr') ? 1 : -1)) } }}>
+            onKeyDown={e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); pick(ix + (e.key === 'ArrowRight' ? 1 : -1)) } }}>
             {clubs.map((c, i) => (
               <button key={c.id} type="button" role="radio" aria-checked={i === ix} tabIndex={i === ix ? 0 : -1} className={css.card} data-on={i === ix} style={{'--c': c.primary} as React.CSSProperties} onClick={() => pick(i)} data-life={`entry-club-${c.id}`}>
                 <span className={css.crest}>{c.crest ? <img src={c.crest} alt="" width={160} height={160} decoding="async" /> : <b>{c.name.slice(0, 2)}</b>}</span>
@@ -102,7 +109,7 @@ export function LifeEntry({clubs}: {clubs: EntryClub[]}) {
               </button>
             ))}
           </div>
-          {clubs.length > 1 && <button type="button" className={css.arrow} data-side="next" onClick={() => pick(ix + 1)} aria-label={w('hood.entry.next')}><span aria-hidden="true">›</span></button>}
+          {clubs.length > 1 && <button type="button" className={css.arrow} data-side="next" onClick={() => pick(ix + 1)} aria-label={w('hood.entry.next')}><Chevron /></button>}
         </div>
         <p className={css.place}><small>{w('hood.entry.city')}</small><span dir="auto">{club.place}</span></p>
         {clubs.length > 1 && <div className={css.dots} aria-hidden="true">{clubs.map((c, i) => <i key={c.id} data-on={i === ix} />)}</div>}
@@ -112,7 +119,7 @@ export function LifeEntry({clubs}: {clubs: EntryClub[]}) {
         <div className={css.field}>
           <span className={css.label} id="entry-lang">{w('hood.entry.lang')}</span>
           <div className={css.seg} role="radiogroup" aria-labelledby="entry-lang">
-            {LANGS.map(l => <button key={l} type="button" role="radio" aria-checked={l === lang} className={css.segBtn} onClick={() => change({...settings, lang: l})} lang={l} data-life={`entry-lang-${l}`}>{w(`hood.set.lang.${l}`)}</button>)}
+            {LANGS.map(l => <button key={l} type="button" role="radio" aria-checked={l === lang} className={css.segBtn} onClick={() => change({...settings, lang: l})} lang={l} data-life={`entry-lang-${l}`}>{w(`hood.entry.l.${l}`)}</button>)}
           </div>
           <span className={css.note}>{w('hood.entry.lang.note')}</span>
         </div>
@@ -147,7 +154,12 @@ export function LifeEntry({clubs}: {clubs: EntryClub[]}) {
   )
 }
 
-function Settings({w, s, onChange, onClose}: {w: typeof W; s: HoodSettings; onChange: (s: HoodSettings) => void; onClose: () => void}) {
+/** a drawn chevron: a text arrow (‹ ›) is mirrored by the browser in a right-to-left line; this one points where it is drawn */
+function Chevron({left = false}: {left?: boolean}) {
+  return <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d={left ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'} fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+}
+
+function Settings({w, s, onChange, onClose}: {w: W; s: HoodSettings; onChange: (s: HoodSettings) => void; onClose: () => void}) {
   const ref = useRef<HTMLButtonElement | null>(null)
   useEffect(() => { ref.current?.focus(); const k = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose() }; window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k) }, [onClose])
   const row = (label: string, opts: {k: string; on: boolean; set: () => void}[]) => (
@@ -170,7 +182,7 @@ function Settings({w, s, onChange, onClose}: {w: typeof W; s: HoodSettings; onCh
 }
 
 /** the loading card: the crest, the club, and the story's lines turning while the street opens */
-function Going({w, club}: {w: typeof W; club: EntryClub}) {
+function Going({w, club}: {w: W; club: EntryClub}) {
   const lore = useLore(false, 2600)
   return (
     <div className={css.going} role="status" aria-live="polite" data-life="entry-going">

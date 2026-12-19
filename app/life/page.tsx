@@ -16,7 +16,7 @@ export const metadata: Metadata = {title: en.metaTitle, robots: {index: false, f
 
 /** the place a club's city is built over ("Bograshov to Bloomfield…"): the district file's own name, read cheaply from its head */
 async function placeOf(id: string): Promise<string> {
-  try { const raw = await readFile(join(process.cwd(), 'public', 'life', 'city', `${id}.json`), 'utf8'); const m = /"name"\s*:\s*"([^"]{1,160})"/.exec(raw); return m?.[1] ?? '' } catch { return '' }
+  try { const raw = await readFile(join(process.cwd(), 'public', 'life', 'city', `${id}.json`), 'utf8'); const m = new RegExp(`"club"\\s*:\\s*"${id}"\\s*,\\s*"name"\\s*:\\s*"([^"]{1,160})"`).exec(raw); return m?.[1] ?? '' } catch { return '' }
 }
 
 /**

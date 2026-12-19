@@ -39,7 +39,6 @@
 .crest b { font-family: var(--head); font-size: 2.6rem; }
 .cname { font-family: var(--head); font-size: 1.05rem; letter-spacing: .06em; text-transform: uppercase; text-align: center; }
 .arrow { display: grid; place-items: center; inline-size: 44px; block-size: 44px; border-radius: 50%; border: 1px solid var(--line); background: color-mix(in srgb, var(--navy) 55%, transparent); color: var(--cream); font-size: 1.6rem; line-height: 1; cursor: pointer; }
-:global([dir='rtl']) .arrow span { display: inline-block; transform: scaleX(-1); }
 .place { margin: 0; display: grid; justify-items: center; gap: 2px; text-align: center; font-size: .95rem; color: var(--cream); }
 .place small { font-size: .62rem; letter-spacing: .18em; text-transform: uppercase; color: var(--dim); }
 .dots { display: flex; gap: 6px; }
@@ -74,7 +73,7 @@
 .setRow { display: grid; gap: 6px; }
 
 .going { position: fixed; inset: 0; z-index: 30; display: grid; place-content: center; justify-items: center; gap: 16px; padding: 24px; text-align: center;
-  background: radial-gradient(80% 60% at 50% 40%, var(--glow), var(--navy) 70%); animation: fade .35s ease both; }
+  background: radial-gradient(80% 60% at 50% 40%, var(--glow), transparent 70%) var(--navy); animation: fade .35s ease both; }
 .goCrest { inline-size: 120px; block-size: 120px; object-fit: contain; animation: breathe 2.4s ease-in-out infinite; }
 .goTitle { margin: 0; font-family: var(--head); font-size: 1.5rem; text-transform: uppercase; letter-spacing: .06em; }
 .goBar { inline-size: min(60vw, 260px); block-size: 3px; border-radius: 2px; overflow: hidden; background: var(--line); }
