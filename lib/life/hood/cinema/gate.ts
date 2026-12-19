@@ -47,8 +47,10 @@ export const gateWords = (phase: GatePhase, half: boolean, gate: string | null =
  * owner approved as the source (Gate 7 is Dad's, from 1986; Gate 5 is the lads' end: lib/life/world/scenes.ts,
  * lib/life/world/city2027/stadiumSide.ts, lib/life/runtime/art.ts).
  */
-export const CLUB_GATES: Readonly<Record<string, {family: string; ultras: string; source: string}>> = {
+export const CLUB_GATES: Readonly<Record<string, {family?: string; ultras?: string; source: string}>> = {
   'hapoel-tel-aviv': {family: '7', ultras: '5', source: 'THE WORKER screenplay (owner-approved, 19.12.2026)'},
+  // Leoforos: Gate 13, the end of Panathinaikos's own ultras (owner confirmed, 19.12.2026). No family-stand number recorded.
+  panathinaikos: {ultras: '13', source: 'owner (confirmed 19.12.2026)'},
 }
 /** which stand a phase goes through: the first time in, and Dad's, are the family stand; the lads' is the end */
 const STAND: Readonly<Record<GatePhase, 'family' | 'ultras'>> = {in: 'family', late: 'family', shut: 'family', clock: 'family', 'dad-side': 'family', 'friends-side': 'ultras'}
