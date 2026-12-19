@@ -20,7 +20,7 @@ export type StandCtx = {
   /** registers a material as floor people stand on */ floor: (m: THREE.MeshStandardMaterial) => THREE.MeshStandardMaterial
   banned: (hex: string) => boolean
 }
-export type StandDress = {dispose?: () => void; /** the crowd breathes: called every frame; `roar` 0..1 is a goal going in; `eyeZ` where the lens stands; `hero` where he walks (they make way) */ update(t: number, roar?: number, eyeZ?: number, hero?: {x: number; y: number; z: number}): void; people: number}
+export type StandDress = {dispose?: () => void; /** the crowd breathes: called every frame; `roar` 0..1 is a goal going in; `eyeZ` where the lens stands; `hero` where he walks (they make way) */ update(t: number, roar?: number, eyeZ?: number, hero?: {x: number; y: number; z: number}, /** where the ball is on the pitch: the net it is in billows */ ball?: {x: number; z: number} | null): void; people: number}
 /** how far out in the street the lens may be and still see into the ground (the gate, the tunnel): past it the ground's
  *  own front hides every one of its people, and they were drawn all the same (73k triangles, twice with the mirror) */
 export const STAND_SEEN = 30
@@ -76,10 +76,16 @@ export function dressStand(c: StandCtx): StandDress {
   const lm = new THREE.InstancedMesh(box, white, lines.length)
   lines.forEach(([x, z, sx, sz], i) => { m4.makeScale(sx, 0.02, sz).setPosition(x, g.y + 0.03, z); lm.setMatrixAt(i, m4) }); scene.add(lm)
   const circle = new THREE.Mesh(keep(new THREE.RingGeometry(9.08, 9.22, 48).rotateX(-Math.PI / 2)), white); circle.position.set(cx, g.y + 0.035, cz); scene.add(circle)
+  const nets: {m: THREE.Mesh; x: number; sx: number; k: number}[] = []
   for (const sx of [-1, 1]) { const x = sx < 0 ? g.x0 : g.x1
     for (const sz of [-1, 1]) put(white, 0.12, 2.44, 0.12, x, g.y + 1.22, cz + sz * 3.66, false)
     put(white, 0.12, 0.12, 7.44, x, g.y + 2.44, cz, false)
-    put(keep(std('#f3efe6', {transparent: true, opacity: 0.22, roughness: 1})), 1.6, 2.44, 7.32, x + sx * 0.8, g.y + 1.22, cz, false) }
+    nets.push({m: put(keep(std('#f3efe6', {transparent: true, opacity: 0.22, roughness: 1})), 1.6, 2.44, 7.32, x + sx * 0.8, g.y + 1.22, cz, false), x, sx, k: 0}) }
+  // the net a goal goes into billows out and settles (matchday audit 18.12.2026: the goal was a roar and a still net)
+  const billow = (t: number, roar: number, ball?: {x: number; z: number} | null) => { for (const n of nets) {
+    const inIt = !!ball && roar > 0.6 && Math.abs(ball.x - n.x) < 3 && Math.abs(ball.z - cz) < 4.5
+    n.k = inIt ? Math.min(1, n.k + 0.2) : n.k * 0.94
+    const b = n.k * (0.55 + 0.45 * Math.sin(t * 15)) * 0.45; n.m.scale.x = 1.6 * (1 + b); n.m.position.x = n.x + n.sx * 0.8 * (1 + b) } }
   const nb = Math.floor(gl / 6), boards = new THREE.InstancedMesh(box, keep(std('#ffffff', {roughness: 0.5})), nb * 2)
   for (let k = 0; k < nb; k++) for (const [j, z] of [g.z1 + 2.2, g.z0 - 2.2].entries()) { m4.makeScale(5.8, 0.9, 0.1).setPosition(g.x0 + 3 + k * 6, g.y + 0.5, z); boards.setMatrixAt(k * 2 + j, m4); boards.setColorAt(k * 2 + j, col.set(shirts[(k + j) % shirts.length]!)) }
   scene.add(boards)
@@ -95,7 +101,8 @@ export function dressStand(c: StandCtx): StandDress {
   if (c.calendar) {
     const season = terraceSeason(c)
     const calendar = c.calendar
-    return {people: 0, dispose: season.dispose, update(t, roar, eyeZ, hero) {
+    return {people: 0, dispose: season.dispose, update(t, roar, eyeZ, hero, ball) {
+      billow(t, roar ?? 0, ball)
       const yr = calendar()
       season.update(t, yr ?? 1988, roar ?? 0, eyeZ === undefined || eyeZ < p.wallZ + STAND_SEEN, c.support?.(), eyeZ === undefined || eyeZ < p.wallZ, hero)
     }}
@@ -137,7 +144,7 @@ export function dressStand(c: StandCtx): StandDress {
     scene.add(m) }
   void near
   let seen = true
-  return {people: n, update(t: number, roar = 0, eyeZ?: number, hero?: {x: number; y: number; z: number}) { live.uT.value = t; live.uRoar.value = roar; if (hero) live.uHero.value.set(hero.x, hero.y, hero.z)
+  return {people: n, update(t: number, roar = 0, eyeZ?: number, hero?: {x: number; y: number; z: number}, ball?: {x: number; z: number} | null) { billow(t, roar, ball); live.uT.value = t; live.uRoar.value = roar; if (hero) live.uHero.value.set(hero.x, hero.y, hero.z)
     // layers, never `visible`: off the camera's layer while the ground's front stands between the lens and them
     const now = eyeZ === undefined || eyeZ < p.wallZ + STAND_SEEN
     if (now !== seen) { seen = now; for (const m of [body, leg, head]) m.layers.mask = now ? 1 : 2 } }}
