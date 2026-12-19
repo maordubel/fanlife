@@ -51,7 +51,7 @@ export function terraceSeason(c: StandCtx) {
     const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setIndex(ix);g.computeVertexNormals();return g
   }
   const geo:Record<Form,T.BufferGeometry>={
-    block:keep(new T.BoxGeometry()),round:keep(new T.SphereGeometry(.5,8,6)),head:keep(new T.IcosahedronGeometry(.5,0)),
+    block:keep(new T.BoxGeometry()),round:keep(new T.SphereGeometry(.5,8,6)),head:keep(c.pilotClub ? new T.SphereGeometry(.5,6,4) : new T.IcosahedronGeometry(.5,0)),
     rod:keep(new T.CylinderGeometry(.5,.5,1,6)),torso:keep(new T.CylinderGeometry(.50,.405,1,7)),seat:keep(shell()),
     lamp:keep(new T.BoxGeometry()),glow:keep(new T.PlaneGeometry())
   }
@@ -143,7 +143,13 @@ export function terraceSeason(c: StandCtx) {
         part('block',x+.103*d,y+.048,z-.056,.128,.09,.247,rand()<.72?soot:ivory,0,0,0,phase,zone)
       }
     }else part('block',x,y+.39,z,.306,.87,.226,soot,0,0,0,phase,zone)
-    if(!close)return
+    if(!close){
+      if(c.pilotClub && !lite){
+        part('rod',x,hy-.145,z,.152,.19,.15,skinTone,0,0,0,phase,zone)
+        part('round',x,y+1.36*tall,z-.018,.505,.201,.313,shirt,0,0,0,phase,zone)
+      }
+      return
+    }
     part('round',x,y+1.363*tall,z-.018,.486,.198,.321,shirt,0,0,0,phase,zone)
     part('rod',x,hy-.155,z,.16,.17,.165,skinTone,0,0,0,phase,zone)
     if(rand()<(style===0?.37:style===1?.19:.08)){
@@ -480,7 +486,10 @@ export function terraceSeason(c: StandCtx) {
           if(mode>=3&&!occupied)part('block',x,y+.6,z+.145,.422,.36,.078,seatColour,.16)
         }
         if(!occupied||(i<FRONT.rows&&Math.abs(x)<FRONT.half+.3))continue
-        fans(x+rand()*.045,y,z-(seats?.205:0)+rand()*.075,mode,i<(lite?3:7))
+        // Descending the aisle puts the lower rows at arm's length too.
+        const aisle=!!c.pilotClub && (Math.abs(x)<(lite?1.7:2.6) ||
+          Math.abs(Math.abs(x)-GANGWAY.x)<GANGWAY.half+(lite?.72:1.35))
+        fans(x+rand()*.045,y,z-(seats?.205:0)+rand()*.075,mode,aisle||i<(lite?3:7))
       }
       if(!seats&&i%4===1){
         for(const x of [-16,-8,-3.3,3.3,8,16]){

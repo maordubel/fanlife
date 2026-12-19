@@ -266,7 +266,7 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
       g.fillStyle='#ece4d6';g.fillRect(0,119,96,5)
       g.fillStyle='rgba(24,22,22,.48)';g.fillRect(6,6,84,9)
     },keep):null
-    mk(keep(new THREE.MeshStandardMaterial({map:pane,color:localCity?(x.night?'#656b76':'#ffffff'):(x.night?'#2a2f3c':'#5d6b7d'),roughness:localCity?.47:.2,metalness:localCity?.12:.5})), wins.filter(w => !w.lit))
+    mk(keep(new THREE.MeshStandardMaterial({map:pane,color:localCity?(x.night?'#656b76':'#ffffff'):(x.night?'#2a2f3c':'#5d6b7d'),roughness:localCity ? .47 : .2,metalness:localCity ? .12 : .5})), wins.filter(w => !w.lit))
   }
 
   // the walls nearest the walk wear the town's own fronts (town.ts: its balconies, awnings, shutters, doors, laundry,
@@ -1190,6 +1190,12 @@ function dressKerbs(x: DistrictCtx, G: THREE.Group, d: District) {
       if (rnd() < 0.42) continue
       const ci = Math.floor(rnd() * paints.length), len = old ? 4.1 : 4.4
       if(inWay(q,len/2+.25))continue
+      if(clearPath){
+        // Keep both ends out of adjoining carriageways even at unsignalled corners.
+        const dx=Math.sin(q.ry)*len*.5,dz=Math.cos(q.ry)*len*.5
+        if(onRoad(q,.9,s)||onRoad({x:q.x+dx,z:q.z+dz},.9,s)||onRoad({x:q.x-dx,z:q.z-dz},.9,s))continue
+        protect(q,len/2)
+      }
       bodies[ci]!.push({x: q.x, y: 0.62, z: q.z, ry: q.ry, sx: 1.72, sy: 0.62, sz: len})
       cabins.push({x: q.x - Math.sin(q.ry) * 0.15, y: 1.22, z: q.z - Math.cos(q.ry) * 0.15, ry: q.ry, sx: 1.55, sy: 0.55, sz: len * 0.52})
       for (const [wx, wz] of [[-0.82, -1.35], [0.82, -1.35], [-0.82, 1.35], [0.82, 1.35]] as const) wheels.push({x: q.x + Math.cos(q.ry) * wx + Math.sin(q.ry) * wz, y: 0.32, z: q.z - Math.sin(q.ry) * wx + Math.cos(q.ry) * wz, ry: q.ry, rz: Math.PI / 2, sx: 0.32, sy: 0.22, sz: 0.32})
