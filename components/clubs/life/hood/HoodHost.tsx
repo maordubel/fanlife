@@ -508,7 +508,7 @@ export function HoodHost({club, rehearsal, owner = false, district = null, mark 
   /** THE WORKER's people (rule life-cast-is-the-workers): the boy's name THE WORKER gives him on its club, and the father's name as the street says it */
   const heroDefault = useMemo(() => castName(club.id, 'hero', null, hoodWord) ?? hoodWord('hood.name.default'), [club.id])
   const dadName = useMemo(() => castName(club.id, 'dad', packNamesOf(club), hoodWord), [club])
-  const vars = useMemo(() => ({mate: names.mate!, kiosk: names.kiosk === hoodWord('hood.who.kiosk') ? hoodWord('hood.who.kiosk').toLowerCase() : `${names.kiosk}’s kiosk`, name: shell.name || heroDefault}), [names, shell.name, heroDefault])
+  const vars = useMemo(() => ({mate: names.mate!, kiosk: names.kiosk === hoodWord('hood.who.kiosk') ? hoodWord('hood.who.kiosk').toLowerCase() : hoodWord('hood.who.kiosk.of', {name: names.kiosk!}), name: shell.name || heroDefault}), [names, shell.name, heroDefault])
   // the story's words name people by their first names (or the role's own word, lower case, mid-sentence)
   const storyVars = useMemo(() => {
     const own = (id: string) => level.hood!.people.find(p => p.id === id)?.name ?? hoodWord(`hood.who.${id}` as HoodKey).toLowerCase()
@@ -1780,8 +1780,8 @@ export function HoodHost({club, rehearsal, owner = false, district = null, mark 
           if (trial && shellRef.current.screen === 'playing') {
             trial.left -= STEP
             if (driving || busRef.current || trial.id !== waypointRef.current) race.current = null
-            else if (trial.left <= 0) { race.current = null; showBanner('minor','Time’s up','Keep exploring') }
-            else if (!trial.close && trial.left < trial.half) { trial.close = true; cue('objective'); showBanner('minor', Math.ceil(trial.left)+'s left',clue(trial.id)) }
+            else if (trial.left <= 0) { race.current = null; showBanner('minor',hoodWord('hood.race.up'),hoodWord('hood.race.explore')) }
+            else if (!trial.close && trial.left < trial.half) { trial.close = true; cue('objective'); showBanner('minor', hoodWord('hood.race.left', {n: String(Math.ceil(trial.left))}),clue(trial.id)) }
           }
           // A person expecting him starts the exchange. Unrelated passers-by never seize control.
           const waiting = discoverCity && run.job === 'active' && !pg0 && !wk && !waypointRef.current && !feelRef.current.ch &&
@@ -2696,7 +2696,7 @@ export function HoodHost({club, rehearsal, owner = false, district = null, mark 
           if(!p || known(id) || busRef.current || carRef.current?.driving) return
           const left=deadline(Math.hypot(p.x-run.sim.x,p.z-run.sim.z))
           race.current={id,left,half:left/2,close:false}; waypointRef.current=id; setWaypoint(id)
-          go({t:'back'}); cue('objective'); showBanner('minor',clue(id),left+'s · Optional')
+          go({t:'back'}); cue('objective'); showBanner('minor',clue(id),hoodWord('hood.race.optional', {n: String(left)}))
         }} : undefined} />}
       <div ref={aimEl} className={css.lgAim} hidden role="img" aria-label={w(pgView?.skill === 'tune' ? 'hood.tune.label' : pgView?.skill === 'count' ? 'hood.display.label' : chanting ? 'hood.chant.label' : lifting ? 'hood.display.label' : shooting ? 'hood.frame.label' : tuning ? 'hood.tune.label' : 'hood.aim.label')} style={{'--zone': String(AIM.zone)} as React.CSSProperties}><span /><i /></div>
       {pgView && screen === 'playing' && (pgView.skill === 'eye' && pgView.eye

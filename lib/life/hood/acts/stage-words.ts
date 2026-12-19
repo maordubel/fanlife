@@ -4,9 +4,11 @@
  * (Assist, the pause card, Resume, the poster). English here; `i18n/he.json` and `i18n/el.json` carry them in his language.
  */
 import {GUIDE_WORDS} from './guide-words'
+import {BOARD_WORDS} from './board-words'
 
 export const STAGE_WORDS: Record<string, string> = {
   ...GUIDE_WORDS,
+  ...BOARD_WORDS,
   'story.act.set.home': 'At home', 'story.act.set.flat': 'In his flat', 'story.act.set.kiosk': 'At the kiosk', 'story.act.set.school': 'At school',
   'story.act.set.pitch': 'On the pitch', 'story.act.set.ground': 'On the terrace', 'story.act.set.corner': 'At the corner', 'story.act.set.street': 'In the street',
   'story.act.set.bus': 'At the bus stop', 'story.act.set.hall': 'In the hall', 'story.act.set.shop': 'In the shop', 'story.act.set.office': 'At the office',
