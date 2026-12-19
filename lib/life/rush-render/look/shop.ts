@@ -111,20 +111,48 @@ export function dressShop(c: ShopCtx): ShopDress {
   for (let k = 0; k < 5; k++) { const x = L.x0 + 0.8 + k * 0.85; bx('#9aa0a6', {x0: x - 0.4, x1: x + 0.4, ...zr(inward(back, -0.06), inward(back, -0.04))}, y + 2.3, y + 2.33); shirtsAt.push({x, y: y + 1.95, z: inward(back, -0.1), face: d > 0 ? Math.PI : 0, w: 0.66}) }
   // the window stands and the display stand: a torso on a pole, a shirt on each
   for (const s of p.stands) { at('#2b2f3a', s.x, s.z, 0.05, 0.05, y, y + 1.05); at('#d9d4ca', s.x, s.z, 0.42, 0.22, y + 1.05, y + 1.65, s.face); shirtsAt.push({x: s.x + Math.sin(s.face) * 0.12, y: y + 1.35, z: s.z + Math.cos(s.face) * 0.12, face: s.face, w: 0.7}) }
+  // Three low plinths, with a reveal between the stone base and the timber top.
+  for(const s of p.stands){
+    at('#343339',s.x,s.z,.72,.56,y,y+.11)
+    at(fan?'#a16a49':club,s.x,s.z,.67,.51,y+.11,y+.145)
+    at(fan?timber:'#f1ece2',s.x,s.z,.73,.57,y+.145,y+.19)
+    for(const side of [-1,1]) at('#d9d4ca',s.x+side*.202,s.z,.126,.17,y+1.49,y+1.61)
+    at('#c9bbaa',s.x,s.z,.135,.135,y+1.65,y+1.72)
+  }
   // the centre table: folded stacks in the shop's colours
   { const t = thing('table'); bx(fan ? timber : '#f4f2ee', t, y + 0.8, y + 0.85); for (const [u, v] of [[0.1, 0.1], [0.9, 0.1], [0.1, 0.9], [0.9, 0.9]] as const) at('#2b2f3a', t.x0 + (t.x1 - t.x0) * u, t.z0 + (t.z1 - t.z0) * v, 0.06, 0.06, y, y + 0.8)
-    for (let i = 0; i < 6; i++) { const u = 0.2 + (i % 3) * 0.3, v = i < 3 ? 0.28 : 0.72, hgt = 0.06 + rnd() * 0.14; at(fan ? PENNANTS[i % PENNANTS.length]! : i % 2 ? second : club, t.x0 + (t.x1 - t.x0) * u, t.z0 + (t.z1 - t.z0) * v, 0.5, 0.36, y + 0.85, y + 0.85 + hgt) } }
+    for(let i=0;i<6;i++){
+      const x=t.x0+(t.x1-t.x0)*(.2+(i%3)*.3), z=t.z0+(t.z1-t.z0)*(i<3?.28:.72)
+      const colour=fan?PENNANTS[i]!:i%2?second:club, trim=fan?'#eee5d9':i%2?club:second
+      const layers=2+Math.floor(rnd()*3)
+      for(let j=0;j<layers;j++) at(colour,x,z,.49-j*.006,.36,y+.85+j*.047,y+.896+j*.047,(j%2-.5)*.045)
+      const h=y+.85+layers*.047
+      at(trim,x,z+.116*d,.15,.062,h,h+.012)
+      at(colour,x,z+.128*d,.11,.044,h+.012,h+.023)
+      at(trim,x-.15,z,.042,.355,h,h+.011)
+      at('#f1ece4',x+.16,z-.09*d,.067,.1,h,h+.011,.16)
+    }
+  }
   // the scarf rail: a frame and the scarves hanging long, in the club's colours (FAN LIFE: every club's)
   { const r = thing('scarves'); bx('#2b2f3a', {x0: r.x0, x1: r.x1, z0: r.z0, z1: r.z0 + 0.05}, y, y + 1.85); bx('#2b2f3a', {x0: r.x0, x1: r.x1, z0: r.z1 - 0.05, z1: r.z1}, y, y + 1.85); bx('#9aa0a6', {x0: (r.x0 + r.x1) / 2 - 0.02, x1: (r.x0 + r.x1) / 2 + 0.02, z0: r.z0, z1: r.z1}, y + 1.8, y + 1.84)
     const n = Math.floor((r.z1 - r.z0) / 0.16); for (let i = 0; i < n; i++) { const z = r.z0 + 0.1 + i * 0.16, col = fan ? PENNANTS[i % PENNANTS.length]! : i % 2 ? second : club; at(col, (r.x0 + r.x1) / 2, z, 0.02, 0.13, y + 0.6, y + 1.8); at(i % 2 ? club : second, (r.x0 + r.x1) / 2 + 0.012, z, 0.005, 0.13, y + 1.2, y + 1.35) } }
   // the cap shelf: three shelves on the right wall, caps on them
-  { const s = thing('caps'); for (const h of [1.0, 1.4, 1.8]) { bx(timber, {x0: s.x0, x1: s.x1, z0: s.z0, z1: s.z1}, y + h, y + h + 0.03); for (let z = s.z0 + 0.2; z < s.z1 - 0.1; z += 0.36) at(fan ? PENNANTS[Math.floor(rnd() * PENNANTS.length)]! : rnd() < 0.5 ? club : second, (s.x0 + s.x1) / 2, z, 0.24, 0.22, y + h + 0.03, y + h + 0.13) } }
+  { const s = thing('caps'); for (const h of [1.0, 1.4, 1.8]) { bx(timber, {x0: s.x0, x1: s.x1, z0: s.z0, z1: s.z1}, y + h, y + h + 0.03); for(let z=s.z0+.2;z<s.z1-.1;z+=.36){
+      const x=(s.x0+s.x1)/2, col=fan?PENNANTS[Math.floor(rnd()*PENNANTS.length)]!:rnd()<.5?club:second
+      at(col,x,z,.22,.21,y+h+.03,y+h+.117)
+      at(col,x,z,.16,.17,y+h+.117,y+h+.155)
+      at(col,x-.139,z,.114,.18,y+h+.031,y+h+.053)
+      at('#e7decf',x-.115,z,.014,.047,y+h+.066,y+h+.1)
+    } } }
   // the mirror on the right wall, and the fitting room's own
   const mirrorM = keep(std('#dfe7ec', {roughness: 0.05, metalness: 0.9}))
   for (const r of [thing('mirror')]) { const m = new THREE.Mesh(box, mirrorM); m.scale.set(Math.max(0.03, r.x1 - r.x0), 1.8, r.z1 - r.z0); m.position.set((r.x0 + r.x1) / 2, y + 1.0, (r.z0 + r.z1) / 2); scene.add(m) }
   // the heritage case on the floor: glass over a ball and a pennant (club) or old balls and photographs (FAN LIFE)
   for (const id of ['case', 'ticket-case'] as const) { const r = thing(id); bx(fan ? '#1d1f22' : '#2b2f3a', r, y, y + 0.85); const g = new THREE.Mesh(box, glass); g.scale.set(r.x1 - r.x0, 0.42, r.z1 - r.z0); g.position.set((r.x0 + r.x1) / 2, y + 1.06, (r.z0 + r.z1) / 2); scene.add(g)
+    for(const z of [r.z0+.022,r.z1-.022]) at('#ae9880',(r.x0+r.x1)/2,z,r.x1-r.x0,.035,y+1.25,y+1.28)
+    for(const x of [r.x0+.02,r.x1-.02]) for(const z of [r.z0+.02,r.z1-.02]) at('#837566',x,z,.035,.035,y+.85,y+1.28)
     const ball = new THREE.Mesh(keep(new THREE.IcosahedronGeometry(0.11, 1)), keep(std('#d8cdb8', {roughness: 0.85}))); ball.position.set(r.x0 + 0.35, y + 0.96, (r.z0 + r.z1) / 2); scene.add(ball)
+    placeProp(scene,'ball',{x:ball.position.x,y:y+.85,z:ball.position.z,h:.22,replaces:[ball]},keep)
     at(club, (r.x0 + r.x1) / 2 + 0.2, (r.z0 + r.z1) / 2, 0.42, 0.26, y + 0.86, y + 0.87, 0.3); at('#efe8d8', r.x1 - 0.3, (r.z0 + r.z1) / 2, 0.22, 0.16, y + 0.86, y + 0.875, -0.2) }
   // the frames on the heritage corner's walls
   for (let i = 0; i < 4; i++) { const x = L.x0 + T + 0.03, z = inward(fz, 11.6 + i * 0.85); bx('#2b2622', {x0: x, x1: x + 0.04, z0: z - 0.32, z1: z + 0.32}, y + 1.5, y + 2.05); bx(['#a9a196', '#7e776c', '#c9c1b2'][i % 3]!, {x0: x + 0.04, x1: x + 0.05, z0: z - 0.26, z1: z + 0.26}, y + 1.56, y + 1.99) }
@@ -164,7 +192,12 @@ export function dressShop(c: ShopCtx): ShopDress {
   { for (const id of ['booth-w', 'booth-back'] as const) bx(fan ? timber : '#f4f2ee', thing(id), y, y + 2.2)
     const f = p.rooms.fitting; bx('#9aa0a6', {x0: f.x0, x1: f.x1, ...zr(inward(fz, 11.05), inward(fz, 11.08))}, y + 2.15, y + 2.18)
     for (let i = 0; i < 6; i++) at(fan ? '#c8102e' : club, f.x0 + 0.15 + i * 0.22, inward(fz, 11.08), 0.2, 0.06, y + 0.1, y + 2.12, (i % 2 ? 0.15 : -0.15))
-    at(timber, f.x1 - 0.5, inward(fz, 12.4), 0.6, 1.2, y + 0.42, y + 0.47); const fm = new THREE.Mesh(box, mirrorM); fm.scale.set(0.9, 1.7, 0.03); fm.position.set((f.x0 + f.x1) / 2 + 0.3, y + 1.05, inward(fz, 14.6)); scene.add(fm) }
+    const seat=thing('fit-seat')
+    bx(timber,seat,y+.42,y+.47)
+    for(const z of [seat.z0+.09,seat.z1-.09]) at('#352f2d',seat.x0+.3,z,.5,.055,y,y+.42)
+    at('#878482',f.x1-.12,inward(fz,13.43),.24,.035,y+1.55,y+1.59)
+    at('#878482',f.x1-.22,inward(fz,13.43),.04,.04,y+1.59,y+1.67)
+    const fm = new THREE.Mesh(box, mirrorM); fm.scale.set(0.9, 1.7, 0.03); fm.position.set((f.x0 + f.x1) / 2 + 0.3, y + 1.05, inward(fz, 14.6)); scene.add(fm) }
   // the bench inside the window
   { const b = thing('bench'); bx(timber, b, y + 0.4, y + 0.46); for (const x of [b.x0 + 0.1, b.x1 - 0.15]) bx('#2b2f3a', {x0: x, x1: x + 0.05, z0: b.z0, z1: b.z1}, y, y + 0.4) }
   // FAN LIFE's pennants under the ceiling and the fanzine rack by the door (GOLD_REF_04/05)
