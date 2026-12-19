@@ -1,6 +1,6 @@
 /**
  * LIFE · street scans — step 2 of 2: a baked scan (bake.mjs, or splat-mesh.py for the Jaffa square) → a phone-sized
- * GLB under public/life/scans/<city>/<slug>.glb, and its row in public/life/scans/build.json.
+ * GLB under public/life/scans/<city>/<slug>.glb, and its row in scripts/life/scans/build.json
  *
  *   node scripts/life/scans/build.mjs <tools-dir> <baked-dir> <originals-dir>
  *
@@ -97,6 +97,18 @@ for (const p of PIECES) {
     if (triCount(doc) <= p.tris) break
     await doc.transform(simplify({simplifier: MeshoptSimplifier, ratio: Math.min(1, p.tris / triCount(doc)), error: err, lockBorder: false}))
   }
+  // a scan whose texture is cut into many small islands keeps every seam as a border: collapse across them (meshoptimizer's
+  // permissive mode), the UV of the kept corner holding; on a street piece seen from a few metres this does not read
+  for (let pass = 0; pass < 4 && triCount(doc) > p.tris * 1.25; pass++) {
+    const total = triCount(doc)
+    for (const q of doc.getRoot().listMeshes().flatMap(m => m.listPrimitives())) {
+      const idx = q.getIndices(); if (!idx) continue
+      const pos = Float32Array.from(q.getAttribute('POSITION').getArray())
+      const want = Math.max(3, Math.floor(idx.getCount() * p.tris / total / 3) * 3)
+      const [out] = MeshoptSimplifier.simplify(Uint32Array.from(idx.getArray()), pos, 3, want, 0.02 * (pass + 1), ['Permissive'])
+      idx.setArray(new Uint32Array(out)); compactPrimitive(q)
+    }
+  }
   // one rough, non-metal surface; no maps a phone pays for and a scan does not need
   let yellow = 0
   for (const m of doc.getRoot().listMaterials()) {
@@ -115,15 +127,16 @@ for (const p of PIECES) {
     const k = deyellow(px); yellow += k
     if (k) c.setArray(arr instanceof Float32Array ? Float32Array.from(px, v => v / 255) : new Uint8Array(px))
   }
+  let lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity]
+  for (const q of doc.getRoot().listMeshes().flatMap(m => m.listPrimitives())) { const P = q.getAttribute('POSITION'); const mn = P.getMin([0, 0, 0]), mx = P.getMax([0, 0, 0]); lo = lo.map((v, i) => Math.min(v, mn[i])); hi = hi.map((v, i) => Math.max(v, mx[i])) }
+  if (process.env.SCANS_PREVIEW_DIR) await io.write(path.join(process.env.SCANS_PREVIEW_DIR, `${p.slug}.glb`), doc) // uncompressed, for a look
   await doc.transform(meshopt({encoder: MeshoptEncoder, level: 'medium'}))
   const dir = path.join(OUT, p.city); fs.mkdirSync(dir, {recursive: true})
   const file = path.join(dir, `${p.slug}.glb`); await io.write(file, doc)
   const after = triCount(doc)
-  let lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity]
-  for (const q of doc.getRoot().listMeshes().flatMap(m => m.listPrimitives())) { const P = q.getAttribute('POSITION'); const mn = P.getMin([0, 0, 0]), mx = P.getMax([0, 0, 0]); lo = lo.map((v, i) => Math.min(v, mn[i])); hi = hi.map((v, i) => Math.max(v, mx[i])) }
   const orig = path.join(ORIG, p.uid, 'model.glb')
   rows.push({slug: p.slug, originalSha256: fs.existsSync(orig) ? crypto.createHash('sha256').update(fs.readFileSync(orig)).digest('hex') : null, originalTriangles: before, croppedTriangles: cropped, triangles: after,
     size: hi.map((v, i) => Math.round((v - lo[i]) * 100) / 100), min: lo.map(v => Math.round(v * 100) / 100), texture: doc.getRoot().listTextures().length ? p.px : 0, bytes: fs.statSync(file).size, deyellowed: yellow})
   console.log(p.slug.padEnd(24), String(before).padStart(8), '→', String(after).padStart(6), 'tris', String(fs.statSync(file).size).padStart(8), 'B', 'size', rows.at(-1).size.join(' x '))
 }
-fs.writeFileSync(path.join(OUT, 'build.json'), JSON.stringify({note: 'what scripts/life/scans/build.mjs made of each piece (pieces.json); place.ts joins it into manifest.json', rows}, null, 1) + '\n')
+fs.writeFileSync(path.resolve('scripts/life/scans/build.json'), JSON.stringify({note: 'what scripts/life/scans/build.mjs made of each piece (pieces.json); place.ts joins it into manifest.json', rows}, null, 1) + '\n')

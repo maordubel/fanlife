@@ -1,0 +1,741 @@
+{
+ "note": "LIFE street scans (rule life-real-scans-cc-by): written by scripts/life/scans/place.ts from pieces.json, build.json and each model's own Sketchfab page. Positions in the level frame (metres, the ground's door at x 0); ry = three.js rotation.y.",
+ "rows": [
+  {
+   "slug": "jaffa-saray-square",
+   "club": "hapoel-tel-aviv",
+   "city": "tlv",
+   "role": "place",
+   "file": "/life/scans/tlv/jaffa-saray-square.glb",
+   "source": "arrival",
+   "uid": "jaffa3",
+   "name": "Jaffa3",
+   "author": "scanthecity",
+   "authorName": "Scan The City",
+   "url": "https://arrival.space/old_jaffa",
+   "licence": "creator-permission",
+   "licenceUrl": null,
+   "licenceNote": "Used with the creator's public permission as stated by the owner on 19.12.2026; link to the permission post pending from the owner. Not CC-BY.",
+   "place": "Old Jaffa, the square by the Old Saray (Mifraz Shlomo, by Kedumim Square)",
+   "zone": "district",
+   "skin": false,
+   "lat": 32.0545,
+   "lon": 34.7508,
+   "puts": [
+    {
+     "x": 426.1,
+     "z": -1594.9,
+     "ry": 0.54
+    }
+   ],
+   "hide": [
+    6775,
+    6772
+   ],
+   "size": [
+    107.22,
+    23.2,
+    95.92
+   ],
+   "originalTriangles": 123053,
+   "triangles": 27807,
+   "bytes": 364104,
+   "texture": 1024,
+   "originalSha256": null
+  },
+  {
+   "slug": "jaffa-ottoman-sabil",
+   "club": "hapoel-tel-aviv",
+   "city": "tlv",
+   "role": "place",
+   "file": "/life/scans/tlv/jaffa-ottoman-sabil.glb",
+   "source": "sketchfab",
+   "uid": "ebd71f5bc59d4fb6a04e7277dcd3fa6c",
+   "name": "Yafa Tarihi Osmanlı Çeşmesi,Israil (Filistin)",
+   "author": "erdogancengiz",
+   "authorName": "Cengiz ERDOGAN",
+   "url": "https://sketchfab.com/3d-models/ebd71f5bc59d4fb6a04e7277dcd3fa6c",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "licenceNote": null,
+   "place": "Jaffa, Ottoman sabil (author's title; most likely Sabil Abu Nabbut, Abu Nabbut garden): outside the playable district, held for the full-city layer",
+   "zone": "city",
+   "skin": false,
+   "puts": [
+    {
+     "x": -294,
+     "z": -1830.2,
+     "ry": 0.3
+    }
+   ],
+   "hide": [],
+   "size": [
+    10.13,
+    7.74,
+    16.8
+   ],
+   "originalTriangles": 290627,
+   "triangles": 11996,
+   "bytes": 260708,
+   "texture": 1024,
+   "originalSha256": "e32ff2d0460681a34507f47d3657b8b03cf789f813ea5fe92c1a6a449a57d3c6"
+  },
+  {
+   "slug": "tlv-shopfront-corner",
+   "club": "hapoel-tel-aviv",
+   "city": "tlv",
+   "role": "place",
+   "file": "/life/scans/tlv/tlv-shopfront-corner.glb",
+   "source": "sketchfab",
+   "uid": "d723fc0879ca478487118e0a22b46e4e",
+   "name": "street corner Tel Aviv",
+   "author": "annamir",
+   "authorName": "annamir",
+   "url": "https://sketchfab.com/3d-models/d723fc0879ca478487118e0a22b46e4e",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "licenceNote": null,
+   "place": "a Tel Aviv shopfront corner (exact address not given by the author): stands in on a corner block by the family's home, Bograshov / Shalom Aleichem",
+   "zone": "district",
+   "skin": true,
+   "puts": [
+    {
+     "x": 75.06,
+     "z": -12.66,
+     "ry": 0.45
+    }
+   ],
+   "hide": [],
+   "size": [
+    15.86,
+    5.2,
+    11.34
+   ],
+   "originalTriangles": 318229,
+   "triangles": 15999,
+   "bytes": 566780,
+   "texture": 1024,
+   "originalSha256": "409476a3f5bdc85721cf35ddf2972c61f392fac6d1b38aabfdcc9ee61ae31c43"
+  },
+  {
+   "slug": "tlv-plant-crate",
+   "club": "hapoel-tel-aviv",
+   "city": "tlv",
+   "role": "dress",
+   "file": "/life/scans/tlv/tlv-plant-crate.glb",
+   "source": "sketchfab",
+   "uid": "ebc6f195033845a0a4ffa7f39888279a",
+   "name": "My stunning 3D asset",
+   "author": "annamir",
+   "authorName": "annamir",
+   "url": "https://sketchfab.com/3d-models/ebc6f195033845a0a4ffa7f39888279a",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "licenceNote": null,
+   "place": "a flower crate on a Tel Aviv pavement, by doors near the family's home",
+   "zone": "district",
+   "skin": false,
+   "puts": [
+    {
+     "x": -105.72,
+     "z": 29.89,
+     "ry": 2.2
+    },
+    {
+     "x": -59.74,
+     "z": -89,
+     "ry": 2.91
+    },
+    {
+     "x": 64.45,
+     "z": -137.47,
+     "ry": -2.08
+    },
+    {
+     "x": 60.39,
+     "z": -89.89,
+     "ry": 1.27
+    },
+    {
+     "x": 83.84,
+     "z": -129.07,
+     "ry": 0.61
+    },
+    {
+     "x": 131.46,
+     "z": -32.62,
+     "ry": -1.59
+    }
+   ],
+   "hide": [],
+   "size": [
+    0.84,
+    1.64,
+    0.81
+   ],
+   "originalTriangles": 354254,
+   "triangles": 2996,
+   "bytes": 195552,
+   "texture": 512,
+   "originalSha256": "39b2e19df98cec1801e46d95babf57f7bdfa0b7aa8b993e39b038dd56274f17e"
+  },
+  {
+   "slug": "tlv-beach-monobloc",
+   "club": "hapoel-tel-aviv",
+   "city": "tlv",
+   "role": "dress",
+   "file": "/life/scans/tlv/tlv-beach-monobloc.glb",
+   "source": "sketchfab",
+   "uid": "8bdc846149a14f07a7e99bfd177db8db",
+   "name": "monoblock on the beach at Tel-Aviv",
+   "author": "annamir",
+   "authorName": "annamir",
+   "url": "https://sketchfab.com/3d-models/8bdc846149a14f07a7e99bfd177db8db",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "licenceNote": null,
+   "place": "a plastic chair in the sand of the Tel Aviv beach",
+   "zone": "district",
+   "skin": false,
+   "puts": [
+    {
+     "x": 258.04,
+     "z": -237.84,
+     "ry": 5.72
+    },
+    {
+     "x": 291.05,
+     "z": -281.42,
+     "ry": 1.81
+    },
+    {
+     "x": 262.39,
+     "z": -439.95,
+     "ry": 3.1
+    },
+    {
+     "x": 276.99,
+     "z": 276.82,
+     "ry": 2.13
+    },
+    {
+     "x": 250.92,
+     "z": -218.55,
+     "ry": 0.67
+    },
+    {
+     "x": 307.57,
+     "z": -1294.62,
+     "ry": 0.35
+    },
+    {
+     "x": 268.13,
+     "z": -117.98,
+     "ry": 4.54
+    },
+    {
+     "x": 373.16,
+     "z": -1462.87,
+     "ry": 5.62
+    },
+    {
+     "x": 294.22,
+     "z": -687.72,
+     "ry": 5.67
+    },
+    {
+     "x": 283.03,
+     "z": -680.91,
+     "ry": 4.36
+    },
+    {
+     "x": 287.92,
+     "z": -376.55,
+     "ry": 3.82
+    },
+    {
+     "x": 333.39,
+     "z": -1389.07,
+     "ry": 1.92
+    },
+    {
+     "x": 257.57,
+     "z": -389.37,
+     "ry": 3.04
+    },
+    {
+     "x": 254.73,
+     "z": -356.45,
+     "ry": 3.28
+    }
+   ],
+   "hide": [],
+   "size": [
+    1.68,
+    0.97,
+    1.67
+   ],
+   "originalTriangles": 258584,
+   "triangles": 2499,
+   "bytes": 101036,
+   "texture": 512,
+   "originalSha256": "56ebd2de9272cd57f0ddedaebc6033da70d84bd75864fac5706c37cc5d52c590"
+  },
+  {
+   "slug": "tlv-herzl-sofa",
+   "club": "hapoel-tel-aviv",
+   "city": "tlv",
+   "role": "dress",
+   "file": "/life/scans/tlv/tlv-herzl-sofa.glb",
+   "source": "sketchfab",
+   "uid": "440b1716e0304d069829396571fa1869",
+   "name": "Abandoned sofa at Herzl St. Tel Aviv 2016",
+   "author": "bez",
+   "authorName": "Bez",
+   "url": "https://sketchfab.com/3d-models/440b1716e0304d069829396571fa1869",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "licenceNote": null,
+   "place": "an abandoned sofa scanned on Herzl Street in 2016: Herzl Street lies outside the playable district, so it stands on a pavement of the walk, story years 2000 on",
+   "zone": "district",
+   "skin": false,
+   "from": 2000,
+   "puts": [
+    {
+     "x": 280.56,
+     "z": -1551.04,
+     "ry": -0.47
+    }
+   ],
+   "hide": [],
+   "size": [
+    2.41,
+    1.13,
+    3.31
+   ],
+   "originalTriangles": 76069,
+   "triangles": 3487,
+   "bytes": 113796,
+   "texture": 512,
+   "originalSha256": "a8fce10eba3de9f21112e88424ec90f6c8dff6123722d7dedffaaf7db294671b"
+  },
+  {
+   "slug": "ath-neoclassical-front",
+   "club": "panathinaikos",
+   "city": "ath",
+   "role": "place",
+   "file": "/life/scans/ath/ath-neoclassical-front.glb",
+   "source": "sketchfab",
+   "uid": "b05d677fe0ac4fe7b841c7896d278b69",
+   "name": "Neoclassical derelict building",
+   "author": "theovasilis",
+   "authorName": "theovasilis",
+   "url": "https://sketchfab.com/3d-models/b05d677fe0ac4fe7b841c7896d278b69",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "licenceNote": null,
+   "place": "a derelict neoclassical house of central Athens (37.98457, 23.74218, near Exarchia): stands in on a block of Alexandras Avenue on the walk",
+   "zone": "district",
+   "skin": true,
+   "puts": [
+    {
+     "x": 8.45,
+     "z": -433.87,
+     "ry": 1.35
+    }
+   ],
+   "hide": [],
+   "size": [
+    11.8,
+    14.03,
+    2.05
+   ],
+   "originalTriangles": 1000000,
+   "triangles": 21997,
+   "bytes": 390080,
+   "texture": 1024,
+   "originalSha256": "69d02ebc667a5c5401b17ebe010a31a0c119f9e66d7b1655111c892e002e57ee"
+  },
+  {
+   "slug": "ath-graffiti-row",
+   "club": "panathinaikos",
+   "city": "ath",
+   "role": "place",
+   "file": "/life/scans/ath/ath-graffiti-row.glb",
+   "source": "sketchfab",
+   "uid": "bcf25ee7867f40c9a0f8100098bece8d",
+   "name": "Greece Athens Grafiti",
+   "author": "Wavebe",
+   "authorName": "Wavebe",
+   "url": "https://sketchfab.com/3d-models/bcf25ee7867f40c9a0f8100098bece8d",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "licenceNote": null,
+   "place": "a row of Athens shopfronts under graffiti (street not given by the author): stands in on a block of Alexandras Avenue",
+   "zone": "district",
+   "skin": true,
+   "puts": [
+    {
+     "x": 93.55,
+     "z": -597.44,
+     "ry": -1.81
+    }
+   ],
+   "hide": [],
+   "size": [
+    30.44,
+    7.06,
+    4.54
+   ],
+   "originalTriangles": 64679,
+   "triangles": 17987,
+   "bytes": 324096,
+   "texture": 1024,
+   "originalSha256": "087cfc4bc7923fafdbd495380ff688ffb25d5348fa040912b9c8b150b94b94cb"
+  },
+  {
+   "slug": "ath-mailbox",
+   "club": "panathinaikos",
+   "city": "ath",
+   "role": "dress",
+   "file": "/life/scans/ath/ath-mailbox.glb",
+   "source": "sketchfab",
+   "uid": "1a7dddcc54ef488895f83d81a9bd21cc",
+   "name": "Sprayed Greek Mailbox",
+   "author": "weitblick_ai",
+   "authorName": "Weitblick.ai",
+   "url": "https://sketchfab.com/3d-models/1a7dddcc54ef488895f83d81a9bd21cc",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "licenceNote": null,
+   "place": "a sprayed Greek mailbox, scanned on an Athens street",
+   "zone": "district",
+   "skin": false,
+   "puts": [
+    {
+     "x": -45.37,
+     "z": -312.24,
+     "ry": -0.32
+    },
+    {
+     "x": 41.91,
+     "z": -285.94,
+     "ry": -0.26
+    },
+    {
+     "x": -16.53,
+     "z": -293.62,
+     "ry": -0.48
+    },
+    {
+     "x": -68.71,
+     "z": -32.69,
+     "ry": -2.02
+    }
+   ],
+   "hide": [],
+   "size": [
+    0.81,
+    1.15,
+    0.78
+   ],
+   "originalTriangles": 160202,
+   "triangles": 1996,
+   "bytes": 89532,
+   "texture": 512,
+   "originalSha256": "04f7fa1ef31e03452b3903b8e06306b039bdf2f5df5d7dd32620668bdfc4eecf"
+  },
+  {
+   "slug": "ath-transformer-red",
+   "club": "panathinaikos",
+   "city": "ath",
+   "role": "dress",
+   "file": "/life/scans/ath/ath-transformer-red.glb",
+   "source": "sketchfab",
+   "uid": "c0df58c03ce543a1afc19775c8bb0574",
+   "name": "Red Metal Transformator",
+   "author": "weitblick_ai",
+   "authorName": "Weitblick.ai",
+   "url": "https://sketchfab.com/3d-models/c0df58c03ce543a1afc19775c8bb0574",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "licenceNote": null,
+   "place": "a red transformer housing, scanned on an Athens street",
+   "zone": "district",
+   "skin": false,
+   "puts": [
+    {
+     "x": 52.35,
+     "z": -453.97,
+     "ry": -1.81
+    },
+    {
+     "x": -101.57,
+     "z": -28.72,
+     "ry": 0.52
+    },
+    {
+     "x": 20.97,
+     "z": -329.02,
+     "ry": -1.82
+    }
+   ],
+   "hide": [],
+   "size": [
+    1,
+    1.15,
+    0.75
+   ],
+   "originalTriangles": 122086,
+   "triangles": 1096,
+   "bytes": 29608,
+   "texture": 512,
+   "originalSha256": "3df82c9b51780586f0c1b99d854a1c594cc7e2ed3f602dd076c8581cfedd40db"
+  },
+  {
+   "slug": "ath-transformer-rusty",
+   "club": "panathinaikos",
+   "city": "ath",
+   "role": "dress",
+   "file": "/life/scans/ath/ath-transformer-rusty.glb",
+   "source": "sketchfab",
+   "uid": "a3b08f401da9495581550160b90d64d4",
+   "name": "Red Old Rusty Transformator Housing",
+   "author": "weitblick_ai",
+   "authorName": "Weitblick.ai",
+   "url": "https://sketchfab.com/3d-models/a3b08f401da9495581550160b90d64d4",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "licenceNote": null,
+   "place": "an old rusty transformer housing, scanned on an Athens street",
+   "zone": "district",
+   "skin": false,
+   "puts": [
+    {
+     "x": 23.16,
+     "z": -481.31,
+     "ry": 1.32
+    },
+    {
+     "x": -19.72,
+     "z": -279.73,
+     "ry": 2.66
+    },
+    {
+     "x": -82.34,
+     "z": 22.89,
+     "ry": -1.92
+    }
+   ],
+   "hide": [],
+   "size": [
+    1.17,
+    1.31,
+    0.97
+   ],
+   "originalTriangles": 147852,
+   "triangles": 1100,
+   "bytes": 29932,
+   "texture": 512,
+   "originalSha256": "3fbf929809e5aa30df1a5505e783bd694acb9c7d0c5476267f2b7289c23a5630"
+  },
+  {
+   "slug": "ath-transformer-grey",
+   "club": "panathinaikos",
+   "city": "ath",
+   "role": "dress",
+   "file": "/life/scans/ath/ath-transformer-grey.glb",
+   "source": "sketchfab",
+   "uid": "dceb09b03a544f6c8604d5c70cd6e165",
+   "name": "Grey Blue Rusty Transformator Housing",
+   "author": "weitblick_ai",
+   "authorName": "Weitblick.ai",
+   "url": "https://sketchfab.com/3d-models/dceb09b03a544f6c8604d5c70cd6e165",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "licenceNote": null,
+   "place": "a grey-blue rusty transformer housing, scanned on an Athens street",
+   "zone": "district",
+   "skin": false,
+   "puts": [
+    {
+     "x": -101.34,
+     "z": 10.4,
+     "ry": 1.23
+    },
+    {
+     "x": 25.46,
+     "z": -490.42,
+     "ry": 1.32
+    },
+    {
+     "x": -24.02,
+     "z": -242.54,
+     "ry": 1.32
+    }
+   ],
+   "hide": [],
+   "size": [
+    1.28,
+    1.31,
+    0.63
+   ],
+   "originalTriangles": 309355,
+   "triangles": 1386,
+   "bytes": 34236,
+   "texture": 512,
+   "originalSha256": "febcad4e8213e9746bfa6ad91b4db59da4575b83f62a8a6088d221c7be1ab8fd"
+  },
+  {
+   "slug": "ath-metal-boxes",
+   "club": "panathinaikos",
+   "city": "ath",
+   "role": "dress",
+   "file": "/life/scans/ath/ath-metal-boxes.glb",
+   "source": "sketchfab",
+   "uid": "f115f4cf5e7b4a658d7e1987201da9f7",
+   "name": "Metal Boxes Dented",
+   "author": "weitblick_ai",
+   "authorName": "Weitblick.ai",
+   "url": "https://sketchfab.com/3d-models/f115f4cf5e7b4a658d7e1987201da9f7",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "licenceNote": null,
+   "place": "two dented street cabinets, scanned on an Athens street",
+   "zone": "district",
+   "skin": false,
+   "puts": [
+    {
+     "x": 48.13,
+     "z": -580.13,
+     "ry": 1.33
+    },
+    {
+     "x": 39.49,
+     "z": -545.78,
+     "ry": 1.32
+    },
+    {
+     "x": -83.46,
+     "z": -57.39,
+     "ry": 1.32
+    }
+   ],
+   "hide": [],
+   "size": [
+    1.69,
+    1.42,
+    1.67
+   ],
+   "originalTriangles": 347838,
+   "triangles": 1638,
+   "bytes": 35792,
+   "texture": 512,
+   "originalSha256": "20b5f5de8c47c0cbb7bbebae3d21175207343a359d5a577b0d969fddbe1f1f91"
+  },
+  {
+   "slug": "ath-hydrant-faded",
+   "club": "panathinaikos",
+   "city": "ath",
+   "role": "dress",
+   "file": "/life/scans/ath/ath-hydrant-faded.glb",
+   "source": "sketchfab",
+   "uid": "11b01f2453174c189e4a7b38b0c18f5b",
+   "name": "Red Fire Hydrant",
+   "author": "weitblick_ai",
+   "authorName": "Weitblick.ai",
+   "url": "https://sketchfab.com/3d-models/11b01f2453174c189e4a7b38b0c18f5b",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "licenceNote": null,
+   "place": "a faded red fire hydrant, scanned on an Athens street",
+   "zone": "district",
+   "skin": false,
+   "puts": [
+    {
+     "x": 10.44,
+     "z": -377.39,
+     "ry": 1.32
+    },
+    {
+     "x": 47.67,
+     "z": -273.17,
+     "ry": -0.26
+    },
+    {
+     "x": -57.3,
+     "z": -161.26,
+     "ry": 1.32
+    },
+    {
+     "x": 8.86,
+     "z": -424.42,
+     "ry": 1.32
+    }
+   ],
+   "hide": [],
+   "size": [
+    0.25,
+    0.62,
+    0.2
+   ],
+   "originalTriangles": 57846,
+   "triangles": 944,
+   "bytes": 27836,
+   "texture": 512,
+   "originalSha256": "1f06ece89e95c715f10946026938fe6083c8c6cd3412d1779ae727f887acfe9b"
+  },
+  {
+   "slug": "ath-hydrant-rust",
+   "club": "panathinaikos",
+   "city": "ath",
+   "role": "dress",
+   "file": "/life/scans/ath/ath-hydrant-rust.glb",
+   "source": "sketchfab",
+   "uid": "753e66ac69f94143a30e10392e1ae8ef",
+   "name": "Red old fire hydrant",
+   "author": "weitblick_ai",
+   "authorName": "Weitblick.ai",
+   "url": "https://sketchfab.com/3d-models/753e66ac69f94143a30e10392e1ae8ef",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "licenceNote": null,
+   "place": "an old red fire hydrant, scanned on an Athens street",
+   "zone": "district",
+   "skin": false,
+   "puts": [
+    {
+     "x": 110.4,
+     "z": -460.19,
+     "ry": -0.25
+    },
+    {
+     "x": -52.73,
+     "z": -39.04,
+     "ry": -1.82
+    },
+    {
+     "x": -8.75,
+     "z": -275.15,
+     "ry": 2.77
+    },
+    {
+     "x": -66.94,
+     "z": -72.45,
+     "ry": 1.32
+    }
+   ],
+   "hide": [],
+   "size": [
+    0.43,
+    0.87,
+    0.3
+   ],
+   "originalTriangles": 119036,
+   "triangles": 976,
+   "bytes": 30720,
+   "texture": 512,
+   "originalSha256": "76fa3d30eb3f8affe52adc1e6c6985f9ce267723a0f7814310181951f2dd03e0"
+  }
+ ]
+}

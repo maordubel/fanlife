@@ -2,81 +2,439 @@
  "note": "LIFE street scans: real photogrammetry and laser scans of Tel Aviv-Yafo and Athens (owner, 19.12.2026, rule life-real-scans-cc-by). Each row: where it came from, what build.mjs does to it (crop in the downloaded model's own frame, then pivot to the origin, turn, scale, floor at y 0), and where place.ts stands it. Rotations in degrees; crop boxes as [min, max] per axis; `cyl` is a vertical cylinder [x, z, radius].",
  "pieces": [
   {
-   "slug": "jaffa-saray-square", "city": "tlv", "role": "place", "source": "arrival", "uid": "jaffa3",
-   "name": "Jaffa3", "author": "scanthecity", "authorName": "Scan The City", "url": "https://arrival.space/old_jaffa",
-   "licence": "creator-permission", "licenceNote": "Used with the creator's public permission as stated by the owner on 19.12.2026; link to the permission post pending from the owner. Not CC-BY.",
-   "baked": "jaffa3.glb", "pivot": [-1, -3.6, -28.7], "rot": {}, "scale": 1, "tris": 28000, "px": 1024,
-   "place": {"kind": "osm", "at": [-934, 1128], "heading": 346, "replace": true, "label": "Old Jaffa, the square by the Old Saray (Mifraz Shlomo, by Kedumim Square)", "lat": 32.0545, "lon": 34.7508}
+   "slug": "jaffa-saray-square",
+   "city": "tlv",
+   "role": "place",
+   "source": "arrival",
+   "uid": "jaffa3",
+   "name": "Jaffa3",
+   "author": "scanthecity",
+   "authorName": "Scan The City",
+   "url": "https://arrival.space/old_jaffa",
+   "licence": "creator-permission",
+   "licenceNote": "Used with the creator's public permission as stated by the owner on 19.12.2026; link to the permission post pending from the owner. Not CC-BY.",
+   "baked": "jaffa3.glb",
+   "pivot": [
+    -1,
+    -3.6,
+    -28.7
+   ],
+   "rot": {},
+   "scale": 1,
+   "tris": 28000,
+   "px": 1024,
+   "place": {
+    "kind": "osm",
+    "at": [
+     -934,
+     1128
+    ],
+    "heading": 346,
+    "replace": true,
+    "label": "Old Jaffa, the square by the Old Saray (Mifraz Shlomo, by Kedumim Square)",
+    "lat": 32.0545,
+    "lon": 34.7508,
+    "hide": [
+     76,
+     64
+    ]
+   }
   },
   {
-   "slug": "jaffa-ottoman-sabil", "city": "tlv", "role": "place", "source": "sketchfab", "uid": "ebd71f5bc59d4fb6a04e7277dcd3fa6c",
-   "rot": {"x": -90}, "pivotAuto": "centre", "scale": 1, "tris": 12000, "px": 1024,
-   "place": {"kind": "osm", "at": [190.5, 1923.5], "heading": 0, "replace": true, "label": "Jaffa, Ottoman sabil (author's title; most likely Sabil Abu Nabbut, Abu Nabbut garden): outside the playable district, held for the full-city layer"}
+   "slug": "jaffa-ottoman-sabil",
+   "city": "tlv",
+   "role": "place",
+   "source": "sketchfab",
+   "uid": "ebd71f5bc59d4fb6a04e7277dcd3fa6c",
+   "rot": {
+    "x": -90
+   },
+   "pivotAuto": "centre",
+   "scale": 1,
+   "tris": 12000,
+   "px": 1024,
+   "place": {
+    "kind": "osm",
+    "at": [
+     190.5,
+     1923.5
+    ],
+    "heading": 0,
+    "replace": true,
+    "label": "Jaffa, Ottoman sabil (author's title; most likely Sabil Abu Nabbut, Abu Nabbut garden): outside the playable district, held for the full-city layer"
+   }
   },
   {
-   "slug": "tlv-shopfront-corner", "city": "tlv", "role": "place", "source": "sketchfab", "uid": "d723fc0879ca478487118e0a22b46e4e",
-   "crop": [{"box": [[-3.4, 2.2], [-0.8, 1.45], [-4.6, 1.6]]}], "pivot": [0, -0.55, 0.9], "rot": {"y": 150}, "scale": 2.2, "tris": 16000, "px": 1024, "deyellow": true,
-   "place": {"kind": "corner", "near": "home", "skin": true, "label": "a Tel Aviv shopfront corner (exact address not given by the author): stands in on a corner block by the family's home, Bograshov / Shalom Aleichem"}
+   "slug": "tlv-shopfront-corner",
+   "city": "tlv",
+   "role": "place",
+   "source": "sketchfab",
+   "uid": "d723fc0879ca478487118e0a22b46e4e",
+   "crop": [
+    {
+     "box": [
+      [
+       -3.4,
+       2.2
+      ],
+      [
+       -0.8,
+       1.45
+      ],
+      [
+       -4.6,
+       1.6
+      ]
+     ]
+    }
+   ],
+   "pivot": [
+    0,
+    -0.55,
+    0.9
+   ],
+   "rot": {
+    "y": -30
+   },
+   "scale": 2.2,
+   "tris": 16000,
+   "px": 1024,
+   "deyellow": true,
+   "place": {
+    "kind": "corner",
+    "near": "home",
+    "skin": true,
+    "label": "a Tel Aviv shopfront corner (exact address not given by the author): stands in on a corner block by the family's home, Bograshov / Shalom Aleichem"
+   }
   },
   {
-   "slug": "tlv-plant-crate", "city": "tlv", "role": "dress", "source": "sketchfab", "uid": "ebc6f195033845a0a4ffa7f39888279a",
-   "crop": [{"cyl": [-0.1, 0.1, 0.75]}, {"box": [[-9, 9], [-1.0, 9], [-9, 9]]}], "pivot": [-0.1, -0.92, 0.1], "rot": {}, "scale": 0.55, "tris": 3000, "px": 512, "deyellow": true,
-   "place": {"kind": "kerb", "count": 6, "near": "home", "radius": 140, "label": "a flower crate on a Tel Aviv pavement, by doors near the family's home"}
+   "slug": "tlv-plant-crate",
+   "city": "tlv",
+   "role": "dress",
+   "source": "sketchfab",
+   "uid": "ebc6f195033845a0a4ffa7f39888279a",
+   "crop": [
+    {
+     "cyl": [
+      -0.1,
+      0.1,
+      0.75
+     ]
+    },
+    {
+     "box": [
+      [
+       -9,
+       9
+      ],
+      [
+       -1.0,
+       9
+      ],
+      [
+       -9,
+       9
+      ]
+     ]
+    }
+   ],
+   "pivot": [
+    -0.1,
+    -0.92,
+    0.1
+   ],
+   "rot": {},
+   "scale": 0.55,
+   "tris": 3000,
+   "px": 512,
+   "deyellow": true,
+   "place": {
+    "kind": "kerb",
+    "count": 6,
+    "near": "home",
+    "radius": 140,
+    "label": "a flower crate on a Tel Aviv pavement, by doors near the family's home"
+   }
   },
   {
-   "slug": "tlv-beach-monobloc", "city": "tlv", "role": "dress", "source": "sketchfab", "uid": "8bdc846149a14f07a7e99bfd177db8db",
-   "crop": [{"cyl": [0.04, 0.24, 0.62]}], "pivot": [0.04, -0.05, 0.24], "rot": {}, "scale": 1.35, "tris": 2500, "px": 512, "deyellow": true,
-   "place": {"kind": "beach", "count": 14, "label": "a plastic chair in the sand of the Tel Aviv beach"}
+   "slug": "tlv-beach-monobloc",
+   "city": "tlv",
+   "role": "dress",
+   "source": "sketchfab",
+   "uid": "8bdc846149a14f07a7e99bfd177db8db",
+   "crop": [
+    {
+     "cyl": [
+      0.04,
+      0.24,
+      0.62
+     ]
+    }
+   ],
+   "pivot": [
+    0.04,
+    -0.05,
+    0.24
+   ],
+   "rot": {},
+   "scale": 1.35,
+   "tris": 2500,
+   "px": 512,
+   "deyellow": true,
+   "place": {
+    "kind": "beach",
+    "count": 14,
+    "label": "a plastic chair in the sand of the Tel Aviv beach"
+   }
   },
   {
-   "slug": "tlv-herzl-sofa", "city": "tlv", "role": "dress", "source": "sketchfab", "uid": "440b1716e0304d069829396571fa1869",
-   "crop": [{"box": [[-1.3, 1.1], [-1, 3], [-2.3, 1.0]]}], "pivot": [-0.1, -0.42, -0.65], "rot": {}, "scale": 1, "tris": 3500, "px": 512, "deyellow": true, "from": 2000,
-   "place": {"kind": "street", "street": ["Herzl", "הרצל"], "count": 1, "label": "an abandoned sofa on Herzl Street (scanned there in 2016): on Herzl Street's pavement in the district, story years 2000 on"}
+   "slug": "tlv-herzl-sofa",
+   "city": "tlv",
+   "role": "dress",
+   "source": "sketchfab",
+   "uid": "440b1716e0304d069829396571fa1869",
+   "crop": [
+    {
+     "box": [
+      [
+       -1.3,
+       1.1
+      ],
+      [
+       -1,
+       3
+      ],
+      [
+       -2.3,
+       1.0
+      ]
+     ]
+    }
+   ],
+   "pivot": [
+    -0.1,
+    -0.42,
+    -0.65
+   ],
+   "rot": {},
+   "scale": 1,
+   "tris": 3500,
+   "px": 512,
+   "deyellow": true,
+   "from": 2000,
+   "place": {
+    "kind": "kerb",
+    "count": 1,
+    "near": "route",
+    "label": "an abandoned sofa scanned on Herzl Street in 2016: Herzl Street lies outside the playable district, so it stands on a pavement of the walk, story years 2000 on"
+   }
   },
   {
-   "slug": "ath-neoclassical-front", "city": "ath", "role": "place", "source": "sketchfab", "uid": "b05d677fe0ac4fe7b841c7896d278b69",
-   "crop": [{"box": [[-260, -230], [-7120, -7090], [-22980, -22968.55]]}], "pivot": [-243.9, -7110.35, -22969.8], "rot": {}, "scale": 1, "tris": 22000, "px": 1024,
-   "place": {"kind": "edge", "street": ["Αλεξάνδρας", "Alexandras"], "skin": true, "width": 11.8, "label": "a derelict neoclassical house of central Athens (37.98457, 23.74218, near Exarchia): stands in on a block of Alexandras Avenue on the walk"}
+   "slug": "ath-neoclassical-front",
+   "city": "ath",
+   "role": "place",
+   "source": "sketchfab",
+   "uid": "b05d677fe0ac4fe7b841c7896d278b69",
+   "crop": [
+    {
+     "box": [
+      [
+       -260,
+       -230
+      ],
+      [
+       -7120,
+       -7090
+      ],
+      [
+       -22980,
+       -22968.55
+      ]
+     ]
+    }
+   ],
+   "pivot": [
+    -243.9,
+    -7110.35,
+    -22969.8
+   ],
+   "rot": {},
+   "scale": 1,
+   "tris": 22000,
+   "px": 1024,
+   "place": {
+    "kind": "edge",
+    "street": [
+     "Αλεξάνδρας",
+     "Alexandras"
+    ],
+    "skin": true,
+    "width": 11.8,
+    "label": "a derelict neoclassical house of central Athens (37.98457, 23.74218, near Exarchia): stands in on a block of Alexandras Avenue on the walk"
+   }
   },
   {
-   "slug": "ath-graffiti-row", "city": "ath", "role": "place", "source": "sketchfab", "uid": "bcf25ee7867f40c9a0f8100098bece8d",
-   "rot": {"y": -90}, "pivotAuto": "back", "scale": 1, "tris": 18000, "px": 1024,
-   "place": {"kind": "edge", "street": ["Λεωφόρος Αλεξάνδρας", "Αλεξάνδρας", "Alexandras"], "skin": true, "width": 30.4, "nth": 1, "label": "a row of Athens shopfronts under graffiti (street not given by the author): stands in on a block of Alexandras Avenue"}
+   "slug": "ath-graffiti-row",
+   "city": "ath",
+   "role": "place",
+   "source": "sketchfab",
+   "uid": "bcf25ee7867f40c9a0f8100098bece8d",
+   "rot": {
+    "y": -90
+   },
+   "pivotAuto": "back",
+   "scale": 1,
+   "tris": 18000,
+   "px": 1024,
+   "place": {
+    "kind": "edge",
+    "street": [
+     "Λεωφόρος Αλεξάνδρας",
+     "Αλεξάνδρας",
+     "Alexandras"
+    ],
+    "skin": true,
+    "width": 30.4,
+    "nth": 1,
+    "label": "a row of Athens shopfronts under graffiti (street not given by the author): stands in on a block of Alexandras Avenue"
+   }
   },
   {
-   "slug": "ath-mailbox", "city": "ath", "role": "dress", "source": "sketchfab", "uid": "1a7dddcc54ef488895f83d81a9bd21cc",
-   "pivotAuto": "floor", "scale": 1, "tris": 2000, "px": 512,
-   "place": {"kind": "kerb", "count": 4, "near": "route", "label": "a sprayed Greek mailbox, scanned on an Athens street"}
+   "slug": "ath-mailbox",
+   "city": "ath",
+   "role": "dress",
+   "source": "sketchfab",
+   "uid": "1a7dddcc54ef488895f83d81a9bd21cc",
+   "pivotAuto": "floor",
+   "scale": 1,
+   "tris": 2000,
+   "px": 512,
+   "place": {
+    "kind": "kerb",
+    "count": 4,
+    "near": "route",
+    "label": "a sprayed Greek mailbox, scanned on an Athens street"
+   }
   },
   {
-   "slug": "ath-transformer-red", "city": "ath", "role": "dress", "source": "sketchfab", "uid": "c0df58c03ce543a1afc19775c8bb0574",
-   "pivotAuto": "floor", "scale": 1, "tris": 1200, "px": 512,
-   "place": {"kind": "kerb", "count": 3, "near": "route", "label": "a red transformer housing, scanned on an Athens street"}
+   "slug": "ath-transformer-red",
+   "city": "ath",
+   "role": "dress",
+   "source": "sketchfab",
+   "uid": "c0df58c03ce543a1afc19775c8bb0574",
+   "pivotAuto": "floor",
+   "scale": 1,
+   "tris": 1200,
+   "px": 512,
+   "place": {
+    "kind": "kerb",
+    "count": 3,
+    "near": "route",
+    "label": "a red transformer housing, scanned on an Athens street"
+   }
   },
   {
-   "slug": "ath-transformer-rusty", "city": "ath", "role": "dress", "source": "sketchfab", "uid": "a3b08f401da9495581550160b90d64d4",
-   "pivotAuto": "floor", "scale": 1, "tris": 1200, "px": 512,
-   "place": {"kind": "kerb", "count": 3, "near": "route", "label": "an old rusty transformer housing, scanned on an Athens street"}
+   "slug": "ath-transformer-rusty",
+   "city": "ath",
+   "role": "dress",
+   "source": "sketchfab",
+   "uid": "a3b08f401da9495581550160b90d64d4",
+   "pivotAuto": "floor",
+   "scale": 1,
+   "tris": 1200,
+   "px": 512,
+   "place": {
+    "kind": "kerb",
+    "count": 3,
+    "near": "route",
+    "label": "an old rusty transformer housing, scanned on an Athens street"
+   }
   },
   {
-   "slug": "ath-transformer-grey", "city": "ath", "role": "dress", "source": "sketchfab", "uid": "dceb09b03a544f6c8604d5c70cd6e165",
-   "crop": [{"box": [[-0.62, 0.66], [-1, 1.6], [-0.1, 0.55]]}], "pivotAuto": "floor", "scale": 1, "tris": 1500, "px": 512,
-   "place": {"kind": "kerb", "count": 3, "near": "route", "label": "a grey-blue rusty transformer housing, scanned on an Athens street"}
+   "slug": "ath-transformer-grey",
+   "city": "ath",
+   "role": "dress",
+   "source": "sketchfab",
+   "uid": "dceb09b03a544f6c8604d5c70cd6e165",
+   "crop": [
+    {
+     "box": [
+      [
+       -0.62,
+       0.66
+      ],
+      [
+       -1,
+       1.6
+      ],
+      [
+       -0.1,
+       0.55
+      ]
+     ]
+    }
+   ],
+   "pivotAuto": "floor",
+   "scale": 1,
+   "tris": 1500,
+   "px": 512,
+   "place": {
+    "kind": "kerb",
+    "count": 3,
+    "near": "route",
+    "label": "a grey-blue rusty transformer housing, scanned on an Athens street"
+   }
   },
   {
-   "slug": "ath-metal-boxes", "city": "ath", "role": "dress", "source": "sketchfab", "uid": "f115f4cf5e7b4a658d7e1987201da9f7",
-   "pivotAuto": "floor", "scale": 1, "tris": 1800, "px": 512,
-   "place": {"kind": "kerb", "count": 3, "near": "route", "label": "two dented street cabinets, scanned on an Athens street"}
+   "slug": "ath-metal-boxes",
+   "city": "ath",
+   "role": "dress",
+   "source": "sketchfab",
+   "uid": "f115f4cf5e7b4a658d7e1987201da9f7",
+   "pivotAuto": "floor",
+   "scale": 1,
+   "tris": 1800,
+   "px": 512,
+   "place": {
+    "kind": "kerb",
+    "count": 3,
+    "near": "route",
+    "label": "two dented street cabinets, scanned on an Athens street"
+   }
   },
   {
-   "slug": "ath-hydrant-faded", "city": "ath", "role": "dress", "source": "sketchfab", "uid": "11b01f2453174c189e4a7b38b0c18f5b",
-   "pivotAuto": "floor", "scale": 1, "tris": 1000, "px": 512,
-   "place": {"kind": "kerb", "count": 4, "near": "route", "label": "a faded red fire hydrant, scanned on an Athens street"}
+   "slug": "ath-hydrant-faded",
+   "city": "ath",
+   "role": "dress",
+   "source": "sketchfab",
+   "uid": "11b01f2453174c189e4a7b38b0c18f5b",
+   "pivotAuto": "floor",
+   "scale": 1,
+   "tris": 1000,
+   "px": 512,
+   "place": {
+    "kind": "kerb",
+    "count": 4,
+    "near": "route",
+    "label": "a faded red fire hydrant, scanned on an Athens street"
+   }
   },
   {
-   "slug": "ath-hydrant-rust", "city": "ath", "role": "dress", "source": "sketchfab", "uid": "753e66ac69f94143a30e10392e1ae8ef",
-   "pivotAuto": "floor", "scale": 1, "tris": 1000, "px": 512,
-   "place": {"kind": "kerb", "count": 4, "near": "route", "label": "an old red fire hydrant, scanned on an Athens street"}
+   "slug": "ath-hydrant-rust",
+   "city": "ath",
+   "role": "dress",
+   "source": "sketchfab",
+   "uid": "753e66ac69f94143a30e10392e1ae8ef",
+   "pivotAuto": "floor",
+   "scale": 1,
+   "tris": 1000,
+   "px": 512,
+   "place": {
+    "kind": "kerb",
+    "count": 4,
+    "near": "route",
+    "label": "an old red fire hydrant, scanned on an Athens street"
+   }
   }
  ]
 }

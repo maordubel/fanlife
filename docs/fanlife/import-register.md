@@ -26,6 +26,8 @@ Rule: `docs/rules/import-first.md`. One row per thing checked. Status: **in use*
 | Khronos glTF Validator (`gltf-validator`) | `npm run life:glb-check`, test `life-glb-valid` | Apache-2.0 | all 130 LIFE GLBs in ~3 s; 12 known errors listed in `content/manual/glb-known-issues.json` |
 | esbuild + Playwright Chromium (SwiftShader) | `scripts/life/city/bench.mjs` | MIT / Apache-2.0 | already in devDependencies; city bench in ~1 min |
 | Owner's LIFE brand kit (brush wordmark, red brush stroke, stacked LIFE arrow) | `public/life/ui/` (pause mark, speaker's name and banners as masks, destination arrow over the target) | the owner's own art | cut from his sheets 18.12.2026; pictures carry no words, every label stays live text |
+| Sketchfab real-place scans, CC BY 4.0 (14 models: Yafa Tarihi Osmanlı Çeşmesi,Israil (Filistin) by erdogancengiz (ebd71f5b); street corner Tel Aviv by annamir (d723fc08); My stunning 3D asset by annamir (ebc6f195); monoblock on the beach at Tel-Aviv by annamir (8bdc8461); Abandoned sofa at Herzl St. Tel Aviv 2016 by bez (440b1716); Neoclassical derelict building by theovasilis (b05d677f); Greece Athens Grafiti by Wavebe (bcf25ee7); Sprayed Greek Mailbox by weitblick_ai (1a7dddcc); Red Metal Transformator by weitblick_ai (c0df58c0); Red Old Rusty Transformator Housing by weitblick_ai (a3b08f40); Grey Blue Rusty Transformator Housing by weitblick_ai (dceb09b0); Metal Boxes Dented by weitblick_ai (f115f4cf); Red Fire Hydrant by weitblick_ai (11b01f24); Red old fire hydrant by weitblick_ai (753e66ac)) | `public/life/scans/<city>/*.glb`, `look/scans.ts` (lazy, after the street opens), placed by `scripts/life/scans/place.ts` | CC BY 4.0 (owner's yes 19.12.2026, rule life-real-scans-cc-by) | each model's licence and author read from its own API page; cut, simplified, WebP, meshopt (`scripts/life/scans/build.mjs`); credited on `/credits` (Street scans shelf) |
+| Jaffa3 by scanthecity (Scan The City), arrival.space/old_jaffa | `public/life/scans/tlv/jaffa-saray-square.glb` (Old Jaffa, by the Old Saray) | used with the creator's public permission as stated by the owner on 19.12.2026; link to the permission post pending from the owner; not CC-BY | the Gaussian splat and its collision mesh were turned offline into a 28k-triangle mesh with a 1024 WebP floor texture (`scripts/life/scans/splat-mesh.py`); the originals stay out of the repo |
 
 ## Next (highest value first)
 | What | Use | Gap it closes | Licence |
@@ -79,6 +81,14 @@ three-mesh-bvh (MIT, only if raycasts measure costly) · recast-navigation-js (M
 | Google Maps / Street View / 3D Tiles, Cesium ion | proprietary / paid |
 | Unity, Unreal, React Three Fiber, Babylon | engine migration ruled out |
 | Scenario paid plan | not free |
+| Sketchfab "Uri 6" (Tel Aviv street scan) | no texture, georeferenced raw in ITM: nothing to show on a phone |
+| Sketchfab "Mesilat Yesharim" | a point cloud with no faces |
+| Sketchfab "Eilat 33" | a hall interior, not a street |
+| Sketchfab Azrieli towers models | hand-made, not scans (rule life-real-scans-cc-by) |
+| Sketchfab "Tel Aviv, Israel" (jack.simmons) | an OSM-derived city model, not a scan; the full-city layer already draws it |
+| Sketchfab Jaffa prayer dome, bicycle, bougainvillea, "Glitchy Jaffa column" | tilted and unidentified, or ragged scan edges and artefacts |
+| Sketchfab yellow street chair (Tel Aviv) | yellow on a Hapoel surface (rule yellow-hapoel-only) |
+| Sketchfab Hashalom scans (MrOne1, edenpro2) | CC BY-NC: non-commercial is never imported |
 
 ## Additional city sources, 18 December
 | Source | Licence | State |

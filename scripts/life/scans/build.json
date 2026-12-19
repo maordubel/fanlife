@@ -1,0 +1,305 @@
+{
+ "note": "what scripts/life/scans/build.mjs made of each piece (pieces.json); place.ts joins it into manifest.json",
+ "rows": [
+  {
+   "slug": "jaffa-saray-square",
+   "originalSha256": null,
+   "originalTriangles": 123053,
+   "croppedTriangles": 123053,
+   "triangles": 27807,
+   "size": [
+    107.22,
+    23.2,
+    95.92
+   ],
+   "min": [
+    -61.63,
+    -2.14,
+    -51.19
+   ],
+   "texture": 1024,
+   "bytes": 364104,
+   "deyellowed": 0
+  },
+  {
+   "slug": "jaffa-ottoman-sabil",
+   "originalSha256": "e32ff2d0460681a34507f47d3657b8b03cf789f813ea5fe92c1a6a449a57d3c6",
+   "originalTriangles": 290627,
+   "croppedTriangles": 290627,
+   "triangles": 11996,
+   "size": [
+    10.13,
+    7.74,
+    16.8
+   ],
+   "min": [
+    -5.06,
+    -0.19,
+    -15.97
+   ],
+   "texture": 1024,
+   "bytes": 260708,
+   "deyellowed": 0
+  },
+  {
+   "slug": "tlv-shopfront-corner",
+   "originalSha256": "409476a3f5bdc85721cf35ddf2972c61f392fac6d1b38aabfdcc9ee61ae31c43",
+   "originalTriangles": 318229,
+   "croppedTriangles": 242441,
+   "triangles": 15999,
+   "size": [
+    15.86,
+    5.2,
+    11.34
+   ],
+   "min": [
+    -5.73,
+    -0.71,
+    -8.04
+   ],
+   "texture": 1024,
+   "bytes": 566780,
+   "deyellowed": 63408
+  },
+  {
+   "slug": "tlv-plant-crate",
+   "originalSha256": "39b2e19df98cec1801e46d95babf57f7bdfa0b7aa8b993e39b038dd56274f17e",
+   "originalTriangles": 354254,
+   "croppedTriangles": 68351,
+   "triangles": 2996,
+   "size": [
+    0.84,
+    1.64,
+    0.81
+   ],
+   "min": [
+    -0.43,
+    -0.05,
+    -0.42
+   ],
+   "texture": 512,
+   "bytes": 195552,
+   "deyellowed": 143474
+  },
+  {
+   "slug": "tlv-beach-monobloc",
+   "originalSha256": "56ebd2de9272cd57f0ddedaebc6033da70d84bd75864fac5706c37cc5d52c590",
+   "originalTriangles": 258584,
+   "croppedTriangles": 113040,
+   "triangles": 2499,
+   "size": [
+    1.68,
+    0.97,
+    1.67
+   ],
+   "min": [
+    -0.84,
+    -0.24,
+    -0.83
+   ],
+   "texture": 512,
+   "bytes": 101036,
+   "deyellowed": 66502
+  },
+  {
+   "slug": "tlv-herzl-sofa",
+   "originalSha256": "a8fce10eba3de9f21112e88424ec90f6c8dff6123722d7dedffaaf7db294671b",
+   "originalTriangles": 76069,
+   "croppedTriangles": 49587,
+   "triangles": 3487,
+   "size": [
+    2.41,
+    1.13,
+    3.31
+   ],
+   "min": [
+    -1.21,
+    0,
+    -1.65
+   ],
+   "texture": 512,
+   "bytes": 113796,
+   "deyellowed": 2821
+  },
+  {
+   "slug": "ath-neoclassical-front",
+   "originalSha256": "69d02ebc667a5c5401b17ebe010a31a0c119f9e66d7b1655111c892e002e57ee",
+   "originalTriangles": 1000000,
+   "croppedTriangles": 810456,
+   "triangles": 21997,
+   "size": [
+    11.8,
+    14.03,
+    2.05
+   ],
+   "min": [
+    -5.89,
+    -1.96,
+    -0.31
+   ],
+   "texture": 1024,
+   "bytes": 390080,
+   "deyellowed": 0
+  },
+  {
+   "slug": "ath-graffiti-row",
+   "originalSha256": "087cfc4bc7923fafdbd495380ff688ffb25d5348fa040912b9c8b150b94b94cb",
+   "originalTriangles": 64679,
+   "croppedTriangles": 64679,
+   "triangles": 17987,
+   "size": [
+    30.44,
+    7.06,
+    4.54
+   ],
+   "min": [
+    -29,
+    -0.03,
+    -2.27
+   ],
+   "texture": 1024,
+   "bytes": 324096,
+   "deyellowed": 0
+  },
+  {
+   "slug": "ath-mailbox",
+   "originalSha256": "04f7fa1ef31e03452b3903b8e06306b039bdf2f5df5d7dd32620668bdfc4eecf",
+   "originalTriangles": 160202,
+   "croppedTriangles": 160202,
+   "triangles": 1996,
+   "size": [
+    0.81,
+    1.15,
+    0.78
+   ],
+   "min": [
+    -0.39,
+    -0.06,
+    -0.41
+   ],
+   "texture": 512,
+   "bytes": 89532,
+   "deyellowed": 0
+  },
+  {
+   "slug": "ath-transformer-red",
+   "originalSha256": "3df82c9b51780586f0c1b99d854a1c594cc7e2ed3f602dd076c8581cfedd40db",
+   "originalTriangles": 122086,
+   "croppedTriangles": 122086,
+   "triangles": 1096,
+   "size": [
+    1,
+    1.15,
+    0.75
+   ],
+   "min": [
+    -0.5,
+    0,
+    -0.38
+   ],
+   "texture": 512,
+   "bytes": 29608,
+   "deyellowed": 0
+  },
+  {
+   "slug": "ath-transformer-rusty",
+   "originalSha256": "3fbf929809e5aa30df1a5505e783bd694acb9c7d0c5476267f2b7289c23a5630",
+   "originalTriangles": 147852,
+   "croppedTriangles": 147852,
+   "triangles": 1100,
+   "size": [
+    1.17,
+    1.31,
+    0.97
+   ],
+   "min": [
+    -0.53,
+    0,
+    -0.54
+   ],
+   "texture": 512,
+   "bytes": 29932,
+   "deyellowed": 0
+  },
+  {
+   "slug": "ath-transformer-grey",
+   "originalSha256": "febcad4e8213e9746bfa6ad91b4db59da4575b83f62a8a6088d221c7be1ab8fd",
+   "originalTriangles": 309355,
+   "croppedTriangles": 157092,
+   "triangles": 1386,
+   "size": [
+    1.28,
+    1.31,
+    0.63
+   ],
+   "min": [
+    -0.64,
+    0,
+    -0.3
+   ],
+   "texture": 512,
+   "bytes": 34236,
+   "deyellowed": 0
+  },
+  {
+   "slug": "ath-metal-boxes",
+   "originalSha256": "20b5f5de8c47c0cbb7bbebae3d21175207343a359d5a577b0d969fddbe1f1f91",
+   "originalTriangles": 347838,
+   "croppedTriangles": 347838,
+   "triangles": 1638,
+   "size": [
+    1.69,
+    1.42,
+    1.67
+   ],
+   "min": [
+    -0.85,
+    0,
+    -0.83
+   ],
+   "texture": 512,
+   "bytes": 35792,
+   "deyellowed": 0
+  },
+  {
+   "slug": "ath-hydrant-faded",
+   "originalSha256": "1f06ece89e95c715f10946026938fe6083c8c6cd3412d1779ae727f887acfe9b",
+   "originalTriangles": 57846,
+   "croppedTriangles": 57846,
+   "triangles": 944,
+   "size": [
+    0.25,
+    0.62,
+    0.2
+   ],
+   "min": [
+    -0.12,
+    0,
+    -0.1
+   ],
+   "texture": 512,
+   "bytes": 27836,
+   "deyellowed": 0
+  },
+  {
+   "slug": "ath-hydrant-rust",
+   "originalSha256": "76fa3d30eb3f8affe52adc1e6c6985f9ce267723a0f7814310181951f2dd03e0",
+   "originalTriangles": 119036,
+   "croppedTriangles": 119036,
+   "triangles": 976,
+   "size": [
+    0.43,
+    0.87,
+    0.3
+   ],
+   "min": [
+    -0.23,
+    0,
+    -0.15
+   ],
+   "texture": 512,
+   "bytes": 30720,
+   "deyellowed": 0
+  }
+ ]
+}

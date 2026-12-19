@@ -2646,6 +2646,51 @@
         "*.glb",
         "manifest.json"
       ]
+    },
+    {
+      "key": "life-street-scans-cc-by",
+      "kind": "prop",
+      "origin": "free-licence",
+      "folder": "public/life/scans",
+      "match": [
+        "manifest.json",
+        "tlv/tlv-*.glb",
+        "tlv/jaffa-ottoman-sabil.glb",
+        "ath/ath-*.glb"
+      ],
+      "sourceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceTitle": "Sketchfab, CC BY 4.0, each model from its own page (sketchfab.com/3d-models/<uid>); author, name, URL and original SHA-256 per file in public/life/scans/manifest.json; built by scripts/life/scans/build.mjs, placed by place.ts, 19.12.2026",
+      "treatment": [
+        "crop",
+        "simplify-mesh",
+        "resize",
+        "encode-webp",
+        "meshopt",
+        "de-yellow"
+      ],
+      "confidence": 2,
+      "noteHe": "סריקות אמיתיות של רחובות תל אביב־יפו ואתונה (פוטוגרמטריה וסורק לייזר) ברישיון CC BY 4.0, באישור הבעלים 19.12.2026. כל יוצר מקבל קרדיט בעמוד הקרדיטים ובמרשם הייבוא. נחתכו, פושטו לתקציב משולשים, טקסטורות WebP, ובתל אביב הוסר צהוב (כלל 8)."
+    },
+    {
+      "key": "life-street-scan-old-jaffa",
+      "kind": "prop",
+      "origin": "third-party-archive",
+      "folder": "public/life/scans",
+      "match": [
+        "tlv/jaffa-saray-square.glb"
+      ],
+      "sourceUrl": "https://arrival.space/old_jaffa",
+      "sourceTitle": "Jaffa3 by scanthecity (Scan The City), arrival.space/old_jaffa: the space's collision mesh coloured from its Gaussian splat (scripts/life/scans/splat-mesh.py), used with the creator's public permission as stated by the owner on 19.12.2026; link to the permission post pending from the owner. Not CC-BY.",
+      "treatment": [
+        "crop",
+        "simplify-mesh",
+        "resize",
+        "encode-webp",
+        "meshopt",
+        "de-yellow"
+      ],
+      "confidence": 1,
+      "noteHe": "הכיכר ביפו העתיקה מתוך הסריקה של Scan The City ב־arrival.space. לפי הבעלים, היוצר פרסם שהוא מתיר לקחת אותה; הקישור לפרסום עדיין חסר, ולכן הביטחון 1 עד שיתווסף."
     }
   ]
 }
