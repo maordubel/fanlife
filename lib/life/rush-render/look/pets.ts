@@ -9,7 +9,7 @@ import type {HomePlan} from '@/lib/life/hood/places/home'
 import {catSpot, DUBEL, TUL, dogStep, newDog, type DogState, type Pet} from '@/lib/life/hood/pets'
 
 type Keep = <T extends {dispose(): void}>(x: T) => T
-export type PetsDress = {update(hero: {x: number; z: number} | null, dt: number, t: number): void; dog(): DogState; group: THREE.Group}
+export type PetsDress = {update(hero: {x: number; z: number; view?: number} | null, dt: number, t: number): void; dog(): DogState; group: THREE.Group}
 
 const mat = (keep: Keep, hex: string, rough = 0.86) => keep(new THREE.MeshStandardMaterial({color: hex, roughness: rough, metalness: 0}))
 
@@ -18,7 +18,7 @@ function part(keep: Keep, parent: THREE.Object3D, geo: THREE.BufferGeometry, m: 
 }
 
 /** a stocky short-coated dog, about 50 cm at the shoulder, facing +z */
-function buildDog(keep: Keep, pet: Pet) {
+export function buildDog(keep: Keep, pet: Pet) {
   const g = new THREE.Group(), coat = mat(keep, pet.coat.base), white = mat(keep, pet.coat.patch), nose = mat(keep, pet.coat.nose, 0.4), eye = mat(keep, pet.coat.eyes, 0.25)
   const body = new THREE.Group(); g.add(body)
   // the barrel: deep chest, tucked waist
@@ -33,8 +33,9 @@ function buildDog(keep: Keep, pet: Pet) {
   part(keep, head, new THREE.SphereGeometry(0.028, 12, 10), nose, [0, 0.02, 0.215], [1.3, 0.9, 1])
   for (const s of [-1, 1]) {
     part(keep, head, new THREE.SphereGeometry(0.017, 10, 8), eye, [s * 0.055, 0.07, 0.12])
-    // cropped ears: short, upright, pointed
-    part(keep, head, new THREE.ConeGeometry(0.035, 0.11, 8), coat, [s * 0.07, 0.15, 0.0], [1, 1, 0.55], [-0.12, 0, s * -0.22])
+    // cropped ears: short, upright, pointed; natural ones fold over soft
+    if (pet.ears === 'cropped') part(keep, head, new THREE.ConeGeometry(0.035, 0.11, 8), coat, [s * 0.07, 0.15, 0.0], [1, 1, 0.55], [-0.12, 0, s * -0.22])
+    else part(keep, head, new THREE.SphereGeometry(0.045, 10, 8), coat, [s * 0.1, 0.09, 0.0], [0.5, 1.1, 0.9], [0, 0, s * 0.5])
   }
   // legs: brown above, white socks, the front pair under the chest
   const legs: THREE.Group[] = []

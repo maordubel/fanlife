@@ -36,6 +36,7 @@ import {eraGrade} from '@/lib/life/hood/era'
 import {inShop, type ShopId} from '@/lib/life/hood/places/shop'
 import {dressShop, type ShopDress} from './look/shop'
 import {dressPets, type PetsDress} from './look/pets'
+import {dressStreetLife, type StreetLife} from './look/streetLife'
 import {inVenue, type VenueId} from '@/lib/life/hood/places/venue'
 import {dressVenue, type VenueDress} from './look/venue'
 import {hoodWord} from '@/lib/life/hood/words'
@@ -112,6 +113,8 @@ export type Stage = {
   captionAt(spot: string): {x: number; y: number; visible: boolean} | null
   /** the way the lens looks along the ground, as a yaw (the stick is read against it: `lib/life/hood/steer.ts`) */
   viewYaw(): number
+  /** the player turns the view: `dyaw` round him (radians, + to the left), `dpitch` tips it (+ up); both added */
+  look(dyaw: number, dpitch: number): void
   /** DUBEL, the family dog, where he is in the flat now (hood/pets.ts), for the hero's stroke */
   pet?(): {x: number; z: number; mode: string} | null
   /** the story's age now: the player's body follows it (a boy to twelve, a teenager to eighteen, then a man) */
@@ -568,7 +571,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
     const cityTex = (t: THREE.Texture) => { const c = keep(t.clone()); c.wrapS = c.wrapT = THREE.RepeatWrapping; c.repeat.set(1, 1); c.needsUpdate = true; return c }
     districtDress = dressDistrict({scene, district: level.hood.city.district, lots: level.hood.city.lots, night, lite, keep, rnd: seeded(spec.seed ^ 0xc17),
       roadMat: keep(ground('asphalt', new THREE.MeshStandardMaterial({map: cityTex(asphalt), roughness: wet ? 0.16 : 0.4, metalness: wet ? 0.5 : 0.2, polygonOffset: true, polygonOffsetFactor: -2}))),
-      paveMat: keep(ground('slabs', new THREE.MeshStandardMaterial({map: cityTex(tile), roughness: wet ? 0.3 : 0.8}))), facadeTex: noiseTex('#ffffff', 22, [1, 1]), plaster, banned: h => bannedColour(h, skin), year: level.hood.year ?? null, town: CLUB_TOWN[spec.skin] === 'tlv' ? 'tlv' : CLUB_TOWN[spec.skin] === 'ath' ? 'ath' : 'other', glowTex})
+      paveMat: keep(ground('slabs', new THREE.MeshStandardMaterial({map: cityTex(tile), roughness: wet ? 0.3 : 0.8}))), facadeTex: noiseTex('#ffffff', 22, [1, 1]), plaster, banned: h => bannedColour(h, skin), year: level.hood.year ?? null, town: CLUB_TOWN[spec.skin] === 'tlv' ? 'tlv' : CLUB_TOWN[spec.skin] === 'ath' ? 'ath' : 'other', glowTex, seats: level.hood.city.seats})
     addGround(level.goal.z - 51, pilotCity && level.hood.stand ? level.hood.stand.wallZ : level.goal.z - 7)
   } else if (level.place === 'street') {
     addRoad(level.half, level.walk)
@@ -741,15 +744,18 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
   const tooSmall = (g: THREE.BufferGeometry) => { if (!g.boundingSphere) g.computeBoundingSphere(); return (g.boundingSphere?.radius ?? 1) < 0.0265 }
   const tParts = (tmpl.userData as FigureData).meshes.filter(m => !['glint', 'blob'].includes(m.userData.role as string) && !(troupe && tooSmall(m.geometry)))
   const recolour = new Set(['skin', 'hair', 'pants', 'top', 'beard', 'brow'])
-  type Person = {x: number; z: number; face: number; look: Look; mode: 'walk' | 'stand' | 'steward' | 'rival' | 'target'; idx: number; react: number; turn: number; bubbleAt: number; hy?: number; /** what the street's brain had him do (streetBrain.ts), while `react` runs */ body?: StreetBody; /** he is inside the noticing ring: asked once as he comes in */ near?: boolean; /** hands busy at a point (rush/level Stander.work) */ work?: {x: number; z: number; y: number; kind?: string}; /** one of the cast book's people: shown only in his years; `meet` grows while the hero is near (he finishes what his hands are on, then looks up) */ cast?: {id: string; from: number; to: number; /** his age minus the hero's (castBook) */ off?: number}; meet?: number}
+  type Person = {/** seated at a café table or under a beach umbrella (hood/district/streetSeats.ts) */ sit?: boolean; x: number; z: number; face: number; look: Look; mode: 'walk' | 'stand' | 'steward' | 'rival' | 'target'; idx: number; react: number; turn: number; bubbleAt: number; hy?: number; /** what the street's brain had him do (streetBrain.ts), while `react` runs */ body?: StreetBody; /** he is inside the noticing ring: asked once as he comes in */ near?: boolean; /** hands busy at a point (rush/level Stander.work) */ work?: {x: number; z: number; y: number; kind?: string}; /** one of the cast book's people: shown only in his years; `meet` grows while the hero is near (he finishes what his hands are on, then looks up) */ cast?: {id: string; from: number; to: number; /** his age minus the hero's (castBook) */ off?: number}; meet?: number}
   const people: Person[] = []
   const foldR = {x: 0, y: 0, z: 0}, foldL = {x: 0, y: 0, z: 0}
   level.walkers.forEach((w, i) => people.push({x: w.x, z: w.z0, face: Math.PI, look: w.look, mode: 'walk', idx: i, react: 0, turn: Math.PI, bubbleAt: -9}))
+  // some of the walkers walk a dog, some carry their shopping (look/streetLife.ts): the hood's streets only
+  let streetLife: StreetLife | null = null
+  if (level.hood) { try { streetLife = dressStreetLife({scene, level, keep, seed: spec.seed, night: spec.time === 'night', lite}) } catch { streetLife = null } }
   // the yard's children come from the hood's own list: the host takes them off the level's standers after school hours
   /** the street's short memory of who has just reacted to him (streetBrain.ts) */
   const brain = newBrain(), noticeSeed = spec.seed
   const yardKid: boolean[] = [], kidSet = new Set(level.hood?.yardKids ?? [])
-  ;[...level.standers.filter(s => !kidSet.has(s)), ...kidSet].forEach((s, i) => { if (s.hidden) return; yardKid[people.length] = kidSet.has(s); people.push({x: s.x, z: s.z, face: s.face, look: s.look, mode: s.role === 'rival' ? 'rival' : 'stand', idx: i, react: 0, turn: s.face, bubbleAt: -9, ...(s.work ? {work: s.work} : {}), ...(s.cast ? {cast: s.cast, meet: 0} : {})}) })
+  ;[...level.standers.filter(s => !kidSet.has(s)), ...kidSet].forEach((s, i) => { if (s.hidden) return; yardKid[people.length] = kidSet.has(s); people.push({x: s.x, z: s.z, face: s.face, look: s.look, mode: s.role === 'rival' ? 'rival' : 'stand', idx: i, react: 0, turn: s.face, bubbleAt: -9, ...(s.work ? {work: s.work} : {}), ...(s.sit ? {sit: true} : {}), ...(s.cast ? {cast: s.cast, meet: 0} : {})}) })
   const tgt = level.targets[0]
   if (tgt?.kind === 'person' && tgt.look) people.push({x: tgt.x, z: tgt.z, face: Math.PI, look: tgt.look, mode: 'target', idx: 0, react: 0, turn: Math.PI, bubbleAt: -9})
   const N = Math.max(1, people.length)
@@ -806,7 +812,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
   }
   const standOn = (o: THREE.Object3D, dt: number, snap = false) => {
     let c = stood.get(o); const first = !c
-    if (!c || Math.abs(c.x - o.position.x) + Math.abs(c.z - o.position.z) > 0.1) { c = {x: o.position.x, z: o.position.z, y: groundAt(o.position.x, o.position.z)}; stood.set(o, c) }
+    if (!c || Math.abs(c.x - o.position.x) + Math.abs(c.z - o.position.z) > 0.1) { c = {x: o.position.x, z: o.position.z, y: o.userData.onPave ? 0 : groundAt(o.position.x, o.position.z)}; stood.set(o, c) }
     o.position.y = first || snap ? c.y : o.position.y + (c.y - o.position.y) * Math.min(1, dt * 12)
   }
   type FigOpts = Parameters<typeof makeFigure>[2] & {drop?: readonly string[]; /** a cast-book person: his own face (castWear.ts) */ face?: string; glasses?: boolean; own?: {square?: boolean; moustache?: boolean; hair2?: boolean}}
@@ -1292,6 +1298,9 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
   let lensFam = '', blendT = 1e9, blendFov = 50, prevFov = 50, blendDoor = false
   const blendPos = new THREE.Vector3(), blendQ = new THREE.Quaternion(), prevPos = new THREE.Vector3(), prevQ = new THREE.Quaternion()
   let lens: LensYaw | null = null, pull = 1, pullWant = 1, occT = 0
+  // the player's own look (owner, 19.12.2026: "turn the view to look at a shop window"): a drag turns the lens round him
+  // and tips it up or down; the game's own turns (a ball held out, the pitch, the court) wait while he is looking
+  let lookPend = 0, lookPitch = 0, lookT = -99
   const chest = new THREE.Vector3(), viewDir = new THREE.Vector3()
   // the marks on the ground at his feet that point the way (three chevrons; a game mark, so the day never tints them)
   const wayMarks: THREE.Mesh[] = []
@@ -1311,8 +1320,10 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
   const portraitFig = (who: string): THREE.Object3D | null => {
     if (who === 'hero') return hero
     const n = named.get(who); if (n) return n
-    if (!troupe || !who.startsWith('street')) return null
-    const k = +(who.split(':')[1] ?? 0), list = troupe.roots().filter(r => { const h = humanOf(r); return !!h && !!h.model && (h.o.rank ?? 2) === 2 && !!r.parent && r.visible && !h.o.child })
+    const kind = who.split(':')[0]
+    if (!troupe || (kind !== 'street' && kind !== 'sit' && kind !== 'near')) return null
+    // street: a grown walker of rank 2; sit: a café or beach sitter; near: whoever is closest
+    const k = +(who.split(':')[1] ?? 0), list = troupe.roots().filter(r => { const h = humanOf(r); return !!h && !!h.model && !!r.parent && r.visible && (kind === 'sit' ? !!r.userData.onPave : kind === 'near' || ((h.o.rank ?? 2) === 2 && !h.o.child)) })
     list.sort((a, b) => a.position.distanceTo(hero.position) - b.position.distanceTo(hero.position))
     return list[k] ?? null
   }
@@ -1405,7 +1416,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
       p.react = Math.max(0, p.react - dt)
       const hoodMode = !!level.hood, bd = p.react > 0 ? p.body : undefined
       const response = p.cast && view.hood?.relations ? attention(p.cast.id,view.hood.relations,p.work?.kind) : null
-      const lookedUp = !!p.cast && (p.meet ?? 0) > (response ?? (p.cast.id === 'keren' ? 2.0 : 0.8)), faceHero = response!==null && lookedUp && d2<9 ? true : p.work && !lookedUp ? false : hoodMode ? p.mode === 'rival' || (p.mode === 'stand' && (bd === 'turn' || bd === 'wave' || bd === 'glare')) : p.mode === 'stand' || p.mode === 'rival' || p.react > 0
+      const lookedUp = !!p.cast && (p.meet ?? 0) > (response ?? (p.cast.id === 'keren' ? 2.0 : 0.8)), faceHero = p.sit ? false : response!==null && lookedUp && d2<9 ? true : p.work && !lookedUp ? false : hoodMode ? p.mode === 'rival' || (p.mode === 'stand' && (bd === 'turn' || bd === 'wave' || bd === 'glare')) : p.mode === 'stand' || p.mode === 'rival' || p.react > 0
       const yaw = faceHero && p.mode !== 'target' ? Math.atan2(sim.x - p.x, sim.z - p.z) : p.mode === 'walk' ? Math.PI : p.face
       p.turn += (yaw - p.turn) * Math.min(dt * 4, 1)
       const standing = p.mode !== 'walk', v = standing ? 0 : level.walkers[p.idx]!.v, psc = p.look.size * kidK
@@ -1425,7 +1436,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
           xf = extras[i] = cw ? lookFig({...p.look, cap: cw.cap ?? p.look.cap, beard: cw.beard ?? p.look.beard, scarf: cw.scarf ?? p.look.scarf, grey: false,
               hex: {...p.look.hex, ...Object.fromEntries(Object.entries({hair: cw.hair, top: cw.top, pants: cw.pants}).filter(([, hx]) => hx && !bannedColour(hx, skin)))}},
             {rank: 1, cast: cw.body, own: {square: cw.specs === 'square', moustache: cw.moustache, hair2: cw.hair2}, female: /^(mother|grandmother|girl)/.test(cw.body), scale: cw.height / 1.87, face: p.cast!.id, glasses: !!cw.glasses, pack: false})
-            : lookFig(p.look, {rank: 3, child: p.look.size < 0.86 || undefined, pack: false}); scene.add(xf) }
+            : lookFig(p.look, {rank: 3, child: p.look.size < 0.86 || undefined, pack: false}); if (p.sit) xf.userData.onPave = true; scene.add(xf) }
         if (xf) {
           if(p.cast && d2 < 110 && lookRows.length && spec.skin==='hapoel-tel-aviv'){
             const actor=storyLook(p.cast.id,heroAgeNow(),spec.skin,lookRows)
@@ -1456,7 +1467,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
               else if (k === 'phone') { foldR.x = p.x + rx * 0.13 + fx * 0.04; foldR.y = w.y + 0.02 * Math.sin(ph * 0.4); foldR.z = p.z + rz * 0.13 + fz * 0.04; two = false; bend = 0; lookDown = 0.1 }
               else { put(foldR, 0.09, 0, -0.27); put(foldL, -0.09, 0, -0.27); bend = 0; lookDown = 0 } // camera: at the eye
               pose(xf, {speed: 0, mood: 'warm', bend, lookDown, reach: foldR, ...(two ? {reachL: foldL} : {})}, t, dt)
-            } else pose(xf, {speed: v, mood: up ? 'laugh' : p.mode === 'rival' || bd === 'away' || bd === 'glare' ? 'neutral' : Math.abs(p.hy) > 0.15 ? 'smile' : chat2 ? 'laugh' : 'warm', lookY: up ? 0 : p.hy, gaze: !up && Math.abs(p.hy) > 0.1, speak: chat2 || up ? 1 : 0, gesture: up ? 'lift' : chat2 ? (i % 3 === 0 ? 'open' : i % 3 === 1 ? 'laugh' : null) : p.react > 0.8 && (bd ? bd === 'wave' : i % 3 === 0) ? 'lift' : null}, t, dt)
+            } else pose(xf, {speed: v, sit: p.sit, mood: up ? 'laugh' : p.mode === 'rival' || bd === 'away' || bd === 'glare' ? 'neutral' : Math.abs(p.hy) > 0.15 ? 'smile' : chat2 ? 'laugh' : 'warm', lookY: up ? 0 : p.hy, gaze: !up && Math.abs(p.hy) > 0.1, speak: p.sit ? (up ? 1 : 0) : chat2 || up ? 1 : 0, gesture: p.sit ? null : up ? 'lift' : chat2 ? (i % 3 === 0 ? 'open' : i % 3 === 1 ? 'laugh' : null) : p.react > 0.8 && (bd ? bd === 'wave' : i % 3 === 0) ? 'lift' : null}, t, dt)
             if (isSkinned(xf)) continue
           }
         }
@@ -1464,9 +1475,9 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
       if (cut) continue
       const sing = p.mode === 'stand' && (hoodMode ? i % 5 === 0 && p.z < level.goal.z + 60 && Math.sin(t * 0.4 + i) > 0.2 : Math.sin(t * 2 + i) > -0.2 && level.place !== 'yard')
       const chat = hoodMode && p.mode === 'stand' && !sing && Math.sin(t * 0.55 + i * 1.3) > 0.45
-      pose(tmpl, {speed: v, scarfUp: sing || bd === 'sing' || (!hoodMode && p.react > 0.6 && p.mode !== 'rival'), joy: p.mode === 'rival' ? 0 : standing || p.react > 0 ? 1 : 0.2, talk: !hoodMode && p.react > 0, speak: chat ? 1 : undefined, effort: p.mode === 'rival' ? 0.7 : 0,
+      pose(tmpl, {speed: v, sit: p.sit, scarfUp: sing || bd === 'sing' || (!hoodMode && p.react > 0.6 && p.mode !== 'rival'), joy: p.mode === 'rival' ? 0 : standing || p.react > 0 ? 1 : 0.2, talk: !hoodMode && p.react > 0, speak: chat ? 1 : undefined, effort: p.mode === 'rival' ? 0.7 : 0,
         gesture: chat ? (i % 3 === 0 ? 'open' : i % 3 === 1 ? 'laugh' : null) : hoodMode && p.react > 0.8 && (bd ? bd === 'wave' : i % 3 === 0) ? 'lift' : null, mood: hoodMode && p.mode !== 'rival' ? (bd === 'away' || bd === 'glare' ? 'neutral' : Math.abs(p.hy) > 0.15 ? 'smile' : chat ? 'laugh' : 'warm') : undefined, lookY: p.hy, gaze: Math.abs(p.hy) > 0.1}, t, 0)
-      if (hoodMode && Math.abs(pGx[i]! - p.x) + Math.abs(pGz[i]! - p.z) > 0.3) { pGx[i] = p.x; pGz[i] = p.z; pGy[i] = groundAt(p.x, p.z) }
+      if (hoodMode && Math.abs(pGx[i]! - p.x) + Math.abs(pGz[i]! - p.z) > 0.3) { pGx[i] = p.x; pGz[i] = p.z; pGy[i] = p.sit ? 0 : groundAt(p.x, p.z) } // (a sitter is on his chair on the pavement, never on a doorstep beside it)
       tmpl.position.set(p.x, hoodMode ? pGy[i]! : p.mode === 'stand' ? Math.abs(Math.sin(t * 3 + i)) * 0.05 : 0, p.z); tmpl.rotation.y = p.turn
       const sc = p.look.size * kidK; tmpl.scale.set(sc, sc, sc)
       tmpl.updateMatrixWorld(true)
@@ -1960,28 +1971,32 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
         if (mv === null && lens) { const a = Math.abs(Math.atan2(Math.sin(lens.yaw - Math.PI), Math.cos(lens.yaw - Math.PI))); if (a > 0.5 && a < Math.PI - 0.5) mv = a < Math.PI / 2 ? Math.PI : 0 }
       }
       lens = lensYaw(lens ?? {yaw: Math.cos(heading) > 0.3 ? 0 : Math.PI, at: 0}, mv, dt)
+      const lookAge = performance.now() / 1000 - lookT, userLook = lookAge < 4
+      if (lookPend) { lens = {yaw: Math.atan2(Math.sin(lens.yaw + lookPend), Math.cos(lens.yaw + lookPend)), at: 0}; lookPend = 0 }
+      // the tip eases back to level once he walks on and has not touched the view for a while
+      if (lookAge > 2.5 && sp > 0.7) lookPitch *= Math.exp(-dt * 1.5)
       // somebody calls him: while the boy holds the ball out for him (and while it is on its way) and he is not walking
       // off down the street, the picture turns to the boy. An invitation outside the picture is an invitation nobody saw.
       { const bl = view.hood?.amb?.ball
-        if (bl && lens && mv === null && (bl.state === 'offer' || bl.state === 'pass' || bl.state === 'yours') && Math.hypot(bl.homeX - sim.x, bl.z0 - sim.z) < 10) {
+        if (bl && lens && !userLook && mv === null && (bl.state === 'offer' || bl.state === 'pass' || bl.state === 'yours') && Math.hypot(bl.homeX - sim.x, bl.z0 - sim.z) < 10) {
           const to = Math.atan2(bl.homeX - sim.x, bl.z0 - sim.z), off = Math.atan2(Math.sin(to - lens.yaw), Math.cos(to - lens.yaw))
           lens = {yaw: lens.yaw + off * Math.min(1, dt * 2.6), at: 0} } }
       // on the walkway, standing, the picture settles on the match: the lens comes round to face the pitch, slowly
       { const sw = level.hood?.stand
-        if (sw && lens && sp < 0.7 && sim.x >= sw.terrace.x0 && sim.x <= sw.terrace.x1 && sim.z >= sw.terrace.z0 - sw.terrace.rows * sw.terrace.depth && sim.z <= sw.walkway.z1) { const off = Math.atan2(Math.sin(Math.PI - lens.yaw), Math.cos(Math.PI - lens.yaw)); lens = {yaw: lens.yaw + off * Math.min(1, dt * 1.2), at: 0} } }
+        if (sw && lens && !userLook && sp < 0.7 && sim.x >= sw.terrace.x0 && sim.x <= sw.terrace.x1 && sim.z >= sw.terrace.z0 - sw.terrace.rows * sw.terrace.depth && sim.z <= sw.walkway.z1) { const off = Math.atan2(Math.sin(Math.PI - lens.yaw), Math.cos(Math.PI - lens.yaw)); lens = {yaw: lens.yaw + off * Math.min(1, dt * 1.2), at: 0} } }
       // a game on the court (courtGame.ts): while the ball is in it the picture looks down the court at the goal he shoots at
       { const ct = level.hood?.court
-        if (ct && lens && view.hood?.courtBall) { const to = Math.atan2(ct.lines.x1 - sim.x, ct.centre.z - sim.z), off = Math.atan2(Math.sin(to - lens.yaw), Math.cos(to - lens.yaw)); lens = {yaw: lens.yaw + off * Math.min(1, dt * 2.2), at: 0} } }
+        if (ct && lens && !userLook && view.hood?.courtBall) { const to = Math.atan2(ct.lines.x1 - sim.x, ct.centre.z - sim.z), off = Math.atan2(Math.sin(to - lens.yaw), Math.cos(to - lens.yaw)); lens = {yaw: lens.yaw + off * Math.min(1, dt * 2.2), at: 0} } }
       // in a narrow room the lens slides round him to the nearest angle with room behind it (a hall, a corner), slowly,
       // the way a lens finds its place in a corridor; it never turns toward a thing, only away from a wall
-      if (hmIn && lens) { if (!flatWallList) flatWallList = flatWalls(hmIn)
+      if (hmIn && lens && lookAge > 0.8) { if (!flatWallList) flatWallList = flatWalls(hmIn)
         const chestY = hero.position.y + (child ? 0.9 : 1.3), armAt = (yw: number) => { const f2 = Math.sin(yw), z2 = Math.cos(yw); return armInFlat(hmIn, {x: sim.x, y: chestY, z: sim.z}, {x: sim.x - f2 * rig.back, y: chestY, z: sim.z - z2 * rig.back}, flatWallList!).k }
         if (armAt(lens.yaw) < 0.7) { let best = lens.yaw, bk = armAt(lens.yaw)
           for (const d of [0.35, -0.35, 0.7, -0.7, 1.05, -1.05, 1.4, -1.4, 1.75, -1.75, 2.1, -2.1, 2.45, -2.45, Math.PI]) { const k2 = armAt(lens.yaw + d); if (k2 > bk + 0.15) { bk = k2; best = lens.yaw + d } if (bk > 0.85) break }
           if (best !== lens.yaw) lens = {yaw: lens.yaw + Math.atan2(Math.sin(best - lens.yaw), Math.cos(best - lens.yaw)) * Math.min(1, dt * 2.2), at: 0} } }
       const fx = Math.sin(lens.yaw), fz = Math.cos(lens.yaw)
       const drop = Math.max(0, view.intro) / 2.4
-      const target = tmp.set(sim.x - fx * (back + drop * 6) - fz * side + jx, floorY + high + jy + breath + drop * drop * 10, sim.z - fz * (back + drop * 6) + fx * side)
+      const target = tmp.set(sim.x - fx * (back + drop * 6) - fz * side + jx, floorY + Math.max(child ? 0.55 : 0.8, high - lookPitch * 0.9) + jy + breath + drop * drop * 10, sim.z - fz * (back + drop * 6) + fx * side)
       camPos.lerp(target, followCity ? 1 - Math.exp(-7 * dt) : Math.min(dt * 3.5, 1))
       // the lens never goes into a facade: on the main street it stays inside the pavements (a crossing lets it out)
       if (!realCity && !homeRoom && dusk && level.hood && Math.abs(sim.x) <= level.walk && !level.crossings.some(c => Math.abs(camPos.z - c) < 8)) camPos.x = THREE.MathUtils.clamp(camPos.x, -(level.walk - 0.8), level.walk - 0.8)
@@ -2049,7 +2064,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
         if (pull < 0.995) { cam.position.lerpVectors(chest, cam.position, pull); cam.position.y += (1 - pull) * (under ? 0.2 : pilotCity ? .5 : 1.1) }
       }
       const ahead = followCity ? rig.ahead * Math.min(1, pull) : rig.ahead
-      const rigLook = new THREE.Vector3(sim.x + fx * ahead - fz * side * 0.4, floorY + rig.lookY, sim.z + fz * ahead + fx * side * 0.4)
+      const rigLook = new THREE.Vector3(sim.x + fx * ahead - fz * side * 0.4, floorY + rig.lookY + lookPitch * 3.2, sim.z + fz * ahead + fx * side * 0.4)
       // on the walkway at the top of the terrace the picture is the ground: the lens rises a little over the heads in front
       // and looks down the terrace to the pitch while he faces it (it still follows him; it only lifts its eye)
       { const sp0 = level.hood?.stand, onW = !!sp0 && sim.x >= sp0.terrace.x0 && sim.x <= sp0.terrace.x1 && sim.z >= sp0.terrace.z0 - sp0.terrace.rows * sp0.terrace.depth && sim.z <= sp0.walkway.z1
@@ -2213,7 +2228,8 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
     hero.rotation.z = 0
     // the crank turns with the ground the wheels cover (a town bike's gear: about 5.3 m a turn of the pedals)
     if (sim.ride === 'bike') crank = (crank + dt * sim.speed / 5.3 * Math.PI * 2) % (Math.PI * 2)
-    pets?.update({x: sim.x, z: sim.z}, dt, sim.t)
+    pets?.update({x: sim.x, z: sim.z, view: viewYaw()}, dt, sim.t)
+    streetLife?.update(sim.t, {x: cam.position.x, z: cam.position.z})
     { let dh = sim.heading - lastHeading; dh = Math.atan2(Math.sin(dh), Math.cos(dh)); lastHeading = sim.heading
       const want = sim.ride && dt > 0 ? Math.max(-0.32, Math.min(0.32, -(dh / dt) * sim.speed * 0.06)) : 0; lean += (want - lean) * Math.min(1, dt * 6) }
     if (!sim.ride && hero.visible && t - hipAt > 3 && sp < 0.2) { hipAt = t; hipBox.setFromObject(hero); const H = hipBox.max.y - hipBox.min.y; if (H > 0.8 && H < 2.3) hipH = H * 0.5 }
@@ -2494,7 +2510,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
   }
   const programs = () => ((renderer.info as THREE.WebGLInfo & {programs?: {name: string; cacheKey: string}[] | null}).programs ?? []).map(p => `${p.name}|${p.cacheKey.length}`)
   const textures = () => { const out = new Set<string>(); scene.traverse(o => { const mat = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined; if (mat) for (const m of Array.isArray(mat) ? mat : [mat]) { const t: THREE.Texture[] = []; texOf(m, t); for (const x of t) { const im = x.image as {width?: number; height?: number; src?: string} | null; out.add(`${x.uuid.slice(0, 6)} ${o.name || (o.parent?.name ?? '')} ${m.type} ${im?.src ? im.src.split('/').slice(-2).join('/') : `${im?.width ?? 0}x${im?.height ?? 0}`}`) } } }); return [...out] }
-  return {crowd: () => crowdNow, pick: pickAt, photo: () => { try { composer.render(); return o.canvas.toDataURL('image/jpeg', 0.86) } catch { return null } }, setShopHeld: (shop, url) => { for (const k of ['club', 'fanlife'] as const) shopDress[k]?.held(k === shop ? url : null) }, setShops: o => { for (const k of ['club', 'fanlife'] as const) { const u = o[k]; if (u) shopDress[k]?.setShirts(u) } }, warm: warmUp, programs, textures, render, resize, viewYaw, pet: () => { const d = pets?.dog(); return d ? {x: d.x, z: d.z, mode: d.mode} : null }, project, captionAt, setAge, setRoom: d => roomDressing?.set(d), setGone, setClock, setFamilyCar: (c, driving) => { famCar = c; famDriving = !!c && driving }, setBusRide: r => { busRide = r }, cityFocus: id => { horizonFocus = id; horizon?.focus(id) }, cityHorizon: () => horizon?.probe() ?? null, setBoards: (urls, crest) => bills?.show(urls, crest), setStickers: (list, wing) => { faces = list; faceWing = wing ?? null; faceT = 1 }, shirt: () => shirtDrawn, stickerFaces: () => stickerIx.map(i => (pickups[i]!.item.userData.face as string | null | undefined) ?? null), bills: () => bills?.probe() ?? null, street: () => hoodDress ? {shutter: hoodDress.shut, bodies: lifeDress?.bodies() ?? {}} : null, stats, profile, portrait: p => { portraitQA = p; const f = p ? portraitFig(p.who) : null, h = humanOf(f); f?.updateWorldMatrix(true, true); if (!h) return null
+  return {crowd: () => crowdNow, pick: pickAt, photo: () => { try { composer.render(); return o.canvas.toDataURL('image/jpeg', 0.86) } catch { return null } }, setShopHeld: (shop, url) => { for (const k of ['club', 'fanlife'] as const) shopDress[k]?.held(k === shop ? url : null) }, setShops: o => { for (const k of ['club', 'fanlife'] as const) { const u = o[k]; if (u) shopDress[k]?.setShirts(u) } }, warm: warmUp, programs, textures, render, resize, viewYaw, look: (dy, dp) => { lookPend += dy; lookPitch = THREE.MathUtils.clamp(lookPitch + dp, -0.45, 0.6); lookT = performance.now() / 1000 }, pet: () => { const d = pets?.dog(); return d ? {x: d.x, z: d.z, mode: d.mode} : null }, project, captionAt, setAge, setRoom: d => roomDressing?.set(d), setGone, setClock, setFamilyCar: (c, driving) => { famCar = c; famDriving = !!c && driving }, setBusRide: r => { busRide = r }, cityFocus: id => { horizonFocus = id; horizon?.focus(id) }, cityHorizon: () => horizon?.probe() ?? null, setBoards: (urls, crest) => bills?.show(urls, crest), setStickers: (list, wing) => { faces = list; faceWing = wing ?? null; faceT = 1 }, shirt: () => shirtDrawn, stickerFaces: () => stickerIx.map(i => (pickups[i]!.item.userData.face as string | null | undefined) ?? null), bills: () => bills?.probe() ?? null, street: () => hoodDress ? {shutter: hoodDress.shut, bodies: lifeDress?.bodies() ?? {}} : null, stats, profile, portrait: p => { portraitQA = p; const f = p ? portraitFig(p.who) : null, h = humanOf(f); f?.updateWorldMatrix(true, true); if (!h) return null
     // the face in numbers, from the posed, skinned geometry in the world (metres): skull top (Head mesh), eye line and one
     // eyeball (Eyes mesh), hair top, feet; head height = 2 × (skull top − eye line) (the eyes sit half way down a head)
     const wbox = (name: string) => { const o = h.model?.getObjectByName(name); if (!o) return null; const bx = new THREE.Box3(); o.updateWorldMatrix(true, true); o.traverse(n => { const sm = n as THREE.SkinnedMesh; if (!sm.isMesh) return; if (sm.isSkinnedMesh) { sm.computeBoundingBox(); bx.union(sm.boundingBox!.clone().applyMatrix4(sm.matrixWorld)) } else { sm.geometry.computeBoundingBox(); bx.union(sm.geometry.boundingBox!.clone().applyMatrix4(sm.matrixWorld)) } }); return bx.isEmpty() ? null : bx }
@@ -2513,6 +2529,6 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
     const mats: Record<string, {e: string; ei: number; c: string; r: number}> = {}
     h.model?.traverse(n => { const mm = (n as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined; if (mm && (n as THREE.Mesh).isMesh && !Array.isArray(mm) && !mats[mm.name]) mats[mm.name] = {e: mm.emissive?.getHexString() ?? '', ei: mm.emissiveIntensity ?? 0, c: mm.color?.getHexString() ?? '', r: mm.roughness} })
     const at = (bn: string) => { const b = h.b[bn]; if (!b) return null; const w = b.getWorldPosition(new THREE.Vector3()); return f!.worldToLocal(w).toArray().map(v => +v.toFixed(4)) }
-    const pts = h.model ? {handR: at('hand_r'), handL: at('hand_l'), head: at('head'), chest: at('spine_03'), idxR: at('index_03_r'), t: performance.now()} : null
+    const pts = h.model ? {handR: at('hand_r'), handL: at('hand_l'), head: at('head'), chest: at('spine_03'), idxR: at('index_03_r'), pelvis: at('pelvis'), pos: f!.getWorldPosition(new THREE.Vector3()).toArray().map(v => +v.toFixed(3)), t: performance.now()} : null
     return {cast: String(h.asset?.id ?? h.cast), rank: h.o.rank ?? 2, skinned: !!h.model && h.skinned, height: h.o.height, scale: h.scale, m, mats, aim: lastAim, pts} }, dispose}
 }

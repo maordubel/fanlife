@@ -33,6 +33,8 @@ export type HudProps = {
   stickAt: {x: number; y: number; dx: number; dy: number} | null
   onMap: () => void; onPause: () => void; onBag: () => void; onCam: () => void; onTalk: () => void; /** the kitchen table, while a big night is ahead (TableCard) */ onTable?: () => void; onSprint: (on: boolean) => void
   stick: {down: (e: RPE<HTMLDivElement>) => void; move: (e: RPE<HTMLDivElement>) => void; up: (e: RPE<HTMLDivElement>) => void}
+  /** the other hand (or the mouse) drags the view round him: the whole screen behind the buttons and the stick */
+  look?: {down: (e: RPE<HTMLDivElement>) => void; move: (e: RPE<HTMLDivElement>) => void; up: (e: RPE<HTMLDivElement>) => void}
   /** the feel pass: the open mission's clock and its reason, the promises, the watcher, carrying, a find's warmth */
   feel?: FeelHud | null
   /** his inner voice, one line at a time over the street */
@@ -117,6 +119,7 @@ export function Hud(p: HudProps) {
   return (
     <div ref={refs.acts} className={ui.hud} data-hidden={p.hidden} data-touch={p.touch} data-hand={p.hand ?? 'right'} data-quiet={!!p.quiet} data-life="hood-hud">
       <i className={ui.atmos} aria-hidden="true" />
+      {p.look && !p.hidden && <div className={ui.lookZone} aria-hidden="true" data-life="hood-look" onPointerDown={p.look.down} onPointerMove={p.look.move} onPointerUp={p.look.up} onPointerCancel={p.look.up} />}
 
       {/* ── the reading cluster: masthead + stub, the map badge beside it ── */}
       <div ref={top} className={ui.top}>
