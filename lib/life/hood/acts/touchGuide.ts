@@ -7,6 +7,9 @@ import {radioSignal, type Radio} from './acts'
 import {powerBand, kickCharge, type KickS} from '../acts3d/kick'
 import {callOff, ROPE, type RopeS} from '../acts3d/rope'
 import {inBeam, type Raid, COMBO} from './arcs'
+import {goalsOf, STREET, type Street} from './scenes/street-football'
+import {RAIL, type Rail} from './scenes/shirt-memory'
+import {doorsLeft, FARE, paidOf, type Fare} from './scenes/bus-fare'
 
 /** the touch guide's English (verb, one line, the pause card's detail): the table lives in `guide-words.ts`, the words in `story.act.<id>.verb|touch|detail` */
 export {guide} from './guide-words'
@@ -79,6 +82,9 @@ export function liveCue(id:ActId,state:ActState|Act3dState,selected=false,tr?:Tr
     case 'crest-kit':return cue(p==='radio'?L('crest-radio'):p==='rack'?L('crest-rack'):selected?L('crest-place'):base)
     case 'leaflet-ledger':return p==='log'?cue(L('ledger-sort'),false,undefined,[L('ledger-answered'),L('ledger-open')]):cue(p==='confirm'?L('ledger-confirm'):base)
     case 'combo-two':{const time=(s.at as unknown as number[])[s.k]??0,hot=Math.abs(time-t)<=COMBO.win;return cue(L(hot?'combo-now':'combo-ready',{move:L(['combo-pass','combo-return','combo-shoot'][s.k]??'combo-finish')}),hot,1-(time-t)/1.6,['←','↑','→'])}
+    case 'street-football':{const f=state as unknown as Street;if(f.ball)return cue(L('football-watch'));const n=f.shots.length;return cue(n>=STREET.balls-1?L('football-last',{n:String(goalsOf(f))}):L('football-ball',{n:String(n+1),of:String(STREET.balls)}),n>=STREET.balls-1,goalsOf(f)/STREET.need)}
+    case 'shirt-memory':{const r=state as unknown as Rail;return r.t<RAIL.lookS?cue(L('rail-look'),true,1-r.t/RAIL.lookS):cue(r.open.length===1?L('rail-twin'):L('rail-turn'),false)}
+    case 'bus-fare':{const b=state as unknown as Fare,left=doorsLeft(b);return cue(L('fare',{paid:String(paidOf(b)),fare:String(b.fare),s:String(Math.ceil(left))}),left<=FARE.goodS,paidOf(b)/b.fare)}
     default:return cue(selected?L('belongs'):base)
   }
 }

@@ -177,7 +177,7 @@ export async function clubShelves(): Promise<ClubShelf[]> {
 /** One map source of LIFE's real districts (rule life-city-method): read from each `public/life/city/<club>.json`. */
 export type MapSource = { title: string; url: string | null; licence: string; districts: string[]; fetched: string | null }
 
-const MAP_URL: Record<string, string> = { OpenStreetMap: 'https://www.openstreetmap.org/copyright' }
+const MAP_URL: Record<string, string> = { OpenStreetMap: 'https://www.openstreetmap.org/copyright', 'Overture Maps': 'https://docs.overturemaps.org/attribution/' }
 
 /** The map data under LIFE's city districts, as each district file records its licence (ODbL: © OpenStreetMap contributors). */
 export function mapSources(root: string = process.cwd()): MapSource[] {
@@ -186,10 +186,11 @@ export function mapSources(root: string = process.cwd()): MapSource[] {
   try { names = readdirSync(dir).filter((n) => n.endsWith('.json')) } catch { return [] }
   const acc = new Map<string, MapSource>()
   for (const name of names) {
-    const d = readJson<{ name?: string; licence?: string; fetched?: string }>(root, `public/life/city/${name}`)
+    const d = readJson<{ name?: string; licence?: string; fetched?: string; source?: string }>(root, `public/life/city/${name}`)
     const licence = text(d.licence)
     if (!licence) continue
-    const title = /openstreetmap/i.test(licence) ? 'OpenStreetMap' : licence
+    // the full city round a district (`<club>.wide.json`, rule life-full-city) is Overture's: OSM with ML footprints
+    const title = /overture/i.test(text(d.source) ?? '') ? 'Overture Maps' : /openstreetmap/i.test(licence) ? 'OpenStreetMap' : licence
     const row = acc.get(title) ?? { title, url: MAP_URL[title] ?? null, licence, districts: [], fetched: null }
     row.districts.push(text(d.name) ?? name.replace(/\.json$/, ''))
     if (d.fetched && (!row.fetched || d.fetched > row.fetched)) row.fetched = d.fetched

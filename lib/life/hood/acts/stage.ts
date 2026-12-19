@@ -47,7 +47,7 @@ export const ACT_HOME: Readonly<Record<ActId, SetId>> = {
   'chalk-goal': 'school', 'cup-table': 'cafe', 'dust-trials': 'pitch', 'platform-run': 'bus', 'concourse-walk': 'ground', 'crate-shift': 'kiosk',
   'touchline-mic': 'ground', 'dads-pace': 'street', 'cuff-roll': 'home', 'keepsake-give': 'home', 'encore-beat': 'ground',
   'raid-slip': 'ground', 'drum-tempo': 'ground', 'guarantee-sign': 'office', 'crest-kit': 'office', 'lost-child': 'ground', 'leaflet-ledger': 'corner',
-  'combo-two': 'pitch', 'exhibition': 'hall',
+  'combo-two': 'pitch', 'exhibition': 'hall', 'street-football': 'street', 'shirt-memory': 'home', 'bus-fare': 'bus',
 }
 
 /**
@@ -74,6 +74,9 @@ export const ONLY_AT: Readonly<Partial<Record<ActId, readonly SetId[]>>> = {
   'drawer-pull': ['home', 'flat', 'school', 'hall', 'ground', 'office', 'workshop'],
   'raid-slip': ['ground'], 'drum-tempo': ['ground'], 'lost-child': ['ground', 'street', 'corner'],
   'cup-table': ['cafe', 'corner', 'kiosk', 'home', 'flat'],
+  'street-football': ['street', 'corner', 'pitch', 'school'],
+  'shirt-memory': ['home', 'flat', 'shop', 'kiosk'],
+  'bus-fare': ['bus', 'street', 'corner'],
 }
 /** the acts played with his own body in the street (acts3d): their set is the world itself, wherever he stands */
 export const isLive = (act: string): boolean => (IN_WORLD as readonly string[]).includes(act)
@@ -82,7 +85,7 @@ export const actFits = (act: string, set: SetId | null): boolean => !set || isLi
 
 /** the room of a set an act is played in (the radio in the kitchen, the phone in the living room, the chalk in the classroom) */
 const ROOM_OF: Readonly<Partial<Record<SetId, (act: string) => RoomId>>> = {
-  home: a => (['phone-call', 'late-shift', 'pocket-check', 'keepsake-give', 'who-was-there', 'ticket-desk', 'one-exposure', 'lost-scarf', 'cuff-roll', 'four-sightlines'].includes(a) ? 'living' : 'kitchen'),
+  home: a => (['phone-call', 'late-shift', 'pocket-check', 'keepsake-give', 'who-was-there', 'ticket-desk', 'one-exposure', 'lost-scarf', 'cuff-roll', 'four-sightlines', 'shirt-memory'].includes(a) ? 'living' : 'kitchen'),
   flat: a => (['radio-dial', 'drawer-pull', 'cup-table', 'coin-count'].includes(a) ? 'kitchen' : 'living'),
   school: a => (['chalk-goal', 'who-was-there', 'fanzine-deadline', 'print-room', 'ticket-desk', 'three-yeses', 'kit-detective', 'late-shift', 'drawer-pull', 'tifo-mosaic'].includes(a) ? 'classroom' : 'yard'),
   ground: () => 'terrace', kiosk: () => 'counter', bus: () => 'stop', corner: () => 'stop',

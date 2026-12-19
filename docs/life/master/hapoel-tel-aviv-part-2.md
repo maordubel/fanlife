@@ -13,17 +13,17 @@
 - **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). A chapter of the spine.
 - **Who wants what:** Dad gives it: “My cupboard is too full and the top shelf is too high for me now. Come and take what is…”
 - **What changes:** keeps “His rail, under his name” in the Box
-- **Playable action:** He plays “The drawer”: Pull on two. Before it: reach Home → fetch cloth at Home.
+- **Playable action:** He plays “The rail”: Remember the rail. Before it: reach Home → fetch cloth at Home.
 - **Establishing shot:** Wide on Home (on Shalom Aleichem), the gold hour, 18:10, 2019. Slate: on Shalom Aleichem · the gold hour · 18:10 · 2019.
 - **Blocking:** Dad at Home; he comes in from the street side and moves by his own steps; nobody walks him there.
-- **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Dad and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“He holds up one shirt. “I wore this to the shop every Saturday. Next…”). During “The drawer” the camera does not move: precision input.
+- **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Dad and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“He holds up one shirt. “I wore this to the shop every Saturday. Next…”). During “The rail” the camera does not move: precision input.
 - **Important prop:** His rail, under his name · cloth · ticket · scarf
 - **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
 - **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Dad (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
 - **Outcome reaction:** Keep all of it → no line: the aftermath card says it · That one goes next door → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
-- **Contract (§4):** hook “My cupboard is too full and the top shelf is too high for me now. Come and take what is…” · need: Dad asks it · collision “He holds up one shirt. “I wore this to the shop every Saturday. Next door always liked it…” · approaches: 2 steps in the first way · play: The drawer: Pull on two · complication: Keep all of it / That one goes next door · payoff the aftermath card · aftermath: keeps “His rail, under his name” in the Box
+- **Contract (§4):** hook “My cupboard is too full and the top shelf is too high for me now. Come and take what is…” · need: Dad asks it · collision “He holds up one shirt. “I wore this to the shop every Saturday. Next door always liked it…” · approaches: 2 steps in the first way · play: The rail: Remember the rail · complication: Keep all of it / That one goes next door · payoff the aftermath card · aftermath: keeps “His rail, under his name” in the Box
 
 **The offer**
 
@@ -37,7 +37,7 @@
 1. **His shirts first** `his-shirts`
    1. Go to Home (on Shalom Aleichem) — objective: “Back to the front door”
    2. Fetch cloth at Home — objective: “Fetch the cloth”
-      - **Mini-game opens here:** “The drawer” (`drawer-pull`) — Pull on two. How: Drag down toward you when the light pulses. Scene: A stuck kitchen drawer.
+      - **Mini-game opens here:** “The rail” (`shirt-memory`) — Remember the rail. How: Look at the rail first, then turn two shirts at a time. A twin pair stays up; two that differ fold back. Scene: Dad’s cupboard, his shirts on the rail, each one twice..
    - **What this way changes:** Dad +1 (bond)
 
 2. **The stubs in the drawer** `his-stubs`
@@ -227,7 +227,7 @@
 
 2. **Start a regular get-together** `meet`
    1. Go to School (Tel Nordau School on Shalom Aleichem) — objective: “To the school gate”
-      - **Mini-game opens here:** “The real one” (`spot-the-shirt`) — Find the real shirt. How: Drag the loupe over each shirt. Keep your eye on it when he shuffles. Tap the real one. Scene: Three shirts on a rail and a reference card.
+      - **Mini-game opens here:** “The swap” (`sticker-triangle`) — Check every back before you swap. How: Choose what to offer, then inspect what you’ll get back. Swipe a sticker to turn it. Drag right to take it, left to hand it back. Then line up the last one and let go. Scene: Stickers on a low wall, an album open.
    2. Talk to Batya (Home): Batya: “Same time every week? I’ll bring the chairs.”
    - **What this way changes:** the life remembers `script:F24:day` = meeting · Batya +1 (bond)
 
@@ -375,7 +375,7 @@
 2. **Ask the one left out** `ask-the-lead`
    1. Talk to Ofir (The corner): Ofir: “Ask me. I’m right here.”
    2. Go to School (Tel Nordau School on Shalom Aleichem) — objective: “To the school gate”
-      - **Mini-game opens here:** “The real one” (`spot-the-shirt`) — Find the real shirt. How: Drag the loupe over each shirt. Keep your eye on it when he shuffles. Tap the real one. Scene: Three shirts on a rail and a reference card.
+      - **Mini-game opens here:** “The swap” (`sticker-triangle`) — Check every back before you swap. How: Choose what to offer, then inspect what you’ll get back. Swipe a sticker to turn it. Drag right to take it, left to hand it back. Then line up the last one and let go. Scene: Stickers on a low wall, an album open.
    - **What this way changes:** nothing material
 
 **The turn (told as it happens, after his first step)**
@@ -1090,8 +1090,8 @@
 
 3. **Ring them when you lose them** `ring-them`
    1. Fetch phonecard at Kiosk corner — objective: “Get a phonecard”
-      - **Mini-game opens here:** “The encore” (`encore-beat`) — Press on the line. How: Press when the note reaches the line, let go when it ends. Scene: A small stage, a band on its last song, the count in the drummer’s hand..
    2. Go to The ground (Bloomfield Stadium on Sheerit Israel) — objective: “To the ground”
+      - **Mini-game opens here:** “The encore” (`encore-beat`) — Press on the line. How: Press when the note reaches the line, let go when it ends. Scene: A small stage, a band on its last song, the count in the drummer’s hand..
    3. Talk to Ofir (The corner): Ofir: “I’m not missing this.” He’s still in his work boots, running to catch you.”
    - **What this way changes:** The little one +1 (bond)
 
@@ -1268,7 +1268,7 @@
 
 2. **Cut confetti** `confetti`
    1. Fetch 2 × paper at Kiosk corner — objective: “Take the papers”
-      - **Mini-game opens here:** “Make it fit” (`fanzine-deadline`) — Fit the column, keep the source. How: Swipe lines out until it fits. Keep the source line. Late lines keep coming. Scene: A column of lines, a box to fit, one marked source line.
+      - **Mini-game opens here:** “The loupe” (`programme-hunt`) — Find the odd seam. How: Drag the loupe and rest it on what looks wrong. Then tap the kit that matches. Scene: Old prints and a glass loupe on a table.
    2. Fetch scissors at Home — objective: “Find the scissors”
    - **What this way changes:** reputation +1
 
@@ -1681,7 +1681,7 @@
 
 2. **Buy the last paper** `the-last-paper`
    1. Fetch paper at Kiosk corner — objective: “Take the papers”
-      - **Mini-game opens here:** “The pull” (`print-room`) — Pull the print clean. How: Hold the squeegee and pull it down the screen, steady and level. Scene: A screen with the design, a squeegee with two handles.
+      - **Mini-game opens here:** “The loupe” (`programme-hunt`) — Find the odd seam. How: Drag the loupe and rest it on what looks wrong. Then tap the kit that matches. Scene: Old prints and a glass loupe on a table.
    - **What this way changes:** Rafi +1 (bond)
 
 **The one last step every way ends on:** Talk to Rafi (Kiosk corner): Rafi: “Back page first. I know. I always knew.”
@@ -1703,17 +1703,17 @@
 - **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); patience. A step on a road of his own.
 - **Who wants what:** Batya gives it: “You were there. Draw what you saw.”
 - **What changes:** keeps “Two captions” in the Box
-- **Playable action:** He plays “Make it fit”: Fit the column, keep the source. Before it: fetch paper at Kiosk corner → talk to Batya.
+- **Playable action:** He plays “The loupe”: Find the odd seam. Before it: fetch paper at Kiosk corner → talk to Batya.
 - **Establishing shot:** Wide on The ground (Bloomfield Stadium on Sheerit Israel), the gold hour, 17:30, 2023. Slate: Bloomfield Stadium on Sheerit Israel · the gold hour · 17:30 · 2023.
 - **Blocking:** Batya at The ground; he comes in from the street side and moves by his own steps; nobody walks him there.
-- **Camera plan:** Wide: The ground (Bloomfield Stadium on Sheerit Israel) at 17:30. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“Your drawing and the record don’t agree.”). During “Make it fit” the camera does not move: precision input.
+- **Camera plan:** Wide: The ground (Bloomfield Stadium on Sheerit Israel) at 17:30. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“Your drawing and the record don’t agree.”). During “The loupe” the camera does not move: precision input.
 - **Important prop:** Two captions · paper
 - **Lighting:** the gold hour (17:30): the sun 11° up in the north; the first lamps and windows coming on; exposure 1.10.
 - **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Batya (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
 - **Outcome reaction:** Compare the sources → no line: the aftermath card says it · Keep both views → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at The ground; the next person with something for him is marked.
-- **Contract (§4):** hook “You were there. Draw what you saw.” · need: Batya asks it · collision “Your drawing and the record don’t agree.” · approaches: 2 steps in the first way · play: Make it fit: Fit the column, keep the source · complication: Compare the sources / Keep both views · payoff the aftermath card · aftermath: keeps “Two captions” in the Box
+- **Contract (§4):** hook “You were there. Draw what you saw.” · need: Batya asks it · collision “Your drawing and the record don’t agree.” · approaches: 2 steps in the first way · play: The loupe: Find the odd seam · complication: Compare the sources / Keep both views · payoff the aftermath card · aftermath: keeps “Two captions” in the Box
 
 **The offer**
 
@@ -1726,7 +1726,7 @@
 
 1. **Sketch what you saw** `sketch-it`
    1. Fetch paper at Kiosk corner — objective: “Take the papers”
-      - **Mini-game opens here:** “Make it fit” (`fanzine-deadline`) — Fit the column, keep the source. How: Swipe lines out until it fits. Keep the source line. Late lines keep coming. Scene: A column of lines, a box to fit, one marked source line.
+      - **Mini-game opens here:** “The loupe” (`programme-hunt`) — Find the odd seam. How: Drag the loupe and rest it on what looks wrong. Then tap the kit that matches. Scene: Old prints and a glass loupe on a table.
    2. Talk to Batya (Home): Batya: “From your step. What did you see?”
    - **What this way changes:** nothing material
 
@@ -6992,8 +6992,10 @@ Every remaining English line the story prints on this club, by family, with its 
 ### `feel.cb`
 
 - `feel.cb.box`: “The Box is under the bed. I still open it, some nights.”
+- `feel.cb.came-late`: “The first time I came up the steps late. Today we’re there before the song.”
 - `feel.cb.dads-shirt`: “Dad’s old shirt. It still smells of his wardrobe.”
 - `feel.cb.half-ticket`: “Half a ticket in the Box. The other half is somewhere in that crowd.”
+- `feel.cb.heard-outside`: “The first time, I only got the roar, through the wall. She gets the real thing.”
 - `feel.cb.owes`: “I still owe at the kiosk. They haven’t forgotten. Neither have I.”
 - `feel.cb.radio-next-door`: “Last time I heard it through her wall. Today I hear it for real.”
 - `feel.cb.secret-window`: “The window. Dad still doesn’t know. I think.”
@@ -7002,6 +7004,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `feel.cb.square-empty`: “The album still has its empty square. I like it like that.”
 - `feel.cb.square-full`: “The album’s full. I still check it every night.”
 - `feel.cb.took-a-hand`: “I held a small hand on that walk once. Now I’m the one with the long stride.”
+- `feel.cb.under-clock`: “Dad lost me once in that crowd. Under the clock, he said. Today I’m the one who says it.”
 
 ### `feel.clock`
 
@@ -7133,6 +7136,127 @@ Every remaining English line the story prints on this club, by family, with its 
 
 - `story.act.again`: “Again”
 - `story.act.carry-on`: “Carry on”
+- `story.act.cue.belongs`: “Tap where it belongs”
+- `story.act.cue.bus-cab`: “Seat fans and pay the driver”
+- `story.act.cue.bus-rival`: “Swipe up for the bus or wait”
+- `story.act.cue.carry-left`: “Slide left under the crates”
+- `story.act.cue.carry-level`: “Hold to walk · keep it level”
+- `story.act.cue.carry-right`: “Slide right under the crates”
+- `story.act.cue.clap`: “Clap”
+- `story.act.cue.coins`: “Tap real coins · [paid] / [price] on the sill”
+- `story.act.cue.combo-finish`: “finish”
+- `story.act.cue.combo-now`: “Now · [move]”
+- `story.act.cue.combo-pass`: “pass left ←”
+- `story.act.cue.combo-ready`: “Ready · [move]”
+- `story.act.cue.combo-return`: “return ↑”
+- `story.act.cue.combo-shoot`: “shoot right →”
+- `story.act.cue.crate-cans`: “Cans →”
+- `story.act.cue.crate-glass`: “← Glass”
+- `story.act.cue.crate-pile`: “Choose a pay pile”
+- `story.act.cue.crate-split`: “Split the wages across three piles”
+- `story.act.cue.crate-stack`: “Stack gently before the next beat”
+- `story.act.cue.crest-place`: “Tap the shirt to place the crest”
+- `story.act.cue.crest-rack`: “Pick 16 shirts”
+- `story.act.cue.crest-radio`: “Tap to silence the radio”
+- `story.act.cue.cuff`: “Short swipes up · [n] rolls”
+- `story.act.cue.desk`: “Sort the evidence”
+- `story.act.cue.desk-spoken`: “Spoken →”
+- `story.act.cue.desk-written`: “← Written”
+- `story.act.cue.dial`: “Dial   [n]”
+- `story.act.cue.drawer-now`: “Pull down now ↓”
+- `story.act.cue.drawer-wait`: “Wait for the pulse”
+- `story.act.cue.drum-left`: “Left”
+- `story.act.cue.drum-listen`: “Listen to the crowd”
+- `story.act.cue.drum-middle`: “Middle”
+- `story.act.cue.drum-right`: “Right”
+- `story.act.cue.drum-switch`: “[row] · swipe to switch”
+- `story.act.cue.drum-tap`: “[row] · tap now”
+- `story.act.cue.echo-listen`: “Listen · watch the rhythm”
+- `story.act.cue.echo-now`: “Clap now!”
+- `story.act.cue.echo-ready`: “Get ready for the next call”
+- `story.act.cue.echo-turn`: “Your turn · follow the ring”
+- `story.act.cue.fare`: “Paid [paid] of 2 · doors in [s] s”
+- `story.act.cue.football-ball`: “Ball [n] of [of] · aim where he is going”
+- `story.act.cue.football-last`: “Next goal wins · [n] in”
+- `story.act.cue.football-watch`: “Watch the ball”
+- `story.act.cue.give-hold`: “Hold still to give it away”
+- `story.act.cue.hunt-knot`: “Hold the lens over the knot”
+- `story.act.cue.hunt-pick`: “Tap the matching shirt”
+- `story.act.cue.kick-build`: “Build power…”
+- `story.act.cue.kick-goal`: “Aim beside the keeper”
+- `story.act.cue.kick-hard`: “Too hard · wait for the band”
+- `story.act.cue.kick-hold`: “Hold Power · release in the band”
+- `story.act.cue.kick-pass`: “Flick ahead of the runner”
+- `story.act.cue.kick-release`: “Release now!”
+- `story.act.cue.kick-target`: “Tap a target or flick up at it”
+- `story.act.cue.kick-watch`: “Watch the ball”
+- `story.act.cue.kit-pile`: “Tap the destination pile”
+- `story.act.cue.kit-shirts`: “Inspect the shirts · pick one”
+- `story.act.cue.kit-wages`: “Pick a payment, then a pile”
+- `story.act.cue.ledger-answered`: “← Answered”
+- `story.act.cue.ledger-confirm`: “Tap to confirm tomorrow”
+- `story.act.cue.ledger-open`: “Open →”
+- `story.act.cue.ledger-sort`: “Sort each objection”
+- `story.act.cue.mic-board`: “Tap when you see [n]”
+- `story.act.cue.mic-pull`: “Swipe down to take it back”
+- `story.act.cue.note-keep`: “Keep holding…”
+- `story.act.cue.note-last`: “Last note”
+- `story.act.cue.note-press`: “Press now”
+- `story.act.cue.note-release`: “Release now”
+- `story.act.cue.note-wait`: “Wait for the line”
+- `story.act.cue.pace-call`: “Tap the phone to call”
+- `story.act.cue.pace-follow`: “Follow Dad’s footsteps”
+- `story.act.cue.pace-now`: “Step now”
+- `story.act.cue.pace-phone`: “Swipe up to get the phone”
+- `story.act.cue.pace-step`: “Step”
+- `story.act.cue.packet-reveal`: “Tap to reveal · ← double / new →”
+- `story.act.cue.packet-seam`: “Slowly slide along the seam →”
+- `story.act.cue.photo-eyes`: “Check their eyes before shooting”
+- `story.act.cue.photo-in`: “[n] in frame · slide up to widen”
+- `story.act.cue.photo-shoot`: “Shoot”
+- `story.act.cue.photo-wider`: “Wider”
+- `story.act.cue.pocket`: “Keys · 2 tickets · card · token”
+- `story.act.cue.pull`: “Pull ↓”
+- `story.act.cue.radio-clear`: “Clear signal · keep holding”
+- `story.act.cue.radio-close`: “Very close · fine-tune with − or +”
+- `story.act.cue.radio-left`: “← Slide the dial to the left”
+- `story.act.cue.radio-right`: “Slide the dial to the right →”
+- `story.act.cue.raid-hold`: “Hold to move · avoid the beam”
+- `story.act.cue.raid-release`: “Release · wait for darkness”
+- `story.act.cue.rail-look`: “Remember the rail…”
+- `story.act.cue.rail-turn`: “Turn a shirt”
+- `story.act.cue.rail-twin`: “Now find its twin”
+- `story.act.cue.rebuild-look`: “Remember these positions”
+- `story.act.cue.rebuild-pick`: “Pick a piece to put it back”
+- `story.act.cue.rebuild-spot`: “Tap the remembered spot”
+- `story.act.cue.rebuild-toast`: “Tap to clink or swipe down to go”
+- `story.act.cue.recall-look`: “Remember the symbols”
+- `story.act.cue.recall-match`: “Match a card to its old place”
+- `story.act.cue.recall-place`: “Tap the place you remember”
+- `story.act.cue.rope-now`: “Pull now ↓”
+- `story.act.cue.rope-ring`: “Follow the ring”
+- `story.act.cue.run`: “Tap to sprint · dodge or jump”
+- `story.act.cue.run-jump`: “Jump”
+- `story.act.cue.run-run`: “Run”
+- `story.act.cue.scarf-circle`: “Draw a circle around the knot”
+- `story.act.cue.scarf-kid`: “Loop the kid’s scarf”
+- `story.act.cue.scarf-pull`: “Pull down to tie it ↓”
+- `story.act.cue.sight-other`: “Tap another fan to swap”
+- `story.act.cue.sight-swap`: “Swap fans · shortest in front”
+- `story.act.cue.swap-check`: “Check the back · ← return / take →”
+- `story.act.cue.swap-paste`: “Straighten the sticker, then release”
+- `story.act.cue.tifo`: “Copy the plan · [n] left”
+- `story.act.cue.tray`: “Choose the matching tray”
+- `story.act.cue.tray-centre`: “Centre”
+- `story.act.cue.tray-left`: “Left”
+- `story.act.cue.tray-right`: “Right”
+- `story.act.cue.trial-fifty`: “Tap as the ball crosses the band”
+- `story.act.cue.trial-left`: “Cut left ←”
+- `story.act.cue.trial-right`: “Cut right →”
+- `story.act.cue.trial-sign`: “Trace the signature line”
+- `story.act.cue.trial-tackle`: “Tap when the ball is loose”
+- `story.act.cue.zine-again`: “Tap the same line again to cut”
+- `story.act.cue.zine-cut`: “Cut [n] · keep the source”
 - `story.act.done`: “Done”
 - `story.act.drawer.thing.badge`: “a little enamel badge”
 - `story.act.drawer.thing.pennant`: “a faded pennant”
@@ -7148,16 +7272,42 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act.react.scrappy.0`: “[who]: “Rough, but it’s done.””
 - `story.act.react.scrappy.1`: “[who]: “We got there. Just about.””
 - `story.act.react.scrappy.2`: “[who]: “Not pretty. Nobody saw.””
+- `story.act.set.bus`: “At the bus stop”
+- `story.act.set.cafe`: “At the café”
+- `story.act.set.corner`: “At the corner”
+- `story.act.set.flat`: “In his flat”
+- `story.act.set.ground`: “On the terrace”
+- `story.act.set.hall`: “In the hall”
+- `story.act.set.home`: “At home”
+- `story.act.set.kiosk`: “At the kiosk”
+- `story.act.set.office`: “At the office”
+- `story.act.set.pitch`: “On the pitch”
+- `story.act.set.school`: “At school”
+- `story.act.set.shop`: “In the shop”
+- `story.act.set.street`: “In the street”
+- `story.act.set.workshop`: “In the workshop”
+- `story.act.shell.assist`: “Assist”
+- `story.act.shell.assist-aria`: “Assist · [what]”
 - `story.act.shell.count`: “[n] of [of]”
 - `story.act.shell.go`: “Go”
+- `story.act.shell.help-aria`: “Pause and show how to play”
+- `story.act.shell.how`: “How to play”
 - `story.act.shell.kicker`: “Your hands”
+- `story.act.shell.paused`: “Paused · how to play”
 - `story.act.shell.play`: “Play”
+- `story.act.shell.poster`: “Matchday · memories”
 - `story.act.shell.progress`: “[n]% there”
+- `story.act.shell.resume`: “Resume”
 - `story.act.shell.retry`: “Retry”
+- `story.act.shell.save`: “Save the moment”
+- `story.act.shell.save-again`: “Try saving again”
+- `story.act.shell.saved`: “Save again”
+- `story.act.shell.saving`: “Preparing…”
 - `story.act.shell.secs`: “[n] seconds left”
 - `story.act.shell.stars`: “[n] of 3 stars”
 - `story.act.shell.streak`: “×[n]”
 - `story.act.shell.watch`: “Watch”
+- `story.act.shell.where`: “Where”
 - `story.act.story.clean`: “The story keeps it the way you did it.”
 - `story.act.story.missed`: “It slipped. The story goes on without it.”
 - `story.act.story.scrappy`: “It happened. The story remembers it rough at the edges.”
@@ -7789,14 +7939,23 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.mem.act.drawer.photo`: “Inside: a creased photo of people shouting.”
 - `story.mem.act.drawer.stub`: “Inside: a ticket stub, soft as cloth.”
 - `story.mem.act.echo.in-time`: “You answered the end in time. Somebody behind you nodded.”
+- `story.mem.act.fare.last-second`: “On as the doors shut, your heart still going.”
+- `story.mem.act.fare.missed`: “The doors shut in your face. He opened them again, and let you know about it.”
+- `story.mem.act.fare.on-time`: “Exact fare, counted in your palm. The driver nodded.”
 - `story.mem.act.gap`: “The gap on the sill was a number, and you knew it.”
 - `story.mem.act.no-gap`: “The coins covered the card exactly. You counted twice to be sure.”
 - `story.mem.act.packet.careful`: “Opened along the seam. The packet is in the album too.”
 - `story.mem.act.packet.torn`: “Torn open in one go. Half the wrapper is still in your pocket.”
 - `story.mem.act.packet.torn-later`: “He looked at your torn packet and smiled. He tears his too.”
+- `story.mem.act.rail.most`: “Most of the rail came back to you. Dad did the rest.”
+- `story.mem.act.rail.some`: “You mixed the shirts up. Dad did not mind; he told you each one.”
+- `story.mem.act.rail.whole`: “Every shirt found its twin. Dad hummed the whole time.”
 - `story.mem.act.station.clear`: “You held the station yourself. Dad never forgets who found it.”
 - `story.mem.act.station.hiss`: “It never came clear. You all listened to the hiss and guessed.”
 - `story.mem.act.station.with-mum`: “Mum held the cable and you found it. Two hands, one station.”
+- `story.mem.act.street.close`: “Next goal wins, he said. It went on until it was dark.”
+- `story.mem.act.street.lost`: “He kept all five out. He still brings it up.”
+- `story.mem.act.street.won`: “Your mate tells it at school: three past him, and the bin moved.”
 - `story.mem.act.timetable.read`: “You read the board right first time. That bench taught you timetables.”
 - `story.mem.act.touch.assist`: “Your pass found his run. He told everyone it was his idea.”
 - `story.mem.act.touch.recovered`: “You lost it, then chased it back. That counted for more.”

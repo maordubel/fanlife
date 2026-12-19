@@ -107,6 +107,7 @@ Adding a rule: write `docs/rules/<next number>.md` and add one line here under i
 - [life-city-bench](life-city-bench.md) · Every city-look change runs the city bench first (`npm run life:city-bench`, about a minute, shots and draw calls per view on branch `life-city-bench/<branch>`); its SwiftShader numbers compare commits, never stand for a phone (18.12.2026)
 - [life-admin-desk](life-admin-desk.md) · LIFE is run from one admin desk (play, mission jump, reports, city maps, secrets); the owner's Report button saves the picture, his marked spot and the story's moment for Claude to read at every round's start (18.12.2026)
 - [life-city-method](life-city-method.md) · The Tel Aviv/Athens city method is how every club will be played; other clubs' maps are made after both pilots are final (18.12.2026)
+- [life-full-city](life-full-city.md) · The map and the street's surroundings show the whole real city (Overture/OSM/TLV GIS) even where it is not played; no invented filler; its own file per club, quieter than the district, never waited for (19.12.2026)
 - [life-hpt-abroad-dream](life-hpt-abroad-dream.md) · Hapoel Petah Tikva: roma-two-things stays a dream talk; radio semi-final, cup, then Feyenoord with the boy at home (18.12.2026)
 - [life-basketball-clubs](life-basketball-clubs.md) · AEK, Partizan and Fenerbahçe each get a basketball road from verified nights, after the truth round (18.12.2026)
 
@@ -345,3 +346,4 @@ Adding a rule: write `docs/rules/<next number>.md` and add one line here under i
 - [life-light-gold](life-light-gold.md) · LIFE's light may carry honest gold (sodium lamps, lit windows, the gold hour); light only, never Hapoel's cloth, UI or brand; every hour's fill lifted, the evening most (18.12.2026)
 - [life-owner-calls-2026-12-19](life-owner-calls-2026-12-19.md) · LIFE: new beats allowed (fast, fun, GOLD EXTRA, no history changed); the highest quality the device holds with smooth motion, Lite only as last resort; everything connected into one real world (19.12.2026)
 - [life-screen-language](life-screen-language.md) · LIFE's on-screen texts in the player's mother tongue (Hebrew, Greek) in street and terrace language; the game, films and voices stay English (19.12.2026)
+- [life-stand-gates](life-stand-gates.md) · LIFE: the family stand (touchline) and the ultras stand (behind a goal) each have their own street gate at its real place on the ground; no shared tunnel choosing between them; the story picks the night's gate (19.12.2026)

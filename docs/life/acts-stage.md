@@ -74,6 +74,9 @@ Opened at: the set of the step the act opens after, with the number of ways (`*`
 | `leaflet-ledger` | corner* ×2 | drawn board; behind it: newsroom desk (default for every act) | the room of the place it opens at (true anywhere); own room: corner | shell and coach lines in his language; targets 48–56px in the bottom stub |
 | `combo-two` | pitch* ×2 | drawn board; behind it: newsroom desk (default for every act) | the room of the place it opens at (true only at: pitch); own room: pitch | shell and coach lines in his language; targets 48–56px in the bottom stub |
 | `exhibition` | corner* ×2 | drawn board; behind it: newsroom desk (default for every act) | the room of the place it opens at (true anywhere); own room: hall | shell and coach lines in his language; targets 48–56px in the bottom stub |
+| `street-football` | corner ×1 (lost-ball/search), pitch ×3 (lost-ball/ask, kickabout ×2) — new in #853 (`STORY_MINIS`) | — (new) | the room of the place it opens at (true only at: street, corner, pitch, school); own room: street | guide, coach lines and verb in his language |
+| `shirt-memory` | home ×1 (dads-cupboard/his-shirts) — new in #853 | — (new) | home, living room (true only at: home, flat, shop, kiosk); own room: home | guide, coach lines and verb in his language |
+| `bus-fare` | corner ×1 (the-only-bus/board, the stop) — new in #853 | — (new) | the stop on the corner (true only at: bus, street, corner); own room: bus | guide, coach lines and verb in his language |
 
 Every act's status: **fixed** (the stage follows the place for all 48; the eight played in the street were already in the right place and keep it).
 
@@ -204,7 +207,7 @@ Seen and left for the scenes' own round: several close-up scenes draw English in
 
 ## Not done here
 
-- New acts (street football, shirt memory, bus fare) are another branch's (`claude/life-minigames`).
+- The three story mini-games of #853 (street football, shirt memory, bus fare) came in with the merge of main: they have their guide, coach lines and words in en/he/el here, their sets in `stage.ts`, and `STORY_MINIS` opens them at the first step where they are true.
 - The close-up sheet `public/life/art/matchday.webp` has a red-and-white scarf and a blue-shirted player on the album slot for every club; a club-neutral repaint is art work.
 - Real-phone frame rate and sound by ear were not checked. The production build (`next build`) did not fit the shared machine; the browser proof ran on the dev server.
 - English drawn inside the close-up canvases (above).
