@@ -16,6 +16,7 @@ import {atlas, eraKey, keepPlaces, project} from '@/lib/life/hood/map/atlas'
 import type {HoodRun} from '@/lib/life/hood/run'
 import type {PlaceId} from '@/lib/life/hood/types'
 import {Icon} from './Icons'
+import {MapGlyph} from './MapGlyph'
 import {MapWorld, standSpots} from './MapWorld'
 import {LandmarkArt} from './MapCity'
 import type {BeatTarget} from '@/lib/life/hood/city/beats'
@@ -80,8 +81,17 @@ export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClo
     const lines = district.streets.map(s => ({s, d: path(s.p)}))
     const groups = new Map<number, string>()
     for (const {s, d} of lines) if (s.road) groups.set(s.road, (groups.get(s.road) ?? '') + d)
+    // the sea past the shore (each mapped coastline has the sea on its right): the line pushed far out to that side
+    const sea = (district.coast ?? []).filter(c => c.length > 1).map(c => {
+      // one push for the whole stretch (as look/district.ts): a wavy shore never folds the water back over the land
+      let nx = 0, nz = 0; for (let i = 1; i < c.length; i++) { nx += -(c[i]!.z - c[i - 1]!.z); nz += c[i]!.x - c[i - 1]!.x }
+      const L = Math.hypot(nx, nz) || 1, out = c.map(p => ({x: p.x + nx / L * 3000, z: p.z + nz / L * 3000}))
+      return path([...c, ...out.reverse()]) + 'Z'
+    }).join('')
     return <g strokeLinejoin="round" strokeLinecap="round" pointerEvents="none">
-      <path d={district.green.map(g => path(g.p) + 'Z').join('')} fill="var(--life-map-meadow)" />
+      {sea && <path d={sea} fill="var(--life-map-sea)" />}
+      <path d={district.green.filter(g => g.kind !== 'beach').map(g => path(g.p) + 'Z').join('')} fill="var(--life-map-meadow)" />
+      <path d={district.green.filter(g => g.kind === 'beach').map(g => path(g.p) + 'Z').join('')} fill="var(--life-map-paper-deep)" />
       <path d={district.buildings.map(b => path(b.p) + 'Z').join('')} fill="var(--life-map-wall)" stroke="var(--life-map-wall-shade)" strokeWidth={0.45} />
       <g fill="none">
         {lines.map(({s, d}, i) => <path key={i} d={d} stroke="var(--life-map-pave)" strokeWidth={s.road + s.walk * 2} />)}
@@ -289,16 +299,20 @@ export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClo
         </svg>
         {/* the signposts: one per place, a fat-finger button (lettered badges when the map is zoomed far out) */}
         <div className={css.posts}>
-          {spots.map(p => {
+          {(() => { const placed: {x: number; y: number}[] = []; return [...spots].sort((a, b) => Number(hidden(a)) - Number(hidden(b))).map(p => {
             const s = toScreen(p.x, p.z), on = sel === p.id, way = !!p.place && waypoint === p.place
             if (s.x < -80 || s.x > mapW + 80 || s.y < -20 || s.y > dim.h + 120) return null
+            // (far out, the signs never pile up: a place not found yet steps back from one already standing there)
+            if (!on && !way && placed.some(q => Math.abs(q.x - s.x) < (near ? 60 : 38) && Math.abs(q.y - s.y) < (near ? 44 : 38)) && (hidden(p) || !near)) return null
+            placed.push(s)
             const small = p.kind === 'landmark'
             if (small && !near) return null
             const bt = p.kind === 'city' && !!beat?.landmark && p.id === `city:${beat.landmark}`
             return (
               <button key={p.id} type="button" className={css.post} data-on={on} data-way={way} data-kind={p.kind} data-near={near} data-beat={bt || undefined} style={{transform: `translate(${s.x}px, ${s.y}px)`}} aria-pressed={on} aria-label={w('hood.map.open.place', {place: hidden(p) ? clue(p.id) : w(p.key)})} onClick={() => focus(p.id)}>
-                <span className={css.board} style={on || way ? {background: mark} : undefined}>
-                  {hidden(p) ? '?' : p.kind === 'city' ? w(p.key) : p.id === 'ground' && C && (near || on || way) ? w(`city.ground.${C.ground.id}`) : (near || on || way) ? w(p.key) : w(`hood.pin.${p.id}`)}
+                <span className={css.board} data-hidden={hidden(p) || undefined} style={on || way ? {background: mark} : undefined}>
+                  {p.kind !== 'city' && <MapGlyph id={p.id} size={near || on || way ? 20 : 22} />}
+                  {hidden(p) ? (near || on || way ? clue(p.id) : <i className={css.hiddenBadge} aria-hidden="true">?</i>) : p.kind === 'city' ? w(p.key) : p.id === 'ground' && C && (near || on || way) ? w(`city.ground.${C.ground.id}`) : (near || on || way) ? w(p.key) : null}
                   {p.keeps.length > 0 && <i className={css.keepBadge} aria-hidden="true">{p.keeps.length}</i>}
                   {p.job && <i className={css.jobBadge} style={{background: mark}} aria-hidden="true" />}
                 </span>
@@ -306,7 +320,7 @@ export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClo
                 <span className={css.foot} style={{borderColor: mark}} aria-hidden="true" />
               </button>
             )
-          })}
+          }) })()}
         </div>
         <div className={css.compass} aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" className={css.compassRing} /><g transform={`rotate(${district ? -district.turn : C ? C.north : 0} 20 20)`}><path d="M20 6l5 14h-10z" style={{fill: mark}} /><path d="M20 34l-5-14h10z" className={css.compassS} /></g></svg><b>{w('hood.map.north')}</b></div>
         <div className={css.scale} aria-hidden="true"><i style={{inlineSize: barM * view.s}} /><span>{w('hood.map.scale', {m: String(barM)})}</span></div>

@@ -147,6 +147,8 @@
   background: var(--m-sign); border: 2px solid var(--m-ink); box-shadow: 0 3px 0 var(--m-ink);
   font: 400 17px/1 var(--lg-head); letter-spacing: .02em; white-space: nowrap; transition: transform .25s var(--m-ease);
 }
+.board[data-hidden='true'] { background: var(--m-paper); color: var(--m-ink); opacity: .82; }
+.hiddenBadge { position: absolute; inset-block-start: -8px; inset-inline-end: -8px; inline-size: 18px; block-size: 18px; display: grid; place-items: center; border-radius: 50%; background: var(--m-ink); color: var(--m-paper); font: 700 11px/1 var(--lg-body); font-style: normal; }
 .post[data-near='false'] .board { min-inline-size: 36px; justify-content: center; padding-inline: 8px; border-radius: 50%; }
 .post[data-kind='landmark'] .board { min-block-size: 30px; font-size: 14px; background: var(--m-paper); color: var(--m-ink); }
 .post[data-on='true'] .board, .post[data-way='true'] .board { color: var(--m-on-accent, var(--m-ink)); transform: translateY(-4px) scale(1.06); }
