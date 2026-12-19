@@ -324,6 +324,7 @@ export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClo
         </div>
         <div className={css.compass} aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" className={css.compassRing} /><g transform={`rotate(${district ? -district.turn : C ? C.north : 0} 20 20)`}><path d="M20 6l5 14h-10z" style={{fill: mark}} /><path d="M20 34l-5-14h10z" className={css.compassS} /></g></svg><b>{w('hood.map.north')}</b></div>
         <div className={css.scale} aria-hidden="true"><i style={{inlineSize: barM * view.s}} /><span>{w('hood.map.scale', {m: String(barM)})}</span></div>
+        {district && <a className={css.osm} href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">{w('hood.map.osm')}</a>}
       </div>
 
       {/* the masthead: back, the title in its cartouche with the decade under it, the tabs */}
