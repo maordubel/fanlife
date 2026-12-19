@@ -12,7 +12,7 @@ export const CINEMA_WORDS: Readonly<Record<string, string>> = {
   'cinema.meet.later': 'He will matter later.',
   'cinema.chapter': 'Chapter {n}',
   'cinema.chapter.story': 'The story of',
-  'cinema.road': 'A road opens',
+  'cinema.road': 'A road opens', 'cinema.take': 'Today',
   'cinema.vo': 'V.O.',
   'cinema.today': 'Today',
   'cinema.skip': 'Skip',
