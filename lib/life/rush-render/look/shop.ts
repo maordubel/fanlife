@@ -11,6 +11,7 @@
  */
 import * as THREE from 'three'
 import {surfaceMaterial} from './surfaces'
+import {placeProp} from './props'
 import {CUT_WALL} from './home'
 import type {VoxelSkin} from '@/lib/life/universal/skin'
 import type {Rect} from '@/lib/life/hood/places/lens'
@@ -133,6 +134,32 @@ export function dressShop(c: ShopCtx): ShopDress {
   { const r = thing('counter'); bx(fan ? timber : '#f4f2ee', r, y, y + 1.0); bx(fan ? '#c8102e' : club, {x0: r.x0, x1: r.x1, ...zr(d > 0 ? r.z0 : r.z1, d > 0 ? r.z0 - 0.01 : r.z1 + 0.01)}, y + 0.2, y + 0.8); bx('#cfc9bd', {x0: r.x0 - 0.05, x1: r.x1 + 0.05, z0: r.z0 - 0.05, z1: r.z1 + 0.05}, y + 1.0, y + 1.05)
     at('#2b2f3a', r.x0 + 1.9, (r.z0 + r.z1) / 2, 0.42, 0.34, y + 1.05, y + 1.2); at('#1b1d22', r.x0 + 1.9, (r.z0 + r.z1) / 2 + d * 0.08, 0.38, 0.03, y + 1.2, y + 1.48); at('#1b1d22', r.x0 + 3.1, (r.z0 + r.z1) / 2, 0.12, 0.18, y + 1.05, y + 1.2)
     for (let i = 0; i < 3; i++) at('#b89a72', r.x0 + 0.4 + i * 0.3, (r.z0 + r.z1) / 2, 0.24, 0.12, y + 1.05, y + 1.38) }
+  // A swap album with loose cards, or the club shop's folded presentation scarf.
+  {
+    const r=thing('counter'), x=r.x0+2.53, z=(r.z0+r.z1)/2
+    if(fan){
+      at('#482e26',x,z,.56,.34,y+1.05,y+1.09)
+      for(const side of [-1,1]){
+        at('#e5d8bf',x+side*.135,z,.26,.31,y+1.09,y+1.105)
+        for(let i=0;i<4;i++){
+          if(i===3 && side===1) continue
+          const u=x+side*(.071+.12*(i%2)), v=z+(i<2?-.07:.07)
+          at(PENNANTS[i+(side>0?4:0)]!,u,v,.095,.126,y+1.105,y+1.117)
+          at('#eee6db',u,v-d*.039,.08,.019,y+1.117,y+1.128)
+        }
+      }
+      placeProp(scene,'notepads',{x:r.x0+1.37,z,y:y+1.05,w:.2,turn:.24},keep)
+    }else{
+      at(club,x,z,.59,.22,y+1.05,y+1.12)
+      for(const side of [-1,1]){
+        for(const offset of [.18,.235]) at(second,x+side*offset,z,.025,.22,y+1.12,y+1.132)
+        for(let i=-4;i<=4;i++) at(second,x+side*.322,z+i*.023,.055,.013,y+1.055,y+1.08)
+      }
+      placeProp(scene,'cash-register',{x:r.x0+1.37,z,y:y+1.05,w:.36,face:d>0?'z-':'z+'},keep)
+    }
+    const b=thing('bench')
+    at(fan?'#70392e':club,(b.x0+b.x1)/2,(b.z0+b.z1)/2,b.x1-b.x0,b.z1-b.z0,y+.46,y+.525)
+  }
   // the fitting booth: two walls, a curtain in the shop's colour on its rail, a bench and a hook
   { for (const id of ['booth-w', 'booth-back'] as const) bx(fan ? timber : '#f4f2ee', thing(id), y, y + 2.2)
     const f = p.rooms.fitting; bx('#9aa0a6', {x0: f.x0, x1: f.x1, ...zr(inward(fz, 11.05), inward(fz, 11.08))}, y + 2.15, y + 2.18)
