@@ -16,6 +16,7 @@ import {RenderPass} from 'three/examples/jsm/postprocessing/RenderPass.js'
 import {UnrealBloomPass} from 'three/examples/jsm/postprocessing/UnrealBloomPass.js'
 import {ShaderPass} from 'three/examples/jsm/postprocessing/ShaderPass.js'
 import {OutputPass} from 'three/examples/jsm/postprocessing/OutputPass.js'
+import {SMAAPass} from 'three/examples/jsm/postprocessing/SMAAPass.js'
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import type {VoxelSkin} from '@/lib/life/universal/skin'
 import {carAt, walkerAt, type Level, type Look, type PickupKind} from '@/lib/life/rush/level'
@@ -1235,6 +1236,10 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
   })
   composer.addPass(grade)
   composer.addPass(new OutputPass())
+  // the real city has no MSAA (its memory is what a phone cannot spare): SMAA smooths the edges after the output pass, on
+  // display colour, so the approved dusk grade and tone are untouched (rendering polish guide, 19.12.2026)
+  const smaa = realCity && !lite ? new SMAAPass(1, 1) : null
+  if (smaa) composer.addPass(smaa)
 
   /* ───────────── the day, and what a frame may cost ───────────── */
   // the hood's street turns with the clock (look/daylight.ts); a mission's own stage keeps the hour it was built for
@@ -1287,7 +1292,14 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
     if (govMs > 24 && gov < SCALES.length - 1) { gov++; applyScale(); govHold = 50; if (gov >= 2 && mirrorN < 3) duskDress?.mirrorEvery(++mirrorN) }
     else if (govMs > 21 && mirrorN < 2) { duskDress?.mirrorEvery(++mirrorN); govHold = 50 }
     else if (govMs < 13.5 && gov > 0) { gov--; applyScale(); govHold = 160 }
+    // the second ladder (owner, 19.12.2026: the highest quality the device holds, with smooth motion): at the bottom of the
+    // resolution steps a phone still over a 30 fps frame sheds the costliest effects one at a time (edge smoothing, bloom,
+    // then the shadow map redrawn every fourth frame), and wins them back, last shed first, when frames are fast again
+    else if (gov === SCALES.length - 1 && govMs > 30 && fxTier < 3) { setFx(fxTier + 1); govHold = 60 }
+    else if (fxTier > 0 && govMs < 17) { setFx(fxTier - 1); govHold = 200 }
   }
+  let fxTier = 0, shadowTick = 0
+  const setFx = (n: number) => { fxTier = n; if (smaa) smaa.enabled = n < 1; if (bloom) bloom.enabled = n < 2; renderer.shadowMap.autoUpdate = n < 3; if (n < 3) renderer.shadowMap.needsUpdate = true }
 
   /* ───────────── the frame ───────────── */
   let heroWas: {x: number; z: number} | null = null
@@ -2262,6 +2274,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
     trauma = Math.max(0, trauma - dt * 1.4)
     const jolt = reduced || view.film ? 0 : trauma * trauma, shX = jolt * 0.11 * (Math.sin(t * 23.1) + Math.sin(t * 37.7 + 1.3) * 0.5), shY = jolt * 0.08 * (Math.sin(t * 29.3 + 2.1) + Math.sin(t * 41.9) * 0.5), shR = jolt * 0.02 * Math.sin(t * 19.7 + 0.7)
     if (jolt > 0.0005) { cam.position.x += shX; cam.position.y += shY; cam.rotation.z += shR }
+    if (fxTier >= 3 && (++shadowTick & 3) === 0) renderer.shadowMap.needsUpdate = true
     composer.render()
     if (jolt > 0.0005) { cam.position.x -= shX; cam.position.y -= shY; cam.rotation.z -= shR }
     lastCalls = renderer.info.render.calls; lastTris = renderer.info.render.triangles
