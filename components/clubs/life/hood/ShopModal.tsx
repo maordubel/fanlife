@@ -14,9 +14,10 @@ import {checkout} from '@/lib/life/hood/stores'
 import {BLANK, PRINT_NAME_MAX, canPrint, cleanName, cleanNumber, type Print} from '@/lib/life/hood/print'
 import {CardBtn, LgCard} from './card/Card'
 import st from './store.module.css'
+import type {SwapView} from '@/lib/life/hood/swapRoom'
 
 type W = (k: string, extra?: Record<string, string>) => string
-export type ShopMode = {m: 'inspect'; key: string} | {m: 'fitting'} | {m: 'heritage'; i: number} | {m: 'bag'} | {m: 'confirm'} | {m: 'note'; key: string} | {m: 'print'; key: string}
+export type ShopMode = {m: 'inspect'; key: string} | {m: 'fitting'} | {m: 'heritage'; i: number} | {m: 'bag'} | {m: 'confirm'} | {m: 'note'; key: string} | {m: 'print'; key: string} | {m: 'swap'}
 
 const label = (w: W, i: Item) => i.type === 'shirt' ? w('hood.shop.item.shirt', {season: i.kit.season}) : w(`hood.shop.item.${i.id}`, {store: w(`hood.store.${i.store}`)})
 
@@ -26,7 +27,8 @@ function Picture({i, turned}: {i: Item; turned: boolean}) {
     : <span className={st.acc} data-acc={i.id} aria-hidden="true" />
 }
 
-export function ShopModal({w, store, mode, held, wearing, basket, onMode, onAdd, onRemove, onHold, onHeld, onEquip, onConfirm, onArchive, onReal, onClose, printOf, onPrint, onPhoto, myName = ''}: {
+export function ShopModal({w, store, mode, held, wearing, basket, onMode, onAdd, onRemove, onHold, onHeld, onEquip, onConfirm, onArchive, onReal, onClose, printOf, onPrint, onPhoto, myName = '', swap = null, onWearReal, onSwapLink}: {
+  /** the Swap Room (FAN LIFE store): his real closet's shirts on the rails */ swap?: {s: 'loading' | 'out' | 'ready'; view: SwapView} | null; onWearReal?: (year: number) => void; /** from 18: out to the site's closet, after a real save */ onSwapLink?: () => void
   /** U26: the print on an owned shirt, and Apply */ printOf?: (year: number) => Print; onPrint?: (year: number, p: Print) => void; /** his name, the first suggestion for a print */ myName?: string
   w: W; store: Store; mode: ShopMode; /** what he has taken off a hanger (a preview: nothing changes hands) */ held: Item | null; /** the season he has on */ wearing: ShirtItem | null
   basket: readonly string[]; onMode: (m: ShopMode) => void; onAdd: (key: string) => void; onRemove: (key: string) => void; onHold: (year: number) => void; onHeld: (key: string | null) => void
@@ -100,6 +102,26 @@ export function ShopModal({w, store, mode, held, wearing, basket, onMode, onAdd,
             <button type="button" className="min-h-tap" aria-label={w('hood.print.more')} disabled={num === 99} onClick={() => setDraft({...d, number: cleanNumber((num ?? 0) + 1)})}>+</button>
           </span>
         </div>
+      </LgCard>
+    )
+  }
+
+  if (mode.m === 'swap') {
+    const v = swap?.view, s = swap?.s ?? 'loading'
+    return (
+      <LgCard kind="sheet" className="z-[60]" label={w('hood.swap.title')} kicker={w(`hood.store.${store.id}`)} title={w('hood.swap.title')} onClose={onClose} closeLabel={w('hood.shop.close')} life="hood-swap"
+        actions={<>{onSwapLink && s === 'ready' && <CardBtn quiet onClick={onSwapLink} life="hood-swap-site">{w('hood.swap.site')}</CardBtn>}<CardBtn primary onClick={onClose} life="hood-swap-close">{w('hood.shop.close')}</CardBtn></>}>
+        <p className={st.note}>{w('hood.swap.line')}</p>
+        {s === 'loading' && <p className={st.note} role="status">{w('hood.swap.loading')}</p>}
+        {s === 'out' && <p className={st.note} data-life="hood-swap-out">{w('hood.swap.out')}</p>}
+        {s === 'ready' && v && (v.rail.length === 0
+          ? <p className={st.note} data-life="hood-swap-empty">{w('hood.swap.empty')}</p>
+          : <ul className={st.lines} data-life="hood-swap-rail">{v.rail.map(r => <li key={r.item.id}>
+              <img className={st.pic} src={r.kit.src} alt="" decoding="async" />
+              <span><b>{r.kit.season}</b>{(r.item.forTrade || r.item.forSale) && <small> · {w('hood.swap.listed')}</small>}{r.item.wanters > 0 && <small> · {w('hood.swap.wanters', {n: String(r.item.wanters)})}</small>}</span>
+              {r.worn ? <b>{w('hood.ward.worn')}</b> : r.wearable ? <button type="button" className={st.link + ' min-h-tap'} data-life="hood-swap-wear" onClick={() => onWearReal?.(r.kit.year)}>{w('hood.swap.wear')}</button> : <small>{w('hood.swap.later')}</small>}
+            </li>)}</ul>)}
+        {s === 'ready' && v && v.visitors > 0 && <p className={st.note}>{w('hood.swap.visitors', {n: String(v.visitors)})}</p>}
       </LgCard>
     )
   }

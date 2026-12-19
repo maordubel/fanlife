@@ -491,6 +491,10 @@
 .lgStoryPaper { margin-block-start: 4px; padding: 12px 14px; background: var(--lg-cream); color: var(--lg-navy); border-radius: 4px; transform: rotate(-0.6deg); box-shadow: 0 10px 30px color-mix(in srgb, var(--lg-navy) 70%, transparent); }
 .lgStoryPaper small { display: block; font-size: .6875rem; letter-spacing: .12em; text-transform: uppercase; opacity: .7; }
 .lgStoryPaper p { margin: 2px 0 0; }
+.lgStoryNext { margin-block-start: 10px; padding-block-start: 10px; border-block-start: 1px solid color-mix(in srgb, var(--lg-cream) 28%, transparent); }
+.lgStoryNext small { display: block; font-size: .6875rem; letter-spacing: .12em; text-transform: uppercase; opacity: .72; }
+.lgStoryNext b { display: block; font-family: var(--lg-head); font-size: 1.25rem; line-height: 1.1; margin-block-start: 2px; }
+.lgStoryNext p { margin: 4px 0 0; opacity: .86; }
 .lgStoryDate { font-weight: 700; }
 .lgStoryResult { font-family: var(--lg-head); font-size: 1.5rem; line-height: 1.05; }
 .lgStorySrc { font-size: .75rem; opacity: .7; }

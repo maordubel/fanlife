@@ -30,6 +30,7 @@ const RING = '#8c8f99', RING_DARK = '#6c707c', SEA_TOP = '#9cb8cc', SEA_LOW = '#
 
 export type Horizon = {
   /** the hour (minutes): the haze and the dark */ update(clock: number): void
+  /** the eye's ground position: the ring travels with it, as a sky does, so no street ever reaches it (owner report 19.12.2026: a wall in the middle of the city) */ follow(x: number, z: number): void
   /** the story points at a landmark (lit warm, as if floodlit), or at none */ focus(id: string | null): void
   /** QA: what stands where (street-relative bearing in degrees) */ probe(): {club: string; year: number; items: {id: string; rel: number; R: number; h: number}[]; sea: number | null; triangles: number}
   dispose(): void
@@ -136,6 +137,7 @@ export function dressHorizon(o: {scene: THREE.Scene; level: Level; clubId: strin
   }
   return {
     update(clock: number) { if (Math.abs(clock - lastClock) < 4) return; lastClock = clock; paint(clock) },
+    follow(x: number, z: number) { group.position.set(x - centre.x, 0, z - centre.z) },
     focus(id: string | null) { const k = id ? ids.indexOf(id) : -1; if (k === focused) return; focused = k; if (lastClock > -1e9) paint(lastClock) },
     probe: () => ({club: p.club, year, items, sea: seaRel, triangles: pos.length / 9}),
     dispose() { o.scene.remove(group) },

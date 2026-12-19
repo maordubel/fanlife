@@ -11,7 +11,7 @@
  * singing, somebody walking with you who stops if you leave him behind, a bin that turns a steward's head.
  */
 import {carAt, cluesShown, FAVOUR_BONUS, inArea, patrolAt, routeMetres, SURGE_DAMP, viaPoint, walkerAt, type FavourKind, type Level, type PickupKind, type SearchKind} from './level'
-import {behindFront, inGreen, treeAt} from '../hood/district/footprints'
+import {behindFront, inGreen, solidAt, treeAt} from '../hood/district/footprints'
 import {flatSight} from './flat'
 import {MAX_EVIDENCE, type MissionOutcome, type MissionResult, type MissionScore, type MissionSpec} from './spec'
 
@@ -252,6 +252,20 @@ function moveIn(level: Level, b: {x: number; z: number; vx?: number; vz?: number
     else { b.x += Math.sign(home.x - b.x) * Math.min(Math.abs(home.x - b.x), 0.08); b.z += Math.sign(home.z - b.z) * Math.min(Math.abs(home.z - b.z), 0.08) }
     return
   }
+  // a round thing in the way (a trunk, a pole, a bin): he glides round it, keeping the part of his step that runs past it,
+  // never stopped dead by a lamp post (owner, 19.12.2026: "smooth, confident walking, not ignoring the things around")
+  const dd = level.hood?.city?.district, hit = dd ? solidAt(dd, nx, nz) : null
+  if (hit) {
+    let ux = b.x - hit.x, uz = b.z - hit.z; const ul = Math.hypot(ux, uz) || 1; ux /= ul; uz /= ul
+    const into = dx * ux + dz * uz, tx = dx - ux * Math.min(0, into), tz = dz - uz * Math.min(0, into)
+    const gx = b.x + tx, gz = b.z + tz, gl = Math.hypot(gx - hit.x, gz - hit.z) || 1
+    const px = gl < hit.r + 0.01 ? hit.x + (gx - hit.x) / gl * (hit.r + 0.01) : gx, pz = gl < hit.r + 0.01 ? hit.z + (gz - hit.z) / gl * (hit.r + 0.01) : gz
+    if (openGround(level, px, pz)) {
+      b.x = px; b.z = pz
+      if (b.vx !== undefined && b.vz !== undefined) { const vi = b.vx * ux + b.vz * uz; if (vi < 0) { b.vx -= ux * vi; b.vz -= uz * vi } }
+      return
+    }
+  }
   if (openGround(level, nx, b.z)) { b.x = nx; if (b.vz !== undefined) b.vz = 0; return }
   if (openGround(level, b.x, nz)) { b.z = nz; if (b.vx !== undefined) b.vx = 0; return }
   if (b.vx !== undefined) b.vx = 0
@@ -318,6 +332,23 @@ export function stepSim(level: Level, s: Sim, input0: Input, dt = STEP): Sim {
     // (owner, 6.12.2026: "smooth, instant movement"): in the hood he gets up to pace faster than before and stops faster
     // still, the way a thumb lifting off the glass means stand (a quarter of a second each way, measured in the legs test)
     const held = ix * ix + iz * iz > 0.01, stopping = !held || ix * s.vx + iz * s.vz < 0
+    if (free && input.ride) {
+      // a bike is ridden, not slid (owner, 19.12.2026: "smoother, more real, easier to steer"): it goes the way its front
+      // wheel points, turns in a circle no tighter than a bike's (wider the faster), gets up to pace in a few pedal
+      // strokes, rolls on when the stick is let go and brakes when it is pulled back against the way it is going
+      const R = input.ride === 'bike' ? 2.4 : 1.8, accel = input.ride === 'bike' ? 3.4 : 4.2, roll = 0.9, brake = 8
+      const amt = Math.min(1, Math.hypot(ix, iz)), want = held ? Math.atan2(ix, iz) : s.heading
+      let dh = want - s.heading; dh = Math.atan2(Math.sin(dh), Math.cos(dh))
+      const back = held && Math.abs(dh) > 2.2 && s.speed > 0.6
+      // how fast the bars turn him: tight at walking pace (never tighter than the bike's circle), wider the faster he goes
+      // (the lean a body can hold: about 6.5 m/s² sideways), and the front wheel swung round on the spot when standing
+      if (!back) { const rate = s.speed < 0.6 ? 2.6 : Math.max(0.9, Math.min(s.speed / R, 6.5 / s.speed)); s.heading += clamp(dh, -rate * dt, rate * dt) }
+      const cap = Math.min(top, input.ride === 'bike' ? 6.2 : 5.2) // a town bike's pace (about 22 km/h), a kick scooter's
+      const goal = back ? 0 : held ? cap * amt * Math.max(0.25, Math.cos(Math.min(Math.abs(dh), 1.4))) : 0
+      const k = goal > s.speed ? accel * level.grip : back ? brake * level.grip : held ? 4 : roll
+      s.speed += clamp(goal - s.speed, -k * dt, k * dt)
+      s.vx = Math.sin(s.heading) * s.speed; s.vz = Math.cos(s.heading) * s.speed
+    } else {
     const quick = (free && input.ride ? (stopping ? 13 : 6) : free ? (stopping ? 16 : 12) : 7) * level.grip
     s.vx += (ix * top - s.vx) * Math.min(dt * quick, 1)
     s.vz += (iz * top - s.vz) * Math.min(dt * quick, 1)
@@ -325,6 +356,7 @@ export function stepSim(level: Level, s: Sim, input0: Input, dt = STEP): Sim {
     // he turns to where the stick points at once from standing (a tap is a look that way), and in a quick arc on the move
     if (free && held && s.speed <= 0.4) { const want = Math.atan2(ix, iz); let d = want - s.heading; d = Math.atan2(Math.sin(d), Math.cos(d)); s.heading += d * Math.min(dt * 18, 1) }
     else if (s.speed > 0.4) { const want = Math.atan2(s.vx, s.vz); let d = want - s.heading; d = Math.atan2(Math.sin(d), Math.cos(d)); s.heading += d * Math.min(dt * (free ? 13 : 10), 1) }
+    }
   }
   s.stagger = Math.max(0, s.stagger - dt)
   moveIn(level, s, s.vx * dt, s.vz * dt)

@@ -18,6 +18,7 @@ import {DUSK} from './dusk'
 import {facadeMetres, flowFits, flowPieces, flowSize, flowUrl, loadFlowManifest, type FlowPiece} from './flowArt'
 import {yellowBanned} from '@/lib/brand/yellowBan'
 import {instanceProp, type PropId} from './props'
+import {addSolids, kerbside, onRoad as roadAt} from '@/lib/life/hood/district/footprints'
 
 type V = {x: number; z: number}
 export type DistrictCtx = {
@@ -122,6 +123,9 @@ export function cityGlowTexture(){
 export type DistrictDress = {setEvening?:(lit:number)=>void; group: THREE.Group; lamps: V[]; /** the bus on its line (sim seconds); `ride` holds it where he rides it */ update(t: number, ride?: {u: number; back: boolean} | null): void; dispose(): void}
 
 export function dressDistrict(x: DistrictCtx): DistrictDress {
+  // what is drawn at body height is also solid (footprints.addSolids): collected while the batches are laid, handed to
+  // the sim's own district (the level's, not the year-filtered copy below) at the end
+  const simDistrict = x.district; SOLIDS = []; DISTRICT = x.district
   const heights=localHeights[x.district.club]
   if (heights) {
     // Render-only overlay. Authoritative survey, storey and direct heights win.
@@ -379,6 +383,8 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
       carry = (carry + L) % 26
     }
   }
+  // a lamp set off one street's kerb that lands on a crossing street's asphalt (every junction) is not put up
+  for (let i = lamps.length - 1; i >= 0; i--) if (roadAt(d, lamps[i]!.x, lamps[i]!.z, 0.2)) lamps.splice(i, 1)
   {
     const poles = new THREE.InstancedMesh(keep(new THREE.CylinderGeometry(0.07, 0.1, 6.5, 8)), keep(new THREE.MeshStandardMaterial({color: '#22252c', roughness: 0.6})), Math.max(1, lamps.length))
     const heads = new THREE.InstancedMesh(keep(new THREE.SphereGeometry(0.22, 10, 8)), keep(new THREE.MeshBasicMaterial({color: new THREE.Color(pilot ? '#e2e8f4' : '#ffd9b8').multiplyScalar(x.night ? (pilot ? 1.35 : 3.2) : 1), toneMapped: false})), Math.max(1, lamps.length))
@@ -412,6 +418,7 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   const bus = dressBus(x, G, d)
   dressKerbs(x, G, d)
   const smiles = dressSmiles(x, G, d)
+  addSolids(simDistrict, [...SOLIDS, ...lamps.map(l => ({x: l.x, z: l.z, r: 0.1 + BODY_R}))]); SOLIDS = null; DISTRICT = null
   return {group: G, lamps, setEvening, update: (t, ride) => { for (const m of seas) { const u = (m.material as THREE.Material).userData.time as {value: number} | undefined; if (u) u.value = t } bus?.(t, ride ?? null); townUpdate?.({x: 0, z: 0}, t, 1 / 60); smiles(t) }, dispose() { x.scene.remove(G) }}
 }
 
@@ -421,10 +428,40 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
 
 const M4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), E3 = new THREE.Euler(), P3 = new THREE.Vector3(), S3 = new THREE.Vector3()
 type Put = {x: number; y: number; z: number; ry?: number; rx?: number; rz?: number; sx?: number; sy?: number; sz?: number}
+/** the batches a body cannot walk through (the rest stand above his head, lie flat, or are gates and barriers he passes) */
+const SOLID = new Set(['district-palm', 'district-globe-lamp', 'district-sea-wall', 'district-bench', 'district-tree', 'district-ground-pillars',
+  'district-ground-pillar-feet', 'district-ground-masts', 'district-kiosk', 'district-poster-pillar', 'district-trolley-poles', 'district-bicycles',
+  'district-rental-scooters', 'district-promenade-totem', 'district-crates', 'district-parked', 'district-bin', 'district-scooter'])
+/** half a body's width: added to every solid so that a shoulder, not the centre of him, meets it */
+const BODY_R = 0.26
+let SOLIDS: {x: number; z: number; r: number}[] | null = null
+/** single-part street things that never stand on the asphalt (checked against the district being dressed) */
+const KERBSIDE = new Set(['district-bin', 'district-bench', 'district-poster-pillar', 'district-promenade-totem'])
+let DISTRICT: District | null = null
+const BB = new THREE.Box3()
+/** an instance's footprint as a row of circles along its longer side (a bench, a parked car, a wall to sit on) */
+function solidsOf(g: THREE.BufferGeometry, list: Put[]) {
+  if (!SOLIDS) return
+  if (!g.boundingBox) g.computeBoundingBox()
+  BB.copy(g.boundingBox!)
+  for (const p of list) {
+    const sx = p.sx ?? 1, sy = p.sy ?? 1, sz = p.sz ?? 1
+    if (p.y + BB.min.y * sy > 1.1 || p.y + BB.max.y * sy < 0.25) continue
+    const hx = (BB.max.x - BB.min.x) / 2 * sx, hz = (BB.max.z - BB.min.z) / 2 * sz
+    const cx = (BB.max.x + BB.min.x) / 2 * sx, cz = (BB.max.z + BB.min.z) / 2 * sz, ry = p.ry ?? 0, c = Math.cos(ry), s = Math.sin(ry)
+    const along = hx >= hz ? 'x' : 'z', long = Math.max(hx, hz), r = Math.min(hx, hz), n = Math.max(1, Math.ceil((long - r) / Math.max(0.2, r)) + 1)
+    for (let k = 0; k < n; k++) {
+      const u = n === 1 ? 0 : -(long - r) + 2 * (long - r) * k / (n - 1), lx = cx + (along === 'x' ? u : 0), lz = cz + (along === 'z' ? u : 0)
+      SOLIDS.push({x: p.x + lx * c + lz * s, z: p.z - lx * s + lz * c, r: r + BODY_R})
+    }
+  }
+}
 function batch(G: THREE.Group, keep: DistrictCtx['keep'], g: THREE.BufferGeometry, m: THREE.Material, list: Put[], shadow = false, name = ''): THREE.InstancedMesh[] {
   const made: THREE.InstancedMesh[] = []
   if (!list.length) return made
   keep(g)
+  if (KERBSIDE.has(name) && DISTRICT) { const d = DISTRICT; list = list.filter(p => !roadAt(d, p.x, p.z, 0.15)); if (!list.length) return made }
+  if (SOLID.has(name)) solidsOf(g, list)
   const cells = new Map<string, Put[]>()
   const span = name==='district-zebra' || name==='district-road-dashes' ? 144 : 96
   for (const p of list) {
@@ -469,7 +506,7 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
   const gateDoor=d.rooms.find(r=>r.id==='ground')?.door
   const onApproach=(q:V,r:number)=>approach(gateDoor,q,r)
   const trunks: Put[] = [], crowns: Put[] = [], white: Put[] = [], orange: Put[] = [], rails: Put[] = [], greenPoles: Put[] = []
-  const palm = (px: number, pz: number, h = 7.5) => { const lean = (rnd() - 0.5) * 0.12; palms.push({x: px, y: h / 2, z: pz, rz: lean, sy: h / 7.5}); for (let k = 0; k < 8; k++) fronds.push({x: px - lean * h, y: h, z: pz, rx: -0.5 + (k % 2) * 0.25, ry: k * Math.PI / 4 + rnd() * 0.3, sy: 0.25}) }
+  const palm = (px0: number, pz0: number, h = 7.5) => { const at = kerbside(d, px0, pz0); if (!at) return; const px = at.x, pz = at.z; const lean = (rnd() - 0.5) * 0.12; palms.push({x: px, y: h / 2, z: pz, rz: lean, sy: h / 7.5}); for (let k = 0; k < 8; k++) fronds.push({x: px - lean * h, y: h, z: pz, rx: -0.5 + (k % 2) * 0.25, ry: k * Math.PI / 4 + rnd() * 0.3, sy: 0.25}) }
   const proms = d.streets.filter(s => s.kind === 'promenade')
   // the promenade's warm stone, over the city's grey slabs
   {
@@ -514,15 +551,19 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
       if ((!boul && rnd() < 0.35) || onApproach(q,2) || onRoad(q)) continue
       if (x.town === 'ath') { white.push({x: q.x, y: 0.5, z: q.z, sx: 1, sy: 1, sz: 1}); orange.push({x: q.x, y: 3, z: q.z, sx: 1.1, sy: 1, sz: 1.1}) }
       else if (x.town === 'tlv' && !boul && rnd() < 0.2) palm(q.x, q.z, 8 + rnd() * 3)
-      else { const k = boul ? 1.2 : 0.85 + rnd() * 0.35; trunks.push({x: q.x, y: 2 * k, z: q.z, sy: 1.25 * k}); crowns.push({x: q.x, y: 5.4 * k, z: q.z, ry: rnd() * 6.28, sx: 2.5 * k, sy: 1.6 * k, sz: 2.5 * k}) }
-      if (boul && x.town === 'tlv') greenPoles.push({x: q.x - q.nx * sd * 0.6, y: 3.2, z: q.z - q.nz * sd * 0.6})
+      else if (!roadAt(d, q.x, q.z)) { const k = boul ? 1.2 : 0.85 + rnd() * 0.35; trunks.push({x: q.x, y: 2 * k, z: q.z, sy: 1.25 * k}); crowns.push({x: q.x, y: 5.4 * k, z: q.z, ry: rnd() * 6.28, sx: 2.5 * k, sy: 1.6 * k, sz: 2.5 * k}) }
+      if (boul && x.town === 'tlv' && !roadAt(d, q.x - q.nx * sd * 0.6, q.z - q.nz * sd * 0.6)) greenPoles.push({x: q.x - q.nx * sd * 0.6, y: 3.2, z: q.z - q.nz * sd * 0.6})
     }
     // Jaffa's Jerusalem Boulevard: the tram's rails down the middle of each roadway (the Red Line runs there from 2023)
     if (boul && /jerusalem|ירושלים/i.test(s.name ?? '') && (x.year ?? 0) >= 2023) for (const o of [-0.72, 0.72]) for (const q of every(s.p, 4, o, 2)) rails.push({x: q.x, y: 0.045, z: q.z, ry: q.ry, sx: 0.08, sy: 0.02, sz: 4.05})
   }
   // the surveyed crowns where they stand (Tel Aviv-Yafo canopy 2024): ficus on the streets, a palm now and then
-  if (d.trees?.length && x.town === 'tlv') for (const t of d.trees) {
-    if(onApproach(t,t.r)||onRoad(t))continue
+  if (d.trees?.length && x.town === 'tlv') for (const t0 of d.trees) {
+    // a surveyed crown whose trunk falls on the drawn asphalt (the survey's point against the street's simplified line):
+    // moved to the kerb beside it, or left out; never on the walk to the gate
+    const at = kerbside(d, t0.x, t0.z); if (!at) continue
+    const t = {...t0, x: at.x, z: at.z}
+    if (onApproach(t, t.r)) continue
     const u = Math.abs(Math.sin(t.x * 12.99 + t.z * 78.23)) % 1
     if (t.r < 2.4 && u < 0.3) { palm(t.x, t.z, 8 + u * 10); continue }
     const k = Math.max(0.7, Math.min(1.7, t.r / 3.2)); trunks.push({x: t.x, y: 2 * k, z: t.z, sy: 1.25 * k}); crowns.push({x: t.x, y: 5.2 * k, z: t.z, ry: u * 6.28, sx: t.r * 0.85, sy: t.r * 0.6, sz: t.r * 0.85})
@@ -1034,7 +1075,7 @@ function dressSmiles(x: DistrictCtx, G: THREE.Group, d: District): (t: number) =
       if (s.road <= 0) continue
       for (const sd of [1, -1]) for (const q of every(s.p, 15, sd * (s.road / 2 + 0.9), sd > 0 ? 7.5 : 15)) if (near(q, 80) && fruit.length < 500) for (let k = 0; k < 3 + Math.floor(r() * 4); k++) { const a = r() * 6.28, rr = 0.3 + r() * 1.4; fruit.push({x: q.x + Math.cos(a) * rr, y: 0.05, z: q.z + Math.sin(a) * rr, sx: 0.05, sy: 0.045, sz: 0.05}) }
       if (s.cls === 'primary' && s.road >= 12) {
-        for (const sd of [1, -1]) for (const q of every(s.p, 32, sd * (s.road / 2 + 0.5), 10)) if (near(q, 200)) { poles.push({x: q.x, y: 4.4, z: q.z, sx: 0.09, sy: 8.8, sz: 0.09}); wires.push({x: q.x - q.nx * sd * (s.road / 4 + 0.25), y: 7.6, z: q.z - q.nz * sd * (s.road / 4 + 0.25), ry: q.ry + Math.PI / 2, sx: 0.025, sy: 0.025, sz: s.road / 2 + 0.6}) }
+        for (const sd of [1, -1]) for (const q of every(s.p, 32, sd * (s.road / 2 + 0.5), 10)) if (near(q, 200) && !roadAt(d, q.x, q.z, 0.1)) { poles.push({x: q.x, y: 4.4, z: q.z, sx: 0.09, sy: 8.8, sz: 0.09}); wires.push({x: q.x - q.nx * sd * (s.road / 4 + 0.25), y: 7.6, z: q.z - q.nz * sd * (s.road / 4 + 0.25), ry: q.ry + Math.PI / 2, sx: 0.025, sy: 0.025, sz: s.road / 2 + 0.6}) }
         for (const o of [-s.road / 4 - 0.3, -s.road / 4 + 0.3, s.road / 4 - 0.3, s.road / 4 + 0.3]) for (const q of every(s.p, 8, o, 4)) if (near(q, 200)) wires.push({x: q.x, y: 6.4, z: q.z, ry: q.ry, sx: 0.02, sy: 0.02, sz: 8.05})
       }
     }

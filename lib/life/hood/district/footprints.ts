@@ -69,6 +69,44 @@ export function behindFront(d:District,x:number,z:number){
   return false
 }
 
+/* ───────────── the carriageway: nothing that stands (a trunk, a pole, a lamp, a bin) stands on it (owner, 19.12.2026:
+   "trees in the middle of the road?") ───────────── */
+type Seg = {ax: number; az: number; bx: number; bz: number; half: number}
+const roads = new WeakMap<District, Map<number, Seg[]>>()
+function roadCells(d: District) {
+  let m = roads.get(d); if (m) return m
+  m = new Map()
+  for (const s of d.streets ?? []) {
+    if (!(s.road > 0)) continue
+    for (let i = 0; i + 1 < s.p.length; i++) {
+      const a = s.p[i]!, b = s.p[i + 1]!, g = {ax: a.x, az: a.z, bx: b.x, bz: b.z, half: s.road / 2}, pad = g.half + 2
+      for (let x = cell(Math.min(a.x, b.x) - pad); x <= cell(Math.max(a.x, b.x) + pad); x++) for (let z = cell(Math.min(a.z, b.z) - pad); z <= cell(Math.max(a.z, b.z) + pad); z++) {
+        const k = x * 65536 + z, row = m.get(k); if (row) row.push(g); else m.set(k, [g])
+      }
+    }
+  }
+  roads.set(d, m); return m
+}
+/** the asphalt this point stands on (with `pad` metres of kerb added), or null: its nearest point and the way out to the kerb */
+export function onRoad(d: District, x: number, z: number, pad = 0.4): {over: number; ox: number; oz: number} | null {
+  let best: {over: number; ox: number; oz: number} | null = null
+  for (const g of roadCells(d).get(cell(x) * 65536 + cell(z)) ?? []) {
+    const dx = g.bx - g.ax, dz = g.bz - g.az, L2 = dx * dx + dz * dz || 1, t = Math.max(0, Math.min(1, ((x - g.ax) * dx + (z - g.az) * dz) / L2))
+    const px = g.ax + dx * t, pz = g.az + dz * t, ex = x - px, ez = z - pz, dist = Math.hypot(ex, ez), over = g.half + pad - dist
+    if (over > 0 && (!best || over > best.over)) { const l = dist || 1; best = {over, ox: dist ? ex / l : -dz / Math.sqrt(L2), oz: dist ? ez / l : dx / Math.sqrt(L2)} }
+  }
+  return best
+}
+/** a thing that would stand on the road, put on the kerb beside it (up to `reach` metres away), or null if it cannot be */
+export function kerbside(d: District, x: number, z: number, reach = 3, pad = 0.4): {x: number; z: number} | null {
+  let q = {x, z}
+  for (let k = 0; k < 3; k++) {
+    const r = onRoad(d, q.x, q.z, pad); if (!r) return Math.hypot(q.x - x, q.z - z) <= reach ? q : null
+    q = {x: q.x + r.ox * (r.over + 0.05), z: q.z + r.oz * (r.over + 0.05)}
+  }
+  return null
+}
+
 /* ───────────── nature: a garden is walked across, a tree is walked round (owner, 18.12.2026) ───────────── */
 type Nature = {trees: Map<number, {x: number; z: number; r: number}[]>; green: Map<number, V[][]>}
 const natures = new WeakMap<District, Nature>()
@@ -82,7 +120,8 @@ export function prepareNature(d: District) {
   const trees = new Map<number, {x: number; z: number; r: number}[]>(), green = new Map<number, V[][]>()
   for (const t of (d as District & {trees?: {x: number; z: number; r: number}[]}).trees ?? []) {
     if(drive?.(t) || approach(gate,t,t.r))continue
-    const k = cell(t.x) * 65536 + cell(t.z), row = {x: t.x, z: t.z, r: TRUNK(t.r)}
+    const at = kerbside(d, t.x, t.z); if (!at) continue
+    const k = cell(at.x) * 65536 + cell(at.z), row = {x: at.x, z: at.z, r: TRUNK(t.r)}
     const b = trees.get(k); if (b) b.push(row); else trees.set(k, [row])
   }
   for (const g of (d.green ?? []) as {kind?: string; p: V[]}[]) {
@@ -93,6 +132,26 @@ export function prepareNature(d: District) {
     }
   }
   natures.set(d, {trees, green})
+}
+/** the street's furniture, solid as a trunk is (owner, 19.12.2026: "no walking through things"): what look/district.ts
+ *  draws at body height (palms, lamps, benches, bins, kiosks, parked cars) as circles, a body's width already added. A
+ *  door stays free: nothing within 2.5 m of a room's door is solid, so every way in stays open. */
+export function addSolids(d: District, list: readonly {x: number; z: number; r: number}[]) {
+  let n = natures.get(d); if (!n) { n = {trees: new Map(), green: new Map()}; natures.set(d, n) }
+  const doors = (d.rooms ?? []).map(r => r.door).filter(Boolean) as V[]
+  for (const t of list) {
+    if (doors.some(q => Math.hypot(q.x - t.x, q.z - t.z) < 2.5 + t.r)) continue
+    const k = cell(t.x) * 65536 + cell(t.z), b = n.trees.get(k), row = {x: t.x, z: t.z, r: t.r}
+    if (b) b.push(row); else n.trees.set(k, [row])
+  }
+}
+/** the solid round thing at this point (a trunk, a pole, a bin), or null: a step into it slides round it (sim.moveIn) */
+export function solidAt(d: District, x: number, z: number): {x: number; z: number; r: number} | null {
+  const n = natures.get(d); if (!n) return null
+  for (let i = cell(x - 1); i <= cell(x + 1); i++) for (let j = cell(z - 1); j <= cell(z + 1); j++) {
+    for (const t of n.trees.get(i * 65536 + j) ?? []) { const dx = x - t.x, dz = z - t.z; if (dx * dx + dz * dz < t.r * t.r) return t }
+  }
+  return null
 }
 /** a trunk stands here (checked in its cell and the cells around it: a trunk on a cell edge still blocks) */
 export function treeAt(d: District, x: number, z: number): boolean {
@@ -107,4 +166,41 @@ export function inGreen(d: District, x: number, z: number): boolean {
   const b = natures.get(d)?.green.get(cell(x) * 65536 + cell(z)); if (!b) return false
   for (const p of b) { let inside = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const a = p[j]!, c = p[i]!; if ((a.z > z) !== (c.z > z) && x < a.x + (z - a.z) * (c.x - a.x) / (c.z - a.z)) inside = !inside } if (inside) return true }
   return false
+}
+
+/**
+ * Each street's pavement fitted to the real gap before its buildings (owner, 19.12.2026: "a pavement is a pavement"):
+ * OSM gives a street's pavement a default width, and in Athens' narrow streets that width ran into the houses, so a
+ * fifth of the people walked through walls. Along the street, every 3 m and on both sides, the clear width from the
+ * kerb to the first wall is measured; the pavement becomes the width most of the street has (its 15th percentile),
+ * never under a metre and never wider than the map said. Pure: the picture, the walkers and the player read the same.
+ */
+export function fitWalks<D extends District>(d: D): D {
+  const B = new Map<number, V[][]>()
+  for (const b of d.buildings ?? []) {
+    const xs = b.p.map(q => q.x), zs = b.p.map(q => q.z)
+    for (let i = cell(Math.min(...xs)); i <= cell(Math.max(...xs)); i++) for (let j = cell(Math.min(...zs)); j <= cell(Math.max(...zs)); j++) { const k = i * 65536 + j, r = B.get(k); if (r) r.push(b.p); else B.set(k, [b.p]) }
+  }
+  const inB = (x: number, z: number) => { for (const p of B.get(cell(x) * 65536 + cell(z)) ?? []) { let o = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const a = p[i]!, c = p[j]!; if ((a.z > z) !== (c.z > z) && x < (c.x - a.x) * (z - a.z) / (c.z - a.z) + a.x) o = !o } if (o) return true } return false }
+  const streets = (d.streets ?? []).map(s => {
+    if (!(s.walk > 1)) return s
+    const clear: number[] = []
+    for (let i = 0; i + 1 < s.p.length; i++) {
+      const a = s.p[i]!, b = s.p[i + 1]!, L = Math.hypot(b.x - a.x, b.z - a.z); if (L < 0.5) continue
+      const dx = (b.x - a.x) / L, dz = (b.z - a.z) / L
+      for (let t = 1.5; t < L - 1.5; t += 3) for (const sd of [1, -1]) {
+        let w = 0
+        for (let u = 0.25; u <= s.walk + 0.01; u += 0.25) { const o = (s.road / 2 + u) * sd; if (inB(a.x + dx * t - dz * o, a.z + dz * t + dx * o)) break; w = u }
+        clear.push(w)
+      }
+    }
+    if (clear.length < 4) return s
+    clear.sort((x, y) => x - y)
+    const fit = Math.max(1, Math.min(s.walk, clear[Math.floor(clear.length * 0.15)]!))
+    return fit < s.walk - 0.1 ? {...s, walk: Math.round(fit * 100) / 100} : s
+  })
+  // a footprint whose middle lies on the carriageway (the two maps disagreeing by a street's width) is not built
+  const fitted = {...d, streets}
+  const buildings = (d.buildings ?? []).filter(b => { const n = b.p.length || 1, c = b.p.reduce((a, q) => ({x: a.x + q.x / n, z: a.z + q.z / n}), {x: 0, z: 0}); return !onRoad(fitted, c.x, c.z, -0.5) })
+  return {...fitted, buildings}
 }

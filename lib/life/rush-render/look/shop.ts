@@ -23,6 +23,7 @@ export type ShopCtx = {
   floor: (kind: 'boards' | 'tiles' | 'concrete', m: THREE.MeshStandardMaterial) => THREE.MeshStandardMaterial
   banned: (hex: string) => boolean
   /** the words on the sign (the club's name, or the store's own) */ sign: string
+  /** the Swap Room's sign over the fitting curtain (FAN LIFE's store only; places/../swapRoom.ts) */ swap?: string
   rnd: () => number
 }
 export type ShopDress = {
@@ -157,6 +158,9 @@ export function dressShop(c: ShopCtx): ShopDress {
   /* the store's name on the back wall over the counter, big (GOLD_REF_04: FAN LIFE STORE; GOLD_REF_03: the club's name) */
   { const inner = new THREE.Mesh(keep(new THREE.PlaneGeometry(4.6, 1.15)), keep(new THREE.MeshBasicMaterial({map: keep(signTexture(c.sign, fan ? '#f4f2ee' : club, fan ? '#14161a' : second)), toneMapped: false})))
     inner.position.set(L.x0 + 7.5, y + 2.65, inward(back, -0.05)); inner.rotation.y = d > 0 ? Math.PI : 0; scene.add(inner) }
+  /* the Swap Room: its lit sign over the curtain at the back (FAN LIFE's store; the curtain opens his real closet) */
+  if (fan && c.swap) { const f = p.rooms.fitting, sw = new THREE.Mesh(keep(new THREE.PlaneGeometry(1.9, 0.48)), keep(new THREE.MeshBasicMaterial({map: keep(signTexture(c.swap, '#14161a', '#ff3b5c')), toneMapped: false})))
+    sw.position.set((f.x0 + f.x1) / 2, y + 2.5, inward(fz, 11.0)); sw.rotation.y = d > 0 ? Math.PI : 0; scene.add(sw) }
   /* the shirts: one plane each, a plain colour until the kit drawings arrive */
   const shirtGeo = keep(new THREE.PlaneGeometry(1, 1)), shirts: THREE.Mesh[] = []
   const plain = keep(new THREE.MeshStandardMaterial({color: club, roughness: 0.8, side: THREE.DoubleSide}))

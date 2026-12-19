@@ -83,7 +83,7 @@ export function shopPlan(id: ShopId, x0: number, frontZ: number, dir: 1 | -1): S
   const at: Record<ShopUse, [number, number]> = {
     window: [1.8, 1.6], door: [5.6, 0.5], display: [4.0, 3.5], sign: [7.4, 1.0], bench: [10.4, 2.2],
     rack: [1.4, E + 2.0], hanger: [1.4, E + 4.6], table: [6.0, E + 1.6], scarves: [8.1, E + 2.8], caps: [W - 1.2, E + 2.0], mirror: [W - 1.0, E + 5.1], price: [1.4, E + 3.3], case: [2.9, E + 4.0],
-    'fit-mirror': [11.5, D - 0.8], hook: [12.4, E + F + 1.4], 'fit-bench': [11.5, E + F + 1.4], curtain: [10.7, E + F + 0.3], return: [11.0, E + F - 0.3],
+    'fit-mirror': [11.5, D - 0.8], hook: [12.4, E + F + 1.4], 'fit-bench': [11.5, E + F + 1.4], curtain: [10.7, E + F + 0.3], return: [12.4, E + F - 0.4],
     register: [7.5, E + F + 0.8], bag: [6.3, E + F + 0.8], terminal: [8.7, E + F + 0.8], receipt: [7.0, E + F + 0.5], tray: [9.4, E + F + 0.5],
     frame: [1.2, D - 1.6], tickets: [1.9, D - 1.6], model: [4.0, E + F + 0.7], album: [3.0, D - 1.6], label: [2.4, E + F + 1.0],
   }
