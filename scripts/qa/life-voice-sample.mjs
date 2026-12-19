@@ -28,7 +28,7 @@ try {
   const ctx = await browser.newContext({viewport: VP, deviceScaleFactor: 1, ...(size === 'phone' ? {hasTouch: true, isMobile: true} : {}), recordVideo: {dir: vdir, size: VP}})
   const t0 = Date.now()
   await ctx.addCookies(cookies)
-  await ctx.addInitScript(() => { try { localStorage.setItem('fanlife.life.hood.settings.v1', JSON.stringify({sound: false, quality: 'high', voices: false})); localStorage.setItem('fanlife.life.hood.first.v1', JSON.stringify(['scene', 'shop', 'miss', 'map', 'cupboard', 'notebook'])) } catch {} })
+  await ctx.addInitScript(() => { try { localStorage.setItem('fanlife.life.hood.settings.v1', JSON.stringify({sound: false, quality: 'high', voices: false, lang: 'en'})); localStorage.setItem('fanlife.life.hood.first.v1', JSON.stringify(['scene', 'shop', 'miss', 'map', 'cupboard', 'notebook'])) } catch {} })
   const page = await ctx.newPage()
   const ev = (fn, ...a) => page.evaluate(fn, ...a).catch(() => null)
   await page.goto(`${base}/qa/life-world?club=${process.env.QA_CLUB || 'hapoel-tel-aviv'}&start=play&quality=high&clock=07:40&filmrate=${RATE}`, {waitUntil: 'domcontentloaded', timeout: 180000})
