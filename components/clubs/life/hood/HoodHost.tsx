@@ -1948,7 +1948,7 @@ export function HoodHost({club, rehearsal, owner = false, district = null, mark 
         const air = cityAir({club: club.id, year: playRef.current.state.age ? (club.born ?? 1978) + playRef.current.state.age : null, clock: clockRef.current, covered: isFull(scr) || isCrane(scr) || scr === 'dialogue', toSea})
         snd?.city(air.bed, air.level)
         if (air.every && air.calls.length) { cityCallIn -= 20 / 60; if (cityCallIn <= 0) { cityCallIn = air.every * (0.7 + Math.random() * 0.8); const call = air.calls[Math.floor(Math.random() * air.calls.length)]!; snd?.cityCall(call); caption(call) } }
-        stepGap = sc.stepEvery
+        stepGap = runRef.current?.sim.ride ? 0 : sc.stepEvery // no footsteps on a bike
         // the score (music.ts): by place, town, hour and mission; under talk, gone under a film, below the crowd
         const h = level.hood, ps = playRef.current.state, open = playRef.current.plan ? ps.open : null
         const mp: MusicPlace = musicPlace({inHome: !!h?.home && roomAt(h.home, sim.x, sim.z) !== null, inSchool: !!h?.yard && (inYard(h.yard, sim.x, sim.z) || schoolRoomAt(h.yard, sim.x, sim.z) !== null), inStand: !!h?.stand && (inStand(h.stand, sim.x, sim.z) || atBarrier(h.stand, sim.x, sim.z)), nearKiosk: atPlaceRef.current === 'kiosk'})

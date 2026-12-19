@@ -288,6 +288,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
   Object.assign(key.shadow.camera, {left: -18, right: 18, top: 18, bottom: -18, near: 1, far: 140})
   key.shadow.bias = -0.0004; key.shadow.normalBias = 0.025; key.shadow.radius = 3
   scene.add(key, key.target)
+  const SF = new THREE.Vector3(), SR = new THREE.Vector3(), SU = new THREE.Vector3(), SD = new THREE.Vector3(), UPV = new THREE.Vector3(0, 1, 0)
   const rim = new THREE.PointLight('#ffb886', night ? 6 : 2, 6, 2); scene.add(rim)
   const fill = new THREE.PointLight('#9fb6ff', night ? 3 : 1, 7, 2); scene.add(fill)
   let rain: THREE.Points | null = null
@@ -1048,6 +1049,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
   let bicycle: THREE.Group | undefined, scooter: THREE.Group | undefined
   // riding (owner, 19.12.2026): the pedals' turn, the lean into a bend, and the height of his hips when he stands (measured
   // now and then while he walks: the saddle brings them down to it)
+  let trauma = 0, shookAt = 0
   let crank = 0, lean = 0, lastHeading = 0, hipAt = 0, hipH = 0.92
   const hipBox = new THREE.Box3()
   const heroHip = () => hipH
@@ -1712,7 +1714,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
           if (ca && Math.hypot(ca.x - sim.x, ca.z - sim.z) < 14) { gd = 1; gx = ca.x; gz = ca.z }
           let gy = 0
           if (gd < 99) { const r0 = Math.atan2(gx - sim.x, gz - sim.z) - hero.rotation.y, r1 = Math.atan2(Math.sin(r0), Math.cos(r0)); if (Math.abs(r1) < 2) gy = Math.max(-1, Math.min(1, r1)) }
-          const kicked = !!ambNow && ambNow.t - ambNow.kickAt < 0.5
+          const kicked = !!ambNow && ambNow.t - ambNow.kickAt < 0.5; if (kicked && ambNow!.t - ambNow!.kickAt < 0.05) hero.userData.kickShake = 1
           // our goal at the ground: the whole end goes up and he goes up with it, the scarf over his head (matchday audit 18.12.2026)
           if (roarK > 0.75 && sp < 0.6 && standDress && !sim.ride) pose(hero, {speed: 0, celebrate: true, scarfUp: scarfOn, joy: 1}, t, dt)
           else pose(hero, {cycle: sim.ride === 'bike' ? bikeSeat() : null, speed: sim.ride ? 0 : sim.stagger > 0 ? 1 : sp, effort: sim.sprinting ? 0.7 : tired ? 0.7 : 0, panting: tired, stumble: sim.stagger > 0.5, lean: sim.ride === 'bike' ? 0.19 : sim.sprinting ? 0.1 : 0, lookY: gy, gaze: gy !== 0, lookDown: gy !== 0 && child && gd < 7 ? -0.18 : 0, mood: gy !== 0 ? 'smile' : 'warm', gesture: kicked ? 'kick' : null}, t, dt)
@@ -1755,6 +1757,12 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
     if (!night) key.position.set(sim.x + 20, 40, sim.z + 10)
     if (dusk) key.position.set(sim.x - 10, 16, sim.z + 24)
     if (day) key.position.set(sim.x + day.sun.x, day.sun.y, sim.z + day.sun.z)
+    // the sun's shadow box moves in whole shadow-map texels (texel snapping): walking or riding, the edges of the
+    // buildings' and the cars' shadows stand still instead of crawling (owner's list, 19.12.2026, after icurtis1/raycast-vehicle)
+    { const cs = key.shadow.camera as THREE.OrthographicCamera, texel = (cs.right - cs.left) / key.shadow.mapSize.x
+      SF.subVectors(key.target.position, key.position).normalize(); SR.crossVectors(SF, UPV).normalize(); SU.crossVectors(SR, SF)
+      const c = key.target.position, r = c.dot(SR), u = c.dot(SU), dr = Math.round(r / texel) * texel - r, du = Math.round(u / texel) * texel - u
+      SD.copy(SR).multiplyScalar(dr).addScaledVector(SU, du); key.position.add(SD); key.target.position.add(SD) }
     if (day) { const k = Math.min(1, day.light.lit); rim.intensity = 2 + 4 * k; fill.intensity = 1 + 2 * k }
     if (realCity) {
       // Soft bounce and rim follow the actor's floor, including steps and raised rooms.
@@ -2031,7 +2039,7 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
       // (with the arm well in, the lens looks at him, not past him: his head and shoulders stay in the picture)
       if (hmIn && armK < 0.999) { const kk = THREE.MathUtils.clamp((armK - 0.6) / 0.4, 0, 1), my = hero.position.y + (child ? 1.05 : 1.52) + 0.12; rigLook.set(sim.x + (rigLook.x - sim.x) * kk, my + (rigLook.y - my) * kk, sim.z + (rigLook.z - sim.z) * kk) }
       camLook.lerp(rigLook, followCity ? 1 - Math.exp(-11 * dt) : Math.min(dt * 6, 1)); cam.lookAt(camLook)
-      const fov = view.intro > 0 ? 48 + Math.min(sp, 10) * 1.2 : rig.fov; cam.fov += (fov - cam.fov) * Math.min(dt * 4, 1)
+      const fov = view.intro > 0 ? 48 + Math.min(sp, 10) * 1.2 : rig.fov + (sim.ride || sim.sprinting ? Math.min(sp, 9) * 0.4 : 0); cam.fov += (fov - cam.fov) * Math.min(dt * 4, 1)
     } else {
       const hb = reduced ? 0 : Math.sin(t * (6 + sp * 1.2)) * 0.055 * Math.min(sp / 6, 1.4)
       cam.position.set(sim.x + jx, eyeH() + hb + jy + breath - (level.place === 'yard' && !sim.sprinting ? 0.35 : 0), sim.z)
@@ -2208,7 +2216,16 @@ export function createStage(o: {terraceCalendar?: () => number | null; terraceCu
     // something arrived this frame (a look, a passer-by, a board): built off the camera before it is ever drawn
     if (warmOn && !warmBusy && addGen !== seenGen && --warmGap <= 0) { seenGen = addGen; warmGap = 3; warmNew() }
     if (realCity) updateCityDetails()
+    // the lens feels the hits (owner, 19.12.2026): trauma from a knock, the ground going up at a goal and a hard kick,
+    // played as smooth noise (summed sines, never a random jitter), squared so small ones stay small; none with reduced motion
+    if (sim.stagger > 0.45 && !shookAt) { trauma = Math.min(1, trauma + 0.55); shookAt = 1 } else if (sim.stagger <= 0) shookAt = 0
+    if (roarK > 0.8) trauma = Math.max(trauma, 0.32)
+    if (hero.userData.kickShake !== undefined && hero.userData.kickShake > 0) { trauma = Math.max(trauma, 0.22); hero.userData.kickShake = 0 }
+    trauma = Math.max(0, trauma - dt * 1.4)
+    const jolt = reduced || view.film ? 0 : trauma * trauma, shX = jolt * 0.11 * (Math.sin(t * 23.1) + Math.sin(t * 37.7 + 1.3) * 0.5), shY = jolt * 0.08 * (Math.sin(t * 29.3 + 2.1) + Math.sin(t * 41.9) * 0.5), shR = jolt * 0.02 * Math.sin(t * 19.7 + 0.7)
+    if (jolt > 0.0005) { cam.position.x += shX; cam.position.y += shY; cam.rotation.z += shR }
     composer.render()
+    if (jolt > 0.0005) { cam.position.x -= shX; cam.position.y -= shY; cam.rotation.z -= shR }
     lastCalls = renderer.info.render.calls; lastTris = renderer.info.render.triangles
   }
 

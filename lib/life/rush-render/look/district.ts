@@ -28,6 +28,48 @@ export type DistrictCtx = {
   glowTex?: THREE.Texture
 }
 
+/**
+ * The Mediterranean, procedural (owner, 19.12.2026: "the sea, the beach, the right materials"; technique after the
+ * layered-sine + noise water shaders on his list, written here): the standard material keeps the scene's sun, fog and
+ * shadows; over it, four travelling swells and a ripple noise bend the normal (the sun breaks into glints on them), the
+ * colour runs from the sandy turquoise of the shallows to the deep blue, and a line of white foam breaks and draws back
+ * on the waterline. No texture, no extra draw.
+ */
+export function seaMaterial(town: string): THREE.MeshStandardMaterial {
+  const m = new THREE.MeshStandardMaterial({color: town === 'tlv' ? '#3f7f9a' : '#2f5f7a', roughness: 0.14, metalness: 0.2, polygonOffset: true, polygonOffsetFactor: -3})
+  const time = {value: 0}; m.userData.time = time
+  const shallow = new THREE.Color(town === 'tlv' ? '#5fb3b8' : '#4f9aa8'), deep = new THREE.Color(town === 'tlv' ? '#1f5577' : '#1b4466')
+  m.onBeforeCompile = sh => {
+    sh.uniforms.uTime = time; sh.uniforms.uShallow = {value: shallow}; sh.uniforms.uDeep = {value: deep}
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float shore;\nvarying float vShore;\nvarying vec2 vSea;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvShore = shore;\nvSea = (modelMatrix * vec4(position, 1.0)).xz;')
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
+uniform float uTime; uniform vec3 uShallow; uniform vec3 uDeep; varying float vShore; varying vec2 vSea;
+float seaHash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float seaNoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(seaHash(i), seaHash(i + vec2(1, 0)), f.x), mix(seaHash(i + vec2(0, 1)), seaHash(i + vec2(1, 1)), f.x), f.y); }
+vec2 seaSlope(vec2 p, float t) {
+  vec2 s = vec2(0.0);
+  vec4 dx = vec4(0.83, -0.42, 0.21, 0.97), dz = vec4(0.56, 0.91, -0.98, 0.24), k = vec4(0.21, 0.37, 0.61, 1.13), a = vec4(0.10, 0.07, 0.045, 0.025), w = vec4(0.9, 1.25, 1.7, 2.4);
+  for (int i = 0; i < 4; i++) { float ph = k[i] * (dx[i] * p.x + dz[i] * p.y) - w[i] * t; float c = cos(ph) * a[i] * k[i]; s += vec2(dx[i], dz[i]) * c; }
+  float e = 0.35, n0 = seaNoise(p * 0.9 + t * 0.35);
+  s += vec2(seaNoise(p * 0.9 + vec2(e, 0.0) + t * 0.35) - n0, seaNoise(p * 0.9 + vec2(0.0, e) + t * 0.35) - n0) * 0.22;
+  return s;
+}`).replace('#include <color_fragment>', `#include <color_fragment>
+  float seaD = clamp(vShore * 3000.0, 0.0, 400.0);
+  diffuseColor.rgb = mix(uShallow, uDeep, smoothstep(2.0, 90.0, seaD));
+  float wash = 0.5 + 0.5 * sin(uTime * 0.9 + seaNoise(vSea * 0.08) * 6.28);
+  float foam = (1.0 - smoothstep(0.2, 1.4 + wash * 1.8, seaD)) * (0.55 + 0.45 * seaNoise(vSea * 2.3 + uTime * 0.6));
+  foam += smoothstep(0.82, 0.98, seaNoise(vSea * 0.35 + uTime * 0.12)) * 0.25 * smoothstep(20.0, 60.0, seaD);
+  diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.93, 0.95, 0.94), clamp(foam, 0.0, 0.9));`)
+      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+  { vec2 sl = seaSlope(vSea, uTime) * (1.0 - 0.6 * smoothstep(150.0, 600.0, clamp(vShore * 3000.0, 0.0, 600.0)));
+    vec3 nW = normalize(vec3(-sl.x, 1.0, -sl.y)); normal = normalize((viewMatrix * vec4(nW, 0.0)).xyz); }`)
+  }
+  m.customProgramCacheKey = () => 'life-sea-1'
+  return m
+}
+
 /** a ribbon along a polyline, `w` wide, laid flat at height `y`; uv in metres of world (so overlapping ribbons agree) */
 function ribbon(p: V[], w: number, y: number, pos: number[], uv: number[], idx: number[]) {
   if (p.length < 2) return
@@ -119,6 +161,7 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   }
 
   /* the sea past the shore: the mapped coastline pushed out to the horizon, seaward (its right) */
+  const seas: THREE.Mesh[] = []
   for (const c of d.coast ?? []) {
     if (c.length < 2) continue
     let nx = 0, nz = 0; for (let i = 1; i < c.length; i++) { nx += -(c[i]!.z - c[i - 1]!.z); nz += c[i]!.x - c[i - 1]!.x }
@@ -127,8 +170,11 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
     const tri = THREE.ShapeUtils.triangulateShape(ring.map(q => new THREE.Vector2(q.x, q.z)), []), pos: number[] = [], idx: number[] = []
     for (const q of ring) pos.push(q.x, -0.05, q.z)
     for (const t of tri) idx.push(t[0]!, t[2]!, t[1]!)
-    const sea = new THREE.Mesh(keep(geo(pos, ring.flatMap(q => [q.x / 40, q.z / 40]), idx)), keep(new THREE.MeshStandardMaterial({color: x.town === 'tlv' ? '#3f7f9a' : '#2f5f7a', roughness: 0.22, metalness: 0.25, polygonOffset: true, polygonOffsetFactor: -3})))
-    sea.name = 'district-sea'; sea.receiveShadow = true; G.add(sea)
+    const g = keep(geo(pos, ring.flatMap(q => [q.x / 40, q.z / 40]), idx))
+    // how far out each vertex lies (0 on the waterline, 1 at the horizon): the shallows, the foam and the deep read from it
+    g.setAttribute('shore', new THREE.Float32BufferAttribute(ring.map((_, i) => i < c.length ? 0 : 1), 1))
+    const sea = new THREE.Mesh(g, keep(seaMaterial(x.town)))
+    sea.name = 'district-sea'; sea.receiveShadow = true; G.add(sea); seas.push(sea)
   }
 
   /* green: parks, playgrounds and pitches (the ground's own pitch is the bowl's, drawn by the stand) */
@@ -282,7 +328,7 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   dressKerbs(x, G, d)
   const smiles = dressSmiles(x, G, d)
   addSolids(simDistrict, [...SOLIDS, ...lamps.map(l => ({x: l.x, z: l.z, r: 0.1 + BODY_R}))]); SOLIDS = null
-  return {group: G, lamps, update: (t, ride) => { bus?.(t, ride ?? null); townUpdate?.({x: 0, z: 0}, t, 1 / 60); smiles(t) }, dispose() { x.scene.remove(G) }}
+  return {group: G, lamps, update: (t, ride) => { for (const m of seas) { const u = (m.material as THREE.Material).userData.time as {value: number} | undefined; if (u) u.value = t } bus?.(t, ride ?? null); townUpdate?.({x: 0, z: 0}, t, 1 / 60); smiles(t) }, dispose() { x.scene.remove(G) }}
 }
 
 

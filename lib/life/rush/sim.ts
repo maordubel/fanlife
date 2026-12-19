@@ -340,8 +340,11 @@ export function stepSim(level: Level, s: Sim, input0: Input, dt = STEP): Sim {
       const amt = Math.min(1, Math.hypot(ix, iz)), want = held ? Math.atan2(ix, iz) : s.heading
       let dh = want - s.heading; dh = Math.atan2(Math.sin(dh), Math.cos(dh))
       const back = held && Math.abs(dh) > 2.2 && s.speed > 0.6
-      if (!back) { const rate = Math.max(2.2, s.speed / R) * (s.speed < 0.3 ? 2.2 : 1); s.heading += clamp(dh, -rate * dt, rate * dt) }
-      const goal = back ? 0 : held ? top * amt * Math.max(0.25, Math.cos(Math.min(Math.abs(dh), 1.4))) : 0
+      // how fast the bars turn him: tight at walking pace (never tighter than the bike's circle), wider the faster he goes
+      // (the lean a body can hold: about 6.5 m/s² sideways), and the front wheel swung round on the spot when standing
+      if (!back) { const rate = s.speed < 0.6 ? 2.6 : Math.max(0.9, Math.min(s.speed / R, 6.5 / s.speed)); s.heading += clamp(dh, -rate * dt, rate * dt) }
+      const cap = Math.min(top, input.ride === 'bike' ? 6.2 : 5.2) // a town bike's pace (about 22 km/h), a kick scooter's
+      const goal = back ? 0 : held ? cap * amt * Math.max(0.25, Math.cos(Math.min(Math.abs(dh), 1.4))) : 0
       const k = goal > s.speed ? accel * level.grip : back ? brake * level.grip : held ? 4 : roll
       s.speed += clamp(goal - s.speed, -k * dt, k * dt)
       s.vx = Math.sin(s.heading) * s.speed; s.vz = Math.cos(s.heading) * s.speed
