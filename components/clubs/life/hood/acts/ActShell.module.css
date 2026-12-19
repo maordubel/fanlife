@@ -221,14 +221,13 @@
 .shell[data-plate=drawn]:has(.field canvas) .stage::before { filter: none; opacity: .85; }
 /* where he is: one line over the playfield's top corner on the intro (the HUD is not up yet, the notch is padded) */
 .where {
-  position: absolute; inset-block-start: 10px; inset-inline-start: 10px; z-index: 2; max-inline-size: calc(100% - 20px);
+  inline-size: fit-content; max-inline-size: 100%;
   display: inline-flex; align-items: center; gap: 6px; margin: 0; padding: 6px 12px 6px 9px; border-radius: 2px;
   background: color-mix(in srgb, var(--lg-navy) 80%, transparent); color: var(--lg-cream);
-  font: 700 .875rem/1.2 var(--lg-body); letter-spacing: .02em; pointer-events: none;
+  font: 700 .875rem/1.2 var(--lg-body); letter-spacing: .02em; text-shadow: none;
   border-inline-start: 3px solid var(--livery); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 .where svg { inline-size: 16px; block-size: 16px; flex: none; color: var(--lg-accent); }
-.shell[data-live=true] .where { inset-block-start: calc(var(--lg-safe-t, 0px) + 10px); }
 .shell .field { border-radius: 2px; }
 .shell .field canvas { filter: contrast(1.09) saturate(.94); }
 .panel {
@@ -394,3 +393,6 @@
 .shell .hud .ring b,.shell .hud .pips b{color:var(--lg-cream)}
 .shell .playing button{user-select:none;-webkit-touch-callout:none}
 
+
+/* the Play button says 'Play · <verb>' on one line, whatever the language (a verb of a word, test-held) */
+.intro .play span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-inline-size: 0; }

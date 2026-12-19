@@ -93,6 +93,8 @@ describe('LIFE · the phone experience of every act: one line, in his language',
       const k = `story.act.${id}.${part}`
       expect(en[k], k).toBeTruthy(); expect(HE[k], `he ${k}`).toBeTruthy(); expect(EL[k], `el ${k}`).toBeTruthy()
     }
+    // the Play button holds 'Play · <verb>' on one line at 360px: a verb of a word
+    for (const id of ACTS) for (const t of [en, HE, EL]) expect(t[`story.act.${id}.verb`]!.length, `${id} ${t[`story.act.${id}.verb`]}`).toBeLessThanOrEqual(9)
     // the one line is one line: a phone reads it at a glance
     for (const id of ACTS) { expect(guide[id][1].length, id).toBeLessThanOrEqual(72); expect(HE[`story.act.${id}.touch`]!.length, id).toBeLessThanOrEqual(72); expect(EL[`story.act.${id}.touch`]!.length, id).toBeLessThanOrEqual(80) }
   })

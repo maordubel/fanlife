@@ -96,7 +96,6 @@ export function ActShell({w, act, stage, flow, hud, cue, onCommand, band, streak
         <div className={css.field} data-life="act-field">
           {playfield}
           {phase === 'intro' && <div className={css.introVeil} aria-hidden="true"><span className={css.demoTag}>{w('story.act.shell.watch')}</span></div>}
-          {phase === 'intro' && stage && <p className={css.where} data-life="act-where" data-set={stage.set}><PinIcon />{w(stage.label)}</p>}
           {beat && <div className={css.count} aria-live="assertive" key={beat} data-beat={beat}><span>{beat === 'go' ? w('story.act.shell.go') : beat}</span></div>}
           {phase === 'result' && outcome && <div className={css.resultVeil} aria-hidden="true" />}
         </div>
@@ -106,6 +105,7 @@ export function ActShell({w, act, stage, flow, hud, cue, onCommand, band, streak
         {phase === 'intro' && (
           <div className={css.intro}>
             <p className={css.kicker}>{w('story.act.shell.kicker')}</p>
+            {stage && <p className={css.where} data-life="act-where" data-set={stage.set}><PinIcon />{w(stage.label)}</p>}
             <h1 className={css.title}>{title}</h1>
             <p className={css.goal}>{first}</p>
             <button type="button" className={'min-h-tap ' + css.play} data-life="act-play" onClick={flow.start} autoFocus><PlayIcon /><span>{w('story.act.shell.play')} · {verb}</span></button>

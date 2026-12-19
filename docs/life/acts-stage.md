@@ -14,7 +14,7 @@ Arrange and upgrade every mini-game: each plays on the right background, in the 
 
 - `lib/life/hood/acts/stage.ts` (pure): `placeSet` (every story place → one of 14 sets), `ACT_HOME` (each act's own room), `ONLY_AT` (the acts true only somewhere), `actFits`, `plateOf(set, room, era, club)` and `actStage({act, place, year, club})`. Pictures by rule `life-worker-art` through `places/worker.ts → mayUse`: THE WORKER's universal rooms (imported copies in `public/life/worker/universal` first), Tel Aviv's street and Bloomfield for Tel Aviv only, Ussishkin for Hapoel only, the club's own Flow stadium plate (Hapoel, Panathinaikos, AEK, Olympiacos, Zrinjski) and its town's Flow facades (Athens, Mostar, the north), nothing refused (provenance unknown). No picture allowed: the shell draws the set in the club's colours (steps for a terrace, house fronts for a street, a lamp for a room).
 - `way-acts.ts`: a chapter's own game opens at the first step whose place fits it; a way's game is the first of its candidates that fits the step's place, else it opens at the next step where one fits; nothing is lost when none fits. `wayStage(...)` gives the host the stage of the act that opens now.
-- `ActShell` takes `stage`: the room behind the playfield (`--location`), `data-set`, and one line over the intro's playfield saying where he is ("At the kiosk", `story.act.set.*`). `ActCard` paints its board over that room (the old generic boards texture stays as the fallback) and hands the set to the close-up scenes (`Fx.stage`). `ActWorld` (the acts played in the street) shows the line; its set is the street itself.
+- `ActShell` takes `stage`: the room behind the playfield (`--location`), `data-set`, and one line on the intro card, above the title, saying where he is ("At the kiosk", `story.act.set.*`; over the playfield it covered the scenes' own headers). `ActCard` paints its board over that room (the old generic boards texture stays as the fallback) and hands the set to the close-up scenes (`Fx.stage`). `ActWorld` (the acts played in the street) shows the line; its set is the street itself.
 - Three scene hooks, a line each: the radio's window is the room he is in away from home; the camera looks at his own stand (or a drawn one) and prints THE WORKER's cast for Hapoel only; the sticker packet's photo is Bloomfield for Hapoel only.
 - Phone: the touch guide moved to words (`acts/guide-words.ts` → `story.act.<id>.verb|touch|detail`), the coach's live lines too (`story.act.cue.*`, `liveCue(..., tr)`), and the shell's buttons and pause card (`acts/stage-words.ts`); all in Hebrew and Greek. The kick's controls in the street use their words keys.
 - Feel: every cue that has a meaning (key moment, clean touch, slip; `juice.ts → CUE_KIND`) now gives a buzz where the phone supports it (`cue.ts → KIND_BUZZ`), at most one per 90 ms; the stamp's buzz was already there.
@@ -196,8 +196,15 @@ Contradictions at the way level: 82 before, 1 after (`the-only-bus/another-way` 
 These are the script's own (`actAfterSay`), so they are kept; the act is played in its own room instead (the scene cuts there):
 `print-line`, `print-cutoff` (print room at the kiosk → workshop), `r-ter-s2` (print room at the pitch → workshop), `f28-their-first` (find my people at home → terrace), `m21-alexs-shift/gear` (encore at the kiosk → terrace), `hall-sixteen`, `found-whistle` (spot the shirt at school → kiosk), `street-kiosk-quiz` (tifo at the kiosk → terrace).
 
+## Seen in a browser (390×844 and 360×740, dev server)
+
+12 acts on `/qa/life-acts`: Hapoel radio at the kiosk 1986 (he), Panathinaikos radio at home and coins at the kiosk (el), sightlines at the ground for both clubs, chalk goal at school (Hapoel), one exposure at the ground, print room opened at the kiosk (→ workshop), Hapoel phone call at the corner, find my people at the corner, packet at the kiosk (Panathinaikos), Hapoel lost scarf at home. On both sizes: no sideways scroll, no button under 44 px, nothing cut off below the screen, the play button at the bottom (thumb reach), the HUD over the field and never on it, the coach line on one line in Hebrew and Greek, right-to-left in Hebrew. No yellow on Hapoel's screens.
+
+Seen and left for the scenes' own round: several close-up scenes draw English inside the canvas (sightlines: "THE HOME END", "BLOCKED", "PITCH"; chalk goal: "KEEPER", "DEFENDER"); the packet scene keeps the matchday sheet behind it (below).
+
 ## Not done here
 
 - New acts (street football, shirt memory, bus fare) are another branch's (`claude/life-minigames`).
 - The close-up sheet `public/life/art/matchday.webp` has a red-and-white scarf and a blue-shirted player on the album slot for every club; a club-neutral repaint is art work.
-- Real-phone frame rate and sound by ear were not checked.
+- Real-phone frame rate and sound by ear were not checked. The production build (`next build`) did not fit the shared machine; the browser proof ran on the dev server.
+- English drawn inside the close-up canvases (above).
