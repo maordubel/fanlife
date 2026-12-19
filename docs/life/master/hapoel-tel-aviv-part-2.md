@@ -13,17 +13,17 @@
 - **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). A chapter of the spine.
 - **Who wants what:** Dad gives it: “My cupboard is too full and the top shelf is too high for me now. Come and take what is…”
 - **What changes:** keeps “His rail, under his name” in the Box
-- **Playable action:** He plays “The drawer”: Pull on two. Before it: reach Home → fetch cloth at Home.
+- **Playable action:** He plays “The rail”: Remember the rail. Before it: reach Home → fetch cloth at Home.
 - **Establishing shot:** Wide on Home (on Shalom Aleichem), the gold hour, 18:10, 2019. Slate: on Shalom Aleichem · the gold hour · 18:10 · 2019.
 - **Blocking:** Dad at Home; he comes in from the street side and moves by his own steps; nobody walks him there.
-- **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Dad and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“He holds up one shirt. “I wore this to the shop every Saturday. Next…”). During “The drawer” the camera does not move: precision input.
+- **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Dad and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“He holds up one shirt. “I wore this to the shop every Saturday. Next…”). During “The rail” the camera does not move: precision input.
 - **Important prop:** His rail, under his name · cloth · ticket · scarf
 - **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
 - **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Dad (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
 - **Outcome reaction:** Keep all of it → no line: the aftermath card says it · That one goes next door → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
-- **Contract (§4):** hook “My cupboard is too full and the top shelf is too high for me now. Come and take what is…” · need: Dad asks it · collision “He holds up one shirt. “I wore this to the shop every Saturday. Next door always liked it…” · approaches: 2 steps in the first way · play: The drawer: Pull on two · complication: Keep all of it / That one goes next door · payoff the aftermath card · aftermath: keeps “His rail, under his name” in the Box
+- **Contract (§4):** hook “My cupboard is too full and the top shelf is too high for me now. Come and take what is…” · need: Dad asks it · collision “He holds up one shirt. “I wore this to the shop every Saturday. Next door always liked it…” · approaches: 2 steps in the first way · play: The rail: Remember the rail · complication: Keep all of it / That one goes next door · payoff the aftermath card · aftermath: keeps “His rail, under his name” in the Box
 
 **The offer**
 
@@ -37,7 +37,7 @@
 1. **His shirts first** `his-shirts`
    1. Go to Home (on Shalom Aleichem) — objective: “Back to the front door”
    2. Fetch cloth at Home — objective: “Fetch the cloth”
-      - **Mini-game opens here:** “The drawer” (`drawer-pull`) — Pull on two. How: Drag down toward you when the light pulses. Scene: A stuck kitchen drawer.
+      - **Mini-game opens here:** “The rail” (`shirt-memory`) — Remember the rail. How: Look at the rail first, then turn two shirts at a time. A twin pair stays up; two that differ fold back. Scene: Dad’s cupboard, his shirts on the rail, each one twice..
    - **What this way changes:** Dad +1 (bond)
 
 2. **The stubs in the drawer** `his-stubs`
@@ -7792,14 +7792,23 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.mem.act.drawer.photo`: “Inside: a creased photo of people shouting.”
 - `story.mem.act.drawer.stub`: “Inside: a ticket stub, soft as cloth.”
 - `story.mem.act.echo.in-time`: “You answered the end in time. Somebody behind you nodded.”
+- `story.mem.act.fare.last-second`: “On as the doors shut, your heart still going.”
+- `story.mem.act.fare.missed`: “The doors shut in your face. He opened them again, and let you know about it.”
+- `story.mem.act.fare.on-time`: “Exact fare, counted in your palm. The driver nodded.”
 - `story.mem.act.gap`: “The gap on the sill was a number, and you knew it.”
 - `story.mem.act.no-gap`: “The coins covered the card exactly. You counted twice to be sure.”
 - `story.mem.act.packet.careful`: “Opened along the seam. The packet is in the album too.”
 - `story.mem.act.packet.torn`: “Torn open in one go. Half the wrapper is still in your pocket.”
 - `story.mem.act.packet.torn-later`: “He looked at your torn packet and smiled. He tears his too.”
+- `story.mem.act.rail.most`: “Most of the rail came back to you. Dad did the rest.”
+- `story.mem.act.rail.some`: “You mixed the shirts up. Dad did not mind; he told you each one.”
+- `story.mem.act.rail.whole`: “Every shirt found its twin. Dad hummed the whole time.”
 - `story.mem.act.station.clear`: “You held the station yourself. Dad never forgets who found it.”
 - `story.mem.act.station.hiss`: “It never came clear. You all listened to the hiss and guessed.”
 - `story.mem.act.station.with-mum`: “Mum held the cable and you found it. Two hands, one station.”
+- `story.mem.act.street.close`: “Next goal wins, he said. It went on until it was dark.”
+- `story.mem.act.street.lost`: “He kept all five out. He still brings it up.”
+- `story.mem.act.street.won`: “Your mate tells it at school: three past him, and the bin moved.”
 - `story.mem.act.timetable.read`: “You read the board right first time. That bench taught you timetables.”
 - `story.mem.act.touch.assist`: “Your pass found his run. He told everyone it was his idea.”
 - `story.mem.act.touch.recovered`: “You lost it, then chased it back. That counted for more.”
