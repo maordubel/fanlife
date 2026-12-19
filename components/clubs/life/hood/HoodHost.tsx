@@ -164,7 +164,7 @@ import {Cine} from './Cine'
 import {CINE_AGE, CINE_NIGHT, CINE_SKIP_AFTER, cineFilm, cineFor} from '@/lib/life/hood/cine/films'
 import {carOwner, carPaint, homeCar, mayDrive, pedalsOf, roadsOf, stepCar, stepOut, wheelAt, kmh, type CarState} from '@/lib/life/hood/drive'
 import {CinemaLayer, type CinemaHandle} from './CinemaLayer'
-import {actCut, chapterCut, chapterOf as cinemaChapter, flashCut, FLASH_BACK_AFTER, headCut, lostNight, meetCut, reelAct, reelColdOpen, reelKiosk, reelNight, reelReplay, reelWayHome, roadCut, stageCut, voCut} from '@/lib/life/hood/cinema'
+import {actCut, chapterCut, chapterOf as cinemaChapter, flashCut, FLASH_BACK_AFTER, headCut, lostNight, meetCut, reelAct, reelColdOpen, reelKiosk, reelNight, reelReplay, reelWayHome, roadCut, stageCut, takeCut, voCut} from '@/lib/life/hood/cinema'
 import {PATHS} from '@/lib/life/hood/story/script/paths'
 import {cineDress, type CineDress} from '@/lib/life/hood/cine/dress'
 import type {CineFilm, CineId} from '@/lib/life/hood/cine/types'
@@ -829,9 +829,10 @@ export function HoodHost({club, rehearsal, owner = false, district = null, mark 
     const c = chapterCut(mission)
     if (c) { cinemaRef.current?.push(c); return true }
     const ps = playRef.current.state, road = PATHS.find(p => p.stages.includes(mission) && !ps.flags[`cinema:road:${p.code}`])
-    if (road) { cinemaRef.current?.push(roadCut(w(`story.path.${road.code}`))); setPlay({...playRef.current, state: {...ps, flags: {...ps.flags, [`cinema:road:${road.code}`]: true}}}) }
-    return false
-  }, [w, setPlay])
+    if (road) { cinemaRef.current?.push(roadCut(w(`story.path.${road.code}`))); setPlay({...playRef.current, state: {...ps, flags: {...ps.flags, [`cinema:road:${road.code}`]: true}}}); return false }
+    // every other mission sets off on its own card: the title, and the night's two sides when the Fitter dated it (spoiler.ts: never the score)
+    const n = nights[mission]; cinemaRef.current?.push(takeCut(mission, n ? view(n, 'sides').kicker : null)); return true
+  }, [w, setPlay, nights])
 
   /** the night under a mission, when the Fitter dated it (an archive row, printed as recorded) */
   const nightOf = useCallback((id: string | null | undefined): ArchiveRef | null => (id ? nights[id] ?? null : null), [nights])
