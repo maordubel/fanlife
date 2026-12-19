@@ -198,23 +198,37 @@
 
 
 
-/* LIFE • Mission inserts. The plate sits behind the canvas, never in the pointer path. */
+/* LIFE • THE ACT'S STAGE (acts/stage.ts): the room he is in sits behind the playfield, never in the pointer path. The
+   picture comes in from the shell as --location (the club's own, or a room every club may show); without one the set is
+   drawn in the club's colours: steps for a terrace, house fronts for a street, a lamp for a room. */
 .shell {
-  --location: url('/life/art/deskNewsroom.webp');
+  --location: none;
   --wash: color-mix(in srgb, var(--lg-navy) 74%, transparent);
+  --set-a: color-mix(in srgb, var(--livery) 22%, var(--lg-navy));
+  --set-b: color-mix(in srgb, var(--livery) 8%, var(--lg-navy));
+  --set-draw: radial-gradient(ellipse at 50% 18%, var(--set-a), var(--lg-navy) 70%);
   background: var(--lg-navy);
   isolation: isolate;
 }
-.shell:is([data-act=radio-dial],[data-act=drawer-pull]) { --location: url('/life/art/kitchen.webp'); }
-.shell:is([data-act=phone-call],[data-act=pocket-check],[data-act=late-shift]) { --location: url('/life/art/living.webp'); }
-.shell:is([data-act=coin-count],[data-act=spot-the-shirt],[data-act=kit-detective],[data-act=programme-hunt]) { --location: url('/life/art/kioskNight.webp'); }
-.shell:is([data-act=packet-open],[data-act=sticker-triangle],[data-act=lost-scarf]) { --location: url('/life/art/schoolyard.webp'); }
-.shell:is([data-act=one-exposure],[data-act=four-sightlines],[data-act=find-my-people],[data-act=who-was-there],[data-act=tifo-mosaic]) { --location: url('/life/art/standCrowd.webp'); }
+.shell:is([data-set=ground]) { --set-draw: repeating-linear-gradient(180deg, var(--set-a) 0 18px, var(--set-b) 18px 34px); }
+.shell:is([data-set=street],[data-set=corner],[data-set=bus]) { --set-draw: linear-gradient(0deg, var(--set-b) 0 22%, transparent 22%), repeating-linear-gradient(90deg, var(--set-a) 0 64px, var(--set-b) 64px 70px, var(--set-a) 70px 132px, var(--lg-navy) 132px 140px); }
+.shell:is([data-set=pitch]) { --set-draw: linear-gradient(0deg, var(--set-a) 0 46%, var(--lg-navy) 46%), repeating-linear-gradient(90deg, transparent 0 48px, var(--set-b) 48px 96px); }
 .shell:has(.field canvas) .stage::before {
   content: ''; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(130deg, transparent, var(--wash)), var(--location) center / cover;
-  filter: grayscale(.78) brightness(.44) blur(4px); z-index: -1;
+  background: linear-gradient(130deg, transparent, var(--wash)), var(--location) center / cover, var(--set-draw);
+  filter: grayscale(.55) brightness(.5) blur(4px); z-index: -1;
 }
+.shell[data-plate=drawn]:has(.field canvas) .stage::before { filter: none; opacity: .85; }
+/* where he is: one line over the playfield's top corner on the intro (the HUD is not up yet, the notch is padded) */
+.where {
+  position: absolute; inset-block-start: 10px; inset-inline-start: 10px; z-index: 2; max-inline-size: calc(100% - 20px);
+  display: inline-flex; align-items: center; gap: 6px; margin: 0; padding: 6px 12px 6px 9px; border-radius: 2px;
+  background: color-mix(in srgb, var(--lg-navy) 80%, transparent); color: var(--lg-cream);
+  font: 700 .875rem/1.2 var(--lg-body); letter-spacing: .02em; pointer-events: none;
+  border-inline-start: 3px solid var(--livery); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.where svg { inline-size: 16px; block-size: 16px; flex: none; color: var(--lg-accent); }
+.shell[data-live=true] .where { inset-block-start: calc(var(--lg-safe-t, 0px) + 10px); }
 .shell .field { border-radius: 2px; }
 .shell .field canvas { filter: contrast(1.09) saturate(.94); }
 .panel {
@@ -256,9 +270,8 @@
   .actionCue { font-size: .87rem; line-height: 1.3; }
   .intro .kicker { display: none; }
   .shell[data-phase='play'] .stage { justify-content: center; }
-  .shell:has(.field canvas) .stage::before { filter: grayscale(.9) brightness(.31) blur(12px); }
+  .shell:has(.field canvas) .stage::before { filter: grayscale(.6) brightness(.4) blur(10px); }
   .stage > .hud { background: var(--wash); }
-  .shell[data-act=radio-dial] { --location: url('/life/art/living.webp'); }
 }
 @media(max-height: 710px) and (max-width:959px) {
   .actionCue { display: none; }
