@@ -40,7 +40,7 @@ const EN = {
   'hood.touch': 'Left thumb moves. Talk is the button by your thumb.',
   'hood.hud.job': 'Job', 'hood.hud.carrying': 'Carrying', 'hood.hud.none': 'nothing',
   'hood.hud.talk': 'Talk', 'hood.hud.use': 'Interact', 'hood.hud.sprint': 'Sprint', 'hood.hud.camera': 'Look', 'hood.hud.pause': 'Pause', 'hood.hud.map': 'Map',
-  'hood.hud.near': 'Talk to {name}', 'hood.hud.done': 'Done', 'hood.hud.go': 'Walk on',
+  'hood.hud.near': 'Talk to {name}', 'hood.hud.done': 'Done', 'hood.hud.go': 'Walk on', 'hood.hud.cut': 'Skip ahead', 'hood.hud.cut.label': 'Skip the walk: cut to just short of it', 'hood.cut.later': 'A few streets later.',
   'hood.pause.title': 'Paused', 'hood.pause.resume': 'Resume', 'hood.pause.restart': 'Back to the front door',
   'hood.err': 'This device cannot draw the street.',
   'hood.who.dad': 'Dad', 'hood.who.mate': 'Your mate', 'hood.who.kiosk': 'The kiosk', 'hood.who.neighbour': 'The neighbour', 'hood.who.amit': 'Amit', 'hood.who.efi': 'Efi', 'hood.who.holder': 'The boy at the bus stop', 'hood.who.child': 'The little one', 'hood.who.godchild': 'Your godchild', 'hood.who.mates-little-one': 'Your mate’s little one', 'hood.who.partner': 'Your other half', 'hood.who.mum': 'Mum', 'hood.who.elder': 'The old hand', 'hood.who.keren': 'Keren', 'hood.who.yonatan': 'Yonatan',
